@@ -3528,10 +3528,13 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             return Number.isInteger(p?.gold) ? p.gold : null;
         };
         const status = new Map((outcome.resolutions || []).map((r) => [r.seq, r.status]));
-        const tried = (planned || []).filter((c) => ['offer.accept', 'buy'].includes(c?.type) && status.has(c.seq) && status.get(c.seq) !== 'resolved').flatMap((c) => {
-            const o = c.type === 'offer.accept' ? state.offers?.[c.offer] : null;
-            if (o) return [...(o.lines || []), ...(o.settled || [])].filter((l) => !c.lines?.length || c.lines.includes(l.id)).map((l) => ({ seller: o.seller, what: l.what, units: 0 }));
-            return c.type === 'buy' && c.what ? [{ seller: typeof c.from === 'string' ? c.from : null, what: c.what, units: 0 }] : [];
+        // Handel Stufe 3: ein trade nennt seine Buchzeile (Angebot/Zeile) oder, ohne Zeile, die Ware in seinen Worten
+        const tried = (planned || []).filter((c) => (c?.type === 'offer.accept' || (c?.type === 'trade' && c.side === 'buy')) && status.has(c.seq) && status.get(c.seq) !== 'resolved').flatMap((c) => {
+            const [offer, line] = c.type === 'trade' ? String(c.line || '').split('/') : [c.offer, null];
+            const o = state.offers?.[offer];
+            const ids = c.type === 'trade' ? (line ? [line] : null) : c.lines?.length ? c.lines : null;
+            if (o) return [...(o.lines || []), ...(o.settled || [])].filter((l) => !ids || ids.includes(l.id)).map((l) => ({ seller: o.seller, what: l.what, units: 0 }));
+            return c.type === 'trade' && c.what ? [{ seller: typeof c.with === 'string' ? c.with : null, what: c.what, units: 0 }] : [];
         });
         return [...bought.map((g) => ({ seller: g.seller, what: g.what, units: g.units, gold: gold(g) })), ...tried];
     }

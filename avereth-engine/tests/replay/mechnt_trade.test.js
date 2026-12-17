@@ -21,8 +21,9 @@ test('P1-HAN-01 M1-C-31006 turn 7: stew and room for 5 gold total against a cond
     assert.deepEqual(r.errors, []);
     assert.deepEqual(r.asked, ['plan'], 'the first plan stands: no repair call');
     const said = actions(r);
-    assert.equal(said.length, 1);
-    assert.match(said[0], /^1\. NOT AGREED — the good room for the night: the price is conditional \(only if he wants the good room after the meal\); the other side has made no binding offer yet/);
+    // Handel Stufe 3: ein Korb mit zwei Zeilen – die bedingte Zeile hält ihn an (nicht verbindlich), die zweite verweist darauf
+    assert.equal(said.length, 2);
+    assert.match(said[0], /^1\. NOT TRADED YET — the good room for the night: its price is not binding yet; the innkeeper has to name a binding price first\. Nothing changes hands\./);
     assert.equal(r.after.entities.pc.sheet.gold, r.before.entities.pc.sheet.gold, 'nothing changes hands');
     assert.ok(!r.events.some((e) => e.t === 'transaction.completed'));
 });
@@ -150,7 +151,8 @@ const dropped = (r) => r.events.find((e) => e.t === 'cmd.interpreted')?.d?.dropp
 const STEW_ROOM = { id: 'o', seller: 'npc.x', lines: [
     { id: 'l1', what: 'bowl of stew with ale', price_gold: 2, qty: 1, terms: 'firm' },
     { id: 'l2', what: 'the good room for the night', price_gold: 3, qty: 1, terms: 'firm' }] };
-const accept = (guard, message, quote) => guard(message, [{ seq: 1, type: 'offer.accept', offer: 'o', quote }], {});
+// Handel Stufe 3 (cmd-2.0): die Zusage ist ein trade auf einer Buchzeile
+const accept = (guard, message, quote) => guard(message, [{ seq: 1, type: 'trade', line: 'o.l1', with: 'npc.x', what: null, side: 'buy', qty: null, alt: [], limit: null, quote }], {});
 
 test('HAN-05 M3-M-32051 turn 70: Dowe\'s new study trip for four gold is offered at four; no PRICE STANDS against his conditional plank crossing', async () => {
     const r = await replayTurn(E, M51, 70, {});
@@ -166,7 +168,7 @@ test('HAN-05 M3-M-32051 turns 73–76 and 80: the firm study trip named with its
         const r = await replayTurn(E, M51, t, { reply: false });
         assert.deepEqual(r.errors, [], `turn ${t}`);
         assert.equal(r.action, 'context', `turn ${t}: no clarification panel`);
-        assert.ok(r.events.some((e) => e.t === 'cmd.resolved' && e.d.type === 'offer.accept' && e.d.status === 'resolved'), `turn ${t}`);
+        assert.ok(r.events.some((e) => e.t === 'cmd.resolved' && e.d.type === 'trade' && e.d.status === 'resolved'), `turn ${t}`); // cmd-2.0
         assert.equal(gold(r.after), gold(r.before) - 12, `turn ${t}`);
     }
 });
@@ -174,7 +176,7 @@ test('HAN-05 M3-M-32051 turns 73–76 and 80: the firm study trip named with its
 test('HAN-05 M3-M-32051 turn 78: "I hired Dowe to pole me out to it" in his answer to the crofter reports; nothing is bought', async () => {
     const r = await replayTurn(E, M51, 78, { reply: false });
     assert.deepEqual(r.errors, []);
-    assert.deepEqual(dropped(r).map((d) => [d.type, d.rule]), [['offer.accept', 'retrospective']]);
+    assert.deepEqual(dropped(r).map((d) => [d.type, d.rule]), [['trade', 'retrospective']]); // cmd-2.0: die Zusage heißt trade
     assert.equal(gold(r.after), gold(r.before));
 });
 

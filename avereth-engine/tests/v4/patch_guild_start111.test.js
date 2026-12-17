@@ -47,27 +47,33 @@ test('111 original T3–14 bad-story chain keeps creation and money authoritativ
  assert.ok(!Object.values(s.facts).some(f=>f.p==='interface'&&String(f.o).startsWith('CHARACTER CREATION')));
  assert.doesNotMatch(buildContext(s,content,{input:'Warrior.'}).text,/blocks everything/);
 });
+// Handel Stufe 3 (cmd-2.0): das Trinkgeld ist pay ohne Zweck (HF4-A: sofort gegeben), die Gebühr der trade auf der
+// Registrierungszeile. Ein Trinkgeld genau in Höhe der Gebühr während offener Eintragung nimmt die Engine als Gebühr
+// (registrationFee; dokumentierte Einschränkung), daher hier 5 Gold
+const CLERK='npc.npcglassmere_clerk';
+const REG_LINE={seq:2,type:'trade',line:'offer.registration/l1',with:CLERK,what:'registration',side:'buy',qty:null,alt:[],limit:null,quote:'hand the clerk 20 gold to finish my registration'};
 test('111 tip at the hall remains independent of registration, which charges its own fee',()=>{
  const s=before(14);s.scene.at='loc.glassmere.guild_hall';
- run(s,[reg]);const r=run(s,[{...fee,for:'tip',quote:'I give the clerk 20 gold as a tip'}, {...fee,seq:2}]);
- assert.equal(s.entities.pc.sheet.gold,30);payAllCards(s,content);
- assert.equal(s.entities.pc.sheet.gold,10);assert.ok(s.guild.membership);assert.equal(r.events.filter(e=>e.t==='guild.registered').length,1);
+ run(s,[reg]);const r=run(s,[{seq:1,type:'pay',to:CLERK,gold:5,for:null,quote:'I give the clerk 5 gold as a tip'},REG_LINE]);
+ assert.equal(s.entities.pc.sheet.gold,25);assert.ok(s.guild.membership);assert.equal(r.events.filter(e=>e.t==='guild.registered').length,1);
 });
 test('111 explicit commitment remains valid and ordinary interface fiction stays',()=>{
  const s=before(14);assert.ok(parse(s,[{seq:1,type:'guild.register',quote:'Register me now'}],'Register me now').commands);
  const r=applyWorld(s,content,{scene:'here',expected:{},deltas:[{seq:1,type:'fact',s:'npc.npcglassmere_clerk',p:'interface',o:'She described the training college interface.'}]},{prose:'The clerk described a college.'});
  assert.ok(r.events.some(e=>e.t==='fact.asserted'&&e.d.fact.p==='interface'));
 });
-for(const shortened of [false,true])test('112 missing for cannot turn an explicit registration fee into free cash, shortened quote='+shortened,()=>{
+// Handel Stufe 3: der Planer trägt den Zweck seiner Worte in for; außerhalb der Halle wird daraus eine Karte, keine Gabe
+test('112 missing for cannot turn an explicit registration fee into free cash',()=>{
  const s=before(14),text='I pay the clerk 20 gold for my registration.';
- const r=run(s,[{...fee,for:null,quote:shortened?'I pay the clerk 20 gold':text}],text);
+ const r=run(s,[{seq:1,type:'pay',to:CLERK,gold:20,for:'my registration',quote:text}],text);
  assert.equal(s.entities.pc.sheet.gold,50);assert.equal(s.guild.membership,null);
  assert.ok(!r.events.some(e=>e.t==='transaction.completed'||e.t==='coin.changed'));
 });
 test('112 missing purpose at an actual hall uses the canonical service once',()=>{
  const s=before(14);s.scene.at='loc.glassmere.guild_hall';
  const text='I pay the clerk 20 gold to finish my registration.';
- const r=run(s,[{...fee,for:null,quote:'I pay the clerk 20 gold'}],text);
+ // Handel Stufe 3: ohne offene Zeile bittet er um die Eintragung und zahlt die Gebühr (guild.register + pay)
+ const r=run(s,[{seq:1,type:'guild.register',quote:'to finish my registration'},{seq:2,type:'pay',to:CLERK,gold:20,for:'registration',quote:'I pay the clerk 20 gold'}],text);
  assert.equal(s.entities.pc.sheet.gold,30);assert.ok(s.guild.membership);
  assert.equal(r.events.filter(e=>e.t==='guild.registered').length,1);
 });

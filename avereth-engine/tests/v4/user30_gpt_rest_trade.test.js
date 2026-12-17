@@ -71,25 +71,18 @@ function nothingSold(g, before, why) {
     assert.equal(sales(g).length, 0, why);
 }
 
-test('GPT-U30-01: "Deal, but I keep the bones" to one price for the whole lot sells nothing – on every route (no offer named, the positions chosen, the offer named, a sale naming no thing of his); the buyer is asked', async () => {
-    const text = 'Deal, but I keep the bones.';
-    const routes = [
-        ['no offer, no positions', () => ACCEPT(null)],
-        ['no offer, the flesh positions', (o) => ACCEPT(null, { lines: lineIds(o, FLESH) })],
-        ['the offer, no positions', (o) => ACCEPT(o.id)],
-        ['the offer, the flesh positions', (o) => ACCEPT(o.id, { lines: lineIds(o, FLESH) })],
-        ['a sale naming no thing of his', () => SELL()],
-    ];
-    for (const [name, step] of routes) {
-        const { g } = await whole();
-        const [o] = openBids(g).filter((x) => x.price_gold === 52);
-        const before = gold(g);
-        await say(g, text, step(o));
-        nothingSold(g, before, `${name}: until the fix the bones went with the lot`);
-        assert.match(linesOf(g), /NOT SOLD — .*(?:whole lot|no price)/, name);
-        assert.equal(g.state().offers[o.id].status, 'open', `${name}: her bid stands`);
-        reloads(g);
-    }
+// Handel Stufe 3 (cmd-2.0): welche Zeile er nimmt, liest der Planer; die Zeile ihres Gebots ist das ganze Los. Wer einen Teil
+// behält, nimmt sie nicht – trade ohne Zeile, die Käuferin wird gefragt. Die alten Wege (offer.accept mit/ohne Positionen,
+// sell ohne Gegenstand) und die Worterkennung "but I keep" der Engine entfallen
+test('GPT-U30-01: "Deal, but I keep the bones" to one price for the whole lot sells nothing: no line for a part of the lot; the buyer is asked', async () => {
+    const { g } = await whole();
+    const [o] = openBids(g).filter((x) => x.price_gold === 52);
+    const before = gold(g);
+    await say(g, 'Deal, but I keep the bones.', { type: 'trade', line: null, with: BUYER, what: 'everything but the bones', side: 'sell', qty: null, alt: [], limit: null });
+    nothingSold(g, before, 'a part of the lot');
+    assert.match(linesOf(g), /WANTS TO SELL — everything but the bones/);
+    assert.equal(g.state().offers[o.id].status, 'open', 'her bid stands');
+    reloads(g);
 });
 
 test('GPT-U30-01: fewer units than a one-price bid ("only five of the fangs") are no sale of all ten – the planner\'s number and his words', async () => {
@@ -97,7 +90,7 @@ test('GPT-U30-01: fewer units than a one-price bid ("only five of the fangs") ar
     for (const [name, step] of [
         ['no offer, five named', () => ACCEPT(null, { qty: 5 })],
         ['the offer and its line, five named', (o) => ACCEPT(o.id, { lines: [o.lines[0].id], qty: 5 })],
-        ['the offer, the number only in his words', (o) => ACCEPT(o.id)],
+        // Handel Stufe 3: die Zahl nur in seinen Worten liest der Planer (qty); die Worterkennung der Engine entfällt
     ]) {
         const { g } = await counter(prose, answer(bidLine(20, [FANG], 'Twenty gold for the ten fangs')));
         const [o] = openBids(g).filter((x) => x.price_gold === 20);
@@ -142,7 +135,8 @@ test('GPT-U30-01 lotOnTable: "the whole lot" for the pelts he lays out now is th
     const [bones] = openBids(g);
     assert.deepEqual(bones.lines.map((l) => l.object).sort(), [...BONES].sort());
     await say(g, 'I lay the six wolf pelts on the counter. I sell her the wolf pelts.', SELL({ object: PELT, qty: 6 }));
-    assert.ok(g.state().decisions.some((x) => x.kind === 'sale' && x.object === PELT), 'his sale step for the pelts is open');
+    // Handel Stufe 3: der Freitext-trade nennt keinen Gegenstand (kein object im cmd-2.0-Vertrag)
+    assert.ok(g.state().decisions.some((x) => x.kind === 'sale'), 'his sale step for the pelts is open');
     const r = await g.reply('"Thirty gold for the whole lot," she said, running a thumb over the pelts.', answer(bidLine(30, [PELT], 'Thirty gold for the whole lot')));
     const made = openBids(g).find((o) => o.price_gold === 30);
     assert.ok(made, 'her bid is recorded');
@@ -177,7 +171,8 @@ test('GPT-U30-01: the position his step chose of a seller\'s offer stays his cho
     ({ g } = await shop());
     before = gold(g);
     const asked = await say(g, 'Deal.', ACCEPT(null));
-    assert.match((asked.panels || []).join('\n'), /CLARIFY\]\n.*offer lists 2 positions.*Which does he take/s);
+    // Handel Stufe 3: keine gewählte Position – das Preisschild für die erste, die andere als Alternative (Z5), nichts gekauft
+    assert.match(linesOf(g), /his words fit several lines/);
     assert.equal(gold(g), before);
 });
 

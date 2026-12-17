@@ -380,7 +380,7 @@ test('K1-02: Kauf am Ziel nach gekoppeltem Weg – die Verkäuferin ist erst in 
         await act(g, 'I go back to the Guild hall, pay up to 4 gold for the bed in the dormitory and sleep until morning.', GO(HALL, 'I go back to the Guild hall'),
             { type: 'buy', what: 'bed in the Guild dormitory', from: null, qty: null, max_gold: 4, any_price: false, price_evidence: { basis: 'total', quote: '4 gold' }, quote: 'pay up to 4 gold for the bed in the dormitory' },
             SLEEPS({ needs: 2 }));
-        assert.deepEqual(resolutions(g).map((x) => [x[1], x[2]]), [['go', 'authorized'], ['trade', 'conditional'], ['activity', 'refused']]);
+        assert.deepEqual(resolutions(g).map((x) => [x[1], x[2]]), [['go', 'authorized'], ['trade', 'pending'], ['activity', 'refused']]);
         assert.equal(g.state().scene.at, HALL, 'the coupled way arrived');
         assert.equal(gold(g), coin);
         assert.ok(clock(g) - minute <= 60, 'no night');
@@ -438,7 +438,7 @@ test('K1-02: Schlaf ohne needs neben einem offenen Kauf am Ziel bleibt unabhäng
         await only(g, ['plan'], () => say(g, 'I go back to the Guild hall and try to buy a hammock for up to 1 gold; either way I sleep by the fire in the yard until morning.', GO(HALL, 'I go back to the Guild hall'),
             { type: 'buy', what: 'a hammock', from: null, qty: null, max_gold: 1, any_price: false, price_evidence: { basis: 'total', quote: '1 gold' }, quote: 'try to buy a hammock for up to 1 gold' },
             SLEEPS({ quote: 'I sleep by the fire in the yard until morning' })));
-        assert.deepEqual(resolutions(g).map((x) => [x[1], x[2]]), [['go', 'authorized'], ['trade', 'conditional'], ['activity', 'resolved']]);
+        assert.deepEqual(resolutions(g).map((x) => [x[1], x[2]]), [['go', 'authorized'], ['trade', 'pending'], ['activity', 'resolved']]);
         assert.equal(g.state().scene.at, HALL, 'arrived before the night');
         assert.equal(clock(g) % 1440, content.rules.time.until.morning);
         assert.equal(gold(g), coin);

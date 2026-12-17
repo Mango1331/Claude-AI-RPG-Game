@@ -5,7 +5,6 @@ import { privateQuestsOf } from '../content.js';
 import { pcNamePart, REGARD_FACETS } from '../knowledge.js';
 import { PLAN_PARTS, threadById } from '../threads.js';
 import { tolerantJson } from '../delta.js';
-import { purchaseLines } from './trade.js';
 // Runtime V4: the world extractor (docs/RUNTIME_V4_PLAN.md §5, D2 = A). After every story reply a separate call reads the
 // reply and reports what it established in the world; the engine answers its own questions through answer lines. The
 // narrator writes prose only.
@@ -106,9 +105,7 @@ const EXPECTED_SHAPES = {
     desk: () => O({ handled_by: N(S()) }),
     activity: () => O({ minutes: I(0), done: B() }),
     take: () => O({ taken: B() }),
-    buy: () => O({ priced: B(), taken_anyway: B() }),
     pay: () => O({ priced: B(), taken_anyway: B() }),
-    sell: () => O({ sold: B(), price_gold: N(I(0)) }),
     // Handel Stufe 1.8 (GPT-Korrektur 3): a step with an open payment card; an optional answer (OPTIONAL_ANSWERS)
     card: () => O({ refused: N(B()) }),
 };
@@ -569,17 +566,8 @@ export function parseExtraction(text, vocab, ids = {}, expectedKeys = {}, { stat
     if (entrance) for (const d of deltas) {
         if (d.type === 'creature.new' && d.present === true && d.across && d.ref === entrance.ref && d.count === entrance.count && !d.anchor) d.anchor = entrance.anchor;
     }
-    // .185 (Z3.1, kept for the lines): a buy answered as priced, with no offer line in the answer and none open here for it,
-    // asks the one bounded repair for the seller's offer – or priced false. Nothing is made up
+    // Handel Stufe 3: kein Schritt fragt mehr eine Kauf- oder Verkaufsantwort (R5); die Reparatur .185 Z3.1 entfällt
     const issues = [];
-    if (state && !deltas.some((d) => d?.type === 'offer')) {
-        for (const [k, t] of Object.entries(expectedKeys || {})) {
-            if (t !== 'buy' || expected[k]?.priced !== true) continue;
-            const dec = (state.decisions || []).find((x) => x.kind === 'purchase' && String(x.seq) === String(k) && x.turn === state.turn);
-            if (!dec || Object.values(state.offers || {}).some((o) => o.status === 'open' && !o.bid && o.at === state.scene?.at && purchaseLines(dec.what, o.lines || []).length)) continue;
-            issues.push({ index: -1, seq: Number(k), why: `expected.${k}.priced is true, but no offer reports that price: if this reply has the seller name one binding total in coin for ${String(dec.what).slice(0, 60)}, report that offer (seller, lines with price_gold, said and pricing in the reply's own words); otherwise priced is false. Never make up an offer or a price` });
-        }
-    }
     const want = Object.keys(expectedKeys || {}).filter((k) => !OPTIONAL_ANSWERS.has(expectedKeys[k]));
     const missing = want.filter((k) => !expected[k]);
     const usable = usableLines.length + Object.keys(expected).length;

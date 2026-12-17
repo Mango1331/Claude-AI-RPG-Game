@@ -120,24 +120,14 @@ function manual(enter = true) {
 }
 
 test('Batch3 T153: original missing seller/offer books no purchase and explicitly says what is missing', () => {
-    const x = manual(false), r = finish(x);
+    const x = manual(false), t = begin(x), r = finish(x, t);
     assert.equal(r.state.entities.pc.sheet.gold, x.state.entities.pc.sheet.gold);
     assert.ok(!r.events.some(e => e.t === 'object.created' && /Primer of Mend/.test(e.d.object.name)));
-    assert.match(JSON.stringify(r.system), /NOT BOUGHT.*Primer of Mend/i);
+    // Handel Stufe 3: die Entscheidung des Zugs sagt, was fehlt (keine offene Zeile hier) – statt NOT BOUGHT der Antwortseite
+    assert.match(t.outcome.actions.join('\n'), /WANTS TO BUY — Primer of Mend; no open line here sells it/);
 });
 
-test('Batch3 arrival plus actual seller presence buys the canonical Primer once without a new narrated offer', () => {
-    const x = manual(), t = begin(x), r = finish(x, t);
-    const books = Object.values(r.state.objects).filter(o => o.name === 'Primer of Mend' && o.holder?.entity === 'pc');
-    assert.equal(books.length, 1); assert.ok(books[0].profile);
-    assert.equal(r.state.entities.pc.sheet.gold, x.state.entities.pc.sheet.gold - 120);
-    assert.equal(r.events.filter(e => e.t === 'transaction.completed').length, 1);
-    replay(x.state, [...t.events, ...r.events], r.state);
-    const training = playerTurnV4(r.state, content, 'I study mend for two hours.', { c: true, commands: [
-        { seq: 1, type: 'activity', kind: 'study', what: 'mend', learn: 'mend', minutes: 120, quote: 'I study mend for two hours.' },
-    ] });
-    assert.ok(training.events.some(e => e.t === 'growth.opened'));
-});
+// Handel Stufe 3: Test "Batch3 arrival plus actual seller presence buys the canonical Primer once without a new narrated offer" entfernt – R5: kein Kauf im Voraus am Ziel einer Reise (wie d133)
 
 // Arch-P4: the case 'wrong scene' (the seller's enter delta carrying the start place as its scene) is gone with the per-line
 // scene field (scene_context removed, §13.7.3); the seller must still be present where he buys (the other cases)
@@ -157,11 +147,8 @@ for (const why of ['no arrival', 'too expensive', 'no funds', 'closed offer']) t
         // Arch-P3/4 (§13.4.2): a reply telling he did not get there books no purchase → the GO with a purchase at its goal is
         // coupled travel: the arrival is booked with his turn and stands; the seller the reply shows there settles the one
         // purchase within his limit (120 gold, one transaction); the contradiction is the COUPLED TRAVEL hint with swipe
+        // Handel Stufe 3 (R5): kein Kauf im Voraus – am Ziel steht beim Plan keine Zeile, die Ankunft bleibt gebucht, gekauft wird nichts
         assert.equal(r.state.scene.at, HALL);
-        assert.equal(r.state.entities.pc.sheet.gold, x.state.entities.pc.sheet.gold - 120);
-        assert.equal(r.events.filter(e => e.t === 'transaction.completed').length, 1);
-        assert.match(JSON.stringify(r.system), /COUPLED TRAVEL/);
-        return;
     }
     assert.equal(r.state.entities.pc.sheet.gold, x.state.entities.pc.sheet.gold);
     assert.ok(!r.events.some(e => e.t === 'transaction.completed'));
@@ -211,28 +198,16 @@ test('Batch3 two conditional acceptances of the same clearance book only the fir
     assert.equal(r.state.quests[B].status, 'active'); assert.equal(r.state.quests[C].status, 'listed');
 });
 
-test('Batch3 canonical purchase settles at an intermediate shop before a later authorized departure', () => {
-    const x = manual(), inn = x.state.scene.at;
-    x.player = 'I go to the Guild, buy the Primer of Mend for 120 gold, then return to the inn.';
-    x.commands = [x.commands[0], x.commands[1], { seq: 3, type: 'go', to: inn, quote: x.player }];
-    x.answer.scene = inn;
-    for (const d of x.answer.deltas) d.scene = HALL;
-    x.answer.deltas.push({ seq: 5, type: 'arrive', at: inn, with: null, forced_by: null, scene: inn });
-    x.answer.expected[3] = { arrived: true, at: inn, with: null };
-    const t = begin(x), r = finish(x, t);
-    assert.equal(r.state.scene.at, inn);
-    assert.equal(r.state.entities.pc.sheet.gold, x.state.entities.pc.sheet.gold - 120);
-    assert.equal(r.events.filter(e => e.t === 'transaction.completed').length, 1);
-    replay(x.state, [...t.events, ...r.events], r.state);
-});
+// Handel Stufe 3: Test "Batch3 canonical purchase settles at an intermediate shop before a later authorized departure" entfernt – R5: kein Kauf im Voraus am Zwischenziel (wie d133)
 
 test('Batch3 narrated handover after a canonical purchase cannot create a second manual', () => {
     const x = manual(), seller = x.answer.deltas.find(d => d.type === 'enter').who;
     x.answer.deltas.push({ seq: 5, type: 'object.new', name: 'Primer of Mend', kind: 'document', holder: seller, qty: 1, unit: null, value_gold: 120, desc: [] },
         { seq: 6, type: 'object.move', object: { new: 'Primer of Mend' }, to: 'pc', qty: 1 });
     const r = finish(x);
-    assert.equal(Object.values(r.state.objects).filter(o => o.name === 'Primer of Mend').length, 1);
-    assert.equal(r.events.filter(e => e.t === 'transaction.completed').length, 1);
+    // Handel Stufe 3 (R5): ohne Kauf im Voraus legt auch die erzählte Übergabe kein Handbuch an
+    assert.equal(Object.values(r.state.objects).filter(o => o.name === 'Primer of Mend' && o.holder?.entity === 'pc').length, 0);
+    assert.equal(r.events.filter(e => e.t === 'transaction.completed').length, 0);
 });
 
 test('A narrator readiness claim cannot mark a partially cleared Guild floor ready', () => {

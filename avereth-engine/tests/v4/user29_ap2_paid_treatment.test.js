@@ -16,6 +16,7 @@ import { validateState } from '../../src/validate.js';
 import { bookPurchase, pricePositions, paidServices, deferredTreatment, treatmentPatient, claimsGiven } from '../../src/v4/trade.js';
 import { lastingClaim } from '../../src/v4/domain.js';
 import { paidHereTexts } from '../../src/v4/catalog.js';
+import { bookOf } from '../../src/trade_input.js';
 
 const content = await loadProductContent();
 const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user29_287.json.gz', import.meta.url))));
@@ -29,8 +30,16 @@ function before151() {
     s.turn = 65;
     return s;
 }
+// Handel Stufe 3: seine Bitte um die bezahlte Behandlung ist trade auf ihrer Buchzeile (claim:<id>, bookOf), sonst ein Wunsch ohne
+// Zeile; der alte buy-Schritt dieser Tests wird so übersetzt
+const claimTrade = (s, c) => {
+    const from = c.from === undefined ? DOC : c.from;
+    const row = bookOf(s, content).find((r) => r.claim && (from === null || r.party === from));
+    return { seq: c.seq, type: 'trade', line: row?.ref ?? null, with: from, what: c.what, side: 'buy', qty: null, alt: [], limit: null, quote: c.quote };
+};
 function run(s, commands, text = 'x', msg = 900) {
     const events = [];
+    commands = commands.map((c) => (c.type === 'buy' ? claimTrade(s, c) : c));
     const ctx = resolveCommands(s, content, commands, (e) => { events.push(e); applyEvent(s, e); }, { c: true, msg, text });
     return { events, ctx, lines: (ctx.actions || []).join('\n') };
 }
@@ -255,7 +264,8 @@ test('P11: the patient is the one party member the line names; a line for anothe
     const p = setLine(before151(), { what: 'stitching of his wound tomorrow' });
     buyHud(p);
     const t = reload(nextTurn(p));
-    run(t, [BUY('a healing potion', { from: null })]);
+    // Handel Stufe 3: ein Heiltrank ist eine Ware – der Planer nennt dafür nicht die Behandlungszeile (claim), also keinen Zeilenbezug
+    run(t, [{ seq: 1, type: 'trade', line: null, with: null, what: 'a healing potion', side: 'buy', qty: null, alt: [], limit: null, quote: "I'm here for a healing potion" }]);
     assert.equal(hp(t), 2);
     assert.ok(!treatments(t)[0].fulfilled);
 });

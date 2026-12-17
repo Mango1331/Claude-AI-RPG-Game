@@ -62,7 +62,7 @@ import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
 
-import { foreignOwner, PRICE_TOLD, paidWorkLine, treatmentText, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, unitsText, bookSale, bidSale, bidText, tradeTermsWhy, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines } from './trade.js';
+import { foreignOwner, PRICE_TOLD, paidWorkLine, treatmentText, redeemTreatment, paidServices, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, unitsText, bookSale, bidSale, bidText, tradeTermsWhy, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines } from './trade.js';
 import { sceneStep, sceneSprint, sceneHandle, tacticalHere } from './scene_handles.js';
 import { fieldChoices, fieldChoice, fieldEvents, playerPanelLine } from './field_action.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
@@ -2296,6 +2296,15 @@ const HANDLERS = {
         const v = ctx.consent?.verdicts.get(c.seq);
         if (!v || v.action === 'invalid') return { status: 'refused', reason: 'no such line', line: `NOT TRADED — ${c.line ? `"${String(c.line).slice(0, 60)}" is no open trade line here` : 'no open trade line here'}; nothing changes hands.` };
         if (v.action === 'request') return tradeRequest(s, content, c, ctx, emit);
+        if (v.action === 'claim') {
+            // User29 P11: die bezahlte Behandlung, wie beim Kauf von der Engine gegeben (ein Mal je Zug und Patient), ohne neue Zahlung
+            const claim = paidServices(s, v.row.party).find((x) => x.id === v.row.claim);
+            if (!claim) return { status: 'refused', reason: 'no such line', line: `NOT TRADED — ${v.row.what}: nothing of it is owed to him here; nothing changes hands.` };
+            const r = redeemTreatment(s, content, claim, emit);
+            return { status: 'resolved', done: true, reason: r.treated ? 'paid treatment given' : 'paid already',
+                line: r.treated ? `${treatmentText(s, r.treated)} It was paid already (${claim.line.what}): nothing is paid again and no coin changes hands.`
+                    : `PAID ALREADY — ${claim.line.what}; nothing is paid again and no coin changes hands. ${treatmentText(s, r.held)}` };
+        }
         const b = v.basket;
         if (b.done) return { status: b.done.status, done: b.done.status === 'resolved', ...(b.done.reason ? { reason: b.done.reason } : {}), line: `TRADE — part of the trade with ${who(s, b.party)} in step ${b.done.seq} above; nothing is booked twice.` };
         const r = b.action === 'refuse' ? tradeRefusal(s, b) : b.action === 'tag' ? tradeTag(s, content, b, c, ctx, emit) : bookBasket(s, content, b, c, ctx, emit);

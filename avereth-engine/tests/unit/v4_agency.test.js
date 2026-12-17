@@ -16,6 +16,14 @@ const jsonl = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').trim().split('\
 const ctx = (scene) => guardContextFromScene(scenes[scene]);
 const kept = (text, cmds, scene) => guardCommands(text, cmds, ctx(scene)).kept.map((c) => c.type);
 const why = (text, cmds, scene) => guardCommands(text, cmds, ctx(scene)).dropped.map((d) => d.rule);
+// Handel Stufe 3 (cmd-2.0): buy/sell/offer.accept der aufgezeichneten Pläne heißen jetzt trade mit side und Buchzeile; der Wächter prüft den trade,
+// die Wertung liest den aufgezeichneten Typ
+const OLD_TRADE = new Set(['buy', 'sell', 'offer.accept']);
+const guardS3 = (text, cmds, c) => {
+    const g = guardCommands(text, cmds.map((x) => (OLD_TRADE.has(x.type)
+        ? { ...x, type: 'trade', side: x.type === 'sell' ? 'sell' : 'buy', line: x.offer ? `${x.offer}/${x.lines?.[0] || 'l1'}` : null, was: x.type } : x)), c);
+    return { ...g, kept: g.kept.map((x) => (x.was ? (({ was, side, line, ...r }) => ({ ...r, type: was }))(x) : x)) };
+};
 
 test('purpose, not act: "I\'m here to register" at the gate books nothing; at the Guild desk it asks to register', () => {
     const t = 'Hello im Alaric and im here to register with the adventurer guild *i say smiling politely*';
@@ -45,7 +53,8 @@ test('another actor: the clerk taking the basket is no turn-in of Alaric\'s; quo
 
 test('question: "Could I take …?" is no acceptance; a request to buy may be a question', () => {
     assert.deepEqual(why('Could I take the escort job too?', [{ seq: 1, type: 'quest.accept', quest: 'quest.millers_run_escort', quote: 'Could I take the escort job too?' }], 'hall_board'), ['question']);
-    assert.deepEqual(kept('Can I get a room for the night?', [{ seq: 1, type: 'buy', what: 'a room', from: null, qty: null, max_gold: null, any_price: false, quote: 'Can I get a room for the night?' }], 'inn_no_offer'), ['buy']);
+    // Handel Stufe 3: die Frage bleibt als trade stehen; consentOf (Z4) macht daraus ein Preisschild, nie eine Buchung
+    assert.deepEqual(kept('Can I get a room for the night?', [{ seq: 1, type: 'trade', line: null, with: null, what: 'a room', side: 'buy', qty: null, alt: [], limit: null, quote: 'Can I get a room for the night?' }], 'inn_no_offer'), ['trade']);
     // the question in one sentence does not touch the payment in another (real_v3_03)
     const t = '*i put the bow on my back and give him one silver waiting for my change back* Can you point me to the adventurer guild?';
     assert.deepEqual(kept(t, [{ seq: 1, type: 'pay', to: 'npc.gate_guard', amount_gold: 10, for: null, quote: 'give him one silver waiting for my change back' }], 'gate'), ['pay']);
@@ -148,8 +157,8 @@ test('evidence: a commitment whose quote is not in the message is dropped; board
     const t = 'Alaric Red 18 Warrior no other Guild memberships elsewhere Valedorn yes first armed work *i say calmly and push 10 gold over the counter to pay the fee*';
     assert.deepEqual(kept(t, [
         { seq: 1, type: 'guild.register', quote: 'Alaric Red 18 Warrior no other Guild memberships elsewhere Valedorn yes first armed work' },
-        { seq: 2, type: 'offer.accept', offer: 'offer.registration', lines: null, quote: 'i say calmly and push 10 gold over the counter to pay the fee' },
-    ], 'hall_fee'), ['offer.accept']);
+        { seq: 2, type: 'trade', line: 'offer.registration/l1', with: null, what: 'registration', side: 'buy', qty: null, alt: [], limit: 10, quote: 'i say calmly and push 10 gold over the counter to pay the fee' },
+    ], 'hall_fee'), ['trade']); // cmd-2.0: die Gebühr ist der trade auf der Registrierungszeile
 });
 
 test('measured on the recorded answers of 27.09. (256 cases): 87/87 negatives clean, recall unchanged, no false commitment left', async () => {
@@ -162,7 +171,7 @@ test('measured on the recorded answers of 27.09. (256 cases): 87/87 negatives cl
     const run = goldJson(JSON.parse(fs.readFileSync(file, 'utf8')));
     const rec = run.records.filter((r) => r.predicted).map((r) => {
         const k = corpus.get(r.id);
-        const g = guardCommands(k.text, r.predicted, ctx(k.scene));
+        const g = guardS3(k.text, r.predicted, ctx(k.scene));
         return { score: scoreCase(k, g.kept), predicted_count: g.kept.length };
     });
     const agg = aggregate(rec);
@@ -182,12 +191,12 @@ test('held-out sets (written after the guard\'s first design; each changed it on
             if (!c.expect.length) {
                 if (c.tags.includes('outside_guard')) continue;
                 r.neg += 1;
-                if (!guardCommands(c.text, c.tempting, ctx(c.scene)).kept.length) r.caught += 1;
+                if (!guardS3(c.text, c.tempting, ctx(c.scene)).kept.length) r.caught += 1;
             } else {
                 const preds = c.expect.map((g, i) => ({ seq: i + 1, ...concrete(g.anyOf ? g.anyOf[0] : g), quote: c.quotes[i] }));
                 for (const q of c.quotes) assert.ok(c.text.includes(q), `${c.id}: quote "${q}" is in the message`);
                 r.pos += preds.length;
-                r.keptPos += guardCommands(c.text, preds, ctx(c.scene)).kept.length;
+                r.keptPos += guardS3(c.text, preds, ctx(c.scene)).kept.length;
             }
         }
         result[path.basename(f)] = r;
@@ -195,8 +204,11 @@ test('held-out sets (written after the guard\'s first design; each changed it on
     // first runs, before any change the sets prompted: 32/36 & 39/41 (set 1), 25/28 & 33/34 (set 2); docs/P0_BERICHT.md §10
     // Nutzertest D1 (ENT-428): ho_q_06 "How do I register here?" at the hall is kept on purpose since D1 – guild.register only
     // names the fee there and books nothing without his payment (before D1: caught 35)
-    assert.deepEqual(result['commands_holdout.jsonl'], { neg: 36, caught: 34, pos: 41, keptPos: 40 });
-    assert.deepEqual(result['commands_holdout2.jsonl'], { neg: 28, caught: 27, pos: 34, keptPos: 34 });
+    // Handel Stufe 3: eine als Frage gestellte Zusage bleibt als trade stehen und bekommt in consentOf das Preisschild (Z4), nie
+    // eine Buchung – ho_q_02, ho_q_05, h2_n01, h2_n03 (vorher als Frage verworfen) werden so zur Karte; ho_P05 ("Can I get the
+    // room and a bath?") bleibt jetzt als Wunsch stehen
+    assert.deepEqual(result['commands_holdout.jsonl'], { neg: 36, caught: 32, pos: 41, keptPos: 41 });
+    assert.deepEqual(result['commands_holdout2.jsonl'], { neg: 28, caught: 25, pos: 34, keptPos: 34 });
 });
 
 test('no prompt example of the interpreter is a case of the evaluation corpora (no contamination)', () => {

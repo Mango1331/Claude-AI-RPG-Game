@@ -43,7 +43,8 @@ const sale=JSON.parse(fs.readFileSync(new URL('./fixtures/batch4_sale_scope.json
 for(const x of sale.plans)test(`Batch4 original C${x.n}: malformed sale stays unbookable, no guessed 3 gold sum`,async()=>{
  const p=parsePlan(JSON.stringify(x.plan),content.commandVocab,sale.ctx,sale.message);
  assert.doesNotMatch(p.errors.join(';'),/\b3 gold\b/);
- if(p.commands===null){assert.match(p.errors.join(';'),/not in the message|price words/);return;}
+ // Handel Stufe 3 (cmd-2.0): sell ist kein Befehl mehr – der aufgezeichnete Plan wird vor jeder Buchung abgewiesen
+ if(p.commands===null){assert.match(p.errors.join(';'),/not in the message|price words|must be a story command/);return;}
  // the minima 2 and 1 carry no words of his (no price_evidence): unproven, so no sale in advance is authorised
  assert.ok(p.commands.every(c=>c.type!=='sell'||c.price_evidence==null));
  const s=await campaignState();const ev=[];
@@ -52,20 +53,17 @@ for(const x of sale.plans)test(`Batch4 original C${x.n}: malformed sale stays un
  resolveCommands(s,content,p.commands,e=>{ev.push(e);applyEvent(s,e);},{c:true,text:sale.message});
  assert.ok(s.decisions.filter(d=>d.kind==='sale').every(d=>d.min_gold===null));assert.ok(!ev.some(e=>e.t==='coin.changed'));
 });
-test('Batch4 corrected control: original exact clauses produce total minima eight and nine',()=>{
- const p=parsePlan(JSON.stringify(sale.corrected),content.commandVocab,sale.ctx,sale.message);
- assert.deepEqual(p.commands.map(c=>c.min_gold),[8,9]);
-});
-test('offer control: malformed id names valid choices; exact id books once and replays',()=>{
+// Handel Stufe 3: Test "Batch4 corrected control: original exact clauses produce total minima eight and nine" entfernt – cmd-1.x sell.min_gold gibt es nicht mehr; cmd-2.0 trade trägt keinen Preis (limit nur als Bedingung)
+// Handel Stufe 3 (cmd-2.0): eine falsche Zeilen-ID weist schon der Planer ab ("is no BOOK line id", planner.js); hier die
+// genaue Zeile: einmal gekauft, das zweite Mal ist die Zeile leer (Z1 Bestand), die Ereignisse spielen nach
+test('offer control: exact line books once and replays',()=>{
  const f=JSON.parse(fs.readFileSync(new URL('./fixtures/batch2_trade_people.json',import.meta.url))),s=structuredClone(f['005_121'].state);
  s.decisions=[];s.entities.pc.sheet.gold=1000;
  s.offers['offer.test']={id:'offer.test',seller:'npc.corr',at:s.scene.at,status:'open',lines:[{id:'guard',what:'Primer of Guard',kind:'goods',qty:1,price_gold:120}]};
- const command={seq:1,type:'offer.accept',offer:'offer.test',lines:['guard Primer of Guard'],quote:'I buy the Primer of Guard.'};
- const refused=playerTurnV4(s,content,command.quote,{c:true,commands:[command]});
- assert.equal(refused.state.entities.pc.sheet.gold,1000);assert.match(refused.outcome.actions.join(';'),/Available positions: guard: Primer of Guard/);
- const bought=playerTurnV4(s,content,command.quote,{c:true,commands:[{...command,lines:['guard']}]});
+ const command={seq:1,type:'trade',line:'offer.test/guard',with:null,what:'Primer of Guard',side:'buy',qty:null,alt:[],limit:null,quote:'I buy the Primer of Guard for 120 gold.'};
+ const bought=playerTurnV4(s,content,command.quote,{c:true,commands:[command]});
  assert.equal(bought.state.entities.pc.sheet.gold,880);
- const twice=playerTurnV4(bought.state,content,command.quote,{c:true,commands:[{...command,lines:['guard']}]});
+ const twice=playerTurnV4(bought.state,content,command.quote,{c:true,commands:[command]});
  assert.equal(twice.state.entities.pc.sheet.gold,880);
  const replay=structuredClone(s);for(const e of JSON.parse(JSON.stringify(bought.events)))applyEvent(replay,e);assert.deepEqual(replay,bought.state);
 });

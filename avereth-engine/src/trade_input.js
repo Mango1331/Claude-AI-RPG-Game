@@ -5,7 +5,7 @@ import { knownLabel, lookOf, truth } from './knowledge.js';
 import { visibleToPc } from './party_line.js';
 import { knownRole, knownSeller, visiblePeople } from './ui/model/visibility.js';
 import { bidSale, carriedObjects, heldUnits, pricePositions, offerLocationWhy, offerAvailability,
-    tradeTermsWhy, purchaseQuantityLimit, paidWorkLine, paidAgainWhy, claimAgainWhy } from './v4/trade.js';
+    tradeTermsWhy, purchaseQuantityLimit, paidWorkLine, paidAgainWhy, claimAgainWhy, paidServices } from './v4/trade.js';
 import { PLATE_ID } from './v4/guild.js';
 import { traderHere } from './v4/planner.js';
 import { knownPlace } from './v4/place_book.js';
@@ -121,13 +121,19 @@ export function bookOf(s, content) {
             rows.push({
                 ref: `${o.id}/${l.id}`, offer: o.id, line: l.id, party: o.seller ?? null, seller, side: o.bid ? 'sell' : 'buy',
                 what: l.what || l.object, object: l.object || null, qty, left, price, each: price !== null && qty ? price / qty : null,
-                key: l.key || wareKey(content, l.profile || l, { offer: o }) || null, src: l.src || (o.stock ? 'engine' : 'captured'),
+                key: l.key || wareKey(content, l.profile || l, { offer: o.id }) || null, src: l.src || (o.stock ? 'engine' : 'captured'),
                 stock: l.stock ?? null, terms: l.terms ?? 'firm', origin, canon: !!o.canon, gate: !!o.gate,
             });
         }
     };
     for (const o of openOffers(s).filter((x) => !offerAvailability(s, x))) add(o, 'stored');
     for (const p of tradePartners(s)) for (const o of counterOffers(s, content, p)) add(o, 'counter');
+    // User29 P11 (Stufe 3): eine bezahlte, noch nicht gegebene Behandlung ist eine eigene Zeile ihres Anbieters hier; ein trade
+    // darauf gibt sie (redeemTreatment), ohne erneut zu zahlen – keine Wortsuche nach der Behandlung
+    for (const p of tradePartners(s)) for (const x of paidServices(s, p).filter((y) => y.service === 'healing' && y.id && y.patient)) {
+        rows.push({ ref: `claim:${x.id}`, offer: x.offer, line: x.line.id, party: p, seller: personLabel(s, content, p), side: 'buy', what: x.line.what,
+            object: null, qty: 1, left: 1, price: 0, each: 0, key: null, src: 'engine', stock: null, terms: 'firm', origin: 'claim', canon: false, gate: false, claim: x.id });
+    }
     return rows;
 }
 
@@ -135,6 +141,7 @@ export function bookOf(s, content) {
 export function bookText(rows) {
     if (!rows.length) return 'BOOK: no open trade lines here';
     const part = (r) => {
+        if (r.claim) return `${r.ref} (${r.party}: ${r.seller} OWES Alaric: ${r.what}; paid already, given when he asks for it)`;
         const units = r.stock === 'ample' ? `${r.qty} on the shelf, more on request` : r.left < r.qty ? `${r.left} of ${r.qty} left` : r.qty > 1 ? `${r.qty} units` : '1 unit';
         const price = r.price === null ? 'price not named yet' : r.qty > 1 ? `${r.price} gold for ${r.qty} (${+(r.each).toFixed(2)} each)` : `${r.price} gold`;
         const firm = r.terms !== 'firm' ? '; price not binding yet' : '';

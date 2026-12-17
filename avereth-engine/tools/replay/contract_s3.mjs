@@ -90,6 +90,9 @@ function translateWith(c, book, state, content, all) {
         const words = typeof c.party_words === 'string' ? c.party_words.toLowerCase().trim() : '';
         const named = words ? cand.filter((r) => String(r.seller || '').toLowerCase().includes(words) || String(state?.entities?.[r.party]?.name || '').toLowerCase() === words) : [];
         if (named.length) cand = named;
+        // die Positionen, die sein Schritt wählte (Zeilen-IDs), wählen auch ohne genanntes Angebot
+        const chosen = Array.isArray(c.lines) && c.lines.length ? cand.filter((r) => c.lines.includes(r.line)) : [];
+        if (chosen.length) cand = chosen;
         const said = num(c.agreed_gold);
         const priced = said !== null ? cand.filter((r) => r.price === said) : [];
         if (priced.length) cand = priced;

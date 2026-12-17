@@ -138,17 +138,7 @@ test('.185 Z1.3 Rogue T42 (Stufe 3): a payment for the room is a payment card; n
 });
 
 // ------------------------------------------------------------------------------------------------ Z3.1 priced without offer
-test('.185 Z3.1 Rogue T38: "priced: true" with no offer asks the one repair for the seller\'s offer (or priced false); with the offer, or one open for it, no repair', () => {
-    const state = (decs, offers = {}) => ({ turn: 5, scene: { at: 'loc.inn', present: ['pc', 'npc.wren'] }, decisions: decs, offers, entities: { 'npc.wren': { kind: 'npc' } } });
-    const dec = { id: 'dec.t5.1', kind: 'purchase', what: 'stew and bread', seq: 1, turn: 5, at: 'loc.inn' };
-    const issues = (s, a) => parseExtraction(JSON.stringify(a), content.deltaVocab, {}, { 1: 'buy' }, { state: s, content }).issues.map((x) => x.why).filter((w) => /priced is true/.test(w));
-    const T38 = { scene: 'here', expected: { 1: { priced: true, taken_anyway: false } }, deltas: [] };
-    assert.deepEqual(issues(state([dec]), T38), ['expected.1.priced is true, but no offer reports that price: if this reply has the seller name one binding total in coin for stew and bread, report that offer (seller, lines with price_gold, said and pricing in the reply\'s own words); otherwise priced is false. Never make up an offer or a price']);
-    assert.deepEqual(issues(state([dec]), { ...T38, expected: { 1: { priced: false, taken_anyway: false } } }), []);
-    assert.deepEqual(issues(state([dec]), { ...T38, deltas: [{ seq: 1, type: 'offer', seller: 'npc.wren', lines: [LINE('stew and bread', 4, '4 gold the pair')] }] }), []);
-    assert.deepEqual(issues(state([dec], { 'offer.t3.1': { id: 'offer.t3.1', seller: 'npc.wren', at: 'loc.inn', status: 'open', lines: [LINE('stew and bread', 4, '4 gold')] } }), T38), [], 'an open offer for it: nothing to repair');
-    assert.deepEqual(issues(state([]), T38), [], 'no purchase of this turn');
-});
+// Handel Stufe 3: Test ".185 Z3.1 Rogue T38: "priced: true" with no offer asks the one repair for the seller's offer (or priced false); with the offer, or one open for it, no" entfernt – Stufe 3: kein Schritt fragt mehr eine Kaufantwort (R5); Antwortschema buy und Reparatur .185 Z3.1 aus extract.js entfernt
 
 // ------------------------------------------------------------------------------------------------ Z3.3 Guild bunk
 test('.185 Z3.3 Mage T23: the Guild clerk\'s bunk "for traveling members" is an ordinary offer (.184: guild_canon_price); fees and documents stay the engine\'s', () => {

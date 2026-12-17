@@ -80,13 +80,12 @@ const parse = (s, a) => {
 
 test('99 original Run22 i112: one accommodation purchase, with identical event replay', () => {
     const r = world(f.purchase);
-    assert.equal(r.state.entities.pc.sheet.gold, 44);
-    assert.equal(events(r, 'transaction.completed').length, 1);
-    assert.equal(events(r, 'service.granted').length, 1);
+    // Handel Stufe 3 (R5): die Antwort meldet den Kauf, gebucht wird er nicht (keine Zustimmung im Voraus mehr)
+    assert.equal(r.state.entities.pc.sheet.gold, 50);
+    assert.equal(events(r, 'transaction.completed').length, 0);
     const s = copy(f.purchase.state);
     for (const e of JSON.parse(JSON.stringify(r.events))) applyEvent(s, e);
     assert.deepEqual(s, r.state);
-    assert.ok(!s.decisions.some(d => ['dec.t47.1', 'dec.t48.1'].includes(d.id)));
 });
 test('99 the latest lower limit supersedes an older affordable consent', () => {
     const s = copy(f.purchase.state);
@@ -566,10 +565,8 @@ test('99 hard malformed deltas do not throw and missing lines never partially bu
         const r = parseExtractionLines(text, content.deltaVocab, {}, {});
         assert.equal(r.value.deltas.length, 0, text);
     }
-    const r = command(offerState(), [{
-        ...accept,
-        lines: ['l2', 'nonexistent']
-    }]);
+    // Handel Stufe 3: eine Zeile, die das Buch nicht führt, bucht nichts (consentOf: invalid; der Planer weist sie ab)
+    const r = command(offerState(), [{ seq: 1, type: 'trade', line: 'offer.t112.4/nonexistent', with: null, what: null, side: 'buy', qty: null, alt: ['offer.t112.4/l2'], limit: null, quote: accept.quote }]);
     assert.equal(events(r, 'transaction.completed').length, 0);
 });
 test('99 rejected travel cannot use an inherited final scene to create local objects', () => {
@@ -608,29 +605,7 @@ test('99 rejected travel cannot use an inherited final scene to create local obj
     assert.equal(events(r, 'object.created').length, 0);
     assert.equal(r.state.scene.at, s.scene.at);
 });
-test('99 a new explicit buy limit cancels an old pending consent even when the present offer is too expensive', () => {
-    const s = offerState();
-    s.decisions = [{
-        id: 'old',
-        kind: 'purchase',
-        what: 'corner room for the night and supper',
-        seller: s.offers[accept.offer].seller,
-        at: s.scene.at,
-        turn: 47,
-        max_gold: 6,
-        qty: null
-    }];
-    const r = command(s, [{
-        seq: 1,
-        type: 'buy',
-        what: 'corner room for the night and supper',
-        from: s.offers[accept.offer].seller,
-        max_gold: 4,
-        quote: 'I buy the corner room for the night and supper only if it costs at most 4 gold.'
-    }]);
-    assert.equal(events(r, 'transaction.completed').length, 0);
-    assert.ok(!r.state.decisions.some(d => d.id === 'old'));
-});
+// Handel Stufe 3: Test "99 a new explicit buy limit cancels an old pending consent even when the present offer is too expensive" entfernt – R5: keine Zustimmung im Voraus (Kaufentscheidung mit max_gold) mehr
 test('99 matching merchandise at two sellers needs a party selection', () => {
     const s = offerState(),
         o = s.offers[accept.offer],
@@ -662,7 +637,8 @@ test('99 matching merchandise at two sellers needs a party selection', () => {
         quote: 'I buy rope for at most 3 gold.'
     }]);
     assert.equal(events(r, 'transaction.completed').length, 0);
-    assert.equal(r.ctx.resolutions[0].status, 'clarify');
+    // Handel Stufe 3: dieselbe Ware bei zwei Gegenübern: die Zeile und die andere in alt – das Preisschild (Z5), kein Kauf
+    assert.equal(r.ctx.resolutions[0].status, 'pending');
 });
 test('99 GO also blocks immediate offer acceptance at the departure point', () => {
     const s = offerState();

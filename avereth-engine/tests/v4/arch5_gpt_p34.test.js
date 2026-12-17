@@ -25,6 +25,7 @@ import { paidHereTexts } from '../../src/v4/catalog.js';
 import path from 'node:path';
 import { ROOT } from '../helpers.js';
 import { Chat4 } from './harness.js';
+import { bookOf } from '../../src/trade_input.js';
 import { processReplyAny, runExtraction, readableAnswer } from '../../src/v4/runtime.js';
 import { replyHints, hintPanelLines } from '../../src/v4/reply_hints.js';
 
@@ -158,57 +159,51 @@ test('GPT-P34-02 the stall\'s offer: the reply of message 46 names the fish stew
     assert.deepEqual(state.offers['offer.t46.2'].lines.map((l) => l.what), ['barley soup'], 'the recorded A0 prefix (A0 refused the line)');
 });
 
-test('GPT-P34-02 Original #24 on the stored offer: order and coin in one message buy the two stews at once; chained #25 pays nothing twice', () => {
+// Handel Stufe 3 (cmd-2.0): der Planer schreibt trade auf die Fischzeile des Buchs; Menge, Frage, genannter Betrag und Kasse
+// prüft consentOf. Die alten Wortregeln für "two fish stews" (Menge aus dem Namen, Zahlung für die Ware) entfallen.
+const fishRow = (s) => bookOf(s, content).find((r) => r.what === 'fish stew');
+const fishTrade = (s, quote, more = {}) => ({ seq: 1, type: 'trade', line: fishRow(s).ref, with: STALL, what: 'two fish stews', side: 'buy', qty: 2, alt: [], limit: null, quote, ...more });
+test('GPT-P34-02 Original #24 on the stored offer (Stufe 3): the order asked as a question is the price tag for exactly the two stews; #25 pays it once', () => {
     const { state, u, input, reply } = soup();
     const s = withFishLine(state);
-    const plan = planOf(input);
-    assert.deepEqual(plan.map((c) => c.type), ['buy', 'give']);
-    assert.equal(plan[0].what, 'two fish stews'); assert.equal(plan[0].max_gold, null);
-    const t = playerTurnV4(structuredClone(s), content, input.mes, { c: true, commands: plan, msg: u });
-    assert.equal(resolution(t, 1).status, 'resolved', 'until GPT-P34-02: "two" was read as a word of the goods (no line), then a question, then one bowl of stock');
-    assert.equal(coin(t.state), coin(s) - 6);
+    const t = playerTurnV4(structuredClone(s), content, input.mes, { c: true, commands: [fishTrade(s, "Two fish stews — that's 6 gold up front, yes?")], msg: u });
+    assert.deepEqual([resolution(t, 1).status, resolution(t, 1).reason], ['pending', 'price tag']);
+    assert.match(t.outcome.actions[0], /buy 2 fish stew \(6 gold\) from the merchant for 6 gold/);
+    assert.equal(coin(t.state), coin(s));
     const r = replyTurnV4(t.state, content, rec(reply).extraction.raw, { msg: u + 1, prose: reply.mes });
-    assert.equal(coin(r.state), coin(s) - 6, 'the recorded answer books nothing more');
-    // chained: "6 gold for the two fish stews, as you say." I count 6 gold into her palm — no second purchase
+    assert.equal(coin(r.state), coin(s), 'the recorded answer books nothing');
+    // chained: "6 gold for the two fish stews, as you say." I count 6 gold into her palm — the two stews, once
     const f = soup(true);
-    const ft = playerTurnV4(structuredClone(r.state), content, f.input.mes, { c: true, commands: planOf(f.input), msg: f.u });
-    assert.equal(coin(ft.state), coin(s) - 6, 'the repeated payment books no second 6 gold');
-    assert.notEqual(resolution(ft, 1).status, 'resolved');
+    const ft = playerTurnV4(structuredClone(r.state), content, f.input.mes, { c: true, commands: [fishTrade(s, '6 gold for the two fish stews, as you say.')], msg: f.u });
+    assert.equal(coin(ft.state), coin(s) - 6);
+    assert.equal(resolution(ft, 1).status, 'resolved');
 });
 
-test('GPT-P34-02 counter-cases: combined buy and pay, a payment for the goods, too little coin, another amount, a question, a later hand-over', () => {
+test('GPT-P34-02 counter-cases (Stufe 3): trade and its coin, another amount, too little coin, a question, a later hand-over', () => {
     const { state, u } = soup();
     const s = withFishLine(state);
-    const pay = { seq: 2, type: 'pay', to: STALL, amount_gold: 6, for: 'two fish stews', money: { quote: '6 gold' }, recipient_quote: null, needs: 1, quote: 'count 6 gold into her palm' };
-    // buy and pay steps of one message are one transaction
-    let t = playerTurnV4(structuredClone(s), content, 'I buy two fish stews and count 6 gold into her palm', { c: true, commands: [fishBuy('I buy two fish stews'), pay], msg: u });
+    // the trade and the coin he counts out in one message are one transaction
+    const pay = { seq: 2, type: 'pay', to: STALL, gold: 6, for: null, quote: 'count 6 gold into her palm' };
+    let t = playerTurnV4(structuredClone(s), content, 'I buy two fish stews and count 6 gold into her palm', { c: true, commands: [fishTrade(s, 'I buy two fish stews'), pay], msg: u });
     assert.equal(coin(t.state), coin(s) - 6);
-    assert.equal(resolution(t, 2).status, 'resolved');
-    assert.ok(!t.state.decisions.some((d) => d.kind === 'payment'), 'no second payment card');
-    // a payment for the goods alone buys as many as it names, at the stored price
-    t = playerTurnV4(structuredClone(s), content, 'I pay her 6 gold for two fish stews', { c: true, commands: [{ ...pay, seq: 1, needs: undefined, quote: 'I pay her 6 gold for two fish stews' }], msg: u });
-    assert.equal(coin(t.state), coin(s) - 6);
-    const again = playerTurnV4(structuredClone(t.state), content, 'I pay her 6 gold for two fish stews', { c: true, commands: [{ ...pay, seq: 1, needs: undefined, quote: 'I pay her 6 gold for two fish stews' }], msg: u + 2 });
-    assert.equal(coin(again.state), coin(t.state), 'paid again in words: a card at most, nothing booked');
-    t = playerTurnV4(structuredClone(s), content, 'I pay her 3 gold for two fish stews', { c: true, commands: [{ ...pay, seq: 1, needs: undefined, amount_gold: 3, money: { quote: '3 gold' }, quote: 'I pay her 3 gold for two fish stews' }], msg: u });
+    assert.ok(!t.state.decisions.some((d) => d.kind === 'payment' && d.status === 'open'), 'no second payment card');
+    // three gold for two stews of three each: the named amount does not fit, a price tag, nothing booked
+    t = playerTurnV4(structuredClone(s), content, 'I pay her 3 gold for two fish stews', { c: true, commands: [fishTrade(s, 'I pay her 3 gold for two fish stews')], msg: u });
     assert.equal(coin(t.state), coin(s), 'three gold for two stews of three each buys nothing');
     // too little coin
     const poor = structuredClone(s); poor.entities.pc.sheet.gold = 4;
-    t = playerTurnV4(poor, content, '"Two fish stews — that\'s 6 gold up front, yes?" I hand her the coins.', { c: true, commands: [fishBuy('Two fish stews — that\'s 6 gold up front, yes?')], msg: u });
-    assert.equal(coin(t.state), 4); assert.equal(resolution(t, 1).reason, 'not enough coin');
+    t = playerTurnV4(poor, content, 'I buy two fish stews and hand her the coins.', { c: true, commands: [fishTrade(s, 'I buy two fish stews and hand her the coins')], msg: u });
+    assert.equal(coin(t.state), 4); assert.equal(resolution(t, 1).status, 'refused');
     // another amount than the stored total, a question alone, a hand-over he only promises
     for (const [text, quote] of [
         ['"Two fish stews — that\'s 5 gold up front, yes?" I hand her the coins.', 'Two fish stews — that\'s 5 gold up front, yes?'],
         ['"Two fish stews — how much?"', 'Two fish stews — how much?'],
         ['"Two fish stews — that\'s 6 gold up front, yes?" I will hand her the coins later.', 'Two fish stews — that\'s 6 gold up front, yes?'],
     ]) {
-        t = playerTurnV4(structuredClone(s), content, text, { c: true, commands: [fishBuy(quote)], msg: u });
+        t = playerTurnV4(structuredClone(s), content, text, { c: true, commands: [fishTrade(s, quote)], msg: u });
         assert.equal(coin(t.state), coin(s), text);
         assert.notEqual(resolution(t, 1).status, 'resolved', text);
     }
-    // a count joined to its word is part of the name: "two-handed" is no quantity
-    t = playerTurnV4(structuredClone(s), content, 'I buy a two-handed fish stew', { c: true, commands: [{ ...fishBuy('I buy a two-handed fish stew'), what: 'two-handed fish stew', qty: null }], msg: u });
-    assert.equal(coin(t.state), coin(s));
 });
 
 test('GPT-P34-02 on the recorded A0 prefix (no fish stew line): nothing is bought in #24; #25 leaves a payment card, as recorded', () => {
@@ -313,9 +308,8 @@ const W = (what, price_gold, said, more = {}) => ({ what, kind: 'goods', service
 const shown = (lineList, prose, s = forge()) => applyWorld(structuredClone(s), content, { scene: 'here', expected: {}, deltas: [{ seq: 1, type: 'offer', seller: TAM, lines: lineList }] }, { msg: 700, prose });
 const tamLine = (w) => Object.values(w.state.offers).filter((o) => o.status === 'open' && o.seller === TAM && !o.bid).at(-1)?.lines[0];
 const standard = (base, quality) => gearOfferProfile(content, { what: `${quality} ${base}`, base, quality });
-function buyIt(s, line) {
+function buyIt(s, line, quote = 'I buy it.') {
     const o = Object.values(s.offers).find((x) => x.lines.includes(line)) || Object.values(s.offers).find((x) => x.lines.some((l) => l.id === line.id && l.what === line.what));
-    const quote = 'I buy it.';
     const g = guardCommands(quote, [{ seq: 1, type: 'offer.accept', offer: o.id, lines: [line.id], qty: null, quote }], guardContext(s, content, buildCatalog(s, content, { known: true, c: true })));
     const events = [];
     resolveCommands(s, content, g.kept, (e) => { events.push(e); applyEvent(s, e); }, { c: true, msg: 701, text: quote });
@@ -336,7 +330,10 @@ test('GPT-P34-04 b19-warrior #112: a standard longsword the report gives without
     assert.equal(a.evidence.reason, 'engine_price');
     // bought at the market price, never at the story's
     const s = structuredClone(bare.state);
-    assert.deepEqual(buyIt(s, a), [-80]);
+    // Handel Stufe 3: "I buy it." nach der erzählten 10 ist das Preisschild zu 80 (Z3), nichts gebucht; seine Worte mit dem
+    // Marktpreis kaufen zu 80
+    assert.deepEqual(buyIt(structuredClone(s), a), []);
+    assert.deepEqual(buyIt(s, a, 'I buy it for 80 gold.'), [-80]);
     // no quality word: the market's standard quality; a base given and the same name: the same ware
     for (const [what, more] of [['longsword', {}], ['a longsword', { base: 'longsword' }], ['common F-Rank longsword', {}]]) {
         const l = tamLine(shown([W(what, 10, '10 gold')], `"${what}, 10 gold."`));
@@ -513,6 +510,7 @@ async function readBy(g, prose, answers) {
 }
 const BED_LINE = '{"type":"offer","seller":"npc.guild_clerk","lines":[{"what":"bed in the Guild dormitory","kind":"service","service":"lodging","qty":1,"price_gold":4,"said":"4 gold","effect":null,"teaches":null,"equipment":null,"base":null,"quality":null,"phase":"firm","condition":null,"pricing":{"basis":"total","quote":"4 gold"}}]}';
 const clerkOffer = (g) => Object.values(g.state().offers).find((o) => o.seller === 'npc.guild_clerk' && o.lines.some((l) => l.what === 'bed in the Guild dormitory'));
+const WAIT_ASK = ['I wait at the desk for half an hour.', [{ seq: 1, type: 'activity', kind: 'wait', what: 'wait at the desk', minutes: 30, until: null, quote: 'I wait at the desk for half an hour' }]];
 const BED_ASK = ["I'll take a bed if it's no more than 6 gold.", [{ seq: 1, type: 'buy', what: 'a bed for the night', from: null, qty: null, max_gold: 6, any_price: false, quote: "I'll take a bed if it's no more than 6 gold" }]];
 
 test('GPT-P34-06 a report of nothing is its explicit line; an empty answer is none: an ordinary scene, a new person met, a desk-only step', async () => {
@@ -544,9 +542,10 @@ test('GPT-P34-06 a report of nothing is its explicit line; an empty answer is no
 });
 
 test('GPT-P34-06 an answer line a step asks that is left out, or an answer cut at the token limit, marks the takeover incomplete', async () => {
-    // world lines, no answer line for his buy: applied as far as it goes, incomplete (until GPT-P34-06: complete)
+    // world lines, no answer line for his wait: applied as far as it goes, incomplete (until GPT-P34-06: complete). Handel Stufe 3:
+    // seine Kaufanfrage fragt keine Antwortzeile mehr (R5), der Schritt mit Pflichtantwort ist hier ein Warten
     let g = await atHall();
-    await g.player(...BED_ASK);
+    await g.player(...WAIT_ASK);
     const nol = await readBy(g, '"A bed? 4 gold," says the clerk.', [BED_LINE]);
     assert.deepEqual(nol.calls, ['extract'], 'no further call: the answer had a usable line');
     assert.equal(nol.r.extraction.status, 'applied');
@@ -556,8 +555,8 @@ test('GPT-P34-06 an answer line a step asks that is left out, or an answer cut a
     assert.match(nol.panel, /WORLD TAKEOVER INCOMPLETE — the answer line for step 1 is missing/);
     // complete lines, but the call stopped at the token limit: what came may not be all
     g = await atHall();
-    await g.player(...BED_ASK);
-    const cut = await readBy(g, '"A bed? 4 gold," says the clerk.', [{ content: `${BED_LINE}\n{"type":"answer","step":"1","priced":true,"taken_anyway":false}`, finish_reason: 'length' }]);
+    await g.player(...WAIT_ASK);
+    const cut = await readBy(g, '"A bed? 4 gold," says the clerk.', [{ content: `${BED_LINE}\n{"type":"answer","step":"1","minutes":30,"done":true}`, finish_reason: 'length' }]);
     assert.deepEqual([cut.r.extraction.status, cut.r.extraction.partial, cut.r.extraction.cut], ['applied', true, true]);
     assert.ok(clerkOffer(g), 'its complete lines are applied');
     assert.match(cut.panel, /WORLD TAKEOVER INCOMPLETE — the report broke off at the length limit/);

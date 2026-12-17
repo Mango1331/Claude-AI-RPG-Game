@@ -45,6 +45,8 @@ export function consentOf(s, commands, { book, recent = '' }) {
         if (c.line === null || c.line === undefined) { verdicts.set(c.seq, { action: 'request' }); continue; }
         const row = book.find((r) => r.ref === c.line);
         if (!row) { verdicts.set(c.seq, { action: 'invalid' }); continue; }
+        // eine bezahlte Behandlung, die er einfordert: nichts zu zahlen, nichts zu prüfen (der Handler gibt sie oder sagt warum nicht)
+        if (row.claim) { verdicts.set(c.seq, { action: 'claim', row }); continue; }
         const party = row.party || row.seller;
         if (!baskets.has(party)) baskets.set(party, { party, items: [] });
         baskets.get(party).items.push({ c, row });

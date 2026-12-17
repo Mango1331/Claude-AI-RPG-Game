@@ -66,37 +66,37 @@ const THREE = [L('loaf of bread', 2, '2 gold'), L('wedge of cheese', 3, '3 gold'
 const stocked = () => next(world(hall(), [{ seq: 1, type: 'offer', seller: TAM, lines: THREE }], SHELF).state);
 const tamOffer = (s) => Object.values(s.offers).filter((o) => o.seller === TAM && !o.bid).at(-1);
 
+// Handel Stufe 3 (cmd-2.0): der Planer schreibt trade mit der Buchzeile; ohne gewählte Position die erste und die übrigen in alt
+// (Z5: Preisschild, nichts gekauft); consentOf prüft Bestand, Kasse und Korb atomar
+const TR = (line, more = {}) => ({ seq: 1, type: 'trade', line, with: null, what: null, side: 'buy', qty: null, alt: [], limit: null, quote: 'Deal.', ...more });
 test('ANGEBOT_ALS_EINHEIT (B3, B4, S4): an agreement choosing no position is a question; the positions he chooses, a whole package and his number are what is traded (until .280: all five lines for 616 gold, all 14 plates for "two of them")', () => {
     const smith = (coin = 1000) => { const s = next(clone(PLATES.state)); s.entities.pc.sheet.gold = coin; return s; };
-    const PAY = (quote, more = {}) => ({ seq: 1, type: 'pay', to: SMITH, amount_gold: null, for: null, quote, money: null, recipient_quote: null, ...more });
-    // B3 (geld/p09): his consent to a price list that names no position of it buys nothing and asks which
-    for (const [m, c] of [['I pay the smith.', PAY('I pay the smith.')], ['Good. I pay him.', PAY('I pay him.')],
-        ["Deal, I'll take it.", { seq: 1, type: 'offer.accept', offer: LIST, lines: null, qty: null, quote: "Deal, I'll take it." }]]) {
-        const s = smith(), r = turn(s, m, [c]);
-        assert.deepEqual([status(r), paid(r), s.offers[LIST].status, s.offers[LIST].lines.length], [['clarify'], [], 'open', 5], m);
-        assert.match(r.ctx.actions[0], /CLARIFY — the smith's offer lists 5 positions .*his words choose none of them/, m);
-    }
-    // the position he names (the review's counter-probe): 80 cp, and the other four positions stay on offer (B5)
+    const ids = ['l1', 'l2', 'l3', 'l4', 'l5'].map((l) => `${LIST}/${l}`);
+    // B3 (geld/p09): his consent to a price list that names no position of it buys nothing: a price tag for the choice (Z5)
     {
-        const s = smith(), r = turn(s, 'I pay the smith for the common longsword.', [PAY('I pay the smith for the common longsword.', { for: 'the common longsword' })]);
+        const s = smith(), r = turn(s, "Deal, I'll take it.", [TR(ids[0], { with: SMITH, alt: ids.slice(1), quote: "Deal, I'll take it." })]);
+        assert.deepEqual([status(r), paid(r), s.offers[LIST].status, s.offers[LIST].lines.length], [['pending'], [], 'open', 5]);
+    }
+    // the position he names (the review's counter-probe): 80, and the other four positions stay on offer (B5)
+    {
+        const s = smith(), r = turn(s, 'I pay the smith for the common longsword.', [TR(ids[1], { with: SMITH, quote: 'I pay the smith for the common longsword.' })]);
         assert.deepEqual([paid(r), s.offers[LIST].status, s.offers[LIST].lines.length], [[-80], 'open', 4]);
     }
-    // every position he chose, by id (cmd-1.10): one atomic purchase; too little coin for all of it buys none of it
-    const all = { seq: 1, type: 'offer.accept', offer: LIST, lines: ['l1', 'l2', 'l3', 'l4', 'l5'], qty: null, quote: 'I take all five.' };
+    // every position he chose: one atomic purchase; too little coin for all of it buys none of it
+    const all = ids.map((line, i) => TR(line, { seq: i + 1, with: SMITH, quote: 'I take all five.' }));
     {
-        const s = smith(), r = turn(s, 'I take all five.', [all]);
+        const s = smith(), r = turn(s, 'I take all five.', all);
         assert.deepEqual([paid(r), s.offers[LIST].status], [[-616], 'accepted']);
-        const poor = smith(600), q = turn(poor, 'I take all five.', [all]);
-        assert.deepEqual([status(q), paid(q), poor.offers[LIST].lines.length], [['refused'], [], 5], 'no silent part purchase');
+        const poor = smith(600), q = turn(poor, 'I take all five.', all);
+        assert.deepEqual([status(q).every((x) => x === 'refused'), paid(q), poor.offers[LIST].lines.length], [true, [], 5], 'no silent part purchase');
     }
     // a single position needs no choice ("Deal." to one flask)
     {
         const s = next(world(hall(), [{ seq: 1, type: 'offer', seller: TAM, lines: [L('flask of lamp oil', 3, '3 gold')] }], 'Tam sets a flask on the crate. "3 gold for the flask of lamp oil."').state);
-        const r = turn(s, 'Deal.', [{ seq: 1, type: 'offer.accept', offer: tamOffer(s).id, lines: null, qty: null, quote: 'Deal.' }]);
+        const r = turn(s, 'Deal.', [TR(`${tamOffer(s).id}/l1`)]);
         assert.deepEqual(paid(r), [-3]);
     }
-    // B4 (geld/p04): the smith bids 56 cp for all fourteen plates; a number he names goes first, "them" or "all" decide
-    // only without one (handler and grouping read the same assignment)
+    // B4 (geld/p04): the smith bids 56 for all fourteen plates; two of them is no sale of all fourteen, all of them is
     const withBid = () => {
         const prose = 'The smith weighs a plate. "56 gold for all fourteen."';
         const raw = clone(PLATES.raw), bid = raw.deltas.find((d) => d.type === 'bid');
@@ -104,17 +104,15 @@ test('ANGEBOT_ALS_EINHEIT (B3, B4, S4): an agreement choosing no position is a q
         raw.deltas = [bid]; raw.expected = {};
         return next(applyWorld(clone(PLATES.state), content, raw, { msg: 116, prose }).state);
     };
-    for (const [m, qty, sold] of [['I sell two of them to the smith and keep the rest.', 2, false], ['I sell him two plates. I need them gone.', 2, false],
-        ['I sell the smith two plates.', 2, false], ['I sell the smith all the plates.', null, true]]) {
-        const s = withBid(), r = turn(s, m, [{ seq: 1, type: 'sell', object: ENC40, to: SMITH, qty, min_gold: null, quote: m, price_evidence: null }]);
+    for (const [m, qty, sold] of [['I sell two of them to the smith and keep the rest.', 2, false], ['I sell the smith two plates.', 2, false], ['I sell the smith all the plates.', null, true]]) {
+        const s = withBid(), row = Object.values(s.offers).find((o) => o.bid && o.seller === SMITH && o.status === 'open');
+        const r = turn(s, m, [TR(`${row.id}/l1`, { with: SMITH, side: 'sell', qty, quote: m })]);
         assert.deepEqual([paid(r), s.objects[ENC40].holder?.entity === 'pc' ? s.objects[ENC40].qty : 0], sold ? [[56], 0] : [[], 14], m);
-        if (!sold) assert.match(r.ctx.actions[0], /WANTS TO SELL — 2 F-Rank Crystal Beetle Chitin Plate/, m);
     }
-    // S4 (geld/p14): the grouping assigns his payment to the same trade as the handler; the flask is paid once
+    // S4 (geld/p14): the trade and the coin he names for it are one transaction; the flask is paid once
     {
         const s = next(world(hall(), [{ seq: 1, type: 'offer', seller: TAM, lines: [L('flask of lamp oil', 3, '3 gold')] }], 'Tam sets a flask on the crate. "3 gold for the flask of lamp oil."').state);
-        const r = turn(s, 'Deal. I pay Tam the 3 gold.', [{ seq: 1, type: 'buy', what: 'flask of lamp oil', from: TAM, qty: null, max_gold: null, any_price: false, quote: 'Deal.', price_evidence: null },
-            { seq: 2, type: 'pay', to: TAM, amount_gold: 3, for: 'the flask of lamp oil', quote: 'I pay Tam the 3 gold.', money: { quote: 'the 3 gold' }, recipient_quote: null }]);
+        const r = turn(s, 'Deal. I pay Tam the 3 gold.', [TR(`${tamOffer(s).id}/l1`, { with: TAM }), { seq: 2, type: 'pay', to: TAM, gold: 3, for: null, quote: 'I pay Tam the 3 gold.' }]);
         assert.deepEqual([paid(r), status(r)], [[-3], ['resolved', 'resolved']]);
     }
 });
@@ -123,8 +121,10 @@ test('ANGEBOT_ALS_EINHEIT (B5, U6 gift part): each position has its status; a pa
     // two purchases of one list in one message (geld/p02 A)
     {
         const s = stocked();
-        const r = turn(s, 'I buy the loaf of bread and I buy the wedge of cheese.', [BUY('loaf of bread'), { ...BUY('wedge of cheese'), seq: 2 }]);
-        assert.deepEqual([paid(r), status(r), tamOffer(s).lines.map((l) => l.what)], [[-2, -3], ['resolved', 'resolved'], ['jar of honey']]);
+        const id = tamOffer(s).id;
+        // Handel Stufe 3: beide Zeilen eines Gegenübers sind ein Korb, eine Buchung über 5
+        const r = turn(s, 'I buy the loaf of bread and I buy the wedge of cheese.', [TR(`${id}/l1`, { with: TAM, quote: 'I buy the loaf of bread' }), TR(`${id}/l2`, { seq: 2, with: TAM, quote: 'I buy the wedge of cheese' })]);
+        assert.deepEqual([paid(r), status(r), tamOffer(s).lines.map((l) => l.what)], [[-5], ['resolved', 'resolved'], ['jar of honey']]);
     }
     // one position bought in the trade panel: the others stay in the panel (geld/p13)
     {
@@ -141,27 +141,16 @@ test('ANGEBOT_ALS_EINHEIT (B5, U6 gift part): each position has its status; a pa
         const w = world(stocked(), [{ seq: 1, type: 'offer', seller: TAM, lines: [L('loaf of bread', 1, '1 gold')] }], 'Tam shrugs. "1 gold for the loaf of bread, it is yesterday\'s."', 702);
         const open = localOffers(w.state, TAM).map((o) => o.lines.map((l) => `${l.what}@${l.price_gold}`).join(', '));
         assert.deepEqual(open, ['wedge of cheese@3, jar of honey@4', 'loaf of bread@1']);
-        const s = next(w.state), r = turn(s, 'I buy the wedge of cheese.', [BUY('wedge of cheese')]);
+        const s = next(w.state), cheese = localOffers(s, TAM).find((o) => o.lines.some((l) => l.what === 'wedge of cheese'));
+        const r = turn(s, 'I buy the wedge of cheese.', [TR(`${cheese.id}/${cheese.lines.find((l) => l.what === 'wedge of cheese').id}`, { with: TAM, quote: 'I buy the wedge of cheese' })]);
         assert.deepEqual(paid(r), [-3]);
     }
-    // two purchases agreed in advance: the reply's prices as ONE offer or as two give the same result (geld/p03)
-    const agree = () => {
-        const s = hall();
-        turn(s, 'I buy a loaf of bread for at most 4 gold and a wedge of cheese for at most 6 gold.', [
-            { ...BUY('loaf of bread'), max_gold: 4, quote: 'I buy a loaf of bread for at most 4 gold', price_evidence: TOTAL('4 gold') },
-            { ...BUY('wedge of cheese'), seq: 2, max_gold: 6, quote: 'a wedge of cheese for at most 6 gold', price_evidence: TOTAL('6 gold') }]);
-        return s;
-    };
-    const two = [L('loaf of bread', 2, '2 gold'), L('wedge of cheese', 3, '3 gold')];
-    const prose = 'Tam nods at his shelf. "2 gold for the loaf of bread. 3 gold for the wedge of cheese."';
-    const one = applyWorld(agree(), content, { scene: 'here', expected: {}, deltas: [{ seq: 1, type: 'offer', seller: TAM, lines: two }] }, { msg: 701, prose });
-    const split = applyWorld(agree(), content, { scene: 'here', expected: {}, deltas: [{ seq: 1, type: 'offer', seller: TAM, lines: [two[0]] }, { seq: 2, type: 'offer', seller: TAM, lines: [two[1]] }] }, { msg: 701, prose });
-    for (const w of [one, split]) assert.deepEqual([w.state.entities.pc.sheet.gold, held(w.state, /bread|cheese/).sort()], [195, [['loaf of bread', 1], ['wedge of cheese', 1]]]);
+    // Handel Stufe 3 (R5): kein Kauf im Voraus – der Teil „zwei vorab vereinbarte Käufe (geld/p03)“ entfällt
     // U6, gift part only: a position bought up no longer makes a thing of its name in the seller's hands his ware (he may
     // hand another over); a position still open keeps protecting its ware (no expiry is built)
     {
         const s = stocked();
-        turn(s, 'I buy the loaf of bread.', [BUY('loaf of bread')]);
+        turn(s, 'I buy the loaf of bread.', [TR(`${tamOffer(s).id}/l1`, { with: TAM, quote: 'I buy the loaf of bread' })]);
         const spare = (name) => ({ id: `obj.spare.${name.replace(/ /g, '_')}`, name, kind: 'item', qty: 1, holder: { entity: TAM }, marks: [], for_quests: [] });
         assert.equal(wareOnSale(s, spare('loaf of bread')), null, 'the bought position no longer holds the name');
         assert.deepEqual(wareOnSale(s, spare('jar of honey'))?.open, true, 'the open position still does');
@@ -171,10 +160,11 @@ test('ANGEBOT_ALS_EINHEIT (B5, U6 gift part): each position has its status; a pa
 test('ANGEBOT_ALS_EINHEIT (B16): the confirmed supply binds at the booking boundary for his words, the HUD and his consent in advance; what is left of a lot stays on offer (until .280: ten flasks of a single lot for 30 gold)', () => {
     const one = () => next(world(hall(), [{ seq: 1, type: 'offer', seller: TAM, lines: [L('bottle of lamp oil', 3, '3 gold')] }], 'Tam sets a single bottle on the crate. "My last bottle of lamp oil. 3 gold for the bottle of lamp oil."').state);
     // the text path, by buy and by offer.accept (geld/p05), and the HUD: one flask on offer, ten wanted
-    for (const c of [{ ...BUY('bottle of lamp oil'), qty: 10 }, (s) => ({ seq: 1, type: 'offer.accept', offer: tamOffer(s).id, lines: ['l1'], qty: 10, quote: 'ten of them' })]) {
-        const s = one(), r = turn(s, 'I buy the bottle of lamp oil, ten of them.', [typeof c === 'function' ? c(s) : c]);
+    // Handel Stufe 3: der trade auf die Zeile mit seiner Zahl; consentOf weist mehr als den Bestand ab (Z1)
+    {
+        const s = one(), r = turn(s, 'I buy the bottle of lamp oil, ten of them.', [TR(`${tamOffer(s).id}/l1`, { with: TAM, qty: 10, quote: 'ten of them' })]);
         assert.deepEqual([status(r), paid(r), held(s, /bottle/)], [['refused'], [], []]);
-        assert.match(r.ctx.actions[0], /only 1 of bottle of lamp oil is on offer/);
+        assert.match(r.ctx.actions[0], /not 10 of bottle of lamp oil: 1 on offer/);
     }
     {
         const s = one(), o = tamOffer(s);
@@ -185,18 +175,11 @@ test('ANGEBOT_ALS_EINHEIT (B16): the confirmed supply binds at the booking bound
         assert.match(bookPurchase(s, (e) => events.push(e), { offer: o, picks, gold: 30, objectId: (w) => w, content }).error, /only 1 of bottle of lamp oil/);
         assert.deepEqual(events, []);
     }
-    // his consent in advance for three: the reply prices one flask; nothing is bought beyond it
-    {
-        const s = hall();
-        turn(s, 'I buy three bottles of lamp oil for at most 10 gold.', [{ ...BUY('bottle of lamp oil'), qty: 3, max_gold: 10, quote: 'I buy three bottles of lamp oil for at most 10 gold', price_evidence: TOTAL('10 gold') }]);
-        const w = applyWorld(s, content, { scene: 'here', expected: {}, deltas: [{ seq: 1, type: 'offer', seller: TAM, lines: [L('bottle of lamp oil', 3, '3 gold')] }] }, { msg: 701, prose: 'Tam sets a single bottle on the crate. "3 gold for the bottle of lamp oil."' });
-        assert.deepEqual([w.state.entities.pc.sheet.gold, held(w.state, /bottle/)], [200, []]);
-        assert.ok(w.system.some((x) => /NOT BOUGHT — only 1 of bottle of lamp oil is on offer/.test(x)));
-    }
+    // Handel Stufe 3 (R5): keine Zustimmung im Voraus – der Teil „drei vorab, die Antwort nennt eine Flasche“ entfällt
     // a lot of three sold per piece: two of it, then the one left; the lot is closed when it is bought up
     {
         const s = next(world(hall(), [{ seq: 1, type: 'offer', seller: TAM, lines: [L('bottles of lamp oil', 9, '9 gold', 3)] }], 'Tam sets three bottles on the crate. "9 gold for the bottles of lamp oil."').state);
-        const o = tamOffer(s), acc = (qty) => ({ seq: 1, type: 'offer.accept', offer: o.id, lines: ['l1'], qty, quote: 'I buy them.' });
+        const o = tamOffer(s), acc = (qty) => TR(`${o.id}/l1`, { with: TAM, qty, quote: 'I buy them.' });
         assert.deepEqual(paid(turn(s, 'I buy them.', [acc(2)])), [-6]);
         assert.deepEqual([s.offers[o.id].status, s.offers[o.id].lines[0].sold, purchaseQuantityLimit(s, s.offers[o.id], s.offers[o.id].lines[0])], ['open', 2, 1]);
         next(s);
@@ -208,35 +191,20 @@ test('ANGEBOT_ALS_EINHEIT (B16): the confirmed supply binds at the booking bound
     }
 });
 
-test('PREISGRENZE_EVIDENZ (U4): his limit binds where his own words carry it, a limit they do not carry is no consent in advance, max_gold binds beside any_price, and his lowest price binds at the sale boundary (until .280: no limit for repeated words, "any price" for an unproven one)', () => {
+// Handel Stufe 3 (R5): Zustimmung im Voraus mit Preisbeleg (price_evidence, max_gold, any_price, min_gold) gibt es nicht mehr;
+// die Grenze seiner Worte ist trade.limit an der Zeile (Z6: Preisschild, nichts gebucht), die Verkaufsgrenze bleibt bookSale
+test('PREISGRENZE_EVIDENZ (U4): his limit binds at the line (Z6, nothing bought above it), and his lowest price binds at the sale boundary', () => {
     const OIL = 'bottle of lamp oil';
-    // the same words twice in his message: the clause of his command carries his limit (geld/p07, last part)
-    for (const m of ['I buy a bottle of lamp oil for at most 5 gold.', '5 gold? Fine. I buy a bottle of lamp oil for at most 5 gold.']) {
-        const s = hall(), r = turn(s, m, [{ ...BUY(OIL), max_gold: 5, quote: 'I buy a bottle of lamp oil for at most 5 gold', price_evidence: TOTAL('5 gold') }]);
-        assert.deepEqual([status(r), s.decisions.find((d) => d.kind === 'purchase')?.max_gold], [['conditional'], 5], m);
-    }
-    const priced = (s, gold, words) => applyWorld(s, content, { scene: 'here', expected: {}, deltas: [{ seq: 1, type: 'offer', seller: TAM, lines: [L(OIL, gold, words)] }] }, { msg: 701, prose: `Tam sets a bottle on the crate. "${words} for the ${OIL}."` });
-    // a limit his words do not carry, beside any_price: nothing agreed in advance, never any price
+    const priced = (gold, words) => next(world(hall(), [{ seq: 1, type: 'offer', seller: TAM, lines: [L(OIL, gold, words)] }], `Tam sets a bottle on the crate. "${words} for the ${OIL}."`).state);
     {
-        const s = hall(), r = turn(s, 'I buy the bottle of lamp oil whatever it costs.', [{ ...BUY(OIL), max_gold: 2, any_price: true, quote: 'I buy the bottle of lamp oil whatever it costs' }]);
-        const d = s.decisions.find((x) => x.kind === 'purchase');
-        assert.deepEqual([status(r), d.max_gold, d.any_price], [['pending'], null, false]);
-        assert.match(r.ctx.actions[0], /NOT AGREED IN ADVANCE — bottle of lamp oil: the limit of 2 gold is not carried by his own words/);
-        const w = priced(s, 50, '50 gold');
-        assert.deepEqual([w.state.entities.pc.sheet.gold, held(w.state, /bottle/)], [200, []]);
+        const s = priced(8, '8 gold'), r = turn(s, 'I buy a bottle of lamp oil for at most 5 gold.', [TR(`${tamOffer(s).id}/l1`, { with: TAM, limit: 5, quote: 'I buy a bottle of lamp oil for at most 5 gold' })]);
+        assert.deepEqual([status(r), paid(r), held(s, /bottle/)], [['pending'], [], []]);
     }
-    // his limit beside any_price binds (Kanon §2)
     {
-        const s = hall();
-        turn(s, 'I buy a bottle of lamp oil at any price, at most 5 gold.', [{ ...BUY(OIL), max_gold: 5, any_price: true, quote: 'I buy a bottle of lamp oil at any price, at most 5 gold', price_evidence: TOTAL('5 gold') }]);
-        const w = priced(s, 8, '8 gold');
-        assert.deepEqual([w.state.entities.pc.sheet.gold, held(w.state, /bottle/)], [200, []]);
-    }
-    // a lowest price his words do not carry: no consent in advance
-    {
-        const s = clone(PLATES.state), r = turn(next(s), 'I sell the smith two plates.', [{ seq: 1, type: 'sell', object: ENC40, to: SMITH, qty: 2, min_gold: 30, quote: 'I sell the smith two plates.', price_evidence: null }]);
-        assert.deepEqual([status(r), s.decisions.find((d) => d.kind === 'sale' && d.turn === s.turn)?.min_gold], [['pending'], null]);
-        assert.match(r.ctx.actions[0], /NOT AGREED IN ADVANCE — 2 F-Rank Crystal Beetle Chitin Plate: the limit of 30 gold/);
+        // unter seiner Grenze: seine genannte 5 ist nicht der Preis von 3 – das Preisschild (Z6, wie T05 des Vergleichs), kein Kauf
+        const s = priced(3, '3 gold'), r = turn(s, 'I buy a bottle of lamp oil for at most 5 gold.', [TR(`${tamOffer(s).id}/l1`, { with: TAM, limit: 5, quote: 'I buy a bottle of lamp oil for at most 5 gold' })]);
+        assert.deepEqual([status(r), paid(r)], [['pending'], []]);
+        assert.match(r.ctx.actions[0], /bottle of lamp oil \(3 gold\)/);
     }
     // the sale boundary: his lowest price, whoever calls it; nothing is emitted below it
     {

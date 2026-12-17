@@ -1,7 +1,939 @@
 {
  "format": "avereth-replay-accepted-2",
- "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing). | N10 (Jagdsuche und PER, ENT-443–445): N10-02-INIT (2 Fälle der Schnellläufe, einzeln geprüft; der vollständige Korpus wurde laut Auftrag nicht nachgespielt). | User28-Korrekturen (12.12.2026, ENT-447): U28-03-BAND (18 Fälle, davon 3 bereits angenommene mit erneuertem Fingerabdruck: b16-rogue-sale#30, b19-mage#66, b19-mage#88), U28-15-BID (1 Fall) und nachgetragen N10.1-SEARCH (4 Fälle); alle einzeln gegen den Ausgangsstand d257bf64 geprüft. Der vollständige Batch- und Modern-Korpus wurde wie seit N10 nicht angenommen. | User29-Verbesserungspatch AP3 (13.12.2026): U29-P14P15 (164 neue Fälle, 24 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP0-Stand e8f4cf8c geprüft: nur STA-Ereignisse und STA-Text. 30 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen. | User29-Verbesserungspatch AP2 (13.12.2026): U29-P11 (4 neue Fälle, 2 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP3-Stand b3f22a7a geprüft. P07/P10/P08/P09/P13/P12 ändern keinen Batch-Fall. | User29-Verbesserungspatch AP4 (13.12.2026): U29-P17 (1 Fall) und U29-P22 (1 Fall), je gegen den AP7-Stand 718f94ef geprüft; AP7, AP1a/b, AP5, AP6 und der Abschluss ändern keinen Batch-Fall (Abschlussvergleich gegen AP0 e8f4cf8c: 224 Fälle, alle aus AP3, AP2 und AP4). | User30-Korrekturpatch .289 (14.12.2026): Ursachen U30-B3-LETTERS, U30-B7-PRIMER, U30-B6-CYCLE (nur AP5); 26 neue Fälle, 67 bereits angenommene mit erneuertem Fingerabdruck, je Fall gegen den AP0-Stand a4274641 auf Blattebene geprüft (176 Fälle weichen vom AP0-Stand ab: 164 nur Buchstaben, 11 Primerzeilen, 1 Zyklus-Hinweis). 83 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen (bekannte 257). AP1–AP4 und AP6 ändern keinen Batch-Fall.",
+ "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing). | N10 (Jagdsuche und PER, ENT-443–445): N10-02-INIT (2 Fälle der Schnellläufe, einzeln geprüft; der vollständige Korpus wurde laut Auftrag nicht nachgespielt). | User28-Korrekturen (12.12.2026, ENT-447): U28-03-BAND (18 Fälle, davon 3 bereits angenommene mit erneuertem Fingerabdruck: b16-rogue-sale#30, b19-mage#66, b19-mage#88), U28-15-BID (1 Fall) und nachgetragen N10.1-SEARCH (4 Fälle); alle einzeln gegen den Ausgangsstand d257bf64 geprüft. Der vollständige Batch- und Modern-Korpus wurde wie seit N10 nicht angenommen. | User29-Verbesserungspatch AP3 (13.12.2026): U29-P14P15 (164 neue Fälle, 24 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP0-Stand e8f4cf8c geprüft: nur STA-Ereignisse und STA-Text. 30 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen. | User29-Verbesserungspatch AP2 (13.12.2026): U29-P11 (4 neue Fälle, 2 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP3-Stand b3f22a7a geprüft. P07/P10/P08/P09/P13/P12 ändern keinen Batch-Fall. | User29-Verbesserungspatch AP4 (13.12.2026): U29-P17 (1 Fall) und U29-P22 (1 Fall), je gegen den AP7-Stand 718f94ef geprüft; AP7, AP1a/b, AP5, AP6 und der Abschluss ändern keinen Batch-Fall (Abschlussvergleich gegen AP0 e8f4cf8c: 224 Fälle, alle aus AP3, AP2 und AP4). | User30-Korrekturpatch .289 (14.12.2026): Ursachen U30-B3-LETTERS, U30-B7-PRIMER, U30-B6-CYCLE (nur AP5); 26 neue Fälle, 67 bereits angenommene mit erneuertem Fingerabdruck, je Fall gegen den AP0-Stand a4274641 auf Blattebene geprüft (176 Fälle weichen vom AP0-Stand ab: 164 nur Buchstaben, 11 Primerzeilen, 1 Zyklus-Hinweis). 83 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen (bekannte 257). AP1–AP4 und AP6 ändern keinen Batch-Fall. | Kampfregie .303 (N3 a, 17.12.2026): 186 neue Fälle der Kampfregie mit ihrem Fingerabdruck am Stand 5669ce9f eingetragen (Replay identisch mit KI-1 178dc4d3 und 996833b8): KR303-END-E16E22 (118), KR303-END-E22 (1), KR303-AUTH-E22 (65, davon 5 mit entfallenem dungeon.booked), KR303-REASON-E22 (2, protocol). Alle 186 waren am Basisstand .302 8a79798b referenzgleich und sind je Fall gegen diesen Stand auf Ereignis- und Feldebene geprüft: nur Kampferinnerungstext (E16), Kampfzeit (E22) und deren Uhrfolge in Minutenfeldern. Die 247 am Basisstand offenen Fälle bleiben offen. Modern: modern_accepted.json unverändert; alle 24 von der Kampfregie geänderten Einträge waren am Basisstand bereits offen und bleiben offen, damit keine ältere Abweichung mitfreigegeben wird. Kein --rebase.",
  "reference_sha": "2d6d393d12e3844377451683731b16bfacabb828",
  "rules": [],
- "cases": {}
+ "cases": {
+  "b16-rogue-sale#17": {
+   "fingerprint": "sha256:21f372d9dab570663b5b24a6c005cf98769a5c61fa890a742e754f476a670676",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b16-rogue-sale#19": {
+   "fingerprint": "sha256:f017f6bcb3d11a6517f716a94f8f5f99793c6a2108626ea365dc5fc0cab094c4",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b16-rogue-sale#20": {
+   "fingerprint": "sha256:7f2a5380f012e8aaf6eabba59125f8a9fad3507719afcb103fda6940fab407d3",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b16-rogue-sale#37": {
+   "fingerprint": "sha256:7334c1d1dd0e598bb40977b49108cd293c303634a962160cd01f421d72f5ddea",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b16-rogue-sale#38": {
+   "fingerprint": "sha256:bd61a7c21fd1e69ec024fbdea2ae19084666234bc7254109aeaa654785fe5d90",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b16-rogue-sale#51": {
+   "fingerprint": "sha256:116dcf594857baf20eb94346bbfd01f63ff95e2333d03421cbc898c023c9f30b",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b16-rogue-sale#52": {
+   "fingerprint": "sha256:8e044e04a0b5f3627627bc923d7d9d01ddd5c1c1a40ec66f77269eb1884acf50",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b16-rogue-sale#63": {
+   "fingerprint": "sha256:af1429aa8f6efc7cdf38e0871b4b543068df68cb8eed6365aa53fb213ffd3c00",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#15": {
+   "fingerprint": "sha256:dc5a0d1f0c335e73ef09ee020ee28baeb3ad67ef92410799c681ab03f1a828f8",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#29": {
+   "fingerprint": "sha256:dafe54f220b0ded6f72df18749f8510eb949f2e81069af0f20083576c7a34b8c",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#30": {
+   "fingerprint": "sha256:5f5cb7dd7303072e799d6029ddb468ddd3c0c093d0cff2a0823b62db2955f581",
+   "category": "protocol",
+   "reason": "KR303-REASON-E22: time_authority lehnte die erzählte Zeit schon vor .303 ab; nur der Begründungstext ist neu (Kampfrunde gehört der Engine). Zustand unverändert. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#37": {
+   "fingerprint": "sha256:9b04da41677bb28cb4757980b45d871e0298c796c533610966ceebb3fd93b2ed",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#43": {
+   "fingerprint": "sha256:8f000566e6a2b8b603c5f76540199cf3b35dfaf98f19e5ed47aa01b2079e4d44",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#44": {
+   "fingerprint": "sha256:4ea6826c89ba8048d80ac3080ef23b212294b5efb6847f4a463d05b80a436e00",
+   "category": "protocol",
+   "reason": "KR303-REASON-E22: time_authority lehnte die erzählte Zeit schon vor .303 ab; nur der Begründungstext ist neu (Kampfrunde gehört der Engine). Zustand unverändert. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#49": {
+   "fingerprint": "sha256:22310c0305a464ea78af4872e2b16a7630200052882794ed6145da451843e5f2",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#63": {
+   "fingerprint": "sha256:650d12304db36c00321ce647e46bcc26316e98844c301e5c1c0ea97c793fde3b",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#64": {
+   "fingerprint": "sha256:7f2a5380f012e8aaf6eabba59125f8a9fad3507719afcb103fda6940fab407d3",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#79": {
+   "fingerprint": "sha256:64ea4a2f1973f0dbb95fbd4acec1075639546f6b9f3a7dcf2fcd3524ef30750d",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#93": {
+   "fingerprint": "sha256:38f12bcf55435e4a928344c4f271fdc0935a17a1a97fd9703a184fd38063a1ff",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#94": {
+   "fingerprint": "sha256:d950a477113aa31030f25ccedd8199f846d45b08b37de1d4cd10449605df4502",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#107": {
+   "fingerprint": "sha256:5f05f6e538de98159e8e5742f3a929922dfdde49ab842d4c8e1f6630b2bcd22e",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#108": {
+   "fingerprint": "sha256:860fdc5a4132c0a8a27df1f6b8d0834e601472ddfca2044ec26426f97ef87ff1",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#125": {
+   "fingerprint": "sha256:027ccb7b6a8c382651b2ce139352d87ece0018d279a871116b26d10f1a22e09e",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#126": {
+   "fingerprint": "sha256:7abb7fad7f94e3e4ed7de3dafcb16c0f1574f438e0dd9e7a8e0cfb1ee56c433d",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#131": {
+   "fingerprint": "sha256:c3d044ff602422b4289905795a269702efd8266f983ace63ed930730a97039eb",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#132": {
+   "fingerprint": "sha256:fe2882b57d22f15451e330524eb6bd468f5d465ca9b50a652621db6c5f6eef0d",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#135": {
+   "fingerprint": "sha256:fe2077a02cda4153c410331980105983566a1a76d4870579535abdc85b2a449e",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#153": {
+   "fingerprint": "sha256:5ae3be78f6aa68e1576b702c3c8a86687bde49482830b87976639688a160bc2c",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#154": {
+   "fingerprint": "sha256:458bc25aaf6bc560a1803347236c2a36304f7f45442aabc88c18fef23f2b2f8e",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#167": {
+   "fingerprint": "sha256:30559c96fd980f1f567ea4347159dc8f59a9b427688fb5b0b1f49057635f8e8b",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#195": {
+   "fingerprint": "sha256:4dcbdef2a2422b216cb68604db01e4bd6040e95c6968fa3aaca3c88842551af6",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-mage#196": {
+   "fingerprint": "sha256:e96964326059995f5381163c8811de6b6b185e9417822870c44b06b05a0697a2",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#15": {
+   "fingerprint": "sha256:452374c8d29fc6e0b20e54e4e42ed1855da5b8e1dbf5c5f2bf0e53d63bebe8b8",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#39": {
+   "fingerprint": "sha256:c98d1dda2b439ff8bc5bfe57cdcdb1f0988643087a834573906fcf234c807c06",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#40": {
+   "fingerprint": "sha256:4d95e4c08d6337d8f57906ae9cf0a7dd3bdbed07adfd86f2ab7980bd6e29f246",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#45": {
+   "fingerprint": "sha256:0088b348f1cea0944820b15a4eef2c76326bfd73dc22cb0040f4707718aef31f",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#46": {
+   "fingerprint": "sha256:4622612f012b2af6e9401492523e2ef8085c9ac8eae50fd1f7df085c03b2da4f",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#57": {
+   "fingerprint": "sha256:41484db5aa5cb655c6e130dfb7c445388673781c7105284498b11e75ab609db4",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#65": {
+   "fingerprint": "sha256:19455a65da1250fa17eee0a117dd5f16e77c846fbcac96fff39071ff41c0e849",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#66": {
+   "fingerprint": "sha256:abb5f3363beb270401ee47a883d9251dfbca5c9c9b725015361c3321895bd355",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#85": {
+   "fingerprint": "sha256:e9d4cf692dfd3d0db6ac692705c3821aaa422439002e9d0e5fd006f1ee17418e",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#86": {
+   "fingerprint": "sha256:7ca94654d4f5800a64cdf77d79bb0c4085a247761bb23cd020af4a37581e31ef",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#111": {
+   "fingerprint": "sha256:56098603fc61a8f30eefd966166c28b6bb2c93c73bbba239a18c01405b1e8730",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#113": {
+   "fingerprint": "sha256:40df5e026043d352ef0aa54d1768423ef0292ef4634069a486092f706302aeca",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#114": {
+   "fingerprint": "sha256:84a4008e9738cbb388b60e687dca46a393210643739b3b904a5554310a46e909",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#125": {
+   "fingerprint": "sha256:bab291b4d99a09f6b40109cfe2081518e90c38a5f1ac5b70e547e212ee1e5217",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#126": {
+   "fingerprint": "sha256:cd0108a1893e65ec57a27b06332542fcc2ffe6169df6d75026b93231ce35ebe0",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#135": {
+   "fingerprint": "sha256:729418b8d3824cceab70b9bb55f45a9cbf3c5460ce71ef9e2b47284b3e226187",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#136": {
+   "fingerprint": "sha256:92ec1da735de82351144ffbfc60b70fa1321cf00a247d0c939093f4cce720190",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#147": {
+   "fingerprint": "sha256:12ea07b30b7269c3f5575fed30bd5a1ece91cd10a78e9b814af3d9c7f41e79a2",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#151": {
+   "fingerprint": "sha256:01a5f935028692e550d468ba9f9813886360c7089737b03c742af0b02da39500",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#152": {
+   "fingerprint": "sha256:b214be1627d93675ba0e37b45e51c231be70dfc7f1ccf538b8453b1764fa4e56",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#183": {
+   "fingerprint": "sha256:757bd01e300fd264384972feaeb737f825a138bde2ebfafed84fa663061b2848",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#185": {
+   "fingerprint": "sha256:ab9b855597a7fb48dbd8c62315ec844252f033926193280bec06dd2b519e3faa",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#187": {
+   "fingerprint": "sha256:d546065be7b9e47903adcbb9d7f28cf2fb2254a575ed1725c22bd764d7d3e62a",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#188": {
+   "fingerprint": "sha256:5b356a42023c24a2ba6bc5cc173a11f10c94db596d5b95a6f467ae4fbbc9f93f",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). dungeon.booked entfällt, weil die Dungeonbuchung der Uhr folgt. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#197": {
+   "fingerprint": "sha256:15dd805ebff739a5b8481623b742c4f843fb93f8e6210001259f40da0c4f5bb6",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#213": {
+   "fingerprint": "sha256:48de5c87130addfc6f8e5c33fc1fe1cfd98d32e384d116bb019225bc2de9cd45",
+   "category": "mechanical",
+   "reason": "KR303-END-E22: Kampfende ohne geänderten Erinnerungstext; die Engine bucht die Kampfzeit (E22) als time.advanced why combat. Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#214": {
+   "fingerprint": "sha256:1ac3fb5ae63028cfa252b286abd1991a7b716f1f776178c61faf25d27198d484",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). dungeon.booked entfällt, weil die Dungeonbuchung der Uhr folgt. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#243": {
+   "fingerprint": "sha256:feab72ed100644b00729af04f3fb7e2dc4959124fef3c127366bf267092c5904",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#244": {
+   "fingerprint": "sha256:e96964326059995f5381163c8811de6b6b185e9417822870c44b06b05a0697a2",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). dungeon.booked entfällt, weil die Dungeonbuchung der Uhr folgt. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#257": {
+   "fingerprint": "sha256:8a1f9ce52eaade26f95c6ce68284574f523c96e89e82f66ee7d24a02e7c3524f",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#258": {
+   "fingerprint": "sha256:d8a5cb5a958d8bc2694723208d48455a1570e79822d264fade0644aafef330bf",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). dungeon.booked entfällt, weil die Dungeonbuchung der Uhr folgt. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#263": {
+   "fingerprint": "sha256:66b2c3f7824c383fafe3f34ca705928d7d39a1a66ebd3347591c201c483b745d",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#269": {
+   "fingerprint": "sha256:846d7f2a3dda53c8ba0fd725ffd27d8f85d5dc09f33ba81f5b23296132b72b19",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#270": {
+   "fingerprint": "sha256:fc914a6278ffcd416c7437d732cb2f609af3dabd5d5f1fbda0ec8d56d47d9340",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). dungeon.booked entfällt, weil die Dungeonbuchung der Uhr folgt. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#37": {
+   "fingerprint": "sha256:cf03f7e262898c089e4e5003cb0ee82ec06051265d6097b55a8d59385d38e4dc",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#51": {
+   "fingerprint": "sha256:d3c40457b16606390fa61441bcca100ab9ccab239cf01e2cd1f1c61f39e372c4",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#99": {
+   "fingerprint": "sha256:823c656ce953e0e993c21bb70f87b0752eacef5a6355ce5d39c5b5465b5206f3",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#109": {
+   "fingerprint": "sha256:145f8d70ebe4f621855e162d185fc4137ad3e0502ad6df8a2d0ecb588a5c07de",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#155": {
+   "fingerprint": "sha256:a0279dd219c80ba6c6cdd830323b9fd21736a35d487a4cb6f7723adbc8b11df4",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#156": {
+   "fingerprint": "sha256:509b7f220ba342ace2c843d623a8364e4c7f7d22559ae5786ff43fae7e112faa",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#169": {
+   "fingerprint": "sha256:19a018ec4e0e2c9c57ea5dbdfe7fdaf4df9a14778f3114e39a93b555595717fe",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#170": {
+   "fingerprint": "sha256:3a1a8eb5faf42ae4f55065b27559301ed7df46a2e838dbd9e07cad4c7a20a615",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#181": {
+   "fingerprint": "sha256:130aca43ae0704e4626a76c5f6de3d6d1860ea21c2e8134051dc92c4de578ea4",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#182": {
+   "fingerprint": "sha256:92d27733d23ea6fa6a946eaea380beb4b9545a7c39f24192e9246fcf899127a4",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#199": {
+   "fingerprint": "sha256:5d844d098c636e991581398f4c402527257227aa4d19abbdcdf7715fed46ba89",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#200": {
+   "fingerprint": "sha256:84c43c76bfb4ad30f169d972ee0d84508c164a39bdbf1828ef02f05f75d7979e",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#205": {
+   "fingerprint": "sha256:c514c740b0342b485e599bcf7130002765b185e3e3d60789e2da6f6e02a7b87b",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#206": {
+   "fingerprint": "sha256:c169f569f3fcc81c1d5d8c20aa5843b8e476424464c2362d5a808c89bb387ee8",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#211": {
+   "fingerprint": "sha256:8a6fe23f75173bb39acc15e1770f63d433fddf44f1f4fa96bdce5796452cf117",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#212": {
+   "fingerprint": "sha256:e45593cbbe99b1d1d3ded7a59269ba5e2a809cbc7c9506321706ee73542de743",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#235": {
+   "fingerprint": "sha256:22276d98cb59fb4535c8b3193feab84ba477392ed0aded4bd8afda20a4b6b759",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#236": {
+   "fingerprint": "sha256:d7693c261abc1efab54ca4222524b8612773b1b257b6a2b98df2a02c2d7dfb20",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#251": {
+   "fingerprint": "sha256:64cfa0adc1a7e846a2a1b8be67e8fec2135028bc468c5a9634fe1716cc05249d",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#252": {
+   "fingerprint": "sha256:e96964326059995f5381163c8811de6b6b185e9417822870c44b06b05a0697a2",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#279": {
+   "fingerprint": "sha256:548bf8abe547e80fd44de9b2e3f55a8c8d370bc59f624da23533e8991c914ff7",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#280": {
+   "fingerprint": "sha256:a42c98c49ff11723e36f4a964ee8144f6828626124be50b314a11deaf0a8445f",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#285": {
+   "fingerprint": "sha256:4c8e2a46316a83890e3b03f93342e19ea8c45a1f34406dc7b1201ba72de8fad3",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#289": {
+   "fingerprint": "sha256:eb17baec27588ca151494cd3d346a4cb6e22bdb42f033903eeff96a0cbac8bba",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#290": {
+   "fingerprint": "sha256:3877c02fb8b1b3287215d17ecc295ac4afa74aef7c3c16225c2e3db7051cf5c1",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#327": {
+   "fingerprint": "sha256:b04b1dbd687b516947929ba4d978d2dc3a05d70fb6550d7abb537b4b5acda41b",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-warrior#331": {
+   "fingerprint": "sha256:f1eb6ee1c4bfdce8df0bfe7cce53a3e01a59fcdacb2c80874b25c734b802af08",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-mage#17": {
+   "fingerprint": "sha256:e89b7a976439ff0940a0836192bc5408777d2c98f326e5f47ca4940bbd4d7652",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-mage#35": {
+   "fingerprint": "sha256:c9615f75a27d7d3c50df0d2d6994f1178848f75aebd1cd57924475dc0a9cbb63",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-mage#36": {
+   "fingerprint": "sha256:c7a9057dfaf9c0299d53bfddb6ee9e16d23654d3dbce2de485fc3e212a88106e",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-mage#43": {
+   "fingerprint": "sha256:8dcd0c04f15ca8afe1c8f4215fb2c9a5fd29331cd8a6c9db6699fc453a3a135a",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-mage#44": {
+   "fingerprint": "sha256:0ce88a90e2570d66d4c357dbdebc81545259de105aa294594bb74450ce6c4e6e",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#23": {
+   "fingerprint": "sha256:5b406eb8f8984649ea056b876bbd5fed6f1524307bb7be13c1c92bdbd384081d",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#24": {
+   "fingerprint": "sha256:8016f69a9b3171356e0255ed8a18ce6b25981504b3526a06b2618ee3b7582ced",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#47": {
+   "fingerprint": "sha256:2c921e73b9a96eb45c6fa6bb3461fcfd3ab75ee430c4eff0627e634442928e4a",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#61": {
+   "fingerprint": "sha256:a9e87a84dcb68911069502ad122621155bf0bd444520fb1f5698d7ceaae44904",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#62": {
+   "fingerprint": "sha256:bcbe77ae1802d6e5e0941f2752ea5c455105c0f906d3a0272ffbc56b6d589dec",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#69": {
+   "fingerprint": "sha256:f54ec0334ae51c3ffd1bb600628052abf86a42935f71aea0fbe4c7af57742de5",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#70": {
+   "fingerprint": "sha256:e96964326059995f5381163c8811de6b6b185e9417822870c44b06b05a0697a2",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#103": {
+   "fingerprint": "sha256:be0609b42ac2294291e157ff008c3f8ceffa1e8a56e7c555f4b6e6caa806f05c",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#113": {
+   "fingerprint": "sha256:0529ee9c95adbbbe0046ef7c73cc954ebeeba4cb82f86d8dfb8f01382ffa9c81",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#153": {
+   "fingerprint": "sha256:a178e345997dfc5cddbb622d93e60bcc583132b71588ef41a9650ffc2c6e278d",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#154": {
+   "fingerprint": "sha256:1b23edc182ee29aaf04cee153dd1e3ca239663a900718638ae39582a29c84381",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#157": {
+   "fingerprint": "sha256:8fb0b71888a93c6fb27f8356a6b806325490edbdb952d8bd29953c903c673ffb",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#158": {
+   "fingerprint": "sha256:342a59a4f4907ecdae0b94cd7313103f137cac5fabfcf2b4f9f58f3a78f0ff04",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#181": {
+   "fingerprint": "sha256:78e7cc6b3170e18f81616c2669b80ed8937ba55e4f45a81b795979487e459b5e",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#207": {
+   "fingerprint": "sha256:6249c32c60da158d631e12b098d3010d39f726f26d91196b41e5894786b24b96",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#208": {
+   "fingerprint": "sha256:ebe4dbdb682769ba7e7dfc557b459a08f22d4b3d98928daa23d64c4fbd182431",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#231": {
+   "fingerprint": "sha256:4ab7861c625d4cbac4ddc59d7c03b8ca78f6928aac059a29ab098a4697d5f9d6",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#241": {
+   "fingerprint": "sha256:4a12236290d60e1c0445a562c7b93387a93d0b4890db4f122ba8f1f6ef680ea5",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#251": {
+   "fingerprint": "sha256:0123e33a8fb5aedd7025f4c730d75a772e87c0b6b9658ccaf59f6e23516a35f6",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#281": {
+   "fingerprint": "sha256:577c11c3242cd26ca1296b0f0db11559335080b48b76ba2033af85e7360cbb4f",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#282": {
+   "fingerprint": "sha256:e96964326059995f5381163c8811de6b6b185e9417822870c44b06b05a0697a2",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#303": {
+   "fingerprint": "sha256:8441d3e4a1e273481de7ab895dd2213e470312f92ae8b16bb3e67f2b5908b2ba",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#391": {
+   "fingerprint": "sha256:a648ed1f06d6bca917afb3b2b87c36845f6bedb4a95c41a24e6b32f629ed9797",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-rogue#400": {
+   "fingerprint": "sha256:081b2749ba54fb90064db4355c619e2706b8ff2fd7441ceb37862ca9e8d85565",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#17": {
+   "fingerprint": "sha256:a38bd4b51f1f16a3ff0e23b9d352ead20ef35e9386771753b4733fb4be69062f",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#19": {
+   "fingerprint": "sha256:1cbbbccc422b98ed3bac5438ceabd27e65be0ac89ca19d2cb12be15f1336680b",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#23": {
+   "fingerprint": "sha256:857dbdcff26771d2aa2eead508960ca52183692e30cadfe14f5798c9d5b9af86",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#25": {
+   "fingerprint": "sha256:38b274d99d7fae49968aea57289a24bcd4caf751350f2ed3bf8e6f625c623dc8",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#26": {
+   "fingerprint": "sha256:b4985c1f09d7969123a4e72d4ed6acb4e4d88dcb8a7bcfd6624062dbe3533b19",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#69": {
+   "fingerprint": "sha256:219445a5d1ae2ad229c6e893228c1dbe5c2e8fb25732b98f19ab5ba6f9048cc5",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#78": {
+   "fingerprint": "sha256:d950a477113aa31030f25ccedd8199f846d45b08b37de1d4cd10449605df4502",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#79": {
+   "fingerprint": "sha256:033493985e334a59f7868f2aaf2e43e5568427d29d3033f959d747f6fdafabe0",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#80": {
+   "fingerprint": "sha256:784342269b2ab2b9e29637f59b9de7984922b4e4fa729661f44478a3de0968e1",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#101": {
+   "fingerprint": "sha256:77c874081fed47ffeef0587668595e7dc1941c9bd341a4e7688ed91d9a5070e9",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#102": {
+   "fingerprint": "sha256:4abcacab7e2b1bf50177eb24c59e755c9315ac7ad0ae1c5430118de0fe04e5ec",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#131": {
+   "fingerprint": "sha256:aa813171567835fe7b94f0ae76e668b2620c474374a6ec5d921fe82605453cf5",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#153": {
+   "fingerprint": "sha256:77aae95645120981b882845384b9225e3cf2c8e3f3f4f80e82d4e03aa06472fa",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#215": {
+   "fingerprint": "sha256:062ed5cea45599f3bdd43016ec2ad4262ff0b650a05caad265efec7d4a0d92f8",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#216": {
+   "fingerprint": "sha256:9a7d6f5efc26bd8a00463fd32eb6777eaa55ca680a6ea2eed967641558d8dbf3",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#249": {
+   "fingerprint": "sha256:7bc056bf49c5de68143fc6bfb20da946422aad25947a16b236549c0677a09a97",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#277": {
+   "fingerprint": "sha256:8c76b19e3dedb7af528277df902387f6705e0f925e86ec350212ab60af72769d",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#278": {
+   "fingerprint": "sha256:e0a1f3c3f3b5e7a2f43c6772d8ab7fa90f8878be6f820a919ac664a7aa4fab29",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#309": {
+   "fingerprint": "sha256:2f454f3afce81aab547170a9d99d2fa468d2fb8f3fc9e538fcdf002970323021",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#310": {
+   "fingerprint": "sha256:4b0740f86112b9193cfc52b89e11ad4d4bdf73ba8661e973f41e4d7a3a934cbd",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#355": {
+   "fingerprint": "sha256:fe9db03b7bcac17b1c026756319c191316b05311d3d2952d6c1a8960588a10f3",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#356": {
+   "fingerprint": "sha256:014e10f5542c8564035a70324866730188912c3cf4405880c35c4d1228dfdd31",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#373": {
+   "fingerprint": "sha256:8212bad69d1cf6b81fc5e245e46a8176b4e59badc3d61de2ab8cee963f76e9cc",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b18-warrior#374": {
+   "fingerprint": "sha256:014e10f5542c8564035a70324866730188912c3cf4405880c35c4d1228dfdd31",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-mage#23": {
+   "fingerprint": "sha256:eacc6e74173cc04e0f22dfac46ce72cd21a6879639c0aac678d5265770dce475",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-mage#24": {
+   "fingerprint": "sha256:a96c8b112d0c2a1c35ccf3b6677a93e00d0466544ce90343f7ed73757daaab69",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-mage#31": {
+   "fingerprint": "sha256:b204f1b95daa21d6f132964ba90f88145ef00b8310337b0da5d8e6cf50ceb163",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-mage#32": {
+   "fingerprint": "sha256:7f2a5380f012e8aaf6eabba59125f8a9fad3507719afcb103fda6940fab407d3",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-mage#57": {
+   "fingerprint": "sha256:875552c3e57338d6d25597797b377951d80e4d5696c5426f16d599554de04282",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-mage#67": {
+   "fingerprint": "sha256:bf6999d429fc7ee314d9480ca9818e847842c002ba3bf9c1194566df3d153ba8",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-mage#68": {
+   "fingerprint": "sha256:bd835b75687cba64688ed832a82b755800059a0d7df2bb2d4014ec1834333df1",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-mage#73": {
+   "fingerprint": "sha256:b3eff89365929ef7bb2bb87fb114a7ea85b74b14ab5b722f0770eac42a4efac3",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-mage#74": {
+   "fingerprint": "sha256:9543aa1c2defecc8f4ec2593f33102e5f37fe1a6f73442d68356c7773090235a",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-mage#91": {
+   "fingerprint": "sha256:ec477a61ca9704716c6a44477b6522e8504e09d4dc967698afc7cc1dd47e7205",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-mage#125": {
+   "fingerprint": "sha256:f4c697b63af11b1b49525b5f8d0df1824d080f1c5f6aacfbd8dbf9ebb20ee70b",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-mage#187": {
+   "fingerprint": "sha256:55daaf936ad9dc57b81b3847da7d0372b64515a26cbf6cb1fc67edb5477a62b5",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-mage#188": {
+   "fingerprint": "sha256:3a480c81530ab7f381ffef774fbf69f1c56724050c42306a1764587b5f440818",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-rogue#29": {
+   "fingerprint": "sha256:c9f28d56678f061571d957f93492c8b09c17ab09f1747cd1415faa1850ffa10a",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-rogue#30": {
+   "fingerprint": "sha256:85d82a6ef3efe1f05576dd89fc71cd9c3996e315360537fab3bdcdfa98d13b00",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-rogue#63": {
+   "fingerprint": "sha256:bd493c8909776d405987c86411bab56cc83d120df3cdd4aa0e85484a0f6bc06d",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#35": {
+   "fingerprint": "sha256:efe74ca5d77fb1f5c52c3fdb70183ac52c7d2901e7a8111b3354011a02047f4d",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#69": {
+   "fingerprint": "sha256:578881ce31ff33d4313300dbf3565efdf70c2a0479f0434f08e0e8e3301c5bb3",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#101": {
+   "fingerprint": "sha256:ae06851a675c11442d455bdbaa16bb05736bdae37d8029c0c3fe1c1150259fdf",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#125": {
+   "fingerprint": "sha256:da238942845d241e041f28f484a969761a99faa09c3773dcdeba95d8be7b6d63",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#126": {
+   "fingerprint": "sha256:0aae9b1d128ce3456176ca6d8f9bd6f4e60d63f44ac7e6f134e4f210f4d1a099",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#149": {
+   "fingerprint": "sha256:c890d4327c1ff99e932d91eea0fb9e9ef856520b774c08f578bc2922da2dddce",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#150": {
+   "fingerprint": "sha256:e96964326059995f5381163c8811de6b6b185e9417822870c44b06b05a0697a2",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#191": {
+   "fingerprint": "sha256:38abab2e85fb0b7bfe273d419fb628e36ddf9274e0f25ea8d04ae814b465db2c",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#192": {
+   "fingerprint": "sha256:bca0d391b9eebcaccbb65da529122cb4ec20367dd0e7d457807aa3633be86409",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#219": {
+   "fingerprint": "sha256:acc6f004d9c991b00657b4f2d119157028c578444623342b39e3cb9533846a1a",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#227": {
+   "fingerprint": "sha256:2d4572c15d3280852efcd86e9d61718f1c5405ee11587a6dcee485f882f6194c",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#237": {
+   "fingerprint": "sha256:14636e6366fcbb7625239ad1b68a34db7b1b9c00362371458a5a7d4defb5eb76",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#238": {
+   "fingerprint": "sha256:7f2a5380f012e8aaf6eabba59125f8a9fad3507719afcb103fda6940fab407d3",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#273": {
+   "fingerprint": "sha256:54a12996129aad1ee79f83894d4d05f90e734658b5e7363fce13b67b26f64e18",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#275": {
+   "fingerprint": "sha256:3fcf1d46adba8accc22ddb72456c21516b1abbb3345bde972239039ebe3b6abc",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#281": {
+   "fingerprint": "sha256:91de180b0e682f1aef8e52a138006e43e1604be37f4227f5f630a68a3871fd7b",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#282": {
+   "fingerprint": "sha256:5977041d51c60fffa409250d95ec585c96bfff390dce8e0089eca9eab28bcc96",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#289": {
+   "fingerprint": "sha256:7c7e8e9bec2582223d8ec52d47c411b84b17122c8fd219bbc5961f004f46f691",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#290": {
+   "fingerprint": "sha256:870a36299cd58b44037a45ed3379c36da7c8abcc45ce64f6db16ddcd025f2d17",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#307": {
+   "fingerprint": "sha256:2b33af7b0dffe6bfe70328d844a8eeccb7498266c3b1ecd1ca906369f4c89ea1",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#365": {
+   "fingerprint": "sha256:3e95383a70aea57f3b8243ce04b43ba4be518fc23e746b5751820c959cb3e098",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#383": {
+   "fingerprint": "sha256:72eb3c47e5c85a5f95fc4c7334283271d49031d80b24ac5038655d9fccb15be4",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#397": {
+   "fingerprint": "sha256:406d7cf5a1cb84633497dcbd9bae4b9551314f4fb9d6b007f281f74fb52a5c81",
+   "category": "mechanical",
+   "reason": "KR303-END-E16E22: Kampfende. Die Kampferinnerung (E16) nennt Kreaturname und Anzahl statt der Beschreibung; die Engine bucht die Kampfzeit (E22) als time.advanced why combat (zehn Sekunden je Runde). Sonst nur die Uhrfolge. Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b19-warrior#398": {
+   "fingerprint": "sha256:7f2a5380f012e8aaf6eabba59125f8a9fad3507719afcb103fda6940fab407d3",
+   "category": "mechanical",
+   "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  }
+ },
+ "engine": "4.3.0-c.6.6.303"
 }

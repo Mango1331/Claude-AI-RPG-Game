@@ -56,3 +56,28 @@ test('Handel 1.3: a turn without a trade step shows every seller here, and the t
     assert.match(r.context.text, /PRICES — a price binds only as ONE total/);
     assert.ok(!r.context.text.includes(ENGINE_PRICES));
 });
+
+// Handel Stufe 1.3, Nachtrag vor dem Vergleich §8 V2: a shopkeeper he speaks with is in focus without a trade step; the
+// narrator reads her book with the counter's engine lines (shelf and Ankauf, counter.js counterQuotes), each fixed. The
+// turn's situation profile is unchanged; a Guild desk's Ankauf comes only with a trade step
+test('Handel 1.3: speaking with a shopkeeper, the narrator reads her counter: shelf and Ankauf as engine prices, the engine price sentence', async () => {
+    const { shopChat, party } = await import('./counter_fixture.js');
+    const { foldChat, rec } = await import('../../src/host.js');
+    const { buildContext } = await import('../../src/context.js');
+    const chat = shopChat(content);
+    const s = foldChat(chat).state;
+    const shelf = section(buildContext(s, content, { input: 'What do you have for healing, and what does each cost?' }).text, 'TRADE HERE NOW');
+    assert.match(shelf, /RECORDED GOODS: Healing Potion: ordinary merchandise · 5 for \d+ gold \(engine price, fixed\).* — offered by Maren \[npc\.counter\]/);
+    const at = s.scene.at;
+    rec(chat.at(-1)).events.push({ t: 'entity.created', d: { entity: { id: 'npc.buyer', name: 'Brann', kind: 'npc', status: 'alive', descriptors: ['merchant'], location: 'loc.ashbridge', at, template: 'commoner' } } },
+        { t: 'scene.entered', d: { id: 'npc.buyer', band: 'SHORT' } },
+        { t: 'fact.asserted', d: { fact: { id: 'f.buyer', s: 'npc.buyer', p: 'occupation', o: 'hide buyer', visibility: 'public', since: { turn: 3, minute: 540 } } } });
+    const both = foldChat(chat).state;
+    const c = buildContext(both, content, { input: 'Brann, what would you pay me for my wolf pelts?' });
+    const bid = section(c.text, 'TRADE HERE NOW');
+    assert.match(bid, /BID FOR HIS THINGS: .*8 Wolf Pelt \d+ gold \(engine price, fixed\).* — bid by Brann \[npc\.buyer\]/);
+    assert.ok(!bid.includes('offered by Maren'), 'only the merchant he speaks with');
+    assert.ok(c.text.includes(ENGINE_PRICES));
+    // nobody addressed among two: no focus, no counter lines (as before)
+    assert.ok(!buildContext(both, content, { input: 'I look around.' }).text.includes('TRADE HERE NOW'));
+});

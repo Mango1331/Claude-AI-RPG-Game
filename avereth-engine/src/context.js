@@ -43,6 +43,8 @@ import { isV2 } from './v4/contract_terms.js';
 import { envelopeBlock } from './v4/envelope.js';
 import { sceneHandle } from './v4/scene_handles.js';
 import { paidHere, ammoStacks, offerLocationWhy, leftText } from './v4/trade.js';
+import { counterOffers } from './trade_input.js';
+import { tradeOf } from './v4/counter.js';
 import { settlementLife, gearTradeTurn, characterOccasion, characterLine, arrivalChain } from './v4/settlement.js';
 import { profileOf, sourceText, gearText, gearMarketText } from './v4/items.js';
 import { DEFAULT_FLEX_BUDGET, LEGACY_ORDER, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
@@ -1005,29 +1007,30 @@ const tradeFocus = (opts) => opts.outcome?.auth?.trade || [];
 const ENGINE_SRC = new Set(['engine', 'table']);
 const inFocus = (focus, id) => !focus.length || !id || focus.includes(id);
 /** Handel Stufe 1.3: the open positions here (of the merchants in focus) are all engine lines, and he has no open trade decision here. */
-function engineOnlyHere(state, focus) {
-    const offers = Object.values(state.offers || {}).filter((o) => o.status === 'open' && !o.gate && !o.canon && !offerLocationWhy(state, o) && inFocus(focus, o.seller));
-    return offers.length > 0 && offers.every((o) => (o.lines || []).every((l) => ENGINE_SRC.has(l.src)))
+function engineOnlyHere(state, focus, counter = []) {
+    const offers = [...Object.values(state.offers || {}).filter((o) => o.status === 'open' && !o.gate && !o.canon && !offerLocationWhy(state, o) && inFocus(focus, o.seller)), ...counter];
+    return offers.length > 0 && offers.every((o) => o.stock === 'counter' || (o.lines || []).every((l) => ENGINE_SRC.has(l.src)))
         && !(state.decisions || []).some((d) => ['purchase', 'sale'].includes(d.kind) && (!d.at || d.at === state.scene.at));
 }
 
-function tradeHere(state, content, focus = []) {
+function tradeHere(state, content, focus = [], counter = []) {
     const who = (id) => (state.entities[id] ? `${sceneHandle(state, content, id)} [${id}]` : anyLabel(state, content, id));
-    // Handel Stufe 1.3 (HF2-A): an engine line's price is fixed; the narrator names it and invents no other for it
-    const fixed = (l) => (ENGINE_SRC.has(l.src) ? ' (engine price, fixed)' : '');
+    // Handel Stufe 1.3 (HF2-A): an engine line's price is fixed; the narrator names it and invents no other for it. The
+    // counter's own lines (its shelf and its Ankauf, counter.js counterQuotes) are the engine's throughout
+    const fixed = (l, o) => (ENGINE_SRC.has(l.src) || o?.stock === 'counter' ? ' (engine price, fixed)' : '');
     // .282 K6 (GPT-281-E9-06): a price that does not bind says so, with its condition
     const terms = (l) => ((l.terms ?? 'firm') !== 'firm' ? ` (price not binding yet${l.condition ? `: only ${String(l.condition).slice(0, 80)}` : ''})` : '');
     // .282 K6 (GPT-281-E8-02): a bid names only what he still holds; separately priced positions are no package
     const his = (l) => !l.object || state.objects?.[l.object]?.holder?.entity === 'pc';
     const goods = [], services = [], bids = [], decisions = [];
-    for (const o of Object.values(state.offers || {})) {
-        if (o.status !== 'open' || o.gate || offerLocationWhy(state, o) || !inFocus(focus, o.seller)) continue;
+    for (const o of [...Object.values(state.offers || {}), ...counter]) {
+        if (o.status !== 'open' || o.gate || offerLocationWhy(state, o) || (!counter.includes(o) && !inFocus(focus, o.seller))) continue;
         if (o.bid) {
             const lines = (o.lines || []).filter(his);
             if (!lines.length) continue; // a bid for things he no longer holds is no bid here
             const each = lines.every((l) => Number.isInteger(l.price_gold));
             const whole = lines.length === (o.lines || []).length;
-            const price = each ? lines.map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what} ${l.price_gold} gold${fixed(l)}`).join(', ')
+            const price = each ? lines.map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what} ${l.price_gold} gold${fixed(l, o)}`).join(', ')
                 : Number.isInteger(o.price_gold) && whole ? `${o.price_gold} gold for all of it, one package` : 'no price named';
             bids.push(`${lines.map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what}`).join(', ')} (his) · ${price}${(o.terms ?? 'firm') !== 'firm' ? ' (not binding yet)' : ''} — bid by ${who(o.seller)}`);
             continue;
@@ -1038,7 +1041,7 @@ function tradeHere(state, content, focus = []) {
             if (!price) continue; // nothing of it is left on offer here
             const kind = l.kind === 'service' ? '' : `: ${gearText(l.profile) || sourceText(l.profile) || 'ordinary merchandise'}`;
             const shown = l.object && state.objects?.[l.object] ? ', the one shown here' : '';
-            rows.push([l.kind === 'service' ? services : goods, `${l.what}${kind} · ${price}${fixed(l)}${o.stock === 'manuals' ? ' (Guild stock)' : ''}${shown}${terms(l)}`]);
+            rows.push([l.kind === 'service' ? services : goods, `${l.what}${kind} · ${price}${fixed(l, o)}${o.stock === 'manuals' ? ' (Guild stock)' : ''}${shown}${terms(l)}`]);
         }
         for (const list of [goods, services]) {
             const mine = rows.filter(([x]) => x === list).map(([, t]) => t);
@@ -1185,6 +1188,14 @@ export function buildContext(state, content, opts = {}) {
     const arrivalPlans = arrivalIds.filter((id) => arrival?.plans?.[id]);
     // The signed line and its resolved actions already identify the party. Reserve social dossiers for dialogue.
     if (groupResolution) focusNpcIds = [];
+    // Handel Stufe 1.3 (Fachplan Handel 11 §7.2: the narrator sees the merchant in focus): the book of this turn's trade
+    // partners, else of the persons he speaks with, reads the counter's projections too (bookOf: stored offers and the
+    // counter's engine lines, trade_input.js counterOffers); a stored offer of the same id is the record and stands once
+    // (a merchant by trade, counter.js tradeOf; the Guild desk's Ankauf comes with a trade step). The turn's situation
+    // profile stays as it was: only the trade lines and the price rule come
+    const bookFocus = v4 && plan2 && state.mode !== 'creation' && !state.encounter ? (tradeFocus(opts).length ? tradeFocus(opts)
+        : focusNpcIds.filter((id) => !['guild', null, undefined].includes(tradeOf(state, id, content)))) : [];
+    const counterBook = bookFocus.flatMap((p) => counterOffers(state, content, p)).filter((o) => o.stock === 'counter' && !state.offers?.[o.id] && (o.lines || []).length);
     // .281 Etappe 8 (F5a Teil B; Fachplan F §3.3.4, Fable .279 V6/W14): "Kontextplan v2" takes every person from ONE
     // selection (knowledge.js selectPeople): perspective first, cheap features for everyone, one level of representation
     // each (no person in two of NOT HERE, NAMED, KNOWN PEOPLE, AWAY and the arrival cards), texts only for the selected.
@@ -1270,7 +1281,7 @@ export function buildContext(state, content, opts = {}) {
         || (state.decisions || []).some((d) => (d.kind === 'purchase' || d.kind === 'sale') && (!d.at || d.at === state.scene.at));
     // Handel Stufe 1.3 (Fachplan Handel 11 §7.2, HF2-A): where only engine lines are open here (of the merchants in focus)
     // and he has no open trade decision, the narrator names their fixed prices; the total rule stays for captured lines
-    if (v4 && plan2 && trading && !npcFight && state.mode !== 'creation' && engineOnlyHere(state, tradeFocus(opts))) add('price_contract', ENGINE_PRICES, 0, true);
+    if (v4 && plan2 && (trading || counterBook.length) && !npcFight && state.mode !== 'creation' && engineOnlyHere(state, tradeFocus(opts), counterBook)) add('price_contract', ENGINE_PRICES, 0, true);
     else if (v4 && trading && !npcFight && state.mode !== 'creation') add('price_contract', 'PRICES — a price binds only as ONE total in coin for exactly the goods or service named ("fifty-six gold for these fourteen plates", "twenty gold for the room tonight"). A price per piece, several part prices or a usual rate are talk until the trader states that total. Whoever agrees to a price says the total again, also when Alaric proposed it ("Sixty gold it is, for all fourteen plates."); a bare "Done." binds nothing. An appraisal, approval or later delivery keeps a price open until a new total is stated.', 0, true);
 
     // .185 (Z1.2; natural batch 13.11.2026, Rogue T40–T43: the innkeeper asked four times for the room paid in T39):
@@ -1335,8 +1346,8 @@ export function buildContext(state, content, opts = {}) {
     // trade, an open offer or his open decision here, or the gear market's own turn) the trade here now is mandatory
     // data of "Kontextplan v2": the positions with what is left and their price, the counterparty, a bid as one package,
     // his limits; closed offers and bought-up positions are none of it. The old packing keeps RECORDED GOODS above
-    if (plan2 && (trading || gearTurn) && !npcFight && state.mode !== 'creation') {
-        const lines = tradeHere(state, content, tradeFocus(opts));
+    if (plan2 && (trading || gearTurn || counterBook.length) && !npcFight && state.mode !== 'creation') {
+        const lines = tradeHere(state, content, tradeFocus(opts), counterBook);
         if (lines.length) add('trade_open', `TRADE HERE NOW (the engine's record; only these can be bought or sold here now: what was bought up, sold or closed is not on offer; a price not shown is not set):\n${lines.join('\n')}`, 0);
     }
 

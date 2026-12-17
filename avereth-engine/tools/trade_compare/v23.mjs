@@ -159,8 +159,9 @@ async function run() {
             const turnKey = `turn:${sc.id}`;
             let turn = have.get(turnKey);
             const live = await playerTurn(sc, turn ? async () => ({ content: turn.asked.find((a) => a.purpose === 'plan')?.content ?? '{"commands":[]}' }) : modelPlan(`V2:${sc.id}`));
-            if (!turn) {
-                turn = { key: turnKey, id: sc.id, action: live.ctx.action, asked: live.asked, context: live.ctx.context?.text ?? null, panels: live.ctx.panels ?? null };
+            // a stored turn keeps its plan; its context is the current build's (saved again when it changed)
+            if (!turn || turn.context !== (live.ctx.context?.text ?? null)) {
+                turn = { key: turnKey, id: sc.id, action: live.ctx.action, asked: turn ? turn.asked : live.asked, context: live.ctx.context?.text ?? null, panels: live.ctx.panels ?? null };
                 save(turn); have.set(turnKey, turn);
             }
             if (live.ctx.action !== 'context') { console.log(`${sc.id}: ${live.ctx.action} (no narrator turn)`); return; }

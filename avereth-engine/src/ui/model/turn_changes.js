@@ -22,7 +22,7 @@ const dur = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h} 
 const sign = (n) => (n > 0 ? `+${n}` : `−${Math.abs(n)}`);
 const outcomeOf = (r) => (r?.events || []).findLast((e) => e.t === 'outcome.recorded')?.d?.outcome || null;
 const STEP = { 'quest.turn_in': 'Auftrag nicht abgegeben', 'quest.accept': 'Auftrag nicht angenommen', 'quest.abandon': 'Auftrag nicht aufgegeben',
-    give: 'Übergabe nicht erfolgt', buy: 'Kauf nicht erfolgt', 'offer.accept': 'Kauf nicht erfolgt', sell: 'Verkauf nicht erfolgt', pay: 'Zahlung nicht erfolgt',
+    give: 'Übergabe nicht erfolgt', trade: 'Handel nicht erfolgt', 'offer.accept': 'Kauf nicht erfolgt', pay: 'Zahlung nicht erfolgt',
     'board.read': 'Brett nicht gelesen', 'guild.register': 'Registrierung nicht erfolgt', take: 'Nicht aufgenommen', go: 'Weiterreise nicht ausgeführt',
     // .276 (review B3): the other steps a player waits for
     activity: 'Tätigkeit nicht ausgeführt', attempt: 'Versuch nicht ausgeführt', party: 'Partyschritt nicht ausgeführt', use: 'Nicht benutzt',
@@ -55,7 +55,7 @@ const WHY = {
 };
 const why = (r) => WHY[r?.reason] || (/^which\b/.test(r?.reason || '') ? 'unklar, was gemeint ist' : /^the engine counts\b/.test(r?.reason || '') ? 'die Bedingungen sind noch nicht erfüllt' : null);
 // a purchase, sale or registration still open is not done in this turn either (said with its reason)
-const OPEN = new Set(['buy', 'offer.accept', 'sell', 'guild.register']);
+const OPEN = new Set(['trade', 'offer.accept', 'guild.register']);
 const quoteOf = (r) => (r.quote ? `„${String(r.quote).slice(0, 60)}“` : null);
 
 function carried(s, content) {

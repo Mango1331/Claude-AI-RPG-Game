@@ -47,7 +47,7 @@ export const PULSE_VERSION = 2; // 2 (.269): additive chance with region counts 
 const PHASES = ['day', 'evening', 'night'];
 const PAUSES = new Set(['rest', 'sleep', 'wait']);
 const LEARNING = new Set(['train', 'study']);
-const HARD_STOP = new Set(['buy', 'pay', 'guild.register', 'offer.accept']);
+const HARD_STOP = new Set(['trade', 'pay', 'guild.register', 'offer.accept']);
 const KILL = new Set(['ATTACK', 'DEFEAT', 'KILL', 'HUNT', 'SLAY', 'CULL']);
 // Package C (plan §6 C table): what a pause's window may bring, by the safety of where he pauses, and which kinds cut
 // it short. Every other kind happens before he settles or as the pause ends; a safe lodging never draws a hostile kind

@@ -15,7 +15,8 @@ const coin = (g) => g.state().entities.pc.sheet.gold;
 const idOf = (g, name) => Object.keys(g.state().entities).find((id) => g.state().entities[id].name === name);
 const cards = (g) => g.state().decisions.filter((d) => d.kind === 'payment' && d.state === 'needs_confirmation');
 const PERSON = (seq, ref, name, role) => ({ seq, type: 'person.new', ref, name, role, desc: [role], present: true, relevant: true, threat: false, at: null, band: 'SHORT' });
-const PAY = (to, gold, quote, money) => ({ type: 'pay', to, amount_gold: gold, for: null, quote, money: money ? { quote: money } : null, recipient_quote: null });
+// Handel Stufe 3 (cmd-2.0, HF4-A): eine Gabe ohne Zweck bucht sofort; die Karte dieser Fälle ist eine Zahlung mit Zweck
+const PAY = (to, gold, quote) => ({ type: 'pay', to, gold, for: 'the errand', quote });
 function reloaded(g) {
     const again = foldChat(structuredClone(g.chat)).state;
     assert.deepEqual(again, g.state());
@@ -29,8 +30,8 @@ async function shop() {
     return g;
 }
 async function cardFor(g) {
-    const m = 'I leave 5 gold on the counter for Odo.';
-    await say(g, m, PAY(idOf(g, 'Odo'), 5, m, '5 gold'));
+    const m = 'I leave 5 gold on the counter for Odo for the errand.';
+    await say(g, m, PAY(idOf(g, 'Odo'), 5, m));
     assert.equal(cards(g).length, 1);
     assert.equal(outcomeOf(g).expected_keys['1'], 'card', 'the step asks whether the other side refused');
     return cards(g)[0];
@@ -44,7 +45,7 @@ test('Handel 1.8: a free payment the payee refuses in the reply closes its card 
     assert.deepEqual(cards(g), [], 'no open card: no executable payment button');
     const r = rec(g.chat.at(-1));
     assert.ok((r.events || []).some((e) => e.t === 'decision.closed' && e.d.id === card.id && e.d.status === 'refused'));
-    assert.ok((r.system || []).some((l) => /^ZAHLUNG ABGELEHNT — Odo nimmt 5 Gold \(a payment\) nicht an\. Die Karte ist geschlossen/.test(l)), JSON.stringify(r.system));
+    assert.ok((r.system || []).some((l) => /^ZAHLUNG ABGELEHNT — Odo nimmt 5 Gold \(the errand\) nicht an\. Die Karte ist geschlossen/.test(l)), JSON.stringify(r.system));
     assert.equal(coin(g), before);
     const paid = await say(g, `#pay ${card.id}`);
     assert.match(paid.panels.join('\n'), /NOT PAID — there is no open payment card/);
@@ -52,7 +53,7 @@ test('Handel 1.8: a free payment the payee refuses in the reply closes its card 
     // the next narrator hears the refusal once (the payee's choice stands; he may ask again)
     g.chat.push({ is_user: true, mes: 'I nod to Odo.', extra: {} });
     const block = turnBlock(g.chat, g.chat.length - 1, content, {}).context.text;
-    assert.match(block, /PAYMENT REFUSED — Odo refused 5 gold \(a payment\) in the last reply; that card is closed and nothing changed hands\./);
+    assert.match(block, /PAYMENT REFUSED — Odo refused 5 gold \(the errand\) in the last reply; that card is closed and nothing changed hands\./);
     g.chat.pop();
     reloaded(g);
 });

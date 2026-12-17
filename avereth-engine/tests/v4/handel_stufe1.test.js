@@ -62,7 +62,7 @@ test('Handel 1.9 / L14 F1: "I buy the dagger" after a reply that named another p
     const { g, smith, line } = await smithy();
     const before = coin(g);
     await say(g, 'I buy the fine dagger.', { type: 'offer.accept', offer: line.offer, lines: [line.id], qty: null, quote: 'I buy the fine dagger.' });
-    assert.match(steps(g), /NOT BOUGHT YET/);
+    assert.match(steps(g), /NOT TRADED YET — the last reply named 15 gold for/);
     assert.equal(coin(g), before, 'no booking on a price the reply contradicted');
     assert.deepEqual(daggers(g), []);
     const card = g.state().decisions.find((d) => d.kind === 'payment' && d.route === 'offer' && d.status !== 'closed');
@@ -75,13 +75,19 @@ test('Handel 1.9 / L14 F1: "I buy the dagger" after a reply that named another p
     reloaded(g);
 });
 
-test('Handel 1.9: told holds for the next acceptance only; a later plain acceptance books at the engine price', async () => {
+// Handel Stufe 3: told gilt nur für die nächste Zustimmung (kein Z3 mehr); der Preis war ihm aber nie genannt (Z2): das
+// Preisschild, und sein Ja im nächsten Zug bucht einmal zum Preis der Engine
+test('Handel 1.9: told holds for the next acceptance only; a later plain acceptance gets the price tag, his yes books at the engine price', async () => {
     const { g, line } = await smithy();
     const before = coin(g);
     await say(g, 'I look at the blade.');
     await g.reply('The dagger is plain and keen.', { expected: { 1: {} }, deltas: [] });
     await say(g, 'I buy the fine dagger.', { type: 'offer.accept', offer: line.offer, lines: [line.id], qty: null, quote: 'I buy the fine dagger.' });
     assert.equal(g.state().told, undefined, 'the reply before this turn named no other price');
+    assert.match(steps(g), /NOT TRADED YET — the price of fine F-Rank dagger was not named to him before/);
+    assert.equal(coin(g), before);
+    await g.reply('Brann waits.', { expected: { 1: {} }, deltas: [] });
+    await say(g, 'Yes, the dagger.', { type: 'offer.accept', offer: line.offer, lines: [line.id], qty: null, quote: 'Yes, the dagger.' });
     assert.equal(coin(g), before - line.price_gold, steps(g));
     assert.equal(daggers(g).length, 1);
     reloaded(g);

@@ -4,6 +4,7 @@ import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { rec } from '../../src/host.js';
 import { Chat4 } from './harness.js';
 import { hasFinanceContract, financeText } from '../../tools/replay/contract_f.mjs';
+import { tradeText } from '../../tools/replay/contract_s3.mjs';
 
 export const ALDERWATCH = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Alderwatch, Valedorn Crown`';
 export const CATA = 'loc.old_crown_catacombs';
@@ -49,9 +50,12 @@ export async function campaign(content, { seed, greeting = ALDERWATCH, cls = 'Ma
     await g.player(cls);
     await g.player(skills);
     const ask = g.llm;
-    g.llm = async (req) => (req.purpose.startsWith('plan') ? g.plans.shift() ?? null : ask(req));
+    // Handel Stufe 3: ein geskripteter Plan aus der Zeit vor cmd-2.0 erhält beim Aufruf die offengelegte Übersetzung auf das
+    // Angebotsbuch des Zustands vor der Nachricht (tools/replay/contract_s3.mjs); contract: false sendet ihn, wie er ist
+    g.llm = async (req) => (req.purpose.startsWith('plan') ? s3(g, g.plans.shift() ?? null) : ask(req));
     return g;
 }
+const s3 = (g, text) => (g.contract !== false ? tradeText(text, g.state(), g.content) : text);
 /** A player message the planner reads as these commands. */
 export async function say(g, text, ...commands) {
     g.chat.push({ mes: text, is_user: true, is_system: false, extra: {} });
@@ -75,7 +79,7 @@ export async function sayRepaired(g, text, first, repaired) {
     const plan = (cs) => { const p = JSON.stringify({ commands: cs.map((c, i) => ({ seq: i + 1, ...c, quote: own(c.quote) })) }); return g.contract !== false && hasFinanceContract(g.content.deltaVocab) ? financeText(p, 'plan', null, g.content) : p; };
     const asked = [];
     const answers = [plan(first), ...(repaired ? [plan(repaired)] : [])];
-    const llm = async (req) => { if (req.purpose.startsWith('plan')) { asked.push(req); return answers.shift() ?? null; } return g.llm(req); };
+    const llm = async (req) => { if (req.purpose.startsWith('plan')) { asked.push(req); return s3(g, answers.shift() ?? null); } return g.llm(req); };
     const r = await prepareGenerationAsync(g.chat, g.content, { type: 'normal', settings: { planner: true }, llm });
     if (r.action === 'panels') g.chat.push({ mes: r.panels.join('\n\n'), is_user: false, is_system: true, extra: { avereth_panel: true } });
     return { r, repair: asked.find((x) => x.purpose === 'plan_repair') || null };

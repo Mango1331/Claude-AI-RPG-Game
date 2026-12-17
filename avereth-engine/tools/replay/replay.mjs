@@ -31,6 +31,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
 import { hasContract, contractText } from './contract_c.mjs';
 import { hasFinanceContract, financeText } from './contract_f.mjs';
+import { hasTradeContract, tradeText } from './contract_s3.mjs';
 import { recording, adaptedTo } from '../gold/convert.mjs';
 import { toJsonLines } from '../extract_adapter.mjs';
 
@@ -155,8 +156,13 @@ export async function replayRun(E, run, { only = null, convert = null } = {}) {
             if (m.is_system && r.command) own.is_system = false; // a command line the host hid after answering it
             // Build .142: a recorded planner answer from before the finance contract gets its disclosed translation
             // (tools/replay/contract_f.mjs); it adds evidence only where the recorded words carry the recorded number
-            const prior = hasFinanceContract(content.deltaVocab) ? host.foldChat(copy, i).state : null;
-            const s = scripted(run.answers[i], prior ? (text, purpose) => financeText(text, purpose, prior, content, { message: own.mes ?? null }) : null);
+            // Handel Stufe 3: und ein Plan aus der Zeit vor cmd-2.0 die Übersetzung auf das Angebotsbuch (contract_s3.mjs)
+            const trade3 = hasTradeContract(content.commandVocab);
+            const prior = hasFinanceContract(content.deltaVocab) || trade3 ? host.foldChat(copy, i).state : null;
+            const s = scripted(run.answers[i], prior ? (text, purpose) => {
+                const t = hasFinanceContract(content.deltaVocab) ? financeText(text, purpose, prior, content, { message: own.mes ?? null }) : text;
+                return trade3 && /^(?:plan|interpret)/.test(purpose) ? tradeText(t, prior, content) : t;
+            } : null);
             let res;
             try {
                 res = await runtime.prepareGenerationAsync(copy, content, { type: 'normal', settings: {}, llm: s.llm });

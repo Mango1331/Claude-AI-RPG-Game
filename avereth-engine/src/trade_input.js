@@ -9,6 +9,8 @@ import { bidSale, carriedObjects, heldUnits, pricePositions, offerLocationWhy, o
 import { PLATE_ID } from './v4/guild.js';
 import { traderHere } from './v4/planner.js';
 import { knownPlace } from './v4/place_book.js';
+import { openOffers } from './v4/domain.js';
+import { wareKey } from './v4/items.js';
 
 export function tradePartners(s) {
     if (!s.scene || s.mode === 'creation' || s.entities.pc?.status === 'dead' || s.encounter || s.pending_combat?.length) return [];
@@ -89,6 +91,56 @@ export function counterOffers(s, content, party) {
         return lines.length === o.lines.length ? o : o.bid || !lines.length ? null : { ...o, lines };
     };
     return [...offers.filter(o => ordinaryOffer(s, content, o)), ...counterQuotes(s, content, party, offers, saleStock(s, content))].map(unlocked).filter(Boolean);
+}
+
+/**
+ * Handel Stufe 3 (Fachplan Handel 11 R2, GPT-HU-03): das eine Angebotsbuch eines Ortes – die gespeicherten offenen Angebote
+ * und die Tresenprojektionen jedes Handelspartners hier (Regal, Sonderzeile, Ankauf; counterOffers wie HUD und Erzähler).
+ * Eine Zeile je Position; side ist Alarics Seite (buy: er erhält die Ware, sell: er wird bezahlt). Planner (BOOK), consentOf
+ * und Preisschild lesen dieselben Zeilen; ein Angebot derselben ID steht einmal (das gespeicherte ist der Datensatz).
+ */
+export function bookOf(s, content) {
+    const rows = [];
+    const seen = new Set();
+    const add = (o, origin) => {
+        if (seen.has(o.id)) return;
+        seen.add(o.id);
+        const seller = o.gate ? 'the gate' : o.canon ? 'Guild' : personLabel(s, content, o.seller);
+        // a buyer's lot priced only as a whole (no line prices) is one line: the lot
+        if (o.bid && (o.lines || []).length > 1 && o.lines.some((l) => !Number.isInteger(l.price_gold))) {
+            rows.push({ ref: o.id, offer: o.id, line: null, lines: o.lines.map((l) => l.id), party: o.seller ?? null, seller, side: 'sell',
+                what: 'the whole lot: ' + o.lines.map((l) => `${l.what || l.object} ×${l.qty ?? 1}`).join(', '), object: null,
+                objects: o.lines.map((l) => ({ id: l.object, qty: l.qty ?? 1 })), qty: 1, left: 1, price: o.price_gold, each: o.price_gold,
+                key: null, src: 'engine', stock: null, terms: o.terms ?? 'firm', origin, canon: false, gate: false, lot: true });
+            return;
+        }
+        for (const l of o.lines || []) {
+            const qty = l.qty ?? 1;
+            const left = Math.max(0, qty - (l.sold || 0));
+            const price = Number.isInteger(l.price_gold) ? l.price_gold : o.bid && o.lines.length === 1 ? o.price_gold : null;
+            rows.push({
+                ref: `${o.id}/${l.id}`, offer: o.id, line: l.id, party: o.seller ?? null, seller, side: o.bid ? 'sell' : 'buy',
+                what: l.what || l.object, object: l.object || null, qty, left, price, each: price !== null && qty ? price / qty : null,
+                key: l.key || wareKey(content, l.profile || l, { offer: o }) || null, src: l.src || (o.bid || o.stock ? 'engine' : 'captured'),
+                stock: l.stock ?? null, terms: l.terms ?? 'firm', origin, canon: !!o.canon, gate: !!o.gate,
+            });
+        }
+    };
+    for (const o of openOffers(s).filter((x) => !offerAvailability(s, x))) add(o, 'stored');
+    for (const p of tradePartners(s)) for (const o of counterOffers(s, content, p)) add(o, 'counter');
+    return rows;
+}
+
+/** Die BOOK-Zeile des Planners (Stufe-3-Vertrag): jede Zeile mit ID, Gegenpartei, Seite, Ware und dem Preis der Engine. */
+export function bookText(rows) {
+    if (!rows.length) return 'BOOK: no open trade lines here';
+    const part = (r) => {
+        const units = r.stock === 'ample' ? `${r.qty} on the shelf, more on request` : r.left < r.qty ? `${r.left} of ${r.qty} left` : r.qty > 1 ? `${r.qty} units` : '1 unit';
+        const price = r.price === null ? 'price not named yet' : r.qty > 1 ? `${r.price} gold for ${r.qty} (${+(r.each).toFixed(2)} each)` : `${r.price} gold`;
+        const firm = r.terms !== 'firm' ? '; price not binding yet' : '';
+        return `${r.ref} (${r.party ? `${r.party}: ` : ''}${r.seller} ${r.side === 'buy' ? 'SELLS to Alaric' : 'BUYS from Alaric'}: ${r.what}${r.object ? ` [${r.object}]` : ''}; ${units}; ${price}${firm})`;
+    };
+    return `BOOK (the open trade lines here; trade names ONE line id; the engine holds every price): ${rows.map(part).join(' · ')}`;
 }
 
 const fail = reason => ({ok:false, reason});
@@ -212,13 +264,15 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
 
 export function tradeCommands(choice) {
     if (choice.kind === 'trade.accept') return [{seq:1,type:'offer.accept',offer:choice.offer,lines:choice.rows.map(p=>p.id)}];
-    if (choice.rows.length) return choice.rows.map(({id,units},i) => ({seq:i+1,type:'sell',object:id,to:choice.party,qty:units}));
+    // Handel Stufe 3: seine Anfrage nach einem Gebot ist ein Handel ohne Zeile (keine Zustimmung, kein Preis); die Engine
+    // öffnet die Anfrage je Gegenstand (commands.js tradeRequest)
+    if (choice.rows.length) return choice.rows.map(({id,units},i) => ({seq:i+1,type:'trade',line:null,with:choice.party,what:null,side:'sell',qty:units,alt:[],limit:null,object:id}));
     return [{seq:1,type:'other',what:'request trade terms'}];
 }
 
 /** Only the host attaches these fields, after matching the immutable selection. */
 export function boundTradeCommand(choice, command, label) {
     if (choice.kind === 'trade.accept') return {...command, quote:undefined, hudTrade:choice};
-    if (command.type === 'sell') return {...command, quote:undefined, inquiry:true};
+    if (command.type === 'trade') return {...command, quote:undefined, inquiry:true};
     return {...command, quote:label};
 }

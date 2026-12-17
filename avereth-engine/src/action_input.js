@@ -686,7 +686,7 @@ function fullBinding(expected,commands,seqs,ignored) {
 const KIND_TEXT={attack:'Angriff',skill:'Fähigkeit',use_skill:'Fähigkeit',sidestep:'Ausweichen',flee:'Flucht',move:'Bewegung',sprint:'Sprint',
     use:'Gegenstand benutzen',surrender:'Kapitulation',negotiation_answer:'Antwort auf das Angebot','quest.accept':'Vertrag annehmen',
     'quest.turn_in':'Vertrag abgeben','quest.abandon':'Vertrag aufgeben','board.read':'Aushang lesen',go:'Reise','journey.continue':'Weiterreise',
-    buy:'Kauf',sell:'Verkauf',pay:'Zahlung',give:'Übergabe',drop:'Ablegen',take:'Nehmen','offer.accept':'Angebot annehmen',
+    trade:'Handel',pay:'Zahlung',give:'Übergabe',drop:'Ablegen',take:'Nehmen','offer.accept':'Angebot annehmen',
     'guild.register':'Gildenregistrierung',activity:'Tätigkeit',attempt:'Versuch','development.accept':'Entwicklung annehmen',
     'development.decline':'Entwicklung ablehnen'};
 const COMBAT_TYPES=new Set(['attack','use_skill','skill','sidestep','flee','move','sprint']);
@@ -869,7 +869,7 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
     // One trade per structured input. Extra speech and travel can accompany a price enquiry;
     // an extra economic command would grant authority independent of the displayed choice.
     const trade=input.selection.kind.startsWith('trade.') && commands.find(c => !bound.includes(c)
-        && ['buy','sell','pay','give','drop','take','offer.accept','guild.register'].includes(c.type));
+        && ['trade','pay','give','drop','take','offer.accept','guild.register'].includes(c.type));
     if (trade)
         return real('Zusätzlichen Handel als eigene freie Eingabe klären.','neben dem ausgewählten Handel beschreibt dein Text ein weiteres Geschäft; je Eingabe gilt ein Handel',
             {said:saidText(trade,names),fix:['erst den ausgewählten Handel senden und das weitere Geschäft danach als eigene Eingabe']});

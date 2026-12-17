@@ -11,7 +11,7 @@ import { saleOfferLines, purchaseQuantityLimit } from '../../src/v4/trade.js';
 import { prepareGenerationAsync, processReplyAny } from '../../src/v4/runtime.js';
 // ADAPTED MOCK (Arch-P3/4): the recorded/scripted extractor answers are old JSON envelopes; the product reads JSON Lines, so
 // these tests hand them through tools/extract_adapter.mjs (tests/v4/adapted/runtime.js); the originals stay unchanged
-import { runExtraction as runLines } from './adapted/runtime.js';
+import { runExtraction as runLines, prepareGenerationAsync as preparePlanned } from './adapted/runtime.js';
 
 const f = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/user08_205_trade.json.gz',import.meta.url))));
 const content = await loadProductContent(), party = 'npc.npchide_buyer', offer = 'offer.t60.3';
@@ -70,8 +70,10 @@ test('User08 M61 direct acceptance reproduces the physical sale, purse and origi
     const reference=structuredClone(original);
     reference.push({mes:f.accept,is_user:true,extra:{}});
     const used=[];
-    await prepareGenerationAsync(reference,content,{llm:async({purpose})=>{used.push(purpose);return f.plans[used.length-1];}});
-    assert.deepEqual(used,['plan','plan_repair']);
+    // Handel Stufe 3: die aufgezeichneten Pläne im Vertrag cmd-2.0 (tests/v4/adapted/runtime.js, contract_s3.mjs); der erste
+    // war nur wegen party_words ungültig, ein Feld, das trade nicht mehr hat: er gilt jetzt ohne Reparatur
+    await preparePlanned(reference,content,{llm:async({purpose})=>{used.push(purpose);return f.plans[used.length-1];}});
+    assert.deepEqual(used,['plan']);
     const chat=structuredClone(original), before=state(chat);
     append(chat,accept,f.accept);
     const result=await prepareGenerationAsync(chat,content,{llm:noPlanner});assert.equal(result.action,'context');
@@ -122,14 +124,14 @@ test('M59 mixed price request with the Skill Stone question preserves the actual
     assert.deepEqual(after.places,reference.places);
     assert.equal(after.entities.pc.sheet.gold,120);
 });
-test('a pure enquiry against the existing 352 cp bid never accepts it, including an Extractor sale claim',async()=>{
+// Handel Stufe 3 (R5): die Anfrage öffnet keine erwartete Antwort zum Verkauf mehr; was die Erzählung danach meldet, bucht nie
+test('a pure enquiry against the existing 352 cp bid never accepts it; the reply after it books no sale (R5)',async()=>{
     const chat=structuredClone(storyBids);append(chat,ask,'What would you pay for these materials?');
     await prepareGenerationAsync(chat,content,{llm:noPlanner});
     assert.deepEqual(rec(chat[61]).events.filter(money),[]);
     chat.push({mes:'The buyer offers to take the materials for the same price.',is_user:false,extra:{}});
     processReplyAny(chat,62,content,{});
-    const expected=Object.fromEntries(items.map((_,i)=>[i+1,{sold:true,price_gold:352}]));
-    await runLines(chat,62,content,async()=>JSON.stringify({scene:'here',expected,deltas:[]})); // Arch-P3/4 (§13.7.1): ADAPTED MOCK, old envelope → JSON Lines
+    await runLines(chat,62,content,async()=>JSON.stringify({scene:'here',expected:{},deltas:[]})); // Arch-P3/4 (§13.7.1): ADAPTED MOCK, old envelope → JSON Lines
     assert.equal(rec(chat[62]).extraction.status,'applied');
     assert.equal(state(chat).entities.pc.sheet.gold,120);
     assert.deepEqual(state(chat).objects,state(storyBids).objects);

@@ -529,7 +529,7 @@ export function playerActionsBlock(outcome, { content = null, talk = false } = {
     for (const x of outcome.extra || []) lines.push(x);
     const cue = eventCue(outcome.auth?.pulse, { content, talk });
     if (cue) lines.push(cue);
-    if ((outcome.resolutions || []).some((r) => (r.type === 'buy' || r.type === 'pay') && r.status === 'pending')) {
+    if ((outcome.resolutions || []).some((r) => (r.type === 'trade' || r.type === 'pay') && r.status === 'pending')) {
         lines.push('PENDING TRADE IS A HARD STOP: state the seller\'s actual price and stop BEFORE any payment, delivery, drinking, eating or other action that depends on the unaccepted purchase. A later player turn can explicitly accept the offer, at which point the engine debits coin and grants the goods/service. An unrelated independent action is unaffected.');
     }
     // Patch 3 (live 18.10.2026: on the road Alaric "hunted a pair of wood pigeons, roasted and ate them"): where time
@@ -1552,7 +1552,7 @@ export function buildContext(state, content, opts = {}) {
         profile: situationProfile({
             systemQuery: !!opts.systemQuery,
             combat: !!state.encounter,
-            trading: trading || (opts.outcome?.resolutions || []).some((r) => ['buy', 'sell', 'offer.accept', 'offer.decline'].includes(r.type) && r.status !== 'refused'),
+            trading: trading || (opts.outcome?.resolutions || []).some((r) => ['trade', 'offer.accept', 'offer.decline'].includes(r.type) && r.status !== 'refused'),
             travel: (opts.outcome?.auth?.gos || []).length > 0 || arrivalIds.length > 0,
             guild: (opts.outcome?.resolutions || []).some((r) => /^(?:quest|guild|board)\./.test(r.type)) || (!scored.some((x) => x.score >= 400) && !!hallOf(state, state.scene.at)),
             talk: scored.some((x) => x.score >= 400),

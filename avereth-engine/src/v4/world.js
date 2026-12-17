@@ -37,7 +37,7 @@ import { sceneHandle } from './scene_handles.js';
 import { conflictReference, helperRefusal } from './fight_help.js';
 import { helperNow } from '../combat.js';
 // .279 (K1.2): the predicates of a name (.280 W4: one list, knowledge.js NAME_PREDICATE)
-import { engineGrantGroups, engineGrants, lootStackOf } from './loot.js';
+import { engineGrantGroups, engineGrants } from './loot.js';
 import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, sharedDevelopment, stanceShown, deniesOrRefuses, socialSince, shownBy, REGARD_FACETS, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName, PC_LOOK_FACT } from '../knowledge.js';
 import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
 import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
@@ -57,7 +57,7 @@ import { bindAnchorEvents, anchorName } from './anchors.js';
 import { heldEvents, taggedThing, searchFailedNow } from './recovery.js';
 import { isV2 } from './contract_terms.js';
 import { blockOf } from './quests/blocks.js';
-import { foreignOwner, paidWorkLine, paidServices, claimText, askedAnew, keyWords, sameWords, tradeObject, pickLines, linePrice, claimsGiven, tradeContradictions, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
+import { foreignOwner, paidWorkLine, paidServices, claimText, askedAnew, keyWords, sameWords, tradeObject, linePrice, claimsGiven, tradeContradictions, unitsText, offerAdvice, saleOfferLines, rateUnits, displayedWare, wareOnSale, bidAnchor, closeLines } from './trade.js';
 import { commercialAnchor, findQuote, priceEvidence, reportedPrice, openConditionNear, moneyLiteral, clauseOf, lotDelimitation } from './finance_evidence.js';
 import { reportPlace, boardPlaceEvents, knownByName } from './known.js'; // Arch-P3/4 fix (§13.4.3): knownByName for a find's name
 import { setIntentEvents, endIntentEvents } from './intents.js';
@@ -80,8 +80,8 @@ const FIGHT_MOMENT = /^(?:behaviou?r|demeanou?r|position|posture|stance|gait|mov
 // Patch 3: the commands that make one of Alaric's own acts (a fact "pc ate …" after his own use is no news, no overreach)
 const ACT_COMMANDS = {
     '^(?:ate|eat|drank|drink|drunk|consum|used)': ['use'],
-    '^(?:bought|buy|purchas|spent|paid)': ['buy', 'offer.accept', 'pay'],
-    '^(?:sold|sell|traded|trade)': ['sell', 'offer.accept'],
+    '^(?:bought|buy|purchas|spent|paid)': ['trade', 'offer.accept', 'pay'],
+    '^(?:sold|sell|traded|trade)': ['trade', 'offer.accept'],
     '^(?:dropped|drop|discard|left|abandon)': ['drop'],
     '^(?:gave|give)': ['give'],
     '^(?:hunt|caught|catch|gather|forag|picked|loot|butcher|skinn|cook|roast|craft|kill|slew)': ['activity', 'take', 'use'],
@@ -136,7 +136,6 @@ const TOWN_EDGE = /\b(?:gates?|gatehouse|gateway|walls?|queue|streets?|square|ma
 const SHORT_OF_TOWN = /\b(?:before|short\s+of|toward|towards|approach\w*|(?:road|way|path|track)\s+(?:to|toward|towards)|sight\s+of|not|never|miles?|leagues?|hours?|away\s+from|outside\s+(?:the\s+)?(?:walls|town|city))\b/;
 // User30 .289 A3 (C30-A3): words of a price for all of the goods before the buyer ("the whole lot", "all of it",
 // "everything") – never with an exception after them ("everything but the bones"); a bare "the lot" can be one ware's lot
-const WHOLE_LOT_SAID = /\b(?:(?:the\s+)?(?:whole|entire)\s+(?:lot|pile|spread|batch|haul|load|thing)|all\s+of\s+(?:it|this|that)|every\s?thing)\b(?!\s*,?\s*(?:but|except|save|bar|apart|other\s+than|without|minus|less|short\s+of)\b)/i;
 /** Fachplan Reise/Ort/Szene L10: the class of an arrival's refusal by its rule (and the engine's own reason text). */
 export function endClass(rule, why = '') {
     if (rule === 'combat') return 'combat';
@@ -3098,7 +3097,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 reject(d, 'unknown', `the engine has no handler for ${d.type}`);
         }
         acceptStep(d);
-        if (acceptedSteps.has(String(d.seq)) && ['enter', 'person.new'].includes(d.type)) settleCanonicalPurchases();
         if (waitingWay && !waitsHere(waitingWay.g)) setOut(); // Arch-P3/4 fix (§13.4.2): the step it waited for is settled
     }
     // a hand-over whose offer never came to be (refused) stands as the story told it
@@ -3184,15 +3182,9 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // Handel Stufe 1.8 (GPT-Korrektur 3, NSC-Autonomie): the payee or seller refused in this reply: the step's open card
         // closes now, no button stays that could pay against that choice (commands.js cardAnswer)
         if (type === 'card' && e.refused === true) refusedCard(k);
-        if ((type === 'buy' || type === 'pay') && e.taken_anyway === true) overreach(type === 'buy' ? 'purchase' : 'payment', `the reply had Alaric ${type === 'buy' ? 'take or use what he had not bought' : 'pay'} although he had not agreed`);
-        if ((type === 'buy' || type === 'pay') && e.priced === true) {
+        if (type === 'pay' && e.taken_anyway === true) overreach('payment', 'the reply had Alaric pay although he had not agreed');
+        if (type === 'pay' && e.priced === true) {
             for (const dec of s.decisions.filter((x) => x.seq === Number(k) && x.turn === s.turn && !x.priced)) emit({ t: 'decision.opened', d: { decision: { ...dec, priced: true } } });
-        }
-        if (type === 'sell' && !explicitTravel) sale(k, e);
-        if (type === 'sell' && explicitTravel && e.sold && !events.some(x => x.t === 'transaction.completed' && x.d.to === 'pc')) {
-            // Mechanikrunde N9 B (ENT-425): the sale the reply told at a price his sale allows is his card to confirm
-            // (saleCard); a sale summary itself still pays nothing
-            if (!saleCard(k, e)) reject({ seq: Number(k), type: 'expected' }, 'sale_evidence', 'a sale summary cannot pay without an accepted matching bid');
         }
     }
 
@@ -3251,10 +3243,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
 
     if (explicitTravel) {
         step = { kind: 'engine' };
-        for (const { dec, why } of settleCanonicalPurchases()) {
-            const notice = `NOT BOUGHT — ${dec.what}: ${why}. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase.`;
-            system.push(notice); corrections.push(notice);
-        }
         for (const dec of s.decisions.filter(x => ['purchase', 'sale'].includes(x.kind)))
             emit({ t: 'decision.closed', d: { id: dec.id, status: 'expired' } });
     }
@@ -5238,49 +5226,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         return stated.includes(gold) || numbersIn(prose).has(gold) || !stated.length ? gold : null;
     }
 
-    /** Fulfil current consent against known stock at the chronological shop visit, not from priced:true. */
-    function settleCanonicalPurchases() {
-        const missing = [];
-        if (!explicitTravel || !cPath || rulesetOf(s) < 2) return missing;
-        const was = step;
-        step = { kind: 'conditional' };
-        try {
-            for (const dec of s.decisions.filter(x => x.kind === 'purchase' && x.turn === s.turn)) {
-                if (!Number.isInteger(dec.max_gold) && !dec.any_price) {
-                    missing.push({ dec, why: 'no agreed price or price limit' }); continue;
-                }
-                const matches = Object.values(s.offers).filter(o => o.canon && o.stock === 'manuals'
-                    && o.status === 'open' && o.at === dec.at && o.at === s.scene.at && (!dec.seller || dec.seller === o.seller))
-                    .map(o => ({ o, lines: purchaseLines(dec.what, o.lines) })).filter(x => x.lines.length);
-                const match = matches.length === 1 ? matches[0] : null;
-                // .185 (Z1.3; natural batch 13.11.2026: every failed conditional purchase read "no single valid canonical
-                // offer at the reached shop", the reason of the Guild's manuals): the reason of this purchase
-                const shop = Object.values(s.offers).some(o => o.canon && o.stock === 'manuals' && o.at === dec.at);
-                const refusedOffer = rejected.find(x => x.type === 'offer');
-                let why = match ? offerAvailability(s, match.o) : shop ? 'no single valid canonical offer at the reached shop'
-                    : refusedOffer ? `the seller's price was not recorded (${String(refusedOffer.why).slice(0, 100)})`
-                        : 'the seller named no binding total for it in this reply (one total with its coin word, such as "four gold")';
-                const pick = match && !why ? pickLines(match.o, match.lines.map(l => l.id), dec.qty ?? null) : null;
-                if (pick) why = pick.error || (pick.clarify ? 'the quantity or goods need clarification' : null);
-                if (pick && !why) {
-                    why = bookPurchase(s, buyEmit, { offer: match.o, picks: pick.picks, gold: pick.gold, content, consent: dec, treatNow: false,
-                        objectId: name => uniqueObjectId(s, tag, name) }).error || null;
-                    if (why === 'not enough coin') why = shortfallText(pick.gold, s.entities.pc.sheet.gold);
-                    if (!why) {
-                        for (const p of pick.picks) bought.push({ what: p.line.what, units: p.units, seller: match.o.seller, left: p.units });
-                        counterparts.add(match.o.seller);
-                        emit({ t: 'decision.closed', d: { id: dec.id, status: 'accepted' } });
-                        emit({ t: 'cmd.completed', d: { seq: dec.seq, ok: true } });
-                        continue;
-                    }
-                }
-                missing.push({ dec, why });
-            }
-        } finally { step = was; }
-        return missing;
-    }
-
-    /** An offer, and then the hand-overs that waited for it: refused when its purchase booked them, else as told. */
     function offer(d) {
         offerLines(d);
         settleDeferred();
@@ -5366,16 +5311,10 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             d = { ...d, lines: d.lines.filter(l => !reversed.includes(l)) };
             if (!d.lines.length) return;
         }
-        // OR282-C01: his own open purchase here (a BUY with its limit, the decision the booking below answers) names the
-        // lot he asked this seller to price. A reported line that is that lot (trade.js purchaseLines), where a standing
-        // position is not, answers his order: it neither reprices that position nor falls under its price ("loft, stew
-        // and bread for two" against the loft alone). Any other report of the same position keeps S13 as before
-        const orders = s.decisions.filter((x) => x.kind === 'purchase' && (x.max_gold !== null || x.any_price) && x.at === s.scene.at && (!x.seller || x.seller === seller));
-        const ordered = (a, b) => orders.some((x) => purchaseLines(x.what, [a]).length > 0 && purchaseLines(x.what, [b]).length === 0);
         // the position a newly reported line (a) is of a standing one (b)
         const sameArticle = (a,b) => a.profile?.kind === 'gear' || b.profile?.kind === 'gear'
             ? normText(a.what) === normText(b.what)
-            : sameWant(a.what,b.what) && sameWant(b.what,a.what) && !ordered(a, b);
+            : sameWant(a.what,b.what) && sameWant(b.what,a.what);
         // Build .142 (§3.3, §6.1): every line carries its terms (dealTerms) on the planner path; the price of a line is
         // the one its own words carry, never a coin amount found elsewhere in the reply. A line whose figures disagree,
         // or whose words carry no price at all, is not recorded (the story is told so); a line with a price that does
@@ -5541,10 +5480,10 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // Paket 1D (Fachplan §13.2.3, ENT-417): a service he has paid this seller for and is still owed (trade.js
         // paidServices), reported again (the same service: every key word of one name in the other's), is that paid claim,
         // not a new offer of it: told again it is not bought twice. Arch-Paket 2 (GPT-P1-03): the claim lasts past the
-        // encounter; a line his own words this turn (or his open order of this seller) ask for another one of is a new
+        // encounter; a line his own words this turn ask for another one of is a new
         // position, marked `anew` for the booking boundary (trade.js claimAgainWhy)
         const claims = paidServices(s, seller);
-        const asked = [s.last?.input || '', ...orders.map((x) => x.what || '')].join('. ');
+        const asked = s.last?.input || '';
         // Mechanik-Naturtest GELD-03 (M3-R-32053 #37): a meal he is owed (trade.js paidServices: the breakfast paid with his
         // bed) is also the meal line the price check below reads as its position (sameArticle), in whatever words: until then
         // "the one gold we said" for "pottage and toasted yesterday's bread" priced the paid "bread and pottage in the
@@ -5576,17 +5515,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             lines = lines.filter((l) => !again.includes(l));
             if (!lines.length) return;
         }
-        // OR282-C01 (GPT §15.2): the answer to his order that takes in a standing service position of this seller (that
-        // position's words, read as the same position were it not for his order) is that service and more: "loft, stew
-        // and bread for two" takes in the loft. Where the reported line names no service kind of its own (other or none),
-        // it carries the one kind of the position(s) it takes in, so that what he bought is what the engine knows (the
-        // paid bed: trade.js paidLodging, pulse.js pauseSafety). Its price and words stay the line's own
-        for (const l of lines.filter((x) => x.kind === 'service' && (!x.service || x.service === 'other'))) {
-            const kinds = new Set(openOffers(s).filter((o) => !o.bid && !o.canon && o.seller === seller).flatMap((o) => o.lines)
-                .filter((x) => x.kind === 'service' && x.service && x.service !== 'other' && sameWant(l.what, x.what) && sameWant(x.what, l.what) && ordered(l, x))
-                .map((x) => x.service));
-            if (kinds.size === 1) l.service = [...kinds][0];
-        }
         // the seller's latest price for the same thing stands: an open offer of theirs for it closes (one price at a
         // time, as for a buyer's bid); an unchanged one stays and is not offered twice
         // Build .142: the same terms are part of "the same price"; an unconfirmed new report never closes a standing offer
@@ -5613,57 +5541,18 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         for (const l of lines) { const shown = displayedWare(s, l, { seller, at: s.scene.at, taken }); if (shown) { l.object = shown; taken.add(shown); } }
         const id = `offer.t${tag}.${Object.keys(s.offers).length + 1}`;
         emit({ t: 'offer.created', d: { offer: { id, seller, at: s.scene.at, status: 'open', canon: false, turn: s.turn, lines } } });
-        // a purchase Alaric agreed to in advance, within his limit (buy with max_gold or any_price), in the number he named
-        const requests = s.decisions.filter((x) => (!explicitTravel || x.turn === s.turn) && x.kind === 'purchase' && (x.max_gold !== null || x.any_price) && x.at === s.scene.at && (!x.seller || x.seller === seller)).sort((a, b) => b.turn - a.turn || (b.seq || 0) - (a.seq || 0));
-        const handled = [];
-        for (const dec of requests) {
-            if (handled.some(d => samePurchaseRequest(dec, d, seller))) {
-                emit({ t: 'decision.closed', d: { id: dec.id, status: 'expired' } });
-                continue;
-            }
-            handled.push(dec);
-            const o = s.offers[id];
-            if (!dec.seller) {
-                const candidates = fw.accept.filter(x => x.type === 'offer' && x.lines?.some(l => purchaseLines(dec.what, [l]).length));
-                if (new Set(candidates.map(x => String(x.seller))).size > 1) continue;
-            }
-            if (o.status !== 'open') continue;
-            // Build .142: his consent in advance buys only what binds (a firm line); his limit makes nothing binding
-            const binding = o.lines.filter((l) => (l.terms ?? 'firm') === 'firm');
-            const lines = cPath && rulesetOf(s) >= 2 ? purchaseLines(dec.what, binding) : wantedLines(dec.what, o.lines);
-            if (!lines.length) continue;
-            const pick = pickLines(o, lines.map((l) => l.id), dec.qty ?? null);
-            if (pick.clarify || pick.error) { system.push(`NOT BOUGHT — ${pick.error || `which of ${pick.clarify.join(' or ')} he wants ${dec.qty} of is open`}`); continue; }
-            if (pick.picks.some(p => correctedPrices.has(p.line.id)) && !Number.isInteger(dec.max_gold)) {
-                system.push('NOT BOUGHT — the gear price was corrected. Review the displayed offer and accept it explicitly.');
-                emit({ t: 'decision.closed', d: { id: dec.id, status: 'expired' } });
-                continue;
-            }
-            const price = pick.gold;
-            const what = pick.picks.map((p) => unitsText(p.line.what, p.units)).join(', ');
-            const coin = s.entities.pc.sheet.gold;
-            if ((!dec.any_price && !Number.isInteger(dec.max_gold)) || (Number.isInteger(dec.max_gold) && price > dec.max_gold)) { system.push(`NOT BOUGHT — ${what}: ${price} gold is above his limit of ${dec.max_gold} gold`); emit({ t: 'decision.closed', d: { id: dec.id, status: 'too_expensive' } }); continue; }
-            if (coin < price) { system.push(`NOT BOUGHT — ${what}: ${shortfallText(price, coin)}`); emit({ t: 'decision.closed', d: { id: dec.id, status: 'no_coin' } }); continue; }
-            grant('player.buy');
-            const booked = bookPurchase(s, buyEmit, { offer: o, picks: pick.picks, gold: price, objectId: (name) => uniqueObjectId(s, tag, name), content, consent: dec, treatNow: false });
-            if (booked.error) {
-                system.push(`NOT BOUGHT — ${booked.error === 'not enough coin' ? `${what}: ${shortfallText(price, s.entities.pc.sheet.gold)}` : booked.error}`);
-                if (booked.clarify && !corrections.includes(`NOT BOUGHT — ${booked.error}.`)) corrections.push(`NOT BOUGHT — ${booked.error}.`);
-                continue;
-            }
-            for (const p of pick.picks.filter((x) => x.line.kind === 'goods')) bought.push({ what: p.line.what, units: p.units, seller, left: p.units });
-            counterparts.add(seller);
-            emit({ t: 'decision.closed', d: { id: dec.id, status: 'accepted' } });
-            emit({ t: 'cmd.completed', d: { seq: dec.seq, ok: true } });
-            boughtAfter(what, price, seller);
-        }
     }
 
     /** PAIR-01: what his own steps of this message bought from this seller (an offer.accept the engine resolved): its words. */
     function boughtNow(seller) {
-        const done = new Set((outcome.resolutions || []).filter((r) => r.type === 'offer.accept' && r.status === 'resolved').map((r) => r.seq));
-        return (planned || []).filter((c) => c?.type === 'offer.accept' && done.has(c.seq) && state.offers?.[c.offer]?.seller === seller && !state.offers[c.offer].bid)
-            .flatMap((c) => { const o = state.offers[c.offer]; return [...(o.lines || []), ...(o.settled || [])].filter((l) => !c.lines?.length || c.lines.includes(l.id)).map((l) => l.what); });
+        const done = new Set((outcome.resolutions || []).filter((r) => ['trade', 'offer.accept'].includes(r.type) && r.status === 'resolved').map((r) => r.seq));
+        return (planned || []).filter((c) => done.has(c?.seq) && ['trade', 'offer.accept'].includes(c.type)).flatMap((c) => {
+            const [offer, line] = c.type === 'trade' ? String(c.line || '').split('/') : [c.offer, null];
+            const o = state.offers?.[offer];
+            if (!o || o.seller !== seller || o.bid) return [];
+            const ids = c.type === 'trade' ? (line ? [line] : null) : c.lines?.length ? c.lines : null;
+            return [...(o.lines || []), ...(o.settled || [])].filter((l) => !ids || ids.includes(l.id)).map((l) => l.what);
+        });
     }
     /**
      * PAIR-01: a line of several things (and, with, plus, a comma: trade.js paidAgainWhy's reading) one of which is that ware:
@@ -5675,14 +5564,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         const own = head(String(ware || '').split(/\b(?:with)\b|,/i)[0]);
         const parts = normText(String(what || '')).split(/\b(?:and|with|plus)\b|,|&/).filter((x) => keyWords(x).length);
         return !!own && parts.length > 1 && parts.some((x) => head(x) === own);
-    }
-
-    // .185 (Z2; GPT E-1): a purchase he agreed to in advance is booked here, after the reply; the player sees it at once,
-    // the next reply knows it is done (the narrator showed no hand-over in this one)
-    function boughtAfter(what, price, seller) {
-        system.push(`BOUGHT — ${what} for ${price} gold from ${entityLabel(s, seller)} (booked after the reply, within the price he had agreed to)`);
-        const fact = `BOUGHT AFTER THE LAST REPLY — Alaric paid ${entityLabel(s, seller)} ${price} gold for ${what} (the engine booked it after that reply, within the price he had agreed to): it is done. Show the hand-over now if the last reply did not; he pays nothing more for it and does not buy it again.`;
-        if (!corrections.includes(fact)) corrections.push(fact);
     }
 
     /**
@@ -5744,21 +5625,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         return { terms: 'unverified', price, condition: null, evidence, why };
     }
 
-    /**
-     * User28 U28-15: the stack of his that a bid line means although it names a piece someone else holds, or null. Only
-     * his own open sale here proves it: that buyer, a stack of his of the same loot stack as the piece named (loot.js
-     * lootStackOf, never a mere name), exactly the units of the line, and no other line of this bid naming it or using
-     * that sale. One such sale, else none (no guess between two).
-     */
-    function chosenSale(buyer, o, l, assigned, named) {
-        const stack = lootStackOf(o);
-        if (!stack || !Number.isInteger(l.qty)) return null;
-        const fits = (s.decisions || []).filter((x) => x.kind === 'sale' && x.seller === buyer && x.at === s.scene.at && x.qty === l.qty
-            && typeof x.object === 'string' && !assigned.has(x.id) && !named.has(x.object))
-            .map((x) => ({ decision: x, object: tradeObject(s, content, x.object) }))
-            .filter((x) => x.object?.holder?.entity === 'pc' && (x.object.qty ?? 1) >= l.qty && lootStackOf(x.object) === stack);
-        return fits.length === 1 ? fits[0] : null;
-    }
     /** U28-15: a bid that is not recorded is told, to the player (System) and to the next reply (correction), with why. */
     function bidRefused(buyer, d, why) {
         const party = entityLabel(s, buyer);
@@ -5768,33 +5634,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         if (!corrections.includes(correction)) corrections.push(correction);
     }
 
-    /**
-     * User30 .289 A3: his goods a buyer here has before her as this reply begins – the lines of her bids here open then
-     * and his sale steps to her this turn – as far as he still holds them (object → {object, what, qty}), or null.
-     * GPT-U30-01 (GPT-Codereview): an earlier bid of hers belongs to the lot only where it is for goods of this price
-     * (the same lot priced anew, C30-A3 M196); a bid of hers for other goods is a package of its own and stays one, as
-     * a sale step of an earlier turn does.
-     */
-    function lotOnTable(buyer, named) {
-        const made = new Set(events.filter((e) => e.t === 'offer.created').map((e) => e.d.offer.id));
-        const closed = new Set(events.filter((e) => e.t === 'offer.closed').map((e) => e.d.id));
-        const bids = Object.values(s.offers || {}).filter((o) => o.bid && o.seller === buyer && o.at === s.scene.at && !made.has(o.id)
-            && (o.status === 'open' || closed.has(o.id)) && (o.lines || []).some((l) => named.some((n) => n.object === tradeObject(s, content, l.object)?.id)));
-        const steps = (s.decisions || []).filter((x) => x.kind === 'sale' && x.seller === buyer && x.at === s.scene.at && x.turn === s.turn && typeof x.object === 'string');
-        const lot = new Map();
-        for (const x of [...bids.flatMap((o) => o.lines || []), ...steps]) {
-            const o = tradeObject(s, content, x.object);
-            if (!o || o.holder?.entity !== 'pc') continue;
-            const qty = Math.min(o.qty ?? 1, Math.max(lot.get(o.id)?.qty || 0, x.qty ?? 1));
-            lot.set(o.id, { object: o.id, what: o.name, qty });
-        }
-        return lot.size ? lot : null;
-    }
-    /** User30 .289 A3: do these words name any goods he holds (then "the whole lot of pelts" is the pelts, not all of it)? */
-    function namesGoods(text) {
-        const words = new Set(normText(text).replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).map((w) => w.replace(/s$/, '')));
-        return heldBy(s, 'pc').some((o) => { const h = keyWords(o.name).at(-1)?.replace(/s$/, ''); return !!h && words.has(h); });
-    }
     /**
      * Prototype C (4.3.0-c.6.6.5): someone names what they would pay Alaric for things he holds (live 15.10.2026: "eight
      * silver for the lot" became an offer to SELL him his own parts). The bid names his things by id and the units of
@@ -5810,18 +5649,8 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         }
         const lines = [];
         const given = [];
-        // User28 U28-15 (T68/T69): the bid named the wolf parts by the ids of the first ones, sold to this very buyer; his
-        // open sales here name the stacks he chose. A line is that stack only where one open sale of his proves it.
-        const assigned = new Set();
-        const named = new Set((d.lines || []).map((l) => l.object).filter((x) => typeof x === 'string'));
         for (const l of d.lines || []) {
-            let o = typeof l.object === 'string' ? tradeObject(s, content, l.object) : objectRef(l.object);
-            const chosen = o && o.holder?.entity !== 'pc' ? chosenSale(buyer, o, l, assigned, named) : null;
-            if (chosen) {
-                assigned.add(chosen.decision.id);
-                emit({ t: 'note', d: { kind: 'bid.object.assigned', seq: d.seq ?? 0, buyer, named: o.id, object: chosen.object.id, decision: chosen.decision.id, qty: l.qty } });
-                o = chosen.object;
-            }
+            const o = typeof l.object === 'string' ? tradeObject(s, content, l.object) : objectRef(l.object);
             if (!o || o.holder?.entity !== 'pc') {
                 reject(d, 'offer', `a bid is for things Alaric holds (${JSON.stringify(l.object).slice(0, 60)} is not his)`);
                 bidRefused(buyer, d, o ? `${o.name} [${o.id}] is not his${o.holder?.entity ? ` (${entityLabel(s, o.holder.entity)} holds it)` : ''}` : `${JSON.stringify(l.object).slice(0, 60)} is nothing he holds`);
@@ -5841,16 +5670,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             else lines.push({ id: `l${lines.length + 1}`, what: o.name, kind: 'goods', service: null, object: o.id, qty, price_gold: null });
         }
         if (!lines.length || !Number.isInteger(d.price_gold)) { reject(d, 'offer', 'a bid names his things and one price'); return; }
-        // User30 .289 A3 (C30-A3 M196: "leave the whole lot with me and I'll go to thirty-nine" came with 9 of the 11 goods on
-        // the counter): a price for the whole lot that names no goods of its own is for all his goods the buyer has before
-        // her (lotOnTable), never silently for part of them. Only where the lines are part of that lot; anything else
-        // stays as the report names it
-        const table = WHOLE_LOT_SAID.test(`${d.said ?? ''} ${d.pricing?.quote ?? ''}`) && !namesGoods(`${d.said ?? ''} ${d.pricing?.quote ?? ''}`) ? lotOnTable(buyer, lines) : null;
-        if (table && lines.every((l) => (table.get(l.object)?.qty ?? 0) >= l.qty)
-            && (table.size > lines.length || lines.some((l) => table.get(l.object).qty > l.qty))) {
-            emit({ t: 'note', d: { kind: 'bid.lot.completed', seq: d.seq ?? 0, buyer, named: lines.map((l) => `${l.object}×${l.qty}`), lot: [...table.values()].map((x) => `${x.object}×${x.qty}`) } });
-            lines.splice(0, lines.length, ...[...table.values()].map((x, i) => ({ id: `l${i + 1}`, what: x.what, kind: 'goods', service: null, object: x.object, qty: x.qty, price_gold: null })));
-        }
         // User30 .289 A3 (C30-A3 M196: condition "the skeleton bones and dust stay with Alaric" on the price for the pelts,
         // fangs, hides and tusks): which of his goods are no part of the lot is the lot's scope, no open condition
         if (typeof d.condition === 'string' && d.condition.trim() && lotDelimitation(d.condition,
@@ -5904,24 +5723,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             system.push(`NOT A BINDING BID — ${entityLabel(s, buyer)} for ${goods} (${t.price} gold): ${t.why}. Nothing was sold.`);
             corrections.push(`${entityLabel(s, buyer)}'s bid for ${goods} is not binding: ${t.why}. Nothing was sold; Alaric still holds the goods and his coin is unchanged. A sale needs a binding price from the buyer and Alaric's acceptance.`);
             return;
-        }
-        if (explicitTravel) {
-            const price = t.price;
-            const consents = lines.map(l => s.decisions.find(x => x.kind === 'sale' && x.turn === s.turn && x.at === s.scene.at
-                && (!x.seller || x.seller === buyer) && x.object === l.object && x.qty === l.qty && Number.isInteger(x.min_gold)));
-            const ambiguous = fw.accept.filter(x => x.type === 'bid' && x.lines?.some(l => lines.some(y => y.object === l.object)));
-            if (consents.some(x => !x) || (consents.some(x => !x.seller) && new Set(ambiguous.map(x => String(x.buyer))).size > 1)
-                || price < consents.reduce((sum, x) => sum + x.min_gold, 0)) return;
-            grant('player.sell');
-            const result = bookSale(s, emit, { offer: s.offers[id], buyer, gold: price, what: goods,
-                items: lines.map(l => ({ ref: l.object, units: l.qty, splitId: `${l.object}_${tag}_${d.seq}` })),
-                floor: consents.reduce((sum, x) => sum + x.min_gold, 0) });
-            if (result.error) { reject(d, 'sale', result.error); return; }
-            emit({ t: 'offer.closed', d: { id, status: 'accepted' } });
-            for (const dec of consents) {
-                emit({ t: 'decision.closed', d: { id: dec.id, status: 'sold' } });
-                emit({ t: 'cmd.completed', d: { seq: dec.seq, ok: true } });
-            }
         }
     }
 
@@ -6000,73 +5801,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         if (!corrections.includes(c)) corrections.push(c);
     }
 
-    /**
-     * Mechanikrunde N9 B (ENT-425): a sale of his (sell step k: the thing, its units, the buyer here, his lowest price)
-     * that the reply tells as agreed at a price that price allows, without the buyer's bid line the engine books a sale
-     * by: his confirmation card (route "sale"), never a booking. "#pay <id>" sells exactly this through bookSale, which
-     * checks the buyer here, the thing still his and his price again (native_pay.js); the card lapses with his next action
-     * or a change of place. No price in the report, or one below his: no card (the reason as before).
-     */
-    function saleCard(k, e) {
-        const dec = s.decisions.find((x) => x.kind === 'sale' && String(x.seq) === String(k) && x.turn === s.turn);
-        if (dec && lotCards.has(dec.object)) return true;
-        const price = Number.isInteger(e.price_gold) ? e.price_gold : null;
-        if (!dec || !price || price < 0 || (Number.isInteger(dec.min_gold) && price < dec.min_gold)) return false;
-        const buyer = dec.seller;
-        if (!buyer || !s.scene.present.includes(buyer) || statusOf(s, buyer) === 'dead') return false;
-        const n = saleUnits(s, dec.object, dec.qty ?? null);
-        if (n.error) return false;
-        // Nutzertest D3 (ENT-430; M3-M-32059-T1 #76/#77: "thirty-one gold … for the shed skin, the five fangs and the three
-        // sacs", one SELL of the skin, the reply handing over all three for 31: the card sold the skin alone for the lot's
-        // total): the told price is the lot's that this reply hands to the same buyer – his other sale steps to that buyer
-        // in this message and his things the reply moves to the buyer (refused as story moves). The card names the whole
-        // lot; "#pay" sells exactly it for that one total, or nothing
-        const items = [{ object: dec.object, units: n.units, what: dec.what }];
-        const addItem = (object, qty, what) => {
-            const o = object && s.objects[object];
-            if (!o || o.holder?.entity !== 'pc' || items.some((x) => x.object === object)) return;
-            const m = saleUnits(s, object, Number.isInteger(qty) && qty > 0 ? qty : null);
-            if (!m.error) items.push({ object, units: m.units, what: what || o.name });
-        };
-        // a sale step the reply prices on its own (b18-rogue #196: plates 138 gold, claws 15 gold) is its own card; one told
-        // with the same total, or with none, belongs to this lot (b16-rogue-sale #80: pelts and fangs, 17 gold for everything)
-        const ownPrice = (x) => { const o = expected?.[String(x.seq)]; return o?.sold === true && Number.isInteger(o.price_gold) && o.price_gold !== price; };
-        for (const x of s.decisions.filter((x) => x.kind === 'sale' && x.turn === s.turn && x.seller === buyer && x !== dec && String(x.seq) !== String(k) && !ownPrice(x))) addItem(x.object, x.qty, x.what);
-        for (const x of events.filter((x) => x.t === 'delta.rejected' && x.d.rule === 'pc_inventory' && x.d.item?.type === 'object.move' && idOf(x.d.item.to) === buyer))
-            addItem(objectRef(x.d.item.object)?.id ?? x.d.item.object, x.d.item.qty);
-        const id = `dec.pay.t${s.turn}.s${k}`;
-        const what = items.map((x) => unitsText(x.what, x.units)).join(', ');
-        for (const x of items) lotCards.add(x.object);
-        emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'sale', seller: buyer, at: s.scene.at, amount_gold: price, what,
-            object: dec.object, units: n.units, floor: Number.isInteger(dec.min_gold) ? dec.min_gold : null, ...(items.length > 1 ? { items: items.map((x) => ({ object: x.object, units: x.units })) } : {}),
-            turn: s.turn, source: { message: msg, seq: Number(k), input_hash: null } } } });
-        cardLines.set(id, { open: `SALE CARD — NOT SOLD YET: ${what} to ${entityLabel(s, buyer)} for ${price} gold, as the reply tells it; the engine books a sale only by an accepted bid. To sell exactly this, send on its own: #pay ${id}`,
-            lapsed: `SALE CARD LAPSED — ${what} to ${entityLabel(s, buyer)} for ${price} gold, as the reply tells it, was not sold: he is no longer where it was made. Nothing changed hands.` });
-        return true;
-    }
 
-    function sale(k, e) {
-        const dec = s.decisions.find((x) => x.kind === 'sale' && String(x.seq) === String(k) && x.turn === s.turn);
-        if (!dec) return;
-        if (e.sold !== true) return;
-        const price = Number.isInteger(e.price_gold) ? e.price_gold : null;
-        if (dec.min_gold === null || dec.min_gold === undefined || price === null || price < dec.min_gold) {
-            overreach('other', `the reply sold ${dec.what}${price !== null ? ` for ${price} gold` : ''} although Alaric had not agreed to that price`);
-            return;
-        }
-        const buyer = dec.seller || null;
-        // exactly the units he offered, as far as they are still his at this step; the rest of a stack stays his
-        const n = saleUnits(s, dec.object, dec.qty ?? null);
-        if (n.error) {
-            system.push(`NOT SOLD — ${dec.what}: ${n.error}`);
-            emit({ t: 'decision.closed', d: { id: dec.id, status: 'not_held' } });
-            return;
-        }
-        const booked = bookSale(s, emit, { ref: dec.object, units: n.units, buyer, gold: price, what: unitsText(dec.what, n.units), splitId: `${dec.object}_${tag}`, floor: dec.min_gold });
-        if (booked.error) { system.push(`NOT SOLD — ${dec.what}: ${booked.error}`); return; }
-        emit({ t: 'decision.closed', d: { id: dec.id, status: 'sold' } });
-        emit({ t: 'cmd.completed', d: { seq: dec.seq, ok: true } });
-    }
 }
 
 /** Exact physical names among objects present at this scene, including held articles. */

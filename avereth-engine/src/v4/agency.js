@@ -42,7 +42,7 @@ const thingWords = (t) => normText(t).split(/[^a-z0-9]+/).map((w) => w.replace(/
 const sameWant = (a, b) => { const k = thingWords(b); return thingWords(a).some((w) => k.includes(w)); };
 
 /** Commands that commit Alaric to something (the dangerous kind of false agency; same list as the P0 scoring). */
-export const COMMITMENTS = new Set(['pay', 'buy', 'sell', 'give', 'drop', 'use', 'offer.accept', 'offer.decline', 'passive.accept', 'passive.decline', 'development.accept', 'development.decline', 'quest.accept', 'quest.turn_in', 'quest.abandon', 'guild.register', 'guild.promote', 'journey.continue', 'field']);
+export const COMMITMENTS = new Set(['pay', 'trade', 'give', 'drop', 'use', 'offer.accept', 'offer.decline', 'passive.accept', 'passive.decline', 'development.accept', 'development.decline', 'quest.accept', 'quest.turn_in', 'quest.abandon', 'guild.register', 'guild.promote', 'journey.continue', 'field']);
 
 /** The verbs that express a command's own act (for the negation and plan checks, not for recognising commands). */
 export const LEMMAS = {
@@ -54,8 +54,7 @@ export const LEMMAS = {
     give: ['give', 'giving', 'hand', 'handing'],
     use: ['use', 'using', 'drink', 'drinking', 'eat', 'eating', 'burn', 'burning'],
     pay: ['pay', 'paying', 'give', 'giving', 'hand over'],
-    buy: ['buy', 'buying', 'purchase', 'take', 'get', 'order'],
-    sell: ['sell', 'selling'],
+    trade: ['buy', 'buying', 'purchase', 'take', 'get', 'order', 'sell', 'selling', 'accept', 'accepting', 'pay', 'paying'],
     'offer.accept': ['take', 'accept', 'accepting', 'pay', 'paying', 'buy', 'sell', 'selling'],
     'offer.decline': ['decline', 'refuse', 'pass'],
     // Patch 9C-2c: his answer to an offered development
@@ -88,8 +87,7 @@ export const PAST = {
     give: ['gave', 'given', 'handed'],
     use: ['used', 'drank', 'drunk', 'ate', 'eaten', 'burned', 'burnt'],
     pay: ['paid', 'gave', 'given', 'handed over'],
-    buy: ['bought', 'ordered'],
-    sell: ['sold'],
+    trade: ['bought', 'ordered', 'sold', 'took', 'taken', 'accepted', 'paid'],
     'offer.accept': ['took', 'taken', 'accepted', 'paid', 'bought', 'sold'],
     'offer.decline': ['declined', 'refused', 'passed'],
     'passive.accept': ['accepted', 'took', 'taken', 'embraced', 'welcomed'],
@@ -109,7 +107,7 @@ export const PAST = {
 
 // Guild acts need a Guild hall (plan §4.1): where he is, or reached by a go earlier in the same message.
 const GUILD_ACTS = new Set(['guild.register', 'guild.promote', 'quest.turn_in', 'board.read']);
-const HELD_ACTS = new Set(['drop', 'give', 'sell', 'use', 'equip', 'unequip']);
+const HELD_ACTS = new Set(['drop', 'give', 'use', 'equip', 'unequip']);
 const MONEY = /\b(?:silver|copper|gold|coins?|crowns?|pennies|penny|money)\b/i;
 
 const RETRO_ANCHOR = /\b(?:ago|yesterday|earlier|already|previously|used to|the other day|before now|last (?:night|evening|week|month|year|time))\b/;
@@ -309,7 +307,7 @@ function otherSpeech(message, quote, context) {
     return false;
 }
 
-const REPORTED_TRADE = new Set(['offer.accept', 'buy', 'pay', 'sell']);
+const REPORTED_TRADE = new Set(['trade', 'pay']);
 /** HAN-05: a commitment told in the past tense ("i hired", "i paid", "i took") with none of the act's own present verbs. */
 function reported(type, evidence) {
     const e = flat(evidence);
@@ -412,16 +410,8 @@ export function guardCommands(message, commands, context = {}, { language = true
         const request = (p) => new RegExp(`^(?:(?:can|could|would|will) you (?:please )?)?(?:${lemmaRe(type) || '$^'})\\b.*(?:\\bme\\b|\\bplease\\b)`).test(p.text);
         // Nutzertest D1 (ENT-428): a question about registering at the Guild ("how do I register?") is his asking for it:
         // guild.register only names the fee and books nothing without his payment (commands.js), so it is kept
-        const asked = type !== 'buy' && type !== 'guild.register' && parts.every((p) => isQuestion(p) && !request(p) && !(type === 'go' && questionBeside(p.text, evidence)));
-        // Nutzertest N2-10 (D3 variant B; N1-TX-41004-T1 #6 "I'll take a flint and tinder kit and a day's road rations —
-        // that's 6 gold, right?"): his acceptance of offer lines at a price his plan names, asked as a question, is kept
-        // marked asked: its handler never books it, it only makes a confirmation card for exactly those lines at that price
-        // (commands.js questionCard), like the Guild's registration above; without lines or price it stays dropped
-        if (asked && type === 'offer.accept' && Array.isArray(c.lines) && c.lines.length > 0 && Number.isInteger(c.agreed_gold)) {
-            const marked = { ...c, asked: true };
-            if (!stateCheck(marked)) kept.push(marked);
-            continue;
-        }
+        // Handel Stufe 3: a trade asked as a question is kept; consentOf (consent.js Z4) gives it the price tag, never a booking
+        const asked = type !== 'trade' && type !== 'guild.register' && parts.every((p) => isQuestion(p) && !request(p) && !(type === 'go' && questionBeside(p.text, evidence)));
         if (asked) { drop(c, 'question', 'the evidence is a question'); continue; }
         // "I walk back the way I came from" is a current GO; only drop an actual
         // retrospective travel claim, not a subordinate route description.
@@ -496,7 +486,7 @@ export function guardCommands(message, commands, context = {}, { language = true
                 || (!id && typeof c.object?.new === 'string' && kept.some((k) => k.type === 'take' && typeof k.object?.new === 'string' && sameWant(c.object.new, k.object.new)));
             // The consumer checks the actual bought objects after the preceding purchase resolves.
             const purchaseFirst = type === 'use' && !id && !WISH.test(evidence)
-                && kept.some(k => k.type === 'offer.accept' || k.type === 'buy');
+                && kept.some(k => k.type === 'trade' && k.side === 'buy');
             if (!MONEY.test(String(name ?? '')) && !MONEY.test(String(c.quote ?? '')) && !takenNow && !purchaseFirst) {
                 // N6 A (Mechanikrunde, ENT-422): in Ruleset 2 a use of a thing shown here is his use of it where it is
                 // (commands.js useInPlace); Ruleset 1 drops it as before
@@ -508,7 +498,7 @@ export function guardCommands(message, commands, context = {}, { language = true
         // a member registers no second time: signing the card or the register after he paid is part of the story
         if (type === 'guild.register' && context.member) { drop(c, 'redundant', 'Alaric is a Guild member already'); return true; }
         if (type === 'guild.register' && context.registrationPending) {
-            const paysFee = list.some((k) => k !== c && ((k.type === 'offer.accept' && (!context.registrationOffer || k.offer === context.registrationOffer)) || k.type === 'pay'));
+            const paysFee = list.some((k) => k !== c && ((k.type === 'trade' && String(k.line || '').startsWith(`${context.registrationOffer || 'offer.registration'}/`)) || k.type === 'pay'));
             if (paysFee) { drop(c, 'redundant', 'the registration is already under way; paying its fee completes it'); return true; }
         }
         return false;

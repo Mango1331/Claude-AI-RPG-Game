@@ -79,53 +79,61 @@ test('.185 Z1.1 against: a lapsed card (his next acting message) is shown no mor
 });
 
 // ------------------------------------------------------------------------------------------------ Z2 conditional purchase
+// Handel Stufe 3 (R5, Fachplan Handel 11 §7.4): eine Zustimmung im Voraus gibt es nicht mehr; was der Erzähler danach meldet,
+// bucht nie. Der Kauf ohne Zeile ist eine Anfrage mit seiner Grenze; der genannte Preis wird zur Zeile, sein Ja bucht sie.
+const TRADE = (g, offer, quote, more = {}) => ({ type: 'trade', line: `${offer.id}/l1`, with: wren(g), what: offer.lines[0].what, side: 'buy', qty: null, alt: [], limit: null, quote, ...more });
 test('.185 Z2 Rogue T39 / Mage T24: a conditional purchase lets the seller name the total and shows no hand-over (.184: "he pays it and takes it")', async () => {
     const g = await inn();
     const msg = 'A bowl of that stew and bread, then — 4 gold.';
     await say(g, msg, BUY('a bowl of stew and bread', 4, msg, '4 gold'));
     const lines = linesOf(g);
     assert.doesNotMatch(lines, /he pays it and takes it/);
-    assert.match(lines, /BUYS — a bowl of stew and bread if the price is at most 4 gold: the seller may name ONE total for exactly it, with its coin word \("four gold", never a bare "four"\); no coin and nothing of it changes hands in this reply\. The engine books the purchase after the reply when that total is within his limit; the next reply shows the hand-over; above the limit he declines\./);
-    assert.match(lines, /OPEN DECISION — Alaric has agreed in advance to buy a bowl of stew and bread if the price is at most 4 gold, but has NOT paid: let the seller say the one total with its coin word, then stop; in this reply no coin changes hands and nothing of it is handed over\./);
+    assert.match(lines, /WANTS TO BUY — a bowl of stew and bread; no open line here sells it, so no price is agreed\. His own limit: 4 gold for all of it\./);
+    assert.match(lines, /OPEN DECISION — Alaric asks for a bowl of stew and bread; no price is agreed\. The other side may name a price, then stop: he has not bought anything\./);
 });
 
-test('.185 Z2: a total within the limit is booked after the reply as before; the panel shows it at once, the next narrator block knows it is done', async () => {
+test('.185 Z2 (Stufe 3): a total within the limit is not booked by the reply; his yes to the line books it once', async () => {
     const g = await inn();
     const before = coin(g);
     const msg = 'A bowl of that stew and bread, then — 4 gold.';
     await say(g, msg, BUY('a bowl of stew and bread', 4, msg, '4 gold'));
     await g.reply('"4 gold for the stew and bread," Wren says.', { expected: { 1: { priced: true, taken_anyway: false } }, deltas: [{ seq: 1, type: 'offer', seller: wren(g), lines: [LINE('a bowl of stew and bread', 4, '4 gold for the stew and bread')] }] });
-    assert.equal(coin(g), before - 4, 'booked at the end of the reply (unchanged)');
-    assert.match(panel(g), /BOUGHT — a bowl of stew and bread for 4 gold from Wren \(booked after the reply, within the price he had agreed to\)/);
-    const corrections = rec(g.chat.at(-1)).corrections || [];
-    assert.ok(corrections.some((c) => c.startsWith('BOUGHT AFTER THE LAST REPLY')), JSON.stringify(corrections));
-    assert.match(buildContext(g.state(), content, { input: 'I eat.', outcome: { c: true }, corrections, budget: 8000 }).text, /BOUGHT AFTER THE LAST REPLY — Alaric paid Wren 4 gold for a bowl of stew and bread \(the engine booked it after that reply, within the price he had agreed to\): it is done\. Show the hand-over now if the last reply did not; he pays nothing more for it and does not buy it again\./);
+    assert.equal(coin(g), before, 'the reply books nothing (R5)');
+    const offer = open(g, (o) => o.lines.some((l) => /stew/.test(l.what)))[0];
+    assert.ok(offer, 'the named price stands as a line of the book');
+    await say(g, 'Yes, the stew and bread.', TRADE(g, offer, 'Yes, the stew and bread.'));
+    assert.equal(coin(g), before - 4);
+    assert.match(linesOf(g), /ACCEPTS the offer — a bowl of stew and bread for 4 gold/);
     assert.equal(reloaded(g).entities.pc.sheet.gold, before - 4);
 });
 
-test('.185 Z2/Z1.3 against: above the limit nothing is booked; no total named gives the true reason, not the Guild shop\'s', async () => {
+test('.185 Z2/Z1.3 against (Stufe 3): above his limit the line gets the price tag, nothing is booked; no total named leaves the request open', async () => {
     const g = await inn();
     const before = coin(g);
     const msg = 'A bowl of that stew and bread, then — 4 gold.';
     await say(g, msg, BUY('a bowl of stew and bread', 4, msg, '4 gold'));
     await g.reply('"6 gold for the stew and bread," Wren says.', { expected: { 1: { priced: true, taken_anyway: false } }, deltas: [{ seq: 1, type: 'offer', seller: wren(g), lines: [LINE('a bowl of stew and bread', 6, '6 gold for the stew and bread')] }] });
     assert.equal(coin(g), before);
-    assert.match(panel(g), /NOT BOUGHT — a bowl of stew and bread: 6 gold is above his limit of 4 gold/);
+    const offer = open(g, (o) => o.lines.some((l) => /stew/.test(l.what)))[0];
+    await say(g, 'The stew, if it is no more than 4 gold.', TRADE(g, offer, 'The stew, if it is no more than 4 gold.', { limit: 4 }));
+    assert.equal(coin(g), before);
+    assert.match(linesOf(g), /NOT TRADED YET — .*Price tag card dec\.pay\.t\d+\.1: buy a bowl of stew and bread \(6 gold\) from Wren for 6 gold/);
     const h = await inn();
     await say(h, msg, BUY('a bowl of stew and bread', 4, msg, '4 gold'));
     await h.reply('Wren nods toward the pot.', { expected: { 1: { priced: false, taken_anyway: false } }, deltas: [] });
-    assert.match(panel(h), /NOT BOUGHT — a bowl of stew and bread: the seller named no binding total for it in this reply \(one total with its coin word, such as "four gold"\)/);
-    assert.doesNotMatch(panel(h), /no single valid canonical offer/);
+    assert.equal(coin(h), coin(g));
+    assert.deepEqual(open(h, (o) => o.lines.some((l) => /stew/.test(l.what))), []);
 });
 
 // ------------------------------------------------------------------------------------------------ Z1.3 pay without hand-over
-test('.185 Z1.3 Rogue T42: a payment for the room without a hand-over the engine finds says what is missing (.184: "confirm the purchase with the seller")', async () => {
+// Handel Stufe 3 (HF4-A): eine Zahlung mit Zweck ist die Zahlungskarte; seine Worte zahlen nie (keine Wortprüfung auf Übergabe mehr)
+test('.185 Z1.3 Rogue T42 (Stufe 3): a payment for the room is a payment card; nothing is paid by his words', async () => {
     const g = await inn();
     const before = coin(g);
     const msg = '7 gold for the stew, bread and room, then.';
     await say(g, msg, { type: 'pay', to: wren(g), amount_gold: 7, for: 'stew, bread and room', money: { quote: '7 gold' }, recipient_quote: null, quote: msg });
     assert.doesNotMatch(linesOf(g), /confirm the purchase with the seller/);
-    assert.match(linesOf(g), /NOT PAID — stew, bread and room: his words name the money but the engine finds no hand-over of it to the seller now \("I pay her", "I give him", "I count it out onto the counter"\)\. Nothing changed hands and no payment card was made\./);
+    assert.match(linesOf(g), /NOT PAID — payment card dec\.pay\.t\d+\.1: pay Wren 7 gold for stew, bread and room\./);
     assert.equal(coin(g), before);
 });
 
@@ -212,14 +220,12 @@ test('.185 E-3 against: the stew alone is bought; a room alone (another night ma
     assert.equal(coin(k), kb - 7, 'no paid room: the two positions are bought as before');
 });
 
-test('.185 E-3 the latent T42/T43 path itself: a conditional purchase "stew, bread and room" for at most 7 is not booked after the reply when the room is paid', async () => {
+test('.185 E-3 the latent T42/T43 path itself (Stufe 3): a conditional purchase "stew, bread and room" for at most 7 is not booked after the reply when the room is paid', async () => {
     const g = await roomPaid();
     const before = coin(g);
     const msg = 'Stew, bread and the room, seven gold all told.';
     await say(g, msg, BUY('stew, bread and the room', 7, msg, 'seven gold'));
     await g.reply('"4 gold for the stew and bread, 3 gold for the room," Wren says.', { expected: { 1: { priced: true, taken_anyway: false } }, deltas: [{ seq: 1, type: 'offer', seller: wren(g), lines: [LINE('stew and bread', 4, '4 gold for the stew and bread'), ROOM(3, '3 gold for the room', 'the room')] }] });
-    assert.equal(coin(g), before, 'neither 7 nor 4');
-    assert.match(panel(g), /NOT BOUGHT — a small room for the night is paid already \(3 gold, booked by the engine\): this purchase of stew and bread, the room takes it in again/);
-    assert.ok((rec(g.chat.at(-1)).corrections || []).some((c) => /^NOT BOUGHT — a small room for the night is paid already/.test(c)), 'the narrator is told');
+    assert.equal(coin(g), before, 'neither 7 nor 4: the reply books nothing (R5)');
     reloaded(g);
 });

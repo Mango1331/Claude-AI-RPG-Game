@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { foldChat } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
-import { counterOffers } from '../../src/trade_input.js';
+import { counterOffers, bookOf } from '../../src/trade_input.js';
 import { tradeOf, ankaufGold } from '../../src/v4/counter.js';
 import { resolveCommands } from '../../src/v4/commands.js';
 import { applyWorld } from '../../src/v4/world.js';
@@ -58,31 +58,38 @@ test('Handel 1.5 / L61, T88: the Guild clerk buys monster resources at the count
     assert.equal(ankaufGold(s, content, party, 'obj.test.pelt', 2), 22);
 });
 
-test('Handel 1.5: "I sell the pelts to the clerk" stands as the engine bid (price tag); his acceptance next sells at it', () => {
+// Handel Stufe 3 (cmd-2.0): der Verkauf ist ein trade auf der Ankaufzeile des Buchs (bookOf); die Engine zeichnet aus (Z2: der
+// Preis war ihm nicht genannt), sein Ja im nächsten Zug verkauft genau dazu. Seine Untergrenze ist nie ein Preis (Z6)
+const SELL = (s, object, quote, more = {}) => {
+    const row = bookOf(s, content).find((r) => r.side === 'sell' && r.party === party && r.object === object);
+    return { seq: 1, type: 'trade', line: row?.ref ?? null, with: party, what: object, side: 'sell', qty: null, alt: [], limit: null, quote, ...more };
+};
+test('Handel 1.5 / Stufe 3: "I sell the pelts to the clerk" on the engine buying line shows the price tag; his yes next sells at it', () => {
     const s = guildDesk();
     const before = coin(s);
     const text = 'I sell my wolf pelts to the clerk.';
-    const r = run(s, [{ seq: 1, type: 'sell', object: 'obj.test.pelt', qty: null, to: party, min_gold: null, quote: text }], text);
-    assert.match(r.out.actions.join('\n'), /NOT SOLD YET — .*88 gold.*PREISSCHILD — .* kauft .*Wolf Pelt.* · 88 Gold \(Ankauf der Engine\)/);
+    const r = run(s, [SELL(s, 'obj.test.pelt', text)], text);
+    assert.match(r.out.actions.join('\n'), /NOT TRADED YET — .*88 gold/);
     assert.equal(coin(r.state), before);
-    assert.ok(!r.state.decisions.some((d) => d.kind === 'sale'), 'no open sale for the narrator to price');
-    const bid = Object.values(r.state.offers).find((o) => o.bid && o.status === 'open' && o.src === 'engine');
-    assert.equal(bid.price_gold, 88);
-    const deal = run(r.state, [{ seq: 1, type: 'offer.accept', offer: bid.id, lines: null, qty: null, quote: 'Deal.' }], 'Deal.');
+    const card = r.state.decisions.find((d) => d.route === 'sale' && d.state === 'needs_confirmation');
+    assert.equal(card?.amount_gold, 88);
+    const deal = run(r.state, [SELL(r.state, 'obj.test.pelt', 'Deal.')], 'Deal.');
     assert.equal(coin(deal.state), before + 88, deal.out.actions.join('\n'));
     assert.equal(deal.state.objects['obj.test.pelt'].holder.entity, party);
 });
 
-test('Handel 1.5 / Z6: his own lowest price up to the engine price sells at once; above it nothing is sold', () => {
+test('Handel 1.5 / Stufe 3 Z6: a lowest price of his is no price: within or above it the line shows its price tag; naming the price sells at once', () => {
     const s = guildDesk();
     const before = coin(s);
-    const ok = run(s, [{ seq: 1, type: 'sell', object: 'obj.test.claw', qty: null, to: party, min_gold: 60,
-        price_evidence: { basis: 'total', quote: 'at least 60 gold' }, quote: 'I sell my wolf claws to the clerk for at least 60 gold.' }], 'I sell my wolf claws to the clerk for at least 60 gold.');
+    for (const min of [60, 90]) {
+        const text = `I sell my wolf claws to the clerk for at least ${min} gold.`;
+        const r = run(s, [SELL(s, 'obj.test.claw', text, { limit: min })], text);
+        assert.equal(coin(r.state), before, r.out.actions.join('\n'));
+        assert.match(r.out.actions.join('\n'), /NOT TRADED YET — .*66 gold/);
+    }
+    const text = 'I sell my wolf claws to the clerk for 66 gold.';
+    const ok = run(s, [SELL(s, 'obj.test.claw', text)], text);
     assert.equal(coin(ok.state), before + 66, ok.out.actions.join('\n'));
-    const high = run(s, [{ seq: 1, type: 'sell', object: 'obj.test.claw', qty: null, to: party, min_gold: 90,
-        price_evidence: { basis: 'total', quote: 'at least 90 gold' }, quote: 'I sell my wolf claws to the clerk for at least 90 gold.' }], 'I sell my wolf claws to the clerk for at least 90 gold.');
-    assert.equal(coin(high.state), before);
-    assert.match(high.out.actions.join('\n'), /below his lowest price of 90 gold/);
 });
 
 test('Handel 1.5 / GPT-Korrektur 4: a firm narrated bid for engine-valued goods is not captured; the engine buys at its price, the said amount is told', async () => {

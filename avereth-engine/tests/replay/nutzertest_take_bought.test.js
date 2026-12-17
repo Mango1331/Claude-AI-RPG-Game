@@ -22,7 +22,8 @@ const actions = (t) => (t.events.find((e) => e.t === 'outcome.recorded')?.d?.out
 test('TAKE-01 N2-M-42003 #27: the pot he is buying in the same message is not taken for nothing beside the purchase', async () => {
     const t = await replayTurn(E, RUN, 27, { reply: true, carry: true });
     assert.deepEqual(t.errors, []);
-    assert.match(actions(t), /^1\. WANTS — tallow-and-copper salve \(small clay pot\); no price is known\./);
+    // Handel Stufe 3: der Kauf ohne Zeile im Buch ist eine Anfrage (commands.js tradeRequest), nie ein Kauf
+    assert.match(actions(t), /^1\. WANTS TO BUY — tallow-and-copper salve \(small clay pot\); no open line here sells it, so no price is agreed\./);
     assert.match(actions(t), /2\. NOT TAKEN — tallow-and-copper salve \(small clay pot\): he is buying it in this message/);
     assert.equal(t.events.filter((e) => e.t === 'object.moved').length, 0);
     assert.deepEqual(t.after.objects[POT].holder, { loc: 'loc.alderwatch.guild_hall' });
@@ -40,7 +41,9 @@ test('TAKE-01 #28: one gold for the pot books nothing beside the engine price; a
     assert.equal(offer.lines[0].price_gold, 24);
     const t = await replayTurn(E, RUN, 28, { reply: false, chat, carry: true });
     assert.deepEqual(t.errors, []);
-    assert.equal(t.action, 'panels');
+    // Handel Stufe 3 (Z3): die letzte Antwort nannte 1 Gold; statt der Klärung steht das Preisschild der Engine (24 Gold) mit Knopf
+    assert.equal(t.action, 'context');
+    assert.match(t.events.find((e) => e.t === 'outcome.recorded').d.outcome.extra.join('\n') + actions(t), /Price tag card dec\.pay\.t\d+\.1: buy tallow-and-copper salve \(small clay pot\) \(24 gold\)/);
     assert.deepEqual(pots(t.after), []);
     assert.equal(t.after.entities.pc.sheet.gold, 80);
     const accept = [{ purpose: 'plan', content: JSON.stringify({ commands: [

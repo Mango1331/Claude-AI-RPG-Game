@@ -13,8 +13,10 @@ async function payment() {
     await walk(g, 'loc.alderwatch', { text: 'I enter the shop.', at: { new: { name: 'Odo shop', kind: 'site', parent: 'loc.alderwatch' } },
         deltas: [{ seq: 1, type: 'person.new', ref: 'odo', name: 'Odo', role: 'shopkeeper', desc: ['shopkeeper'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' }], prose: 'He enters. Odo looks up.' });
     const before = coin(g.state()), odo = Object.values(g.state().entities).find(e => e.name === 'Odo').id;
-    const text = 'I leave 5 gold on the counter for Odo.';
-    await say(g, text, { type: 'pay', to: odo, amount_gold: 5, for: null, quote: text, money: { quote: '5 gold' }, recipient_quote: null });
+    // Handel Stufe 3 (HF4-A): eine Gabe ohne Gegenleistung bucht sofort; die Karte, deren Bestätigung hier bearbeitet wird,
+    // entsteht für eine Zahlung mit Zweck (pay {to, gold, for}, cmd-2.0)
+    const text = 'I leave 5 gold on the counter for Odo for keeping my pack.';
+    await say(g, text, { type: 'pay', to: odo, gold: 5, for: 'keeping my pack', quote: text });
     const source = g.chat.findLastIndex(m => m.is_user), card = g.state().decisions.find(d => d.route === 'free');
     await g.reply('Odo waits.', { expected: {}, deltas: [] });
     await say(g, `#pay ${card.id}`);

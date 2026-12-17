@@ -31,6 +31,7 @@ import { engineAt, loadCorpus, goldEngine, DEFAULT_CORPUS } from './replay.mjs';
 import { recordedBoardSlot } from './contract_board_slot.mjs';
 import { hasContract, contractText } from './contract_c.mjs';
 import { hasFinanceContract, financeText } from './contract_f.mjs';
+import { hasTradeContract, tradeText } from './contract_s3.mjs';
 import { toJsonLines } from '../extract_adapter.mjs';
 import { geoShare, narratorShare, peopleShare, sections, GEO } from '../corpus/context_metrics.mjs';
 
@@ -105,8 +106,13 @@ for (const run of loadCorpus(DEFAULT_CORPUS, { gold })) {
             if (m.is_user) {
                 if (!r.input_hash) { chain.push(own); continue; }
                 if (m.is_system && r.command) own.is_system = false;
-                const prior = finance ? host.foldChat(copy, i).state : null;
-                const llm = scripted(run.answers[i], prior ? (t, p) => financeText(t, p, prior, content, { message: own.mes ?? null }) : null, requests);
+                // Handel Stufe 3: ein Plan aus der Zeit vor cmd-2.0 auf das Angebotsbuch übersetzt (contract_s3.mjs)
+                const trade3 = hasTradeContract(content.commandVocab);
+                const prior = finance || trade3 ? host.foldChat(copy, i).state : null;
+                const llm = scripted(run.answers[i], prior ? (t, p) => {
+                    const x = finance ? financeText(t, p, prior, content, { message: own.mes ?? null }) : t;
+                    return trade3 && /^(?:plan|interpret)/.test(p) ? tradeText(x, prior, content) : x;
+                } : null, requests);
                 const res = await runtime.prepareGenerationAsync(copy, content, { type: 'normal', settings: {}, llm });
                 tally.player += 1;
                 if (own.extra?.avereth?.interp?.failed || own.extra?.avereth?.plan?.failed) tally.planner_failed += 1;

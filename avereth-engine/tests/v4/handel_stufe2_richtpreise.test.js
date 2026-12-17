@@ -64,7 +64,7 @@ test('Handel 2 / L77, Z3: "I take the supper" after that reply buys nothing yet 
     const { g, line } = await inn(2);
     const before = coin(g);
     await say(g, 'I take the supper.', { type: 'offer.accept', offer: line.offer, lines: [line.id], qty: null, quote: 'I take the supper.' });
-    assert.match(steps(g), /NOT BOUGHT YET — the last reply named 2 gold for supper of mutton and barley/);
+    assert.match(steps(g), /NOT TRADED YET — the last reply named 2 gold for supper of mutton and barley/);
     assert.equal(coin(g), before);
     const card = g.state().decisions.find((d) => d.kind === 'payment' && d.route === 'offer' && d.status !== 'closed');
     assert.equal(card?.amount_gold, MEAL);

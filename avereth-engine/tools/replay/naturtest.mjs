@@ -10,6 +10,7 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { engineAt } from './replay.mjs';
+import { hasTradeContract, tradeText } from './contract_s3.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 export const NATURTEST_DIR = path.join(root, 'tests/replay/naturtest');
@@ -26,7 +27,7 @@ export function userIndex(run, turn) {
     if (turn < 1 || turn > users.length) throw new Error(`${run.id}: no player turn ${turn}`);
     return users[turn - 1];
 }
-function scripted(answers = []) {
+function scripted(answers = [], convert = null) {
     const queue = [...answers];
     const asked = [], prompts = [];
     const role = (p) => String(p).replace(/_(?:repair|recovery|emergency)$/, '');
@@ -36,7 +37,7 @@ function scripted(answers = []) {
         const next = queue.shift();
         if (!next || role(next.purpose) !== role(purpose)) throw Object.assign(new Error(`replay: recorded ${next?.purpose || 'nothing'}, asked ${purpose}`), { code: 'REPLAY_UNSCRIPTED' });
         if (next.error) throw Object.assign(new Error('replayed provider error'), { code: 'LLM_PROVIDER' });
-        return next.content;
+        return convert ? convert(next.content, purpose) : next.content;
     };
     return { llm, asked, prompts, unused: () => queue.length };
 }
@@ -90,7 +91,9 @@ export async function replayTurn(E, id, turn, { reply = true, chat = null, answe
     // planner rule asks for); the recorded ones otherwise
     const carried = {};
     const carryOver = (list, at) => { if (!carry || !list) return list; const c = carryIds(list, E.host.foldChat(copy, at).state, E.host.foldChat(run.messages, at).state); Object.assign(carried, c.carried); return c.answers; };
-    const plan = scripted(answers || carryOver(run.answers[i], i));
+    // Handel Stufe 3: ein Plan aus der Zeit vor cmd-2.0 auf das Angebotsbuch des Zustands vor dem Zug übersetzt (contract_s3.mjs)
+    const trade3 = hasTradeContract(E.content.commandVocab) ? E.host.foldChat(copy, i).state : null;
+    const plan = scripted(answers || carryOver(run.answers[i], i), trade3 ? (t, p) => (/^(?:plan|interpret)/.test(p) ? tradeText(t, trade3, E.content) : t) : null);
     let action = null, context = null;
     try { const prepared = await E.runtime.prepareGenerationAsync(copy, E.content, { llm: plan.llm }); action = prepared.action; context = prepared.context?.text ?? null; }
     catch (e) { errors.push(`plan: ${e.message}`); }

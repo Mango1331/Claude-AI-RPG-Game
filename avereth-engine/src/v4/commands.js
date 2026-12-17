@@ -14,10 +14,11 @@ import { resolvePersonRef } from './identity.js';
 const resumable = (s, ctx, known, to) => !!known && !ctx.auth.journey && !!s.places[to] && (goSetsGoal(s, to) || s.places[to].kind !== 'realm');
 import { following, partyDecision, hasPartyTerms } from '../party.js';
 import { applyEvent } from '../state.js';
-import { tradeDraft, selectableLine } from '../trade_input.js';
+import { tradeDraft, selectableLine, bookOf } from '../trade_input.js';
+import { consentOf, namedGold, shownIn } from './consent.js';
 import { campInspection, campLine, ordinarySupply, looksDownOnCamp } from './camp.js';
 import { floorRefusal, namedLevel } from './dungeon.js';
-import { privateQuestsOf, questVisible } from '../content.js';
+import { questVisible } from '../content.js';
 // Runtime V4: the command handlers (docs/RUNTIME_V4_PLAN.md §4.1, §4.4). The interpreter translated the player's story
 // message into typed commands (src/v4/interpret.js), the agency guard dropped what was no decision (src/v4/agency.js);
 // here the engine checks each command against the state at its step and books it. Every command gets a status:
@@ -33,21 +34,19 @@ import { privateQuestsOf, questVisible } from '../content.js';
 // reply may change because of a command (auth), what the extractor must answer (expectedKeys) and what waits for the
 // reply (conditionals) go into the turn's outcome; the world applier (src/v4/world.js) reads them from there.
 import { transferCargo, bookDelivery, cargoProvenance } from './delivery.js';
-import { formatGold, goldEvidence, numbersIn, numberRuns } from '../economy.js';
-import { payArgument, playerPrice, namedRecipient, orderPaidNow, agreesToAmount } from './finance_evidence.js';
+import { formatGold, goldEvidence, numberRuns } from '../economy.js';
+
 import { spendsStatPoints, assignHint } from '../commands.js';
 import { resolveCheck } from '../checks.js';
 import { entityLabel, setFactEvents, truth } from '../knowledge.js';
 import { normText, slug, formatClock, hash32, clone } from '../util.js';
 import { settledShares } from '../party_rewards.js';
 import { deriveCharacter, fullMana } from '../derived.js';
-import {
-    lineage, placeName, hallOf, hallOfSettlement, guildDestination, guildJourney, settlementOf, sameSettlement, heldBy, membership, today, sameDay, contracts, listingsOf, boardKey, isLooseCoin, listedToday,
-    approachingHere, lodgedAt, OWN_ROOM, openOffers } from './domain.js';
-import { sameGoods, sameWant, keyWords, wantedLines } from './world.js';
+import { lineage, placeName, hallOf, hallOfSettlement, guildDestination, guildJourney, settlementOf, sameSettlement, heldBy, membership, today, sameDay, contracts, listingsOf, boardKey, isLooseCoin, listedToday, approachingHere, lodgedAt, OWN_ROOM } from './domain.js';
+import { sameGoods, sameWant, wantedLines } from './world.js';
 import { LOOT_WORDS, lootedHere } from './loot.js';
 import { shopSearch, findTrades, headNoun } from './settlement.js';
-import { journeyReady, peopleOf, peopleOfText, personLabel } from './catalog.js';
+import { journeyReady, peopleOf, peopleOfText } from './catalog.js';
 import { continueOptions, setIntentEvents, endIntentEvents, activeIntents, goSetsGoal } from './intents.js';
 import { knownByName, boardPlaceEvents } from './known.js';
 import { resolvePlaceRef } from './place_book.js';
@@ -62,8 +61,8 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
-import { ankaufGold } from './counter.js';
-import { foreignOwner, PRICE_QUESTION, PRICE_TOLD, toldContradiction, paidWorkLine, claimFor, claimText, heldTreatmentFor, redeemTreatment, treatmentText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidPart, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit, namesParty, heldUnits } from './trade.js';
+
+import { foreignOwner, PRICE_TOLD, paidWorkLine, treatmentText, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, unitsText, bookSale, bidSale, bidText, tradeTermsWhy, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines } from './trade.js';
 import { sceneStep, sceneSprint, sceneHandle, tacticalHere } from './scene_handles.js';
 import { fieldChoices, fieldChoice, fieldEvents, playerPanelLine } from './field_action.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
@@ -75,11 +74,7 @@ import { contractThings, namesThing } from './recovery.js';
 import { isV2 } from './contract_terms.js';
 import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed, hiddenWayFinds, linkEvent, otherEnd, linksAt, blockerOf, goesFrom, trapsOnWay } from './dungeon.js';
 import { livingOf, establishEvents, gateCheck, entryGroup, entryCompany, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents, openEncountersAt, encounterOnWay } from './living.js';
-import {
-    REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText, deskTakes,
-    promotion, postBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals, contractSettlement, settlementSplit, huntTermsText,
-    guildSide,
-} from './guild.js';
+import { REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText, deskTakes, promotion, postBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals, contractSettlement, settlementSplit, huntTermsText } from './guild.js';
 import { goalState } from './objectives.js';
 
 const VERBS = { rest: 'RESTS', sleep: 'SLEEPS', wait: 'WAITS', work: 'WORKS', train: 'TRAINS', study: 'STUDIES', craft: 'CRAFTS', search: 'SEARCHES', gather: 'GATHERS', errand: 'RUNS ERRANDS' };
@@ -104,7 +99,7 @@ function pauseDisplay(s, c, { booked, planned, cut, rec, companions }) {
 }
 const PAUSE_KINDS = new Set(['rest', 'sleep', 'wait']); // PULSE: the pauses of a turn's window (src/v4/pulse.js)
 // 4.3.0-c.6.6.51: the steps that pay for something, and the words of a room or bed he takes to sleep in
-const PURCHASES = new Set(['offer.accept', 'buy', 'pay']);
+const PURCHASES = new Set(['trade', 'pay']);
 const ROOM_WORDS = /\b(?:rooms?|beds?|bunks?|cots?|berths?|hammocks?|pallets?|lodgings?|quarters)\b/;
 // review of .51: a place to sleep that is no room or bed he takes ("in the hayloft", "under the stars", "out to the stable")
 const ELSEWHERE = /\b(?:stables?|hayloft|loft|barn|shed|byre|bench|floor|ground|grass|road|roadside|verge|camp|campfire|fire|hearth|trees?|stars|open|outside|outdoors|wagon|cart|alley|street|square|ditch|hedge|field|woods|forest|tent|bedroll|rough)\b/;
@@ -130,114 +125,6 @@ export function newTurnContext(content) {
 // ------------------------------------------------------------------------------------------------ helpers
 // (someone the planner names as new, {new: "the Guild clerk"}, by those words)
 const who = (s, id) => (id === 'guild' ? 'the Guild' : id && typeof id === 'object' ? String(id.new ?? 'someone') : entityLabel(s, id));
-// Build .142: the present people by the words that may name them (finance_evidence.payArgument)
-const presentNames = (s) => (s.scene.present || []).filter((id) => id !== 'pc' && s.entities[id])
-    .map((id) => ({ id, names: [entityLabel(s, id), s.entities[id].name, s.entities[id].known_name].filter(Boolean) }));
-// the steps in which his own words may name money (a price, a limit, a payment)
-const MONEY_STEPS = new Set(['buy', 'sell', 'offer.accept', 'pay']);
-/**
- * Build .142 (§4.1): a limit or agreed price of his command as far as his own words carry it (price_evidence).
- * .281 Etappe 5 (Wirtschaftsreview U4; ENT-361): three answers, never "no limit" for one he set: proven {gold} (his words
- * carry exactly this number; words standing twice in his message are read where his command's own quote holds them),
- * none {none} (the command sets no such number) or unproven {unproven} (it sets one his words do not carry, or not
- * unambiguously). An unproven limit gives no consent in advance: the caller asks him and books nothing.
- */
-function provenNumber(c, field, content, ctx, units = 1, goods = []) {
-    if (!Number.isInteger(c[field])) return { none: true };
-    if (!c.price_evidence) return { unproven: true };
-    const r = playerPrice(env(ctx).text || c.quote || '', c.price_evidence, { units, goods: [c.what, ...goods].filter(Boolean), anchor: c.quote });
-    return r.state === 'verified' && r.gold === c[field] ? { gold: c[field] } : { unproven: true };
-}
-/**
- * .281 (U4): what an unproven limit tells him and the story: nothing is agreed in advance and nothing is booked (the
- * step waits, as a want with no price did before); he names his limit again or accepts a named price.
- */
-const limitAsk = (verb, what, n) => ({ status: 'pending', reason: 'limit not proven', line: `NOT AGREED IN ADVANCE — ${what}: the limit of ${n} gold is not carried by his own words in this message (or not unambiguously), so he has agreed to no price yet. Nothing changes hands; he may name his limit or accept a named price. ${verb}` });
-/**
- * Build .144 (S2, plan §7.3): a limit or agreed price his words give per unit for several units is no total. The booking
- * stops and the engine asks for his total limit or his acceptance of the stored offer – never null-and-buy, never a
- * multiplication of his words.
- */
-function unitOnly(c, field, content, ctx, units = 1, goods = []) {
-    if (!Number.isInteger(c[field]) || !c.price_evidence) return false;
-    const r = playerPrice(env(ctx).text || c.quote || '', c.price_evidence, { units, goods: [c.what, ...goods].filter(Boolean), anchor: c.quote });
-    return r.reason === 'total_required' || r.reason === 'unit_price_as_total';
-}
-// his words for all of a buyer's lot ("all", "the lot", "them"), read only when he names no number
-const WHOLE_LOT = /\b(?:all|every\w*|the lot|the whole|them)\b/i;
-/**
- * .281 Etappe 5 (Wirtschaftsreview S4, B4; ENT-354, ENT-360): the one assignment of a trade step to an open offer, read
- * by its handler and by the grouping of the message's trade steps (commandSequence), so both decide alike.
- *  - buy: the one open offer here (a seller's, or the Guild's stock of manuals) whose positions name exactly his want
- *    (purchaseLines); several such offers are a question.
- *  - sell: the one open bid of a present buyer for this thing. He sells the whole lot when the sell steps of his message
- *    cover it, or when his words say all of it and he names no number (a number he names goes first: "two of them" is
- *    two); else exactly a line the buyer priced, in its units. Anything else is no sale under the bid.
- * @returns {{offer: object, lines: string[]|null} | {several: true} | null}
- */
-function tradeTarget(s, content, c, ordered = []) {
-    if (c.type === 'buy') {
-        // here and now (offerLocationWhy); an offer whose price does not bind yet is still the one he means, and its
-        // acceptance says why it cannot be bought (until .281 only the grouping found it, the handler did not)
-        const matches = Object.values(s.offers).filter((o) => o.status === 'open' && !o.bid && !offerLocationWhy(s, o)
-            && (!o.canon || o.stock === 'manuals') && (!c.from || o.seller === c.from))
-            .map((o) => ({ offer: o, lines: purchaseLines(c.what, o.lines).map((l) => l.id) })).filter((x) => x.lines.length);
-        return matches.length > 1 ? { several: true } : matches[0] || null;
-    }
-    if (c.type !== 'sell' || c.inquiry) return null;
-    const o = objectOf(s, content, c.object);
-    if (!o) return null;
-    const bids = Object.values(s.offers).filter((x) => x.status === 'open' && x.bid && present(s, x.seller) && (!c.to || x.seller === c.to) && x.lines.some((l) => l.object === o.id));
-    if (bids.length !== 1) return null;
-    const bid = bids[0], line = bid.lines.find((l) => l.object === o.id);
-    // .282 K6 (GPT-281-E5-03): only his sell steps to this buyer before he moves on (a GO or the next leg of a journey is a
-    // booking boundary) cover the bid; a later sale to someone else, or after leaving, is no part of this one
-    const at = ordered.indexOf(c);
-    const bound = (x) => x.type === 'go' || x.type === 'journey.continue';
-    const from = at < 0 ? 0 : ordered.slice(0, at).findLastIndex(bound) + 1;
-    const next = at < 0 ? -1 : ordered.slice(at + 1).findIndex(bound);
-    const segment = at < 0 ? ordered : ordered.slice(from, next < 0 ? ordered.length : at + 1 + next);
-    const sells = segment.filter((x) => x.type === 'sell' && (!x.to || x.to === bid.seller));
-    const covered = bid.lines.every((l) => sells.some((x) => x.object === l.object && (!x.qty || x.qty === l.qty)));
-    if (covered || (!c.qty && WHOLE_LOT.test(c.quote || ''))) return { offer: bid, lines: null };
-    if (Number.isInteger(line.price_gold) && (!c.qty || c.qty === line.qty)) return { offer: bid, lines: [line.id] };
-    return null;
-}
-/**
- * User30 .289 A3 (C30-A3 M193 "37 gold … deal" failed in the planner, M197 "deal … accept 39 gold to sell it all" was
- * "CANNOT SELL — he does not hold that"; GPT-Gegenreview A3): his consent that names no listed offer (an acceptance with
- * no or an unknown offer id, a sale of the lot that names no thing of his) is assigned by the engine: the open offers and
- * bids here of the counterparts present – the one his step or words name – of the side his step takes (a sale: bids),
- * and of those the one whose total is the price his own words name. One: that one. Several: a question that names them.
- * None: no assignment, the step's own answer stands. The price only picks among offers: the step is his consent, and
- * ownership, units, price, coin and the single booking are checked by the same booking as ever.
- * @returns {{offer: object, lines: string[]|null} | {several: object[]} | null}
- */
-const offerTotal = (o) => (o.bid ? (Number.isInteger(o.price_gold) && !(o.settled || []).length ? o.price_gold : null)
-    : (o.lines || []).length && o.lines.every((l) => Number.isInteger(l.price_gold)) ? o.lines.reduce((n, l) => n + l.price_gold, 0) : null);
-function consentTarget(s, content, c, text) {
-    const sale = c.type === 'sell';
-    const price = [c.agreed_gold, c.min_gold].find(Number.isInteger) ?? null;
-    const named = price !== null && numberRuns(String(text || c.quote || '')).includes(price) ? price : null;
-    const options = Object.values(s.offers || {}).filter((o) => o.status === 'open' && !o.canon && !o.gate && o.at === s.scene.at && present(s, o.seller)
-        && (!sale || o.bid) && (!sale || !c.to || o.seller === c.to)
-        && (!c.party_words || namesParty(c.party_words, personLabel(s, content, o.seller)))
-        && (!o.bid || (o.lines || []).every((l) => heldUnits(s, l.object) >= (l.qty ?? 1))));
-    const fits = named === null ? options : options.filter((o) => offerTotal(o) === named);
-    if (fits.length > 1) return { several: fits };
-    if (!fits.length) return null;
-    const o = fits[0];
-    return { offer: o, lines: o.bid ? null : named !== null || o.lines.length === 1 ? o.lines.map((l) => l.id) : null };
-}
-const whichOffer = (s, list) => ({ status: 'clarify', reason: 'which offer?', line: `CLARIFY — which does he accept: ${list.map((o) => `${who(s, o.seller)}'s ${o.bid ? 'bid' : 'offer'}${Number.isInteger(offerTotal(o)) ? ` of ${formatGold(offerTotal(o))}` : ''} for ${o.bid ? bidText(o.lines) : o.lines.map((l) => unitsText(l.what, l.qty ?? 1)).join(', ')}`).join('; or ')}? Nothing changes hands.` });
-/** User30 .289 A3: the thing of a sale step that names no thing of his – none, or words that name no goods he holds */
-function noThingOfHis(s, content, c) {
-    if (c.object == null) return true;
-    if (typeof c.object?.new !== 'string') return false;
-    const words = new Set(normText(c.object.new).replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).map((w) => w.replace(/s$/, '')));
-    return !heldBy(s, 'pc').some((o) => { const h = normText(o.name).replace(/[^a-z0-9 ]+/g, ' ').trim().split(/\s+/).at(-1)?.replace(/s$/, ''); return !!h && words.has(h); });
-}
-const unitAsk = (verb, what, quote) => ({ status: 'clarify', reason: 'limit per unit', line: `NOT ${verb} — "${String(quote).slice(0, 60)}" is a price per unit, not his total for ${what}: name the total limit, or accept the other side's offer once it names its total. Nothing changed hands.` });
 /**
  * Build .144 (finance simplification S1): a free payment (tip, gift, debt, compensation) is never paid from words. His
  * words make a payment card – payee, amount, purpose, wallet before and after, its id – and only his own message
@@ -252,20 +139,18 @@ const unitAsk = (verb, what, quote) => ({ status: 'clarify', reason: 'limit per 
 function cardAnswer(ctx, c) {
     if (c.seq !== undefined && c.seq !== null && !ctx.expectedKeys[String(c.seq)]) ctx.expectedKeys[String(c.seq)] = 'card';
 }
-function paymentProposal(s, content, c, ctx, emit, ev = null) {
+/** Handel Stufe 3: die Kaufkarte (Route offer) genau dieser Zeilen zum Engine-Preis; eine offene Karte dieser Person weicht. */
+function lineCard(s, ctx, c, seller, picks, emit) {
+    for (const old of (s.decisions || []).filter((d) => d.kind === 'payment' && d.state === 'needs_confirmation' && d.seller === seller)) emit({ t: 'decision.closed', d: { id: old.id, status: 'replaced' } });
+    const id = `dec.pay.t${s.turn}.${c.seq}`;
+    const source = { message: env(ctx).msg ?? null, seq: c.seq, input_hash: hash32(String(env(ctx).text ?? c.quote ?? '')) };
+    emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'offer', seller, at: s.scene.at, amount_gold: picks.reduce((n, p) => n + p.gold, 0),
+        what: picks.map((p) => unitsText(p.what, p.units)).join('; '), picks: picks.map(({ offer, line, units, gold }) => ({ offer, line, units, gold })), turn: s.turn, source } } });
+    cardAnswer(ctx, c);
+    return id;
+}
+function paymentProposal(s, content, c, ctx, emit) {
     if (!present(s, c.to)) return { status: 'refused', reason: 'nobody to pay', line: 'CANNOT PAY — the one he means to pay is not here.' };
-    // Build .144 (plan §6.2): a card needs the complete amount in his own words; a number of the model alone (no money
-    // words, or other ones) is no card – the amount stays open and nothing can be confirmed
-    const proven = Number.isInteger(c.amount_gold) && c.amount_gold > 0 && ev?.state === 'verified' && ev.gold === c.amount_gold;
-    if (!proven) {
-        emit({ t: 'decision.opened', d: { decision: { id: `dec.t${s.turn}.${c.seq}`, kind: 'payment', state: 'needs_amount', what: c.for || 'a payment', seller: c.to, at: s.scene.at, turn: s.turn } } });
-        ctx.expectedKeys[String(c.seq)] = 'pay';
-        const named = Number.isInteger(c.amount_gold) && c.amount_gold > 0;
-        return {
-            status: 'pending', reason: 'no_amount', line: `WANTS TO PAY — ${who(s, c.to)}${c.for ? ` for ${c.for}` : ''}; ${named ? 'his words name no complete amount he hands over, so no payment card was made' : 'the amount is not known'}.`,
-            extra: [`OPEN DECISION — Alaric means to pay ${who(s, c.to)}${c.for ? ` for ${c.for}` : ''}; the amount is not known. Let ${who(s, c.to)} name it, then stop: he has not paid yet.`],
-        };
-    }
     // §6.2 B2: one card per payee and message. The same payment reported twice is that one card; different amounts or
     // purposes for the same person in one message are a question – no card, no sum, no "last one wins"
     const purpose = (x) => normText(x || '');
@@ -301,109 +186,6 @@ function paymentProposal(s, content, c, ctx, emit, ev = null) {
 }
 const present = (s, id) => typeof id === 'string' && s.scene.present.includes(id) && s.entities[id]?.status !== 'dead';
 /**
- * Mechanikrunde N9 B (ENT-425, Fachplan §12.6): the finance reader is frozen. Where his words carry the amount of a
- * payment for goods or services of the seller here ("I count out twelve gold and pay the barman") but the reader finds
- * no hand-over in them, his consent is the open question: a confirmation card, never a booking and no new phrase rule.
- * The card binds exactly the open, firm lines of this seller's offers here whose prices make that amount – the lines
- * his purpose names, else all of them – with seller, amount, place and turn; "#pay <id>" (or its HUD button) buys them
- * through bookPurchase, which checks offer, prices, coin and claims again (native_pay.js). No exact match: no card.
- */
-/** The open, firm lines of this seller's offers here whose prices make exactly his amount: those his purpose names, else all. */
-function exactPicks(s, c) {
-    if (!c.for || !Number.isInteger(c.amount_gold) || c.amount_gold <= 0 || !present(s, c.to)) return null;
-    const rows = Object.values(s.offers || {}).filter((o) => o.status === 'open' && !o.canon && !o.bid && !o.gate && o.seller === c.to && o.at === s.scene.at && !offerAvailability(s, o))
-        .flatMap((o) => o.lines.filter((l) => selectableLine(o, l) && Number.isInteger(l.price_gold)).map((l) => {
-            const units = Number(l.qty) || 1;
-            const gold = purchaseQuantityLimit(s, o, l) >= units ? pricePositions(o, [{ id: l.id, units }]).gold : null;
-            return Number.isInteger(gold) ? { offer: o.id, line: l.id, units, gold, what: l.what } : null;
-        }).filter(Boolean));
-    const named = rows.filter((r) => paymentFor(c, [{ what: r.what }]));
-    const sum = (list) => list.reduce((n, r) => n + r.gold, 0);
-    return [named, rows].find((list) => list.length && sum(list) === c.amount_gold) || null;
-}
-function purchaseCard(s, content, c, ctx, emit, ev) {
-    if (ev.state !== 'verified' || ev.gold !== c.amount_gold || !['unclear', 'will', 'outgoing'].includes(ev.act)) return null;
-    const picks = exactPicks(s, c);
-    if (!picks) return null;
-    const mine = (s.decisions || []).filter((d) => d.kind === 'payment' && d.state === 'needs_confirmation' && d.seller === c.to);
-    for (const old of mine) emit({ t: 'decision.closed', d: { id: old.id, status: 'replaced' } });
-    const id = `dec.pay.t${s.turn}.${c.seq}`;
-    const coin = s.entities.pc.sheet.gold;
-    // the lines apart by "; " (a line's own words can hold commas); the card's line names each line's price
-    const what = picks.map((p) => unitsText(p.what, p.units)).join('; ');
-    const priced = picks.map((p) => `${unitsText(p.what, p.units)} (${formatGold(p.gold)})`).join('; ');
-    const source = { message: env(ctx).msg ?? null, seq: c.seq, input_hash: hash32(String(env(ctx).text ?? c.quote ?? '')) };
-    emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'offer', seller: c.to, at: s.scene.at, amount_gold: c.amount_gold, what,
-        picks: picks.map(({ offer, line, units, gold }) => ({ offer, line, units, gold })), turn: s.turn, source } } });
-    cardAnswer(ctx, c);
-    const after = coin - c.amount_gold;
-    return {
-        status: 'pending', reason: 'payment_unconfirmed',
-        line: `NOT PAID — ${c.for}: his words name ${formatGold(c.amount_gold)} for it, but the engine reads no hand-over of the coin in them. Confirmation card ${id}: buy ${priced} from ${who(s, c.to)} for ${formatGold(c.amount_gold)}, the open offer's own prices. Wallet ${coin} gold → ${after < 0 ? 'not enough coin' : `${after} gold`}. Nothing changed hands. Only the player's own message "#pay ${id}", sent on its own (the card's button), buys exactly this; words do not.`,
-        extra: [`OPEN DECISION — Alaric has NOT paid ${who(s, c.to)}; he may offer or reach for the coin, but no coin changes hands in this reply. Narrate no handover of coin.`],
-    };
-}
-/**
- * Nutzertest N2-10 (D3 variant B, ENT-430; N1-TX-41004-T1 #6 "I'll take a flint and tinder kit and a day's road rations —
- * that's 6 gold, right?" I count out the coins.): his acceptance of these lines asked as a question (trade.js
- * PRICE_QUESTION), with the price his plan agrees to exactly their stored total, is unclear consent, not none: a
- * confirmation card for exactly those lines at that price ("#pay <id>" buys them, native_pay.js route "offer", which
- * prices them again). Until N2 a refusal, and the planner's repair for it lost his lines ("his words choose none of
- * them"). No lines of his, another price, a quantity to clarify, a bid, the Guild's or a gate's offer: no card.
- */
-function questionCard(s, content, c, o, ctx, emit) {
-    if (o.bid || o.canon || o.gate || !c.lines?.length || !Number.isInteger(c.agreed_gold) || c.agreed_gold <= 0) return null;
-    if (o.at !== s.scene.at || !present(s, o.seller) || offerAvailability(s, o)) return null;
-    const picked = pickLines(o, c.lines, c.qty ?? null);
-    if (!picked.picks?.length || picked.gold !== c.agreed_gold) return null;
-    const sel = pricePositions(o, picked.picks.map((p) => ({ id: p.line.id, units: p.units })));
-    if (sel.error || sel.gold !== c.agreed_gold) return null;
-    const mine = (s.decisions || []).filter((d) => d.kind === 'payment' && d.state === 'needs_confirmation' && d.seller === o.seller);
-    for (const old of mine) emit({ t: 'decision.closed', d: { id: old.id, status: 'replaced' } });
-    const id = `dec.pay.t${s.turn}.${c.seq}`;
-    const coin = s.entities.pc.sheet.gold;
-    const what = picked.picks.map((p) => unitsText(p.line.what, p.units)).join('; ');
-    const priced = picked.picks.map((p) => `${unitsText(p.line.what, p.units)} (${formatGold(p.gold)})`).join('; ');
-    const source = { message: env(ctx).msg ?? null, seq: c.seq, input_hash: hash32(String(env(ctx).text ?? c.quote ?? '')) };
-    emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'offer', seller: o.seller, at: s.scene.at, amount_gold: c.agreed_gold, what,
-        picks: picked.picks.map((p) => ({ offer: o.id, line: p.line.id, units: p.units, gold: p.gold })), turn: s.turn, source } } });
-    cardAnswer(ctx, c);
-    const after = coin - c.agreed_gold;
-    return {
-        status: 'pending', reason: 'payment_unconfirmed',
-        line: `NOT PAID YET — his words ask whether ${what} come to ${formatGold(c.agreed_gold)}: yes, that is the open offer's price. Confirmation card ${id}: buy ${priced} from ${who(s, o.seller)} for ${formatGold(c.agreed_gold)}. Wallet ${coin} gold → ${after < 0 ? 'not enough coin' : `${after} gold`}. Nothing changed hands. Only the player's own message "#pay ${id}", sent on its own (the card's button), buys exactly this; words do not.`,
-        extra: [`OPEN DECISION — the seller may confirm the price; Alaric has NOT paid ${who(s, o.seller)} yet, and no coin or goods change hands in this reply. Narrate no handover.`],
-    };
-}
-/**
- * Handel Stufe 1.4/1.9 (Fachplan Handel 11 §3.2 Z3, §4; L14 F1): seine Zusage zu Zeilen, für die die letzte Antwort einen
- * anderen Betrag nannte, bucht nicht. Sie bekommt das Preisschild mit Knopf: eine Kaufkarte (Route "offer") genau dieser
- * Zeilen zum Engine-Preis; "#pay <id>" bzw. der Knopf bucht sie lokal (native_pay.js), sonst verfällt sie mit seiner
- * nächsten Eingabe. Ein zweiter Satz mit derselben Zusage im nächsten Zug bucht, denn dann gilt kein anderer Betrag mehr.
- */
-function priceTagCard(s, content, c, o, ctx, emit, z3) {
-    if (o.bid || o.canon || o.gate || o.at !== s.scene.at || !present(s, o.seller) || offerAvailability(s, o)) return null;
-    const picked = pickLines(o, c.lines, c.qty ?? null);
-    if (!picked.picks?.length || picked.clarify || picked.error) return null;
-    const sel = pricePositions(o, picked.picks.map((p) => ({ id: p.line.id, units: p.units })));
-    if (sel.error || !Number.isInteger(sel.gold) || sel.gold <= 0) return null;
-    const mine = (s.decisions || []).filter((d) => d.kind === 'payment' && d.state === 'needs_confirmation' && d.seller === o.seller);
-    for (const old of mine) emit({ t: 'decision.closed', d: { id: old.id, status: 'replaced' } });
-    const id = `dec.pay.t${s.turn}.${c.seq}`;
-    const coin = s.entities.pc.sheet.gold;
-    const what = sel.picks.map((p) => unitsText(p.line.what, p.units)).join('; ');
-    const source = { message: env(ctx).msg ?? null, seq: c.seq, input_hash: hash32(String(env(ctx).text ?? c.quote ?? '')) };
-    emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'offer', seller: o.seller, at: s.scene.at, amount_gold: sel.gold, what,
-        picks: sel.picks.map((p) => ({ offer: o.id, line: p.line.id, units: p.units, gold: p.gold })), turn: s.turn, source } } });
-    cardAnswer(ctx, c);
-    const after = coin - sel.gold;
-    return {
-        status: 'pending', reason: PRICE_TOLD,
-        line: `NOT BOUGHT YET — the last reply named ${z3.told.told_gold} gold for ${z3.told.what}; the binding price is the engine's. Price tag card ${id}: buy ${what} from ${who(s, o.seller)} for ${formatGold(sel.gold)}. Wallet ${coin} gold → ${after < 0 ? 'not enough coin' : `${after} gold`}. Nothing changed hands.`,
-        extra: [`OPEN DECISION — the price of ${what} is ${formatGold(sel.gold)}, the engine's fixed price, not the ${z3.told.told_gold} gold the story named; Alaric has NOT bought it yet. Narrate no handover of goods or coin.`],
-    };
-}
-/**
  * Nutzertest D1 (variant C, ENT-428): the Guild's registration fee as a confirmation card. Where the registration stays
  * open at a Guild hall in this message – he asks to register without paying, his payment of the fee is unclear (a
  * question, a refusal, a condition, a later time, or a fee nobody named to him yet), or a contract waits for his
@@ -430,27 +212,6 @@ function registrationOpen(s, content, head, why, id) {
         line: `${head} — ${why}. The Guild's registration fee is ${formatGold(fee)}, one-time; ${rankCanon(content)}. The clerk may name the fee and wait for his yes; nothing is paid and he is not on the Guild's rolls in this reply.${id ? ` Registration card ${id}: his own clear words in a message of his, or the card's button ("#pay ${id}"), pay exactly this fee and register him.` : ''}`,
         extra: [`OPEN DECISION — Alaric has NOT paid the Guild's registration fee and is NOT registered. Narrate no coin handed over for it, no signing into the rolls, no crystal reading and no Guild plate.`],
     };
-}
-// Nutzertest D1 (ENT-428): his words for the Guild's fee choose to pay it unless they ask, refuse, set a condition or put it
-// off. No list of payment phrases: the planner's payment of the fee is the act, these words only stop it. Read are the
-// sentences of his step (its quote, widened to whole sentences) that carry the coin or a word of giving, paying or
-// agreeing; one of them free of such a stop is his choice ("20 gold, was it?" I count out 20 gold and slide them across).
-// What is unclear gets the registration card (registrationCard), never a booking
-const FEE_UNCLEAR = /\?|\b(?:if|unless|whether|maybe|perhaps|might|could|should|not|never|no|nor|later|tomorrow|tonight|someday|eventually)\b|\bwould(?!\s+(?:like|love)\b)|n't\b|\b(?:next|another|some\s+other)\s+time\b|\b(?:when|once|after|until)\s+(?:i|we|he|she|they|you|it)\b|\bthink\s+(?:about|on|it\s+over)\b/i;
-const FEE_ACT = /\b(?:pay\w*|paid|here(?:'s|\s+is|\s+are)|take|takes|count\w*|slide\w*|hand\w*|give\w*|gave|put\w*|place\w*|lay\w*|set|push\w*|toss\w*|drop\w*|done|deal|agreed?|yes|fine|settled?|register\w*|sign\w*|join\w*|fee|gold|coins?|silver)\b/i;
-function feeWords(text, c) {
-    const raw = String(text || '').replace(/[‘’]/g, "'"), q = String(c.quote || '').replace(/[‘’]/g, "'").trim();
-    const at = q ? raw.toLowerCase().indexOf(q.toLowerCase()) : -1;
-    if (at < 0) return q || raw;
-    const start = Math.max(raw.lastIndexOf('.', at - 1), raw.lastIndexOf('!', at - 1), raw.lastIndexOf('?', at - 1)) + 1;
-    const rest = raw.slice(at + q.length), end = /[.!?]/.exec(rest);
-    return raw.slice(start, at + q.length + (end ? end.index + 1 : rest.length));
-}
-export function feeConsent(text, c) {
-    const sentences = (feeWords(text, c).match(/[^.!?]+[.!?]*/g) || []).map((x) => x.trim()).filter(Boolean);
-    const money = String(c.money?.quote || '').toLowerCase();
-    const relevant = sentences.filter((x) => FEE_ACT.test(x) || (money && x.toLowerCase().includes(money)));
-    return relevant.some((x) => !FEE_UNCLEAR.test(x));
 }
 // OR282-C03: a share of a recent payout the engine already paid to this payee (party_rewards.js settledShares): the card says
 // so; a payment to them stays possible, as an additional one of his own
@@ -488,7 +249,7 @@ export function untilMinutes(content, s, until) {
  * midnight). Without either, rest and sleep are a question (the activity handler), anything else is the story's as in A.
  */
 /** The steps that wait for a confirmed arrival when a GO of the same message comes first (the "arrival pending" rule). */
-export const AFTER_TRAVEL_TYPES = Object.freeze(['activity', 'attempt', 'take', 'use', 'buy', 'offer.accept', 'sell', 'pay', 'equip', 'unequip']);
+export const AFTER_TRAVEL_TYPES = Object.freeze(['activity', 'attempt', 'take', 'use', 'trade', 'pay', 'equip', 'unequip']);
 
 export function engineMinutes(content, s, c) {
     const t = content.rules.time;
@@ -721,7 +482,7 @@ function stepCompany(s, go, c, envx) {
     }
 }
 // Arch-Paket 3 (§13.4.2): the steps of his message that need him at the place of the way before them (coupled travel)
-export const COUPLED_STEPS = Object.freeze(['pay', 'buy', 'sell', 'offer.accept', 'take', 'give', 'quest.accept', 'quest.turn_in', 'quest.abandon', 'board.read', 'guild.register', 'guild.promote']);
+export const COUPLED_STEPS = Object.freeze(['pay', 'trade', 'take', 'give', 'quest.accept', 'quest.turn_in', 'quest.abandon', 'board.read', 'guild.register', 'guild.promote']);
 /** The first step of his message after way `c` and before his next way that needs him at its place, or null. */
 function coupledStep(ctx, c) {
     const later = (ctx.env?.commands || []).filter((x) => (x.seq ?? 0) > (c.seq ?? 0)).sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0));
@@ -775,89 +536,188 @@ function wayConditionText(s, g) {
 }
 const HALTED = (name) => ` On the way something stops him (THE ROAD below): ${name} is not reached in this reply, and nothing of his later steps happens.`;
 
-// ------------------------------------------------------------------------------------------------ handlers
-// Each handler: (s, content, c, ctx, emit, env) -> {status, reason?, line?, extra?, cap?, condition?}
-const SELLING = /\b(?:sell\w*|sold)\b/i;
-const PART_ONLY = /\b(?:only|just|except|but not|apart from|keep(?:ing)? (?:the|my|back))\b/i;
-const BUYING = /\b(?:buy\w*|bought|purchas\w*|pay(?:s|ing)?|paid)\b/i;
 const independentPayment = c => /\b(?:as an? |extra )(?:tip|donation|gift)\b/i.test(c.quote || '')
     || /^(?:an? )?(?:tip|donation|gift)(?: for .*)?$/i.test(c.for || '');
 // Paket 1B (b): recipient words he chose for an institution's fee name its desk – a pronoun, its clerk, registrar or
 // scribe, the one at its desk or counter, the Guild – or the payee by own name or label, and no other present person.
 // Someone of the desk ("the clerk's assistant", "the assistant of the clerk") or another person ("the porter") is not it.
 const DESK_TAKER = /^(?:him|her|them|you|(?:the\s+)?(?:[a-z-]+\s+){0,2}(?:clerk|registrar|scribe|desk|counter|guild)|.+\s(?:at|behind)\s+the\s+(?:desk|counter))$/;
-function deskTaker(s, c, text) {
-    const plain = (t) => String(t || '').toLowerCase().replace(/[‘’]/g, "'").replace(/^the\s+/, '').split(',')[0].trim();
-    const own = String(text || '').toLowerCase().replace(/[‘’]/g, "'").replace(/\bguild's\b/g, 'guild');
-    const norm = (t) => String(t || '').toLowerCase().replace(/[‘’]/g, "'").replace(/\bguild's\b/g, 'guild').trim();
-    // words that are not his (the planner's own) name no recipient of his: who takes the fee stays a detail of the story.
-    // Paket 2, GPT-P1-02: where the planner gave none (or none of his), the recipient his own payment words name binds
-    // all the same (finance_evidence.namedRecipient; party_words of an acceptance are such words too)
-    const given = [c.recipient_quote, c.party_words].map(norm).find((w) => w && own.includes(w));
-    const words = given || norm(namedRecipient(text, c, presentNames(s)));
-    if (!words) return true;
-    const names = (id) => (s.entities[id] ? [entityLabel(s, id), s.entities[id].name, s.entities[id].known_name] : []).map(plain).filter(Boolean);
-    const others = presentNames(s).filter((p) => p.id !== c.to).flatMap((p) => p.names.map(plain));
-    if (others.includes(plain(words))) return false;
-    // Paket 2, GPT-P1-02: a person he names (or points at) takes the fee for the Guild only when present and of its desk
-    if (names(c.to).includes(plain(words)) || /^(?:him|her|them|you)$/.test(plain(words))) return !s.entities[c.to] || (present(s, c.to) && deskStaff(s, c.to));
-    if (/'s\b|\bof\s+(?:the|his|her)\b/.test(words) || !DESK_TAKER.test(words)) return false;
-    // GPT-P2-01/-02 (review of Paket 2): the desk's plain role ("the clerk", "the Guild clerk", "the man at the desk") is
-    // the Guild; a role he narrows by his own words ("the senior clerk", "the head registrar") is a recipient condition
-    // of his and binds as a name does: the one who takes the coin must be that one, here and of the desk
-    const role = /^(?:the\s+)?((?:[a-z-]+\s+){0,2})(?:clerk|registrar|scribe|desk|counter|guild)$/.exec(plain(words));
-    const narrowed = (role?.[1] || '').split(/\s+/).filter((w) => w && !/^(?:guild|desk|counter|registration|front|the)$/.test(w));
-    if (!narrowed.length) return true;
-    const told = deskText(s, c.to);
-    return !!s.entities[c.to] && present(s, c.to) && deskStaff(s, c.to) && narrowed.every((w) => new RegExp(`\\b${w.replace(/[^a-z-]/g, '')}\\b`).test(told));
-}
 // Paket 2, GPT-P1-02: one who works the Guild's desk by what the story told of them (a clerk, registrar or scribe, one at
 // its desk or counter, of the Guild): their label, name, look or traits. No resolution of other people
 const DESK_STAFF = /\b(?:clerk|registrar|scribe|guild\w*|desk|counter|quartermaster|steward)\b/i;
 const deskText = (s, id) => { const e = s.entities[id]; return e ? [entityLabel(s, id), e.name, e.known_name, e.template, ...(Array.isArray(e.descriptors) ? e.descriptors : []), e.traits].filter((x) => typeof x === 'string').join(' ').toLowerCase() : ''; };
 const deskStaff = (s, id) => !!s.entities[id] && DESK_STAFF.test(deskText(s, id));
-// A missing optional `for` must not erase an explicit purpose in the player's own payment clause.
-function registrationPaymentWords(c, text = '') {
-    let quote = String(c.quote || '').trim();
-    const raw = String(text || ''), at = quote ? raw.toLowerCase().indexOf(quote.toLowerCase()) : -1;
-    if (at >= 0) {
-        const tail = raw.slice(at + quote.length);
-        // Only the immediately following purpose belongs to a shortened quote; never scan another action's words.
-        if (/^[\s,]*(?:for|towards?|to)\b/i.test(tail)) quote += tail.split(/[.;!?]|\bthen\b/i)[0];
-    }
-    quote = quote.split(/[.;!?]|\b(?:then|ask(?:s|ing)?)\b/i)[0];
-    return /\b(?:for|towards?|to (?:finish|complete|finali[sz]e))\s+(?:(?:my|the|our|guild)\s+){0,3}(?:registration|membership)\b|\bto (?:register|join the guild)\b/i.test(quote);
-}
-function expirePurchaseRequest(s, c, emit, seller = null) {
-    const request = {kind:'purchase', what:c.what, seller:c.from || null, at:s.scene.at, qty:c.qty || null};
-    for (const d of s.decisions.filter(d => samePurchaseRequest(d, request, seller))) emit({t:'decision.closed', d:{id:d.id, status:'expired'}});
-}
-function paymentFor(c, lines) {
-    if (independentPayment(c)) return false;
-    const wanted = keyWords(c.for || '').filter(w => !numbersIn(w).size && !['fit', 'fitted', 'now', 'pair', 'payment'].includes(w));
-    const goods = new Set(keyWords(lines.map(l => l.what).join(' ')));
-    const overlap = wanted.filter(w => goods.has(w)).length;
-    return !!overlap && (overlap === wanted.length || overlap >= 3);
-}
+
 
 /**
- * Prototype C (4.3.0-c.6.6.5): the bid an offer stored the wrong way round makes, when its lines name things Alaric
- * holds by every word of their names (species and material, "venom sacs" for "F-Rank Mudwyrm Venom Sac"), with the
- * number written before them or else all he holds of each; null when they name none of his things.
+ * Handel Stufe 3: die Gebühr der Gilde bezahlt er mit ihrer Buchzeile (offer.registration/l1). Steht er in einer Gildehalle,
+ * ist er kein Mitglied und ist die Eintragung offen oder in dieser Nachricht erbeten, ist eine Zahlung genau der Gebühr an
+ * jemanden hier diese Zeile; ohne Betrag die Eintragungskarte. Ein anderer Betrag bleibt eine gewöhnliche Zahlung.
  */
-function bidOfOffer(s, o) {
-    const text = o.lines.map((l) => l.what).join(' ; ');
-    const said = new Set(keyWords(text));
-    const lines = [];
-    for (const x of heldBy(s, 'pc').filter((h) => !h.id.startsWith('obj.slip.') && h.id !== 'obj.guild_plate' && !(h.for_quests || []).length)) {
-        const words = keyWords(x.name);
-        if (!words.length || !words.every((w) => said.has(w))) continue;
-        const last = words.at(-1);
-        const n = normText(text).match(new RegExp(`\\b(\\d+)\\s+(?:[a-z-]+\\s+){0,3}?${last}`));
-        const qty = Math.min(n ? Number(n[1]) : (x.qty ?? 1), x.qty ?? 1);
-        lines.push({ id: `l${lines.length + 1}`, what: x.name, kind: 'goods', service: null, object: x.id, qty, price_gold: null });
+function registrationFee(s, content, c, gold, ctx, emit) {
+    const asked = (env(ctx).commands || []).some((x) => x.type === 'guild.register') || s.offers?.[REGISTRATION_OFFER]?.status === 'open';
+    if (!asked || !hallOf(s, s.scene.at) || membership(s)) return null;
+    const fee = feeOf(content);
+    if (gold !== null && gold !== fee) return null;
+    openRegistration(s, content, emit);
+    if (gold === null) return registrationOpen(s, content, 'NOT YET REGISTERED', 'his payment names no amount', registrationCard(s, content, c, ctx, emit));
+    return bookOffer(s, content, s.offers[REGISTRATION_OFFER], { ...c, lines: ['l1'], qty: null }, ctx, emit);
+}
+/** Handel Stufe 3: ein Wunsch ohne Buchzeile – kein Preis, kein Kauf; die Gegenseite darf einen Preis nennen. */
+function tradeRequest(s, content, c, ctx, emit) {
+    const party = typeof c.with === 'string' && present(s, c.with) ? c.with : null;
+    const named = party ? who(s, party) : 'the other side';
+    const other = named.charAt(0).toUpperCase() + named.slice(1);
+    // die HUD-Anfrage nennt den Gegenstand selbst (trade_input.js tradeCommands); der Freitext nur die Ware
+    const thing = typeof c.object === 'string' ? objectOf(s, content, c.object) : null;
+    const units = Number.isSafeInteger(c.qty) && c.qty > 0 ? c.qty : null;
+    const what = String(thing ? ((thing.qty ?? 1) > 1 && units ? unitsText(thing.name, units) : thing.name) : c.what || (c.side === 'sell' ? 'something of his' : 'something')).slice(0, 80);
+    const limit = Number.isSafeInteger(c.limit) ? ` His own limit: ${formatGold(c.limit)} for all of it.` : '';
+    // die offene Anfrage (kein Preis, keine Zustimmung): der Erzähler darf die Gegenseite einen Preis nennen lassen, die
+    // Erfassung bindet ihn an diese Anfrage (counter.js, world.js); eine Grenze steht nur als seine Angabe da
+    const id = `dec.t${s.turn}.${c.seq}`;
+    if (c.side === 'sell') emit({ t: 'decision.opened', d: { decision: { id, kind: 'sale', what: thing?.name ?? c.what ?? null, object: thing?.id ?? null, seller: party, at: s.scene.at, turn: s.turn, min_gold: null, qty: units, seq: c.seq } } });
+    else if (c.what) emit({ t: 'decision.opened', d: { decision: { id, kind: 'purchase', what: c.what, seller: party, at: s.scene.at, turn: s.turn, max_gold: null, any_price: false, qty: units, priced: false, seq: c.seq } } });
+    if (c.side === 'sell') return { status: 'pending', reason: 'no_price', line: `WANTS TO SELL — ${what}; no open line here buys it, so no price is agreed.${limit}`,
+        extra: [`OPEN DECISION — Alaric offers ${what} for sale; no price is agreed. ${other} may name a price, then stop: he has not sold anything.`] };
+    return { status: 'pending', reason: 'no_price', line: `WANTS TO BUY — ${what}; no open line here sells it, so no price is agreed.${limit}`,
+        extra: [`OPEN DECISION — Alaric asks for ${what}; no price is agreed. ${other} may name a price, then stop: he has not bought anything.`] };
+}
+/** Handel Stufe 3, Z1: Gegenüber, Seite, Bestand oder Börse passen nicht – nichts wird gebucht, kein Preisschild. */
+function tradeRefusal(s, b) {
+    const { c, row, units } = b.refused;
+    const why = b.why === 'partner' ? `${row.what} is ${who(s, row.party)}'s line, not ${who(s, c.with)}'s`
+        : b.why === 'side' ? `${who(s, row.party)} ${row.side === 'buy' ? `sells ${row.what} to Alaric` : `buys ${row.what} from Alaric`}; that line does not ${c.side === 'sell' ? 'buy from' : 'sell to'} him`
+        : b.why === 'stock' ? `not ${units} of ${row.what}: ${row.left ?? row.qty} on offer`
+        : shortfallText(b.items.filter((x) => x.row.side === 'buy').reduce((n, x) => n + (x.total ?? 0), 0), s.entities.pc.sheet.gold);
+    return { status: 'refused', reason: b.why, line: `NOT TRADED — ${why}. Nothing changes hands.` };
+}
+/** Handel Stufe 3, Z2–Z6: was offen ist, in einem Satz für Spieler und Erzähler. */
+function tagReason(s, b) {
+    const it = b.items.find((x) => x.why) || b.items[0];
+    const { row, c } = it;
+    if (it.why === 'Z3') return `the last reply named ${it.told?.told_gold ?? 'another'} gold for ${row.what}; the binding price is the engine's`;
+    if (it.why === 'Z4') return `his words ask about ${row.what} rather than take it`;
+    if (it.why === 'Z5') return `his words fit several lines (${[c.line, ...(c.alt || [])].join(', ')}); the card names the first`;
+    if (it.why === 'Z6') return `the amount or limit he names is not the price of ${row.what}`;
+    return `the price of ${row.what} was not named to him before`;
+}
+/**
+ * Handel Stufe 3, Z2–Z6: das Preisschild mit Knopf. Käufe bekommen eine Kaufkarte (Route offer) genau dieser Zeilen zum
+ * Engine-Preis – eine Tresenzeile wird dafür zum Angebot –, Verkäufe eine Verkaufskarte (Route sale), die Gildengebühr die
+ * Eintragungskarte. "#pay <id>" bucht sie (native_pay.js); seine klare Zusage im nächsten Zug bucht, denn dann ist der
+ * Preis gezeigt. Eine Zeile ohne ganzen oder verbindlichen Preis bekommt kein Schild: die Gegenseite nennt erst einen.
+ */
+function tradeTag(s, content, b, c, ctx, emit) {
+    const open = b.items.find((x) => x.why === 'price' || x.why === 'terms');
+    if (open) return { status: 'pending', reason: 'not binding', line: `NOT TRADED YET — ${open.row.what}: ${open.why === 'terms' ? 'its price is not binding yet' : 'no whole price is named for it yet'}; ${who(s, b.party)} has to name a binding price first. Nothing changes hands.`,
+        extra: [`OPEN DECISION — the price of ${open.row.what} is not settled; Alaric has NOT traded. Narrate no handover of goods or coin.`] };
+    const reason = tagReason(s, b);
+    if (b.items.some((x) => x.row.offer === REGISTRATION_OFFER)) return registrationOpen(s, content, 'NOT YET REGISTERED', reason, registrationCard(s, content, c, ctx, emit));
+    if (b.items.some((x) => x.row.gate)) return { status: 'pending', reason: 'price tag', line: `NOT PAID YET — ${reason}. The gate's fee is ${formatGold(b.items[0].total)}; nothing changed hands.` };
+    const coin = s.entities.pc.sheet.gold;
+    const priced = (xs) => xs.map((x) => `${unitsText(x.row.what, x.units)} (${formatGold(x.total)})`).join('; ');
+    const total = (xs) => xs.reduce((n, x) => n + x.total, 0);
+    const cards = [];
+    const buys = b.items.filter((x) => x.row.side === 'buy');
+    const sells = b.items.filter((x) => x.row.side === 'sell');
+    if (buys.length) {
+        // a line of the counter (shelf, special line) becomes an offer now, so that the card books exactly it (native_pay.js)
+        for (const offer of new Set(buys.map((x) => x.row.offer))) {
+            if (s.offers?.[offer]) continue;
+            const draft = tradeDraft(s, content, { kind: 'trade.accept', party: b.party, offer, rows: buys.filter((x) => x.row.offer === offer).map((x) => ({ id: x.row.line, units: x.units })) });
+            if (draft.ok && draft.issued) emit({ t: 'offer.created', d: { offer: draft.issued } });
+        }
+        const id = lineCard(s, ctx, c, b.party, buys.map((x) => ({ offer: x.row.offer, line: x.row.line, units: x.units, gold: x.total, what: x.row.what })), emit);
+        const after = coin + total(sells) - total(buys);
+        cards.push(`Price tag card ${id}: buy ${priced(buys)} from ${who(s, b.party)} for ${formatGold(total(buys))}. Wallet ${coin} gold → ${after < 0 ? 'not enough coin' : `${after} gold`}.`);
+    } else for (const old of (s.decisions || []).filter((d) => d.kind === 'payment' && d.state === 'needs_confirmation' && d.seller === b.party)) emit({ t: 'decision.closed', d: { id: old.id, status: 'replaced' } });
+    if (sells.length) {
+        const id = `dec.pay.t${s.turn}.${c.seq}s`;
+        const items = sells.flatMap((x) => (x.row.lot ? x.row.objects.map((o) => ({ object: o.id, units: o.qty })) : [{ object: x.row.object, units: x.units }]));
+        const source = { message: env(ctx).msg ?? null, seq: c.seq, input_hash: hash32(String(env(ctx).text ?? c.quote ?? '')) };
+        emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'sale', seller: b.party, at: s.scene.at, amount_gold: total(sells), what: sells.map((x) => unitsText(x.row.what, x.units)).join('; '),
+            object: items[0].object, units: items[0].units, items, turn: s.turn, source } } });
+        cards.unshift(`Sale card ${id}: sell ${priced(sells)} to ${who(s, b.party)} for ${formatGold(total(sells))}.`);
     }
-    return lines.length ? { lines, price_gold: pickLines(o).gold ?? 0 } : null;
+    cardAnswer(ctx, c);
+    return {
+        status: 'pending', reason: b.why === 'Z3' ? PRICE_TOLD : 'price tag',
+        line: `NOT TRADED YET — ${reason}. ${cards.join(' ')} Nothing changed hands. The card's button ("#pay <id>") trades exactly this; so does his clear yes to this price in his next message.`,
+        extra: [`OPEN DECISION — ${who(s, b.party)}'s price stands as the engine's (${buys.length ? `${formatGold(total(buys))} for ${priced(buys)}` : `${formatGold(total(sells))} for ${priced(sells)}`}); Alaric has NOT traded yet. Narrate no handover of goods or coin and no other price.`],
+    };
+}
+/**
+ * Handel Stufe 3: ein zugestimmter Korb, atomar auf einer Kopie gebucht – Verkäufe vor Käufen, je Angebot über den
+ * Buchungskern (offer.accept consented → bookOffer). Eine Tresenzeile wird mit dieser Buchung zum Angebot (tradeDraft wie
+ * im HUD). Scheitert ein Teil, wird nichts gebucht.
+ */
+function bookBasket(s, content, b, c, ctx, emit) {
+    const copy = structuredClone(s), staged = [], lines = [];
+    const shadow = { ...ctx, booked: structuredClone(ctx.booked), soldInBid: new Set(ctx.soldInBid) };
+    const record = (e) => { applyEvent(copy, e); staged.push(e); };
+    const groups = new Map();
+    for (const it of b.items) groups.set(it.row.offer, [...(groups.get(it.row.offer) || []), it]);
+    for (const [offer, items] of groups) {
+        const lot = items.some((x) => x.row.lot);
+        const rows = lot ? null : items.map((x) => ({ id: x.row.line, units: x.units }));
+        if (!copy.offers?.[offer]) {
+            const draft = tradeDraft(copy, content, { kind: 'trade.accept', party: b.party, offer, rows: rows || [] });
+            if (!draft.ok || !draft.issued) return { status: 'refused', reason: 'line changed', line: `NOT TRADED — ${draft.reason || 'that line is no longer on offer'}. Nothing changes hands.` };
+            record({ t: 'offer.created', d: { offer: draft.issued } });
+        }
+        const r = HANDLERS['offer.accept'](copy, content, { type: 'offer.accept', seq: c.seq, offer, lines: rows ? rows.map((x) => x.id) : null, rows, consented: true, quote: c.quote ?? null }, shadow, record);
+        if (r.status !== 'resolved') return groups.size > 1 ? { ...r, line: `${r.line} Nothing of this trade changed hands.` } : r;
+        lines.push(r.line);
+    }
+    Object.assign(ctx.booked, shadow.booked);
+    ctx.soldInBid = shadow.soldInBid;
+    for (const k of Object.keys(shadow.expectedKeys || {})) ctx.expectedKeys[k] ||= shadow.expectedKeys[k];
+    staged.forEach(emit);
+    return { status: 'resolved', line: lines.join('\n') };
+}
+/** Der Buchungskern eines offenen Angebots: Gebot → acceptBid, sonst die gewählten Positionen über bookPurchase. */
+function bookOffer(s, content, o, c, ctx, emit) {
+    if (o.bid) return acceptBid(s, content, c, ctx, emit, o);
+    // .187 (P1, Rogue #117 on .186): a line that is work Alaric does for the seller's side is never bought
+    const chosen = (c.lines?.length ? o.lines.filter((l) => c.lines.includes(l.id)) : o.lines);
+    const paidWork = chosen.filter((l) => paidWorkLine(l) === 'work');
+    if (!o.canon && paidWork.length) return { status: 'refused', reason: 'work is not a purchase', line: `NOT BOUGHT — ${paidWork.map((l) => l.what).join('; ')}: this is work Alaric would do for ${who(s, o.seller)}, who would pay him; accepting it pays nobody and no coin changes hands now. His pay is booked when it is handed over to him.` };
+    // the lines he takes, in the number he takes
+    const pick = c.hudTrade ? pricePositions(o, c.hudTrade.rows) : c.rows ? pricePositions(o, c.rows) : pickLines(o, c.lines, c.qty ?? null);
+    if (pick.clarify) return { status: 'clarify', reason: 'which line?', line: `CLARIFY — ${c.qty} of which: ${pick.clarify.join(' or ')}?` };
+    if (pick.error === 'the offer has no such item') return { status: 'refused', reason: 'no such line', line: `CANNOT ACCEPT — the offer has no such item. Available positions: ${o.lines.map(l => `${l.id}: ${l.what}`).join('; ')}. Nothing was bought.` };
+    if (pick.error) return { status: 'refused', reason: 'not in that amount', line: `CANNOT BUY ${c.qty ?? ''} — ${pick.error}.` };
+    const price = pick.gold;
+    const booked = bookPurchase(s, emit, { offer: o, picks: pick.picks, gold: price, objectId: (what) => `obj.t${env(ctx).msg}.${slug(what)}`, content });
+    if (booked.error) {
+        const why = booked.error === 'not enough coin' ? `${picksText(pick.picks)}: ${shortfallText(price, s.entities.pc.sheet.gold)}` : booked.error;
+        if (booked.clarify) return { status: 'clarify', reason: 'paid already', line: `CLARIFY — NOT BOUGHT: ${why}. Nothing changes hands.` };
+        return { status: 'refused', reason: booked.error, line: `NOT BOUGHT — ${why}. Nothing changes hands.` };
+    }
+        const reg = pick.picks.some((p) => p.line.service === 'guild_registration');
+        // Patch 8: the gate's fee paid: he may pass the gate (src/v4/living.js), until he is out again
+        if (o.gate) emit({ t: 'dungeon.pass', d: { id: o.gate, pass: { turn: s.turn, gold: price } } });
+        let power = null;
+        if (reg) {
+            power = registerEvents(s, content, emit, c.hudClerk).power;
+            ctx.booked.registration = true;
+            ctx.booked.grants.push('Guild plate');
+        }
+        // the goods are the engine's: on the planner's path the story's hand-over of exactly these, by this seller, is
+        // this purchase (world.js, 4.3.0-c.6.6.48), anything else it tells stands; without the planner, by their name
+        for (const p of pick.picks.filter((x) => x.line.kind === 'goods')) {
+            if (ctx.auth.c) (ctx.booked.goods ||= []).push({ what: p.line.what, units: p.units, seller: o.seller });
+            else ctx.booked.grants.push(p.line.what);
+        }
+        // the seller was paid exactly the price: coin from the seller in the reply (change) is not a gift
+        if (!o.canon) ctx.booked.sellers.push(o.seller);
+        for (const d of s.decisions.filter((x) => x.offer === o.id || (reg && x.kind === 'registration') || purchaseDecisionMatches(x, o, pick.picks))) emit({ t: 'decision.closed', d: { id: d.id, status: 'accepted' } });
+        if (o.gate) return { status: 'resolved', line: `PAYS — the entry fee of ${placeName(s, o.gate)}, ${formatGold(price)}: he may pass the gate (until he comes out again).` };
+        if (reg) return { status: 'resolved', line: `PAYS — the Guild registration fee, ${price} gold: registered at Guild Rank ${content.rules.guild.ranks[0]}; the crystal reads his Power Rank: ${power} (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate. Paid: ${formatGold(price)}. Desk, crystal measurement and handover are one service inside the Guild hall. Describe the routine in place; only actual witnesses know it.` };
+        // User29 P11: a treatment the engine gave with the purchase, or holds, is told as the engine booked it
+        const care = [...(booked.treated || []), ...(booked.held || [])].map((x) => treatmentText(s, x));
+        return { status: 'resolved', line: `ACCEPTS the offer — ${picksText(pick.picks)} for ${formatGold(price)}; he pays ${who(s, o.seller)}.${care.length ? ' ' + care.join(' ') : ''}` };
 }
 
 /**
@@ -870,33 +730,16 @@ function acceptBid(s, content, c, ctx, emit, o) {
     if (!present(s, o.seller)) return { status: 'refused', reason: 'the buyer is not here', line: `CANNOT SELL — ${who(s, o.seller)} is not here.` };
     const terms = tradeTermsWhy(o);
     if (terms) return { status: 'refused', reason: 'not binding', line: `NOT SOLD — ${terms}. Nothing changes hands.` };
-    // a bid priced only for the whole lot is accepted whole unless he holds part of it back in words ("only the
-    // fangs", "but I keep the sacs"): the line ids a planner copies along are no choice of his (live: lines ["l1"])
-    const priced = (o.lines || []).every((l) => Number.isInteger(l.price_gold));
-    let ids = (priced || PART_ONLY.test(c.quote || '')) && Array.isArray(c.lines) && c.lines.length ? c.lines : null;
-    // User30 .289 GPT-U30-01 ("Deal, but I keep the bones" to one price for the fangs, pelts and bones sold the bones with
-    // them, wherever no positions came along): what his words keep back is never sold, the goods after "only" are his
-    // choice, and fewer units than a line holds ("only five of the fangs", or the step's number for its one line) are a
-    // part of the lot. A part of a lot priced only whole is a question for the buyer (bidSale), never a sale of all of it
-    let positions = null;
-    if (!c.hudTrade) {
-        const words = bidPart(c.quote || '', o.lines || []);
-        if (words.kept.length) ids = (ids ? o.lines.filter((l) => ids.includes(l.id)) : o.lines).filter((l) => !words.kept.includes(l)).map((l) => l.id);
-        else if (!ids && words.only.length && words.only.length < o.lines.length) ids = words.only.map((l) => l.id);
-        if (ids && !ids.length) return { status: 'refused', reason: 'nothing to sell', line: `NOT SOLD — his words keep back all of ${bidText(o.lines)}; nothing is sold under ${who(s, o.seller)}'s bid. Nothing changes hands.` };
-        const sold = ids ? o.lines.filter((l) => ids.includes(l.id)) : o.lines;
-        if (sold.length === 1 && Number.isInteger(c.qty) && c.qty > 0 && c.qty < (sold[0].qty ?? 1) && !words.units.has(sold[0].id)) words.units.set(sold[0].id, c.qty);
-        if (sold.length && sold.length === (ids || sold.map((l) => l.id)).length && sold.some((l) => words.units.has(l.id)))
-            positions = sold.map((l) => ({ id: l.id, units: words.units.get(l.id) ?? l.qty }));
-    }
-    const sale = bidSale(s, o, positions ? null : ids, c.hudTrade?.rows ?? positions);
+    // Handel Stufe 3: die Positionen sind die des Korbs (bookBasket rows) oder des HUD; ein Gebot ohne Positionen ist das ganze Los
+    const positions = c.hudTrade?.rows ?? c.rows ?? null;
+    const sale = bidSale(s, o, positions ? null : (Array.isArray(c.lines) && c.lines.length ? c.lines : null), positions);
     if (sale.error) {
         if (sale.stale) emit({ t: 'offer.closed', d: { id: o.id, status: 'expired' } });
         return { status: 'refused', reason: sale.stale ? 'no longer held' : 'part of a lot', line: `NOT SOLD — ${sale.error}. Nothing changes hands; the buyer may name a new price.` };
     }
     const what = bidText(sale.lines);
     const booked = bookSale(s, emit, { offer: o, items: sale.lines.map((l) => ({ ref: l.object, units: l.qty, splitId: `${l.object}_t${s.turn}` })), buyer: o.seller, gold: sale.gold, what,
-        floor: Number.isInteger(c.min_gold) ? c.min_gold : null });
+        floor: null });
     if (booked.error) return { status: 'refused', reason: booked.error, line: `NOT SOLD — ${booked.error}.` };
     ctx.soldInBid = new Set([...(ctx.soldInBid || []), ...sale.lines.map((l) => l.object)]);
     // the buyer paid him exactly the price: coin from her in the reply is this coin, never a gift (world.js coin.gift)
@@ -2209,8 +2052,7 @@ const HANDLERS = {
             if (rows.length === 1) {
                 const { o, l } = rows[0];
                 const gold = pricePositions(o, [{ id: l.id, units: Number(l.qty) || 1 }]).gold;
-                const card = Number.isInteger(gold) && gold > 0 ? purchaseCard(s, content, { ...c, type: 'pay', to: o.seller, amount_gold: gold, for: l.what }, ctx, emit, { state: 'verified', gold, act: 'unclear' }) : null;
-                const id = card ? `dec.pay.t${s.turn}.${c.seq}` : null;
+                const id = Number.isInteger(gold) && gold > 0 ? lineCard(s, ctx, c, o.seller, [{ offer: o.id, line: l.id, units: Number(l.qty) || 1, gold, what: l.what }], emit) : null;
                 return { status: 'pending', reason: 'for sale', line: `NOT TAKEN — ${l.what} is ${who(s, o.seller)}'s ware for sale (${formatGold(l.price_gold)}); it becomes his by buying it, not by taking it.${id ? ` Confirmation card ${id}: buy it for ${formatGold(gold)}; only "#pay ${id}" (the card's button) or his clear words to buy it pay.` : ''} Nothing changed hands.`,
                     extra: [`OPEN DECISION — Alaric has NOT bought ${l.what}: it stays ${who(s, o.seller)}'s, and he does not take it in this reply.`] };
             }
@@ -2395,267 +2237,51 @@ const HANDLERS = {
         if (!o || o.holder?.entity !== 'pc') return { status: 'refused', reason: 'he does not hold it', line: `CANNOT USE — he does not hold ${o ? o.name : 'that'}.` };
         return useItem(s, content, o, { qty: c.qty, seq: c.seq, ctx, emit, c: !!envx?.c });
     },
+    // Handel Stufe 3 (Fachplan Handel 11 §7.4, HF4-A; GPT-Gegenreview 15): Münzen außerhalb jeder Buchzeile. Ein Geschenk
+    // (for leer) mit genanntem Betrag an eine Person hier, den er hat, ist gebucht; eine Zahlung für etwas (Dienst, Auskunft,
+    // Schweigen, Schuld) bleibt die Zahlungskarte, die nur "#pay <id>" bezahlt. Die Gebühr der Gilde ist ihre Buchzeile
+    // (registrationFee), keine Zahlung an den Schreiber. Gelesen werden nur die Felder des Planners, keine Worte.
     pay(s, content, c, ctx, emit) {
-        // Resolve canonical purposes before considering any free-payment proposal.
-        const reg = s.offers[REGISTRATION_OFFER];
-        const fee = feeOf(content);
-        const theFee = c.amount_gold === null || c.amount_gold === undefined || c.amount_gold === fee;
-        // Registration-purpose money belongs to the canonical service, never the ordinary cash fallback.
-        const explicitPurpose = !c.for && registrationPaymentWords(c, env(ctx).text);
-        const asksRegistration = explicitPurpose || (env(ctx).commands || []).some(x => x.type === 'guild.register');
-        // Build .144 (B15): an open registration alone makes only the fee's own amount (or a payment without one) the fee;
-        // an independent tip of another amount beside it stays an ordinary payment card
-        const feePurpose = !c.for || /^(?:the )?fee$/i.test(c.for);
-        const registrationFee = !independentPayment(c) && (/\b(?:regist\w*|membership|guild fee)\b/i.test(c.for || '')
-            || (asksRegistration && feePurpose) || (reg?.status === 'open' && theFee && feePurpose));
-        // Paket 1B (b; K0-24042 E4: "I pay the clerk two silver to register" – the engine knew the clerk as "the guard", the
-        // payment read as one to someone else, registration and fee refused each other): the Guild's fee is paid to the
-        // Guild. Who at its desk takes the coin is a detail of the story and no condition of the payment; only recipient
-        // words he chose himself bind it (deskTaker). Personal payments keep their payee check.
-        const desk = registrationFee && !!hallOf(s, s.scene.at);
-        // Build .142 (finance consolidation §5): what his words prove of this payment – the coin of the act, its amount,
-        // the payee – read once by the pure check; the type pay alone is no proof of outgoing coin.
-        const ev = payArgument(env(ctx).text || c.quote || '', desk ? { ...c, recipient_quote: null } : c, { content, present: presentNames(s) });
-        if (c.money && ['incomplete', 'contradicted'].includes(ev.state)) return { status: 'clarify', line: 'NOT PAID — the full money argument is incomplete or contradictory; nothing changed hands.' };
-        if (ev.act === 'claim') return { status: 'refused', reason: 'asks for his own money', line: `NOT PAID — his words ask for money owed to Alaric; asking for or taking his own money pays nobody. His coin stays ${formatGold(s.entities.pc.sheet.gold)}.` };
-        // a known obligation (the Guild fee, an offer, a purchase) gives the amount, never the will to pay: that is his
-        // own act of paying, proven or at least a plain "I pay …" of his
-        // Nutzertest D3 (ENT-430, variant B; M3-W-32063 #31 "I book the cot for the night at five gold, pay the innkeeper":
-        // "NOT PAID — … the engine finds no hand-over of it"): on the planner's path his own "pay" in the words of this step is
-        // his will to pay where they ask, doubt, refuse, set a condition or put off nothing (feeConsent) and name no other
-        // amount; the hand-over of the coin need not stand in the same clause. Words that give something else for the money
-        // ("I give Tam two plates for the 50 gold") are no payment. A free payment without an offer stays a card
-        const plainPay = !!ctx.auth.c && rulesetOf(s) >= 2 && ev.act !== 'claim' && ev.act !== 'other'
-            && !['incomplete', 'contradicted'].includes(ev.state) && (ev.state !== 'verified' || !Number.isInteger(c.amount_gold) || ev.gold === c.amount_gold)
-            && feeConsent(env(ctx).text || c.quote, c)
-            && payArgument(env(ctx).text || c.quote || '', { ...c, money: null }, { content, present: presentNames(s) }).act === 'will';
-        const will = ev.act === 'outgoing' || ev.act === 'will' || plainPay;
-        // Naturtest KR2-02 (§13.2.2 b; P1-A-31001 #16 "Twenty gold the once — done. I'll register, sign your rolls": refused
-        // as "no free payment was proposed", told as registered, then explained away): the Guild's fee is an institutional
-        // service; his own agreement to exactly that fee in his words chooses its payment as "I pay" does. The amount his
-        // words name must be the fee; registration alone, a question or a refusal still pays nothing
-        const feeAgreed = !will && registrationFee && theFee && ev.state === 'verified' && ev.gold === fee
-            && agreesToAmount(env(ctx).text || c.quote || '', c.money?.quote);
-        // Mechanik-Naturtest P1-HAN-02 (M1-C-31006 #33 "Twenty gold it is — I pay the fee and ask the clerk to register me":
-        // "NOT REGISTERED — no free payment was proposed", told as paid and registered): his plain "I pay" in the words of
-        // this very step is his will to pay the fee whose exact amount his words name in another clause of them; the same
-        // reading as a payment without coin words (payArgument). A question or a refusal stays none
-        const feeStated = !will && !feeAgreed && registrationFee && theFee && ev.state === 'verified' && ev.gold === fee && ev.act === 'unclear'
-            && !/\?|\b(?:not|never|no)\b|n't\b/i.test(c.quote || '')
-            && payArgument(env(ctx).text || c.quote || '', { ...c, money: null }, { content, present: presentNames(s) }).act === 'will';
-        const willing = will || feeAgreed || feeStated;
-        if (ctx.auth.c && rulesetOf(s) >= 2 && registrationFee) {
-            if (membership(s)) return { status: 'refused', reason: 'already a member', line: 'NOT PAID — already registered; no second registration fee.' };
-            if (!hallOf(s, s.scene.at)) return { status: 'refused', reason: 'not at a Guild hall', line: 'NOT PAID — registration requires arrival inside a Guild hall; the registration fee stays with Alaric.' };
-        }
-        if (desk && !deskTaker(s, c, env(ctx).text || c.quote)) return { status: 'clarify', reason: 'fee to someone else', line: `NOT PAID — the Guild's registration fee is paid at its desk; his words hand it to "${String(c.recipient_quote).slice(0, 60)}", who does not take it for the Guild. Nothing changed hands and he is not registered.` };
-        // Nutzertest D1 (ENT-428, variant C; M4-G-31027 #6 "Here's twenty gold — I'd like to register", M4-E-31025-T1 #5 "Yes,
-        // register me — twenty gold for the Guild registration": "NOT REGISTERED — … no free payment was proposed", told as
-        // paid, contracts refused for turns): the planner's payment of the Guild's fee at its hall is his choice to pay it,
-        // where the fee is known to him (his words name it, or it was named to him before this message) and his words ask,
-        // refuse, set a condition or put off nothing (feeConsent). Anything else at the desk is the registration card. This
-        // replaces the reader's proof of a hand-over (payArgument will, KR2-02 agreesToAmount, P1-HAN-02 feeStated) on the
-        // planner's path; membership, the one fee, its amount, the desk and his coin are checked as before
-        if (ctx.auth.c && rulesetOf(s) >= 2 && registrationFee && theFee && !independentPayment(c) && hallOf(s, s.scene.at) && !membership(s)) {
-            const known = (ev.state === 'verified' && ev.gold === fee) || (reg?.status === 'open' && reg.turn < s.turn);
-            if (known && ev.act !== 'other' && feeConsent(env(ctx).text || c.quote, c)) {
-                openRegistration(s, content, emit);
-                return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: REGISTRATION_OFFER, lines: null }, ctx, emit);
-            }
-            const id = registrationCard(s, content, c, ctx, emit);
-            return registrationOpen(s, content, 'NOT YET REGISTERED', known ? 'his words for the fee ask, doubt, set a condition or put it off, so the engine does not take them as his yes' : 'the fee was not named to him before and his words name no amount, so he has not chosen to pay it yet', id);
-        }
-        if (willing && reg?.status === 'open' && hallOf(s, s.scene.at) && theFee && !independentPayment(c) && (!c.for || registrationFee)) {
-            return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: REGISTRATION_OFFER, lines: null }, ctx, emit);
-        }
-        // "Here are the 2 silver, register me": the fee of a registration this message asks for (or names) is the Guild's
-        // canon fee, paid at the desk; never an ordinary payment to the clerk
-        const asks = asksRegistration || /\b(?:regist\w*|membership|guild)\b/i.test(c.for || '');
-        if (willing && asks && registrationFee && theFee && hallOf(s, s.scene.at) && !membership(s)) {
-            openRegistration(s, content, emit);
-            return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: REGISTRATION_OFFER, lines: null }, ctx, emit);
-        }
-        // Patch 8.4.2 (live 22.10.2026 07:49: "I put one silver on the counter" for the 2 silver fee was booked as a payment
-        // to the clerk, then the fee again: 30 cp): another amount for a registration is no payment; the registration
-        // stays open at its fee. A payment that names something else (a tip for her help) stays an ordinary one
-        const other = !!c.for && !/\b(?:regist\w*|membership|guild|fee)\b/i.test(c.for);
-        if (asks && !other && !theFee && hallOf(s, s.scene.at) && !membership(s)) {
-            openRegistration(s, content, emit);
-            const offered = formatGold(c.amount_gold);
-            return {
-                status: 'refused', reason: `the Guild's registration fee is ${formatGold(fee)}, not ${offered}; nothing was paid`,
-                line: `NOT PAID — ${offered} is not the Guild's registration fee (${formatGold(fee)}, one-time): nothing is paid, his coin stays ${formatGold(s.entities.pc.sheet.gold)}. Let the clerk name the fee; he has not paid it.`,
-            };
-        }
-        if (registrationFee && !independentPayment(c)) {
-            if (!will) return { status: 'pending', line: 'NOT REGISTERED — confirm registration at the Guild desk; no free payment was proposed.' };
-        }
-        // A purchase-purpose payment must buy its goods/service, never fall through to a free cash transfer.
-        // Reuse existing offers and purchase decisions; a room is already an engine-booked service.
-        const settlingDebt = /\b(?:debt|repay|repayment|reimburse)\b/i.test(`${c.for || ''} ${c.quote || ''}`);
-        const purchase = ctx.auth.c && rulesetOf(s) >= 2 && !independentPayment(c) && !settlingDebt && (
-            ROOM_WORDS.test(c.for || c.quote || '') || /\b(?:buy|purchase|offered|quoted)\b/i.test(c.quote || '')
-            || (c.for && (s.decisions.some(d => d.kind === 'purchase' && d.at === s.scene.at && (!d.seller || d.seller === c.to) && paymentFor(c, [{what:d.what}]))
-                || Object.values(s.offers).some(o => !o.canon && !o.bid && o.seller === c.to && o.at === s.scene.at && paymentFor(c, o.lines))
-                // Arch-Paket 2 (GPT-P1-03): paying for a service he is still owed is a purchase of it, booked by the buy rule
-                || claimFor(s, c.to, c.for))));
-        if (purchase) {
-            // .185 (Z1.3; natural batch 13.11.2026, Rogue T42/T43: "I count seven copper into her palm" read "confirm the
-            // purchase with the seller" after an explicit payment): say what his words lack; the rule itself is unchanged
-            if (!will) {
-                // Mechanikrunde N9 B: his words carry the amount but no hand-over the reader knows: a confirmation card where
-                // it binds exactly the seller's offer lines here (purchaseCard); otherwise the reason as before
-                const card = purchaseCard(s, content, c, ctx, emit, ev);
-                if (card) return card;
-                const lack = ev.state !== 'verified' ? 'his own words do not carry this amount of money'
-                    : ev.act === 'other' ? 'his words give this money to someone else or name another amount'
-                        : 'his words name the money but the engine finds no hand-over of it to the seller now ("I pay her", "I give him", "I count it out onto the counter")';
-                return { status: 'pending', reason: 'payment not recognised', line: `NOT PAID — ${c.for || 'the purchase'}: ${lack}. Nothing changed hands and no payment card was made. A purchase is booked when the seller names one total in coin for exactly it and he agrees, or when he accepts an open offer.` };
-            }
-            if (!present(s, c.to)) return { status: 'refused', reason: 'nobody to pay', line: 'CANNOT BUY — the seller is not here; nothing was paid.' };
-            if (!c.for) return { status: 'clarify', reason: 'purchase purpose missing', line: 'NOT PAID — which offered goods or service is this payment for? Nothing changes hands.' };
-            // Nutzertest D3 (ENT-430, variant B; K14-R #68 "Ten gold all told — the small room at six, supper at four. I count
-            // out ten gold and pay the barman": a confirmation card, and with D3's plain pay a CLARIFY "his words choose none of
-            // them"): his clear payment of exactly the amount the open lines of this seller's offer here make (the lines his
-            // purpose names, else all of them) chooses those lines and buys them now; bookPurchase checks offer, prices, coin
-            // and claims as always. Lines of several offers, or no exact sum: as before
-            // A count his purpose names must be the count the lines sell ("3 gold for two fish stews" against one stew at three
-            // buys nothing: GPT-P34-02 counter-case)
-            const exact = ev.state === 'verified' && ev.gold === c.amount_gold ? exactPicks(s, c) : null;
-            const counted = (picks) => { const n = leadingCount(c.for).count; return !n || (picks.length === 1 ? !wantedUnits(c.for, [{ what: picks[0].what, qty: picks[0].units }]) : picks.reduce((a, p) => a + p.units, 0) === n); };
-            if (exact && new Set(exact.map((p) => p.offer)).size === 1 && counted(exact))
-                return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: exact[0].offer, lines: exact.map((p) => p.line), qty: null, quote: [c.quote, c.for, env(ctx).text].filter(Boolean).join(' ') }, ctx, emit);
-            // Build .142: the coin his own words hand over for it is his limit; an amount they do not carry is none
-            const proven = ev.state === 'verified' && ev.gold === c.amount_gold && (['outgoing', 'will'].includes(ev.act) || plainPay) && c.money?.quote;
-            // Arch-P5 fix (GPT-P34-02): qty stays open; the buy reads the count his purpose names ("for two fish stews")
-            // from what (trade.js wantedUnits)
-            const buy = {...c, type:'buy', what:c.for, from:c.to, qty:null, max_gold:c.amount_gold ?? null, any_price:false,
-                price_evidence: proven ? { basis: 'total', quote: c.money.quote } : null};
-            expirePurchaseRequest(s, buy, emit);
-            return HANDLERS.buy(s, content, buy, ctx, emit);
-        }
-        // an open offer of the one he pays: paying it is accepting it
-        const offer = Object.values(s.offers).find((o) => o.status === 'open' && !o.canon && !o.bid && o.seller === c.to
-            && (!ctx.auth.c || rulesetOf(s) < 2 || (!independentPayment(c) && (!c.for || paymentFor(c, o.lines))))
-            && (c.amount_gold === null || c.amount_gold === undefined || pickLines(o).gold === c.amount_gold));
-        if (will && offer) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: offer.id, lines: null }, ctx, emit);
+        // gold ist der Betrag, den seine Worte (die Zahl in seinem Zitat, eine Goldsumme der Nachricht) oder die letzte
+        // Antwort nennen; eine Zahl, die nur der Planer nennt, ist keiner (er ist keine Betragsautorität): dann fehlt er
+        const said = Number.isSafeInteger(c.gold) && c.gold > 0 ? c.gold : null;
+        const gold = said && (numberRuns(String(c.quote || '')).includes(said) || namedGold(env(ctx).text).gold?.includes(said) || shownIn(ctx.recent, said)) ? said : null;
         if (!present(s, c.to)) return { status: 'refused', reason: 'nobody to pay', line: 'CANNOT PAY — the one he means to pay is not here.' };
-        // Build .144 (S1): a free payment is only ever a card; his own "#pay <id>" pays it. Words naming someone else as
-        // the payee make no card for this one.
-        if (ev.act === 'other') return { status: 'clarify', reason: 'payee unclear', line: `NOT PAID — his words hand this coin to someone else or another amount than ${who(s, c.to)}; nothing changed hands and no payment card was made.` };
-        return paymentProposal(s, content, c, ctx, emit, ev);
+        const fee = registrationFee(s, content, c, gold, ctx, emit);
+        if (fee) return fee;
+        // die Münzen eines Handels, den diese Nachricht mit derselben Person bucht, sind die Münzen dieses Handels (ein Korb, nie zweimal)
+        if ((ctx.consent?.baskets || []).some((b) => b.party === c.to && b.action === 'book' && (gold === null || gold === b.total)))
+            return { status: 'resolved', done: true, line: 'TRADE — the coin of the trade above already pays this; nothing is paid again.' };
+        if (gold === null) {
+            emit({ t: 'decision.opened', d: { decision: { id: `dec.t${s.turn}.${c.seq}`, kind: 'payment', state: 'needs_amount', what: c.for || 'a payment', seller: c.to, at: s.scene.at, turn: s.turn } } });
+            ctx.expectedKeys[String(c.seq)] = 'pay';
+            return { status: 'pending', reason: 'no_amount', line: `WANTS TO PAY — ${who(s, c.to)}${c.for ? ` for ${c.for}` : ''}; the amount in gold is not known.`,
+                extra: [`OPEN DECISION — Alaric means to pay ${who(s, c.to)}${c.for ? ` for ${c.for}` : ''}; the amount is not known. Let ${who(s, c.to)} name it, then stop: he has not paid yet.`] };
+        }
+        const coin = s.entities.pc.sheet.gold;
+        if (gold > coin) return { status: 'refused', reason: 'not enough coin', line: `NOT PAID — ${formatGold(gold)} to ${who(s, c.to)}: ${shortfallText(gold, coin)}. Nothing changed hands.` };
+        // eine Gabe ohne Gegenleistung bucht sofort; was etwas dafür erwartet oder begleicht, ist die Zahlungskarte
+        if (c.for) return paymentProposal(s, content, { ...c, amount_gold: gold }, ctx, emit);
+        emit(coinMove(s, { id: 'pc', delta: -gold, why: `gave ${who(s, c.to)} ${formatGold(gold)}`, base: coin }));
+        emit({ t: 'transaction.completed', d: { to: c.to, gold, at: s.scene.at, for: null, given: true } });
+        return { status: 'resolved', line: `GIVES — ${formatGold(gold)} to ${who(s, c.to)}, a gift with nothing asked in return. Wallet ${coin} gold → ${coin - gold} gold.` };
     },
-    buy(s, content, c, ctx, emit) {
-        const redeemedLine = (s, x, r) => r.treated ? `${treatmentText(s, r.treated)} It was paid already (${x.line.what}): nothing is paid again and no coin changes hands.`
-            : `PAID ALREADY — ${claimText(s, x, who(s, x.by))}; nothing is paid again and no coin changes hands. ${treatmentText(s, r.held)}`;
-        if (ctx.auth.c && unitOnly(c, 'max_gold', content, ctx, c.qty || 1)) return unitAsk('BOUGHT', c.qty > 1 ? `${c.qty} ${c.what}` : c.what, c.price_evidence.quote);
-        // User29 P11 (Fachplan §6 P11 point 3, §16.4): a treatment he paid for and is still owed is given when his words
-        // ask for it, the provider and the patient here: the engine books it as in the purchase (no new payment, no model);
-        // before any open offer of the same service: that is no new purchase while it is owed (claimAgainWhy)
-        const care = heldTreatmentFor(s, c.from, c.what);
-        if (care && !askedAnew(`${c.what}. ${c.quote || ''}`, care.line.what)) {
-            const r = redeemTreatment(s, content, care, emit);
-            return { status: 'resolved', done: true, reason: r.treated ? 'paid treatment given' : 'paid already', line: redeemedLine(s, care, r) };
-        }
-        // .281 Etappe 5 (S4): the one assignment of a purchase to an open offer (tradeTarget), as the grouping reads it
-        const match = tradeTarget(s, content, c);
-        if (match?.several) return { status: 'clarify', reason: 'which offer?', line: 'CLARIFY — several sellers or offers match; select the seller and offer before buying.' };
-        // an offer lists it: buying is accepting that line, in the number he names and within the limit he set
-        if (match) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: match.offer.id, lines: match.lines, qty: c.qty ?? wantedUnits(c.what, match.offer.lines.filter((l) => match.lines?.includes(l.id))), paid: orderPaidNow(env(ctx).text || '', c.quote) }, ctx, emit);
-        // Paket 1D (Fachplan §13.2.3, ENT-417): a service he paid this seller for and is still owed is his claim (trade.js
-        // paidServices); buying or paying it again books nothing. A different service buys anew. Arch-Paket 2 (GPT-P1-03):
-        // the claim lasts past the encounter; the same service again is bought only when his words ask for another
-        // User29 P11: where no open offer is meant, words of a treatment redeem the one held treatment of a provider here
-        const loose = heldTreatmentFor(s, c.from, c.what, { loose: true });
-        if (loose && !askedAnew(`${c.what}. ${c.quote || ''}`, loose.line.what)) {
-            const r = redeemTreatment(s, content, loose, emit);
-            return { status: 'resolved', done: true, reason: r.treated ? 'paid treatment given' : 'paid already', line: redeemedLine(s, loose, r) };
-        }
-        const claim = claimFor(s, c.from, c.what);
-        if (claim && !askedAnew(`${c.what}. ${c.quote || ''}`, claim.line.what)) return { status: 'resolved', done: true, reason: 'paid already', line: `PAID ALREADY — ${claimText(s, claim, who(s, c.from))}; nothing is paid again and no coin changes hands. What he is owed is the service itself; a new one is bought when he asks for another.` };
-        // Build .142 (§4.1, §6.3): his limit authorises a purchase in advance only as far as his own words carry it.
-        // .281 (U4; ENT-361): a limit he set that his words do not carry is no consent in advance and never "any price"
-        const proven = provenNumber(c, 'max_gold', content, ctx, c.qty || 1);
-        const limit = Number.isInteger(proven.gold);
-        const max = limit ? proven.gold : null;
-        // Paket 1B: "at any price" never stands beside a price of his own words ("for a half-copper"): that price is what
-        // he offers, not consent to any other
-        const anyPrice = !!c.any_price && !proven.unproven && !c.price_evidence;
-        emit({ t: 'decision.opened', d: { decision: { id: `dec.t${s.turn}.${c.seq}`, kind: 'purchase', what: c.what, seller: c.from || null, at: s.scene.at, turn: s.turn, max_gold: max, any_price: anyPrice, qty: c.qty || null, priced: false, seq: c.seq } } });
-        ctx.expectedKeys[String(c.seq)] = 'buy';
-        if (proven.unproven) return { ...limitAsk('Let the seller name the price, then stop.', c.what, c.max_gold),
-            extra: [`OPEN DECISION — Alaric wants ${c.what}; he has NOT agreed to a price: the limit his plan named is not in his own words. Let the seller name the price, then stop.`] };
-        if (limit || anyPrice) {
-            const rule = limit ? `if the price is at most ${max} gold` : 'at any price';
-            return {
-                // .185 (Z2, E-1; natural batch 13.11.2026, Rogue T39 and Mage T24: "he pays it and takes it" had the coin
-                // change hands before anything was booked, and nothing was): the seller names one total, the engine
-                // books it after the reply (src/v4/world.js offerLines) and the next reply shows the hand-over
-                status: 'conditional', condition: 'priced_within', line: `BUYS — ${c.what} ${rule}: the seller may name ONE total for exactly it, with its coin word ("four gold", never a bare "four"); no coin and nothing of it changes hands in this reply. The engine books the purchase after the reply when that total is ${limit ? 'within his limit' : 'named'}; the next reply shows the hand-over${limit ? '; above the limit he declines' : ''}.`,
-                extra: [`OPEN DECISION — Alaric has agreed in advance to buy ${c.what} ${rule}, but has NOT paid: let the seller say the one total with its coin word, then stop; in this reply no coin changes hands and nothing of it is handed over.`],
-            };
-        }
-        return {
-            status: 'pending', reason: 'no_price', line: `WANTS — ${c.what}; no price is known.`,
-            extra: [`OPEN DECISION — Alaric wants ${c.what}; no price is known. Let the seller name the prices, then stop: he has not agreed to pay.`],
-        };
+    // Handel Stufe 3: ein Handel aus Freitext ist eine Zeile des Angebotsbuchs (trade_input.js bookOf). Ob gebucht wird,
+    // entscheidet consentOf (consent.js, Z1–Z6) einmal je Gegenpartei für die ganze Nachricht (commandSequence); der erste
+    // Schritt eines Korbs bucht, zeichnet aus oder lehnt ab, die übrigen Schritte desselben Korbs verweisen darauf
+    trade(s, content, c, ctx, emit) {
+        const v = ctx.consent?.verdicts.get(c.seq);
+        if (!v || v.action === 'invalid') return { status: 'refused', reason: 'no such line', line: `NOT TRADED — ${c.line ? `"${String(c.line).slice(0, 60)}" is no open trade line here` : 'no open trade line here'}; nothing changes hands.` };
+        if (v.action === 'request') return tradeRequest(s, content, c, ctx, emit);
+        const b = v.basket;
+        if (b.done) return { status: b.done.status, done: b.done.status === 'resolved', ...(b.done.reason ? { reason: b.done.reason } : {}), line: `TRADE — part of the trade with ${who(s, b.party)} in step ${b.done.seq} above; nothing is booked twice.` };
+        const r = b.action === 'refuse' ? tradeRefusal(s, b) : b.action === 'tag' ? tradeTag(s, content, b, c, ctx, emit) : bookBasket(s, content, b, c, ctx, emit);
+        b.done = { seq: c.seq, status: r.status, reason: r.reason };
+        return r;
     },
-    sell(s, content, c, ctx, emit) {
-        const o = objectOf(s, content, c.object);
-        // User30 .289 A3 (M197): a sale of the lot that names no thing of his is his consent to the one bid here it means
-        if (!o && !c.inquiry && noThingOfHis(s, content, c)) {
-            const t = consentTarget(s, content, c, env(ctx).text);
-            if (t?.several) return whichOffer(s, t.several);
-            // GPT-U30-01: the number his step names stays his (acceptBid reads it with his words)
-            if (t) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: t.offer.id, lines: null, qty: Number.isInteger(c.qty) ? c.qty : null }, ctx, emit);
-        }
-        if (!o || o.holder?.entity !== 'pc') return { status: 'refused', reason: 'he does not hold it', line: `CANNOT SELL — he does not hold ${o ? o.name : 'that'}.` };
-        if (c.to && !present(s, c.to)) return { status: 'refused', reason: 'nobody to sell to', line: `CANNOT SELL — ${who(s, c.to)} is not here.` };
-        // Prototype C (4.3.0-c.6.6.5): what a buyer here has bid for is sold by accepting that bid ("i accept and sell all
-        // parts to her"). .281 Etappe 5 (S4, B4): the one assignment (tradeTarget): a number he names goes first
-        const bid = tradeTarget(s, content, c, env(ctx).commands || []);
-        if (bid) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: bid.offer.id, lines: bid.lines, qty: null }, ctx, emit);
-        if (ctx.soldInBid?.has(o.id)) return { status: 'resolved', done: true, line: `SOLD — ${o.name} went with the lot above.` };
-        // exactly the units he offers, never more than he holds (review of 4.1.0: ten herbs offered while he held one)
-        const n = saleUnits(s, o.id, c.qty ?? null);
-        if (n.error) return { status: 'refused', reason: 'he holds fewer', line: `CANNOT SELL — ${c.qty} ${o.name}: ${n.error}.` };
-        const what = (o.qty ?? 1) > 1 ? unitsText(o.name, n.units) : o.name;
-        // Build .142 (§4.1, §6.3): his lowest price authorises a sale in advance only as far as his own words carry it
-        if (ctx.auth.c && unitOnly(c, 'min_gold', content, ctx, n.units, [o.name])) return unitAsk('SOLD', what, c.price_evidence.quote);
-        // .281 (U4; ENT-361): a lowest price he set that his words do not carry is no consent in advance
-        const proven = provenNumber(c, 'min_gold', content, ctx, n.units, [o.name]);
-        const min = Number.isInteger(proven.gold) ? proven.gold : null;
-        // Handel Stufe 1.5 (Fachplan Handel 11 §7.2; L61, T88): kauft ein Käufer hier zur Engine-Zeile (ankaufGold), gilt
-        // sie im Freitext wie am Tresen. Sie steht als Gebot im Buch (Preisschild); seine Untergrenze bis zu diesem Preis
-        // ist Zustimmung (Z6) und verkauft sofort, sonst entscheidet seine Annahme. Der Erzähler nennt keinen Preis mehr
-        const buyers = ctx.auth.c && !proven.unproven ? (c.to ? [c.to] : (s.scene.present || []).filter((id) => id !== 'pc'))
-            .filter((id) => Number.isSafeInteger(ankaufGold(s, content, id, o.id, n.units))) : [];
-        if (buyers.length === 1) {
-            const buyer = buyers[0], gold = ankaufGold(s, content, buyer, o.id, n.units);
-            const id = `offer.ankauf.t${s.turn}.${c.seq}`;
-            for (const old of openOffers(s).filter((x) => x.bid && x.seller === buyer && x.lines.some((l) => l.object === o.id))) emit({ t: 'offer.closed', d: { id: old.id, status: 'expired' } });
-            emit({ t: 'offer.created', d: { offer: { id, seller: buyer, bid: true, at: s.scene.at, status: 'open', canon: false, turn: s.turn, price_gold: gold, src: 'engine',
-                terms: 'firm', condition: null, lines: [{ id: 'l1', what: o.name, kind: 'goods', service: null, object: o.id, qty: n.units, price_gold: null }] } } });
-            if (min !== null && min <= gold) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: id, lines: ['l1'], qty: null, agreed_gold: null, price_evidence: null }, ctx, emit);
-            const tag = `PREISSCHILD — ${who(s, buyer)} kauft ${what} · ${gold} Gold (Ankauf der Engine)`;
-            return { status: 'pending', reason: min !== null ? 'below his lowest price' : 'no_consent',
-                line: min !== null ? `NOT SOLD — ${who(s, buyer)} buys ${what} at the engine's ${formatGold(gold)}, below his lowest price of ${formatGold(min)}. ${tag}. Nothing changed hands.`
-                    : `NOT SOLD YET — ${who(s, buyer)} buys ${what} at the engine's ${formatGold(gold)}. ${tag}. His acceptance of that price sells; nothing changed hands.`,
-                extra: [`OPEN DECISION — ${who(s, buyer)} pays ${formatGold(gold)} for ${what}, the engine's fixed buying price; Alaric has NOT sold yet. Narrate no handover of goods or coin and no other price.`] };
-        }
-        emit({ t: 'decision.opened', d: { decision: { id: `dec.t${s.turn}.${c.seq}`, kind: 'sale', what: o.name, object: o.id, seller: c.to || null, at: s.scene.at, turn: s.turn, min_gold: min, qty: n.units, seq: c.seq } } });
-        ctx.expectedKeys[String(c.seq)] = 'sell';
-        if (proven.unproven) return { ...limitAsk('Let the buyer name a price, then stop: he has not agreed to sell.', what, c.min_gold),
-            extra: [`OPEN DECISION — Alaric offers ${what} for sale; no price is agreed (the lowest price his plan named is not in his own words). Let the buyer name a price, then stop.`] };
-        if (min !== null) {
-            return { status: 'conditional', condition: 'buyer_agrees', line: `SELLS — ${what}${c.to ? ` to ${who(s, c.to)}` : ''} if the buyer pays at least ${min} gold (the story decides whether the buyer agrees).` };
-        }
-        return {
-            status: 'pending', reason: 'no_price', line: `WANTS TO SELL — ${what}; no price is agreed.`,
-            extra: [`OPEN DECISION — Alaric offers ${what} for sale; no price is agreed. Let the buyer name a price, then stop: he has not agreed to sell.`],
-        };
-    },
+    // Handel Stufe 3: nur die gebundene Wahl des HUD (hudTrade) und die Körbe der Engine (bookBasket, consented) buchen hier
     'offer.accept'(s, content, c, ctx, emit) {
+        if (!c.hudTrade && !c.consented) return { status: 'refused', reason: 'no trade line', line: 'NOT TRADED — a trade names one open trade line; nothing changes hands.' };
         // One turn and one PULSE. Keep each original receipt and discard the entire
         // private fold (including consent bookkeeping) if any later part fails.
         if (c.hudTrade?.basket) {
@@ -2694,31 +2320,8 @@ const HANDLERS = {
                 return result;
             }
         }
-        // User30 .289 A3 (M193): his acceptance with no or an unknown offer id is assigned by the engine (consentTarget)
-        if (!c.hudTrade && c.offer !== REGISTRATION_OFFER && !s.offers?.[c.offer]) {
-            const t = consentTarget(s, content, c, env(ctx).text);
-            if (t?.several) return whichOffer(s, t.several);
-            // GPT-U30-01: the positions his step chose stay his choice; the assignment adds only what the step left open. Of a
-            // bid priced only whole they are his choice as acceptBid reads them (his words hold part back), not ids copied along
-            const own = (o) => Array.isArray(c.lines) && c.lines.length && (!o.bid || PART_ONLY.test(c.quote || '')
-                || (o.lines || []).every((l) => Number.isInteger(l.price_gold)));
-            if (t) c = { ...c, offer: t.offer.id, lines: own(t.offer) ? c.lines : t.lines };
-        }
         const o = s.offers[c.offer];
-        if (!o || o.status !== 'open') {
-            // .281 GR1 (ENT-354): only positions this message's sale actually booked went "with the lot above"
-            const rows = [...(o?.lines || []), ...(o?.settled || [])];
-            const asked = Array.isArray(c.lines) && c.lines.length ? c.lines : rows.map((l) => l.id);
-            if (o?.bid && o.status === 'accepted' && ctx.soldInBid?.size && asked.every((id) => ctx.soldInBid.has(rows.find((l) => l.id === id)?.object)))
-                return { status: 'resolved', done: true, line: 'SOLD — with the lot above.' };
-            return { status: 'refused', reason: 'no open offer', line: 'CANNOT ACCEPT — there is no such open offer.' };
-        }
-        // Paket 2, GPT-P1-02 (§13.2.2 b, ENT-413): the Guild's fee accepted as its offer binds the recipient his words chose
-        // as the payment of it does (deskTaker); words that are the desk are no other counterparty than the Guild
-        if (o.id === REGISTRATION_OFFER && !c.hudTrade) {
-            if (!deskTaker(s, c, env(ctx).text || c.quote)) return { status: 'clarify', reason: 'fee to someone else', line: `NOT PAID — the Guild's registration fee is paid at its desk; his words hand it to someone who does not take it for the Guild (not here, not of its desk, or not one person). Nothing changed hands and he is not registered.` };
-            if (c.party_words) c = { ...c, party_words: null };
-        }
+        if (!o || o.status !== 'open') return { status: 'refused', reason: 'no open offer', line: 'CANNOT ACCEPT — there is no such open offer.' };
         if (c.hudTrade) {
             const current = tradeDraft(s, content, c.hudTrade);
             const agreed = c.hudTrade;
@@ -2731,102 +2334,7 @@ const HANDLERS = {
         // Build .142 (§6.2): an open or unconfirmed price is not accepted, on every path that leads here
         const terms = tradeTermsWhy(o, c.lines);
         if (terms) return { status: 'refused', reason: 'not binding', line: `NOT AGREED — ${terms}. Nothing changes hands; the other side has to name a binding price first.` };
-        if (ctx.auth.c && rulesetOf(s) >= 2) {
-            const units = o.bid ? rateUnits(o.lines, (id) => s.objects[id]) : (pickLines(o, c.lines, c.qty ?? null).picks || []).reduce((n, p) => n + p.units, 0) || 1;
-            if (unitOnly(c, 'agreed_gold', content, ctx, units)) return unitAsk('AGREED', o.lines.map((l) => unitsText(l.what, l.qty ?? 1)).join(', '), c.price_evidence.quote);
-            // GELD-02: a Guild offer is sold through the people at its desk (guild.js guildSide)
-            // Nutzertest N2-10: one the guard kept as asked (agency.js) is never booked by its words, whatever its quote
-            const why = acceptanceWhy(c, o, personLabel(s, content, o.seller), o.bid ? rateUnits(o.lines, (id) => objectOf(s, content, id)) : null, { side: o.canon ? guildSide(s) : null })
-                ?? (c.asked ? PRICE_QUESTION : null);
-            // Nutzertest N2-10 (D3): his order asked as a question at exactly the price of the lines he chose is a card
-            const card = why === PRICE_QUESTION ? questionCard(s, content, c, o, ctx, emit) : null;
-            if (card) return card;
-            if (why) return { status: 'refused', reason: why, line: `NOT AGREED — ${why}. Nothing changes hands; clarify the party or price.` };
-            // Handel Stufe 1.9 (Z3): die letzte Antwort nannte für diese Zeile einen anderen Betrag – Preisschild mit Knopf.
-            // Nennt er selbst den Preis (agreed_gold, oben gegen die Summe geprüft: Z6) oder kauft er über HUD/Tresen, wo
-            // der Preis gezeigt ist (Z2), widerspricht nichts
-            const z3 = !c.hudTrade && !Number.isSafeInteger(c.agreed_gold) ? toldContradiction(s, o, c.lines) : null;
-            // ein Verkauf hat keine Zahlungskarte: das Preisschild steht als Systemzeile, die Engine-Zeile bleibt offen
-            if (z3 && o.bid) return { status: 'pending', reason: PRICE_TOLD, line: `NOT SOLD YET — the last reply named ${z3.told.told_gold} gold for ${z3.told.what}; ${who(s, o.seller)} buys at the engine's ${formatGold(z3.told.price_gold)}. His acceptance of that price sells; nothing changed hands.`,
-                extra: [`OPEN DECISION — ${who(s, o.seller)} pays ${formatGold(z3.told.price_gold)} for ${z3.told.what}, the engine's fixed price, not the ${z3.told.told_gold} gold the story named; Alaric has NOT sold yet. Narrate no handover of goods or coin.`] };
-            if (z3) return priceTagCard(s, content, c, o, ctx, emit, z3) || { status: 'refused', reason: PRICE_TOLD, line: `NOT BOUGHT — ${PRICE_TOLD} (${z3.told.told_gold} gold); its price is the engine's ${formatGold(z3.told.price_gold)}. Nothing changes hands.` };
-        }
-        if (o.bid) return acceptBid(s, content, c, ctx, emit, o);
-        const employeeQuote = /\b(?:I(?:'ll| will)? (?:work|guard|watch|keep)|my (?:wage|pay)|hire me)\b/i.test(c.quote || '');
-        // .187 (P1, Rogue #117 on .186: "I accept the fourteen coppers" paid the cooper for Alaric's own hunt): a line
-        // that is work Alaric does for the seller's side is never bought; a task alone (no direction) is asked about
-        // unless his own words buy or hire it
-        const chosen = (c.lines?.length ? o.lines.filter((l) => c.lines.includes(l.id)) : o.lines);
-        const paidWork = chosen.filter((l) => paidWorkLine(l) === 'work');
-        if (!o.canon && !o.bid && paidWork.length) {
-            return { status: 'refused', reason: 'work is not a purchase', line: `NOT BOUGHT — ${paidWork.map((l) => l.what).join('; ')}: this is work Alaric would do for ${who(s, o.seller)}, who would pay him; accepting it pays nobody and no coin changes hands now. His pay is booked when it is handed over to him.` };
-        }
-        // Paket 1D: a service chosen in the trade panel is bought by that choice; the question is for his words alone
-        const ambiguousWork = !c.hudTrade && o.lines.some(l => l.kind === 'service' && l.service === 'other'
-            && (/\b(?:keeping|guarding|watching|working|shift)\b/i.test(l.what) || paidWorkLine(l) === 'unclear'))
-            && !/\b(?:buy|purchase|hire|pay|rent)\b/i.test(c.quote || '');
-        if (!o.canon && (employeeQuote || ambiguousWork) && o.lines.some(l => l.kind === 'service')) {
-            return { status: 'clarify', reason: 'work is not a purchase', line: `CLARIFY — is the NPC hiring Alaric, or is Alaric buying the NPC’s service? ${privateQuestsOf(s) ? 'Record employer-paid work as a private job.' : 'Record the NPC request and terms as ordinary world facts.'} No money was charged.` };
-        }
-
-        // Prototype C (4.3.0-c.6.6.5): an offer is the other side SELLING to Alaric; agreeing to sell his own things is
-        // never paying for them (live 15.10.2026: "i accept and sell all parts to her" paid 80 cp for his own parts)
-        if (!o.canon && SELLING.test(c.quote || '') && !BUYING.test(c.quote || '')) {
-            // an offer stored the wrong way round whose lines name exactly his own things ("mudwyrm parts: 2 skins, 2
-            // fangs … the lot") is the buyer's price for them; anything else is a question, never a purchase
-            const lot = bidOfOffer(s, o);
-            if (lot) {
-                // Build .142: a lot read from the offer's lines binds only as far as every one of those lines did
-                const bid = { ...o, bid: true, lines: lot.lines, price_gold: lot.price_gold, terms: o.lines.every((l) => (l.terms ?? 'firm') === 'firm') ? 'firm' : 'unverified' };
-                emit({ t: 'offer.created', d: { offer: bid } });
-                return acceptBid(s, content, { ...c, lines: null }, ctx, emit, bid);
-            }
-            return { status: 'clarify', reason: 'buy or sell?', line: `CLARIFY — ${who(s, o.seller)}'s open offer sells ${picksText(pickLines(o).picks || [])} to Alaric; he speaks of selling. Does he buy that, or sell his own things (which, and for what price)?` };
-        }
-        // .281 Etappe 5 (Wirtschaftsreview B3; ENT-354, Kanon §2 Handel und Zustimmung): his consent to a price list that
-        // chooses none of its positions ("I pay the smith.", "Deal, I'll take it.") is a question, never a purchase of
-        // all of them. Bought are the positions he chose (lines, the HUD's rows) or the one position there is (what the
-        // seller priced as one total for one lot is one line); a buyer's bid is one lot at one price (acceptBid, above).
-        // .282 K6 (GPT-281-E5-08): several positions the planner picked count only where his words choose them (wordsChoose)
-        if (!c.hudTrade && (o.lines || []).length > 1 && (!(Array.isArray(c.lines) && c.lines.length)
-            || !wordsChoose(c.quote, o, o.lines.filter((l) => c.lines.includes(l.id)))))
-            return { status: 'clarify', reason: 'which positions?', line: `CLARIFY — ${who(s, o.seller)}'s offer lists ${o.lines.length} positions (${o.lines.map((l) => `${unitsText(l.what, l.qty ?? 1)}${Number.isInteger(l.price_gold) ? ` for ${formatGold(l.price_gold)}` : ''}`).join('; ')}); his words choose none of them. Which does he take? Nothing was bought and nothing changes hands.` };
-        // the lines he takes, in the number he names (review of 4.1.0: "three flasks" became one flask for one price)
-        const pick = c.hudTrade ? pricePositions(o, c.hudTrade.rows) : pickLines(o, c.lines, c.qty ?? null);
-        if (pick.clarify) return { status: 'clarify', reason: 'which line?', line: `CLARIFY — ${c.qty} of which: ${pick.clarify.join(' or ')}?` };
-        if (pick.error === 'the offer has no such item') return { status: 'refused', reason: 'no such line', line: `CANNOT ACCEPT — the offer has no such item. Available positions: ${o.lines.map(l => `${l.id}: ${l.what}`).join('; ')}. Nothing was bought.` };
-        if (pick.error) return { status: 'refused', reason: 'not in that amount', line: `CANNOT BUY ${c.qty} — ${pick.error}.` };
-        const price = pick.gold;
-        const booked = bookPurchase(s, emit, { offer: o, picks: pick.picks, gold: price, objectId: (what) => `obj.t${env(ctx).msg}.${slug(what)}`, content, consent: c });
-        if (booked.error) {
-            const why = booked.error === 'above his price limit' ? `${picksText(pick.picks)} costs ${formatGold(price)}, more than the ${c.max_gold} gold he allows`
-                : booked.error === 'not enough coin' ? `${picksText(pick.picks)}: ${shortfallText(price, s.entities.pc.sheet.gold)}` : booked.error;
-            if (booked.clarify) return { status: 'clarify', reason: 'paid already', line: `CLARIFY — NOT BOUGHT: ${why}. Nothing changes hands.` };
-            return { status: 'refused', reason: booked.error, line: `NOT BOUGHT — ${why}. Nothing changes hands.` };
-        }
-        const reg = pick.picks.some((p) => p.line.service === 'guild_registration');
-        // Patch 8: the gate's fee paid: he may pass the gate (src/v4/living.js), until he is out again
-        if (o.gate) emit({ t: 'dungeon.pass', d: { id: o.gate, pass: { turn: s.turn, gold: price } } });
-        let power = null;
-        if (reg) {
-            power = registerEvents(s, content, emit, c.hudClerk).power;
-            ctx.booked.registration = true;
-            ctx.booked.grants.push('Guild plate');
-        }
-        // the goods are the engine's: on the planner's path the story's hand-over of exactly these, by this seller, is
-        // this purchase (world.js, 4.3.0-c.6.6.48), anything else it tells stands; without the planner, by their name
-        for (const p of pick.picks.filter((x) => x.line.kind === 'goods')) {
-            if (ctx.auth.c) (ctx.booked.goods ||= []).push({ what: p.line.what, units: p.units, seller: o.seller });
-            else ctx.booked.grants.push(p.line.what);
-        }
-        // the seller was paid exactly the price: coin from the seller in the reply (change) is not a gift
-        if (!o.canon) ctx.booked.sellers.push(o.seller);
-        for (const d of s.decisions.filter((x) => x.offer === o.id || (reg && x.kind === 'registration') || purchaseDecisionMatches(x, o, pick.picks))) emit({ t: 'decision.closed', d: { id: d.id, status: 'accepted' } });
-        if (o.gate) return { status: 'resolved', line: `PAYS — the entry fee of ${placeName(s, o.gate)}, ${formatGold(price)}: he may pass the gate (until he comes out again).` };
-        if (reg) return { status: 'resolved', line: `PAYS — the Guild registration fee, ${price} gold: registered at Guild Rank ${content.rules.guild.ranks[0]}; the crystal reads his Power Rank: ${power} (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate. Paid: ${formatGold(price)}. Desk, crystal measurement and handover are one service inside the Guild hall. Describe the routine in place; only actual witnesses know it.` };
-        // User29 P11: a treatment the engine gave with the purchase, or holds, is told as the engine booked it
-        const care = [...(booked.treated || []), ...(booked.held || [])].map((x) => treatmentText(s, x));
-        return { status: 'resolved', line: `ACCEPTS the offer — ${picksText(pick.picks)} for ${formatGold(price)}; he pays ${who(s, o.seller)}.${care.length ? ' ' + care.join(' ') : ''}` };
+        return bookOffer(s, content, o, c, ctx, emit);
     },
     // Patch 9C-2c (src/v4/passive_growth.js): his answer to a development the engine offers him (a POSSIBLE PASSIVE);
     // 9C completion: the older names of development.accept/decline, for a Passive (an offered Skill's id goes there too)
@@ -2881,7 +2389,7 @@ const HANDLERS = {
         return { status: 'resolved', line: r.line };
     },
     'offer.decline'(s, content, c, ctx, emit) {
-        const o = s.offers[c.offer];
+        const o = s.offers[String(c.offer || '').split('/')[0]];
         if (!o || o.status !== 'open') return { status: 'refused', reason: 'no open offer', line: 'NOTHING TO DO — there is no such open offer.' };
         emit({ t: 'offer.closed', d: { id: o.id, status: 'declined' } });
         for (const d of s.decisions.filter((x) => x.offer === o.id)) emit({ t: 'decision.closed', d: { id: d.id, status: 'declined' } });
@@ -3337,7 +2845,12 @@ function goesElsewhere(s, x) {
 function buysThing(s, x, o) {
     const head = headNoun(o.name);
     const same = (what) => typeof what === 'string' && (normText(what) === normText(o.name) || (!!head && headNoun(what) === head));
-    if (x.type === 'buy') return x.object === o.id || same(x.what) || same(x.object?.new);
+    if (x.type === 'trade') {
+        if (x.side !== 'buy') return false;
+        const [offer, line] = String(x.line || '').split('/');
+        const lines = (s.offers?.[offer]?.lines || []).filter((l) => !line || l.id === line);
+        return same(x.what) || lines.some((l) => (l.kind || 'goods') === 'goods' && (l.object === o.id || same(l.what)));
+    }
     if (x.type === 'offer.accept') return (s.offers?.[x.offer]?.lines || []).some((l) => (!Array.isArray(x.lines) || !x.lines.length || x.lines.includes(l.id))
         && (l.kind || 'goods') === 'goods' && (l.object === o.id || same(l.what)));
     return false;
@@ -3354,11 +2867,17 @@ function usedInPlace(o, c, commands = []) {
 }
 
 function takesRoom(s, x) {
+    if (x.type === 'trade') {
+        if (x.side !== 'buy') return false;
+        const [offer, line] = String(x.line || '').split('/');
+        const lines = (s.offers?.[offer]?.lines || []).filter((l) => !line || l.id === line);
+        return lines.some((l) => l.service === 'lodging' || ROOM_WORDS.test(normText(l.what || ''))) || ROOM_WORDS.test(normText(String(x.what || '')));
+    }
     if (x.type === 'offer.accept') {
         const lines = (s.offers?.[x.offer]?.lines || []).filter((l) => !Array.isArray(x.lines) || !x.lines.length || x.lines.includes(l.id));
         return lines.some((l) => l.service === 'lodging' || ROOM_WORDS.test(normText(l.what || '')));
     }
-    return (x.type === 'buy' || x.type === 'pay') && ROOM_WORDS.test(normText(String((x.type === 'buy' ? x.what : x.for) || '')));
+    return x.type === 'pay' && ROOM_WORDS.test(normText(String(x.for || '')));
 }
 
 /**
@@ -3502,39 +3021,12 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     ctx.env = { msg: envx.msg ?? s.turn, commands: ordered, text: envx.text || '' };
     // PULSE package A: this turn's one event window (src/v4/pulse.js); null outside a ruleset-2 planner campaign
     ctx.pulse = envx.skipPulse ? null : pulseBegin(s, content, ordered, envx);
-    // Related commands are alternate descriptions of one trade, not independent coin/goods transfers.
-    // Links exist for this invocation only. Each handler still checks presence, custody, price and funds.
     const overdrawn = envx.c && !s.encounter && rulesetOf(s) >= 2 ? overdrawnDispositions(s, content, ordered) : new Set();
-    const trades = new Map();
-    const selections = new Map();
-    if (envx.c && rulesetOf(s) >= 2) for (const c of ordered.filter(c => ['offer.accept', 'buy', 'sell'].includes(c.type))) {
-        if (c.inquiry) continue;
-        let a = c;
-        // .281 Etappe 5 (S4): the same assignment as the buy and sell handlers (tradeTarget)
-        if (c.type === 'buy' || c.type === 'sell') {
-            const t = tradeTarget(s, content, c, ordered);
-            if (!t || t.several) continue;
-            a = { ...c, type: 'offer.accept', offer: t.offer.id, lines: t.lines, ...(c.type === 'sell' ? { qty: null } : { qty: c.qty ?? wantedUnits(c.what, t.offer.lines.filter((l) => t.lines?.includes(l.id))), paid: orderPaidNow(envx.text || '', c.quote) }) };
-        }
-        const o = s.offers[a.offer];
-        if (!o || o.status !== 'open') continue;
-        const selected = (o.lines || []).filter(l => !a.lines?.length || a.lines.includes(l.id));
-        const key = JSON.stringify([o.id, selected.map(l => l.id).sort(), o.bid ? null : a.qty ?? null]);
-        const group = selections.get(key) || { command: a, offer: o, bought: false, refused: null, sale: !!o.bid };
-        selections.set(key, group); trades.set(c, group);
-        for (const part of ordered) {
-            if (part.type === 'pay' && !o.bid && part.to === o.seller && part.amount_gold === pickLines(o, a.lines, a.qty ?? null).gold
-                && !independentPayment(part)) {
-                if (!part.for) trades.set(part, null); // matching amount/payee alone is not a purpose
-                else if (paymentFor(part, selected)) {
-                    if (trades.has(part) && trades.get(part) !== group) trades.set(part, null);
-                    else trades.set(part, group);
-                }
-            }
-            if (part.type === 'give' && o.bid && part.to === o.seller && selected.some(l => l.object === part.object && (!part.qty || part.qty === l.qty))
-                && !/\b(?:gift|free|no payment)\b/i.test(part.quote || '')) trades.set(part, group);
-        }
-    }
+    // Handel Stufe 3 (Fachplan Handel 11 §7.4): die eine Zustimmung aller Handelsschritte dieser Nachricht, je Gegenpartei
+    // ein Korb über das Angebotsbuch vor dem ersten Schritt (consent.js); jeder trade-Schritt liest sein Ergebnis
+    const tradeSteps = ordered.filter((c) => c.type === 'trade');
+    ctx.recent = envx.recent || '';
+    if (tradeSteps.length) ctx.consent = consentOf(s, tradeSteps, { book: bookOf(s, content), recent: ctx.recent });
     // 4.3.0-c.6.6.5: what he only laid out or showed (the planner guard took it for no give) stays his; the story may let
     // the other look, weigh and name a price (a bid), nothing more
     const shown = (envx.dropped || []).filter((x) => x.rule === 'shows').map((x) => x.command || {});
@@ -3557,7 +3049,6 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     const uncertain = new Set();
     const lodged = new Set();
     for (const c of ordered) {
-        const trade = trades.get(c);
         // Arch-Paket 4 (§13.6): an unlisted target (the planner's reading of the last reply) is restored before the handler's
         // own checks (src/v4/unlisted.js); its events are this step's, of this turn
         const h = withUnlisted(HANDLERS[c.type] || (envx.c && c.type === 'other' ? otherStep : null) || (envx.c && c.type === 'move' ? moveStep : null) || (envx.c && c.type === 'attempt' ? attemptStep : null) || (envx.c && rulesetOf(s) >= 2 && c.type === 'field' ? fieldStep : null), envx);
@@ -3565,9 +3056,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // taken when that one did not happen (refused, an open decision, a question, dropped by the agency guard); one
         // that found its goal true already (done: "already his", "already here") did, and so did a registration that
         // made him a member (the fee paid in a step between; the guard drops such a registration as redundant)
-        const tradeNeed = trade?.command.needs;
-        const internalNeed = Number.isInteger(tradeNeed) && ordered.some(x => x.seq === tradeNeed && trades.get(x) === trade);
-        const required = c.needs ?? (!internalNeed ? tradeNeed : null);
+        const required = c.needs ?? null;
         // Korrekturrunde 1 (K1-02, R02): a rest or sleep that builds on a step of his (needs) is booked only once that step is
         // settled – a purchase still to be priced, agreed or reached (conditional, pending) is no bed of his yet; one path for
         // every such step, whatever it is called (a hammock in a loft as a bed)
@@ -3579,8 +3068,8 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // The registration waits for its fee; the payment of that fee does not wait for the registration (Paket 1B,
         // K3-24042 E4: "I register with the Guild and pay the two silver" blocked each other), nor for a registration the
         // guard dropped as redundant. The pay and offer handlers still check place, amount, purpose, funds and membership.
-        const feeStep = (c.type === 'offer.accept' && c.offer === REGISTRATION_OFFER)
-            || (c.type === 'pay' && !independentPayment(c) && (c.amount_gold == null || c.amount_gold === feeOf(content)));
+        const feeStep = (c.type === 'trade' && String(c.line || '').startsWith(`${REGISTRATION_OFFER}/`))
+            || (c.type === 'pay' && (c.gold == null || c.gold === feeOf(content)));
         const registrationPayment = feeStep && (redundantRegistration
             || ctx.resolutions.some((x) => x.seq === need && x.type === 'guild.register' && x.status === 'pending' && x.reason === 'fee'));
         const alreadyRegistered = membership(s) && (redundantRegistration
@@ -3599,24 +3088,19 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const quoted = c.quote ? `"${String(c.quote).slice(0, 80)}"` : c.type;
         // Paket 1B: money is counted in whole coins; a price, limit or amount of a fraction (a half-copper) is no consent
         // and no payment, never rounded and never read as any price
-        const fraction = ['max_gold', 'min_gold', 'agreed_gold', 'amount_gold'].map((k) => c[k]).find((v) => typeof v === 'number' && !(Number.isInteger(v) && v >= 0)) ?? null;
+        const fraction = ['limit', 'gold'].map((k) => c[k]).find((v) => typeof v === 'number' && !(Number.isInteger(v) && v >= 0)) ?? null;
         // Paket 1C (GPT-W-03): a price, limit or payment his words of this step name in silver, copper or another coin is no gold; it is
         // never converted or booked as the same number of gold: he is asked to name it in gold
-        const otherCoin = MONEY_STEPS.has(c.type) ? [c.quote, c.price_evidence?.quote, c.money?.quote].filter((q) => typeof q === 'string')
+        const otherCoin = c.type === 'pay' ? [c.quote].filter((q) => typeof q === 'string')
             .flatMap((q) => goldEvidence(q).sums).find((x) => x.other) ?? null : null;
         const booking = (e) => {
             if (e.t === 'object.created' && e.d.object?.source?.how === 'bought' && e.d.object.holder?.entity === 'pc') (ctx.boughtObjects ||= []).push(e.d.object.id);
-            if (trade && e.t === 'transaction.completed' && (e.d.offer === trade.offer.id || (trade.sale && e.d.from === trade.offer.seller && e.d.to === 'pc'))) trade.bought = true;
             if (e.t === 'service.granted' && (e.d?.service === 'lodging' || ROOM_WORDS.test(normText(e.d?.what || '')))) {
                 lodged.add(c.seq);
-                if (trade) lodged.add(trade.command.seq);
             }
             emit(e);
         };
         const waitingGive = envx.c && rulesetOf(s) >= 2 && c.type === 'go' && ctx.conditionals.some(k => k.kind === 'give' && k.seq < c.seq);
-        const saleQuote = trade?.sale ? ordered.filter(x => trades.get(x) === trade).map(x => x.quote || '').join(' ') : '';
-        const appraise = trade?.sale && /\b(?:check|apprais\w*|inspect|worth)\b/i.test(saleQuote)
-            && !/\b(?:deal|accept|agreed|sold)\b/i.test(saleQuote) && !Number.isInteger(trade.command.min_gold) && !Number.isInteger(trade.command.agreed_gold);
         const invitation = envx.invitations && c.type === 'party' && (c.act === 'invite' ||
             c.act === 'offer' && !c.agreement && (!s.party?.members[c.who] || s.party.members[c.who].mode === 'left'));
         // User24 (Fachplan §1.1, ENT-400): out of the building into the settlement he stands in, his ordinary search for a
@@ -3704,48 +3188,19 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const halted = !cutShort && ctx.halt != null && (c.seq ?? 0) > ctx.halt.seq;
         // Korrekturrunde 1 (K1-01): a step at the end of his way that waits for someone or something (waitingWay) is not done now
         const condWay = envx.c && rulesetOf(s) >= 2 && !cutShort && !halted && (DEPENDENT_STEPS.has(c.type) || invitation) ? waitingWay(s, ctx, c) : null;
-        if (!cutShort && !halted && !afterTravel && !unmet && c.type === 'buy') expirePurchaseRequest(s, c, emit, trade?.offer.seller);
-        let destinationBuy = null;
-        if (!cutShort && !halted && !condWay && afterTravel && !unmet && c.type === 'buy' && !c.unclear) {
-            const go = gos.at(-1);
-            // .281 GR1 (ENT-360/361): his limit binds his consent in advance at the destination as in the buy handler: a
-            // price per unit is no total (unitOnly), and a limit his own words do not carry (provenNumber) is no consent
-            // and never "any price"; nothing is agreed in advance and no decision is opened
-            const proven = provenNumber(c, 'max_gold', content, ctx, c.qty || 1);
-            if (unitOnly(c, 'max_gold', content, ctx, c.qty || 1)) destinationBuy = unitAsk('BOUGHT', c.qty > 1 ? `${c.qty} ${c.what}` : c.what, c.price_evidence.quote);
-            else if (proven.unproven) destinationBuy = limitAsk('After a confirmed arrival, let the seller name the price, then stop.', c.what, c.max_gold);
-            // Existing destination or its explicit new name, never a portable unlimited permission.
-            else if ((go.to || go.newName) && (Number.isInteger(c.max_gold) || (c.any_price && !c.price_evidence))) {
-                const anyPrice = !Number.isInteger(c.max_gold);
-                emit({ t: 'decision.opened', d: { decision: { id: `dec.t${s.turn}.${c.seq}`, kind: 'purchase', what: c.what,
-                    seller: c.from || null, at: go.to || null, destination: { to: go.to || null, name: go.newName || null },
-                    turn: s.turn, max_gold: c.max_gold ?? null, any_price: anyPrice, qty: c.qty || null, seq: c.seq } } });
-                ctx.expectedKeys[String(c.seq)] = 'buy';
-                destinationBuy = { status: 'conditional', condition: 'arrive_and_price', line: `BUYS AT DESTINATION — ${c.what}, only after confirmed arrival and an unambiguous seller/offer within ${anyPrice ? 'his agreed price' : `${c.max_gold} gold`}. Otherwise only show the offer.` };
-            }
-        }
         const r = roadHalted ? { status: 'refused', reason: 'road halted', line: `NOT DONE — ${quoted}: what stopped him on the road in step ${ctx.pulse.haltedAt} came first (THE ROAD); he decides again. Nothing of it was booked; do not tell it as done.` }
             : cutShort ? { status: 'refused', reason: 'rest interrupted', line: `NOT DONE — ${quoted}: what ended his pause in step ${ctx.pulse.interruptedAt} came first (REST INTERRUPTED); he decides again. Nothing of it was booked; do not tell it as done.` }
             : halted ? { status: 'refused', reason: 'walk stopped', line: `NOT DONE — ${quoted}: the walk of step ${ctx.halt.seq} stops in ${placeName(s, ctx.halt.at)}, where ${ctx.halt.by === 'encounter' ? 'the encounter told there meets him' : 'the hidden danger told there catches him'}; he decides again. Nothing of it was booked, and it does not happen in this reply.` }
             : condWay ? { status: 'refused', reason: 'way conditional', line: `NOT DONE — ${quoted}: it was to follow at the end of his way of step ${condWay.seq}, which goes ${wayConditionText(s, condWay)}. Whether that happens is the story's; this step is his own decision again once he is there. Nothing of it was booked; do not tell it as done.` }
-            : destinationBuy || (afterTravel ? { status: 'refused', reason: 'arrival pending', line: `NOT DONE — ${quoted}: the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.` }
+            : (afterTravel ? { status: 'refused', reason: 'arrival pending', line: `NOT DONE — ${quoted}: the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.` }
             : waitingGive ? { status: 'refused', reason: 'handover still conditional', line: 'NOT DONE — the later journey waits for the handover at the first destination.' }
             : room ? { status: 'refused', reason: 'room not booked', line: `NOT DONE — ${quoted}: he would ${c.kind} in the room or bed of step ${room.seq}, and it is not his yet: ${roomWhy(ctx.resolutions.find((x) => x.seq === room.seq))}. He does not ${c.kind} in this reply; tell no ${c.kind === 'sleep' ? 'night' : 'rest'} in it.` }
             : unmet ? { status: 'refused', reason: `needs step ${need}`, line: `NOT DONE — ${quoted}: it was to follow step ${need}, which ${failed.has(need) ? 'failed' : restsOnOpen ? 'is not settled before the story (its price, his agreement or his arrival is still open)' : 'did not happen'}; it does not happen in this reply (someone else's help does not do it for him).` }
             : fraction != null ? { status: 'refused', reason: 'no whole amount', line: `NOT DONE — ${quoted}: ${fraction} is no whole number of gold (gold is counted in whole coins). Nothing changes hands and he has agreed to no price; the other side may name its own price.` }
-            // Paket 2, GPT-P1-01: a repair that changed whom he trades with, what, how many or at what price of his first
-            // reading (interpret.js narrowConsent) leaves his choice unclear: he is asked, nothing is booked or narrowed
-            : MONEY_STEPS.has(c.type) && c.unclear ? { status: 'clarify', reason: 'choice unclear', line: `CLARIFY — ${quoted}: the two readings of his words differ (${String(c.unclear).slice(0, 80)}). Which trade does he make, with whom, of what and at what price? Nothing changes hands and he has agreed to nothing yet.` }
             : otherCoin ? { status: 'clarify', reason: 'other coin', line: `CLARIFY — ${quoted} names money in another coin (silver, copper or a coin of other lands); gold is the only coin of Avereth and nothing is converted: how much gold does he mean? Nothing changes hands and he has agreed to no price.` }
-            : trades.has(c) && !trade ? { status: 'clarify', reason: 'ambiguous trade payment', line: 'NOT PAID — this payment could belong to several trades. Clarify which; no additional coin was booked.' }
-            : overdrawn.has(c) && !trades.has(c) ? {status:'refused',reason:'insufficient whole units',line:`NOT ALLOCATED — these actions together require more ${s.objects[c.object].name} than he holds. None of those portions changed hands or were used; the rest of his turn may proceed.` }
-            : trade?.bought ? { status: 'resolved', done: true, line: 'TRADE — the payment and goods above already complete this same transaction; nothing is booked again.' }
-            : trade?.refused ? { status: 'refused', reason: trade.refused, line: 'NOT TRADED — the same trade remains unresolved; no separate payment or gift is made.' }
-            : appraise ? { status: 'pending', reason: 'price still under appraisal', line: 'NOT SOLD — the buyer must finish appraising and name the final price. The goods remain Alaric’s; no gift or payment was booked.' }
-            : trade ? HANDLERS['offer.accept'](s, content, { ...trade.command, seq: c.seq }, ctx, booking)
+            : overdrawn.has(c) ? {status:'refused',reason:'insufficient whole units',line:`NOT ALLOCATED — these actions together require more ${s.objects[c.object].name} than he holds. None of those portions changed hands or were used; the rest of his turn may proceed.` }
             : invitation ? yield* resolveInvitation(s,c,booking,envx.dice)
             : h ? h(s, content, c, ctx, booking, envx) : { status: 'refused', reason: `unknown command ${c.type}`, line: null });
-        if (trade && !trade.bought && !unmet && ['refused', 'pending', 'clarify'].includes(r.status)) trade.refused = r.reason || 'trade unresolved';
         // 4.3.0-c.6.6.3: a step that builds on one the story still decides (a take from someone's keeping) follows it there
         if (!unmet && Number.isInteger(c.needs) && uncertain.has(c.needs) && r.line) r.line = `${r.line} Only once step ${c.needs} has happened in the story; if it does not, this does not happen either.`;
         if (r.uncertain) uncertain.add(c.seq);
@@ -3759,8 +3214,8 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         if (!failedAttempt && (r.done || !['refused', 'pending', 'clarify'].includes(r.status))) happened.add(c.seq);
         // Handel Stufe 1.3 (Fachplan Handel 11 §7.2, Leser): the partner of a trade step is the merchant in the narrator's
         // focus (context.js tradeHere): his lines alone are shown, by the step's own reference, no word reading
-        const partner = c.type === 'buy' ? c.from : c.type === 'sell' || c.type === 'pay' ? c.to
-            : c.type === 'offer.accept' || c.type === 'offer.decline' ? s.offers?.[c.offer]?.seller : null;
+        const partner = c.type === 'trade' ? ctx.consent?.verdicts.get(c.seq)?.basket?.party ?? null : c.type === 'pay' ? c.to
+            : c.type === 'offer.accept' || c.type === 'offer.decline' ? s.offers?.[String(c.offer || '').split('/')[0]]?.seller : null;
         if (typeof partner === 'string' && s.entities[partner] && !(ctx.auth.trade ||= []).includes(partner)) ctx.auth.trade.push(partner);
         ctx.resolutions.push({ seq: c.seq, type: c.type, status: r.status, ...(r.reason ? { reason: r.reason } : {}), ...(r.cap ? { cap: r.cap } : {}), ...(r.condition ? { condition: r.condition } : {}), quote: c.quote ?? null,
             ...(envx.c && rulesetOf(s) >= 2 && c.job && jobAction(c) && jobOf(s, c.job) ? { job: c.job, ...(typeof r.success === 'boolean' ? { work_ok: r.success } : {}) } : {}) });

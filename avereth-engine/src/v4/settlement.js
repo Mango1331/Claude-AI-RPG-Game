@@ -173,7 +173,7 @@ export function gearTradeTurn(state, content, { input = '', outcome = null } = {
         && (Object.values(state.offers || {}).some((o) => o.status === 'open' && !o.bid && o.seller === id) || (venueRe && roles(id).some((t) => venueRe.test(normText(t))))));
     const shopPlace = gearWords && venueRe && [state.scene.at, ...(outcome?.auth?.gos || []).map((g) => g.to)].filter(Boolean)
         .some((id) => venueRe.test(normText(state.places?.[id]?.name || '')));
-    const tradeTurn = gearWords && (outcome?.resolutions || []).some((r) => ['buy', 'sell', 'offer.accept'].includes(r.type));
+    const tradeTurn = gearWords && (outcome?.resolutions || []).some((r) => ['trade', 'offer.accept'].includes(r.type));
     // AP-09 (II-B Linn L14): his own step this turn to a seller or shop inside the place he is at ("I walk up to the smith
     // in the market": a GO within the place, no place node of its own) goes to it by such a name as well; until here the
     // first talk with the smith had no engine prices, the story named 8 gold and the offer then stood at 80

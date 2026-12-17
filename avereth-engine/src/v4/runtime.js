@@ -48,7 +48,7 @@ import { engineGrantGroups, engineGrants } from './loot.js';
 import { playerTurnV4, storySequence, replyTurnV4 } from './turn.js';
 import { readTurn, irRecord, interpretedActs, IR_VERSION } from '../ir.js';
 import { buildCatalog, extractorCatalog, guardContext } from './catalog.js';
-import { interpreterRequest, parseInterpretation, narrowConsent, INTERPRETER_VERSION } from './interpret.js';
+import { interpreterRequest, parseInterpretation, INTERPRETER_VERSION } from './interpret.js';
 import { guardCommands } from './agency.js';
 import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION, OPTIONAL_ANSWERS } from './extract.js';
 import { postBoard, BOARD_VERSION } from './guild.js';
@@ -222,7 +222,6 @@ export async function interpretMessage(llm, content, catalog, text) {
         repaired = true;
         if (second.ok) {
             const q = parseInterpretation(second.content, vocab, catalog, { text });
-            if (q.commands) q.commands = narrowConsent(q.commands, first.content, text, catalog);
             if (q.commands || !p.commands) p = q;
         }
     }
@@ -231,7 +230,6 @@ export async function interpretMessage(llm, content, catalog, text) {
 
 // ------------------------------------------------------------------------------------------------ planner (prototype C)
 /** Prototype C (src/v4/planner.js): the planner call with its one repair, as the interpreter's. */
-const PRICE_WORDS_ERROR = /^(?:buy|sell|offer\.accept) seq \d+: (?:the price words "|(?:max_gold|min_gold|agreed_gold) \d+ is not what his price words ")/;
 export async function planMessage(llm, content, ctx, text, { recent = '', isCurrent = () => true, moveHints = null } = {}) {
     const vocab = content.commandVocab;
     const req = plannerRequest(vocab, ctx, text, { recent });
@@ -259,8 +257,6 @@ export async function planMessage(llm, content, ctx, text, { recent = '', isCurr
     let p = parsePlan(first.content, vocab, ctx, text);
     let repaired = false;
     let recovery = null;
-    let consentClarify = !!p.tradeConflict;
-    let tradeNote = p.tradeConflict ? p.tradeNote || null : null;
     if (!p.commands) {
         if (!isCurrent()) return { commands: null, failed: true, error: 'stale request', ms, repaired: false, raw, calls };
         // .187 (P1f; natural batch 14.11.2026: 16 of 192 first plans were empty at the 2000-token cap, the budget spent on
@@ -277,16 +273,6 @@ export async function planMessage(llm, content, ctx, text, { recent = '', isCurr
         if (second.ok) {
             raw.push(String(second.content).slice(0, 2000));
             p = parsePlan(second.content, vocab, ctx, text);
-            // Naturtest KR2-03: a repaired plan whose only defect left is price words that do not carry his number keeps
-            // his steps with that number unproven (no limit, no consent, nothing booked) instead of losing the message
-            if (!p.commands && (p.errors || []).length && p.errors.every((e) => PRICE_WORDS_ERROR.test(e))) {
-                const q = parsePlan(second.content, vocab, { ...ctx, unprovenEvidence: true }, text);
-                if (q.commands) { p = q; recovery = 'unproven_price'; }
-            }
-            // Paket 1B: the repair corrects the form of his steps, never widens his consent (interpret.js narrowConsent)
-            if (p.commands) p = { ...p, commands: narrowConsent(p.commands, first.content, text, ctx.catalog) };
-            consentClarify ||= !!p.tradeConflict;
-            if (p.tradeConflict && p.tradeNote) tradeNote = p.tradeNote;
         }
         // 10B-4a: two reasoning-only/empty answers can exhaust the usual 2000-token
         // budget without returning any JSON. Make one fresh, bounded attempt with
@@ -303,7 +289,6 @@ export async function planMessage(llm, content, ctx, text, { recent = '', isCurr
             if (third.ok) {
                 raw.push(String(third.content).slice(0, 2000));
                 p = parsePlan(third.content, vocab, ctx, text);
-                if (p.commands) p = { ...p, commands: narrowConsent(p.commands, first.content, text, ctx.catalog) };
             }
         }
     }
@@ -321,15 +306,9 @@ export async function planMessage(llm, content, ctx, text, { recent = '', isCurr
         if (second.ok) {
             raw.push(String(second.content).slice(0, 2000));
             const q = parsePlan(second.content, vocab, ctx, text);
-            if (q.commands) p = { ...q, commands: narrowConsent(q.commands, first.content, text, ctx.catalog) };
+            if (q.commands) p = q;
         }
     }
-    // Build .144 (S2): the engine reads no second price out of his words. A price conflict of the first answer is not
-    // resolved by a repair that only drops agreed_gold while his acceptance still names money: the conflict stands
-    if (p.commands && consentClarify && (p.hints || []).some((h) => /^offer\.accept seq \d+: his acceptance names money/.test(h))) p = { ...p, commands: null };
-    // Only schema-valid plans whose sole remaining errors concern trade consent may ask back.
-    // Nothing from either rejected plan is executed, including dependent travel and sleep.
-    if (!p.commands && consentClarify) return { commands: [{ seq: 1, type: 'clarify', about: 'action', question: tradeNote || 'Do you buy or sell, which goods, with whom, and at what total price? Nothing changes hands until clarified.', options: [] }], failed: false, error: null, ms, repaired, raw, calls };
     return p.commands ? { travel_frame:p.travel_frame, hud_binding:p.hud_binding, hud_normalized:p.hud_normalized, hud_conflict:p.hud_conflict, commands: p.commands, failed: false, error: null, ms, repaired, raw, calls, ...(recovery ? { recovery } : {}) } : { commands: null, failed: true, error: (p.errors || []).join('; ').slice(0, 200) || 'invalid answer', ms, repaired, raw, calls, ...(recovery ? { recovery } : {}) };
 }
 

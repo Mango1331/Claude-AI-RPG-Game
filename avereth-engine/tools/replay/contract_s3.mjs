@@ -1,0 +1,116 @@
+// Handel Stufe 3 (Fachplan Handel 11 §7.4; GPT-Gegenreview 15): die offengelegte Übersetzung eines geskripteten oder
+// aufgezeichneten Plans aus der Zeit vor dem Stufe-3-Vertrag (cmd-1.x: buy, sell, offer.accept, pay mit amount_gold) in
+// den Vertrag cmd-2.0 (trade {line, with, what, side, qty, alt, limit}; pay {to, gold, for}) – für den Offline-Replay
+// (tools/replay/replay.mjs, context_chain.mjs) und die Testantworten (tests/v4/harness.js, patch8_lib.js).
+//
+// Was sie tut und was sie nicht behauptet:
+//   - Ein offer.accept nennt die Zeilen seines Angebots: je Zeile ein trade auf die BOOK-Zeile `${offer}/${line}`; ein
+//     Gebot als Ganzes die Los-Zeile (ref = Angebots-ID). Ohne Zeilen bei mehreren Positionen: die erste Zeile, die
+//     übrigen als alt (die Engine zeichnet dann aus, Z5) – wie die alte Engine nachfragte, nie ein Kauf von allem.
+//   - buy und sell werden der BOOK-Zeile zugeordnet, die die alte Antwort meinte: dieselbe Gegenpartei (from/to), beim
+//     Verkauf derselbe Gegenstand, beim Kauf die Ware nach dem Wortabgleich der Engine (purchaseLines). Mehrere passende
+//     Zeilen: die erste, die übrigen als alt. Keine: line null (eine Anfrage, nichts wird gebucht).
+//   - Die alten Preisfelder (max_gold, min_gold, agreed_gold mit price_evidence) werden zur Grenze limit, nie zum Preis:
+//     der Preis ist der der Engine. pay.amount_gold wird gold; money, recipient_quote, party_words entfallen. Ein pay, dessen
+//     Zweck die Registrierung nennt (die Lesart der alten Engine), wird guild.register mit dieser Zahlung; ein pay, dessen
+//     Zweck eine BOOK-Kaufzeile derselben Person trifft (purchaseLines), wird trade auf diese Zeile mit dem Betrag als limit.
+//   - seq wird fortlaufend neu vergeben, needs folgt (auf den ersten Schritt eines aufgeteilten Befehls).
+//   - Eine Antwort, die schon den neuen Vertrag spricht, bleibt, wie sie ist. Archiv und Aufzeichnungen bleiben unverändert;
+//     dies läuft auf der Kopie, die die Engine erhält. Kein Beleg für die Erkennung frischer Modellantworten
+//     (die misst tools/trade_compare, Nachvergleich S3P).
+import { extractJsonObject } from '../../src/v4/json.js';
+import { bookOf } from '../../src/trade_input.js';
+import { purchaseLines, tradeObject } from '../../src/v4/trade.js';
+
+/** Spricht dieses Vokabular den Stufe-3-Vertrag? */
+export const hasTradeContract = (vocab) => !!(vocab?.commands || []).find((c) => c.type === 'trade');
+
+const OLD = new Set(['buy', 'sell', 'offer.accept']);
+const DROP = ['price_evidence', 'agreed_gold', 'max_gold', 'min_gold', 'any_price', 'money', 'recipient_quote', 'party_words', 'confirmation', 'amount_gold',
+    'offer', 'lines', 'from', 'to', 'object', 'unclear'];
+const num = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : null);
+
+function trade(c, fields) {
+    const out = { ...c };
+    for (const k of DROP) delete out[k];
+    return { ...out, type: 'trade', line: null, with: null, what: null, side: 'buy', qty: null, alt: [], limit: null, ...fields };
+}
+
+// die Lesart des alten Vertrags: ein pay, dessen Zweck die Registrierung nennt, war die Gebühr der Gilde (cmd-1.x pay)
+const REGISTRATION = /\b(?:regist\w*|membership|guild fee)\b/i;
+
+/** Ein alter Befehl als Folge neuer (ohne seq). */
+function translate(c, book, state, content, all) {
+    if (!c || typeof c !== 'object') return [c];
+    if (c.type === 'pay' && !('gold' in c)) {
+        const out = { ...c, gold: num(c.amount_gold) || null, for: c.for ?? null };
+        for (const k of ['amount_gold', 'money', 'recipient_quote', 'confirmation', 'unclear']) delete out[k];
+        // im neuen Vertrag ist das die Registrierung mit ihrer Gebühr (der Schritt guild.register vor der Zahlung)
+        if (REGISTRATION.test(String(c.for || '')) && !all.some((x) => x?.type === 'guild.register')) return [{ type: 'guild.register', quote: c.quote }, out];
+        // ein pay für eine Ware oder Leistung, die eine BOOK-Zeile dieser Person führt, war der Kauf dieser Zeile (die alte
+        // Engine ordnete ihn per Wortabgleich zu); im neuen Vertrag liegt pay außerhalb des BOOK: trade auf diese Zeile,
+        // der Betrag ist seine Grenze
+        const party = typeof c.to === 'string' ? c.to : null;
+        const rows = party && c.for ? book.filter((r) => r.side === 'buy' && r.party === party && r.line && purchaseLines(String(c.for), [{ id: r.line, what: r.what, object: r.object }]).length) : [];
+        if (rows.length) return [trade(c, { line: rows[0].ref, with: party, what: c.for, side: 'buy', alt: rows.slice(1).map((r) => r.ref), limit: num(c.amount_gold) })];
+        return [out];
+    }
+    if (!OLD.has(c.type)) return [c];
+    const qty = Number.isSafeInteger(c.qty) && c.qty > 0 ? c.qty : null;
+    if (c.type === 'offer.accept') {
+        const rows = book.filter((r) => r.offer === c.offer);
+        const lot = rows.find((r) => r.lot);
+        const limit = num(c.agreed_gold);
+        if (!rows.length) return [trade(c, { line: typeof c.offer === 'string' ? c.offer : null, qty, limit })];
+        const side = rows[0].side, party = rows[0].party;
+        if (lot) return [trade(c, { line: lot.ref, with: party, side, qty: null, limit })];
+        const picked = Array.isArray(c.lines) && c.lines.length ? c.lines.map((l) => rows.find((r) => r.line === l)).filter(Boolean) : [];
+        if (picked.length) {
+            // dieselbe Zeile mehrmals gewählt (["l1","l1"]) ist eine Menge
+            const units = new Map();
+            for (const r of picked) units.set(r, (units.get(r) || 0) + 1);
+            return [...units].map(([r, n]) => trade(c, { line: r.ref, with: party, side, qty: n > 1 ? n * (r.qty || 1) : qty, limit: units.size === 1 ? limit : null }));
+        }
+        return [trade(c, { line: rows[0].ref, with: party, side, qty, alt: rows.slice(1).map((r) => r.ref), limit })];
+    }
+    if (c.type === 'buy') {
+        const party = typeof c.from === 'string' ? c.from : null;
+        const rows = book.filter((r) => r.side === 'buy' && (!party || r.party === party) && r.line && purchaseLines(String(c.what || ''), [{ id: r.line, what: r.what, object: r.object }]).length);
+        const limit = num(c.max_gold);
+        if (!rows.length) return [trade(c, { with: party, what: c.what ?? null, side: 'buy', qty, limit })];
+        return [trade(c, { line: rows[0].ref, with: party ?? rows[0].party, what: c.what ?? null, side: 'buy', qty, alt: rows.slice(1).map((r) => r.ref), limit })];
+    }
+    // sell
+    const party = typeof c.to === 'string' ? c.to : null;
+    const o = c.object ? tradeObject(state, content, c.object) : null;
+    const id = o?.id ?? c.object ?? null;
+    const rows = book.filter((r) => r.side === 'sell' && (!party || r.party === party) && (r.object === id || (r.objects || []).some((x) => x.id === id)));
+    const limit = num(c.min_gold);
+    const what = o?.name ?? (typeof c.object === 'string' ? c.object : null);
+    if (!rows.length) return [trade(c, { with: party, what, side: 'sell', qty, limit })];
+    return [trade(c, { line: rows[0].ref, with: party ?? rows[0].party, what, side: 'sell', qty, alt: rows.slice(1).map((r) => r.ref), limit })];
+}
+
+/** Die Befehle eines alten Plans im Stufe-3-Vertrag (state: der Zustand vor der Nachricht). */
+export function tradeCommandsOf(commands, state, content) {
+    if (!Array.isArray(commands) || !commands.some((c) => OLD.has(c?.type) || (c?.type === 'pay' && !('gold' in c)))) return commands;
+    const book = state ? bookOf(state, content) : [];
+    const out = [];
+    const first = new Map();
+    for (const c of commands) {
+        const parts = translate(c, book, state, content, commands);
+        if (c && Number.isInteger(c.seq)) first.set(c.seq, out.length + 1);
+        out.push(...parts);
+    }
+    return out.map((c, i) => (c && typeof c === 'object'
+        ? { ...c, seq: i + 1, ...(Number.isInteger(c.needs) ? { needs: first.get(c.needs) ?? c.needs } : {}) } : c));
+}
+
+/** Ein Plan als Antworttext (JSON) im Stufe-3-Vertrag; was nicht lesbar ist oder schon passt, bleibt. */
+export function tradeText(text, state, content) {
+    if (typeof text !== 'string' || !hasTradeContract(content?.commandVocab)) return text;
+    const { value } = extractJsonObject(text);
+    if (!Array.isArray(value?.commands)) return text;
+    const commands = tradeCommandsOf(value.commands, state, content);
+    return commands === value.commands ? text : JSON.stringify({ ...value, commands });
+}

@@ -7,6 +7,7 @@ import { ensureCampaign, foldChat, rec } from '../../src/host.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
 import { hasContract, contractValue } from '../../tools/replay/contract_c.mjs';
 import { hasFinanceContract, financeAnswer, financePlan } from '../../tools/replay/contract_f.mjs';
+import { tradeCommandsOf, hasTradeContract } from '../../tools/replay/contract_s3.mjs';
 import { toJsonLines, isJsonLines } from '../../tools/extract_adapter.mjs';
 import { linesModel } from './adapted/runtime.js';
 import { fixtureContent } from './quest_fixture.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
@@ -54,7 +55,11 @@ export class Chat4 {
         this.ids = new Map(); // a fixture's listing id -> the id the engine booked
         this.llm = async ({ messages, purpose }) => {
             this.calls.push({ purpose, messages });
-            if (purpose.startsWith('interpret')) return JSON.stringify(this.contract !== false && hasFinanceContract(this.content.deltaVocab) ? financePlan({ commands: this.map(this.commands) }, this.content) : { commands: this.map(this.commands) });
+            if (purpose.startsWith('interpret')) {
+                const plan = this.contract !== false && hasFinanceContract(this.content.deltaVocab) ? financePlan({ commands: this.map(this.commands) }, this.content) : { commands: this.map(this.commands) };
+                // Handel Stufe 3: und die Übersetzung auf das Angebotsbuch (tools/replay/contract_s3.mjs)
+                return JSON.stringify(this.contract !== false && hasTradeContract(this.content.commandVocab) ? { ...plan, commands: tradeCommandsOf(plan.commands, this.state(), this.content) } : plan);
+            }
             if (purpose.startsWith('extract')) {
                 // Historical scripted fixtures omit the new context; migrate their wire answer only.
                 let answer = this.answer;

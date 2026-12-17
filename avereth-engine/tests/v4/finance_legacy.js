@@ -4,11 +4,15 @@
 // recorded words carry the recorded number. It tests the behaviour around a deal, not the new classification of a
 // fresh answer (that is tests/v4/fix142_finance.test.js).
 import { financeAnswer, financePlan } from '../../tools/replay/contract_f.mjs';
+import { tradeCommandsOf } from '../../tools/replay/contract_s3.mjs';
 
 /** An old extractor answer in the current protocol (state: the fold it is applied to; prose: the reply it reports). */
 export const legacyAnswer = (answer, state, content, prose = null) => financeAnswer(answer, state, content, { prose });
-/** Old planner commands in the current protocol. */
-export const legacyCommands = (commands, content) => financePlan({ commands }, content).commands;
+/** Old planner commands in the current protocol (with state: also in the Stufe-3 contract cmd-2.0, contract_s3.mjs). */
+export const legacyCommands = (commands, content, state = null) => {
+    const out = financePlan({ commands }, content).commands;
+    return state ? tradeCommandsOf(out, state, content) : out;
+};
 
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { resolveCommands } from '../../src/v4/commands.js';
@@ -20,5 +24,7 @@ export function applyWorldLegacy(state, content, answer, opts) {
 }
 /** resolveCommands with old scripted commands translated first (the same call otherwise). */
 export function resolveCommandsLegacy(s, content, commands, emit, envx) {
-    return resolveCommands(s, content, legacyCommands(commands, content?.rules ? content : product), emit, envx);
+    const c = content?.rules ? content : product;
+    // Handel Stufe 3: danach dieselbe Übersetzung in cmd-2.0 wie Replay und Testantworten (tools/replay/contract_s3.mjs)
+    return resolveCommands(s, content, tradeCommandsOf(legacyCommands(commands, c), s, c), emit, envx);
 }

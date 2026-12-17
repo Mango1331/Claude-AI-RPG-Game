@@ -4,7 +4,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 ## Aktuelle Entwicklungsgrundlage
 
-- **Kampfarchitektur · .302** · [Forschung I–III](AVERETH_HYBRIDE_KAMPFARCHITEKTUR/README.md) · [Abschluss und GPT-Korrekturen](AVERETH_HYBRIDE_KAMPFARCHITEKTUR/11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md) · [Fachplan 12](AVERETH_HYBRIDE_KAMPFARCHITEKTUR/12_FACHPLAN_IMPLEMENTIERUNG.md).
+- **Kampfarchitektur · .303** · [Forschung I–III](AVERETH_HYBRIDE_KAMPFARCHITEKTUR/README.md) · [Abschluss und GPT-Korrekturen](AVERETH_HYBRIDE_KAMPFARCHITEKTUR/11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md) · [Fachplan 12](AVERETH_HYBRIDE_KAMPFARCHITEKTUR/12_FACHPLAN_IMPLEMENTIERUNG.md) · [Integration .303](AVERETH_HYBRIDE_KAMPFARCHITEKTUR/13_INTEGRATION_303.md).
 - **Handelsarchitektur · .301/.302** · [Forschung und Stufenplan](AVERETH_HANDELSARCHITEKTUR/README.md) · [GPT-Gegenreview](AVERETH_HANDELSARCHITEKTUR/10_PRUEFUNG.md) · [Fachplan 11 mit Entscheidungen HF1–HF7](AVERETH_HANDELSARCHITEKTUR/11_FACHPLAN_IMPLEMENTIERUNG.md) · [Entscheidungsvorlage H1–H22](AVERETH_HANDELSARCHITEKTUR/08_NUTZERENTSCHEIDUNGEN.md). Kein Merge des Prototyps.
 - **Kontext und Modelle · .302** · [Experimentabschluss](AVERETH_KONTEXT_MODELLARCHITEKTUR/07_FORTSETZUNG.md); auf A0 nur Streaming und Erinnerungsfilter übernommen.
 - **Spielbühne und Atlas II/III · .301** · [Integrationsbericht](AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Medien- und Sichtungsindex](MEDIENINDEX.md).

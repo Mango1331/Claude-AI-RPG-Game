@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-16:** 210 Einträge (46 umgesetzt, 73 teilweise, 90 nicht umgesetzt, 1 ungeklärt) · 498 Entscheidungen.
+**Stand 2026-12-16:** 210 Einträge (46 umgesetzt, 73 teilweise, 90 nicht umgesetzt, 1 ungeklärt) · 502 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -768,6 +768,10 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-496](ideenregister/REGISTER.md#ent-496) | Gemeinsame mechanische Effekte für F und E | festgelegt | Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026) | gilt |
 | [ENT-497](ideenregister/REGISTER.md#ent-497) | Auftragsarbeit und erlernbares Handwerk (III) | festgelegt | Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026) | gilt |
 | [ENT-498](ideenregister/REGISTER.md#ent-498) | Ausrüstungsforschung abgeschlossen, gemeinsamer Fachplan ausstehend | festgelegt | Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026) | gilt |
+| [ENT-499](ideenregister/REGISTER.md#ent-499) | Kampfregie mit drei Stimmen | festgelegt | Nutzer (Umsetzungsauftrag Kampfarchitektur, 17.12.2026, N1/N2) | gilt |
+| [ENT-500](ideenregister/REGISTER.md#ent-500) | Kampfkommentar ohne Autorität, fail-soft | festgelegt | Nutzer (Umsetzungsauftrag Kampfarchitektur, 17.12.2026, N1/N2) | gilt |
+| [ENT-501](ideenregister/REGISTER.md#ent-501) | Kampfzeit in allen Modi | festgelegt | Nutzer (Umsetzungsauftrag Kampfarchitektur, 17.12.2026, N1/N2) | gilt |
+| [ENT-502](ideenregister/REGISTER.md#ent-502) | Spielermodi und Standard adaptive | festgelegt | Nutzer (Umsetzungsauftrag Kampfarchitektur, 17.12.2026, N1/N2) | gilt |
 
 ## Historische Quellen
 

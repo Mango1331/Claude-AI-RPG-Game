@@ -7390,3 +7390,39 @@
 - **Inhalt/Grund:** Designrichtung freigegeben. Erst nach Abschluss, Gegenreview und Klärung von Kampf und Handel gemeinsamer Fachplan für alle drei Bereiche. Konzept IV mit Sets, aktiven Ausrüstungsfähigkeiten und komplexen Wechselwirkungen bleibt Option. Keine Produktbeauftragung und kein Merge des Experiments.
 - **Siehe:** [PROG-15](#prog-15), [HANDEL-08](#handel-08), [ENT-495](#ent-495), [ENT-496](#ent-496), [ENT-497](#ent-497)
 - **Belege:** [Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md)
+
+<a name="ent-499"></a>
+
+### ENT-499 · Kampfregie mit drei Stimmen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Umsetzungsauftrag Kampfarchitektur, 17.12.2026, N1/N2) · **Gültigkeit:** gilt · **Seit:** 17.12.2026
+- **Inhalt/Grund:** Ab .303 löst die Engine jede Kampfrunde auf und bucht Schritte, Schaden, Tod, Beute, Belohnungen und Kampfzeit. Wie eine Runde erscheint, bestimmt der Kampfmodus allein aus gebuchten Daten, nie eine Modellfrage oder Textprüfung: volle Erzählung mit Extraktion, kurzer Kommentar oder Quittung und Bühne. Eigene Worte, „Runde erzählen“, Verhandlung, Systemfragen, Alarics Tod, Entwicklungen und eine Weltantwort am Antwortende werden immer erzählt, in adaptive auch Personen, Begleiter, bekannte Gesichter und Bosse. Nicht erzählte Runden erreichen den nächsten erzählten Zug vollständig als gebuchte Fakten (combat_since, verdichtet, Tokenlimit), ohne erneute Buchung. Gewöhnliche Enden ohne volle Erzählung erzeugen keine Weltdetails aus Prosa (bewusst hingenommen). Dieselbe HUD-Handlung bucht in jedem Modus dasselbe.
+- **Siehe:** [KAMPF-25](#kampf-25), [ENT-500](#ent-500), [ENT-501](#ent-501), [ENT-502](#ent-502)
+- **Belege:** [Kampfarchitektur · Fachplan Implementierung (Kapitel 12)](../recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/12_FACHPLAN_IMPLEMENTIERUNG.md) · [Kampfarchitektur · Integration .303 (Kapitel 13)](../recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/13_INTEGRATION_303.md) · [Design-Kanon §5 · Kampfregie](../02_DESIGN_KANON.md)
+
+<a name="ent-500"></a>
+
+### ENT-500 · Kampfkommentar ohne Autorität, fail-soft
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Umsetzungsauftrag Kampfarchitektur, 17.12.2026, N1/N2) · **Gültigkeit:** gilt · **Seit:** 17.12.2026
+- **Inhalt/Grund:** Ein Kommentar ist Darstellung ohne Wirkung: ein Aufruf, bucht nichts, wird nicht extrahiert und erreicht den Erzähler nicht; ein Edit des Kommentarpanels ändert nur die Anzeige. Er wartet höchstens 15 s; bei Zeitüberschreitung, leerer Antwort oder Fehler bleibt die Quittung allein, die Runde ist gebucht und eine späte Antwort wird verworfen. Die generische Anfragesperre bei unbekanntem Remoteabschluss (.211) bleibt unverändert.
+- **Siehe:** [ENT-499](#ent-499), [TECH-26](#tech-26)
+- **Belege:** [Kampfarchitektur · Fachplan Implementierung (Kapitel 12)](../recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/12_FACHPLAN_IMPLEMENTIERUNG.md) · [Kampfarchitektur · Integration .303 (Kapitel 13)](../recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/13_INTEGRATION_303.md)
+
+<a name="ent-501"></a>
+
+### ENT-501 · Kampfzeit in allen Modi
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Umsetzungsauftrag Kampfarchitektur, 17.12.2026, N1/N2) · **Gültigkeit:** gilt · **Seit:** 17.12.2026
+- **Inhalt/Grund:** Die Engine bucht die Kampfzeit am Kampfende in jedem Modus (10 s je Runde, mindestens 1 Minute); die Erzählung eines Kampfzugs meldet keine eigene Zeit. Kampfbeute wird gegen Doppelbuchung auch dann geschützt, wenn sie zwischenzeitlich verbraucht oder weitergegeben wurde.
+- **Siehe:** [ENT-499](#ent-499)
+- **Belege:** [Kampfarchitektur · Fachplan Implementierung (Kapitel 12)](../recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/12_FACHPLAN_IMPLEMENTIERUNG.md) · [Kampfarchitektur · Integration .303 (Kapitel 13)](../recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/13_INTEGRATION_303.md)
+
+<a name="ent-502"></a>
+
+### ENT-502 · Spielermodi und Standard adaptive
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Umsetzungsauftrag Kampfarchitektur, 17.12.2026, N1/N2) · **Gültigkeit:** gilt · **Seit:** 17.12.2026
+- **Inhalt/Grund:** Der Spieler wählt adaptive, narrated oder mechanical; Standard ist ab .303 adaptive (N2 a). Interne Prüfmodi sind nicht wählbar und fallen auf den Standard zurück. Der Standard ist eine Zeile mit Revision: eine neue Revision stellt auch gespeicherte Einstellungen einmal um, so ist der Rückfall auf narrated jederzeit eine Zeile. Ohne Einstellungen (Replay, Tests) bleibt die Engine bei narrated.
+- **Siehe:** [ENT-499](#ent-499)
+- **Belege:** [Kampfarchitektur · Fachplan Implementierung (Kapitel 12)](../recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/12_FACHPLAN_IMPLEMENTIERUNG.md) · [Kampfarchitektur · Integration .303 (Kapitel 13)](../recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/13_INTEGRATION_303.md)

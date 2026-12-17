@@ -2,7 +2,7 @@
 
 [← Übersicht](README.md)
 
-**Stand:** 16.12.2026 · Fachplan, keine Implementierung.
+**Stand:** 16.12.2026 · Fachplan. **Integriert am 17.12.2026 in .303** (KI-0 bis KI-5, mit den GPT-Korrekturen des Umsetzungsauftrags): [13 Integration .303](13_INTEGRATION_303.md). Abweichungen vom Plan sind dort und hier markiert („umgesetzt .303“).
 **Ausgangsbuild:** A0 .302, `experiment/211-openrouter-helper-single-runner` @ `8a79798b` (Remote-HEAD am 16.12. geprüft).
 **Integrationskandidat:** `experiment/combat-commentary` @ `9b011d93`: elf Commits direkt auf .302, 23 Dateien, +2412/−37.
 **Grundlagen:**
@@ -118,8 +118,8 @@ Nicht übernommen werden die Forschungswerkzeuge (`werkzeuge/`), Archiv-Replays 
 | # | Anpassung |
 |---|---|
 | P1 | **Drei Spielermodi.** Export `PLAYER_MODES = ['adaptive', 'narrated', 'mechanical']`; die Auswahl in den Einstellungen bietet nur diese an, mit kurzem Tooltip. `combatNarration()` liest weiter alle Tabellenzeilen (Tests, Replay). |
-| P2 | **Normalisierung.** Ein gespeicherter Wert außerhalb von `PLAYER_MODES`, etwa aus einem Experimentierbuild, wird beim Laden auf den Standard gesetzt. Das geschieht in `migrateSettings`, ohne neue Schicht. |
-| P3 | **Standard.** `DEFAULTS.combatNarration` nach N2 (Empfehlung: `adaptive` ab KI-5). |
+| P2 | **Normalisierung.** Ein gespeicherter Wert außerhalb von `PLAYER_MODES`, etwa aus einem Experimentierbuild, wird beim Laden auf den Standard gesetzt. Das geschieht in `migrateSettings`, ohne neue Schicht. **Umgesetzt .303 (GPT-Korrektur):** Der Standard trägt eine Revision (`COMBAT_DEFAULT = { mode, rev }` in `src/settings.js`); eine unter anderer Revision gespeicherte Wahl nimmt den Standard einmal an. So greift auch der Rückfall auf `narrated` bei bestehenden Einstellungen. |
+| P3 | **Standard.** `DEFAULTS.combatNarration` nach N2 (Empfehlung: `adaptive` ab KI-5). **Umgesetzt .303:** `{ mode: 'adaptive', rev: 2 }`; ohne Einstellungen (Replay, Tests) bleibt die Engine bei `narrated`. |
 | P4 | **Schalter „Runde erzählen“** in jedem Modus außer `narrated`: `combatNarration(settings()) !== 'narrated'` statt der festen Liste. |
 | P5 | **Codekommentare:** Vermerke wie „Experiment“ und Branchnamen durch den Produktbezug ersetzen. Kein Verhalten ändert sich. |
 | P6 | **Sandbox-Proben als gezielte Modi** `kampfregie` und `kommentar` in `tools/st_live/isolated.mjs` (`MODES`), statt eigenständiger Skripte. Die Mock-Zählung erzählter Endrunden wird korrigiert (bisher drei „narrator“ in `hybrid`). |
@@ -228,12 +228,12 @@ Handels-Stufe 0 darf parallel beginnen, auf dem Build aus KI-5 als neuer Basis (
 | Thema | Regel | Mechanismus (Kandidat) | Schutz | Restgrenze, bewusst hingenommen |
 |---|---|---|---|---|
 | **Kampfzeit** ([10 §5](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#5-kampfzeit-restbefund-und-korrektur), [11 §2.1](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md#21-kampfzeit-nach-einem-unerzählt-beendeten-kampf-g1)) | 10 s je gefochtener Runde, mindestens 1 min, gebucht am Kampfende in jedem Modus. Ein gefochtener Kampfzug bucht keine Erzählzeit. Ein später erzählter Zug verrechnet seine Zeit zuerst gegen die gebuchten Kampfminuten. | `combatClock`; `fightTurn` setzt die Kappe auf 0; `time_authority`; `untoldFightMin` → `fightLeft`/`fightCredit`; X-Zeilen `COMBAT …` und `FIGHT TIME` | `kampfregie3` mit Gegenprobe ohne `fightLeft`; T9 | Endet ein Kampf über einen Story-Zug, bucht die Engine keine Zeit. Zeit nach dem Kampf im selben Kampfzug geht verloren. Eine Folgehandlung kann um 1–2 min gekürzt werden. V3 bleibt unberührt. |
-| **Beute** (CS-08, [09 K3](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#k3--beuteschutz-nach-lokalem-kampfende-g1-cs-08-06-r12)) | Was ein lokales Kampfende gewährt, ist für den nächsten erzählten Zug Engine-Gabe: kein zweiter Stapel, keine Neuerfindung. | `combat_local.grants`, `untoldGrants`/`untoldOf`, X-Zeile `ENGINE GRANTED … SINCE THE LAST REPLY … same_as`, Firewall und World mit `engine_booked` (`untoldBooked`, `firewallContext`, `engineGrants(s, untold)`) | `kampfregie2` K3, ST-Probe; T8 | Neue Objekte ohne ID erkennt die Firewall am Namen (§6.1 V6). Geschützt sind nur Gaben an Alaric. |
+| **Beute** (CS-08, [09 K3](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#k3--beuteschutz-nach-lokalem-kampfende-g1-cs-08-06-r12)) | Was ein lokales Kampfende gewährt, ist für den nächsten erzählten Zug Engine-Gabe: kein zweiter Stapel, keine Neuerfindung. | `combat_local.grants`, `untoldGrants`/`untoldOf`, X-Zeile `ENGINE GRANTED … SINCE THE LAST REPLY … same_as`, Firewall und World mit `engine_booked` (`untoldBooked`, `firewallContext`, `engineGrants(s, untold)`). **Umgesetzt .303:** `grants` ist ein Schnappschuss der Gabe (`{id, name, qty, kind, use, holder}`); die Gabe bleibt geschützt, auch wenn sie vor der Erzählung verbraucht, teilweise weitergegeben oder verkauft wurde | `kampfregie2` K3, `kampfregie4` (verbrauchte Beute), ST-Probe; T8 | Neue Objekte ohne ID erkennt die Firewall am Namen (§6.1 V6). Geschützt sind nur Gaben an Alaric. |
 | **Questfortschritt, Siegel, Antwortende** ([09 K1](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#k1--antwortende-bei-lokalen-runden-g2-g3-früher-kr-rt-06-06-r13r14-z-c12)) | Eine lokale Runde führt das Antwortende genau einmal selbst aus. Öffnet, nimmt auf oder korrigiert es etwas, wird die Runde erzählt (`world`, E15). | `localTurnEnd`: Siegel, Abgabebereitschaft, Dungeonebene, Wahrnehmung, Selbstvorstellung, `openCommitted` | `kampfregie2` K1; **T2** neu | Die Übergabe am Schalter wurde bisher nicht ausgeführt → T2. |
 | **Soziale Gegner** ([10 §3.2](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#32-was-sozial-ist), [11 §2.2](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md#22-soziale-erkennung-bei-kämpfen-in-einer-eingabe-g2)) | Personen, bekannte Gesichter, Begleiter und Bosse werden mit vollem Kontext erzählt. Die anwesende Person erscheint mit ihrer Karte und deren Erinnerungen. | `socialBeat`, `minded`, `known(before)`, `roundEncounter`; Kontextregistrierung unverändert | `kampfregie3` (`known before`, Kampf in einer Eingabe); **T10** neu | `KNOWN PEOPLE` betrifft Abwesende und bleibt im Kampf bei 0 (Produktregel). Goblins zählen als denkend (E23, wird beobachtet). |
 | **Kontextübergabe** ([11 §2.3](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md#23-nur-bestätigte-kampfdaten-an-den-erzähler-g3), [09 K5](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#k5--combat_since-mit-kappe-bei-mehreren-kampfenden-g5-z-k1-kr-rt-07-cs-09-c8)) | Jede unerzählte Runde erreicht den nächsten erzählten Zug, nie ein Kommentar. Gezählt wird ab der letzten Antwort, die erzählt hat. In Systemantworten steht kein Block. | `combat_since` (Klasse P, 420 Tokens, gestufte Verdichtung), `lastToldIndex`/`toldReply` | `kampfregie` 1–3, `r281_context_register` | Die Chronik enthält keine lokalen Runden (KR-RT-11, zurückgestellt). Ausgeblendete HUD-Sätze verlassen die Historie (E7). |
-| **Kommentar** ([11 §2.4](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md#24-kommentarqualität-g4)) | Der Kommentar bindet nichts und erreicht weder Erzähler noch Extractor. Er ist fail-soft und blockiert bis zur Antwort oder zum Fehler (E24). | `commentRequest` (nur Fakten der Runde, Ende der letzten Erzählung, letzter Kommentar), `commentText`, `commentRound` (Ereignisschlüssel, `isCurrent`), `commentedPanel` | `kampfregie3`; ST `commentNotToNarrator`; T12 | Die Prosa kann der Buchung widersprechen (R2); der Spieler liest das, gebucht wird es nicht. Wartezeit 2–11 s geschätzt. |
-| **Zustandsintegrität** | Lokale Runden verhalten sich wie jede HUD-Eingabe. Regenerate einer lokalen Runde postet das Panel neu und holt einen neuen Kommentar ohne Buchung. Swipe und Continue brechen ab. | `lostPanel`, `panelTurn`, `saveAtOrigin` vor dem Kommentar | ST 32/32 (Stufe 2), 18/18 (III); **T3–T7** | Ein Edit des Kommentarpanels ist in ST noch ungetestet → KI-3. |
+| **Kommentar** ([11 §2.4](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md#24-kommentarqualität-g4)) | Der Kommentar bindet nichts und erreicht weder Erzähler noch Extractor. Er ist fail-soft. ~~Er blockiert bis zur Antwort oder zum Fehler (E24).~~ **Umgesetzt .303 (GPT-Korrektur):** Die Bedienung wartet höchstens 15 s (`COMMENT_TIMEOUT_MS`); danach steht die Quittung allein, eine späte Antwort wird verworfen. | `commentRequest` (nur Fakten der Runde, Ende der letzten Erzählung, letzter Kommentar), `commentText`, `commentRound` (Ereignisschlüssel, `isCurrent`), `commentedPanel` | `kampfregie3`, `kampfregie4` (Timeout); ST `commentNotToNarrator`, `failSoftTimeout*`; T12 | Die Prosa kann der Buchung widersprechen (R2); der Spieler liest das, gebucht wird es nicht. Wartezeit 2–11 s geschätzt. |
+| **Zustandsintegrität** | Lokale Runden verhalten sich wie jede HUD-Eingabe. Regenerate einer lokalen Runde postet das Panel neu und holt einen neuen Kommentar ohne Buchung. Swipe und Continue brechen ab. | `lostPanel`, `panelTurn`, `saveAtOrigin` vor dem Kommentar | ST 32/32 (Stufe 2), 18/18 (III); **T3–T7** | ~~Ein Edit des Kommentarpanels ist in ST noch ungetestet → KI-3.~~ In KI-3 geprüft: Er ändert nur die Anzeige. |
 
 ## 5. Schnittstelle zur Ausrüstung (ENT-495–498)
 
@@ -260,7 +260,7 @@ Die Felder stehen in `outcome.records[]` (Aktion) und `strikes[]` (Treffer).
 | aktive Kampfpassive | `record.passive` (Namen) | `effects: [{ id, kind, value, source: { kind: 'item' \| 'passive' \| 'class', ref } }]` für ausgelöste Effekte; Dauerboni stecken in den Werten |
 | Kosten | berechnet in `skillCostAmount` (Passivrabatt, eine Rundung) | `cost: { resource, amount }` am Aktionsrecord, wie gebucht |
 | Ressourcenbonus | – | Ereignis `resource.changed` mit Quelle (`effect`, `ref`) in den Ereignissen der Runde |
-| sichtbare Notiz | `marks: [{ id, text, weight?, source? }]` (`marksOf`) | unverändert; Quelle `{ kind: 'gear', ref: <Objekt-ID> }` |
+| sichtbare Notiz | – (die `marks` des Kandidaten sind in .303 entfernt: keine vorsorglichen Platzhalter, GPT-Korrektur) | legt der Ausrüstungs-Fachplan fest, wenn ein Effekt eine Notiz braucht |
 
 **Leser je neuem Feld:** Je eine Zeile in `stepCore` (Quittung), `commentRequest` (Kommentarfakten, etwa „a critical strike“, „partly resisted“) und `fightLines` (`combat_since`). Dazu je ein Test für Quittung, Kommentarfakten und `combat_since`. Die Stimme bleibt unverändert, solange keine Markierung mit Gewicht hinzukommt.
 
@@ -283,10 +283,10 @@ Die folgenden Antworten sind die Vorgabe der Kampfseite. Verbindlich werden sie 
 
 ### 5.4 Ausrüstung in der Regie
 
-- Ein Effekt ändert die Stimme nicht von selbst. Nur eine Markierung (`marks`) mit Gewicht `beat` oder `always` macht eine Runde nach Modus erzählt oder kommentiert.
+- Ein Effekt ändert die Stimme nicht von selbst. ~~Nur eine Markierung (`marks`) mit Gewicht `beat` oder `always` macht eine Runde nach Modus erzählt oder kommentiert.~~ **Umgesetzt .303:** Ein Schrittfeld außerhalb der Engine-eigenen ist keine Eingabe der Regie (Test in `kampfregie2`); ob und wie Ausrüstung eine Stimme erhält, legt der Ausrüstungs-Fachplan fest.
 - Standardgewicht für Ausrüstungsmarkierungen ist `quiet`: sichtbar in Quittung und `combat_since`, nie ein Grund zu erzählen. Ausnahmen, etwa ein Einzelstück eines Bosses, legt der Ausrüstungs-Fachplan fest.
 - Ein Krit allein ist kein Wendepunkt.
-- **Die Kampfintegration liefert:** `marksOf` mit Gewicht, Markierungen in Quittung, `combat_since` und Kommentarfakten (Tests in `kampfregie2`) und die Leserstellen aus §5.2.
+- **Die Kampfintegration liefert:** ~~`marksOf` mit Gewicht, Markierungen in Quittung, `combat_since` und Kommentarfakten (Tests in `kampfregie2`) und~~ die Leserstellen aus §5.2 (`stepCore`, `commentRequest`, `fightLines`). `marksOf` entfällt in .303.
 - **Sie liefert nicht:** neue Felder, Effekte, Werte oder Qualitäten.
 
 ## 6. Abstimmung mit dem Handel
@@ -295,7 +295,7 @@ Die folgenden Antworten sind die Vorgabe der Kampfseite. Verbindlich werden sie 
 
 | # | Regel | Kampf (dieser Plan) | Handel ([09 Stufe 1](../AVERETH_HANDELSARCHITEKTUR/09_STUFENPLAN.md#2--stufe-1-ein-buch-sichtbare-preise)) |
 |---|---|---|---|
-| V1 | Jede lokale Eingabe hält in ihrem Record fest, was sie gebucht hat und was ein Erzähler wiederholen könnte. | `combat_local.grants` (Objekt-IDs), `minutes` | eigenes Record-Feld mit Objekten hinein und hinaus und Gold |
+| V1 | Jede lokale Eingabe hält in ihrem Record fest, was sie gebucht hat und was ein Erzähler wiederholen könnte. | `combat_local.grants` (**umgesetzt .303:** Schnappschüsse `{id, name, qty, kind, use, holder}` statt bloßer Objekt-IDs); die Kampfzeit als Ereignis `time.advanced` (`why: 'combat'`) | eigenes Record-Feld mit Objekten hinein und hinaus und Gold |
 | V2 | Gezählt wird ab der letzten Antwort, die erzählt hat. Systemantworten und leere Antworten zählen nicht. | `lastToldIndex`, `toldReply` (`turn_kind.js`) | dieselben Funktionen |
 | V3 | Der nächste erzählte Zug erhält einen registrierten Block (Klasse P, eigene Kappe, ältere Einträge gefaltet, nie in Systemantworten) und eine X-Zeile mit IDs. | `combat_since`; `ENGINE GRANTED … SINCE THE LAST REPLY … same_as` | H14-Block nach demselben Muster; beide Blöcke können zusammen stehen |
 | V4 | Die Firewall lehnt Wiederholungen mit `engine_booked` ab. | Gaben an Alaric | dazu Gold und abgegebene Objekte (GPT-H-04) |
@@ -353,6 +353,8 @@ Es gilt die [Abnahmestrategie](../../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrateg
 
 ### 7.3 Schutzfälle
 
+Ergebnisse je Fall: [13 §3](13_INTEGRATION_303.md#3-schutzfälle-t1t13).
+
 | # | Fall | Erwartung | Etappe | Stand |
 |---|---|---|---|---|
 | T1 | `narrated`-Gleichheit | Kontext und Record eines erzählten Kampfzugs gleich .302 bis auf E16 (Erinnerungstext) und E22 (Kampfzeitereignis, X-Zeile `COMBAT`, `time_authority`) | KI-1 | neu; bis Stufe 1 byte-gleich geprüft |
@@ -365,8 +367,8 @@ Es gilt die [Abnahmestrategie](../../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrateg
 | T8 | Beute nach lokalem Ende | ein Stapel, auch wenn die Antwort die Ware nennt | KI-1 | vorhanden (`kampfregie2`, ST) |
 | T9 | Kampfzeit: Kampfzug, unerzähltes Ende, Handlung danach | keine Doppelbuchung, Handlung danach bucht | KI-1 | vorhanden (`kampfregie3`) |
 | T10 | bekannter Gegner | Personenkarte mit Erinnerung im erzählten Zug | KI-2 | neu |
-| T11 | Einstellungsnormalisierung | Altwert → Standard, Spielermodi bleiben | KI-2 | neu |
-| T12 | Fail-soft | Quittung allein, Runde gebucht, Fehler im Record | KI-3 | vorhanden (ST) |
+| T11 | Einstellungsnormalisierung | Altwert → Standard, Spielermodi bleiben; seit .303: eine Wahl unter anderer Revision → Standard | KI-2 | neu |
+| T12 | Fail-soft | Quittung allein, Runde gebucht, Fehler im Record; seit .303 auch nach 15 s ohne Antwort | KI-3 | vorhanden (ST) |
 | T13 | `campaign_current` | Routinekampf in `adaptive` und erzählter Folgezug | KI-3 | neu |
 
 ### 7.4 Abschlussabnahme (KI-5)
@@ -392,7 +394,7 @@ Am unveränderten Abschlussstand laufen je einmal:
 
 **Aufbau:**
 - Persönliches Spiel des Nutzers mit dem Build aus KI-5, neue Kampagne, Bühne aktiv.
-- Einstellung „Kampfregie“ vorher prüfen: Ein früher gespeicherter Spielermodus bleibt erhalten (P2 setzt nur Werte außerhalb der Spielermodi zurück). Das Build-Dokument (P8) nennt den Schritt.
+- Einstellung „Kampfregie“ vorher prüfen. ~~Ein früher gespeicherter Spielermodus bleibt erhalten (P2 setzt nur Werte außerhalb der Spielermodi zurück).~~ **Umgesetzt .303 (GPT-Korrektur):** Der Standard trägt eine Revision; .303 stellt jede gespeicherte Wahl einmal auf `adaptive`, ein Rückfall stellt sie ebenso auf `narrated`. Das Build-Dokument (P8) nennt den Schritt.
 - Erzähler über Featherless mit dem Narrator-Preset von .302 (Streaming).
 - Bezahlte Aufrufe nur durch den Nutzer selbst.
 - Block `adaptive` mit 8–10 Kämpfen, darunter möglichst:
@@ -423,7 +425,7 @@ Die Richtwerte sind Orientierung. Über Erzählqualität und Spielgefühl entsch
 3. Widerspricht ein Kommentar dem Gebuchten (R2)?
 4. Fehlen nach kommentierten Enden Weltdetails, die wichtig gewesen wären (R1)?
 5. Werden Personen und bekannte Gesichter voll und mit ihrer Vorgeschichte erzählt?
-6. Stört die Wartezeit des blockierenden Kommentars (E24)?
+6. Stört die Wartezeit des Kommentars (E24; seit .303 höchstens 15 s)?
 7. Sind Goblins als „denkend“ zu oft voll erzählt (E23)?
 8. Ist die Quittung verständlich, und wird „Runde erzählen“ gebraucht?
 

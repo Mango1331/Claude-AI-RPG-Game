@@ -1,3 +1,4 @@
+import {stageClock} from '../animation-clock.js';
 import { sidePanel, esc } from './panel.js';
 import { floorPlan } from './dungeon.js';
 import { neighboringPlates, edgeLabel } from './spatial.js';
@@ -197,7 +198,7 @@ function position(){
  pins()
 }
 function repaint(){
- if(!painting)painting=requestAnimationFrame(()=>{painting=0;position()})
+ if(!painting)painting=stageClock.request(()=>{painting=0;position()})
 }
 function zoom(f,x,y){
  if(!view||board.classList.contains('busy'))return
@@ -640,7 +641,7 @@ board.onwheel=e=>{
  e.preventDefault()
  const b=board.getBoundingClientRect()
  wheel+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?b.height:1)
- if(!scroll)scroll=requestAnimationFrame(()=>{
+ if(!scroll)scroll=stageClock.request(()=>{
     scroll=0;zoom(Math.exp(-wheel*.0019),e.clientX-b.left,e.clientY-b.top);wheel=0
  })
 }
@@ -709,8 +710,8 @@ return ()=>{
  }
  ++token
  resize.disconnect()
- cancelAnimationFrame(painting)
- cancelAnimationFrame(scroll)
+ stageClock.cancel(painting)
+ stageClock.cancel(scroll)
  if(el('guide').open)el('guide').close()
 }
 }

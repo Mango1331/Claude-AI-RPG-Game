@@ -24,9 +24,8 @@ function knownParty(state,content) {
         return {id,label:knownHandle(state,content,id),here,pools,...here?{}:{lastSeen:m.lastSeen?.minute??null}};
     });
 }
-export function combatView(state,revision,content,{relativeTo='pc'}={}) {
+export function combatView(state,revision,content,{relativeTo='pc',menu=availableActions(state,content)}={}) {
     const enc=state.encounter, seen=id=>visibleToPc(state,id);
-    const menu=availableActions(state,content);
     const targets=new Set(menu.targets.map(t=>t.id));
     const label=id=>id==='pc'?'Alaric':actionLabel(state,content,id);
     const line=enc?.line, origin=seen(relativeTo) && Number.isFinite(line?.x[relativeTo])?relativeTo:'pc';

@@ -22,6 +22,17 @@ function ordinaryLoot(items) {
     return join([...rows.values()].slice(0, 3).map(lootLine).concat(rows.size > 3 && '+' + (rows.size - 3) + ' weitere'));
 }
 const victoryTitle = m => m.boss ? 'Boss bezwungen' : m.elite ? 'Elitesieg' : 'Sieg';
+function skillLine({ name, from, to, need }) {
+    const promoted = to.prof > from.prof;
+    const mastered = to.prof === 5;
+    const level = promoted ? `P${from.prof} → P${to.prof}` : `P${to.prof}`;
+    const amount = mastered ? 'Gemeistert' : `${promoted ? '' : from.pp + ' → '}${to.pp}/${need} PP`;
+    return `<div class="avr-pp${promoted ? ' avr-up' : ''}${mastered ? ' avr-mastered' : ''}">
+        <span>${esc(name)}</span><b>${esc(level)}</b><span>${esc(amount)}</span>
+        <div aria-hidden="true" style="--avr-from:${from.pp / need};--avr-to:${mastered ? 1 : to.pp / need}"></div>
+    </div>`;
+}
+
 function heading(m) {
     if (m.special) return 'Besondere Beute';
     if (m.rank) return 'Rangaufstieg';
@@ -142,6 +153,7 @@ export function rewardsHtml(m, animated = true, pace = 1) {
                     ${m.gold ? `<strong>${signed(m.gold)} Gold</strong>` : ''}
                 </div>
                 ${itemText ? `<div class="avr-itemline">${esc(itemText)}</div>` : ''}
+                ${(m.progress || []).map(skillLine).join('')}
             </div>
             ${prompt ? `<button type="button" class="avr-cta" data-avs-open="character" data-avs-focus="${prompt}">${prompt === 'points' ?
                 esc(m.free + (m.free === 1 ? ' Punkt verteilen' : ' Punkte verteilen')) : 'Entwicklung ansehen'} <span aria-hidden="true">›</span></button>` : ''}

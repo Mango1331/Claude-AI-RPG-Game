@@ -65,7 +65,9 @@
     background: linear-gradient(90deg, transparent, var(--avr-glint),transparent);
     filter: drop-shadow(0 0 6px var(--avr-dust));
 }
-#avs-rewards .avr-main { min-width: 0; flex: 1; max-height: calc(100cqh - 82px); overflow: auto; }
+/* Loot and progress can scroll together, the development action stays in reach. */
+#avs-rewards .avr-main { display:flex; flex-direction:column; min-width:0; flex:1; max-height:calc(100cqh - 82px); }
+#avs-rewards .avr-main > [role=status] { overflow:auto; scrollbar-width:thin; scrollbar-color:#9c845b transparent; }
 #avs-rewards .avr-cap {
     font-weight: 600; color: var(--avr-glint); letter-spacing: .12em;
     text-transform: uppercase; font-size: clamp(11px,1.35cqw,13px);
@@ -86,11 +88,25 @@
 #avs-rewards .avr-route span { font-size: .88em; color: #f6e1bb; }
 #avs-rewards .avr-route strong { color: #fff0bf; }
 #avs-rewards .avr-itemline { color: #dbd3bc; font-size: 14px; }
+#avs-rewards .avr-pp {
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 9px; margin-top:9px;
+    font-size:13px; font-variant-numeric:tabular-nums; color:#d5eff6;
+}
+#avs-rewards .avr-pp > span:first-child { margin-inline-end:auto; color:#fff5dc; }
+#avs-rewards .avr-pp > b { color:#9de8d2; }
+#avs-rewards .avr-up > b { color:#ffda84; }
+#avs-rewards .avr-pp > div { flex-basis:100%; height:5px; background:#abcad02e; border-radius:4px; }
+#avs-rewards .avr-pp > div::before {
+    content:''; display:block; height:100%; background:linear-gradient(90deg,#4bb6ac,#a8ffdf);
+    transform-origin:left; transform:scaleX(var(--avr-to)); border-radius:inherit;
+}
+#avs-rewards .avr-up > div::before { background:linear-gradient(90deg,#e7983d,#fff0ac); }
 #avs-rewards .avr-close {
     position: absolute; z-index: 1; top: 9px; right: 9px; width: 36px; height: 36px; border-radius: 50%;
     padding: 0; color: #ffe4a8; border-color: #d7bb7faa; font-size: 24px; line-height: 1;
 }
 #avs-rewards .avr-cta {
+    align-self:start; flex:none;
     background: linear-gradient(140deg,#ffe6af,#d6ab63); color: #231b13; text-shadow: none;
     border: 1px solid #ffdf97; box-shadow: inset 0 0 0 2px #8f6c3e60,0 3px 6px #0005;
     padding: 8px 16px; margin-top: 13px; font-size: 15px; font-weight: bold; border-radius: 3px;
@@ -203,6 +219,23 @@
     #avs-rewards .avr-animate .avr-sparks i { animation: avr-spark calc(2.1 * var(--avr-step)) calc(.55 * var(--avr-step) + var(--delay)) ease-out both; }
     #avs-rewards .avr-animate .avr-gem { animation: avr-glint calc(1.45 * var(--avr-step)) calc(.6 * var(--avr-step)) both; }
     #avs-rewards .avr-animate .avr-route strong { animation: avr-climb calc(.77 * var(--avr-step)) calc(var(--reveal) * var(--avr-step)) both; }
+    #avs-rewards .avr-animate .avr-pp > div::before {
+        animation:avr-fill calc(.95 * var(--avr-step)) calc(.4 * var(--avr-step)) ease-out backwards;
+    }
+    #avs-rewards .avr-animate .avr-up:not(.avr-mastered) > div::before {
+        animation-name:avr-refill; animation-duration:calc(1.6 * var(--avr-step));
+    }
+    #avs-rewards .avr-animate .avr-up > b {
+        animation:avr-climb calc(.68 * var(--avr-step)) calc(.85 * var(--avr-step));
+    }
+}
+@keyframes avr-fill { from { transform:scaleX(var(--avr-from)); } }
+@keyframes avr-refill {
+    from { transform:scaleX(var(--avr-from)); }
+    38%,51% { transform:scaleX(1); opacity:1; }
+    58% { transform:scaleX(1); opacity:0; }
+    59% { transform:scaleX(0); opacity:0; }
+    65% { opacity:1; }
 }
 @keyframes avr-next {
     0% { opacity:0; transform:translateY(60%); }
@@ -249,6 +282,9 @@
 }
 @container field (max-height: 490px) or (max-width: 650px) {
     #avs-rewards .avr-brief:has(> .avr-coins) { --avr-gap: 3cqh; }
+    #avs-rewards .avr-festival .avr-main { max-height:calc(100cqh - 54px); }
+    #avs-rewards .avr-pp { margin-top:6px; }
+    #avs-rewards .avr-cta { padding:4px 9px; margin-top:6px; }
 }
 @container field (max-width: 560px) {
     #avs-rewards .avr-festival { width: calc(100% - 20px); padding: 19px 50px 19px 14px; --avr-sigil: 112px; }
@@ -260,10 +296,13 @@
 @container field (max-width: 384px) or (max-height: 344px) {
     #avs-rewards .avr-crest, #avs-rewards .avr-brief > .avr-art { display: none; }
     #avs-rewards .avr-toast { padding: 11px 48px 11px 16px; }
-    #avs-rewards .avr-head { font-size: 20px; }
+    #avs-rewards .avr-festival .avr-main { max-height:calc(100cqh - 34px); }
+    #avs-rewards .avr-pp { margin-top:4px; gap:2px 6px; font-size:12px; }
+    #avs-rewards .avr-numbers { margin-block:1px; }
+    #avs-rewards .avr-head { font-size:20px; margin-block:0; }
     #avs-rewards .avr-brief { --avr-gap: 8px; }
-    #avs-rewards .avr-cta { padding: 4px 9px; margin-top: 6px; }
-    #avs-rewards .avr-gem { margin: 3px 0; }
+    #avs-rewards .avr-rare .avr-gem { margin:3px 0; padding:0 6px; }
+    #avs-rewards .avr-gem span { margin-top:0; font-size:12px; }
 }
 
 #avs-pools .avr-kit > button { padding: 2px; text-align:left; justify-content:flex-start; }

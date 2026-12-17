@@ -87,7 +87,8 @@ body.avs-active[data-avs-read="2"] #chat,body.avs-active[data-avs-read="2"] #avs
 .avs-troupe{width:min(1280px,100%);align-self:center;display:flex;align-items:end;justify-content:space-evenly;flex:1;min-height:110px;padding:3% 3% 4%;gap:2%;isolation:isolate}
 .avs-troupe button{display:flex;flex-direction:column;justify-content:end;align-items:center;min-width:0;height:100%;padding:0;background:none!important;border:none;position:relative;flex:1;max-width:245px}
 .avs-troupe button:first-child{margin-right:auto;flex:1.28}
-.avs-troupe button>span{display:flex;justify-content:center;align-items:end;width:100%;height:min(78%,40vh);filter:drop-shadow(0 10px 6px #000b);transition:transform .25s}
+.avs-troupe button>span{display:flex;justify-content:center;align-items:end;width:100%;height:min(78%,40vh);position:relative;transition:transform .25s}
+.avs-troupe button>span::before{content:"";position:absolute;inset:auto 10% -3% 10%;height:8%;border-radius:50%;background:radial-gradient(ellipse,#000c,transparent 70%);z-index:-1}
 .avs-troupe button:hover>span{transform:translateY(-5px)}
 .avs-troupe strong{padding:5px 9px;border:1px solid #aa9565;color:#ffebbe;background:#081318ea;font:600 clamp(12px,1.8cqw,17px) AvDisplay,serif;min-width:min(100%,108px);max-width:100%;overflow-wrap:anywhere;border-radius:4px}
 .avs-troupe small{display:block;color:#cad2c5;font:12px AvText,sans-serif}

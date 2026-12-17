@@ -31,14 +31,8 @@ export function atelierModel(api) {
     const skills=Object.entries(sh.skills||{}).flatMap(([key,t])=>{
         const skill=skillOf(c,key,s);
         if(!skill)return [];
-        const previous=sh.skill_history?.find(x=>x.evolved_to===key);
-        const history=log.progress.flatMap(({t,d,n})=>{
-            if(t==='skill.learned' && d.skill===key)return [{n,title:d.why||'Erlernt'}];
-            if(t==='skill.evolved' && d.to===key)return [{n,title:d.from_name+' → '+skill.name}];
-            if(t==='skill.progress' && (d.skill===key||d.skill===previous?.id) && d.to)
-                return [{n,title:(d.skill===key?'':previous.name+' · ')+'P'+d.to.prof+' · '+d.to.pp+' PP'}];
-            return [];
-        });
+        const previous=log.previous.get(key);
+        const history=log.progress.get(key)||[];
         return [{...skill,id:key,tags:skill.tags||[],origin:skill.origin?.kind,was:previous?.name,
             prof:t.prof,pp:t.pp,need:promotionPp(c,skill,s),paid:skillCostAmount(c,skill,t.prof,cost,true),
             history,motion:motionOf(skill),effectsNow:effectsNow(c,skill,effective,t.prof,ruleset)}];

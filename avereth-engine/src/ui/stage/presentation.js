@@ -24,10 +24,26 @@ export function presentation(host, modules, sound) {
         if(!receipt.narrated){cancel();return;}
         owner.receipt=receipt;
     }
+    // ST may hide Stop before the reply receipt or the save completes.
+    // Only bridge this exact handoff. No timer, inferred arrival or extra job.
+    function accept(chat,index){
+        const message=chat[index];
+        if(!current(chat) || !owner.receipt || index<=owner.index || !message || message.is_user || message.is_system)return;
+        const handoff={index,message,swipe:message.swipe_id,open:true};
+        owner.handoff=handoff;
+        return ()=>{handoff.open=false;};
+    }
+    function matches(chat,ref){
+        return !ref || chat[ref.index]===ref.message && ref.message.swipe_id===ref.swipe &&
+            !ref.message.avereth_inactive && !ref.message.avereth_unplayed;
+    }
     function end(chat,index,row){
         if(!current(chat) || index<=owner.index || !owner.receipt)return;
-        if(row?.extraction?.status!=='applied'){cancel();return;}
-        owner.reply={index,message:chat[index],events:row.events || []};
+        const message=chat[index];
+        if(!message || message.is_user || !matches(chat,owner.handoff) ||
+            (owner.handoff && owner.handoff.index!==index) ||
+            row?.extraction?.status!=='applied' || row.extraction.partial){cancel();return;}
+        owner.reply={index,message,text:message.mes,swipe:message.swipe_id,events:row.events || []};
     }
     function gesture(chat) {
         return current(chat) && !owner.reply && !owner.done ? owner.gesture : '';
@@ -36,7 +52,8 @@ export function presentation(host, modules, sound) {
         if(!owner)return;
         const {chat,state}=api;
         const {reply,receipt}=owner;
-        if(!current(chat) || reply && chat[reply.index]!==reply.message || api.motion==='off')return cancel();
+        if(!current(chat) || !matches(chat,owner.handoff) || !matches(chat,reply) ||
+            (reply && reply.message.mes!==reply.text) || api.motion==='off')return cancel();
         if(owner.done)return;
         if(reply){
             if(!ctrl)return cancel();
@@ -47,6 +64,7 @@ export function presentation(host, modules, sound) {
         }
         // Losing the host job before a verified answer must not turn a walk
         // into an arrival. Ordinary reads and old records cannot resume it.
+        if(!phase && owner.handoff?.open)phase='Erzählung wird übernommen';
         if(!phase)return cancel();
         const {voyage,interlude}=modules;
         if(!interlude || !voyage)return;
@@ -68,14 +86,14 @@ export function presentation(host, modules, sound) {
         }else if(owner.phase!==phase)ctrl.update(phase);
         if(owner){
             const ambient=!ctrl?.trade && host.firstElementChild?.dataset?.travel==='false';
-            if(owner.activity && (!owner.activity.hero.isConnected || !ambient || !api.gesture)){
+            if(owner.activity && (!owner.activity.current() || !ambient || !api.gesture)){
                 owner.activity.cancel();owner.activity=null;
             }
             if(ambient && api.gesture && !owner.activity)owner.activity=stageBusiness(api.scene,api.gesture);
             owner.phase=phase;
         }
     }
-    return {start,cancel,commit,end,gesture,plan:()=>owner && !owner.reply ? owner.plan : null,
+    return {start,cancel,commit,accept,end,gesture,plan:()=>owner && !owner.reply ? owner.plan : null,
         departure:()=>owner?.receipt?.before,update(api,phase){
         try{draw(api,phase);}catch(e){cancel();console.warn('[Avereth] Zwischenszene',e);}
     }};

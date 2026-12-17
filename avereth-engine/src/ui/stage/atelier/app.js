@@ -1,6 +1,7 @@
 import {propType} from '../portraits.js';
 import {atelier} from './anprobe.js';
-import {rig,playRig} from '../rig.js';
+import {slotText} from '../../model/outfit.js';
+import {rig} from '../rig.js';
 import {deriveCharacter,rawPower,rawPowerText} from '../../../derived.js';
 import {effectValue} from '../../../skills.js';
 import {effectiveStats} from '../../../passives.js';
@@ -8,7 +9,7 @@ import {icon,art} from './zeichen.js';
 import {scales} from './sternbild.js';
 import {heavens} from './sterne.js';
 import {scribe} from './buch.js';
-import {animate,pause,stop} from './vorschau.js';
+import {animate} from './vorschau.js';
 
 import {allocation,atelierModel,slots as equipmentSlots} from './model.js';
 
@@ -22,7 +23,6 @@ const $=q=>root.querySelector(q);
 root.innerHTML='<link rel="stylesheet"><main id="lab"></main><dialog id="detail"></dialog>';
 $('link').href=new URL('./atelier.css',import.meta.url).href;
 const {content}=api,{rules}=content;
-const slotText={weapon:'Waffe',armor:'Rüstung',offhand:'Nebenhand',clothing:'Kleidung'};
 const vals={atk:'ATK',matk:'MATK',def:'DEF',mdef:'MDEF',maxHp:'Max. HP',maxMp:'Max. MP',maxSta:'Max. STA',init:'Initiative'};
 const qual={crude:'Grob',common:'Gewöhnlich',fine:'Fein',superior:'Überlegen',exceptional:'Exzellent'};
 const ranges={ENGAGED:'Kontakt',SHORT:'Kurz',MEDIUM:'Mittel',LONG:'Lang'};
@@ -60,7 +60,7 @@ const book=scribe({root,action,escape,hint,pressed,select,search,modal,rig,badge
 const outfit=atelier({dialog,current:()=>state,part,grade,power,badge,metric,vals,slotText,escape,action,hint,pressed,disable,de,delta,search,
     publish:command=>api.command(command)
 });
-let reading=[],tab,state,paused=reduce,slot='',sort='',category='',rank='',qualityPick='',query='',
+let previewMotion,tab,state,paused=reduce,slot='',sort='',category='',rank='',qualityPick='',query='',
     bagView='',source='',skillKind='',skillSearch='',known,pin,plan={},pick,subpage;
 let reserved=null,disposed=false;
 const direct=equipmentSlots.includes(api.focus);
@@ -128,7 +128,7 @@ function stage(){
         <div class="back"></div>${halo()}<div class="orbit"></div>
         <div class="motes">${Array.from({length:22},(_,i)=>`<i style="left:${(i*67+11)%100}%;top:${(i*37+7)%96}%;animation-delay:-${i*.39}s"></i>`).join('')}</div>
         <div class="actor">${rig(figure)}</div>
-        <span class="mark ${multi?'multi':''}" aria-hidden="true">${multi?'<i></i>':''}${practice?icon('star',36):''}</span><canvas aria-hidden="true"></canvas>
+        ${spell?`<span class="mark ${multi?'multi':''}" aria-hidden="true">${multi?'<i></i>':''}${practice?icon('star',36):''}</span><canvas aria-hidden="true"></canvas>`:''}
         <div class="identity">${sig(`${label}　·　Stufe ${pc.level}`)}
         <h1>${escape(pc.name)}</h1>
         <div class="class">${escape(pc.cls)}</div><div class="ranks"><span>Macht ${pc.power}</span>${icon('star',11)}<span>Gilde ${escape(pc.guild||'–')}</span></div></div>
@@ -340,13 +340,17 @@ function draw(keep=false){
     const scroll=Object.fromEntries([...root.querySelectorAll('[data-scroll]')].map(e=>[e.dataset.scroll,e.scrollTop]));
     const active=root.activeElement,wasText=active?.dataset?.search,pos=active?.selectionStart;
     const y=host.scrollTop;
-    $lab.className=['sky','journal','sky','journal','field'][tab]+' panel'+tab+(paused?' paused':'');
-    // Searching, sorting and inspecting items only changes the right leaf.
-    // Keep the live stage, its current motion and the header intact.
-    const bagOnly=keep && tab===2 && $lab.querySelector('.folio .leaf') && $lab.querySelector('[data-scroll="items"]');
-    if(bagOnly)$lab.querySelector('.folio .leaf').innerHTML=bag();
-    else $lab.innerHTML=bar()+`<div class="shell"><div class="folio">
-        ${spread()}</div></div>`;
+    // Keep the illustration and its joint animations while the reader filters
+    // or marks an entry. Chapter and state changes redraw both leaves.
+    const leaf=keep?$lab.querySelector('.folio .leaf'):null;
+    if(tab===3 && leaf?.classList.contains('sagaPage'))leaf.outerHTML=book.right();
+    else if(tab===2 && leaf?.querySelector('[data-scroll="items"]'))leaf.innerHTML=bag();
+    else {
+        previewMotion?.stop();
+        $lab.className=(tab===1||tab===3?'journal':'sky')+' panel'+tab+(paused?' paused':'');
+        $lab.innerHTML=bar()+`<div class="shell"><div class="folio">${spread()}</div></div>`;
+        previewMotion=animate(root,state.avatar,tab===1?known:null,paused);
+    }
     if(keep)for(const e of root.querySelectorAll('[data-scroll]'))e.scrollTop=scroll[e.dataset.scroll]||0;
     if(wasText){
         const e=$('[data-search="'+wasText+'"]');e?.focus({preventScroll:true});e?.setSelectionRange(pos,pos);
@@ -355,14 +359,6 @@ function draw(keep=false){
         e?.focus({preventScroll:true});
     }
     host.scrollTop=keep?y:0;
-    if(bagOnly)return;
-    for(const a of reading)a.cancel();
-    reading=[];
-    if(tab===3){
-        stop();
-        reading=playRig($('.actor'),'idle',3400);
-        if(paused)for(const a of reading)a.pause();
-    }else animate(root,state.avatar,tab===1?known:null,paused);
 }
 function modal(title,html,top='Heldenatelier'){
     dialog.innerHTML=`<div class="modalBody">${action('close',icon('close',20),'close',hint('Schließen'))}
@@ -413,7 +409,7 @@ function click(e){
         draw(response==='stay');
         if(fromDialog&&act==='keep')book.details(v);
         if(act==='locate')book.locate(v);
-        if(['prev','next','chapter','replace'].includes(act))root.querySelector('.sagaStage')?.scrollIntoView({block:'nearest'});
+        if(['prev','next','chapter'].includes(act))root.querySelector('.sagaStage')?.scrollIntoView({block:'nearest'});
         if(act==='page'||act==='clearHistory')root.querySelector('.sagaPage')?.scrollIntoView({block:'nearest'});
         return;
     }
@@ -432,8 +428,7 @@ function click(e){
         case 'tab':tab=+v;keep=false;break;
         case 'motion':{
             paused=!paused;
-            if(tab===3)for(const a of reading)paused?a.pause():a.play();
-            else pause(paused);
+            previewMotion.pause(paused);
             $lab.classList.toggle('paused',paused);
             button.innerHTML=icon(paused?'play':'pause');
             button.title=paused?'Animation einschalten':'Animation anhalten';
@@ -503,7 +498,7 @@ function reset(){
     subpage?.destroy();subpage=null;
     outfit.close();
     load();
-    tab=api.book==='inventory'?2:api.book==='spellbook'?1:0;
+    tab=api.book==='inventory'?2:api.book==='spellbook'?1:api.focus==='history'?3:0;
     if(reserved){
         const preview=allocation(api,plan),pending=reserved;
         if(api.turn!==pending.turn || !preview.command || pending.key!==fingerprint(preview) || !api.blocked){
@@ -521,8 +516,7 @@ dialog.addEventListener('close',()=>{
     if(!dialog.open){subpage?.destroy();subpage=null;if(direct&&!disposed)api.close();}
 });
 function cleanup(){
-    disposed=true;reserved=null;stop();
-    for(const a of reading)a.cancel();
+    disposed=true;reserved=null;previewMotion?.stop();
     subpage?.destroy();outfit.close();host.remove();
 }
 cleanup.escape=()=>{

@@ -1,3 +1,4 @@
+import {stageClock} from './animation-clock.js';
 import {rig,playRig,rigStart} from './rig.js';
 import {visibleHere,knownHandle} from '../model/visibility.js';
 import {portrait} from './portraits.js';
@@ -31,20 +32,42 @@ export function companions({state:s,content,chat}) {
 // Voluntary skip completes just the presentation. Revisions dispose without
 // a completion callback. No model or save operation depends on the clock here.
 export function playVoyage(host,api) {
+    const {plan,motion,sfx,pace,phase,carry,voyageStyle,onDone}=api;
+    const cast=plan && motion!=='off' ? voyageCast(api) : {};
+    const view=playTrail(host,{...cast,plan,motion,sfx,pace,phase,carry,voyageStyle,onDone});
+    return {cancel:view.cancel,update:view.update,finish(after){
+        if(!plan)return;
+        const result=voyageResult(plan,after);
+        view.finish(result,pulseStop(plan,after,result));
+    }};
+}
+
+// The drawing receives costumes, a journey and its eventual visible result.
+// No host messages, selectors or action handlers enter the animation loop.
+export function voyageCast(api){
+    const role=api.state?.entities?.pc?.sheet?.class;
+    const actor=portrait(api.state,api.chat,{...api.hero,id:'pc',kind:'pc',role:role || api.hero?.role},api.content);
+    const company=companions(api);
+    return {actor:{...actor,look:api.look},company};
+}
+
+export function playTrail(host,api){
+    const {actor,company}=api;
     const {plan,motion,sfx}=api;
     const reduced=motion==='reduced',pan=api.voyageStyle==='pan';
     const pace=[1,2,3].includes(api.pace)?api.pace:1;
     const root=document.createElement('div');
     let running=true,finishing=false,frame=0,last,elapsed=0,walked=0,lastFoot=-1;
-    let joints=[],gait='',since=0,observer;
+    let joints=[],companySteps=[],gait='',since=0,observer;
     const timers=new Set();
     function cancel(){
         if(!running)return;
         running=false;
         for(const timer of timers)clearTimeout(timer);
-        timers.clear();cancelAnimationFrame(frame);
+        timers.clear();stageClock.cancel(frame);
         observer?.disconnect();
         for(const a of joints)a.cancel();
+        for(const a of companySteps)a.cancel();
         for(const a of root.getAnimations({subtree:true}))a.cancel();
         root.remove();
     }
@@ -62,9 +85,6 @@ export function playVoyage(host,api) {
     }
     const dungeon=['corridor','gate','exit','stairs'].includes(plan.mode);
     const gate=['entry','leave','gate','exit'].includes(plan.mode) || plan.indoors;
-    const role=api.state?.entities?.pc?.sheet?.class;
-    const actor=portrait(api.state,api.chat,{...api.hero,id:'pc',kind:'pc',role:role || api.hero?.role},api.content);
-    const company=companions(api);
     root.className='avv-journey';
     root.dataset.company=company.length;
     root.dataset.mode=plan.mode;
@@ -72,14 +92,13 @@ export function playVoyage(host,api) {
     root.dataset.kind=pan?'pan':'trail';
     root.innerHTML='<div class="avv-world"><canvas aria-hidden="true"></canvas>'+
         company.map(f=>'<div class="avv-friend" aria-hidden="true">'+rig(f)+'</div>').join('')+
-        '<div class="avv-hero" aria-hidden="true">'+rig({...actor,look:api.look})+'</div></div>'+
+        '<div class="avv-hero" aria-hidden="true">'+rig(actor)+'</div></div>'+
         (gate ? doors(dungeon) : '')+
         '<header>'+compass()+'<div><small></small><strong></strong></div></header>'+
         '<footer><span role="status"></span><button type="button" class="avv-skip">Überspringen</button></footer>';
     const get=sel=>root.querySelector(sel);
     const hero=get('.avv-hero'),stage=get('.avv-world'),canvas=get('canvas');
     const friends=Array.from(root.querySelectorAll('.avv-friend'));
-    let companySteps=[];
     const caption=get('small'),target=get('strong'),status=get('[role=status]');
     caption.textContent=face(plan)+(plan.quiet?' · Schleichen':'');
     target.textContent=plan.destination || 'Auf Erkundung';
@@ -120,44 +139,47 @@ export function playVoyage(host,api) {
         }
         if(!reduced)walked+=dt*1000*stride[mode]/duration[mode];
         paint();
-        if(!reduced)frame=requestAnimationFrame(tick);
+        if(!reduced)frame=stageClock.request(tick);
     }
+    const center=friends.length?.595:pan?.50:.405;
+    const sway=friends.length?.018:pan?0:.052;
+    hero.style.left=center*100+'%';
+    let w=root.clientWidth,h=root.clientHeight;
     function paint(){
-        const fraction=friends.length ? .595+.018*Math.sin(elapsed*.50) : pan ? .50 : .405+.052*Math.sin(elapsed*.50);
-        hero.style.left=fraction*100+'%';
-        const w=root.clientWidth,h=root.clientHeight;
-        if(w && h)draw(elapsed,w,h,fraction,walked);
+        const offset=sway*Math.sin(elapsed*.50);
+        hero.style.transform='translateX('+offset*w+'px)';
+        if(w && h)draw(elapsed,w,h,center+offset,walked);
     }
     function still(){
         if(!running || finishing)return;
-        cancelAnimationFrame(frame);
-        frame=requestAnimationFrame(tick);
+        stageClock.cancel(frame);
+        frame=stageClock.request(tick);
     }
     // Compositing may start before the first animation callback on a busy host.
     // Place the traveller on a painted road before fading the layer in.
     paint();
-    if(reduced){
-        observer=new ResizeObserver(still);
-        observer.observe(root);
-    }else{
+    observer=new ResizeObserver(([entry])=>{
+        w=Math.round(entry.contentRect.width);h=Math.round(entry.contentRect.height);
+        if(reduced)still();
+    });
+    observer.observe(root);
+    if(!reduced){
         root.animate([{opacity:0},{opacity:1}],{duration:430/pace,easing:'ease-out'});
-        frame=requestAnimationFrame(tick);
+        frame=stageClock.request(tick);
     }
 
-    function finish(after){
+    function finish(result,stopped){
         if(!running || finishing)return;
         finishing=true;
-        const result=voyageResult(plan,after);
         root.dataset.result=result.status;
         const success=result.status==='moved';
         caption.textContent=success?'Angekommen':result.status==='halt'?'Zwischenhalt':'Am selben Ort';
         target.textContent=result.location;
         target.title=result.location;
         status.textContent=result.pulse?'Ereignis unterwegs':'';
-        cancelAnimationFrame(frame);
+        stageClock.cancel(frame);
         for(const a of joints)a.pause();
         companySteps.forEach(a=>a.pause());
-        const stopped=pulseStop(plan,after,result);
         if(reduced && !stopped){done();return;}
         const fade=(el,start,dur)=>el.animate([{opacity:1},{opacity:0}],
             {delay:start/pace,duration:dur/pace,fill:'forwards',easing:'ease-in-out'});

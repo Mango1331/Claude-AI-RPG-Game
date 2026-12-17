@@ -456,6 +456,7 @@ export function installHub(box, { state, content, generating, panes, counts, act
         }
         else if (key === 'map') body.innerHTML = dungeonMapHtml(dungeonMapModel(s, content()));
     }
+    let lastBar;
     function refresh() {
         const s = state();
         const sm = s?.meta?.started ? statusModel(s, content()) : null;
@@ -465,8 +466,12 @@ export function installHub(box, { state, content, generating, panes, counts, act
             sm.payConfirm = payConfirm;
         }
         const barFocus = bar.contains(document.activeElement) ? focusKey(document.activeElement) : null;
-        bar.innerHTML = statusHtml(sm);
-        if (barFocus) bar.querySelector(barFocus)?.focus();
+        const html = statusHtml(sm);
+        if (lastBar !== html) {
+            bar.innerHTML = html;
+            lastBar = html;
+            if (barFocus) bar.querySelector(barFocus)?.focus();
+        }
         last = tabStates(s, content(), { generating: generating(), ...counts(s) });
         for (const t of TABS) {
             const st = last[t.key], b = tabOf(t.key), pane = paneOf(t.key);

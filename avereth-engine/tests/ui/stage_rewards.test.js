@@ -74,6 +74,40 @@ test('Identical drops share one count on the plate and stay separate in inventor
     assert.doesNotMatch(rewardsHtml(m, false), />2<\/b>/);
 });
 
+test('Victory shows each confirmed skill gain once, including a promotion with a remainder', () => {
+    const r = receipt('s01_stadt', 51);
+    const gain = r.events.find(e => e.t === 'skill.progress');
+    r.events.push(gain, { t: gain.t, d: { ...gain.d, id: 'npc.friend', name: 'Friend' } },
+        { t: gain.t, d: { ...gain.d, key: 'check:chest', name: 'Practice' } });
+    const original = structuredClone(r);
+    const m = rewardModel(r, content);
+    assert.deepEqual(m.progress.map(p => p.name), ['Flame Lance', 'Basic Attack']);
+    const html = rewardsHtml(m);
+    assert.match(html, /Flame Lance[\s\S]*18\/75 PP[\s\S]*--avr-from:0;--avr-to:0.24/);
+    assert.match(html, /Basic Attack[\s\S]*P1 → P2[\s\S]*4\/50 PP[\s\S]*--avr-from:0.72;--avr-to:0.08/);
+    assert.doesNotMatch(html, /Friend|Practice/);
+    assert.deepEqual(r, original);
+    const quiet = rewardsHtml(m, false);
+    assert.match(quiet, /P1 → P2[\s\S]*4\/50 PP/);
+    assert.doesNotMatch(quiet, /avr-animate/);
+    r.events.find(e => e.t === 'encounter.ended').d.summary.pc_escaped = true;
+    assert.deepEqual(rewardModel(r, content).progress, []);
+});
+
+test('Mastery ends on a full bar, no progress from an uncommitted or incomplete event', () => {
+    const r = receipt('s01_stadt', 25);
+    const [first, other] = r.events.filter(e => e.t === 'skill.progress').map(e => e.d);
+    delete other.need;
+    first.from = { prof: 4, pp: 70 };
+    first.to = { prof: 5, pp: 0 };
+    first.name = '<Lance>';
+    assert.deepEqual(rewardModel(r, content).progress, []);
+    r.after.entities.pc.sheet.skills[first.skill] = first.to;
+    const html = rewardsHtml(rewardModel(r, content));
+    assert.match(html, /&lt;Lance&gt;[\s\S]*P4 → P5[\s\S]*Gemeistert[\s\S]*--avr-to:1/);
+    assert.doesNotMatch(html, /<Lance>|0\/75 PP|Basic Attack/);
+});
+
 test('A small guild notice mentions the document only when it was actually received', () => {
     const r = receipt('s01_stadt', 13);
     const m = rewardModel(r, content);

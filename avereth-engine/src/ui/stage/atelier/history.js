@@ -9,8 +9,19 @@ const token = (...parts) => hash32(JSON.stringify(parts));
 // citation, never an identity. The same object keeps its acquisition anchor
 // through equipping, dropping, returning and selling. Templates are stack IDs.
 export function history({chat,content:c,state:s,historyEnd=chat.length}) {
-    const rows=[], progress=[], objects=new Map(), seen=new Map(), sales=new Set();
+    const rows=[], progress=new Map(), objects=new Map(), seen=new Map(), sales=new Set();
     const skillName = key => skillOf(c,key,s)?.name;
+    // Index each citation once, retaining the original order within a message.
+    // The successor inherits PP references, not the predecessor's learning event.
+    const previous=new Map(), successor=new Map();
+    for(const entry of s.entities.pc.sheet.skill_history||[]){
+        previous.set(entry.evolved_to,entry);
+        successor.set(entry.id,entry.evolved_to);
+    }
+    function cite(key,n,title){
+        if(!progress.has(key))progress.set(key,[]);
+        progress.get(key).push({n,title});
+    }
     let turn=0, seed;
     for(let i=0;i<historyEnd;i++){
         const events=messageEvents(chat[i]);
@@ -20,7 +31,6 @@ export function history({chat,content:c,state:s,historyEnd=chat.length}) {
             if(t==='campaign.started')seed=d.seed;
             if(t==='turn.begun')turn=d.turn;
             const personal=d.id==='pc';
-            if(personal && t.startsWith('skill.'))progress.push({t,d,n:i+1});
             const anchor=()=>{
                 const origin=token(seed,turn,text,t,d);
                 const ordinal=seen.get(origin)||0;
@@ -35,8 +45,21 @@ export function history({chat,content:c,state:s,historyEnd=chat.length}) {
             if(personal && t==='class.evolved')add('class',d.profile?.name,d.profile?.description);
             if(personal && t==='level.up')add('growth','Stufe '+d.level,d.rank?'Machtrang '+d.rank:'Stufenaufstieg',{main:false});
             if(t==='guild.registered'||t==='guild.promoted')add('guild',d.rank,t==='guild.registered'?'Gildenbeitritt':'Gildenaufstieg'+(d.from?' · '+d.from+' → '+d.rank:''));
-            if(personal && t==='skill.learned')add('skill',skillName(d.skill),d.why||'Erlernt',{skill:d.skill});
-            if(personal && t==='skill.evolved')add('skill',d.name,d.from_name+' → '+d.name,{skill:d.to,from:d.from_name});
+            if(personal && t==='skill.learned'){
+                const title=d.why||'Erlernt';
+                add('skill',skillName(d.skill),title,{skill:d.skill});
+                cite(d.skill,i+1,title);
+            }
+            if(personal && t==='skill.evolved'){
+                add('skill',d.name,d.from_name+' → '+d.name,{skill:d.to,from:d.from_name});
+                cite(d.to,i+1,d.from_name+' → '+skillName(d.to));
+            }
+            if(personal && t==='skill.progress' && d.to){
+                const title='P'+d.to.prof+' · '+d.to.pp+' PP';
+                const next=successor.get(d.skill);
+                if(next)cite(next,i+1,previous.get(next).name+' · '+title);
+                else cite(d.skill,i+1,title);
+            }
             if(personal && t==='passive.gained')add('skill',s.passive_defs?.[d.passive]?.name,'Passive Fähigkeit erhalten');
             if(t==='quest.status' && (d.taker==='pc'||s.quests?.[d.id]?.taker==='pc')){
                 const desc={active:'Auftrag angenommen',completed:'Auftrag abgeschlossen',failed:'Auftrag gescheitert',turned_in:'Auftrag abgegeben'}[d.to];
@@ -62,7 +85,7 @@ export function history({chat,content:c,state:s,historyEnd=chat.length}) {
     }
     const identity=id=>objects.get(id)||'i'+token(seed,id);
     const sold=new Set([...sales].map(identity));
-    return {rows,identity,progress,sold,seed};
+    return {rows,identity,previous,progress,sold,seed};
 }
 
 export function chapters({rows,sold},items) {

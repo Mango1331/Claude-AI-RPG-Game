@@ -25,6 +25,7 @@ function difference(parent, [title, a, b]) {
     parent.append(row);
 }
 function face(parent, f, api, inspect = false) {
+    for(const a of parent.getAnimations({subtree:true}))a.cancel();
     parent.innerHTML = rig(f);
     if (api.motion !== 'full' || globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     playRig(parent,'idle', f.kind === 'pc' ? 3500 : 4050);
@@ -299,6 +300,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
         update();
     }
     draw();
+    let timer;
     const receipt = api.memory?.lastTrade;
     if (receipt?.party === party) {
         const note = el('div','ct-receipt', (receipt.direction === 'sell' ? 'Verkauft  +' : 'Gekauft  −') + receipt.total_gold + ' Gold');
@@ -311,10 +313,14 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
                 stage.append(coin);
                 const x = receipt.direction === 'sell' ? -80 : 80;
                 coin.animate([{transform:'translate('+(-x)+'px,0)'},{transform:'translate(0,-70px)'},
-                    {transform:'translate('+x+'px,0)',opacity:0}],{duration:570,delay:j*65,fill:'backwards'}).finished.then(()=>coin.remove());
+                    {transform:'translate('+x+'px,0)',opacity:0}],{duration:570,delay:j*65,fill:'backwards'}).finished.then(()=>coin.remove(),()=>coin.remove());
             }
         }
-        setTimeout(() => note.remove(),2400);
+        timer=setTimeout(() => note.remove(),2400);
         delete api.memory.lastTrade;
     }
+    return ()=>{
+        clearTimeout(timer);
+        for(const a of stage.getAnimations({subtree:true}))a.cancel();
+    };
 }

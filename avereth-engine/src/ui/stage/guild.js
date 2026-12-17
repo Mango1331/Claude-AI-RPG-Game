@@ -329,6 +329,6 @@ function quests(root, api) {
 export function mountGuild(container, api) {
     const root = el('div', 'avs-guild');
     container.replaceChildren(root);
-    if (api.book === 'trade') mountTrade(root, api);
+    if (api.book === 'trade') return mountTrade(root, api);
     else quests(root, api);
 }

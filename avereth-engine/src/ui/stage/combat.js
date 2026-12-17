@@ -6,7 +6,7 @@ import {combatView,combatSkillInfo,preview} from '../model/combat_view.js';
 import {skillOf} from '../../content.js';
 import {bandRank} from '../model/combat_line.js';
 import {bridge,breathe,camera} from './continuity.js';
-import {battleArt} from './combat-art.js';
+import {actorLayer} from './actor-layer.js';
 import {portrait} from './portraits.js';
 export {playResult,combatResult} from './combat-motion.js';
 
@@ -134,7 +134,7 @@ function plan(a,cs,panel,projected,label) {
         panel.move && 'Bewegungsziel wählen',!a && 'Figur oder Fähigkeit wählen'].filter(Boolean);
     return `<div class="ac-plan" role="status"${warning?' data-warning':''}><b>Entwurf</b> ${esc(text.join('  ·  '))}</div>`;
 }
-function field(v,panel,api,cs,a,p) {
+function field(v,panel,api,cs,a,p,cast) {
     const c=cs.choice;
     const current=c.aim==='band'?c.reference:c.target;
     const impact=p?.status==='legal'?p.impact:null;
@@ -159,12 +159,12 @@ function field(v,panel,api,cs,a,p) {
         const art={id,label,kind:id==='pc'?'pc':actor?.kind==='creature'?'monster':'npc',side:role==='hostile'?'hostile':'ally'};
         if(id==='pc')art.role=actor.sheet?.class;
         const design=portrait(api.state,api.chat || [],art,api.content);
-        const {html:illustration,basis}=battleArt(design,api,list?'clear':api.battle);
+        const {basis}=cast.add(design);
         const reference=role==='hostile'?active.find(x=>x.id==='pc'):active.find(x=>x.role==='hostile');
         const left=f.x!=null && reference?.x!=null && reference.x!==f.x?f.x>reference.x:role==='hostile' || art.kind==='monster';
         const flip=!list && (left?-1:1)!==basis;
         const attrs=`data-avs-figure="${esc(id)}" data-continuity="${esc(id)}" data-role="${role}"${affected?' data-impact':''}${chosen?' data-chosen':''}${move?' data-step':''}`;
-        return button(attrs,`<span class="ac-art" aria-hidden="true"${flip?' data-flip':''}>${illustration}</span><span class="ac-caption"><b>${esc(label)}</b>
+        return button(attrs,`<span class="ac-art" aria-hidden="true"${flip?' data-flip':''}></span><span class="ac-caption"><b>${esc(label)}</b>
             ${f.awareness?perception(f.awareness):''}<small>${esc(tag)}</small>${list || !v.line || f.x==null?`<small>${esc(place)}</small>`:''}${health(f.pools?.hp)}
             ${flag?`<strong>${flag}</strong>`:''}</span>`,selectable?panel.move?move:chosen:null,!selectable || (api.planning ? !a?.skill || !cs.targets.some(t=>t.id===id) : api.blocked || cs.busy));
     }
@@ -176,7 +176,7 @@ function field(v,panel,api,cs,a,p) {
     }
     const lanes=[...grid].sort(([x],[y])=>typeof x==='number'?typeof y==='number'?x-y:-1:typeof y==='number'?1:bandRank(x)-bandRank(y));
     let last=null,tracks=0;
-    const slots=lanes.map(([x,people])=>{
+    const slots=list?[]:lanes.map(([x,people])=>{
         const f=people[0],exact=f.x!=null;
         const gap=exact && last!=null && x-last>1?`<span class="ac-gap" title="${x-last} Schritte zwischen den Plätzen">↔${x-last}</span>`:'';
         const empty=exact && last!=null?Math.min(3,Math.max(0,x-last-1)):0;
@@ -198,13 +198,13 @@ function field(v,panel,api,cs,a,p) {
     return `<div class="ac-board" tabindex="0" aria-label="${list?'Figurenliste':'Kampfplätze'}">${main}${past?`<div class="ac-past">${past}</div>`:''}</div>`;
 }
 
-export function renderCombat(container,api) {
+export function renderCombat(container,api,controls) {
     const {state,content,revision,composer}=api;
-    let cs=composer.stageState();
+    let cs=controls || composer.stageState();
     const previous=sessions.get(container);
     const panel=previous?.revision===revision?previous:{revision,origin:'pc',list:false};
     sessions.set(container,panel);
-    const v=combatView(state,revision,content,{relativeTo:panel.origin});
+    const v=combatView(state,revision,content,{relativeTo:panel.origin,menu:cs.view?.menu});
     const label=id=>v.figures.find(f=>f.id===id)?.label || 'Unbekannt';
     const notes=planningBar(api,cs,v);
     if(api.planning)cs={...cs,minor:null,choice:{...api.pencil.note,aim:'target'},draft:null,bands:[]};
@@ -219,13 +219,15 @@ export function renderCombat(container,api) {
     const root=document.createElement('section');
     root.className='avs-combat';
     root.setAttribute('aria-label','Kampfbühne');
-    root.innerHTML=header(v,panel)+(state.encounter?combatStrip(api.status):'')+field(v,panel,api,cs,a,p)+
+    const cast=actorLayer(container,['selection',api.motion,panel.list,activeWard(state)],api.look);
+    root.innerHTML=header(v,panel)+(state.encounter?combatStrip(api.status):'')+field(v,panel,api,cs,a,p,cast)+
         (notes || choices(a,cs,panel,label,api.blocked || cs.busy)+plan(a,cs,panel,p,label))+
         toolbar(cs.options,cs,panel,api);
     const classes=['.ac-board','.ac-order','.ac-aim','.ac-tabs','.ac-actions'];
     const offsets=classes.map(s=>container.querySelector(s)).map(e=>[e?.scrollLeft || 0,e?.scrollTop || 0]);
     const focused=container.contains(document.activeElement)?document.activeElement:null;
-    const prior=camera(container);
+    const prior=api.motion==='full'?camera(container):null;
+    cast.mount(root,'.ac-art');
     container.replaceChildren(root);
     classes.forEach((s,i)=>root.querySelector(s)?.scrollTo(...offsets[i]));
     if(activeWard(state))glint(root.querySelector('[data-avs-figure="pc"]'),api.motion);

@@ -165,6 +165,27 @@ export function rigStart(animations=[]) {
     return {transforms,phase,recoil};
 }
 
+// Clips contain only local transforms. Never retain nodes, actors, a receipt
+// or a start pose. Different skins can expose different joints, even for the
+// same skeleton, so compile a missing track lazily. Bound the working set.
+const clips=new Map();
+function clipFor(type,action,weapon,recipe,loop) {
+    const key=JSON.stringify([type,action,weapon,!!recipe.ready,!!recipe.loop,recipe.variant,recipe.peak]);
+    let clip=clips.get(key);
+    if(clip)clips.delete(key);
+    else {
+        const samples=poses(type,action,weapon,recipe), joints=new Map();
+        clip={samples,frames(name){
+            if(samples[0][name]==null)return null;
+            if(!joints.has(name))joints.set(name,framesOf(name,samples,loop,action));
+            return joints.get(name);
+        }};
+        if(clips.size>=48)clips.delete(clips.keys().next().value);
+    }
+    clips.set(key,clip);
+    return clip;
+}
+
 export function playRig(el,action,duration=1000,recipe={},start) {
     const svg=el?.matches('.avs-rig')?el:el?.querySelector('.avs-rig');
     if(!svg||!Number.isFinite(duration)||duration<=0)return [];
@@ -174,7 +195,7 @@ export function playRig(el,action,duration=1000,recipe={},start) {
     if(action==='rest')return [];
     const type=svg.dataset.rig,weapon=svg.dataset.stowed?'':equipment(type,svg.dataset.weapon);
     const loop=action==='idle'||!!recipe.loop&&['walk','run','sneak'].includes(action);
-    const samples=poses(type,action,weapon,recipe);
+    const clip=clipFor(type,action,weapon,recipe,loop);
     const options={duration,iterations:loop?Infinity:1,fill:action==='death'?'forwards':'none'};
     if(loop&&start?.phase)options.iterationStart=start.phase;
     const animations=[];
@@ -187,19 +208,19 @@ export function playRig(el,action,duration=1000,recipe={},start) {
                 [{opacity:1},{opacity:1,offset:.66},{opacity:0,offset:.68},{opacity:1,offset:.706},{opacity:1}],options));
             continue;
         }
-        if(samples[0][name]==null)continue;
-        let frames=framesOf(name,samples,loop,action);
+        let frames=clip.frames(name);
+        if(!frames)continue;
         const initial=!loop && start?.transforms?.get(node);
         if(initial) {
             // Enter the next gesture from the actual in-flight pose (e.g. a
             // stagger interrupted by collapse), leaving its accent untouched.
             // A hit already recoiled. Go straight into buckling knees
             // rather than playing a second recoil on a fatal blow.
-            const blend=action==='death'&&start.recoil?samples[2].at:
+            const blend=action==='death'&&start.recoil?clip.samples[2].at:
                 Math.min(115/duration,.10,(recipe.peak || .5)*.5);
             frames=[{...frames[0],transform:initial},...frames.filter(f=>f.offset>=blend)];
         }
-        if(!(name==='brace'&&samples[0].brace)&&frames.every(k=>k.transform===frames[0].transform&&k.opacity===frames[0].opacity))continue;
+        if(!(name==='brace'&&clip.samples[0].brace)&&frames.every(k=>k.transform===frames[0].transform&&k.opacity===frames[0].opacity))continue;
         const animation=node.animate(frames,options);
         tracks.set(animation,{node,frames,options,action});
         animations.push(animation);

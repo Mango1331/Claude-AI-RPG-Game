@@ -23,7 +23,7 @@ function button({label,glyph,run,title,disabled=false},dest) {
 }
 export function localActions(host,api,people){
     const {state:s,content}=api;
-    const travel=travelOptions(s,content);
+    const travel=api.routes || travelOptions(s,content);
     const tray=host.querySelector('.avs-doors');
     const draft=api.composer?.selected()?.selection;
     const quiet=sneakControl(draft?.stealth,api.blocked);
@@ -55,7 +55,12 @@ export function bindPeople(host,api,people) {
     const menu=host.querySelector('.avs-interact');
     let current=null;
     function hide(){
-        current?.setAttribute('aria-expanded','false');
+        if(!current)return;
+        resize.disconnect();
+        document.removeEventListener('pointerdown',outside,true);
+        document.removeEventListener('focusin',outside,true);
+        document.removeEventListener('keydown',escape,true);
+        current.setAttribute('aria-expanded','false');
         current=null;menu.hidden=true;menu.replaceChildren();
     }
     function outside(e){
@@ -100,6 +105,10 @@ export function bindPeople(host,api,people) {
         if(a.attack)add('Ziel markieren','fight',()=>api.action('attackTarget',id),api.blocked);
         add('Mehr …','chronicle',()=>api.open('people',id));
         menu.hidden=false;position();
+        resize.observe(host);
+        document.addEventListener('pointerdown',outside,true);
+        document.addEventListener('focusin',outside,true);
+        document.addEventListener('keydown',escape,true);
         menu.querySelector('button:enabled')?.focus({preventScroll:true});
     }
     host.querySelectorAll('[data-actor]').forEach((el,i)=>{
@@ -107,14 +116,5 @@ export function bindPeople(host,api,people) {
         el.onclick=()=>i?show(el,people[i-1]):api.open('character');
     });
     const resize=new ResizeObserver(position);
-    resize.observe(host);
-    document.addEventListener('pointerdown',outside,true);
-    document.addEventListener('focusin',outside,true);
-    document.addEventListener('keydown',escape,true);
-    return ()=>{
-        resize.disconnect();
-        document.removeEventListener('pointerdown',outside,true);
-        document.removeEventListener('focusin',outside,true);
-        document.removeEventListener('keydown',escape,true);
-    };
+    return hide;
 }

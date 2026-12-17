@@ -80,7 +80,7 @@ export function stageBusiness(scene,action) {
     }
     troupe.dataset.activity=action;
     next();
-    return {hero,cancel(){
+    return {current:()=>troupe.isConnected && hero.isConnected && (!partner || partner.isConnected),cancel(){
         clearTimeout(timer);
         for(const a of active)a.cancel();
         active.clear();

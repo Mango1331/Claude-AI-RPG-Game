@@ -123,6 +123,67 @@ async function afterRevision(h) {
         && loaded.last.mes === played.last.mes && loaded.last.swipe === played.last.swipe && !loaded.last.inactive && loaded.errors === 0 && loaded.verify === true;
     await u29AfterRevision(h);
     await u30AfterRevision(h);
+    await localPanelViews(h);
+}
+
+// Exercise the real ST renderer at the end of the disposable campaign. The command goes
+// through the regular send path. The short prose sample needs no battle or model call.
+async function localPanelViews({ page, base, send, idle, calls, checks, notes, getDriver, setDriver }) {
+    const n = calls.length;
+    const command = await page.evaluate(async base => {
+        const { foldChat } = await import(base + 'src/host.js');
+        const { previewOutfit } = await import(base + 'src/v4/native_actions.js');
+        const { loadContentPack } = await import(base + 'src/content.js');
+        const content = await loadContentPack(async x => (await fetch(base + 'content/' + x)).json());
+        const plan = previewOutfit(foldChat(SillyTavern.getContext().chat).state, content, [['weapon', null]]);
+        if (!plan.ok) throw new Error(plan.reason);
+        return plan.command;
+    }, base);
+    await send(command);
+    await idle();
+    const outfit = () => page.evaluate(command => {
+        const chat = SillyTavern.getContext().chat, id = chat.findLastIndex(m => m.is_user), m = chat[id];
+        const changes = m.extra.avereth.events.filter(e => e.t === 'item.equipped');
+        const shown = document.querySelector(`#chat .mes[mesid="${id}"] .mes_text`)?.textContent.trim();
+        return { shown, hidden: m.is_system && m.mes === command,
+            booked: changes.length === 1 && changes[0].d.slot === 'weapon' && changes[0].d.item === null };
+    }, command);
+    const before = await outfit();
+    const input = page.locator('#chat .mes[is_user="true"]').last();
+    await input.hover();
+    await input.locator('.mes_edit').click({ force:true });
+    await input.locator('.mes_edit_cancel').click({ force:true });
+    await idle();
+    const cancelled = await outfit();
+    notes.commentColors = await page.evaluate(async () => {
+        const c = SillyTavern.getContext(), classes = document.body.classList, active = classes.contains('avs-active');
+        const sample = { name:'Avereth System', is_system:true, is_user:false, send_date:new Date().toLocaleString(),
+            mes:'*The light fades.*\n\n```\n[SYSTEM // COMBAT]\n```', extra:{type:'comment', isSmallSys:false, avereth_panel:true, avereth_comment:true} };
+        const id = c.chat.push(sample) - 1;
+        try {
+            c.addOneMessage(sample);
+            await Promise.resolve(); // allow the normal row observer to mark the new comment
+            const row = document.querySelector(`#chat .mes[mesid="${id}"]`);
+            row.style.setProperty('--SmartThemeEmColor', '#222');
+            const em = row.querySelector('.mes_text em');
+            const prose = document.querySelector('#chat .mes[is_system="false"][is_user="false"] .mes_text');
+            return [false, true].map(stage => {
+                classes.toggle('avs-active', stage);
+                return { stage, comment: getComputedStyle(em).color, narration: getComputedStyle(prose).color };
+            });
+        } finally {
+            classes.toggle('avs-active', active);
+            c.chat.pop();
+            document.querySelector(`#chat .mes[mesid="${id}"]`)?.remove();
+        }
+    });
+    await getDriver().reload();
+    setDriver();
+    await idle();
+    const after = await outfit();
+    notes.outfit = { before, cancelled, after };
+    checks.outfitReceipt = [before, cancelled, after].every(x => x.hidden && x.booked && x.shown === 'Waffe abgelegt') && n === calls.length;
+    checks.commentProse = notes.commentColors.every(x => x.comment === x.narration);
 }
 
 // ------------------------------------------------------------------ User30 .289: short hooks

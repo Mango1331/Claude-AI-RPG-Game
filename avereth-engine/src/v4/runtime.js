@@ -32,7 +32,7 @@ import { localApproach } from './travel_continuation.js';
 // its greeting (host.js startOnGreeting).
 import {
     rec, setRec, foldChat, foldBlock, hasCampaign, hudSelectionLine, lastUserIndex, lastPlayerIndex, lastReplyIndex, startOnGreeting,
-    turnBlock, laterTurns, showPanel, syncSwipe, messageEvents, foldStats, inputRecordError, lastToldIndex,
+    turnBlock, laterTurns, showPanel, isOutfit, showOutfit, syncSwipe, messageEvents, foldStats, inputRecordError, lastToldIndex,
 } from '../host.js';
 import { negotiationReaction, playerTurn } from '../engine.js';
 import { travelTargetLines } from './movement.js';
@@ -1114,6 +1114,7 @@ function display(msg, content, before, reply, hud) {
 export function restoreStoredReply(chat, id, content, projection) {
     if (campaignSupport(chat)) return false; // a refused campaign stays untouched
     const msg = chat[id], r = rec(msg), recipe = r?.reply_view;
+    if (msg?.is_user) return showOutfit(msg, content);
     if (!recipe || r.panel || r.hud || !activeMessage(msg) || msg.avereth_unplayed || r.text_hash !== hash32(msg.mes)) return false;
     const before = projection.before(chat, id);
     if (before.errors.length) return false;
@@ -1652,6 +1653,7 @@ export function onSwipedV4(chat, id) {
 export function restoreEditedView(chat, id, content, hud = 'closed') {
     const msg = chat[id], r = rec(msg);
     if (!msg || !r) return;
+    if (isOutfit(msg)) { showOutfit(msg, content); return; }
     if (!activeMessage(msg)) {
         (msg.extra ??= {}).display_text = '[AVERETH · Inactive revision / inaktiver Verlauf]\n\n' + msg.mes;
     } else if (msg.avereth_unplayed && !msg.avereth_protected_edit && content) {

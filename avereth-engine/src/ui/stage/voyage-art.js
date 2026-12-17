@@ -197,12 +197,23 @@ function repeat(g,layer,shift,width,y=0) {
     for(let x=-(shift%tileWidth);x<width;x+=tileWidth)g.drawImage(layer,x,y);
 }
 
+// One most recent terrain set (at most three 1280 × 640 RGBA strips).
+// No actor, map or history references. Adjacent steps share the painted tiles.
+let terrain;
+function strips(under,city,moss,stairs){
+    const key=[under,city,moss,stairs].join('/');
+    if(terrain?.key!==key)terrain={key,layers:[
+        bank(under,city,moss,stairs),stairs?null:road(under,city),verge(under,city)
+    ]};
+    return terrain.layers;
+}
+
 export function paintTrail(canvas,plan,pan,ready) {
     // On the return route the colonnade and town colours come into view
     // against the distant skyline. The actual destination waits for the booking.
     const under=cave.includes(plan.mode),city=town.includes(plan.mode)||plan.mode==='return';
     const stairs=plan.mode==='stairs';
-    const layers=pan?[]:[bank(under,city,plan.root==='loc.mossback_warrens',stairs),stairs?null:road(under,city),verge(under,city)];
+    const layers=pan?[]:strips(under,city,plan.root==='loc.mossback_warrens',stairs);
     const g=canvas.getContext('2d');
     const names=vistas(plan),images=new Map();
     function load(i){

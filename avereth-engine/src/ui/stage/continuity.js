@@ -26,12 +26,17 @@ export function bridge(root,prior,api,ms=530){
     // the last result pose may start outside the narrower selection area.
     const fitted=fight && ![board,fight].some(el=>el.scrollLeft || el.scrollTop ||
         el.scrollWidth>el.clientWidth+1 || el.scrollHeight>el.clientHeight+1);
+    // Complete all geometry reads before starting any WAAPI transitions.
+    const moves=[];
     each(root,(svg,id,p)=>{
         const was=prior.get(id);
         if(!was || !svg.animate)return;
         const scale=was.height/p.height;
         const dx=(was.x-p.x)*(svg.getScreenCTM()?.a<0?-1:1),dy=was.y-p.y;
         if(Math.abs(dx)+Math.abs(dy)<2 && Math.abs(1-scale)<.02)return;
+        moves.push({svg,dx,dy,scale});
+    });
+    for(const {svg,dx,dy,scale} of moves){
         svg.style.transformOrigin='50% 100%';
         const animation=svg.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'},{transform:'none'}],
             {duration:ms/Math.sqrt(api.pace || 1),easing:'cubic-bezier(.33,.03,.18,1)'});
@@ -42,16 +47,45 @@ export function bridge(root,prior,api,ms=530){
                 if(turns.get(svg)===animation)svg.classList.remove('av-crossing');
             };
         }
-    });
+    }
 }
+// Limit ambient motion only. All booked actions retain their full tracks.
+export const idleEnsembleLimit=6;
+const idle=new WeakMap();
+export function retireActor(el){
+    turns.get(el)?.cancel();
+    for(const a of idle.get(el)?.animations || [])a.cancel();
+    idle.delete(el);
+}
+
+// Covering the live board with a result or journey must not run a second
+// set of joint animations. Keep the pose for a seamless return.
+export function restActors(root,covered){
+    for(const el of root.querySelectorAll('[data-continuity] .avs-rig')){
+        const tracks=idle.get(el);
+        if(!tracks || tracks.covered===covered)continue;
+        tracks.covered=covered;
+        for(const a of tracks.animations)covered?a.pause():a.play();
+    }
+}
+
 export function breathe(root,api){
     if(api.motion!=='full')return;
     let offset=0;
-    for(const el of root.querySelectorAll('[data-continuity] .avs-rig')){
-        if(el.closest('.avs-fallen,.ac-roster'))continue;
+    const rigs=root.querySelectorAll('[data-continuity] .avs-rig');
+    for(const el of rigs){
+        if(el.closest('.avs-fallen,.ac-roster') || (rigs.length>idleEnsembleLimit &&
+            el.closest('.ac-board') && !el.closest('[data-avs-figure="pc"],[data-chosen]'))){
+            retireActor(el);
+            continue;
+        }
         const period=3450+(offset%4)*287;
         const phase=(performance.now()+offset*827)%period;
-        for(const a of playRig(el,'idle',period,{ready:!!el.closest('.ac-board')}))a.currentTime=phase;
+        if(!idle.has(el)){
+            const animations=playRig(el,'idle',period,{ready:!!el.closest('.ac-board')});
+            for(const a of animations)a.currentTime=phase;
+            idle.set(el,{animations,covered:false});
+        }
         offset++;
     }
 }

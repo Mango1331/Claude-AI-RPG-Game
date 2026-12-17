@@ -51,6 +51,22 @@ function gainedItems(before, after, events, content) {
     });
 }
 
+// A use alone earns nothing here. Match the combat receipt to the folded
+// skill and keep the original threshold even when the gain crosses it.
+function fightProgress(player, encounterId, skills) {
+    const rows = new Map();
+    for (const { t, d } of player) {
+        if (t !== 'skill.progress' || !d.key?.startsWith(`fight:${encounterId}:`)) continue;
+        const { skill, name, from, to, need } = d;
+        const booked = skills?.[skill];
+        if (!booked || booked.prof !== to?.prof || booked.pp !== to?.pp || !name ||
+            ![need, from?.prof, from?.pp, to?.prof, to?.pp].every(Number.isInteger) ||
+            need <= 0 || from.pp < 0 || from.pp >= need || to.pp < 0 || to.pp >= need) continue;
+        rows.set(skill, { name, from, to, need });
+    }
+    return [...rows.values()];
+}
+
 export function rewardModel({ before, after, events = [] }, content) {
     const old = before?.entities?.pc?.sheet, sh = after?.entities?.pc?.sheet;
     if (!old || !sh || !events.length || after.entities.pc.status === 'dead') return null;
@@ -109,7 +125,8 @@ export function rewardModel({ before, after, events = [] }, content) {
         !registered && !learned.length && !offers && !transfer && !received && !loot) return null;
     const items = end || gold || loot || completed || received || registered ? gainedItems(before, after, events, content) : [];
     const special = items.find(o => o.special && o.effects) || items.find(o => o.special);
+    const progress = victory ? fightProgress(player, ended.id, sh.skills) : [];
     const hero = portrait(after, [], { id:'pc', kind:'pc', role:sh.class }, content);
     return { xp, gold, items, special, victory, boss, elite, hero, dungeon, completed, accepted, slip, learned, guild, registered, rank, offers, transfer, received,
-        levels, prior: old.level, free: sh.free_points || 0 };
+        progress, levels, prior: old.level, free: sh.free_points || 0 };
 }

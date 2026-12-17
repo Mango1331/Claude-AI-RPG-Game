@@ -1,6 +1,6 @@
 import {perception} from './awareness.js';
 import { chooseHero } from './look-panel.js';
-import { battleArt } from './combat-art.js';
+import { actorLayer } from './actor-layer.js';
 import { portrait } from './portraits.js';
 import { breathe } from './continuity.js';
 import { esc } from '../view/components.js';
@@ -10,8 +10,11 @@ import { rulesetOf, startClasses, starterPool, skillOf } from '../../content.js'
 import { icon } from './figures.js';
 import { gearSummary } from './rewards-model.js';
 
-export const titles={atlas:'Atlas',quests:'Aufträge',character:'Charakter',spellbook:'Spellbook',inventory:'Inventar',people:'Personen',trade:'Handel',chronicle:'Chronik',fight:'Kampf',party:'Gruppe',growth:'Entwicklung',options:'Bühnenbild'};
-export const nav=(keys)=>keys.map(k=>`<button type="button" data-avs-open="${k}" title="${titles[k]}" aria-label="${titles[k]}">${icon(k)}<span>${titles[k]}</span></button>`).join('');
+export const titles={atlas:'Atlas',quests:'Aufträge',character:'Charakter',spellbook:'Spellbook',inventory:'Inventar',people:'Personen',trade:'Handel',chronicle:'Archiv',fight:'Kampf',party:'Gruppe',growth:'Entwicklung',options:'Bühnenbild'};
+export const nav=(keys)=>keys.map(k=>{
+    const label=k==='chronicle'?'Archiv · Erzählungen und Wissen':titles[k];
+    return `<button type="button" data-avs-open="${k}" title="${label}" aria-label="${label}">${icon(k)}<span>${titles[k]}</span></button>`;
+}).join('');
 export function pools(m, state, content) {
     if(!m || m.creation)return '';
     const meter=(key,p)=>`<span class="avs-pool" data-pool="${key}"><span>${key}</span><i><b style="width:${Math.max(0,Math.min(100,100*p.v/p.max))||0}%"></b></i>${p.v}/${p.max}</span>`;
@@ -31,28 +34,39 @@ export function pools(m, state, content) {
       ${m.party.map(p=>`<button data-avs-open="party" class="avs-companion"><strong>${esc(p.label)}${p.here?'':' · zuletzt bekannt'}</strong>
       <span>${pool('HP',p.hp,p.max)}${pool('MP',p.mp,p.maxMp)}${pool('STA',p.sta,p.maxSta)}</span></button>`).join('')}`;
 }
+const layouts=new WeakMap();
 export function tableau(host,api,m){
     const s=api.state;
     const people=peopleModel(s,api.content).filter(p=>!p.dead && s.entities[p.id].status!=='expired')
         .sort((a,b)=>Number(b.hostile)-Number(a.hostile));
+    const cast=actorLayer(host,['tableau',api.motion,!!m.dead],api.look);
     function standing(a){
         const f=portrait(s,api.chat,a,api.content);
         if(a.kind==='pc' && api.gesture)f.stowed=true;
-        const {html,jointed}=battleArt(f,api);
+        const {jointed}=cast.add(f);
         const face=jointed && a.kind!=='pc'?' data-flip':'';
-        return `<span data-continuity="${esc(a.id)}"${face}>${html}</span>`;
+        return `<span data-continuity="${esc(a.id)}"${face}></span>`;
     }
     const actors=[{id:'pc',label:m.name,kind:'pc',role:m.cls},...people.slice(0,4)];
-    host.innerHTML=`<div class="avs-troupe">${actors.map((a,i)=>`<button data-actor="${i}" ${!i && m.dead?'class="avs-fallen"':''}>${standing(a)}<strong>${esc(a.label)}${a.role && String(a.label).toLowerCase()!==String(a.role).toLowerCase()?`<small>${esc(a.role)}</small>`:''}${a.hostile || a.kind==='creature' && a.actions?.attack ? perception(a.awareness):''}</strong></button>`).join('')}</div>
+    const layout=`<div class="avs-troupe">${actors.map((a,i)=>`<button data-actor="${i}" ${!i && m.dead?'class="avs-fallen"':''}>${standing(a)}<strong>${esc(a.label)}${a.role && String(a.label).toLowerCase()!==String(a.role).toLowerCase()?`<small>${esc(a.role)}</small>`:''}${a.hostile || a.kind==='creature' && a.actions?.attack ? perception(a.awareness):''}</strong></button>`).join('')}</div>
         <div class="avs-interact" role="group" hidden></div><div class="avs-doors"></div>
         <div class="avs-context">${m.dead?`<section class="avs-farewell" aria-label="Kampagnenende">
             <strong>${esc(m.name)} ist gefallen</strong>
             <p>Die Reise ist zu Ende. Im Chat kannst du einen früheren Stand öffnen oder ein neues Spiel beginnen.</p>
-            <button type="button" data-avs-open="chronicle">Chronik lesen</button>
+            <button type="button" data-avs-open="character" data-avs-focus="history">Chronik lesen</button>
             <button type="button" data-avs-history>Zum ST-Chat</button></section>`:`
         ${people.length?`<button data-avs-open="people">Anwesend · ${people.length}</button>`:''}
         <button data-avs-open="party">Gruppe</button><button data-avs-open="growth">Entwicklung</button>
         <button data-avs-rest>Rasten</button>`}</div>`;
+    if(layouts.get(host.firstElementChild)!==layout){
+        host.innerHTML=layout;
+        layouts.set(host.firstElementChild,layout);
+    }else{
+        const doors=host.querySelector('.avs-doors');
+        doors.replaceChildren();
+        doors.hidden=false;
+    }
+    cast.mount(host,'.avs-troupe [data-continuity]');
     // Narrow columns should compress the drawing against the floor, not float it halfway up.
     for(const svg of host.querySelectorAll('.avs-troupe .avs-rig'))svg.setAttribute('preserveAspectRatio','xMidYMax meet');
     if(m.dead){

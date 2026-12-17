@@ -248,7 +248,7 @@
 .avs-combat .ac-current .ac-mark {outline:1px solid var(--ac-mark);outline-offset:4px;box-shadow:0 1px 25px var(--ac-mark)}
 .avs-combat .ac-body {
     position:absolute;bottom:0;left:calc(-.4 * var(--ac-unit));width:calc(.8 * var(--ac-unit));height:var(--ac-unit);
-    transform-origin:50% 97%;filter:drop-shadow(0 8px 6px #0009);
+    transform-origin:50% 97%;
 }
 .avs-combat .ac-facing {height:100%;width:100%;display:flex;align-items:end;justify-content:center}
 .avs-combat .ac-facing svg {height:100%;width:auto;max-width:100%;display:block;flex:none}
@@ -297,7 +297,7 @@
 .avs-combat.ac-results[data-battle=clear] .ac-number {font:700 clamp(32px,5.1cqw,56px)/1 AvText,sans-serif}
 .avs-combat.ac-results[data-battle=clear] .ac-cinema {background:linear-gradient(#050c15d1,#08182b83,#081422d8)}
 .avs-combat.ac-results[data-battle=clear] .ac-arena:before {display:none}
-.avs-combat.ac-results[data-battle=flash] .ac-current .ac-body {filter:drop-shadow(0 0 11px #ffd48388) drop-shadow(0 8px 6px #0009)}
+.avs-combat.ac-results[data-battle=flash] .ac-current .ac-body {filter:drop-shadow(0 0 11px #ffd48388)}
 @container arena (height < 420px) {
     .avs-combat .ac-arena {inset:32px 0 44px}
     .avs-combat .ac-controls {padding:2px 6px}

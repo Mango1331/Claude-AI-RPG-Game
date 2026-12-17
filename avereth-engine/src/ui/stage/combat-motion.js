@@ -1,3 +1,5 @@
+import {playbackOptions} from './scene-model.js';
+import {stageClock} from './animation-clock.js';
 import {battleScore,combatResult} from './combat-timeline.js';
 import {bridge,camera} from './continuity.js';
 import {phaseAt} from './combat-recipes.js';
@@ -18,7 +20,7 @@ function caption(b,result) {
  * On cancellation (revision, chat swap, leaving the stage) discard rather than
  * complete. A voluntary skip and motion off still hand off to the reward view. */
 export function playResult(overlay,api) {
-    return playSequence(overlay,api,combatResult(api));
+    return playSequence(overlay,playbackOptions(api),combatResult(api));
 }
 
 // Also used by the offline gallery on already projected, visible receipts.
@@ -79,7 +81,7 @@ export function playSequence(overlay,api,result,arrange){
         cinema.style.top=Math.max(0,box.top-parent.top)+'px';
     }
     function stop() {
-        cancelAnimationFrame(frame);
+        stageClock.cancel(frame);
         observer?.disconnect();
         scene?.remove();
         scene=null;
@@ -87,7 +89,7 @@ export function playSequence(overlay,api,result,arrange){
     }
     function finish() {
         if(done || cancelled)return;
-        const prior=camera(cinema);
+        const prior=!document.hidden && api.motion==='full'?camera(cinema):null;
         done=true;stop();cinema.remove();
         if(body)bridge(body,prior,api,660);
         const end=entries.find(e=>e.kind==='end');
@@ -101,6 +103,7 @@ export function playSequence(overlay,api,result,arrange){
         root.remove();
     }
     const skipScene=()=>{if(!done)api.silence?.();finish();};
+    cleanup.finish=skipScene;
     skip.onclick=skipScene;
     details.ontoggle=()=>{if(details.open)skipScene();};
     if(api.motion==='off'){finish();return cleanup;}
@@ -145,7 +148,7 @@ export function playSequence(overlay,api,result,arrange){
             elapsed=0;
             begin();
         }
-        frame=requestAnimationFrame(advance);
+        frame=stageClock.request(advance);
     }
     function advance(now) {
         try {tick(now);} catch(error) {

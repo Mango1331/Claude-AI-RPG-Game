@@ -72,7 +72,12 @@ test('Bühne · Bücher, Teilstapel, Kartenkamera und Spielende im Browser',{
             if(book==='end'){
                 const state=structuredClone(city.state);
                 state.entities.pc.status='dead';
-                return tableau(host,{...api,state,chat:city.chat,art:()=>''},{dead:true,name:'Alaric',cls:'Warrior'});
+                const fallen={...api,state,chat:city.chat,art:()=>''};
+                tableau(host,fallen,{dead:true,name:'Alaric',cls:'Warrior'});
+                for(const button of host.querySelectorAll('[data-avs-open]'))button.onclick=()=>{
+                    close=mountBook(host,{...fallen,book:button.dataset.avsOpen,focus:button.dataset.avsFocus});
+                };
+                return;
             }
             if(book==='world'||book==='rooms'){
                 if(book==='rooms')api.placeId=vault.state.scene.at;
@@ -127,5 +132,13 @@ test('Bühne · Bücher, Teilstapel, Kartenkamera und Spielende im Browser',{
     assert.equal(await page.locator('[data-avs-rest]').count(),0);
     await page.locator('[data-avs-history]').click();
     assert.deepEqual((await log()).slice(2),[['chat']]);
+    await page.getByRole('button',{name:'Chronik lesen'}).click();
+    assert.deepEqual(await page.locator('.sagaPage .sections button[aria-pressed=true]').allTextContents(),['Chronik']);
+    const illustration=await page.locator('.sagaStage .actor').elementHandle();
+    await page.locator('[data-search=history]').fill('Mage');
+    assert.ok(await illustration.evaluate(el=>el.isConnected),'filter keeps current illustration');
+    assert.deepEqual((await log()).slice(2),[['chat']]);
+    await show('chronicle');
+    assert.deepEqual(await page.locator('.bb-tabs button').allTextContents(),['Erzählungen','Wissen']);
     assert.deepEqual(errors,[]);
 });

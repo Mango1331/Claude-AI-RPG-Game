@@ -1,3 +1,4 @@
+import {stageClock} from '../animation-clock.js';
 import {geometry} from '../../../v4/routes.js';
 // The animation consumes a route. It never writes to the game clock.
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -129,7 +130,7 @@ export function followRoad(svg,route,model,started){
     let frame,last=-Infinity;
     function tick(now){
         if(!svg.isConnected)return;
-        if(!route.stopped)frame=requestAnimationFrame(tick);
+        if(!route.stopped)frame=stageClock.request(tick);
         if(!route.stopped && (now-last<32 || document.hidden))return;
         last=now;
         const {scale,dx,dy,x,y,angle,i}=camera((now-started)/1000);
@@ -140,5 +141,5 @@ export function followRoad(svg,route,model,started){
         wake.setAttribute('d','M'+through.join(' ')+' '+[(x-dx)/scale,(y-dy)/scale]);
     }
     tick(performance.now());
-    return ()=>cancelAnimationFrame(frame);
+    return ()=>stageClock.cancel(frame);
 }

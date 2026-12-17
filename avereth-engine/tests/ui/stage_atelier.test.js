@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {loadProductContent} from '../helpers.js';
-import {foldChat,messageEvents,rec} from '../../src/host.js';
+import {foldChat,messageEvents,projectPromptHistory,rec,turnBlock} from '../../src/host.js';
 import {nativeAction,previewOutfit} from '../../src/v4/native_actions.js';
-import {prepareGenerationAsync} from '../../src/v4/runtime.js';
+import {prepareGenerationAsync,restoreStoredReply} from '../../src/v4/runtime.js';
 import {deriveCharacter} from '../../src/derived.js';
 import {applyEvent} from '../../src/state.js';
 import {atelierModel} from '../../src/ui/stage/atelier/model.js';
@@ -35,6 +35,26 @@ test('Atelier · one receipt for two slots, identical preview and replay, no pla
     const events=messageEvents(own);
     assert.deepEqual(events.filter(e=>e.t==='item.equipped').map(e=>e.d.slot),['weapon','armor']);
     assert.ok(events.every(e=>['item.equipped','object.moved','item.changed'].includes(e.t)));
+    // The local host hides this command. Even a prompt copy taken before the flag
+    // was set must only hear the engine's net change on the next told turn.
+    const next={is_user:true,mes:'I wait.'};
+    const prompt=[{...own},next];
+    projectPromptHistory(prompt,{keepTurns:0});
+    assert.deepEqual(prompt,[next]);
+    own.is_system=true;
+    const told=turnBlock([...messages,next],messages.length,content).context.text;
+    assert.match(told,/OUTFIT CHANGE .*weapon → Starter Arcane Staff, armor → empty/);
+    assert.doesNotMatch(told,/#outfit/i);
+    const record=structuredClone(rec(own));
+    assert.equal(restoreStoredReply([own],0,content),true);
+    assert.match(own.extra.display_text,/Waffe.*Starter Arcane Staff.*Rüstung.*abgelegt/);
+    assert.equal(own.mes,both.command);
+    assert.deepEqual(rec(own),record);
+    const loaded=JSON.parse(JSON.stringify(own));
+    assert.equal(restoreStoredReply([loaded],0,content),false);
+    delete loaded.extra.display_text;
+    assert.equal(restoreStoredReply([loaded],0,content),true);
+    assert.equal(loaded.extra.display_text,own.extra.display_text);
     const after=foldChat(JSON.parse(JSON.stringify(messages)));
     assert.deepEqual(after.errors,[]);
     const sheet=after.state.entities.pc.sheet;
@@ -44,6 +64,28 @@ test('Atelier · one receipt for two slots, identical preview and replay, no pla
     assert.deepEqual(nativeAction(after.state,content,own.mes,1).events,[]);
     assert.equal(after.state.turn,original.turn);
     assert.deepEqual(after.state.clock,original.clock);
+});
+
+test('Outfit · only a matching, active booking can name the new equipment',()=>{
+    const m={is_user:true,mes:'#outfit %00',extra:{}};
+    const events=[{t:'item.equipped',d:{id:'pc',slot:'weapon',item:{name:'Orb <F> & Flame'}}}];
+    const refresh=()=>{restoreStoredReply([m],0,content);return m.extra.display_text;};
+    assert.equal(refresh(),'Ausrüstung wechseln');
+    m.extra.avereth={input_hash:hash32(m.mes),command:{},events:[]};
+    assert.equal(refresh(),'Ausrüstung unverändert');
+    rec(m).events=events;
+    assert.match(refresh(),/Orb &lt;F&gt; &amp; Flame/);
+    m.avereth_inactive=true;
+    assert.match(refresh(),/inaktiver Verlauf/);
+    delete m.avereth_inactive;
+    m.avereth_unplayed=true;
+    assert.match(refresh(),/noch nicht ausgeführt/);
+    delete m.avereth_unplayed;
+    m.mes='#outfit %01';
+    assert.doesNotMatch(refresh(),/Orb|#outfit/);
+    const prose={is_user:true,mes:'I read #outfit aloud.'};
+    assert.equal(restoreStoredReply([prose],0,content),false);
+    assert.equal(prose.extra,undefined);
 });
 
 test('M6 · a confirmation belongs to the turn that produced the preview', () => {
@@ -94,6 +136,11 @@ test('Atelier · actual evolution, proficiency, guild membership and passive eff
     const evolved=m.skills.find(x=>x.was==='Flame Lance');
     assert.equal(evolved.prof,5);
     assert.equal(evolved.name,'Ascendant Flame Lance');
+    assert.deepEqual(evolved.history,[
+        {n:27,title:'Flame Lance · P5 · 0 PP'},
+        {n:84,title:'Flame Lance → Ascendant Flame Lance'}
+    ]);
+    assert.deepEqual(m.skills.find(s=>s.id==='mage.basic_attack').history,[]);
     assert.ok(m.book.flatMap(b=>b.rows).some(e=>e.skill===evolved.id&&e.from===evolved.was));
     assert.equal(m.passives.length,1);
     assert.deepEqual(m.project({armor:null}).sheet.passives,sh.passives);

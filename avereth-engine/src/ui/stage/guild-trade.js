@@ -248,6 +248,7 @@ export function mountTrade(root, api) {
     root.append(bar, notes, page);
     const paths = el('select', 'ct-paths');
     paths.setAttribute('aria-label','Handelswege');
+    let stopCounter;
     function show() {
         const party = select.value;
         const offers = party ? localOffers(s, party) : [];
@@ -272,6 +273,7 @@ export function mountTrade(root, api) {
         const previous = memory.party === party && choices.find(([source]) => key(source) === memory.choice);
         const current = previous ? previous[0] : fallback;
         function pick(source) {
+            stopCounter?.();stopCounter=null;
             memory.party = party;
             memory.choice = key(source);
             root.classList.toggle('ct-active',source === 'counter');
@@ -285,7 +287,7 @@ export function mountTrade(root, api) {
                     pick(next);
                 };
                 paths.onchange = () => change(choices[+paths.value][0]);
-                mountCounter(api,stamp,page,party,counters,change);
+                stopCounter=mountCounter(api,stamp,page,party,counters,change);
             }
             else if (source === 'far' && far.length) elsewhere(api, page, far);
             else if (source === 'cards') payments(api, page, cards);
@@ -301,4 +303,5 @@ export function mountTrade(root, api) {
     }
     select.addEventListener('change', show);
     show();
+    return ()=>stopCounter?.();
 }

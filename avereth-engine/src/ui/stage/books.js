@@ -39,7 +39,7 @@ function showPage(container, api, saved) {
         root.textContent = 'Das Buch öffnet sich nach der Charaktererstellung.';
         return { view: () => null, destroy: () => root.remove() };
     }
-    const ui = { tab: '', search: '', offset: 0, selected: null, qty: 1, picks: {}, invites: new Set(), ...saved?.ui };
+    const ui = { tab: '', search: '', offset: 0, selected: null, qty: 1, invites: new Set(), ...saved?.ui };
     let closed = false, inFlight = false, answer = null, handlers = [];
     const locked = api.blocked || pc.dead;
     const entries = ['people', 'chronicle'].includes(book) ? journal(s, c) : [];
@@ -113,8 +113,8 @@ function showPage(container, api, saved) {
             render('tab-' + key, true);
         }, { current: ui.tab === key, key: 'tab-' + key })).join('')}</nav>`;
     }
-    function split(index, detail, style = '') {
-        return `<div class="bb-spread ${style}"><div class="bb-index" tabindex="0">${index}</div>
+    function split(index, detail) {
+        return `<div class="bb-spread"><div class="bb-index" tabindex="0">${index}</div>
             <div class="bb-leaf" tabindex="0">${detail}</div></div>`;
     }
     const note = text => text ? `<p class="bb-note">${esc(text)}</p>` : '';
@@ -191,8 +191,6 @@ function showPage(container, api, saved) {
             const focus = root.contains(active) ? active.dataset.bkey : null;
             return {
                 ui: { ...ui, selected: null, restore: keyOf(ui.selected) },
-                free: model.growth?.free,
-                stats: model.growth && Object.fromEntries(model.growth.stats.map(r => [r.key, r.value])),
                 scroll: [...root.querySelectorAll(scrollables)].map(el => el.scrollTop),
                 focus: focus?.startsWith('entry-') ? null : focus,
                 caret: focus === 'search' ? [active.selectionStart, active.selectionEnd] : null,

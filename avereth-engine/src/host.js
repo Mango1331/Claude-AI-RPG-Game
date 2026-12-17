@@ -1,5 +1,6 @@
 import { activeMessage } from './v4/revisions.js';
 import { actionInputHash, actionInputOf } from './action_input.js';
+import { outfitSummary } from './ui/model/outfit.js';
 // Host adapter: maps the engine onto a chat transcript — an array of messages {mes, is_user, is_system, extra,
 // swipes, swipe_id, swipe_info} as SillyTavern stores them. It mutates only the message objects it is given, so the
 // same code runs in the browser (index.js) and in the Node tests (swipe / regenerate / delete / edit scenarios).
@@ -445,6 +446,23 @@ export function startOnGreeting(chat, id, content, { seed, xpMultiplier } = {}) 
 
 const displayEsc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+export const isOutfit = (msg) => msg?.is_user && /^\s*#outfit\b[^#]*$/i.test(msg.mes);
+
+/** Project the host's visible line without decoding the request or changing the input hash.
+ * The host may first render the request before the interceptor has booked anything. */
+export function showOutfit(msg, content) {
+    if (!isOutfit(msg)) return false;
+    const r = rec(msg);
+    let text = 'Ausrüstung wechseln';
+    if (!activeMessage(msg)) text = '[AVERETH · Inactive revision / inaktiver Verlauf]\n\n' + text;
+    else if (msg.avereth_unplayed) text += ' · noch nicht ausgeführt';
+    else if (r?.command && r.input_hash === hash32(msg.mes))
+        text = displayEsc(outfitSummary(messageEvents(msg), content));
+    if (msg.extra?.display_text === text) return false;
+    (msg.extra ??= {}).display_text = text;
+    return true;
+}
+
 /**
  * Patch 10A: the full panel stays in the message record; the player sees useful mechanics
  * and actionable failures, not ordinary internal bookkeeping rejections.
@@ -565,7 +583,8 @@ export function projectPromptHistory(messages, { keepTurns = 4, currentInput = n
         // ST snapshots top-level fields before our interceptor books a regenerated edited
         // input. Its shallow copy shares extra with that player row; use the booked revision.
         const unplayed = m?.avereth_unplayed && !(currentInput?.extra && m.extra === currentInput.extra && !currentInput.avereth_unplayed);
-        if (!activeMessage(m) || unplayed || refused.has(i) || m?.is_system && m.extra?.avereth_notice_for!=null && (refused.has(i-1) || refused.has(m.extra.avereth_notice_for))) {
+        // A host snapshot can predate the system flag. The net gear change already travels via outfitChange.
+        if (!activeMessage(m) || unplayed || isOutfit(m) || refused.has(i) || m?.is_system && m.extra?.avereth_notice_for!=null && (refused.has(i-1) || refused.has(m.extra.avereth_notice_for))) {
             messages.splice(i,1); removed++;
         }
     }

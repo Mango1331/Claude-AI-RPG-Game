@@ -158,7 +158,6 @@ export function scribe({root,action,escape,hint,pressed,select,search,modal,rig,
     }
     return {init,left,right,command,mark,details,
         filter:(f,v)=>{if(f==='theme')cat=v;else query=v},
-        title:()=>state.book[chapter].title,
         locate:v=>{const el=root.querySelector('[data-a="entry:'+v+'"]');el?.scrollIntoView({block:'nearest'});el?.focus({preventScroll:true})}
     };
 }

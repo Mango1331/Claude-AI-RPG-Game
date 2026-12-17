@@ -189,6 +189,6 @@ export function chronicleBook({ model, entries, tabs, ui, title, browse }) {
     if (ui.tab === 'knowledge') return nav + browse(entries, x => excerpt(x.text), x => x.stance + ' · ' + x.when,
         x => title(x.stance, x.when || 'Aufzeichnung') + '<p>' + esc(x.text) + '</p>', { terms: x => x.text, empty: 'Keine Einträge im Wissensbuch.' });
     return nav + browse(model.pages, x => 'Eintrag ' + x.number, x => excerpt(x.text),
-        x => title('Chronik', 'Eintrag ' + x.number) + `<div class="bb-story">${esc(x.text)}</div>`,
+        x => title('Erzählungen', 'Eintrag ' + x.number) + `<div class="bb-story">${esc(x.text)}</div>`,
         { terms: x => x.text, empty: 'Noch keine abgeschlossenen Erzählungen.' });
 }

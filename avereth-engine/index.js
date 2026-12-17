@@ -13,7 +13,7 @@ import { actionStatusView } from './src/action_status.js';
 //   * Lore Bridge           -> the current realm and location as World Info scan text (never part of the prompt), so
 //                              the narrator card's lorebook (lorebook/, docs/LOREBOOK.md) activates the right entries
 import { loadContentPack } from './src/content.js';
-import { foldBlock, ensureCampaign, hasCampaign, hasStoredCampaign, projectPromptHistory, messageEvents, lastPlayerIndex, lastReplyIndex, showPanel, rec, setRec } from './src/host.js';
+import { foldBlock, ensureCampaign, hasCampaign, hasStoredCampaign, projectPromptHistory, messageEvents, lastPlayerIndex, lastReplyIndex, showPanel, isOutfit, showOutfit, rec, setRec } from './src/host.js';
 import { RECORD_V4, prepareGenerationAsync, commentRound, processReplyAny, runExtraction, applyExtraction, pendingExtraction, reopenExtraction, rereadableReply, campaignRuntime, campaignSupport, onEditedV4, onSwipedV4, restoreStoredReply, refreshRevisionDisplay, restoreEditedView, perfSummary } from './src/v4/runtime.js';
 import { commentedPanel } from './src/v4/combat_director.js';
 import { createNarratorRecovery, narratorProviderResponse, providerResponseError } from './src/v4/narrator_recovery.js';
@@ -139,12 +139,6 @@ function actionView() {
         incomplete:incomplete(latestReply(ctx())),worldPending:!!open,worldIncomplete:hasCampaign(ctx().chat) && rereadableReply(ctx().chat)>=0,phase:actionStatus});
 }
 function refreshActionStatus() {
-    const node=document.getElementById('avereth-action-status');
-    if (node) {
-        const view = actionView();
-        node.textContent = view.text;
-        node.dataset.blocked = String(view.blocked);
-    }
     actionComposer?.updateStatus();
 }
 function providerKey() {
@@ -514,6 +508,7 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
             // the command line is UI, not story: hide it from future prompts (like /hide) and answer as a System panel
             c.chat[r.index].is_system = true;
             document.querySelector(`#chat .mes[mesid="${r.index}"]`)?.setAttribute('is_system', 'true');
+            if (showOutfit(c.chat[r.index], content)) rerender(c, r.index);
             if(!type || type==='normal')stage?.book(c.chat,r.index);
             // Kampfregie: the commentary is asked while the stage plays the round (the composer waits for it, at most
             // COMMENT_TIMEOUT_MS); its failure leaves the receipt alone (runtime.js commentRound)
@@ -642,6 +637,7 @@ async function onMessageReceived(messageId, type) {
     const c = ctx();
     const chat = c.chat; // stable origin, even if getContext() later points at another chat
     const chatId = hostChatKey(c);
+    const leave=stage?.accept(chat,Number(messageId));
     try {
         if (unsupported(chat)) { renderDebug(); return; }
         const processor = c.streamingProcessor, owner = streamOwners.get(processor);
@@ -707,7 +703,7 @@ async function onMessageReceived(messageId, type) {
     } catch (err) {
         console.error('[Avereth] reply processing failed', err);
         toastr.error(`Avereth Engine: ${err.message}`);
-    }
+    } finally { leave?.(); }
 }
 
 /** A world extraction cut off by a reload or a chat switch: the latest reply asks again. */
@@ -729,7 +725,15 @@ function clearRevisionContext() {
 const updatedEdits = new WeakMap();
 async function onNativeEditRendered(messageId) {
     const c = ctx(), id = Number(messageId), msg = c.chat[id];
-    if (!msg || updatedEdits.get(msg) !== generationRequest) return;
+    // Cancel also renders the raw command and emits MESSAGE_UPDATED, without MESSAGE_EDITED.
+    // Re-project only the current row. A cancellation never needs a new save.
+    if (!msg || updatedEdits.get(msg) !== generationRequest) {
+        if (isOutfit(msg) && settings().enabled && playable(c.chat)) {
+            showOutfit(msg, content);
+            rerender(c, id);
+        }
+        return;
+    }
     updatedEdits.delete(msg);
     const before = msg.extra?.display_text;
     if (!before) restoreEditedView(c.chat,id,content,hudMode(settings()));
@@ -1068,18 +1072,22 @@ function runBackground(chatChanged) {
     const c = ctx();
     const ev = c.eventTypes || c.event_types;
     const chatElement = document.querySelector('#chat');
-    function restoreRow(id) {
-        const now = ctx();
-        if (settings().enabled && content && playable(now.chat) && restoreStoredReply(now.chat, id, content, projection)) rerender(now, id);
+    function restoreRow(id, row = chatElement?.querySelector(`.mes[mesid="${id}"]`)) {
+        const now = ctx(), msg = now.chat[id], active = settings().enabled && content && playable(now.chat);
+        // Also mark saved comments and clear the marker when ST reuses a row on swipe.
+        row?.classList.toggle('avereth-comment', !!(active && msg?.is_system && !msg.is_user && msg.extra?.avereth_comment));
+        if (!active) return;
+        if (isOutfit(msg) && ev.MESSAGE_UPDATED) c.eventSource.makeLast?.(ev.MESSAGE_UPDATED, onNativeEditRendered);
+        if (restoreStoredReply(now.chat, id, content, projection)) rerender(now, id);
     }
     function restoreVisible() {
-        for (const row of chatElement?.querySelectorAll('.mes[mesid]') || []) restoreRow(Number(row.getAttribute('mesid')));
+        for (const row of chatElement?.querySelectorAll('.mes[mesid]') || []) restoreRow(Number(row.getAttribute('mesid')), row);
     }
     // ST prepends older rows when the player opens more history. Restoring only the new
     // elements avoids replaying the transcript whenever a message body is reformatted.
     if (chatElement) new MutationObserver(changes => {
         for (const change of changes) for (const node of change.addedNodes)
-            if (node.matches?.('.mes[mesid]')) restoreRow(Number(node.getAttribute('mesid')));
+            if (node.matches?.('.mes[mesid]')) restoreRow(Number(node.getAttribute('mesid')), node);
     }).observe(chatElement, {childList:true});
     restoreVisible();
     installDraftActions(document);
@@ -1171,7 +1179,11 @@ function runBackground(chatChanged) {
             planning:()=>!!worldJobs.currentJob() && !requestControl.blocked(providerKey()),
             phase:generating=>{
                 if(worldJobs.currentJob())return 'Weltabgleich läuft';
-                if(!generating)return null;
+                if(!generating){
+                    const c=ctx(),processor=c.streamingProcessor,owner=streamOwners.get(processor);
+                    return processor?.isFinished && !processor.isStopped && !processor.abortController.signal.aborted &&
+                        owner && !owner.handled && streamReply(owner,c,generationRequest) ? 'Erzählung wird übernommen' : null;
+                }
                 if(worldOpen())return 'Weltabgleich steht aus';
                 if(narrationStart)return 'Erzählung läuft';
                 return actionStatus==='Aktion wird aufgelöst'?actionStatus:'Zug wird vorbereitet';

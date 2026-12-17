@@ -48,3 +48,70 @@ test('An earlier skip cannot end the next trade presentation',()=>{
     s.start(chat,1);commit('trade.accept');s.update(api,'N');old();s.update(api,'X');
     assert.deepEqual(sequence,['travel','N','cancel','trade','N','X']);
 });
+
+test('A receipt bridges the native stop → save → world-job gap only for this reply',()=>{
+    for(const mode of ['complete','error','swipe','replace','partial','edit','skip']){
+        const {screen:s,chat,commit,api,sequence,close}=setup();
+        s.start(chat,1);commit();s.update(api,'N');
+        const reply={mes:'Erzählung',swipe_id:0};
+        chat.push(reply);
+        const leave=s.accept(chat,2);
+        s.update(api,null);
+        assert.ok(s.plan(),mode);
+        assert.equal(sequence.includes('cancel'),false);
+        if(mode==='swipe')reply.swipe_id++;
+        if(mode==='replace')chat[2]={...reply};
+        if(mode==='skip')close()();
+        if(mode==='error')leave();
+        s.update(api,mode==='error'?null:'X');
+        leave();
+        const row={events:['verified'],extraction:{status:'applied',partial:mode==='partial'}};
+        s.end(chat,2,row);
+        if(mode==='edit')reply.mes='Andere Revision';
+        s.update(api,null);
+        assert.equal(sequence.filter(x=>x==='end').length,mode==='complete'?1:0,mode);
+    }
+});
+
+import {animationClock} from '../../src/ui/stage/animation-clock.js';
+import {sceneModel,playbackOptions} from '../../src/ui/stage/scene-model.js';
+
+test('Shared clock drains one batch, honours same-frame disposal and sleeps while hidden',()=>{
+    const frames=new Map(), listeners=new Set(), ticks=[];
+    let next=0;
+    const doc={hidden:false,addEventListener:(_,fn)=>listeners.add(fn),removeEventListener:(_,fn)=>listeners.delete(fn)};
+    const clock=animationClock({document:doc,requestAnimationFrame:fn=>{frames.set(++next,fn);return next;},
+        cancelAnimationFrame:id=>frames.delete(id)});
+    const frame=at=>{
+        assert.equal(frames.size,1);
+        const run=frames.get(next); frames.delete(next);run(at);
+    };
+    const hide=flag=>{doc.hidden=flag;listeners.forEach(fn=>fn());};
+    clock.request(t=>{ticks.push(t);clock.cancel(b);clock.request(t=>ticks.push(t));});
+    const b=clock.request(()=>ticks.push('cancelled callback'));
+    clock.request(t=>ticks.push(t));
+    frame(16);
+    hide(true);assert.equal(frames.size,0);
+    clock.request(t=>ticks.push(t));
+    assert.equal(frames.size,0);
+    hide(false);frame(6400);
+    assert.deepEqual(ticks,[16,16,6400,6400]);
+    assert.equal(frames.size,0);
+    assert.equal(listeners.size,0);
+    const id=clock.request(()=>{});clock.cancel(id);
+    assert.equal(frames.size+listeners.size,0);
+});
+
+test('Presentation isolates the playback and only invalidates a scene for relevant controls',()=>{
+    const args={mode:'story',controls:{busy:false},motion:'full',combatReady:true};
+    const base=sceneModel(args);
+    assert.equal(base.kind,'tableau');
+    assert.deepEqual(sceneModel({...args,controls:{...args.controls,choice:{target:'unused'}}}),base);
+    assert.notEqual(sceneModel({...args,gesture:'study'}).key,base.key);
+    const active={...args,encounter:{id:'e'}};
+    assert.equal(sceneModel(active).kind,'combat');
+    assert.equal(sceneModel({...active,dead:true}).kind,'tableau');
+    const view=playbackOptions({...args,chat:[],state:{},action:()=>{},composer:{},receipt:{}});
+    assert.equal(view.motion,'full');
+    for(const key of ['chat','state','action','composer','receipt'])assert.equal(key in view,false);
+});

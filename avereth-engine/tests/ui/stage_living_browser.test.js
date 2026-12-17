@@ -83,8 +83,22 @@ test('299 · gate, jointed party, skip, map modes, local hiding and atlas neighb
     assert.match(await p.innerText('.ap-chart'),/Kronstraße · simuliert/);
     await p.waitForFunction(([a,b])=>document.querySelector('.ap-land')?.getAttribute('transform')!==a &&
         document.querySelector('.ap-arrow')?.getAttribute('transform')!==b,[camera,marker]);
+    // ST hides Stop and saves the reply before starting extraction. Even with
+    // multiple browser paints between them, the exact same journey must remain.
+    assert.deepEqual(await p.evaluate(async()=>{
+        const {stage,chat,change}=probe,route=document.querySelector('.avv-journey');
+        const i=chat.push({mes:'Die Straße',swipe_id:0})-1;
+        const leave=stage.accept(chat,i);
+        const paint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        change('');await paint();
+        const held=route.isConnected && !route.dataset.result;
+        change('Weltabgleich läuft');leave();await paint();
+        const resumed=route.isConnected && !route.dataset.result;
+        return [held,resumed];
+    }),[true,true]);
     await p.click('.avv-skip');
     await p.waitForSelector('.ap-map',{state:'detached'});
+    await p.evaluate(()=>{probe.chat.pop();});
     assert.ok(await p.evaluate(()=>probe.unchanged() && !probe.composer.stageState().draft));
     await p.click('#stop');
     await p.click('#avs-options');
@@ -129,7 +143,9 @@ test('299 · combat through the shared composer, no implicit draft, reset and ex
     await scene('company');
     const empty=()=>p.evaluate(()=>probe.unchanged() && !probe.composer.stageState().draft);
     await p.click('#play');
+    const actor=await p.waitForSelector('[data-avs-figure="pc"] .avs-rig');
     await p.click('[data-avs-skill="2"]');
+    assert.ok(await actor.evaluate(node=>node.isConnected));
     await p.click('[data-role=hostile][data-avs-figure]');
     assert.ok(await empty());
     assert.match(await p.innerText('.ac-notes'),/Flame Lance → Ossuary Lord/);
@@ -245,10 +261,15 @@ test('Atlas IV · the real stage drafts a shop visit, the confirmed scene has an
     await p.click('.avs-head nav [data-avs-open=trade]');
     await p.waitForSelector('.ct-main');
     assert.match(await p.innerText('.ct-main'),/staff|stab/i);
+    const loops=await p.evaluateHandle(()=>document.querySelector('.ct-main').getAnimations({subtree:true})
+        .filter(a=>a.effect.getTiming().iterations===Infinity));
+    assert.ok(await loops.evaluate(list=>list.length>0));
     assert.ok(await p.evaluate(()=>probe.unchanged()));
     if(process.env.AVERETH_ATLAS_SHOTS){
         await p.mouse.move(1,1);
         await p.waitForLoadState('networkidle');
         await p.locator('#avs-book').screenshot({path:process.env.AVERETH_ATLAS_SHOTS+'/09-tresen.jpg',quality:92});
     }
+    await p.click('#avs-back');
+    assert.ok(await loops.evaluate(list=>list.every(a=>a.playState==='idle')));
 });

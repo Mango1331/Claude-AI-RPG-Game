@@ -74,7 +74,7 @@ export function pocket(){
         if(!host || !api.state.scene?.at)return clear();
         const moving=!!plan && api.motion==='full' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
         if(moving && !departures.has(plan))departures.set(plan,performance.now());
-        if(last?.moving===moving && last.el.parentNode===host && last.revision===api.revision && last.chat===api.chat &&
+        if(last?.moving===moving && last.el.parentNode===host && (plan || last.revision===api.revision) && last.chat===api.chat &&
             last.plan===plan && last.size===size)return;
         clear();
         const el=document.createElement('div');

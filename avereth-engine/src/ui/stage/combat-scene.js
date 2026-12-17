@@ -1,3 +1,4 @@
+import {idleEnsembleLimit} from './continuity.js';
 import {glint} from './combat-aegis.js';
 import {weaponAnchors,closeup} from './combat-contact.js';
 import {playRig,rigStart} from './rig.js';
@@ -35,9 +36,11 @@ function actor(host,f,api,variant) {
     const number=add(hud,'span','ac-number');
     const badge=add(hud,'span','ac-location');
     const hero=f.id==='pc';
-    let animations=[],began=0;
+    let animations=[],began=0,idle=false;
     function stop(){for(const a of animations)a.cancel();animations=[];}
     function play(move,t,duration,recipe) {
+        if(idle && move==='idle')return;
+        idle=move==='idle';
         const start=rigStart(animations);
         stop();
         if(!jointed || api.motion!=='full')return;
@@ -80,11 +83,12 @@ export function createScene(host,api,result,score,variant) {
         units.set(f.id,a);
     }
     const actors=[...units.values()];
-    let width=1,height=1,zoom=1;
+    let width,height,zoom=1,density;
     function resize() {
-        width=Math.max(1,stage.clientWidth);
-        height=Math.max(1,stage.clientHeight);
+        const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
         const ratio=Math.min(window.devicePixelRatio || 1,1.8);
+        if(w===width && h===height && density===ratio)return;
+        width=w;height=h;density=ratio;
         canvas.width=Math.round(width*ratio);
         canvas.height=Math.round(height*ratio);
         context?.setTransform(ratio,0,0,ratio,0,0);
@@ -137,17 +141,23 @@ export function createScene(host,api,result,score,variant) {
         from=units.get(e.actor);
         path=slots.trips.get(b);
         targets=b.hits.map(h=>units.get(h.target)).filter(Boolean);
+        for(const entry of b.enter) {
+            const a=units.get(entry.actor);
+            if(a){a.arrived=true;a.node.hidden=a.hud.hidden=false;}
+        }
         for(const a of actors) {
+            if(!a.arrived)continue;
             a.node.classList.toggle('ac-current',a===from);
             a.hud.classList.toggle('ac-current',a===from);
             a.hud.classList.remove('ac-struck');
             a.number.textContent='';
             delete a.number.dataset.critical;
-            if(a!==from && !a.defeated)a.play('idle',clock,3300);
-        }
-        for(const entry of b.enter) {
-            const a=units.get(entry.actor);
-            if(a){a.arrived=true;a.node.hidden=a.hud.hidden=false;}
+            // Large ensembles keep a grounded quiet stance outside the beat.
+            // Every booked actor, hit and fall still receives its full track.
+            if(a!==from && !a.defeated){
+                if(actors.length>idleEnsembleLimit)a.stop();
+                else a.play('idle',clock,3300);
+            }
         }
         if(b.recipe.charge)api.sfx?.(b.recipe.charge,{gain:.64});
         if(from) {

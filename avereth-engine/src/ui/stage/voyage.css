@@ -18,7 +18,7 @@
     --avv-height:min(30cqh,39cqw);
     position:absolute;top:calc(76.25% - var(--avv-height) * .98);
     height:var(--avv-height);aspect-ratio:4/5;translate:-50% 0;
-    filter:drop-shadow(0 1px 2px #100d0a) drop-shadow(1px 0 1px #fff1bd7d);
+    will-change:transform;
 }
 .avv-hero .avs-rig {display:block;width:100%;height:100%;overflow:visible}
 .avv-journey :is(header,footer) {
@@ -121,7 +121,7 @@
 .avv-friend {
     position:absolute; height:min(26cqh,31cqw); bottom:25%; aspect-ratio:4/5;
     left:calc(59% - min(20cqh,22cqw)); translate:-50% 0;
-    filter:drop-shadow(0 3px 2px #151324a0) brightness(.93);
+    opacity:.95;
 }
 .avv-friend + .avv-friend {left:calc(59% - min(36cqh,42cqw));height:min(24cqh,28cqw);bottom:26%}
 .avv-friend svg {display:block}
@@ -130,7 +130,7 @@
 /* Stagger a second file on the far side of the path. */
 .avv-friend:nth-of-type(n+3) {
     left:calc(59% - min(27cqh,32cqw)); bottom:38%;
-    height:min(21cqh,25cqw); filter:brightness(.82);
+    height:min(21cqh,25cqw); opacity:.88;
 }
 .avv-friend:nth-of-type(4) {left:calc(59% - min(12cqh,15cqw));bottom:37%}
 :is([data-company="3"],[data-company="4"]) .avv-friend:nth-of-type(-n+2) {z-index:1}

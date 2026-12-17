@@ -55,7 +55,16 @@ export function installActionComposer({context,state,content,enabled,settings,bl
       <button id="avereth-action-revise" type="button" hidden>Ungebuchte Eingabe: nur Auswahl mit Rollenspiel ausführen</button>`;
     box.querySelector('#avereth-action-home').append(controls);
     const chip=controls.querySelector('#avereth-action-chip'),mode=controls.querySelector('#avereth-action-mode');
-    const tell=text=>{box.querySelector('#avereth-action-status').textContent=text;};
+    const statusLine=box.querySelector('#avereth-action-status');
+    const tell=text=>{if(statusLine.textContent!==text)statusLine.textContent=text;};
+    // These controls delegate clicks. Identical markup keeps its focus and
+    // listeners. Never cache a validation result for a later submission.
+    const markup=new Map();
+    function paint(id,html){
+        if(markup.get(id)===html)return;
+        controls.querySelector(id).innerHTML=html;
+        markup.set(id,html);
+    }
     // .276 (review B5–B7): the area's keys stay in the area (no swipe or regenerate of SillyTavern), and the second click
     // of a double-click acts only on what the first one hit (no confirmation, pane action or draft under the pointer)
     const areaGuard=guardArea([box,controls],{tell});
@@ -118,13 +127,17 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             + `${tags?`<span class="av-tags">${tags}</span>`:''}${o.disabled?`<span class="av-why">Gesperrt: ${escape(o.disabled)}</span>`:''}</button>`;
         return more?`<div class="av-option-wrap">${card}${more}</div>`:card;
     }
+    let view;
     function drawTravel(s) {
         const body=travel.querySelector('.av-travel-body');
-        const t=travelOptions(s,content());
+        const t=view?.state===s?view.routes:travelOptions(s,content());
         travel.hidden=!!t.blocked;
         travelKeys=new Map(t.options.map(o=>[o.key,o]));travelCount=t.options.filter(o=>!o.disabled).length;travelBlocked=t.blocked||null;
-        travel.querySelector('.av-count').textContent=t.blocked?'':String(t.options.filter(o=>!o.disabled).length);
-        if(t.blocked){body.innerHTML='';return;}
+        travel.querySelector('.av-count').textContent=t.blocked?'':String(travelCount);
+        if(t.blocked || (document.body.classList.contains('avs-routes') && !travel.open)){
+            if(body.firstChild)body.replaceChildren();
+            return;
+        }
         // review of .275: a filter only lives with its search box (fewer than ten options: no box, no filter)
         if(t.options.length<10)travelFilter='';
         const want=travelFilter.trim().toLowerCase();
@@ -174,9 +187,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     const restMinutes = () => restUntil() ? null : duration.value ? Number(duration.value) : minutes.valueAsNumber;
     const canRestHere = s => !!s.entities.pc?.sheet && s.entities.pc.status !== 'dead'
         && s.mode !== 'creation' && !s.encounter && !s.pending_combat?.length;
-    function updateRest() {
+    function updateRest(_event,block=blocked()) {
         const field = textarea(), selected = draft(), n = restMinutes();
-        const reason = blocked() || (generating && 'Erzählung läuft.')
+        const reason = block || (generating && 'Erzählung läuft.')
             || (selected && 'Vorbereitete Aktion zuerst senden oder entfernen: ' + selected.label)
             || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
             || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.')
@@ -349,14 +362,16 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     function updateStatus(){
         stageUpdate?.();
         partyPanel.update();
-        updateRest();
         const v=status(),text=typeof v==='string'?v:v.text;
-        tell(blocked() || text);
+        const block=blocked();
+        updateRest(null,block);
+        tell(block || text);
+        statusLine.dataset.blocked=String(!!v?.blocked);
         const retryButton=box.querySelector('#avereth-action-retry');
         retryButton.hidden=typeof v==='string' || !v.retry;
         // Arch-Paket 4 (§13.7.4): an incomplete world takeover offers "Erneut übernehmen" (a user action, never automatic)
         retryButton.textContent=typeof v==='object' && v.retryLabel || 'Abschluss prüfen / fortsetzen';
-        controls.querySelector('#avereth-action-send').disabled=generating || !!blocked();
+        controls.querySelector('#avereth-action-send').disabled=generating || !!block;
     }
     // U28-02: the line under the aims of an area attack: what a fixed band and a foe as anchor do, and, when foes may act
     // before him, that a fixed band can lose them (the attack is then not made this turn and costs nothing)
@@ -374,12 +389,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         return 'Festes Band: zielt auf das Band, in dem der gewählte Gegner jetzt steht; verlässt er es vor seinem Zug oder fällt aus, entfällt der Angriff (ohne Kosten), auch wenn andere dort stehen. Gegner als Anker: die Fläche folgt dem Gegner in sein Band; ob sie dort jemanden trifft, prüft die Engine bei seinem Zug.';
     }
     function refresh(){
-        box.hidden=!enabled();controls.hidden=box.hidden;if(box.hidden){stageUpdate?.();return;}
+        box.hidden=!enabled();controls.hidden=box.hidden;if(box.hidden){view=null;stageUpdate?.();return;}
         // .280 (FV2): a draft kept across an instruction within the agreed lead takes the world after it as its base, once
         // the instruction is booked and the drafted action is still valid there (else it is refused on sending, as ever)
         rebaseKept();
         const owner=key();if(controlsOrigin!==owner){clearControls();controlsOrigin=owner;travelFilter='';hub?.reset();}
         const s=state(),projected=availableActions(s,content());options=projected.actions;targets=projected.targets;
+        view={state:s,menu:projected,routes:travelOptions(s,content())};
         partyPanel.draw(s);
         drawTravel(s);
         rest.hidden = !canRestHere(s);
@@ -401,7 +417,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // when only someone attackable is; choosing a target or a skill only marks, the sent draft attacks
         const startFight=!s.encounter && targets.length && actions.length;
         const fightStart=startFight?`<details class="avereth-combat-start"${projected.tactical || choice.openFight?' open':''}><summary>Kampf beginnen</summary><div class="avereth-action-buttons">${actions.map(button).join('')}</div><div class="av-note av-dim">Ziel und Fähigkeit wählen markiert nur; angegriffen wird erst mit „Aktion senden“.${actions.some(a=>a.kind==='move')?' „Näher gehen“ allein ist ein Schritt in der Szene, kein Kampfbeginn.':''}</div></details>`:'';
-        controls.querySelector('#avereth-action-choices').innerHTML=`${s.encounter?`<div class="avereth-action-buttons">${actions.map(button).join('')}</div>`:fightStart}${items.length?`<details><summary>Gegenstände</summary><div class="avereth-action-buttons">${items.map(button).join('')}</div></details>`:''}`;
+        paint('#avereth-action-choices',`${s.encounter?`<div class="avereth-action-buttons">${actions.map(button).join('')}</div>`:fightStart}${items.length?`<details><summary>Gegenstände</summary><div class="avereth-action-buttons">${items.map(button).join('')}</div></details>`:''}`);
         const a=options.find(a=>a.key===choice.action);
         const offer=controls.querySelector('#avereth-surrender-terms');
         offer.hidden=a?.kind!=='surrender';
@@ -476,7 +492,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             // in a fight the foes are chosen in the combat panel; the step among all of them is chosen here
             aims=`<button type="button" data-avereth-aim="" aria-pressed="${!choice.target}">(alle sichtbaren Gegner)</button>`;
         }
-        controls.querySelector('#avereth-action-targets').innerHTML=aims;
+        paint('#avereth-action-targets',aims);
         const d=draft();chip.hidden=!d && !choice.hint;controls.querySelector('#avereth-action-send-row').hidden=!d;
         // Kampfregie (.303): in a fight that is not told round by round, the player may ask for this round's story
         const narrateRow=controls.querySelector('#avereth-action-narrate-row');
@@ -788,9 +804,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(input.band){choice.reference=input.reference;choice.band=input.band;choice.aim='band';}
         selectChoice();
     }
-    function stageState() {
+    function stageState(snapshot) {
         const a=options.find(a=>a.key===choice.action);
         return {choice:{...choice},minor:minor.value,direction:direction.value,options,targets,draft:draft(),
+            view:snapshot && view?.state===snapshot?view:null,
             bands:a?.area?bands({id:'preview',kind:a.kind,skill:a.skill,approach:false}):[],
             generating,busy:generating || !!binding || !!blocked()};
     }

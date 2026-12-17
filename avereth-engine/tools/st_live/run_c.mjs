@@ -336,7 +336,7 @@ scenario: try {
         if ($('#settings_preset_openai').val() !== opt.value) $('#settings_preset_openai').val(opt.value).trigger('change');
     }, PRESET);
     await page.waitForTimeout(1500);
-    // Patch 7.2: the planner is on by default (V4-C, the product path); the panel shows it, nothing to switch
+    // .305: the planner path is the only one; the panel has no switch for it and no saved setting remains
     const toggle = await page.evaluate(() => {
         const el = document.getElementById('avereth_planner');
         const before = { exists: !!el, checked: !!el?.checked, setting: SillyTavern.getContext().extensionSettings?.avereth?.planner ?? null };
@@ -846,7 +846,7 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
         runnerWaitsForDelayedRecoverySave: result.delayedRecoverySave && !!S('burrow').state.encounter,
     } : {}),
     campaignV4AtGreeting: greeting.some((e) => e.t === 'campaign.started' && e.runtime === 'v4'),
-    plannerOnByDefault: toggle.before.exists && toggle.before.checked && toggle.before.setting === true,
+    plannerWithoutSwitch: !toggle.before.exists && toggle.before.setting === null,
     campaignPinnedToC: greeting.some((e) => e.t === 'campaign.started' && e.path === 'c'),
     creationWithoutPlanner: afterCreation === 0,
     runnerSeparatesVisibleEngine: !!S('burrow').visible.engine && !S('burrow').visible.text.includes(S('burrow').visible.engine)

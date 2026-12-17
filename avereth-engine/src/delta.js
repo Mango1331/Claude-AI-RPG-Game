@@ -298,7 +298,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
     const entityName = (id) => ent(id)?.name || (ent(id)?.descriptors?.[0] ? `the ${ent(id).descriptors[0]}` : id);
     // PLAYER OWNERSHIP: voluntary changes to Alaric need the player's own decision in the current message (or in a
     // message whose reply had no fact report: this report may still record what the player decided there)
-    const auth = authorization([...(state.last?.carry || []), state.last?.input || ''].join('\n'));
+    const auth = authorization(state.last?.input || '');
     const owner = (what) => `PLAYER OWNERSHIP: ${what} needs the player's own decision in the current message`;
     // the one who forces it must be present, or be introduced by this very report (a pickpocket, an arresting patrol)
     const introduced = new Set(arr(report.new).flatMap((n) => [n?.ref, n?.name]).filter(Boolean).map(normText));
@@ -789,7 +789,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
     // those; one that names none ("I go back to the guild to turn the Quest in") only the one active contract, never one of
     // several (review of 3.1.6). A city has a Guild branch; that alone is no turn-in (review of 3.1.5: in a cellar of
     // Alderwatch, the rats killed, "completed" paid the contract)
-    const nowText = [...(state.last?.carry || []), state.last?.input || ''].join('\n');
+    const nowText = state.last?.input || '';
     const activeContracts = Object.values(state.quests).filter((q) => q.rank && q.status === 'active');
     const namedNow = Object.values(state.quests).filter((q) => turnsInQuest(nowText, q.title)).map((q) => q.id);
     const unnamed = !namedNow.length && auth.turnIn;

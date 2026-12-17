@@ -2,30 +2,26 @@ import { generationSource } from './src/v4/revisions.js';
 import { readNarratorFrames, streamReply } from './src/v4/narrator_stream.js';
 import { actionStatusView } from './src/action_status.js';
 // SillyTavern binding for the Avereth Engine. All game logic lives in src/ (pure ES modules, tested in Node);
-// this file only wires SillyTavern events to src/host.js (V3 campaigns) and src/v4/runtime.js (Runtime V4 campaigns,
-// docs/RUNTIME_V4_PLAN.md: interpreter before the narrator, extractor after it, the narrator writes prose only).
-// Runtime V4:
+// this file only wires SillyTavern events to src/v4/runtime.js (the one campaign protocol: Runtime V4, path C,
+// Ruleset 2; the narrator writes prose only):
 //   * generate interceptor  -> the previous reply's world is committed first (barrier), then the player's message is
-//                              interpreted (LLM), guarded and resolved; the engine block carries PLAYER ACTIONS
-//   * MESSAGE_RECEIVED      -> the reply is prose; the extractor (LLM) reads it in the background, the firewall and the
-//                              world handlers commit it, the HUD follows
-// Runtime V3 (campaigns started before 4.0, or with the setting "V3"):
-//   * generate interceptor  -> resolve the player's message, inject the engine block (setExtensionPrompt)
-//   * MESSAGE_RECEIVED      -> validate the narrator's fact report, strip it from the visible text; a missing report is
-//                              asked for in a separate report-only request while the player reads (generateRaw)
-//   * '#' commands          -> answered by the engine as a hidden System panel, no LLM call
+//                              planned (LLM planner), guarded and resolved; the engine block carries PLAYER ACTIONS;
+//                              '#' commands, character creation and a dead PC take the deterministic control route
+//                              (answered by the engine as a System panel, no LLM call)
+//   * MESSAGE_RECEIVED      -> the greeting starts the campaign; a reply is prose, the extractor (LLM) reads it in the
+//                              background, the firewall and the world handlers commit it, the HUD follows
 //   * Lore Bridge           -> the current realm and location as World Info scan text (never part of the prompt), so
 //                              the narrator card's lorebook (lorebook/, docs/LOREBOOK.md) activates the right entries
 import { loadContentPack } from './src/content.js';
-import { onEdited, foldChat, foldBlock, ensureCampaign, hasCampaign, hasStoredCampaign, projectPromptHistory, messageEvents, lastPlayerIndex, lastReplyIndex, showPanel, reportRequest, applyReportAnswer, rec, setRec } from './src/host.js';
-import { RECORD_V4, prepareGenerationAsync, commentRound, processReplyAny, runExtraction, applyExtraction, pendingExtraction, reopenExtraction, rereadableReply, campaignRuntime, campaignPath, campaignSupport, onEditedV4, onSwipedV4, restoreStoredReply, refreshRevisionDisplay, restoreEditedView, perfSummary } from './src/v4/runtime.js';
+import { foldChat, foldBlock, ensureCampaign, hasCampaign, hasStoredCampaign, projectPromptHistory, messageEvents, lastPlayerIndex, lastReplyIndex, showPanel, rec, setRec } from './src/host.js';
+import { RECORD_V4, prepareGenerationAsync, commentRound, processReplyAny, runExtraction, applyExtraction, pendingExtraction, reopenExtraction, rereadableReply, campaignRuntime, campaignSupport, onEditedV4, onSwipedV4, restoreStoredReply, refreshRevisionDisplay, restoreEditedView, perfSummary } from './src/v4/runtime.js';
 import { commentedPanel } from './src/v4/combat_director.js';
 import { createNarratorRecovery, narratorProviderResponse, providerResponseError } from './src/v4/narrator_recovery.js';
 import { verifySavedChat } from './src/v4/continuation.js';
 import { createWorldJobs } from './src/v4/world_jobs.js';
 import { validateState } from './src/validate.js';
 import { newSeed } from './src/rng.js';
-import { parseSwaps, hash32, ENGINE_VERSION, NARRATOR_CONTRACT_REVISION } from './src/util.js';
+import { hash32, ENGINE_VERSION, NARRATOR_CONTRACT_REVISION } from './src/util.js';
 import { migrateSettings, SETTINGS_REV, COMBAT_DEFAULT } from './src/settings.js';
 import { testXpFactor } from './src/progression.js';
 import { installDraftActions } from './src/ui_actions.js';
@@ -47,8 +43,7 @@ import { statusModel } from './src/ui/model/status.js';
 const MODULE = 'avereth';
 const PROMPT_KEY = 'avereth_engine';
 const LORE_KEY = 'avereth_lore_keys';
-const DEFAULTS = { enabled: true, compactHistory: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, contextPlan: true, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, boardVariable: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, combatNarration: COMBAT_DEFAULT.mode, xpMultiplier: 1, settingsRev: SETTINGS_REV };
-const REPORT_WAIT_MS = 60000; // the next turn waits this long at most for a report still being asked for
+const DEFAULTS = { enabled: true, compactHistory: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, combatNarration: COMBAT_DEFAULT.mode, xpMultiplier: 1, settingsRev: SETTINGS_REV };
 const LLM_TIMEOUT_MS = 120000;
 
 let content = null;
@@ -104,7 +99,6 @@ function settleGreeting(c) {
     const resolved = c.substituteParams(first.mes);
     if (typeof resolved === 'string' && resolved !== first.mes) first.mes = resolved;
 }
-let pendingReport = null; // {chatId, id, hash, job}: the report request of the latest reply, while it runs
 let llmPath = null; // Runtime V4: which call the last LLM request used ('custom endpoint' | 'generateRaw')
 let narrationStart = null; // Patch 8.2: {chatId, user, t}: when the engine block of a story turn was handed to SillyTavern
 let narratorRequest = null;
@@ -217,7 +211,7 @@ globalThis.averethBackground = { state: () => sceneBackgroundState() };
 
 function settings() {
     const { extensionSettings } = ctx();
-    // Patch 7.2: settings saved before 4.3.0-c.6.6.21 keep their planner value for the campaigns started then (src/settings.js)
+    // saved settings brought to this build: retired settings dropped, the combat mode default (src/settings.js)
     extensionSettings[MODULE] = migrateSettings(extensionSettings[MODULE], DEFAULTS);
     return extensionSettings[MODULE];
 }
@@ -255,18 +249,6 @@ function loreFromWorldInfo() {
 }
 
 /** Settings for the engine block. Turns still in the prompt's history window are not retrieved again, turns before it are. */
-/** The runtime a campaign started in this chat gets (the setting applies to new campaigns only). */
-// Architecture patch B1 (.130): every new campaign starts on the one supported protocol (V4-C); the old runtime and
-// planner settings no longer choose a retired variant (their UI goes with package E)
-function newRuntime() {
-    return 'v4';
-}
-
-/** Patch 7.2: the path a V4 campaign started now keeps; since B1 always C (the semantic planner). */
-function newPlanner() {
-    return true;
-}
-
 /** User30 .289 AP6: the test XP factor a campaign started now keeps (1 = normal; src/progression.js testXpFactor). */
 function newXpMultiplier() {
     return testXpFactor(settings().xpMultiplier);
@@ -437,7 +419,7 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
         if (unsupported(c.chat)) { abort(true); setPrompt(''); setLoreKeys([]); renderDebug(); return; }
         if (!hasCampaign(c.chat)) {
             settleGreeting(c);
-            const created = ensureCampaign(c.chat, content, { seed: newSeed(), runtime: newRuntime(), planner: newPlanner(), xpMultiplier: newXpMultiplier() });
+            const created = ensureCampaign(c.chat, content, { seed: newSeed(), xpMultiplier: newXpMultiplier() });
             if (created === 'legacy') {
                 if (legacyWarned !== hostChatKey(c)) toastr.warning('Avereth Engine: this chat was played without the engine. Start a new chat to use it.');
                 legacyWarned = hostChatKey(c);
@@ -445,11 +427,6 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
                 return;
             }
             if (created === 'hidden') { abort(true); setPrompt(''); setLoreKeys([]); hiddenStart(); renderDebug(); return; }
-        }
-        // the report still being asked for belongs to the turn before this new message: its facts come first
-        if (pendingReport && pendingReport.chatId === hostChatKey(c) && (!type || type === 'normal') && lastPlayerIndex(c.chat) > pendingReport.id) {
-            await Promise.race([pendingReport.job, new Promise((done) => setTimeout(done, REPORT_WAIT_MS))]);
-            if (!isCurrent()) { abort(true); return; }
         }
         // Runtime V4 barrier: never overlap a new normal turn with the previous reply's extractor/repair.
         // The LLM call itself has a finite timeout; letting a second call overtake it can exceed provider concurrency.
@@ -684,7 +661,6 @@ async function onMessageReceived(messageId, type) {
                 setRec(msg, owner.previous);
             else delete msg.extra.avereth;
         } else if (incomplete(msg)) return;
-        const recover = settings().recoverReports && typeof c.generateRaw === 'function';
         // the greeting of a new chat arrives here too (SillyTavern: MESSAGE_RECEIVED 'first_message') and starts the campaign
         // Patch 8.2: the narrator's time, from the engine block handed over to the reply received (telemetry)
         const snapshot = narrationStart;
@@ -693,8 +669,7 @@ async function onMessageReceived(messageId, type) {
         narrationStart = null;
         if (!hasCampaign(chat)) settleGreeting(c); // the greeting of a new chat starts the campaign here (hotfix .137)
         const r = processReplyAny(chat, Number(messageId), content, {
-            seed: newSeed(), swaps: parseSwaps(settings().wordSwaps), hud: hudMode(settings()), stripTrackers: settings().stripTrackers,
-            recover, runtime: newRuntime(), planner: newPlanner(), xpMultiplier: newXpMultiplier(),
+            seed: newSeed(), hud: hudMode(settings()), stripTrackers: settings().stripTrackers, xpMultiplier: newXpMultiplier(),
             narrationMs: validSnapshot ? Date.now() - snapshot.t : null,
             narratorContext: validSnapshot ? snapshot.context : null,
             generatedFrom: validSnapshot && type !== 'first_message' ? snapshot.source : null,
@@ -719,9 +694,7 @@ async function onMessageReceived(messageId, type) {
         // MESSAGE_RECEIVED can finish saving after the user switched chats.
         // Never start a world job at the same index in an unrelated chat.
         if (ctx().chat !== chat || hostChatKey(ctx()) !== chatId) return;
-        if (r.result?.rejected?.length) console.info('[Avereth] rejected report items', r.result.rejected);
         renderDebug();
-        if (r.recover) requestReport(Number(messageId));
         if (r.extract) startWorld(Number(messageId));
         // Patch 8.2: a reply without story text is not read (runtime.js processReplyAny); the System block says so too
         if (r.empty) {
@@ -734,50 +707,13 @@ async function onMessageReceived(messageId, type) {
     }
 }
 
-/**
- * The reply had no valid fact report: ask for it in a separate report-only request (host.js reportRequest) while the
- * player reads, and apply the answer as if the narrator had written it. The next player message waits for it.
- */
-function requestReport(id) {
-    const c = ctx();
-    const chatId = hostChatKey(c);
-    if (typeof c.generateRaw !== 'function') return;
-    const req = reportRequest(c.chat, id, content, { settings: engineSettings() });
-    // the same text is asked for once; a new swipe of the same message is a new request
-    if (!req || (pendingReport?.chatId === chatId && pendingReport.id === id && pendingReport.hash === req.hash)) return;
-    const started = Date.now();
-    const job = (async () => {
-        let answer = null;
-        try {
-            answer = await c.generateRaw({ systemPrompt: req.systemPrompt, prompt: req.prompt, responseLength: 1024 });
-        } catch (err) {
-            console.warn('[Avereth] report request failed', err);
-        }
-        const now = ctx();
-        if (hostChatKey(now) !== chatId) return;
-        const res = applyReportAnswer(now.chat, id, content, answer, { hash: req.hash, ms: Date.now() - started, hud: hudMode(settings()), stripTrackers: settings().stripTrackers });
-        if (!res.changed) return;
-        rerender(now, id);
-        await saveAtOrigin(now);
-        renderDebug();
-    })().catch((err) => console.error('[Avereth] report request failed', err));
-    pendingReport = { chatId, id, hash: req.hash, job };
-    job.finally(() => { if (pendingReport?.job === job) pendingReport = null; });
-}
-
-/** A report request (V3) or a world extraction (V4) cut off by a reload or a chat switch: the latest reply asks again. */
-function resumeReport() {
+/** A world extraction cut off by a reload or a chat switch: the latest reply asks again. */
+function resumeWorld() {
     const c = ctx();
     if (!settings().enabled || !content || !c.chat?.length) return;
-    if (campaignSupport(c.chat)) return;
-    if (campaignRuntime(c.chat) === 'v4') {
-        const id = pendingExtraction(c.chat);
-        if (id >= 0) startWorld(id);
-        return;
-    }
-    if (!settings().recoverReports) return;
-    const id = c.chat.findLastIndex((m) => !m.is_user && !m.is_system);
-    if (id >= 0 && c.chat[id].extra?.avereth?.recovery === 'pending') requestReport(id);
+    if (campaignSupport(c.chat) || campaignRuntime(c.chat) !== 'v4') return;
+    const id = pendingExtraction(c.chat);
+    if (id >= 0) startWorld(id);
 }
 
 function clearRevisionContext() {
@@ -808,9 +744,10 @@ async function onMessageEdited(messageId) {
     const c = ctx();
     try {
         if (unsupported(c.chat)) return;
-        const r = campaignRuntime(c.chat) === 'v4' ? onEditedV4(c.chat, Number(messageId), content, { hud: hudMode(settings()), stripTrackers: settings().stripTrackers }) : onEdited(c.chat, Number(messageId), content);
+        if (campaignRuntime(c.chat) !== 'v4') return;
+        const r = onEditedV4(c.chat, Number(messageId), content, { hud: hudMode(settings()), stripTrackers: settings().stripTrackers });
         if (!r.changed) {
-            resumeReport(); // edits to a player message can also cancel a pending world job
+            resumeWorld(); // edits to a player message can also cancel a pending world job
             return;
         }
         clearRevisionContext();
@@ -828,7 +765,7 @@ async function onMessageEdited(messageId) {
         if (r.refused) toastr.warning(`Avereth Engine: ${r.refused}`);
         await saveAtOrigin(c);
         renderDebug();
-        resumeReport(); // if the latest reply is still pending, re-read its current text
+        resumeWorld(); // if the latest reply is still pending, re-read its current text
     } catch (err) {
         console.error('[Avereth] edit processing failed', err);
         toastr.error(`Avereth Engine: ${err.message}`);
@@ -894,27 +831,19 @@ function mountSettings() {
     <div class="inline-drawer-content">
       <label class="avereth-row"><input type="checkbox" id="avereth_enabled"> Engine active</label>
       ${secureContextNote()}
-      <label class="avereth-row" title="V4: the engine interprets the player's message, the narrator writes prose only, the engine reads the reply afterwards (needs the V4 narrator contract and preset). V3: the narrator writes an <avereth> fact report. Applies to campaigns started from now on; a running campaign keeps its runtime.">Runtime for new campaigns <select id="avereth_runtime">
-        <option value="v4">V4 (interpreter + extractor, prose only)</option>
-        <option value="v3">V3 (fact report in the reply)</option>
-      </select></label>
-      <label class="avereth-row" title="V4-C, the product path (V4 campaigns): one planner call reads every free-text message, in fights too (skill aliases, free target references, skills on things, several actions); a validator checks it and the engine resolves it. Off: the historical V4-A path (regex in fights, interpreter in the story). Applies to campaigns started from now on; a running campaign keeps its path.">Semantic planner (V4-C) for new campaigns <input type="checkbox" id="avereth_planner"></label>
       <label class="avereth-row" title="Kampfregie: how a HUD round of a fight without own words appears. The engine books every round alike; only its telling differs. Adaptiv: a moment with people in it (who can be talked to, a known face, a companion, a boss, someone leaving or turning, the end of a fight against minds) is narrated; another turning point gets a short commentary that binds nothing; a round without one stays on the stage with its receipt. Erzählt: every round is narrated (narrator and extraction). Mechanisch: every such round stays on the stage with its receipt, the end of the fight too. Always narrated: own words (typed text, HUD + own text, the box Runde erzählen), Alaric's death and a development. Without the stage (the classic view) every round is narrated, except in Mechanisch.">Kampfregie <select id="avereth_combatnarration">
         <option value="adaptive">Adaptiv (Personen erzählt, Wendepunkte kommentiert, sonst Bühne)</option>
         <option value="narrated">Erzählt (jede Runde)</option>
         <option value="mechanical">Mechanisch (nur Bühne und Quittung)</option>
       </select></label>
-      <label class="avereth-row" title=".281 F5a: the engine block packed by its source register: mandatory fields never displaced, rule texts in the rules allowance, scene and continuity in the flexible budget by the situation of the turn. Off: the old packing with the context budget below."><input type="checkbox" id="avereth_contextplan"> Context plan v2</label>
       <label class="avereth-row" title=".281 F5b: the planner's and the extractor's catalogs show their directories in tiers: what the turn refers to or needs, and the known names of the message and the last reply, always in full; places, objects, contracts and people beyond the starting caps short or by name (every id stays valid); the gear market in full only in a trade. Off: the full directories of .280."><input type="checkbox" id="avereth_catalogcaps"> Directory caps (planner/extractor)</label>
-      <label class="avereth-row" title=".281 D1a: a NEW Guild board has one variable slot beside its hunts and its Dungeon clearance: a contract to reach a named place or to recover a client's thing there (contract v2), else the fallback hunt of the same answer; no second generator call. Off: new boards as in .280 (hunts and clearance only). Contracts already posted or taken keep their terms and are turned in and paid as before."><input type="checkbox" id="avereth_boardvariable"> Variable board slot (new Guild boards)</label>
       <label class="avereth-row" title=".281 B 2F/2C: at most one optional engine hint per turn for the narrator (world evidence of a PULSE window, an open matter he knows of, a person he knows who may come by; later the people present), never offered twice unchanged, and a soft line with the last two actual incidents. Off: no optional occasion lines; the PULSE window itself, its booked event and cue, presence and every booking stay the same."><input type="checkbox" id="avereth_hintslot"> Hint slot (optional occasion lines)</label>
       <label class="avereth-row" title="Context plan v2: flexible budget for scene and continuity (mandatory fields and rules are outside it). 2400 is the first candidate, 1400 the old comparison base.">Flexible context budget, plan v2 (tokens) <input type="number" id="avereth_contextbudget" min="400" max="6000" step="100"></label>
-      <label class="avereth-row" title="the old packing (context plan v2 off): one budget for everything but the rules and a few own allowances">Context budget, old packing (tokens) <input type="number" id="avereth_budget" min="400" max="6000" step="100"></label>
       <label class="avereth-row">Rules allowance (tokens) <input type="number" id="avereth_rules" min="0" max="3000" step="100"></label>
       <label class="avereth-row">Recent turns not re-retrieved <input type="number" id="avereth_recent" min="0" max="50" step="1"></label>
       <label class="avereth-row" title="player messages kept in the prompt with their replies, the current one included (4 = the current message and the 3 exchanges before it); older turns reach the narrator through the engine block. 0 = whole history. The saved chat is never changed.">History window (exchanges) <input type="number" id="avereth_history" min="0" max="100" step="1"></label>
       <label class="avereth-row" title="remove World_State / Character_Sheet / New_NPC / NPC_Update blocks from new replies (the engine HUD replaces them)"><input type="checkbox" id="avereth_strip"> Remove tracker blocks from new replies</label>
-      <label class="avereth-row" title="a reply without a valid fact report gets a separate, short report-only request while you read it (same API and model); the next message waits for it"><input type="checkbox" id="avereth_recover"> Ask for a missing fact report separately</label>
+      <label class="avereth-row" title="a narrator reply that arrives empty or fails with a transient provider error is generated once more (one shared retry; no player input or engine turn is resent)"><input type="checkbox" id="avereth_recover"> Retry an empty or failed narrator reply</label>
       <label class="avereth-row">Injection depth <input type="number" id="avereth_depth" min="0" max="20" step="1"></label>
       <label class="avereth-row">World lore <select id="avereth_lore">
         <option value="auto">Auto: card lorebook if linked, else engine</option>
@@ -922,7 +851,6 @@ function mountSettings() {
         <option value="engine">Engine</option>
       </select></label>
       <label class="avereth-row"><input type="checkbox" id="avereth_compact_output"> Compact extractor JSON (experiment)</label>
-      <label class="avereth-row" title="V3 only: whole words the narrator overuses, replaced in its replies. Runtime V4 leaves narrator prose unchanged because it is also extractor evidence.">Word replacements (V3 only) <input type="text" id="avereth_swaps" placeholder="from=to"></label>
       <label class="avereth-row" title="Character and World panels under each reply, rendered from the engine state (never sent to the narrator)">HUD under replies <select id="avereth_hud">
         <option value="closed">Folded (summary line)</option>
         <option value="open">Open</option>
@@ -964,15 +892,10 @@ function mountSettings() {
         });
     };
     bind('avereth_enabled', 'enabled');
-    bind('avereth_runtime', 'runtime', String);
-    bind('avereth_planner', 'planner');
     bind('avereth_combatnarration', 'combatNarration', String);
-    bind('avereth_contextplan', 'contextPlan');
     bind('avereth_catalogcaps', 'catalogCaps');
     bind('avereth_hintslot', 'hintSlot');
-    bind('avereth_boardvariable', 'boardVariable');
     bind('avereth_contextbudget', 'contextBudget', Number);
-    bind('avereth_budget', 'budget', Number);
     bind('avereth_rules', 'rulesBudget', Number);
     bind('avereth_recent', 'recentTurns', Number);
     bind('avereth_history', 'historyTurns', Number);
@@ -981,7 +904,6 @@ function mountSettings() {
     bind('avereth_recover', 'recoverReports');
     bind('avereth_depth', 'depth', Number);
     bind('avereth_lore', 'loreSource', String);
-    bind('avereth_swaps', 'wordSwaps', String);
     bind('avereth_compact_output', 'compactOutput');
     bind('avereth_hud', 'hud', String);
     bind('avereth_debug_toggle', 'showDebug');
@@ -1192,7 +1114,7 @@ function runBackground(chatChanged) {
         worldJobs.invalidate();
         clearRevisionContext();
         renderDebug();
-        resumeReport();
+        resumeWorld();
     });
     for (const t of [ev.MESSAGE_DELETED, ev.MESSAGE_SWIPED]) c.eventSource.on(t, async id => {
         stage?.reset();
@@ -1222,7 +1144,7 @@ function runBackground(chatChanged) {
             } else refreshRevisionDisplay(now.chat);
         }
         renderDebug();
-        resumeReport();
+        resumeWorld();
     });
     mountSettings();
     if(modernHost()) {
@@ -1240,7 +1162,7 @@ function runBackground(chatChanged) {
             nativeHost.cancelDebouncedChatSave();
         });
         actionComposer=installActionComposer({context:ctx,state:()=>projection.current(ctx().chat).state,revision:()=>projection.revision(ctx().chat),content:()=>content,
-            enabled:()=>settings().enabled && hasCampaign(ctx().chat) && campaignRuntime(ctx().chat)==='v4' && campaignPath(ctx().chat)==='c' && !campaignSupport(ctx().chat),settings,
+            enabled:()=>settings().enabled && hasCampaign(ctx().chat) && !campaignSupport(ctx().chat),settings,
             blocked:actionBlocked,save:saveAtOrigin,retry:resumeActionCompletion,status:()=>actionView()});
         stage=installStage({context:ctx,
             planning:()=>!!worldJobs.currentJob() && !requestControl.blocked(providerKey()),
@@ -1252,7 +1174,7 @@ function runBackground(chatChanged) {
                 return actionStatus==='Aktion wird aufgelöst'?actionStatus:'Zug wird vorbereitet';
             },
             profile:()=>hash32(JSON.stringify([hostChatKey(ctx()),campaignSeed(ctx().chat)])).toString(36),composer:actionComposer,projection,content:()=>content,record:rec,
-            enabled:()=>settings().enabled && hasCampaign(ctx().chat) && campaignRuntime(ctx().chat)==='v4' && campaignPath(ctx().chat)==='c' && !campaignSupport(ctx().chat)});
+            enabled:()=>settings().enabled && hasCampaign(ctx().chat) && !campaignSupport(ctx().chat)});
         c.eventSource.on(ev.CHAT_CHANGED,()=>actionComposer?.resume());
         actionComposer?.resume();
         // E4 (UI masterplan §6.5): turn cards under the last answers, from the projection; display only, after every render
@@ -1294,5 +1216,5 @@ function runBackground(chatChanged) {
     }
     if (settings().enabled && content && campaignRuntime(c.chat) === 'v4') refreshRevisionDisplay(c.chat);
     renderDebug();
-    resumeReport(); // also recover a pending reply after a full browser reload
+    resumeWorld(); // also recover a pending reply after a full browser reload
 })();

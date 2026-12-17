@@ -129,7 +129,7 @@ test('World | named quarry and destination survive a crowded area, no unknown de
     x.places[p.id].populations=Array.from({length:10},(_,i)=>({species:'mouse '+i,anchor:'rat',levels:[1,1]}));
     const input='I track the cleft wolf';
     assert.equal(localPops(x,[t.id],input)[0].species,'cleft wolf');
-    const context=()=>turnContext(x,c,{input,lore:false,contextPlan:true,flexBudget:2400,outcome:{auth:{c:true,gos:[{to:t.id}]}},situations:[]}).text;
+    const context=()=>turnContext(x,c,{input,lore:false,flexBudget:2400,outcome:{auth:{c:true,gos:[{to:t.id}]}},situations:[]}).text;
     assert.match(context(),/cleft wolf/);
     assert.match(context(),/scree adder/);
     x.places[t.id].known='unknown';

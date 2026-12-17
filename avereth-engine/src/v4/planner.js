@@ -778,10 +778,10 @@ export function parsePlan(answer, vocab, ctx, message) {
             const optional = optionalArgs(c, story.get(type).args);
             // §7.1 (review of E3, L7): a go that names no destination of its own (relation search, continue or exit, or a mark
             // that is a sign of MARKS) is complete with to null or left out, never a repair; any other go needs its to, as
-            // before. Runtime V4-A keeps its schema (parseInterpretation), and so does a campaign of before (contract)
+            // before
             const toless = contract && type === 'go' && c.to == null && (TO_FREE.has(optional.relation) || marks.has(optional.mark));
             if (toless) c.to = null;
-            // a story command: the interpreter's own schema, missing nullable arguments as null (as parseInterpretation)
+            // a story command: the command schema, missing nullable arguments as null
             for (const [k, spec] of Object.entries(story.get(type).args || {})) if (spec.nullable && !spec.optional && c[k] === undefined) c[k] = null;
             // Build .144 (S1): words never confirm a payment card (cmd-1.9 dropped the field); an older answer still
             // carrying it is read as the plain pay it also is

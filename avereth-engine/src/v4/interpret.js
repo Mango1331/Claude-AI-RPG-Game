@@ -1,12 +1,7 @@
-// Runtime V4: the command interpreter call (docs/RUNTIME_V4_PLAN.md §4.2). The player's story message becomes typed
-// commands for Alaric; the engine checks and books them. Prompt, schema and validator come from one vocabulary
-// (content/commands.json). The call itself is the host's (index.js, generateRaw); this module builds it and reads
-// the answer. P0/S1 measured the same prompt shape (tools/p0/s1_interpreter.mjs --prompt v4).
-//
-// Answer format: plain JSON per instruction, validated locally, one repair call with the error list when invalid
-// (P0/S0: json_schema is accepted but not enforced by the provider; plain JSON was 30/30 valid).
-import { O, S, B, I, E, A, N, REF, validate } from './schema.js';
-import { extractJsonObject } from './json.js';
+// The command vocabulary's prompt parts (docs/RUNTIME_V4_PLAN.md §4.2), from one vocabulary (content/commands.json):
+// the system text, the catalog text and the schema the planner (src/v4/planner.js) builds its call from. The retired
+// interpreter call of Runtime V4-A (path A) used the same parts; they keep its names.
+import { O, S, B, I, E, A, N, REF } from './schema.js';
 
 export function commandVocabFor(vocab, privateQuests = true) {
     return privateQuests ? vocab : { ...vocab, commands: vocab.commands.map(c => c.type === 'quest.accept'
@@ -204,10 +199,6 @@ export function catalogText(catalog) {
     return L.join('\n');
 }
 
-export function interpreterUser(catalog, text) {
-    return `${catalogText(catalog)}\n\nPLAYER MESSAGE:\n${text}`;
-}
-
 /** The ids a catalog offers as references, by kind. */
 export function catalogIds(catalog) {
     const ids = (list) => (list || []).map((x) => x.id);
@@ -261,50 +252,4 @@ export function interpreterSchema(vocab, catalog, { toless = false } = {}) {
         return O(props);
     });
     return O({ commands: A({ anyOf: variants }) });
-}
-
-/**
- * Read an interpreter answer: the commands if the JSON is valid against the schema, else the errors for a repair.
- * @returns {{commands: object[]|null, errors: string[], raw: boolean}}
- */
-export function parseInterpretation(answer, vocab, catalog, { text = null } = {}) {
-    const { value, error, raw } = extractJsonObject(answer);
-    if (!value) return { commands: null, errors: [error || 'no JSON object'], raw: false };
-    // an argument that may be null may also be left out (as the extractor's |null fields): no repair call for it
-    const specs = new Map((vocab.commands || []).map((c) => [c.type, c.args || {}]));
-    if (Array.isArray(value.commands)) {
-        for (const c of value.commands) {
-            if (!c || typeof c !== 'object') continue;
-            // Fachplan Reise/Ort/Szene §7.1 (E3): the optional arguments are the planner's contract (the go's relation, mark,
-            // after, guide, alone; the same but mark on journey.continue); Runtime V4-A has none of it: they are taken off,
-            // never a repair, and not read – its engine path stays as before E3
-            optionalArgs(c, specs.get(c.type));
-            for (const [k, spec] of Object.entries(specs.get(c.type) || {})) if (spec.nullable && !spec.optional && c[k] === undefined) c[k] = null;
-            // Build .144 (S1): words never confirm a payment card (cmd-1.9 dropped the field); an older answer still carrying
-            // it is read as the plain pay it also is
-            if (c.type === 'pay') delete c.confirmation;
-        }
-    }
-    const errors = validate(value, interpreterSchema(vocab, catalog));
-    if (errors.length) return { commands: null, errors: errors.slice(0, 8), raw };
-    for (const cmd of value.commands) if (cmd.learn_rank === null) delete cmd.learn_rank;
-    return { commands: [...value.commands].sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0)), errors: [], raw };
-}
-
-/** The follow-up message of the one repair call (the previous answer stays in the conversation). */
-export function repairMessage(errors) {
-    return `Your answer was not valid: ${errors.slice(0, 8).join('; ')}. Answer again with only the corrected JSON object, nothing else.`;
-}
-
-/**
- * The messages of an interpreter call (and of its repair, with the invalid answer and the errors appended).
- * @returns {{system: string, user: string, messages: {role, content}[]}}
- */
-export function interpreterRequest(vocab, catalog, text, { previous = null, errors = null } = {}) {
-    vocab = commandVocabFor(vocab, catalog.privateQuests);
-    const system = `${interpreterSystem(vocab)}\n\n${PLAIN_FORMAT}`;
-    const user = interpreterUser(catalog, text);
-    const messages = [{ role: 'system', content: system }, { role: 'user', content: user }];
-    if (previous !== null && errors) messages.push({ role: 'assistant', content: String(previous) }, { role: 'user', content: repairMessage(errors) });
-    return { system, user, messages };
 }

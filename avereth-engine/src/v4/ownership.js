@@ -127,7 +127,7 @@ export function eventKind(e, s = null) {
 
 /** Events that record a turn and change no game state. */
 export const AUDIT_EVENTS = new Set([
-    'campaign.started', 'turn.begun', 'outcome.recorded', 'delta.rejected', 'report.missing', 'report.requested', 'check.recorded', 'search.quarry', 'note',
+    'campaign.started', 'turn.begun', 'outcome.recorded', 'delta.rejected', 'check.recorded', 'search.quarry', 'note',
     'cmd.interpreted', 'cmd.resolved', 'cmd.completed', 'cmd.expired', 'extract.applied', 'extract.failed', 'overreach.noted',
     'pulse.rolled', 'pulse.pause', 'pulse.outcome',
 ]);

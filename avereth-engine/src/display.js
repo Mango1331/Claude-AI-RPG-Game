@@ -15,12 +15,11 @@ import { formatGold } from './economy.js';
 import { bandIndex, itemLabel } from './util.js';
 import { damagePreview, combatTargets, targetLabel, partialCoverAt, distance } from './combat.js';
 import { sceneHandle, tacticalHere, sideOf, sellerHandle } from './v4/scene_handles.js';
-import { livingOf, gateCard, floorAt, entryGroup } from './v4/living.js';
+import { livingOf, floorAt, entryGroup, gateCard } from './v4/living.js';
 import { masteryChange } from './proficiency_display.js';
 import { skillOf } from './content.js';
 import { promotion, SLIP_READY, slipId, engineCountText } from './v4/guild.js';
 import { isV2 } from './v4/contract_terms.js';
-import { offerCard } from './v4/items.js';
 import { hintPanelLines } from './v4/reply_hints.js';
 import { shownRejections } from './v4/rejection_visibility.js';
 
@@ -30,50 +29,16 @@ const namer = (state, board) => (id) => board?.labels?.[id] || targetLabel(state
 const targetsText = (targets) => `COMBAT TARGETS — ${targets.map((x) => `${x.label} [${x.band}${x.cover && x.cover !== 'none' ? `, ${x.cover} cover` : ''}]`).join(' · ')}`;
 
 /**
- * The System block for the reply to this player turn ('' when nothing was resolved).
+ * The System block of this player turn ('' when nothing was resolved): its fight, check, notice and plan lines.
  * @param {object} state state after the player's turn (its outcome is state.last.outcome)
- * @param {object} [narratorCheck] a Core #7 check the reply resolved with the CHECK DIE (as the engine recomputed it)
- * @param {object} [reply] the processed reply (engine.narratorReply): its events and state, and the fight its report
- *   opened (Initiative, Turn order and HP are shown before anyone acts)
  */
-export function turnPanel(state, content, narratorCheck = null, reply = null) {
+export function turnPanel(state, content) {
     const o = state.last?.outcome;
     const lines = [];
-    // a combat step in which nothing happened is not shown when the reply's own fight lines follow (someone joined)
-    const idle = o?.kind === 'combat' && !o.records?.length && !o.note && !o.illegal && !o.started && !o.ended && !o.approach;
-    if (o?.kind === 'combat' && !(idle && reply?.opened)) lines.push(...combatLines(state, content, o));
+    if (o?.kind === 'combat') lines.push(...combatLines(state, content, o));
     if (o?.kind === 'check' && o.check) lines.push(checkLine(o.check));
     if (o?.kind === 'note' && o.notice) lines.push(sys(o.notice));
     lines.push(...planLines(o));
-    if (narratorCheck) lines.push(sys(`CHECK — ${narratorCheck.what}: ${narratorCheck.chance}% · d100 ${narratorCheck.roll} → ${narratorCheck.success ? 'SUCCESS' : 'FAILURE'}`));
-    // what the report changed; the fight it opened shows its own steps and HP below
-    if (reply?.events && reply.state) lines.push(...changeLines(state, reply.state, content, reply.opened ? reply.events.slice(0, reply.opened.from) : reply.events));
-    if (reply?.opened && reply.state) lines.push(...openedLines(reply.state, content, reply.opened));
-    // Test 5 run: six replies without a report left place, people and the quest behind the story, unseen by the player
-    // (never the tag itself in display text: the streaming regex hides everything from "<avereth>" on, the HUD included)
-    // Test 5 run 2: the missing report is asked for separately (host.js reportRequest) while the player reads
-    const secs = reply?.recovery?.ms ? ` (${(reply.recovery.ms / 1000).toFixed(1)} s)` : '';
-    if (reply && reply.report_error) {
-        const why = reply.report_error === 'no <avereth> report' ? '' : ` (${String(reply.report_error).replace(/[<>]/g, '')})`;
-        if (reply.recovery === 'pending') lines.push(sys(`NO FACT REPORT${why}: asking for it separately, the HUD follows in a moment.`));
-        else if (reply.recovery?.late) lines.push(sys(`NO FACT REPORT${why}, and the separate request came too late${secs}: the next turn had started without it. Nothing this reply established was recorded; the next report may add it.`));
-        else lines.push(sys(`NO FACT REPORT${why}${reply.recovery?.failed ? `, and the separate request brought none${secs}` : ''}: nothing this reply established was recorded, the HUD may lag behind the story. Swipe to retry, or go on: the next report may add it.`));
-    } else if (reply?.recovery?.from && reply.recovery.from !== 'attackers' && reply.recovery.from !== 'place') {
-        lines.push(sys(`REPORT RECOVERED: the reply had no fact report, a separate request supplied it${secs}.`));
-    }
-    // attackers the report committed without identifying them (delta.js: "rat pack — …"): never one silent combatant
-    if (reply?.attackers?.length) {
-        const cut = (t) => (t.length > 80 ? `${t.slice(0, 80).replace(/\s+\S*$/, '')} …` : t);
-        const who = reply.attackers.map((a) => `"${cut(String(a.by).replace(/[<>]/g, ''))}"`).join(', ');
-        if (reply.recovery === 'pending') lines.push(sys(`ATTACKERS NOT IDENTIFIED YET — ${who}: asking for them separately; the fight and its target list follow in a moment.`));
-        else lines.push(sys(`ATTACKERS NOT IDENTIFIED — ${who}${reply.recovery?.from === 'attackers' ? `, and the separate request named none${reply.recovery.late ? ' in time' : ''}${secs}` : ''}: they are not in the fight. The next report may introduce them.`));
-    } else if (reply?.recovery?.from === 'attackers') lines.push(sys(`ATTACKERS IDENTIFIED: a separate request named them${secs}.`));
-    // the city reached from the start without a spot in it (delta.js): where the reply ends is asked for separately
-    if (reply?.unplaced) {
-        const city = String(reply.unplaced.city).replace(/[<>]/g, '');
-        if (reply.recovery === 'pending') lines.push(sys(`PLACE NOT REPORTED YET — the report named ${city}, not the spot Alaric is at: asking for it separately; the HUD follows in a moment.`));
-        else lines.push(sys(`PLACE NOT REPORTED — the report named ${city}, not the spot${reply.recovery?.from === 'place' ? `, and the separate request named none${reply.recovery.late ? ' in time' : ''}${secs}` : ''}: Alaric's place is ${city}, and everyone the reply met is listed with him. The next report may name the spot.`));
-    } else if (reply?.recovery?.from === 'place') lines.push(sys(`PLACE REPORTED: ${String(reply.state?.scene.place || '').replace(/[<>]/g, '')}, named by a separate request${secs}.`));
     return lines.join('\n');
 }
 
@@ -375,6 +340,7 @@ export function worldPanel(state, content, reply = {}) {
  * (engine.js openCommitted), everyone's HP, and who acts next.
  */
 import { visibleToPc } from './party_line.js';
+import { offerCard } from './v4/items.js';
 function visibleBoard(state,b) {
     if(!b || !state.scene?.concealed?.length)return b;
     const seen=id=>visibleToPc(state,id);

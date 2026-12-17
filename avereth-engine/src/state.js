@@ -324,25 +324,17 @@ export function applyEvent(state, e) {
             break;
         case 'turn.begun': {
             if(state.pulse?.road)delete state.pulse.road;
-            // carry: the player's messages whose replies had no fact report; the next report may still record what
-            // they decided (their payments, hand-overs, accepted quests), see delta.js PLAYER OWNERSHIP
             const old = state.last || {};
-            const carry = old.report_missing ? [...(old.carry || []), old.input].filter(Boolean).slice(-3) : [];
             // Handel Stufe 1.9 (Fachplan Handel 11 §3.2 Z3): die Beträge, die die letzte Antwort für Engine-Ware anders nannte
             // (world.js offerLines, Regel price_told), gelten für die Zusage dieses Zugs; danach nicht mehr
             const told = (old.rejected || []).filter((r) => r.rule === 'price_told' && r.item?.seller).map((r) => clone(r.item));
             if (told.length) state.told = told;
             else delete state.told;
             state.turn = d.turn;
-            state.last = { outcome: null, rejected: [], check: null, input: d.input ?? null, situations: [], carry };
+            state.last = { outcome: null, rejected: [], check: null, input: d.input ?? null, situations: [] };
             state.inputs = [...(state.inputs || []), { turn: d.turn, input: d.input ?? '' }].slice(-12);
             break;
         }
-        case 'report.missing': // the narrator's reply to this turn had no (valid) fact report
-            state.last.report_missing = true;
-            break;
-        case 'report.requested': // the missing report was asked for separately (host.js reportRequest); a record only
-            break;
         // ------------------------------------------------------------------ character sheet deltas
         case 'resource.changed': {
             const s = sheetOf(state, d.id);

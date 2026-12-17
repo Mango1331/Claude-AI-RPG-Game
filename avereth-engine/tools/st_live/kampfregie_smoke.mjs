@@ -31,8 +31,8 @@ const FREE = 'I catch my breath and look over what is left of them.';
 let X_LINES = null; // what the scripted extractor reports on the next reply (null: nothing)
 
 // P6: the story's own narration is a request with the engine's context and no host follow-up head. The mock files every
-// prompt it does not know under "narrator", the host's follow-ups after a told reply too (src/host.js REPORT_REQUEST_HEAD,
-// ATTACKERS_REQUEST_HEAD, PLACE_REQUEST_HEAD): the earlier probe's three "narrator" calls of a told end round
+// prompt it does not know under "narrator", the retired Runtime V3 follow-up requests too (FACT REPORT,
+// ATTACKERS, PLACE REQUEST): the earlier probe's three "narrator" calls of a told end round
 const FOLLOW_UP = /\[AVERETH ENGINE — [A-Z ]+ REQUEST\]/;
 export const story = (c) => c.purpose === 'narrator' && c.messages.some((m) => String(m.content).includes('[AVERETH ENGINE — authoritative game state'))
     && !c.messages.some((m) => FOLLOW_UP.test(String(m.content)));

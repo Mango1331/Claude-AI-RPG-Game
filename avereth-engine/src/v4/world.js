@@ -973,7 +973,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     // .281 Etappe 11 (C-1; ENT-309, ENT-314): what of a reported fight stance or regard note the reply really shows: the
     // person (a living person here who has noticed him), their own conduct or words in the reply (knowledge.js shownBy),
     // never the player's; the meaning is the report's typed field (kind, facet), no reading of the story
-    const playerWords = () => ` ${flatWords([...(s.last?.carry || []), s.last?.input || ''].join(' '))} `;
+    const playerWords = () => ` ${flatWords(s.last?.input || '')} `;
     const personHere = (id) => typeof id === 'string' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead'
         && s.scene.present.includes(id) && s.scene.awareness[id] !== 'unaware';
     // the sentence of a stance's evidence and the sentences beside it (its aim is read there: stanceShown)

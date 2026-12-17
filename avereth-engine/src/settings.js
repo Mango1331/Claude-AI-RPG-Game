@@ -1,8 +1,7 @@
-// Patch 7.2A: the extension's settings as SillyTavern saved them, brought to this build. Settings saved before
-// 4.3.0-c.6.6.21 carry no settingsRev: their planner value stays, unchanged, as legacyPlanner, the path of the campaigns
-// started before (they carry no path of their own: src/v4/runtime.js campaignPath), so no running game changes its
-// path; the planner setting itself becomes the new default for new campaigns, V4-C. Pure: index.js stores the result.
+// The extension's settings as SillyTavern saved them, brought to this build. Pure: index.js stores the result.
 export const SETTINGS_REV = 2;
+/** Settings of retired variants (Runtime V3, path A, the old context packing): dropped from saved settings. */
+export const RETIRED_SETTINGS = Object.freeze(['runtime', 'planner', 'legacyPlanner', 'budget', 'contextPlan', 'boardVariable', 'wordSwaps', 'engineEnvelope']);
 
 /**
  * Kampfregie (Fachplan 12, P1): the combat modes a player chooses in the settings. The director's table has more rows
@@ -23,8 +22,9 @@ export const COMBAT_DEFAULT = Object.freeze({ mode: 'adaptive', rev: 2 });
  * @returns {object} the settings to use and store
  */
 export function migrateSettings(saved, defaults) {
-    const s = saved && !saved.settingsRev ? { ...saved, legacyPlanner: !!saved.planner, planner: true, settingsRev: SETTINGS_REV } : saved;
+    const s = saved;
     const out = { ...defaults, ...(s || {}) };
+    for (const k of RETIRED_SETTINGS) delete out[k];
     // Kampfregie (P2): a combat mode saved under another default revision (COMBAT_DEFAULT.rev), or one outside the player's
     // modes (an experiment build's), takes the current default once: a fallback reaches saved settings too. Only where the
     // host's defaults carry the mode (index.js DEFAULTS)

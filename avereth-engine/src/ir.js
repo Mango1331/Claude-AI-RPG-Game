@@ -1,9 +1,9 @@
-// Gen 3.5: the Unified Intent IR (docs/ARCHITECTURE_GEN35.md §2.1). A player message is read once, and both turn paths
-// write the same form: what Alaric does (acts), which names he used (links to what the engine knows) and which engine
-// resolves it (route). The deterministic parser writes the mechanical acts (attack, stealth, commands, creation:
-// src/intent.js), the interpreter the story acts (go, pay, quest.accept …: src/v4/interpret.js); the route follows
-// from the acts, the V3 engine resolves the parsed act without reading the text again, and the record of the message
-// keeps the IR, so a swipe or a regeneration reuses it and a decision trace reads one form for both paths.
+// Gen 3.5: the Unified Intent IR (docs/ARCHITECTURE_GEN35.md §2.1). A player message is read once: what Alaric does
+// (acts), which names he used (links to what the engine knows) and which engine path resolves it (route). The
+// deterministic parser (src/intent.js) writes the mechanical acts of the control route ('v3': '#' commands, creation,
+// a dead PC, combat, stealth), which engine.js playerTurn resolves without reading the text again; every other message
+// ('v4') goes to the planner (src/v4/planner.js). The record of the message keeps the IR, so a swipe or a regeneration
+// reuses it.
 import { parseIntent, linkEntities } from './intent.js';
 
 export const IR_VERSION = 'ir-1';
@@ -19,14 +19,6 @@ export function parsedAct(intent) {
     const act = { act: intent.kind, source: 'parser' };
     for (const k of ACT_FIELDS) if (intent[k] !== undefined) act[k] = intent[k];
     return act;
-}
-
-/** The interpreter's commands (after the agency guard) as IR acts; what the guard removed stays visible. */
-export function interpretedActs(kept = [], dropped = []) {
-    return [
-        ...kept.map((c) => ({ ...c, act: c.type, source: 'interpreter' })),
-        ...dropped.map((x) => ({ act: x.command?.type ?? null, seq: x.command?.seq ?? null, quote: x.command?.quote ?? null, source: 'interpreter', dropped: x.rule })),
-    ].map(({ type, ...a }) => a);
 }
 
 /**

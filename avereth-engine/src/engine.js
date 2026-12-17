@@ -9,7 +9,8 @@ import { canFight, lineBand } from './party_line.js';
 //   startCampaign(content, {seed, firstMessage})      -> events            (stored with the first message)
 //   playerTurn(state, content, input, {msg})          -> {events, outcome, command, state}   (stored with the user message)
 //   turnContext(state, content, {...})                -> {text, sections, tokens}           (injected into the prompt)
-//   narratorReply(state, content, replyText, {msg})   -> {events, clean, corrections, ...}  (stored with the reply)
+// What a reply establishes is read by the extractor and applied by src/v4/world.js (Runtime V4); this module keeps
+// the turn end helpers it shares (perception, the episodic trace, committed fights).
 //
 // State is never stored: it is fold(events) over the chat. Every roll is drawn from the counter-based Dice, so
 // re-running a turn from the same state (swipe/regenerate) yields the same results — dice are never rerolled.
@@ -20,7 +21,7 @@ import { checkProgress, restoration, defineSkill } from './skills.js';
 import { signatureSkill } from './skill_composer.js';
 import { skillCostAmount, passiveTotals, effectiveStats } from './passives.js';
 import { rankRefusal, itemProfile, starterPiece, wornPiece } from './v4/items.js';
-import { deriveCharacter, fullMana, actionsOf, rankOf } from './derived.js';
+import { deriveCharacter, actionsOf, rankOf, fullMana } from './derived.js';
 import { selectClass, selectSkills } from './creation.js';
 import { testXpFactor } from './progression.js';
 import { scaleCreature, chooseCreatureLevel, humanSheet } from './npcgen.js';
@@ -31,12 +32,11 @@ import { joinableHelpers } from './v4/fight_help.js';
 import { parseIntent } from './intent.js';
 import { runCommands, creationPanel } from './commands.js';
 import { stealthEvents, resolveCheck } from './checks.js';
-import { extractReport, reportToEvents, isGroupCreature } from './delta.js';
+import { isGroupCreature } from './delta.js';
 import { truth, knows, perceivers, entityLabel, lookOf, playerLabel, setFactEvents, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, pcNameParts, pcNamesKnown, companionsHere, seenBy, pcNameRecipients } from './knowledge.js';
 import { buildContext } from './context.js';
 import { targetQuestion } from './display.js';
-import { goldFromWords } from './economy.js';
-import { clone, hash32, normText, uniq, hasTrackerBlocks, stripTrackerBlocks, roundHalfUp, ENGINE_VERSION, bandIndex, bandName } from './util.js';
+import { clone, hash32, normText, uniq, ENGINE_VERSION, bandIndex, bandName } from './util.js';
 import { seedPlaces, lineage, encounterArea, namesYoung, kindShown } from './v4/domain.js';
 import { habitatOf, populationOf, populationFor } from './v4/population.js';
 import { rankAt, dungeonOf, trueDungeonOf } from './v4/dungeon.js';
@@ -1282,52 +1282,11 @@ function fightMemory(s, content, enc, summary) {
     };
 }
 
-// ------------------------------------------------------------------------------------------------ narrator reply
-/**
- * Validate the narrator's reply: fact report -> events, perception (who has now seen Alaric), an episodic trace of
- * the turn, and drift detection (numbers in the reply that contradict the engine -> corrections). Runtime V3: tracker
- * blocks the presentation layer still writes (<World_State>, <Character_Sheet>, <New_NPC>, <NPC_Update>) are removed
- * (stripTrackers) and never become state: the engine owns that state and renders the player's HUD.
- */
-export function narratorReply(state, content, replyText, { msg = null, stripTrackers = true } = {}) {
-    const s = clone(state);
-    const events = [];
-    const dice = Dice.from(s);
-    const emit = (e) => {
-        if (dice.n !== s.rng.n) e.rng_to = dice.n;
-        applyEvent(s, e);
-        events.push(e);
-    };
-    const { clean: raw, report, error } = extractReport(replyText);
-    const trackers = hasTrackerBlocks(raw);
-    const clean = stripTrackers ? stripTrackerBlocks(raw) : raw;
-    const res = reportToEvents(report, s, content, { msg, prose: clean });
-    res.events.forEach(emit);
-    for (const r of res.rejected) emit({ t: 'delta.rejected', d: r });
-    if (!report && s.meta.started) emit({ t: 'report.missing', d: { error } });
-    if (s.mode !== 'creation' && s.meta.started && !String(s.last.outcome?.kind || '').startsWith('creation')) {
-        perceiveAll(s, emit);
-        selfIntro(s, emit, content.start.pc.full_name);
-        const ep = episode(s, msg);
-        if (ep) emit({ t: 'memory.recorded', d: { memory: ep } });
-    }
-    const fightFrom = events.length;
-    const opened = openCommitted(s, content, dice, emit, { hold: !!res.unidentified?.length });
-    if (opened) opened.from = fightFrom; // the reply's own changes are the events before (display.js)
-    const corrections = [...res.corrections, ...trackerDrift(s, content, clean), ...combatSpeech(state, clean)];
-    // named without tag syntax: a tag in the prompt would only invite the model to write it again
-    if (trackers && stripTrackers) corrections.push('Your last reply wrote tracker blocks (world state, character sheet, NPC dossier or update): they are retired and were removed. The engine keeps that state and shows the player its HUD; write only the story and the fact report.');
-    for (const r of res.rejected) corrections.push(`Rejected from your fact report: ${r.reason}.`);
-    if (!report) corrections.push(`Your previous reply had no valid <avereth> fact report (${error}). Write it right after the story text; this reply's report may also record the player's decisions from that turn (hand-overs, coin, quests), {} if nothing.`);
-    // attackers the report committed that the engine could not tell apart (delta.js): host.js asks for them separately
-    const attackers = res.unidentified?.length ? res.unidentified : null;
-    // the city reached from the start without a spot in it (delta.js): host.js asks for the spot and who is there
-    return { events, clean, report, accepted: res.accepted, rejected: res.rejected, corrections, report_error: report ? null : error, attackers, unplaced: res.unplaced || null, opened, state: s };
-}
+// ------------------------------------------------------------------------------------------------ turn end helpers
 
 /**
- * Perception: an NPC that can see Alaric now knows his appearance and remembers the first sight of him. Runtime V4
- * calls it at every step that changes who is with him (src/v4/world.js), V3 at the end of the reply.
+ * Perception: an NPC that can see Alaric now knows his appearance and remembers the first sight of him. The world
+ * applier calls it at every step that changes who is with him (src/v4/world.js).
  */
 export function perceiveAll(s, emit, { unaware = null } = {}) {
     const own = new Set(companionsHere(s));
@@ -1372,22 +1331,6 @@ function discloseName(s, emit, factId, nameFact, { naming = false } = {}) {
         }
         emit({ t: 'knowledge.gained', d: { who: id, about: factId, stance: 'knows', source: 'told:pc', turn: s.turn, minute: s.clock.minute } });
     }
-}
-
-/**
- * Combat silence (the player after Testrun 4: NPC talk during a fight is only noise): a reply to a Round that leaves
- * the fight running must carry no dialogue; if it does, the next engine block says so. Only the story part counts,
- * not the tracker blocks after it (NPC dossiers quote sample lines).
- */
-function combatSpeech(state, clean) {
-    if (!state.encounter) return [];
-    const story = String(clean).split(/<(?:Blocks|World_State|Character_Sheet|New_NPC|NPC_Update)\b/)[0];
-    // Alaric's own words, as the player declared them ("fuck *i curse*"), are the player's, not the narrator's
-    const said = normText(state.last?.input || '');
-    const lines = (story.match(/"[^"\n]{2,}"|“[^”\n]{2,}”/g) || []).filter((q) => !(said && normText(q) && said.includes(normText(q))));
-    if (!lines.length) return [];
-    const first = lines[0].slice(1, -1).trim();
-    return [`Combat silence broken: ${lines.length} spoken line${lines.length > 1 ? 's' : ''} in your last reply (e.g. "${first.length > 40 ? `${first.slice(0, 37)}...` : first}"). While combat is ACTIVE nobody talks.`];
 }
 
 /**
@@ -1460,37 +1403,6 @@ export function episode(s, msg) {
     };
 }
 
-/** Numbers about Alaric in the reply that contradict the engine (Testrun-v1: "Init 8", missing Coin, arrow drift). */
-export function trackerDrift(s, content, text) {
-    const out = [];
-    const pc = s.entities.pc;
-    if (!pc?.sheet) return out;
-    const sh = pc.sheet;
-    const dv = deriveCharacter(sh, content);
-    const others = s.scene.present.filter((id) => id !== 'pc').flatMap((id) => [s.entities[id]?.name, ...(s.entities[id]?.descriptors || [])]).filter(Boolean).map(normText);
-    const lines = String(text).split(/\n/).filter((l) => !others.some((o) => normText(l).includes(o)));
-    const seen = new Set();
-    const flag = (field, shown, value, why = '') => {
-        if (seen.has(field) || Number(shown) === value) return;
-        seen.add(field);
-        out.push(`Tracker drift: ${field} shown as ${shown}, engine value is ${value}${why}. Use the engine value.`);
-    };
-    for (const l of lines) {
-        let m;
-        if ((m = /\bInit(?:iative)?\s*[:=]?\s*(\d+)/i.exec(l))) flag('Initiative', m[1], dv.init, ` (floor(AGI + PER × 0.5), effective AGI ${effectiveStats(sh, content).AGI} PER ${effectiveStats(sh, content).PER})`);
-        if ((m = /\bHP\s*[:=]?\s*(\d+)\s*\/\s*(\d+)/i.exec(l)) && Number(m[2]) === dv.maxHp) flag('HP', m[1], sh.hp);
-        if ((m = /\bSTA\s*[:=]?\s*(\d+)\s*\/\s*(\d+)/i.exec(l)) && Number(m[2]) === dv.maxSta) flag('STA', m[1], sh.sta);
-        if ((m = /\bMP\s*[:=]?\s*(\d+)\s*\/\s*(\d+)/i.exec(l)) && Number(m[2]) === dv.maxMp) flag('MP', m[1], sh.mp);
-        if ((m = /\bXP\s*[:=]?\s*(\d+)\s*\/\s*(\d+)/i.exec(l))) flag('XP', m[1], sh.xp);
-        if (sh.inventory.standard_arrow !== undefined && ((m = /\b(\d+)\s+(?:Standard\s+)?Arrows?\b/i.exec(l)) || (m = /\bArrows?\s*[:=(]\s*(\d+)/i.exec(l)))) flag('Arrows', m[1], sh.inventory.standard_arrow);
-        if ((m = /\bCoin\s*[:=]\s*([^|\n]+)/i.exec(l))) {
-            const gold = goldFromWords(m[1]);
-            if (gold !== null && gold !== sh.gold) flag('Gold', gold, sh.gold);
-        }
-    }
-    return out;
-}
-
 // ------------------------------------------------------------------------------------------------ context
 /**
  * The prompt block for the upcoming generation. outcome defaults to the one recorded for this turn.
@@ -1500,9 +1412,4 @@ export function turnContext(state, content, opts = {}) {
     const outcome = opts.outcome !== undefined ? opts.outcome : state.last.outcome;
     const situations = opts.situations || state.last.situations || [];
     return buildContext(state, content, { ...opts, outcome, situations });
-}
-
-/** Fold a list of per-message event arrays into the campaign state. */
-export function foldChat(eventLists) {
-    return fold(eventLists.flat());
 }

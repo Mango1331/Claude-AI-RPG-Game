@@ -29,9 +29,10 @@ import { worldVocab } from './extract.js';
 //   barrier               the host waits for the current extraction/repair before starting the next normal turn.
 //                         closeLatePending remains a safety net for reloads/out-of-band calls that bypass that host job.
 //
-// A V3 campaign never reaches this module's V4 branches: prepareGenerationAsync and processReplyAny hand it to host.js.
+// index.js lets no other campaign protocol reach this module (campaignSupport); a chat without a campaign starts one on
+// its greeting (host.js startOnGreeting).
 import {
-    rec, setRec, foldChat, foldBlock, hasCampaign, hudSelectionLine, lastUserIndex, lastPlayerIndex, lastReplyIndex, prepareGeneration, processReply,
+    rec, setRec, foldChat, foldBlock, hasCampaign, hudSelectionLine, lastUserIndex, lastPlayerIndex, lastReplyIndex, startOnGreeting,
     turnBlock, laterTurns, showPanel, syncSwipe, messageEvents, foldStats, inputRecordError, lastToldIndex,
 } from '../host.js';
 import { negotiationReaction, playerTurn } from '../engine.js';
@@ -43,18 +44,17 @@ import { renderHud, boardView, targetChoices, hudMode } from '../hud.js';
 import { worldPanel } from '../display.js';
 import { applyEvent } from '../state.js';
 import { scanChat } from '../validate.js';
-import { hash32, clone, swapWords, stripReasoning, stripTrackerBlocks } from '../util.js';
+import { hash32, clone, stripReasoning, stripTrackerBlocks } from '../util.js';
 import { engineGrantGroups, engineGrants } from './loot.js';
-import { playerTurnV4, storySequence, replyTurnV4 } from './turn.js';
-import { readTurn, irRecord, interpretedActs, IR_VERSION } from '../ir.js';
+import { storySequence, replyTurnV4 } from './turn.js';
+import { readTurn, irRecord, IR_VERSION } from '../ir.js';
 import { buildCatalog, extractorCatalog, guardContext } from './catalog.js';
-import { interpreterRequest, parseInterpretation, INTERPRETER_VERSION } from './interpret.js';
 import { guardCommands } from './agency.js';
 import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION, OPTIONAL_ANSWERS } from './extract.js';
 import { postBoard, BOARD_VERSION } from './guild.js';
 import { planBoard, familiesOf } from './quests/index.js';
 import { extractionFailedEvents } from './world.js';
-import { hallOf, settlementOf, placeName, sameSettlement, membership, boardKey, today, sameDay, listingsOf, listedToday, supportedRanks } from './domain.js';
+import { hallOf, settlementOf, sameSettlement, membership, boardKey, today, sameDay, listingsOf, listedToday, supportedRanks } from './domain.js';
 import { finalizeGrowth, growthDrafts, activationsOf, after } from './growth.js';
 import { FORGE_VERSION, forgeRequest, parseForge, passiveForgeRequest, parsePassiveForge } from './forge.js';
 import { passiveDrafts, offerPassives, deedEvidence } from './passive_growth.js';
@@ -76,9 +76,7 @@ export const RECORD_V4 = 3;
 // the first call and in its repair (no answer left: no story turn); the extractor its 2500 once. The Forge, at 900 as the
 // planner, gets room as well. A repair asks with the budget of its call (ask below)
 export const LLM = {
-    interpret: { temperature: 0.1, maxTokens: 2500 },
     extract: { temperature: 0.1, maxTokens: 4000 },
-    board: { temperature: 0.6, maxTokens: 3000 },
     plan: { temperature: 0.1, maxTokens: 2000 },
     forge: { temperature: 0.6, maxTokens: 1500 },
     // Kampfregie: the short commentary of a local fight round (30–80 words asked; room for a model that runs long)
@@ -138,22 +136,6 @@ export function campaignSupport(chat) {
 }
 
 /**
- * Patch 7.2: the path a V4 campaign plays on, 'c' (the semantic planner, the product path) or 'a' (the interpreter of
- * Runtime V4-A). A campaign started from 4.3.0-c.6.6.21 on keeps the path it started with (campaign.started path), so
- * a later change of the setting never moves a running game to another path. A campaign started before has none and
- * follows `unpinned` as it always did: the planner setting as it stood before 7.2 (index.js keeps it as legacyPlanner).
- * @returns {'c'|'a'|null} null without a V4 campaign
- */
-export function campaignPath(chat, unpinned) {
-    if (campaignRuntime(chat) !== 'v4') return null;
-    for (const m of chat) {
-        const e = messageEvents(m).find((x) => x.t === 'campaign.started');
-        if (e) return e.d.path === 'c' || e.d.path === 'a' ? e.d.path : unpinned ? 'c' : 'a';
-    }
-    return unpinned ? 'c' : 'a';
-}
-
-/**
  * Patch 8.2 (live 21.10.2026 13:33: the extractor's median went from 4 s to 23 s with prompts 1.6 % longer): one LLM
  * call as the record keeps it (plan, interp, board, extraction: technical telemetry, never a game event): its purpose,
  * its time, and what the provider reported of it — why it ended and the tokens it counted. Nothing is estimated: a
@@ -199,37 +181,10 @@ async function ask(llm, messages, purpose, overrides = {}) {
     }
 }
 
-// ------------------------------------------------------------------------------------------------ interpreter
+// ------------------------------------------------------------------------------------------------ planner (prototype C)
 export const PLAN_RAN_OUT = 'Your previous answer was empty: it ran out of room before the JSON. Answer the PLAYER MESSAGE now with the JSON object alone, at once and short: {"commands":[...]} with every mechanical action he takes in this message, {"commands":[]} only when he takes none. Do not deliberate; no prose.';
 
-/** The interpreter call with its one repair (plan §3.4). */
-export async function interpretMessage(llm, content, catalog, text) {
-    const vocab = content.commandVocab;
-    const req = interpreterRequest(vocab, catalog, text);
-    const first = await ask(llm, req.messages, 'interpret');
-    let ms = first.ms;
-    const calls = [first.call];
-    if (!first.ok) return { commands: null, failed: true, error: first.error, ms, repaired: false, calls };
-    let p = parseInterpretation(first.content, vocab, catalog, { text });
-    let repaired = false;
-    // Build .142 (§4.4): an answer that is valid but leaves a named price or coin without its evidence gets the same one
-    // repair as a hint; its first commands stand if the repair brings no valid answer
-    if (!p.commands || p.hints?.length) {
-        const rep = interpreterRequest(vocab, catalog, text, { previous: first.content, errors: p.commands ? p.hints : p.errors });
-        const second = await ask(llm, rep.messages, 'interpret_repair');
-        ms += second.ms;
-        calls.push(second.call);
-        repaired = true;
-        if (second.ok) {
-            const q = parseInterpretation(second.content, vocab, catalog, { text });
-            if (q.commands || !p.commands) p = q;
-        }
-    }
-    return p.commands ? { commands: p.commands, failed: false, error: null, ms, repaired, raw: p.raw, calls } : { commands: null, failed: true, error: (p.errors || []).join('; ').slice(0, 200) || 'invalid answer', ms, repaired, calls };
-}
-
-// ------------------------------------------------------------------------------------------------ planner (prototype C)
-/** Prototype C (src/v4/planner.js): the planner call with its one repair, as the interpreter's. */
+/** The planner call (src/v4/planner.js) with its one repair. */
 export async function planMessage(llm, content, ctx, text, { recent = '', isCurrent = () => true, moveHints = null } = {}) {
     const vocab = content.commandVocab;
     const req = plannerRequest(vocab, ctx, text, { recent });
@@ -890,17 +845,16 @@ function turnPerf(r, t0, f0, waited) {
 }
 
 /**
- * Before a generation: V3 campaigns as prepareGeneration (host.js). A V4 campaign resolves the latest player message
- * once (stored on it, so swipes and regenerations reuse the interpretation, the board and the dice): V3-routed turns
- * (commands, creation, combat, stealth) through the V3 engine, story turns through interpreter and handlers.
- * @returns the same shape as prepareGeneration
+ * Before a generation: the latest player message is resolved once (stored on it, so swipes and regenerations reuse
+ * the plan, the board and the dice): '#' commands, character creation and a dead PC through the deterministic control
+ * route (engine.js playerTurn), every other message through the planner and the handlers (plannedTurn).
+ * @returns {{action: 'none'|'clear'|'abort'|'panels'|'context'|'not_executed'|'fold_blocked', dirty: boolean, panels?: string[], context?: object, index?: number}}
  */
 export async function prepareGenerationAsync(chat, content, { type = 'normal', settings = {}, llm = null, waited = null, isCurrent = () => true } = {}) {
     const stale = () => ({ action: 'abort', dirty: false, stale: true });
     if (!isCurrent()) return stale();
     if (type === 'quiet' || type === 'impersonate') return { action: 'clear', dirty: false };
     if (!hasCampaign(chat)) return { action: 'none', dirty: false };
-    if (campaignRuntime(chat) !== 'v4') return prepareGeneration(chat, content, { type, settings });
     refreshRevisionDisplay(chat);
     const t0 = Date.now();
     const f0 = foldStats();
@@ -950,13 +904,12 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             r=actionRefused(inputHash,'Die Verhandlung zuerst beantworten oder abbrechen.');commit();
             return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
         }
-        const isC = campaignPath(chat, settings.legacyPlanner ?? settings.planner) === 'c';
-        let routine = isC && guildRoutine(actionInput, before, content);
+        let routine = guildRoutine(actionInput, before, content);
         if(actionInput){
             const valid=validateActionSelection(actionInput.selection,before,content);
             if (actionInput.selection?.kind === 'trade.accept' && valid.ok) {
                 const trade = tradeDraft(before, content, actionInput.selection);
-                if (isC && actionInput.tradeRoutine === true && trade.routine && trade.label === actionInput.text) {
+                if (actionInput.tradeRoutine === true && trade.routine && trade.label === actionInput.text) {
                     routine = actionInput.selection;
                 } else if (trade.issued || trade.issues || actionInput.tradeRoutine) {
                     r=actionRefused(inputHash,'Bitte Waren und Preis am Tresen erneut bestätigen.');commit();
@@ -977,12 +930,12 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         const management = /^#party\s+(invite|tactic|wait|follow|remove|disband|accept|pay|help)(?:\s+(.+))?$/i.exec(msg.mes.trim());
         // User29 P06: a request for help in this fight is a party act in a fight too (his Turn there, as a tactical request)
         const partyMode = before.mode==='story' || (before.mode==='combat' && ['tactic','help'].includes(management?.[1].toLowerCase()));
-        const native = management && !actionInput && partyMode && isC && rulesetOf(before)>=2
+        const native = management && !actionInput && partyMode && rulesetOf(before)>=2
             ? await nativePartyControl(before,content,{act:management[1].toLowerCase(),ref:management[2]?.trim(),source:msg.mes,revision:actionPrefix(chat,u)},
                 messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}),current)
-            : !actionInput && (ir.intent?.kind === 'command' || /^#field\b/i.test(msg.mes.trim())) && before.mode === 'story' && isC && rulesetOf(before) >= 2
+            : !actionInput && (ir.intent?.kind === 'command' || /^#field\b/i.test(msg.mes.trim())) && before.mode === 'story' && rulesetOf(before) >= 2
             ? nativeAction(before,content,msg.mes,u,{hintSlot:settings.hintSlot !== false}) : null;
-        const dest = !actionInput && isC && before.mode==='story' && rulesetOf(before)>=2 && /^#go\s+(\S+)$/i.exec(msg.mes.trim());
+        const dest = !actionInput && before.mode==='story' && rulesetOf(before)>=2 && /^#go\s+(\S+)$/i.exec(msg.mes.trim());
         if (dest) {
             // D4 (UI-1): every allowed known destination of "Wege & Ziele" by its id, also one the panel folds under
             // "Mehr", with the step form of its option (outside a Dungeon its gate, at the gate going in); the GO handler
@@ -1036,7 +989,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
                 } else if (cue.beats.length) r.combat_cue = { v: DIRECTOR_VERSION, mode, reason: cue.reason, beats: cue.beats };
             }
         } else
-        if (isC && !control) {
+        if (!control) {
             if (typeof llm !== 'function') throw new Error('Runtime V4 needs an LLM call for the planner');
             r = await plannedTurn(chat, content, { u, before, ir, inputHash, llm, previous: null, isCurrent: current, settings });
             if (!current()) return stale();
@@ -1065,37 +1018,6 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             const paid = t.command ? t.events.find((e) => e.t === 'decision.closed' && e.d?.expect) : null;
             const tradeLocal = paid ? tradeLocalOf(t.state, t.events, paid.d.expect.seller) : null;
             r = { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRecord(ir), ...(tradeLocal ? { trade_local: tradeLocal } : {}), events: t.events, command: t.command ? { panels: t.command.panels, llm: t.command.llm } : null };
-        } else {
-            if (typeof llm !== 'function') throw new Error('Runtime V4 needs an LLM call for the interpreter');
-            const catalog = buildCatalog(before, content);
-            const ip = await interpretMessage(llm, content, catalog, msg.mes);
-            if (!current()) return stale();
-            if (ip.failed) {
-                r = {
-                    v: RECORD_V4, input_hash: inputHash, route: 'v4', ir: irRecord(ir, []),
-                    interp: { version: INTERPRETER_VERSION, ms: ip.ms, failed: true, repaired: ip.repaired, commands: null, error: ip.error || undefined, ...(ip.calls?.length ? { llm: ip.calls } : {}) },
-                    events: [], command: null,
-                };
-                r.perf = turnPerf(r, t0, f0, waited);
-                commit();
-                return {
-                    action: 'abort', dirty: true,
-                    notice: `Avereth Engine: interpreter failed${ip.error ? ` (${ip.error})` : ''}. Regenerate or send the message again; no story turn was generated.`,
-                };
-            }
-            const guarded = guardCommands(msg.mes, ip.commands, guardContext(before, content, catalog));
-            const need = boardFor(before, content, guarded.kept);
-            const board = need ? engineBoard(before, content, need) : null;
-            const t = playerTurnV4(before, content, msg.mes, {
-                msg: u, commands: guarded.kept, dropped: guarded.dropped, board,
-                interp: { version: INTERPRETER_VERSION, ms: ip.ms, source: ip.repaired ? 'json_repaired' : 'json', failed: false, error: null },
-            });
-            r = {
-                v: RECORD_V4, input_hash: inputHash, route: 'v4', ir: irRecord(ir, interpretedActs(guarded.kept, guarded.dropped)),
-                interp: { version: INTERPRETER_VERSION, ms: ip.ms, failed: false, repaired: ip.repaired, commands: ip.commands, ...(ip.calls?.length ? { llm: ip.calls } : {}) },
-                board: boardRecord(board),
-                events: t.events, command: t.command ? { panels: t.command.panels, llm: null } : null,
-            };
         }
         if (!current()) return stale();
         if (!r.perf) r.perf = turnPerf(r, t0, f0, waited);
@@ -1235,12 +1157,12 @@ export function reasoningNotes(chat, end = chat.length) {
 }
 
 /**
- * A reply was received: V3 campaigns as processReply (host.js). In a V4 campaign the reply is prose only (a stray
+ * A reply was received (a chat's greeting starts its campaign: host.js startOnGreeting). The reply is prose only (a stray
  * <avereth> block or tracker is removed) and its world waits for the extractor: extraction 'pending'.
  * @returns {{changed: boolean, extract?: boolean, result?: object}}
  */
 export function processReplyAny(chat, id, content, opts = {}) {
-    if (campaignRuntime(chat) !== 'v4') return processReply(chat, id, content, opts);
+    if (campaignRuntime(chat) !== 'v4') return startOnGreeting(chat, id, content, opts);
     const msg = chat[id];
     if (bindGeneratedReply(chat, id, opts.generatedFrom)) {
         delete msg.extra.avereth;

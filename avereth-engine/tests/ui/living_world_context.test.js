@@ -20,7 +20,7 @@ test('Current rank and historical companion memory use the same active branch as
  assert.match(block(chat,87),/Guild Proven/);
  const early=foldChat(chat,26).state;
  assert.equal(early.guild.membership.rank,'Novice');
- const recall=turnContext(state,content,{input:'How did Ossen die?',lore:false,contextPlan:true,flexBudget:2400,outcome:null,situations:[]}).text;
+ const recall=turnContext(state,content,{input:'How did Ossen die?',lore:false,flexBudget:2400,outcome:null,situations:[]}).text;
  assert.match(recall,/Ossen \(killed\)/);
  assert.doesNotMatch(recall,/Open thread .*Ossen wants/);
  assert.match(recall,/Historical.*Ossen wants/);

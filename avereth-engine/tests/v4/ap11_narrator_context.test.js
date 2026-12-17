@@ -50,13 +50,12 @@ test('AP-11 K-01: the atlas animals are no second source beside the populations;
     assert.doesNotMatch(brief, GERMAN, brief);
 });
 
-test('AP-11 I221: his question about his rank brings the engine\'s condition of the next one; other turns and the old packing do not', async () => {
+test('AP-11 I221: his question about his rank brings the engine\'s condition of the next one; other turns do not', async () => {
     const { g } = await registered({ board: null });
     await say(g, 'How much more work before I can move up from Novice?', { type: 'talk', to: null, quote: 'How much more work before I can move up from Novice?' });
     const t = contextOf(g);
     const line = (t.match(/GUILD RANK[^\n]*/) || [''])[0];
     assert.match(line, /from Novice to Proven: 5 full Novice contracts completed \(he has 0; a partial settlement counts for none\) and Power Rank E \(he is F at level \d+; E from level 15\)\. He does not meet it yet\./, line);
-    assert.doesNotMatch(contextOf(g, { contextPlan: false }), /GUILD RANK/, 'the old packing stays as it was');
     await g.reply('Serra shrugs.', { expected: {}, deltas: [] });
     await say(g, 'I look at the notices on the wall.', { type: 'talk', to: null, quote: 'I look at the notices on the wall' });
     assert.doesNotMatch(contextOf(g), /GUILD RANK/);

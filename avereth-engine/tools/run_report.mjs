@@ -4,15 +4,10 @@
 // blocks, with the generation time from the chat file. Rows are matched by the player's message, never by position (a
 // discarded attempt or a regeneration is a request of its own).
 //
-// With --replay <fixture.json> it also rebuilds each request of an old run the way this engine version would send it
-// (engine block and history window), once with the Megumin preset unchanged and once with the checklist of
-// docs/RUNTIME_V3.md §9 applied. The before/after tables in RUNTIME_V3 §6 come from:
-//   node tools/run_report.mjs <Testrun-4 server log> --replay tests/testrun_v4/fixture.json
-//
-// A report request (host.js reportRequest: the separate request for a reply's missing fact report) is a row of its own,
+// A report request (retired Runtime V3: the separate request for a reply's missing fact report) is a row of its own,
 // marked [Report], and kept out of the narration averages; its time comes from the reply's record in the chat file.
 //
-// Usage: node tools/run_report.mjs <server log> [<chat .jsonl>] [--replay <fixture.json>]
+// Usage: node tools/run_report.mjs <server log> [<chat .jsonl>]
 //   <server log>: SillyTavern's console output with "Chat Completion request:" / "Chat Completion response:" lines.
 //   A streamed reply is not logged there (only its request): prompt tokens are then estimated from characters (~) and
 //   the output split is unknown, so measure with streaming off.
@@ -21,7 +16,6 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { stripTrackerBlocks } from '../src/util.js';
-import { REPORT_REQUEST_HEAD } from '../src/host.js';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const CHARS_PER_TOKEN = 4.3; // GLM on the Testruns (4.27-4.35); only used when a request has no usage
@@ -106,7 +100,7 @@ const trackerChars = (text) => text.length - stripTrackerBlocks(text).length;
 export const lastInput = (messages) => String([...messages].reverse().find((m) => m.role === 'user')?.content ?? '');
 const normInput = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
 /** A report request: its system prompt starts with the request head; the player's message and the reply are quoted. */
-export const isReportRequest = (messages) => String(messages?.[0]?.content ?? '').startsWith(REPORT_REQUEST_HEAD.slice(0, 40));
+export const isReportRequest = (messages) => String(messages?.[0]?.content ?? '').startsWith('[AVERETH ENGINE — FACT REPORT REQUEST]');
 const quoted = (messages, from, to) => {
     const t = lastInput(messages);
     const a = t.indexOf(from);
@@ -207,36 +201,6 @@ function matchGeneration(gens, input, respText) {
     return best;
 }
 
-// ------------------------------------------------------------------------------------------------ Runtime V3 replay
-/** Engine block and history window of this engine version for every turn of a fixture, keyed by the player's message. */
-export async function replayFixture(fixture) {
-    const { loadContentPack } = await import('../src/content.js');
-    const { prepareGeneration, processReply, projectPromptHistory } = await import('../src/host.js');
-    const { parseSwaps } = await import('../src/util.js');
-    const content = await loadContentPack(async (name) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', name), 'utf8')));
-    const swaps = parseSwaps('ledger=register');
-    const ai = (mes) => ({ is_user: false, is_system: false, mes, swipe_id: 0, swipes: [mes], swipe_info: [{ extra: {} }], extra: {} });
-    const chat = [ai(fixture.greeting)];
-    processReply(chat, 0, content, { seed: fixture.seed, swaps });
-    // as the extension runs it: recent turns bounded by the window, world lore from the card's lorebook
-    const settings = { recentTurns: 4, engineLore: false };
-    for (const input of fixture.creation || []) { // Test 5 on: creation by System panels before the story
-        chat.push({ is_user: true, is_system: false, mes: input, extra: {} });
-        prepareGeneration(chat, content, { type: 'normal', settings });
-        chat.at(-1).is_system = true; // the extension hides a line the System answered
-    }
-    const turns = new Map();
-    for (const t of fixture.turns) {
-        chat.push({ is_user: true, is_system: false, mes: t.input, extra: {} });
-        const gen = prepareGeneration(chat, content, { type: 'normal', settings });
-        const core = chat.map((m) => ({ ...m }));
-        projectPromptHistory(core, { keepTurns: 4 });
-        turns.set(normInput(t.input), { engine: gen.context?.text?.length || 0, history: core.reduce((a, m) => a + m.mes.length, 0) });
-        chat.push(ai(t.reply));
-        processReply(chat, chat.length - 1, content, { swaps });
-    }
-    return { turns, contract: content.narrator.contract_text.length };
-}
 
 // ------------------------------------------------------------------------------------------------ report
 /** One row per request: prompt categories (tokens), output split (tokens), duration. */
@@ -267,16 +231,6 @@ export function measure(pairs, { lore = [], gens = [] } = {}) {
     });
 }
 
-/** The same request as this engine version would send it: Megumin unchanged, and with the RUNTIME_V3 §9 checklist. */
-export function v3Columns(row, replay) {
-    if (row.request) return null;
-    const t = replay.turns.get(normInput(row.input));
-    if (!t) return null;
-    const tok = (c) => Math.round(c / row.ratio);
-    const engineOnly = { ...row.parts, trackerHistory: 0, contract: tok(replay.contract), engine: tok(t.engine), history: tok(t.history) };
-    const withMegumin = { ...engineOnly, dossier: 0, npcBank: 0, trackerTemplate: 0 };
-    return { engineOnly, withMegumin };
-}
 
 const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
 const fmt = (v) => (v == null ? '–' : Math.round(v).toLocaleString('de-DE'));
@@ -329,13 +283,11 @@ function printReport(rows, replay) {
 
 async function main() {
     const args = process.argv.slice(2);
-    const at = args.indexOf('--replay');
-    const replayFile = at >= 0 ? args.splice(at, 2)[1] : null;
     const detail = args.indexOf('--detail');
     const detailTurns = detail >= 0 ? args.splice(detail, 2)[1].split(',').map(Number) : [];
     const [logFile, chatFile] = args;
     if (!logFile) {
-        console.error('usage: node tools/run_report.mjs <server log> [<chat .jsonl>] [--replay <fixture.json>] [--detail 7,9]');
+        console.error('usage: node tools/run_report.mjs <server log> [<chat .jsonl>] [--detail 7,9]');
         process.exit(2);
     }
     const { pairs, errors } = parseServerLog(fs.readFileSync(logFile, 'utf8'));
@@ -343,14 +295,14 @@ async function main() {
     const lore = Object.values(lorebook.entries).map((e) => String(e.content || '').trim()).filter((s) => s.length > 40);
     const gens = chatFile ? chatGenerations(fs.readFileSync(chatFile, 'utf8')) : [];
     const rows = measure(pairs, { lore, gens });
-    const replay = replayFile ? await replayFixture(JSON.parse(fs.readFileSync(replayFile, 'utf8'))) : null;
+    const replay = null;
     const repeats = pairs.map((p, i) => (p.repeatOf ? `#${i + 1} = #${p.repeatOf}` : null)).filter(Boolean);
     console.log(`${pairs.length} Anfragen, ${pairs.filter((p) => p.resp).length} mit Antwort im Log${repeats.length ? `, ${repeats.length} mit der alten Antwort einer früheren Anfrage (gleiche ID, nicht mitgezählt: ${repeats.join(', ')})` : ''}${errors.length ? `, ${errors.length} nicht lesbar: ${errors.slice(0, 3).join('; ')}` : ''}\n`);
     printReport(rows, replay);
     for (const n of detailTurns) {
         const r = rows.find((x) => x.n === n);
         if (!r) continue;
-        const v = replay ? v3Columns(r, replay) : null;
+        const v = null;
         console.log(`\n### Anfrage ${n}: ${short(r.input)} (${r.ratio.toFixed(2)} Zeichen/Token)\n`);
         console.log(`| Kategorie | Vorher${v ? ' | Engine V3 allein | V3 + Megumin-Checkliste' : ''} |`);
         console.log(`|---|---:${v ? '|---:|---:' : ''}|`);

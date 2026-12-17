@@ -5,7 +5,6 @@ import { heldOf, openOf } from './party_rewards.js';
 import {negotiationPrompt} from './v4/surrender.js';
 import { eventCue } from './v4/pulse.js';
 import { occasionLines } from './v4/hint_slot.js';
-import { ordinaryChoice } from './v4/travel_continuation.js';
 import { privateQuestsOf, questVisible, starterPool } from './content.js';
 import { chronicleLine } from './v4/combat_truth.js';
 // Context Builder: turns the campaign state into the smallest high-signal prompt block for this turn
@@ -30,11 +29,10 @@ import { threadCurrent } from './threads.js';
 import { goalLines } from './v4/intents.js';
 import { featuresAt, featureText } from './v4/features.js';
 import { dungeonOf, trueDungeonOf, dungeonText, nearDungeons, exitsFrom, exitText, roomLabel, wayBetween } from './v4/dungeon.js';
-import { sectionExits } from './v4/sections.js';
-import { travelTargetLines } from './v4/movement.js';
+import { ordinaryChoice } from './v4/travel_continuation.js';
 import { arrivalFloor } from './v4/arrival.js';
 import { endBridge } from './v4/turn_end.js';
-import { contextLines as livingLines, thresholdSlot, encounterRoster, guardianAccessLines, floorAt as livingFloorAt } from './v4/living.js';
+import { thresholdSlot, encounterRoster, guardianAccessLines, floorAt as livingFloorAt, contextLines as livingLines } from './v4/living.js';
 import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere, boardKey, today } from './v4/domain.js';
 import {localBrief,localPops} from './v4/local_context.js';
 import { estimateTokens, formatClock, itemLabel, joinList, normText, tokenize } from './util.js';
@@ -47,10 +45,11 @@ import { counterOffers } from './trade_input.js';
 import { tradeOf } from './v4/counter.js';
 import { settlementLife, gearTradeTurn, characterOccasion, characterLine, arrivalChain } from './v4/settlement.js';
 import { profileOf, sourceText, gearText, gearMarketText } from './v4/items.js';
-import { DEFAULT_FLEX_BUDGET, LEGACY_ORDER, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
+import { DEFAULT_FLEX_BUDGET, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
+import { sectionExits } from './v4/sections.js';
+import { travelTargetLines } from './v4/movement.js';
 
 const COMPACT_ROW_LIMIT = 170;
-export const DEFAULT_BUDGET = 1400;
 export const DEFAULT_RULES_BUDGET = 800;
 export const DEFAULT_RECENT_TURNS = 4; // turns still visible in the chat history are not retrieved again
 export { DEFAULT_FLEX_BUDGET };
@@ -898,7 +897,7 @@ function retrievalQuery(state, content, input, lastReply) {
  * The RELEVANT section: memories, facts, Quests and open threads ranked for this turn (src/retrieval.js) and packed
  * into its share of the budget. Exported so tests can read the ranking as well as the packed lines.
  */
-export function retrieveRelevant(state, content, { input = '', lastReply = '', budget = DEFAULT_BUDGET, pinnedIds = new Set(), recentTurns = DEFAULT_RECENT_TURNS, weights } = {}) {
+export function retrieveRelevant(state, content, { input = '', lastReply = '', budget = DEFAULT_FLEX_BUDGET, pinnedIds = new Set(), recentTurns = DEFAULT_RECENT_TURNS, weights } = {}) {
     const sceneNode = state.meta?.runtime === 'v4' && state.scene.at ? state.scene.at : state.scene.location;
     const loc = state.entities[sceneNode] || content.locations.get(sceneNode) || state.places?.[sceneNode];
     const others = state.scene.present.filter((id) => id !== 'pc' && state.entities[id]);
@@ -1074,11 +1073,10 @@ function tradeHere(state, content, focus = [], counter = []) {
 
 /**
  * Build the per-turn engine block.
- * opts: {input, outcome, corrections: string[], budget, flexBudget, rulesBudget, recentTurns, situations: string[], weights, lastReply, systemQuery, lore, envelope, contextPlan, hintSlot}
- * .281 Etappe 8 (F5a, Fachplan F §3.3): contextPlan (default on) packs a V4 campaign's block by the source register
- * (src/context_sources.js): mandatory fields never displaced, rule texts in the rules allowance, scene core and
- * continuity in the flexible budget (budget; default 2.400 = F-P4 A+ first candidate) by the turn's situation profile.
- * contextPlan === false (and every V3 campaign) keeps the old packing byte for byte (budget default 1.400).
+ * opts: {input, outcome, corrections: string[], flexBudget, rulesBudget, recentTurns, situations: string[], weights, lastReply, systemQuery, lore, envelope, hintSlot}
+ * .281 Etappe 8 (F5a, Fachplan F §3.3): the context plan packs the block by the source register (src/context_sources.js):
+ * mandatory fields never displaced, rule texts in the rules allowance, scene core and continuity in the flexible budget
+ * (flexBudget; default 2.400 = F-P4 A+ first candidate) by the turn's situation profile.
  */
 /**
  * .287 (QUEST-06, ENT-351, GPT-U26-02): today's board of a Guild hall as the narrator may know it before Alaric reads it –
@@ -1119,10 +1117,8 @@ function pursuedHere(state, q, outcome, scan) {
 }
 
 export function buildContext(state, content, opts = {}) {
-    const plan2 = opts.contextPlan !== false && state.meta?.runtime === 'v4';
-    // .281 Gegenreview 1: flexBudget is v2's flexible budget (host.js: settings.contextBudget); the old packing (switch
-    // off, every V3 campaign) keeps budget (settings.budget). A caller that gives only budget means it for either
-    const budget = plan2 ? opts.flexBudget ?? opts.budget ?? DEFAULT_FLEX_BUDGET : opts.budget ?? DEFAULT_BUDGET;
+    // the context plan's flexible budget (host.js: settings.contextBudget)
+    const budget = opts.flexBudget ?? opts.budget ?? DEFAULT_FLEX_BUDGET;
     const input = opts.input || '';
     const lastReply = proseOnly(opts.lastReply).slice(-1500);
     const sceneNode = state.meta?.runtime === 'v4' && state.scene.at ? state.scene.at : state.scene.location;
@@ -1147,8 +1143,7 @@ export function buildContext(state, content, opts = {}) {
         const helpRule = 'FREE HELP — only Guild contracts are formal quests. NPCs may request help, offer paid work, make promises and react freely. Preserve requests, deeds, relationships and outcomes as ordinary world continuity; no private Quest acceptance, objectives, READY, turn-in, work certificate, automatic reward or Quest XP. A present NPC may voluntarily hand over a credible gift or payment now; promises/recounts are not new money.';
         const handovers = (state.credits || []).filter(x => x.gift && (x.turn === state.turn || state.scene.present.includes(x.gift.from))).slice(-4).map(x => `${x.gift.from}: ${x.gold} gold (${x.gift.why})`);
         // .281 F5a (§3.3.2): the rule text once in the rules allowance, the engine's recorded handovers as mandatory data
-        if (plan2) { add('help', helpRule, 0); add('help_gifts', `RECORDED HANDOVERS (engine): ${handovers.join('; ') || 'none'}`, 0); }
-        else add('help', helpRule + ' Already recorded handovers: ' + (handovers.join('; ') || 'none'), 0);
+        add('help', helpRule, 0); add('help_gifts', `RECORDED HANDOVERS (engine): ${handovers.join('; ') || 'none'}`, 0);
     }
     const memberIds = (state.scene.present || []).filter(id => {
         const member = state.party?.members[id];
@@ -1203,14 +1198,14 @@ export function buildContext(state, content, opts = {}) {
     // counter's engine lines, trade_input.js counterOffers); a stored offer of the same id is the record and stands once
     // (a merchant by trade, counter.js tradeOf; the Guild desk's Ankauf comes with a trade step). The turn's situation
     // profile stays as it was: only the trade lines and the price rule come
-    const bookFocus = v4 && plan2 && state.mode !== 'creation' && !state.encounter ? (tradeFocus(opts).length ? tradeFocus(opts)
+    const bookFocus = v4 && state.mode !== 'creation' && !state.encounter ? (tradeFocus(opts).length ? tradeFocus(opts)
         : focusNpcIds.filter((id) => !['guild', null, undefined].includes(tradeOf(state, id, content)))) : [];
     const counterBook = bookFocus.flatMap((p) => counterOffers(state, content, p)).filter((o) => o.stock === 'counter' && !state.offers?.[o.id] && (o.lines || []).length);
     // .281 Etappe 8 (F5a Teil B; Fachplan F §3.3.4, Fable .279 V6/W14): "Kontextplan v2" takes every person from ONE
     // selection (knowledge.js selectPeople): perspective first, cheap features for everyone, one level of representation
     // each (no person in two of NOT HERE, NAMED, KNOWN PEOPLE, AWAY and the arrival cards), texts only for the selected.
     // The old packing (switch off) keeps its channels as they were
-    const people = plan2 && state.mode !== 'creation' ? selectPeople(state, { input, lastReply, focus: focusNpcIds, arrival: arrivalIds, members: memberIds, scored }) : null;
+    const people = state.mode !== 'creation' ? selectPeople(state, { input, lastReply, focus: focusNpcIds, arrival: arrivalIds, members: memberIds, scored }) : null;
     const compactCards = new Map(focusNpcIds.map((id) => [id, compactNpcCard(state, content, id, focusWords)]));
     const knownNames = ids => ids.map(id => state.entities[id]?.known_name ?? state.entities[id]?.name).filter(Boolean).join(', ') || 'none';
     if (focusNpcIds.length) add('npc_compact', `CURRENT INTERLOCUTORS — names Alaric knows: ${knownNames(focusNpcIds)}. Preserve recognition/experience; invitations alone authorize no movement or purchases:\n` + focusNpcIds.map((id) => compactCards.get(id)).join('\n'), 0);
@@ -1252,7 +1247,7 @@ export function buildContext(state, content, opts = {}) {
     const namedCards = absent.map((id) => npcCard(state, content, id, focusWords, { absent: true }) + (people ? witnessedRow(state, id, people.index) : ''));
     if (absent.length) add('named', `${namedHead}\n${namedCards.join('\n')}`, 2, false, { head: namedHead, entries: namedCards, entryIds: absent });
     // User29 P18 (Fachplan §6 P18): a few unused ordinary names for a new person, with the priority rule (src/v4/new_names.js)
-    if (plan2 && v4 && state.mode !== 'creation') add('new_names', newNamesLine(state, content), 1);
+    if (v4 && state.mode !== 'creation') add('new_names', newNamesLine(state, content), 1);
     add('combat', combatBlock(state, content, opts), 0);
     if (state.party) add('party','PARTY AGREEMENTS (engine)\n'+partySummary(state).join('\n'),1);
     if (v4 && !npcFight && (opts.outcome?.c || opts.outcome?.auth?.c)) {
@@ -1277,10 +1272,8 @@ export function buildContext(state, content, opts = {}) {
             const posted = hall ? boardState(state, hall, reading, later, official.some((q) => q.status === 'listed')) : null;
             const listing = [...official.map(q => `- ${q.id}: ${q.title} [${q.status}]`), ...(posted ? [`- ${posted}`] : [])];
             // .281 F5a (§3.3.2): the rule text in the rules allowance; the listing (mandatory) keeps its authority sentence
-            if (plan2) {
-                add('guild_rules', guildRule, 0);
-                add('guild_authority', `OFFICIAL GUILD OFFERS (engine listing; only [listed] contracts are selectable, and one becomes Alaric's only by an ACCEPTS line of the engine):\n${listing.join('\n') || '- No official listings established.'}`, 0);
-            } else add('guild_authority', `${guildRule}\n${listing.join('\n') || '- No official listings established.'}`, 0);
+            add('guild_rules', guildRule, 0);
+            add('guild_authority', `OFFICIAL GUILD OFFERS (engine listing; only [listed] contracts are selectable, and one becomes Alaric's only by an ACCEPTS line of the engine):\n${listing.join('\n') || '- No official listings established.'}`, 0);
         }
     }
 
@@ -1291,9 +1284,9 @@ export function buildContext(state, content, opts = {}) {
         || (state.decisions || []).some((d) => (d.kind === 'purchase' || d.kind === 'sale') && (!d.at || d.at === state.scene.at));
     // Handel Stufe 1.3 (Fachplan Handel 11 §7.2, HF2-A): where only engine lines are open here (of the merchants in focus)
     // and he has no open trade decision, the narrator names their fixed prices; the total rule stays for captured lines
-    if (v4 && plan2 && (trading || counterBook.length) && !npcFight && state.mode !== 'creation' && engineOnlyHere(state, tradeFocus(opts), counterBook)) add('price_contract', ENGINE_PRICES, 0, true);
+    if (v4 && (trading || counterBook.length) && !npcFight && state.mode !== 'creation' && engineOnlyHere(state, tradeFocus(opts), counterBook)) add('price_contract', ENGINE_PRICES, 0, true);
     else if (v4 && trading && !npcFight && state.mode !== 'creation') add('price_contract', 'PRICES — a price binds only as ONE total in coin for exactly the goods or service named ("fifty-six gold for these fourteen plates", "twenty gold for the room tonight"). A price per piece, several part prices or a usual rate are talk until the trader states that total. Whoever agrees to a price says the total again, also when Alaric proposed it ("Sixty gold it is, for all fourteen plates."); a bare "Done." binds nothing. An appraisal, approval or later delivery keeps a price open until a new total is stated.'
-        + (v4 && plan2 && engineAnyHere(state, tradeFocus(opts), counterBook) ? ENGINE_FIXED : ''), 0, true);
+        + (v4 && engineAnyHere(state, tradeFocus(opts), counterBook) ? ENGINE_FIXED : ''), 0, true);
 
     // .185 (Z1.2; natural batch 13.11.2026, Rogue T40–T43: the innkeeper asked four times for the room paid in T39):
     // what the engine booked here that stays paid
@@ -1330,7 +1323,7 @@ export function buildContext(state, content, opts = {}) {
         // Arch-Paket 3 (§13.4.5): the populations of the areas that matter now – where he is, where this turn's ways go, and
         // the areas of his active hunts
         const goals=(opts.outcome?.auth?.gos || []).filter(g=>!g.after && !g.guide && state.places[g.to] && !['unknown','false'].includes(state.places[g.to].known)).map(g=>g.to);
-        const brief=plan2 && state.mode!=='creation' && !opts.systemQuery && localBrief(state,goals,input);
+        const brief=state.mode!=='creation' && !opts.systemQuery && localBrief(state,goals,input);
         if (brief) add('world_area',brief,0);
         const populations = localPops(state,goals,input);
         if (populations.length) add('world_populations', `ESTABLISHED WORLD POPULATIONS — fixed independently of Alaric; do not rescale, rename or replace them to make a contract easy. New individuals there use this supported kind, not unrelated weak wildlife. No mandatory attack or automatic spawn.\n${populations.map(p => `${state.places[p.area].name}: ${p.species}, body-plan ${p.anchor}, individual levels ${p.levels.join('-')}${p.regional ? `, typically ${p.group.join('-')}, ${p.sign}.` : '; count and risk follow the actual encounter/contract, not his level.'}`).join('\n')}`, 0);
@@ -1344,27 +1337,21 @@ export function buildContext(state, content, opts = {}) {
     // offer exists is such a turn. .281 Etappe 9: the one rule (src/v4/settlement.js gearTradeTurn), unchanged, which the
     // planner's and the extractor's catalogs read too (F-P7/ENT-325)
     const gearTurn = v4 && gearTradeTurn(state, content, { input, outcome: opts.outcome });
-    if (gearTurn) {
-        const offers = Object.values(state.offers || {}).filter(o => o.status === 'open' && !o.bid && state.scene.present.includes(o.seller))
-            // .281 Teil B (U6/B16): what is left of a lot, never a lot bought up (the old packing's RECORDED GOODS)
-            .flatMap(o => o.lines.filter(l => l.kind === 'goods').map(l => [l, leftText(state, o, l, null)]).filter(([, t]) => t).map(([l, t]) => `${l.what}: ${gearText(l.profile) || 'ordinary merchandise'} · ${t}`)).slice(0, 8);
-        // .281 F5a (§3.3.2): the market's rules in the rules allowance; the goods recorded here are the protected trade
-        // data below (Teil B)
-        if (plan2) add('gear_market', gearMarketText(content, true), 0);
-        else add('gear_market', `${gearMarketText(content, true)}${offers.length ? `\nRECORDED GOODS: ${offers.join('; ')}` : ''}`, 0);
-    }
+    // .281 F5a (§3.3.2): the market's rules in the rules allowance; the goods recorded here are the protected trade
+    // data below (Teil B)
+    if (gearTurn) add('gear_market', gearMarketText(content, true), 0);
     // .281 Etappe 8 (F5a Teil B; ENT-354, ENT-360, ENT-361; Fachplan F Ergänzung Wirtschaft): in a trade (the turn's
     // trade, an open offer or his open decision here, or the gear market's own turn) the trade here now is mandatory
     // data of "Kontextplan v2": the positions with what is left and their price, the counterparty, a bid as one package,
     // his limits; closed offers and bought-up positions are none of it. The old packing keeps RECORDED GOODS above
-    if (plan2 && (trading || gearTurn || counterBook.length) && !npcFight && state.mode !== 'creation') {
+    if ((trading || gearTurn || counterBook.length) && !npcFight && state.mode !== 'creation') {
         const lines = tradeHere(state, content, tradeFocus(opts), counterBook);
         if (lines.length) add('trade_open', `TRADE HERE NOW (the engine's record; only these can be bought or sold here now: what was bought up, sold or closed is not on offer; a price not shown is not set):\n${lines.join('\n')}`, 0);
     }
 
     // AP-11 (II-B Ivo I221): his question about his Guild rank gets the engine's condition of the next rank (context plan v2;
     // the old packing stays byte for byte)
-    if (plan2 && v4 && state.mode !== 'creation' && RANK_ASK.test(input || '')) {
+    if (v4 && state.mode !== 'creation' && RANK_ASK.test(input || '')) {
         const line = promotionLine(state, content);
         if (line) add('guild_rank', line, 0);
     }
@@ -1410,10 +1397,8 @@ export function buildContext(state, content, opts = {}) {
         const v2Rules = activeQuests.some((q) => q.kind === 'guild_contract' && isV2(q)) ? `\n${CONTRACT_V2_RULES}` : '';
         // .281 F5a (§3.3.2): the memory's rule texts (how to use it, QUEST PLAY) once in the rules allowance; the
         // contracts themselves (status, payout, READY, memory) are mandatory data
-        if (plan2) {
-            add('quests', `ACTIVE QUEST MEMORY (engine):\n${questLines.join('\n')}`, 0);
-            add('quest_rules', `${questHead.replace(/:$/, '.')}\n${questPlay}${v2Rules}`, 0);
-        } else add('quests', `${questHead}\n${questLines.join('\n')}\n${questPlay}${v2Rules}`, 0);
+        add('quests', `ACTIVE QUEST MEMORY (engine):\n${questLines.join('\n')}`, 0);
+        add('quest_rules', `${questHead.replace(/:$/, '.')}\n${questPlay}${v2Rules}`, 0);
         // the scene core: only the data of the contracts v2 this scene pursues (at or under one of its sites, a GO of this
         // turn there, this turn's acceptance or turn-in of it, or his message naming it), at most two; every other active
         // contract keeps its short line above
@@ -1531,8 +1516,8 @@ export function buildContext(state, content, opts = {}) {
     if (fixes.length > CORRECTION_LINES || fixes.some((c) => String(c).length > CORRECTION_CHARS)) lost.push({ source: 'corrections', reason: 'bound', lines: Math.max(0, fixes.length - CORRECTION_LINES), cut: fixes.filter((c) => String(c).length > CORRECTION_CHARS).length });
     if (opts.systemQuery) {
         add('resolved', `SYSTEM QUERY (#system): ${opts.systemQuery}\nAnswer ONLY as the System (neutral, private, computer-like): no narration, no NPC reactions, story time and combat stay frozen. Use the state above, Core rules and player-known content; show formulas and arithmetic when useful; say INSUFFICIENT INFORMATION when data is missing. Never reveal hidden NPC data.`, 0);
-    } else if (state.meta?.runtime === 'v4') {
-        // Runtime V4: PLAYER ACTIONS (a story turn) or the V3 resolution (combat, stealth), then prose only
+    } else {
+        // PLAYER ACTIONS (a story turn) or the engine's resolution (combat, stealth), then prose only
         const o = opts.outcome;
         // .281 Etappe 10 (Fachplan B 2E, §4.5; U5, ENT-61): an ordinary event of this turn's scene window keeps to the edge
         // of a conversation: a scene window (no leg, no pause), nobody threatening here, and someone here he is talking
@@ -1550,15 +1535,12 @@ export function buildContext(state, content, opts = {}) {
         const occasions = o?.kind === 'v4' ? occasionLines(o, { on: opts.hintSlot !== false, room: settlementLine ? 1 : 2 }) : [];
         if (occasions.length) add('occasions', occasions.join('\n'), 1, false, { entries: occasions, sep: '\n' });
         if (state.mode !== 'creation') add('report', V4_OUTPUT_LINE, 0, true);
-    } else {
-        add('resolved', opts.outcome ? `RESOLVED THIS TURN (binding):\n${outcomeBlock(state, content, opts.outcome, {hudSpeech:opts.hudSpeech})}` : '', 0);
-        add('report', reportInstruction(content, reportKeys(state, content, { outcome: opts.outcome, scan: `${input} ${lastReply}` })), 0, true);
     }
 
     // .281 F5a (§3.3.3): the situation profile from the booked turn alone (outcome, the engine's situations and offers, the
     // state, the interlocutor score >= 400 of an addressed or acting person); a Guild command makes it a Guild turn, the
     // hall alone only when nobody is addressed
-    if (plan2) return packV2(state, content, sections, {
+    return packV2(state, content, sections, {
         budget, rulesCap, opts, continuity, compactCards, companionBlock, focusNpcIds, arrivalIds, arrivalPlans, people, lost,
         profile: situationProfile({
             systemQuery: !!opts.systemQuery,
@@ -1571,54 +1553,6 @@ export function buildContext(state, content, opts = {}) {
             rest: !!opts.outcome?.auth?.rest,
         }),
     });
-
-    // pack by priority under budget (priority 0 always kept; sections with their own allowance don't count)
-    let used = sections.filter((s) => s.priority === 0 && !s.own).reduce((a, s) => a + s.tokens, 0);
-    if (v4 && state.mode !== 'creation' && !state.encounter && !opts.systemQuery) {
-        const allowance = Math.min(215, Math.floor(budget * 0.16), budget - used);
-        add('private_recall', privateRecall(state, opts.outcome, allowance), 0.5);
-    }
-    // .278 C-0 (Fachplan C §5.1, C-F2-B, ENT-137, T-01): the people he knows who are not here (KNOWN PEOPLE) take a social
-    // share of their own, by the situation, never a new must-have section: none in a fight; the orientation of 180 tokens
-    // or 13 % of the budget; half again in a personal conversation (someone he speaks to by name or acts with); never more
-    // than the room the engine's must-haves, his own recall and the scene's own sections of priority 1 (ACTIVE SCENE, the
-    // party, the settlement, quests, goals) leave: it displaces none of them, only retrieved text (named, relevant, lore)
-    // as before. What did not fit is named in the diagnosis
-    const social = { allowance: 0, used: 0, entries: [], dropped: [] };
-    if (continuity.length) {
-        const conversation = scored.some((x) => x.score >= 400);
-        const base = Math.min(180, Math.floor(budget * 0.13));
-        const recall = sections.find((x) => x.name === 'private_recall')?.tokens || 0;
-        const scene = sections.filter((x) => x.priority === 1).reduce((n, x) => n + x.tokens, 0);
-        social.allowance = state.encounter || opts.systemQuery ? 0 : Math.max(0, Math.min(conversation ? Math.round(base * 1.5) : base, budget - used - recall - scene));
-        const head = KNOWN_PEOPLE_HEAD;
-        let t = estimateTokens(head);
-        const kept = [];
-        for (const x of continuity) {
-            const n = estimateTokens(x.text) + 1;
-            if (t + n <= social.allowance) { kept.push(x); t += n; social.entries.push(x.id); } else social.dropped.push(x.id);
-        }
-        // priority 1 as until .277, added after the scene's own sections of priority 1: packed after them
-        if (kept.length) { add('npc_continuity', `${head}\n${kept.map((x) => x.text).join('\n')}`, 1); social.used = t; }
-    }
-    const kept = new Set(sections.filter((s) => s.priority === 0));
-    for (const s of sections.filter((x) => x.priority > 0).sort((a, b) => a.priority - b.priority)) {
-        if (used + s.tokens <= budget) { kept.add(s); used += s.tokens; }
-    }
-    // .281 F0 (Fachplan F §10.3, ENT-340): the local register line (branch_register) was packed and counted, never written.
-    // .281 F5a (§3.3.1): the order is the source register's (src/context_sources.js LEGACY_ORDER), not a second list
-    const final = LEGACY_ORDER.map((n) => sections.find((s) => s.name === n && kept.has(s))).filter(Boolean);
-    const text = final.map((s) => s.text).join('\n\n');
-    const describe = section => ({ name: section.name, tokens: section.tokens, own: section.own,
-        npcIds: Object.values(state.entities).filter(e => e.kind === 'npc' && section.text.includes(e.id)).map(e => e.id) });
-    return { text, sections: final.map(({ name, tokens }) => ({ name, tokens })), dropped: sections.filter((s) => !kept.has(s)).map((s) => s.name), tokens: estimateTokens(text),
-        diagnostics: { v: 1, budget, rulesBudget: rulesCap, tokens: estimateTokens(text), budgetedTokens: used,
-            overflow: Math.max(0, used - budget), separateTokens: final.filter(x => x.own).reduce((n,x) => n+x.tokens,0), focusNpcIds,
-            ...(arrivalIds.length ? { arrivalNpcIds: arrivalIds } : {}), ...(arrivalPlans.length ? { arrivalPlans } : {}),
-            // .278 C-0 (Fachplan C §9.1 0.10): what of each person the narrator got (their card's social rows, the
-            // companion block's), the social share of KNOWN PEOPLE and who of it did not fit
-            ...(v4 ? { social: { ...social, cards: Object.fromEntries([...compactCards].map(([id, text]) => [id, socialRows(text)])), ...(companionBlock ? { companions: companionBlock.fields } : {}) } } : {}),
-            delivered: final.map(describe), dropped: sections.filter(x => !kept.has(x)).map(describe), ...(lost.length ? { lost } : {}) } };
 }
 
 const KNOWN_PEOPLE_HEAD = 'KNOWN PEOPLE — narrator continuity, not local presence or shared NPC knowledge. Preserve established history; a new predicament needs a new cause, never replay an old rescue. Use existing identities; fuller names do not create new people:';
@@ -1704,36 +1638,8 @@ export function loreKeys(state, content) {
     return [...new Set(keys.filter(Boolean))];
 }
 
-// Situational fact-report schema (Runtime V3): the parser accepts every key on every turn, but the prompt lists only
-// the keys that can matter now — the full list cost ~800 tokens on every turn, including combat rounds.
-const STORY_KEYS = ['time', 'place', 'location', 'forced_by', 'new', 'enter', 'leave', 'position', 'aware', 'concealed', 'facts', 'learn', 'believe', 'attitude', 'memory', 'items', 'coin', 'threads', 'combat'];
-const COMBAT_KEYS = ['time', 'new', 'enter', 'leave', 'concealed', 'facts', 'memory', 'combat', 'intent'];
 const QUEST_RE = /\b(?:quests?|jobs?|bills?|bount\w*|contracts?|guild|board|notices?|postings?|rewards?|tasks?|commissions?|hire\w*|work)\b/i;
 const REST_RE = /\b(?:rest\w*|sleep\w*|eat\w*|meal|drink\w*|heal\w*|bandag\w*|potion|tend\w*|camp\w*|inn)\b/i;
-
-/** The report keys this turn can use: none in character creation, the combat set while a fight runs, else story. */
-export function reportKeys(state, content, { outcome = null, scan = '' } = {}) {
-    if (state.mode === 'creation' || String(outcome?.kind || '').startsWith('creation')) return [];
-    if (state.encounter && !outcome?.ended) return COMBAT_KEYS;
-    const keys = [...STORY_KEYS];
-    const quests = Object.values(state.quests).filter(q => questVisible(state, q)).some((q) => q.status === 'offered' || q.status === 'active');
-    if (quests || QUEST_RE.test(`${scan} ${state.scene.place || ''}`)) keys.push('quests');
-    const s = state.entities.pc?.sheet;
-    const dv = s ? deriveCharacter(s, content) : null;
-    if (REST_RE.test(scan) || (dv && (s.hp < dv.maxHp || s.mp < dv.maxMp || s.sta < dv.maxSta))) keys.push('recover');
-    if (outcome?.kind === 'narrative' && outcome.check_die) keys.push('check');
-    if ((state.pending_combat || []).length) keys.push('intent');
-    return keys;
-}
-
-export function reportInstruction(content, keys = Object.keys(content.narrator.report.keys)) {
-    const r = content.narrator.report;
-    if (!keys.length) return 'FACT REPORT: end the reply with <avereth>{}</avereth> (character creation: nothing to report).';
-    const all = r.keys;
-    const listed = Object.keys(all).filter((k) => keys.includes(k));
-    // the last line before generation (Test 5 run: without the Megumin <Blocks> duty at the end, 6 of 9 replies had none)
-    return `FACT REPORT: ${r.instruction}\n${listed.map((k) => `${k}: ${all[k]}`).join(' | ')}${listed.includes('new') && listed.includes('aware') ? `\nExample: ${r.example}` : ''}\nEnd EVERY reply with <avereth>{…}</avereth>, {} if nothing new.`;
-}
 
 /** Deterministic salience from this input and existing shared records, independent of present-array order. */
 function interlocutorScores(state, input, lastReply, outcome) {

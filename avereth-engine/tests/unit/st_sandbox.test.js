@@ -27,7 +27,7 @@ test('ST sandbox: a personal SillyTavern is refused by the guard of every smoke 
     assert.throws(() => assertSandbox(st), /not the SillyTavern of an Avereth sandbox/);
     assert.throws(() => assertSandbox(undefined), /set AVERETH_ST_DIR/);
     const before = snapshot(path.dirname(st));
-    for (const script of ['run_c.mjs', 'run_v4.mjs', 'run.mjs', 'setup.mjs', 'run_greeting.mjs']) {
+    for (const script of ['run_c.mjs', 'run_greeting.mjs']) {
         const r = spawnSync(process.execPath, [path.join(ENGINE, 'tools/st_live', script)], { env: { ...process.env, AVERETH_ST_DIR: st, AVERETH_ST_OUT: path.join(st, 'out') }, encoding: 'utf8', timeout: 60000 });
         assert.notEqual(r.status, 0, script);
         assert.match(r.stderr, /refusing AVERETH_ST_DIR=.*not the SillyTavern of an Avereth sandbox/, script);

@@ -1,5 +1,5 @@
 // Runtime V4 test harness: a chat transcript played through the product's host path (src/v4/runtime.js) the way the
-// SillyTavern extension plays it (index.js), with the model calls scripted: the interpreter answers the commands a test
+// SillyTavern extension plays it (index.js), with the model calls scripted: the planner answers the commands a test
 // gives it, the extractor the answer a test gives it. The board is the engine's (src/v4/quests); a test's listings become
 // its notices through the fixture family (./quest_fixture.js).
 import { samePlace } from '../../src/v4/place_refs.js';
@@ -31,7 +31,7 @@ export class Chat4 {
      * @param {{seed?: number, greeting?: string, listings?: object[]|null, boardFails?: boolean}} opts listings: the
      *   notices of the board (fixture listings, ./quest_fixture.js; null: the engine's own board); boardFails: an empty board
      */
-    constructor(content, { seed = 7, greeting = GREETING, listings = null, boardFails = false, legacyPrivateQuests = false, fProgression = false, fBalance = false, starterAoe = false, organicPlaces = false, planner } = {}) {
+    constructor(content, { seed = 7, greeting = GREETING, listings = null, boardFails = false, legacyPrivateQuests = false, fProgression = false, fBalance = false, starterAoe = false, organicPlaces = false, planner = true } = {}) {
         this.content = fixtureContent(content, () => (this.boardFails ? [] : this.listings));
         this.chat = [{ mes: greeting, is_user: false, is_system: false, extra: {} }];
         ensureCampaign(this.chat, content, { seed, runtime: 'v4', planner });
@@ -55,10 +55,14 @@ export class Chat4 {
         this.ids = new Map(); // a fixture's listing id -> the id the engine booked
         this.llm = async ({ messages, purpose }) => {
             this.calls.push({ purpose, messages });
-            if (purpose.startsWith('interpret')) {
+            if (purpose.startsWith('plan')) {
                 const plan = this.contract !== false && hasFinanceContract(this.content.deltaVocab) ? financePlan({ commands: this.map(this.commands) }, this.content) : { commands: this.map(this.commands) };
                 // Handel Stufe 3: und die Übersetzung auf das Angebotsbuch (tools/replay/contract_s3.mjs)
-                return JSON.stringify(this.contract !== false && hasTradeContract(this.content.commandVocab) ? { ...plan, commands: tradeCommandsOf(plan.commands, this.state(), this.content) } : plan);
+                const out = this.contract !== false && hasTradeContract(this.content.commandVocab) ? { ...plan, commands: tradeCommandsOf(plan.commands, this.state(), this.content) } : plan;
+                // the planner's own fields: every command quotes the player's message, in its order
+                const text = this.chat.findLast((m) => m.is_user)?.mes || '';
+                out.commands = (out.commands || []).map((c, i) => ({ seq: i + 1, quote: text, ...c }));
+                return JSON.stringify(out);
             }
             if (purpose.startsWith('extract')) {
                 // Historical scripted fixtures omit the new context; migrate their wire answer only.
@@ -130,7 +134,7 @@ export class Chat4 {
         return foldChat(this.chat, end).state;
     }
 
-    /** A player message; the interpreter answers `commands`. Returns the prepareGeneration result. */
+    /** A player message; the planner answers `commands`. Returns the prepareGenerationAsync result. */
     async player(text, commands = []) {
         this.chat.push({ mes: text, is_user: true, is_system: false, extra: {} });
         this.commands = commands;

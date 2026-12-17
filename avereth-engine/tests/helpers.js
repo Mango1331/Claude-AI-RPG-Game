@@ -1,11 +1,12 @@
 // Test helpers: load the content pack and schemas from disk, a small game harness that plays turns the way the
-// SillyTavern extension does (player message -> engine; narrator reply -> fact report), and scripted dice.
+// engine resolves them (player message -> engine; what a reply established -> fact report events), and scripted dice.
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { loadContentPack } from '../src/content.js';
-import { startCampaign, playerTurn, narratorReply, turnContext } from '../src/engine.js';
-import { fold } from '../src/state.js';
+import { startCampaign, playerTurn, turnContext } from '../src/engine.js';
+import { reportToEvents } from '../src/delta.js';
+import { fold, applyEvent } from '../src/state.js';
 import { validateState } from '../src/validate.js';
 import { assertOwnership } from '../src/v4/world.js';
 
@@ -62,8 +63,6 @@ export class Game {
         if (content.start.ruleset === 1) delete this.log[0].d.private_quests;
         this.state = fold(this.log);
         this.lastInput = '';
-        this.lastReply = '';
-        this.corrections = [];
     }
 
     check() {
@@ -80,25 +79,25 @@ export class Game {
         return r;
     }
 
-    reply(report = {}, prose = 'The narration continues.') {
-        const text = typeof report === 'string' ? report : `${prose}\n<avereth>${JSON.stringify(report)}</avereth>`;
-        const r = narratorReply(this.state, this.content, text, { msg: this.log.length });
+    /** What a reply established, as a fact report read by delta.js reportToEvents (the reader the V4 world keeps). */
+    reply(report = {}) {
+        const s = structuredClone(this.state);
+        const r = reportToEvents(report, s, this.content, { msg: this.log.length, prose: '' });
+        for (const e of r.events) applyEvent(s, e);
         this.log.push(...r.events);
-        this.state = r.state;
-        this.lastReply = r.clean;
-        this.corrections = r.corrections;
+        this.state = s;
         this.check();
         return r;
     }
 
-    turn(text, report = {}, prose) {
+    turn(text, report = {}) {
         const p = this.input(text);
-        const n = this.reply(report, prose);
+        const n = this.reply(report);
         return { p, n };
     }
 
     context(opts = {}) {
-        return turnContext(this.state, this.content, { input: this.lastInput, lastReply: this.lastReply, corrections: this.corrections, ...opts });
+        return turnContext(this.state, this.content, { input: this.lastInput, ...opts });
     }
 
     ranger(skills = 'Aimed Shot + Power Shot') {

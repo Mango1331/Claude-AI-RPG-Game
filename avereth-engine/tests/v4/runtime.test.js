@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadContent, ROOT } from '../helpers.js';
 import { Chat4, GREETING } from './harness.js';
-import { ensureCampaign, foldChat, prepareGeneration, rec } from '../../src/host.js';
+import { ensureCampaign, foldChat, rec } from '../../src/host.js';
 import {
     prepareGenerationAsync, processReplyAny, runExtraction, applyExtraction, extractionRequest, pendingExtraction, campaignRuntime,
     onEditedV4, LATE_CORRECTION,
@@ -41,29 +41,21 @@ async function created(opts = {}) {
     return g;
 }
 
-test('the campaign runtime: new V4 campaigns carry it; a V3 chat stays V3 and never calls an LLM', async () => {
+test('the campaign runtime: a new campaign carries Runtime V4 and path C', async () => {
     const g = await created();
     assert.equal(campaignRuntime(g.chat), 'v4');
     assert.equal(g.state().meta.runtime, 'v4');
     const chat = [{ mes: GREETING, is_user: false, is_system: false, extra: {} }];
     ensureCampaign(chat, content, { seed: 7 });
-    assert.equal(campaignRuntime(chat), 'v3');
-    chat.push({ mes: 'Warrior', is_user: true, is_system: false, extra: {} });
-    let called = 0;
-    const v3 = prepareGeneration(structuredClone(chat), content, {});
-    const r = await prepareGenerationAsync(chat, content, { llm: async () => { called += 1; return null; } });
-    assert.equal(r.action, v3.action);
-    assert.equal(called, 0);
+    assert.equal(campaignRuntime(chat), 'v4');
+    assert.equal(rec(chat[0]).events.find((e) => e.t === 'campaign.started').d.path, 'c');
 });
 
 test('the greeting of a new chat starts the campaign in the runtime set for new campaigns (SillyTavern 1.19 sends MESSAGE_RECEIVED "first_message" for it)', () => {
     const v4 = [{ mes: GREETING, is_user: false, is_system: false, extra: {} }];
-    assert.equal(processReplyAny(v4, 0, content, { seed: 7, runtime: 'v4' }).changed, true);
+    assert.equal(processReplyAny(v4, 0, content, { seed: 7 }).changed, true);
     assert.equal(campaignRuntime(v4), 'v4');
     assert.equal(foldChat(v4).state.scene.at, 'loc.redmarch.verge');
-    const v3 = [{ mes: GREETING, is_user: false, is_system: false, extra: {} }];
-    processReplyAny(v3, 0, content, { seed: 7 });
-    assert.equal(campaignRuntime(v3), 'v3', 'no runtime given: V3, as before');
 });
 
 test('the router: commands, creation, combat and stealth stay with the V3 engine; everything else is a story turn', async () => {
@@ -117,17 +109,17 @@ test('an extractor that answers nothing usable gets one primary call plus one em
     assert.doesNotMatch(next.context.text, /could not read what your last reply established/);
 });
 
-test('an interpreter transport/schema failure aborts narration and is asked again on Regenerate (no cache)', async () => {
+test('a planner answer that stays invalid books nothing and is asked again on Regenerate (no cache)', async () => {
     const g = await created();
     const base = g.llm;
     let fail = true;
-    g.llm = async (req) => (req.purpose.startsWith('interpret') && fail ? 'I think he wants to go to the guild.' : base(req));
+    g.llm = async (req) => (req.purpose.startsWith('plan') && fail ? 'I think he wants to go to the guild.' : base(req));
     const p = await g.player(T('t1').player, T('t1').commands);
     const r = rec(g.chat.at(-1));
-    assert.equal(p.action, 'abort');
-    assert.match(p.notice, /interpreter failed/i);
+    assert.equal(p.action, 'not_executed');
+    assert.match(p.notice, /planner failed/i);
     assert.equal(r.interp.failed, true);
-    assert.deepEqual(r.events, [], 'a failed interpreter does not create a story turn or world events');
+    assert.deepEqual(r.events, [], 'a failed planner does not create a story turn or world events');
     const continued = await prepareGenerationAsync(g.chat, content, { type: 'continue', llm: g.llm });
     assert.equal(continued.action, 'abort', 'Continue cannot bypass a failed interpretation');
     fail = false;

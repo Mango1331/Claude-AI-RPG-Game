@@ -317,8 +317,6 @@ export const PERSON_SOURCES = Object.freeze(SOURCES.filter((s) => s.kanal === 'p
  * NOW line of a present person goes with their card; party agreements are no person's level). 'name': NOT HERE in where.
  */
 export const PERSON_LEVELS = Object.freeze({ compact: ['npc_compact'], card: ['present', 'named'], short: ['companions', 'npc_continuity'], name: ['where'] });
-/** The old packing's output order: the register's section names in register order (no second list). */
-export const LEGACY_ORDER = Object.freeze([...new Set(SOURCES.filter((s) => !s.v2).map((s) => s.name || s.id))]);
 
 export const klasseOf = (src, profile) => (typeof src.klasse === 'string' ? src.klasse : src.klasse[profile] ?? src.klasse.default);
 export const weightOf = (src, profile) => src.situationen ? src.situationen[profile] ?? src.situationen.default ?? 1 : 1;

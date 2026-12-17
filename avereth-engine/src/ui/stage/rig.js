@@ -3,6 +3,7 @@
 import { paintResident } from './rig-resident.js';
 import { paintLook } from './look.js';
 import { drawActor } from './rig-drawing.js';
+import { limb } from './rig-form.js';
 import { poses } from './rig-motion.js';
 import { creatureIndex, castType } from './cast-types.js';
 
@@ -87,11 +88,84 @@ function rotation(name,samples,loop) {
     return (i,t)=>parents.reduce((a,f)=>a-f(i,t),total(i,t));
 }
 
-function framesOf(name,samples,loop,action) {
+// Secondary motion only. At clip build time, let a damped spring lag
+// behind the authored cloth angle and the acceleration of its attachment.
+// The fixed sample step and periodic warm-up make seeking and tempo changes
+// deterministic. No integration during playback and no feedback into IK.
+const drape={cape:[.52,10],scarf:[1,19],skirt:[.36,7],hair:[.42,8],plume:[.7,13]};
+function followThrough(name,samples,loop,angle){
+    const [drag,limit]=drape[name];
+    const n=48, x=curve(samples,samples.map(p=>p.x),loop);
+    const y=curve(samples,samples.map(p=>p.y),loop);
+    const spine=curve(samples,rotations(samples,'body'),loop);
+    const drive=[];
+    const last=samples.length-1;
+    for(let k=0,i=0;k<=n;k++){
+        const at=k/n;
+        while(i+1<last && samples[i+1].at<at)i++;
+        const t=(at-samples[i].at)/(samples[i+1].at-samples[i].at);
+        const horizontal=name==='scarf'||name==='hair'||name==='plume';
+        const motion=horizontal?-.67*y(i,t):-.5*x(i,t);
+        drive.push(angle(i,t)+spine(i,t)+motion);
+    }
+    const lag=[0];
+    let position=drive[0],velocity=0;
+    for(let pass=loop?3:1;pass;pass--){
+        lag[0]=position-drive[0];
+        for(let i=1;i<=n;i++){
+            velocity=velocity*.59+(drive[i]-position)*.12;
+            position+=velocity;
+            lag[i]=position-drive[i];
+        }
+    }
+    if(loop)lag[n]=lag[0];
+    return (i,t,at)=>{
+        const k=Math.min(n-1,Math.floor(at*n)), f=at*n-k;
+        // Settle exactly on the terminal pose, even for an interrupted fall.
+        const ease=loop?1:Math.min(1,at*12,(1-at)*8);
+        const delta=drag*(lag[k]+(lag[k+1]-lag[k])*f);
+        return angle(i,t)+ease*Math.max(-limit,Math.min(limit,delta));
+    };
+}
+
+
+// Two adjacent poses must show the same flat, grounded ankle. Re-solve
+// only *between* those keys, at the clip's existing interpolation points.
+// No extra tracks, no camera or gameplay coordinates, no work at playback.
+function plantedFeet(type,action,samples,loop) {
+    if(type==='wolf' || !samples[0].shoulder ||
+        ['walk','run','sneak','death'].includes(action))return null;
+    const legs=new Map(),rad=Math.PI/180;
+    for(const [hip,knee,foot,offset] of [['hip','knee','foot',-10],['farHip','farKnee','farFoot',9]]){
+        const ankles=samples.map(p=>{
+            if(p.root!==0 || Math.abs(p[hip]+p[knee]+p[foot])>1e-6)return null;
+            const a=p[hip]*rad,b=(p[hip]+p[knee])*rad;
+            if(Math.abs(p.y+42*(Math.cos(a)+Math.cos(b))-187)>1e-6)return null;
+            return p.x+offset-42*(Math.sin(a)+Math.sin(b));
+        });
+        const fixed=ankles.map((x,i)=>x!=null && ankles[i+1]!=null && Math.abs(ankles[i+1]-x)<1e-6 ? x : null);
+        if(!fixed.some(x=>x!=null))continue;
+        const leg={hip,knee,foot,offset,fixed};
+        for(const name of [hip,knee,foot])legs.set(name,leg);
+    }
+    if(!legs.size)return null;
+    const x=curve(samples,samples.map(p=>p.x),loop),y=curve(samples,samples.map(p=>p.y),loop);
+    return (name,i,t)=>{
+        const leg=legs.get(name);
+        if(!t || leg?.fixed[i]==null)return;
+        const p={root:0,x:round(x(i,t)),y:round(y(i,t))};
+        limb(p,'root',leg.hip,leg.knee,leg.foot,leg.offset,0,leg.fixed[i],187,0,42,-1);
+        return p[name];
+    };
+}
+
+function framesOf(name,samples,loop,action,planted) {
     const shoulder=Array.isArray(samples[0][name]),root=name==='root';
     const landing=(name==='cape'||name==='skirt')&&action==='death';
     const values=get=>curve(samples,samples.map(get),loop);
-    const angle=!shoulder&&rotation(name,samples,loop);
+    const raw=!shoulder&&rotation(name,samples,loop);
+    const angle=samples.length>1 && samples[0].shoulder && Object.hasOwn(drape,name)
+        ?followThrough(name,samples,loop,raw):raw;
     const x=(root||shoulder)&&values(p=>root?p.x:p[name][0]);
     const y=(root||shoulder)&&values(p=>root?p.y:p[name][1]);
     const width=name==='chest'&&values(p=>p.chestScale??1);
@@ -115,7 +189,7 @@ function framesOf(name,samples,loop,action) {
                 else frames.push({offset,transform:`scaleX(${draw.toFixed(5)})`});
                 continue;
             }
-            const a=round(angle(i,t));
+            const a=round(planted?.(name,i,t)??angle(i,t,offset));
             const scale=landing?'fold':name==='body'&&p.stretch?'stretch':null;
             let transform=(root?position+' ':'')+`rotate(${a}deg)`;
             if(name==='brace')transform=`scale(${a})`;
@@ -175,9 +249,10 @@ function clipFor(type,action,weapon,recipe,loop) {
     if(clip)clips.delete(key);
     else {
         const samples=poses(type,action,weapon,recipe), joints=new Map();
+        const planted=plantedFeet(type,action,samples,loop);
         clip={samples,frames(name){
             if(samples[0][name]==null)return null;
-            if(!joints.has(name))joints.set(name,framesOf(name,samples,loop,action));
+            if(!joints.has(name))joints.set(name,framesOf(name,samples,loop,action,planted));
             return joints.get(name);
         }};
         if(clips.size>=48)clips.delete(clips.keys().next().value);

@@ -56,3 +56,44 @@ test('A stride alternates knees, a swing rotates hand and elbow, the wolf uses f
     assert.notDeepEqual(swing.hand.frames,spell.hand.frames);
     assert.deepEqual(playRig(null,'run',1000),[]);
 });
+
+test('Cloth trails the shoulder independently of the grip, with a closed seam and exact landing',async()=>{
+    const {poses}=await import('../../src/ui/stage/rig-motion.js');
+    const read=(track,at)=>Number(track.frames.find(k=>Math.abs(k.offset-at)<1e-7).transform.match(/rotate\(([-.\d]+)/)[1]);
+    const loop=sample('mage','idle');
+    let trailing=false;
+    for(const pose of poses('mage','idle','staff')){
+        const lag=Math.abs(read(loop.scarf,pose.at)-pose.scarf);
+        assert.ok(lag<=19.01);
+        trailing ||= lag>1;
+        const turn=read(loop.hand,pose.at)-pose.hand;
+        assert.ok(Math.abs(turn-360*Math.round(turn/360))<.01);
+    }
+    assert.ok(trailing);
+    for(const name of ['cape','scarf','hair','skirt']){
+        assert.equal(read(loop[name],0),read(loop[name],1));
+        const start=poses('mage','attack','staff')[0];
+        const move=sample('mage','attack')[name];
+        assert.ok(Math.abs(read(move,0)-start[name])<.01);
+        assert.equal(read(move,1),read(move,0));
+    }
+});
+
+test('Cleave keeps the planted rear ankle fixed through the shoulder drop',()=>{
+    const joints=['root','farHip','farKnee'].map(joint=>({dataset:{joint},
+        animate:frames=>frames.map(f=>[f.offset,...f.transform.match(/-?[.\d]+/g).map(Number)])}));
+    const tracks=playRig({matches:()=>true,dataset:{rig:'warrior',weapon:'sword'},
+        querySelectorAll:()=>joints},'cleave',1000,{variant:'falling'});
+    function at(frames,t){
+        const i=frames.findIndex(([offset])=>offset>=t);
+        const a=frames[i-1],b=frames[i],u=(t-a[0])/(b[0]-a[0]);
+        return a.slice(1).map((v,n)=>v+(b[n+1]-v)*u);
+    }
+    const rad=Math.PI/180;
+    for(let i=0;i<=100;i++){
+        const [[x,y],[hip],[knee]]=tracks.map(track=>at(track,.445+.225*i/100));
+        const dx=x+9-42*(Math.sin(hip*rad)+Math.sin((hip+knee)*rad))-131;
+        const dy=y+42*(Math.cos(hip*rad)+Math.cos((hip+knee)*rad))-187;
+        assert.ok(Math.hypot(dx,dy)<.8);
+    }
+});

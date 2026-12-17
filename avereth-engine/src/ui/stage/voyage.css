@@ -1,4 +1,4 @@
-.avv-journey,.avv-world,.avv-world canvas,.avv-world::after,.avv-door {
+.avv-journey,.avv-world,.avv-world canvas,.avv-world::after {
     position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
 }
 .avv-journey {
@@ -56,16 +56,11 @@
     pointer-events:auto; background:#0b1c22d9; color:#ebcf9b; padding:7px 12px;
     border:1px solid #c799536b; border-radius:4px; font-size:12px;
 }
-.avv-door {display:flex; overflow:hidden}
-.avv-door > div {width:50.1%;flex:none;transform-origin:left;transform:translateX(-104%);overflow:hidden}
-.avv-door > div + div {transform-origin:right;transform:translateX(104%)}
-.avv-door svg {width:100%;height:100%;display:block}
-.avv-door div+div svg {transform:scaleX(-1)}
-.avv-door > div::after {
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(ellipse at 100% 50%,transparent 8%,#0e070c85 84%,#08070bd6);
+.avv-iris {
+    position:absolute; left:50%; top:50%; translate:-50% -50%;
+    aspect-ratio:1; pointer-events:none;
 }
-.avv-door > div+div::after {transform:scaleX(-1)}
+.avv-iris svg {display:block;width:100%;height:100%;overflow:visible}
 @container avv (max-height:300px) {
     .avv-journey header {top:2cqh;padding:4px 5cqw}
     .avv-journey header strong {-webkit-line-clamp:1;font-size:15px}

@@ -4,7 +4,7 @@ import {visibleHere,knownHandle} from '../model/visibility.js';
 import {portrait} from './portraits.js';
 import {paintTrail} from './voyage-art.js';
 import {voyageResult,pulseStop} from './voyage-plan.js';
-import {compass,doors} from './voyage-door.js';
+import {compass,openIris} from './voyage-iris.js';
 export {voyagePlan,voyageResult} from './voyage-plan.js';
 
 const labels={
@@ -93,7 +93,6 @@ export function playTrail(host,api){
     root.innerHTML='<div class="avv-world"><canvas aria-hidden="true"></canvas>'+
         company.map(f=>'<div class="avv-friend" aria-hidden="true">'+rig(f)+'</div>').join('')+
         '<div class="avv-hero" aria-hidden="true">'+rig(actor)+'</div></div>'+
-        (gate ? doors(dungeon) : '')+
         '<header>'+compass()+'<div><small></small><strong></strong></div></header>'+
         '<footer><span role="status"></span><button type="button" class="avv-skip">Überspringen</button></footer>';
     const get=sel=>root.querySelector(sel);
@@ -199,29 +198,15 @@ export function playTrail(host,api){
             sfx?.('encounter',{gain:.56,key:'pulse-stop'});
             fade(root,1860,580);
             later(2440,done);
-        }else if(gate && success){
-            const panels=root.querySelectorAll('.avv-door > div');
-            for(const [i,panel] of panels.entries()){
-                const sign=i===0?-1:1;
-                panel.animate([
-                    {transform:'translateX('+sign*103+'%)',offset:0,easing:'ease-in-out'},
-                    {transform:'translateX(0)',offset:.28},
-                    {transform:'translateX(0)',offset:.42,easing:'ease-in-out'},
-                    {transform:'perspective(980px) rotateY('+sign*94+'deg)',offset:1}
-                ],{duration:1700/pace,fill:'forwards'});
-            }
-            later(360,()=>sfx?.(dungeon?'gate':'door',{gain:.7}));
-            stage.animate([{visibility:'visible'},{visibility:'hidden'}],{delay:590/pace,duration:1,fill:'forwards'});
-            fade(root,1130,570);
-            later(1700,done);
+        }else if(success){
+            openIris(stage,w,h,940/pace);
+            if(gate)later(190,()=>sfx?.(dungeon?'gate':'door',{gain:.7}));
+            else sfx?.('transition',{gain:.56});
+            fade(root,520,420);
+            later(940,done);
         }else{
-            if(success){
-                sfx?.('transition',{gain:.56});
-                stage.animate([{transform:'scale(1)'},{transform:'scale(1.08) translateX(-1%)'}],
-                    {duration:1050/pace,fill:'forwards',easing:'ease-in-out'});
-            }
-            fade(root,success?200:500,850);
-            later(success?1050:1350,done);
+            fade(root,500,850);
+            later(1350,done);
         }
     }
     return {cancel,update,finish};

@@ -104,7 +104,7 @@ export function sidePanel(api,model,marks,waylist) {
         return (fav.length?small('Favoriten')+fav.map(p=>station(p.id,'★')).join(''):'')+small('Ortsbaum')+model.roots.map(branch).join('');
     }
     function search(query) {
-        const found=[...entries.values()].filter(p=>includes([p.name,p.type,kind(p),mapped(p.id)?.tag,path(p.id)],query));
+        const found=[...entries.values()].filter(p=>includes([p.name,p.type,kind(p),mapped(p.id)?.tag,mapped(p.id)?.n,path(p.id)],query));
         const other=Object.values(db).filter(o=>!model.reverse.has(o.id)&&includes([o.n,o.alias,o.tag],query));
         return small((found.length+other.length)+' Treffer')+
             found.map(p=>station(p.id,'⌖',[kind(p),path(p.id)].filter(Boolean).join(' · '))).join('')+

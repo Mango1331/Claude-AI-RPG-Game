@@ -9,10 +9,10 @@ import {campaign,say,inject,outcomeOf} from '../v4/patch8_lib.js';
 import {foldChat} from '../../src/host.js';
 import {tradePartners,counterOffers} from '../../src/trade_input.js';
 import {tradeOf} from '../../src/v4/counter.js';
-import {atlasPlaces,fixedAddress} from '../../src/v4/geography.js';
+import {atlasPlaces,fixedAddress,genericAddress,matchAddress} from '../../src/v4/geography.js';
 import {cityDirectory} from '../../src/v4/city_directory.js';
 import {applyEvent} from '../../src/state.js';
-import {arrivalFloor} from '../../src/v4/arrival.js';
+import {arrivalFloor,arrivalEvents} from '../../src/v4/arrival.js';
 import {travelOptions} from '../../src/v4/travel_options.js';
 import {travelPlan,geometry,baseMinutes,ways,routePlanner} from '../../src/v4/routes.js';
 
@@ -293,7 +293,12 @@ test('Atlas IV · every city has five distinct public market doors, one hall and
             assert.equal(index.db[door.id].up,door.up);
         }
         const wards=places.filter(p=>p.kind==='district');
-        for(const ward of wards)assert.ok(places.some(p=>p.parent===ward.id),ward.name);
+        const noble=wards.filter(p=>fixedAddress(state,p.id).functions.includes('Noble'));
+        const major=['city','capital','seat'].includes(state.places[id].sub);
+        assert.equal(noble.length,major?1:0,town.name);
+        for(const ward of wards){
+            if(ward!==noble[0])assert.ok(places.some(p=>p.parent===ward.id),ward.name);
+        }
         assert.deepEqual(cityDirectory(state,id),[]);
     }
 });
@@ -355,5 +360,51 @@ test('Atlas IV · upgrade a .305 public directory on arrival without duplicating
     assert.equal(s.places['loc.town.stadt_bild.at10'].known,'unknown');
     assert.equal(s.places['loc.town.stadt_bild.public.arcane'].known,'reported');
     assert.equal(Object.values(s.places).filter(p=>p.name==='Blue Bottle').length,1);
+    assert.deepEqual(cityDirectory(s,town),[]);
+});
+
+test('Atlas IV · each capital, seat and starting city has a reachable Noble District, even without public doors', async()=>{
+    const s=(await sample()).state();
+    const major=Object.values(s.places).filter(p=>p.kind==='settlement' && ['city','capital','seat'].includes(p.sub));
+    assert.equal(major.length,8);
+    for(const town of major){
+        const state=structuredClone(s);
+        const arrive=to=>arrivalEvents(state,c,{to}).forEach(e=>applyEvent(state,e));
+        assert.ok(!projectAtlas(state,c,index).db[fixedAddress(state,town.id).noble]);
+        arrive(town.id);
+        const row=genericAddress(state,{kind:'district',name:'the noble district'},town.id);
+        assert.equal(row?.district,'Noble District',town.name);
+        assert.equal(genericAddress(state,{kind:'district',name:'Adelsviertel'},town.id),row);
+        assert.equal(matchAddress(state,{kind:'district',name:row.alias},town.id),row);
+        const m=projectAtlas(state,c,index),id=m.reverse.get(row.id);
+        assert.equal(m.db[row.id].n,'Noble District');
+        assert.equal(m.entries.get(id).reported,true);
+        assert.ok(!m.entries.get(id).visited);
+        assert.ok(m.entries.get(id).travel.some(o=>!o.disabled),town.name);
+        if(town.sub==='seat')assert.deepEqual(m.targets(row.id),[]);
+        arrive(id);
+        const here=projectAtlas(state,c,index);
+        assert.equal(here.at,row.id);
+        assert.equal(here.entries.get(id).visited,true);
+        assert.equal(Object.values(state.places).filter(p=>p.atlas===row.id).length,1);
+    }
+});
+
+test('Atlas IV · old Kingsyard visits and individual discoveries survive the directory correction',async()=>{
+    const s=(await sample()).state(),town='loc.ashbridge';
+    for(const e of cityDirectory(s,town))applyEvent(s,e);
+    const ward='loc.town.stadt_bild.5',office='loc.town.stadt_bild.public.civic';
+    s.places[town].directoryVersion=4;
+    Object.assign(s.places[ward],{name:'Residential District · Kingsyard',known:'visited',visited:{turn:2,minute:420}});
+    s.places[office].parent='loc.town.stadt_bild.4';
+    const privateHouse={id:'loc.house',name:'The Quiet House',parent:ward,kind:'site',known:'unknown',by:'reply'};
+    s.places[privateHouse.id]=structuredClone(privateHouse);
+    const edits=cityDirectory(s,town);
+    assert.ok(edits.every(e=>e.t==='place.updated'));
+    edits.forEach(e=>applyEvent(s,e));
+    assert.equal(s.places[ward].name,'Noble District · Kingsyard');
+    assert.deepEqual(s.places[ward].visited,{turn:2,minute:420});
+    assert.equal(s.places[office].parent,ward);
+    assert.deepEqual(s.places[privateHouse.id],privateHouse);
     assert.deepEqual(cityDirectory(s,town),[]);
 });

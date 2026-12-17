@@ -26,6 +26,22 @@ const bySymbol = {guild:'guild',inn:'inn',temple:'temple',chapel:'temple',market
 const types = {smith:'forge',game:'hunt',goods:'store',herbs:'flask',healer:'heal',library:'book',
     arcane:'star',civic:'crown',guard:'town',armor:'store'};
 const marketRoles = ['smith','herbs','arcane','game','goods'];
+
+// The eight detailed city plans (world expansion 3B). Reserve a real
+// polygon for the court. "share" keeps the displaced service in another
+// existing ward of the same city. Kingsyard was a second residential ward.
+// In the two non-human seats the public desk stays with the guild.
+const courts = {
+    'town.crownheart': {seat:0, share:1},             // The Crown → Old Houses
+    'town.asterhall':  {seat:1, share:0},             // Sky Court → West Folio
+    'town.blackgate':  {seat:2, share:4},             // The Bar → Hide Row
+    'town.cinder':     {seat:1, share:3, council:false}, // The Deep Face → Guest Ring
+    'town.thornheart': {seat:1, share:4, council:false}, // Thorn Crown → The Roost
+    'town.stadt_bild': {seat:5},                      // Kingsyard
+    'town.alderwatch': {seat:3, share:2},             // Alder Rise → High Press
+    'town.glassmere':  {seat:0, share:4}              // North Lens → Low Wick
+};
+
 function roleOf(row) {
     if (row.type !== 'service') return;
     if (serviceTags[row.id]==='Ankauf') return 'game';
@@ -88,31 +104,45 @@ export function planTowns(rows) {
         }
         const guild = district('Guild',ward('guild'));
         const temple = district('Temple',ward('temple')||ward('healer'),guild);
-        const residential = district('Residential',ward('inn'),market);
-        const academy = district('Academy',ward('academy'),temple);
+        district('Residential',ward('inn'),market);
+        district('Academy',ward('academy'),temple);
         for (const w of wards.filter(w=>!used.has(w))) {
             const types = (children.get(w.id)||[]).map(r=>r.detail);
             const has = (...keys)=>keys.some(k=>types.includes(k));
             district(has('pier','jetty')?'Harbor':has('keep','tower','arena')?'Military':
                 has('palace','hall','throne')?'Noble':has('homes','inn')?'Residential':'Crafting',w);
         }
+        const court = courts[town.id];
+        const fullName = w=>w.functions.join(' & ')+' District · '+w.name;
+        if (court) {
+            const noble = rows.get(town.id+'.'+court.seat);
+            town.noble = noble.id;
+            noble.previousName = fullName(noble);
+            if (court.share!=null) {
+                const host = rows.get(town.id+'.'+court.share);
+                host.previousName = fullName(host);
+                host.functions.push(...noble.functions);
+            }
+            noble.functions = ['Noble'];
+        }
         for (const w of wards) {
             w.alias=w.name;
             const duplicate=wards.some(other=>other!==w && other.functions.join()===w.functions.join());
             w.district=w.functions.join(' & ')+' District'+(duplicate?' · '+w.alias:'');
-            w.name=duplicate?w.district:w.district+' · '+w.alias;
+            w.name=fullName(w);
         }
         for (const role of marketRoles) ensure(role,market,true);
         ensure('market',market,true);
-        ensure('guild',guild,true);
-        ensure('temple',temple,true);
-        ensure('healer',temple,true);
-        ensure('academy',academy,true);
-        ensure('library',academy,true);
-        ensure('inn',residential,true);
         const zone = key=>wards.find(w=>w.functions.includes(key));
-        ensure('guard',zone('Military')||guild);
-        ensure('civic',zone('Noble')||guild);
+        ensure('guild',zone('Guild'),true);
+        ensure('temple',zone('Temple'),true);
+        ensure('healer',zone('Temple'),true);
+        ensure('academy',zone('Academy'),true);
+        ensure('library',zone('Academy'),true);
+        ensure('inn',zone('Residential'),true);
+        ensure('guard',zone('Military')||zone('Guild'));
+        const council = court?.council===false ? zone('Guild') : zone('Noble')||zone('Guild');
+        ensure('civic',council);
         ensure('armor',zone('Crafting')||market,true);
     }
 }

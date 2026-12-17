@@ -67,6 +67,15 @@ test('AP-01 U34-01: his way to the market district ends in the ward that holds t
     whole(g, 'U34-01');
 });
 
+test('Atlas IV · a narrated visit to the noble district reaches the existing Alder Rise', async () => {
+    const g = await onStreet();
+    const verify = directoryArrival(g, 'Noble District · Alder Rise');
+    await say(g, 'I go to the noble district.', { type: 'go', to: { new: 'the noble district' }, quote: 'go to the noble district' });
+    await g.reply('Alaric reaches Alder Rise.', PLACE({ name: 'the noble district', kind: 'district', parent: 'loc.alderwatch' }));
+    verify();
+    whole(g, 'Noble District');
+});
+
 test('AP-01: a part of town that fits no ward ends his own way as a local site of the town, never a new canonical ward', async () => {
     const { g } = await registered({ board: null });
     await say(g, "I go looking for the merchants' quarter", { type: 'go', to: { new: "the merchants' quarter" }, quote: "go looking for the merchants' quarter" });

@@ -104,6 +104,7 @@ export function genericAddress(s,n,parent) {
     const all=streets.concat(streets.flatMap(r=>atlasChildren.get(r.id)||[]));
     const phrase=words.join(' ');
     if (n.kind==='district' || n.kind==='region') {
+        if (phrase==='adelsviertel' && town.noble) return atlasPlaces.get(town.noble);
         const f=phrase.replace(/ (?:district|quarter|ward)$/, '');
         const hit=only(streets.filter(r=>r.functions?.some(k=>key(k)===f)));
         if (hit && f!==phrase) return hit;

@@ -70,7 +70,7 @@ export function projectAtlas(state, content, index) {
     const {entries, here, blocked} = book;
     const {lands, names, chain:fixed} = index;
     const db = Object.create(null), children = {}, links = new Map(), reverse = new Map();
-    const seen = new Set(), visited = new Set(), resolving = new Set();
+    const seen = new Set(), visited = new Set(), entered = new Set(), resolving = new Set();
     function attach(o) {
         if (!o || db[o.id]) return;
         attach(index.db[o.up]);
@@ -89,7 +89,12 @@ export function projectAtlas(state, content, index) {
         const visit=p.kind==='realm' ? (p.here && !onRoad) || state.places[p.id]?.known==='visited' || state.places[p.id]?.visited
             : p.here || p.visited || (p.kind === 'settlement' && settlementVisited(state,p.id));
         if (visit) {
-            for (const k of fixed(id)) visited.add(k);
+            for (const k of fixed(id)) {
+                visited.add(k);
+                // The seed lists important cities without a knowledge flag.
+                // Only an actual visit unlocks their full street plan.
+                if ((p.here || p.visited) && towns.includes(index.db[k].t)) entered.add(k);
+            }
         }
         return id;
     }
@@ -143,7 +148,7 @@ export function projectAtlas(state, content, index) {
         if (!visited.has(land)) continue;
         // Public terrain of a visited country and street plans of visited towns.
         // Individually named addresses and discoveries require actual knowledge.
-        if (seen.has(o.id) || areas.includes(o.t) || (o.t === 'ward' && visited.has(o.up))) attach(o);
+        if (seen.has(o.id) || areas.includes(o.t) || (o.t === 'ward' && entered.has(o.up))) attach(o);
     }
     for (const [id,address] of links) {
         if (db[address]?.t !== 'wild') continue;

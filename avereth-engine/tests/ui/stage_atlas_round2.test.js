@@ -11,6 +11,8 @@ import { foldChat } from '../../src/host.js';
 import { dungeonMapModel } from '../../src/ui/model/dungeon_map.js';
 import { atlasModel, atlasShortcuts } from '../../src/ui/stage/atlas-model.js';
 import { dungeonLayout } from '../../src/ui/stage/world/dungeon.js';
+import { applyEvent } from '../../src/state.js';
+import { arrivalEvents } from '../../src/v4/arrival.js';
 import { atlasPlaces } from '../../src/v4/geography.js';
 import { ALDERWATCH, campaign, say, inject } from '../v4/patch8_lib.js';
 
@@ -164,6 +166,8 @@ test('Atlas IV | city entry, spatial neighbors, unified search, travel drafts an
     await click('#previous');await ready('dusk-04');
     await page.fill('#search','Magic Shop');
     assert.equal(await page.locator('#book [data-place]').count(),0);
+    await page.fill('#search','Adelsviertel');
+    assert.equal(await page.locator('#book .row').count(),0);
     await show(city);
     const key='town.stadt_bild';
     assert.equal(await name(),key);
@@ -180,6 +184,14 @@ test('Atlas IV | city entry, spatial neighbors, unified search, travel drafts an
     assert.match(await page.innerText('#title'),/Guild District/);
     assert.match(await page.innerText('#book'),/Adventurers.*Guild/);
     await shot('06-viertel');
+    await neighbor(key+'.4',key+'.5');
+    assert.match(await page.innerText('#title'),/Noble District.*Kingsyard/s);
+    assert.ok(await page.locator('#title [data-travel="go:loc.town.stadt_bild.5:"]').isVisible());
+    await shot('10-kingsyard');
+    await click('#previous');await ready(key+'.4');
+    await page.fill('#search','Adelsviertel');
+    await page.press('#search','Enter');await ready(key+'.5');
+    assert.deepEqual(await log(),[]);
     await page.fill('#search','Magic Shop');
     await page.press('#search','Enter');
     await ready(key+'.2');
@@ -204,6 +216,18 @@ test('Atlas IV | city entry, spatial neighbors, unified search, travel drafts an
         return {t:'place.created',d:{place:{id,name,kind,parent:realm,realm,atlas:id,tags:[],known:'reported'}}};
     });
     inject(road,[{t:'place.updated',d:{id:'loc.crownheart',set:{known:'reported'}}},...stops]);
+    for(const [town,seat,shotName] of [
+        ['loc.crownheart','town.crownheart.0','11-crownheart'],
+        ['loc.cinder_throne','town.cinder.1','12-cinder']
+    ]){
+        const s=structuredClone(road.state());
+        arrivalEvents(s,content,{to:town}).forEach(e=>applyEvent(s,e));
+        await show(s);
+        await to('#labels button',seat);
+        assert.match(await page.innerText('#title'),/Noble District/);
+        assert.ok(await page.locator('#title [data-travel="go:loc.'+seat+':"]').isVisible());
+        await shot(shotName);
+    }
     await show(road.state());
     await to('#crumbs button','vale');
     await to('#book button','town.matwick');

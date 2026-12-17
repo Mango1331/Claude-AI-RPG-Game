@@ -73,7 +73,8 @@ const ST = process.env.AVERETH_ST_DIR;
 // SillyTavern (tools/st_live/sandbox.mjs; npm run smoke:st:isolated makes and runs one)
 assertSandbox(ST);
 // Explicit isolated stage mode shares this exact setup, card, mock and teardown, but runs its own focused journey.
-const stage = process.env.AVERETH_SMOKE_STAGE === '1' || import.meta.url.endsWith('?stage') ? await import('./stage_smoke.mjs') : null;
+// Kampfregie (.303): the modes kampfregie and kommentar are such focused journeys too (stage_smoke.mjs PROBES)
+const stage = ['AVERETH_SMOKE_STAGE', 'AVERETH_SMOKE_KAMPFREGIE', 'AVERETH_SMOKE_KOMMENTAR'].some((k) => process.env[k] === '1') || import.meta.url.endsWith('?stage') ? await import('./stage_smoke.mjs') : null;
 const ENGINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const USER = path.join(ST, 'data/default-user');
 const lorebookProbe = { n: 0, lines: process.env.AVERETH_LOREBOOK_PROBE ? JSON.parse(fs.readFileSync(process.env.AVERETH_LOREBOOK_PROBE, 'utf8')) : [] };
@@ -245,6 +246,11 @@ const mock = http.createServer(async (req, res) => {
         res.end(JSON.stringify({ error: { message: 'An unexpected error has occurred.', type: 'server_error', code: 'internal_server_error' } })); return;
     }
     if (stage) text = await stage.mockReply(physical, text, res);
+    // Kampfregie (.303, T12): a stage journey's answer '[[provider error]]' is the provider's error answer (fail-soft probes)
+    if (stage && text === '[[provider error]]') {
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(JSON.stringify({ error: { message: 'An unexpected error has occurred.', type: 'server_error', code: 'internal_server_error' } })); return;
+    }
     if (await scriptedNarratorResponse(res, purpose, j, text, TURNS[0].answer)) return;
     if(users.includes('REQUEST_CONTROL_DELAY'))delay=700;
     // hub272 (review of .275): a narration that takes a moment, to press Escape while it runs

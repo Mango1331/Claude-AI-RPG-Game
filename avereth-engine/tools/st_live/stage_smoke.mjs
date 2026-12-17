@@ -11,6 +11,11 @@ import assert from 'node:assert/strict';
 import { assertSandbox, sandboxRoot, acquireLock, ST_PINS, PORTS } from './sandbox.mjs';
 
 let tour;
+// Kampfregie (.303, Fachplan 12 P6): the targeted modes kampfregie and kommentar of isolated.mjs play their probe as this
+// stage mode's journey, with the probe's mock answers (a smoke, not an exploration: same setup, guard and teardown)
+const PROBES = { AVERETH_SMOKE_KAMPFREGIE: './kampfregie_smoke.mjs', AVERETH_SMOKE_KOMMENTAR: './kommentar_smoke.mjs' };
+const probeFile = Object.entries(PROBES).find(([k]) => process.env[k] === '1')?.[1];
+const probe = probeFile ? (await import(probeFile)).probe : null;
 export const mockWindows=()=>tour?.windows || [];
 let held = null;
 const hold = purpose => { held = purpose; };
@@ -44,7 +49,8 @@ export async function mockReply(call, text, response) {
         while (held === call.purpose && !response.destroyed && Date.now() < deadline)
             await new Promise(resolve => setTimeout(resolve, 25));
     }
-    if(tour?.answer)return tour.answer(call)??text;
+    const answer = tour?.answer || probe?.answer;
+    if(answer)return answer(call)??text;
     if (!tour && call.purpose === 'narrator' && call.lastUser.includes('I shout to my party members') && ++variants > 1)
         return text + ' Echo ' + variants + '.';
     return text;
@@ -110,7 +116,7 @@ export async function play(args) {
         await page.evaluate(async()=>{ await document.fonts.ready; await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); });
         await page.screenshot({path:path.join(out, name+'.jpg'), quality:90});
     };
-    const callback = tour || (await import('./stage_journey.mjs')).journey;
+    const callback = tour || probe || (await import('./stage_journey.mjs')).journey;
     try {
         await settled();
         await callback({...args, idle:settled, status, shot, seed, fixture, hold, check, details});

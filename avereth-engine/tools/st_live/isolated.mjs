@@ -68,6 +68,12 @@ const MODES = {
     // the standing mock campaign (default): campaign279's run with the hooks of .281 and .282 and every later build
     // (tools/st_live/campaign_current_smoke.mjs; replaces the modes campaign279, campaign281, campaign282)
     campaign_current: { AVERETH_SMOKE_CAMPAIGN_CURRENT: '1' },
+    // Kampfregie (.303, Fachplan 12 P6): the receipt, local and told rounds in the player modes, reload, Regenerate, Swipe,
+    // Continue, edit and deletion of a local input, the loot of an untold fight end (tools/st_live/kampfregie_smoke.mjs)
+    kampfregie: { AVERETH_SMOKE_KAMPFREGIE: '1' },
+    // the commentary and the adaptive voice: commentary beside the film, its edit, Regenerate, fail-soft (empty, error,
+    // timeout), a chat change while it is asked (tools/st_live/kommentar_smoke.mjs; the mock's commentary takes 3 s)
+    kommentar: { AVERETH_SMOKE_KOMMENTAR: '1', AVERETH_COMMENT_DELAY_MS: '3000' },
     base: {},
     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },

@@ -13,7 +13,7 @@
 //              passive.defined, passive.lost, passive.gained, a stone spent, growth.decided, decision.closed
 //
 // A declined or decided evidence never comes back; nothing is rolled again on a reload, a swipe or a replay.
-import { rulesetOf, skillNames } from '../content.js';
+import { skillNames } from '../content.js';
 import { applyEvent } from '../state.js';
 import { clone, hash32, normText, slug } from '../util.js';
 import { definePassive, gainPassive, losePassive, passiveDefErrors, passiveGain, passivesOf, passiveSlots, passiveText, passiveWhen, passiveEffects, qualityBudget, CORE_STATS, QUALITY_TEXT } from '../passives.js';
@@ -56,7 +56,6 @@ const evidenceEvent = (state, ev) => ({ t: 'growth.evidence', d: { evidence: { .
  * that quality's budget. {events} or {errors}.
  */
 export function engineEvidence(state, content, { key, quality, why, scope = 'always', condition = null, effects, object = null }) {
-    if (rulesetOf(state) < 2) return { events: [], errors: ['Passives belong to the three-class rules (ruleset 2)'] };
     if (typeof key !== 'string' || !/^[a-z0-9_.:-]{3,80}$/.test(key)) return { events: [], errors: ['key: a stable id of the source'] };
     if (evidenceOf(state)[`engine:${key}`]) return { events: [], errors: [`the source ${key} gave its evidence already`] };
     if (!['rare', 'legendary'].includes(quality)) return { events: [], errors: ['an engine source gives a rare or legendary Passive'] };
@@ -74,7 +73,7 @@ export function engineEvidence(state, content, { key, quality, why, scope = 'alw
  */
 export function trialEvidence(state, content, enc) {
     const r = P(content).trial;
-    if (rulesetOf(state) < 2 || !r || !enc?.pp?.trial) return [];
+    if (!r || !enc?.pp?.trial) return [];
     const pc = enc.combatants?.pc;
     if (!pc || enc.negotiatedEnd || pc.current.defeated || pc.current.escaped) return [];
     const key = `trial:${enc.id}`;
@@ -122,7 +121,7 @@ function trialSignature(state, beaten) {
  */
 export function deedEvidence(state, content) {
     const r = P(content).deeds;
-    if (rulesetOf(state) < 2 || !r) return [];
+    if (!r) return [];
     const all = Object.values(evidenceOf(state)).filter((x) => x.kind === 'deeds');
     const out = [];
     for (const stat of CORE_STATS) {
@@ -224,7 +223,7 @@ export function composeCandidate(state, content, ev) {
  * Passive; an ordinary one only while a slot is free (it can never take another's). [{key, hash, def, evidence}]
  */
 export function passiveDrafts(state, content) {
-    if (rulesetOf(state) < 2 || state.encounter || (state.pending_combat || []).length || state.entities?.pc?.status === 'dead') return [];
+    if (state.encounter || (state.pending_combat || []).length || state.entities?.pc?.status === 'dead') return [];
     const sheet = state.entities.pc.sheet;
     const full = passivesOf(sheet).length >= passiveSlots(content);
     const out = [];
@@ -299,7 +298,6 @@ function offerOf(s, ref) {
  */
 export function acceptPassive(s, content, ref, replace = null) {
     const no = (why) => ({ refuse: why, line: `NO NEW PASSIVE — ${why}. Nothing changes: his Passives, their slots and his values stay as they are.` });
-    if (rulesetOf(s) < 2) return no('Passives belong to the three-class rules');
     const offer = offerOf(s, ref);
     if (!offer) return no(passiveOffers(s).length ? `which of the offered developments: ${passiveOffers(s).map((d) => `${d.passive.name} (${d.id})`).join(' or ')}` : 'no development is offered to him');
     if (inFight(s)) return no('not in a fight: he decides on it once the fight is over');

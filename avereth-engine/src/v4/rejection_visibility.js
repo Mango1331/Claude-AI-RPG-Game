@@ -21,7 +21,7 @@ export const REJECTION_VISIBILITY = {
     coin_relation: 'player', currency_wallet: 'player', for_sale: 'player', guild_payout: 'player',
     handover_unconfirmed: 'player', object_quantity: 'player', offer: 'player', party_agreement: 'player',
     party_custody: 'player', party_decision: 'player', party_recovery: 'player', party_share: 'player',
-    party_wait: 'player', pc_decision: 'player', pc_inventory: 'player', private_payment: 'player',
+    party_wait: 'player', pc_decision: 'player', pc_inventory: 'player',
     purchase_unbooked: 'player', quest_delivery: 'player', sale: 'player', search_failed: 'player',
     // Handel Stufe 0.3 (owned): what he sold belongs to its buyer; his take of it is refused, he must know
     gate_fee: 'player', gear_offer: 'player', owned: 'player', price_told: 'player', sale_evidence: 'player', trade_direction: 'player', training_offer: 'player',
@@ -38,7 +38,7 @@ export const REJECTION_VISIBILITY = {
     identity_subject: 'detail', knowledge_source: 'detail', npc_continuity: 'detail', npc_presence: 'detail',
     object: 'detail', object_identity: 'detail', object_source: 'detail', open_p_identity: 'detail', passage: 'detail',
     place: 'detail', plan_evidence: 'detail', plan_people: 'detail', plan_place: 'detail', population: 'detail',
-    private_quests_disabled: 'detail', private_work: 'detail', promise_evidence: 'detail', pulse_take: 'detail',
+    private_quests_disabled: 'detail', promise_evidence: 'detail', pulse_take: 'detail',
     quest: 'detail', quest_count: 'detail', quest_dependency: 'detail', quest_escort: 'detail', quest_goal: 'detail',
     recover: 'detail', regard_evidence: 'detail', regard_holder: 'detail', regard_mood: 'detail',
     regard_player: 'detail', regard_scope: 'detail', regard_target: 'detail', regard_value: 'detail',

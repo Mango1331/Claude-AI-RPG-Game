@@ -11,7 +11,6 @@ import { Dice } from '../rng.js';
 import { impossibleEvents } from './guild.js';
 import { latchEvents, isHalt, watchWindows, windowEvents } from './objectives.js';
 import { heldEvents } from './recovery.js';
-import { rulesetOf } from '../content.js';
 import { recordWork } from '../party_rewards.js';
 import { following } from '../party.js';
 import { applyEvent } from '../state.js';
@@ -112,7 +111,7 @@ export function* storySequence(state, content, text, { msg = null, commands = []
     // Teil C (§10.1): a latched objective is work of Alaric and of the members actually with him (world.js latch the same)
     // Nutzertest D4 (ENT-431): a contract's thing that came into his hands by a step of his here (a take, a hand-over) is
     // that thing, wherever he got it (recovery.js heldEvents), before the slip reads it
-    if (c && rulesetOf(s) >= 2) for (const e of heldEvents(s, events, { halted: events.some(isHalt) })) emit(e);
+    if (c) for (const e of heldEvents(s, events, { halted: events.some(isHalt) })) emit(e);
     if (c) for (const e of latchEvents(s, events)) {
         emit(e);
         if (s.party && s.quests[e.d.id]?.latched?.[e.d.objective]) recordWork(s, emit, s.quests[e.d.id], e.d.perf, ['pc', ...following(s).map((m) => m.who)]);
@@ -171,8 +170,8 @@ export function* storySequence(state, content, text, { msg = null, commands = []
  * Apply the extractor's answer to the reply of a V4 campaign turn (story or V3-routed): the firewall, then the world.
  * @returns see world.js applyWorld; plus `extraction` for the record
  */
-export function replyTurnV4(state, content, answer, { msg = null, prose = '', ms = null, source = 'extractor', repaired = false, chronicle = null, invalid = [], planned = [], moves = null, booked = [], legacyMap=false, oldQuest=null, untold = [], untoldTrade = null, untoldFightMin = 0 } = {}) {
-    const r = applyWorld(state, content, answer, { legacyMap, oldQuest, msg, prose, chronicle, invalid, planned, booked, untold, untoldTrade, untoldFightMin });
+export function replyTurnV4(state, content, answer, { msg = null, prose = '', ms = null, source = 'extractor', repaired = false, chronicle = null, invalid = [], planned = [], moves = null, booked = [], untold = [], untoldTrade = null, untoldFightMin = 0 } = {}) {
+    const r = applyWorld(state, content, answer, { msg, prose, chronicle, invalid, planned, booked, untold, untoldTrade, untoldFightMin });
     const s = r.state;
     // Fachplan Reise/Ort/Szene §4.1 (E2): the diagnosis of this reply's movement (moves: the parser's and the world's counts)
     const counted = { ...(moves || {}) };

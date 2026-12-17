@@ -1,7 +1,6 @@
 import { normText } from '../util.js';
 import { thresholdSlot } from './living.js';
 import { journeySection } from './movement.js';
-import { privateQuestsOf } from '../content.js';
 import { pcNamePart, REGARD_FACETS } from '../knowledge.js';
 import { PLAN_PARTS, threadById } from '../threads.js';
 import { tolerantJson } from '../delta.js';
@@ -19,22 +18,6 @@ import { tolerantJson } from '../delta.js';
 // guild.branch for a Guild hall); person stays person and World resolves its identity at its step (§13.5).
 // What the engine commits of a usable line decides the domain/authority firewall (src/v4/firewall.js), not this module.
 import { O, S, B, I, E, A, N, validate } from './schema.js';
-
-/** Preserve the historical wire vocabulary; new campaigns have only Guild quests. */
-export function worldVocab(vocab, state) {
-    if (privateQuestsOf(state)) return vocab;
-    return { ...vocab, version: vocab.version,
-        rules: [...vocab.rules.filter(r => !r.startsWith('Paid work FOR an NPC')),
-            'FREE HELP: NPC requests, help, agreements and offered wages are ordinary facts, promises, threads and memories. Never create private quests or job ids. Formal quest lines concern only existing Guild contracts. Helping earns no automatic Quest XP or payout.',
-            'coin.gift is an ACTUAL new handover now, including voluntary thanks, wages, advance or reward from any present NPC. No job or acceptance is required. Promises and conditional/future payments are facts/threads, not coin.gift. In said quote the exact current handover clause INCLUDING the FULL amount and every currency; an unquantified remainder ("and the gold", "a handful of coins") is not a complete sum; gold is the only coin, and a sum in silver or copper is never reported as gold. Never invent an amount or report only the quantified part. For a recount of a RECENT COIN HANDOVER (including an engine-paid sale or Guild payout) set repeat_of to its existing id; picking up those proceeds never pays again. A distinct new gift uses repeat_of:null even for the same giver/amount. Set phase "transferred" only for coin handed over now, relation "independent" for a gift/thanks/wage/reward of its own, "trade_settlement" for proceeds or change of a purchase or sale (report its bid instead; they are paid by the trade), "recount" with repeat_of, and money with the exact words of the full amount.'],
-        deltas: vocab.deltas.filter(d => d.type !== 'quest.offer').map(d => {
-            if (d.type !== 'coin.gift') return d;
-            const { job, ...fields } = d.fields;
-            return { ...d, summary: 'An actual coin handover now, or an explicit reference to an already recorded handover; no formal job. Promises are not handovers.',
-                fields: { ...fields, repeat_of: { type: 'string', nullable: true } } };
-        }),
-    };
-}
 
 /**
  * Arch-P4 (§13.7.4): the emergency contract of the one retry after an extraction without a single usable line – the same
@@ -332,7 +315,7 @@ function softLine(raw, spec, state) {
 }
 
 // the line types that are P inputs (§13.2): never snapped; an unresolvable reference of theirs leaves the booking open
-const P_TYPES = new Set(['offer', 'bid', 'coin.gift', 'coerce', 'quest.offer', 'quest.detail', 'quest.progress', 'quest.ready', 'quest.close', 'listing.gone', 'object_moved']);
+const P_TYPES = new Set(['offer', 'bid', 'coin.gift', 'coerce', 'quest.detail', 'quest.progress', 'quest.ready', 'quest.close', 'listing.gone', 'object_moved']);
 // the fields of a line that name a person (a broken person line's ref there is snapped, §13.7.3)
 const PERSON_FIELDS = ['who', 's', 'from', 'by', 'holder', 'buyer', 'seller', 'giver', 'reporter', 'to'];
 
@@ -436,7 +419,7 @@ const pair = (x) => x && typeof x === 'object' && !Array.isArray(x) && typeof x.
 /**
  * Read an extractor answer (JSON Lines) – the one reader of the extractor's answer.
  * @param {string} text the answer
- * @param {object} vocab the line vocabulary (content/deltas.json, worldVocab)
+ * @param {object} vocab the line vocabulary (content/deltas.json)
  * @param {{places?: string[], quests?: string[], objects?: string[]}} ids the catalog's ids
  * @param {Record<string,string>} expectedKeys {"2": "go", …}: step of the PLAYER ACTION → its command type
  * @returns {{value: {expected: object, deltas: object[]}, valid: boolean, complete: boolean, errors: string[],

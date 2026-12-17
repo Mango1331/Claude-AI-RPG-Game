@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
 import { campaign, say, GO } from './patch8_lib.js';
 import { applyWorld } from '../../src/v4/world.js';
-import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
+import { parseExtraction } from '../../src/v4/extract.js';
 
 const content = await loadProductContent();
 const HALL = 'loc.alderwatch.guild_hall';
@@ -20,7 +20,7 @@ const npcs = (s) => Object.values(s.entities).filter((e) => e.kind === 'npc');
 /** One answer in lines, applied to a copy of the state (variants of one reply; the chat untouched). */
 function lines(s, text, prose = 'He looks around the Guild hall.') {
     const ids = { places: Object.keys(s.places), quests: Object.keys(s.quests), objects: Object.keys(s.objects) };
-    const p = parseExtraction(text, worldVocab(content.deltaVocab, s), ids, s.last?.outcome?.expected_keys || {}, { state: s });
+    const p = parseExtraction(text, content.deltaVocab, ids, s.last?.outcome?.expected_keys || {}, { state: s });
     return applyWorld(structuredClone(s), content, p.value, { msg: 99, prose, invalid: p.rejected });
 }
 

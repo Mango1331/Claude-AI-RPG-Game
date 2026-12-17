@@ -48,10 +48,10 @@ const { rec } = await import('/src/host.js');
 const content = await loadContentPack(async (n) => (await fetch('/content/' + n)).json());
 const start = (opts, edit = (d) => d) => { const events = startCampaign(content, { seed: 7, firstMessage: FIRST, ...opts }); edit(events[0].d); return events; };
 const VARIANTS = {
-  v3: [start({ runtime: 'v3' }), 'it was started on Runtime V3'],
-  pathA: [start({ runtime: 'v4', planner: false, ruleset: 2 }), 'it plays the retired path A (interpreter)'],
-  olderF: [start({ runtime: 'v4', planner: true, ruleset: 2 }, (d) => { d.engine_version = '4.3.0-c.6.6.126'; }), 'it was started with an older F rule configuration'],
-  unreadable: [start({ runtime: 'v4', planner: true, ruleset: 2 }, (d) => { d.engine_version = 'dev build'; }), 'its start build is missing or unreadable'],
+  older: [start({}, (d) => { d.engine_version = '4.3.0-c.6.6.304'; }), 'it was started before build 4.3.0-c.6.6.305'],
+  otherRuntime: [start({}, (d) => { d.runtime = 'v3'; }), 'it plays another campaign protocol'],
+  privateQuests: [start({}, (d) => { delete d.private_quests; }), 'it plays another campaign protocol'],
+  unreadable: [start({}, (d) => { d.engine_version = 'dev build'; }), 'its start build is missing or unreadable'],
 };
 const result = {};
 for (const [name, [events, why]] of Object.entries(VARIANTS)) {
@@ -219,7 +219,7 @@ async function v4Page(DATA) {
     result.world = rec(chat[r2]).extraction?.status === 'applied' && x3.extraction?.status === 'applied'
         && s.guild.membership?.rank === 'Novice' && s.entities.pc.sheet.gold === coin - 20;
     result.statusLine = status().includes('runtime v4 (LLM: custom endpoint)') && status().includes('integrity: OK') && status().includes('narrator contract: current');
-    result.settingsUi = document.getElementById('avereth_runtime')?.value === 'v4';
+    result.settingsUi = !!document.getElementById('avereth_enabled') && !document.getElementById('avereth_runtime');
     result.log = window.__log.slice();
     // a card with the contract of an older build (no revision line): the status line says so, the warning comes once
     // per chat (4.1.5; the live run of 30.09. 22:41 played with a card from before 4.1.2)
@@ -334,7 +334,7 @@ v4.requests = JSON.stringify(llmCalls.map((c) => [c.purpose, c.path])) === JSON.
 
 
 if (!v4.requests) console.log('V4 requests:', JSON.stringify(llmCalls, null, 1));
-const okV3 = v3.v3 && v3.pathA && v3.olderF && v3.unreadable && !v3.errors.length;
+const okV3 = v3.older && v3.otherRuntime && v3.privateQuests && v3.unreadable && !v3.errors.length;
 const okV4 = v4.v4Campaign && v4.creation && v4.playerActions && v4.pendingShown && v4.barrier && v4.worldShown && v4.registerPending && v4.generateRawPath
     && v4.world && v4.statusLine && v4.contractOutdated && v4.settingsUi && v4.requests && v4.foldBlocked && !v4.errors.length && !v4.log.length;
 if (!okV3 || !okV4) console.log(JSON.stringify({v3,v4}, null, 1));

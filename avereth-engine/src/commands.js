@@ -20,7 +20,7 @@ import { assignStat } from './progression.js';
 import { knowledgeOf, memoriesOf, memoryText, momentsWith, propText, anyLabel, playerLabel, statusOf, sharedHistory, historyText } from './knowledge.js';
 import { applyEvent } from './state.js';
 import { skillSummary } from './context.js';
-import { clone, itemLabel, joinList, normText, formatClock, roundHalfUp, ENGINE_VERSION } from './util.js';
+import { clone, itemLabel, joinList, normText, formatClock, ENGINE_VERSION } from './util.js';
 import { currentThreads, threadHere } from './threads.js';
 import { knownNote } from './v4/known.js';
 import { dungeonOf, mapText } from './v4/dungeon.js';
@@ -179,7 +179,7 @@ function skills(state, content) {
     const goals = goalLines(state);
     if (goals.length) lines.push('LEARNING:', ...goals, '  (to give a goal up for good: #abandon <id>)');
     // 9C completion (src/v4/skill_growth.js): the Skills offered to him, and the Skills his own evolved from
-    const offered = rulesetOf(state) >= 2 ? skillOfferLines(state, content) : [];
+    const offered = skillOfferLines(state, content);
     if (offered.length) lines.push(...offered);
     lines.push('Use #skill <Skill Name> for full details.');
     return lines.join('\n');
@@ -216,10 +216,10 @@ export function skillDetails(state, content, arg) {
     if (sk.flavor) lines.push(`Description (appearance only, no mechanical effect): ${sk.flavor}`);
     // Patch 9B-1: the numbers its effects give now, at his Proficiency (the same values src/combat.js books)
     const now = effectsNow(content, sk, effectiveStats(s, content), known.prof, rulesetOf(state));
-    if (now.length) lines.push(`Current effect: ${now.join(' | ')}${effectFactor(content, known.prof, rulesetOf(state)) !== 1 ? ` (×${effectFactor(content, known.prof, rulesetOf(state))} Proficiency, rounded)` : ''}`);
-    if (!known.weapon && rulesetOf(state) >= 2 && s.class) lines.push(`Proficiency Progress: ${ppText(content, sk, known, state)} · Affinity ×${affinityFor(content, s.class, sk)} (highest of its tags)`);
+    if (now.length) lines.push(`Current effect: ${now.join(' | ')}${effectFactor(content, known.prof) !== 1 ? ` (×${effectFactor(content, known.prof)} Proficiency, rounded)` : ''}`);
+    if (!known.weapon && s.class) lines.push(`Proficiency Progress: ${ppText(content, sk, known, state)} · Affinity ×${affinityFor(content, s.class, sk)} (highest of its tags)`);
     if (!known.weapon && known.prof > 1) lines.push('Last promotion: ' + masteryChange(state, content, sk, known.prof - 1, known.prof));
-    const lineage = rulesetOf(state) >= 2 ? lineageText(state, content, sk.id) : null;
+    const lineage = lineageText(state, content, sk.id);
     if (lineage) lines.push(lineage);
     return lines.join('\n');
 }
@@ -235,8 +235,8 @@ function klass(state, content) {
     const passives = passivesOf(s);
     const plist = passives.length ? ['Passives:', ...passives.map((p) => `- ${passiveText(p)}`)] : ['Passives: none'];
     // Patch 9C-2c: his slots and what is offered to him (src/v4/passive_growth.js)
-    if (rulesetOf(state) >= 2) plist.push(`Passive slots: ${passives.length}/${passiveSlots(content)}${passiveOffers(state).length ? ` · ${passiveOffers(state).length} development${passiveOffers(state).length > 1 ? 's' : ''} offered` : ''} (#passives)`);
-    if (rulesetOf(state) >= 2) return [...head, ...classLines(state, content), ...plist].join('\n');
+    plist.push(`Passive slots: ${passives.length}/${passiveSlots(content)}${passiveOffers(state).length ? ` · ${passiveOffers(state).length} development${passiveOffers(state).length > 1 ? 's' : ''} offered` : ''} (#passives)`);
+    return [...head, ...classLines(state, content), ...plist].join('\n');
     const next = [15, 30, 45, 60, 75, 90].find((l) => l > s.level);
     return [...head, 'Evolution history: none', `Next known evolution milestone: Level ${next ?? '-'}`].join('\n');
 }
@@ -516,7 +516,7 @@ export function runCommands(state, content, text, { auditLog = null } = {}) {
             case 'skills': panels.push(skills(s, content) + onlyShows('skills', 'Skill', arg)); break;
             case 'skill': panels.push(arg ? skillDetails(s, content, arg) : skills(s, content)); break;
             case 'class': panels.push(klass(s, content)); break;
-            case 'passives': panels.push(['[SYSTEM // PASSIVES]', ...(rulesetOf(s) >= 2 ? passiveLines(s, content) : ['No dynamic Passives under these rules.'])].join('\n') + onlyShows('passives', 'Passive', arg)); break;
+            case 'passives': panels.push(['[SYSTEM // PASSIVES]', ...(passiveLines(s, content))].join('\n') + onlyShows('passives', 'Passive', arg)); break;
             case 'feats': panels.push(featLines(state, content).join('\n')); break;
             case 'domain': panels.push('[SYSTEM // DOMAIN]\nSTATUS: NOT YET UNLOCKED'); break;
             case 'equipment': panels.push(equipment(s, content)); break;

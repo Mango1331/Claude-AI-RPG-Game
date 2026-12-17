@@ -31,22 +31,13 @@ export class Chat4 {
      * @param {{seed?: number, greeting?: string, listings?: object[]|null, boardFails?: boolean}} opts listings: the
      *   notices of the board (fixture listings, ./quest_fixture.js; null: the engine's own board); boardFails: an empty board
      */
-    constructor(content, { seed = 7, greeting = GREETING, listings = null, boardFails = false, legacyPrivateQuests = false, fProgression = false, fBalance = false, starterAoe = false, organicPlaces = false, planner = true } = {}) {
+    constructor(content, { seed = 7, greeting = GREETING, listings = null, boardFails = false, organicPlaces = false } = {}) {
         this.content = fixtureContent(content, () => (this.boardFails ? [] : this.listings));
         this.chat = [{ mes: greeting, is_user: false, is_system: false, extra: {} }];
-        ensureCampaign(this.chat, content, { seed, runtime: 'v4', planner });
-        // Historical regression scenarios keep their original numeric policy; current-policy tests opt in.
-        if (!starterAoe) delete rec(this.chat[0]).events.find(e => e.t === 'campaign.started').d.starter_aoe;
-        if (!fBalance) delete rec(this.chat[0]).events.find(e => e.t === 'campaign.started').d.f_balance;
-        if (!fProgression) delete rec(this.chat[0]).events.find(e => e.t === 'campaign.started').d.f_progression;
+        ensureCampaign(this.chat, content, { seed });
         // .277 (E1-B): historical movement and place scenarios play in a world Alaric already knows; tests of the organic
         // start knowledge opt in (organicPlaces) and keep the places of the world he has not learned of yet
         if (!organicPlaces) for (const p of rec(this.chat[0]).events.find(e => e.t === 'campaign.started').d.places || []) if (p.known === 'unknown') delete p.known;
-        // Rule-1 fixtures replay the old campaign-start format; product campaigns keep the new flag.
-        if (content.start.ruleset === 1 || legacyPrivateQuests) {
-            const start = rec(this.chat[0]).events.find(e => e.t === 'campaign.started');
-            delete start.d.private_quests;
-        }
         this.listings = listings;
         this.boardFails = boardFails;
         this.calls = [];
@@ -85,7 +76,7 @@ export class Chat4 {
         const s = this.state();
         // Build .142: the finance translation applies to every scripted answer the current contract reads (below)
         const finance = (a) => (this.contract !== false && hasFinanceContract(this.content.deltaVocab) ? financeAnswer(a, s, this.content, { prose: this.prose ?? null }) : a);
-        if ((s.meta.ruleset || 1) < 2 || !(s.last?.outcome?.c || s.last?.outcome?.auth?.c)) return finance(answer);
+        if (!(s.last?.outcome?.c || s.last?.outcome?.auth?.c)) return finance(answer);
         // Package C (.132): scripted answers written before the population contract get the documented conversion of
         // tools/replay/contract_c.mjs (what .126 read into them); fields a test states stay; contract: false sends as is
         // Build .142: and a scripted answer from before the finance contract its disclosed translation

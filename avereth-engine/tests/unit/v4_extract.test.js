@@ -81,7 +81,9 @@ test('delta-0.10 keeps hard money/agency domains but treats ordinary world causa
     assert.ok(vocab.rules.some((r) => /A price someone merely mentions is a fact/.test(r)));
     assert.deepEqual(Object.keys(vocab.expected.pay.shape), ['priced', 'taken_anyway']); // Handel Stufe 3: buy is gone (R5)
     assert.equal(vocab.expected.buy, undefined);
-    assert.match(vocab.deltas.find((d) => d.type === 'coin.gift').summary, /never the Guild's payout/);
+    // .305: the vocabulary is the one the extractor is sent (no private jobs; formerly worldVocab's translation)
+    assert.match(vocab.deltas.find((d) => d.type === 'coin.gift').summary, /^An actual coin handover now.*no formal job/);
+    assert.ok(!vocab.deltas.some((d) => d.type === 'quest.offer') && !('job' in vocab.deltas.find((d) => d.type === 'coin.gift').fields));
     assert.match(vocab.deltas.find((d) => d.type === 'object').summary, /TAKE\/GATHER/);
     assert.ok(!vocab.deltas.some((d) => d.type === 'check'), 'generic narrator check delta is gone');
     assert.ok(vocab.rules.some((r) => /Ordinary world causality is not overreach/));

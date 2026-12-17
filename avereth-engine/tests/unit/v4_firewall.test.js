@@ -83,15 +83,6 @@ test('Alaric holds a new thing only after his own take or gather; a hand-over is
     assert.deepEqual(verdict([away], base()).rules, ['pc_inventory']);
 });
 
-test('official contracts come only from the board; private work may come from the story', () => {
-    const official = { seq: 1, type: 'quest.offer', title: 'Cellar Rats', giver: 'Guild board', reward_gold: 30, objectives: ['clear the rats'], proof: ['tails'] };
-    assert.deepEqual(verdict([official], base()).rules, ['guild_listing']);
-    const clerk = { ...official, giver: 'npc.desk_clerk' };
-    assert.deepEqual(verdict([clerk], base({ inGuildHall: true })).rules, ['guild_listing']);
-    const private_ = { seq: 1, type: 'quest.offer', title: 'Mend the fence', giver: 'npc.widow_marsh', reward_gold: 15, objectives: ['mend the fence'], proof: [] };
-    assert.deepEqual(verdict([private_], base()).accepted, ['quest.offer']);
-});
-
 test('a Guild contract closes as completed only at the desk; failure and private work close in the story', () => {
     const done = { seq: 1, type: 'quest.close', quest: 'quest.wolf_problem', status: 'completed', by: 'npc.reeve_aldous' };
     const r = verdict([done], base());

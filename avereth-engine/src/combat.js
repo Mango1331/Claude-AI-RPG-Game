@@ -796,7 +796,7 @@ const uniqIds = (ids) => [...new Set(ids)];
 
 /** Patch 9B-1: the DEF an attack leaves him (Guarded Cut), by the Proficiency he locked for this fight. */
 function postAttackDef(content, state, eff, actor, skill) {
-    return flatEffectValue(content, eff.flat, actor.fixed.actions[skill.id]?.prof, rulesetOf(state));
+    return flatEffectValue(content, eff.flat, actor.fixed.actions[skill.id]?.prof);
 }
 
 function addEffect(c, eff) {
@@ -840,14 +840,14 @@ export function skillAction(ctx, actorId, skillId, extra = {}) {
     const ruleset = rulesetOf(ctx.state);
     for (const eff of skill.effects) {
         if (eff.kind === 'temp_def' || eff.kind === 'temp_mdef') {
-            const v = effectValue(content, eff, st, level, ruleset);
+            const v = effectValue(content, eff, st, level);
             addEffect(actor, { kind: eff.kind, value: v, source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
             record.effects.push(`${eff.kind === 'temp_def' ? 'DEF' : 'MDEF'} +${v} until the start of ${actor.name}'s next turn`);
         } else if (eff.kind === 'incoming_damage_reduction') {
             addEffect(actor, { kind: 'incoming_damage_reduction', pct: eff.pct, source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
             record.effects.push(`incoming damage -${eff.pct}% until the start of ${actor.name}'s next turn`);
         } else if (eff.kind === 'barrier') {
-            const v = effectValue(content, eff, st, level, ruleset);
+            const v = effectValue(content, eff, st, level);
             addEffect(actor, { kind: 'barrier', hp: v, value: v, source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
             record.effects.push(`Barrier ${v} HP (until destroyed or the start of ${actor.name}'s next turn)`);
         } else if (eff.kind === 'damage_reduction_next') {
@@ -1349,7 +1349,7 @@ function npcAct(ctx, npcId, decided = null, target='pc') {
     if (ctx.c && decision.kind === 'retreat' && distance(enc,npcId,target) === 'LONG')
         return {round:enc.round,actor:npcId,kind:'hold',why:'already at LONG; only a full flight leaves the encounter'};
     if (decision.kind === 'retreat') return { ...moveAction(ctx, npcId, 'away',target), kind: 'move', dir: 'away', why: decision.why };
-    if (decision.kind === 'cover' && ctx.c && rulesetOf(ctx.state) >= 2) return {...sidestep(ctx,npcId),why:decision.why};
+    if (decision.kind === 'cover' && ctx.c) return {...sidestep(ctx,npcId),why:decision.why};
     if (decision.kind === 'cover') {
         const before = me.current.cover;
         let change = '';
@@ -1441,7 +1441,7 @@ const NPC_TACTICS_PER_FIGHT = 3;
  */
 export function npcTactic(ctx, me, decision, target='pc') {
     const { enc, content } = ctx;
-    if (rulesetOf(ctx.state) < 2 || me.model !== 'character' || !['attack', 'close_and_attack'].includes(decision.kind)) return null;
+    if (me.model !== 'character' || !['attack', 'close_and_attack'].includes(decision.kind)) return null;
     if ((me.current.tactics || 0) >= NPC_TACTICS_PER_FIGHT) return null;
     const ownLast = enc.log.findLastIndex((r) => r.actor === me.id);
     if (ownLast >= 0 && enc.log[ownLast].kind === 'skill') return null;

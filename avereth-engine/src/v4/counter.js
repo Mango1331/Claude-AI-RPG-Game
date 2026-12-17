@@ -1,6 +1,5 @@
 // Quotes are projections of the folded offer ledger, never a saved shop inventory.
 import { hash32 } from '../util.js';
-import { rulesetOf } from '../content.js';
 import { deriveCharacter, rankIndex } from '../derived.js';
 import { knownRole } from '../ui/model/visibility.js';
 import { gearOf, gearOfferName, gearOfferProfile, gearProfile, gearRetailPrice, itemProfile,
@@ -90,7 +89,7 @@ export function shopKind(s, party, content) {
 // Handel Stufe 1.6 (Fachplan Handel 11 §7.2): eine offene Kauf- oder Verkaufsentscheidung sperrt nicht mehr den ganzen
 // Tresen, nur die Zeile, auf die sie sich bezieht (lineLocked)
 function available(s, party) {
-    return rulesetOf(s) >= 2 && s.mode === 'story' && (!s.entities[party]?.at || s.entities[party].at === s.scene.at)
+    return s.mode === 'story' && (!s.entities[party]?.at || s.entities[party].at === s.scene.at)
         && !s.party?.members?.[party] && !s.scene.threats?.includes(party)
         && !['unaware','suspicious'].includes(s.scene.awareness?.[party]);
 }

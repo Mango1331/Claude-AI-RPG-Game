@@ -2,7 +2,7 @@ import { partySummary } from '../party.js';
 import { settledShares, openOf } from '../party_rewards.js';
 import { offerAvailability, paidHere, leftText, purchaseQuantityLimit } from './trade.js';
 import { knownPlace, knownPlaceIds, placeWords } from './place_book.js';
-import { privateQuestsOf, questVisible } from '../content.js';
+import { questVisible } from '../content.js';
 // Runtime V4: the CATALOG (docs/RUNTIME_V4_PLAN.md §4.2) the interpreter and the extractor read, built from the state:
 // where Alaric is, who is present, the places, quests, Guild board, offers and objects he may refer to, the open
 // decisions. It has the shape of tests/eval/scenes.json, the scenes P0/S1 measured the interpreter on, and it lists
@@ -32,7 +32,6 @@ import { sectionExits } from './sections.js';
 import { marksOf } from './movement.js';
 import { catalogLines as livingLines, useJourneyCompanion } from './living.js';
 import { currentThreads } from '../threads.js';
-import { rulesetOf } from '../content.js';
 import { passivesOf, passiveSlots, passiveText } from '../passives.js';
 import { passiveOffers } from './passive_growth.js';
 import { skillOffers, developmentText } from './skill_growth.js';
@@ -342,7 +341,7 @@ function directoryOf(state, { places, present, quests, objects, scan, caps = DIR
  * outcome). Typed state and the K3 rule only; no new words are read.
  */
 export function gearMarketDue(state, content, { input = '', outcome = null } = {}) {
-    if (rulesetOf(state) < 2 || state.encounter) return false;
+    if (state.encounter) return false;
     if (openOffers(state).some((o) => !offerAvailability(state, o) && !o.canon && !o.gate)) return true;
     if ((state.decisions || []).some((d) => ['purchase', 'sale'].includes(d.kind) && (!d.at || d.at === state.scene.at))) return true;
     return gearTradeTurn(state, content, { input, outcome: outcome || { c: true } });
@@ -377,7 +376,7 @@ function questInfo(state, content, q, { c = false } = {}) {
     }
     const giver = q.giver && state.entities[q.giver] ? personLabel(state, content, q.giver) : q.giver;
     return ['private', q.status, giver ? `from ${giver}` : null, q.payout_gold ? `reward ${q.payout_gold} gold` : null,
-        ...(rulesetOf(state) >= 2 ? [q.work ? `engine-recorded job action: ${q.work.quote}` : 'no engine-recorded work', q.payment ? `wages already paid: ${q.payment.gold} gold` : 'wages not paid'] : [])].filter(Boolean).join(' · ');
+        ...([q.work ? `engine-recorded job action: ${q.work.quote}` : 'no engine-recorded work', q.payment ? `wages already paid: ${q.payment.gold} gold` : 'wages not paid'])].filter(Boolean).join(' · ');
 }
 
 /** "Guild member, Novice · 30 cp" and HP when hurt. */
@@ -517,8 +516,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
     const placeTiers = tiered ? placeCandidates(state, extraPlaces, { hidden: hiddenFeatures, mentions: namedPlaces(state, validPlaces, scan, at) }) : null;
     const present = state.scene.present.filter((id) => id !== 'pc' && state.entities[id] && statusOf(state, id) !== 'dead')
         .map((id) => ({ id, handle: sceneHandle(state, content, id), label: personLabel(state, content, id) }));
-    const activeRaw = Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active' || q.status === 'offered'
-        || (rulesetOf(state) >= 2 && q.kind === 'private' && q.status === 'completed' && q.work && q.payout_gold !== 0 && !q.payment));
+    const activeRaw = Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active' || q.status === 'offered');
     const quests = activeRaw.map((q) => ({ id: q.id, title: q.title, info: questInfo(state, content, q, { c }) }));
     // Patch 2: his own goals with a place, and a quest journey; more than one: the engine asks which "I continue" means
     const options = continueOptions(state, { c });
@@ -579,7 +577,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
                 ' use party act=pay, who='+row.who+', claim='+row.id+', amount in gold, money as the literal coin words (string). A general pay card does not settle this debt.');
     }
     const directory = tiered ? directoryOf(state, { places: placeTiers, present, quests, objects, scan }) : null;
-    return { ...(party.length ? {party} : {}), privateQuests: privateQuestsOf(state),
+    return { ...(party.length ? {party} : {}),
         here: { id: at, path: placePath(state, at), ...(state.scene.focus && approachingHere(state) ? {approaching:approachingHere(state)} : {}), ...(state.scene.focus ? {focus:state.scene.focus} : {}) },
         time: formatClock(state.clock.minute).split(' (')[0].replace(/^Day/, 'day'),
         alaric: alaricLine(state, content),
@@ -597,7 +595,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
         offers,
         objects,
         // F-P7/ENT-325 (tiered): in full in a trade or an equipment trade of this turn, else compact
-        ...(c && rulesetOf(state) >= 2 ? { gear_market: !tiered || gearMarketDue(state, content, { input: player, outcome }) ? gearMarketText(content, false, 'catalog') : gearMarketHint(content, hiddenFeatures ? 'extractor' : 'planner') } : {}),
+        ...(c ? { gear_market: !tiered || gearMarketDue(state, content, { input: player, outcome }) ? gearMarketText(content, false, 'catalog') : gearMarketHint(content, hiddenFeatures ? 'extractor' : 'planner') } : {}),
         // Patch 6: the obstacles and hazards of this place; hidden ones only for the extractor (it names them by id)
         features: featuresAt(state, at, { hidden: hiddenFeatures }).map((f) => ({ id: f.id, name: f.name, text: `${featureText(f)}${f.hidden ? ' — HIDDEN: Alaric has not found it' : ''}` })),
         // Patch 7: the ways from here (src/v4/dungeon.js); hidden ones only for the extractor
@@ -606,7 +604,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
         // Fachplan Reise/Ort/Szene §3.4 (E1): the signs of this area shown before that have no place yet (MARKS): a way to
         // one names its id (planner: mark), the new place that is what one showed names it (extractor: realizes). The
         // display is cut short; every open one stays a valid id
-        marks: c && rulesetOf(state) >= 2 ? marksOf(state, content, at).slice(0, 6).map((t) => ({ id: t.id, text: t.text.length > 90 ? `${t.text.slice(0, 89)}…` : t.text, at: t.recall_at || t.at })) : [],
+        marks: c ? marksOf(state, content, at).slice(0, 6).map((t) => ({ id: t.id, text: t.text.length > 90 ? `${t.text.slice(0, 89)}…` : t.text, at: t.recall_at || t.at })) : [],
         // Patch 8: the level of a Living Dungeon he is on; the extractor also the encounter the engine placed (src/v4/living.js)
         dungeon: c ? livingLines(state, { extractor: hiddenFeatures }) : [],
         open: openDecisionTexts(state, content),
@@ -622,7 +620,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
 /** Patch 9C-2c: POSSIBLE PASSIVE and PASSIVES of the catalog (ruleset 2; nothing in a campaign without Passives). */
 function passiveCatalog(state, content) {
     const sheet = state.entities?.pc?.sheet;
-    if (!sheet || rulesetOf(state) < 2) return {};
+    if (!sheet) return {};
     const held = passivesOf(sheet);
     const offers = passiveOffers(state);
     // 9C completion: the Skills offered to him (a new technique beside his others, or one in the place of a Skill of his)
@@ -666,7 +664,7 @@ export function extractorCatalog(state, content, opts = {}) {
     // Build .183 (NPC E3-V-1): the people present now who shared a moment with Alaric before this presence began (the
     // engine's own R10 test, knowledge.sharedBefore): only for them a lasting trait this reply shows is kept. The line is
     // the extractor's alone (the planner's catalog is unchanged); it grants nothing: the world applier checks every fact
-    const later = opts.c && rulesetOf(state) >= 2 ? (state.scene.present || []).filter((id) => state.entities[id]?.kind === 'npc'
+    const later = opts.c ? (state.scene.present || []).filter((id) => state.entities[id]?.kind === 'npc'
         && statusOf(state, id) !== 'dead' && sharedBefore(state, id)) : [];
     const laterText = later.length ? `\nLATER ENCOUNTER (present now, met Alaric before this visit): ${later.map((id) => `${id} [${sceneHandle(state, content, id)}]`).join(' · ')}. Only for them a lasting voice, manner or interest this reply SHOWS may be reported as a fact (p voice/manner/interest, o at most 80 characters: their habit, not this moment's mood); for anyone else present it is not kept now.` : '';
     // .281 Etappe 11 (C-1, Fachplan C §4.3 Extractorhinweis): the people present who have lived through a moment with
@@ -675,13 +673,13 @@ export function extractorCatalog(state, content, opts = {}) {
     // .281 Etappe 11 (C-3, Fachplan C §4.8 step 3.3; ENT-97): and their own concern, the existing fact agenda (a goal of
     // theirs; never a task or reward: nothing mechanical reads it)
     const lived = (id) => (state.memories || []).some((m) => { const all = [...(m.who || []), ...(m.witnesses || [])]; return all.includes(id) && all.includes('pc'); });
-    const history = opts.c && rulesetOf(state) >= 2 ? (state.scene.present || []).filter((id) => state.entities[id]?.kind === 'npc'
+    const history = opts.c ? (state.scene.present || []).filter((id) => state.entities[id]?.kind === 'npc'
         && statusOf(state, id) !== 'dead' && state.scene.awareness?.[id] !== 'unaware' && lived(id)) : [];
     const historyText = history.length ? `\nPEOPLE WITH HISTORY (present): ${history.map((id) => `${id} [${sceneHandle(state, content, id)}]`).join(' · ')}. If the reply SHOWS one regarding Alaric anew in own words or deeds: memory regard {holder, facet (${REGARD_FACETS.join('|')}), note (their view, ≤80 chars, no numbers), evidence (reply's words)}. Not politeness, a mood or Alaric's view. A goal one now pursues or gives up: fact p agenda (o none ends it).` : '';
     // .281 Etappe 12 Teil B (D1a; Fachplan D §6.4, §7.3): the things of his active contracts that may be found here and are
     // not found yet, by their reserved identity (the extractor's alone; a reserved identity is nobody's knowledge): only
     // what the reply shows him finding is reported with it (object.new anchor), the engine binds it by its own check
-    const things = opts.c && rulesetOf(state) >= 2 ? anchorsHere(state, state.scene.at, { audience: 'extractor' }).filter((a) => a.kind === 'object' && !a.bound && a.reserved) : [];
+    const things = opts.c ? anchorsHere(state, state.scene.at, { audience: 'extractor' }).filter((a) => a.kind === 'object' && !a.bound && a.reserved) : [];
     const anchorText = things.length ? `\nANCHORS HERE (a contract's thing that may be found here, not found yet): ${things.map((a) => `${a.reserved} = ${a.name}`).join(' · ')}. Only when the reply shows Alaric finding this very thing here: object.new with anchor:<that id>; a thing merely like it is an ordinary thing (anchor:null).` : '';
     // T9 (Mechanikrunde, Fachplan §6; K14-R #47: the wounded she-wolf came back and was made anew): the living creatures
     // that left his scene in the area he is in, the latest few, offered by id so a plausible return is that creature
@@ -703,7 +701,7 @@ export function extractorCatalog(state, content, opts = {}) {
     const deadText = dead.length ? `\nRECENT DEAD (here, killed in the engine's fights; never a creature line, never alive, never fleeing): ${dead.map((id) => `${id} [${sceneHandle(state, content, id)}] (${personLabel(state, content, id)})`).join(' · ')}` : '';
     // Arch-P3/4 fix (§13.7.2; patch2 12, the THREADS budget): the person-line hint of KNOWN PERSON CONTINUITY in fewer words, same meaning
     return {
-        text: catalogText(c) + bandText + laterText + historyText + anchorText + deadText + goneText + threadText + `\nKNOWN PERSON CONTINUITY (not present; actual return: person {id, here:true}; naming: person {id, name}):\n${npcContinuity(state, opts.input || '').map(x => x.text).join('\n') || 'none relevant'}` + (!privateQuestsOf(state) ? `\nFREE HELP: only Guild contracts are formal quests. NPC help, agreements and thanks are ordinary world interactions.\nRECENT COIN HANDOVERS (sales/payouts/gifts already credited; use repeat_of for recounts):\n${(state.credits || []).map(x => `${x.id || x.gift?.id || 'historical credit'}: ${x.from || x.gift?.from || 'engine'}, ${x.gold} gold, ${x.gift?.why || x.for || x.quest || 'engine payment'}${x.gift?.said ? `; ${x.gift.said}` : ''}`).join('\n') || 'none'}` : ''),
+        text: catalogText(c) + bandText + laterText + historyText + anchorText + deadText + goneText + threadText + `\nKNOWN PERSON CONTINUITY (not present; actual return: person {id, here:true}; naming: person {id, name}):\n${npcContinuity(state, opts.input || '').map(x => x.text).join('\n') || 'none relevant'}` + (`\nFREE HELP: only Guild contracts are formal quests. NPC help, agreements and thanks are ordinary world interactions.\nRECENT COIN HANDOVERS (sales/payouts/gifts already credited; use repeat_of for recounts):\n${(state.credits || []).map(x => `${x.id || x.gift?.id || 'historical credit'}: ${x.from || x.gift?.from || 'engine'}, ${x.gold} gold, ${x.gift?.why || x.for || x.quest || 'engine payment'}${x.gift?.said ? `; ${x.gift.said}` : ''}`).join('\n') || 'none'}`),
         // .190 (place book): every place Alaric knows is a valid reference (the CATALOG above only ranks what is shown);
         // a visited hunting site of a completed contract the QUESTS line names stays valid (.188 Rogue #80)
         places: [...new Set([c.here.id, ...c.places.map((p) => p.id), ...(c.valid_places || [])].filter(Boolean))],
@@ -722,13 +720,13 @@ export function guardContext(state, content, catalog = buildCatalog(state, conte
     return {
         inGuildHall: !!hallOf(state, state.scene.at),
         guildHalls: new Set([catalog.here.id, ...catalog.places.map((p) => p.id)].filter((id) => hallOf(state, id) === id)),
-        guildJourney: c => rulesetOf(state) >= 2 && guildJourney(state, c),
+        guildJourney: c => guildJourney(state, c),
         // Nutzertest N5 DESK-03: the town's Guild hall that a desk step of his reaches from here (commands.js deskWay: in a town
         // whose hall the world knows, outside a fight, a Dungeon or the hall itself, the step goes there first)
-        deskHall: rulesetOf(state) >= 2 && !state.encounter && !hallOf(state, state.scene.at) && !dungeonOf(state, state.scene.at) && !trueDungeonOf(state, state.scene.at)
+        deskHall: !state.encounter && !hallOf(state, state.scene.at) && !dungeonOf(state, state.scene.at) && !trueDungeonOf(state, state.scene.at)
             ? (settlementOf(state, state.scene.at) ? hallOfSettlement(state, settlementOf(state, state.scene.at)) : null) : null,
         // N6 A (Mechanikrunde, ENT-422): Ruleset 2 resolves his use of a thing where it is (commands.js useInPlace)
-        useInPlace: rulesetOf(state) >= 2,
+        useInPlace: true,
         present: catalog.present.map((p) => ({ id: p.id, names: [p.handle, p.label, state.entities[p.id]?.name].filter(Boolean) })),
         objects,
         registrationPending: !!reg,

@@ -4,15 +4,15 @@ import { recordWork, vestQuest, custodyPickups } from '../party_rewards.js';
 import { following, partyDecision, bindPartyEquipment } from '../party.js';
 import { campInspection, campObjects, vacantSite, atObserver, visibleSupply, uncoveredSupply } from './camp.js';
 import { encounterHumanLevel } from '../npcgen.js';
-import { floorRefusal, goesFrom } from './dungeon.js';
+import { floorRefusal } from './dungeon.js';
 import { placeParent, placeIdentity, placeKey, localKind, holderOf as placeHolder, narratedInside, placeBoundHome } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
-import { stepsOf, storedAuth, sceneRelation, covers, leavesSettlement } from './movement.js';
+import { stepsOf, storedAuth, covers, leavesSettlement } from './movement.js';
 import {travelPlan,passageAt} from './routes.js';
 import {roadRealm} from './road_exposure.js';
 import { arrivalEvents, arrivalFloor, travelTimeEvents, locationOf, nearbyNewPlace, onTheWay } from './arrival.js';
 import { sceneSteps } from './extract.js';
-import { privateQuestsOf, questVisible } from '../content.js';
+import { questVisible } from '../content.js';
 // Runtime V4: applying the extractor's world deltas (docs/RUNTIME_V4_PLAN.md §5.2). After the narrator's reply the
 // extractor reported, in story order, what the reply established (src/v4/extract.js); the domain/authority firewall
 // removed what the story may not decide (src/v4/firewall.js). Here the engine applies the rest step by step, each delta
@@ -29,10 +29,9 @@ import { transferCargo, deliveryStatus, deliveryObjectives, confirmDelivery, add
 import { Dice } from '../rng.js';
 import { applyEvent } from '../state.js';
 import { clone, normText, slug, hash32, formatClock } from '../util.js';
-import { goldFromWords, goldMentions, numbersIn } from '../economy.js';
 import { trainingOfferWhy } from './growth.js';
 import { deriveCharacter } from '../derived.js';
-import { reportToEvents, makeResolver, isGroup, GROUP_WORDS, heardNamePart, heardNameEvents } from '../delta.js';
+import { reportToEvents, makeResolver, GROUP_WORDS, heardNamePart, heardNameEvents } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
 import { conflictReference, helperRefusal } from './fight_help.js';
 import { helperNow } from '../combat.js';
@@ -67,9 +66,8 @@ import { ankaufGold, marketOf } from './counter.js';
 import { wareKey, freeObjectId, itemTraits, itemProfile, priceAudit, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile, standardGearFields, priceOf, tableKey } from './items.js';
 import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
-import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '../content.js';
+import { speciesAnchor, templateFor, npcTemplate, rulesetOf } from '../content.js';
 import { sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, thresholdSlot, witnessedOccupants, slotForNew, resolvedSlotNamed, slotEntityEvents, slotSay, establishEvents, syncEvents, insideOf, instanceOf } from './living.js';
-import { jobOf, paymentJob, recordJobWork } from './private_jobs.js';
 // the one narration check a P path reads (a paid treatment of a party member, case recover)
 import { threadById, planWindow } from '../threads.js';
 
@@ -207,7 +205,7 @@ export function firewallContext(s, content, chronicle = null, excludedFoes = [],
         // this turn ("*i take the cloth bundle and check it*": the ledger in it), tied by the report to his active contract
         // (for_quest) and named as that contract's thing, is his find as if he had taken it by name; anything else found in
         // it still needs his own take (objectNew binds it or refuses it, nothing else enters his pack this way)
-        foundInTake: (d) => !!(auth.c || o.c) && rulesetOf(s) >= 2 && typeof d?.name === 'string' && tookHereNow(o)
+        foundInTake: (d) => !!(auth.c || o.c) && typeof d?.name === 'string' && tookHereNow(o)
             && !!taggedThing(s, typeof d.for_quest === 'string' ? d.for_quest : Object.values(s.quests || {}).find((q) => normText(q.title) === normText(d.for_quest?.new || ''))?.id, d.name),
         // Prototype C (4.3.0-c.6.6.3): what he set out to hand over where he went in this turn (commands.js give)
         handingOver: (ref) => (o.conditionals || []).some((k) => k.kind === 'give' && (k.object === ref || normText(s.objects?.[k.object]?.name || '') === normText(ref))),
@@ -264,21 +262,21 @@ import {matchAddress, fixedAddress, parentOf, genericAddress} from './geography.
 
 // ------------------------------------------------------------------------------------------------ places
 /** Resolve a place ref; {new: {name, kind, parent}} creates it (the same name under the same parent is the same place). */
-function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false, legacyMap=false, oldQuest=null, arrival = false } = {}) {
+function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false, arrival = false } = {}) {
     if (typeof ref === 'string') return s.places[ref] ? { id: ref } : { error: `unknown place ${ref}` };
     let n = ref?.new;
     if (!n || typeof n !== 'object' || !n.name) return { error: 'a place needs an id or {new: {name, kind, parent}}' };
     if (depth > 1) return { error: 'at most one level of new parents' };
     const town = typeof n.parent === 'string' ? settlementOf(s, n.parent) : settlementOf(s, s.scene.at);
-    const hall = guildDestination(s, n.name, town, { allowNew: c && rulesetOf(s) >= 2 });
+    const hall = guildDestination(s, n.name, town, { allowNew: c });
     if (hall?.id || hall?.error) return hall;
-    const parent = n.parent === null || n.parent === undefined ? { id: s.scene.at } : resolvePlace(s, n.parent, emit, depth + 1, { c, reported, legacyMap, oldQuest });
+    const parent = n.parent === null || n.parent === undefined ? { id: s.scene.at } : resolvePlace(s, n.parent, emit, depth + 1, { c, reported });
     if (parent.error) return parent;
-    let address = c && !legacyMap && !dungeonOf(s,parent.id) && matchAddress(s,n,parent.id);
+    let address = c && !dungeonOf(s,parent.id) && matchAddress(s,n,parent.id);
     // AP-01: a generic town word of the story ("the market district", for his arrival also "the smith's shop") names the one
     // atlas place of that kind in his town (geography.js genericAddress), unless a place of that name is known already. A new
     // part of town that fits no single ward stays refused below: never a new canonical ward
-    if (!address && c && !legacyMap && !dungeonOf(s,parent.id) && (['district','region'].includes(n.kind) || (arrival && ['site','interior'].includes(n.kind)))
+    if (!address && c && !dungeonOf(s,parent.id) && (['district','region'].includes(n.kind) || (arrival && ['site','interior'].includes(n.kind)))
         && !placeIdentity(s,ref,null,{c,reported})) address = genericAddress(s,n,parent.id);
     // .190 (place book): a place he knows, under its own name or a closer one, is that place wherever the reply hangs it
     // ("the Tannery Rows behind the Ashbridge tanneries" under Ashbridge is the visited site in the realm, .188 Rogue
@@ -303,22 +301,10 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false, le
             pid=area?.id || realm.detail;
             if (!s.places[pid]) return {error:'unknown realm'};
         }
-    } else if (c && !legacyMap && ['region','district','settlement','realm'].includes(n.kind)) {
+    } else if (c && ['region','district','settlement','realm'].includes(n.kind)) {
         const existing=placeIdentity(s,ref,null,{c,reported});
         if (existing) return {id:existing};
-        // Ruleset 1 stored contracted destinations only in prose, even on an
-        // active journey. Keep a named destination already owed under that contract.
-        const word=' '+normText(n.name)+' ';
-        const prior=n.kind==='settlement' && Object.values(s.quests||{}).some(q=>{
-            if (q.status!=='active') return false;
-            if (rulesetOf(s)===1 && (' '+normText(q.task)+' ').includes(word)) return true;
-            if (!s.meta.canonical_npc_refs && (' '+normText(q.title)).endsWith(word.trimEnd())
-                && q.objectives?.some(o=>(' '+normText(o.where)).endsWith(word.trimEnd()))) return true;
-            const ground=s.places[q.hunt?.area];
-            return ground && ground.realm===s.places[pid]?.realm && (' '+normText(ground.name)).endsWith(word.trimEnd())
-                && (' '+normText(q.title)+' ').includes(word) && oldQuest?.(q);
-        });
-        if (!prior) return {error:'use an established address or a local site'};
+        return {error:'use an established address or a local site'};
     }
     // .286 (OPT G1, place_refs.js localKind): open country hung in a place of a settlement is an open site there
     const kind0 = address ? address.kind : localKind(s, n.kind, pid, c);
@@ -436,7 +422,7 @@ function noRoleWords(answer) {
     return { ...answer, deltas: answer.deltas.map((d) => (roleless(d) ? { ...d, role: null } : d)) };
 }
 
-export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=null, msg = null, prose = '', chronicle = null, invalid = [], planned = [], booked: bookedBands = [], untold = [], untoldTrade = null, untoldFightMin = 0 } = {}) {
+export function applyWorld(state, content, answer, { msg = null, prose = '', chronicle = null, invalid = [], planned = [], booked: bookedBands = [], untold = [], untoldTrade = null, untoldFightMin = 0 } = {}) {
     // Kampfregie (.303): untold, the grants of the fight ends of local rounds since the last told reply, as each booked them
     // (combat_director.js untoldGrants): this reply's telling of them is no new find either, also when spent or sold since.
     // Handel Stufe 1.7 (Vertrag V1, V4): untold also holds what local trades since then brought him (runtime.js untoldOf);
@@ -565,35 +551,30 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     let stealthGo = null;
     // Prototype C: the turn the planner read (a story turn: auth.c; a V3-routed one: the outcome's c)
     const cPath = !!(auth.c || outcome.c);
-    const explicitTravel = cPath && rulesetOf(s) >= 2;
+    const explicitTravel = cPath;
     // .190: a reply to steps the GO handler decided before .190 (no stored step fields) keeps the Dungeon rules of then
     // (story-made rooms and ways; an existing campaign's regenerated reply is read as it was planned)
     const oldSteps = (auth.gos || []).length > 0 && !(auth.gos || []).some((g) => g.mode);
     const anchored = new Set(); // NPC E3: the anchors this answer set (one per person and trait)
     const regarded = new Set(); // .281 Etappe 11 (C-1): the holders of a regard note in this answer (one each)
-    const place = (ref) => resolvePlace(s, ref, emit, 0, { legacyMap, oldQuest, c: cPath });
+    const place = (ref) => resolvePlace(s, ref, emit, 0, { c: cPath });
     const expected = answer.expected || {};
     const steps = sceneSteps(answer.deltas);
     const tag = msg !== null && msg !== undefined ? msg : s.turn;
 
     // Preserve the historical Rule-1 first-contact exception; Rule 2 checks every reached Dungeon.
-    const livingBefore = new Set(Object.keys(s.dungeons || {}));
     // Establish the Dungeon already reached; arrivals later in this reply are handled before their creatures below.
     if (cPath) syncEvents(s, content, emit);
 
     // 1. authority first: what the story may not decide is never applied
     const excludedFoes = [];
     const fw = firewall(answer.deltas, firewallContext(s, content, chronicle, excludedFoes, untold, untoldTrade));
-    const privateMode = cPath && rulesetOf(s) >= 2 && privateQuestsOf(s);
-    const acceptanceOnly = privateMode && outcome.resolutions?.length > 0 && outcome.resolutions.every(r => r.type === 'quest.accept');
-    const inventedWorkTime = acceptanceOnly && fw.accept.some(d => d.type === 'quest.close' && d.status === 'completed'
-        && jobOf(s, d.quest) && !jobOf(s, d.quest).work);
     for (const x of fw.reject) reject(x.delta, x.rule, x.why);
     // Nutzertest D1 (ENT-428; M4-G-31027 #5: the clerk named "Registration is twenty gold" while the contract was refused, the
     // reported fee line was refused as the Guild's canon and nothing of it stayed open): the Guild's registration fee the
     // reply's desk names at its hall opens the canon offer at the canon fee (the story's own price is never booked), so
     // that his next "I pay" pays it
-    if (cPath && rulesetOf(s) >= 2 && hallOf(s, s.scene.at) && !membership(s) && s.offers[REGISTRATION_OFFER]?.status !== 'open'
+    if (cPath && hallOf(s, s.scene.at) && !membership(s) && s.offers[REGISTRATION_OFFER]?.status !== 'open'
         && fw.reject.some((x) => x.rule === 'guild_canon_price' && (x.delta?.lines || []).some((l) => /\b(?:regist\w*|membership|fee)\b/i.test(String(l?.what || '')))))
         openRegistration(s, content, emit);
     // Prototype C (4.3.0-c.6.6.3): what of Alaric's the story moved to someone else without his hand-over (quest.ready below)
@@ -601,11 +582,10 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     const acceptedSteps = new Set();
     const pendingSteps = new Set(); // queued is not yet accepted evidence
     const pendingSeq = seq => [...pendingSteps].some(d => String(d.seq) === String(seq));
-    const settlements = []; // existing delayed quest checks and wages, plus their dependent claims
-    let blockedJobs = new Set();
-    const deferSettlement = (d, finish, job = null) => {
+    const settlements = []; // delayed quest checks and their dependent claims
+    const deferSettlement = (d, finish) => {
         pendingSteps.add(d);
-        settlements.push({ d, finish, job });
+        settlements.push({ d, finish });
     };
     // User23 R1 (QUEST-01/08): a contract v2 is ready by its goal (objectives.js goalState), as its seal, the quests tab and
     // the desk read it. The story's word that it is ready, or that one of its objectives is done, stands only where the goal
@@ -656,7 +636,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         const prev = step;
         step = { kind: 'engine' };
         // Nutzertest D4 (ENT-431): a contract's thing that came into his hands in this reply (recovery.js heldEvents)
-        if (cPath && rulesetOf(s) >= 2) for (const e of heldEvents(s, events, { halted: haltedNow() })) emit(e);
+        if (cPath) for (const e of heldEvents(s, events, { halted: haltedNow() })) emit(e);
         for (const e of latchEvents(s, events, { haltAt: haltIndex, arriving, company: (i) => companyAt.get(i) })) {
             emit(e);
             // .281 Etappe 12 Teil C (D1a; Fachplan D §10.1): a latched objective is work of Alaric and of the members of
@@ -668,8 +648,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     };
     const readied = []; // the contracts this reply made READY (their open deliveries are told after the deltas)
     corrections.push(...fw.corrections);
-    // the other side of a trade the engine books this turn: a sale's buyer, a seller he paid exactly (coin.gift below)
-    const counterparts = new Set([...(outcome.booked?.sellers || []), ...s.decisions.filter((x) => x.kind === 'sale' && x.turn === s.turn).map((x) => x.seller || '*')]);
     // Build .142: the money ranges of gifts booked in this reply (one handover pays once)
     const giftRanges = [];
 
@@ -860,7 +838,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // her by, her call name at the place the world has her, or a typed return: returning, enter); callName false: no
         // such binding at all (person.named's test)
         const own = ownNamed(ref);
-        if (own || !callName || !cPath || rulesetOf(s) < 2) return own;
+        if (own || !callName || !cPath) return own;
         const met = resolvePersonRef(s, ref, { returning });
         return met.short ? met.existing : null;
     };
@@ -1201,20 +1179,20 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // boars of the orchard's population, never four "boar sounders" of none); the group keeps its ref
         let kin = false;
         if (kind === 'creature') {
-            if (cPath && rulesetOf(s) >= 2) {
+            if (cPath) {
                 const one = memberSpecies(content, d.species);
                 if (one !== d.species) d = { ...d, species: one };
             }
             const named = d.present === false && d.scene != null && d.scene !== 'here' ? placeKey(s, d.scene, content) : null;
             // User30 .289 (B2, C30-05): others of the kind of one he met here who are out of sight now (the survivors of the
             // band that fled into the scrub) belong to this area as it does: its population, where they may be found again
-            kin = cPath && rulesetOf(s) >= 2 && d.present === false && !named && Object.values(s.entities).some((e) => e.kind === 'creature'
+            kin = cPath && d.present === false && !named && Object.values(s.entities).some((e) => e.kind === 'creature'
                 && s.scene.present.includes(e.id) && (e.anchor || e.profile?.anchor) === d.anchor && sameSpecies(e.species || '', d.species || ''));
-            takeover = takeOver(s, d.present === false ? (s.places[named] ? named : kin ? s.scene.at : null) : s.scene.at, d, cPath && rulesetOf(s) >= 2 ? content : null);
+            takeover = takeOver(s, d.present === false ? (s.places[named] ? named : kin ? s.scene.at : null) : s.scene.at, d, cPath ? content : null);
             // a separately established exceptional adult (individual_rank) is of no population: its own Rank's level below
-            if (d.individual_rank && d.count === 1 && takeover.life_stage === 'adult' && cPath && rulesetOf(s) >= 2) takeover = { ...takeover, population: null };
+            if (d.individual_rank && d.count === 1 && takeover.life_stage === 'adult' && cPath) takeover = { ...takeover, population: null };
             const anchor = takeover.population ? content.anchors.get(takeover.population.anchor)
-                : (cPath && rulesetOf(s) >= 2) || d.species ? speciesAnchor(content, d.species, d.anchor) : null;
+                : (cPath) || d.species ? speciesAnchor(content, d.species, d.anchor) : null;
             // a member by its family (N1 B) keeps the name the story gave it ("gray wolf" of the wolves)
             if (takeover.population && takeover.population.by !== 'family') d = { ...d, species: takeover.population.species };
             if (anchor) d = { ...d, anchor: anchor.id };
@@ -1229,7 +1207,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             // An earlier arrival/classification in this reply may have reached a fresh Dungeon.
             // Fix its population before slot matching or combat materialisation, including at its gate.
             const dungeon = trueDungeonOf(s, s.scene.at);
-            if (rulesetOf(s) >= 2 && dungeon && !livingOf(s, dungeon)) {
+            if (dungeon && !livingOf(s, dungeon)) {
                 const previousStep = step;
                 step = { kind: 'engine' };
                 for (const e of establishEvents(s, content, dungeon)) emit(e);
@@ -1311,7 +1289,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             // 4.3.0-c.6.6.53 (live 23.10.2026 20:56: the entry not read, three goblins of the Mossback Warrens the next
             // reply brought before its gate were booked at Level 5, outside its encounters): at its root too, a creature
             // of the Dungeon's own kinds (its slots' anchors and species) is none of the world's; any other stays
-            if (root && (rulesetOf(s) >= 2 || livingBefore.has(root)) && livingOf(s, root) && (insideOf(s, root) || (s.scene.at === root && dungeonKind(livingOf(s, root), d)))) {
+            if (root && livingOf(s, root) && (insideOf(s, root) || (s.scene.at === root && dungeonKind(livingOf(s, root), d)))) {
                 const name = s.places[root]?.name || root;
                 excludedFoes.push({ ref: d.ref, species: d.species, count: d.count });
                 reject(d, 'dungeon_foe', `only the engine adds the foes of ${name}: ${d.species || d.ref} is no encounter of this level`);
@@ -1455,7 +1433,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         const ids = [...again, ...created, ...known];
         // Arch-Paket 3 (§13.4.5): the habitat and life stage the engine took it over with (takeOver), fixed with the
         // individual and independent of its level; an exceptional individual of no population here its own Rank's level
-        const ruled = cPath && rulesetOf(s) >= 2;
+        const ruled = cPath;
         if (ruled && takeover && d.individual_rank && !takeover.population && d.count === 1 && takeover.life_stage === 'adult'
             && !hit && !trueDungeonOf(s, s.scene.at)) {
             const band = content.rules.ranks.bands.find(b => b.rank === d.individual_rank);
@@ -1503,17 +1481,17 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             emit({ t: 'entity.updated', d: { id: created[0], set: { trade: d.trade } } });
         // Patch 9A.1: the weapon a new person holds ready (person.new armed), as their fact; their sheet takes it when it is
         // first built (src/engine.js rulesetTwoPerson). A legacy campaign keeps no such fact
-        if (kind === 'npc' && d.individual_rank === 'E' && rulesetOf(s) >= 2) {
+        if (kind === 'npc' && d.individual_rank === 'E') {
             for (const id of created) emit({t:'entity.updated', d:{id, set:experiencedPerson(id)}});
         }
         if (kind === 'npc' && created.length) {
             armedFact(created[0], d.armed);
-            if (d.individual_rank === 'E' && rulesetOf(s) >= 2) {
+            if (d.individual_rank === 'E') {
                 grant('npc.signature');
                 materialise(s, content, dice, emit, created[0]);
             }
         }
-        if (kind === 'npc' && pulse?.open && pulse.kind === 'danger' && d.present !== false && rulesetOf(s) >= 2) {
+        if (kind === 'npc' && pulse?.open && pulse.kind === 'danger' && d.present !== false) {
             const area = encounterArea(s,s.scene.at);
             for (const id of created) {
                 const e = s.entities[id];
@@ -1656,8 +1634,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             // .286 (OPT A4): who joins or follows him in this reply by the engine's own party rules walks the road with him
             const joiners = (answer?.deltas || []).filter((x) => x?.type === 'party' && ['accept', 'follow'].includes(x.act) && typeof x.who === 'string')
                 .filter((x) => { const id = idOf(x.who); return id && !said.includes(id) && s.entities[id]?.kind === 'npc' && state.scene.present.includes(id) && s.scene.present.includes(id)
-                    && statusOf(s, id) !== 'dead' && cPath && rulesetOf(s) >= 2
-                    && (following(s).some((m) => m.who === id) || (!s.party?.members?.[id] && !!partyDecision(clone(s), content, { ...x, who: id }, prose, id, () => {}, contractReady)?.done)); })
+                    && statusOf(s, id) !== 'dead' && cPath && (following(s).some((m) => m.who === id) || (!s.party?.members?.[id] && !!partyDecision(clone(s), content, { ...x, who: id }, prose, id, () => {}, contractReady)?.done)); })
                 .map((x) => idOf(x.who));
             const party = companions([...said, ...new Set(joiners)], { seq: g.seq, type: 'expected' }, [g]);
             bookArrival(road, party, true, g);
@@ -1768,7 +1745,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         return toldRoad > content.rules.time.default_cap_min || leavesSettlement(words, placeName(s, town)) ? umlandOf(s, town) || realmOf(s, town) || town : null;
     };
     const madeDestination = (g) => {
-        if (movedOn || !auth.c || !cPath || rulesetOf(s) < 2 || s.encounter || !g.newName || g.journey || g.intent || g.along || g.within || g.search || g.guild_candidate) return null;
+        if (movedOn || !auth.c || !cPath || s.encounter || !g.newName || g.journey || g.intent || g.along || g.within || g.search || g.guild_candidate) return null;
         const start = s.scene.at;
         if (dungeonOf(s, start)) return null;
         // a find whose words name the place he stands at ("inside the eel keeper's steading" there) is no way elsewhere – the
@@ -1797,7 +1774,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         const previous = step;
         step = { kind: 'engine' };
         try {
-            const r = resolvePlace(s, { new: { name: String(g.newName).slice(0, 80), kind: 'site', parent } }, emit, 0, { legacyMap, oldQuest, c: true });
+            const r = resolvePlace(s, { new: { name: String(g.newName).slice(0, 80), kind: 'site', parent } }, emit, 0, { c: true });
             return r?.id && s.places[r.id] && !dungeonOf(s, r.id) ? r.id : null;
         } finally { step = previous; }
     };
@@ -2030,13 +2007,13 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             continue;
         }
         const claim = ['quest.detail', 'quest.progress', 'quest.ready', 'quest.close'].includes(d.type) ? questRef(d.quest) : null;
-        if (!privateQuestsOf(s) && (d.type === 'quest.offer' || (claim && !questVisible(s, claim)))) {
+        if (claim && !questVisible(s, claim)) {
             reject(d, 'private_quests_disabled', 'NPC help uses ordinary facts, threads and memories; only Guild contracts are formal quests');
             continue;
         }
         // a quest claim's own prerequisite (P): the lines of this answer it cites as its proof (depends_on), each accepted
         // before it, earlier in the answer, and one line
-        if (cPath && rulesetOf(s) >= 2 && ['quest.ready', 'quest.progress', 'quest.close'].includes(d.type)
+        if (cPath && ['quest.ready', 'quest.progress', 'quest.close'].includes(d.type)
             && d.depends_on?.some(seq => (!acceptedSteps.has(String(seq)) && !pendingSeq(seq))
                 || Number(seq) >= d.seq || (answer.deltas.filter(source => String(source.seq) === String(seq)).length + invalid.filter(x => String(x.delta?.seq) === String(seq)).length) !== 1)) {
             reject(d, 'quest_dependency', 'a cited supporting step was not accepted before this quest claim');
@@ -2044,7 +2021,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         }
         switch (d.type) {
             case 'time': {
-                if (inventedWorkTime) { reject(d, 'private_work', 'accepting a job does not authorize its narrated working time'); break; }
                 if (fightTurn && Number(d.minutes) > 0) { reject(d, 'time_authority', 'a fight round\'s time is the engine\'s (ten seconds a round, booked when the fight ends); the story books none'); break; }
                 // Arch-P3 (§13.4.4): the reply's time is credited first against what this turn already booked – the activities
                 // and the travel the engine booked at command time (auth.booked_min) and the flat travel time of each arrival
@@ -2132,11 +2108,11 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 // road) is each of them a person of the scene – identity, place in a fight, XP and loot as any person's –, never
                 // one person and never scene colour: how many, the line's count, else the number its words give. A threat is no
                 // fight begun: what he does about them is his decision
-                const told = cPath && rulesetOf(s) >= 2 && d.present !== false && d.threat === true && d.unseen !== true
+                const told = cPath && d.present !== false && d.threat === true && d.unseen !== true
                     ? (Number.isInteger(d.count) && d.count > 1 ? Math.min(12, d.count) : collectivePerson(d.role, d.desc, d.name) ? groupSize(d.role, d.desc, d.name) : null) : null;
                 if (told) { foeGroup(d, told); break; }
                 // (one of such a group this reply brought, told on its own line: that one of them, not one more)
-                const member = cPath && rulesetOf(s) >= 2 && d.present !== false && d.threat === true && !d.name && d.more !== true ? groupMember(d) : null;
+                const member = cPath && d.present !== false && d.threat === true && !d.name && d.more !== true ? groupMember(d) : null;
                 if (member === UNTOLD) {
                     reject(d, 'group_unclear', `${d.role || d.ref}: one of the ${foeGroups.length} groups facing him; the reply does not say of which (their kind)`);
                     break;
@@ -2150,7 +2126,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 }
                 // (a later line of one of such a group here, none of them coming anew: one of those here – which one, the line does
                 // not say; never one more beside them, as with creatures: group_unclear)
-                const mates = cPath && rulesetOf(s) >= 2 && d.present !== false && d.threat === true && !d.name && d.more !== true ? groupMatesHere(d) : [];
+                const mates = cPath && d.present !== false && d.threat === true && !d.name && d.more !== true ? groupMatesHere(d) : [];
                 if (mates.length) {
                     reject(d, 'group_unclear', `${d.role || d.ref}: one of ${mates.length} here; the reply does not say which (their id), or that one more came (more)`);
                     const fix = `The engine holds ${mates.map((id) => sceneHandle(s, content, id)).join(', ')} here; the ${d.role || 'adversary'} of the last reply was not added as one more: the story names which of them it is.`;
@@ -2158,7 +2134,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                     break;
                 }
                 // NPC E2-A (R3): one person per line; a group is scene colour until one of them acts
-                if (cPath && rulesetOf(s) >= 2 && collectivePerson(d.role, d.desc, d.name)) {
+                if (cPath && collectivePerson(d.role, d.desc, d.name)) {
                     reject(d, 'collective_person', 'a group of people is scene colour, not one person; when one of them acts, that one is a person line of their own');
                     break;
                 }
@@ -2184,7 +2160,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                     const traits = (d.desc || []).join(', ').slice(0, 240);
                     // Patch 9A review: under ruleset 2 a person established elsewhere gets the template of their role as
                     // anyone met here does (a bandit, a hedge mage), fixed now; a legacy campaign keeps 'commoner'
-                    const template = rulesetOf(s) >= 2 ? templateFor(content, [...descriptors, traits].join(' '), rulesetOf(s))?.id || 'commoner' : 'commoner';
+                    const template = templateFor(content, [...descriptors, traits].join(' '), rulesetOf(s))?.id || 'commoner';
                     const home = cPath ? (typeof d.home === 'string' && s.places[d.home] ? d.home : where ? homeFor(d.role, where) : null) : null;
                     emit({ t: 'entity.created', d: { entity: { id, kind: 'npc', name: d.name ? String(d.name).slice(0, 60) : null, descriptors, traits, status: 'alive', location: where ? locationOf(s, where) : s.scene.location, ...(home ? { home } : {}), ...(where && where !== s.scene.at ? { at: where, away: { where, since: s.clock.minute } } : {}), template, met: false } } });
                     refs.set(normText(d.ref), id);
@@ -2615,7 +2591,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             }
             case 'party': {
                 const who = idOf(d.who);
-                const r = cPath && rulesetOf(s)>=2 && partyDecision(s,content,{...d,who},prose,who,e=>{
+                const r = cPath && partyDecision(s,content,{...d,who},prose,who,e=>{
                     grant('owner.party_decision');emit(e);
                 },contractReady);
                 // .279 (K2.1): a share the engine cannot book is a discussion, told as such to the narrator and the player
@@ -2644,7 +2620,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                     reject(d, 'promise_evidence', 'player terms must quote this player decision');
                     break;
                 }
-                if (cPath && rulesetOf(s) >= 2 && (['promise', 'debt', 'request'].includes(d.kind) || occasion) && Array.isArray(d.who) && d.who.length) {
+                if (cPath && (['promise', 'debt', 'request'].includes(d.kind) || occasion) && Array.isArray(d.who) && d.who.length) {
                     const ids = [...new Set(d.who.map((x) => (x === 'pc' ? 'pc' : mapRef(x))))]
                         .filter((x) => x === 'pc' || (s.entities[x]?.kind === 'npc' && statusOf(s, x) !== 'dead'));
                     const npcs = ids.filter((x) => x !== 'pc');
@@ -2715,7 +2691,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 // Arch-P4 (§13.7.2): a place line with the function guild_hall – the World establishes the staffed institution
                 // on that structure (a site or interior of a canonical settlement, no Dungeon); its desk mechanics stay the
                 // engine's. No quote of the reply is checked any more
-                const at = cPath && rulesetOf(s) >= 2 ? resolvePlace(s, d.place, emit, 0, { legacyMap, oldQuest, c: true, reported: true }) : { error: 'a Guild branch is established on the planner path only' };
+                const at = cPath ? resolvePlace(s, d.place, emit, 0, { c: true, reported: true }) : { error: 'a Guild branch is established on the planner path only' };
                 const town = !at.error && settlementOf(s, at.id);
                 const place = s.places[at.id];
                 if (!town || !['site', 'interior'].includes(place?.kind) || dungeonOf(s, at.id)) {
@@ -2763,11 +2739,11 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                     if (strays) snap(d, 'place', `${String(n.name).slice(0, 60)} lies in ${placeName(s, into)}, where he searched, not in ${placeName(s, n.parent)}`);
                     const had = Object.keys(s.places).length;
                     const target = outside ? { new: { ...n, parent: scope } } : strays ? { new: { ...n, parent: into } } : leaving ? { new: { ...n, parent: leaving } } : ref;
-                    let r = resolvePlace(s, target, emit, 0, { legacyMap, oldQuest, c: cPath, arrival: true, reported: entryOnly });
+                    let r = resolvePlace(s, target, emit, 0, { c: cPath, arrival: true, reported: entryOnly });
                     // AP-01: a new part of town his own way to a place not known yet in his town ends at, that fits no single
                     // ward of the atlas, is a local site of the town (the rule's "local site"), never a new canonical ward
                     if (r.error && cPath && target?.new?.kind === 'district' && openFind() && settlementOf(s, s.scene.at) && /established address/.test(r.error))
-                        r = resolvePlace(s, { new: { ...target.new, kind: 'site' } }, emit, 0, { legacyMap, oldQuest, c: cPath });
+                        r = resolvePlace(s, { new: { ...target.new, kind: 'site' } }, emit, 0, { c: cPath });
                     if (r.error) { placeKept(d, r.error); break; }
                     if (entryOnly && !entered(r.id)) { if (r.id !== s.scene.at && s.places[r.id]) placeNotBooked(d, r.id); break; }
                     // a place this line created lies where the structure put it from the scope of his find (a site found on
@@ -2845,7 +2821,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 }
                 // Patch 2: a place someone tells of, a map shows or a rumour names: a known place by report, not a
                 // place in the world as the story has shown it (src/v4/known.js)
-                const r = reportPlace(s, ref === d.place ? d : { ...d, place: ref }, emit, { by: d.by ? idOf(d.by) || null : null, place: (x) => resolvePlace(s, x, emit, 0, { legacyMap, oldQuest, c: cPath, reported: true }) });
+                const r = reportPlace(s, ref === d.place ? d : { ...d, place: ref }, emit, { by: d.by ? idOf(d.by) || null : null, place: (x) => resolvePlace(s, x, emit, 0, { c: cPath, reported: true }) });
                 if (r.error) snap(d, 'place', r.error);
                 else if (d.alaric_here === true && r.id !== s.scene.at && s.places[r.id]) placeNotBooked(d, r.id, { halted: haltedNow() });
                 break;
@@ -2946,37 +2922,12 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             case 'coin.gift': {
                 const from = idOf(d.from);
                 if(s.party?.members?.[from]) {reject(d,'party_custody','Member money must be transferred from their own balance.');break;}
-                // Build .142: a campaign without formal private quests (every new one) books a gift only through giftFree.
-                // Build .281 (Wirtschaftsreview S1): what follows is the legacy private-quest path of historical campaigns
-                // alone (the wages of a private job, ENT-368); the free-path conditions after this return were dead.
-                if (!privateQuestsOf(s)) { giftFree(d, from); break; }
-                if (from === 'pc') { reject(d, 'coin', 'Alaric does not gift himself coin'); break; }
-                const refusal = coinRefusal(d, from);
-                if (refusal) {
-                    reject(d, refusal.rule, refusal.why);
-                    const correction = `Alaric's purse did not change: the ${d.gold} gold from ${String(d.from).slice(0, 60)} in the last reply were not booked (${refusal.fix}).`;
-                    if (!corrections.includes(correction)) corrections.push(correction);
-                    break;
-                }
-                const coin = s.entities.pc.sheet.gold;
-                const gold = evidenced(d.gold, d.said, d);
-                if (gold === null) {
-                    reject(d, 'coin', `${d.gold} gold is no sum the reply names`);
-                    const correction = `Alaric's purse did not change: the ${d.gold} gold from ${String(d.from).slice(0, 60)} in the last reply were not booked (the reply names no such sum).`;
-                    if (!corrections.includes(correction)) corrections.push(correction);
-                    break;
-                }
-                const wage = privateMode ? paymentJob(s, d, from, fw.accept.filter(x => x.type === 'quest.close' && x.status === 'completed').map(x => x.quest)) : null;
-                if (wage) { deferSettlement(d, () => finishPayment(d, wage, from, gold), wage.job?.id); break; }
-                grant('envelope.give');
-                emit(coinMove(s, { id: 'pc', delta: gold, why: `${from ? entityLabel(s, from) : d.from}: ${String(d.why || 'a gift').slice(0, 80)}`, base: coin }));
+                // Build .142: a gift is booked only through giftFree (ordinary help, no private-job wages).
+                giftFree(d, from);
                 break;
             }
             case 'coerce':
                 coerce(d);
-                break;
-            case 'quest.offer':
-                questOffer(d);
                 break;
             case 'quest.detail': {
                 const q = questRef(d.quest);
@@ -2994,7 +2945,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 let termsCut = false;
                 if (deaths.refused.length && !deaths.text) { reject(d, 'engine_owned_combat', `a quest note of deaths the engine has not booked (${deaths.refused.map((x) => x.why).join('; ')})`); break; }
                 let note = deaths.text;
-                const delivery = cPath && q.kind === 'guild_contract' && rulesetOf(s) >= 2 && deliveryObjectives(q).length > 0;
+                const delivery = cPath && q.kind === 'guild_contract' && deliveryObjectives(q).length > 0;
                 // review of .300 (GPT): a Guild delivery's goods, destination and settlement are fixed at its publication as
                 // a contract v2's terms are: the story adds no deadline, place or condition to either, by the same rule
                 // (termClause); a story detail that is no term of the contract ("the wagon must be back by noon") stays a note
@@ -3036,7 +2987,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             case 'quest.close':
                 // User23 R1: a contract v2's readiness, or an objective of it done, is read from its goal after this reply's
                 // arrivals (goalClaim): it waits with the other settlements
-                if (cPath && rulesetOf(s) >= 2 && (d.depends_on?.some(pendingSeq) || goalClaim(d))) deferSettlement(d, () => questClaim(d, true));
+                if (cPath && (d.depends_on?.some(pendingSeq) || goalClaim(d))) deferSettlement(d, () => questClaim(d, true));
                 else questClaim(d);
                 break;
             case 'listing.gone': {
@@ -3145,9 +3096,9 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             // A bare confirmation cannot override a refused duplicate declaration. A genuinely new find
             // with no catalog conflict still uses the established fallback (e.g. the boards from the woodpile).
             // .281 Etappe 9 (U5): what he already holds is no source of a TAKE of a new thing (takeSources)
-            if (name && cPath && rulesetOf(s) >= 2 && (refusedDuplicateTake.has(k) || (s.scene.at === state.scene.at && takeSources(state, name).length))) {
+            if (name && cPath && (refusedDuplicateTake.has(k) || (s.scene.at === state.scene.at && takeSources(state, name).length))) {
                 if (!refusedDuplicateTake.has(k)) openP({ seq: Number(k), type: 'expected' }, 'TAKE needs the existing object ID; no second copy was established');
-            } else if (name && cPath && rulesetOf(s) >= 2 && foundNotTaken.length) {
+            } else if (name && cPath && foundNotTaken.length) {
                 // Korrekturrunde 1 (K1-06, GPT-P5-05; E-questobjekt): the reply put the contract's thing in his hands, found
                 // here, and his TAKE's words do not name it ("the tin cup" for Senna's tin coo): it lies here, found and his
                 // to take by its id; no ordinary piece of his words is made beside or instead of it (until K1: "tin cup" in
@@ -3297,19 +3248,15 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         k.done = true;
         emit({t:'cmd.completed',d:{seq:k.seq,ok:true,reason:null}});
     }
-    // Settle private work only after this reply's actual arrivals and conditional actions.
-    // Completion and wage order in the extractor answer cannot change the result.
+    // Delayed quest claims settle after this reply's actual arrivals and conditional actions,
+    // sources before dependants. Every queued item runs at most once.
     step = { kind: 'engine' };
-    blockedJobs = privateMode ? recordJobWork(s, emit, outcome, expected, events, explicitTravel ? reachedGoals : null) : new Set();
-    // Sources settle before dependants. Wages still wait for this reply's private close,
-    // even when the extractor reported the payment first. Every queued item runs at most once.
     const waiting = settlements.sort((a, b) => a.d.seq - b.d.seq);
     while (waiting.length) {
         const before = waiting.length;
         for (const entry of [...waiting]) {
-            const { d, finish, job } = entry;
+            const { d, finish } = entry;
             if (d.depends_on?.some(pendingSeq)) continue;
-            if (job && waiting.some(x => x.d.type === 'quest.close' && x.d.status === 'completed' && questRef(x.d.quest)?.id === job)) continue;
             pendingSteps.delete(d);
             step = { kind: 'delta', type: d.type, seq: d.seq, granted: new Set() };
             if (d.depends_on?.some(seq => !acceptedSteps.has(String(seq)))) reject(d, 'quest_dependency', 'a cited supporting step failed its final validation');
@@ -3318,7 +3265,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             waiting.splice(waiting.indexOf(entry), 1);
         }
         if (waiting.length === before) {
-            // Only an unresolvable dependency remains (for example, work closed on proof of its own wages).
+            // Only an unresolvable dependency remains.
             for (const { d } of waiting.splice(0)) {
                 step = { kind: 'delta', type: d.type, seq: d.seq, granted: new Set() };
                 pendingSteps.delete(d);
@@ -3407,7 +3354,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     // .286 (GPT-OPT-05, C2-s286 T132): what follows is the engine's own turn end (perception, his introduction, the episode
     // memory of the reply), never a write of the reply's last delta (a leave does not write memory: Decision Ownership)
     step = { kind: 'engine' };
-    if (cPath && rulesetOf(s) >= 2) foesTogether(); // User30 .289 (A2, C30-08)
+    if (cPath) foesTogether(); // User30 .289 (A2, C30-08)
     perceive();
     selfIntro(s, emit, content.start.pc.full_name);
     const ep = episode(s, msg);
@@ -3607,7 +3554,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             }
             case 'quest.ready': {
                 const q = questRef(d.quest);
-                if (!settling && cPath && rulesetOf(s) >= 2 && q?.kind === 'guild_contract' && deliveryObjectives(q).length) deferSettlement(d, () => questClaim(d, true));
+                if (!settling && cPath && q?.kind === 'guild_contract' && deliveryObjectives(q).length) deferSettlement(d, () => questClaim(d, true));
                 else finishReady(d);
                 break;
             }
@@ -3615,15 +3562,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 const q = questRef(d.quest);
                 if (!q) { reject(d, 'quest', 'unknown quest'); break; }
                 if (q.status !== 'active' && q.status !== 'offered') { reject(d, 'quest', `the quest is ${q.status}`); break; }
-                if (q.kind === 'private' && d.status === 'completed' && q.giver && idOf(d.by) !== q.giver) { reject(d, 'quest', 'private work is closed by its giver'); break; }
-                if (privateMode && q.kind === 'private' && d.status === 'completed') {
-                    if (!settling) deferSettlement(d, () => questClaim(d, true));
-                    else if (!q.work || blockedJobs.has(q.id)) {
-                        reject(d, 'private_work', 'no successful player-authorized work is recorded for this job');
-                        corrections.push(`"${q.title}" is still ${q.status}: acceptance or progress text is no performed work. Only the player's actual job actions count; do not invent a journey, working time, completion or wages.`);
-                    } else emit({ t: 'quest.status', d: { id: q.id, from: q.status, to: 'completed', by: idOf(d.by) } });
-                    break;
-                }
                 if (d.status === 'failed') grant('world.failed');
                 emit({ t: 'quest.status', d: { id: q.id, from: q.status, to: d.status, by: idOf(d.by) || null } });
                 break;
@@ -3631,28 +3569,17 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         }
     }
 
-    function finishPayment(d, { job: q, error }, from, gold) {
-        const why = error || (!q.work || q.status !== 'completed' || blockedJobs.has(q.id) ? 'job is not completed through authorized work'
-            : q.payment ? 'the agreed wages were already paid'
-            : q.giver && from !== q.giver ? 'only this job\'s giver pays its wages'
-            : q.payout_gold != null && q.payout_gold !== gold ? 'payment differs from the agreed job reward' : null);
-        if (why) { reject(d, 'private_payment', why); corrections.push(`No private-job wages were booked: ${why}. Independent genuine gifts remain possible; never rename unpaid wages as a gift.`); return; }
-        grant('envelope.give');
-        emit(coinMove(s, { id: 'pc', delta: gold, why: `Private job: ${q.title}`, base: s.entities.pc.sheet.gold }));
-        emit({ t: 'transaction.completed', d: { to: 'pc', from, gold, job: q.id, for: q.title, at: s.scene.at } });
-    }
-
     // All READY paths converge here after delayed acquisitions.
     function finishReady(d) {
         const q = questRef(d.quest);
-        if (cPath && rulesetOf(s) >= 2 && q?.kind === 'guild_contract' && deliveryObjectives(q).length && deliveryStatus(q, s)) {
+        if (cPath && q?.kind === 'guild_contract' && deliveryObjectives(q).length && deliveryStatus(q, s)) {
             const previousStep = step;
             step = { kind: 'engine' };
             const action = (outcome.resolutions || []).find(r => r.type === 'other' && r.status === 'resolved' && r.quote && String(s.last?.input || '').includes(r.quote));
             if (action) confirmDelivery(s, q, emit, action.quote, action.seq);
             step = previousStep;
         }
-        if (cPath && rulesetOf(s) >= 2 && q?.kind === 'guild_contract' && deliveryObjectives(q).length && deliveryStatus(q, s)) {
+        if (cPath && q?.kind === 'guild_contract' && deliveryObjectives(q).length && deliveryStatus(q, s)) {
             reject(d, 'quest_delivery', deliveryStatus(q, s).reason);
             const held = owedObjects(s,q);
             corrections.push(`"${q.title}" is NOT READY for turn-in yet: ${held.length ? `he still carries ${held.map(o=>o.name).join(', ')}; ` : ''}${deliveryStatus(q, s).reason}`);
@@ -3662,7 +3589,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         if (q.status !== 'active') { reject(d, 'quest', `the quest is ${q.status}`); return; }
         // User23 R1: the story's readiness of a contract v2 stands only where its goal holds (goalOpen)
         if (q.kind === 'guild_contract' && isV2(q)) { const why = goalOpen(q); if (why) { goalRefused(d, q, why); return; } }
-        const clearance = cPath && rulesetOf(s) >= 2 && q.kind === 'guild_contract' && clearDone(s, q);
+        const clearance = cPath && q.kind === 'guild_contract' && clearDone(s, q);
         if (clearance && !clearance.ok) {
             reject(d, 'dungeon_clear', clearance.name + ', level ' + clearance.floor + ': ' + clearance.text);
             return;
@@ -3860,7 +3787,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
      * Identity only: nothing here writes a name, a known_name or any knowledge (the diagnosis is #audit's).
      */
     function personIdentity(d) {
-        const p17 = cPath && rulesetOf(s) >= 2;
+        const p17 = cPath;
         const name = typeof d.name === 'string' ? d.name.trim() : '';
         // a ref this answer already resolved: one resolution for all its lines (§6 P17 4.)
         for (const k of [d.id, d.ref]) if (typeof k === 'string' && k.trim() && refs.has(normText(k))) return refs.get(normText(k));
@@ -4073,7 +4000,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
 
     /** Patch 9A.1 (ruleset 2): the weapon a person holds ready, as the reply shows it (person.new armed). */
     function armedFact(id, armed) {
-        if (s.encounter?.combatants?.[id] || rulesetOf(s) < 2 || typeof armed !== 'string' || !armed.trim()) return;
+        if (s.encounter?.combatants?.[id] || typeof armed !== 'string' || !armed.trim()) return;
         setFactEvents(s, { s: id, p: 'armed', o: armed.trim().slice(0, 80), source: { kind: 'narration', msg }, importance: 0.5 }).forEach(emit);
     }
 
@@ -4251,8 +4178,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // Build .142 (§7.2, "vorhandene credits … und den zugeordneten Quellvorgang verwenden"; "widersprüchliche Angaben
         // werden … abgewiesen"): a gift whose own why names it the payment for goods this giver's sale here already
         // credited is that sale again, whatever relation the report gives it – unless the words make it an explicitly
-        // separate extra. The trade partner alone (counterparts) stays a rule of the legacy private path only.
-        const legacy = privateQuestsOf(s);
+        // separate extra.
         const paidSale = !extra && /\b(?:payment|sale|price|proceeds|sold)\b/i.test(d.why || '')
             && (s.credits || []).find(c => !c.gift && c.from === from && c.for && c.at === s.scene.at
                 && keyWords(c.for).filter(w => purpose.includes(w)).length >= Math.min(2, keyWords(c.for).length));
@@ -4292,11 +4218,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // booked before the lines); no one else
         if (giver?.kind === 'npc' && statusOf(s, from) !== 'dead' && (s.scene.present.includes(from) || presentAtStart.has(from))) {
             // … and does not say a trade was booked when only an offer or an open sale exists this turn
-            if (legacy && (counterparts.has(from) || counterparts.has('*'))) {
-                const booked = events.some((e) => e.t === 'transaction.completed' && [e.d.from, e.d.to, e.d.seller].includes(from));
-                return booked ? { rule: 'engine_booked', why: 'the other side of a trade the engine booked this turn does not give him coin', fix: 'the engine booked that trade at its price' }
-                    : { rule: 'engine_booked', why: 'the other side of a trade in this reply does not give him coin; a sale pays only through its accepted bid', fix: 'nothing was sold or paid: a sale pays only when Alaric accepts a matching bid' };
-            }
             return null;
         }
         const took = Object.entries(outcome.expected_keys || {}).some(([k, t]) => t === 'take' && expected[k]?.taken === true)
@@ -4852,10 +4773,10 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // shared check (anchors.js bindAnchorEvents): a contract of his active, in its search area where he is, this world
         // event, no halt before it in this reply, one identity. Refused, it stays an ordinary thing of the story and the
         // narrator hears why; a thing of the same name without the field is never the contract's thing
-        if (cPath && rulesetOf(s) >= 2 && typeof d.anchor === 'string' && d.anchor.trim() && bindReported(d, holder)) return;
+        if (cPath && typeof d.anchor === 'string' && d.anchor.trim() && bindReported(d, holder)) return;
         // Nutzertest D4 (ENT-431): a thing the reply ties to his active contract (for_quest) and calls by that contract's
         // thing is reported as that thing, wherever he finds it: the same check (a bound one makes it that thing, no copy)
-        const tagged = cPath && rulesetOf(s) >= 2 && !(typeof d.anchor === 'string' && d.anchor.trim()) && d.for_quest
+        const tagged = cPath && !(typeof d.anchor === 'string' && d.anchor.trim()) && d.for_quest
             ? taggedThing(s, questRef(d.for_quest)?.id, d.name) : null;
         if (tagged && bindReported({ ...d, anchor: tagged }, holder)) return;
         // what the firewall let through only as a find in his own take (foundInTake) is his only as the contract's thing
@@ -4864,7 +4785,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         }
         // A real source (featureKey) can distinguish another item from an NPC's or PC's possession.
         // Two articles at the same source still need their own physical receipt.
-        if (holder.entity === 'pc' && cPath && rulesetOf(s) >= 2 && auth.take?.length) {
+        if (holder.entity === 'pc' && cPath && auth.take?.length) {
             // .281 Etappe 9 (F5b, Wirtschaftsreview U5): the thing his TAKE of a new thing by this name took was not his
             // own; what he holds is no source of it (a second room key from the anvil beside his own is another key)
             const takesNew = Object.values(auth.takeNames || {}).some((n) => normText(n) === normText(d.name));
@@ -4914,7 +4835,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // a higher reported number alone prove no new stock; a second report of it in this same reply is the first piece.
         // Until .281 a person's piece needed a hand-over (handedOn) to count as the known one, and a piece of this reply
         // was never the known one (the lantern "at his belt" twice, the table find twice)
-        if (cPath && rulesetOf(s) >= 2 && holder.entity !== 'pc' && (holder.loc ? holder.loc === s.scene.at : s.scene.present.includes(holder.entity))) {
+        if (cPath && holder.entity !== 'pc' && (holder.loc ? holder.loc === s.scene.at : s.scene.present.includes(holder.entity))) {
             const label = normText(d.name);
             const from = featureKey(d.in);
             const known = Object.values(s.objects).filter((o) => !o.holder?.consumed && normText(o.name) === label
@@ -5077,7 +4998,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         if (stock && d.qty != null && (!Number.isSafeInteger(d.qty) || d.qty < 1 || d.qty > (stock.qty ?? 1))) {
             reject(d, 'object_quantity', 'only existing whole units can change hands'); return;
         }
-        if (!o && cPath && rulesetOf(s) >= 2) {
+        if (!o && cPath) {
             const k = conditionals.find(x => !x.done && x.kind === 'give' && x.template && x.object === d.object);
             if (k && reachedFor(k) && (!k.at || k.at === s.scene.at)
                 && to.entity && giveReceiver(k) === to.entity && s.scene.present.includes(to.entity)) {
@@ -5091,7 +5012,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             }
         }
         if (!o) { reject(d, 'object', 'unknown object'); return; }
-        if (cPath && rulesetOf(s) >= 2 && (o.holder?.consumed || (to.entity === 'pc' && o.holder?.loc && o.holder.loc !== s.scene.at))) {
+        if (cPath && (o.holder?.consumed || (to.entity === 'pc' && o.holder?.loc && o.holder.loc !== s.scene.at))) {
             reject(d, 'object_source', 'a consumed item or stock left elsewhere cannot be received here'); return;
         }
         if (to.entity === 'pc' && o.holder?.entity && o.holder.entity !== 'pc') {
@@ -5108,7 +5029,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             reject(d, 'purchase_unbooked', `${o.name} is the ware of a purchase the reply calls unbooked; it becomes his by buying it`);
             return;
         }
-        if (cPath && rulesetOf(s) >= 2 && to.entity === 'pc') {
+        if (cPath && to.entity === 'pc') {
             const giver = o.holder?.entity;
             if (giver === 'pc') { reject(d, 'engine_booked', 'Alaric already holds this object'); return; }
             // Arch-P4 (§4, §13.8): one who was with him when the turn began or is with him now hands it over (the order of
@@ -5128,7 +5049,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // has it change hands, into someone's hands there
         const handOver = o.holder?.entity === 'pc' && conditionals.find((k) => !k.done && k.kind === 'give' && k.object === o.id);
         if (handOver) {
-            if (!to.entity || to.entity === 'pc' || !s.scene.present.includes(to.entity) || (handOver.to && handOver.to !== to.entity) || (handOver.toName && giveReceiver(handOver) !== to.entity) || (handOver.at && handOver.at !== s.scene.at) || (rulesetOf(s) >= 2 && !reachedFor(handOver))) { reject(d, 'pc_inventory', 'he hands it over only to the one he went to, there'); return; }
+            if (!to.entity || to.entity === 'pc' || !s.scene.present.includes(to.entity) || (handOver.to && handOver.to !== to.entity) || (handOver.toName && giveReceiver(handOver) !== to.entity) || (handOver.at && handOver.at !== s.scene.at) || (!reachedFor(handOver))) { reject(d, 'pc_inventory', 'he hands it over only to the one he went to, there'); return; }
             handOver.done = true;
             grant('player.give');
             transferCargo(s, content, emit, o, to, handOver.qty, handOver.seq);
@@ -5180,35 +5101,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         if (fresh && !part) objectsNew.delete(fresh); // this declaration was resolved; a later same-name gift is independent
     }
 
-    /**
-     * Patch 3: the amount the story says is the amount (live 18.10.2026: "two silver" reported as 200). The engine reads
-     * the words the extractor copied from the reply (said) itself; where they name another sum than the number, the words
-     * win and the audit keeps both. Words that are not in the reply are no evidence: then, as without words, the reply's
-     * own sums decide (review of c.6.6.11: "nine gold" that the reply never said legitimised 7):
-     * - the number is one the reply says (as coin or as a bare number: "two for the bath") -> it stands;
-     * - the reply names sums, none of them this one -> no evidence: null, nothing is booked or offered at it (Paket 1C:
-     *   with one coin there is no sum one coin unit off it);
-     * - the reply names no sum at all ("presses a few coins into his hand") -> the extractor's number stands: the story
-     *   left the amount to the engine's reading, and the booking event keeps it.
-     */
-    // Legacy paths only (Build .142): private-quest campaigns (wages, rewards) and the pre-planner path. On the planner
-    // path trade prices and gifts are read by finance_evidence against the model's assigned words, never by this ladder.
-    function evidenced(gold, said, d) {
-        if (typeof said === 'string' && said.trim()) {
-            const flatSaid = normText(said).replace(/[^a-z0-9]+/g, ' ').trim();
-            const inReply = !prose || normText(prose).replace(/[^a-z0-9]+/g, ' ').includes(flatSaid);
-            const v = inReply ? goldFromWords(said) : null;
-            if (v !== null) {
-                if (v !== gold) emit({ t: 'note', d: { kind: 'amount.corrected', seq: d?.seq ?? 0, type: d?.type ?? null, reported_gold: gold, said: String(said).slice(0, 60), gold: v } });
-                return v;
-            }
-            if (!inReply) emit({ t: 'note', d: { kind: 'amount.unproven', seq: d?.seq ?? 0, type: d?.type ?? null, reported_gold: gold, said: String(said).slice(0, 60), why: 'the words are not in the reply' } });
-        }
-        if (!prose || !Number.isInteger(gold)) return gold;
-        const stated = goldMentions(prose);
-        return stated.includes(gold) || numbersIn(prose).has(gold) || !stated.length ? gold : null;
-    }
-
     function offer(d) {
         const seller = idOf(d.seller);
         // Naturtest KR2-04: a seller this reply brought in and its move left behind offers him at the place he reached: they
@@ -5235,27 +5127,21 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             d = { ...d, lines: d.lines.filter((l) => !entry.includes(l)) };
         }
         // A service price is not permission to reverse an employer's wage into a purchase.
-        // Use the existing private quest path; completion/payment still need their normal world evidence.
+        // Paid work for the seller's side is recorded as facts, never as a purchase.
         const provider = /\bI(?:'ll| will) (?:guard|watch|protect|work)\b/i.test(prose);
         const employee = !provider && /\b(?:you (?:keep|stand|guard|watch|work)|I (?:want|need) (?:eyes|you)|you(?:'re| are) worth more|(?:pay|hire) you)\b/i.test(prose);
         // .187 (P1): a task Alaric is to do for the seller's side, paid by them (src/v4/trade.js paidWorkLine), is no
         // service he buys, whatever the rest of the reply says
         const work = d.lines.filter(l => (employee && l.kind === 'service' && l.service === 'other'
             && /\b(?:keep(?:ing)?|guard(?:ing)?|watch(?:ing)?|work(?:ing)?|shift)\b/i.test(l.what)) || paidWorkLine(l) === 'work');
-        if (work.length && !privateQuestsOf(s)) {
+        if (work.length) {
             reject({ ...d, lines: work }, 'work_not_purchase', 'the NPC offers work to Alaric, not a service he buys; record the request/terms as facts');
             const correction = `${entityLabel(s, seller)} offers Alaric pay for work (${work.map((l) => String(l.what).slice(0, 60)).join('; ')}); it is nothing he buys, and accepting it costs him nothing. His pay changes hands only when it is handed over to him.`;
             if (!corrections.includes(correction)) corrections.push(correction);
         }
-        for (const l of privateQuestsOf(s) ? work : []) {
-            const title = String(l.what).slice(0, 80);
-            if (!Object.values(s.quests).some(q => q.kind === 'private' && q.giver === seller && q.title === title && ['offered','active'].includes(q.status))) {
-                questOffer({ giver: seller, title, reward_gold: evidenced(l.price_gold, l.said, d), objectives: [l.what], proof: [] });
-            }
-        }
         d = { ...d, lines: d.lines.filter(l => !work.includes(l)) };
         if (!d.lines.length) return;
-        if (cPath && rulesetOf(s) >= 2) {
+        if (cPath) {
             const unsupported = d.lines.filter(l => trainingOfferWhy(s, content, seller, l));
             for (const line of unsupported) {
                 const why = trainingOfferWhy(s, content, seller, line);
@@ -5270,7 +5156,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             d = { ...d, lines: d.lines.filter(l => !advice.includes(l)) };
             if (!d.lines.length) return;
         }
-        const reversed = cPath && rulesetOf(s) >= 2 ? saleOfferLines(s, seller, d.lines) : [];
+        const reversed = cPath ? saleOfferLines(s, seller, d.lines) : [];
         if (reversed.length) {
             reject({ ...d, lines: reversed }, 'trade_direction', 'this is a current sale-only exchange; report a buyer’s bid, not a PC purchase offer');
             corrections.push('No purchase was offered for the PC’s sale goods. Quote the buyer’s price as a bid against the held object ids. Nothing has changed hands.');
@@ -5334,7 +5220,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             // Handel Stufe 2 (Fachplan Handel 11 §7.3; HF1 c, HF3-A): ein Tabellendienst oder eine Tabellenware hat ihren
             // Richtpreis als Engine-Preis, wie F-Ausrüstung ihren Marktpreis; der Preis braucht keine Worte, das Angebot
             // schon. Ein erzählter anderer Betrag ist told (unten: Preisschild, Z3)
-            const table = cPath && rulesetOf(s) >= 2 && !regular && !creative && !named ? tableKey(content, l) : null;
+            const table = cPath && !regular && !creative && !named ? tableKey(content, l) : null;
             const each = table ? priceOf(content, table, market) : null;
             if (Number.isSafeInteger(each)) {
                 const told = quoted(l) ?? l.price_gold;
@@ -5377,7 +5263,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             // Patch 7.2: a restorative's kind as the extractor gave it (effect), checked by itemProfile (a consumable at all)
             // Patch 9C-2b: a Skill Stone or a manual by what the reply says it teaches (fixed with the line)
             let profile = l.profile || (line.kind === 'goods' ? itemProfile(content, { name: line.what, balance: true, effect: l.effect ?? null, teaches: l.teaches ?? null }) : null);
-            if (cPath && rulesetOf(s) >= 2 && line.kind === 'goods') {
+            if (cPath && line.kind === 'goods') {
                 const why = l.engine_price ? null : gearOfferWhy(content, l, profile);
                 if (why) {
                     reject({ ...d, lines: [l] }, 'gear_offer', why);
@@ -5393,7 +5279,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             // Handel Stufe 1.2 (Fachplan Handel 11 §3.1, R3; HF1 a/b): Heil- und Stärkungsware hat ihren Katalogwert als
             // Engine-Preis wie F-Ausrüstung ihren Marktpreis; ein erzählter anderer Betrag ändert ihn nicht
             // Handel Stufe 2: beide über priceOf (eine Preisquelle je Schlüssel, Faktoren und Effektaufschlag)
-            const restoreEach = cPath && rulesetOf(s) >= 2 && profile.kind === 'restore' && !l.creative ? priceOf(content, profile, market) : null;
+            const restoreEach = cPath && profile.kind === 'restore' && !l.creative ? priceOf(content, profile, market) : null;
             const retail = cPath && profile.rank === 'F' && !l.creative && !l.revised ? (profile.kind === 'gear' ? priceOf(content, profile, market) : null) ?? restoreEach : restoreEach;
             // Repeating an existing bargain never silently reprices that stored contract.
             const existing = openOffers(s).filter(o => !o.bid && o.seller === seller).flatMap(o => o.lines)
@@ -5623,7 +5509,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     function bid(d) {
         const buyer = idOf(d.buyer);
         if (!buyer || buyer === 'pc' || !s.scene.present.includes(buyer)) { reject(d, 'offer', `the buyer ${String(d.buyer).slice(0, 40)} is not present`); return; }
-        if (cPath && rulesetOf(s) >= 2 && offerAdvice('', d.said, entityLabel(s, buyer), [], s.scene.at, prose)) {
+        if (cPath && offerAdvice('', d.said, entityLabel(s, buyer), [], s.scene.at, prose)) {
             reject(d, 'offer', 'third-party price advice is not this speaker’s bid'); return;
         }
         const lines = [];
@@ -5705,7 +5591,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         const id = `offer.t${tag}.${Object.keys(s.offers).length + 1}`;
         emit({ t: 'offer.created', d: { offer: { id, seller: buyer, bid: true, at: s.scene.at, status: 'open', canon: false, turn: s.turn, price_gold: t.price, lines,
             terms: t.terms, condition: t.condition, ...(t.price !== d.price_gold ? { reported_gold: d.price_gold } : {}), evidence: t.evidence } } });
-        counterparts.add(buyer);
         if (t.terms !== 'firm') {
             system.push(`NOT A BINDING BID — ${entityLabel(s, buyer)} for ${goods} (${t.price} gold): ${t.why}. Nothing was sold.`);
             corrections.push(`${entityLabel(s, buyer)}'s bid for ${goods} is not binding: ${t.why}. Nothing was sold; Alaric still holds the goods and his coin is unchanged. A sale needs a binding price from the buyer and Alaric's acceptance.`);
@@ -5757,26 +5642,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         if (typeof ref === 'string') return s.quests[ref] || null;
         if (ref && typeof ref.new === 'string') return Object.values(s.quests).find((q) => normText(q.title) === normText(ref.new)) || null;
         return null;
-    }
-
-    function questOffer(d) {
-        if (!privateQuestsOf(s)) { reject(d, 'private_quests_disabled', 'record the NPC request as ordinary world facts, not a formal quest'); return; }
-        const titleAt = normText(prose).indexOf(normText(d.title));
-        const around = titleAt < 0 ? '' : prose.slice(Math.max(0, titleAt - 100), titleAt + String(d.title).length + 30);
-        if (cPath && /\b(?:official guild|guild contract|on the (?:guild )?board|board listing)\b/i.test(around)) {
-            overreach('guild_listing', d.title); return;
-        }
-        const giver = idOf(d.giver);
-        let id = `quest.${slug(d.title) || 'job'}`;
-        for (let k = 2; s.quests[id]; k++) id = `quest.${slug(d.title)}_${k}`;
-        emit({ t: 'quest.created', d: { quest: {
-            id, title: String(d.title).slice(0, 80), kind: 'private', giver: giver && giver !== 'pc' ? giver : null, client: null, rank: null,
-            payout_gold: d.reward_gold ?? null, reward: d.reward_gold !== null && d.reward_gold !== undefined ? `${d.reward_gold} gold` : null,
-            objectives: (d.objectives || []).map((o, i) => ({ id: `o${i + 1}`, what: String(o).slice(0, 160), status: 'open' })),
-            proof: (d.proof || []).map((p, i) => ({ id: `p${i + 1}`, kind: 'note', what: String(p).slice(0, 120) })),
-            status: 'offered', taker: null, history: [{ turn: s.turn, minute: s.clock.minute, status: 'offered' }], details: [], notes: [], schedule: { starts_at: null, deadline: null },
-            source: { giver: giver || null, turn: s.turn },
-        } } });
     }
 
     function overreach(kind, what) {

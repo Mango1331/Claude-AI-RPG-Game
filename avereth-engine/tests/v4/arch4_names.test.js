@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
 import { campaign, say, GO } from './patch8_lib.js';
 import { applyWorld } from '../../src/v4/world.js';
-import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
+import { parseExtraction } from '../../src/v4/extract.js';
 import { heardNameEvents } from '../../src/delta.js';
 
 const content = await loadProductContent();
@@ -21,7 +21,7 @@ function lines(s, text, prose, input) {
     const c = structuredClone(s);
     c.last.input = input;
     const ids = { places: Object.keys(c.places), quests: Object.keys(c.quests), objects: Object.keys(c.objects) };
-    const p = parseExtraction(text, worldVocab(content.deltaVocab, c), ids, c.last?.outcome?.expected_keys || {}, { state: c });
+    const p = parseExtraction(text, content.deltaVocab, ids, c.last?.outcome?.expected_keys || {}, { state: c });
     return applyWorld(c, content, p.value, { msg: 99, prose, invalid: p.rejected });
 }
 

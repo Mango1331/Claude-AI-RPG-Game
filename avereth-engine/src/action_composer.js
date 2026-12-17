@@ -343,7 +343,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     };
     const hub=installHub(box,{state,content,generating:()=>generating,tell,
         panes:{travel,rest,party:box.querySelector('#avereth-party-panel'),trade:box.querySelector('#avereth-trade')},
-        counts:s=>({travel:travelCount,travelBlocked,trade:s?.entities?.pc?.sheet?tradePartners(s).length:0,partyShown:!!s?.party || (s?.mode==='story' && s?.meta?.ruleset>=2),restOk:!!s?.entities?.pc?.sheet && canRestHere(s),
+        counts:s=>({travel:travelCount,travelBlocked,trade:s?.entities?.pc?.sheet?tradePartners(s).length:0,partyShown:!!s?.party || s?.mode==='story',restOk:!!s?.entities?.pc?.sheet && canRestHere(s),
             map:!!(s?.scene?.at && dungeonOf(s,s.scene.at))}),
         actions});
     function updateStatus(){

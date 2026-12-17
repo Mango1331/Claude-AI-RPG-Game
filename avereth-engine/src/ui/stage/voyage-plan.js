@@ -51,15 +51,11 @@ export function voyagePlan(api,selection) {
     const to=typeof o.to==='string' ? placeClass(s,content,o.to) : null;
     const mode=route(o,from,to,s);
     const descent=o.to?.new==='down' || s.places[o.to]?.level>s.places[from.place]?.level;
-    // Older road rolls (e.g. s05) predate the halt flag. Retain only whether
-    // the same travel step actually set off towards this declared place.
     const roll=events.findLast(e=>e.t==='pulse.rolled')?.d;
-    const legacyLeg=roll?.v===1 && roll.exposure==='travel' && typeof o.to==='string' &&
-        events.some(e=>e.t==='intent.set' && e.d.intent?.status==='active' && e.d.intent.place===o.to);
     return {
         mode, from:from.place, root:from.dungeon?.root,
         route:typeof o.to==='string'?travelPlan(s,content,from.place,o.to):null,
-        legacyLeg, otherExposure:!!roll?.exposure && roll.exposure!=='travel',
+        otherExposure:!!roll?.exposure && roll.exposure!=='travel',
         to:typeof o.to==='string'?o.to:null, destination:o.label || '',
         indoors:to?.frame==='inside', gate:!!o.gate,
         quiet:!!selection?.stealth || c?.manner?.kind==='stealth', descent,
@@ -86,5 +82,5 @@ export function voyageResult(plan,{state,events=[]}={}) {
 export function pulseStop(plan,after,result=voyageResult(plan,after)) {
     if(result.status!=='halt' || !result.pulse || plan.otherExposure)return false;
     const outcome=after.events.findLast(e=>e.t==='pulse.outcome').d;
-    return outcome.halt===true || (outcome.halt==null && !!plan.legacyLeg);
+    return outcome.halt===true;
 }

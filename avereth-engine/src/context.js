@@ -5,7 +5,7 @@ import { heldOf, openOf } from './party_rewards.js';
 import {negotiationPrompt} from './v4/surrender.js';
 import { eventCue } from './v4/pulse.js';
 import { occasionLines } from './v4/hint_slot.js';
-import { privateQuestsOf, questVisible, starterPool } from './content.js';
+import { questVisible, starterPool } from './content.js';
 import { chronicleLine } from './v4/combat_truth.js';
 // Context Builder: turns the campaign state into the smallest high-signal prompt block for this turn
 // ("smallest possible set of high-signal tokens", Anthropic context engineering). Sections are prioritised and
@@ -13,7 +13,7 @@ import { chronicleLine } from './v4/combat_truth.js';
 // (Lost-in-the-Middle). NPC cards contain ONLY that NPC's own knowledge -> knowledge boundaries by construction.
 import { deriveCharacter, weaponAttackOf } from './derived.js';
 import { formatGold } from './economy.js';
-import { rulesetOf, rulesTextFor, skillOf } from './content.js';
+import { RULESET, rulesetOf, rulesTextFor, skillOf } from './content.js';
 import { passivesOf, passiveText, statsText } from './passives.js';
 import { passiveOffers } from './v4/passive_growth.js';
 import { skillOffers } from './v4/skill_growth.js';
@@ -143,7 +143,7 @@ export function pcLine(state, content, { combat = !!state.encounter, items = tru
     const dv = deriveCharacter(s, content);
     // Patch 9A review: a campaign of the three-class rules says so after his class (the lorebook's class entries tell
     // the two rulesets apart by it); a legacy campaign's line is as it was
-    const cls = `${s.class ? className(s, content) : 'no Class yet'}${rulesetOf(state) >= 2 ? ' (three-class rules)' : ''}`;
+    const cls = `${s.class ? className(s, content) : 'no Class yet'} (three-class rules)`;
     const guild = currentGuildRank(state);
     const skillList = Object.entries(s.skills).map(([id, v]) => `${skillOf(content, id, state)?.name || id} P${v.prof}`);
     const weapon = weaponAttackOf(s, content, rulesetOf(state)); // Patch 9A: his weapon's own attack, no learned Skill
@@ -952,7 +952,7 @@ function proseOnly(text) {
 const paragraphIndex = new WeakMap();
 
 /** Top rule paragraphs (Core/Content, verbatim) for a System question, via BM25 over paragraphs. */
-function ruleParagraphs(content, query, k, ruleset = 1) {
+function ruleParagraphs(content, query, k, ruleset = RULESET) {
     // Patch 9A: the texts of the campaign's ruleset (src/content.js rulesTextFor), one index per ruleset
     if (!paragraphIndex.has(content)) paragraphIndex.set(content, new Map());
     let idx = paragraphIndex.get(content).get(ruleset);
@@ -1139,7 +1139,7 @@ export function buildContext(state, content, opts = {}) {
     // Reserve room for the visible identities when people participate in a fight.
     const groupResolution=!!sharedFight(state.encounter) || !!opts.outcome?.ended?.xp_shares;
     const npcFight=groupResolution || Object.values(state.encounter?.combatants || {}).some(c=>state.entities[c.id]?.kind==='npc');
-    if (!npcFight && !privateQuestsOf(state)) {
+    if (!npcFight) {
         const helpRule = 'FREE HELP — only Guild contracts are formal quests. NPCs may request help, offer paid work, make promises and react freely. Preserve requests, deeds, relationships and outcomes as ordinary world continuity; no private Quest acceptance, objectives, READY, turn-in, work certificate, automatic reward or Quest XP. A present NPC may voluntarily hand over a credible gift or payment now; promises/recounts are not new money.';
         const handovers = (state.credits || []).filter(x => x.gift && (x.turn === state.turn || state.scene.present.includes(x.gift.from))).slice(-4).map(x => `${x.gift.from}: ${x.gold} gold (${x.gift.why})`);
         // .281 F5a (§3.3.2): the rule text once in the rules allowance, the engine's recorded handovers as mandatory data
@@ -1367,8 +1367,7 @@ export function buildContext(state, content, opts = {}) {
     if (hardHere.length > pinned.length) lost.push({ source: 'facts', reason: 'cap', cap: 6, dropped: hardHere.slice(0, -6).map((f) => f.id) });
     if (pinned.length) add('facts', `ESTABLISHED FACTS (binding; they change only with an in-world cause):\n${pinned.map((f) => `- ${propText(state, f, content, (id) => perspectiveLabel(state, content, id))} (since ${day(f.since.minute)}${f.source?.because ? `; cause: ${f.source.because}` : ''})`).join('\n')}`, 0);
 
-    const activeQuests = v4 ? Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active'
-        || (rulesetOf(state) >= 2 && q.kind === 'private' && q.status === 'completed' && q.work && q.payout_gold !== 0 && !q.payment)) : [];
+    const activeQuests = v4 ? Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active') : [];
     // Prototype C (4.3.0-c.6): a hunt is proven by its contract slip, goods by the goods (src/v4/guild.js proofMemory)
     const cTurn = !!(opts.outcome?.auth?.c || opts.outcome?.c);
     // .269 (User19 T9-T11): on a detour from a journey that stopped short of its Dungeon, the contracts of that Dungeon
@@ -1378,7 +1377,7 @@ export function buildContext(state, content, opts = {}) {
     if (aside.length) add('quests_aside', `ACTIVE QUEST, NOT PURSUED IN THIS SCENE — ${aside.map((q) => `${q.title} (at ${placeName(state, detour)}, not reached)`).join('; ')}. Keep it as background only; nothing of this scene belongs to it unless the engine establishes a connection.`, 0);
     if (npcFight && activeQuests.length) add('quests', 'ACTIVE QUESTS — ' + activeQuests.map(q => q.title).join(', '), 1);
     else if (activeQuests.length > aside.length) {
-        const questHead = `ACTIVE QUEST MEMORY — use this to preserve continuity, not as a word-for-word checklist. For Guild contracts only payout, active/completed status, Quest XP/credit and Guild rank mechanics are hard engine state; ${rulesetOf(state) >= 2 ? 'objectives, witnesses and verification allow credible story alternatives except physical delivery: in ruleset 2 its actual cargo transfer to the agreed recipient/place is checked by the engine; neither a signed receipt nor dropping cargo elsewhere establishes delivery. Never explain a failed transfer by inventing a container-return duty or changing recipient:' : 'objectives, witnesses and verification are story guidance and may be satisfied by credible alternatives:'}`;
+        const questHead = `ACTIVE QUEST MEMORY — use this to preserve continuity, not as a word-for-word checklist. For Guild contracts only payout, active/completed status, Quest XP/credit and Guild rank mechanics are hard engine state; objectives, witnesses and verification allow credible story alternatives except physical delivery: in ruleset 2 its actual cargo transfer to the agreed recipient/place is checked by the engine; neither a signed receipt nor dropping cargo elsewhere establishes delivery. Never explain a failed transfer by inventing a container-return duty or changing recipient:`;
         const questLines = activeQuests.filter((q) => !aside.includes(q)).map((q) => {
             // .281 Etappe 12 Teil C (D1a; Fachplan D §7.2): a contract v2 by its short line (status, objectives' state,
             // partial tier, amounts); the data of the one the scene pursues follow as scene core (contract_scene)
@@ -1386,7 +1385,7 @@ export function buildContext(state, content, opts = {}) {
             const progress = (q.progress || []).slice(-4).map((p) => `${p.objective}: ${p.status}`).join('; ');
             const req = q.kind === 'guild_contract'
                 ? ` | desired outcome: ${huntTermsText(state, q) || `${q.desired_end_state || objectiveText(q)} | remembered work: ${objectiveText(q)}`}${progress ? ` | progress: ${progress}` : ''}${q.status === 'active' && defeatTally(state, content, q).length ? ` | defeated (engine count): ${tallyText(defeatTally(state, content, q))}` : ''}${readyText(state, content, q, { c: cTurn }) ? ` | ${readyText(state, content, q, { c: cTurn })}` : ''} | ${cTurn ? proofMemory(state, content, q) : `verification examples: ${guildProofText(q) || 'none listed'}`} | payout: ${q.payout_gold ?? 0} gold (paid only by the Guild on explicit accepted turn-in)${cTurn ? ' | these are its whole terms: no clause the story adds binds it' : ''}`
-                : `${q.objectives?.length ? ` | remembered work: ${objectiveText(q)}` : ''}${rulesetOf(state) >= 2 ? ` | ${q.status}; actual job action: ${q.work?.quote || 'none recorded'}; wages: ${q.payment ? `${q.payment.gold} gold already paid` : `${q.payout_gold ?? 'unagreed'} gold not paid`}. Mere acceptance performs no work/travel. Judge only work the player actually chose and accomplished; no invented completion or wages.` : ''}`;
+                : `${q.objectives?.length ? ` | remembered work: ${objectiveText(q)}` : ''} | ${q.status}; actual job action: ${q.work?.quote || 'none recorded'}; wages: ${q.payment ? `${q.payment.gold} gold already paid` : `${q.payout_gold ?? 'unagreed'} gold not paid`}. Mere acceptance performs no work/travel. Judge only work the player actually chose and accomplished; no invented completion or wages.`;
             const destination=state.places[q.clear?.dungeon || q.dungeon];
             const route=destination?.where && (opts.outcome?.booked?.accepted?.includes(q.id) || opts.outcome?.resolutions?.some(r=>r.type==='quest.accept') || mentioned(destination.name,scan) || opts.outcome?.auth?.gos?.some(g=>g.to===destination.id)) ? ` | known destination: ${destination.name} — ${destination.where} (existing geography; do not replace with an invented direction)` : '';
             return `- ${q.title}${req}${route}`;

@@ -27,7 +27,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
     function draw(s=state()) {
         const members=membersOf(s), active=members.filter(m=>m.mode!=='left');
         // User29 P06: in a fight without a party too, where a person here can be asked for help
-        panel.hidden=!s.party && !(s.meta?.ruleset>=2 && (s.mode==='story' || (s.encounter && partyControls(s,content()).some(a=>a.act==='help'))));
+        panel.hidden=!s.party && !(s.mode==='story' || (s.encounter && partyControls(s,content()).some(a=>a.act==='help')));
         const waiting=active.filter(m=>m.mode==='wait').length;
         summary.textContent='Party · '+active.length+(waiting?' · wartend '+waiting:'');
         if (!panel.open) return;

@@ -6,7 +6,7 @@
 // state of the turn (its catalog ids, its asked steps). What the parser could not read goes to the world as `invalid`,
 // as in src/v4/runtime.js. An answer that is already the parser's (marked `lines: true` by asParsed) passes unchanged.
 import { toJsonLines } from '../../../tools/extract_adapter.mjs';
-import { parseExtraction, worldVocab } from '../../../src/v4/extract.js';
+import { parseExtraction } from '../../../src/v4/extract.js';
 import { extractorCatalog } from '../../../src/v4/catalog.js';
 
 const parsed = new WeakSet();
@@ -59,7 +59,7 @@ export function adaptAnswer(state, content, answer) {
     if (!answer || typeof answer !== 'object' || parsed.has(answer)) return { answer, invalid: [], adapted: false };
     const text = toJsonLines(withoutObsolete(answer));
     const asked = state?.last?.outcome?.expected_keys || {};
-    const r = parseExtraction(text, worldVocab(content.deltaVocab, state), idsOf(state, content), asked, { state });
+    const r = parseExtraction(text, content.deltaVocab, idsOf(state, content), asked, { state });
     // the direct path of these tests handed the world every answer of the envelope: an answer for a step the state's
     // outcome did not ask (a test state built without it) stays the world's to read, as before
     const unasked = Object.entries(answer.expected && typeof answer.expected === 'object' ? answer.expected : {}).filter(([k]) => !Object.hasOwn(asked, k));

@@ -11,7 +11,6 @@
 // holds at most four (rules.json passive_design.slots). A Passive leaves a sheet only by passive.lost, in the one
 // exchange the engine books for a new rare or legendary Passive; its definition stays, and so does its history on the
 // sheet. core_stat_bonus raises a core stat for every rule that reads it (effectiveStats), never the stat he assigned.
-import { rulesetOf } from './content.js';
 import { disciplineTags } from './skills.js';
 import { normText, num, roundHalfUp } from './util.js';
 
@@ -117,7 +116,6 @@ export function effectErrors(def, content, budget) {
 
 /** Patch 9B-2: define a dynamic Passive for this campaign (ruleset 2): one passive.defined event or only errors. */
 export function definePassive(state, content, def) {
-    if (rulesetOf(state) < 2) return { events: [], errors: ['dynamic Passives belong to the three-class rules (ruleset 2)'] };
     const errors = passiveDefErrors(def, content, state);
     if (errors.length) return { events: [], errors };
     const passive = {
@@ -133,7 +131,6 @@ export function definePassive(state, content, def) {
  */
 export function gainPassive(state, content, who, passiveId, why = null) {
     const sheet = state.entities?.[who]?.sheet;
-    if (rulesetOf(state) < 2) return { events: [], errors: ['dynamic Passives belong to the three-class rules (ruleset 2)'] };
     if (!sheet) return { events: [], errors: [`${who} has no character sheet`] };
     const p = state.passive_defs?.[passiveId];
     if (!p) return { events: [], errors: [`no Passive ${passiveId}`] };

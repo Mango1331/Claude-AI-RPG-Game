@@ -284,7 +284,8 @@ test('Arch-P4: "Erneut übernehmen" of a purchase reply stores the same offer as
     const coin = direct.state().entities.pc.sheet.gold;
     await direct.reply('"A bed? 4 gold," says the clerk.', BED);
     assert.equal(direct.state().entities.pc.sheet.gold, coin);
-    assert.ok(Object.values(direct.state().offers).some((o) => o.status === 'open' && o.lines.some((l) => l.service === 'lodging' && l.price_gold === 4)), 'the bed at 4 gold on offer');
+    // Ruleset 2 (Handel Stufe 2): the engine's lodging price stands, the reply's 4 gold is refused (price_told)
+    assert.ok(Object.values(direct.state().offers).some((o) => o.status === 'open' && o.lines.some((l) => l.service === 'lodging' && l.price_gold !== 4)), 'the bed on offer at the engine\'s price');
     const g = await bedAsked();
     const r = await g.reply('"A bed? 4 gold," says the clerk.', GARBAGE);
     assert.equal(r.record.extraction.status, 'failed');

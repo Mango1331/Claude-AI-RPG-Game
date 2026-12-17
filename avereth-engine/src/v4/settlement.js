@@ -11,7 +11,6 @@
 import { normText, slug, formatClock } from '../util.js';
 import { settlementOf, placeName, lodgedAt } from './domain.js';
 import { truth } from '../knowledge.js';
-import { rulesetOf } from '../content.js';
 import { mixedIndex } from '../rng.js';
 
 const cfg = (content) => content.rules.settlements || null;
@@ -164,7 +163,7 @@ const GEAR_WORDS = /\b(?:shop|buy|sell|merchant|smith|blacksmith|gear|equipment|
  * talk with a smith before any offer exists is such a turn. Only on the semantic path (outcome c), ruleset 2, no fight.
  */
 export function gearTradeTurn(state, content, { input = '', outcome = null } = {}) {
-    if (rulesetOf(state) < 2 || state.encounter || !(outcome?.auth?.c || outcome?.c)) return false;
+    if (state.encounter || !(outcome?.auth?.c || outcome?.c)) return false;
     const gearOfferHere = Object.values(state.offers || {}).some(o => o.status === 'open' && !o.bid && state.scene.present.includes(o.seller) && o.lines.some(l => l.profile?.kind === 'gear'));
     const gearWords = GEAR_WORDS.test(input || '');
     const venueRe = gearWords ? tradeVenueRe(content) : null;

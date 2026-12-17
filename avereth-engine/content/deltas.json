@@ -8,7 +8,6 @@
     "Gold is the only currency: every price and every handover is a whole number of gold; a sum named in silver or copper is no gold and is never converted or reported as gold.",
     "Prices and coin are whole numbers of gold; with each amount give \"said\": the reply's own words for it, copied (\"twenty gold\", \"twelve gold coins\"), and the engine reads the number from them. The Guild's contract payout and its registration fee are the engine's; report the story's words about them only as facts.",
     "Official Guild contracts come only from the engine's BOARD; never report a new one (if the reply shows one the BOARD lacks: overreach guild_listing).",
-    "Paid work FOR an NPC is quest.offer with that employer as giver and the promised wage as reward_gold, never an offer selling a service TO Alaric. Unpaid help may have reward_gold 0. Accepting work never charges him; after actual performance use the existing private quest.close and coin.gift from the employer only when payment really occurs. Do not invent payment or award it twice.",
     "During the reply that FIRST SHOWS the just-generated official BOARD, every listed quest is still available. Do not claim it was already taken or emit listing.gone in that SAME reading reply. Later, causally established world changes may remove an ignored listing.",
     "A price someone merely mentions is a fact; an offer is a price for something Alaric could buy now.",
     "Report a lasting place only when Alaric enters it as a venue, someone lives or works there, it is a contract or search target, a Dungeon, or a destination he learns of; report places sparingly (a corner, a table, a stretch of road is none).",
@@ -31,7 +30,9 @@
     "Things Alaric takes out, lays out, shows or puts on a counter for someone to look at, appraise or price stay his: no object_moved for them, even when the trader handles or weighs them. They change hands only by a sale or a give in PLAYER ACTIONS.",
     "THREADS lists the open story threads: update or resolve one by its id; report a new thread only for a new matter.",
     "When a person in this reply clearly commits to teaching Alaric a technique (they agree to teach him, a lesson is arranged or begins), report fact {s: their id, p: \"teaches\", o: \"Alaric\"}. Alaric asking, a maybe, a price named, a refusal or a demonstration for others is no such fact; whether he learns anything is the engine's (it books lessons and Skills).",
-    "A Skill Stone or a manual Alaric finds, is given or could buy: report it as an object line (or an offer line) with teaches as the reply establishes it. Using, activating, studying or reading it is his own action, never a delta: whether he learns anything, and what, is the engine's (it books Skills and progress)."
+    "A Skill Stone or a manual Alaric finds, is given or could buy: report it as an object line (or an offer line) with teaches as the reply establishes it. Using, activating, studying or reading it is his own action, never a delta: whether he learns anything, and what, is the engine's (it books Skills and progress).",
+    "FREE HELP: NPC requests, help, agreements and offered wages are ordinary facts, promises, threads and memories. Never create private quests or job ids. Formal quest lines concern only existing Guild contracts. Helping earns no automatic Quest XP or payout.",
+    "coin.gift is an ACTUAL new handover now, including voluntary thanks, wages, advance or reward from any present NPC. No job or acceptance is required. Promises and conditional/future payments are facts/threads, not coin.gift. In said quote the exact current handover clause INCLUDING the FULL amount and every currency; an unquantified remainder (\"and the gold\", \"a handful of coins\") is not a complete sum; gold is the only coin, and a sum in silver or copper is never reported as gold. Never invent an amount or report only the quantified part. For a recount of a RECENT COIN HANDOVER (including an engine-paid sale or Guild payout) set repeat_of to its existing id; picking up those proceeds never pays again. A distinct new gift uses repeat_of:null even for the same giver/amount. Set phase \"transferred\" only for coin handed over now, relation \"independent\" for a gift/thanks/wage/reward of its own, \"trade_settlement\" for proceeds or change of a purchase or sale (report its bid instead; they are paid by the trade), \"recount\" with repeat_of, and money with the exact words of the full amount."
   ],
   "expected": {
     "go": {
@@ -1096,10 +1097,6 @@
           "type": "string",
           "nullable": true
         },
-        "job": {
-          "type": "string",
-          "nullable": true
-        },
         "phase": {
           "enum": [
             "transferred",
@@ -1120,9 +1117,13 @@
         "money": {
           "object": "money",
           "nullable": true
+        },
+        "repeat_of": {
+          "type": "string",
+          "nullable": true
         }
       },
-      "summary": "Alaric receives coin: someone gives it to him of their own will, or he takes coin that is really there (loot, the contents of a found purse); from: the person who hands it over, or where he takes it from (\"the bandit's purse\"); never the Guild's payout and never coin the engine already booked; job: exact private quest id when this is its agreed wages, otherwise null (including independent gifts/tips). Wages require actual authorized work and giver confirmation; do not describe acceptance as performed work. phase: \"transferred\" only when coin changes hands now; \"promised\" for an offer, a promise or a future payment. relation: \"independent\" for a gift, thanks, wage, reward or repayment of its own; \"trade_settlement\" for proceeds or change of a purchase or sale (they are paid by the trade, report the bid instead); \"recount\" for a handover already recorded (repeat_of). money: {\"quote\": the exact words of the handed-over gold with its full amount}."
+      "summary": "An actual coin handover now, or an explicit reference to an already recorded handover; no formal job. Promises are not handovers."
     },
     {
       "type": "coerce",
@@ -1152,29 +1153,6 @@
         }
       },
       "summary": "something is taken from Alaric against his will (never by the other side of a sale)"
-    },
-    {
-      "type": "quest.offer",
-      "fields": {
-        "title": {
-          "type": "string"
-        },
-        "giver": {
-          "type": "string"
-        },
-        "reward_gold": {
-          "type": "integer",
-          "min": 0,
-          "nullable": true
-        },
-        "objectives": {
-          "array": "string"
-        },
-        "proof": {
-          "array": "string"
-        }
-      },
-      "summary": "private work someone asks Alaric to do for them (never a Guild contract); someone offering to guide, accompany or help Alaric is a fact or an intent, not a quest"
     },
     {
       "type": "quest.detail",

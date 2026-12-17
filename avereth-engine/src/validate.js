@@ -3,7 +3,7 @@ import { validEncounterLevels, validPopulationLevels, questStep } from './v4/dom
 import { isArea, populationsOf } from './v4/population.js';
 import { anchorProblems } from './v4/anchors.js';
 import { termsProblems } from './v4/contract_terms.js';
-import { classDefErrors, classOffer } from './v4/class_growth.js';
+import { classDefErrors } from './v4/class_growth.js';
 // Validation layer.
 //  * validateState: invariants the engine guarantees after every fold (used by tests, #audit tooling and the ST
 //    extension's integrity check). A violation means a bug or a corrupted log — never something the LLM may "fix".
@@ -447,7 +447,6 @@ export function createLogScan() {
     const problems = [];
     const offered = new Map(); // .281 Etappe 10: per occasion identity the key last offered, and where
     let turn = null;
-    let ruleset = 1; // Fachplan Reise/Ort/Szene §4.8 (E1): the campaign's ruleset, from its start
     return {
         problems,
         /** The events of one active message, as the fold reads them. */
@@ -472,7 +471,6 @@ export function createLogScan() {
                     expired.add(`${d.set.expired.dungeon}/${d.set.expired.instance}`);
                 }
                 if (e?.t === 'dungeon.cleared' && d.instance != null) cleared.add(`${d.id}/${d.instance}`);
-                if (e?.t === 'campaign.started') ruleset = d.ruleset ?? 1;
                 if (e?.t === 'turn.begun') {
                     if (turn !== null && !(d.turn > turn)) problems.push(`${where}: turn ${d.turn} after turn ${turn}`);
                     turn = d.turn;
@@ -489,10 +487,10 @@ export function createLogScan() {
                 // caught him, a Dungeon section that holds an encounter): no trap behind it rolled, no later step done
                 if (e?.t === 'outcome.recorded') {
                     const o = d.outcome || {};
-                    // Fachplan Reise/Ort/Szene §4.8 (E1): a Ruleset-2 story turn with steps of his own (gos or local) is a turn of the
+                    // Fachplan Reise/Ort/Szene §4.8 (E1): a story turn with steps of his own (gos or local) is a turn of the
                     // planner path (auth.c); without it the world's scene protection is off for its reply (world.js cPath)
-                    if (ruleset >= 2 && o.kind === 'v4' && ((o.auth?.gos || []).length || (o.auth?.local || []).length) && !o.auth?.c && !o.c)
-                        problems.push(`${where}: a Ruleset-2 turn with movement steps but no planner path (auth.c)`);
+                    if (o.kind === 'v4' && ((o.auth?.gos || []).length || (o.auth?.local || []).length) && !o.auth?.c && !o.c)
+                        problems.push(`${where}: a story turn with movement steps but no planner path (auth.c)`);
                     // .281 Etappe 10 (2F): the turn's one hint: no halt, a B hint with an open window, never an unchanged repeat;
                     // at most two optional occasion lines in a turn (ENT-324: the hint and the motif memory, 2C)
                     if ((o.occasions || []).length > 2) problems.push(`${where}: ${o.occasions.length} optional occasion lines in one turn`);

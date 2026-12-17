@@ -15,7 +15,6 @@ import { claim, payClaim } from '../party_rewards.js';
 import { itemTraits, equipmentSlotKnown, gearOf, freeObjectId, wareKey } from './items.js';
 import { normText } from '../util.js';
 import { hallOf, lastingClaim, placeName } from './domain.js';
-import { rulesetOf } from '../content.js';
 import { trainingOfferWhy, usedLessons, lessonKey } from './growth.js';
 import { numberRuns, formatGold } from '../economy.js';
 import { commercialAnchor } from './finance_evidence.js';
@@ -725,7 +724,7 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
     // Build .142 (§6.2): the last boundary checks the binding of exactly these positions, whoever called
     const terms = tradeTermsWhy(offer, picks.map((p) => p.line.id));
     if (terms) return { error: terms };
-    if (consent?.kind === 'purchase' && rulesetOf(s) >= 2 && (consent.turn !== s.turn || !purchaseDecisionMatches(consent, offer, picks))) return { error: 'purchase consent is stale or mismatched' };
+    if (consent?.kind === 'purchase' && (consent.turn !== s.turn || !purchaseDecisionMatches(consent, offer, picks))) return { error: 'purchase consent is stale or mismatched' };
     if (consent && Number.isInteger(consent.max_gold) && gold > consent.max_gold) return { error: 'above his price limit' };
     // .281 Etappe 5 (Wirtschaftsreview B16; ENT-360): the confirmed supply binds every path here (his words, the HUD,
     // his consent in advance): never more units than are left of the lot or of the thing shown
@@ -733,7 +732,7 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
     const over = picks.findIndex((p, i) => p.units > supply[i]);
     if (over >= 0) return { error: `only ${supply[over]} of ${picks[over].line.what} ${supply[over] === 1 ? 'is' : 'are'} on offer; nothing more of it is for sale` };
     if (content && picks.some(p => p.line.equipment === true && (p.line.profile?.kind !== 'gear' || !equipmentSlotKnown(content, p.line.profile.slot)))) return { error: 'equipment has no supported profile' };
-    if (content && rulesetOf(s) >= 2) {
+    if (content) {
         const why = picks.map(p => trainingOfferWhy(s, content, offer.seller, p.line)).find(Boolean);
         if (why) return { error: why };
     }

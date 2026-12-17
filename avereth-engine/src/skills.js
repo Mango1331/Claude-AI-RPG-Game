@@ -7,7 +7,7 @@
 //    highest Class Affinity for the Skill's tags, awarded for a fight only when it is over (a running fight keeps the
 //    Proficiency it locked) and only for meaningful use; for a booked check of a Skill outside a fight once per thing.
 // Only the engine books these events (src/v4/ownership.js: skills, pc.progress); nothing here calls an LLM.
-import { skillOf, skillNames, rulesetOf } from './content.js';
+import { skillOf, skillNames } from './content.js';
 import { rankOf } from './derived.js';
 import { normText, num, roundHalfUp } from './util.js';
 
@@ -230,7 +230,6 @@ function runtimeSkill(def) {
  * is one skill.defined event, an invalid one nothing at all. It gives the Skill to no one (learnSkill).
  */
 export function defineSkill(state, content, def) {
-    if (rulesetOf(state) < 2) return { events: [], errors: ['dynamic Skills belong to the three-class rules (ruleset 2)'] };
     const errors = skillDefErrors(def, content, state);
     if (errors.length) return { events: [], errors };
     const skill = runtimeSkill(def);
@@ -245,7 +244,7 @@ export function learnSkill(state, content, who, skillId, why = null) {
     if (!skill || skill.item || skill.weapon_attack) return { events: [], errors: [`no Skill ${skillId}`] };
     if (sheet.skills[skill.id]) return { events: [], errors: [`${who} knows ${skill.name} already`] };
     // 9C completion: a Skill of a Rank above his own is learned by no one (ruleset 2)
-    const bar = rulesetOf(state) >= 2 ? rankBar(content, skill, sheet.level) : null;
+    const bar = rankBar(content, skill, sheet.level);
     if (bar) return { events: [], errors: [bar] };
     return { events: [{ t: 'skill.learned', d: { id: who, skill: skill.id, prof: 1, ...(why ? { why } : {}) } }], errors: [] };
 }
@@ -283,25 +282,23 @@ export function advancePp(content, entry, skill, gained, state = null) {
 }
 
 /**
- * The Proficiency factor for a numeric non-damage effect (Core #5: P3 ×1.05, P4 ×1.10, P5 ×1.15; totals). Only under
- * ruleset 2 (review of 9B-1): a legacy campaign keeps the written values at every Proficiency.
+ * The Proficiency factor for a numeric non-damage effect (Core #5: P3 ×1.05, P4 ×1.10, P5 ×1.15; totals).
  */
-export function effectFactor(content, prof, ruleset = 1) {
-    if (ruleset < 2) return 1;
+export function effectFactor(content, prof) {
     return content.rules.proficiency.levels[String(prof || 1)]?.effect ?? 1;
 }
 
 /** One numeric effect value at a Proficiency: the written value, its factor applied once, rounded half up when it applies. */
-export function effectValue(content, eff, stats, prof, ruleset = 1) {
+export function effectValue(content, eff, stats, prof) {
     const raw = eff.floor ? eff.base + Math.floor(stats[eff.stat] * eff.coef) : num(eff.base + stats[eff.stat] * eff.coef);
-    const f = effectFactor(content, prof, ruleset);
+    const f = effectFactor(content, prof);
     // Patch 9B-2: a whole number in every case (a Barrier of 6 + WIL 5×1.5 was 13.5 HP and left a fractional HP)
     return f === 1 ? roundHalfUp(raw) : roundHalfUp(raw * f);
 }
 
 /** A flat numeric effect at a Proficiency (Guarded Cut's DEF +4): its factor applied once, rounded half up. */
-export function flatEffectValue(content, flat, prof, ruleset = 1) {
-    const f = effectFactor(content, prof, ruleset);
+export function flatEffectValue(content, flat, prof) {
+    const f = effectFactor(content, prof);
     return f === 1 ? flat : roundHalfUp(flat * f);
 }
 
@@ -316,7 +313,7 @@ export function restoration(content, skill, prof, ruleset, who, paid) {
     const eff = (skill?.effects || []).find((e) => RESTORES.has(e.kind));
     if (!eff) return null;
     const resource = eff.kind === 'heal' ? 'hp' : eff.resource;
-    const amount = eff.kind === 'heal' ? effectValue(content, eff, who.stats, prof, ruleset) : Math.min(eff.amount, paid);
+    const amount = eff.kind === 'heal' ? effectValue(content, eff, who.stats, prof) : Math.min(eff.amount, paid);
     const before = who.pools[resource];
     const max = who.max[resource];
     return { resource, amount, before, after: Math.min(max, before + amount), max, full: before >= max };
@@ -349,7 +346,7 @@ export function noteUse(ctx, r) {
 }
 function noteActorUse(ctx, r, who) {
     const { enc } = ctx;
-    if (!r || r.illegal || rulesetOf(ctx.state) < 2) return;
+    if (!r || r.illegal) return;
     const holder = who === 'pc' ? enc : enc.combatants[who].current;
     const pp = (holder.pp ||= { used: {}, wait: null, threatened: false });
     const hostile = (id) => enc.combatants[id]?.side === 'hostile';
@@ -466,7 +463,7 @@ function trialNote(ctx, pp, r) {
  */
 export function fightQualifies(state, content, enc, who = 'pc') {
     const pp = who === 'pc' ? enc.pp : enc.combatants[who].current.pp;
-    if (rulesetOf(state) < 2 || !pp || enc.combatants[who].current.defeated || enc.combatants[who].current.escaped) return false;
+    if (!pp || enc.combatants[who].current.defeated || enc.combatants[who].current.escaped) return false;
     const rule = content.rules.proficiency.award || {};
     const lvl = enc.combatants[who].fixed.level;
     const below = rule.challenge?.levels_below ?? 2;
@@ -477,7 +474,7 @@ export function fightQualifies(state, content, enc, who = 'pc') {
 /** One qualification for offensive PP and offensive development. Other skill uses keep their own gate. */
 export function skillFightQualifies(state, content, enc, sid, who = 'pc') {
     const pp = who === 'pc' ? enc.pp : enc.combatants[who].current.pp;
-    if (rulesetOf(state) < 2 || !pp || enc.combatants[who].current.defeated || enc.combatants[who].current.escaped) return false;
+    if (!pp || enc.combatants[who].current.defeated || enc.combatants[who].current.escaped) return false;
     const offense = pp.offense?.[sid];
     if (offense === undefined) return fightQualifies(state, content, enc, who);
     return offense === true && Object.values(enc.combatants).filter(c => c.side === 'hostile' || c.current.peace)
@@ -492,7 +489,7 @@ export function skillFightQualifies(state, content, enc, sid, who = 'pc') {
  */
 export function fightProgress(state, content, enc, who = 'pc') {
     const pp = who === 'pc' ? enc.pp : enc.combatants[who].current.pp;
-    if (rulesetOf(state) < 2 || !pp || enc.combatants[who].current.defeated || enc.combatants[who].current.escaped) return [];
+    if (!pp || enc.combatants[who].current.defeated || enc.combatants[who].current.escaped) return [];
     const sheet = state.entities[who].sheet;
     const out = [];
     const after = { ...sheet, skills: { ...sheet.skills } };
@@ -514,7 +511,6 @@ export function fightProgress(state, content, enc, who = 'pc') {
  * difficulty (src/engine.js worldUse): once per Skill and thing, success or failure. Not in a legacy campaign.
  */
 export function checkProgress(state, content, skillId, featureId) {
-    if (rulesetOf(state) < 2) return [];
     const key = `check:${featureId}:${skillId}`;
     if (state.pp_keys?.[key]) return [];
     const skill = skillOf(content, skillId, state);
@@ -527,7 +523,7 @@ export function checkProgress(state, content, skillId, featureId) {
  * affinity, rounded half up, once per key (one Skill and game day). Not in a legacy campaign.
  */
 export function practiceProgress(state, content, skillId, pp, why, key) {
-    if (rulesetOf(state) < 2 || state.pp_keys?.[key]) return [];
+    if (state.pp_keys?.[key]) return [];
     const skill = skillOf(content, skillId, state);
     const sheet = state.entities.pc.sheet;
     if (!skill || !sheet.skills[skillId]) return [];

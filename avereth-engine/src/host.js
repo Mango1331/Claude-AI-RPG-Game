@@ -277,14 +277,14 @@ export function lastReplyIndex(chat, before) {
  * start record is hidden by a changed greeting text is left alone too ('hidden', B1 review): no second start over it.
  * @returns {'exists'|'created'|'legacy'|'hidden'|'none'}
  */
-export function ensureCampaign(chat, content, { seed, force = false, runtime = 'v4', planner = true, ruleset, xpMultiplier } = {}) {
+export function ensureCampaign(chat, content, { seed, force = false, xpMultiplier } = {}) {
     if (hasCampaign(chat)) return 'exists';
     if (hasStoredCampaign(chat)) return 'hidden';
     const first = chat[0];
     if (!first || first.is_user) return 'none';
     const played = chat.filter((m) => m.is_user && !m.is_system).length;
     if (played > 1 && !force) return 'legacy';
-    const events = startCampaign(content, { seed, firstMessage: first.mes, runtime, planner, ...(ruleset ? { ruleset } : {}), ...(xpMultiplier !== undefined ? { xpMultiplier } : {}) });
+    const events = startCampaign(content, { seed, firstMessage: first.mes, ...(xpMultiplier !== undefined ? { xpMultiplier } : {}) });
     setRec(first, { v: RECORD_VERSION, events, text_hash: hash32(first.mes) });
     return 'created';
 }

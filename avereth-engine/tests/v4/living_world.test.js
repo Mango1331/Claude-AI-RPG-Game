@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {loadProductContent} from '../helpers.js';
 import {campaign} from './patch8_lib.js';
-import {parseExtraction,worldVocab} from '../../src/v4/extract.js';
+import {parseExtraction} from '../../src/v4/extract.js';
 import {applyWorld} from '../../src/v4/world.js';
 import {atlasPlaces,knownRisk,matchAddress} from '../../src/v4/geography.js';
 import {regionalProfiles} from '../../src/v4/habitats.js';
@@ -24,7 +24,7 @@ const read=k=>JSON.parse(readFileSync(new URL('../../src/ui/stage/world/plates/'
 const world=read('world'), stock=indexSheets(world,world.filter(o=>o.realm).map(o=>read(o.id)));
 function apply(s,...rows) {
     const ids={places:Object.keys(s.places),quests:Object.keys(s.quests),objects:Object.keys(s.objects)};
-    const p=parseExtraction(rows.map(r=>JSON.stringify(r)).join('\n'),worldVocab(c.deltaVocab,s),ids,{}, {state:s});
+    const p=parseExtraction(rows.map(r=>JSON.stringify(r)).join('\n'),c.deltaVocab,ids,{}, {state:s});
     assert.deepEqual(p.rejected,[]);
     return applyWorld(structuredClone(s),c,p.value,{msg:50});
 }

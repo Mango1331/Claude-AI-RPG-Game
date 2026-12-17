@@ -5,10 +5,10 @@ import { rulesetOf } from './content.js';
 /** Patch 9B-1: what a Skill's numeric effects give at this Proficiency, as the combat engine books them. */
 export function effectsNow(content, sk, stats, prof, ruleset) {
     return (sk.effects || []).map((e) => {
-        if (e.kind === 'temp_def' || e.kind === 'temp_mdef') return `${e.kind === 'temp_def' ? 'DEF' : 'MDEF'} +${effectValue(content, e, stats, prof, ruleset)}`;
-        if (e.kind === 'heal') return 'Heal ' + effectValue(content, e, stats, prof, ruleset) + ' HP';
-        if (e.kind === 'barrier') return `Barrier ${effectValue(content, e, stats, prof, ruleset)} HP`;
-        if (e.kind === 'post_attack_temp_def') return `DEF +${flatEffectValue(content, e.flat, prof, ruleset)} after the attack`;
+        if (e.kind === 'temp_def' || e.kind === 'temp_mdef') return `${e.kind === 'temp_def' ? 'DEF' : 'MDEF'} +${effectValue(content, e, stats, prof)}`;
+        if (e.kind === 'heal') return 'Heal ' + effectValue(content, e, stats, prof) + ' HP';
+        if (e.kind === 'barrier') return `Barrier ${effectValue(content, e, stats, prof)} HP`;
+        if (e.kind === 'post_attack_temp_def') return `DEF +${flatEffectValue(content, e.flat, prof)} after the attack`;
         return null;
     }).filter(Boolean);
 }

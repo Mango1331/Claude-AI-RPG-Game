@@ -2,7 +2,6 @@
 // narrated ones. The choice of response happens only after those have run.
 import { naturalText } from '../action_text.js';
 import { applyEvent } from '../state.js';
-import { rulesetOf } from '../content.js';
 import { previewCommand } from './commands.js';
 import { hallOf, listedToday, listingsOf, membership, settlementOf } from './domain.js';
 import { slipMarks } from './guild.js';
@@ -13,7 +12,7 @@ const ROUTINES = ['guild.register', 'quest.accept', 'quest.turn_in', 'board.read
 // regular path. Registration needs fresh, explicit consent even after an edit.
 export function guildRoutine(input, state, content) {
     if (!input || input.guildRoutine !== true || input.generated !== true || input.mode !== 'hud_roleplay'
-        || !ROUTINES.includes(input.selection?.kind) || rulesetOf(state) < 2 || !hallOf(state, state.scene.at)
+        || !ROUTINES.includes(input.selection?.kind) || !hallOf(state, state.scene.at)
         || input.text !== naturalText(input.selection, state, content)) return null;
     if (input.selection.kind === 'quest.accept' && !state.quests?.[input.selection.quest]?.shown) return null;
     return input.selection;
@@ -24,7 +23,7 @@ export function guildRoutine(input, state, content) {
 export function readArrivalBoard(before, result, content) {
     const s = result.state;
     const hall = hallOf(s, s.scene.at);
-    if (!hall || rulesetOf(s) < 2 || s.encounter || s.pending_combat?.length || before.scene.at === s.scene.at
+    if (!hall || s.encounter || s.pending_combat?.length || before.scene.at === s.scene.at
         || !result.events.some(e => e.t === 'scene.moved')) return;
     const rank = membership(s)?.rank || 'Novice';
     if (!listingsOf(s, settlementOf(s, hall), rank).some(q => listedToday(s, q) && !q.shown)) return;

@@ -2,7 +2,6 @@ import { recordWork } from '../party_rewards.js';
 import { following } from '../party.js';
 // Delivery receipts accompany player-authorised physical transfers, never extractor claims.
 import { normText, clone } from '../util.js';
-import { rulesetOf } from '../content.js';
 import { truth } from '../knowledge.js';
 
 const OMIT = new Set(['the', 'a', 'an', 'of', 'to', 'at', 'in', 'on', 'and', 'for', 'from', 'with', 'intact', 'delivered', 'deliver', 'left', 'leave']);
@@ -252,10 +251,6 @@ export function cargoProvenance(s, before, { objectId = before.id, qty = before.
 // Called only by GIVE/DROP and the authorised conditional GIVE, never generic object.move.
 export function transferCargo(s, content, emit, object, to, qty, seq, { drop = false } = {}) {
     const before = clone(object), n = Math.min(qty || before.qty || 1, before.qty || 1);
-    if (rulesetOf(s) < 2) {
-        emit({ t: 'object.moved', d: { id: before.id, to, ...(n < (before.qty || 1) ? { qty: n, split: `${before.id}_${s.turn}` } : {}) } });
-        return;
-    }
     const provenance = cargoProvenance(s, before);
     const partial = n < (before.qty || 1);
     let split = `${before.id}_t${s.turn}_${seq}`;
@@ -265,7 +260,6 @@ export function transferCargo(s, content, emit, object, to, qty, seq, { drop = f
 }
 
 export function bookDelivery(s, emit, before, to, n, seq, { drop = false, objectId = before.id } = {}) {
-    if (rulesetOf(s) < 2) return;
     const { delivery_origin: root, delivery_capacity: capacity } = cargoProvenance(s, before, { objectId, qty: n });
     let remaining = n;
     for (const q of Object.values(s.quests || {})) {

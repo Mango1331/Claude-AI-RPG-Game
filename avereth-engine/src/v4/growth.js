@@ -26,7 +26,7 @@
 //                 lessons of the goal); a train/study that names no target goes on with the one open goal.
 //
 // Pure functions of the state; nothing here calls an LLM, and nothing is booked in a legacy campaign.
-import { rulesetOf, skillOf, npcTemplate } from '../content.js';
+import { skillOf, npcTemplate } from '../content.js';
 import { calibration, affinityFor, defineSkill, learnSkill, fightQualifies, practiceProgress, skillDefErrors, disciplineTags } from '../skills.js';
 import { composeSkill, composeTags, composeAspects, composerFunctions, techniqueSignature, sameTechnique, acquiredTechnique, techniqueOf } from '../skill_composer.js';
 import { applyEvent } from '../state.js';
@@ -330,7 +330,7 @@ function heldManual(s, content, fn) {
  */
 export function stoneActivation(s, content, o) {
     const p = profileOf(content, o);
-    if (rulesetOf(s) < 2 || p?.kind !== 'skill_source' || p.source !== 'stone') return null;
+    if (p?.kind !== 'skill_source' || p.source !== 'stone') return null;
     if (inFight(s)) return { refuse: 'not in a fight: a Skill Stone is learned from in a quiet moment' };
     if (!holds(o)) return { refuse: 'he does not hold it' };
     const own = rankRefusal(content, s.entities.pc.sheet.level, p);
@@ -380,7 +380,6 @@ function grantSource(s, content, g) {
  * used stays used (teachingCommitment reads the closed goal's keys). {events, line} | {refuse}.
  */
 export function abandonGoal(s, content, ref) {
-    if (rulesetOf(s) < 2) return { refuse: 'there are no learning goals under these rules' };
     if (s.entities?.pc?.status === 'dead') return { refuse: 'Alaric is dead; nothing changes' };
     const goals = openGoals(s);
     const id = String(ref ?? '').trim().toLowerCase();
@@ -595,7 +594,7 @@ function passiveActivity(s, content, c, minutes, start, goal, focus) {
  * for Proficiency Progress, in which he used a Skill sharing a tag with an open goal; the oldest such goal, once.
  */
 export function fightGrowth(state, content, enc) {
-    if (rulesetOf(state) < 2 || !fightQualifies(state, content, enc)) return [];
+    if (!fightQualifies(state, content, enc)) return [];
     const tags = new Set(Object.keys(enc.pp?.used || {}).flatMap((id) => skillOf(content, id, state)?.tags || []));
     const goal = openGoals(state).find((g) => !g.target.passive && g.lp < g.need && !(g.fights || []).includes(enc.id) && !knownTechnique(state, g.target, content) && g.target.tags.some((t) => tags.has(t)));
     if (!goal) return [];
@@ -605,7 +604,7 @@ export function fightGrowth(state, content, enc) {
 }
 
 // ------------------------------------------------------------------------------------------------ finalization
-const canFinalize = (state) => rulesetOf(state) >= 2 && !inFight(state) && state.entities?.pc?.status !== 'dead';
+const canFinalize = (state) => !inFight(state) && state.entities?.pc?.status !== 'dead';
 // Patch 9C-2b: how a Skill names its source (the composer's engine description and its origin note)
 const sourceNote = (src) => (src.kind === 'stone' ? `drawn from a Skill Stone (${src.name})` : src.kind === 'material' ? `studied from ${src.name}` : `taught by ${src.name}`);
 const composeGoal = (state, content, g) => composeSkill(state, content, { ...g.target, origin: { kind: g.source.kind, note: sourceNote(g.source) }, source: sourceNote(g.source) });

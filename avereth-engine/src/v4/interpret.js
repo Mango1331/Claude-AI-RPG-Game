@@ -3,8 +3,9 @@
 // interpreter call of Runtime V4-A (path A) used the same parts; they keep its names.
 import { O, S, B, I, E, A, N, REF } from './schema.js';
 
-export function commandVocabFor(vocab, privateQuests = true) {
-    return privateQuests ? vocab : { ...vocab, commands: vocab.commands.map(c => c.type === 'quest.accept'
+/** The command vocabulary without private quests: quest.accept is an official Guild listing only. */
+export function commandVocabFor(vocab) {
+    return { ...vocab, commands: vocab.commands.map(c => c.type === 'quest.accept'
         ? { ...c, summary: 'Alaric explicitly accepts an official Guild listing; NPC help is ordinary world interaction, never formal acceptance.' } : c) };
 }
 
@@ -137,7 +138,7 @@ function holderText(o) {
  */
 export function catalogText(catalog) {
     const L = ['CATALOG'];
-    if (catalog.privateQuests === false) L.push('FREE HELP: only Guild contracts have formal quest actions. NPC requests, agreement and help are ordinary world interactions.');
+    L.push('FREE HELP: only Guild contracts have formal quest actions. NPC requests, agreement and help are ordinary world interactions.');
     if (catalog.gear_market) L.push(catalog.gear_market);
     const here = catalog.here || {};
     L.push(`HERE: ${here.path || here.name} (${here.id})${catalog.time ? ` · ${catalog.time}` : ''}`);

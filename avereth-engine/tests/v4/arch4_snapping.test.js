@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
 import { campaign, say, GO } from './patch8_lib.js';
 import { applyWorld } from '../../src/v4/world.js';
-import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
+import { parseExtraction } from '../../src/v4/extract.js';
 import { defeatTally } from '../../src/v4/guild.js';
 import { truth } from '../../src/knowledge.js';
 
@@ -21,7 +21,7 @@ const byName = (s, name) => Object.values(s.entities).find((e) => e.name === nam
 /** One answer in lines, applied to a copy of the state (variants of one reply; the chat untouched). */
 function lines(s, text, prose) {
     const ids = { places: Object.keys(s.places), quests: Object.keys(s.quests), objects: Object.keys(s.objects) };
-    const p = parseExtraction(text, worldVocab(content.deltaVocab, s), ids, s.last?.outcome?.expected_keys || {}, { state: s });
+    const p = parseExtraction(text, content.deltaVocab, ids, s.last?.outcome?.expected_keys || {}, { state: s });
     return applyWorld(structuredClone(s), content, p.value, { msg: 99, prose, invalid: p.rejected });
 }
 const moved = (r) => r.events.filter((e) => e.t === 'object.moved').map((e) => e.d.to?.entity || e.d.to);

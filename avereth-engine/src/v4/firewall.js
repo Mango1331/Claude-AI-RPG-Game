@@ -288,13 +288,6 @@ export function firewall(deltas, ctx = {}) {
                 }
                 break;
             }
-            case 'quest.offer': {
-                if (guildy(d.giver) || (ctx.c && guildBoard(words(d.giver)))) {
-                    no(d, 'guild_listing', 'official Guild contracts come only from the Board generator (canonical first)', 'Official Guild contracts come only from the board the engine shows; the contract the last reply mentioned does not exist.');
-                    continue;
-                }
-                break;
-            }
             case 'quest.detail': {
                 const q = questOf(d.quest);
                 // a note that changes the Guild's mechanics and keeps no story beside it is refused; from a note that

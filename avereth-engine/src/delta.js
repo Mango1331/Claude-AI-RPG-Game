@@ -1,5 +1,4 @@
 import { coinMove } from './v4/cash.js';
-import { privateQuestsOf } from './content.js';
 // Narrative fact report (<avereth>{...}</avereth>) -> validated events.
 // The LLM proposes; the engine disposes. Accepted items become events; everything else is rejected with a reason
 // (kept in the audit log and fed back as a correction note). Engine-owned values (HP, XP, stats, levels, skills,
@@ -421,9 +420,8 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
             continue;
         }
         const npcRef = kind === 'npc' && String(n.ref).startsWith('npc.');
-        // Older campaigns retain their published allocator for newly reconstructed
-        // turns. A ref already in that namespace must never acquire another prefix.
-        const npcKey = npcRef && (state.meta.canonical_npc_refs || n.ref.startsWith('npc.npc')) ? n.ref.slice(4) : n.ref;
+        // a canonical npc.<key> ref: its key (a ref already in that namespace never acquires another prefix)
+        const npcKey = npcRef ? n.ref.slice(4) : n.ref;
         const desc = uniq([...(Array.isArray(n.desc) ? n.desc : []), ...(npcRef ? [] : [n.ref])].map((x) => String(x).toLowerCase().slice(0, 40)));
         const id = uniqueId(state, kind === 'npc' ? 'npc' : 'mon', n.name || npcKey, taken);
         // Runtime V4 says explicitly when the story gave no name (person.new name:null): no name is read from the ref
@@ -859,7 +857,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         if (!q || !q.title) { reject(q, 'quest needs a title'); continue; }
         const id = questId(state, q.title);
         const cur = state.quests[id];
-        if (!privateQuestsOf(state) && !(cur?.rank || q.rank || cur?.kind === 'guild_contract')) { reject(q, 'private quests are disabled; record ordinary NPC help as facts, memories or threads'); continue; }
+        if (!(cur?.rank || q.rank || cur?.kind === 'guild_contract')) { reject(q, 'private quests are disabled; record ordinary NPC help as facts, memories or threads'); continue; }
         const status = ['offered', 'active', 'completed', 'failed'].includes(q.status) ? q.status : 'offered';
         // joining the Guild is its procedure, not one of its contracts (live run 27.09. 04:11: "Guild registration" went
         // offered -> completed and paid 15 Quest XP)

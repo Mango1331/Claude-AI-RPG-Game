@@ -155,10 +155,9 @@ export function applyEvent(state, e) {
     switch (e.t) {
         // ------------------------------------------------------------------ campaign / creation
         case 'campaign.started': {
-            // runtime: 'v4' for a campaign started under Runtime V4 (its story turns go through the interpreter and the
-            // extractor); a campaign without it is a V3 campaign and stays one
-            // Patch 9A: ruleset, the rules it plays by (src/content.js rulesetOf); a campaign started before has none: 1
-            state.meta = { started: true, campaign: d.campaign, content_version: d.content_version, runtime: d.runtime || 'v3', ...(d.canonical_npc_refs ? {canonical_npc_refs:true} : {}), ruleset: d.ruleset || 1, ...(d.private_quests === false ? { private_quests: false } : {}),
+            // .305: every campaign records its protocol (runtime v4, path c, Ruleset 2, no private quests; src/engine.js
+            // startCampaign); src/v4/runtime.js campaignSupport refuses any other
+            state.meta = { started: true, campaign: d.campaign, content_version: d.content_version, runtime: d.runtime, ruleset: d.ruleset, ...(d.private_quests === false ? { private_quests: false } : {}),
                 // User30 .289 AP6: the test XP factor this campaign was started with (src/progression.js testXpFactor)
                 ...(d.xp_multiplier ? { xp_multiplier: d.xp_multiplier } : {}) };
             state.rng = { seed: d.seed >>> 0, n: 0 };
@@ -383,7 +382,7 @@ export function applyEvent(state, e) {
             break;
         case 'class.evolved': {
             const sh = sheetOf(state, d.id);
-            if (Number(state.meta.ruleset) < 2 || sh.evolution || (sh.class_history || []).some((h) => h.rank === d.profile.rank)) throw new Error('class evolution already taken or unavailable');
+            if (sh.evolution || (sh.class_history || []).some((h) => h.rank === d.profile.rank)) throw new Error('class evolution already taken or unavailable');
             sh.evolution = clone(d.profile);
             sh.class_history = [...(sh.class_history || []), { id: d.profile.id, name: d.profile.name, rank: d.profile.rank, quality: d.profile.quality, turn: state.turn, minute: state.clock.minute, evidence: clone(d.evidence) }];
             break;
@@ -568,7 +567,7 @@ export function applyEvent(state, e) {
             if (d.search) state.searches = [...(state.searches || []), { at: d.at, focus: d.focus || [], tool: d.tool || null, success: d.success, turn: state.turn, minute: state.clock.minute, found: d.found || null, sig: d.sig ?? null, ...(d.stat === null ? { free: true } : {}), ...(d.hidden_success === false ? { missed: true } : {}), ...(d.quarry ? { seq: d.seq, quarry: clone(d.quarry), ...(d.result ? { result: clone(d.result) } : {}) } : {}) }].slice(-40);
             // 9C completion (src/v4/passive_growth.js deedEvidence): a check of his core stat the engine itself rolled and he
             // passed, on a feature (one made harmless, a hidden one found, a hazard avoided): the last few, ruleset 2 only
-            if (Number(state.meta?.ruleset) >= 2 && d.by === 'engine' && d.success && DEED_STATS.has(d.stat) && (d.feature || d.found) && d.difficulty !== 'trivial') {
+            if (d.by === 'engine' && d.success && DEED_STATS.has(d.stat) && (d.feature || d.found) && d.difficulty !== 'trivial') {
                 state.deeds = [...(state.deeds || []), { stat: d.stat, thing: d.feature || d.found, turn: state.turn, minute: state.clock.minute }].slice(-30);
             }
             break;

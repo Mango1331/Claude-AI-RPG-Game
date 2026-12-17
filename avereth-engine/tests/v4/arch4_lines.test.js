@@ -4,10 +4,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
-import { parseExtraction, worldVocab, emergencyVocab, EMERGENCY_TYPES, extractorSystem } from '../../src/v4/extract.js';
+import { parseExtraction, emergencyVocab, EMERGENCY_TYPES, extractorSystem } from '../../src/v4/extract.js';
 
 const content = await loadProductContent();
-const vocab = worldVocab(content.deltaVocab, null);
+const vocab = content.deltaVocab;
 const read = (lines, keys = {}, ids = {}) => parseExtraction(lines.join('\n'), vocab, ids, keys, {});
 
 test('Arch-P4 lines: the contract version and line types (no envelope, no arrive, no person.new/enter/leave)', () => {

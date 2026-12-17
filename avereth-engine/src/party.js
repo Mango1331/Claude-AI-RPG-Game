@@ -1,7 +1,7 @@
 import { knownHandle, visibleHere } from './ui/model/visibility.js';
 import { allyAssets, decisionOf } from './v4/surrender.js';
 import { restoreOf, restoreEffect, rankRefusal, freeObjectId, gearProfile, wornPiece, pieceObject, pieceReturn } from './v4/items.js';
-import { claim, payClaim, workAgreement, vestQuest, vestOnLeave, questEntitlement, questFee, heldOf, openOf } from './party_rewards.js';
+import { claim, payClaim, workAgreement, vestOnLeave, questEntitlement, questFee, heldOf, openOf } from './party_rewards.js';
 import { deriveCharacter, fullMana } from './derived.js';
 import { hash32, normText } from './util.js';
 import { regardTurn, ownConcern } from './knowledge.js';
@@ -22,7 +22,7 @@ export const agreementsOf = s => Object.values(s.party?.agreements || {});
 export const claimsOf = s => Object.values(s.party?.claims || {});
 /**
  * The situation an invitation of this person is answered in (party.agreement.situation): an identical invitation in the
- * same situation after a decline is not asked again (party_actions.js, sameInvitationSituation).
+ * same situation after a decline is not asked again (party_actions.js).
  * .281 Etappe 11 (C-3, Fachplan C §4.9 step 3.2; ENT-146, ENT-98, GPT-C-05): the person's own relevant change – a shown
  * change of mind about him (knowledge.js regardTurn: a note that overcame its opposite) and their own concern as it
  * stands (ownConcern). A further fight, a new note beside the old ones, a repeated note or a count (fights at his side,
@@ -45,25 +45,8 @@ const ownChange = (s, who) => {
     const turned = regardTurn(s, who), concern = ownConcern(s, who);
     return turned || concern ? { turned, concern: concern ? normText(concern.o) : null } : null;
 };
-// the stored form of the key (a JSON object; the keys before were JSON arrays): the same parts give the same string
+// the stored form of the key (a JSON object): the same parts give the same string
 const situationKey = (status, goals, terms, own) => JSON.stringify({ status: status ?? null, goals, terms: terms ? JSON.parse(JSON.stringify(terms)) : null, own });
-/**
- * .281 Gegenreview 2 (no migration): is a booked situation the one an invitation is asked in now? A key of the new form
- * is compared as it is. A key booked before (.280 and Etappe 11: [place, status, level, his active contracts, the five
- * terms when he proposed some, their own change when there was one]) is read by its relevant parts in the same way, so
- * a decline booked then stays locked for the identical invitation, now also in the next room.
- */
-export function sameInvitationSituation(s, who, booked, now) {
-    if (booked === now) return true;
-    let k;
-    try { k = JSON.parse(booked); } catch { return false; }
-    if (!Array.isArray(k)) return false;
-    const [, status, , quests, ...rest] = k;
-    const terms = rest.length >= 5 ? rest.slice(0, 5) : null;
-    const own = rest.length === 1 || rest.length === 6 ? rest.at(-1) : null;
-    const goals = (Array.isArray(quests) ? quests : []).filter((id) => s.quests?.[id] && sharedVenture(s.quests[id], who)).sort();
-    return situationKey(status, goals, terms, own) === now;
-}
 const yes = /^(?:and\s+)?(?:yes|sure|agreed|deal|all right|okay|i accept|i agree|count me in|i(?:'ll| will) (?:come|join|help|go with))\b/i;
 const no = /\b(?:no deal|no thanks|i (?:refuse|decline|won't|will not|cannot|can't)|not (?:coming|going|joining)|instead|but only|on condition)\b/i;
 const qualified = /\b(?:unless|if|except|provided that|instead|on condition|only if)\b/i;

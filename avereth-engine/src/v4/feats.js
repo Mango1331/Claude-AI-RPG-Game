@@ -1,5 +1,5 @@
 // Patch 9D: compact lifetime facts, not narrator claims or a second combat log.
-import { rulesetOf, skillOf } from '../content.js';
+import { skillOf } from '../content.js';
 import { hash32, clone } from '../util.js';
 import { dungeonOf } from './dungeon.js';
 
@@ -8,7 +8,7 @@ export const careerOf = (s) => s.career || { seen: {}, stats: {}, feats: {}, sty
 
 /** Every actual HP loss is tracked before the encounter log is shortened. */
 export function noteContribution(ctx, attacker, target, lost) {
-    if (rulesetOf(ctx.state) < 2 || target.side !== 'hostile' || lost <= 0) return;
+    if (target.side !== 'hostile' || lost <= 0) return;
     const book = (ctx.enc.career ||= { damage: {}, personal: {} });
     book.damage[target.id] = (book.damage[target.id] || 0) + lost;
     if (attacker.id === 'pc') book.personal[target.id] = (book.personal[target.id] || 0) + lost;
@@ -25,7 +25,7 @@ function contextOf(s, enc, ids) {
 
 /** The engine's own result of one finished fight. Old fights without contribution data give no invented credit. */
 export function fightFeats(s, content, enc) {
-    if (rulesetOf(s) < 2 || !enc?.career || careerOf(s).seen?.[`fight:${enc.id}`]) return [];
+    if (!enc?.career || careerOf(s).seen?.[`fight:${enc.id}`]) return [];
     const pc = enc.combatants.pc;
     const won = !enc.negotiatedEnd && !pc.current.defeated && !pc.current.escaped;
     const r = content.rules.class_growth;
@@ -63,7 +63,6 @@ export function fightFeats(s, content, enc) {
 
 /** An accepted mechanical Skill evolution is development; PP and mere names are not. */
 export function developmentFeats(s, content, events) {
-    if (rulesetOf(s) < 2) return [];
     const out = events.filter((e) => e.t === 'skill.evolved' && e.d.id === 'pc').flatMap((e) => {
         const k = skillOf(content, e.d.to, s);
         const source = `evolution:${e.d.to}`;
@@ -121,7 +120,6 @@ export function classQuality(s, content) {
 }
 
 export function featLines(s, content) {
-    if (rulesetOf(s) < 2) return ['[SYSTEM // FEATS]', 'Lifetime feats are not part of this campaign ruleset.'];
     const c = careerOf(s);
     return ['[SYSTEM // FEATS]', `Tracked career${c.since ? ` since turn ${c.since.turn}` : ': tracking begins with Patch 9D'}.`,
         `Fights won ${c.stats.fights_won || 0} | Personally defeated ${c.stats.foes_defeated || 0} | Stronger foes ${c.stats.stronger_defeated || 0}`,

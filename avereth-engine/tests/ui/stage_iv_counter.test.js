@@ -19,14 +19,10 @@ function route(name,index) {
     return {plan,after};
 }
 
-test('Old road record s05 has no halt flag. A declared journey actually stops short of its goal.', () => {
+test('A road record without a halt flag raises no road alarm; an onward dungeon step is a move', () => {
     const {plan,after} = route('s05_pulse_halt',23);
     assert.equal(after.events.find(e=>e.t==='pulse.outcome').d.halt,undefined);
-    assert.equal(plan.to,'loc.alderwatch');
-    assert.equal(after.state.scene.at,'loc.roadside_west_of_alderwatch');
-    assert.equal(pulseStop(plan,after),true);
-    assert.equal(pulseStop({...plan,legacyLeg:false},after),false);
-    assert.equal(pulseStop(plan,{...after,events:after.events.filter(e=>e.t!=='scene.moved')}),false);
+    assert.equal(pulseStop(plan,after),false);
     const onward = route('s06_dungeon',21);
     assert.equal(onward.after.events.find(e=>e.t==='pulse.outcome').d.open,true);
     assert.equal(voyageResult(onward.plan,onward.after).status,'moved');

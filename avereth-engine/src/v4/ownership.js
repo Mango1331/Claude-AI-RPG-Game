@@ -282,7 +282,6 @@ export const DELTA_WRITES = {
     bid: { writes: ['trade', 'objects', 'entities'], gates: { party:'player.sell', 'pc.coin': 'player.sell', 'pc.inventory': 'player.sell' } },
     'coin.gift': { writes: ['trade', 'quests'], gates: { 'pc.coin': 'envelope.give' } },
     coerce: { writes: [], gates: { 'pc.coin': 'envelope.take', 'pc.inventory': 'envelope.take' } },
-    'quest.offer': { writes: ['quests'] },
     'quest.detail': { writes: ['quests'] },
     'quest.progress': { writes: ['quests'] },
     'quest.ready': { writes: ['quests'],gates:{party:'quest.earned'} },

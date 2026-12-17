@@ -121,11 +121,10 @@ for (const family of Object.keys(ACT)) test(`AP-08 ${family}: his words do the f
 });
 
 test('AP-08 the planner contract: the field line, its rule and FIELD WORK only where there is field work; ids, acts and a fight are checked', async () => {
-    const plain = plannerSystem(vocab, { ruleset: 2 });
+    const plain = plannerSystem(vocab);
     assert.doesNotMatch(plain, /- field \{act, target\}|FIELD WORK/);
-    assert.equal(plannerSystem(vocab, { ruleset: 2, fieldWork: false }), plain, 'every prompt without field work is the one of before');
-    assert.doesNotMatch(plannerSystem(vocab, { ruleset: 2, fight: true, fieldWork: true }), /- field \{act, target\}/, 'not in a fight');
-    assert.doesNotMatch(plannerSystem(vocab, { ruleset: 1, fieldWork: true }), /- field \{act, target\}/, 'not on Ruleset 1');
+    assert.equal(plannerSystem(vocab, { fieldWork: false }), plain, 'every prompt without field work is the one of before');
+    assert.doesNotMatch(plannerSystem(vocab, { fight: true, fieldWork: true }), /- field \{act, target\}/, 'not in a fight');
     const sc = scenario('capture');
     sc.go(sc.o.from);
     const ctx = withContentSkills(planContext(sc.s, content, buildCatalog(sc.s, content, { c: true })), content, sc.s);

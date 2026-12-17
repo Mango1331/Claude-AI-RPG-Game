@@ -24,7 +24,7 @@ import { formatGold } from './economy.js';
 import { anyLabel, playerLabel, statusOf, truth, currentFacts, propText } from './knowledge.js';
 import { targetLabel } from './combat.js';
 import { combatLine, bandRank } from './ui/model/combat_line.js';
-import { bandIndex, formatClock, itemLabel, normText, roundHalfUp } from './util.js';
+import { bandIndex, formatClock, itemLabel, normText } from './util.js';
 import { knownHandle, knownRole, visibleFact, visibleGround, visiblePeople } from './ui/model/visibility.js';
 import { attackTargetHere } from './v4/scene_handles.js';
 import { dungeonOf, trueDungeonOf, dungeonText, exitsFrom, exitText } from './v4/dungeon.js';
@@ -140,7 +140,7 @@ export function characterRows(state, content, {showFreePoints=false} = {}) {
         ['Combat', `ATK ${dv.atk} · MATK ${dv.matk} · DEF ${dv.def} · MDEF ${dv.mdef} · Initiative ${dv.init}`],
         ['Skills', skills.join('\n') || '—'],
         // Patch 9C-2c: his Passive slots, and a development offered to him (not his yet)
-        ...(rulesetOf(state) >= 2 && (passivesOf(s).length || passiveOffers(state).length)
+        ...((passivesOf(s).length || passiveOffers(state).length)
             ? [['Passives', `${passivesOf(s).length}/${passiveSlots(content)}${passivesOf(s).length ? ` · ${passivesOf(s).map((p) => `${p.name}${p.quality ? ` (${QUALITY_TEXT[p.quality]})` : ''}`).join(' · ')}` : ''}${passiveOffers(state).length ? ` · offered: ${passiveOffers(state).map((d) => d.passive.name).join(', ')} (#passives)` : ''}`]] : []),
         ['Equipped', list(equip)],
         ['Carried', brief(inv, 8, '#bag')],

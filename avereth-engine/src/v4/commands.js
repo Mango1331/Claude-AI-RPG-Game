@@ -38,7 +38,7 @@ import { formatGold, goldEvidence, numberRuns } from '../economy.js';
 
 import { spendsStatPoints, assignHint } from '../commands.js';
 import { resolveCheck } from '../checks.js';
-import { entityLabel, setFactEvents, truth } from '../knowledge.js';
+import { entityLabel, setFactEvents } from '../knowledge.js';
 import { normText, slug, formatClock, hash32, clone } from '../util.js';
 import { settledShares } from '../party_rewards.js';
 import { deriveCharacter, fullMana } from '../derived.js';
@@ -54,10 +54,9 @@ import { stepFields, GATE_WORDS, settlementArea, scopeOf, marksOf, placeSide, ex
 import { makeResolver } from '../delta.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
 import { freeObjectId, useOf, usedUpByUse, spoiled, unitsOf, profileOf, rankRefusal, itemProfile, restoreOf, restoreEffect, namedSource, equipmentSlotKnown, offerCard, equipmentComparison, gearOf, gearProfile, wornPiece, pieceReturn } from './items.js';
-import { itemEffectOf, rulesetOf } from '../content.js';
+import { itemEffectOf } from '../content.js';
 import { learningActivity, stoneActivation, openGoals, inFight } from './growth.js';
 import { effectiveStats } from '../passives.js';
-import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
@@ -68,7 +67,7 @@ import { fieldChoices, fieldChoice, fieldEvents, playerPanelLine } from './field
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
 import { bookStealth } from '../checks.js';
-import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
+import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, keyOf, placeState, featuresAt } from './features.js';
 import { anchorsHere, bindableNow, bindAnchorEvents } from './anchors.js';
 import { contractThings, namesThing } from './recovery.js';
 import { isV2 } from './contract_terms.js';
@@ -221,7 +220,7 @@ const settledNote = (s, content, to) => settledShares(s, { who: to }).map((x) =>
 function transferTemplate(s, o, to, n, seq, ctx, emit, envx, { drop = false } = {}) {
     const base = `obj.t${env(ctx).msg}.${slug(o.name)}`;
     let id = base;
-    const delivery = envx?.c && rulesetOf(s) >= 2;
+    const delivery = envx?.c;
     if (delivery) for (let i = 2; s.objects[id]; i++) id = `${base}_${i}`;
     const provenance = delivery ? cargoProvenance(s, o, { objectId: id, qty: n }) : {};
     emit({ t: 'item.changed', d: { id: 'pc', item: o.template, qty: -n, why: drop ? 'dropped' : `given to ${who(s, to.entity)}` } });
@@ -394,7 +393,7 @@ function abandonGuild(s, content, q, c, ctx, emit) {
     const settling = isV2(q) ? (ctx.env?.commands || []).find((k) => k !== c && k.type === 'quest.turn_in' && k.partial === true && k.quest === q.id) : null;
     // (the turn-in's own choice: at the desk at once, unless the message first takes him away and back to a hall)
     const waits = !settling ? false : desk ? openGos(ctx).some((g) => g.seq < settling.seq && !g.hall) && !!hallAhead(ctx, settling)
-        : !!hallAhead(ctx, settling, rulesetOf(s) >= 2);
+        : !!hallAhead(ctx, settling, true);
     if (settling && (desk || waits) && contractSettlement(s, content, q, { partial: true }).ok)
         return { status: 'resolved', line: `GIVES UP — ${questLine(q)}: part of settling its partial tier in this message; nothing is given up on its own.${waits ? ' Both wait for his arrival at the Guild hall: if the reply does not reach it, nothing is settled and nothing is given up.' : ''}` };
     if (desk) {
@@ -470,7 +469,7 @@ function roadLeg(s, content, c, ctx, go, emit = null) {
  * World reads it at the arrival and at a halt or a passing event on the way (world.js arrive).
  */
 function stepCompany(s, go, c, envx) {
-    if (!envx?.c || rulesetOf(s) < 2) return;
+    if (!envx?.c) return;
     const followers = following(s).filter(m => m.standard || m.duty).map(m=>m.who);
     if ((['local','travel','continue'].includes(go.mode) || (go.mode==='dungeon' && go.enter?.gate)) && followers.length) {
         go.followers=followers;
@@ -1011,7 +1010,7 @@ function travelManner(c, go, ctx) {
  * engine's own fact of the step as witnessed, only once the step actually happened and the reply shows the handling.
  */
 function deskStep(s, c, ctx, envx, q, kind) {
-    if (!envx?.c || rulesetOf(s) < 2 || q?.kind !== 'guild_contract') return;
+    if (!envx?.c || q?.kind !== 'guild_contract') return;
     ctx.desk[String(c.seq)] = { quest: q.id, kind };
     ctx.expectedKeys[String(c.seq)] = 'desk';
 }
@@ -1059,12 +1058,12 @@ export function useItem(s, content, o, { qty = null, seq = null, ctx = null, emi
     }
     // Review of 9C-2b (R1): a thing called a Skill Stone whose teaching was never established is no source: refused,
     // never told as a tool that does something
-    const called = c && rulesetOf(s) >= 2 && profileOf(content, o)?.kind !== 'skill_source' ? namedSource(content, o) : null;
+    const called = c && profileOf(content, o)?.kind !== 'skill_source' ? namedSource(content, o) : null;
     if (called === 'stone') return { status: 'refused', reason: 'stone', line: `CANNOT USE — ${o.name}: what it holds was never established, so it teaches nothing; it stays his, whole and unused, and he learns nothing from it.` };
     // Patch 9C-2c: a Passive Stone's power only the engine establishes; one the story or a trader called so gives nothing
     if (called === 'passive_stone') return { status: 'refused', reason: 'passive stone', line: `CANNOT USE — ${o.name}: no power of it was ever established by the engine, so it awakens nothing; it stays his, whole and unused, and nothing about him changes. Tell no new Passive or power.` };
     // Patch 9C-2b: reading a manual teaches nothing by itself; studying it for a time is (activity study)
-    const manual = called === 'manual' || (c && rulesetOf(s) >= 2 && profileOf(content, o)?.kind === 'skill_source' && profileOf(content, o).source === 'manual');
+    const manual = called === 'manual' || (c && profileOf(content, o)?.kind === 'skill_source' && profileOf(content, o).source === 'manual');
     if (manual) return { status: 'resolved', line: `READS — ${o.name}: he looks it over; it stays his. Reading teaches him nothing by itself: no Skill and no Learning Progress unless he studies it for a time (the engine books study).` };
     // Hotfix c.6.6.18: an attack item (the scorchburst scroll) is resolved as an attack (src/v4/planner.js itemAttack),
     // never used up here with its effect left to the story; where no attack is made of it, it stays his
@@ -1100,7 +1099,7 @@ export function useItem(s, content, o, { qty = null, seq = null, ctx = null, emi
     // a tool, gear or a document is used, not used up (live 18.10.2026: the flint and steel). 4.3.0-c.6.6.48 (live
     // 23.10.2026: the unprofiled "Lesser Spark Stone" used three times, each told as a power waking in him): what it
     // achieves is the story's, in the world; a Skill, Learning Progress or a new ability only the engine books
-    const growth = c && rulesetOf(s) >= 2 ? ' Using it gives him no Skill, no Learning Progress and no new ability or power: the engine books those, and it booked none here.' : '';
+    const growth = c ? ' Using it gives him no Skill, no Learning Progress and no new ability or power: the engine books those, and it booked none here.' : '';
     if (use === 'tool' || use === 'equipment') return { status: 'resolved', line: `USES — ${o.name} (a tool: it stays with him, not used up; the story tells what it achieves).${growth}` };
     // T8 (Mechanikrunde, ENT-422): a resource or material he uses as he would a tool is not used up (crafting spends it)
     if (!usedUpByUse(content, o)) return { status: 'resolved', line: `USES — ${o.name} (it stays with him, not used up: a material is spent only by crafting; the story tells what it achieves).${growth}` };
@@ -1198,7 +1197,7 @@ function searchAnchors(s, place) {
 
 const HANDLERS = {
     party(s, content, command, ctx, emit, env) {
-        if (!env.c || rulesetOf(s) < 2) return {status:'refused',line:'Party requires the current campaign rules.'};
+        if (!env.c) return {status:'refused',line:'Party requires the current campaign rules.'};
         const decision = partyDecision(s,content,command,env.text,'pc',emit,contractReady);
         if (!decision.done && (command.act === 'coordinate' || command.act === 'offer' && s.party?.members[command.who]?.mode === 'follow' && !hasPartyTerms(env.text,content,command))) {
             return {status:'refused',reason:decision.reason,line:'PARTY DISCUSSION — '+decision.reason+' No change to terms or tactics was booked. The companions can respond in conversation.'};
@@ -1212,14 +1211,14 @@ const HANDLERS = {
         if (options.length > 1) return { status: 'clarify', reason: 'which journey?', line: `CLARIFY — continue which: ${options.map((o) => (o.kind === 'intent' ? `${o.label} (${o.place ? placeName(s, o.place) : `somewhere: ${o.seek}`})` : o.label)).join(' or ')}?` };
         // Fachplan Reise/Ort/Szene §4.6/6 (E3): the planner's go with relation continue that waits for a prerequisite or a guide
         // (its after, guide) is a conditional step as any: stored with them, its way drawn as any (§4.6/1), its arrival gated
-        const cond = envx?.c && rulesetOf(s) >= 2 ? stepTerms(s, content, c) : {};
+        const cond = envx?.c ? stepTerms(s, content, c) : {};
         const goal = options[0]?.kind === 'intent' ? options[0] : null;
         if (goal) {
             // Patch 5: a goal with no place yet (seek) goes on toward what he set off to find; his first words keep the
             // way he chose (a route is how he travels, never a destination)
             const name = goal.place ? placeName(s, goal.place) : goal.seek;
             const go = { seq: c.seq, to: goal.place || null, name, hall: !!goal.place && !!hallOf(s, goal.place), newName: goal.place ? null : name, intent: goal.id, ...companionOf(s, envx, goesAlone(c)), ...(chosenRelation(c) ? { relation: chosenRelation(c) } : {}), ...cond };
-            if (envx?.c && rulesetOf(s) >= 2) Object.assign(go, stepFields(s, go));
+            if (envx?.c) Object.assign(go, stepFields(s, go));
             // .281 (GPT-280-01, ENT-313): taking his leg up again is a step he walks: his followers go, unless he goes alone
             stepCompany(s, go, c, envx);
             ctx.auth.go = go;
@@ -1250,7 +1249,7 @@ const HANDLERS = {
         if (q?.status === 'active' && !q.journey) emit({ t: 'quest.journey', d: { id: q.id, at: s.scene.at } });
         // 4.3.0-c.6.6.2: its companion travels with him, also where the road has not reached its end yet (world.js)
         const go = { seq: c.seq, to: null, name: `the established journey for "${ready.label}"`, hall: false, newName: 'the established journey', journey: ready.label, with: ready.companion ? [ready.companion] : [], ...(envx?.c ? { along: true } : {}), ...(chosenRelation(c) ? { relation: chosenRelation(c) } : {}), ...cond };
-        if (envx?.c && rulesetOf(s) >= 2) Object.assign(go, stepFields(s, go));
+        if (envx?.c) Object.assign(go, stepFields(s, go));
         stepCompany(s, go, c, envx);
         ctx.auth.go = go;
         ctx.auth.gos.push(go);
@@ -1279,7 +1278,7 @@ const HANDLERS = {
         // (one search, the activity's: its check, its step, his search for a trade), exit goes out into the place around him.
         // The destination the planner wrote stays his choice (L10: a relation it misread ends in a safe partial success, never
         // in another destination or none): a continue or an exit to a place of its own is his way there (reach)
-        const plan = !!envx?.c && rulesetOf(s) >= 2;
+        const plan = !!envx?.c;
         const cond = plan ? stepTerms(s, content, c) : {};
         const origin = ctx.auth.gos.at(-1)?.to || s.scene.at;
         const asReach = () => { chosen = 'reach'; c = { ...c, relation: 'reach' }; };
@@ -1330,7 +1329,7 @@ const HANDLERS = {
                 && !/\b(?:if|unless|instead|but|before|without)\b|\?/i.test(c.quote)) c = {...c,to:approaching};
         }
         const focus = c.to?.scene ?? c.to?.new;
-        if (typeof focus === 'string' && envx?.c && rulesetOf(s)>=2 && !c.within) {
+        if (typeof focus === 'string' && envx?.c && !c.within) {
             const matches = knownRouteTarget(s,focus);
             if (matches.length > 1) return {status:'clarify',reason:'which place',
                 line:`CLARIFY — which place does he mean: ${matches.map(id => placeName(s,id)).join(' or ')}?`};
@@ -1362,10 +1361,10 @@ const HANDLERS = {
             // Arch-P5 fix (category A, a regression of Arch-Paket 3; §13.1 P: Würfe): his sneaking step within the place is
             // checked against the actual observers there (world.js: local stealth), as his local step was until Arch-Paket 3
             // (auth.local with stealth); it is still no way of his – nothing else of it is booked
-            if (stealth && envx?.c && rulesetOf(s) >= 2) ctx.auth.sneak = { seq: c.seq, at: origin };
+            if (stealth && envx?.c) ctx.auth.sneak = { seq: c.seq, at: origin };
             // AP-01 (II-B L14, I288): from the open street of a town or the open land of an area, a site of it the story has him
             // step into (a shop, a landmark) is where he is (world.js entryLine); nothing beyond this place is reached
-            const open = ['settlement', 'district', 'wilderness', 'region'].includes(s.places[origin]?.kind) && !dungeonOf(s, origin) && envx?.c && rulesetOf(s) >= 2;
+            const open = ['settlement', 'district', 'wilderness', 'region'].includes(s.places[origin]?.kind) && !dungeonOf(s, origin) && envx?.c;
             const reach = open ? `he stays in ${placeName(s, origin)}: where the story has him step into a place of it there (a shop, a landmark), he is there; no place beyond ${placeName(s, origin)} is reached by this step.` : `he stays at ${placeName(s, origin)}; no other place is reached by this step.`;
             return { status: 'resolved', reason: 'within the place', line: `MOVES — to ${focus.slice(0, 120)}, within ${placeName(s, origin)}: ${reach}${stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}` };
         }
@@ -1373,7 +1372,7 @@ const HANDLERS = {
         // message, away from that sign) names no destination at all: no way to "somewhere"; a reply that moves him is refused
         if (plan && c.to == null) return { status: 'refused', reason: 'no destination', line: 'CANNOT GO — this way names no destination here. Nothing moved.' };
         const wordsFor = typeof c.to?.new === 'string' ? c.to.new : ''; // his words for the place, before any resolution
-        const guildTown = envx?.c && rulesetOf(s) >= 2 && guildJourney(s, c);
+        const guildTown = envx?.c && guildJourney(s, c);
         if (guildTown) c = { ...c, to: { new: `Guild hall in ${s.places[guildTown].name}` } };
         let guildCandidate = false;
         let guildSettlement = null;
@@ -1387,13 +1386,13 @@ const HANDLERS = {
                 ? knownByName(s, previous.to.new, s.places[s.scene.at]?.realm || s.scene.location, { reportedOnly: false })?.id : null;
             const town = target && settlementOf(s, target)
                 || (/^(?:i\s+)?(?:enter|step|walk)\b/i.test(String(c.quote || '').trim()) ? settlementOf(s, s.scene.at) : null);
-            const destination = guildDestination(s, c.to.new, town || settlementOf(s, guildHallMeant(s)), { allowNew: !!envx?.c && rulesetOf(s) >= 2 });
+            const destination = guildDestination(s, c.to.new, town || settlementOf(s, guildHallMeant(s)), { allowNew: !!envx?.c });
             if (destination?.error) return { status: 'refused', reason: destination.error, line: `CANNOT GO — ${destination.error}.` };
             if (destination?.id) c = { ...c, to: destination.id };
             guildCandidate = !!destination?.candidate;
             guildSettlement = destination?.settlement || null;
         }
-        if (envx?.c && rulesetOf(s) >= 2 && typeof c.to?.new === 'string') {
+        if (envx?.c && typeof c.to?.new === 'string') {
             const p = knownByName(s, c.to.new, s.places[s.scene.at]?.realm || s.scene.location, { reportedOnly: false });
             if (p) c = { ...c, to: p.id };
         }
@@ -1401,7 +1400,7 @@ const HANDLERS = {
         // ("the tannery rows" → the Tannery Rows behind the Ashbridge tanneries) or a known Dungeon's way in ("the Grotto
         // mouth" → its gate, not yet inside it); two such places are a question, never a new third one. Inside a
         // Dungeon {new} is the way on into a part not seen yet (dungeonGo), a habitat's own part stays its within step
-        if (envx?.c && rulesetOf(s) >= 2 && typeof c.to?.new === 'string' && c.within == null && !dungeonOf(s, s.scene.at)) {
+        if (envx?.c && typeof c.to?.new === 'string' && c.within == null && !dungeonOf(s, s.scene.at)) {
             const r = resolvePlaceRef(s, c.to, { from: s.scene.at });
             if (r.existing && r.existing !== s.scene.at) c = { ...c, to: r.existing };
             else if (r.ambiguous) return { status: 'clarify', reason: 'which place', line: `CLARIFY — which place does he mean: ${r.ambiguous.map((id) => placeName(s, id)).join(' or ')}?` };
@@ -1409,7 +1408,7 @@ const HANDLERS = {
         // A room past a known gate cannot be the first reachable step from outside.
         // Start at its gate and let the player decide about entry and its terms.
         const roomRoot = typeof c.to === 'string' ? trueDungeonOf(s, c.to) : null;
-        if (envx?.c && rulesetOf(s) >= 2 && roomRoot && c.to !== roomRoot && trueDungeonOf(s, s.scene.at) !== roomRoot) {
+        if (envx?.c && roomRoot && c.to !== roomRoot && trueDungeonOf(s, s.scene.at) !== roomRoot) {
             ctx.extra.push(`NEXT REACHABLE STEP — the gate of ${placeName(s,roomRoot)}. ${placeName(s,c.to)} is inside; do not narrate entry yet.`);
             c = {...c,to:roomRoot,relation:'approach'};
         }
@@ -1420,13 +1419,10 @@ const HANDLERS = {
         // .190 (B5, src/v4/sections.js): in a Living Dungeon a part he has not seen is the engine's next section of the
         // level's track (previewed now, made only by the confirmed arrival); a part he knows by his words for it first
         let section = null;
-        // the HUD's gate of before .285 (travel_options.js set gateFirst; since E2 the HUD sets the relation itself): a reader of
-        // stored HUD commands only – a regenerated old player turn keeps the gate it chose (no word rule; E4b, with GATE_WORDS)
-        if (c.gateFirst) c = { ...c, relation: 'approach' };
         let crossing = false;
         // E3 (§3.9, §7.2): the relation chosen (planner, HUD) decides between gate and entry; the words of his message only where
         // none was chosen (entersThisDungeon, GATE_WORDS, ENTER: adapters until E4b)
-        if (envx?.c && rulesetOf(s) >= 2 && roomRoot && c.to === roomRoot && c.relation !== 'approach'
+        if (envx?.c && roomRoot && c.to === roomRoot && c.relation !== 'approach'
             && trueDungeonOf(s, s.scene.at) !== roomRoot && (chosen === 'enter' || (!chosen && entersThisDungeon(c.quote, placeName(s, roomRoot))))) {
             // An explicit crossing from outside uses the same gate and first section as entry from the gate.
             for (const event of establishEvents(s, content, roomRoot)) emit(event);
@@ -1443,7 +1439,7 @@ const HANDLERS = {
         // check (§7.2, §3.2, canon §1): the way in is his way to the Dungeon itself (wayIn, above: its reach or entry); a reach,
         // continue or entry to another new place (the watermill's door) keeps the words of today's adapter as without a relation
         // (ENTER, also the catalog's {new:"on"}) – a way to that place, never the step past the gate (an approach never is one)
-        if (envx?.c && rulesetOf(s) >= 2 && typeof c.to?.new === 'string' && livingOf(s, trueDungeonOf(s, s.scene.at))
+        if (envx?.c && typeof c.to?.new === 'string' && livingOf(s, trueDungeonOf(s, s.scene.at))
             && (s.scene.at !== trueDungeonOf(s, s.scene.at) || c.wayIn || (chosen !== 'approach' && ENTER.test(normText(`${c.to.new} ${c.quote || ''}`))))) {
             const named = dungeonGo(s, c);
             if (named.refuse) return named.refuse;
@@ -1475,13 +1471,13 @@ const HANDLERS = {
         // review of .190 (G3b): outside a dungeon, an obstacle here that stands in the way to where he goes (a locked
         // office door) keeps him out until he gets past it, as in a dungeon (dungeonGo)
         // (where known ways into the place are recorded, they decide, with an open way round: world.js wayRefused)
-        if (envx?.c && rulesetOf(s) >= 2 && !dungeonOf(s, s.scene.at) && !(known && linksAt(s, c.to).length)) {
+        if (envx?.c && !dungeonOf(s, s.scene.at) && !(known && linksAt(s, c.to).length)) {
             const f = blockingHere(s, known ? placeName(s, c.to) : String(c.to?.new || ''));
             if (f) return barred(f, known ? placeName(s, c.to) : String(c.to?.new || 'there'));
         }
         // .190 (A2): back to where he set out from, after a step of this message elsewhere, is a leg of its own (".. then
         // return to the inn"): its arrival is his step's, never one the story is free to tell
-        if (known && c.to === s.scene.at && envx?.c && rulesetOf(s) >= 2 && ctx.auth.gos.some((g) => (g.seq ?? 0) < (c.seq ?? 0) && g.to !== c.to)) {
+        if (known && c.to === s.scene.at && envx?.c && ctx.auth.gos.some((g) => (g.seq ?? 0) < (c.seq ?? 0) && g.to !== c.to)) {
             const name = placeName(s, c.to);
             // E3 (§4.6/6): with what it waits for, as any step of his
             const back = { seq: c.seq, to: c.to, name, hall: !!hallOf(s, c.to), newName: null, back: true, ...cond };
@@ -1495,7 +1491,7 @@ const HANDLERS = {
         }
         // User30 .289 (A1): a point on the way in the area of the place (a halt left him there) is not the place: back to it is a way
         if (known && c.to === s.scene.at && !onTheWay(s)) return { status: 'refused', reason: 'already here', done: true, line: `NOTHING TO DO — he is already at ${placeName(s, c.to)}.` };
-        if (envx?.c && rulesetOf(s) >= 2 && !ctx.auth.gos.length && c.within === s.scene.at && s.places[c.within]?.dungeon?.real) {
+        if (envx?.c && !ctx.auth.gos.length && c.within === s.scene.at && s.places[c.within]?.dungeon?.real) {
             const entry = section || (known && positionOf(s, c.to));
             if (entry?.root === c.within && entry.level === 1 && entry.k === 1 && (chosen === 'enter' || c.wayIn || (chosen !== 'approach' && entersThisDungeon(c.quote, placeName(s, c.within)))))
                 c = { ...c, within: null };
@@ -1503,22 +1499,22 @@ const HANDLERS = {
         // Arch-P3/4 fix (§13.1 Dungeon access, §13.8 Dungeon unchanged): at a Dungeon's gate its scope is no area of his: a new
         // place "within" it that the rule above did not take as the way in (other words, or a step after one elsewhere) is
         // refused, never an entry into its first part
-        if (envx?.c && rulesetOf(s) >= 2 && c.within != null && !known && c.within === s.scene.at && s.places[c.within]?.dungeon?.real)
+        if (envx?.c && c.within != null && !known && c.within === s.scene.at && s.places[c.within]?.dungeon?.real)
             return { status: 'refused', reason: 'invalid local habitat scope', line: `CANNOT GO — past the gate of ${placeName(s, c.within)} he goes only by entering it as the first step of his message; "${String(c.to?.new || 'there').slice(0, 80)}" is no part of it he can go to from here. Nothing moved.` };
         // Arch-Paket 3 (§13.4.3, §13.4.5): a new part of the area he is in is his step within it (go.within → go.nearby below,
         // nothing booked); a scope he is not in is no scope – the step is an ordinary one by its name (no refusal)
         // Korrekturrunde 1 (K1-03, nachgeführt in K1-10): a known area or town elsewhere that the plan names as the frame of a way
         // to a place not known yet (within: the orchard terraces, from the hall in town) is no scope of a step within, but where
         // his chosen way goes: its find stays bounded by that frame, not by the town he sets out from (go.frame, world.js)
-        const frame = envx?.c && rulesetOf(s) >= 2 && c.within != null && !known && !!s.places[c.within] && !lineage(s, s.scene.at).includes(c.within)
+        const frame = envx?.c && c.within != null && !known && !!s.places[c.within] && !lineage(s, s.scene.at).includes(c.within)
             && !dungeonOf(s, c.within) ? c.within : null;
-        if (c.within != null && (!envx?.c || rulesetOf(s) < 2 || known || !lineage(s, s.scene.at).includes(c.within))) c = { ...c, within: null };
+        if (c.within != null && (!envx?.c || known || !lineage(s, s.scene.at).includes(c.within))) c = { ...c, within: null };
         const name = known ? placeName(s, c.to) : section ? section.name : String(c.to?.new || 'somewhere');
         const t = content.rules.time;
         const inside = known && !!dungeonOf(s, s.scene.at) && dungeonOf(s, s.scene.at) === dungeonOf(s, c.to);
         const cap = !known ? t.unknown_place_cap_min : inside || sameSettlement(s, c.to, s.scene.at) ? t.default_cap_min : t.travel_cap_min;
         const go = { seq: c.seq, to: known ? c.to : null, name, hall: known && !!hallOf(s, c.to), newName: known ? null : name, ...(chosen ? { relation: chosen } : {}), ...cond,
-            ...((guildCandidate || (envx?.c && rulesetOf(s) >= 2 && known && guildDestination(s, name, settlementOf(s, c.to), { allowNew: true })?.candidate))
+            ...((guildCandidate || (envx?.c && known && guildDestination(s, name, settlementOf(s, c.to), { allowNew: true })?.candidate))
                 ? { guild_candidate: true, guild_settlement: guildSettlement || (known ? settlementOf(s, c.to) : null) } : {}) };
         // Arch-Paket 3 (§13.4.3): a new part of the habitat he is in is no way of his: no movement is booked (go.nearby, below)
         if (c.within) go.within = c.within;
@@ -1551,7 +1547,7 @@ const HANDLERS = {
         if (lived?.refuse) { if (claim) pulseReleaseLeg(ctx, go); return lived.refuse; }
         // .190 (A2): the step as decided once: its kind, the Dungeon it goes into, the scope of a new place of it; a
         // step whose words name a Dungeon's way in ends at its gate
-        if (envx?.c && rulesetOf(s) >= 2) {
+        if (envx?.c) {
             // .285 (Fachplan Reise/Ort/Szene §3.9, E2): the relation of a step to a true Dungeon – to its gate (approach: it ends
             // there), in through it (enter: the crossing), else to it by its name (reach: its gate, or its first part, canon §1)
             if (known && s.places[c.to]?.dungeon?.real) go.relation = c.relation === 'approach' || (!chosen && GATE_WORDS.test(`${wordsFor} ${c.quote || ''}`) && !entersThisDungeon(c.quote,placeName(s,c.to))) ? 'approach' : crossing ? 'enter' : 'reach';
@@ -1568,7 +1564,7 @@ const HANDLERS = {
         // Korrekturrunde 1 (K1-03): the hall of a settlement he names that is not his own ("the Guild hall in Marsh Hollow" from
         // the reed flats) is a way there, no search where he is
         const otherTown = s.places[go.guild_settlement]?.kind === 'settlement' && go.guild_settlement !== settlementOf(s, s.scene.at);
-        if (envx?.c && rulesetOf(s) >= 2 && !known && !section && !sought && !startsJourney && !otherTown && nearbyNewPlace(s, go)) go.nearby = true;
+        if (envx?.c && !known && !section && !sought && !startsJourney && !otherTown && nearbyNewPlace(s, go)) go.nearby = true;
         // §13.4.3: up to a building he knows is his way to the place out in the open before it (its front), where he arrives by
         // default; standing at its door where he already is books nothing
         if (plan && go.relation === 'approach' && known && !go.enter?.root && placeSide(s, content, c.to) !== 'outside' && !lineage(s, s.scene.at).includes(c.to)) {
@@ -1677,7 +1673,7 @@ const HANDLERS = {
         // (§13.5): PEOPLE OF <place> (catalog.js peopleOf) in place of KNOWN AT and the arrival cards; known_at keeps
         // the ids offered (record field unchanged), the narrator and the extractor read the same lines
         const there = envx?.c && known && !ctx.extra.some((x) => x.startsWith(`PEOPLE OF ${name} (`)) ? peopleOf(s, content, c.to, { input: ctx.env?.text || '' }) : [];
-        if (there.length && rulesetOf(s) >= 2) ctx.knownAt[String(c.seq)] = there.map((p) => p.id);
+        if (there.length) ctx.knownAt[String(c.seq)] = there.map((p) => p.id);
         if (there.length) ctx.extra.push(peopleOfText(name, there));
         // Patch 8 (pacing): a way he chose is carried to its end, never stopped for what changes nothing
         if (section) return { status: 'authorized', line: `GOES — on into ${section.down ? `level ${section.level} of ${placeName(s, section.root)}, down the way at the end of level ${section.level - 1}` : `part ${section.k} of level ${section.level} of ${placeName(s, section.root)}`} (the engine's next part: the story names and shapes it; it tells no other room, passage, stair or level). ${section.from === section.root ? 'Respect a stated stop outside. If he crosses, end the walk in this section.' : 'Stop in this section.'} Leave the next movement and any answer to Alaric.${only}` };
@@ -1692,7 +1688,7 @@ const HANDLERS = {
         // Arch-Paket 3 (§13.4.2): coupled travel – a way to a place he knows outside any Dungeon, with a step of his message at
         // its end that moves money, goods, a quest or the Guild (COUPLED_STEPS), arrives now: the steps there run at the place
         // with their own checks; nothing is left for the story to decide about the arrival (a later halt is a contradiction)
-        const couplable = envx?.c && rulesetOf(s) >= 2 && known && !sought && !section && !stopAt && !ctx.halt && go.to !== s.scene.at
+        const couplable = envx?.c && known && !sought && !section && !stopAt && !ctx.halt && go.to !== s.scene.at
             && !dungeonOf(s, go.to) && !trueDungeonOf(s, go.to) && !go.enter && !go.after && !startsJourney && !go.journey && !go.intent && !go.guild_candidate
             && !(go.guide && !following(s).some((m) => m.who === go.guide));
         // Arch-P5 fix (§13.4.2, §13.8): a later step of his that needs him at this place and is no COUPLED_STEP (a rest, a
@@ -1844,7 +1840,7 @@ const HANDLERS = {
         // any time passes; with none open it stays the ordinary activity below. .281 GR1: only a bare "I keep training"
         // goes on (typed fields: no learn, teacher, material and no thing of its own, what); an activity with a thing of
         // its own ("I study the old map") is the ordinary activity, never progress of a goal it does not name
-        if (envx?.c && LEARNING.has(c.kind) && rulesetOf(s) >= 2 && (c.learn || c.teacher || c.material || (!c.what && openGoals(s).length))) {
+        if (envx?.c && LEARNING.has(c.kind) && (c.learn || c.teacher || c.material || (!c.what && openGoals(s).length))) {
             const minutes = engineMinutes(content, s, c);
             const r = learningActivity(s, content, c, minutes, s.clock.minute);
             if (r.status !== 'resolved') return { status: r.status, reason: r.reason, line: r.line };
@@ -1857,7 +1853,7 @@ const HANDLERS = {
             ctx.engineLines.push(r.engine);
             return { status: 'resolved', cap: minutes, line: `${r.line} ${minutes} minutes pass; it is now ${formatClock(s.clock.minute)}. Narrate it at that length.` };
         }
-        if (envx?.c && rulesetOf(s) >= 2 && c.kind === 'craft' && c.material) {
+        if (envx?.c && c.kind === 'craft' && c.material) {
             const material = s.objects[c.material];
             const qty = c.qty;
             if (!material || material.holder?.entity !== 'pc' || material.kind !== 'resource' || material.for_quests?.length ||
@@ -1881,7 +1877,7 @@ const HANDLERS = {
         // is a local step: it may find a place of the area he is in (the habitat, the settlement, the land around him),
         // never take him into another settlement, a Dungeon or a known place elsewhere (movement.js localEnd)
         // (E3: a go whose relation is this search is the search itself, not another way of the message – that one command, c.via)
-        if (!view && ROAMING.has(c.kind) && envx?.c && rulesetOf(s) >= 2 && !(ctx.env?.commands || []).some((x) => x !== c.via && ['go', 'journey.continue'].includes(x.type))) {
+        if (!view && ROAMING.has(c.kind) && envx?.c && !(ctx.env?.commands || []).some((x) => x !== c.via && ['go', 'journey.continue'].includes(x.type))) {
             const at = s.scene.at;
             const scope = scopeOf(s, content, at);
             // §3.7: where his search may lead him, as the world takes it over
@@ -2034,7 +2030,7 @@ const HANDLERS = {
         // Prototype C (4.3.0-c.6.6.4): the pelts and fangs of foes looted at the fight's end are in his pack already
         const looted = envx?.c && c.object && typeof c.object === 'object' && LOOT_WORDS.test(String(c.object.new || '')) ? lootedHere(s) : [];
         if (looted.length) return { status: 'resolved', reason: 'looted already', done: true, line: `NOTHING MORE — what ${looted.map((id) => who(s, id)).join(', ')} left was credited at the fight's end (the engine's automatic loot, in his pack).` };
-        if (envx?.c && rulesetOf(s) >= 2 && c.object?.new && looksDownOnCamp(s) &&
+        if (envx?.c && c.object?.new && looksDownOnCamp(s) &&
             (ordinarySupply(c.object.new) || /\bcamp\b/i.test(c.quote || ''))) {
             const here = Object.values(s.objects).filter(o => o.holder?.loc === s.scene.at && sameGoods(o.name, c.object.new));
             if (here.length === 1) c = {...c, object:here[0].id};
@@ -2052,7 +2048,7 @@ const HANDLERS = {
         // Nutzertest D3 (ENT-430): goods a seller here has on open offer are bought, never taken by a TAKE of a new thing
         // ("A torch, 2 gold." – "I take the torch and walk out" put a free torch in his pack). Exactly one such line: his
         // confirmation card for it at the offer's own price (purchaseCard); several: the question which. Nothing is taken
-        if (envx?.c && rulesetOf(s) >= 2 && c.object && typeof c.object === 'object' && !isLooseCoin(c.object.new)) {
+        if (envx?.c && c.object && typeof c.object === 'object' && !isLooseCoin(c.object.new)) {
             const rows = Object.values(s.offers || {}).filter((o) => o.status === 'open' && !o.canon && !o.bid && !o.gate && o.at === s.scene.at && present(s, o.seller))
                 .flatMap((o) => wantedLines(String(c.object.new), o.lines.filter((l) => (l.kind || 'goods') === 'goods' && selectableLine(o, l) && Number.isInteger(l.price_gold))).map((l) => ({ o, l })));
             if (rows.length === 1) {
@@ -2091,7 +2087,7 @@ const HANDLERS = {
         // down beside the pot*" with the ground's "Take" became buy of the salve pot (no price known: WANTS) and take of the
         // clerk's displayed pot, which went into his pack for nothing; his purchase at #28 then made a second pot. A thing a
         // buy or an accepted offer of this very message names becomes his by that purchase only, never by a take beside it
-        const buying = envx?.c && rulesetOf(s) >= 2 ? (env(ctx).commands || []).find((x) => x !== c && buysThing(s, x, o)) : null;
+        const buying = envx?.c ? (env(ctx).commands || []).find((x) => x !== c && buysThing(s, x, o)) : null;
         if (buying) return { status: 'refused', reason: 'he is buying it', done: true, line: `NOT TAKEN — ${o.name}: he is buying it in this message; it becomes his by that purchase (as the engine books it), not by taking it as well. Nothing changed hands by the take.` };
         // Prototype C (4.3.0-c.6.6.3): the thing someone here keeps ready for his contract (the crate the chirurgeon set out,
         // the basket on the chandler's counter) is his to take, unless they hold it back for a reason of their own: the
@@ -2100,7 +2096,7 @@ const HANDLERS = {
         if (keeper && envx?.c && present(s, keeper) && (o.for_quests || []).some((id) => s.quests[id]?.status === 'active' && s.quests[id]?.taker === 'pc')) {
             return { status: 'authorized', uncertain: true, line: `TAKES — ${o.name} from ${who(s, keeper)}, who keeps it for his contract: he takes it along unless ${who(s, keeper)} holds it back for a reason of their own (the story decides; if it stays with them, nothing that was to follow it happens).` };
         }
-        if (keeper && envx?.c && rulesetOf(s) >= 2 && s.entities[keeper]?.kind === 'npc' &&
+        if (keeper && envx?.c && s.entities[keeper]?.kind === 'npc' &&
             present(s, keeper) && !wareOnSale(s, o)) {
             // A request can be accepted in the story. No possession or dependent action is authorised in advance.
             ctx.expectedKeys[String(c.seq)] = 'take';
@@ -2143,7 +2139,7 @@ const HANDLERS = {
         // folded blanket by the fire, wrap up in it, and sleep until morning" booked Harn's blanket into his pack for good.
         // He takes it along by a take of its own (or a later step of this message that gives, sells, drops, uses or
         // equips it); a gift is the giver's hand-over (world.js objectMove), as before
-        if (envx?.c && rulesetOf(s) >= 2 && !body && o.holder?.loc === s.scene.at && !(o.for_quests || []).length && usedInPlace(o, c, env(ctx).commands)) {
+        if (envx?.c && !body && o.holder?.loc === s.scene.at && !(o.for_quests || []).length && usedInPlace(o, c, env(ctx).commands)) {
             return { status: 'resolved', reason: 'used where it lies', line: `USES HERE — ${o.name}, where it lies, for this ${usedInPlace(o, c, env(ctx).commands)}: using it does not make it his, and it stays here.` };
         }
         const part = c.qty && c.qty < (o.qty ?? 1) ? c.qty : null;
@@ -2186,7 +2182,7 @@ const HANDLERS = {
         const text = envx?.text || (env(ctx).commands || []).map(x => x.quote || '').join(' ');
         const commerce = /\b(?:pay me|sell\w*|what (?:it|they)(?:'s| is| are) worth)\b/i;
         const bid = Object.values(s.offers).some(o => o.status === 'open' && o.bid && o.seller === c.to && o.lines.some(l => l.object === c.object));
-        if (envx?.c && rulesetOf(s) >= 2 && (commerce.test(c.quote || '') || (bid && commerce.test(text)))
+        if (envx?.c && (commerce.test(c.quote || '') || (bid && commerce.test(text)))
             && !/\b(?:as a gift|for free|no payment|do not pay|don't pay)\b/i.test(c.quote || text)) {
             return { status: 'pending', reason: 'commercial handover needs a sale', line: 'NOT GIVEN AWAY — this handover is for a sale or appraisal. The goods stay Alaric’s until a price is agreed and the sale books both goods and coin.' };
         }
@@ -2200,7 +2196,7 @@ const HANDLERS = {
         // Arch-P5 fix (GPT-P34-03): after a coupled way (booked at its command) as after an open one: the one not in sight
         // there takes it only as the story brings them to him
         const coupledTo = ctx.auth.gos.find((g) => g.booked && (g.seq ?? 0) < (c.seq ?? 0) && g.to === s.scene.at && !present(s, c.to));
-        if (envx?.c && c.to !== 'pc' && (!present(s, c.to) || (rulesetOf(s) >= 2 && ctx.auth.gos.at(-1)?.to !== s.scene.at)) && (!o.template || rulesetOf(s) >= 2) && (openGos(ctx).some((g) => (g.seq ?? 0) < (c.seq ?? 0)) || coupledTo)) {
+        if (envx?.c && c.to !== 'pc' && (!present(s, c.to) || (ctx.auth.gos.at(-1)?.to !== s.scene.at)) && (openGos(ctx).some((g) => (g.seq ?? 0) < (c.seq ?? 0)) || coupledTo)) {
             const toName = typeof c.to === 'string' && s.entities[c.to] ? who(s, c.to) : String(c.to?.new || c.to || 'the one he goes to').slice(0, 60);
             ctx.conditionals.push({ seq: c.seq, kind: 'give', object: o.id, template: o.template || null, qty: c.qty ?? null, to: typeof c.to === 'string' && s.entities[c.to] ? c.to : null, toName: c.to?.new || null, at: ctx.auth.gos.at(-1)?.to || null, condition: 'hand_over' });
             return { status: 'conditional', condition: 'hand_over', line: `GIVES, when he reaches ${toName} — ${o.name}, into their own hands. If the reply does not bring him to them, or they will not take it, he keeps it.` };
@@ -2250,7 +2246,7 @@ const HANDLERS = {
         // N6 A (Mechanikrunde nach dem Naturtest, ENT-422): a thing here he only uses where it is (touches, drinks from,
         // pulls a little way, holds a moment) does not become his: no change of possession. What is not his is not used
         // up and gives no effect the engine books (no meal, no healing, no stone woken); a thing of his own is used as before
-        if (o && o.holder?.entity !== 'pc' && envx?.c && rulesetOf(s) >= 2 && usableHere(s, o)) return useInPlace(s, content, o);
+        if (o && o.holder?.entity !== 'pc' && envx?.c && usableHere(s, o)) return useInPlace(s, content, o);
         if (!o || o.holder?.entity !== 'pc') return { status: 'refused', reason: 'he does not hold it', line: `CANNOT USE — he does not hold ${o ? o.name : 'that'}.` };
         return useItem(s, content, o, { qty: c.qty, seq: c.seq, ctx, emit, c: !!envx?.c });
     },
@@ -2445,7 +2441,7 @@ const HANDLERS = {
             // Nutzertest D1 (ENT-428; M4-A-31029 #7 "I take the adder cull — I'll pay the twenty gold registration if I need it",
             // M4-G-31027 #5, M4-E-31025-T1 #4): at a Guild hall the contract waits for his registration, whose fee is named
             // now and open as the canon offer and its card; nothing is paid for him
-            if (!membership(s) && envx?.c && rulesetOf(s) >= 2 && hallOf(s, s.scene.at)) {
+            if (!membership(s) && envx?.c && hallOf(s, s.scene.at)) {
                 const r = registrationOpen(s, content, 'CANNOT ACCEPT YET', `${questLine(q)}: contracts are taken by Guild members and he is not registered yet`, registrationCard(s, content, c, ctx, emit));
                 return { ...r, status: 'refused', reason: 'not a Guild member' };
             }
@@ -2517,7 +2513,7 @@ const HANDLERS = {
             if (r.result === 'partial') return { status: 'resolved', line: `TURNS IN — ${questLine(q)}: the Guild settles its partial tier "${r.tier}" (${partial ? 'his explicit choice' : 'the full goal can no longer be met; his turn-in hands in what was reached'}) and pays ${formatGold(r.pay)}, the amount fixed on its notice; the contract ends here as partially fulfilled: no full payout, no item, no promotion credit.${split}${hands}` };
             return { status: 'resolved', line: `TURNS IN — ${questLine(q)}: the world has established the contract outcome; the Guild accepts the turn-in and pays ${formatGold(r.pay)}.${split}${hands}` };
         }
-        const go = hallAhead(ctx, c, !!envx?.c && rulesetOf(s) >= 2);
+        const go = hallAhead(ctx, c, !!envx?.c);
         if (go) {
             // the same check the desk makes on arrival (guild.js contractReady; a contract v2 by contractSettlement, Teil C)
             const ready = isV2(q) && cc ? contractSettlement(s, content, q, { partial }) : contractReady(s, content, q, { c: cc });
@@ -2559,7 +2555,7 @@ const HANDLERS = {
         if (membership(s)) return { status: 'refused', reason: 'already a member', done: true, line: 'NOTHING TO DO — he is already a member.' };
         const fee = openRegistration(s, content, emit, ahead ? hallOf(s, ahead.to) : s.scene.at);
         // Nutzertest D1 (ENT-428): at the hall itself the fee named now is also the registration card
-        const id = envx?.c && rulesetOf(s) >= 2 && !ahead ? registrationCard(s, content, c, ctx, emit) : null;
+        const id = envx?.c && !ahead ? registrationCard(s, content, c, ctx, emit) : null;
         return { status: 'pending', reason: 'fee', line: `REGISTERS${ahead ? ', when he reaches the Guild hall' : ''} — pending: the Guild's registration fee is ${formatGold(fee)}, one-time; ${rankCanon(content)}. Let the clerk name the fee and explain; stop there: he has not agreed to pay.${id ? ` Registration card ${id}: his own clear words in a message of his, or the card's button ("#pay ${id}"), pay exactly this fee and register him.` : ''}` };
     },
     'guild.promote'(s, content, c, ctx, emit) {
@@ -2970,7 +2966,7 @@ function roomFirst(s, ordered) {
 // "NO BOARD HERE … he is not in one", the story walked him out of the hall): reading the board is a desk step too
 const DESK_STEPS = new Set(['quest.turn_in', 'guild.register', 'guild.promote', 'board.read']);
 export function deskWay(s, ordered) {
-    if (rulesetOf(s) < 2 || s.encounter) return ordered;
+    if (s.encounter) return ordered;
     const i = ordered.findIndex((c) => DESK_STEPS.has(c.type));
     if (i < 0) return ordered;
     // Nutzertest N5 DESK-03 (N4-R-42008 #30 "*i wander back to garvins counter …* garvin. the seal for my forty"): a step within
@@ -3058,7 +3054,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     ctx.env = { msg: envx.msg ?? s.turn, commands: ordered, text: envx.text || '' };
     // PULSE package A: this turn's one event window (src/v4/pulse.js); null outside a ruleset-2 planner campaign
     ctx.pulse = envx.skipPulse ? null : pulseBegin(s, content, ordered, envx);
-    const overdrawn = envx.c && !s.encounter && rulesetOf(s) >= 2 ? overdrawnDispositions(s, content, ordered) : new Set();
+    const overdrawn = envx.c && !s.encounter ? overdrawnDispositions(s, content, ordered) : new Set();
     // Handel Stufe 3 (Fachplan Handel 11 §7.4): die eine Zustimmung aller Handelsschritte dieser Nachricht, je Gegenpartei
     // ein Korb über das Angebotsbuch vor dem ersten Schritt (consent.js); jeder trade-Schritt liest sein Ergebnis
     const tradeSteps = ordered.filter((c) => c.type === 'trade');
@@ -3088,7 +3084,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     for (const c of ordered) {
         // Arch-Paket 4 (§13.6): an unlisted target (the planner's reading of the last reply) is restored before the handler's
         // own checks (src/v4/unlisted.js); its events are this step's, of this turn
-        const h = withUnlisted(HANDLERS[c.type] || (envx.c && c.type === 'other' ? otherStep : null) || (envx.c && c.type === 'move' ? moveStep : null) || (envx.c && c.type === 'attempt' ? attemptStep : null) || (envx.c && rulesetOf(s) >= 2 && c.type === 'field' ? fieldStep : null), envx);
+        const h = withUnlisted(HANDLERS[c.type] || (envx.c && c.type === 'other' ? otherStep : null) || (envx.c && c.type === 'move' ? moveStep : null) || (envx.c && c.type === 'attempt' ? attemptStep : null) || (envx.c && c.type === 'field' ? fieldStep : null), envx);
         // Prototype C (4.3.0-c.5): a step the planner marked as building on an earlier one of the message (needs) is not
         // taken when that one did not happen (refused, an open decision, a question, dropped by the agency guard); one
         // that found its goal true already (done: "already his", "already here") did, and so did a registration that
@@ -3137,7 +3133,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
             }
             emit(e);
         };
-        const waitingGive = envx.c && rulesetOf(s) >= 2 && c.type === 'go' && ctx.conditionals.some(k => k.kind === 'give' && k.seq < c.seq);
+        const waitingGive = envx.c && c.type === 'go' && ctx.conditionals.some(k => k.kind === 'give' && k.seq < c.seq);
         const invitation = envx.invitations && c.type === 'party' && (c.act === 'invite' ||
             c.act === 'offer' && !c.agreement && (!s.party?.members[c.who] || s.party.members[c.who].mode === 'left'));
         // User24 (Fachplan §1.1, ENT-400): out of the building into the settlement he stands in, his ordinary search for a
@@ -3162,7 +3158,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // named, as the hammock in Marrow's drying loft of b18-rogue#267; a room he only asks about does not hold up a sleep he
         // places elsewhere himself, .51 review 7)
         const settled = !Number.isInteger(c.needs) || ['resolved', 'authorized'].includes(ctx.resolutions.find((r) => r.seq === c.needs)?.status);
-        const restInTown = envx.c && rulesetOf(s) >= 2 && c.type === 'activity' && RESTING.has(c.kind) && !!town && gos.length > 0 && gos.every(inTown) && settled;
+        const restInTown = envx.c && c.type === 'activity' && RESTING.has(c.kind) && !!town && gos.length > 0 && gos.every(inTown) && settled;
         // .286 (OPT D2; K1-s287 T29–T40): his search after his ways to known places of the settlement he stands in (or, out of one,
         // to a known place next to where he stands: a part of it, the place it is part of, a sibling) is the search of the place
         // the last way goes to – rolled now, booked only on his arrival there (activity, world.js bookArrival); a way to a new or
@@ -3175,7 +3171,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
             : !settlementOf(s, id) && !wide(here) && (lineage(s, id).includes(here) || lineage(s, here).includes(id)
                 || (!!s.places[here] && s.places[id].parent === s.places[here].parent && !wide(s.places[here].parent))));
         const lastTo = gos.at(-1)?.to;
-        const searchThere = envx.c && rulesetOf(s) >= 2 && c.type === 'activity' && c.kind === 'search' && !tradeSearch && gos.length > 0
+        const searchThere = envx.c && c.type === 'activity' && c.kind === 'search' && !tradeSearch && gos.length > 0
             && gos.every((g) => !g.journey && !g.intent && typeof g.to === 'string' && nearby(g.to))
             && typeof lastTo === 'string' && !dungeonOf(s, lastTo) && !trueDungeonOf(s, lastTo) && !['settlement', 'region', 'realm'].includes(s.places[lastTo]?.kind);
         // Korrekturrunde 1 (K1-02, R05): a rest or sleep – or a wait until a time of day – after his way of this message to a
@@ -3186,14 +3182,14 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // steading" there: movement.js covers, as a focus names a place) is no way elsewhere: nothing of it can move the hour
         const clockBound = RESTING.has(c.kind) || (typeof c.until === 'string' && c.until !== 'done');
         const findsHere = (g) => covers(placeName(s, s.scene.at), g.newName || g.name || '');
-        const afterFind = envx.c && rulesetOf(s) >= 2 && c.type === 'activity' && clockBound && !lodged.size && !lodgedAt(s, s.scene.at) && !room
+        const afterFind = envx.c && c.type === 'activity' && clockBound && !lodged.size && !lodgedAt(s, s.scene.at) && !room
             && ctx.auth.gos.some((g) => g.nearby && !g.booked && (g.seq ?? 0) < (c.seq ?? 0) && !findsHere(g));
         // Nutzertest N5 FORD-01 (N4-M-42009 #45: halted on his way to Coldford mill yard at the flooded ford where he stands,
         // "right then, the broad shallows it is *i wade in*" continued the journey and was refused as "arrival pending"):
         // getting past an obstacle that stands here is the way itself, not a step at its end; it is rolled here
         const wayHere = c.type === 'attempt' && c.aim === 'pass' && typeof c.feature === 'string'
             && featuresAt(s, s.scene.at).some((f) => f.id === c.feature && !f.hidden);
-        let afterTravel = (envx.c && rulesetOf(s) >= 2 && gos.length > 0 && !restInTown && !searchThere && !wayHere
+        let afterTravel = (envx.c && gos.length > 0 && !restInTown && !searchThere && !wayHere
             && (invitation || AFTER_TRAVEL_TYPES.includes(c.type)) && !(tradeSearch && gos.every(outInto))) || afterFind;
         ctx.searchAt = searchThere ? lastTo : null;
         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the
@@ -3224,7 +3220,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // is the section of a Dungeon's encounter that ended his walk short of where he went (ctx.halt.by 'encounter')
         const halted = !cutShort && ctx.halt != null && (c.seq ?? 0) > ctx.halt.seq;
         // Korrekturrunde 1 (K1-01): a step at the end of his way that waits for someone or something (waitingWay) is not done now
-        const condWay = envx.c && rulesetOf(s) >= 2 && !cutShort && !halted && (DEPENDENT_STEPS.has(c.type) || invitation) ? waitingWay(s, ctx, c) : null;
+        const condWay = envx.c && !cutShort && !halted && (DEPENDENT_STEPS.has(c.type) || invitation) ? waitingWay(s, ctx, c) : null;
         const r = roadHalted ? { status: 'refused', reason: 'road halted', line: `NOT DONE — ${quoted}: what stopped him on the road in step ${ctx.pulse.haltedAt} came first (THE ROAD); he decides again. Nothing of it was booked; do not tell it as done.` }
             : cutShort ? { status: 'refused', reason: 'rest interrupted', line: `NOT DONE — ${quoted}: what ended his pause in step ${ctx.pulse.interruptedAt} came first (REST INTERRUPTED); he decides again. Nothing of it was booked; do not tell it as done.` }
             : halted ? { status: 'refused', reason: 'walk stopped', line: `NOT DONE — ${quoted}: the walk of step ${ctx.halt.seq} stops in ${placeName(s, ctx.halt.at)}, where ${ctx.halt.by === 'encounter' ? 'the encounter told there meets him' : 'the hidden danger told there catches him'}; he decides again. Nothing of it was booked, and it does not happen in this reply.` }
@@ -3254,9 +3250,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const partner = c.type === 'trade' ? ctx.consent?.verdicts.get(c.seq)?.basket?.party ?? null : c.type === 'pay' ? c.to
             : c.type === 'offer.accept' || c.type === 'offer.decline' ? s.offers?.[String(c.offer || '').split('/')[0]]?.seller : null;
         if (typeof partner === 'string' && s.entities[partner] && !(ctx.auth.trade ||= []).includes(partner)) ctx.auth.trade.push(partner);
-        ctx.resolutions.push({ seq: c.seq, type: c.type, status: r.status, ...(r.reason ? { reason: r.reason } : {}), ...(r.cap ? { cap: r.cap } : {}), ...(r.condition ? { condition: r.condition } : {}), quote: c.quote ?? null,
-            ...(envx.c && rulesetOf(s) >= 2 && c.job && jobAction(c) && jobOf(s, c.job) ? { job: c.job, ...(typeof r.success === 'boolean' ? { work_ok: r.success } : {}) } : {}) });
-        if (ctx.resolutions.at(-1).job && r.line) r.line += ` For "${jobOf(s, c.job).title}": "${String(c.quote || '').slice(0, 200)}" is his chosen work action, not an automatic success or completion.`;
+        ctx.resolutions.push({ seq: c.seq, type: c.type, status: r.status, ...(r.reason ? { reason: r.reason } : {}), ...(r.cap ? { cap: r.cap } : {}), ...(r.condition ? { condition: r.condition } : {}), quote: c.quote ?? null });
         if (r.line) lines.set(c.seq, r.line);
         // User29 P30: the player's words of the same step, for a panel only (never in the record or a prompt)
         if (r.display) (ctx.display ||= {})[c.seq] = r.display;
@@ -3270,7 +3264,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
             lines.set(res.seq, 'REGISTERS — he asks to be registered and pays the fee at once (below).');
         }
     }
-    if (envx.c && rulesetOf(s) >= 2) tradeWalk(s, ctx, lines);
+    if (envx.c) tradeWalk(s, ctx, lines);
     for (const res of ctx.resolutions) {
         emit({ t: 'cmd.resolved', d: res });
         if (lines.has(res.seq)) ctx.actions.push(`${res.seq}. ${lines.get(res.seq)}`);

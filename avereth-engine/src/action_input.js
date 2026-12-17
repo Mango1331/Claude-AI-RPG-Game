@@ -207,7 +207,7 @@ function validatePhase(selection,state,content) {
 // The clerk must be both authorized by the world and recognizable to the player.
 // A private occupation or a hidden person cannot enable a desk shortcut.
 export function registrationClerks(state, content) {
-    if (!hallOf(state, state.scene.at) || membership(state) || rulesetOf(state) < 2) return [];
+    if (!hallOf(state, state.scene.at) || membership(state)) return [];
     return deskStaff(state).filter(id => visibleHere(state, id)
         && [knownRole(state, id), knownHandle(state, content, id)].some(label => DESK_ROLE.test(label)));
 }

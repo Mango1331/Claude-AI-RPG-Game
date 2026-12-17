@@ -145,7 +145,7 @@ function heading(name,extra=''){
 function power(s,vals,attrs){
     if(s.attack)return rawPower(s,attrs,vals);
     const effect=s.effects?.find(e=>['barrier','heal','temp_def','temp_mdef'].includes(e.kind)&&e.stat);
-    if(effect)return effectValue(content,effect,attrs,s.prof,state.ruleset);
+    if(effect)return effectValue(content,effect,attrs,s.prof);
 }
 function influence(values,attrs=state.effective){
     const changed=state.skills.flatMap((s,i)=>{

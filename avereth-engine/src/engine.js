@@ -16,7 +16,7 @@ import { canFight, lineBand } from './party_line.js';
 // re-running a turn from the same state (swipe/regenerate) yields the same results — dice are never rerolled.
 import { Dice, newSeed } from './rng.js';
 import { negotiationRevision, applyEvent, fold } from './state.js';
-import { anchorFor, templateFor, locationByName, weaponFamily, startPlace, itemEffectOf, rulesetOf, rulesetDef, npcTemplate, skillOf } from './content.js';
+import { anchorFor, templateFor, locationByName, weaponFamily, startPlace, itemEffectOf, rulesetOf, rulesetDef, npcTemplate, skillOf, RULESET } from './content.js';
 import { checkProgress, restoration, defineSkill } from './skills.js';
 import { signatureSkill } from './skill_composer.js';
 import { skillCostAmount, passiveTotals, effectiveStats } from './passives.js';
@@ -55,10 +55,10 @@ const TRADE_RE = /\b(?:buy|buys|bought|sell|sells|sold|pay|pays|paid|price|cost|
 
 // ------------------------------------------------------------------------------------------------ campaign start
 /**
- * Initial campaign events from content/campaign_start.json and the First Message's location line. runtime 'v4' starts
- * a Runtime V4 campaign (docs/RUNTIME_V4_PLAN.md): the same start, plus the place tree and the start node.
+ * Initial campaign events from content/campaign_start.json and the First Message's location line: the one campaign
+ * protocol (Runtime V4, path C, Ruleset 2; src/v4/runtime.js campaignSupport) with its place tree and start node.
  */
-export function startCampaign(content, { seed = newSeed(), firstMessage = '', runtime = 'v3', planner, ruleset = content.start.ruleset || 1, xpMultiplier = 1 } = {}) {
+export function startCampaign(content, { seed = newSeed(), firstMessage = '', xpMultiplier = 1 } = {}) {
     const st = content.start;
     const m = /Location:\s*[^\n`]*?\boutside\s+([A-Z][\w' -]*?)\s*,\s*([A-Z][\w' -]*)/.exec(String(firstMessage));
     let loc = m ? locationByName(content, m[1].trim()) : null;
@@ -80,19 +80,18 @@ export function startCampaign(content, { seed = newSeed(), firstMessage = '', ru
     const knowledge = facts.map((f) => ({ who: 'pc', about: f.id, stance: 'knows', source: 'self', ...at }));
     // .277 (decision E1-B): a campaign of the product rules knows at its start only where Alaric is, his start city with
     // its Guild hall and its realm; the world's other places exist and are learned in play (src/v4/domain.js seedPlaces)
-    const v4 = runtime === 'v4' ? seedPlaces(content, loc, startPlace(content, loc), { organic: ruleset >= 2 }) : null;
+    const v4 = seedPlaces(content, loc, startPlace(content, loc), { organic: true });
     return [{
         t: 'campaign.started',
         d: {
             seed: seed >>> 0, minute: at.minute, entities: [pc], location: loc.id, place: startPlace(content, loc),
             facts, knowledge, campaign: content.manifest.id, content_version: content.manifest.version, engine_version: ENGINE_VERSION,
-            // Patch 9A: the rules this campaign plays by, for good (src/content.js rulesetOf)
-            ruleset,
-            // .83: free NPC help in new campaigns; historical start events keep their original policy.
+            // Patch 9A: the rules this campaign plays by (src/content.js rulesetOf)
+            ruleset: RULESET,
+            // .83: free NPC help; formal quests are Guild contracts only
             private_quests: false,
-            // Patch 7.2: a V4 campaign keeps the path it started on (c: the semantic planner, the product path; a: the
-            // interpreter of Runtime V4-A), whatever the setting says later (src/v4/runtime.js campaignPath)
-            ...(v4 ? { runtime: 'v4', ...(planner === true ? {canonical_npc_refs:true} : {}), ...(typeof planner === 'boolean' ? { path: planner ? 'c' : 'a' } : {}), places: v4.places, at: v4.at } : {}),
+            // the campaign protocol (src/v4/runtime.js campaignSupport): Runtime V4, path C (the semantic planner)
+            runtime: 'v4', path: 'c', places: v4.places, at: v4.at,
             // User30 .289 AP6: a personal test's XP factor (setting xpMultiplier) for good, like the path; only when not 1
             ...(testXpFactor(xpMultiplier) !== 1 ? { xp_multiplier: testXpFactor(xpMultiplier) } : {}),
         },
@@ -532,44 +531,21 @@ export function materialise(s, content, dice, emit, id) {
     }
     const training = s.party?.members?.[id]?.combat ? truth(s,id,'occupation').map(f=>String(f.o).replace(/\bbows\b/gi,'bow')) : [];
     const words = [...(e.descriptors || []), e.traits || '', ...training].join(' ');
-    // Patch 9A: a campaign of ruleset 2 builds its people by its own templates; a legacy campaign exactly as before
-    if (rulesetOf(s) >= 2) {
-        const sheet = rulesetTwoPerson(s, content, e, words);
-        // 9C completion (src/skill_composer.js signatureSkill): a trained person of npc_signature_level Levels or more has
-        // one technique of their own, defined before the sheet is set (and so before any fight snapshot), fixed with it:
-        // a later meeting reads the sheet and composes nothing (a trial of an area attack books it on its copy only)
-        const min = content.rules.growth?.development?.npc_signature_level ?? 5;
-        if (sheet.training === 'trained' && (sheet.level || 1) >= min) {
-            const def = signatureSkill(s, content, e, sheet);
-            const d = def ? defineSkill(s, content, def) : null;
-            if (d && !d.errors.length) {
-                d.events.forEach(emit);
-                sheet.skills[def.id] = { prof: 1, pp: 0 };
-                sheet.generated.signature = def.id;
-            }
+    // Patch 9A: a person is built by the ruleset 2 templates
+    const sheet = rulesetTwoPerson(s, content, e, words);
+    // 9C completion (src/skill_composer.js signatureSkill): a trained person of npc_signature_level Levels or more has
+    // one technique of their own, defined before the sheet is set (and so before any fight snapshot), fixed with it:
+    // a later meeting reads the sheet and composes nothing (a trial of an area attack books it on its copy only)
+    const min = content.rules.growth?.development?.npc_signature_level ?? 5;
+    if (sheet.training === 'trained' && (sheet.level || 1) >= min) {
+        const def = signatureSkill(s, content, e, sheet);
+        const d = def ? defineSkill(s, content, def) : null;
+        if (d && !d.errors.length) {
+            d.events.forEach(emit);
+            sheet.skills[def.id] = { prof: 1, pp: 0 };
+            sheet.generated.signature = def.id;
         }
-        emit({ t: 'entity.sheet_set', d: { id, sheet } });
-        return;
     }
-    let tpl = content.templates.get(e.template) || templateFor(content, words) || content.templates.get('commoner');
-    const overrides = {};
-    if (e.level) overrides.level = e.level;
-    if (tpl.gear_from_starter_kit) {
-        // an adventurer's Class follows what the narration shows: a named weapon, else a class word ("archer" = ranger)
-        const byWord = normText(words).split(' ').map((w) => (w === 'archer' ? 'ranger' : w)).find((w) => content.classes.has(w));
-        const cls = content.classes.get(e.class) || content.classes.get(FAMILY_CLASS[weaponFamily(content, words)]) || content.classes.get(byWord) || content.classes.get('warrior');
-        const kit = content.kits[cls.id].map((i) => content.items.get(i));
-        const w = kit.find((i) => i.slot === 'weapon');
-        const a = kit.find((i) => i.slot === 'armor');
-        overrides.class = cls.id;
-        overrides.weapon = { name: w.name, family: w.family, atk: w.atk || 0, matk: w.matk || 0 };
-        overrides.armor = a ? { name: a.name, def: a.def || 0, mdef: a.mdef || 0 } : null;
-        tpl = { ...tpl, skills: cls.skill_pool.slice(0, 2) };
-    }
-    const sheet = humanSheet(tpl, overrides, content);
-    sheet.generated.temperament = tpl.temperament;
-    // kit containers (quiver) fill the inventory: an NPC archer carries real, finite arrows like Alaric
-    if (tpl.gear_from_starter_kit) for (const i of content.kits[overrides.class].map((x) => content.items.get(x))) for (const [item, qty] of Object.entries(i?.contains || {})) sheet.inventory[item] = (sheet.inventory[item] || 0) + qty;
     emit({ t: 'entity.sheet_set', d: { id, sheet } });
 }
 

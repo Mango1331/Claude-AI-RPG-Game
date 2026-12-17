@@ -32,7 +32,6 @@ import {travelPlan} from './routes.js';
 import {roadEvidence,roadWindows} from './road_exposure.js';
 import { hash32, normText, formatClock } from '../util.js';
 import { lineage, placeName, settlementOf, namesKind, sameKinds, kindOf as kindWords, PULSE_REGION, lodgedAt, seeksStronger } from './domain.js';
-import { rulesetOf } from '../content.js';
 import { dayPart, townExposure, headNoun, settlementSize } from './settlement.js';
 import { trueDungeonOf } from './dungeon.js';
 import { livingOf, floorAt, wanderSlot, companiesHere, encounterRoster, slotSay } from './living.js';
@@ -93,7 +92,7 @@ const draw = (s, tag, mod) => parseInt(hash32(`${seedOf(s)}|${s.turn}|${tag}`), 
 /** Is he inside a true Dungeon (past its gate)? The gate itself is the land outside. */
 export const insideDungeon = (s, at = s.scene.at) => { const r = at ? trueDungeonOf(s, at) : null; return !!r && r !== at; };
 /** Does PULSE govern this campaign's story turns (the planner path of ruleset 2)? */
-export const pulseCampaign = (s, envx) => !!envx?.c && rulesetOf(s) >= 2;
+export const pulseCampaign = (s, envx) => !!envx?.c;
 
 /** The threats still here (Patch 5's rule): living creatures that are a threat, the scene's threats; his company not. */
 export function heldThreats(s, go = null) {

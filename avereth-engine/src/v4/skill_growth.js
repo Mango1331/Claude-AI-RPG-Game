@@ -23,7 +23,7 @@
 //              growth.decided, decision.closed
 //
 // Nothing here calls an LLM or a die; a reload, a swipe or a replay reads the booked events.
-import { rulesetOf, skillOf } from '../content.js';
+import { skillOf } from '../content.js';
 import { applyEvent } from '../state.js';
 import { clone, hash32 } from '../util.js';
 import { defineSkill, learnSkill, skillFightQualifies, skillDefErrors, rankBar } from '../skills.js';
@@ -44,7 +44,7 @@ function after(state, events) {
     return s;
 }
 const evidenceOf = (state) => growthOf(state).evidence || {};
-const safe = (s) => rulesetOf(s) >= 2 && !s.encounter && !(s.pending_combat || []).length && s.entities?.pc?.status !== 'dead';
+const safe = (s) => !s.encounter && !(s.pending_combat || []).length && s.entities?.pc?.status !== 'dead';
 
 /** His open offers of a development of any kind (a Passive, a Skill), oldest first. */
 export const developmentOffers = (state) => (state.decisions || []).filter((d) => d.kind === 'passive' || d.kind === 'skill');
@@ -59,7 +59,7 @@ export const offerRoom = (state, content) => Math.max(0, (D(content).max_offers 
  * real challenge (proficiency.award.challenge), one he died in or ran from, or in a legacy campaign.
  */
 export function developmentEvents(state, content, enc) {
-    if (rulesetOf(state) < 2 || !enc?.pp) return [];
+    if (!enc?.pp) return [];
     const sheet = state.entities.pc.sheet;
     const fixed = enc.combatants.pc.fixed.actions || {};
     const g = growthOf(state);
@@ -109,7 +109,6 @@ export function combination(state, content, pair) {
  * for another). Each one's step is composable now and makes a technique he does not have yet.
  */
 export function skillEvidence(state, content) {
-    if (rulesetOf(state) < 2) return [];
     const r = D(content);
     const sheet = state.entities.pc.sheet;
     const g = growthOf(state);
@@ -268,7 +267,6 @@ function offerOf(s, ref) {
  */
 export function acceptSkill(s, content, ref) {
     const no = (why) => ({ refuse: why, line: `NO NEW SKILL — ${why}. Nothing changes: his Skills stay as they are.` });
-    if (rulesetOf(s) < 2) return no('Skills develop under the three-class rules');
     const offer = offerOf(s, ref);
     if (!offer) return no(skillOffers(s).length ? `which of the offered Skills: ${skillOffers(s).map((d) => `${d.skill.name} (${d.id})`).join(' or ')}` : 'no Skill is offered to him');
     if (inFight(s)) return no('not in a fight: he decides on it once the fight is over');

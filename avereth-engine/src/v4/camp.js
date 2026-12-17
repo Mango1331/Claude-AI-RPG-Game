@@ -1,4 +1,3 @@
-import { rulesetOf } from '../content.js';
 import { trailingNumber } from '../economy.js';
 import { itemProfile } from './items.js';
 import { normText } from '../util.js';
@@ -24,7 +23,7 @@ export function looksDownOnCamp(s) {
 }
 
 export function campInspection(s, text) {
-    if (!text || rulesetOf(s) < 2 || s.encounter || !LOOK.test(text) || /\b(?:if|would|might|should|don't|do not|look for (?:a|another)|search for (?:a|another))\b/i.test(text)) return null;
+    if (!text || s.encounter || !LOOK.test(text) || /\b(?:if|would|might|should|don't|do not|look for (?:a|another)|search for (?:a|another))\b/i.test(text)) return null;
     const place = s.places?.[s.scene.at];
     if (!place || !['site','wilderness'].includes(place.kind)) return null;
     const facts = Object.values(s.facts || {}).filter(f => f.s === place.id && !f.until && f.visibility !== 'private');

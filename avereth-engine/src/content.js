@@ -95,18 +95,16 @@ export function indexContent(pack) {
     return c;
 }
 
-// .83: fixed by campaign.started; missing means an unchanged historical campaign.
-export const privateQuestsOf = state => state?.meta?.private_quests !== false;
-export const questVisible = (state, q) => privateQuestsOf(state) || q.kind === 'guild_contract' || (!q.kind && !!q.rank);
+// .305: private quests are retired; only Guild contracts (and ranked quests) are formal quests.
+export const questVisible = (state, q) => q.kind === 'guild_contract' || (!q.kind && !!q.rank);
 
 /**
- * Patch 9A: the rules a campaign plays by, fixed when it starts (campaign.started ruleset, content/campaign_start.json
- * rulesets). A campaign started before Patch 9A has no ruleset and keeps the legacy one for good: its five Base Classes,
- * its NPC templates and its texts. A newer content never moves a running campaign onto other rules.
+ * Patch 9A: the rules a campaign plays by (campaign.started ruleset, content/campaign_start.json rulesets). Since .305
+ * every campaign plays Ruleset 2 (the three-class rules); the content still keys its data by ruleset.
  */
-export const LEGACY_RULESET = 1;
-export function rulesetOf(state) {
-    return Number(state?.meta?.ruleset) || LEGACY_RULESET;
+export const RULESET = 2;
+export function rulesetOf() {
+    return RULESET;
 }
 
 /** 4.3.0-c.6.6.53: the starter kit Alaric is given at creation by a campaign's ruleset (gear.json ruleset_kits), else the class's. */
@@ -117,7 +115,7 @@ export function kitOf(content, classId, ruleset) {
 /** The ruleset's definition (its starting classes, whether a weapon brings its own attack). */
 export function rulesetDef(content, ruleset) {
     const sets = content.start.rulesets || {};
-    return sets[String(ruleset)] || sets[String(LEGACY_RULESET)] || { classes: [...content.classes.keys()], weapon_attacks: false };
+    return sets[String(ruleset)] || sets[String(RULESET)];
 }
 
 /**

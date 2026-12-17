@@ -168,19 +168,24 @@ test('an edited reply needs its own extraction; a reload resumes pending work', 
     assert.equal(pendingExtraction(g.chat), id, 'index.js restarts it after a reload');
 });
 
-test('a fight in a V4 campaign: an attack goes to the V3 combat engine; a committed attacker opens the fight exactly as in V3', async () => {
+test('a fight in a V4 campaign: his attack opens it, his next attack goes to the combat engine with no model call', async () => {
     const g = await created();
     await g.player('*i walk down into the cellar*', [{ seq: 1, type: 'go', to: { new: 'cellar' }, quote: 'i walk down into the cellar' }]);
-    const r1 = await g.reply('Two rats rush at him from the dark.', fill({ expected: { 1: { arrived: true, at: { new: { name: 'cellar', kind: 'site', parent: 'loc.redmarch' } } } }, deltas: [
+    const r1 = await g.reply('Two rats squeak in the dark.', fill({ expected: { 1: { arrived: true, at: { new: { name: 'cellar', kind: 'site', parent: 'loc.redmarch' } } } }, deltas: [
         { seq: 1, type: 'arrive', at: { new: { name: 'cellar', kind: 'site', parent: 'loc.redmarch' } } },
-        { seq: 2, type: 'creature.new', ref: 'cellar rat', species: 'rat', anchor: 'rat', desc: ['grey'], count: 2, present: true, band: 'SHORT' },
-        { seq: 3, type: 'hostile', by: ['cellar rat'], scope: 'all' },
+        { seq: 2, type: 'creature.new', ref: 'cellar rat', species: 'rat', anchor: 'rat', desc: ['grey'], count: 2, present: true, band: 'ENGAGED' },
     ] }));
     assert.equal(r1.record.extraction.status, 'applied');
+    // .305: Ruleset 2 opens a fight by an authorized attacker (PULSE) or by his own attack, never by the story's word alone
+    const rat = Object.values(g.state().entities).find((e) => e.kind === 'creature' && g.state().scene.present.includes(e.id));
+    const w0 = content.classes.get('warrior');
+    await g.player('*i strike at the nearest rat*', [{ seq: 1, type: 'use_skill', skill: w0.basic_attack, target: rat.id, quote: 'i strike at the nearest rat' }]);
     let s = g.state();
     assert.ok(s.encounter, 'the fight is open');
     assert.equal(Object.values(s.encounter.combatants).filter((c) => c.id !== 'pc').length, 2, 'two individual rats, no group creature');
-    assert.match(g.chat[r1.id].extra.display_text, /COMBAT START/);
+    await g.reply('He strikes; the rats squeal and turn on him.', fill({ expected: {}, deltas: [] }));
+    s = g.state();
+    assert.ok(s.encounter, 'the fight goes on');
     // the player's attack is resolved by the V3 engine: no interpreter call
     const interprets = g.calls.filter((c) => c.purpose === 'interpret').length;
     const target = s.encounter.combatants[s.encounter.order.find((id) => id !== 'pc')].label;

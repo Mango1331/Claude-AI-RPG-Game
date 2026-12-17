@@ -14,7 +14,6 @@ import { localTradePanel, tradeLocalOf, untoldTrade } from './counter.js';
 import { guildRoutine, localGuildPanel, readArrivalBoard } from './guild_routine.js';
 import { nativeAction } from './native_actions.js';
 import { localApproach } from './travel_continuation.js';
-import { worldVocab } from './extract.js';
 // Runtime V4 on a chat transcript (docs/RUNTIME_V4_PLAN.md §3): the host side of a V4 campaign. The same message
 // records as V3 (src/host.js): the events of a player message on that message, the events of a reply on its swipe. The
 // LLM calls are the host's; this module gets them as an injected function, so the whole flow runs in the Node tests
@@ -68,7 +67,7 @@ import { crowdCount, personWords, bystanderEvents } from './settlement.js';
 import { combatChronicle, chronicleLine } from './combat_truth.js';
 import { combatNarration, combatCue, localCombatPanel, localTurnEnd, combatClock, worldLines, untoldRounds, untoldGrants, grantSnapshot, commentRequest, commentText, proseTail, DIRECTOR_VERSION, COMMENT_TIMEOUT_MS } from './combat_director.js';
 import { specialTurn, panelTurn } from './turn_kind.js';
-import { skillOf, rulesetOf } from '../content.js';
+import { skillOf } from '../content.js';
 import { incompleteOf } from './reply_hints.js';
 
 export const RECORD_V4 = 3;
@@ -97,35 +96,21 @@ export function campaignRuntime(chat) {
 }
 
 /**
- * Architecture patch B1 (.130): the one campaign protocol this build continues, read from the campaign's own
- * campaign.started record (the reducer keeps only part of it in state.meta): Runtime V4, path C, Ruleset 2, no formal
- * private quests, a readable start build without the retired F switches (FLAGLESS_SINCE), and since package C a start
- * build from CONTRACT_SINCE on (the .126 configuration B1 still continued holds creatures of the earlier reading). Anything
- * else is refused before any new step; no migration, no new field.
+ * The minimum start build of a continued campaign. .305 (code consolidation, pre-beta decision: no save migration) is a
+ * clean campaign restart: it plays only the one protocol (Runtime V4, path C, Ruleset 2, no formal private quests), and
+ * an earlier campaign is refused, never silently reinterpreted.
  */
-export const FLAGLESS_SINCE = '4.3.0-c.6.6.130';
-/**
- * Package C (.132): the first build of the population and age contract of creatures (src/v4/population.js). It is the
- * minimum start build of a continued campaign: an earlier campaign holds creatures and hunts of the earlier reading
- * (membership by name, only inside the level window) and is refused, never silently reinterpreted.
- */
-export const CONTRACT_SINCE = '4.3.0-c.6.6.132';
+export const CONTRACT_SINCE = '4.3.0-c.6.6.305';
 
 /** null when the chat holds no campaign yet or a supported one; else why not, and the notice the host shows. */
 export function campaignSupport(chat) {
     const d = campaignStart(chat);
     if (!d) return null;
     const build = parseBuild(d.engine_version);
-    const flags = ['f_progression', 'f_balance', 'starter_aoe'];
-    const set = flags.filter((k) => d[k] === true);
-    const why = (d.runtime || 'v3') !== 'v4' ? 'it was started on Runtime V3'
-        : d.path !== 'c' ? `it plays ${d.path === 'a' ? 'the retired path A (interpreter)' : 'no pinned planner path'}`
-            : d.ruleset !== 2 ? `it plays Ruleset ${d.ruleset ?? 1}`
-                : d.private_quests !== false ? 'it was started with formal private quests'
-                    : !build ? 'its start build is missing or unreadable'
-                        : set.length || compareBuilds(build, parseBuild(FLAGLESS_SINCE)) < 0 ? 'it was started with an older F rule configuration'
-                            : compareBuilds(build, parseBuild(CONTRACT_SINCE)) < 0 ? `it was started before the population and age contract of build ${CONTRACT_SINCE}`
-                                : null;
+    const why = !build ? 'its start build is missing or unreadable'
+        : compareBuilds(build, parseBuild(CONTRACT_SINCE)) < 0 ? `it was started before build ${CONTRACT_SINCE} (the consolidated campaign protocol)`
+            : (d.runtime !== 'v4' || d.path !== 'c' || d.ruleset !== 2 || d.private_quests !== false) ? 'it plays another campaign protocol'
+                : null;
     if (!why) return null;
     return {
         reason: why,
@@ -309,7 +294,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     const reuse = previous?.plan && previous.interp?.commands ? {travel_frame:previous.plan.travel_frame, hud_binding:previous.plan.hud_binding || priorBinding?.hud_binding, hud_normalized:previous.plan.hud_normalized || priorBinding?.hud_normalized, commands: previous.interp.commands, failed: false, error: null, ms: 0, repaired: !!previous.interp.repaired, raw: previous.plan.raw || [], calls: previous.plan.llm, recovery: previous.plan.recovery || null } : null;
     const moveHints = commands => {
         const hints = ineffectiveMoves(before, ctx, commands);
-        if (actionInput || ctx.fight || rulesetOf(before)<2) return hints;
+        if (actionInput || ctx.fight) return hints;
         const missing = !commands.length;
         const localOnly = commands.length === 1 && commands[0].type === 'go' && commands[0].to?.scene;
         if ((missing || (localOnly && !knownRouteTarget(before,commands[0].to.scene).length)) && explicitJourneyClause(msg.mes))
@@ -318,7 +303,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     };
     const pl = reuse || await planMessage(llm, content, ctx, msg.mes, { recent, isCurrent, moveHints });
     if (!reuse && !pl.failed && !ctx.fight && !actionInput && pl.commands?.length === 0 &&
-        (!pl.travel_frame || pl.travel_frame === 'local') && rulesetOf(before) >= 2) {
+        (!pl.travel_frame || pl.travel_frame === 'local')) {
         const go = localApproach(before,msg.mes,p >= 0 ? chat[p].mes : '');
         if (go) pl.commands = [go];
     }
@@ -429,7 +414,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     // The request is informational: route it through the normal board command, including booking and reuse.
     const boardRead = implicitBoardRead(before, guarded.kept, msg.mes);
     if (boardRead) guarded.kept = [...guarded.kept.filter(x => x.seq !== boardRead.seq), boardRead].sort((a,b) => a.seq-b.seq);
-    const m = mapPlan(guarded.kept, ctx, content, msg.mes, before,{hudSeqs:hud?.bound || [],orderedTurn:!actionInput && rulesetOf(before)>=2});
+    const m = mapPlan(guarded.kept, ctx, content, msg.mes, before,{hudSeqs:hud?.bound || [],orderedTurn:!actionInput});
     if(hud){
         const valid=validateActionSelection(actionInput.selection,before,content);
         if(!valid.ok)return actionRefused(inputHash,valid.reason,{plan,interp});
@@ -760,7 +745,7 @@ export function boardFor(state, content, commands, { c = false } = {}) {
  * @param s the state after this turn's engine steps (a registration in the same message counts)
  */
 export function arrivalBoard(s, content, outcome) {
-    if (!outcome || rulesetOf(s) < 2) return null;
+    if (!outcome) return null;
     const rank = membership(s)?.rank || 'Novice';
     const here = hallOf(s, s.scene.at);
     const gos = outcome.auth?.gos || [];
@@ -930,12 +915,12 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         const management = /^#party\s+(invite|tactic|wait|follow|remove|disband|accept|pay|help)(?:\s+(.+))?$/i.exec(msg.mes.trim());
         // User29 P06: a request for help in this fight is a party act in a fight too (his Turn there, as a tactical request)
         const partyMode = before.mode==='story' || (before.mode==='combat' && ['tactic','help'].includes(management?.[1].toLowerCase()));
-        const native = management && !actionInput && partyMode && rulesetOf(before)>=2
+        const native = management && !actionInput && partyMode
             ? await nativePartyControl(before,content,{act:management[1].toLowerCase(),ref:management[2]?.trim(),source:msg.mes,revision:actionPrefix(chat,u)},
                 messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}),current)
-            : !actionInput && (ir.intent?.kind === 'command' || /^#field\b/i.test(msg.mes.trim())) && before.mode === 'story' && rulesetOf(before) >= 2
+            : !actionInput && (ir.intent?.kind === 'command' || /^#field\b/i.test(msg.mes.trim())) && before.mode === 'story'
             ? nativeAction(before,content,msg.mes,u,{hintSlot:settings.hintSlot !== false}) : null;
-        const dest = !actionInput && before.mode==='story' && rulesetOf(before)>=2 && /^#go\s+(\S+)$/i.exec(msg.mes.trim());
+        const dest = !actionInput && before.mode==='story' && /^#go\s+(\S+)$/i.exec(msg.mes.trim());
         if (dest) {
             // D4 (UI-1): every allowed known destination of "Wege & Ziele" by its id, also one the panel folds under
             // "Mehr", with the step form of its option (outside a Dungeon its gate, at the gate going in); the GO handler
@@ -1291,11 +1276,10 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
     if (granted.length) actions += `\nENGINE GRANTED THIS TURN${since ? ` OR ${since} SINCE THE LAST REPLY` : ''} (the engine created these; already in Alaric's pack or with the one it names, not lying in the scene): ${granted.map((g) => `${g.qty > 1 ? `${g.qty}× ` : ''}${g.name} (${g.ids.join(', ')})${g.gone ? ' — used up or handed on since' : ''}`).join('; ')}. The reply showing them is no new find: write no object line for them; if you do write one for such a thing, give its id as same_as. Other, additional things the reply shows are reported as usual, without same_as.`;
     const gone = traded.gone.map((x) => state.objects?.[x]).filter(Boolean);
     if (gone.length || traded.coin.length) actions += `\nLOCAL TRADE SINCE THE LAST REPLY (booked by the engine with a receipt, already in effect)${gone.length ? `: Alaric no longer has ${gone.map((o) => `${(o.qty ?? 1) > 1 ? `${o.qty}× ` : ''}${o.name} (${o.id}, now with ${entityLabel(state, o.holder?.entity) || 'its buyer'})`).join('; ')}` : ''}${traded.coin.length ? `; coin already booked: ${traded.coin.map((c) => `${c.delta > 0 ? '+' : '−'}${Math.abs(c.delta)} gold (${String(c.why || '').slice(0, 60)})`).join(', ')}` : ''}. The reply telling this trade books nothing again: no object line for these things (if you write one, give its id as same_as), no coin line for this coin.`;
-    // Handel Stufe 3 (R5): a buy or sell step of a turn recorded before .304 asks no answer any more (nothing books from the reply)
-    const expectedKeys = Object.fromEntries(Object.entries(o.expected_keys || {}).filter(([, t]) => t !== 'buy' && t !== 'sell'));
-    const vocab = worldVocab(content.deltaVocab, state);
+    const expectedKeys = o.expected_keys || {};
+    const vocab = content.deltaVocab;
     const req = extractorRequest(vocab, { catalog: cat.text, actions, player, expectedKeys, reply: msg.mes });
-    return { ...req, vocab, hash: r.text_hash, expectedKeys, state, startScene: state.scene.at, sceneRequired: (state.meta?.ruleset || 1) >= 2 && !!(o.c || o.auth?.c), ids: { places: cat.places, quests: cat.quests, objects: cat.objects }, catalog: cat.text, actions, player };
+    return { ...req, vocab, hash: r.text_hash, expectedKeys, state, startScene: state.scene.at, sceneRequired: !!(o.c || o.auth?.c), ids: { places: cat.places, quests: cat.quests, objects: cat.objects }, catalog: cat.text, actions, player };
 }
 
 /**
@@ -1457,14 +1441,7 @@ function replyWorld(chat, id, content, state, answer, { ms = null, repaired = fa
     const planned = rec(player)?.events?.findLast((e) => e.t === 'cmd.interpreted')?.d?.commands || [];
     // T2 (Mechanikrunde, ENT-421): the bands the engine booked with his message (his step, his approach): the reply tells them
     const booked = (rec(player)?.events || []).filter((e) => e.t === 'scene.position').map((e) => ({ id: e.d.id, band: e.d.band }));
-    // A reply (also a regenerated one) still belongs to the contract of
-    // its booked player turn. The next newly planned turn uses the atlas.
-    const legacyMap=/^plan-c0\./.test(rec(player)?.plan?.version || '');
-    // Older active contracts may have established a destination solely
-    // through the title and hunting ground. Only look back for such a claim.
-    const oldQuest=q=>chat.slice(0,id).some(m=>activeMessage(m) && /^plan-c0\./.test(rec(m)?.plan?.version || '')
-        && messageEvents(m).some(e=>e.t==='quest.created' && e.d.quest?.id===q.id));
-    return replyTurnV4(state, content, answer, { legacyMap, oldQuest, msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, booked, untold: untoldOf(chat, id), untoldTrade: untoldTradeOf(chat, id), untoldFightMin: untoldFightMin(chat, id), chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
+    return replyTurnV4(state, content, answer, { msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, booked, untold: untoldOf(chat, id), untoldTrade: untoldTradeOf(chat, id), untoldFightMin: untoldFightMin(chat, id), chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
 }
 
 /**

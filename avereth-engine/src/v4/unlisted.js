@@ -35,7 +35,7 @@ import { sameGoods, keyWords } from './trade.js';
 import { itemTraits, freeObjectId } from './items.js';
 import { LOOT_WORDS, lootedHere } from './loot.js';
 import { looksDownOnCamp } from './camp.js';
-import { speciesAnchor, templateFor, rulesetOf, skillOf } from '../content.js';
+import { RULESET, speciesAnchor, templateFor, skillOf } from '../content.js';
 
 export const UNLISTED_KINDS = Object.freeze(['person', 'creature', 'object', 'place']);
 
@@ -156,8 +156,7 @@ function personEvents(s, content, u) {
     const proper = /^\p{Lu}/u.test(words) && !/^(?:the|a|an)\s/i.test(u.name.trim()) ? words.slice(0, 60) : null;
     const what = normText(words).slice(0, 40);
     const id = freeEntityId(s, 'npc', proper || what);
-    const r = rulesetOf(s);
-    const template = (r >= 2 ? templateFor(content, what, r) : templateFor(content, what))?.id || 'commoner';
+    const template = templateFor(content, what, RULESET)?.id || 'commoner';
     // Arch-Paket 2 (§13.5): the home of a place-bound role met here (place_refs.js placeBoundHome, as World's person.new)
     const home = proper ? null : placeBoundHome(s, what, s.scene.at);
     const entity = { id, kind: 'npc', name: proper, ...(proper ? { known_name: proper } : {}), descriptors: proper ? [] : [what], traits: '', status: 'alive',
@@ -292,7 +291,7 @@ export function unlistedDecision(s, content, c, { recent = '' } = {}) {
 export function withUnlisted(h, envx = {}) {
     if (!h || !envx.c) return h;
     return (s, content, c, ctx, emit, env) => {
-        const d = rulesetOf(s) >= 2 && !(ctx.auth?.gos || []).length ? unlistedDecision(s, content, c, { recent: env?.recent || '' }) : null;
+        const d = !(ctx.auth?.gos || []).length ? unlistedDecision(s, content, c, { recent: env?.recent || '' }) : null;
         if (!d) return h(s, content, c, ctx, emit, env);
         if (d.result) return d.result;
         for (const e of d.events || []) emit(e);
@@ -307,7 +306,7 @@ export function withUnlisted(h, envx = {}) {
  * before the turn and the intent on the one he means; null: as before.
  */
 export function unlistedIntent(s, content, intent, { recent = '' } = {}) {
-    if (intent?.kind !== 'no_target' || !intent.unlisted || s.encounter || rulesetOf(s) < 2) return null;
+    if (intent?.kind !== 'no_target' || !intent.unlisted || s.encounter) return null;
     const { id = null, ...field } = intent.unlisted;
     const c = { type: 'use_skill', target: id || { new: field.name }, unlisted: field, quote: intent.quote || null };
     const d = unlistedDecision(s, content, c, { recent });

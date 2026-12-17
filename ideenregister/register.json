@@ -11195,7 +11195,7 @@
     "durch": "Nutzer (User21/.277, 30.11.2026)",
     "hinweis": "User21 UI-01b/04/05/09/10, E4-C; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); .279 K4 umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "9A-HUD, Action-HUD .201–.209, .263-Skillanzeige. .277 (K2): Ortsarten, kompakte Dungeonziele mit Details, Charakterreiter ohne Doppelungen mit aufklappbaren Skills, Verteilfläche entfernt (#assign bleibt), Kampfabschluss nur PC-Fortschritt, alte Charakter-/Party-HUDs standardmäßig ausgeblendet (Einstellung zum Wiedereinblenden). .279 (K4, U4): Kampflinie im Kampf-HUD (breit Linie mit Bändern, Stapeln und Bewegung seit seiner letzten Aktion, schmal Liste; Markierung von Ziel und Reichweite), alle Bänder aus lineBand; „Taktik anfragen“ im Aktionsentwurf. P03 (.290) – Bestehendes HUD mit Bewegungsbezug, Richtung und Bandwahl. Kampfansicht, Vorschau und gebuchte Abläufe für die künftige Bühne vorbereitet.",
+   "besitzstand": "9A-HUD, Action-HUD .201–.209, .263-Skillanzeige. .277 (K2): Ortsarten, kompakte Dungeonziele mit Details, Charakterreiter ohne Doppelungen mit aufklappbaren Skills, Verteilfläche entfernt (#assign bleibt), Kampfabschluss nur PC-Fortschritt, alte Charakter-/Party-HUDs standardmäßig ausgeblendet (Einstellung zum Wiedereinblenden). .279 (K4, U4): Kampflinie im Kampf-HUD (breit Linie mit Bändern, Stapeln und Bewegung seit seiner letzten Aktion, schmal Liste; Markierung von Ziel und Reichweite), alle Bänder aus lineBand; „Taktik anfragen“ im Aktionsentwurf. P03 (.290) – Bestehendes HUD mit Bewegungsbezug, Richtung und Bandwahl. Kampfansicht, Vorschau und gebuchte Abläufe für die künftige Bühne vorbereitet. Ab .307 sind Kampfkommentare in Chat und Bühne so hell wie die Erzählung (U35-05).",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -11217,7 +11217,8 @@
     "ENT-467",
     "ENT-468",
     "ENT-472",
-    "ENT-473"
+    "ENT-473",
+    "ENT-509"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11322,6 +11323,10 @@
     [
      "Bühne IV · Komponenten und 21 Rezepte",
      "recherche/AVERETH_UI_EXPERIMENT_IV/BAUKASTEN.md"
+    ],
+    [
+     "Renderingarchitektur auf A0 · .307",
+     "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md"
     ]
    ],
    "quellen_d": "K05, Q5, 141#88–101, U01–U18",
@@ -11393,7 +11398,7 @@
     "durch": "Nutzer",
     "hinweis": ""
    },
-   "besitzstand": "Boardkarten/Etage .157, Zugkarte D5 .272, Korrekturen .276; Tod in Ergebnis- und Statuszeile; keine kostenlose Rettung. Bei Tod zeigt die Bühne einen Abschied mit Chronik und Rückweg zum ST-Chat. Kampf und Rast entfallen.",
+   "besitzstand": "Boardkarten/Etage .157, Zugkarte D5 .272, Korrekturen .276; Tod in Ergebnis- und Statuszeile; keine kostenlose Rettung. Bei Tod zeigt die Bühne einen Abschied mit Chronik und Rückweg zum ST-Chat. Kampf und Rast entfallen. Ab .307 zeigt der Sieg die gebuchten PP der benutzten Fähigkeiten einschließlich Rangwechsel und Restpunkten. Beim Tod öffnet sich die Chronik im Heldenatelier (U35-07 und 09).",
    "rest": "Besondere Hinweise zu Swipe und Regenerate nach Spielende bleiben offen.",
    "bedingung": "",
    "leitplanke": "kein Knopf ohne echte Funktion",
@@ -11404,7 +11409,8 @@
    "siehe": [
     "UI-31",
     "ENT-474",
-    "ENT-490"
+    "ENT-490",
+    "ENT-509"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11459,6 +11465,10 @@
     [
      "Feinschliff I · Produktprüfung und Pflege .294",
      "recherche/AVERETH_FEINSCHLIFF_I/README.md"
+    ],
+    [
+     "Renderingarchitektur auf A0 · .307",
+     "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md"
     ]
    ],
    "quellen_d": "K04",
@@ -12366,7 +12376,7 @@
     "durch": "Nutzer (15.12.2026)",
     "hinweis": "ENT-486 und ENT-488 bestätigen die Übernahme der Bühne mit Handel und die Integration des Gesamtatlas auf A0."
    },
-   "besitzstand": "Bekannte Orte, Verbindungen und beobachtete Wege im Ortsbuch. Auf A0 ab .292 zusätzlich geografischer Atlas mit Kartenpfad, Filter, Standort, Auftragsmarkern und bekannten Eskortenstrecken. Lokale Favoriten und Kartenansicht beim Wiederöffnen am selben Ort. Der Stern führt zum bekannten Eintrag. Ab .306 auf A0 sind Atlas und Ortsbuch eine Oberfläche. Regionen und Viertel zeigen ihre räumlichen Nachbarn. Reiseentwurf, Questziele und Dungeonpläne bleiben auf der Karte erreichbar.",
+   "besitzstand": "Bekannte Orte, Verbindungen und beobachtete Wege im Ortsbuch. Auf A0 ab .292 zusätzlich geografischer Atlas mit Kartenpfad, Filter, Standort, Auftragsmarkern und bekannten Eskortenstrecken. Lokale Favoriten und Kartenansicht beim Wiederöffnen am selben Ort. Der Stern führt zum bekannten Eintrag. Ab .306 auf A0 sind Atlas und Ortsbuch eine Oberfläche. Regionen und Viertel zeigen ihre räumlichen Nachbarn. Reiseentwurf, Questziele und Dungeonpläne bleiben auf der Karte erreichbar. Ab .307 bleibt die Reiseansicht über das Streamende hinweg bis zur bestätigten Übergabe erhalten. Die Kompassblende zeigt auch einen tatsächlichen Zwischenhalt (U35-06).",
    "rest": "",
    "bedingung": "",
    "leitplanke": "keine erfundene Geometrie, keine unbekannten Orte",
@@ -12381,7 +12391,8 @@
     "WELT-33",
     "ENT-488",
     "ENT-490",
-    "ENT-508"
+    "ENT-508",
+    "ENT-509"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12439,6 +12450,10 @@
     [
      "Atlas IV auf A0 · .306",
      "recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/INTEGRATION_306.md"
+    ],
+    [
+     "Renderingarchitektur auf A0 · .307",
+     "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md"
     ]
    ],
    "nutzen": "Bekannte Siedlungen, Orte und tatsächlich bekannte Verbindungen außerhalb von Dungeons; bessere Orientierung und Reiseentwürfe, keine erfundene Geometrie oder Offenlegung unbekannter Orte.",
@@ -12654,7 +12669,7 @@
     "durch": "Nutzer (Freigabe nach Sichtung und GPT-Review)",
     "hinweis": "Produktübernahme .293, ENT-489."
    },
-   "besitzstand": "Mehrere Slots als Gesamtplan mit Einzelrücknahme und gemeinsamer Engine-Prüfung am aktuellen Bestand.",
+   "besitzstand": "Mehrere Slots als Gesamtplan mit Einzelrücknahme und gemeinsamer Engine-Prüfung am aktuellen Bestand. Ab .307 steht im Chat die gebuchte Ausrüstungsänderung. Der technische Befehl und sein Hash bleiben erhalten (U35-04).",
    "rest": "",
    "bedingung": "",
    "leitplanke": "Die vorhandenen Formeln verwenden. Keine Spielbuchungen durch die Vorschau, keine Teilbuchungen und keine automatische Übernahme beim Verlassen.",
@@ -12666,7 +12681,8 @@
     "ENT-158",
     "UI-31",
     "ENT-487",
-    "ENT-489"
+    "ENT-489",
+    "ENT-509"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12711,6 +12727,10 @@
     [
      "Produktintegration des Heldenateliers auf A0 · .293",
      "recherche/AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md"
+    ],
+    [
+     "Renderingarchitektur auf A0 · .307",
+     "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md"
     ]
    ],
    "nutzen": "Verständlicher Vergleich von getragenen und verfügbaren Gegenständen, vorhandenen Werten und relevanten Auswirkungen; keine zweite Berechnung der Spielmechanik.",
@@ -13607,7 +13627,9 @@
    "spielerwunsch": "",
    "forschung": "–",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-509"
+   ],
    "klassifikation": "",
    "kennungen": [],
    "aliase": [
@@ -13617,10 +13639,14 @@
     [
      "Bericht D §3 (TECH-12)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess"
+    ],
+    [
+     "Wiedergabe ohne SillyTavern",
+     "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/galerie/README.md"
     ]
    ],
    "quellen_d": "B261",
-   "beobachtung": ""
+   "beobachtung": "Zur Bühne .307 existiert eine hostunabhängige HTML-Sichtung mit Szenenwiedergabe. Eingabe, Chatrevisionen und Speicheranbindung des Produkts verwenden weiterhin SillyTavern. Eine eigenständige App bleibt Zukunftsperspektive."
   },
   {
    "id": "TECH-13",
@@ -16275,11 +16301,11 @@
    "entscheidung": {
     "stand": "zurückgestellt",
     "durch": "Nutzer (GPT-Designdiskussion, 17.12.2026)",
-    "hinweis": "Als langfristige Zukunftsidee sichern; keine Forschung, Implementierung oder konkrete Schlachtenarchitektur freigegeben."
+    "hinweis": "Langfristige Idee. Der spätere Renderingauftrag umfasst eine synthetische Darstellungsprobe. Spielmechanik, Schwellen und konkrete Schlachtenarchitektur bleiben offen."
    },
    "besitzstand": "",
    "rest": "Ergebnisoffene Untersuchung skalierbarer Gefechte: taktischer Atlas mit Einheiten-Icons und Fernangriffsanimationen; Formationsdiorama mit repräsentativen Figuren; Zonenbühne mit Flanken, Zentrum und Reserve; dynamischer Wechsel zwischen taktischer Übersicht und persönlicher Spielbühne (GPT-Favorit); strategische Schlachten und Belagerungen über Welt-PULSE. Formationen, Moral, Rückzug, Gruppenbefehle und Schlachtenfortschritt sind mögliche zusätzliche Mechaniken.",
-   "beobachtung": "Nutzer erwartet Darstellungsprobleme der normalen Bühne ab etwa zehn Beteiligten; das ist eine Einschätzung, keine gemessene Leistungsgrenze. Größenklassen und Darstellungswechsel sind Diskussionsvarianten, keine festgelegten Schwellen.",
+   "beobachtung": "Nutzer erwartet Darstellungsprobleme der normalen Bühne ab etwa zehn Beteiligten; das ist eine Einschätzung, keine gemessene Leistungsgrenze. Größenklassen und Darstellungswechsel sind Diskussionsvarianten, keine festgelegten Schwellen. Das Labor zur Bühne .307 vergleicht bis zu 600 synthetische Elemente. Vorgerasterte Reihen entlasten die Übersicht im Softwareversuch. Daraus folgt keine Grenze für echte Gefechte.",
    "bedingung": "Langfristig nach stabiler Kampf-, Ausrüstungs- und NPC-KI-Entwicklung; gesonderter Forschungsauftrag und Nutzerfreigabe nötig.",
    "leitplanke": "Persönliches RPG erhalten, Teilnahme freiwillig. Möglichst gemeinsame Engine für Fähigkeiten, Schaden, Ressourcen und Ausrüstung; keine parallele Wahrheitsbank oder Vollsimulation jedes Kämpfers als Voraussetzung. Darstellung und adaptive Narration aus bestätigten Ergebnissen; Weltwahrheit und Spielerwissen trennen.",
    "einwaende": [],
@@ -16291,7 +16317,8 @@
     "WELT-34",
     "UI-31",
     "ENT-488",
-    "PROG-15"
+    "PROG-15",
+    "ENT-509"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16300,6 +16327,10 @@
     [
      "Nutzer-GPT-Designdiskussion vom 17.12.2026",
      "recherche/DISKUSSION_USER_GPT_FELDSCHLACHTEN_20261217.md"
+    ],
+    [
+     "Formationslabor zum Renderingvergleich",
+     "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/labor/README.md"
     ]
    ]
   },
@@ -16464,16 +16495,16 @@
    "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
-    "durch": "Nutzer (15.12.2026)",
-    "hinweis": "ENT-486, ENT-488, ENT-489 und ENT-490 dokumentieren Bühne mit Handel, Atlas, Heldenatelier und Pflege."
+    "durch": "Nutzer (15.–17.12.2026)",
+    "hinweis": "ENT-486, ENT-488, ENT-489 und ENT-490 dokumentieren Bühne mit Handel, Atlas, Heldenatelier und Pflege. ENT-508 und ENT-509 ergänzen Atlas IV und die weiterentwickelte Kampfbühne."
    },
-   "besitzstand": "Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. Ab .295 auf A0. Gildenrang von Atelier und Erzähler gemeinsam gelesen. Bekannte Gefahr auf dem Teilgebietsblatt. Atlas IV ersetzt ab .306 die separate Gemäldeansicht und den Wechsel zum Ortsbuch auf A0.",
+   "besitzstand": "Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. Ab .295 auf A0. Gildenrang von Atelier und Erzähler gemeinsam gelesen. Bekannte Gefahr auf dem Teilgebietsblatt. Atlas IV ersetzt ab .306 die separate Gemäldeansicht und den Wechsel zum Ortsbuch auf A0. Die ab .307 gewählte Kampfbühne verwendet überarbeitete Gelenkfiguren, Standbein-IK, Stoffnachlauf, einen gemeinsamen Bildtakt und wiederverwendbare Figuren. Verdeckte oder abgelöste Szenen geben Animationsarbeit ab.",
    "rest": "Endgültige Ablösung früherer HUDs bleibt offen.",
-   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Persönliche Sichtung der konsolidierten Oberfläche mit Bühne, Sternensaal für Charakter und Gepäck sowie Reisebuch für Künste und Chronik ausstehend. Übernahme der Bühne mit Handel auf A0 am 15.12.2026 bestätigt. Übernahme .293 auf A0 am 15.12.2026 · Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Forschung Lebendige Welt (.293, keine neue Freigabe). Im .293-Prüfkorpus nennt das Atelier Proven, die Engine-Zeile für den Narrator Novice. Gemeinsamen Leser prüfen. Die Bühnenprobe mit acht sichtbaren Zielen ergibt 58,4 s Rezeptdauer bei 1× in einem Eröffnungszug. Abgleich A0 .294 am 15.12.2026 · Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht.",
+   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Persönliche Sichtung der konsolidierten Oberfläche mit Bühne, Sternensaal für Charakter und Gepäck sowie Reisebuch für Künste und Chronik ausstehend. Übernahme der Bühne mit Handel auf A0 am 15.12.2026 bestätigt. Übernahme .293 auf A0 am 15.12.2026 · Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Forschung Lebendige Welt (.293, keine neue Freigabe). Im .293-Prüfkorpus nennt das Atelier Proven, die Engine-Zeile für den Narrator Novice. Gemeinsamen Leser prüfen. Die Bühnenprobe mit acht sichtbaren Zielen ergibt 58,4 s Rezeptdauer bei 1× in einem Eröffnungszug. Abgleich A0 .294 am 15.12.2026 · Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. U35-08 · In der kurzen Chromium-Probe wuchsen zwischen Duell 2 und 30 weder DOM-Knoten noch Listener weiter. Erster Duellstart und Reisestream bleiben unterschiedlich schnell. Hardware-GPU, Firefox und längere Sitzungen sind offen.",
    "bedingung": "Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme.",
    "leitplanke": "Die Bühne ersetzt die Festlegung auf ausschließlich Layout A aus MP-D1. Ein zweites vollständiges Foliant-Layout entfällt. Manuell geöffnete Bücher und alternative Leseansichten bleiben möglich. ST verwaltet den Verlauf und die Speicherung. Die Umschaltung bleibt reversibel. Alte Nachrichten-HUDs erst nach belegter Abdeckung im Experiment ausblenden und gespeicherte Inhalte erhalten.",
    "einwaende": [],
-   "spielerwunsch": "Im Atlas Unterorte erst beim übergeordneten Ort aufklappen. Stabile Namen und belegte Ortsfunktionen getrennt zeigen. Im Handel Plus, Minus, alle Einheiten und direkte Wahl bei nur einer Einheit anbieten. Eine unverbindliche Auswahl braucht keine zusätzliche Bestätigung. Verbindliche Aktionen nutzen den vorhandenen Sendepfad. Musik und Atmosphäre bleiben gleichzeitig mit getrennten Lautstärken, Medienzuordnung und manueller Kontrolle nutzbar. Nach User32 sollen Kampffiguren wirklich laufen und reagieren, Treffer und Tod auch im Einzugkampf sichtbar sein. Gewünscht sind unterscheidbare Kartenebenen mit speicherbarem Zoom, situationsbezogene Handlungen, passende Motive, sichtbare Ausrüstung, inszenierte Aufstiege und Spezialfunde sowie offene Bücher und Punktevorschau beim Abgleich. User33 wünscht sich dieselben Figuren von der Auswahl bis zum Ausgang, eigene Bewegungen und Zauber, eine langsamere Darstellung, sichtbare Wege während der Modellverarbeitung und vorbereitete Geräusche. Weitere Wünsche betreffen komfortable Bedienung, scharfe Kulissen und einen klar lesbaren Atlas.",
+   "spielerwunsch": "Im Atlas Unterorte erst beim übergeordneten Ort aufklappen. Stabile Namen und belegte Ortsfunktionen getrennt zeigen. Im Handel Plus, Minus, alle Einheiten und direkte Wahl bei nur einer Einheit anbieten. Eine unverbindliche Auswahl braucht keine zusätzliche Bestätigung. Verbindliche Aktionen nutzen den vorhandenen Sendepfad. Musik und Atmosphäre bleiben gleichzeitig mit getrennten Lautstärken, Medienzuordnung und manueller Kontrolle nutzbar. Nach User32 sollen Kampffiguren wirklich laufen und reagieren, Treffer und Tod auch im Einzugkampf sichtbar sein. Gewünscht sind unterscheidbare Kartenebenen mit speicherbarem Zoom, situationsbezogene Handlungen, passende Motive, sichtbare Ausrüstung, inszenierte Aufstiege und Spezialfunde sowie offene Bücher und Punktevorschau beim Abgleich. User33 wünscht sich dieselben Figuren von der Auswahl bis zum Ausgang, eigene Bewegungen und Zauber, eine langsamere Darstellung, sichtbare Wege während der Modellverarbeitung und vorbereitete Geräusche. Weitere Wünsche betreffen komfortable Bedienung, scharfe Kulissen und einen klar lesbaren Atlas. Nach User35 bestätigt der Nutzer die neue grafische Richtung und bevorzugt die weiterentwickelte Kampfbühne gegenüber den alternativen Kampfkonzepten.",
    "forschung": "A",
    "codebelege": [],
    "siehe": [
@@ -16501,7 +16532,8 @@
     "ENT-489",
     "ENT-490",
     "ENT-491",
-    "ENT-508"
+    "ENT-508",
+    "ENT-509"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16678,6 +16710,22 @@
     [
      "Atlas IV auf A0 · .306",
      "recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/INTEGRATION_306.md"
+    ],
+    [
+     "Renderingarchitektur auf A0 · .307",
+     "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md"
+    ],
+    [
+     "User35 · U35-04 bis 09",
+     "testrun_10b/user-20261217-141700-305/REVIEW.md"
+    ],
+    [
+     "GPT-Gegenreview · UIR-GPT-01 bis 03",
+     "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/GPT_GEGENREVIEW.md"
+    ],
+    [
+     "Produktmessung und Gegenprobe",
+     "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/messung/README.md"
     ]
    ]
   },
@@ -31259,6 +31307,49 @@
     [
      "Produktstand .306",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/2a3df80ae9e1019c907a3dc617579408de0c63a6/avereth-engine/docs/BUILD_306_ATLAS_IV.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-509",
+   "titel": "Weiterentwickelte Kampfbühne und Renderingarchitektur auf A0 übernehmen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer nach Sichtung und GPT-Gegenreview",
+   "gueltig": "gilt",
+   "grund": "Der Nutzer bevorzugt die weiterentwickelte bestehende Kampfbühne gegenüber den alternativen Kampfkonzepten. A0 .307 übernimmt die überarbeiteten Figuren, gemeinsame Animationssteuerung und die UI-Korrekturen U35-04 bis 09. Die Engine bleibt für Ergebnisse zuständig. Die fünf freien Bildstudien und das Formationslabor bleiben Anschauungsmaterial. Die Übernahme umfasst keine Feldschlachtmechanik und keine eigenständige Anwendung.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "17.12.2026 (Build .307, ddcf289b9)",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "UI-01",
+    "UI-03",
+    "UI-I1",
+    "UI-I5",
+    "ENT-469",
+    "ENT-489",
+    "ENT-500",
+    "ENT-508",
+    "KAMPF-26",
+    "TECH-12"
+   ],
+   "belege": [
+    [
+     "Renderingarchitektur auf A0 · .307",
+     "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md"
+    ],
+    [
+     "GPT-Gegenreview · UIR-GPT-01 bis 03",
+     "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/GPT_GEGENREVIEW.md"
+    ],
+    [
+     "User35 · U35-04 bis 09",
+     "testrun_10b/user-20261217-141700-305/REVIEW.md"
+    ],
+    [
+     "Produktstand .307",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/ddcf289b958dddd59578342a038788f296694846/avereth-engine/docs/BUILD_307_BUEHNE.md"
     ]
    ]
   }

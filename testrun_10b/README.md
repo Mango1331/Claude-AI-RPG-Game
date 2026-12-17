@@ -2,6 +2,8 @@
 
 **Phase II-B · [UI-orientierter Naturtest .298](openrouter-20261216-ui-naturtest/ABSCHLUSSBERICHT.md)** · 146 bestätigte Eingaben, [Originale und Replaygrenzen](openrouter-20261216-ui-naturtest/README.md), [Testabdeckung](openrouter-20261216-ui-naturtest/TESTABDECKUNG.md). Keine neue Sollreferenz.
 
+**User35 · persönliche Spielprobe .305 in Ashbridge und Mossback.** [GPT-Review](user-20261217-141700-305/REVIEW.md) · [Quellenmanifest](user-20261217-141700-305/MANIFEST.md) · [U35-04 bis 09 auf A0 .307](../recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md).
+
 **User34 · persönliche Spielprobe .298.** [GPT-Review](user-20261216-071037-298/REVIEW.md) · [Quellenmanifest](user-20261216-071037-298/MANIFEST.md).
 
 **User33 · persönliche Spielprobe von Bühne II .290 bis M82.** [Originalquellen](user-20261215-024428-290/MANIFEST.md) · [GPT-Befunde](user-20261215-024428-290/REVIEW.md) · [Gegenprüfung](user-20261215-024428-290/CODEX_GEGENREVIEW.md) · [Folgeexperiment III](../recherche/AVERETH_UI_EXPERIMENT_III/README.md)
@@ -17,7 +19,7 @@ Neue Originale (Chat-JSONL, Eventexport, ST-Log, Feedback, ggf. Screenshots) im 
 
 ## Historische Tests
 
-**Grenze seit der Testarchitektur 2.0 (17.12.2026):** Persönliche Usertests und KI-geführte Läufe vor der Spielbühne sind historisches Archiv: User31 (.289) und älter sowie die Naturtests der .282- bis .287-Linie. Die Spielbühne kam mit .290 (User32/33). Aktuell bleiben User32/33 (.290), User34 (.298) und II-B (.298). Originalpfade, Links und Prüfsummen bleiben unverändert. Die Regressionsprüfungen aus diesen Läufen sind aus der aktiven Testsuite archiviert ([Bericht](../recherche/AVERETH_TESTARCHITEKTUR_2/README.md)).
+**Grenze seit der Testarchitektur 2.0 (17.12.2026):** Persönliche Usertests und KI-geführte Läufe vor der Spielbühne sind historisches Archiv: User31 (.289) und älter sowie die Naturtests der .282- bis .287-Linie. Die Spielbühne kam mit .290 (User32/33). Aktuell bleiben User32/33 (.290), User34 (.298), User35 (.305) und II-B (.298). Originalpfade, Links und Prüfsummen bleiben unverändert. Die Regressionsprüfungen aus diesen Läufen sind aus der aktiven Testsuite archiviert ([Bericht](../recherche/AVERETH_TESTARCHITEKTUR_2/README.md)).
 
 ### Persönliche Usertests vor der Spielbühne
 

@@ -339,6 +339,8 @@ Skill-/Evolutionbedingungen stehen zusammen in §5. **F→E bei Level 15:** Powe
 
 ## 9. UI und technische Komfortprinzipien
 
+**Spielbühne ab .307 · [ENT-509](recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md).** Der Nutzer hat die bisherige Kampfbühne mit überarbeiteten Figuren gewählt. Kampfkommentare bleiben wie Erzähltext lesbar. Die Reiseansicht überbrückt das Ende des Textstreams bis zur bestätigten Szenenübergabe. Ausrüstungsänderungen und PP-Fortschritt einschließlich Rangwechsel und Restpunkten stammen aus der aktuellen Buchung. Die Chronik nach dem Tod öffnet sich im Heldenatelier. Überspringen und Tabwechsel dürfen keine Spielereignisse auslösen oder wiederholen.
+
 **[NUTZERENTSCHEIDUNG 14.12.2026 · verbindlich für das Bühnenexperiment]** Die Bühne wird zur Hauptoberfläche von Avereth in SillyTavern. Einzelne Bücher und alternative Leseansichten bleiben möglich. Ein zweites vollständiges Foliant-Layout entfällt. [UI-31](ideenregister/REGISTER.md#ui-31) und die [persönlichen Bedienproben](recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md) belegen die sechs Vorgaben.
 
 1. [ENT-465](ideenregister/REGISTER.md#ent-465) · Figuren auf der Bühne, Liste und Tastatur bedienen denselben Kampfentwurf mit gemeinsamer Vorschau, Prüfung und Sendung.

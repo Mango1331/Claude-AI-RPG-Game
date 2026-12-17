@@ -1,53 +1,44 @@
-// Kampfregie (Forschung "Hybride Kampfarchitektur", Experimentierbranch experiment/hybrid-combat-architecture).
+// Kampfregie (.303, Fachplan 12 of the research "Hybride Kampfarchitektur").
 //
-// The engine already resolves every fight round alone (combat.js runCombat, about 0.1 ms) and the stage plays it from the
-// booked records alone. What a round still needs a narrator (N) and an extractor (X) for is the story: a person who
-// speaks, a turning point, the end. This module decides, from the booked data of one HUD round and nothing else (no
-// model, no word list), whether that round is told or stays local: a System panel and the stage, no N and no X. The
-// narrator decides what happens at a told moment, exactly as today; the engine only decides when to ask.
+// The engine resolves every fight round alone (combat.js runCombat) and the stage plays it from the booked records alone.
+// What a round still needs a narrator (N) and an extractor (X) for is the story: a person who speaks, a turning point, the
+// end. This module decides, from the booked data of one HUD round and nothing else (no model, no word list), the voice of
+// that round: C, the narrator tells it (N + X, the turn as ever); B, a local round with a short commentary; A, a local
+// round, the receipt and the stage alone. The narrator decides what happens at a told moment; the engine only decides when
+// to ask. Whatever the voice, the engine books the round alike (localTurnEnd: the turn end of a reply without a report).
 //
-//   settings.combatNarration  'narrated'      every round is told (the product path; the engine's value when the key is
-//                                             missing, and the host's default on this branch too)
-//                             'hybrid'         a HUD round without own words stays local unless a beat calls for the story
-//                             'hybrid_strict'  the scope the user approved for a first trial (N3/AP-13/U34-07): local only
-//                                             in a fight of Alaric alone against creatures without a mind of their own;
-//                                             companions, people, humanoids and every flight or chase are told
-//                             'mechanical'     every such round stays local, the end of the fight too, except what is
-//                                             always told: Alaric's death and a development (a Skill, an offer)
-//   Own words always open the story: a typed message (planner), HUD + own text, or the composer's "Runde erzählen".
-//   The hybrid modes need the stage (settings.combatStage false: the classic view has no film, so every round is told).
-//   Beats are a register (BEATS): each one reads before/after state and the outcome and has a weight; a mode tells the
-//   weights of TOLD (since III: the voices of VOICES). A new mechanic that should be told (a boss phase, an environment
-//   feature) adds one entry here; the rest of the path does not change.
+//   settings.combatNarration, the player's modes (src/settings.js PLAYER_MODES):
+//     'adaptive'    a social or story moment (a person who can be talked to, a known face, a companion, a boss, someone
+//                   who leaves or turns, the end of a fight against minds) is told; a turning point without that weight
+//                   (his peril, a beast's last stand, an elite hurt) gets a commentary; a round with no beat is local
+//     'narrated'    every round is told (the engine's value when the key is missing: tests, replay)
+//     'mechanical'  every such round stays local, the end of the fight too, except what is always told
+//   rows for tests and the replay only (VOICES): 'hybrid', 'hybrid_strict' (local only alone against creatures without a
+//   mind of their own), 'commentary' (every local round commented)
+//   Always told: own words (a typed message, HUD + own text, the composer's "Runde erzählen"), Alaric's death, a
+//   development (a Skill, an offer), a world answer at the turn end (beat 'world'). Without the stage
+//   (settings.combatStage false: the classic view has no film) every round is told, except in 'mechanical'.
+//   Beats are a register (BEATS): each one reads before/after state and the outcome and has a weight; VOICES gives each
+//   weight its voice per mode. A new mechanic that should be told (a boss phase) adds one entry here.
 //
-// Untold rounds reach the next told turn as one compact block (combatSinceBlock, registered source "combat_since"),
-// one section per fight, within the registered cap.
-//
-// Second stage (GPT counter-review of the Kampfregie, 16.12.2026):
-//   - A local round runs the turn end a reply would run (localTurnEnd: world.js applyWorld with an empty report): contract
-//     seals, a Dungeon level cleared, perception, his introduction. A fight that turn end opens, or someone it brings into
-//     the fight, is told (beat 'world'), and the reply runs the turn end as always.
-//   - What a local fight end granted (loot, a special reward) is named to the extractor of the next told reply as well
-//     (untoldGrants: runtime.js extractionRequest, world.js applyWorld), so its telling books nothing twice.
+// What a local round books and hands on:
+//   - It runs the turn end a reply would run (localTurnEnd: world.js applyWorld with an empty report): contract seals, a
+//     Dungeon level cleared, perception, his introduction. A fight that turn end opens, or someone it brings into the
+//     fight, is told (beat 'world'), and the reply runs the turn end as always.
+//   - What a local fight end granted (loot, a special reward) is kept as booked (grantSnapshot: name, units, kind, use) and
+//     named to the next told reply's extractor and turn end as the engine's grant (untoldGrants: runtime.js
+//     extractionRequest, world.js applyWorld): its telling books nothing twice, also when it was spent or sold meanwhile.
+//   - A fight's end books its duration (combatClock: ROUND_SECONDS a round) in every mode; the extractor books none for a
+//     fight turn (world.js time_authority), and the told reply after a fight that ended untold counts its time against
+//     the fight's booked minutes first (world.js untoldFightMin).
+//   - The state keeps every booking of every untold round. The next told turn gets them as one compact block
+//     (combatSinceBlock, registered source "combat_since") within its token cap: older fights folded, never re-booked.
 //   - The special states of a turn come from one list (turn_kind.js), not from a list of this module's own.
-//   - A local round's receipt is compact while the stage shows it (every step stays in the stage's "Zugbilanz").
-//   - A fight's end books its duration (combatClock: ROUND_SECONDS a round; since III in every mode).
-//   - Marks (marksOf) are the extension point for later gear effects and the NPC combat AI (KAMPF-25): an engine-made
-//     note on a step, with its source, shown in the receipt and the untold rounds, told by its weight.
 //
-// Kampfforschung III (experiment/combat-commentary): a short commentary instead of the narrator for a local round.
-//   'commentary'  every HUD round without own words stays local (as 'mechanical') and gets a commentary: one short model
-//                 call (commentRequest: the round's booked facts, nothing of the world, no card, no history), shown above
-//                 the receipt; no X, no reply. What is always told (his death, a development, the world) stays told.
-//   'adaptive'    the round's beats decide its voice: a social or story moment (a person who can be talked to, a known
-//                 face, a companion, a boss, someone who leaves or turns, the end of a fight against minds) is told (N + X);
-//                 a turning point without that weight (his peril, a beast's last stand, an elite hurt, a mark) gets a
-//                 commentary; a round with no beat is mechanical (no call). Own words always open the story.
-//   A commentary binds nothing: it is never extracted, never a game event, and never reaches the narrator (the next told
-//   turn gets the booked steps alone, combatSinceBlock). Its failure leaves the round as a mechanical one (fail-soft).
-//   One fight time in every mode (combatClock): the engine books it when a fight ends; the extractor books none for a
-//   fight turn (world.js time_authority), and the told reply after a fight that ended untold counts its time against the
-//   fight's booked minutes first (world.js untoldFightMin).
+// The commentary (voice B): one short model call (commentRequest: the round's booked facts, nothing of the world, no
+// card, no history), shown above the receipt. It binds nothing: never extracted, never a game event, never in the
+// narrator's context. It is fail-soft: an error, an empty answer or no answer within COMMENT_TIMEOUT_MS leaves the round
+// a mechanical one (runtime.js commentRound).
 import { negotiators } from './surrender.js';
 import { turnPanel } from '../display.js';
 import { estimateTokens } from '../util.js';
@@ -56,21 +47,19 @@ import { applyWorld } from './world.js';
 import { engineGrants } from './loot.js';
 import { slipId } from './guild.js';
 import { specialTurn, negotiating } from './turn_kind.js';
+export { PLAYER_MODES } from '../settings.js';
 
 export const COMBAT_NARRATION = Object.freeze(['narrated', 'hybrid', 'hybrid_strict', 'mechanical', 'commentary', 'adaptive']);
-export const DIRECTOR_VERSION = 4;
+export const DIRECTOR_VERSION = 5;
 /** HP thresholds of the beats (a share of max HP); crossing one from above opens the story once. */
 export const THRESHOLDS = Object.freeze({ peril: 0.25, hurt: Object.freeze([0.5, 0.25]), champion: 0.5 });
 /**
- * The weights a mode tells: 'always' (his death, a development), 'beat' (a turning point), 'scope' (outside N3),
- * 'social' (adaptive only: a beat with people in it, socialBeat).
- */
-/**
- * Kampfforschung III: one director, three voices. Every Kampfregie mode is a row of this table: the voice each weight of
+ * One director, three voices. Every Kampfregie mode is a row of this table: the voice each weight of
  * a beat gets, and the voice of a round without one ('none'). C: the narrator tells it (N + X, the turn as today);
  * B: a local round with a commentary (commentRequest: one short call, no X, binding nothing); A: a local round, the
- * receipt and the stage alone. The strongest voice of a round's beats wins (C over B over A). 'social' exists only where
- * a mode tells it apart from 'beat' (socialBeat); elsewhere such a beat keeps its weight 'beat'.
+ * receipt and the stage alone. The strongest voice of a round's beats wins (C over B over A). The weights: 'always' (his
+ * death, a development, the world), 'beat' (a turning point), 'scope' (outside the narrow trial scope of hybrid_strict),
+ * 'social' (a beat with people in it, socialBeat; only where a mode tells it apart from 'beat', else it keeps 'beat').
  */
 export const VOICES = Object.freeze({
     hybrid: Object.freeze({ always: 'C', social: 'C', beat: 'C', scope: 'A', none: 'A' }),
@@ -86,6 +75,12 @@ export const TOLD = Object.freeze(Object.fromEntries(Object.entries(VOICES).map(
 export const COMMENT_MODES = Object.freeze(Object.keys(VOICES).filter((m) => Object.values(VOICES[m]).includes('B')));
 /** The commentary's length in words: the request's guide, and the display's hard cut (a cut ends at a sentence). */
 export const COMMENT_WORDS = Object.freeze({ min: 30, max: 80, cut: 120 });
+/**
+ * The longest the receipt waits for a commentary, in ms (fail-soft: then it stands alone, the answer is dropped). The
+ * request is not aborted: a local abort proves no remote end, and the provider lease (request_control.js) would then hold
+ * the next told turn; the next call queues behind it instead.
+ */
+export const COMMENT_TIMEOUT_MS = 15000;
 /** The registered cap of the source combat_since in tokens (context_sources.js); the block keeps itself within it. */
 export const SINCE_CAP = 420;
 /** The seconds one fight round stands for (combatClock): a fight of up to six rounds takes a minute. */
@@ -102,23 +97,21 @@ export function ownWords(input) {
 }
 
 const outcomeOf = (events = []) => events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome || null;
-/**
- * The marks of a round: engine-made notes on a step or on the round, {id, text, weight?, source?: {kind, ref}}.
- * The extension point for what the engine decides inside a step and the story may want to know: a piece of gear that
- * acted ("Flutwacht held in the narrow passage", source {kind: 'gear', ref: <object id>}), a foe's tactical decision of a
- * later combat AI (source {kind: 'tactic', ref: <combatant id>}). weight: 'always' and 'beat' make a round told as the
- * mode says (TOLD), a mark without weight counts as 'beat'; 'quiet' is shown and passed on, never a reason to tell.
- * Nothing in the engine writes a mark yet: the path is ready, the systems that will write them are not built.
- */
-export const marksOf = (outcome) => [...(outcome?.marks || []), ...(outcome?.records || []).flatMap((r) => r.marks || [])].filter((m) => m && m.id && m.text);
 const share = (c) => (c?.fixed?.max_hp ? Math.max(0, c.current.hp) / c.fixed.max_hp : 1);
 const fallen = (c) => !!(c?.current?.defeated || c?.current?.hp <= 0);
 /** Why a combatant is out of the fight, or null: dead (0 HP), escaped, surrendered, stood down by terms. */
 const fate = (c) => (fallen(c) ? 'fell' : c?.current?.escaped ? 'escaped' : c?.current?.surrendered ? 'surrendered' : c?.current?.peace ? 'stood down' : null);
 const crossed = (b, a, limit) => !!b && !!a && share(b) > limit && share(a) <= limit;
 const crossedAny = (b, a, limits) => limits.some((x) => crossed(b, a, x));
-/** Before a fight's first round there is no encounter: everyone in it starts at full strength, on the side they hold now. */
-const baseline = (enc) => ({ combatants: Object.fromEntries(Object.entries(enc.combatants).map(([id, c]) => [id, { ...c, current: { ...c.current, hp: c.fixed?.max_hp ?? c.current.hp, defeated: false, escaped: false, surrendered: false, peace: false } }])) });
+/**
+ * Before a fight's first round there is no encounter: everyone in it starts on the side they hold now, with the HP their
+ * sheet had before the fight (Alaric, a companion: who enters it hurt crosses no threshold he was already below), or at
+ * full strength (a creature without a sheet).
+ */
+const baseline = (enc, before) => ({ combatants: Object.fromEntries(Object.entries(enc.combatants).map(([id, c]) => {
+    const hp = before?.entities?.[id]?.sheet?.hp;
+    return [id, { ...c, current: { ...c.current, hp: Number.isFinite(hp) ? hp : c.fixed?.max_hp ?? c.current.hp, defeated: false, escaped: false, surrendered: false, peace: false } }];
+})) });
 /** A foe with a mind of its own (combat.js tactical): a person's sheet, a sapient creature, a humanoid body plan. */
 const minded = (c, after, content) => c.model === 'character' || !!c.fixed?.sapient || !!content?.monsters?.loot?.anchors?.[after?.entities?.[c.id]?.profile?.anchor]?.humanoid;
 /**
@@ -201,15 +194,13 @@ export const BEATS = [
         if (o?.ids?.length) return [{ id: `world:${o.kind}`, text: o.kind === 'started' ? `a fight opens against ${o.ids.map(name).join(', ')}` : `${o.ids.map(name).join(', ')} ${o.ids.length > 1 ? 'join' : 'joins'} the fight` }];
         return end.corrections?.length || end.rejected?.length ? [{ id: 'world:story', text: 'the turn end has something for the story to carry' }] : [];
     } },
-    // an engine-made mark on a step (marksOf: gear, a foe's tactical decision); its own weight decides, 'quiet' never tells
-    { id: 'mark', weight: 'beat', test: ({ outcome }) => marksOf(outcome).filter((m) => m.weight !== 'quiet').map((m) => ({ id: `mark:${m.id}`, text: m.text, ...(m.weight ? { weight: m.weight } : {}) })) },
 ];
 
 /** Beats of one round (all modes compute them; the mode decides what they do). */
 export function combatBeats(before, after, outcome, { content = null, end = null } = {}) {
     const enc1 = after?.encounter || null;
     const opening = !before?.encounter && !!enc1;
-    const enc0 = before?.encounter || (enc1 ? baseline(enc1) : null);
+    const enc0 = before?.encounter || (enc1 ? baseline(enc1, before) : null);
     const labels = { ...(before?.encounter ? Object.fromEntries(Object.values(before.encounter.combatants).map((c) => [c.id, c.label])) : {}), ...(outcome?.board?.labels || {}) };
     const name = (id) => (id === 'pc' ? 'Alaric' : labels[id] || enc1?.combatants?.[id]?.label || after?.entities?.[id]?.name || after?.entities?.[id]?.species || id);
     return BEATS.flatMap((b) => b.test({ before, after, outcome, enc0, enc1, opening, name, content, end }).map((x) => ({ weight: b.weight, ...x, beat: b.id })));
@@ -260,7 +251,7 @@ const beatWho = (b) => (/^[a-z_]+:([^+]+)$/.exec(b.id || '')?.[1] || null);
 /**
  * adaptive: does this beat carry people, so that the narrator (N + X) should tell it? From booked data only: who can
  * be talked to (negotiators), a mind of its own (minded), a known face (known), his companions, a boss. A beast's last
- * stand, his own peril, an elite merely hurt, a mark: a commentary is enough.
+ * stand, his own peril, an elite merely hurt: a commentary is enough.
  */
 export function socialBeat(b, { before, after, content, enc: round = null }) {
     const enc = after?.encounter || before?.encounter || round;
@@ -293,7 +284,7 @@ export function localTurnEnd(state, content) {
 }
 
 /**
- * The time a fight that ended in this round took, in every mode (Kampfforschung III: the narrated path too):
+ * The time a fight that ended in this round took, in every mode (the narrated path too):
  * ROUND_SECONDS a round of the whole fight, whole minutes, at least one (the clock counts minutes). The extractor of a
  * fight turn hears it (runtime.js extractionRequest) and books no time of its own (world.js: cap 0, time_authority).
  * @returns the time.advanced event, or null when this round ended no fight
@@ -346,9 +337,7 @@ export function localCombatPanel(state, content, cue, { stage = true, world = []
         const fell = [...new Set(rs.filter((r) => r.actor !== 'pc').flatMap((r) => (r.strikes || []).filter((x) => x.defeated).map((x) => L(labels, x.target))))];
         const notes = rs.filter((r) => r.actor !== 'pc').map((r) => foldNote(r, labels)).filter(Boolean);
         const hurt = rs.flatMap((r) => (r.strikes || []).filter((x) => x.target === 'pc' && !(x.hit && !x.hit.success))).reduce((n, x) => n + lost(x), 0);
-        // (his own steps carry their marks in their text already)
-        const marks = rs.filter((r) => r.actor !== 'pc').flatMap((r) => r.marks || []).filter((m) => m?.text).map((m) => m.text);
-        const parts = [...own, ...(fell.length ? [`down: ${fell.join(', ')}`] : []), ...notes, ...(hurt ? [`Alaric -${hurt} HP`] : []), ...marks];
+        const parts = [...own, ...(fell.length ? [`down: ${fell.join(', ')}`] : []), ...notes, ...(hurt ? [`Alaric -${hurt} HP`] : [])];
         if (parts.length) lines.push(`${k === 0 ? 'Opening' : `R${k}`}: ${parts.join(' · ')}`);
     }
     // the state now: his pools, his side, the foes still standing (the board's own HP)
@@ -381,11 +370,6 @@ const L = (labels, id) => (id === 'pc' ? 'Alaric' : labels?.[id] || id);
 /** The HP a strike took: its damage less what a barrier absorbed (combat.js: hp_after = hp_before - (final - absorbed)). */
 const lost = (s) => (Number.isFinite(s.hp_before) && Number.isFinite(s.hp_after) ? s.hp_before - s.hp_after : Math.max(0, (s.final || 0) - (s.absorbed || 0)));
 function stepText(r, labels) {
-    const t = stepCore(r, labels);
-    const marks = (r.marks || []).filter((m) => m?.text).map((m) => m.text);
-    return t && marks.length ? `${t} [${marks.join('; ')}]` : t;
-}
-function stepCore(r, labels) {
     const who = `${L(labels, r.actor)}${r.turned ? ' (turns on Alaric)' : ''}`;
     const cost = r.actor === 'pc' && r.cost ? ` (${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after})` : '';
     if (r.kind === 'attack') {
@@ -426,11 +410,36 @@ export function untoldRounds(chat, p, u, recOf, eventsOf) {
 }
 
 /**
- * What the untold local rounds' fight ends granted (loot, a special reward), by object id as each record kept it
- * (runtime.js: combat_local.grants). The next told reply's extractor and turn end treat them as the engine's grants of
- * that reply too: its telling of them is no new find (loot.js engineGrants, world.js engineDuplicate, firewall.js).
+ * What a local fight end granted (its special reward, its loot: loot.js engineGrants), as it booked it: id, name, the
+ * units this round added (object.created, object.added), kind, use and the holder it put it with. Kept in the record
+ * (combat_local.grants), so the next told reply knows the grant even when it was spent, sold or handed on meanwhile.
+ * @param state the state after the round and its turn end, events the round's events
+ * @returns {{id: string, name: string, qty: number, kind: string, use: string|null, holder?: {entity: string}}[]}
  */
-export const untoldGrants = (rounds) => [...new Set((rounds || []).flatMap((x) => x.local?.grants || []))];
+export function grantSnapshot(state, events) {
+    const units = new Map();
+    for (const e of events || []) {
+        if (e.t === 'object.created' && e.d?.object?.id) units.set(e.d.object.id, (units.get(e.d.object.id) || 0) + (e.d.object.qty ?? 1));
+        else if (e.t === 'object.added' && e.d?.id) units.set(e.d.id, (units.get(e.d.id) || 0) + (e.d.qty ?? 1));
+    }
+    return engineGrants(state).map((g) => ({ id: g.id, name: g.name, qty: units.get(g.id) || g.qty, kind: g.kind, use: g.use, ...(g.holder?.entity ? { holder: { entity: g.holder.entity } } : {}) }));
+}
+
+/**
+ * What the untold local rounds' fight ends granted (loot, a special reward), as each record kept it (grantSnapshot), one
+ * entry per object; two fight ends that added to one stack add their units. The next told reply's extractor and turn end
+ * treat them as the engine's grants of that reply too: its telling of them is no new find (loot.js engineGrants, world.js
+ * engineDuplicate, firewall.js).
+ */
+export function untoldGrants(rounds) {
+    const by = new Map();
+    for (const g of (rounds || []).flatMap((x) => x.local?.grants || [])) {
+        if (!g?.id) continue;
+        const had = by.get(g.id);
+        by.set(g.id, had ? { ...had, qty: (had.qty || 0) + (g.qty || 0) } : { ...g });
+    }
+    return [...by.values()];
+}
 
 /** The untold rounds split into fights: a fight ends with the round whose outcome ended it. */
 function fightsOf(rounds) {
@@ -531,7 +540,7 @@ export function combatSinceBlock(rounds, { beats = [], skillName = (id) => id, c
     if (!rounds.length) return clip([why, length].filter(Boolean).join('\n'), cap);
     const labels = Object.assign({}, ...rounds.map((x) => x.outcome.board?.labels || {}));
     const fights = fightsOf(rounds);
-    // Kampfforschung III (GPT-Gegenreview): the commentaries of these rounds do not reach the narrator. It gets the booked
+    // the commentaries of these rounds do not reach the narrator. It gets the booked
     // steps alone; a commentary binds nothing and founds no fact of the world (combat_local.comment stays in the record)
     const ended = fights.filter((f) => f.at(-1).outcome.ended).length;
     const render = ({ late, pairs, ends = 'full', drop = 0 }) => {
@@ -667,7 +676,6 @@ export function commentRequest(before, after, outcome, content, { previous = nul
     }
     const and = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs[0]);
     const steps = lines.map((l, i) => `${i + 1}. ${l.mv ? `${and(l.who)} ${l.mv}` : l.text}.`);
-    const marks = marksOf(outcome).filter((m) => m.weight !== 'quiet').map((m) => `- ${plain(m.text, 90)}`);
     const placeLine = (() => {
         // the place by name; a part of it that counts ("part 3 of level 2") is the rules', not the scene's
         const where = after?.scene?.place ? after.scene.place.split(' › ').filter((x, i) => i === 0 || !/\d/.test(x)).join(' › ') : null;
@@ -677,7 +685,7 @@ export function commentRequest(before, after, outcome, content, { previous = nul
     })();
     const e = outcome?.ended;
     const end = e ? `END: the fight is over${e.pc_dead ? ': Alaric has fallen' : e.pc_escaped ? ': Alaric got away' : ''}.` : null;
-    const facts = [placeLine, lastProse ? `THE STORY LAST LEFT THE SCENE SO: "${plain(lastProse, 420)}"` : null, 'FIGHTERS:', ...fighters, `WHAT HAPPENED, IN ORDER:`, ...(steps.length ? steps : ['1. Nobody struck.']), ...(marks.length ? ['NOTED BY THE ENGINE:', ...marks] : []), end,
+    const facts = [placeLine, lastProse ? `THE STORY LAST LEFT THE SCENE SO: "${plain(lastProse, 420)}"` : null, 'FIGHTERS:', ...fighters, `WHAT HAPPENED, IN ORDER:`, ...(steps.length ? steps : ['1. Nobody struck.']), end,
         previous ? `THE LAST COMMENTARY (do not repeat its images): "${plain(previous, 400)}"` : null].filter(Boolean).join('\n');
     return { messages: [{ role: 'system', content: COMMENT_SYSTEM }, { role: 'user', content: facts }], facts };
 }

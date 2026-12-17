@@ -1489,7 +1489,7 @@ export function buildContext(state, content, opts = {}) {
     // Its own allowance, like the rules and the output line: it displaces no retrieved section (memories, lore)
     if (v4 && !opts.systemQuery && opts.envelope !== false) add('envelope', envelopeBlock(state, content, { c: !!(opts.outcome?.auth?.c || opts.outcome?.c), pulse: opts.outcome?.auth?.pulse || null }), 0, true);
     if (v4) add('chronicle', chronicleLine(opts.chronicle), 0, true);
-    // Kampfregie (experiment/hybrid-combat-architecture): the rounds no reply has told yet, and why this one is told
+    // Kampfregie (.303): the rounds no reply has told yet, and why this one is told
     // (never in a System answer: it tells nothing, and its rounds stay untold for the next story turn)
     if (v4 && opts.combatSince && !opts.systemQuery) add('combat_since', opts.combatSince, 0, true);
     // Handel Stufe 1.7 (Fachplan Handel 11 §5.1, V3): the trades booked with a local receipt since the last told reply

@@ -40,6 +40,7 @@ Der [Bühnenspieler](KAMPAGNEN.md) erzeugt lokale Arbeitsaufnahmen. Weder diese 
 - [Isolierte ST-Sandbox](ST_SMOKE_ISOLATED.md) mit Mockprovider, Projektkarte und Testdaten verwenden. Nur `smoke:st:isolated`, `smoke:st:check` und `smoke:st:clean` sind für Abnahmen zugelassen. Direkte Hostskripte können Testchats im konfigurierten ST löschen.
 - `npm run smoke:st:isolated` spielt `campaign_current` mit Start, Gilde, Party, Reise, Kampf, Speichern, Neuladen, Fortsetzung, Swipe, Regenerate und Edit. Node-Gegenstück in Core ist `tests/v4/campaign_current.test.js`.
 - Für einzelne Bedienwege z. B. `npm run smoke:st:isolated -- --mode stage` oder `--mode atmosphere`. Modusliste in `tools/st_live/isolated.mjs`. Neue Hostprüfungen in der Standardkampagne oder einem gezielten Modus ergänzen.
+- Kampfregie (.303): `npm run smoke:st:isolated -- --mode kampfregie,kommentar` prüft Quittung, lokale und erzählte Runden in den drei Spielermodi, Kommentar, Neuladen, Regenerate, Swipe, Continue, Edit, Löschen, Fail-soft mit Zeitüberschreitung und Chatwechsel (`tools/st_live/kampfregie_smoke.mjs`, `kommentar_smoke.mjs`).
 - `npm run smoke:browser` für den separaten Browser-Smoke. Aufzeichnung und Offline-Wiedergabe mit `npm run campaign` gemäß [Anleitung](KAMPAGNEN.md). Keine kostenpflichtigen Läufe ohne gesonderte Freigabe.
 
 ## Fixtures und Korpora

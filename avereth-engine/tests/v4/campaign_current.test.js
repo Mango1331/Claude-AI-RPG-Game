@@ -16,6 +16,9 @@
 //   purchase message edited (refolded once) → save and load (JSON), play continued → the whole chat: log keys,
 //   validateState at every player boundary, the linear Prüfer, the fold of the saved chat. Only the expected model calls:
 //   the planner once per message, the extractor once per reply, the board once (the narrator's prose is scripted).
+// .303 Kampfregie (Fachplan 12 P7, T13): the rest of the hunt is a routine fight in "adaptive", played with the HUD as the
+// player plays it (local rounds: the receipt alone or with the scripted commentary, no narrator, no extractor); the told
+// turn after it hears the untold rounds, and every later step of the campaign books as before.
 // The party line with a companion and the Goblin Chief (S1, GPT-282-02) runs through the same host path on the recorded
 // User22 campaign in r282_k9 ("S1 Goblin Chief", "S2 planner"); the single corrections keep their package tests
 // (r282_k1 … r282_k13, r282_review).
@@ -24,7 +27,9 @@ import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
 import { campaign, say, outcomeOf, lastUser, GO } from './patch8_lib.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
-import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4, onSwipedV4 } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4, onSwipedV4, commentRound } from '../../src/v4/runtime.js';
+import { actionPrefix } from '../../src/action_input.js';
+import { naturalText } from '../../src/action_text.js';
 import { generationSource } from '../../src/v4/revisions.js';
 import { hasFinanceContract, financeText } from '../../tools/replay/contract_f.mjs';
 import * as Validate from '../../src/validate.js';
@@ -99,6 +104,26 @@ async function swipe(g, id, prose, report) {
     assert.ok(processReplyAny(g.chat, id, content, { generatedFrom: generationSource(g.chat, id - 1) }).extract, 'the new swipe is read');
     await only(g, ['extract'], () => runExtraction(g.chat, id, content, g.llm));
     onSwipedV4(g.chat, id);
+}
+// .303 Kampfregie (P7): one HUD attack in "adaptive" with the composer's sentence; a local round's commentary is scripted
+const ADAPTIVE = { planner: true, combatNarration: 'adaptive', combatStage: true };
+const SAID = 'Flame lanced across the grass; the wolf yelped, rolled and came on again, smoking.';
+async function hudRound(g, target, skill = 'mage.flame_lance') {
+    const s = g.state();
+    const selection = { id: `h${g.chat.length}`, kind: 'attack', skill, target, approach: true };
+    const mes = naturalText(selection, s, content);
+    g.chat.push({ is_user: true, mes, extra: { avereth_action_input: { v: 1, id: `i${g.chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(g.chat), text: mes, label: 'Angriff', generated: true } } });
+    const u = g.chat.length - 1;
+    const r = await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'normal', settings: ADAPTIVE, llm: g.llm }));
+    if (r.action === 'context') { await answer(g, 'The lance strikes the wolf.'); return 'C'; }
+    assert.equal(r.action, 'panels', JSON.stringify(r.notice || r.action));
+    const llm = async (req) => { g.log.push(req.purpose); return req.purpose === 'comment' ? { content: SAID } : null; };
+    const said = r.comment ? await commentRound(g.chat, u, content, llm) : null;
+    if (r.comment) assert.equal(said?.text, SAID);
+    // what the host does with a panel answer: the input a System line, the panel (with the commentary above) a System message
+    g.chat[u].is_system = true;
+    g.chat.push({ name: 'Avereth System', is_user: false, is_system: true, mes: (said?.text ? `*${said.text}*\n\n` : '') + r.panels.join('\n\n'), extra: { type: 'comment', avereth_panel: true, ...(said?.text ? { avereth_comment: true } : {}) } });
+    return r.comment ? 'B' : 'A';
 }
 function whole(g, label) {
     assert.deepEqual(Validate.scanChat(g.chat, { eventsOf: messageEvents, recordOf: rec }), []);
@@ -190,17 +215,24 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
         assert.ok(!(theirs.strikes || []).length, 'its whole turn: no bite beside it');
         assert.match(sprint.context.text, /sprint/i, 'the narrator is told the sprint');
         await answer(g, 'He sprints off across the grass; the wolf races after him and is at his heels again.');
-        for (let i = 0; i < 6 && g.state().entities[w2].status !== 'dead'; i++) {
-            await act(g, 'I cast Flame Lance at the wolf.', { type: 'use_skill', skill: 'mage.flame_lance', target: w2 });
-            await answer(g, 'The lance strikes the wolf.');
-        }
+        // .303 Kampfregie (P7, T13): the rest of the fight with the HUD in "adaptive"
+        const voices = [];
+        for (let i = 0; i < 6 && g.state().entities[w2].status !== 'dead'; i++) voices.push(await hudRound(g, w2));
         assert.equal(g.state().entities[w2].status, 'dead');
         assert.equal(g.state().encounter, null);
+        // a routine fight against a beast stays on the stage: the receipt alone (A), the commentary for its beat (B)
+        assert.ok(voices.includes('B') && !voices.includes('C'), `a routine fight stays on the stage: ${voices.join('')}`);
+        const local = g.chat.filter((m) => m.is_user && rec(m)?.combat_local);
+        assert.equal(local.length, voices.filter((v) => v !== 'C').length);
+        assert.deepEqual(g.chat.flatMap(messageEvents).filter((e) => e.t === 'time.advanced' && e.d.why === 'combat').length, 1, 'the fight\'s time, once');
 
         // ---- 4. the contract's site: REACH latched; the seal found by a TAKE of a coin stays where it lies (ownership)
         const hut = g.state().anchors[seal.anchors.site].place;
         const ref = g.state().anchors[seal.anchors.thing].reserved;
-        await act(g, 'I walk to the collapsed tally hut.', GO(hut, 'I walk to the collapsed tally hut'));
+        const toHut = await act(g, 'I walk to the collapsed tally hut.', GO(hut, 'I walk to the collapsed tally hut'));
+        // T13: the told turn after the fight hears its untold rounds (the commentary is no fact: it is not passed on)
+        assert.match(toHut.context.text, /COMBAT SINCE THE LAST REPLY/);
+        assert.ok(!toHut.context.text.includes(SAID.slice(0, 30)), 'no commentary in the narrator\'s facts');
         await answer(g, 'He reaches the collapsed tally hut; beams lie across the floor.', { expected: { 1: { arrived: true, at: hut, with: null } }, deltas: [] });
         assert.equal(g.state().quests[seal.id].latched.o1.at, hut);
         await act(g, '*I take 1 gold coin from the rubble*', { type: 'take', object: { new: '1 gold coin' }, qty: null, quote: 'I take 1 gold coin from the rubble' });
@@ -304,7 +336,8 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
 
         // ---- 8. the whole chat, and the cost
         whole(g, 'r282_campaign');
-        assert.deepEqual([...new Set(g.log)].sort(), ['extract', 'plan'], 'no repair, no other call');
+        // .303: the HUD fight's commentary is the one call beside them (its local round with a beat in "adaptive")
+        assert.deepEqual([...new Set(g.log)].sort(), ['comment', 'extract', 'plan'], 'no repair, no other call');
         assert.equal(g.log.filter((x) => x === 'board').length, 0, 'the engine posts the board: no model call for it (research 09)');
     });
 });

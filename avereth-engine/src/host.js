@@ -439,7 +439,7 @@ export function turnBlock(chat, u, content, settings = {}) {
     // AP-04: what the engine booked of his since the last reply, for the context plan of a V4 campaign; the old packing
     // (settings.contextPlan false, and every V3 campaign) stays byte for byte as it was (context.js buildContext)
     const booked = settings.contextPlan !== false && state.meta?.runtime === 'v4' ? bookedSince(chat, p, u, state) : [];
-    // Kampfregie (experiment/hybrid-combat-architecture): rounds the engine resolved without a reply since the last one,
+    // Kampfregie (.303): rounds the engine resolved without a reply since the last one,
     // and why this round is told (a beat), as one registered block (combat_director.js)
     // (from the last reply that told the story: a System answer or an empty reply told none of them)
     // (a told fight moment of a Kampfregie mode also carries the narrator's length guide: combat_director.js TOLD_WORDS)

@@ -115,7 +115,7 @@ body.avs-active #avereth-action-composer.av-ui .avereth-action-controls{display:
 body.avs-active #avereth-action-composer.av-ui .avereth-action-controls [hidden]{display:none!important}
 body.avs-active #avereth-action-composer.av-ui #avereth-action-send-row{flex:1 1 385px;justify-content:end}
 body.avs-active #avereth-action-composer.av-ui #avereth-action-send-row label{font-size:0;flex:0 1 290px}
-/* Kampfregie (experiment): the "Runde erzählen" switch keeps its words on the stage */
+/* Kampfregie (.303): the "Runde erzählen" switch keeps its words on the stage */
 body.avs-active #avereth-action-composer.av-ui #avereth-action-send-row #avereth-action-narrate-row:not([hidden]){font-size:.82rem;flex:0 0 auto;display:inline-flex;align-items:center;gap:.3em;white-space:nowrap}
 body.avs-active #avereth-action-composer.av-ui #avereth-action-mode{font:13px AvText,sans-serif;max-width:100%;width:100%;padding:5px}
 body.avs-active #avereth-action-composer.av-ui :is(#avereth-action-send-row,#avereth-action-chip){margin:0}

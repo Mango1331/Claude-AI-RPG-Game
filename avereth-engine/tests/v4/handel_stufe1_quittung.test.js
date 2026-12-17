@@ -74,8 +74,10 @@ test('Handel 1.7: a click books locally and keeps what it booked with its record
     const before = coin(chat);
     const bought = await click(chat);
     assert.equal(bought.trade_local.grants.length, 1);
-    const potion = foldChat(chat).state.objects[bought.trade_local.grants[0]];
+    const potion = foldChat(chat).state.objects[bought.trade_local.grants[0].id];
     assert.deepEqual([potion.name, potion.qty, potion.holder.entity], ['Healing Potion', 2, 'pc']);
+    // V5: kept as combat_director.js grantSnapshot keeps a fight end's grant (name, units, holder)
+    assert.deepEqual([bought.trade_local.grants[0].name, bought.trade_local.grants[0].qty, bought.trade_local.grants[0].holder], ['Healing Potion', 2, { entity: 'pc' }]);
     assert.deepEqual(bought.trade_local.gone, []);
     assert.deepEqual(bought.trade_local.coin.map((c) => [c.id, c.delta, c.with]), [['pc', -48, party]]);
     const sold = await click(chat, { bid: true });
@@ -112,7 +114,7 @@ test('Handel 1.7: the next told turn hears the local trades once, as the registe
 
 test('Handel 1.7 (G-A pattern): a reply that tells the local trade again books nothing twice: engine_booked, no new stack, no second credit', async () => {
     const tell = (bought, sold) => [
-        `{"type":"object","name":"Healing Potion","kind":"item","qty":2,"holder":"pc","same_as":"${bought.trade_local.grants[0]}"}`,
+        `{"type":"object","name":"Healing Potion","kind":"item","qty":2,"holder":"pc","same_as":"${bought.trade_local.grants[0].id}"}`,
         '{"type":"object","name":"Wolf Fang","kind":"resource","qty":2,"holder":"npc.buyer"}',
         '{"type":"coin.gift","from":"npc.buyer","gold":8,"phase":"transferred","relation":"independent","why":"payment for the fangs","said":"counts eight gold into Alaric\'s palm"}',
     ];

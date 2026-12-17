@@ -2,6 +2,7 @@
 
 | Datei | Inhalt |
 |---|---|
+| [BUILD_303_KAMPFREGIE.md](BUILD_303_KAMPFREGIE.md) | Build .303: Kampfregie mit drei Stimmen (Standard Adaptiv), Kommentar mit 15-s-Grenze, Kampfzeit in allen Modi, Beuteschutz, ST-Einstellungen für den persönlichen Test |
 | [BUILD_302_STREAMING_ERINNERUNG.md](BUILD_302_STREAMING_ERINNERUNG.md) | Build .302: Narrator-Streaming in den Presets, Erinnerungsfilter für Wegbefehle, ST-Einstellungen für den persönlichen Test |
 | [BUILD_284_SPEICHERFORM.md](BUILD_284_SPEICHERFORM.md) | Kompakte Kampagnenanzeigen, Rückleseprüfung, Browserprobe und Messung |
 | [TESTS.md](TESTS.md) | Testprofile, Replay-Referenz, Hostintegration: welche Befehle es gibt |

@@ -61,8 +61,9 @@ test('original refused chat input and notice stay in audit and leave the narrato
     assert.equal(chat[27].extra.avereth.events.length,0);
     const {msg}=await play(chat,original[29].extra.avereth_action_input);
     // .277 (User21 R2-05, no First Strike): the eight quicker wasps act before his Turn and kill him; his Arcane Wave is
-    // never made: 47 events instead of 49 (no MP cost of 14 and no career entry for the cast), MP stay 72
-    const events=rec(msg).events;assert.equal(events.length,47);
+    // never made: 47 events instead of 49 (no MP cost of 14 and no career entry for the cast), MP stay 72. Kampfregie .303
+    // (E22, ENT-501): the fight his death ends books its time, one event more (48)
+    const events=rec(msg).events;assert.equal(events.length,48);assert.equal(events.filter(e=>e.t==='time.advanced'&&e.d.why==='combat').length,1);
     assert.ok(!events.find(e=>e.t==='outcome.recorded').d.outcome.records.some(r=>r.actor==='pc'));
     assert.ok(!events.some(e=>e.t==='career.recorded'));
     const pc=foldChat(chat).state.entities.pc.sheet;assert.equal(pc.hp,0);assert.equal(pc.mp,72);

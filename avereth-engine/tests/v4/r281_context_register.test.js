@@ -64,7 +64,7 @@ test('F5a register: every source has role, class, perspective, cap, growth and s
     // 'settlement' (SETTLEMENT LIFE: Beleg 04 §3 places the line there). It is content, not packing, so the old packing
     // writes it too; only a turn with such an occasion has the section (one corpus turn below: b16-rogue-sale#5)
     // Arch-Paket 2 (§13.5): no npc_arrival (the people of a GO's place are PEOPLE OF lines of PLAYER ACTIONS)
-    // Kampfregie (experiment/hybrid-combat-architecture): one new source, 'combat_since' (the fight rounds no reply has told
+    // Kampfregie (.303): one new source, 'combat_since' (the fight rounds no reply has told
     // yet, class P), right after 'chronicle'. Only a turn after a local round has the section; the digests below stay
     // Handel Stufe 1.7 (Fachplan Handel 11 §5.1, V3): one new source, 'trade_since' (the trades booked with a local receipt
     // since the last told reply, class P), right after 'combat_since'. Only a turn after a local trade has the section

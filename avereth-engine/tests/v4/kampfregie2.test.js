@@ -1,4 +1,4 @@
-// Kampfregie, second stage (GPT counter-review of the Kampfregie, experiment/hybrid-combat-architecture;
+// Kampfregie, second stage (GPT counter-review of the Kampfregie, research stage 2, product .303;
 // src/v4/combat_director.js, src/v4/turn_kind.js):
 //   - a local round runs the turn end a reply would run: a contract's seal (READY) is booked without a told reply, shown
 //     in the receipt and passed on to the next told turn
@@ -8,8 +8,9 @@
 //   - the special states of a turn come from one list (turn_kind.js)
 //   - the untold block keeps its cap with several fight ends (earlier ends folded, never over the cap)
 //   - a fight's end books its time in the Kampfregie modes (none in 'narrated'); the extractor hears it
-//   - the local receipt is compact with the stage, complete without it; marks (gear, a foe's tactic) are shown and told
-//     by their weight; the fight memory names the foes readably; a told fight moment carries the length guide
+//   - the local receipt is compact with the stage, complete without it; a step's fields beyond the engine's own (no
+//     placeholder for later gear effects, .303) are no input of the director; the fight memory names the foes readably;
+//     a told fight moment carries the length guide
 // No model is called in a local round; the extractor answers are scripted (no provider).
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,7 +21,7 @@ import { foldChat, rec, lastToldIndex } from '../../src/host.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
 import { actionPrefix, availableActions } from '../../src/action_input.js';
 import { naturalText } from '../../src/action_text.js';
-import { combatCue, combatSinceBlock, combatClock, combatBeats, localCombatPanel, marksOf, untoldGrants, SINCE_CAP, ROUND_SECONDS, TOLD_WORDS } from '../../src/v4/combat_director.js';
+import { combatCue, combatSinceBlock, combatClock, combatBeats, localCombatPanel, untoldGrants, BEATS, SINCE_CAP, ROUND_SECONDS, TOLD_WORDS } from '../../src/v4/combat_director.js';
 import { SPECIAL_TURN, specialTurn, panelTurn, toldReply } from '../../src/v4/turn_kind.js';
 import { contractReady } from '../../src/v4/guild.js';
 import { estimateTokens } from '../../src/util.js';
@@ -156,8 +157,13 @@ test('Kampfregie 2 (CS-08): what an untold fight end granted is named to the nex
     assert.match(request, /ENGINE GRANTED THIS TURN OR IN A FIGHT END SINCE THE LAST REPLY \(the engine created these; already in Alaric's pack or with the one it names, not lying in the scene\): 11× F-Rank Gnasher Lizard Scale \(obj\.loot\.gnasher_lizard\.scale\.f\); 9× F-Rank Gnasher Lizard Tooth \(obj\.loot\.gnasher_lizard\.tooth\.f\)/);
     assert.deepEqual(stacks.map((o) => [o.id, o.qty, o.holder?.entity]), [['obj.loot.gnasher_lizard.scale.f', 11, 'pc'], ['obj.loot.gnasher_lizard.tooth.f', 9, 'pc']], 'the engine\'s two stacks, no third or fourth');
     assert.deepEqual((rec(chat[id]).rejected || []).map((r) => r.reason ?? r.code ?? r.rule).filter(Boolean).length, 2);
-    const untold = untoldGrants([{ local: { grants: ['a', 'b'] } }, { local: {} }, { local: { grants: ['b', 'c'] } }]);
-    assert.deepEqual(untold, ['a', 'b', 'c']);
+    // .303: each fight end keeps its grants as booked (grantSnapshot); two ends that added to one stack add their units
+    assert.deepEqual(rec(chat.findLast((m) => rec(m)?.combat_local?.grants)).combat_local.grants, [
+        { id: 'obj.loot.gnasher_lizard.scale.f', name: 'F-Rank Gnasher Lizard Scale', qty: 11, kind: 'resource', use: null, holder: { entity: 'pc' } },
+        { id: 'obj.loot.gnasher_lizard.tooth.f', name: 'F-Rank Gnasher Lizard Tooth', qty: 9, kind: 'resource', use: null, holder: { entity: 'pc' } }]);
+    const g = (id, qty) => ({ id, name: id, qty, kind: 'resource', use: null });
+    const untold = untoldGrants([{ local: { grants: [g('a', 1), g('b', 2)] } }, { local: {} }, { local: { grants: [g('b', 3), g('c', 1)] } }]);
+    assert.deepEqual(untold.map((x) => [x.id, x.qty]), [['a', 1], ['b', 5], ['c', 1]]);
 });
 
 test('Kampfregie 2 (CS-08 control): without the recorded grants the same telling creates two duplicate stacks', async () => {
@@ -286,22 +292,21 @@ test('Kampfregie 2: the local receipt is compact with the stage and complete in 
     assert.doesNotMatch(full[0], /Zugbilanz/);
 });
 
-test('Kampfregie 2: marks on a step (gear, a foe\'s tactic) are shown and told by their weight; a quiet mark never tells', () => {
+// .303 (GPT correction to Fachplan 12 §5.4): no placeholder for later gear effects or a foe's tactic. The research's
+// `marks` on a step (marksOf, the beat 'mark') is gone; such a field is no input of the director, the receipt or the block
+test('Kampfregie 2: a step field beyond the engine\'s own (the research\'s marks) is no input: no beat, not shown, not passed on', () => {
     const before = W([fighter('pc', 'pc', 90, 100), fighter('f', 'hostile', 30, 40)]);
     const after = W([fighter('pc', 'pc', 88, 100), fighter('f', 'hostile', 28, 40)]);
-    const rec2 = (marks) => ({ events: [{ t: 'outcome.recorded', d: { outcome: { kind: 'combat', board: { labels: { f: 'Foe f' } }, records: [{ round: 2, actor: 'pc', kind: 'attack', skill_name: 'Strike', strikes: [{ target: 'f', final: 2 }], marks }] } } }] });
-    const quiet = [{ id: 'gear:flutwacht', text: 'Flutwacht held in the narrow passage', weight: 'quiet', source: { kind: 'gear', ref: 'obj.flutwacht' } }];
-    const beat = [{ id: 'tactic:f', text: 'Foe f looks for a way out', source: { kind: 'tactic', ref: 'f' } }];
-    assert.equal(combatCue({ before, after, record: rec2(quiet), input: hud, mode: 'hybrid' }).local, true);
-    const told = combatCue({ before, after, record: rec2(beat), input: hud, mode: 'hybrid' });
-    assert.equal(told.local, false);
-    assert.deepEqual(told.beats.map((b) => b.id), ['mark:tactic:f']);
-    assert.equal(combatCue({ before, after, record: rec2(beat), input: hud, mode: 'mechanical' }).local, true, 'mechanical tells only what is always told');
-    assert.deepEqual(marksOf({ marks: [{ id: 'a', text: 'A' }, { id: 'b' }], records: [{ marks: quiet }] }).map((m) => m.id), ['a', 'gear:flutwacht']);
-    const block = combatSinceBlock([{ outcome: rec2(quiet).events[0].d.outcome }]);
-    assert.match(block, /- R2: Alaric Strike -> Foe f 2 \[Flutwacht held in the narrow passage\]/);
-    const panel = localCombatPanel({ last: { outcome: { kind: 'combat', records: rec2(quiet).events[0].d.outcome.records, board: { round: 2, order: [], labels: { f: 'Foe f' }, hp: [{ id: 'pc', hp: 88, max: 100 }], pc: { mp: 10, max_mp: 20, sta: 5, max_sta: 10, arrows: 0 } } } }, entities: { pc: { id: 'pc', name: 'Alaric' } }, scene: { present: [] }, encounter: null }, content, { mode: 'hybrid' }, {});
-    assert.match(panel, /\nR2: Alaric Strike -> Foe f 2 \[Flutwacht held in the narrow passage\]\n/);
+    const marks = [{ id: 'tactic:f', text: 'Foe f looks for a way out', weight: 'always', source: { kind: 'tactic', ref: 'f' } }];
+    const outcome = { kind: 'combat', board: { labels: { f: 'Foe f' } }, records: [{ round: 2, actor: 'pc', kind: 'attack', skill_name: 'Strike', strikes: [{ target: 'f', final: 2 }], marks }] };
+    assert.ok(!BEATS.some((b) => b.id === 'mark'));
+    assert.equal(combatCue({ before, after, record: { events: [{ t: 'outcome.recorded', d: { outcome } }] }, input: hud, mode: 'hybrid' }).local, true);
+    const block = combatSinceBlock([{ outcome }]);
+    assert.match(block, /- R2: Alaric Strike -> Foe f 2$/);
+    assert.doesNotMatch(block, /way out/);
+    const panel = localCombatPanel({ last: { outcome: { ...outcome, board: { round: 2, order: [], labels: { f: 'Foe f' }, hp: [{ id: 'pc', hp: 88, max: 100 }], pc: { mp: 10, max_mp: 20, sta: 5, max_sta: 10, arrows: 0 } } } }, entities: { pc: { id: 'pc', name: 'Alaric' } }, scene: { present: [] }, encounter: null }, content, { mode: 'hybrid' }, {});
+    assert.match(panel, /\nR2: Alaric Strike -> Foe f 2\n/);
+    assert.doesNotMatch(panel, /way out/);
 });
 
 test('Kampfregie 2: the fight memory names the foes as a reader does: by name, or by kind and number', async () => {

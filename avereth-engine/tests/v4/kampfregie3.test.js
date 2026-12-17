@@ -1,4 +1,4 @@
-// Kampfforschung III (experiment/combat-commentary): the short commentary of a local fight round and the adaptive voice.
+// Kampfregie (.303, research stage III): the short commentary of a local fight round and the adaptive voice.
 // A local round of the modes 'commentary' and 'adaptive' may get one small model call with the round's booked facts only
 // (combat_director.js commentRequest); it is kept in the round's record, shown above the receipt, never extracted and
 // never an event. The adaptive mode decides per round from booked data: a moment with people in it is told (N + X),

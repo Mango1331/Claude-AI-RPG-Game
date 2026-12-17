@@ -36,7 +36,9 @@ test('UI-09 User21 M37: the fight\'s card names Alaric\'s own progress and Level
     if (c[37].extra.avereth_action_input) c[37].extra.avereth_action_input.base_revision = actionPrefix(c, 37);
     const r = await prepareGenerationAsync(c, content, { type: 'normal', llm: async (req) => { throw new Error(`no model: ${req.purpose}`); } });
     assert.equal(r.action, 'context');
-    assert.deepEqual(c[37].extra.avereth.events.map((e) => e.t), original.events.map((e) => e.t), 'the same fight is booked');
+    // Kampfregie .303 (E22, ENT-501): the fight's end books its time in every mode, one event after the archived ones
+    assert.deepEqual(c[37].extra.avereth.events.map((e) => e.t), [...original.events.map((e) => e.t), 'time.advanced'], 'the same fight is booked');
+    assert.equal(c[37].extra.avereth.events.at(-1).d.why, 'combat');
     const s = foldChat(c).state;
     const panel = turnPanel(s, content), lines = Array.isArray(panel) ? panel.join('\n') : String(panel);
     assert.equal((lines.match(/LEVEL UP/g) || []).length, 1);

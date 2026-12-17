@@ -291,10 +291,13 @@ export function localTradePanel(order, turn, growth) {
  */
 export function tradeLocalOf(s, events, party) {
     const moved = (d) => (d.split && s.objects?.[d.split] ? d.split : d.id);
+    // Kampfregie .303 (Vertrag V5): a grant as combat_director.js grantSnapshot keeps it (name, units, kind, use, holder),
+    // so the one reader (untoldGrants) and loot.js engineGrants treat a bought thing like a fight end's grant
+    const snap = (id, qty) => { const x = s.objects?.[id]; return { id, name: x?.name ?? id, qty: qty ?? x?.qty ?? 1, kind: x?.kind || 'item', use: x?.use || null, holder: { entity: 'pc' } }; };
     const grants = [], gone = [], coin = [];
     for (const e of events) {
-        if (e.t === 'object.created' && e.d.object?.holder?.entity === 'pc') grants.push(e.d.object.id);
-        else if (e.t === 'object.moved' && e.d.to?.entity === 'pc') grants.push(moved(e.d));
+        if (e.t === 'object.created' && e.d.object?.holder?.entity === 'pc') grants.push(snap(e.d.object.id, e.d.object.qty));
+        else if (e.t === 'object.moved' && e.d.to?.entity === 'pc') grants.push(snap(moved(e.d), e.d.split ? e.d.qty : undefined));
         else if (e.t === 'object.moved' && e.d.sold_to) gone.push(moved(e.d));
         else if (e.t === 'coin.changed' && e.d.id === 'pc' && e.d.delta) coin.push({ id: 'pc', delta: e.d.delta, why: e.d.why, with: party });
     }

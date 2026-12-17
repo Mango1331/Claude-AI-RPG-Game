@@ -166,7 +166,7 @@ test('labels are combat state only: the fight ends and they are gone; no fact, c
     const words = [...Object.values(g.state.facts).map((f) => propText(g.state, f, content)), ...Object.values(g.state.claims).map((c) => propText(g.state, c, content)),
         ...g.state.memories.map((m) => m.text), ...Object.values(g.state.entities).map((e) => JSON.stringify(e))].join('\n');
     assert.doesNotMatch(words, /Cellar Rat [A-D]\b/);
-    // Kampfregie stage 2 (experiment/hybrid-combat-architecture): unnamed creatures of one kind are one group with their
+    // Kampfregie (.303): unnamed creatures of one kind are one group with their
     // fates counted ("3 cellar rats — 1 killed, 2 survived"), no longer "the cellar rat" once per rat
     assert.match(g.state.memories.find((m) => m.kind === 'combat').text, /\b3 cellar rats — [^.;]*killed/);
     assert.doesNotMatch(Object.fromEntries(worldRows(g.state, content)).Present, /Cellar Rat A/);

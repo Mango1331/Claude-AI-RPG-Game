@@ -1,6 +1,6 @@
 {
  "format": "avereth-replay-accepted-2",
- "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing). | N10 (Jagdsuche und PER, ENT-443–445): N10-02-INIT (2 Fälle der Schnellläufe, einzeln geprüft; der vollständige Korpus wurde laut Auftrag nicht nachgespielt). | User28-Korrekturen (12.12.2026, ENT-447): U28-03-BAND (18 Fälle, davon 3 bereits angenommene mit erneuertem Fingerabdruck: b16-rogue-sale#30, b19-mage#66, b19-mage#88), U28-15-BID (1 Fall) und nachgetragen N10.1-SEARCH (4 Fälle); alle einzeln gegen den Ausgangsstand d257bf64 geprüft. Der vollständige Batch- und Modern-Korpus wurde wie seit N10 nicht angenommen. | User29-Verbesserungspatch AP3 (13.12.2026): U29-P14P15 (164 neue Fälle, 24 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP0-Stand e8f4cf8c geprüft: nur STA-Ereignisse und STA-Text. 30 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen. | User29-Verbesserungspatch AP2 (13.12.2026): U29-P11 (4 neue Fälle, 2 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP3-Stand b3f22a7a geprüft. P07/P10/P08/P09/P13/P12 ändern keinen Batch-Fall. | User29-Verbesserungspatch AP4 (13.12.2026): U29-P17 (1 Fall) und U29-P22 (1 Fall), je gegen den AP7-Stand 718f94ef geprüft; AP7, AP1a/b, AP5, AP6 und der Abschluss ändern keinen Batch-Fall (Abschlussvergleich gegen AP0 e8f4cf8c: 224 Fälle, alle aus AP3, AP2 und AP4). | User30-Korrekturpatch .289 (14.12.2026): Ursachen U30-B3-LETTERS, U30-B7-PRIMER, U30-B6-CYCLE (nur AP5); 26 neue Fälle, 67 bereits angenommene mit erneuertem Fingerabdruck, je Fall gegen den AP0-Stand a4274641 auf Blattebene geprüft (176 Fälle weichen vom AP0-Stand ab: 164 nur Buchstaben, 11 Primerzeilen, 1 Zyklus-Hinweis). 83 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen (bekannte 257). AP1–AP4 und AP6 ändern keinen Batch-Fall. | Kampfregie .303 (N3 a, 17.12.2026): 186 neue Fälle der Kampfregie mit ihrem Fingerabdruck am Stand 5669ce9f eingetragen (Replay identisch mit KI-1 178dc4d3 und 996833b8): KR303-END-E16E22 (118), KR303-END-E22 (1), KR303-AUTH-E22 (65, davon 5 mit entfallenem dungeon.booked), KR303-REASON-E22 (2, protocol). Alle 186 waren am Basisstand .302 8a79798b referenzgleich und sind je Fall gegen diesen Stand auf Ereignis- und Feldebene geprüft: nur Kampferinnerungstext (E16), Kampfzeit (E22) und deren Uhrfolge in Minutenfeldern. Die 247 am Basisstand offenen Fälle bleiben offen. Modern: modern_accepted.json unverändert; alle 24 von der Kampfregie geänderten Einträge waren am Basisstand bereits offen und bleiben offen, damit keine ältere Abweichung mitfreigegeben wird. Kein --rebase.",
+ "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing). | N10 (Jagdsuche und PER, ENT-443–445): N10-02-INIT (2 Fälle der Schnellläufe, einzeln geprüft; der vollständige Korpus wurde laut Auftrag nicht nachgespielt). | User28-Korrekturen (12.12.2026, ENT-447): U28-03-BAND (18 Fälle, davon 3 bereits angenommene mit erneuertem Fingerabdruck: b16-rogue-sale#30, b19-mage#66, b19-mage#88), U28-15-BID (1 Fall) und nachgetragen N10.1-SEARCH (4 Fälle); alle einzeln gegen den Ausgangsstand d257bf64 geprüft. Der vollständige Batch- und Modern-Korpus wurde wie seit N10 nicht angenommen. | User29-Verbesserungspatch AP3 (13.12.2026): U29-P14P15 (164 neue Fälle, 24 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP0-Stand e8f4cf8c geprüft: nur STA-Ereignisse und STA-Text. 30 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen. | User29-Verbesserungspatch AP2 (13.12.2026): U29-P11 (4 neue Fälle, 2 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP3-Stand b3f22a7a geprüft. P07/P10/P08/P09/P13/P12 ändern keinen Batch-Fall. | User29-Verbesserungspatch AP4 (13.12.2026): U29-P17 (1 Fall) und U29-P22 (1 Fall), je gegen den AP7-Stand 718f94ef geprüft; AP7, AP1a/b, AP5, AP6 und der Abschluss ändern keinen Batch-Fall (Abschlussvergleich gegen AP0 e8f4cf8c: 224 Fälle, alle aus AP3, AP2 und AP4). | User30-Korrekturpatch .289 (14.12.2026): Ursachen U30-B3-LETTERS, U30-B7-PRIMER, U30-B6-CYCLE (nur AP5); 26 neue Fälle, 67 bereits angenommene mit erneuertem Fingerabdruck, je Fall gegen den AP0-Stand a4274641 auf Blattebene geprüft (176 Fälle weichen vom AP0-Stand ab: 164 nur Buchstaben, 11 Primerzeilen, 1 Zyklus-Hinweis). 83 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen (bekannte 257). AP1–AP4 und AP6 ändern keinen Batch-Fall. | Kampfregie .303 (N3 a, 17.12.2026): 186 neue Fälle der Kampfregie mit ihrem Fingerabdruck am Stand 5669ce9f eingetragen (Replay identisch mit KI-1 178dc4d3 und 996833b8): KR303-END-E16E22 (118), KR303-END-E22 (1), KR303-AUTH-E22 (65, davon 5 mit entfallenem dungeon.booked), KR303-REASON-E22 (2, protocol). Alle 186 waren am Basisstand .302 8a79798b referenzgleich und sind je Fall gegen diesen Stand auf Ereignis- und Feldebene geprüft: nur Kampferinnerungstext (E16), Kampfzeit (E22) und deren Uhrfolge in Minutenfeldern. Die 247 am Basisstand offenen Fälle bleiben offen. Modern: modern_accepted.json unverändert; alle 24 von der Kampfregie geänderten Einträge waren am Basisstand bereits offen und bleiben offen, damit keine ältere Abweichung mitfreigegeben wird. Kein --rebase. | Handel .304 (17.12.2026, Nutzerentscheidung: die 97 Handelsvorschläge aus Kapitel 14 nach gezielter Prüfung der Korrekturfolgen): 15 Fälle mit unverändertem Fingerabdruck am Kandidaten (KH-TOLD 9, KH-AUTH 5, KH-AMPLE 1) eingetragen. Die übrigen 82 ändern ihren Fingerabdruck durch Stufe 3 (Vertrag cmd-2.0, R5) und die Richtpreisfreigabe; sie sind je Fall gegen e9929a83 verglichen (61 mit gleichen Buchungsereignissen, 6 mit geänderter Goldbuchung, alle begründet) und bleiben offen bis zur Referenzpflege des Testauftrags (recherche/AVERETH_HANDELSARCHITEKTUR/17_TESTANPASSUNGSBEDARF.md). Kein --rebase.",
  "reference_sha": "2d6d393d12e3844377451683731b16bfacabb828",
  "rules": [],
  "cases": {
@@ -933,7 +933,82 @@
    "fingerprint": "sha256:7f2a5380f012e8aaf6eabba59125f8a9fad3507719afcb103fda6940fab407d3",
    "category": "mechanical",
    "reason": "KR303-AUTH-E22: Im Kampfzug lehnt time_authority die erzählte Zeit ab (die Zeit einer Kampfrunde gehört der Engine, E22). Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder (Erinnerung, thread/fact since/updated, entity left). Gegen .302 (8a79798b, dort referenzgleich) je Fall auf Ereignis- und Feldebene geprüft."
+  },
+  "b17-rogue#26": {
+   "fingerprint": "sha256:fdaec5ac85ead660fcaa94cc2b154d36f0e7e809ecd9827443c9a440a29afa5f",
+   "category": "semantic",
+   "reason": "KH-TOLD (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b17-rogue#224": {
+   "fingerprint": "sha256:a4e3a1ce588a25e07994249dc0d756e4872cfa117e39c713f66e23dc6f2e0a17",
+   "category": "semantic",
+   "reason": "KH-TOLD (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b17-warrior#23": {
+   "fingerprint": "sha256:145c2fdf0580e41f94cf043de595f87cba85742ddabbdc8a4b1c2d14beee36b6",
+   "category": "protocol",
+   "reason": "KH-AUTH (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-warrior#223": {
+   "fingerprint": "sha256:464bbba5deea6bde1eb5fdd9114073ae309620c958b72348c13038d61f77993a",
+   "category": "protocol",
+   "reason": "KH-AUTH (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-warrior#303": {
+   "fingerprint": "sha256:b6c7669945b0937027cc885cda143c5684b6b0e4a0bdd15db0b4aca6e351e6b7",
+   "category": "protocol",
+   "reason": "KH-AUTH (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-rogue#201": {
+   "fingerprint": "sha256:6cdd7249572f707292d548c230f4bcba60969dd4de23ad22ffd066957ec690e6",
+   "category": "protocol",
+   "reason": "KH-AUTH (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-warrior#38": {
+   "fingerprint": "sha256:81507d60e90f3371d86abd1547279d46a2559a9ac4ed67ff0ac06501b7c38623",
+   "category": "semantic",
+   "reason": "KH-TOLD (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b19-mage#107": {
+   "fingerprint": "sha256:0ace443f5818d4f26c915dee73b4ceff88116c0a63c6f5b6330bc02934c9e605",
+   "category": "protocol",
+   "reason": "KH-AUTH (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-rogue#40": {
+   "fingerprint": "sha256:9ba07a04e531eaab462817dea54a6eadee3660851cf74ee16581d193fa0b7309",
+   "category": "semantic",
+   "reason": "KH-TOLD (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b19-rogue#48": {
+   "fingerprint": "sha256:c896482805c8339668a4e60012635c9799a51d0dd2b282629e29e8449e6c0bc5",
+   "category": "semantic",
+   "reason": "KH-TOLD (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b19-warrior#86": {
+   "fingerprint": "sha256:cef882e0b3598468052eafe51f92a0a99de675cbfef9c469029cb9079f75fdca",
+   "category": "semantic",
+   "reason": "KH-TOLD (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b19-warrior#90": {
+   "fingerprint": "sha256:9017e5ecb8979ea517f5ae50ff6d5e9098e79aad114d65a0dee6585119aeb561",
+   "category": "semantic",
+   "reason": "KH-TOLD (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b19-warrior#112": {
+   "fingerprint": "sha256:0340950dfc1ec8f0bdfcef34a30e5e8f1b673fc614f65498be1dabb98722788c",
+   "category": "semantic",
+   "reason": "KH-TOLD (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b19-warrior#320": {
+   "fingerprint": "sha256:56a12911c4207e65497dbae2d55b4966a6bcdf21334d1607b3811773099b854c",
+   "category": "semantic",
+   "reason": "KH-TOLD (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b19-warrior#334": {
+   "fingerprint": "sha256:ed5c67465507f1ca63f0ff22eeeb16da152223a4f368d912f455aa6c7b878d70",
+   "category": "semantic",
+   "reason": "KH-AMPLE (Handel .304, Nutzerentscheidung 17.12.2026): Handel Stufe 0.4/1.2 (ENT-438): ein GEAR-MARKET-Wertesatz je Händler; das offene Regal bleibt stehen (ample) und überspringt Schlüssel, die es hält, statt jede Woche einen weiteren offenen Satz derselben Waffen anzulegen"
   }
  },
- "engine": "4.3.0-c.6.6.303"
+ "engine": "4.3.0-c.6.6.304"
 }

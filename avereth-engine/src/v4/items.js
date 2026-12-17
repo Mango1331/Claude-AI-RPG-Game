@@ -259,7 +259,10 @@ function tiersForRank(content, rank) {
 export function gearMarketText(content, balance = false, audience = 'narrator') {
     const kinds = content.gear?.instances?.gear_kinds || [];
     const marketRank = content.gear.instances.market_rank;
-    const staff = ['common', 'fine', 'superior', 'exceptional'].map(q => `${q} ${itemProfile(content, { name: `${q} ${marketRank}-Rank staff`, balance })?.matk ?? '?'}`).join(', ');
+    // Handel Stufe 0.4 (Fachplan Handel 11 §7.1; Gutachten Einfachheit D6): die Werte, die eine Angebotszeile wirklich
+    // bekommt (gearOfferProfile, der eine Profilweg des Markts), für Erzähler, Planner und Extractor gleich – nicht mehr
+    // die Referenzkurve (balance false: 6/8/10/12) im Katalog neben den Marktwerten (10/14/18/22) beim Erzähler
+    const staff = ['common', 'fine', 'superior', 'exceptional'].map(q => `${q} ${gearOfferProfile(content, { base: 'staff', quality: q, rank: marketRank })?.matk ?? '?'}`).join(', ');
     const mixed = 'Specialists and connected suppliers may actually stock E equipment alongside F. Establish their wares and access from the place, trade and history. Wealth, occupation or PC level alone establish no equipment rank. State an E article’s rank in its offer. E weapon guides by quality, crude through exceptional: ' +
         tiersForRank(content, 'E').join('/') + ' gold. E manuals ~240 gold; rare Skill Stones ~800 gold or more; stock is individual.';
     const categories = `${kinds.map(k => `${k.words.slice(0, 2).join('/')} (${k.slot})`).join('; ')}`;
@@ -403,6 +406,55 @@ export function itemProfile(content, { name, rank: explicitRank, kind = 'item', 
     const p = { kind: 'gear', base: g.id, title: null, rank: r, quality: q.tier, ...(balance && r === 'F' && g.slot === 'weapon' ? { balance: 114 } : {}), slot: g.slot, family, atk: vals.atk || 0, matk: vals.matk || 0, def: vals.def || 0, mdef: vals.mdef || 0 };
     return { ...p, value_gold: valueOf(content, p) };
 }
+
+// ------------------------------------------------------------------------------------------------ Handel Stufe 0.2
+// Fachplan Handel 11 §2.2, R6 (GPT-Korrektur 1): der Warenschlüssel ist die Warenklasse einer geregelten Ware – Art,
+// Basis, Rang, Qualität und Effekt-IDs –, nie die Handelsrichtung (Zeile oder Gebot) und nie die Identität eines
+// Stapels (die Objekt-ID). Ein Unikat ohne Profil hat keine Klasse und behält seine Zeile (line:<Angebot>/<Zeile>).
+// Der Name ist Anzeige und nur Rückfall für Dinge ohne Schlüssel.
+
+const keyPart = (v) => String(v ?? '-').toLowerCase().replace(/[^a-z0-9_.]+/g, '_');
+
+/**
+ * Der Schlüssel eines Profils, einer Angebotszeile (ihr Profil, sonst ihre Vorlage, sonst als Unikat ihre Zeile mit
+ * { offer }) oder null. "gear:martial_weapon.melee:f:fine",
+ * "restore:item.healing_potion:f:common:heal", "item:<Vorlage>", "line:offer.t3/l2".
+ */
+export function wareKey(content, x, { offer = null } = {}) {
+    if (!x || typeof x !== 'object') return null;
+    const line = typeof x.what === 'string';
+    const p = line ? (x.profile ?? null) : x;
+    if (p?.kind) {
+        const fx = [...new Set([p.effect, ...(Array.isArray(p.effects) ? p.effects.map((e) => e?.id ?? e?.kind ?? e) : [])].filter((e) => typeof e === 'string'))].sort();
+        const base = p.kind === 'skill_source' ? `${p.source}.${p.fn || 'none'}${p.aspects?.length ? `.${p.aspects.join('+')}` : ''}${p.tags?.length ? `.${p.tags.join('+')}` : ''}`
+            : p.kind === 'gear' ? `${p.base ?? p.slot}.${p.family || 'any'}` : p.base ?? null;
+        if (!base) return null;
+        return [p.kind, base, p.rank || 'F', p.kind === 'skill_source' ? null : p.quality || 'common', fx.length ? fx.join('+') : null].filter((v) => v !== null).map(keyPart).join(':');
+    }
+    if (!line) return null;
+    if (x.profile === undefined && content) {
+        const tpl = gearOf(content, x.what);
+        if (tpl) return `item:${keyPart(tpl.id)}`;
+    }
+    return offer && x.id ? `line:${offer}/${x.id}` : null;
+}
+
+/**
+ * Der Schlüssel eines Objekts: der bei seiner Entstehung gesetzte (ware.key), sonst aus seinem Profil, seiner Vorlage oder
+ * – Beute – aus Art, Material und Rang; null für ein gewöhnliches Ding ohne Klasse (dann gilt sein Name).
+ */
+export function wareKeyOf(content, o) {
+    if (!o) return null;
+    if (typeof o.ware?.key === 'string') return o.ware.key;
+    const p = content ? profileOf(content, o) : null;
+    if (p) return wareKey(content, p);
+    if (o.kind === 'resource' && o.material) return ['resource', `${o.species || 'any'}.${o.material}`, o.rank || 'F'].map(keyPart).join(':');
+    if (o.template) return `item:${keyPart(o.template)}`;
+    return null;
+}
+
+/** Art und Basis eines Schlüssels ("restore:healing_potion"): die Klasse ohne Rang, Qualität und Effekte, oder null. */
+export const wareBase = (key) => typeof key === 'string' && !key.startsWith('line:') ? key.split(':').slice(0, 2).join(':') : null;
 
 /**
  * A guideline price in copper for a profile (content gear instances.value): what an ordinary merchant would ask for an

@@ -1,4 +1,5 @@
 import { coinMove } from './cash.js';
+import { namedFor } from './quests/blocks.js';
 import { chosenQuarry, findIndividual, quarryTrail } from './quarry.js';
 import { knownRouteTarget } from './known_routes.js';
 import { arrivalEvents, arrivalFloor, travelTimeEvents, travelManaEvent, nearbyNewPlace, onTheWay } from './arrival.js';
@@ -539,11 +540,23 @@ function deskHandover(s, content, c, ctx, o) {
     if (!o || !hallOf(s, s.scene.at) || !toDesk(s, c) || independentPayment(c)) return null;
     for (const k of (env(ctx).commands || []).filter((x) => x !== c && x.type === 'quest.turn_in')) {
         const q = pickQuest(s, k.quest, ['active', 'completed'], 'guild_contract').q;
-        if (!q || !isV2(q)) continue;
+        if (!q) continue;
         const earlier = (k.seq ?? 0) < (c.seq ?? 0);
         if (earlier && (ctx.booked.handed || []).some((x) => x.id === o.id && x.quest === q.id))
             return { status: 'resolved', line: `GIVES — ${o.name}: handed over to the Guild with the turn-in of ${questLine(q)} above; nothing more changes hands.` };
-        if (!deskTakes(s, content, q, o.id) || o.holder?.entity !== 'pc') continue;
+        if (o.holder?.entity !== 'pc') continue;
+        // Handel Stufe 0.5 (Fachplan Handel 11 §3.3, B07 F1): Übergabe und Abgabe sind ein Akt, auch wenn der Schalter die
+        // Sache für den Vertrag nicht zählt (ein Vertrag ohne Warenklasse, ein anderer Name): scheitert die Abgabe, bleibt
+        // die Sache seine; vor der Abgabe wartet die Übergabe auf sie. Nach einer angenommenen Abgabe ist sie gewöhnlich
+        if (!isV2(q) || !deskTakes(s, content, q, o.id)) {
+            // nur was an diesen Vertrag gebunden ist (seine Sache, oder was sein Ziel nennt); anderes bleibt eine gewöhnliche
+            // Übergabe in ihrer Reihenfolge (Review .300)
+            if (!(o.for_quests || []).includes(q.id) && !(q.objectives || []).some((ob) => ['SUPPLY', 'DELIVER', 'GIVE', 'RECOVER'].includes(ob.block || ob.verb) && namedFor(content, ob, o))) continue;
+            const done = earlier ? ctx.resolutions.find((r) => r.seq === k.seq) : null;
+            if (earlier ? !done || done.status !== 'refused' || done.reason === 'already_completed' : q.status !== 'active') continue;
+            if (!earlier) return { status: 'resolved', line: `GIVES — ${o.name}: laid on the Guild desk with the turn-in of ${questLine(q)} below; only what the Guild takes for the contract changes hands, and only if it accepts the turn-in. Anything else, and everything if the turn-in is refused, stays his.` };
+            return { status: 'refused', reason: 'turn-in refused', line: `NOT GIVEN — ${o.name} went with the turn-in of ${questLine(q)}, which the desk refused above: he keeps it.` };
+        }
         if (earlier) return { status: 'refused', reason: 'turn-in refused', line: `NOT GIVEN — ${o.name} was for ${questLine(q)}, whose turn-in the desk refused above: he keeps it.` };
         return { status: 'resolved', line: `GIVES — ${o.name}: laid on the Guild desk for ${questLine(q)}; the turn-in below makes the hand-over of what the contract takes, and anything more stays his. It changes hands only if the Guild accepts the contract; if the desk refuses it, he keeps it.` };
     }

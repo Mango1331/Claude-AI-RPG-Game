@@ -38,7 +38,7 @@ import { headOf, countShort, tallyText, clearCreditKey, huntRuleText, huntDanger
 import { objectiveAnchor, recoverableWhy } from '../contract_terms.js';
 import { wornByPc, goneForGood, findAnchor } from '../anchors.js';
 import { normText, slug } from '../../util.js';
-import { fitsGoods, goodsWhy, goodsClass, useOf } from '../items.js';
+import { fitsGoods, goodsWhy, goodsClass, useOf, itemProfile, wareKey, wareKeyOf, wareBase } from '../items.js';
 import { plural, placeOfAtlas } from './core.js';
 
 /** The registered blocks by id. */
@@ -397,7 +397,21 @@ defineBlock({
 // AP-02 (.300): a SUPPLY of a goods class (o.goods, rules.json items.goods) counts every unit in his hands that is of the
 // class by what it is (food that keeps, not spoiled), whatever the story called it; a SUPPLY without one keeps its name's
 // head word. A refusal names what was counted and what he holds that is not of the class, and why
-const supplyFits = (s, content, o) => (x) => o.goods && content ? fitsGoods(s, content, x, o.goods) : headOf(x.name) === headOf(o.what);
+// Handel Stufe 0.2 (Fachplan Handel 11 §3.3, R6): ohne Warenklasse zählt bei Ware mit Profil ihre Basis (Art und Grundtyp,
+// gleich welcher Rang oder welche Qualität), wie die Story sie auch nennt; das Kopfwort bleibt Rückfall für Dinge ohne
+// Schlüssel. Ein Heiltrank zählt nicht für einen Manatrank, ein umbenannter Heiltrank zählt
+function namedFits(content, o) {
+    const want = content ? wareBase(wareKey(content, itemProfile(content, { name: o.what }))) : null;
+    return (x) => {
+        const have = want && wareBase(wareKeyOf(content, x));
+        return have ? have === want : headOf(x.name) === headOf(o.what);
+    };
+}
+function supplyFits(s, content, o) {
+    return o.goods && content ? (x) => fitsGoods(s, content, x, o.goods) : namedFits(content, o);
+}
+/** Stufe 0.5: ob ein Ding dem Gegenstand eines Ziels entspricht (Schlüsselbasis, sonst Kopfwort), ohne Warenklasse. */
+export const namedFor = (content, o, x) => !!o?.what && namedFits(content, o)(x);
 function supply(s, o, available = new Map(), content = null) {
     const units = [];
     let left = o.qty;

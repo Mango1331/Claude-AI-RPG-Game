@@ -12,7 +12,7 @@ import { claim, payClaim } from '../party_rewards.js';
 // (review of 4.1.0: three flasks bought for the price of one, ten herbs sold while he held one, a partial sale that
 // handed over the whole stack). The command handlers (src/v4/commands.js) and the world applier (src/v4/world.js)
 // both book through here.
-import { itemTraits, equipmentSlotKnown, gearOf, freeObjectId } from './items.js';
+import { itemTraits, equipmentSlotKnown, gearOf, freeObjectId, wareKey } from './items.js';
 import { normText } from '../util.js';
 import { hallOf, lastingClaim, placeName } from './domain.js';
 import { rulesetOf } from '../content.js';
@@ -175,7 +175,7 @@ export function acceptanceWhy(c, offer, party, units = null, { side = null } = {
  * and how they were found do not make them different goods. Different qualities or units never share a rate because
  * their names agree.
  */
-const STACK_BOOKKEEPING = new Set(['id', 'qty', 'holder', 'source', 'marks', 'for_quests', 'had_pc', 'laid_by_pc', 'in_name', 'owner']);
+const STACK_BOOKKEEPING = new Set(['id', 'qty', 'holder', 'source', 'marks', 'for_quests', 'had_pc', 'laid_by_pc', 'in_name', 'owner', 'ware']);
 export function sameGoods(a, b) {
     if (!a || !b) return false;
     const keys = new Set([...Object.keys(a), ...Object.keys(b)].filter((k) => !STACK_BOOKKEEPING.has(k)));
@@ -924,7 +924,11 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
         const id = freeObjectId(s, objectId(p.line.what));
         // A bargain, including a narrated one, caps resale at every counter.
         const paid = { offer:offer.id, paid_each:Math.floor(p.gold / p.units), ...(p.line.creative ? {creative:true} : {}) };
-        emit({ t: 'object.created', d: { object: { id, name: p.line.what, ...(p.line.appearance ? {appearance:p.line.appearance} : {}), kind: 'item', stack: p.units > 1, qty: p.units, unit: null, ...traits, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'bought', from: offer.seller, ...paid } } } });
+        // Handel Stufe 0.2 (Fachplan Handel 11 §2.3, R6): Klasse, Zeile und Verkäufer bei der Entstehung, danach unverändert;
+        // die Preisbasis ist source.paid_each (der gezahlte Preis je Einheit, wie bisher)
+        const key = content ? wareKey(content, traits.profile ?? null) ?? wareKey(content, p.line, { offer: offer.id }) : null;
+        const ware = key ? { ware: { key, line: p.line.id, seller: offer.seller } } : {};
+        emit({ t: 'object.created', d: { object: { id, name: p.line.what, ...(p.line.appearance ? {appearance:p.line.appearance} : {}), kind: 'item', stack: p.units > 1, qty: p.units, unit: null, ...traits, ...ware, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'bought', from: offer.seller, ...paid } } } });
     }
     const treated = [], held = [], ids = new Set();
     for (const p of picks.filter((x) => x.line.kind === 'service' && x.line.service !== 'guild_registration')) {

@@ -5,6 +5,7 @@
 // werden nur Zahlen in Gold (goldEvidence), ein Fragezeichen am Satzende und die Beträge der letzten Antwort.
 import { goldEvidence } from '../economy.js';
 import { purchaseQuantityLimit, toldContradiction } from './trade.js';
+import { deskStaff } from './guild.js';
 
 export const QUESTION = /^(?:\s*[^.!?;]+\?)+\s*$/; // Z4: ein Schritt, dessen Zitat nur aus Fragesätzen besteht (auch für pay)
 /** Der Betrag steht als ganze Goldsumme in diesem Text (die letzte Antwort zeigte den Preis), in Ziffern oder Worten –
@@ -29,7 +30,8 @@ function tagShown(s, row) {
 
 /**
  * Z1–Z6 über die trade-Befehle einer Nachricht. Ergebnis je Befehl (nach seq): action book | tag | refuse | request |
- * invalid, dazu der Korb (alle Befehle einer Gegenpartei teilen sein Ergebnis) und je gebuchter oder ausgezeichneter Zeile
+ * invalid, dazu der Korb (alle Befehle einer Gegenpartei teilen sein Ergebnis; ein Schritt, der auf einen anderen als einen
+ * Handelsschritt derselben Gegenpartei wartet, hat seinen eigenen, GPT-HU-07) und je gebuchter oder ausgezeichneter Zeile
  * Einheiten und Summe. Z1 (Gegenüber, Seite, Bestand, Börse) lehnt ab; Z2 (Preis gezeigt), Z3 (letzte Antwort nannte einen
  * anderen Betrag), Z4 (Frage), Z5 (andere Zeilen passen ebenso), Z6 (genannter Betrag oder Grenze passt nicht) geben das
  * Preisschild. Eine Zeile ohne ganzen oder ohne verbindlichen Preis ist ein Preisschild ohne Knopf (price/terms).
@@ -41,6 +43,7 @@ export function consentOf(s, commands, { book, recent = '' }) {
     const verdicts = new Map();
     const baskets = new Map();
     const present = new Set((s.scene?.present || []).filter((id) => id !== 'pc'));
+    const keyOf = new Map(); // seq → Schlüssel seines Korbs
     for (const c of commands) {
         if (c.line === null || c.line === undefined) { verdicts.set(c.seq, { action: 'request' }); continue; }
         const row = book.find((r) => r.ref === c.line);
@@ -48,10 +51,20 @@ export function consentOf(s, commands, { book, recent = '' }) {
         // eine bezahlte Behandlung, die er einfordert: nichts zu zahlen, nichts zu prüfen (der Handler gibt sie oder sagt warum nicht)
         if (row.claim) { verdicts.set(c.seq, { action: 'claim', row }); continue; }
         const party = row.party || row.seller;
-        if (!baskets.has(party)) baskets.set(party, { party, items: [] });
-        baskets.get(party).items.push({ c, row });
+        // GPT-HU-07: ein Schritt, der auf einen anderen Schritt seiner Nachricht wartet (needs), gehört nicht in den Korb, den
+        // der erste Handelsschritt dieser Gegenpartei vorab bucht. Er bildet einen eigenen Korb, den erst sein eigener Schritt
+        // bucht, nachdem resolveCommands die Voraussetzung geprüft hat. Wartet er auf einen Handelsschritt derselben Gegenpartei,
+        // bleibt er in dessen Korb (atomar wie bisher)
+        const after = Number.isInteger(c.needs) && keyOf.has(c.needs) && baskets.get(keyOf.get(c.needs)).party === party ? keyOf.get(c.needs) : null;
+        const key = !Number.isInteger(c.needs) ? party : after ?? `${party}#${c.seq}`;
+        keyOf.set(c.seq, key);
+        if (!baskets.has(key)) baskets.set(key, { party, items: [] });
+        baskets.get(key).items.push({ c, row });
     }
     let purse = Number(s.entities?.pc?.sheet?.gold) || 0;
+    // GPT-HU-08: das Personal des Gildenschalters, wie Buch (counter.js tradeOf) und HUD (action_input.js) es lesen; nur gelesen,
+    // wenn er die Gebühr der Gilde einer anwesenden Person gibt
+    let staff = null;
     for (const basket of baskets.values()) {
         const { items } = basket;
         items.sort((a, b) => (a.row.side === 'sell' ? 0 : 1) - (b.row.side === 'sell' ? 0 : 1));
@@ -72,9 +85,13 @@ export function consentOf(s, commands, { book, recent = '' }) {
         const taken = new Map();
         for (const it of items) {
             const { c, row, units, total } = it;
-            // Z1: wer, welche Seite, wie viel, womit. Das genannte Gegenüber muss die Zeile führen; eine Zeile der Gilde oder
-            // des Tors hat keine Person, die sie führt (wer am Tisch steht, nimmt die Gebühr für sie)
+            // Z1: wer, welche Seite, wie viel, womit. Das genannte Gegenüber muss die Zeile führen
             if (present.has(row.party) && c.with !== null && c.with !== undefined && c.with !== row.party) { z1 = z1 || { why: 'partner', it }; continue; }
+            // GPT-HU-08: eine Zeile der Gilde oder des Tors führt keine Person. Ohne Gegenüber ist sie die Gebühr der Institution,
+            // an der Gilde nimmt sie auch das Personal ihres Schalters (deskStaff). Eine andere anwesende Person, die er nennt –
+            // beim Tor jede, sein Wächter ist nur ein Name des Inhalts –, nimmt sie nicht von selbst: Preisschild mit Knopf
+            const stranger = row.canon && !s.entities?.[row.party] && typeof c.with === 'string' && present.has(c.with)
+                && !(row.party === 'guild' && (staff ??= deskStaff(s)).includes(c.with));
             if (c.side !== row.side) { z1 = z1 || { why: 'side', it }; continue; }
             const stored = s.offers?.[row.offer];
             const line = stored?.lines?.find((l) => l.id === row.line);
@@ -91,6 +108,7 @@ export function consentOf(s, commands, { book, recent = '' }) {
                 : row.terms !== 'firm' ? 'terms'
                 // Z3 nicht, wenn seine eigenen Worte den Preis der Engine nennen: er kennt ihn
                 : told && !shown && !money.gold?.includes(total) ? 'Z3'
+                : stranger ? 'staff'
                 : QUESTION.test(String(c.quote || '')) ? 'Z4'
                 : (c.alt || []).length ? 'Z5'
                 : money.unclear ? 'Z6'

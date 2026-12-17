@@ -601,6 +601,8 @@ function tagReason(s, b) {
     const it = b.items.find((x) => x.why) || b.items[0];
     const { row, c } = it;
     if (it.why === 'Z3') return `the last reply named ${it.told?.told_gold ?? 'another'} gold for ${row.what}; the binding price is the engine's`;
+    // GPT-HU-08: die Gebühr der Gilde oder des Tors, genannt an eine Person, die sie nicht für die Institution nimmt
+    if (it.why === 'staff') return `${who(s, c.with)} does not take this fee for ${row.gate ? 'the gate' : 'the Guild'} (${row.what})`;
     if (it.why === 'Z4') return `his words ask about ${row.what} rather than take it`;
     if (it.why === 'Z5') return `his words fit several lines (${[c.line, ...(c.alt || [])].join(', ')}); the card names the first`;
     if (it.why === 'Z6') return `the amount or limit he names is not the price of ${row.what}`;
@@ -2173,7 +2175,8 @@ const HANDLERS = {
         // Handel Stufe 3: die Übergabe eines Gegenstands, den ein trade dieser Nachricht derselben Person verkauft, gehört zu
         // diesem Handel – er bucht Ware und Münze zusammen, zeichnet aus oder lehnt ab; allein wird nichts übergeben
         const thing = objectOf(s, content, c.object);
-        const sale = thing && (ctx.consent?.baskets || []).find((b) => b.party === c.to)?.items
+        // (GPT-HU-07: eine Gegenpartei kann neben ihrem Korb einen Korb eines abhängigen Schritts haben)
+        const sale = thing && (ctx.consent?.baskets || []).filter((b) => b.party === c.to).flatMap((b) => b.items)
             .find((x) => x.row.side === 'sell' && (x.row.object === thing.id || (x.row.objects || []).some((y) => y.id === thing.id)));
         if (sale) {
             const booked = ctx.consent.verdicts.get(sale.c.seq)?.action === 'book';

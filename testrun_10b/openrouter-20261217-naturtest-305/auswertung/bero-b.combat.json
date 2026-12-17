@@ -1,0 +1,154 @@
+[
+ {
+  "step": 25,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric moves closer · Alaric -1 HP\nAlaric 84/85 HP · MP 60/60 · STA 100/100 — foes: River Slime ",
+  "ms": 13209,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 27,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nR2: Alaric Heavy Slash -> River Slime A 28 (STA 100->93) · Alaric -1 HP\nAlaric 83/85 HP · MP 60/60 · STA 93/100 —",
+  "ms": 13768,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 29,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   1979
+  ],
+  "panel": "The slime came on in a rolling swell, and Alaric met it with the longsword's full weight behind a single swing. Steel sank deep into the quivering mass, and the",
+  "ms": 12858,
+  "calls": 1,
+  "tokens": 534,
+  "ended": true,
+  "pcDead": false
+ },
+ {
+  "step": 60,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Basic Attack -> River Slime B 18 (STA 99->94) · Alaric -3 HP\nAlaric 80/85 HP · MP 60/60 ·",
+  "ms": 17244,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 62,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nR2: Alaric Basic Attack -> River Slime B 18 (STA 94->89) · Alaric -3 HP\nAlaric 77/85 HP · MP 60/60 · STA 89/100 —",
+  "ms": 14692,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 64,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   1135
+  ],
+  "panel": "The slime spread along the wharf boards, hungry and glistening, when Alaric's longsword came down through its mass. Steel met the quivering gel and cleared it, ",
+  "ms": 14899,
+  "calls": 1,
+  "tokens": 477,
+  "ended": true,
+  "pcDead": false
+ },
+ {
+  "step": 192,
+  "voice": "C_erzaehlt",
+  "comment": false,
+  "commentMs": [],
+  "panel": "VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\nCOMBAT — target awareness: unaware",
+  "ms": 67552,
+  "calls": 3,
+  "tokens": 41340,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 195,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nR1: Alaric Heavy Slash -> Restless Skeleton C 17 † (STA 92->85)\nR2: Alaric -12 HP\nAlaric 52/90 HP · MP 60/60 · ST",
+  "ms": 37615,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 198,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nR2: Alaric Heavy Slash -> Restless Skeleton B 27 (STA 85->78)\nR3: Alaric -11 HP\nAlaric 41/90 HP · MP 60/60 · STA ",
+  "ms": 29300,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 201,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   3823
+  ],
+  "panel": "Alaric's blade came around in a heavy arc, shearing through the skeleton beyond the wounded one. Bones burst apart in the dark, clattering down among the old de",
+  "ms": 33267,
+  "calls": 1,
+  "tokens": 538,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 204,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nR4: Alaric Heavy Slash -> Restless Skeleton A 27 (STA 71->64)\nR5: Alaric -7 HP\nAlaric 27/90 HP · MP 60/60 · STA 6",
+  "ms": 27135,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 207,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   1267
+  ],
+  "panel": "The skeleton at his left had come within reach of his steel, and Alaric gave it no second chance. The longsword fell with all the weight his wounded frame could",
+  "ms": 29006,
+  "calls": 1,
+  "tokens": 646,
+  "ended": true,
+  "pcDead": false
+ }
+]

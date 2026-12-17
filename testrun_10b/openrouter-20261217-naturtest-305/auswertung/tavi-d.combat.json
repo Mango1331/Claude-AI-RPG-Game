@@ -1,0 +1,40 @@
+[
+ {
+  "step": 41,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Piercing Thrust -> Grinder A 29 (STA 100->91)\nR2: Alaric -15 HP\nAlaric 65/80 HP · MP 60/6",
+  "ms": 19208,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 43,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nR2: Alaric Piercing Thrust -> Grinder A 28 (STA 91->82)\nR3: Alaric -17 HP\nAlaric 48/80 HP · MP 60/60 · STA 82/100",
+  "ms": 12927,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 45,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   2020
+  ],
+  "panel": "The scrape stopped. Alaric came around the roof hump fast, and the den's occupant rose out of its dug dark to meet him — the boar, huge, tusked. His dagger went",
+  "ms": 13224,
+  "calls": 1,
+  "tokens": 556,
+  "ended": true,
+  "pcDead": false
+ }
+]

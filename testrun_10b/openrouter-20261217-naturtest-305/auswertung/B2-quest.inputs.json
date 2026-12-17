@@ -1,0 +1,504 @@
+[
+ {
+  "step": 2,
+  "kind": "hud",
+  "action": "Mage wählen",
+  "note": "Confirming Mage class — fits Ivo, a curious lamp-lighting ferry mage.",
+  "inputs": [
+   {
+    "mes": "Mage",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: MAGE — favored INT +1, WIL +1 · Basic Attack granted (P1) STR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Max HP 80 | Max MP 72 | Max STA 100 | Initiative 7 Choose exactly 2 Skills from the Mage Base Pool (for example \"Arcane Bolt + Arcane Ward\"): - Arcane Bolt [Offensive] | Cost 10 MP | Range MEDIUM | Raw = 10 + INT × 1.875 + MATK - Arcane Ward [Defensive] | Cost 10 MP | Effect: create a Barrier with Barrier HP equal to: 6 + (WIL × 1.50)",
+  "ms": 7329
+ },
+ {
+  "step": 5,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "Confirmed Arcane Bolt + Blink for Ivo — the Blink repositioning spell is the one I want to poke at later.",
+  "inputs": [
+   {
+    "mes": "Arcane Bolt + Blink",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Arcane Bolt (P1), Blink (P1) STARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage HP 80/80 | MP 72/72 | STA 100/100 STR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0 ATK 0 | MATK 10 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equipment:",
+  "ms": 4246
+ },
+ {
+  "step": 11,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the queued travel to the Adventurers' Guild hall in Alderwatch — that's where the notice board with paid work should be.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Alderwatch.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled place.created×20 place.updated×8 quest.created×5 anchor.established×5 feature.set board.refreshed outcome.recorded scene.moved time.advanced entity.created scene.entered entity.updated fact.asserted knowledge.gained memory.recorded×2 pulse.outcome offer.created board.shown extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Warenangebot (5) The verge gave way to packed mud and then to cobbles, and the cobbles carried him down toward the river quarter with the morning traffic. Carts of alder logs creaked past, bark still on, bound for the cooper yards. A woman beat a rug over her rail and paused to watch him pass. Somewhere behind the dyers' row the smell of alder-bark vats hung sour and brown over the street, the smell that gave the dark cloth its color and the city half its trade. The Guild hall stood where the ro",
+  "ms": 22494
+ },
+ {
+  "step": 13,
+  "kind": "hud",
+  "action": "Namen an Clerk weitergeben und Gebühr zahlen.",
+  "note": "I can't take anything yet — need to register first. Handing my name to the clerk and paying the 20 gold fee.",
+  "inputs": [
+   {
+    "mes": "I pay the clerk 20 gold for Guild registration and give my name.",
+    "typed": "guild.register"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "pay:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained×2 decision.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Registriert · -20 Gold · Gildenrang Novice · Power Rank F · Guild Plate",
+  "ms": 7024
+ },
+ {
+  "step": 16,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "'Clear the haul road' turns out to be exactly my kind of errand — no monster, just a jam of logs to Beseitigen so the carts can pass. Paid work without a brawl. Accepting it.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: Clear the haul road · The Low Press.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "clear_the_haul_road_the_low_press:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · Clear the haul road · The Low Press",
+  "ms": 10841
+ },
+ {
+  "step": 19,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the queued trip to The Low Press so I can see what's jamming the haul road.",
+  "inputs": [
+   {
+    "mes": "I head for The Low Press.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved outcome.recorded entity.updated scene.moved place.updated×2 time.advanced delta.rejected quest.progressed quest.detailed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The road out of Alderwatch ran along the mill race first, past the wheelwright's yard where a new cart stood half-shod in its iron, then left the walls behind and went out into the vale. Apple trees in long rows took the slope down to the river, the grass beneath them beaten flat and sweet with fallen fruit. Bees worked the last of the blossom in the warm morning air. Somewhere over the hedges a dog gave two bored barks and thought better of it. The way to The Low Press followed the haul road it",
+  "ms": 23798
+ },
+ {
+  "step": 21,
+  "kind": "hud",
+  "action": "Beseitigen · the jammed logs",
+  "note": "Objective in sight — two trunks down across the haul road, no monster, just honest timber to move. Clicking Beseitigen on the jammed logs to clear them the proper way.",
+  "inputs": [
+   {
+    "mes": "#field clear the jammed logs",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun check.recorded time.advanced feature.set object.marked",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // FIELD] MAKES HARMLESS — the jammed logs, \"Beseitigen · the jammed logs\": STR 5 vs easy 3: 62.5% (d100 53) → SUCCESS. It stays so. World — Day 1, 09:35 · Valedorn Crown · Alderwatch countryside · The Low Press",
+  "ms": 4603
+ },
+ {
+  "step": 24,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Logs are cleared and the quest reads ABGABEBEREIT for 55 gold — sending the queued trip back to the Guild hall to collect the pay.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Alderwatch.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved outcome.recorded scene.moved time.advanced scene.entered delta.rejected memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Warenangebot (5) The logs came down the slope behind him, or where they had been: the roadbed stood open again, the first trunk rolled clear into the verge, the ditch one settled against the bank with its heartwood to the sky. Fresh chips lay pale among the ruts, and the smell of cut sap mixed with the fermenting sweetness drifting up from the pomace heaps. Nobody had come out of the press house yet. The wheel kept its wooden slap, and he took the lane back up through the orchards while the morn",
+  "ms": 24331
+ },
+ {
+  "step": 25,
+  "kind": "hud",
+  "action": "Clear the haul road · The Low Press · 55 Gold · 150 XP",
+  "note": "Quest is ABGABEBEREIT — selecting 'Clear the haul road' to turn it in and collect the 55 gold.",
+  "inputs": [
+   {
+    "mes": "I hand in the contract: Clear the haul road · The Low Press.",
+    "typed": "quest.turn_in"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.turn_in:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked coin.changed transaction.completed xp.changed level.up quest.status fact.asserted knowledge.gained cmd.resolved pulse.rolled object.marked outcome.recorded",
+  "coin": "55 Guild payout: Clear the haul road · The Low Press",
+  "quest": "clear_the_haul_road_the_low_press:active>completed",
+  "reply": "[SYSTEM // GILDE] Abgegeben · Clear the haul road · The Low Press · 55 Gold · 150 XP · Stufe 2",
+  "ms": 11959
+ },
+ {
+  "step": 27,
+  "kind": "text",
+  "action": "\"Business,\" I say, and lean an elbow on the counter. \"The haul road's clear — fifty-five gold, well earned, thank you. Before I head out of town, is there anything on that sheaf of yours that's not a monster? A delivery, an errand, asking around for someone. I'd rather keep my boots clean and my purse heavier.\" I nod at the boy with the scraped elbow. \"And that one looks like he's got a story. If you've got nothing, he might.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Business,\" I say, and lean an elbow on the counter. \"The haul road's clear — fifty-five gold, well earned, thank you. Before I head out of town, is there anything on that sheaf of yours that's not a monster? A delivery, an errand, asking around for someone. I'd rather keep my boots clean and my purse heavier.\" I nod at the boy with the scraped elbow. \"And that one looks like he's got a story. If ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"quest.turn_in\",\"quest\":\"quest.clear_the_haul_road_the_low_press\",\"partial\":null,\"quote\":\"The haul road's clear — fifty-five gold, well earned, thank you.\"}]}"
+  ],
+  "cmds": [
+   "quest.turn_in:refused:already_completed"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved outcome.recorded entity.created×2 scene.entered scene.tactical fact.asserted×2 place.created place.updated delta.rejected quest.detailed×2 thread.set time.advanced knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTION NOT POSSIBLE — \"The haul road's clear — fifty-five gold, well earned, thank you.\" → quest.turn_in: already_completed The clerk took the elbow-on-counter pose as her due and folded her hands on top of the sheaf. \"Fifty-five well spent by the Guild, more like,\" she said. \"Logs don't clear themselves. Anyway.\" She thumbed through the sheaf without much hope in it — invoices, a tally of arrows, a memo about roof slates — and then tipped her chin at the board behind him. \"That's the work. The ",
+  "ms": 35598
+ },
+ {
+  "step": 30,
+  "kind": "text",
+  "action": "I crouch down to his level, forearms on my knees, the way you do with skittish animals and boys who've been rehearsing a speech all morning. \"Rook. Old chapel, west of the walls. Two nights gone.\" I hold out my hand for the deal, not the pouch. \"Keep your twelve gold in your shirt where it's warm — you get it back the same hour I bring him to your door, not before. Now tell me the useful bits: does he come when he's called? What name does your family use for him? And is he the sort of dog to chase something down a hole, or the sort to sit by it and howl until someone feels guilty?\" I nod toward the door and the west beyond it. \"The difference matters. One of those I can whistle home. The other one I'll need a lamp and some patience.\"",
+  "note": "Taking the boy's errand — find Rook near the old chapel. Asking the details that matter before I head out: call name, and whether he's a chaser or a howler.",
+  "inputs": [
+   {
+    "mes": "I crouch down to his level, forearms on my knees, the way you do with skittish animals and boys who've been rehearsing a speech all morning. \"Rook. Old chapel, west of the walls. Two nights gone.\" I hold out my hand for the deal, not the pouch. \"Keep your twelve gold in your shirt where it's warm — you get it back the same hour I bring him to your door, not before. Now tell me the useful bits: doe",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded fact.asserted×2 quest.detailed thread.set delta.rejected memory.recorded×2 time.advanced pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The boy's hand disappeared into Alaric's like something being swallowed — small, damp, gripping hard enough to hurt — and he shook it once, down and up, the way a grown man shakes on a horse deal. \"Deal,\" he said, hoarse with the weight of it. Then the questions, and he answered them the way he'd clearly rehearsed answering them, counting on his fingers. \"He comes when he's called. Mostly. He's old — he's got a hip — so it takes him a minute, but he comes.\" A pause, and honesty won out over sale",
+  "ms": 45096
+ },
+ {
+  "step": 33,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the drafted travel to the Old Crown Catacombs gate. On the road I'll practice that two-note whistle — the boy's version could start an avalanche — and keep an eye out for a grumbling old dog standing over any hole he can't stand ",
+  "inputs": [
+   {
+    "mes": "I head for the gate of Old Crown Catacombs.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.established intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated scene.moved place.updated×2 time.advanced overreach.noted entity.created scene.entered scene.tactical fact.asserted×2 delta.rejected dungeon.booked knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "OVERREACH — the reply decided for Alaric what he had not decided (the reply took Alaric to old chapel west of the walls without a step of his); it was not applied · swipe to retell SYSTEM — DUNGEON GATE · Old Crown Catacombs Status: OPEN · Inside: 0/6 · His party: 1 · Cycle 1: renews in 2d 23h Known levels: level 1: Rank F · level 2: Rank E Access: anyone · Fee: none ENTER DUNGEON? — he goes in when he says so (this card books nothing) The gate wardens let him out with the same incurious nod the",
+  "ms": 47192
+ },
+ {
+  "step": 34,
+  "kind": "text",
+  "action": "\"Pilgrim, of a sort,\" I call back, keeping my staff hand loose and open as I cross the grass. \"I'm Ivo — I light lamps, or I did, back on the ferry. Today I'm out hunting a runaway.\" I stop a polite few paces off and tip my head toward the hill under our feet. \"A dog. Rook, nine years old, bad hip, gone two nights. His boy sent me. And the way the story's told, your chapel here sits on top of the Old Crown Catacombs, and a dog that finds a hole and grumbles beside it has been grumbling somewhere under this grass since Friday.\" I glance at the mattock, the handcart, the cut turf. \"You'd know better than anyone whether a grey-muzzled old dog's been making a nuisance of himself among your graves. Seen him? Heard him? I'll gladly lend a hand with whatever you're digging while we talk — you look like the day's already been long.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Pilgrim, of a sort,\" I call back, keeping my staff hand loose and open as I cross the grass. \"I'm Ivo — I light lamps, or I did, back on the ferry. Today I'm out hunting a runaway.\" I stop a polite few paces off and tip my head toward the hill under our feet. \"A dog. Rook, nine years old, bad hip, gone two nights. His boy sent me. And the way the story's told, your chapel here sits on top of the ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded entity.updated×4 object.created×2 entity.created×2 scene.entered×2 fact.asserted knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Dog A · HP 28/28 · MEDIUM WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe \"Friday,\" the warden said, tasting the word and finding it foreign. \"Can't say I know it. Two nights, though — that'd be since Lampday, and aye, we've had your runaway. First time in thirty years I've wished a dog would just dig a hole and be done with it.\" She drove the mattock into the turf and left it standing. \"Hi",
+  "ms": 83068
+ },
+ {
+  "step": 35,
+  "kind": "text",
+  "action": "I give Rook his space first — no reaching, no hovering. I sit down on the grass a body-length off, sideways on, and let him finish a sentence of grumbling before I speak.\n\n\"Rook,\" I say, low, the way you talk on a night shift. \"Your boy's been pacing the floor since Lampday. He gave me his twelve gold to hold, which means he trusts me more than most adults I know. Time to go home.\"\n\nI hold out the back of my hand, let him get a noseful, then, once he allows it, I run my palms down the bad hip and along the leg, checking for heat, swelling, anything worse than stiffness. He's fed — someone's been slipping him supper — and nothing's broken, which is something. Then I lean in and put an ear near the slab, because any dog who argues with a floor for two days is telling me something, and I've spent enough years listening to creaking hulls to know a sound worth hearing when I hear one.\n\nWhatever's under there, Rook stands square over it like it's his job. Maybe it is.\n\n\"Hildur,\" I say, not taking my eyes off the slab, \"when I get him up, I'd take a rope or a strap of some kind — Oren carried him twice, and I'd rather not make it three. And a plain question, since you keep the gate: has anything come UP through that stair lately? Anything pushed, scratched, or knocked from below? Because that grumble isn't fear. That's a dog standing guard over something he doesn't like, and he'll walk home a sight easier if I know what I'm asking him to leave.\"",
+  "note": "Found Rook — checking him over, listening at the slab, and starting to lead him home. Asking Hildur whether anything has come up from below, because that grumble sounds like a guard post, not a hideout.",
+  "inputs": [
+   {
+    "mes": "I give Rook his space first — no reaching, no hovering. I sit down on the grass a body-length off, sideways on, and let him finish a sentence of grumbling before I speak.\n\n\"Rook,\" I say, low, the way you talk on a night shift. \"Your boy's been pacing the floor since Lampday. He gave me his twelve gold to hold, which means he trusts me more than most adults I know. Time to go home.\"\n\nI hold out the",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"Rook\"},\"relation\":\"approach\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"quote\":\"I sit down on the grass a body-length off, sideways on\"},{\"seq\":2,\"type\":\"other\",\"what\":\"examining Rook's bad hip and leg for heat, swelling or anything worse than stiffness\",\"quote\":\"I run my palms down the bad hip and along the leg, checking for heat, swelling, anything worse than stiffness\"},{\"seq\":3,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"listening at the slab for what lies beneath\",\"minutes\":null,\"until\":null,\"learn\":null,\"learn_rank\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"quote\":\"I lean in and put an ear near the slab\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place",
+   "other:resolved:",
+   "activity:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded cmd.resolved×3 pulse.rolled outcome.recorded object.created time.advanced dungeon.booked memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "SEARCH — listening at the slab for what lies beneath (no roll) WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe Rook finished his sentence of grumbling, then another, before the low voice reached whatever part of him still answered to his name. One ear swivelled. The grumble faltered, lost its thread, and the old head came round at last — grey muzzle, milky about the eyes, and above them a face that did th",
+  "ms": 73167
+ },
+ {
+  "step": 36,
+  "kind": "text",
+  "action": "\"Plain, then: he walks,\" I say, getting up off the grass with the particular care of a man whose knees have opinions. \"Rope across his chest as a lead, not a sling — no offense to Oren's back, but a dog who bites the third carrier is a dog telling you the first two weren't listening. He'll come for me. He came up this path on his own legs two nights ago; he can go down them the same way, slower, with rests.\"\n\nI take the rope when it arrives and make a loose loop, no knot near his neck, and let Rook sniff the whole arrangement before it goes on. While I'm at it I keep my voice level, the way you talk to a crew.\n\n\"One thing before we go, and it's yours to keep, not mine.\" I nod at the slab. \"I put my ear to that stone. There's a draft in the seam — wet lime and old dust — and twice I heard a scrape. Stone on stone, deep down. Might be nothing. Might be the galleries settling. But you said the weight hasn't shifted in thirty years, and a dog doesn't post a two-day watch over settling.\" I shoulder my staff. \"If the Guild sends anyone down for the cull, tell them the east stair was breathing. And if Rook comes back — well, now you know why. He's not lost. He's on duty.\"\n\nThen, to Rook, cheerfully: \"Right, old man. Home. Your boy's waiting, and I'm holding the warmest twelve gold in this town.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Plain, then: he walks,\" I say, getting up off the grass with the particular care of a man whose knees have opinions. \"Rope across his chest as a lead, not a sling — no offense to Oren's back, but a dog who bites the third carrier is a dog telling you the first two weren't listening. He'll come for me. He came up this path on his own legs two nights ago; he can go down them the same way, slower, w",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "",
+   "{\"commands\":[{\"seq\":1,\"type\":\"take\",\"object\":\"obj.t28.rope\",\"qty\":1,\"quote\":\"I take the rope when it arrives\"},{\"seq\":2,\"type\":\"use\",\"object\":\"obj.t28.rope\",\"qty\":1,\"quote\":\"make a loose loop, no knot near his neck, and let Rook sniff the whole arrangement before it goes on\"},{\"seq\":3,\"type\":\"go\",\"to\":\"loc.alderwatch\",\"relation\":null,\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"quote\":\"Right, old man. Home. Your boy's waiting\"}]}"
+  ],
+  "cmds": [
+   "take:resolved:",
+   "use:resolved:",
+   "go:authorized:"
+  ],
+  "roles": "player,plan,plan,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted object.moved intent.set×2 cmd.resolved×3 outcome.recorded entity.updated×3 scene.moved time.advanced dungeon.booked memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe \"He bites the third carrier,\" Hildur said, \"so the rope's a mercy for all three of you.\" She took the word about the scrapes without argument and without drama — the way a woman takes news about weather she half-expected. \"Stone on stone, deep down. I'll tell the Guild clerk when their cull crew next shows, and they can think what they like of an old chapel and an ",
+  "ms": 125213
+ },
+ {
+  "step": 51,
+  "kind": "text",
+  "action": "I don't guess the fork. I loosen the rope and let it hang slack between us. \"You know the way better than I do, old man. Show me.\"\nRook gives the left lane one last sniff, commits, and sets off with that stiff deliberate rhythm of his — a hundred steps, a rest, the hip folding wrong until he worries it right again. I keep pace with him, which is less walking than listening: the smith's hammer falls away behind us, the cherries-and-cider smell gives over to laundry steam and river mud, and twice he stops dead at doorways to make sure I'm still following before grumbling onward.\nWhen he finally stops at a gate and looks up at a shuttered window with his whole face, tail giving one slow hopeful sweep, I know we've arrived. I loop the rope over the gatepost, knock, and wait — and when the door opens I tip my head at the old dog sitting square and proud on the wrong side of it.\n\"Delivery,\" I say. \"One dog, slightly used, self-delivered the first leg and argued about it. His boy has been pacing the floor since Lampday, I'm told. There's twelve gold changed hands on that promise, and I've come to collect — after somebody signs for the freight.\" I hold out my hand for the boy first, the way you do with a nervous crew member, and let Rook make the formal introduction himself.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I don't guess the fork. I loosen the rope and let it hang slack between us. \"You know the way better than I do, old man. Show me.\"\nRook gives the left lane one last sniff, commits, and sets off with that stiff deliberate rhythm of his — a hundred steps, a rest, the hip folding wrong until he worries it right again. I keep pace with him, which is less walking than listening: the smith's hammer fall",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "",
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"the gate Rook stops at\",\"kind\":\"place\",\"name\":\"the gate Rook stops at\",\"here\":true},\"guide\":{\"new\":\"Rook\"},\"quote\":\"Rook gives the left lane one last sniff, commits, and sets off with that stiff deliberate rhythm of his\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,plan",
+  "flags": [],
+  "unsent": null,
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "NOT EXECUTED — planner failed: the engine could not safely understand this input. No action, time or combat round was booked. Decide again or regenerate this input.",
+  "ms": 48037
+ },
+ {
+  "step": 61,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the planned trip to the Guild hall so I can accept the Cider Holt live-capture job in person — catch-and-carry, 155 gold, no fighting.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Alderwatch.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered×3 time.advanced entity.created entity.updated×3 thread.set delta.rejected memory.recorded×2 dungeon.booked pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Dog B · HP 23/23 · MEDIUM Warenangebot (5) The main way was thick with the midday of it — porters with cider casks on a handbarrow, a knot of Caelreth traders in sea-green sashes arguing over the price of wool outside the factors' row, cherries, dust, the smith's hammer keeping time somewhere behind it all. Rook took the crowd as a personal affront but an old one: he wove behind Alaric's knees, grumbled once at a dray horse that did not care, and came on. The rope hung slack the w",
+  "ms": 61230
+ },
+ {
+  "step": 64,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "The notice is right in front of me at the counter — accepting the Cider Holt live capture in person, 155 gold, catch-and-carry, no fighting. Exactly the kind of paid work I came for tonight.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: A living specimen · Cider Holt.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained×2 cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "a_living_specimen_cider_holt:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · A living specimen · Cider Holt",
+  "ms": 14768
+ },
+ {
+  "step": 66,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the queued trip to Cider Holt — 80 minutes out suits a catch-and-carry. On the way out I'll ask the clerk what the specimen actually is, and whether the boy and Rook are staying at the hall.",
+  "inputs": [
+   {
+    "mes": "I head for Cider Holt.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated×3 scene.moved entity.created×2 scene.entered×2 anchor.bound place.updated×2 time.advanced delta.rejected scene.tactical fact.asserted scene.position scene.awareness quest.detailed dungeon.booked knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Hedge Kobold A · MEDIUM ACTIVE SCENE — Worker · SHORT The boy came up off the flagstones with Rook's rope still in one fist and his face shining, and Alaric left them to it. At the counter the clerk had a fresh slip half-written before he reached it. \"A living specimen, Cider Holt,\" she said, reading back the terms while her pen moved — hedge kobold, alive, the Guild's settlement on delivery. \"You'll want a strong box and a better plan than most novices bring back with them.\" She ",
+  "ms": 79946
+ },
+ {
+  "step": 67,
+  "kind": "text",
+  "action": "\"Morning. I'm Alaric, Guild — I've taken the contract for the hedge kobold here, alive and unharmed.\" I tap the slip in my pouch. \"Before I go trampling through your hedgerows scaring it deeper in: have you seen it yourself? Where does it den, what does it come out for, and has anything been tried already? And is there a strong box or a crate about the press-house I could borrow for the carry back?\"",
+  "note": "Talking to the worker first — local knowledge beats blundering about, and I need something to carry the kobold in.",
+  "inputs": [
+   {
+    "mes": "\"Morning. I'm Alaric, Guild — I've taken the contract for the hedge kobold here, alive and unharmed.\" I tap the slip in my pouch. \"Before I go trampling through your hedgerows scaring it deeper in: have you seen it yourself? Where does it den, what does it come out for, and has anything been tried already? And is there a strong box or a crate about the press-house I could borrow for the carry back",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted outcome.recorded entity.updated knowledge.gained object.created quest.detailed thread.set×2 time.advanced dungeon.booked memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Hedge Kobold A · MEDIUM \"Bastian,\" the man said, and put the barrow down, because Guild was Guild even out here. \"Wolstenholme, if it matters. Yard man, press man, and these ten days chief complainant, so you've the right door.\" He walked Alaric a few steps along the press-house wall and pointed with his chin, not his hands, the way pointing is done when the pointing might be seen from the hedges. \"Seen it thrice, all near dusk. Comes along the far hedgerow where it meets the shee",
+  "ms": 52240
+ }
+]

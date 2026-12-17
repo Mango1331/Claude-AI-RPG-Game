@@ -1,0 +1,28 @@
+start 2026-12-17T12:14:47Z resume ivo-a1 Ivo-r1 sb=
+step 1
+step 2
+step 3
+step 4
+step 5
+step 6
+step 7
+step 8
+step 9
+step 10
+step 11
+step 12
+step 13
+step 14
+step 15
+step 16
+step 17
+step 18
+step 19
+step 20
+step 21
+step 22
+step 23
+{"step":23,"totals":{"calls":27,"tokens":107232,"usd":0.0056224099999999996},"roles":[],"failed":true}
+diagnostic incomplete provider response or missing usage [length]
+live run stopped (provider or billing). Check the last checkpoint and outstanding reservations before resuming.
+exit 1 2026-12-17T12:17:32Z

@@ -1,0 +1,384 @@
+[
+ {
+  "step": 2,
+  "kind": "hud",
+  "action": "Mage wählen",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Mage",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: MAGE — favored INT +1, WIL +1 · Basic Attack granted (P1) STR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Max HP 80 | Max MP 72 | Max STA 100 | Initiative 7 Choose exactly 2 Skills from the Mage Base Pool (for example \"Arcane Bolt + Arcane Ward\"): - Arcane Bolt [Offensive] | Cost 10 MP | Range MEDIUM | Raw = 10 + INT × 1.875 + MATK - Arcane Ward [Defensive] | Cost 10 MP | Effect: create a Barrier with Barrier HP equal to: 6 + (WIL × 1.50)",
+  "ms": 3704
+ },
+ {
+  "step": 5,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Arcane Bolt + Arcane Ward",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Arcane Bolt (P1), Arcane Ward (P1) STARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage HP 80/80 | MP 72/72 | STA 100/100 STR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0 ATK 0 | MATK 10 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equi",
+  "ms": 3991
+ },
+ {
+  "step": 6,
+  "kind": "text",
+  "action": "Alaric comes up the road from the river, staff across his shoulder, and pauses on the verge to look at Alderwatch's walls in the morning light. He spent last night on a flat-bottomed ferry, keeping the stern lamp fed while the boatman slept — old habit, and the reason his boots are still damp. He thumbs a spark off his fingertips, watches it die, and mutters, \"Right. Town. Work. Maybe someone who can show me why a ward holds the way it does.\" He walks toward the gate, keeping an eye out for a notice board or a Guild clerk, and greets the first guard or laborer he passes: \"Morning. Any word up here for a mage willing to earn his supper?\"",
+  "note": "Opening the story: heading into Alderwatch looking for Guild work and interesting magic.",
+  "inputs": [
+   {
+    "mes": "Alaric comes up the road from the river, staff across his shoulder, and pauses on the verge to look at Alderwatch's walls in the morning light. He spent last night on a flat-bottomed ferry, keeping the stern lamp fed while the boatman slept — old habit, and the reason his boots are still damp. He thumbs a spark off his fingertips, watches it die, and mutters, \"Right. Town. Work. Maybe someone who ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the gate\"},\"quote\":\"He walks toward the gate, keeping an eye out for a notice board or a Guild clerk\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded entity.created scene.entered scene.tactical fact.asserted×3 delta.rejected knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The walls took the morning sun first: pale limestone going gold along the top course, the timber gatehouse below still blue with shadow. Carts already stood queued before the west gate — two of them, loaded with alder billets, the smell of fresh-cut wood and river mud mixing in the damp off the verge. Somewhere beyond the wall a dyehouse bell clanked, and a woman's voice called a count in a language of numbers only. The nearer of the two gate wardens had left his post to argue with the first car",
+  "ms": 28723
+ },
+ {
+  "step": 7,
+  "kind": "text",
+  "action": "\"Ivo — the name's Ivo,\" he says, unhurried, resting the staff's butt on the verge like a third boot. \"Upstream, mostly. Last stretch I worked the night ferry, kept the stern lamp and the boatman's temper fed. Before that, smaller towns, smaller rivers.\" He tips his head toward the arch. \"Business inside is the Guild hall. I'm a mage looking for paid work — jobs off that big board, and if any of the older hands will trade shop-talk, I'll happily buy the ale. Wardwork especially. I like knowing why a spell holds before I lean my weight on it.\" He glances at the queued carts and the argument over the axle, then back to the warden, tone easy. \"Simple enough? I can wait my turn if you've got a queue for mages too.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Ivo — the name's Ivo,\" he says, unhurried, resting the staff's butt on the verge like a third boot. \"Upstream, mostly. Last stretch I worked the night ferry, kept the stern lamp and the boatman's temper fed. Before that, smaller towns, smaller rivers.\" He tips his head toward the arch. \"Business inside is the Guild hall. I'm a mage looking for paid work — jobs off that big board, and if any of th",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected×3 memory.recorded×2 fact.asserted×2 thread.set place.created place.updated time.advanced pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The warden took \"Ivo\" with a slow nod, the way a man files a name he'll have forgotten by supper, and squinted upstream as if the river might confirm the story. \"Ferry lamp, is it. Then you've more sense than the last lot the temples sent us — those boys let the bell wick go out twice in one week and blamed the wind.\" He pushed off the wall, joints cracking, and looked at the queue. The axle argument had turned to a second carter kneeling in the mud with a mallet, and the first warden was gestur",
+  "ms": 26243
+ },
+ {
+  "step": 10,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the drafted trip to the Guild hall — time to see that big board and find some work.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Alderwatch.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled place.created×19 place.updated×10 quest.created×5 anchor.established feature.set board.refreshed outcome.recorded entity.updated×2 scene.moved time.advanced entity.created scene.entered scene.tactical fact.asserted×2 knowledge.gained memory.recorded×2 pulse.outcome offer.created board.shown extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Warenangebot (5) The gate took him in a stripe of sun and the smell of bilge water off the cart wheels, and Cooper's Row did the rest. Presses stood open along both sides of the street, half their barrels stripped, and the whole lane smelled of green wood and sharp cider must. A boy dragged shavings into a pile with a rake; a woman leaned out of a first-floor window and called something down about hoop iron. Nobody looked at Alaric twice — robes and a staff were one thing, and half the Row's app",
+  "ms": 18012
+ },
+ {
+  "step": 12,
+  "kind": "hud",
+  "action": "Namen an Clerk weitergeben und Gebühr zahlen.",
+  "note": "The slime job needs registration first — paying the 20 gold fee to the clerk, then I'll take the notice.",
+  "inputs": [
+   {
+    "mes": "I pay the clerk 20 gold for Guild registration and give my name.",
+    "typed": "guild.register"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "pay:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained×2 decision.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Registriert · -20 Gold · Gildenrang Novice · Power Rank F · Guild Plate",
+  "ms": 6088
+ },
+ {
+  "step": 14,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Accepting the river slime job — 30 gold, one slime at Bell Vale. Fits my purse and my curiosity about how magic sits in river water.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: A river slime in Alder Vale.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "a_river_slime_in_alder_vale:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · A river slime in Alder Vale",
+  "ms": 5623
+ },
+ {
+  "step": 16,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the drafted trip to Bell Vale — off to hunt that river slime and see how magic sits in moving water.",
+  "inputs": [
+   {
+    "mes": "I head for Bell Vale.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated×4 scene.moved place.updated time.advanced entity.created scene.entered scene.position delta.rejected quest.detailed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — River Slime A · HP 43/43 · ENGAGED \"Working,\" she'd said, and the morning had gone quickly after that. The fee crossed the counter in whole gold; the crystal took his hand and read him out at rank F; a brass plate with his name stamped in it, and the contract slip for the river slime, its little charm warming faintly against the fingers, went into his pouch. The clerk logged the acceptance with two strokes of the pen and was already reaching past him for the next paper. \"Vale's th",
+  "ms": 42405
+ },
+ {
+  "step": 19,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the drafted Arcane Bolt at the slime — curious if water-soaked targets change how the bolt reads.",
+  "inputs": [
+   {
+    "mes": "I try Arcane Bolt on River Slime A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started scene.awareness resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START R1: Alaric Arcane Bolt -> River Slime A 32 (MP 72->62) · Alaric -7 HP Alaric 73/80 HP · MP 62/72 · STA 100/100 — foes: River Slime A 11/43 Every step: the stage, Zugbilanz.",
+  "ms": 12359
+ },
+ {
+  "step": 21,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I go for River Slime A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated entity.status fact.asserted knowledge.gained xp.changed level.up skill.progress×2 growth.noted career.recorded encounter.ended memory.recorded entity.updated object.created outcome.recorded time.advanced object.marked",
+  "coin": "",
+  "quest": "",
+  "reply": "The mass of it surged up the stones, glistening and grey-green, and Alaric gave ground no further. Light gathered along his staff and leapt from it, a bolt of raw force that struck the creature square in its shifting body. The slime shuddered, its forward slide faltering, and the whole amorphous thing slumped, spreading thin and inert across the wet rocks, its corroding hunger stilled at last. [SYSTEM // COMBAT — local round, short commentary] R2: Alaric Basic Attack -> River Slime A 11 † COMBAT",
+  "ms": 10319
+ },
+ {
+  "step": 28,
+  "kind": "hud",
+  "action": "Punkte verteilen",
+  "note": "My spread is done — INT 7, WIL 8, PER 7, 0/5 free. Confirming the distribution, then I'll head back to the stage and see about turning in the slime contract.",
+  "inputs": [
+   {
+    "mes": "#assign INT 1 PER 2 WIL 2",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "stat.assigned×3",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // ASSIGN] INT +1 -> 7 PER +2 -> 7 WIL +2 -> 8 Free Stat Points left: 0 (current HP/MP/STA are not refilled) World — Day 1, 09:51 · Valedorn Crown · Alderwatch countryside · Bell Vale",
+  "ms": 5174
+ },
+ {
+  "step": 31,
+  "kind": "text",
+  "action": "Time to head back and collect my pay. I shoulder the staff and set off along the road to Alderwatch, glad to be out of the river damp and into the morning light. Thirty gold and a story about the slime that wouldn't stay still — not a bad first contract.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Time to head back and collect my pay. I shoulder the staff and set off along the road to Alderwatch, glad to be out of the river damp and into the morning light. Thirty gold and a story about the slime that wouldn't stay still — not a bad first contract.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved outcome.recorded scene.moved scene.entered time.advanced resource.changed quest.ready memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MP 62 + 2 = 64/88 · travel Warenangebot (5) The slime came up out of the water faster than foam had any right to move, and the gravel bar turned into a short, ugly business: his first bolt struck through it and the mass shuddered and split around the wound, surging up the wet stones to catch his boot with a touch that bit through leather like hot lye — and the second bolt, flung hard, tore the whole grey-green sheet apart. It ran off the stones in strings and ribbons, dead water and nothing else",
+  "ms": 29133
+ },
+ {
+  "step": 32,
+  "kind": "hud",
+  "action": "A river slime in Alder Vale · 30 Gold · 115 XP",
+  "note": "Confirming the turn-in with the clerk — thirty gold, please.",
+  "inputs": [
+   {
+    "mes": "I hand in the contract: A river slime in Alder Vale.",
+    "typed": "quest.turn_in"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.turn_in:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked coin.changed transaction.completed xp.changed quest.status fact.asserted knowledge.gained cmd.resolved pulse.rolled object.marked outcome.recorded",
+  "coin": "30 Guild payout: A river slime in Alder Vale",
+  "quest": "a_river_slime_in_alder_vale:active>completed",
+  "reply": "[SYSTEM // GILDE] Abgegeben · A river slime in Alder Vale · 30 Gold · 115 XP",
+  "ms": 7132
+ },
+ {
+  "step": 34,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Taking the Gallery Warden bounty — an old catacombs warden sounds like exactly the kind of thing worth poking at, and the Guild desk is right here to pay out on it.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: The Gallery Warden.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "the_gallery_warden:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · The Gallery Warden",
+  "ms": 7879
+ },
+ {
+  "step": 37,
+  "kind": "text",
+  "action": "I flip the Guild ledger shut and tuck the notice's details away in my head: the Gallery Warden, standing watch over the Old Crown Catacombs since who knows when. A warden is just a spell that forgot it was ever cast by anyone — and those are my favorite kind to take apart. I settle the staff across my shoulders, check that my mana's still humming from the morning (64 of 88, plenty for a fifteen-minute walk and whatever waits at the end of it), and head out through Alderwatch toward the catacombs, curious whether the old lights down there still burn the way a ferryman's lamps do.",
+  "note": "Confirming the queued travel to the Old Crown Catacombs entrance.",
+  "inputs": [
+   {
+    "mes": "I flip the Guild ledger shut and tuck the notice's details away in my head: the Gallery Warden, standing watch over the Old Crown Catacombs since who knows when. A warden is just a spell that forgot it was ever cast by anyone — and those are my favorite kind to take apart. I settle the staff across my shoulders, check that my mana's still humming from the morning (64 of 88, plenty for a fifteen-mi",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.established intent.set×2 cmd.resolved outcome.recorded scene.moved place.updated×2 time.advanced resource.changed entity.created×2 scene.entered×2 scene.tactical×2 fact.asserted×4 dungeon.booked knowledge.gained×2 memory.recorded×3 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe MP 64 + 1 = 65/88 · travel SYSTEM — DUNGEON GATE · Old Crown Catacombs Status: OPEN · Inside: 0/6 · His party: 1 · Cycle 1: renews in 2d 23h Known levels: level 1: Rank F · level 2: Rank E Access: anyone · Fee: none ENTER DUNGEON? — he goes in when he says so (this card books nothing) The clerk counted the thirty gold out in whole coins, three rows of ten on",
+  "ms": 66702
+ },
+ {
+  "step": 39,
+  "kind": "text",
+  "action": "\"Alaric,\" I say, keeping the staff easy across my shoulders where she can see it — a working mage's grip, not a fighter's. \"Mage, out of Alderwatch. Ferry work, mostly — I kept the lamps on the night crossing up until lately.\" I nod toward the dark of the stair below. \"The Guild's board sent me about the Gallery Warden. A hundred forty-five for the job, which I'm told starts with your leave. I'll hear what the wardens below have to say before I lay hands on anything — but first I wanted to ask you two, since you sit the stair. What should a man know before he goes down? What's it been doing, the warden? Has it changed lately — moved, flickered, stopped answering the old words? A spell that's started behaving differently is a spell worth understanding, and I'd rather learn it from the people who watch it every day than from a notice slip.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Alaric,\" I say, keeping the staff easy across my shoulders where she can see it — a working mage's grip, not a fighter's. \"Mage, out of Alderwatch. Ferry work, mostly — I kept the lamps on the night crossing up until lately.\" I nod toward the dark of the stair below. \"The Guild's board sent me about the Gallery Warden. A hundred forty-five for the job, which I'm told starts with your leave. I'll ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded entity.updated×3 delta.rejected×3 entity.created quest.detailed×4 time.advanced dungeon.booked memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The white-haired warden looked him over once more — the staff, the scorch-smell, the Guild charm warming his pouch — and sat back down on her stool, though her cudgel stayed across her knees. \"Alaric, then. I'm Sibylle. This is Nelleke.\" The younger one raised two fingers off her cudgel and put them back. \"Ferry lamps. Well, that's a useful trade for what you're asking after.\" She nodded at the stair. \"You'll want your own light down there. The warden keeps its own, but it doesn't share.\" She sa",
+  "ms": 32663
+ }
+]

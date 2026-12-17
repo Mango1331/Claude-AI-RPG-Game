@@ -1,0 +1,2 @@
+2026-12-17T12:57:46Z bero-a ended: diagnostic failed extraction at saved checkpoint live run stopped (persistence). Check the last checkpoint and outstanding reservations before resuming. exit 1 2026-12-17T12:57:41Z 
+halt bero-a (needs operator)

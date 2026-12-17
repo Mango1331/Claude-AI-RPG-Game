@@ -1,0 +1,1337 @@
+[
+ {
+  "step": 2,
+  "kind": "hud",
+  "action": "Mage wählen",
+  "note": "Mage is already selected and the default look (wind-tossed hair, like standing at the ferry rail all night) suits Ivo. Confirming the class.",
+  "inputs": [
+   {
+    "mes": "Mage",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: MAGE — favored INT +1, WIL +1 · Basic Attack granted (P1) STR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Max HP 80 | Max MP 72 | Max STA 100 | Initiative 7 Choose exactly 2 Skills from the Mage Base Pool (for example \"Arcane Bolt + Arcane Ward\"): - Arcane Bolt [Offensive] | Cost 10 MP | Range MEDIUM | Raw = 10 + INT × 1.875 + MATK - Arcane Ward [Defensive] | Cost 10 MP | Effect: create a Barrier with Barrier HP equal to: 6 + (WIL × 1.50)",
+  "ms": 3835
+ },
+ {
+  "step": 5,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Flame Lance + Arcane Bolt",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Arcane Bolt (P1), Flame Lance (P1) STARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage HP 80/80 | MP 72/72 | STA 100/100 STR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0 ATK 0 | MATK 10 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equi",
+  "ms": 3637
+ },
+ {
+  "step": 6,
+  "kind": "text",
+  "action": "Ivo pauses on the verge, taking a last look back at Ashbridge's rooftops before the road pulls away. He taps the staff against the ground twice, out of old habit — the way he used to check the lamp oil before a night crossing. \"Right,\" he murmurs. \"Ferry's gone, lamps are lit by someone else now. Let's see what the Guild wants from a lamplighter with a fire spell.\" He walks toward the town gate to find the notice board or a Guild clerk — work first, curiosity always second. Actually, both at once, if he's honest. He keeps an eye out for anyone else heading to work early, late-shift folk always know where the jobs are.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Ivo pauses on the verge, taking a last look back at Ashbridge's rooftops before the road pulls away. He taps the staff against the ground twice, out of old habit — the way he used to check the lamp oil before a night crossing. \"Right,\" he murmurs. \"Ferry's gone, lamps are lit by someone else now. Let's see what the Guild wants from a lamplighter with a fire spell.\" He walks toward the town gate to",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.ashbridge.guild_hall\",\"quote\":\"He walks toward the town gate to find the notice board or a Guild clerk\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded place.created place.updated entity.created scene.entered scene.tactical fact.asserted×2 delta.rejected offer.created time.advanced knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "PRICE OPEN — the toll collector for toll to cross the stone bridge: no binding total was named. Nothing was bought; ask for the total price of exactly these goods. Warenangebot (1) The gate road had its own weather at this hour: a slow stream of carts rolling in from the bridge side, the air above them carrying glue-smoke and the sharp, sour tang of fresh lime from the tannery rows. Ashbridge took its morning toll of noses before it took its coin. Ivo fell in with the stream. A dung-cart rumbled",
+  "ms": 45022
+ },
+ {
+  "step": 9,
+  "kind": "hud",
+  "action": "Kaufen · 1 Gold",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I buy 1 × toll to walk through the gate into Ashbridge from Toll Collector for 1 gold in total.",
+    "typed": "trade.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "offer.accept:resolved:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted transaction.completed coin.changed service.granted offer.closed cmd.resolved pulse.rolled outcome.recorded scene.left entity.updated memory.recorded pulse.outcome extract.applied",
+  "coin": "-1 toll to walk through the gate into Ashbridge",
+  "quest": "",
+  "reply": "PURCHASE COMPLETE · -1 gold · toll to walk through the gate into Ashbridge COIN: 50 → 49 gold The collector held out a flat hand, and the gold crossed it with the small businesslike weight of coin changing purpose. He bit it, glanced at the grey sky through it out of habit rather than doubt, and dropped it into a lockbox that had seen more honest years. \"Walk it, don't loiter under the arch,\" he said, already looking past Ivo to the next cart. \"Wagons have the right of it.\" The gate passage was ",
+  "ms": 22997
+ },
+ {
+  "step": 19,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the planned trip into Ashbridge proper so my location finally matches where the story put me — then I can head for the Guild hall with the spear-and-bridge sign and read the notices.",
+  "inputs": [
+   {
+    "mes": "I head for Ashbridge.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved place.created×16 place.updated×2 scene.entered entity.updated×2 time.advanced overreach.noted scene.left memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "OVERREACH — the reply decided for Alaric what he had not decided (the gate toll coin the narrator has the collector take from Alaric's hand at the Ashbridge gate); it was not applied · swipe to retell The collector's fingers closed over the coin before Ivo's hand was fully open, a practice that had outlived every honest reason for it. The gold went into the lockbox; the pencil stub twitched a mark in the ledger; and the collector turned his shoulder, done with him. \"Mind the cart ruts past the a",
+  "ms": 37832
+ },
+ {
+  "step": 43,
+  "kind": "text",
+  "action": "I step through the Guild hall's open door — spear-over-bridge carved over my head — and walk in out of the morning, letting the door swing behind me. Boots on boards, a quill scratching: this is the place. I make for the counter and the big notice board, ready to read what work a ferry-lamp mage might take on.",
+  "note": "The Brett only reads inside the hall itself, so first thing is simply walking in through that open door — then I'll open Aufträge at the counter.",
+  "inputs": [
+   {
+    "mes": "I step through the Guild hall's open door — spear-over-bridge carved over my head — and walk in out of the morning, letting the door swing behind me. Boots on boards, a quill scratching: this is the place. I make for the counter and the big notice board, ready to read what work a ferry-lamp mage might take on.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.ashbridge.guild_hall\",\"relation\":\"enter\",\"quote\":\"I step through the Guild hall's open door — spear-over-bridge carved over my head — and walk in out of the morning\"},{\"seq\":2,\"type\":\"board.read\",\"rank\":null,\"quote\":\"I make for the counter and the big notice board, ready to read what work a ferry-lamp mage might take on\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:",
+   "board.read:resolved:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 scene.moved place.updated×7 time.advanced place.created×8 quest.created×5 anchor.established×6 board.refreshed board.shown cmd.resolved×2 pulse.rolled outcome.recorded entity.created scene.entered entity.updated scene.tactical fact.asserted quest.detailed knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The hall swallowed the street noise behind him. Morning light came slantwise through the high south window and lay in a long yellow band across the floorboards, and in it the quiet was almost physical — the lull hour, after the early parties had gone out and before the midday traffic. Benches along the walls, a cold hearth, a rack of wooden practice staves in one corner. The smell of tallow and old paper. The counter ran along the far side, worn pale where a thousand forearms had leaned on it, a",
+  "ms": 40479
+ },
+ {
+  "step": 45,
+  "kind": "hud",
+  "action": "Namen an Clerk weitergeben und Gebühr zahlen.",
+  "note": "Registration first — 20 gold is cheap for a legal name on contracts, and the Annehmen button stays grey until I'm on the books. I've got 49 gold, so this leaves me plenty for gear and travel.",
+  "inputs": [
+   {
+    "mes": "I pay the clerk 20 gold for Guild registration and give my name.",
+    "typed": "guild.register"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "pay:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained×2 decision.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Registriert · -20 Gold · Gildenrang Novice · Power Rank F · Guild Plate",
+  "ms": 9335
+ },
+ {
+  "step": 47,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Accepting the river slime job — thirty gold, close to town, and a light mage against a foam-things-in-the-water problem sounds like a fair morning's work.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: A river slime in Ashbridge March.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted×3 knowledge.gained×2 cmd.resolved pulse.rolled outcome.recorded entity.created×2 scene.entered scene.tactical place.created place.updated thread.set×2 quest.detailed time.advanced scene.awareness memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "a_river_slime_in_ashbridge_march:listed>active",
+  "reply": "\"Which one?\" The clerk had the board's order by heart, but she read the slip he meant anyway, one fingertip down the line. \"The slime. Right.\" Quill twice in the ledger, sand shaken over the ink, and a slip came off her stack into his hand — light paper, the Guild's seal stamped dull red at the foot, its wax still holding the shape of the spear-over-bridge. \"Slip proves the work, the seal proves the finish. Bring both back when it's done and the desk pays you.\" She took his coin-log look without",
+  "ms": 46040
+ },
+ {
+  "step": 48,
+  "kind": "text",
+  "action": "\"Easy — press it before the blood dries.\" I nod at the bandage drawer, then to him. \"First: what did it look like? Big? Many legs? Did the water glow or go cold or anything odd?\" I let him answer while the clerk works on the arm, and then, \"Here's the honest truth of it — I've a slime under contract not an hour old, and the desk doesn't like its people wandering off a signed slip. So do it proper: when the clerk's done with that bandage, have her write it up as a notice. Eel-baskets torn at the weir, Marta's reward, whatever she'll pay. It goes on the board, someone takes it legal, and if it's still up when I've dealt with my slime, I'll take it myself and come down the water road this afternoon.\" I pat the pouch with the slip in it. \"But tell me one thing now, since it costs nothing — the half-eaten eel. Was it bitten, or sucked on? There's a difference, and it tells me whether I'm walking down there with light spells or with a spear I don't own.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Easy — press it before the blood dries.\" I nod at the bandage drawer, then to him. \"First: what did it look like? Big? Many legs? Did the water glow or go cold or anything odd?\" I let him answer while the clerk works on the arm, and then, \"Here's the honest truth of it — I've a slime under contract not an hour old, and the desk doesn't like its people wandering off a signed slip. So do it proper:",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe The fellow gave his arm up to the clerk without looking away from Ivo, which meant the clerk got the whole turn of it — the hiss when the pad touched meat, the smell of the fish-market coming off him like a second apron. \"Didn't see it,\" he said. \"Nobody saw it. That's the devil of it. Fog sat on the water till sun-up, and by the time Marta walked down the baskets ",
+  "ms": 82888
+ },
+ {
+  "step": 49,
+  "kind": "text",
+  "action": "\"Marta sends the coin, you send the word — the notice goes up same hour, and I'll be back down the water road by the time the light's going long.\" I shouldered the staff. \"Big and ragged and no suck to it, you said. That's worth knowing before anyone walks down there at dusk. Keep off the shallows till it's seen to.\" A nod to the clerk — \"Miller's Run, west along the towpath. I'll bring the slip back with the seal on it.\" And out the door, into the morning, west.",
+  "note": "Wrapping the hall scene with a short reply — the hand answered my question (big ragged bite, no suction, no odd water), and the clerk told me the notice needs Marta's coin deposited first. Now heading for Miller's Run to do the slime job; I",
+  "inputs": [
+   {
+    "mes": "\"Marta sends the coin, you send the word — the notice goes up same hour, and I'll be back down the water road by the time the light's going long.\" I shouldered the staff. \"Big and ragged and no suck to it, you said. That's worth knowing before anyone walks down there at dusk. Keep off the shallows till it's seen to.\" A nod to the clerk — \"Miller's Run, west along the towpath. I'll bring the slip b",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.ashbridge.umland.millers_run\",\"relation\":null,\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"quote\":\"Miller's Run, west along the towpath. I'll bring the slip back with the seal on it.\\\" And out the door, into the morning, west\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated×4 scene.moved place.updated time.advanced thread.set entity.created scene.entered scene.position quest.detailed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — River Slime A · HP 36/36 · MEDIUM The towpath ran west out of Ashbridge between the river and the hedged backs of gardens, and the morning was already warm enough that the tanners' stink thinned within the first quarter mile instead of following him. Barges sat low in the water at the bridge moorings, loaded with barrels. A woman beat a rug over a fence rail and did not look up. Then the city fell behind, and there was only the towpath, the water sliding brown and steady beside it",
+  "ms": 52185
+ },
+ {
+  "step": 52,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft looks right — Flame Lance at LONG range onto the still patch before it drifts closer to shore. Sending the action.",
+  "inputs": [
+   {
+    "mes": "I try Flame Lance on River Slime A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started scene.awareness resource.changed entity.status fact.asserted knowledge.gained xp.changed skill.progress career.recorded encounter.ended memory.recorded entity.updated object.created outcome.recorded time.advanced object.marked",
+  "coin": "",
+  "quest": "",
+  "reply": "The stillness broke. Alaric's staff sang with gathered heat, and a lance of flame leapt across the water, shrieking through the cold air. It struck the waiting patch dead center — a crushing blow that seared through ooze and sludge alike. The thing that had hung motionless in the current burst into steaming ruin, dissolving into wisps and scalded droplets. The river flowed on over the place where it had waited, unmarked. [SYSTEM // COMBAT — local round, short commentary] COMBAT START R1: Alaric ",
+  "ms": 16250
+ },
+ {
+  "step": 55,
+  "kind": "text",
+  "action": "I fished the last of the gel off my boot heel, wrapped the two lumps of it in a docked handkerchief for the Guild counter, and turned back east along the towpath. The mill wheel kept up its slow tearing behind me all the way to the bridge moorings.",
+  "note": "Slime job sealed and done — sending the prepared travel back to the hall to collect the 30 gold, then I'll check the board for Marta's eel-notice.",
+  "inputs": [
+   {
+    "mes": "I fished the last of the gel off my boot heel, wrapped the two lumps of it in a docked handkerchief for the Guild counter, and turned back east along the towpath. The mill wheel kept up its slow tearing behind me all the way to the bridge moorings.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved time.advanced resource.changed scene.entered×2 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MP 56 + 3 = 59/72 · travel The gel rode light in the folded handkerchief, two lumps gone faintly warm against his palm, and the towpath gave him back the morning in reverse: the hay-meadows, the second bend, the mill wheel still tearing at its water. Below the tanners' outfall the mud held its deep round-rooted prints, already drying at the edges, and a barge crew on the moorings was arguing about rope in the way of people who have argued about rope for years. Nobody looked twice at a robed man ",
+  "ms": 43748
+ },
+ {
+  "step": 57,
+  "kind": "hud",
+  "action": "Abgeben · 30 Gold",
+  "note": "Handing in the slime slip and gel for the 30 gold, then I'll read the board for Marta's eel-notice.",
+  "inputs": [
+   {
+    "mes": "I hand in the contract: A river slime in Ashbridge March.",
+    "typed": "quest.turn_in"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.turn_in:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked coin.changed transaction.completed xp.changed level.up quest.status fact.asserted knowledge.gained×2 cmd.resolved pulse.rolled object.marked outcome.recorded",
+  "coin": "30 Guild payout: A river slime in Ashbridge March",
+  "quest": "a_river_slime_in_ashbridge_march:active>completed",
+  "reply": "[SYSTEM // GILDE] Abgegeben · A river slime in Ashbridge March · 30 Gold · 115 XP · Stufe 2",
+  "ms": 12835
+ },
+ {
+  "step": 73,
+  "kind": "text",
+  "action": "I speak to Clerk. (Target: Clerk, npc.clerk_ashbridge.) I set the folded handkerchief on the counter and unwrap it so the two lumps of slime gel sit plainly in view. \"River slime, off the mill race upstream — that's the last of it, or the last of it worth carrying.\" I nod toward the fish-market fellow. \"And before the seal — you mentioned something about his arm when I took the contract. I've got the morning yet. What's the story?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I speak to Clerk. (Target: Clerk, npc.clerk_ashbridge.) I set the folded handkerchief on the counter and unwrap it so the two lumps of slime gel sit plainly in view. \"River slime, off the mill race upstream — that's the last of it, or the last of it worth carrying.\" I nod toward the fish-market fellow. \"And before the seal — you mentioned something about his arm when I took the contract. I've got ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,player,plan,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected entity.created fact.asserted memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the report broke off at the length limit; the engine's results of this turn stand · Erneut übernehmen · swipe The clerk picked the slip out of the pouch herself, ran her thumb along the seal edge, and set it against the ledger's open line. The two lumps of gel she looked at with a tradeswoman's eye, prodding one with the quill's butt end. It quivered and held. \"Fresh-killed, by the give of it. River slime, F-rank, nothing rare.\"",
+  "ms": 104752
+ },
+ {
+  "step": 77,
+  "kind": "text",
+  "action": "I speak to Fish-Market Hand. \"Strong as an ox and lower than an eel — that's a thing worth seeing, even if it's only worth avoiding.\" I lean an elbow on the counter. \"Where were the baskets moored, exactly? And be plain with me: if someone went out to that fog line to see what hauls eel-baskets off their stakes — and maybe brought Marta her livelihood back — what would that be worth to you? I've got a morning and a staff, and the Guild's board is nothing but a warren full of mossbacks.\"",
+  "note": "Following the eel-basket hook — I want the location of the moorings and a sense of whether he'd pay for a look, before I pick my next contract.",
+  "inputs": [
+   {
+    "mes": "I speak to Fish-Market Hand. \"Strong as an ox and lower than an eel — that's a thing worth seeing, even if it's only worth avoiding.\" I lean an elbow on the counter. \"Where were the baskets moored, exactly? And be plain with me: if someone went out to that fog line to see what hauls eel-baskets off their stakes — and maybe brought Marta her livelihood back — what would that be worth to you? I've g",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe The fish-market hand looked at his own arm again, then at the door, as if deciding how much of the morning it was worth. \"Below the fish-market, the weir — two miles, downstream side. The baskets sit on stakes in the slack water above the fall, where the eels heap up coming over. Marta's had them there ten years and nothing's troubled them but boys and otters.\" He ",
+  "ms": 84216
+ },
+ {
+  "step": 78,
+  "kind": "text",
+  "action": "I straighten off the counter. \"Then let's see it while the fog's still thick enough to leave a story in. I'll walk down past the market and out to the weir — two miles downstream, slack water above the fall. If there's something pulling baskets off stakes, I'd rather meet it on a bank than in the water, and I'd rather Marta hear it from someone who came back. Keep your eight gold in your pocket till I've seen it and lived.\" I tip my head to the clerk. \"And if Hobb's still buying gel when I'm through, he'll be seeing me.\"",
+  "note": "Taking the private hook to the weir — the eel-puller mystery beats a mossback warren. Travel next via Atlas.",
+  "inputs": [
+   {
+    "mes": "I straighten off the counter. \"Then let's see it while the fog's still thick enough to leave a story in. I'll walk down past the market and out to the weir — two miles downstream, slack water above the fall. If there's something pulling baskets off stakes, I'd rather meet it on a bank than in the water, and I'd rather Marta hear it from someone who came back. Keep your eight gold in your pocket ti",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.ashbridge.the_weir\",\"relation\":null,\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"quote\":\"I'll walk down past the market and out to the weir — two miles downstream, slack water above the fall\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved place.updated time.advanced resource.changed delta.rejected thread.set×2 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MP 59 + 1 = 60/72 · travel The fish-market gave him a lane through the shouting — stalls of silver-bellied perch, a boy bailing the guts bucket into the gutter — and a woman skinning eels at the end of it pointed downstream with her knife when he asked after the water road. \"Past the tanyards, past the glue-works, keep the river on your left and don't fall in.\" Nobody asked why. The way out was a cart-track following the water: hazel and alder on the bank, the tanners' outfall spreading its grey",
+  "ms": 53036
+ },
+ {
+  "step": 79,
+  "kind": "text",
+  "action": "I keep to the trampled grass, away from the water, and go at it the way I used to read a lamp: what burns, what doesn't. First the tracks — I crouch at the edge of the churned mud without setting my own boots in it. Heel-shaped pits, long gouges, deep-rooted prints. I hold my staff over the worst of them and let a thread of arcane sense down through my palm, the way you'd hold a flame near a wick to see if it catches — is there anything of the arcane left in this mud, or is it only animal weight and appetite? Then the eel itself: I look at the bite from a staff's length, not touching, and note how wide the jaws must have been, whether the cut is clean or crushed. Then one wrecked basket — the torn wicker, the snapped cord. Wet dog in a cellar, the hand said. I'd like to know if that smell is still on the stakes, and whether it's fresher up-river or down.",
+  "note": "Reading the scene before deciding whether to wait for the fog, follow the trail, or head back. Arcane sense on the tracks as a small cantrip-style check, not a Kampf cast.",
+  "inputs": [
+   {
+    "mes": "I keep to the trampled grass, away from the water, and go at it the way I used to read a lamp: what burns, what doesn't. First the tracks — I crouch at the edge of the churned mud without setting my own boots in it. Heel-shaped pits, long gouges, deep-rooted prints. I hold my staff over the worst of them and let a thread of arcane sense down through my palm, the way you'd hold a flame near a wick ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "",
+   "{\"commands\":[{\"seq\":1,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"the tracks and churned mud at the water's edge\",\"minutes\":null,\"until\":null,\"quote\":\"First the tracks — I crouch at the edge of the churned mud without setting my own boots in it\"},{\"seq\":2,\"type\":\"ability_world\",\"skill\":{\"new\":\"arcane sense\"},\"target\":{\"new\":\"the churned mud\"},\"target_words\":\"the mud\",\"goal\":\"tell whether any arcane trace is left in it\",\"quote\":\"I hold my staff over the worst of them and let a thread of arcane sense down through my palm\"},{\"seq\":3,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"the smell on the stakes, whether it is fresher up-river or down\",\"minutes\":null,\"until\":null,\"quote\":\"I'd like to know if that smell is still on the stakes, and whether it's fresher up-river or down\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,plan",
+  "flags": [],
+  "unsent": null,
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "NOT EXECUTED — planner failed: the engine could not safely understand this input. No action, time or combat round was booked. Decide again or regenerate this input.",
+  "ms": 41736
+ },
+ {
+  "step": 90,
+  "kind": "text",
+  "action": "I crouch at the edge of the churned mud and study the biggest print: how wide the foot is, how deep, which way it points. Then I lean over the bitten eel without touching it and pace out the span of the jaws against the mud. Last I sniff at the nearest wrecked basket and its stake, and check whether the smell seems fresher toward the fall or back upriver.",
+  "note": "Keeping the read short and simple so the planner can follow: tracks, bite span, then smell upriver vs down.",
+  "inputs": [
+   {
+    "mes": "I crouch at the edge of the churned mud and study the biggest print: how wide the foot is, how deep, which way it points. Then I lean over the bitten eel without touching it and pace out the span of the jaws against the mud. Last I sniff at the nearest wrecked basket and its stake, and check whether the smell seems fresher toward the fall or back upriver.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"the churned mud, the bitten eel and the wrecked baskets — the size and direction of the prints, the span of the jaws, and whether the smell runs fresher toward the fall or upriver\",\"minutes\":null,\"until\":null,\"learn\":null,\"learn_rank\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"quote\":\"I crouch at the edge of the churned mud and study the biggest print: how wide the foot is, how deep, which way it points. Then I lean over the bitten eel without touching it and pace out the span of the jaws against the mud. Last I sniff at the nearest wrecked basket and its stake, and check whether the smell seems fresher toward the fall or back upriver.\"}]}"
+  ],
+  "cmds": [
+   "activity:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded cmd.resolved pulse.rolled outcome.recorded thread.set×2 time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "SEARCH — the churned mud, the bitten eel and the wrecked baskets — the size and direction (no roll) The biggest print sat at the edge of the churn where the mud had held it best, and it held it well: a round print better than a spread hand across, pressed so deep the water stood in the bottom of it, and ringed with small toe-marks all the way round — a rosette, like the crown of a root cut and stamped. No claws in it, no webbing. Just that ring of round toes and the weight behind them, heavy eno",
+  "ms": 37807
+ },
+ {
+  "step": 97,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Trail's read and it heads upriver toward the tanners' outfall, but the Guild hall is on the water road and the right place to ask who runs the tanneries and whether anyone else has reported the wet-dog beast. Sending the drafted trip to the",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Ashbridge.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered time.advanced resource.changed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MP 60 + 1 = 61/72 · travel The way back ran quicker with the wind behind the stink. The tanners' outfall gave up its grey water as before, and the round-rooted prints in the mud below it had dried further at their edges, but they were still there, deep and plain, pointing toward town. A barge he'd passed going out was casting off at the toll bridge as he came up the track, the deckhand shoving off with a pole, and the bridge toll man took his penny from a carter without looking up. Inside the wa",
+  "ms": 34068
+ },
+ {
+  "step": 98,
+  "kind": "text",
+  "action": "\"Went well,\" I say, pulling off the river smell with me. \"Something's working the eel baskets below the weir — took a bite clean through a good eel and left it. Round print, spread of a hand, toes all the way round like a root's crown, no claws, no webbing. Wet-dog reek you could lean on. Tracks run fresher upriver, and the greased stake and the slide say it climbs out of the water and back in on its own schedule.\" I nod toward the board. \"Nobody's posted anything like that, I'm guessing? And while I've got you — who runs the tanneries up there? If something's been denning in their outfall, they'll have seen it before I do, and I'd rather knock on a door than wade in blind.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Went well,\" I say, pulling off the river smell with me. \"Something's working the eel baskets below the weir — took a bite clean through a good eel and left it. Round print, spread of a hand, toes all the way round like a root's crown, no claws, no webbing. Wet-dog reek you could lean on. Tracks run fresher upriver, and the greased stake and the slide say it climbs out of the water and back in on ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded place.created entity.created fact.asserted×4 claim.created knowledge.gained scene.awareness thread.set time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The clerk listened with her pen still, which for a Guild desk was attention. When he finished she pulled the roll book back toward her and squared it against the counter's edge. \"No. Nothing like that on the board.\" She tipped her head at the side wall. \"Mossbacks, lost brass, lost tools. If it were posted, it would say what it was, and 'something strong as an ox that swims' is the kind of thing that comes in as a rumor first and a contract second — once somebody's counted what it's cost them.\" ",
+  "ms": 39856
+ },
+ {
+  "step": 104,
+  "kind": "text",
+  "action": "(Keep the staged Reise: the Tallow tanyards.) I touch two fingers to the counter by way of goodbye. \"Going to the Tallows — you'll hear the hammers before I do.\" Then out into the thick of the morning, up the market lane toward the glue-works, letting the noise of town thin behind me until the smell of the pits takes over.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "(Keep the staged Reise: the Tallow tanyards.) I touch two fingers to the counter by way of goodbye. \"Going to the Tallows — you'll hear the hammers before I do.\" Then out into the thick of the morning, up the market lane toward the glue-works, letting the noise of town thin behind me until the smell of the pits takes over.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered time.advanced resource.changed fact.ended fact.asserted knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MP 61 + 1 = 62/72 · travel The glue-works gave up its noise first — a low, patient hammering like a smith who never lost his temper — and then the smell took over: lime and dung and rotting hide, thick enough to chew. The lane widened into a yard of grey flags worn hollow in paths between long sunken pits, hides draped over fences like laundry, two men with poles stirring something that steamed even in the morning's warmth. Chips of horn and bone crunched underfoot everywhere. The hammers were p",
+  "ms": 27907
+ },
+ {
+  "step": 106,
+  "kind": "text",
+  "action": "\"Weir side,\" I say. \"The river's done something — or something's doing the river. Eel baskets below the weir were worked over this morning: a good eel bitten clean through and left, round print spread of a hand, toes all the way round like a root's crown, no claws, no webbing, wet-dog reek you could lean on. Tracks run fresher upriver.\" I come a step closer, keeping my voice down so the stirring men don't get an earful of rumor before lunch. \"The clerk says the outfall's yours down to the water, and if anything's been lying up in it, you'll want it gone off your hides. So I'm asking before I go poking: has your pit-master seen anything like that? Sluice torn, banks trodden odd, eels gone missing from the channel? And is there a pit-master on duty I could talk to, or does that word run to you?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Weir side,\" I say. \"The river's done something — or something's doing the river. Eel baskets below the weir were worked over this morning: a good eel bitten clean through and left, round print spread of a hand, toes all the way round like a root's crown, no claws, no webbing, wet-dog reek you could lean on. Tracks run fresher upriver.\" I come a step closer, keeping my voice down so the stirring m",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded entity.created scene.entered fact.asserted×5 delta.rejected thread.set×3 time.advanced knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "\"Run it to whoever's standing in front of you,\" Maud said. \"The pit-masters work for me. I hold the yard, the leases, and the stink.\" She shifted the ledger under her arm. \"Darrow's on the pits today — the big one arguing. But what you're asking me is about my water, so it's me you ask.\" She came out of the doorway onto the flags, and the argument between the stirring men died the way arguments do when the holder walks past. \"Sluice is sound. I'd know — the frame's mine and I check it because th",
+  "ms": 44993
+ },
+ {
+  "step": 107,
+  "kind": "text",
+  "action": "\"Then it's your bank, your sluice, and your ears first,\" I say. \"Whatever I find on your ground comes back to this doorway before it goes anywhere else — and if it turns out to be nothing but the glue-works boiling something new, I'll say that too, and you'll have paid for a clean bill instead of a rumor. Fair either way.\" I glance down the channel toward the south fence. \"One thing, since the dogs won't say it: this past week, has anything gone missing from the yard itself? A hide off a fence, a barrow-load of Horn chips, anything small? Things that den near water usually work the easiest food first, and an eel basket is easier than a sluice.\" I wait for her answer only as long as she gives it, then follow the outfall bank south — slow, watching the trodden mud for anything that isn't boot or barrow: a print with toes all round, a drag, a waxy smear where something heavy pulled itself up or down the bank.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Then it's your bank, your sluice, and your ears first,\" I say. \"Whatever I find on your ground comes back to this doorway before it goes anywhere else — and if it turns out to be nothing but the glue-works boiling something new, I'll say that too, and you'll have paid for a clean bill instead of a rumor. Fair either way.\" I glance down the channel toward the south fence. \"One thing, since the dog",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the outfall bank south toward the south fence\"},\"relation\":\"search\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"quote\":\"then follow the outfall bank south — slow, watching the trodden mud for anything that isn't boot or barrow: a print with toes all round, a drag, a waxy smear where something heavy pulled itself up or down the bank\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded cmd.resolved pulse.rolled outcome.recorded fact.asserted×4 thread.set time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "SEARCH — the outfall bank south toward the south fence (no roll) \"Missing.\" Maud said the word like she was weighing it. \"Hides are tallied Fridays. A skin off the fence wouldn't be missed till then, and horn chips go by the barrow-load — nobody counts a handful.\" She thought a moment, thumb moving along the ledger's edge. \"There was a basket spilled at the south gate last market day. Wet chips all over the flags. I docked the carter for carelessness.\" Her mouth went thin. \"He swore the basket w",
+  "ms": 46206
+ },
+ {
+  "step": 108,
+  "kind": "text",
+  "action": "I don't follow the trail through the gap — not yet. It runs north along the fence line, and that's yard ground with an arrangement attached. I walk it instead, slow along the inside of the south fence, reading the grass as I go: prints if they show, the waxy grease-smear if it shows, anything the carter's basket might have left on the flags at the south gate. At the gate I look for what a spilled basket of wet horn chips would look like after a week — stains, scattered chips worked into the mud, and whether anything heavy stood there long enough to leave a print or a smear of its own. Then I go back to the office door, stop where Maud can see me from her ledger, and say it plain: \"Found your lay — a body's worth of flattened reeds at the fence corner, used more than once, eel bones pressed into it. The trail crosses the outfall through the gap in the fieldstone, but it also comes up onto your side and runs the fence line north. To your south gate. The same gate where a basket of chips spilled on market day and the carter swore it was standing when he passed. Your dogs aren't spooked by the glue-works, Maud. They're spooked by whatever's been using your bank for a larder and your gate for a doorway.\"",
+  "note": "Following the trail's yard-side leg to the south gate, checking the basket-spill site, then reporting back to Maud as agreed before I go poking through the gap.",
+  "inputs": [
+   {
+    "mes": "I don't follow the trail through the gap — not yet. It runs north along the fence line, and that's yard ground with an arrangement attached. I walk it instead, slow along the inside of the south fence, reading the grass as I go: prints if they show, the waxy grease-smear if it shows, anything the carter's basket might have left on the flags at the south gate. At the gate I look for what a spilled ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the south gate along the fence line\"},\"relation\":\"search\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"quote\":\"I walk it instead, slow along the inside of the south fence, reading the grass as I go: prints if they show, the waxy grease-smear if it shows\"},{\"seq\":2,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"what a spilled basket of wet horn chips would look like after a week at the south gate — stains, scattered chips, prints or smears of anything heavy\",\"minutes\":null,\"until\":null,\"learn\":null,\"learn_rank\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"quote\":\"At the gate I look for what a spilled basket of wet horn chips would look like after a week — stains, scattered chips worked into the mud, and whether anything heavy stood there long enough to leave a print or a smear of its own\"},{\""
+  ],
+  "cmds": [
+   "go:authorized:",
+   "activity:resolved:ordinary trade",
+   "go:resolved:within the place"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded time.advanced cmd.resolved×3 pulse.rolled outcome.recorded delta.rejected×2 thread.set×3 fact.asserted coin.changed transaction.completed memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "5 Old Maud Tallow: payment for reporting trouble found on her ground, as her bargain promised",
+  "quest": "",
+  "reply": "SEARCH — the south gate along the fence line (no roll) FOUND — the trades here, no check: 10 min (now Day 1, 12:44 (midday)) COIN +5 gold → 64 gold · Old Maud Tallow: payment for reporting trouble found on her ground, as her bargain promised The fence-line grass held the story plainly enough. Rosette prints in the soft ground at intervals, spaced like a thing that walked unhurried and knew it had nothing after it. One of the lower rails wore a greasy streak at hip height, hair worked into it, th",
+  "ms": 58803
+ },
+ {
+  "step": 109,
+  "kind": "text",
+  "action": "\"Yes,\" I say, and don't dress it up. \"I'm the one. But hear how I mean to do it before you price it. Something that's been eating well off eels and horn chips for a week isn't starving — it's denned. Things that denned near a yard don't leave for a scare; they leave when the den's spoiled or the way back is shut. So I'll go through that gap in the fieldstone and find where it sleeps, and then we'll know whether this is a killing or an eviction. Either way it's gone off your ground before market day.\" I nod at Darrow. \"One thing from your side: the nights it's walked your yard — did the dogs go quiet first, or loud? And did it ever touch the pits themselves, the liquor, the fires? I ask because a thing that's learned to like horn chips has a reason, and reasons are worth more to me than tracks.\" I wait for what she'll name as the price, and what Darrow knows about the nights.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Yes,\" I say, and don't dress it up. \"I'm the one. But hear how I mean to do it before you price it. Something that's been eating well off eels and horn chips for a week isn't starving — it's denned. Things that denned near a yard don't leave for a scare; they leave when the den's spoiled or the way back is shut. So I'll go through that gap in the fieldstone and find where it sleeps, and then we'l",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded thread.set×2 delta.rejected×2 time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Darrow wiped his hands on his apron and thought about it with the slowness of a man used to watching liquor simmer. \"Quiet first,\" he said. \"That's the wrong end of it, isn't it. Dogs that go quiet are worse than dogs that bark. Two nights I heard nothing at all from the south end and thought the beasts had got sick. Then the loud night — Restday, that was. The young one set up and the old one joined, and I came out with the rake and saw nothing but the gate swinging. It hadn't latched. I latche",
+  "ms": 53714
+ },
+ {
+  "step": 110,
+  "kind": "text",
+  "action": "\"Ten gold for dead or gone, whichever the den tells me is right — five now and five when it's off your ground, because half a bargain keeps us both honest about the other half.\" I hold her eyes while I say it, because she'll respect that more than a bowed head. \"And one more term, since you want to know what it is before it's dead: if it comes to killing, I keep the head or a paw for the Guild's naturalist shelf, and you get the rest of the carcass — a thing that eats glue stock will have a pelt worth selling, and that's yours. That way you can show the carter why his basket walked off, and I'm not carrying a rumor home with me either.\" I glance toward the south fence. \"Darrow says it won't come near fire or liquor. That's useful — it means it's clever, not brave, and clever things can be steered. If the den's under the bank, I may not need to kill it at all. But I'll know more by the time the light goes long.\"",
+  "note": "Naming a fair price to Maud: 10 gold half now half on completion, head or paw to me for the Guild if killed, pelt to her. Then through the gap to find the den.",
+  "inputs": [
+   {
+    "mes": "\"Ten gold for dead or gone, whichever the den tells me is right — five now and five when it's off your ground, because half a bargain keeps us both honest about the other half.\" I hold her eyes while I say it, because she'll respect that more than a bowed head. \"And one more term, since you want to know what it is before it's dead: if it comes to killing, I keep the head or a paw for the Guild's n",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "delta.rejected",
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe Maud let the number sit on the counter between them the way she'd let a hide buyer's first offer sit. \"Ten.\" She turned it over visibly, eyes on the middle distance where sums lived. \"Five for the finding, and I'd have said the beast itself was worth eight to me and thought I was robbing you. But you're handing me the carcass with it, and a pelt I can sell to the f",
+  "ms": 112054
+ },
+ {
+  "step": 111,
+  "kind": "text",
+  "action": "\"Done — and your amendment is the better half of the bargain,\" I say, and nod so she can see it plain. \"Your eyes on it gone. If I can't show you an empty den or a dead beast, the second five stays yours and you've bought a lesson cheap.\" I take the coins off the counter and weigh them once in my palm before they go away. \"One promise back: if it turns out to be something rare, you'll hear that before anything dies. Darrow's fished this gap, so I'll thank him for the stooping tip and be through it before the liquor gets a skin on it.\" I turn to the south fence, rolling my shoulders once like a man stepping into cold water, and go along the bank to the fieldstone — stoop, breathe, and through the gap to find where the thing sleeps.",
+  "note": "Sealing the deal with Maud on her amended terms, pocketing the five gold, and heading through the gap in the fieldstone to find the den.",
+  "inputs": [
+   {
+    "mes": "\"Done — and your amendment is the better half of the bargain,\" I say, and nod so she can see it plain. \"Your eyes on it gone. If I can't show you an empty den or a dead beast, the second five stays yours and you've bought a lesson cheap.\" I take the coins off the counter and weigh them once in my palm before they go away. \"One promise back: if it turns out to be something rare, you'll hear that be",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"take\",\"object\":{\"new\":\"the five gold Maud set on the counter\"},\"qty\":1,\"kind\":\"object\",\"name\":\"the five gold on the counter\",\"here\":true,\"quote\":\"I take the coins off the counter and weigh them once in my palm before they go away\"},{\"seq\":2,\"type\":\"go\",\"to\":{\"new\":\"the den beyond the gap in the south fence\"},\"relation\":\"enter\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"kind\":\"place\",\"name\":\"the gap in the fieldstone fence\",\"here\":true,\"quote\":\"I turn to the south fence … and go along the bank to the fieldstone — stoop, breathe, and through the gap to find where the thing sleeps\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"take\",\"object\":{\"new\":\"the five gold on the counter\"},\"qty\":1,\"quote\":\"I take the coins off the counter and weigh them once in my palm before they go away\"},{\"seq\":2,\"type\":\"go\",\"to\":{\"new\":\"the gap in the fieldstone\"},\"relation\":\"enter\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"quote\":\"go along the bank to the fieldstone — stoop, breathe, and through the gap to find where the thing sleeps\"}]}"
+  ],
+  "cmds": [
+   "take:authorized:",
+   "go:resolved:place not known yet"
+  ],
+  "roles": "player,plan,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved×2 pulse.rolled outcome.recorded scene.left×2 entity.updated×2 place.created scene.moved time.advanced resource.changed thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MP 62 + 0 = 62/72 · travel The five gold went into the pouch with the finding-fee's weight still cold in his palm, and Maud watched him go without a word — a nod at Darrow, and the pit-master went back to his stirring, though his eyes stayed on the south fence longer than the rope needed. The gap took stooping and a held breath. Fieldstone rubbed smooth on one side, the wax-grease streak dark on the other, and then he was through, onto the river side of the bank where the tanyard stink thinned a",
+  "ms": 105872
+ },
+ {
+  "step": 112,
+  "kind": "text",
+  "action": "Before anything else I circle the scarp at a distance, reading the willow roots the way I used to read a dark deck — looking for a back door. Dens with two mouths are the ones that empty behind you. If there's a second opening I mark it and where it faces. Then I come back to the main lip, stop well short of it — outside lunging range, downhill of the entrance so my scent drifts away rather than in — and crouch in the reeds. I don't reach for the staff. I listen to that slow breathing a moment, the way you listen to a stranger's step before you show a lamp, and then I speak, low and even, the voice I kept for the last ferry across: \"Evening. Or near enough. I'm the one who's been reading your table manners — eel bones, horn chips, the greasy shoulder-marks on the stone. You've eaten well off that yard and I don't blame you; the eels below the weir were always fat.\" I stay still, hands open. \"Here's the thing. The yard's paid me to see you gone, and I'd rather that word meant walked-off than dead. But I'll not lie in a hole's doorway without knowing what I'm talking to. So show me something — a sound, a shape, an eye if you've got one to spare. What are you, and how many of you is 'you'?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Before anything else I circle the scarp at a distance, reading the willow roots the way I used to read a dark deck — looking for a back door. Dens with two mouths are the ones that empty behind you. If there's a second opening I mark it and where it faces. Then I come back to the main lip, stop well short of it — outside lunging range, downhill of the entrance so my scent drifts away rather than i",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"a second opening, a back door behind the scarp\",\"minutes\":null,\"until\":null,\"learn\":null,\"learn_rank\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"quote\":\"I circle the scarp at a distance, reading the willow roots the way I used to read a dark deck — looking for a back door\"},{\"seq\":2,\"type\":\"go\",\"to\":{\"scene\":\"the main lip of the den\"},\"relation\":\"approach\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"quote\":\"Then I come back to the main lip, stop well short of it — outside lunging range, downhill of the entrance so my scent drifts away rather than in — and crouch in the reeds\"}]}"
+  ],
+  "cmds": [
+   "activity:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded cmd.resolved pulse.rolled outcome.recorded place.created place.updated object.created entity.created scene.entered entity.updated×2 time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Unidentified Den Beast A · HP 20/20 · MEDIUM SEARCH — a second opening, a back door behind the scarp (no roll) WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe The scarp took twenty minutes to walk, and the answer was water. Forty paces downstream of the front lip, where the willow roots spilled over the clay in a dark rope-work, a second mouth lay half under the outfall's pool — a low throa",
+  "ms": 67070
+ },
+ {
+  "step": 113,
+  "kind": "text",
+  "action": "I don't move anything but my mouth. Slow blink, the way you'd give a cat on a night boat — I'm not hunting, I'm talking. \"There you are,\" I say, soft. \"One eye's plenty. I've worked with less.\" I keep my hands loose in the reeds and, very slow, push one of the loose horn chips from the threshold back toward the lip with the end of my staff — not thrown, just slid, the way you'd slide a coin across a counter. \"Yours. Consider it rent for the listening.\n\n\"Now hear the shape of it, because I'd rather you hear it from me than learn it from a trap. The yard's paid me ten gold to have you gone by market day. Dead or walked off — they don't much care which, and truth told, neither do they know what you are. But I've read your doors. Front lip under the roots, and a back throat out under the pool where the river fills it. Two ways out means nobody can pen you in, but it also means nobody has to. You can leave whenever it suits you, and that's the version I'd like to carry back up the bank.\n\n\"Here's what happens if you don't. Tanyards are patient and men are lazy, but liquor and lime are patient-er. Darrow up there knows where your front door is now — I found it by reading his mud, and he'll find it the same way or easier. They'll poison the outfall or smoke the roots, and then you're not choosing anymore, you're just dying slow in a wet hole with a roof that leaks river. I've cleaned enough drowned dens to know how that story ends, and I don't want to read it here.\n\n\"So. Show me a shoulder, a flipper, a paw — something with a shape I can name. Not to take, just to see. If you're something rare I'll say so before anything dies, that's a promise I gave the yard and I keep them. If you're a big otter with expensive taste in horn, then the bargain is simple: eat the river fat below the weir instead of the yard's stock, and this stays your hole as long as you like. I'll walk off now and let you chew on it either way. But I'd take it kind if you gave me a shape before I go — I don't like carrying rumors either, and right now all I've got is an eye and good manners.\"",
+  "note": "Continuing the parley — sliding a chip back as rent, laying out the eviction terms and the alternative, and asking it to show a shape so I know what I'm dealing with before I report to Maud.",
+  "inputs": [
+   {
+    "mes": "I don't move anything but my mouth. Slow blink, the way you'd give a cat on a night boat — I'm not hunting, I'm talking. \"There you are,\" I say, soft. \"One eye's plenty. I've worked with less.\" I keep my hands loose in the reeds and, very slow, push one of the loose horn chips from the threshold back toward the lip with the end of my staff — not thrown, just slid, the way you'd slide a coin across",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"other\",\"what\":\"slides a loose horn chip from the threshold back toward the lip with the end of his staff\",\"quote\":\"very slow, push one of the loose horn chips from the threshold back toward the lip with the end of my staff — not thrown, just slid, the way you'd slide a coin across a counter\"}]}"
+  ],
+  "cmds": [
+   "other:resolved:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved outcome.recorded object.moved thread.set time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The chip slid through the mud and stopped at the lip. The eye watched it come, and watched it lie there, and did not take it. The grinding teeth went quiet instead. For a while nothing moved but the water in the back throat, running its thin cold run through the flooded dark, and the smell warmed again — musk and river and the waxy note underneath, closer now, the way a smell is close when the thing making it has come forward in its own house. Then the shadow at the lip divided. A forepaw came o",
+  "ms": 63096
+ },
+ {
+  "step": 116,
+  "kind": "text",
+  "action": "\"Kept, then,\" I say to the eye, and mean the rent and the promise both. \"You know the terms and I know your shoulder. That's more than most bargains get. Chew on it — I'll chew on the telling.\" I back out of the reeds the way I came, slow, no sudden turns, and once the scarp is between us I mark both mouths in my head — front lip under the roots, back throat under the outfall pool — and take the long way up through the gap in the fieldstone. Maud wanted to know what it is before anything dies, and now I've got a shape to give her: the biggest otter that ever drew breath, or something wearing one's manners, and maybe two of it. Either way she hears it from me before Darrow hears it from rumor.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Kept, then,\" I say to the eye, and mean the rent and the promise both. \"You know the terms and I know your shoulder. That's more than most bargains get. Chew on it — I'll chew on the telling.\" I back out of the reeds the way I came, slow, no sudden turns, and once the scarp is between us I mark both mouths in my head — front lip under the roots, back throat under the outfall pool — and take the l",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":null,\"relation\":\"exit\",\"quote\":\"I back out of the reeds the way I came, slow, no sudden turns\"},{\"seq\":2,\"type\":\"go\",\"to\":\"loc.ashbridge\",\"needs\":1,\"quote\":\"once the scarp is between us I mark both mouths in my head — front lip under the roots, back throat under the outfall pool — and take the long way up through the gap in the fieldstone\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:",
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved×2 outcome.recorded entity.updated scene.moved time.advanced resource.changed delta.rejected memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MP 62 + 1 = 63/72 · travel The reeds let him go without comment. He kept his back to the den the whole of the first stretch, slow steps, hands loose, and the eye held until the scarp's shoulder cut the view of the lip. The last sound out of the ground was the grinding, unhurried, working the horn chip he'd paid. The gap took him and the fieldstone released him, and the tanyard stink closed over again — lime and shit and the sweetish rot of the pits. He kept to the bank a while rather than the fe",
+  "ms": 46771
+ },
+ {
+  "step": 117,
+  "kind": "text",
+  "action": "Down the lane past the bone-glue sheds, then, before rumor beats me to it. I knock the way she'd know — two on the frame, no handle-rap — and when Maud's face appears I don't keep her standing in her own doorway.\n\n\"Maud. You wanted the what before the how. Here it is, and mind you hear it all before you spend it.\"\n\nI set it out plain, the way I'd read a ledger aloud: it's an otter, or wears one's manners — but no otter that ever swam a river its size. Black-backed, shoulder broad as a barrow wheel, a forepaw that took a horn chip off the threshold slow and deliberate, like a shopkeeper counting change. It showed me that much and no more. And there's the rub: from down the flooded throat of the den, where the water runs out under the pool, something answered that cough. Once, faint. Could be echo. Could be a second one, or a young of it. I won't swear to a count on one cough.\n\n\"Two doors to it as well — the front lip under the willow roots, and a back throat out under the outfall pool. Which is why smoking or poisoning it would be a bad spend: it can come and go by the water, and all you'd get for your lime is a dead hole.\"\n\nThen the terms I offered, because she's owed those too: it walks off and eats the river fat below the weir instead of the yard's stock, and the den's its own for the keeping — or it doesn't, and we're back to your word being 'gone' meaning dead. It took my rent and heard me out. Nothing promised yet, but nothing refused either.\n\n\"You've paid for ten gold of gone, and you'll have it — but I gave my word you'd hear what it is before anything died, and this is me keeping it. If it turns out to be something rarer than a tanyard pest, there may be a better price in it than a pelt. So: do I have your leave to give it a day or two to take the walking-off bargain before anyone comes at that front lip with a pole? And Darrow — somebody should tell him to keep his stirring-rope and his theories to himself till you say otherwise, or he'll have lime down that hole and my word given to you dead in the water.\"",
+  "note": "Reporting to Maud in person: giant otter-thing, two mouths, possible second cough, terms offered — and asking her leave to let the walking-off bargain have time before anyone goes at the den.",
+  "inputs": [
+   {
+    "mes": "Down the lane past the bone-glue sheds, then, before rumor beats me to it. I knock the way she'd know — two on the frame, no handle-rap — and when Maud's face appears I don't keep her standing in her own doorway.\n\n\"Maud. You wanted the what before the how. Here it is, and mind you hear it all before you spend it.\"\n\nI set it out plain, the way I'd read a ledger aloud: it's an otter, or wears one's ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"Maud's door at the end of the tanyards lane\"},\"relation\":\"reach\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"quote\":\"Down the lane past the bone-glue sheds, then, before rumor beats me to it.\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:place not known yet"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded place.created scene.moved scene.entered entity.updated time.advanced resource.changed delta.rejected thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the report broke off at the length limit; the engine's results of this turn stand · Erneut übernehmen · swipe MP 63 + 1 = 64/72 · travel Maud's door opened on the second knock, and she looked at him the way she looked at a hide brought in damp — turning the whole of it over before she touched any part. She heard him out standing in her own frame, forearms folded, the yard's stink clinging to her apron and her face showing nothin",
+  "ms": 64866
+ },
+ {
+  "step": 118,
+  "kind": "text",
+  "action": "\"One day till sundown, and Darrow's mine to sweeten. That's a fair spend, Maud, and I'll not come back at sundown with a maybe.\" I touch my brow to her — the ferryman's half-nod, for the promise kept and the deadline taken. \"If it's still there tomorrow, you'll have your ten gold of dead and no complaints from me about the how. And if it's rarer than a pelt, you hear it first. That's twice promised now, so it's binding.\"\n\nDown the lane then, toward the third pit and the creak of the stirring-rope. I walk it like a man with no errand at all, because the surest way to make a pit crew stop arguing is to look like you've got somewhere better to be. When I've got Darrow's eye — big fellow, rope in his fist, and whatever's in it of lime and theories — I stop a polite few paces off, hands loose on the staff, and say it plain.\n\n\"Darrow. Maud says your yard's business is hers to spend, and I'm here to tell you she's right, and I've got the reading to back it. That den's got two mouths — the front lip under the willows, and a back throat out under the outfall pool where the river fills it. You put lime or smoke down the front, it walks out the back and comes back next week fatter and warier. All you'd buy is a dead hole and a grudge.\"\n\nI let that sit a beat, then soften it, because a man arguing with a rope doesn't like being told, he likes being shown.\n\n\"And there's this — I've talked to it. Or one of it. It's an otter, or wears one's manners, big as a barrow wheel and clever with its paws, and it took a bargain I offered: river fat below the weir instead of your yard's stock, and nobody dies. Maud's given it till sundown tomorrow to walk off on those terms. What I'd ask of you is nothing at all — keep your pole, your lamp and your lime where they are for one day, and if the bargain fails, you'll be first to know and welcome to the work. But if lime goes down that hole tonight, it goes against Maud's word and mine, and I'd hate to be the one explaining to her why her buyer's man slept at the Broken Spear with the yard's pest problem unsold.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"One day till sundown, and Darrow's mine to sweeten. That's a fair spend, Maud, and I'll not come back at sundown with a maybe.\" I touch my brow to her — the ferryman's half-nod, for the promise kept and the deadline taken. \"If it's still there tomorrow, you'll have your ten gold of dead and no complaints from me about the how. And if it's rarer than a pelt, you hear it first. That's twice promise",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the third pit, where Darrow stands with the stirring-rope\"},\"relation\":\"reach\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"quote\":\"Down the lane then, toward the third pit and the creak of the stirring-rope.\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded fact.asserted delta.rejected×2 thread.set×2 time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The half-nod she returned with a slow blink of her own, unimpressed. \"Binding,\" Maud said, as if tasting the word for rot. \"You've been talking to Guild men if you think my word wants sealing. It was good the first time you gave it.\" She looked past him at the light on the lane — the noon lean gone, the shadows of the sheds starting to reach — and something in her face settled, the way a woman settles accounts before she locks the till. He'd got two steps toward the downgrade when her voice came",
+  "ms": 67788
+ },
+ {
+  "step": 119,
+  "kind": "text",
+  "action": "\"Fair enough, Maud. It's your rope and your man — I'll walk behind you and say my piece after yours has landed, not over the top of it.\" I fall in beside her, matching her pace with the stick, and let her have the lane.\n\nWhen she's had her say to Darrow — his face, her yard, her lime — I'll step in quiet, no argument in me, just the reading: two mouths to the den, front lip under the willow roots and a back throat out under the outfall pool, so any lime or smoke poured down one door buys a dead hole and a grudge, nothing more. And then the terms, plain: the beast's heard a bargain — river fat below the weir instead of the yard's stock — and Maud's given it till sundown tomorrow to take it. What I ask of Darrow is one day of keeping his pole still, and if the bargain fails he'll be first to know and welcome to the work.\n\nAnd if he pushes — well, a man who argues with a rope likes being shown, not told. If there's a way to show him the reading rather than swear at it, I'll find it. But the word's Maud's, spoken from her own mouth, and I'm only the man who read the hole.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Fair enough, Maud. It's your rope and your man — I'll walk behind you and say my piece after yours has landed, not over the top of it.\" I fall in beside her, matching her pace with the stick, and let her have the lane.\n\nWhen she's had her say to Darrow — his face, her yard, her lime — I'll step in quiet, no argument in me, just the reading: two mouths to the den, front lip under the willow roots ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"Darrow at the pits\"},\"relation\":null,\"mark\":null,\"after\":null,\"guide\":\"npc.old_maud_tallow\",\"alone\":false,\"quote\":\"I'll walk behind you … I fall in beside her, matching her pace with the stick, and let her have the lane\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"Darrow at the pits\"},\"relation\":null,\"mark\":null,\"after\":null,\"guide\":\"npc.old_maud_tallow\",\"alone\":false,\"quote\":\"I fall in beside her, matching her pace with the stick, and let her have the lane\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:place not known yet"
+  ],
+  "roles": "player,plan,plan,narrator,extract,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded place.created scene.moved scene.entered entity.updated time.advanced resource.changed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe MP 64 + 1 = 65/72 · travel Maud walked downhill like a woman going to collect a debt, stick coming down at the edge of the lane, and she didn't spend a word on the way. At the second shed a stirring man looked up, saw the stick, and went back to his work with unusual interest. By the third pit the whole crew had found reasons to be at the far one. Darrow sto",
+  "ms": 61673
+ },
+ {
+  "step": 120,
+  "kind": "text",
+  "action": "\"Eight years and never seen it — that's the best argument for it there is, Darrow. A throat that never shows itself to the man who works the water is exactly the kind of door a clever thing keeps.\" I turn toward the outfall, keeping my hands where they are. \"Come and look, then. It's no further than your own rail, and I'll not ask you to take my reading on faith — you're a pit-man, you read water for a living.\"\n\nI walk him to the pool's edge the slow way, so he sees it with his own boots under him. \"Watch the surface, not the bank. See where the ripple breaks wrong — there, where the eddy folds back on itself instead of rounding out? Every pool this size rounds out. That fold's water going somewhere it shouldn't, and the somewhere is under your feet, running out toward the river.\" I crouch and put the staff's butt in the shallows, letting the current lean on it. \"Feel that pull? Your pool's got a draft in it, like a chimney. Smoke follows a draft, Darrow — and so would your lime. Down the front lip, out this throat, straight into the river, and the thing swims off laughing with lime-water in its whiskers while your dogs go bad again next week.\"\n\nI stand and give him the whole shape of it with the stick of my arm: front lip under the willows, back throat under his own outfall, one beast with two doors. \"Now you've seen the second mouth with your own eyes and it cost you nothing but a walk. One day of dry lime, and if it doesn't walk, you're first man at the hole with my blessing and Maud's gold behind it. Fair reading?\"",
+  "note": "Showing Darrow the back throat in person — pit-man respects what he can read in the water himself.",
+  "inputs": [
+   {
+    "mes": "\"Eight years and never seen it — that's the best argument for it there is, Darrow. A throat that never shows itself to the man who works the water is exactly the kind of door a clever thing keeps.\" I turn toward the outfall, keeping my hands where they are. \"Come and look, then. It's no further than your own rail, and I'll not ask you to take my reading on faith — you're a pit-man, you read water ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the pool's edge at the outfall\"},\"relation\":\"reach\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"quote\":\"I walk him to the pool's edge the slow way, so he sees it with his own boots under him\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded fact.asserted×3 thread.set memory.recorded×2 time.advanced pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Darrow came down to the pool's edge with the reluctance of a man being shown a trick he might fall for. He stood over the water, arms hanging, and looked at it the way he'd look at a vat that had gone off — long, and with no liking. Alaric pointed out the fold where the eddy broke back on itself, and Darrow crouched on his haunches, forearms on his knees, and stared at it a while. \"Current's wrong there,\" he said, mostly to himself. \"Always has been. I put that down to the willow roots snagging ",
+  "ms": 55481
+ },
+ {
+  "step": 121,
+  "kind": "text",
+  "action": "Darrow's words settle on the water along with the ripples, and I don't like the shape of them any more than he does. \"Picks its feed,\" I say slowly. \"Dry, specific, carried. Darrow, that's not a thief's reading. A hungry thing takes what's there. That's a worker's reading — a man who knows what he likes and expects it packed. And a latch lifted neat.\" I look at the fold where his shaving went under. \"You've described something with hands, habits and opinions. That's not an otter grown strange. That's something wearing one, or something that used other arrangements once.\"\n\nI turn to him and Maud's stick isn't here to lean on, so I lean on none of it. \"It changes my errand, not my word. I'd meant to go back and ask if it's taken the walking-off. Now I'll go back and ask better questions — what it is, what it was, and why a thing clever enough to work a latch spends its nights eating pit chips out of a basket when the river's fat below the weir.\"\n\nI dig in my own pouch and come up short of a basket, so I nod at the yard. \"And one more thing I'll carry, if you'll give it: a handful of those dry chips, the kind it actually takes. Not bait. Payment — offered open, the way you'd leave a coin on a bar. If it takes rent from my hand, that tells us it bargains like a tradesman. If it takes the chips and gives nothing back, then we know it's clever and graceless both, and you can have your lime with a cleaner conscience.\"\n\nI look back at the pool once — the fold, the swallowed shaving, the draft under Darrow's boots — and then up the slope toward the willows. \"Sundown tomorrow, Darrow. Same word, twice bound now. But between now and then, I've a second conversation to have, and this time I'll be asking after its name.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Darrow's words settle on the water along with the ripples, and I don't like the shape of them any more than he does. \"Picks its feed,\" I say slowly. \"Dry, specific, carried. Darrow, that's not a thief's reading. A hungry thing takes what's there. That's a worker's reading — a man who knows what he likes and expects it packed. And a latch lifted neat.\" I look at the fold where his shaving went unde",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"intent.set\",\"goal\":\"go back to the pit-thing and ask better questions — what it is, what it was, and why it eats pit chips\",\"to\":null,\"quote\":\"Now I'll go back and ask better questions — what it is, what it was, and why a thing clever enough to work a latch spends its nights eating pit chips out of a basket when the river's fat below the weir.\"}]}"
+  ],
+  "cmds": [
+   "intent.set:resolved:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set cmd.resolved pulse.rolled outcome.recorded fact.asserted×2 object.created object.moved thread.set×2 time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ITEM + bundle of pale horn-chip shavings Darrow took the request for chips the way he'd taken the reading — with a long look first, as if there might be an insult hiding in it. \"Payment, is it.\" He turned that over, chewing. \"You're offering it wages.\" He snorted, but he was already moving, up the slope toward the third shed, and Alaric fell in behind him. Inside, the shed smelled of glue-size and lime dust, and the basket in question hung on its hook by the door — a plain woven thing, cheap, th",
+  "ms": 56782
+ },
+ {
+  "step": 129,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I head for the den under the scarp.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded time.advanced resource.changed entity.created×2 scene.entered×3 entity.updated×3 scene.tactical fact.asserted×2 delta.rejected knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Heron A · HP 36/36 · MEDIUM ACTIVE SCENE — Unidentified Den Beast A · HP 20/20 · MEDIUM WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe MP 65 + 1 = 66/72 · travel NOT ARRIVED — Alaric is at the tanyard pits. Not reached: the den under the scarp (he was stopped on the way). The way back ran the river path, willow shade and midge, the weir's white noise growing and fading behind the hedge as ",
+  "ms": 83546
+ },
+ {
+  "step": 130,
+  "kind": "text",
+  "action": "\"Haddon.\" I give him the name back the way he gave it, and I don't step off the run, because the run isn't mine to grant and neither is his. \"I'm not the tanyard's man. I'm a man the tanyard hired, which is a different animal, and you'd know the difference if you'd ever been one.\" I let my eyes drop to his cloth — the pegs, the loops, the two set across the flattened grass. Good work. Too good to waste on a wet pelt, maybe.\n\n\"Now here's my plain answer to your plain question. I don't know what the beast's worth standing, because I don't yet know what the beast *is*. That's what I came to find out, and your loops across its door are in the way of finding out — because a thing that answers questions won't answer them over wire, and a thing that's snared answers nothing at all. So your pelt and my answers are rivals, and only one of us is being paid by the day.\"\n\nI heft the sacking bundle so he can see it, let the smell of horn and lime come off it. \"But I'm not here to take your common ground off you. I'm here to make it worth more. Look —\" I crouch, slow, and set the bundle on the turf between us, untwisting one corner so the pale shavings show. \"It digs past two kinds of chips to get these. Picks its feed like a man at a platter. Works a latch neat. Restday night there were *two* of them on Darrow's ground, big and small, and his dogs knew the difference. You've walked this bank two years, Haddon — so tell me true. In two years of loops and trails, have you ever taken a pelt off this run? Or has it always known where your wire lies?\"\n\nI stand again, and name it plain. \"Here's what I'll put against your wet pelt: four silver from my own purse, today, for you to lift those two loops and leave them lifted until sundown tomorrow — not because I say so, but because a man who's worked a bank two years is worth more to me *watching* than his wire is. You've seen every track on this ground. I need eyes that know what's normal here, because I'm about to go under those willows and ask a thing with hands for its name, and I'd take it kindly if there was a snare-man standing at the lip who knew the bank when it was only beasts on it.\"\n\nI look at the willow line, where the cough came from, low and unhurried, and then back at him. \"And if the beast walks past your loops tomorrow the way the yard's bound it to — well. A pelt that walks itself to the door is worth more dry than one you chase, isn't it. But that's Darrow's day and Darrow's word. Today I'm asking after yours.\"",
+  "note": "Negotiating with Haddon: offering coin to lift the loops and stand witness while I go in for the second conversation. Also fishing for what two years on this bank has taught him — the mate, the latch, the trails.",
+  "inputs": [
+   {
+    "mes": "\"Haddon.\" I give him the name back the way he gave it, and I don't step off the run, because the run isn't mine to grant and neither is his. \"I'm not the tanyard's man. I'm a man the tanyard hired, which is a different animal, and you'd know the difference if you'd ever been one.\" I let my eyes drop to his cloth — the pegs, the loops, the two set across the flattened grass. Good work. Too good to ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted outcome.recorded fact.asserted delta.rejected thread.set time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Haddon looked at the pale shavings a long moment, and something in his jaw eased by a hair. \"Two years on this bank,\" he said, \"and I've set this run four seasons. Never a pelt. Not one hair off it.\" He said it flat, like a man admitting a debt. \"Loops I've found sprung and empty. Bait gone off the pegs without the wire stirred. Once a loop I'd set at dusk come morning was unpegged and laid neat on the cloth, coiled, like something wanted me to have it back.\" He spat past his own boot. \"I stoppe",
+  "ms": 56224
+ },
+ {
+  "step": 131,
+  "kind": "text",
+  "action": "\"Done on the metal,\" I say. \"Gold before the lifting — I never trusted a man who wanted paying after, and I'm not asking you to be the first.\"\n\nI crouch again and work the purse at my belt, loose the strings, and count into my palm where he can see the arithmetic happen. \"Two gold, now, in your hand. That's near a season of what the wire earns you on a bank that pays, and this one hasn't paid you a hair in two years — you said it yourself, flat, like a debt. Two gold buys your loops lifted and your feet at this lip until sundown tomorrow, watching the run you know better than any man alive.\"\n\nI hold the coin out over the cloth, not closing my fist, letting him see the mint and the weight. \"And the second thing — the name — yes. You hear it first. Not before the yard because you've gone behind me, but *with* me, at the lip, the moment it's said. Whatever it tells me under there, you're standing close enough to hear it straight from the beast's own mouth, no old woman's retelling and no clerk's copy in between. A man's read on a beast is worth most on the day it's proven, Haddon, and yours gets proven today or not at all. That's worth more than being told it secondhand over a pint.\"\n\nI let the coin hang there a breath longer. \"But the loops come up before I walk under, and they stay up. I'm not asking the beast to walk past wire on its way to answering questions. Both of us would be sorry, and only one of us would be paid.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Done on the metal,\" I say. \"Gold before the lifting — I never trusted a man who wanted paying after, and I'm not asking you to be the first.\"\n\nI crouch again and work the purse at my belt, loose the strings, and count into my palm where he can see the arithmetic happen. \"Two gold, now, in your hand. That's near a season of what the wire earns you on a bank that pays, and this one hasn't paid you ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"pay\",\"to\":\"npc.haddon\",\"gold\":2,\"for\":\"lifting the loops and watching the run at the lip until sundown tomorrow\",\"quote\":\"Two gold, now, in your hand.\"}]}"
+  ],
+  "cmds": [
+   "pay:pending:payment_unconfirmed"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted decision.opened cmd.resolved outcome.recorded delta.rejected thread.set fact.asserted memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "PAYMENT CARD — NOT PAID: 2 gold to Haddon for lifting the loops and watching the run at the lip until sundown tomorrow · wallet 64 gold → 62 gold · to pay exactly this, send on its own: #pay dec.pay.t37.1 Haddon's eyes went to the coin and stayed there while Alaric talked, and when the terms were out he turned them over the way he'd turned the shavings — one at a time, looking for the one that wasn't what it looked like. \"With me at the lip,\" he said, trying the shape of it. \"Not first, then. Sa",
+  "ms": 45810
+ },
+ {
+  "step": 134,
+  "kind": "hud",
+  "action": "Bezahlen",
+  "note": "Paying Haddon the 2 gold — coin in hand, then the loops come up and we go to the lip together.",
+  "inputs": [
+   {
+    "mes": "#pay dec.pay.t37.1",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "decision.closed coin.changed transaction.completed",
+  "coin": "-2 paid Haddon for lifting the loops and watching the run at the lip until sundown tomorrow",
+  "quest": "",
+  "reply": "[SYSTEM // PAY] PAID — 2 gold to Haddon for lifting the loops and watching the run at the lip until sundown tomorrow (card dec.pay.t37.1). Wallet 64 gold → 62 gold.",
+  "ms": 15197
+ },
+ {
+  "step": 135,
+  "kind": "text",
+  "action": "The coin drops into his palm and his fingers close on it before the shine can tell him anything twice. \"There's my half done,\" I say. \"Now yours.\"\n\nI step back off the cloth to give him room and watch the way a ferryman watches a rope made fast — not the man, the knot. Loops up while I walk, feet at the lip till sundown tomorrow, and whatever's said under there he hears the same breath I do. That was his word, given plain, and I mean to see the first part of it given as plain.\n\n\"And Haddon —\" I nod toward the willow line, where the grinding has found its patience again. \"When the loops are up, stand where you'd stand if you expected company. Not hiding. If it comes to the lip and sees one man watching it like weather, that's worth more than any question I carry under.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "The coin drops into his palm and his fingers close on it before the shine can tell him anything twice. \"There's my half done,\" I say. \"Now yours.\"\n\nI step back off the cloth to give him room and watch the way a ferryman watches a rope made fast — not the man, the knot. Loops up while I walk, feet at the lip till sundown tomorrow, and whatever's said under there he hears the same breath I do. That ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"pay\",\"to\":\"npc.haddon\",\"gold\":2,\"for\":\"the two gold for the watch at the lip and the loops lifted before he goes under\",\"quote\":\"The coin drops into his palm and his fingers close on it before the shine can tell him anything twice. \\\"There's my half done,\\\" I say.\"}]}"
+  ],
+  "cmds": [
+   "pay:pending:payment_unconfirmed"
+  ],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted decision.opened cmd.resolved outcome.recorded object.created memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "PAYMENT CARD — NOT PAID: 2 gold to Haddon for the two gold for the watch at the lip and the loops lifted before he goes under · wallet 62 gold → 60 gold · to pay exactly this, send on its own: #pay dec.pay.t38.1 WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe The gold rode light in Haddon's palm and he let it say so — one turn against the river light, thumb across the mint, and away into the pouch at his ",
+  "ms": 98158
+ },
+ {
+  "step": 137,
+  "kind": "text",
+  "action": "I shoulder the staff and start down the run, slow, boots finding the grass the way I used to find a deck in a chop — reading what's under me before I trust it. Haddon falls in a pace behind and left, wire quiet at his hip, and for a while I let the willows do the talking.\n\n\"Before I go under,\" I say, low, eyes on the lip, \"tell me the shape of what you've heard. Not the old woman's version — yours. The grinding, the long draw through water. Has it ever answered a voice? Ever come up to the lip on its own legs, or only when the wire pulled? A beast that comes to look is a different question than a beast that comes to take.\"",
+  "note": "Travel to the den is already running (8 min). Using the composer as pure roleplay while we walk — pumping Haddon for what he's actually observed before I go under.",
+  "inputs": [
+   {
+    "mes": "I shoulder the staff and start down the run, slow, boots finding the grass the way I used to find a deck in a chop — reading what's under me before I trust it. Haddon falls in a pace behind and left, wire quiet at his hip, and for a while I let the willows do the talking.\n\n\"Before I go under,\" I say, low, eyes on the lip, \"tell me the shape of what you've heard. Not the old woman's version — yours",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved decision.closed outcome.recorded entity.updated×4 scene.moved scene.entered time.advanced resource.changed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe MP 66 + 0 = 66/72 · travel Haddon came down the run a pace behind and left, wire quiet, and answered with his eyes still on the willow shadow. \"Never knew it to answer a voice. Not mine, not the tanners' when they cut across the bank, not the boys who shout at it for sport.\" He stepped where Alaric stepped, off the flattened grass, onto the wet stones at the",
+  "ms": 111153
+ },
+ {
+  "step": 138,
+  "kind": "text",
+  "action": "I leave the staff slung across my back — hands empty — and come to the lip on the wet stones, slow, letting my boots announce me. At the mouth I go down on one knee the way its morning tracks say it crouches, heels down, and look into the black throat without reaching into it.\n\n\"Evening,\" I say, ordinary as a greeting across water. \"You've had wire at your door and men shouting, and neither of those was talk. This is. My name's Alaric. I keep lamps on a ferry, when there's a ferry. I've no pegs, no brass, and I'm not going to reach for anything.\"\n\nI let the quiet sit a breath, the way you let a rope come taut before you trust it.\n\n\"You stood at this lip twenty mornings and read your own door. So you know what's yours and what's not. What I want is your name — the one you'd answer to, if a beast answers. Or if names aren't your trade, then tell me what the grinding is for. Because from up the bank it sounds like a mill with no grain, and I don't believe in mills with no grain.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I leave the staff slung across my back — hands empty — and come to the lip on the wet stones, slow, letting my boots announce me. At the mouth I go down on one knee the way its morning tracks say it crouches, heels down, and look into the black throat without reaching into it.\n\n\"Evening,\" I say, ordinary as a greeting across water. \"You've had wire at your door and men shouting, and neither of tho",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"unequip\",\"object\":\"item.starter_arcane_staff_r2\",\"quote\":\"I leave the staff slung across my back — hands empty\"},{\"seq\":2,\"type\":\"go\",\"to\":{\"scene\":\"the lip of the den\"},\"quote\":\"come to the lip on the wet stones, slow, letting my boots announce me\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.entered scene.position×2 scene.awareness fact.asserted×3 time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Unidentified Den Beast A · HP 20/20 · ENGAGED The throat answered first: water moving, the long draw come short, coming up. The black at the lip wrinkled, swelled, and put out an eye — the same round dark eye from the noon meeting, but level with his own now that he knelt. Then it came up onto the lip, and it came up the way its tracks had sworn it would: heels down, weight rocked back, fingers spreading on the wet stone, five and five, the size of splayed man's hands gone wrong. ",
+  "ms": 97403
+ },
+ {
+  "step": 139,
+  "kind": "text",
+  "action": "\"Evening,\" I say back, and give the word whole, the way you'd hand a man his own rope end. \"That's the greeting. You've got it. Better than the boys shouting have ever managed.\"\n\nI don't move yet. The eye stays on mine, and behind me, faint, that second cough sits in the dark like a third person in a room who hasn't been introduced. I don't look past the beast's shoulder — you don't crane past a man to his hearth.\n\n\"I heard there's more under there than one,\" I say, easy. \"That's yours to keep. I'm not asking after your family.\"\n\nThen, slow, so slow the movement reads from across a deck, I lift the sacking off my shoulder and set the bundle of pit chips down on the wet stone between us — not pushed, just placed, halfway, on the water's edge where neither of us has claim.\n\n\"This came up from the tanner's pits this morning. I'd wager the grinding and this smell have met before — wrecked baskets, lime and chips scattered down a bank, and a mill-sound with no grain. I think that's what it is. I think you chew them, or you break them open for what's inside, or they're yours the way a door is yours. I don't know yet. That's the question.\"\n\nI sit back on my heels, hands on my knees, empty.\n\n\"So here's plain dealing, ferryman's terms. The chips are yours if you want them — no wire, no trick, they don't pass back over this stone. In trade I want the why. Not words, if words aren't yours. Show me. Chew one, crack one, do whatever it is you do, and let me watch. I'm easy to teach — it's my favorite thing.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Evening,\" I say back, and give the word whole, the way you'd hand a man his own rope end. \"That's the greeting. You've got it. Better than the boys shouting have ever managed.\"\n\nI don't move yet. The eye stays on mine, and behind me, faint, that second cough sits in the dark like a third person in a room who hasn't been introduced. I don't look past the beast's shoulder — you don't crane past a m",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"drop\",\"object\":\"obj.t70.bundle_of_pale_horn_chip_shavings\",\"qty\":1,\"quote\":\"I lift the sacking off my shoulder and set the bundle of pit chips down on the wet stone between us — not pushed, just placed, halfway, on the water's edge where neither of us has claim\"}]}"
+  ],
+  "cmds": [
+   "drop:resolved:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted object.moved×2 cmd.resolved outcome.recorded object.created×2 fact.asserted×3 delta.rejected thread.set memory.recorded×2 time.advanced pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "It leaned out of the root shadow without hurry and took one chip off the wet stone — not a snatch, a lift, the way a toll-keeper takes a chit he has decided is good. The fingers were wrong for it, too many joints, but they were careful, and it brought the chip to its mouth and cracked it once, close, so the mill-sound was suddenly a thing with edges and grain and Alaric three feet from the millstone. Then it spat. The outer shell came out onto the stone in pale curls, set down neat as a man layi",
+  "ms": 90578
+ },
+ {
+  "step": 140,
+  "kind": "text",
+  "action": "\"Evening, then,\" I say, and this time it's a goodbye and a thanks both. \"You've paid your side of the trade, and paid it fair. Shell no, heart yes — I'll remember it that way, and I'll say it that way too, to anyone who asks after the grinding.\"\n\nI rise off my heel slow, the way I got down, so nothing about it reads as a flinch.\n\n\"The pits'll keep making those chips long as the tanner keeps hides. If this stone stays a trade-stone — chips come down, the mill keeps to the water — then that's a bargain two parties can stand behind. I can't speak for the tanner's coin, but I can speak for the carrying. When the ferry runs, the sacking comes down the bank. And if the answer's ever no —\" I tap the wet stone once, where the shells sit — \"leave one of these on the lip, broken, and I'll read it and stop.\"\n\nI don't reach toward the bundle or the dark. I back up two paces, turn to Haddon, and keep my voice where the beast can hear every word, because it's for the beast as much as him.\n\n\"Four seasons of wire, and the fault was nobody asked it plain. That's a hard lesson to buy cheap, Haddon, but we've bought it. Pull your snares from this stretch — all of them. A man who's been greeted doesn't leave traps at a neighbor's door.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Evening, then,\" I say, and this time it's a goodbye and a thanks both. \"You've paid your side of the trade, and paid it fair. Shell no, heart yes — I'll remember it that way, and I'll say it that way too, to anyone who asks after the grinding.\"\n\nI rise off my heel slow, the way I got down, so nothing about it reads as a flinch.\n\n\"The pits'll keep making those chips long as the tanner keeps hides.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted outcome.recorded delta.rejected×2 fact.asserted thread.set×3 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the report broke off at the length limit; the engine's results of this turn stand · Erneut übernehmen · swipe Haddon stood with it a moment, wire-quiet himself, then nodded once, slow, like a man settling a debt in his own head. \"Aye. They come up tonight.\" He looked at the beast as he said it, not at Alaric. \"Both loops. I'll not have brass at your door come morning, whatever the yard says about it.\" He turned the coil at his h",
+  "ms": 98459
+ },
+ {
+  "step": 141,
+  "kind": "text",
+  "action": "I stop at the broken shell before I leave it. Crouch once, look at it the way it was meant to be read — cracked clean, set where a leaving man's eye would fall — and I don't take it. It's not for carrying. It's for remembering.\n\n\"Aye,\" I tell the shadow, and mean the signal, and mean the beast both. \"Trade's struck.\"\n\nThen I follow Haddon up the run, boots on the dry grass now, and catch him at the first loop with his hands already at the wire.\n\n\"Haddon — when the loops are pulled, don't throw the brass in the river on my account. Sell it back or set it somewhere the beast isn't. A man can keep his trade and his manners both.\" I look back once at the willow line, where the grinding has settled into something like a man humming at work. \"And when you've had your night to sit on it — I'll be at the ferry landing or the tanner's, one or the other. There's a tanner owes this story a look at his pits, and I'd sooner he heard it from two of us than from a wrecked basket.\"",
+  "note": "Closing the trade with the beast — it accepted the broken-chip signal — and catching Haddon up at his snares. Next I'll head back toward town: the tanner should hear about the trade-stone, and there's evening Guild work to look at.",
+  "inputs": [
+   {
+    "mes": "I stop at the broken shell before I leave it. Crouch once, look at it the way it was meant to be read — cracked clean, set where a leaving man's eye would fall — and I don't take it. It's not for carrying. It's for remembering.\n\n\"Aye,\" I tell the shadow, and mean the signal, and mean the beast both. \"Trade's struck.\"\n\nThen I follow Haddon up the run, boots on the dry grass now, and catch him at th",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"Haddon at his first loop\"},\"relation\":null,\"mark\":null,\"after\":null,\"guide\":\"npc.haddon\",\"alone\":null,\"quote\":\"Then I follow Haddon up the run, boots on the dry grass now, and catch him at the first loop\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved outcome.recorded scene.position entity.created fact.asserted×2 memory.recorded×2 time.advanced pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Haddon's hands stopped on the wire. He looked back down the run — at the willow line, at the wet stone below it where a man had knelt to a beast and been answered — and then at Alaric, and something worked behind his face that took a while getting out. \"Aye, all right. Brass goes back to Wern's stall, or under my floor, but not the water.\" He turned back to the loop and freed it properly now, winding the coil down off its pegs, and the wire came up thick with four seasons of mud and no pelt in i",
+  "ms": 73223
+ },
+ {
+  "step": 145,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the staged walk down to the tanyard pits — I want to reach Darrow at his outfall rail before the yard closes, and hear his side before I tell him what his pits are feeding.",
+  "inputs": [
+   {
+    "mes": "I head for the tanyard pits.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved outcome.recorded entity.updated×10 scene.moved time.advanced resource.changed object.created×2 delta.rejected entity.created×2 scene.entered×3 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Dog A · HP 23/23 · MEDIUM ACTIVE SCENE — Dog B · HP 23/23 · MEDIUM WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe MP 66 + 1 = 67/72 · travel Haddon took the run at his own pace, wire over his shoulder, and answered without turning. \"Aye. Loops first, then the lane. If I'm not there when you've said your piece, I'll find you after — I want my night to sit on it before I add my voice to any ",
+  "ms": 97038
+ },
+ {
+  "step": 146,
+  "kind": "text",
+  "action": "\"News, aye, and you'll want to sit for part of it.\" I come up to the rail but not between him and the dogs — a man's animals come first with him, I've known pit-masters before. \"The slick off your outfall isn't lime or grease. It's stone chips — shell and bone, ground fine — washing down from under the scarp. There's a beast denned there that grinds its food like a mill, and your water runs right past its door. Haddon's been feeding it four winters by accident, snare-dumps under the willows, and today we struck terms. The dumps stop, the grinding moves off, and your outfall runs clean. That's the shape of it.\" I nod at the shaving in his hand. \"Third one off a dry floor — that's the same story told in bone. What's under the scarp has been coming up your bank at night.\" I lower my voice a little, though the dogs will hear it anyway. \"And it's not just your dogs that know. Maud knows. Haddon knows. By market day the yard'll know. I'd rather you heard it plain from a man at your rail than as rumor at a stall. Ask me anything, Darrow — I've been down in that den and come back out with the trade still holding.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"News, aye, and you'll want to sit for part of it.\" I come up to the rail but not between him and the dogs — a man's animals come first with him, I've known pit-masters before. \"The slick off your outfall isn't lime or grease. It's stone chips — shell and bone, ground fine — washing down from under the scarp. There's a beast denned there that grinds its food like a mill, and your water runs right ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected×2 object.moved claim.created×2 knowledge.gained×2 fact.asserted thread.set×2 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the report broke off at the length limit; the engine's results of this turn stand · Erneut übernehmen · swipe Darrow took the news standing, which was its own kind of answer. He set the shaving down on the rail where he'd found it, and his eyes went to the outfall, and stayed there. \"Stone chips,\" he said, working it through. \"Ground fine. Four winters of it.\" He rubbed his lime-white forearm with the back of the other hand, lea",
+  "ms": 76297
+ },
+ {
+  "step": 147,
+  "kind": "text",
+  "action": "\"One, as far as I've seen. Big one, denned deep under the scarp, and the grinding's one set of jaws — I'd have heard two if there were two at work, that sound carries like a mill.\" I let that stand, then give him the honest weight of it. \"But your restday night I can't argue with. Big and small. If the small one's a pup, then the big one's not moving off for its sake — and a mother with a young one doesn't honor a trade the way a lone animal might. That's a wrinkle in the terms, and I'd sooner find it now than at market day.\"\n\nI look at the red-rimmed bitch a moment. \"She knew before all of us, didn't she. Four winters of snare-dumps under the willows — Haddon's been running a larder and calling it waste.\"\n\n\"Your message I'll carry word for word: the basket by the outfall stays, because you say it stays, and you're the man who keeps the pits. And your lime holds till sundown tomorrow regardless — that's a fair stretch, and I'll spend it well. Here's what I'd ask besides. The small one — when it came up your bank, did it take anything? Fowl, a hide off a rack, anything gone missing you'd blamed on two-legs? And did it come to the water or the yard? A pup that's learning the yard is a different problem than one that's learning the river.\" I tip my head toward the glue shed. \"And if your bitch will bear it, I'd take her memory over my own guesswork — what direction they came from, whether they came together. I'm back down the scarp before dark, and anything you give me goes into how the terms get mended.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"One, as far as I've seen. Big one, denned deep under the scarp, and the grinding's one set of jaws — I'd have heard two if there were two at work, that sound carries like a mill.\" I let that stand, then give him the honest weight of it. \"But your restday night I can't argue with. Big and small. If the small one's a pup, then the big one's not moving off for its sake — and a mother with a young on",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded fact.asserted×4 delta.rejected thread.set×2 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "\"Nothing,\" Darrow said, and then took the word back like a man tasting it for spoilage. \"No. That's a lie, and the dogs made the liar of me. A hide went off the low rack a fortnight past — a good smoked one, half cured. I skinned the cooper's cur for it, in front of the cooper.\" His thumb moved once along the bitch's ear, not gentle and not sorry either. \"So if it was your beast, there's a dog in this yard owed an apology I don't know how to pay.\" He looked at the outfall, at the gleam on the ra",
+  "ms": 91000
+ },
+ {
+  "step": 152,
+  "kind": "text",
+  "action": "\"A smoked hide off the low rack,\" I say, slow, like weighing it. \"A fortnight past — that fits. That'd be about when the grinding changed pitch, if I'd known to listen for it. So the debt's real, Darrow, and here's the shape of it as I see it: the beast owes you the hide, but you owe the cooper's cur an apology with your own two legs in it, since you skinned him for a theft he never done. I'd pay that one first. Dogs keep worse ledgers than we do.\"\n\nI scratch the red-rimmed bitch behind one ear if she'll have it — a working man's thanks, nothing soft. \"And you, mother, you've earned your supper tonight. You told me more with one lift of your nose than I'd have got from a day of poking the fold.\"\n\nI straighten up. \"So the terms as they stand, and what I'll carry down: the basket stays because you say it stays — word for word, that's the whole speech. The lime holds till sundown tomorrow. The hide debt I'll put to the beast itself, and I don't yet know how a beast pays a hide back, but mill-stones that grind shell and bone fine as that — there's worse currency in Ashbridge than powdered shell. A tanner might find a use for it. That's a thought to lay before you before I lay it before anyone.\"\n\nI step back from the rail. \"I'm down the scarp before dark, like I said. If I'm not back by the time your lamps want lighting, you'll know the trade went sideways — and you'll know I went down it anyway, because that's the job. Fair evening to you and yours, Darrow. Mind the rail. It's had more truth on it today than most benches see in a year.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"A smoked hide off the low rack,\" I say, slow, like weighing it. \"A fortnight past — that fits. That'd be about when the grinding changed pitch, if I'd known to listen for it. So the debt's real, Darrow, and here's the shape of it as I see it: the beast owes you the hide, but you owe the cooper's cur an apology with your own two legs in it, since you skinned him for a theft he never done. I'd pay ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded fact.asserted×3 thread.set×2 object.moved delta.rejected memory.recorded×2 time.advanced pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "\"Ground shell.\" Darrow said it the way a man says a word he means to keep. \"You want to know who in this city buys ground bone and shell by the sack, friend? I do. My glue sheds boil down every knacker's cart that rolls through the toll — I pay nine gold the load for bones other men throw at cats.\" He looked at the slick on the rail a moment longer, and something behind his eyes did sums. \"Fine-ground, dry, pale — that's not waste, that's stock. If your beast can pay its hide in that, there's a ",
+  "ms": 70554
+ },
+ {
+  "step": 157,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the queued trip to the second mouth of the den — checking the back door before the front, as a ferry-man should.",
+  "inputs": [
+   {
+    "mes": "I head for a second mouth of the den under the scarp.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated×2 scene.moved place.updated time.advanced resource.changed scene.entered thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Unidentified Den Beast A · HP 20/20 · MEDIUM MP 67 + 1 = 68/72 · travel The way out of the pits took him past the glue sheds and their sweet rot, past the cooper's yard where a man was already sanding a hide across a beam, and out along the river path with the afternoon sun leaning on the water. The willows stood where Haddon's dumps had been — bare-tailed, crowding the bank, the ground under them churned and sour — and past them the fold rose north and a little east, exactly as t",
+  "ms": 72308
+ },
+ {
+  "step": 159,
+  "kind": "text",
+  "action": "I keep low and keep my boots off the wet stone, easing along the shelf until the throat's edge is an arm's reach away — then I stop and just look, the way I used to look down a ferry's dark hold before lighting it. Ears first: is the grinding steady, or does it hitch when the water breathes? Then eyes: how far back does the pale-worn rock go, is there a bend, and is anything small-shaped lying in the dry part above the waterline where the pup's prints came from? I don't call out and I don't reach in. A back door tells you everything if you read it before it knows you're reading.",
+  "note": "Stealth is on — now I ease up to the second mouth's lip and read it: depth of the worn throat, any bend, any small shape in the dry part, and whether the grinding changes when the river breathes.",
+  "inputs": [
+   {
+    "mes": "I keep low and keep my boots off the wet stone, easing along the shelf until the throat's edge is an arm's reach away — then I stop and just look, the way I used to look down a ferry's dark hold before lighting it. Ears first: is the grinding steady, or does it hitch when the water breathes? Then eyes: how far back does the pale-worn rock go, is there a bend, and is anything small-shaped lying in ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the throat's edge\"},\"quote\":\"easing along the shelf until the throat's edge is an arm's reach away — then I stop\"},{\"seq\":2,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"the den mouth: how far back the pale-worn rock goes, whether there is a bend, and anything small-shaped lying in the dry part above the waterline\",\"minutes\":null,\"until\":null,\"quote\":\"Then eyes: how far back does the pale-worn rock go, is there a bend, and is anything small-shaped lying in the dry part above the waterline where the pup's prints came from?\"}]}"
+  ],
+  "cmds": [
+   "activity:resolved:ordinary trade"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted time.advanced cmd.resolved outcome.recorded fact.asserted×2 scene.awareness scene.position thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "FOUND — the trades here, no check: 10 min (now Day 1, 15:48 (afternoon)) The grinding held its note as he came along the shelf, and it held it when the pool breathed in, and held it when the pool breathed out. Steady as a mill. Not the sound of a thing troubled in its eating — the sound of a thing that had been eating a long time and meant to go on. He stopped at an arm's reach, and the ground gave back the one wet cough he had been told about — low, from the floor of the throat, more felt in th",
+  "ms": 76851
+ },
+ {
+  "step": 160,
+  "kind": "text",
+  "action": "I give it the same courtesy it gave me: no sudden moves. I hold the eye a moment longer — steady, unhurried, the way you hold a lamp up so a beast in a hold can see you're not a threat — then I begin backing off the shelf the way I came, low, slow, boots silent on the wet stone, never turning my back on the throat. It read me reading its door; I'll let it read me leaving. If it wanted trouble it had every arm's reach of it, and it chose grinding instead. Once I'm clear of the pool's edge I put a few more paces between us, then stop and look the scarp over from a distance: the front lip forty paces up, this back mouth, the water between. One beast, four winters, alone now — the small prints are old story. I want to think before I knock on either door.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I give it the same courtesy it gave me: no sudden moves. I hold the eye a moment longer — steady, unhurried, the way you hold a lamp up so a beast in a hold can see you're not a threat — then I begin backing off the shelf the way I came, low, slow, boots silent on the wet stone, never turning my back on the throat. It read me reading its door; I'll let it read me leaving. If it wanted trouble it h",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"outside the den, clear of the pool's edge\"},\"relation\":\"exit\",\"quote\":\"then I begin backing off the shelf the way I came, low, slow, boots silent on the wet stone, never turning my back on the throat\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved outcome.recorded entity.updated scene.moved time.advanced resource.changed memory.recorded×2 fact.asserted thread.set pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MP 68 + 1 = 69/72 · travel The eye let him go the way it had let him arrive — level, unblinking, keeping its side of the courtesy. He counted the arm's reach back off the shelf, then the paces past the pool's edge, and the grinding never broke its note for any of it. Only when his boots found dry grass did the throat give one more cough, low and unhurried, the same wet note as before. A word in a language of one word. It might have been leave well. It might have been come back. The scarp read tr",
+  "ms": 76578
+ }
+]

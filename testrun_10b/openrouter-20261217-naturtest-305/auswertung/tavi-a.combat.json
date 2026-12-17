@@ -1,0 +1,106 @@
+[
+ {
+  "step": 89,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric moves closer · Alaric -21 HP\nAlaric 59/80 HP · MP 60/60 · STA 100/100 — foes: River Slime",
+  "ms": 29207,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 92,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nR2: Alaric Basic Attack -> River Slime A 17 (STA 100->95) · Alaric -23 HP\nAlaric 36/80 HP · MP 60/60 · STA 95/100",
+  "ms": 15472,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 95,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   1736
+  ],
+  "panel": "Alaric's dagger drove deep into the pale mass, and the nearest slime shuddered, thinned, sagged half its bulk. It answered even as it wavered — a lurch that ate",
+  "ms": 17577,
+  "calls": 1,
+  "tokens": 583,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 98,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   1341
+  ],
+  "panel": "Alaric tore himself free of the clinging things and ran, boots churning the shallows, breath ragged in his throat. Behind him the wounded slime drifted in the c",
+  "ms": 9537,
+  "calls": 1,
+  "tokens": 625,
+  "ended": true,
+  "pcDead": false
+ },
+ {
+  "step": 171,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric moves closer · Alaric Razor Cut -> River Slime E 21 (STA 100->95) · Alaric -5 HP\nAlaric 7",
+  "ms": 32656,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 173,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   1729
+  ],
+  "panel": "The dark patch lay where the reeds thinned, slow and patient, when Alaric came down through the gravel. He circled to the edge of the shallows, waited for it to",
+  "ms": 31880,
+  "calls": 1,
+  "tokens": 524,
+  "ended": true,
+  "pcDead": false
+ },
+ {
+  "step": 201,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Razor Cut -> Scree Adder A 24 (STA 100->95)\nR2: Alaric -14 HP\nAlaric 61/85 HP · MP 60/60 ",
+  "ms": 28737,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 203,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   3656
+  ],
+  "panel": "The adder struck from the shadow beneath the racks, fangs raking Alaric's forearm before he could fully turn. Pain flared hot and shallow. He answered with a si",
+  "ms": 19409,
+  "calls": 1,
+  "tokens": 482,
+  "ended": true,
+  "pcDead": false
+ }
+]

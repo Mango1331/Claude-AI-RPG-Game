@@ -1,0 +1,384 @@
+[
+ {
+  "step": 2,
+  "kind": "hud",
+  "action": "Mage wählen",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Mage",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: MAGE — favored INT +1, WIL +1 · Basic Attack granted (P1) STR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Max HP 80 | Max MP 72 | Max STA 100 | Initiative 7 Choose exactly 2 Skills from the Mage Base Pool (for example \"Arcane Bolt + Arcane Ward\"): - Arcane Bolt [Offensive] | Cost 10 MP | Range MEDIUM | Raw = 10 + INT × 1.875 + MATK - Arcane Ward [Defensive] | Cost 10 MP | Effect: create a Barrier with Barrier HP equal to: 6 + (WIL × 1.50)",
+  "ms": 3816
+ },
+ {
+  "step": 5,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Flame Lance + Arcane Ward",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Arcane Ward (P1), Flame Lance (P1) STARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage HP 80/80 | MP 72/72 | STA 100/100 STR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0 ATK 0 | MATK 10 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equi",
+  "ms": 2651
+ },
+ {
+  "step": 6,
+  "kind": "text",
+  "action": "Ivo walks the last stretch of the verge with his staff slung over his shoulder like a boat hook, squinting at Glassmere's rooftops in the morning light. Daytime, for once — a strange hour for a man used to working by lamplight. He raps the butt of the staff on the ground twice, an old habit from checking the ferry dock, and heads toward the town proper. First things first: find the notice board or the nearest guild post, see what work a mage with a long reach and a modest purse can pick up around here. \"Morning,\" he says to anyone within earshot, easy and unhurried. \"Which way's the job board? I light things, occasionally set small fires where they're wanted.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Ivo walks the last stretch of the verge with his staff slung over his shoulder like a boat hook, squinting at Glassmere's rooftops in the morning light. Daytime, for once — a strange hour for a man used to working by lamplight. He raps the butt of the staff on the ground twice, an old habit from checking the ferry dock, and heads toward the town proper. First things first: find the notice board or",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.glassmere\",\"quote\":\"heads toward the town proper\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved×2 place.created×13 place.updated×3 time.advanced×2 entity.created×2 scene.entered×2 fact.asserted×2 scene.left entity.updated×2 scene.tactical thread.set knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The road gave him up to cobbles at the water gate, where a woman hauled a handcart of reeds past the toll arch and the smell of the mere came in cold and green. Glassmere woke slowly for other people and early for the grinders: up the lake street a workshop had thrown its shutters back, and through the doorway a boy in a leather apron carried a disc the size of a dinner plate, tilted so the morning light caught it and threw a coin of glare across the fishmonger's stall outside. The fishmonger wa",
+  "ms": 44694
+ },
+ {
+  "step": 7,
+  "kind": "text",
+  "action": "Ivo leans on the counter, unhurried, and pulls the ledger toward him. Writes in a steady ferryman's hand: *Ivo. Mage — lamps, lights, and long-reach fires.* Slides it back. \"That's me. Kept the lamps lit on the night ferry, back before the crossing closed. These days I light things on purpose instead of on schedule.\" He taps the ledger once. \"Board's through the arch, you said? Point me at it once I'm in your book. And if any of those notices involve lamps, lights, or things that burn after dark — save those for me. Night work's the only shift I ever got any good at.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Ivo leans on the counter, unhurried, and pulls the ledger toward him. Writes in a steady ferryman's hand: *Ivo. Mage — lamps, lights, and long-reach fires.* Slides it back. \"That's me. Kept the lamps lit on the night ferry, back before the crossing closed. These days I light things on purpose instead of on schedule.\" He taps the ledger once. \"Board's through the arch, you said? Point me at it once",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"guild.register\",\"quote\":\"Ivo leans on the counter, unhurried, and pulls the ledger toward him. Writes in a steady ferryman's hand: *Ivo. Mage — lamps, lights, and long-reach fires.* Slides it back. \\\"That's me.\\\"\"}]}"
+  ],
+  "cmds": [
+   "guild.register:pending:fee"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened×2 cmd.resolved place.created×7 place.updated quest.created×5 anchor.established×3 feature.set board.refreshed outcome.recorded delta.rejected fact.asserted thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, 20 gold (one-time) · wallet 50 gold → 30 gold · to pay it and register, send on its own: #pay dec.pay.t4.1 The clerk turned the ledger back around, read the line twice, and gave the tap on the counter a look, as if the wood had done nothing to earn it. \"Ivo. Mage.\" He pulled a fresh sheet toward him and began copying the entry into a slimmer book of his own, quill scratching. \"Night ferry, eh. We had a man off the river runs here ",
+  "ms": 23655
+ },
+ {
+  "step": 10,
+  "kind": "hud",
+  "action": "Bezahlen",
+  "note": "Paying the 20 gold registration fee — the tray is staged, just confirming the Bezahlen.",
+  "inputs": [
+   {
+    "mes": "#pay dec.pay.t4.1",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "decision.closed×2 transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained×2",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // PAY] REGISTERED — the Guild registration fee, 20 gold, paid at the desk (card dec.pay.t4.1): Guild Rank Novice, Power Rank F, Guild plate. Wallet 50 gold → 30 gold.",
+  "ms": 5907
+ },
+ {
+  "step": 11,
+  "kind": "hud",
+  "action": "Aushänge für heute lesen",
+  "note": "Registered and ready — now to read the five notices on the board and see what night-friendly work is posted.",
+  "inputs": [
+   {
+    "mes": "I read the notices on the board.",
+    "typed": "board.read"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "board.read:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created board.shown place.updated×4 cmd.resolved outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Gildenbrett · Novice · 5 Aushänge im Gildenbuch",
+  "ms": 4473
+ },
+ {
+  "step": 13,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "A slate crow that wedges snails in split tablets — night bird work near Broken Leaves. Small job, but it's my kind of shift, and 30 gold keeps me fed. Taking it.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: A slate crow in Slatefold.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "a_slate_crow_in_slatefold:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · A slate crow in Slatefold",
+  "ms": 5481
+ },
+ {
+  "step": 15,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the staged travel to Broken Leaves — a long morning walk, arriving around midday. I'll scout the site in daylight, find where the crow nests, and save my strength for the night shift.",
+  "inputs": [
+   {
+    "mes": "I head for Broken Leaves.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated scene.moved place.updated×2 time.advanced quest.detailed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The tray took its twenty gold, and the clerk counted none of it back. Through the back arch the measuring stone waited in its felt cradle, a slab of cloudy crystal taller than a man's knee, and it read Ivo with a cold brush up both arms and let him go. The clerk wrote one letter in the slim book, blotted it, and slid a dark steel plate across the counter: the sword and staff crossed behind the shield, NOVICE stamped beneath, and on the back the name Ivo, the Glassmere hall, a registry number. Th",
+  "ms": 28677
+ },
+ {
+  "step": 20,
+  "kind": "text",
+  "action": "I go over the ground carefully while the sun's still on my side of the slope. First the shed skin — I crouch by it, note its length and the direction the head end points, and mark in my mind which crevice it came out of. Then I walk the base of the ledge line with my eyes up, reading the shadows: where the overhang pools them thickest, whether there's a seam wide enough for a slate crow to tuck itself into, and where the snail-shell pantries cluster — a beak's larder means a regular perch nearby. I keep to the scree edge and stay off the loose tablets where I can, so nothing above hears me coming. I don't climb yet; I just want the lay of the ledge, the likely nest seams, and a spot in the shadow at the base where a man could wait out the dusk without being seen against the sky.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I go over the ground carefully while the sun's still on my side of the slope. First the shed skin — I crouch by it, note its length and the direction the head end points, and mark in my mind which crevice it came out of. Then I walk the base of the ledge line with my eyes up, reading the shadows: where the overhang pools them thickest, whether there's a seam wide enough for a slate crow to tuck it",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"the shed skin, the ledge base and the likely nest seams and perches of the slate crow\",\"minutes\":null,\"until\":null,\"quote\":\"I go over the ground carefully while the sun's still on my side of the slope. First the shed skin — I crouch by it, note its length and the direction the head end points, and mark in my mind which crevice it came out of. Then I walk the base of the ledge line with my eyes up, reading the shadows: where the overhang pools them thickest, whether there's a seam wide enough for a slate crow to tuck itself into, and where the snail-shell pantries cluster — a beak's larder means a regular perch nearby. I keep to the scree edge and stay off the loose tablets where I can, so nothing above hears me coming. I don't climb yet; I just want the lay of the ledge, the likely nest seams, and a spot in the shadow at the"
+  ],
+  "cmds": [
+   "activity:authorized:"
+  ],
+  "roles": "player,player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded cmd.resolved outcome.recorded entity.created scene.entered entity.updated×2 scene.position scene.awareness fact.asserted time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Slate Crow A · HP 22/22 · SHORT · partial cover HUNT — the shed skin, the ledge base and the likely nest seams and perches of the slate (no roll) The cast skin told him what it had to spare: hood to tail-tip better than two arm-spans, the head end pointing down-slope toward a crease in the ledge where two tablets had sheared and fallen across a seam, making a slot dark as a chimney flue. Around the slot's mouth the shells lay thicker than anywhere else — not dozens scattered but a",
+  "ms": 30926
+ },
+ {
+  "step": 24,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "The draft reads right: Basic Attack at MEDIUM reach against the crow in its slot, with the dodge-and-distance guard up before it can answer. Sending it.",
+  "inputs": [
+   {
+    "mes": "I go for Slate Crow A, then try to sidestep.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started scene.awareness resource.changed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START R1: Alaric Basic Attack -> Slate Crow A 21 · Alaric sidesteps · Alaric -6 HP R2: Alaric -6 HP Alaric 68/80 HP · MP 72/72 · STA 100/100 — foes: Slate Crow A 1/22 Every step: the stage, Zugbilanz.",
+  "ms": 17995
+ },
+ {
+  "step": 26,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Crow's at 1 HP — one clean MEDIUM staff-strike ends it, and it won't be alive to answer, so I'll send the draft without a guard this time.",
+  "inputs": [
+   {
+    "mes": "I go for Slate Crow A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated entity.status fact.asserted knowledge.gained xp.changed level.up skill.progress growth.noted career.recorded encounter.ended memory.recorded entity.updated object.created×2 outcome.recorded time.advanced object.marked",
+  "coin": "",
+  "quest": "",
+  "reply": "Alaric leveled the staff, and a bolt of pale force leapt from its tip. It barely touched the slate crow — a graze along the dark feathers — yet the graze was enough. The bird dropped from its perch, struck the scree, and lay still, wings askew among the broken leaves. The eye that had held him now held nothing, glinting flat in the shadow of the shelf. [SYSTEM // COMBAT — local round, short commentary] R2: Alaric Basic Attack -> Slate Crow A 1 † COMBAT END — Slate Crow A defeated · +120 XP → XP ",
+  "ms": 11816
+ },
+ {
+  "step": 33,
+  "kind": "hud",
+  "action": "Punkte verteilen",
+  "note": "All five points are placed — INT 9, WIL 7, VIT 6. Confirming the distribution, then I'll submit the slate crow seal.",
+  "inputs": [
+   {
+    "mes": "#assign VIT 1 INT 3 WIL 1",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "stat.assigned×3",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // ASSIGN] VIT +1 -> 6 INT +3 -> 9 WIL +1 -> 7 Free Stat Points left: 0 (current HP/MP/STA are not refilled) World — Day 1, 13:01 · Caelreth · Broken Leaves",
+  "ms": 4626
+ },
+ {
+  "step": 36,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "The trip to the Glassmere hall is already drafted — sending it to travel back, turn in the slate crow seal, and browse the evening notice board.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Glassmere.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled intent.set cmd.resolved outcome.recorded scene.moved×2 time.advanced resource.changed delta.rejected entity.created×3 scene.entered×3 entity.updated×9 scene.position×3 scene.awareness×3 combat.intent×3 quest.ready memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. ACTIVE SCENE — Slate Crow A · HP 18/18 · ENGAGED ACTIVE SCENE — Slate Crow B · HP 18/18 · ENGAGED ACTIVE SCENE — Slate Crow C · HP 18/18 · ENGAGED WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe MP 72 + 1 = 73/100 · travel The slate crow came off the shelf like a thrown knife and got i",
+  "ms": 39358
+ },
+ {
+  "step": 40,
+  "kind": "text",
+  "action": "Ivo keeps the staff low and his voice lower, the way he used to talk to gulls on the night ferry — no sudden moves, just words. \"Three of you for one dead bird. That's not grief, that's a toll.\" He angles his body so the bloodied sleeve is away from the lead crow's eyeline, watching how its weight sits on the capstone — whether it commits to the perch before it commits to a strike. \"I put a lance through your kin at arm's length and he never saw it leave my hand. Ask the wind what's still in it.\" Then, quietly, he lets the lance go at the lead crow on the capstone.",
+  "note": "Sending the drafted Flame Lance at the lead crow on the capstone — LONG range fits, and I want to see whether it drops before or after its turn. The flavor text is roleplay only.",
+  "inputs": [
+   {
+    "mes": "Ivo keeps the staff low and his voice lower, the way he used to talk to gulls on the night ferry — no sudden moves, just words. \"Three of you for one dead bird. That's not grief, that's a toll.\" He angles his body so the bloodied sleeve is away from the lead crow's eyeline, watching how its weight sits on the capstone — whether it commits to the perch before it commits to a strike. \"I put a lance ",
+    "typed": "attack"
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"use_skill\",\"skill\":\"mage.flame_lance\",\"target\":\"mon.creslate_crows_track_1\",\"quote\":\"Then, quietly, he lets the lance go at the lead crow on the capstone.\"}],\"hud_binding\":{\"id\":\"7deeb700-9c2e-4b56-8cef-e3e6d272202a\",\"decision\":\"use\",\"seqs\":[1]}}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started resource.changed entity.status fact.asserted knowledge.gained×3 xp.changed skill.progress career.recorded encounter.ended entity.updated×5 memory.recorded object.added×2 outcome.recorded time.advanced scene.left×2 quest.ready extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "COMBAT START Initiative: Slate Crow A 15 · Alaric 7 → Turn order: Slate Crow A › Alaric — Round 1 — Slate Crow A: holds — narrated intent (hold) Alaric: Flame Lance → Slate Crow A · MP 73 - 16 = 57 46 damage → Slate Crow A HP 18 - 46 → 0 DEFEATED HP: Slate Crow A 0/18 (defeated) · Alaric 68/90 Alaric: MP 57/100 · STA 100/100 COMBAT END — Slate Crow A defeated · +60 XP → XP 80/200 LOOT ACQUIRED: F-Rank Slate Crow Feather ×5 F-Rank Slate Crow Talon ×1 SKILL +18 PP Flame Lance → P1 18/75 The lead c",
+  "ms": 36409
+ },
+ {
+  "step": 42,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the drafted trip down to the Glassmere hall — arm's stiffening, thirty gold waiting, and I want to see what the evening board has before I decide on resting.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Glassmere.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved intent.set scene.entered time.advanced resource.changed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MP 57 + 14 = 71/100 · travel Warenangebot (5) The two flecks hung over Broken Leaves until the track bent out of their sky, and after that the road belonged to the afternoon. He kept to the verge where it was soft, arm cradled, and the sun crossed his shoulder and slid toward the western hills as he walked. A carter overtook him at the second mile with a load of rushes and gave him a nod and nothing else. Somewhere behind him a dog barked itself hoarse at something that never came into view. The",
+  "ms": 21854
+ },
+ {
+  "step": 44,
+  "kind": "hud",
+  "action": "Abgeben · 30 Gold",
+  "note": "Handing in the slate crow at the desk — the clerk asked desk or apothecary first, but thirty gold and 115 XP shouldn't wait while the arm sets like mortar. Apothecary next.",
+  "inputs": [
+   {
+    "mes": "I hand in the contract: A slate crow in Slatefold.",
+    "typed": "quest.turn_in"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.turn_in:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked coin.changed transaction.completed xp.changed quest.status fact.asserted knowledge.gained cmd.resolved pulse.rolled object.marked outcome.recorded",
+  "coin": "30 Guild payout: A slate crow in Slatefold",
+  "quest": "a_slate_crow_in_slatefold:active>completed",
+  "reply": "[SYSTEM // GILDE] Abgegeben · A slate crow in Slatefold · 30 Gold · 115 XP",
+  "ms": 5496
+ }
+]

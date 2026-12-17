@@ -1,0 +1,633 @@
+[
+ {
+  "step": 2,
+  "kind": "hud",
+  "action": "Rogue wählen",
+  "note": "Rogue looks right — high ponytail, raven hair, emerald eyes, petrol leathers under obsidian. Confirming to start as Tavi.",
+  "inputs": [
+   {
+    "mes": "Rogue",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: ROGUE — favored AGI +1, PER +1 · Basic Attack granted (P1) STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Max HP 80 | Max MP 60 | Max STA 100 | Initiative 9 Choose exactly 2 Skills from the Rogue Base Pool (for example \"Razor Cut + Piercing Thrust\"): - Razor Cut [Offensive] | Cost 5 STA | Range ENGAGED | Raw = 6 + AGI × 1.50 + ATK | Effect: none. A quick, reliable cut for little Stamina. - Piercing Thrust [Offensive] | Cost 9 STA | Range",
+  "ms": 14871
+ },
+ {
+  "step": 5,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Piercing Thrust + Razor Cut",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Razor Cut (P1), Piercing Thrust (P1) STARTER GEAR EQUIPPED: Starter Dagger [F] (ATK 10), Starter Light Armor [F] (DEF 2, MDEF 3) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Rogue HP 80/80 | MP 60/60 | STA 100/100 STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Free Stat Points 0 ATK 10 | MATK 0 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 9 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equipmen",
+  "ms": 3511
+ },
+ {
+  "step": 8,
+  "kind": "text",
+  "action": "Alaric tugs her ponytail tight, checks the dagger at her hip, and walks the verge into Glassmere proper. Morning traffic on the cobbles — carts, gulls, a fishmonger arguing with nobody in particular. She makes straight for the guild hall: brass door, smell of ink and tallow, and the notice board by the entrance. She scans it the way she reads everything — twice, once for the letterheads and once for what's actually written between the lines — looking for work that pays and pays interestingly. Anything about roads with two names, missing couriers, or a reward posted twice by two different hands catches her eye first.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Alaric tugs her ponytail tight, checks the dagger at her hip, and walks the verge into Glassmere proper. Morning traffic on the cobbles — carts, gulls, a fishmonger arguing with nobody in particular. She makes straight for the guild hall: brass door, smell of ink and tallow, and the notice board by the entrance. She scans it the way she reads everything — twice, once for the letterheads and once f",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.glassmere\",\"quote\":\"walks the verge into Glassmere proper\"},{\"seq\":2,\"type\":\"go\",\"to\":\"loc.glassmere.guild_hall\",\"quote\":\"She makes straight for the guild hall\"},{\"seq\":3,\"type\":\"board.read\",\"rank\":null,\"quote\":\"She scans it the way she reads everything — twice, once for the letterheads and once for what's actually written between the lines — looking for work that pays and pays interestingly\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved×2 place.created×13 place.updated×3 time.advanced×2 entity.created scene.entered entity.updated scene.tactical fact.asserted×3 knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The verge gave way to cobbles at the water gate, where a grindstone's wet whine came through an open cellar grate and the morning air smelled of lake water and hot metal. A fishmonger packed the last of his ice into a handcart, swearing at the gulls in a tone that suggested they'd heard it all before. Cart traffic ran thin at this hour; two women carried a crate of uncut crystal between them, walking it carefully, like something sleeping. The guild hall stood where the three main streets met, br",
+  "ms": 33627
+ },
+ {
+  "step": 11,
+  "kind": "text",
+  "action": "I speak to Clerk. (Target: Clerk, npc.clerk_glassmere_guild.)",
+  "note": "Board's bare, so Tavi talks to the clerk — leaves her name for incoming contracts and asks about Hackett and the Drown Road inquiry, since a missing courier on a road is exactly her kind of loose thread.",
+  "inputs": [
+   {
+    "mes": "I speak to Clerk. (Target: Clerk, npc.clerk_glassmere_guild.)",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled place.created×7 place.updated×3 quest.created×5 anchor.established board.refreshed outcome.recorded delta.rejected fact.asserted memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The floorboard by the counter creaked, and the clerk looked up properly this time — close enough now to see the road salt still dried white along the seams of Alaric's boots. \"Right,\" she said, and pulled a clean blotter toward her, an old habit of making space for business. \"You're not from the colleges. I'd have seen the blue.\" It wasn't quite a question, but she let it sit a moment like one. Up here people asked it the way other places asked a surname. \"Nobody minds, mind you. Half the work t",
+  "ms": 31607
+ },
+ {
+  "step": 12,
+  "kind": "text",
+  "action": "\"Twenty it is.\" Tavi counts out the coins onto the blotter, then adds her name with a flourish that's mostly a lie of neat handwriting. \"Alaric. Rogue — the kind that reads everything twice. And since you're being free with information while it's quiet: a sister's been asking after one Hackett, overdue on the Drown Road. What's the story there — guild courier, private delivery, or one of those inquiries that ends with a funeral and a shrug?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Twenty it is.\" Tavi counts out the coins onto the blotter, then adds her name with a flourish that's mostly a lie of neat handwriting. \"Alaric. Rogue — the kind that reads everything twice. And since you're being free with information while it's quiet: a sister's been asking after one Hackett, overdue on the Drown Road. What's the story there — guild courier, private delivery, or one of those inq",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"guild.register\",\"quote\":\"\\\"Twenty it is.\\\" Tavi counts out the coins onto the blotter, then adds her name with a flourish that's mostly a lie of neat handwriting. \\\"Alaric. Rogue — the kind that reads everything twice.\"}]}"
+  ],
+  "cmds": [
+   "guild.register:pending:fee"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened×2 cmd.resolved outcome.recorded delta.rejected×2 place.created×2 place.updated×2 object.created thread.set time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, 20 gold (one-time) · wallet 50 gold → 30 gold · to pay it and register, send on its own: #pay dec.pay.t5.1 The coins rang on the blotter, and the clerk swept them into her palm with one practiced motion, counting by weight before she saw them. \"Twenty. Good.\" She pulled the ledger back around, dipped her pen, and ruled a fresh line. \"Alaric. The reading kind.\" Her mouth twitched — not quite a smile, filed away for later. \"Spell it",
+  "ms": 64961
+ },
+ {
+  "step": 13,
+  "kind": "hud",
+  "action": "Aushänge für heute lesen",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I read the notices on the board.",
+    "typed": "board.read"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "board.read:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created board.shown place.updated×4 cmd.resolved decision.closed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Gildenbrett · Novice · 5 Aushänge im Gildenbuch",
+  "ms": 14052
+ },
+ {
+  "step": 15,
+  "kind": "hud",
+  "action": "Namen an Clerk weitergeben und Gebühr zahlen.",
+  "note": "Annehmen is disabled until I register, so I'll finish the registration step first — the clerk already has my twenty on the blotter, this should make it official and unlock the board.",
+  "inputs": [
+   {
+    "mes": "I pay the clerk 20 gold for Guild registration and give my name.",
+    "typed": "guild.register"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "pay:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained×2 decision.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Registriert · -20 Gold · Gildenrang Novice · Power Rank F · Guild Plate",
+  "ms": 12067
+ },
+ {
+  "step": 17,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "The slate crow sounds like my kind of detour — a bird that wedges snails into split tablets is either a pest, a puzzle, or a story with three versions already. Cheap, local, and Slatefold's near Broken Leaves, which gives me an excuse to po",
+  "inputs": [
+   {
+    "mes": "I take on the contract: A slate crow in Slatefold.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "a_slate_crow_in_slatefold:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · A slate crow in Slatefold",
+  "ms": 10588
+ },
+ {
+  "step": 20,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "The draft is already queued — travel to Broken Leaves, arrive quietly. Sending it to start the walk toward Slatefold.",
+  "inputs": [
+   {
+    "mes": "I head for Broken Leaves.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated scene.moved place.updated×2 time.advanced thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The clerk gave her a nod toward the door and a last line at her back — \"Roll comes in by noon, if you're back in town\" — and the brass handle let her out into the morning. The road east out of Glassmere ran between garden walls first, then hedgerows, then gave up on enclosure altogether and climbed. The lake fell away behind her in slabs of grey light; the ground ahead turned from farm loam to slate, the rock coming up through the grass in flat shelved plates that rang faintly under her boots, l",
+  "ms": 46364
+ },
+ {
+  "step": 29,
+  "kind": "text",
+  "action": "Enough map-flipping — the country itself is the map here. I keep Schleichen on, leave the track, and go up-slope toward the ledges, reading the ground like a page: flat shelved plates for footing, broken tablets laid out below me like a fallen roof. I move from shelf to shelf, weight on the edges, letting the wind through the scree cover the sound of my steps. Somewhere below, among those shell-packed cracks, the thing that wedges snails in slate has a habit — and habits leave vantage points. I'm looking for one: a ledge with cover at my back, a sightline down the drift, and room to wait. When I find it, I settle in and watch — Wache halten, rogue-style — for the slate crow, or anything else that moves on this quiet grey slope.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Enough map-flipping — the country itself is the map here. I keep Schleichen on, leave the track, and go up-slope toward the ledges, reading the ground like a page: flat shelved plates for footing, broken tablets laid out below me like a fallen roof. I move from shelf to shelf, weight on the edges, letting the wind through the scree cover the sound of my steps. Somewhere below, among those shell-pa",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"up-slope toward the ledges\"},\"manner\":{\"kind\":\"stealth\",\"scope\":\"action\"},\"quote\":\"leave the track, and go up-slope toward the ledges\"},{\"seq\":2,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"a ledge with cover at my back, a sightline down the drift, and room to wait\",\"minutes\":null,\"until\":null,\"quote\":\"I'm looking for one: a ledge with cover at my back, a sightline down the drift, and room to wait\"},{\"seq\":3,\"type\":\"activity\",\"kind\":\"wait\",\"what\":\"watching for the slate crow, or anything else that moves on the slope\",\"minutes\":null,\"until\":null,\"watch\":true,\"shelter\":null,\"needs\":2,\"quote\":\"When I find it, I settle in and watch — Wache halten, rogue-style — for the slate crow, or anything else that moves on this quiet grey slope\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place",
+   "activity:authorized:",
+   "activity:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded×2 cmd.resolved×3 pulse.rolled outcome.recorded fact.asserted entity.created×2 entity.updated×5 scene.entered scene.position scene.awareness×2 quest.detailed time.advanced scene.concealed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Slate Crow A · HP 18/18 · SHORT SEARCH — a ledge with cover at my back, a sightline down the drift, and room to wait (no roll) The ledges ran up-slope in wide grey steps, each shelf a hand's depth or a forearm's depth of standing room, and Alaric took them the way she'd promised the ground she would — weight on the edges, boots rolling heel to toe, the wind doing its steady work through the scree below. Schleichen stayed with her, a pressure behind the eyes like a held breath. Not",
+  "ms": 46338
+ },
+ {
+  "step": 33,
+  "kind": "text",
+  "action": "The warning is fair — ten paces of shelf still sit between us, and a dagger doesn't throw itself. I ease out of the slab's shadow and down the ledge line toward the crow, keeping Schleichen on, weight on the edges of the tablets, letting the wind cover me. Slow, diagonal, closing the distance while its beak is still busy in the shell crack — close enough that when I move, it's a step and a strike, not a leap.",
+  "note": "Stepping closer in the world to fix the range warning — once the crow is at ENGAGED I'll draft the Basic Attack properly.",
+  "inputs": [],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [
+   "unsent"
+  ],
+  "unsent": {
+   "notice": ""
+  },
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Slate Crow A · HP 18/18 · SHORT SEARCH — a ledge with cover at my back, a sightline down the drift, and room to wait (no roll) The ledges ran up-slope in wide grey steps, each shelf a hand's depth or a forearm's depth of standing room, and Alaric took them the way she'd promised the ground she would — weight on the edges, boots rolling heel to toe, the wind doing its steady work through the scree below. Schleichen stayed with her, a pressure behind the eyes like a held breath. Not",
+  "ms": 9260
+ },
+ {
+  "step": 41,
+  "kind": "text",
+  "action": "The warning is fair — ten paces of shelf still sit between us, and a dagger doesn't throw itself. I ease out of the slab's shadow and down the ledge line toward the crow, keeping Schleichen on, weight on the edges of the tablets, letting the wind cover me. Slow, diagonal, closing the distance while its beak is still busy in the shell crack — close enough that when I move, it's a step and a strike, not a leap.",
+  "note": "Sending the closing move first so the attack draft can be rebuilt at ENGAGED next turn.",
+  "inputs": [],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [
+   "unsent"
+  ],
+  "unsent": {
+   "notice": ""
+  },
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Slate Crow A · HP 18/18 · SHORT SEARCH — a ledge with cover at my back, a sightline down the drift, and room to wait (no roll) The ledges ran up-slope in wide grey steps, each shelf a hand's depth or a forearm's depth of standing room, and Alaric took them the way she'd promised the ground she would — weight on the edges, boots rolling heel to toe, the wind doing its steady work through the scree below. Schleichen stayed with her, a pressure behind the eyes like a held breath. Not",
+  "ms": 7454
+ },
+ {
+  "step": 45,
+  "kind": "text",
+  "action": "The warning is fair — ten paces of shelf still sit between us, and a dagger doesn't throw itself. I ease out of the slab's shadow and down the ledge line toward the crow, keeping Schleichen on, weight on the edges of the tablets, letting the wind cover me. Slow, diagonal, closing the distance while its beak is still busy in the shell crack — close enough that when I move, it's a step and a strike, not a leap. I step in to ENGAGED and strike with the Basic Attack draft, dagger first at the crow's wing-root before it can take flight.",
+  "note": "",
+  "inputs": [],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [
+   "unsent"
+  ],
+  "unsent": {
+   "notice": ""
+  },
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Slate Crow A · HP 18/18 · SHORT SEARCH — a ledge with cover at my back, a sightline down the drift, and room to wait (no roll) The ledges ran up-slope in wide grey steps, each shelf a hand's depth or a forearm's depth of standing room, and Alaric took them the way she'd promised the ground she would — weight on the edges, boots rolling heel to toe, the wind doing its steady work through the scree below. Schleichen stayed with her, a pressure behind the eyes like a held breath. Not",
+  "ms": 13742
+ },
+ {
+  "step": 52,
+  "kind": "text",
+  "action": "The warning is fair — ten paces of shelf still sit between us, and a dagger doesn't throw itself. I ease out of the slab's shadow and down the ledge line toward the crow, keeping Schleichen on, weight on the edges of the tablets, letting the wind cover me. Slow, diagonal, closing the distance while its beak is still busy in the shell crack — close enough that when I move, it's a step and a strike, not a leap. I step in to ENGAGED and strike with the Basic Attack draft, dagger first at the crow's wing-root before it can take flight.",
+  "note": "Sending the draft with the movement declaration folded in — stepping SHORT→ENGAGED before the Basic Attack, which should clear the range error.",
+  "inputs": [],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [
+   "unsent"
+  ],
+  "unsent": {
+   "notice": ""
+  },
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Slate Crow A · HP 18/18 · SHORT SEARCH — a ledge with cover at my back, a sightline down the drift, and room to wait (no roll) The ledges ran up-slope in wide grey steps, each shelf a hand's depth or a forearm's depth of standing room, and Alaric took them the way she'd promised the ground she would — weight on the edges, boots rolling heel to toe, the wind doing its steady work through the scree below. Schleichen stayed with her, a pressure behind the eyes like a held breath. Not",
+  "ms": 5433
+ },
+ {
+  "step": 54,
+  "kind": "text",
+  "action": "I leave the slab's shadow and come down the ledge line toward the feeding stone — slow, diagonal, weight on the edges of the tablets, letting the wind through the scree cover my steps. Schleichen stays on. The crow's beak is still busy in the shell crack, and I mean to keep it that way: ten paces of shelf between us, and I close them one quiet step at a time until I'm close enough that striking is a step and a dagger, not a leap. I move in to ENGAGED with the slate crow.",
+  "note": "Draft is cleared, so this turn is pure movement — closing SHORT to ENGAGED as roleplay. Next turn I'll target the crow and fire Basic Attack from proper range.",
+  "inputs": [
+   {
+    "mes": "I leave the slab's shadow and come down the ledge line toward the feeding stone — slow, diagonal, weight on the edges of the tablets, letting the wind through the scree cover my steps. Schleichen stays on. The crow's beak is still busy in the shell crack, and I mean to keep it that way: ten paces of shelf between us, and I close them one quiet step at a time until I'm close enough that striking is",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the slate crow at the feeding stone\"},\"relation\":null,\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"manner\":{\"kind\":\"stealth\",\"scope\":\"action\"},\"quote\":\"I leave the slab's shadow and come down the ledge line toward the feeding stone — slow, diagonal, weight on the edges of the tablets, letting the wind through the scree cover my steps. I move in to ENGAGED with the slate crow.\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the slate crow at the feeding stone\"},\"relation\":null,\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"manner\":{\"kind\":\"stealth\",\"scope\":\"action\"},\"quote\":\"I leave the slab's shadow and come down the ledge line toward the feeding stone — slow, diagonal, weight on the edges of the tablets, letting the wind through the scree cover my steps.\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place"
+  ],
+  "roles": "player,plan,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.position scene.awareness×2 fact.asserted scene.concealed check.recorded memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The crow heard her before she was halfway there. Its beak came out of the crack empty, and the head swung — that quick, hinged snap of a bird that has spent its whole life being the most watchful thing on the slope. The yellow eye found her and stayed. It didn't fly. It had packed this crack with its own larder and it stood over the spoil, and whatever the grey slope had taught it about humans so far, it hadn't taught it to run at the first look. She came on, diagonal across the shelf-line, weig",
+  "ms": 37839
+ },
+ {
+  "step": 57,
+  "kind": "text",
+  "action": "The hiss is my cue — no more patience to spend. I step in on the beat before it can choose between flying and striking, and drive the dagger low and hard at the wing-root where the grey feathering meets the body, keeping my eyes off that yellow eye and on the strike.",
+  "note": "Adding flavor text to the ready draft (Basic Attack → Slate Crow A, ENGAGED, range satisfied), then I'll confirm with Aktion senden next turn.",
+  "inputs": [
+   {
+    "mes": "The hiss is my cue — no more patience to spend. I step in on the beat before it can choose between flying and striking, and drive the dagger low and hard at the wing-root where the grey feathering meets the body, keeping my eyes off that yellow eye and on the strike.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"use_skill\",\"skill\":\"rogue.basic_attack\",\"target\":\"mon.rslate_crow\",\"quote\":\"I step in on the beat before it can choose between flying and striking, and drive the dagger low and hard at the wing-root where the grey feathering meets the body\"}],\"hud_binding\":{\"id\":\"8ee3edc7-e31a-4174-818f-3c3a3cad88ba\",\"decision\":\"use\",\"seqs\":[1]}}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started resource.changed×2 entity.status fact.asserted knowledge.gained xp.changed skill.progress career.recorded encounter.ended memory.recorded entity.updated object.created×2 outcome.recorded time.advanced quest.ready object.marked extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "COMBAT START Initiative: Slate Crow A 15 · Alaric 9 → Turn order: Slate Crow A › Alaric — Round 1 — Slate Crow A: Talons/Beak → Alaric 4 damage → Alaric HP 80 - 4 = 76 Alaric: Basic Attack → Slate Crow A · STA 100 - 5 = 95 23 damage → Slate Crow A HP 18 - 23 → 0 DEFEATED HP: Slate Crow A 0/18 (defeated) · Alaric 76/80 Alaric: MP 60/60 · STA 95/100 COMBAT END — Slate Crow A defeated · +60 XP → XP 60/100 LOOT ACQUIRED: F-Rank Slate Crow Feather ×4 F-Rank Slate Crow Talon ×2 SKILL +18 PP Basic Atta",
+  "ms": 29647
+ },
+ {
+  "step": 61,
+  "kind": "text",
+  "action": "I wipe the dagger on the scree, tuck the last feather flat in my pouch, and set off down off the Broken Leaves toward Glassmere — forearm stinging where the talons found me, but the slope is quiet and the crow's larder-cracks will keep. A long walk back to the Guild hall, and thirty gold waiting at the end of it. I keep an eye out along the road for anything worth a detour.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I wipe the dagger on the scree, tuck the last feather flat in my pouch, and set off down off the Broken Leaves toward Glassmere — forearm stinging where the talons found me, but the slope is quiet and the crow's larder-cracks will keep. A long walk back to the Guild hall, and thirty gold waiting at the end of it. I keep an eye out along the road for anything worth a detour.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled intent.set cmd.resolved outcome.recorded delta.rejected×4 scene.moved×2 time.advanced resource.changed entity.created×2 scene.entered×2 entity.updated×4 scene.position×2 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. ACTIVE SCENE — Slate Crow B · HP 18/18 · ENGAGED ACTIVE SCENE — Slate Crow A · HP 18/18 · SHORT STA 95 + 5 = 100/100 · travel The way down off the Broken Leaves was kinder than the way up — the tablets shelved gently toward grass, the wind stayed at her back, and the road below showed itself in pieces: a grey thread through the heath, a cart's dust hanging over it, the la",
+  "ms": 37374
+ },
+ {
+  "step": 63,
+  "kind": "text",
+  "action": "She doesn't break — the worst thing to do under a stooping bird is what it's waiting for. She holds her ground on the bare tablets, lets the shadow swell to its last stride, and cuts upward into the dive as it commits: dagger rising to meet talons, a straight counter into the throat or breast as it folds onto her.\nBasic Attack → Slate Crow B · 5 STA · vor ihm am Zug möglich: Slate Crow B · Auswahl und Text gemeinsam geplant",
+  "note": "Drafting the counter-cut against the stooping ENGAGED crow (B) — holding ground and meeting the dive. I'll confirm with Aktion senden next turn.",
+  "inputs": [
+   {
+    "mes": "She doesn't break — the worst thing to do under a stooping bird is what it's waiting for. She holds her ground on the bare tablets, lets the shadow swell to its last stride, and cuts upward into the dive as it commits: dagger rising to meet talons, a straight counter into the throat or breast as it folds onto her.\nBasic Attack → Slate Crow B · 5 STA · vor ihm am Zug möglich: Slate Crow B · Auswahl",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"use_skill\",\"skill\":\"rogue.basic_attack\",\"target\":\"mon.crslate_crowstooper\",\"quote\":\"She holds her ground on the bare tablets, lets the shadow swell to its last stride, and cuts upward into the dive as it commits: dagger rising to meet talons, a straight counter into the throat or breast as it folds onto her.\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted outcome.recorded scene.position×2 delta.rejected memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. The shadow swelled to its last stride — and the crow cheated. Wings flared wide, a black-edged brake, and it swerved off her counter at an arm's length: a pass with no talons in it, close enough that the wind of it touched her cheek and the rattling caw tore past overhead. A feint. Old trick, and she'd been the second thing that day it had tried it on. It beat upward hard",
+  "ms": 29295
+ },
+ {
+  "step": 67,
+  "kind": "text",
+  "action": "I keep the dagger up and my boots planted, but I stop offering her as a fixed target — I edge sideways along the slope's broken grain, loose scree shifting under me, making the next stoop guess twice: feint again and I'm already gone, or commit and find me half a stride from where the shadow said. A low, level voice, half to them, half to myself: \"Third one's dead because it didn't cheat. You learned that much. Learn the rest.\" I don't take my eyes off the sun bird — it's the patient one, the one that decides.\nAusweichen · Auswahl und Text gemeinsam geplant",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I keep the dagger up and my boots planted, but I stop offering her as a fixed target — I edge sideways along the slope's broken grain, loose scree shifting under me, making the next stoop guess twice: feint again and I'm already gone, or commit and find me half a stride from where the shadow said. A low, level voice, half to them, half to myself: \"Third one's dead because it didn't cheat. You lear",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"other\",\"what\":\"edges sideways along the slope's broken grain, keeping the dagger up, making the next stoop guess twice\",\"quote\":\"I keep the dagger up and my boots planted, but I stop offering her as a fixed target — I edge sideways along the slope's broken grain, loose scree shifting under me, making the next stoop guess twice\"}]}"
+  ],
+  "cmds": [
+   "other:resolved:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved outcome.recorded scene.position delta.rejected×2 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. The scree answered first — a dry slide of tablets shifting under her boot-edge as she gave ground sideways, off the line the shadow had drawn, and the stooper's next pass had to be worked out all over again. It worked it out slower. The two grey shapes checked their circles, heads cocking, the rasp between them going quiet. Below, her boots found the broken grain and foll",
+  "ms": 36552
+ },
+ {
+  "step": 70,
+  "kind": "text",
+  "action": "She reads the stooper's wind-up for what it is — no feint this time, everything spent — and she stops trying to be somewhere else. The dagger comes up in both hands as the dive tears down the slope at her, and she steps into it, not away: a straight rising counter into the fold of the dive, steel meeting talons at the last stride, giving the sun bird exactly the commit it wanted and a blade in the middle of it.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "She reads the stooper's wind-up for what it is — no feint this time, everything spent — and she stops trying to be somewhere else. The dagger comes up in both hands as the dive tears down the slope at her, and she steps into it, not away: a straight rising counter into the fold of the dive, steel meeting talons at the last stride, giving the sun bird exactly the commit it wanted and a blade in the",
+    "typed": "attack"
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"use_skill\",\"skill\":\"rogue.basic_attack\",\"target\":\"mon.crslate_crowhigh\",\"quote\":\"a straight rising counter into the fold of the dive, steel meeting talons at the last stride\"}],\"hud_binding\":{\"id\":\"622d2f5d-8a9b-41c4-8674-9b9fd09159c9\",\"decision\":\"use\",\"seqs\":[1]}}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started scene.awareness resource.changed×2 entity.status fact.asserted knowledge.gained×2 xp.changed level.up skill.progress career.recorded encounter.ended entity.updated×3 memory.recorded object.added×2 outcome.recorded time.advanced entity.created quest.ready extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "COMBAT START Initiative: Slate Crow A 15 · Alaric 9 → Turn order: Slate Crow A › Alaric — Round 1 — Slate Crow A: Talons/Beak → Alaric 4 damage → Alaric HP 76 - 4 = 72 Alaric: Basic Attack → Slate Crow A · STA 100 - 5 = 95 22 damage → Slate Crow A HP 18 - 22 → 0 DEFEATED HP: Slate Crow A 0/18 (defeated) · Alaric 72/80 Alaric: MP 60/60 · STA 95/100 COMBAT END — Slate Crow A defeated · +60 XP → XP 20/200 LOOT ACQUIRED: F-Rank Slate Crow Feather ×3 F-Rank Slate Crow Talon ×1 SKILL +18 PP Basic Atta",
+  "ms": 62316
+ },
+ {
+  "step": 79,
+  "kind": "text",
+  "action": "Tavi kneels beside the dead sun bird a moment longer than the skinning requires. She wraps her torn forearm with a strip of sleeve, tight, and tests the grip on her dagger until the sting settles into something she can walk with. Three grey feathers go into her pouch beside the fresh ones — a collector's habit, one version of the story from each bird: the two that rushed, the one that learned. Last she looks east, where the stooper shrank to a speck over the shelf-line, and files it away too. A witness that flies off east is worth remembering; crows talk to each other, and so do the people who watch them. Then she sets her boots downhill toward Glassmere and lets the afternoon come to her at its own pace.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Tavi kneels beside the dead sun bird a moment longer than the skinning requires. She wraps her torn forearm with a strip of sleeve, tight, and tests the grip on her dagger until the sting settles into something she can walk with. Three grey feathers go into her pouch beside the fresh ones — a collector's habit, one version of the story from each bird: the two that rushed, the one that learned. Las",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved outcome.recorded entity.updated×5 scene.moved×3 intent.set scene.entered×4 time.advanced×3 resource.changed entity.created memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe STA 95 + 5 = 100/100 · travel Warenangebot (5) She left the sun bird for the slope's own scavengers and took the hill at a walker's pace, the wrapped forearm tucked close, the sting settling from hot to dull with every hundred steps. The stooper hadn't gone. It crossed above her twice in the first mile, wide of the sun each time, keeping its distance and its",
+  "ms": 79133
+ },
+ {
+  "step": 86,
+  "kind": "hud",
+  "action": "Punkte verteilen",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "#assign VIT 1 AGI 2 PER 2",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "stat.assigned×3",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // ASSIGN] VIT +1 -> 6 AGI +2 -> 8 PER +2 -> 8 Free Stat Points left: 0 (current HP/MP/STA are not refilled) World — Day 1, 16:12 · Glassmere · Adventurers' Guild hall · 1 present",
+  "ms": 14655
+ },
+ {
+  "step": 90,
+  "kind": "hud",
+  "action": "Abgeben · 30 Gold",
+  "note": "Stats are settled (PER 8, AGI 8, VIT 6, none free). Handing in the slate crow job for the coin and XP, then I'll browse the board for the next job.",
+  "inputs": [
+   {
+    "mes": "I hand in the contract: A slate crow in Slatefold.",
+    "typed": "quest.turn_in"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.turn_in:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked coin.changed transaction.completed xp.changed quest.status fact.asserted knowledge.gained cmd.resolved pulse.rolled object.marked outcome.recorded",
+  "coin": "30 Guild payout: A slate crow in Slatefold",
+  "quest": "a_slate_crow_in_slatefold:active>completed",
+  "reply": "[SYSTEM // GILDE] Abgegeben · A slate crow in Slatefold · 30 Gold · 115 XP",
+  "ms": 14914
+ },
+ {
+  "step": 92,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "The Glimmer Queen bounty reads clean: one individual, end of it, 145 gold. A named level-holder in a grotto — exactly the kind of story with versions worth collecting. Accepting, then I'll find my way to Glimmerdeep.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: The Glimmer Queen.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "the_glimmer_queen:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · The Glimmer Queen",
+  "ms": 10220
+ },
+ {
+  "step": 95,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the quiet arrival at Glimmerdeep Grotto — sneaking in suits the Queen hunt better than strolling up to a den.",
+  "inputs": [
+   {
+    "mes": "I head for the gate of Glimmerdeep Grotto, keeping out of sight.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.established intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved place.updated×2 time.advanced dungeon.booked scene.concealed check.recorded memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe CHECK — Stealth: automatic success (nobody present to notice) SYSTEM — DUNGEON GATE · Glimmerdeep Grotto Status: OPEN · Inside: 0/6 · His party: 1 · Cycle 1: renews in 2d 23h Known levels: level 1: Rank F Access: registered Guild members · Fee: Waived — authorized contract (\"The Glimmer Queen\") ENTER DUNGEON? — he goes in when he says so (this card books nothing) T",
+  "ms": 83861
+ },
+ {
+  "step": 97,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the entry draft — stepping into Glimmerdeep Grotto quietly, fee waived on the contract. The glitter in the dark has my attention.",
+  "inputs": [
+   {
+    "mes": "I enter Glimmerdeep Grotto.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.ahead cmd.resolved outcome.recorded place.created link.set scene.moved place.updated dungeon.part time.advanced entity.created×4 scene.entered×4 entity.updated×20 dungeon.slot dungeon.booked memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Glass Beetle A · HP 38/38 · MEDIUM ACTIVE SCENE — Glass Beetle B · HP 43/43 · MEDIUM ACTIVE SCENE — Glass Beetle C · HP 24/24 · MEDIUM ACTIVE SCENE — Glass Beetle D · HP 29/29 · MEDIUM ENTERED — Glimmerdeep Grotto, Level 1 · Rank F The cleft took her in by degrees. First the threshold, where the spring pools gave way to slick rock and the air turned cold and mineral, tasting of wet stone and something faintly sweet underneath, like crushed glass in honey. Then the light changed. D",
+  "ms": 43963
+ }
+]

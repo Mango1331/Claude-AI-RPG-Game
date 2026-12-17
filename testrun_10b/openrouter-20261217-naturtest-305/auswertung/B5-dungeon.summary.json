@@ -1,0 +1,151 @@
+{
+ "file": "rec/B5-dungeon.gz",
+ "campaign": {
+  "id": "57622c5a-781f-46b1-ad8c-b432a8371f50",
+  "person": "Tavi",
+  "seed": 72005,
+  "city": "Alderwatch",
+  "demo": false,
+  "brief": "Short session tonight. Venture into a dangerous place such as a cave, a cellar or a ruin. If it gets too dangerous, get out alive rather than dying in there."
+ },
+ "complete": false,
+ "steps": 33,
+ "inputs": 11,
+ "inputEntries": 11,
+ "hud": 9,
+ "text": 2,
+ "unsent": 0,
+ "localSteps": 28,
+ "pcDead": false,
+ "level": 1,
+ "xp": 0,
+ "gold": 30,
+ "hp": 13,
+ "cls": "rogue",
+ "status": "alive",
+ "skills": [
+  "rogue.basic_attack",
+  "rogue.razor_cut",
+  "rogue.piercing_thrust"
+ ],
+ "equipment": {
+  "clothing": "simple_travelers_clothes",
+  "weapon": "starter_dagger_r2",
+  "armor": "starter_light_armor"
+ },
+ "inventory": {
+  "small_pouch": 1,
+  "obj.guild_plate": 1,
+  "obj.slip.clear_old_crown_catacombs_level_1": 1
+ },
+ "party": [],
+ "guild": "Novice",
+ "extractFailed": 0,
+ "deltaRejected": 5,
+ "questStatus": [
+  "clear_old_crown_catacombs_level_1:active"
+ ],
+ "combatInputs": 3,
+ "voices": {
+  "A_mechanisch": 2,
+  "B_kommentar": 1
+ },
+ "eventTypes": {
+  "campaign.started": 1,
+  "turn.begun": 11,
+  "creation.class_selected": 1,
+  "outcome.recorded": 11,
+  "creation.completed": 1,
+  "cmd.interpreted": 6,
+  "cmd.resolved": 6,
+  "pulse.rolled": 5,
+  "place.created": 21,
+  "place.updated": 12,
+  "quest.created": 5,
+  "anchor.established": 4,
+  "feature.set": 2,
+  "board.refreshed": 2,
+  "scene.moved": 4,
+  "time.advanced": 5,
+  "delta.rejected": 5,
+  "entity.created": 5,
+  "scene.entered": 5,
+  "entity.updated": 15,
+  "scene.tactical": 2,
+  "fact.asserted": 8,
+  "knowledge.gained": 10,
+  "memory.recorded": 6,
+  "pulse.outcome": 4,
+  "offer.created": 2,
+  "board.shown": 1,
+  "extract.applied": 4,
+  "decision.opened": 1,
+  "transaction.completed": 1,
+  "coin.changed": 1,
+  "offer.closed": 1,
+  "guild.registered": 1,
+  "object.created": 2,
+  "decision.closed": 1,
+  "quest.status": 1,
+  "dungeon.established": 1,
+  "intent.set": 2,
+  "scene.awareness": 8,
+  "quest.detailed": 3,
+  "dungeon.booked": 3,
+  "scene.concealed": 1,
+  "check.recorded": 1,
+  "thread.set": 1,
+  "dungeon.ahead": 1,
+  "link.set": 1,
+  "dungeon.part": 1,
+  "dungeon.slot": 1,
+  "scene.position": 3,
+  "encounter.started": 1,
+  "resource.changed": 5,
+  "encounter.updated": 2,
+  "entity.status": 1
+ },
+ "calls": {
+  "player": {
+   "n": 34,
+   "usd": 0.005064384,
+   "tokens": 101376,
+   "ms": 103610,
+   "length": 0,
+   "empty": 0
+  },
+  "plan": {
+   "n": 2,
+   "usd": 0.001282024,
+   "tokens": 28159,
+   "ms": 4984,
+   "length": 0,
+   "empty": 0
+  },
+  "narrator": {
+   "n": 4,
+   "usd": 0.002839542,
+   "tokens": 55173,
+   "ms": 31168,
+   "length": 0,
+   "empty": 0
+  },
+  "extract": {
+   "n": 4,
+   "usd": 0.0035204060000000002,
+   "tokens": 54833,
+   "ms": 44823,
+   "length": 0,
+   "empty": 0
+  },
+  "comment": {
+   "n": 1,
+   "usd": 0.000037654,
+   "tokens": 528,
+   "ms": 2194,
+   "length": 0,
+   "empty": 0
+  }
+ },
+ "elapsedMin": 6.23
+}

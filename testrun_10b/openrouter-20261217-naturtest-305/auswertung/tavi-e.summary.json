@@ -1,0 +1,143 @@
+{
+ "file": "rec/tavi-e.gz",
+ "campaign": {
+  "id": "7e2c0ac9-8473-4ffa-b1d0-aafe927a9898",
+  "person": "Tavi",
+  "seed": 71051,
+  "city": "Glassmere",
+  "demo": false,
+  "brief": "This is a long evening session with plenty of time. Keep playing as long as the adventure holds you; rest, change plans or follow side paths as you like, but do not end the session early."
+ },
+ "complete": false,
+ "steps": 96,
+ "inputs": 31,
+ "inputEntries": 31,
+ "hud": 13,
+ "text": 18,
+ "unsent": 0,
+ "localSteps": 72,
+ "pcDead": false,
+ "level": 6,
+ "xp": 300,
+ "gold": 505,
+ "hp": 80,
+ "cls": "rogue",
+ "status": "alive",
+ "skills": [
+  "rogue.basic_attack",
+  "rogue.piercing_thrust",
+  "rogue.evasive_step"
+ ],
+ "equipment": {
+  "clothing": "simple_travelers_clothes",
+  "weapon": "starter_dagger_r2",
+  "armor": "starter_light_armor"
+ },
+ "inventory": {
+  "small_pouch": 1,
+  "obj.guild_plate": 1
+ },
+ "party": [
+  "npc.quest.a_guide_for_the_farrier_spill_house.bring.site:follow",
+  "npc.quest.a_guide_for_the_farrier_spill_house.bring.site:left"
+ ],
+ "guild": "Novice",
+ "extractFailed": 3,
+ "deltaRejected": 18,
+ "questStatus": [
+  "a_guide_for_the_farrier_spill_house:active",
+  "a_guide_for_the_farrier_spill_house:completed"
+ ],
+ "combatInputs": 0,
+ "voices": {},
+ "eventTypes": {
+  "campaign.started": 1,
+  "turn.begun": 29,
+  "creation.class_selected": 1,
+  "outcome.recorded": 29,
+  "creation.completed": 1,
+  "cmd.interpreted": 27,
+  "cmd.resolved": 24,
+  "pulse.rolled": 19,
+  "scene.moved": 7,
+  "place.created": 24,
+  "place.updated": 16,
+  "time.advanced": 14,
+  "memory.recorded": 32,
+  "pulse.outcome": 22,
+  "extract.applied": 19,
+  "intent.set": 11,
+  "quest.created": 5,
+  "anchor.established": 6,
+  "board.refreshed": 2,
+  "delta.rejected": 18,
+  "board.shown": 6,
+  "entity.created": 10,
+  "scene.entered": 11,
+  "scene.tactical": 5,
+  "fact.asserted": 20,
+  "quest.detailed": 7,
+  "knowledge.gained": 16,
+  "entity.updated": 12,
+  "scene.awareness": 2,
+  "offer.created": 2,
+  "decision.opened": 1,
+  "transaction.completed": 2,
+  "coin.changed": 2,
+  "offer.closed": 1,
+  "guild.registered": 1,
+  "object.created": 3,
+  "decision.closed": 1,
+  "quest.status": 2,
+  "anchor.bound": 1,
+  "extract.failed": 3,
+  "scene.position": 1,
+  "thread.set": 15,
+  "scene.left": 1,
+  "overreach.noted": 1,
+  "claim.created": 2,
+  "check.recorded": 1,
+  "party.member": 2,
+  "quest.objective": 1,
+  "quest.party_work": 1,
+  "object.marked": 2,
+  "proof.checked": 1,
+  "xp.changed": 1,
+  "level.up": 5
+ },
+ "calls": {
+  "player": {
+   "n": 97,
+   "usd": 0.016894572,
+   "tokens": 317544,
+   "ms": 334537,
+   "length": 0,
+   "empty": 0
+  },
+  "plan": {
+   "n": 20,
+   "usd": 0.013510144,
+   "tokens": 299378,
+   "ms": 59138,
+   "length": 0,
+   "empty": 0
+  },
+  "narrator": {
+   "n": 22,
+   "usd": 0.018615238,
+   "tokens": 335299,
+   "ms": 211053,
+   "length": 0,
+   "empty": 0
+  },
+  "extract": {
+   "n": 27,
+   "usd": 0.025142588000000004,
+   "tokens": 361341,
+   "ms": 402378,
+   "length": 9,
+   "empty": 7
+  }
+ },
+ "elapsedMin": 31.61
+}

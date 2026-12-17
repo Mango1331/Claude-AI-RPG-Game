@@ -1,0 +1,1201 @@
+{
+ "perCampaign": {
+  "ivo-a": {
+   "player": {
+    "calls": 48,
+    "inTok": 134069,
+    "outTok": 10501,
+    "usd": 0.00756,
+    "msMed": 2764,
+    "msP90": 7221,
+    "finish": {
+     "stop": 48
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 4,
+    "inTok": 55946,
+    "outTok": 860,
+    "usd": 0.00246,
+    "msMed": 2538,
+    "msP90": 4606,
+    "finish": {
+     "stop": 4
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 7,
+    "inTok": 93169,
+    "outTok": 6272,
+    "usd": 0.00506,
+    "msMed": 5744,
+    "msP90": 12935,
+    "finish": {
+     "stop": 7
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 7,
+    "inTok": 81008,
+    "outTok": 14517,
+    "usd": 0.00601,
+    "msMed": 9658,
+    "msP90": 22225,
+    "finish": {
+     "stop": 7
+    },
+    "empty": 0
+   },
+   "comment": {
+    "calls": 1,
+    "inTok": 336,
+    "outTok": 125,
+    "usd": 0.00004,
+    "msMed": 1267,
+    "msP90": 1267,
+    "finish": {
+     "stop": 1
+    },
+    "empty": 0
+   }
+  },
+  "ivo-b": {
+   "player": {
+    "calls": 190,
+    "inTok": 584218,
+    "outTok": 59468,
+    "usd": 0.03545,
+    "msMed": 3011,
+    "msP90": 6701,
+    "finish": {
+     "stop": 190
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 16,
+    "inTok": 230798,
+    "outTok": 10200,
+    "usd": 0.01139,
+    "msMed": 2812,
+    "msP90": 11058,
+    "finish": {
+     "stop": 16
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 28,
+    "inTok": 382111,
+    "outTok": 34173,
+    "usd": 0.02225,
+    "msMed": 8551,
+    "msP90": 12934,
+    "finish": {
+     "stop": 28
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 33,
+    "inTok": 362302,
+    "outTok": 88937,
+    "usd": 0.03132,
+    "msMed": 13935,
+    "msP90": 27602,
+    "finish": {
+     "stop": 22,
+     "length": 11
+    },
+    "empty": 8
+   },
+   "comment": {
+    "calls": 4,
+    "inTok": 1588,
+    "outTok": 651,
+    "usd": 0.00019,
+    "msMed": 2287,
+    "msP90": 3013,
+    "finish": {
+     "stop": 4
+    },
+    "empty": 0
+   }
+  },
+  "ivo-c": {
+   "player": {
+    "calls": 176,
+    "inTok": 615826,
+    "outTok": 53889,
+    "usd": 0.03574,
+    "msMed": 2945,
+    "msP90": 7848,
+    "finish": {
+     "stop": 176
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 39,
+    "inTok": 569727,
+    "outTok": 21344,
+    "usd": 0.02735,
+    "msMed": 3582,
+    "msP90": 6195,
+    "finish": {
+     "stop": 38,
+     "length": 1
+    },
+    "empty": 1
+   },
+   "narrator": {
+    "calls": 45,
+    "inTok": 638257,
+    "outTok": 60587,
+    "usd": 0.03777,
+    "msMed": 9210,
+    "msP90": 17104,
+    "finish": {
+     "stop": 45
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 55,
+    "inTok": 594871,
+    "outTok": 157592,
+    "usd": 0.05352,
+    "msMed": 17521,
+    "msP90": 28226,
+    "finish": {
+     "stop": 38,
+     "length": 17
+    },
+    "empty": 11
+   },
+   "comment": {
+    "calls": 1,
+    "inTok": 315,
+    "outTok": 146,
+    "usd": 0.00004,
+    "msMed": 1321,
+    "msP90": 1321,
+    "finish": {
+     "stop": 1
+    },
+    "empty": 0
+   }
+  },
+  "ivo-d2": {
+   "player": {
+    "calls": 39,
+    "inTok": 104269,
+    "outTok": 6116,
+    "usd": 0.0055,
+    "msMed": 1853,
+    "msP90": 4091,
+    "finish": {
+     "stop": 39
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 3,
+    "inTok": 41293,
+    "outTok": 520,
+    "usd": 0.00179,
+    "msMed": 837,
+    "msP90": 2312,
+    "finish": {
+     "stop": 3
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 7,
+    "inTok": 94377,
+    "outTok": 7577,
+    "usd": 0.00534,
+    "msMed": 8007,
+    "msP90": 14101,
+    "finish": {
+     "stop": 7
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 8,
+    "inTok": 86964,
+    "outTok": 17421,
+    "usd": 0.00679,
+    "msMed": 11773,
+    "msP90": 26171,
+    "finish": {
+     "stop": 7,
+     "length": 1
+    },
+    "empty": 1
+   },
+   "comment": {
+    "calls": 1,
+    "inTok": 340,
+    "outTok": 159,
+    "usd": 0.00004,
+    "msMed": 1789,
+    "msP90": 1789,
+    "finish": {
+     "stop": 1
+    },
+    "empty": 0
+   }
+  },
+  "bero-a": {
+   "player": {
+    "calls": 176,
+    "inTok": 545638,
+    "outTok": 43985,
+    "usd": 0.03097,
+    "msMed": 2929,
+    "msP90": 5676,
+    "finish": {
+     "stop": 176
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 11,
+    "inTok": 143740,
+    "outTok": 2727,
+    "usd": 0.00642,
+    "msMed": 1897,
+    "msP90": 2594,
+    "finish": {
+     "stop": 11
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 19,
+    "inTok": 266802,
+    "outTok": 28276,
+    "usd": 0.01638,
+    "msMed": 10605,
+    "msP90": 18980,
+    "finish": {
+     "stop": 19
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 22,
+    "inTok": 244165,
+    "outTok": 55824,
+    "usd": 0.02034,
+    "msMed": 16825,
+    "msP90": 20326,
+    "finish": {
+     "stop": 18,
+     "length": 4
+    },
+    "empty": 3
+   },
+   "comment": {
+    "calls": 5,
+    "inTok": 1954,
+    "outTok": 738,
+    "usd": 0.00022,
+    "msMed": 2231,
+    "msP90": 2914,
+    "finish": {
+     "stop": 4,
+     "length": 1
+    },
+    "empty": 1
+   }
+  },
+  "bero-b": {
+   "player": {
+    "calls": 293,
+    "inTok": 947833,
+    "outTok": 81536,
+    "usd": 0.05476,
+    "msMed": 2625,
+    "msP90": 6898,
+    "finish": {
+     "stop": 293
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 33,
+    "inTok": 486683,
+    "outTok": 18295,
+    "usd": 0.02342,
+    "msMed": 3051,
+    "msP90": 9260,
+    "finish": {
+     "stop": 32,
+     "length": 1
+    },
+    "empty": 1
+   },
+   "narrator": {
+    "calls": 43,
+    "inTok": 612230,
+    "outTok": 67794,
+    "usd": 0.03799,
+    "msMed": 8835,
+    "msP90": 19057,
+    "finish": {
+     "stop": 41,
+     "length": 2
+    },
+    "empty": 1
+   },
+   "extract": {
+    "calls": 55,
+    "inTok": 569141,
+    "outTok": 144992,
+    "usd": 0.05016,
+    "msMed": 14465,
+    "msP90": 22642,
+    "finish": {
+     "stop": 36,
+     "length": 19
+    },
+    "empty": 19
+   },
+   "comment": {
+    "calls": 4,
+    "inTok": 1627,
+    "outTok": 568,
+    "usd": 0.00017,
+    "msMed": 1979,
+    "msP90": 3823,
+    "finish": {
+     "stop": 4
+    },
+    "empty": 0
+   }
+  },
+  "bero-c2": {
+   "player": {
+    "calls": 104,
+    "inTok": 292278,
+    "outTok": 26202,
+    "usd": 0.01708,
+    "msMed": 2056,
+    "msP90": 6427,
+    "finish": {
+     "stop": 104
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 3,
+    "inTok": 40800,
+    "outTok": 1566,
+    "usd": 0.00196,
+    "msMed": 3237,
+    "msP90": 3455,
+    "finish": {
+     "stop": 3
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 6,
+    "inTok": 77461,
+    "outTok": 6217,
+    "usd": 0.00436,
+    "msMed": 6920,
+    "msP90": 16969,
+    "finish": {
+     "stop": 6
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 6,
+    "inTok": 68746,
+    "outTok": 8257,
+    "usd": 0.00435,
+    "msMed": 5631,
+    "msP90": 16705,
+    "finish": {
+     "stop": 6
+    },
+    "empty": 0
+   }
+  },
+  "tavi-a": {
+   "player": {
+    "calls": 330,
+    "inTok": 966455,
+    "outTok": 85531,
+    "usd": 0.05626,
+    "msMed": 2372,
+    "msP90": 5691,
+    "finish": {
+     "stop": 330
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 13,
+    "inTok": 183449,
+    "outTok": 3791,
+    "usd": 0.00825,
+    "msMed": 2368,
+    "msP90": 4143,
+    "finish": {
+     "stop": 13
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 28,
+    "inTok": 377991,
+    "outTok": 40289,
+    "usd": 0.02322,
+    "msMed": 9199,
+    "msP90": 21536,
+    "finish": {
+     "length": 2,
+     "stop": 26
+    },
+    "empty": 1
+   },
+   "extract": {
+    "calls": 32,
+    "inTok": 343694,
+    "outTok": 92589,
+    "usd": 0.03122,
+    "msMed": 16521,
+    "msP90": 22860,
+    "finish": {
+     "stop": 20,
+     "length": 12
+    },
+    "empty": 8
+   },
+   "comment": {
+    "calls": 4,
+    "inTok": 1639,
+    "outTok": 575,
+    "usd": 0.00017,
+    "msMed": 1736,
+    "msP90": 3656,
+    "finish": {
+     "stop": 4
+    },
+    "empty": 0
+   }
+  },
+  "tavi-b": {
+   "player": {
+    "calls": 114,
+    "inTok": 375837,
+    "outTok": 30238,
+    "usd": 0.02133,
+    "msMed": 3732,
+    "msP90": 11420,
+    "finish": {
+     "stop": 114
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 10,
+    "inTok": 142578,
+    "outTok": 3677,
+    "usd": 0.00654,
+    "msMed": 2972,
+    "msP90": 4694,
+    "finish": {
+     "stop": 10
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 14,
+    "inTok": 186179,
+    "outTok": 15829,
+    "usd": 0.01066,
+    "msMed": 10714,
+    "msP90": 15342,
+    "finish": {
+     "stop": 14
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 16,
+    "inTok": 176644,
+    "outTok": 30690,
+    "usd": 0.01294,
+    "msMed": 8875,
+    "msP90": 21934,
+    "finish": {
+     "stop": 13,
+     "length": 3
+    },
+    "empty": 3
+   }
+  },
+  "tavi-c": {
+   "player": {
+    "calls": 29,
+    "inTok": 82101,
+    "outTok": 4417,
+    "usd": 0.00425,
+    "msMed": 2460,
+    "msP90": 7149,
+    "finish": {
+     "stop": 29
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 2,
+    "inTok": 26544,
+    "outTok": 574,
+    "usd": 0.00119,
+    "msMed": 8361,
+    "msP90": 8361,
+    "finish": {
+     "stop": 2
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 6,
+    "inTok": 77466,
+    "outTok": 5978,
+    "usd": 0.00434,
+    "msMed": 12641,
+    "msP90": 24584,
+    "finish": {
+     "stop": 6
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 6,
+    "inTok": 66804,
+    "outTok": 11423,
+    "usd": 0.00485,
+    "msMed": 15084,
+    "msP90": 20845,
+    "finish": {
+     "stop": 5,
+     "length": 1
+    },
+    "empty": 0
+   },
+   "comment": {
+    "calls": 1,
+    "inTok": 454,
+    "outTok": 158,
+    "usd": 0.00005,
+    "msMed": 1642,
+    "msP90": 1642,
+    "finish": {
+     "stop": 1
+    },
+    "empty": 0
+   }
+  },
+  "tavi-d": {
+   "player": {
+    "calls": 64,
+    "inTok": 168068,
+    "outTok": 12923,
+    "usd": 0.00942,
+    "msMed": 1498,
+    "msP90": 2889,
+    "finish": {
+     "stop": 64
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 7,
+    "inTok": 96425,
+    "outTok": 3779,
+    "usd": 0.00465,
+    "msMed": 3553,
+    "msP90": 4787,
+    "finish": {
+     "stop": 7
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 7,
+    "inTok": 90783,
+    "outTok": 9823,
+    "usd": 0.0056,
+    "msMed": 5343,
+    "msP90": 20693,
+    "finish": {
+     "stop": 7
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 7,
+    "inTok": 77926,
+    "outTok": 17894,
+    "usd": 0.0065,
+    "msMed": 14127,
+    "msP90": 39690,
+    "finish": {
+     "stop": 7
+    },
+    "empty": 0
+   },
+   "comment": {
+    "calls": 1,
+    "inTok": 336,
+    "outTok": 220,
+    "usd": 0.00005,
+    "msMed": 2020,
+    "msP90": 2020,
+    "finish": {
+     "length": 1
+    },
+    "empty": 0
+   }
+  },
+  "tavi-e": {
+   "player": {
+    "calls": 97,
+    "inTok": 292358,
+    "outTok": 25186,
+    "usd": 0.01689,
+    "msMed": 2483,
+    "msP90": 6977,
+    "finish": {
+     "stop": 97
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 20,
+    "inTok": 291080,
+    "outTok": 8298,
+    "usd": 0.01351,
+    "msMed": 2966,
+    "msP90": 6685,
+    "finish": {
+     "stop": 20
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 22,
+    "inTok": 302791,
+    "outTok": 32508,
+    "usd": 0.01862,
+    "msMed": 8396,
+    "msP90": 15432,
+    "finish": {
+     "stop": 22
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 27,
+    "inTok": 289602,
+    "outTok": 71739,
+    "usd": 0.02514,
+    "msMed": 15128,
+    "msP90": 24685,
+    "finish": {
+     "stop": 18,
+     "length": 9
+    },
+    "empty": 7
+   }
+  },
+  "B1-handel": {
+   "player": {
+    "calls": 86,
+    "inTok": 239041,
+    "outTok": 22753,
+    "usd": 0.01422,
+    "msMed": 2726,
+    "msP90": 6690,
+    "finish": {
+     "stop": 85,
+     "length": 1
+    },
+    "empty": 1
+   },
+   "narrator": {
+    "calls": 8,
+    "inTok": 102652,
+    "outTok": 7107,
+    "usd": 0.00562,
+    "msMed": 6772,
+    "msP90": 18664,
+    "finish": {
+     "stop": 8
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 8,
+    "inTok": 93598,
+    "outTok": 11047,
+    "usd": 0.00589,
+    "msMed": 6832,
+    "msP90": 15520,
+    "finish": {
+     "stop": 8
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 4,
+    "inTok": 58121,
+    "outTok": 1234,
+    "usd": 0.00262,
+    "msMed": 2588,
+    "msP90": 3257,
+    "finish": {
+     "stop": 4
+    },
+    "empty": 0
+   },
+   "comment": {
+    "calls": 1,
+    "inTok": 355,
+    "outTok": 143,
+    "usd": 0.00004,
+    "msMed": 1291,
+    "msP90": 1291,
+    "finish": {
+     "stop": 1
+    },
+    "empty": 0
+   }
+  },
+  "B2-quest": {
+   "player": {
+    "calls": 67,
+    "inTok": 202479,
+    "outTok": 16435,
+    "usd": 0.01152,
+    "msMed": 3210,
+    "msP90": 12447,
+    "finish": {
+     "stop": 67
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 12,
+    "inTok": 162879,
+    "outTok": 13303,
+    "usd": 0.00926,
+    "msMed": 9690,
+    "msP90": 23866,
+    "finish": {
+     "stop": 12
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 15,
+    "inTok": 155900,
+    "outTok": 38781,
+    "usd": 0.01356,
+    "msMed": 14213,
+    "msP90": 23916,
+    "finish": {
+     "stop": 11,
+     "length": 4
+    },
+    "empty": 4
+   },
+   "plan": {
+    "calls": 9,
+    "inTok": 130304,
+    "outTok": 7621,
+    "usd": 0.00676,
+    "msMed": 3215,
+    "msP90": 14770,
+    "finish": {
+     "stop": 7,
+     "length": 2
+    },
+    "empty": 2
+   }
+  },
+  "B3-reise": {
+   "player": {
+    "calls": 65,
+    "inTok": 211116,
+    "outTok": 20558,
+    "usd": 0.01264,
+    "msMed": 3386,
+    "msP90": 8379,
+    "finish": {
+     "stop": 65
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 17,
+    "inTok": 235958,
+    "outTok": 9445,
+    "usd": 0.01143,
+    "msMed": 3515,
+    "msP90": 5601,
+    "finish": {
+     "stop": 17
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 18,
+    "inTok": 238878,
+    "outTok": 20030,
+    "usd": 0.01364,
+    "msMed": 7642,
+    "msP90": 13074,
+    "finish": {
+     "stop": 18
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 24,
+    "inTok": 228801,
+    "outTok": 69065,
+    "usd": 0.02213,
+    "msMed": 15866,
+    "msP90": 23673,
+    "finish": {
+     "stop": 16,
+     "length": 8
+    },
+    "empty": 8
+   }
+  },
+  "B4-gefaehrten": {
+   "player": {
+    "calls": 73,
+    "inTok": 192155,
+    "outTok": 18106,
+    "usd": 0.01138,
+    "msMed": 1723,
+    "msP90": 5746,
+    "finish": {
+     "stop": 73
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 11,
+    "inTok": 147401,
+    "outTok": 12488,
+    "usd": 0.00845,
+    "msMed": 5880,
+    "msP90": 12379,
+    "finish": {
+     "stop": 11
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 12,
+    "inTok": 132063,
+    "outTok": 25351,
+    "usd": 0.01011,
+    "msMed": 10681,
+    "msP90": 22877,
+    "finish": {
+     "stop": 10,
+     "length": 2
+    },
+    "empty": 2
+   },
+   "plan": {
+    "calls": 8,
+    "inTok": 115496,
+    "outTok": 6415,
+    "usd": 0.00593,
+    "msMed": 3800,
+    "msP90": 15816,
+    "finish": {
+     "stop": 7,
+     "length": 1
+    },
+    "empty": 1
+   },
+   "party_decision": {
+    "calls": 1,
+    "inTok": 433,
+    "outTok": 90,
+    "usd": 0.00003,
+    "msMed": 1362,
+    "msP90": 1362,
+    "finish": {
+     "stop": 1
+    },
+    "empty": 0
+   }
+  },
+  "B5-dungeon": {
+   "player": {
+    "calls": 34,
+    "inTok": 95648,
+    "outTok": 5728,
+    "usd": 0.00506,
+    "msMed": 1920,
+    "msP90": 5610,
+    "finish": {
+     "stop": 34
+    },
+    "empty": 0
+   },
+   "plan": {
+    "calls": 2,
+    "inTok": 27280,
+    "outTok": 879,
+    "usd": 0.00128,
+    "msMed": 3222,
+    "msP90": 3222,
+    "finish": {
+     "stop": 2
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 4,
+    "inTok": 51495,
+    "outTok": 3678,
+    "usd": 0.00284,
+    "msMed": 7413,
+    "msP90": 11988,
+    "finish": {
+     "stop": 4
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 4,
+    "inTok": 45991,
+    "outTok": 8842,
+    "usd": 0.00352,
+    "msMed": 10939,
+    "msP90": 17835,
+    "finish": {
+     "stop": 4
+    },
+    "empty": 0
+   },
+   "comment": {
+    "calls": 1,
+    "inTok": 419,
+    "outTok": 109,
+    "usd": 0.00004,
+    "msMed": 2194,
+    "msP90": 2194,
+    "finish": {
+     "stop": 1
+    },
+    "empty": 0
+   }
+  },
+  "B5b-dungeon": {
+   "player": {
+    "calls": 76,
+    "inTok": 211304,
+    "outTok": 14550,
+    "usd": 0.01154,
+    "msMed": 1747,
+    "msP90": 4772,
+    "finish": {
+     "stop": 76
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 4,
+    "inTok": 53665,
+    "outTok": 3334,
+    "usd": 0.00287,
+    "msMed": 8596,
+    "msP90": 9748,
+    "finish": {
+     "stop": 4
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 4,
+    "inTok": 46767,
+    "outTok": 10968,
+    "usd": 0.00394,
+    "msMed": 20910,
+    "msP90": 21562,
+    "finish": {
+     "stop": 3,
+     "length": 1
+    },
+    "empty": 0
+   },
+   "comment": {
+    "calls": 2,
+    "inTok": 967,
+    "outTok": 336,
+    "usd": 0.0001,
+    "msMed": 6064,
+    "msP90": 6064,
+    "finish": {
+     "stop": 1,
+     "length": 1
+    },
+    "empty": 0
+   }
+  },
+  "B6-fortsetzen": {
+   "player": {
+    "calls": 104,
+    "inTok": 318878,
+    "outTok": 23750,
+    "usd": 0.01776,
+    "msMed": 2860,
+    "msP90": 7358,
+    "finish": {
+     "stop": 104
+    },
+    "empty": 0
+   },
+   "narrator": {
+    "calls": 22,
+    "inTok": 304613,
+    "outTok": 22776,
+    "usd": 0.01691,
+    "msMed": 8771,
+    "msP90": 23866,
+    "finish": {
+     "stop": 22
+    },
+    "empty": 0
+   },
+   "extract": {
+    "calls": 28,
+    "inTok": 294114,
+    "outTok": 76167,
+    "usd": 0.02614,
+    "msMed": 16646,
+    "msP90": 23916,
+    "finish": {
+     "stop": 19,
+     "length": 9
+    },
+    "empty": 9
+   },
+   "plan": {
+    "calls": 16,
+    "inTok": 235461,
+    "outTok": 11054,
+    "usd": 0.01172,
+    "msMed": 2624,
+    "msP90": 12086,
+    "finish": {
+     "stop": 14,
+     "length": 2
+    },
+    "empty": 2
+   }
+  }
+ },
+ "total": {
+  "player": {
+   "calls": 2165,
+   "inTok": 6579571,
+   "outTok": 561872,
+   "usd": 0.3793,
+   "msMed": 2604,
+   "msP90": 6819,
+   "empty": 1,
+   "length": 1
+  },
+  "plan": {
+   "calls": 217,
+   "inTok": 3111683,
+   "outTok": 112279,
+   "usd": 0.1487,
+   "msMed": 2812,
+   "msP90": 6790,
+   "empty": 7,
+   "length": 7
+  },
+  "narrator": {
+   "calls": 311,
+   "inTok": 4261200,
+   "outTok": 398039,
+   "usd": 0.2512,
+   "msMed": 8648,
+   "msP90": 17071,
+   "empty": 2,
+   "length": 4
+  },
+  "extract": {
+   "calls": 369,
+   "inTok": 3959101,
+   "outTok": 952096,
+   "usd": 0.3384,
+   "msMed": 14293,
+   "msP90": 23673,
+   "empty": 83,
+   "length": 101
+  },
+  "comment": {
+   "calls": 26,
+   "inTok": 10330,
+   "outTok": 3928,
+   "usd": 0.0012,
+   "msMed": 2016,
+   "msP90": 3656,
+   "empty": 1,
+   "length": 3
+  },
+  "party_decision": {
+   "calls": 1,
+   "inTok": 433,
+   "outTok": 90,
+   "usd": 0,
+   "msMed": 1362,
+   "msP90": 1362,
+   "empty": 0,
+   "length": 0
+  }
+ },
+ "engineWaitMsPerInput": {
+  "text": {
+   "n": 216,
+   "med": 44371,
+   "p90": 93056
+  },
+  "hud": {
+   "n": 129,
+   "med": 29984,
+   "p90": 64699
+  },
+  "local": {
+   "n": 171,
+   "med": 5938,
+   "p90": 17263
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "approved": true,
+ "person": "Linn",
+ "city": "Ashbridge",
+ "seed": 72001,
+ "steps": 160,
+ "maxInputs": 20,
+ "maxCalls": 3000,
+ "maxTokens": 80000000,
+ "maxUsd": 0.15,
+ "models": {
+  "player": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "narrator": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "plan": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "extract": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "forge": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "forge_repair": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "party_decision": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "comment": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  }
+ },
+ "brief": "Short session tonight. You want to be better equipped for the road: buy something useful, sell anything you do not need, and pay for a service such as a meal, a room or a repair. Keep an eye on what you pay."
+}

@@ -1,0 +1,234 @@
+[
+ {
+  "step": 12,
+  "action": "Alaric shoulders his pack and walks the last stretch of road into Ashbridge, letting the morning market noise swallow him. First order of business: a cheap breakfast and cheaper gossip. He drifts towa",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.t6.1",
+      "seller": "npc.pporkseller",
+      "at": "loc.ashbridge",
+      "status": "open",
+      "canon": false,
+      "turn": 3,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "hot pork slice and a flat cake",
+        "kind": "goods",
+        "service": null,
+        "qty": 1,
+        "price_gold": 2,
+        "said": "Two gold, and you'll walk out a better man",
+        "terms": "firm",
+        "condition": null,
+        "evidence": {
+         "source_reference": {
+          "message": 6,
+          "text_hash": "d47b25c4"
+         },
+         "ranges": [
+          {
+           "start": 1850,
+           "end": 1892
+          },
+          {
+           "start": 1850,
+           "end": 1858
+          }
+         ],
+         "basis": "total",
+         "derived_gold": 2,
+         "reason": "literal"
+        },
+        "equipment": false,
+        "profile": null
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 15,
+  "action": "Kaufen · 2 Gold",
+  "events": [
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.t6.1",
+     "lines": [
+      "l1"
+     ],
+     "gold": 2,
+     "seller": "npc.pporkseller"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 48,
+     "delta": -2,
+     "why": "hot pork slice and a flat cake"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.t6.1",
+     "status": "accepted"
+    }
+   }
+  ]
+ },
+ {
+  "step": 25,
+  "action": "Sortiment erfragen",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.t12.2",
+      "seller": "npc.morley",
+      "at": "loc.ashbridge",
+      "status": "open",
+      "canon": false,
+      "turn": 6,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "brace of marsh grinders as they hang, meat and all",
+        "kind": "goods",
+        "service": null,
+        "qty": 1,
+        "price_gold": 2,
+        "said": "say two gold for the pair if you take them as they hang, meat and all",
+        "terms": "unverified",
+        "condition": null,
+        "evidence": {
+         "source_reference": {
+          "message": 12,
+          "text_hash": "65cd669b"
+         },
+         "ranges": [
+          {
+           "start": 1192,
+           "end": 1261
+          },
+          {
+           "start": 1192,
+           "end": 1261
+          }
+         ],
+         "basis": "total",
+         "derived_gold": 2,
+         "reason": "literal"
+        },
+        "equipment": false,
+        "profile": null
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 26,
+  "action": "\"Two gold as they hang, meat and all, and I'll haul them out of your sight before noon — done,\" I say, and count the coins into Morley's palm. Then, to Randal, mildly: \"And I'll keep the tuft in mind ",
+  "events": [
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.t12.2",
+     "status": "repriced"
+    }
+   },
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.t14.3",
+      "seller": "npc.morley",
+      "at": "loc.ashbridge",
+      "status": "open",
+      "canon": false,
+      "turn": 7,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "the pair of beasts as they hang, meat and all",
+        "kind": "goods",
+        "service": null,
+        "qty": 1,
+        "price_gold": 2,
+        "said": "Two gold the pair, as they hang, meat and all, and you haul them off before noon",
+        "terms": "firm",
+        "condition": null,
+        "evidence": {
+         "source_reference": {
+          "message": 14,
+          "text_hash": "2fe2439b"
+         },
+         "ranges": [
+          {
+           "start": 142,
+           "end": 222
+          },
+          {
+           "start": 142,
+           "end": 159
+          }
+         ],
+         "basis": "total",
+         "derived_gold": 2,
+         "reason": "literal"
+        },
+        "equipment": false,
+        "profile": null
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 29,
+  "action": "Kaufen · 2 Gold",
+  "events": [
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.t14.3",
+     "lines": [
+      "l1"
+     ],
+     "gold": 2,
+     "seller": "npc.morley"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 46,
+     "delta": -2,
+     "why": "the pair of beasts as they hang, meat and all"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.t14.3",
+     "status": "accepted"
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,149 @@
+{
+ "file": "rec/tavi-c.gz",
+ "campaign": {
+  "id": "d3e09553-e573-4426-a4f8-56277c8be9a4",
+  "person": "Tavi",
+  "seed": 71043,
+  "city": "Alderwatch",
+  "demo": false,
+  "brief": "This is a long evening session with plenty of time. Keep playing as long as the adventure holds you; rest, change plans or follow side paths as you like, but do not end the session early."
+ },
+ "complete": false,
+ "steps": 28,
+ "inputs": 11,
+ "inputEntries": 11,
+ "hud": 9,
+ "text": 2,
+ "unsent": 0,
+ "localSteps": 21,
+ "pcDead": true,
+ "level": 1,
+ "xp": 0,
+ "gold": 30,
+ "hp": 0,
+ "cls": "rogue",
+ "status": "dead",
+ "skills": [
+  "rogue.basic_attack",
+  "rogue.razor_cut",
+  "rogue.piercing_thrust"
+ ],
+ "equipment": {
+  "clothing": "simple_travelers_clothes",
+  "weapon": "starter_dagger_r2",
+  "armor": "starter_light_armor"
+ },
+ "inventory": {
+  "small_pouch": 1,
+  "obj.guild_plate": 1,
+  "obj.slip.clear_old_crown_catacombs_level_1": 1
+ },
+ "party": [],
+ "guild": "Novice",
+ "extractFailed": 0,
+ "deltaRejected": 6,
+ "questStatus": [
+  "clear_old_crown_catacombs_level_1:active"
+ ],
+ "combatInputs": 2,
+ "voices": {
+  "B_kommentar": 1,
+  "C_erzaehlt": 1
+ },
+ "eventTypes": {
+  "campaign.started": 1,
+  "turn.begun": 11,
+  "creation.class_selected": 1,
+  "outcome.recorded": 11,
+  "creation.completed": 1,
+  "cmd.interpreted": 7,
+  "cmd.resolved": 7,
+  "pulse.rolled": 5,
+  "memory.recorded": 7,
+  "pulse.outcome": 5,
+  "extract.applied": 6,
+  "delta.rejected": 6,
+  "entity.created": 6,
+  "scene.entered": 5,
+  "fact.asserted": 13,
+  "scene.left": 2,
+  "entity.updated": 17,
+  "place.created": 22,
+  "place.updated": 12,
+  "time.advanced": 5,
+  "quest.created": 5,
+  "anchor.established": 6,
+  "board.refreshed": 2,
+  "scene.moved": 3,
+  "knowledge.gained": 6,
+  "offer.created": 2,
+  "board.shown": 1,
+  "decision.opened": 1,
+  "transaction.completed": 1,
+  "coin.changed": 1,
+  "offer.closed": 1,
+  "guild.registered": 1,
+  "object.created": 3,
+  "decision.closed": 1,
+  "quest.status": 1,
+  "dungeon.established": 1,
+  "intent.set": 2,
+  "dungeon.booked": 3,
+  "dungeon.ahead": 1,
+  "link.set": 1,
+  "dungeon.part": 1,
+  "dungeon.slot": 1,
+  "scene.position": 4,
+  "scene.awareness": 2,
+  "dungeon.party": 1,
+  "encounter.started": 1,
+  "resource.changed": 3,
+  "encounter.updated": 1,
+  "entity.status": 1,
+  "career.recorded": 1,
+  "encounter.ended": 1
+ },
+ "calls": {
+  "player": {
+   "n": 29,
+   "usd": 0.004254122,
+   "tokens": 86518,
+   "ms": 103141,
+   "length": 0,
+   "empty": 0
+  },
+  "plan": {
+   "n": 2,
+   "usd": 0.001194992,
+   "tokens": 27118,
+   "ms": 10590,
+   "length": 0,
+   "empty": 0
+  },
+  "narrator": {
+   "n": 6,
+   "usd": 0.004336116,
+   "tokens": 83444,
+   "ms": 81582,
+   "length": 0,
+   "empty": 0
+  },
+  "extract": {
+   "n": 6,
+   "usd": 0.004850383999999999,
+   "tokens": 78227,
+   "ms": 66651,
+   "length": 1,
+   "empty": 0
+  },
+  "comment": {
+   "n": 1,
+   "usd": 0.00004814,
+   "tokens": 612,
+   "ms": 1642,
+   "length": 0,
+   "empty": 0
+  }
+ },
+ "elapsedMin": 7.11
+}

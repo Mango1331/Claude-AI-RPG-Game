@@ -1,0 +1,12 @@
+start 2026-12-17T12:16:27Z live tavi-a0 Tavi sb=-3
+step 1
+step 2
+step 3
+step 4
+step 5
+step 6
+step 7
+{"step":7,"totals":{"calls":10,"tokens":55244,"usd":0.0029001540000000003},"roles":["player"],"failed":true}
+diagnostic interrupted
+live run stopped (interrupt). Check the last checkpoint and outstanding reservations before resuming.
+exit 1 2026-12-17T12:18:39Z

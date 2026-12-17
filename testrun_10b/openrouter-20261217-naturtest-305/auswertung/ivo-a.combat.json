@@ -1,0 +1,40 @@
+[
+ {
+  "step": 24,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Basic Attack -> Slate Crow A 21 · Alaric sidesteps · Alaric -6 HP\nR2: Alaric -6 HP\nAlaric",
+  "ms": 17995,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 26,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   1267
+  ],
+  "panel": "Alaric leveled the staff, and a bolt of pale force leapt from its tip. It barely touched the slate crow — a graze along the dark feathers — yet the graze was en",
+  "ms": 11816,
+  "calls": 1,
+  "tokens": 461,
+  "ended": true,
+  "pcDead": false
+ },
+ {
+  "step": 40,
+  "voice": "C_erzaehlt",
+  "comment": false,
+  "commentMs": [],
+  "panel": "COMBAT START\nInitiative: Slate Crow A 15 · Alaric 7 → Turn order: Slate Crow A › Alaric\n— Round 1 —\nSlate Crow A: holds — narrated intent (hold)\nAlaric: Flame L",
+  "ms": 36409,
+  "calls": 3,
+  "tokens": 43450,
+  "ended": true,
+  "pcDead": false
+ }
+]

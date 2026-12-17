@@ -1,0 +1,550 @@
+[
+ {
+  "step": 2,
+  "kind": "hud",
+  "action": "Rogue wählen",
+  "note": "Rogue is already picked — confirming it to move on to step 2.",
+  "inputs": [
+   {
+    "mes": "Rogue",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: ROGUE — favored AGI +1, PER +1 · Basic Attack granted (P1) STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Max HP 80 | Max MP 60 | Max STA 100 | Initiative 9 Choose exactly 2 Skills from the Rogue Base Pool (for example \"Razor Cut + Piercing Thrust\"): - Razor Cut [Offensive] | Cost 5 STA | Range ENGAGED | Raw = 6 + AGI × 1.50 + ATK | Effect: none. A quick, reliable cut for little Stamina. - Piercing Thrust [Offensive] | Cost 9 STA | Range",
+  "ms": 3534
+ },
+ {
+  "step": 7,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "Razor Cut + Piercing Thrust are already picked — sending the selection to finish creation and get on the road.",
+  "inputs": [
+   {
+    "mes": "Razor Cut + Piercing Thrust",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Razor Cut (P1), Piercing Thrust (P1) STARTER GEAR EQUIPPED: Starter Dagger [F] (ATK 10), Starter Light Armor [F] (DEF 2, MDEF 3) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Rogue HP 80/80 | MP 60/60 | STA 100/100 STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Free Stat Points 0 ATK 10 | MATK 0 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 9 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equipmen",
+  "ms": 3377
+ },
+ {
+  "step": 13,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the travel action to the guild hall — I want the notice board, a look at the market, and a room before nightfall.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Ashbridge.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled place.created×24 place.updated×8 quest.created×5 anchor.established×3 feature.set×3 board.refreshed outcome.recorded scene.moved time.advanced entity.created scene.entered entity.updated scene.tactical fact.asserted knowledge.gained memory.recorded×2 pulse.outcome offer.created board.shown extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Warenangebot (5) The road into Ashbridge ran downhill between hide-racks and smoke. Tanning yards spread along the near bank, their pits steaming under the morning sun, and the smell of lime and cured leather hung over the whole approach like weather. A cart loaded with pale bones — long ones, not from any cow — creaked past toward the glue-works, its driver humming. The stone bridge took the traffic's weight with a low rumble underfoot. Set into its parapet was the blackened beam, older than th",
+  "ms": 21555
+ },
+ {
+  "step": 15,
+  "kind": "hud",
+  "action": "Namen an Clerk weitergeben und Gebühr zahlen.",
+  "note": "Registering first — the Annehmen button is disabled until I'm on the guild rolls. 20 gold is steep but it opens the whole board.",
+  "inputs": [
+   {
+    "mes": "I pay the clerk 20 gold for Guild registration and give my name.",
+    "typed": "guild.register"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "pay:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained×2 decision.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Registriert · -20 Gold · Gildenrang Novice · Power Rank F · Guild Plate",
+  "ms": 7404
+ },
+ {
+  "step": 17,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Accepting the slime job — 30 gold covers a room and a meal, and it's a Novice-level task I can actually handle before I spend anything.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: A river slime in Ashbridge March.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "a_river_slime_in_ashbridge_march:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · A river slime in Ashbridge March",
+  "ms": 7491
+ },
+ {
+  "step": 19,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the staged travel to Miller's Run. I'll keep the roleplay light — a tailor's son walking the mill road, checking the light on the water before I meet whatever the river coughed up.",
+  "inputs": [
+   {
+    "mes": "I head for Miller’s Run.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated×14 scene.moved place.updated time.advanced entity.created×3 scene.entered×3 quest.detailed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — River Slime A · HP 50/50 · MEDIUM ACTIVE SCENE — River Slime B · HP 50/50 · MEDIUM ACTIVE SCENE — River Slime C · HP 36/36 · MEDIUM The clerk looked up from his ledger as Alaric crossed toward the door, and gave him a nod — nothing more, a busy-morning nod — before the street took him back. The gate let him out past the toll table, where a collector was arguing cheerfully with a woman over a basket of onions. Down off the bridge road, the way bent along the river: first the tanner",
+  "ms": 30888
+ },
+ {
+  "step": 26,
+  "kind": "text",
+  "action": "I step down off the mill track onto the gravel bar and wade into the shallows, closing on the nearest slime with my dagger held low — no sense throwing a cut from this far out.",
+  "note": "Kampfplätze clicks went nowhere, so I'm declaring the step toward Slime C in plain roleplay text instead — closing from MEDIUM to ENGAGED so Razor Cut can actually draft.",
+  "inputs": [],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [
+   "unsent"
+  ],
+  "unsent": {
+   "notice": ""
+  },
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — River Slime A · HP 50/50 · MEDIUM ACTIVE SCENE — River Slime B · HP 50/50 · MEDIUM ACTIVE SCENE — River Slime C · HP 36/36 · MEDIUM The clerk looked up from his ledger as Alaric crossed toward the door, and gave him a nod — nothing more, a busy-morning nod — before the street took him back. The gate let him out past the toll table, where a collector was arguing cheerfully with a woman over a basket of onions. Down off the bridge road, the way bent along the river: first the tanner",
+  "ms": 6545
+ },
+ {
+  "step": 28,
+  "kind": "text",
+  "action": "I step down off the mill track onto the gravel bar and wade into the shallows, closing on the nearest slime with my dagger held low — no sense throwing a cut from this far out.",
+  "note": "",
+  "inputs": [],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [
+   "unsent"
+  ],
+  "unsent": {
+   "notice": ""
+  },
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — River Slime A · HP 50/50 · MEDIUM ACTIVE SCENE — River Slime B · HP 50/50 · MEDIUM ACTIVE SCENE — River Slime C · HP 36/36 · MEDIUM The clerk looked up from his ledger as Alaric crossed toward the door, and gave him a nod — nothing more, a busy-morning nod — before the street took him back. The gate let him out past the toll table, where a collector was arguing cheerfully with a woman over a basket of onions. Down off the bridge road, the way bent along the river: first the tanner",
+  "ms": 6894
+ },
+ {
+  "step": 32,
+  "kind": "text",
+  "action": "I step down off the mill track onto the gravel bar and wade into the shallows, closing on the nearest slime with my dagger held low — no sense throwing a cut from this far out.",
+  "note": "The draft failed because no movement was declared. Sending the step-closer move as plain roleplay so the game registers the approach; once the move is on the board I'll draft Razor Cut against Slime C and confirm it.",
+  "inputs": [],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [
+   "unsent"
+  ],
+  "unsent": {
+   "notice": ""
+  },
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — River Slime A · HP 50/50 · MEDIUM ACTIVE SCENE — River Slime B · HP 50/50 · MEDIUM ACTIVE SCENE — River Slime C · HP 36/36 · MEDIUM The clerk looked up from his ledger as Alaric crossed toward the door, and gave him a nod — nothing more, a busy-morning nod — before the street took him back. The gate let him out past the toll table, where a collector was arguing cheerfully with a woman over a basket of onions. Down off the bridge road, the way bent along the river: first the tanner",
+  "ms": 5863
+ },
+ {
+  "step": 34,
+  "kind": "text",
+  "action": "I step down off the mill track onto the gravel bar and wade into the shallows, closing on the nearest slime with my dagger held low — no sense throwing a cut from this far out.",
+  "note": "Draft is cleared now, so I'm sending the approach as plain roleplay first. Once the move registers and I'm in reach of a slime, I'll draft Razor Cut against it and confirm with Aktion senden.",
+  "inputs": [
+   {
+    "mes": "I step down off the mill track onto the gravel bar and wade into the shallows, closing on the nearest slime with my dagger held low — no sense throwing a cut from this far out.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"move\",\"dir\":\"closer\",\"target\":\"mon.creek_slimes_1\",\"sprint\":null,\"quote\":\"I step down off the mill track onto the gravel bar and wade into the shallows, closing on the nearest slime with my dagger held low\"}]}"
+  ],
+  "cmds": [
+   "move:resolved:"
+  ],
+  "roles": "player,player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted scene.position cmd.resolved pulse.rolled outcome.recorded memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MOVED — River Slime A MEDIUM → SHORT The water took him to the knee and held cold. Gravel rolled under his boots, slick with a film of brown, and each step pushed a slow bow-wave ahead of him across the shallows. The foam patches lay scattered along the slack channel, and the nearest one — the size of a man's chest, sitting low in the water like a wet stone — did not shift as he came. Up close it was easier to see what it was. The body was not foam at all but a single drop gone large, grey as ri",
+  "ms": 23576
+ },
+ {
+  "step": 40,
+  "kind": "text",
+  "action": "I shift my footing on the gravel ridge and close the last two strides, coming up right beside the drifting slime — close enough to strike — then brace and slash across its grey bulk with my dagger.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I shift my footing on the gravel ridge and close the last two strides, coming up right beside the drifting slime — close enough to strike — then brace and slash across its grey bulk with my dagger.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"move\",\"dir\":\"closer\",\"target\":\"mon.creek_slimes_1\",\"sprint\":null,\"quote\":\"I shift my footing on the gravel ridge and close the last two strides, coming up right beside the drifting slime — close enough to strike\"},{\"seq\":2,\"type\":\"use_skill\",\"skill\":null,\"target\":\"mon.creek_slimes_1\",\"quote\":\"then brace and slash across its grey bulk with my dagger\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan",
+  "flags": [],
+  "unsent": null,
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CLARIFY] Which skill does Alaric use for \"then brace and slash across its grey bulk with my dagger\"? (names brace) Options: Basic Attack · Razor Cut · Piercing Thrust Nothing was spent or rolled; answer and send your message again.",
+  "ms": 9665
+ },
+ {
+  "step": 44,
+  "kind": "text",
+  "action": "Razor Cut. I shift my footing on the gravel ridge and close the last two strides, coming up right beside the drifting slime — close enough to strike — then brace and slash across its grey bulk with my dagger, a wide Razor Cut.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Razor Cut. I shift my footing on the gravel ridge and close the last two strides, coming up right beside the drifting slime — close enough to strike — then brace and slash across its grey bulk with my dagger, a wide Razor Cut.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"move\",\"dir\":\"closer\",\"target\":\"mon.creek_slimes_1\",\"sprint\":null,\"quote\":\"I shift my footing on the gravel ridge and close the last two strides, coming up right beside the drifting slime — close enough to strike\"},{\"seq\":2,\"type\":\"use_skill\",\"skill\":\"rogue.razor_cut\",\"target\":\"mon.creek_slimes_1\",\"quote\":\"then brace and slash across its grey bulk with my dagger, a wide Razor Cut\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun scene.position×2 encounter.started scene.awareness resource.changed×2 outcome.recorded extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "COMBAT START Initiative: Alaric 9 · River Slime A 4 → Turn order: Alaric › River Slime A — Round 1 — Alaric: moves closer (0 → 1) Alaric: Razor Cut → River Slime A · STA 100 - 5 = 95 19 damage → River Slime A HP 50 - 19 = 31 River Slime A: Corroding touch → Alaric 9 damage → Alaric HP 80 - 9 = 71 Alaric's attacks vs River Slime A: Basic Attack 15–18 · Razor Cut 18–22 · Piercing Thrust 24–29 damage Two strides through knee-deep water and he stood beside it. The slime's grey flank shivered at the ",
+  "ms": 30764
+ },
+ {
+  "step": 47,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is set: Piercing Thrust at the wounded slime, 9 STA, ENGAGED range confirmed. Sending it — hoping the 24–29 damage finishes Slime A before it can touch my arm again.",
+  "inputs": [
+   {
+    "mes": "I try Piercing Thrust on River Slime A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R2: Alaric Piercing Thrust -> River Slime A 25 (STA 95->86) · Alaric -9 HP Alaric 62/80 HP · MP 60/60 · STA 86/100 — foes: River Slime A 6/50 Every step: the stage, Zugbilanz.",
+  "ms": 13884
+ },
+ {
+  "step": 49,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I go for River Slime A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed entity.status fact.asserted knowledge.gained×3 xp.changed level.up skill.progress×3 growth.noted career.recorded encounter.ended entity.updated×3 memory.recorded object.created outcome.recorded time.advanced object.marked",
+  "coin": "",
+  "quest": "",
+  "reply": "The dagger came down through the knot before the thing could surge again. Alaric twisted the blade and dragged it free, and the slime's shape lost its grip on itself — the whole quivering mass sagged, split, and slid apart into the shallows in threads of grey scum. The current took it. Water still bit cold at his calves, and his seared forearm throbbed where the torn skin of the thing had fed, but Miller's Run was his alone. [SYSTEM // COMBAT — local round, short commentary] R3: Alaric Basic Att",
+  "ms": 14814
+ },
+ {
+  "step": 58,
+  "kind": "text",
+  "action": "I wring out my bootlaces, strap the dagger properly, and take the towpath back toward Ashbridge. The slime gel sloshes in its little jar — two doses of F-rank goo, but proof is proof. First the Guild counter, then a shop: sell what I don't need, buy something that'll hold a stitch, and pay for a hot meal and a bed. My forearm could use both.",
+  "note": "Advancing the queued trip to the Guild hall to turn in the slime contract, then shopping.",
+  "inputs": [
+   {
+    "mes": "I wring out my bootlaces, strap the dagger properly, and take the towpath back toward Ashbridge. The slime gel sloshes in its little jar — two doses of F-rank goo, but proof is proof. First the Guild counter, then a shop: sell what I don't need, buy something that'll hold a stitch, and pay for a hot meal and a bed. My forearm could use both.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded delta.rejected entity.updated×2 scene.moved scene.entered time.advanced resource.changed quest.ready memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "STA 81 + 9 = 90/100 · travel Warenangebot (5) The end, when it came, was quick. He drove the dagger through the torn flank and into the dark knot, and the whole grey bulk slackened at once — went from something that held itself round to something that only drifted, thinning into the current in slow rags. He stood in the cold water a moment longer with his breath going hard, watching the channel, but the other patches down the slack kept their distance and their slow drift, and nothing else turne",
+  "ms": 43519
+ },
+ {
+  "step": 60,
+  "kind": "hud",
+  "action": "Abgeben · 30 Gold",
+  "note": "Handing in the slime gel for 30 gold and 115 XP — then it's off to shop, sell, and buy a meal and a bed.",
+  "inputs": [
+   {
+    "mes": "I hand in the contract: A river slime in Ashbridge March.",
+    "typed": "quest.turn_in"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.turn_in:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked coin.changed transaction.completed xp.changed quest.status fact.asserted knowledge.gained cmd.resolved pulse.rolled object.marked outcome.recorded",
+  "coin": "30 Guild payout: A river slime in Ashbridge March",
+  "quest": "a_river_slime_in_ashbridge_march:active>completed",
+  "reply": "[SYSTEM // GILDE] Abgegeben · A river slime in Ashbridge March · 30 Gold · 115 XP",
+  "ms": 12670
+ },
+ {
+  "step": 64,
+  "kind": "hud",
+  "action": "Gebot erfragen",
+  "note": "Basket already holds both jars of slime gel — asking the Clerk for his bid before I commit to selling.",
+  "inputs": [
+   {
+    "mes": "I ask Clerk for a bid on 2 × F-Rank River Slime Gel. The goods stay mine until I accept.",
+    "typed": "trade.ask"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "trade:pending:no_price"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted decision.opened cmd.resolved outcome.recorded delta.rejected×2 note offer.created fact.asserted×2 decision.closed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe PREISSCHILD — the clerk kauft 2 F-Rank River Slime Gel · 4 Gold (erzählt: 10 Gold; es gilt der Engine-Preis) The paper changed hands, the clerk slit its seal with a thumbnail and matched it against the ledger, and the settlement went across the counter in counted coins — thirty gold for the March job, pushed over in two stacks with one finger squaring their edge",
+  "ms": 22543
+ },
+ {
+  "step": 66,
+  "kind": "hud",
+  "action": "Verkaufen · 4 Gold",
+  "note": "The engine price is 4 gold for the pair — the clerk's spoken 10 doesn't count, so I won't fight it over six coins. Bag shows 60, not the 90 I thought I had; I'll watch the ledger after this sale and recheck before I buy anything.",
+  "inputs": [
+   {
+    "mes": "I sell 2 × F-Rank River Slime Gel to Clerk for 4 gold in total.",
+    "typed": "trade.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "offer.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted object.moved coin.changed transaction.completed offer.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "4 sold F-Rank River Slime Gel ×2",
+  "quest": "",
+  "reply": "[SYSTEM // HANDEL] Verkauft · 2 × F-Rank River Slime Gel +4 Gold · Beutel 64 Gold",
+  "ms": 12808
+ },
+ {
+  "step": 69,
+  "kind": "hud",
+  "action": "Sortiment erfragen",
+  "note": "Confirming the price inquiry — I want to see the clerk's stock before deciding what gear to buy with my 64 gold.",
+  "inputs": [
+   {
+    "mes": "I ask Clerk what wares and prices are available.",
+    "typed": "trade.ask"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "other:resolved:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded entity.created×2 scene.entered fact.asserted×3 entity.updated delta.rejected offer.created place.created place.updated time.advanced knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "PREISSCHILD — the stockwoman · Healing Draught, small · 24 Gold (erzählt: 8 Gold; es gilt der Engine-Preis) Warenangebot (5) \"For the pair,\" the clerk said, and then, thumbing back a page in the broker's roll, \"— four. Fixed rate, my mistake; the twelve is per measure in Blackgate, not here.\" He counted out four coins and pushed them across, and the jar went onto the shelf behind him with the other brokered goods. \"Sold, then. Anything else?\" He took the question about wares with a shrug and tip",
+  "ms": 50763
+ },
+ {
+  "step": 70,
+  "kind": "text",
+  "action": "I take the Burn and Blight Salve for my arm, a waxed pack of Trail Rations, the Whetstone and Oil, and a Rushlight Bundle — 7 gold all told — and ask the stockwoman to walk me through how the salve is meant to be worked into a scorch-mark while she wraps it.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I take the Burn and Blight Salve for my arm, a waxed pack of Trail Rations, the Whetstone and Oil, and a Rushlight Bundle — 7 gold all told — and ask the stockwoman to walk me through how the salve is meant to be worked into a scorch-mark while she wraps it.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"trade\",\"line\":\"offer.t32.4/l2\",\"with\":\"npc.guild_stockwoman_ashbridge\",\"what\":\"Burn and Blight Salve\",\"side\":\"buy\",\"qty\":null,\"alt\":[],\"limit\":null,\"quote\":\"I take the Burn and Blight Salve for my arm\"},{\"seq\":2,\"type\":\"trade\",\"line\":\"offer.t32.4/l4\",\"with\":\"npc.guild_stockwoman_ashbridge\",\"what\":\"Trail Rations, waxed pack\",\"side\":\"buy\",\"qty\":null,\"alt\":[],\"limit\":null,\"quote\":\"a waxed pack of Trail Rations\"},{\"seq\":3,\"type\":\"trade\",\"line\":\"offer.t32.4/l3\",\"with\":\"npc.guild_stockwoman_ashbridge\",\"what\":\"Whetstone and Oil\",\"side\":\"buy\",\"qty\":null,\"alt\":[],\"limit\":null,\"quote\":\"the Whetstone and Oil\"},{\"seq\":4,\"type\":\"trade\",\"line\":\"offer.t32.4/l5\",\"with\":\"npc.guild_stockwoman_ashbridge\",\"what\":\"Rushlight Bundle\",\"side\":\"buy\",\"qty\":null,\"alt\":[],\"limit\":null,\"quote\":\"a Rushlight Bundle — 7 gold all told\"}]}"
+  ],
+  "cmds": [
+   "trade:resolved:",
+   "trade:resolved:",
+   "trade:resolved:",
+   "trade:resolved:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted transaction.completed coin.changed object.created×4 offer.closed cmd.resolved×4 pulse.rolled outcome.recorded fact.asserted time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "-7 Burn and Blight Salve, Trail Rations, waxed pack, Whetstone and Oil, Rushlight Bundle",
+  "quest": "",
+  "reply": "PURCHASE COMPLETE · -7 gold · Burn and Blight Salve, Trail Rations, waxed pack, Whetstone and Oil, Rushlight Bundle COIN: 64 → 57 gold The coins crossed the back counter one by one as she named them — \"three, two, one, one\" — and she laid the goods out beside them while he counted the rest: a squat clay pot of the salve, the waxed ration pack, the whetstone in its twist of oilcloth, five rushlights tied with string. \"Salve first, then.\" She wiped her hands on her apron and came round the counter",
+  "ms": 47528
+ },
+ {
+  "step": 73,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "The Chief bounty pays 145 — that would triple my purse and outfit the stall dream nicely. Accepting it, then closing the book to find a meal and a bed before I go poking at any warrens.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: The Palisade Chief.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained×2 cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "the_palisade_chief:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · The Palisade Chief",
+  "ms": 16054
+ },
+ {
+  "step": 79,
+  "kind": "hud",
+  "action": "Rast beginnen",
+  "note": "Starting the rest until morning — full HP before the warrens, and the salve gets its second coat at dawn.",
+  "inputs": [
+   {
+    "mes": "#rest until morning",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "activity:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled time.advanced resource.changed×2 cmd.resolved outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // REST] Rast bis zum Morgen (1254 Minuten) · jetzt Tag 2, 08:00 · erholt: HP 62→85/85, STA 90→100/100 World — Day 2, 08:00 · Ashbridge · Adventurers' Guild hall · 2 present",
+  "ms": 26932
+ },
+ {
+  "step": 83,
+  "kind": "hud",
+  "action": "Kaufen · 24 Gold",
+  "note": "Confirming the basket — one small draught at 24 G, leaving me 33 gold. After that I'll check if she buys anything of mine and pay for a meal.",
+  "inputs": [
+   {
+    "mes": "I buy 1 × Healing Draught, small from Stockwoman for 24 gold in total.",
+    "typed": "trade.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "offer.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted transaction.completed coin.changed object.created offer.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-24 Healing Draught, small",
+  "quest": "",
+  "reply": "[SYSTEM // HANDEL] Gekauft · 1 × Healing Draught, small −24 Gold · Beutel 33 Gold",
+  "ms": 21753
+ }
+]

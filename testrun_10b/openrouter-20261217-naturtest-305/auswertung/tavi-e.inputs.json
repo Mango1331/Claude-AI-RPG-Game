@@ -1,0 +1,797 @@
+[
+ {
+  "step": 2,
+  "kind": "hud",
+  "action": "Rogue wählen",
+  "note": "Rogue is pre-selected and the look suits Tavi fine — confirming with Rogue wählen.",
+  "inputs": [
+   {
+    "mes": "Rogue",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: ROGUE — favored AGI +1, PER +1 · Basic Attack granted (P1) STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Max HP 80 | Max MP 60 | Max STA 100 | Initiative 9 Choose exactly 2 Skills from the Rogue Base Pool (for example \"Razor Cut + Piercing Thrust\"): - Razor Cut [Offensive] | Cost 5 STA | Range ENGAGED | Raw = 6 + AGI × 1.50 + ATK | Effect: none. A quick, reliable cut for little Stamina. - Piercing Thrust [Offensive] | Cost 9 STA | Range",
+  "ms": 3965
+ },
+ {
+  "step": 5,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "Piercing Thrust + Evasive Step already selected — a solid poke-and-slip kit for Tavi. Confirming.",
+  "inputs": [
+   {
+    "mes": "Piercing Thrust + Evasive Step",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Piercing Thrust (P1), Evasive Step (P1) STARTER GEAR EQUIPPED: Starter Dagger [F] (ATK 10), Starter Light Armor [F] (DEF 2, MDEF 3) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Rogue HP 80/80 | MP 60/60 | STA 100/100 STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Free Stat Points 0 ATK 10 | MATK 0 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 9 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equip",
+  "ms": 3166
+ },
+ {
+  "step": 6,
+  "kind": "text",
+  "action": "Alaric crests the low rise and pauses on the verge, letting the morning wind decide nothing in particular while he looks the town over. Glassmere. He counts chimneys, notes which roads bend toward the water and which just pretend to, and files away the small truth that the main gate has two guards but only one of them is actually watching the road.\n\nHe gives his dagger hilt a pat — more habit than worry — and strolls toward the gate at the pace of a man with nowhere urgent to be, which is exactly the pace that gets you everywhere. Once through, he'll do what he always does in a new place: find the notice board, then the tavern nearest it, then listen to which version of this town the locals tell before breakfast.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Alaric crests the low rise and pauses on the verge, letting the morning wind decide nothing in particular while he looks the town over. Glassmere. He counts chimneys, notes which roads bend toward the water and which just pretend to, and files away the small truth that the main gate has two guards but only one of them is actually watching the road.\n\nHe gives his dagger hilt a pat — more habit than",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.glassmere\",\"relation\":\"enter\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"quote\":\"strolls toward the gate at the pace of a man with nowhere urgent to be\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved place.created×14 place.updated×3 time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The road down from the verge was packed dirt and old cart ruts, and the morning smelled of the lake before the lake showed itself: cold water, cut timber, the faint vinegar tang of a tannery somewhere east of the walls. A shepherd's dogs trotted past him with a bleating flock pressed up against their flanks, and the lead ewe gave Alaric a long, incurious look as she went by. The gate was older than the town's money. Its stones had been repointed so many times the arch looked like a wall of misma",
+  "ms": 24261
+ },
+ {
+  "step": 9,
+  "kind": "text",
+  "action": "Alaric crosses the square, gives the dead fountain a friendly pat as one greets a colleague, and steps up to the green Guild door. He pushes inside, letting his eyes adjust, and makes his way to the notice board to read what's posted — every scrap, top to bottom, the way a man who collects versions of the same story reads a board.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Alaric crosses the square, gives the dead fountain a friendly pat as one greets a colleague, and steps up to the green Guild door. He pushes inside, letting his eyes adjust, and makes his way to the notice board to read what's posted — every scrap, top to bottom, the way a man who collects versions of the same story reads a board.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.glassmere.guild_hall\",\"relation\":\"enter\",\"quote\":\"crosses the square … steps up to the green Guild door. He pushes inside\"},{\"seq\":2,\"type\":\"board.read\",\"rank\":null,\"quote\":\"makes his way to the notice board to read what's posted — every scrap, top to bottom\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.glassmere.guild_hall\",\"relation\":\"enter\",\"quote\":\"He pushes inside\"},{\"seq\":2,\"type\":\"board.read\",\"rank\":null,\"quote\":\"makes his way to the notice board to read what's posted — every scrap, top to bottom\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:",
+   "board.read:refused:board not posted"
+  ],
+  "roles": "player,plan,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 scene.moved place.updated×2 time.advanced cmd.resolved×2 pulse.rolled place.created×7 quest.created×5 anchor.established×6 board.refreshed outcome.recorded delta.rejected memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTION NOT POSSIBLE — \"makes his way to the notice board to read what's posted — every scrap,\" → board.read: board not posted The fountain took the pat without complaint, its dry basin littered with last autumn's leaves and a child's lost mitten gone grey. The green door gave on the second pull, and the hall swallowed the square's noise behind him. Morning light came through high windows and lay in long panes across a worn floor. Benches lined the walls, scarred with initials and knife-points. S",
+  "ms": 30605
+ },
+ {
+  "step": 10,
+  "kind": "hud",
+  "action": "Aushänge für heute lesen",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I read the notices on the board.",
+    "typed": "board.read"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "board.read:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted board.shown place.updated×5 cmd.resolved outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Gildenbrett · Novice · 5 Aushänge im Gildenbuch",
+  "ms": 7423
+ },
+ {
+  "step": 12,
+  "kind": "hud",
+  "action": "Gildenbrett lesen",
+  "note": "Annehmen is disabled — the notice says to register at the Guild desk first. Re-reading the board in-world should bring the desk clerk into play so I can get registered before accepting anything.",
+  "inputs": [
+   {
+    "mes": "I read the notices on the board.",
+    "typed": "board.read"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "board.read:resolved:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted board.shown cmd.resolved outcome.recorded entity.created scene.entered scene.tactical fact.asserted quest.detailed×2 time.advanced knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The footsteps withdrew again behind the kettle door, and the hall settled to its high-window quiet. The board held five notices, and Alaric read all five the way he'd promised himself he would, seal to curling corner. The top of the board was a Guild desk's own work: a slate crow troubling a place called Slatefold, thirty gold for its end, with a warning in a clerk's neat hand that the birds came in company and the company bit. Below it, a larger sheet with a heavier seal — a bounty on something",
+  "ms": 22324
+ },
+ {
+  "step": 19,
+  "kind": "text",
+  "action": "I cross the hall to Farrier and offer a friendly nod. \"Morning. Name's Alaric — I read your notice on the board. You're the farrier headed out to the Spill House? I'd be glad to guide you there, alive and in one piece, for the four hundred seventy-five. Fair warning: I'm new to the Guild register, so if there's a clerk about who needs to sign me in first, point me their way and I'll sort the paperwork before we talk route.\"",
+  "note": "Talking to Farrier directly — the Spill House guide job is the friendliest way in, and asking him to point me at the clerk might get me registered by proxy.",
+  "inputs": [
+   {
+    "mes": "I cross the hall to Farrier and offer a friendly nod. \"Morning. Name's Alaric — I read your notice on the board. You're the farrier headed out to the Spill House? I'd be glad to guide you there, alive and in one piece, for the four hundred seventy-five. Fair warning: I'm new to the Guild register, so if there's a clerk about who needs to sign me in first, point me their way and I'll sort the paper",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the farrier\"},\"quote\":\"I cross the hall to Farrier\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded delta.rejected×2 entity.updated×2 knowledge.gained×2 scene.awareness quest.detailed fact.asserted×4 entity.created scene.entered scene.tactical time.advanced memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The man on the bench had claimed the warmest of them, near the back-room door, and he'd made himself at home in it: boots off a low stool, a horseshoe turning slowly in his fingers as if he thought better while it moved. Soot sat in the creases of his knuckles and a burn scar crossed the back of one wrist, old and smooth. He looked up at the nod and gave the same back, and then he looked longer — at the dagger, at the travel clothes, at the way Alaric stood. \"Rudolf,\" he said, and set the shoe d",
+  "ms": 46495
+ },
+ {
+  "step": 21,
+  "kind": "hud",
+  "action": "Namen an Marguerite weitergeben und Gebühr zahlen.",
+  "note": "Paying Marguerite the 20 gold to get on the register — the paperwork before the 475-gold Farrier job.",
+  "inputs": [
+   {
+    "mes": "I pay the clerk 20 gold for Guild registration and give my name.",
+    "typed": "guild.register"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "pay:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained×3 decision.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Registriert · -20 Gold · Gildenrang Novice · Power Rank F · Guild Plate",
+  "ms": 9066
+ },
+ {
+  "step": 24,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Accepting Rudolf's 475-gold Spill House escort job — I'm registered now, so let's make it official.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: A guide for the farrier · Spill House.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status entity.created scene.entered anchor.bound board.refreshed object.created fact.asserted knowledge.gained×4 cmd.resolved pulse.rolled outcome.recorded memory.recorded×2 pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "a_guide_for_the_farrier_spill_house:listed>active",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe The twenty gold had gone into the desk drawer before the kettle cooled, and Marguerite worked the rest the same way, without ceremony: a ledger line, a heavy crystal on a chain that she had him lay a hand against — it had lit a flat, unimpressed F and moved on — and then his plate, dark steel, sword and staff crossed behind the shield, his name and this hall and a ",
+  "ms": 75966
+ },
+ {
+  "step": 25,
+  "kind": "text",
+  "action": "I pocket the slip and wander over to Rudolf, keeping my voice easy. \"Noon at the carters' yard — I'll be there early. Since we've got a couple of hours, tell me now what you know of the road. And I'll trade you a rumor for it: a carter's man by the door was just muttering about the high pasture road — herders coming down early this month, and not all their beasts with them. Anything stray on that road we should know about, or is that the same bad news you were going to share anyway?\"",
+  "note": "Trading rumors with Rudolf before noon — the overheard talk about missing beasts on the high pasture road sounds like exactly the trouble we'll walk into.",
+  "inputs": [
+   {
+    "mes": "I pocket the slip and wander over to Rudolf, keeping my voice easy. \"Noon at the carters' yard — I'll be there early. Since we've got a couple of hours, tell me now what you know of the road. And I'll trade you a rumor for it: a carter's man by the door was just muttering about the high pasture road — herders coming down early this month, and not all their beasts with them. Anything stray on that ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded entity.created fact.asserted scene.position quest.detailed thread.set delta.rejected scene.left entity.updated time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Rudolf shifted along the bench to make room, which was as close to a welcome as the hall got. \"The carter's man by the door — canvas coat, basket woman?\" He'd caught the shape of it at least, low talk carrying in a stone room. \"Then we're trading the same coin back and forth, because that's the half of what the yard master told me when he sent for me. Osmund, runs the yard. He wouldn't put his own team on that road, and Osmund hauled lime through the flood year, so when a man like that buys out ",
+  "ms": 38387
+ },
+ {
+  "step": 29,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the drafted trip to Cutters' Bank — two hours to burn before noon, and I want a word with Osmund, the yard master who kept not saying 'worse.'",
+  "inputs": [
+   {
+    "mes": "I head for Cutters’ Bank.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated scene.moved place.updated time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The Guild steps let him out into a morning already at work. Smoke from a baker's oven lay along the street in a flat blue thread, and a boy with a handcart of split kindling shouted at nobody in particular until the cart wheel found the gutter and the shouting became swearing. Glassmere's lake light reached even here, off slated roofs and the polished boss of a shield slung on a passing shoulder, so that the whole street seemed to have been wiped down and set out. He went the way the clerk's dir",
+  "ms": 29926
+ },
+ {
+  "step": 30,
+  "kind": "text",
+  "action": "I follow the sound of the smithy behind the big shed — a yard master like Osmund will be where the work is, and a man who's bought out of a route will still want to know who's asking about it. I walk easy, hands loose, and when I spot the largest yard I look for the man giving orders rather than taking them, and open with something harmless about the ice trade before circling round to the high pasture road.",
+  "note": "Playing it in character — finding Osmund at the carters' yard before noon to pry out the 'worse' he wouldn't say to Rudolf.",
+  "inputs": [
+   {
+    "mes": "I follow the sound of the smithy behind the big shed — a yard master like Osmund will be where the work is, and a man who's bought out of a route will still want to know who's asking about it. I walk easy, hands loose, and when I spot the largest yard I look for the man giving orders rather than taking them, and open with something harmless about the ice trade before circling round to the high pas",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the smithy behind the big shed\"},\"quote\":\"I follow the sound of the smithy behind the big shed … I walk easy, hands loose, and when I spot the largest yard I look for the man giving orders rather than taking them\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the smithy behind the big shed\"},\"quote\":\"I follow the sound of the smithy behind the big shed\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place"
+  ],
+  "roles": "player,plan,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded place.created×2 overreach.noted entity.created×2 scene.entered×2 entity.updated×2 scene.tactical×2 fact.asserted×4 place.updated thread.set×2 knowledge.gained×2 memory.recorded×3 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "OVERREACH — the reply decided for Alaric what he had not decided (the reply took Alaric to Forge behind the big shed without a step of his); it was not applied · swipe to retell The clang behind the big shed resolved into a low-roofed forge built on posts over the shingle, its chimney smoking thin against the grey water. Two men worked it and a third counted for it: a broad smith at the anvil with his sleeves rolled to the shoulder, a striker with the sledge, and a lean older man by the doorway ",
+  "ms": 54953
+ },
+ {
+  "step": 37,
+  "kind": "text",
+  "action": "\"Busy road for a cold month, aye,\" I say to the tally-man, easy as counting slabs. \"That second man this morning — before I'm the third — what did he look like? Tall, short, armed, in a hurry? And did he head for the west gate when he went?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Busy road for a cold month, aye,\" I say to the tally-man, easy as counting slabs. \"That second man this morning — before I'm the third — what did he look like? Tall, short, armed, in a hurry? And did he head for the west gate when he went?\"",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected×2 thread.set×2 memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The tally-man's slate came down, and he gave the question the same care he gave his counts. \"Tall. Not tall the way a man grows tall — tall the way a fence post is. Grey cloak, wet to the knee, and he'd come in off the lake road, not the market side, or I'm a fishmonger. Carried nothing you could see.\" He thought a moment longer, then shook his head. \"No sword. Hands like a man who's used them, if that means anything.\" \"He asked the same as you, near enough.\" The smith set the sledge down and le",
+  "ms": 36123
+ },
+ {
+  "step": 38,
+  "kind": "text",
+  "action": "\"Somebody wanted to know who else was asking,\" I repeat, tasting that. \"Then there's a man before me and a man behind the man before me. That's a tidy little queue for one road.\" I tip my head at the tally-man. \"You've been generous twice — one more count and I'll leave your slabs alone. That somebody who was asking after askers: did you see them too, or is that just the smith's ear for gossip? And if it helps — tall fellow, grey cloak, no sword, walking north unhurried — that's a man who already knows his answer, or one who means to be met on that road rather than find it.\" I weight my pack properly on my shoulders. \"I'll take the shore track myself. If his feet left a print in the frost, frost doesn't keep secrets long.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Somebody wanted to know who else was asking,\" I repeat, tasting that. \"Then there's a man before me and a man behind the man before me. That's a tidy little queue for one road.\" I tip my head at the tally-man. \"You've been generous twice — one more count and I'll leave your slabs alone. That somebody who was asking after askers: did you see them too, or is that just the smith's ear for gossip? An",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"north along the shore track\"},\"quote\":\"I'll take the shore track myself. If his feet left a print in the frost, frost doesn't keep secrets long.\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected×2 entity.created claim.created knowledge.gained thread.set×2 quest.detailed memory.recorded×2 time.advanced pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The tally-man shook his head. \"That one I never saw. My back was to the yard and my eyes on the slabs.\" He tipped the slate toward the smith. \"His eyes, his count.\" \"Then it's mine to give.\" The smith wiped a hand down his leather apron, leaving a wet streak. \"Woman. Small, brown hooded cloak, plain as a Sunday. Came while the crews were on the second slab, stood where you're standing, and asked who else had come round asking after the Spill House road. No name, no reason, no interest in the ice",
+  "ms": 53904
+ },
+ {
+  "step": 45,
+  "kind": "text",
+  "action": "I keep to the landward side of the track, boots soft on the frozen shingle, and let the road come to me. Past the shed line, where the frost still holds, I slow and read the ground: a long stride, wet-edged, walking the waterward verge — the tall man's prints, unhurried as promised. I look for a second set crossing his: small feet, a woman's, turning back toward the market. If she doubled him, or met him, the frost will say so.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I keep to the landward side of the track, boots soft on the frozen shingle, and let the road come to me. Past the shed line, where the frost still holds, I slow and read the ground: a long stride, wet-edged, walking the waterward verge — the tall man's prints, unhurried as promised. I look for a second set crossing his: small feet, a woman's, turning back toward the market. If she doubled him, or ",
+    "typed": "go"
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.spring_hills.singing_banks.spill_house\",\"quote\":\"I keep to the landward side of the track, boots soft on the frozen shingle, and let the road come to me.\"},{\"seq\":2,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"the tall man's prints past the shed line, and any second set — small feet, a woman's — crossing his\",\"minutes\":null,\"until\":null,\"needs\":1,\"quote\":\"Past the shed line, where the frost still holds, I slow and read the ground: a long stride, wet-edged, walking the waterward verge — the tall man's prints, unhurried as promised. I look for a second set crossing his: small feet, a woman's, turning back toward the market.\"}],\"hud_binding\":{\"id\":\"bf215c1d-4459-4f31-b7d7-51b166195dd5\",\"decision\":\"use\",\"seqs\":[1]}}"
+  ],
+  "cmds": [
+   "go:authorized:",
+   "activity:authorized:"
+  ],
+  "roles": "player,player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 entity.updated×2 scene.moved place.updated×3 time.advanced×2 check.recorded cmd.resolved×2 pulse.rolled outcome.recorded delta.rejected thread.set fact.asserted memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "SEARCH — the tall man's prints past the shed line, and any second set — small feet, a wom (no roll) Spill House earned its name honestly: a long timber throat of a building straddling the outflow, water running green and fast beneath it, the lake behind it lying grey to the north. Blue cloaks stood two of them at the gauge board on the bank, hunched against the wind, watching the water and nothing else. A yard of ice sheds leaned away from the shore on the near side, barrows and sawdust and the ",
+  "ms": 66770
+ },
+ {
+  "step": 52,
+  "kind": "text",
+  "action": "One more look at the trampled patch — a man who crouches facing a pasture road is a man watching for someone on it, and the small brown hood never touched this track, so whatever she's doing, she's doing it from the market side. Not my puzzle this morning. I have a farrier waiting on a bench at the Guild hall and a job that says bring them here alive. I turn south along the shore track, past the sheds and the ringing forge, and walk back to Glassmere to collect my charge — reading the road as I go, in case anyone else's boots have opinions on it since dawn.",
+  "note": "Ground read: tall man watched the pasture fork; the woman never came this way. Now executing the already-planned journey back to the Guild hall to collect the farrier.",
+  "inputs": [
+   {
+    "mes": "One more look at the trampled patch — a man who crouches facing a pasture road is a man watching for someone on it, and the small brown hood never touched this track, so whatever she's doing, she's doing it from the market side. Not my puzzle this morning. I have a farrier waiting on a bench at the Guild hall and a job that says bring them here alive. I turn south along the shore track, past the s",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered×3 time.advanced quest.detailed thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The road south gave him back his own morning in reverse: the forge ringing fainter behind him, the sheds, the churned yard, the frost losing its shine as the sun climbed the way the tally-man said it would. The verge prints he'd read were going soft at the edges already, and no new boots had written anything on the track since dawn. A cart came up from the town with empty ice barrows and passed him without a look. Nothing else moved between Spill House and the walls. Glassmere at mid-morning was",
+  "ms": 45548
+ },
+ {
+  "step": 53,
+  "kind": "text",
+  "action": "\"Road's quiet,\" I say, unwinding my scarf. \"One set of prints worth the name — a tall man, long stride, walked the whole shore track north past the Spill House. Unhurried. He crouched once at the pasture fork and had a long look up that road, then went on. No woman's boots anywhere on the hard ground — if your carters' yard friend came this way, she did it before the frost could say so, or not at all.\"\n\nI nod at his gear roll. \"That's the truth of the road. Now you tell me the other half, because the clerk who gave me this job didn't. What beasts? What does a farrier need at the Spill House that comes with a 'take a guard and don't argue'? And what did the woman at the carters' yard see that shut her mouth? I'd rather hear it from you standing still than meet it on the track walking.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Road's quiet,\" I say, unwinding my scarf. \"One set of prints worth the name — a tall man, long stride, walked the whole shore track north past the Spill House. Unhurried. He crouched once at the pasture fork and had a long look up that road, then went on. No woman's boots anywhere on the hard ground — if your carters' yard friend came this way, she did it before the frost could say so, or not at ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded entity.created fact.asserted×2 quest.detailed delta.rejected×3 thread.set×2 memory.recorded×2 time.advanced pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Rudolf looked at the door first, then back, and lowered his voice the way men do when the hall is big enough that nobody should hear and somehow might. \"Beasts. That's the whole of what I have — her word, not mine.\" He rubbed one burn-scarred thumb along the strap of his satchel. \"I work for the carters' yard when there's work. The ice master at the Spill House sent down for me: his draft teams are throwing shoes on the shore track, frozen ruts and shingle, and they're starting the deep cut soon",
+  "ms": 54885
+ },
+ {
+  "step": 54,
+  "kind": "text",
+  "action": "\"Beasts,\" I say, and let the word sit a moment. \"Off the high ground, taking stock off the drove road, and nobody in this hall saw fit to mention it when they handed me the job.\" I glance at Marguerite's counter, then decide against spending the breath.\n\n\"Right. Here's how we walk it. We take the shore track, not the drove road — I've read it once this morning and I'd rather not read it again with you beside me. But at the pasture fork I want us to stop and look north up that road with fresh eyes, because the tall man who crouched there wasn't admiring the view. If stock is being taken between the pastures and the Spill House road, that fork is where the two roads shake hands.\"\n\nI roll my shoulders and pick up my pace toward the door. \"Two winters of shoes and frozen ruts, you said — so you know the track better than I do. Anything change on it this year that isn't beasts? New camps, new faces, someone buying hay who shouldn't? You talk as we walk. And Rudolf —\" I pause with a hand on the door \"— if anything comes at us off that high ground, you get behind me and keep behind me. That's not a guard being proud. That's a rogue being built for it.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Beasts,\" I say, and let the word sit a moment. \"Off the high ground, taking stock off the drove road, and nobody in this hall saw fit to mention it when they handed me the job.\" I glance at Marguerite's counter, then decide against spending the breath.\n\n\"Right. Here's how we walk it. We take the shore track, not the drove road — I've read it once this morning and I'd rather not read it again with",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"field\",\"act\":\"guide\",\"target\":\"npc.quest.a_guide_for_the_farrier_spill_house.bring.site\",\"quote\":\"I roll my shoulders and pick up my pace toward the door. \\\"Two winters of shoes and frozen ruts, you said — so you know the track better than I do. You talk as we walk.\\\"\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"field\",\"act\":\"guide\",\"target\":\"npc.quest.a_guide_for_the_farrier_spill_house.bring.site\",\"quote\":\"Here's how we walk it. We take the shore track, not the drove road\"},{\"seq\":2,\"type\":\"go\",\"to\":\"loc.spring_hills.singing_banks.spill_house\",\"guide\":\"npc.quest.a_guide_for_the_farrier_spill_house.bring.site\",\"needs\":1,\"quote\":\"I roll my shoulders and pick up my pace toward the door.\"}]}"
+  ],
+  "cmds": [
+   "field:resolved:",
+   "go:authorized:"
+  ],
+  "roles": "player,plan,plan,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted party.member×2 cmd.resolved×2 outcome.recorded scene.moved scene.entered time.advanced quest.objective entity.updated quest.party_work object.marked memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "FELDARBEIT — Mitnehmen · the travelling farrier WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe QUEST READY FOR TURN-IN — A guide for the farrier · Spill House · its goal is met (the engine's check) Rudolf took the door, and the cold took them both. He walked well for a man built like a forge itself, long strides eaten up without hurry, tool roll slung tight to his back. The shore track north was busier than it ",
+  "ms": 86337
+ },
+ {
+  "step": 60,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the staged 50-minute walk back to the Guild hall in Glassmere so I can turn the job in and collect the 475 gold.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Glassmere.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered time.advanced entity.updated delta.rejected memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Rudolf would not hear of walking back to the gate with him. \"You'd be pulling me off Corbet's floor the moment I've stepped on it,\" he said, already unrolling the apron across his knees where the ice master had set a stool for him by the near team. He put one burn-scarred hand out and gripped Alaric's forearm, brief and hard. \"You got me here whole. I'll shoe my horses and sleep in the bunkhouse, and Mistress Yardley can shout at me all she likes about it.\" Then the forge took him, and the first",
+  "ms": 38315
+ },
+ {
+  "step": 62,
+  "kind": "hud",
+  "action": "Abgeben · 475 Gold",
+  "note": "The turn-in card is finally open with the Abgeben button live — collecting the 475 gold from Marguerite.",
+  "inputs": [
+   {
+    "mes": "I hand in the contract: A guide for the farrier · Spill House.",
+    "typed": "quest.turn_in"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.turn_in:resolved:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked coin.changed transaction.completed xp.changed level.up×5 quest.status fact.asserted×2 knowledge.gained×2 cmd.resolved pulse.rolled outcome.recorded delta.rejected entity.created scene.entered scene.tactical thread.set×2 scene.awareness object.marked memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "475 Guild payout: A guide for the farrier · Spill House",
+  "quest": "a_guide_for_the_farrier_spill_house:active>completed",
+  "reply": "GUILD PAYOUT · +475 gold · Guild payout: A guide for the farrier · Spill House COIN: 30 → 505 gold WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe Marguerite took the slip across the counter, turned it to the light, and ran her thumb over the READY seal the way she'd check a coin for clipping. Her pen came off its rest, the ledger turned, and she wrote in two short strokes. \"Quick work,\" she said, not looking",
+  "ms": 34123
+ },
+ {
+  "step": 63,
+  "kind": "text",
+  "action": "\"Shore track, both ways,\" I say. \"And I'll take your coin for what it's worth, which is this: I never set foot on the drove road. But it runs past the pasture fork, and I looked at it twice — coming up this morning, coming down at noon — and both times it was empty its whole grey length. No beasts, no men, nothing walking it that I could see.\" I let that sit a moment. \"Two beasts short of six on a drive is a strange arithmetic, though. Did they scatter, or did something take them? Because if there's a thing on that road that lifts sheep off behind a shepherd's back, that's worth knowing before your next drive — and worth more than talk, if you want eyes on it.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Shore track, both ways,\" I say. \"And I'll take your coin for what it's worth, which is this: I never set foot on the drove road. But it runs past the pasture fork, and I looked at it twice — coming up this morning, coming down at noon — and both times it was empty its whole grey length. No beasts, no men, nothing walking it that I could see.\" I let that sit a moment. \"Two beasts short of six on a",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded fact.asserted×2 delta.rejected thread.set claim.created knowledge.gained memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The cap stopped turning. \"Taken,\" the herder said. \"Not scattered. I'd have found wool and blood and be done with it.\" He got the words out flat, one at a time, the way a man does who has said them once already to himself in the dark. \"Drove down yesterday with six, afternoon, count good at the fork and count good at the tree line. Got to the yard gate in the dark with four.\" He turned the cap once more, slower. \"Went back up this morning before the sun with the dog. Nothing on the road. No carc",
+  "ms": 47216
+ },
+ {
+  "step": 64,
+  "kind": "text",
+  "action": "\"Here's the shape of it, then,\" I say. \"You don't want to know it standing by yourself, and I don't blame you — whatever walks a road quiet enough to lift two beasts from under a dog's nose isn't something I'd care to meet alone either. So: post it proper.\" I nod at the ledger under Marguerite's pen. \"Deposit the reward, let the desk write it up, and I'll take it off the paper same as any other job. That way the Guild's standing behind us both, and you're not trusting a stranger's handshake on a floor you've never seen me sweep.\"\n\nI lean a hip against the counter. \"Now the parts that matter. When's your next drive — tomorrow morning, or does the deep cut wait on nobody? And where exactly did the count go wrong? You said good at the fork, good at the tree line, short at the yard gate — so it happened in the dark stretch below the tree line, on the road, with you walking and nothing on the verge but frost. Two beasts, no blood, no drag, and a dog that wouldn't smell it.\" I shake my head slow. \"I've known roads to eat a straggler. I've never known one to eat two and lick the ground clean after.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Here's the shape of it, then,\" I say. \"You don't want to know it standing by yourself, and I don't blame you — whatever walks a road quiet enough to lift two beasts from under a dog's nose isn't something I'd care to meet alone either. So: post it proper.\" I nod at the ledger under Marguerite's pen. \"Deposit the reward, let the desk write it up, and I'll take it off the paper same as any other jo",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe The herder looked at the counter between them for a while, the way a man rereads a sum that won't come right. \"Aye. Below the tree line. That's the truth of it, though I've tried to make it otherwise in my head.\" He said it to the wood, not to Alaric. \"I had a hand on the last ewe's back when we passed under the branches. Counted her through with my fingers on her ",
+  "ms": 91681
+ },
+ {
+  "step": 66,
+  "kind": "hud",
+  "action": "Gildenbrett lesen",
+  "note": "The card open is the slate crow, not what I want — Huw's guard job should be fresh on the paper. Reading the board again to pull the new listing.",
+  "inputs": [
+   {
+    "mes": "I read the notices on the board.",
+    "typed": "board.read"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "board.read:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created board.shown cmd.resolved outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Gildenbrett · Novice · 4 Aushänge im Gildenbuch",
+  "ms": 15523
+ },
+ {
+  "step": 68,
+  "kind": "hud",
+  "action": "Gildenbrett lesen",
+  "note": "Huw's guard job isn't on the board yet — just the four old notices. Re-reading the board to pull the fresh listing now that Marguerite's posted it.",
+  "inputs": [
+   {
+    "mes": "I read the notices on the board.",
+    "typed": "board.read"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "board.read:resolved:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted board.shown cmd.resolved outcome.recorded entity.updated thread.set time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The board held the same four papers it had held that morning. The Spill House notice was gone from its nail — a clean rectangle of less-faded cork where it had hung — and the rest sat where they'd sat: the crow bounty for Slatefold with its sketch of a bird wedging itself under a split tablet; the Guild's own paper on the Glimmer Queen, written out in a clerk's hand with the grotto's level named plain; and the naturalist's two requests, side by side, the same looping script on both, Moult Shelf ",
+  "ms": 53280
+ },
+ {
+  "step": 73,
+  "kind": "text",
+  "action": "\"First light suits me,\" I tell Huw, leaning an elbow on the counter's edge. \"But tell me about the drove before I sign anything — how many beasts, which road you're taking, and what's been rattling them? A man doesn't hire a rogue for a walk in the hills unless something's been spooking the flock.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"First light suits me,\" I tell Huw, leaning an elbow on the counter's edge. \"But tell me about the drove before I sign anything — how many beasts, which road you're taking, and what's been rattling them? A man doesn't hire a rogue for a walk in the hills unless something's been spooking the flock.\"",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected place.created place.updated memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the report broke off at the length limit; the engine's results of this turn stand · Erneut übernehmen · swipe Huw took the question like a man handed something heavier than he'd expected, and considered it before answering. \"Six tomorrow. Same as yesterday — six is what the yard wants and six is what I bring.\" He worked the cap's brim between thumb and finger. \"The road's the drove, the whole grey length of it, gate to yard. The",
+  "ms": 62860
+ },
+ {
+  "step": 75,
+  "kind": "hud",
+  "action": "Gildenbrett lesen",
+  "note": "Marguerite just pinned Huw's slip, but the board list still shows the old four — I'll re-read the corkboard to refresh it, then accept the drove job properly.",
+  "inputs": [
+   {
+    "mes": "I read the notices on the board.",
+    "typed": "board.read"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "board.read:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted board.shown cmd.resolved outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Gildenbrett · Novice · 4 Aushänge im Gildenbuch",
+  "ms": 24233
+ },
+ {
+  "step": 83,
+  "kind": "text",
+  "action": "\"Then the paper's mine,\" I say, and tap the counter where the slip sat before Marguerite pinned it up. \"Two hundred for a day's walk with six sheep and a dog that knows the road — and worth every copper if it turns out something on that stretch doesn't care about sheep, because that's the part I'm actually being hired to look at. First light at the drove gate, up past the fork. I'll be there before you, I expect — I like to see a road before a flock does.\" I glance at the window, the grey afternoon light beyond it. \"One thing more before I let you get your supper, Huw. This yard that wants six beasts — do they count heads at the gate, or do they just count what walks in? Because if something takes a sheep off this drove the way it took four off you yesterday, I'd rather know now whether the loss lands on your back or mine.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Then the paper's mine,\" I say, and tap the counter where the slip sat before Marguerite pinned it up. \"Two hundred for a day's walk with six sheep and a dog that knows the road — and worth every copper if it turns out something on that stretch doesn't care about sheep, because that's the part I'm actually being hired to look at. First light at the drove gate, up past the fork. I'll be there befor",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"quest.accept\",\"quest\":null,\"quote\":\"Then the paper's mine\"},{\"seq\":2,\"type\":\"intent.set\",\"goal\":\"be at the drove gate at first light for the drove\",\"to\":\"loc.glassmere.the_drove_gate\",\"quote\":\"First light at the drove gate, up past the fork. I'll be there before you, I expect\"}]}"
+  ],
+  "cmds": [
+   "quest.accept:clarify:which contract?",
+   "intent.set:resolved:"
+  ],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set cmd.resolved×2 pulse.rolled outcome.recorded delta.rejected entity.updated object.created memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTION NEEDS CLARIFICATION — \"Then the paper's mine\" → quest.accept: which contract? QUESTION — which one does he take: A slate crow in Slatefold or The Glimmer Queen or A living specimen · Moult Shelf or A living specimen · False Moon? (only this step waits; the rest of the message was taken) WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe Huw took that one slower than the others, and his eyes went to th",
+  "ms": 97654
+ },
+ {
+  "step": 88,
+  "kind": "hud",
+  "action": "Gildenbrett lesen",
+  "note": "The board still lists only the four old notices — Huw's drove job hasn't loaded. Re-reading the board through the control to see if the fifth notice is there now, since that's the only paper I actually want.",
+  "inputs": [
+   {
+    "mes": "I read the notices on the board.",
+    "typed": "board.read"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "board.read:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted board.shown cmd.resolved outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Gildenbrett · Novice · 4 Aushänge im Gildenbuch",
+  "ms": 29851
+ },
+ {
+  "step": 92,
+  "kind": "text",
+  "action": "\"Huw Swale's drove job,\" I say, and put my finger flat on the counter so there's no mistaking it. \"The wet-ink one. Write me on the roll for that, Marguerite — Tavi, walking flock for Huw Swale, six head to Spill House yard, two hundred gold, losses on the road fall to me as agreed. The crow and the Glimmer Queen can sit for the next blade through the door. Let's see this one done properly.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Huw Swale's drove job,\" I say, and put my finger flat on the counter so there's no mistaking it. \"The wet-ink one. Write me on the roll for that, Marguerite — Tavi, walking flock for Huw Swale, six head to Spill House yard, two hundred gold, losses on the road fall to me as agreed. The crow and the Glimmer Queen can sit for the next blade through the door. Let's see this one done properly.\"",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"quest.accept\",\"quest\":{\"new\":\"Huw Swale's drove job\"},\"quote\":\"\\\"Huw Swale's drove job,\\\" I say, and put my finger flat on the counter so there's no mistaking it. \\\"The wet-ink one. Write me on the roll for that, Marguerite — Tavi, walking flock for Huw Swale, six head to Spill House yard, two hundred gold, losses on the road fall to me as agreed.\"}]}"
+  ],
+  "cmds": [
+   "quest.accept:refused:no such contract"
+  ],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved outcome.recorded delta.rejected entity.created fact.asserted memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTION NOT POSSIBLE — \"\"Huw Swale's drove job,\" I say, and put my finger flat on the counter \" → quest.accept: no such contract WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe Marguerite's pen stayed where it was, balanced across the inkwell. \"Then I've made a hash of it,\" she said, \"and it's my hash to own.\" She got up, took the slip back off the nail, and laid it flat on the counter between them, turning it",
+  "ms": 82629
+ },
+ {
+  "step": 95,
+  "kind": "text",
+  "action": "\"Then it's between us, Huw,\" I say, and put out my hand. \"Your coin, your terms, no roll, no stamp. Two hundred at the gate when the flock's yarded at Spill House, losses on the road fall to me. I've walked worse roads for worse men. Show me which of the six head favours a knife, and which favour a quiet voice, and we'll leave when the light suits you — not when the warden's kettle boils.\" I glance at Marguerite once, so she knows the choice was made in front of her, not behind her back. \"No slight meant to your rule, clerk. His neck's buying mine, so it's his say, like he told you.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Then it's between us, Huw,\" I say, and put out my hand. \"Your coin, your terms, no roll, no stamp. Two hundred at the gate when the flock's yarded at Spill House, losses on the road fall to me. I've walked worse roads for worse men. Show me which of the six head favours a knife, and which favour a quiet voice, and we'll leave when the light suits you — not when the warden's kettle boils.\" I glanc",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"party\",\"act\":\"offer\",\"who\":\"npc.herder_drove_road\",\"agreement\":null,\"quest\":null,\"combat\":null,\"share\":null,\"amount\":200,\"quote\":\"Then it's between us, Huw,\\\" I say, and put out my hand. \\\"Your coin, your terms, no roll, no stamp. Two hundred at the gate when the flock's yarded at Spill House, losses on the road fall to me\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan",
+  "flags": [],
+  "unsent": null,
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // PARTY] CLARIFY — Quote the specific voluntary offer.",
+  "ms": 16454
+ },
+ {
+  "step": 96,
+  "kind": "text",
+  "action": "You're asking me to quote the offer on the table, so here it is, Huw's own words: \"Coin of my own, a handshake at the gate, two hundred all the same — no stamp, no roll, no Guild standing behind it if it goes wrong. Or we wait for the warden and drive at midday, and lose the light.\" That's the voluntary offer, made plain and in front of the clerk. I take the first half of it — the handshake, the two hundred, no stamp. My answer stands as I said it: hand out, terms his, losses on the road mine, leaving when the light suits him.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "You're asking me to quote the offer on the table, so here it is, Huw's own words: \"Coin of my own, a handshake at the gate, two hundred all the same — no stamp, no roll, no Guild standing behind it if it goes wrong. Or we wait for the warden and drive at midday, and lose the light.\" That's the voluntary offer, made plain and in front of the clerk. I take the first half of it — the handshake, the t",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"party\",\"act\":\"offer\",\"who\":\"npc.herder_drove_road\",\"loot\":null,\"goods\":null,\"claim\":null,\"due\":null,\"priority\":null,\"target\":null,\"agreement\":null,\"quest\":null,\"combat\":null,\"share\":null,\"amount\":200,\"money\":null,\"quote\":\"I take the first half of it — the handshake, the two hundred, no stamp. My answer stands as I said it: hand out, terms his, losses on the road mine, leaving when the light suits him.\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan",
+  "flags": [],
+  "unsent": null,
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // PARTY] CLARIFY — Quote the specific voluntary offer.",
+  "ms": 19701
+ }
+]

@@ -1,0 +1,28 @@
+[
+ {
+  "step": 25,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   1642
+  ],
+  "panel": "The first skeleton's fist came down like a falling beam, and Alaric's knees buckled under it. Its companion swung before he could find his footing, bone rattlin",
+  "ms": 25325,
+  "calls": 1,
+  "tokens": 612,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 28,
+  "voice": "C_erzaehlt",
+  "comment": false,
+  "commentMs": [],
+  "panel": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\n— Round 2 —\nAlaric: flees — held i",
+  "ms": 25801,
+  "calls": 2,
+  "tokens": 26333,
+  "ended": true,
+  "pcDead": true
+ }
+]

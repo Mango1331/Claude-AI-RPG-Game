@@ -1,0 +1,24 @@
+start 2026-12-17T12:19:14Z live ivo-a Ivo sb=
+step 1
+step 2
+step 3
+step 4
+step 5
+step 6
+step 7
+step 8
+step 9
+step 10
+step 11
+step 12
+step 13
+step 14
+step 15
+step 16
+step 17
+step 18
+step 19
+{"step":19,"totals":{"calls":26,"tokens":144041,"usd":0.00759289},"roles":["player","plan"],"failed":true}
+diagnostic incomplete provider response or missing usage [length]
+live run stopped (provider or billing). Check the last checkpoint and outstanding reservations before resuming.
+exit 1 2026-12-17T12:23:01Z

@@ -1,0 +1,143 @@
+{
+ "file": "rec/tavi-d.gz",
+ "campaign": {
+  "id": "37565acc-237f-4004-8674-0effc954bbb8",
+  "person": "Tavi",
+  "seed": 71047,
+  "city": "Ashbridge",
+  "demo": false,
+  "brief": "This is a long evening session with plenty of time. Keep playing as long as the adventure holds you; rest, change plans or follow side paths as you like, but do not end the session early."
+ },
+ "complete": false,
+ "steps": 62,
+ "inputs": 15,
+ "inputEntries": 15,
+ "hud": 9,
+ "text": 6,
+ "unsent": 0,
+ "localSteps": 53,
+ "pcDead": false,
+ "level": 2,
+ "xp": 130,
+ "gold": 46,
+ "hp": 48,
+ "cls": "rogue",
+ "status": "alive",
+ "skills": [
+  "rogue.basic_attack",
+  "rogue.piercing_thrust",
+  "rogue.evasive_step"
+ ],
+ "equipment": {
+  "clothing": "simple_travelers_clothes",
+  "weapon": "starter_dagger_r2",
+  "armor": "starter_light_armor"
+ },
+ "inventory": {
+  "small_pouch": 1,
+  "obj.t7.hot_pork_slice_and_a_flat_cake": 1,
+  "obj.t15.the_pair_of_beasts_as_they_hang_meat_and_all": 1,
+  "obj.loot.grinder.hide.f": 1,
+  "obj.loot.grinder.tusk.f": 2
+ },
+ "party": [],
+ "guild": null,
+ "extractFailed": 0,
+ "deltaRejected": 5,
+ "questStatus": [],
+ "combatInputs": 3,
+ "voices": {
+  "A_mechanisch": 2,
+  "B_kommentar": 1
+ },
+ "eventTypes": {
+  "campaign.started": 1,
+  "turn.begun": 13,
+  "creation.class_selected": 1,
+  "outcome.recorded": 13,
+  "creation.completed": 1,
+  "cmd.interpreted": 8,
+  "cmd.resolved": 11,
+  "pulse.rolled": 6,
+  "scene.moved": 3,
+  "place.created": 19,
+  "place.updated": 5,
+  "time.advanced": 8,
+  "entity.created": 5,
+  "scene.entered": 5,
+  "fact.asserted": 11,
+  "delta.rejected": 5,
+  "thread.set": 8,
+  "scene.tactical": 1,
+  "entity.updated": 12,
+  "offer.created": 3,
+  "knowledge.gained": 5,
+  "memory.recorded": 15,
+  "pulse.outcome": 7,
+  "extract.applied": 7,
+  "transaction.completed": 2,
+  "coin.changed": 2,
+  "object.created": 5,
+  "offer.closed": 3,
+  "scene.position": 2,
+  "decision.opened": 2,
+  "decision.closed": 2,
+  "intent.set": 2,
+  "check.recorded": 1,
+  "encounter.started": 1,
+  "encounter.updated": 3,
+  "scene.awareness": 1,
+  "resource.changed": 5,
+  "entity.status": 1,
+  "xp.changed": 1,
+  "level.up": 1,
+  "skill.progress": 1,
+  "growth.noted": 1,
+  "career.recorded": 1,
+  "encounter.ended": 1,
+  "stat.assigned": 2
+ },
+ "calls": {
+  "player": {
+   "n": 64,
+   "usd": 0.009424912000000002,
+   "tokens": 180991,
+   "ms": 109551,
+   "length": 0,
+   "empty": 0
+  },
+  "plan": {
+   "n": 7,
+   "usd": 0.004654882000000001,
+   "tokens": 100204,
+   "ms": 21101,
+   "length": 0,
+   "empty": 0
+  },
+  "narrator": {
+   "n": 7,
+   "usd": 0.005599837999999999,
+   "tokens": 100606,
+   "ms": 58461,
+   "length": 0,
+   "empty": 0
+  },
+  "extract": {
+   "n": 7,
+   "usd": 0.00649838,
+   "tokens": 95820,
+   "ms": 115565,
+   "length": 0,
+   "empty": 0
+  },
+  "comment": {
+   "n": 1,
+   "usd": 0.000054592,
+   "tokens": 556,
+   "ms": 2020,
+   "length": 1,
+   "empty": 0
+  }
+ },
+ "elapsedMin": 11.38
+}

@@ -1,0 +1,16 @@
+[
+ {
+  "step": 52,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   1321
+  ],
+  "panel": "The stillness broke. Alaric's staff sang with gathered heat, and a lance of flame leapt across the water, shrieking through the cold air. It struck the waiting ",
+  "ms": 16250,
+  "calls": 1,
+  "tokens": 461,
+  "ended": true,
+  "pcDead": false
+ }
+]

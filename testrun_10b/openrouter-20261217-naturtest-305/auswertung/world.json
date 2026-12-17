@@ -1,0 +1,87 @@
+{
+ "counts": {
+  "extract.applied": 263,
+  "extract.failed": 24,
+  "delta.rejected": 208,
+  "overreach.noted": 6,
+  "memory.recorded": 395,
+  "fact.asserted": 344,
+  "knowledge.gained": 220,
+  "place.created": 414,
+  "entity.created": 180,
+  "thread.set": 140,
+  "time.advanced": 252,
+  "scene.entered": 201,
+  "quest.status": 45,
+  "level.up": 31,
+  "party.member": 3,
+  "item.sold": 0,
+  "transaction.completed": 47,
+  "cmd.expired": 0
+ },
+ "pulse": {
+  "rolled:none": 170,
+  "not:none": 69,
+  "rolled:danger": 3,
+  "rolled:trace": 8,
+  "rolled:life": 5,
+  "rolled:meeting": 6,
+  "rolled:trouble": 1,
+  "rolled:obstacle": 1,
+  "rolled:strange": 1
+ },
+ "travel": {
+  "hud": 69,
+  "text": 90
+ },
+ "rejectedTop": [
+  [
+   "ambient: scene colour: an unnamed person nothing else of the reply deals with i",
+   30
+  ],
+  [
+   "schema: #: incomplete object (the line breaks off inside it)",
+   16
+  ],
+  [
+   "thread_change: only a listed open request or plan changes (by its id)",
+   12
+  ],
+  [
+   "guild_canon: the Guild's fees and payouts are the engine's canon, not a fact of the",
+   7
+  ],
+  [
+   "thread_change: a change is said by one of its people here, or passed on by the report",
+   6
+  ],
+  [
+   "world_rule: creature needs a species that maps to an F# body-plan anchor (or kind ",
+   6
+  ],
+  [
+   "schema: #: unknown line type \"regard\"",
+   6
+  ],
+  [
+   "schema: #: answer for step \"#\" that was not asked",
+   5
+  ],
+  [
+   "met_without_arrival: GO step # did not bring him to its place in this reply",
+   5
+  ],
+  [
+   "schema: #: coin.gift: $.phase: \"recount\" not in [\"transferred\",\"promised\",\"unc",
+   5
+  ],
+  [
+   "dungeon_way: the engine keeps the ways of Old Crown Catacombs: he goes on, back, do",
+   5
+  ],
+  [
+   "world_rule: \"Ivo\" is not a name of Alaric's: a person learns only his actual given",
+   4
+  ]
+ ]
+}

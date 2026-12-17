@@ -1,0 +1,222 @@
+[
+ {
+  "step": 6,
+  "action": "Ivo pauses on the verge, taking a last look back at Ashbridge's rooftops before the road pulls away. He taps the staff against the ground twice, out of old habit — the way he used to check the lamp oi",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.t6.1",
+      "seller": "npc.personashbridge_toll_collector",
+      "at": "loc.ashbridge.verge",
+      "status": "open",
+      "canon": false,
+      "turn": 3,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "toll to walk through the gate into Ashbridge",
+        "kind": "service",
+        "service": "other",
+        "qty": 1,
+        "price_gold": 1,
+        "said": "Toll's one gold to walk it",
+        "terms": "firm",
+        "condition": null,
+        "evidence": {
+         "source_reference": {
+          "message": 6,
+          "text_hash": "e7d2b38e"
+         },
+         "ranges": [
+          {
+           "start": 1529,
+           "end": 1555
+          },
+          {
+           "start": 1529,
+           "end": 1555
+          }
+         ],
+         "basis": "total",
+         "derived_gold": 1,
+         "reason": "literal"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 9,
+  "action": "Kaufen · 1 Gold",
+  "events": [
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.t6.1",
+     "lines": [
+      "l1"
+     ],
+     "gold": 1,
+     "seller": "npc.personashbridge_toll_collector"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 49,
+     "delta": -1,
+     "why": "toll to walk through the gate into Ashbridge"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.t6.1",
+     "status": "accepted"
+    }
+   }
+  ]
+ },
+ {
+  "step": 45,
+  "action": "Namen an Clerk weitergeben und Gebühr zahlen.",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.registration",
+      "seller": "guild",
+      "at": "loc.ashbridge.guild_hall",
+      "status": "open",
+      "canon": true,
+      "turn": 7,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "Guild registration fee",
+        "kind": "service",
+        "service": "guild_registration",
+        "qty": 1,
+        "price_gold": 20
+       }
+      ]
+     }
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.registration",
+     "lines": [
+      "l1"
+     ],
+     "gold": 20,
+     "seller": "guild"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 29,
+     "delta": -20,
+     "why": "Guild registration fee"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.registration",
+     "status": "accepted"
+    }
+   }
+  ]
+ },
+ {
+  "step": 57,
+  "action": "Abgeben · 30 Gold",
+  "events": [
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 59,
+     "delta": 30,
+     "why": "Guild payout: A river slime in Ashbridge March"
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "to": "pc",
+     "from": "guild",
+     "gold": 30,
+     "for": "A river slime in Ashbridge March",
+     "quest": "quest.a_river_slime_in_ashbridge_march",
+     "at": "loc.ashbridge.guild_hall"
+    }
+   }
+  ]
+ },
+ {
+  "step": 108,
+  "action": "I don't follow the trail through the gap — not yet. It runs north along the fence line, and that's yard ground with an arrangement attached. I walk it instead, slow along the inside of the south fence",
+  "events": [
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 64,
+     "delta": 5,
+     "why": "Old Maud Tallow: payment for reporting trouble found on her ground, as her bargain promised"
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "to": "pc",
+     "from": "npc.old_maud_tallow",
+     "gold": 5,
+     "at": "loc.ashbridge.the_tallow_tanyards",
+     "gift": {
+      "id": "gift.48.be9cf363",
+      "said": "five gold, counted flat",
+      "why": "payment for reporting trouble found on her ground, as her bargain promised"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 134,
+  "action": "Bezahlen",
+  "events": [
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 62,
+     "delta": -2,
+     "why": "paid Haddon for lifting the loops and watching the run at the lip until sundown tomorrow"
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "to": "npc.haddon",
+     "gold": 2,
+     "for": "lifting the loops and watching the run at the lip until sundown tomorrow",
+     "decision": "dec.pay.t37.1",
+     "native": true
+    }
+   }
+  ]
+ }
+]

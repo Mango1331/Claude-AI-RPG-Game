@@ -1,0 +1,43 @@
+start 2026-12-17T15:45:17Z resume ivo-d2 ivo-d2 sb=
+step 1
+step 2
+step 3
+step 4
+step 5
+step 6
+step 7
+step 8
+step 9
+step 10
+step 11
+step 12
+step 13
+step 14
+step 15
+step 16
+step 17
+step 18
+step 19
+step 20
+step 21
+step 22
+step 23
+step 24
+step 25
+step 26
+step 27
+step 28
+step 29
+step 30
+step 31
+step 32
+step 33
+step 34
+step 35
+step 36
+step 37
+{"passed":"8586b01e-6c32-41a5-8ce0-7b8da742d074/37/2","role":"extract","finish":"length","chars":0}
+step 38
+step 39
+{"campaign":"8586b01e-6c32-41a5-8ce0-7b8da742d074","complete":true,"steps":39,"local":31,"inputs":16,"elapsedMs":429540,"text":5,"ui":34,"issues":[{"step":6,"action":"text","reasons":["delta.rejected"]},{"step":7,"action":"text","reasons":["delta.rejected"]},{"step":16,"action":"click","reasons":["delta.rejected"]},{"step":39,"action":"text","reasons":["delta.rejected"]}],"quests":[{"step":14,"id":"quest.a_river_slime_in_alder_vale","family":"hunt","status":"active"},{"step":32,"id":"quest.a_river_slime_in_alder_vale","family":"hunt","status":"completed"},{"step":34,"id":"quest.the_gallery_warden","family":"head","status":"active"}],"byRole":{"player":{"calls":39,"tokens":110385,"usd":0.005496577999999999,"ms":84292},"plan":{"calls":3,"tokens":41813,"usd":0.001791778,"ms":3725},"narrator":{"calls":7,"tokens":101954,"usd":0.005335281999999999,"ms":58783},"extract":{"calls":8,"tokens":104385,"usd":0.006788191999999999,"ms":102120},"comment":{"calls":1,"tokens":499,"usd":0.000043536,"ms":1789}},"totals":{"calls":58,"tokens":359036,"usd":0.019455366000000005},"events":{"campaign.started":1,"turn.begun":15,"creation.class_selected":1,"outcome.recorded":15,"creation.completed":1,"cmd.interpreted":11,"pulse.rolled":9,"entity.created":6,"scene.entered":6,"scene.tactical":4,"fact.asserted":16,"delta.rejected":8,"knowledge.gained":10,"memory.recorded":13,"pulse.outcome":7,"extract.applied":7,"thread.set":1,"place.created":20,"place.updated":14,"time.advanced":7,"cmd.resolved":8,"quest.created":5,"anchor.established":1,"feature.set":1,"board.refreshed":3,"entity.updated":10,"scene.moved":4,"offer.created":2,"board.shown":1,"decision.opened":1,"transaction.completed":2,"coin.changed":2,"offer.closed":1,"guild.registered":1,"object.created":4,"decision.closed":1,"quest.status":3,"intent.set":6,"scene.position":1,"quest.detailed":5,"encounter.started":1,"scene.awareness":1,"resource.changed":4,"encounter.updated":1,"entity.status":1,"xp.changed":2,"level.up":1,"skill.progress":2,"growth.noted":1,"career.recorded":1,"encounter.ended":1,"object.marked":2,"stat.assigned":3,"quest.ready":1,"proof.checked":1,"dungeon.established":1,"dungeon.booked":2},"revision":"5eb90aecb74afb85e58a911d087bf95a18005986bd8761eeb7f84ec503581296","state":"419e0aef1774115e84d1fc4b82caf9e65979666a6fe617328c09d30df791a09d"}
+exit 0 2026-12-17T15:52:16Z

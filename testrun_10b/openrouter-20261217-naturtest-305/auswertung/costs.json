@@ -1,0 +1,329 @@
+{
+ "phase": {
+  "Vorlauf/technisch": {
+   "usd": 0.190078,
+   "calls": 593
+  },
+  "A": {
+   "usd": 0.852475,
+   "calls": 2363
+  },
+  "B": {
+   "usd": 0.227989,
+   "calls": 638
+  }
+ },
+ "role": {
+  "player": {
+   "usd": 0.430734,
+   "calls": 2530,
+   "prompt": 7517695,
+   "completion": 627263,
+   "reasoning": 478597,
+   "cached": 425920
+  },
+  "narrator": {
+   "usd": 0.28773,
+   "calls": 361,
+   "prompt": 4905000,
+   "completion": 450094,
+   "reasoning": 298627,
+   "cached": 1097536
+  },
+  "extract": {
+   "usd": 0.377831,
+   "calls": 417,
+   "prompt": 4499947,
+   "completion": 1048672,
+   "reasoning": 966698,
+   "cached": 3417152
+  },
+  "plan": {
+   "usd": 0.172948,
+   "calls": 256,
+   "prompt": 3644367,
+   "completion": 124853,
+   "reasoning": 105315,
+   "cached": 3088128
+  },
+  "comment": {
+   "usd": 0.001234,
+   "calls": 28,
+   "prompt": 10962,
+   "completion": 4212,
+   "reasoning": 1906,
+   "cached": 1088
+  },
+  "party_decision": {
+   "usd": 0.000065,
+   "calls": 2,
+   "prompt": 795,
+   "completion": 171,
+   "reasoning": 85,
+   "cached": 0
+  }
+ },
+ "perRun": {
+  "ivo-p0-401 (technisch)": {
+   "usd": 0,
+   "calls": 1,
+   "roles": {
+    "player": 0
+   }
+  },
+  "ivo-a1 (technisch)+ivo-p0 (technisch)": {
+   "usd": 0.00581,
+   "calls": 28,
+   "roles": {
+    "player": 0.003044,
+    "narrator": 0.001272,
+    "extract": 0.001494
+   }
+  },
+  "bero-a0 (technisch)": {
+   "usd": 0.007159,
+   "calls": 19,
+   "roles": {
+    "player": 0.001539,
+    "plan": 0.001816,
+    "narrator": 0.0021,
+    "extract": 0.001704
+   }
+  },
+  "tavi-a0 (technisch)": {
+   "usd": 0.0029,
+   "calls": 10,
+   "roles": {
+    "player": 0.000787,
+    "plan": 0.000731,
+    "narrator": 0.000764,
+    "extract": 0.000619
+   }
+  },
+  "ivo-a (technisch)": {
+   "usd": 0.047532,
+   "calls": 141,
+   "roles": {
+    "player": 0.012161,
+    "plan": 0.009213,
+    "narrator": 0.011737,
+    "extract": 0.014391,
+    "party_decision": 0.00003
+   }
+  },
+  "bero-a (technisch)": {
+   "usd": 0.059166,
+   "calls": 146,
+   "roles": {
+    "player": 0.01359,
+    "plan": 0.01051,
+    "narrator": 0.015063,
+    "extract": 0.019965,
+    "comment": 0.000038
+   }
+  },
+  "tavi-a (technisch)": {
+   "usd": 0.06751,
+   "calls": 248,
+   "roles": {
+    "player": 0.029671,
+    "plan": 0.008756,
+    "narrator": 0.01426,
+    "extract": 0.014783,
+    "comment": 0.000041
+   }
+  },
+  "ivo-a+ivo-a2 (technisch)": {
+   "usd": 0.021251,
+   "calls": 68,
+   "roles": {
+    "player": 0.007691,
+    "plan": 0.002457,
+    "narrator": 0.005059,
+    "extract": 0.006007,
+    "comment": 0.000037
+   }
+  },
+  "bero-a+bero-a2 (technisch)": {
+   "usd": 0.074493,
+   "calls": 234,
+   "roles": {
+    "player": 0.031139,
+    "plan": 0.006424,
+    "narrator": 0.016375,
+    "extract": 0.020337,
+    "comment": 0.000217
+   }
+  },
+  "tavi-a": {
+   "usd": 0.119275,
+   "calls": 408,
+   "roles": {
+    "player": 0.056414,
+    "plan": 0.008253,
+    "narrator": 0.023215,
+    "extract": 0.031219,
+    "comment": 0.000175
+   }
+  },
+  "ivo-b": {
+   "usd": 0.100767,
+   "calls": 272,
+   "roles": {
+    "player": 0.035624,
+    "plan": 0.011387,
+    "narrator": 0.022249,
+    "extract": 0.031321,
+    "comment": 0.000186
+   }
+  },
+  "bero-b": {
+   "usd": 0.166782,
+   "calls": 429,
+   "roles": {
+    "player": 0.055037,
+    "plan": 0.023418,
+    "narrator": 0.037989,
+    "extract": 0.050164,
+    "comment": 0.000173
+   }
+  },
+  "B1-handel": {
+   "usd": 0.028393,
+   "calls": 107,
+   "roles": {
+    "player": 0.014223,
+    "narrator": 0.005619,
+    "extract": 0.00589,
+    "plan": 0.00262,
+    "comment": 0.000041
+   }
+  },
+  "tavi-b": {
+   "usd": 0.051471,
+   "calls": 154,
+   "roles": {
+    "player": 0.021333,
+    "plan": 0.00654,
+    "narrator": 0.010662,
+    "extract": 0.012936
+   }
+  },
+  "B2-quest+B6-fortsetzen": {
+   "usd": 0.07253,
+   "calls": 170,
+   "roles": {
+    "player": 0.017756,
+    "narrator": 0.016915,
+    "extract": 0.026143,
+    "plan": 0.011717
+   }
+  },
+  "ivo-c": {
+   "usd": 0.154611,
+   "calls": 317,
+   "roles": {
+    "player": 0.035922,
+    "plan": 0.027353,
+    "narrator": 0.037773,
+    "extract": 0.053523,
+    "comment": 0.00004
+   }
+  },
+  "B3-reise": {
+   "usd": 0.05984,
+   "calls": 124,
+   "roles": {
+    "player": 0.012642,
+    "plan": 0.011429,
+    "narrator": 0.013638,
+    "extract": 0.022131
+   }
+  },
+  "tavi-c": {
+   "usd": 0.014843,
+   "calls": 45,
+   "roles": {
+    "player": 0.004413,
+    "plan": 0.001195,
+    "narrator": 0.004336,
+    "extract": 0.00485,
+    "comment": 0.000048
+   }
+  },
+  "tavi-d+tavi-d2 (technisch)": {
+   "usd": 0.026586,
+   "calls": 89,
+   "roles": {
+    "player": 0.009778,
+    "plan": 0.004655,
+    "narrator": 0.0056,
+    "extract": 0.006498,
+    "comment": 0.000055
+   }
+  },
+  "B4-gefaehrten": {
+   "usd": 0.035908,
+   "calls": 105,
+   "roles": {
+    "player": 0.011383,
+    "narrator": 0.008453,
+    "extract": 0.010112,
+    "plan": 0.005925,
+    "party_decision": 0.000035
+   }
+  },
+  "tavi-e": {
+   "usd": 0.074314,
+   "calls": 167,
+   "roles": {
+    "player": 0.017046,
+    "plan": 0.01351,
+    "narrator": 0.018615,
+    "extract": 0.025143
+   }
+  },
+  "B5-dungeon": {
+   "usd": 0.012864,
+   "calls": 46,
+   "roles": {
+    "player": 0.005184,
+    "plan": 0.001282,
+    "narrator": 0.00284,
+    "extract": 0.00352,
+    "comment": 0.000038
+   }
+  },
+  "B5b-dungeon": {
+   "usd": 0.018454,
+   "calls": 86,
+   "roles": {
+    "player": 0.01154,
+    "narrator": 0.002867,
+    "extract": 0.003944,
+    "comment": 0.000102
+   }
+  },
+  "bero-c+bero-c2": {
+   "usd": 0.027833,
+   "calls": 120,
+   "roles": {
+    "player": 0.01716,
+    "plan": 0.001964,
+    "narrator": 0.004361,
+    "extract": 0.004349
+   }
+  },
+  "ivo-d+ivo-d2": {
+   "usd": 0.020248,
+   "calls": 60,
+   "roles": {
+    "player": 0.005656,
+    "plan": 0.001792,
+    "narrator": 0.005969,
+    "extract": 0.006788,
+    "comment": 0.000044
+   }
+  }
+ }
+}

@@ -1,0 +1,58 @@
+[
+ {
+  "step": 51,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   2016
+  ],
+  "panel": "The crow's beak dipped toward another shell, and the lance of flame took it from the side — no warning rustle, no shadow cast ahead of the strike. Fire struck t",
+  "ms": 15928,
+  "calls": 1,
+  "tokens": 487,
+  "ended": true,
+  "pcDead": false
+ },
+ {
+  "step": 74,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   3013
+  ],
+  "panel": "The scree adder never saw the fire coming. The lance leapt from the brush and took it broadside, a crushing impact that folded the serpent's coils against the c",
+  "ms": 16902,
+  "calls": 1,
+  "tokens": 660,
+  "ended": true,
+  "pcDead": false
+ },
+ {
+  "step": 167,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   2287
+  ],
+  "panel": "The lance leapt from his staff before the water could still its trembling. Fire crossed the grotto in a single shrieking line and struck the beetle where its pl",
+  "ms": 29221,
+  "calls": 1,
+  "tokens": 474,
+  "ended": true,
+  "pcDead": false
+ },
+ {
+  "step": 185,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   2116
+  ],
+  "panel": "The ambush had been his alone. He loosed the Flame Lance before the beetle knew anything was wrong, and the bolt struck with such force that the creature's armo",
+  "ms": 34475,
+  "calls": 1,
+  "tokens": 618,
+  "ended": true,
+  "pcDead": false
+ }
+]

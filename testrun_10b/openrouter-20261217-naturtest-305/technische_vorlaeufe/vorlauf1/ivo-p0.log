@@ -1,0 +1,18 @@
+start 2026-12-17T12:12:23Z live ivo-p0 Ivo-pilot sb=
+step 1
+step 2
+step 3
+step 4
+step 5
+step 6
+step 7
+step 8
+step 9
+step 10
+step 11
+step 12
+step 13
+step 14
+step 15
+{"campaign":"5cdf7a6c-9aec-45e5-8162-fca377c3b485","complete":true,"steps":15,"local":14,"inputs":4,"elapsedMs":84813,"text":0,"ui":15,"issues":[],"quests":[],"byRole":{"player":{"calls":16,"tokens":37818,"usd":0.001885126,"ms":39674},"narrator":{"calls":1,"tokens":12110,"usd":0.000584732,"ms":7419},"extract":{"calls":1,"tokens":11200,"usd":0.000560712,"ms":5991}},"totals":{"calls":18,"tokens":61128,"usd":0.0030305700000000002},"events":{"campaign.started":1,"turn.begun":4,"creation.class_selected":1,"outcome.recorded":4,"creation.completed":1,"cmd.interpreted":2,"cmd.resolved":2,"pulse.rolled":2,"place.created":20,"place.updated":7,"quest.created":5,"anchor.established":3,"feature.set":1,"board.refreshed":1,"scene.moved":1,"time.advanced":1,"entity.created":1,"scene.entered":1,"entity.updated":1,"scene.tactical":1,"fact.asserted":2,"knowledge.gained":3,"memory.recorded":2,"pulse.outcome":1,"offer.created":2,"board.shown":1,"extract.applied":1,"decision.opened":1,"transaction.completed":1,"coin.changed":1,"offer.closed":1,"guild.registered":1,"object.created":1,"decision.closed":1},"revision":"92ac00d0e5ca6f596989e344c2928534b4bc71f9dd2bf99ec2aa87d19dc0c5e4","state":"d9a39cfbc7cb2edc2dccdaa976cfd6cd57112a015c06adf6efd91d049fa5cf66"}
+exit 0 2026-12-17T12:14:30Z

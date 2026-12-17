@@ -1,0 +1,28 @@
+[
+ {
+  "step": 19,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Arcane Bolt -> River Slime A 32 (MP 72->62) · Alaric -7 HP\nAlaric 73/80 HP · MP 62/72 · S",
+  "ms": 12359,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 21,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   1789
+  ],
+  "panel": "The mass of it surged up the stones, glistening and grey-green, and Alaric gave ground no further. Light gathered along his staff and leapt from it, a bolt of r",
+  "ms": 10319,
+  "calls": 1,
+  "tokens": 499,
+  "ended": true,
+  "pcDead": false
+ }
+]

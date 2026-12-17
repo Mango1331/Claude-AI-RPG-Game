@@ -1,0 +1,77 @@
+start 2026-12-17T14:23:03Z live B2-quest B2-quest sb=-4
+step 1
+step 2
+step 3
+step 4
+step 5
+step 6
+step 7
+step 8
+step 9
+step 10
+step 11
+step 12
+step 13
+step 14
+step 15
+step 16
+step 17
+step 18
+step 19
+step 20
+step 21
+step 22
+step 23
+step 24
+step 25
+step 26
+step 27
+step 28
+step 29
+step 30
+step 31
+step 32
+step 33
+step 34
+{"passed":"95914d27-93a6-443c-bcf0-8138d5bf2439/34/3","role":"extract","finish":"length","chars":0}
+step 35
+{"passed":"95914d27-93a6-443c-bcf0-8138d5bf2439/35/3","role":"extract","finish":"length","chars":0}
+step 36
+{"passed":"95914d27-93a6-443c-bcf0-8138d5bf2439/36/1","role":"plan","finish":"length","chars":0}
+{"passed":"95914d27-93a6-443c-bcf0-8138d5bf2439/36/4","role":"extract","finish":"length","chars":0}
+{"passed":"95914d27-93a6-443c-bcf0-8138d5bf2439/36/5","role":"extract","finish":"length","chars":0}
+{"finding":"extract.failed","step":36}
+step 37
+step 38
+step 39
+step 40
+step 41
+step 42
+step 43
+step 44
+step 45
+step 46
+step 47
+step 48
+step 49
+step 50
+step 51
+{"passed":"95914d27-93a6-443c-bcf0-8138d5bf2439/51/1","role":"plan","finish":"length","chars":0}
+step 52
+step 53
+step 54
+step 55
+step 56
+step 57
+step 58
+step 59
+step 60
+step 61
+step 62
+step 63
+step 64
+step 65
+step 66
+step 67
+{"campaign":"95914d27-93a6-443c-bcf0-8138d5bf2439","complete":true,"steps":67,"local":54,"inputs":20,"elapsedMs":1238997,"text":7,"ui":60,"issues":[{"step":19,"action":"click","reasons":["delta.rejected"]},{"step":24,"action":"click","reasons":["delta.rejected"]},{"step":27,"action":"text","reasons":["cmd.refused","delta.rejected"]},{"step":30,"action":"text","reasons":["delta.rejected"]},{"step":33,"action":"click","reasons":["delta.rejected"]},{"step":36,"action":"text","reasons":["extract.failed"]},{"step":51,"action":"text","reasons":["not_executed"]},{"step":61,"action":"click","reasons":["delta.rejected"]},{"step":66,"action":"click","reasons":["delta.rejected"]}],"quests":[{"step":16,"id":"quest.clear_the_haul_road_the_low_press","family":"open","status":"active"},{"step":25,"id":"quest.clear_the_haul_road_the_low_press","family":"open","status":"completed"},{"step":64,"id":"quest.a_living_specimen_cider_holt","family":"capture","status":"active"}],"byRole":{"player":{"calls":67,"tokens":218914,"usd":0.011524510000000002,"ms":331798},"narrator":{"calls":12,"tokens":176182,"usd":0.00926083,"ms":131660},"extract":{"calls":15,"tokens":194681,"usd":0.013563056000000002,"ms":236384},"plan":{"calls":9,"tokens":137925,"usd":0.006761751999999999,"ms":50835}},"totals":{"calls":103,"tokens":727702,"usd":0.041110148},"events":{"campaign.started":1,"turn.begun":19,"creation.class_selected":1,"outcome.recorded":18,"creation.completed":1,"cmd.interpreted":16,"cmd.resolved":17,"pulse.rolled":11,"place.created":21,"place.updated":15,"quest.created":5,"anchor.established":5,"feature.set":2,"board.refreshed":3,"scene.moved":7,"time.advanced":12,"entity.created":9,"scene.entered":11,"entity.updated":17,"fact.asserted":13,"knowledge.gained":12,"memory.recorded":19,"pulse.outcome":12,"offer.created":2,"board.shown":1,"extract.applied":11,"decision.opened":1,"transaction.completed":2,"coin.changed":2,"offer.closed":1,"guild.registered":1,"object.created":7,"decision.closed":1,"quest.status":3,"intent.set":10,"delta.rejected":7,"quest.progressed":1,"quest.detailed":6,"check.recorded":2,"object.marked":2,"proof.checked":1,"xp.changed":1,"level.up":1,"scene.tactical":3,"thread.set":5,"dungeon.established":1,"overreach.noted":1,"dungeon.booked":6,"object.moved":1,"extract.failed":1,"anchor.bound":1,"scene.position":1,"scene.awareness":1},"revision":"0a68487834bb0425a3ae3fac8e7a0a75720e3e6dd2ed48773eb7870c7b1aec18","state":"e1162964da6ea4d7e3b4ab94209f99bb7668e73fda0053c46bb7429196670eaf"}
+exit 0 2026-12-17T14:44:58Z

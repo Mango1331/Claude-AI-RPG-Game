@@ -1,0 +1,456 @@
+{
+ "phaseA": {
+  "Magier": {
+   "inputs": 125,
+   "hud": 61,
+   "text": 64,
+   "unsent": 1,
+   "steps": 443,
+   "extractFailed": 6,
+   "deltaRejected": 56,
+   "deaths": 0,
+   "voices": {
+    "A_mechanisch": 2,
+    "B_kommentar": 7,
+    "C_erzaehlt": 1
+   },
+   "intent": {
+    "booked": 36,
+    "no_command": 17,
+    "dropped_part": 5,
+    "dropped_all": 5,
+    "planner_failed": 1
+   },
+   "runs": [
+    {
+     "run": "ivo-a",
+     "city": "Glassmere",
+     "seed": 71021,
+     "complete": false,
+     "inputs": 16,
+     "level": 2,
+     "gold": 60,
+     "status": "alive",
+     "quests": [
+      "a_slate_crow_in_slatefold:completed"
+     ]
+    },
+    {
+     "run": "ivo-b",
+     "city": "Glassmere",
+     "seed": 71031,
+     "complete": false,
+     "inputs": 41,
+     "level": 4,
+     "gold": 59,
+     "status": "alive",
+     "quests": [
+      "a_slate_crow_in_slatefold:completed"
+     ]
+    },
+    {
+     "run": "ivo-c",
+     "city": "Ashbridge",
+     "seed": 71041,
+     "complete": false,
+     "inputs": 52,
+     "level": 2,
+     "gold": 62,
+     "status": "alive",
+     "quests": [
+      "a_river_slime_in_ashbridge_march:completed"
+     ]
+    },
+    {
+     "run": "ivo-d2",
+     "city": "Alderwatch",
+     "seed": 71053,
+     "complete": true,
+     "inputs": 16,
+     "level": 2,
+     "gold": 60,
+     "status": "alive",
+     "quests": [
+      "a_river_slime_in_alder_vale:completed"
+     ]
+    }
+   ]
+  },
+  "Krieger": {
+   "inputs": 121,
+   "hud": 68,
+   "text": 53,
+   "unsent": 4,
+   "steps": 555,
+   "extractFailed": 6,
+   "deltaRejected": 54,
+   "deaths": 0,
+   "voices": {
+    "A_mechanisch": 15,
+    "B_kommentar": 9,
+    "C_erzaehlt": 2
+   },
+   "intent": {
+    "dropped_part": 6,
+    "booked": 23,
+    "no_command": 12,
+    "dropped_all": 9,
+    "hud_text_conflict": 1,
+    "target_needed": 1,
+    "planner_failed": 1
+   },
+   "runs": [
+    {
+     "run": "bero-a",
+     "city": "Alderwatch",
+     "seed": 71023,
+     "complete": false,
+     "inputs": 43,
+     "level": 4,
+     "gold": 60,
+     "status": "alive",
+     "quests": [
+      "a_river_slime_in_alder_vale:completed"
+     ]
+    },
+    {
+     "run": "bero-b",
+     "city": "Alderwatch",
+     "seed": 71033,
+     "complete": false,
+     "inputs": 65,
+     "level": 4,
+     "gold": 60,
+     "status": "alive",
+     "quests": [
+      "a_river_slime_in_alder_vale:completed",
+      "keep_them_off_the_drying_racks_the_low_press:failed"
+     ]
+    },
+    {
+     "run": "bero-c2",
+     "city": "Glassmere",
+     "seed": 71057,
+     "complete": false,
+     "inputs": 13,
+     "level": 6,
+     "gold": 505,
+     "status": "alive",
+     "quests": [
+      "before_the_next_convoy_spill_house:completed"
+     ]
+    }
+   ]
+  },
+  "Schurke": {
+   "inputs": 127,
+   "hud": 77,
+   "text": 50,
+   "unsent": 4,
+   "steps": 620,
+   "extractFailed": 7,
+   "deltaRejected": 59,
+   "deaths": 1,
+   "voices": {
+    "A_mechanisch": 6,
+    "B_kommentar": 6,
+    "C_erzaehlt": 3
+   },
+   "intent": {
+    "dropped_all": 2,
+    "booked": 30,
+    "no_command": 13,
+    "dropped_part": 4,
+    "planner_failed": 1
+   },
+   "runs": [
+    {
+     "run": "tavi-a",
+     "city": "Ashbridge",
+     "seed": 71027,
+     "complete": false,
+     "inputs": 48,
+     "level": 3,
+     "gold": 40,
+     "status": "alive",
+     "quests": [
+      "a_river_slime_in_ashbridge_march:completed",
+      "keep_them_off_the_drying_racks_quarrymens_hut:failed"
+     ]
+    },
+    {
+     "run": "tavi-b",
+     "city": "Glassmere",
+     "seed": 71037,
+     "complete": false,
+     "inputs": 22,
+     "level": 2,
+     "gold": 60,
+     "status": "alive",
+     "quests": [
+      "a_slate_crow_in_slatefold:completed"
+     ]
+    },
+    {
+     "run": "tavi-c",
+     "city": "Alderwatch",
+     "seed": 71043,
+     "complete": false,
+     "inputs": 11,
+     "level": 1,
+     "gold": 30,
+     "status": "dead",
+     "quests": []
+    },
+    {
+     "run": "tavi-d",
+     "city": "Ashbridge",
+     "seed": 71047,
+     "complete": false,
+     "inputs": 15,
+     "level": 2,
+     "gold": 46,
+     "status": "alive",
+     "quests": []
+    },
+    {
+     "run": "tavi-e",
+     "city": "Glassmere",
+     "seed": 71051,
+     "complete": false,
+     "inputs": 31,
+     "level": 6,
+     "gold": 505,
+     "status": "alive",
+     "quests": [
+      "a_guide_for_the_farrier_spill_house:completed"
+     ]
+    }
+   ]
+  }
+ },
+ "phaseB": {
+  "B1-handel": {
+   "inputs": 20,
+   "hud": 15,
+   "text": 5,
+   "unsent": 3,
+   "steps": 83,
+   "extractFailed": 0,
+   "deltaRejected": 4,
+   "deaths": 0,
+   "voices": {
+    "C_erzaehlt": 1,
+    "A_mechanisch": 1,
+    "B_kommentar": 1
+   },
+   "intent": {
+    "booked": 4,
+    "clarify": 1
+   },
+   "runs": [
+    {
+     "run": "B1-handel",
+     "city": "Ashbridge",
+     "seed": 72001,
+     "complete": true,
+     "inputs": 20,
+     "level": 2,
+     "gold": 33,
+     "status": "alive",
+     "quests": [
+      "a_river_slime_in_ashbridge_march:completed"
+     ]
+    }
+   ]
+  },
+  "B2-quest": {
+   "inputs": 20,
+   "hud": 13,
+   "text": 7,
+   "unsent": 0,
+   "steps": 67,
+   "extractFailed": 1,
+   "deltaRejected": 7,
+   "deaths": 0,
+   "voices": {},
+   "intent": {
+    "booked": 3,
+    "no_command": 3,
+    "planner_failed": 1
+   },
+   "runs": [
+    {
+     "run": "B2-quest",
+     "city": "Alderwatch",
+     "seed": 72002,
+     "complete": true,
+     "inputs": 20,
+     "level": 2,
+     "gold": 85,
+     "status": "alive",
+     "quests": [
+      "clear_the_haul_road_the_low_press:completed"
+     ]
+    }
+   ]
+  },
+  "B3-reise": {
+   "inputs": 20,
+   "hud": 5,
+   "text": 15,
+   "unsent": 0,
+   "steps": 65,
+   "extractFailed": 2,
+   "deltaRejected": 13,
+   "deaths": 0,
+   "voices": {},
+   "intent": {
+    "booked": 7,
+    "no_command": 6,
+    "dropped_all": 2
+   },
+   "runs": [
+    {
+     "run": "B3-reise",
+     "city": "Glassmere",
+     "seed": 72003,
+     "complete": true,
+     "inputs": 20,
+     "level": 1,
+     "gold": 50,
+     "status": "alive",
+     "quests": []
+    }
+   ]
+  },
+  "B4-gefaehrten": {
+   "inputs": 20,
+   "hud": 13,
+   "text": 7,
+   "unsent": 0,
+   "steps": 70,
+   "extractFailed": 1,
+   "deltaRejected": 5,
+   "deaths": 0,
+   "voices": {
+    "A_mechanisch": 1,
+    "C_erzaehlt": 1
+   },
+   "intent": {
+    "booked": 7
+   },
+   "runs": [
+    {
+     "run": "B4-gefaehrten",
+     "city": "Ashbridge",
+     "seed": 72004,
+     "complete": true,
+     "inputs": 20,
+     "level": 2,
+     "gold": 44,
+     "status": "alive",
+     "quests": [
+      "a_river_slime_in_ashbridge_march:completed"
+     ]
+    }
+   ]
+  },
+  "B5-dungeon": {
+   "inputs": 11,
+   "hud": 9,
+   "text": 2,
+   "unsent": 0,
+   "steps": 33,
+   "extractFailed": 0,
+   "deltaRejected": 5,
+   "deaths": 0,
+   "voices": {
+    "A_mechanisch": 2,
+    "B_kommentar": 1
+   },
+   "intent": {
+    "booked": 1,
+    "no_command": 1
+   },
+   "runs": [
+    {
+     "run": "B5-dungeon",
+     "city": "Alderwatch",
+     "seed": 72005,
+     "complete": false,
+     "inputs": 11,
+     "level": 1,
+     "gold": 30,
+     "status": "alive",
+     "quests": []
+    }
+   ]
+  },
+  "B5b-dungeon": {
+   "inputs": 20,
+   "hud": 19,
+   "text": 1,
+   "unsent": 0,
+   "steps": 74,
+   "extractFailed": 0,
+   "deltaRejected": 5,
+   "deaths": 0,
+   "voices": {
+    "A_mechanisch": 8,
+    "B_kommentar": 2
+   },
+   "intent": {
+    "booked": 1
+   },
+   "runs": [
+    {
+     "run": "B5b-dungeon",
+     "city": "Ashbridge",
+     "seed": 72006,
+     "complete": true,
+     "inputs": 20,
+     "level": 3,
+     "gold": 60,
+     "status": "alive",
+     "quests": [
+      "a_river_slime_in_ashbridge_march:completed"
+     ]
+    }
+   ]
+  },
+  "B6-fortsetzen": {
+   "inputs": 32,
+   "hud": 20,
+   "text": 12,
+   "unsent": 0,
+   "steps": 104,
+   "extractFailed": 3,
+   "deltaRejected": 10,
+   "deaths": 0,
+   "voices": {},
+   "intent": {
+    "booked": 5,
+    "no_command": 5,
+    "planner_failed": 1,
+    "dropped_part": 1
+   },
+   "runs": [
+    {
+     "run": "B6-fortsetzen",
+     "city": "Alderwatch",
+     "seed": 72002,
+     "complete": true,
+     "inputs": 32,
+     "level": 4,
+     "gold": 240,
+     "status": "alive",
+     "quests": [
+      "a_living_specimen_cider_holt:completed",
+      "clear_the_haul_road_the_low_press:completed"
+     ]
+    }
+   ]
+  }
+ }
+}

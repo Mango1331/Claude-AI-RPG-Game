@@ -2,7 +2,7 @@
 
 **17.12.2026 · Claude (Opus 5.5, Denktiefe hoch, Workflow mit zehn Prüfagenten) · reine Analyse, keine Produktänderung, keine Testausführung**
 
-[Anhang A · alle 176 Befunde mit Belegen](02_BEFUNDE.md) · [Anhang B · Modulübersicht aller Produktdateien](03_MODULUEBERSICHT.md) · [Rohdaten `befunde.json`](befunde.json) · [GPT-Gegenreview](04_GPT_GEGENREVIEW.md) · **[Umsetzung Phase 1 (.305)](05_UMSETZUNG_PHASE_1.md)**
+[Anhang A · alle 176 Befunde mit Belegen](02_BEFUNDE.md) · [Anhang B · Modulübersicht aller Produktdateien](03_MODULUEBERSICHT.md) · [Rohdaten `befunde.json`](befunde.json) · [GPT-Gegenreview](04_GPT_GEGENREVIEW.md) · **[Umsetzung Phase 1 (.305)](05_UMSETZUNG_PHASE_1.md)** · [GPT-Gegenreview Phase 1](06_GPT_GEGENREVIEW_PHASE_1.md) · [Nachtrag GK305-01](07_NACHTRAG_GK305.md)
 
 ## 1 · Grundlage und Vorgehen
 

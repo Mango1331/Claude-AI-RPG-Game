@@ -10,6 +10,7 @@ Grundlage: [Bestandsaufnahme](README.md), [Befunde](02_BEFUNDE.md) und [GPT-Gege
 | 2 · Alte Regeln und Kompatibilität | [`10fd7c61`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/10fd7c61) | Ruleset 1, private Quests, Alt-Save-Pfade, Protokollgrenze .305 |
 | 3 · Allgemeine Bereinigung | [`f6070062`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/f6070062) | GK-05, V3-Laufzeitzweige, Totcode, identische Helfer, Kommentare/Doku |
 | ST-Prüfung | [`17460c01`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/17460c01) | Smoke-Prüfung `plannerOnByDefault` → `plannerWithoutSwitch` (nur Werkzeug) |
+| Nachtrag GK305-01 | [`004374b8`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/004374b8) | Revisions-/Restore-Hooks lassen abgewiesene Kampagnen unberührt; `tools/p0` historisch ([Nachtrag](07_NACHTRAG_GK305.md)) |
 
 ## 1 · Protokoll .305
 
@@ -146,7 +147,7 @@ Bekannte Fehler laut `tests/suite.json`: `living_world` „Scarp Hold…“ und 
 5. **Reise und Dungeon:** `sections.js` Alt-Räume (R-07), PULSE `legacyBase` (R-04), `oldSteps` und die Kommentare zu „older campaigns“ in Reise und Dungeon.
 6. **Grundhelfer nicht wortgleich:** Escape, Zeit/Uhr, Zahlwörter, `BANDS`, Kernwerte, Versionskonstanten (X-04, X-06, X-09, M-14, W-14, Z-15). Eine Vereinheitlichung braucht Regelprüfung nach GK-08.
 7. **Handelskontext und Zustimmung** (C-06, X-08, P8/P9) sowie Performance (P13) und UI-Entscheidungen (P14), wie im Gegenreview beschrieben.
-8. **`tools/p0`:** Der v4-Arm `s1_interpreter` lädt seit Etappe 1 nicht mehr. Er ist ein Forschungswerkzeug außerhalb der Testarchitektur und wird entweder archiviert oder angepasst.
+8. **`tools/p0`:** Der v4-Arm `s1_interpreter` lädt seit Etappe 1 nicht mehr. Er ist ein Forschungswerkzeug außerhalb der Testarchitektur. Laut Gegenreview ist er seit [`004374b8`](07_NACHTRAG_GK305.md) als historisch gekennzeichnet und wird nicht repariert.
 
 ## 8 · Abschluss und ST-Neuimporte
 
@@ -157,3 +158,5 @@ Bekannte Fehler laut `tests/suite.json`: `living_world` „Scarp Hold…“ und 
 - Verträge unverändert: Planner `plan-c2.0-book` (`cmd-2.0-trade-book`), Extractor `extract-6.3-atlas`, Deltas `delta-2.4-trade`, Narrator `4.3.0-c.6.6.295`. `CONTRACT_SINCE` ist jetzt `4.3.0-c.6.6.305`.
 
 Bereit zur unabhängigen GPT-Gegenprüfung.
+
+**Nachtrag:** Der Befund GK305-01 aus dem [GPT-Gegenreview](06_GPT_GEGENREVIEW_PHASE_1.md) ist in [`004374b8`](07_NACHTRAG_GK305.md) behoben: Revisions- und Restore-Hooks lassen eine abgewiesene Kampagne unberührt. Geprüft wurde gezielt, 10 Dateien 65/65. Der Stand A0 ist jetzt `004374b8`.

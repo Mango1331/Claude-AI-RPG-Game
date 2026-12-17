@@ -1,6 +1,10 @@
 # Atlas IV · Ein Atlas für Karte, Orte und Reisen
 
-**Stand 17.12.2026 · Bereit zum GPT-Gegenreview.** Auf [`experiment/atlas-iv`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/atlas-iv) liegt [`e41f9cfd21096bdb59eb60bd663931e9d55f9aad`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/e41f9cfd21096bdb59eb60bd663931e9d55f9aad). Basis ist [A0 .305 · `004374b8c`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/004374b8c5ed41af05048f100067b34067d7086e). [Gesamtdifferenz](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/004374b8c5ed41af05048f100067b34067d7086e...e41f9cfd21096bdb59eb60bd663931e9d55f9aad). A0, Produktversion und persönliche Installation bleiben unverändert. Die Übernahme steht unter Nutzerfreigabe nach Gegenreview.
+**[AT4-GPT-01 korrigiert · Adelsviertel in acht Städten](KORREKTUR_AT4_GPT_01.md)** · [`31a5047aa`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/31a5047aa7993d244888744c940aa8cb50596bc8) · [GPT-Gegenreview](GPT_GEGENREVIEW.md). Der Nachtrag enthält die neuen Stadtansichten und 42 gezielte Prüfungen. Die Übernahme in A0 steht weiterhin aus.
+
+## Erstfassung vor dem Gegenreview
+
+**Stand 17.12.2026.** Auf [`experiment/atlas-iv`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/atlas-iv) liegt [`e41f9cfd21096bdb59eb60bd663931e9d55f9aad`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/e41f9cfd21096bdb59eb60bd663931e9d55f9aad). Basis ist [A0 .305 · `004374b8c`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/004374b8c5ed41af05048f100067b34067d7086e). [Gesamtdifferenz](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/004374b8c5ed41af05048f100067b34067d7086e...e41f9cfd21096bdb59eb60bd663931e9d55f9aad). A0, Produktversion und persönliche Installation bleiben unverändert. Die Übernahme steht unter Nutzerfreigabe nach Gegenreview.
 
 Grundlagen sind die [Nutzerdiskussion](../ATLAS_IV_NUTZERDISKUSSION.md), [Atlas II](../atlas-ii/README.md), [Atlas III](../atlas-iii/README.md) und die [Integration in .301](../INTEGRATION_301.md).
 
@@ -35,9 +39,9 @@ node tools/test_profile.mjs quick -- stage_atlas stage_world stage_pocket stage_
 - Lokales Chromium mit echten Atlas- und Bühnenkomponenten und kontrollierten Engine-Antworten. Die Bühne übernahm den Magic Shop in den Eingabeentwurf, ohne den Spielstand zu verändern. Nach einer separat bestätigten Ankunft zeigte die Handelstheke drei Stäbe. Dazu Tests für Quests, Raumpläne, Reiseunterbrechung, Umkehr, PULSE, Minimap und Navi.
 - Offen bleiben der unabhängige Gegenreview und die persönliche Sichtung. Die Browserprobe deckt ausgewählte Orte ab. Es gab keinen vollständigen HUD-Durchlauf, keine historischen Batchläufe, keine Live-Provider- oder persönlichen SillyTavern-Tests.
 
-## Bildschirmaufnahmen
+## Bildschirmaufnahmen der Erstfassung
 
-Die Bilder stammen aus dem Prüflauf auf dem angegebenen Commit. Die ersten sieben zeigen dieselbe Ashbridge-Kampagne. Das Fernreisebeispiel verwendet einen separaten Stand mit bekannten Wegpunkten. Ein Klick öffnet das Original.
+Die Bilder stammen aus dem Prüflauf auf `e41f9cfd2` vor der Korrektur der Adelsviertel. Die ersten sieben zeigen dieselbe Ashbridge-Kampagne. Das Fernreisebeispiel verwendet einen separaten Stand mit bekannten Wegpunkten. Ein Klick öffnet das Original.
 
 | **Vor Ashbridge** | **Nach bestätigtem Stadteintritt** |
 |---|---|

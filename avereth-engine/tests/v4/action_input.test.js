@@ -167,7 +167,8 @@ test('A09: original offensive scroll retains its explicit target in both H and F
   await prepareGenerationAsync(g.chat,content,opts);
   assert.equal(rec(msg).action_error,undefined);assert.equal(rec(msg).events.filter(e=>e.t==='object.consumed').length,1);
   const expected=playerTurn(before,content,msg.mes,{msg:g.chat.length-1,intent:validateActionSelection(sel,before,content).mapped.intent,c:true});
-  assert.deepEqual(rec(msg).events,expected.events);events.push(rec(msg).events);
+  // Kampfregie .303 (E22, ENT-501): the fight this scroll ends books its time (one round, one minute) after the engine's turn
+  assert.deepEqual(rec(msg).events,[...expected.events,{t:'time.advanced',d:{minutes:1,rounds:1,why:'combat'}}]);events.push(rec(msg).events);
   const after=structuredClone(g.state());await prepareGenerationAsync(g.chat,content,{...opts,type:'regenerate'});assert.deepEqual(g.state(),after);
  }
  assert.deepEqual(events[0],events[1]);

@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import { foldChat, rec, inputRecordError } from '../../src/host.js';
 import { actionPrefix, validateActionSelection } from '../../src/action_input.js';
 import { tradeDraft, counterOffers, saleStock, localOffers } from '../../src/trade_input.js';
-import { prepareGenerationAsync, processReplyAny, runExtraction, onSwipedV4, refreshRevisionDisplay } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync, processReplyAny, runExtraction, onSwipedV4, refreshRevisionDisplay, campaignStart } from '../../src/v4/runtime.js';
 import { previewCommand } from '../../src/v4/commands.js';
 import { fitting } from '../../src/ui/stage/counter-fit.js';
 import { gearOfferProfile, gearRetailPrice, itemProfile, valueOf } from '../../src/v4/items.js';
 import { heldAmmo } from '../../src/v4/trade.js';
 import { shopChat, exampleChat, party } from './counter_fixture.js';
 import { loadProductContent } from '../helpers.js';
+import { ENGINE_VERSION } from '../../src/util.js';
 
 const content = await loadProductContent();
 const reload = chat => JSON.parse(JSON.stringify(chat));
@@ -388,6 +389,9 @@ test('Counter II · two real bids sell together. Expiry of the second rolls back
 });
 test('Counter II · re-generation and prior reply swipe restore exactly one combined booking', async()=>{
     const chat=shopChat(content,'armorer'), i=chat.length-1, m=chat[i];
+    // GK305-01: the revision hooks leave a pre-.305 campaign untouched; the shop fixture (start build .218, otherwise the
+    // current protocol) plays here as a campaign of this build, like the history fixture in history_storage.test.js
+    campaignStart(chat).engine_version=ENGINE_VERSION;
     m.swipes=[m.mes]; m.swipe_id=0; m.swipe_info=[{extra:reload(m.extra)}];
     refreshRevisionDisplay(chat);
     await run(chat,multiple(chat));

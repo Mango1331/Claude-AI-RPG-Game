@@ -67,6 +67,9 @@ function showFoldBlock(block) {
 // Architecture patch B1 (.130): a campaign of a retired protocol (V3, path A, Ruleset 1, an older F configuration) is
 // refused at every host entry before anything is resolved, asked, recorded or saved; the notice says why, once per chat
 let supportWarned = null;
+/** Engine revision/restore hooks run only for a started campaign of the current protocol (a refused one stays untouched). */
+const playable = (chat) => campaignRuntime(chat) === 'v4' && !campaignSupport(chat);
+
 function unsupported(chat) {
     const block = campaignSupport(chat);
     if (!block) return null;
@@ -1067,7 +1070,7 @@ function runBackground(chatChanged) {
     const chatElement = document.querySelector('#chat');
     function restoreRow(id) {
         const now = ctx();
-        if (settings().enabled && content && restoreStoredReply(now.chat, id, content, projection)) rerender(now, id);
+        if (settings().enabled && content && playable(now.chat) && restoreStoredReply(now.chat, id, content, projection)) rerender(now, id);
     }
     function restoreVisible() {
         for (const row of chatElement?.querySelectorAll('.mes[mesid]') || []) restoreRow(Number(row.getAttribute('mesid')));
@@ -1105,7 +1108,7 @@ function runBackground(chatChanged) {
         projection.invalidate('all');
         stage?.reset();
         sceneHistory.reset();
-        if (settings().enabled && content && campaignRuntime(ctx().chat) === 'v4') refreshRevisionDisplay(ctx().chat);
+        if (settings().enabled && content && playable(ctx().chat)) refreshRevisionDisplay(ctx().chat);
         restoreVisible();
         actionStatus='Bereit'; // transient phase labels belong to the chat being left, not its successor
         generationRequest++;
@@ -1124,7 +1127,7 @@ function runBackground(chatChanged) {
         narratorRecovery.invalidate();
         worldJobs.invalidate();
         const now = ctx();
-        if (settings().enabled && content && campaignRuntime(now.chat) === 'v4') {
+        if (settings().enabled && content && playable(now.chat)) {
             clearRevisionContext();
             if (t === ev.MESSAGE_SWIPED) {
                 const rows = onSwipedV4(now.chat, Number(id));
@@ -1214,7 +1217,7 @@ function runBackground(chatChanged) {
         scheduleTurnCards=cards;
         cards();
     }
-    if (settings().enabled && content && campaignRuntime(c.chat) === 'v4') refreshRevisionDisplay(c.chat);
+    if (settings().enabled && content && playable(c.chat)) refreshRevisionDisplay(c.chat);
     renderDebug();
     resumeWorld(); // also recover a pending reply after a full browser reload
 })();

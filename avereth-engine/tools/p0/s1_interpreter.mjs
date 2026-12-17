@@ -1,3 +1,4 @@
+// HISTORISCH (siehe tools/p0/README.md): seit .305 nicht mehr lauffähig, wird nicht repariert.
 // Runtime V4, P0 / S1: the prototype interpreter against the command corpus (plan §16 S1, §11.2, gate §11.7).
 //
 //   node tools/p0/s1_interpreter.mjs                      all cases of tests/eval/commands.jsonl, through SillyTavern

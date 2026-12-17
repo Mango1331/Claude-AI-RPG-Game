@@ -1112,6 +1112,7 @@ function display(msg, content, before, reply, hud) {
 
 /** Restore only an actually visible (or newly selected) reply. No job, event, save or model call. */
 export function restoreStoredReply(chat, id, content, projection) {
+    if (campaignSupport(chat)) return false; // a refused campaign stays untouched
     const msg = chat[id], r = rec(msg), recipe = r?.reply_view;
     if (!recipe || r.panel || r.hud || !activeMessage(msg) || msg.avereth_unplayed || r.text_hash !== hash32(msg.mes)) return false;
     const before = projection.before(chat, id);
@@ -1620,6 +1621,7 @@ export function pendingExtraction(chat) {
 // Re-render only rows whose ancestry changed. Their original prose, inputs and records remain
 // available in the transcript and export, including the original system panel in the record.
 export function refreshRevisionDisplay(chat, id = -1, prior = null) {
+    if (campaignSupport(chat)) return []; // a refused campaign stays untouched: no revision marks, no display rewrite
     const changed = reconcileRevisions(chat, id, prior);
     for (const index of changed) {
         const msg = chat[index];

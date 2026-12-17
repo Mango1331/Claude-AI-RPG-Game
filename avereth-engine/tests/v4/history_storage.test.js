@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat } from '../../src/host.js';
-import { processReplyAny, applyExtraction, restoreStoredReply } from '../../src/v4/runtime.js';
+import { processReplyAny, applyExtraction, restoreStoredReply, refreshRevisionDisplay, onSwipedV4, campaignSupport } from '../../src/v4/runtime.js';
 import { actionPrefix } from '../../src/action_input.js';
 import { createProjection } from '../../src/ui/projection.js';
 import { createChatPersistence, chatOrigin } from '../../src/v4/action_persistence.js';
@@ -77,6 +77,30 @@ test('F12-1 retains twenty live replies, all evidence, foreign displays, drafts 
     assert.notEqual(actionPrefix(archived), actionPrefix(chat));
     archived[first].mes += ' Changed';
     assert.notEqual(actionPrefix(archived,first+1),actionPrefix(chat,first+1));
+});
+
+test('GK305-01: a campaign started before .305 is refused and the revision/restore hooks leave it untouched; a .305 one is restored and reconciled as before', () => {
+    const {chat, first} = campaign();
+    const projection = createProjection();
+    const current = JSON.parse(JSON.stringify(persistView(chat)));
+    const old = structuredClone(current);
+    old[0].extra.avereth.events.find(e => e.t === 'campaign.started').d.engine_version = '4.3.0-c.6.6.304';
+    assert.equal(campaignSupport(current), null);
+    assert.ok(campaignSupport(old));
+    const untouched = JSON.stringify(old);
+    assert.ok(restoreStoredReply(current, first, content, projection));
+    assert.equal(restoreStoredReply(old, first, content, projection), false);
+    assert.deepEqual(refreshRevisionDisplay(old), []);
+    assert.equal(JSON.stringify(old), untouched, 'no panel or HUD written back, no revision mark on load');
+    refreshRevisionDisplay(current);
+    // SillyTavern selects a new swipe of an earlier reply: in .305 the later rows become an inactive revision
+    const swipe = (c) => { const m = c[first]; m.swipes.push('Alaric turns back at the gate.'); m.swipe_info.push({}); m.swipe_id = 1; m.mes = m.swipes[1]; };
+    swipe(current); swipe(old);
+    const swiped = JSON.stringify(old);
+    assert.ok(onSwipedV4(current, first).length > 0);
+    assert.ok(current[first].avereth_fork && current[first + 1].avereth_inactive);
+    assert.deepEqual(onSwipedV4(old, first), []);
+    assert.equal(JSON.stringify(old), swiped, 'no fork, parent or inactive mark, no display rewrite');
 });
 
 test('native and Engine saves verify the compact payload, detect a corrupted receipt and support full storage', async () => {

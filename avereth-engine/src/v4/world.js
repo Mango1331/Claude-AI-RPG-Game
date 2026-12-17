@@ -63,9 +63,8 @@ import { reportPlace, boardPlaceEvents, knownByName } from './known.js'; // Arch
 import { setIntentEvents, endIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
-import { ankaufGold, tradeOf } from './counter.js';
+import { ankaufGold, marketOf } from './counter.js';
 import { wareKey, freeObjectId, itemTraits, itemProfile, priceAudit, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile, standardGearFields, priceOf, tableKey } from './items.js';
-import { settlementSize } from './settlement.js';
 import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
 import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '../content.js';
@@ -3450,7 +3449,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     const opened = openCommitted(s, content, dice, emit, { hold: false, c: cPath });
     if (cPath && opened?.records?.length) latch();
     if (opened) opened.from = fightFrom;
-    if (cPath && !opened) openEquipmentStock(s, content, emit);
+    if (cPath && !opened) openEquipmentStock(s, content, emit, (id) => marketOf(s, content, id));
     // .280 (Fable F4, ENT-312): the window's unseen lasts as long as the reply that tells it: a group that came on the
     // camp unseen and did not attack in it (no fight began or waits) is no longer hidden from him afterwards. Concealment
     // that is not the window's (his stealth, a check) is untouched; a later ambush needs its own cause
@@ -5310,7 +5309,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         }
         if (!seller || seller === 'pc' || !s.scene.present.includes(seller)) { reject(d, 'offer', `the seller ${String(d.seller).slice(0, 40)} is not present`); return; }
         // Handel Stufe 2 (Fachplan Handel 11 §2.2): Gewerbe und Ort des Verkäufers für priceOf (Faktoren, anfangs neutral)
-        const market = { trade: tradeOf(s, seller, content), region: settlementSize(s, content) };
+        const market = marketOf(s, content, seller);
         // Patch 8.1 (live 21.10.2026 10:17: the watchman's own "entry, 10 cp" was paid and no pass followed): at a Living
         // Dungeon's gate, entry is sold only by the gate's own fee, the engine's; his other wares (a torch) stand
         const gateRoot = cPath ? trueDungeonOf(s, s.scene.at) : null;

@@ -463,7 +463,9 @@ export const wareBase = (key) => typeof key === 'string' && !key.startsWith('lin
 // Tabelle: die Stufe bleibt aus (§7.3 Rückbau).
 
 const tableOf = (content) => (content?.prices?.approved === true ? content.prices : null);
-const stem = (t) => normText(t).replace(/(?:es|s)$/, '');
+// GPT-HU-04: a catalog name in the singular or its regular plural ("Rope"/"Ropes", "Torch"/"Torches"), compared whole
+const plural = (a, b) => a === b || `${a}s` === b || `${a}es` === b;
+const sameName = (a, b) => { const x = normText(a), y = normText(b); return plural(x, y) || plural(y, x); };
 
 /** Der Tabellenschlüssel einer Angebotszeile ("service:meal", "goods:torch") oder null (keine freigegebene Tabelle). */
 export function tableKey(content, l) {
@@ -471,7 +473,7 @@ export function tableKey(content, l) {
     if (!t || !l || typeof l.what !== 'string' || l.profile) return null;
     if (l.kind === 'service') return t.services?.[l.service] ? `service:${l.service}` : null;
     if (l.kind !== 'goods') return null;
-    const id = Object.keys(t.goods || {}).find((k) => stem(t.goods[k].name) === stem(l.what));
+    const id = Object.keys(t.goods || {}).find((k) => sameName(t.goods[k].name, l.what));
     return id ? `goods:${id}` : null;
 }
 
@@ -738,7 +740,8 @@ export function unitsOf(n, unit) {
 }
 
 /** Small ordinary specialist stock: fixed offers, never a new seller, remote purchase or free equipment. */
-export function openEquipmentStock(s, content, emit) {
+// GPT-HU-04: market(id) is the seller's trade and region for priceOf (counter.js marketOf), the same as the counter's
+export function openEquipmentStock(s, content, emit, market = () => ({})) {
     if (s.encounter || s.pending_combat?.length) return;
     const place = s.places[s.scene.at];
     if (!place || !/\b(?:smith|smithy|blacksmith|weaponsmith|armou?rer|fletcher|staffmaker|wandmaker|weapons?|armou?ry|workshop|shop|store|stall|forge)\b/i.test(place.name || '')) return;
@@ -764,7 +767,7 @@ export function openEquipmentStock(s, content, emit) {
             const what = gearOfferName(profile);
             if (held.has(wareKey(content, profile))) continue;
             emit({ t: 'offer.created', d: { offer: { id: key, seller: id, at: s.scene.at, status: 'open', canon: false, stock: 'f_gear', turn: s.turn,
-                lines: [{ id: 'l1', what, base, quality, kind: 'goods', equipment: true, qty: 1, price_gold: priceOf(content, profile), profile, key: wareKey(content, profile), src: 'engine' }] } } });
+                lines: [{ id: 'l1', what, base, quality, kind: 'goods', equipment: true, qty: 1, price_gold: priceOf(content, profile, market(id)), profile, key: wareKey(content, profile), src: 'engine' }] } } });
         }
     }
 }

@@ -1,6 +1,7 @@
 // Handel Stufe 0 (Fachplan Handel Kapitel 11, Regel R1 „eine Kasse"): jede Goldbewegung eines Beutels entsteht hier, als
 // das eine Ereignis coin.changed {id, value, delta, why}. Die Aufrufer entscheiden weiter, ob und wie viel gezahlt wird;
-// die Kasse prüft nur, dass Betrag und Stand ganze Zahlen sind, und rechnet den neuen Stand. Die Ereignisse bleiben
+// die Kasse prüft, dass Betrag und Stand ganze Zahlen sind und der Beutel des Spielers nicht unter null fällt (GPT-HU-05),
+// und rechnet den neuen Stand. Die Ereignisse bleiben
 // bytegleich mit den früheren direkten Emittern (dieselben Felder in derselben Reihenfolge).
 
 /**
@@ -11,7 +12,10 @@
  */
 export function coinMove(s, { id, delta, why, base }) {
     const from = base ?? (s?.entities?.[id]?.sheet?.gold || 0);
-    if (!Number.isSafeInteger(delta) || !Number.isSafeInteger(from)) throw new Error(`coinMove: no whole gold amount for ${id} (${from} ${delta})`);
+    if (!Number.isSafeInteger(delta) || !Number.isSafeInteger(from) || !Number.isSafeInteger(from + delta)) throw new Error(`coinMove: no whole gold amount for ${id} (${from} ${delta})`);
+    // GPT-HU-05: the one guard of the purse, for every caller: his purse never falls below zero. The callers check his
+    // coin before they book (a refusal he reads); reaching this is an engine error, never a debt
+    if (id === 'pc' && from + delta < 0) throw new Error(`coinMove: his purse would fall below zero (${from} ${delta}, ${String(why).slice(0, 60)})`);
     return { t: 'coin.changed', d: { id, value: from + delta, delta, why } };
 }
 

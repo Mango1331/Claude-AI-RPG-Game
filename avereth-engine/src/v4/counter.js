@@ -54,6 +54,9 @@ export function tradeOf(s, party, content) {
     return shopKind(s, party, content);
 }
 
+/** GPT-HU-04: the seller's trade and region for priceOf, one reading for the shelf, the counter and a captured line. */
+export const marketOf = (s, content, party) => ({ trade: tradeOf(s, party, content), region: settlementSize(s, content) });
+
 export function shopKind(s, party, content) {
     const role = tradeRole(knownRole(s, party) || '');
     if (!role) return null;
@@ -205,7 +208,7 @@ export function counterQuotes(s, content, party, offers, stock) {
     const venue = kind === 'guild' || venueOf(s, place, party, content);
     if (!kind || !venue) return [];
     // Handel Stufe 2 (Fachplan Handel 11 §2.2): ein Preis je Schlüssel über priceOf (Gewerbe- und Regionalfaktor, anfangs 1)
-    const market = { trade: kind, region: settlementSize(s, content) };
+    const market = marketOf(s, content, party);
     // Handel Stufe 1.2 (§3.1 Regel 2–4): je Händler und Schlüssel eine offene Zeile. Eine erzählte oder erfasste Zeile
     // verdrängt das Regal nicht mehr; das Regal zeigt nur Schlüssel, die noch keine offene Zeile hat
     const held = new Set(Object.values(s.offers).filter(o=>o.status === 'open' && !o.bid && o.seller === party && o.at === at)
@@ -218,7 +221,7 @@ export function counterQuotes(s, content, party, offers, stock) {
         const job = {chainmail:'armorer', staff:'staffmaker', bow:'fletcher', sword:'smith'}[base];
         const visible = {...s, scene:{...s.scene,present:[party]}, entities:{[party]:{kind:'npc',at}},
             places:{[at]:{...place,name:'shop'}},facts:{role:{s:party,p:'occupation',o:job}}};
-        openEquipmentStock(visible,content,e=>quotes.push(e.d.offer));
+        openEquipmentStock(visible,content,e=>quotes.push(e.d.offer),()=>market);
         // One better piece at an established city master. Other ranks require
         // actual world evidence (a shop tag or an explicit offer).
         const ranks = content.rules.ranks.order;

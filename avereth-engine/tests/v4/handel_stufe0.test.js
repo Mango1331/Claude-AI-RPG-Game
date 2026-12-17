@@ -46,6 +46,15 @@ test('Stufe 0 Kasse: coinMove gibt das bisherige Ereignis bytegleich wieder', ()
     assert.throws(() => coinMove(s, { id: 'pc', delta: 1.5, why: 'x' }), /no whole gold/);
 });
 
+test('GPT-HU-05: coinMove ist der eine Schutz der Börse – sein Stand fällt nie unter null, auch nicht über base; ein NSC-Beutel bleibt Sache des Aufrufers', () => {
+    const s = { entities: { pc: { sheet: { gold: 10 } }, 'npc.x': { sheet: { gold: 3 } } } };
+    assert.equal(coinMove(s, { id: 'pc', delta: -10, why: 'all of it' }).d.value, 0);
+    assert.throws(() => coinMove(s, { id: 'pc', delta: -11, why: 'too much' }), /below zero/);
+    assert.throws(() => coinMove(s, { id: 'pc', delta: -6, why: 'second post', base: 5 }), /below zero/);
+    assert.throws(() => coinMove(s, { id: 'pc', delta: Number.MAX_SAFE_INTEGER, why: 'overflow' }), /no whole gold/);
+    assert.equal(coinMove(s, { id: 'npc.x', delta: -2, why: 'npc pays' }).d.value, 1);
+});
+
 test('Stufe 0 Kasse: Kopf = Posten und keine negative Börse über eine Ereigniskette', () => {
     const good = [
         { t: 'coin.changed', d: { id: 'pc', value: 45, delta: -5, why: 'a' } },

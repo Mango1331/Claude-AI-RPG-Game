@@ -143,3 +143,39 @@ test('Handel 2 / §6 Sonderzeile special: the city master\'s single piece has it
     assert.deepEqual([l.profile.rank, l.src, l.stock, l.price_gold], ['E', 'engine', 1, priceOf(content, l.profile)]);
     assert.match(l.key, /^gear:.*:e:fine$/);
 });
+
+// GPT-HU-04 (Auftrag 15): alle elf Tabellenzeilen im Singular und regelmäßigen Plural; die Dienste über ihre typisierte Art
+test('GPT-HU-04: every table row keys in the singular and in its regular plural (Rope/Ropes, Torch/Torches); no other word reading', () => {
+    for (const [id, row] of Object.entries(content.prices.goods)) {
+        const many = /(?:s|sh|ch|x|z)$/i.test(row.name) ? `${row.name}es` : /s$/i.test(row.name) ? row.name.replace(/s$/i, '') : `${row.name}s`;
+        assert.equal(tableKey(content, { what: row.name, kind: 'goods' }), `goods:${id}`, row.name);
+        assert.equal(tableKey(content, { what: many, kind: 'goods' }), `goods:${id}`, many);
+        assert.equal(tableKey(content, { what: row.name.toLowerCase(), kind: 'goods' }), `goods:${id}`);
+    }
+    for (const id of Object.keys(content.prices.services)) assert.equal(tableKey(content, { what: 'whatever the reply calls it', kind: 'service', service: id }), `service:${id}`);
+    assert.equal(Object.keys(content.prices.goods).length + Object.keys(content.prices.services).length, 11);
+    assert.equal(tableKey(content, { what: 'Ropers', kind: 'goods' }), null, 'no stem reading');
+    assert.equal(tableKey(content, { what: 'Rop', kind: 'goods' }), null);
+});
+
+test('GPT-HU-04: with a trade factor the smith\'s F shelf (counter), a captured line of his and priceOf name the same price (one market reading)', async () => {
+    const set = { ...content, prices: { ...content.prices, factors: { ...content.prices.factors, trade: { smith: 2 } } } };
+    const forge = async (c) => {
+        const g = await campaign(c, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });
+        await walk(g, 'loc.alderwatch', { text: '*i walk to the smithy*', at: { new: { name: "Brann's Forge", kind: 'site', parent: 'loc.alderwatch' } },
+            deltas: [{ seq: 1, type: 'person.new', ref: 'smith', name: 'Brann', role: 'blacksmith', desc: ['blacksmith'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' },
+                { seq: 2, type: 'offer', seller: 'smith', lines: [{ what: 'fine dagger', kind: 'goods', service: null, qty: 1, price_gold: 15, said: 'Fine dagger, 15 gold', effect: null, teaches: null, equipment: true, base: 'dagger', quality: 'fine',
+                    phase: 'firm', condition: null, pricing: { basis: 'total', quote: 'Fine dagger, 15 gold' } }] }],
+            prose: 'Brann lays a dagger on the anvil. "Fine dagger, 15 gold."' });
+        const smith = idOf(g, 'Brann');
+        return { g, smith, shelf: counterOffers(g.state(), c, smith).flatMap((o) => o.lines).filter((l) => l.profile?.kind === 'gear'), dagger: openLines(g, smith).find((l) => /dagger/.test(l.what)) };
+    };
+    const { shelf, dagger } = await forge(set);
+    assert.ok(shelf.length >= 3, shelf.map((l) => l.what).join(', '));
+    for (const l of shelf) assert.equal(l.price_gold, priceOf(set, l.profile, { trade: 'smith' }), l.what);
+    assert.deepEqual(shelf.map((l) => l.price_gold), shelf.map((l) => 2 * priceOf(content, l.profile)), 'the factor applies on the shelf');
+    assert.equal(dagger.price_gold, priceOf(set, dagger.profile, { trade: 'smith' }), 'and on the captured line');
+    // neutral factors (the shipped data) leave the shelf as it was
+    const n = await forge(content);
+    assert.deepEqual(n.shelf.filter((l) => /sword/.test(l.what)).map((l) => l.price_gold).sort((a, b) => a - b), [140, 260, 480]);
+});

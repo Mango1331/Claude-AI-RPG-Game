@@ -263,6 +263,6 @@ export function bordering({db},page) {
         const other=db[k];
         return k!==page && other.t===o.t && other.d && (o.t!=='ward'||other.up===o.up) &&
             (edges(other).some(edge=>here.has(edge)) ||
-                (o.t==='ward' && (o.across===other.id || other.across===o.id)));
+                (o.t==='ward' && (o.across===k || other.across===page)));
     });
 }

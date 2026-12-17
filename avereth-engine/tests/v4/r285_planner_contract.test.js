@@ -55,7 +55,7 @@ function hard(o, report) {
 }
 
 test('P1 the prompt: one relation rule where travel_frame stood; the go lists relation, mark, after, guide, alone and no longer within; 7b no longer ties {scene} to an approach; V4-A keeps its prompt', () => {
-    assert.equal(vocab.version, 'cmd-1.12-exp-arch1'); // Paket 1C (gold); .285 E3: cmd-1.11
+    assert.equal(vocab.version, 'cmd-2.0-trade-book'); // Handel Stufe 3: cmd-2.0-trade-book; Paket 1C (gold); .285 E3: cmd-1.11
     const sys = plannerSystem(vocab);
     assert.ok(sys.includes(`\n\n${RELATION_RULE}\n\n`), 'a rule of its own in the story prompt');
     // review of E3 (contract-4): exit is the way out of a building, a room or a Dungeon's part; search the one search of the
@@ -116,8 +116,9 @@ test('P1 the prompt: one relation rule where travel_frame stood; the go lists re
     // that his sale of a buyer's whole lot may name no thing and his acceptance no listed offer – the engine assigns the bid
     // by party and total (commands.js consentTarget): 94 and 71 characters in the story prompts of Ruleset 2 only; a fight's
     // prompts (no trade lines), Ruleset 1 and V4-A unchanged
-    const U30_A3 = ['sell', 'offer.accept'].map((t) => vocab.commands.find((c) => c.type === t)).reduce((n, c) => n + c.plan_summary.length - c.summary.length, 0);
-    assert.equal(U30_A3, 94 + 71);
+    // Handel Stufe 3 (cmd-2.0): sell and offer.accept are gone; trade and pay have no Ruleset-2 line of their own (0 characters)
+    const U30_A3 = ['sell', 'offer.accept'].map((t) => vocab.commands.find((c) => c.type === t)).filter(Boolean).reduce((n, c) => n + c.plan_summary.length - c.summary.length, 0);
+    assert.equal(U30_A3, 0);
     const T6 = 146, N2_09 = 271, U29_P04 = 29, U29_P06 = PARTY_HELP.length + 1;
     for (const [n, max] of sizes.map((n, i) => [n, [51504 + 469 + 26 + T6 + N2_09 + U29_P04 + U29_P06 + U30_A3, 50941 + 469 + 26 + T6 + N2_09 + U29_P04 + U29_P06 + U30_A3, 21344 + 26 + U29_P06, 20948 + 26 + U29_P06][i]])) assert.ok(n <= max, `${n} > ${max}`);
 });
@@ -373,12 +374,13 @@ test('P9 Ruleset 1 keeps the planner prompt of plan-c0.5 (review of E3, round 2)
         // Ruleset 1 keep it
         // User30 .289 A3: Ruleset 2's sell and offer.accept lines (plan_summary) name the null object or offer whose bid the
         // engine assigns; Ruleset 1 keeps both lines of plan-c0.5
-        const TRADE = ['- sell {object, qty, to, min_gold, price_evidence}', '- offer.accept {party_words, agreed_gold, offer, lines, qty, price_evidence}'];
+        // Handel Stufe 3 (cmd-2.0): sell and offer.accept are gone; trade and pay read the same in both Rulesets (no difference)
+        const TRADE = [];
         assert.deepEqual(was.map((l) => l.split(/[:.] /)[0]), [...(fight ? [] : ['- go {to, within}', '- use {object, qty}', ...TRADE, 'travel_frame']), '1', '7b', '7d', ...(fight ? [] : ['- move {dir, target, sprint}'])], JSON.stringify({ fight, privateQuests }));
         // Arch-Paket 4 (§13.6): Ruleset 2's story prompt adds the unlisted rule after the relation rule (UNLISTED_RULE)
         assert.deepEqual(is.map((l) => l.split(/[:.] /)[0]), [...(fight ? [] : ['- go {to, relation, mark, after, guide, alone}', '- use {object, qty}', ...TRADE, 'go.relation', 'Unlisted targets']), '1', '7b', '7d', ...(fight ? [] : ['- move {dir, target, sprint}', ''])]);
         if (!fight) assert.equal(is[1], `${was[1]} Something here that is not his, used only where it is (touched, drunk from, held a moment, a rope pulled), is use with its id too: it stays there and does not become his; take only to take it along.`);
-        if (!fight) assert.deepEqual([is[2], is[3]], [`${was[2]} object: null when he sells a buyer's whole lot without naming a thing.`, `${was[3]} offer: null when his acceptance names no listed one (the engine finds it by party and total).`]);
+        // Handel Stufe 3: the A3 additions of the sell and offer.accept lines are gone with those commands (cmd-2.0)
         // rule 1 without the way to 7d; 7b with go.to {scene} for an approach here; 7d with "whenever she is ready" among the
         // cases of no movement, never a go with after
         const moveLine = (l) => l.startsWith('- move {dir, target, sprint}');
@@ -392,13 +394,15 @@ test('P9 Ruleset 1 keeps the planner prompt of plan-c0.5 (review of E3, round 2)
         // the go line of Runtime V4-A (P1) and the travel_frame instruction where the relation rule stands
         assert.equal(was[0], '- go {to, within}: For local movement toward a perceptible person, sign or vantage in this scene use to:{"scene":"focus in his words"}. Looking alone takes no GO. Following directions out of a building or into another site changes the location. For actual travel, entry or crossing use the established place id, or {"new":"place name"} for a genuinely new site. within is only the established habitat for exploring an unnamed part of it.');
         assert.ok(before.includes('\n\ntravel_frame: "stay" for directions only, refusal, postponement or an unaccepted proposal; "local" if ordinary scene details are unrestricted. For a chosen or requested continuation without unconditional GO: {"choice":"literal player words","to":"destination in choice","with":"present guide ID","after":"short literal subject of the prerequisite"}; use null for absent details. This books no departure. An actual walk to someone or to trade at a visible nearby business is GO to its established place; moving up to someone already present is ordinary scene action.\n\n'));
-        assert.equal(is[4], RELATION_RULE);
+        assert.equal(is[2], RELATION_RULE); // Handel Stufe 3: without the two trade lines the relation rule moves up from is[4]
     }
     // Paket 1C: the same prompt but its money in gold (rule 11, the max/min/amount/agreed field names, the bed and ferry examples):
     // until A0 [51004, 50441, 21344, 20948]
     // Korrekturrunde 1 (K1-09): the activity line names "dusk or sunset = evening" (+26 characters each); until then
     // [50744, 50181, 21346, 20950]
-    assert.deepEqual(sizes, [50770, 50207, 21372, 20976], 'E2: story and fight, with and without private quests (P1)');
+    // Handel Stufe 3 (cmd-2.0-trade-book): trade and pay replace buy, sell and offer.accept in both Rulesets (−1370 characters
+    // in a story prompt, −203 in a fight's); until then [50770, 50207, 21372, 20976]
+    assert.deepEqual(sizes, [49400, 48837, 21169, 20773], 'E2: story and fight, with and without private quests (P1)');
     // the user message: the catalog lines of plan-c0.5, as they were worked out (OR282-B03/C05, User24); Ruleset 2 has none (P2)
     const r1 = (st) => { st.meta.ruleset = 1; return st; };
     const HABITAT = 'realm.valedorn_crown.the_wooded_bends_of_the_millbrook_road_east_of_alderwatch';

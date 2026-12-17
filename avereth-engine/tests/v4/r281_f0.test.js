@@ -39,7 +39,8 @@ test('F0 (1): a nested |null field left out reads as null – offer service, a n
         ['expected go at', { expected: { 1: { arrived: true, at: mill } }, deltas: [{ seq: 1, type: 'arrive', at: mill }] }, (a) => { a.expected[1].at = strip(mill); a.deltas[0].at = strip(mill); }, { 1: 'go' }],
         // Arch-P3/4 (§13.4.3, §13.8): the pair 'expected approach standpoint' ({standpoint: null} of an approach step) → removed:
         // the approach answer and its standpoint are gone from the contract (an approach step is answered {done} like any other)
-        ['expected sell price_gold', { expected: { 1: { sold: false, price_gold: null } }, deltas: [] }, (a) => { a.expected[1] = { sold: false }; }, { 1: 'sell' }],
+        // Handel Stufe 3: the sell step is gone (R5); the desk step's handled_by is the nullable answer field left out
+        ['expected desk handled_by', { expected: { 1: { handled_by: null } }, deltas: [] }, (a) => { a.expected[1] = {}; }, { 1: 'desk' }],
     ];
     for (const [what, explicit, leaveOut, keys = {}] of pairs) {
         const omitted = structuredClone(explicit);

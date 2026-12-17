@@ -21,7 +21,7 @@ test('move only the misplaced list, before the existing receipt, delta and scene
         { seq: 1, type: 'fact', s: 'npc.clerk', p: 'work', o: 'The old seal says "deltas": [}].' },
         { seq: 2, type: 'memory', text: 'He keeps the receipt.', who: ['pc'], imp: 6 },
     ];
-    const keys = { 1: 'desk', 2: 'buy' };
+    const keys = { 1: 'desk', 2: 'pay' }; // Handel Stufe 3: buy is gone (R5); pay has the same answer shape
     const answer = lines({ type: 'fact', s: 'npc.clerk', p: 'work', o: 'The old seal says "deltas": [}].' }, { type: 'memory', text: 'He keeps the receipt.', who: ['pc'], imp: 6 },
         { type: 'answer', step: 1, ...expected[1] }, { type: 'answer', step: 2, ...expected[2] });
     const canonical = read(answer, keys);

@@ -312,8 +312,9 @@ test('N9 B: every card route lapses with a change of place (arrival.js), as the 
 test('N9 B: the finance reader is frozen (src/v4/finance_evidence.js unchanged; a change needs a decision of its own)', () => {
     const text = fs.readFileSync(path.join(root, 'src/v4/finance_evidence.js'), 'utf8').replace(/\r\n/g, '\n');
     // Handel Stufe 3 (Auftrag 15, Entscheidung des Nutzers: Stufe 3 umsetzen): the reader's word helpers namedRecipient,
-    // agreesToAmount and playerPrice are removed; the rest is unchanged
-    assert.equal(crypto.createHash('sha256').update(text).digest('hex'), 'edb5a1829227b8413ee5a5b14b9f19fabaf314572bf732fe0bca500d458fa904');
+    // agreesToAmount and playerPrice are removed; then orderPaidNow (Auftrag 15 Abschluss: unreachable after acceptanceWhy);
+    // the rest is unchanged
+    assert.equal(crypto.createHash('sha256').update(text).digest('hex'), 'c49e19a32389aee480d8672f836c6fab60b2af92ca1b8251224cf10eb4754ae4');
 });
 
 test('N9 B batch b16-rogue-sale #80 (Stufe 3, R5): the sale the reply tells makes no card and moves no coin; nothing is offered for #pay', async () => {

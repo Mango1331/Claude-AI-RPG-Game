@@ -174,7 +174,7 @@ test('V1: the engine checks the fields: a held tent or tarp of his company, his 
 
 test('V1: the fields are part of the command contract (cmd-1.10, plan-c0.3): planner and interpreter validate them by the vocabulary; through the handlers they decide the pause', async () => {
     const activity = content.commandVocab.commands.find((c) => c.type === 'activity');
-    assert.equal(content.commandVocab.version, 'cmd-1.12-exp-arch1'); // Paket 1C: cmd-1.12-exp-arch1 (money fields in whole gold); .285 E3: cmd-1.11 adds the go's optional relation, mark, after, guide, alone; activity as in cmd-1.10
+    assert.equal(content.commandVocab.version, 'cmd-2.0-trade-book'); // Handel Stufe 3: cmd-2.0-trade-book; Paket 1C: cmd-1.12-exp-arch1 (money fields in whole gold); .285 E3: cmd-1.11 adds the go's optional relation, mark, after, guide, alone; activity as in cmd-1.10
     assert.deepEqual([activity.args.watch, activity.args.shelter], [{ type: 'boolean', nullable: true }, { ref: 'object', nullable: true }]);
     assert.match(content.commandVocab.note, /cmd-1\.10 \(Build \.281, Fable review \.279 V1/);
     assert.match(planner.plannerSystem(content.commandVocab), /8b\. His camp: watch and shelter are fields of that rest, sleep or wait/);

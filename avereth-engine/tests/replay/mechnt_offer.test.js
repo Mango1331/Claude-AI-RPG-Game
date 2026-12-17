@@ -15,18 +15,13 @@ const F10 = 'tests/replay/fixtures/mechnt/M1-F-31010-T1.json.gz';
 const E = await engineAt(root);
 const RULE = 'priced true: report that price as the seller\'s offer line too (he can buy it now), never only as a fact';
 
-test('HAN-04 M1-F-31010-T1 turn 16: the buy answer tells the extractor that a price the seller names is her offer line', async () => {
-    const r = await replayTurn(E, F10, 16);
-    assert.deepEqual(r.errors, []);
-    const extract = r.prompts.filter((p) => /^extract/.test(p.purpose)).map((p) => JSON.stringify(p.messages));
-    assert.ok(extract.length >= 1);
-    assert.ok(extract.every((t) => t.includes(JSON.stringify(RULE).slice(1, -1))), 'the rule stands in every extraction prompt with a buy step');
-});
+// Handel Stufe 3: Test 'HAN-04 … the buy answer tells the extractor that a price the seller names is her offer line' entfernt –
+// den buy-Schritt und seine Antwortregel gibt es nicht mehr (R5); seine Bitte ist eine Anfrage (WANTS TO BUY)
 
 test('HAN-04 guard: the engine is unchanged – the recorded answer (price only as a fact) books nothing', async () => {
     const r = await replayTurn(E, F10, 16);
     const rec = E.host.rec(r.chat[r.index + 1]);
-    assert.ok(rec.corrections.some((c) => c.startsWith('NOT BOUGHT — the loft room for tonight')), JSON.stringify(rec.corrections));
+    // Handel Stufe 3: no buy step, so no NOT BOUGHT correction; nothing is booked from the reply (R5)
     assert.equal(r.after.entities.pc.sheet.gold, r.before.entities.pc.sheet.gold);
 });
 

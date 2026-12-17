@@ -33,8 +33,9 @@ async function buying(answers) {
         if (req.purpose.startsWith('extract')) { asked.push(req); return answers.shift() ?? null; }
         return ask(req);
     };
-    await say(g, 'I buy a loaf of bread from the baker.', { type: 'buy', what: 'a loaf of bread', from: null, max_gold: null, any_price: false, qty: null, quote: 'I buy a loaf of bread from the baker.' });
-    assert.deepEqual(g.state().last.outcome.expected_keys, { 1: 'buy' });
+    // Handel Stufe 3 (R5): a buy asks the extractor no step any more; an activity of his is the asked step of this host path
+    await say(g, 'I wait here for half an hour.', { type: 'activity', kind: 'wait', what: 'wait here', minutes: 30, until: null, quote: 'I wait here for half an hour' });
+    assert.deepEqual(g.state().last.outcome.expected_keys, { 1: 'activity' });
     const r = await g.reply('The baker wipes his hands and says nothing of a price yet.');
     return { g, r, asked };
 }
@@ -43,7 +44,7 @@ async function buying(answers) {
 // answer has no usable line, so the one emergency retry reads the corrected answer, which is applied
 test('.185 host path/Arch-P4: a T41-form answer has no usable line; the emergency retry\'s corrected answer is applied (no repair round)', async () => {
     const bad = JSON.stringify({ 1: { bought: false, priced: false }, deltas: [{ type: 'offer', seller: 'baker', price: 2, unit: 'gold' }] });
-    const good = JSON.stringify({ scene: 'here', expected: { 1: { priced: false, taken_anyway: false } }, deltas: [] });
+    const good = JSON.stringify({ scene: 'here', expected: { 1: { minutes: 30, done: true } }, deltas: [] });
     const { r, asked } = await buying([bad, good]);
     assert.deepEqual(asked.map((x) => x.purpose), ['extract', 'extract_emergency']);
     assert.ok(!asked[1].messages.some((m) => m.role === 'assistant'), 'the broken answer is not repeated back');
@@ -52,7 +53,7 @@ test('.185 host path/Arch-P4: a T41-form answer has no usable line; the emergenc
 });
 
 test('.185 host path against: a valid first answer asks no retry; two broken answers stay a failure (no third call)', async () => {
-    const good = JSON.stringify({ scene: 'here', expected: { 1: { priced: false, taken_anyway: false } }, deltas: [] });
+    const good = JSON.stringify({ scene: 'here', expected: { 1: { minutes: 30, done: true } }, deltas: [] });
     const ok = await buying([good]);
     assert.deepEqual(ok.asked.map((x) => x.purpose), ['extract']);
     const bad = JSON.stringify({ 1: { bought: false }, deltas: [{ offer: { seller: 'baker' } }] });

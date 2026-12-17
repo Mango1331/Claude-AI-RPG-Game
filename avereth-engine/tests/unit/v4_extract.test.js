@@ -34,13 +34,14 @@ test('the extractor prompt states every rule and every constraint the validator 
 });
 
 test('the answer shapes stay strict internally while the reader fills harmless soft omissions of a line', () => {
-    for (const t of ['go', 'buy']) assert.deepEqual(strictProblems(expectedShape(t)), [], t);
+    // Handel Stufe 3: the buy step is gone (R5); pay has the same answer shape
+    for (const t of ['go', 'pay']) assert.deepEqual(strictProblems(expectedShape(t)), [], t);
     const ok = parseExtraction([
         '{"type": "answer", "step": "1", "with": null, "met": null}',
         '{"type": "answer", "step": "2", "priced": true, "taken_anyway": false}',
         '{"type": "time", "minutes": 20}',
         '{"type": "offer", "seller": "innkeeper", "lines": [{"what": "room", "kind": "service", "service": "lodging", "qty": 1, "price_gold": 4}]}',
-    ].join('\n'), vocab, ids, { 1: 'go', 2: 'buy' });
+    ].join('\n'), vocab, ids, { 1: 'go', 2: 'pay' });
     assert.equal(ok.valid, true, ok.errors.join('; '));
     assert.equal(ok.complete, true);
     assert.deepEqual(ok.value.expected[2], { priced: true, taken_anyway: false });
@@ -78,7 +79,8 @@ test('the one repair carries the invalid answer and the errors', () => {
 test('delta-0.10 keeps hard money/agency domains but treats ordinary world causality as persistence', () => {
     assert.ok(vocab.rules.some((r) => /registration fee are the engine's; report the story's words about them only as facts/.test(r)));
     assert.ok(vocab.rules.some((r) => /A price someone merely mentions is a fact/.test(r)));
-    assert.deepEqual(Object.keys(vocab.expected.buy.shape), ['priced', 'taken_anyway']);
+    assert.deepEqual(Object.keys(vocab.expected.pay.shape), ['priced', 'taken_anyway']); // Handel Stufe 3: buy is gone (R5)
+    assert.equal(vocab.expected.buy, undefined);
     assert.match(vocab.deltas.find((d) => d.type === 'coin.gift').summary, /never the Guild's payout/);
     assert.match(vocab.deltas.find((d) => d.type === 'object').summary, /TAKE\/GATHER/);
     assert.ok(!vocab.deltas.some((d) => d.type === 'check'), 'generic narrator check delta is gone');

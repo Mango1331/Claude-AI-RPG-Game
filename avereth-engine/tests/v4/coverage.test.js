@@ -15,7 +15,10 @@ const content = await loadContent();
 const source = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 test('every command of the vocabulary has a handler, and every handler a command', () => {
-    assert.deepEqual([...COMMAND_TYPES].sort(), content.commandVocab.commands.map((c) => c.type).sort());
+    // Handel Stufe 3: offer.accept is the engine's own booking step (the HUD's bound choice, a confirmed card, consentOf's
+    // book), no command of the planner's vocabulary any more
+    assert.deepEqual([...COMMAND_TYPES].filter((t) => t !== 'offer.accept').sort(), content.commandVocab.commands.map((c) => c.type).sort());
+    assert.ok(COMMAND_TYPES.includes('offer.accept'));
 });
 
 // Arch-P4 (rewritten, line contract): five line types are translated into the world's steps before they are applied –

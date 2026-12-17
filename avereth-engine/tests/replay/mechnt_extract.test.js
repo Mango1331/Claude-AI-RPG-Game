@@ -76,7 +76,8 @@ const G12 = 'tests/replay/fixtures/mechnt/M1-G-31012.json.gz';
 const W41 = 'tests/replay/fixtures/mechnt/M3-W-32041.json.gz';
 
 test('EXT-02 M1-F-31010-T1 turn 16 and M3-W-32041 turn 3: a known place by its id as ref is read; no incomplete panel for it', async () => {
-    for (const [fx, turn, left] of [[F10, 16, []], [W41, 3, ['line 2: answer for step "2" that was not asked']]]) {
+    // Handel Stufe 3: turn 16's buy is a request with no step (R5); the recorded answer for its step 2 is audited as not asked
+    for (const [fx, turn, left] of [[F10, 16, ['line 4: answer for step "2" that was not asked']], [W41, 3, ['line 2: answer for step "2" that was not asked']]]) {
         const r = await replayTurn(E, fx, turn);
         assert.deepEqual(r.errors, []);
         const rec = reply(r);

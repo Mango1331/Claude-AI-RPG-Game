@@ -169,7 +169,25 @@ test('299 · combat through the shared composer, no implicit draft, reset and ex
         if(id==='duel'){
             await p.selectOption('[data-ac-speed]','3');
             await p.waitForSelector('.ac-cinema',{state:'detached'});
-        }else await p.click('[data-ac-skip]');
+        }else{
+            await p.click('[data-ac-skip]');
+            await p.click('#play');
+            await p.waitForSelector('[data-duel] .ac-cinema');
+            const hidden=await p.evaluate(async()=>{
+                Object.defineProperty(document,'hidden',{value:true,configurable:true});
+                document.dispatchEvent(new Event('visibilitychange'));
+                await Promise.resolve(); // settle onBattleEnd
+                const scene=document.querySelector('#avs-scene');
+                const running=scene.getAnimations({subtree:true}).filter(a=>
+                    a.playState==='running' && a.effect.getTiming().iterations===Infinity).length;
+                delete document.hidden;
+                document.dispatchEvent(new Event('visibilitychange'));
+                return running;
+            });
+            assert.equal(hidden,0);
+            await p.waitForFunction(()=>document.querySelector('#avs-scene').getAnimations({subtree:true})
+                .some(a=>a.playState==='running' && a.effect.getTiming().iterations===Infinity));
+        }
         assert.equal(await p.locator('.ac-cinema').count(),0);
         assert.ok(await empty());
     }

@@ -17,9 +17,17 @@ export function camera(root){
     return map;
 }
 const turns=new WeakMap();
+function stopTurn(svg){
+    const transition=turns.get(svg);
+    if(!transition)return;
+    turns.delete(svg);
+    transition.cancel();
+    // A replacement may need native scrolling before the cancel event runs.
+    svg.classList.remove('av-crossing');
+}
 export function bridge(root,prior,api,ms=530){
     if(!prior?.size || api.motion!=='full')return;
-    for(const svg of root.querySelectorAll('[data-continuity] svg'))turns.get(svg)?.cancel();
+    for(const svg of root.querySelectorAll('[data-continuity] svg'))stopTurn(svg);
     const board=root.querySelector('.ac-board');
     const fight=board?.closest('.avs-combat');
     // Keep an intentionally scrolled formation intact. On a fitted board
@@ -53,7 +61,7 @@ export function bridge(root,prior,api,ms=530){
 export const idleEnsembleLimit=6;
 const idle=new WeakMap();
 export function retireActor(el){
-    turns.get(el)?.cancel();
+    stopTurn(el);
     for(const a of idle.get(el)?.animations || [])a.cancel();
     idle.delete(el);
 }

@@ -73,7 +73,7 @@ export function installStage({context,composer,enabled,projection,content,record
         scene.replaceChildren();
     }
     function syncCover(force=false){
-        const hidden=!!page || !!waits.plan() || by('avs-motion').classList.contains('ac-playing');
+        const hidden=document.hidden || !!page || !!waits.plan() || by('avs-motion').classList.contains('ac-playing');
         if(force || covered!==hidden)restActors(scene,hidden);
         covered=hidden;
     }
@@ -393,6 +393,7 @@ export function installStage({context,composer,enabled,projection,content,record
         if(document.hidden){
             framing=null;
             if(pending)pending.quiet=true;
+            syncCover();
             clearFx?.finish?.();
             paused=root.getAnimations({subtree:true}).filter(a=>a.playState==='running');
             for(const a of paused)a.pause();

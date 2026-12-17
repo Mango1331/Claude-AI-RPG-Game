@@ -23,3 +23,25 @@ Die Konsolidierung ist real und fachlich richtig: eine Preisautorität, gemeinsa
 Architektur beibehalten, kein Rückbau. Vor GPT-GO für persönlichen Spieltest zwei eng begrenzte Korrekturen (HU-07/08) und gezielter N9/Swipe-Nachweis, keine Vollsuite-Wiederholungen, keine weiteren alten Testportierungen, keine zusätzliche Modellforschung. Gezielte Tests: `test:quick` mit bestehender `tests/v4/handel_stufe3.test.js`, neuen Gegenproben darin und unmittelbar betroffenen Registrierungstests; ggf. Einzelmodus hud_matrix mit N9/Swipe-Filter. Keine Freigabeentscheidung durch diesen Review. Danach realer OpenRouter-Naturtest mit UI und persönlicher Featherless-Test (GLM-5.3-Flash low, neue Kampagne) mit korrektem Geld-, Waren-/Eigentums- und Speicherstand als Maßstab. Gelegentliche sichere Freitextrückfrage zulässig, falsche Buchung nicht. Entsprechend der jüngsten Nutzeräußerung: bei wiederkehrenden echten Handelsfehlern nach abgenommener Integration mechanischen Ansatz wie Kampf erwägen, anstatt erneut eine ausufernde Handelsforschung zu starten. Testarchitektur 2.0 vor weiteren großen Integrationen, gesonderter Auftrag. Keine Produktänderung, kein Rebase, keine Providerkosten.
 
 Belege: [15](15_GPT_GEGENREVIEW_UMSETZUNG.md) · [16](16_UMSETZUNG_STUFE_3.md) · [17](17_TESTANPASSUNGSBEDARF.md) · [Nachvergleich](daten/vergleich_8b/) · [ST-Smoke](daten/smoke_st_isolated_304.md).
+
+
+## 5 · Gegenprüfung der letzten Korrektur (`a4b83ba0`, 17.12.2026)
+
+Live bestätigt: A0 und experiment/trade-consolidation beide `a4b83ba0eaf23cd9620a912ba5486e47212df671`, main vor Nachtrag `e94973296793b9575ec1bf7360a16a37756cdf62`. Version .304 unverändert. Gegen `ce9f897c` ausschließlich commands.js und consent.js (+27/−6 Zeilen); keine Änderungen an Tests, UI, Replay oder Modellvertrag. Implementierer hat entsprechend Auftrag keine Tests ausgeführt ([16 §9](16_UMSETZUNG_STUFE_3.md#9--nachtrag-letzte-korrektur-nach-gpt-gegenreview-18)). GPT hat auf fest ausgechecktem Stand nur die betroffenen Schutzfälle und eigene Gegenproben ausgeführt.
+
+| Gegenprobe | Ergebnis |
+|---|---|
+| HU-07 Original (geskripteter gültiger Plan über prepareGenerationAsync, offener 5-Gold-Zahlungsschritt, danach bedingter Rationskauf) | Gold 1200 → 1192, nur Fackeln gekauft, seq2 pending, seq3 refused needs step 2; keine Reparatur und kein gedroppter Schritt. PASS |
+| HU-07 verweigerte Zwischenaktion (give, Objekt nicht vorhanden; Resolver) | nur −8, nachfolgender bedingter Kauf refused. PASS |
+| HU-07 erfüllte Voraussetzung (gültiges 5-Gold-Geschenk zwischen Fackeln und Rationen, voller Planner-Pfad) | −25 = −8 −5 −12, alle drei Schritte resolved. PASS |
+| HU-07 normaler unabhängiger Warenkorb | −20, eine Transaktion mit beiden Zeilen. PASS |
+| HU-07 direkte Abhängigkeit von anderem Kauf derselben Partei | −20, eine Transaktion mit beiden Zeilen. PASS |
+| HU-08 falsches anwesendes Gegenüber (provisioner im als guild_hall getaggten Fixture) | 0 Gold, kein guild.registered, Registrierungskarte. PASS |
+| HU-08 legitimes Gildenpersonal (Guild clerk) | −20, Registrierung genau einmal. PASS |
+| HU-08 Gebühr an Institution ohne konkretes Gegenüber | −20, Registrierung genau einmal. PASS |
+
+**45/45 bestehende gezielte Tests bestanden:** `node --test tests/v4/handel_stufe3.test.js tests/v4/handel_stufe1_ankauf.test.js tests/v4/patch842.test.js tests/v4/stage_trade_routine.test.js` (44/44) plus `node --test --test-name-pattern='8\\.4\\.3 gate' tests/v4/patch843.test.js` (1/1: Torgebühr erneut zahlbar nach Austritt). Acht zusätzliche eigenständige Gegenproben wie oben, insgesamt 53 bestandene Prüfungen. Keine Vollsuite, keine alten Tests geändert, keine Providerkosten.
+
+HU-07/HU-08 damit für die konkret belegten Fehler abgenommen. Vorübergehend konservative Vorprüfung der Börse über getrennte Körbe kann in besonderen Kombinationen unnötig ablehnen (in 16 §9 benannt); sichere Ablehnung/Rückfrage ist akzeptabler als falsche Abbuchung. Keine neue Handelskonstruktion allein deshalb. Bei ausdrücklich genanntem Tor-Gegenüber bleibt die sichere Rückfrage, keine automatisch ausgewiesene Rollenautorität des Wächters. HU-09 statisch plausibel, aber weiterhin kein unabhängiger ST-Browsernachweis: Chromium-Executable fehlt in GPT-Umgebung. Swipe unverändert, intermittierend, keine nachgewiesene Handelsregression. N9/Swipe bei nächster gezielter Hostprüfung bzw. Naturtest beobachten, keine Matrix-Vollrunde oder blindes Fixen.
+
+**GPT-GO für den Abschluss der beauftragten Handelskorrektur und den nächsten Entwicklungsauftrag Testarchitektur 2.0.** Kein weiterer Handelskorrekturauftrag empfohlen. Kein vollständiger grüner Release behauptet, keine persönliche Installation belegt oder eigenmächtig freigegeben. Die alten Prüfungen und offenen Referenzen gehören in den gesonderten Testarchitekturauftrag (aktuelle mechanische Schutzanforderungen und Originale erhalten; keine pauschale Referenzannahme). Danach separater realer OpenRouter-Naturtest bzw. persönlicher Usertest, insbesondere UI, korrekte Buchung, Abbruch, Swipe/Reload. Keine Produktänderung des GPT-Reviews.

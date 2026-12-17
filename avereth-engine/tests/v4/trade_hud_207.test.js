@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { withoutRule } from './handel_ohne_regel.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -15,6 +16,9 @@ import { runExtraction as runLines } from './adapted/runtime.js';
 const f = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/user08_205_trade.json.gz',import.meta.url))));
 const content = await loadProductContent(), party = 'npc.npchide_buyer', offer = 'offer.t60.3';
 const original = structuredClone(f.chat);
+// Handel Stufe 1.5: die Gebotsmechanik (M59, Anfrage, Abgeltung, Nachverhandlung) auf Beute ohne Engine-Wert
+// (tests/v4/handel_ohne_regel.js); M61 und der Tresen behalten die Werte der Referenz
+const storyBids = withoutRule(structuredClone(f.chat));
 const state = chat => {
     const {state,errors} = foldChat(chat);
     assert.deepEqual(errors,[]);
@@ -101,15 +105,15 @@ test('User08 M61 direct acceptance reproduces the physical sale, purse and origi
 });
 
 test('M59 mixed price request with the Skill Stone question preserves the actual bid and locations',async()=>{
-    const chat=structuredClone(original.slice(0,59));
-    const input=append(chat,ask,original[59].mes,'hud_free');
+    const chat=structuredClone(storyBids.slice(0,59));
+    const input=append(chat,ask,storyBids[59].mes,'hud_free');
     const cmds=hudCommands(input.selection),plan={commands:cmds,hud_binding:{id:input.selection.id,decision:'use',seqs:cmds.map(c=>c.seq)}};
     const seen=[];
     await prepareGenerationAsync(chat,content,{llm:async req=>{seen.push(req.purpose);return JSON.stringify(plan);}});
     assert.deepEqual(seen,['plan']);assert.equal(rec(chat[59]).action_error,undefined);
     assert.equal(rec(chat[59]).events.filter(e=>e.t==='decision.opened').length,5);
     assert.deepEqual(rec(chat[59]).events.filter(money),[]);
-    chat.push({mes:original[60].mes,is_user:false,extra:{}});
+    chat.push({mes:storyBids[60].mes,is_user:false,extra:{}});
     assert.ok(processReplyAny(chat,60,content,{}).extract);
     await runLines(chat,60,content,async()=>JSON.stringify(f.bidReport)); // Arch-P3/4 (§13.7.1): ADAPTED MOCK, old envelope → JSON Lines
     assert.equal(rec(chat[60]).extraction.status,'applied');
@@ -119,7 +123,7 @@ test('M59 mixed price request with the Skill Stone question preserves the actual
     assert.equal(after.entities.pc.sheet.gold,120);
 });
 test('a pure enquiry against the existing 352 cp bid never accepts it, including an Extractor sale claim',async()=>{
-    const chat=structuredClone(original);append(chat,ask,'What would you pay for these materials?');
+    const chat=structuredClone(storyBids);append(chat,ask,'What would you pay for these materials?');
     await prepareGenerationAsync(chat,content,{llm:noPlanner});
     assert.deepEqual(rec(chat[61]).events.filter(money),[]);
     chat.push({mes:'The buyer offers to take the materials for the same price.',is_user:false,extra:{}});
@@ -128,11 +132,11 @@ test('a pure enquiry against the existing 352 cp bid never accepts it, including
     await runLines(chat,62,content,async()=>JSON.stringify({scene:'here',expected,deltas:[]})); // Arch-P3/4 (§13.7.1): ADAPTED MOCK, old envelope → JSON Lines
     assert.equal(rec(chat[62]).extraction.status,'applied');
     assert.equal(state(chat).entities.pc.sheet.gold,120);
-    assert.deepEqual(state(chat).objects,state(original).objects);
+    assert.deepEqual(state(chat).objects,state(storyBids).objects);
     assert.equal(state(chat).offers[offer].status,'open');
 });
 test('a settlement disguised as a gift does not pay for the retained stock; an independent tip can coexist',async()=>{
-    const chat=structuredClone(original);append(chat,ask,'Please give me a quote on these.');
+    const chat=structuredClone(storyBids);append(chat,ask,'Please give me a quote on these.');
     await prepareGenerationAsync(chat,content,{llm:noPlanner});
     const settlement='The buyer hands him 6 gold for the risen bones', tip='and adds 1 gold as a tip for his directions';
     chat.push({mes:settlement+', '+tip+'.',is_user:false,extra:{}});
@@ -144,12 +148,12 @@ test('a settlement disguised as a gift does not pay for the retained stock; an i
     await runLines(chat,62,content,async()=>JSON.stringify({scene:'here',expected,deltas})); // Arch-P3/4 (§13.7.1): ADAPTED MOCK, old envelope → JSON Lines
     assert.equal(rec(chat[62]).extraction.status,'applied');
     assert.equal(state(chat).entities.pc.sheet.gold,121);
-    assert.deepEqual(state(chat).objects,state(original).objects);
+    assert.deepEqual(state(chat).objects,state(storyBids).objects);
     assert.equal(state(chat).offers[offer].status,'open');
 });
 
 test('renegotiating an existing bid leaves both sides free until a separate explicit acceptance',async()=>{
-    const chat=structuredClone(original);
+    const chat=structuredClone(storyBids);
     append(chat,{kind:'trade.ask',party,offer},'Can you offer better terms?');
     await prepareGenerationAsync(chat,content,{llm:noPlanner});
     assert.deepEqual(rec(chat[61]).events.filter(money),[]);
@@ -162,7 +166,7 @@ test('renegotiating an existing bid leaves both sides free until a separate expl
     const s=state(chat),counter=localOffers(s,party).find(o=>o.bid && o.price_gold===360);
     assert.ok(counter);
     assert.equal(s.offers[offer].status,'expired');
-    assert.equal(s.entities.pc.sheet.gold,120);assert.deepEqual(s.objects,state(original).objects);
+    assert.equal(s.entities.pc.sheet.gold,120);assert.deepEqual(s.objects,state(storyBids).objects);
     append(chat,{kind:'trade.accept',party,offer:counter.id,rows:counter.lines.map(l=>({id:l.id,units:l.qty}))},'I accept her new bid.');
     await prepareGenerationAsync(chat,content,{llm:noPlanner});
     assert.equal(state(chat).entities.pc.sheet.gold,480);

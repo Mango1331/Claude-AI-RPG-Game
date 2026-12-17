@@ -5,6 +5,7 @@
 // to the buyer, never a sale of everything. lotOnTable completed a "whole lot" price with an older, independent bid of the
 // same buyer. Same campaign and counter as user30_ap3_trade.test.js (fixture user30_288.json.gz, chat #0–#196).
 import test from 'node:test';
+import { withoutRule } from './handel_ohne_regel.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
@@ -16,7 +17,8 @@ import { validateState } from '../../src/validate.js';
 import { toJsonLines } from '../../tools/extract_adapter.mjs';
 
 const content = await loadProductContent();
-const chat = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user30_288.json.gz', import.meta.url)))).chat;
+// Handel Stufe 1.5: die Gebotsmechanik dieses Laufs auf Beute ohne Engine-Wert (tests/v4/handel_ohne_regel.js)
+const chat = withoutRule(JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user30_288.json.gz', import.meta.url)))).chat);
 const BUYER = 'npc.hart_hide_shopkeeper';
 const PELT = 'obj.loot.wolf.pelt.f', FANG = 'obj.loot.wolf.fang.f';
 const ALL = [PELT, FANG, 'obj.loot.restless_skeleton.bone.f', 'obj.loot.armoured_skeleton.bone.f',

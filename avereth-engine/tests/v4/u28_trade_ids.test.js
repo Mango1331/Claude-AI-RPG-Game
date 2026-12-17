@@ -6,6 +6,7 @@
 // is assigned to the stack he chose only when that open sale proves it (same buyer, same loot stack, same units);
 // everything else is refused as before, with a correction the player and the next reply read.
 import test from 'node:test';
+import { withoutRule } from './handel_ohne_regel.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
@@ -19,6 +20,8 @@ import { turnChanges } from '../../src/ui/model/turn_changes.js';
 
 const content = await loadProductContent();
 const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user28_287_trade.json.gz', import.meta.url))));
+// Handel Stufe 1.5: die Gebotsmechanik dieses Laufs auf Beute ohne Engine-Wert (tests/v4/handel_ohne_regel.js)
+withoutRule(F.chat);
 const HARSK = 'npc.exchange_buyer';
 const PELT = 'obj.loot.wolf.pelt.f.enc_t61', FANG = 'obj.loot.wolf.fang.f.enc_t61';
 const OLD_PELT = 'obj.loot.wolf.pelt.f', OLD_FANG = 'obj.loot.wolf.fang.f';

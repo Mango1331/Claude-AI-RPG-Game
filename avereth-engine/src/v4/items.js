@@ -705,8 +705,11 @@ export function openEquipmentStock(s, content, emit) {
         if (e?.kind !== 'npc' || e.at !== s.scene.at || e.status === 'dead') continue;
         const occupation = Object.values(s.facts || {}).filter(f => f.s === id && f.p === 'occupation' && !f.until).map(f => f.o).join(' ');
         const role = normText(`${occupation} ${(e.descriptors || []).join(' ')}`);
-        if (!/\b(?:blacksmith|smith|weaponsmith|armou?rer|fletcher|staffmaker|wandmaker|weapon merchant)\b/.test(role) || /\b(?:former|retired|ex|not)\b/.test(role)) continue;
-        const kind = /staffmaker|wandmaker/.test(role) ? 'staff' : /fletcher/.test(role) ? 'bow' : /armou?rer/.test(role) ? 'chainmail' : 'sword';
+        // Handel Stufe 1.1: das typisierte Gewerbe (delta-2.4-trade) vor den Mustern, die bis Stufe 3 Rückfall bleiben
+        const typed = { smith: /fletcher/.test(role) ? 'bow' : 'sword', armor: 'chainmail', arcane: 'staff' }[e.trade];
+        if (e.trade && !typed) continue;
+        if (!typed && (!/\b(?:blacksmith|smith|weaponsmith|armou?rer|fletcher|staffmaker|wandmaker|weapon merchant)\b/.test(role) || /\b(?:former|retired|ex|not)\b/.test(role))) continue;
+        const kind = typed || (/staffmaker|wandmaker/.test(role) ? 'staff' : /fletcher/.test(role) ? 'bow' : /armou?rer/.test(role) ? 'chainmail' : 'sword');
         // Handel Stufe 1.2 (Fachplan Handel 11 §3.1 Regel 4): je Händler und Warenschlüssel eine offene Zeile; eine erzählte
         // Engine-Zeile derselben Ware steht schon im Buch
         const held = new Set(Object.values(s.offers).filter((o) => o.status === 'open' && !o.bid && o.seller === id && o.at === s.scene.at)

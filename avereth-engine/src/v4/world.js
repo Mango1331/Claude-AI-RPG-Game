@@ -63,6 +63,7 @@ import { reportPlace, boardPlaceEvents, knownByName } from './known.js'; // Arch
 import { setIntentEvents, endIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
+import { ankaufGold } from './counter.js';
 import { wareKey, freeObjectId, itemTraits, itemProfile, priceAudit, gearRetailPrice, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile, standardGearFields } from './items.js';
 import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
@@ -1503,6 +1504,10 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // who the person is shows on their card (occupation), as text: the V3 fact rule would read "Guild clerk" as a
         // reference to the clerk himself
         if (kind === 'npc' && d.role && created.length && !truth(s, created[0], 'occupation').length) occupation(created[0], d.role);
+        // Handel Stufe 1.1 (Fachplan Handel 11 §7.2; delta-2.4-trade): das typisierte Gewerbe einer neuen Person, einmal
+        // gemeldet; tradeOf (counter.js) liest es vor Rolle, Ort und Mustern
+        if (kind === 'npc' && created.length && ['smith', 'armor', 'arcane', 'herbs', 'loot', 'goods'].includes(d.trade) && !s.entities[created[0]]?.trade)
+            emit({ t: 'entity.updated', d: { id: created[0], set: { trade: d.trade } } });
         // Patch 9A.1: the weapon a new person holds ready (person.new armed), as their fact; their sheet takes it when it is
         // first built (src/engine.js rulesetTwoPerson). A legacy campaign keeps no such fact
         if (kind === 'npc' && d.individual_rank === 'E' && rulesetOf(s) >= 2) {
@@ -5812,8 +5817,23 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // Build .138: stacks of the same goods share the unit rate; each line keeps its own object and units
         const names = lines.map(l => l.what);
         const saidAt = bidAnchor(prose, d, s, content, { buyer, goods: names });
-        const t = dealTerms(d, { units: rateUnits(lines, (id) => tradeObject(s, content, id)), reported: d.price_gold, goods: names, saidAt });
+        let t = dealTerms(d, { units: rateUnits(lines, (id) => tradeObject(s, content, id)), reported: d.price_gold, goods: names, saidAt });
         const goods = lines.map(l => unitsText(l.what, l.qty)).join(', ');
+        // Handel Stufe 1.5 (Fachplan Handel 11 §7.2, R3; GPT-Korrektur 4): kauft dieser Käufer alle Posten zur Engine-Zeile
+        // (ankaufGold), wird das erzählte Gebot nicht erfasst: es gilt der Ankaufspreis, der erzählte Betrag ist told
+        // (nur wo das Gebot sonst fest und bindend erfasst würde; ein bedingtes oder unbelegtes bleibt, was es war: nichts Bindendes)
+        const ankauf = cPath && !t.contradicted && Number.isSafeInteger(t.price) && t.terms === 'firm' ? lines.map((l) => ankaufGold(s, content, buyer, l.object, l.qty)) : [];
+        if (ankauf.length && ankauf.every(Number.isSafeInteger)) {
+            const sum = ankauf.reduce((n, x) => n + x, 0);
+            const said = Number.isSafeInteger(t.price) ? t.price : d.price_gold;
+            if (Number.isSafeInteger(said) && said !== sum) {
+                reject({ seq: d.seq ?? 0, type: 'bid', seller: buyer, bid: true, objects: lines.map((l) => l.object), what: goods, told_gold: said, price_gold: sum },
+                    'price_told', `the reply named ${said} gold for ${goods}; the engine buys at ${sum} gold`);
+                corrections.push(`${entityLabel(s, buyer)} buys ${goods} at the engine's fixed price, ${formatGold(sum)}; the ${said} gold the story named does not apply. Tell that price if the story names one.`);
+                system.push(`PREISSCHILD — ${entityLabel(s, buyer)} kauft ${goods} · ${sum} Gold (erzählt: ${said} Gold; es gilt der Engine-Preis)`);
+            }
+            t = { ...t, price: sum };
+        }
         if (t.contradicted) {
             reject(d, 'offer', `the bid of ${d.price_gold} gold is not recorded: ${t.why}`);
             corrections.push(`No bid was recorded for ${goods}: ${t.why}. Nothing was sold; Alaric still holds them and his coin is unchanged.`);

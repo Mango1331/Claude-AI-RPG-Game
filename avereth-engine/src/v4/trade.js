@@ -127,7 +127,8 @@ export function toldContradiction(s, offer, lineIds = null) {
     const told = (s?.told || []).filter((t) => t.seller === offer?.seller && t.told_gold !== t.price_gold);
     if (!told.length) return null;
     for (const l of (offer.lines || []).filter((x) => !lineIds?.length || lineIds.includes(x.id))) {
-        const t = told.find((x) => (x.offer === offer.id && x.line === l.id) || (x.key && x.key === l.key));
+        const t = told.find((x) => (x.offer === offer.id && x.line === l.id) || (x.key && x.key === l.key)
+            || (offer.bid && x.bid && !!l.object && (x.objects || []).includes(l.object)));
         if (t) return { line: l, told: t };
     }
     return null;

@@ -43,8 +43,7 @@ import { settledShares } from '../party_rewards.js';
 import { deriveCharacter, fullMana } from '../derived.js';
 import {
     lineage, placeName, hallOf, hallOfSettlement, guildDestination, guildJourney, settlementOf, sameSettlement, heldBy, membership, today, sameDay, contracts, listingsOf, boardKey, isLooseCoin, listedToday,
-    approachingHere, lodgedAt, OWN_ROOM,
-} from './domain.js';
+    approachingHere, lodgedAt, OWN_ROOM, openOffers } from './domain.js';
 import { sameGoods, sameWant, keyWords, wantedLines } from './world.js';
 import { LOOT_WORDS, lootedHere } from './loot.js';
 import { shopSearch, findTrades, headNoun } from './settlement.js';
@@ -63,6 +62,7 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
+import { ankaufGold } from './counter.js';
 import { foreignOwner, PRICE_QUESTION, PRICE_TOLD, toldContradiction, paidWorkLine, claimFor, claimText, heldTreatmentFor, redeemTreatment, treatmentText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidPart, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit, namesParty, heldUnits } from './trade.js';
 import { sceneStep, sceneSprint, sceneHandle, tacticalHere } from './scene_handles.js';
 import { fieldChoices, fieldChoice, fieldEvents, playerPanelLine } from './field_action.js';
@@ -2613,6 +2613,24 @@ const HANDLERS = {
         // .281 (U4; ENT-361): a lowest price he set that his words do not carry is no consent in advance
         const proven = provenNumber(c, 'min_gold', content, ctx, n.units, [o.name]);
         const min = Number.isInteger(proven.gold) ? proven.gold : null;
+        // Handel Stufe 1.5 (Fachplan Handel 11 §7.2; L61, T88): kauft ein Käufer hier zur Engine-Zeile (ankaufGold), gilt
+        // sie im Freitext wie am Tresen. Sie steht als Gebot im Buch (Preisschild); seine Untergrenze bis zu diesem Preis
+        // ist Zustimmung (Z6) und verkauft sofort, sonst entscheidet seine Annahme. Der Erzähler nennt keinen Preis mehr
+        const buyers = ctx.auth.c && !proven.unproven ? (c.to ? [c.to] : (s.scene.present || []).filter((id) => id !== 'pc'))
+            .filter((id) => Number.isSafeInteger(ankaufGold(s, content, id, o.id, n.units))) : [];
+        if (buyers.length === 1) {
+            const buyer = buyers[0], gold = ankaufGold(s, content, buyer, o.id, n.units);
+            const id = `offer.ankauf.t${s.turn}.${c.seq}`;
+            for (const old of openOffers(s).filter((x) => x.bid && x.seller === buyer && x.lines.some((l) => l.object === o.id))) emit({ t: 'offer.closed', d: { id: old.id, status: 'expired' } });
+            emit({ t: 'offer.created', d: { offer: { id, seller: buyer, bid: true, at: s.scene.at, status: 'open', canon: false, turn: s.turn, price_gold: gold, src: 'engine',
+                terms: 'firm', condition: null, lines: [{ id: 'l1', what: o.name, kind: 'goods', service: null, object: o.id, qty: n.units, price_gold: null }] } } });
+            if (min !== null && min <= gold) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: id, lines: ['l1'], qty: null, agreed_gold: null, price_evidence: null }, ctx, emit);
+            const tag = `PREISSCHILD — ${who(s, buyer)} kauft ${what} · ${gold} Gold (Ankauf der Engine)`;
+            return { status: 'pending', reason: min !== null ? 'below his lowest price' : 'no_consent',
+                line: min !== null ? `NOT SOLD — ${who(s, buyer)} buys ${what} at the engine's ${formatGold(gold)}, below his lowest price of ${formatGold(min)}. ${tag}. Nothing changed hands.`
+                    : `NOT SOLD YET — ${who(s, buyer)} buys ${what} at the engine's ${formatGold(gold)}. ${tag}. His acceptance of that price sells; nothing changed hands.`,
+                extra: [`OPEN DECISION — ${who(s, buyer)} pays ${formatGold(gold)} for ${what}, the engine's fixed buying price; Alaric has NOT sold yet. Narrate no handover of goods or coin and no other price.`] };
+        }
         emit({ t: 'decision.opened', d: { decision: { id: `dec.t${s.turn}.${c.seq}`, kind: 'sale', what: o.name, object: o.id, seller: c.to || null, at: s.scene.at, turn: s.turn, min_gold: min, qty: n.units, seq: c.seq } } });
         ctx.expectedKeys[String(c.seq)] = 'sell';
         if (proven.unproven) return { ...limitAsk('Let the buyer name a price, then stop: he has not agreed to sell.', what, c.min_gold),
@@ -2715,7 +2733,10 @@ const HANDLERS = {
             // Handel Stufe 1.9 (Z3): die letzte Antwort nannte für diese Zeile einen anderen Betrag – Preisschild mit Knopf.
             // Nennt er selbst den Preis (agreed_gold, oben gegen die Summe geprüft: Z6) oder kauft er über HUD/Tresen, wo
             // der Preis gezeigt ist (Z2), widerspricht nichts
-            const z3 = !c.hudTrade && !o.bid && !Number.isSafeInteger(c.agreed_gold) ? toldContradiction(s, o, c.lines) : null;
+            const z3 = !c.hudTrade && !Number.isSafeInteger(c.agreed_gold) ? toldContradiction(s, o, c.lines) : null;
+            // ein Verkauf hat keine Zahlungskarte: das Preisschild steht als Systemzeile, die Engine-Zeile bleibt offen
+            if (z3 && o.bid) return { status: 'pending', reason: PRICE_TOLD, line: `NOT SOLD YET — the last reply named ${z3.told.told_gold} gold for ${z3.told.what}; ${who(s, o.seller)} buys at the engine's ${formatGold(z3.told.price_gold)}. His acceptance of that price sells; nothing changed hands.`,
+                extra: [`OPEN DECISION — ${who(s, o.seller)} pays ${formatGold(z3.told.price_gold)} for ${z3.told.what}, the engine's fixed price, not the ${z3.told.told_gold} gold the story named; Alaric has NOT sold yet. Narrate no handover of goods or coin.`] };
             if (z3) return priceTagCard(s, content, c, o, ctx, emit, z3) || { status: 'refused', reason: PRICE_TOLD, line: `NOT BOUGHT — ${PRICE_TOLD} (${z3.told.told_gold} gold); its price is the engine's ${formatGold(z3.told.price_gold)}. Nothing changes hands.` };
         }
         if (o.bid) return acceptBid(s, content, c, ctx, emit, o);

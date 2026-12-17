@@ -2,6 +2,7 @@
 // did and checks. Only the display changes (P27: the HUD message too, its machine context kept apart); no mechanics.
 // Scene: User29 #112 (Alaric's solo fight with the goblin spearmen, a warrior with Cleave).
 import test from 'node:test';
+import { withoutRule } from './handel_ohne_regel.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
@@ -176,7 +177,8 @@ test('GPT-U29-02: his step\'s own aim (move_target) is told apart from the attac
 test('P27 the HUD bid: his natural sentence; the machine context word for word in the HUD line, never as his words; nothing sold without acceptance', async () => {
     const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user28_287_trade.json.gz', import.meta.url))));
     const HARSK = 'npc.exchange_buyer';
-    const base = structuredClone(F.chat);
+    // Handel Stufe 1.5: die Gebotsmechanik dieses Laufs auf Beute ohne Engine-Wert (tests/v4/handel_ohne_regel.js)
+    const base = withoutRule(structuredClone(F.chat));
     const s0 = foldChat(base).state;
     const draft = tradeDraft(s0, content, { kind: 'trade.ask', party: HARSK, rows: F.t68.input.selection.rows });
     assert.ok(draft.ok, draft.reason);

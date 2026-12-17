@@ -9,6 +9,7 @@
 // the same counter (synthetic replies). Counter-probes: a price question, a real condition, the same price for two lots,
 // "Deal." between two alternatives, two buyers, goods already sold.
 import test from 'node:test';
+import { withoutRule } from './handel_ohne_regel.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
@@ -21,7 +22,8 @@ import { toJsonLines } from '../../tools/extract_adapter.mjs';
 import { openConditionNear, lotDelimitation } from '../../src/v4/finance_evidence.js';
 
 const content = await loadProductContent();
-const chat = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user30_288.json.gz', import.meta.url)))).chat;
+// Handel Stufe 1.5: die Gebotsmechanik dieses Laufs auf Beute ohne Engine-Wert (tests/v4/handel_ohne_regel.js)
+const chat = withoutRule(JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user30_288.json.gz', import.meta.url)))).chat);
 const BUYER = 'npc.hart_hide_shopkeeper';
 const ALL = ['obj.loot.wolf.pelt.f', 'obj.loot.wolf.fang.f', 'obj.loot.restless_skeleton.bone.f', 'obj.loot.armoured_skeleton.bone.f',
     'obj.loot.boar_sounder.hide.f', 'obj.loot.boar_sounder.tusk.f', 'obj.loot.boars.hide.f', 'obj.loot.boars.tusk.f',

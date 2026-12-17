@@ -260,7 +260,8 @@ export function traderHere(state, id) {
     const e = state.entities?.[id];
     const role = [e?.role, e?.occupation, e?.name, ...(e?.descriptors || []), ...Object.values(state.facts || {}).filter((f) => f.s === id && f.p === 'occupation').map((f) => f.o)].filter(Boolean).join(' ');
     const place = state.places?.[state.scene?.at]?.name || '';
-    return TRADER.test(normText(role)) || TRADER.test(normText(place)) || Object.values(state.offers || {}).some((o) => o.status === 'open' && o.seller === id);
+    // Handel Stufe 1.1: das typisierte Gewerbe (delta-2.4-trade) zählt vor den Mustern
+    return !!e?.trade || TRADER.test(normText(role)) || TRADER.test(normText(place)) || Object.values(state.offers || {}).some((o) => o.status === 'open' && o.seller === id);
 }
 
 /** A thing he carries for an active contract (a delivery set down on the recipient's counter is handed over). */

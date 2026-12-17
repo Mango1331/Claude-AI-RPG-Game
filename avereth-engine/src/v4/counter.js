@@ -11,6 +11,8 @@ import { settlementOf } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
 import { deferredTreatment, paidWorkLine, purchaseLines, tradeObject, treatmentPatient } from './trade.js';
 import { trainingOfferWhy } from './growth.js';
+import { deskStaff } from './guild.js';
+import { hallOf } from './domain.js';
 
 const trades = { monster_parts:'loot', smith:'smith', general:'goods', apothecary:'herbs', arcane:'arcane', leather:'armor' };
 const types = { herbs: ['Healing Potion', 'Mana Potion', 'Stamina Tonic'], goods: ['Stamina Tonic'], arcane: ['Mana Potion'] };
@@ -34,6 +36,21 @@ function roleTrade(s, party, content) {
     const bare = { ...s, places: { ...s.places, [at]: { ...(s.places[at] || {}), name: '', tags: [], sub: null } } };
     const kind = shopKind(bare, party, content);
     return kind && kind !== 'goods' ? kind : null;
+}
+
+/**
+ * Handel Stufe 1.1 (Fachplan Handel 11 §7.2; L61, T88): das Gewerbe einer Person aus Weltdaten, eine Stelle für Tresen,
+ * Ankauf und Regal. Zuerst das typisierte Feld trade (Extractor, einmal je neuer Person), dann der Clerk am Schalter
+ * einer Gildenhalle (kauft Monsterressourcen: 'guild'), zuletzt Rolle, Ort und Atlas (shopKind: die Muster aus A0,
+ * Rückfall bis Stufe 3; neue Muster kommen nicht hinzu). null: kein Gewerbe.
+ */
+export const TRADES = ['smith', 'armor', 'arcane', 'herbs', 'loot', 'goods'];
+export function tradeOf(s, party, content) {
+    const e = s.entities?.[party];
+    if (e?.kind !== 'npc' || e.status === 'dead') return null;
+    if (TRADES.includes(e.trade)) return e.trade;
+    if (hallOf(s, s.scene.at) && deskStaff(s).includes(party)) return 'guild';
+    return shopKind(s, party, content);
 }
 
 export function shopKind(s, party, content) {
@@ -131,7 +148,8 @@ function resale(s, content, kind, obj) {
     const p = obj.profile || gearProfile(content,obj);
     const material = obj.kind === 'resource' && (obj.material || obj.source?.how === 'loot');
     if ((obj.rank && rankIndex(obj.rank,content) < 0) || (p && !standard(content,p))) return null;
-    const buys = material ? kind === 'loot' || (kind === 'herbs' && ['venom','herb'].includes(obj.material))
+    // Handel Stufe 1.5 (L61, T88): der Gildenclerk kauft Monsterressourcen wie ein Aufkäufer (75 %), sonst nichts
+    const buys = kind === 'guild' ? !!material : material ? kind === 'loot' || (kind === 'herbs' && ['venom','herb'].includes(obj.material))
         : p?.kind === 'gear' ? kind === (p.slot !== 'weapon' ? 'armor' : p.family === 'focus' ? 'arcane' : 'smith')
         : p?.kind === 'skill_source' ? kind === 'arcane'
         : p ? kind === 'herbs' || (kind === 'arcane' && p.resource === 'mp') || (kind === 'goods' && p.resource === 'sta')
@@ -145,6 +163,18 @@ function resale(s, content, kind, obj) {
     if (!positive(guide)) return null;
     const basis = Math.min(guide,paid ?? guide);
     return Math.max(1, material ? Math.round(basis * 0.75) : Math.floor(basis / 2));
+}
+
+/**
+ * Handel Stufe 1.5 (Fachplan Handel 11 §7.2, R3; L61, T88): was dieser Käufer für so viele Einheiten dieses Objekts zahlt,
+ * die Ankaufszeile der Engine (75 % für Material, 50 % sonst), für jeden Käufer gleich in HUD und Freitext; null, wo er
+ * es nicht kauft oder das Objekt keinen Engine-Wert hat (dann bleibt ein erzähltes Gebot erfasst).
+ */
+export function ankaufGold(s, content, buyer, objectId, units) {
+    const obj = tradeObject(s, content, objectId);
+    if (!obj || !positive(units) || !available(s, buyer)) return null;
+    const each = resale(s, content, tradeOf(s, buyer, content), obj);
+    return positive(each) ? each * units : null;
 }
 
 // Handel Stufe 1.2 (Fachplan Handel 11 §7.2; ENT-438, HF1 d): der 24-h-Nachschub (replenish) entfällt. Alltagsware am
@@ -166,12 +196,12 @@ function venueOf(s, place, party, content) {
 }
 
 export function counterQuotes(s, content, party, offers, stock) {
-    const kind = shopKind(s, party, content), at = s.scene.at, place = s.places[at];
+    const kind = tradeOf(s, party, content), at = s.scene.at, place = s.places[at];
     if (!available(s, party)) return [];
     const key = 'offer.counter.' + hash32(JSON.stringify([at, party])) + '.';
     const common = { seller: party, at, status: 'open', canon: false, stock: 'counter' };
     const quotes = [];
-    const venue = venueOf(s, place, party, content);
+    const venue = kind === 'guild' || venueOf(s, place, party, content);
     if (!kind || !venue) return [];
     // Handel Stufe 1.2 (§3.1 Regel 2–4): je Händler und Schlüssel eine offene Zeile. Eine erzählte oder erfasste Zeile
     // verdrängt das Regal nicht mehr; das Regal zeigt nur Schlüssel, die noch keine offene Zeile hat

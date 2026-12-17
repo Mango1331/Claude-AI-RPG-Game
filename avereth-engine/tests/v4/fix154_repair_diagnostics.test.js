@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { withoutRule } from './handel_ohne_regel.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
@@ -11,6 +12,8 @@ import { validateRecorded as validateState } from '../helpers/area_model.js';
 import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 const content=await loadProductContent();
 const f=JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/batch27_repair.json.gz',import.meta.url))));
+// Handel Stufe 1.5: die Gebotsmechanik dieses Laufs auf Beute ohne Engine-Wert (tests/v4/handel_ohne_regel.js)
+withoutRule(f.rogue);
 const short='obj.loot.wolf.fang.f',full=short+'.enc_t51';
 function pending(kind,i){const chat=structuredClone(f[kind].slice(0,i+1));delete chat[i].extra.avereth;processReplyAny(chat,i,content);return chat;}
 function valid(chat){const x=foldChat(chat);assert.deepEqual(x.errors,[]);assert.deepEqual(validateState(x.state,content),[]);return x.state;}

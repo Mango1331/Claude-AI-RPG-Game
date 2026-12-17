@@ -8,7 +8,9 @@ import { bookSale } from '../../src/v4/trade.js';
 import { applyEvent } from '../../src/state.js';
 const content = await loadProductContent();
 const f = JSON.parse(fs.readFileSync(new URL('./fixtures/run22_prebatch.json', import.meta.url)));
-const base = () => { const s = applyWorld(structuredClone(f.purchase.state), content, structuredClone(f.purchase.answers[0]), { msg: f.purchase.i, prose: f.purchase.prose }).state; s.offers = {}; return s; };
+// Handel Stufe 1.5 (Fachplan Handel 11 §7.2): der Clerk am Gildenschalter kauft Monsterressourcen zur Engine-Zeile
+// (tradeOf 'guild'); die Prüfung der erzählten Gebote läuft hier auf dem Chitin als Ware ohne Engine-Wert
+const base = () => { const s = applyWorld(structuredClone(f.purchase.state), content, structuredClone(f.purchase.answers[0]), { msg: f.purchase.i, prose: f.purchase.prose }).state; s.offers = {}; delete s.objects[object].value_gold; return s; };
 const buyer = 'npc.npclodging_clerk', object = 'obj.loot.bog_strider.chitin.f';
 const turn = (s, commands, text = 'I sell this chitin for at least 5 gold.') => playerTurnV4(s, content, text, { c: true, msg: 500, commands }).state;
 // Build .142 (cmd-1.8 §4.1): his lowest price is consent in advance only with the words that carry it

@@ -26,6 +26,8 @@ test('batch16: original own 17-cp bid, same recorded acceptance: one payment and
     const f = structuredClone(original.sale);
     // Fresh .143 answer: complete located commercial anchor, no ellipsis recovery.
     f.answer.deltas.find(d=>d.type==='bid').said = "17 gold for everything. That's desk price, same as I'd pay the next man.";
+    // Handel Stufe 1.5: die Gebotsmechanik dieses Laufs auf Beute ohne Engine-Wert (wie tests/v4/handel_ohne_regel.js)
+    for (const o of Object.values(f.state.objects)) if (o.kind === 'resource' || o.source?.how === 'loot') delete o.value_gold;
     const r = applyWorld(f.state, content, f.answer, { prose: f.prose, msg: 78 });
     const bid = r.events.find(e => e.t === 'offer.created' && e.d.offer.bid)?.d.offer;
     assert.ok(bid, 'the buyer herself offers 17 gold, not third-party advice');

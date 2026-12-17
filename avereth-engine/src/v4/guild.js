@@ -4,28 +4,25 @@
 // acceptance with its contract slip, the turn-in with the proof check, the payout, Quest XP, the contract count and
 // the promotion. The narrator only tells what the engine booked; the extractor's deltas cannot change any of it.
 import { coinMove } from './cash.js';
-import { rulesetOf as deliveryRuleset, speciesAnchor, speciesMatches } from '../content.js';
-import { deliveryStatus, confirmsOnly, nonphysicalDelivery, deliveryWhere, genericRecipient } from './delivery.js';
-import { nearDungeons, dungeonText, rankText, guildRecord, trueDungeonOf } from './dungeon.js';
-import { clearOf, clearDone, clearTarget, clearReference, cullPopulation, slotNameOf, floorAt, sinceTaken } from './living.js';
-import { O, S, I, E, A, N, validate } from './schema.js';
-import { extractJsonObject } from './json.js';
+import { deliveryStatus, confirmsOnly, deliveryObjectives as deliveriesOf } from './delivery.js';
+import { trueDungeonOf } from './dungeon.js';
+import { clearOf, clearDone, slotNameOf, floorAt, sinceTaken } from './living.js';
+import { A } from './schema.js';
 import { setFactEvents, perceivers, knows, truth, currentFacts, entityLabel, PC_FULL_NAME_FACT, PC_NAME_FACT } from '../knowledge.js';
 import { formatGold } from '../economy.js';
 import { settleQuest, openOf } from '../party_rewards.js';
 import { awardXp, questXp, splitPool } from '../progression.js';
-import { lifeStageOf, isArea, habitatOf, populationsOf, populationFor, popKey } from './population.js';
+import { lifeStageOf } from './population.js';
 import { rankOf, rankIndex } from '../derived.js';
-import { slug, normText, hash32, formatClock } from '../util.js';
+import { slug, normText, formatClock } from '../util.js';
 import { itemProfile, pieceReturn } from './items.js';
-import { placeLabel, placeWords } from './place_book.js';
-import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, listedToday, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey, umlandOf, lineage, kindOf, familyOf, sameFamily } from './domain.js';
+import { hallOf, settlementOf, realmOf, heldBy, membership, listingsOf, listedToday, boardKey, today, contracts, placeName, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey, lineage, sameFamily } from './domain.js';
 import { isV2 } from './contract_terms.js';
 import { contractKeys, contractId, bookOffer } from './quests/core.js';
 import { goalState, perfBase, windowEnd } from './objectives.js';
 import { blockOf, suppliesFor } from './quests/blocks.js';
 import { SITE, anchorsHere, wornByPc } from './anchors.js';
-import { KNOWN, boardPlaceEvents } from './known.js';
+import { boardPlaceEvents } from './known.js';
 
 export const REGISTRATION_OFFER = 'offer.registration';
 export const PLATE_ID = 'obj.guild_plate';
@@ -108,36 +105,9 @@ export function deskStaff(s) {
     });
 }
 
-/**
- * Mechanik-Naturtest GELD-02 (M3-M-32045 #4–#6: "I pay the clerk and sign the slip", "the 20 gold registration fee to the
- * clerk", "from the Guild Registration Clerk at the counter": "counterparty the clerk is not Guild", three generic trade
- * clarifications; the fee was paid at #10): the Guild sells its own offers through the people at its desk. Words name the
- * Guild's side of a Guild offer where they name the Guild, a desk role (clerk, registrar, receptionist, desk) or one of the
- * people at its desk by a name or a look of theirs (deskStaff).
- */
-export function guildSide(s) {
-    const flat = (t) => ` ${normText(String(t ?? '')).replace(/[^a-z0-9]+/g, ' ').trim()} `;
-    const staff = deskStaff(s).map((id) => { const e = s.entities[id]; return flat([e.name, truth(s, id, 'occupation')[0]?.o, e.traits, ...(e.descriptors || [])].filter(Boolean).join(' ')); });
-    return (words) => {
-        const w = flat(String(words ?? '').replace(/^\s*the\s+/i, ''));
-        return w.trim() !== '' && (/\bguild\b/i.test(w) || DESK_ROLE.test(w) || staff.some((x) => x.includes(w)));
-    };
-}
-
 // ------------------------------------------------------------------------------------------------ contracts
 export const slipId = (q) => `obj.slip.${q.id.replace(/^quest\./, '')}`;
 
-/**
- * .281 Etappe 12 (Fachplan D §3.3, §9.1; Ergänzung 01.12.2026 zum Dungeon-/Quest-Gegenreview): the stable exclusive key of
- * a contract to clear a level, "clear:<dungeon>:<floor>", from its booked field only (q.clear). It is the contract's own
- * and never changes with the level's renewal; the proof of HIS clear is a different thing (clearCreditKey: the level
- * instance that was cleared and the place of that clear in the log, .281 Etappe 3 q.clear_credit). No global cycle
- * number is either of them. Null for a contract that clears no level.
- */
-export function clearKey(q) {
-    const c = q?.clear;
-    return c?.dungeon && Number.isInteger(Number(c.floor)) ? `clear:${c.dungeon}:${Number(c.floor)}` : null;
-}
 /** The performance key of the clear he was credited with (Fachplan D §3.3 CLEAR: its instance), or null. */
 export function clearCreditKey(q) {
     const c = q?.clear_credit;
@@ -612,8 +582,6 @@ export const isHunt = (q, content) => {
     return objectives.some((o) => KILL_WORK.has(o.verb)) && objectives.every((o) => KILL_WORK.has(o.verb) || HUNT_SUPPORT.has(o.verb))
         && !objectives.some((o) => (KILL_WORK.has(o.verb) || o.verb === 'FIND') && namesPeople(o.what, content));
 };
-/** A generated listing as the Guild books it: a hunt without the confirmation errands the generator added anyway. */
-export const huntObjectives = (l, content) => (isHunt(l, content) ? l.objectives.filter((o) => !confirmsOnly(o)) : l.objectives);
 /** The trophies a hunt is proven by (its object proofs), else the kills' own. */
 export const trophyText = (q) => {
     const objects = (q.proof || []).filter((p) => p.kind === 'object');
@@ -684,7 +652,6 @@ const carried = (s, what) => {
 // 4.3.0-c.6.6.2: a GIVE of a thing is a delivery too (the oil requisition slip to the keeper); a GIVE of word, a
 // warning or a confirmation leaves nothing in his hands. A thing he gathers to hand over elsewhere (GATHER the herbs,
 // DELIVER them to the apothecary) is that delivery's, not goods for the Guild.
-export const deliveriesOf = (q) => (q.objectives || []).filter((o) => ['DELIVER', 'GIVE'].includes(o.verb) && o.what && !confirmsOnly(o));
 export const goodsOf = (q) => {
     const delivered = new Set(deliveriesOf(q).map((o) => headOf(o.what)));
     return (q.objectives || []).filter((o) => o.what && !confirmsOnly(o) && !delivered.has(headOf(o.what))
@@ -863,10 +830,8 @@ export function contractReady(s, content, q, { c = false } = {}) {
         // Prototype C (4.3.0-c.6): goods he is to gather or get are the work itself: in his hands at the hall, whatever
         // the story says, and the Guild takes them; a delivery is not done while he still carries what it delivers
         // (4.3.0-c.6.6.2: before the goods, so mixed work checks both)
-        const delivery = deliveryRuleset(s) >= 2 ? deliveryStatus(q, s) : null;
+        const delivery = deliveryStatus(q, s);
         if (delivery) return delivery;
-        const owed = deliveriesOf(q).filter((o) => stillCarried(s, q, o).length);
-        if (owed.length && (deliveryRuleset(s) < 2 || !deliveriesOf(q).length)) return { ok: false, mode: 'not_delivered', reason: `he still carries ${owed.map((o) => o.what).join(', ')}: a delivery is done where the goods are handed over`, consume: [] };
         const goods = goodsOf(q);
         if (goods.length) {
             const short = goods.map((o) => ({ o, need: o.qty ?? 1, have: carried(s, o.what).reduce((n, x) => n + (x.qty ?? 1), 0) })).filter((x) => x.have < x.need);
@@ -887,7 +852,7 @@ export function contractReady(s, content, q, { c = false } = {}) {
         }
     }
     const legacy = (q.proof || []).length > 0 ? checkProof(s, q) : { ok: false, consume: [] };
-    const mode = (q.ready || (c && deliveryRuleset(s) >= 2 && deliveriesOf(q).length && !deliveryStatus(q, s))) ? 'story_outcome' : legacy.ok ? 'legacy_verification' : 'not_ready';
+    const mode = (q.ready || (c && deliveriesOf(q).length && !deliveryStatus(q, s))) ? 'story_outcome' : legacy.ok ? 'legacy_verification' : 'not_ready';
     if (mode === 'not_ready') return { ok: false, mode, reason: 'the contract outcome has not yet been established as achieved in the world', consume: [] };
     const short = countShort(s, content, q);
     if (short.length && !(q.ready && q.ready_alternative)) {
@@ -1050,7 +1015,6 @@ export function impossibleEvents(s, content, emit) {
 // ------------------------------------------------------------------------------------------------ board
 /** Ordinary reusable primers, through the existing canonical offer/purchase path; no free Skill or extra lesson ledger. */
 export function openGuildManuals(s, content, emit, hall) {
-    if (deliveryRuleset(s) < 2) return;
     const seller = deskStaff(s)[0];
     if (!seller) return; // Use an actual present clerk; narration of the purchase follows normal seller deduplication.
     const id = `offer.manuals.${slug(hall)}`;
@@ -1064,7 +1028,6 @@ export function openGuildManuals(s, content, emit, hall) {
     emit({ t: 'offer.created', d: { offer: { id, seller, at: hall, status: 'open', canon: true, stock: 'manuals', turn: s.turn, lines } } });
 }
 
-const ORDINAL = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6 };
 /** Does an objective name a Dungeon's guardian or boss by its own name ("the Glimmer Queen")? */
 function namesBoss(what, name) {
     const n = normText(name || '').replace(/^the /, '');
@@ -1084,12 +1047,6 @@ function cullKind(content, o, { species, anchor, role = null, title = null, name
     const young = namesYoung(content, `${o.what} ${o.unit || ''}`);
     return [o.what, o.unit].filter(Boolean).some((w) => namesKind(w, species || '', content.anchors.get(anchor), same))
         && (young || !namesYoung(content, `${species || ''} ${name || ''}`));
-}
-/** The levels a listing's text names ("level 2", "the first level"), or null for none. */
-function levelsNamed(text) {
-    const t = String(text || '').toLowerCase();
-    const ns = [...new Set([...t.matchAll(/\blevel\s+(\d+)\b/g)].map((m) => Number(m[1])).concat([...t.matchAll(/\b(first|second|third|fourth|fifth|sixth)\s+(?:level|floor)\b/g)].map((m) => ORDINAL[m[1]])))];
-    return ns.length ? ns : null;
 }
 
 /**

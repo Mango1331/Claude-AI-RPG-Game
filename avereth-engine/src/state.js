@@ -12,7 +12,7 @@ import { reduceParty, rememberMember } from './party.js';
 //   memories  – episodic memories with participants + witnesses (Character Memory is witness-scoped)
 //   relations – graph edges (attitude, membership, ownership, ...) with history
 //   quests, threads, scene, encounter, clock, rng
-//   places, objects, offers, guild, decisions, services – Runtime V4 domains (src/v4/domain.js); empty in a V3 campaign
+//   places, objects, offers, guild, decisions, services – Runtime V4 domains (src/v4/domain.js)
 import { clone, uniq, hash32 } from './util.js';
 import { bookRoadWindows, emptyDomains, applyDomainEvent, V4_EVENTS } from './v4/domain.js';
 import { applyGrowthEvent } from './v4/growth.js';
@@ -243,7 +243,7 @@ export function applyEvent(state, e) {
             }
             if (d.reset_present && state.party) for (const id of state.scene.present) rememberMember(state,id,from);
             // .281 Etappe 11 (C-1): everyone here parts from him with the move; who goes with him is back in the same minute
-            if (d.reset_present && state.meta?.runtime === 'v4') for (const id of state.scene.present) socialParted(state, id);
+            if (d.reset_present) for (const id of state.scene.present) socialParted(state, id);
             if (d.track_history && d.at !== undefined && d.at !== from && from) state.scene.history = [...(state.scene.history || []), from].slice(-16);
             state.scene.location = d.location ?? state.scene.location;
             state.scene.place = d.place ?? state.scene.place;
@@ -271,7 +271,7 @@ export function applyEvent(state, e) {
                 state.scene.present.push(d.id);
                 // NPC E3 (R10): the turn this person's current presence began, derived from the events (no event of its
                 // own; old saves get it by folding); Runtime V4 only, the V3 path keeps its keys
-                if (state.meta?.runtime === 'v4' && d.id !== 'pc') { (state.scene.since ||= {})[d.id] = state.turn; socialMet(state, d.id); }
+                if (d.id !== 'pc') { (state.scene.since ||= {})[d.id] = state.turn; socialMet(state, d.id); }
             }
             if (d.band) state.scene.positions[d.id] = { band: d.band, cover: d.cover || 'none' };
             if (state.entities[d.id]) state.entities[d.id].location = state.scene.location;

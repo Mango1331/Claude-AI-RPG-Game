@@ -59,16 +59,6 @@ const RECORD_PREDICATES = new Set(['occupation', 'appearance', 'voice', 'manner'
 const SPEECH_PREDICATES = new Set(['says', 'said', 'remark', 'remarked', 'claims', 'claimed', 'reports', 'reported', 'mentions', 'mentioned', 'tells', 'told', 'rumor', 'rumour']);
 const MAX_EPISODES = 3; // the player's own words from before the history window: the most relevant three
 
-/** The V3 card's attitude words (V3 campaigns keep their card as it was). */
-function legacyAttitude(v) {
-    if (v === undefined || v === null) return 'no established attitude';
-    if (v <= -60) return `hostile (${v})`;
-    if (v <= -20) return `wary/unfriendly (${v})`;
-    if (v < 20) return `neutral (${v >= 0 ? '+' : ''}${v})`;
-    if (v < 60) return `friendly (+${v})`;
-    return `trusting (+${v})`;
-}
-
 /**
  * .278 C-0 (Fachplan C §4.1, C1-B): the attitude value is the engine's stance for fights (scene_handles.js sideOf: on his
  * side from +20; policy.js opensViolence: may open violence from -20). Only such a stance is shown, plainly marked as
@@ -141,8 +131,7 @@ export function pcLine(state, content, { combat = !!state.encounter, items = tru
     const e = state.entities.pc;
     const s = e.sheet;
     const dv = deriveCharacter(s, content);
-    // Patch 9A review: a campaign of the three-class rules says so after his class (the lorebook's class entries tell
-    // the two rulesets apart by it); a legacy campaign's line is as it was
+    // Patch 9A review: his line says the three-class rules after his class (the lorebook's class entries are keyed by it)
     const cls = `${s.class ? className(s, content) : 'no Class yet'} (three-class rules)`;
     const guild = currentGuildRank(state);
     const skillList = Object.entries(s.skills).map(([id, v]) => `${skillOf(content, id, state)?.name || id} P${v.prof}`);
@@ -256,67 +245,65 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
     const hp = c ? `${conditionLabel(c.current.hp, c.fixed.max_hp)} (HP ${c.current.hp}/${c.fixed.max_hp})` : statusOf(state, id) === 'dead' ? 'dead' : '';
     const band = c ? c.current.band : pos?.band;
     const cover = c ? c.current.cover : pos?.cover;
-    const v4 = state.meta?.runtime === 'v4';
-    const display = c ? fightName(state, id) : v4 ? `${sceneHandle(state, content, id)} [${id}]` : entityLabel(state, id);
-    // NPC E3 (R10/B1): V4 detail cards keep anchors before the look; compact heads select whole fields below.
-    // The V3 card keeps its order (look, voice).
-    const fields = v4 && cues ? ['voice', 'manner', 'interest'].filter((k) => cues[k]).map((k) => ({ key: k, value: cues[k] })) : [];
+    const display = c ? fightName(state, id) : `${sceneHandle(state, content, id)} [${id}]`;
+    // NPC E3 (R10/B1): detail cards keep anchors before the look; compact heads select whole fields below.
+    const fields = cues ? ['voice', 'manner', 'interest'].filter((k) => cues[k]).map((k) => ({ key: k, value: cues[k] })) : [];
     // User29 P17: a namesake's card says whom they are not ("not Tam the woodcutter")
     const namesakeOf = (Array.isArray(e.namesake_of) ? e.namesake_of : []).filter((x) => state.entities[x]);
     const notThem = namesakeOf.map((x) => { const o = state.entities[x]; const work = truth(state, x, 'occupation')[0]?.o || lookOf(o); return `${o.name || entityLabel(state, x)}${work ? ` the ${work}` : ''}`; });
     const identity = `• ${display} — ${kind}${notThem.length ? ` (another person of the name: not ${notThem.join(', not ')})` : ''}`;
-    const tail = `${look ? `; ${look}` : ''}${!v4 && cues?.voice ? `; voice: ${cues.voice}` : ''}${hp ? `; ${hp}` : ''}${band ? `; ${band}${cover && cover !== 'none' ? `, ${cover} cover` : ''}` : ''}`;
+    const tail = `${look ? `; ${look}` : ''}${hp ? `; ${hp}` : ''}${band ? `; ${band}${cover && cover !== 'none' ? `, ${cover} cover` : ''}` : ''}`;
     lines.push(compact ? compactNpcHead(identity, fields, tail, focusWords, absent)
         : `${identity}${fields.map(({ key, value }) => `; ${key}: ${value}`).join('')}${tail}${absent ? '; NOT PRESENT' : ''}`);
     if (statusOf(state, id) === 'dead') return lines[0];
     const aware = absent ? null : state.scene.awareness[id];
     // .277 (User21 R2-03): hidden from the others, never from his own party here
     const unseen = !absent && state.scene.concealed.includes('pc') && !companionsHere(state).includes(id);
-    const concealment = unseen ? (v4 && c && aware === 'aware' ? '; recorded concealment does not cancel this observer\'s combat awareness' : '; Alaric is currently UNSEEN') : '';
+    const concealment = unseen ? (c && aware === 'aware' ? '; recorded concealment does not cancel this observer\'s combat awareness' : '; Alaric is currently UNSEEN') : '';
     if (e.kind === 'creature') {
         lines.push(`  awareness of Alaric: ${aware || 'not established'}${concealment}`);
     } else {
         const rel = state.relations[`rel.${id}.attitude.pc`];
         const last = rel?.history?.at(-1);
-        const ties = !v4 ? [] : currentFacts(state, (f) => f.s === id && f.visibility !== 'secret'
+        const ties = currentFacts(state, (f) => f.s === id && f.visibility !== 'secret'
             && /\b(?:relationship|related|family|kin|parent|child|daughter|son|sibling|spouse|partner|friend|ally|serves|works_for|employer|member_of|affiliation)\b/i.test(String(f.p || '').replace(/_/g, ' '))).slice(-3);
         const ident = pcIdentityFor(state, id);
         // .277 (User21 R2-02): someone who knows only his surname knows him as that, and not as "Alaric"
         const idText = ident.partial === 'surname' ? `knows him only as "${ident.label}", NOT his given name`
             : ident.level === 'name' ? (ident.label === state.entities.pc.name ? 'knows him by name' : 'knows him by name (' + ident.label + ')') : ident.level === 'seen' ? 'has seen him, does NOT know his name' : 'has never seen him';
         // .278 C-0: what this person knows of his name comes first, so no cap of the line cuts it; the engine's stance follows
-        const stance = v4 ? engineStance(state, id) : '';
-        lines.push(`  toward Alaric: ${v4 ? '' : `${legacyAttitude(rel?.value)}${last?.why ? ` (last change: ${last.why})` : ''}; `}${idText}${aware ? `; awareness: ${aware}` : ''}${concealment}${stance ? `; ${stance}` : ''}`);
+        const stance = engineStance(state, id);
+        lines.push(`  toward Alaric: ${idText}${aware ? `; awareness: ${aware}` : ''}${concealment}${stance ? `; ${stance}` : ''}`);
         if (ties.length) lines.push(`  established ties: ${ties.map((f) => propText(state, f, content, (id) => perspectiveLabel(state, content, id))).join('; ')}`);
         // NPC E2-B (R8, D4): what Alaric and this person agreed between them, open or settled
-        const between = v4 ? agreementsWith(state, id) : { open: [], settled: null, resolved: [] };
+        const between = agreementsWith(state, id);
         if (between.open.length) lines.push(`  open between you: ${between.open.map((t) => t.text).join('; ')}`);
         if (between.settled) lines.push(`  settled between you: ${agreementText({ open: [], settled: between.settled }).replace(/^settled — /, '')}`);
         // .281 Etappe 11 (C-1, Fachplan C §4.3, §4.5 field 3; ENT-88, ENT-145): how this person regards Alaric – their own
         // notes alone, at most two as they stand and an overcome one as earlier; no number, no sum
-        const regard = v4 ? regardText(state, id) : '';
+        const regard = regardText(state, id);
         if (regard) lines.push(`  regard: ${regard}`);
         // the mark stands in the date, where no cap of the line can cut it
         const since = (m) => (settledSince(state, id, m, between.resolved) ? '; settled since' : '');
         const moments = sharedMoments(state, id);
         // .278 C-0 (Fachplan C §4.2, C4-B, C10-B): what they lived through together, from this person's side, in place of the
         // last fight report; the latest personal moment of the two of them; a fight report only when asked for (focus words)
-        const history = v4 ? sharedHistory(state, id) : null;
+        const history = sharedHistory(state, id);
         const shared = history ? historyText(state, id, history, { form: 'card' }) : '';
         if (shared) lines.push(`  shared with Alaric: ${shared}`);
         const ownMoment = history?.lastPersonal || null;
-        const lastMoment = v4 ? ownMoment || (shared ? null : moments.filter((m) => m.kind !== 'combat').at(-1) || null) : moments.at(-1);
-        if (lastMoment) lines.push(`  ${v4 && lastMoment === ownMoment ? 'last personal' : 'last meaningful'}: [${day(lastMoment.minute)}${since(lastMoment)}] ${memoryText(state, lastMoment, id)}`);
+        const lastMoment = ownMoment || (shared ? null : moments.filter((m) => m.kind !== 'combat').at(-1) || null);
+        if (lastMoment) lines.push(`  ${lastMoment === ownMoment ? 'last personal' : 'last meaningful'}: [${day(lastMoment.minute)}${since(lastMoment)}] ${memoryText(state, lastMoment, id)}`);
         const subjects = absent ? ['pc'] : ['pc', ...state.scene.present, state.scene.location];
         const personal = knowledgeOf(state, id);
         // A later observation by this person supersedes a false earlier guess about the same single-valued property.
         // Keep both records as history; a fact this person never learned cannot correct a belief on their card.
-        const witnessed = v4 ? personal.filter(r => r.is_fact && !r.outdated && r.visibility !== 'secret'
-            && r.stance === 'knows' && r.source === 'witnessed' && FUNCTIONAL.has(r.p)) : [];
+        const witnessed = personal.filter(r => r.is_fact && !r.outdated && r.visibility !== 'secret'
+            && r.stance === 'knows' && r.source === 'witnessed' && FUNCTIONAL.has(r.p));
         // .278 C-0 (C10-B): the death of a creature of a fight is the fight's, not a person's knowledge worth a card line,
         // unless this turn's words are about it
         const asked = (r) => !absent && tokenize(propText(state, r, content)).some((w) => focusWords.has(w));
-        const creatureFate = (r) => v4 && state.entities[r.s]?.kind === 'creature' && normPredicate(r.p) === 'status';
+        const creatureFate = (r) => state.entities[r.s]?.kind === 'creature' && normPredicate(r.p) === 'status';
         const rows = personal.filter((r) => !IDENTITY_FACTS.has(r.about) && r.visibility !== 'secret' && (!creatureFate(r) || asked(r))
             && (subjects.includes(r.s) || subjects.includes(r.o) || asked(r)));
         const facts = rows.filter((r) => r.stance === 'knows').slice(absent ? -3 : -5);
@@ -337,7 +324,7 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
         // other meaningful moments that matter to this turn's words (never routine ones: "Kest nodded" is not canon)
         // .278 C-0: a fight report of theirs comes back only for a word of the fight, never for a name alone (the person's, his)
         const names = new Set(tokenize(`${e.name || ''} ${e.known_name || ''} ${state.entities.pc?.name || ''}`));
-        const also = memoriesOf(state, id).filter((m) => isMeaningful(m) && m !== lastMoment && (!v4 || m.kind !== 'combat' || !shared || tokenize(m.text).some((w) => focusWords.has(w) && w.length > 3 && !names.has(w))) && tokenize(m.text).some((w) => focusWords.has(w))).slice(-2);
+        const also = memoriesOf(state, id).filter((m) => isMeaningful(m) && m !== lastMoment && (m.kind !== 'combat' || !shared || tokenize(m.text).some((w) => focusWords.has(w) && w.length > 3 && !names.has(w))) && tokenize(m.text).some((w) => focusWords.has(w))).slice(-2);
         if (also.length && !absent) lines.push(`  also remembers: ${also.map((m) => `[${day(m.minute)}${since(m)}] ${memoryText(state, m, id)}`).join(' | ')}`);
         if (cues.agenda) lines.push(`  agenda: ${cues.agenda}`);
         const secrets = knowledgeOf(state, id).filter((r) => r.is_fact && !r.outdated && r.visibility === 'secret' && r.s !== 'pc');
@@ -446,7 +433,7 @@ export function combatBlock(state, content = null, { hudSpeech = false } = {}) {
     }
     // Patch 4 (live 18.10.2026: the pack mates of the one wolf in the fight stood, paced and growled around it): who is
     // here but not in the fight makes no attack and deals no damage; a story that has them attack brings them in
-    const outside = content && state.meta?.runtime === 'v4' ? state.scene.present.filter((id) => id !== 'pc' && known(id) && !enc.combatants[id] && state.entities[id]?.kind === 'creature' && state.entities[id].status !== 'dead') : [];
+    const outside = content ? state.scene.present.filter((id) => id !== 'pc' && known(id) && !enc.combatants[id] && state.entities[id]?.kind === 'creature' && state.entities[id].status !== 'dead') : [];
     if (outside.length) lines.push(`  Here but NOT in the fight: ${outside.map((id) => `${sceneHandle(state, content, id)}${state.scene.positions[id]?.band ? ` (${state.scene.positions[id].band})` : ''}`).join(', ')}: no attack and no damage from them this turn; they join only on their own Turns after the story has them attack.`);
     if (enc.line) lines.push('  Positions (one shared line): '+enc.order.filter(known).map(id=>{
         const priority=enc.combatants[id].current.priority;
@@ -740,13 +727,13 @@ function retrievalItems(state, content, pinnedIds, recentTurns) {
     for (const m of state.memories) {
         if (m.turn > state.turn - recentTurns) continue; // still visible in the recent chat: do not duplicate it
         if (m.kind === 'meeting') continue; // "first saw Alaric" belongs on that NPC's card, not in the narrator's record
-        if (state.meta?.runtime === 'v4' && wayCommandEpisode(m, placeNames ??= new Set(Object.keys(state.places || {}).flatMap((id) => [state.places[id].name, placeName(state, id)]).map((x) => normText(x).replace(/^the /, ''))))) continue;
+        if (wayCommandEpisode(m, placeNames ??= new Set(Object.keys(state.places || {}).flatMap((id) => [state.places[id].name, placeName(state, id)]).map((x) => normText(x).replace(/^the /, ''))))) continue;
         const text = memoryText(state, m, null);
         items.push({ kind: m.kind === 'episode' ? 'episode' : 'memory', text, entities: [...(m.who || []), ...(m.about || [])], location: m.location, turn: m.turn, importance: (m.importance || 5) / 10, label: `[${day(m.minute)}] ${text}` });
     }
     // a person's record facts live on that person's card (shown when present or named), Alaric's Guild Rank in his line
-    // NPC E3: manner and interest are on the card in V4 only
-    const onCard = (x) => (RECORD_PREDICATES.has(x.p) && state.entities[x.s]?.kind === 'npc' && (state.meta?.runtime === 'v4' || !['manner', 'interest'].includes(x.p))) || (x.s === 'pc' && x.p === 'guild_rank');
+    // NPC E3: manner and interest are on the card
+    const onCard = (x) => (RECORD_PREDICATES.has(x.p) && state.entities[x.s]?.kind === 'npc') || (x.s === 'pc' && x.p === 'guild_rank');
     for (const f of currentFacts(state, (x) => x.visibility !== 'secret' && !IDENTITY_FACTS.has(x.id) && !pinnedIds.has(x.id) && !onCard(x))) {
         // NPC E2-A (R5): what a person said is true as their saying, never as the world's state (the board stays the
         // engine's): the line names them as its speaker
@@ -898,7 +885,7 @@ function retrievalQuery(state, content, input, lastReply) {
  * into its share of the budget. Exported so tests can read the ranking as well as the packed lines.
  */
 export function retrieveRelevant(state, content, { input = '', lastReply = '', budget = DEFAULT_FLEX_BUDGET, pinnedIds = new Set(), recentTurns = DEFAULT_RECENT_TURNS, weights } = {}) {
-    const sceneNode = state.meta?.runtime === 'v4' && state.scene.at ? state.scene.at : state.scene.location;
+    const sceneNode = state.scene.at || state.scene.location;
     const loc = state.entities[sceneNode] || content.locations.get(sceneNode) || state.places?.[sceneNode];
     const others = state.scene.present.filter((id) => id !== 'pc' && state.entities[id]);
     const relStrength = new Map();
@@ -1121,19 +1108,18 @@ export function buildContext(state, content, opts = {}) {
     const budget = opts.flexBudget ?? opts.budget ?? DEFAULT_FLEX_BUDGET;
     const input = opts.input || '';
     const lastReply = proseOnly(opts.lastReply).slice(-1500);
-    const sceneNode = state.meta?.runtime === 'v4' && state.scene.at ? state.scene.at : state.scene.location;
+    const sceneNode = state.scene.at || state.scene.location;
     const loc = state.entities[sceneNode] || content.locations.get(sceneNode) || state.places?.[sceneNode];
     const realmId = loc?.realm || null;
     const realm = realmId ? content.factions.get(realmId)?.name || realmId : null;
     const locStatus = statusOf(state, state.scene.location);
-    const v4 = state.meta?.runtime === 'v4';
-    const placeSuffix = !v4 ? (state.scene.place ? ` — ${state.scene.place}` : '') : state.scene.place && normText(state.scene.place) !== normText(loc?.name || '') ? ` — ${state.scene.place}` : '';
+    const placeSuffix = state.scene.place && normText(state.scene.place) !== normText(loc?.name || '') ? ` — ${state.scene.place}` : '';
     const sections = [];
     // .282 K11 (E8-01/03/07): mechanically relevant content left out before the packing, with its reason (the packer's own
-    // drops are its diagnosis); diagnosed in both packings
+    // drops are its diagnosis); diagnosed
     const lost = [];
     // extra (v2): the register source when it differs from the section name, and a list source's head and entries (the
-    // packer may keep the first entries of a list); the text is the same in both packings
+    // packer may keep the first entries of a list)
     const add = (name, text, priority, own = false, extra = null) => text && sections.push({ name, text, priority, own, tokens: estimateTokens(text), source: extra?.source || name, ...(extra?.entries ? { head: extra.head ?? '', headSep: extra.headSep ?? extra.sep ?? '\n', sep: extra.sep ?? '\n', entries: extra.entries, ...(extra.entryIds ? { entryIds: extra.entryIds } : {}) } : {}) });
 
     // Reserve room for the visible identities when people participate in a fight.
@@ -1149,13 +1135,8 @@ export function buildContext(state, content, opts = {}) {
         const member = state.party?.members[id];
         return member && member.mode !== 'left' && state.entities[id]?.sheet;
     });
-    // .278 C-0 (Fachplan C §4.9): a V4 campaign shows its companions in one block of their own (below); the header line
-    // stays a V3 campaign's
-    const companions = v4 ? [] : memberIds.map(id => {
-        const person = state.entities[id], weapon = person.sheet.equipment?.weapon?.name;
-        return [person.name || id, person.sheet.class, weapon, state.party.members[id].mode, state.party.members[id].combat ? 'combat ready' : 'traveller'].filter(Boolean).join(' · ');
-    });
-    add('header', `[AVERETH ENGINE — authoritative game state, turn ${state.turn}. Numbers, rolls, positions and knowledge below are binding; narrate, never recalculate.]\n${formatClock(state.clock.minute)} | ${loc ? `${loc.name}${realm && (!v4 || normText(realm) !== normText(loc.name)) ? `, ${realm}` : ''}` : 'unknown location'}${placeSuffix} | mode: ${state.mode}${locStatus !== 'exists' && locStatus !== 'alive' ? ` | LOCATION STATUS: ${String(locStatus).toUpperCase()}` : ''}\nSetting: Western-fantasy medieval material culture with mana/high magic; letters and messengers for distance; no modern technology.${companions.length ? '\nPresent companions (actual class and equipped weapon): '+companions.join('; ') : ''}`, 0);
+    // .278 C-0 (Fachplan C §4.9): the companions have a block of their own (below), not the header line
+    add('header', `[AVERETH ENGINE — authoritative game state, turn ${state.turn}. Numbers, rolls, positions and knowledge below are binding; narrate, never recalculate.]\n${formatClock(state.clock.minute)} | ${loc ? `${loc.name}${realm && normText(realm) !== normText(loc.name) ? `, ${realm}` : ''}` : 'unknown location'}${placeSuffix} | mode: ${state.mode}${locStatus !== 'exists' && locStatus !== 'alive' ? ` | LOCATION STATUS: ${String(locStatus).toUpperCase()}` : ''}\nSetting: Western-fantasy medieval material culture with mana/high magic; letters and messengers for distance; no modern technology.`, 0);
     // what Alaric's line carries depends on the turn: items and coin only when trade, loot or items are in play
     const itemScan = `${input} ${lastReply}`;
     const skillNamed = Object.keys(state.entities.pc.sheet?.skills || {}).some((id) => mentioned(skillOf(content, id, state)?.name || id, normText(input)));
@@ -1166,22 +1147,22 @@ export function buildContext(state, content, opts = {}) {
     }), 0);
     if (state.mode === 'creation') add('creation', `CHARACTER CREATION — STEP ${state.creation.step}/2 in progress. Story time is frozen.${state.creation.step === 1 ? ` Base Classes: ${[...content.classes.values()].map((c) => `${c.name} (${c.favored.join('/')})`).join(', ')}.` : ''}`, 0);
     // the System answered creation without the narrator: the first story reply must not reopen the greeting's menu
-    else if (state.creation?.turn != null && (v4 || state.turn === state.creation.turn + 1)) add('creation', 'CHARACTER CREATION is complete. Continue the story; never reopen class/skill selection', 0);
+    else if (state.creation?.turn != null) add('creation', 'CHARACTER CREATION is complete. Continue the story; never reopen class/skill selection', 0);
 
     const queryText = `${input} ${lastReply}`;
     const focusWords = new Set(tokenize(queryText));
     // User29 P34 (#106): the dead of the place a way of this turn leaves stay there; the reply that tells that way starts
     // here but is not here, so they are no actors of it (its arrival resets the scene: arrival.js reset_present)
-    const behind = v4 && !state.encounter ? deadLeftBehind(state, opts.outcome || state.last?.outcome) : new Set();
+    const behind = !state.encounter ? deadLeftBehind(state, opts.outcome || state.last?.outcome) : new Set();
     const others = state.scene.present.filter((id) => id !== 'pc' && state.entities[id] && !behind.has(id));
-    const presentHead = v4 ? 'ACTIVE SCENE — canonical handles (use these exact handles to distinguish or target actors; card knowledge is authoritative relevant recall, not an exhaustive mind dump):' : 'PRESENT (each NPC knows ONLY what its card lists):';
-    const scored = v4 && !state.encounter ? interlocutorScores(state, input, lastReply, opts.outcome || state.last?.outcome) : [];
+    const presentHead = 'ACTIVE SCENE — canonical handles (use these exact handles to distinguish or target actors; card knowledge is authoritative relevant recall, not an exhaustive mind dump):';
+    const scored = !state.encounter ? interlocutorScores(state, input, lastReply, opts.outcome || state.last?.outcome) : [];
     let focusNpcIds = scored.slice(0, 2).map((x) => x.id);
     // NPC E2-B (R6): the people known where an authorized GO of this turn goes take the slots nobody he addressed or
     // acts with before leaving holds (interlocutor score >= 400), two in all. Arch-Paket 2 (§13.5): they are no cards
     // any more but the PEOPLE OF lines of his GO (PLAYER ACTIONS, catalog.js peopleOf); their ids keep each of them
     // out of the other person channels (NOT HERE above all: they may be where he goes). Never present
-    const arrival = v4 && !state.encounter && state.mode !== 'creation' && !opts.systemQuery ? arrivalPeople(state, opts.outcome, input) : null;
+    const arrival = !state.encounter && state.mode !== 'creation' && !opts.systemQuery ? arrivalPeople(state, opts.outcome, input) : null;
     let arrivalIds = [];
     if (arrival) {
         const keep = scored.filter((x) => x.score >= 400).slice(0, 2).map((x) => x.id);
@@ -1198,13 +1179,12 @@ export function buildContext(state, content, opts = {}) {
     // counter's engine lines, trade_input.js counterOffers); a stored offer of the same id is the record and stands once
     // (a merchant by trade, counter.js tradeOf; the Guild desk's Ankauf comes with a trade step). The turn's situation
     // profile stays as it was: only the trade lines and the price rule come
-    const bookFocus = v4 && state.mode !== 'creation' && !state.encounter ? (tradeFocus(opts).length ? tradeFocus(opts)
+    const bookFocus = state.mode !== 'creation' && !state.encounter ? (tradeFocus(opts).length ? tradeFocus(opts)
         : focusNpcIds.filter((id) => !['guild', null, undefined].includes(tradeOf(state, id, content)))) : [];
     const counterBook = bookFocus.flatMap((p) => counterOffers(state, content, p)).filter((o) => o.stock === 'counter' && !state.offers?.[o.id] && (o.lines || []).length);
     // .281 Etappe 8 (F5a Teil B; Fachplan F §3.3.4, Fable .279 V6/W14): "Kontextplan v2" takes every person from ONE
     // selection (knowledge.js selectPeople): perspective first, cheap features for everyone, one level of representation
     // each (no person in two of NOT HERE, NAMED, KNOWN PEOPLE, AWAY and the arrival cards), texts only for the selected.
-    // The old packing (switch off) keeps its channels as they were
     const people = state.mode !== 'creation' ? selectPeople(state, { input, lastReply, focus: focusNpcIds, arrival: arrivalIds, members: memberIds, scored }) : null;
     const compactCards = new Map(focusNpcIds.map((id) => [id, compactNpcCard(state, content, id, focusWords)]));
     const knownNames = ids => ids.map(id => state.entities[id]?.known_name ?? state.entities[id]?.name).filter(Boolean).join(', ') || 'none';
@@ -1214,9 +1194,9 @@ export function buildContext(state, content, opts = {}) {
     // history with him (≤ 80 characters: an anchor, a turning point, the fights and the contract they shared). It replaces
     // the header's companions and their roster entries. A companion who waits elsewhere is named only when his words or
     // the last reply speak of them or of his party: where he last saw them, NOT PRESENT
-    const companionBlock = v4 ? companionLines(state, content, memberIds, focusNpcIds, `${input} ${lastReply}`, people?.away) : null;
+    const companionBlock = companionLines(state, content, memberIds, focusNpcIds, `${input} ${lastReply}`, people?.away);
     if (companionBlock) add('companions', companionBlock.text, 0);
-    if (v4 && others.length && !state.encounter) {
+    if (others.length && !state.encounter) {
         const roster=others.filter(id => !memberIds.includes(id)).map(id => {
             const e=state.entities[id], position=state.scene.positions[id]?.band || 'distance unknown';
             const name = e.kind==='npc' ? (e.known_name ?? e.name) : null;
@@ -1236,21 +1216,21 @@ export function buildContext(state, content, opts = {}) {
     }).filter(([, card]) => card);
     const details = detailOf.map(([, card]) => card);
     if (details.length) add('present', [presentHead, ...details].join('\n'), 1, false, { head: presentHead, entries: details, entryIds: detailOf.map(([id]) => id) });
-    else if (!others.length && state.mode !== 'creation' && !focusNpcIds.length) add('present', v4 ? 'ACTIVE SCENE: nobody besides Alaric.' : 'PRESENT: nobody besides Alaric.', 1);
+    else if (!others.length && state.mode !== 'creation' && !focusNpcIds.length) add('present', 'ACTIVE SCENE: nobody besides Alaric.', 1);
     // .278 C-0: KNOWN PEOPLE is packed below with its own social share (C-F2-B)
-    const continuity = people ? people.known : v4 && state.mode !== 'creation' ? npcContinuity(state, queryText) : [];
+    const continuity = people ? people.known : state.mode !== 'creation' ? npcContinuity(state, queryText) : [];
     // a companion away from him has his short line in the companion block, not a full card here
-    const absent = people ? people.named : state.mode === 'creation' ? [] : namedAbsent(state, normText(queryText)).filter((id) => !(v4 && state.party?.members?.[id] && state.party.members[id].mode !== 'left'));
+    const absent = people ? people.named : state.mode === 'creation' ? [] : namedAbsent(state, normText(queryText)).filter((id) => !(state.party?.members?.[id] && state.party.members[id].mode !== 'left'));
     const namedHead = 'NAMED, NOT PRESENT (continuity only; they are elsewhere unless the story brings them in):';
     // v2: a person named while elsewhere has this card and no KNOWN PEOPLE line besides; the card carries what that line
     // added (where Alaric last witnessed them, their status, bindings, plans and residence)
     const namedCards = absent.map((id) => npcCard(state, content, id, focusWords, { absent: true }) + (people ? witnessedRow(state, id, people.index) : ''));
     if (absent.length) add('named', `${namedHead}\n${namedCards.join('\n')}`, 2, false, { head: namedHead, entries: namedCards, entryIds: absent });
     // User29 P18 (Fachplan §6 P18): a few unused ordinary names for a new person, with the priority rule (src/v4/new_names.js)
-    if (v4 && state.mode !== 'creation') add('new_names', newNamesLine(state, content), 1);
+    if (state.mode !== 'creation') add('new_names', newNamesLine(state, content), 1);
     add('combat', combatBlock(state, content, opts), 0);
     if (state.party) add('party','PARTY AGREEMENTS (engine)\n'+partySummary(state).join('\n'),1);
-    if (v4 && !npcFight && (opts.outcome?.c || opts.outcome?.auth?.c)) {
+    if (!npcFight && (opts.outcome?.c || opts.outcome?.auth?.c)) {
         const known = Object.values(state.quests || {}).filter(q => q.kind === 'guild_contract');
         // .287 (QUEST-06, GPT-U26-02): the hall he is in, or the one this turn's authorized way leads to (outcome.auth.gos, the
         // GO handler's own resolution): its board as the engine has it before the story tells his arrival
@@ -1284,14 +1264,14 @@ export function buildContext(state, content, opts = {}) {
         || (state.decisions || []).some((d) => (d.kind === 'purchase' || d.kind === 'sale') && (!d.at || d.at === state.scene.at));
     // Handel Stufe 1.3 (Fachplan Handel 11 §7.2, HF2-A): where only engine lines are open here (of the merchants in focus)
     // and he has no open trade decision, the narrator names their fixed prices; the total rule stays for captured lines
-    if (v4 && (trading || counterBook.length) && !npcFight && state.mode !== 'creation' && engineOnlyHere(state, tradeFocus(opts), counterBook)) add('price_contract', ENGINE_PRICES, 0, true);
-    else if (v4 && trading && !npcFight && state.mode !== 'creation') add('price_contract', 'PRICES — a price binds only as ONE total in coin for exactly the goods or service named ("fifty-six gold for these fourteen plates", "twenty gold for the room tonight"). A price per piece, several part prices or a usual rate are talk until the trader states that total. Whoever agrees to a price says the total again, also when Alaric proposed it ("Sixty gold it is, for all fourteen plates."); a bare "Done." binds nothing. An appraisal, approval or later delivery keeps a price open until a new total is stated.'
-        + (v4 && engineAnyHere(state, tradeFocus(opts), counterBook) ? ENGINE_FIXED : ''), 0, true);
+    if ((trading || counterBook.length) && !npcFight && state.mode !== 'creation' && engineOnlyHere(state, tradeFocus(opts), counterBook)) add('price_contract', ENGINE_PRICES, 0, true);
+    else if (trading && !npcFight && state.mode !== 'creation') add('price_contract', 'PRICES — a price binds only as ONE total in coin for exactly the goods or service named ("fifty-six gold for these fourteen plates", "twenty gold for the room tonight"). A price per piece, several part prices or a usual rate are talk until the trader states that total. Whoever agrees to a price says the total again, also when Alaric proposed it ("Sixty gold it is, for all fourteen plates."); a bare "Done." binds nothing. An appraisal, approval or later delivery keeps a price open until a new total is stated.'
+        + (engineAnyHere(state, tradeFocus(opts), counterBook) ? ENGINE_FIXED : ''), 0, true);
 
     // .185 (Z1.2; natural batch 13.11.2026, Rogue T40–T43: the innkeeper asked four times for the room paid in T39):
     // what the engine booked here that stays paid
     // Paket 1D: every service paid here and still owed, not only a bed (trade.js paidHere)
-    const paid = v4 && (opts.outcome?.c || opts.outcome?.auth?.c) && state.mode !== 'creation' ? paidHere(state) : [];
+    const paid = (opts.outcome?.c || opts.outcome?.auth?.c) && state.mode !== 'creation' ? paidHere(state) : [];
     const lastReward=state.credits?.findLast(c=>c.quest && c.at===state.scene.at && state.turn-c.turn<=3 && c.turn<state.turn);
     if (lastReward) {
         const claims=Object.values(state.party?.claims || {}).filter(a=>a.source===lastReward.quest);
@@ -1301,7 +1281,7 @@ export function buildContext(state, content, opts = {}) {
     if (paid.length) add('paid_here', `PAID HERE (booked by the engine): ${paid.map((p) => `${p.what || 'a bed here'}${p.gold !== null ? `, ${p.gold} gold` : ''} to ${anyLabel(state, content, p.by)}${p.service === 'lodging' ? '' : ' (the service itself is still owed)'}`).join(' · ')}. Settled: nobody asks for it, quotes it or charges it again; a price named now is for something else.`, 0, true);
 
     // Prototype C (4.3.0-c.6.6.5): the settlement around Alaric lives (crowd by time of day, everyday trades by size)
-    if (v4 && !state.encounter && (opts.outcome?.auth?.c || opts.outcome?.c)) add('settlement', settlementLife(state, content), 1);
+    if (!state.encounter && (opts.outcome?.auth?.c || opts.outcome?.c)) add('settlement', settlementLife(state, content), 1);
     // .281 Etappe 13 (G-K2 / I-P3; Fachplan G §7.1, Fachplan I §5.4, Beleg 04 §3, TG25): the character of the settlement
     // this turn brings him into from outside (his first visit: the full line; any later arrival: the short form) and, in
     // the first story turn, of the start city (visited by start knowledge: the short form); nothing inside a settlement.
@@ -1309,13 +1289,13 @@ export function buildContext(state, content, opts = {}) {
     // Gegenreview 2 (Nr. 15; ENT-324, Fachplan F §3.7 "höchstens 2 Anlasszeilen je Zug über B, C und G zusammen"): it is
     // one of the turn's at most two optional occasion lines, after the hint and before the motif line (occasions below)
     let settlementLine = false;
-    if (v4 && !state.encounter && state.mode !== 'creation' && !opts.systemQuery && (opts.outcome?.auth?.c || opts.outcome?.c)) {
+    if (!state.encounter && state.mode !== 'creation' && !opts.systemQuery && (opts.outcome?.auth?.c || opts.outcome?.c)) {
         const occasion = characterOccasion(state, content, opts.outcome);
         const line = occasion ? characterLine(state, content, occasion) : '';
         if (line) { add('settlement_character', line, 1); settlementLine = true; }
     }
 
-    if (v4 && !state.encounter) {
+    if (!state.encounter) {
         const area = lineage(state, state.scene.at).map(id => state.places[id]).find(p => p.encounter_levels);
         if (area) add('world_area', `AREA LEVELS — ${area.name}: ${area.encounter_levels.join('–')}. Fixed world default for suitable new outdoor foes, never PC scaling. Specific local populations and existing individual profiles take priority.`, 0);
         else if (lineage(state, state.scene.at).some(id => ['region', 'wilderness'].includes(state.places[id].kind)))
@@ -1336,26 +1316,25 @@ export function buildContext(state, content, opts = {}) {
     // trade this turn (buy, sell, accepting an offer) together with such words. The first talk with a smith before any
     // offer exists is such a turn. .281 Etappe 9: the one rule (src/v4/settlement.js gearTradeTurn), unchanged, which the
     // planner's and the extractor's catalogs read too (F-P7/ENT-325)
-    const gearTurn = v4 && gearTradeTurn(state, content, { input, outcome: opts.outcome });
+    const gearTurn = gearTradeTurn(state, content, { input, outcome: opts.outcome });
     // .281 F5a (§3.3.2): the market's rules in the rules allowance; the goods recorded here are the protected trade
     // data below (Teil B)
     if (gearTurn) add('gear_market', gearMarketText(content, true), 0);
     // .281 Etappe 8 (F5a Teil B; ENT-354, ENT-360, ENT-361; Fachplan F Ergänzung Wirtschaft): in a trade (the turn's
     // trade, an open offer or his open decision here, or the gear market's own turn) the trade here now is mandatory
     // data of "Kontextplan v2": the positions with what is left and their price, the counterparty, a bid as one package,
-    // his limits; closed offers and bought-up positions are none of it. The old packing keeps RECORDED GOODS above
+    // his limits; closed offers and bought-up positions are none of it
     if ((trading || gearTurn || counterBook.length) && !npcFight && state.mode !== 'creation') {
         const lines = tradeHere(state, content, tradeFocus(opts), counterBook);
         if (lines.length) add('trade_open', `TRADE HERE NOW (the engine's record; only these can be bought or sold here now: what was bought up, sold or closed is not on offer; a price not shown is not set):\n${lines.join('\n')}`, 0);
     }
 
-    // AP-11 (II-B Ivo I221): his question about his Guild rank gets the engine's condition of the next rank (context plan v2;
-    // the old packing stays byte for byte)
-    if (v4 && state.mode !== 'creation' && RANK_ASK.test(input || '')) {
+    // AP-11 (II-B Ivo I221): his question about his Guild rank gets the engine's condition of the next rank
+    if (state.mode !== 'creation' && RANK_ASK.test(input || '')) {
         const line = promotionLine(state, content);
         if (line) add('guild_rank', line, 0);
     }
-    if (v4 && /\b(?:skill stones?|passive stones?|primers?)\b/i.test(input || '')) {
+    if (/\b(?:skill stones?|passive stones?|primers?)\b/i.test(input || '')) {
         add('learning_sources', 'LEARNING SOURCES — Guild primers are manuals for their named techniques. Teachers teach by practice. Active Skill Stones are distinct, uncommon finds from specific sources. A rumour or ordinary shop does not establish one in stock. Passive Stones are exceptionally rare and use their own progression rules. Use established offers and finds as recorded.', 1);
     }
 
@@ -1367,12 +1346,12 @@ export function buildContext(state, content, opts = {}) {
     if (hardHere.length > pinned.length) lost.push({ source: 'facts', reason: 'cap', cap: 6, dropped: hardHere.slice(0, -6).map((f) => f.id) });
     if (pinned.length) add('facts', `ESTABLISHED FACTS (binding; they change only with an in-world cause):\n${pinned.map((f) => `- ${propText(state, f, content, (id) => perspectiveLabel(state, content, id))} (since ${day(f.since.minute)}${f.source?.because ? `; cause: ${f.source.because}` : ''})`).join('\n')}`, 0);
 
-    const activeQuests = v4 ? Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active') : [];
+    const activeQuests = Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active');
     // Prototype C (4.3.0-c.6): a hunt is proven by its contract slip, goods by the goods (src/v4/guild.js proofMemory)
     const cTurn = !!(opts.outcome?.auth?.c || opts.outcome?.c);
     // .269 (User19 T9-T11): on a detour from a journey that stopped short of its Dungeon, the contracts of that Dungeon
     // are not this scene's action: one compact line each instead of the full memory, so the chosen side matter keeps room
-    const detour = v4 && state.scene.approaching && !approachingHere(state) ? state.scene.approaching : null;
+    const detour = state.scene.approaching && !approachingHere(state) ? state.scene.approaching : null;
     const aside = detour ? activeQuests.filter((q) => (q.dungeon || q.clear?.dungeon) === detour) : [];
     if (aside.length) add('quests_aside', `ACTIVE QUEST, NOT PURSUED IN THIS SCENE — ${aside.map((q) => `${q.title} (at ${placeName(state, detour)}, not reached)`).join('; ')}. Keep it as background only; nothing of this scene belongs to it unless the engine establishes a connection.`, 0);
     if (npcFight && activeQuests.length) add('quests', 'ACTIVE QUESTS — ' + activeQuests.map(q => q.title).join(', '), 1);
@@ -1409,11 +1388,11 @@ export function buildContext(state, content, opts = {}) {
     }
 
     // Patch 2: Alaric's own goals (src/v4/intents.js): a few short lines, so the story knows where he is headed
-    const goals = v4 ? goalLines(state) : [];
+    const goals = goalLines(state);
     if (goals.length) add('goals', `ALARIC'S GOALS (his own decisions: remember them; never act, decide or move him toward them for him):\n${goals.map((g) => `- ${g.status === 'paused' ? '(paused) ' : ''}${g.text}`).join('\n')}`, 1);
     // Patch 6: the obstacles and hazards of this place (src/v4/features.js), the engine's state of them; hidden ones only
     // here, for the narrator (never to be revealed or sprung by the story: only the engine finds or springs them)
-    const feats = v4 ? featuresAt(state, state.scene.at, { hidden: true }) : [];
+    const feats = featuresAt(state, state.scene.at, { hidden: true });
     if (feats.length) {
         const seen = feats.filter((f) => !f.hidden).map(featureText);
         const hid = feats.filter((f) => f.hidden).map(featureText);
@@ -1424,7 +1403,7 @@ export function buildContext(state, content, opts = {}) {
     }
     // Patch 7: where he is in a dungeon and the ways from here (src/v4/dungeon.js): this room and its neighbours only,
     // never the whole dungeon; hidden ways for the narrator alone (only his search or the engine finds them)
-    const dun = v4 ? dungeonOf(state, state.scene.at) : null;
+    const dun = dungeonOf(state, state.scene.at);
     if (dun) {
         const ways = exitsFrom(state, state.scene.at, { hidden: true });
         // .190 (B5): and in a Living Dungeon the engine's way on, down or the end of the level (src/v4/sections.js)
@@ -1445,19 +1424,19 @@ export function buildContext(state, content, opts = {}) {
     // review of Patch 7: the known Dungeons near the town he is in, only when they matter (at the Guild hall, or when
     // a Dungeon or one of them is spoken of): common knowledge here, as the Guild has them on record (final review: never
     // what the world keeps hidden or Alaric alone saw)
-    const town = v4 && !dun ? settlementOf(state, state.scene.at) : null;
+    const town = !dun ? settlementOf(state, state.scene.at) : null;
     const near = town ? nearDungeons(state, town, realmOf(state, town), { guild: true }) : [];
     if (near.length && (hallOf(state, state.scene.at) || /\bdungeons?\b/.test(scan) || near.some((id) => scan.includes(normText(state.places[id].name))))) {
         add('dungeon', `KNOWN DUNGEONS NEAR ${state.places[town].name.toUpperCase()} (common knowledge here; the Guild keeps records of them; the same places in every telling): ${near.map((id) => `${state.places[id].name} — ${dungeonText(state, id, { guild: true }).replace(/^a Dungeon: /, '')}${state.places[id].where ? `; ${state.places[id].where}` : ''}${state.places[id].known === 'unknown' ? ' (Alaric has not heard of it yet: someone may tell him)' : ''}`).join(' · ')}`, 2, false, { source: 'dungeons_near' });
     }
-    const namedDungeons = v4 ? Object.keys(state.dungeons || {}).filter(id => state.places[id]?.name && normText(input).includes(normText(state.places[id].name))) : [];
+    const namedDungeons = Object.keys(state.dungeons || {}).filter(id => state.places[id]?.name && normText(input).includes(normText(state.places[id].name)));
     const dungeonQuestion = /\b(?:dungeons?|deeper|lower|floors?|levels?|guardians?|seals?)\b/i.test(input);
     const accessRoot = dun || (namedDungeons.length === 1 ? namedDungeons[0] : !namedDungeons.length && dungeonQuestion && near.length === 1 ? near[0] : null);
-    const access = v4 && accessRoot ? guardianAccessLines(state, accessRoot, { floor: dun ? Math.max(1, livingFloorAt(state, state.scene.at)) : null }) : [];
+    const access = accessRoot ? guardianAccessLines(state, accessRoot, { floor: dun ? Math.max(1, livingFloorAt(state, state.scene.at)) : null }) : [];
     let witnessedFight=null;
     // The last fight may be outside the actual chat window even when its turn is recent.
     // Only recall a witnessed death in response to an explicit question about that person.
-    if (v4 && !state.encounter && /\b(die[ds]?|killed|death|fell|starb|gestorben|tod|gefallen|getötet)\b/i.test(input || '')) {
+    if (!state.encounter && /\b(die[ds]?|killed|death|fell|starb|gestorben|tod|gefallen|getötet)\b/i.test(input || '')) {
         const lost = new Set(Object.values(state.entities).filter(e=>e.kind==='npc' && e.status==='dead'
             && e.name && mentioned(nameOf(state,e.id),normText(input))).map(e=>e.id));
         const m = state.memories.findLast(m=>m.kind==='combat' && m.turn > state.turn-(opts.recentTurns??4)
@@ -1495,16 +1474,16 @@ export function buildContext(state, content, opts = {}) {
     if (rulesTexts.length) add('rules', `RULES (situational):\n${rulesTexts.join('\n---\n')}`, 0, true);
     // Gen 3.5: the World Envelope (src/v4/envelope.js): the causal limits of this reply, nothing for a scene without them.
     // Its own allowance, like the rules and the output line: it displaces no retrieved section (memories, lore)
-    if (v4 && !opts.systemQuery && opts.envelope !== false) add('envelope', envelopeBlock(state, content, { c: !!(opts.outcome?.auth?.c || opts.outcome?.c), pulse: opts.outcome?.auth?.pulse || null }), 0, true);
-    if (v4) add('chronicle', chronicleLine(opts.chronicle), 0, true);
+    if (!opts.systemQuery && opts.envelope !== false) add('envelope', envelopeBlock(state, content, { c: !!(opts.outcome?.auth?.c || opts.outcome?.c), pulse: opts.outcome?.auth?.pulse || null }), 0, true);
+    add('chronicle', chronicleLine(opts.chronicle), 0, true);
     // Kampfregie (.303): the rounds no reply has told yet, and why this one is told
     // (never in a System answer: it tells nothing, and its rounds stay untold for the next story turn)
-    if (v4 && opts.combatSince && !opts.systemQuery) add('combat_since', opts.combatSince, 0, true);
+    if (opts.combatSince && !opts.systemQuery) add('combat_since', opts.combatSince, 0, true);
     // Handel Stufe 1.7 (Fachplan Handel 11 §5.1, V3): the trades booked with a local receipt since the last told reply
-    if (v4 && opts.tradeSince && !opts.systemQuery) add('trade_since', opts.tradeSince, 0, true);
+    if (opts.tradeSince && !opts.systemQuery) add('trade_since', opts.tradeSince, 0, true);
     // .190 (N1): where he is, which travel this turn has and who he speaks of that is not here, at the head of the block;
     // the location sentences of the corrections it replaces are not repeated at their end
-    const where = v4 && state.scene?.at && state.mode !== 'creation' ? whereLines(state, input, opts, content, people?.notHere) : null;
+    const where = state.scene?.at && state.mode !== 'creation' ? whereLines(state, input, opts, content, people?.notHere) : null;
     if (where) add('where', where, 0, true);
     const located = /^(?:Alaric is still (?:in|at)\b|Alaric is at\b|Alaric is out in\b|Alaric remains at\b|Alaric did not voluntarily travel\b)/;
     const fixes = (opts.corrections || []).filter((c) => !where || !located.test(String(c)));
@@ -1558,8 +1537,8 @@ const KNOWN_PEOPLE_HEAD = 'KNOWN PEOPLE — narrator continuity, not local prese
 
 /**
  * .281 Etappe 8 (F5a, Fachplan F §3.3): Kontextplan v2. The sections of the turn, packed by the source register
- * (src/context_sources.js packPlan) for the turn's situation profile. What the old packing gave its own social share
- * (KNOWN PEOPLE, his private recall) is an ordinary continuity source here: the profile's quota protects it from
+ * (src/context_sources.js packPlan) for the turn's situation profile. KNOWN PEOPLE and his private recall are ordinary
+ * continuity sources here: the profile's quota protects it from
  * starvation (§3.8: the social share gives way to the quotas). Every section or entry left out is named with its reason.
  */
 function packV2(state, content, sections, { budget, rulesCap, opts, continuity, compactCards, companionBlock, focusNpcIds, arrivalIds, arrivalPlans = [], people, profile, lost = [] }) {
@@ -1626,19 +1605,18 @@ function packV2(state, content, sections, { budget, rulesCap, opts, continuity, 
  * their World Info entries activate even when no recent message names them. Keys only, never engine state.
  */
 export function loreKeys(state, content) {
-    const sceneNode = state.meta?.runtime === 'v4' && state.scene.at ? state.scene.at : state.scene.location;
+    const sceneNode = state.scene.at || state.scene.location;
     const loc = state.entities[sceneNode] || content.locations.get(sceneNode) || state.places?.[sceneNode];
     const realmId = loc?.realm || null;
-    const keys = [content.factions.get(realmId)?.name, state.meta?.runtime === 'v4' ? loc?.name || null : content.locations.has(state.scene.location) ? loc.name : null];
+    const keys = [content.factions.get(realmId)?.name, loc?.name || null];
     // livetest 21.10.2026: inside a site of a town (its Guild hall) the bridge named the site only, never the town, so
     // the town's entries (its seed) never activated there; the town is named as well, the site stays (its entries)
-    const town = state.meta?.runtime === 'v4' && sceneNode !== state.scene.location ? state.places?.[state.scene.location]?.name : null;
+    const town = sceneNode !== state.scene.location ? state.places?.[state.scene.location]?.name : null;
     if (town) keys.splice(1, 0, town);
     return [...new Set(keys.filter(Boolean))];
 }
 
 const QUEST_RE = /\b(?:quests?|jobs?|bills?|bount\w*|contracts?|guild|board|notices?|postings?|rewards?|tasks?|commissions?|hire\w*|work)\b/i;
-const REST_RE = /\b(?:rest\w*|sleep\w*|eat\w*|meal|drink\w*|heal\w*|bandag\w*|potion|tend\w*|camp\w*|inn)\b/i;
 
 /** Deterministic salience from this input and existing shared records, independent of present-array order. */
 function interlocutorScores(state, input, lastReply, outcome) {

@@ -11,7 +11,7 @@
 // holds at most four (rules.json passive_design.slots). A Passive leaves a sheet only by passive.lost, in the one
 // exchange the engine books for a new rare or legendary Passive; its definition stays, and so does its history on the
 // sheet. core_stat_bonus raises a core stat for every rule that reads it (effectiveStats), never the stat he assigned.
-import { disciplineTags } from './skills.js';
+import { disciplineTags, plain } from './skills.js';
 import { normText, num, roundHalfUp } from './util.js';
 
 const TOP_KEYS = new Set(['id', 'name', 'description', 'flavor', 'origin', 'rank', 'quality', 'scope', 'condition', 'effects']);
@@ -53,7 +53,6 @@ export const passiveSlots = (content) => passiveRules(content).slots;
 export const QUALITY_TEXT = { ordinary: 'Ordinary', rare: 'Rare', legendary: 'Legendary' };
 
 const isInt = (v) => Number.isInteger(v);
-const plain = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max && !/[<>{}`$\\]/.test(v);
 const keyOf = (x) => `${x.kind}:${x.stat || x.resource || x.damage_type}:${x.tag || ''}`;
 
 /** Patch 9B-2: the errors of a proposed dynamic Passive (empty: valid). Closed like a Skill's; F-rank only. */

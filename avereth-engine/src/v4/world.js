@@ -125,24 +125,12 @@ export function termClause(q, clause) {
 }
 
 /** The firewall's view of the state after the player's turn (src/v4/firewall.js FirewallContext). */
-/** Natural batch on .191: the kind of a refused creature.new (its species, body plan and count) for the thread guard. */
 /** The reasons a later step of the message waits on another (ui/model/turn_changes.js HALT): no way of its own refused. */
 const HELD_BEFORE = new Set(['walk stopped', 'rest interrupted', 'arrival pending']);
 // User30 .289 (A1, C30-09): a halt's reason that puts him at the edge of a town (its gate, walls, streets), and one that
 // puts him still short of it (on the road toward it, in sight of it, before its gate)
 const TOWN_EDGE = /\b(?:gates?|gatehouse|gateway|walls?|queue|streets?|square|market\w*|toll\s*house|inside\s+(?:the\s+)?(?:town|city))\b/;
 const SHORT_OF_TOWN = /\b(?:before|short\s+of|toward|towards|approach\w*|(?:road|way|path|track)\s+(?:to|toward|towards)|sight\s+of|not|never|miles?|leagues?|hours?|away\s+from|outside\s+(?:the\s+)?(?:walls|town|city))\b/;
-// User30 .289 A3 (C30-A3): words of a price for all of the goods before the buyer ("the whole lot", "all of it",
-// "everything") – never with an exception after them ("everything but the bones"); a bare "the lot" can be one ware's lot
-/** Fachplan Reise/Ort/Szene L10: the class of an arrival's refusal by its rule (and the engine's own reason text). */
-export function endClass(rule, why = '') {
-    if (rule === 'combat') return 'combat';
-    if (rule === 'road_halt') return 'halt';
-    if (rule === 'no_go') return 'not_chosen';
-    if (rule === 'schema' || rule === 'place') return 'unclear';
-    if (rule === 'passage') return /\bbarred\b|\bfee\b|capacity|\bfull\b|\bsealed\b|\bclosed\b|\blocked\b|not got past|did not go in/i.test(String(why || '')) ? 'blocked' : 'way';
-    return 'unconfirmed';
-}
 
 /**
  * Kampfregie: this turn's booked grants and objects, with the names of the untold local fight ends' grants added.
@@ -344,8 +332,6 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false, ar
         created: { turn: s.turn, minute: s.clock.minute }, ...(reported ? { known: 'reported', reports: [] } : {}), ...(dun && Number.isInteger(n.level) ? { level: n.level } : {}) } } });
     return { id };
 }
-
-const p0 = (s, pid) => s.places[pid]?.realm ?? null;
 
 
 // ------------------------------------------------------------------------------------------------ apply
@@ -1480,7 +1466,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (kind === 'npc' && created.length && ['smith', 'armor', 'arcane', 'herbs', 'loot', 'goods'].includes(d.trade) && !s.entities[created[0]]?.trade)
             emit({ t: 'entity.updated', d: { id: created[0], set: { trade: d.trade } } });
         // Patch 9A.1: the weapon a new person holds ready (person.new armed), as their fact; their sheet takes it when it is
-        // first built (src/engine.js rulesetTwoPerson). A legacy campaign keeps no such fact
+        // first built (src/engine.js rulesetTwoPerson)
         if (kind === 'npc' && d.individual_rank === 'E') {
             for (const id of created) emit({t:'entity.updated', d:{id, set:experiencedPerson(id)}});
         }
@@ -2158,8 +2144,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     bornHere.add(id);
                     const descriptors = [...new Set([...(d.role ? [d.role] : []), ...(d.desc || []), d.ref].map((x) => String(x).toLowerCase().slice(0, 40)))];
                     const traits = (d.desc || []).join(', ').slice(0, 240);
-                    // Patch 9A review: under ruleset 2 a person established elsewhere gets the template of their role as
-                    // anyone met here does (a bandit, a hedge mage), fixed now; a legacy campaign keeps 'commoner'
+                    // Patch 9A review: a person established elsewhere gets the template of their role as anyone met here
+                    // does (a bandit, a hedge mage), fixed now; 'commoner' when no role template fits
                     const template = templateFor(content, [...descriptors, traits].join(' '), rulesetOf(s))?.id || 'commoner';
                     const home = cPath ? (typeof d.home === 'string' && s.places[d.home] ? d.home : where ? homeFor(d.role, where) : null) : null;
                     emit({ t: 'entity.created', d: { entity: { id, kind: 'npc', name: d.name ? String(d.name).slice(0, 60) : null, descriptors, traits, status: 'alive', location: where ? locationOf(s, where) : s.scene.location, ...(home ? { home } : {}), ...(where && where !== s.scene.at ? { at: where, away: { where, since: s.clock.minute } } : {}), template, met: false } } });

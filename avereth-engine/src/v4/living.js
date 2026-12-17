@@ -39,7 +39,7 @@ import { following } from '../party.js';
 // dice stream, so nothing else of a campaign changes); everything drawn is stored in an event, a replay or a swipe
 // re-applies it, and nothing is rolled again.
 import { clone, hash32, normText, slug } from '../util.js';
-import { trueDungeonOf, dungeonOf, rankText, guildRecord, floorRefusal, roomKnown, goesFrom, blockerOf } from './dungeon.js';
+import { trueDungeonOf, rankText, guildRecord, floorRefusal, roomKnown, goesFrom, blockerOf } from './dungeon.js';
 import { placeName, settlementOf, realmOf, approachingHere } from './domain.js';
 // sections.js reads this module's livingOf/floorAt/trackPace; both only at call time (no use at load), so the cycle is safe
 import { slotSection, sectionsOf, trackLength } from './sections.js';
@@ -54,11 +54,6 @@ const ROLES = ['minion', 'guard', 'boss'];
 
 /** The living structure of a Dungeon, or null (not established yet, or no true Dungeon). */
 export const livingOf = (s, root) => (root && s.dungeons?.[root]) || null;
-/** The true Dungeon a place lies in that is established, or null. */
-export function livingAt(s, place) {
-    const root = trueDungeonOf(s, place);
-    return livingOf(s, root);
-}
 /** The level of a place in its Dungeon: 0 at the gate (the Dungeon itself), else its room's level (1 when unknown). */
 export function floorAt(s, place) {
     const root = trueDungeonOf(s, place);
@@ -311,7 +306,6 @@ function creditContracts(state, d) {
         q.clear_credit = { dungeon: d.id, floor: Number(d.floor), instance, cycle: d.cycle, turn: d.turn ?? state.turn, minute: d.minute ?? state.clock?.minute ?? null };
     }
 }
-export const LIVING_EVENTS = ['dungeon.established', 'dungeon.ahead', 'dungeon.slot', 'dungeon.part', 'dungeon.cleared', 'dungeon.reset', 'dungeon.party', 'dungeon.booked', 'dungeon.pass', 'dungeon.resource'];
 
 // ------------------------------------------------------------------------------------------------ slots
 const DONE = (s, id) => { const e = s.entities[id]; return !e || e.status === 'dead' || !!e.fled || !!e.surrendered_to; };

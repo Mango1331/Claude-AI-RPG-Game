@@ -8,7 +8,6 @@ import { normText } from '../util.js';
 import { lineage, umlandOf, sameSpecies, kindOf, sameFamily } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
 
-export const LIFE_STAGES = ['adult', 'young'];
 const AREA_KINDS = new Set(['region', 'wilderness']);
 
 /** An area: a settlement's Umland or a named landscape (region, wilderness); never a true Dungeon. */

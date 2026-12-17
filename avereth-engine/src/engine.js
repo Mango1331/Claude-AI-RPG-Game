@@ -130,7 +130,7 @@ export function playerTurn(state, content, input, { msg = null, intent: parsed =
     // rolled or spent, and the narrator is not called (live run 25.09. 01:31: "which target? Brede or Osney" went to
     // the narrator as a story turn). The System panel lists the targets by label; the fight waits for the choice.
     // Runtime V4 asks the same before a fight: the scene handles (Wolf A) are what the player targets (V3 unchanged)
-    if ((s.encounter || s.meta?.runtime === 'v4') && s.entities.pc.status !== 'dead' && (intent.kind === 'ambiguous_target' || intent.kind === 'no_target')) {
+    if (s.entities.pc.status !== 'dead' && (intent.kind === 'ambiguous_target' || intent.kind === 'no_target')) {
         return { events, outcome: null, command: { panels: [targetQuestion(s, content, intent)], llm: null }, intent, situations: [], state: s };
     }
     emit({ t: 'turn.begun', d: { turn: s.turn + 1, input_hash: hash32(text), input: text.slice(0, 240) } });
@@ -150,7 +150,7 @@ export function playerTurn(state, content, input, { msg = null, intent: parsed =
     if (c && outcome) outcome = { ...outcome, c: true };
     if (TRADE_RE.test(text) && s.mode !== 'creation') situations.push('trade');
     // Patch 8: a level of a Living Dungeon its fight cleared, and what follows (src/v4/living.js)
-    if (c && s.meta?.runtime === 'v4') {
+    if (c) {
         syncEvents(s, content, emit);
         if (outcome?.kind === 'combat') combatObjectives(s, content, events, emit);
     }
@@ -481,7 +481,6 @@ function approachBeforeFight(s, content, dice, emit, trigger, ids, trialEnc, { s
 }
 
 /** Give an NPC/creature its locked combat profile once (Content #7 anchors / proposed human templates). */
-const FAMILY_CLASS = { bow: 'ranger', focus: 'mage', precision: 'duelist', heavy_melee: 'guardian', melee: 'warrior' };
 
 export function materialise(s, content, dice, emit, id) {
     const e = s.entities[id];

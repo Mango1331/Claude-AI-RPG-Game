@@ -5,12 +5,11 @@ import { applyEvent } from '../state.js';
 import { deriveCharacter, fullMana } from '../derived.js';
 import { effectErrors, passiveEffects, passiveWhen, passiveGain } from '../passives.js';
 import { careerOf, classQuality } from './feats.js';
+import { safe } from './skill_growth.js';
 
 export const classOffer = (s) => (s.decisions || []).find((d) => d.kind === 'class') || null;
-export const classOptions = (s) => classOffer(s)?.options || [];
 export const legacyValue = (history, content) => (history || []).reduce((n, h) => n + (content.rules.class_growth.legacy[h.quality] || 0), 0);
 export const className = (sheet, content) => sheet.evolution?.name || content.classes.get(sheet.class)?.name || sheet.class || 'no Class';
-const safe = (s) => !s.encounter && !(s.pending_combat || []).length && s.entities?.pc?.status !== 'dead';
 const plain = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max && !/[<>{}`$\\\u0000-\u001f\u007f]/.test(v);
 const DIRECTIONS = ['offense', 'defense', 'arcane', 'precision', 'mobility', 'control', 'hybrid', 'endurance'];
 

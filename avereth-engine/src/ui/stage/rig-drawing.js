@@ -26,7 +26,6 @@ const green=['#112823','#1b4841','#397459','#82b777'];
 const smoke=['#1b202b','#313849','#535765','#8d8a85'];
 const iron=['#222235','#47475c','#817983','#cfccc0'];
 const steel=['#232435','#4b5164','#8d9ba4','#e0e7e5'];
-const bronze=['#1b262c','#224746','#39716b','#81b7a3'];
 
 // A bright lining makes a moving hem readable against the darker painted backdrops.
 function cloak([d,m,b,h],ragged) {

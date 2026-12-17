@@ -70,8 +70,8 @@ export function toldContradiction(s, offer, lineIds = null) {
  * their names agree.
  */
 const STACK_BOOKKEEPING = new Set(['id', 'qty', 'holder', 'source', 'marks', 'for_quests', 'had_pc', 'laid_by_pc', 'in_name', 'owner', 'ware']);
-export function sameGoods(a, b) {
-    if (!a || !b) return false;
+export function sameStack(a, b) {
+    if (!a || typeof a !== 'object' || !b || typeof b !== 'object') return false;
     const keys = new Set([...Object.keys(a), ...Object.keys(b)].filter((k) => !STACK_BOOKKEEPING.has(k)));
     return [...keys].every((k) => JSON.stringify(a[k] ?? null) === JSON.stringify(b[k] ?? null));
 }
@@ -81,7 +81,7 @@ export function rateUnits(lines, objectOf) {
     const list = lines || [];
     if (list.length === 1) return list[0].qty ?? 1;
     const objects = list.map((l) => objectOf(l.object));
-    if (!list.length || objects.some((o) => !o || !sameGoods(o, objects[0]))) return 0;
+    if (!list.length || objects.some((o) => !o || !sameStack(o, objects[0]))) return 0;
     return list.reduce((n, l) => n + (l.qty ?? 1), 0);
 }
 
@@ -499,6 +499,12 @@ export function paidAgainWhy(s, offer, picks) {
 /** The words that name a want or an offer's line ("a bed for the night" ~ "bed in the Guild dormitory"); world.js keyWords. */
 const FILLER = new Set(['the', 'and', 'for', 'with', 'some', 'any', 'one', 'his', 'her', 'its', 'our', 'your', 'this', 'that', 'what', 'from', 'into']);
 export const keyWords = (t) => normText(t).split(/[^a-z0-9]+/).map((w) => w.replace(/s$/, '')).filter((w) => w.length >= 3 && !FILLER.has(w));
+/**
+ * GK-05 (.305): one name, exactly – the same words after normText (case, quotes, spacing). Before, these readers handed
+ * strings to the stack comparison (sameStack), which compared them character by character. Looser readings (key words,
+ * head nouns) stay with each reader's own identity rule; a contract's thing is never bound by sameWords.
+ */
+export const sameName = (a, b) => typeof a === 'string' && typeof b === 'string' && a.trim() !== '' && normText(a) === normText(b);
 /** The same thing by name: one name's key words are all the other's (world.js sameGoods). */
 export const sameWords = (a, b) => { const x = keyWords(a); const y = keyWords(b); return x.length > 0 && y.length > 0 && (x.every((w) => y.includes(w)) || y.every((w) => x.includes(w))); };
 

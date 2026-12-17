@@ -14,23 +14,16 @@
 //
 // A declined or decided evidence never comes back; nothing is rolled again on a reload, a swipe or a replay.
 import { skillNames } from '../content.js';
-import { applyEvent } from '../state.js';
 import { clone, hash32, normText, slug } from '../util.js';
 import { definePassive, gainPassive, losePassive, passiveDefErrors, passiveGain, passivesOf, passiveSlots, passiveText, passiveWhen, passiveEffects, qualityBudget, CORE_STATS, QUALITY_TEXT } from '../passives.js';
-import { growthOf } from './growth.js';
+import { growthOf, after, inFight } from './growth.js';
 import { deriveCharacter, fullMana } from '../derived.js';
-import { offerRoom, SKILL_EVIDENCE } from './skill_growth.js';
+import { offerRoom, SKILL_EVIDENCE, plain } from './skill_growth.js';
 import { dungeonOf } from './dungeon.js';
 
 const ROMAN = ['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const P = (content) => content.rules.growth?.passive || {};
 
-/** Apply events to a private copy and give the copy (each step is checked against the state after the ones before). */
-function after(state, events) {
-    const s = clone(state);
-    for (const e of events) applyEvent(s, e);
-    return s;
-}
 
 /** The evidence of his developments toward a Passive, by key (state.growth.evidence). */
 export const evidenceOf = (state) => growthOf(state).evidence || {};
@@ -243,7 +236,6 @@ export function passiveDrafts(state, content) {
     return out;
 }
 
-const plain = (t) => String(t ?? '').replace(/[<>{}`$\\]/g, '').replace(/\s+/g, ' ').trim();
 
 /**
  * The offers of these drafts with the Forge's names (entries by key; a name that is not valid or not free now, and a
@@ -281,7 +273,6 @@ export function offerPassives(state, content, drafts, entries = {}) {
 
 // ------------------------------------------------------------------------------------------------ his decision
 const quality = (q) => QUALITY_TEXT[q] || q;
-const inFight = (s) => !!s.encounter || (s.pending_combat || []).length > 0;
 
 /** The open offer a command names (its id; null: the one open offer, when there is exactly one). */
 function offerOf(s, ref) {

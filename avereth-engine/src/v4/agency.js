@@ -488,8 +488,8 @@ export function guardCommands(message, commands, context = {}, { language = true
             const purchaseFirst = type === 'use' && !id && !WISH.test(evidence)
                 && kept.some(k => k.type === 'trade' && k.side === 'buy');
             if (!MONEY.test(String(name ?? '')) && !MONEY.test(String(c.quote ?? '')) && !takenNow && !purchaseFirst) {
-                // N6 A (Mechanikrunde, ENT-422): in Ruleset 2 a use of a thing shown here is his use of it where it is
-                // (commands.js useInPlace); Ruleset 1 drops it as before
+                // N6 A (Mechanikrunde, ENT-422): a use of a thing shown here is his use of it where it is
+                // (commands.js useInPlace)
                 if (id && objects.has(id) && !objects.get(id).held && !(type === 'use' && context.useInPlace)) { drop(c, 'not_held', `Alaric does not hold ${objects.get(id).name || id}`); return true; }
                 if (!id && c.object && typeof c.object === 'object' && type !== 'equip') { drop(c, 'not_held', `Alaric holds nothing like "${String(c.object.new ?? '').slice(0, 40)}"`); return true; }
             }

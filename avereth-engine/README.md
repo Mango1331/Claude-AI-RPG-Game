@@ -1,14 +1,18 @@
 # Avereth Engine
 
+**.305 · Codekonsolidierung Phase 1** (Altarchitekturen entfernt; sauberer Kampagnenneustart: Chats älterer Builds werden mit Begründung abgewiesen) · Bericht auf `main`: `recherche/AVERETH_CODEKONSOLIDIERUNG/05_UMSETZUNG_PHASE_1.md`
+
 **.302 · Narrator-Streaming und Erinnerungsfilter auf .301** (Spielbühne und Atlas II/III mit den Quest- und Technikkorrekturen aus .300) · [Installation, Bedienung und isolierte Tests](docs/BUEHNE_290.md) · [.302 und ST-Einstellungen für den Test](docs/BUILD_302_STREAMING_ERINNERUNG.md)
 
 Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extension**. Der Planner interpretiert die Spielerhandlung, die Engine bucht deterministische Fakten (Regeln, Würfel, Besitz, Geld, Kampf, Quests, Zeit), der Erzähler erzählt, der Extraktor erfasst gültige Weltfolgen. Keine Abhängigkeiten, kein Server, keine Datenbank; läuft im Browser (SillyTavern) und in Node (Tests).
 
-Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.302`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
+Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.305`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
 
 Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c1.0-atlas`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.3-atlas`, Deltas `delta-2.3-atlas`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
 
 ## Installation
+
+**.305:** nur den Erweiterungsordner vollständig ersetzen und eine neue Kampagne beginnen. Erzählerkarte, Preset und Lorebook sind gegenüber .304 unverändert, ein Neuimport ist nicht nötig. Chats älterer Builds werden abgewiesen (keine Spielstandkompatibilität vor der Beta).
 
 Für .302 den vollständigen Erweiterungsordner einschließlich der Karten, Schriften und Bühnenbilder ersetzen und das V4-Preset neu importieren (Narrator-Streaming an). Erzählerkarte und Lorebook sind gegenüber .300 unverändert; die Verbindung braucht weiter `reasoning_effort: low` in den Include Body Parameters. [Anleitung](docs/BUEHNE_290.md) · [ST-Einstellungen .302](docs/BUILD_302_STREAMING_ERINNERUNG.md)
 
@@ -22,14 +26,14 @@ Grundsätzlich:
 - **Experiment .288 (User29-Verbesserungspatch, `experiment/287-architecture-simplification`):** Engine `4.3.0-c.6.6.288`, Erzählervertrag `Contract revision: 4.3.0-c.6.6.288` (eine Karte mit dem bisherigen Vertrag `4.3.0-c.6.6.282` wird als veraltet gemeldet; neu einzusetzen ist `content/narrator/Avereth_Narrator_Contract_v4.txt`), Extractor `extract-6.1-exp-u29`, Brett `board-5.9`. Intern technisch geprüft, nicht für Spieltests freigegeben; Inhalt und Grenzen in [docs/BUILD_288_USER29_VERBESSERUNGSPATCH.md](docs/BUILD_288_USER29_VERBESSERUNGSPATCH.md).
 - **Experiment .289 (User30-Korrekturpatch, `experiment/287-architecture-simplification`):** Engine `4.3.0-c.6.6.289`, Erzählervertrag unverändert `Contract revision: 4.3.0-c.6.6.288` (eine Karte mit dem Vertrag von .288 bleibt aktuell), Extractor `extract-6.2-exp-u30`, Brett `board-5.9`. Reise/PULSE, menschliche Gegnergruppen, Handelsvereinfachung, Populationen und Gruppenjagd sowie die B-Korrekturen. Dazu kommt die Testeinstellung „Test: XP-Multiplikator neuer Kampagnen“ (Standard 1; nur für neu gestartete Kampagnen). Intern technisch geprüft, nicht für Spieltests freigegeben; Inhalt, Aktivierung des XP-Faktors und Grenzen in [docs/BUILD_289_USER30_KORREKTURPATCH.md](docs/BUILD_289_USER30_KORREKTURPATCH.md).
 
-Runtime V4-C ist der Standard für neue Kampagnen; laufende Kampagnen behalten ihren Pfad. Runtime V3 bleibt wählbar; ihre historischen Testrun-Fixtures sind seit der Testarchitektur 2.0 archiviert (Archivstand `a4b83ba0`, [docs/TESTS.md](docs/TESTS.md)).
+Seit .305 gibt es genau ein Kampagnenprotokoll: Runtime V4, Planner-Pfad C, Ruleset 2, ohne private Quests. Runtime V3, Pfad A, Ruleset 1, private Quests und der alte Kontextplan sind entfernt; eine Kampagne eines älteren Builds (vor `4.3.0-c.6.6.305`) wird mit Begründung abgewiesen und muss neu begonnen werden. Die Steuerroute für `#`-Befehle, Erstellung und Tod (`route: 'v3'` in `src/ir.js`, `engine.playerTurn`) gehört zum aktuellen Protokoll. Historische V3-Fixtures sind seit der Testarchitektur 2.0 archiviert (Archivstand `a4b83ba0`, [docs/TESTS.md](docs/TESTS.md)).
 
 ## Aufbau
 
 | Pfad | Inhalt |
 |---|---|
 | `index.js`, `style.css`, `manifest.json` | SillyTavern-Einstieg |
-| `src/` | Engine (V3-Kern `engine.js`, `host.js`, `state.js` …), V4-Runtime `src/v4/`, UI `src/ui/` |
+| `src/` | Engine-Kern (`engine.js`, `host.js`, `state.js` …), V4-Runtime `src/v4/`, UI `src/ui/` |
 | `content/`, `lorebook/`, `presets/`, `regex/`, `schemas/` | Spielinhalte, Erzählervertrag, Lorebook, Presets, Schemas |
 | `tests/` | aktive Node-Testsuite; Themen und Kurzsatz in `tests/suite.json` |
 | `tools/` | Testprofile (`test_profile.mjs`), Naturtest-Kampagnen und Offline-Replay (`st_live/live/campaign.mjs`), isolierter SillyTavern-Smoke und Live-Runner (`st_live/`), Simulator (`sim/`), P0-Werkzeuge |

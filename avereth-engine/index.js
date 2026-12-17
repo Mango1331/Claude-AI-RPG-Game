@@ -13,7 +13,7 @@ import { actionStatusView } from './src/action_status.js';
 //   * Lore Bridge           -> the current realm and location as World Info scan text (never part of the prompt), so
 //                              the narrator card's lorebook (lorebook/, docs/LOREBOOK.md) activates the right entries
 import { loadContentPack } from './src/content.js';
-import { foldChat, foldBlock, ensureCampaign, hasCampaign, hasStoredCampaign, projectPromptHistory, messageEvents, lastPlayerIndex, lastReplyIndex, showPanel, rec, setRec } from './src/host.js';
+import { foldBlock, ensureCampaign, hasCampaign, hasStoredCampaign, projectPromptHistory, messageEvents, lastPlayerIndex, lastReplyIndex, showPanel, rec, setRec } from './src/host.js';
 import { RECORD_V4, prepareGenerationAsync, commentRound, processReplyAny, runExtraction, applyExtraction, pendingExtraction, reopenExtraction, rereadableReply, campaignRuntime, campaignSupport, onEditedV4, onSwipedV4, restoreStoredReply, refreshRevisionDisplay, restoreEditedView, perfSummary } from './src/v4/runtime.js';
 import { commentedPanel } from './src/v4/combat_director.js';
 import { createNarratorRecovery, narratorProviderResponse, providerResponseError } from './src/v4/narrator_recovery.js';

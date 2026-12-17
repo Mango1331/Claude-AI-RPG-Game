@@ -12,12 +12,14 @@ const {prepareGenerationAsync}=await import(process.env.AVERETH_ACTION_BASELINE 
 const content=await loadContent();
 const A='mon.barkscorpion_1';
 async function fixture(){
- const g=new Chat4(content);await g.player('Mage');await g.player('Flame Lance and Arcane Burst');
+ const g=new Chat4(content);await g.player('Mage');await g.player('Flame Lance and Arcane Wave');
  await g.player('I climb down into the old burrow.',[{seq:1,type:'go',to:{new:'the old burrow'},quote:'I climb down into the old burrow'}]);
  await g.reply('Three barkscorpions skitter out of the dark and rush at Alaric.',{expected:{},deltas:[
   {seq:1,type:'creature.new',ref:'barkscorpion',species:'barkscorpion',anchor:'arthropod',desc:['bark-plated'],count:3,present:true,band:'SHORT',stronger:null},
-  {seq:2,type:'hostile',by:['barkscorpion'],scope:'all',evidence:'rush at Alaric'},
- ]});return g;
+ ]});
+ // .305: Ruleset 2 opens a fight by an authorized attacker (PULSE) or by his own attack, never by the story's word alone
+ await g.player('*I strike at the nearest barkscorpion*',[{seq:1,type:'use_skill',skill:content.classes.get('mage').basic_attack,target:'mon.barkscorpion_3',quote:'I strike at the nearest barkscorpion'}]);
+ return g;
 }
 const selection={id:'choice',kind:'attack',skill:'mage.flame_lance',target:A};
 function input(g,sel=selection,text='I shout to my party members to take the left flank!',mode='hud_roleplay'){
@@ -114,7 +116,7 @@ test('A08: potion is one combat action; full resource and excessive rank consume
 });
 test('A09: quiet food/tool use shares the ordinary V4 booking path and requires actual ownership',async()=>{
  for(const [name,use,spent] of [['heel of bread','food',true],['flint and steel','tool',false]]){
-  const g=new Chat4(content);await g.player('Mage');await g.player('Flame Lance and Arcane Burst');
+  const g=new Chat4(content);await g.player('Mage');await g.player('Flame Lance and Arcane Wave');
   addObject(g,{id:'obj.use',name,use});
   const sel={id:'use',kind:'use',object:'obj.use'},s=g.state();
   assert.equal(validateActionSelection(sel,s,content).ok,true);
@@ -126,7 +128,7 @@ test('A09: quiet food/tool use shares the ordinary V4 booking path and requires 
 });
 test('A10: AoE preview is pure and uses the actual band, cover and neutral rules',async()=>{
  const g=await fixture(),s=g.state();for(const c of Object.values(s.encounter.combatants))if(c.id!=='pc')c.current.band='ENGAGED';
- const a={...selection,skill:'mage.arcane_burst'},before=structuredClone(s);
+ const a={...selection,skill:'mage.arcane_wave'},before=structuredClone(s);
  const check=validateActionSelection(a,s,content);assert.equal(check.ok,true,check.reason);assert.equal(check.preview.targets.length,3);assert.deepEqual(s,before);
  s.encounter.combatants['mon.barkscorpion_2'].side='ally';
  assert.equal(validateActionSelection(a,s,content).preview.targets.includes('mon.barkscorpion_2'),false);

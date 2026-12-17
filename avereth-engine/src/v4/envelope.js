@@ -131,7 +131,7 @@ const TENDENCY_LINES = {
  * @returns {string[]}
  */
 export function envelopeLines(state, content, { c = false, pulse = null } = {}) {
-    if (state.meta?.runtime !== 'v4' || state.mode === 'creation') return [];
+    if (state.mode === 'creation') return [];
     const env = reactionEnvelope(state, content, { c });
     if (env.fight) return [];
     const lines = [];

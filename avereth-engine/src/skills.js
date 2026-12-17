@@ -100,7 +100,7 @@ export function disciplineTags(content) {
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const within = (v, [lo, hi]) => isNum(v) && v >= lo && v <= hi;
-const plain = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max && !/[<>{}`$\\]/.test(v);
+export const plain = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max && !/[<>{}`$\\]/.test(v);
 
 /**
  * Patch 9B-1: the errors of a proposed dynamic Skill (empty: valid). Closed: unknown fields, effect kinds and values
@@ -485,7 +485,7 @@ export function skillFightQualifies(state, content, enc, sid, who = 'pc') {
  * Patch 9B-1: the Proficiency Progress of a fight that is over (src/combat.js endEncounterEvents): for each Skill he
  * used meaningfully, once, when the fight was a real challenge: a foe at most `challenge.levels_below` Levels below him
  * and a foe's attack on him. F-balance offensive uses instead qualify by their actual target and victory,
- * including immediate kills. None when he died or ran from it, none in a legacy campaign.
+ * including immediate kills. None when he died or ran from it.
  */
 export function fightProgress(state, content, enc, who = 'pc') {
     const pp = who === 'pc' ? enc.pp : enc.combatants[who].current.pp;
@@ -508,7 +508,7 @@ export function fightProgress(state, content, enc, who = 'pc') {
 
 /**
  * Patch 9B-1: the Proficiency Progress of a Skill used on a thing outside a fight with a booked check of real
- * difficulty (src/engine.js worldUse): once per Skill and thing, success or failure. Not in a legacy campaign.
+ * difficulty (src/engine.js worldUse): once per Skill and thing, success or failure.
  */
 export function checkProgress(state, content, skillId, featureId) {
     const key = `check:${featureId}:${skillId}`;
@@ -520,7 +520,7 @@ export function checkProgress(state, content, skillId, featureId) {
 
 /**
  * Patch 9C-1: the Proficiency Progress of practising a Skill he knows (src/v4/growth.js): pp times his highest
- * affinity, rounded half up, once per key (one Skill and game day). Not in a legacy campaign.
+ * affinity, rounded half up, once per key (one Skill and game day).
  */
 export function practiceProgress(state, content, skillId, pp, why, key) {
     if (state.pp_keys?.[key]) return [];

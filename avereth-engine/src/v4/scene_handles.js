@@ -108,10 +108,6 @@ export function sellerHandle(state, content, id) {
     return state.entities?.[id] ? sceneHandle(state, content, id) : 'unknown seller';
 }
 
-export function sceneHandles(state, content, ids = state.scene?.present || []) {
-    return Object.fromEntries(ids.filter((id) => id !== 'pc' && state.entities?.[id]).map((id) => [id, sceneHandle(state, content, id)]));
-}
-
 /** Current-scene tactical actors. Relevance does not confer hostile allegiance or AoE eligibility. */
 export function tacticalHere(state, { friendly = true } = {}) {
     const pending = new Set((state.pending_combat || []).map((p) => p.by));

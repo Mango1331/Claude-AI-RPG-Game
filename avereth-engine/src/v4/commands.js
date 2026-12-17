@@ -3319,11 +3319,6 @@ function tradeWalk(s, ctx, lines) {
     lines.set(search.seq, `FINDS — ${found.line} These are the trades of his way out (step ${step.seq}): he may stop and choose, or go into one that is open and fits. Nothing is bought, sold, priced or handed over yet; a sale is his own next action.`);
 }
 
-/** The contracts a Guild hall's board shows for Alaric (the BOARD line of the catalog). */
-export function boardOf(s, branch, rank) {
-    return listingsOf(s, branch, rank);
-}
-
 export { boardKey, contracts, heldBy };
 
 /** A loot word alone describes the desired find, not the thing being searched. */

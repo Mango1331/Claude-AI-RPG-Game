@@ -13,7 +13,6 @@ import { actorTraits } from './v4/envelope.js';
 import { deriveCharacter, rawPower, rawPowerText, actionsOf } from './derived.js';
 import { defeatXp, awardXp, splitPool, strengthOf } from './progression.js';
 import { scaleCreature } from './npcgen.js';
-import { lookOf } from './knowledge.js';
 import { bandIndex, bandName, clone, num, roundHalfUp } from './util.js';
 import { sceneHandle, areaBand, skillAreaTarget, burstCaught, quarryKin } from './v4/scene_handles.js';
 import { itemEffectOf, rulesetOf, skillOf as resolveSkill } from './content.js';
@@ -127,9 +126,7 @@ function targetBase(e, state, content, id, cPath = false) {
     if (name) return [titleCase(String(name).replace(/^the\s+/i, '').trim()), false];
     // Runtime V4 already exposed a stable scene handle before the fight. Keep it verbatim so Footpad B never
     // becomes Footpad A merely because A stayed out of this particular encounter.
-    if (state.meta?.runtime === 'v4') return [sceneHandle(state, content, id, { c: cPath }), false];
-    const look = lookOf(e) || e.species || (e.kind === 'creature' ? 'creature' : 'stranger');
-    return [titleCase(String(look).replace(/^(?:the|a|an)\s+/i, '')), true];
+    return [sceneHandle(state, content, id, { c: cPath }), false];
 }
 
 function assignLabels(enc, state, content, ids, { c = false } = {}) {

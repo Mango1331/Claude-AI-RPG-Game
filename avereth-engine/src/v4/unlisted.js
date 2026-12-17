@@ -31,7 +31,7 @@ import { trueDungeonOf } from './dungeon.js';
 import { witnessedOccupants } from './living.js';
 import { anchorsOf, anchorsHere } from './anchors.js';
 import { contractThings } from './recovery.js';
-import { sameGoods, keyWords } from './trade.js';
+import { sameName, keyWords } from './trade.js';
 import { itemTraits, freeObjectId } from './items.js';
 import { LOOT_WORDS, lootedHere } from './loot.js';
 import { looksDownOnCamp } from './camp.js';
@@ -196,7 +196,7 @@ function contractThing(s, name) {
     return anchorsOf(s).find((a) => {
         if (a.kind !== 'object' || !a.spec?.name) return false;
         const head = keyWords(a.spec.name).at(-1);
-        return head ? said.includes(head) || sameGoods(name, a.spec.name) : false;
+        return head ? said.includes(head) || sameName(name, a.spec.name) : false;
     }) || null;
 }
 
@@ -204,7 +204,7 @@ function thingDecision(s, content, c, u, recent) {
     // the take's own ways with words stand: the loot credited at a fight's end, a camp, loose coin
     if (isLooseCoin(u.name) || (LOOT_WORDS.test(u.name) && lootedHere(s).length) || looksDownOnCamp(s) || s.places[s.scene.at]?.camp_stock) return null;
     const ground = Object.values(s.objects || {}).filter((o) => o.holder?.loc === s.scene.at && !o.holder?.consumed
-        && (sameGoods(o.name, u.name) || sameWord(headNoun(o.name), headNoun(u.name))));
+        && (sameName(o.name, u.name) || sameWord(headNoun(o.name), headNoun(u.name))));
     // a thing lying here already: that thing, its custody, container and sale checked by the take itself
     if (ground.length === 1) return { command: { ...c, object: ground[0].id } };
     if (ground.length > 1) return { result: { status: 'clarify', reason: 'which one', line: `CLARIFY — ${quoted(c)}: which one does he mean, ${ground.map((o) => `${o.name} (${o.id})`).join(' or ')}? Nothing is taken.` } };

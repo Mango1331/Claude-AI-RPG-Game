@@ -22,14 +22,11 @@
 // filters by its perspective BEFORE this packer selects: the packer only chooses among already filtered sections, so
 // relevance can never bring in what Alaric does not know.
 //
-// Budgets (F-P4 A+, ENT-322/343): the flexible budget is 2.400 tokens in v2 as the first implementation and measurement
-// candidate; 1.400 stays the comparison base (the old packing, switch off); 3.200 only with shown additional relevant
-// demand. Mandatory fields and the rules allowance are separate. The provider window is an assumption still to verify
-// (no /v1/plan or model request is made by the engine).
+// Budgets (F-P4 A+, ENT-322/343): the flexible budget is 2.400 tokens by default (settings.contextBudget may set another);
+// the rules allowance is separate. The provider window is an assumption still to verify (no /v1/plan or model request is
+// made by the engine). .305: the old packing and its comparison budget are gone; this plan is the only one.
 
-export const BASE_FLEX_BUDGET = 1400; // comparison base: the old packing's budget (index.js DEFAULTS.budget)
 export const DEFAULT_FLEX_BUDGET = 2400; // F-P4 A+: first v2 candidate
-export const HIGH_FLEX_BUDGET = 3200; // F-P4 A+: only with shown additional relevant demand and enough total capacity
 export const MANDATORY_GUIDE = 900; // §3.3.2: guide of class P (diagnosis, never a cut: ENT-331)
 // GPT-FF-13 / ENT-343: conservative planning assumption, NOT verified against the account or the model (Fachplan F §11a)
 export const PROVIDER = Object.freeze({ assumedWindow: 32768, narratorOutputCap: 4096, inputGuide: 24000, verified: false });
@@ -69,72 +66,17 @@ export function situationProfile(f) {
     return 'scene';
 }
 
-/**
- * Mandatory fields per situation profile (M-P checks these field ids against the delivered sections, Teil C). Each
- * field names the source that carries it; every such source is class P (never displaced).
- * .281 Etappe 8 Teil B: the protected situational fields (SITUATIONAL_FIELDS below) are added by the situation the
- * state is in, whatever the profile (a fight in a Dungeon is both).
- */
-export const MANDATORY_FIELDS = Object.freeze({
-    all: [
-        { id: 'time_place', source: 'header' }, { id: 'where', source: 'where' }, { id: 'resources', source: 'pc' },
-        { id: 'resolved', source: 'resolved' }, { id: 'output', source: 'report' }, { id: 'corrections', source: 'corrections' },
-        { id: 'envelope', source: 'envelope' }, { id: 'hard_facts', source: 'facts' }, { id: 'companion_mechanics', source: 'companions' },
-        { id: 'contract_status_payout', source: 'quests' }, { id: 'official_listings', source: 'guild_authority' },
-        { id: 'recorded_handovers', source: 'help_gifts' }, { id: 'settled_reward', source: 'settled_reward' },
-    ],
-    combat: [{ id: 'combat', source: 'combat' }, { id: 'chronicle', source: 'chronicle' }],
-    trade: [{ id: 'price_contract', source: 'price_contract' }, { id: 'paid_here', source: 'paid_here' }],
-    explore: [{ id: 'dungeon_position', source: 'dungeon' }],
-    travel: [], guild: [{ id: 'branch_register', source: 'branch_register' }], talk: [], rest: [], system: [], scene: [],
-});
-/**
- * .281 Etappe 8 Teil B (F5a; Fachplan F Ergänzungen 01.12.2026: Dungeon/Quest GPT-DQ-07, ENT-352; Wirtschaft B1, B15,
- * U4, U5, U6, ENT-354ff.): the protected situational fields: data a situation mechanically needs, never displaced, in
- * sources of class P. By situation of the state (not the profile):
- *   dungeon    in a Dungeon: the room and its ways (hidden ones the narrator's), the way out, the level's instance and
- *              its threats, the actors here, a met encounter standing here apart from him (its roster: the same
- *              individuals; never an expired one, never one he has not met)
- *   walk       a walk in a Dungeon this turn: the encounter ahead (its roster or the slot), where the walk stops (the
- *              first section with an encounter: the order of the way), the travel of this turn
- *   threshold  an approached Dungeon: the group across the threshold (its roster once seen)
- *   combat     the fight: each foe by its label, side, state and HP, the turn order, the chronicle
- *   trade      a trade here: each current position with what is left of it (lot, package) and its price, the
- *              counterparty, his limits (price limit, lowest price), the price contract; never a closed offer or a
- *              bought-up position
- *   possession always: what he carries (objects, the ammunition he holds, each unit once; what a manual or stone teaches)
- *   pulse      .281 Etappe 10 (ENT-324, F-P6 A): a turn whose PULSE window was drawn: the booked PULSE fact of this turn
- *              (its window line in PLAYER ACTIONS: the road, the pause, the scene; the engine's cue) is mandatory; every
- *              optional occasion line of the turn (the hint slot) is continuity (source 'occasions', class K)
- * `source` is the register source; `mark` a text the field shows when present (for M-P/M-Sem checks).
- */
-export const SITUATIONAL_FIELDS = Object.freeze({
-    dungeon: [{ id: 'room_ways', source: 'dungeon', mark: 'WAYS FROM HERE' }, { id: 'floor_instance', source: 'dungeon', mark: 'LEVEL ' },
-        { id: 'actors_here', source: 'dungeon', mark: 'CURRENT DUNGEON ACTORS' }, { id: 'encounter_standing_here', source: 'dungeon', mark: 'ENCOUNTER STANDING HERE' }],
-    walk: [{ id: 'encounter_ahead', source: 'resolved', mark: 'DUNGEON AHEAD' }, { id: 'travel_this_turn', source: 'where', mark: 'TRAVEL THIS TURN' }],
-    threshold: [{ id: 'threshold_roster', source: 'where', mark: 'OBSERVED ACROSS THIS THRESHOLD' }],
-    combat: [{ id: 'foe_refs', source: 'combat', mark: 'COMBAT ' }, { id: 'chronicle', source: 'chronicle' }],
-    trade: [{ id: 'trade_position', source: 'trade_open', mark: 'TRADE HERE NOW' }, { id: 'rest_stock', source: 'trade_open' }, { id: 'counterparty', source: 'trade_open' },
-        { id: 'price_limit', source: 'trade_open', mark: 'HIS OPEN TRADE DECISIONS HERE' }, { id: 'price_contract', source: 'price_contract', mark: 'PRICES —' }],
-    possession: [{ id: 'carried', source: 'pc' }, { id: 'ammunition', source: 'pc', mark: 'Arrows ' }, { id: 'learning_source', source: 'pc' }],
-    pulse: [{ id: 'pulse_fact', source: 'resolved' }],
-});
-/** The mandatory fields of a turn: every turn's, its profile's and those of the situations its state is in. */
-export const mandatoryFields = (profile, situations = []) => [...MANDATORY_FIELDS.all, ...(MANDATORY_FIELDS[profile] || []),
-    ...situations.flatMap((x) => SITUATIONAL_FIELDS[x] || [])];
-
 // weights: 3 = required (R) / guaranteed core (S) / high (K); 2 normal; 1 low; 0 not in this profile
 const w = (o) => Object.freeze(o);
 const ALWAYS = w({ default: 3 });
 
 /**
- * The register. `id` is the source; `name` the section name of the old packing when it differs (both shapes of
+ * The register. `id` is the source; `name` the section name when it differs (both shapes of
  * "dungeon"). Caps: tokens (or a share of the flexible budget) and entries where the source is a list. For P a cap is a
  * guide (diagnosis), for S/K the packer trims list sources to their room; an atomic source over its cap is diagnosed.
  * `kanal: 'person'` marks the sources the shared person selection (Teil B, §3.3.4; knowledge.js selectPeople) fills in
  * "Kontextplan v2": each person in exactly one of them, at one level (`stufe`, PERSON_LEVELS); NOT HERE is the name
  * level inside `where` (mandatory).
- * `v2: true`: only the v2 plan writes it (rule text and data the old packing wrote as one section).
  */
 export const SOURCES = Object.freeze([
     { id: 'header', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 160 }, wachstum: 'fest (Zeit, Ort, Modus)', rolle: 'engine head: clock, place, realm, mode' },
@@ -165,7 +107,7 @@ export const SOURCES = Object.freeze([
     // written only where equipment is traded this turn (context.js K3): its own trigger is the situation that requires it
     { id: 'gear_market', klasse: 'R', perspektive: 'welt', kappe: { tokens: 900 }, wachstum: 'Inhalt je Build', situationen: ALWAYS, rolle: 'GEAR MARKET rules and retail' },
     // .281 Teil B: the trade here now (positions with what is left, counterparty, bids, his limits; ENT-354ff.): mandatory
-    { id: 'trade_open', v2: true, klasse: 'P', perspektive: 'spieler', kappe: { tokens: 360 }, wachstum: 'offene Positionen und Entscheidungen hier', rolle: 'TRADE HERE NOW: current positions, rest, price, counterparty, limits' },
+    { id: 'trade_open', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 360 }, wachstum: 'offene Positionen und Entscheidungen hier', rolle: 'TRADE HERE NOW: current positions, rest, price, counterparty, limits' },
     { id: 'price_contract', klasse: 'P', perspektive: 'welt', kappe: { tokens: 150 }, wachstum: 'fest', rolle: 'price binds as one total (trade)' },
     { id: 'learning_sources', klasse: 'R', perspektive: 'welt', kappe: { tokens: 120 }, wachstum: 'fest', situationen: w({ default: 2 }), rolle: 'LEARNING SOURCES' },
     { id: 'paid_here', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 160 }, wachstum: 'gebuchte Unterkunft hier', rolle: 'PAID HERE' },
@@ -173,18 +115,17 @@ export const SOURCES = Object.freeze([
     { id: 'npc_continuity', klasse: 'K', kanal: 'person', stufe: 'short', perspektive: 'spieler', kappe: { tokens: 420, entries: 3 }, wachstum: 'bekannte Personen (≤ 3)', situationen: w({ default: 2, talk: 3, combat: 0, system: 0 }), rolle: 'KNOWN PEOPLE' },
     { id: 'named', klasse: 'K', kanal: 'person', stufe: 'card', perspektive: 'erzaehler', kappe: { tokens: 600, entries: 3 }, wachstum: 'genannte Abwesende (≤ 3)', situationen: w({ default: 2, talk: 3 }), rolle: 'NAMED, NOT PRESENT' },
     // User29 P18 (Fachplan §6 P18): a few unused ordinary names for a new person with the priority rule (src/v4/new_names.js);
-    // a rule line of the new packing only (the old packing stays byte for byte)
-    { id: 'new_names', v2: true, klasse: 'R', perspektive: 'welt', kappe: { tokens: 120 }, wachstum: 'fest (3 × 5 Namen)', situationen: w({ default: 2, talk: 3, combat: 0, system: 0 }), rolle: 'NEW NAMES (name pool, P18)' },
+    { id: 'new_names', klasse: 'R', perspektive: 'welt', kappe: { tokens: 120 }, wachstum: 'fest (3 × 5 Namen)', situationen: w({ default: 2, talk: 3, combat: 0, system: 0 }), rolle: 'NEW NAMES (name pool, P18)' },
     { id: 'combat', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 520 }, wachstum: 'Kämpfer', rolle: 'COMBAT state' },
     { id: 'party', klasse: w({ talk: 'S', rest: 'S', default: 'K' }), kanal: 'person', perspektive: 'spieler', kappe: { tokens: 260 }, wachstum: 'Vereinbarungen, Ansprüche', situationen: w({ default: 1, talk: 2, rest: 2 }), rolle: 'PARTY AGREEMENTS' },
     { id: 'branch_register', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 40 }, wachstum: 'fest', rolle: 'local Guild register line' },
-    { id: 'guild_rules', v2: true, klasse: 'R', perspektive: 'welt', kappe: { tokens: 260 }, wachstum: 'fest', situationen: w({ default: 2, guild: 3 }), rolle: 'rules of the official offers' },
+    { id: 'guild_rules', klasse: 'R', perspektive: 'welt', kappe: { tokens: 260 }, wachstum: 'fest', situationen: w({ default: 2, guild: 3 }), rolle: 'rules of the official offers' },
     { id: 'guild_authority', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 360, entries: 12 }, wachstum: 'Aushänge heute, letzte 3 abgeschlossene', rolle: 'OFFICIAL GUILD OFFERS (listing)' },
     // AP-11 (II-B Ivo I221): only on his question about his Guild rank, the engine's condition of the next one (guild.js
     // promotionLine); mandatory there, one line
-    { id: 'guild_rank', v2: true, klasse: 'P', perspektive: 'spieler', kappe: { tokens: 120 }, wachstum: 'eine Zeile, nur bei einer Rangfrage', rolle: 'GUILD RANK: the condition of his next rank' },
+    { id: 'guild_rank', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 120 }, wachstum: 'eine Zeile, nur bei einer Rangfrage', rolle: 'GUILD RANK: the condition of his next rank' },
     { id: 'help', klasse: 'R', perspektive: 'welt', kappe: { tokens: 140 }, wachstum: 'fest', situationen: w({ default: 2, talk: 3, combat: 1 }), rolle: 'FREE HELP rules' },
-    { id: 'help_gifts', v2: true, klasse: 'P', perspektive: 'spieler', kappe: { tokens: 120, entries: 4 }, wachstum: 'Übergaben (≤ 4)', rolle: 'recorded handovers' },
+    { id: 'help_gifts', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 120, entries: 4 }, wachstum: 'Übergaben (≤ 4)', rolle: 'recorded handovers' },
     { id: 'facts', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 260, entries: 6 }, wachstum: 'harte Fakten hier (≤ 6)', rolle: 'ESTABLISHED FACTS' },
     { id: 'features', klasse: 'S', perspektive: 'erzaehler', kappe: { tokens: 260 }, wachstum: 'Merkmale des Ortes', situationen: w({ default: 2, explore: 3 }), rolle: 'FEATURES HERE / HIDDEN HERE' },
     { id: 'dungeon', klasse: 'P', perspektive: 'erzaehler', kappe: { tokens: 700 }, wachstum: 'Raum, Wege, Etage', rolle: 'current Dungeon room, ways, floor (ENT-352)' },
@@ -195,7 +136,7 @@ export const SOURCES = Object.freeze([
     // the objectives' progress, the partial tier, SEARCH AREA here for a thing not found yet) as scene core; every other
     // active contract keeps its short line in 'quests'; the rules of contracts v2 once in 'quest_rules'
     { id: 'contract_scene', klasse: 'S', perspektive: 'spieler', kappe: { tokens: 300, entries: 2 }, wachstum: 'verfolgte Verträge v2 (≤ 2)', situationen: w({ default: 2, guild: 3, explore: 3, travel: 3, combat: 0, system: 0 }), rolle: 'CONTRACT pursued in this scene (contract v2): goal progress, partial tier, search area here' },
-    { id: 'quest_rules', v2: true, klasse: 'R', perspektive: 'welt', kappe: { tokens: 380 }, wachstum: 'fest', situationen: w({ default: 2, guild: 3, explore: 3, trade: 1, combat: 1 }), rolle: 'quest memory rules, QUEST PLAY' },
+    { id: 'quest_rules', klasse: 'R', perspektive: 'welt', kappe: { tokens: 380 }, wachstum: 'fest', situationen: w({ default: 2, guild: 3, explore: 3, trade: 1, combat: 1 }), rolle: 'quest memory rules, QUEST PLAY' },
     { id: 'goals', klasse: 'K', perspektive: 'spieler', kappe: { tokens: 160 }, wachstum: 'Ziele (≤ Kappe intents)', situationen: w({ default: 1, rest: 3 }), rolle: "ALARIC'S GOALS" },
     { id: 'private_recall', klasse: 'K', perspektive: 'spieler', kappe: { tokens: 215 }, wachstum: 'Fäden mit Ortsbezug (≤ 3)', situationen: w({ default: 2, talk: 3, rest: 3, combat: 0, system: 0 }), rolle: 'private recall' },
     { id: 'relevant', klasse: 'K', perspektive: 'spieler', kappe: { share: 0.25, extra: 40, entries: 24 }, wachstum: 'Erinnerungen, Fakten, Fäden', situationen: w({ default: 2, talk: 3, rest: 3 }), rolle: 'RELEVANT retrieval' },
@@ -247,71 +188,8 @@ export const DIRECTORIES = Object.freeze([
         geschuetzt: 'vollständig bei Handel hier (offenes Angebot, Gebot, eigene Kauf-/Verkaufsentscheidung) oder Ausrüstungshandel dieses Zuges (K3)',
         gereiht: '–', rest: 'P: eine Hinweiszeile; X: Hinweis mit BASES und QUALITY (Pflichtfelder einer Ausrüstungszeile)' },
 ].map(Object.freeze));
-/**
- * .281 Gegenreview 1 (Fachplan F §3.3.1: the register holds "Erzählerabschnitte, P/X-Katalogköpfe und Zeilen künftiger
- * Fachpläne"; §3.7; ENT-334): every head line the planner's (P) and the extractor's (X) CATALOG write
- * (src/v4/interpret.js catalogText, src/v4/catalog.js extractorCatalog), by the head as written, with its roles, class,
- * perspective, cap and growth driver. A directory of DIRECTORIES above is named by `directory` and takes its entry from
- * there. kappe: entries (a cap the code holds), lines (a fixed line) or regel (the game rule that bounds the list today;
- * the catalog itself cuts nothing there, as before: no new cap). A head the catalogs write that is not registered here
- * fails tests/v4/r281_context_register.test.js. Kept apart from SOURCES: no section of the narrator's block, no packing.
- */
-export const CATALOG_HEADS = Object.freeze([
-    { head: 'CATALOG', roles: ['P', 'X'], klasse: 'R', perspektive: 'welt', kappe: { lines: 1 }, wachstum: 'fest' },
-    { head: 'FREE HELP', roles: ['P', 'X'], klasse: 'R', perspektive: 'welt', kappe: { lines: 1 }, wachstum: 'fest' },
-    { head: 'GEAR MARKET', directory: 'gear_market' },
-    { head: 'HERE', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { lines: 1 }, wachstum: 'fest' },
-    { head: 'PRESENT', directory: 'present' },
-    { head: 'ALARIC', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { lines: 1 }, wachstum: 'fest' },
-    { head: 'PLACES', directory: 'places' },
-    { head: 'QUESTS', directory: 'quests' },
-    { head: 'GOALS', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { entries: 3 }, wachstum: 'eigene Ziele (intents.js goalLines: höchstens 3)' },
-    { head: 'JOURNEY READY', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { regel: 'Fortsetzungen: aktive eigene Ziele und eine Vertragsreise (continueOptions)' }, wachstum: 'eigene Ziele' },
-    { head: 'COMPLETED TODAY', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'heute abgeschlossene Verträge' }, wachstum: 'Verträge je Tag' },
-    { head: 'BOARD', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'Aushänge des Tages am Brett dieser Halle für seinen Rang' }, wachstum: 'Brett je Tag' },
-    { head: 'KNOWN CONTRACTS', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'heute gelistete Aushänge gelesener Bretter, dazu die von gestern abgenommenen' }, wachstum: 'gelesene Bretter je Tag' },
-    { head: 'OFFERS', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'offene Angebote Anwesender hier' }, wachstum: 'Handel der Szene' },
-    { head: 'BIDS', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'offene Gebote Anwesender hier' }, wachstum: 'Handel der Szene' },
-    { head: 'OBJECTS', directory: 'objects' },
-    { head: 'FEATURES', roles: ['P', 'X'], klasse: 'V', perspektive: { P: 'spieler', X: 'erzaehler' }, kappe: { regel: 'Hindernisse und Gefahren dieses Ortes' }, wachstum: 'Merkmale je Ort' },
-    { head: 'EXITS', roles: ['P', 'X'], klasse: 'V', perspektive: { P: 'spieler', X: 'erzaehler' }, kappe: { regel: 'Wege von diesem Raum' }, wachstum: 'Wege je Raum' },
-    // .285 (Fachplan Reise/Ort/Szene §3.4): die gezeigten Zeichen ohne Ort dieses Gebiets; die Anzeige ist gekappt, jedes offene bleibt per ID gültig
-    { head: 'MARKS', roles: ['P', 'X'], klasse: 'V', perspektive: { P: 'spieler', X: 'erzaehler' }, kappe: { regel: 'höchstens 6 offene Zeichen (thread sign) des Gebiets ohne Ort; jedes offene bleibt per ID gültig' }, wachstum: 'offene Zeichen je Gebiet' },
-    { head: 'DUNGEON', roles: ['P', 'X'], klasse: 'P', perspektive: { P: 'spieler', X: 'erzaehler' }, kappe: { regel: 'die Ebene des Living Dungeon hier; nie gekappt (GPT-DQ-07)' }, wachstum: 'Ebene, Roster, Etagen' },
-    { head: 'OPEN DECISIONS', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { regel: 'offene Entscheidungen hier' }, wachstum: 'Entscheidungen der Szene' },
-    { head: 'DUNGEON DESTINATION', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { lines: 1 }, wachstum: 'fest' },
-    { head: 'LOCAL STANDPOINT', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { lines: 1 }, wachstum: 'fest' },
-    { head: 'PAID HERE', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { regel: 'bezahlte Leistungen hier' }, wachstum: 'Leistungen der Szene' },
-    { head: 'PASSIVES', roles: ['P'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'seine Passive-Slots' }, wachstum: 'Passive' },
-    { head: 'POSSIBLE PASSIVE', roles: ['P'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'offene Angebote der Engine' }, wachstum: 'Entwicklung' },
-    { head: 'POSSIBLE SKILL', roles: ['P'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'offene Angebote der Engine' }, wachstum: 'Entwicklung' },
-    { head: 'CLASS CHOICE', roles: ['P'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'eine offene Klassenwahl' }, wachstum: 'Entwicklung' },
-    { head: 'PARTY', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { regel: 'Mitglieder seiner Party und ihre offenen Forderungen' }, wachstum: 'Partygröße' },
-    { head: 'LATER ENCOUNTER', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'Anwesende, die ihm vor diesem Besuch begegnet sind' }, wachstum: 'Szenengröße' },
-    // .281 Etappe 11 (C-1): the form of a regard note, only in a turn with such people present
-    { head: 'PEOPLE WITH HISTORY', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'Anwesende mit einer gemeinsamen Erinnerung mit ihm' }, wachstum: 'Szenengröße' },
-    // .281 Etappe 12 Teil B (D1a; Fachplan D §6.4, §7.3): the things of his active contracts that may be found here (not
-    // found yet), by their reserved id, for the extractor's typed field object.new anchor; only in their search area
-    { head: 'ANCHORS HERE', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'ungebundene Gegenstandsanker aktiver Verträge v2 mit diesem Ort im Suchbereich' }, wachstum: 'aktive Verträge v2' },
-    // Mechanik-Naturtest BAND-01: außerhalb eines Kampfes die Range Bands der Kreaturen und Bedrohungen der Szene (die der
-    // Engine), damit der Extractor ein etabliertes Band bewahren kann
-    { head: 'RANGE BANDS NOW', roles: ['X'], klasse: 'P', perspektive: 'welt', kappe: { regel: 'nur anwesende Kreaturen und Bedrohungen mit Band, nur außerhalb eines Kampfes, nur C-Pfad' }, wachstum: 'Szenengröße' },
-    { head: 'RECENT DEAD', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'Tote hier aus den letzten drei Zügen' }, wachstum: 'Kämpfe hier' },
-    // T9 (Mechanikrunde, Fachplan §6): lebende Tiere, die seine Szene in diesem Gebiet verlassen haben (Wiederkehr = dasselbe Tier)
-    { head: 'KNOWN CREATURES OF THIS AREA', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { n: 6, regel: 'lebend, im selben Umland/Gebiet verlassen, letzte 30 Züge' }, wachstum: 'Begegnungen im Gebiet' },
-    { head: 'THREADS', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { entries: 6 }, wachstum: 'offene Fäden' },
-    { head: 'KNOWN PERSON CONTINUITY', roles: ['X'], klasse: 'V', perspektive: 'spieler', kappe: { entries: 3 }, wachstum: 'bekannte Personen (npcContinuity)' },
-    { head: 'RECENT COIN HANDOVERS', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { entries: 6 }, wachstum: 'Gutschriften (state.credits: die letzten 6)' },
-].map(Object.freeze));
-/** A catalog head's register entry (a directory's from DIRECTORIES), or null when the head is not registered. */
-export const catalogHead = (head) => {
-    const h = CATALOG_HEADS.find((x) => x.head === head);
-    return !h ? null : h.directory ? { ...DIRECTORIES.find((d) => d.id === h.directory), head } : h;
-};
 /** The starting caps of the directories (entries), by directory id. */
 export const DIRECTORY_CAPS = Object.freeze(Object.fromEntries(DIRECTORIES.filter((d) => d.kappe.entries).map((d) => [d.id, d.kappe.entries])));
-/** The person sources (Fachplan F §3.2 K6) the shared person selection of Teil B (§3.3.4) fills, one level each. */
-export const PERSON_SOURCES = Object.freeze(SOURCES.filter((s) => s.kanal === 'person').map((s) => s.id));
 /**
  * .281 Teil B (§3.3.4): the levels of representation of the person selection and the sources that render them (the HERE
  * NOW line of a present person goes with their card; party agreements are no person's level). 'name': NOT HERE in where.

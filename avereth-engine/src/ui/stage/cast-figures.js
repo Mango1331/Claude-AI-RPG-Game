@@ -1,5 +1,5 @@
 import { propLayer, sleeve } from './rig-arms.js';
-import { night, sun, bone, brass, gold, steel, fill, ink, pen, dot, stud, group, place, shard, jade, ruby, frost, propArt } from './cast-palette.js';
+import { night, sun, bone, brass, gold, fill, ink, pen, dot, stud, group, place, shard, jade, ruby, frost, propArt } from './cast-palette.js';
 import { goblinFace, deadFace } from './cast-masks.js';
 
 const moss=['#203739','#446043','#8caa53','#d5dd7d'],umber=['#353035','#67553d','#b38959','#f5cd85'];

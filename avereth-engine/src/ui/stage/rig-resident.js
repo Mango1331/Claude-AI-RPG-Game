@@ -1,7 +1,7 @@
 // Costumes are illustrations. Use the same key across name reveals and scene changes.
 // No paper dolls in the save, no equipment inferred from a job, no campaign text in SVG.
 import {paintLook} from './look.js';
-import {ink,fill,pen,dot,group,brass,gold,sun,night} from './cast-palette.js';
+import { ink, fill, pen, dot, group, brass, gold, sun } from './cast-palette.js';
 
 export function resident(n,publicRole,dress,traits,older,stout) {
     const pick=(k,options)=>options[(n>>>k)%options.length];

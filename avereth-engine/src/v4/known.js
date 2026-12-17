@@ -48,22 +48,6 @@ export function reportPlace(s, d, emit, { by = null, place }) {
 }
 
 /**
- * The reported place this turn's GO set off for, when the extractor says he arrived there but describes it with new
- * words ({new: …}) or not at all: that place, by its id. Null otherwise.
- * @param {string|number} [seq] the GO whose expected answer this is (else any GO that arrived)
- */
-export function reportedTarget(s, auth, expected, ref, seq = null, scene = null) {
-    if (typeof ref === 'string') return null;
-    const gos = (auth.gos || []).filter((g) => g.to && s.places[g.to]?.known === KNOWN.reported && (seq === null || String(g.seq) === String(seq)));
-    const go = gos.find((g) => expected?.[String(g.seq)]?.arrived === true);
-    if (!go) return null;
-    // A separately stated actual scene distinguishes a stop from an alias for the goal.
-    // Older reports without that context retain their existing destination identity.
-    if (scene != null && scene !== 'here' && scene !== go.to) return null;
-    return go.to;
-}
-
-/**
  * .277 (E1-B): reading a Guild board tells him where its contracts lie: a place of the world he had not learned of (a
  * content Dungeon to clear, a hunting ground) is known by the Guild's written report from this reading on.
  */

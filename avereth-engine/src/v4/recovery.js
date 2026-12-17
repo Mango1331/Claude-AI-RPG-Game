@@ -17,7 +17,7 @@
 // find. The engine's own search still places it only in its area. Bought things are no find (a shop's "brass seal").
 import { anchorOfObject, bindAnchorEvents, bindableNow } from './anchors.js';
 import { isV2, objectiveAnchor } from './contract_terms.js';
-import { keyWords, sameGoods } from './trade.js';
+import { keyWords, sameName } from './trade.js';
 
 /** His active contracts v2 (his own, taken by him). */
 const activeContracts = (s) => Object.values(s.quests || {}).filter((q) => isV2(q) && q.kind === 'guild_contract' && q.status === 'active' && (q.taker || 'pc') === 'pc');
@@ -45,7 +45,7 @@ export function namesThing(name, a, tied = false) {
     const want = keyWords(a?.spec?.name || '');
     const head = want.at(-1);
     if (!head || !name) return false;
-    if (sameGoods(name, a.spec.name)) return true;
+    if (sameName(name, a.spec.name)) return true;
     const said = keyWords(name);
     if (!said.includes(head)) return false;
     return tied || want.length < 2 || want.some((w) => w !== head && said.includes(w));

@@ -41,10 +41,10 @@ test('words with any content stay episodes', () => {
     assert.equal(wayCommandEpisode({ kind: 'episode', text: 'no quote' }, names), false);
 });
 
-test('retrieval skips them in Runtime V4 only; the stored memories stay', () => {
+test('retrieval skips them (.305: every campaign is Runtime V4); the stored memories stay', () => {
     const src = readFileSync(new URL('../../src/context.js', import.meta.url), 'utf8');
     const items = src.slice(src.indexOf('function retrievalItems('), src.indexOf('function retrievalItems(') + 1200);
-    assert.match(items, /state\.meta\?\.runtime === 'v4' && wayCommandEpisode\(m,/);
+    assert.match(items, /if \(wayCommandEpisode\(m,/);
     assert.ok(!/wayCommandEpisode/.test(readFileSync(new URL('../../src/engine.js', import.meta.url), 'utf8')), 'episodes are still recorded');
 });
 

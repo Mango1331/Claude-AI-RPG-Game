@@ -62,6 +62,7 @@
       "schutz": "Gilde und Aufträge: Brett, Questfamilien F/E, Feldarbeit, Bindung, Fristen, Abrechnung, Registrierung, Dungeonlebenszyklus, Weltjagd.",
       "dateien": [
         "tests/ui/stage_guild.test.js",
+        "tests/unit/gk05_names.test.js",
         "tests/v4/ap06_board_mix.test.js",
         "tests/v4/ap08_field_freetext.test.js",
         "tests/v4/ap16_player_panels.test.js",

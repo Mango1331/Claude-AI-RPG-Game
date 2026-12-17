@@ -161,9 +161,9 @@ export function validateState(state, content) {
     }
     for (const r of Object.values(state.relations)) if (r.value < -100 || r.value > 100) p.push(`relation ${r.id} value ${r.value}`);
     for (const q of Object.values(state.quests)) if (!QUEST_STATUS.has(q.status)) p.push(`quest ${q.id} status ${q.status}`);
-    // Runtime V4 domains: the scene is a place node; every object has a holder that exists; what Alaric holds is exactly
-    // what his sheet's inventory mirrors; a listed contract is on a board
-    if (state.meta?.runtime === 'v4') {
+    // The campaign's domains (once started; .305: every campaign is runtime v4): the scene is a place node; every object
+    // has a holder that exists; what Alaric holds is exactly what his sheet's inventory mirrors; a listed contract is on a board
+    if (state.meta?.started) {
         if (!state.places?.[state.scene.at]) p.push(`scene at unknown place ${state.scene.at}`);
         for (const o of Object.values(state.objects || {})) {
             if (o.holder?.entity && !state.entities[o.holder.entity]) p.push(`object ${o.id} held by missing ${o.holder.entity}`);

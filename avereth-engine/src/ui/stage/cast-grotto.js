@@ -1,4 +1,4 @@
-import { night, sun, gold, fill, ink, pen, dot, stud, group, place, glint, shard, frost, ruby } from './cast-palette.js';
+import { night, sun, gold, fill, ink, pen, dot, stud, group, glint, shard, frost, ruby } from './cast-palette.js';
 const quartz=['#6554b0','#d588ff','#ffe2fc'];
 const glow=(color,x,y)=>dot(color+'29',x,y,15)+dot(color+'4a',x,y,9)+dot(color,x,y,5)+dot(sun,x+1,y-1,2.4);
 const eyes=art=>'<g data-joint="eyes">'+art+'</g>';

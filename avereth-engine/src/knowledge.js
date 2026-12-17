@@ -745,8 +745,6 @@ export function pcNameSourceCheck(state, who, part, { from = null, input = '', p
         return speaksName(state, from, part, prose, people, { explicit: true }) ? { source: `told:${from}` } : { why: `the reply does not have ${from} say the name in their own words` };
     }
     const doc = from ? heldDocument(state, from) : null;
-    // a legacy V3 campaign keeps no such things and takes the reply's word for a thing read, as before
-    if (from && !doc && !state.entities[from] && state.meta?.runtime !== 'v4') return { source: 'witnessed' };
     if (from && !doc) return { why: `"${String(from).slice(0, 40)}" is no person here and no document of his he holds` };
     if (doc && !documentCarries(state, doc, parts[part])) return { why: `his ${doc.name} does not carry this name` };
     if (doc) return readsDocument(state, who, doc, prose, people) ? { source: `read:${doc.id}` } : { why: `the reply does not show ${who} reading or being shown his ${doc.name}` };

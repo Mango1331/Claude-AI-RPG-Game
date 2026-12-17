@@ -47,10 +47,6 @@ export function mixedWeighted(key, weights) {
     }
     return weights.length - 1;
 }
-/** A rare chance of pct per cent (0–100), by the mixed reading of the key. */
-export function mixedChance(key, pct) {
-    return mixedUnit(key) * 100 < pct;
-}
 
 export function newSeed() {
     if (typeof crypto !== 'undefined' && crypto.getRandomValues) {

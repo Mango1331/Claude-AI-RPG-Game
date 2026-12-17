@@ -440,8 +440,8 @@ export function paidHereTexts(state, content) {
 }
 
 const TRAVEL_WORDS = /\b(?:escort|journey|travel|road|cart|wagon|caravan|ship|boat|ferry|ride|guide|lead|depart|leave|deliver|destination|route|waystation)\b/i;
-// Prototype C (4.3.0-c.6): a journey comes from the work itself, an escort or a delivery (a private job: escort, deliver,
-// guide or accompany), never from road words in its notes (live 04.10.2026 16:35: the warden's directions to the boar
+// Prototype C (4.3.0-c.6): a journey comes from the work itself, an escort or a delivery (escort, deliver, guide or
+// accompany), never from road words in its notes (live 04.10.2026 16:35: the warden's directions to the boar
 // den made "follow the directions" an established journey with him)
 const journeyWork = (q) => (q.objectives || []).some((o) => (o.verb ? ['ESCORT', 'DELIVER'].includes(o.verb) : /^\s*(?:escort|deliver|guide|accompany)\b/i.test(o.what || '')));
 // 4.3.0-c.6.6: who goes along is the escort's charge, not whoever handed over the parcel (live 07.10.2026: Brother
@@ -725,7 +725,7 @@ export function guardContext(state, content, catalog = buildCatalog(state, conte
         // whose hall the world knows, outside a fight, a Dungeon or the hall itself, the step goes there first)
         deskHall: !state.encounter && !hallOf(state, state.scene.at) && !dungeonOf(state, state.scene.at) && !trueDungeonOf(state, state.scene.at)
             ? (settlementOf(state, state.scene.at) ? hallOfSettlement(state, settlementOf(state, state.scene.at)) : null) : null,
-        // N6 A (Mechanikrunde, ENT-422): Ruleset 2 resolves his use of a thing where it is (commands.js useInPlace)
+        // N6 A (Mechanikrunde, ENT-422): his use of a thing is resolved where it is (commands.js useInPlace)
         useInPlace: true,
         present: catalog.present.map((p) => ({ id: p.id, names: [p.handle, p.label, state.entities[p.id]?.name].filter(Boolean) })),
         objects,

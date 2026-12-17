@@ -8,7 +8,7 @@
 // depend on it, commands.js); its stored fields say where it goes and into what – no arrival evidence is read any more.
 import { lineage, sameSettlement, settlementOf, realmOf, approachingHere } from './domain.js';
 import { populationsOf } from './population.js';
-import { dungeonOf, trueDungeonOf, isRoom, linksAt, goesFrom, otherEnd, blockerOf } from './dungeon.js';
+import { dungeonOf, trueDungeonOf, isRoom } from './dungeon.js';
 import { aheadEvents, gateCheck, entryGroup } from './living.js';
 import { sectionsOf, sectionId } from './sections.js';
 import { placeIdentity } from './place_refs.js';
@@ -52,8 +52,8 @@ export function leavesSettlement(words, town) {
 /**
  * Fachplan Reise/Ort/Szene §3.3 (E4a, replaces localReach/localRestricted of OR282-B03/C05): the settlement a step from `at`
  * stays in – the town of the building or the open ground he is in (scopeOf); none in a Dungeon, in a population's land or
- * out on the land. One reading for the planner's LOCAL REACH line of Ruleset 1 (byte for byte as before), the narrator's
- * LOCAL APPROACH line, the end of an approach of the form of before (localEnd) and his search for a trade (commands.js).
+ * out on the land. One reading for the narrator's LOCAL APPROACH line, the end of an approach of the form of before
+ * (localEnd) and his search for a trade (commands.js).
  * `content` may be null: only the split building/open ground depends on it, never the town.
  */
 export function settlementArea(s, content, at = s.scene?.at) {
@@ -162,8 +162,6 @@ export function firstSection(state, root) {
 
 
 
-const norm = (t) => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
-
 
 
 // ------------------------------------------------------------------------------------------------ local steps (E1)
@@ -191,26 +189,6 @@ export function placeSide(s, content, id) {
     return p.open === false ? 'inside' : 'outside';
 }
 
-/**
- * .190 (G2): an open way he knows from one place to another, through known rooms – over the recorded ways (links) that can
- * be taken from their end and that no active obstacle bars (a bounded search). Moved here from world.js with .286
- * (GPT-286-01) to serve thresholdBar.
- */
-export function openWay(s, from, to) {
-    const seen = new Set([from]);
-    const queue = [from];
-    while (queue.length && seen.size < 64) {
-        const cur = queue.shift();
-        for (const l of linksAt(s, cur)) {
-            if (!goesFrom(l, cur) || blockerOf(s, l)) continue;
-            const next = otherEnd(l, cur);
-            if (next === to) return true;
-            if (!seen.has(next)) { seen.add(next); queue.push(next); }
-        }
-    }
-    return false;
-}
-
 
 /**
  * §3.3 The area of a local step from where he stands: a true Dungeon (only a standpoint), the land of a population
@@ -230,28 +208,6 @@ export function scopeOf(s, content, at = s.scene?.at) {
         ? lineage(s, at).filter((id) => id !== town && settlementOf(s, id) === town && placeSide(s, content, id) === 'inside').at(-1) : null;
     if (town) return building ? { kind: 'building', id: building, realm } : { kind: 'settlement', id: town, realm };
     return { kind: 'land', id: at, realm };
-}
-
-/**
- * .287 (GPT-U26-05): how a place stands to where he is – one reading for the World's meeting someone again (world.js
- * nearHere) and for the scene a report gives a step (world.js inScene). null: unrelated, or a whole settlement, region or
- * realm (never a meeting point, never a scene); else {dir: 'same'|'above'|'below', scene}. `scene`: both lie in one
- * contiguous scene out in the open – the place itself, or an enclosing place out in the open he stands in with no threshold,
- * district, settlement or true Dungeon between (the verge around the culvert he stands at). Never a place below him (a spot
- * he has not reached), a room, a building, a Dungeon's part or a sibling. It moves no one: it says where the reply's scene
- * is, not where he goes or stands.
- */
-export function sceneRelation(s, content, id, here = s.scene?.at) {
-    const p = typeof id === 'string' ? s.places?.[id] : null;
-    if (!p || !here || !s.places?.[here]) return null;
-    if (id === here) return { dir: 'same', scene: true };
-    if (['settlement', 'region', 'realm'].includes(p.kind)) return null;
-    const chain = lineage(s, here);
-    const up = chain.indexOf(id);
-    if (up < 0) return lineage(s, id).includes(here) ? { dir: 'below', scene: false } : null;
-    const open = chain.slice(0, up + 1).every((x) => placeSide(s, content, x) === 'outside'
-        && !['settlement', 'district', 'region', 'realm'].includes(s.places[x]?.kind) && !trueDungeonOf(s, x));
-    return { dir: 'above', scene: open };
 }
 
 
@@ -278,12 +234,6 @@ const SHORT = 4;
 const FUNCTION_WORDS = new Set(['from', 'into', 'onto', 'over', 'under', 'with', 'toward', 'towards', 'near', 'past', 'along', 'there', 'their', 'this', 'that', 'where', 'some', 'what']);
 const words = (t) => new Set(normText(String(t || '')).split(/[^a-z0-9]+/).map((w) => w.replace(/'s$/, '')).filter((w) => w.length >= SHORT && !FUNCTION_WORDS.has(w)));
 const has = (x, w) => x.has(w) || x.has(w.replace(/s$/, '')) || x.has(`${w}s`);
-/** Do two short texts speak of the same thing (a content word in common)? Never a reading of a meaning. */
-export function relatesTo(a, b) {
-    const x = words(a);
-    for (const w of words(b)) if (has(x, w)) return true;
-    return false;
-}
 /**
  * Does a text name nothing but what another shows (every content word of `focus` in `text`)? His words for a standpoint
  * bind the one sign of the area only so: "the den mouth upslope" is what the sign showed, "the dead wolf" beside it is
@@ -292,17 +242,6 @@ export function relatesTo(a, b) {
 export function covers(focus, text) {
     const x = words(text);
     return [...words(focus)].every((w) => has(x, w));
-}
-/**
- * Do his words name this place (§3.2: the settlement end of an approach of the form of before in localEnd, never a
- * substitute, R3/T12)? Every content word of his focus in its name (covers); a focus without one ("the inn", "the bar",
- * "over there") names a place only where it stands in its name as it is, articles aside – the reading of the continuation
- * adapter until E4a (has(label, focus)) – never every place of the area, as covers would (review removal-2).
- */
-export function namesPlace(focus, name) {
-    if (words(focus).size) return covers(focus, name);
-    const bare = (t) => normText(String(t || '')).replace(/[^\p{L}\p{N}']+/gu, ' ').trim().replace(/^(?:a|an|the|my) /, '');
-    return !!bare(focus) && ` ${bare(name)} `.includes(` ${bare(focus)} `);
 }
 
 /** §3.4 The anchors of the area: open signs (threads of kind sign) found there that no place has realized yet. */
@@ -313,25 +252,6 @@ export function marksOf(s, content, at = s.scene?.at) {
     return Object.values(s.threads || {}).filter((t) => t.kind === 'sign' && t.status === 'open' && !realized.has(t.id)
         && typeof (t.recall_at || t.at) === 'string' && s.places[t.recall_at || t.at]
         && (scope.kind === 'land' ? (t.recall_at || t.at) === scope.id : inScope(s, scope, t.recall_at || t.at)));
-}
-
-/** The place an anchor led to, once a place realized it. */
-export const realizedBy = (s, mark) => Object.values(s.places || {}).find((p) => p.realizes === mark)?.id || null;
-
-/**
- * The anchor a local step goes to: the planner's `mark` (an open anchor of the area), else the one open anchor of the
- * area – but never against a focus that names something else (GPT-Abschlussprüfung, R3 note): his words for the
- * standpoint and the anchor's text (or the place the reply names) speak of the same thing.
- */
-export function boundMark(s, content, step, named = null) {
-    const marks = marksOf(s, content, step.at);
-    if (step.mark) return marks.find((t) => t.id === step.mark)?.id || null;
-    if (marks.length !== 1) return null;
-    const t = marks[0];
-    // a search binds what it found to the one sign only when the place it names is what the sign showed
-    if (step.relation === 'search') return named && relatesTo(named, t.text) ? t.id : null;
-    // an approach binds it when his words name nothing but it; the name the reply gives a place never binds against them
-    return !step.focus || covers(step.focus, t.text) ? t.id : null;
 }
 
 /**

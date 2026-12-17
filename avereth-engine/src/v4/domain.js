@@ -83,8 +83,8 @@ export const V4_EVENTS = new Set([
  * .281 Etappe 12 (Dungeonreview R2; Fachplan D §9.4, Ergänzung 01.12.2026): the statuses a quest may go to from its
  * status, checked in the reducer (until .280 quest.status set any status; only its callers guarded). A Guild contract is
  * taken from its listing, leaves its board for a reason (guild.js listingsGone), and ends only from active: completed
- * (turned in), failed (the world made it impossible), abandoned (given up). Private work keeps the steps it always had
- * (world.js quest.close: its giver may close an offered job). Every other status is an end.
+ * (turned in), failed (the world made it impossible), abandoned (given up). Every other status is an end (.305: private
+ * work and its offered jobs are retired).
  */
 export const QUEST_STEPS = {
     guild_contract: { listed: ['active', 'expired', 'taken_by_other', 'withdrawn'], active: ['completed', 'failed', 'abandoned'] },
@@ -353,7 +353,7 @@ export function applyDomainEvent(state, e) {
         }
         case 'quest.created': {
             // .281 F0 (Fachplan F §10.3, ENT-340): a contract is created once. Both producers pick a free id before they
-            // book (Guild board: guild.js bookBoard; a private job: world.js questOffer). A repetition in a stored history
+            // book (the Guild board: guild.js bookBoard). A repetition in a stored history
             // is read as the fold always read it (no fold stop, the same state for every whole history), but no longer
             // silently: the contract it replaced is named in the new one's audit, and the Prüfer
             // (tools/replay/mechanical_invariants.mjs) refuses it.
@@ -578,7 +578,6 @@ export function applyDomainEvent(state, e) {
 }
 
 // ------------------------------------------------------------------------------------------------ queries: places
-export const isV4 = (state) => state.meta?.runtime === 'v4';
 
 /** The node and its ancestors, nearest first. */
 export function lineage(state, id) {
@@ -620,8 +619,6 @@ export function placePath(state, id) {
  * belongs, for these readers, where he last saw them.
  */
 export const belongsAt = (e) => e?.home ?? e?.at ?? null;
-/** Arch-Paket 2 (§13.5): a reported absence (entity.away {where?, since}) that names another place than these. */
-export const awayElsewhere = (e, here = []) => !!e?.away?.where && !here.includes(e.away.where);
 /** Arch-Paket 2 (§13.3.3): lodging is a status at its place for a day (state.lodging {at, until}), read here alone. */
 export const LODGING_MINUTES = 1440;
 export const lodgedAt = (state, at) => !!state?.lodging && !!at && state.lodging.at === at && (state.clock?.minute ?? 0) <= state.lodging.until;

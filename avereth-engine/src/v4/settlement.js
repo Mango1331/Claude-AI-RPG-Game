@@ -225,20 +225,6 @@ export function findTrades(state, content, text) {
     return { line: `${lines.join(' ')} ${open}`, minutes: part === 'day' ? 10 : 5, town, trades: found, open: found.filter((k) => tradeOpenNow(state, k)) };
 }
 
-/**
- * .285 (Fachplan Reise/Ort/Szene §3.2 P1): does a text name a business – one of the settlements' trades (its words) or a
- * shop, a trader or a dealer of any kind (shop_words)? The content's own words; no list of its own.
- * @returns {string|null} the trade key, 'shop' for a business of no named trade, or null
- */
-export function businessOf(content, text) {
-    const c = cfg(content);
-    const t = normText(String(text || ''));
-    if (!c || !t) return null;
-    const trade = c.trades.find((tr) => wordsRe(tr.words).test(t));
-    if (trade) return trade.key;
-    return wordsRe(c.shop_words).test(t) ? 'shop' : null;
-}
-
 /** User24: is a trade open now, as the FINDS line tells it (by day all; in the evening and at night inns and taverns). */
 export function tradeOpenNow(state, key) {
     return dayPart(state) === 'day' || key === 'inn';
@@ -348,7 +334,6 @@ export function characterOccasion(state, content, outcome) {
 
 // the closed list of Beleg 04 §2.1 (on_adventurers), as the line says it
 const VIEW_OF_ADVENTURERS = Object.freeze({ needed: 'Adventurers are needed here.', useful: 'Adventurers are useful here.', tolerated: 'Adventurers are tolerated here.', wary: 'Adventurers are viewed warily here.' });
-export const CHARACTER_VIEWS = Object.freeze(Object.keys(VIEW_OF_ADVENTURERS));
 
 /**
  * The character line (Beleg 04 §3). First visit: purpose, specialty, landmark and custom, ONE of its pressures (a seed,

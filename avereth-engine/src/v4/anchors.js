@@ -313,23 +313,6 @@ export function bindAnchorEvents(s, id, { how, ref = null, at = s?.scene?.at, tu
 }
 
 // ------------------------------------------------------------------------------------------------ finding
-/**
- * The interface of a find (Fachplan G §2.5 anchor.found; GPT-FG-01): 'located' (he found where it lies by his own
- * search or tracking, never by a report: a report is place.reported), 'content' (a content of it discovered, its key).
- * Once per stage and key; a find of the content only in its search area. Materialisation and binding stay their own
- * steps (bindAnchorEvents; the contents of G-M1 later).
- * @returns {{events: object[], error?: string, already?: boolean}}
- */
-export function foundEvents(s, id, { stage, key = null, how, at = s?.scene?.at, turn = s?.turn, seq = null } = {}) {
-    const a = s.anchors?.[id];
-    if (!a) return { events: [], error: `no anchor ${id}` };
-    if (!FOUND_STAGES.includes(stage)) return { events: [], error: `a find is ${FOUND_STAGES.join(' or ')}` };
-    if (!how || how === 'report') return { events: [], error: 'a report is no find of his own' };
-    if (stage === 'content' && !key) return { events: [], error: 'a content find names its content' };
-    if (a.found?.[foundKey({ stage, key })]) return { events: [], already: true };
-    if (stage === 'content' && !inScope(s, id, at)) return { events: [], error: `${anchorName(s, a)} is not here` };
-    return { events: [{ t: 'anchor.found', d: { id, stage, ...(key ? { key } : {}), how, at, turn, seq } }] };
-}
 
 // ------------------------------------------------------------------------------------------------ validation
 /**

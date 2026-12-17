@@ -49,7 +49,6 @@ export function nativePay(s, content, text) {
     const no = (why) => ({ events: [], paid: false, line: `${head} — ${why} Nothing changed hands.` });
     const id = payCommandId(text);
     if (!id) return no('#pay must be sent as a message of its own with exactly one payment card id: #pay <id>.');
-    if (s.meta?.runtime !== 'v4') return no('there are no payment cards in this campaign.');
     const d = (s.decisions || []).find((x) => x.id === id);
     if (!d) return no(`there is no open payment card ${id} (it was paid, replaced, or lapsed with his next action or a change of place).`);
     if (!openCard(d))

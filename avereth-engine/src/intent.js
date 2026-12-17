@@ -28,7 +28,6 @@ const ENGAGE_RE = /\b(?:(?:get|getting|be|am|stand|standing)\s+(?:myself\s+)?rea
 const CLOSER_RE = /\b(?:approach|approaches|advance|advances|close\s+(?:in|the\s+distance)|move\s+(?:closer|toward|towards|in|up)|step\s+(?:closer|toward|towards|forward|in)|(?:rush|dash|dashes)\s+(?:at|toward|towards|in)|run\s+(?:at|toward|towards)|(?:creep|creeps|sneak|sneaks|edge|edges|inch|slip)\s+(?:closer|up|in|toward|towards)|(?:get|gets|come|comes)\s+(?:closer|toward|towards))\b/i;
 const AWAY_RE = /\b(?:retreat|retreats|back\s+(?:away|off|up)|(?:step|steps|jump|jumps|leap|leaps|hop|hops|spring|springs|dart|darts|skip|skips|scramble|scrambles|stumble|stumbles|fall|falls|move|moves|pull|pulls|ease|eases)\s+back(?:wards?)?|backwards?|kite|kites|kiting|withdraw|withdraws|move\s+away|put\s+distance|keep\s+(?:my\s+)?distance|open\s+(?:up\s+)?(?:the\s+)?distance)\b/i;
 const FLEE_RE = /\b(?:flee|flees|run\s+away|escape|make\s+a\s+run\s+for\s+it|bolt\s+(?:away|off))\b/i;
-const STEALTH_RE = /\b(?:sneak|sneaks|sneaking|creep|creeps|creeping|hide|hides|hiding|stay\s+hidden|move\s+quietly|stalk|stalks|stalking|crouch\s+low)\b/i;
 const PRONOUN_RE = /\b(?:him|her|it|them|the\s+(?:man|woman|creature|beast|animal|thing))\b/i;
 // Runtime V4 (live 30.09.2026 14:56): waiting in hiding is declared stealth too ("keep myself hidden as i lay in wait")
 const STEALTH_V4 = String.raw`keep(?:s|ing)?\s+(?:myself\s+|himself\s+)?(?:hidden|out\s+of\s+sight|low)|stay(?:s|ing)?\s+out\s+of\s+sight|(?:lay|lays|lie|lies|lying|laying)\s+(?:in\s+wait|low|hidden)|hold(?:s|ing)?\s+(?:myself\s+)?hidden`;
@@ -171,7 +170,7 @@ export function resolveTarget(text, state, content, { hostileOnly = false } = {}
     }
     const present = state.scene.present.filter((id) => id !== 'pc' && state.entities[id] && state.entities[id].status !== 'dead');
     const valid = enc ? present.filter((id) => enc.combatants[id]?.side === 'hostile' && !enc.combatants[id].current.defeated && !enc.combatants[id].current.escaped && !enc.combatants[id].current.surrendered) : present;
-    if (!enc && state.meta?.runtime === 'v4') {
+    if (!enc) {
         const byHandle = valid.filter((id) => wordRe(normText(sceneHandle(state, content, id))).test(t));
         if (byHandle.length === 1) return { id: byHandle[0], how: 'scene handle' };
         if (byHandle.length > 1) return { ambiguous: byHandle };
@@ -199,7 +198,7 @@ export function resolveTarget(text, state, content, { hostileOnly = false } = {}
     if (!hits.length && CREATURE_RE.test(t)) hits = valid.filter((id) => state.entities[id].kind === 'creature');
     // Runtime V4: "it" is a creature, never one of the people standing by (live 30.09.2026 14:56: "Heavy Slash at it"
     // asked "Oss or the bait woman or Bog Strider D")
-    if (!hits.length && state.meta?.runtime === 'v4' && /\bit\b/.test(t)) hits = valid.filter((id) => state.entities[id].kind === 'creature');
+    if (!hits.length && /\bit\b/.test(t)) hits = valid.filter((id) => state.entities[id].kind === 'creature');
     if (hits.length === 1) return { id: hits[0], how: 'named' };
     // "the nearest one": the player chooses by distance, so the closest Range Band decides among the targets he named
     // ("the nearest wolf") or, in a fight, among the hostiles; equally close targets remain his choice (Core #23).
@@ -249,8 +248,7 @@ export function parseIntent(text, state, content, { masked = null } = {}) {
 
     const sheet = state.entities.pc?.sheet;
     const known = sheet ? Object.keys(actionsOf(sheet, content, rulesetOf(state), state)) : []; // Patch 9A: with his weapon's attack
-    const v4 = state.meta?.runtime === 'v4';
-    const decl = declarative(v4 ? deedsOf(masked ?? maskNames(raw, state)) : raw);
+    const decl = declarative(deedsOf(masked ?? maskNames(raw, state)));
     const d = normText(decl);
     if (!d) return { kind: 'narrative', flags: { info: /\?/.test(raw), speech: /["“]/.test(raw) } };
     // Skills: known ones by name; an unknown one only when unmistakable (multi-word name or "use/cast X"), so that
@@ -282,7 +280,7 @@ export function parseIntent(text, state, content, { masked = null } = {}) {
         if (target.none) return { kind: 'no_target', skill: skill.id, ...(target.ref ? { ref: target.ref } : {}) };
         return { kind: 'attack', skill: skill.id, target: target.id, target_how: target.how, move };
     }
-    if (!state.encounter && state.meta?.runtime === 'v4' && ENGAGE_RE.test(d) && !attackWords && !offensive) {
+    if (!state.encounter && ENGAGE_RE.test(d) && !attackWords && !offensive) {
         const targets = state.scene.present.filter((id) => id !== 'pc' && state.entities[id]?.status !== 'dead'
             && ['attack', 'flee', 'surrender', 'parley', 'hold', 'take_cover'].includes(state.pending_intents?.[id]));
         if (targets.length) return { kind: 'engage', targets };
@@ -295,7 +293,7 @@ export function parseIntent(text, state, content, { masked = null } = {}) {
         const target = resolveTarget(raw, state, content, { hostileOnly: true });
         return { kind: 'move', dir: move, target: target.id || null };
     }
-    if (v4 ? STEALTH_ACT_RE.test(d) : STEALTH_RE.test(d)) return { kind: 'stealth' };
+    if (STEALTH_ACT_RE.test(d)) return { kind: 'stealth' };
     return { kind: 'narrative', flags: { aim: AIM_RE.test(d) } };
 }
 

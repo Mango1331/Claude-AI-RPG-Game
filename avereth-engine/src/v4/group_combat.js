@@ -47,7 +47,7 @@ function hostileSign(s, content, id) {
  */
 export function groupJoiners(s, content, leads, { c = false, pcAttacks = false, exclude = [] } = {}) {
     const out = { now: [], later: [] };
-    if (!c || s.meta?.runtime !== 'v4') return out;
+    if (!c) return out;
     const taken = new Set([...leads, ...exclude, ...Object.keys(s.encounter?.combatants || {})]);
     // Patch 8.4: only his stealth keeps an unaware member out of the opening; the story's "had not noticed him" does not
     const hidden = (s.scene.concealed || []).includes('pc');

@@ -7,8 +7,6 @@
 // The level is overridden by the actual consequence: an audit rule whose booking did not in fact happen is at least detail.
 // Nothing is deleted: #audit, the event export and the details of the record keep every refusal.
 
-export const REJECTION_LEVELS = ['player', 'detail', 'audit'];
-
 export const REJECTION_VISIBILITY = {
     // the engine's own bookkeeping: the change the reply retold is booked already (by the engine, with its own resolution);
     // a stance not shown by a deed or pledge stays regard on the memory (world.js attitude); a thread's changed flag; scene

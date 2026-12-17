@@ -16,15 +16,6 @@ const INQUIRY = /\b(?:about|where|which|whether|who|how|when|ask\w*|learn\w*|fin
 export const confirmsOnly = o => ['TALK', 'GET', 'GIVE'].includes(o.verb) && CONFIRMS.test(o.what || '') && !INQUIRY.test(o.what || '');
 export const deliveryObjectives = q => (q.objectives || []).filter(o => ['DELIVER', 'GIVE'].includes(o.verb) && o.what && !confirmsOnly(o));
 
-// A narrow generator check, not a READY bypass. Existing unsupported objectives still require cargo.
-export function nonphysicalDelivery(o) {
-    const text = normText(String(o.what || '')).replace(/^(?:a|an|the) /, '');
-    return ['DELIVER', 'GIVE'].includes(o.verb) && !confirmsOnly(o)
-        && (/\b(?:spoken|verbal|oral)\s+(?:warning|message|news|advice|information|word)\b/i.test(text)
-            || /^(?:warning|message|news|advice|information|word)(?:$|\s+(?:of|for|to|about|from|that)\b)/i.test(text))
-        && !/\b(?:letter|note|scroll|ledger|book|document|parcel|packet|paper|written|sealed)\b/i.test(text);
-}
-
 // Called per stripOwned clause. A wagon deadline is not a container return obligation.
 export function additionalContainerReturn(q, clause) {
     const returnObject = /\b(?:return(?:ed)?|(?:bring|take|send)\s+back)\s+(?:(?:of|the|an?|his|her|their|all|empty|used|wooden|delivery)\s+){0,5}(?:crates?|boxes?|containers?|baskets?|casks?|bottles?|packaging|empties)\b/i;

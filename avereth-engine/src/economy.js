@@ -117,7 +117,6 @@ function cleanView(raw) {
 // have. It is read as such, never as gold, and leaves the text's money unclear; the same word before a thing ("a silver
 // ring", "two copper pots") is the metal and no sum at all. So is a number of a coin of other worlds whose word names
 // nothing else (b19-mage#146: "two shillings and four copper for the lot"); "crown" or "mark" name other things as well.
-const GOLD = /^(?:gold|golds|g)$/;
 const FOREIGN = 'shillings?|pennies|penny|pence|farthings?|florins?|ducats?|groats?|guilders?|deniers?|drachmas?|doubloons?';
 const OTHER = new RegExp(`^(?:silver|silvers|s|copper|coppers|cp|c|${FOREIGN})$`);
 const COIN = new RegExp(`^(?:gold|golds|g|silver|silvers|s|copper|coppers|cp|c|${FOREIGN})$`);
@@ -254,16 +253,6 @@ export function goldEvidence(text) {
     // Build .142: each sum also as its range in the raw text (raw_start inclusive, raw_end exclusive)
     const sums = parts.map((p) => ({ ...p, raw_start: map[p.start], raw_end: map[p.end - 1] + 1 }));
     return { gold, mentions: parts.filter((p) => p.gold !== null).map((p) => p.gold), complete, sums };
-}
-
-/** "two gold" -> 2; no stated whole amount of gold -> null. */
-export function goldFromWords(text) {
-    return goldEvidence(text).gold;
-}
-
-/** Every whole amount of gold a text names. */
-export function goldMentions(text) {
-    return goldEvidence(text).mentions;
 }
 
 // Build .281 (S5): the plain number readers below are views of the same tokens and numbers as the coin reader: one

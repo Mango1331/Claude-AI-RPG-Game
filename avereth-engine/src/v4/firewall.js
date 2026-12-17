@@ -19,7 +19,7 @@
 // in src/v4/world.js; this module only knows authority.
 import { normText } from '../util.js';
 import { statusCorrection } from './guild.js';
-import { claimedStatus, engineClause, amountsGold, detailRevisesMechanics, wrongClaim } from './ownership.js';
+import { claimedStatus, engineClause, amountsGold, detailRevisesMechanics, wrongClaim, CLIENT_BONUS } from './ownership.js';
 
 export { detailRevisesMechanics };
 
@@ -65,7 +65,6 @@ const GUILD_COMPLETION_MARK = /\b(?:cleared|completed?|contract\s+complete|quest
 // quarter hour" stays a fact (P0/S2), so does "a wall of Quest slips marked in rank bands" (V12).
 const GUILD_MONEY = /\b(?:fees?|costs?|price[sd]?|payments?|payouts?|pays? out|paid|dues|silver|copper|gold|coins?|crowns?|\d+\s*cp)\b/;
 // a client's own bonus on top of a contract is the client's, not the Guild's (lorebook uid 34: "a separate client bonus")
-const CLIENT_BONUS = /\b(?:bonus|own purse|from (?:his|her|their) own)\b/;
 const GUILD_MONEY_TOPIC = /\b(?:regist\w*|member\w*|join\w*|enrol\w*|dues|contracts?|quests?|bount(?:y|ies)|payouts?|rewards?)\b/;
 const REGISTRATION_TOPIC = /\b(?:regist\w*|member\w*|join\w*|enrol\w*)\b/;
 // on the lower-cased text, hyphens kept, possessives off: "F-Rank", "rank E", "an E rank" (the Power Rank letters F to

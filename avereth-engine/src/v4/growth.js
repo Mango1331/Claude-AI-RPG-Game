@@ -25,7 +25,7 @@
 //                 of a bound manual he no longer holds (growth.bound: an equal manual he holds, or a teacher of booked
 //                 lessons of the goal); a train/study that names no target goes on with the one open goal.
 //
-// Pure functions of the state; nothing here calls an LLM, and nothing is booked in a legacy campaign.
+// Pure functions of the state; nothing here calls an LLM.
 import { skillOf, npcTemplate } from '../content.js';
 import { calibration, affinityFor, defineSkill, learnSkill, fightQualifies, practiceProgress, skillDefErrors, disciplineTags } from '../skills.js';
 import { composeSkill, composeTags, composeAspects, composerFunctions, techniqueSignature, sameTechnique, acquiredTechnique, techniqueOf } from '../skill_composer.js';
@@ -326,7 +326,7 @@ function heldManual(s, content, fn) {
 
 /**
  * Patch 9C-2b: may he learn from this Skill Stone now (src/v4/commands.js use; checked again in finalizeGrowth)?
- * {target, profile} | {refuse} | null when it is no Skill Stone (or a legacy campaign: nothing changes there).
+ * {target, profile} | {refuse} | null when it is no Skill Stone.
  */
 export function stoneActivation(s, content, o) {
     const p = profileOf(content, o);

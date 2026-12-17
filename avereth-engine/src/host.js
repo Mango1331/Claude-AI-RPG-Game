@@ -305,7 +305,7 @@ function lastStoryEnd(chat, p) {
 
 /** The engine block for player message u: the state after that message, the reply before it, the host's settings. */
 function outfitChange(chat, u, p, state, content) {
-    if (state.encounter || rec(chat[u])?.command || state.meta?.runtime !== 'v4') return [];
+    if (state.encounter || rec(chat[u])?.command) return [];
     while (p >= 0 && rec(chat[p])?.system_answer) p=lastReplyIndex(chat,p);
     const changes=new Set();
     for (let i=p+1;i<u;i++) {
@@ -405,19 +405,19 @@ export function turnBlock(chat, u, content, settings = {}) {
     // (from the last reply that told the story: a System answer or an empty reply told none of them)
     // (a told fight moment of a Kampfregie mode also carries the narrator's length guide: combat_director.js TOLD_WORDS)
     const brief = combatNarration(settings) !== 'narrated' && state.last?.outcome?.kind === 'combat';
-    const combatSince = state.meta?.runtime === 'v4' ? combatSinceBlock(untoldRounds(chat, lastToldIndex(chat, u), u, rec, messageEvents), { beats: r?.combat_cue?.beats || [], skillName: (id) => skillOf(content, id, state)?.name || id, brief }) : '';
+    const combatSince = combatSinceBlock(untoldRounds(chat, lastToldIndex(chat, u), u, rec, messageEvents), { beats: r?.combat_cue?.beats || [], skillName: (id) => skillOf(content, id, state)?.name || id, brief });
     const context = turnContext(state, content, {
         input: r?.own_phase_refused ? '' : chat[u].mes,
         hudSpeech: !!r?.action_input,
-        corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}${hudSelectionLine(r.action_input)}`] : []), ...notExecuted, ...outfitChange(chat,u,p,state,content), ...paidCards, ...booked, ...restCut, ...(prev && !prev.system_answer ? (state.meta?.runtime === 'v4' ? pCorrections(prev) : prev.corrections || []) : [])],
+        corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}${hudSelectionLine(r.action_input)}`] : []), ...notExecuted, ...outfitChange(chat,u,p,state,content), ...paidCards, ...booked, ...restCut, ...(prev && !prev.system_answer ? pCorrections(prev) : [])],
         // Fachplan Reise/Ort/Szene §4.9 (E1, AK3): the turn end of the last story reply, for WHERE and its bridge
         // (src/v4/turn_end.js); a System answer asked in between (about that very line) does not take it away
         lastEnd: lastStoryEnd(chat, p),
         lastReply: p >= 0 ? chat[p].mes : '',
-        chronicle: state.meta?.runtime === 'v4' && (state.encounter || state.last?.outcome?.kind === 'combat') ? combatChronicle(chat.slice(0, u + 1), messageEvents) : null,
+        chronicle: (state.encounter || state.last?.outcome?.kind === 'combat') ? combatChronicle(chat.slice(0, u + 1), messageEvents) : null,
         combatSince,
         // Handel Stufe 1.7 (V3): the trades booked with a local receipt since the last told reply
-        tradeSince: state.meta?.runtime === 'v4' ? tradeSinceBlock(chat, lastToldIndex(chat, u), u) : '',
+        tradeSince: tradeSinceBlock(chat, lastToldIndex(chat, u), u),
         // .281 Etappe 8 (F5a): the context plan's flexible budget (settings.contextBudget; context_sources.js default)
         flexBudget: settings.contextBudget,
         rulesBudget: settings.rulesBudget,

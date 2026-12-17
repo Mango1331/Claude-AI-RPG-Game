@@ -120,7 +120,7 @@ export function rulesetDef(content, ruleset) {
 
 /**
  * The rule texts a campaign of this ruleset reads (rules_text.json): an entry written for a ruleset (ruleset, replaces)
- * stands in for the entry it replaces there; a legacy campaign reads the texts it always read.
+ * stands in for the entry it replaces there.
  */
 export function rulesTextFor(content, ruleset) {
     const all = [...content.rulesText.values()];

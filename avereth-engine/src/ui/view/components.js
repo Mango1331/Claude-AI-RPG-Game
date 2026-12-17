@@ -19,12 +19,6 @@ export function button(label, { kind = '', data: d = {}, disabled = false, press
 }
 /** The visible reason of a closed action (never only a tooltip). */
 export const why = (text) => (text ? `<span class="av-why">${esc(text)}</span>` : '');
-/** An option card (travel, quest, person, item): a button with title, sub line, tags and the reason when closed. */
-export function optionCard({ title, sub = '', tags = [], disabled = null, pressed = false, data: d = {} }) {
-    return `<button type="button" class="av-option"${attrs({ ...data(d), disabled: !!disabled, 'aria-disabled': disabled ? 'true' : null, 'aria-pressed': String(!!pressed) })}>`
-        + `<span class="av-option-title">${esc(title)}</span>${sub ? `<span class="av-option-sub">${esc(sub)}</span>` : ''}`
-        + `${tags.length ? `<span class="av-tags">${tags.map(tag).join('')}</span>` : ''}${disabled ? why(`Gesperrt: ${disabled}`) : ''}</button>`;
-}
 /** A card (not a button): title, meta line, body HTML (already escaped by its builder), actions HTML. */
 export function card({ title, meta = '', body = '', actions = '', badges = [], cls = '' }) {
     return `<article class="av-card${cls ? ` ${esc(cls)}` : ''}"><header><span class="av-card-title">${esc(title)}</span>${badges.join('')}</header>`
@@ -47,9 +41,5 @@ export const empty = (text) => `<div class="av-empty">${esc(text)}</div>`;
 /** A disclosure (aufklapper) with escaped summary and inner HTML. */
 export const disclosure = (summary, inner, { open = false, cls = 'av-more', data: d = {} } = {}) =>
     `<details class="${esc(cls)}"${attrs({ ...data(d), open })}><summary>${esc(summary)}</summary>${inner}</details>`;
-/** The confirm row of an irreversible step (loss of goods or money, a final character decision). */
-export function confirmRow(text, { confirm = 'Bestätigen', cancel = 'Abbrechen', data: d = {} } = {}) {
-    return `<div class="av-confirm" role="group" aria-label="Bestätigung">${esc(text)} ${button(confirm, { kind: 'small', data: { ...d, 'av-confirm': 'yes' } })} ${button(cancel, { kind: 'quiet', data: { ...d, 'av-confirm': 'no' } })}</div>`;
-}
 /** A list of plain rows. */
 export const list = (rows) => `<ul class="av-list">${rows.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`;

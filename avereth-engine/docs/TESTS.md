@@ -145,8 +145,8 @@ der Git-Historie.
 - `npm run smoke:browser` ist der separate Browser-Smoke.
 - **Historische Runner, kein Teil der Testarchitektur:** der Einzel- und Batch-Runner vor der Spielbühne mit
   `live:st`, `live:st:openrouter`, `live:st:batch`, `live:st:npc`, `live:st:npc-eval`, `live:st:check` und
-  `live:st:selftest` ([LIVE_RUNNER.md](LIVE_RUNNER.md)), dazu die direkten Hostskripte `smoke:st`, `smoke:st:v4` und
-  `smoke:st:c`. Die Skripte bleiben eingetragen. Die alten Werkzeuge nennen sie in ihren Wiederaufnahme-Hinweisen, und
+  `live:st:selftest` ([LIVE_RUNNER.md](LIVE_RUNNER.md)), dazu das direkte Hostskript `smoke:st:c` (`smoke:st` und
+  `smoke:st:v4` für Runtime V3 und Pfad A sind mit .305 entfernt). Die übrigen Skripte bleiben eingetragen. Die alten Werkzeuge nennen sie in ihren Wiederaufnahme-Hinweisen, und
   Teile ihrer Module nutzt die Naturtest-Kampagne mit. Für neue Spielprüfungen gilt `npm run campaign`.
 - **Messwerkzeuge, keine Profile:** der Kampfsimulator (`npm run sim:combat`) und die Brettmessung
   (`node tools/quests/board.mjs --seeds 300`).

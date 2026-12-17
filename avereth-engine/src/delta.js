@@ -938,7 +938,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
     for (const th of arr(report.threads)) {
         const view = { ...state, threads: { ...state.threads } };
         for (const e of events.filter((x) => x.t === 'thread.set')) view.threads[e.d.thread.id] = e.d.thread;
-        const r = threadEvents(view, th, { at, src, prose, place: state.meta?.runtime === 'v4' && state.scene.at ? state.scene.at : state.scene.location });
+        const r = threadEvents(view, th, { at, src, prose, place: state.scene.at ? state.scene.at : state.scene.location });
         if (r.reject) { reject(th, r.reject); continue; }
         events.push(...r.events);
         if (r.accepted) accepted.push(r.accepted);

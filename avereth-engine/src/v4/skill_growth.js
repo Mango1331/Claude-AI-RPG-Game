@@ -24,11 +24,10 @@
 //
 // Nothing here calls an LLM or a die; a reload, a swipe or a replay reads the booked events.
 import { skillOf } from '../content.js';
-import { applyEvent } from '../state.js';
 import { clone, hash32 } from '../util.js';
 import { defineSkill, learnSkill, skillFightQualifies, skillDefErrors, rankBar } from '../skills.js';
 import { developSkill, STEPS, STEP_ORDER, techniqueShape } from '../skill_composer.js';
-import { growthOf } from './growth.js';
+import { growthOf, after, inFight } from './growth.js';
 
 const D = (content) => content.rules.growth?.development || {};
 export const SKILL_EVIDENCE = new Set(['evolution', 'breakthrough', 'combination']);
@@ -38,13 +37,8 @@ const PATTERN_TEXT = {
 };
 const DEFENSES = new Set(['temp_def', 'temp_mdef', 'barrier', 'incoming_damage_reduction', 'damage_reduction_next']);
 
-function after(state, events) {
-    const s = clone(state);
-    for (const e of events) applyEvent(s, e);
-    return s;
-}
 const evidenceOf = (state) => growthOf(state).evidence || {};
-const safe = (s) => !s.encounter && !(s.pending_combat || []).length && s.entities?.pc?.status !== 'dead';
+export const safe = (s) => !s.encounter && !(s.pending_combat || []).length && s.entities?.pc?.status !== 'dead';
 
 /** His open offers of a development of any kind (a Passive, a Skill), oldest first. */
 export const developmentOffers = (state) => (state.decisions || []).filter((d) => d.kind === 'passive' || d.kind === 'skill');
@@ -56,7 +50,7 @@ export const offerRoom = (state, content) => Math.max(0, (D(content).max_offers 
 // ------------------------------------------------------------------------------------------------ the fight's end
 /**
  * The notes and evidence of a fight that is over (src/combat.js endEncounterEvents): nothing for a fight that was no
- * real challenge (proficiency.award.challenge), one he died in or ran from, or in a legacy campaign.
+ * real challenge (proficiency.award.challenge), or one he died in or ran from.
  */
 export function developmentEvents(state, content, enc) {
     if (!enc?.pp) return [];
@@ -209,7 +203,7 @@ export function skillDrafts(state, content) {
     return out;
 }
 
-const plain = (t) => String(t ?? '').replace(/[<>{}`$\\]/g, '').replace(/\s+/g, ' ').trim();
+export const plain = (t) => String(t ?? '').replace(/[<>{}`$\\]/g, '').replace(/\s+/g, ' ').trim();
 const coef = (c) => String(Math.round(c * 1000) / 1000);
 
 /** One line of what a Skill does: "Far Arcane Bolt [F · C2]: 14 + INT×1.92 magical, LONG; 12 MP. Arcane Bolt, one step further: …". */
@@ -251,7 +245,6 @@ export function offerSkills(state, content, drafts, entries = {}) {
 }
 
 // ------------------------------------------------------------------------------------------------ his decision
-const inFight = (s) => !!s.encounter || (s.pending_combat || []).length > 0;
 
 /** The open Skill offer a command names (its id; null: the one open, when there is exactly one). */
 function offerOf(s, ref) {

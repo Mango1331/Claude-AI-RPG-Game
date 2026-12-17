@@ -569,7 +569,7 @@ const NULLABLE = { use_skill: ['skill', 'target'], ability_world: ['skill', 'goa
 function learningErrors(c, ctx, at) {
     const e = [];
     const set = ['learn', 'teacher', 'tags', 'aspects', 'material'].filter((k) => c[k] !== null && c[k] !== undefined);
-    // a legacy campaign learns nothing this way: the engine takes such an activity as an ordinary one
+    // without learning fields or known techniques nothing is checked here: the engine takes such an activity as an ordinary one
     if (!set.length || !(ctx.techniques || []).length) return e;
     if (c.kind === 'craft' && set.every(k => k === 'material')) return e;
     if (!['train', 'study'].includes(c.kind)) return [`${at}: learn, teacher, tags, aspects and material belong only to kind train or study (null otherwise)`];

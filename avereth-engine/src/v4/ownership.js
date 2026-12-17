@@ -8,7 +8,6 @@
 // replays every recorded live run and checks each delta's events against what its type may write; and free text (a
 // quest note, a memory) never keeps the engine's state as a second truth: one clause rule for every such store.
 import { goldEvidence } from '../economy.js';
-export const OWNERSHIP_VERSION = 'ownership-2';
 
 /** Kinds of canonical state and their one owner domain; engine: decided only by the engine (or through a gate). */
 export const STATE_KINDS = {
@@ -26,7 +25,7 @@ export const STATE_KINDS = {
     'guild.board': { owner: 'guild', engine: true, about: 'official listings (the Board generator)' },
     combat: { owner: 'combat', engine: true, about: 'encounters, commitments and what combatants do' },
     trade: { owner: 'economy', engine: false, about: 'offers, open decisions, bookings' },
-    quests: { owner: 'quests', engine: false, about: 'private work, quest notes, progress, readiness, journeys' },
+    quests: { owner: 'quests', engine: false, about: 'quest notes, progress, readiness, journeys' },
     scene: { owner: 'world', engine: false, about: 'who is here, where they stand, who noticed him' },
     entities: { owner: 'world', engine: false, about: 'people and creatures, their names and looks' },
     places: { owner: 'world', engine: false, about: 'the place tree, and the ways between the rooms of a dungeon (Patch 7)' },
@@ -293,9 +292,6 @@ export const DELTA_WRITES = {
 /** Kinds every step may write without a gate: the audit records of the turn. */
 export const ALWAYS = new Set(['audit']);
 
-/** Is a kind engine-owned? */
-export const engineOwned = (kind) => !!STATE_KINDS[kind]?.engine;
-
 // ------------------------------------------------------------------------------------------------ free text
 // What a free-text store (a quest note, a memory) may not keep: the engine's own state of a contract or of Alaric's
 // standing (live run 30.09.2026 22:41: "Contract registered and active; payout 60 cp from the Alderwatch drawer" was
@@ -368,7 +364,7 @@ const REWARD_WORD = /\b(?:payouts?|rewards?|bount(?:y|ies)|pay(?:s|ing|ment)?|pa
 const NEGATION = /\b(?:not|no|never|won't|wont|don't|doesn't|without|unpaid|forfeit\w*)\b/;
 const REWARD_REVISION = /\b(?:chang\w*|rais\w*|lower\w*|increas\w*|decreas\w*|overrid\w*|replac\w*|doubl\w*|halv\w*|waiv\w*|prepa\w*|advance[sd]?|already paid)\b/;
 const INSTITUTION_RULE = /\b(?:guild rank|promot\w*|xp|experience points|registration fee)\b/;
-const CLIENT_BONUS = /\b(?:bonus|own purse|from (?:his|her|their) own)\b/;
+export const CLIENT_BONUS = /\b(?:bonus|own purse|from (?:his|her|their) own)\b/;
 
 /**
  * Does a Guild contract's quest.detail change what the engine owns (live 30.09.2026)? A detail keeps story memory

@@ -12,7 +12,6 @@ import { placeName, settlementOf } from './domain.js';
 import { journeyReady } from './catalog.js';
 import { knownShort, KNOWN } from './known.js';
 
-export const INTENT_STATUS = ['active', 'paused', 'done', 'dropped'];
 const at = (s) => ({ turn: s.turn, minute: s.clock.minute });
 
 const list = (s) => Object.values(s.intents || {});

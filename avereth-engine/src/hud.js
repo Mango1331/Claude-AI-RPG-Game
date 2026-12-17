@@ -22,7 +22,6 @@ import { currentThreads, threadHere, LOCAL_KINDS } from './threads.js';
 import { goalLines } from './v4/intents.js';
 import { formatGold } from './economy.js';
 import { anyLabel, playerLabel, statusOf, truth, currentFacts, propText } from './knowledge.js';
-import { targetLabel } from './combat.js';
 import { combatLine, bandRank } from './ui/model/combat_line.js';
 import { bandIndex, formatClock, itemLabel, normText } from './util.js';
 import { knownHandle, knownRole, visibleFact, visibleGround, visiblePeople } from './ui/model/visibility.js';
@@ -168,7 +167,7 @@ export function worldRows(state, content) {
         if (seen.length || contract) rows.push(['Known population', `${p.species}${contract ? ' · L'+p.levels.join('–') : ''}${seen.length ? ' · visible '+seen.length : ''}`]);
     }
     // T7 (Mechanikrunde, ENT-418–420): the animals here an active hunt of his counts, and those of its family it does not
-    if (state.meta?.runtime === 'v4') for (const q of Object.values(state.quests).filter(q => q.status === 'active' && q.hunt?.area && (q.taker || 'pc') === 'pc' && questVisible(state, q))) {
+    for (const q of Object.values(state.quests).filter(q => q.status === 'active' && q.hunt?.area && (q.taker || 'pc') === 'pc' && questVisible(state, q))) {
         const line = huntHereText({ ...state, scene: { ...state.scene, present: visiblePeople(state) } }, content, q);
         if (line) rows.push(['Hunt', line]);
     }
@@ -188,7 +187,7 @@ export function worldRows(state, content) {
     const enc = state.encounter;
     // in a fight everyone by the target label the combat panel shows (Cellar Rat A), else as the player knows them
     // Runtime V4 shows the stable scene handle before a fight (Wolf A); V3 as the player knows them
-    const label = (id) => state.meta?.runtime !== 'v4' ? targetLabel(state, id, (x) => playerLabel(state, x)) : knownHandle(state, content, id);
+    const label = (id) => knownHandle(state, content, id);
     const present = visiblePeople(state).map((id) => {
         const e = state.entities[id];
         const c = enc?.combatants?.[id];
@@ -198,7 +197,7 @@ export function worldRows(state, content) {
         const band = dead ? null : c?.current?.band || state.scene.positions[id]?.band;
         const cover = c?.current?.cover || state.scene.positions[id]?.cover;
         const bits = [role, dead ? 'dead' : c ? `HP ${c.current.hp}/${c.fixed.max_hp}` : null, band ? `${band}${cover && cover !== 'none' ? `, ${cover} cover` : ''}` : null].filter(Boolean);
-        return `${label(id)}${bits.length ? ` (${bits.join(', ')})` : ''}${state.meta.runtime === 'v4' && !dead && (band || state.scene.awareness?.[id]) ? ` [awareness: ${awareness(state, id)}]` : ''}`;
+        return `${label(id)}${bits.length ? ` (${bits.join(', ')})` : ''}${!dead && (band || state.scene.awareness?.[id]) ? ` [awareness: ${awareness(state, id)}]` : ''}`;
     });
     rows.push(['Present', list(present, 'nobody besides Alaric')]);
     const ground = Object.values(state.objects || {}).filter(o => visibleGround(state, o));
@@ -209,7 +208,7 @@ export function worldRows(state, content) {
     } else if (state.pending_combat?.some(p => visibleToPc(state, p.by))) {
         rows.push(['Combat', `${state.pending_combat.filter(p => visibleToPc(state, p.by)).map(p => label(p.by)).join(', ')} committed to attack`]);
     }
-    const quests = Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active').map((q) => `${q.title}${state.meta?.runtime === 'v4' && q.kind === 'guild_contract' ? goalText(state, content, q, { danger: true }) : ''}`);
+    const quests = Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active').map((q) => `${q.title}${q.kind === 'guild_contract' ? goalText(state, content, q, { danger: true }) : ''}`);
     if (quests.length) rows.push(['Active quests', `${list(quests.slice(0, 3))}${quests.length > 3 ? ` · +${quests.length - 3} more (#quests)` : ''}`]);
     // Patch 2: his goals; the hints of this place; a few lasting leads. Everything else is in #journal
     const goals = goalLines(state, { max: 3, ids: false }).map((g) => `${g.status === 'paused' ? '(paused) ' : ''}${g.text}`);
@@ -312,7 +311,7 @@ function combatHud(state, content) {
     const enc = state.encounter;
     if (!enc) return '';
     const pc = enc.combatants.pc;
-    const name = (id) => state.meta?.runtime === 'v4' ? knownHandle(state, content, id) : targetLabel(state, id, (x) => playerLabel(state, x));
+    const name = (id) => knownHandle(state, content, id);
     const foes = Object.values(enc.combatants)
         .filter((x) => visibleToPc(state,x.id) && x.side === 'hostile' && !x.current.defeated && !x.current.escaped && !x.current.surrendered)
         .sort((a, b) => bandIndex(a.current.band) - bandIndex(b.current.band) || name(a.id).localeCompare(name(b.id)));

@@ -16,9 +16,6 @@ import { resolveCheck } from '../checks.js';
 import { useOf } from './items.js';
 import { effectiveStats } from '../passives.js';
 
-export const FEATURE_KINDS = ['obstacle', 'hazard'];
-export const FEATURE_STATUS = ['active', 'passed', 'disabled', 'destroyed'];
-export const TRIGGERS = ['enter', 'touch', 'cross'];
 export const DIFFICULTIES = ['trivial', 'easy', 'moderate', 'hard', 'very_hard', 'impossible'];
 export const STATS = ['STR', 'VIT', 'AGI', 'INT', 'PER', 'WIL'];
 export const AIMS = ['examine', 'pass', 'disable'];

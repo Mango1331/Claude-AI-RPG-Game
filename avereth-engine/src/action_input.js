@@ -59,7 +59,6 @@ export function actionPrefix(chat, end = chat.length) {
     }))));
 }
 export const actionInputOf = msg => msg?.extra?.avereth_action_input || null;
-export const sameActionInput = (a,b) => actionInputHash(a)===actionInputHash(b);
 const refusal = reason => ({ok:false,reason});
 /** User29 P01: on the party line with foes on both sides a step without a target needs his choice of side. */
 const SIDE_CHOICE = 'Richtung wählen: Gegner links oder rechts (ein Ziel wählen).';

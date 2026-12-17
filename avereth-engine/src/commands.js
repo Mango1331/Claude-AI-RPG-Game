@@ -229,8 +229,7 @@ function klass(state, content) {
     if (!s.class) return '[SYSTEM // CLASS]\nNo Base Class selected yet (Character Creation).';
     const c = content.classes.get(s.class);
     const head = ['[SYSTEM // CLASS]', `Base Class: ${c.name} | Rank ${deriveCharacter(s, content).rank} | Favored Stats: ${c.favored.join(' / ')}`, `Class Growth: ${c.growth_text}`];
-    // Patch 9A: no class evolution is tied to a Level any more; organic class growth is not unlocked yet (Patch 9D). A
-    // legacy campaign keeps the panel it always showed
+    // Patch 9A: no class evolution is tied to a Level any more; organic class growth is not unlocked yet (Patch 9D)
     // Patch 9B-2: the Passives he actually has, each with what it does and when
     const passives = passivesOf(s);
     const plist = passives.length ? ['Passives:', ...passives.map((p) => `- ${passiveText(p)}`)] : ['Passives: none'];
@@ -372,8 +371,7 @@ function npc(state, content, arg) {
         const clues = (x.descriptors || []).filter(d => !/[_.]/.test(d) && !hidden.some(w => words(d).includes(' ' + w + ' ')));
         return {entity: x, label, clues, handle: sceneHandle(state, content, x.id)};
     });
-    // Legacy V3 accepted an explicitly supplied full name as a lookup key before its first mention.
-    const exact = rowsByName.filter(r => [r.label, r.handle, ...(state.meta?.runtime === 'v4' ? [] : [r.entity.name])].some(label => words(label) === t));
+    const exact = rowsByName.filter(r => [r.label, r.handle].some(label => words(label) === t));
     const hits = exact.length ? exact : rowsByName.filter(r => [r.label, r.handle, ...r.clues].some(label => words(label).includes(t)));
     if (!hits.length || !t.trim()) return `[SYSTEM // NPC]\nAlaric knows nobody called "${arg}".`;
     if (hits.length > 1) return `[SYSTEM // NPC]\nWhich person? ${hits.map(r => [r.handle, r.clues[0]].filter(Boolean).join(' · ')).join(' / ')}. Use a known full name or description.`;
@@ -389,7 +387,7 @@ function npc(state, content, arg) {
     const st = statusOf(state, e.id);
     // .278 C-0 (Fachplan C §4.2, §6, GPT-C-06): what they lived through together, as Alaric lived it (no one's thoughts,
     // no hidden reading of the person: their own wounds, notes or anchors are not shown)
-    const together = e.kind === 'npc' && state.meta?.runtime === 'v4' ? historyText(state, e.id, sharedHistory(state, e.id, { viewer: 'pc' }), { form: 'player', name: (id) => playerLabel(state, id) }) : '';
+    const together = e.kind === 'npc' ? historyText(state, e.id, sharedHistory(state, e.id, { viewer: 'pc' }), { form: 'player', name: (id) => playerLabel(state, id) }) : '';
     // only as much of a name as the story has said (delta.js known_name)
     return [`[SYSTEM // NPC] ${label}`, `Known as: ${[...new Set([label, ...clues])].join(', ')}${st === 'dead' ? ' | DEAD' : ''}${state.scene.present.includes(e.id) ? ' | present' : ''}`,
         rows.length ? `Alaric knows:\n${rows.join('\n')}` : 'Alaric knows nothing beyond what he has seen.', together ? `Lived through together: ${together}` : '', agreed.length ? `Open between you:\n${agreed.join('\n')}` : '', mems.length ? `Shared moments:\n${mems.join('\n')}` : ''].filter(Boolean).join('\n');

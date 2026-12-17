@@ -77,7 +77,7 @@ export function areaOf(state, id) {
 }
 
 /** Where Alaric is, for a thread's place: the V4 node, else the V3 location. */
-const hereOf = (state) => (state.meta?.runtime === 'v4' && state.scene.at ? state.scene.at : state.scene.location);
+const hereOf = (state) => (state.scene.at ? state.scene.at : state.scene.location);
 
 /** Is this open thread about the place Alaric is in now (same area)? */
 export function threadHere(state, t) {

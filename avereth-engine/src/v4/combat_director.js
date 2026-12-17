@@ -69,10 +69,6 @@ export const VOICES = Object.freeze({
     adaptive: Object.freeze({ always: 'C', social: 'C', beat: 'B', scope: 'A', none: 'A' }),
 });
 const RANK = { A: 0, B: 1, C: 2 };
-/** The weights each mode tells (voice C), from VOICES. */
-export const TOLD = Object.freeze(Object.fromEntries(Object.entries(VOICES).map(([m, v]) => [m, Object.freeze(['always', 'social', 'beat', 'scope'].filter((w) => v[w] === 'C'))])));
-/** The modes whose local rounds may get a commentary (commentRequest); which rounds: combatCue's `voice`. */
-export const COMMENT_MODES = Object.freeze(Object.keys(VOICES).filter((m) => Object.values(VOICES[m]).includes('B')));
 /** The commentary's length in words: the request's guide, and the display's hard cut (a cut ends at a sentence). */
 export const COMMENT_WORDS = Object.freeze({ min: 30, max: 80, cut: 120 });
 /**

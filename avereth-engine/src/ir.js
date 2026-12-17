@@ -24,17 +24,15 @@ export function parsedAct(intent) {
 /**
  * Read a player message once.
  * @returns {{v: string, route: 'v3'|'v4', reason: string, intent: object, links: object[], acts: object[]}}
- *   reason: why this route ('campaign' V3 campaign, 'creation', 'dead', 'fight', 'committed' fight, or the act);
+ *   reason: why this route ('creation', 'dead', 'fight', 'committed' fight, or the act);
  *   intent: the parsed intent (the V3 engine resolves it as given); acts: the mechanical act, or none (the
  *   interpreter writes the story acts later)
  */
 export function readTurn(text, state, content) {
     const raw = String(text ?? '');
-    const v4 = state.meta?.runtime === 'v4';
-    const linked = v4 ? linkEntities(raw, state) : null;
+    const linked = linkEntities(raw, state);
     const intent = parseIntent(raw, state, content, { masked: linked?.masked ?? null });
-    const forced = !v4 ? 'campaign'
-        : state.mode === 'creation' ? 'creation'
+    const forced = state.mode === 'creation' ? 'creation'
             : state.entities.pc?.status === 'dead' ? 'dead'
                 : state.encounter ? 'fight'
                     : (state.pending_combat || []).length ? 'committed' : null;

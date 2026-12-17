@@ -8,6 +8,19 @@
 
 **User32 · persönliche Spielprobe der ersten Bühne .290, Zwischenstand M68.** [GPT-Review 01](user-20261214-180151-290/REVIEW.md) · [GPT-Review 02](user-20261214-180151-290/snapshot_02/REVIEW.md) · [Originalabgleich und Gegenprobe](user-20261214-180151-290/CODEX_GEGENREVIEW.md) · [Runde II](../recherche/AVERETH_UI_EXPERIMENT_II/README.md)
 
+| Quelle | Rolle |
+|---|---|
+| [IMM A1–A12](../recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) | Echte Medienbeobachtung weiter offen |
+| [Vergleichsmessungen](durchschnittsmessungen/README.md) | Laufzeit-/Kosten-/Tokenbelege, keine neuen Tests beauftragt |
+
+Neue Originale (Chat-JSONL, Eventexport, ST-Log, Feedback, ggf. Screenshots) im jeweiligen eigenen Runordner nach [Usertest-Ablauf](../01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) sichern. Tatsächlichen Build und Commit notieren. Kumulative Zwischenstände nicht doppelt zählen. Keine Save-Migration vor Beta.
+
+## Historische Tests
+
+**Grenze seit der Testarchitektur 2.0 (17.12.2026):** Persönliche Usertests und KI-geführte Läufe vor der Spielbühne sind historisches Archiv: User31 (.289) und älter sowie die Naturtests der .282- bis .287-Linie. Die Spielbühne kam mit .290 (User32/33). Aktuell bleiben User32/33 (.290), User34 (.298) und II-B (.298). Originalpfade, Links und Prüfsummen bleiben unverändert. Die Regressionsprüfungen aus diesen Läufen sind aus der aktiven Testsuite archiviert ([Bericht](../recherche/AVERETH_TESTARCHITEKTUR_2/README.md)).
+
+### Persönliche Usertests vor der Spielbühne
+
 **User31 – persönlicher Architektur-Usertest .289, Export endet mit PC-Tod am E-Boss:** [Review 01](user-20261214-061727-289/REVIEW.md) · [Review 02](user-20261214-061727-289/snapshot_02/REVIEW.md) · [Userfeedback 02](user-20261214-061727-289/snapshot_02/Userfeedback%20Spielgef%C3%BChl(20261214-110915).txt), Alderwatch/Mage, Seed 2558708647, Referenz `9bef629d`, M0–246, 123 Eingaben, Level 16/E, Leybound Savant Rare, 867 Gold, sieben Questabschlüsse, 16 Siege/21 Gegner. Arcane Wave: threat:false/hostile-Filter statisch belegt; Wiederverwendung alter Boars im Suchpfad positiv, unmittelbare Verfolgung erzeugte ein neues Tier (durch Mini-Patch und REST-01 korrigiert). Stealth SUCCESS beim Boss setzt aware→suspicious, daher kein Ambush; Regel geprüft und vom Nutzer unverändert belassen. Proven/E-Board nicht erprobt. Originalexporte auf Nutzerwunsch nicht auf main, lokal ausgewertet. **Persönliche Architektur-Spielabnahme am 14.12.2026 durch Nutzer erteilt; .289 neue verbindliche Entwicklungsgrundlage.** [Mini-Patch umgesetzt](user-20261214-061727-289/MINIPATCH_UMSETZUNG_UND_ABNAHME.md) (`fbe79bee`: U31-01/02 korrigiert) · [GPT-Mini-Patch-Review](user-20261214-061727-289/GPT_MINIPATCH_REVIEW.md) · Restkorrektur GPT-U31-REST-01 `d53ae656`, gezielte Tests 7/7 laut Claude, abschließender GPT-GO und Nutzerfreigabe; Stealth-Regel und Klassenentwicklung bleiben unverändert; technische Konsolidierung und Übernahme ausstehend.
 
 **User30 – beendeter persönlicher Architektur-Usertest .288:** [Abschlussreview](user-20261213-083903-288/ABSCHLUSSREVIEW.md) · [Claude-Gesamtprüfung](user-20261213-083903-288/CLAUDE_ABSCHLUSSREVIEW.md) · [GPT-Gegenreview](user-20261213-083903-288/GPT_GEGENREVIEW_CLAUDE.md), Alderwatch/Mage, Seed 2666876678, Referenz `a4274641`, M0–264, 132 Eingaben, Endstand Level 13, 742 Gold, sieben Abschlüsse; L15/E nicht erreicht. Archivierte Originale bis [Zwischenstand 03](user-20261213-083903-288/snapshot_03/REVIEW.md) (M198); Export (3) auf Nutzerwunsch nicht auf main. Befunde im [Korrekturpatch .289](../recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md) umgesetzt (Experiment, nicht übernommen). Folgetest: User31 auf .289 (siehe oben).
@@ -23,6 +36,11 @@
 | [User24 .283](user-20261202-204327-283/README.md) | Glassmere, Händlersuche und Handels-HUD; Korrektur erfolgt, Weggrenze beobachten |
 | [User23 .283](user-20261202-141141-283/README.md) | READY-Anzeige und Performance; [Restabnahme](user-20261202-141141-283/KORREKTUR_R1_S14.md#gpt-restabnahme) |
 | [User22 .277](user-20261130-195255-277/README.md) · [User21 .276](user-20261130-143042-276/README.md) | Frühere persönliche Tests |
+
+### KI-geführte Läufe vor der Spielbühne
+
+| Quelle | Rolle |
+|---|---|
 | [Codex-Konsolidierung .287 · frühe Originalverläufe](openrouter-20261207-codex-konsolidierung/README.md) | Vier Originalverläufe, 29 Eingaben, technische Abnahme und Übergabe · [Forschungsbericht](../recherche/AVERETH_CODEX_REGULAERE_ARCHITEKTUR_KONSOLIDIERUNG.md) |
 | [Nutzertest · 11.12.2026](openrouter-20261211-nutzertest/README.md) | Designvereinfachungen D1–D7 und nutzerorientierter OpenRouter-Naturtest auf dem Experimentbranch ab K18 `be606453` (Kandidaten N1 `a4f346c6` bis N8 `b7dc9559`): Spielerprofil aus den persönlichen Usertests, Phase 1 (gezielte Stichproben Gilde, Handel, Bergung, HUD; alter Spieler zum Vergleich), Phase 2 (freie Langkampagnen in vier Wellen mit paralleler Produktverbesserung), Phase 3 (drei Langkampagnen W/R/M auf dem eingefrorenen N8), abgebrochene Läufe, Bewertungen, Experimentregister, Abrechnung, Revisionsprobe; N8 für einen persönlichen Entwicklungsspieltest geeignet mit bekannten Fehlern, keine Freigabe, keine Übernahme · [Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) |
 | [Mechanik-Naturtest · 10.12.2026](openrouter-20261210-mechanik-naturtest/README.md) | KI-geführte natürliche Fortsetzung auf dem Experimentbranch ab `a989a370` (N1–N10) mit eigenständiger experimenteller Verbesserung: Phase 1 (7 Startlagen × 2 Seeds, HUD-Leitfäden), 17 freie Langkampagnen auf K1–K15, Gegenproben auf K8–K18, Experimentregister X-01–X-41, Ledger, Revisionsprobe; NO-GO für den persönlichen Test, keine Übernahme · [Abschlussbericht](../recherche/AVERETH_MECHANIK_NATURTEST_UND_OPTIMIERUNG.md) · [Phase 1](../recherche/AVERETH_MECHANIK_NATURTEST_PHASE_1.md) |
@@ -31,12 +49,8 @@
 | [Codex-A/B-Vergleich .287](openrouter-20261207-codex-ab-architektur/README.md) | KI-geführte Ausgangskampagnen, optimierte Gegenproben und feste Extractorpaare · [Forschungsbericht](../recherche/AVERETH_CODEX_AB_ARCHITEKTURVERGLEICH.md) |
 | [ABC-Pilot](openrouter-20261204-abc-reisearchitektur/README.md) · [ABC2](openrouter-20261204-abc2-langlauf/README.md) · [OPT](openrouter-20261205-opt-reise/README.md) | Abgeschlossene KI-geführte Reiseexperimente, keine persönliche Spielabnahme von .286 |
 | [OR282 Naturserie](openrouter-20261202-282-naturserie/README.md) | Historische KI-geführte Kampagnen und Korrekturbelege |
-| [IMM A1–A12](../recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) | Echte Medienbeobachtung weiter offen |
-| [Vergleichsmessungen](durchschnittsmessungen/README.md) | Laufzeit-/Kosten-/Tokenbelege, keine neuen Tests beauftragt |
 
-Neue Originale (Chat-JSONL, Eventexport, ST-Log, Feedback, ggf. Screenshots) im jeweiligen eigenen Runordner nach [Usertest-Ablauf](../01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) sichern. Tatsächlichen Build und Commit notieren. Kumulative Zwischenstände nicht doppelt zählen. Keine Save-Migration vor Beta.
-
-## Historische Tests
+### Ältere Indizes
 
 [Runarchiv](archiv/README.md) · [Vollständiger vorheriger Runindex](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/383a19d464f20c25dd07a2bf338735b6b9607f98/testrun_10b/README.md) · [Projektstand](../03_AKTUELLER_PROJEKTSTAND.md). Originalpfade, Prüfsummen und Elternpräfixe bleiben unverändert.
 

@@ -117,7 +117,7 @@ Ziel ist weniger Wiederholung, nicht geringere Prüftiefe.
 **Nachweis.**
 - Stand, Umfang, Status, Dauer, Fehlerstelle, Abweichungen und Auslassungen knapp festhalten, z. B. mit `npm run --silent test:release -- --json`. Vollständige Erfolgsprotokolle lokal belassen.
 - Abbruch, fehlender Status, unvollständige Dateimeldung, Skip und TODO zählen nie als bestanden.
-- Bekannte Fehler (`tests/suite.json` → `bekannte_fehler`) und neue Fehler getrennt nennen. Ein Eintrag, der nicht mehr fehlschlägt (`stale`), wird entfernt.
+- Bekannte Fehler (`tests/suite.json` → `bekannte_fehler`, nur mit exakter Fehlersignatur aus dem echten Fehlschlag) und neue Fehler getrennt nennen. Ein Eintrag, der nicht wie dokumentiert auftritt (`stale`), wird geprüft und gegebenenfalls entfernt.
 - Die isolierte ST-Standardkampagne separat belegen.
 
 | Änderung | Übliche Prüfung | Befehle |

@@ -6,12 +6,16 @@ geändert (`src`, `content`, `lorebook`, `presets`, `regex`, `schemas`, Einstieg
 Modellaufrufe. Profile, Themen und Regeln stehen am Kandidaten in
 [`avereth-engine/docs/TESTS.md`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/experiment/testarchitecture-2/avereth-engine/docs/TESTS.md).
 
+**Gegenreview und Nachtrag:** [02 · GPT-Gegenreview](02_GPT_GEGENREVIEW.md) · [03 · Nachtrag](03_NACHTRAG_GEGENREVIEW.md). Der Nachtrag
+umfasst TA2-01 bis TA2-03. Danach steht der Kandidat auf `15c56899`: bekannte Fehler nur mit exakter Signatur,
+HU-07/HU-08 in `handel_stufe3`, Runindex und alte Runner gekennzeichnet.
+
 ## 1 · Vorher und nachher
 
 | | vorher (A0 `a4b83ba0`) | nachher (`e9f7665b`, Messstand) |
 |---|---|---|
 | Profile | 12 (`quick`, `current`, `core`, `ui`, `replay`, `history`, `host`, `release`, `tools`, `legacy`, `deep`, `all`) sowie `replay:check` und `replay:modern` | 2: `quick` (Kurzsatz, Themen oder Dateien) und `release` (= `npm test`) |
-| Testdateien | 676; davon 616 in Release | 155, alle in Release; 22 in Quick |
+| Testdateien | 676 (675 `*.test.js` und `reference_test.js`); davon 616 in Release | 155, alle in Release; 22 in Quick |
 | Release-Umfang | 5.081 Node-Tests, Batch-Vergleich (2.235 Fälle), Modern-Vergleich (298 Fälle) | 1.024 Node-Tests, keine Korpusvergleiche |
 | Release-Laufzeit | **322,0 s**: Node 214,0 s, Batch 93,1 s, Modern 14,9 s | **65,1 s** |
 | Release-Ergebnis | rot: 60 Tests (38 veraltete Erwartungen, 22 vorbestehend), Batch und Modern mit offenen Fällen | 1.021 bestanden, 2 bekannte Fehler, 1 Fehler in einer eigenen Anpassung (§4) |
@@ -51,7 +55,7 @@ git restore --source=a4b83ba0 -- avereth-engine/tests/v4/bossloot193.test.js
 ### 3.1 Archivierte Bereiche
 
 Vollständige Liste mit Kategorie und Größe: [archiv_dateien.tsv](archiv_dateien.tsv) (801 Pfade, 521 Testdateien,
-41,9 MB).
+41,9 MB). Die 521 sind 520 Dateien `*.test.js` und `reference_test.js`.
 
 | Kategorie | Dateien | Testdateien | Inhalt |
 |---|---|---|---|
@@ -112,7 +116,9 @@ nur in behaltenen Dateien:
 Die übrigen 32 veralteten Erwartungen und 20 vorbestehenden Fehler aus Kapitel 17 liegen in archivierten Dateien.
 
 **Bekannte Fehler** (`tests/suite.json` → `bekannte_fehler`). Sie werden getrennt gemeldet und lassen ein Profil nicht
-scheitern. Ein neuer Fehler lässt es scheitern, ebenso ein Eintrag, der nicht mehr fehlschlägt. Beide Fälle sind seit
+scheitern, seit dem Nachtrag nur mit exakter Fehlersignatur ([03 §1](03_NACHTRAG_GEGENREVIEW.md#1--ta2-01-bekannte-fehler-nur-mit-exakter-signatur)).
+Ein neuer Fehler lässt es scheitern, auch ein anderer Fehler desselben Tests, ebenso ein Eintrag, der nicht wie
+dokumentiert auftritt. Beide Fälle sind seit
 vor A0 `e9929a83` rot, ihre Ursache ist offen: Produkt oder Erwartung.
 - `living_world` Scarp Hold: Nach dem Abstieg hat der erste Begegnungsplatz 0 statt 3 Gegner im Spiel.
 - `quest_families`: Der Fußweg von der Gildenhalle zum Questort bucht 5 statt 15 Minuten. Die Fristprüfung hängt an

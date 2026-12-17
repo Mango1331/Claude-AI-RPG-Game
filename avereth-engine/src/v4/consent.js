@@ -66,6 +66,8 @@ export function consentOf(s, commands, { book, recent = '' }) {
         const sum = (xs) => xs.reduce((a, x) => a + (Number.isInteger(x.total) ? x.total : 0), 0);
         let z1 = null, why = null;
         let wallet = purse;
+        // dieselbe Zeile mehrmals in einer Nachricht zählt zusammen gegen ihren Bestand (ein Los wird nur einmal gehandelt)
+        const taken = new Map();
         for (const it of items) {
             const { c, row, units, total } = it;
             // Z1: wer, welche Seite, wie viel, womit. Das genannte Gegenüber muss die Zeile führen; eine Zeile der Gilde oder
@@ -75,7 +77,9 @@ export function consentOf(s, commands, { book, recent = '' }) {
             const stored = s.offers?.[row.offer];
             const line = stored?.lines?.find((l) => l.id === row.line);
             const limit = row.lot ? 1 : row.side === 'sell' ? row.left ?? row.qty : row.stock === 'ample' ? Infinity : stored && line ? purchaseQuantityLimit(s, stored, line) : row.left;
-            if (units > limit) { z1 = z1 || { why: 'stock', it }; continue; }
+            const before = taken.get(row.ref) || 0;
+            taken.set(row.ref, before + units);
+            if (before + units > limit) { z1 = z1 || { why: 'stock', it }; continue; }
             if (row.side === 'buy') { wallet -= total ?? 0; if (wallet < 0) { z1 = z1 || { why: 'purse', it }; continue; } } else wallet += total ?? 0;
             const money = namedGold(c.quote);
             const fits = new Set([total, sum(items.filter((x) => x.c.quote === c.quote && x.row.side === row.side)), sum(items.filter((x) => x.row.side === row.side))]);

@@ -80,7 +80,25 @@ function translateWith(c, book, state, content, all) {
         return [out];
     }
     if (!OLD.has(c.type)) return [c];
+    // die gebundene HUD-Wahl (trade_input.js boundTradeCommand) ist auch im neuen Vertrag offer.accept mit hudTrade
+    if (c.type === 'offer.accept' && c.hudTrade) return [c];
     const qty = Number.isSafeInteger(c.qty) && c.qty > 0 ? c.qty : null;
+    if (c.type === 'offer.accept' && (c.offer === null || c.offer === undefined)) {
+        // eine Annahme ohne genanntes Angebot: die alte Engine wählte das eine Angebot hier, nach seinen Worten zur Person
+        // (party_words) und seinem Betrag; im neuen Vertrag wählt der Planner die BOOK-Zeile, mehrere bleiben Alternativen (Z5)
+        let cand = book.filter((r) => r.line || r.lot);
+        const words = typeof c.party_words === 'string' ? c.party_words.toLowerCase().trim() : '';
+        const named = words ? cand.filter((r) => String(r.seller || '').toLowerCase().includes(words) || String(state?.entities?.[r.party]?.name || '').toLowerCase() === words) : [];
+        if (named.length) cand = named;
+        const said = num(c.agreed_gold);
+        const priced = said !== null ? cand.filter((r) => r.price === said) : [];
+        if (priced.length) cand = priced;
+        const offers = [...new Set(cand.map((r) => r.offer))];
+        if (offers.length === 1) return translateWith({ ...c, offer: offers[0] }, book, state, content, all);
+        if (!offers.length) return [trade(c, { qty, limit: said })];
+        const first = offers.map((id) => cand.find((r) => r.offer === id));
+        return [trade(c, { line: first[0].ref, with: first[0].party, side: first[0].side, qty, alt: first.slice(1).map((r) => r.ref), limit: said })];
+    }
     if (c.type === 'offer.accept') {
         const rows = book.filter((r) => r.offer === c.offer);
         const lot = rows.find((r) => r.lot);
@@ -123,10 +141,20 @@ export function tradeCommandsOf(commands, state, content) {
     // die Zahlung für eine Zeile, die ein anderer Befehl derselben Nachricht schon handelt, war dessen Münze (die alte Engine
     // ordnete sie ihm zu): kein zweiter trade auf dieselbe Zeile
     const taken = new Set(all.flatMap((x) => x.parts).filter((p) => p?.type === 'trade' && !p[FROM_PAY] && p.line).map((p) => p.line));
+    // die Teile eines Loses, die der alte Plan je als eigenen Verkauf nannte, sind ein trade auf das Los (die alte Engine
+    // verkaufte das Los einmal)
+    const lots = new Set(book.filter((r) => r.lot).map((r) => r.ref));
+    const once = new Set();
     const out = [];
     const first = new Map();
     for (const { c, parts } of all) {
-        const kept = parts.filter((p) => !(p?.[FROM_PAY] && taken.has(p.line)));
+        const kept = parts.filter((p) => {
+            if (p?.[FROM_PAY] && taken.has(p.line)) return false;
+            if (p?.type !== 'trade' || !lots.has(p.line)) return true;
+            if (once.has(p.line)) return false;
+            once.add(p.line);
+            return true;
+        });
         if (c && Number.isInteger(c.seq) && kept.length) first.set(c.seq, out.length + 1);
         out.push(...kept);
     }

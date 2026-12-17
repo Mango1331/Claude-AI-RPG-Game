@@ -126,28 +126,17 @@ test('coin: the payout the Guild just booked is counted out on the counter; pock
     assert.equal(coin(loot.state), coin(road) + 3);
 });
 
-test('coin: the other side of a trade the engine books does not give him coin (a sale\'s price, a purchase\'s change); change for a payment of his own amount does', () => {
-    // a sale: the price comes from the sale, not a second time from the buyer
-    const s = person(structuredClone(base), 'npc.tanner', 'tanner');
-    s.objects['obj.pelt'] = { id: 'obj.pelt', name: 'wolf pelt', kind: 'item', stack: false, qty: 1, unit: null, holder: { entity: 'pc' }, marks: [], for_quests: [], source: {} };
-    s.entities.pc.sheet.inventory['obj.pelt'] = 1;
-    const sell = play(s, [{ seq: 1, type: 'sell', object: 'obj.pelt', qty: null, to: 'npc.tanner', min_gold: 20, quote: 'not under 20 gold' }]);
-    const sold = applyWorld(sell.after(), content, { expected: { 1: { sold: true, price_gold: 25 } }, deltas: [gift('npc.tanner', 25, 'payment for the pelt')] }, { msg: 9 });
-    assert.equal(coin(sold.state), coin(s) + 25);
-    assert.deepEqual(rules(sold), ['engine_booked']);
-    // someone else here is no party to that sale
-    person(s, 'npc.child', 'tanner\'s daughter');
-    const tip = applyWorld(play(s, [{ seq: 1, type: 'sell', object: 'obj.pelt', qty: null, to: 'npc.tanner', min_gold: 20, quote: 'not under 20 gold' }]).after(), content, { expected: { 1: { sold: false, price_gold: null } }, deltas: [gift('npc.child', 1, '1 gold for the story')] }, { msg: 9 });
-    assert.equal(coin(tip.state), coin(s) + 1);
+test('coin: the other side of a trade the engine books does not give him coin (a purchase\'s change); change for a payment of his own amount does', () => {
+    // Handel Stufe 3 (R5): ein erzählter Verkauf bucht nicht mehr; der Teil "sold: true … engine_booked" entfällt
     // a purchase: he paid exactly the price; "change" from the seller is not a gift
     const v = person(structuredClone(base), 'npc.vendor', 'water vendor');
     v.offers['offer.w'] = { id: 'offer.w', seller: 'npc.vendor', at: v.scene.at, status: 'open', canon: false, turn: v.turn, lines: [{ id: 'l1', what: 'water flask', kind: 'goods', service: null, qty: 1, price_gold: 3 }] };
-    const bought = play(v, [{ seq: 1, type: 'offer.accept', offer: 'offer.w', lines: ['l1'], qty: null, quote: 'here is 10 gold' }]);
+    const bought = play(v, [{ seq: 1, type: 'offer.accept', offer: 'offer.w', lines: ['l1'], qty: null, quote: 'deal, 3 gold' }]);
     const change = applyWorld(bought.after(), content, { expected: {}, deltas: [gift('npc.vendor', 7, 'his change')] }, { msg: 9 });
     assert.equal(coin(change.state), coin(v) - 3);
     assert.deepEqual(rules(change), ['engine_booked']);
     // a payment of an amount he chose (a silver for a 1 cp toll): the change is real coin back
-    const paid = play(v, [{ seq: 1, type: 'pay', to: 'npc.vendor', amount_gold: 10, for: 'the toll', quote: 'i give him 10 gold for the toll' }]);
+    const paid = play(v, [{ seq: 1, type: 'pay', to: 'npc.vendor', gold: 10, for: 'the toll', quote: 'i give him 10 gold for the toll' }]);
     assert.equal(payAllCards(paid.s, content).filter((x) => x.paid).length, 1); // Build .144 (S1): his #pay pays the card
     const back = applyWorld(paid.after(), content, { expected: {}, deltas: [gift('npc.vendor', 9, 'change from the silver')] }, { msg: 9 });
     assert.equal(coin(back.state), coin(v) - 1);
@@ -181,7 +170,7 @@ test('purchase: the number he names is bought and paid, by buy and by offer.acce
     for (const cmd of [buy({ qty: 3 }), accept({ qty: 3 })]) {
         const r = play(single, [cmd]);
         assert.deepEqual([r.ctx.resolutions[0].status, coin(r.s), held(r.s)], ['refused', coin(single), []], `${cmd.type}: one on offer`);
-        assert.match(r.ctx.actions[0], /only 1 of water flask is on offer/);
+        assert.match(r.ctx.actions[0], /not 3 of water flask: 1 on offer/);
     }
     const s = vendor([{ what: 'water flask', qty: 3, price_gold: 9 }]);
     for (const cmd of [buy({ qty: 3 }), accept({ qty: 3 })]) {
@@ -196,12 +185,12 @@ test('purchase: the number he names is bought and paid, by buy and by offer.acce
     const two = play(s, [accept({ qty: 2 })]);
     assert.deepEqual([coin(s) - coin(two.s), held(two.s), two.s.offers['offer.w'].status], [6, [['water flask', 2]], 'open'], 'part of the lot: the rest stays on offer');
     const limit = play(s, [buy({ qty: 3, max_gold: 8 })]);
-    assert.deepEqual([limit.ctx.resolutions[0].status, coin(limit.s)], ['refused', coin(s)], 'the limit is checked against what he would pay');
-    assert.match(limit.ctx.actions[0], /costs 9 gold, more than the 8 gold/);
+    // Handel Stufe 3: seine Grenze unter dem Preis ist Z6 – ein Preisschild zum Buchpreis, nichts gehandelt
+    assert.deepEqual([limit.ctx.resolutions[0].status, coin(limit.s)], ['pending', coin(s)], 'the limit is checked against what he would pay');
     const poor = structuredClone(s);
     poor.entities.pc.sheet.gold = 8;
     const broke = play(poor, [accept({ qty: 3 })]);
-    assert.deepEqual([broke.ctx.resolutions[0].reason, coin(broke.s), held(broke.s)], ['not enough coin', 8, []]);
+    assert.deepEqual([broke.ctx.resolutions[0].reason, coin(broke.s), held(broke.s)], ['purse', 8, []]);
 });
 
 test('purchase: an offer line may be a lot ("three for nine"); a part of it only at a whole price per piece; several lines with one number is a question', () => {
@@ -216,43 +205,18 @@ test('purchase: an offer line may be a lot ("three for nine"); a part of it only
     const three = play(s, [buy({ qty: 3 })]);
     assert.deepEqual([coin(s) - coin(three.s), held(three.s)], [9, [['water flask', 3]]], 'three of a three-for-nine line is that line');
     const half = play(s, [accept({ lines: ['l2'], qty: 10 })]);
-    assert.deepEqual([half.ctx.resolutions[0].status, coin(half.s)], ['refused', coin(s)]);
-    assert.match(half.ctx.actions[0], /arrows is sold 20 for 5 gold/);
+    // Handel Stufe 3: ein Teil eines Bündels ohne ganzen Preis ist kein Preis – ein Preisschild ohne Knopf, nichts gehandelt
+    assert.deepEqual([half.ctx.resolutions[0].status, coin(half.s)], ['pending', coin(s)]);
     assert.equal(pickLines(s.offers['offer.w'], null, 2).clarify.length, 2);
     const which = play(s, [accept({ lines: null, qty: 2 })]);
-    assert.equal(which.ctx.resolutions[0].status, 'clarify');
+    // Handel Stufe 3: mehrere Zeilen für eine Zahl sind Alternativen (Z5): Preisschild statt Rückfrage, nichts gehandelt
+    assert.deepEqual([which.ctx.resolutions[0].status, coin(which.s)], ['pending', coin(s)]);
     assert.match(buildCatalog(s, content).offers[0].lines.map((l) => catalogText({ here: {}, offers: [{ id: 'offer.w', seller: 'x', lines: [l] }] })).join(), /line_id="l1"; item="water flask"; 3 for 9 gold/);
 });
 
-test('purchase: a purchase agreed in advance (a limit, no price yet) books the number he named when the reply names the price', () => {
-    const s = person(structuredClone(base), 'npc.vendor', 'water vendor');
-    const ask = play(s, [buy({ qty: 3, max_gold: 10 })]);
-    assert.equal(ask.ctx.resolutions[0].status, 'conditional');
-    // Build .142 (§3): the vendor's reply says the price it reports (this one once came without any reply text).
-    // .281 Etappe 5 (B16; ENT-360): his consent in advance buys no more than the seller offers: a price for one flask
-    // is not a promise of three (refused at the booking boundary); the reply names the three flasks and their total
-    const one = applyWorld(ask.after(), content, { expected: { 1: { priced: true, taken_anyway: false } }, deltas: [{ seq: 1, type: 'offer', seller: 'npc.vendor', lines: [{ what: 'water flask', kind: 'goods', service: null, qty: 1, price_gold: 3, said: '3 gold a flask' }] }] },
-        { msg: 9, prose: '"Water flasks, 3 gold a flask," the vendor says.' });
-    assert.deepEqual([coin(one.state), held(one.state)], [coin(s), []], 'one flask on offer, three wanted');
-    assert.ok(one.system.some((x) => /NOT BOUGHT — only 1 of water flask is on offer/.test(x)));
-    const offer = { seq: 1, type: 'offer', seller: 'npc.vendor', lines: [{ what: 'water flask', kind: 'goods', service: null, qty: 3, price_gold: 9, said: 'three flasks for 9 gold' }] };
-    const prose = '"Water flasks, three flasks for 9 gold," the vendor says.';
-    const r = applyWorld(ask.after(), content, { expected: { 1: { priced: true, taken_anyway: false } }, deltas: [offer] }, { msg: 9, prose });
-    assert.deepEqual([coin(s) - coin(r.state), held(r.state)], [9, [['water flask', 3]]]);
-    const dear = play(s, [buy({ qty: 3, max_gold: 8 })]);
-    const no = applyWorld(dear.after(), content, { expected: { 1: { priced: true, taken_anyway: false } }, deltas: [offer] }, { msg: 9, prose });
-    assert.deepEqual([coin(no.state), held(no.state)], [coin(s), []], '9 gold is above his limit of 8');
-    assert.ok(no.system.some((x) => /NOT BOUGHT — 3 water flask: 9 gold is above his limit of 8 gold/.test(x)));
-});
+// Handel Stufe 3: Test "purchase: a purchase agreed in advance (a limit, no price yet) books the number he named when the reply names the price" entfernt – R5: kein Vorauskauf; die Antwort mit Preis bucht nicht
 
-test('purchase: an interpreter answer may leave out offer.accept\'s qty (null), as every nullable argument', () => {
-    const catalog = buildCatalog(vendor([{ what: 'water flask', qty: 1, price_gold: 3 }]), content);
-    const p = parseInterpretation(JSON.stringify({ commands: [{ seq: 1, type: 'offer.accept', offer: 'offer.w', quote: 'deal' }] }), commandsVocab, catalog);
-    assert.deepEqual(p.errors, []);
-    assert.deepEqual([p.commands[0].lines, p.commands[0].qty], [null, null]);
-    const bad = parseInterpretation(JSON.stringify({ commands: [{ seq: 1, type: 'offer.accept', offer: 'offer.w', lines: null, qty: 0, quote: 'deal' }] }), commandsVocab, catalog);
-    assert.ok(bad.errors.length, 'a given qty is still checked');
-});
+// Handel Stufe 3: Test "purchase: an interpreter answer may leave out offer.accept's qty (null), as every nullable argument" entfernt – Typ offer.accept existiert im cmd-2.0-Vertrag nicht mehr (trade)
 
 function herbs(qty, template = false) {
     const s = person(structuredClone(base), 'npc.herbalist', 'herbalist');
@@ -266,44 +230,9 @@ function herbs(qty, template = false) {
 const sell = (object, extra) => ({ seq: 1, type: 'sell', object, qty: null, to: 'npc.herbalist', min_gold: null, quote: `I sell${limitWords(extra?.min_gold, 'for no less than')}`, ...extra });
 const buyerHolds = (s) => Object.values(s.objects).filter((o) => o.holder?.entity === 'npc.herbalist').map((o) => [o.name, o.qty]);
 
-test('sale: never more than he holds; a part of a stack leaves him and the rest stays; he is paid the agreed price once', () => {
-    const one = play(herbs(1), [sell('obj.herb', { qty: 10, min_gold: 5 })]);
-    assert.deepEqual([one.ctx.resolutions[0].status, one.s.decisions.length], ['refused', 0]);
-    assert.match(one.ctx.actions[0], /CANNOT SELL — 10 marsh herb: he holds only 1/);
-    const s = herbs(10);
-    const part = play(s, [sell('obj.herb', { qty: 4, min_gold: 8 })]);
-    assert.match(part.ctx.actions[0], /SELLS — 4 marsh herb to the herbalist if the buyer pays at least 8 gold/);
-    const r = applyWorld(part.after(), content, { expected: { 1: { sold: true, price_gold: 9 } }, deltas: [] }, { msg: 9 });
-    assert.deepEqual(held(r.state), [['marsh herb', 6]]);
-    assert.deepEqual(buyerHolds(r.state), [['marsh herb', 4]]);
-    assert.equal(coin(r.state), coin(s) + 9);
-    assert.equal(r.state.entities.pc.sheet.inventory['obj.herb'], 6);
-    // no number: the thing as he holds it (as before)
-    const all = applyWorld(play(s, [sell('obj.herb', { min_gold: 8 })]).after(), content, { expected: { 1: { sold: true, price_gold: 20 } }, deltas: [] }, { msg: 9 });
-    assert.deepEqual([held(all.state), buyerHolds(all.state)], [[], [['marsh herb', 10]]]);
-    // below his price: nothing moves
-    const cheap = applyWorld(part.after(), content, { expected: { 1: { sold: true, price_gold: 5 } }, deltas: [] }, { msg: 9 });
-    assert.deepEqual([held(cheap.state), coin(cheap.state)], [[['marsh herb', 10]], coin(s)]);
-});
+// Handel Stufe 3: Test "sale: never more than he holds; a part of a stack leaves him and the rest stays; he is paid the agreed price once" entfernt – R5: der erzählte Verkauf (sold: true) bucht nicht; Bestandsgrenze prüft consentOf Z1 an der BOOK-Zeile
 
-test('sale: a sheet item sells in whole units he has, never below zero; what left him before the sale is not sold', () => {
-    const torches = herbs(2, true);
-    const five = play(torches, [sell('item.torch', { qty: 5, min_gold: 1 })]);
-    assert.equal(five.ctx.resolutions[0].status, 'refused');
-    const two = play(torches, [sell('item.torch', { qty: 2, min_gold: 1 })]);
-    const r = applyWorld(two.after(), content, { expected: { 1: { sold: true, price_gold: 2 } }, deltas: [] }, { msg: 9 });
-    assert.equal(r.state.entities.pc.sheet.inventory.torch, undefined);
-    assert.equal(coin(r.state), coin(torches) + 2);
-    // the herbs went elsewhere before the reply sold them: no sale, no coin
-    const s = herbs(4);
-    const offered = play(s, [sell('obj.herb', { qty: 4, min_gold: 4 })]);
-    const gone = offered.after();
-    gone.objects['obj.herb'].holder = { loc: gone.scene.at };
-    delete gone.entities.pc.sheet.inventory['obj.herb'];
-    const none = applyWorld(gone, content, { expected: { 1: { sold: true, price_gold: 6 } }, deltas: [] }, { msg: 9 });
-    assert.equal(coin(none.state), coin(s));
-    assert.ok(none.system.some((x) => /NOT SOLD — marsh herb/.test(x)));
-});
+// Handel Stufe 3: Test "sale: a sheet item sells in whole units he has, never below zero; what left him before the sale is not sold" entfernt – R5: der erzählte Verkauf (sold: true) bucht nicht
 
 // ------------------------------------------------------------------------------------------------ 4. journey
 function contract(s, id, title, verb = 'ESCORT') {

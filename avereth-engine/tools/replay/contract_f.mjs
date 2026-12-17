@@ -167,7 +167,8 @@ export function financePlan(value, content, { message = null, state = null } = {
     const wordsOf = (c) => (groups(c.quote, content).length || typeof message !== 'string' ? c.quote : message);
     for (const c of v.commands) {
         if (!c || typeof c !== 'object') continue;
-        if (c.type === 'pay' && c.money === undefined) {
+        // Handel Stufe 3: ein pay im cmd-2.0-Format (gold) bleibt, wie er ist
+        if (c.type === 'pay' && c.money === undefined && !('gold' in c)) {
             const g = groups(wordsOf(c), content).filter((x) => x.gold === c.amount_gold);
             // or a bare number with the gold of its sentence ("I have three gold—I'll give two")
             const bare = !g.length ? bareReading(wordsOf(c), c.amount_gold, typeof message === 'string' ? message : wordsOf(c), content) : null;

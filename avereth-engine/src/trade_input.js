@@ -111,7 +111,7 @@ export function bookOf(s, content) {
             rows.push({ ref: o.id, offer: o.id, line: null, lines: o.lines.map((l) => l.id), party: o.seller ?? null, seller, side: 'sell',
                 what: 'the whole lot: ' + o.lines.map((l) => `${l.what || l.object} ×${l.qty ?? 1}`).join(', '), object: null,
                 objects: o.lines.map((l) => ({ id: l.object, qty: l.qty ?? 1 })), qty: 1, left: 1, price: o.price_gold, each: o.price_gold,
-                key: null, src: 'engine', stock: null, terms: o.terms ?? 'firm', origin, canon: false, gate: false, lot: true });
+                key: null, src: o.stock ? 'engine' : 'captured', stock: null, terms: o.terms ?? 'firm', origin, canon: false, gate: false, lot: true });
             return;
         }
         for (const l of o.lines || []) {

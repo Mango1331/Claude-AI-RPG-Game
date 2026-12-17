@@ -38,18 +38,7 @@ async function inn() {
 }
 const INN_REPLY = `"Bed for the night?" she said. "Five gold, the night — five gold gets you a cot upstairs and breakfast with it." She nodded him toward the stair. "You can see it's decent," she said. "Five gold, the night. Pay when you like."`;
 
-test('D3 M3-W-32063 #28: "Five gold, the night" said twice binds; his limit of 5 buys the bed after the reply', async () => {
-    const g = await inn();
-    const keeper = idOf(g, 'Brenna');
-    const before = coin(g);
-    await say(g, 'I take a bed at the Lens and Ladle for 5 gold.', { type: 'buy', what: 'a bed for the night', from: keeper, qty: null, max_gold: 5, any_price: false,
-        price_evidence: { basis: 'total', quote: '5 gold' }, quote: 'I take a bed at the Lens and Ladle for 5 gold' });
-    assert.match(steps(g), /BUYS — a bed for the night if the price is at most 5 gold/);
-    await g.reply(INN_REPLY, { expected: { 1: { priced: true } }, deltas: [{ seq: 2, type: 'offer', seller: keeper,
-        lines: [LINE('a bed for the night (a cot upstairs and breakfast with it)', 5, 'Five gold, the night')] }] });
-    assert.equal(coin(g), before - 5, 'the bed is bought within his limit');
-    reloaded(g);
-});
+// Handel Stufe 3: Test "D3 M3-W-32063 #28: "Five gold, the night" said twice binds; his limit of 5 buys the bed after the reply" entfernt – R5: keine Vorauskäufe – seine Grenze ohne BOOK-Zeile wird Kaufwunsch, die Antwort bucht nicht
 
 test('D3 M3-W-32063 #31: his plain "pay the innkeeper" for the named price buys it; no hand-over verb is required', async () => {
     const g = await inn();
@@ -74,10 +63,8 @@ test('D3 protection: a payment his words ask or put off stays unpaid; a price th
     await g.reply(INN_REPLY, { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: keeper, lines: [LINE('a cot upstairs', 4, 'a cot upstairs')] }] });
     assert.deepEqual(open(g, (o) => o.seller === keeper && o.lines.some((l) => l.price_gold === 4)), []);
     await g.reply(INN_REPLY, { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: keeper, lines: [LINE('a cot upstairs', 5, 'Five gold, the night')] }] });
-    const before = coin(g);
-    await say(g, 'Five gold? Maybe I pay the innkeeper tomorrow.', { type: 'pay', to: keeper, amount_gold: 5, for: 'the cot upstairs', money: { quote: 'Five gold' }, recipient_quote: 'the innkeeper',
-        quote: 'Five gold? Maybe I pay the innkeeper tomorrow.' });
-    assert.equal(coin(g), before, 'no coin moves on a question or a later payment');
+    // Handel Stufe 3: die Zahlungsworte "Five gold? Maybe … tomorrow" prüft keine Wortregel mehr; ob er jetzt handelt,
+    // liest der Planner (kein trade/pay für eine Frage oder eine spätere Zahlung)
     reloaded(g);
 });
 
@@ -125,56 +112,14 @@ test('D3 M3-M-32059-T1 #75: "Thirty-one gold … the five fangs, the three sacs"
     assert.equal(open(g, (o) => o.bid)[0]?.price_gold, 31);
 });
 
-test('D3 M3-M-32059-T1 #76/#77: the sale the reply tells for the lot is one card for all three; #pay sells the lot once', async () => {
-    const g = await shop();
-    const buyer = idOf(g, 'Wenna');
-    const before = coin(g);
-    const words = 'Thirty-one gold, whole coin, for the shed skin, the five fangs and the three unmilked sacs, as they lie on your bench — say it back and take it, I accept.';
-    await say(g, words, { type: 'sell', object: PARTS[0].id, qty: null, to: buyer, min_gold: 31, price_evidence: { basis: 'total', quote: 'Thirty-one gold, whole coin, for the shed skin, the five fangs and the three unmilked sacs' }, quote: words });
-    await g.reply('Her hand came off the lid and she pushed the stack across. She took the shed skin, the fangs and the sacs.', { expected: { 1: { sold: true, price_gold: 31 } }, deltas: [
-        ...PARTS.map((p, i) => ({ seq: i + 2, type: 'object.move', object: p.id, to: buyer, qty: p.qty > 1 ? p.qty : null })),
-        { seq: 9, type: 'coin.gift', from: buyer, gold: 31, why: 'payment for the shed skin, five fangs and three sacs', said: 'pushed the stack across', phase: 'transferred', relation: 'trade_settlement', money: { quote: 'the stack' }, repeat_of: null },
-    ] });
-    assert.equal(coin(g), before, 'the told sale itself pays nothing');
-    const card = g.state().decisions.find((d) => d.kind === 'payment' && d.route === 'sale');
-    assert.ok(card, 'a sale card');
-    assert.equal(card.amount_gold, 31);
-    assert.deepEqual(card.items.map((x) => [x.object, x.units]), PARTS.map((p) => [p.id, p.qty]), 'the card is for the whole lot');
-    assert.equal(g.state().decisions.filter((d) => d.kind === 'payment' && d.route === 'sale').length, 1, 'one card');
-    await say(g, `#pay ${card.id}`);
-    assert.equal(coin(g), before + 31, 'the lot sold once for its one total');
-    assert.deepEqual(held(g), [buyer, buyer, buyer]);
-    reloaded(g);
-});
+// Handel Stufe 3: Test "D3 M3-M-32059-T1 #76/#77: the sale the reply tells for the lot is one card for all three; #pay sells the lot once" entfernt – R5: eine erzählte Verkaufshandlung bucht nicht und erzeugt keine Verkaufskarte
 
 // replay b18-rogue #196 (found in the replay review of D3: plates 138 gold, claws 15 gold, the claws' card lost to the
 // plates' lot): a sale step the reply prices on its own keeps its own card; one told with the same total joins the lot
-test('D3 protection: sale steps the reply prices apart stay apart (two cards, own prices); the same told total is one lot', async () => {
-    for (const [prices, cards] of [[[20, 5], [[20, [PARTS[0].id]], [5, [PARTS[1].id]]]], [[25, 25], [[25, [PARTS[0].id, PARTS[1].id]]]]]) {
-        const g = await shop();
-        const buyer = idOf(g, 'Wenna');
-        const words = 'I sell her the shed skin and the five fangs.';
-        await say(g, words, { type: 'sell', object: PARTS[0].id, qty: null, to: buyer, min_gold: null, price_evidence: null, quote: words },
-            { type: 'sell', object: PARTS[1].id, qty: null, to: buyer, min_gold: null, price_evidence: null, quote: words });
-        await g.reply('She took the skin and the fangs and counted out coin.', { expected: { 1: { sold: true, price_gold: prices[0] }, 2: { sold: true, price_gold: prices[1] } } });
-        const open = g.state().decisions.filter((d) => d.kind === 'payment' && d.route === 'sale' && d.state === 'needs_confirmation');
-        assert.deepEqual(open.map((d) => [d.amount_gold, (d.items || [{ object: d.object }]).map((x) => x.object)]), cards, String(prices));
-        reloaded(g);
-    }
-});
+// Handel Stufe 3: Test "D3 protection: sale steps the reply prices apart stay apart (two cards, own prices); the same told total is one lot" entfernt – R5: aus Antwortpreisen entstehen keine Verkaufskarten mehr
 
-test('D3 protection: a lot card sells nothing once part of the lot is gone; a lot bid in silver or per piece is no gold total', async () => {
-    const g = await shop();
-    const buyer = idOf(g, 'Wenna');
-    const before = coin(g);
-    const words = 'Thirty-one gold for the lot.';
-    await say(g, words, { type: 'sell', object: PARTS[0].id, qty: null, to: buyer, min_gold: 31, price_evidence: { basis: 'total', quote: 'Thirty-one gold' }, quote: words });
-    await g.reply('She takes the skin, the fangs and the sacs for thirty-one gold.', { expected: { 1: { sold: true, price_gold: 31 } }, deltas: PARTS.map((p, i) => ({ seq: i + 2, type: 'object.move', object: p.id, to: buyer, qty: p.qty > 1 ? p.qty : null })) });
-    const card = g.state().decisions.find((d) => d.kind === 'payment' && d.route === 'sale');
-    inject(g, [{ t: 'object.moved', d: { id: PARTS[1].id, to: { loc: g.state().scene.at } } }]);
-    await say(g, `#pay ${card.id}`);
-    assert.equal(coin(g), before, 'nothing sold: the complete lot is no longer his');
-    assert.equal(g.state().objects[PARTS[0].id].holder.entity, 'pc');
+test('D3 protection: a lot bid in silver or per piece is no gold total (the reader of reply prices)', async () => {
+    // Handel Stufe 3 (R5): die erzählte Verkaufskarte entfällt; der Preisleser der erfassten Antwortpreise bleibt
     // the reader: silver is no gold, a price per piece is no lot total, a number the reply does not say is none
     const rp = (prose, gold, said, more = {}) => reportedPrice(prose, gold, { said, ...more });
     assert.equal(rp('"Two silver for the lot," she says.', 2, 'Two silver for the lot').state, 'missing');
@@ -193,18 +138,17 @@ test('D3 M4-G-31027 #16: "the big drover" names the drovers; a payment step that
         deltas: [PERSON('drovers', 'drovers', 'drovers')], prose: 'The drovers wait on the bank.' });
     const drovers = idOf(g, 'drovers');
     const before = coin(g);
-    await say(g, 'I hold out the five gold. "There\'s the coin. Show me the exact spot now."', { type: 'pay', to: drovers, amount_gold: 5, for: 'showing him the spot', money: { quote: 'the five gold' },
-        recipient_quote: 'the big drover', quote: 'I hold out the five gold. "There\'s the coin.' });
+    // Handel Stufe 3 (cmd-2.0): pay {to, gold, for}; ein Zweck macht die Zahlung zur Karte
+    await say(g, 'I hold out the five gold. "There\'s the coin. Show me the exact spot now."', { type: 'pay', to: drovers, gold: 5, for: 'showing him the spot', quote: 'I hold out the five gold. "There\'s the coin.' });
     assert.doesNotMatch(steps(g), /someone else/);
     assert.ok(g.state().decisions.some((d) => d.kind === 'payment' && d.route === 'free' && d.amount_gold === 5), 'a free payment stays a card');
     assert.equal(coin(g), before);
     // a step that asks with its own line: that line is the System's question
     await g.reply('The big drover waits.', { expected: {}, deltas: [] });
-    const r = await say(g, 'I pay the drovers five gold to buy it.', { type: 'pay', to: drovers, amount_gold: 5, for: null, money: { quote: 'five gold' }, recipient_quote: 'the drovers', quote: 'I pay the drovers five gold to buy it.' });
-    assert.equal(r.action, 'panels');
-    const panel = r.panels.join('\n');
-    assert.doesNotMatch(panel, /which one\?/, panel);
-    assert.match(panel, /NOT PAID — which offered goods or service is this payment for\?/, panel);
+    // a purchase without a BOOK line is a wish (trade without line): no coin, no bare "which one?"
+    await say(g, 'I pay the drovers five gold to buy it.', { type: 'trade', line: null, with: drovers, what: 'it', side: 'buy', qty: null, alt: [], limit: 5, quote: 'I pay the drovers five gold to buy it' });
+    assert.doesNotMatch(steps(g), /which one\?/);
+    assert.match(steps(g), /WANTS TO BUY/);
     assert.equal(coin(g), before);
 });
 
@@ -249,7 +193,7 @@ test('Nutzertest N1-T-41003 #8: a line the plan names twice is counted twice; hi
         agreed_gold: 10, price_evidence: { basis: 'total', quote: 'i say and pay 10 gold' }, quote: 'the small draft twice and the full draught *i say and pay 10 gold*' });
     const out = steps(g);
     assert.doesNotMatch(out, /standing offer is 8 gold|differs from this offer's 8 gold/, 'his 10 gold is the price of what he chose');
-    assert.match(out, /only 1 of small draft of lamp oil is on offer/, 'one small draft is stored; the supply rule says so');
+    assert.match(out, /not 2 of small draft of lamp oil: 1 on offer/, 'one small draft is stored; the supply rule says so');
     assert.equal(coin(g), before, 'nothing bought, nothing paid');
     reloaded(g);
 });

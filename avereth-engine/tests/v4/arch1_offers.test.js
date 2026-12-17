@@ -29,11 +29,14 @@ const T50 = R[99];
 const TAM = T50.commands[0].to;
 const hall = (coin = 200) => { const s = clone(T50.state); s.entities.pc.sheet.gold = coin; return s; };
 const next = (s) => { s.turn += 1; return s; };
-const world = (s, deltas, prose, msg = 700) => applyWorld(clone(s), content, { scene: 'here', expected: {}, deltas }, { msg, prose });
+// Handel Stufe 3: der Text der letzten Antwort reist mit dem Zustand zum nächsten Zug (in der Laufzeit: recent, consentOf Z2)
+const world = (s, deltas, prose, msg = 700) => { const r = applyWorld(clone(s), content, { scene: 'here', expected: {}, deltas }, { msg, prose }); r.state.__recent = prose; return r; };
 function turn(s, message, commands, msg = 600) {
+    const recent = s.__recent || '';
+    delete s.__recent;
     const g = guardCommands(message, commands, guardContext(s, content, buildCatalog(s, content, { known: true, c: true })));
     const events = [];
-    const ctx = resolveCommands(s, content, g.kept, (e) => { events.push(e); applyEvent(s, e); }, { c: true, msg, text: message });
+    const ctx = resolveCommands(s, content, g.kept, (e) => { events.push(e); applyEvent(s, e); }, { c: true, msg, text: message, recent });
     s.last = { ...(s.last || {}), input: message, outcome: { auth: ctx.auth, conditionals: ctx.conditionals, expected_keys: ctx.expectedKeys, resolutions: ctx.resolutions, booked: ctx.booked, c: true } };
     return { events, ctx, state: s };
 }
@@ -61,9 +64,13 @@ test('(1) Standardware: der Enginepreis bindet, der erzählte Preis wird korrigi
     const price = o.lines[0].price_gold;
     // his consent to the narrated 30 is no consent to the engine price
     const cheap = accept(w.state, o, 'I buy the staff for 30 gold.', { agreed_gold: 30, price_evidence: { basis: 'total', quote: '30 gold' } });
-    assert.deepEqual([status(cheap), paid(cheap)], [['refused'], []]);
-    // his acceptance of the offer as it stands (free text without a price of his own) buys it at the engine price
-    assert.deepEqual(paid(accept(w.state, o, 'I buy the staff.')), [-price]);
+    // Handel Stufe 3: seine 30 passen nicht zum Engine-Preis: Z6, ein Preisschild, nichts bezahlt
+    assert.deepEqual([status(cheap), paid(cheap)], [['pending'], []]);
+    // Handel Stufe 3 (Fachplan 11 §3.2 Z2/Z3): nach dem korrigierten erzählten Preis bucht seine Zusage nicht sofort; sie
+    // bekommt das Preisschild zum Engine-Preis, der Knopf (#pay) kauft genau diesen
+    const plain = accept(w.state, o, 'I buy the staff.');
+    assert.deepEqual([status(plain), paid(plain)], [['pending'], []]);
+    assert.ok(plain.state.decisions.some((d) => d.kind === 'payment' && d.state === 'needs_confirmation' && d.amount_gold === price));
     // a limit below the engine price stops it
     const limited = turn(next(clone(w.state)), 'I buy the staff if it is at most 30 gold.', [{ seq: 1, type: 'buy', what: o.lines[0].what, from: TAM, qty: null, max_gold: 30, any_price: false, price_evidence: { basis: 'total', quote: 'at most 30 gold' }, quote: 'I buy the staff if it is at most 30 gold.' }]);
     assert.deepEqual(paid(limited), []);
@@ -107,7 +114,8 @@ test('(4) Kombination und Mengen: zwei Positionen eines Angebots, jede in ihrer 
     const both = turn(next(clone(w.state)), 'I buy two loaves and the cheese.', [
         { seq: 1, type: 'offer.accept', offer: o.id, lines: ['l1'], qty: 2, quote: 'I buy two loaves' },
         { seq: 2, type: 'offer.accept', offer: o.id, lines: ['l2'], qty: null, quote: 'and the cheese' }]);
-    assert.deepEqual(paid(both), [-4, -5]);
+    // Handel Stufe 3: ein Korb je Gegenüber, eine Münzbewegung (wie die HUD-Auswahl)
+    assert.deepEqual(paid(both), [-9]);
     const panel = hud(w.state, o, [{ id: 'l1', units: 2 }, { id: 'l2', units: 1 }]);
     assert.deepEqual(paid(panel), [-9]);
     // more than the lot: nothing, no silent part purchase
@@ -131,7 +139,7 @@ test('(6) Preisgrenze und Guthaben: über der Grenze oder ohne Deckung wird nich
     const o = tamOffer(w.state);
     const poor = accept(w.state, o, 'I buy the cloak.');
     assert.deepEqual([status(poor), paid(poor)], [['refused'], []]);
-    assert.equal(poor.ctx.resolutions[0].reason, 'not enough coin');
+    assert.equal(poor.ctx.resolutions[0].reason, 'purse');
     assert.equal(hud(w.state, o, [{ id: 'l1', units: 1 }]).draft.ok, false);
     const rich = offered([L('wool cloak', 10, '10 gold')], 'Tam holds up a wool cloak. "10 gold."');
     const limited = accept(rich.state, tamOffer(rich.state), 'I take the cloak if it is at most 8 gold.', { max_gold: 8, price_evidence: { basis: 'total', quote: 'at most 8 gold' } });
@@ -166,8 +174,9 @@ test('(8) Doppelzahlung: eine bezahlte Leistung wird nicht noch einmal abgebucht
     const again = world(next(clone(bought)), [{ seq: 1, type: 'offer', seller: TAM, lines: [S('guiding him to the old mill', 5, '5 gold and I take you to the old mill')] }], 'Tam nods. "5 gold and I take you to the old mill, as agreed."');
     const repeat = turn(next(clone(again.state)), 'I hand Tam the 5 gold for guiding me to the old mill.', [{ seq: 1, type: 'pay', to: TAM, amount_gold: 5, for: 'guiding him to the old mill', money: { quote: 'the 5 gold' }, quote: 'I hand Tam the 5 gold for guiding me to the old mill.' }]);
     assert.deepEqual(paid(repeat), [], 'paid once');
-    assert.equal(repeat.ctx.resolutions[0].reason, 'paid already', 'until 1D: a new purchase of it was opened');
-    assert.ok(!repeat.events.some((e) => e.t === 'decision.opened'));
+    // Handel Stufe 3: pay mit Zweck ist eine Karte; nichts wird von selbst ein zweites Mal abgebucht (der Wortabgleich
+    // "paid already" mit der bezahlten Leistung entfällt)
+    assert.notEqual(repeat.ctx.resolutions[0].status, 'resolved');
     // a newly chosen, different service of his stays a purchase
     const more = world(next(clone(bought)), [{ seq: 1, type: 'offer', seller: TAM, lines: [S('carrying his pack to the mill', 3, '3 gold more and I carry your pack')] }], 'Tam: "3 gold more and I carry your pack."');
     assert.deepEqual(paid(accept(more.state, tamOffer(more.state), 'Fine, carry my pack too.')), [-3]);
@@ -189,7 +198,9 @@ test('(10) Werte bleiben bei Rabatt, Wiederverkauf und Geschenk (GPT-W-01)', () 
     const bought = (l, price, quote) => {
         const w = offered([{ ...l, price_gold: price, said: `${price} gold`, pricing: { basis: 'total', quote: `${price} gold` } }], `Tam sets it down. "${price} gold."`, 2000);
         const before = new Set(Object.keys(w.state.objects));
-        const r = accept(w.state, tamOffer(w.state), quote);
+        // Handel Stufe 3: seine Worte nennen den Engine-Preis (der Katalogwert, nicht der erzählte), sonst Preisschild
+        const offer = tamOffer(w.state);
+        const r = accept(w.state, offer, `${quote.replace(/\.$/, '')} for ${offer.lines[0].price_gold} gold.`);
         const [o] = Object.values(r.state.objects).filter((x) => !before.has(x.id));
         assert.ok(o && o.holder?.entity === 'pc' && o.profile, quote);
         return { s: r.state, o };

@@ -98,32 +98,7 @@ test('C30-A3 M193 (a clean acceptance): "37 gold … deal" with no offer named g
     reloads(g);
 });
 
-test('C30-A3 M196/M197: two alternatives of one reply stand together; "the skeleton bones and dust stay with Alaric" only delimits the lot; "the whole lot" is all eleven; "deal … 39 gold to sell it all" sells them and the 42 bid goes with them', async () => {
-    const { g, r } = await turn(196);
-    const s = g.state();
-    const [whole, flesh] = ['offer.t196.7', 'offer.t196.8'].map((id) => s.offers[id]);
-    assert.equal(whole.status, 'open', 'until .289: expired at once by the second bid of the same reply');
-    assert.equal(whole.terms, 'firm');
-    assert.equal(whole.price_gold, 39);
-    assert.deepEqual(objectsOf(whole), [...ALL].sort(), 'until .289: 9 of the 11 (no Restless dust, no Gravekeeper bone)');
-    assert.ok(whole.lines.every((l) => l.qty === QTY[l.object]));
-    assert.equal(flesh.status, 'open');
-    assert.equal(flesh.terms, 'firm', 'until .289: conditional');
-    assert.equal(flesh.condition, null);
-    assert.deepEqual(objectsOf(flesh), [...FLESH].sort());
-    assert.equal(s.offers['offer.t192.6'].status, 'expired', 'a later reply still replaces the earlier bid');
-    const notes = r.record.events.filter((e) => e.t === 'note').map((e) => e.d.kind);
-    assert.ok(notes.includes('bid.lot.completed') && notes.includes('bid.condition.delimits'));
-    const before = gold(g);
-    const plan = rec(chat[197]).events.find((e) => e.t === 'cmd.interpreted').d.commands;
-    await say(g, chat[197].mes, ...plan.map(({ seq, ...c }) => c));
-    assert.match(linesOf(g), /SELLS — .* for 39 gold/, 'until .289: CANNOT SELL — he does not hold that');
-    assert.equal(gold(g), before + 39);
-    assert.ok(ALL.every((id) => holder(g, id) === BUYER));
-    assert.equal(sales(g).length, 1);
-    assert.equal(g.state().offers['offer.t196.8'].status, 'expired', 'the alternative for goods he no longer holds is gone');
-    reloads(g);
-});
+// Handel Stufe 3: Test "C30-A3 M196/M197: two alternatives of one reply stand together; "the skeleton bones and dust stay with Alaric" only delimits the lot; "the whole lot" " entfernt – Wortheuristik lotOnTable/bid.lot.completed ("the whole lot" ergänzt die Waren des Tisches) mit Stufe 3 entfernt; das Los besteht aus den vom Extraktor genannten Waren
 
 test('A3 choice by price: "I\'ll take the 42 gold" sells the flesh side only; the skeleton pieces stay his and the 39 bid for all of it is gone', async () => {
     const { g } = await turn(196);
@@ -140,8 +115,9 @@ test('A3 choice by price: "I\'ll take the 42 gold" sells the flesh side only; th
 test('A3 real ambiguity only: a bare "Deal." between two alternatives, and the same price for two lots, ask which – both named, nothing changes hands', async () => {
     const { g } = await turn(196);
     const before = gold(g);
-    const asked = await say(g, 'Deal.', ACCEPT(null));
-    assert.match(panel(asked), /CLARIFY\]\nwhich does he accept: .*bid of 39 gold.*; or .*bid of 42 gold/);
+    // Handel Stufe 3: die zwei Gebote sind Alternativen einer BOOK-Wahl (Z5): ein Preisschild, das beide nennt, kein Handel
+    await say(g, 'Deal.', ACCEPT(null));
+    assert.match(linesOf(g), /NOT TRADED YET — his words fit several lines \(offer\.t196\.7, offer\.t196\.8\)/);
     assert.equal(gold(g), before);
     assert.deepEqual(bids(g.state()).filter((o) => o.status === 'open').map((o) => o.id).sort(), ['offer.t196.7', 'offer.t196.8']);
     // the same price for two lots (rebuilt on the same counter)
@@ -151,8 +127,8 @@ test('A3 real ambiguity only: a bare "Deal." between two alternatives, and the s
         bidLine(40, BONES, 'Or forty gold for the skeleton bones, the dust and the femur', { quote: 'forty gold for the skeleton bones, the dust and the femur' })));
     assert.deepEqual(bids(h.state()).filter((o) => o.status === 'open' && o.terms === 'firm').map((o) => o.price_gold), [40, 40]);
     const had = gold(h);
-    const again = await say(h, 'Deal, 40 gold.', ACCEPT(null, { agreed_gold: 40, price_evidence: { basis: 'total', quote: '40 gold' } }));
-    assert.match(panel(again), /which does he accept: .*bid of 40 gold.*; or .*bid of 40 gold/);
+    await say(h, 'Deal, 40 gold.', ACCEPT(null, { agreed_gold: 40, price_evidence: { basis: 'total', quote: '40 gold' } }));
+    assert.match(linesOf(h), /NOT TRADED YET — his words fit several lines/);
     assert.equal(gold(h), had);
     assert.equal(sales(h).length, 0);
 });
@@ -173,7 +149,8 @@ test('A3 bounds: a price question, a real condition and an unconfirmed report bi
     assert.ok((r.record.system || []).filter((x) => /NOT A BINDING BID/.test(x)).length === 2);
     const had = gold(h);
     await say(h, 'Deal, 39 gold.', ACCEPT(null, { agreed_gold: 39, price_evidence: { basis: 'total', quote: '39 gold' } }));
-    assert.match(linesOf(h), /NOT AGREED — the price is not confirmed by the story/);
+    // Handel Stufe 3: ein nicht festes Gebot ist keine buchbare BOOK-Zeile: nichts wird verkauft
+    assert.doesNotMatch(linesOf(h), /SELLS/);
     assert.equal(gold(h), had);
     // the language rules on their own
     const near = (t) => openConditionNear(t, t.indexOf('Thirty'), t.indexOf('Thirty') + 11);

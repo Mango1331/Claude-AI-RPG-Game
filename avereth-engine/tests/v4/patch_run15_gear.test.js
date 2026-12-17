@@ -27,7 +27,8 @@ function run(s, cs, c = content) {
     const ctx = resolveCommands(state, c, cs.map((x, i) => ({ seq: i + 1, ...x })), e => { events.push(e); applyEvent(state, e); }, { c: true, msg: 201 });
     return { state, events, ctx };
 }
-const buy = o => ({ type: 'offer.accept', offer: o.id, lines: ['l1'], quote: "I'll take it." });
+// Handel Stufe 3: der Preis der Engine (Gear-Richtwert) weicht vom erzählten ab; seine Worte nennen ihn (consentOf Z2)
+const buy = o => ({ type: 'offer.accept', offer: o.id, lines: ['l1'], quote: `I'll take it for ${o.lines[0].price_gold} gold.` });
 const equip = (id, slot = null) => ({ type: 'equip', object: id, slot, quote: 'I equip it.' });
 const created = r => r.events.find(e => e.t === 'object.created')?.d.object;
 

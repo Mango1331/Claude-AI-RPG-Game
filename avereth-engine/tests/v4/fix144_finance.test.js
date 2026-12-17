@@ -12,7 +12,7 @@ import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-
 import { resolveCommands } from './adapted/commands.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { guardContext, buildCatalog, openDecisionTexts } from '../../src/v4/catalog.js';
-import { pickLines, acceptanceWhy } from '../../src/v4/trade.js';
+import { pickLines } from '../../src/v4/trade.js';
 import { parsePlan, planContext, withContentSkills } from '../../src/v4/planner.js';
 import { buildContext } from '../../src/context.js';
 import { REGISTRATION_OFFER } from '../../src/v4/guild.js';
@@ -240,7 +240,7 @@ test('.144 S2: engine arithmetic of stored prices stays (3 × 6 = 18, 260 + 160 
     assert.equal(pickLines(offer, ['l1'], 3).gold, 18);
     assert.equal(pickLines(offer, ['l2', 'l3']).gold, 420);
     assert.ok(pickLines({ lines: [{ id: 'l1', what: 'flasks', qty: 3, price_gold: 10 }] }, ['l1'], 2).error, 'an indivisible lot is not rounded');
-    assert.match(acceptanceWhy({ lines: ['l2', 'l3'], qty: 2, quote: 'I take both.' }, offer, 'Tam'), /one quantity for several positions/);
+    // Handel Stufe 3: the acceptanceWhy part (one quantity for several positions) is removed with it; a trade names one line
 });
 
 test('.144 S2 (Stufe 3): a limit is his total for all of it; with no BOOK line it is a request, never a purchase in advance', () => {

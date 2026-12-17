@@ -116,17 +116,8 @@ test('GELD-02 M3-M-32045 turns 4–6: the registration fee paid to the clerk is 
     }
 });
 
-test('GELD-02 guard: another person is not the Guild\'s side; the clerk is no counterparty of someone else\'s offer', async () => {
-    const { acceptanceWhy } = await import('../../src/v4/trade.js');
-    const guild = await import('../../src/v4/guild.js');
-    const r = await replayTurn(E, M45, 4, { reply: false });
-    const side = guild.guildSide?.(r.before) ?? null;
-    const fee = r.before.offers['offer.registration'];
-    const c = (party_words) => ({ type: 'offer.accept', offer: fee.id, lines: ['l1'], party_words, agreed_gold: 20, quote: 'I pay the fee' });
-    assert.match(acceptanceWhy(c('the farmer'), fee, 'guild', null, { side }) || '', /counterparty the farmer is not guild/);
-    const inn = { id: 'o', seller: 'npc.tam', lines: [{ id: 'l1', what: 'room', price_gold: 3, qty: 1, terms: 'firm' }] };
-    assert.match(acceptanceWhy({ type: 'offer.accept', offer: 'o', lines: ['l1'], party_words: 'the clerk', quote: 'I take the room' }, inn, 'Tam, innkeeper') || '', /counterparty the clerk is not Tam/);
-});
+// Handel Stufe 3: Test 'GELD-02 guard: another person is not the Guild's side; the clerk is no counterparty…' entfernt – prüfte die
+// Gegenüber-Wortprüfung acceptanceWhy (entfernt); das Gegenüber prüft consentOf Z1 über das Feld with (tests/v4/handel_stufe*)
 
 test('GELD-02 the Guild\'s side: the Guild, a desk role or the clerk by her look; no one else', async () => {
     const { guildSide } = await import('../../src/v4/guild.js');
@@ -181,10 +172,8 @@ test('HAN-05 M3-M-32051 turn 78: "I hired Dowe to pole me out to it" in his answ
 });
 
 test('HAN-05 guard: a firm position his words name is still part of his order; a past deed narrated outside his speech, a spoken acceptance and a turn-in told as his report still count', async () => {
-    const { acceptanceWhy } = await import('../../src/v4/trade.js');
+    // Handel Stufe 3: the acceptanceWhy part (his words against the selection) is removed with that check
     const { guardCommands } = await import('../../src/v4/agency.js');
-    const c = { type: 'offer.accept', offer: 'o', lines: ['l1'], quote: 'I take the stew and the good room' };
-    assert.match(acceptanceWhy(c, STEW_ROOM, 'Tam, innkeeper') || '', /omit a position in his explicit order/);
     assert.equal(accept(guardCommands, 'I hired Dowe to pole me out and paid him his twelve gold.', 'I hired Dowe to pole me out').kept.length, 1, 'narration counts');
     assert.equal(accept(guardCommands, '"Twelve gold it is, Dowe. I take it."', 'Twelve gold it is, Dowe. I take it.').kept.length, 1, 'a spoken acceptance counts');
     // a turn-in is his report of the deed by its nature (b17-mage#209)
@@ -193,11 +182,8 @@ test('HAN-05 guard: a firm position his words name is still part of his order; a
 });
 
 test('HAN-05 a position that does not bind is no part of his order; his spoken report of a payment buys nothing', async () => {
-    const { acceptanceWhy } = await import('../../src/v4/trade.js');
+    // Handel Stufe 3: the acceptanceWhy part (a non-binding position in his words) is removed with that check
     const { guardCommands } = await import('../../src/v4/agency.js');
-    const c = { type: 'offer.accept', offer: 'o', lines: ['l1'], quote: 'I take the stew and the good room' };
-    const conditional = { ...STEW_ROOM, lines: [STEW_ROOM.lines[0], { ...STEW_ROOM.lines[1], terms: 'conditional', condition: 'only tomorrow' }] };
-    assert.equal(acceptanceWhy(c, conditional, 'Tam, innkeeper'), null);
     const g = accept(guardCommands, '"I paid you at the landing," I tell him.', 'I paid you at the landing');
     assert.deepEqual([g.kept.length, g.dropped[0]?.rule], [0, 'retrospective']);
 });

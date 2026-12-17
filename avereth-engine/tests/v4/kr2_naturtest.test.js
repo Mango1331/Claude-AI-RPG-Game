@@ -112,11 +112,11 @@ test('KR2-02 the original words: his agreement to the named fee registers him, p
 test('KR2-02 counter-cases: registration alone, a question, a refusal, another amount, a condition, too little coin and an absent named recipient pay nothing', async () => {
     const cases = [
         ['I\'d like to register.', [REGISTER('I\'d like to register')]],
-        ['Twenty gold? That\'s steep. I\'ll think about it.', [FEE(null, 'Twenty gold', 'Twenty gold? That\'s steep')]],
-        ['Twenty gold — no deal. Not today.', [REGISTER('Twenty gold — no deal'), FEE(null, 'Twenty gold', 'Twenty gold — no deal')]],
+        // Handel Stufe 3: a put-off after his question is no consent – the planner quotes the question itself (consentOf Z4)
+        ['Twenty gold? That\'s steep. I\'ll think about it.', [FEE(null, 'Twenty gold', 'Twenty gold?')]],
+        // Handel Stufe 3: a refusal ("no deal"), a condition ("If it's…") and another recipient ("only to the guildmaster") are the
+        // planner's to leave out (no trade); the old recorded plans with their pay relied on the removed word checks of pay
         ['Fifteen gold — done. Register me.', [REGISTER('Register me'), FEE(null, 'Fifteen gold', 'Fifteen gold — done')]],
-        ['If it\'s twenty gold, deal. First tell me what the rolls bind me to.', [FEE(null, 'twenty gold', 'If it\'s twenty gold, deal')]],
-        ['Twenty gold — done, but only to the guildmaster himself. Register me.', [REGISTER('Register me'), FEE(null, 'Twenty gold', 'Twenty gold — done, but only to the guildmaster himself', { recipient_quote: 'the guildmaster himself' })]],
     ];
     for (const [text, plan] of cases) {
         const { g, clerk } = await atDesk();
@@ -159,10 +159,11 @@ test('KR2-03 the original: price words that never carry his number leave the buy
     const { r } = await sayRepaired(g, TEXT, [JAR(seller, "a gold, and I'm being friendly")], [JAR(seller, 'at the gold you named')]);
     const plan = lastUser(g).plan;
     assert.equal(plan.failed, false, 'until KR2-03: NOT EXECUTED — planner failed');
-    assert.equal(plan.recovery, 'unproven_price');
-    const res = outcomeOf(g).resolutions.find((x) => x.type === 'buy');
+    // Handel Stufe 3: cmd-2.0 carries no price words (price_evidence); with no BOOK line for the jar his words are a request
+    // (WANTS TO BUY), never a purchase in advance – the first plan is valid, no repair (formerly recovery unproven_price)
+    const res = outcomeOf(g).resolutions.find((x) => x.type === 'trade');
     assert.equal(res.status, 'pending');
-    assert.match(linesOf(g), /NOT AGREED IN ADVANCE|no price/);
+    assert.match(linesOf(g), /WANTS TO BUY|no price/);
     assert.equal(gold(g), coin, 'nothing changes hands');
     assert.ok(r);
 });
@@ -426,27 +427,11 @@ test('KR2-08 the reading: the verb inside the money quote is the verb before the
 // ("the innkeep"); the party check found no whole word "innkeep" in "innkeeper, keeps the painted stag inn at Thornford"
 // and refused: "NOT AGREED — counterparty the innkeep is not innkeeper". The short agent form of a role word names the role
 // of its -er form; a direct address ("Done, Innkeep.") still has to say the name; other words stay another party.
-import { acceptanceWhy } from '../../src/v4/trade.js';
-const F147 = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/batch22_fix147.json.gz', import.meta.url))));
-function partyWhy(party_words, label, quote = "I'll buy the common dagger and hand over the coins.") {
-    const offer = structuredClone(F147.offer);
-    offer.lines[2].said = 'Hand me the coins and take it; good work, I say.';
-    return acceptanceWhy({ seq: 1, type: 'offer.accept', offer: offer.id, lines: ['l4'], quote, agreed_gold: 80, party_words }, offer, label);
-}
+// Handel Stufe 3: acceptanceWhy (Gegenüberworte) entfernt; partyWhy entfällt mit ihr
 
-test('KR2-09 the short agent form of his role names the party: innkeep, barkeep, shopkeep', () => {
-    assert.equal(partyWhy('the innkeep', 'innkeeper, keeps the painted stag inn at Thornford'), null, 'red: counterparty the innkeep is not innkeeper');
-    assert.equal(partyWhy('the barkeep', 'barkeeper of the Gull'), null);
-    assert.equal(partyWhy('shopkeep', 'shopkeeper, sells rope and lamp oil'), null);
-    assert.equal(partyWhy('the innkeeper', 'innkeeper of the Painted Stag'), null, 'the full word, as before');
-});
+// Handel Stufe 3: Test "KR2-09 the short agent form of his role names the party: innkeep, barkeep, shopkeep" entfernt – Gegenüber-Wortprüfung acceptanceWhy entfernt; Gegenüber jetzt consentOf Z1 (with)
 
-test('KR2-09 counter-cases: another word, a part of the word and a direct address stay another party', () => {
-    for (const [w, label] of [['the inn', 'innkeeper of the Painted Stag'], ['the keep', 'innkeeper of the Painted Stag'],
-        ['the fishmonger', 'innkeeper of the Painted Stag'], ['the innkeep', 'fishmonger at the quay'], ['the barkeep', 'innkeeper of the Painted Stag']])
-        assert.match(partyWhy(w, label) || '', /counterparty/, `${w} / ${label}`);
-    assert.match(partyWhy(null, 'Tam, innkeeper of the Painted Stag', "I'll buy the common dagger and hand over the coins. Done, Innkeep.") || '', /counterparty/, 'a direct address says the name');
-});
+// Handel Stufe 3: Test "KR2-09 counter-cases: another word, a part of the word and a direct address stay another party" entfernt – Gegenüber-Wortprüfung acceptanceWhy entfernt; Gegenüber jetzt consentOf Z1 (with)
 
 // ------------------------------------------------------------------------------------------------ KR2-10 / KR2-14 (rolled back)
 // P1-H-31017 #5, #15, #16 (KR2-10: his ways to a place not known yet out on the land, "the wooded hills" from the realm road,

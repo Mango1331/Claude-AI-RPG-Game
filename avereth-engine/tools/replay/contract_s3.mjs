@@ -56,7 +56,9 @@ function translateWith(c, book, state, content, all) {
     if (!c || typeof c !== 'object') return [c];
     if (c.type === 'pay' && !('gold' in c)) {
         const other = typeof c.money?.quote === 'string' && goldEvidence(c.money.quote).sums.some((x) => x.other);
-        const out = { ...c, gold: other ? null : num(c.amount_gold) || null, for: c.for ?? null };
+        // der neue Planner schreibt den Betrag seiner Worte (money.quote), nicht den Betrag, den der alte Plan daneben setzte
+        const said = typeof c.money?.quote === 'string' ? [...new Set(goldEvidence(c.money.quote).sums.map((x) => x.gold).filter(Number.isInteger))] : [];
+        const out = { ...c, gold: other ? null : (said.length === 1 ? said[0] : num(c.amount_gold)) || null, for: c.for ?? null };
         for (const k of ['amount_gold', 'money', 'recipient_quote', 'confirmation', 'unclear']) delete out[k];
         // im neuen Vertrag ist das die Registrierung mit ihrer Gebühr: steht ihre Zeile im BOOK, der trade auf diese Zeile (so
         // antwortet der gemessene Planner, Nachvergleich S3P U205#9 u. a.); sonst der Schritt guild.register vor der Zahlung

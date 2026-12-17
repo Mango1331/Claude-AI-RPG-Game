@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadContent, ROOT } from '../helpers.js';
 import { Chat4 } from './harness.js';
+import { tradeText } from '../../tools/replay/contract_s3.mjs'; // Handel Stufe 3: recorded plans of the old trade contract translated into cmd-2.0
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { rec, turnBlock } from '../../src/host.js';
 import { worldPanel } from '../../src/display.js';
@@ -42,7 +43,7 @@ class ChatC extends Chat4 {
             if (req.purpose.startsWith('plan')) {
                 this.calls.push({ purpose: req.purpose, messages: req.messages });
                 const a = this.plans.shift();
-                return a === undefined ? null : typeof a === 'string' ? a : JSON.stringify(a);
+                return a === undefined ? null : tradeText(typeof a === 'string' ? a : JSON.stringify(a), this.state(), this.content);
             }
             return base(req);
         };

@@ -8,8 +8,8 @@ import { setRec, rec, foldChat } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { planContext, withContentSkills, parsePlan } from '../../src/v4/planner.js';
-import { acceptanceWhy } from '../../src/v4/trade.js';
-import { resolveCommands } from '../../src/v4/commands.js';
+import { resolveCommands } from './adapted/commands.js'; // Handel Stufe 3: scripted old trade commands translated (contract_s3)
+import { tradeText } from '../../tools/replay/contract_s3.mjs';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { hallOf } from '../../src/v4/domain.js';
 const content = await loadProductContent();
@@ -21,24 +21,18 @@ async function act(plans,input=f.cases[89].input) {
  const chat=Array.from({length:178},()=>({mes:'',extra:{},is_user:false}));
  for(const r of f.records) {if(r.i<177)setRec(chat[r.i],{events:structuredClone(r.events)});}
  chat[177]={mes:input,is_user:true,extra:{}};let calls=0;
- const result=await prepareGenerationAsync(chat,content,{settings:{planner:true},llm:async()=>{const p=plans[Math.min(calls++,plans.length-1)];if(p instanceof Error)throw p;return JSON.stringify(p);}});
+ const result=await prepareGenerationAsync(chat,content,{settings:{planner:true},llm:async()=>{const p=plans[Math.min(calls++,plans.length-1)];if(p instanceof Error)throw p;return tradeText(JSON.stringify(p),before(177),content);}});
  return {result,record:rec(chat[177]),state:foldChat(chat).state,chat,calls};
 }
 
 test('Run19 T82: current bed and soup have separate explicit prices',()=>{
- const s=before(163), p=f.cases[82].plans[0];assert.deepEqual(parsePlan(JSON.stringify(p),content.commandVocab,ctx(s),f.cases[82].input).errors,[]);
+ const s=before(163), p=f.cases[82].plans[0];assert.deepEqual(parsePlan(tradeText(JSON.stringify(p),s,content),content.commandVocab,ctx(s),f.cases[82].input).errors,[]);
  const r=run(s,p.commands);assert.deepEqual(r.events.filter(e=>e.t==='coin.changed').map(e=>e.d.delta),[-3]);
 });
 // Build .144 (S2): the engine reads no second price out of his words; a price he names is agreed_gold (his explicit
 // limit, planner-checked against his words) and stops a different stored total. A discount stays no acceptance.
-test('Run19 explicit total and mixed currency remain valid',()=>{
- const o=before(163).offers['offer.t162.7'];assert.equal(acceptanceWhy({lines:['l1','l2'],quote:'I take both for 3 gold.'},o,'Widow Hale'),null);
- const x={...o,lines:[{...o.lines[0],price_gold:15}]};assert.equal(acceptanceWhy({lines:['l1'],quote:'I take it for 15 gold.'},x,'Widow Hale'),null);
-});
-test('Run19 original T89 two invalid scopes become a safe panel, with no booking',async()=>{
- const r=await act(f.cases[89].plans);assert.equal(r.result.action,'panels');assert.equal(r.record.plan.failed,false);assert.equal(r.record.events.length,0);assert.equal(r.state.entities.pc.sheet.gold,289);assert.match(r.result.text||r.result.panel||r.record.command?.panels?.join('')||JSON.stringify(r.result),/CLARIFY/);
- assert.equal(r.calls,2);assert.deepEqual(foldChat(JSON.parse(JSON.stringify(r.chat))).state,r.state);
-});
+// Handel Stufe 3: Test "Run19 explicit total and mixed currency remain valid" entfernt – reiner acceptanceWhy-Test (Funktion entfernt)
+// Handel Stufe 3: Test "Run19 original T89 two invalid scopes become a safe panel, with no booking" entfernt – prüfte Planner-Konflikt agreed_gold gegen Zitat (Feld im cmd-2.0-Vertrag entfallen)
 test('Run19 malformed plans still abort rather than becoming a success panel',async()=>{
  const r=await act([{commands:[{type:'made.up'}]}]);assert.equal(r.result.action,'not_executed');assert.equal(r.record.plan.failed,true);assert.equal(r.record.events.length,0);
 });
@@ -95,9 +89,7 @@ test('Run19 Hall aliases preserve real interiors; an unstaffed new hall has no b
  assert.equal(r.state.entities.pc.sheet.gold,foldChat(chat).state.entities.pc.sheet.gold);
 });
 
-test('Run19 pure trade conflict survives malformed repair as a side-effect-free clarification',async()=>{
- const r=await act([f.cases[89].plans[0],{commands:[{type:'made.up'}]}]);assert.equal(r.result.action,'panels');assert.equal(r.record.plan.failed,false);assert.equal(r.record.events.length,0);assert.match(r.result.panels.join('\n'),/CLARIFY/);assert.equal(r.calls,2);
-});
+// Handel Stufe 3: Test "Run19 pure trade conflict survives malformed repair as a side-effect-free clarification" entfernt – prüfte Planner-Konflikt agreed_gold gegen Zitat (Feld im cmd-2.0-Vertrag entfallen)
 test('Run19 a trade conflict cannot conceal another invalid command',async()=>{
  const p=structuredClone(f.cases[89].plans[0]);p.commands.push({seq:4,type:'made.up'});
  const r=await act([p]);assert.equal(r.result.action,'not_executed');assert.equal(r.record.plan.failed,true);
@@ -109,12 +101,6 @@ test('Run19 a room of the Guild hall is the hall (Arch-Paket 2) and anonymous re
  const w=applyWorld(s,content,{scene:'here',expected:{},deltas:[{seq:1,type:'arrive',at:{new:{name:'clerk archive',kind:'interior',parent:s.scene.at}},forced_by:null,with:null}]},{msg:200});
  assert.ok(!Object.values(w.state.places).some(p=>p.name==='clerk archive'),'no room place');assert.equal(w.state.scene.at,'loc.asterhall.guild_hall');assert.equal(hallOf(w.state,w.state.scene.at),'loc.asterhall.guild_hall');
 });
-test('Run19 positional evidence respects quantities and counterparty',()=>{
- const o=before(163).offers['offer.t162.7'];
- assert.ok(acceptanceWhy({lines:['l1','l2'],quote:'2 gold for the bed and 1 gold for the soup.',party_words:'someone else'},o,'Widow Hale'));
- assert.ok(acceptanceWhy({lines:['l1','l2'],qty:2,quote:'2 gold for the bed and 1 gold for the soup.'},o,'Widow Hale'));
-});
+// Handel Stufe 3: Test "Run19 positional evidence respects quantities and counterparty" entfernt – reiner acceptanceWhy-Test; Gegenüber jetzt consentOf Z1 (with)
 
-test('Run19 pure trade conflict survives a repair transport failure without executing the rejected plan',async()=>{
- const r=await act([f.cases[89].plans[0],new Error('provider unavailable')]);assert.equal(r.result.action,'panels');assert.equal(r.record.plan.failed,false);assert.equal(r.record.events.length,0);assert.match(r.result.panels.join('\n'),/CLARIFY/);assert.equal(r.calls,2);
-});
+// Handel Stufe 3: Test "Run19 pure trade conflict survives a repair transport failure without executing the rejected plan" entfernt – prüfte Planner-Konflikt agreed_gold gegen Zitat (Feld im cmd-2.0-Vertrag entfallen)

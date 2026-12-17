@@ -12,7 +12,7 @@ import { playerTurnV4 } from './adapted/turn.js';
 import { processReplyAny, runExtraction, extractionRequest } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { bookBoard } from '../../src/v4/guild.js';
-import { acceptanceWhy, heldUnits } from '../../src/v4/trade.js';
+import { heldUnits } from '../../src/v4/trade.js';
 import { personLabel } from '../../src/v4/catalog.js';
 
 const content = await loadProductContent();
@@ -148,13 +148,7 @@ for (const t of [21, 25, 61]) test(`.146 original T${t}: established descriptive
     replay(f.beforeInput, r);
 });
 
-test('.146 descriptive party support never accepts an explicitly different named person', () => {
-    const f = source(61), offer = f.beforeInput.offers['offer.t120.17'];
-    for (const party_words of ['the landlady', 'landlady', 'the innkeeper'])
-        assert.equal(acceptanceWhy({ party_words }, offer, personLabel(f.beforeInput, content, offer.seller)), null);
-    for (const party_words of ['Malla', 'the furrier', 'the old woman'])
-        assert.match(acceptanceWhy({ party_words }, offer, personLabel(f.beforeInput, content, offer.seller)), /counterparty/);
-});
+// Handel Stufe 3: Test ".146 descriptive party support never accepts an explicitly different named person" entfernt – Gegenüber-Wortprüfung acceptanceWhy entfernt; Gegenüber jetzt consentOf Z1 (with)
 
 test('.146 integration: return to smith, sell spare armor, buy/equip 260-cp sword once; exact event replay', () => {
     const f = source(40);
@@ -176,9 +170,16 @@ test('.146 integration: return to smith, sell spare armor, buy/equip 260-cp swor
     const a = source(49).answer;
     a.deltas = a.deltas.filter(d => d.type === 'bid').map(d => ({ ...d, buyer: 'npc.npcalderwatchsmith' }));
     r = applyWorld(sale.state, content, a, { msg: 202, prose: source(49).prose });
-    assert.equal(tx(r).length, 1);
-    assert.equal(r.state.entities.pc.sheet.gold, 271);
+    // Handel Stufe 3 (R5): his sale request is no consent in advance; the smith's bid stands open and his own word sells
+    assert.equal(tx(r).length, 0);
     replay(sale.state, r);
+    const bid = Object.values(r.state.offers).find((o) => o.bid && o.status === 'open' && o.seller === 'npc.npcalderwatchsmith');
+    const agree = 'Deal, the armor for your coin.';
+    const sold = playerTurnV4(r.state, content, agree, { msg: 202, c: true, commands: [{ seq: 1, type: 'offer.accept', offer: bid.id, lines: null, qty: null, quote: agree }] });
+    assert.equal(tx(sold).length, 1);
+    replay(r.state, sold);
+    r = sold;
+    assert.equal(r.state.entities.pc.sheet.gold, 271);
     const buy = 'I buy the superior longsword for 260 gold.';
     const bought = playerTurnV4(r.state, content, buy, { msg: 203, c: true, commands: [{ seq: 1, type: 'offer.accept',
         offer: offer.id, lines: [sword.id], agreed_gold: 260, quote: buy }] });

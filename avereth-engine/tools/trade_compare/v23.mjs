@@ -202,4 +202,27 @@ async function run() {
     console.log('done', JSON.parse(fs.readFileSync(path.join(OUT, 'spent.json'), 'utf8')));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await (args.includes('--dry') ? dry() : run());
+/** --replay: the V3 extractions again on the current build from their recorded answers, no model call (a product correction
+ *  after the run, such as the person trade of Stufe 1.1, is evaluated on the same answers); appended as `replayed`, the
+ *  evaluator reads the last record per key. */
+async function replay() {
+    const have = done();
+    for (const fc of SCENES.v3) {
+        const r = have.get(`v3:${fc.id}`);
+        if (!r) continue;
+        let chat, reply;
+        if (fc.at) { const [run_, i] = fc.at.split('#'); chat = structuredClone(prefixOf(run_, Number(i))); reply = String(chatOf(run_)[Number(i)].mes); }
+        else { chat = await baseChat(fc.base); chat.push(input(fc.player)); await prepareGenerationAsync(chat, quiet, { type: 'normal', settings: { planner: true }, llm: scriptPlan }); reply = fc.reply; }
+        const before = foldChat(chat).state;
+        const answers = r.extract.slice();
+        const x = await extractOn(chat, reply, `replay:${fc.id}`, async (req) => {
+            const a = answers.shift();
+            if (!a || a.purpose !== req.purpose) throw new Error(`${fc.id}: no recorded answer for ${req.purpose}`);
+            return { content: a.content, usage: a.usage };
+        });
+        save({ ...r, replayed: true, process: x.process, world: worldView(x.state, before), system: x.system, rejected: x.rejected });
+        console.log(fc.id, 'replayed', x.state && worldView(x.state, before).persons.map((p) => `${p.id}:${p.trade}`).join(' '));
+    }
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) await (args.includes('--dry') ? dry() : args.includes('--replay') ? replay() : run());

@@ -16,7 +16,7 @@ npm run campaign -- replay "$out"
 # Separat kann die Kampfprobe statt demo aufgezeichnet werden.
 ```
 
-- `demo` erzeugt eine **technische** Probe mit lokalem Spieler- und Modellstub. 13 Entscheidungen für 14 Bedienhandlungen mit echter Klassenerstellung und Skillwahl, Freitext, Regenerate, `#item`, Atlas, Ortsbuch, Inventar und Aufträgen. Der Spieler bekommt keine Ereignisse oder vorberechneten Lösungen.
+- `demo` erzeugt eine **technische** Probe mit lokalem Spieler- und Modellstub. 13 Entscheidungen für 14 Bedienhandlungen mit echter Klassenerstellung und Skillwahl, Freitext, Regenerate, `#item`, Atlas, Ortsbaum, Inventar und Aufträgen. Der Spieler bekommt keine Ereignisse oder vorberechneten Lösungen.
 - `battle` ist eine lokale Probe mit eigenem Dateinamen. In zehn Entscheidungen betritt der Mage einen Bau, öffnet Kampf, wählt Flame Lance und Barkscorpion A und bestätigt den Entwurf über den echten ST-Aktionsbereich. Die Begegnung verwendet die bestehende ST-Vorlage ohne erzwungenes PULSE-Fenster. Die Kreaturen greifen nicht eigenmächtig an. Der Prüfer fordert genau eine Eingabe, einen Spielerangriff mit dem gewählten Ziel, 16 MP Verbrauch und den nachgewiesenen Zielzustand.
 - `verify` kontrolliert Produkt- und Inhaltshashes, Kampagne, Reihenfolge, Datenkette, gespeicherte Revision, Fold und Bilanz. Es führt keine UI aus.
 - `engine` spielt die tatsächlich eingegangenen Nutzerzeilen einschließlich typisierter Eingaben und die von ST gerenderten Antworten über die V4-Verarbeitung neu ein. Bei der Regeneration ersetzt die neue Antwort den vorherigen Zweig. Geprüft werden Ereignisse je Nachricht und Zustand je Schritt. Keine Klicks in diesem Modus.

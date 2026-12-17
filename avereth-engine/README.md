@@ -1,16 +1,20 @@
 # Avereth Engine
 
+**.306 · Atlas IV** · [Gemeinsamer Weltatlas, Stadtviertel und Reisen](docs/BUILD_306_ATLAS_IV.md)
+
 **.305 · Codekonsolidierung Phase 1** (Altarchitekturen entfernt; sauberer Kampagnenneustart: Chats älterer Builds werden mit Begründung abgewiesen) · Bericht auf `main`: `recherche/AVERETH_CODEKONSOLIDIERUNG/05_UMSETZUNG_PHASE_1.md`
 
 **.302 · Narrator-Streaming und Erinnerungsfilter auf .301** (Spielbühne und Atlas II/III mit den Quest- und Technikkorrekturen aus .300) · [Installation, Bedienung und isolierte Tests](docs/BUEHNE_290.md) · [.302 und ST-Einstellungen für den Test](docs/BUILD_302_STREAMING_ERINNERUNG.md)
 
 Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extension**. Der Planner interpretiert die Spielerhandlung, die Engine bucht deterministische Fakten (Regeln, Würfel, Besitz, Geld, Kampf, Quests, Zeit), der Erzähler erzählt, der Extraktor erfasst gültige Weltfolgen. Keine Abhängigkeiten, kein Server, keine Datenbank; läuft im Browser (SillyTavern) und in Node (Tests).
 
-Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.305`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
+Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.306`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
 
-Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c1.0-atlas`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.3-atlas`, Deltas `delta-2.3-atlas`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
+Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c2.0-book`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.3-atlas`, Deltas `delta-2.4-trade`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
 
 ## Installation
+
+**Von .305 auf .306** den vollständigen Erweiterungsordner ersetzen und SillyTavern neu laden. Kampagnen ab .305 lassen sich fortsetzen. Karte, Preset und Lorebook bleiben unverändert. [Details zum Wechsel](docs/BUILD_306_ATLAS_IV.md)
 
 **.305:** nur den Erweiterungsordner vollständig ersetzen und eine neue Kampagne beginnen. Erzählerkarte, Preset und Lorebook sind gegenüber .304 unverändert, ein Neuimport ist nicht nötig. Chats älterer Builds werden abgewiesen (keine Spielstandkompatibilität vor der Beta).
 

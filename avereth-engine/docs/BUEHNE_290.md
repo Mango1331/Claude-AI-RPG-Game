@@ -1,5 +1,7 @@
 # Avereth · Spielbühne IV Plus mit Heldenatelier, Handel und lebendiger Welt .295 für SillyTavern 1.19.1
 
+> Diese Anleitung beschreibt den Stand .295. Ab .306 sind Karte und Ortsbuch im [Atlas IV](BUILD_306_ATLAS_IV.md) vereint. Dort stehen auch die aktuellen Hinweise zum Umstieg von .305.
+
 Engine `4.3.0-c.6.6.295` auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner`. Enthält das Heldenatelier .293 und die Verträge der lebendigen Welt.
 
 ## Ordner austauschen

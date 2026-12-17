@@ -2,6 +2,7 @@
 
 | Datei | Inhalt |
 |---|---|
+| [BUILD_306_ATLAS_IV.md](BUILD_306_ATLAS_IV.md) | Build .306 mit gemeinsamem Atlas, öffentlichen Stadtvierteln und Reiseplanung. Umstieg ab .305. |
 | [BUILD_304_HANDEL.md](BUILD_304_HANDEL.md) | Build .304: Handelsstufen 0–3 (ein Angebotsbuch, Planner-Vertrag cmd-2.0, Zustimmung Z1–Z6 ohne Wortlisten, R5, HF4-A), GPT-HU-01–06, Richtpreise, ST-Einstellungen für den persönlichen Test |
 | [BUILD_303_KAMPFREGIE.md](BUILD_303_KAMPFREGIE.md) | Build .303: Kampfregie mit drei Stimmen (Standard Adaptiv), Kommentar mit 15-s-Grenze, Kampfzeit in allen Modi, Beuteschutz, ST-Einstellungen für den persönlichen Test |
 | [BUILD_302_STREAMING_ERINNERUNG.md](BUILD_302_STREAMING_ERINNERUNG.md) | Build .302: Narrator-Streaming in den Presets, Erinnerungsfilter für Wegbefehle, ST-Einstellungen für den persönlichen Test |

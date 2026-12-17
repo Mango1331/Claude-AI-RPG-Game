@@ -7,7 +7,9 @@ import {readFileSync} from 'node:fs';
 import {loadProductContent} from '../helpers.js';
 import {campaign,say,inject,outcomeOf} from '../v4/patch8_lib.js';
 import {foldChat} from '../../src/host.js';
-import {atlasPlaces} from '../../src/v4/geography.js';
+import {tradePartners,counterOffers} from '../../src/trade_input.js';
+import {tradeOf} from '../../src/v4/counter.js';
+import {atlasPlaces,fixedAddress} from '../../src/v4/geography.js';
 import {cityDirectory} from '../../src/v4/city_directory.js';
 import {applyEvent} from '../../src/state.js';
 import {arrivalFloor} from '../../src/v4/arrival.js';
@@ -261,4 +263,65 @@ for(const pulse of [true,false])test('Atlas III · crossing the pass assigns onl
         assert.ok(!m.db['cael-06c']);
         assert.doesNotMatch(JSON.stringify(outcomeOf(g).auth.pulse),/cael-/);
     }finally{c.rules.pulse.force=null;}
+});
+
+// A map label never supplies a person or a price. Exercise the same
+// arrival and counter path as a player's named travel request.
+test('Atlas IV · every city has five distinct public market doors, one hall and civic services', async()=>{
+    const s=(await sample()).state();
+    for(const town of atlasPlaces.values()){
+        if(!['city','village'].includes(town.type))continue;
+        const id=Object.values(s.places).find(p=>fixedAddress(s,p.id)===town)?.id||town.id;
+        const state=structuredClone(s);
+        if(!state.places[id])applyEvent(state,address(id));
+        const events=cityDirectory(state,id);
+        assert.ok(events.every(e=>e.t==='place.created'||e.t==='place.updated'));
+        for(const e of events)applyEvent(state,e);
+        const places=Object.values(state.places).filter(p=>p.directoryEntry && p.atlas?.startsWith(town.id+'.'));
+        assert.equal(new Set(places.map(p=>p.atlas)).size,places.length);
+        const roles=places.map(p=>fixedAddress(state,p.id)).filter(r=>r.primary);
+        const has=k=>roles.find(r=>r.role===k);
+        for(const k of ['goods','inn'])assert.ok(has(k),town.name+' '+k);
+        if(town.type==='village')continue;
+        for(const k of ['academy','library','healer','temple','guild','civic','guard'])assert.ok(has(k),town.name+' '+k);
+        assert.equal(places.filter(p=>p.tags.includes('guild_hall')).length,1);
+        for(const k of ['smith','herbs','arcane','game','goods']){
+            const door=has(k);
+            assert.equal(door.up,has('market').up);
+            assert.ok(atlasPlaces.get(door.up).functions.includes('Market'));
+            assert.ok(index.db[door.id].p.every(Number.isFinite));
+            assert.equal(index.db[door.id].up,door.up);
+        }
+        assert.deepEqual(cityDirectory(state,id),[]);
+    }
+});
+
+test('Atlas IV · visiting each shop opens its existing specialist counter, reload and return reuse staff',async()=>{
+    const g=await sample();
+    async function enter(to){
+        const way=option(g.state(),to);
+        assert.ok(way && !way.disabled,to);
+        const before=g.state().clock.minute;
+        await say(g,'I '+way.say+'.',{type:'go',to});
+        await g.reply('You enter '+g.state().places[to].name+'.',{expected:{1:{arrived:true,at:to,with:null}},deltas:[]});
+        const s=foldChat(JSON.parse(JSON.stringify(g.chat))).state;
+        assert.equal(s.scene.at,to);
+        assert.equal(s.clock.minute-before,way.minutes);
+        return s;
+    }
+    const town=await enter('loc.alderwatch');
+    assert.deepEqual(tradePartners(town),[]);
+    const id=k=>Object.values(town.places).find(p=>p.directoryEntry && fixedAddress(town,p.id)?.role===k && fixedAddress(town,p.id).primary)?.id;
+    const sellers=[];
+    for(const [role,trade] of Object.entries({smith:'smith',herbs:'herbs',game:'smith',arcane:'arcane',goods:'goods'})){
+        const s=await enter(id(role));
+        const people=tradePartners(s);
+        const seller=people.find(who=>tradeOf(s,who,c)===trade);
+        assert.ok(seller,role);
+        assert.ok(counterOffers(s,c,seller).some(o=>!o.bid && o.lines.length),role);
+        if(role==='game')assert.ok(people.some(who=>tradeOf(s,who,c)==='loot'));
+        sellers.push(seller);
+    }
+    assert.equal(new Set(sellers).size,5);
+    assert.deepEqual(tradePartners(await enter(id('smith'))),[sellers[0]]);
 });

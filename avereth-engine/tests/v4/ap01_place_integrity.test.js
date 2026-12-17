@@ -45,7 +45,7 @@ async function onStreet() {
 test('AP-01 generic town words name the one fitting atlas place; anything else is no canonical place', () => {
     const s = { places: { 'loc.alderwatch': { id: 'loc.alderwatch', kind: 'settlement', name: 'Alderwatch', by: 'content', realm: 'realm.valedorn_crown', atlas: 'town.alderwatch' } } };
     const at = (name, kind) => genericAddress(s, { name, kind }, 'loc.alderwatch')?.name;
-    assert.equal(at('the market district', 'district'), 'West Bell', 'the one ward that holds the market (Apple Ring)');
+    assert.equal(at('the market district', 'district'), 'Market District · West Bell', 'the one ward that holds the market (Apple Ring)');
     assert.equal(at('the market', 'site'), 'Apple Ring');
     assert.equal(at("the smith's shop", 'site'), 'Red Nails');
     assert.equal(at('the smithy', 'site'), 'Red Nails');
@@ -56,11 +56,11 @@ test('AP-01 generic town words name the one fitting atlas place; anything else i
 
 test('AP-01 U34-01: his way to the market district ends in the ward that holds the market, not silently in the hall', async () => {
     const { g } = await registered({ board: null });
-    const verify = directoryArrival(g, 'West Bell');
+    const verify = directoryArrival(g, 'Market District · West Bell');
     await say(g, 'I leave looking for the market district', { type: 'go', to: { new: 'the market district' }, quote: 'leave looking for the market district' });
     await g.reply('Alaric leaves the hall and walks down to the market district, where shops and an inn line the square.', PLACE({ name: 'the market district', kind: 'district', parent: 'loc.alderwatch' }));
     assert.equal(here(g).atlas, 'town.alderwatch.0');
-    assert.equal(here(g).name, 'West Bell');
+    assert.equal(here(g).name, 'Market District · West Bell');
     assert.deepEqual(snaps(g), []);
     assert.ok(!(recOf(g).system || []).some((l) => l.startsWith('PLACE NOT BOOKED')));
     verify();

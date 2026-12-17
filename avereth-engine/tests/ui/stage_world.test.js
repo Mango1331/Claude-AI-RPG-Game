@@ -18,7 +18,7 @@ const book = state => projectAtlas(state,content,stock);
 test('Atlas · all published pages have a real background, valid path and no demonstration entries', () => {
     const images = new Set(readdirSync(plates).filter(n=>n.endsWith('.webp')));
     assert.equal(images.size,221);
-    const count = t => stock.all.filter(o=>o.t===t).length;
+    const count = t => stock.all.filter(o=>o.t===t && !o.added).length;
     assert.deepEqual(['realm','scene','wild','city','village','ward','service','guest'].map(count),[7,98,392,42,65,132,578,0]);
     assert.equal(Object.keys(stock.db).length,stock.all.length);
     for(const o of stock.all){

@@ -1,26 +1,27 @@
 // The prepared public directory is a set of addresses. No occupants, offers,
 // stocks, discoveries or visits are generated here. Keep the original hall id.
-import {directory} from './routes_data.js';
+import {facilities} from './towns.js';
 import {atlasChildren, fixedAddress} from './geography.js';
 import {hallOfSettlement, settlementOf} from './domain.js';
 
-const publicSymbols=new Set(['guild','inn','temple','chapel','market','forge','jewel']);
-const publicDoor=r=>r.type==='service' && (directory.has(r.id) || publicSymbols.has(r.detail) ||
-    r.detail==='ward' && /Apotheke|Alchemie|Heilkundige/i.test(r.description));
+const publicDoor=r=>r.type==='service' && !!r.role;
 
 export function cityDirectory(s,to){
     const town=settlementOf(s,to);
     if(!town || to===town+'.verge' || s.places[town].directory)return [];
     const city=fixedAddress(s,town);
-    if(city?.type!=='city')return [];
+    if(!['city','village'].includes(city?.type))return [];
     const book=[],known=Object.values(s.places);
     const hall=hallOfSettlement(s,town);
     const add=(row,parent)=>{
-        const guild=row.detail==='guild';
+        const guild=row.role==='guild';
+        const trade=facilities[row.role]?.[2];
+        const tags=guild?['guild_hall']:trade?['trade:'+trade]:[];
         const old=(guild && s.places[hall]) || known.find(p=>p.atlas===row.id);
         if(old){
             if(old.known==='false')return;
             const set={atlas:row.id};
+            if(tags.length)set.tags=[...new Set([...(old.tags||[]),...tags])];
             if(old.id===to && !old.visited){
                 set.known='visited';
                 set.visited={turn:s.turn,minute:s.clock.minute};
@@ -33,7 +34,7 @@ export function cityDirectory(s,to){
         const id=guild?town+'.guild_hall':'loc.'+row.id;
         if(s.places[id])return;
         const place={id,atlas:row.id,name:row.name,kind:row.kind,parent,realm:s.places[town].realm,
-            tags:guild?['guild_hall']:[],by:'content',known:'reported',directoryEntry:true,reports:[]};
+            tags,by:'content',known:'reported',directoryEntry:true,reports:[]};
         book.push({t:'place.created',d:{place}});
         return id;
     };

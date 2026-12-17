@@ -63,6 +63,7 @@ import { setIntentEvents, endIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
 import { ankaufGold, marketOf } from './counter.js';
+import { staffCounter } from './shop_staff.js';
 import { wareKey, freeObjectId, itemTraits, itemProfile, priceAudit, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile, standardGearFields, priceOf, tableKey } from './items.js';
 import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
@@ -3340,6 +3341,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // .286 (GPT-OPT-05, C2-s286 T132): what follows is the engine's own turn end (perception, his introduction, the episode
     // memory of the reply), never a write of the reply's last delta (a leave does not write memory: Decision Ownership)
     step = { kind: 'engine' };
+    if (cPath && (events.some(e=>e.t==='scene.moved' && e.d.at===s.scene.at) ||
+        auth.gos?.some(g=>g.booked && g.to===s.scene.at))) staffCounter(s,content,emit);
     if (cPath) foesTogether(); // User30 .289 (A2, C30-08)
     perceive();
     selfIntro(s, emit, content.start.pc.full_name);

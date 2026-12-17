@@ -114,7 +114,7 @@ function knownShops(state, town, trade) {
         if (p.id === town || settlementOf(state, p.id) !== town || !['site', 'interior', 'district'].includes(p.kind)) continue;
         const keepers = Object.values(state.entities || {}).filter((e) => e.kind === 'npc' && e.status !== 'dead' && whereIs(state, e) === p.id);
         const work = keepers.flatMap((e) => workOf(state, e));
-        if (re.test(normText(p.name)) || work.some((w) => re.test(normText(w)))) out.push({ id: p.id, name: p.name, who: work.find((w) => re.test(normText(w))) || null });
+        if (p.tags?.includes('trade:'+trade.key) || re.test(normText(p.name)) || work.some((w) => re.test(normText(w)))) out.push({ id: p.id, name: p.name, who: work.find((w) => re.test(normText(w))) || null });
     }
     return out;
 }
@@ -128,6 +128,8 @@ export function placeTrade(state, content, place) {
     const c = cfg(content);
     const p = state.places?.[place];
     if (!c || !p) return null;
+    const tagged = c.trades.find(t=>p.tags?.includes('trade:'+t.key));
+    if (tagged) return tagged.key;
     const keepers = Object.values(state.entities || {}).filter((e) => e.kind === 'npc' && e.status !== 'dead' && whereIs(state, e) === place);
     const work = keepers.flatMap((e) => workOf(state, e));
     for (const w of work) { const t = c.trades.find((tr) => wordsRe(tr.words).test(normText(w))); if (t) return t.key; }

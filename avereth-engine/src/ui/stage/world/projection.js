@@ -1,5 +1,6 @@
 // Read-only join of the published sheets with the existing place/quest book.
 // Nothing here is an engine destination. Never write these ids into the fold.
+import { citySheets } from './city.js';
 import { atlasModel, activeAtlasQuests } from '../atlas-model.js';
 import { settlementVisited } from '../../../v4/settlement.js';
 
@@ -12,7 +13,7 @@ const maps = ['world', 'realm', ...towns, ...areas, 'ward'];
 
 // Static only. No chat, discoveries, flags or choices in the shared index.
 export function indexSheets(world, blocks) {
-    const all = [...world, ...blocks.flatMap(b => b.items)];
+    const all = citySheets([...world, ...blocks.flatMap(b => b.items)]);
     const db = Object.fromEntries(all.map(o => [o.id, o]));
     const paths = new Map(), children = {}, names = new Map();
     function chain(id) {
@@ -25,6 +26,10 @@ export function indexSheets(world, blocks) {
         const key = name(o.n);
         if (!names.has(key)) names.set(key, []);
         names.get(key).push(o);
+        if (o.alias && name(o.alias)!==key) {
+            if (!names.has(name(o.alias))) names.set(name(o.alias),[]);
+            names.get(name(o.alias)).push(o);
+        }
         chain(o.id);
     }
     const countries = world.filter(o => o.realm);
@@ -61,7 +66,8 @@ import {knownRisk,navigationAddress} from '../../../v4/geography.js';
 
 export function projectAtlas(state, content, index) {
     const active = activeAtlasQuests(state, content);
-    const {entries, here, blocked} = atlasModel(state, content, active);
+    const book = atlasModel(state, content, active);
+    const {entries, here, blocked} = book;
     const {lands, names, chain:fixed} = index;
     const db = Object.create(null), children = {}, links = new Map(), reverse = new Map();
     const seen = new Set(), visited = new Set(), resolving = new Set();
@@ -203,7 +209,7 @@ export function projectAtlas(state, content, index) {
         function add(id, type, route, place) {
             if (!db[id] || used.has(id)) return;
             used.add(id);
-            jobs.push({place:place||reverse.get(id),n:q.title, type, symbol:route?'route':'quest', target:id, route, text:route?.text || db[id].sub || ''});
+            jobs.push({quest:q.id,place:place||reverse.get(id),n:q.title, type, symbol:route?'route':'quest', target:id, route, text:route?.text || db[id].sub || ''});
         }
         if (q.hall) add(links.get(q.hall), 'Abgabe',null,q.hall);
         if (q.turnIn?.ok || q.hall) continue;
@@ -230,7 +236,7 @@ export function projectAtlas(state, content, index) {
     // Keep the outside area for the page hierarchy. On the sheet itself,
     // the town marker is a better gate anchor than the area's centroid.
     const pin=verge && db[verge]?.landscape===current?verge:current;
-    return {db, entries, children, jobs, links, reverse, blocked, pin, chain, isMap, targets, project, visited,
+    return {...book, db, entries, children, jobs, links, reverse, blocked, pin, chain, isMap, targets, project, visited,
         at:db[current] ? current : null, coarse:!!here && !links.has(here), here, location:entries.get(here)?.name};
 }
 

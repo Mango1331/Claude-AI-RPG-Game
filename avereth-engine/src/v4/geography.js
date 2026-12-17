@@ -1,5 +1,6 @@
 // Read-only address book. No campaign, knowledge, travel, shop or spawn state.
 import {normText} from '../util.js';
+import {planTowns, facilities} from './towns.js';
 import {geography} from './geography_data.js';
 
 export const atlasPlaces = new Map(), atlasChildren = new Map();
@@ -13,9 +14,13 @@ function index(map,k,value) {
 for (const [id,name,type,up,detail,description,animals,family,risk,biome,direction] of geography) {
     const row = {id,name,type,up,detail,description,animals,family,risk,biome,direction,kind:kinds[type] || 'site'};
     atlasPlaces.set(id,row);
-    index(names,key(name),row);
-    index(atlasChildren,up,row);
-    if (type === 'realm') countries.set(detail,row);
+}
+planTowns(atlasPlaces);
+for (const row of atlasPlaces.values()) {
+    index(names,key(row.name),row);
+    if(row.alias) index(names,key(row.alias),row);
+    index(atlasChildren,row.up,row);
+    if (row.type === 'realm') countries.set(row.detail,row);
 }
 export function parentOf(row,kind) {
     for (;row;row=atlasPlaces.get(row.up)) if (row.kind===kind) return row;
@@ -95,12 +100,21 @@ export function genericAddress(s,n,parent) {
     const town=parentOf(surroundings(s,parent),'settlement');
     if (!town || !n?.name) return;
     const words=normText(n.name).replace(/[’']s\b|s[’']/g,'').replace(/[’'.,]/g,' ').split(/\s+/).filter(w=>w && !/^(?:the|a|an|local|town|towns|city)$/.test(w));
+    const streets=atlasChildren.get(town.id)||[];
+    const all=streets.concat(streets.flatMap(r=>atlasChildren.get(r.id)||[]));
+    const phrase=words.join(' ');
+    if (n.kind==='district' || n.kind==='region') {
+        const f=phrase.replace(/ (?:district|quarter|ward)$/, '');
+        const hit=only(streets.filter(r=>r.functions?.some(k=>key(k)===f)));
+        if (hit && f!==phrase) return hit;
+    } else if (['site','interior'].includes(n.kind)) {
+        const door=only(all.filter(r=>r.primary && key(facilities[r.role][0])===phrase));
+        if (door) return door;
+    }
     const core=words.filter(w=>!placeWords.test(w));
     if (core.length!==1) return;
     const kind=serviceWords.find(([re])=>re.test(core[0]))?.[1];
     if (!kind) return;
-    const streets=atlasChildren.get(town.id)||[];
-    const all=streets.concat(streets.flatMap(r=>atlasChildren.get(r.id)||[]));
     const services=all.filter(r=>r.type==='service' && serviceTypes[kind].includes(r.detail));
     if (n.kind==='district' || wardWords.test(normText(n.name))) {
         const wards=[...new Set(services.map(r=>r.up))].map(id=>atlasPlaces.get(id)).filter(r=>r?.type==='ward');

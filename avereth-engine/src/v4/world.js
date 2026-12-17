@@ -3845,7 +3845,9 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 name: d.name ?? null, role: d.role ?? null, desc: d.desc || [], present: !away, at: away ? d.away?.where ?? null : null, home: d.home ?? null,
                 armed: d.armed ?? null, individual_rank: d.individual_rank ?? null, threat: d.threat ?? null, relevant: d.relevant ?? null, unseen: d.unseen ?? null,
                 ...(Number.isInteger(d.count) && d.count > 1 ? { count: d.count } : {}), ...(d.more === true ? { more: true } : {}), // (User30 .289 A2: a group of adversaries)
-                ...(d.snapped ? { snapped: d.snapped } : {}) }];
+                ...(d.snapped ? { snapped: d.snapped } : {}),
+                // Handel Stufe 1.1: das gemeldete Gewerbe reist mit der neuen Person (sonst erreicht es die Anlage nie)
+                ...(typeof d.trade === 'string' ? { trade: d.trade } : {}) }];
         }
         for (const k of [d.ref, d.id, d.name]) if (typeof k === 'string' && k.trim()) refs.set(normText(k), id);
         const out = [];

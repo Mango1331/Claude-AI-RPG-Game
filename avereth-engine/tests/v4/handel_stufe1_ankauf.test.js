@@ -8,6 +8,7 @@ import { applyEvent } from '../../src/state.js';
 import { counterOffers } from '../../src/trade_input.js';
 import { tradeOf, ankaufGold } from '../../src/v4/counter.js';
 import { resolveCommands } from '../../src/v4/commands.js';
+import { applyWorld } from '../../src/v4/world.js';
 import { shopChat, party } from './counter_fixture.js';
 import { loadProductContent } from '../helpers.js';
 
@@ -35,6 +36,18 @@ test('Handel 1.1: tradeOf reads the typed trade first, then the Guild clerk, the
     const shop = fold(shopChat(content, 'alchemist'));
     assert.equal(tradeOf(shop, party, content), 'herbs');
     assert.equal(tradeOf(fold(shopChat(content, 'guard')), party, content), null);
+});
+
+test('Handel 1.1 (Nachtrag aus dem §8-Vergleich V3): the trade a reply reports for a new person reaches her record through the extractor line', () => {
+    const s = fold(shopChat(content, 'alchemist'));
+    // a role no pattern reads as a trade: only the reported field can make her a herb seller
+    const line = { seq: 1, type: 'person', ref: 'npc.mira_apothecary', name: 'Mira', role: 'washerwoman', trade: 'herbs', here: true, desc: ['grey braid'] };
+    const r = applyWorld(structuredClone(s), content, { scene: s.scene.at, expected: {}, deltas: [line] }, { msg: 99, prose: 'Mira, the old washerwoman, sells herbs from a basket.' });
+    const t = structuredClone(s);
+    for (const e of r.events) applyEvent(t, e);
+    const mira = Object.values(t.entities).find((e) => e.name === 'Mira');
+    assert.equal(mira?.trade, 'herbs');
+    assert.equal(tradeOf(t, mira.id, content), 'herbs');
 });
 
 test('Handel 1.5 / L61, T88: the Guild clerk buys monster resources at the counter at 75 %, nothing else', () => {

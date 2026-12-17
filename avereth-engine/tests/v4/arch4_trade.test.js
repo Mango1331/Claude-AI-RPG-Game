@@ -252,7 +252,7 @@ test('(7) Zimmer in diesem Zug gebucht: der Schlaf läuft im Zimmer, in beiden R
         if (order === 'pay, then sleep') await say(g, 'I pay for the room and sleep until morning.', PAY_ROOM(g, 1, 'I pay for the room'), SLEEP({ seq: 2 }));
         else await say(g, 'I sleep until morning in the room; here are the 4 gold for it.', SLEEP({ seq: 1, quote: 'I sleep until morning in the room' }), PAY_ROOM(g, 2, 'here are the 4 gold for it'));
         const byStep = Object.fromEntries(steps(g).map((x) => [x[1], x.slice(2)]));
-        assert.deepEqual(byStep, { 'offer.accept': ['resolved', null], activity: ['resolved', null] }, order);
+        assert.deepEqual(byStep, { trade: ['resolved', null], activity: ['resolved', null] }, order); // Handel Stufe 3: offer.accept → trade
         assert.equal(coinOf(g), coin - 4, order);
         assert.equal(nights(g), 1, order);
         assert.equal(g.state().lodging?.at, g.state().scene.at, `${order}: the night is his here (lodging status)`);
@@ -260,25 +260,26 @@ test('(7) Zimmer in diesem Zug gebucht: der Schlaf läuft im Zimmer, in beiden R
     }
 });
 
-test('(7) Zahlung bleibt bedingt: der Schlaf einmal NOT DONE (beide Reihenfolgen), danach die nächste Wahl; ein gebuchtes Zimmer wartet nicht mehr', async () => {
+// Handel Stufe 3 (R5): his room "if it's no more than 6 gold" with no price named yet is a request (no purchase in advance); the
+// sleep in that room is NOT DONE once; the price the reply names books nothing – his next message takes the room and sleeps.
+// Formerly the bounded buy was booked by the reply (the night not with it).
+test('(7) Stufe 3: ohne Preis eine Anfrage, der Schlaf einmal NOT DONE; der genannte Preis bucht nichts, seine nächste Nachricht nimmt das Zimmer und schläft', async () => {
     for (const order of ['pay, then sleep', 'sleep, then pay']) {
         const g = await atInn(null);
         const coin = coinOf(g), minute = g.state().clock.minute;
         if (order === 'pay, then sleep') await say(g, "I'll take a room if it's no more than 6 gold, then sleep till morning.", IF_ROOM(1, "I'll take a room if it's no more than 6 gold"), SLEEP({ seq: 2, quote: 'then sleep till morning' }));
         else await say(g, "I sleep till morning in a room; I'll take one if it's no more than 6 gold.", SLEEP({ seq: 1, quote: 'I sleep till morning in a room' }), IF_ROOM(2, "I'll take one if it's no more than 6 gold"));
         const byStep = Object.fromEntries(steps(g).map((x) => [x[1], x.slice(2)]));
-        assert.deepEqual(byStep, { buy: ['conditional', null], activity: ['refused', 'room not booked'] }, order);
-        assert.ok(outcomeOf(g).actions.some((x) => /NOT DONE — "[^"]+": he would sleep in the room or bed of step \d, and it is not his yet: its price is still to be named, nothing is paid for it yet\. He does not sleep in this reply/.test(x)), order);
+        assert.equal(byStep.trade[0], 'pending', order);
+        assert.equal(byStep.activity[0], 'refused', order);
         assert.equal(g.state().clock.minute, minute, `${order}: no night passes`);
-        // the price named within his limit books the room after the reply, not the night (no silent sleep)
-        await g.reply('"4 gold," the innkeeper says, and he counts it out.', { expected: {}, deltas: [ROOM(4, 'npc.keeper', 1, '4 gold')] });
-        assert.equal(coinOf(g), coin - 4, order);
+        await g.reply('"4 gold," the innkeeper says.', { expected: {}, deltas: [ROOM(4, 'npc.keeper', 1, '4 gold')] });
+        assert.equal(coinOf(g), coin, `${order}: the reply books nothing (R5)`);
+        assert.equal(nights(g), 0, order);
+        await say(g, 'I pay for the room and sleep until morning.', PAY_ROOM(g, 1, 'I pay for the room'), SLEEP({ seq: 2 }));
+        assert.deepEqual(steps(g).find((x) => x[1] === 'activity').slice(2), ['resolved', null], order);
+        assert.equal(coinOf(g), coin - 4, `${order}: paid once`);
         assert.equal(nights(g), 1, order);
-        assert.ok(g.state().clock.minute < minute + 600, `${order}: the night was not booked with it`);
-        // W-zeit-schlaf-zimmer: his next message pays again (told again) and sleeps – the room is his: he sleeps, pays nothing more
-        await say(g, 'I pay for the room and sleep until morning.', { seq: 1, type: 'pay', to: 'npc.keeper', amount_gold: null, for: 'the room', quote: 'I pay for the room' }, SLEEP({ seq: 2 }));
-        assert.deepEqual(steps(g).find((x) => x[1] === 'activity').slice(2), ['resolved', null], `${order}: until Arch-P4 refused as 'room not booked' turn after turn`);
-        assert.equal(coinOf(g), coin - 4, `${order}: no second payment`);
         assert.ok(g.state().clock.minute > minute + 600, `${order}: the night passes`);
     }
 });

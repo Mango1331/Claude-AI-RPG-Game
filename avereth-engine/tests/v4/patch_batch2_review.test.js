@@ -62,21 +62,8 @@ test('Batch2 review A: different present buyers retain their own bids for the sa
     assert.deepEqual(replay, r.state);
 });
 
-for (const repair of ['', '{invalid json', null]) test(`Batch2 review B: pure initial trade conflict survives ${repair === null ? 'failed' : repair ? 'malformed' : 'empty'} repair`, async () => {
-    const x = fixtures['005_123'];
-    const ctx = planContext(x.state, content, buildCatalog(x.state, content, { c: true }));
-    const first = x.plan[1];
-    assert.equal(parsePlan(first, content.commandVocab, ctx, x.player).tradeConflict, true);
-    let calls = 0;
-    const p = await planMessage(async () => {
-        if (++calls === 1) return first;
-        if (repair === null) throw new Error('HTTP 401');
-        return repair;
-    }, content, ctx, x.player);
-    assert.equal(calls, 2);
-    assert.equal(p.failed, false);
-    assert.deepEqual(p.commands.map(c => c.type), ['clarify']);
-});
+// Handel Stufe 3: Tests 'Batch2 review B: pure initial trade conflict survives empty/malformed/failed repair' entfernt – den
+// Planner-Handelskonflikt (tradeConflict über agreed_gold/Gegenüberworte) gibt es im cmd-2.0-Vertrag nicht mehr
 
 test('Batch2 review B: malformed/mixed first plans do not become a harmless trade conflict', async () => {
     const x = fixtures['005_123'];

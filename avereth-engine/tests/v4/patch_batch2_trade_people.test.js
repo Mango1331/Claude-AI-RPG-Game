@@ -50,11 +50,7 @@ test('Batch2 corrected bids sell the original tooth once; a genuine purchase is 
  const buy=clone(x);buy.state.decisions=[];assert.ok(run(buy).events.some(e=>e.t==='offer.created'));
 });
 
-test('Batch2 T123 original two Planner answers produce a playable clarification with no commands booked',async()=>{
- const x=f['005_123'], ctx=planContext(x.state,content,buildCatalog(x.state,content,{c:true}));let calls=0;
- const p=await planMessage(async()=>x.plan[calls++]||'',content,ctx,x.player);
- assert.equal(p.failed,false);assert.equal(p.commands.length,1);assert.equal(p.commands[0].type,'clarify');assert.equal(calls,2);
-});
+// Handel Stufe 3: Test "Batch2 T123 original two Planner answers produce a playable clarification with no commands booked" entfernt – Planner-Handelskonflikt (tradeConflict) entfällt mit cmd-2.0
 
 for(const key of ['004_24','005_26']) test(`Batch2 ${key}: original reintroduction requests repair, explicit arrival preserves identity and history`,()=>{
  const x=clone(f[key]), p=parsed(x);assert.equal(p.valid,true);assert.deepEqual(p.issues, []);

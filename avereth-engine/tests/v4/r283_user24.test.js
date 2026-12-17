@@ -26,6 +26,7 @@ import { buildCatalog } from '../../src/v4/catalog.js';
 import { planContext, plannerUser, RELATION_RULE } from '../../src/v4/planner.js';
 import { carriedObjects } from '../../src/v4/trade.js';
 import { tradeDraft, localOffers, offerRows } from '../../src/trade_input.js';
+import { tradeText } from '../../tools/replay/contract_s3.mjs'; // Handel Stufe 3: archived plans of the old trade contract translated
 
 const content = await loadProductContent();
 const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user24_originals.json.gz', import.meta.url))));
@@ -276,8 +277,11 @@ test('H1 M59 purchase in the chat: the archived planner answers and the M60 extr
     const base = structuredClone(chat.slice(0, 60));
     delete base[59].extra.avereth;
     const calls = []; let i = 0;
-    await prepareGenerationAsync(base, content, { llm: async (req) => { calls.push(req.purpose); return raws[i++]; } });
-    assert.deepEqual(calls, ['plan', 'plan_repair']);
+    const before = foldChat(base.slice(0, 59)).state;
+    await prepareGenerationAsync(base, content, { llm: async (req) => { calls.push(req.purpose); return tradeText(raws[i++], before, content); } });
+    // Handel Stufe 3: the archived first plan, translated, names the BOOK line (no repair); the purchase is booked with his
+    // message and the M60 reply adds no second debit (R5)
+    assert.equal(calls[0], 'plan');
     const c = [...base, structuredClone(chat[60])];
     delete c[60].extra.avereth; delete c[60].extra.display_text;
     processReplyAny(c, 60, content);

@@ -90,7 +90,7 @@ export function scripted(answers, where = '', map = null) {
         // (tools/extract_adapter.mjs; no engine path); JSON Lines and any other text pass unchanged
         return role(purpose) === 'extract' ? toJsonLines(text) : map ? map(text, purpose) : text;
     };
-    return { llm, asked, left: () => queue.length };
+    return { llm, asked, left: () => queue.length, rest: () => queue.map((x) => x.purpose) };
 }
 
 const PLAN = (commands) => ({ purpose: 'plan', content: JSON.stringify({ commands }) });
@@ -116,7 +116,8 @@ export async function playTurn(chat, player, reply, { plan = null, extract = nul
     const p = scripted(plan ?? archivedAnswers(typeof player === 'string' ? out[u] : player), `M${u}`,
         before ? (text, purpose) => (/^(?:plan|interpret)/.test(purpose) ? tradeText(text, before, content) : text) : null);
     const prep = await prepareGenerationAsync(out, content, { type: 'normal', llm: p.llm });
-    assert.equal(p.left(), 0, `movement chain: unused planner answers at M${u}`);
+    // Handel Stufe 3: a plan the old engine had repaired can be valid translated; its repair answer is left over then
+    assert.equal(p.rest().filter((x) => !(before && /_repair$/.test(x))).length, 0, `movement chain: unused planner answers at M${u}`);
     const x = out.length;
     out.push(typeof reply === 'string' ? { name: 'Avereth Engine Test v4', is_user: false, is_system: false, send_date: '', mes: reply, extra: {} } : bare(reply));
     processReplyAny(out, x, content, {});

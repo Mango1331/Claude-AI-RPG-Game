@@ -72,15 +72,12 @@ test('Nr. 19: after part of a lot was bought the planner\'s and the extractor\'s
         assert.deepEqual([l.qty, l.price_gold, l.sold], [3, 9, 2], who);
     }
 
-    // the planner's check of his acceptance prices the rest as the booking boundary does
     const accept = (more) => ({ seq: 1, type: 'offer.accept', offer: o.id, lines: [oil.id], qty: null, party_words: null, agreed_gold: null, price_evidence: null, ...more });
     const last = 'I take the last bottle for 3 gold.';
-    const p = plan(s, last, accept({ quote: last, agreed_gold: 3, price_evidence: TOTAL('3 gold') }));
-    assert.deepEqual([p.errors, p.commands?.[0]?.agreed_gold], [[], 3], (p.errors || []).join('; '));
-    // a price that is not the rest's stays a question (the check itself is unchanged)
+    // Handel Stufe 3: the planner's agreed_gold check is gone with the field (cmd-2.0); consentOf prices the rest as the
+    // booking does – "for 9 gold" on the 3 gold rest is its price tag (Z6), nothing is booked
     const nine = 'I take the last bottle for 9 gold.';
-    const q = plan(s, nine, accept({ quote: nine, agreed_gold: 9, price_evidence: TOTAL('9 gold') }));
-    assert.ok((q.errors || []).some((e) => /agreed price 9 gold differs from this offer's 3 gold/.test(e)), (q.errors || []).join('; '));
+    assert.deepEqual(paid(turn(structuredClone(s), nine, [accept({ quote: nine })])), []);
     // the booking: the one bottle left for three copper; the lot is bought up and leaves the catalog's open positions
     const r = turn(s, last, [accept({ quote: last, agreed_gold: 3, price_evidence: TOTAL('3 gold') })]);
     assert.deepEqual(paid(r), [-3]);

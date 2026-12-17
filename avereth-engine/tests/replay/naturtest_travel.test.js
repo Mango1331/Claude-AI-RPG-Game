@@ -123,7 +123,7 @@ const ROAD19 = { seq: 2, type: 'go', to: { new: 'the Ashbridge road' }, needs: 1
 
 test('T6 M-51-T1 #19: the paid passage is the payment and his way (offer.accept + go with needs): he pays two gold once and is poled up to the Ashbridge road (K14: paid, stayed at the ford)', async () => {
     const original = await replayTurn(E, 'M-51-T1', 19);
-    assert.deepEqual(outcome(original).resolutions.map((x) => x.type), ['offer.accept'], 'the recorded plan had no way');
+    assert.deepEqual(outcome(original).resolutions.map((x) => x.type), ['trade'], 'the recorded plan had no way'); // Handel Stufe 3: offer.accept → trade
     assert.equal(original.after.scene.at, original.before.scene.at);
     const r = await replayTurn(E, 'M-51-T1', 19, { answers: plan([ACCEPT19(), ROAD19]) });
     assert.deepEqual(r.errors, []);
@@ -148,12 +148,16 @@ test('T6 counter-cases: no valid payment, no way – too little coin refuses bot
     const chat = structuredClone(run.messages);
     chat[userIndex(run, 19) - 1].extra.avereth.events.push({ t: 'coin.changed', d: { id: 'pc', value: 1, delta: -27, why: 'test: a purse of one gold' } });
     const poor = await replayTurn(E, 'M-51-T1', 19, { reply: false, chat, answers: plan([ACCEPT19(), ROAD19]) });
-    assert.deepEqual(outcome(poor).resolutions.map((x) => [x.type, x.status, x.reason]), [['trade', 'refused', 'not enough coin'], ['go', 'refused', 'needs step 1']]);
+    // Handel Stufe 3: consentOf Z1 names the reason purse (formerly "not enough coin")
+    assert.deepEqual(outcome(poor).resolutions.map((x) => [x.type, x.status, x.reason]), [['trade', 'refused', 'purse'], ['go', 'refused', 'needs step 1']]);
     assert.equal(poor.after.scene.at, poor.before.scene.at);
     assert.equal(poor.after.entities.pc.sheet.gold, 1);
     const text = 'I agree to the crossing and pay the forty gold to the ferryman, asking him to pole me up to the Ashbridge road.';
     const odd = await replayTurn(E, 'M-51-T1', 19, { reply: false, text, answers: plan([ACCEPT19(40, 'pay the forty gold to the ferryman'), ROAD19]) });
-    assert.equal(odd.action, 'panels', 'the price differs from the offer: he is asked, nothing booked');
+    // Handel Stufe 3: no planner check of agreed_gold any more; consentOf gives the 2 gold crossing its price tag (Z6), the story
+    // goes on and the way waits for the payment (formerly a planner question panel)
+    assert.equal(odd.action, 'context');
+    assert.deepEqual(outcome(odd).resolutions.map((x) => [x.type, x.status]), [['trade', 'pending'], ['go', 'refused']]);
     assert.equal(odd.after.scene.at, odd.before.scene.at);
     assert.equal(odd.after.entities.pc.sheet.gold, odd.before.entities.pc.sheet.gold);
 });

@@ -1,0 +1,58 @@
+{
+  "status": "",
+  "commit": "2a3df80ae9e1019c907a3dc617579408de0c63a6",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "cancel": false,
+      "count": 0,
+      "counts": {
+        "documents": 1,
+        "nodes": 2147,
+        "jsEventListeners": 86
+      },
+      "animations": {
+        "avs-troupe": 120,
+        "live": 21
+      }
+    },
+    {
+      "cancel": false,
+      "count": 5,
+      "counts": {
+        "documents": 1,
+        "nodes": 5337,
+        "jsEventListeners": 106
+      },
+      "animations": {
+        "avs-troupe": 120,
+        "avs-combat": 210,
+        "live": 21
+      }
+    },
+    {
+      "cancel": true,
+      "count": 0,
+      "counts": {
+        "documents": 1,
+        "nodes": 1133,
+        "jsEventListeners": 80
+      },
+      "animations": {
+        "live": 21
+      }
+    },
+    {
+      "cancel": true,
+      "count": 5,
+      "counts": {
+        "documents": 1,
+        "nodes": 1133,
+        "jsEventListeners": 78
+      },
+      "animations": {
+        "live": 21
+      }
+    }
+  ]
+}

@@ -1,0 +1,2838 @@
+{
+  "date": "2026-12-17T15:11:10.535Z",
+  "chromium": "156.0.8078.79",
+  "playwright": "1.62.1",
+  "node": "v24.22.1",
+  "executablePath": "/usr/bin/chromium",
+  "args": [
+    "--enable-unsafe-swiftshader",
+    "--use-gl=angle",
+    "--use-angle=swiftshader"
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "features": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled_force",
+    "raw_draw": "disabled_off_ok",
+    "skia_graphite": "disabled_off",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "disabled_software",
+    "vulkan": "disabled_off",
+    "webgl": "enabled",
+    "webgpu": "unavailable_software",
+    "webgpu_on_vk_via_gl_interop": "disabled_off",
+    "webnn": "disabled_off"
+  },
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "quota": "400000 100000",
+  "memory": "17179869184",
+  "runs": [
+    {
+      "driver": "canvas",
+      "pass": 1,
+      "readyMs": 3527.5,
+      "scenes": [
+        {
+          "n": 2,
+          "zoom": 1,
+          "visible": 2,
+          "minDraws": 2,
+          "maxDraws": 3,
+          "frames": 93,
+          "elapsedMs": 1616.7,
+          "fps": 57.52,
+          "over34": 0,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.4
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.3,
+            "max": 3.2
+          },
+          "mountMs": 0.4,
+          "twoFramesMs": 202.7,
+          "cpuPctOfOneCore": {
+            "browser": 2.45,
+            "GPU": 383.27,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.8,
+            "unzip.mojom.Unzipper": 0
+          },
+          "rssMiB": {
+            "browser": 129.92,
+            "GPU": 179.84,
+            "network.mojom.NetworkService": 61.76,
+            "storage.mojom.StorageService": 22.5,
+            "renderer": 229.97,
+            "unzip.mojom.Unzipper": 21.39
+          },
+          "heapMiB": 6.21,
+          "nodes": 14731
+        },
+        {
+          "n": 10,
+          "zoom": 1,
+          "visible": 10,
+          "minDraws": 10,
+          "maxDraws": 11,
+          "frames": 76,
+          "elapsedMs": 1616.6,
+          "fps": 47.01,
+          "over34": 4,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 50,
+            "max": 50
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.3,
+            "max": 1.7
+          },
+          "mountMs": 0.4,
+          "twoFramesMs": 34.9,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 382.97,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.74
+          },
+          "rssMiB": {
+            "browser": 129.84,
+            "GPU": 179.95,
+            "network.mojom.NetworkService": 61.76,
+            "storage.mojom.StorageService": 22.5,
+            "renderer": 230.32
+          },
+          "heapMiB": 6.49,
+          "nodes": 14738
+        },
+        {
+          "n": 30,
+          "zoom": 1,
+          "visible": 30,
+          "minDraws": 30,
+          "maxDraws": 31,
+          "frames": 70,
+          "elapsedMs": 1633.3,
+          "fps": 42.86,
+          "over34": 9,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 50,
+            "max": 50
+          },
+          "jsMs": {
+            "p50": 0.2,
+            "p95": 0.4,
+            "max": 1.3
+          },
+          "mountMs": 0.4,
+          "twoFramesMs": 33.4,
+          "cpuPctOfOneCore": {
+            "browser": 0.6,
+            "GPU": 391.43,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.07
+          },
+          "rssMiB": {
+            "browser": 129.9,
+            "GPU": 180.56,
+            "network.mojom.NetworkService": 61.78,
+            "storage.mojom.StorageService": 22.51,
+            "renderer": 228.73
+          },
+          "heapMiB": 7.01,
+          "nodes": 14745
+        },
+        {
+          "n": 100,
+          "zoom": 1,
+          "visible": 100,
+          "minDraws": 100,
+          "maxDraws": 102,
+          "frames": 58,
+          "elapsedMs": 1649.9,
+          "fps": 35.15,
+          "over34": 6,
+          "deltaMs": {
+            "p50": 33.3,
+            "p95": 50,
+            "max": 66.7
+          },
+          "jsMs": {
+            "p50": 0.2,
+            "p95": 0.6,
+            "max": 2.7
+          },
+          "mountMs": 0.6,
+          "twoFramesMs": 23,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 387.05,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 8.36
+          },
+          "rssMiB": {
+            "browser": 129.9,
+            "GPU": 181.46,
+            "network.mojom.NetworkService": 61.79,
+            "storage.mojom.StorageService": 22.51,
+            "renderer": 230.58
+          },
+          "heapMiB": 7.49,
+          "nodes": 14752
+        },
+        {
+          "n": 300,
+          "zoom": 1,
+          "visible": 300,
+          "minDraws": 301,
+          "maxDraws": 303,
+          "frames": 51,
+          "elapsedMs": 1633.3,
+          "fps": 31.23,
+          "over34": 10,
+          "deltaMs": {
+            "p50": 33.3,
+            "p95": 50.1,
+            "max": 83.3
+          },
+          "jsMs": {
+            "p50": 0.5,
+            "p95": 1.3,
+            "max": 1.8
+          },
+          "mountMs": 0.9,
+          "twoFramesMs": 23.4,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 388.22,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 10.3
+          },
+          "rssMiB": {
+            "browser": 129.9,
+            "GPU": 183.08,
+            "network.mojom.NetworkService": 61.79,
+            "storage.mojom.StorageService": 22.51,
+            "renderer": 237.44
+          },
+          "heapMiB": 8.45,
+          "nodes": 14759
+        },
+        {
+          "n": 600,
+          "zoom": 1,
+          "visible": 600,
+          "minDraws": 602,
+          "maxDraws": 604,
+          "frames": 48,
+          "elapsedMs": 1666.6,
+          "fps": 28.8,
+          "over34": 13,
+          "deltaMs": {
+            "p50": 33.4,
+            "p95": 50,
+            "max": 100
+          },
+          "jsMs": {
+            "p50": 1,
+            "p95": 1.4,
+            "max": 1.5
+          },
+          "mountMs": 2.1,
+          "twoFramesMs": 34.1,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 375.48,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 10.45
+          },
+          "rssMiB": {
+            "browser": 129.93,
+            "GPU": 188.79,
+            "network.mojom.NetworkService": 61.79,
+            "storage.mojom.StorageService": 22.51,
+            "renderer": 244.93
+          },
+          "heapMiB": 4.6,
+          "nodes": 14766
+        },
+        {
+          "n": 600,
+          "zoom": 2,
+          "visible": 286,
+          "minDraws": 288,
+          "maxDraws": 290,
+          "frames": 45,
+          "elapsedMs": 1633.2,
+          "fps": 27.55,
+          "over34": 14,
+          "deltaMs": {
+            "p50": 33.4,
+            "p95": 66.7,
+            "max": 83.3
+          },
+          "jsMs": {
+            "p50": 0.4,
+            "p95": 0.6,
+            "max": 0.7
+          },
+          "mountMs": 1.5,
+          "twoFramesMs": 29.1,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 385.49,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 6.61
+          },
+          "rssMiB": {
+            "browser": 129.93,
+            "GPU": 188.98,
+            "network.mojom.NetworkService": 61.79,
+            "storage.mojom.StorageService": 22.51,
+            "renderer": 246.8
+          },
+          "heapMiB": 4.75,
+          "nodes": 14780
+        }
+      ]
+    },
+    {
+      "driver": "gl",
+      "pass": 1,
+      "readyMs": 1816.5,
+      "scenes": [
+        {
+          "n": 2,
+          "zoom": 1,
+          "visible": 2,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 97,
+          "elapsedMs": 1616.6,
+          "fps": 60,
+          "over34": 0,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.2,
+            "max": 3.5
+          },
+          "mountMs": 0.2,
+          "twoFramesMs": 70.9,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 374.13,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.22
+          },
+          "rssMiB": {
+            "browser": 131.87,
+            "GPU": 214.64,
+            "network.mojom.NetworkService": 61.97,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 231.42
+          },
+          "heapMiB": 6.63,
+          "nodes": 14730
+        },
+        {
+          "n": 10,
+          "zoom": 1,
+          "visible": 10,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 92,
+          "elapsedMs": 1616.6,
+          "fps": 56.91,
+          "over34": 0,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 33.4
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.2,
+            "max": 0.9
+          },
+          "mountMs": 0.3,
+          "twoFramesMs": 34,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 380.71,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.11
+          },
+          "rssMiB": {
+            "browser": 131.87,
+            "GPU": 215.48,
+            "network.mojom.NetworkService": 61.97,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 232.59
+          },
+          "heapMiB": 6.92,
+          "nodes": 14737
+        },
+        {
+          "n": 30,
+          "zoom": 1,
+          "visible": 30,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 80,
+          "elapsedMs": 1616.6,
+          "fps": 49.49,
+          "over34": 0,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 33.5
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.2,
+            "max": 2.7
+          },
+          "mountMs": 0.6,
+          "twoFramesMs": 22.2,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 389.96,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 7.37
+          },
+          "rssMiB": {
+            "browser": 131.88,
+            "GPU": 215.64,
+            "network.mojom.NetworkService": 61.97,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 233.21
+          },
+          "heapMiB": 7.39,
+          "nodes": 14744
+        },
+        {
+          "n": 100,
+          "zoom": 1,
+          "visible": 100,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 60,
+          "elapsedMs": 1600,
+          "fps": 37.5,
+          "over34": 6,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 50,
+            "max": 50
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.3,
+            "max": 1.1
+          },
+          "mountMs": 0.4,
+          "twoFramesMs": 46.5,
+          "cpuPctOfOneCore": {
+            "browser": 1.23,
+            "GPU": 365.96,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 8.01
+          },
+          "rssMiB": {
+            "browser": 131.88,
+            "GPU": 215.8,
+            "network.mojom.NetworkService": 61.97,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 231.63
+          },
+          "heapMiB": 7.68,
+          "nodes": 14751
+        },
+        {
+          "n": 300,
+          "zoom": 1,
+          "visible": 300,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 38,
+          "elapsedMs": 1666.6,
+          "fps": 22.8,
+          "over34": 19,
+          "deltaMs": {
+            "p50": 33.4,
+            "p95": 66.7,
+            "max": 100
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.6,
+            "max": 5.1
+          },
+          "mountMs": 0.4,
+          "twoFramesMs": 34.1,
+          "cpuPctOfOneCore": {
+            "browser": 3.48,
+            "GPU": 373.07,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 8.11
+          },
+          "rssMiB": {
+            "browser": 132.29,
+            "GPU": 216.16,
+            "network.mojom.NetworkService": 61.98,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 235.12
+          },
+          "heapMiB": 8.04,
+          "nodes": 14758
+        },
+        {
+          "n": 600,
+          "zoom": 1,
+          "visible": 600,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 44,
+          "elapsedMs": 1616.6,
+          "fps": 27.22,
+          "over34": 14,
+          "deltaMs": {
+            "p50": 33.4,
+            "p95": 66.7,
+            "max": 83.4
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.4,
+            "max": 0.6
+          },
+          "mountMs": 0.8,
+          "twoFramesMs": 22,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 393.38,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 7.92
+          },
+          "rssMiB": {
+            "browser": 132.28,
+            "GPU": 216.21,
+            "network.mojom.NetworkService": 61.98,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 235.04
+          },
+          "heapMiB": 4.91,
+          "nodes": 14765
+        },
+        {
+          "n": 600,
+          "zoom": 2,
+          "visible": 286,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 53,
+          "elapsedMs": 1600,
+          "fps": 33.13,
+          "over34": 10,
+          "deltaMs": {
+            "p50": 33.3,
+            "p95": 50,
+            "max": 66.6
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.2,
+            "max": 0.7
+          },
+          "mountMs": 0.6,
+          "twoFramesMs": 34.4,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 395.81,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 6.02
+          },
+          "rssMiB": {
+            "browser": 132.27,
+            "GPU": 216.21,
+            "network.mojom.NetworkService": 61.98,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 235.64
+          },
+          "heapMiB": 5.05,
+          "nodes": 14779
+        }
+      ]
+    },
+    {
+      "driver": "svg",
+      "pass": 1,
+      "readyMs": 1131.9,
+      "scenes": [
+        {
+          "n": 2,
+          "zoom": 1,
+          "visible": 2,
+          "minDraws": 2,
+          "maxDraws": 3,
+          "frames": 15,
+          "elapsedMs": 1716.5,
+          "fps": 8.74,
+          "over34": 13,
+          "deltaMs": {
+            "p50": 133.3,
+            "p95": 150,
+            "max": 150
+          },
+          "jsMs": {
+            "p50": 0.2,
+            "p95": 0.5,
+            "max": 0.5
+          },
+          "mountMs": 0.4,
+          "twoFramesMs": 228.5,
+          "cpuPctOfOneCore": {
+            "browser": 0.58,
+            "GPU": 386.57,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 3.48
+          },
+          "rssMiB": {
+            "browser": 132.93,
+            "GPU": 172.83,
+            "network.mojom.NetworkService": 62,
+            "storage.mojom.StorageService": 22.6,
+            "renderer": 200.65
+          },
+          "heapMiB": 1.6,
+          "nodes": 640
+        },
+        {
+          "n": 10,
+          "zoom": 1,
+          "visible": 10,
+          "minDraws": 10,
+          "maxDraws": 11,
+          "frames": 8,
+          "elapsedMs": 1766.6,
+          "fps": 4.53,
+          "over34": 7,
+          "deltaMs": {
+            "p50": 249.9,
+            "p95": 316.7,
+            "max": 316.7
+          },
+          "jsMs": {
+            "p50": 0.6,
+            "p95": 1.3,
+            "max": 1.3
+          },
+          "mountMs": 8.4,
+          "twoFramesMs": 147.7,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 357.69,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 2.95
+          },
+          "rssMiB": {
+            "browser": 132.93,
+            "GPU": 191.2,
+            "network.mojom.NetworkService": 62,
+            "storage.mojom.StorageService": 22.6,
+            "renderer": 207.92
+          },
+          "heapMiB": 1.75,
+          "nodes": 2325
+        },
+        {
+          "n": 30,
+          "zoom": 1,
+          "visible": 30,
+          "minDraws": 30,
+          "maxDraws": 31,
+          "frames": 7,
+          "elapsedMs": 1883.3,
+          "fps": 3.72,
+          "over34": 5,
+          "deltaMs": {
+            "p50": 350,
+            "p95": 416.6,
+            "max": 416.6
+          },
+          "jsMs": {
+            "p50": 1.3,
+            "p95": 1.9,
+            "max": 1.9
+          },
+          "mountMs": 21.3,
+          "twoFramesMs": 237.2,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 347.27,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 4.75
+          },
+          "rssMiB": {
+            "browser": 132.93,
+            "GPU": 210.55,
+            "network.mojom.NetworkService": 62,
+            "storage.mojom.StorageService": 22.6,
+            "renderer": 223.6
+          },
+          "heapMiB": 2.04,
+          "nodes": 7239
+        },
+        {
+          "n": 100,
+          "zoom": 1,
+          "visible": 100,
+          "minDraws": 100,
+          "maxDraws": 101,
+          "frames": 5,
+          "elapsedMs": 2333.2,
+          "fps": 2.14,
+          "over34": 3,
+          "deltaMs": {
+            "p50": 716.6,
+            "p95": 816.6,
+            "max": 816.6
+          },
+          "jsMs": {
+            "p50": 1.9,
+            "p95": 4,
+            "max": 4
+          },
+          "mountMs": 57.9,
+          "twoFramesMs": 428.2,
+          "cpuPctOfOneCore": {
+            "browser": 0.43,
+            "GPU": 351.95,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 7.68
+          },
+          "rssMiB": {
+            "browser": 132.93,
+            "GPU": 206.53,
+            "network.mojom.NetworkService": 62,
+            "storage.mojom.StorageService": 22.6,
+            "renderer": 260.18
+          },
+          "heapMiB": 1.93,
+          "nodes": 23823
+        },
+        {
+          "n": 300,
+          "zoom": 1,
+          "visible": 300,
+          "minDraws": 302,
+          "maxDraws": 302,
+          "frames": 1,
+          "elapsedMs": 1800,
+          "fps": 0.56,
+          "over34": 1,
+          "deltaMs": {
+            "p50": 1800,
+            "p95": 1800,
+            "max": 1800
+          },
+          "jsMs": {
+            "p50": 0.2,
+            "p95": 0.2,
+            "max": 0.2
+          },
+          "mountMs": 174.5,
+          "twoFramesMs": 927.2,
+          "cpuPctOfOneCore": {
+            "browser": 0.55,
+            "GPU": 362.6,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 1.1
+          },
+          "rssMiB": {
+            "browser": 132.94,
+            "GPU": 270.86,
+            "network.mojom.NetworkService": 62,
+            "storage.mojom.StorageService": 22.6,
+            "renderer": 321.32
+          },
+          "heapMiB": 1.88,
+          "nodes": 54196
+        },
+        {
+          "n": 600,
+          "zoom": 1,
+          "visible": 600,
+          "minDraws": 603,
+          "maxDraws": 603,
+          "frames": 2,
+          "elapsedMs": 4399.8,
+          "fps": 0.45,
+          "over34": 2,
+          "deltaMs": {
+            "p50": 116.6,
+            "p95": 4283.2,
+            "max": 4283.2
+          },
+          "jsMs": {
+            "p50": 4.4,
+            "p95": 26.7,
+            "max": 26.7
+          },
+          "mountMs": 381.5,
+          "twoFramesMs": 1103,
+          "cpuPctOfOneCore": {
+            "browser": 0.25,
+            "GPU": 329.3,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.08
+          },
+          "rssMiB": {
+            "browser": 132.03,
+            "GPU": 377.23,
+            "network.mojom.NetworkService": 61.81,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 453.59
+          },
+          "heapMiB": 2.98,
+          "nodes": 108111
+        },
+        {
+          "n": 600,
+          "zoom": 2,
+          "visible": 286,
+          "minDraws": 289,
+          "maxDraws": 289,
+          "frames": 3,
+          "elapsedMs": 3083.2,
+          "fps": 0.97,
+          "over34": 3,
+          "deltaMs": {
+            "p50": 1499.9,
+            "p95": 1516.7,
+            "max": 1516.7
+          },
+          "jsMs": {
+            "p50": 3.6,
+            "p95": 15.4,
+            "max": 15.4
+          },
+          "mountMs": 193.5,
+          "twoFramesMs": 390.3,
+          "cpuPctOfOneCore": {
+            "browser": 0.32,
+            "GPU": 351.53,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.04
+          },
+          "rssMiB": {
+            "browser": 132.04,
+            "GPU": 326.95,
+            "network.mojom.NetworkService": 61.81,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 446.23
+          },
+          "heapMiB": 2.54,
+          "nodes": 118180
+        }
+      ]
+    },
+    {
+      "driver": "pixi",
+      "pass": 1,
+      "readyMs": 1833.5,
+      "scenes": [
+        {
+          "n": 2,
+          "zoom": 1,
+          "visible": 2,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 67,
+          "elapsedMs": 1600,
+          "fps": 41.88,
+          "over34": 5,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 50,
+            "max": 50
+          },
+          "jsMs": {
+            "p50": 0.2,
+            "p95": 0.6,
+            "max": 5.4
+          },
+          "mountMs": 0.5,
+          "twoFramesMs": 44,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 393.39,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 7.42
+          },
+          "rssMiB": {
+            "browser": 132.73,
+            "GPU": 364.86,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 239.47
+          },
+          "heapMiB": 9.82,
+          "nodes": 14734
+        },
+        {
+          "n": 10,
+          "zoom": 1,
+          "visible": 10,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 48,
+          "elapsedMs": 1616.6,
+          "fps": 29.69,
+          "over34": 12,
+          "deltaMs": {
+            "p50": 33.3,
+            "p95": 50.1,
+            "max": 66.7
+          },
+          "jsMs": {
+            "p50": 0.3,
+            "p95": 0.6,
+            "max": 3.8
+          },
+          "mountMs": 1,
+          "twoFramesMs": 37.5,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 392.74,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 7.35
+          },
+          "rssMiB": {
+            "browser": 132.09,
+            "GPU": 364.91,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 240.73
+          },
+          "heapMiB": 6.08,
+          "nodes": 14741
+        },
+        {
+          "n": 30,
+          "zoom": 1,
+          "visible": 30,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 42,
+          "elapsedMs": 1633.3,
+          "fps": 25.71,
+          "over34": 17,
+          "deltaMs": {
+            "p50": 33.4,
+            "p95": 66.7,
+            "max": 66.7
+          },
+          "jsMs": {
+            "p50": 0.3,
+            "p95": 0.5,
+            "max": 0.8
+          },
+          "mountMs": 1,
+          "twoFramesMs": 33.4,
+          "cpuPctOfOneCore": {
+            "browser": 0.59,
+            "GPU": 390.36,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 5.31
+          },
+          "rssMiB": {
+            "browser": 132.04,
+            "GPU": 364.84,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 241.06
+          },
+          "heapMiB": 6.7,
+          "nodes": 14748
+        },
+        {
+          "n": 100,
+          "zoom": 1,
+          "visible": 100,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 37,
+          "elapsedMs": 1616.6,
+          "fps": 22.89,
+          "over34": 18,
+          "deltaMs": {
+            "p50": 33.4,
+            "p95": 83.3,
+            "max": 83.4
+          },
+          "jsMs": {
+            "p50": 0.4,
+            "p95": 1.4,
+            "max": 5.6
+          },
+          "mountMs": 1.1,
+          "twoFramesMs": 33.4,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 394.23,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 7.32
+          },
+          "rssMiB": {
+            "browser": 132.04,
+            "GPU": 364.9,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 239.71
+          },
+          "heapMiB": 7.34,
+          "nodes": 14755
+        },
+        {
+          "n": 300,
+          "zoom": 1,
+          "visible": 300,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 28,
+          "elapsedMs": 1666.6,
+          "fps": 16.8,
+          "over34": 21,
+          "deltaMs": {
+            "p50": 50,
+            "p95": 116.8,
+            "max": 133.3
+          },
+          "jsMs": {
+            "p50": 0.4,
+            "p95": 1,
+            "max": 4.9
+          },
+          "mountMs": 2.4,
+          "twoFramesMs": 29.9,
+          "cpuPctOfOneCore": {
+            "browser": 0.59,
+            "GPU": 385.23,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 5.86
+          },
+          "rssMiB": {
+            "browser": 132.04,
+            "GPU": 364.67,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 243.89
+          },
+          "heapMiB": 8.32,
+          "nodes": 14762
+        },
+        {
+          "n": 600,
+          "zoom": 1,
+          "visible": 600,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 21,
+          "elapsedMs": 1649.9,
+          "fps": 12.73,
+          "over34": 18,
+          "deltaMs": {
+            "p50": 66.6,
+            "p95": 200,
+            "max": 200.1
+          },
+          "jsMs": {
+            "p50": 0.6,
+            "p95": 1.5,
+            "max": 1.5
+          },
+          "mountMs": 2.6,
+          "twoFramesMs": 33.5,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 385.97,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 5.48
+          },
+          "rssMiB": {
+            "browser": 132.04,
+            "GPU": 364.81,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 244.64
+          },
+          "heapMiB": 7.28,
+          "nodes": 14769
+        },
+        {
+          "n": 600,
+          "zoom": 2,
+          "visible": 286,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 19,
+          "elapsedMs": 1699.9,
+          "fps": 11.18,
+          "over34": 18,
+          "deltaMs": {
+            "p50": 83.3,
+            "p95": 166.7,
+            "max": 166.7
+          },
+          "jsMs": {
+            "p50": 0.4,
+            "p95": 12.2,
+            "max": 12.2
+          },
+          "mountMs": 1.2,
+          "twoFramesMs": 20.8,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 397.01,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 4.07
+          },
+          "rssMiB": {
+            "browser": 132.04,
+            "GPU": 364.85,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 245.07
+          },
+          "heapMiB": 7.46,
+          "nodes": 14783
+        }
+      ]
+    },
+    {
+      "driver": "lod",
+      "pass": 1,
+      "readyMs": 1744.7,
+      "scenes": [
+        {
+          "n": 2,
+          "zoom": 1,
+          "visible": 2,
+          "minDraws": 2,
+          "maxDraws": 3,
+          "frames": 85,
+          "elapsedMs": 1616.5,
+          "fps": 52.58,
+          "over34": 1,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 50
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.3,
+            "max": 0.8
+          },
+          "mountMs": 0.4,
+          "twoFramesMs": 123.9,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 379.97,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 10.45
+          },
+          "rssMiB": {
+            "browser": 132.03,
+            "GPU": 296.54,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 230.57
+          },
+          "heapMiB": 6.11,
+          "nodes": 14732
+        },
+        {
+          "n": 10,
+          "zoom": 1,
+          "visible": 10,
+          "minDraws": 10,
+          "maxDraws": 11,
+          "frames": 83,
+          "elapsedMs": 1600,
+          "fps": 51.88,
+          "over34": 1,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 49.9
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.3,
+            "max": 0.8
+          },
+          "mountMs": 0.4,
+          "twoFramesMs": 33.4,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 390.19,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.89
+          },
+          "rssMiB": {
+            "browser": 132.09,
+            "GPU": 294.76,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 230.96
+          },
+          "heapMiB": 6.42,
+          "nodes": 14739
+        },
+        {
+          "n": 30,
+          "zoom": 1,
+          "visible": 30,
+          "minDraws": 30,
+          "maxDraws": 31,
+          "frames": 75,
+          "elapsedMs": 1616.6,
+          "fps": 46.39,
+          "over34": 4,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 50,
+            "max": 50.1
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.3,
+            "max": 15.4
+          },
+          "mountMs": 0.4,
+          "twoFramesMs": 23.1,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 390.41,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 11.03
+          },
+          "rssMiB": {
+            "browser": 132.04,
+            "GPU": 294.89,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 231.65
+          },
+          "heapMiB": 6.94,
+          "nodes": 14746
+        },
+        {
+          "n": 100,
+          "zoom": 1,
+          "visible": 100,
+          "minDraws": 20,
+          "maxDraws": 22,
+          "frames": 90,
+          "elapsedMs": 1616.6,
+          "fps": 55.67,
+          "over34": 1,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 50
+          },
+          "jsMs": {
+            "p50": 0.2,
+            "p95": 0.4,
+            "max": 4.2
+          },
+          "mountMs": 2,
+          "twoFramesMs": 30.6,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 389.37,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 11.63
+          },
+          "rssMiB": {
+            "browser": 132.05,
+            "GPU": 294.73,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 232.84
+          },
+          "heapMiB": 7.54,
+          "nodes": 14773
+        },
+        {
+          "n": 300,
+          "zoom": 1,
+          "visible": 300,
+          "minDraws": 61,
+          "maxDraws": 63,
+          "frames": 79,
+          "elapsedMs": 1600,
+          "fps": 49.38,
+          "over34": 2,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 50
+          },
+          "jsMs": {
+            "p50": 0.3,
+            "p95": 0.4,
+            "max": 1.1
+          },
+          "mountMs": 0.4,
+          "twoFramesMs": 33.4,
+          "cpuPctOfOneCore": {
+            "browser": 0.62,
+            "GPU": 388.85,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.89
+          },
+          "rssMiB": {
+            "browser": 132.03,
+            "GPU": 295.08,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 232.24
+          },
+          "heapMiB": 8.38,
+          "nodes": 14780
+        },
+        {
+          "n": 600,
+          "zoom": 1,
+          "visible": 600,
+          "minDraws": 122,
+          "maxDraws": 124,
+          "frames": 79,
+          "elapsedMs": 1616.6,
+          "fps": 48.87,
+          "over34": 2,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 50
+          },
+          "jsMs": {
+            "p50": 0.3,
+            "p95": 0.5,
+            "max": 0.8
+          },
+          "mountMs": 0.9,
+          "twoFramesMs": 39,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 387.18,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 11.59
+          },
+          "rssMiB": {
+            "browser": 132.04,
+            "GPU": 295.58,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 235.88
+          },
+          "heapMiB": 5.03,
+          "nodes": 14787
+        },
+        {
+          "n": 600,
+          "zoom": 2,
+          "visible": 310,
+          "minDraws": 64,
+          "maxDraws": 66,
+          "frames": 72,
+          "elapsedMs": 1616.6,
+          "fps": 44.54,
+          "over34": 4,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 49.9,
+            "max": 50.1
+          },
+          "jsMs": {
+            "p50": 0.2,
+            "p95": 0.8,
+            "max": 2.1
+          },
+          "mountMs": 1.1,
+          "twoFramesMs": 28.2,
+          "cpuPctOfOneCore": {
+            "browser": 0.62,
+            "GPU": 386.36,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.84
+          },
+          "rssMiB": {
+            "browser": 132.02,
+            "GPU": 296.12,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 237.15
+          },
+          "heapMiB": 5.1,
+          "nodes": 14801
+        }
+      ]
+    },
+    {
+      "driver": "lod",
+      "pass": 2,
+      "readyMs": 405.4,
+      "scenes": [
+        {
+          "n": 2,
+          "zoom": 1,
+          "visible": 2,
+          "minDraws": 2,
+          "maxDraws": 3,
+          "frames": 97,
+          "elapsedMs": 1616.5,
+          "fps": 60.01,
+          "over34": 0,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.2,
+            "max": 1.5
+          },
+          "mountMs": 0.4,
+          "twoFramesMs": 1206.9,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 362.67,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.16
+          },
+          "rssMiB": {
+            "browser": 132.04,
+            "GPU": 287.56,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 229.52
+          },
+          "heapMiB": 6.18,
+          "nodes": 14732
+        },
+        {
+          "n": 10,
+          "zoom": 1,
+          "visible": 10,
+          "minDraws": 10,
+          "maxDraws": 11,
+          "frames": 93,
+          "elapsedMs": 1616.6,
+          "fps": 57.53,
+          "over34": 0,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.3,
+            "max": 5.2
+          },
+          "mountMs": 0.2,
+          "twoFramesMs": 32.7,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 392.15,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.19
+          },
+          "rssMiB": {
+            "browser": 132.1,
+            "GPU": 286.84,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 229.93
+          },
+          "heapMiB": 6.5,
+          "nodes": 14739
+        },
+        {
+          "n": 30,
+          "zoom": 1,
+          "visible": 30,
+          "minDraws": 30,
+          "maxDraws": 31,
+          "frames": 74,
+          "elapsedMs": 1600,
+          "fps": 46.25,
+          "over34": 4,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 49.9,
+            "max": 50
+          },
+          "jsMs": {
+            "p50": 0.2,
+            "p95": 0.4,
+            "max": 3.2
+          },
+          "mountMs": 0.5,
+          "twoFramesMs": 25,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 393.28,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 8.58
+          },
+          "rssMiB": {
+            "browser": 132.04,
+            "GPU": 286.88,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 230.73
+          },
+          "heapMiB": 7.02,
+          "nodes": 14746
+        },
+        {
+          "n": 100,
+          "zoom": 1,
+          "visible": 100,
+          "minDraws": 20,
+          "maxDraws": 22,
+          "frames": 94,
+          "elapsedMs": 1616.6,
+          "fps": 58.15,
+          "over34": 0,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.4
+          },
+          "jsMs": {
+            "p50": 0.2,
+            "p95": 1,
+            "max": 1.7
+          },
+          "mountMs": 2.5,
+          "twoFramesMs": 49.6,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 386.53,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.8
+          },
+          "rssMiB": {
+            "browser": 132.27,
+            "GPU": 286.9,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 231.86
+          },
+          "heapMiB": 7.63,
+          "nodes": 14773
+        },
+        {
+          "n": 300,
+          "zoom": 1,
+          "visible": 300,
+          "minDraws": 61,
+          "maxDraws": 63,
+          "frames": 85,
+          "elapsedMs": 1616.5,
+          "fps": 52.58,
+          "over34": 0,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 33.4
+          },
+          "jsMs": {
+            "p50": 0.3,
+            "p95": 0.5,
+            "max": 0.9
+          },
+          "mountMs": 0.5,
+          "twoFramesMs": 37,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 389.08,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.74
+          },
+          "rssMiB": {
+            "browser": 132.14,
+            "GPU": 287.07,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.59,
+            "renderer": 231.25
+          },
+          "heapMiB": 8.52,
+          "nodes": 14780
+        },
+        {
+          "n": 600,
+          "zoom": 1,
+          "visible": 600,
+          "minDraws": 122,
+          "maxDraws": 124,
+          "frames": 78,
+          "elapsedMs": 1600,
+          "fps": 48.75,
+          "over34": 0,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 33.4
+          },
+          "jsMs": {
+            "p50": 0.3,
+            "p95": 0.5,
+            "max": 0.7
+          },
+          "mountMs": 0.8,
+          "twoFramesMs": 28.4,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 384.76,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.26
+          },
+          "rssMiB": {
+            "browser": 132.14,
+            "GPU": 287.63,
+            "network.mojom.NetworkService": 61.79,
+            "storage.mojom.StorageService": 22.56,
+            "renderer": 232.27
+          },
+          "heapMiB": 5.12,
+          "nodes": 14787
+        },
+        {
+          "n": 600,
+          "zoom": 2,
+          "visible": 310,
+          "minDraws": 64,
+          "maxDraws": 66,
+          "frames": 72,
+          "elapsedMs": 1616.5,
+          "fps": 44.54,
+          "over34": 2,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 66.7
+          },
+          "jsMs": {
+            "p50": 0.3,
+            "p95": 0.6,
+            "max": 24.1
+          },
+          "mountMs": 0.9,
+          "twoFramesMs": 21,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 390.23,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 10.96
+          },
+          "rssMiB": {
+            "browser": 132.14,
+            "GPU": 287.67,
+            "network.mojom.NetworkService": 61.79,
+            "storage.mojom.StorageService": 22.56,
+            "renderer": 233.17
+          },
+          "heapMiB": 5.16,
+          "nodes": 14801
+        }
+      ]
+    },
+    {
+      "driver": "pixi",
+      "pass": 2,
+      "readyMs": 2248.1,
+      "scenes": [
+        {
+          "n": 2,
+          "zoom": 1,
+          "visible": 2,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 58,
+          "elapsedMs": 1616.6,
+          "fps": 35.88,
+          "over34": 6,
+          "deltaMs": {
+            "p50": 33.3,
+            "p95": 50,
+            "max": 66.7
+          },
+          "jsMs": {
+            "p50": 0.3,
+            "p95": 4.8,
+            "max": 8.8
+          },
+          "mountMs": 0.9,
+          "twoFramesMs": 44.4,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 389.31,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 7.96
+          },
+          "rssMiB": {
+            "browser": 132.31,
+            "GPU": 360.18,
+            "network.mojom.NetworkService": 61.85,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 240.24
+          },
+          "heapMiB": 9.75,
+          "nodes": 14734
+        },
+        {
+          "n": 10,
+          "zoom": 1,
+          "visible": 10,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 46,
+          "elapsedMs": 1616.7,
+          "fps": 28.45,
+          "over34": 8,
+          "deltaMs": {
+            "p50": 33.3,
+            "p95": 66.7,
+            "max": 83.4
+          },
+          "jsMs": {
+            "p50": 0.3,
+            "p95": 0.5,
+            "max": 5.8
+          },
+          "mountMs": 1.2,
+          "twoFramesMs": 38.7,
+          "cpuPctOfOneCore": {
+            "browser": 1.81,
+            "GPU": 388.74,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 6.64
+          },
+          "rssMiB": {
+            "browser": 132.31,
+            "GPU": 357.71,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 241.29
+          },
+          "heapMiB": 10.42,
+          "nodes": 14741
+        },
+        {
+          "n": 30,
+          "zoom": 1,
+          "visible": 30,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 38,
+          "elapsedMs": 1616.6,
+          "fps": 23.51,
+          "over34": 16,
+          "deltaMs": {
+            "p50": 33.4,
+            "p95": 83.3,
+            "max": 83.4
+          },
+          "jsMs": {
+            "p50": 0.3,
+            "p95": 1,
+            "max": 2.9
+          },
+          "mountMs": 1.3,
+          "twoFramesMs": 27.7,
+          "cpuPctOfOneCore": {
+            "browser": 1.19,
+            "GPU": 390.13,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 7.73
+          },
+          "rssMiB": {
+            "browser": 132.11,
+            "GPU": 357.76,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 241.98
+          },
+          "heapMiB": 6.56,
+          "nodes": 14748
+        },
+        {
+          "n": 100,
+          "zoom": 1,
+          "visible": 100,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 40,
+          "elapsedMs": 1600,
+          "fps": 25,
+          "over34": 16,
+          "deltaMs": {
+            "p50": 33.4,
+            "p95": 66.7,
+            "max": 83.4
+          },
+          "jsMs": {
+            "p50": 0.3,
+            "p95": 0.6,
+            "max": 4.7
+          },
+          "mountMs": 5.8,
+          "twoFramesMs": 31.6,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 395.95,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 6.09
+          },
+          "rssMiB": {
+            "browser": 132.12,
+            "GPU": 357.63,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 240.42
+          },
+          "heapMiB": 7.25,
+          "nodes": 14755
+        },
+        {
+          "n": 300,
+          "zoom": 1,
+          "visible": 300,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 28,
+          "elapsedMs": 1616.6,
+          "fps": 17.32,
+          "over34": 24,
+          "deltaMs": {
+            "p50": 50,
+            "p95": 83.4,
+            "max": 99.9
+          },
+          "jsMs": {
+            "p50": 0.5,
+            "p95": 1.8,
+            "max": 3
+          },
+          "mountMs": 2.1,
+          "twoFramesMs": 35.4,
+          "cpuPctOfOneCore": {
+            "browser": 0.59,
+            "GPU": 396.51,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 6.47
+          },
+          "rssMiB": {
+            "browser": 132.11,
+            "GPU": 357.72,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 244.67
+          },
+          "heapMiB": 8.23,
+          "nodes": 14762
+        },
+        {
+          "n": 600,
+          "zoom": 1,
+          "visible": 600,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 26,
+          "elapsedMs": 1633.2,
+          "fps": 15.92,
+          "over34": 23,
+          "deltaMs": {
+            "p50": 66.6,
+            "p95": 100,
+            "max": 100
+          },
+          "jsMs": {
+            "p50": 0.7,
+            "p95": 2.3,
+            "max": 25.7
+          },
+          "mountMs": 2.9,
+          "twoFramesMs": 48,
+          "cpuPctOfOneCore": {
+            "browser": 0.58,
+            "GPU": 390,
+            "network.mojom.NetworkService": 0.58,
+            "storage.mojom.StorageService": 0,
+            "renderer": 6.37
+          },
+          "rssMiB": {
+            "browser": 132.11,
+            "GPU": 357.78,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 245.43
+          },
+          "heapMiB": 7.18,
+          "nodes": 14769
+        },
+        {
+          "n": 600,
+          "zoom": 2,
+          "visible": 286,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 23,
+          "elapsedMs": 1666.6,
+          "fps": 13.8,
+          "over34": 19,
+          "deltaMs": {
+            "p50": 83.2,
+            "p95": 150,
+            "max": 150
+          },
+          "jsMs": {
+            "p50": 0.4,
+            "p95": 0.6,
+            "max": 0.6
+          },
+          "mountMs": 1.9,
+          "twoFramesMs": 24.3,
+          "cpuPctOfOneCore": {
+            "browser": 0.57,
+            "GPU": 391.01,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 3.42
+          },
+          "rssMiB": {
+            "browser": 132.11,
+            "GPU": 357.8,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 245.92
+          },
+          "heapMiB": 7.37,
+          "nodes": 14783
+        }
+      ]
+    },
+    {
+      "driver": "svg",
+      "pass": 2,
+      "readyMs": 104.4,
+      "scenes": [
+        {
+          "n": 2,
+          "zoom": 1,
+          "visible": 2,
+          "minDraws": 2,
+          "maxDraws": 3,
+          "frames": 14,
+          "elapsedMs": 1633.3,
+          "fps": 8.57,
+          "over34": 13,
+          "deltaMs": {
+            "p50": 116.7,
+            "p95": 149.9,
+            "max": 149.9
+          },
+          "jsMs": {
+            "p50": 0.2,
+            "p95": 1.1,
+            "max": 1.1
+          },
+          "mountMs": 0.6,
+          "twoFramesMs": 200.4,
+          "cpuPctOfOneCore": {
+            "browser": 0.57,
+            "GPU": 391.77,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 2.85
+          },
+          "rssMiB": {
+            "browser": 132.14,
+            "GPU": 278.93,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 200.68
+          },
+          "heapMiB": 1.6,
+          "nodes": 640
+        },
+        {
+          "n": 10,
+          "zoom": 1,
+          "visible": 10,
+          "minDraws": 10,
+          "maxDraws": 11,
+          "frames": 8,
+          "elapsedMs": 1816.6,
+          "fps": 4.4,
+          "over34": 7,
+          "deltaMs": {
+            "p50": 233.4,
+            "p95": 350.1,
+            "max": 350.1
+          },
+          "jsMs": {
+            "p50": 0.7,
+            "p95": 1.2,
+            "max": 1.2
+          },
+          "mountMs": 8.8,
+          "twoFramesMs": 124.4,
+          "cpuPctOfOneCore": {
+            "browser": 0.55,
+            "GPU": 365.34,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 4.37
+          },
+          "rssMiB": {
+            "browser": 132.2,
+            "GPU": 288.07,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 207.22
+          },
+          "heapMiB": 1.75,
+          "nodes": 2325
+        },
+        {
+          "n": 30,
+          "zoom": 1,
+          "visible": 30,
+          "minDraws": 30,
+          "maxDraws": 31,
+          "frames": 7,
+          "elapsedMs": 1699.9,
+          "fps": 4.12,
+          "over34": 5,
+          "deltaMs": {
+            "p50": 316.7,
+            "p95": 366.6,
+            "max": 366.6
+          },
+          "jsMs": {
+            "p50": 1.4,
+            "p95": 1.7,
+            "max": 1.7
+          },
+          "mountMs": 16.3,
+          "twoFramesMs": 267.5,
+          "cpuPctOfOneCore": {
+            "browser": 0.59,
+            "GPU": 367.53,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 5.27
+          },
+          "rssMiB": {
+            "browser": 132.16,
+            "GPU": 305.52,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 222.68
+          },
+          "heapMiB": 2.04,
+          "nodes": 7251
+        },
+        {
+          "n": 100,
+          "zoom": 1,
+          "visible": 100,
+          "minDraws": 101,
+          "maxDraws": 101,
+          "frames": 4,
+          "elapsedMs": 2316.6,
+          "fps": 1.73,
+          "over34": 2,
+          "deltaMs": {
+            "p50": 33.4,
+            "p95": 1466.6,
+            "max": 1466.6
+          },
+          "jsMs": {
+            "p50": 1.3,
+            "p95": 4.7,
+            "max": 4.7
+          },
+          "mountMs": 43.8,
+          "twoFramesMs": 344.2,
+          "cpuPctOfOneCore": {
+            "browser": 0.43,
+            "GPU": 336.35,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 5.58
+          },
+          "rssMiB": {
+            "browser": 132.14,
+            "GPU": 297.93,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 258.08
+          },
+          "heapMiB": 1.9,
+          "nodes": 23835
+        },
+        {
+          "n": 300,
+          "zoom": 1,
+          "visible": 300,
+          "minDraws": 302,
+          "maxDraws": 302,
+          "frames": 1,
+          "elapsedMs": 2783.2,
+          "fps": 0.36,
+          "over34": 1,
+          "deltaMs": {
+            "p50": 2783.2,
+            "p95": 2783.2,
+            "max": 2783.2
+          },
+          "jsMs": {
+            "p50": 0.3,
+            "p95": 0.3,
+            "max": 0.3
+          },
+          "mountMs": 208.2,
+          "twoFramesMs": 1023.4,
+          "cpuPctOfOneCore": {
+            "browser": 0.36,
+            "GPU": 335.95,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 1.07
+          },
+          "rssMiB": {
+            "browser": 132.14,
+            "GPU": 345.08,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 321.26
+          },
+          "heapMiB": 1.97,
+          "nodes": 54196
+        },
+        {
+          "n": 600,
+          "zoom": 1,
+          "visible": 600,
+          "minDraws": 603,
+          "maxDraws": 603,
+          "frames": 2,
+          "elapsedMs": 3566.4,
+          "fps": 0.56,
+          "over34": 2,
+          "deltaMs": {
+            "p50": 116.7,
+            "p95": 3449.7,
+            "max": 3449.7
+          },
+          "jsMs": {
+            "p50": 4.9,
+            "p95": 27.7,
+            "max": 27.7
+          },
+          "mountMs": 306.5,
+          "twoFramesMs": 1172.3,
+          "cpuPctOfOneCore": {
+            "browser": 0.13,
+            "GPU": 331.67,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 8.14
+          },
+          "rssMiB": {
+            "browser": 132.13,
+            "GPU": 390.62,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 453.12
+          },
+          "heapMiB": 3.06,
+          "nodes": 108068
+        },
+        {
+          "n": 600,
+          "zoom": 2,
+          "visible": 286,
+          "minDraws": 289,
+          "maxDraws": 289,
+          "frames": 3,
+          "elapsedMs": 3216.6,
+          "fps": 0.93,
+          "over34": 3,
+          "deltaMs": {
+            "p50": 1483.3,
+            "p95": 1650,
+            "max": 1650
+          },
+          "jsMs": {
+            "p50": 1.5,
+            "p95": 14.9,
+            "max": 14.9
+          },
+          "mountMs": 213,
+          "twoFramesMs": 423.8,
+          "cpuPctOfOneCore": {
+            "browser": 0.31,
+            "GPU": 349.47,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 10.5
+          },
+          "rssMiB": {
+            "browser": 132.48,
+            "GPU": 329.03,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 447.47
+          },
+          "heapMiB": 2.56,
+          "nodes": 126120
+        }
+      ]
+    },
+    {
+      "driver": "gl",
+      "pass": 2,
+      "readyMs": 1644.6,
+      "scenes": [
+        {
+          "n": 2,
+          "zoom": 1,
+          "visible": 2,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 93,
+          "elapsedMs": 1616.6,
+          "fps": 57.53,
+          "over34": 1,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 66.6
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.2,
+            "max": 0.3
+          },
+          "mountMs": 0.3,
+          "twoFramesMs": 30.1,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 356.31,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 7.42
+          },
+          "rssMiB": {
+            "browser": 133.42,
+            "GPU": 324,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.57,
+            "renderer": 231.68
+          },
+          "heapMiB": 6.56,
+          "nodes": 14731
+        },
+        {
+          "n": 10,
+          "zoom": 1,
+          "visible": 10,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 91,
+          "elapsedMs": 1616.6,
+          "fps": 56.29,
+          "over34": 0,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.2,
+            "max": 33.4
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.3,
+            "max": 2.5
+          },
+          "mountMs": 0.5,
+          "twoFramesMs": 33.6,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 392.16,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 8.57
+          },
+          "rssMiB": {
+            "browser": 132.74,
+            "GPU": 324.04,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.57,
+            "renderer": 232.64
+          },
+          "heapMiB": 6.85,
+          "nodes": 14738
+        },
+        {
+          "n": 30,
+          "zoom": 1,
+          "visible": 30,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 83,
+          "elapsedMs": 1600,
+          "fps": 51.88,
+          "over34": 0,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 33.4
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.2,
+            "max": 0.4
+          },
+          "mountMs": 1,
+          "twoFramesMs": 19.5,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 386.53,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 8.03
+          },
+          "rssMiB": {
+            "browser": 132.67,
+            "GPU": 324.08,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.57,
+            "renderer": 233.35
+          },
+          "heapMiB": 7.32,
+          "nodes": 14745
+        },
+        {
+          "n": 100,
+          "zoom": 1,
+          "visible": 100,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 73,
+          "elapsedMs": 1616.6,
+          "fps": 45.16,
+          "over34": 3,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 66.7
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.2,
+            "max": 0.6
+          },
+          "mountMs": 0.4,
+          "twoFramesMs": 46.8,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 389.95,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.09
+          },
+          "rssMiB": {
+            "browser": 132.67,
+            "GPU": 324.09,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.57,
+            "renderer": 231.48
+          },
+          "heapMiB": 7.66,
+          "nodes": 14752
+        },
+        {
+          "n": 300,
+          "zoom": 1,
+          "visible": 300,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 42,
+          "elapsedMs": 1600,
+          "fps": 26.25,
+          "over34": 16,
+          "deltaMs": {
+            "p50": 33.3,
+            "p95": 66.7,
+            "max": 133.4
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.4,
+            "max": 2
+          },
+          "mountMs": 0.3,
+          "twoFramesMs": 19,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 384.03,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 7.46
+          },
+          "rssMiB": {
+            "browser": 132.66,
+            "GPU": 323.81,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.57,
+            "renderer": 234.93
+          },
+          "heapMiB": 8.03,
+          "nodes": 14759
+        },
+        {
+          "n": 600,
+          "zoom": 1,
+          "visible": 600,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 45,
+          "elapsedMs": 1600,
+          "fps": 28.13,
+          "over34": 11,
+          "deltaMs": {
+            "p50": 33.3,
+            "p95": 66.7,
+            "max": 116.6
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.3,
+            "max": 2.1
+          },
+          "mountMs": 0.6,
+          "twoFramesMs": 18,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 381.59,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 7.45
+          },
+          "rssMiB": {
+            "browser": 132.66,
+            "GPU": 323.85,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.57,
+            "renderer": 235.09
+          },
+          "heapMiB": 4.98,
+          "nodes": 14766
+        },
+        {
+          "n": 600,
+          "zoom": 2,
+          "visible": 286,
+          "minDraws": 1,
+          "maxDraws": 1,
+          "frames": 45,
+          "elapsedMs": 1616.5,
+          "fps": 27.84,
+          "over34": 13,
+          "deltaMs": {
+            "p50": 33.4,
+            "p95": 66.6,
+            "max": 83.3
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.2,
+            "max": 0.5
+          },
+          "mountMs": 0.7,
+          "twoFramesMs": 20.8,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 395.5,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 6.06
+          },
+          "rssMiB": {
+            "browser": 132.61,
+            "GPU": 323.84,
+            "network.mojom.NetworkService": 61.82,
+            "storage.mojom.StorageService": 22.57,
+            "renderer": 235.67
+          },
+          "heapMiB": 5.12,
+          "nodes": 14780
+        }
+      ]
+    },
+    {
+      "driver": "canvas",
+      "pass": 2,
+      "readyMs": 1772.5,
+      "scenes": [
+        {
+          "n": 2,
+          "zoom": 1,
+          "visible": 2,
+          "minDraws": 2,
+          "maxDraws": 3,
+          "frames": 90,
+          "elapsedMs": 1616.6,
+          "fps": 55.67,
+          "over34": 1,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 50
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.2,
+            "max": 1
+          },
+          "mountMs": 0.3,
+          "twoFramesMs": 18,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 382.15,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.78
+          },
+          "rssMiB": {
+            "browser": 132.64,
+            "GPU": 293.09,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 230.02
+          },
+          "heapMiB": 6.13,
+          "nodes": 14732
+        },
+        {
+          "n": 10,
+          "zoom": 1,
+          "visible": 10,
+          "minDraws": 10,
+          "maxDraws": 11,
+          "frames": 70,
+          "elapsedMs": 1616.6,
+          "fps": 43.3,
+          "over34": 2,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 50
+          },
+          "jsMs": {
+            "p50": 0.1,
+            "p95": 0.3,
+            "max": 0.8
+          },
+          "mountMs": 0.4,
+          "twoFramesMs": 23.3,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 387.09,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 10.22
+          },
+          "rssMiB": {
+            "browser": 132.71,
+            "GPU": 292.34,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 230.36
+          },
+          "heapMiB": 6.41,
+          "nodes": 14739
+        },
+        {
+          "n": 30,
+          "zoom": 1,
+          "visible": 30,
+          "minDraws": 30,
+          "maxDraws": 31,
+          "frames": 45,
+          "elapsedMs": 1616.6,
+          "fps": 27.84,
+          "over34": 13,
+          "deltaMs": {
+            "p50": 33.3,
+            "p95": 50.1,
+            "max": 133.3
+          },
+          "jsMs": {
+            "p50": 0.2,
+            "p95": 0.6,
+            "max": 11.8
+          },
+          "mountMs": 0.5,
+          "twoFramesMs": 33.2,
+          "cpuPctOfOneCore": {
+            "browser": 3.63,
+            "GPU": 379.72,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 10.28
+          },
+          "rssMiB": {
+            "browser": 132.66,
+            "GPU": 292.37,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 230.64
+          },
+          "heapMiB": 6.76,
+          "nodes": 14746
+        },
+        {
+          "n": 100,
+          "zoom": 1,
+          "visible": 100,
+          "minDraws": 100,
+          "maxDraws": 102,
+          "frames": 66,
+          "elapsedMs": 1616.6,
+          "fps": 40.83,
+          "over34": 4,
+          "deltaMs": {
+            "p50": 16.7,
+            "p95": 49.9,
+            "max": 50
+          },
+          "jsMs": {
+            "p50": 0.2,
+            "p95": 0.5,
+            "max": 1.4
+          },
+          "mountMs": 0.6,
+          "twoFramesMs": 22.8,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 381.95,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.72
+          },
+          "rssMiB": {
+            "browser": 132.66,
+            "GPU": 294.27,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 233.99
+          },
+          "heapMiB": 7.41,
+          "nodes": 14753
+        },
+        {
+          "n": 300,
+          "zoom": 1,
+          "visible": 300,
+          "minDraws": 301,
+          "maxDraws": 303,
+          "frames": 50,
+          "elapsedMs": 1600,
+          "fps": 31.25,
+          "over34": 8,
+          "deltaMs": {
+            "p50": 33.3,
+            "p95": 50,
+            "max": 166.6
+          },
+          "jsMs": {
+            "p50": 0.5,
+            "p95": 0.9,
+            "max": 1.1
+          },
+          "mountMs": 1.1,
+          "twoFramesMs": 38.1,
+          "cpuPctOfOneCore": {
+            "browser": 0.61,
+            "GPU": 372.59,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 9.15
+          },
+          "rssMiB": {
+            "browser": 132.65,
+            "GPU": 295.33,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 238.7
+          },
+          "heapMiB": 8.4,
+          "nodes": 14760
+        },
+        {
+          "n": 600,
+          "zoom": 1,
+          "visible": 600,
+          "minDraws": 602,
+          "maxDraws": 604,
+          "frames": 40,
+          "elapsedMs": 1649.9,
+          "fps": 24.24,
+          "over34": 14,
+          "deltaMs": {
+            "p50": 33.4,
+            "p95": 66.7,
+            "max": 133.2
+          },
+          "jsMs": {
+            "p50": 0.9,
+            "p95": 1.6,
+            "max": 3.6
+          },
+          "mountMs": 1.3,
+          "twoFramesMs": 32.9,
+          "cpuPctOfOneCore": {
+            "browser": 0,
+            "GPU": 384.74,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 12.45
+          },
+          "rssMiB": {
+            "browser": 132.65,
+            "GPU": 299.57,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 244.17
+          },
+          "heapMiB": 5.21,
+          "nodes": 14767
+        },
+        {
+          "n": 600,
+          "zoom": 2,
+          "visible": 286,
+          "minDraws": 288,
+          "maxDraws": 290,
+          "frames": 38,
+          "elapsedMs": 1616.7,
+          "fps": 23.5,
+          "over34": 16,
+          "deltaMs": {
+            "p50": 33.4,
+            "p95": 83.4,
+            "max": 100
+          },
+          "jsMs": {
+            "p50": 0.4,
+            "p95": 1.1,
+            "max": 2.3
+          },
+          "mountMs": 3.1,
+          "twoFramesMs": 66.5,
+          "cpuPctOfOneCore": {
+            "browser": 0.6,
+            "GPU": 386.72,
+            "network.mojom.NetworkService": 0,
+            "storage.mojom.StorageService": 0,
+            "renderer": 8.36
+          },
+          "rssMiB": {
+            "browser": 132.65,
+            "GPU": 299.78,
+            "network.mojom.NetworkService": 61.83,
+            "storage.mojom.StorageService": 22.58,
+            "renderer": 245.88
+          },
+          "heapMiB": 4.67,
+          "nodes": 14781
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Der Lauf des Coldwell
+
+[Reiseprobe öffnen](index.html) · Eine Datei, 1,19 MiB, auch als `iframe.srcdoc`.
+
+**Beobachtung.** Die Kamera gleitet über eine gezeichnete Miniatur. Windräder, Rauchfahnen und Reflexe im Wasser begleiten den Blick von Alderwatch zum Coldwell. Die leuchtende Linie zeichnet einen Plan. Sie markiert weder die tatsächliche Position noch die verbleibende Zeit. Ohne Ergebnis bleibt die Karte stehen und das Tal in Bewegung.
+
+**Bedienung.** „Ankunft bestätigen“ und „Zwischenhalt“ simulieren zwei alternative Antworten. Erst dann öffnet sich die goldene Blende zum Fluss oder zur Landstraße. Eine frühe Antwort wird sofort angenommen. Der Rundpfeil beginnt eine neue Probe. Aufruf im eigenen Dokument über `coldwell.confirm('arrived')` bzw. `coldwell.confirm('halt')`. Eine zweite Antwort im selben Durchlauf wird verworfen. `restart()`, `pause(true|false)` und `dispose()` gehören zum selben Objekt. Die Studie liest oder bucht keine Spieldaten.
+
+**Technik.** Canvas 2D zeichnet das Pergament mit reproduzierbarer Streuung einmal in eine Fläche von 2.240 × 1.260 Pixeln (rund 10,8 MiB RGBA). Die bewegte Ansicht ist auf 1.536 × 864 begrenzt. Ein gemeinsamer Bildtakt steuert Kamera, Ortsdetails, Kurven und Licht. Pause und verborgenes Dokument halten ihn an. Bei reduzierter Bewegung erscheinen sofort die jeweiligen Standbilder. Zeichnung und Ortsanordnung sind eine freie Illustration, kein neues Atlasblatt. Vorbild ist die Route im Testfall `s08_handel` um Nachrichten 31–34. Kulissen `river.webp`, `road.webp` und Schriften mit Lizenztext stammen aus A0 .306.
+
+**Sichtprobe.** Chromium 156.0.8078.79, headless, Linux, ANGLE SwiftShader, 1.280 × 720, DPR 1. In einem lokalen `srcdoc` nach 0,8 s Anlauf für 3,25 s die Abstände aufeinanderfolgender `requestAnimationFrame`-Zeitstempel erfasst. Median 16,7 ms, p95 16,8 ms, rund 60 Takte/s. Eine erste Stichprobe mit kürzerem Anlauf unmittelbar nach einer Bildschirmaufnahme zeigte eine Spitze von 100 ms. Die Stichproben messen den Browsertakt der Studie, keine Laptop- oder Spielleistung. Beide Ausgänge, ausbleibende Antwort, Doppelantwort, Neustart, Pause, Fortsetzung, simulierte Sichtbarkeit und reduzierte Bewegung geprüft. Keine externen Anfragen.

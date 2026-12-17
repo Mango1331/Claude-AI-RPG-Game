@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Wiesen vor Ashbridge – Avereth · Renderlabor</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--amber:#f1d08b;--muted:#b0bebc;--rule:#3b4a4b}
+body{margin:0;color:#f8efda;background:radial-gradient(ellipse at 42% 0,#223438,#0d181b 67%);font:15px system-ui,sans-serif;min-height:100vh}
+main{width:min(100%,1080px);margin:auto;padding:20px 24px}
+header,.toolbar,footer,.nums,aside,label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.toolbar,footer{justify-content:space-between}
+header{margin-bottom:16px;align-items:end}
+h1{font:normal clamp(21px,3vw,34px)/1.15 Georgia,serif;margin:4px 0 0}
+small{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--amber)}
+p{line-height:1.55;font-size:13px;color:var(--muted);max-width:76ch}
+button,select{font:inherit;font-size:14px;cursor:pointer;color:inherit;padding:8px 14px;border:1px solid #576261;background:#1f3031;border-radius:4px}
+button:hover,select:hover{border-color:var(--amber)}
+button:focus-visible,select:focus-visible{outline:2px solid #78ffe7}
+button[aria-pressed=true]{background:var(--amber);color:#182a2b;border-color:#ffe7b5}
+.nums{gap:4px}
+label,aside,footer{color:var(--muted);font-size:13px}
+aside{font-variant-numeric:tabular-nums;gap:18px}
+strong{font-weight:550;font-size:17px;color:var(--amber)}
+#fps{display:inline-block;min-width:40px;text-align:right}
+#hint{position:absolute;inset:50% auto auto 50%;background:#102329ee;color:white;padding:12px 18px;transform:translate(-50%,-50%);border-radius:4px}
+#hint:empty{display:none}
+section{margin:12px 0;position:relative;border:1px solid #bca371;box-shadow:0 10px 32px #0005;background:linear-gradient(180deg,#0e252220,#15202214 42%,#0b182067),url(wiese.webp) center 72%/cover}
+section:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 24px #25142040;pointer-events:none}
+#field{aspect-ratio:2}
+canvas,svg{display:block;width:100%;height:100%}
+input{accent-color:var(--amber);width:98px}
+#play{width:105px}#magnify{width:40px}
+details{margin-top:16px;border-top:1px solid var(--rule);padding:10px 0;color:var(--muted);font-size:13px}
+summary{cursor:pointer}
+a{color:var(--amber)}
+@media(max-width:850px){main{padding:14px}button,select{padding:7px 10px}}
+</style>
+<main>
+<header>
+<div><small>Avereth · Renderlabor</small><h1>Die Wiesen vor Ashbridge</h1></div>
+<aside aria-label="Messwerte"><span><strong id="visible">–</strong> im Bild</span>
+<span><strong id="draws">–</strong> <span id="unit">Bildaufrufe</span></span>
+<span><strong id="fps">–</strong> FPS</span></aside>
+</header>
+<div class="toolbar">
+<div role="group" aria-label="Figuren" class="nums">
+<button data-n="2">2</button><button data-n="10">10</button><button data-n="30">30</button><button data-n="100">100</button><button data-n="300">300</button><button data-n="600">600</button>
+</div>
+<label>Darstellung
+<select id="mode">
+<option value="canvas">Canvas 2D</option>
+<option value="svg">SVG · Gelenke</option>
+<option value="gl">WebGL 2 · Instanzen</option>
+<option value="lod">Canvas · Formationen</option>
+<option value="pixi">PixiJS · optional lokal</option>
+</select></label>
+</div>
+<section aria-label="Synthetische Szene ohne Spielmechanik">
+<div id="field"></div>
+<div role="status" id="hint"></div>
+</section>
+<footer>
+<div class="nums"><button id="play">Anhalten</button><button id="step">Einzelbild</button></div>
+<div id="detail"></div>
+<label>Kamera <input id="zoom" type="range" min="1" max="3" step=".1" value="1"><span id="magnify">100 %</span></label>
+</footer>
+<details><summary>Was zeigt dieser Versuch?</summary>
+<p>Eine synthetische Angriffsübung mit vier Originalmodellen aus Avereth. Die Figuren wiederholen vorgegebene Posen. Es gibt keine Treffer, Entscheidungen oder Spielstände. Zum Vergleichen anhalten und bei gleichem Einzelbild die Darstellung wechseln.</p>
+<p>Ab 100 Figuren bündelt „Formationen“ bei weniger als 60 Pixeln Figurhöhe bis zu fünf Einheiten pro Bild. Beim Hineinzoomen kehren die Einzelposen zurück. Die Sichtprüfung überspringt vollständig außerhalb liegende Bilder. Die Kulisse bleibt fest.</p>
+<p>Die Aufrufzahl bezieht sich bei Canvas auf drawImage für das Spielfeld, bei SVG auf Figurengruppen und bei WebGL auf Zeichenbefehle. FPS zählt die Bildtakte des Browsers. PixiJS benötigt den <a href="README.md">optionalen lokalen Aufbau</a>. Die übrigen Ansichten laufen ohne Download.</p>
+</details>
+</main>
+<script src="figuren.js"></script>
+<script src="renderer.js"></script>
+<script src="labor.js"></script>
+</html>

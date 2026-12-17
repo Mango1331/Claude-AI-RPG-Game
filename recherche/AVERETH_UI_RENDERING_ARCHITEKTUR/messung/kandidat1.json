@@ -1,0 +1,824 @@
+{
+  "commit": "319f8ad5f5f555c0adac547bbb2d997202a27c23",
+  "status": "",
+  "node": "v24.22.1",
+  "platform": "linux",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cpuMax": "400000 100000",
+  "memoryMax": "17179869184",
+  "opts": [
+    "--headless=new",
+    "--remote-debugging-port=0",
+    "--disable-background-networking",
+    "--no-first-run",
+    "--disable-extensions",
+    "--disable-sync",
+    "--disable-dev-shm-usage",
+    "--no-sandbox"
+  ],
+  "viewport": {
+    "width": 1366,
+    "height": 840
+  },
+  "errors": [],
+  "scenes": {
+    "watch": {
+      "load": {
+        "ready": 1274.5,
+        "dpr": 1,
+        "resources": 292,
+        "bytes": 11153864,
+        "writes": {
+          "avereth-action-choices": 1,
+          "avs-place": 1,
+          "avs-pools": 1,
+          "avs-scene": 1
+        },
+        "work": {
+          "Timestamp": 1802.98,
+          "TaskDuration": 865.41,
+          "ScriptDuration": 110.37,
+          "LayoutDuration": 51.63,
+          "RecalcStyleDuration": 59.57,
+          "LayoutCount": 18,
+          "RecalcStyleCount": 26
+        }
+      },
+      "segments": [
+        {
+          "name": "play",
+          "writes": {
+            "avs-place": 1,
+            "avs-transit": 1
+          },
+          "animations": 117,
+          "long": [
+            61
+          ],
+          "response": 82.9,
+          "frame": {
+            "n": 22,
+            "p50": 16.6,
+            "p95": 33.3,
+            "max": 66.7,
+            "over25": 2,
+            "over50": 1,
+            "fps": 50.77
+          },
+          "work": {
+            "Timestamp": 450.66,
+            "TaskDuration": 201.44,
+            "ScriptDuration": 41.43,
+            "LayoutDuration": 11.63,
+            "RecalcStyleDuration": 44.57,
+            "LayoutCount": 24,
+            "RecalcStyleCount": 27
+          }
+        },
+        {
+          "name": "stream",
+          "writes": {},
+          "animations": 117,
+          "long": [],
+          "response": null,
+          "frame": {
+            "n": 30,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3,
+            "over25": 1,
+            "over50": 0,
+            "fps": 58.07
+          },
+          "work": {
+            "Timestamp": 525.1,
+            "TaskDuration": 281.12,
+            "ScriptDuration": 6.82,
+            "LayoutDuration": 16.88,
+            "RecalcStyleDuration": 106.58,
+            "LayoutCount": 42,
+            "RecalcStyleCount": 43
+          }
+        },
+        {
+          "name": "narration",
+          "writes": {},
+          "animations": 96,
+          "long": [],
+          "response": 27,
+          "frame": {
+            "n": 20,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8,
+            "over25": 0,
+            "over50": 0,
+            "fps": 60.01
+          },
+          "work": {
+            "Timestamp": 348.26,
+            "TaskDuration": 106.67,
+            "ScriptDuration": 0.86,
+            "LayoutDuration": 8.62,
+            "RecalcStyleDuration": 32.34,
+            "LayoutCount": 22,
+            "RecalcStyleCount": 24
+          }
+        },
+        {
+          "name": "release",
+          "writes": {},
+          "animations": 42,
+          "long": [],
+          "response": 46.1,
+          "frame": {
+            "n": 20,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8,
+            "over25": 0,
+            "over50": 0,
+            "fps": 60.01
+          },
+          "work": {
+            "Timestamp": 345.22,
+            "TaskDuration": 120.57,
+            "ScriptDuration": 10.87,
+            "LayoutDuration": 9.53,
+            "RecalcStyleDuration": 28.17,
+            "LayoutCount": 23,
+            "RecalcStyleCount": 26
+          }
+        },
+        {
+          "name": "atlas",
+          "writes": {},
+          "animations": 42,
+          "long": [
+            288
+          ],
+          "response": 515.5,
+          "frame": {
+            "n": 13,
+            "p50": 16.7,
+            "p95": 283.3,
+            "max": 283.3,
+            "over25": 2,
+            "over50": 1,
+            "fps": 26
+          },
+          "work": {
+            "Timestamp": 531.88,
+            "TaskDuration": 419.83,
+            "ScriptDuration": 4.05,
+            "LayoutDuration": 58.08,
+            "RecalcStyleDuration": 28.76,
+            "LayoutCount": 10,
+            "RecalcStyleCount": 11
+          }
+        }
+      ]
+    },
+    "gate": {
+      "load": {
+        "ready": 1226.1,
+        "dpr": 1,
+        "resources": 292,
+        "bytes": 9892720,
+        "writes": {
+          "avereth-action-choices": 1,
+          "avereth-action-targets": 1,
+          "avs-place": 1,
+          "avs-pools": 1,
+          "avs-scene": 1
+        },
+        "work": {
+          "Timestamp": 1726.62,
+          "TaskDuration": -1613.52,
+          "ScriptDuration": -101.32,
+          "LayoutDuration": -162.12,
+          "RecalcStyleDuration": -300.38,
+          "LayoutCount": -181,
+          "RecalcStyleCount": -194
+        }
+      },
+      "segments": [
+        {
+          "name": "play",
+          "writes": {
+            "avs-place": 1,
+            "avs-transit": 1
+          },
+          "animations": 156,
+          "long": [
+            50
+          ],
+          "response": 76.1,
+          "frame": {
+            "n": 22,
+            "p50": 16.7,
+            "p95": 50,
+            "max": 50.1,
+            "over25": 2,
+            "over50": 2,
+            "fps": 50.78
+          },
+          "work": {
+            "Timestamp": 451.88,
+            "TaskDuration": 268.47,
+            "ScriptDuration": 28.94,
+            "LayoutDuration": 14.64,
+            "RecalcStyleDuration": 54,
+            "LayoutCount": 26,
+            "RecalcStyleCount": 27
+          }
+        },
+        {
+          "name": "travel",
+          "writes": {},
+          "animations": 167,
+          "long": [],
+          "response": null,
+          "frame": {
+            "n": 93,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 33.4,
+            "over25": 10,
+            "over50": 0,
+            "fps": 54.18
+          },
+          "work": {
+            "Timestamp": 1758.97,
+            "TaskDuration": 1576.05,
+            "ScriptDuration": 50.62,
+            "LayoutDuration": 30.12,
+            "RecalcStyleDuration": 145.66,
+            "LayoutCount": 95,
+            "RecalcStyleCount": 95
+          }
+        },
+        {
+          "name": "resume",
+          "writes": {},
+          "animations": 167,
+          "long": [
+            52
+          ],
+          "response": null,
+          "frame": {
+            "n": 27,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 66.8,
+            "over25": 4,
+            "over50": 1,
+            "fps": 49.09
+          },
+          "work": {
+            "Timestamp": 595.57,
+            "TaskDuration": 558,
+            "ScriptDuration": 17.01,
+            "LayoutDuration": 6.56,
+            "RecalcStyleDuration": 38.09,
+            "LayoutCount": 29,
+            "RecalcStyleCount": 29
+          }
+        },
+        {
+          "name": "stream",
+          "writes": {},
+          "animations": 167,
+          "long": [],
+          "response": null,
+          "frame": {
+            "n": 18,
+            "p50": 33.3,
+            "p95": 50.1,
+            "max": 50.1,
+            "over25": 12,
+            "over50": 1,
+            "fps": 34.84
+          },
+          "work": {
+            "Timestamp": 558.94,
+            "TaskDuration": 517.36,
+            "ScriptDuration": 14.42,
+            "LayoutDuration": 9.7,
+            "RecalcStyleDuration": 170.85,
+            "LayoutCount": 29,
+            "RecalcStyleCount": 29
+          }
+        },
+        {
+          "name": "narration",
+          "writes": {},
+          "animations": 167,
+          "long": [],
+          "response": 81.8,
+          "frame": {
+            "n": 13,
+            "p50": 16.7,
+            "p95": 50,
+            "max": 50,
+            "over25": 5,
+            "over50": 1,
+            "fps": 41.05
+          },
+          "work": {
+            "Timestamp": 347.27,
+            "TaskDuration": 315.93,
+            "ScriptDuration": 6.93,
+            "LayoutDuration": 6.84,
+            "RecalcStyleDuration": 52.95,
+            "LayoutCount": 15,
+            "RecalcStyleCount": 19
+          }
+        },
+        {
+          "name": "release",
+          "writes": {},
+          "animations": 102,
+          "long": [
+            50
+          ],
+          "response": 96.7,
+          "frame": {
+            "n": 16,
+            "p50": 16.7,
+            "p95": 50,
+            "max": 50,
+            "over25": 3,
+            "over50": 1,
+            "fps": 48
+          },
+          "work": {
+            "Timestamp": 343.91,
+            "TaskDuration": 222.57,
+            "ScriptDuration": 13.02,
+            "LayoutDuration": 15.87,
+            "RecalcStyleDuration": 55.86,
+            "LayoutCount": 16,
+            "RecalcStyleCount": 20
+          }
+        }
+      ],
+      "hidden": {
+        "Timestamp": 2404.73,
+        "TaskDuration": 0.52,
+        "ScriptDuration": 0,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0
+      },
+      "visibility": {
+        "hidden": 5597.299999999814,
+        "visible": 8061.5,
+        "focused": 30.399999999906868
+      }
+    },
+    "duel": {
+      "load": {
+        "ready": 1328.7,
+        "dpr": 1,
+        "resources": 292,
+        "bytes": 9031855,
+        "writes": {
+          "avereth-action-choices": 1,
+          "avs-place": 1,
+          "avs-pools": 1,
+          "avs-scene": 2
+        },
+        "work": {
+          "Timestamp": 1857.72,
+          "TaskDuration": -4569.69,
+          "ScriptDuration": -250.89,
+          "LayoutDuration": -133.92,
+          "RecalcStyleDuration": -723,
+          "LayoutCount": -283,
+          "RecalcStyleCount": -297
+        }
+      },
+      "segments": [
+        {
+          "name": "play",
+          "writes": {
+            "avs-place": 1,
+            "avs-scene": 1,
+            "avs-motion": 1
+          },
+          "animations": 68,
+          "long": [
+            106,
+            56
+          ],
+          "response": 127.7,
+          "frame": {
+            "n": 42,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 100.1,
+            "over25": 5,
+            "over50": 2,
+            "fps": 47.55
+          },
+          "work": {
+            "Timestamp": 911,
+            "TaskDuration": 728.15,
+            "ScriptDuration": 94.37,
+            "LayoutDuration": 34.18,
+            "RecalcStyleDuration": 94.45,
+            "LayoutCount": 48,
+            "RecalcStyleCount": 59
+          }
+        },
+        {
+          "name": "skip",
+          "writes": {},
+          "animations": 23,
+          "long": [],
+          "response": 16.8,
+          "frame": {
+            "n": 19,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 16.8,
+            "over25": 0,
+            "over50": 0,
+            "fps": 60.01
+          },
+          "work": {
+            "Timestamp": 344.17,
+            "TaskDuration": 92.07,
+            "ScriptDuration": 3.21,
+            "LayoutDuration": 9.16,
+            "RecalcStyleDuration": 15.38,
+            "LayoutCount": 21,
+            "RecalcStyleCount": 25
+          }
+        }
+      ]
+    },
+    "company": {
+      "load": {
+        "ready": 1034.8,
+        "dpr": 1,
+        "resources": 292,
+        "bytes": 10737246,
+        "writes": {
+          "avereth-action-choices": 1,
+          "avereth-action-targets": 1,
+          "avs-place": 1,
+          "avs-pools": 1,
+          "avs-scene": 2
+        },
+        "work": {
+          "Timestamp": 1517.28,
+          "TaskDuration": -1081.1,
+          "ScriptDuration": -150.69,
+          "LayoutDuration": -53.07,
+          "RecalcStyleDuration": -140.03,
+          "LayoutCount": -77,
+          "RecalcStyleCount": -99
+        }
+      },
+      "segments": [
+        {
+          "name": "play",
+          "writes": {
+            "avs-place": 1,
+            "avs-scene": 1
+          },
+          "animations": 45,
+          "long": [],
+          "response": 58.2,
+          "frame": {
+            "n": 24,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 33.4,
+            "over25": 2,
+            "over50": 0,
+            "fps": 55.39
+          },
+          "work": {
+            "Timestamp": 449.99,
+            "TaskDuration": 169.05,
+            "ScriptDuration": 10.46,
+            "LayoutDuration": 16.85,
+            "RecalcStyleDuration": 46,
+            "LayoutCount": 28,
+            "RecalcStyleCount": 36
+          }
+        },
+        {
+          "name": "select",
+          "writes": {
+            "avs-scene": 2
+          },
+          "animations": 45,
+          "long": [
+            50
+          ],
+          "response": 62.7,
+          "frame": {
+            "n": 13,
+            "p50": 16.7,
+            "p95": 50,
+            "max": 50,
+            "over25": 1,
+            "over50": 1,
+            "fps": 52
+          },
+          "work": {
+            "Timestamp": 307.1,
+            "TaskDuration": 138.69,
+            "ScriptDuration": 8.04,
+            "LayoutDuration": 12.85,
+            "RecalcStyleDuration": 41.45,
+            "LayoutCount": 20,
+            "RecalcStyleCount": 34
+          }
+        },
+        {
+          "name": "release",
+          "writes": {
+            "avs-scene": 1
+          },
+          "animations": 45,
+          "long": [],
+          "response": 52.4,
+          "frame": {
+            "n": 19,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 33.3,
+            "over25": 1,
+            "over50": 0,
+            "fps": 57.01
+          },
+          "work": {
+            "Timestamp": 347.83,
+            "TaskDuration": 132.61,
+            "ScriptDuration": 9.44,
+            "LayoutDuration": 13.18,
+            "RecalcStyleDuration": 37.21,
+            "LayoutCount": 23,
+            "RecalcStyleCount": 32
+          }
+        },
+        {
+          "name": "adopt",
+          "writes": {
+            "avereth-action-choices": 1,
+            "avereth-action-targets": 1,
+            "avs-scene": 1
+          },
+          "animations": 45,
+          "long": [],
+          "response": 86.7,
+          "frame": {
+            "n": 10,
+            "p50": 16.7,
+            "p95": 50,
+            "max": 50,
+            "over25": 3,
+            "over50": 1,
+            "fps": 42.86
+          },
+          "work": {
+            "Timestamp": 247.82,
+            "TaskDuration": 148.52,
+            "ScriptDuration": 24.02,
+            "LayoutDuration": 13.9,
+            "RecalcStyleDuration": 51.72,
+            "LayoutCount": 16,
+            "RecalcStyleCount": 28
+          }
+        }
+      ]
+    }
+  },
+  "browser": "156.0.8078.79",
+  "gpu": {
+    "devices": [
+      {
+        "vendorId": 65535,
+        "deviceId": 65535,
+        "vendorString": "Google Inc. (Google)",
+        "deviceString": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+        "driverVendor": "SwANGLE",
+        "driverVersion": "5.0.0"
+      }
+    ],
+    "features": {
+      "2d_canvas": "unavailable_software",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "disabled_software",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "disabled_off",
+      "rasterization": "disabled_software",
+      "raw_draw": "disabled_off_ok",
+      "skia_graphite": "disabled_off",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "disabled_software",
+      "video_encode": "disabled_software",
+      "vulkan": "disabled_off",
+      "webgl": "unavailable_software",
+      "webgpu": "unavailable_software",
+      "webgpu_on_vk_via_gl_interop": "disabled_off",
+      "webnn": "unavailable_software"
+    }
+  },
+  "repeated": {
+    "load": {
+      "ready": 848,
+      "dpr": 1,
+      "resources": 292,
+      "bytes": 9031855,
+      "writes": {
+        "avereth-action-choices": 1,
+        "avs-place": 1,
+        "avs-pools": 1,
+        "avs-scene": 2
+      },
+      "work": {
+        "Timestamp": 1397.39,
+        "TaskDuration": -832.65,
+        "ScriptDuration": -71.64,
+        "LayoutDuration": -65.07,
+        "RecalcStyleDuration": -193.82,
+        "LayoutCount": -98,
+        "RecalcStyleCount": -152
+      }
+    },
+    "n": 30,
+    "measurements": [
+      {
+        "count": 2,
+        "play": {
+          "n": 2,
+          "p50": 77.8,
+          "p95": 78.7,
+          "max": 78.7
+        },
+        "skip": {
+          "n": 2,
+          "p50": 18.5,
+          "p95": 21.8,
+          "max": 21.8
+        },
+        "writes": {
+          "avereth-action-choices": 0,
+          "avs-place": 4,
+          "avs-pools": 0,
+          "avs-scene": 4,
+          "avs-motion": 2
+        },
+        "work": {
+          "Timestamp": 311.06,
+          "TaskDuration": 301.93,
+          "ScriptDuration": 63.73,
+          "LayoutDuration": 22.38,
+          "RecalcStyleDuration": 124.67,
+          "LayoutCount": 23,
+          "RecalcStyleCount": 56
+        },
+        "afterGC": {
+          "jsMB": 37.5,
+          "Nodes": 7119,
+          "JSEventListeners": 460,
+          "Documents": 10,
+          "live": [
+            618,
+            22
+          ]
+        }
+      },
+      {
+        "count": 10,
+        "play": {
+          "n": 8,
+          "p50": 124,
+          "p95": 258.4,
+          "max": 258.4
+        },
+        "skip": {
+          "n": 8,
+          "p50": 34.2,
+          "p95": 108.9,
+          "max": 108.9
+        },
+        "writes": {
+          "avereth-action-choices": 0,
+          "avs-place": 16,
+          "avs-pools": 0,
+          "avs-scene": 16,
+          "avs-motion": 8
+        },
+        "work": {
+          "Timestamp": 2109.84,
+          "TaskDuration": 2088.99,
+          "ScriptDuration": 482.04,
+          "LayoutDuration": 144.83,
+          "RecalcStyleDuration": 890.57,
+          "LayoutCount": 91,
+          "RecalcStyleCount": 214
+        },
+        "afterGC": {
+          "jsMB": 37.97,
+          "Nodes": 7119,
+          "JSEventListeners": 460,
+          "Documents": 10,
+          "live": [
+            618,
+            22
+          ]
+        }
+      },
+      {
+        "count": 20,
+        "play": {
+          "n": 10,
+          "p50": 71.7,
+          "p95": 133.6,
+          "max": 133.6
+        },
+        "skip": {
+          "n": 10,
+          "p50": 22.6,
+          "p95": 60,
+          "max": 60
+        },
+        "writes": {
+          "avereth-action-choices": 0,
+          "avs-place": 20,
+          "avs-pools": 0,
+          "avs-scene": 20,
+          "avs-motion": 10
+        },
+        "work": {
+          "Timestamp": 1713.06,
+          "TaskDuration": 1697.23,
+          "ScriptDuration": 378.92,
+          "LayoutDuration": 87.92,
+          "RecalcStyleDuration": 704.93,
+          "LayoutCount": 112,
+          "RecalcStyleCount": 269
+        },
+        "afterGC": {
+          "jsMB": 38.04,
+          "Nodes": 7119,
+          "JSEventListeners": 460,
+          "Documents": 10,
+          "live": [
+            618,
+            22
+          ]
+        }
+      },
+      {
+        "count": 30,
+        "play": {
+          "n": 10,
+          "p50": 95.8,
+          "p95": 226.3,
+          "max": 226.3
+        },
+        "skip": {
+          "n": 10,
+          "p50": 27.1,
+          "p95": 54.2,
+          "max": 54.2
+        },
+        "writes": {
+          "avereth-action-choices": 0,
+          "avs-place": 20,
+          "avs-pools": 0,
+          "avs-scene": 20,
+          "avs-motion": 10
+        },
+        "work": {
+          "Timestamp": 1955.56,
+          "TaskDuration": 1905.14,
+          "ScriptDuration": 429.81,
+          "LayoutDuration": 110.93,
+          "RecalcStyleDuration": 909.68,
+          "LayoutCount": 114,
+          "RecalcStyleCount": 274
+        },
+        "afterGC": {
+          "jsMB": 38.09,
+          "Nodes": 7119,
+          "JSEventListeners": 460,
+          "Documents": 10,
+          "live": [
+            618,
+            22
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "release": {
+    "profile": "release",
+    "files": 156,
+    "version": "4.3.0-c.6.6.306",
+    "sha": "319f8ad5f5f555c0adac547bbb2d997202a27c23",
+    "dirty": false,
+    "ms": 126259,
+    "ok": false,
+    "status": "failed",
+    "counts": {
+      "tests": 1036,
+      "failed": 4,
+      "passed": 1032,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 1036,
+      "suites": 0
+    },
+    "known": [
+      {
+        "datei": "tests/v4/living_world.test.js",
+        "test": "World | Scarp Hold through the host, mixed encounter, player targets, saved roles, clear",
+        "signatur": {
+          "error": "AssertionError",
+          "code": "ERR_ASSERTION",
+          "operator": "strictEqual",
+          "actual": 0,
+          "expected": 3,
+          "at": "tests/v4/living_world.test.js:178"
+        },
+        "befund": "Nach dem Abstieg in \"Outer relay\" hat der erste Begegnungsplatz der Ebene 1 0 statt 3 Gegner im Spiel. Rot seit vor A0 e9929a83 (Handelsarchitektur Kapitel 17 §2); Ursache offen: Produkt oder Erwartung."
+      },
+      {
+        "datei": "tests/v4/quest_families.test.js",
+        "test": "the real walk from the hall takes 15 minutes, including after a saved event fold",
+        "signatur": {
+          "error": "AssertionError",
+          "code": "ERR_ASSERTION",
+          "operator": "strictEqual",
+          "actual": 5,
+          "expected": 15,
+          "at": "tests/v4/quest_families.test.js:513"
+        },
+        "befund": "Der Fußweg von der Gildenhalle zum Questort (source.branch) bucht 5 statt 15 Minuten; die Fristprüfung (Ende 14 oder 15) hängt an dieser Dauer. Rot seit vor A0 e9929a83 (Kapitel 17 §2); Ursache offen: Produkt oder Erwartung."
+      }
+    ],
+    "unregistered": [
+      {
+        "file": "tests/v4/living_world.test.js",
+        "line": 38,
+        "name": "World | plate identity, scope, supported families and approved windows",
+        "status": "failed",
+        "signature": {
+          "error": "AssertionError",
+          "code": "ERR_ASSERTION",
+          "operator": "deepStrictEqual",
+          "actual": [
+            "Noble District · The Crown",
+            "ward",
+            "town.crownheart"
+          ],
+          "expected": [
+            "Noble District",
+            "ward",
+            "town.crownheart"
+          ],
+          "at": "tests/v4/living_world.test.js:43"
+        }
+      },
+      {
+        "file": "tests/v4/living_world.test.js",
+        "line": 76,
+        "name": "World | the district and its eponymous landmark have distinct identities",
+        "status": "failed",
+        "signature": {
+          "error": "AssertionError",
+          "code": "ERR_ASSERTION",
+          "operator": "==",
+          "actual": "(undefined)",
+          "expected": true,
+          "at": "tests/v4/living_world.test.js:35"
+        }
+      }
+    ]
+  },
+  "a0Comparison": {
+    "profile": "quick",
+    "files": 1,
+    "version": "4.3.0-c.6.6.306",
+    "sha": "2a3df80ae9e1019c907a3dc617579408de0c63a6",
+    "dirty": false,
+    "ms": 1027,
+    "ok": false,
+    "identicalUnregisteredSignatures": true
+  },
+  "st": {
+    "st": {
+      "version": "1.19.1",
+      "commit": "82b64a45c34facbc98ff4b9f33c067d3ccab6a17"
+    },
+    "node": "24.22.1",
+    "chromium": "156.0.8078.79",
+    "engine": {
+      "version": "4.3.0-c.6.6.306",
+      "commit": "21ab49ad0",
+      "branch": "experiment/ui-rendering-architecture",
+      "dirty": false
+    },
+    "mode": "campaign_current",
+    "ok": true,
+    "exit": 0,
+    "seconds": 188,
+    "checks": 79,
+    "passed": 79,
+    "failed": [],
+    "page_errors": 0,
+    "calls": 63,
+    "commentColors": [
+      {
+        "stage": false,
+        "comment": "rgb(220, 220, 210)",
+        "narration": "rgb(220, 220, 210)"
+      },
+      {
+        "stage": true,
+        "comment": "rgb(250, 239, 219)",
+        "narration": "rgb(250, 239, 219)"
+      }
+    ],
+    "outfit": {
+      "before": {
+        "shown": "Waffe abgelegt",
+        "hidden": true,
+        "booked": true
+      },
+      "cancelled": {
+        "shown": "Waffe abgelegt",
+        "hidden": true,
+        "booked": true
+      },
+      "after": {
+        "shown": "Waffe abgelegt",
+        "hidden": true,
+        "booked": true
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Die Drachenfurt
+
+[Bewegungsstudie öffnen](index.html) und bei **Lichtklinge** oder **Feuersiegel** anhalten. Der Regler erlaubt die freie Sichtung des 9,1 Sekunden langen Ablaufs. Die Begegnung ist erfunden und ausschließlich für die Grafikstudie choreografiert. Weder das Schwert noch das Siegel buchen eine Spielhandlung. Die Datei enthält alle Zeichnungen und läuft ohne Host, Netz, Ton oder Bibliotheken.
+
+**Verfahren.** Eigene Canvas-2D-Zeichnungen aus gefüllten Konturen und Linien. Die Bergketten, das Tal mit der Bogenbrücke und die Zweige bewegen sich in getrennten Tiefenebenen. Die Schwertmagierin verlagert das Gewicht zwischen den Fußpunkten. Die Klinge zieht eine Spur aus ihren früheren Posen. Wind verformt einzelne Bahnen für Mantel, Haar und Fäden. Am Hals des Drachen verändern sich Umriss, Schuppen und Stacheln entlang einer kubischen Kurve. Das Wasser spiegelt horizontale Streifen des gerade gezeichneten Bildes, einschließlich der tiefen Lichtfarben und der bewegten Figuren. Statische Flächen und häufige Konturen werden wiederverwendet.
+
+**Eignung.** Der starke Hell-Dunkel-Kontrast und die gemeinsame Farbpalette halten den Ablauf im kleinen Fenster lesbar. Die detaillierte Silhouette, ihre Bewegungsgrenzen und die Haltung zum Schwert erfordern individuelle Zeichnungen. Eine andere Waffe oder ein neues Körpermodell braucht entsprechende Anpassung. Die Spiegelung und die vielen Konturen kosten Rechenzeit. Diese Variante eignet sich zur Erprobung einzelner Inszenierungen. Für große Gruppen müsste man Reflexe und Schuppendetails reduzieren und entfernte Körper zusammenfassen.
+
+**Sichtung.** In Chromium 156 headless mit deaktivierter Grafikbeschleunigung bei 1.280 × 720, DPR 1 geprüft. Vier Standbilder bei 0,33 / 2,05 / 2,39 / 5,80 s sowie Autostart, Pause und Kapitelsprung im eingebetteten 896 × 504-Fenster geprüft. Bei reduzierter Bewegung beginnt die Ansicht im Standbild. Die Uhr setzt bei ausgeblendetem Tab aus.
+
+**Laststichprobe.** Im selben Cloud-Browser nach dem letzten Standbild gestartet. Eine zweite `requestAnimationFrame`-Schleife zählte über 9,525 s 240 Bildabstände, Mittel 39,6 ms, p95 100,1 ms, rund 25 Bildtakte pro Sekunde. Die Messung im gemeinsam genutzten System ist eine Orientierung unter Software-Rendering. Für den Produktbetrieb bleiben erhebliche Ruckler und die Messung auf realer Hardware offen.

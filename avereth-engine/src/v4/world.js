@@ -147,7 +147,8 @@ export function endClass(rule, why = '') {
 
 /** Kampfregie: this turn's booked grants and objects, with the names of the untold local fight ends' grants added. */
 function untoldBooked(booked, engineObjects, untold) {
-    const names = untold.length ? engineObjects.filter((x) => untold.includes(x.id)).map((x) => x.name) : [];
+    const ids = new Set(untold.map((g) => g.id));
+    const names = ids.size ? engineObjects.filter((x) => ids.has(x.id)).map((x) => x.name) : [];
     return { ...booked, ...(names.length ? { grants: [...new Set([...(booked.grants || []), ...names])] } : {}), engineObjects };
 }
 
@@ -430,8 +431,8 @@ function noRoleWords(answer) {
 }
 
 export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=null, msg = null, prose = '', chronicle = null, invalid = [], planned = [], booked: bookedBands = [], untold = [], untoldFightMin = 0 } = {}) {
-    // Kampfregie (experiment/hybrid-combat-architecture): untold, the objects the fight ends of local rounds since the last
-    // told reply granted (combat_director.js untoldGrants): this reply's telling of them is no new find either
+    // Kampfregie (.303): untold, the grants of the fight ends of local rounds since the last told reply, as each booked them
+    // (combat_director.js untoldGrants): this reply's telling of them is no new find either, also when spent or sold since
     // diagnosis of this reply's movement (extract.applied moves): Arch-P3 a coupled arrival the reply contradicts
     const moves = {};
     // Arch-P4 (§13.7.1, §13.8): the reply's lines as the one parser read them (extract.js parseExtraction). An authorized way
@@ -736,7 +737,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     };
     const namedHere = new Set(); // Patch 4: the creatures an entry of this answer named (new, returning or named again)
     const huntSingles = new Set(); // GPT-U30-02: the members of a hunt's group find a line of one of this answer named
-    // Kampfforschung III (fight time, GPT review): a turn the engine resolved as a fight round has the fight's time only,
+    // Kampfregie (.303, fight time): a turn the engine resolved as a fight round has the fight's time only,
     // which the engine books when the fight ends (combat_director.js combatClock, every mode): the story books none for it,
     // also in the turn that ends it, so no fight is timed twice. An attack that was refused or started nothing fought no
     // round: the reply's time stays as it was
@@ -746,7 +747,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     // extractor's time for the same span is not booked again (its minutes cover the booked ones first)
     const booked = auth.c ? auth.booked_min || 0 : 0;
     let bookedLeft = booked;
-    // Kampfforschung III (GPT-Gegenreview): a fight that ended in local rounds since the last told reply has its time booked
+    // Kampfregie (.303): a fight that ended in local rounds since the last told reply has its time booked
     // (combatClock, untoldFightMin); this reply tells it as what has happened. The reply's time counts against those minutes
     // first and only the rest is new (what Alaric does after the fight books its own time), so no fight is timed twice
     let fightLeft = fightTurn ? 0 : Math.max(0, Number(untoldFightMin) || 0);
@@ -4970,7 +4971,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             const g = groups.find((x) => x.ids.includes(ref));
             if (g && fits(g)) {
                 grantedNames.add(normText(d.name));
-                reject(d, 'engine_booked', `the engine granted it this turn already: ${g.qty > 1 ? `${g.qty}× ` : ''}${g.name} (${g.ids.join(', ')}), already with ${entityLabel(s, grants.find((x) => x.id === ref).holder?.entity || 'pc')}; the story telling of it is no second object`);
+                reject(d, 'engine_booked', `the engine granted it this turn already: ${g.qty > 1 ? `${g.qty}× ` : ''}${g.name} (${g.ids.join(', ')}), ${g.gone ? 'used up or handed on since' : `already with ${entityLabel(s, grants.find((x) => x.id === ref).holder?.entity || 'pc')}`}; the story telling of it is no second object`);
                 return { same: true };
             }
             snap(d, 'same_as_unmatched', `same_as ${ref.slice(0, 60)} names no thing the engine granted this turn that ${String(d.name).slice(0, 40)} can be`);

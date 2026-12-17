@@ -1,4 +1,4 @@
-// Kampfregie (Forschung "Hybride Kampfarchitektur", experiment/hybrid-combat-architecture; src/v4/combat_director.js):
+// Kampfregie (.303, research "Hybride Kampfarchitektur"; src/v4/combat_director.js):
 // a HUD round of a fight without own words may stay local (System panel + stage, no narrator, no extractor); beats read
 // from booked data alone open the story; the untold rounds reach the next told turn as one registered block.
 //   - without the setting every round is told as on the product path (the engine default 'narrated')

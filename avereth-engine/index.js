@@ -26,7 +26,7 @@ import { createWorldJobs } from './src/v4/world_jobs.js';
 import { validateState } from './src/validate.js';
 import { newSeed } from './src/rng.js';
 import { parseSwaps, hash32, ENGINE_VERSION, NARRATOR_CONTRACT_REVISION } from './src/util.js';
-import { migrateSettings, SETTINGS_REV } from './src/settings.js';
+import { migrateSettings, SETTINGS_REV, COMBAT_DEFAULT } from './src/settings.js';
 import { testXpFactor } from './src/progression.js';
 import { installDraftActions } from './src/ui_actions.js';
 import { createRequestControl, capacityError } from './src/v4/request_control.js';
@@ -47,7 +47,7 @@ import { statusModel } from './src/ui/model/status.js';
 const MODULE = 'avereth';
 const PROMPT_KEY = 'avereth_engine';
 const LORE_KEY = 'avereth_lore_keys';
-const DEFAULTS = { enabled: true, compactHistory: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, contextPlan: true, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, boardVariable: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, combatNarration: 'narrated', xpMultiplier: 1, settingsRev: SETTINGS_REV };
+const DEFAULTS = { enabled: true, compactHistory: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, contextPlan: true, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, boardVariable: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, combatNarration: COMBAT_DEFAULT.mode, xpMultiplier: 1, settingsRev: SETTINGS_REV };
 const REPORT_WAIT_MS = 60000; // the next turn waits this long at most for a report still being asked for
 const LLM_TIMEOUT_MS = 120000;
 
@@ -275,13 +275,13 @@ function newXpMultiplier() {
 function engineSettings() {
     const s = settings();
     const recentTurns = s.historyTurns > 0 ? Math.min(s.recentTurns, s.historyTurns) : s.recentTurns;
-    // Kampfregie: the hybrid modes keep a round local only where the stage shows it (combat_director.js)
+    // Kampfregie: a round stays local only where the stage shows it, except in Mechanisch (combat_director.js combatCue)
     return { ...s, recentTurns, engineLore: !loreFromWorldInfo(), combatStage: !!stage?.isActive?.() };
 }
 
 function postPanel(text, hud = null, prose = null) {
     const c = ctx();
-    // Kampfforschung III: a local round's commentary stands above its receipt, as prose (the message is a System one:
+    // Kampfregie: a local round's commentary stands above its receipt, as prose (the message is a System one:
     // never in the narrator's history; the next told turn hears it from the record as colour only)
     const message = {
         name: 'Avereth System', is_user: false, is_system: true, send_date: new Date().toLocaleString(),
@@ -535,8 +535,8 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
             c.chat[r.index].is_system = true;
             document.querySelector(`#chat .mes[mesid="${r.index}"]`)?.setAttribute('is_system', 'true');
             if(!type || type==='normal')stage?.book(c.chat,r.index);
-            // Kampfforschung III: the commentary is asked while the stage plays the round (the composer waits for it);
-            // its failure leaves the receipt alone (runtime.js commentRound)
+            // Kampfregie: the commentary is asked while the stage plays the round (the composer waits for it, at most
+            // COMMENT_TIMEOUT_MS); its failure leaves the receipt alone (runtime.js commentRound)
             let said = null;
             if (r.comment) {
                 // the round is booked: on disk before the commentary is asked (a chat left meanwhile keeps its round)
@@ -899,13 +899,10 @@ function mountSettings() {
         <option value="v3">V3 (fact report in the reply)</option>
       </select></label>
       <label class="avereth-row" title="V4-C, the product path (V4 campaigns): one planner call reads every free-text message, in fights too (skill aliases, free target references, skills on things, several actions); a validator checks it and the engine resolves it. Off: the historical V4-A path (regex in fights, interpreter in the story). Applies to campaigns started from now on; a running campaign keeps its path.">Semantic planner (V4-C) for new campaigns <input type="checkbox" id="avereth_planner"></label>
-      <label class="avereth-row" title="Kampfregie (experiment): how HUD rounds of a fight are told. Erzählt: every round is narrated (N + X), as on the product path (the default). Hybrid: a HUD round without own words is resolved by the engine and shown on the stage and as a System panel, without a model call; the opening against people who can be talked to, turning points (a talker badly hurt or losing a comrade, an ally down or near the end, Alaric in peril, a champion badly hurt or down, the last foe, someone joins, leaves or turns) and the end of the fight are narrated, with the untold rounds in the narrator's context. Hybrid eng (N3): as Hybrid, but local only when Alaric fights alone against creatures without a mind of their own; companions, people, humanoids, flights and chases are narrated. Both hybrid modes need the stage: in the classic view every round is narrated. Mechanisch: every HUD round stays local, the end of the fight too, except Alaric's death and a development (a Skill, an offer), which are always narrated. Kommentar (Kampfforschung III): as Mechanisch, but each local round gets a short commentary (one small model call with the round's facts only, no extraction; it binds nothing). Adaptiv: a moment with people in it (who can be talked to, a known face, a companion, a boss, someone leaving or turning, the end of a fight against minds) is narrated; another turning point gets a commentary; a round without one stays on the stage alone. Own words (typed text, HUD + own text, the box Runde erzählen) always open the story.">Kampfregie <select id="avereth_combatnarration">
+      <label class="avereth-row" title="Kampfregie: how a HUD round of a fight without own words appears. The engine books every round alike; only its telling differs. Adaptiv: a moment with people in it (who can be talked to, a known face, a companion, a boss, someone leaving or turning, the end of a fight against minds) is narrated; another turning point gets a short commentary that binds nothing; a round without one stays on the stage with its receipt. Erzählt: every round is narrated (narrator and extraction). Mechanisch: every such round stays on the stage with its receipt, the end of the fight too. Always narrated: own words (typed text, HUD + own text, the box Runde erzählen), Alaric's death and a development. Without the stage (the classic view) every round is narrated, except in Mechanisch.">Kampfregie <select id="avereth_combatnarration">
+        <option value="adaptive">Adaptiv (Personen erzählt, Wendepunkte kommentiert, sonst Bühne)</option>
         <option value="narrated">Erzählt (jede Runde)</option>
-        <option value="hybrid">Hybrid (Wendepunkte erzählt)</option>
-        <option value="hybrid_strict">Hybrid eng (N3: allein gegen Kreaturen)</option>
-        <option value="mechanical">Mechanisch (nur Bühne)</option>
-        <option value="commentary">Kommentar (jede lokale Runde kurz kommentiert)</option>
-        <option value="adaptive">Adaptiv (sozial erzählt, Wendepunkte kommentiert, sonst Bühne)</option>
+        <option value="mechanical">Mechanisch (nur Bühne und Quittung)</option>
       </select></label>
       <label class="avereth-row" title=".281 F5a: the engine block packed by its source register: mandatory fields never displaced, rule texts in the rules allowance, scene and continuity in the flexible budget by the situation of the turn. Off: the old packing with the context budget below."><input type="checkbox" id="avereth_contextplan"> Context plan v2</label>
       <label class="avereth-row" title=".281 F5b: the planner's and the extractor's catalogs show their directories in tiers: what the turn refers to or needs, and the known names of the message and the last reply, always in full; places, objects, contracts and people beyond the starting caps short or by name (every id stays valid); the gear market in full only in a trade. Off: the full directories of .280."><input type="checkbox" id="avereth_catalogcaps"> Directory caps (planner/extractor)</label>

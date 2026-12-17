@@ -65,7 +65,7 @@ import { PLANNER_VERSION, MECH_TYPES, planContext, withContentSkills, plannerReq
 import { unlistedIntent } from './unlisted.js';
 import { crowdCount, personWords, bystanderEvents } from './settlement.js';
 import { combatChronicle, chronicleLine } from './combat_truth.js';
-import { combatNarration, combatCue, localCombatPanel, localTurnEnd, combatClock, worldLines, untoldRounds, untoldGrants, commentRequest, commentText, proseTail, DIRECTOR_VERSION } from './combat_director.js';
+import { combatNarration, combatCue, localCombatPanel, localTurnEnd, combatClock, worldLines, untoldRounds, untoldGrants, grantSnapshot, commentRequest, commentText, proseTail, DIRECTOR_VERSION, COMMENT_TIMEOUT_MS } from './combat_director.js';
 import { specialTurn, panelTurn } from './turn_kind.js';
 import { skillOf, rulesetOf } from '../content.js';
 import { incompleteOf } from './reply_hints.js';
@@ -80,7 +80,7 @@ export const LLM = {
     board: { temperature: 0.6, maxTokens: 3000 },
     plan: { temperature: 0.1, maxTokens: 2000 },
     forge: { temperature: 0.6, maxTokens: 1500 },
-    // Kampfforschung III: the short commentary of a local fight round (30–80 words asked; room for a model that runs long)
+    // Kampfregie: the short commentary of a local fight round (30–80 words asked; room for a model that runs long)
     comment: { temperature: 0.8, maxTokens: 220 },
 };
 export const LATE_CORRECTION = 'The engine could not record what your last reply established (it was not read in time): nothing of it changed the game state. The state above is authoritative.';
@@ -1019,13 +1019,13 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             const m=validateActionSelection(actionInput.selection,before,content).mapped;
             r=await executeMappedTurn(chat,content,{u,before,m,inputHash,llm,previous:null,typed:true,isCurrent:current,routine,hintSlot:settings.hintSlot !== false,
                 irRec:{v:IR_VERSION,route:m.route,reason:'hud',links:[],acts:[{...actionInput.selection,source:'hud'}]}});
-            // Kampfregie (experiment/hybrid-combat-architecture): a HUD round without own words may stay local (no N, no X):
+            // Kampfregie (.303): a HUD round without own words may stay local (no N, no X):
             // a System panel and the stage; its records reach the next told turn (combat_director.js combatSinceBlock)
             // (a round of a fight only; the classic view without the stage: settings.combatStage false)
             const mode = combatNarration(settings);
             const outcome = r.events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome;
-            // a fight this round ended took its time, in every mode (Kampfforschung III: one fight time whatever the
-            // narration; the extractor books none for a fight turn, world.js)
+            // a fight this round ended took its time, in every mode (one fight time whatever the narration; the extractor
+            // books none for a fight turn, world.js)
             const clock = !r.action_error && outcome?.kind === 'combat' && !specialTurn(r) ? combatClock(outcome) : null;
             if (clock) r.events.push(clock);
             if (mode !== 'narrated' && !r.action_error && outcome?.kind === 'combat') {
@@ -1042,8 +1042,9 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
                     r.events.push(...end.events);
                     const seen = (cue.seen || []).filter((b) => b.weight !== 'scope');
                     const world = worldLines(end.state, end);
-                    // what this fight end granted: the next told reply's extractor and turn end book it as the engine's
-                    const grants = outcome.ended ? engineGrants(end.state).map((g) => g.id) : [];
+                    // what this fight end granted, as booked: the next told reply's extractor and turn end treat it as the
+                    // engine's, also when it is spent or sold before that reply (combat_director.js grantSnapshot)
+                    const grants = outcome.ended ? grantSnapshot(end.state, r.events) : [];
                     r.command = { panels: [localCombatPanel(end.state, content, cue, { stage: settings.combatStage !== false, world, clock })], llm: null };
                     r.combat_local = { v: DIRECTOR_VERSION, mode, reason: cue.reason, ...(seen.length ? { beats: seen } : {}), ...(world.length ? { world } : {}),
                         ...(grants.length ? { grants } : {}), ...(clock ? { minutes: clock.d.minutes } : {}), ...(cue.voice === 'comment' ? { voice: 'comment' } : {}), end_ms: end.ms, ms: Date.now() - t1 };
@@ -1131,7 +1132,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         if (r.command.posted && !lostPanel) return { action: 'abort', dirty };
         r.command.posted = true;
         setRec(msg, r);
-        // Kampfforschung III: a local round with a commentary asks for it after this answer (commentRound), while the
+        // Kampfregie: a local round with a commentary asks for it after this answer (commentRound), while the
         // stage plays; a regenerate asks for a new one (the round stays booked)
         const comment = r.combat_local?.voice === 'comment';
         // .281 Etappe 7 (ENT-356): a learning goal given up by #abandon leaves the Charakter pane at once
@@ -1162,13 +1163,15 @@ export function notExecutedCause(r) {
 }
 
 /**
- * Kampfforschung III: the commentary of local round u (its record's combat_local.voice 'comment'): one short call with
- * the round's facts only (combat_director.js commentRequest), kept in the record as combat_local.comment
+ * Kampfregie: the commentary of local round u (its record's combat_local.voice 'comment'): one short call with the
+ * round's facts only (combat_director.js commentRequest), kept in the record as combat_local.comment
  * {text, words, ms, call, flags?} or {error, ms, call} (fail-soft: the round stays a mechanical one). No extraction, no
  * event, no reply: the prose binds nothing. A regenerate calls it again and replaces it. Returns the kept comment, or
  * null (no such round, or the chat moved on: nothing is written then).
+ * @param opts.timeoutMs the longest the receipt waits (COMMENT_TIMEOUT_MS): then the round keeps {error: 'timeout'} and a
+ *        later answer is dropped; the request runs out on its own (a local abort would hold the provider's lease)
  */
-export async function commentRound(chat, u, content, llm, { isCurrent = () => true } = {}) {
+export async function commentRound(chat, u, content, llm, { isCurrent = () => true, timeoutMs = COMMENT_TIMEOUT_MS } = {}) {
     const msg = chat[u];
     const r = msg?.is_user ? rec(msg) : null;
     if (r?.combat_local?.voice !== 'comment') return null;
@@ -1180,7 +1183,9 @@ export async function commentRound(chat, u, content, llm, { isCurrent = () => tr
     const p = lastToldIndex(chat, u);
     const previous = untoldRounds(chat, p, u, rec, messageEvents).map((x) => x.local?.comment?.text).filter(Boolean).at(-1) || null;
     const { messages } = commentRequest(before, after, outcome, content, { previous, lastProse: p >= 0 ? proseTail(chat[p].mes) : null });
-    const a = await ask(llm, messages, 'comment');
+    let timer = null;
+    const late = new Promise((done) => { timer = setTimeout(() => done({ ok: false, timeout: true, error: 'timeout', ms: timeoutMs, call: { purpose: 'comment', ms: timeoutMs, error: true, error_kind: 'timeout' } }), timeoutMs); });
+    const a = await Promise.race([ask(llm, messages, 'comment'), late]).finally(() => clearTimeout(timer));
     // the chat moved on, or this input is no longer the round that was asked about (edited, swiped away): keep nothing
     const cur = chat[u] === msg ? rec(msg) : null;
     if (!isCurrent() || !cur?.combat_local || JSON.stringify(messageEvents(msg)) !== key) return null;
@@ -1363,11 +1368,11 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
     // User29 P33 (#136): what the engine's fight end created this turn, by id and holder: its telling is no new find
     // Kampfregie: and what the fight ends of local rounds since the last told reply created (combat_director.js untoldGrants)
     const untold = untoldOf(chat, id);
-    // Kampfforschung III: a fight that ended in those rounds was timed by the engine; this reply tells it, it books it no more
+    // Kampfregie: a fight that ended in those rounds was timed by the engine; this reply tells it, it books it no more
     const pastFight = o.kind === 'combat' ? 0 : untoldFightMin(chat, id);
     if (pastFight) actions += `\nFIGHT TIME: the fight that ended since the last reply (this reply tells it as what has happened) took ${pastFight} min, already booked by the engine: report no time for that fight; report a time only for what Alaric does after it.`;
     const granted = engineGrantGroups(engineGrants(state, untold));
-    if (granted.length) actions += `\nENGINE GRANTED THIS TURN${untold.length ? ' OR IN A FIGHT END SINCE THE LAST REPLY' : ''} (the engine created these; already in Alaric's pack or with the one it names, not lying in the scene): ${granted.map((g) => `${g.qty > 1 ? `${g.qty}× ` : ''}${g.name} (${g.ids.join(', ')})`).join('; ')}. The reply showing them is no new find: write no object line for them; if you do write one for such a thing, give its id as same_as. Other, additional things the reply shows are reported as usual, without same_as.`;
+    if (granted.length) actions += `\nENGINE GRANTED THIS TURN${untold.length ? ' OR IN A FIGHT END SINCE THE LAST REPLY' : ''} (the engine created these; already in Alaric's pack or with the one it names, not lying in the scene): ${granted.map((g) => `${g.qty > 1 ? `${g.qty}× ` : ''}${g.name} (${g.ids.join(', ')})${g.gone ? ' — used up or handed on since' : ''}`).join('; ')}. The reply showing them is no new find: write no object line for them; if you do write one for such a thing, give its id as same_as. Other, additional things the reply shows are reported as usual, without same_as.`;
     const expectedKeys = o.expected_keys || {};
     const vocab = worldVocab(content.deltaVocab, state);
     const req = extractorRequest(vocab, { catalog: cat.text, actions, player, expectedKeys, reply: msg.mes });
@@ -1506,12 +1511,12 @@ function parseNegotiation(state,content,text,prose) {
 /** The steps of the player's message whose answer the reply left open (never a way: it arrives by default, Arch-P3). */
 const leftOpen = (keys) => `Your last reply left open what happened to: ${keys.map((k) => `action ${k}`).join(', ')}; the engine treats it as not done.`;
 
-/** Kampfregie: what the fight ends of local rounds between the last told reply and reply id granted (object ids). */
+/** Kampfregie: what the fight ends of local rounds between the last told reply and reply id granted (grantSnapshot). */
 function untoldOf(chat, id) {
     return untoldGrants(untoldRounds(chat, lastToldIndex(chat, id), id, rec, messageEvents));
 }
 
-/** Kampfforschung III: the minutes the engine booked for fights that ended in local rounds since the last told reply. */
+/** Kampfregie: the minutes the engine booked for fights that ended in local rounds since the last told reply. */
 function untoldFightMin(chat, id) {
     return untoldRounds(chat, lastToldIndex(chat, id), id, rec, messageEvents)
         .flatMap((x) => messageEvents(chat[x.index])).filter((e) => e.t === 'time.advanced' && e.d?.why === 'combat').reduce((n, e) => n + (Number(e.d.minutes) || 0), 0);

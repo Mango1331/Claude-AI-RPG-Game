@@ -21,6 +21,7 @@ import {randomId} from './util.js';
 import {tacticAsk,leadInstruction,leadBooked} from './ui/model/tactic_ask.js';
 import {areaAim,aimLabel} from './ui/model/area_aim.js';
 import {naturalText} from './action_text.js';
+import {combatNarration} from './v4/combat_director.js';
 
 // A single typed draft and ST send path; the current combat panel is its input surface.
 export function installActionComposer({context,state,content,enabled,settings,blocked,save,retry,status,revision=null}) {
@@ -477,9 +478,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }
         controls.querySelector('#avereth-action-targets').innerHTML=aims;
         const d=draft();chip.hidden=!d && !choice.hint;controls.querySelector('#avereth-action-send-row').hidden=!d;
-        // Kampfregie (experiment): in a fight that is not told round by round, the player may ask for this round's story
+        // Kampfregie (.303): in a fight that is not told round by round, the player may ask for this round's story
         const narrateRow=controls.querySelector('#avereth-action-narrate-row');
-        narrateRow.hidden=!(d && (state().encounter || ['attack','phase'].includes(d.selection.kind)) && ['hybrid','hybrid_strict','mechanical','commentary','adaptive'].includes(settings().combatNarration));
+        narrateRow.hidden=!(d && (state().encounter || ['attack','phase'].includes(d.selection.kind)) && combatNarration(settings())!=='narrated');
         if(narrateRow.hidden)narrateRow.querySelector('input').checked=false;
         chip.querySelector('span').textContent=d?.label || choice.hint || '';
         if(d)mode.value=d.mode;

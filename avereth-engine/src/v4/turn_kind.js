@@ -1,4 +1,4 @@
-// Kampfregie (experiment/hybrid-combat-architecture): the record states that make a turn something other than an
+// Kampfregie (.303): the record states that make a turn something other than an
 // ordinary resolved step, in one place. The runtime (runtime.js prepareGeneration), the host (host.js lastToldIndex) and
 // the Kampfregie (combat_director.js combatCue) read them from here, so a new special state is added once and every
 // reader knows it (GPT counter-review of the Kampfregie: no parallel lists of special cases).

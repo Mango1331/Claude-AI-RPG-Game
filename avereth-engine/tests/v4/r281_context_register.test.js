@@ -64,7 +64,7 @@ test('F5a register: every source has role, class, perspective, cap, growth and s
     // 'settlement' (SETTLEMENT LIFE: Beleg 04 §3 places the line there). It is content, not packing, so the old packing
     // writes it too; only a turn with such an occasion has the section (one corpus turn below: b16-rogue-sale#5)
     // Arch-Paket 2 (§13.5): no npc_arrival (the people of a GO's place are PEOPLE OF lines of PLAYER ACTIONS)
-    // Kampfregie (experiment/hybrid-combat-architecture): one new source, 'combat_since' (the fight rounds no reply has told
+    // Kampfregie (.303): one new source, 'combat_since' (the fight rounds no reply has told
     // yet, class P), right after 'chronicle'. Only a turn after a local round has the section; the digests below stay
     assert.deepEqual(LEGACY_ORDER, ['header', 'where', 'pc', 'creation', 'npc_compact', 'companions', 'roster', 'present', 'settlement', 'settlement_character', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'branch_register', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests_aside', 'quests', 'contract_scene', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'combat_since', 'resolved', 'occasions', 'report']);
     // budgets of F-P4 A+ and the provider assumption of ENT-343 (unverified, no request made)

@@ -276,18 +276,26 @@ export const lootedHere = (s) => (s.scene?.present || []).filter((id) => s.entit
  * User29 P33 (#136: two Stamina Tonics of the special reward in his pack, and "two small stoppered vials" the story laid
  * beside the dead chief made a second object on the ground): the things the engine's fight end created this turn, its
  * special reward and its loot objects, with id, name, units and holder. Read from the state, nothing new is stored.
- * @returns {{id: string, name: string, qty: number, holder: object, kind: string, use: string|null}[]}
+ * @param untold the grants of local fight ends since the last told reply (combat_director.js untoldGrants)
+ * @returns {{id: string, name: string, qty: number, holder: object|null, kind: string, use: string|null, gone?: true}[]}
  */
 export function engineGrants(s, untold = []) {
     const o = s?.last?.outcome;
-    // Kampfregie (experiment/hybrid-combat-architecture): what the fight ends of local rounds since the last told reply
-    // granted (combat_director.js untoldGrants) counts as this turn's grant: the reply that tells them books none again
     if (!o?.ended && !untold.length) return [];
     const ids = new Set(o?.ended ? (o.rewards || []).flatMap((r) => r.objects || []) : []);
     if (o?.ended) for (const x of Object.values(s.objects || {})) if (x?.source?.how === 'loot' && x.source.turn === s.turn) ids.add(x.id);
-    for (const id of untold) ids.add(id);
-    return [...ids].map((id) => s.objects?.[id]).filter((x) => x && !x.holder?.consumed)
+    const now = [...ids].map((id) => s.objects?.[id]).filter((x) => x && !x.holder?.consumed)
         .map((x) => ({ id: x.id, name: x.name, qty: x.qty ?? 1, holder: x.holder, kind: x.kind || 'item', use: x.use || null }));
+    // Kampfregie (.303): what the fight ends of local rounds since the last told reply granted (combat_director.js
+    // untoldGrants), as each booked it (grantSnapshot), counts as this turn's grant: the reply that tells them books none
+    // again. Spent, sold or handed on since (gone: used up, or no longer with the one it was granted to), it is still
+    // that grant: the reply's telling of it is no new find either
+    const past = untold.filter((g) => g?.id && !ids.has(g.id)).map((g) => {
+        const x = s.objects?.[g.id];
+        const gone = !x || !!x.holder?.consumed || (!!g.holder?.entity && x.holder?.entity !== g.holder.entity);
+        return { id: g.id, name: g.name ?? x?.name ?? g.id, qty: g.qty ?? 1, holder: gone ? null : x.holder, kind: g.kind || 'item', use: g.use ?? null, ...(gone ? { gone: true } : {}) };
+    });
+    return [...now, ...past];
 }
 
 /** The engine's grants of this turn by name: "2× fine F-Rank Stamina Tonic (obj.a, obj.b)". */
@@ -300,5 +308,6 @@ export function engineGrantGroups(grants) {
         x.ids.push(g.id);
         by.set(k, x);
     }
-    return [...by.values()];
+    // Kampfregie: a group whose every grant was spent, sold or handed on since its fight end says so (gone)
+    return [...by.values()].map((x) => (x.ids.every((id) => grants.find((g) => g.id === id)?.gone) ? { ...x, gone: true } : x));
 }

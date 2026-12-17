@@ -4,7 +4,7 @@
 import { ENG, content } from './lib.mjs';
 
 const { goldEvidence } = await import(ENG + '/src/economy.js');
-const { purchaseQuantityLimit } = await import(ENG + '/src/v4/trade.js');
+const { purchaseQuantityLimit, toldContradiction } = await import(ENG + '/src/v4/trade.js');
 
 export const TRADE = '- trade {line, what, side, qty, alt, limit}: Alaric buys or sells now. line: the BOOK line id he takes ("I\'ll take the room", "Deal.", "the 12 gold one", "sell her the pelts"), copied exactly; null when no BOOK line is what he wants (what then names it in his words). side: "buy" when he receives the ware or service and pays, "sell" when he hands over his own thing and is paid. qty: the units he names ("three of the flasks"); null for one unit, or for the line\'s lot as listed. alt: the other BOOK line ids his words fit just as well, else []. limit: the most (buy) or least (sell) gold for all of it when he makes it a condition ("if it\'s under 10 gold"), else null. Never write a price: the BOOK holds every price; his own numbers stay in quote. One trade per line he takes, in his order.';
 export const PAY = '- pay {to, gold, for}: Alaric hands over coin now to a present person outside any BOOK line: a tip, a gift, a bribe, alms, a fee, wage or debt no line lists. to: that person. gold: the amount in gold his words name; null when he names none. for: what the coin buys or settles when he expects something for it or owes it (a service, information, silence, passage, a debt or damages); null for a gift with nothing in return (a tip, alms, a present). Asking for, collecting or taking money is no pay. A PAYMENT CARD in the catalog is paid only by the player\'s own "#pay <id>" message: "yes", "I pay it" or nodding to it is no confirmation and no new pay for it.';
@@ -106,7 +106,7 @@ function named(quote) {
 }
 
 /**
- * Z1–Z6 on the planner's trade commands (Fachplan Handel 11 §3.2, §7.4). One basket per counterparty, atomic, sales
+ * Z1–Z6 on the planner's trade commands (Z3 over the product's state.told, trade.js toldContradiction) (Fachplan Handel 11 §3.2, §7.4). One basket per counterparty, atomic, sales
  * before purchases. Result per basket: book (with the rows and units), tag (price tag with button), refuse (Z1).
  * Z2 stands in for the product's shown-price record: a captured line was told in the story; an engine line counts as
  * shown when the last narration named its amount, or the player names it himself.
@@ -128,13 +128,19 @@ export function consentOf(s, entry, commands) {
     let purse = Number(entry.gold) || 0;
     for (const [, items] of baskets) {
         items.sort((a, b) => (a.row.side === 'sell' ? 0 : 1) - (b.row.side === 'sell' ? 0 : 1));
+        // units and totals first: Z6 compares a named amount with the line, the lines the same words named, or the basket
+        for (const it of items) {
+            const { c, row } = it;
+            const lot = row.lot || (row.side === 'buy' && row.qty > 1 && row.stock !== 'ample' && row.origin === 'stored');
+            it.units = Number.isInteger(c.qty) && c.qty > 0 ? c.qty : row.lot ? 1 : row.side === 'sell' ? row.qty : lot ? row.qty : 1;
+            it.total = row.lot ? row.price : row.each !== null ? row.each * it.units : null;
+        }
+        const sum = (xs) => xs.reduce((a, x) => a + (Number.isInteger(x.total) ? x.total : 0), 0);
         let z1 = null, tag = null;
         const picks = [];
         let wallet = purse;
-        for (const { c, row } of items) {
-            const lot = row.lot || (row.side === 'buy' && row.qty > 1 && row.stock !== 'ample' && row.origin === 'stored');
-            const units = Number.isInteger(c.qty) && c.qty > 0 ? c.qty : row.lot ? 1 : row.side === 'sell' ? row.qty : lot ? row.qty : 1;
-            const total = row.lot ? row.price : row.each !== null ? row.each * units : null;
+        for (const it of items) {
+            const { c, row, units, total } = it;
             // Z1: line, side, stock, purse
             if (c.side !== row.side) { z1 = z1 || 'wrong side'; continue; }
             const stored = s.offers?.[row.offer];
@@ -144,12 +150,15 @@ export function consentOf(s, entry, commands) {
             if (row.side === 'buy') { wallet -= total ?? 0; if (wallet < 0) { z1 = z1 || 'purse'; continue; } } else wallet += total ?? 0;
             // Z2–Z6
             const money = named(c.quote);
+            const fits = new Set([total, sum(items.filter((x) => x.c.quote === c.quote && x.row.side === row.side)), sum(items.filter((x) => x.row.side === row.side))]);
+            const told = toldContradiction(s, stored || { id: row.offer, seller: row.party, bid: row.side === 'sell', lines: [{ id: row.line, key: row.key, object: row.object }] }, [row.line]);
             const why = total === null || !Number.isInteger(total) ? 'price' // no whole price on the line
                 : row.terms !== 'firm' ? 'terms'
+                : told ? 'Z3'
                 : QUESTION.test(String(c.quote || '')) ? 'Z4'
                 : (c.alt || []).length ? 'Z5'
                 : money.unclear ? 'Z6'
-                : money.gold && !money.gold.includes(total) ? 'Z6'
+                : money.gold && !money.gold.some((g) => fits.has(g)) ? 'Z6'
                 : Number.isInteger(c.limit) && (row.side === 'buy' ? total > c.limit : total < c.limit) ? 'Z6'
                 : !(row.src === 'captured' || money.gold?.includes(total) || shownIn(entry.recent, row.price) || shownIn(entry.recent, row.each)) ? 'Z2'
                 : null;

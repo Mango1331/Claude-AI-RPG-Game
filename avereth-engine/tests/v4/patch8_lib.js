@@ -51,11 +51,12 @@ export async function campaign(content, { seed, greeting = ALDERWATCH, cls = 'Ma
     await g.player(skills);
     const ask = g.llm;
     // Handel Stufe 3: ein geskripteter Plan aus der Zeit vor cmd-2.0 erhält beim Aufruf die offengelegte Übersetzung auf das
-    // Angebotsbuch des Zustands vor der Nachricht (tools/replay/contract_s3.mjs); contract: false sendet ihn, wie er ist
+    // Angebotsbuch des Zustands vor der Nachricht (tools/replay/contract_s3.mjs). contract: false lässt nur die ältere
+    // Finanzübersetzung (cmd-1.8) aus; contractS3: false sendet ihn, wie er ist (eine Antwort in cmd-2.0 bleibt ohnehin)
     g.llm = async (req) => (req.purpose.startsWith('plan') ? s3(g, g.plans.shift() ?? null) : ask(req));
     return g;
 }
-const s3 = (g, text) => (g.contract !== false ? tradeText(text, g.state(), g.content) : text);
+const s3 = (g, text) => (g.contractS3 !== false ? tradeText(text, g.state(), g.content) : text);
 /** A player message the planner reads as these commands. */
 export async function say(g, text, ...commands) {
     g.chat.push({ mes: text, is_user: true, is_system: false, extra: {} });
@@ -63,7 +64,9 @@ export async function say(g, text, ...commands) {
     // Build .142: scripted planner commands from before the finance contract (cmd-1.8) get the same disclosed
     // translation as the replay (tools/replay/contract_f.mjs); contract: false on the chat sends them as they are
     const plan = JSON.stringify({ commands: commands.map((c, i) => ({ seq: i + 1, ...c, quote: own(c.quote) })) });
-    g.plans = [g.contract !== false && hasFinanceContract(g.content.deltaVocab) ? financeText(plan, 'plan', null, g.content) : plan];
+    // Handel Stufe 3: and into cmd-2.0 on the state before the message (contract_s3.mjs), also where a test answers the
+    // planner from g.plans itself
+    g.plans = [s3(g, g.contract !== false && hasFinanceContract(g.content.deltaVocab) ? financeText(plan, 'plan', null, g.content) : plan)];
     const r = await prepareGenerationAsync(g.chat, g.content, { type: 'normal', settings: { planner: true }, llm: g.llm });
     if (r.action === 'panels') g.chat.push({ mes: r.panels.join('\n\n'), is_user: false, is_system: true, extra: { avereth_panel: true } });
     return r;

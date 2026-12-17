@@ -2166,6 +2166,16 @@ const HANDLERS = {
         // Arch-P3/4 fix (§13.5): the recipient he names by name is that known person (Marta at the Weary Ox), never "no such
         // person"; custody, presence and the hand-over checks below stay
         if (envx?.c && knownPersonNamed(s, c.to)) c = { ...c, to: knownPersonNamed(s, c.to) };
+        // Handel Stufe 3: die Übergabe eines Gegenstands, den ein trade dieser Nachricht derselben Person verkauft, gehört zu
+        // diesem Handel – er bucht Ware und Münze zusammen, zeichnet aus oder lehnt ab; allein wird nichts übergeben
+        const thing = objectOf(s, content, c.object);
+        const sale = thing && (ctx.consent?.baskets || []).find((b) => b.party === c.to)?.items
+            .find((x) => x.row.side === 'sell' && (x.row.object === thing.id || (x.row.objects || []).some((y) => y.id === thing.id)));
+        if (sale) {
+            const booked = ctx.consent.verdicts.get(sale.c.seq)?.action === 'book';
+            return { status: booked ? 'resolved' : 'pending', reason: booked ? undefined : 'part of a trade', done: booked,
+                line: `HANDOVER — ${thing.name} goes to ${who(s, c.to)} only with the trade of step ${sale.c.seq}; nothing is handed over on its own.` };
+        }
         const text = envx?.text || (env(ctx).commands || []).map(x => x.quote || '').join(' ');
         const commerce = /\b(?:pay me|sell\w*|what (?:it|they)(?:'s| is| are) worth)\b/i;
         const bid = Object.values(s.offers).some(o => o.status === 'open' && o.bid && o.seller === c.to && o.lines.some(l => l.object === c.object));
@@ -2260,9 +2270,17 @@ const HANDLERS = {
         }
         const coin = s.entities.pc.sheet.gold;
         if (gold > coin) return { status: 'refused', reason: 'not enough coin', line: `NOT PAID — ${formatGold(gold)} to ${who(s, c.to)}: ${shortfallText(gold, coin)}. Nothing changed hands.` };
-        // eine Gabe ohne Gegenleistung bucht sofort, wenn ihr Betrag eindeutig ist (sein Zitat nennt keine andere Zahl, etwa
-        // die Börse in "I have 30 gold—I'll give two"); was etwas dafür erwartet oder begleicht, ist die Zahlungskarte
-        if (c.for || numberRuns(String(c.quote || '')).some((n) => n !== gold)) return paymentProposal(s, content, { ...c, amount_gold: gold }, ctx, emit);
+        // eine Gabe ohne Gegenleistung bucht sofort, wenn sein Zitat genau diesen einen Goldbetrag nennt (HF4-A: keine andere
+        // Zahl wie die Börse in "I have 30 gold—I'll give two", keine andere Münze, keine bloße Zahl wie "three nails"); was
+        // etwas dafür erwartet oder begleicht, und jede andere Gabe ist die Zahlungskarte (nur "#pay <id>" zahlt)
+        // eine Karte an dieselbe Person über denselben Betrag aus dieser oder der vorigen Nachricht: seine Worte antworten auf
+        // sie, nur "#pay <id>" zahlt (die neue Karte ersetzt die alte); dieselbe Gabe zweimal in einer Nachricht ist eine
+        const sum = namedGold(c.quote);
+        const carded = (s.decisions || []).some((d) => d.kind === 'payment' && d.state === 'needs_confirmation' && d.seller === c.to && d.amount_gold === gold && d.turn >= s.turn - 1);
+        const given = (ctx.given ||= new Map());
+        if (given.get(c.to) === gold) return { status: 'resolved', done: true, line: `GIVES — the same ${formatGold(gold)} to ${who(s, c.to)} as above; nothing is given twice.` };
+        if (c.for || carded || sum.unclear || !(sum.gold?.length === 1 && sum.gold[0] === gold) || numberRuns(String(c.quote || '')).some((n) => n !== gold)) return paymentProposal(s, content, { ...c, amount_gold: gold }, ctx, emit);
+        given.set(c.to, gold);
         emit(coinMove(s, { id: 'pc', delta: -gold, why: `gave ${who(s, c.to)} ${formatGold(gold)}`, base: coin }));
         emit({ t: 'transaction.completed', d: { to: c.to, gold, at: s.scene.at, for: null, given: true } });
         return { status: 'resolved', line: `GIVES — ${formatGold(gold)} to ${who(s, c.to)}, a gift with nothing asked in return. Wallet ${coin} gold → ${coin - gold} gold.` };

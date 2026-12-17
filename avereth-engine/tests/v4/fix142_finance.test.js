@@ -50,69 +50,45 @@ function turn(s, message, commands, msg = 600) {
 /** The next message: a new turn of the same scene. */
 const next = (s) => { s.turn += 1; return s; };
 
-test('.142 pay direction: the eight .141 counterexamples move no coin, with enough coin and a planner pay of 50 gold', () => {
-    for (const [message, money] of [
-        ['I give Tam two plates for the 50 gold.', 'the 50 gold'],
-        ['I hand Tam the plates for 50 gold and leave.', '50 gold'],
-        ['I slide the plates across for 50 gold.', '50 gold'],
-        ['I put the 50 gold in my purse.', 'the 50 gold'],
-        ['I put the change in my pocket.', null],
-        ['I count out the 50 gold he gave me.', 'the 50 gold'],
-        ["Here's the receipt for 50 gold, Tam.", '50 gold'],
-        ['I pass Tam the receipt for 50 gold.', '50 gold'],
-    ]) {
-        const r = turn(hall(), message, [PAY(TAM, 50, message, money)]);
-        assert.deepEqual(coins(r.events), [], message);
-        assert.equal(r.events.some((e) => e.t === 'transaction.completed'), false, message);
-    }
-});
+// Handel Stufe 3 (HF4-A, contract cmd-2.0): entfallen – '.142 pay direction: the eight .141 counterexamples …' und '… a goods price of 5 gold is no payment …': die Richtung einer
+// Zahlung liest der Planer (pay oder trade), nicht mehr ein Wortleser der Engine; eine bedingungslose Gabe mit genau einem Betrag
+// bucht direkt
 
-test('.142 pay direction: a goods price of 5 gold is no payment; receipts, possessions and received coin neither', () => {
-    for (const [message, money] of [
-        ['I sell Tam the plates for 5 gold.', '5 gold'],
-        ['I give Tam two plates for 5 gold.', '5 gold'],
-        ['I keep the 5 gold he paid me.', 'the 5 gold'],
-        ['I show Tam the 5 gold in my pouch.', 'the 5 gold'],
-    ]) assert.deepEqual(coins(turn(hall(), message, [PAY(TAM, 5, message, money)]).events), [], message);
-});
 
 test('.142 pay direction: a claim for his wage beside a separate tip pays only the tip', () => {
     const message = 'I collect my wages and tip the porter 1 gold.';
     const s = hall();
     const r = turn(s, message, [PAY(TAM, 50, 'I collect my wages', null), { ...PAY(PORTER, 1, 'tip the porter 1 gold', '1 gold'), seq: 2 }]);
-    // Build .144 (S1): the tip is a card, the claim none; his #pay pays the tip only
-    assert.deepEqual(coins(r.events), []);
-    assert.deepEqual(openCards(s).map((d) => [d.seller, d.amount_gold]), [[PORTER, 1]]);
-    assert.deepEqual(payAllCards(s, content).flatMap((x) => x.events).filter((e) => e.t === 'transaction.completed').map((e) => [e.d.to, e.d.gold]), [[PORTER, 1]]);
+    // Handel Stufe 3 (HF4-A): the tip is a gift of exactly one amount, given at once; the claim names no amount: no card, no coin
+    assert.deepEqual(coins(r.events), [-1]);
+    assert.deepEqual(r.events.filter((e) => e.t === 'transaction.completed').map((e) => [e.d.to, e.d.gold]), [[PORTER, 1]]);
+    assert.deepEqual(openCards(s), []);
 });
 
 // Build .144 (S1): his own clear payment is a card at once (no words of confirmation needed); his #pay books it once
-test('.142 positive controls: his own clear payments are one card each; #pay books exactly it once', () => {
-    for (const [message, money, gold] of [
-        ['I pay Tam 5 gold for his trouble.', '5 gold', 5],
-        ['I tip Tam 2 gold.', '2 gold', 2],
-        ['Here are 5 gold, Tam.', '5 gold', 5],
-        ['I give back the 5 gold I owe him.', 'the 5 gold', 5],
-        ['I hand Tam 15 gold.', '15 gold', 15],
+// Handel Stufe 3 (HF4-A): a payment for something (a service, a debt) is one card his #pay pays once; a gift with exactly one
+// amount in his words is given at once, once
+test('.142 positive controls: his own clear payments are one card or one gift each; nothing twice', () => {
+    for (const [message, money, gold, purpose] of [
+        ['I pay Tam 5 gold for his trouble.', '5 gold', 5, 'his trouble'],
+        ['I tip Tam 2 gold.', '2 gold', 2, null],
+        ['Here are 5 gold, Tam.', '5 gold', 5, null],
+        ['I give back the 5 gold I owe him.', 'the 5 gold', 5, 'the 5 gold I owe him'],
+        ['I hand Tam 15 gold.', '15 gold', 15, null],
     ]) {
         const s = hall();
-        const r = turn(s, message, [PAY(TAM, gold, message, money)]);
-        assert.deepEqual(coins(r.events), [], message);
-        assert.deepEqual(openCards(s).map((d) => d.amount_gold), [gold], message);
-        const paid = payAllCards(s, content).flatMap((x) => x.events);
+        const r = turn(s, message, [PAY(TAM, gold, message, money, { for: purpose })]);
+        const paid = purpose ? payAllCards(s, content).flatMap((x) => x.events) : r.events;
+        assert.deepEqual(coins(r.events), purpose ? [] : [-gold], message);
+        assert.deepEqual(openCards(s).map((d) => d.amount_gold), [], message);
         assert.deepEqual(coins(paid), [-gold], message);
         assert.equal(paid.filter((e) => e.t === 'transaction.completed').length, 1, message);
+        assert.equal(payAllCards(s, content).length, 0, message);
     }
 });
 
-test('.142 completeness: an incomplete handover is never booked as its first part', () => {
-    for (const [message, money, gold] of [
-        ['I hand Tam 3 gold and the silver.', '3 gold', 3],
-        ['I hand Tam 3 gold and the silver.', '3 gold and the silver', 3],
-        ['I give Tam 4 gold and the silver for the lot.', '4 gold', 4],
-        ['I pay Tam 3 gold, then a few more.', '3 gold', 3],
-    ]) assert.deepEqual(coins(turn(hall(), message, [PAY(TAM, gold, message, money)]).events), [], `${message} / ${money}`);
-});
+// Handel Stufe 3 (HF4-A, contract cmd-2.0): entfallen – '.142 completeness: an incomplete handover is never booked as its first part' – Silber ist Metall, kein Geld
+// (V4_OUTPUT_LINE); ein unvollständiger Betrag ist eine Lesung des Planers (gold null), kein Wortleser der Engine
 
 test('.142 a pay beside an open offer of the same amount does not buy it when his words do not pay', () => {
     const s = hall();
@@ -136,12 +112,14 @@ test('.142 a pay beside an open offer of the same amount does not buy it when hi
 test('.142 confirmation (.144): a payment is a concrete card; only #pay pays it, once; words in the next message lapse it', () => {
     const s = hall();
     const message = 'I leave 5 gold on the crate for Tam.';
-    const first = turn(s, message, [PAY(TAM, 5, message, '5 gold')]);
+    // Handel Stufe 3 (HF4-A): a payment that settles something stays the card (a pure gift of one amount is given at once)
+    const FOR = { for: 'watching the crate' };
+    const first = turn(s, message, [PAY(TAM, 5, message, '5 gold', FOR)]);
     assert.deepEqual(coins(first.events), [], 'nothing changes hands with the card');
     const dec = first.events.find((e) => e.t === 'decision.opened' && e.d.decision.kind === 'payment')?.d.decision;
     assert.ok(dec, 'a concrete payment card');
     assert.deepEqual([dec.seller, dec.amount_gold, dec.state, dec.route], [TAM, 5, 'needs_confirmation', 'free']);
-    assert.match(first.ctx.actions[0], new RegExp(`NOT PAID — payment card ${dec.id.replace(/\./g, '\\.')}: pay .* 5 gold\\. Wallet 200 gold → 195 gold\\. Nothing changed hands\\. Only the player's own message "#pay ${dec.id.replace(/\./g, '\\.')}"`));
+    assert.match(first.ctx.actions[0], new RegExp(`NOT PAID — payment card ${dec.id.replace(/\./g, '\\.')}: pay .* 5 gold for watching the crate\\. Wallet 200 gold → 195 gold\\. Nothing changed hands\\. Only the player's own message "#pay ${dec.id.replace(/\./g, '\\.')}"`));
     const paid = payCard(s, content, dec.id);
     assert.deepEqual(coins(paid.events), [-5]);
     assert.equal(paid.events.find((e) => e.t === 'transaction.completed').d.decision, dec.id);
@@ -152,7 +130,7 @@ test('.142 confirmation (.144): a payment is a concrete card; only #pay pays it,
     assert.equal(replay.entities.pc.sheet.gold, 195);
     // words confirm nothing, and his next acting message lapses the card
     const t = hall();
-    const id = turn(t, message, [PAY(TAM, 5, message, '5 gold')]).events.find((e) => e.t === 'decision.opened').d.decision.id;
+    const id = turn(t, message, [PAY(TAM, 5, message, '5 gold', FOR)]).events.find((e) => e.t === 'decision.opened').d.decision.id;
     assert.deepEqual(coins(turn(next(t), 'Yes, pay him the 5 gold.', [PAY(TAM, 5, 'Yes, pay him the 5 gold.', null)], 601).events), []);
     assert.equal(payCard(t, content, id).paid, false);
 });
@@ -161,7 +139,7 @@ test('.142 confirmation (.144): a payment is a concrete card; only #pay pays it,
 test('.142 confirmation (.144): #pay after a later message, at another place, without the payee or with no such card pays nothing', () => {
     const proposal = () => {
         const s = hall();
-        const r = turn(s, 'I leave 5 gold on the crate for Tam.', [PAY(TAM, 5, 'I leave 5 gold on the crate for Tam.', '5 gold')]);
+        const r = turn(s, 'I leave 5 gold on the crate for Tam.', [PAY(TAM, 5, 'I leave 5 gold on the crate for Tam.', '5 gold', { for: 'watching the crate' })]);
         return { s, id: r.events.find((e) => e.t === 'decision.opened').d.decision.id };
     };
     const cases = [
@@ -209,7 +187,8 @@ test('.142 price basis (.144): "4 gold each" for fourteen is no bid; "56 gold fo
     assert.ok(unit.corrections.some((x) => /^PRICE CONTRACT: .*names one total|says one total/.test(x)), unit.corrections.join('\n'));
     const total = bidReply('The smith weighs a plate. "56 gold for all fourteen."', { price: 56, pricing: TOTAL('56 gold') });
     assert.deepEqual(offersOf(total).map((o) => o.price_gold), [56]);
-    assert.deepEqual(coins(total.events), [56], 'his consent in advance (at least 50) sells at the binding 56');
+    // Handel Stufe 3 (R5): the reply's bid is stored; his yes in his next message sells, never his consent in advance
+    assert.deepEqual(coins(total.events), [], 'the binding 56 is stored, nothing sold in the reply');
     const lot = bidReply(prose, { price: 4, pricing: TOTAL('4 gold') });
     assert.deepEqual(offersOf(lot).filter((o) => o.terms === 'firm' || o.terms === undefined).map((o) => o.price_gold), []);
     assert.deepEqual(coins(lot.events), []);
@@ -287,11 +266,11 @@ test('.142 binding: real open conditions before, after or in the next sentence a
     }
 });
 
-test('.142 binding (.144 totals): a firm offer and a plain cash choice bind and sell at once; a past approval is no open condition', () => {
+test('.142 binding (.144 totals): a firm offer and a plain cash choice bind (stored, R5); a past approval is no open condition', () => {
     for (const prose of ['"56 gold for the fourteen."', '"56 gold for the fourteen, if you would rather have coin than credit."', '"56 gold for the fourteen. The appraiser approved them yesterday."']) {
         const res = bidReply(prose, { price: 56, pricing: TOTAL('56 gold') });
         assert.deepEqual(offersOf(res).map((o) => [o.price_gold, o.terms ?? 'firm']), [[56, 'firm']], prose);
-        assert.deepEqual(coins(res.events), [56], prose);
+        assert.deepEqual(coins(res.events), [], prose); // Handel Stufe 3 (R5): stored, sold by his next yes
     }
 });
 

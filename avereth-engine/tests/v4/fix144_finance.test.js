@@ -50,8 +50,9 @@ const coin = (s) => s.entities.pc.sheet.gold;
 test('.144 S1 Q5: confirming words plus a direct pay with another purpose, either order: nothing from words, one card, one #pay, one debit', () => {
     for (const reverse of [false, true]) {
         const s = hall();
-        const m0 = 'I leave 5 gold on the crate for Tam.';
-        turn(s, m0, [PAY(TAM, 5, m0, '5 gold')]);
+        // Handel Stufe 3 (HF4-A): a gift with one amount pays at once; a payment with a purpose stays a card
+        const m0 = 'I leave 5 gold on the crate for Tam for watching it.';
+        turn(s, m0, [PAY(TAM, 5, m0, '5 gold', { for: 'watching the crate' })]);
         const first = openCards(s)[0].id;
         next(s);
         const m = 'Yes. I pay Tam 5 gold for his trouble.';
@@ -69,41 +70,54 @@ test('.144 S1 Q5: confirming words plus a direct pay with another purpose, eithe
     }
 });
 
-test('.144 S1: every normal way to say a payment makes the same card; no wording pays at once', () => {
+test('.144 S1 (Stufe 3, HF4-A): every normal way to give one named amount to a present person pays it once, with no card; a purpose makes the card', () => {
+    // Fachplan 11 HF4-A: from Stage 3 a gift is paid at once when exactly one amount stands in his words and the payee is
+    // present (until .303 every free payment was a card)
     for (const m of ['I pay Tam 5 gold now.', 'I tip Tam 5 gold too.', 'I hand Tam 5 gold with a nod.', 'I pay Tam five gold because he helped.', 'I pay Tam 5 gold.', 'Here are 5 gold, Tam.']) {
         const s = hall();
         const r = turn(s, m, [PAY(TAM, 5, m, /five gold/.test(m) ? 'five gold' : '5 gold')]);
-        assert.deepEqual(coins(r.events), [], m);
-        assert.deepEqual(openCards(s).map((d) => [d.seller, d.amount_gold, d.route]), [[TAM, 5, 'free']], m);
-        assert.match(r.ctx.actions[0], /NOT PAID — payment card dec\.pay\.t\d+\.1: .*Only the player's own message "#pay dec\.pay\.t\d+\.1"/, m);
+        assert.deepEqual(coins(r.events), [-5], m);
+        assert.deepEqual(openCards(s), [], m);
+        assert.match(r.ctx.actions[0], /GIVES — 5 gold to Tam/, m);
     }
-    // Paket 1C (GPT-W-03): five copper is no gold (until A0 the same card of 5 cp): no card, nothing paid, he is asked
+    const p = hall();
+    const m1 = 'I pay Tam 5 gold for watching the crate.';
+    const card = turn(p, m1, [PAY(TAM, 5, m1, '5 gold', { for: 'watching the crate' })]);
+    assert.deepEqual(coins(card.events), []);
+    assert.deepEqual(openCards(p).map((d) => [d.seller, d.amount_gold, d.route]), [[TAM, 5, 'free']]);
+    assert.match(card.ctx.actions[0], /NOT PAID — payment card dec\.pay\.t\d+\.1: .*Only the player's own message "#pay dec\.pay\.t\d+\.1"/);
+    // Paket 1C (GPT-W-03): five copper is no gold: the new contract names gold only (gold null), nothing is paid or carded
     const s = hall();
     const m = 'I pay Tam five copper because he helped.';
     const r = turn(s, m, [PAY(TAM, 5, m, 'five copper')]);
     assert.deepEqual(coins(r.events), []);
     assert.deepEqual(openCards(s), []);
-    assert.deepEqual(r.ctx.resolutions.map((x) => [x.status, x.reason]), [['clarify', 'other coin']]);
+    assert.equal(r.ctx.resolutions[0].status === 'resolved', false);
 });
 
 test('.144 S1: two people get two cards, paid one after the other; the same payment reported twice is one card; different payments to one person are a question', () => {
     const s = hall(6);
     const m = 'I leave 5 gold for Tam and 2 gold for Wim. I also collect my fifty gold wage.';
-    turn(s, m, [PAY(TAM, 5, 'I leave 5 gold for Tam', '5 gold'), { ...PAY(PORTER, 2, '2 gold for Wim', '2 gold'), seq: 2 },
-        { ...PAY(TAM, 5, 'I leave 5 gold for Tam', '5 gold'), seq: 3 }, { ...PAY(TAM, 50, 'I also collect my fifty gold wage', null), seq: 4 }]);
+    // Stufe 3: payments with a purpose stay cards (HF4-A); collecting a wage is no pay in the planner contract (cmd-2.0)
+    const W = { for: 'watching the crate' };
+    turn(s, m, [PAY(TAM, 5, 'I leave 5 gold for Tam', '5 gold', W), { ...PAY(PORTER, 2, '2 gold for Wim', '2 gold', W), seq: 2 },
+        { ...PAY(TAM, 5, 'I leave 5 gold for Tam', '5 gold', W), seq: 3 }]);
     const cards = openCards(s);
-    assert.deepEqual(cards.map((d) => [d.seller, d.amount_gold]), [[TAM, 5], [PORTER, 2]], 'the repeated report is the same card; the wage claim makes none');
+    assert.deepEqual(cards.map((d) => [d.seller, d.amount_gold]), [[TAM, 5], [PORTER, 2]], 'the repeated report is the same card');
     assert.equal(payCard(s, content, cards[0].id).paid, true);
     assert.equal(payCard(s, content, cards[1].id).paid, false, 'coin is checked again after each payment (6 − 5 = 1 < 2)');
     const t = hall();
     const c = 'I leave 5 gold for Tam, then 3 gold more for Tam.';
-    const r = turn(t, c, [PAY(TAM, 5, 'I leave 5 gold for Tam', '5 gold'), { ...PAY(TAM, 3, 'then 3 gold more for Tam', '3 gold'), seq: 2 }]);
+    const r = turn(t, c, [PAY(TAM, 5, 'I leave 5 gold for Tam', '5 gold', W), { ...PAY(TAM, 3, 'then 3 gold more for Tam', '3 gold', W), seq: 2 }]);
     assert.deepEqual(openCards(t), [], 'no card, no sum, no "last one wins"');
     assert.match(r.ctx.actions.join('\n'), /different payments to .* in one message; no payment card was made/);
+    // two gifts of his words are both given, each once (5, then 3 more)
+    const u = hall();
+    assert.deepEqual(coins(turn(u, c, [PAY(TAM, 5, 'I leave 5 gold for Tam', '5 gold'), { ...PAY(TAM, 3, 'then 3 gold more for Tam', '3 gold'), seq: 2 }]).events), [-5, -3]);
 });
 
 test('.144 S1: #pay refuses a card without amount, a gate fee, a closed or unknown id, another place, an absent payee and too little coin', () => {
-    const base = () => { const s = hall(); turn(s, 'I leave 5 gold on the crate for Tam.', [PAY(TAM, 5, 'I leave 5 gold on the crate for Tam.', '5 gold')]); return s; };
+    const base = () => { const s = hall(); turn(s, 'I leave 5 gold on the crate for Tam.', [PAY(TAM, 5, 'I leave 5 gold on the crate for Tam.', '5 gold', { for: 'watching the crate' })]); return s; };
     const amountless = hall();
     turn(amountless, 'I pay Tam for his help.', [PAY(TAM, null, 'I pay Tam for his help.', null, { for: 'his help' })]);
     const noAmount = amountless.decisions.find((d) => d.kind === 'payment');
@@ -126,15 +140,15 @@ test('.144 S1: #pay refuses a card without amount, a gate fee, a closed or unkno
     }
 });
 
-test('.144 S1: the planner learns the card by its id, words never confirm it; an old answer with confirmation is read as the plain pay', () => {
+test('.144 S1: the planner learns the card by its id, words never confirm it; an answer with confirmation is read as the plain pay', () => {
     const s = hall();
-    turn(s, 'I leave 5 gold on the crate for Tam.', [PAY(TAM, 5, 'I leave 5 gold on the crate for Tam.', '5 gold')]);
+    turn(s, 'I leave 5 gold on the crate for Tam.', [PAY(TAM, 5, 'I leave 5 gold on the crate for Tam.', '5 gold', { for: 'watching the crate' })]);
     const id = openCards(s)[0].id;
     assert.match(openDecisionTexts(s).join('\n'), new RegExp(`PAYMENT CARD ${id.replace(/\./g, '\\.')}: .*only the player's own message "#pay ${id.replace(/\./g, '\\.')}" pays it; no command pays or confirms it`));
-    assert.equal(content.commandVocab.version, 'cmd-1.12-exp-arch1'); // Paket 1C: cmd-1.12-exp-arch1 (money fields in whole gold, no currency_quote); .281: cmd-1.10 adds activity watch/shelter; .285 E3: cmd-1.11 the go's optional fields; pay as in cmd-1.9
+    assert.equal(content.commandVocab.version, 'cmd-2.0-trade-book'); // Handel Stufe 3: trade/pay on the BOOK; Paket 1C: cmd-1.12-exp-arch1 (money fields in whole gold, no currency_quote); .281: cmd-1.10 adds activity watch/shelter; .285 E3: cmd-1.11 the go's optional fields; pay as in cmd-1.9
     assert.equal(content.commandVocab.commands.find((c) => c.type === 'pay').args.confirmation, undefined);
     const ctx = withContentSkills(planContext(next(s), content, buildCatalog(s, content, { known: true, c: true })), content, s);
-    const p = parsePlan(JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: TAM, amount_gold: 5, for: null, quote: 'Yes.', money: null, recipient_quote: null, confirmation: id }] }), content.commandVocab, ctx, 'Yes.');
+    const p = parsePlan(JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: TAM, gold: 5, for: null, quote: 'Yes.', confirmation: id }] }), content.commandVocab, ctx, 'Yes.');
     assert.equal(p.errors.length, 0, p.errors.join('; '));
     assert.equal(p.commands[0].confirmation, undefined);
 });
@@ -146,7 +160,8 @@ test('.144 S1 B15: an open registration alone does not make a tip of another amo
     s.offers[REGISTRATION_OFFER] = { id: REGISTRATION_OFFER, seller: 'guild', at: s.scene.at, status: 'open', canon: true, turn: s.turn, lines: [{ id: 'l1', what: 'Guild registration fee', kind: 'service', service: 'guild_registration', qty: 1, price_gold: 20 }] };
     const r = turn(s, tip, [PAY(TAM, 5, tip, '5 gold')]);
     assert.doesNotMatch(r.ctx.actions.join('\n'), /NOT REGISTERED/);
-    assert.deepEqual(openCards(s).map((d) => d.amount_gold), [5]);
+    assert.deepEqual(coins(r.events), [-5], 'Stufe 3 (HF4-A): the tip is given at once, never as the fee');
+    assert.deepEqual(openCards(s), []);
 });
 
 // ------------------------------------------------------------------------------------------------ S2 prices
@@ -197,20 +212,26 @@ test('.144 S2 extractor contract delta-1.14: pricing is a total or unknown; an o
     assert.equal(d.phase, 'unclear', 'and no firm phase, so no repair is asked');
 });
 
-test('.144 S2 B9: his acceptance is not priced again from his words; an explicit other total, a limit or a discount still stops it', () => {
+test('.144 S2 B9 (Stufe 3): his plain acceptance books the stored price once; his purse, another total or a limit make the price tag (Z6), never another price', () => {
     const sword = (s) => { s.offers['offer.test.sword'] = { id: 'offer.test.sword', seller: TAM, at: s.scene.at, status: 'open', canon: false, turn: s.turn, terms: 'firm', lines: [{ id: 'l1', what: 'superior longsword', kind: 'goods', service: null, qty: 1, price_gold: 260, terms: 'firm' }] }; return s; };
     const accept = (more) => ({ seq: 1, type: 'offer.accept', offer: 'offer.test.sword', lines: ['l1'], qty: null, party_words: null, agreed_gold: null, price_evidence: null, ...more });
-    const q = 'I have 300 gold. I buy the superior longsword.';
+    const q = 'I buy the superior longsword.';
     const s = sword(hall(300));
-    const r = turn(s, q, [accept({ quote: q })]);
-    assert.deepEqual(coins(r.events), [-260], 'his purse is no counteroffer');
+    assert.deepEqual(coins(turn(s, q, [accept({ quote: q })]).events), [-260]);
     assert.equal(turn(s, q, [accept({ quote: q })]).events.filter((e) => e.t === 'coin.changed').length, 0, 'booked once');
-    for (const [more, why] of [[{ quote: 'I buy it for 250 gold.', agreed_gold: 250, price_evidence: TOTAL('250 gold') }, /agreed price 250 gold differs/],
-        [{ quote: 'I buy it if it costs at most 250 gold.', max_gold: 250 }, /above his price limit/],
-        [{ quote: 'I buy it at a discount.' }, /discount/]]) {
+    // Stufe 3 (consentOf Z6): a number of his words that is not the price (his purse, another total, a limit below it)
+    // makes the price tag of the stored price; its button books 260 once. (Until .303 the word reader let the purse book
+    // and read "at a discount"; a discount without a number is no number to the engine, see Bericht 16.)
+    for (const more of [{ quote: 'I have 300 gold. I buy the superior longsword.' }, { quote: 'I buy it for 250 gold.', agreed_gold: 250, price_evidence: TOTAL('250 gold') },
+        { quote: 'I buy it if it costs at most 250 gold.', max_gold: 250 }]) {
         const t = sword(hall(300));
-        assert.match(acceptanceWhy(accept(more), t.offers['offer.test.sword'], 'Tam') || '', why);
-        assert.deepEqual(coins(turn(t, more.quote, [accept(more)]).events), [], more.quote);
+        const r = turn(t, more.quote, [accept(more)]);
+        assert.deepEqual(coins(r.events), [], more.quote);
+        assert.deepEqual(openCards(t).map((d) => [d.amount_gold, d.route]), [[260, 'offer']], more.quote);
+        assert.match(r.ctx.actions[0], /NOT TRADED YET — the amount or limit he names is not the price of superior longsword/, more.quote);
+        const id = openCards(t)[0].id;
+        assert.deepEqual(coins(payCard(t, content, id).events), [-260], more.quote);
+        assert.equal(payCard(t, content, id).paid, false, 'paid once');
     }
 });
 
@@ -222,16 +243,14 @@ test('.144 S2: engine arithmetic of stored prices stays (3 × 6 = 18, 260 + 160 
     assert.match(acceptanceWhy({ lines: ['l2', 'l3'], qty: 2, quote: 'I take both.' }, offer, 'Tam'), /one quantity for several positions/);
 });
 
-test('.144 S2: a limit is his total; a price per unit for several units stops the booking and asks for the total (no limit, no consent in advance)', () => {
-    const s = hall(200);
-    const unit = turn(s, 'I buy three torches, at most 4 gold each.', [{ seq: 1, type: 'buy', what: 'torch', from: TAM, qty: 3, max_gold: 12, any_price: false, quote: 'I buy three torches, at most 4 gold each.', price_evidence: UNIT('4 gold') }]);
-    // plan §7.3: the booking stops with a concrete question; no limit of 12, no purchase without one
-    assert.match(unit.ctx.actions[0], /NOT BOUGHT — "4 gold" is a price per unit, not his total for 3 torch: name the total limit/);
-    assert.equal(unit.ctx.resolutions[0].status, 'clarify');
-    assert.equal(s.decisions.some((d) => d.kind === 'purchase'), false);
+test('.144 S2 (Stufe 3): a limit is his total for all of it; with no BOOK line it is a request, never a purchase in advance', () => {
+    // Stufe 3: the planner writes limit as his total (cmd-2.0 trade.limit); the per-unit reading of his words (price_evidence)
+    // is gone with the old contract. No line sells torches here: nothing is bought, his limit is shown with the request.
     const t = hall(200);
     const total = turn(t, 'I buy three torches for at most 12 gold.', [{ seq: 1, type: 'buy', what: 'torch', from: TAM, qty: 3, max_gold: 12, any_price: false, quote: 'I buy three torches for at most 12 gold.', price_evidence: TOTAL('12 gold') }]);
-    assert.match(total.ctx.actions[0], /BUYS — torch if the price is at most 12 gold/);
+    assert.match(total.ctx.actions[0], /WANTS TO BUY — torch; no open line here sells it, so no price is agreed\. His own limit: 12 gold for all of it\./);
+    assert.deepEqual(coins(total.events), []);
+    assert.equal(total.ctx.resolutions[0].status, 'pending');
 });
 
 test('.144 S2: the narrator hears the one price contract wherever a trade is in play, without displacing scene sections', () => {

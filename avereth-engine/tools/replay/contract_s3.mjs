@@ -11,14 +11,17 @@
 //     Verkauf derselbe Gegenstand, beim Kauf die Ware nach dem Wortabgleich der Engine (purchaseLines). Mehrere passende
 //     Zeilen: die erste, die übrigen als alt. Keine: line null (eine Anfrage, nichts wird gebucht).
 //   - Die alten Preisfelder (max_gold, min_gold, agreed_gold mit price_evidence) werden zur Grenze limit, nie zum Preis:
-//     der Preis ist der der Engine. pay.amount_gold wird gold; money, recipient_quote, party_words entfallen. Ein pay, dessen
+//     der Preis ist der der Engine. pay.amount_gold wird gold (null, wenn sein money-Zitat eine andere Münze nennt: der neue
+//     Vertrag nennt nur Gold); money, recipient_quote, party_words entfallen. Ein pay, dessen
 //     Zweck die Registrierung nennt (die Lesart der alten Engine), wird guild.register mit dieser Zahlung; ein pay, dessen
-//     Zweck eine BOOK-Kaufzeile derselben Person trifft (purchaseLines), wird trade auf diese Zeile mit dem Betrag als limit.
+//     Zweck eine BOOK-Kaufzeile derselben Person trifft (purchaseLines), wird trade auf diese Zeile mit dem Betrag als limit –
+//     außer ein anderer Befehl derselben Nachricht handelt diese Zeile schon (dann war die Zahlung dessen Münze und entfällt).
 //   - seq wird fortlaufend neu vergeben, needs folgt (auf den ersten Schritt eines aufgeteilten Befehls).
 //   - Eine Antwort, die schon den neuen Vertrag spricht, bleibt, wie sie ist. Archiv und Aufzeichnungen bleiben unverändert;
 //     dies läuft auf der Kopie, die die Engine erhält. Kein Beleg für die Erkennung frischer Modellantworten
 //     (die misst tools/trade_compare, Nachvergleich S3P).
 import { extractJsonObject } from '../../src/v4/json.js';
+import { goldEvidence } from '../../src/economy.js';
 import { bookOf } from '../../src/trade_input.js';
 import { purchaseLines, tradeObject } from '../../src/v4/trade.js';
 
@@ -38,12 +41,14 @@ function trade(c, fields) {
 
 // die Lesart des alten Vertrags: ein pay, dessen Zweck die Registrierung nennt, war die Gebühr der Gilde (cmd-1.x pay)
 const REGISTRATION = /\b(?:regist\w*|membership|guild fee)\b/i;
+const FROM_PAY = Symbol('from pay');
 
 /** Ein alter Befehl als Folge neuer (ohne seq). */
 function translate(c, book, state, content, all) {
     if (!c || typeof c !== 'object') return [c];
     if (c.type === 'pay' && !('gold' in c)) {
-        const out = { ...c, gold: num(c.amount_gold) || null, for: c.for ?? null };
+        const other = typeof c.money?.quote === 'string' && goldEvidence(c.money.quote).sums.some((x) => x.other);
+        const out = { ...c, gold: other ? null : num(c.amount_gold) || null, for: c.for ?? null };
         for (const k of ['amount_gold', 'money', 'recipient_quote', 'confirmation', 'unclear']) delete out[k];
         // im neuen Vertrag ist das die Registrierung mit ihrer Gebühr (der Schritt guild.register vor der Zahlung)
         if (REGISTRATION.test(String(c.for || '')) && !all.some((x) => x?.type === 'guild.register')) return [{ type: 'guild.register', quote: c.quote }, out];
@@ -52,7 +57,7 @@ function translate(c, book, state, content, all) {
         // der Betrag ist seine Grenze
         const party = typeof c.to === 'string' ? c.to : null;
         const rows = party && c.for ? book.filter((r) => r.side === 'buy' && r.party === party && r.line && purchaseLines(String(c.for), [{ id: r.line, what: r.what, object: r.object }]).length) : [];
-        if (rows.length) return [trade(c, { line: rows[0].ref, with: party, what: c.for, side: 'buy', alt: rows.slice(1).map((r) => r.ref), limit: num(c.amount_gold) })];
+        if (rows.length) return [{ ...trade(c, { line: rows[0].ref, with: party, what: c.for, side: 'buy', alt: rows.slice(1).map((r) => r.ref), limit: num(c.amount_gold) }), [FROM_PAY]: true }];
         return [out];
     }
     if (!OLD.has(c.type)) return [c];
@@ -95,15 +100,22 @@ function translate(c, book, state, content, all) {
 export function tradeCommandsOf(commands, state, content) {
     if (!Array.isArray(commands) || !commands.some((c) => OLD.has(c?.type) || (c?.type === 'pay' && !('gold' in c)))) return commands;
     const book = state ? bookOf(state, content) : [];
+    const all = commands.map((c) => ({ c, parts: translate(c, book, state, content, commands) }));
+    // die Zahlung für eine Zeile, die ein anderer Befehl derselben Nachricht schon handelt, war dessen Münze (die alte Engine
+    // ordnete sie ihm zu): kein zweiter trade auf dieselbe Zeile
+    const taken = new Set(all.flatMap((x) => x.parts).filter((p) => p?.type === 'trade' && !p[FROM_PAY] && p.line).map((p) => p.line));
     const out = [];
     const first = new Map();
-    for (const c of commands) {
-        const parts = translate(c, book, state, content, commands);
-        if (c && Number.isInteger(c.seq)) first.set(c.seq, out.length + 1);
-        out.push(...parts);
+    for (const { c, parts } of all) {
+        const kept = parts.filter((p) => !(p?.[FROM_PAY] && taken.has(p.line)));
+        if (c && Number.isInteger(c.seq) && kept.length) first.set(c.seq, out.length + 1);
+        out.push(...kept);
     }
-    return out.map((c, i) => (c && typeof c === 'object'
-        ? { ...c, seq: i + 1, ...(Number.isInteger(c.needs) ? { needs: first.get(c.needs) ?? c.needs } : {}) } : c));
+    return out.map((c, i) => {
+        if (!c || typeof c !== 'object') return c;
+        const { [FROM_PAY]: _, ...rest } = c;
+        return { ...rest, seq: i + 1, ...(Number.isInteger(c.needs) ? { needs: first.get(c.needs) ?? c.needs } : {}) };
+    });
 }
 
 /** Ein Plan als Antworttext (JSON) im Stufe-3-Vertrag; was nicht lesbar ist oder schon passt, bleibt. */

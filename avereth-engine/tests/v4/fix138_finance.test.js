@@ -86,11 +86,9 @@ test('.138 #116/T58 (.144): "56 gold the lot" stores 56 gold for fourteen, never
     assert.deepEqual(o.lines.map((l) => [l.object, l.qty]), [[ENC40, 14]]);
     // the narrated seven-plate sale of the same reply stays unpaid: a gift and a sale summary are no sale
     assert.equal(rejected(res, 'coin.gift').length, 1);
-    // gewählte Regel (Mechanikrunde N9 B, ENT-425): the sale the reply tells at his own floor (seven plates, 28 gold) is no
-    // longer refused as a summary but his sale card; it sells only by his own "#pay <id>" (tests/replay/naturtest_finance.test.js)
-    assert.deepEqual(rejected(res, 'expected'), []);
-    const card = res.events.find((e) => e.t === 'decision.opened' && e.d.decision.route === 'sale')?.d.decision;
-    assert.deepEqual([card.amount_gold, card.object, card.units, card.floor], [28, ENC37, 7, 28]);
+    // Handel Stufe 3 (R5): the sale the reply tells (seven plates, 28 gold) neither books nor makes a sale card; only his
+    // own trade or the button of a price tag sells (until .303 his sale card at his floor, ENT-425)
+    assert.equal(res.events.some((e) => e.t === 'decision.opened' && e.d.decision.route === 'sale'), false);
     assert.deepEqual(coin(res), []);
 });
 
@@ -203,7 +201,9 @@ test('.138 T50: "I\'ll take that 50 gold now" pays nobody, also with enough coin
     const events = [];
     const ctx = resolveCommands(structuredClone(rich), content, T50.commands, (e) => events.push(e), { c: true, msg: 99, text: T50.message });
     assert.deepEqual(events.filter((e) => e.t === 'coin.changed'), []);
-    assert.equal(ctx.resolutions[0].status, 'refused');
+    // Handel Stufe 3: the word reading of the act (payArgument) is gone; the planner contract says taking money is no pay.
+    // A pay the planner writes for it all the same (here with a purpose) is a card: nothing moves without his #pay
+    assert.notEqual(ctx.resolutions[0].status, 'resolved');
     const g = guardCommands(T50.message, legacyCommands(T50.commands, content), t50Context(rich));
     assert.deepEqual(g.kept, []);
     assert.deepEqual(g.dropped.map((d) => d.rule), ['not_paying']);
@@ -233,20 +233,8 @@ test('.138 payment direction (now .142 payArgument): his own payments stay possi
 });
 
 // ------------------------------------------------------------------------------------------------ clarification
-test('.138 T62 (#123): a known price conflict is named in the safe clarification; nothing is executed', async () => {
-    const s = R[123].state;
-    const catalog = buildCatalog(s, content, { known: true, c: true });
-    const ctx = withContentSkills(planContext(s, content, catalog), content, s);
-    const first = parsePlan(R[123].plan_raw[0], content.commandVocab, ctx, R[123].message);
-    assert.equal(first.tradeConflict, true);
-    assert.match(first.tradeNote, /standing bid is 4 gold for 14 × F-Rank Crystal Beetle Chitin Plate; you named 56 gold\. Nothing changed hands\./);
-    const answers = [...R[123].plan_raw];
-    const p = await planMessage(async () => answers.shift(), content, ctx, R[123].message);
-    assert.equal(p.commands.length, 1);
-    assert.equal(p.commands[0].type, 'clarify');
-    assert.equal(p.commands[0].question, first.tradeNote);
-    assert.doesNotMatch(p.commands[0].question, /agreed_gold|\$\.commands/);
-});
+// Handel Stufe 3: ".138 T62 (#123) price conflict in the planner's note" removed – the planner writes no price (cmd-2.0);
+// a named amount that is not the BOOK price is consentOf Z6, the price tag (fix144_finance B9, handel_stufe3_*).
 
 
 // ------------------------------------------------------------------------------------------------ sale stays sale
@@ -343,7 +331,7 @@ test('.139 corpus b17-rogue#19: "I have 30 gold—I\'ll give two to Bree" pays t
     // sentence (20 cp). Adapted value-equally the purse is "30 gold"; the bare "two" is no sum of the old coin and stays:
     // in gold it is two gold (an ellipsis is not adapted). The recorded answers (20, the repair 30) are no longer his act.
     const RP = await import('../../tools/replay/replay.mjs');
-    const { prepareGenerationAsync } = await import('../../src/v4/runtime.js');
+    const { prepareGenerationAsync } = await import('./adapted/runtime.js'); // Stufe 3: recorded cmd-1.x answers translated (contract_s3)
     const { rec } = await import('../../src/host.js');
     const run = RP.loadRun('b17-rogue');
     const recorded = run.answers[19].map((a) => a.content);

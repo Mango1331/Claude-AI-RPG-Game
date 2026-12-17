@@ -35,7 +35,7 @@ function reloaded(g) {
 test('.143 host proposal (.144): words lapse the card, #pay pays it once; reload is financially exact',async()=>{
  for(const [reply,gold] of [['No, keep it.',0],['Yes.',0],['#pay',5]]){
  const g=await shop();g.contract=false;const before=coin(g),to=ODO(g),m='I leave 5 gold on the crate for Odo.';
- await say(g,m,{type:'pay',to,amount_gold:5,for:null,quote:m,money:{quote:'5 gold'},recipient_quote:'Odo'});
+ await say(g,m,{type:'pay',to,amount_gold:5,for:'watching the crate',quote:m,money:{quote:'5 gold'},recipient_quote:'Odo'}); // Stufe 3 (HF4-A): a purpose makes the card
  const dec=g.state().decisions.find(d=>d.state==='needs_confirmation');assert.ok(dec);assert.equal(coin(g),before);
  await g.reply('Odo waits.',{expected:{},deltas:[]});
  if(reply==='#pay'){await say(g,`#pay ${dec.id}`);await say(g,`#pay ${dec.id}`);}
@@ -43,8 +43,10 @@ test('.143 host proposal (.144): words lapse the card, #pay pays it once; reload
  assert.equal(coin(g),before-gold,reply);reloaded(g);
  }
 });
+// Stufe 3: the old pay "for Guild registration" is guild.register (contract_s3.mjs); it leads him to the hall and opens the
+// registration card there (A0 behaviour of guild.register). No coin to Odo, no card to pay Odo, no membership
 test('.143 host registration outside the hall creates no cash proposal',async()=>{
- const g=await shop();g.contract=false;const before=coin(g),m='I offer Odo 20 gold for Guild registration.';
- await say(g,m,{type:'pay',to:ODO(g),amount_gold:20,for:'Guild registration',quote:m,money:{quote:'20 gold'},recipient_quote:'Odo'});
- assert.equal(coin(g),before);assert.equal(g.state().guild.membership,null);assert.equal(g.state().decisions.some(d=>d.kind==='payment'),false);reloaded(g);
+ const g=await shop();g.contract=false;const before=coin(g),m='I offer Odo 20 gold for Guild registration.';const odo=ODO(g);
+ await say(g,m,{type:'pay',to:odo,amount_gold:20,for:'Guild registration',quote:m,money:{quote:'20 gold'},recipient_quote:'Odo'});
+ assert.equal(coin(g),before);assert.equal(g.state().guild.membership,null);assert.equal(g.state().decisions.some(d=>d.kind==='payment'&&d.seller===odo),false);reloaded(g);
 });

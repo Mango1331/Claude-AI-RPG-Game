@@ -50,21 +50,20 @@ const next = (s) => { s.turn += 1; return s; };
 // Build .144 (S1): words make a payment card; only "#pay <id>" pays. These .143 cases now check that no source pays
 // from words, that one act is one card, and that the card pays exactly once.
 const cards = (s) => openCards(s).map((d) => d.amount_gold);
-test('.143 Q3/Q4: one payment source is one card and pays once; a second act to him waits for its own message',()=>{
+test('.143 Q3/Q4: one payment source is one payment and pays once; a second act to him waits for its own message',()=>{
  for(const [text,quotes,want] of [
  ['I pay Tam 5 gold. Then I inspect my bag.',['I pay Tam 5 gold.','Then I inspect my bag.'],[5]],
  ['I pay Tam 5 gold.',['I pay Tam 5 gold.','I pay Tam 5 gold.'],[5]],
  ['I pay Tam 5 gold. Then I pay Tam another 5 gold.',['I pay Tam 5 gold.','Then I pay Tam another 5 gold.'],[5]],
  ]) {const s=hall(),r=turn(s,text,quotes.map((q,i)=>({...PAY(TAM,5,q,i?'another 5 gold':'5 gold'),money:{quote:i&&text.includes('another')?'another 5 gold':'5 gold'},seq:i+1})));
-  assert.deepEqual(coins(r.events),[],text);assert.deepEqual(cards(s),want,text);
-  const id=openCards(s)[0].id;assert.equal(payCard(s,content,id).paid,true);assert.equal(s.entities.pc.sheet.gold,195,text);
-  assert.equal(payCard(s,content,id).paid,false,'a card pays once');}
- // the second act to the same person: its own message, its own card, its own #pay
- const s=hall();turn(s,'I pay Tam 5 gold.',[PAY(TAM,5,'I pay Tam 5 gold.','5 gold')]);payCard(s,content,openCards(s)[0].id);
- turn(next(s),'Then I pay Tam another 5 gold.',[PAY(TAM,5,'Then I pay Tam another 5 gold.','another 5 gold')]);payCard(s,content,openCards(s)[0].id);
+  // Handel Stufe 3 (HF4-A): his gift of exactly 5 gold is given at once, once; the same payee and amount again in the message is that gift
+  assert.deepEqual(coins(r.events),[-5],text);assert.deepEqual(cards(s),[],text);assert.equal(s.entities.pc.sheet.gold,195,text);assert.ok(want.length===1);}
+ // the second act to the same person: its own message, given once more
+ const s=hall();turn(s,'I pay Tam 5 gold.',[PAY(TAM,5,'I pay Tam 5 gold.','5 gold')]);
+ turn(next(s),'Then I pay Tam another 5 gold.',[PAY(TAM,5,'Then I pay Tam another 5 gold.','another 5 gold')]);
  assert.equal(s.entities.pc.sheet.gold,190);
 });
-test('.143 G1-G3: goods and cut money groups pay nothing; whole groups are one card that pays once',()=>{
+test('.143 G1-G3: goods and cut money groups pay nothing; whole groups are one payment, given once',()=>{
  for(const [text,money,currency,gold] of [
  ['I have 5 gold—I give Tam two plates.','two','gold',2],
  ['I hand Tam two silver plates.','20 gold',null,20],
@@ -73,11 +72,12 @@ test('.143 G1-G3: goods and cut money groups pay nothing; whole groups are one c
  ['I hand Tam 25 gold.','5 gold',null,5],
  ])assert.deepEqual(coins(turn(hall(),text,[PAY(TAM,gold,text,money,{money:{quote:money}})]).events),[],text+money);
  for(const money of ['20 gold','5 gold'])assert.deepEqual(cards((()=>{const s=hall();turn(s,'I hand Tam 25 gold.',[PAY(TAM,money==='20 gold'?20:5,'I hand Tam 25 gold.',money)]);return s;})()),[],'a cut group makes no card either');
- const s=hall(),text='I hand Tam 25 gold.';
- assert.deepEqual(coins(turn(s,text,[PAY(TAM,25,text,'25 gold')]).events),[]);assert.deepEqual(cards(s),[25]);
- payCard(s,content,openCards(s)[0].id);assert.equal(s.entities.pc.sheet.gold,175);
+ const s=hall(),text='I hand Tam 25 gold.'; // Handel Stufe 3 (HF4-A): the whole group, exactly one gold sum in his words, is given at once
+ assert.deepEqual(coins(turn(s,text,[PAY(TAM,25,text,'25 gold')]).events),[-25]);assert.deepEqual(cards(s),[]);
+ assert.equal(s.entities.pc.sheet.gold,175);
 });
-function proposal(s){const m='I leave 5 gold on the crate for Tam.';return turn(s,m,[PAY(TAM,5,m,'5 gold')]).events.find(e=>e.t==='decision.opened').d.decision.id;}
+// Handel Stufe 3 (HF4-A): a payment for something stays the card (a pure gift of one sum is given at once)
+function proposal(s){const m='I leave 5 gold on the crate for Tam.';return turn(s,m,[PAY(TAM,5,m,'5 gold',{for:'watching the crate'})]).events.find(e=>e.t==='decision.opened').d.decision.id;}
 test('.143 Z1 (.144): no words pay a card – a "yes" neither; the card lapses with his next acting message',()=>{
  for(const text of ['No, keep it.','Maybe later.','I inspect the payment proposal.','Yes.','Yes, I pay him.']){const s=hall(),id=proposal(s);
   assert.deepEqual(coins(turn(next(s),text,[PAY(TAM,5,text,null,{confirmation:id})]).events),[],text);
@@ -91,9 +91,9 @@ test('.143 Q5 (.144): confirmation words plus a direct pay, either order and any
   const now=openCards(s)[0].id;assert.equal(payCard(s,content,now).paid,true);assert.equal(payCard(s,content,now).paid,false);
   assert.equal(s.entities.pc.sheet.gold,195,m);}
 });
-test('.143 Z2: registration purpose never creates a free payment proposal',()=>{
- const s=hall();s.guild.membership=null;const m='I offer Tam 20 gold for Guild registration.';const r=turn(s,m,[PAY(TAM,20,m,'20 gold',{for:'Guild registration'})]);assert.deepEqual(coins(r.events),[]);assert.equal(r.events.some(e=>e.t==='decision.opened'&&e.d.decision.kind==='payment'),false);
-});
+// Handel Stufe 3: entfallen '.143 Z2: registration purpose never creates a free payment proposal' – den Zweck "registration"
+// las ein Wortmuster der Engine; die Registrierung ist guild.register an einer Gildenhalle (registrationFee), eine Zahlung an
+// jemand anderen ist, was seine Worte sagen
 test('.143 Q1/Q2: money outside the stated act cannot be a price or gift',()=>{
  const p=R[116],s=clone(p.state),raw=clone(p.raw),d=raw.deltas.find(d=>d.type==='bid');
  Object.assign(d,{said:'I have not named a price for your plates.',price_gold:56,phase:'firm',condition:null,pricing:{basis:'total',quote:'56 gold'}});raw.deltas=[d];raw.expected={};
@@ -106,6 +106,6 @@ test('.143 Q1/Q2: money outside the stated act cannot be a price or gift',()=>{
 
 test('.143 (.144) a paid card does not suppress a later independent payment',()=>{
  const s=hall(),id=proposal(s);payCard(s,content,id);next(s);const text='I pay Tam another 5 gold.';
- turn(s,text,[PAY(TAM,5,text,'another 5 gold')]);assert.equal(payCard(s,content,openCards(s)[0].id).paid,true);assert.equal(s.entities.pc.sheet.gold,190);
+ turn(s,text,[PAY(TAM,5,text,'another 5 gold')]);assert.deepEqual(openCards(s),[]);assert.equal(s.entities.pc.sheet.gold,190); // HF4-A: a gift at once
 });
 test('.143 G3 split commands never book a partial mixed payment',()=>{const m='I hand Tam 25 gold.',s=hall();assert.deepEqual(coins(turn(s,m,[PAY(TAM,20,m,'20 gold'),{...PAY(TAM,5,m,'5 gold'),seq:2}]).events),[]);assert.deepEqual(openCards(s),[],'and no card');});

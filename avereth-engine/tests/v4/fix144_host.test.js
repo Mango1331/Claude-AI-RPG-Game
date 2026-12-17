@@ -14,7 +14,8 @@ const BOY = { seq: 2, type: 'person.new', ref: 'boy', name: 'Pip', role: 'errand
 const coin = (g) => g.state().entities.pc.sheet.gold;
 const idOf = (g, name) => Object.keys(g.state().entities).find((id) => g.state().entities[id].name === name);
 const cards = (g) => g.state().decisions.filter((d) => d.kind === 'payment' && d.state === 'needs_confirmation');
-const PAY = (to, gold, quote, money, more = {}) => ({ type: 'pay', to, amount_gold: gold, for: null, quote, money: money ? { quote: money } : null, recipient_quote: null, ...more });
+// Handel Stufe 3 (HF4-A): a gift with one named amount is given at once; these cards are payments with a purpose
+const PAY = (to, gold, quote, money, more = {}) => ({ type: 'pay', to, amount_gold: gold, for: 'minding the counter', quote, money: money ? { quote: money } : null, recipient_quote: null, ...more });
 
 async function shop() {
     const g = await campaign(content, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });
@@ -62,7 +63,7 @@ test('.144 S1 host: a card is visible and unpaid; #pay pays it once without a st
     // the next story message: the narrator's engine block tells the handover as done, once
     g.chat.push({ mes: 'I nod to Odo and look at the lanterns.', is_user: true, is_system: false, extra: {} });
     const block = JSON.stringify(turnBlock(g.chat, g.chat.length - 1, content).context);
-    assert.match(block, /PAID BEFORE THIS INPUT \(#pay dec\.pay\.t\d+\.1\): Alaric handed Odo 5 gold\. It is done/);
+    assert.match(block, /PAID BEFORE THIS INPUT \(#pay dec\.pay\.t\d+\.1\): Alaric handed Odo 5 gold for minding the counter\. It is done/);
 });
 
 test('.144 S1 host: two people in one message get two cards, each paid by its own #pay; different payments to one person make no card', async () => {

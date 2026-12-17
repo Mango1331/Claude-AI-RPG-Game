@@ -292,6 +292,8 @@ test('Atlas IV · every city has five distinct public market doors, one hall and
             assert.ok(index.db[door.id].p.every(Number.isFinite));
             assert.equal(index.db[door.id].up,door.up);
         }
+        const wards=places.filter(p=>p.kind==='district');
+        for(const ward of wards)assert.ok(places.some(p=>p.parent===ward.id),ward.name);
         assert.deepEqual(cityDirectory(state,id),[]);
     }
 });
@@ -324,4 +326,27 @@ test('Atlas IV · visiting each shop opens its existing specialist counter, relo
     }
     assert.equal(new Set(sellers).size,5);
     assert.deepEqual(tradePartners(await enter(id('smith'))),[sellers[0]]);
+});
+
+test('Atlas IV · upgrade a .305 public directory on arrival without duplicating visited or hidden addresses',async()=>{
+    const s=(await sample()).state();
+    const town='loc.ashbridge';
+    s.places[town].directory=true;
+    const ward='loc.town.stadt_bild.2', alchemy='loc.town.stadt_bild.at7.blue-bottle';
+    const old=(id,name,parent,kind,known)=>s.places[id]={id,atlas:id.slice(4),name,parent,realm:s.places[town].realm,
+        by:'content',directoryEntry:true,kind,known,tags:[],reports:[]};
+    old(ward,'Marktviertel',town,'district','reported');
+    old(alchemy,'Blue Bottle','loc.town.stadt_bild.0','site','visited');
+    old('loc.town.stadt_bild.at10','Hide Yards','loc.town.stadt_bild.6','site','unknown');
+    const before=structuredClone(s);
+    projectAtlas(s,c,index);
+    assert.deepEqual(s,before);
+    for(const ev of cityDirectory(s,town))applyEvent(s,ev);
+    assert.match(s.places[ward].name,/Market District/);
+    assert.equal(s.places[alchemy].parent,ward);
+    assert.equal(s.places[alchemy].known,'visited');
+    assert.equal(s.places['loc.town.stadt_bild.at10'].known,'unknown');
+    assert.equal(s.places['loc.town.stadt_bild.public.arcane'].known,'reported');
+    assert.equal(Object.values(s.places).filter(p=>p.name==='Blue Bottle').length,1);
+    assert.deepEqual(cityDirectory(s,town),[]);
 });

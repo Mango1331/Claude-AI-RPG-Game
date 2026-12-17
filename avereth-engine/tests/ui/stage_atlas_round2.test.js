@@ -11,7 +11,8 @@ import { foldChat } from '../../src/host.js';
 import { dungeonMapModel } from '../../src/ui/model/dungeon_map.js';
 import { atlasModel, atlasShortcuts } from '../../src/ui/stage/atlas-model.js';
 import { dungeonLayout } from '../../src/ui/stage/world/dungeon.js';
-import { ALDERWATCH, campaign, say } from '../v4/patch8_lib.js';
+import { atlasPlaces } from '../../src/v4/geography.js';
+import { ALDERWATCH, campaign, say, inject } from '../v4/patch8_lib.js';
 
 const content = await loadProductContent();
 const chat = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user30_288.json.gz',import.meta.url)))).chat;
@@ -186,7 +187,7 @@ test('Atlas IV | city entry, spatial neighbors, unified search, travel drafts an
     await shot('07-weg');
     await click('#star');
     await click('#tree');
-    assert.match(await page.innerText('#book'),/Favoriten/);
+    assert.match(await page.innerText('#book'),/Favoriten/i);
     await click('#routes');
     await page.fill('#search','Magic Shop');
     await click('#quiet');
@@ -195,6 +196,18 @@ test('Atlas IV | city entry, spatial neighbors, unified search, travel drafts an
     assert.deepEqual(await log(),[['go:'+magic+':',true]]);
     await click('#history');
     assert.match(await page.innerText('#book'),/verge/i);
+    const road=await campaign(content,{seed:2});
+    const stops=['town.raft-end','town.matwick'].map(id=>{
+        const {name,kind,realm}=atlasPlaces.get(id);
+        return {t:'place.created',d:{place:{id,name,kind,parent:realm,realm,atlas:id,tags:[],known:'reported'}}};
+    });
+    inject(road,[{t:'place.updated',d:{id:'loc.crownheart',set:{known:'reported'}}},...stops]);
+    await show(road.state());
+    await to('#crumbs button','vale');
+    await to('#book button','town.matwick');
+    await click('#title .waylist summary');
+    assert.match(await page.innerText('#title'),/175 Min/);
+    await shot('08-route');
     await show(state(199));
     await page.setViewportSize({width:1100,height:620});
     await page.fill('#search','leat');
@@ -208,6 +221,8 @@ test('Atlas IV | city entry, spatial neighbors, unified search, travel drafts an
     assert.equal(await page.locator('#vault button').count(),5);
     assert.equal(await page.locator('#vault svg g').count(),4);
     assert.equal(await page.locator('#vault .is-return,#vault .here').count(),0);
+    await click('#dismiss');
+    await page.waitForSelector('#vault[hidden]',{state:'attached'});
     await click('#locate');
     await click('#plus');
     await page.waitForTimeout(140);

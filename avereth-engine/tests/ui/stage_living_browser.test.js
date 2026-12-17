@@ -111,6 +111,9 @@ test('299 · gate, jointed party, skip, map modes, local hiding and atlas neighb
     await p.setViewportSize({width:1366,height:840});
     await p.click('.ap-small .ap-chart');
     await p.click('.avs-world #locate');
+    await p.waitForSelector('.avs-world #vault:not([hidden])');
+    await p.click('.avs-world #dismiss');
+    await p.waitForSelector('.avs-world #vault',{state:'hidden'});
     const next=p.locator('.avs-world #labels .edge').first(),title=await next.getAttribute('aria-label');
     await next.click();
     assert.equal(await p.innerText('.avs-world h1'),title);

@@ -169,6 +169,7 @@ aside{width:clamp(314px,24vw,375px)}
 .edge i{color:#8ed6ca;font:12px system-ui}
 .edge span{overflow:hidden;text-overflow:ellipsis}
 .edge:hover,.edge.over{border-color:var(--gold);background:#285052}
+.inside :is(#labels,#loose,#map,#leaders){visibility:hidden}
 #vault{position:absolute;inset:0;overflow:auto;z-index:8;cursor:auto;touch-action:auto;background:radial-gradient(ellipse,#344341,#14252a 75%);scrollbar-width:thin}
 #vault svg{position:absolute;inset:0;width:100%;height:100%;stroke:#e2c586;fill:none;stroke-width:2}
 #vault .bed{stroke:#05202a;stroke-width:10}

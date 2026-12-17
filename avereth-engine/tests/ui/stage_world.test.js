@@ -139,6 +139,7 @@ test('Atlas · same names in different settlements resolve to their own local ad
         s.places[id]={id,kind,realm,name:o.n,parent:ids.get(o.up)||realm,known:'visited'};
     }
     const m=book(s);
-    assert.equal(ids.size,817);
+    assert.equal(stock.all.filter(o=>ids.has(o.id) && !o.added).length,817);
+    assert.ok(ids.size>817);
     for(const [key,id] of ids)assert.equal(m.links.get(id),key);
 });

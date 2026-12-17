@@ -98,7 +98,7 @@ export function projectAtlas(state, content, index) {
     }
     function named(p, types, under) {
         const key = name(p.name);
-        const candidates = names.get(key === 'market district' && types.includes('ward') ? 'marktviertel' : key) || [];
+        const candidates = names.get(key) || [];
         return unique(candidates.filter(o => types.includes(o.t) && (!under || fixed(o.id).includes(under))));
     }
     for (const p of entries.values()) {

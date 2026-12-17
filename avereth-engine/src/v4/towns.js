@@ -113,6 +113,6 @@ export function planTowns(rows) {
         const zone = key=>wards.find(w=>w.functions.includes(key));
         ensure('guard',zone('Military')||guild);
         ensure('civic',zone('Noble')||guild);
-        ensure('armor',zone('Crafting')||market);
+        ensure('armor',zone('Crafting')||market,true);
     }
 }

@@ -8,7 +8,7 @@ const publicDoor=r=>r.type==='service' && !!r.role;
 
 export function cityDirectory(s,to){
     const town=settlementOf(s,to);
-    if(!town || to===town+'.verge' || s.places[town].directory)return [];
+    if(!town || to===town+'.verge' || s.places[town].directoryVersion===4)return [];
     const city=fixedAddress(s,town);
     if(!['city','village'].includes(city?.type))return [];
     const book=[],known=Object.values(s.places);
@@ -21,6 +21,12 @@ export function cityDirectory(s,to){
         if(old){
             if(old.known==='false')return;
             const set={atlas:row.id};
+            // Upgrade only our own published directory at a confirmed
+            // arrival. Keep visits, reports, player names and organic sites.
+            if(old.by==='content' && old.directoryEntry && old.atlas===row.id){
+                if(row.type==='ward' && old.name===row.alias)set.name=row.name;
+                if(row.relocated && old.parent!==parent)set.parent=parent;
+            }
             if(tags.length)set.tags=[...new Set([...(old.tags||[]),...tags])];
             if(old.id===to && !old.visited){
                 set.known='visited';
@@ -44,6 +50,6 @@ export function cityDirectory(s,to){
             if(district)for(const door of atlasChildren.get(child.id)||[])if(publicDoor(door))add(door,district);
         }else if(publicDoor(child))add(child,town);
     }
-    book.push({t:'place.updated',d:{id:town,set:{directory:true}}});
+    book.push({t:'place.updated',d:{id:town,set:{directory:true,directoryVersion:4}}});
     return book;
 }

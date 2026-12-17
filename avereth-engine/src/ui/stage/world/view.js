@@ -53,10 +53,8 @@ function picture(key) {
     return promise;
 }
 
-// Start the default plate alongside the place indexes on a cold open.
-// A focused jump or a remembered page may need a different picture.
-export function prepare(api) {
-
+// The current location or remembered focus decides which plate to load.
+export function prepare() {
     return loadSheets();
 }
 
@@ -328,7 +326,7 @@ function pins(){
      if(x!==y)stems.push(`<path d="M${x.x} ${x.y} L${y.x} ${y.y}" stroke="#fff1ba" stroke-width="3" stroke-dasharray="3 7"/>`)
    }
  }
- const rail=tray.length?'<small>Ohne genaue Lage</small>'+tray.join(''):''
+ const rail=tray.length?(now===page&&!model.coarse?'<small>Standort</small>':'<small>Ohne genaue Lage</small>')+tray.join(''):''
  if(rail!==lastRail){el('loose').innerHTML=rail;lastRail=rail}
  labels.innerHTML=all.join('')
  el('leaders').innerHTML=stems.join('')
@@ -367,10 +365,10 @@ function panel(){
  const head=vault?model.entries.get(vault)?.name:o.n
  el('title').innerHTML=`<small>${vault?'Dungeon':esc(label(page))}</small><h1>${esc(head)}</h1>`
  if(!vault && tab==='places' && !selected && !query()){
-   if(sub)el('title').insertAdjacentHTML('beforeend','<p>'+esc(sub)+'</p>')
-   if(!place || place===model.reverse.get(page))el('title').insertAdjacentHTML('beforeend',panelBook.travel(model.reverse.get(page)))
+   if(sub && !o.n.includes(sub))el('title').insertAdjacentHTML('beforeend','<p>'+esc(sub)+'</p>')
+   if(place && place===model.reverse.get(page))el('title').insertAdjacentHTML('beforeend',panelBook.travel(place))
  }
- if(near.length)el('title').insertAdjacentHTML('beforeend',`<details id="nearby"><summary>Angrenzend · ${near.length}</summary>${near.map(k=>button(k,db[k].n)).join('')}</details>`)
+ if(!vault && near.length)el('title').insertAdjacentHTML('beforeend',`<details id="nearby"><summary>Angrenzend · ${near.length}</summary>${near.map(k=>button(k,db[k].n)).join('')}</details>`)
  let q=flags.goals&&tracking&&jobs[tracking]
  el('follow').innerHTML=q?`<button data-track="${tracking}">${icon(q.symbol)}<span><small>Verfolgt · ${q.type}</small>${esc(q.n)}<em>${esc(db[q.target].n)}</em></span>${icon('next')}</button>`:`<button id="homeHint">${icon('here')}<span><small>Alaric</small>${esc(model.location||'Standort unbekannt')}</span></button>`
  contents()
@@ -416,7 +414,7 @@ function list(){
  else if(p){
    const star=marks.marked(p)
    text+=`<button id="star" aria-pressed="${star}">${star?'★':'☆'} Favorit</button>`
-   if(p.here)text+=p.hints.map(s=>`<p class="note">${esc(s)}</p>`).join("")
+   text+=panelBook.info(p)
  } else if(selected && db[selected]) {
     const a=db[selected]
     text+=`<div class="detail"><small>${esc(label(selected))}</small><h3>${esc(a.n)}</h3><p>${esc(a.sub)}</p></div>`
@@ -467,7 +465,7 @@ function change(id,focus=null,keepTab=false,exact,remember=true){
    return
  }
  if(!isMap(id)){focus=id;id=holder(id)}
- const next=exact??model.reverse.get(focus||id)
+ const next=exact!==undefined?exact:model.reverse.get(focus||id)
  if(remember && (page!==id || selected!==focus || place!==next || tab!=='places')){
    prev.push({id:page,focus:selected,place,tab,z,cx,cy,mode})
    if(prev.length>32)prev.shift()
@@ -490,6 +488,7 @@ function change(id,focus=null,keepTab=false,exact,remember=true){
  const target=model.entries.get(place)
  vault=target?.room?.vault||null
  board.classList.toggle('inside',!!vault)
+ labels.inert=el('loose').inert=!!vault
  el('zoom').hidden=!!vault
  el('filter').hidden=!!vault
  panel()
@@ -523,7 +522,8 @@ function previous(){
 }
 function closeDetail(){
  const key=vault?model.links.get(vault):null
- change(db[key]?holder(key):page,null,false,null)
+ if(vault)change(db[key]?holder(key):page,null,false,null)
+ else change(page)
 }
 function track(id,open){
  if(!quests().includes(id))return

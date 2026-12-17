@@ -47,6 +47,10 @@ export function sidePanel(api,model,marks,waylist) {
         return (choices.some(o=>o.minutes!=null)?waylist(p.id):'')+
             choices.map(o=>trip(o,choices.length===1)).join('');
     }
+    function info(p) {
+        return p.quests.map(q=>`<button class="hot" data-quest="${esc(q.id)}">✦ ${esc(q.label+' · '+q.title)}</button>`).join('')+
+            p.hints.map(note).join('');
+    }
     function detail(id) {
         const p=get(id);
         if(!p)return '';
@@ -62,10 +66,9 @@ export function sidePanel(api,model,marks,waylist) {
         }
         if(p.room?.danger)text+=note('Zurückgelassene Gegner · '+p.room.danger);
         if(p.room?.dropped.length)text+=small('▣ Selbst zurückgelassen')+p.room.dropped.map(o=>note(o.qty+' × '+o.name)).join('');
-        for(const q of p.quests)text+=`<button class="hot" data-quest="${esc(q.id)}">✦ ${esc(q.label+' · '+q.title)}</button>`;
         text+=travel(p.id);
         if(!p.here&&!p.travel.length)text+=note(blocked||'Kein direkter Weg von hier.');
-        for(const hint of p.hints)text+=note(hint);
+        text+=info(p);
         if(p.room){
             for(const item of p.room.notes||[])text+=note(item.name);
             const chart=charts.get(p.room.vault);
@@ -119,5 +122,5 @@ export function sidePanel(api,model,marks,waylist) {
         return text+(count?'':note('Keine passenden Wege.'));
     }
     const history=()=>small('Letzte Stationen')+recent.map((id,i)=>station(id,String(i+1).padStart(2,'0'),path(id))).join('');
-    return {options,shortcuts,shortcutsBar,station,detail,tree,search,routes,history,travel};
+    return {options,shortcuts,shortcutsBar,station,detail,info,tree,search,routes,history,travel};
 }

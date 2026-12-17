@@ -1,0 +1,1594 @@
+{
+ "expected": {
+  "from": 21,
+  "tail": [
+   {
+    "mes": "I go for Slate Crow A.",
+    "is_user": true,
+    "is_system": true,
+    "swipe_id": 0,
+    "extra": {
+     "avereth_action_input": {
+      "v": 1,
+      "id": "228b78f6-1be2-4c23-92a9-69b61d472fff",
+      "revision": 1,
+      "origin": {
+       "avatar_url": "Avereth V4.png",
+       "file_name": "Avereth 33e313ce-2ee2-48a7-982a-a04fba3e3db5",
+       "ch_name": "Avereth V4",
+       "campaign": 71021
+      },
+      "base_revision": "6bcad8b4",
+      "encounter": "enc.t9",
+      "mode": "hud_roleplay",
+      "selection": {
+       "id": "5b8fa256-f42a-4636-90d6-93208ed8d514",
+       "kind": "attack",
+       "skill": "mage.basic_attack",
+       "approach": false,
+       "target": "mon.crowslatebroken_leaves"
+      },
+      "text": "I go for Slate Crow A.",
+      "label": "Basic Attack → Slate Crow A",
+      "generated": true
+     },
+     "avereth": {
+      "v": 3,
+      "build": "4.3.0-c.6.6.305",
+      "input_hash": "434d32fe",
+      "action_input_hash": "1ee96e1b",
+      "route": "v3",
+      "events": [
+       {
+        "t": "turn.begun",
+        "d": {
+         "turn": 10,
+         "input_hash": "434d32fe",
+         "input": "I go for Slate Crow A."
+        }
+       },
+       {
+        "t": "encounter.updated",
+        "d": {
+         "encounter": {
+          "id": "enc.t9",
+          "phase": "ACTIVE",
+          "round": 3,
+          "order": [
+           "mon.crowslatebroken_leaves",
+           "pc"
+          ],
+          "turn_index": 1,
+          "current": "pc",
+          "combatants": {
+           "pc": {
+            "id": "pc",
+            "name": "Alaric",
+            "side": "pc",
+            "model": "character",
+            "fixed": {
+             "level": 1,
+             "rank": "F",
+             "class": "mage",
+             "stats": {
+              "STR": 5,
+              "VIT": 5,
+              "AGI": 5,
+              "INT": 6,
+              "PER": 5,
+              "WIL": 6
+             },
+             "max_hp": 80,
+             "max_mp": 72,
+             "max_sta": 100,
+             "atk": 0,
+             "matk": 10,
+             "def": 3,
+             "mdef": 4,
+             "init": 7,
+             "type": "normal",
+             "actions": {
+              "mage.basic_attack": {
+               "prof": 1,
+               "pp": 0
+              },
+              "mage.arcane_ward": {
+               "prof": 1,
+               "pp": 0
+              },
+              "mage.flame_lance": {
+               "prof": 1,
+               "pp": 0
+              }
+             },
+             "weapon_family": "focus",
+             "temperament": null,
+             "sapient": true
+            },
+            "current": {
+             "hp": 68,
+             "mp": 72,
+             "sta": 100,
+             "ammo": {},
+             "band": "ENGAGED",
+             "cover": "none",
+             "effects": [],
+             "defeated": false,
+             "escaped": false,
+             "surrendered": false
+            }
+           },
+           "mon.crowslatebroken_leaves": {
+            "id": "mon.crowslatebroken_leaves",
+            "name": "Slate Crow A",
+            "side": "hostile",
+            "model": "creature",
+            "fixed": {
+             "level": 2,
+             "rank": "F",
+             "type": "normal",
+             "body_plan": "Raptor / predatory bird",
+             "max_hp": 22,
+             "atk": 9,
+             "def": 0,
+             "mdef": 0,
+             "init": 16,
+             "attack": {
+              "name": "Talons/Beak",
+              "damage_type": "physical",
+              "range": "ENGAGED"
+             },
+             "temperament": "skittish",
+             "sapient": false,
+             "defeat_xp": 120
+            },
+            "current": {
+             "hp": 0,
+             "band": "ENGAGED",
+             "cover": "none",
+             "effects": [],
+             "defeated": true,
+             "escaped": false,
+             "surrendered": false
+            },
+            "label": "Slate Crow A"
+           }
+          },
+          "pc_rank": "F",
+          "pending_xp": 120,
+          "defeated": [
+           "mon.crowslatebroken_leaves"
+          ],
+          "escaped": [],
+          "trigger": {
+           "actor": "pc",
+           "target": "mon.crowslatebroken_leaves",
+           "skill": "mage.basic_attack",
+           "phase": [
+            {
+             "kind": "attack",
+             "skill": "mage.basic_attack",
+             "target": "mon.crowslatebroken_leaves",
+             "target_how": "hud",
+             "move": null,
+             "move_target": null
+            },
+            {
+             "kind": "sidestep"
+            }
+           ],
+           "move": null,
+           "move_target": null
+          },
+          "log": [
+           {
+            "round": 1,
+            "actor": "mon.crowslatebroken_leaves",
+            "kind": "attack",
+            "target": "pc",
+            "opening": false,
+            "skill_name": "Talons/Beak",
+            "raw": 9,
+            "raw_text": "natural attack Raw = ATK 9",
+            "strikes": [
+             {
+              "target": "pc",
+              "power": 9,
+              "defense": 3,
+              "post_def": 6,
+              "variance": 0.92,
+              "final": 6,
+              "absorbed": 0,
+              "hp_before": 80,
+              "hp_after": 74,
+              "steps": [
+               "Raw 9",
+               "DEF 3: max(9-3, 9×0.10) = 6",
+               "×0.92 variance = 5.52",
+               "round once = 6"
+              ]
+             }
+            ],
+            "move": {
+             "from": 1,
+             "to": 0,
+             "bands": 1,
+             "focus": "pc"
+            },
+            "band": "ENGAGED",
+            "weapon": "Talons/Beak"
+           },
+           {
+            "round": 1,
+            "actor": "pc",
+            "kind": "attack",
+            "target": "mon.crowslatebroken_leaves",
+            "opening": false,
+            "skill": "mage.basic_attack",
+            "skill_name": "Basic Attack",
+            "raw": 21.5,
+            "raw_text": "4 + INT 6×1.25 + MATK 10 = 21.5",
+            "strikes": [
+             {
+              "target": "mon.crowslatebroken_leaves",
+              "power": 21.5,
+              "defense": 0,
+              "post_def": 21.5,
+              "variance": 0.97,
+              "final": 21,
+              "absorbed": 0,
+              "hp_before": 22,
+              "hp_after": 1,
+              "steps": [
+               "Raw 21.5",
+               "MDEF 0: max(21.5-0, 21.5×0.10) = 21.5",
+               "×0.97 variance = 20.855",
+               "round once = 21"
+              ]
+             }
+            ],
+            "band": "ENGAGED",
+            "phase_slot": "major"
+           },
+           {
+            "round": 1,
+            "actor": "pc",
+            "kind": "sidestep",
+            "change": "25% less damage at distance until the next own turn",
+            "phase_slot": "minor"
+           },
+           {
+            "round": 2,
+            "actor": "mon.crowslatebroken_leaves",
+            "kind": "attack",
+            "target": "pc",
+            "opening": false,
+            "skill_name": "Talons/Beak",
+            "raw": 9,
+            "raw_text": "natural attack Raw = ATK 9",
+            "strikes": [
+             {
+              "target": "pc",
+              "power": 9,
+              "defense": 3,
+              "post_def": 6,
+              "variance": 1.04,
+              "final": 6,
+              "absorbed": 0,
+              "hp_before": 74,
+              "hp_after": 68,
+              "steps": [
+               "Raw 9",
+               "DEF 3: max(9-3, 9×0.10) = 6",
+               "×1.04 variance = 6.24",
+               "round once = 6"
+              ]
+             }
+            ],
+            "band": "ENGAGED",
+            "weapon": "Talons/Beak"
+           },
+           {
+            "round": 2,
+            "actor": "pc",
+            "kind": "attack",
+            "target": "mon.crowslatebroken_leaves",
+            "opening": false,
+            "skill": "mage.basic_attack",
+            "skill_name": "Basic Attack",
+            "raw": 21.5,
+            "raw_text": "4 + INT 6×1.25 + MATK 10 = 21.5",
+            "strikes": [
+             {
+              "target": "mon.crowslatebroken_leaves",
+              "power": 21.5,
+              "defense": 0,
+              "post_def": 21.5,
+              "variance": 1.07,
+              "final": 23,
+              "absorbed": 0,
+              "hp_before": 1,
+              "hp_after": 0,
+              "steps": [
+               "Raw 21.5",
+               "MDEF 0: max(21.5-0, 21.5×0.10) = 21.5",
+               "×1.07 variance = 23.005",
+               "round once = 23"
+              ],
+              "defeated": true
+             }
+            ],
+            "pending_xp_added": 120,
+            "band": "ENGAGED"
+           }
+          ],
+          "opening": null,
+          "started": {
+           "turn": 9,
+           "minute": 780
+          },
+          "intents": {},
+          "ambush": false,
+          "ambush_reason": "target awareness: suspicious -> no Ambush; the trigger action waits for Alaric's Turn",
+          "line": {
+           "x": {
+            "pc": 0,
+            "mon.crowslatebroken_leaves": 0
+           }
+          },
+          "round_marker": 3.01,
+          "pp": {
+           "used": {
+            "mage.basic_attack": "an attack on a foe"
+           },
+           "wait": null,
+           "threatened": true,
+           "trial": {
+            "start": 100,
+            "low": 85,
+            "foes": [
+             "mon.crowslatebroken_leaves"
+            ],
+            "taken": {
+             "physical": 12,
+             "magical": 0
+            }
+           },
+           "guarding": null,
+           "last": "mage.basic_attack",
+           "answer": "mage.basic_attack",
+           "offense": {
+            "mage.basic_attack": true
+           },
+           "marks": {
+            "mage.basic_attack": [
+             "riposte"
+            ]
+           }
+          },
+          "trigger_done": true,
+          "career": {
+           "damage": {
+            "mon.crowslatebroken_leaves": 22
+           },
+           "personal": {
+            "mon.crowslatebroken_leaves": 22
+           }
+          }
+         }
+        },
+        "rng_to": 5
+       },
+       {
+        "t": "entity.status",
+        "d": {
+         "id": "mon.crowslatebroken_leaves",
+         "status": "dead"
+        }
+       },
+       {
+        "t": "fact.asserted",
+        "d": {
+         "fact": {
+          "id": "f.mon.crowslatebroken_leaves.status.t10",
+          "s": "mon.crowslatebroken_leaves",
+          "p": "status",
+          "o": "dead",
+          "since": {
+           "turn": 10,
+           "minute": 780
+          },
+          "until": null,
+          "visibility": "public",
+          "importance": 0.9,
+          "hard": true,
+          "source": {
+           "kind": "engine",
+           "encounter": "enc.t9"
+          }
+         }
+        }
+       },
+       {
+        "t": "knowledge.gained",
+        "d": {
+         "who": "pc",
+         "about": "f.mon.crowslatebroken_leaves.status.t10",
+         "stance": "knows",
+         "source": "witnessed",
+         "turn": 10,
+         "minute": 780
+        }
+       },
+       {
+        "t": "xp.changed",
+        "d": {
+         "id": "pc",
+         "xp": 120,
+         "amount": 120,
+         "reason": "Combat XP (Slate Crow A 120)"
+        }
+       },
+       {
+        "t": "level.up",
+        "d": {
+         "id": "pc",
+         "level": 2,
+         "xp_after": 20,
+         "need": 100,
+         "free_points": 5,
+         "favored": [],
+         "rank": "F"
+        }
+       },
+       {
+        "t": "skill.progress",
+        "d": {
+         "id": "pc",
+         "skill": "mage.basic_attack",
+         "name": "Basic Attack",
+         "gained": 18,
+         "from": {
+          "prof": 1,
+          "pp": 0
+         },
+         "to": {
+          "prof": 1,
+          "pp": 18
+         },
+         "need": 50,
+         "why": "an attack on a foe in enc.t9",
+         "key": "fight:enc.t9:mage.basic_attack"
+        }
+       },
+       {
+        "t": "growth.noted",
+        "d": {
+         "fight": "enc.t9",
+         "marks": {
+          "mage.basic_attack": {
+           "prof": 1,
+           "patterns": [
+            "riposte"
+           ]
+          }
+         }
+        }
+       },
+       {
+        "t": "career.recorded",
+        "d": {
+         "source": "fight:enc.t9",
+         "stats": {
+          "fights_won": 1,
+          "foes_defeated": 1,
+          "stronger_defeated": 1,
+          "extraordinary_wins": 0
+         },
+         "feats": [],
+         "style": {
+          "Arcane": 1,
+          "offense": 1
+         }
+        }
+       },
+       {
+        "t": "encounter.ended",
+        "d": {
+         "id": "enc.t9",
+         "summary": {
+          "defeated": [
+           "mon.crowslatebroken_leaves"
+          ],
+          "escaped": [],
+          "xp_awarded": 120,
+          "pc_dead": false,
+          "pc_escaped": false,
+          "pp": [
+           {
+            "skill": "mage.basic_attack",
+            "gained": 18,
+            "from": {
+             "prof": 1,
+             "pp": 0
+            },
+            "to": {
+             "prof": 1,
+             "pp": 18
+            },
+            "need": 50
+           }
+          ],
+          "noted": {
+           "skills": [
+            "mage.basic_attack"
+           ]
+          }
+         }
+        }
+       },
+       {
+        "t": "memory.recorded",
+        "d": {
+         "memory": {
+          "id": "m.enc.t9",
+          "turn": 10,
+          "minute": 780,
+          "text": "Fight at Broken Leaves: {pc} (Basic Attack) vs a slate crow — killed.",
+          "who": [
+           "pc",
+           "mon.crowslatebroken_leaves"
+          ],
+          "witnesses": [
+           "pc"
+          ],
+          "seen": [
+           "pc"
+          ],
+          "location": "realm.caelreth",
+          "place": "Broken Leaves",
+          "importance": 7,
+          "kind": "combat",
+          "fight": {
+           "allies": [],
+           "foes": [
+            "mon.crowslatebroken_leaves"
+           ],
+           "bosses": [],
+           "fates": {
+            "mon.crowslatebroken_leaves": "died"
+           },
+           "pc_dead": false,
+           "fate_at": {
+            "mon.crowslatebroken_leaves": 4
+           }
+          }
+         }
+        }
+       },
+       {
+        "t": "entity.updated",
+        "d": {
+         "id": "mon.crowslatebroken_leaves",
+         "set": {
+          "looted": "enc.t9"
+         }
+        }
+       },
+       {
+        "t": "object.created",
+        "d": {
+         "object": {
+          "id": "obj.loot.slate_crow.feather.f",
+          "name": "F-Rank Slate Crow Feather",
+          "kind": "resource",
+          "stack": true,
+          "qty": 3,
+          "unit": null,
+          "holder": {
+           "entity": "pc"
+          },
+          "marks": [],
+          "for_quests": [],
+          "source": {
+           "turn": 10,
+           "how": "loot",
+           "encounter": "enc.t9"
+          },
+          "rank": "F",
+          "level": 2,
+          "material": "feather",
+          "species": "Slate Crow",
+          "anchor": "raptor",
+          "value_gold": 1
+         }
+        }
+       },
+       {
+        "t": "object.created",
+        "d": {
+         "object": {
+          "id": "obj.loot.slate_crow.talon.f",
+          "name": "F-Rank Slate Crow Talon",
+          "kind": "resource",
+          "stack": true,
+          "qty": 1,
+          "unit": null,
+          "holder": {
+           "entity": "pc"
+          },
+          "marks": [],
+          "for_quests": [],
+          "source": {
+           "turn": 10,
+           "how": "loot",
+           "encounter": "enc.t9"
+          },
+          "rank": "F",
+          "level": 2,
+          "material": "talon",
+          "species": "Slate Crow",
+          "anchor": "raptor",
+          "value_gold": 2
+         }
+        }
+       },
+       {
+        "t": "outcome.recorded",
+        "d": {
+         "outcome": {
+          "kind": "combat",
+          "started": null,
+          "records": [
+           {
+            "round": 2,
+            "actor": "pc",
+            "kind": "attack",
+            "target": "mon.crowslatebroken_leaves",
+            "opening": false,
+            "skill": "mage.basic_attack",
+            "skill_name": "Basic Attack",
+            "raw": 21.5,
+            "raw_text": "4 + INT 6×1.25 + MATK 10 = 21.5",
+            "strikes": [
+             {
+              "target": "mon.crowslatebroken_leaves",
+              "power": 21.5,
+              "defense": 0,
+              "post_def": 21.5,
+              "variance": 1.07,
+              "final": 23,
+              "absorbed": 0,
+              "hp_before": 1,
+              "hp_after": 0,
+              "steps": [
+               "Raw 21.5",
+               "MDEF 0: max(21.5-0, 21.5×0.10) = 21.5",
+               "×1.07 variance = 23.005",
+               "round once = 23"
+              ],
+              "defeated": true
+             }
+            ],
+            "pending_xp_added": 120,
+            "band": "ENGAGED"
+           }
+          ],
+          "illegal": null,
+          "next": null,
+          "board": {
+           "round": 3,
+           "order": [
+            {
+             "id": "mon.crowslatebroken_leaves",
+             "init": 16
+            },
+            {
+             "id": "pc",
+             "init": 7
+            }
+           ],
+           "hp": [
+            {
+             "id": "mon.crowslatebroken_leaves",
+             "hp": 0,
+             "max": 22,
+             "state": "defeated",
+             "band": "ENGAGED",
+             "cover": "none"
+            },
+            {
+             "id": "pc",
+             "hp": 68,
+             "max": 80,
+             "state": null
+            }
+           ],
+           "labels": {
+            "mon.crowslatebroken_leaves": "Slate Crow A"
+           },
+           "pc": {
+            "mp": 72,
+            "max_mp": 72,
+            "sta": 100,
+            "max_sta": 100,
+            "arrows": 0
+           }
+          },
+          "ended": {
+           "defeated": [
+            "mon.crowslatebroken_leaves"
+           ],
+           "escaped": [],
+           "xp_awarded": 120,
+           "pc_dead": false,
+           "pc_escaped": false,
+           "pp": [
+            {
+             "skill": "mage.basic_attack",
+             "gained": 18,
+             "from": {
+              "prof": 1,
+              "pp": 0
+             },
+             "to": {
+              "prof": 1,
+              "pp": 18
+             },
+             "need": 50
+            }
+           ],
+           "noted": {
+            "skills": [
+             "mage.basic_attack"
+            ]
+           }
+          },
+          "levelups": [
+           "Level 2"
+          ],
+          "loot": [
+           "F-Rank Slate Crow Feather ×3",
+           "F-Rank Slate Crow Talon ×1"
+          ],
+          "booked": {
+           "registration": false,
+           "grants": [
+            "F-Rank Slate Crow Feather",
+            "F-Rank Slate Crow Talon"
+           ],
+           "turnIns": [],
+           "accepted": []
+          },
+          "c": true
+         },
+         "situations": []
+        }
+       },
+       {
+        "t": "time.advanced",
+        "d": {
+         "minutes": 1,
+         "why": "combat",
+         "rounds": 2
+        }
+       },
+       {
+        "t": "object.marked",
+        "d": {
+         "id": "obj.slip.a_slate_crow_in_slatefold",
+         "mark": "READY — the Guild seal shows the contract fulfilled",
+         "by": "guild",
+         "turn": 10
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "mes": "*Alaric leveled the staff, and a bolt of pale force leapt from its tip. It barely touched the slate crow — a graze along the dark feathers — yet the graze was enough. The bird dropped from its perch, struck the scree, and lay still, wings askew among the broken leaves. The eye that had held him now held nothing, glinting flat in the shadow of the shelf.*\n\n```\n[SYSTEM // COMBAT — local round, short commentary]\nR2: Alaric Basic Attack -> Slate Crow A 1 †\nCOMBAT END — Slate Crow A defeated · +120 XP → XP 20/200\nLOOT: F-Rank Slate Crow Feather ×3, F-Rank Slate Crow Talon ×1\nSKILL +18 PP Basic Attack → P1 18/50\nLEVEL UP → Level 2 (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2\nAlaric 68/80 HP · MP 72/72 · STA 100/100\nFight time: 1 min (2 rounds)\nGUILD SEAL — A slate crow in Slatefold: READY — the Guild seal shows the contract fulfilled\nEvery step: the stage, Zugbilanz.\n```",
+    "is_user": false,
+    "is_system": true,
+    "swipe_id": 0,
+    "extra": {}
+   }
+  ]
+ },
+ "actual": {
+  "from": 21,
+  "tail": [
+   {
+    "mes": "I go for Slate Crow A.",
+    "is_user": true,
+    "is_system": true,
+    "swipe_id": 0,
+    "extra": {
+     "avereth_action_input": {
+      "v": 1,
+      "id": "228b78f6-1be2-4c23-92a9-69b61d472fff",
+      "revision": 1,
+      "origin": {
+       "avatar_url": "Avereth V4.png",
+       "file_name": "Avereth 33e313ce-2ee2-48a7-982a-a04fba3e3db5",
+       "ch_name": "Avereth V4",
+       "campaign": 71021
+      },
+      "base_revision": "01a37bf0",
+      "encounter": "enc.t9",
+      "mode": "hud_roleplay",
+      "selection": {
+       "id": "5b8fa256-f42a-4636-90d6-93208ed8d514",
+       "kind": "attack",
+       "skill": "mage.basic_attack",
+       "approach": false,
+       "target": "mon.crowslatebroken_leaves"
+      },
+      "text": "I go for Slate Crow A.",
+      "label": "Basic Attack → Slate Crow A",
+      "generated": true
+     },
+     "avereth": {
+      "v": 3,
+      "build": "4.3.0-c.6.6.305",
+      "input_hash": "434d32fe",
+      "action_input_hash": "c005b559",
+      "route": "v3",
+      "events": [
+       {
+        "t": "turn.begun",
+        "d": {
+         "turn": 10,
+         "input_hash": "434d32fe",
+         "input": "I go for Slate Crow A."
+        }
+       },
+       {
+        "t": "encounter.updated",
+        "d": {
+         "encounter": {
+          "id": "enc.t9",
+          "phase": "ACTIVE",
+          "round": 3,
+          "order": [
+           "mon.crowslatebroken_leaves",
+           "pc"
+          ],
+          "turn_index": 1,
+          "current": "pc",
+          "combatants": {
+           "pc": {
+            "id": "pc",
+            "name": "Alaric",
+            "side": "pc",
+            "model": "character",
+            "fixed": {
+             "level": 1,
+             "rank": "F",
+             "class": "mage",
+             "stats": {
+              "STR": 5,
+              "VIT": 5,
+              "AGI": 5,
+              "INT": 6,
+              "PER": 5,
+              "WIL": 6
+             },
+             "max_hp": 80,
+             "max_mp": 72,
+             "max_sta": 100,
+             "atk": 0,
+             "matk": 10,
+             "def": 3,
+             "mdef": 4,
+             "init": 7,
+             "type": "normal",
+             "actions": {
+              "mage.basic_attack": {
+               "prof": 1,
+               "pp": 0
+              },
+              "mage.arcane_ward": {
+               "prof": 1,
+               "pp": 0
+              },
+              "mage.flame_lance": {
+               "prof": 1,
+               "pp": 0
+              }
+             },
+             "weapon_family": "focus",
+             "temperament": null,
+             "sapient": true
+            },
+            "current": {
+             "hp": 68,
+             "mp": 72,
+             "sta": 100,
+             "ammo": {},
+             "band": "ENGAGED",
+             "cover": "none",
+             "effects": [],
+             "defeated": false,
+             "escaped": false,
+             "surrendered": false
+            }
+           },
+           "mon.crowslatebroken_leaves": {
+            "id": "mon.crowslatebroken_leaves",
+            "name": "Slate Crow A",
+            "side": "hostile",
+            "model": "creature",
+            "fixed": {
+             "level": 2,
+             "rank": "F",
+             "type": "normal",
+             "body_plan": "Raptor / predatory bird",
+             "max_hp": 22,
+             "atk": 9,
+             "def": 0,
+             "mdef": 0,
+             "init": 16,
+             "attack": {
+              "name": "Talons/Beak",
+              "damage_type": "physical",
+              "range": "ENGAGED"
+             },
+             "temperament": "skittish",
+             "sapient": false,
+             "defeat_xp": 120
+            },
+            "current": {
+             "hp": 0,
+             "band": "ENGAGED",
+             "cover": "none",
+             "effects": [],
+             "defeated": true,
+             "escaped": false,
+             "surrendered": false
+            },
+            "label": "Slate Crow A"
+           }
+          },
+          "pc_rank": "F",
+          "pending_xp": 120,
+          "defeated": [
+           "mon.crowslatebroken_leaves"
+          ],
+          "escaped": [],
+          "trigger": {
+           "actor": "pc",
+           "target": "mon.crowslatebroken_leaves",
+           "skill": "mage.basic_attack",
+           "phase": [
+            {
+             "kind": "attack",
+             "skill": "mage.basic_attack",
+             "target": "mon.crowslatebroken_leaves",
+             "target_how": "hud",
+             "move": null,
+             "move_target": null
+            },
+            {
+             "kind": "sidestep"
+            }
+           ],
+           "move": null,
+           "move_target": null
+          },
+          "log": [
+           {
+            "round": 1,
+            "actor": "mon.crowslatebroken_leaves",
+            "kind": "attack",
+            "target": "pc",
+            "opening": false,
+            "skill_name": "Talons/Beak",
+            "raw": 9,
+            "raw_text": "natural attack Raw = ATK 9",
+            "strikes": [
+             {
+              "target": "pc",
+              "power": 9,
+              "defense": 3,
+              "post_def": 6,
+              "variance": 0.92,
+              "final": 6,
+              "absorbed": 0,
+              "hp_before": 80,
+              "hp_after": 74,
+              "steps": [
+               "Raw 9",
+               "DEF 3: max(9-3, 9×0.10) = 6",
+               "×0.92 variance = 5.52",
+               "round once = 6"
+              ]
+             }
+            ],
+            "move": {
+             "from": 1,
+             "to": 0,
+             "bands": 1,
+             "focus": "pc"
+            },
+            "band": "ENGAGED",
+            "weapon": "Talons/Beak"
+           },
+           {
+            "round": 1,
+            "actor": "pc",
+            "kind": "attack",
+            "target": "mon.crowslatebroken_leaves",
+            "opening": false,
+            "skill": "mage.basic_attack",
+            "skill_name": "Basic Attack",
+            "raw": 21.5,
+            "raw_text": "4 + INT 6×1.25 + MATK 10 = 21.5",
+            "strikes": [
+             {
+              "target": "mon.crowslatebroken_leaves",
+              "power": 21.5,
+              "defense": 0,
+              "post_def": 21.5,
+              "variance": 0.97,
+              "final": 21,
+              "absorbed": 0,
+              "hp_before": 22,
+              "hp_after": 1,
+              "steps": [
+               "Raw 21.5",
+               "MDEF 0: max(21.5-0, 21.5×0.10) = 21.5",
+               "×0.97 variance = 20.855",
+               "round once = 21"
+              ]
+             }
+            ],
+            "band": "ENGAGED",
+            "phase_slot": "major"
+           },
+           {
+            "round": 1,
+            "actor": "pc",
+            "kind": "sidestep",
+            "change": "25% less damage at distance until the next own turn",
+            "phase_slot": "minor"
+           },
+           {
+            "round": 2,
+            "actor": "mon.crowslatebroken_leaves",
+            "kind": "attack",
+            "target": "pc",
+            "opening": false,
+            "skill_name": "Talons/Beak",
+            "raw": 9,
+            "raw_text": "natural attack Raw = ATK 9",
+            "strikes": [
+             {
+              "target": "pc",
+              "power": 9,
+              "defense": 3,
+              "post_def": 6,
+              "variance": 1.04,
+              "final": 6,
+              "absorbed": 0,
+              "hp_before": 74,
+              "hp_after": 68,
+              "steps": [
+               "Raw 9",
+               "DEF 3: max(9-3, 9×0.10) = 6",
+               "×1.04 variance = 6.24",
+               "round once = 6"
+              ]
+             }
+            ],
+            "band": "ENGAGED",
+            "weapon": "Talons/Beak"
+           },
+           {
+            "round": 2,
+            "actor": "pc",
+            "kind": "attack",
+            "target": "mon.crowslatebroken_leaves",
+            "opening": false,
+            "skill": "mage.basic_attack",
+            "skill_name": "Basic Attack",
+            "raw": 21.5,
+            "raw_text": "4 + INT 6×1.25 + MATK 10 = 21.5",
+            "strikes": [
+             {
+              "target": "mon.crowslatebroken_leaves",
+              "power": 21.5,
+              "defense": 0,
+              "post_def": 21.5,
+              "variance": 1.07,
+              "final": 23,
+              "absorbed": 0,
+              "hp_before": 1,
+              "hp_after": 0,
+              "steps": [
+               "Raw 21.5",
+               "MDEF 0: max(21.5-0, 21.5×0.10) = 21.5",
+               "×1.07 variance = 23.005",
+               "round once = 23"
+              ],
+              "defeated": true
+             }
+            ],
+            "pending_xp_added": 120,
+            "band": "ENGAGED"
+           }
+          ],
+          "opening": null,
+          "started": {
+           "turn": 9,
+           "minute": 780
+          },
+          "intents": {},
+          "ambush": false,
+          "ambush_reason": "target awareness: suspicious -> no Ambush; the trigger action waits for Alaric's Turn",
+          "line": {
+           "x": {
+            "pc": 0,
+            "mon.crowslatebroken_leaves": 0
+           }
+          },
+          "round_marker": 3.01,
+          "pp": {
+           "used": {
+            "mage.basic_attack": "an attack on a foe"
+           },
+           "wait": null,
+           "threatened": true,
+           "trial": {
+            "start": 100,
+            "low": 85,
+            "foes": [
+             "mon.crowslatebroken_leaves"
+            ],
+            "taken": {
+             "physical": 12,
+             "magical": 0
+            }
+           },
+           "guarding": null,
+           "last": "mage.basic_attack",
+           "answer": "mage.basic_attack",
+           "offense": {
+            "mage.basic_attack": true
+           },
+           "marks": {
+            "mage.basic_attack": [
+             "riposte"
+            ]
+           }
+          },
+          "trigger_done": true,
+          "career": {
+           "damage": {
+            "mon.crowslatebroken_leaves": 22
+           },
+           "personal": {
+            "mon.crowslatebroken_leaves": 22
+           }
+          }
+         }
+        },
+        "rng_to": 5
+       },
+       {
+        "t": "entity.status",
+        "d": {
+         "id": "mon.crowslatebroken_leaves",
+         "status": "dead"
+        }
+       },
+       {
+        "t": "fact.asserted",
+        "d": {
+         "fact": {
+          "id": "f.mon.crowslatebroken_leaves.status.t10",
+          "s": "mon.crowslatebroken_leaves",
+          "p": "status",
+          "o": "dead",
+          "since": {
+           "turn": 10,
+           "minute": 780
+          },
+          "until": null,
+          "visibility": "public",
+          "importance": 0.9,
+          "hard": true,
+          "source": {
+           "kind": "engine",
+           "encounter": "enc.t9"
+          }
+         }
+        }
+       },
+       {
+        "t": "knowledge.gained",
+        "d": {
+         "who": "pc",
+         "about": "f.mon.crowslatebroken_leaves.status.t10",
+         "stance": "knows",
+         "source": "witnessed",
+         "turn": 10,
+         "minute": 780
+        }
+       },
+       {
+        "t": "xp.changed",
+        "d": {
+         "id": "pc",
+         "xp": 120,
+         "amount": 120,
+         "reason": "Combat XP (Slate Crow A 120)"
+        }
+       },
+       {
+        "t": "level.up",
+        "d": {
+         "id": "pc",
+         "level": 2,
+         "xp_after": 20,
+         "need": 100,
+         "free_points": 5,
+         "favored": [],
+         "rank": "F"
+        }
+       },
+       {
+        "t": "skill.progress",
+        "d": {
+         "id": "pc",
+         "skill": "mage.basic_attack",
+         "name": "Basic Attack",
+         "gained": 18,
+         "from": {
+          "prof": 1,
+          "pp": 0
+         },
+         "to": {
+          "prof": 1,
+          "pp": 18
+         },
+         "need": 50,
+         "why": "an attack on a foe in enc.t9",
+         "key": "fight:enc.t9:mage.basic_attack"
+        }
+       },
+       {
+        "t": "growth.noted",
+        "d": {
+         "fight": "enc.t9",
+         "marks": {
+          "mage.basic_attack": {
+           "prof": 1,
+           "patterns": [
+            "riposte"
+           ]
+          }
+         }
+        }
+       },
+       {
+        "t": "career.recorded",
+        "d": {
+         "source": "fight:enc.t9",
+         "stats": {
+          "fights_won": 1,
+          "foes_defeated": 1,
+          "stronger_defeated": 1,
+          "extraordinary_wins": 0
+         },
+         "feats": [],
+         "style": {
+          "Arcane": 1,
+          "offense": 1
+         }
+        }
+       },
+       {
+        "t": "encounter.ended",
+        "d": {
+         "id": "enc.t9",
+         "summary": {
+          "defeated": [
+           "mon.crowslatebroken_leaves"
+          ],
+          "escaped": [],
+          "xp_awarded": 120,
+          "pc_dead": false,
+          "pc_escaped": false,
+          "pp": [
+           {
+            "skill": "mage.basic_attack",
+            "gained": 18,
+            "from": {
+             "prof": 1,
+             "pp": 0
+            },
+            "to": {
+             "prof": 1,
+             "pp": 18
+            },
+            "need": 50
+           }
+          ],
+          "noted": {
+           "skills": [
+            "mage.basic_attack"
+           ]
+          }
+         }
+        }
+       },
+       {
+        "t": "memory.recorded",
+        "d": {
+         "memory": {
+          "id": "m.enc.t9",
+          "turn": 10,
+          "minute": 780,
+          "text": "Fight at Broken Leaves: {pc} (Basic Attack) vs a slate crow — killed.",
+          "who": [
+           "pc",
+           "mon.crowslatebroken_leaves"
+          ],
+          "witnesses": [
+           "pc"
+          ],
+          "seen": [
+           "pc"
+          ],
+          "location": "realm.caelreth",
+          "place": "Broken Leaves",
+          "importance": 7,
+          "kind": "combat",
+          "fight": {
+           "allies": [],
+           "foes": [
+            "mon.crowslatebroken_leaves"
+           ],
+           "bosses": [],
+           "fates": {
+            "mon.crowslatebroken_leaves": "died"
+           },
+           "pc_dead": false,
+           "fate_at": {
+            "mon.crowslatebroken_leaves": 4
+           }
+          }
+         }
+        }
+       },
+       {
+        "t": "entity.updated",
+        "d": {
+         "id": "mon.crowslatebroken_leaves",
+         "set": {
+          "looted": "enc.t9"
+         }
+        }
+       },
+       {
+        "t": "object.created",
+        "d": {
+         "object": {
+          "id": "obj.loot.slate_crow.feather.f",
+          "name": "F-Rank Slate Crow Feather",
+          "kind": "resource",
+          "stack": true,
+          "qty": 3,
+          "unit": null,
+          "holder": {
+           "entity": "pc"
+          },
+          "marks": [],
+          "for_quests": [],
+          "source": {
+           "turn": 10,
+           "how": "loot",
+           "encounter": "enc.t9"
+          },
+          "rank": "F",
+          "level": 2,
+          "material": "feather",
+          "species": "Slate Crow",
+          "anchor": "raptor",
+          "value_gold": 1
+         }
+        }
+       },
+       {
+        "t": "object.created",
+        "d": {
+         "object": {
+          "id": "obj.loot.slate_crow.talon.f",
+          "name": "F-Rank Slate Crow Talon",
+          "kind": "resource",
+          "stack": true,
+          "qty": 1,
+          "unit": null,
+          "holder": {
+           "entity": "pc"
+          },
+          "marks": [],
+          "for_quests": [],
+          "source": {
+           "turn": 10,
+           "how": "loot",
+           "encounter": "enc.t9"
+          },
+          "rank": "F",
+          "level": 2,
+          "material": "talon",
+          "species": "Slate Crow",
+          "anchor": "raptor",
+          "value_gold": 2
+         }
+        }
+       },
+       {
+        "t": "outcome.recorded",
+        "d": {
+         "outcome": {
+          "kind": "combat",
+          "started": null,
+          "records": [
+           {
+            "round": 2,
+            "actor": "pc",
+            "kind": "attack",
+            "target": "mon.crowslatebroken_leaves",
+            "opening": false,
+            "skill": "mage.basic_attack",
+            "skill_name": "Basic Attack",
+            "raw": 21.5,
+            "raw_text": "4 + INT 6×1.25 + MATK 10 = 21.5",
+            "strikes": [
+             {
+              "target": "mon.crowslatebroken_leaves",
+              "power": 21.5,
+              "defense": 0,
+              "post_def": 21.5,
+              "variance": 1.07,
+              "final": 23,
+              "absorbed": 0,
+              "hp_before": 1,
+              "hp_after": 0,
+              "steps": [
+               "Raw 21.5",
+               "MDEF 0: max(21.5-0, 21.5×0.10) = 21.5",
+               "×1.07 variance = 23.005",
+               "round once = 23"
+              ],
+              "defeated": true
+             }
+            ],
+            "pending_xp_added": 120,
+            "band": "ENGAGED"
+           }
+          ],
+          "illegal": null,
+          "next": null,
+          "board": {
+           "round": 3,
+           "order": [
+            {
+             "id": "mon.crowslatebroken_leaves",
+             "init": 16
+            },
+            {
+             "id": "pc",
+             "init": 7
+            }
+           ],
+           "hp": [
+            {
+             "id": "mon.crowslatebroken_leaves",
+             "hp": 0,
+             "max": 22,
+             "state": "defeated",
+             "band": "ENGAGED",
+             "cover": "none"
+            },
+            {
+             "id": "pc",
+             "hp": 68,
+             "max": 80,
+             "state": null
+            }
+           ],
+           "labels": {
+            "mon.crowslatebroken_leaves": "Slate Crow A"
+           },
+           "pc": {
+            "mp": 72,
+            "max_mp": 72,
+            "sta": 100,
+            "max_sta": 100,
+            "arrows": 0
+           }
+          },
+          "ended": {
+           "defeated": [
+            "mon.crowslatebroken_leaves"
+           ],
+           "escaped": [],
+           "xp_awarded": 120,
+           "pc_dead": false,
+           "pc_escaped": false,
+           "pp": [
+            {
+             "skill": "mage.basic_attack",
+             "gained": 18,
+             "from": {
+              "prof": 1,
+              "pp": 0
+             },
+             "to": {
+              "prof": 1,
+              "pp": 18
+             },
+             "need": 50
+            }
+           ],
+           "noted": {
+            "skills": [
+             "mage.basic_attack"
+            ]
+           }
+          },
+          "levelups": [
+           "Level 2"
+          ],
+          "loot": [
+           "F-Rank Slate Crow Feather ×3",
+           "F-Rank Slate Crow Talon ×1"
+          ],
+          "booked": {
+           "registration": false,
+           "grants": [
+            "F-Rank Slate Crow Feather",
+            "F-Rank Slate Crow Talon"
+           ],
+           "turnIns": [],
+           "accepted": []
+          },
+          "c": true
+         },
+         "situations": []
+        }
+       },
+       {
+        "t": "time.advanced",
+        "d": {
+         "minutes": 1,
+         "why": "combat",
+         "rounds": 2
+        }
+       },
+       {
+        "t": "object.marked",
+        "d": {
+         "id": "obj.slip.a_slate_crow_in_slatefold",
+         "mark": "READY — the Guild seal shows the contract fulfilled",
+         "by": "guild",
+         "turn": 10
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "mes": "*Alaric leveled the staff, and a bolt of pale force leapt from its tip. It barely touched the slate crow — a graze along the dark feathers — yet the graze was enough. The bird dropped from its perch, struck the scree, and lay still, wings askew among the broken leaves. The eye that had held him now held nothing, glinting flat in the shadow of the shelf.*\n\n```\n[SYSTEM // COMBAT — local round, short commentary]\nR2: Alaric Basic Attack -> Slate Crow A 1 †\nCOMBAT END — Slate Crow A defeated · +120 XP → XP 20/200\nLOOT: F-Rank Slate Crow Feather ×3, F-Rank Slate Crow Talon ×1\nSKILL +18 PP Basic Attack → P1 18/50\nLEVEL UP → Level 2 (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2\nAlaric 68/80 HP · MP 72/72 · STA 100/100\nFight time: 1 min (2 rounds)\nGUILD SEAL — A slate crow in Slatefold: READY — the Guild seal shows the contract fulfilled\nEvery step: the stage, Zugbilanz.\n```",
+    "is_user": false,
+    "is_system": true,
+    "swipe_id": 0,
+    "extra": {}
+   }
+  ]
+ }
+}

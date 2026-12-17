@@ -1,0 +1,464 @@
+[
+ {
+  "step": 1,
+  "kind": "hud",
+  "action": "Warrior wählen",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Warrior",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: WARRIOR — favored STR +1, VIT +1 · Basic Attack granted (P1) STR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Max HP 85 | Max MP 60 | Max STA 100 | Initiative 7 Choose exactly 2 Skills from the Warrior Base Pool (for example \"Heavy Slash + Guard\"): - Heavy Slash [Offensive] | Cost 7 STA | Range ENGAGED | Raw = 10 + STR × 1.50 + ATK - Guard [Defensive] | Cost 5 STA | Effect: until the start of the Warrior's next turn, gain temporary DEF equ",
+  "ms": 4032
+ },
+ {
+  "step": 4,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "Heavy Slash + Guard are already picked — sending the selection to lock in my kit.",
+  "inputs": [
+   {
+    "mes": "Heavy Slash + Guard",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Heavy Slash (P1), Guard (P1) STARTER GEAR EQUIPPED: Starter Longsword [F] (ATK 10), Starter Heavy Armor [F] (DEF 6, MDEF 2) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Warrior HP 85/85 | MP 60/60 | STA 100/100 STR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Free Stat Points 0 ATK 10 | MATK 0 | DEF 7 (base 1) | MDEF 3 (base 1) | Initiative 7 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equipment: ",
+  "ms": 3753
+ },
+ {
+  "step": 11,
+  "kind": "text",
+  "action": "Bero shoulders his pack and takes the road into Ashbridge proper. 'Roadside boards are for birds, apparently. Let's find a real Guild hall with a real notice board — and maybe someone who knows which cellar or ruin around here is worth a careful look.' He walks on, easy pace, eyes open for other travelers worth a word.",
+  "note": "Roleplay text staged for the staged trip to the Guild hall; next I'll confirm with Aktion senden.",
+  "inputs": [
+   {
+    "mes": "Bero shoulders his pack and takes the road into Ashbridge proper. 'Roadside boards are for birds, apparently. Let's find a real Guild hall with a real notice board — and maybe someone who knows which cellar or ruin around here is worth a careful look.' He walks on, easy pace, eyes open for other travelers worth a word.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled place.created×21 place.updated×8 quest.created×5 anchor.established×6 board.refreshed outcome.recorded scene.moved time.advanced entity.created scene.entered entity.updated fact.asserted delta.rejected knowledge.gained memory.recorded×2 pulse.outcome offer.created board.shown extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Warenangebot (5) The road sloped down toward the river, and Ashbridge announced itself before it showed itself: a sour, boiled smell of hides and rendered fat riding the morning air, thick enough to taste. Somewhere below, mallets knocked against tanning frames in a lazy, endless rhythm. Alaric came up out of the verge onto the packed dirt of the toll road, longsword knocking gently against his hip at each step, and fell in behind a cart of white-barked logs. Traffic thickened as the walls grew:",
+  "ms": 26693
+ },
+ {
+  "step": 13,
+  "kind": "hud",
+  "action": "Namen an Clerk weitergeben und Gebühr zahlen.",
+  "note": "Before I can take any job I need to register with the Guild — paying the 20 gold fee to the clerk, since every notice says so.",
+  "inputs": [
+   {
+    "mes": "I pay the clerk 20 gold for Guild registration and give my name.",
+    "typed": "guild.register"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "pay:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained×2 decision.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Registriert · -20 Gold · Gildenrang Novice · Power Rank F · Guild Plate",
+  "ms": 5991
+ },
+ {
+  "step": 15,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Registered and ready. The river slime at Miller's Run is a clean starter job — get out into the countryside, see how my blade bites, and earn my first coin. I'll take it.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: A river slime in Ashbridge March.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "a_river_slime_in_ashbridge_march:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · A river slime in Ashbridge March",
+  "ms": 7700
+ },
+ {
+  "step": 17,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the staged departure: Bero heads out the Ashbridge gate toward Miller's Run to hunt the river slime.",
+  "inputs": [
+   {
+    "mes": "I head for Miller’s Run.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated×13 scene.moved place.updated time.advanced quest.detailed entity.created×4 scene.entered×4 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 4 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. ACTIVE SCENE — River Slime A · HP 36/36 · MEDIUM ACTIVE SCENE — River Slime B · HP 36/36 · MEDIUM ACTIVE SCENE — River Slime C · HP 36/36 · MEDIUM ACTIVE SCENE — River Slime D · HP 36/36 · MEDIUM The clerk finished her chits before she dealt with him. She took down a ledger bound in green leather, had him print his name on the register line, and pressed his thumb to the w",
+  "ms": 44618
+ },
+ {
+  "step": 26,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "The draft correctly holds only the approach — Basic Attack needs ENGAGED and won't queue from here. Sending the step toward River Slime A now; the strike goes out next round once I'm in range.",
+  "inputs": [
+   {
+    "mes": "I move closer to River Slime A, then go for River Slime A.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started encounter.updated scene.awareness×4 resource.changed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START R1: Alaric moves closer · Alaric -4 HP Alaric 81/85 HP · MP 60/60 · STA 100/100 — foes: River Slime A 36/36, River Slime D 36/36, River Slime C 36/36, River Slime B 36/36 Every step: the stage, Zugbilanz.",
+  "ms": 35628
+ },
+ {
+  "step": 29,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft shows Basic Attack → River Slime A, 5 STA, ENGAGED met. Sending the strike.",
+  "inputs": [
+   {
+    "mes": "I go for River Slime A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R2: Alaric Basic Attack -> River Slime A 19 (STA 100->95) · Alaric -4 HP Alaric 77/85 HP · MP 60/60 · STA 95/100 — foes: River Slime A 17/36, River Slime D 36/36, River Slime C 36/36, River Slime B 36/36 Every step: the stage, Zugbilanz.",
+  "ms": 19021
+ },
+ {
+  "step": 32,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is complete — Basic Attack on the wounded River Slime A. Sending it.",
+  "inputs": [
+   {
+    "mes": "I go for River Slime A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 entity.status fact.asserted knowledge.gained×4 outcome.recorded object.marked",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R3: Alaric Basic Attack -> River Slime A 17 † (STA 95->90) · Alaric -3 HP Alaric 74/85 HP · MP 60/60 · STA 90/100 — foes: River Slime D 36/36, River Slime C 36/36, River Slime B 36/36 GUILD SEAL — A river slime in Ashbridge March: READY — the Guild seal shows the contract fulfilled Every step: the stage, Zugbilanz.",
+  "ms": 19198
+ },
+ {
+  "step": 35,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Round 4 — draft is set, Basic Attack on River Slime B. Sending it.",
+  "inputs": [
+   {
+    "mes": "I go for River Slime B.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R4: Alaric Basic Attack -> River Slime B 17 (STA 90->85) · Alaric -3 HP Alaric 71/85 HP · MP 60/60 · STA 85/100 — foes: River Slime D 36/36, River Slime C 36/36, River Slime B 19/36 Every step: the stage, Zugbilanz.",
+  "ms": 15977
+ },
+ {
+  "step": 38,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft's good — Basic Attack on the wounded slime B, 17 damage last time should finish it. Sending.",
+  "inputs": [
+   {
+    "mes": "I go for River Slime B.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R5: Alaric Basic Attack -> River Slime B 17 (STA 85->80) · Alaric -3 HP Alaric 68/85 HP · MP 60/60 · STA 80/100 — foes: River Slime D 36/36, River Slime C 36/36, River Slime B 2/36 Every step: the stage, Zugbilanz.",
+  "ms": 24480
+ },
+ {
+  "step": 41,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft already staged — Basic Attack on the 2/36 slime B should finish it. Sending.",
+  "inputs": [
+   {
+    "mes": "I go for River Slime B.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 entity.status fact.asserted knowledge.gained×3 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R6: Alaric Basic Attack -> River Slime B 2 † (STA 80->75) · Alaric -2 HP Alaric 66/85 HP · MP 60/60 · STA 75/100 — foes: River Slime D 36/36, River Slime C 36/36 Every step: the stage, Zugbilanz.",
+  "ms": 18764
+ },
+ {
+  "step": 44,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft's staged: Basic Attack on full-health Slime C. Sending it.",
+  "inputs": [
+   {
+    "mes": "I go for River Slime C.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R7: Alaric Basic Attack -> River Slime C 20 (STA 75->70) · Alaric -2 HP Alaric 64/85 HP · MP 60/60 · STA 70/100 — foes: River Slime D 36/36, River Slime C 16/36 Every step: the stage, Zugbilanz.",
+  "ms": 14321
+ },
+ {
+  "step": 47,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is ready: Basic Attack on the wounded Slime C (16/36). Sending it — one more hit should finish the slime.",
+  "inputs": [
+   {
+    "mes": "I go for River Slime C.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 entity.status fact.asserted knowledge.gained×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "Alaric's longsword came down like a smith's hammer, and the slime beneath it burst in a spray of reeking brine that hissed on the gravel. Before he could lift the blade free, another of the pale masses flowed in close, its cold edge dragging across his arm — a shallow kiss that left his skin stinging where the touch had grazed him. [SYSTEM // COMBAT — local round, short commentary] R8: Alaric Basic Attack -> River Slime C 16 † (STA 70->65) · Alaric -1 HP Alaric 63/85 HP · MP 60/60 · STA 65/100 —",
+  "ms": 14617
+ },
+ {
+  "step": 49,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I go for River Slime D.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R9: Alaric Basic Attack -> River Slime D 19 (STA 65->60) · Alaric -1 HP Alaric 62/85 HP · MP 60/60 · STA 60/100 — foes: River Slime D 17/36 Every step: the stage, Zugbilanz.",
+  "ms": 13745
+ },
+ {
+  "step": 51,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I go for River Slime D.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed entity.status fact.asserted knowledge.gained xp.changed level.up skill.progress growth.noted career.recorded encounter.ended memory.recorded entity.updated×4 object.created outcome.recorded time.advanced",
+  "coin": "",
+  "quest": "",
+  "reply": "Alaric's blade fell with the weight of a sledge, and the pale mass beneath it split with a wet report, spilling itself thin across the shallows. When he drew the [SYSTEM // COMBAT — local round, short commentary] R10: Alaric Basic Attack -> River Slime D 17 † (STA 60->55) COMBAT END — River Slime A defeated, River Slime B defeated, River Slime C defeated, River Slime D defeated · +240 XP → XP 140/200 LOOT: F-Rank River Slime Gel ×6 SKILL +18 PP Basic Attack → P1 18/50 LEVEL UP → Level 2 (+5 free",
+  "ms": 16091
+ },
+ {
+  "step": 55,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the travel action to the Ashbridge Guild hall — then turn in the slime job, spend level points, and find a proper dungeon notice.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Ashbridge.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved time.advanced resource.changed scene.entered delta.rejected×2 quest.ready memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "STA 55 + 9 = 64/100 · travel Warenangebot (5) The last of the foam burst under his boot heel with a smell like old vinegar, and the shallows went still. Four slick patches thinned on the gravel, bleeding into the current, and the heron on the mill sill kept its one-legged watch as if nothing had happened. Alaric stood a moment with the sword dripping, breathing harder than the work alone explained, a raw pink sting along one forearm where the foam had touched him. Gel lay in pale lumps on the st",
+  "ms": 31327
+ },
+ {
+  "step": 57,
+  "kind": "hud",
+  "action": "Abgeben · 30 Gold",
+  "note": "Turning in the slime quest for the 30 gold and 115 XP, then I'll browse the board for a proper dungeon job — a cave or cellar — for tonight's short venture.",
+  "inputs": [
+   {
+    "mes": "I hand in the contract: A river slime in Ashbridge March.",
+    "typed": "quest.turn_in"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.turn_in:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked coin.changed transaction.completed xp.changed level.up quest.status fact.asserted knowledge.gained cmd.resolved pulse.rolled object.marked outcome.recorded",
+  "coin": "30 Guild payout: A river slime in Ashbridge March",
+  "quest": "a_river_slime_in_ashbridge_march:active>completed",
+  "reply": "[SYSTEM // GILDE] Abgegeben · A river slime in Ashbridge March · 30 Gold · 115 XP · Stufe 3",
+  "ms": 7074
+ },
+ {
+  "step": 70,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Mossback Warrens sounds exactly like the sort of hole I was after — a named chief at the bottom means there's a warren full of whatever bred him. Taking the Palisade Chief bounty.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: The Palisade Chief.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "the_palisade_chief:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · The Palisade Chief",
+  "ms": 8844
+ },
+ {
+  "step": 74,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the drafted travel: arriving quietly at the Mossback Warrens gate. I want to scout the palisade before committing to whatever's inside.",
+  "inputs": [
+   {
+    "mes": "I head for the gate of Mossback Warrens, keeping out of sight.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.established intent.set×2 cmd.resolved outcome.recorded delta.rejected×2 scene.moved place.updated×2 time.advanced resource.changed quest.detailed dungeon.booked scene.concealed check.recorded memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the report broke off at the length limit; the engine's results of this turn stand · Erneut übernehmen · swipe STA 64 + 3 = 67/100 · travel CHECK — Stealth: automatic success (nobody present to notice) SYSTEM — DUNGEON GATE · Mossback Warrens Status: OPEN · Inside: 0/8 · His party: 1 · Cycle 1: renews in 2d 23h Known levels: level 1: Rank F · level 2: Rank E Access: registered Guild members · Fee: none ENTER DUNGEON? — he goes in",
+  "ms": 57718
+ }
+]

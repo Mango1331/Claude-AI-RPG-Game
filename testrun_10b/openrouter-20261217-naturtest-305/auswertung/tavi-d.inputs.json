@@ -1,0 +1,372 @@
+[
+ {
+  "step": 2,
+  "kind": "hud",
+  "action": "Rogue wählen",
+  "note": "Rogue already selected; the default look (raven high ponytail, emerald eyes) suits Tavi fine. Confirming the class to move to step 2.",
+  "inputs": [
+   {
+    "mes": "Rogue",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: ROGUE — favored AGI +1, PER +1 · Basic Attack granted (P1) STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Max HP 80 | Max MP 60 | Max STA 100 | Initiative 9 Choose exactly 2 Skills from the Rogue Base Pool (for example \"Razor Cut + Piercing Thrust\"): - Razor Cut [Offensive] | Cost 5 STA | Range ENGAGED | Raw = 6 + AGI × 1.50 + ATK | Effect: none. A quick, reliable cut for little Stamina. - Piercing Thrust [Offensive] | Cost 9 STA | Range",
+  "ms": 3595
+ },
+ {
+  "step": 5,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Piercing Thrust + Evasive Step",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Piercing Thrust (P1), Evasive Step (P1) STARTER GEAR EQUIPPED: Starter Dagger [F] (ATK 10), Starter Light Armor [F] (DEF 2, MDEF 3) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Rogue HP 80/80 | MP 60/60 | STA 100/100 STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Free Stat Points 0 ATK 10 | MATK 0 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 9 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equip",
+  "ms": 3890
+ },
+ {
+  "step": 12,
+  "kind": "text",
+  "action": "Alaric shoulders his pack and walks the last stretch of road into Ashbridge, letting the morning market noise swallow him. First order of business: a cheap breakfast and cheaper gossip. He drifts toward the tavern square, keeping an ear out for the local Guild board — or failing that, anyone telling a story twice, since the two versions are usually where the truth hides.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Alaric shoulders his pack and walks the last stretch of road into Ashbridge, letting the morning market noise swallow him. First order of business: a cheap breakfast and cheaper gossip. He drifts toward the tavern square, keeping an ear out for the local Guild board — or failing that, anyone telling a story twice, since the two versions are usually where the truth hides.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.ashbridge\",\"quote\":\"walks the last stretch of road into Ashbridge\"},{\"seq\":2,\"type\":\"go\",\"to\":{\"new\":\"the tavern square\"},\"quote\":\"He drifts toward the tavern square\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved place.created×17 place.updated×3 time.advanced×2 entity.created×3 scene.entered×3 fact.asserted×3 delta.rejected thread.set scene.tactical entity.updated offer.created knowledge.gained×3 memory.recorded×4 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Warenangebot (1) The road gave him to the bridge before the bells finished the hour. Two toll collectors sat in a lean-to at the near end, one of them still working through a bowl of porridge, and past them the tanners' quarter announced itself the way it always had: wet hide, lime, and the sweet-rot of boiling bone. A boy crossed the bridge at a run, slapped the blackened beam set into the parapet, and kept running without breaking stride. Beyond the toll, the noise thickened. Cartwheels on sto",
+  "ms": 35176
+ },
+ {
+  "step": 15,
+  "kind": "hud",
+  "action": "Kaufen · 2 Gold",
+  "note": "Confirming the breakfast purchase — 2 gold for a hot slice, a cake, and hopefully a bit of market gossip from the seller.",
+  "inputs": [
+   {
+    "mes": "I buy 1 × hot pork slice and a flat cake from Pork-Seller for 2 gold in total.",
+    "typed": "trade.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "offer.accept:resolved:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted transaction.completed coin.changed object.created offer.closed cmd.resolved pulse.rolled outcome.recorded fact.asserted thread.set time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "-2 hot pork slice and a flat cake",
+  "quest": "",
+  "reply": "PURCHASE COMPLETE · -2 gold · hot pork slice and a flat cake COIN: 50 → 48 gold Two coins crossed her greasy palm and the pork-seller turned to her board without ceremony, chose the darkest slice at the edge — the crisped one, the one worth eating — and laid it on a flat cake with a practiced wrist-flick. She wrapped the bottom half in a rag so the grease wouldn't run through. \"There. Mind the fat.\" She was already calling to the next customer, a woman with a basket of onions, before Alaric had ",
+  "ms": 19448
+ },
+ {
+  "step": 20,
+  "kind": "text",
+  "action": "I speak to Morley. (Target: Morley, npc.morley.) I finish the last of the flat cake, wipe my thumb on the rag, and drift over to the trestle with the unhurried air of someone idly curious. \"That's a coarse tuft for a fox,\" I say, nodding at the fur in Morley's fist. \"Mind if I look? I'm new in town and half the fun of a market is a good argument. Four tracks or two — which is it, and where's the split sapling?\"",
+  "note": "Sending the drafted approach to Morley with a bit of roleplay — I want the hunt story from his mouth and a look at that fur, since Randal's drying-rack claim makes this a story with two versions and one truth.",
+  "inputs": [
+   {
+    "mes": "I speak to Morley. (Target: Morley, npc.morley.) I finish the last of the flat cake, wipe my thumb on the rag, and drift over to the trestle with the unhurried air of someone idly curious. \"That's a coarse tuft for a fox,\" I say, nodding at the fur in Morley's fist. \"Mind if I look? I'm new in town and half the fun of a market is a good argument. Four tracks or two — which is it, and where's the s",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"use\",\"object\":\"obj.t7.hot_pork_slice_and_a_flat_cake\",\"qty\":1,\"quote\":\"I finish the last of the flat cake\"},{\"seq\":2,\"type\":\"go\",\"to\":{\"scene\":\"the trestle with the hide-seller\"},\"quote\":\"drift over to the trestle with the unhurried air of someone idly curious\"}]}"
+  ],
+  "cmds": [
+   "use:resolved:",
+   "go:resolved:within the place"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved×2 pulse.rolled outcome.recorded object.created scene.position×2 fact.asserted×2 thread.set×2 delta.rejected memory.recorded×2 time.advanced pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Morley looked him over — the pack, the boots, the city dust not yet worked into the knees — and something in the request warmed him. An audience that wasn't Randal. \"Course,\" he said, and held the tuft out flat on his palm like a man showing a coin. \"Go on, have a proper look. Not fox. Fox is soft. This is wire and bristle, this is.\" He let it sit there for the taking. Randal shifted his weight against the trestle and folded his arms. \"West o' the river bend, past the third fallow field,\" Morley",
+  "ms": 49413
+ },
+ {
+  "step": 25,
+  "kind": "hud",
+  "action": "Sortiment erfragen",
+  "note": "Asking Morley for his sortiment — if that grey-brown tuft is listed as stock (or he has pelts, sinew, traps worth a look), I can price it and buy the evidence outright before Randal's rebuttal gains ground.",
+  "inputs": [
+   {
+    "mes": "I ask Morley, hunter, grey-clad hunter arguing over a beast sighting by the hide-seller's trestle what wares and prices are available.",
+    "typed": "trade.ask"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "other:resolved:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded entity.created scene.entered fact.asserted×4 entity.updated offer.created thread.set knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "NOT A BINDING OFFER — brace of marsh grinders as they hang, meat and all (2 gold): the reply names an open condition (\"if\"). It cannot be bought yet. Morley blinked at him, the beast-argument still hot in his face, and for a moment the two threads of the morning crossed in his head without connecting. \"Wares?\" He looked at his own fist, still half-raised with the tuft in it, then over at the trestle. \"Oh — you mean the catch. Aye, all right.\" He thumbed over his shoulder at the brace of grey fur",
+  "ms": 30127
+ },
+ {
+  "step": 26,
+  "kind": "text",
+  "action": "\"Two gold as they hang, meat and all, and I'll haul them out of your sight before noon — done,\" I say, and count the coins into Morley's palm. Then, to Randal, mildly: \"And I'll keep the tuft in mind as a tuft, nothing more. But I do like a walk past a river bend. Which way's the third fallow field?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Two gold as they hang, meat and all, and I'll haul them out of your sight before noon — done,\" I say, and count the coins into Morley's palm. Then, to Randal, mildly: \"And I'll keep the tuft in mind as a tuft, nothing more. But I do like a walk past a river bend. Which way's the third fallow field?\"",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"trade\",\"line\":null,\"with\":\"npc.morley\",\"what\":\"the pair of beasts as they hang, meat and all\",\"side\":\"buy\",\"qty\":null,\"alt\":[],\"limit\":null,\"quote\":\"Two gold as they hang, meat and all, and I'll haul them out of your sight before noon — done\"}]}"
+  ],
+  "cmds": [
+   "trade:pending:no_price"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted decision.opened cmd.resolved outcome.recorded offer.closed offer.created place.created place.updated delta.rejected memory.recorded×2 decision.closed pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Warenangebot (1) \"Done, he says.\" Morley held up a finger, the tuft still pinched in the same hand, and made the count plainly for the whole trestle to hear. \"Two gold the pair, as they hang, meat and all, and you haul them off before noon. That's the bargain.\" He kept his palm flat and open, waiting on the coins, eyes on Alaric's purse and not on his face — a man who'd been burned once by a nod he'd mistaken for silver. Randal watched the haggling close with the expression of a man seeing a cow",
+  "ms": 39480
+ },
+ {
+  "step": 29,
+  "kind": "hud",
+  "action": "Kaufen · 2 Gold",
+  "note": "Confirming the buy — the listing is live at 2 gold, which is exactly the agreed price. The panel is the handshake; Morley's open palm can close over the trade record.",
+  "inputs": [
+   {
+    "mes": "I buy 1 × the pair of beasts as they hang, meat and all from Morley, hunter, grey-clad hunter arguing over a beast sighting by the hide-seller's trestle for 2 gold in total.",
+    "typed": "trade.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "offer.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted transaction.completed coin.changed object.created offer.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-2 the pair of beasts as they hang, meat and all",
+  "quest": "",
+  "reply": "[SYSTEM // HANDEL] Gekauft · 1 × the pair of beasts as they hang, meat and all −2 Gold · Beutel 46 Gold",
+  "ms": 11822
+ },
+ {
+  "step": 32,
+  "kind": "text",
+  "action": "\"It's agreed at that,\" I say, and turn my hand over so Morley can see the purse is lighter by exactly two gold — the trade's on the record, coin delivered, whether his palm closed on it or the ledger did. \"Your brace is bought and hauled as of now. Ask the ledger if you like; it doesn't blink.\"\n\nI heft the hanging pair onto my shoulder, give Randal a nod for the directions — west gate, towpath along the millrace, second stile, hedge, then the bare field with the collapsed shepherd's hut at the far corner — and set off at an easy walk. Half an hour, he said, if my legs are fresh. My legs are fresh, and I like a river bend.",
+  "note": "Settling the bargain in words — the trade record already shows −2 gold — then following Randal's route out the west gate toward the third fallow field.",
+  "inputs": [
+   {
+    "mes": "\"It's agreed at that,\" I say, and turn my hand over so Morley can see the purse is lighter by exactly two gold — the trade's on the record, coin delivered, whether his palm closed on it or the ledger did. \"Your brace is bought and hauled as of now. Ask the ledger if you like; it doesn't blink.\"\n\nI heft the hanging pair onto my shoulder, give Randal a nod for the directions — west gate, towpath alo",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"pay\",\"to\":\"npc.morley\",\"gold\":2,\"for\":\"the pair of beasts as they hang, meat and all\",\"quote\":\"\\\"It's agreed at that,\\\" I say, and turn my hand over so Morley can see the purse is lighter by exactly two gold\"},{\"seq\":2,\"type\":\"go\",\"to\":\"loc.the_third_fallow_field\",\"quote\":\"I heft the hanging pair onto my shoulder, give Randal a nod for the directions — west gate, towpath along the millrace, second stile, hedge, then the bare field with the collapsed shepherd's hut at the far corner — and set off at an easy walk\"}]}"
+  ],
+  "cmds": [
+   "pay:pending:payment_unconfirmed",
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted decision.opened intent.set×2 cmd.resolved×2 outcome.recorded entity.updated×6 scene.moved place.updated decision.closed time.advanced delta.rejected×2 memory.recorded×2 thread.set×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Morley looked at the turned hand, then at Alaric's face, then at the hand again, and his own stayed exactly where it was — open, flat, at the height of a bargain. \"That's a fine speech,\" he said. \"I've had fine speeches before. Ledger.\" He said the word like it was a disease stock. \"There's no ledger on this pole, stranger. There's my palm, and there's two gold, and one of them's empty.\" Alaric's fingers went to the tie holding the brace — and Morley's thumb was already through it, quick as a ma",
+  "ms": 82092
+ },
+ {
+  "step": 36,
+  "kind": "text",
+  "action": "The sneak comes back like an old song — weight on the outside of the boot, stubble rolled under rather than crushed, the willow line kept in the corner of my eye. I give the churned boot-path a wide berth and work the field margin instead, along the hedge where the mud is thin and my own prints won't matter.\n\nThe tracks themselves are worth the detour. Dozens of boots, but they don't read like a patrol — no even spacing, no return leg matching an out leg. More like men who came out loud and left quicker, some of them in a hurry enough to skid. And near the hut's corner, half-hidden where the stubble thickens, something else: a broad round print, deeper than any boot, edges crumbled soft. Dinner-plate. Randal's toes, though — I crouch and count. Four toes, splayed, and a drag mark behind the heel of it like something heavy walked flat-footed and didn't care who knew.\n\nI ease the last twenty yards to the collapsed hut and put the hump of the roof between me and the willows. The door has fallen inward; there's a dark gap where a man could crouch, and the smell of it is old straw and older dung. From inside, or under the fallen roof, a sound — not breathing exactly. A slow scrape, like a heavy thing shifting its weight an inch at a time.",
+  "note": "Sneaking the field margin to the hut, reading the boot trails and that four-toed plate print on the way, then settling in to listen at the collapsed roof — something heavy is inside.",
+  "inputs": [
+   {
+    "mes": "The sneak comes back like an old song — weight on the outside of the boot, stubble rolled under rather than crushed, the willow line kept in the corner of my eye. I give the churned boot-path a wide berth and work the field margin instead, along the hedge where the mud is thin and my own prints won't matter.\n\nThe tracks themselves are worth the detour. Dozens of boots, but they don't read like a p",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"the churned boot prints and the broad four-toed print near the hut's corner\",\"minutes\":null,\"until\":null,\"learn\":null,\"learn_rank\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"quote\":\"The tracks themselves are worth the detour. Dozens of boots, but they don't read like a patrol\"},{\"seq\":2,\"type\":\"go\",\"to\":{\"new\":\"the collapsed shepherd's hut\"},\"relation\":\"reach\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"manner\":{\"kind\":\"stealth\",\"scope\":\"action\"},\"quote\":\"I ease the last twenty yards to the collapsed hut and put the hump of the roof between me and the willows\"}]}"
+  ],
+  "cmds": [
+   "activity:authorized:",
+   "go:resolved:place not known yet"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded cmd.resolved×2 pulse.rolled outcome.recorded place.created scene.moved time.advanced×2 entity.created scene.entered entity.updated×3 thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Grinder A · HP 68/68 · MEDIUM SEARCH — the churned boot prints and the broad four-toed print near the hut's corner (no roll) The hedge margin held: thin mud over clay, his own prints shallow and already filling with water. The churned boot path ran out across the field's middle, and he left it to its story. The story was plain enough. Out in twos and threes, back in bunches, the spacing all wrong for a patrol. Two long skids marked the same line, thirty-odd yards from the hut, whe",
+  "ms": 50118
+ },
+ {
+  "step": 37,
+  "kind": "text",
+  "action": "I ease back a step from the scrape, and then another, and think about what a rogue thinks about: I'm carrying the answer with me. Two dead grinders, still warm, hanging by their heels. To whatever is under that roof, I'm not a man — I'm a smell that's shouting.\n\nI don't want to meet a wire-bristled digger in its own dark den, under a fallen roof it chose and I didn't. I want it in the open, on ground I've read.\n\nSo I back along the hut's wall, quiet, out to the dip thirty-odd yards away where the boot prints skid and stop — the place where men lost their nerve. I unhook the dead pair from my shoulder and set them down in the stubble at the dip's lip, heels up, blood-smell free to ride the wind toward the willows. Then I give the ground a look: skid marks behind me, open field between me and the hut, the hedge a dark line at my back. I count off twenty paces and fold down into the stubble where the dip hides my shape, crossbow of nothing in my hands but a dagger loose in its sheath, and watch the dark gap under the fallen door.\n\nCome on, then. Dinner's served, and the table's mine.",
+  "note": "Using the dead brace as bait — setting it down at the boot-skid dip and going to ground in the stubble to watch the den gap, rather than crawling in after a cornered digger.",
+  "inputs": [
+   {
+    "mes": "I ease back a step from the scrape, and then another, and think about what a rogue thinks about: I'm carrying the answer with me. Two dead grinders, still warm, hanging by their heels. To whatever is under that roof, I'm not a man — I'm a smell that's shouting.\n\nI don't want to meet a wire-bristled digger in its own dark den, under a fallen roof it chose and I didn't. I want it in the open, on gro",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the dip thirty-odd yards away where the boot prints skid and stop\"},\"relation\":\"reach\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"manner\":{\"kind\":\"stealth\",\"scope\":\"action\"},\"quote\":\"So I back along the hut's wall, quiet, out to the dip thirty-odd yards away where the boot prints skid and stop\"},{\"seq\":2,\"type\":\"drop\",\"object\":\"obj.t15.the_pair_of_beasts_as_they_hang_meat_and_all\",\"qty\":1,\"quote\":\"I unhook the dead pair from my shoulder and set them down in the stubble at the dip's lip\"},{\"seq\":3,\"type\":\"stealth\",\"quote\":\"I count off twenty paces and fold down into the stubble where the dip hides my shape, and watch the dark gap under the fallen door\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the dip thirty-odd yards away where the boot prints skid and stop\"},\"relation\":\"reach\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"manner\":{\"kind\":\"stealth\",\"scope\":\"action\"},\"quote\":\"So I back along the hut's wall, quiet, out to the dip thirty-odd yards away where the boot prints skid and stop\"},{\"seq\":2,\"type\":\"drop\",\"object\":\"obj.t15.the_pair_of_beasts_as_they_hang_meat_and_all\",\"qty\":1,\"quote\":\"I unhook the dead pair from my shoulder and set them down in the stubble at the dip's lip, heels up, blood-smell free to ride the wind toward the willows\"},{\"seq\":3,\"type\":\"stealth\",\"quote\":\"I count off twenty paces and fold down into the stubble where the dip hides my shape, crossbow of nothing in my hands but a dagger loose in its sheath, and watch the dark gap under the fallen door\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,plan",
+  "flags": [],
+  "unsent": null,
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "NOT EXECUTED — planner failed: the engine could not safely understand this input. No action, time or combat round was booked. Decide again or regenerate this input.",
+  "ms": 21727
+ },
+ {
+  "step": 41,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I move closer to Grinder A, then try Piercing Thrust on Grinder A.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started encounter.updated scene.awareness resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START R1: Alaric Piercing Thrust -> Grinder A 29 (STA 100->91) R2: Alaric -15 HP Alaric 65/80 HP · MP 60/60 · STA 91/100 — foes: Grinder A 39/68 Every step: the stage, Zugbilanz.",
+  "ms": 19208
+ },
+ {
+  "step": 43,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the staged Piercing Thrust as-is — grinder's at 39, one more hole in it and we see if it drops or if I need to dance.",
+  "inputs": [
+   {
+    "mes": "I try Piercing Thrust on Grinder A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R2: Alaric Piercing Thrust -> Grinder A 28 (STA 91->82) R3: Alaric -17 HP Alaric 48/80 HP · MP 60/60 · STA 82/100 — foes: Grinder A 11/68 Every step: the stage, Zugbilanz.",
+  "ms": 12927
+ },
+ {
+  "step": 45,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Grinder's at 11 HP and the thrust is already staged — sending it to finish this thing.",
+  "inputs": [
+   {
+    "mes": "I try Piercing Thrust on Grinder A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed entity.status fact.asserted knowledge.gained xp.changed level.up skill.progress growth.noted career.recorded encounter.ended memory.recorded entity.updated object.created×2 outcome.recorded time.advanced",
+  "coin": "",
+  "quest": "",
+  "reply": "The scrape stopped. Alaric came around the roof hump fast, and the den's occupant rose out of its dug dark to meet him — the boar, huge, tusked. His dagger went in deep and true, a single piercing thrust that found the heart of it. The beast shuddered, sagged, and went still in the ruin of the hut. Alaric stood breathing hard, blood on his [SYSTEM // COMBAT — local round, short commentary] R3: Alaric Piercing Thrust -> Grinder A 11 † (STA 82->73) COMBAT END — Grinder A defeated · +230 XP → XP 13",
+  "ms": 13224
+ },
+ {
+  "step": 53,
+  "kind": "hud",
+  "action": "Punkte verteilen",
+  "note": "All five points are placed — AGI up to 10, PER to 7. Confirming the allocation, then back out to the stage to loot the tusked beast and see what's next.",
+  "inputs": [
+   {
+    "mes": "#assign AGI 4 PER 1",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "stat.assigned×2",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // ASSIGN] AGI +4 -> 10 PER +1 -> 7 Free Stat Points left: 0 (current HP/MP/STA are not refilled) World — Day 1, 11:06 · Duskreach · collapsed shepherd's hut",
+  "ms": 11270
+ }
+]

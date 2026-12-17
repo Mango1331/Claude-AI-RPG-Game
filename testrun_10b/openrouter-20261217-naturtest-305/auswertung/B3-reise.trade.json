@@ -1,0 +1,53 @@
+[
+ {
+  "step": 43,
+  "action": "\"That is what the face was asking, aye.\" Bero leans on the rail, easy, letting her keep scrubbing. \"The toll for a man and a sword — and is the far side worth the coin? I've never been past this bend.",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.t12.1",
+      "seller": "npc.ferry_steps_woman",
+      "at": "loc.upper_ferry",
+      "status": "open",
+      "canon": false,
+      "turn": 6,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "ferry crossing for a man, sword rides free so long as it stays his",
+        "kind": "service",
+        "service": "other",
+        "qty": 1,
+        "price_gold": 1,
+        "said": "Weekdays it's a gold the crossing",
+        "terms": "conditional",
+        "condition": "the ferryman Hartmut is back at this bank in a quarter hour",
+        "evidence": {
+         "source_reference": {
+          "message": 12,
+          "text_hash": "b720c98a"
+         },
+         "ranges": [
+          {
+           "start": 1,
+           "end": 34
+          },
+          {
+           "start": 15,
+           "end": 34
+          }
+         ],
+         "basis": "total",
+         "derived_gold": 1,
+         "reason": "literal"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+]

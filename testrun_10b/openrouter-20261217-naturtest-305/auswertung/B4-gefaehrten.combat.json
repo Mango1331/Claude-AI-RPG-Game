@@ -1,0 +1,26 @@
+[
+ {
+  "step": 62,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric moves closer · Alaric Cleave -> River Slime A 10 (STA 100->90) · Alaric -3 HP\nAlaric 82/8",
+  "ms": 23719,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 64,
+  "voice": "C_erzaehlt",
+  "comment": false,
+  "commentMs": [],
+  "panel": "— Round 2 —\nAlaric: Basic Attack → River Slime A · STA 90 - 5 = 85\n7 damage → River Slime A HP 6 - 7 → 0 DEFEATED\nHP: Adventurer 115/115 · Alaric 82/85 · River ",
+  "ms": 35822,
+  "calls": 2,
+  "tokens": 27705,
+  "ended": true,
+  "pcDead": false
+ }
+]

@@ -1,0 +1,115 @@
+start 2026-12-17T15:44:00Z resume B6-fortsetzen B6-fortsetzen sb=-4
+step 1
+step 2
+step 3
+step 4
+step 5
+step 6
+step 7
+step 8
+step 9
+step 10
+step 11
+step 12
+step 13
+step 14
+step 15
+step 16
+step 17
+step 18
+step 19
+step 20
+step 21
+step 22
+step 23
+step 24
+step 25
+step 26
+step 27
+step 28
+step 29
+step 30
+step 31
+step 32
+step 33
+step 34
+step 35
+step 36
+{"finding":"extract.failed","step":36}
+step 37
+step 38
+step 39
+step 40
+step 41
+step 42
+step 43
+step 44
+step 45
+step 46
+step 47
+step 48
+step 49
+step 50
+step 51
+step 52
+step 53
+step 54
+step 55
+step 56
+step 57
+step 58
+step 59
+step 60
+step 61
+step 62
+step 63
+step 64
+step 65
+step 66
+step 67
+step 68
+{"passed":"95914d27-93a6-443c-bcf0-8138d5bf2439/68/3","role":"extract","finish":"length","chars":0}
+{"passed":"95914d27-93a6-443c-bcf0-8138d5bf2439/68/4","role":"extract","finish":"length","chars":0}
+{"finding":"extract.failed","step":68}
+step 69
+step 70
+step 71
+step 72
+step 73
+step 74
+step 75
+step 76
+step 77
+step 78
+step 79
+step 80
+step 81
+step 82
+step 83
+step 84
+step 85
+step 86
+step 87
+step 88
+step 89
+step 90
+step 91
+step 92
+step 93
+{"passed":"95914d27-93a6-443c-bcf0-8138d5bf2439/93/3","role":"extract","finish":"length","chars":0}
+{"passed":"95914d27-93a6-443c-bcf0-8138d5bf2439/93/4","role":"extract","finish":"length","chars":0}
+{"finding":"extract.failed","step":93}
+step 94
+{"passed":"95914d27-93a6-443c-bcf0-8138d5bf2439/94/4","role":"extract","finish":"length","chars":0}
+step 95
+step 96
+step 97
+step 98
+step 99
+step 100
+step 101
+step 102
+step 103
+step 104
+{"campaign":"95914d27-93a6-443c-bcf0-8138d5bf2439","complete":true,"steps":104,"local":81,"inputs":32,"elapsedMs":1893894,"text":12,"ui":92,"issues":[{"step":19,"action":"click","reasons":["delta.rejected"]},{"step":24,"action":"click","reasons":["delta.rejected"]},{"step":27,"action":"text","reasons":["cmd.refused","delta.rejected"]},{"step":30,"action":"text","reasons":["delta.rejected"]},{"step":33,"action":"click","reasons":["delta.rejected"]},{"step":36,"action":"text","reasons":["extract.failed"]},{"step":51,"action":"text","reasons":["not_executed"]},{"step":61,"action":"click","reasons":["delta.rejected"]},{"step":66,"action":"click","reasons":["delta.rejected"]},{"step":68,"action":"text","reasons":["extract.failed"]},{"step":92,"action":"click","reasons":["delta.rejected"]},{"step":93,"action":"text","reasons":["extract.failed"]},{"step":104,"action":"text","reasons":["delta.rejected"]}],"quests":[{"step":16,"id":"quest.clear_the_haul_road_the_low_press","family":"open","status":"active"},{"step":25,"id":"quest.clear_the_haul_road_the_low_press","family":"open","status":"completed"},{"step":64,"id":"quest.a_living_specimen_cider_holt","family":"capture","status":"active"},{"step":80,"id":"quest.a_living_specimen_cider_holt","family":"capture","status":"completed"},{"step":92,"id":"quest.a_river_slime_in_alder_vale","family":"hunt","status":"active"}],"byRole":{"player":{"calls":104,"tokens":342628,"usd":0.017756028000000007,"ms":436768},"narrator":{"calls":22,"tokens":327389,"usd":0.016914706000000005,"ms":232085},"extract":{"calls":28,"tokens":370281,"usd":0.02614262000000001,"ms":447875},"plan":{"calls":16,"tokens":246515,"usd":0.011716705999999999,"ms":71327}},"totals":{"calls":170,"tokens":1286813,"usd":0.07253006000000001},"events":{"campaign.started":1,"turn.begun":31,"creation.class_selected":1,"outcome.recorded":29,"creation.completed":1,"cmd.interpreted":27,"cmd.resolved":28,"pulse.rolled":21,"place.created":22,"place.updated":16,"quest.created":5,"anchor.established":5,"feature.set":2,"board.refreshed":4,"scene.moved":11,"time.advanced":19,"entity.created":11,"scene.entered":18,"entity.updated":30,"fact.asserted":25,"knowledge.gained":15,"memory.recorded":30,"pulse.outcome":22,"offer.created":2,"board.shown":1,"extract.applied":19,"decision.opened":1,"transaction.completed":3,"coin.changed":3,"offer.closed":1,"guild.registered":1,"object.created":10,"decision.closed":1,"quest.status":5,"intent.set":12,"delta.rejected":10,"quest.progressed":1,"quest.detailed":11,"check.recorded":6,"object.marked":4,"proof.checked":2,"xp.changed":2,"level.up":3,"scene.tactical":4,"thread.set":6,"dungeon.established":1,"overreach.noted":1,"dungeon.booked":13,"object.moved":2,"extract.failed":3,"anchor.bound":1,"scene.position":2,"scene.awareness":4,"scene.left":3,"dungeon.party":3,"dungeon.slot":1,"quest.objective":1,"scene.concealed":2},"revision":"33c0ddaf393138929ea694a0b268e68049b374a2426dd87ad19b4353b56bbf11","state":"9e586213567dfe61644566c0b7e45110558d7acc2d86d4212479168af2cc52ba"}
+exit 0 2026-12-17T16:00:38Z

@@ -1,0 +1,2 @@
+2026-12-17T12:57:01Z ivo-a ended: diagnostic failed extraction at saved checkpoint live run stopped (persistence). Check the last checkpoint and outstanding reservations before resuming. exit 1 2026-12-17T12:56:48Z 
+halt ivo-a (needs operator)

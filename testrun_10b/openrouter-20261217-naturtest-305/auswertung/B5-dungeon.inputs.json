@@ -1,0 +1,265 @@
+[
+ {
+  "step": 2,
+  "kind": "hud",
+  "action": "Rogue wählen",
+  "note": "Confirming Rogue for Tavi — appearance already set (high ponytail, raven hair, emerald eyes).",
+  "inputs": [
+   {
+    "mes": "Rogue",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: ROGUE — favored AGI +1, PER +1 · Basic Attack granted (P1) STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Max HP 80 | Max MP 60 | Max STA 100 | Initiative 9 Choose exactly 2 Skills from the Rogue Base Pool (for example \"Razor Cut + Piercing Thrust\"): - Razor Cut [Offensive] | Cost 5 STA | Range ENGAGED | Raw = 6 + AGI × 1.50 + ATK | Effect: none. A quick, reliable cut for little Stamina. - Piercing Thrust [Offensive] | Cost 9 STA | Range",
+  "ms": 4560
+ },
+ {
+  "step": 5,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "Skills already selected — confirming Razor Cut + Piercing Thrust.",
+  "inputs": [
+   {
+    "mes": "Razor Cut + Piercing Thrust",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Razor Cut (P1), Piercing Thrust (P1) STARTER GEAR EQUIPPED: Starter Dagger [F] (ATK 10), Starter Light Armor [F] (DEF 2, MDEF 3) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Rogue HP 80/80 | MP 60/60 | STA 100/100 STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Free Stat Points 0 ATK 10 | MATK 0 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 9 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equipmen",
+  "ms": 4221
+ },
+ {
+  "step": 8,
+  "kind": "text",
+  "action": "Tavi adjusts the strap of her small pouch, gives the starter dagger a quick check at her hip, and walks through the gates of Alderwatch. First stop: the Gildenhalle. A fresh rogue with fifty gold and no reputation wants a job that pays and, ideally, leads somewhere dark and interesting — a cellar, a cave, a ruin. She keeps her eyes open on the way in: street names on cornerstones, any odd notices nailed to posts, the kind of small details that tell her which version of this town people actually live in.",
+  "note": "Short session tonight — entering Alderwatch, then I'll open Aufträge to pick a notice pointing into a dangerous spot.",
+  "inputs": [
+   {
+    "mes": "Tavi adjusts the strap of her small pouch, gives the starter dagger a quick check at her hip, and walks through the gates of Alderwatch. First stop: the Gildenhalle. A fresh rogue with fifty gold and no reputation wants a job that pays and, ideally, leads somewhere dark and interesting — a cellar, a cave, a ruin. She keeps her eyes open on the way in: street names on cornerstones, any odd notices ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.alderwatch\",\"quote\":\"walks through the gates of Alderwatch\"},{\"seq\":2,\"type\":\"go\",\"to\":\"loc.alderwatch.guild_hall\",\"needs\":1,\"quote\":\"First stop: the Gildenhalle\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:",
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved×2 pulse.rolled place.created×20 place.updated×9 quest.created×5 anchor.established×4 feature.set×2 board.refreshed outcome.recorded scene.moved×2 time.advanced×2 delta.rejected entity.created scene.entered entity.updated scene.tactical fact.asserted×2 knowledge.gained memory.recorded×2 pulse.outcome offer.created board.shown extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe Warenangebot (5) The road into Alderwatch ran between orchard rows still wet from morning, and by the time Tavi reached the west gate the sun had burned the mist off the cobbles. Two wardens leaned on the gatehouse timbers, one chewing a stem of something, and neither gave her more than a glance — a young woman with a dagger and a small pouch barely qualified as",
+  "ms": 32359
+ },
+ {
+  "step": 10,
+  "kind": "hud",
+  "action": "Namen an Clerk weitergeben und Gebühr zahlen.",
+  "note": "The slime's small change, but the catacombs notice is the one that fits tonight — dark, level 1, 180 gold. First I need to register with the clerk (20 gold) before I can accept anything.",
+  "inputs": [
+   {
+    "mes": "I pay the clerk 20 gold for Guild registration and give my name.",
+    "typed": "guild.register"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "pay:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained×2 decision.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Registriert · -20 Gold · Gildenrang Novice · Power Rank F · Guild Plate",
+  "ms": 10153
+ },
+ {
+  "step": 13,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Accepting the catacombs job — level 1, 180 gold, exactly the dark-and-interesting shape I wanted tonight.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: Clear Old Crown Catacombs, level 1.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "clear_old_crown_catacombs_level_1:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · Clear Old Crown Catacombs, level 1",
+  "ms": 4855
+ },
+ {
+  "step": 16,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the queued quiet arrival at the catacombs gate — closing the guild notification first would be cleaner, but the send is what matters now.",
+  "inputs": [
+   {
+    "mes": "I head for the gate of Old Crown Catacombs, keeping out of sight.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.established intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated scene.moved place.updated×2 time.advanced delta.rejected×3 entity.created scene.entered scene.tactical fact.asserted×2 scene.awareness×2 knowledge.gained×2 quest.detailed dungeon.booked scene.concealed check.recorded memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "CHECK — Stealth (AGI 6) vs Detection of temple warden (PER 5): 54.55% · d100 87 → FAILURE SYSTEM — DUNGEON GATE · Old Crown Catacombs Status: OPEN · Inside: 0/6 · His party: 1 · Cycle 1: renews in 2d 23h Known levels: level 1: Rank F · level 2: Rank E Access: anyone · Fee: none ENTER DUNGEON? — he goes in when he says so (this card books nothing) The morning had already made her official. At the Gildenhalle counter she had counted out twenty gold, pressed her palm to a measuring crystal that had",
+  "ms": 44703
+ },
+ {
+  "step": 17,
+  "kind": "text",
+  "action": "\"Upper galleries first,\" I say, easy, letting the warden read the fresh Guild plate for himself. \"Though you've got me curious about the seal now. Anything down there a level-one contract should know about — or is that the kind of story you keep behind the cudgels?\" I tip my head toward the stair. \"And how far do the galleries run before they meet whatever's sealed? I like knowing where the floor stops.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Upper galleries first,\" I say, easy, letting the warden read the fresh Guild plate for himself. \"Though you've got me curious about the seal now. Anything down there a level-one contract should know about — or is that the kind of story you keep behind the cudgels?\" I tip my head toward the stair. \"And how far do the galleries run before they meet whatever's sealed? I like knowing where the floor ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded fact.asserted knowledge.gained delta.rejected quest.detailed×2 thread.set time.advanced dungeon.booked memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The warden read the plate as she'd meant him to, eyes flicking over the notched rim and the stamped emblem without lingering. \"Fresh,\" he said, and it wasn't an insult, just bookkeeping. \"Right. Upper galleries, then. That's sensible.\" He set his cudgel against the slab and folded his arms, settling in the way of a man who talked to adventurers the way other men talked about weather. \"The galleries run maybe two hundred paces of branching, give or take. Burial niches, three or four side chambers",
+  "ms": 33315
+ },
+ {
+  "step": 19,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the queued entry into the catacombs — galleries first, head for the clicking, and that 'bell' sound is going on my list of stories to chase later.",
+  "inputs": [
+   {
+    "mes": "I enter Old Crown Catacombs.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.ahead cmd.resolved outcome.recorded place.created link.set entity.updated×13 scene.moved place.updated dungeon.part time.advanced entity.created×3 scene.entered×3 dungeon.slot scene.position×3 scene.awareness×3 dungeon.booked memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. ACTIVE SCENE — Restless Skeleton A · HP 54/54 · SHORT ACTIVE SCENE — Restless Skeleton B · HP 48/48 · SHORT ACTIVE SCENE — Restless Skeleton C · HP 42/42 · SHORT ENTERED — Old Crown Catacombs, Level 1 · Rank F The slab took her weight with a grinding settle, iron bar flexing under its lip, and the cold closed over her like water. Three steps down, five, the daylight behin",
+  "ms": 27461
+ },
+ {
+  "step": 24,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is set — step in and Razor Cut the closest skeleton while it's still on its rounds. Sending it.",
+  "inputs": [
+   {
+    "mes": "I move closer to Restless Skeleton A, then try Razor Cut on Restless Skeleton A.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started scene.awareness×3 resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START — AMBUSH Opening: Alaric closes in to ENGAGED, Razor Cut (ambush) -> Restless Skeleton A 31 crit (STA 100->95) R1: Alaric -16 HP Alaric 64/80 HP · MP 60/60 · STA 95/100 — foes: Restless Skeleton A 23/54, Restless Skeleton C 42/42, Restless Skeleton B 48/48 Every step: the stage, Zugbilanz.",
+  "ms": 16626
+ },
+ {
+  "step": 27,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is complete (Razor Cut → Skeleton A). Sending it to finish off the wounded skeleton before B and C close in.",
+  "inputs": [
+   {
+    "mes": "I try Razor Cut on Restless Skeleton A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 entity.status fact.asserted knowledge.gained×3 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R1: Alaric Razor Cut -> Restless Skeleton A 23 † (STA 95->90) · Alaric -25 HP Alaric 39/80 HP · MP 60/60 · STA 90/100 — foes: Restless Skeleton C 42/42, Restless Skeleton B 48/48 Every step: the stage, Zugbilanz.",
+  "ms": 17353
+ },
+ {
+  "step": 30,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Escaping with the whole-turn Flee draft — two fresh skeletons at 39 HP is a bad trade. Send it and regroup.",
+  "inputs": [
+   {
+    "mes": "I try to get away.",
+    "typed": "flee"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "Alaric ran, and the catacombs punished her for it. She had barely turned down the passage when bone cracked against her from one side, then again from the other — two dry, relentless blows that drove the air from her lungs. The shroud-clad skeleton kept pace behind, its hollow sockets fixed on her flight, while somewhere in the branching dark the click of more bone music hurried to join the chase. [SYSTEM // COMBAT — local round, short commentary] R2: Alaric flees · Alaric -26 HP Alaric 13/80 HP",
+  "ms": 16405
+ }
+]

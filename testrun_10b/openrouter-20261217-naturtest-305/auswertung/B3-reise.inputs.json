@@ -1,0 +1,525 @@
+[
+ {
+  "step": 1,
+  "kind": "hud",
+  "action": "Warrior wählen",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Warrior",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: WARRIOR — favored STR +1, VIT +1 · Basic Attack granted (P1) STR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Max HP 85 | Max MP 60 | Max STA 100 | Initiative 7 Choose exactly 2 Skills from the Warrior Base Pool (for example \"Heavy Slash + Guard\"): - Heavy Slash [Offensive] | Cost 7 STA | Range ENGAGED | Raw = 10 + STR × 1.50 + ATK - Guard [Defensive] | Cost 5 STA | Effect: until the start of the Warrior's next turn, gain temporary DEF equ",
+  "ms": 4516
+ },
+ {
+  "step": 4,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "Confirming Heavy Slash + Guard.",
+  "inputs": [
+   {
+    "mes": "Heavy Slash + Guard",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Heavy Slash (P1), Guard (P1) STARTER GEAR EQUIPPED: Starter Longsword [F] (ATK 10), Starter Heavy Armor [F] (DEF 6, MDEF 2) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Warrior HP 85/85 | MP 60/60 | STA 100/100 STR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Free Stat Points 0 ATK 10 | MATK 0 | DEF 7 (base 1) | MDEF 3 (base 1) | Initiative 7 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equipment: ",
+  "ms": 6976
+ },
+ {
+  "step": 17,
+  "kind": "text",
+  "action": "Bero shoulders his pack and sets off along the main road leading away from Glassmere, walking at an easy pace, boots on the dirt, eyes open for other travelers, carts, or any settlement signpost worth following. He'll follow the road until something — a village, a crossroads, a notice board — tells him where he's arrived.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero shoulders his pack and sets off along the main road leading away from Glassmere, walking at an easy pace, boots on the dirt, eyes open for other travelers, carts, or any settlement signpost worth following. He'll follow the road until something — a village, a crossroads, a notice board — tells him where he's arrived.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"along the main road away from Glassmere\"},\"relation\":\"continue\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"quote\":\"Bero shoulders his pack and sets off along the main road leading away from Glassmere, walking at an easy pace, boots on the dirt, eyes open for other travelers, carts, or any settlement signpost worth following. He'll follow the road until something — a village, a crossroads, a notice board — tells him where he's arrived.\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:place not known yet"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded delta.rejected memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "PLACE NOT BOOKED — the reply put Alaric at hamlet on the mill stream; he is still at public roadside verge outside Glassmere. The road out of Glassmere ran along the lake's northern shore, and the morning did the traveling easy. Carts came the other way, loaded with slabs of lake ice packed in straw, drivers nodding as he passed. Once, just past the last of the walls, an apprentice hurried by with a polished lens wrapped in cloth held out flat before him like a tray of eggs, off toward some work",
+  "ms": 44416
+ },
+ {
+  "step": 22,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the staged travel into Glassmere proper — once I'm actually in town the Atlas should show the full road network, and from there I'll book the trip to the hamlet on the mill stream.",
+  "inputs": [
+   {
+    "mes": "I head for Glassmere.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved place.created×13 place.updated×2 time.advanced×2 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The city walls came up quicker than the walk deserved: a turn in the road, a strip of shade from a hedgerow oak, and there was the gate already, its arch dark with old smoke, a carved fish and a grinding wheel sharing the keystone above it. Five minutes of road, no more — the verge had never been far from anything. A queue of sorts stood at the gate: a drover with three cattle, a woman with a handcart of early apples, two men in lens-grinders' aprons arguing mildly about the morning light. The d",
+  "ms": 29303
+ },
+ {
+  "step": 37,
+  "kind": "text",
+  "action": "Bero buys nothing, asks nothing yet — just tips his head to the fountain fisherman and turns back the way he came. Out the smoke-dark gate, along the lake road, past the ice carts and the pastures, to the hamlet on the mill stream with the yellowed notice board. From there he follows the stream-side signpost: UPPER FERRY, 6. He walks it at a steady pace, listening more than talking, and takes the hamlet's board as a read on the way past — then keeps on for the ferry itself, curious what kind of crossing needs a name and a whole six miles of stream to earn it.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero buys nothing, asks nothing yet — just tips his head to the fountain fisherman and turns back the way he came. Out the smoke-dark gate, along the lake road, past the ice carts and the pastures, to the hamlet on the mill stream with the yellowed notice board. From there he follows the stream-side signpost: UPPER FERRY, 6. He walks it at a steady pace, listening more than talking, and takes the ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"the hamlet on the mill stream\"},\"relation\":null,\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"quote\":\"turns back the way he came. Out the smoke-dark gate, along the lake road, past the ice carts and the pastures, to the hamlet on the mill stream with the yellowed notice board\"},{\"seq\":2,\"type\":\"board.read\",\"rank\":null,\"needs\":1,\"quote\":\"takes the hamlet's board as a read on the way past\"},{\"seq\":3,\"type\":\"go\",\"to\":{\"new\":\"the Upper Ferry\"},\"relation\":null,\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"needs\":1,\"quote\":\"then keeps on for the ferry itself\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:place not known yet",
+   "board.read:refused:no Guild board here",
+   "go:resolved:place not known yet"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved×3 outcome.recorded place.created×2 scene.moved place.updated×2 time.advanced×3 entity.created scene.entered scene.tactical fact.asserted×2 delta.rejected knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTION NOT POSSIBLE — \"takes the hamlet's board as a read on the way past\" → board.read: no Guild board here PLACE NOT BOOKED — the reply put Alaric at hamlet on the mill stream; he is still at Glassmere. The fountain's fisherman got his nod and kept his stoop, and the gate took Alaric back under its smoke-dark arch into the morning's working noise. The ice carts had thinned; the fishmonger was hosing her slabs down, the meltwater running pink off the plaice. Then the walls, the queue thinner no",
+  "ms": 37290
+ },
+ {
+  "step": 43,
+  "kind": "text",
+  "action": "\"That is what the face was asking, aye.\" Bero leans on the rail, easy, letting her keep scrubbing. \"The toll for a man and a sword — and is the far side worth the coin? I've never been past this bend. And that white shrine up the ridge — does it get visitors, or does it stand there for the birds? I'm headed somewhere I haven't been, and I'd rather hear it from someone with wet sleeves than guess.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"That is what the face was asking, aye.\" Bero leans on the rail, easy, letting her keep scrubbing. \"The toll for a man and a sword — and is the far side worth the coin? I've never been past this bend. And that white shrine up the ridge — does it get visitors, or does it stand there for the birds? I'm headed somewhere I haven't been, and I'd rather hear it from someone with wet sleeves than guess.\"",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded entity.created×2 fact.asserted×3 place.created delta.rejected×2 offer.created time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "PRICE OPEN — the villager for ferry crossing on a Sunday: no binding total was named. Nothing was bought; ask for the total price of exactly these goods. NOT A BINDING OFFER — ferry crossing for a man, sword rides free so long as it stays his (1 gold): it is conditional: the ferryman Hartmut is back at this bank in a quarter hour. It cannot be bought yet. \"Weekdays it's a gold the crossing,\" the woman said, wringing the step-brush over the water without looking at it. \"Sword rides free so long a",
+  "ms": 37396
+ },
+ {
+  "step": 47,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the drafted journey to the white shrine — 60 minutes, ferry and climb. Leise ankommen suits Bero; he'll board quietly, pay Hartmut his gold, and watch the river the whole way over before the climb.",
+  "inputs": [
+   {
+    "mes": "I head for the white shrine on the ridge.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded entity.updated scene.moved scene.entered time.advanced knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The road out of Upper Ferry kept to the water at first, willow shadow and the river sliding past on his left, then bent away from it up the shoulder of the ridge. The climb did its worst, as promised: a switchback through gorse with the heat pooling in it, bees working the flowers, and below him the whole bend of the river opening out — the barge a small dark sliver on its rope, the village roofs, the lake far north as a sheet of hammered tin. Halfway up a flock of sheep had worn the verge to ba",
+  "ms": 24457
+ },
+ {
+  "step": 48,
+  "kind": "text",
+  "action": "Bero eases the strap off his shoulder and takes the bench, glad of it more than he'd admit. \"The climb did its worst, aye.\" He nods at the ribbons stirring on the rail. \"The woman at the ferry told me river folk leave these — keep the water's side of bargains. She said you keep the lamp and the step. I'm Bero. I'm not here to pray, if it comes to that — I've never been past the bend, and I wanted to see what was here before I decided where I'm going. But if the shrine keeps bargains, I'd hear what kind. And whether there's trouble on this ridge that keeps a man with a sword welcome, or whether it's just sheep and gorse all the way to the next valley.\"",
+  "note": "Resting on the worn bench and talking with Wynne — I want her story, what the shrine's bargains actually are, and whether there's any work or trouble up here before I press on.",
+  "inputs": [
+   {
+    "mes": "Bero eases the strap off his shoulder and takes the bench, glad of it more than he'd admit. \"The climb did its worst, aye.\" He nods at the ribbons stirring on the rail. \"The woman at the ferry told me river folk leave these — keep the water's side of bargains. She said you keep the lamp and the step. I'm Bero. I'm not here to pray, if it comes to that — I've never been past the bend, and I wanted ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded fact.asserted×2 delta.rejected object.created thread.set×3 entity.created×3 scene.entered×3 entity.updated×12 time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Buzzard A · HP 18/18 · MEDIUM ACTIVE SCENE — Buzzard B · HP 18/18 · MEDIUM ACTIVE SCENE — Buzzard C · HP 18/18 · MEDIUM \"Bero.\" She tried the name the way she'd test a stepping stone, then set the broom against the doorframe and sat herself on the step, unhurried, glad of the pause in the sweeping. \"I'm Wynne. And the ferrywoman's right enough, as far as she goes. The ribbons are the water's side of it. A man bargains with a river the way you'd bargain with a neighbor — give it so",
+  "ms": 33804
+ },
+ {
+  "step": 49,
+  "kind": "text",
+  "action": "\"Rabbit doesn't hold a circle that long,\" Bero says, watching the three specks hang on the wind. \"I've chased enough hawks off a kill to know the difference. They stay like that when something's big enough to keep them fed — or when they're waiting their turn at it.\" He stands, rolling the stiffness out of his shoulder from the climb. \"Lamb somebody's missing is worth an hour of anyone's day. I'll walk over that dip and have a look, if the ground's not yours to forbid me. If it's a dead ewe, I'll have seen the ridge. If it's the peddler's robbers gone and left something —\" he pats the sword at his hip, easy, not a threat, just a fact, \"— then I'll have seen the ridge too.\" He pauses at the rail, glancing at the ribbons. \"Which way's the road down from here, and how far's the dip? I'd rather not come back with nothing to tell you but the view.\"",
+  "note": "Offering to investigate the buzzards — Bero's curiosity over carrion versus a missing lamb, and a chance to see what's over the next dip.",
+  "inputs": [
+   {
+    "mes": "\"Rabbit doesn't hold a circle that long,\" Bero says, watching the three specks hang on the wind. \"I've chased enough hawks off a kill to know the difference. They stay like that when something's big enough to keep them fed — or when they're waiting their turn at it.\" He stands, rolling the stiffness out of his shoulder from the climb. \"Lamb somebody's missing is worth an hour of anyone's day. I'll",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded fact.asserted place.created place.updated thread.set object.created time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "\"Ground's nobody's to forbid up here but the wind's,\" Wynne said. \"The Jaggers graze that side — sheep you saw on the verge are theirs — and there's usually a lad with them, though I'd not swear he's stayed awake past noon.\" She got up off the step, knees taking it slowly, and pointed with her chin rather than a hand, the way people do when their hands are full of habit. \"The road down is the one you came up, carried on. Over the crest it drops through the gorse to the dip — half a mile, no more",
+  "ms": 36676
+ },
+ {
+  "step": 51,
+  "kind": "text",
+  "action": "Bero drinks a cup of Wynne's water at the door, thanks her, and sets off over the crest — unhurried, boots finding the quiet side of the gorse, eyes on that patch of sky a shade east of the road. Half a mile downhill, wind at his back so his scent and sound go the wrong way for anything watching. He stops short of the dip where he can still use the slope for cover, and looks for what the buzzards have been keeping: a carcass, a shepherd's lad, or something that shouldn't be there at all.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero drinks a cup of Wynne's water at the door, thanks her, and sets off over the crest — unhurried, boots finding the quiet side of the gorse, eyes on that patch of sky a shade east of the road. Half a mile downhill, wind at his back so his scent and sound go the wrong way for anything watching. He stops short of the dip where he can still use the slope for cover, and looks for what the buzzards ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"use\",\"object\":\"obj.t18.water_jug\",\"qty\":1,\"quote\":\"Bero drinks a cup of Wynne's water at the door\"},{\"seq\":2,\"type\":\"go\",\"to\":{\"new\":\"the dip\"},\"relation\":null,\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"manner\":{\"kind\":\"stealth\",\"scope\":\"action\"},\"quote\":\"sets off over the crest — unhurried, boots finding the quiet side of the gorse, eyes on that patch of sky a shade east of the road\"},{\"seq\":3,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"what the buzzards have been keeping: a carcass, a shepherd's lad, or something that shouldn't be there\",\"minutes\":null,\"until\":null,\"learn\":null,\"learn_rank\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"quote\":\"looks for what the buzzards have been keeping\"}]}"
+  ],
+  "cmds": [
+   "use:resolved:used where it is",
+   "go:resolved:place not known yet",
+   "activity:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded cmd.resolved×3 pulse.rolled outcome.recorded place.created entity.updated×7 scene.moved time.advanced×2 entity.created scene.entered object.created scene.position thread.set×2 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Buzzard D · HP 18/18 · SHORT SEARCH — what the buzzards have been keeping: a carcass, a shepherd's lad, or something t (no roll) The water tasted of the jug's clay, cold enough to remind his throat he'd earned it. Wynne watched him go with the broom already moving again, and then the crest took him and the shrine was behind. The road down was a sheep-cropped ribbon through the gorse, and the gorse was loud with bees and the small ticking of seed pods in the sun. The wind held at h",
+  "ms": 56233
+ },
+ {
+  "step": 52,
+  "kind": "text",
+  "action": "Bero gives the ewe a wide berth — nothing to be done for her — and follows the tracks north along the streamside, keeping to the grass beside the stamped mud so the trail itself stays plain under his eye. Broad four-toed pads, a stride longer than his own, and not one drop of feeding on the kill. Whatever it was, it killed and left. That either means it was driven off, or it's not hungry yet. Neither answer is comfortable. He glances up at the huddled flock on the far slope as he goes — no lad among them, no dog — and then at the alders ahead, where the trail runs onto stone and the willow shade starts. He draws the sword there, quiet, before the trees can hide anything worth seeing, and works his way in along the stream: eyes on the mud at the water's edge for a fresh print, ears open for anything breathing big in the brush, and a lookout for a shepherd's lad — because a boy who should be with that flock and isn't is a worry that's been growing in the back of his mind since the crest.",
+  "note": "Following the kill trail north into the alders, sword out — I want the beast's trail, any sign of the missing lad, and to not be surprised under the trees.",
+  "inputs": [
+   {
+    "mes": "Bero gives the ewe a wide berth — nothing to be done for her — and follows the tracks north along the streamside, keeping to the grass beside the stamped mud so the trail itself stays plain under his eye. Broad four-toed pads, a stride longer than his own, and not one drop of feeding on the kill. Whatever it was, it killed and left. That either means it was driven off, or it's not hungry yet. Neit",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"the alders ahead, where the trail runs onto stone\"},\"relation\":\"search\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"quote\":\"follows the tracks north along the streamside, keeping to the grass beside the stamped mud so the trail itself stays plain under his eye\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded cmd.resolved pulse.rolled outcome.recorded object.created thread.set time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "SEARCH — the alders ahead, where the trail runs onto stone (no roll) The ewe's buzzard lifted off as he passed, heavy and unhurried, and flapped to an alder top where it could keep its own counsel. The other three held their circle. He left them to it. The trail ran north along the bank until the ground turned to stone under the first alders, and there it told him nothing — smooth grey rock, dry in the wind, holding no print a man could read. But the stone was not bare. Low on the trunk of the s",
+  "ms": 42255
+ },
+ {
+  "step": 53,
+  "kind": "text",
+  "action": "Bero picks the crook out of the grass and leans it against the alder where the next traveler or the lad's own folk might find it — no sense letting it rot in the willows — then turns northeast after the trail. The four-toed pad over the boy's heel-marks tells him the order of things: the beast came back this way after the ewe, and the lad's prints go back and forth, not away. Either the boy ran and doubled, or he was taken standing still. The gully ahead opens into the ridge like a throat, scree and grey stone, and a thing that drags a stride longer than a man's uphill through scree is a thing he'd rather hear before he sees. He keeps to the windward side of the gully mouth where the rock will break his outline, sword still out, and works up the first stretch of stone reading the ground for blood, drag-marks, or boot prints — and listening above the wind for anything big breathing up in that throat.",
+  "note": "Following the trail up the gully toward the ridge — hunting the beast's trail and any sign the shepherd's lad went up here, alive or dragged. Cautious approach, windward side, sword ready.",
+  "inputs": [
+   {
+    "mes": "Bero picks the crook out of the grass and leans it against the alder where the next traveler or the lad's own folk might find it — no sense letting it rot in the willows — then turns northeast after the trail. The four-toed pad over the boy's heel-marks tells him the order of things: the beast came back this way after the ewe, and the lad's prints go back and forth, not away. Either the boy ran an",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"take\",\"object\":\"obj.t22.shepherds_crook\",\"qty\":1,\"quote\":\"picks the crook out of the grass\"},{\"seq\":2,\"type\":\"drop\",\"object\":\"obj.t22.shepherds_crook\",\"qty\":1,\"needs\":1,\"quote\":\"leans it against the alder\"},{\"seq\":3,\"type\":\"go\",\"to\":{\"new\":\"the gully into the ridge\"},\"relation\":\"search\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"manner\":{\"kind\":\"stealth\",\"scope\":\"action\"},\"unlisted\":{\"kind\":\"place\",\"name\":\"the gully into the ridge\",\"here\":true},\"quote\":\"turns northeast after the trail\"}]}"
+  ],
+  "cmds": [
+   "take:resolved:",
+   "drop:resolved:",
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted object.moved×2 check.recorded cmd.resolved×3 pulse.rolled outcome.recorded delta.rejected place.created entity.updated scene.moved time.advanced×2 fact.asserted×2 thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "SEARCH — the gully into the ridge (no roll) WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe The crook went back against the alder, upright in the fork of two roots where anyone passing along the stream would see it, and he left it there. The gully mouth breathed wind at him — funneled, steady, the same direction it had held all afternoon. He kept to the windward side where a shoulder of rock cut his line agai",
+  "ms": 47840
+ },
+ {
+  "step": 54,
+  "kind": "text",
+  "action": "Bero backs off the drag-smear and gives the slab's mouth a wide, careful arc, coming at it from the side where the rock shoulders in — not standing in the doorway of anything with a den's worth of musk and a boot print pointing in. He listens first. The ticking of settling pebbles, the wind, the far-off worried bleating of the flock. Nothing breathing big. Then he puts one boot on the scree, deliberate, and lets it ring — once, loud, the gully doing his knocking for him — and waits, sword ready, watching the black mouth for any shift of shadow or sound. If the boy's in there alive, he wants him to know a friend's outside before anything comes boiling out. \"Hallo the den!\" he calls, windward so the words carry in. \"Any living soul in there, make some noise!\" And if nothing answers, he'll look at the light left in the day and decide whether to go in after a boy or come back at first light with help and a plan.",
+  "note": "Standing off to the side of the den mouth, making noise to give warning and give the boy a chance to answer — I don't want to walk blind into something's bedroom, but if the lad's alive I don't want to leave him till morning either.",
+  "inputs": [
+   {
+    "mes": "Bero backs off the drag-smear and gives the slab's mouth a wide, careful arc, coming at it from the side where the rock shoulders in — not standing in the doorway of anything with a den's worth of musk and a boot print pointing in. He listens first. The ticking of settling pebbles, the wind, the far-off worried bleating of the flock. Nothing breathing big. Then he puts one boot on the scree, delib",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the side of the den where the rock shoulders in\"},\"relation\":\"approach\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"quote\":\"gives the slab's mouth a wide, careful arc, coming at it from the side where the rock shoulders in\"},{\"seq\":2,\"type\":\"activity\",\"kind\":\"wait\",\"what\":\"for any answer from the den\",\"minutes\":null,\"until\":null,\"learn\":null,\"learn_rank\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"quote\":\"and waits, sword ready, watching the black mouth for any shift of shadow or sound\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place",
+   "activity:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved×2 pulse.rolled outcome.recorded entity.created scene.entered scene.tactical fact.asserted thread.set time.advanced knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The pebbles ticked. The wind ran up the gully and fell away, and ran again. Far down the slope the flock bleated at the sky, thin and constant, and beneath all of it the afternoon went on the way afternoons do when nothing is listening back. Then the gully rang with his boot and his voice went down the throat of it, and the echoes took their time dying. In the quiet after, a sound came out of the black under the slab. Small. A scrape, then a stop, then a scrape again — dry grass dragged a few in",
+  "ms": 35578
+ },
+ {
+  "step": 55,
+  "kind": "text",
+  "action": "\"A man's,\" Bero calls back, and pitches his voice easy, the way he'd talk a spooked horse steady. \"Name's Bero. Sword at my hip, boots on my feet, and not a claw on me anywhere. The beast that put you under that rock — is it here with you now, or has it gone off somewhere? Think before you answer, and don't make a liar of yourself.\" He works a little closer as he talks, keeping to the side of the den mouth where the rock shoulders in, watching the black of it for movement while his eyes drop to the scree around the drag-smear — reading how deep the slab leans, where a man might crawl in, what would come down on whom if the stone decided to shift. \"And tell me about the leg while you're at it. Pinned how — under stone, under the slab's edge, under something I'd have to move? I've hauled worse than rock off people before, but I like to know the shape of the job before I put my hands to it.\"",
+  "note": "Talking the boy steady, finding out if the beast is gone and what's pinning his leg before I decide whether to crawl in now or come back with help.",
+  "inputs": [
+   {
+    "mes": "\"A man's,\" Bero calls back, and pitches his voice easy, the way he'd talk a spooked horse steady. \"Name's Bero. Sword at my hip, boots on my feet, and not a claw on me anywhere. The beast that put you under that rock — is it here with you now, or has it gone off somewhere? Think before you answer, and don't make a liar of yourself.\" He works a little closer as he talks, keeping to the side of the ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": [{\"seq\": 1, \"type\": \"go\", \"to\": {\"scene\": \"the side of the den mouth where the rock shoulders in\"}, \"relation\": \"approach\", \"quote\": \"He works a little closer as he talks, keeping to the side of the den mouth where the rock shoulders in\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected×3 entity.updated entity.created fact.asserted object.created memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe The quiet held long enough for the wind to make one full run up the gully before the answer came. \"A man's name. Bero.\" The boy said it the way a man says the name of a thing he'd been shown once in a church lesson and hadn't expected to need. \"I'm Dunny. Da's Keeling, of the dip — the Jaggers' flock's ours.\" A cough took him then, doubled him over something out",
+  "ms": 69192
+ },
+ {
+  "step": 56,
+  "kind": "text",
+  "action": "\"Then here's the shape of it, Dunny,\" Bero calls, easy as talking across a fence. \"I'm coming in to you on the right, the grassy side. While I crawl, you keep talking — anything, the weather, your da's worst habit, how many sheep the Jaggers owe Keeling — because I want to hear your breathing the whole way and I want the beast to hear two men under this rock instead of one. Two of us breathing loud is a smell it doesn't care for, by your own telling.\" He shrugs the sword around to his back where it won't catch, takes the measure of the squeeze with his eyes — where the grass runs, where the slab's low edge sits, whether the round stone is reachable without putting his hands under the lean — and then he goes in on his belly, slow, testing each elbow-hold before he weights it, one arm's length at a time into the dark. \"First thing I do when I reach you is put my shoulder against the low slab before I touch anything round,\" he says, voice pitched to carry through the stone. \"Then we take the loaf-stone together — you tell me which way it wants to roll, and I roll it the other. And Dunny — this beast of yours. Big as a cart-horse, big as a bull, or bigger than my guessing? I'd like to know what I'm listening for while I work.\"",
+  "note": "Crawling in to Dunny — freeing the leg is the job; the beast can be faced after, on ground I choose.",
+  "inputs": [
+   {
+    "mes": "\"Then here's the shape of it, Dunny,\" Bero calls, easy as talking across a fence. \"I'm coming in to you on the right, the grassy side. While I crawl, you keep talking — anything, the weather, your da's worst habit, how many sheep the Jaggers owe Keeling — because I want to hear your breathing the whole way and I want the beast to hear two men under this rock instead of one. Two of us breathing lou",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"unequip\",\"object\":\"item.starter_longsword_r2\",\"quote\":\"He shrugs the sword around to his back where it won't catch\"},{\"seq\":2,\"type\":\"go\",\"to\":{\"scene\":\"in to Dunny on the right, the grassy side\"},\"relation\":\"reach\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"quote\":\"he goes in on his belly, slow, testing each elbow-hold before he weights it, one arm's length at a time into the dark\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected entity.created entity.updated×2 fact.asserted memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe The squeeze took him the way the boy had promised. The grass side ran a hand's width wider than the rest, and even so the slab's lower face came down close enough that his back scraped stone when he breathed wrong. He went in on his forearms, testing each hold before he weighted it, and the dark closed over him in two arm-lengths to nothing but touch and the sou",
+  "ms": 72497
+ },
+ {
+  "step": 57,
+  "kind": "text",
+  "action": "\"Then we do this quiet and quick,\" Bero breathes, hardly moving his lips off the stone, because the thing below is eating and eating is the only favor it's doing them. \"It's fed. A fed beast goes lazy. We get you loose before it's hungry again, and we're gone down the far side before it thinks of climbing.\" He wedges his shoulder harder under the low slab's edge, boots dug into scree-dirt, and keeps his weight there — a man-shaped prop under a stone prop. \"Now, Dunny. The loaf. It wants to roll toward me, you said. So you put your good heel against it and hold it steady while I lift — don't roll it, just stop it rolling — and on three I raise and you drag. And if the foot won't come, you say so at once and I shift the slab, not you. Three.\" He lifts — slow, a grunt through his teeth, the stone groaning up a hand's width, the round prop pressing against the boy's braced boot — and the moment there's light and give under the edge: \"Pull, lad, pull now!\" And once Dunny's free or failing, whichever the stone allows, Bero wants the one thing that decides the next hour: \"Once we're out — which way home? The dip with the flock is between us and down-slope, so there's a path over the ridge or around the shoulder, and you know it and I don't. Tell me where we're walking while I carry you.\"",
+  "note": "Freeing Dunny's leg while the beast is feeding — lift the slab, boy braces the loaf-stone, then drag. Then get the escape route out of him.",
+  "inputs": [
+   {
+    "mes": "\"Then we do this quiet and quick,\" Bero breathes, hardly moving his lips off the stone, because the thing below is eating and eating is the only favor it's doing them. \"It's fed. A fed beast goes lazy. We get you loose before it's hungry again, and we're gone down the far side before it thinks of climbing.\" He wedges his shoulder harder under the low slab's edge, boots dug into scree-dirt, and kee",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"attempt\",\"feature\":{\"new\":\"the leaning slab\",\"unlisted\":{\"kind\":\"object\",\"name\":\"the leaning slab\",\"here\":true}},\"aim\":\"disable\",\"approach\":\"lifting the slab a hand's width to free the trapped boy\",\"stat\":\"STR\",\"tool\":null,\"possible\":null,\"quote\":\"He lifts — slow, a grunt through his teeth, the stone groaning up a hand's width, the round prop pressing against the boy's braced boot\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"attempt\",\"feature\":{\"new\":\"the leaning slab\"},\"aim\":\"disable\",\"approach\":\"lifting the slab a hand's width to free the trapped boy\",\"stat\":\"STR\",\"tool\":null,\"possible\":null,\"quote\":\"He lifts — slow, a grunt through his teeth, the stone groaning up a hand's width, the round prop pressing against the boy's braced boot\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,plan,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded entity.created scene.entered entity.updated×2 delta.rejected object.created×2 place.created place.updated memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Large Predator A · HP 23/23 · MEDIUM WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe The stone went up a hand's width and hung there on his shoulders, and the whole den spoke with it — a groan that rolled down the gully and out into the open air. Below, at the dip, the grey-brown head came up off the dead ewe. It stood a long moment with its muzzle red, facing up the slope, ears forward. Be",
+  "ms": 108116
+ },
+ {
+  "step": 58,
+  "kind": "text",
+  "action": "\"Wynne's it is,\" Bero says, and gets the boy across his shoulders before the light fails another notch — Dunny's good arm hooked over his collar, the broken leg steadied against his side, the boy light the way a lad who missed suppers is light. \"And we go quiet. It's eating, and while it eats we're just two more smells going away. Let it finish its ewe in peace and think about its nap.\" He takes one last look at the knife-cut sign on the slab's face before he goes — one long stroke over three short, grey with years — and turns it over in his head as he walks: a tally, or a warning. One beast, and a count of what it's cost somebody. Somebody had stood here before him and left word, which means somebody knows this thing is in these hills. That's worth knowing, and worth telling at Wynne's.\n\nHe keeps off the skyline, west along the burn where the path Dunny described should run, boots soft on the wet ground, ears working for the sound of loping or of tearing that stops. \"Talk to me quiet, Dunny,\" he says as they go. \"This Wynne — the old one with the lamp — friend to shepherds, or the sort that charges for the key of the door? And does your da's hold lie past her place, or do I carry you all the way home?\" And lower still, half to himself, watching the gorse shadows for anything that moves wrong: \"And that mark on the stone — you a shepherd's son, you'll know the old signs better than me. One long and three short. What does that say to you?\"",
+  "note": "Carrying Dunny west over the shoulder toward Wynne's, quiet and watchful — no fight with a bull-sized predator while my hands are full of boy. Want the old sign read and to know who's at the end of this walk.",
+  "inputs": [
+   {
+    "mes": "\"Wynne's it is,\" Bero says, and gets the boy across his shoulders before the light fails another notch — Dunny's good arm hooked over his collar, the broken leg steadied against his side, the boy light the way a lad who missed suppers is light. \"And we go quiet. It's eating, and while it eats we're just two more smells going away. Let it finish its ewe in peace and think about its nap.\" He takes o",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.the_dip.wynnes_the_old_one_with_the_lamp\",\"relation\":null,\"mark\":null,\"after\":null,\"guide\":\"npc.pboy_in_den\",\"alone\":false,\"manner\":{\"kind\":\"stealth\",\"scope\":\"action\"},\"quote\":\"\\\"Wynne's it is,\\\" Bero says, and gets the boy across his shoulders before the light fails another notch … \\\"And we go quiet. It's eating, and while it eats we're just two more smells going away.\\\" He keeps off the skyline, west along the burn where the path Dunny described should run\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.the_dip.wynnes_the_old_one_with_the_lamp\",\"relation\":null,\"mark\":null,\"after\":null,\"guide\":\"npc.pboy_in_den\",\"alone\":false,\"manner\":{\"kind\":\"stealth\",\"scope\":\"action\"},\"quote\":\"\\\"Wynne's it is,\\\" Bero says, and gets the boy across his shoulders before the light fails another notch — Dunny's good arm hooked over his collar, the broken leg steadied against his side, the boy light the way a lad who missed suppers is light. \\\"And we go quiet. It's eating, and while it eats we're just two more smells going away. Let it finish its ewe in peace and think about its nap.\\\"\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,plan,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved outcome.recorded entity.updated×4 scene.moved place.updated×2 scene.entered×2 time.advanced delta.rejected place.created object.marked scene.concealed scene.awareness×2 check.recorded memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe CHECK — Stealth (AGI 5) vs Detection of Wynne (PER 5): 50% · d100 11 → SUCCESS The beast let them go. Its tearing carried up the slope in slow, wet pulls, unhurried as a man at supper, and by the time the burn path bent west behind the first shoulder of gorse, the sound had folded itself into wind and water and was gone. \"Friend,\" Dunny said against his collar, ",
+  "ms": 81540
+ },
+ {
+  "step": 59,
+  "kind": "text",
+  "action": "\"Lintel's the boy's trouble now, not mine,\" Bero says, ducking anyway out of habit, and carries Dunny in past her into the warmth — to the bench, the bed, whatever she points at, because this is her house and he's just the legs that got the lad here. He sets him down slow, unhooks the good arm from his collar, and straightens up rubbing the shoulder the boy rode on. \"Bero. Found him under a leaning slab up the gully, leg broke or near it, and the beast that pinned him not twenty rod below, feeding on a ewe it had driven out of the dip. It's fed and lazy and I didn't fancy a fight with my hands full of shepherd.\" He tips his head toward the door, toward the dark that's coming down outside. \"There's a tally cut in the slab's face, old knife-work — one long stroke and three short. Your shepherds' sign, by what the lad says. Somebody's counted what that thing costs, and left it for the next man reading. That somebody you? Or somebody who drinks your tea?\" And while she takes that in, plainer: \"He needs his leg seen to and his da told, and I need to know what I walked into. How old is that mark, Wynne, and what beast is it that's big as a bull and hunts sheep standing up?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Lintel's the boy's trouble now, not mine,\" Bero says, ducking anyway out of habit, and carries Dunny in past her into the warmth — to the bench, the bed, whatever she points at, because this is her house and he's just the legs that got the lad here. He sets him down slow, unhooks the good arm from his collar, and straightens up rubbing the shoulder the boy rode on. \"Bero. Found him under a leanin",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe Wynne didn't answer with her mouth. She answered with her hands first — lamp down off its hook, set on the table, then a kettle swung onto the fire and the boy's bootlace cut with a belt-knife in one pull. Dunny hissed when her fingers found the ankle, and she felt the shape of the break through the stocking the way a woman reads a letter, and nodded once to hersel",
+  "ms": 76505
+ },
+ {
+  "step": 60,
+  "kind": "text",
+  "action": "\"Not that, tonight,\" Bero says, and takes the second cup when she pours it, because refusing Wynne's tea would be ruder than walking mud across her floor. \"You've said the sensible thing yourself — one sword walking back up a gully is a meal, not a hunt. The beast's fed, the boy's safe, and I've a man's worth of sense about which of those to be grateful for.\" He settles on the bench within reach of Dunny, not looming over either of them. \"But I'll not walk off and let it be somebody else's tally either. So here's what I'd know from you, Wynne, while you splint. The Jaggers' men who carry word down — do they come back up tomorrow? I'd like to walk up with them, or meet whoever comes. A big cat that's changed its habits is a problem for shepherds first and swords second, and shepherds know the ground and I don't. And the ones who drink your tea — is there a bounty on the thing, a Guild notice, a fold-master who'd pay for its hide? I've done work like that before and I don't mind it, but I'd rather be hired by the man who loses the sheep than guess at it myself.\" He blows on the tea, glances at the window and the last of the copper going out of the sky. \"And if there's a bed and a corner of your floor for the night, I'll pay in wood or coin or both. Come morning I'll see what the Jaggers' men say, and whether this is a job for a company or a night's listening at the edge of that gully with my back to a wall.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Not that, tonight,\" Bero says, and takes the second cup when she pours it, because refusing Wynne's tea would be ruder than walking mud across her floor. \"You've said the sensible thing yourself — one sword walking back up a gully is a meal, not a hunt. The beast's fed, the boy's safe, and I've a man's worth of sense about which of those to be grateful for.\" He settles on the bench within reach o",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe The splint went on while she talked — flat slats of boxwood off a shelf, wound round with strips cut from an old sheet, and Dunny white-knuckled his cup through all of it and made no more noise than a man twice his age. \"The Jaggers' men come up at dusk for strays and again tomorrow, if there's aught to carry,\" Wynne said, winding a strip tight enough to make the b",
+  "ms": 72143
+ },
+ {
+  "step": 65,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the travel draft: Bero slips out with the lamp's blessing, down past the dip to intercept the dusk men and reach the Jaggers' home farm — quietly, since a fed cat and a dark hillside both argue for soft feet. Farewell to Wynne and D",
+  "inputs": [
+   {
+    "mes": "I head for the Jaggers' lower farm.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded delta.rejected scene.moved place.updated time.advanced entity.created×3 scene.entered×3 entity.updated×6 scene.tactical fact.asserted scene.position scene.awareness knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. ACTIVE SCENE — Dog A · HP 23/23 · MEDIUM ACTIVE SCENE — Dog B · HP 23/23 · MEDIUM ACTIVE SCENE — Farmer · SHORT The way down took the last of the light with it. Bero went east along the burn first, then cut south where the path bent toward the dip, and the valley closed around him in stages — the copper gone, then the grey, then only the sky's deep blue and the first hard",
+  "ms": 43662
+ }
+]

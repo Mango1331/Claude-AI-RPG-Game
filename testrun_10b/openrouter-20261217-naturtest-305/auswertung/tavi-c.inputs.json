@@ -1,0 +1,268 @@
+[
+ {
+  "step": 2,
+  "kind": "hud",
+  "action": "Rogue wählen",
+  "note": "Looks are already set — high ponytail, raven hair, emerald eyes. Confirming Rogue.",
+  "inputs": [
+   {
+    "mes": "Rogue",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: ROGUE — favored AGI +1, PER +1 · Basic Attack granted (P1) STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Max HP 80 | Max MP 60 | Max STA 100 | Initiative 9 Choose exactly 2 Skills from the Rogue Base Pool (for example \"Razor Cut + Piercing Thrust\"): - Razor Cut [Offensive] | Cost 5 STA | Range ENGAGED | Raw = 6 + AGI × 1.50 + ATK | Effect: none. A quick, reliable cut for little Stamina. - Piercing Thrust [Offensive] | Cost 9 STA | Range",
+  "ms": 4637
+ },
+ {
+  "step": 5,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "Razor Cut + Piercing Thrust are selected — sending the choice to finish character creation.",
+  "inputs": [
+   {
+    "mes": "Piercing Thrust + Razor Cut",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Razor Cut (P1), Piercing Thrust (P1) STARTER GEAR EQUIPPED: Starter Dagger [F] (ATK 10), Starter Light Armor [F] (DEF 2, MDEF 3) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Rogue HP 80/80 | MP 60/60 | STA 100/100 STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Free Stat Points 0 ATK 10 | MATK 0 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 9 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equipmen",
+  "ms": 5504
+ },
+ {
+  "step": 6,
+  "kind": "text",
+  "action": "Tavi brushes the road dust from her boots and walks the last stretch toward Alderwatch's gate, keeping an easy pace. She's curious what work a town like this might offer — and whether its notice board collects the same stories she's heard twice already on the road.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Tavi brushes the road dust from her boots and walks the last stretch toward Alderwatch's gate, keeping an easy pace. She's curious what work a town like this might offer — and whether its notice board collects the same stories she's heard twice already on the road.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"Alderwatch's gate\"},\"relation\":\"reach\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"quote\":\"walks the last stretch toward Alderwatch's gate\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The orchards thinned as the road bent toward the walls, and the smell of them — bruised windfalls, wet grass — gave way to wood shavings and tannin, like standing in a cooper's workshop with the doors open. Carts had cut the mud into ridges overnight. Tavi's boots found the dry spine of the road where the dust had baked and kept to it. Alderwatch grew out of the vale in stages: first the pale line of the palisade through morning haze, then the roofs behind it, slate and tile mostly, a few old ti",
+  "ms": 35835
+ },
+ {
+  "step": 7,
+  "kind": "text",
+  "action": "Tavi waits her turn in the queue without fuss, listening to the carter ahead of her answer the warden's questions and filing away the details — grain haulage, tolls waived for orchard carts this season, which is a story in itself. When it's her turn she steps up to the lodge, gives the warden a friendly nod, and says, \"Morning. Tavi, coming in from the vale — mostly looking for work, if you're asking. Is there a notice board in town, or a guild hall where folks post odd jobs? And anything I ought to know about the town before I go wandering in?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Tavi waits her turn in the queue without fuss, listening to the carter ahead of her answer the warden's questions and filing away the details — grain haulage, tolls waived for orchard carts this season, which is a story in itself. When it's her turn she steps up to the lodge, gives the warden a friendly nod, and says, \"Morning. Tavi, coming in from the vale — mostly looking for work, if you're ask",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"activity\",\"kind\":\"wait\",\"what\":\"her turn in the gate queue\",\"minutes\":null,\"until\":null,\"learn\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"quote\":\"Tavi waits her turn in the queue without fuss\"}]}"
+  ],
+  "cmds": [
+   "activity:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded delta.rejected entity.created×2 scene.entered×2 fact.asserted×5 scene.left×2 entity.updated×2 place.created place.updated time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The queue shuffled forward a length at a time. The grey-bearded carter ahead gave his answers in a slow drone — barley and oats off the Fenholt road, and the warden's own voice, low and easy: \"Orchard carts, aye, tolls off till pressing's done. Wheels still rolling over the weir bridge?\" — and something about the ford being up, which the carter swore at. When Tavi stepped up, the warden gave her the same unhurried look he'd given the cart: boots, blades, the road dust still on her. He was fifty-",
+  "ms": 55461
+ },
+ {
+  "step": 10,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the queued travel to the Guild hall on Cooper's Row to read the notice board before deciding on the twenty-gold sign-up.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Alderwatch.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled place.created×20 place.updated×8 quest.created×5 anchor.established×6 board.refreshed outcome.recorded scene.moved time.advanced entity.created scene.entered entity.updated fact.asserted×3 knowledge.gained memory.recorded×2 pulse.outcome offer.created board.shown extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Warenangebot (5) Cooper's Row announced itself before she found it. The press smell thickened to the left of the gate street — crushed apple, sharp and sweet, with the sour edge of the vats beneath — and Tavi turned down a lane where the cobbles were stained dark and the gutters ran faintly pink with the season's first pressing. Workers hauled crates between the workshops, arms stacked with staves, shouting over the clack and groan of the screws. A boy with a barrow of pomace overtook her at a t",
+  "ms": 28580
+ },
+ {
+  "step": 13,
+  "kind": "hud",
+  "action": "Namen an Clerk weitergeben und Gebühr zahlen.",
+  "note": "The catacombs job looks right — 180 gold for clearing level 1 is worth the 20 gold fee. Registering with the clerk so I can accept it.",
+  "inputs": [
+   {
+    "mes": "I pay the clerk 20 gold for Guild registration and give my name.",
+    "typed": "guild.register"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "pay:resolved:"
+  ],
+  "roles": "player,player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained×2 decision.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Registriert · -20 Gold · Gildenrang Novice · Power Rank F · Guild Plate",
+  "ms": 13712
+ },
+ {
+  "step": 16,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Taking the catacombs clearing job — 180 gold to clear level 1, the meatiest thing on the board.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: Clear Old Crown Catacombs, level 1.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "clear_old_crown_catacombs_level_1:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · Clear Old Crown Catacombs, level 1",
+  "ms": 7192
+ },
+ {
+  "step": 18,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the queued travel plan — head to the catacombs gate and arrive quietly, sneaky rogue style.",
+  "inputs": [
+   {
+    "mes": "I head for the gate of Old Crown Catacombs.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.established intent.set×2 cmd.resolved outcome.recorded entity.updated×2 scene.moved place.updated×2 time.advanced delta.rejected dungeon.booked memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the report broke off at the length limit; the engine's results of this turn stand · Erneut übernehmen · swipe SYSTEM — DUNGEON GATE · Old Crown Catacombs Status: OPEN · Inside: 0/6 · His party: 1 · Cycle 1: renews in 2d 23h Known levels: level 1: Rank F · level 2: Rank E Access: anyone · Fee: none ENTER DUNGEON? — he goes in when he says so (this card books nothing) The clerk dipped his pen, blotted the line, and turned the ledg",
+  "ms": 58391
+ },
+ {
+  "step": 20,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I enter Old Crown Catacombs.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.ahead cmd.resolved outcome.recorded place.created link.set scene.moved place.updated dungeon.part time.advanced entity.created×3 fact.asserted×2 delta.rejected×4 object.created scene.entered×2 entity.updated×8 dungeon.slot scene.position×2 scene.awareness×2 dungeon.party dungeon.booked memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. ACTIVE SCENE — Risen Bones A · HP 48/48 · SHORT · partial cover ACTIVE SCENE — Risen Bones B · HP 54/54 · SHORT · partial cover ENTERED — Old Crown Catacombs, Level 1 · Rank F The older warden — Gilla, the younger one called her, a round-faced man still working heat into his knees by the brazier — marked something on the tally board. \"Four in, none out,\" she said, and it ",
+  "ms": 42626
+ },
+ {
+  "step": 25,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft looks right: step up to ENGAGED with Risen Bones A, then Razor Cut on it in the same beat. Sending it and reading the result before deciding whether to press the attack or split attention between the two.",
+  "inputs": [
+   {
+    "mes": "I move closer to Risen Bones A, then try Razor Cut on Risen Bones A.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "The first skeleton's fist came down like a falling beam, and Alaric's knees buckled under it. Its companion swung before he could find his footing, bone rattling against his ribs. He answered the only way he could—the dagger flashed, carving a jagged furrow through the nearest skull's grinning frame that sent it staggering. But they pressed in relentless, knuckles of bone hammering him again and again, driving the rogue down toward the cold gravel. [SYSTEM // COMBAT — local round, short commenta",
+  "ms": 25325
+ },
+ {
+  "step": 28,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the drafted Flucht (ganzer Zug) — Tavi at 17/80 needs out of this gallery now, back toward the stair light.",
+  "inputs": [
+   {
+    "mes": "I try to get away.",
+    "typed": "flee"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed entity.status fact.asserted knowledge.gained×2 career.recorded encounter.ended entity.updated×4 scene.position×2 memory.recorded outcome.recorded time.advanced dungeon.booked extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. — Round 2 — Alaric: flees — held in melee: he does not get away (escape d100 54 > 35) — Round 3 — Risen Bones B: Bony strike → Alaric 16 damage → Alaric HP 17 - 16 = 1 Risen Bones A: Bony strike → Alaric 14 damage → Alaric HP 1 - 14 → 0 DEFEATED HP: Risen Bones B 54/54 · Risen Bones A 26/48 · Alaric 0/80 (defeated) Range: Risen Bones B ENGAGED · Risen Bones A ENGAGED Alar",
+  "ms": 25801
+ }
+]

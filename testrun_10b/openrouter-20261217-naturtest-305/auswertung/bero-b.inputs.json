@@ -1,0 +1,1657 @@
+[
+ {
+  "step": 1,
+  "kind": "hud",
+  "action": "Warrior wählen",
+  "note": "Warrior it is — confirming the class to move to step 2.",
+  "inputs": [
+   {
+    "mes": "Warrior",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: WARRIOR — favored STR +1, VIT +1 · Basic Attack granted (P1) STR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Max HP 85 | Max MP 60 | Max STA 100 | Initiative 7 Choose exactly 2 Skills from the Warrior Base Pool (for example \"Heavy Slash + Guard\"): - Heavy Slash [Offensive] | Cost 7 STA | Range ENGAGED | Raw = 10 + STR × 1.50 + ATK - Guard [Defensive] | Cost 5 STA | Effect: until the start of the Warrior's next turn, gain temporary DEF equ",
+  "ms": 4383
+ },
+ {
+  "step": 4,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "Heavy Slash + Guard are selected — confirming step 2 to get Bero kitted out and onto the road.",
+  "inputs": [
+   {
+    "mes": "Heavy Slash + Guard",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Heavy Slash (P1), Guard (P1) STARTER GEAR EQUIPPED: Starter Longsword [F] (ATK 10), Starter Heavy Armor [F] (DEF 6, MDEF 2) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Warrior HP 85/85 | MP 60/60 | STA 100/100 STR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Free Stat Points 0 ATK 10 | MATK 0 | DEF 7 (base 1) | MDEF 3 (base 1) | Initiative 7 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equipment: ",
+  "ms": 7481
+ },
+ {
+  "step": 5,
+  "kind": "text",
+  "action": "Bero stretches the stiffness out of his shoulders and gives the longsword at his hip an absent pat, like greeting an old coworker. Morning mist still clings to the verge, and the road into Alderwatch is already waking up — cart wheels, a rooster somewhere, the smell of woodsmoke. He walks the last stretch through the gate at an easy pace, boots crunching, and makes straight for the Guild notice board first thing. A man new to a town reads the walls before he drinks the ale. Whatever's posted — goblins in a root cellar, a lost goat, a merchant who needs walking protection — Bero wants to see it, and he wants to hear what the locals grumble about while he's reading. He tips his head to the first person who'll make eye contact. \"Morning. Which of these jobs actually pays, and which ones just sound like they do?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero stretches the stiffness out of his shoulders and gives the longsword at his hip an absent pat, like greeting an old coworker. Morning mist still clings to the verge, and the road into Alderwatch is already waking up — cart wheels, a rooster somewhere, the smell of woodsmoke. He walks the last stretch through the gate at an easy pace, boots crunching, and makes straight for the Guild notice bo",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.alderwatch\",\"quote\":\"He walks the last stretch through the gate at an easy pace\"},{\"seq\":2,\"type\":\"board.read\",\"rank\":null,\"quote\":\"makes straight for the Guild notice board first thing\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:",
+   "board.read:refused:board not posted"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted scene.moved place.created×20 place.updated×3 time.advanced cmd.resolved×2 quest.created×5 anchor.established×5 board.refreshed outcome.recorded delta.rejected×4 entity.created×2 scene.entered×2 entity.updated×2 scene.tactical×2 fact.asserted×3 scene.left quest.detailed knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTION NOT POSSIBLE — \"makes straight for the Guild notice board first thing\" → board.read: board not posted The Guild hall smelled of tallow and wet wool, and the clerk behind the front desk looked up from her ledger with the flat patience of someone who had answered that question a hundred times before breakfast. \"Depends who's asking,\" she said. She was past middle age, spectacles pushed up into gray hair, a wax stylus tucked behind one ear. \"And it depends what a man can do. The board's ther",
+  "ms": 33682
+ },
+ {
+  "step": 6,
+  "kind": "hud",
+  "action": "Aushänge für heute lesen",
+  "note": "Time to actually read the board — Bero wants to see what Alderwatch pays for before spending coin on the rolls.",
+  "inputs": [
+   {
+    "mes": "I read the notices on the board.",
+    "typed": "board.read"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "board.read:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created board.shown place.updated×5 cmd.resolved outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Gildenbrett · Novice · 5 Aushänge im Gildenbuch",
+  "ms": 5096
+ },
+ {
+  "step": 9,
+  "kind": "hud",
+  "action": "Namen an Clerk weitergeben und Gebühr zahlen.",
+  "note": "Registering first — 20 gold well spent if it unlocks every branch in Valedorn. Then I'll read the rest of the board before taking anything.",
+  "inputs": [
+   {
+    "mes": "I pay the clerk 20 gold for Guild registration and give my name.",
+    "typed": "guild.register"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "pay:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained×2 decision.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Registriert · -20 Gold · Gildenrang Novice · Power Rank F · Guild Plate",
+  "ms": 11550
+ },
+ {
+  "step": 12,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "The Low Press job suits me — drive off a slime alive, no kills, 55 gold. Tanners just need their racks held for 8 hours. Taking it.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: Keep them off the drying racks · The Low Press.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status place.updated board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "keep_them_off_the_drying_racks_the_low_press:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · Keep them off the drying racks · The Low Press",
+  "ms": 5810
+ },
+ {
+  "step": 16,
+  "kind": "text",
+  "action": "Bero shoulders his pack and sets off along the tanners' road, unhurried, boots quiet on the packed dirt. Twenty minutes to The Low Press — he means to arrive before the slime does, or at least before it gets comfortable. \"Eight hours of watching racks,\" he mutters. \"Easier money than arguing with my old crew, that's for sure.\" He keeps an eye out for the tanners as he walks, meaning to hear their side of it before he decides where to stand watch.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero shoulders his pack and sets off along the tanners' road, unhurried, boots quiet on the packed dirt. Twenty minutes to The Low Press — he means to arrive before the slime does, or at least before it gets comfortable. \"Eight hours of watching racks,\" he mutters. \"Easier money than arguing with my old crew, that's for sure.\" He keeps an eye out for the tanners as he walks, meaning to hear their ",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved outcome.recorded entity.updated scene.moved place.updated×4 entity.created×3 scene.entered×3 time.advanced scene.tactical×2 fact.asserted×3 delta.rejected quest.detailed×2 knowledge.gained×2 memory.recorded×3 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — River Slime A · MEDIUM The tanners' road ran west out of the city along the race itself — a broad timber channel carrying water down from the higher mills, dark and quick, steaming faintly where the mist burned off it. Carts loaded with bark passed him going the other way. A boy whistled to a dog. Nothing worse than that met him the whole way. The Low Press sat where the vale narrowed: a long, low yard of tanning pits under open sheds, rows of drying racks stood out in the sun, an",
+  "ms": 40086
+ },
+ {
+  "step": 19,
+  "kind": "text",
+  "action": "\"Then we don't guard the river,\" Bero says, nodding toward the flattened streak by the sluice. \"We guard where it feeds. Elgiva — walk me through it. When it comes up, is it warm nights only? Does it ever touch the pits, or just the lower racks? And that sluice gate — does it close, or is there water running through all night? If it slips in along the race, I'd rather stand one night at the gate and see it surface myself than chase foam across your yard for a week.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Then we don't guard the river,\" Bero says, nodding toward the flattened streak by the sluice. \"We guard where it feeds. Elgiva — walk me through it. When it comes up, is it warm nights only? Does it ever touch the pits, or just the lower racks? And that sluice gate — does it close, or is there water running through all night? If it slips in along the race, I'd rather stand one night at the gate a",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted outcome.recorded quest.detailed×4 place.created place.updated fact.asserted×2 time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — River Slime A · MEDIUM Elgiva looked at the slope, then at the race, and worked it through the way a woman does who has spent years reading weather off water. \"Warm nights, aye. It's been warm after dark this past fortnight — that's when it started, that's when it's worst. Cold snap comes, I'd wager it stops.\" She pointed with a scarred hand. \"The pits never see it. They're up on the yard floor, and whatever it is, it keeps to the wet — lower racks, the bark stores along the race ",
+  "ms": 26571
+ },
+ {
+  "step": 20,
+  "kind": "text",
+  "action": "Bero listens all the way through, arms folded, eyes going from the gate to the bark store and back. \"So shutting the water off just moves its dinner. Fair enough — I'd have tried the same.\" He unhooks his thumb from his belt and nods at the wattle shed. \"Then that's my post tonight. Bench, shutter, sight of the bank. I'll be there before dusk, and I'll keep the lantern dark — if it's shy of light, I'd rather know that than teach it to come late.\"\n\nHe glances at the drawknife in the husband's hand, then at the lime-scarred forearms on both of them. \"One more thing, since you two know this yard better than any river does. When it took the bark store — did it leave anything behind? Slime that's been fed on oak bark, on tannin, on lime — does it look any different coming out than going in? Thinner, darker, quicker to burn? And that boot it ate — did anything of your nephew's kick survive in it? A splinter of it, dried out?\" He shrugs. \"I'm not planning to murder the thing in your yard if I don't have to. But if I'm sitting in the dark with a longsword, I'd like to know what it can't stomach before I find out the hard way.\"",
+  "note": "I want to learn the slime's tells and weaknesses from the tanners before the night watch — their trade knowledge (lime, bark, tannin) should matter. Plan: take the wattle shed at dusk, watch first, fight only if needed.",
+  "inputs": [
+   {
+    "mes": "Bero listens all the way through, arms folded, eyes going from the gate to the bark store and back. \"So shutting the water off just moves its dinner. Fair enough — I'd have tried the same.\" He unhooks his thumb from his belt and nods at the wattle shed. \"Then that's my post tonight. Bench, shutter, sight of the bank. I'll be there before dusk, and I'll keep the lantern dark — if it's shy of light,",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"intent.set\",\"goal\":\"keep watch at the wattle shed tonight\",\"to\":\"loc.alderwatch.umland.bell_vale.wattle_shed_past_the_bark_stores\",\"quote\":\"Then that's my post tonight. Bench, shutter, sight of the bank. I'll be there before dusk\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted outcome.recorded quest.detailed×2 fact.asserted memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — River Slime A · MEDIUM The husband turned the drawknife over once more, then stopped pretending he wasn't thinking about the question. \"Metal,\" he said. \"Metal comes through it fine. Our boy's boot had an iron buckle, side of the ankle. Found it two mornings after, sitting in the middle of a slick patch by the rack like a coin dropped in soup. Boot leather gone, buckle untouched. Same with the hobnails out of the heel. Three of them, clean as from a smithy.\" He shrugged. \"It diges",
+  "ms": 29396
+ },
+ {
+  "step": 21,
+  "kind": "text",
+  "action": "\"A fed slime's a sluggish one — that I can use,\" Bero says, pushing off the rail. \"Iron passes through, leather and bark don't. And it's shy of nothing yet, which means tonight I learn its manners before I teach it mine.\" He takes them up on the bread, tears off a heel, and shoulders his pack. \"Keep your nephew clear of the bank after dark. If all goes well, the worst thing in your yard tomorrow is me complaining about the bench.\" He walks back toward the wattle shed to settle in, meaning to rest through the daylight hours and be awake and watchful by the time the sluice gate shadows grow long.",
+  "note": "Got the trade knowledge I wanted: fed slime is slow, iron passes through, it only eats tanned/organic matter. Now I'll rest until dusk via Rasten, then keep watch from the wattle shed for the slime's arrival.",
+  "inputs": [
+   {
+    "mes": "\"A fed slime's a sluggish one — that I can use,\" Bero says, pushing off the rail. \"Iron passes through, leather and bark don't. And it's shy of nothing yet, which means tonight I learn its manners before I teach it mine.\" He takes them up on the bread, tears off a heel, and shoulders his pack. \"Keep your nephew clear of the bank after dark. If all goes well, the worst thing in your yard tomorrow i",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"other\",\"what\":\"takes them up on the bread and tears off a heel\",\"quote\":\"He takes them up on the bread, tears off a heel\"},{\"seq\":2,\"type\":\"go\",\"to\":\"loc.alderwatch.umland.bell_vale.wattle_shed_past_the_bark_stores\",\"relation\":\"enter\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"quote\":\"He walks back toward the wattle shed to settle in\"},{\"seq\":3,\"type\":\"activity\",\"kind\":\"rest\",\"what\":\"resting through the daylight hours\",\"minutes\":null,\"until\":\"evening\",\"learn\":null,\"learn_rank\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"needs\":2,\"quote\":\"meaning to rest through the daylight hours and be awake and watchful by the time the sluice gate shadows grow long\"}]}"
+  ],
+  "cmds": [
+   "activity:refused:needs step 2"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved outcome.recorded quest.detailed×2 delta.rejected memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — River Slime A · MEDIUM ACTION NOT POSSIBLE — \"meaning to rest through the daylight hours and be awake and watchful b\" → activity: needs step 2 Elgiva never made it back up the ladder. She'd turned toward the press floor, gotten three steps, and stopped with the bread knife still in her hand. Her oath was quiet and thoroughly professional. \"Bero.\" She nodded past the racks, down the slope. \"You wanted to see it surface. Don't look so put-out that it's only half past nine.\" Out by t",
+  "ms": 49266
+ },
+ {
+  "step": 25,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is valid: Näher gehen as Nebenaktion, Heavy Slash on River Slime A. Sending the attack now that the approach step is in place.",
+  "inputs": [
+   {
+    "mes": "I move closer to River Slime A, then try Heavy Slash on River Slime A.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun entity.updated encounter.started encounter.updated scene.awareness resource.changed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START R1: Alaric moves closer · Alaric -1 HP Alaric 84/85 HP · MP 60/60 · STA 100/100 — foes: River Slime A 36/36 Every step: the stage, Zugbilanz.",
+  "ms": 13209
+ },
+ {
+  "step": 27,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is valid — ENGAGED with the sluggish fed slime, Heavy Slash queued. Sending the attack; Bero aims for the pale bark-thread in its flank where the body looks thinnest.",
+  "inputs": [
+   {
+    "mes": "I try Heavy Slash on River Slime A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R2: Alaric Heavy Slash -> River Slime A 28 (STA 100->93) · Alaric -1 HP Alaric 83/85 HP · MP 60/60 · STA 93/100 — foes: River Slime A 8/36 Every step: the stage, Zugbilanz.",
+  "ms": 13768
+ },
+ {
+  "step": 29,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I go for River Slime A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed entity.status quest.impossible fact.asserted knowledge.gained×3 xp.changed skill.progress×2 growth.noted career.recorded encounter.ended entity.updated×3 memory.recorded object.created quest.status object.marked outcome.recorded time.advanced",
+  "coin": "",
+  "quest": "keep_them_off_the_drying_racks_the_low_press:active>failed",
+  "reply": "The slime came on in a rolling swell, and Alaric met it with the longsword's full weight behind a single swing. Steel sank deep into the quivering mass, and the thing shuddered, split, and slumped into a slack puddle that gave off a sour reek of riverbed. Corrosive residue stung where it had grazed him already. Across the chamber, Elgiva's hand still hovered near the ladder rail, and the Low Press fell quiet again. [SYSTEM // COMBAT — local round, short commentary] R3: Alaric Basic Attack -> Riv",
+  "ms": 12858
+ },
+ {
+  "step": 30,
+  "kind": "text",
+  "action": "Bero wipes the longsword on the grass outside the puddle's reach, then crouches and scoops the quivering slime gel into a small jar. \"River Slime Gel. Tanners use this, don't they? Elgiva — you were a tanner before you took up squeezing through ladders into old presses. Tell me what this stuff's worth, and why you needed a swordsman to fetch it.\" He holds the jar up to the dim light filtering down into the Low Press, then glances at the dark water-stained machinery around them. \"And while you're at it — what is this place? Somebody's fortune sunk down here, or just somebody's bad luck?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero wipes the longsword on the grass outside the puddle's reach, then crouches and scoops the quivering slime gel into a small jar. \"River Slime Gel. Tanners use this, don't they? Elgiva — you were a tanner before you took up squeezing through ladders into old presses. Tell me what this stuff's worth, and why you needed a swordsman to fetch it.\" He holds the jar up to the dim light filtering down",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected×2 fact.asserted×2 time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe The slime had come up the bank while the bread knife still lay on the rail, and Bero had met it in the ditch with less ceremony than anyone expected — one heavy cut that bit deep into the brown bulk, a second, then a clean thrust, the whole thing lasting the length of a kettle coming to the boil. Its touch had found him twice at the end, a raw stripe across his ",
+  "ms": 47720
+ },
+ {
+  "step": 36,
+  "kind": "text",
+  "action": "Bero pockets the jar and climbs out of the Low Press ditch with the tanners, trading a last look at the dark machinery. \"The racks it is — and the desk can argue over the slime. Walk me back as far as the road and tell me who else has been writing notices around here.\" Then he sets off toward Alderwatch to turn the gel in at the Guild hall.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero pockets the jar and climbs out of the Low Press ditch with the tanners, trading a last look at the dark machinery. \"The racks it is — and the desk can argue over the slime. Walk me back as far as the road and tell me who else has been writing notices around here.\" Then he sets off toward Alderwatch to turn the gel in at the Guild hall.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated×4 scene.moved scene.entered×3 time.advanced resource.changed delta.rejected×2 object.created memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe STA 88 + 3 = 91/100 · travel Warenangebot (5) The tanners walked him up past the bark stores to the cart road, Elgiva in front with her apron still dusted in lime, her husband lagging to look back once at the ditch. \"Notices,\" she said, when he asked. \"The Guild hall gets them all — you've seen the board. The cooper women post when a barrel line goes missing. Th",
+  "ms": 63570
+ },
+ {
+  "step": 38,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Accepting the slime contract on the board, then I'll hand the jar of gel to the clerk and let him settle dead-versus-driven-off.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: A river slime in Alder Vale.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained×3 cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "a_river_slime_in_alder_vale:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · A river slime in Alder Vale",
+  "ms": 9535
+ },
+ {
+  "step": 39,
+  "kind": "text",
+  "action": "Bero sets the stoppered jar on the counter and gives it a little push, so the clerk can see the pale gel shift inside. \"One river slime, out of the drain at the Low Press — the tanners' ditch. Dead, not driven off; it came apart under my sword and I scraped what was worth scraping into this jar. Smell it if you don't believe me. There's a scum line dried on the culvert lip down the cart road too, so if it had kin, I'd like to know before they write a bigger notice. What's the payout, and does the Guild want the gel or is that mine to sell to the tanners for their lime racks?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero sets the stoppered jar on the counter and gives it a little push, so the clerk can see the pale gel shift inside. \"One river slime, out of the drain at the Low Press — the tanners' ditch. Dead, not driven off; it came apart under my sword and I scraped what was worth scraping into this jar. Smell it if you don't believe me. There's a scum line dried on the culvert lip down the cart road too, ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"quest.turn_in\",\"quest\":\"quest.a_river_slime_in_alder_vale\",\"partial\":null,\"quote\":\"One river slime, out of the drain at the Low Press — the tanners' ditch. Dead, not driven off; it came apart under my sword and I scraped what was worth scraping into this jar.\"}]}"
+  ],
+  "cmds": [
+   "quest.turn_in:refused:the engine counts 0 of 1 river slime"
+  ],
+  "roles": "player,plan,narrator,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked cmd.resolved outcome.recorded quest.detailed×2 fact.asserted delta.rejected memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTION NOT POSSIBLE — \"One river slime, out of the drain at the Low Press — the tanners' ditc\" → quest.turn_in: the engine counts 0 of 1 river slime The clerk unstopped the jar, breathed in, and his eyebrows went up a fraction before the stopper went back in. \"Oak and ditch,\" he said. \"Fat on bark, this one. A currier would kiss you for it.\" He set it on the counter between them, unclaimed, and pulled a roll from the shelf behind him instead, unrolling it past months of entries with one finger. ",
+  "ms": 111762
+ },
+ {
+  "step": 41,
+  "kind": "text",
+  "action": "\"Half a mile from whose barrel rack, aye.\" Bero takes the jar back, tucks it away, and shoulders toward the door. \"I'll walk the cart road to the culvert first — dried scum makes a trail if you let it. If the cooperage's beast is sunning itself under their own race, I'll come back with a wetter jar and the right dead this time.\" He pauses at the threshold. \"Keep the tanners' paper warm. Watch racks after, like promised.\" Then he sets out along the cart road for Bell Vale, eyes on the culvert lip where the scum line dried.",
+  "note": "Following the clerk's lead: culvert scum first to track the cooperage slime, then back for the tanners' watch racks. Confirming the queued Bell Vale travel with a bit of roleplay on top.",
+  "inputs": [
+   {
+    "mes": "\"Half a mile from whose barrel rack, aye.\" Bero takes the jar back, tucks it away, and shoulders toward the door. \"I'll walk the cart road to the culvert first — dried scum makes a trail if you let it. If the cooperage's beast is sunning itself under their own race, I'll come back with a wetter jar and the right dead this time.\" He pauses at the threshold. \"Keep the tanners' paper warm. Watch rack",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved time.advanced resource.changed quest.detailed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "STA 91 + 6 = 97/100 · travel \"Paper keeps,\" the clerk said, already reaching for the rolls again. \"It's paper.\" The door let him out into the smell of hot shingles and horse, and the cart road took him west. The morning had warmed while he stood at the counter. The ruts held last night's dew in their shaded halves, and a dung-cart overtook him for the first mile, the carter humming, a boy on the tailboard flicking at flies with a willow switch. At the stone culvert Bero slowed without stopping —",
+  "ms": 37595
+ },
+ {
+  "step": 47,
+  "kind": "text",
+  "action": "Bero leaves the path where it bends and cuts down the meadow slope toward the outfall, boots finding the dry stones above the waterline. Up close the film is exactly what the clerk described and worse — brown, faintly sweet, the cooperage's trouble lying out in the eddy like something asleep. He circles to the gravel bar side, where the ground is firm, draws the longsword, and sets his feet. \"Race water's the cooper's,\" he tells it conversationally. \"You're in the wrong ditch and the right one, and either way you're fouling a man's barrels.\" Then he steps in along the bar and cuts at the thickest fold of the film where it holds its shape in the backwater — a clean, level stroke, no more force than it needs, testing whether the thing fights back or just comes apart.",
+  "note": "",
+  "inputs": [],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [
+   "unsent"
+  ],
+  "unsent": {
+   "notice": ""
+  },
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "STA 91 + 6 = 97/100 · travel \"Paper keeps,\" the clerk said, already reaching for the rolls again. \"It's paper.\" The door let him out into the smell of hot shingles and horse, and the cart road took him west. The morning had warmed while he stood at the counter. The ruts held last night's dew in their shaded halves, and a dung-cart overtook him for the first mile, the carter humming, a boy on the tailboard flicking at flies with a willow switch. At the stone culvert Bero slowed without stopping —",
+  "ms": 9099
+ },
+ {
+  "step": 54,
+  "kind": "text",
+  "action": "Bero leaves the path where it bends and cuts down the meadow slope toward the outfall, boots finding the dry stones above the waterline. Up close the film is exactly what the clerk described and worse — brown, faintly sweet, the cooperage's trouble lying out in the eddy like something asleep. He circles to the gravel bar side, where the ground is firm, draws the longsword, and sets his feet. \"Race water's the cooper's,\" he tells it conversationally. \"You're fouling a man's barrels either way.\" Then he steps in along the bar and cuts at the thickest fold of the film where it holds its shape in the backwater — Basic Attack, a clean level stroke, testing whether the thing fights back or just comes apart.",
+  "note": "The Ziel wählen clicks never opened a picker, so I'm sending the strike as composer text while Basic Attack sits ENGAGED in the Kampf panel — one attempt, then I'll reassess from the result.",
+  "inputs": [
+   {
+    "mes": "Bero leaves the path where it bends and cuts down the meadow slope toward the outfall, boots finding the dry stones above the waterline. Up close the film is exactly what the clerk described and worse — brown, faintly sweet, the cooperage's trouble lying out in the eddy like something asleep. He circles to the gravel bar side, where the ground is firm, draws the longsword, and sets his feet. \"Race",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"move\",\"dir\":\"closer\",\"target\":{\"new\":\"the river slime\"},\"sprint\":null,\"quote\":\"he steps in along the bar\"},{\"seq\":2,\"type\":\"use_skill\",\"skill\":\"warrior.basic_attack\",\"target\":{\"new\":\"the thickest fold of the film\"},\"quote\":\"cuts at the thickest fold of the film where it holds its shape in the backwater — Basic Attack, a clean level stroke\"}],\"unlisted\":[{\"seq\":1,\"kind\":\"creature\",\"name\":\"the river slime\",\"here\":true},{\"seq\":2,\"kind\":\"creature\",\"name\":\"the river slime\",\"here\":true}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"move\",\"dir\":\"closer\",\"target\":null,\"sprint\":null,\"quote\":\"he steps in along the bar\"},{\"seq\":2,\"type\":\"use_skill\",\"skill\":\"warrior.basic_attack\",\"target\":{\"new\":\"the thickest fold of the film in the backwater\"},\"quote\":\"cuts at the thickest fold of the film where it holds its shape in the backwater — Basic Attack, a clean level stroke, testing whether the thing fights back or just comes apart\"}],\"unlisted\":[{\"seq\":2,\"kind\":\"creature\",\"name\":\"the river slime\",\"here\":true}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,plan",
+  "flags": [],
+  "unsent": null,
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // ATTACK — TARGET NEEDED] Alaric's Basic Attack: \"the thickest fold of the film in the backwater\" is not a valid target in the active scene. Nothing was spent or rolled. ACTIVE SCENE — no targetable actor",
+  "ms": 16063
+ },
+ {
+  "step": 55,
+  "kind": "text",
+  "action": "The stroke goes through the fold and comes up empty — the film parts around the blade like wet paper and drifts apart in ragged brown lace, no resistance, no weight, nothing that ever moved on its own. Bero straightens, frowning at the water. Dead scum, then, or at least not the whole beast — whatever the cooperage is paying about, it isn't this skin riding the eddy. He wipes the blade along his sleeve and turns up the race bank, following the straight cut of the channel toward the cooperage side, watching the water and the mud of the banks for anything thicker than scum — tracks, a drag line, a bulge under the surface where the flow should run smooth.",
+  "note": "The eddy holds only dead scum, not the beast — no valid target there, so no more attacks at film. Following the race upstream toward the cooperage to find the actual creature.",
+  "inputs": [
+   {
+    "mes": "The stroke goes through the fold and comes up empty — the film parts around the blade like wet paper and drifts apart in ragged brown lace, no resistance, no weight, nothing that ever moved on its own. Bero straightens, frowning at the water. Dead scum, then, or at least not the whole beast — whatever the cooperage is paying about, it isn't this skin riding the eddy. He wipes the blade along his s",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the cooperage side\"},\"quote\":\"turns up the race bank, following the straight cut of the channel toward the cooperage side\"},{\"seq\":2,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"the water and the mud of the banks for anything thicker than scum — tracks, a drag line, a bulge under the surface\",\"minutes\":null,\"until\":null,\"quote\":\"watching the water and the mud of the banks for anything thicker than scum — tracks, a drag line, a bulge under the surface where the flow should run smooth\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place",
+   "activity:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded cmd.resolved×2 pulse.rolled outcome.recorded place.created scene.moved time.advanced×2 resource.changed entity.created entity.updated quest.detailed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "SEARCH — the water and the mud of the banks for anything thicker than scum — tracks, a dr (no roll) STA 97 + 2 = 99/100 · travel The blade went into its sheath and Bero took the bank at an easy walk, eyes down, reading the mud the way another man might read a page. The race bank told him things within thirty paces. The mud at the water's edge was printed with wader birds and scored by a dog — some terrier's morning, by the size of it — and then, where a willow root made a dry lip over the channe",
+  "ms": 36959
+ },
+ {
+  "step": 57,
+  "kind": "text",
+  "action": "Bero leaves the sword slung and steps onto the plank walk instead, reading the pond the way he read the bank. Three mornings of fouled planking under the barrel shoot — that's where the trouble shows itself, so that's where he looks. He walks the near edge slowly, boots careful on the wet boards, and studies the water beneath the shoot: the slope of the bottom where the light reaches, any place the brown surface sits thicker or moves against the slow outflow of the sluice. He taps a barrel stave against the plank rail, twice, three times — not to wake anything, just to see what the water does with the sound, where ripples run wrong or a shadow eases aside. \"Come up or don't,\" he mutters, \"but I'd like to know the size of you before I'm standing on your lid.\" He's hunting the pond's edge and shallows for the beast itself — the thing that left this morning's smear on the willow root — before he puts steel to anything.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero leaves the sword slung and steps onto the plank walk instead, reading the pond the way he read the bank. Three mornings of fouled planking under the barrel shoot — that's where the trouble shows itself, so that's where he looks. He walks the near edge slowly, boots careful on the wet boards, and studies the water beneath the shoot: the slope of the bottom where the light reaches, any place th",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the plank walk beneath the barrel shoot\"},\"quote\":\"steps onto the plank walk … He walks the near edge slowly, boots careful on the wet boards\"},{\"seq\":2,\"type\":\"use\",\"object\":{\"new\":\"barrel stave\"},\"qty\":null,\"quote\":\"He taps a barrel stave against the plank rail, twice, three times\"},{\"seq\":3,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"the pond's edge and shallows for the river slime that left this morning's smear\",\"minutes\":null,\"until\":null,\"learn\":null,\"learn_rank\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"quote\":\"He's hunting the pond's edge and shallows for the beast itself\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the plank walk beneath the barrel shoot\"},\"quote\":\"steps onto the plank walk instead\"},{\"seq\":2,\"type\":\"use\",\"object\":{\"new\":\"barrel stave\"},\"qty\":null,\"quote\":\"He taps a barrel stave against the plank rail, twice, three times\"},{\"seq\":3,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"the pond's edge and shallows for the river slime that left this morning's smear\",\"minutes\":null,\"until\":null,\"learn\":null,\"learn_rank\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"quote\":\"He's hunting the pond's edge and shallows for the beast itself\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place",
+   "activity:authorized:"
+  ],
+  "roles": "player,plan,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded cmd.resolved×2 outcome.recorded entity.created scene.entered entity.updated×3 scene.position fact.asserted time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — River Slime B · HP 43/43 · ENGAGED HUNT — the pond's edge and shallows for the river slime that left this morning's smear (no roll) The third tap brought the answer. Between the second knock and the third, the pond's brown skin moved — not ripples running wrong, but a slow swell rising under the shadow of the barrel shoot, a broad low hump breaking the surface a spear's length off the planking. It settled. Rose again. The stave's sound ran out over the water and the thing came on ",
+  "ms": 31773
+ },
+ {
+  "step": 60,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is set — Basic Attack aimed at River Slime B, the real beast at the plank seam. Sending the strike.",
+  "inputs": [
+   {
+    "mes": "I go for River Slime B.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started scene.awareness resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START R1: Alaric Basic Attack -> River Slime B 18 (STA 99->94) · Alaric -3 HP Alaric 80/85 HP · MP 60/60 · STA 94/100 — foes: River Slime B 25/43 Every step: the stage, Zugbilanz.",
+  "ms": 17244
+ },
+ {
+  "step": 62,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is confirmed — Basic Attack at River Slime B, round 2. Sending the strike and watching the result before anything else.",
+  "inputs": [
+   {
+    "mes": "I go for River Slime B.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R2: Alaric Basic Attack -> River Slime B 18 (STA 94->89) · Alaric -3 HP Alaric 77/85 HP · MP 60/60 · STA 89/100 — foes: River Slime B 7/43 Every step: the stage, Zugbilanz.",
+  "ms": 14692
+ },
+ {
+  "step": 64,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Slime is at 7 HP — the Basic Attack draft is already loaded, so I'm sending the final strike.",
+  "inputs": [
+   {
+    "mes": "I go for River Slime B.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed entity.status fact.asserted knowledge.gained xp.changed level.up skill.progress growth.noted career.recorded encounter.ended memory.recorded entity.updated object.added outcome.recorded time.advanced object.marked",
+  "coin": "",
+  "quest": "",
+  "reply": "The slime spread along the wharf boards, hungry and glistening, when Alaric's longsword came down through its mass. Steel met the quivering gel and cleared it, the blade driving deep into the pond-soaked planks beneath. The thing shuddered, thinned, and burst apart into a slick of spent fluid that ran streaming between the boards and into the dark water of the settling pond. [SYSTEM // COMBAT — local round, short commentary] R3: Alaric Basic Attack -> River Slime B 7 † (STA 89->84) COMBAT END — ",
+  "ms": 14899
+ },
+ {
+  "step": 125,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Points are committed and the travel draft to the Guild hall is prepared — confirming with Aktion senden to return, report the slime seal, and collect the 30 gold.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Alderwatch.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered time.advanced resource.changed delta.rejected memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "STA 84 + 10 = 94/100 · travel Warenangebot (5) The last of it came apart under the third stroke, a slow shudder through the whole brown mass, and then the brewing-vat slime simply stopped holding itself together — gel thinning into the pond, skin collapsing like a wet sleeve, the drowned apples bobbing up at last to rest against the planks. Its touches had gotten through to him twice, a stinging weariness in the sword arm where the stuff had kissed the armor's edge, and two lumps of pale gel sat",
+  "ms": 50828
+ },
+ {
+  "step": 126,
+  "kind": "text",
+  "action": "\"River slime, and not the vat kind — the settling pond at the cooperage, out the west road in Alder Vale.\" He sets the contract slip on the desk and thumbs it open to the seal. \"Big brown mass, spread across the wharf boards. It'd drowned a barrel of apples and had a go at me twice before it came apart. Third stroke finished it.\" He taps the warm seal. \"Stamped proper, as you can see. Whatever the cooper's paying you folk to keep her pond drinkable — she'll want to know it's done.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"River slime, and not the vat kind — the settling pond at the cooperage, out the west road in Alder Vale.\" He sets the contract slip on the desk and thumbs it open to the seal. \"Big brown mass, spread across the wharf boards. It'd drowned a barrel of apples and had a go at me twice before it came apart. Third stroke finished it.\" He taps the warm seal. \"Stamped proper, as you can see. Whatever the",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"quest.turn_in\",\"quest\":\"quest.a_river_slime_in_alder_vale\",\"partial\":null,\"quote\":\"He sets the contract slip on the desk and thumbs it open to the seal. \\\"Stamped proper, as you can see.\\\"\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"quest.turn_in\",\"quest\":\"quest.a_river_slime_in_alder_vale\",\"partial\":null,\"quote\":\"He sets the contract slip on the desk and thumbs it open to the seal.\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,plan,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected×4 entity.created scene.entered object.created knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 2 lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe The clerk took the slip with two fingers, turned it toward the light and studied the seal the way a man reads a signature he half suspects. His spectacles came down another notch. \"Cooperage settling pond.\" The wax stylus came off his ear and went to work on the roll beside him, a small dry scratching in the lamp-warm quiet. \"Third stroke. You keep count, then.",
+  "ms": 68518
+ },
+ {
+  "step": 127,
+  "kind": "text",
+  "action": "\"Paper's never done, but the day is young and my sleeve is drying.\" He sweeps the thirty gold into his pouch, one ring at a time out of respect for the clerk's counting. \"The tanners' watch keeps till morning, so the afternoon's mine. What's on the board today that nobody's taken? I've a soft spot for the work nobody hires — the notice that's been curling at the corner since last market day. Point me at the ugly ones.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Paper's never done, but the day is young and my sleeve is drying.\" He sweeps the thirty gold into his pouch, one ring at a time out of respect for the clerk's counting. \"The tanners' watch keeps till morning, so the afternoon's mine. What's on the board today that nobody's taken? I've a soft spot for the work nobody hires — the notice that's been curling at the corner since last market day. Point",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded quest.detailed×3 delta.rejected memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The clerk's stylus stopped mid-sort. He gave Bero a look over the spectacles — not the rank-checking look the departing men had used, but the older sort, a man taking the measure of a question he doesn't get every day. \"Ugly ones.\" He said it like a word from another language. Then he pushed back from the desk and came around it, and led the way along the wall to the board itself — a broad rack of slips and notices, most of it trim and current, one corner gone brown and curling exactly as advert",
+  "ms": 62096
+ },
+ {
+  "step": 130,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Taking the catacombs posting — the ugly one, dark and close, and it pays proper. Level 1 of Old Crown before the tanners' watch comes due.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: Clear Old Crown Catacombs, level 1.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained×2 cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "clear_old_crown_catacombs_level_1:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · Clear Old Crown Catacombs, level 1",
+  "ms": 23471
+ },
+ {
+  "step": 131,
+  "kind": "hud",
+  "action": "A river slime in Alder Vale · 30 Gold · 115 XP",
+  "note": "Before the catacombs, the slime contract still shows as ready to turn in — closing it out properly so the board and my pouch agree with each other.",
+  "inputs": [
+   {
+    "mes": "I hand in the contract: A river slime in Alder Vale.",
+    "typed": "quest.turn_in"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.turn_in:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked coin.changed transaction.completed xp.changed quest.status fact.asserted knowledge.gained×2 cmd.resolved pulse.rolled object.marked outcome.recorded",
+  "coin": "30 Guild payout: A river slime in Alder Vale",
+  "quest": "a_river_slime_in_alder_vale:active>completed",
+  "reply": "[SYSTEM // GILDE] Abgegeben · A river slime in Alder Vale · 30 Gold · 115 XP",
+  "ms": 32091
+ },
+ {
+  "step": 173,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the queued quiet arrival at the catacombs gate — scout the entrance first, then decide how loud to make this.",
+  "inputs": [
+   {
+    "mes": "I head for the gate of Old Crown Catacombs.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled intent.set cmd.resolved outcome.recorded entity.updated scene.moved×2 time.advanced resource.changed feature.set entity.created×3 scene.entered×3 scene.tactical×3 fact.asserted×3 delta.rejected×3 knowledge.gained×3 memory.recorded×4 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "STA 94 + 1 = 95/100 · travel The west road out of Alderwatch ran past the watchtower and on between orchard and hedgerow, the morning's warmth settling into the dust, and for the first quarter mile it was the same road he had come in on, only going the other way. Then the road stopped being a road. An old elm, dead at the crown and rotten at the root, had come down across the lane in the night — the whole of it, a trunk thicker than a cart, and it had taken a length of the drystone wall with it ",
+  "ms": 57496
+ },
+ {
+  "step": 174,
+  "kind": "text",
+  "action": "Bero reins in and swings down, glad enough of an excuse to stand on ground that isn't moving under a horse. \"Hour's an hour,\" he says, looping the reins over a fencepost and ambling toward the tree. \"And I've a contract waiting at the end of this road, but a man who fights dead things for coin can hardly complain about wrestling one dead elm.\" He looks over the bind in the cut, then at the younger one. \"Your friend's right about the wedge — I've split enough firewood to know a bound saw when I hear one. Hand me the axe and I'll drive one in while you two take a breather and tell me where a fellow crosses the ford toward the old Crown catacombs. Barlow's paddock kind enough today, or is that a coin question?\" He holds out a hand for the tool, easy, not pushing. \"Name's Bero. Don't mind the sword — it's mostly for things uglier than trees.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero reins in and swings down, glad enough of an excuse to stand on ground that isn't moving under a horse. \"Hour's an hour,\" he says, looping the reins over a fencepost and ambling toward the tree. \"And I've a contract waiting at the end of this road, but a man who fights dead things for coin can hardly complain about wrestling one dead elm.\" He looks over the bind in the cut, then at the younger",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the fallen elm\"},\"relation\":\"reach\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"quote\":\"ambling toward the tree\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place"
+  ],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe The axe came out of the sawdust pile where it had been driven for the purpose, and Sawyer put the handle across Bero's palm without ceremony. \"Bero. I'd have taken you for a fighting man anyway — nobody else walks up to a bind like he's sorry for it.\" A jerk of the chin at the cut. \"Two strikes in, same line as the saw. And don't mind Wystan. He knows wedges. He ju",
+  "ms": 102697
+ },
+ {
+  "step": 176,
+  "kind": "text",
+  "action": "Bero gives the axe back across the same palm it came to, handle first, sawdust and all. \"Much obliged for the directions — and for trusting a stranger with your edge. I'll bring the axe-lore back this way someday.\" He tips two fingers to Wystan on the way past. \"And if the horse balks at the ford, I'll think of you arguing with that saw and find my patience.\" To Barlow's folded arm he offers a small bow, half a joke and half not: \"Gate shut behind me, herdman's word on it.\" Then he swings up, gathers the reins off the fencepost, and walks the horse through Barlow's gate onto the paddock path, letting the animal take the long grass at its own pace while the sound of the saw resumes behind him — shorter an hour, as promised.",
+  "note": "Filling the ST field with the farewells and ride-out; next step is Aktion senden to confirm the queued quiet arrival and continue toward the catacombs.",
+  "inputs": [
+   {
+    "mes": "Bero gives the axe back across the same palm it came to, handle first, sawdust and all. \"Much obliged for the directions — and for trusting a stranger with your edge. I'll bring the axe-lore back this way someday.\" He tips two fingers to Wystan on the way past. \"And if the horse balks at the ford, I'll think of you arguing with that saw and find my patience.\" To Barlow's folded arm he offers a sma",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.established cmd.resolved outcome.recorded entity.updated×6 scene.moved place.updated×2 intent.set time.advanced resource.changed delta.rejected×2 entity.created×2 scene.entered×2 scene.tactical fact.asserted object.created dungeon.booked knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Horse A · HP 61/61 · MEDIUM WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe STA 95 + 2 = 97/100 · travel SYSTEM — DUNGEON GATE · Old Crown Catacombs Status: OPEN · Inside: 0/6 · His party: 1 · Cycle 1: renews in 2d 23h Known levels: level 1: Rank F · level 2: Rank E Access: anyone · Fee: none ENTER DUNGEON? — he goes in when he says so (this card books nothing) The paddock path ran down thr",
+  "ms": 92090
+ },
+ {
+  "step": 177,
+  "kind": "text",
+  "action": "Bero swings down and leaves the horse to investigate the post at his own pace, which the animal does with the air of one grading the accommodations. \"Bero,\" he says, touching two fingers to the Guild plate. \"Put me down for the cull, then — one head, one sword, no company expected back by dark but me.\" He glances at the little iron gate, freshly hasped, and at the stair breathing cold behind it. \"Before you lock the daylight out behind me — what's below the second landing that you'd rather I leave be? Dead that walk, or dead that mind their own? I ask because the difference changes how quietly I step.\" He unhitches a water skin and takes a pull while he waits, unhurried. \"And if I bring word of anything odd down there, who do I tell — you, or the temple?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero swings down and leaves the horse to investigate the post at his own pace, which the animal does with the air of one grading the accommodations. \"Bero,\" he says, touching two fingers to the Guild plate. \"Put me down for the cull, then — one head, one sword, no company expected back by dark but me.\" He glances at the little iron gate, freshly hasped, and at the stair breathing cold behind it. \"",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": [{\"seq\": 1, \"type\": \"use\", \"object\": {\"new\": \"water skin\", \"kind\": \"object\", \"name\": \"water skin\", \"here\": true}, \"qty\": null, \"quote\": \"He unhitches a water skin and takes a pull\"}]}",
+   "{\"commands\": [{\"seq\": 1, \"type\": \"use\", \"object\": {\"new\": \"water skin\"}, \"qty\": null, \"unlisted\": {\"kind\": \"object\", \"name\": \"water skin\", \"here\": true}, \"quote\": \"He unhitches a water skin and takes a pull\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,plan,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe The older warden took her time answering, which suited the stair — it wasn't going anywhere, and neither was the cold coming up it. \"Both, and worse,\" she said. \"The upper dead walk, but they mind nothing but their own bones — you'll hear them before they're trouble, most days. Below the second landing the galleries run older, and older means the temple's business,",
+  "ms": 128283
+ },
+ {
+  "step": 179,
+  "kind": "text",
+  "action": "Bero caps the water skin and hangs it back on his belt. \"Three's a bad day, more is a run — I'll keep the count like it's coin.\" He touches two fingers to the slate-marked roll, then to the little iron gate as he lifts it, and steps over the threshold onto the first worn step without letting his heel ring on the stone. The cold comes up to meet him like a held breath; he lets the dark take his shoulders and goes down quietly, one hand on the wall, ears open for the sound of anything that minds its own bones.",
+  "note": "Confirming the queued Schleichen — slipping through the gate and down the stair quietly to scout the upper galleries before anything knows I'm here.",
+  "inputs": [
+   {
+    "mes": "Bero caps the water skin and hangs it back on his belt. \"Three's a bad day, more is a run — I'll keep the count like it's coin.\" He touches two fingers to the slate-marked roll, then to the little iron gate as he lifts it, and steps over the threshold onto the first worn step without letting his heel ring on the stone. The cold comes up to meet him like a held breath; he lets the dark take his sho",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"on\"},\"manner\":{\"kind\":\"stealth\",\"scope\":\"action\"},\"quote\":\"steps over the threshold onto the first worn step without letting his heel ring on the stone ... he lets the dark take his shoulders and goes down quietly, one hand on the wall, ears open for the sound of anything that minds its own bones\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.ahead cmd.resolved outcome.recorded place.created link.set entity.updated×14 scene.moved place.updated dungeon.part time.advanced resource.changed thread.set entity.created×3 scene.entered×3 dungeon.slot dungeon.booked scene.concealed scene.awareness×3 check.recorded memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. ACTIVE SCENE — Restless Skeleton A · HP 42/42 · MEDIUM ACTIVE SCENE — Restless Skeleton B · HP 36/36 · MEDIUM ACTIVE SCENE — Restless Skeleton C · HP 54/54 · MEDIUM STA 97 + 2 = 99/100 · travel CHECK — Stealth (AGI 5) vs Detection of old_crown_catacombs_c1_l1_e1 1 (PER 5): 50% · d100 40 → SUCCESS ENTERED — Old Crown Catacombs, Level 1 · Rank F The stair took the daylight ",
+  "ms": 77784
+ },
+ {
+  "step": 184,
+  "kind": "text",
+  "action": "He gives the dark what it asked for — a step, then another, weight on the crowns of the stairs, the longsword coming free of his shoulder without a whisper of the scabbard's mouth. Three dry rustlings in the gallery ahead, patient as beetles in a wall. Bero picks the biggest of them, closes the last few feet like a man crossing a creaking floor in someone else's house, and puts his whole shoulder into the first cut.",
+  "note": "Sending the draft: close to ENGAGED with Skeleton C, Heavy Slash queued for the moment I'm in reach.",
+  "inputs": [
+   {
+    "mes": "He gives the dark what it asked for — a step, then another, weight on the crowns of the stairs, the longsword coming free of his shoulder without a whisper of the scabbard's mouth. Three dry rustlings in the gallery ahead, patient as beetles in a wall. Bero picks the biggest of them, closes the last few feet like a man crossing a creaking floor in someone else's house, and puts his whole shoulder ",
+    "typed": "phase"
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"move\",\"dir\":\"closer\",\"target\":\"mon.old_crown_catacombs_c1_l1_e1_3\",\"sprint\":null,\"quote\":\"closes the last few feet like a man crossing a creaking floor in someone else's house\"},{\"seq\":2,\"type\":\"use_skill\",\"skill\":\"warrior.heavy_slash\",\"target\":\"mon.old_crown_catacombs_c1_l1_e1_3\",\"quote\":\"puts his whole shoulder into the first cut\"}],\"hud_binding\":{\"id\":\"e105e829-5388-40f9-8075-87a7bc027329\",\"decision\":\"use\",\"seqs\":[1,2]}}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun scene.position outcome.recorded scene.awareness×3 extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. APPROACH — the old_crown_catacombs_c1_l1_e1 3: MEDIUM → SHORT. No fight started. ATTACK NOT MADE — Restless Skeleton C was at MEDIUM; his step brings him to SHORT; Heavy Slash reaches ENGAGED at most (1 more band to close: another step closer or a sprint first). Nothing spent, nothing rolled. The step landed on the crown of a stair, and the gallery took it without complai",
+  "ms": 89745
+ },
+ {
+  "step": 188,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I move closer.",
+    "typed": "move"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "move:resolved:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted scene.position×3 cmd.resolved outcome.recorded scene.awareness×3 memory.recorded extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. MOVED — Restless Skeleton A MEDIUM → SHORT · Restless Skeleton B MEDIUM → SHORT · Restless Skeleton C SHORT → ENGAGED The last stride took him off the stair and onto the gallery floor, and the floor told him what the dark hadn't: bone-dust, sifted fine under his boot, the accumulated quiet of years. The biggest of the diggers stood in reach now — close enough that he coul",
+  "ms": 56741
+ },
+ {
+  "step": 190,
+  "kind": "text",
+  "action": "No warning, no challenge — the dead got none from him. Bero lets the weight of the longsword carry the cut through the big digger's bent spine, one clean two-handed stroke while its skull is still aimed at the floor.",
+  "note": "Draft is complete — Heavy Slash on Skeleton C at ENGAGED. Sending it with the swing itself as the roleplay line.",
+  "inputs": [],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [
+   "unsent"
+  ],
+  "unsent": {
+   "notice": ""
+  },
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. MOVED — Restless Skeleton A MEDIUM → SHORT · Restless Skeleton B MEDIUM → SHORT · Restless Skeleton C SHORT → ENGAGED The last stride took him off the stair and onto the gallery floor, and the floor told him what the dark hadn't: bone-dust, sifted fine under his boot, the accumulated quiet of years. The biggest of the diggers stood in reach now — close enough that he coul",
+  "ms": 16056
+ },
+ {
+  "step": 192,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft now shows Heavy Slash → Restless Skeleton C at ENGAGED with the target set. Sending the strike — one clean cut into the big digger while it's still bent over its work.",
+  "inputs": [
+   {
+    "mes": "No warning, no challenge — the dead got none from him. Bero lets the weight of the longsword carry the cut through the big digger's bent spine, one clean two-handed stroke while its skull is still aimed at the floor.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"use_skill\",\"skill\":\"warrior.heavy_slash\",\"target\":\"mon.old_crown_catacombs_c1_l1_e1_3\",\"quote\":\"Bero lets the weight of the longsword carry the cut through the big digger's bent spine, one clean two-handed stroke while its skull is still aimed at the floor.\"}],\"hud_binding\":{\"id\":\"2ba601cb-ed7a-44a6-b5cb-a4932ea531e6\",\"decision\":\"use\",\"seqs\":[1]}}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun encounter.started scene.awareness×3 resource.changed×2 outcome.recorded delta.rejected extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. COMBAT — target awareness: unaware -> true Ambush (Opening Action: guaranteed Critical Hit ×1.5); Restless Skeleton A, Restless Skeleton B join the fight, alerted by it Initiative: Restless Skeleton C 10 · Restless Skeleton A 9 · Restless Skeleton B 8 · Alaric 7 → Turn order: Restless Skeleton C › Restless Skeleton A › Restless Skeleton B › Alaric — Opening Action (Ambush",
+  "ms": 67552
+ },
+ {
+  "step": 195,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is set: Heavy Slash → Skeleton C at 17 HP kills it outright. Sending the strike — finish the big digger before the other two close in.",
+  "inputs": [
+   {
+    "mes": "I try Heavy Slash on Restless Skeleton C.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 entity.status fact.asserted knowledge.gained×3 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R1: Alaric Heavy Slash -> Restless Skeleton C 17 † (STA 92->85) R2: Alaric -12 HP Alaric 52/90 HP · MP 60/60 · STA 85/100 — foes: Restless Skeleton A 42/42, Restless Skeleton B 36/36 Every step: the stage, Zugbilanz.",
+  "ms": 37615
+ },
+ {
+  "step": 198,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is ready: Heavy Slash → B at 36 HP. Sending it — drop the smaller one before A wears me down.",
+  "inputs": [
+   {
+    "mes": "I try Heavy Slash on Restless Skeleton B.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R2: Alaric Heavy Slash -> Restless Skeleton B 27 (STA 85->78) R3: Alaric -11 HP Alaric 41/90 HP · MP 60/60 · STA 78/100 — foes: Restless Skeleton A 42/42, Restless Skeleton B 9/36 Every step: the stage, Zugbilanz.",
+  "ms": 29300
+ },
+ {
+  "step": 201,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is ready: Heavy Slash → Skeleton B at 9 HP finishes it. Sending the strike.",
+  "inputs": [
+   {
+    "mes": "I try Heavy Slash on Restless Skeleton B.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 entity.status fact.asserted knowledge.gained×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "Alaric's blade came around in a heavy arc, shearing through the skeleton beyond the wounded one. Bones burst apart in the dark, clattering down among the old dead. No sooner had the strike landed than the skeleton at his left lunged, its bony fist raking across him—a glancing touch, cold and hard, but only that. [SYSTEM // COMBAT — local round, short commentary] R3: Alaric Heavy Slash -> Restless Skeleton B 9 † (STA 78->71) R4: Alaric -7 HP Alaric 34/90 HP · MP 60/60 · STA 71/100 — foes: Restles",
+  "ms": 33267
+ },
+ {
+  "step": 204,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is set: Heavy Slash into the last skeleton at 42 HP. Sending it and checking the result before my next move.",
+  "inputs": [
+   {
+    "mes": "I try Heavy Slash on Restless Skeleton A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R4: Alaric Heavy Slash -> Restless Skeleton A 27 (STA 71->64) R5: Alaric -7 HP Alaric 27/90 HP · MP 60/60 · STA 64/100 — foes: Restless Skeleton A 15/42 Every step: the stage, Zugbilanz.",
+  "ms": 27135
+ },
+ {
+  "step": 207,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is set: Heavy Slash into the last skeleton at 15 HP should finish it. Sending the strike.",
+  "inputs": [
+   {
+    "mes": "I try Heavy Slash on Restless Skeleton A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed entity.status fact.asserted knowledge.gained xp.changed level.up×2 skill.progress growth.evidence growth.noted career.recorded encounter.ended memory.recorded entity.updated×3 object.created×2 outcome.recorded time.advanced dungeon.booked",
+  "coin": "",
+  "quest": "",
+  "reply": "The skeleton at his left had come within reach of his steel, and Alaric gave it no second chance. The longsword fell with all the weight his wounded frame could muster, and the blow carried clean through—skull, shoulders, spine—driving the thing down into the dust of the gallery floor. Then silence again, save for his own ragged breathing. Three lay still among the catacombs' older dead. [SYSTEM // COMBAT — local round, short commentary] R5: Alaric Heavy Slash -> Restless Skeleton A 15 † (STA 64",
+  "ms": 29006
+ },
+ {
+  "step": 224,
+  "kind": "hud",
+  "action": "Punkte verteilen",
+  "note": "Draft is complete — 0/15 free, AGI 8, PER 6, WIL 8 as planned. Confirming the allocation with Punkte verteilen.",
+  "inputs": [
+   {
+    "mes": "#assign STR 4 VIT 4 AGI 3 PER 1 WIL 3",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "stat.assigned×5",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // ASSIGN] STR +4 -> 10 VIT +4 -> 10 AGI +3 -> 8 PER +1 -> 6 WIL +3 -> 8 Free Stat Points left: 0 (current HP/MP/STA are not refilled) World — Day 1, 12:55 · Valedorn Crown · Old Crown Catacombs · part 1 of level 1 · Dungeon level 1",
+  "ms": 20986
+ },
+ {
+  "step": 227,
+  "kind": "hud",
+  "action": "Rast beginnen",
+  "note": "Duration is already set to 'Bis zum Morgen (08:00)' — the full night's rest my bloodied state needs. Starting the rest now.",
+  "inputs": [
+   {
+    "mes": "#rest until morning",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "activity:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled time.advanced resource.changed×3 cmd.resolved dungeon.booked outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // REST] Rast bis zum Morgen (1145 Minuten) · jetzt Tag 2, 08:00 · erholt: HP 27→120/120, MP 60→72/72, STA 57→100/100 World — Day 2, 08:00 · Valedorn Crown · Old Crown Catacombs · part 1 of level 1 · Dungeon level 1",
+  "ms": 18317
+ },
+ {
+  "step": 229,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Rest complete at 120/120 — confirming the prepared move into the unexplored part 2 of the catacombs.",
+  "inputs": [
+   {
+    "mes": "I press on into the unexplored part 2 of level 1.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.ahead cmd.resolved outcome.recorded place.created link.set scene.moved place.updated dungeon.part time.advanced delta.rejected quest.detailed thread.set×2 dungeon.booked memory.recorded extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The last of the three came apart under the fifth stroke, and then the gallery held only him and his own breathing. He'd counted it like coin, as he'd promised — five Heavy Slashes, two dozen small bone-blows across his ribs and shoulders — and when the wreck of the third skeleton finally quit moving, he stood a while among the drifted bones of all three, bleeding through the strap seams, and then climbed back up into the grey morning light of the chapel yard. The night he spent by a low fire amo",
+  "ms": 79948
+ },
+ {
+  "step": 232,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the prepared move: sneaking quietly into part 3 to find out who's sweeping the catacombs — a warden's tally and a broom's pace suggest a person, and I'd rather meet them before they meet me.",
+  "inputs": [
+   {
+    "mes": "I press on into the unexplored part 3 of level 1, keeping out of sight.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.ahead cmd.resolved outcome.recorded place.created link.set scene.moved place.updated dungeon.part time.advanced entity.created scene.entered entity.updated×3 dungeon.slot scene.position scene.awareness×2 thread.set dungeon.booked scene.concealed check.recorded memory.recorded extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Skeletal Gravekeeper A · HP 36/36 · MEDIUM CHECK — Stealth (AGI 8) vs Detection of stands straight as a sexton, raking bone (PER 5): 61.54% · d100 15 → SUCCESS The swept lane ran ahead of him through the far arch, and he followed it the way a man follows a path he doesn't trust — weight on the outside of each boot, the sword drawn and carried low so the blade couldn't knock stone. Part 2 he crossed at its wall side, out of the open middle, past the burial drawers and the warden's ",
+  "ms": 53846
+ },
+ {
+  "step": 233,
+  "kind": "text",
+  "action": "He lets the breath go slow, then steps out of the arch's shadow into the edge of the daylight shaft — sword lowered, not sheathed, but pointing at the floor. Twenty paces is too far to shout across, so he walks the swept lane, boots deliberate on the clean stone, and stops where the thing can see him without turning its skull from the rake. \"Easy now,\" he says, the way you'd greet a man at a plow. \"Not here for the shelving.\" He nods at the ranked bones, the wire-tied bundles, the chalk tally two chambers back. \"Wardens pay for the digging out, not the dusting — so who set you to this, friend? And who's the library for?\" He keeps his weight settled, watching the rake: if it lifts toward him instead of the drift, that's his answer about what kind of mind is behind the bone.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "He lets the breath go slow, then steps out of the arch's shadow into the edge of the daylight shaft — sword lowered, not sheathed, but pointing at the floor. Twenty paces is too far to shout across, so he walks the swept lane, boots deliberate on the clean stone, and stops where the thing can see him without turning its skull from the rake. \"Easy now,\" he says, the way you'd greet a man at a plow.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the skeletal gravekeeper\"},\"quote\":\"he walks the swept lane, boots deliberate on the clean stone, and stops where the thing can see him without turning its skull from the rake\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted outcome.recorded scene.awareness delta.rejected×2 thread.set memory.recorded×2 extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The rake stopped mid-stroke. Not the startled halt of a thing caught — a workman's pause, the way a man in a field stops when a shadow crosses his furrow. The skull came up by degrees, jaw hanging at rest, and the sockets fixed on him with nothing in them but the daylight shaft and, behind that, something older that used them anyway. It looked at him the way a toll-keeper looks at a traveler: measuring, unhurried, no anger in it. The rake stayed down. That was his answer, and he could see the tr",
+  "ms": 80162
+ },
+ {
+  "step": 234,
+  "kind": "text",
+  "action": "He doesn't leave. Going back feels like answering a question nobody asked — and the wave-off pointed down the lane he came by, not at the dark arch, and that difference is worth something. So he stays at the edge of the swept floor, plants the sword point-down between his boots like a walking stick, and does the thing he's found works on mules, militiamen and foremen alike: he copies the work. Lifts one hand, drags it slow through the air — out, and back — the same stroke the bone fingers make. Then he points at the windrow the rake has gathered, and spreads his empty palm. *Give me a second rake and I'll work the far side,* the gesture says. *You'll be done before the light moves.* He doesn't cross the line of clean stone. While the sockets swing to him and away, he tips his chin past the shelves, toward the cold arch and its smell of dead flowers. \"Someone important back there?\" he asks, quiet, more to keep the thing's rhythm company than expecting words. \"That's whose floor this is, I'd guess.\"",
+  "note": "Bero tries the oldest trick there is — offer to share the work. Copying the stroke, asking after the cold arch; not crossing the swept line while the sentry-tick keeps counting him.",
+  "inputs": [
+   {
+    "mes": "He doesn't leave. Going back feels like answering a question nobody asked — and the wave-off pointed down the lane he came by, not at the dark arch, and that difference is worth something. So he stays at the edge of the swept floor, plants the sword point-down between his boots like a walking stick, and does the thing he's found works on mules, militiamen and foremen alike: he copies the work. Lif",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted outcome.recorded fact.asserted×2 thread.set×2 time.advanced dungeon.booked memory.recorded extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The mimicry landed the way a spoken word lands in a quiet room. The rake stopped. The skull came round and held on him through the whole slow drag of his hand — out, and back — and then the bone fingers made the same shape in answer, deliberate, the way a man repeats a stranger's word to be sure he heard it right. It thought about the offer longer than anything dead should need to think. The sockets went from his empty palm to the windrow and back. Then it lifted the rake clear of the dust, turn",
+  "ms": 109097
+ },
+ {
+  "step": 235,
+  "kind": "text",
+  "action": "Bero answers the sign the only way that seems right: he lifts three fingers of his own and lays them flat against his breastbone, the same place the bone fingers chose, and bows his head toward the cold arch — the way you'd doff your hat passing a funeral cart, quick and honest. \"Three, and a circle,\" he says quietly. \"I'd have liked to have met them, I think. Whoever they were, they keep good people — even the dead kind.\" Then he digs a copper from his pouch and sets it down carefully at the very edge of the swept floor, on the dusty side of the line, not an inch onto the clean stone. Payment for the passage, or an offering to the three — the gravekeeper can read it however it likes. \"For the work,\" he tells it. \"Mine's the easier half, walking out.\" And he means to go out the way it pointed: he draws the sword the rest of the way and slides it home into the sheath, slow enough that the sockets can watch him do it, then backs down the swept lane toward part 2 with his hands loose and open, boots finding the dust rather than the clean stone, letting the sentry-tick count him all the way gone. Whatever lies past that arch, it has a keeper, and Bero's quarrel isn't with it — not today. If the level's to be cleared, there'll be another way around, or a time when the rake rests.",
+  "note": "Honoring the gravekeeper's charge — salute to the three, a coin at the line's edge, and a peaceful withdrawal toward part 2 rather than forcing the cold arch. I'll look for another route to finish the job.",
+  "inputs": [
+   {
+    "mes": "Bero answers the sign the only way that seems right: he lifts three fingers of his own and lays them flat against his breastbone, the same place the bone fingers chose, and bows his head toward the cold arch — the way you'd doff your hat passing a funeral cart, quick and honest. \"Three, and a circle,\" he says quietly. \"I'd have liked to have met them, I think. Whoever they were, they keep good peo",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"pay\",\"to\":\"mon.old_crown_catacombs_c1_l1_e2\",\"gold\":null,\"for\":\"the work — payment for the passage, or an offering to the three\",\"quote\":\"he digs a copper from his pouch and sets it down carefully at the very edge of the swept floor, on the dusty side of the line ... \\\"For the work,\\\" he tells it\"},{\"seq\":2,\"type\":\"go\",\"to\":\"loc.old_crown_catacombs.l1_s2\",\"relation\":null,\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"needs\":1,\"quote\":\"backs down the swept lane toward part 2\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"pay\",\"to\":\"mon.old_crown_catacombs_c1_l1_e2\",\"gold\":null,\"for\":\"the work — payment for the passage, or an offering to the three\",\"quote\":\"he digs a copper from his pouch and sets it down carefully at the very edge of the swept floor, on the dusty side of the line, not an inch onto the clean stone. Payment for the passage, or an offering to the three — the gravekeeper can read it however it likes. \\\"For the work,\\\" he tells it\"},{\"seq\":2,\"type\":\"go\",\"to\":\"loc.old_crown_catacombs.l1_s2\",\"relation\":null,\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"needs\":1,\"quote\":\"backs down the swept lane toward part 2 with his hands loose and open\"}]}"
+  ],
+  "cmds": [
+   "go:refused:needs step 1"
+  ],
+  "roles": "player,plan,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved outcome.recorded fact.asserted thread.set memory.recorded×2 time.advanced dungeon.booked extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTION NOT POSSIBLE — \"backs down the swept lane toward part 2 with his hands loose and open\" → go: needs step 1 The bow held the gravekeeper's attention longer than the words did. Three of his own fingers flat against his own breastbone, the nod toward the cold arch — it watched all of it, sockets steady, and when he straightened the skull tilted a slow inch, the way a man tips his head at a phrase in a foreign tongue that he almost knows. Then it saw the copper. His hand had come out of the po",
+  "ms": 98633
+ },
+ {
+  "step": 237,
+  "kind": "hud",
+  "action": "Aktion senden =He leaves the copper unspent, tucks it back in his pouch, and withdraws down the swept lane the way the gravekeeper pointed — slow, open hands, boots in the dust, one last nod to the rake before the arch takes him. Part 2, then, and the long way round to whatever the job actually needs cleared.",
+  "note": "Confirming the prepared withdrawal to part 2 with a small roleplay line — honoring the keeper's peace and looking for another route to finish the level.",
+  "inputs": [
+   {
+    "mes": "I head for the part 2 of level 1.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved outcome.recorded entity.updated scene.moved time.advanced delta.rejected×2 thread.set dungeon.booked memory.recorded extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The gravekeeper let him go the way it had let him come — with the rake. He backed down the swept lane with his hands open and the copper still in one, and the sockets swung to him and away with each stroke, the sentry-tick counting him out of the work-chamber, out from under the daylight shaft, through the arch into part 2's darker stone. Not once did the rhythm break. The last sound the gallery gave him was the hiss of tines through bone-dust, and then the old chapel air swallowed even that. In",
+  "ms": 67637
+ },
+ {
+  "step": 248,
+  "kind": "text",
+  "action": "Bero gives the chalk mark a last look — three strokes and a circle, the same sign the gravekeeper laid against its own breastbone — and leaves it exactly as the wardens wrote it. Then he turns for the stair at the chamber's far end, boots finding the edges of the old steps where they won't ring, sword hilt settled and hands loose. If the way up runs through part 1, he'll take it quiet: no lantern, no humming, nothing the dark can count but his own breathing. Whatever the temple wardens of Alderwatch make of three-and-a-circle, they'll hear it from him straight — and maybe they'll know what lies past the keeper's floor, or who the three were that a dead man still keeps manners for. He climbs slow, listening more than looking, letting the stair tell him what the atlas wouldn't.",
+  "note": "Travel draft to part 1 is already set with Leise gehen — adding the roleplay of taking the stair up quietly, then I'll send the action.",
+  "inputs": [
+   {
+    "mes": "Bero gives the chalk mark a last look — three strokes and a circle, the same sign the gravekeeper laid against its own breastbone — and leaves it exactly as the wardens wrote it. Then he turns for the stair at the chamber's far end, boots finding the edges of the old steps where they won't ring, sword hilt settled and hands loose. If the way up runs through part 1, he'll take it quiet: no lantern,",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved time.advanced dungeon.booked memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The stair took him up in half-light, and the dark took his measure as he took its. He climbed on the edges of the steps where old stone had worn to a rounded lip, and the cold came down to meet him in layers — the deep chill of part 2 first, then something less settled, damper, the breath of a place that touched the open air. His sword stayed sheathed. His hands stayed loose. The only sound he made was the small one of his own breathing, and the only sound the stair made was none. Below and behi",
+  "ms": 48553
+ },
+ {
+  "step": 250,
+  "kind": "text",
+  "action": "Bero takes the last few steps like a man re-entering his own house after a long road — unhurried, but wanting the door. At the top he pauses once in the seep of morning light, letting the grey thread touch his face, then climbs out into the chapel proper and its ordinary sounds: cart on the road, bird in the churchyard grass. He dusts the catacomb grit from his boots at the threshold — the wardens' floor, not his to foul — and stands a moment letting his eyes adjust from the dark. Then he goes looking for the temple wardens of Alderwatch, or whoever keeps this chapel. He means to tell it plain: the gravekeeper sweeping its floor, the rake's rhythm, the copper left where the dead wanted it, and the sign it made at the end — three fingers, and a circle drawn round them, laid against its own breastbone. Three-and-a-circle, the same as the chalk in part 2. He'll ask what the wardens meant by it, and who the three were that a dead man still keeps manners for — and whether whatever lies past the keeper's floor, behind the dark arch, is theirs to open or his.",
+  "note": "Travel draft with Leise gehen is set — sending it with roleplay of emerging into the chapel and seeking the wardens to tell them about the gravekeeper and the three-and-a-circle sign.",
+  "inputs": [
+   {
+    "mes": "Bero takes the last few steps like a man re-entering his own house after a long road — unhurried, but wanting the door. At the top he pauses once in the seep of morning light, letting the grey thread touch his face, then climbs out into the chapel proper and its ordinary sounds: cart on the road, bird in the churchyard grass. He dusts the catacomb grit from his boots at the threshold — the wardens",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved time.advanced dungeon.booked memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe SYSTEM — DUNGEON GATE · Old Crown Catacombs Status: OPEN · Inside: 0/6 · His party: 1 · Cycle 1: renews in 2d 3h Known levels: level 1: Rank F · level 2: Rank E Access: anyone · Fee: none ENTER DUNGEON? — he goes in when he says so (this card books nothing) Morning had the chapel nearly to itself. Grey light came down through the broken ribs of the roof in wide sla",
+  "ms": 98652
+ },
+ {
+  "step": 251,
+  "kind": "text",
+  "action": "Bero nods slowly, remembering it — the arch past the keeper's floor, and the air that came through it. \"Aye. Sweet wind past the arch. Like lilies gone over in a closed room, and honey under it. Not the deep-stink I'd have bet on.\" He glances back at the stair mouth. \"The sweeper I'll leave his floor, Guild paper or no. He kept manners with me, and I'll keep mine with him. But the warden of the great gallery — that one walked up to me and it wasn't sweeping. If it decides whether this level's clear, then it's mine to settle, one way or the other. Tell me this much, warden: the sweet wind — is that a thing sealed down there that wants keeping sweet? And the great gallery's warden — does it keep manners like the sweeper, or is it the kind that needs putting down?\"",
+  "note": "Answering the warden's question honestly about the sweet wind from part 4, and asking whether the great gallery's warden keeps manners or needs killing before I go back down.",
+  "inputs": [
+   {
+    "mes": "Bero nods slowly, remembering it — the arch past the keeper's floor, and the air that came through it. \"Aye. Sweet wind past the arch. Like lilies gone over in a closed room, and honey under it. Not the deep-stink I'd have bet on.\" He glances back at the stair mouth. \"The sweeper I'll leave his floor, Guild paper or no. He kept manners with me, and I'll keep mine with him. But the warden of the gr",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe The rook dropped out of the grass and flapped up to a headstone to look at him, and the old woman let the quiet sit while she thought. \"Sweet wind,\" she said. \"Aye. It has come up from the deep parts as long as the rolls have been kept, and further back than the rolls, by all account. What makes it, I can't tell you. There's a rule older than my office, and the rul",
+  "ms": 95045
+ },
+ {
+  "step": 252,
+  "kind": "text",
+  "action": "Bero takes the news like weather — the kind you dress for, not the kind you argue with. \"The wardens' wisdom is 'don't,'\" he says, \"and mine's the same, right up until the Guild paper and that warden of yours disagree about who decides the level's clear. Then I'll go and have a look at it, and try to be wise the whole way down.\" He settles onto the coping she's just left, easy in his knees, and nods toward the stair. \"Two things before I go under, warden, since you've been straight with me and I mean to spend that straightness well. First: the bones that don't rake — three floors of them. Do they keep manners at all, the way the sweeper does, or are they the kind that only understand the edge of a sword? I ask because I'd rather know which hand to reach for before something's already reached for me. Second: Osric Corbet. The man came back and the shield didn't, and he never spoke whole sentences again. Is he living still? And if he is — where? Because a man who's stood in front of that thing and lived, even hollowed out, might have something in what's left of him that no roll of yours has written down. A look, a habit, a way of holding his hands. I'd rather hear it from his face than learn it at the arch.\" He touches two fingers to the sword hilt, not drawing, just saying hello to it. \"I'll be back under within the hour, and I'll mark my return on your gate. If the sweet wind's the honour-smell of rich dead left rich, then I'll mind the rule: nothing of the sweet galleries opened from above. I've no more wish to crack that floor than you have — but the great warden keeps the living out, and I'm living, and my paper says the level's mine to clear. So we'll see which of us it keeps out.\"",
+  "note": "Asking the warden about the un-raking bones — manners or kill-only — and about living Osric Corbet, before going back down. Her 'don't' wisdom and the sweet-galleries rule are both worth respecting; the great warden is the one thing between",
+  "inputs": [
+   {
+    "mes": "Bero takes the news like weather — the kind you dress for, not the kind you argue with. \"The wardens' wisdom is 'don't,'\" he says, \"and mine's the same, right up until the Guild paper and that warden of yours disagree about who decides the level's clear. Then I'll go and have a look at it, and try to be wise the whole way down.\" He settles onto the coping she's just left, easy in his knees, and no",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded entity.created×3 scene.entered×2 scene.tactical fact.asserted entity.updated×3 delta.rejected place.created place.updated object.created knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Rook A · HP 18/18 · MEDIUM WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe The old woman took her time about it, the way she took her time about everything, and the rook on the headstone tilted its head at them both. \"Manners,\" she said. \"The sweeper has them, and I've never known why, and I'd not stake your life on finding another like it. The walking bones on this level have none to keep.",
+  "ms": 88615
+ },
+ {
+  "step": 258,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the queued travel to the quiet house behind the warden-gate — going to see Osric's face, and those circles he draws, before I meet the great warden's hands at the arch.",
+  "inputs": [
+   {
+    "mes": "I head for the quiet house behind the warden-gate.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated×2 scene.moved place.updated time.advanced dungeon.booked memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe The walk down from the ruined chapel took him past the old west watchtower, which stood in its own shadow with the road to the vale running under its stare, and then through the west gate of Alderwatch, wide open at this hour, a warden inside the lodge stirring a pot and paying him no more than a glance. The town smelled of morning fires and crushed apple; a cooper",
+  "ms": 101703
+ },
+ {
+  "step": 259,
+  "kind": "text",
+  "action": "Bero stops where he is. No step closer, hand off the hilt — the sword stays a stick of iron on his hip, nothing more. He eases down, slow as a man settling by a fire he doesn't want to frighten, until he's crouched at the edge of the garth gravel, lower than the bench, lower than the sister. \"Ma'am,\" he says to her, soft, without taking his eyes off Osric, \"I'm not wanting a brother. I'm wanting ten minutes of quiet with this man, and I'll take my quiet wherever you'll allow it — here, the lane, the step. Your call.\" Then, to Osric, in the tone of one workman to another: \"Bero. Warrior. I'm going down under the old chapel today — the stair with the bones in it, and the gallery past the sweeper's floor.\" He turns his right hand over and, deliberate, draws on the gravel with one finger: a circle. Then a smaller one inside it. Then a smaller inside that, three rings deep, the way the warden's stylus turned and the way Osric's thumb is working the bench. \"I'm told you know that place better than any roll ever wrote. I'm not here to ask you to talk. I can see talking's not your trade anymore.\" He holds the hand still over the circles. \"I'm here to ask if I've drawn it right. And if I haven't —\" he glances at the sister, then back — \"you show me wrong any way you like. Thumb, chalk, a look. I'll read it.\" He waits there, crouched, patient as the man on the bench, letting the silence be a door left open rather than a question hanging.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero stops where he is. No step closer, hand off the hilt — the sword stays a stick of iron on his hip, nothing more. He eases down, slow as a man settling by a fire he doesn't want to frighten, until he's crouched at the edge of the garth gravel, lower than the bench, lower than the sister. \"Ma'am,\" he says to her, soft, without taking his eyes off Osric, \"I'm not wanting a brother. I'm wanting t",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded scene.entered×3 entity.updated×2 entity.created scene.tactical fact.asserted×3 thread.set memory.recorded×4 time.advanced dungeon.booked knowledge.gained×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The sister looked from the rings in the gravel to Osric's face, and whatever she read there kept her from repeating herself. \"Ten minutes,\" she said. \"I'll be at the rosemary. If he frets — if he so much as rocks on that bench — you stand up and you go, and we'll say no harm done.\" She went back two rows of herbs and no farther, shears loose in her hand, watching sidelong over the woody stems. Osric did not look away from the gravel. His thumb had stopped its whisper on the bench arm. For the sp",
+  "ms": 98875
+ },
+ {
+  "step": 260,
+  "kind": "text",
+  "action": "Bero doesn't move for a long moment. He reads it the way Osric laid it: rings crossed out — wrong. One circle, closed clean, and three strokes beside it like a tally. Not three rings inside rings. One ring, and three of something.\n\"One ring,\" he says slowly, half to himself, half to the sister watching over the rosemary. \"Three marks. Not circles inside circles — the warden's got it wrong, or he's got it old.\" He looks up. \"One door. Three of something at it. Men. Turns. Seals — I don't know which yet.\"\nOsric's eyes are still on him, and Bero holds the look and nods once, slow, the way you pass a weight hand to hand.\n\"That's given, and I'm thanking you for it. I'll not pretend I know what the three are. But you've told me the shape of the thing, and shape's more than I had at breakfast.\"\nHe doesn't reach for the gravel again — the sister's ten minutes are the sister's, and he's spent enough of them. Instead he eases up off his heels, unhurried, keeping his hands loose and low.\n\"One more thing and then I'm gone,\" he says, quiet, to Osric alone. \"You were down there once. Long enough that your thumb still remembers. If the three turn out to be men — I'll walk them back up the stair before anything's drawn, or die trying. If they're not men —\" a small, crooked smile — \"then I'll come sit on that bench and you can correct my reading again. Fair trade: your chalk for my boots.\"\nHe touches two fingers to the flat, empty gravel where the rings were covered — a workman's salute, mark erased properly — and turns to the sister. \"Ma'am. Your house, your patience. I'll find my own way out.\" And to Osric, last: \"Keep the arm up. It's good work, that arm.\"\nThen he's through the wattle gate and back into the lane, working it over aloud: one ring, three strokes. The warden's stylus turned and turned — but the man who lived it says: one circle, three marks. He needs to know what the three are before he's under the bones. The sweeper — the one whose floor the gallery runs past — sweeps the chapel above, doesn't he? A man who's swept a floor for years hears what walks under it. That's a conversation worth having before the stair.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero doesn't move for a long moment. He reads it the way Osric laid it: rings crossed out — wrong. One circle, closed clean, and three strokes beside it like a tally. Not three rings inside rings. One ring, and three of something.\n\"One ring,\" he says slowly, half to himself, half to the sister watching over the rosemary. \"Three marks. Not circles inside circles — the warden's got it wrong, or he's",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"the lane\"},\"relation\":\"exit\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"quote\":\"Then he's through the wattle gate and back into the lane\"},{\"seq\":2,\"type\":\"go\",\"to\":{\"new\":\"the ruined chapel above the catacombs\"},\"relation\":null,\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"needs\":1,\"quote\":\"The sweeper — the one whose floor the gallery runs past — sweeps the chapel above, doesn't he? ... That's a conversation worth having before the stair.\"}]}",
+   ""
+  ],
+  "cmds": [],
+  "roles": "player,plan,plan",
+  "flags": [],
+  "unsent": null,
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "NOT EXECUTED — planner failed: the engine could not safely understand this input. No action, time or combat round was booked. Decide again or regenerate this input.",
+  "ms": 74287
+ },
+ {
+  "step": 266,
+  "kind": "text",
+  "action": "Bero lets himself out through the wattle gate and takes the lane at an easy walk, saying his goodbyes with a nod rather than more words. The chapel above the catacombs is the goal — find the sweeper, ask what a floor hears — before any stair gets taken.",
+  "note": "Travel to the Old Crown Catacombs gate is already queued with 'Leise ankommen'; sending it with a short roleplay-only line so the planner has nothing heavy to parse.",
+  "inputs": [
+   {
+    "mes": "Bero lets himself out through the wattle gate and takes the lane at an easy walk, saying his goodbyes with a nod rather than more words. The chapel above the catacombs is the goal — find the sweeper, ask what a floor hears — before any stair gets taken.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved outcome.recorded entity.updated scene.moved time.advanced dungeon.booked memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe SYSTEM — DUNGEON GATE · Old Crown Catacombs Status: OPEN · Inside: 0/6 · His party: 1 · Cycle 1: renews in 2d 2h Known levels: level 1: Rank F · level 2: Rank E Access: anyone · Fee: none ENTER DUNGEON? — he goes in when he says so (this card books nothing) The sister held the wattle gate open for him and did not latch it until his back was turned. Osric had not mo",
+  "ms": 131096
+ },
+ {
+  "step": 268,
+  "kind": "text",
+  "action": "Bero stops at the edge of the swept floor and waits until the rake-thing has finished turning to face him. He keeps his hands loose, sword sheathed, and gives it the same patient stillness it gives him.\n\"I'm not here to dirty your floor,\" he says quietly. \"Osric sent me — the man with the arm, who was down here once. He said a floor swept long enough hears what walks under it. I'm going down the stair soon, and I'd rather know what listens back. Can you tell me that? What walks below — men, or something else?\"\nHe crouches slowly to its eye-level, unhurried, and waits to see if the quiet thing answers.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero stops at the edge of the swept floor and waits until the rake-thing has finished turning to face him. He keeps his hands loose, sword sheathed, and gives it the same patient stillness it gives him.\n\"I'm not here to dirty your floor,\" he says quietly. \"Osric sent me — the man with the arm, who was down here once. He said a floor swept long enough hears what walks under it. I'm going down the s",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.ahead cmd.resolved outcome.recorded scene.moved time.advanced entity.created scene.entered entity.updated×3 delta.rejected dungeon.booked memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Skeletal Gravekeeper B · HP 30/30 · MEDIUM WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe ENTERED — Old Crown Catacombs, Level 1 · Rank F The rake finished its turn and stood considering him, if a thing without eyes could be said to consider. It did not move for the length of his speech, nor when he crouched. Dust ticked off the tines. Somewhere back along the swept way, bone shifted in a ",
+  "ms": 97347
+ },
+ {
+  "step": 271,
+  "kind": "text",
+  "action": "Bero rises with a small nod to the sweeper — three strokes in a circle, chalk-white from spring, a warning or a greeting, either way he'll know it when he sees it. He follows the pointing hand down the lower way, boots quiet on the swept stone, one hand resting easy on the sword-hilt as the torchlight gives out behind him. The dry grit-whisper below has stopped. That's when he listens hardest.",
+  "note": "Travel to part 2 of level 1 is already queued — sending with roleplay only. Following the sweeper's pointing hand and watching for the chalk-white mark from spring.",
+  "inputs": [
+   {
+    "mes": "Bero rises with a small nod to the sweeper — three strokes in a circle, chalk-white from spring, a warning or a greeting, either way he'll know it when he sees it. He follows the pointing hand down the lower way, boots quiet on the swept stone, one hand resting easy on the sword-hilt as the torchlight gives out behind him. The dry grit-whisper below has stopped. That's when he listens hardest.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.ahead cmd.resolved outcome.recorded time.advanced quest.detailed thread.set dungeon.booked memory.recorded extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "NOT ARRIVED — Alaric is at part 1 of level 1. Not reached: part 2 of level 1 (he was stopped on the way). The lower way ran down in a long gentle decline, the ceiling dropping as it went until the torch brackets gave out and the dark ahead was complete. Bero kept one hand on the wall — old stone, dressed once and dressed long ago, the chisel marks worn soft as river pebbles under his fingertips — and went by feel and the small light of the way he had come. The whisper did not start again. He cou",
+  "ms": 75159
+ },
+ {
+  "step": 274,
+  "kind": "text",
+  "action": "Bero stands a last moment with the little light on the chalk — three strokes and a circle, patient as the sweeper itself — then lowers it and steps past the mark, down into the cold breathing dark. He goes quietly, hand tracing the dressed stone, listening for the grit-whisper to begin again and for whatever waits where the air opens wide.",
+  "note": "The travel to part 2 is already queued; filling the roleplay text, then I'll send the action next turn.",
+  "inputs": [
+   {
+    "mes": "Bero stands a last moment with the little light on the chalk — three strokes and a circle, patient as the sweeper itself — then lowers it and steps past the mark, down into the cold breathing dark. He goes quietly, hand tracing the dressed stone, listening for the grit-whisper to begin again and for whatever waits where the air opens wide.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.ahead cmd.resolved outcome.recorded entity.updated×2 scene.moved time.advanced scene.entered dungeon.booked memory.recorded extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe The dark below the chalk took him whole. Bero went down with his palm reading the dressed stone — smooth, smooth, the old rubble patch, smooth again — and the cold current thickened around his ankles the deeper he stooped into the hill. His boots found each step by weight before the foot trusted it, and the little light made a hand's circle of grey that move",
+  "ms": 124374
+ },
+ {
+  "step": 281,
+  "kind": "text",
+  "action": "Bero stops where he is and lets the sneaking go. Whatever works the dark down that left gallery has been patient this long — it deserves better than a man creeping up on it like a thief. He steps out onto the open slab floor, plain in the little light, and speaks level and unhurried toward the sound: 'I hear your stick in the gravel. I'm Bero — passing through, down for the warden's work, not down for trouble.' Then he drags his boot once through the dust on the slab — three strokes and a circle, the sweeper's own sign, the gravekeeper's, Osric's — and stands still beside it, sword hand loose, listening to see if the whisper stops, answers, or comes closer.",
+  "note": "Breaking the Schleichen loop — greeting the stick-whisper openly with the chalk sign instead of stalking it.",
+  "inputs": [
+   {
+    "mes": "Bero stops where he is and lets the sneaking go. Whatever works the dark down that left gallery has been patient this long — it deserves better than a man creeping up on it like a thief. He steps out onto the open slab floor, plain in the little light, and speaks level and unhurried toward the sound: 'I hear your stick in the gravel. I'm Bero — passing through, down for the warden's work, not down",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "His voice went down the gallery and the whisper stopped with it — mid-stroke, the way a hand pauses on a plough when a stranger calls from the lane. Then the dark gave him nothing at all. His own breath. The small tick of the little light's oil. The cold current passing his cheek on its way up to the stairs, steady as ever, as if whatever breathed below had not paused even to notice him. He dragged his boot through the slab dust. Three strokes. The circle closed where it began. He stood beside i",
+  "ms": 95985
+ },
+ {
+  "step": 282,
+  "kind": "text",
+  "action": "Bero takes the one stroke for what it is — a knuckle on a door, heard — and answers it the same way. He walks left, down the side gallery, plainly and at a walker's pace, no crouch in him, the little light carried low so it shows the floor and not anyone's eyes. 'One pull back, then,' he says as he goes, voice easy, filling the dark the way talk fills a road. 'Good. Two strangers speaking plain — that's a better thing than two hunting each other in the bones.' He stops a few paces short of where the sound last came from, sets the light down on the slab between them like a candle on a table, and steps back from it, hands open and empty. 'I'm for the warden's work above — clearing the level, top to bottom. But I've a long road behind me and no supper planned ahead. If you've a name, or a master, or a grievance, I'll hear it before I raise steel. And if you're the sweeper's kin, I mean no disrespect to the work.' Then he waits, still as the niches, letting the dark decide what comes next.",
+  "note": "Answering the single stroke in kind — walking openly into the left gallery, setting the light down as a neutral table, inviting whatever works the dark to speak before any steel comes out.",
+  "inputs": [
+   {
+    "mes": "Bero takes the one stroke for what it is — a knuckle on a door, heard — and answers it the same way. He walks left, down the side gallery, plainly and at a walker's pace, no crouch in him, the little light carried low so it shows the floor and not anyone's eyes. 'One pull back, then,' he says as he goes, voice easy, filling the dark the way talk fills a road. 'Good. Two strangers speaking plain — ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded scene.left entity.updated delta.rejected×2 thread.set×3 time.advanced dungeon.booked memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The dark took his words the way a well takes a stone — no echo, only the sense of depth — and for a while nothing came back but the cold. Then the stick again. Closer. A slow drag, then a pause, then another drag, each stroke a man's pace nearer, and under it now he could hear the smaller sounds the first reply had been too far to carry: the click of bone on slab, the dry hush of something that walked without flesh to soften the step. The little light on the floor showed him feet first — bare bo",
+  "ms": 99164
+ },
+ {
+  "step": 283,
+  "kind": "text",
+  "action": "Bero looks at the offered palm a long moment — bone, bare, patient — and then does the thing his mother's road-sense would have flinched at and his own sense says is right: he puts his hand in it. A warm hand around a dry one, the clasp of a man taking the keeper's hand at the gate, not a beggar's at the door. 'Osric's work, and yours,' he says. 'I've seen the swept lane up top. Cleanest ground I've walked in years.' Then, because a toll is a toll and he'd rather pay it than owe it, he fishes in his belt pouch, picks out a single gold piece, and lays it flat on the keeper's open palm — the coin, the light's glow, and the bone hand all together for a breath. 'For the work,' he says. 'Not for passage. Passage I'd have for free, or not at all.' He steps back, leaving the coin where it lies, and nods down the left gallery. 'You've the level below me to keep, and I've a warden's job above. But if anything down here walks wrong — anything that doesn't sweep, doesn't sign, doesn't stop when spoken to — you pull your stick twice and I'll come. That's a promise from a passerby, and I keep the ones I can.' He waits to see what the keeper does with the coin — and what it does with the promise.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero looks at the offered palm a long moment — bone, bare, patient — and then does the thing his mother's road-sense would have flinched at and his own sense says is right: he puts his hand in it. A warm hand around a dry one, the clasp of a man taking the keeper's hand at the gate, not a beggar's at the door. 'Osric's work, and yours,' he says. 'I've seen the swept lane up top. Cleanest ground I'",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"pay\",\"to\":{\"new\":\"the skeletal gravekeeper\"},\"gold\":1,\"for\":\"the work\",\"quote\":\"he fishes in his belt pouch, picks out a single gold piece, and lays it flat on the keeper's open palm\",\"unlisted\":[{\"kind\":\"creature\",\"name\":\"the skeletal gravekeeper\",\"here\":true}]}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected object.created memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe The bone fingers closed over his with a care he had not met from living hands all week — dry as winter paper, warm only from his own blood — and the keeper held the clasp through every word of his greeting, skull tilted, the eyeless sockets working on him at a hand's breadth. If the grip judged anything, it judged him through and let go satisfied. Then the c",
+  "ms": 116329
+ },
+ {
+  "step": 284,
+  "kind": "text",
+  "action": "Bero watches the sweeping fade into the dark until even the ear can't hold it, then looks at the two strokes raked in the dust — the keeper's door-knock, the call he's now bound to answer — and nods at them like a man nodding at a signed paper. 'Two pulls, and I come,' he says to the black, quietly, so it's said even if nothing down there has ears. 'That holds both ways, keeper.' He leaves the gold in his fist where the keeper pressed it — a toll refused is a name given, and he'll carry both — and turns back toward the stairs and the warden's work above. The cold at his back follows him a few steps like a dog considering the leash, then gives it up. Up in part 1 he means to walk the level properly now, gallery by gallery: the swept lane, the niches, any door or stair he marked but passed — the job is top to bottom, and a half-cleared level isn't cleared. If the keeper pointed at something wrong in the deep below, it can wait until the warden's work above is done — or until two strokes pull him back down, whichever comes first.",
+  "note": "Honoring the keeper's sign — heading back up to part 1 to walk the level properly and finish the warden's work, keeping the promise about the two strokes.",
+  "inputs": [
+   {
+    "mes": "Bero watches the sweeping fade into the dark until even the ear can't hold it, then looks at the two strokes raked in the dust — the keeper's door-knock, the call he's now bound to answer — and nods at them like a man nodding at a signed paper. 'Two pulls, and I come,' he says to the black, quietly, so it's said even if nothing down there has ears. 'That holds both ways, keeper.' He leaves the gol",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.old_crown_catacombs.l1_s1\",\"quote\":\"turns back toward the stairs and the warden's work above\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved time.advanced×2 quest.detailed delta.rejected feature.set fact.asserted dungeon.booked memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The dark let him go without argument. Behind him the cold thinned with every step, and by the time the stair took him up out of part 2 the sweetness had faded from it, leaving only stone and old dust and the small settling sounds a hill of bones makes around a living man. Part 1 received him in its bracket-light. The torches he had lit on the way down still burned in their iron rings, guttering low but burning, and in that light the level looked different than it had at his back on the way in — ",
+  "ms": 77623
+ }
+]

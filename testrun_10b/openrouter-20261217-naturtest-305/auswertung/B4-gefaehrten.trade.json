@@ -1,0 +1,205 @@
+[
+ {
+  "step": 12,
+  "action": "Aktion senden",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.t8.1",
+      "seller": "npc.tollman",
+      "at": "loc.ashbridge",
+      "status": "open",
+      "canon": false,
+      "turn": 4,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "crossing the bridge into Ashbridge",
+        "kind": "service",
+        "service": "other",
+        "qty": 1,
+        "price_gold": 1,
+        "said": "Armed strangers, it's one gold. That's the rate.",
+        "terms": "firm",
+        "condition": null,
+        "evidence": {
+         "source_reference": {
+          "message": 8,
+          "text_hash": "1bcc5b97"
+         },
+         "ranges": [
+          {
+           "start": 1742,
+           "end": 1789
+          },
+          {
+           "start": 1742,
+           "end": 1772
+          }
+         ],
+         "basis": "total",
+         "derived_gold": 1,
+         "reason": "literal"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 18,
+  "action": "Kaufen · 1 Gold",
+  "events": [
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.t8.1",
+     "lines": [
+      "l1"
+     ],
+     "gold": 1,
+     "seller": "npc.tollman"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 49,
+     "delta": -1,
+     "why": "crossing the bridge into Ashbridge"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.t8.1",
+     "status": "accepted"
+    }
+   }
+  ]
+ },
+ {
+  "step": 44,
+  "action": "\"Steel and a shield arm, and a head too stubborn to quit a hollow once I've walked into it. I'll say the rest honest: I'm new to the Guild book — green ink, first day. What I've got is a strong wall s",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.registration",
+      "seller": "guild",
+      "at": "loc.ashbridge.guild_hall",
+      "status": "open",
+      "canon": true,
+      "turn": 9,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "Guild registration fee",
+        "kind": "service",
+        "service": "guild_registration",
+        "qty": 1,
+        "price_gold": 20
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 47,
+  "action": "Bezahlen",
+  "events": [
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.registration",
+     "lines": [
+      "l1"
+     ],
+     "gold": 20,
+     "seller": "guild",
+     "decision": "dec.pay.t9.1",
+     "native": true
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 29,
+     "delta": -20,
+     "why": "Guild registration fee"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.registration",
+     "status": "accepted"
+    }
+   }
+  ]
+ },
+ {
+  "step": 70,
+  "action": "A river slime in Ashbridge March · 15 Gold · 58 XP",
+  "events": [
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 59,
+     "delta": 30,
+     "why": "Guild payout: A river slime in Ashbridge March"
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "to": "pc",
+     "from": "guild",
+     "gold": 30,
+     "for": "A river slime in Ashbridge March",
+     "quest": "quest.a_river_slime_in_ashbridge_march",
+     "at": "loc.ashbridge.guild_hall"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 44,
+     "delta": -15,
+     "why": "Shared quest reward quest.a_river_slime_in_ashbridge_march"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "npc.spearwomanboard",
+     "value": 15,
+     "delta": 15,
+     "why": "Shared quest reward quest.a_river_slime_in_ashbridge_march"
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "from": "pc",
+     "to": "npc.spearwomanboard",
+     "gold": 15,
+     "for": "Shared quest reward quest.a_river_slime_in_ashbridge_march",
+     "at": "loc.ashbridge.guild_hall",
+     "claim": "quest.a_river_slime_in_ashbridge_march/npc.spearwomanboard"
+    }
+   }
+  ]
+ }
+]

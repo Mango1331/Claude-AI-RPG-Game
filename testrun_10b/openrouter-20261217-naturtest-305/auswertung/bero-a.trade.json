@@ -1,0 +1,92 @@
+[
+ {
+  "step": 13,
+  "action": "I leave the board be for a moment and step inside to the desk clerk — the one behind the ledger with the ink-stained cuffs. 'Morning. Name's Bero — warrior, between crews at the moment. I hear this br",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.registration",
+      "seller": "guild",
+      "at": "loc.alderwatch.guild_hall",
+      "status": "open",
+      "canon": true,
+      "turn": 5,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "Guild registration fee",
+        "kind": "service",
+        "service": "guild_registration",
+        "qty": 1,
+        "price_gold": 20
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 16,
+  "action": "Bezahlen",
+  "events": [
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.registration",
+     "lines": [
+      "l1"
+     ],
+     "gold": 20,
+     "seller": "guild",
+     "decision": "dec.pay.t5.2",
+     "native": true
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 30,
+     "delta": -20,
+     "why": "Guild registration fee"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.registration",
+     "status": "accepted"
+    }
+   }
+  ]
+ },
+ {
+  "step": 47,
+  "action": "A river slime in Alder Vale · 30 Gold · 115 XP",
+  "events": [
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 60,
+     "delta": 30,
+     "why": "Guild payout: A river slime in Alder Vale"
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "to": "pc",
+     "from": "guild",
+     "gold": 30,
+     "for": "A river slime in Alder Vale",
+     "quest": "quest.a_river_slime_in_alder_vale",
+     "at": "loc.alderwatch.guild_hall"
+    }
+   }
+  ]
+ }
+]

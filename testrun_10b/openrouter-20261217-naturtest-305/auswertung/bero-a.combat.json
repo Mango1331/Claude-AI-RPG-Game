@@ -1,0 +1,180 @@
+[
+ {
+  "step": 35,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric moves closer · Alaric -1 HP\nAlaric 84/85 HP · MP 60/60 · STA 100/100 — foes: River Slime ",
+  "ms": 15672,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 39,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nR2: Alaric Heavy Slash -> River Slime A 24 (STA 100->93) · Alaric -1 HP\nAlaric 83/85 HP · MP 60/60 · STA 93/100 —",
+  "ms": 20250,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 41,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   2231
+  ],
+  "panel": "The nearest of the pale things reached the shallows where Alaric stood, and he met it with a full-shouldered stroke. The longsword bit deep through the quiverin",
+  "ms": 14275,
+  "calls": 1,
+  "tokens": 514,
+  "ended": true,
+  "pcDead": false
+ },
+ {
+  "step": 68,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric moves closer · Alaric -6 HP\nAlaric 77/100 HP · MP 60/60 · STA 100/100 — foes: Risen Bones",
+  "ms": 20027,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 72,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nR2: Alaric Heavy Slash -> Risen Bones A 26 (STA 100->93) · Alaric -6 HP\nAlaric 71/100 HP · MP 60/60 · STA 93/100 ",
+  "ms": 19726,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 75,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   950
+  ],
+  "panel": "Alaric's blade came around and took the nearer skeleton in the neck, and the bones burst apart, clattering down among the old dead. The second was on him at onc",
+  "ms": 17645,
+  "calls": 1,
+  "tokens": 476,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 76,
+  "voice": "C_erzaehlt",
+  "comment": false,
+  "commentMs": [],
+  "panel": "— Round 4 —\nAlaric: Heavy Slash → Risen Bones B · STA 88 - 7 = 81\n27 damage → Risen Bones B HP 36 - 27 = 9\nRisen Bones B: Bony strike → Alaric\n4 damage → Alaric",
+  "ms": 32385,
+  "calls": 3,
+  "tokens": 35634,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 78,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   1186
+  ],
+  "panel": "Alaric did not keep it waiting. His longsword came around in a heavy arc and bit deep through the brittle cage of its ribs, and the thing that had stood so stub",
+  "ms": 16219,
+  "calls": 1,
+  "tokens": 500,
+  "ended": true,
+  "pcDead": false
+ },
+ {
+  "step": 98,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric moves closer · Alaric -10 HP\nAlaric 63/105 HP · MP 60/60 · STA 100/100 — foes: Restless S",
+  "ms": 21845,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 101,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nR2: Alaric Basic Attack -> Restless Skeleton A 18 (STA 100->95) · Alaric -10 HP\nAlaric 53/105 HP · MP 60/60 · STA",
+  "ms": 17899,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 104,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   2914
+  ],
+  "panel": "Alaric met the first skeleton head-on, his longsword falling in a heavy arc that shattered the thing where it stood. Bones burst apart and clattered across the ",
+  "ms": 18538,
+  "calls": 1,
+  "tokens": 509,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 106,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nR4: Alaric Heavy Slash -> Restless Skeleton B 25 (STA 88->81) · Alaric -4 HP\nAlaric 45/105 HP · MP 60/60 · STA 81",
+  "ms": 15164,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 108,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   2580
+  ],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nR5: Alaric Basic Attack -> Restless Skeleton B 11 † (STA 81->76)\nCOMBAT END — Restless Skeleton A defeated, Restl",
+  "ms": 20011,
+  "calls": 1,
+  "tokens": 693,
+  "ended": true,
+  "pcDead": false
+ },
+ {
+  "step": 166,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START — AMBUSH\nOpening: Alaric closes in to ENGAGED, Heavy Slash (ambush) -> Gallery Warden 33 crit (STA 1",
+  "ms": 50170,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ }
+]

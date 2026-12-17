@@ -1,0 +1,498 @@
+[
+ {
+  "step": 1,
+  "kind": "hud",
+  "action": "Warrior wählen",
+  "note": "Playing Mara, Warrior — confirming the class to move to step 2.",
+  "inputs": [
+   {
+    "mes": "Warrior",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: WARRIOR — favored STR +1, VIT +1 · Basic Attack granted (P1) STR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Max HP 85 | Max MP 60 | Max STA 100 | Initiative 7 Choose exactly 2 Skills from the Warrior Base Pool (for example \"Heavy Slash + Guard\"): - Heavy Slash [Offensive] | Cost 7 STA | Range ENGAGED | Raw = 10 + STR × 1.50 + ATK - Guard [Defensive] | Cost 5 STA | Effect: until the start of the Warrior's next turn, gain temporary DEF equ",
+  "ms": 5314
+ },
+ {
+  "step": 4,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "Locking in Cleave + Guard — area hits up front, then soak the reply. Sending the selection.",
+  "inputs": [
+   {
+    "mes": "Cleave + Guard",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Guard (P1), Cleave (P1) STARTER GEAR EQUIPPED: Starter Longsword [F] (ATK 10), Starter Heavy Armor [F] (DEF 6, MDEF 2) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Warrior HP 85/85 | MP 60/60 | STA 100/100 STR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Free Stat Points 0 ATK 10 | MATK 0 | DEF 7 (base 1) | MDEF 3 (base 1) | Initiative 7 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equipment: Simpl",
+  "ms": 5795
+ },
+ {
+  "step": 10,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Trip to Ashbridge is already planned — sending it with a short flavor line. Once in town I'll look for a guild hall or tavern to find a partner for a fight.",
+  "inputs": [
+   {
+    "mes": "I head for Ashbridge.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "NOT ARRIVED — Alaric is at public roadside verge outside Ashbridge. Not reached: Ashbridge (he was stopped on the way). The verge gave way to a rutted track, and the track to something wider and harder underfoot — gravel pressed firm by generations of cartwheels. Ashbridge announced itself by smell before sight: a sour, chemical reek of hides and rendered fat rolling down off the tannery rows, thinned by whatever breeze came off the eastern water. The morning was mild, the sky overcast and pale.",
+  "ms": 34411
+ },
+ {
+  "step": 12,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the queued trip to finally arrive in Ashbridge. Once there I'll head for the guild hall or a busy tavern to find a partner for a fight.",
+  "inputs": [
+   {
+    "mes": "I head for Ashbridge.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,player,player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved outcome.recorded scene.moved place.created×16 place.updated×2 entity.created scene.entered scene.tactical fact.asserted scene.awareness offer.created knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Warenangebot (1) The verge ran on under the morning's mild grey, and the track it fed grew busier the closer it came to the river. A boy drove three geese with a switch, the birds complaining the whole way. Behind them a mule cart rattled under barrels of tanner's bark, and the driver nodded at nothing in particular as he passed. The reek of the tannery rows came and went on the breeze, sour and chemical, strongest in the low ground and thinner wherever the wind found room to work. Then the wall",
+  "ms": 29975
+ },
+ {
+  "step": 15,
+  "kind": "text",
+  "action": "\"A gold for crossing a bridge I could swim under,\" I say, unbuckling the sword belt and binding it into the bedroll over my shoulder so it rides out of sight. \"There. Traveler with luggage, not an armed stranger. Copper rate.\" I set a copper on his table and lean on it. \"And since we're talking — where does a sellsword find honest work in this town? Guild hall, tavern, whoever posts bounties? Point me right and you've made a copper and a friend.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"A gold for crossing a bridge I could swim under,\" I say, unbuckling the sword belt and binding it into the bedroll over my shoulder so it rides out of sight. \"There. Traveler with luggage, not an armed stranger. Copper rate.\" I set a copper on his table and lean on it. \"And since we're talking — where does a sellsword find honest work in this town? Guild hall, tavern, whoever posts bounties? Poin",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"unequip\",\"object\":\"item.starter_longsword_r2\",\"quote\":\"unbuckling the sword belt and binding it into the bedroll over my shoulder so it rides out of sight\"}]}"
+  ],
+  "cmds": [
+   "unequip:resolved:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted item.equipped item.changed cmd.resolved pulse.rolled outcome.recorded fact.asserted×3 knowledge.gained memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The tollman watched the sword belt go into the bedroll with the unhurried attention of a man who'd seen every trick a bridge could attract. The buckle, the wrap, the pat — he followed all of it, then looked up at Alaric's face with something close to pity. \"Copper,\" he said. \"There's no such coin, friend. Gold and that's it. If you've got a copper, you've got scrap metal with a hole in it.\" He spread one hand over the table, showing it empty. \"One gold for the crossing. That's the whole price, s",
+  "ms": 26101
+ },
+ {
+  "step": 18,
+  "kind": "hud",
+  "action": "Kaufen · 1 Gold",
+  "note": "Paying the gold and crossing into Ashbridge — then straight up the high street to the green door of the guild hall to find a partner.",
+  "inputs": [
+   {
+    "mes": "I buy 1 × crossing the bridge into Ashbridge from Tollman for 1 gold in total.",
+    "typed": "trade.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "offer.accept:resolved:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted transaction.completed coin.changed service.granted offer.closed cmd.resolved pulse.rolled outcome.recorded scene.left entity.updated place.updated memory.recorded pulse.outcome extract.applied",
+  "coin": "-1 crossing the bridge into Ashbridge",
+  "quest": "",
+  "reply": "PURCHASE COMPLETE · -1 gold · crossing the bridge into Ashbridge COIN: 50 → 49 gold The gold changed hands — a single coin, warm from the purse, dropped into the tollman's waiting palm. He bit it out of habit, weighed it once, and dropped it into a lockbox under the table. \"Pleasure doing business,\" he said, and there was nothing sour in it. He'd made his rate and been paid it; the matter was closed the way tolls close everywhere, without memory. \"High street, straight up. Green door.\" The bridg",
+  "ms": 16512
+ },
+ {
+  "step": 34,
+  "kind": "text",
+  "action": "I come up the street slow, letting the boards have their due this time — the papers nailed in rows, three readers deep at the near end, all of them armed the way working folk are armed: nothing shiny, everything worn. I stop an arm's length off the nearest reader, a woman with a boar spear and the sunburn of someone who sleeps outdoors, and nod at the notices. \"Morning. New in town — which of these pays and which of these lies? I'm looking for a job with teeth in it, and honest company to share the risk. You working with anyone, or is that spear all yours?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I come up the street slow, letting the boards have their due this time — the papers nailed in rows, three readers deep at the near end, all of them armed the way working folk are armed: nothing shiny, everything worn. I stop an arm's length off the nearest reader, a woman with a boar spear and the sunburn of someone who sleeps outdoors, and nod at the notices. \"Morning. New in town — which of thes",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"board.read\",\"rank\":null,\"quote\":\"I come up the street slow, letting the boards have their due this time — the papers nailed in rows, three readers deep at the near end\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:",
+   "board.read:refused:board not posted"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 scene.moved place.updated×2 time.advanced cmd.resolved×2 pulse.rolled place.created×8 quest.created×5 anchor.established×6 board.refreshed outcome.recorded delta.rejected entity.created scene.entered scene.tactical fact.asserted×2 knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTION NOT POSSIBLE — \"I come up the street slow, letting the boards have their due this time\" → board.read: board not posted The last stretch of the high street climbed past the glue-house stink, and a hide carter with a loaded handcart beached against the kerb called out to passing backs for a hand at levering it — no one stopped, and neither did the road. Then the boards were there, papers snapping faintly in the river breeze, readers shuffling along the rows with their fingers on the nailhea",
+  "ms": 36303
+ },
+ {
+  "step": 35,
+  "kind": "hud",
+  "action": "Aushänge für heute lesen",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I read the notices on the board.",
+    "typed": "board.read"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "board.read:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted board.shown place.updated×5 cmd.resolved outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Gildenbrett · Novice · 5 Aushänge im Gildenbuch",
+  "ms": 6386
+ },
+ {
+  "step": 44,
+  "kind": "text",
+  "action": "\"Steel and a shield arm, and a head too stubborn to quit a hollow once I've walked into it. I'll say the rest honest: I'm new to the Guild book — green ink, first day. What I've got is a strong wall side, a heavy blade, and the sense to know when a fight's gone past me. I read the board — five postings. The river slime at thirty gold I can take alone and will. But the one I actually want is the Mossback Warrens. That's a two-blade job, or it's a fool's job done solo. You said not-yet, not no. So here's my offer: I take the slime job this morning, come back breathing, and if you like how I carry myself we split the Warrens — one-eighty between two, risk shared both ways. Fair?\"",
+  "note": "Answering her plain: shield arm and stubborn streak, admitting I'm fresh-registered, and proposing I prove myself on the 30-gold slime job solo before we split the Mossback Warrens 180-gold job together — which gets me my companion for a re",
+  "inputs": [
+   {
+    "mes": "\"Steel and a shield arm, and a head too stubborn to quit a hollow once I've walked into it. I'll say the rest honest: I'm new to the Guild book — green ink, first day. What I've got is a strong wall side, a heavy blade, and the sense to know when a fight's gone past me. I read the board — five postings. The river slime at thirty gold I can take alone and will. But the one I actually want is the Mo",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"quest.accept\",\"quest\":\"quest.a_river_slime_in_ashbridge_march\",\"quote\":\"The river slime at thirty gold I can take alone and will.\"},{\"seq\":2,\"type\":\"party\",\"act\":\"invite\",\"who\":\"npc.spearwomanboard\",\"loot\":null,\"goods\":null,\"claim\":null,\"due\":null,\"priority\":null,\"target\":null,\"agreement\":null,\"quest\":null,\"combat\":null,\"share\":null,\"amount\":null,\"money\":null,\"quote\":\"if you like how I carry myself we split the Warrens — one-eighty between two, risk shared both ways\"}]}"
+  ],
+  "cmds": [
+   "quest.accept:refused:not a Guild member",
+   "party:refused:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened×2 cmd.resolved×2 outcome.recorded delta.rejected quest.detailed thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTION NOT POSSIBLE — \"The river slime at thirty gold I can take alone and will.\" → quest.accept: not a Guild member ACTION NOT POSSIBLE — \"if you like how I carry myself we split the Warrens — one-eighty betwe\" → party REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, 20 gold (one-time) · wallet 49 gold → 29 gold · to pay it and register, send on its own: #pay dec.pay.t9.1 The offer got the full weight of her attention, and she took her time spending it — a slow look at the boar",
+  "ms": 40064
+ },
+ {
+  "step": 47,
+  "kind": "hud",
+  "action": "Bezahlen",
+  "note": "The trade panel has the 20 gold Guild registration fee queued as an open payment — hitting Bezahlen to settle it so I'm on the rolls, then I can give her my name and take the slime job.",
+  "inputs": [
+   {
+    "mes": "#pay dec.pay.t9.1",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "decision.closed×2 transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // PAY] REGISTERED — the Guild registration fee, 20 gold, paid at the desk (card dec.pay.t9.1): Guild Rank Novice, Power Rank F, Guild plate. Wallet 49 gold → 29 gold.",
+  "ms": 6121
+ },
+ {
+  "step": 48,
+  "kind": "text",
+  "action": "\"Mara,\" I say, and I don't dress it up. \"Just Mara — my brother would tell you I'm the sensible half of the family, which is a low bar he set himself.\" I hook a thumb toward the desk behind me. \"Paid my twenty, got the plate, so the paper's mine to sign now. And your terms, I'll take them as spoken: down in the tunnels it's your order or it's two fools arguing in the dark. I've argued in the dark before and it went badly, so I'd rather follow a voice that knows the ground. Hold the mouth you name, come back when you say, and if the shaman's sign shows we walk. That's a deal I can keep.\" I shoulder my pack and step toward the desk. \"Slime first. Watch me come back breathing.\"",
+  "note": "Giving her my name, agreeing to her command structure for the Warrens, then heading to the desk to sign the slime job.",
+  "inputs": [
+   {
+    "mes": "\"Mara,\" I say, and I don't dress it up. \"Just Mara — my brother would tell you I'm the sensible half of the family, which is a low bar he set himself.\" I hook a thumb toward the desk behind me. \"Paid my twenty, got the plate, so the paper's mine to sign now. And your terms, I'll take them as spoken: down in the tunnels it's your order or it's two fools arguing in the dark. I've argued in the dark ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "",
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the desk\"},\"quote\":\"I shoulder my pack and step toward the desk\"},{\"seq\":2,\"type\":\"quest.accept\",\"quest\":\"quest.clear_mossback_warrens_level_1\",\"needs\":1,\"quote\":\"Paid my twenty, got the plate, so the paper's mine to sign now\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place",
+   "quest.accept:resolved:"
+  ],
+  "roles": "player,plan,plan,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved×2 pulse.rolled outcome.recorded memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "clear_mossback_warrens_level_1:listed>active",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe \"Mara,\" she repeated, and put an edge of dry humor on it. \"Sensible half. We'll see which half shows up.\" A short whistle brought the hound around a leg of the board stand — grey-muzzled, heavy through the shoulder — and she set her boot on its rope while it smelled the morning wind off him. \"I'll be about. Ask the desk for the boar spear when you're back breathing",
+  "ms": 101434
+ },
+ {
+  "step": 50,
+  "kind": "hud",
+  "action": "Gildenbrett lesen",
+  "note": "My word was slime first, then the Warrens together — and I've signed the Warrens slip but not taken the slime job yet. Opening the board to find that river-slime posting and sign it before heading east, so I come back breathing like I promi",
+  "inputs": [
+   {
+    "mes": "I read the notices on the board.",
+    "typed": "board.read"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "board.read:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted board.shown cmd.resolved outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Gildenbrett · Novice · 4 Aushänge im Gildenbuch",
+  "ms": 16599
+ },
+ {
+  "step": 53,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Signing the river-slime contract at the board — slime first was my word, then the Warrens with the hound woman. After this I'll find her and we head east together.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: A river slime in Ashbridge March.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "a_river_slime_in_ashbridge_march:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · A river slime in Ashbridge March",
+  "ms": 8577
+ },
+ {
+  "step": 56,
+  "kind": "text",
+  "action": "I speak to Adventurer. I nod at the spearwoman by the board, keeping my voice easy. \"You were eyeing the Warrens posting too, weren't you? Big ears, grey muzzle — that hound of yours looks like she's smelled worse cellars than I have. I've got a slip for the buried hall and a river slime to thump on my way out. Come east with me and we'll split whatever the Guild pays and whatever the dark throws at us. I don't much like walking alone anymore, and frankly, you look like better company than my brother's maps.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I speak to Adventurer. I nod at the spearwoman by the board, keeping my voice easy. \"You were eyeing the Warrens posting too, weren't you? Big ears, grey muzzle — that hound of yours looks like she's smelled worse cellars than I have. I've got a slip for the buried hall and a river slime to thump on my way out. Come east with me and we'll split whatever the Guild pays and whatever the dark throws ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"party\",\"act\":\"invite\",\"who\":\"npc.spearwomanboard\",\"loot\":null,\"goods\":null,\"claim\":null,\"due\":null,\"priority\":null,\"target\":null,\"agreement\":null,\"quest\":null,\"combat\":null,\"share\":null,\"amount\":null,\"money\":null,\"quote\":\"Come east with me and we'll split whatever the Guild pays and whatever the dark throws at us\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,party_decision",
+  "flags": [],
+  "unsent": null,
+  "events": "party.agreement party.member entity.sheet_set object.created×2 item.equipped×2",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // PARTY] The adventurer joined the party. World — Day 1, 09:10 · Ashbridge · Adventurers' Guild hall · 1 present",
+  "ms": 13481
+ },
+ {
+  "step": 58,
+  "kind": "text",
+  "action": "I shoulder my pack and jerk my head toward the east road. \"Miller's Run first — there's a river slime making a nuisance of itself, and it's on our way to the Warrens. Fair warning: slimes splash. Walk on my left if you want to stay clean, or my right if you don't.\" I wait for her and the hound to fall in step, then push open the guild door into the morning and start us down the road east toward the ford.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I shoulder my pack and jerk my head toward the east road. \"Miller's Run first — there's a river slime making a nuisance of itself, and it's on our way to the Warrens. Fair warning: slimes splash. Walk on my left if you want to stay clean, or my right if you don't.\" I wait for her and the hound to fall in step, then push open the guild door into the morning and start us down the road east toward th",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered×3 place.updated time.advanced entity.created×2 entity.updated×5 scene.position quest.detailed×2 delta.rejected memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Hound A · HP 23/23 · MEDIUM ACTIVE SCENE — River Slime A · HP 43/43 · SHORT She took his left. Her hound took the verge, rope slack, nose down and busy, and the three of them went out through the south gate into a morning that already had its work done — hay carts, a boy driving geese with a willow switch, the tannery smell thinning out behind them as the road bent east along the river. The spear rode her shoulder with the ease of a thing carried every day for years. The hound kep",
+  "ms": 44662
+ },
+ {
+  "step": 62,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is set — step in and Cleave the slime. Sending it.",
+  "inputs": [
+   {
+    "mes": "I move closer, then try Cleave on River Slime A.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun scene.position encounter.started scene.awareness×2 resource.changed×3 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START R1: Alaric moves closer · Alaric Cleave -> River Slime A 10 (STA 100->90) · Alaric -3 HP Alaric 82/85 HP · MP 60/60 · STA 90/100 — his side: Adventurer 115/115 — foes: River Slime A 6/43 Every step: the stage, Zugbilanz.",
+  "ms": 23719
+ },
+ {
+  "step": 64,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft looks right — Basic Attack on the slime at 6 HP should finish the chore. Sending it.",
+  "inputs": [
+   {
+    "mes": "I go for River Slime A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed entity.updated×4 entity.status fact.asserted×2 quest.party_work knowledge.gained×3 xp.changed×2 skill.progress×3 growth.noted career.recorded encounter.ended scene.position memory.recorded object.created outcome.recorded time.advanced quest.ready object.marked extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "— Round 2 — Alaric: Basic Attack → River Slime A · STA 90 - 5 = 85 7 damage → River Slime A HP 6 - 7 → 0 DEFEATED HP: Adventurer 115/115 · Alaric 82/85 · River Slime A 0/43 (defeated) Range: Adventurer ENGAGED Alaric: MP 60/60 · STA 85/100 COMBAT END — River Slime A defeated · +60 XP → XP 60/100 LOOT ACQUIRED: F-Rank River Slime Gel ×2 SKILL +18 PP Cleave → P1 18/75 SKILL +18 PP Basic Attack → P1 18/50 QUEST READY FOR TURN-IN — A river slime in Ashbridge March · The river slime at Miller's Run i",
+  "ms": 35822
+ },
+ {
+  "step": 65,
+  "kind": "text",
+  "action": "\"Join me, then.\" I wipe the slime off my boot on the grass and nod east along the track she was eyeing. \"Not just for the walk back to the hall — properly. I've a brother who'll want a better story than 'I killed a puddle', and I'd rather not go looking for one on my own. You watch my back, I watch yours. Gel's yours for the lesson — you earned half of it anyway.\"",
+  "note": "Fight's done and the quest is ready to turn in — but the goal is finding a companion, and the spearwoman is right here. I'll ask her to join me in dialogue first before touching the group panel.",
+  "inputs": [
+   {
+    "mes": "\"Join me, then.\" I wipe the slime off my boot on the grass and nod east along the track she was eyeing. \"Not just for the walk back to the hall — properly. I've a brother who'll want a better story than 'I killed a puddle', and I'd rather not go looking for one on my own. You watch my back, I watch yours. Gel's yours for the lesson — you earned half of it anyway.\"",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"party\",\"act\":\"invite\",\"who\":\"npc.spearwomanboard\",\"loot\":null,\"goods\":null,\"claim\":null,\"due\":null,\"priority\":null,\"target\":null,\"agreement\":null,\"quest\":null,\"combat\":null,\"share\":null,\"amount\":null,\"money\":null,\"quote\":\"Join me, then. … Not just for the walk back to the hall — properly. … You watch my back, I watch yours.\"},{\"seq\":2,\"type\":\"give\",\"object\":\"obj.loot.river_slime.gel.f\",\"qty\":2,\"to\":\"npc.spearwomanboard\",\"quote\":\"Gel's yours for the lesson — you earned half of it anyway.\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"party\",\"act\":\"invite\",\"who\":\"npc.spearwomanboard\",\"loot\":null,\"goods\":null,\"claim\":null,\"due\":null,\"priority\":null,\"target\":null,\"agreement\":null,\"quest\":null,\"combat\":null,\"share\":null,\"amount\":null,\"money\":null,\"quote\":\"Join me, then.\"},{\"seq\":2,\"type\":\"give\",\"object\":\"obj.loot.river_slime.gel.f\",\"qty\":2,\"to\":\"npc.spearwomanboard\",\"quote\":\"Gel's yours for the lesson — you earned half of it anyway.\"}]}"
+  ],
+  "cmds": [
+   "party:refused:",
+   "give:resolved:"
+  ],
+  "roles": "player,plan,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted object.moved cmd.resolved×2 pulse.rolled outcome.recorded delta.rejected×2 memory.recorded×2 thread.set quest.detailed pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTION NOT POSSIBLE — \"Join me, then.\" → party She looked at the gel lumps in his hand, then at him, and made a sound low in her throat that might have been a laugh with the humor taken out of it. \"Half of two lumps is one lump.\" She held out a hand anyway, and took the smaller of the two, tucking it away in a pouch on her belt with the ease of long habit. \"Lesson was worth it. You didn't flinch at the splash, and you didn't chase it into the deep water. That's most of the curriculum.\" The hound",
+  "ms": 53229
+ },
+ {
+  "step": 69,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "The travel to Ashbridge hall is already drafted — confirming it with Aktion senden so we walk back together and turn in the slime slips before deciding on the Warrens.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Ashbridge.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated×2 scene.moved scene.entered×2 time.advanced resource.changed×2 entity.created scene.tactical fact.asserted knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "STA 85 + 9 = 94/100 · travel \"Hall first, then,\" she said, and turned west without ceremony, the hound swinging wide around them both to take the lead. The way back ran the same road in reverse, faster for being known: the willow stands, the crow's dead thing gone or ignored, the tannery smell rising again as Ashbridge's walls grew out of the hedgerows. She walked with the spear shouldered and said little — a word about the state of a fence, a shorter word about the churned stretch where a cart ",
+  "ms": 46039
+ },
+ {
+  "step": 70,
+  "kind": "hud",
+  "action": "A river slime in Ashbridge March · 15 Gold · 58 XP",
+  "note": "Turning in the slime slips — the pay is 30 gold and 58 XP, and the spearwoman's cut comes off the top like we agreed.",
+  "inputs": [
+   {
+    "mes": "I hand in the contract: A river slime in Ashbridge March.",
+    "typed": "quest.turn_in"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.turn_in:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked coin.changed×3 transaction.completed×2 xp.changed×2 level.up party.claim×2 quest.status fact.asserted knowledge.gained×2 cmd.resolved pulse.rolled object.marked outcome.recorded",
+  "coin": "30 Guild payout: A river slime in Ashbridge March; -15 Shared quest reward quest.a_river_slime_in_ashbridge_march; 15 Shared quest reward quest.a_river_slime_in_ashbridge_march",
+  "quest": "a_river_slime_in_ashbridge_march:active>completed",
+  "reply": "[SYSTEM // GILDE] Abgegeben · A river slime in Ashbridge March · 15 Gold · 58 XP · Stufe 2",
+  "ms": 17101
+ }
+]

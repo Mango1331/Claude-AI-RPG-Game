@@ -1,0 +1,547 @@
+[
+ {
+  "step": 13,
+  "action": "Aktion senden",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.manuals.locashbridgeguild_hall",
+      "seller": "npc.guild_clerk_ashbridge",
+      "at": "loc.ashbridge.guild_hall",
+      "status": "open",
+      "canon": true,
+      "stock": "manuals",
+      "turn": 3,
+      "lines": [
+       {
+        "id": "strike",
+        "what": "Primer of Strike",
+        "kind": "goods",
+        "qty": 1,
+        "price_gold": 80,
+        "profile": {
+         "kind": "skill_source",
+         "source": "manual",
+         "title": "manual",
+         "rank": "F",
+         "fn": "strike",
+         "tags": [],
+         "aspects": [],
+         "value_gold": 120
+        }
+       },
+       {
+        "id": "bolt",
+        "what": "Primer of Bolt",
+        "kind": "goods",
+        "qty": 1,
+        "price_gold": 80,
+        "profile": {
+         "kind": "skill_source",
+         "source": "manual",
+         "title": "manual",
+         "rank": "F",
+         "fn": "bolt",
+         "tags": [],
+         "aspects": [],
+         "value_gold": 120
+        }
+       },
+       {
+        "id": "guard",
+        "what": "Primer of Guard",
+        "kind": "goods",
+        "qty": 1,
+        "price_gold": 80,
+        "profile": {
+         "kind": "skill_source",
+         "source": "manual",
+         "title": "manual",
+         "rank": "F",
+         "fn": "guard",
+         "tags": [],
+         "aspects": [],
+         "value_gold": 120
+        }
+       },
+       {
+        "id": "ward",
+        "what": "Primer of Ward",
+        "kind": "goods",
+        "qty": 1,
+        "price_gold": 80,
+        "profile": {
+         "kind": "skill_source",
+         "source": "manual",
+         "title": "manual",
+         "rank": "F",
+         "fn": "ward",
+         "tags": [],
+         "aspects": [],
+         "value_gold": 120
+        }
+       },
+       {
+        "id": "mend",
+        "what": "Primer of Mend",
+        "kind": "goods",
+        "qty": 1,
+        "price_gold": 80,
+        "profile": {
+         "kind": "skill_source",
+         "source": "manual",
+         "title": "manual",
+         "rank": "F",
+         "fn": "mend",
+         "tags": [],
+         "aspects": [],
+         "value_gold": 120
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 15,
+  "action": "Namen an Clerk weitergeben und Gebühr zahlen.",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.registration",
+      "seller": "guild",
+      "at": "loc.ashbridge.guild_hall",
+      "status": "open",
+      "canon": true,
+      "turn": 4,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "Guild registration fee",
+        "kind": "service",
+        "service": "guild_registration",
+        "qty": 1,
+        "price_gold": 20
+       }
+      ]
+     }
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.registration",
+     "lines": [
+      "l1"
+     ],
+     "gold": 20,
+     "seller": "guild"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 30,
+     "delta": -20,
+     "why": "Guild registration fee"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.registration",
+     "status": "accepted"
+    }
+   }
+  ]
+ },
+ {
+  "step": 60,
+  "action": "Abgeben · 30 Gold",
+  "events": [
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 60,
+     "delta": 30,
+     "why": "Guild payout: A river slime in Ashbridge March"
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "to": "pc",
+     "from": "guild",
+     "gold": 30,
+     "for": "A river slime in Ashbridge March",
+     "quest": "quest.a_river_slime_in_ashbridge_march",
+     "at": "loc.ashbridge.guild_hall"
+    }
+   }
+  ]
+ },
+ {
+  "step": 64,
+  "action": "Gebot erfragen",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.t28.3",
+      "seller": "npc.guild_clerk_ashbridge",
+      "bid": true,
+      "at": "loc.ashbridge.guild_hall",
+      "status": "open",
+      "canon": false,
+      "turn": 13,
+      "price_gold": 4,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "F-Rank River Slime Gel",
+        "kind": "goods",
+        "service": null,
+        "object": "obj.loot.river_slime.gel.f",
+        "qty": 2,
+        "price_gold": null
+       }
+      ],
+      "terms": "firm",
+      "condition": null,
+      "reported_gold": 10,
+      "evidence": {
+       "source_reference": {
+        "message": 28,
+        "text_hash": "1a4fe5ad"
+       },
+       "ranges": [
+        {
+         "start": 860,
+         "end": 899
+        },
+        {
+         "start": 860,
+         "end": 877
+        }
+       ],
+       "basis": "total",
+       "derived_gold": 10,
+       "reason": "literal"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 66,
+  "action": "Verkaufen · 4 Gold",
+  "events": [
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 64,
+     "delta": 4,
+     "why": "sold F-Rank River Slime Gel ×2"
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "to": "pc",
+     "from": "npc.guild_clerk_ashbridge",
+     "gold": 4,
+     "for": "F-Rank River Slime Gel ×2",
+     "at": "loc.ashbridge.guild_hall",
+     "offer": "offer.t28.3"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.t28.3",
+     "status": "accepted"
+    }
+   }
+  ]
+ },
+ {
+  "step": 69,
+  "action": "Sortiment erfragen",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.t32.4",
+      "seller": "npc.guild_stockwoman_ashbridge",
+      "at": "loc.ashbridge.guild_hall",
+      "status": "open",
+      "canon": false,
+      "turn": 15,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "Healing Draught, small",
+        "kind": "goods",
+        "service": null,
+        "qty": 1,
+        "price_gold": 24,
+        "said": "Healing Draught, small — 8 gold",
+        "terms": "firm",
+        "condition": null,
+        "evidence": {
+         "source_reference": {
+          "message": 32,
+          "text_hash": "e5650489"
+         },
+         "ranges": [
+          {
+           "start": 749,
+           "end": 782
+          },
+          {
+           "start": 776,
+           "end": 782
+          }
+         ],
+         "basis": "total",
+         "derived_gold": 8,
+         "reason": "literal"
+        },
+        "equipment": false,
+        "key": "restore:item.healing_potion:f:common:heal",
+        "src": "engine",
+        "profile": {
+         "kind": "restore",
+         "base": "item.healing_potion",
+         "title": "Healing potion",
+         "rank": "F",
+         "quality": "common",
+         "effect": "heal",
+         "resource": "hp",
+         "amount": 30,
+         "uses": 1,
+         "value_gold": 24
+        }
+       },
+       {
+        "id": "l2",
+        "what": "Burn and Blight Salve",
+        "kind": "goods",
+        "service": null,
+        "qty": 1,
+        "price_gold": 3,
+        "said": "Burn and Blight Salve — 3 gold",
+        "terms": "firm",
+        "condition": null,
+        "evidence": {
+         "source_reference": {
+          "message": 32,
+          "text_hash": "e5650489"
+         },
+         "ranges": [
+          {
+           "start": 879,
+           "end": 911
+          },
+          {
+           "start": 905,
+           "end": 911
+          }
+         ],
+         "basis": "total",
+         "derived_gold": 3,
+         "reason": "literal"
+        },
+        "equipment": false,
+        "profile": null
+       },
+       {
+        "id": "l3",
+        "what": "Whetstone and Oil",
+        "kind": "goods",
+        "service": null,
+        "qty": 1,
+        "price_gold": 1,
+        "said": "Whetstone and Oil — 1 gold",
+        "terms": "firm",
+        "condition": null,
+        "evidence": {
+         "source_reference": {
+          "message": 32,
+          "text_hash": "e5650489"
+         },
+         "ranges": [
+          {
+           "start": 970,
+           "end": 998
+          },
+          {
+           "start": 992,
+           "end": 998
+          }
+         ],
+         "basis": "total",
+         "derived_gold": 1,
+         "reason": "literal"
+        },
+        "equipment": false,
+        "profile": null
+       },
+       {
+        "id": "l4",
+        "what": "Trail Rations, waxed pack",
+        "kind": "goods",
+        "service": null,
+        "qty": 1,
+        "price_gold": 2,
+        "said": "Trail Rations, waxed pack — 2 gold",
+        "terms": "firm",
+        "condition": null,
+        "evidence": {
+         "source_reference": {
+          "message": 32,
+          "text_hash": "e5650489"
+         },
+         "ranges": [
+          {
+           "start": 1035,
+           "end": 1071
+          },
+          {
+           "start": 1065,
+           "end": 1071
+          }
+         ],
+         "basis": "total",
+         "derived_gold": 2,
+         "reason": "literal"
+        },
+        "equipment": false,
+        "profile": null
+       },
+       {
+        "id": "l5",
+        "what": "Rushlight Bundle",
+        "kind": "goods",
+        "service": null,
+        "qty": 1,
+        "price_gold": 1,
+        "said": "Rushlight Bundle — 1 gold",
+        "terms": "firm",
+        "condition": null,
+        "evidence": {
+         "source_reference": {
+          "message": 32,
+          "text_hash": "e5650489"
+         },
+         "ranges": [
+          {
+           "start": 1115,
+           "end": 1142
+          },
+          {
+           "start": 1136,
+           "end": 1142
+          }
+         ],
+         "basis": "total",
+         "derived_gold": 1,
+         "reason": "literal"
+        },
+        "equipment": false,
+        "profile": null
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 70,
+  "action": "I take the Burn and Blight Salve for my arm, a waxed pack of Trail Rations, the Whetstone and Oil, and a Rushlight Bundle — 7 gold all told — and ask the stockwoman to walk me through how the salve is",
+  "events": [
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.t32.4",
+     "lines": [
+      "l2",
+      "l4",
+      "l3",
+      "l5"
+     ],
+     "gold": 7,
+     "seller": "npc.guild_stockwoman_ashbridge"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 57,
+     "delta": -7,
+     "why": "Burn and Blight Salve, Trail Rations, waxed pack, Whetstone and Oil, Rushlight Bundle"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.t32.4",
+     "status": "accepted",
+     "lines": [
+      "l2",
+      "l3",
+      "l4",
+      "l5"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "step": 83,
+  "action": "Kaufen · 24 Gold",
+  "events": [
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.t32.4",
+     "lines": [
+      "l1"
+     ],
+     "gold": 24,
+     "seller": "npc.guild_stockwoman_ashbridge"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 33,
+     "delta": -24,
+     "why": "Healing Draught, small"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.t32.4",
+     "status": "accepted"
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,416 @@
+[
+ {
+  "step": 6,
+  "action": "Tavi brushes the roadside dust from her knees and takes her first proper look at Ashbridge. Two bridges, if the name is honest — she'll want to find out which one carries the stories. She strolls towa",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.t6.1",
+      "seller": "npc.tollwoman",
+      "at": "loc.ashbridge.verge",
+      "status": "open",
+      "canon": false,
+      "turn": 3,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "toll to cross the stone bridge on foot",
+        "kind": "service",
+        "service": "other",
+        "qty": 1,
+        "price_gold": 2,
+        "said": "Toll's two gold, foot traffic",
+        "terms": "firm",
+        "condition": null,
+        "evidence": {
+         "source_reference": {
+          "message": 6,
+          "text_hash": "bf5a587b"
+         },
+         "ranges": [
+          {
+           "start": 1633,
+           "end": 1662
+          },
+          {
+           "start": 1633,
+           "end": 1662
+          }
+         ],
+         "basis": "total",
+         "derived_gold": 2,
+         "reason": "literal"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 9,
+  "action": "Kaufen · 2 Gold",
+  "events": [
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.t6.1",
+     "lines": [
+      "l1"
+     ],
+     "gold": 2,
+     "seller": "npc.tollwoman"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 48,
+     "delta": -2,
+     "why": "toll to cross the stone bridge on foot"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.t6.1",
+     "status": "accepted"
+    }
+   }
+  ]
+ },
+ {
+  "step": 22,
+  "action": "\"A bowl of stew and the truth about this town,\" Tavi says, setting two coins on the counter. \"Who pins those notices, and is there a proper Guild hall in Ashbridge, or does your board do all the hirin",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.t12.2",
+      "seller": "npc.tavernkeeper",
+      "at": "loc.ashbridge.tavern_under_the_broken_spear_sign",
+      "status": "open",
+      "canon": false,
+      "turn": 6,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "bowl of stew with the truth about the town, the notice board and the building by the wall explained",
+        "kind": "service",
+        "service": "meal",
+        "qty": 1,
+        "price_gold": 3,
+        "said": "Stew's two gold. The truth about this town comes with the bowl",
+        "terms": "firm",
+        "condition": null,
+        "evidence": {
+         "source_reference": {
+          "message": 12,
+          "text_hash": "a6466f6b"
+         },
+         "ranges": [
+          {
+           "start": 214,
+           "end": 276
+          }
+         ],
+         "basis": "engine",
+         "derived_gold": 3,
+         "reason": "engine_price"
+        },
+        "reported_gold": 2,
+        "key": "service:meal",
+        "src": "table"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 25,
+  "action": "Bezahlen",
+  "events": [
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 46,
+     "delta": -2,
+     "why": "paid the innkeeper for a bowl of stew and the truth about this town"
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "to": "npc.tavernkeeper",
+     "gold": 2,
+     "for": "a bowl of stew and the truth about this town",
+     "decision": "dec.pay.t6.1",
+     "native": true
+    }
+   }
+  ]
+ },
+ {
+  "step": 33,
+  "action": "Bezahlen",
+  "events": [
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.t12.2",
+     "lines": [
+      "l1"
+     ],
+     "gold": 3,
+     "seller": "npc.tavernkeeper",
+     "decision": "dec.pay.t8.1",
+     "native": true
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 43,
+     "delta": -3,
+     "why": "bowl of stew with the truth about the town, the notice board and the building by the wall explained"
+    }
+   }
+  ]
+ },
+ {
+  "step": 66,
+  "action": "\"Morning,\" she says, crossing to the counter. \"Tanner in the yards sent me — said no sign worth spitting on, but the directions held. Tavi, new to Ashbridge, looking for work and a straight answer. He",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.registration",
+      "seller": "guild",
+      "at": "loc.ashbridge.guild_hall",
+      "status": "open",
+      "canon": true,
+      "turn": 13,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "Guild registration fee",
+        "kind": "service",
+        "service": "guild_registration",
+        "qty": 1,
+        "price_gold": 20
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 69,
+  "action": "Bezahlen",
+  "events": [
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.registration",
+     "lines": [
+      "l1"
+     ],
+     "gold": 20,
+     "seller": "guild",
+     "decision": "dec.pay.t13.2",
+     "native": true
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 23,
+     "delta": -20,
+     "why": "Guild registration fee"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.registration",
+     "status": "accepted"
+    }
+   }
+  ]
+ },
+ {
+  "step": 119,
+  "action": "Ja, zahlen",
+  "events": [
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.t12.2",
+     "lines": [
+      "l1"
+     ],
+     "gold": 3,
+     "seller": "npc.tavernkeeper",
+     "decision": "dec.pay.t24.1",
+     "native": true
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 20,
+     "delta": -3,
+     "why": "bowl of stew with the truth about the town, the notice board and the building by the wall explained"
+    }
+   }
+  ]
+ },
+ {
+  "step": 121,
+  "action": "I count out the coins without argument — talk's worth paying for twice when it's this good. \"Sunniva, past the glue works on Tanner's Lane. That's the one.\" I lift the bowl and drink half the broth do",
+  "events": [
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.t12.2",
+     "lines": [
+      "l1"
+     ],
+     "gold": 3,
+     "seller": "npc.tavernkeeper"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 17,
+     "delta": -3,
+     "why": "bowl of stew with the truth about the town, the notice board and the building by the wall explained"
+    }
+   }
+  ]
+ },
+ {
+  "step": 151,
+  "action": "Aktion senden",
+  "events": [
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.t68.4",
+      "seller": "npc.tavernkeeper",
+      "at": "loc.ashbridge.tavern_under_the_broken_spear_sign",
+      "status": "open",
+      "canon": false,
+      "turn": 30,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "corner room over the yard for the night, including supper and something hot in the morning",
+        "kind": "service",
+        "service": "lodging",
+        "qty": 1,
+        "price_gold": 7,
+        "said": "Eight gold, and that includes supper and something hot in the morning whenever you want it",
+        "terms": "firm",
+        "condition": null,
+        "evidence": {
+         "source_reference": {
+          "message": 68,
+          "text_hash": "5e999d4a"
+         },
+         "ranges": [
+          {
+           "start": 1577,
+           "end": 1667
+          }
+         ],
+         "basis": "engine",
+         "derived_gold": 7,
+         "reason": "engine_price"
+        },
+        "reported_gold": 8,
+        "key": "service:lodging",
+        "src": "table"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "step": 154,
+  "action": "Kaufen · 7 Gold",
+  "events": [
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.t68.4",
+     "lines": [
+      "l1"
+     ],
+     "gold": 7,
+     "seller": "npc.tavernkeeper"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 10,
+     "delta": -7,
+     "why": "corner room over the yard for the night, including supper and something hot in the morning"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.t68.4",
+     "status": "accepted"
+    }
+   }
+  ]
+ },
+ {
+  "step": 179,
+  "action": "A river slime in Ashbridge March · 30 Gold · 115 XP",
+  "events": [
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 40,
+     "delta": 30,
+     "why": "Guild payout: A river slime in Ashbridge March"
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "to": "pc",
+     "from": "guild",
+     "gold": 30,
+     "for": "A river slime in Ashbridge March",
+     "quest": "quest.a_river_slime_in_ashbridge_march",
+     "at": "loc.ashbridge.guild_hall"
+    }
+   }
+  ]
+ }
+]

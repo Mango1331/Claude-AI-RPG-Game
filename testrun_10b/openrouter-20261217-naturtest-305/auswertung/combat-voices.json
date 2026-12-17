@@ -1,0 +1,35 @@
+{
+ "voices": {
+  "A": {
+   "rounds": 35,
+   "modelCalls": 0,
+   "tokensMed": 0,
+   "tokensSum": 0,
+   "usd": 0,
+   "waitMsMed": 16499,
+   "waitMsP90": 26677,
+   "commentMsMed": null
+  },
+  "B": {
+   "rounds": 26,
+   "modelCalls": 26,
+   "tokensMed": 528,
+   "tokensSum": 14258,
+   "usd": 0.00116,
+   "waitMsMed": 14464,
+   "waitMsP90": 27426,
+   "commentMsMed": 2016
+  },
+  "C": {
+   "rounds": 8,
+   "modelCalls": 22,
+   "tokensMed": 41092,
+   "tokensSum": 297594,
+   "usd": 0.01469,
+   "waitMsMed": 31289,
+   "waitMsP90": 64298,
+   "commentMsMed": null
+  }
+ },
+ "emptyComments": 1
+}

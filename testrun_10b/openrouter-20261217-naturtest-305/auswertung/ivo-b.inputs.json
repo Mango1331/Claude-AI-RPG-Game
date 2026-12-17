@@ -1,0 +1,1048 @@
+[
+ {
+  "step": 2,
+  "kind": "hud",
+  "action": "Mage wählen",
+  "note": "Wind-torn chestnut hair and ice-blue eyes — years of ferry wind did that. Royal blue wool and blue-iron trim, like the night shift uniform I never quite took off. Mage it is; confirming.",
+  "inputs": [
+   {
+    "mes": "Mage",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: MAGE — favored INT +1, WIL +1 · Basic Attack granted (P1) STR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Max HP 80 | Max MP 72 | Max STA 100 | Initiative 7 Choose exactly 2 Skills from the Mage Base Pool (for example \"Arcane Bolt + Arcane Ward\"): - Arcane Bolt [Offensive] | Cost 10 MP | Range MEDIUM | Raw = 10 + INT × 1.875 + MATK - Arcane Ward [Defensive] | Cost 10 MP | Effect: create a Barrier with Barrier HP equal to: 6 + (WIL × 1.50)",
+  "ms": 4595
+ },
+ {
+  "step": 5,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "Flame Lance + Blink already selected — long reach for dark water, short hops between lantern posts. Sending it.",
+  "inputs": [
+   {
+    "mes": "Flame Lance + Blink",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Flame Lance (P1), Blink (P1) STARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage HP 80/80 | MP 72/72 | STA 100/100 STR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0 ATK 0 | MATK 10 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equipment:",
+  "ms": 3085
+ },
+ {
+  "step": 6,
+  "kind": "text",
+  "action": "Ivo pauses on the verge, giving his staff a small spin the way he used to spin the lamp-snuffer. Morning light on a strange town — decent time to find out who needs what. \"Let's see the notice board first,\" he mutters, and walks in through Glassmere's gate, keeping an eye out for a Guild board or anyone who looks like they work odd hours.",
+  "note": "Starting the adventure: head into town and look for the Guild notice board, then check Aufträge.",
+  "inputs": [
+   {
+    "mes": "Ivo pauses on the verge, giving his staff a small spin the way he used to spin the lamp-snuffer. Morning light on a strange town — decent time to find out who needs what. \"Let's see the notice board first,\" he mutters, and walks in through Glassmere's gate, keeping an eye out for a Guild board or anyone who looks like they work odd hours.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.glassmere\",\"relation\":\"enter\",\"quote\":\"walks in through Glassmere's gate, keeping an eye out for a Guild board or anyone who looks like they work odd hours\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved place.created×13 place.updated×2 time.advanced entity.created scene.entered entity.updated scene.tactical fact.asserted×2 delta.rejected thread.set×2 knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The gate took him in off the verge without ceremony — a yawning arch, a bored sentry, and then the sound of the city, which at this hour was the sound of work. Somewhere behind the first row of houses a grindstone sang against glass, a long steady note that rose and fell. Water sat in the gutters from the night. The lake showed itself in slices between buildings, flat and bright, and above the rooflines the observatory dome caught the morning and held it. Ivo walked with the staff across his sho",
+  "ms": 38225
+ },
+ {
+  "step": 11,
+  "kind": "text",
+  "action": "\"Morning. Ivo — new to town, looking for Guild work.\" He rests the staff against the counter. \"I saw the notice about lanterns on the mere, three nights from now. I used to keep the lamps lit on a night ferry, so that one caught my eye. Anything doing with that, or anything else the board hasn't got yet? I'm happy with odd hours — night shifts especially.\"",
+  "note": "Enquiring with the clerk about the lantern notice and any work, especially night shifts.",
+  "inputs": [
+   {
+    "mes": "\"Morning. Ivo — new to town, looking for Guild work.\" He rests the staff against the counter. \"I saw the notice about lanterns on the mere, three nights from now. I used to keep the lamps lit on a night ferry, so that one caught my eye. Anything doing with that, or anything else the board hasn't got yet? I'm happy with odd hours — night shifts especially.\"",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected×3 fact.asserted×3 thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "\"Morning yourself.\" The clerk didn't look up from her ledger until she'd finished the line she was writing. Then she set the quill down in the groove of the desk and gave him the once-over that cost her nothing: staff, robes, boots still carrying road dust. \"Ivo. Right. You're the third one this morning to ask about the lanterns, and it's barely past the ninth bell.\" She turned the ledger around so he could see it was nothing to do with him — figures, a column of tallies. \"The board posts at fir",
+  "ms": 44705
+ },
+ {
+  "step": 12,
+  "kind": "text",
+  "action": "\"Registering,\" Ivo says, already reaching for his coin purse. \"Twenty gold's cheap for a look at work the public rail never sees — and I'd rather not queue in the dark tomorrow to lose the good jobs to faster risers anyway.\" He counts out the coins onto the counter. \"Ivo, spelled proper. And while you write that up — the measuring stone, what's that about, exactly? I stand on it and it tells you what I am?\" He tilts his head toward the back door. \"Only I'm curious what it'll say. Mage's all I've ever been, but the stone might know things I don't. Also — those night jobs on the lake, the ones Novices don't want. When the network sends them through, I'd hear about those first, yes? That's the whole reason I'm paying.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Registering,\" Ivo says, already reaching for his coin purse. \"Twenty gold's cheap for a look at work the public rail never sees — and I'd rather not queue in the dark tomorrow to lose the good jobs to faster risers anyway.\" He counts out the coins onto the counter. \"Ivo, spelled proper. And while you write that up — the measuring stone, what's that about, exactly? I stand on it and it tells you w",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"guild.register\",\"quote\":\"\\\"Registering,\\\" Ivo says, already reaching for his coin purse.\"},{\"seq\":2,\"type\":\"pay\",\"to\":\"npc.pguildclerk\",\"gold\":20,\"for\":\"Guild registration fee\",\"needs\":1,\"quote\":\"He counts out the coins onto the counter.\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:",
+   "guild.register:pending:fee"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 entity.updated×2 scene.moved place.updated×3 time.advanced×2 offer.created decision.opened×2 cmd.resolved×2 place.created×9 quest.created×5 anchor.established×3 feature.set board.refreshed outcome.recorded delta.rejected×2 entity.created scene.entered scene.tactical fact.asserted×2 knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, 20 gold (one-time) · wallet 50 gold → 30 gold · to pay it and register, send on its own: #pay dec.pay.t5.2 WORLD TAKEOVER INCOMPLETE — the report broke off at the length limit; the engine's results of this turn stand · Erneut übernehmen · swipe The clerk swept the coins into her hand, counted them with her thumb, and slid twenty into the drawer. The rest she pushed back across the counter in a neat stack. \"You'd overpaid by ten. R",
+  "ms": 46031
+ },
+ {
+  "step": 13,
+  "kind": "hud",
+  "action": "Aushänge für heute lesen",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I read the notices on the board.",
+    "typed": "board.read"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "board.read:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created board.shown place.updated×5 cmd.resolved decision.closed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Gildenbrett · Novice · 5 Aushänge im Gildenbuch",
+  "ms": 10374
+ },
+ {
+  "step": 16,
+  "kind": "hud",
+  "action": "Namen an Clerk weitergeben und Gebühr zahlen.",
+  "note": "The engine still shows me unregistered — the takeover broke mid-report even though the clerk took my coins. Pressing the registration task to settle the fee properly before accepting the crow job.",
+  "inputs": [
+   {
+    "mes": "I pay the clerk 20 gold for Guild registration and give my name.",
+    "typed": "guild.register"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "pay:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained×2 decision.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Registriert · -20 Gold · Gildenrang Novice · Power Rank F · Guild Plate",
+  "ms": 8523
+ },
+ {
+  "step": 18,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "The slate crow sounds like a curious little mystery — wedges snails in split tablets, near Broken Leaves. Cheap job, but I want to see what a slate crow actually is before it gets worse. Accepting.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: A slate crow in Slatefold.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "a_slate_crow_in_slatefold:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · A slate crow in Slatefold",
+  "ms": 6151
+ },
+ {
+  "step": 20,
+  "kind": "text",
+  "action": "I tuck the guild plate into my pack, settle my staff across my shoulders like a boat pole, and set out on foot for Broken Leaves — taking the quiet approach. Old night-shift habit: you learn to arrive without waking the whole shore.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I tuck the guild plate into my pack, settle my staff across my shoulders like a boat pole, and set out on foot for Broken Leaves — taking the quiet approach. Old night-shift habit: you learn to arrive without waking the whole shore.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated scene.moved place.updated×2 time.advanced thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The board held five papers where the public rail had held none that morning. He read them standing, the staff balanced against his hip, and the clerk let him. The one he took was the shortest: A slate crow in Slatefold — thirty gold for the full goal, the birds gone from the hamlet's ledges. She wrote it into the ledger, stamped the slip, and handed it over: a strip of lightly enchanted parchment, the Guild's shield traced in one corner, the ink still smelling of the pen. \"Read it proper before ",
+  "ms": 35514
+ },
+ {
+  "step": 36,
+  "kind": "text",
+  "action": "I follow the cast skin uphill along the ledges, quiet as a night shift, looking for where the trail thins — a crack, an overhang, some den or roost between the slates — before I decide how to take this thing alive.",
+  "note": "Done poking the panels — the working happens on foot now. Hunting the trail to the creature's lair so I can plan a live catch.",
+  "inputs": [
+   {
+    "mes": "I follow the cast skin uphill along the ledges, quiet as a night shift, looking for where the trail thins — a crack, an overhang, some den or roost between the slates — before I decide how to take this thing alive.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"where the trail thins along the ledges\"},\"relation\":\"search\",\"mark\":\"thread.t9.1\",\"after\":null,\"guide\":null,\"alone\":true,\"manner\":{\"kind\":\"stealth\",\"scope\":\"action\"},\"unlisted\":{\"kind\":\"place\",\"name\":\"where the trail thins — a den or roost between the slates\",\"here\":false},\"quote\":\"I follow the cast skin uphill along the ledges, quiet as a night shift\"},{\"seq\":2,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"where the trail thins — a crack, an overhang, some den or roost between the slates\",\"minutes\":null,\"until\":null,\"learn\":null,\"learn_rank\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"needs\":1,\"quote\":\"looking for where the trail thins — a crack, an overhang, some den or roost between the slates\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:",
+   "activity:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded×2 cmd.resolved×2 pulse.rolled outcome.recorded place.created×2 scene.moved time.advanced×2 object.created entity.created×3 scene.entered entity.updated×9 place.updated memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Scree Adder A · HP 40/40 · MEDIUM SEARCH — where the trail thins along the ledges (no roll) SEARCH — where the trail thins — a crack, an overhang, some den or roost between the slat (no roll) WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe The cast skin ended where skins do: in pieces. He found the tail third snagged in a holly root, then a shred the width of a belt caught on gorse, then no",
+  "ms": 67409
+ },
+ {
+  "step": 41,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the queued hour of Blink practice — I want to feel how the hop behaves under my feet before I trust it on loose slate, and it keeps me clear of the dozing adder while I work out the crow problem.",
+  "inputs": [
+   {
+    "mes": "Lernen: Blink (1 Stunde)",
+    "typed": "train"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "activity:resolved:"
+  ],
+  "roles": "player,player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted time.advanced growth.session skill.progress cmd.resolved outcome.recorded memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "PRACTICE — Blink: 60 min → Blink +18 PP He withdrew along the shelf to a flat tablet a dozen paces from the crevice mouth, far enough that the adder's shade ended between them, and sat on the sun-warmed rock with the staff across his knees. The first try was ugly. He pulled the mana the way the Flame Lance always taught him to, and instead of building it leapt — a jolt like a door slamming somewhere behind his ribs, and the world skipped. He was sitting three feet to his left, exactly as before,",
+  "ms": 26365
+ },
+ {
+  "step": 46,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "The travel tool to Broken Leaves is already saved in the ST field — sending it now to actually make the fifteen-minute walk, arriving quietly so I can scout the whitened stretch before picking a fight. The adder stays targeted or not, I'm n",
+  "inputs": [
+   {
+    "mes": "I head for Broken Leaves.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved outcome.recorded entity.updated scene.moved time.advanced fact.asserted quest.detailed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The track down from the high quarries took a quarter hour of loose clatter and gorse, a cart rut white with slate dust, and then the ground opened into the fan of broken tabular rock that gave the place its name. Late afternoon came slantwise across it, throwing each tablet's edge into a thin hard shadow, so the whole slope looked striped like a zebra's back. He came onto the fan from below, quiet out of habit, and stopped where the slope first gave him the whole picture. The tilted shelf stood ",
+  "ms": 39424
+ },
+ {
+  "step": 47,
+  "kind": "text",
+  "action": "Ivo keeps low and works the slope the long way: he circles wide along the foot of the fan, below the adder's line of sight, then climbs the ledges on the far side and comes down on the whitened stretch from above — the same way a crow would. He wants to see what the birds have been working: the crushed-snail sweetness under the tablets, the pale streak on the stone, any feathers or dropped shells. The staff stays in his right hand, and he keeps one landing-spot in mind in case he needs a quick Blink off the slab. If the slate crows are anywhere on the fan, he'll find their perch before they find him.",
+  "note": "Scouting the whitened stretch from above, away from the adder, to locate the crows' actual perch before I commit a spell. Then I'll pick a skill and target in the Kampf panel.",
+  "inputs": [
+   {
+    "mes": "Ivo keeps low and works the slope the long way: he circles wide along the foot of the fan, below the adder's line of sight, then climbs the ledges on the far side and comes down on the whitened stretch from above — the same way a crow would. He wants to see what the birds have been working: the crushed-snail sweetness under the tablets, the pale streak on the stone, any feathers or dropped shells.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.slatefold.broken_leaves.whitened_ledge_stretch\",\"relation\":\"reach\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"manner\":{\"kind\":\"stealth\",\"scope\":\"action\"},\"quote\":\"he circles wide along the foot of the fan, below the adder's line of sight, then climbs the ledges on the far side and comes down on the whitened stretch from above — the same way a crow would\"},{\"seq\":2,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"what the birds have been working: the crushed-snail sweetness under the tablets, the pale streak on the stone, any feathers or dropped shells — the slate crows' perch\",\"minutes\":null,\"until\":null,\"learn\":null,\"learn_rank\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"needs\":1,\"quote\":\"He wants to see what the birds have been working: the crushed-snail sweetness under the tablets, the pale "
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded place.updated scene.entered scene.position scene.awareness object.created quest.detailed thread.set delta.rejected memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Scree Adder A · HP 40/40 · LONG PLACE NOT BOOKED — the reply put Alaric at Whitened ledge stretch; he is still at Broken Leaves. The foot of the fan gave him a long, low route: broken tablet ground, the shards lying flat and only ankle-high, so that the whole mile of his circling made no more noise than a man walking a cobbled yard. Once, passing well below the sun tablet where the adder lay, he raised his head just far enough. It was still there, still stretched, but the shadow o",
+  "ms": 55633
+ },
+ {
+  "step": 48,
+  "kind": "text",
+  "action": "Ivo settles in at the flat tablet he marked — good stone at his back, open ledge in front, and the whitened crack-line a yard below his boots. The pellet says the birds eat here within the hour of a hunt; the empty web and bare perch say they'll be back. He makes himself small against the tablet, staff across his knees, and lets the fan's quiet settle around him the way it did on the night ferry: the wind, the ticking of cooling stone, the far smell of hot rock. He keeps the landing-slab for a Blink in mind and watches the sky over the high rocks where the dark shapes had been. If a slate crow comes home to its workshop, he wants it to find the workshop just as it left it — and him only once the Flame Lance is already chosen in his hand.",
+  "note": "Ambushing the crows' return at the whitened stretch — waiting quietly at the flat tablet so I can hit one at LONG range with Flame Lance the moment it lands, rather than chasing birds over scree.",
+  "inputs": [
+   {
+    "mes": "Ivo settles in at the flat tablet he marked — good stone at his back, open ledge in front, and the whitened crack-line a yard below his boots. The pellet says the birds eat here within the hour of a hunt; the empty web and bare perch say they'll be back. He makes himself small against the tablet, staff across his knees, and lets the fan's quiet settle around him the way it did on the night ferry: ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the flat tablet he marked\"},\"quote\":\"Ivo settles in at the flat tablet he marked\"},{\"seq\":2,\"type\":\"activity\",\"kind\":\"wait\",\"what\":\"in ambush for the slate crow to return to its perch\",\"minutes\":null,\"until\":null,\"watch\":null,\"shelter\":null,\"needs\":1,\"quote\":\"He makes himself small against the tablet, staff across his knees, and lets the fan's quiet settle around him\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded place.updated entity.created scene.entered entity.updated×3 scene.position scene.awareness quest.detailed delta.rejected memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Slate Crow C · HP 22/22 · ENGAGED PLACE NOT BOOKED — the reply put Alaric at Whitened ledge stretch; he is still at Broken Leaves. The waiting had its own shape. He learned it on the night ferry and it held here too: the first ten minutes full of every small sound, the next ten weeding them out — wind, a beetle ticking through shell-hash, the adder below shifting its coils once with a dry slither and pouring itself back into the shade of the crevice as the sun slid. After that the",
+  "ms": 45482
+ },
+ {
+  "step": 51,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is ready: Flame Lance at the unaware crow below-left, before it looks up. Sending now.",
+  "inputs": [
+   {
+    "mes": "I try Flame Lance on Slate Crow C.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started scene.awareness resource.changed entity.status fact.asserted knowledge.gained xp.changed level.up skill.progress career.recorded encounter.ended memory.recorded entity.updated object.created×2 outcome.recorded time.advanced object.marked",
+  "coin": "",
+  "quest": "",
+  "reply": "The crow's beak dipped toward another shell, and the lance of flame took it from the side — no warning rustle, no shadow cast ahead of the strike. Fire struck true through the slate breast, a killing blow that snapped the bird sideways off the pile of hollow shells. It lay in the broken leaves, wings flung wide, black eyes still catching the low sun and giving nothing back. [SYSTEM // COMBAT — local round, short commentary] COMBAT START — AMBUSH Opening: Alaric Flame Lance (ambush) -> Slate Crow",
+  "ms": 15928
+ },
+ {
+  "step": 70,
+  "kind": "hud",
+  "action": "Punkte verteilen",
+  "note": "All five points are placed — INT 8, WIL 9, 0/5 free — but nothing is committed yet. Clicking Punkte verteilen now to lock the distribution before backing out, since that's what wiped my earlier clicks last time.",
+  "inputs": [
+   {
+    "mes": "#assign INT 2 WIL 3",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "stat.assigned×2",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // ASSIGN] INT +2 -> 8 WIL +3 -> 9 Free Stat Points left: 0 (current HP/MP/STA are not refilled) World — Day 1, 14:16 · Caelreth · Broken Leaves · 1 present",
+  "ms": 6001
+ },
+ {
+  "step": 74,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is complete — Flame Lance, LONG range, target Scree Adder A, 16 MP, and the adder is still unaware. Sending the ambush strike now.",
+  "inputs": [
+   {
+    "mes": "I try Flame Lance on Scree Adder A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started scene.awareness resource.changed entity.status fact.asserted knowledge.gained xp.changed level.up skill.progress career.recorded encounter.ended memory.recorded entity.updated object.created×2 outcome.recorded time.advanced",
+  "coin": "",
+  "quest": "",
+  "reply": "The scree adder never saw the fire coming. The lance leapt from the brush and took it broadside, a crushing impact that folded the serpent's coils against the cold ground. It struck once at the air, mouth wide, and then the length of it went slack among the broken leaves, scales still steaming where the flame had found its mark. [SYSTEM // COMBAT — local round, short commentary] COMBAT START — AMBUSH Opening: Alaric Flame Lance (ambush) -> Scree Adder A 40 crit † (MP 56->40) COMBAT END — Scree A",
+  "ms": 16902
+ },
+ {
+  "step": 79,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the drafted 190-minute journey back to the Glassmere guild hall — I'll turn in the crow job there once I arrive.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Glassmere.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered time.advanced resource.changed quest.detailed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MP 40 + 15 = 55/100 · travel Warenangebot (5) The crow never knew. The Flame Lance came down off the flat tablet in a straight burning line and took the bird off its feet mid-swallow, and the second one — the grey stretched in the sun before the crevice, thick as a forearm — died the same way, a bolt of fire out of the high ledges before it had finished turning its head. Two kills, less than a minute between them, and the fan went back to wind and ticking stone. The feathers and talons, the skin",
+  "ms": 36769
+ },
+ {
+  "step": 81,
+  "kind": "hud",
+  "action": "Abgeben · 30 Gold",
+  "note": "The clerk is waiting with the settlement box — handing in the slate crow job right here at the counter.",
+  "inputs": [
+   {
+    "mes": "I hand in the contract: A slate crow in Slatefold.",
+    "typed": "quest.turn_in"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.turn_in:resolved:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked coin.changed transaction.completed xp.changed quest.status fact.asserted×4 knowledge.gained×2 cmd.resolved pulse.rolled outcome.recorded entity.created scene.entered scene.tactical delta.rejected×2 memory.recorded×3 thread.set scene.awareness×2 time.advanced object.marked pulse.outcome extract.applied",
+  "coin": "30 Guild payout: A slate crow in Slatefold",
+  "quest": "a_slate_crow_in_slatefold:active>completed",
+  "reply": "GUILD PAYOUT · +30 gold · Guild payout: A slate crow in Slatefold COIN: 30 → 60 gold The slip crossed the counter with the READY seal facing up, and the clerk gave it no more than a glance before he reached for the stamp. \"Slatefold, and back, in a day,\" he said, pressing it. \"That's the way the job likes to be done.\" He copied the closure into the ledger in a small neat hand, took out thirty gold in flat stacked coins, and counted them onto the wood where the lamp could see them — ten, twenty, ",
+  "ms": 34776
+ },
+ {
+  "step": 82,
+  "kind": "text",
+  "action": "\"Evening,\" I say, and hold up a hand before the clerk can answer for me. \"Don't mind me — I'm just here counting my pay. But I know a plea when I hear one. I kept the lamps lit on a night ferry, back before the Guild. I've a soft spot for anyone still working the water this late.\" I look at her wet knees, the bait-tin. \"You're out on the north shore yourself, are you? So talk to me like the board: what's the drake's habit, where's he gone off to, and what's it worth to you? I can't promise anything — I'm a fire mage, not a goose-catcher — but fire's not nothing if something's got itself into your bird.\"",
+  "note": "Gerda looks like a fellow late-worker — I want to hear the whole story of the goose plea straight from her before I take anything on, and I'll let her set the price.",
+  "inputs": [
+   {
+    "mes": "\"Evening,\" I say, and hold up a hand before the clerk can answer for me. \"Don't mind me — I'm just here counting my pay. But I know a plea when I hear one. I kept the lamps lit on a night ferry, back before the Guild. I've a soft spot for anyone still working the water this late.\" I look at her wet knees, the bait-tin. \"You're out on the north shore yourself, are you? So talk to me like the board:",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded place.created place.updated fact.asserted delta.rejected×2 thread.set memory.recorded×2 time.advanced pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Gerda looked him over once more, the mud on his boots and the staff, and decided something. \"Fire mage,\" she said. \"Well. You'll do to talk to, anyhow.\" She hoisted herself half onto the rail, which the clerk opened his mouth about and then shut again, and got her breath. \"The drake's my old gander's son. Three seasons on the water and never strayed past the reed-line, not once — he comes in at dusk like church. Two days back he went out with the flock in the morning and never came home. The hen",
+  "ms": 38514
+ },
+ {
+  "step": 83,
+  "kind": "text",
+  "action": "I look at the four coins, then at the clerk. \"It needed one. Make it a paper, man — she's stood the deposit, the board can carry it same as anything else. 'Drake, north shore, bring home living or bring word.' That's a job if I ever heard one.\" I turn back to Gerda. \"Five gold if he's breathing, four if I'm the bearer of bad news — I heard it plain and I'll not pretend otherwise. I'll take it as it stands. The old boathouse pilings, you said — half-sunk deck. I'll want to be out there at dusk if he comes in at dusk like church, so I'd best go have a look at that backwater while there's still light to see what I'm standing on. One question before I go: when the hens won't cross the north reeds — do they circle and come home, or do they land and sulk? Birds that land are telling you the trouble's in the air. Birds that come home are telling you it's in the water.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I look at the four coins, then at the clerk. \"It needed one. Make it a paper, man — she's stood the deposit, the board can carry it same as anything else. 'Drake, north shore, bring home living or bring word.' That's a job if I ever heard one.\" I turn back to Gerda. \"Five gold if he's breathing, four if I'm the bearer of bad news — I heard it plain and I'll not pretend otherwise. I'll take it as i",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.glassmere.old_boathouse_backwater\",\"relation\":null,\"mark\":null,\"after\":null,\"guide\":null,\"alone\":true,\"quote\":\"I'd best go have a look at that backwater while there's still light to see what I'm standing on\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated scene.moved place.updated time.advanced resource.changed memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe MP 55 + 2 = 57/100 · travel \"A paper wants the whole reward behind this counter before the board will carry it,\" the clerk said, tapping the rail beside her coins. \"That's the difference between a contract and a plea. Five gold posted, and the first light posting carries it to any taker in the room. What she's laid down is earnest between her and him, and that the ",
+  "ms": 97737
+ },
+ {
+  "step": 85,
+  "kind": "text",
+  "action": "I go in the way a lamplighter goes along a wet parapet — slow, weight on the outside of each foot, staff carried not planted. The fallen willow gives me a screen to the last of its trunk; I settle there with the reeds at my back and let the water do the talking.\n\nTen breaths, still. Then I read it the way I used to read a river: the stillness is too complete. Not wind-still — held-still. The reed line out in the mere runs a fine ripple, but inside the backwater the surface is poured glass, and there's a slick lane of it running from the gap under the canted deck out toward open water, like something's been coming and going on a schedule and smoothed the road behind it.\n\nI look for the drake's sign without looking for the drake: no feathers on the pilings, no droppings on the planks that still stand above water, but down at the deck's drowned edge there's a smear in the duckweed — a broad body-shaped hole in the green, edges still closing in. Fresh. Hours old, maybe less. He came here, and something let him leave or didn't.\n\nI keep my eyes on the gap under the deck — the dark water beneath the floorboards where the reeds grow up through the rot — and I wait for dusk, and whatever keeps its church hours in there.",
+  "note": "Reading the water before dusk: the slick lane and the fresh duckweed hole say the drake's been here recently, and the held-still surface says whatever's here moves on a routine. I'll watch the deck gap from cover as the light goes.",
+  "inputs": [
+   {
+    "mes": "I go in the way a lamplighter goes along a wet parapet — slow, weight on the outside of each foot, staff carried not planted. The fallen willow gives me a screen to the last of its trunk; I settle there with the reeds at my back and let the water do the talking.\n\nTen breaths, still. Then I read it the way I used to read a river: the stillness is too complete. Not wind-still — held-still. The reed ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the fallen willow\"},\"manner\":{\"kind\":\"stealth\",\"scope\":\"action\"},\"quote\":\"I go in the way a lamplighter goes along a wet parapet — slow, weight on the outside of each foot, staff carried not planted. The fallen willow gives me a screen to the last of its trunk; I settle there with the reeds at my back\"},{\"seq\":2,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"the drake's sign at the boathouse\",\"minutes\":null,\"until\":null,\"quote\":\"I look for the drake's sign without looking for the drake\"},{\"seq\":3,\"type\":\"activity\",\"kind\":\"wait\",\"what\":\"watching the gap under the deck for whatever comes at dusk\",\"minutes\":null,\"until\":\"evening\",\"quote\":\"I keep my eyes on the gap under the deck — the dark water beneath the floorboards where the reeds grow up through the rot — and I wait for dusk\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place",
+   "activity:authorized:",
+   "activity:resolved:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded pulse.rolled time.advanced cmd.resolved×3 outcome.recorded fact.asserted×3 object.created thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "SEARCH — the drake's sign at the boathouse (no roll) The willow's trunk took his weight with a wet creak, and the bark smelled of something long drowned. Ten breaths went by, and the backwater did the talking. The quiet in it was not the quiet of evening — the far shore still carried the day's last birds, the road behind him a cart and a dog — but inside the inlet nothing moved at all, as if the water there had been told to hold still. The search gave its answers slowly, in the way of water answ",
+  "ms": 42008
+ },
+ {
+  "step": 90,
+  "kind": "text",
+  "action": "I don't move. The willow trunk at my back, reeds at my shoulders, and my breath let out slow through my nose the way you learn on a night ferry — anything that lives on dark water reads motion before it reads anything else.\n\nWhatever turned under that deck, the tracks said the drake went out toward the open mere hours ago. So either he's come back early to his church, or something else keeps the pew he leaves warm. I watch the lane in the duckweed, not the gap — water tells you where a thing is going, not where it is. If the lane pushes outward toward the mere, whatever's under there is leaving, and I let it. If it pushes inward, toward the deck, it's coming home, and I'll want to know what I'm sharing the shoreline with before I decide whether my fire has any business being lit.\n\nAnd I listen below the water-line, the way you listen to a hull: if it's a goose under there, drowned or dragged, it'll knock soft and settle. If it's alive and breathing a reed-gap, it'll come up for air sooner or later, and the dark will give me the sound of it.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I don't move. The willow trunk at my back, reeds at my shoulders, and my breath let out slow through my nose the way you learn on a night ferry — anything that lives on dark water reads motion before it reads anything else.\n\nWhatever turned under that deck, the tracks said the drake went out toward the open mere hours ago. So either he's come back early to his church, or something else keeps the p",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"activity\",\"kind\":\"wait\",\"what\":\"watching the lane in the duckweed and listening below the water-line for whatever is under the deck\",\"minutes\":null,\"until\":null,\"watch\":null,\"shelter\":null,\"quote\":\"I don't move... I watch the lane in the duckweed, not the gap... And I listen below the water-line\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"activity\",\"kind\":\"wait\",\"what\":\"watching the lane in the duckweed and listening below the water-line for whatever is under the deck\",\"minutes\":null,\"until\":null,\"watch\":null,\"shelter\":null,\"quote\":\"I watch the lane in the duckweed, not the gap\"}]}"
+  ],
+  "cmds": [
+   "activity:authorized:"
+  ],
+  "roles": "player,plan,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded entity.created entity.updated×2 thread.set time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The light went down in the west the way a lamp goes down when the oil runs thin, and the backwater kept its held silence around him. He gave the water below the deck its listening. There was nothing to hear. No soft knocking, no shifting weed, no small gasp of air taken at some hidden reed-gap — the dark under the floorboards was as empty as a drained hold. Whatever had pushed the surface toward the lane had not stayed to be heard. The lane itself told the rest. An hour into the failing light, t",
+  "ms": 39788
+ },
+ {
+  "step": 95,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the shore-wise travel to North Lens, moving quiet like a lamp-round — following that strayed goose call while the big shape stays out on the mere.",
+  "inputs": [
+   {
+    "mes": "I head for North Lens.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved place.updated time.advanced resource.changed thread.set memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MP 57 + 1 = 58/100 · travel The road back along the shore ran the same in the dark as it had in the failing light, only colder. The eel-fisher was gone from the reeds, his wicker pots stacked and lashed above the waterline, and the track carried him at an easy walk — the mere a black stillness to his left, the lamps of Glassmere gathering ahead until the road tipped down toward the water-gate and the smell of the city reached him: woodsmoke, wet stone, and the faint mineral reek of the grinding ",
+  "ms": 28026
+ },
+ {
+  "step": 96,
+  "kind": "text",
+  "action": "I give the door with the light under it a knuckle-rap — not the watch knock, just the polite one — and when it opens I nod at the wheel, the work, the hour. \"Evening. Night shift myself, or I was. Ivo, off the ferries.\" I tip my head toward the dark water. \"You'll have heard that goose out on the reed-line — the flat one, gone astray. It's been calling the better part of an hour. Do folk here go out to a strayed bird, or does the mere keep its own? I'd hate to leave a wanting thing out there all night, and I'd as soon not walk a strange shoreline blind. Anything I should know about that stretch before I take a lamp to it — what lives out past the reeds, what the water does after dark?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I give the door with the light under it a knuckle-rap — not the watch knock, just the polite one — and when it opens I nod at the wheel, the work, the hour. \"Evening. Night shift myself, or I was. Ivo, off the ferries.\" I tip my head toward the dark water. \"You'll have heard that goose out on the reed-line — the flat one, gone astray. It's been calling the better part of an hour. Do folk here go o",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected×2 place.created place.updated overreach.noted entity.created scene.entered scene.tactical fact.asserted entity.updated scene.position knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Edwin Sutter · ENGAGED OVERREACH — the reply decided for Alaric what he had not decided (the reply took Alaric to Edwin Sutter's workroom without a step of his); it was not applied · swipe to retell WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the report broke off at the length limit; the engine's results of this turn stand · Erneut übernehmen · swipe The knuckle-rap cut through the wheel's ring, and the wheel stopped. The door opened on a narrow workroom li",
+  "ms": 46572
+ },
+ {
+  "step": 97,
+  "kind": "text",
+  "action": "\"A gold piece it is, and it comes back to this door — I keep my kit honest.\" I set the coin on the bench where the light shows it. \"I've worked fog water before, so I'll believe you about a lamp that lies. On the ferries we trimmed ours low and read the water by ear when the light gave out. A strayed bird reads the lamps too, that's the thing — it'll come to a light when it won't come to a voice. That's half the reason I'm going.\"\n\nI take the lamp down and test the shutter with my thumb, check the oil by smell and heft.\n\n\"Tell me the other half, though, Edwin. These things the eel-men don't name — do they meddle with a small boat and a man on a reed-line, or do they keep to the deep channel? And that fox that took the flock — is it like to still be working the reeds, or does a fox eat and go home? I'd as soon know whether I'm walking out past a mourner or past a hunter's larder.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"A gold piece it is, and it comes back to this door — I keep my kit honest.\" I set the coin on the bench where the light shows it. \"I've worked fog water before, so I'll believe you about a lamp that lies. On the ferries we trimmed ours low and read the water by ear when the light gave out. A strayed bird reads the lamps too, that's the thing — it'll come to a light when it won't come to a voice. ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"trade\",\"line\":null,\"with\":\"npc.edwin_sutter\",\"what\":\"the shuttered lamp for a gold piece, to come back to this door when done\",\"side\":\"buy\",\"qty\":null,\"alt\":[],\"limit\":null,\"quote\":\"A gold piece it is, and it comes back to this door\"}]}"
+  ],
+  "cmds": [
+   "trade:pending:no_price"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted decision.opened cmd.resolved outcome.recorded delta.rejected fact.asserted×2 thread.set offer.created object.created decision.closed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the report broke off at the length limit; the engine's results of this turn stand · Erneut übernehmen · swipe Warenangebot (1) Edwin snorted at the questions, not unkindly, and came off the coals. \"Ferryman, I polish glass. What I know is what the eel-men say over their pots, and what they say is: deep channel, night, leave it be.\" He held up a hand, thumb and finger an inch apart. \"Small boats keep the shore shallows and don't ",
+  "ms": 64355
+ },
+ {
+  "step": 100,
+  "kind": "hud",
+  "action": "Kaufen · 1 Gold",
+  "note": "The trade reads right — lamp for 1 gold, hire terms as agreed. Confirming the purchase, then back out the door and down to the reed-line with the lamp shuttered low.",
+  "inputs": [
+   {
+    "mes": "I buy 1 × shuttered lamp on hire — it comes back to this door, glass wiped of soot from Edwin Sutter, polisher, broad through the shoulders for 1 gold in total.",
+    "typed": "trade.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "offer.accept:resolved:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted transaction.completed coin.changed service.granted offer.closed cmd.resolved pulse.rolled outcome.recorded object.moved fact.asserted thread.set delta.rejected memory.recorded×2 time.advanced pulse.outcome service.fulfilled extract.applied",
+  "coin": "-1 shuttered lamp on hire — it comes back to this door, glass wiped of soot",
+  "quest": "",
+  "reply": "PURCHASE COMPLETE · -1 gold · shuttered lamp on hire — it comes back to this door, glass wiped of soot COIN: 60 → 59 gold ITEM + shuttered lamp SERVICE GIVEN — shuttered lamp on hire — it comes back to this door, glass wiped of soot (Edwin Sutter): paid before, given now (handed over); nothing of it is owed any more. The gold rang on the bench, and Edwin slid it off with a thumb without looking at it — the weight told him what it was. He turned the lamp around and pushed it across the wood the s",
+  "ms": 35986
+ },
+ {
+  "step": 106,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the queued quiet travel to the Old boathouse backwater — lamp trimmed low, shore shallows on the right, reading the reed-line by ear the way Edwin and the night ferries taught.",
+  "inputs": [
+   {
+    "mes": "I head for Old boathouse backwater, keeping out of sight.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded entity.updated scene.moved time.advanced resource.changed delta.rejected×3 object.created×2 scene.concealed check.recorded memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe MP 58 + 1 = 59/100 · travel CHECK — Stealth: automatic success (nobody present to notice) The streets gave him the quarter hour without complaint. North Lens was closing up: a lamplighter working his pole along the quay wall, two lens-grinders heading home with the stiff walk of men who had bent over a wheel since morning light, a tavern door spilling fiddle",
+  "ms": 67324
+ },
+ {
+  "step": 107,
+  "kind": "text",
+  "action": "Alaric crouches at the top of the bank first and stays there a long moment, lamp shuttered to a slit, letting his eyes do the walking. One broad track out, none back. A drake dead on the mud with its beak open and empty — not torn, just done. And that pale grey thing beside it, stiff, forearm-thick. He eases down the bank with the oar-hand quiet, keeps the willow between him and the open water, and tilts the shutter a thumb wider over the mud shelf. He looks at the grey thing properly before he touches anything: is it eel-skin, a snake, a bird's neck, something shed? Then he reads the track the way he read ice — which way the mud is pushed, heel or head, one animal or a drag. And he listens. If the reeds have gone quiet out there, he wants to know it from the bank, not from a boat.",
+  "note": "Reading the kill site before committing to the water — the grey thing and the one-way track should tell me what took the goose, and Edwin's warning says listen first.",
+  "inputs": [
+   {
+    "mes": "Alaric crouches at the top of the bank first and stays there a long moment, lamp shuttered to a slit, letting his eyes do the walking. One broad track out, none back. A drake dead on the mud with its beak open and empty — not torn, just done. And that pale grey thing beside it, stiff, forearm-thick. He eases down the bank with the oar-hand quiet, keeps the willow between him and the open water, an",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the mud shelf below the deck\"},\"quote\":\"He eases down the bank with the oar-hand quiet, keeps the willow between him and the open water\"},{\"seq\":2,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"the grey thing, the drake and the broad track in the mud, and listening to the reeds\",\"minutes\":null,\"until\":null,\"quote\":\"He looks at the grey thing properly before he touches anything: is it eel-skin, a snake, a bird's neck, something shed? Then he reads the track the way he read ice — which way the mud is pushed, heel or head, one animal or a drag. And he listens.\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded entity.created×2 scene.entered×2 entity.updated×7 entity.status×2 fact.asserted×2 thread.set×2 time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The bank held him. Cold came up through his knees where the shell cinder had gone damp, and the lamp's slit of light lay on the mud shelf like a coin dropped edgewise, touching the drake's back and a hand's width of the grey thing and nothing else. The grey thing was an eel. Bigger than any eel had a right to be — forearm-thick where it lay in its own curve, pale grey now because the slime had dried to a matte of dust and reed-fuzz. He put the light along it a span at a time. No wound. No tear, ",
+  "ms": 43051
+ },
+ {
+  "step": 112,
+  "kind": "text",
+  "action": "Alaric leaves the spell sheathed for the moment — no point loosing fire at water he hasn't seen into. He moves along the bank to the edge of the deck itself, boots finding the soundest boards, and tilts the lamp shutter wide over the gap between the pilings. He looks straight down into the black water and holds still: where is that oar-length shape now, how far under, and how much of it is there?",
+  "note": "No enemy target showed up in the draft, so I'm spotting it first with the lamp before committing Flame Lance — want to see what I'm aiming at under the deck.",
+  "inputs": [],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [
+   "unsent"
+  ],
+  "unsent": {
+   "notice": ""
+  },
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "The bank held him. Cold came up through his knees where the shell cinder had gone damp, and the lamp's slit of light lay on the mud shelf like a coin dropped edgewise, touching the drake's back and a hand's width of the grey thing and nothing else. The grey thing was an eel. Bigger than any eel had a right to be — forearm-thick where it lay in its own curve, pale grey now because the slime had dried to a matte of dust and reed-fuzz. He put the light along it a span at a time. No wound. No tear, ",
+  "ms": 11621
+ },
+ {
+  "step": 117,
+  "kind": "text",
+  "action": "Alaric leaves the spell sheathed for the moment — no point loosing fire at water he hasn't seen into. He moves along the bank to the edge of the deck itself, boots finding the soundest boards, and tilts the lamp shutter wide over the gap between the pilings. He looks straight down into the black water and holds still: where is that oar-length shape now, how far under, and how much of it is there?",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Alaric leaves the spell sheathed for the moment — no point loosing fire at water he hasn't seen into. He moves along the bank to the edge of the deck itself, boots finding the soundest boards, and tilts the lamp shutter wide over the gap between the pilings. He looks straight down into the black water and holds still: where is that oar-length shape now, how far under, and how much of it is there?",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the edge of the deck\"},\"quote\":\"He moves along the bank to the edge of the deck itself\"},{\"seq\":2,\"type\":\"use\",\"object\":\"obj.t52.shuttered_lamp\",\"qty\":null,\"quote\":\"tilts the lamp shutter wide over the gap between the pilings\"},{\"seq\":3,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"the black water under the deck for the oar-length shape\",\"minutes\":null,\"until\":null,\"learn\":null,\"learn_rank\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"quote\":\"He looks straight down into the black water and holds still: where is that oar-length shape now, how far under, and how much of it is there?\"}]}"
+  ],
+  "cmds": [
+   "use:resolved:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded object.created entity.created scene.entered entity.updated×4 thread.set×2 scene.left time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The boards took his weight one at a time. He kept off the rotten span, found the soundest plank where it crossed the pile, and let the shutter wide. The light went down into the gap and died young. An arm's length of water it owned — green-black, thick with the day's stirred silt — showing him the near piling furred in weed, and the second piling with its old grey scuff at the waterline. Below the scuff the story went on: fresher marks, pale through the slime, running down under the surface, and",
+  "ms": 46224
+ },
+ {
+  "step": 126,
+  "kind": "text",
+  "action": "I step back off the deck onto the bank, keeping the willow between me and the water, and go back to reading the story on the mud shelf. First the dead eel: I put the lamp along it slow, head to kink, and measure it against my own arm — forearm-thick, but how long? I want the whole length of it, and a closer look at that kink three lengths back from the head. Did something bend it, or did it bend itself? Then the fresh scuff at the waterline of the second piling — how wide, how deep-bitten into the slime, does the width of it match the dead eel or is the live one bigger? I hold the light there a while and listen past the second bend again. Same straight line of silence, or has it moved — nearer, or gone?",
+  "note": "Reading the scene before touching anything — the dead eel's kink and the piling scuff-width should tell me if the live one is kin or something else.",
+  "inputs": [
+   {
+    "mes": "I step back off the deck onto the bank, keeping the willow between me and the water, and go back to reading the story on the mud shelf. First the dead eel: I put the lamp along it slow, head to kink, and measure it against my own arm — forearm-thick, but how long? I want the whole length of it, and a closer look at that kink three lengths back from the head. Did something bend it, or did it bend i",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the bank\"},\"quote\":\"I step back off the deck onto the bank, keeping the willow between me and the water\"},{\"seq\":2,\"type\":\"use\",\"object\":\"obj.t52.shuttered_lamp\",\"qty\":null,\"quote\":\"I put the lamp along it slow, head to kink\"},{\"seq\":3,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"the story on the mud shelf: the dead eel's whole length and the kink three lengths back from the head, the fresh scuff at the waterline of the second piling, and listening past the second bend for whether the line of silence has moved\",\"minutes\":null,\"until\":null,\"learn\":null,\"learn_rank\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"watch\":null,\"shelter\":null,\"quote\":\"I go back to reading the story on the mud shelf. First the dead eel: I put the lamp along it slow, head to kink, and measure it against my own arm — forearm-thick, but how long? I wan"
+  ],
+  "cmds": [
+   "go:resolved:within the place",
+   "use:resolved:",
+   "activity:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded cmd.resolved×3 pulse.rolled outcome.recorded delta.rejected×2 fact.asserted thread.set time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "SEARCH — the story on the mud shelf: the dead eel's whole length and the kink three lengt (no roll) The eel measured longer than he'd guessed from the top of the bank. He laid the lamp's edge of light along it and walked his own arm down as the rule: shoulder to fingertip, then shoulder to fingertip again, and the tail was still going — seven feet of eel if it was an inch, thick as a sow's leg at the middle and only tapering in the last yard. It would have needed both his arms to lift, and then ",
+  "ms": 49632
+ },
+ {
+  "step": 132,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the prepared travel draft to the Guild hall — the eel job needs a stamped board, daylight and hopefully a second pair of hands.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Glassmere.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered time.advanced resource.changed delta.rejected memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MP 59 + 1 = 60/100 · travel Warenangebot (5) He left the silence behind him one plank at a time, and did not look back at the water. The lane off the backwater took him up between garden walls, and by the third turning the mere had gone out of his ears — a cart wheeling somewhere, a dog, a window of yellow light with voices in it. Glassmere in the evening smelled of coal smoke and fish and the cold stone smell the lake gave everything after dark. Lamplighters were working the lower streets; he p",
+  "ms": 42375
+ },
+ {
+  "step": 134,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Taking the Glimmerdeep clearance properly from the board — stamped, sealed, and paid. The eel story gets told with a contract behind it.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: Clear Glimmerdeep Grotto, level 1.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "clear_glimmerdeep_grotto_level_1:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · Clear Glimmerdeep Grotto, level 1",
+  "ms": 19821
+ },
+ {
+  "step": 139,
+  "kind": "hud",
+  "action": "Verhandeln",
+  "note": "Can't afford 80 with 59 in the pouch — but the value guide says ~120, so the asking price isn't sacred. Worth a word with the clerk before I walk away.",
+  "inputs": [
+   {
+    "mes": "I ask Clerk for better terms on Primer of Strike, Primer of Bolt, Primer of Guard, Primer of Ward, Primer of Mend. I have not accepted the deal.",
+    "typed": "trade.ask"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "other:resolved:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe The Glimmerdeep slip was already in his hand by then — she'd stamped it, logged it in the roll and slid it across the counter with two fingers before he'd finished asking, the way she did things that were done. \"Better terms,\" she said, when he'd laid the five primer names out. The pen went down. She looked at him the way she'd looked at the Slatefold gold, countin",
+  "ms": 85100
+ },
+ {
+  "step": 142,
+  "kind": "hud",
+  "action": "Gildenbrett lesen",
+  "note": "Checking the full board before anything else — the dockman said he'd post the lamp-walk tonight, and a paid lantern walk is my old shift with wages on it. The haul-road notice is up but that's not my night's work; the grotto slip is already",
+  "inputs": [
+   {
+    "mes": "I read the notices on the board.",
+    "typed": "board.read"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "board.read:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted board.shown cmd.resolved outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Gildenbrett · Novice · 3 Aushänge im Gildenbuch",
+  "ms": 23315
+ },
+ {
+  "step": 152,
+  "kind": "hud",
+  "action": "Verhandeln",
+  "note": "The full hand is in the basket at list price, so I'm putting her own terms back to her with Verhandeln — five primers at the hand rate of fifty the lot — before I buy.",
+  "inputs": [
+   {
+    "mes": "I ask Clerk for better terms on Primer of Strike, Primer of Bolt, Primer of Guard, Primer of Ward, Primer of Mend. I have not accepted the deal.",
+    "typed": "trade.ask"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "other:resolved:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe The clerk's pen stopped a second time, and this time she set it down in the groove of the ledger and left it there. \"You asked me that not a minute ago,\" she said. \"The answer hasn't ripened since. Fifty the set, sixty if you split them up, and the binder's price is printed where the Magisters can read it too. There's no second discount behind the counter, and ther",
+  "ms": 84129
+ },
+ {
+  "step": 160,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I head for the gate of Glimmerdeep Grotto.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.established intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved place.updated×2 time.advanced resource.changed quest.detailed thread.set dungeon.booked memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MP 60 + 2 = 62/100 · travel SYSTEM — DUNGEON GATE · Glimmerdeep Grotto Status: OPEN · Inside: 0/6 · His party: 1 · Cycle 1: renews in 2d 23h Known levels: level 1: Rank F Access: registered Guild members · Fee: Waived — authorized contract (\"Clear Glimmerdeep Grotto, level 1\") ENTER DUNGEON? — he goes in when he says so (this card books nothing) The clerk said nothing about the gate road, and he didn't ask. The street door let him out into the coal-smell dark, and the climb began almost at once:",
+  "ms": 44988
+ },
+ {
+  "step": 163,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the queued plan — entering the grotto quietly to scout what's pale in that first pool before it spots me.",
+  "inputs": [
+   {
+    "mes": "I enter Glimmerdeep Grotto, keeping out of sight.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.ahead cmd.resolved outcome.recorded place.created link.set scene.moved place.updated dungeon.part time.advanced resource.changed entity.created×4 scene.entered×4 entity.updated×16 dungeon.slot dungeon.booked scene.concealed scene.awareness×4 check.recorded memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 4 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. ACTIVE SCENE — Glass Beetle A · HP 24/24 · MEDIUM ACTIVE SCENE — Glass Beetle B · HP 29/29 · MEDIUM ACTIVE SCENE — Glass Beetle C · HP 38/38 · MEDIUM ACTIVE SCENE — Glass Beetle D · HP 43/43 · MEDIUM MP 62 + 1 = 63/100 · travel CHECK — Stealth (AGI 5) vs Detection of glimmerdeep_grotto_c1_l1_e1 1 (PER 5): 50% · d100 3 → SUCCESS ENTERED — Glimmerdeep Grotto, Level 1 · Rank",
+  "ms": 59302
+ },
+ {
+  "step": 167,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the ambush: Flame Lance into the nearest unaware beetle from the dark.",
+  "inputs": [
+   {
+    "mes": "I try Flame Lance on Glass Beetle A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started scene.awareness resource.changed entity.status fact.asserted knowledge.gained xp.changed level.up skill.progress career.recorded encounter.ended memory.recorded entity.updated object.created outcome.recorded time.advanced dungeon.booked",
+  "coin": "",
+  "quest": "",
+  "reply": "The lance leapt from his staff before the water could still its trembling. Fire crossed the grotto in a single shrieking line and struck the beetle where its plates met, the blast punching through shell and the glow beyond it. Crystal light scattered off shards as the creature collapsed mid-click, its song cut short, its mirrored ruin sliding across the floor toward his hiding dark. [SYSTEM // COMBAT — local round, short commentary] COMBAT START — AMBUSH Opening: Alaric Flame Lance (ambush) -> G",
+  "ms": 29221
+ },
+ {
+  "step": 179,
+  "kind": "hud",
+  "action": "Punkte verteilen",
+  "note": "Confirming the VIT 9 / PER 8 distribution with Punkte verteilen, then back to the grotto — three glass beetles still clicking in there.",
+  "inputs": [
+   {
+    "mes": "#assign VIT 4 INT 3 PER 3",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "stat.assigned×3",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // ASSIGN] VIT +4 -> 9 INT +3 -> 11 PER +3 -> 8 Free Stat Points left: 0 (current HP/MP/STA are not refilled) World — Day 1, 21:16 · Caelreth · Glimmerdeep Grotto · part 1 of level 1 · Dungeon level 1 · 3 present",
+  "ms": 19407
+ },
+ {
+  "step": 185,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is complete — Flame Lance into unaware Glass Beetle B, same ambush setup as the first crit. Sending it.",
+  "inputs": [
+   {
+    "mes": "I try Flame Lance on Glass Beetle B.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started scene.awareness resource.changed entity.status fact.asserted knowledge.gained xp.changed skill.progress career.recorded encounter.ended memory.recorded entity.updated object.added outcome.recorded time.advanced dungeon.booked",
+  "coin": "",
+  "quest": "",
+  "reply": "The ambush had been his alone. He loosed the Flame Lance before the beetle knew anything was wrong, and the bolt struck with such force that the creature's armored body simply gave way, crushed through in a single instant of burning light. What had been a living glass thing was a dead one by the time the fire faded, its legs folded beneath it, motionless on the cavern floor. [SYSTEM // COMBAT — local round, short commentary] COMBAT START — AMBUSH Opening: Alaric Flame Lance (ambush) -> Glass Bee",
+  "ms": 34475
+ }
+]

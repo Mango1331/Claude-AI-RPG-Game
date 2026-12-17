@@ -1,0 +1,116 @@
+{
+ "file": "rec/B3-reise.gz",
+ "campaign": {
+  "id": "bda34669-23c0-41df-b7cb-6f50687954a1",
+  "person": "Bero",
+  "seed": 72003,
+  "city": "Glassmere",
+  "demo": false,
+  "brief": "Short session tonight. You are restless in town: travel somewhere you have never been, find out what is there, and come back or press on as you see fit."
+ },
+ "complete": true,
+ "steps": 65,
+ "inputs": 20,
+ "inputEntries": 20,
+ "hud": 5,
+ "text": 15,
+ "unsent": 0,
+ "localSteps": 47,
+ "pcDead": false,
+ "level": 1,
+ "xp": 0,
+ "gold": 50,
+ "hp": 85,
+ "cls": "warrior",
+ "status": "alive",
+ "skills": [
+  "warrior.basic_attack",
+  "warrior.heavy_slash",
+  "warrior.guard"
+ ],
+ "equipment": {
+  "clothing": "simple_travelers_clothes",
+  "weapon": "starter_longsword_r2",
+  "armor": "starter_heavy_armor"
+ },
+ "inventory": {
+  "small_pouch": 1
+ },
+ "party": [],
+ "guild": null,
+ "extractFailed": 2,
+ "deltaRejected": 13,
+ "questStatus": [],
+ "combatInputs": 0,
+ "voices": {},
+ "eventTypes": {
+  "campaign.started": 1,
+  "turn.begun": 20,
+  "creation.class_selected": 1,
+  "outcome.recorded": 20,
+  "creation.completed": 1,
+  "cmd.interpreted": 18,
+  "cmd.resolved": 17,
+  "pulse.rolled": 16,
+  "delta.rejected": 13,
+  "memory.recorded": 22,
+  "pulse.outcome": 18,
+  "extract.applied": 16,
+  "scene.moved": 7,
+  "place.created": 21,
+  "place.updated": 9,
+  "time.advanced": 17,
+  "entity.created": 14,
+  "scene.entered": 13,
+  "scene.tactical": 3,
+  "fact.asserted": 14,
+  "knowledge.gained": 4,
+  "offer.created": 1,
+  "entity.updated": 36,
+  "object.created": 7,
+  "thread.set": 9,
+  "check.recorded": 4,
+  "scene.position": 2,
+  "object.moved": 2,
+  "intent.set": 4,
+  "object.marked": 1,
+  "scene.concealed": 1,
+  "scene.awareness": 3,
+  "extract.failed": 2
+ },
+ "calls": {
+  "player": {
+   "n": 65,
+   "usd": 0.012641864000000001,
+   "tokens": 231674,
+   "ms": 267693,
+   "length": 0,
+   "empty": 0
+  },
+  "plan": {
+   "n": 17,
+   "usd": 0.011429171999999998,
+   "tokens": 245403,
+   "ms": 59613,
+   "length": 0,
+   "empty": 0
+  },
+  "narrator": {
+   "n": 18,
+   "usd": 0.013638267999999999,
+   "tokens": 258908,
+   "ms": 149807,
+   "length": 0,
+   "empty": 0
+  },
+  "extract": {
+   "n": 24,
+   "usd": 0.022130658,
+   "tokens": 297866,
+   "ms": 394315,
+   "length": 8,
+   "empty": 8
+  }
+ },
+ "elapsedMin": 21.55
+}

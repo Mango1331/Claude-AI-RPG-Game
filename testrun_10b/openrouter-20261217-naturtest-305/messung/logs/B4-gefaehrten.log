@@ -1,0 +1,77 @@
+start 2026-12-17T15:07:38Z live B4-gefaehrten B4-gefaehrten sb=-4
+step 1
+step 2
+step 3
+step 4
+step 5
+step 6
+step 7
+step 8
+step 9
+step 10
+step 11
+step 12
+step 13
+step 14
+step 15
+step 16
+step 17
+step 18
+step 19
+step 20
+step 21
+step 22
+step 23
+step 24
+step 25
+step 26
+step 27
+step 28
+step 29
+step 30
+step 31
+step 32
+step 33
+step 34
+step 35
+step 36
+step 37
+step 38
+step 39
+step 40
+step 41
+step 42
+step 43
+step 44
+step 45
+step 46
+step 47
+step 48
+{"passed":"08daf09a-c568-455a-99d7-5eea528662f7/48/1","role":"plan","finish":"length","chars":0}
+{"passed":"08daf09a-c568-455a-99d7-5eea528662f7/48/4","role":"extract","finish":"length","chars":0}
+{"passed":"08daf09a-c568-455a-99d7-5eea528662f7/48/5","role":"extract","finish":"length","chars":0}
+{"finding":"extract.failed","step":48}
+step 49
+step 50
+step 51
+step 52
+step 53
+step 54
+step 55
+step 56
+step 57
+step 58
+step 59
+step 60
+step 61
+step 62
+step 63
+step 64
+step 65
+step 66
+step 67
+step 68
+step 69
+step 70
+{"campaign":"08daf09a-c568-455a-99d7-5eea528662f7","complete":true,"steps":70,"local":58,"inputs":20,"elapsedMs":840650,"text":7,"ui":63,"issues":[{"step":34,"action":"text","reasons":["cmd.refused","delta.rejected"]},{"step":44,"action":"text","reasons":["cmd.refused","delta.rejected"]},{"step":48,"action":"text","reasons":["extract.failed"]},{"step":58,"action":"text","reasons":["delta.rejected"]},{"step":65,"action":"text","reasons":["cmd.refused","delta.rejected"]}],"quests":[{"step":48,"id":"quest.clear_mossback_warrens_level_1","family":"clear","status":"active"},{"step":53,"id":"quest.a_river_slime_in_ashbridge_march","family":"hunt","status":"active"},{"step":70,"id":"quest.a_river_slime_in_ashbridge_march","family":"hunt","status":"completed"}],"byRole":{"player":{"calls":73,"tokens":210261,"usd":0.011383198000000004,"ms":198833},"narrator":{"calls":11,"tokens":159889,"usd":0.008452602,"ms":79021},"extract":{"calls":12,"tokens":157414,"usd":0.01011203,"ms":142424},"plan":{"calls":8,"tokens":121911,"usd":0.005925464,"ms":42064},"party_decision":{"calls":1,"tokens":523,"usd":0.000034746,"ms":1362}},"totals":{"calls":105,"tokens":649998,"usd":0.03590803999999999},"events":{"campaign.started":1,"turn.begun":18,"creation.class_selected":1,"outcome.recorded":18,"creation.completed":1,"cmd.interpreted":14,"cmd.resolved":18,"pulse.rolled":10,"time.advanced":5,"memory.recorded":15,"pulse.outcome":10,"extract.applied":10,"scene.moved":4,"place.created":24,"place.updated":11,"entity.created":5,"scene.entered":7,"scene.tactical":3,"fact.asserted":13,"scene.awareness":3,"offer.created":2,"knowledge.gained":12,"item.equipped":3,"item.changed":1,"transaction.completed":4,"coin.changed":5,"service.granted":1,"offer.closed":2,"scene.left":1,"entity.updated":12,"intent.set":6,"quest.created":5,"anchor.established":6,"board.refreshed":3,"delta.rejected":5,"board.shown":2,"decision.opened":2,"quest.detailed":4,"thread.set":2,"decision.closed":2,"guild.registered":1,"object.created":6,"quest.status":3,"extract.failed":1,"party.agreement":1,"party.member":1,"entity.sheet_set":1,"scene.position":3,"encounter.started":1,"resource.changed":6,"encounter.updated":1,"entity.status":1,"quest.party_work":1,"xp.changed":4,"skill.progress":3,"growth.noted":1,"career.recorded":1,"encounter.ended":1,"quest.ready":1,"object.marked":2,"object.moved":1,"proof.checked":1,"level.up":1,"party.claim":2},"revision":"1487186341d739571cb9125bc5a05cd1b0c552ce4029baa46ecc31c57345eb6a","state":"2bd9dfb8866c829fc30692b593b2b638ee736ced08ff65bbe6f1a42c6b79e771"}
+exit 0 2026-12-17T15:22:45Z

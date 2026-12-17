@@ -1,0 +1,7 @@
+start 2026-12-17T12:11:28Z live ivo-p0 Ivo-pilot sb=
+step 1
+{"retry":"6f4d86c2-b9fd-4fda-bb9e-a6f259b9438e/1/0#0@Ivo-6f4d86c2","status":401}
+{"step":1,"totals":{"calls":0,"tokens":0,"usd":0},"roles":[],"failed":true}
+diagnostic provider status 401
+live run stopped (provider or billing). Check the last checkpoint and outstanding reservations before resuming.
+exit 1 2026-12-17T12:12:03Z

@@ -1,0 +1,1028 @@
+[
+ {
+  "step": 1,
+  "kind": "hud",
+  "action": "Warrior wählen",
+  "note": "Playing as Bero, a warrior — confirming the class to start the adventure.",
+  "inputs": [
+   {
+    "mes": "Warrior",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: WARRIOR — favored STR +1, VIT +1 · Basic Attack granted (P1) STR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Max HP 85 | Max MP 60 | Max STA 100 | Initiative 7 Choose exactly 2 Skills from the Warrior Base Pool (for example \"Heavy Slash + Guard\"): - Heavy Slash [Offensive] | Cost 7 STA | Range ENGAGED | Raw = 10 + STR × 1.50 + ATK - Guard [Defensive] | Cost 5 STA | Effect: until the start of the Warrior's next turn, gain temporary DEF equ",
+  "ms": 9247
+ },
+ {
+  "step": 4,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "Heavy Slash and Guard are already selected — sending the pick to lock in Bero's kit.",
+  "inputs": [
+   {
+    "mes": "Heavy Slash + Guard",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Heavy Slash (P1), Guard (P1) STARTER GEAR EQUIPPED: Starter Longsword [F] (ATK 10), Starter Heavy Armor [F] (DEF 6, MDEF 2) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Warrior HP 85/85 | MP 60/60 | STA 100/100 STR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Free Stat Points 0 ATK 10 | MATK 0 | DEF 7 (base 1) | MDEF 3 (base 1) | Initiative 7 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equipment: ",
+  "ms": 3249
+ },
+ {
+  "step": 5,
+  "kind": "text",
+  "action": "Alaric adjusts the strap of his pack where it crosses the heavy armor, then starts up the road toward Alderwatch's gate. Morning, and the verge is already busy — carters, a tinker's mule, a pair of local guard looking bored by the toll. He gives them a nod, nothing more; he's learned not to open conversations with strangers before he's heard how they talk to each other.\n\nInside the walls he asks around, easy and unhurried, until someone points him to the local Guild notice board. He reads it over slowly, twice — once for the coin, once for the kind of folk each posting is really looking for. 'Good company on long roads' has served him before, but he's curious what this town pays people for. He picks out the notices that look like honest trouble, and takes a seat nearby to watch who else is reading them.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Alaric adjusts the strap of his pack where it crosses the heavy armor, then starts up the road toward Alderwatch's gate. Morning, and the verge is already busy — carters, a tinker's mule, a pair of local guard looking bored by the toll. He gives them a nod, nothing more; he's learned not to open conversations with strangers before he's heard how they talk to each other.\n\nInside the walls he asks a",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.alderwatch\",\"quote\":\"starts up the road toward Alderwatch's gate\"},{\"seq\":2,\"type\":\"board.read\",\"rank\":null,\"quote\":\"He reads it over slowly, twice\"},{\"seq\":3,\"type\":\"activity\",\"kind\":\"wait\",\"what\":\"watching who else is reading the notices\",\"minutes\":null,\"until\":null,\"quote\":\"takes a seat nearby to watch who else is reading them\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:",
+   "activity:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted scene.moved×2 place.created×13 place.updated×3 time.advanced×3 cmd.resolved×2 pulse.rolled outcome.recorded delta.rejected fact.asserted×3 entity.created×2 scene.entered×2 scene.left×2 entity.updated×2 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The road gave onto the west gate in the middle of the morning, and Alderwatch took him in the way big places do — without noticing. Guards at the toll waved a cart through and barely looked at him. Inside, the street widened into a crowd: two women hauling a handcart of dark-blue cloth, the dye smelling of bark and wet wool; a joiner's open front where a man planed a pale length of alder, the shavings sweet as cider; a boy driving three geese with the confidence of a general. A porter with a sho",
+  "ms": 47499
+ },
+ {
+  "step": 6,
+  "kind": "hud",
+  "action": "Aushänge für heute lesen",
+  "note": "The board looked bare in the story — trying the Guild book's own 'read today's notices' action before wandering off; maybe the postings just went up.",
+  "inputs": [
+   {
+    "mes": "I read the notices on the board.",
+    "typed": "board.read"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "board.read:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted place.created×5 place.updated×8 quest.created×5 anchor.established×2 board.refreshed board.shown cmd.resolved outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Gildenbrett · Novice · 5 Aushänge im Gildenbuch",
+  "ms": 5602
+ },
+ {
+  "step": 13,
+  "kind": "text",
+  "action": "I leave the board be for a moment and step inside to the desk clerk — the one behind the ledger with the ink-stained cuffs. 'Morning. Name's Bero — warrior, between crews at the moment. I hear this branch wants folk registered before they take a contract, and I'd rather do it properly than keep reading a board I can't act on. What do you need from me — a mark, a fee, a signature? And while we're at it: who posted the river slime job, and what exactly is eating the fish in Alder Vale?'",
+  "note": "Breaking the loop: instead of reopening the same posting, I'm going straight to the desk clerk in person to sort Guild registration and ask about the slime contract's poster.",
+  "inputs": [
+   {
+    "mes": "I leave the board be for a moment and step inside to the desk clerk — the one behind the ledger with the ink-stained cuffs. 'Morning. Name's Bero — warrior, between crews at the moment. I hear this branch wants folk registered before they take a contract, and I'd rather do it properly than keep reading a board I can't act on. What do you need from me — a mark, a fee, a signature? And while we're a",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the desk clerk behind the ledger\"},\"quote\":\"I leave the board be for a moment and step inside to the desk clerk\"},{\"seq\":2,\"type\":\"guild.register\",\"quote\":\"I hear this branch wants folk registered before they take a contract, and I'd rather do it properly than keep reading a board I can't act on. What do you need from me — a mark, a fee, a signature?\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:within the place",
+   "guild.register:pending:fee"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened×2 cmd.resolved×2 outcome.recorded entity.created scene.entered entity.updated scene.tactical fact.asserted×2 delta.rejected quest.detailed knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, 20 gold (one-time) · wallet 50 gold → 30 gold · to pay it and register, send on its own: #pay dec.pay.t5.2 The hall smelled of tallow and old paper, cooler than the street. Behind the counter a thickset man with grey stubble and ink-stained cuffs was ruling a line down a ledger page; he finished it before he looked up. \"Warrior, between crews,\" he repeated, in the tone of a man filing the words somewhere. \"Guild takes a one-time f",
+  "ms": 61885
+ },
+ {
+  "step": 16,
+  "kind": "hud",
+  "action": "Bezahlen",
+  "note": "Paying the 20 gold registration fee to get Bero on the Guild books as a Novice — then I'll want that measuring stone reading and a proper look at the slime job.",
+  "inputs": [
+   {
+    "mes": "#pay dec.pay.t5.2",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "decision.closed×2 transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained×2",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // PAY] REGISTERED — the Guild registration fee, 20 gold, paid at the desk (card dec.pay.t5.2): Guild Rank Novice, Power Rank F, Guild plate. Wallet 50 gold → 30 gold.",
+  "ms": 4231
+ },
+ {
+  "step": 18,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Accepting the Alder Vale river slime job — it's the natural first contract, and I can ask around Bell Vale about the foam on the way.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: A river slime in Alder Vale.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "a_river_slime_in_alder_vale:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · A river slime in Alder Vale",
+  "ms": 4576
+ },
+ {
+  "step": 20,
+  "kind": "text",
+  "action": "Bero shoulders his pack and gives the clerk a lazy two-finger salute. \"Alder Vale, then. If anyone asks — I'm the fool walking into a river to poke foam with a stick.\" On the road he keeps an eye out for other travelers, planning to ask the first friendly face whether the fish kill started sudden or slow, and what the mill folk are like. Traveling to Bell Vale, arriving quiet and taking the measure of the place before asking questions.",
+  "note": "Travel to Bell Vale is queued; sending it with roleplay — I want to arrive quietly, read the town, and ask locals about the foam and the mill before I go poking the river.",
+  "inputs": [
+   {
+    "mes": "Bero shoulders his pack and gives the clerk a lazy two-finger salute. \"Alder Vale, then. If anyone asks — I'm the fool walking into a river to poke foam with a stick.\" On the road he keeps an eye out for other travelers, planning to ask the first friendly face whether the fish kill started sudden or slow, and what the mill folk are like. Traveling to Bell Vale, arriving quiet and taking the measur",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved outcome.recorded entity.updated×3 scene.moved place.updated time.advanced delta.rejected entity.created×2 scene.entered×2 scene.tactical fact.asserted quest.detailed knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — River Slime A · HP 36/36 · MEDIUM The desk work was already behind him: the fee paid into the drawer, his mark in the book, the measuring stone by the pillar having taken its reading and given back an F without comment. The clerk had pressed a thin Guild plate into his hand and, when he'd nodded at the river posting, copied the slip, stamped it, and slid it across the counter. That paper rode in his pouch now with the plate. He gave the clerk the salute and his line about poking f",
+  "ms": 40544
+ },
+ {
+  "step": 23,
+  "kind": "text",
+  "action": "Bero stops a respectful pace short of the net-mender's work and rests a hand on his sword hilt like a man leaning on a fence, not reaching for it. \"Morning to you. Guild work — the foam in your race. I'd rather hear it from someone who looks at this water every day than read it off a slip.\" He nods at the chute. \"When did it first show? Does it burn the skin or just stink? And has anyone come down from upstream lately — surveyors, drovers, anyone the mill folk grumbled about?\" He glances at the dead fish on the gravel bar. \"Perch and dace together, all sizes. That's a wrongness, not a hungry season.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero stops a respectful pace short of the net-mender's work and rests a hand on his sword hilt like a man leaning on a fence, not reaching for it. \"Morning to you. Guild work — the foam in your race. I'd rather hear it from someone who looks at this water every day than read it off a slip.\" He nods at the chute. \"When did it first show? Does it burn the skin or just stink? And has anyone come down",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted outcome.recorded fact.asserted×2 quest.detailed×2 entity.created thread.set×2 time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The fisher looked him over once, sword hilt to boots, and went back to her net only in the sense that her hands kept moving on it. \"Guild, is it.\" A knot tightened, cut, done. \"Then look with your eyes, same as me. First showed a week back — a skim, like soap at a washhouse drain. Thought nothing of it. Two days on it had a body to it. Now it holds there against the current, and the current up in that race would float a barrel.\" Her chin tipped toward the chute. \"It's grown every day it's sat th",
+  "ms": 26345
+ },
+ {
+  "step": 24,
+  "kind": "text",
+  "action": "\"A tallyman measuring flow for a cider press.\" Bero turns that over, watching the foam swell and ease in the chute. \"And the week it started feeding, he's walking your weir twice.\" He crouches, not touching, and studies the pale mass where it sits against the current. \"The stick trick was well done. It lunged and thought better of it — so it's not mindless, and it's not starving. Something's sweetening the water for it.\"\nHe straightens and brushes off his knee. \"A question back at you, since you know this bank better than my slip does. When the tallyman came the second time — the words about rights and papers — did he have a crew with him, or men waiting downstream? And was he carrying anything? Jars, vials, anything he dipped in the water?\" He glances toward the mill. \"Because if he's pouring something in above your wheel, the Dewhursts will want to hear it from me before they hear it from him. I'll go up and talk to them next, unless there's a reason they'd not see a Guild man.\"",
+  "note": "Digging into the tallyman angle — jars, crew, timing — before I go talk to the millers. The fisher's thirty years of eyes are worth more than any slip.",
+  "inputs": [
+   {
+    "mes": "\"A tallyman measuring flow for a cider press.\" Bero turns that over, watching the foam swell and ease in the chute. \"And the week it started feeding, he's walking your weir twice.\" He crouches, not touching, and studies the pale mass where it sits against the current. \"The stick trick was well done. It lunged and thought better of it — so it's not mindless, and it's not starving. Something's sweet",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted outcome.recorded delta.rejected thread.set fact.asserted×4 quest.detailed place.created place.updated entity.created memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "\"No crew that I saw.\" The net-mender bit her line again, took a fresh length, and talked around the work. \"Rode in alone both times, a bay cob, bags on the rump. If he'd men waiting, he kept them off the water, and a man paying men doesn't keep them off the water.\" She rolled the net a quarter-turn. \"But I mind what he carried, because a fisher minds hands. A folded brass rule, for the flow. A leather satchel, buckled. And the second time, a glass jar. He stooped at the weir, dipped it, stoppere",
+  "ms": 34331
+ },
+ {
+  "step": 25,
+  "kind": "text",
+  "action": "Bero tips two fingers to his brow. \"Thirty years of eyes on this bank — that's worth more than my slip. I'll mind the word 'tallyman' around the mill, and if a man with a bay cob and a glass jar comes back down this way, I'd count it a kindness if someone's hammer rang loud enough to carry to the ford.\" He takes one last look at the foam holding against the current — feeding, not settling — and heads up the lane.\n\nAt the mill he waits for the wheel's rhythm to carry him, then raps knuckles on doorframe or stone, standing out in the open where a man with bad feet and a son with a temper can see all of him. \"Kellan Dewhurst? Name's Bero, Guild work — the slime in your race. Your neighbor on the bank says you swore at the Crownheart man who's been walking your weir, and that's half the reason I'm here. I'd rather hear the quarrel from your side of it — what he wanted, what he said, and when your water started going wrong.\"",
+  "note": "Heading up to the mill to hear Kellan Dewhurst's side of the tallyman quarrel and the timeline of the foam, keeping the trigger word 'tallyman' soft.",
+  "inputs": [
+   {
+    "mes": "Bero tips two fingers to his brow. \"Thirty years of eyes on this bank — that's worth more than my slip. I'll mind the word 'tallyman' around the mill, and if a man with a bay cob and a glass jar comes back down this way, I'd count it a kindness if someone's hammer rang loud enough to carry to the ford.\" He takes one last look at the foam holding against the current — feeding, not settling — and he",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.alderwatch.umland.bell_vale.dewhurst_mill\",\"quote\":\"heads up the lane\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved outcome.recorded entity.updated×3 scene.moved place.updated×2 time.advanced object.created entity.created scene.entered scene.tactical fact.asserted delta.rejected place.created knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe The lane climbed past the drying shed, and the last hundred paces were all wheel-sound: a slow, heavy slap of water on paddles, felt in the ground through boot soles. The mill itself was stone below and timber above, flour dust dulling the window glass, the race running dark and fast beside it. Someone had chalked a tally on the doorpost — grain counts, by t",
+  "ms": 57918
+ },
+ {
+  "step": 26,
+  "kind": "text",
+  "action": "Bero glances at the race where it runs dark and fast, and gives the slime a wide, respectful berth as he takes the track — no cutting the corner where it's been reaching. \"Reaching further each day, you say. I'll believe you before I test it.\"\n\nHe walks up the lane toward the weir pond, unhurried, boots loud on the path so as not to startle a man who's been watching water like a hawk watches a henhouse. When the alders open up and he can see Kellan at the grate, he stops a good spear-length off and calls over the water, plain and loud:\n\n\"Kellan Dewhurst? Bero — Guild work on the slime. Your father sent me up rather than shout you down. I've heard the fisher's side and his, and I've stood at the chute and watched the thing feed. I want your side of the tallyman's paper — and then I want to ask you about the head of the race, because if something's sweetening the water, the sweetening is happening above your wheel and I'd like to see where with your eyes on it.\"",
+  "note": "Walking up to the weir to meet Kellan at the grate, hear his side, and scout the head of the race with him — the source should be upstream.",
+  "inputs": [
+   {
+    "mes": "Bero glances at the race where it runs dark and fast, and gives the slime a wide, respectful berth as he takes the track — no cutting the corner where it's been reaching. \"Reaching further each day, you say. I'll believe you before I test it.\"\n\nHe walks up the lane toward the weir pond, unhurried, boots loud on the path so as not to startle a man who's been watching water like a hawk watches a hen",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.alderwatch.umland.bell_vale.the_weir_pond\",\"quote\":\"He walks up the lane toward the weir pond\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected×3 place.updated overreach.noted entity.created scene.entered×2 scene.tactical×2 fact.asserted quest.detailed thread.set×2 scene.position scene.awareness knowledge.gained×2 memory.recorded×3 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Tallyman · LONG OVERREACH — the reply decided for Alaric what he had not decided (the reply took Alaric to the weir pond without a step of his); it was not applied · swipe to retell WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the report broke off at the length limit; the engine's results of this turn stand · Erneut übernehmen · swipe The lane kept the race on his right, and the slime's reach showed before the alders opened: gray wool stranded on the roots a",
+  "ms": 50036
+ },
+ {
+  "step": 27,
+  "kind": "text",
+  "action": "Bero puts a hand out — not grabbing, just resting it on the pole's midpoint before Kellan's grip can commit. \"Easy. He's a paper man, and paper men don't bleed well. Let him cross or let him ride — either way he does it talking to me first.\" He steps forward along the bank, into plain view at the water's edge, and calls across the fifty paces, level and unhurried:\n\n\"You'll be the Crownheart man. Name's Bero, Guild work — the slime in this vale is my slip, and I'm collecting accounts. Yours is the interesting one.\" He nods at the satchel, at the book. \"You sat there looking at that foam — and it's a rarity, that foam, it feeds and it reaches and it kills perch and dace alike — and then you wrote in your book. Twice with the pen. So I'll ask it plain, and you can answer plain or ride on: is there aught in that book about the water that isn't measurements? And did your brass rule ever dip anything *into* the water — jars, vials, a hand wet to the wrist — or did it only read it?\"\n\nHe keeps his weight easy, sword-hand loose, eyes on the rider and not on Kellan. \"Because the lease you're selling wants water rights above this pool, and the water's been going wrong the same fortnight you came walking. Maybe that's coincidence. I've met coincidence. It usually answers questions.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero puts a hand out — not grabbing, just resting it on the pole's midpoint before Kellan's grip can commit. \"Easy. He's a paper man, and paper men don't bleed well. Let him cross or let him ride — either way he does it talking to me first.\" He steps forward along the bank, into plain view at the water's edge, and calls across the fifty paces, level and unhurried:\n\n\"You'll be the Crownheart man. N",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the water's edge\"},\"relation\":\"reach\",\"quote\":\"He steps forward along the bank, into plain view at the water's edge\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded entity.updated entity.created fact.asserted×5 knowledge.gained thread.set×3 time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The tallyman let the questions sit while he untied the cloth from his satchel strap and knotted it again, unhurried, a man finishing a chore before conversation. \"Edmund Lacey,\" he said across the water. \"And you can put the pole down, miller — I've been sworn at once this fortnight and my coat's not improved for it.\" He looked at Alaric, taking in the sword and the Guild plate without any change of face. \"Guild work on the slime. Then you'll want the truth over a good story, so here it is. \"The",
+  "ms": 46293
+ },
+ {
+  "step": 30,
+  "kind": "text",
+  "action": "\"Wait one breath before you ride, Lacey,\" Bero calls, staying put on the bank — no wading, no crowding. \"Two things, and then the ford's yours. You said you told the fisher woman about the jar plain, when she asked. I'd have her name, so I know I'm asking the same set of eyes you did. And you said you'd seen this foam on a river once before, years back, and it wasn't jars that bred it — I'll have that river too, and what the answer turned out to be there, if it ever turned out at all.\" He tips his head at the book. \"You've cost me a lease's worth of guessing with that one line. A name and a river is cheap payment.\"",
+  "note": "Getting the fisher woman's name and the earlier river out of Lacey before he rides — that's where the real answer to the slime seems to live.",
+  "inputs": [
+   {
+    "mes": "\"Wait one breath before you ride, Lacey,\" Bero calls, staying put on the bank — no wading, no crowding. \"Two things, and then the ford's yours. You said you told the fisher woman about the jar plain, when she asked. I'd have her name, so I know I'm asking the same set of eyes you did. And you said you'd seen this foam on a river once before, years back, and it wasn't jars that bred it — I'll have ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded entity.created fact.asserted scene.left entity.updated quest.detailed×2 thread.set×2 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "\"The fisher's name.\" Lacey turned the cob half around, one hand easing the reins, and gave the payment as if weighing it out on his palm. \"Fishwick. Dorote Fishwick — the eel traps at the lower bend, and the nets she's been mending all spring. She'll have told you her side already, so you'll know whether I'm spending old coin.\" A short pause, and something that might have been honesty or only a merchant's habit of it: \"She asked me straight whether I'd put aught in her water, and I told her stra",
+  "ms": 32802
+ },
+ {
+  "step": 31,
+  "kind": "text",
+  "action": "Bero watches the ford path a moment longer, then turns back to Kellan with the tallyman's words still hanging. \"Black bottom a foot deep — and he didn't sell it like a story, he sold it like an invoice. That's what makes me believe it.\" He shoulders his pack. \"Two things before I walk, Kellan. First: has anything gone into that pond these last years? Cart-loads, hay, slaughtered beasts, a winter's ice-hole dumping — anything a man wouldn't think of twice? Second: your father said the fish went first. If the bottom's been rotting a foot deep, the foam's the least of it — it'll have been souring the race and the wheel long before it grew a face. I'd like your eyes at the head of the race when we've a spare hour, but first I'm for the lower bend. Dorote Fishwick mended nets all spring — that means her hands have been in that water more than anyone's, and she'll know when the bottom changed, because her traps will have told her. If Lacey's right, the answer's not in anyone's book. It's under the pool.\" He tips two fingers to his brow, same as he did to Hamond. \"Mind the word 'tallyman' till I'm back with her account.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero watches the ford path a moment longer, then turns back to Kellan with the tallyman's words still hanging. \"Black bottom a foot deep — and he didn't sell it like a story, he sold it like an invoice. That's what makes me believe it.\" He shoulders his pack. \"Two things before I walk, Kellan. First: has anything gone into that pond these last years? Cart-loads, hay, slaughtered beasts, a winter's",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"the lower bend\"},\"quote\":\"first I'm for the lower bend\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded entity.created place.created place.updated scene.entered fact.asserted memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — River Slime A · HP 36/36 · MEDIUM WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe Kellan worked the thought like dough while he leaned on the pole. \"Cart-loads, no. But the flood year — two springs back, when the river came over the meadows — the water backed up the ditch from the fold-yard. Straw, muck, a dead lamb or two the flood took off the banks. It all sat in the pond a week till the",
+  "ms": 53965
+ },
+ {
+  "step": 35,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the drafted turn: closing to ENGAGED with Slime A, Heavy Slash queued for next round. The big one blocks the mill path, so it goes down first.",
+  "inputs": [
+   {
+    "mes": "I move closer to River Slime A, then try Heavy Slash on River Slime A.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started encounter.updated scene.awareness resource.changed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START R1: Alaric moves closer · Alaric -1 HP Alaric 84/85 HP · MP 60/60 · STA 100/100 — foes: River Slime A 36/36 Every step: the stage, Zugbilanz.",
+  "ms": 15672
+ },
+ {
+  "step": 37,
+  "kind": "text",
+  "action": "Bero doesn't back off the thing's reach — he steps inside it, boots grinding on the scalded reeds, and puts his whole shoulder into the arc. \"Mill's sorry about the nets,\" he tells it, and brings the blade down heavy on the big gray sack where a head would be, if it had the manners to grow one.",
+  "note": "Confirming the drafted Heavy Slash on River Slime A with the strike written out — the draft is in range now that I closed to ENGAGED last round.",
+  "inputs": [
+   {
+    "mes": "Bero doesn't back off the thing's reach — he steps inside it, boots grinding on the scalded reeds, and puts his whole shoulder into the arc. \"Mill's sorry about the nets,\" he tells it, and brings the blade down heavy on the big gray sack where a head would be, if it had the manners to grow one.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"move\",\"dir\":\"closer\",\"target\":\"mon.creatriver_slime_chute\",\"sprint\":null,\"quote\":\"he steps inside it, boots grinding on the scalded reeds\"},{\"seq\":2,\"type\":\"use_skill\",\"skill\":\"warrior.heavy_slash\",\"target\":\"mon.creatriver_slime_chute\",\"quote\":\"brings the blade down heavy on the big gray sack where a head would be\"}],\"hud_binding\":{\"id\":\"bfcefe50-e2f9-4a73-92ad-a0a96ae52d7f\",\"decision\":\"use\",\"seqs\":[2]}}"
+  ],
+  "cmds": [],
+  "roles": "player,player,player,plan",
+  "flags": [],
+  "unsent": null,
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich; die Engine entscheidet das nicht selbst. Ausgewählt: „Heavy Slash → River Slime A · 7 STA“. Dein Text: „he steps inside it, boots grinding on the scalded reeds“. Widerspruch: neben der gewählten Kampffolge beschreibt dein Text eine weitere Handlung, die in diesem Zug nicht zusätzlich geht. So korrigierst du es: Die weitere Handlung im nächsten Zug senden; oder nur den Text gelten lassen: die Nachricht ohne HUD-Auswahl erneut senden; ode",
+  "ms": 21231
+ },
+ {
+  "step": 39,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Round 2, ENGAGED with the slime, Heavy Slash drafted and in range on its own. This time the flavor text describes only the strike — no movement baked in — so selection and text agree.",
+  "inputs": [
+   {
+    "mes": "I try Heavy Slash on River Slime A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R2: Alaric Heavy Slash -> River Slime A 24 (STA 100->93) · Alaric -1 HP Alaric 83/85 HP · MP 60/60 · STA 93/100 — foes: River Slime A 12/36 Every step: the stage, Zugbilanz.",
+  "ms": 20250
+ },
+ {
+  "step": 41,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Round 3, sending the drafted Heavy Slash on the weakened slime. Flavor text describes only the strike itself — no extra movement — so it matches the selection.",
+  "inputs": [
+   {
+    "mes": "I try Heavy Slash on River Slime A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed entity.status fact.asserted knowledge.gained×3 xp.changed skill.progress growth.noted career.recorded encounter.ended entity.updated×3 memory.recorded object.created outcome.recorded time.advanced object.marked",
+  "coin": "",
+  "quest": "",
+  "reply": "The nearest of the pale things reached the shallows where Alaric stood, and he met it with a full-shouldered stroke. The longsword bit deep through the quivering mass, splitting it clean. It shuddered once around the blade, then collapsed into a slack, milky ruin that slid apart on the wet stones and drained, seething, into the race. Where it had clung to the steel, the edge came away dulled and pitted. [SYSTEM // COMBAT — local round, short commentary] R3: Alaric Heavy Slash -> River Slime A 12",
+  "ms": 14275
+ },
+ {
+  "step": 46,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the 60-minute trip to the Alderwatch guild hall. Once there: turn in the slime contract, collect the 30 gold, and see what other notices are posted.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Alderwatch.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated×7 scene.moved×3 scene.entered×2 time.advanced×3 resource.changed×3 entity.created×2 fact.asserted quest.ready memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "STA 86 + 10 = 96/100 · travel STA 96 + 0 = 96/100 · travel STA 96 + 1 = 97/100 · travel The gray body came up the lane like a tide with a grudge, and Alaric went to meet it rather than let it choose the ground. It reached him first — a trailing thread laid itself across his vambrace and burned through the leather's polish like hot lye — but his first cut opened the thing's whole face, shearing the woolly mass back on itself. It gathered, unhurried even in dying, and his second stroke went throug",
+  "ms": 47720
+ },
+ {
+  "step": 47,
+  "kind": "hud",
+  "action": "A river slime in Alder Vale · 30 Gold · 115 XP",
+  "note": "Turning in the fulfilled slime contract at the hall desk — collect the 30 gold, then browse the board for the next job.",
+  "inputs": [
+   {
+    "mes": "I hand in the contract: A river slime in Alder Vale.",
+    "typed": "quest.turn_in"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.turn_in:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked coin.changed transaction.completed xp.changed level.up quest.status fact.asserted knowledge.gained cmd.resolved pulse.rolled object.marked outcome.recorded",
+  "coin": "30 Guild payout: A river slime in Alder Vale",
+  "quest": "a_river_slime_in_alder_vale:active>completed",
+  "reply": "[SYSTEM // GILDE] Abgegeben · A river slime in Alder Vale · 30 Gold · 115 XP · Stufe 2",
+  "ms": 7526
+ },
+ {
+  "step": 50,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "The Catacombs job is the prize, but I'm level 2 and solo — I'll take it now while it's posted, then pick up the two Crownmeet jobs on the way to build some coin and levels before I go underground.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: Clear Old Crown Catacombs, level 1.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "clear_old_crown_catacombs_level_1:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · Clear Old Crown Catacombs, level 1",
+  "ms": 9665
+ },
+ {
+  "step": 58,
+  "kind": "hud",
+  "action": "Punkte verteilen",
+  "note": "All five points placed (STR, VIT×2, AGI, PER) — confirming the spread before we march on the Catacombs.",
+  "inputs": [
+   {
+    "mes": "#assign STR 1 VIT 2 AGI 1 PER 1",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "stat.assigned×4",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // ASSIGN] STR +1 -> 7 VIT +2 -> 8 AGI +1 -> 6 PER +1 -> 6 Free Stat Points left: 0 (current HP/MP/STA are not refilled) World — Day 1, 13:09 · Alderwatch · Adventurers' Guild hall · 1 present",
+  "ms": 7669
+ },
+ {
+  "step": 61,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I head for the gate of Old Crown Catacombs, keeping out of sight.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.established intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved place.updated×2 time.advanced resource.changed delta.rejected×2 quest.detailed entity.created×2 scene.entered×2 scene.tactical fact.asserted entity.updated×3 scene.position scene.awareness×3 dungeon.booked scene.concealed check.recorded knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Warden · MEDIUM ACTIVE SCENE — Horse A · HP 61/61 · MEDIUM WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe STA 97 + 3 = 100/100 · travel CHECK — Stealth (AGI 6) vs Detection of warden (PER 5): 54.55% · d100 63 → FAILURE SYSTEM — DUNGEON GATE · Old Crown Catacombs Status: OPEN · Inside: 0/6 · His party: 1 · Cycle 1: renews in 2d 23h Known levels: level 1: Rank F · level 2: Rank E Access: anyone ",
+  "ms": 36606
+ },
+ {
+  "step": 63,
+  "kind": "text",
+  "action": "I ride the last thirty paces openly, hands where she can see them, and stop a polite stride short of the swept ground. \"Good day. Alaric, out of Alderwatch — the Guild has me down for the upper galleries, level one.\" I show the contract slip without being asked, then nod at the lantern. \"Name for your ledger while the sun's still up, if you like. I'd rather you had it from me than go digging for it after dark.\" I glance at her mending. \"No hurry. I'll not rush a sword across the knees.\"",
+  "note": "Roleplay: introduce myself to the warden, hand over my name and slip before entering — she'll want it after dusk anyway.",
+  "inputs": [
+   {
+    "mes": "I ride the last thirty paces openly, hands where she can see them, and stop a polite stride short of the swept ground. \"Good day. Alaric, out of Alderwatch — the Guild has me down for the upper galleries, level one.\" I show the contract slip without being asked, then nod at the lantern. \"Name for your ledger while the sun's still up, if you like. I'd rather you had it from me than go digging for i",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.ahead cmd.resolved outcome.recorded delta.rejected place.created link.set entity.updated×11 scene.moved place.updated dungeon.part time.advanced scene.entered×3 entity.created×2 dungeon.slot dungeon.booked memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. ACTIVE SCENE — Risen Bones A · HP 30/30 · MEDIUM ACTIVE SCENE — Risen Bones B · HP 36/36 · MEDIUM WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe ENTERED — Old Crown Catacombs, Level 1 · Rank F The warden bit her thread without looking up, then let the strap lie across her knees. \"",
+  "ms": 52992
+ },
+ {
+  "step": 68,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I move closer to Risen Bones A, then try Heavy Slash on Risen Bones A.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started encounter.updated scene.awareness×2 resource.changed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START R1: Alaric moves closer · Alaric -6 HP Alaric 77/100 HP · MP 60/60 · STA 100/100 — foes: Risen Bones B 36/36, Risen Bones A 30/30 Every step: the stage, Zugbilanz.",
+  "ms": 20027
+ },
+ {
+  "step": 72,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I try Heavy Slash on Risen Bones A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R2: Alaric Heavy Slash -> Risen Bones A 26 (STA 100->93) · Alaric -6 HP Alaric 71/100 HP · MP 60/60 · STA 93/100 — foes: Risen Bones B 36/36, Risen Bones A 4/30 Every step: the stage, Zugbilanz.",
+  "ms": 19726
+ },
+ {
+  "step": 75,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is already set: Basic Attack on Risen Bones A at 4 HP to finish it cheap and save stamina for Bones B. Sending it.",
+  "inputs": [
+   {
+    "mes": "I go for Risen Bones A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 entity.status fact.asserted knowledge.gained×3 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "Alaric's blade came around and took the nearer skeleton in the neck, and the bones burst apart, clattering down among the old dead. The second was on him at once, fingers like flint, raking a cold line across him as it struck. The lantern guttered. Drips went on in the dark. [SYSTEM // COMBAT — local round, short commentary] R3: Alaric Basic Attack -> Risen Bones A 4 † (STA 93->88) · Alaric -4 HP Alaric 67/100 HP · MP 60/60 · STA 88/100 — foes: Risen Bones B 36/36 Every step: the stage, Zugbilan",
+  "ms": 17645
+ },
+ {
+  "step": 76,
+  "kind": "text",
+  "action": "One left. I set my feet and put my weight into Heavy Slash on Risen Bones B — it's at full health, so the big swing is worth the stamina. ",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "One left. I set my feet and put my weight into Heavy Slash on Risen Bones B — it's at full health, so the big swing is worth the stamina. ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"use_skill\",\"skill\":\"warrior.heavy_slash\",\"target\":\"mon.old_crown_catacombs_c1_l1_e1_2\",\"quote\":\"I set my feet and put my weight into Heavy Slash on Risen Bones B\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded fact.asserted extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "— Round 4 — Alaric: Heavy Slash → Risen Bones B · STA 88 - 7 = 81 27 damage → Risen Bones B HP 36 - 27 = 9 Risen Bones B: Bony strike → Alaric 4 damage → Alaric HP 67 - 4 = 63 Alaric's attacks vs Risen Bones B: Basic Attack 18–22 · Heavy Slash 25–30 damage The stillness broke all at once: both skeletons came off their alcove with a clatter of loose joints, rusted points reaching, and the next half-minute was him giving and taking in the lantern light — his first big swing shearing through Risen ",
+  "ms": 32385
+ },
+ {
+  "step": 78,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Basic Attack on Risen Bones B (9 HP) is drafted — it finishes the skeleton for 5 STA instead of wasting 7 on Heavy Slash. Sending it.",
+  "inputs": [
+   {
+    "mes": "I go for Risen Bones B.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed entity.status fact.asserted knowledge.gained×2 xp.changed level.up skill.progress×2 growth.noted career.recorded encounter.ended entity.updated×3 memory.recorded object.created×2 outcome.recorded time.advanced dungeon.booked",
+  "coin": "",
+  "quest": "",
+  "reply": "Alaric did not keep it waiting. His longsword came around in a heavy arc and bit deep through the brittle cage of its ribs, and the thing that had stood so stubbornly on its folded knee came apart at last. Bones clattered across the catacomb flags, the skull rolling free of its patient tilt, and the silence of the burial galleries closed back over the scene. [SYSTEM // COMBAT — local round, short commentary] R5: Alaric Basic Attack -> Risen Bones B 9 † (STA 81->76) COMBAT END — Risen Bones A def",
+  "ms": 16219
+ },
+ {
+  "step": 91,
+  "kind": "hud",
+  "action": "Rast beginnen",
+  "note": "Resting one hour to top off health before part 2.",
+  "inputs": [
+   {
+    "mes": "#rest 60",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "activity:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled time.advanced resource.changed×2 cmd.resolved dungeon.booked outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // REST] Rast 60 Minuten · jetzt Tag 1, 14:40 · erholt: HP 63→73/105, STA 76→100/100 World — Day 1, 14:40 · Valedorn Crown · Old Crown Catacombs · part 1 of level 1 · Dungeon level 1 · 1 present",
+  "ms": 10143
+ },
+ {
+  "step": 93,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Rest done, sending the prepared move into part 2 of level 1, quietly.",
+  "inputs": [
+   {
+    "mes": "I press on into the unexplored part 2 of level 1.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.ahead cmd.resolved outcome.recorded place.created link.set scene.moved place.updated dungeon.part time.advanced delta.rejected×2 overreach.noted entity.created×2 scene.entered×2 entity.updated×8 dungeon.slot dungeon.booked memory.recorded extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape. ACTIVE SCENE — Restless Skeleton A · HP 42/42 · MEDIUM ACTIVE SCENE — Restless Skeleton B · HP 36/36 · MEDIUM OVERREACH — the reply decided for Alaric what he had not decided (half a waybread eaten, water drunk from his skin, and strips cut from his cloak-lining for bandages); it was not applied · swipe to retell The last stroke took Risen Bones B through the breastbone a",
+  "ms": 42112
+ },
+ {
+  "step": 98,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I move closer to Restless Skeleton A, then go for Restless Skeleton A.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started encounter.updated scene.awareness×2 resource.changed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START R1: Alaric moves closer · Alaric -10 HP Alaric 63/105 HP · MP 60/60 · STA 100/100 — foes: Restless Skeleton A 42/42, Restless Skeleton B 36/36 Every step: the stage, Zugbilanz.",
+  "ms": 21845
+ },
+ {
+  "step": 101,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Engaged with Skeleton A and the draft is set — Basic Attack on the mended-spear leader. Sending it and checking the result before the next move.",
+  "inputs": [
+   {
+    "mes": "I go for Restless Skeleton A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R2: Alaric Basic Attack -> Restless Skeleton A 18 (STA 100->95) · Alaric -10 HP Alaric 53/105 HP · MP 60/60 · STA 95/100 — foes: Restless Skeleton A 24/42, Restless Skeleton B 36/36 Every step: the stage, Zugbilanz.",
+  "ms": 17899
+ },
+ {
+  "step": 104,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I try Heavy Slash on Restless Skeleton A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 entity.status fact.asserted knowledge.gained×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "Alaric met the first skeleton head-on, his longsword falling in a heavy arc that shattered the thing where it stood. Bones burst apart and clattered across the gallery floor, the mended spear clattering after them, then stillness. The second skeleton did not pause. It lunged through the lantern light, its bony fist raking across Alaric's side—a graze, cold as the catacomb air, but he felt it. [SYSTEM // COMBAT — local round, short commentary] R3: Alaric Heavy Slash -> Restless Skeleton A 24 † (S",
+  "ms": 18538
+ },
+ {
+  "step": 106,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is set: Heavy Slash into Skeleton B while it's still fresh. Sending it and reading the result before the next move.",
+  "inputs": [
+   {
+    "mes": "I try Heavy Slash on Restless Skeleton B.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R4: Alaric Heavy Slash -> Restless Skeleton B 25 (STA 88->81) · Alaric -4 HP Alaric 45/105 HP · MP 60/60 · STA 81/100 — foes: Restless Skeleton B 11/36 Every step: the stage, Zugbilanz.",
+  "ms": 15164
+ },
+ {
+  "step": 108,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is ready: Basic Attack into Skeleton B at 11 HP should finish it. Sending and checking the result.",
+  "inputs": [
+   {
+    "mes": "I go for Restless Skeleton B.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed entity.status fact.asserted knowledge.gained xp.changed level.up skill.progress×2 growth.noted career.recorded encounter.ended memory.recorded entity.updated×2 object.created×2 outcome.recorded time.advanced dungeon.booked",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R5: Alaric Basic Attack -> Restless Skeleton B 11 † (STA 81->76) COMBAT END — Restless Skeleton A defeated, Restless Skeleton B defeated · +300 XP → XP 55/400 LOOT: F-Rank Restless Skeleton Bone ×3, F-Rank Restless Skeleton Grave Dust ×1 SKILL +18 PP Basic Attack → P1 36/50 SKILL +18 PP Heavy Slash → P2 4/50 · PROFICIENCY P1 → P2 · Cost 7 → 6 STA · Power 100% (unchanged) · next Power increase P3 LEVEL UP → Level 4 (+5 free Stat Points) · spend them ",
+  "ms": 20011
+ },
+ {
+  "step": 147,
+  "kind": "hud",
+  "action": "Rast beginnen",
+  "note": "Duration 2 Stunden is selected — starting the rest to recover HP before pushing into part 3.",
+  "inputs": [
+   {
+    "mes": "#rest 120",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "activity:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled time.advanced resource.changed×2 cmd.resolved dungeon.booked outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // REST] Rast 120 Minuten · jetzt Tag 1, 16:56 · erholt: HP 45→67/110, STA 76→100/100 World — Day 1, 16:56 · Valedorn Crown · Old Crown Catacombs · part 2 of level 1 · Dungeon level 1",
+  "ms": 15583
+ },
+ {
+  "step": 149,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Rest is done and the prepared move into part 3 is still queued — sending it now to continue clearing the catacombs.",
+  "inputs": [
+   {
+    "mes": "I press on into the unexplored part 3 of level 1.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.ahead cmd.resolved outcome.recorded place.created link.set scene.moved place.updated dungeon.part time.advanced delta.rejected×2 object.created×2 thread.set×2 dungeon.booked memory.recorded extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The two mended-spear skeletons came at him out of the bend and the next few minutes were chalk dust and rust: his blade breaking the first one down in three strokes, the second pushing through his guard often enough to leave its marks, until a final cut took its skull off the neck and the whole frame folded where it stood. Nothing got up after that. He rested longer than he meant to. The vault cold worked into him while he sat against the slab row with the lantern between his knees, and he let t",
+  "ms": 59047
+ },
+ {
+  "step": 152,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the drafted sneak into part 4 — the boot scuffs and chalk tally have me arriving quiet. If something's alive down there, I'd rather hear it before it hears me.",
+  "inputs": [
+   {
+    "mes": "I press on into the unexplored part 4 of level 1, keeping out of sight.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted dungeon.ahead cmd.resolved outcome.recorded place.created link.set scene.moved place.updated dungeon.part time.advanced delta.rejected entity.created scene.entered entity.updated×3 dungeon.slot scene.position scene.awareness×2 thread.set×2 dungeon.booked scene.concealed check.recorded memory.recorded extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Gallery Warden · HP 105/105 · LONG WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe CHECK — Stealth (AGI 6) vs Detection of Gallery Warden (PER 5): 54.55% · d100 12 → SUCCESS He left the chapel by its far passage, and he left the lantern low — shutter slid until only a blade of light escaped, held forward in his off hand, boots placed rather than stepped. The ribs pulled at every exhale and he l",
+  "ms": 55768
+ },
+ {
+  "step": 157,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the drafted turn: close the gap to the unaware Warden this round, Heavy Slash lands next round once I'm in range. The ambush holds — it still hasn't seen me.",
+  "inputs": [
+   {
+    "mes": "I move closer to Gallery Warden, then try Heavy Slash on Gallery Warden.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun scene.position outcome.recorded extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "APPROACH — Gallery Warden: LONG → MEDIUM. No fight started. ATTACK NOT MADE — Gallery Warden was at LONG; his step brings him to MEDIUM; Heavy Slash reaches ENGAGED at most (2 more bands to close: another step closer or a sprint first). Nothing spent, nothing rolled. He came off the pillar line in a step, then another — boots placed on stone, the lantern blade of light left angled away behind him — and the hall answered with nothing. The Gallery Warden held its post at the carved seal, axe groun",
+  "ms": 32400
+ },
+ {
+  "step": 161,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the drafted step to SHORT — the Warden still hasn't turned. Next turn I'll close the last band to ENGAGED and let Heavy Slash land while the ambush holds.",
+  "inputs": [
+   {
+    "mes": "I move closer.",
+    "typed": "move"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "move:resolved:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted scene.position cmd.resolved outcome.recorded fact.asserted memory.recorded extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "MOVED — Gallery Warden MEDIUM → SHORT One more step carried him inside the pillar line, onto the worn ring itself, and the floor gave his weight back with a faint grit under the soles. He stopped at the distance a sword's reach from the Gallery Warden now ended in its cuirass, close enough to see the blackened bands were not riveted like any armour he had ever bought but grown, fused, each band locked into the one below it. The axe head sat a hand's breadth from its own foot. At this range he co",
+  "ms": 43469
+ },
+ {
+  "step": 166,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is set: step closer as the side action, then Heavy Slash at SHORT — in reach this time. Sending the ambush.",
+  "inputs": [
+   {
+    "mes": "I move closer to Gallery Warden, then try Heavy Slash on Gallery Warden.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started scene.awareness resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START — AMBUSH Opening: Alaric closes in to ENGAGED, Heavy Slash (ambush) -> Gallery Warden 33 crit (STA 100->94) R1: Alaric -16 HP Alaric 51/110 HP · MP 60/60 · STA 94/100 — foes: Gallery Warden 72/105 Every step: the stage, Zugbilanz.",
+  "ms": 50170
+ }
+]

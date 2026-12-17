@@ -1,0 +1,55 @@
+{
+ "approved": true,
+ "person": "Ivo",
+ "city": "Alderwatch",
+ "seed": 72002,
+ "steps": 260,
+ "maxInputs": 32,
+ "maxCalls": 3000,
+ "maxTokens": 80000000,
+ "maxUsd": 0.15,
+ "models": {
+  "player": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "narrator": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "plan": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "extract": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "forge": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "forge_repair": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "party_decision": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "comment": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  }
+ },
+ "brief": "You are back at the game after a break. Pick up where you left off and finish what you had started; this is a short session.",
+ "prefix": "/home/user/run305/rec/B2-quest.gz"
+}

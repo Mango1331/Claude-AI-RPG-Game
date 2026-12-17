@@ -1,0 +1,54 @@
+{
+ "approved": true,
+ "person": "Tavi",
+ "city": "Alderwatch",
+ "seed": 72005,
+ "steps": 160,
+ "maxInputs": 20,
+ "maxCalls": 3000,
+ "maxTokens": 80000000,
+ "maxUsd": 0.15,
+ "models": {
+  "player": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "narrator": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "plan": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "extract": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "forge": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "forge_repair": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "party_decision": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "comment": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  }
+ },
+ "brief": "Short session tonight. Venture into a dangerous place such as a cave, a cellar or a ruin. If it gets too dangerous, get out alive rather than dying in there."
+}

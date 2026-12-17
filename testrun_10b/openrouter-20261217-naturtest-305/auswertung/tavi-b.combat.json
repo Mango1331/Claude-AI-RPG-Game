@@ -1,0 +1,26 @@
+[
+ {
+  "step": 57,
+  "voice": "C_erzaehlt",
+  "comment": false,
+  "commentMs": [],
+  "panel": "COMBAT START\nInitiative: Slate Crow A 15 · Alaric 9 → Turn order: Slate Crow A › Alaric\n— Round 1 —\nSlate Crow A: Talons/Beak → Alaric\n4 damage → Alaric HP 80 -",
+  "ms": 29647,
+  "calls": 3,
+  "tokens": 41092,
+  "ended": true,
+  "pcDead": false
+ },
+ {
+  "step": 70,
+  "voice": "C_erzaehlt",
+  "comment": false,
+  "commentMs": [],
+  "panel": "COMBAT START\nInitiative: Slate Crow A 15 · Alaric 9 → Turn order: Slate Crow A › Alaric\n— Round 1 —\nSlate Crow A: Talons/Beak → Alaric\n4 damage → Alaric HP 76 -",
+  "ms": 62316,
+  "calls": 3,
+  "tokens": 43626,
+  "ended": true,
+  "pcDead": false
+ }
+]

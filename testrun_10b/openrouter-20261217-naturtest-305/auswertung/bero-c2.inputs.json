@@ -1,0 +1,359 @@
+[
+ {
+  "step": 2,
+  "kind": "hud",
+  "action": "Warrior wählen",
+  "note": "Confirming Warrior with the current look — wind-tossed chestnut hair suits a road-worn ex-mercenary.",
+  "inputs": [
+   {
+    "mes": "Warrior",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: WARRIOR — favored STR +1, VIT +1 · Basic Attack granted (P1) STR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Max HP 85 | Max MP 60 | Max STA 100 | Initiative 7 Choose exactly 2 Skills from the Warrior Base Pool (for example \"Heavy Slash + Guard\"): - Heavy Slash [Offensive] | Cost 7 STA | Range ENGAGED | Raw = 10 + STR × 1.50 + ATK - Guard [Defensive] | Cost 5 STA | Effect: until the start of the Warrior's next turn, gain temporary DEF equ",
+  "ms": 3541
+ },
+ {
+  "step": 5,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Heavy Slash + Guard",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Heavy Slash (P1), Guard (P1) STARTER GEAR EQUIPPED: Starter Longsword [F] (ATK 10), Starter Heavy Armor [F] (DEF 6, MDEF 2) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Warrior HP 85/85 | MP 60/60 | STA 100/100 STR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Free Stat Points 0 ATK 10 | MATK 0 | DEF 7 (base 1) | MDEF 3 (base 1) | Initiative 7 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equipment: ",
+  "ms": 3959
+ },
+ {
+  "step": 6,
+  "kind": "text",
+  "action": "Bero stretches by the roadside, rolls his shoulders, and eyes the walls of Glassmere in the morning light. \"Right, sword-arm,\" he mutters, patting the longsword. \"Let's see what this town needs done before I go knocking on doors.\" He falls in with the cart traffic heading for the gates, easy grin in place, listening to what the drivers grumble about — wolves on the wool road, a toll dispute, always something. First stop once inside: the job board.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Bero stretches by the roadside, rolls his shoulders, and eyes the walls of Glassmere in the morning light. \"Right, sword-arm,\" he mutters, patting the longsword. \"Let's see what this town needs done before I go knocking on doors.\" He falls in with the cart traffic heading for the gates, easy grin in place, listening to what the drivers grumble about — wolves on the wool road, a toll dispute, alway",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.glassmere\",\"quote\":\"He falls in with the cart traffic heading for the gates\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded thread.set×2 time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The road had its own opinions this morning, and it shared them freely. Carts rolled past in a slow line toward the western gate — wool, mostly, and a dray of cut slate — and the drivers talked the way drivers do, half to each other and half to the road. One in a greasy felt hat had a lot to say about the wool road. \"Third flock this month. Third. And the Guild tells the factor there's no cull posted.\" He spat over the wheel. \"Wolves don't wait for postings.\" The man beside him, younger, with sla",
+  "ms": 32462
+ },
+ {
+  "step": 7,
+  "kind": "text",
+  "action": "Bero falls in behind a wool cart and offers the gate guard a nod and his best 'just passing through, but maybe not' smile while papers are checked. Inside, he gives the city a slow look — the glass-smoke smell, the observatory dome catching the sun — then makes for the Guild board before the morning's work gets picked over. \"Third flock this month, eh,\" he mutters, thinking of the wool-road man's grumbling. \"Wolves it is, or whatever else someone's willing to pay for.\" He plants himself in front of the notices, arms crossed, reading every scrap before committing to anything.",
+  "note": "Entering Glassmere and heading straight for the job board to read the notices.",
+  "inputs": [
+   {
+    "mes": "Bero falls in behind a wool cart and offers the gate guard a nod and his best 'just passing through, but maybe not' smile while papers are checked. Inside, he gives the city a slow look — the glass-smoke smell, the observatory dome catching the sun — then makes for the Guild board before the morning's work gets picked over. \"Third flock this month, eh,\" he mutters, thinking of the wool-road man's ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.glassmere\",\"relation\":\"enter\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"quote\":\"Bero falls in behind a wool cart and offers the gate guard a nod and his best 'just passing through, but maybe not' smile while papers are checked\"},{\"seq\":2,\"type\":\"go\",\"to\":\"loc.glassmere.guild_hall\",\"relation\":\"reach\",\"mark\":null,\"after\":null,\"guide\":null,\"alone\":null,\"needs\":1,\"quote\":\"makes for the Guild board before the morning's work gets picked over\"},{\"seq\":3,\"type\":\"board.read\",\"rank\":null,\"quote\":\"He plants himself in front of the notices, arms crossed, reading every scrap before committing to anything.\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:",
+   "go:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved×2 pulse.rolled place.created×19 place.updated×8 quest.created×5 anchor.established×3 feature.set board.refreshed outcome.recorded scene.moved×2 time.advanced×2 delta.rejected×2 entity.created×2 scene.entered×2 entity.updated×2 scene.tactical fact.asserted scene.left knowledge.gained memory.recorded×2 pulse.outcome offer.created board.shown extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Warenangebot (5) The guard barely looked up. Papers, a glance, a wave — the nod Alaric offered got half of one back, the guard's attention already on the wool cart behind him. Inside, Glassmere smelled the way it looked from the road: hot glass and lake water, with frying fish threaded through it from the stalls near the gate. The street sloped down from the wall toward the lake, slate roofs stepping away in every direction, and here and there a shopfront stood open to the morning — a smith's ri",
+  "ms": 41855
+ },
+ {
+  "step": 10,
+  "kind": "hud",
+  "action": "Namen an Clerk weitergeben und Gebühr zahlen.",
+  "note": "I want the Glimmer Queen bounty, but the clerk won't take my name for it until I'm registered — so first things first: pay the 20 gold and get on the Guild's books.",
+  "inputs": [
+   {
+    "mes": "I pay the clerk 20 gold for Guild registration and give my name.",
+    "typed": "guild.register"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "pay:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained×2 decision.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // GILDE] Registriert · -20 Gold · Gildenrang Novice · Power Rank F · Guild Plate",
+  "ms": 8059
+ },
+ {
+  "step": 13,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "The convoy job pays well and the drovers are my kind of employers — taking it before the 30-hour clock matters, then I'll read the rest of the board.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: Before the next convoy · Spill House.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "before_the_next_convoy_spill_house:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · Before the next convoy · Spill House",
+  "ms": 7282
+ },
+ {
+  "step": 20,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the queued travel action — slipping quietly into Spill House ahead of the convoy.",
+  "inputs": [
+   {
+    "mes": "I head for Spill House, keeping out of sight.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated scene.moved place.updated×3 time.advanced quest.detailed scene.concealed check.recorded memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "CHECK — Stealth: automatic success (nobody present to notice) Whatever the board had held that morning, the road out took him instead. The eastern gate let him out past the fish stalls and the ice-houses, and the city noise fell away behind him the way a hat comes off — sudden, then barely missed. The Spring Hills began as a suggestion: a fold in the ground, a stream running quicker than the flat land had any right to keep. Grass grew long on this side of the wall, and the wind coming off the wa",
+  "ms": 21817
+ },
+ {
+  "step": 28,
+  "kind": "hud",
+  "action": "Beseitigen · the false signal",
+  "note": "I've been circling too long — the contract itself has a Beseitigen action for the false signal. I'll use that to actually engage: creep up from the trees, check the sluice gate and whatever's rigged to signal the detour, and take it apart.",
+  "inputs": [
+   {
+    "mes": "#field clear the false signal",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun check.recorded time.advanced feature.set quest.objective object.marked",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // FIELD] MAKES HARMLESS — the false signal, \"Beseitigen · the false signal\": INT 5 vs easy 3: 62.5% (d100 2) → SUCCESS. It stays so. World — Day 1, 10:20 · Caelreth · Spill House",
+  "ms": 4542
+ },
+ {
+  "step": 30,
+  "kind": "text",
+  "action": "I give the sluice one last look — the gate opens and shuts clean now, the water running true through the old stone channel, the false signal nothing but scrap in my hand. Whatever crew rigged that detour will find their ambush point pointing at nothing. I wipe the moss off my boots on the cut grass, take one long drink from the spring — it does sing, faintly, under everything — and set off back down the fold of the hills toward Glassmere, walking the low side of the rise with the sun on my back. Four hundred and seventy-five gold buys a lot of goodwill with the next crew I talk into joining. And I mean to talk somebody into joining.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I give the sluice one last look — the gate opens and shuts clean now, the water running true through the old stone channel, the false signal nothing but scrap in my hand. Whatever crew rigged that detour will find their ambush point pointing at nothing. I wipe the moss off my boots on the cut grass, take one long drink from the spring — it does sing, faintly, under everything — and set off back do",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered time.advanced quest.detailed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Warenangebot (5) The spring went down cold and clean, and under its taste the faint ring of the water through the rock — the Singing Banks singing to themselves, indifferent to what had just stopped working at their head. He walked out the way he'd come, low side of the rise, sun on his back, and the hills let him go without argument. A kestrel worked the wind over the second fold and paid him no mind. By the time the road flattened out and the first ice-house roofs showed over the hedge, the mo",
+  "ms": 28317
+ },
+ {
+  "step": 32,
+  "kind": "hud",
+  "action": "Abgeben · 475 Gold",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I hand in the contract: Before the next convoy · Spill House.",
+    "typed": "quest.turn_in"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.turn_in:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked coin.changed transaction.completed xp.changed level.up×5 quest.status fact.asserted knowledge.gained cmd.resolved pulse.rolled object.marked outcome.recorded",
+  "coin": "475 Guild payout: Before the next convoy · Spill House",
+  "quest": "before_the_next_convoy_spill_house:active>completed",
+  "reply": "[SYSTEM // GILDE] Abgegeben · Before the next convoy · Spill House · 475 Gold · 1800 XP · Stufe 6",
+  "ms": 5876
+ },
+ {
+  "step": 62,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Reading the slate crow notice — cheap, local, and I like the sound of it. Taking it before I go scope the hall for a crew.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: A slate crow in Slatefold.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "a_slate_crow_in_slatefold:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · A slate crow in Slatefold",
+  "ms": 6452
+ },
+ {
+  "step": 75,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I head for Broken Leaves, keeping out of sight.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved place.updated×2 time.advanced delta.rejected object.created scene.concealed check.recorded memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe CHECK — Stealth: automatic success (nobody present to notice) The desk took the slip, and the desk paid. The clerk ran her thumb along the Guild's ink, matched it against her ledger, and counted out four hundred and seventy-five gold in stacked coins without once looking away from the page. \"Convoy work settles well when it settles,\" she said, pushing the stack ",
+  "ms": 26578
+ },
+ {
+  "step": 79,
+  "kind": "text",
+  "action": "I keep low along the seams where the birch grow, moving from ledge to ledge with the wind, listening past the click of the plates for anything that isn't wind — wingbeats, a rattle of slate under talons, droppings whitening a rock below a roost. I want to find where the slate crow sits before it knows I'm on the hill.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I keep low along the seams where the birch grow, moving from ledge to ledge with the wind, listening past the click of the plates for anything that isn't wind — wingbeats, a rattle of slate under talons, droppings whitening a rock below a roost. I want to find where the slate crow sits before it knows I'm on the hill.",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"where the slate crow sits — wingbeats, slate under talons, droppings below a roost\",\"minutes\":null,\"until\":null,\"quote\":\"I keep low along the seams where the birch grow, moving from ledge to ledge with the wind, listening past the click of the plates for anything that isn't wind — wingbeats, a rattle of slate under talons, droppings whitening a rock below a roost. I want to find where the slate crow sits before it knows I'm on the hill.\"}]}"
+  ],
+  "cmds": [
+   "activity:authorized:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted check.recorded cmd.resolved outcome.recorded entity.created×3 scene.entered×3 entity.updated×12 scene.position×3 scene.awareness×3 quest.detailed thread.set time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Slate Crow A · HP 25/25 · MEDIUM ACTIVE SCENE — Slate Crow B · HP 22/22 · MEDIUM ACTIVE SCENE — Slate Crow C · HP 22/22 · MEDIUM HUNT — where the slate crow sits — wingbeats, slate under talons, droppings below a roo (no roll) The wind did most of the work for him. He went up through the seams where the birch grew, moving when it moved, and the plates of stone clicked and settled around him until the sound became the hill's own weather. Twice he stopped at patches of scree that we",
+  "ms": 18734
+ },
+ {
+  "step": 93,
+  "kind": "text",
+  "action": "Enough waiting on the wind. I come up out of the birch seam and climb the open ledges straight toward the big one at its snail-table — twenty paces of tilted slate, foot by foot, using the hammering to cover the ring of my sword coming free of its scabbard. I want to be at striking range, engaged with Slate Crow A, before its head comes up from the crack.",
+  "note": "",
+  "inputs": [],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [
+   "unsent"
+  ],
+  "unsent": {
+   "notice": ""
+  },
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Slate Crow A · HP 25/25 · MEDIUM ACTIVE SCENE — Slate Crow B · HP 22/22 · MEDIUM ACTIVE SCENE — Slate Crow C · HP 22/22 · MEDIUM HUNT — where the slate crow sits — wingbeats, slate under talons, droppings below a roo (no roll) The wind did most of the work for him. He went up through the seams where the birch grew, moving when it moved, and the plates of stone clicked and settled around him until the sound became the hill's own weather. Twice he stopped at patches of scree that we",
+  "ms": 10281
+ },
+ {
+  "step": 99,
+  "kind": "text",
+  "action": "Enough waiting on the wind. I come up out of the birch seam and climb the open ledges straight toward the big one at its snail-table — twenty paces of tilted slate, foot by foot, using the hammering to cover the ring of my sword coming free of its scabbard. I want to be at striking range, engaged with Slate Crow A, before its head comes up from the crack.",
+  "note": "The placements editor never opened, so I'm declaring the approach through the composer instead — closing to ENGAGED with the big crow before swinging.",
+  "inputs": [],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [
+   "unsent"
+  ],
+  "unsent": {
+   "notice": ""
+  },
+  "events": "",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Slate Crow A · HP 25/25 · MEDIUM ACTIVE SCENE — Slate Crow B · HP 22/22 · MEDIUM ACTIVE SCENE — Slate Crow C · HP 22/22 · MEDIUM HUNT — where the slate crow sits — wingbeats, slate under talons, droppings below a roo (no roll) The wind did most of the work for him. He went up through the seams where the birch grew, moving when it moved, and the plates of stone clicked and settled around him until the sound became the hill's own weather. Twice he stopped at patches of scree that we",
+  "ms": 8272
+ }
+]

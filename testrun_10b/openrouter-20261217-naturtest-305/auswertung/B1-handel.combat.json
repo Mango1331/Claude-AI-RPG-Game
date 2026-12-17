@@ -1,0 +1,40 @@
+[
+ {
+  "step": 44,
+  "voice": "C_erzaehlt",
+  "comment": false,
+  "commentMs": [],
+  "panel": "COMBAT START\nInitiative: Alaric 9 · River Slime A 4 → Turn order: Alaric › River Slime A\n— Round 1 —\nAlaric: moves closer (0 → 1)\nAlaric: Razor Cut → River Slim",
+  "ms": 30764,
+  "calls": 3,
+  "tokens": 38414,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 47,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nR2: Alaric Piercing Thrust -> River Slime A 25 (STA 95->86) · Alaric -9 HP\nAlaric 62/80 HP · MP 60/60 · STA 86/10",
+  "ms": 13884,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 49,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   1291
+  ],
+  "panel": "The dagger came down through the knot before the thing could surge again. Alaric twisted the blade and dragged it free, and the slime's shape lost its grip on i",
+  "ms": 14814,
+  "calls": 1,
+  "tokens": 498,
+  "ended": true,
+  "pcDead": false
+ }
+]

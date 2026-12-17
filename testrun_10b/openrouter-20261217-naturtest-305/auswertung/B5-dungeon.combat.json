@@ -1,0 +1,40 @@
+[
+ {
+  "step": 24,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START — AMBUSH\nOpening: Alaric closes in to ENGAGED, Razor Cut (ambush) -> Restless Skeleton A 31 crit (ST",
+  "ms": 16626,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 27,
+  "voice": "A_mechanisch",
+  "comment": false,
+  "commentMs": [],
+  "panel": "[SYSTEM // COMBAT — local round, no narration]\nR1: Alaric Razor Cut -> Restless Skeleton A 23 † (STA 95->90) · Alaric -25 HP\nAlaric 39/80 HP · MP 60/60 · STA 90",
+  "ms": 17353,
+  "calls": 0,
+  "tokens": 0,
+  "ended": false,
+  "pcDead": false
+ },
+ {
+  "step": 30,
+  "voice": "B_kommentar",
+  "comment": true,
+  "commentMs": [
+   2194
+  ],
+  "panel": "Alaric ran, and the catacombs punished her for it. She had barely turned down the passage when bone cracked against her from one side, then again from the other",
+  "ms": 16405,
+  "calls": 1,
+  "tokens": 528,
+  "ended": false,
+  "pcDead": false
+ }
+]

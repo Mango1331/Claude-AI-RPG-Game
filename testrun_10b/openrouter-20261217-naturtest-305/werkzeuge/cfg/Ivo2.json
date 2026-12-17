@@ -1,0 +1,54 @@
+{
+ "approved": true,
+ "person": "Ivo",
+ "city": "Glassmere",
+ "seed": 71031,
+ "steps": 700,
+ "maxInputs": 150,
+ "maxCalls": 3000,
+ "maxTokens": 80000000,
+ "maxUsd": 0.75,
+ "models": {
+  "player": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "narrator": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "plan": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "extract": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "forge": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "forge_repair": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "party_decision": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  },
+  "comment": {
+   "id": "z-ai/glm-5.3-flash",
+   "tokensPerCall": 200000,
+   "usdPerCall": 0.04
+  }
+ },
+ "brief": "This is a long evening session with plenty of time. Keep playing as long as the adventure holds you; rest, change plans or follow side paths as you like, but do not end the session early."
+}

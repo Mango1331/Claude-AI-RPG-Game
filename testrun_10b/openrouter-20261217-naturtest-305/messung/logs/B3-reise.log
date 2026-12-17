@@ -1,0 +1,78 @@
+start 2026-12-17T14:44:58Z live B3-reise B3-reise sb=-4
+step 1
+step 2
+step 3
+step 4
+step 5
+step 6
+step 7
+step 8
+step 9
+step 10
+step 11
+step 12
+step 13
+step 14
+step 15
+step 16
+step 17
+step 18
+step 19
+step 20
+step 21
+step 22
+step 23
+step 24
+step 25
+step 26
+step 27
+step 28
+step 29
+step 30
+step 31
+step 32
+step 33
+step 34
+step 35
+step 36
+step 37
+step 38
+step 39
+step 40
+step 41
+step 42
+step 43
+step 44
+step 45
+step 46
+step 47
+step 48
+step 49
+step 50
+step 51
+step 52
+step 53
+step 54
+step 55
+{"passed":"bda34669-23c0-41df-b7cb-6f50687954a1/55/3","role":"extract","finish":"length","chars":0}
+step 56
+{"passed":"bda34669-23c0-41df-b7cb-6f50687954a1/56/3","role":"extract","finish":"length","chars":0}
+step 57
+{"passed":"bda34669-23c0-41df-b7cb-6f50687954a1/57/4","role":"extract","finish":"length","chars":0}
+step 58
+{"passed":"bda34669-23c0-41df-b7cb-6f50687954a1/58/4","role":"extract","finish":"length","chars":0}
+step 59
+{"passed":"bda34669-23c0-41df-b7cb-6f50687954a1/59/3","role":"extract","finish":"length","chars":0}
+{"passed":"bda34669-23c0-41df-b7cb-6f50687954a1/59/4","role":"extract","finish":"length","chars":0}
+{"finding":"extract.failed","step":59}
+step 60
+{"passed":"bda34669-23c0-41df-b7cb-6f50687954a1/60/3","role":"extract","finish":"length","chars":0}
+{"passed":"bda34669-23c0-41df-b7cb-6f50687954a1/60/4","role":"extract","finish":"length","chars":0}
+{"finding":"extract.failed","step":60}
+step 61
+step 62
+step 63
+step 64
+step 65
+{"campaign":"bda34669-23c0-41df-b7cb-6f50687954a1","complete":true,"steps":65,"local":47,"inputs":20,"elapsedMs":1292828,"text":15,"ui":50,"issues":[{"step":17,"action":"text","reasons":["delta.rejected"]},{"step":37,"action":"text","reasons":["cmd.refused","delta.rejected"]},{"step":43,"action":"text","reasons":["delta.rejected"]},{"step":48,"action":"text","reasons":["delta.rejected"]},{"step":53,"action":"text","reasons":["delta.rejected"]},{"step":55,"action":"text","reasons":["delta.rejected"]},{"step":56,"action":"text","reasons":["delta.rejected"]},{"step":57,"action":"text","reasons":["delta.rejected"]},{"step":58,"action":"text","reasons":["delta.rejected"]},{"step":59,"action":"text","reasons":["extract.failed"]},{"step":60,"action":"text","reasons":["extract.failed"]},{"step":65,"action":"click","reasons":["delta.rejected"]}],"quests":[],"byRole":{"player":{"calls":65,"tokens":231674,"usd":0.012641864000000001,"ms":267693},"plan":{"calls":17,"tokens":245403,"usd":0.011429171999999998,"ms":59613},"narrator":{"calls":18,"tokens":258908,"usd":0.013638267999999999,"ms":149807},"extract":{"calls":24,"tokens":297866,"usd":0.022130658,"ms":394315}},"totals":{"calls":124,"tokens":1033851,"usd":0.05983996200000002},"events":{"campaign.started":1,"turn.begun":20,"creation.class_selected":1,"outcome.recorded":20,"creation.completed":1,"cmd.interpreted":18,"cmd.resolved":17,"pulse.rolled":16,"delta.rejected":13,"memory.recorded":22,"pulse.outcome":18,"extract.applied":16,"scene.moved":7,"place.created":21,"place.updated":9,"time.advanced":17,"entity.created":14,"scene.entered":13,"scene.tactical":3,"fact.asserted":14,"knowledge.gained":4,"offer.created":1,"entity.updated":36,"object.created":7,"thread.set":9,"check.recorded":4,"scene.position":2,"object.moved":2,"intent.set":4,"object.marked":1,"scene.concealed":1,"scene.awareness":3,"extract.failed":2},"revision":"48fa30e8e8faaec3b09b81162ce7b1ba166f201e02fe7126e591b940e87bdda2","state":"825588dd5a4cb734edfce804f4533a6ac85e10fc93a1b56a9c60d4feaa0c287d"}
+exit 0 2026-12-17T15:07:38Z

@@ -1,0 +1,1177 @@
+[
+ {
+  "step": 2,
+  "kind": "hud",
+  "action": "Rogue wählen",
+  "note": "Rogue is already selected — locking in Tavi.",
+  "inputs": [
+   {
+    "mes": "Rogue",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.class_selected outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION — STEP 2/2] CLASS SELECTED: ROGUE — favored AGI +1, PER +1 · Basic Attack granted (P1) STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Max HP 80 | Max MP 60 | Max STA 100 | Initiative 9 Choose exactly 2 Skills from the Rogue Base Pool (for example \"Razor Cut + Piercing Thrust\"): - Razor Cut [Offensive] | Cost 5 STA | Range ENGAGED | Raw = 6 + AGI × 1.50 + ATK | Effect: none. A quick, reliable cut for little Stamina. - Piercing Thrust [Offensive] | Cost 9 STA | Range",
+  "ms": 4383
+ },
+ {
+  "step": 5,
+  "kind": "hud",
+  "action": "Auswahl senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Piercing Thrust + Razor Cut",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun creation.completed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // CHARACTER CREATION COMPLETE] SKILLS SELECTED: Razor Cut (P1), Piercing Thrust (P1) STARTER GEAR EQUIPPED: Starter Dagger [F] (ATK 10), Starter Light Armor [F] (DEF 2, MDEF 3) Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Rogue HP 80/80 | MP 60/60 | STA 100/100 STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Free Stat Points 0 ATK 10 | MATK 0 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 9 (floor(AGI + PER × 0.5)) Active Effects: none | Domain: NOT YET UNLOCKED Equipmen",
+  "ms": 3297
+ },
+ {
+  "step": 6,
+  "kind": "text",
+  "action": "Tavi brushes the roadside dust from her knees and takes her first proper look at Ashbridge. Two bridges, if the name is honest — she'll want to find out which one carries the stories. She strolls toward the town gate at a walker's pace, eyes open for notice boards, tavern signs, and anyone who looks like they'd talk to a stranger for the price of a coin. First stop when inside: whatever passes for a job notice board around here.",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "Tavi brushes the roadside dust from her knees and takes her first proper look at Ashbridge. Two bridges, if the name is honest — she'll want to find out which one carries the stories. She strolls toward the town gate at a walker's pace, eyes open for notice boards, tavern signs, and anyone who looks like they'd talk to a stranger for the price of a coin. First stop when inside: whatever passes for",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"scene\":\"the town gate\"},\"quote\":\"She strolls toward the town gate at a walker's pace\"}]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded fact.asserted×3 entity.created scene.entered scene.tactical scene.position offer.created thread.set knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Toll Collector · ENGAGED Warenangebot (1) The wind shifted as she came down off the verge, and it brought the town with it — tanning pits and boiling fat, a sourness that sat at the back of the throat. Somewhere beyond the wall a mallet knocked against leather, unhurried, like a heartbeat that had been going for fifty years. Ashbridge earned its smell. Carts creaked along the toll road toward the nearer bridge, stacked with raw hides pinned down by rope, and a man walked behind on",
+  "ms": 55695
+ },
+ {
+  "step": 9,
+  "kind": "hud",
+  "action": "Kaufen · 2 Gold",
+  "note": "Paying the 2g toll and crossing dry — then I'll ask her about that second bridge and the charred beam everyone touches.",
+  "inputs": [
+   {
+    "mes": "I buy 1 × toll to cross the stone bridge on foot from Toll Collector for 2 gold in total.",
+    "typed": "trade.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "offer.accept:resolved:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted transaction.completed coin.changed service.granted offer.closed cmd.resolved pulse.rolled outcome.recorded thread.set delta.rejected scene.left entity.updated place.created place.updated memory.recorded pulse.outcome extract.applied",
+  "coin": "-2 toll to cross the stone bridge on foot",
+  "quest": "",
+  "reply": "PURCHASE COMPLETE · -2 gold · toll to cross the stone bridge on foot COIN: 50 → 48 gold Two coins, warm from the pouch, landed in the collector's palm. She counted them with a thumb, satisfied, and tipped them into a leather scrip that clinked against the table leg. \"That's you paid.\" She picked the net bag back up, already half returned to her mending. \"Mind the cart ruts on the far side. And if a man in a green hood asks you to carry a parcel across for him, don't. It's never flour.\" Tavi step",
+  "ms": 35137
+ },
+ {
+  "step": 16,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I head for the tavern under the broken-spear sign.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved place.created×16 place.updated×3 time.advanced entity.created scene.entered entity.updated scene.tactical fact.asserted×2 knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The street took her downhill between plastered fronts, close enough that the tannery smell faded and a newer one replaced it — horse, bread, woodsmoke from a cookhouse where a man turned skewers with his sleeve rolled up. A woman beat a rug from a first-floor window and dust drifted across the lane. Two porters wrestled a barrel up onto a cart, arguing about the angle, and one of them saw her watching and grinned without stopping his pull. Past the cookhouse, the Broken Spear came up on the corn",
+  "ms": 29276
+ },
+ {
+  "step": 22,
+  "kind": "text",
+  "action": "\"A bowl of stew and the truth about this town,\" Tavi says, setting two coins on the counter. \"Who pins those notices, and is there a proper Guild hall in Ashbridge, or does your board do all the hiring? And what's the story with the long-roofed building by the wall — someone's been hammering since dawn.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"A bowl of stew and the truth about this town,\" Tavi says, setting two coins on the counter. \"Who pins those notices, and is there a proper Guild hall in Ashbridge, or does your board do all the hiring? And what's the story with the long-roofed building by the wall — someone's been hammering since dawn.\"",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"pay\",\"to\":\"npc.tavernkeeper\",\"gold\":2,\"for\":\"a bowl of stew and the truth about this town\",\"quote\":\"\\\"A bowl of stew and the truth about this town,\\\" Tavi says, setting two coins on the counter.\"}]}"
+  ],
+  "cmds": [
+   "pay:pending:payment_unconfirmed"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted decision.opened cmd.resolved outcome.recorded delta.rejected×2 offer.created memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "PAYMENT CARD — NOT PAID: 2 gold to the innkeeper for a bowl of stew and the truth about this town · wallet 48 gold → 46 gold · to pay exactly this, send on its own: #pay dec.pay.t6.1 PREISSCHILD — the innkeeper · bowl of stew with the truth about the town, the notice board and the building by the wall explained · 3 Gold (erzählt: 2 Gold; es gilt der Engine-Preis) Warenangebot (1) The coins sat on the counter between them, catching what light came off the lamp. The innkeeper looked at them, then ",
+  "ms": 26663
+ },
+ {
+  "step": 25,
+  "kind": "hud",
+  "action": "Bezahlen",
+  "note": "Confirming the 2-gold payment — that's the engine price, so I'll take that and let the stew come with the conversation.",
+  "inputs": [
+   {
+    "mes": "#pay dec.pay.t6.1",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "decision.closed coin.changed transaction.completed",
+  "coin": "-2 paid the innkeeper for a bowl of stew and the truth about this town",
+  "quest": "",
+  "reply": "[SYSTEM // PAY] PAID — 2 gold to the innkeeper for a bowl of stew and the truth about this town (card dec.pay.t6.1). Wallet 48 gold → 46 gold.",
+  "ms": 4383
+ },
+ {
+  "step": 29,
+  "kind": "text",
+  "action": "I speak to Innkeeper. (Target: Innkeeper, npc.tavernkeeper.)",
+  "note": "Payment's done — confirming the drafted action so the innkeeper finally delivers the stew and the promised truth about the board and the building by the wall.",
+  "inputs": [
+   {
+    "mes": "I speak to Innkeeper. (Target: Innkeeper, npc.tavernkeeper.)",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\": []}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The innkeeper picked one of the coins off the counter, turned it, and set it back down beside the other. \"Three,\" he said. \"Stew's two, and the talk's a gold more. That's the price, and it doesn't move for anyone — ask the men at the end there, they've paid it before.\" He didn't reach for either coin again. He stood with his forearms on the counter, the rag forgotten, and nodded once at the two gold sitting in the lamplight. \"Two of three's a start. Lay the last one down and the bowl comes out, ",
+  "ms": 23514
+ },
+ {
+  "step": 30,
+  "kind": "text",
+  "action": "I slide the third gold across the counter to join the other two. \"All three, then. Stew first, and don't skip the part about the long-roofed building by the wall.\"",
+  "note": "Paying the final gold of the three so the talk unlocks — board, town, and the hammering building.",
+  "inputs": [
+   {
+    "mes": "I slide the third gold across the counter to join the other two. \"All three, then. Stew first, and don't skip the part about the long-roofed building by the wall.\"",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"trade\",\"line\":\"offer.t12.2/l1\",\"with\":\"npc.tavernkeeper\",\"what\":\"bowl of stew with the truth about the town, the notice board and the building by the wall\",\"side\":\"buy\",\"qty\":null,\"alt\":[],\"limit\":null,\"quote\":\"I slide the third gold across the counter to join the other two. \\\"All three, then. Stew first, and don't skip the part about the long-roofed building by the wall.\\\"\"}]}"
+  ],
+  "cmds": [
+   "trade:pending:price tag"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted decision.opened cmd.resolved outcome.recorded fact.asserted×5 place.created place.updated memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "PURCHASE CARD — NOT PAID: 3 gold to the innkeeper for bowl of stew with the truth about the town, the notice board and the building by · wallet 46 gold → 43 gold · to pay exactly this, send on its own: #pay dec.pay.t8.1 The third coin clicked against the other two and the innkeeper's hand came down over all of them, one motion, done. \"Three gold,\" he said, to the room as much as to her, and swept them into his apron. He turned to the hearth behind him, ladled a dark bowl full from the pot, and s",
+  "ms": 28257
+ },
+ {
+  "step": 33,
+  "kind": "hud",
+  "action": "Bezahlen",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "#pay dec.pay.t8.1",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "decision.closed transaction.completed coin.changed service.granted",
+  "coin": "-3 bowl of stew with the truth about the town, the notice board and the building by the wall explained",
+  "quest": "",
+  "reply": "[SYSTEM // PAY] PAID — 3 gold to the innkeeper for bowl of stew with the truth about the town, the notice board and the building by the wall explained (card dec.pay.t8.1). Wallet 46 gold → 43 gold.",
+  "ms": 3958
+ },
+ {
+  "step": 49,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the planned trip to Hearth Row with quiet going — heading for the bridge-side street and the Guild hall past the tollhouse.",
+  "inputs": [
+   {
+    "mes": "I head for Hearth Row.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated scene.moved place.updated time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "She ate while the innkeeper talked and a little after, spooning the stew down to the scrape of the bowl and mopping the last of it with the bread. Then she set the bowl back on the counter, nodded once to the room — the two men at the far table had gone back to their own business — and pushed through the door into the morning. The sun had cleared the rooftops. Cold still sat in the shadow of the eaves, but the street smelled of woodsmoke and wet stone, and somewhere behind her a shutter banged t",
+  "ms": 20969
+ },
+ {
+  "step": 55,
+  "kind": "hud",
+  "action": "Aktion senden =Tavi wanders down Hearth Row to the man sawing logs and waits for the cut to finish before speaking. 'Morning. I'm new in Ashbridge — looking for the Guild hall. Someone said it's down by the water, near the tollhouse, but I'd rather hear it from a local than wander the tanneries all day. Which way is it, and is there a notice board worth reading when I get there?'",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I head for Low Hides.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved place.updated time.advanced memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "She left Hearth Row the way she'd come in, past the man still sawing his logs, and took the lanes downhill. Morning traffic thickened as the ground fell away — a cooper's yard with staves stacked to the door, two women arguing prices over a crate of ducks, a mule train backed up outside a storehouse while the carter cursed it gently by name. The slope emptied onto the low ground by the river, and there the smell found her before the trade did: sour lime and wet hide, the tanner's stink the innke",
+  "ms": 18725
+ },
+ {
+  "step": 56,
+  "kind": "text",
+  "action": "She turns from the climbing track — the hammering under the long slate roof can wait — and picks her way down toward the tanning yards instead, letting the smell get thick before she starts asking. She stops at the nearest scraping frame, where an older man in a leather apron works a half-hide over the beam, and tips her head politely. \"Morning. New in town — I'm looking for the Adventurers' Guild hall. I was told it's down by the bridge and the tollhouse, but I'll be damned if I can find a sign for it. Point me right?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "She turns from the climbing track — the hammering under the long slate roof can wait — and picks her way down toward the tanning yards instead, letting the smell get thick before she starts asking. She stops at the nearest scraping frame, where an older man in a leather apron works a half-hide over the beam, and tips her head politely. \"Morning. New in town — I'm looking for the Adventurers' Guild",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"the tanning yards\"},\"quote\":\"picks her way down toward the tanning yards instead\"}]}"
+  ],
+  "cmds": [
+   "go:resolved:place not known yet"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded place.created scene.moved time.advanced delta.rejected entity.created×2 fact.asserted×5 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The scraping frame stood on a stone pad beside a lime pit, and the smell up close was worse than the smell from a distance — wet hide, lime and something older underneath, a sourness that got into the back of the throat. The old man worked on through her greeting, two-handed draw of the fleshing knife along the beam, curls of fat and membrane peeling off the hide. He finished the stroke before he looked up. He was sixty if he was a day, forearms like knots of oak root, a leather apron gone stiff",
+  "ms": 31273
+ },
+ {
+  "step": 57,
+  "kind": "text",
+  "action": "She leaves the old man to his hide, giving the lime pits a respectful berth, and crosses at the corner like she was told — a loaded cart barrels through the middle of the track not ten breaths later, mud flying off the wheels, which earns the tanner a silent thank-you. Then it's up past the glue works, where the smell turns from sour to sickly-sweet, and the boy on the ladder is still prying at the eaves, dropping slates into a barrow with cheerful carelessness. She keeps wide of that. Left on the bridge road toward the tollhouse, eyes down along the river side — and there it is, just as promised: a low stone building, slate roof, and a shield carved over the door so small she'd have trotted right past it. The door is simple planked oak, unlatched. She pushes it open and steps into the hall, letting the door swing to behind her, and looks around for whoever's nearest — the talker or the one who knows, either will do. \"Morning,\" she calls. \"Tanner down in the yards says this is the place for work. He said not to stand on ceremony, so — Tavi, new to Ashbridge, and looking for whatever needs doing that coin and a straight answer can be had for.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "She leaves the old man to his hide, giving the lime pits a respectful berth, and crosses at the corner like she was told — a loaded cart barrels through the middle of the track not ten breaths later, mud flying off the wheels, which earns the tanner a silent thank-you. Then it's up past the glue works, where the smell turns from sour to sickly-sweet, and the boy on the ladder is still prying at th",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.ashbridge.guild_hall\",\"quote\":\"Then it's up past the glue works … Left on the bridge road toward the tollhouse … and there it is, just as promised: a low stone building, slate roof … She pushes it open and steps into the hall\"}]}",
+   "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.ashbridge.guild_hall\",\"quote\":\"Left on the bridge road toward the tollhouse\"}]}"
+  ],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,plan,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled place.created×4 place.updated×6 quest.created×5 anchor.established×2 feature.set board.refreshed outcome.recorded delta.rejected scene.moved scene.entered×2 entity.updated×2 time.advanced entity.created scene.tactical fact.asserted×2 scene.left knowledge.gained memory.recorded×2 pulse.outcome board.shown extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The door swung to on its own weight and the hall took her voice and held it. Stone floor, stone walls, a big iron stove in the middle of the room radiating a slow heat that smelled faintly of pine. A long counter stood to one side, scarred and ink-stained, and past it the far wall was covered in nailed papers, row on row, some old and curled, some fresh. A few weapons hung on pegs near the door as trophies or warnings — a nicked axe, a short spear with something dark burned into the haft. Nobody",
+  "ms": 36908
+ },
+ {
+  "step": 66,
+  "kind": "text",
+  "action": "\"Morning,\" she says, crossing to the counter. \"Tanner in the yards sent me — said no sign worth spitting on, but the directions held. Tavi, new to Ashbridge, looking for work and a straight answer. He also said you'd want twenty gold to put me on the rolls.\" She counts out the coins onto the scarred counter. \"So — register me, and then point me at whichever of those five slips is worth an honest day's trouble.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Morning,\" she says, crossing to the counter. \"Tanner in the yards sent me — said no sign worth spitting on, but the directions held. Tavi, new to Ashbridge, looking for work and a straight answer. He also said you'd want twenty gold to put me on the rolls.\" She counts out the coins onto the scarred counter. \"So — register me, and then point me at whichever of those five slips is worth an honest d",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"pay\",\"to\":\"npc.hallkeeper\",\"gold\":20,\"for\":\"the Guild registration fee\",\"quote\":\"She counts out the coins onto the scarred counter\"},{\"seq\":2,\"type\":\"guild.register\",\"quote\":\"So — register me\"}]}"
+  ],
+  "cmds": [
+   "guild.register:pending:fee"
+  ],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "delta.rejected",
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted offer.created decision.opened×2 cmd.resolved outcome.recorded delta.rejected×3 memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, 20 gold (one-time) · wallet 43 gold → 23 gold · to pay it and register, send on its own: #pay dec.pay.t13.2 WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe The coins rang on the scarred wood, and the hallkeeper looked at them, then at her, and something in his manner settled — the look of a man who'd braced for haggling and didn't get any. \"Tanner",
+  "ms": 68086
+ },
+ {
+  "step": 69,
+  "kind": "hud",
+  "action": "Bezahlen",
+  "note": "Paying the 20 gold Guild registration fee now, then I'll take the river slimes slip as Cenred suggested.",
+  "inputs": [
+   {
+    "mes": "#pay dec.pay.t13.2",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "decision.closed×2 transaction.completed coin.changed offer.closed guild.registered object.created fact.asserted knowledge.gained",
+  "coin": "-20 Guild registration fee",
+  "quest": "",
+  "reply": "[SYSTEM // PAY] REGISTERED — the Guild registration fee, 20 gold, paid at the desk (card dec.pay.t13.2): Guild Rank Novice, Power Rank F, Guild plate. Wallet 43 gold → 23 gold.",
+  "ms": 4813
+ },
+ {
+  "step": 71,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "The terms are plain: one grown river slime, killed anywhere in the Ashbridge countryside, 30 gold on settlement. That's the honest day's trouble I asked for — taking it.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: A river slime in Ashbridge March.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "a_river_slime_in_ashbridge_march:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · A river slime in Ashbridge March",
+  "ms": 6939
+ },
+ {
+  "step": 73,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Travel to Miller's Run is already staged with 'Leise ankommen' — sending it to start the slime hunt.",
+  "inputs": [
+   {
+    "mes": "I head for Miller’s Run.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,player,player,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded entity.updated scene.moved place.updated time.advanced memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe Cenred took the slip off the wall, wrote the hall's number against it in the ledger, and slid the paper across the counter — a single sheet of Guild cream, lightly inked with the emblem, the words A river slime in Ashbridge March under it, and the payout line. The paper had a faint warmth to it, like the measuring stone. \"Away you go, then. Bring word or bring the ",
+  "ms": 55387
+ },
+ {
+  "step": 89,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I move closer to River Slime A, then go for River Slime A.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.started encounter.updated scene.awareness×3 resource.changed outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START R1: Alaric moves closer · Alaric -21 HP Alaric 59/80 HP · MP 60/60 · STA 100/100 — foes: River Slime A 50/50, River Slime C 36/36, River Slime B 50/50 Every step: the stage, Zugbilanz.",
+  "ms": 29207
+ },
+ {
+  "step": 92,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I go for River Slime A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] R2: Alaric Basic Attack -> River Slime A 17 (STA 100->95) · Alaric -23 HP Alaric 36/80 HP · MP 60/60 · STA 95/100 — foes: River Slime A 33/50, River Slime C 36/36, River Slime B 50/50 Every step: the stage, Zugbilanz.",
+  "ms": 15472
+ },
+ {
+  "step": 95,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft is complete (Basic Attack → River Slime A), sending it. I'm at 36/80 HP and the slimes hit hard each round, so if A drops this round I'll consider finishing it with Razor Cut or reassessing.",
+  "inputs": [
+   {
+    "mes": "I go for River Slime A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "Alaric's dagger drove deep into the pale mass, and the nearest slime shuddered, thinned, sagged half its bulk. It answered even as it wavered — a lurch that ate through leather to the flesh beneath. While he reeled, another of the milk-white things lapped coldly at his side, and the third closed and pressed hard against his arm, its touch hissing where it found him. [SYSTEM // COMBAT — local round, short commentary] R3: Alaric Basic Attack -> River Slime A 17 (STA 95->90) · Alaric -22 HP Alaric ",
+  "ms": 17577
+ },
+ {
+  "step": 98,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "At 14/80 HP against three slimes, fleeing is the only sane move — sending the drafted Flucht (ganzer Zug) now.",
+  "inputs": [
+   {
+    "mes": "I try to get away.",
+    "typed": "flee"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated career.recorded encounter.ended entity.updated×9 scene.left×3 memory.recorded outcome.recorded time.advanced",
+  "coin": "",
+  "quest": "",
+  "reply": "Alaric tore himself free of the clinging things and ran, boots churning the shallows, breath ragged in his throat. Behind him the wounded slime drifted in the current, thinned and trembling, while its two unharmed kin slid after him a short way before the slow water took them back. He did not stop until the pale shapes were lost to sight and the sound of the river faded behind him. [SYSTEM // COMBAT — local round, short commentary] R4: Alaric flees and ESCAPES COMBAT END — Alaric escaped Alaric ",
+  "ms": 9537
+ },
+ {
+  "step": 107,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "The rest panel is blocked by my prepared travel action, so I'll send that first — walking the 50 minutes to Ashbridge, arriving quietly — then find an inn bed to rest properly.",
+  "inputs": [
+   {
+    "mes": "I head for Ashbridge.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered entity.updated×2 time.advanced resource.changed scene.left memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "STA 90 + 8 = 98/100 · travel The escape cost what the fight had. The three of them came on together out of the slow water, faster than milk-white things had any right to move, and their touch went through sleeve and boot like hot water through snow — she landed the dagger twice in the first one and it closed over the blade and kept coming, so she ran, and kept running, until the meadows were behind her and nothing pale followed out of the reeds. Her left forearm where a slime had brushed it was ",
+  "ms": 31925
+ },
+ {
+  "step": 109,
+  "kind": "hud",
+  "action": "Rast beginnen",
+  "note": "Battered at 14/80 — resting two hours in town before I do anything else.",
+  "inputs": [
+   {
+    "mes": "#rest 120",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "activity:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled time.advanced resource.changed×2 cmd.resolved outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // REST] Rast 120 Minuten · jetzt Tag 1, 13:56 · erholt: HP 14→30/80, STA 98→100/100 World — Day 1, 13:56 · Ashbridge",
+  "ms": 6960
+ },
+ {
+  "step": 110,
+  "kind": "hud",
+  "action": "Rast beginnen",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "#rest 120",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "activity:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted time.advanced resource.changed cmd.resolved outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // REST] Rast 120 Minuten · jetzt Tag 1, 15:56 · erholt: HP 30→46/80 World — Day 1, 15:56 · Ashbridge",
+  "ms": 8325
+ },
+ {
+  "step": 116,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Rested up to 46/80 — good enough for now. Sending the prepared travel to the tavern under the broken-spear sign to ask around about who patches up rogues in Ashbridge.",
+  "inputs": [
+   {
+    "mes": "I head for the tavern under the broken-spear sign.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered time.advanced fact.asserted quest.detailed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "Warenangebot (1) The bench and the awning both passed her by, and she walked. Two hours on the wall bench with her arm in the shade, and two more somewhere after that — she couldn't have said where exactly, except that the sun had moved from the top of the sky to the other side of it and her forearm had stopped weeping and started to scab — and by the time she stood up off the wall the streets had turned over into their afternoon rhythm: the tanning-yard carts gone quiet, the market stalls half-",
+  "ms": 37239
+ },
+ {
+  "step": 117,
+  "kind": "text",
+  "action": "I take the mug and the bench both. \"Slime, aye — the milk-white sort, down by the March. Took me by surprise at a bad angle.\" I turn my arm so he can read the scab. \"It'll keep. What I want to know is who in Ashbridge stitches and salves for coin — a healer, an herbalist, an apothecary, anyone who patches rogues and doesn't ask too many questions. And while you're at it, pour me that cheap broth.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I take the mug and the bench both. \"Slime, aye — the milk-white sort, down by the March. Took me by surprise at a bad angle.\" I turn my arm so he can read the scab. \"It'll keep. What I want to know is who in Ashbridge stitches and salves for coin — a healer, an herbalist, an apothecary, anyone who patches rogues and doesn't ask too many questions. And while you're at it, pour me that cheap broth.\"",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"trade\",\"line\":\"offer.t12.2/l1\",\"with\":\"npc.tavernkeeper\",\"what\":\"the cheap broth\",\"side\":\"buy\",\"qty\":null,\"alt\":[],\"limit\":null,\"quote\":\"pour me that cheap broth\"}]}"
+  ],
+  "cmds": [
+   "trade:pending:price tag"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted decision.opened cmd.resolved outcome.recorded delta.rejected place.created place.updated memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "PURCHASE CARD — NOT PAID: 3 gold to the innkeeper for bowl of stew with the truth about the town, the notice board and the building by · wallet 23 gold → 20 gold · to pay exactly this, send on its own: #pay dec.pay.t24.1 WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the report broke off at the length limit; the engine's results of this turn stand · Erneut übernehmen · swipe The mug was cool and the water tasted of the river, and the bench took her weight with a creak. She t",
+  "ms": 45350
+ },
+ {
+  "step": 119,
+  "kind": "hud",
+  "action": "Ja, zahlen",
+  "note": "Confirming the 3 gold broth purchase — then I'll ask the innkeeper about Sunniva's goats off Tanner's Lane and head that way.",
+  "inputs": [
+   {
+    "mes": "#pay dec.pay.t24.1",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "decision.closed transaction.completed coin.changed service.granted",
+  "coin": "-3 bowl of stew with the truth about the town, the notice board and the building by the wall explained",
+  "quest": "",
+  "reply": "[SYSTEM // PAY] PAID — 3 gold to the innkeeper for bowl of stew with the truth about the town, the notice board and the building by the wall explained (card dec.pay.t24.1). Wallet 23 gold → 20 gold.",
+  "ms": 9514
+ },
+ {
+  "step": 121,
+  "kind": "text",
+  "action": "I count out the coins without argument — talk's worth paying for twice when it's this good. \"Sunniva, past the glue works on Tanner's Lane. That's the one.\" I lift the bowl and drink half the broth down while it's still scalding, then wipe my mouth. \"Which way from here, and is the glue works the kind of place that takes offense at a shortcut through its yard?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I count out the coins without argument — talk's worth paying for twice when it's this good. \"Sunniva, past the glue works on Tanner's Lane. That's the one.\" I lift the bowl and drink half the broth down while it's still scalding, then wipe my mouth. \"Which way from here, and is the glue works the kind of place that takes offense at a shortcut through its yard?\"",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"trade\",\"line\":\"offer.t12.2/l1\",\"with\":\"npc.tavernkeeper\",\"what\":\"the bowl of broth\",\"side\":\"buy\",\"qty\":null,\"alt\":[],\"limit\":null,\"quote\":\"I count out the coins without argument — talk's worth paying for twice when it's this good.\"},{\"seq\":2,\"type\":\"use\",\"object\":{\"new\":\"the broth\"},\"qty\":null,\"quote\":\"I lift the bowl and drink half the broth down while it's still scalding\"}]}"
+  ],
+  "cmds": [
+   "trade:resolved:",
+   "use:refused:he does not hold it"
+  ],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted transaction.completed coin.changed service.granted cmd.resolved×2 pulse.rolled outcome.recorded memory.recorded pulse.outcome extract.failed",
+  "coin": "-3 bowl of stew with the truth about the town, the notice board and the building by the wall explained",
+  "quest": "",
+  "reply": "ACTION NOT POSSIBLE — \"I lift the bowl and drink half the broth down while it's still scaldin\" → use: he does not hold it PURCHASE COMPLETE · -3 gold · bowl of stew with the truth about the town, the notice board and the building by the wall explained COIN: 20 → 17 gold WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe The coins went down on the counter in a neat row, and the innkeeper looked at them and didn't re",
+  "ms": 86195
+ },
+ {
+  "step": 143,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Confirming the drafted river-footpath route to the glue works as the innkeeper advised — walking round the yard, no shortcuts through it.",
+  "inputs": [
+   {
+    "mes": "I head for Oldfield's glue works.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded delta.rejected scene.moved place.updated time.advanced entity.created scene.entered scene.tactical fact.asserted scene.awareness knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "The door swung shut behind her on the smell of spilled beer, and the afternoon took over. She turned her back on the bridge as he'd said, and the wall ran south beside her, fieldstone patched with newer stone, its footings furred with moss where the river breathed on it. The tanning road bent where he'd promised, and the smell arrived ahead of the lane itself — a thick, sour, animal smell that sat at the back of the throat, the reek of hides and lime and something older underneath. A woman hangi",
+  "ms": 75330
+ },
+ {
+  "step": 144,
+  "kind": "text",
+  "action": "I stop short of the pale new gate — no sense setting boots where I haven't been invited — and rap my knuckles on the rail instead, loud enough to carry over the hammering. \"Ho, there. Traveler, not a thief — see, both hands empty.\" I nod toward the reeds and the river breathing past the fence. \"I'm hunting word of what's been fouling the water down this stretch — the notice board calls it a river slime, Ashbridge March. You folk draw from the river, don't you? Seen anything big and wrong slide past your racks of a morning?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I stop short of the pale new gate — no sense setting boots where I haven't been invited — and rap my knuckles on the rail instead, loud enough to carry over the hammering. \"Ho, there. Traveler, not a thief — see, both hands empty.\" I nod toward the reeds and the river breathing past the fence. \"I'm hunting word of what's been fouling the water down this stretch — the notice board calls it a river ",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected entity.created fact.asserted×3 memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the report broke off at the length limit; the engine's results of this turn stand · Erneut übernehmen · swipe The hammering stopped mid-beat, and the man by the fence came over at his own pace, unhurried, wiping his palms on his thighs again as he came. Up close he was forty-odd and built like the vats he'd been hauling, forearms scarred white with old lime burns, a leather apron gone stiff with use. He looked at her empty hands",
+  "ms": 43178
+ },
+ {
+  "step": 145,
+  "kind": "text",
+  "action": "\"Guild enough,\" I say, and tip my chin at nothing in particular. \"There's a notice on the board at the bridge — thirty gold for whoever can tell the March why its river's growing teeth. I took it because it sounded like honest work and I like water. Mostly the gold, if I'm honest.\" I let the boy's story sit a moment before I pick it up. \"Bigger than the one that burned Davy's hand, feeding at dawn past the reed mouth, and it's already had a taste of dog. That's not a slime anymore, that's a resident.\" I look at the older man, the one who measures people. \"You've been drawing from this river longer than I've been alive, I'd wager. Did it always slink at dawn? Or has it got bolder since the vats came out — since the yard started stinking the water a different way?\" And to the boy, gentler: \"The reed mouth — downstream of here, or up? And how far's the walk at first light?\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "\"Guild enough,\" I say, and tip my chin at nothing in particular. \"There's a notice on the board at the bridge — thirty gold for whoever can tell the March why its river's growing teeth. I took it because it sounded like honest work and I like water. Mostly the gold, if I'm honest.\" I let the boy's story sit a moment before I pick it up. \"Bigger than the one that burned Davy's hand, feeding at dawn",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[]}"
+  ],
+  "cmds": [],
+  "roles": "player,plan,narrator,extract,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled outcome.recorded delta.rejected entity.created×2 scene.entered scene.tactical fact.asserted place.created place.updated entity.updated knowledge.gained memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe The older man heard her out with his head tipped, and something in the word \"resident\" made him grunt. \"Thirty gold, is it.\" He said it to the mud, not to her. \"The well cart's cost me thirty a month since spring.\" Then, at her question, he shrugged the way a man shrugs when he's about to contradict himself. \"Drawn from this river thirty years, so I'll answer it",
+  "ms": 67352
+ },
+ {
+  "step": 146,
+  "kind": "text",
+  "action": "\"Hugh,\" I say, trying the name on. \"Then it's Hugh and me at the willow, if your master can spare you an hour past dawn.\" I glance at the older man — \"Spare him, or loan him, I'll note it in the report either way. A witness with a hammer beats a witness with a pen.\" Back to the boy: \"Meet me at the ford, not here — no sense doubling the walk in the dark. And Hugh: don't wade, don't lean, don't dangle anything you're fond of over the deep channel. It's had a dog. It can have a go at figuring out what I am from the bank like the rest of us.\" I step back from the rail. \"I'll find a bed in Ashbridge and be at the reed mouth before the light does. If it's half the size you say, I'd rather see it fat and sleepy than hungry and annoyed.\"",
+  "note": "Locking in the dawn watch plan with Hugh, then I'll rest in town and travel to the ford before first light.",
+  "inputs": [
+   {
+    "mes": "\"Hugh,\" I say, trying the name on. \"Then it's Hugh and me at the willow, if your master can spare you an hour past dawn.\" I glance at the older man — \"Spare him, or loan him, I'll note it in the report either way. A witness with a hammer beats a witness with a pen.\" Back to the boy: \"Meet me at the ford, not here — no sense doubling the walk in the dark. And Hugh: don't wade, don't lean, don't dan",
+    "typed": null
+   }
+  ],
+  "plan": [
+   "{\"commands\":[{\"seq\":1,\"type\":\"intent.set\",\"goal\":\"be at the reed mouth before dawn to watch the slime\",\"to\":\"loc.ashbridge.umland.millers_run.reed_mouth_at_the_old_sheep_ford\",\"quote\":\"I'll find a bed in Ashbridge and be at the reed mouth before the light does\"}]}"
+  ],
+  "cmds": [
+   "intent.set:resolved:"
+  ],
+  "roles": "player,plan,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set cmd.resolved pulse.rolled outcome.recorded fact.asserted×2 quest.detailed×2 delta.rejected×2 thread.set memory.recorded×2 pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "\"Spare him,\" the older man said, as if the cost of it had gone onto the ledger already. \"An hour past dawn, and he's back on the roof by mid-morning or the racks don't get finished.\" He looked at Hugh when he said it, and Hugh nodded the way a boy nods when the argument has gone entirely his way and he knows better than to show it. \"And none of that's a bounty, mind.\" The older man tapped his temple with one lime-scarred finger. \"You said a report. Whatever you write, write that the water's been",
+  "ms": 47630
+ },
+ {
+  "step": 151,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the travel route to the tavern in Ashbridge — supper, a bed, and an early start before the dawn watch with Hugh at the ford.",
+  "inputs": [
+   {
+    "mes": "I head for the tavern under the broken-spear sign.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded entity.updated×2 scene.moved time.advanced scene.entered object.created delta.rejected offer.created memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "PREISSCHILD — the innkeeper · corner room over the yard for the night, including supper and something hot in the morning · 7 Gold (erzählt: 8 Gold; es gilt der Engine-Preis) Warenangebot (2) The walk back along the river path smelled of the tanneries by then — evening pits getting their last lime change, the sour reek thickening under the willows. A carter overtook him with a load of firewood and a nod, wheels rattling on the packed clay, and past the tollhouse the traffic of the bridge approach",
+  "ms": 31083
+ },
+ {
+  "step": 154,
+  "kind": "hud",
+  "action": "Kaufen · 7 Gold",
+  "note": "Confirming the corner room purchase — 7 gold for supper, breakfast and a bed before the dawn watch at the ford.",
+  "inputs": [
+   {
+    "mes": "I buy 1 × corner room over the yard for the night, including supper and something hot in the morning from Innkeeper for 7 gold in total.",
+    "typed": "trade.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "offer.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted transaction.completed coin.changed service.granted offer.closed cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "-7 corner room over the yard for the night, including supper and something hot in the morning",
+  "quest": "",
+  "reply": "[SYSTEM // HANDEL] Gekauft · 1 × corner room over the yard for the night, including supper and something hot in the morning −7 Gold · Beutel 10 Gold Unterkunft bezahlt · Rast separat",
+  "ms": 16010
+ },
+ {
+  "step": 161,
+  "kind": "hud",
+  "action": "Rast beginnen",
+  "note": "Duration's already set to dawn — starting the rest now so I'm fresh for the Miller's Run watch.",
+  "inputs": [
+   {
+    "mes": "#rest until dawn",
+    "typed": null
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "activity:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted pulse.rolled time.advanced resource.changed cmd.resolved outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // REST] Rast bis Tagesanbruch (799 Minuten) · jetzt Tag 2, 06:00 · erholt: HP 46→80/80 World — Day 2, 06:00 · Ashbridge · tavern under the broken-spear sign · 1 present",
+  "ms": 13932
+ },
+ {
+  "step": 163,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Rested and fed — sending the prepared travel: heading to Miller's Run, arriving quietly at dawn for the slime watch with Hugh.",
+  "inputs": [
+   {
+    "mes": "I head for Miller’s Run.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract,extract",
+  "flags": [
+   "extract.failed"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved time.advanced memory.recorded pulse.outcome extract.failed",
+  "coin": "",
+  "quest": "",
+  "reply": "WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe The innkeeper had a bowl of something grey and good standing on the counter before the door had swung shut behind him, and a heel of bread beside it. \"You paid for hot in the morning,\" was all he said about it, and went back to stacking the hearth. The bridge street at that hour belonged to the trades. Lime carts stood outside the tanners' yards with their drivers ",
+  "ms": 74032
+ },
+ {
+  "step": 165,
+  "kind": "text",
+  "action": "I climb up beside Hugh into the willow fork, settling where the bark's worn smooth, and keep my voice under the water's like his. \"A fair hand bigger than Davy's. That's growing.\" I nod at the gravel edge downstream. \"What did it feed on, could you tell? Something dead, or something it caught?\" While I'm asking, I lean out for a look at the bank below the fork — tracks in the dried clay, a slick patch, whatever a slime leaves behind when it's had its breakfast — and then back to Hugh. \"And how regular does it keep its hours? If it came at first light today, is that the habit — or was yesterday the first time you've seen it at dawn? I'd rather know whether we're waiting on a schedule or on luck.\"",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I climb up beside Hugh into the willow fork, settling where the bark's worn smooth, and keep my voice under the water's like his. \"A fair hand bigger than Davy's. That's growing.\" I nod at the gravel edge downstream. \"What did it feed on, could you tell? Something dead, or something it caught?\" While I'm asking, I lean out for a look at the bank below the fork — tracks in the dried clay, a slick p",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded scene.moved place.updated intent.set time.advanced scene.entered×2 entity.updated×3 entity.created scene.position×2 quest.detailed memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — River Slime E · HP 36/36 · SHORT Hugh hauled himself back an inch to give him room, and the willow took the both of them with a creak of old wood. \"Didn't see the feeding itself. Got here in the dark, and it was already down there by the gravel when the sky went grey.\" He kept his eyes on the channel as he talked, a boy watching water the way other boys watch a fire. \"It pushed up into the shallows — slow, you'd not call it moving so much as spreading — and then it was over a patc",
+  "ms": 61853
+ },
+ {
+  "step": 171,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft's ready — closing to ENGAGED on the fat slime with Razor Cut queued from the ambush. Sending it and watching the result before anything else.",
+  "inputs": [
+   {
+    "mes": "I move closer to River Slime E, then try Razor Cut on River Slime E.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun scene.position encounter.started scene.awareness resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START R1: Alaric moves closer · Alaric Razor Cut -> River Slime E 21 (STA 100->95) · Alaric -5 HP Alaric 75/80 HP · MP 60/60 · STA 95/100 — foes: River Slime E 15/36 Every step: the stage, Zugbilanz.",
+  "ms": 32656
+ },
+ {
+  "step": 173,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Sending the drafted Razor Cut at the fat slime — 15 HP left, pressing while I've got initiative.",
+  "inputs": [
+   {
+    "mes": "I try Razor Cut on River Slime E.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed entity.status fact.asserted knowledge.gained×2 xp.changed skill.progress growth.noted career.recorded encounter.ended entity.updated×2 memory.recorded object.created outcome.recorded time.advanced object.marked",
+  "coin": "",
+  "quest": "",
+  "reply": "The dark patch lay where the reeds thinned, slow and patient, when Alaric came down through the gravel. He circled to the edge of the shallows, waited for it to gather itself, and drove the dagger in a slicing arc across its bulk. The blade sheared through the slick mass, splitting it wide. The ooze shuddered, sagged, and ran thin into the water, still at last. [SYSTEM // COMBAT — local round, short commentary] R2: Alaric Razor Cut -> River Slime E 15 † (STA 95->90) COMBAT END — River Slime E de",
+  "ms": 31880
+ },
+ {
+  "step": 178,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Travel to the Guild hall is queued with 'leise ankommen' — confirming it with Aktion senden so the trip actually resolves.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Ashbridge, keeping out of sight.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered time.advanced resource.changed entity.updated fact.asserted quest.ready scene.concealed scene.awareness check.recorded memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "STA 90 + 10 = 100/100 · travel CHECK — Stealth (AGI 6) vs Detection of hallkeeper (PER 5): 54.55% · d100 26 → SUCCESS The slime died in the shallows with less fuss than it had earned — two cuts, the second one opening it like a dropped seam, and it came apart into the current in a slackening wash of foam. It got one touch of itself onto him on the way, a reaching pseudopod across his forearm that found the gap at his wrist and burned like scalding fat before he cut it off. The wound sat there af",
+  "ms": 62414
+ },
+ {
+  "step": 179,
+  "kind": "hud",
+  "action": "A river slime in Ashbridge March · 30 Gold · 115 XP",
+  "note": "Turning in the fulfilled slime contract at the hallkeeper's counter to collect the 30 gold.",
+  "inputs": [
+   {
+    "mes": "I hand in the contract: A river slime in Ashbridge March.",
+    "typed": "quest.turn_in"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.turn_in:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted proof.checked coin.changed transaction.completed xp.changed level.up quest.status fact.asserted cmd.resolved pulse.rolled object.marked outcome.recorded",
+  "coin": "30 Guild payout: A river slime in Ashbridge March",
+  "quest": "a_river_slime_in_ashbridge_march:active>completed",
+  "reply": "[SYSTEM // GILDE] Abgegeben · A river slime in Ashbridge March · 30 Gold · 115 XP · Stufe 2",
+  "ms": 14448
+ },
+ {
+  "step": 190,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "The drying racks job reads right for a level-2 rogue: no kills required, one scree adder to drive off, and the tanners as payers — and I just came from the river, so I know these yards. 135 gold is nearly half my purse again. The warrens ca",
+  "inputs": [
+   {
+    "mes": "I take on the contract: Keep them off the drying racks · Quarrymen’s Hut.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status place.updated board.refreshed object.created fact.asserted cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "keep_them_off_the_drying_racks_quarrymens_hut:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · Keep them off the drying racks · Quarrymen’s Hut",
+  "ms": 16409
+ },
+ {
+  "step": 193,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "",
+  "inputs": [
+   {
+    "mes": "I head for Quarrymen’s Hut.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,narrator,extract",
+  "flags": [
+   "delta.rejected"
+  ],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved outcome.recorded delta.rejected×3 scene.moved place.updated×4 entity.created scene.entered time.advanced fact.asserted entity.updated memory.recorded pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "ACTIVE SCENE — Scree Adder A · MEDIUM WORLD TAKEOVER INCOMPLETE — 2 lines of the report could not be read; the report broke off at the length limit; the engine's results of this turn stand · Erneut übernehmen · swipe The hallkeeper ran his thumb down the ledger, found the line, and set the slime gel beside it without ceremony — a grey lump in cloth, going stiff at the edges. \"That'll do.\" He counted out thirty gold and pushed it across the boards, then took up the pencil again while the coins we",
+  "ms": 57972
+ },
+ {
+  "step": 201,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "The adder's still out of reach even after the step — fine, the draft closes the gap this round and Razor Cut lands next turn once we're properly engaged. Sending it.",
+  "inputs": [
+   {
+    "mes": "I move closer to Scree Adder A, then try Razor Cut on Scree Adder A.",
+    "typed": "phase"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun entity.updated encounter.started encounter.updated scene.awareness resource.changed×2 outcome.recorded",
+  "coin": "",
+  "quest": "",
+  "reply": "[SYSTEM // COMBAT — local round, no narration] COMBAT START R1: Alaric Razor Cut -> Scree Adder A 24 (STA 100->95) R2: Alaric -14 HP Alaric 61/85 HP · MP 60/60 · STA 95/100 — foes: Scree Adder A 16/40 Every step: the stage, Zugbilanz.",
+  "ms": 28737
+ },
+ {
+  "step": 203,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "Draft already reads Razor Cut → Scree Adder A at ENGAGED. I'll add a bit of roleplay flavor and send it.",
+  "inputs": [
+   {
+    "mes": "I try Razor Cut on Scree Adder A.",
+    "typed": "attack"
+   }
+  ],
+  "plan": [],
+  "cmds": [],
+  "roles": "player,comment",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun encounter.updated resource.changed entity.status quest.impossible fact.asserted knowledge.gained xp.changed level.up skill.progress growth.noted career.recorded encounter.ended memory.recorded entity.updated object.created×3 quest.status object.marked outcome.recorded time.advanced",
+  "coin": "",
+  "quest": "keep_them_off_the_drying_racks_quarrymens_hut:active>failed",
+  "reply": "The adder struck from the shadow beneath the racks, fangs raking Alaric's forearm before he could fully turn. Pain flared hot and shallow. He answered with a single low slash of his dagger, the blade catching the serpent where its pale body met the stone. The scree adder convulsed once, then lay still across the broken ground, its coils slackening among the clinking stones. [SYSTEM // COMBAT — local round, short commentary] R2: Alaric Razor Cut -> Scree Adder A 16 † (STA 95->90) COMBAT END — Scr",
+  "ms": 19409
+ },
+ {
+  "step": 281,
+  "kind": "hud",
+  "action": "Aktion senden",
+  "note": "The route to the Ashbridge Guild hall is already staged — sending it to travel back and accept 'Provisions for the road' at the proper board.",
+  "inputs": [
+   {
+    "mes": "I head for Adventurers' Guild hall, Ashbridge.",
+    "typed": "go"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "go:authorized:"
+  ],
+  "roles": "player,player,narrator,extract",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted intent.set×2 cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered time.advanced resource.changed entity.updated memory.recorded×3 knowledge.gained pulse.outcome extract.applied",
+  "coin": "",
+  "quest": "",
+  "reply": "STA 90 + 4 = 94/100 · travel The adder came off the scree like a thrown rope, and he met it badly — it got its head up to his thigh and its bite through the light armor's skirt before his second cut took it behind the skull and put it down the slope, stiffening. Two wounds now rode on him where there had been one: the scald on his forearm and a deep, tender puncture high on his leg, both still weeping when he straightened. Something had shifted in him with the kill — he felt harder-used, sharper",
+  "ms": 62828
+ },
+ {
+  "step": 283,
+  "kind": "hud",
+  "action": "Annehmen",
+  "note": "Now at the proper board in the Ashbridge Guild hall — accepting 'Clear Mossback Warrens, level 1' here. The header reads Stufe 5, which is odd, but Annehmen is live, so I'll take it and check the result.",
+  "inputs": [
+   {
+    "mes": "I take on the contract: Clear Mossback Warrens, level 1.",
+    "typed": "quest.accept"
+   }
+  ],
+  "plan": [],
+  "cmds": [
+   "quest.accept:resolved:"
+  ],
+  "roles": "player",
+  "flags": [],
+  "unsent": null,
+  "events": "turn.begun cmd.interpreted quest.status board.refreshed object.created fact.asserted knowledge.gained cmd.resolved pulse.rolled outcome.recorded",
+  "coin": "",
+  "quest": "clear_mossback_warrens_level_1:listed>active",
+  "reply": "[SYSTEM // GILDE] Angenommen · Clear Mossback Warrens, level 1",
+  "ms": 15934
+ }
+]

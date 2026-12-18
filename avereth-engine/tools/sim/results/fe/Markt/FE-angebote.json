@@ -1,0 +1,5383 @@
+{
+  "commit": "129f977058cdc0b538f8406a103d9a4146665cc8",
+  "source": "5e67e881064e97455e10edf5af79e5f374b1b3d823c7e6e2da47622430646822",
+  "fixture": {
+    "seed": 387,
+    "profile": "natürlich",
+    "variants": {
+      "ref": null,
+      "R1": {
+        "combat": {},
+        "economy": {
+          "reward": true,
+          "market": true,
+          "potion": 2,
+          "tuition": true
+        }
+      },
+      "R2": {
+        "combat": {},
+        "economy": {
+          "reward": true,
+          "market": true,
+          "potion": 2,
+          "tuition": true,
+          "maul": true
+        }
+      }
+    },
+    "start": "loc.glassmere",
+    "grant": 2000,
+    "scope": 0.7,
+    "limits": "Kataloge und Einzelproben. Händler vom Lab, Größenvergleich village/town synthetisch, Reise per Plan mit gemeldeten Zielen. Kauf und Studium mit 2000 G Testzuschuss und künstlichen Folgetagen. Keine Kampagne, Seltenheit oder Reisebuchung. Vergleichsaufträge mit festem Umfang, ohne Beute, Gefahr oder XP-Faktor."
+  },
+  "markets": [
+    {
+      "key": "ref",
+      "level": 3,
+      "loc": "loc.glassmere",
+      "syntheticSub": null,
+      "master": false,
+      "size": "city",
+      "potions": {
+        "hp": 24,
+        "mp": 20,
+        "sta": 15
+      },
+      "academy": [],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 480,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 72,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 88,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "bridge_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 104,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 480,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ref",
+      "level": 11,
+      "loc": "loc.glassmere",
+      "syntheticSub": null,
+      "master": false,
+      "size": "city",
+      "potions": {
+        "hp": 24,
+        "mp": 20,
+        "sta": 15
+      },
+      "academy": [],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 480,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 72,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 88,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "bridge_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 104,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 480,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ref",
+      "level": 15,
+      "loc": "loc.glassmere",
+      "syntheticSub": null,
+      "master": false,
+      "size": "city",
+      "potions": {
+        "hp": 24,
+        "mp": 20,
+        "sta": 15
+      },
+      "academy": [],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 480,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 72,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 88,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "bridge_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 104,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 480,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ref",
+      "level": 28,
+      "loc": "loc.glassmere",
+      "syntheticSub": null,
+      "master": false,
+      "size": "city",
+      "potions": {
+        "hp": 24,
+        "mp": 20,
+        "sta": 15
+      },
+      "academy": [],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 480,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 72,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 88,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "bridge_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 104,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 480,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ref",
+      "level": 15,
+      "loc": "loc.glassmere",
+      "syntheticSub": "village",
+      "master": false,
+      "size": "village",
+      "potions": {
+        "hp": 24,
+        "mp": 20,
+        "sta": 15
+      },
+      "academy": [],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 480,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 72,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 88,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "bridge_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 104,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 480,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ref",
+      "level": 15,
+      "loc": "loc.glassmere",
+      "syntheticSub": "town",
+      "master": false,
+      "size": "town",
+      "potions": {
+        "hp": 24,
+        "mp": 20,
+        "sta": 15
+      },
+      "academy": [],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 480,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 72,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 88,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "bridge_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 104,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 480,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ref",
+      "level": 11,
+      "loc": "loc.glassmere",
+      "syntheticSub": null,
+      "master": true,
+      "size": "city",
+      "potions": {
+        "hp": 24,
+        "mp": 20,
+        "sta": 15
+      },
+      "academy": [],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 480,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "fine E-Rank sword",
+          "price": 350,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 20,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 72,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 88,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "bridge_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 104,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank chainmail",
+          "price": 224,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 12,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 480,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine E-Rank staff",
+          "price": 350,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 20,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        }
+      ]
+    },
+    {
+      "key": "R2",
+      "level": 3,
+      "loc": "loc.glassmere",
+      "syntheticSub": null,
+      "master": false,
+      "size": "city",
+      "potions": {
+        "hp": 48,
+        "mp": 40,
+        "sta": 30
+      },
+      "academy": [
+        {
+          "what": "F-Rank Manual · Ice Bolt",
+          "price": 120
+        },
+        {
+          "what": "F-Rank Skill Stone · Ice Bolt",
+          "price": 400
+        }
+      ],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Split Second · fine F-Rank dagger",
+          "price": 280,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_needle"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Quarry Bell · superior F-Rank maul",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "heavy_melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_hammer"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 94,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 198,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "bridge_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 325,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank robes",
+          "price": 73,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 3,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank shield",
+          "price": 83,
+          "rank": "F",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 5,
+          "mdef": 3,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "Thorn Thread · superior F-Rank robes",
+          "price": 270,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 4,
+          "mdef": 5,
+          "effects": [
+            "fe_thorn"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "Second Voice · superior F-Rank wand",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_echo"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "R2",
+      "level": 11,
+      "loc": "loc.glassmere",
+      "syntheticSub": null,
+      "master": false,
+      "size": "city",
+      "potions": {
+        "hp": 48,
+        "mp": 40,
+        "sta": 30
+      },
+      "academy": [
+        {
+          "what": "F-Rank Manual · Ice Bolt",
+          "price": 120
+        },
+        {
+          "what": "F-Rank Skill Stone · Ice Bolt",
+          "price": 400
+        }
+      ],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Split Second · fine F-Rank dagger",
+          "price": 280,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_needle"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Quarry Bell · superior F-Rank maul",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "heavy_melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_hammer"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 94,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 198,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "bridge_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 325,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank robes",
+          "price": 73,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 3,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank shield",
+          "price": 83,
+          "rank": "F",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 5,
+          "mdef": 3,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "Thorn Thread · superior F-Rank robes",
+          "price": 270,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 4,
+          "mdef": 5,
+          "effects": [
+            "fe_thorn"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "Second Voice · superior F-Rank wand",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_echo"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "R2",
+      "level": 15,
+      "loc": "loc.glassmere",
+      "syntheticSub": null,
+      "master": false,
+      "size": "city",
+      "potions": {
+        "hp": 48,
+        "mp": 40,
+        "sta": 30
+      },
+      "academy": [
+        {
+          "what": "F-Rank Manual · Ice Bolt",
+          "price": 120
+        },
+        {
+          "what": "F-Rank Skill Stone · Ice Bolt",
+          "price": 400
+        },
+        {
+          "what": "E-Rank Manual · Ice Bolt",
+          "price": 240
+        },
+        {
+          "what": "E-Rank Skill Stone · Ice Bolt",
+          "price": 800
+        }
+      ],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "fine E-Rank sword",
+          "price": 350,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 20,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior E-Rank sword",
+          "price": 730,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Split Second · fine F-Rank dagger",
+          "price": 280,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_needle"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Quarry Bell · superior F-Rank maul",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "heavy_melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_hammer"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Split Second · superior E-Rank dagger",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_needle"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Quarry Bell · superior E-Rank maul",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "heavy_melee",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_hammer"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 94,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 198,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "bridge_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 325,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank robes",
+          "price": 73,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 3,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank robes",
+          "price": 237,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 6,
+          "mdef": 7,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank robes",
+          "price": 403,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 9,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank shield",
+          "price": 83,
+          "rank": "F",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 5,
+          "mdef": 3,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank shield",
+          "price": 255,
+          "rank": "E",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 6,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank shield",
+          "price": 403,
+          "rank": "E",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 7,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank chainmail",
+          "price": 291,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 12,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank chainmail",
+          "price": 479,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 14,
+          "mdef": 5,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "Thorn Thread · superior F-Rank robes",
+          "price": 270,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 4,
+          "mdef": 5,
+          "effects": [
+            "fe_thorn"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "Thorn Thread · superior E-Rank robes",
+          "price": 683,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 9,
+          "effects": [
+            "fe_thorn"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine E-Rank staff",
+          "price": 350,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 20,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior E-Rank staff",
+          "price": 800,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 25,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "deepglass_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "Second Voice · superior F-Rank wand",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_echo"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "Second Voice · superior E-Rank wand",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 25,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_echo"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "R2",
+      "level": 28,
+      "loc": "loc.glassmere",
+      "syntheticSub": null,
+      "master": false,
+      "size": "city",
+      "potions": {
+        "hp": 48,
+        "mp": 40,
+        "sta": 30
+      },
+      "academy": [
+        {
+          "what": "F-Rank Manual · Ice Bolt",
+          "price": 120
+        },
+        {
+          "what": "F-Rank Skill Stone · Ice Bolt",
+          "price": 400
+        },
+        {
+          "what": "E-Rank Manual · Ice Bolt",
+          "price": 240
+        },
+        {
+          "what": "E-Rank Skill Stone · Ice Bolt",
+          "price": 800
+        }
+      ],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "fine E-Rank sword",
+          "price": 350,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 20,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior E-Rank sword",
+          "price": 730,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Split Second · fine F-Rank dagger",
+          "price": 280,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_needle"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Quarry Bell · superior F-Rank maul",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "heavy_melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_hammer"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Split Second · superior E-Rank dagger",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_needle"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Quarry Bell · superior E-Rank maul",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "heavy_melee",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_hammer"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 94,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 198,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "bridge_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 325,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank robes",
+          "price": 73,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 3,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank robes",
+          "price": 237,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 6,
+          "mdef": 7,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank robes",
+          "price": 403,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 9,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank shield",
+          "price": 83,
+          "rank": "F",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 5,
+          "mdef": 3,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank shield",
+          "price": 255,
+          "rank": "E",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 6,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank shield",
+          "price": 403,
+          "rank": "E",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 7,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank chainmail",
+          "price": 291,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 12,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank chainmail",
+          "price": 479,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 14,
+          "mdef": 5,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "Thorn Thread · superior F-Rank robes",
+          "price": 270,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 4,
+          "mdef": 5,
+          "effects": [
+            "fe_thorn"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "Thorn Thread · superior E-Rank robes",
+          "price": 683,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 9,
+          "effects": [
+            "fe_thorn"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine E-Rank staff",
+          "price": 350,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 20,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior E-Rank staff",
+          "price": 800,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 25,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "deepglass_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "Second Voice · superior F-Rank wand",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_echo"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "Second Voice · superior E-Rank wand",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 25,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_echo"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "R2",
+      "level": 15,
+      "loc": "loc.glassmere",
+      "syntheticSub": "village",
+      "master": false,
+      "size": "village",
+      "potions": {
+        "hp": 48,
+        "mp": 40,
+        "sta": 30
+      },
+      "academy": [],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 94,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 198,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "bridge_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 325,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "R2",
+      "level": 15,
+      "loc": "loc.glassmere",
+      "syntheticSub": "town",
+      "master": false,
+      "size": "town",
+      "potions": {
+        "hp": 48,
+        "mp": 40,
+        "sta": 30
+      },
+      "academy": [
+        {
+          "what": "F-Rank Manual · Ice Bolt",
+          "price": 120
+        }
+      ],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 94,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 198,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "bridge_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 325,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank robes",
+          "price": 73,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 3,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank shield",
+          "price": 83,
+          "rank": "F",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 5,
+          "mdef": 3,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "R2",
+      "level": 11,
+      "loc": "loc.glassmere",
+      "syntheticSub": null,
+      "master": true,
+      "size": "city",
+      "potions": {
+        "hp": 48,
+        "mp": 40,
+        "sta": 30
+      },
+      "academy": [
+        {
+          "what": "F-Rank Manual · Ice Bolt",
+          "price": 120
+        },
+        {
+          "what": "F-Rank Skill Stone · Ice Bolt",
+          "price": 400
+        }
+      ],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "fine E-Rank sword",
+          "price": 350,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 20,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "Split Second · fine F-Rank dagger",
+          "price": 280,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_needle"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Quarry Bell · superior F-Rank maul",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "heavy_melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_hammer"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 94,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 198,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "bridge_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 325,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank chainmail",
+          "price": 291,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 12,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank robes",
+          "price": 73,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 3,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank shield",
+          "price": 83,
+          "rank": "F",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 5,
+          "mdef": 3,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "Thorn Thread · superior F-Rank robes",
+          "price": 270,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 4,
+          "mdef": 5,
+          "effects": [
+            "fe_thorn"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine E-Rank staff",
+          "price": 350,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 20,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "Second Voice · superior F-Rank wand",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_echo"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "R2",
+      "level": 15,
+      "loc": "loc.asterhall",
+      "syntheticSub": null,
+      "master": false,
+      "size": "city",
+      "potions": {
+        "hp": 48,
+        "mp": 40,
+        "sta": 30
+      },
+      "academy": [
+        {
+          "what": "F-Rank Manual · Ice Bolt",
+          "price": 120
+        },
+        {
+          "what": "F-Rank Skill Stone · Ice Bolt",
+          "price": 400
+        },
+        {
+          "what": "E-Rank Manual · Ice Bolt",
+          "price": 240
+        },
+        {
+          "what": "E-Rank Skill Stone · Ice Bolt",
+          "price": 800
+        }
+      ],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 300,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 555,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "balance_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "fine E-Rank sword",
+          "price": 350,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 20,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior E-Rank sword",
+          "price": 800,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "balance_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Split Second · fine F-Rank dagger",
+          "price": 280,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_needle"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Quarry Bell · superior F-Rank maul",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "heavy_melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_hammer"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Split Second · superior E-Rank dagger",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_needle"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Quarry Bell · superior E-Rank maul",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "heavy_melee",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_hammer"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 94,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 233,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": [
+            "anchor_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 325,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "ferryman_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank robes",
+          "price": 73,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 3,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank robes",
+          "price": 237,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 6,
+          "mdef": 7,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank robes",
+          "price": 553,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 9,
+          "effects": [
+            "stillwater_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank shield",
+          "price": 83,
+          "rank": "F",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 5,
+          "mdef": 3,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank shield",
+          "price": 255,
+          "rank": "E",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 6,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank shield",
+          "price": 403,
+          "rank": "E",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 7,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank chainmail",
+          "price": 291,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 12,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank chainmail",
+          "price": 479,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 14,
+          "mdef": 5,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "Thorn Thread · superior F-Rank robes",
+          "price": 270,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 4,
+          "mdef": 5,
+          "effects": [
+            "fe_thorn"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "Thorn Thread · superior E-Rank robes",
+          "price": 683,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 9,
+          "effects": [
+            "fe_thorn"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine E-Rank staff",
+          "price": 350,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 20,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior E-Rank staff",
+          "price": 730,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 25,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "last_light_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional E-Rank staff",
+          "price": 1280,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 31,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "Second Voice · superior F-Rank wand",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_echo"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "Second Voice · superior E-Rank wand",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 25,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_echo"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "R2",
+      "level": 15,
+      "loc": "loc.crownheart",
+      "syntheticSub": null,
+      "master": false,
+      "size": "city",
+      "potions": {
+        "hp": 48,
+        "mp": 40,
+        "sta": 30
+      },
+      "academy": [
+        {
+          "what": "F-Rank Manual · Ice Bolt",
+          "price": 120
+        },
+        {
+          "what": "F-Rank Skill Stone · Ice Bolt",
+          "price": 400
+        },
+        {
+          "what": "E-Rank Manual · Ice Bolt",
+          "price": 240
+        },
+        {
+          "what": "E-Rank Skill Stone · Ice Bolt",
+          "price": 800
+        }
+      ],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 555,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "balance_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "fine E-Rank sword",
+          "price": 350,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 20,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior E-Rank sword",
+          "price": 800,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "balance_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional E-Rank sword",
+          "price": 1280,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 31,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "rampart_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Split Second · fine F-Rank dagger",
+          "price": 280,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_needle"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Quarry Bell · superior F-Rank maul",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "heavy_melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_hammer"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Split Second · superior E-Rank dagger",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_needle"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Quarry Bell · superior E-Rank maul",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "heavy_melee",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_hammer"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 94,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 158,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 325,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "anchor_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank robes",
+          "price": 73,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 3,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank robes",
+          "price": 237,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 6,
+          "mdef": 7,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank robes",
+          "price": 403,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 9,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank shield",
+          "price": 83,
+          "rank": "F",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 5,
+          "mdef": 3,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank shield",
+          "price": 255,
+          "rank": "E",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 6,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank shield",
+          "price": 403,
+          "rank": "E",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 7,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank chainmail",
+          "price": 291,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 12,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank chainmail",
+          "price": 479,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 14,
+          "mdef": 5,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "Thorn Thread · superior F-Rank robes",
+          "price": 270,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 4,
+          "mdef": 5,
+          "effects": [
+            "fe_thorn"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "Thorn Thread · superior E-Rank robes",
+          "price": 683,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 9,
+          "effects": [
+            "fe_thorn"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ember_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine E-Rank staff",
+          "price": 350,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 20,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior E-Rank staff",
+          "price": 650,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 25,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "Second Voice · superior F-Rank wand",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_echo"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "Second Voice · superior E-Rank wand",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 25,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_echo"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "R2",
+      "level": 15,
+      "loc": "loc.blackgate",
+      "syntheticSub": null,
+      "master": false,
+      "size": "city",
+      "potions": {
+        "hp": 48,
+        "mp": 40,
+        "sta": 30
+      },
+      "academy": [
+        {
+          "what": "F-Rank Manual · Ice Bolt",
+          "price": 120
+        },
+        {
+          "what": "F-Rank Skill Stone · Ice Bolt",
+          "price": 400
+        },
+        {
+          "what": "E-Rank Manual · Ice Bolt",
+          "price": 240
+        },
+        {
+          "what": "E-Rank Skill Stone · Ice Bolt",
+          "price": 800
+        }
+      ],
+      "rows": [
+        {
+          "shop": "smith",
+          "what": "fine F-Rank sword",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior F-Rank sword",
+          "price": 335,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "exceptional F-Rank sword",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 22,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "ambush_v1"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "fine E-Rank sword",
+          "price": 350,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 20,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "superior E-Rank sword",
+          "price": 650,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "smith",
+          "what": "Split Second · fine F-Rank dagger",
+          "price": 280,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_needle"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Quarry Bell · superior F-Rank maul",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "heavy_melee",
+          "atk": 18,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_hammer"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Split Second · superior E-Rank dagger",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_needle"
+          ]
+        },
+        {
+          "shop": "smith",
+          "what": "Quarry Bell · superior E-Rank maul",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "heavy_melee",
+          "atk": 25,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_hammer"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank chainmail",
+          "price": 94,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 2,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior F-Rank chainmail",
+          "price": 158,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 3,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional F-Rank chainmail",
+          "price": 325,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 4,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank robes",
+          "price": 73,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 3,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank robes",
+          "price": 237,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 6,
+          "mdef": 7,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank robes",
+          "price": 553,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 9,
+          "effects": [
+            "breath_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional E-Rank robes",
+          "price": 755,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 10,
+          "effects": [
+            "stillwater_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine F-Rank shield",
+          "price": 83,
+          "rank": "F",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 5,
+          "mdef": 3,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank shield",
+          "price": 255,
+          "rank": "E",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 8,
+          "mdef": 6,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank shield",
+          "price": 403,
+          "rank": "E",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 9,
+          "mdef": 7,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional E-Rank shield",
+          "price": 685,
+          "rank": "E",
+          "slot": "offhand",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 10,
+          "mdef": 8,
+          "effects": [
+            "backlight_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "fine E-Rank chainmail",
+          "price": 291,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 12,
+          "mdef": 4,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "superior E-Rank chainmail",
+          "price": 479,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 14,
+          "mdef": 5,
+          "effects": []
+        },
+        {
+          "shop": "armor",
+          "what": "exceptional E-Rank chainmail",
+          "price": 856,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 15,
+          "mdef": 6,
+          "effects": [
+            "deepglass_v1"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "Thorn Thread · superior F-Rank robes",
+          "price": 270,
+          "rank": "F",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 4,
+          "mdef": 5,
+          "effects": [
+            "fe_thorn"
+          ]
+        },
+        {
+          "shop": "armor",
+          "what": "Thorn Thread · superior E-Rank robes",
+          "price": 683,
+          "rank": "E",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 7,
+          "mdef": 9,
+          "effects": [
+            "fe_thorn"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine F-Rank staff",
+          "price": 140,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 14,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior F-Rank staff",
+          "price": 260,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "exceptional F-Rank staff",
+          "price": 520,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 22,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "last_light_v1"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "fine E-Rank staff",
+          "price": 350,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 20,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "superior E-Rank staff",
+          "price": 650,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 25,
+          "def": 0,
+          "mdef": 0,
+          "effects": []
+        },
+        {
+          "shop": "arcane",
+          "what": "Second Voice · superior F-Rank wand",
+          "price": 400,
+          "rank": "F",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 18,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_echo"
+          ]
+        },
+        {
+          "shop": "arcane",
+          "what": "Second Voice · superior E-Rank wand",
+          "price": 930,
+          "rank": "E",
+          "slot": "weapon",
+          "family": "focus",
+          "atk": 0,
+          "matk": 25,
+          "def": 0,
+          "mdef": 0,
+          "effects": [
+            "fe_echo"
+          ]
+        }
+      ]
+    }
+  ],
+  "travel": [
+    {
+      "from": "loc.glassmere",
+      "to": "loc.asterhall",
+      "minutes": 70
+    },
+    {
+      "from": "loc.glassmere",
+      "to": "loc.crownheart",
+      "minutes": 575
+    },
+    {
+      "from": "loc.glassmere",
+      "to": "loc.blackgate",
+      "minutes": 1245
+    }
+  ],
+  "purchases": [
+    {
+      "key": "R1",
+      "level": 4,
+      "cls": "warrior",
+      "pattern": "fe_hammer",
+      "what": "Quarry Bell · superior F-Rank sword",
+      "price": 400,
+      "family": "melee",
+      "bonus": {
+        "crit_power": 20
+      },
+      "basic": null
+    },
+    {
+      "key": "R1",
+      "level": 17,
+      "cls": "warrior",
+      "pattern": "fe_hammer",
+      "what": "Quarry Bell · superior E-Rank sword",
+      "price": 930,
+      "family": "melee",
+      "bonus": {
+        "crit_power": 20
+      },
+      "basic": null
+    },
+    {
+      "key": "R2",
+      "level": 4,
+      "cls": "warrior",
+      "pattern": "fe_hammer",
+      "what": "Quarry Bell · superior F-Rank maul",
+      "price": 400,
+      "family": "heavy_melee",
+      "bonus": {
+        "crit_power": 20
+      },
+      "basic": {
+        "chance": 0.04,
+        "mult": 2.2,
+        "sources": [
+          "heavy_melee",
+          "Quarry Bell"
+        ]
+      }
+    },
+    {
+      "key": "R2",
+      "level": 4,
+      "cls": "rogue",
+      "pattern": "fe_needle",
+      "what": "Split Second · fine F-Rank dagger",
+      "price": 280,
+      "family": "precision",
+      "bonus": {
+        "crit_pp": 6
+      },
+      "basic": {
+        "chance": 0.12,
+        "mult": 1.5,
+        "sources": [
+          "precision",
+          "Split Second"
+        ]
+      }
+    },
+    {
+      "key": "R2",
+      "level": 4,
+      "cls": "mage",
+      "pattern": "fe_echo",
+      "what": "Second Voice · superior F-Rank wand",
+      "price": 400,
+      "family": "focus",
+      "bonus": {
+        "refund": 2
+      },
+      "basic": null
+    },
+    {
+      "key": "R2",
+      "level": 4,
+      "cls": "mage",
+      "pattern": "fe_thorn",
+      "what": "Thorn Thread · superior F-Rank robes",
+      "price": 270,
+      "family": "focus",
+      "bonus": {
+        "siphon": 4
+      },
+      "basic": null
+    },
+    {
+      "key": "R2",
+      "level": 17,
+      "cls": "warrior",
+      "pattern": "fe_hammer",
+      "what": "Quarry Bell · superior E-Rank maul",
+      "price": 930,
+      "family": "heavy_melee",
+      "bonus": {
+        "crit_power": 20
+      },
+      "basic": {
+        "chance": 0.04,
+        "mult": 2.2,
+        "sources": [
+          "heavy_melee",
+          "Quarry Bell"
+        ]
+      }
+    },
+    {
+      "key": "R2",
+      "level": 17,
+      "cls": "rogue",
+      "pattern": "fe_needle",
+      "what": "Split Second · superior E-Rank dagger",
+      "price": 930,
+      "family": "precision",
+      "bonus": {
+        "crit_pp": 6
+      },
+      "basic": {
+        "chance": 0.15,
+        "mult": 1.5,
+        "sources": [
+          "precision",
+          "Split Second",
+          "PER"
+        ]
+      }
+    },
+    {
+      "key": "R2",
+      "level": 17,
+      "cls": "mage",
+      "pattern": "fe_echo",
+      "what": "Second Voice · superior E-Rank wand",
+      "price": 930,
+      "family": "focus",
+      "bonus": {
+        "refund": 2
+      },
+      "basic": null
+    },
+    {
+      "key": "R2",
+      "level": 17,
+      "cls": "mage",
+      "pattern": "fe_thorn",
+      "what": "Thorn Thread · superior E-Rank robes",
+      "price": 683,
+      "family": "focus",
+      "bonus": {
+        "siphon": 4
+      },
+      "basic": null
+    }
+  ],
+  "education": [
+    {
+      "investment": "study",
+      "cls": "warrior",
+      "level": 4,
+      "price": 400,
+      "lessons": 0,
+      "studyMinutes": 0,
+      "id": "dyn.frost_bolt",
+      "name": "Frost Bolt",
+      "rank": "F",
+      "cost": {
+        "resource": "mp",
+        "amount": 7
+      },
+      "attack": {
+        "base": 10,
+        "scaling": [
+          {
+            "stat": "INT",
+            "coef": 1.5,
+            "text": "1.5"
+          }
+        ],
+        "uses": "MATK",
+        "share": 1,
+        "damage_type": "magical"
+      }
+    },
+    {
+      "investment": "study",
+      "cls": "warrior",
+      "level": 17,
+      "price": 800,
+      "lessons": 0,
+      "studyMinutes": 0,
+      "id": "dyn.frost_bolt",
+      "name": "Frost Bolt",
+      "rank": "E",
+      "cost": {
+        "resource": "mp",
+        "amount": 8
+      },
+      "attack": {
+        "base": 15,
+        "scaling": [
+          {
+            "stat": "INT",
+            "coef": 1.5,
+            "text": "1.5"
+          }
+        ],
+        "uses": "MATK",
+        "share": 1,
+        "damage_type": "magical"
+      }
+    },
+    {
+      "investment": "study",
+      "cls": "rogue",
+      "level": 4,
+      "price": 400,
+      "lessons": 0,
+      "studyMinutes": 0,
+      "id": "dyn.frost_bolt",
+      "name": "Frost Bolt",
+      "rank": "F",
+      "cost": {
+        "resource": "mp",
+        "amount": 7
+      },
+      "attack": {
+        "base": 10,
+        "scaling": [
+          {
+            "stat": "INT",
+            "coef": 1.5,
+            "text": "1.5"
+          }
+        ],
+        "uses": "MATK",
+        "share": 1,
+        "damage_type": "magical"
+      }
+    },
+    {
+      "investment": "study",
+      "cls": "rogue",
+      "level": 17,
+      "price": 800,
+      "lessons": 0,
+      "studyMinutes": 0,
+      "id": "dyn.frost_bolt",
+      "name": "Frost Bolt",
+      "rank": "E",
+      "cost": {
+        "resource": "mp",
+        "amount": 8
+      },
+      "attack": {
+        "base": 15,
+        "scaling": [
+          {
+            "stat": "INT",
+            "coef": 1.5,
+            "text": "1.5"
+          }
+        ],
+        "uses": "MATK",
+        "share": 1,
+        "damage_type": "magical"
+      }
+    },
+    {
+      "investment": "study",
+      "cls": "mage",
+      "level": 4,
+      "price": 400,
+      "lessons": 0,
+      "studyMinutes": 0,
+      "id": "dyn.frost_bolt",
+      "name": "Frost Bolt",
+      "rank": "F",
+      "cost": {
+        "resource": "mp",
+        "amount": 7
+      },
+      "attack": {
+        "base": 10,
+        "scaling": [
+          {
+            "stat": "INT",
+            "coef": 1.5,
+            "text": "1.5"
+          }
+        ],
+        "uses": "MATK",
+        "share": 1,
+        "damage_type": "magical"
+      }
+    },
+    {
+      "investment": "study",
+      "cls": "mage",
+      "level": 17,
+      "price": 800,
+      "lessons": 0,
+      "studyMinutes": 0,
+      "id": "dyn.frost_bolt",
+      "name": "Frost Bolt",
+      "rank": "E",
+      "cost": {
+        "resource": "mp",
+        "amount": 8
+      },
+      "attack": {
+        "base": 15,
+        "scaling": [
+          {
+            "stat": "INT",
+            "coef": 1.5,
+            "text": "1.5"
+          }
+        ],
+        "uses": "MATK",
+        "share": 1,
+        "damage_type": "magical"
+      }
+    },
+    {
+      "investment": "manual",
+      "cls": "warrior",
+      "level": 4,
+      "price": 120,
+      "lessons": 7,
+      "studyMinutes": 840,
+      "id": "dyn.frost_bolt",
+      "name": "Frost Bolt",
+      "rank": "F",
+      "cost": {
+        "resource": "mp",
+        "amount": 7
+      },
+      "attack": {
+        "base": 10,
+        "scaling": [
+          {
+            "stat": "INT",
+            "coef": 1.5,
+            "text": "1.5"
+          }
+        ],
+        "uses": "MATK",
+        "share": 1,
+        "damage_type": "magical"
+      }
+    },
+    {
+      "investment": "manual",
+      "cls": "warrior",
+      "level": 17,
+      "price": 240,
+      "lessons": 7,
+      "studyMinutes": 840,
+      "id": "dyn.frost_bolt",
+      "name": "Frost Bolt",
+      "rank": "E",
+      "cost": {
+        "resource": "mp",
+        "amount": 8
+      },
+      "attack": {
+        "base": 15,
+        "scaling": [
+          {
+            "stat": "INT",
+            "coef": 1.5,
+            "text": "1.5"
+          }
+        ],
+        "uses": "MATK",
+        "share": 1,
+        "damage_type": "magical"
+      }
+    },
+    {
+      "investment": "manual",
+      "cls": "rogue",
+      "level": 4,
+      "price": 120,
+      "lessons": 7,
+      "studyMinutes": 840,
+      "id": "dyn.frost_bolt",
+      "name": "Frost Bolt",
+      "rank": "F",
+      "cost": {
+        "resource": "mp",
+        "amount": 7
+      },
+      "attack": {
+        "base": 10,
+        "scaling": [
+          {
+            "stat": "INT",
+            "coef": 1.5,
+            "text": "1.5"
+          }
+        ],
+        "uses": "MATK",
+        "share": 1,
+        "damage_type": "magical"
+      }
+    },
+    {
+      "investment": "manual",
+      "cls": "rogue",
+      "level": 17,
+      "price": 240,
+      "lessons": 7,
+      "studyMinutes": 840,
+      "id": "dyn.frost_bolt",
+      "name": "Frost Bolt",
+      "rank": "E",
+      "cost": {
+        "resource": "mp",
+        "amount": 8
+      },
+      "attack": {
+        "base": 15,
+        "scaling": [
+          {
+            "stat": "INT",
+            "coef": 1.5,
+            "text": "1.5"
+          }
+        ],
+        "uses": "MATK",
+        "share": 1,
+        "damage_type": "magical"
+      }
+    },
+    {
+      "investment": "manual",
+      "cls": "mage",
+      "level": 4,
+      "price": 120,
+      "lessons": 4,
+      "studyMinutes": 480,
+      "id": "dyn.frost_bolt",
+      "name": "Frost Bolt",
+      "rank": "F",
+      "cost": {
+        "resource": "mp",
+        "amount": 7
+      },
+      "attack": {
+        "base": 10,
+        "scaling": [
+          {
+            "stat": "INT",
+            "coef": 1.5,
+            "text": "1.5"
+          }
+        ],
+        "uses": "MATK",
+        "share": 1,
+        "damage_type": "magical"
+      }
+    },
+    {
+      "investment": "manual",
+      "cls": "mage",
+      "level": 17,
+      "price": 240,
+      "lessons": 4,
+      "studyMinutes": 480,
+      "id": "dyn.frost_bolt",
+      "name": "Frost Bolt",
+      "rank": "E",
+      "cost": {
+        "resource": "mp",
+        "amount": 8
+      },
+      "attack": {
+        "base": 15,
+        "scaling": [
+          {
+            "stat": "INT",
+            "coef": 1.5,
+            "text": "1.5"
+          }
+        ],
+        "uses": "MATK",
+        "share": 1,
+        "damage_type": "magical"
+      }
+    }
+  ],
+  "notices": [
+    {
+      "level": 3,
+      "kind": "near",
+      "ref": {
+        "pay_gold": 65,
+        "xp": 450
+      },
+      "R2": {
+        "pay_gold": 35,
+        "xp": 293
+      }
+    },
+    {
+      "level": 3,
+      "kind": "middle",
+      "ref": {
+        "pay_gold": 65,
+        "xp": 450
+      },
+      "R2": {
+        "pay_gold": 40,
+        "xp": 293
+      }
+    },
+    {
+      "level": 3,
+      "kind": "far",
+      "ref": {
+        "pay_gold": 65,
+        "xp": 450
+      },
+      "R2": {
+        "pay_gold": 50,
+        "xp": 293
+      }
+    },
+    {
+      "level": 3,
+      "kind": "drive",
+      "ref": {
+        "pay_gold": 65,
+        "xp": 450
+      },
+      "R2": {
+        "pay_gold": 40,
+        "xp": 293
+      }
+    },
+    {
+      "level": 3,
+      "kind": "one",
+      "ref": {
+        "pay_gold": 65,
+        "xp": 450
+      },
+      "R2": {
+        "pay_gold": 65,
+        "xp": 450
+      }
+    },
+    {
+      "level": 3,
+      "kind": "four",
+      "ref": {
+        "pay_gold": 65,
+        "xp": 450
+      },
+      "R2": {
+        "pay_gold": 75,
+        "xp": 450
+      }
+    },
+    {
+      "level": 3,
+      "kind": "target",
+      "ref": {
+        "pay_gold": 65,
+        "xp": 450
+      },
+      "R2": {
+        "pay_gold": 70,
+        "xp": 450
+      }
+    },
+    {
+      "level": 3,
+      "kind": "clear",
+      "ref": {
+        "pay_gold": 65,
+        "xp": 450
+      },
+      "R2": {
+        "pay_gold": 70,
+        "xp": 450
+      }
+    },
+    {
+      "level": 11,
+      "kind": "near",
+      "ref": {
+        "pay_gold": 305,
+        "xp": 1650
+      },
+      "R2": {
+        "pay_gold": 170,
+        "xp": 1073
+      }
+    },
+    {
+      "level": 11,
+      "kind": "middle",
+      "ref": {
+        "pay_gold": 305,
+        "xp": 1650
+      },
+      "R2": {
+        "pay_gold": 200,
+        "xp": 1073
+      }
+    },
+    {
+      "level": 11,
+      "kind": "far",
+      "ref": {
+        "pay_gold": 305,
+        "xp": 1650
+      },
+      "R2": {
+        "pay_gold": 230,
+        "xp": 1073
+      }
+    },
+    {
+      "level": 11,
+      "kind": "drive",
+      "ref": {
+        "pay_gold": 305,
+        "xp": 1650
+      },
+      "R2": {
+        "pay_gold": 200,
+        "xp": 1073
+      }
+    },
+    {
+      "level": 11,
+      "kind": "one",
+      "ref": {
+        "pay_gold": 305,
+        "xp": 1650
+      },
+      "R2": {
+        "pay_gold": 305,
+        "xp": 1650
+      }
+    },
+    {
+      "level": 11,
+      "kind": "four",
+      "ref": {
+        "pay_gold": 305,
+        "xp": 1650
+      },
+      "R2": {
+        "pay_gold": 350,
+        "xp": 1650
+      }
+    },
+    {
+      "level": 11,
+      "kind": "target",
+      "ref": {
+        "pay_gold": 305,
+        "xp": 1650
+      },
+      "R2": {
+        "pay_gold": 335,
+        "xp": 1650
+      }
+    },
+    {
+      "level": 11,
+      "kind": "clear",
+      "ref": {
+        "pay_gold": 305,
+        "xp": 1650
+      },
+      "R2": {
+        "pay_gold": 335,
+        "xp": 1650
+      }
+    },
+    {
+      "level": 12,
+      "kind": "near",
+      "ref": {
+        "pay_gold": 525,
+        "xp": 1800
+      },
+      "R2": {
+        "pay_gold": 290,
+        "xp": 1170
+      }
+    },
+    {
+      "level": 12,
+      "kind": "middle",
+      "ref": {
+        "pay_gold": 525,
+        "xp": 1800
+      },
+      "R2": {
+        "pay_gold": 340,
+        "xp": 1170
+      }
+    },
+    {
+      "level": 12,
+      "kind": "far",
+      "ref": {
+        "pay_gold": 525,
+        "xp": 1800
+      },
+      "R2": {
+        "pay_gold": 395,
+        "xp": 1170
+      }
+    },
+    {
+      "level": 12,
+      "kind": "drive",
+      "ref": {
+        "pay_gold": 525,
+        "xp": 1800
+      },
+      "R2": {
+        "pay_gold": 340,
+        "xp": 1170
+      }
+    },
+    {
+      "level": 12,
+      "kind": "one",
+      "ref": {
+        "pay_gold": 525,
+        "xp": 1800
+      },
+      "R2": {
+        "pay_gold": 525,
+        "xp": 1800
+      }
+    },
+    {
+      "level": 12,
+      "kind": "four",
+      "ref": {
+        "pay_gold": 525,
+        "xp": 1800
+      },
+      "R2": {
+        "pay_gold": 605,
+        "xp": 1800
+      }
+    },
+    {
+      "level": 12,
+      "kind": "target",
+      "ref": {
+        "pay_gold": 525,
+        "xp": 1800
+      },
+      "R2": {
+        "pay_gold": 580,
+        "xp": 1800
+      }
+    },
+    {
+      "level": 12,
+      "kind": "clear",
+      "ref": {
+        "pay_gold": 525,
+        "xp": 1800
+      },
+      "R2": {
+        "pay_gold": 580,
+        "xp": 1800
+      }
+    },
+    {
+      "level": 15,
+      "kind": "near",
+      "ref": {
+        "pay_gold": 420,
+        "xp": 2250
+      },
+      "R2": {
+        "pay_gold": 230,
+        "xp": 1463
+      }
+    },
+    {
+      "level": 15,
+      "kind": "middle",
+      "ref": {
+        "pay_gold": 420,
+        "xp": 2250
+      },
+      "R2": {
+        "pay_gold": 275,
+        "xp": 1463
+      }
+    },
+    {
+      "level": 15,
+      "kind": "far",
+      "ref": {
+        "pay_gold": 420,
+        "xp": 2250
+      },
+      "R2": {
+        "pay_gold": 315,
+        "xp": 1463
+      }
+    },
+    {
+      "level": 15,
+      "kind": "drive",
+      "ref": {
+        "pay_gold": 420,
+        "xp": 2250
+      },
+      "R2": {
+        "pay_gold": 275,
+        "xp": 1463
+      }
+    },
+    {
+      "level": 15,
+      "kind": "one",
+      "ref": {
+        "pay_gold": 420,
+        "xp": 2250
+      },
+      "R2": {
+        "pay_gold": 420,
+        "xp": 2250
+      }
+    },
+    {
+      "level": 15,
+      "kind": "four",
+      "ref": {
+        "pay_gold": 420,
+        "xp": 2250
+      },
+      "R2": {
+        "pay_gold": 485,
+        "xp": 2250
+      }
+    },
+    {
+      "level": 15,
+      "kind": "target",
+      "ref": {
+        "pay_gold": 420,
+        "xp": 2250
+      },
+      "R2": {
+        "pay_gold": 460,
+        "xp": 2250
+      }
+    },
+    {
+      "level": 15,
+      "kind": "clear",
+      "ref": {
+        "pay_gold": 420,
+        "xp": 2250
+      },
+      "R2": {
+        "pay_gold": 460,
+        "xp": 2250
+      }
+    },
+    {
+      "level": 28,
+      "kind": "near",
+      "ref": {
+        "pay_gold": 740,
+        "xp": 4200
+      },
+      "R2": {
+        "pay_gold": 405,
+        "xp": 2730
+      }
+    },
+    {
+      "level": 28,
+      "kind": "middle",
+      "ref": {
+        "pay_gold": 740,
+        "xp": 4200
+      },
+      "R2": {
+        "pay_gold": 480,
+        "xp": 2730
+      }
+    },
+    {
+      "level": 28,
+      "kind": "far",
+      "ref": {
+        "pay_gold": 740,
+        "xp": 4200
+      },
+      "R2": {
+        "pay_gold": 555,
+        "xp": 2730
+      }
+    },
+    {
+      "level": 28,
+      "kind": "drive",
+      "ref": {
+        "pay_gold": 740,
+        "xp": 4200
+      },
+      "R2": {
+        "pay_gold": 480,
+        "xp": 2730
+      }
+    },
+    {
+      "level": 28,
+      "kind": "one",
+      "ref": {
+        "pay_gold": 740,
+        "xp": 4200
+      },
+      "R2": {
+        "pay_gold": 740,
+        "xp": 4200
+      }
+    },
+    {
+      "level": 28,
+      "kind": "four",
+      "ref": {
+        "pay_gold": 740,
+        "xp": 4200
+      },
+      "R2": {
+        "pay_gold": 850,
+        "xp": 4200
+      }
+    },
+    {
+      "level": 28,
+      "kind": "target",
+      "ref": {
+        "pay_gold": 740,
+        "xp": 4200
+      },
+      "R2": {
+        "pay_gold": 815,
+        "xp": 4200
+      }
+    },
+    {
+      "level": 28,
+      "kind": "clear",
+      "ref": {
+        "pay_gold": 740,
+        "xp": 4200
+      },
+      "R2": {
+        "pay_gold": 815,
+        "xp": 4200
+      }
+    }
+  ]
+}

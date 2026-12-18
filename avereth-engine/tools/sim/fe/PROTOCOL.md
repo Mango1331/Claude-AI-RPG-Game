@@ -36,3 +36,19 @@ Beim Mage 18 Tränke statt 0. Neue Techniken sparen im Geisterduell HP, kosten b
 14/15 Forge-Karrieren mit Angebot, 12/15 mit beobachteter Wirkung, aber bereits 13 Rare bei 11 Ordinary.
 Median 616 statt 973 Gold beim ersten E-Stopp. Weiter: seltene Taten selektiver, Spezialisierung statt
 allgemeiner Resistenz, Investitionsarme und Nutzungsnachweis bis L29. Direkte Gruppen-/Dungeon-Gegenprobe.
+
+## R2 · Gebrauchswert bis ins späte E
+
+Quelle 129f97705. 150 Laufbahnen, 864 Einzelkämpfe und 324 Ketten fehlerfrei. In R2_path
+kaufen alle 15 Craft-Figuren E-Ausrüstung. Endgold 3.217 statt 5.710 im Produkt. Von 22
+Angeboten zeigen 21 später Wirkung, 7 Rare statt 14 in Forge, aber nur zwei neue Angebote ab E.
+E2 holt im Mittel je Figur 2.379 G herein und gibt nur 148 G aus. Fünf Kaufwege in R2_invest
+erreichen alle L29. 2.290 G beim Steinkauf gegenüber 3.166 beim Normalkauf. R2_pressure liefert
+keine allgemeine Überlegenheit der neuen Techniken, beim Warrior sogar 48 statt 59 Siege in
+72 Situationen (einschließlich getrennter Moralprobe). Mit Rast und Begleiter 23 und 26 vollständige
+Ketten je 27, solo mit Rast 3 und 9. Ohne Rast niemand. Dies sind gebaute Raumfolgen, keine
+Gebietsbelohnung. Quick 669/669, Lab 108/108.
+
+R3 untersucht ein spätes freiwilliges Meisterstück, Können aus kombinierter Praxis im E-Rang,
+sichtbare Krits und einen fest besetzten Anschlusskampf nach echten Käufen. Wirkung von Attributen
+bei gleichem Budget und von Stufenabstand bei festem Gegner separat prüfen.

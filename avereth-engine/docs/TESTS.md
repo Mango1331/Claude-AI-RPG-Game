@@ -72,9 +72,11 @@ nennt `datei`, den exakten Testnamen, `signatur` und `befund`.
   der Eintrag rot, bis `at` nachgetragen ist.
 - Produktfehler werden dort dokumentiert, nicht durch Abschwächen des Tests verdeckt.
 
-Stand .304: zwei Einträge, beide seit vor A0 `e9929a83` rot. Ihre Ursache ist offen, Produkt oder Erwartung:
-- `living_world`, Scarp Hold;
-- `quest_families`, Weg von der Halle mit 15 Minuten.
+Stand .310 ist die Liste leer. Der Kampftest in Scarp Hold beginnt im nahen Ashbridge. Ein eigener
+Fall prüft die bereits durch eine andere Gruppe erledigte Begegnung bei langer Anreise aus Alderwatch.
+Der Weg von der Gildenhalle zur Stadtmitte folgt dem Stadtplan (5 Minuten). Der Fristtest prüft Minute 4
+und 5 einschließlich der gespeicherten Ereignisse. Die Erkennung bekannter Signaturen wird mit einem
+synthetischen Fehler geprüft.
 
 ## 4 · Tests ergänzen
 

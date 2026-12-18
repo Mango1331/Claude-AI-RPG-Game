@@ -30,7 +30,7 @@ Die Engine ist immer der aktuelle Checkout: `run_c.mjs` kopiert `index.js`, `src
 2. **Sandbox:** Standard `<tmp>/avereth-st-sandbox` mit Markierungsdatei `.avereth-st-sandbox.json`, darunter `SillyTavern/` (geklont, Commit geprüft, `npm ci`).
 3. **Erststart:** ST einmal auf Port 8123 gestartet, bis `data/default-user` angelegt ist, dann nur dieser eigene Kindprozess beendet.
 4. **Browser:** Chromium-Startprobe; fehlen Systembibliotheken, Meldung mit `npx playwright install-deps chromium` (root).
-5. **Smokes:** `run_c.mjs` je Modus mit Mockprovider:
+5. **Smokes:** `run_c.mjs` je Modus mit Mockprovider. Ab .310 setzt der Runner schon vor dem ersten Seitenaufruf im markierten Testprofil Chat Completion auf Custom mit lokalem Mockport. Sonst lädt ein frisches ST-Profil beim Start die externe Horde-Modellliste. In der Standardkampagne prüft `noHordeRequests` zusätzlich, dass kein Aufruf an `/api/horde/` ging. `noPageErrors` gilt unverändert.
    - **Standard:** alle Modulprüfungen (`AVERETH_SMOKE_FINANCE, SAVE_RECOVERY, FETCH, STEALTH, UI, CONTINUITY, BOARD159, QOL160, UI161, PULSE162, PULSE164, PULSE167, NPC169, NPC172, PILOT01`).
    - **Failsoft:** dieselben plus `AVERETH_SMOKE_FAILSOFT=1` (sichtbar nicht ausgeführter Planner, gespeicherter Fehlerrecord, terminaler Extractorfehler, keine doppelte Kampfbuchung, erkannter verschluckter Speicherfehler).
    - `base`: nur der Grundlauf (Kampf, Alias, Tippfehler, Weltnutzung, Swipe, Suche, Flächenangriff).

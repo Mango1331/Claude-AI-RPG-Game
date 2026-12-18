@@ -17,7 +17,8 @@ import {applyEvent} from '../../src/state.js';
 import {visitEvents} from '../../src/v4/known.js';
 
 const c=await loadProductContent();
-const g=await campaign(c,{greeting:'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Ashbridge, Duskreach`'});
+const ashbridge='SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Ashbridge, Duskreach`';
+const g=await campaign(c,{greeting:ashbridge});
 const base=structuredClone(g.state());
 base.last={outcome:{auth:{c:true},c:true}};
 const read=k=>JSON.parse(readFileSync(new URL('../../src/ui/stage/world/plates/'+k+'.json',import.meta.url)));
@@ -161,15 +162,33 @@ test('World | every additional Dungeon is discoverable, lazy, classified private
         assert.notDeepEqual(s.dungeons[p.id].run.floors[1].slots[0].roster,first.roster,id);
     }
 });
-test('World | Scarp Hold through the host, mixed encounter, player targets, saved roles, clear',async()=>{
-    const game=await campaign(c);
+async function reachScarpHold(greeting) {
+    const game=await campaign(c,{greeting});
     const [,place]=report(base,'Scarp Hold');
     const root=place.id;
     inject(game,[{t:'place.created',d:{place}}]);
     hero(game);
     await walk(game,root,{text:'*I go to Scarp Hold*',prose:'A signal cord hangs over a stair.'});
     assert.equal(game.state().scene.at,root);
+    return {game,root};
+}
+
+test('World | on the long trip from Alderwatch another company can take the first Scarp Hold encounter',async()=>{
+    const {game,root}=await reachScarpHold();
     const first=living(game,root).run.floors[1].slots[0];
+    assert.ok(first.taken?.party && first.taken.minute < game.state().clock.minute);
+    await delve(game,'Outer relay',{root});
+    const seen=living(game,root).run.floors[1].slots[0];
+    assert.deepEqual(seen.taken,first.taken);
+    assert.deepEqual(seen.entities,[]);
+    assert.deepEqual(foldChat(structuredClone(game.chat)).state.dungeons[root].run.floors[1].slots[0],seen);
+});
+
+test('World | Scarp Hold through the host, mixed encounter, player targets, saved roles, clear',async()=>{
+    // Approach from nearby Ashbridge while the mixed encounter is still available.
+    const {game,root}=await reachScarpHold(ashbridge);
+    const first=living(game,root).run.floors[1].slots[0];
+    assert.equal(first.taken,null);
     assert.match(slotSay(first),/ranged/);
     await delve(game,'Outer relay',{root});
     const snapshot=structuredClone(game.chat);

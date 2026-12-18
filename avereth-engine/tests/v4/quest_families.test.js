@@ -12,6 +12,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { registered, listed, content, huntDone, act, answer, gold, settled, whole, withForce, QUIET, HALL, stepLines } from './chain_lib.js';
+import { travelPlan } from '../../src/v4/routes.js';
 import { GO } from './patch8_lib.js';
 import { applyEvent } from '../../src/state.js';
 import { setFactEvents } from '../../src/knowledge.js';
@@ -499,10 +500,14 @@ test('timed arrivals include the leg, exclude subsequent waits and cannot latch 
     }
 });
 
-test('the real walk from the hall takes 15 minutes, including after a saved event fold', async () => {
+test('the real walk from the hall takes 5 minutes on the town map, including after a saved event fold', async () => {
     await withForce(QUIET, async () => {
-        for (const end of [14, 15]) {
+        for (const end of [4, 5]) {
             const s = blank(7), w = worldView(s, content, need(s));
+            assert.equal(s.scene.at, HALL);
+            // The mapped town leg takes the five-minute minimum, not the estimate for an unmapped address.
+            const plan = travelPlan(s, content, HALL, BRANCH);
+            assert.deepEqual(plan.legs.map(l => [l.kind, l.minutes]), [['town', 5]]);
             const trip = w.reach(w.place(BRANCH));
             trip.parts[0].window = { end, judge: 'by' };
             const q = book(s, content, trip, 'quest.timed');
@@ -510,10 +515,13 @@ test('the real walk from the hall takes 15 minutes, including after a saved even
             assert.match(questsModel(s, content).find((x) => x.id === q.id).goals[0].text, /bis Day/);
             const p = playerTurnV4(s, content, 'I walk out into town.', { c: true, commands: [{ seq: 1, ...GO(BRANCH, 'I walk out into town') }] });
             const r = replyTurnV4(p.state, content, { deltas: [], expected: {} });
-            assert.equal(r.state.clock.minute - s.clock.minute, 15);
-            assert.equal(goalState(r.state, content, r.state.quests[q.id]).ready, end === 15);
-            assert.equal(r.state.quests[q.id].status, end === 15 ? 'active' : 'failed');
+            assert.equal(r.state.scene.at, BRANCH);
+            assert.equal(r.state.clock.minute - s.clock.minute, 5);
+            assert.equal(goalState(r.state, content, r.state.quests[q.id]).ready, end === 5);
+            assert.equal(r.state.quests[q.id].status, end === 5 ? 'active' : 'failed');
             JSON.parse(JSON.stringify([...p.events, ...r.events])).forEach(fold(s));
+            assert.equal(s.clock.minute, r.state.clock.minute);
+            assert.equal(s.scene.at, BRANCH);
             assert.deepEqual(s.quests[q.id], r.state.quests[q.id]);
         }
     });

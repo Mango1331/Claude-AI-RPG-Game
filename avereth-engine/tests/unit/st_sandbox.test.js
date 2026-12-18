@@ -7,7 +7,18 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { assertSandbox, sandboxRoot, markRoot, readMarker, removableRoot, lockHolder, acquireLock, assertContained, outputDir, MARKER, ST_SUBDIR } from '../../tools/st_live/sandbox.mjs';
+import { assertSandbox, configureMockProvider, sandboxRoot, markRoot, readMarker, removableRoot, lockHolder, acquireLock, assertContained, outputDir, MARKER, ST_SUBDIR } from '../../tools/st_live/sandbox.mjs';
+
+test('a fresh Horde profile and a previously used profile start on the local mock port', () => {
+    for (const main_api of ['koboldhorde', 'openai']) {
+        const settings = { main_api, oai_settings: { chat_completion_source: 'openai',
+            custom_url: 'https://example.invalid/v1', custom_model: 'old', prompt_order: [1] } };
+        configureMockProvider(settings, 5112);
+        assert.equal(settings.main_api, 'openai');
+        assert.deepEqual(settings.oai_settings, { chat_completion_source: 'custom',
+            custom_url: 'http://127.0.0.1:5112/v1', custom_model: 'mock-narrator', prompt_order: [1] });
+    }
+});
 
 const ENGINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'avereth-sbx-test-'));

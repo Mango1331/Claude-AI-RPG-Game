@@ -65,25 +65,29 @@ test('Aborted, missing and skipped work never yields a successful profile', () =
 });
 
 test('known failures (TA2-01): only the exact documented failure is reported apart; another failure of the same test, a new failure or a listed one that does not occur fails the profile', () => {
-    const scarp = suite().bekannte_fehler.find((k) => k.datei === 'tests/v4/living_world.test.js');
-    const fail = (name, signature, file = scarp.datei) => ({ file, line: 164, name, status: 'failed', signature, reason: 'r' });
+    // Exercise the matcher independently of open product defects.
+    const sample = { datei: 'tests/sample.test.js', test: 'example', signatur: {
+        error: 'AssertionError', code: 'ERR_ASSERTION', operator: 'strictEqual', actual: 0, expected: 3, at: 'tests/sample.test.js:12',
+    } };
+    const fixtures = { bekannte_fehler: [sample, { ...sample, datei: 'tests/other.test.js' }] };
+    assert.deepEqual(knownFailures([sample.datei], fixtures), [sample]);
+    const fail = (name, signature, file = sample.datei) => ({ file, line: 10, name, status: 'failed', signature, reason: 'r' });
     const check = (problems, failed) => outcome({ status: failed ? 1 : 0, stdout: JSON.stringify({ counts: {
-        tests: 3, passed: 3 - failed, failed, cancelled: 0, skipped: 0, todo: 0 }, files: [scarp.datei], problems }) }, [scarp.datei], [scarp]);
-    const only = check([fail(scarp.test, scarp.signatur)], 1);
-    assert.deepEqual([only.status, only.known, only.problems], ['passed', [scarp], []]);
+        tests: 3, passed: 3 - failed, failed, cancelled: 0, skipped: 0, todo: 0 }, files: [sample.datei], problems }) }, [sample.datei], [sample]);
+    const only = check([fail(sample.test, sample.signatur)], 1);
+    assert.deepEqual([only.status, only.known, only.problems], ['passed', [sample], []]);
     // GPT-Gegenreview TA2-01: the same file and test name, but a new error – never "known"
-    const other = check([fail(scarp.test, { error: 'TypeError', code: null, message: "Cannot read properties of undefined (reading 'unrelated_new_problem')", at: 'tests/v4/living_world.test.js:170' })], 1);
-    assert.deepEqual([other.status, other.known, other.problems.length, other.stale], ['failed', [], 1, [scarp]]);
-    assert.equal(check([fail(scarp.test, { ...scarp.signatur, actual: 1 })], 1).status, 'failed', 'another assertion value');
-    assert.equal(check([fail(scarp.test, undefined)], 1).status, 'failed', 'no signature');
-    assert.equal(check([fail(scarp.test, scarp.signatur), fail('new', scarp.signatur)], 2).status, 'failed');
-    assert.deepEqual([check([], 0).status, check([], 0).stale], ['stale', [scarp]]);
+    const other = check([fail(sample.test, { error: 'TypeError', code: null, message: "Cannot read properties of undefined (reading 'unrelated_new_problem')", at: 'tests/sample.test.js:11' })], 1);
+    assert.deepEqual([other.status, other.known, other.problems.length, other.stale], ['failed', [], 1, [sample]]);
+    assert.equal(check([fail(sample.test, { ...sample.signatur, actual: 1 })], 1).status, 'failed', 'another assertion value');
+    assert.equal(check([fail(sample.test, undefined)], 1).status, 'failed', 'no signature');
+    assert.equal(check([fail(sample.test, sample.signatur), fail('new', sample.signatur)], 2).status, 'failed');
+    assert.deepEqual([check([], 0).status, check([], 0).stale], ['stale', [sample]]);
     for (const k of suite().bekannte_fehler) {
         assert.ok(testFiles().includes(k.datei) && k.test && k.befund, k.test);
         assert.ok(k.signatur?.code && k.signatur.at?.startsWith(k.datei + ':'), 'an exact signature with the line of the test file');
         assert.match(fs.readFileSync(path.join(ROOT, k.datei), 'utf8'), new RegExp(k.test.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'the named test exists');
     }
-    assert.deepEqual(knownFailures(['tests/v4/quest_families.test.js']).map(k => k.datei), ['tests/v4/quest_families.test.js']);
 });
 
 test('reporter signature: error, code, assertion values and the line of the test file, no absolute path', () => {

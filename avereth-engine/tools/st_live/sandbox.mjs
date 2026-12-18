@@ -26,6 +26,17 @@ export const ST_REPO = 'https://github.com/SillyTavern/SillyTavern.git';
 export const ST_NODE_MAJOR = 20;
 /** The ports run_c.mjs uses: SillyTavern and the mock provider in front of it. */
 export const PORTS = { st: Number(process.env.AVERETH_ST_PORT) || 8123, mock: Number(process.env.AVERETH_MOCK_PORT) || 5001 }; // other ports only for a second sandbox beside a running one
+
+// ST contacts the selected provider during startup, before the smoke can use its UI.
+export function configureMockProvider(settings, port = PORTS.mock) {
+    settings.main_api = 'openai';
+    Object.assign(settings.oai_settings, {
+        chat_completion_source: 'custom',
+        custom_url: `http://127.0.0.1:${port}/v1`,
+        custom_model: 'mock-narrator',
+    });
+}
+
 /** Playwright installed into the sandbox when none is found (an old, fixed version). */
 export const PLAYWRIGHT_VERSION = '1.49.1';
 export const MARKER = '.avereth-st-sandbox.json';

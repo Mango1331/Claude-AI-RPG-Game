@@ -62,7 +62,7 @@ import { screenText } from './live/players.mjs';
 import { financeTurns, financeSmoke } from './finance_smoke.mjs';
 import { stealthTurns, stealthSmoke } from './stealth_smoke.mjs';
 import { uiTurns, uiSmoke } from './ui_smoke.mjs';
-import { assertSandbox, outputDir, PORTS } from './sandbox.mjs';
+import { assertSandbox, configureMockProvider, outputDir, PORTS } from './sandbox.mjs';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -148,6 +148,7 @@ const settingsFile = path.join(USER, 'settings.json');
 const settings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
 settings.firstRun = false;
 settings.username = 'Alaric';
+configureMockProvider(settings);
 // Each marked run starts with the shipped prompt order, even if ST persisted a previous comparison.
 settings.oai_settings.prompt_order = JSON.parse(fs.readFileSync(path.join(ENGINE, `presets/${PRESET}.json`))).prompt_order;
 Object.assign(settings.oai_settings, { openai_max_context: 32000, openai_max_tokens: 1200, max_context_unlocked: true });
@@ -291,6 +292,7 @@ if (!/listening on/.test(stOut) || st.exitCode !== null) {
 const browser = await chromium.launch({executablePath:chromiumPath(chromium)});
 const page = await browser.newPage();
 const pageErrors = [];
+let hordeRequests = 0;
 const injectedSaveErrors = [];
 let injectingSaveFailure = false;
 const keyInBrowser = [];
@@ -299,7 +301,10 @@ page.on('console',m=>{if(m.text().startsWith('[Avereth] world completion ')){try
 page.on('pageerror',e=>fs.appendFileSync(path.join(HERE,'browser.log'),`${e.stack || e.message}\n`));
 page.on('pageerror', (e) => pageErrors.push(`${e.message} ${String(e.stack || '').split('\n').slice(1, 4).join(' ')}`));
 page.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) (injectingSaveFailure ? injectedSaveErrors : pageErrors).push(`${m.text()} @ ${m.location()?.url?.split('/').pop()}:${m.location()?.lineNumber}`); });
-page.on('request', (r) => { if (`${JSON.stringify(r.headers())}\n${r.postData() || ''}`.includes(DUMMY_KEY)) keyInBrowser.push(r.url()); });
+page.on('request', (r) => {
+    if (new URL(r.url()).pathname.startsWith('/api/horde/')) hordeRequests++;
+    if (`${JSON.stringify(r.headers())}\n${r.postData() || ''}`.includes(DUMMY_KEY)) keyInBrowser.push(r.url());
+});
 page.on('response', async (r) => {
     // A native 500 can otherwise surface only as a JSON parse error, with no endpoint.
     // Keep query parameters, response bodies and request data out of the diagnostic.
@@ -329,7 +334,7 @@ scenario: try {
         if ($('#custom_api_url_text').val() !== mockUrl) $('#custom_api_url_text').val(mockUrl).trigger('input');
         if ($('#custom_model_id').val() !== 'mock-narrator') $('#custom_model_id').val('mock-narrator').trigger('input');
         SillyTavern.getContext().saveSettingsDebounced();
-    }, `http://127.0.0.1:${PORTS.mock}/v1`);
+    }, settings.oai_settings.custom_url);
     await page.waitForLoadState('networkidle');
     await page.evaluate(() => { if (SillyTavern.getContext().onlineStatus === 'no_connection') $('#api_button_openai').trigger('click'); });
     await page.waitForFunction(() => SillyTavern.getContext().onlineStatus && SillyTavern.getContext().onlineStatus !== 'no_connection', null, { timeout: 30000 });
@@ -893,6 +898,7 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
     proseOnlyRequests: narr.every((c) => engineOf(c).trimEnd().endsWith(V4_OUTPUT_LINE)),
     statusLine: status.includes(`Avereth Engine ${ENGINE_VERSION}`) && /runtime v4 \(LLM: custom endpoint\)/.test(status) && /integrity: OK/.test(status),
     ...Object.fromEntries(Object.entries(result.actionReviewChecks || {}).map(([k,v])=>[`actionReview_${k}`,v])),
+    noHordeRequests: hordeRequests === 0,
     noPageErrors: pageErrors.length === 0,
 };
 // a check without a boolean result (an undefined drops out of the JSON) is reported as failed by its name

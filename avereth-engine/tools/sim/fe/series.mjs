@@ -37,3 +37,26 @@ export const plans = {
   R1_choices:fight(1048,14,[r1.hybrid],classes.flatMap(c=>techniques(8,c)),{},['kit']),
   R1_path:career(1049,5,[null,r1.pressure,r1.education,r1.hybrid],[{id:'early',stop_level:15}]),
 };
+
+const craft = {...all,passives:{mastery:true},economy:{...economy,maul:true},foes:{...foes,reach:true},combat:{gap:2,resolve:1}};
+const r2 = candidate('craft',craft);
+const investment = values => values.map(v=>({id:v,label:v,strategy_overrides:v==='normal'?{}:{investment:v}}));
+plans.R2_path=career(2051,5,[null,classic.combo_a,classic.a_crit,r1.hybrid,r2],[{id:'standard'}]);
+plans.R2_invest=career(2052,5,[r2],investment(['normal','study','manual','effect','supply']),{cls:classes},['label','strategy_overrides']);
+const pressure=[
+  {id:'club',foe:'ogre',level:10,gap:1,band:'SHORT'},
+  {id:'witch',level:13,foes:[{anchor:'goblin_shaman',level:14},{anchor:'wolf',level:11}]},
+  {id:'watch',level:16,npc:'guard',opening:'foe_ambush',band:'SHORT'},
+  {id:'chief',level:12,foe:'goblin',type:'elite',opening:'ambush',band:'SHORT'},
+  {id:'pack',level:9,foe:'wolf',count:3,band:'SHORT',behaviour:'product'},
+  {id:'packMorale',level:9,foe:'wolf',count:3,band:'SHORT',behaviour:'morale'},
+];
+plans.R2_pressure=fight(2053,12,[r1.hybrid,r2],classes.flatMap(cls=>pressure.flatMap(row=>['single','new'].map(k=>({...row,id:row.id+'-'+cls+'-'+k,cls,kit:k==='new'?arsenal[cls]:k})))),{},['kit','behaviour']);
+const delves = [
+  {id:'keep',level:12,sequence:[{npc:'bandit',gap:-2},{foe:'goblin',gap:-3,count:3},{foe:'spirit',gap:-1},{foe:'ogre',type:'elite',gap:-3}]},
+  {id:'hollow',level:22,sequence:[{foe:'skeleton',count:2,gap:-4},{foes:[{anchor:'goblin_shaman',level:19},{anchor:'armored_beast',level:18}]},{foe:'spirit',gap:-3,type:'boss'}]},
+];
+plans.R2_dungeon={task:'tactics.chain',reps:9,seed_base:2054,workers:4,pair_ignore:['companions','rest'],
+ defaults:{...policy,kit:'aoe',potions:{hp:2},band:'MEDIUM',opening:'foe'},
+ cases:delves.flatMap(row=>[{rest:'none'},{rest:'profile'},{rest:'profile',companions:[{cls:'warrior'}]}].map((x,i)=>({...row,...x,id:row.id+i}))),
+ grid:{cls:classes},variants:[null,r2]};

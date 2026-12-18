@@ -6,7 +6,7 @@ import { settlementOf } from './domain.js';
 import { gearOfferProfile, gearOfferName, itemProfile, priceOf, wareKey } from './items.js';
 
 export function workshopQuotes(s, content, common, market, key, held, quotes) {
-    const { market: gear, tuition } = content.rules.fe.economy;
+    const { market: gear, tuition, maul } = content.rules.fe.economy;
     const town = s.places[settlementOf(s, common.at)];
     if (!town || !['city','town'].includes(market.region)) return;
     const city = market.region === 'city', capital = ['capital','seat'].includes(town.sub);
@@ -42,10 +42,10 @@ export function workshopQuotes(s, content, common, market, key, held, quotes) {
         }
         if (city && market.trade === 'smith') {
             piece('dagger','fine','F','fe_needle');
-            piece('sword','superior','F','fe_hammer');
+            piece(maul ? 'maul' : 'sword','superior','F','fe_hammer');
             if (reachE) {
                 piece('dagger','superior','E','fe_needle');
-                piece('sword','superior','E','fe_hammer');
+                piece(maul ? 'maul' : 'sword','superior','E','fe_hammer');
             }
         }
         for (const rank of reachE ? ['F','E'] : ['F']) {

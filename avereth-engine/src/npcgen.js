@@ -50,7 +50,9 @@ export function scaleCreature(anchor, level, type, content, variation = null) {
     return {
         model: 'creature', anchor: anchor.id, body_plan: anchor.name, level, rank: rankOf(level, content), type: type || 'normal', ...(variation === 'strong' ? { variation } : {}),
         max_hp: p.hp, atk: p.atk, def: p.def, mdef: p.mdef, init: p.init,
-        attack: { name: anchor.attack, damage_type: anchor.damage_type, range: anchor.range },
+        attack: content.rules.fe?.foes?.reach && anchor.id === 'ogre'
+            ? { name: 'Sweeping Club', damage_type: anchor.damage_type, range: 'SHORT' }
+            : { name: anchor.attack, damage_type: anchor.damage_type, range: anchor.range },
         // a body plan without a temperament (slime, skeleton, ghoul, goblin shaman) has none: no undefined field that a
         // save and reload would drop (research 10: the start fight's slime showed the difference)
         ...(anchor.temperament !== undefined ? { temperament: anchor.temperament } : {}),

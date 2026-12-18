@@ -158,6 +158,6 @@ export function careerMetrics(adv, run, start) {
   const refused = run.developments.filter(x => x.kind === 'passive' && x.status !== 'resolved');
   return {
     active_minutes: run.minutes - run.idle_minutes, idle_minutes: run.idle_minutes, lost_minutes: run.effort.lost_minutes,
-    phases, checkpoints, sources: totals, actions, skills, passives, pending, evidence_by, refused, purchases: run.purchases,
+    phases, checkpoints, sources: totals, actions, skills, passives, pending, evidence_by, refused, purchases: run.purchases, sales: run.sales, minutes_by: run.minutes_by,
   };
 }

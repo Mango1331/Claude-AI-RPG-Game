@@ -4,12 +4,15 @@ import assert from 'node:assert/strict';
 import { loadEngine } from '../core/engine.mjs';
 import { createAdventurer } from '../core/adventurer.mjs';
 import { placeAt } from '../travel/journey.mjs';
+import { characterCombatant } from '../../../src/combat.js';
+import { combatPassive } from '../../../src/passives.js';
+import { feCrit } from '../../../src/fe_combat.js';
 import { contractReward } from '../../../src/v4/quests/core.js';
 import { coinMove } from '../../../src/v4/cash.js';
 import { STRATEGIES } from './sim/strategies.mjs';
 import { econModel } from './model.mjs';
 import { town } from './career.mjs';
-import { enterMarket, gearOnOffer, hudTrade, shelfPrice } from './shop.mjs';
+import { enterMarket, gearOnOffer, hudTrade, shelfPrice, equipObject } from './shop.mjs';
 
 const { c: ref } = await loadEngine();
 const economy = { market: true, tuition: true, reward: true, potion: 2 };
@@ -81,4 +84,30 @@ test('F/E manual: purchase alone grants no skill. A real study session consumes 
   assert(a.minute-minute>=120);
   assert(Object.values(a.s.growth.goals).some(g => g.lp>0));
   assert.equal(gold-a.pc.gold,120);
+});
+test('F/E R2: Quarry Bell can carry its own crit chance, with identical price and a retained R1 control',async()=>{
+  const { c: r2 } = await loadEngine({id:'economy-maul',patches:[
+    {target:'rules.json:fe',set:{combat:{},economy:{...economy,maul:true}}}
+  ]});
+  for (const [level, rank, price] of [[5,'F',400],[18,'E',930]]) {
+    const hammer = a => lines(a).filter(x=>x.profile.rank === rank && x.profile.effects?.some(y=>y.id === 'fe_hammer'));
+    const control = hammer(player(level,c,'warrior'));
+    assert.equal(control[0].profile.family,'melee');
+    const a=player(level,r2,'warrior'), offers=hammer(a);
+    assert.equal(offers.length,1);
+    const [item]=offers;
+    assert.equal(item.price,price);
+    assert.equal(control[0].price,price);
+    assert.equal(item.profile.family,'heavy_melee');
+    const purchase=hudTrade(a,item.party,item.offer,[{id:item.line,units:1}],'gear');
+    assert(purchase.ok);
+    assert(equipObject(a,'weapon',purchase.created[0]).ok);
+    const who=characterCombatant(a.s,'pc',r2,'ally');
+    assert.equal(who.fixed.weapon_family,'heavy_melee');
+    const edge=combatPassive(r2,who,()=>false);
+    const crit=feCrit(r2,who,{edge, skill:r2.skills.get('warrior.basic_attack')});
+    assert(crit.sources.includes('heavy_melee'));
+    assert(crit.chance>=0.04);
+    assert.equal(crit.mult,2.2);
+  }
 });

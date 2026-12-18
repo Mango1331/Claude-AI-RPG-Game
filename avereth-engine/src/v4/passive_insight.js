@@ -2,6 +2,7 @@
 // never by the starting class. The normal Forge, limits and decision still apply.
 import { skillOf } from '../content.js';
 import { defeatXp } from '../progression.js';
+import { promotionPp } from '../skills.js';
 import { personalDefeats } from './feats.js';
 
 const bonus = (kind, value) => ({ kind, value });
@@ -29,7 +30,12 @@ export function combatInsight(state, content, enc, evidence) {
     const peers = slain.filter(c => c.fixed.level >= pc.fixed.level);
     const tricks = new Set(skills.flatMap(s => pp.marks?.[s.id] || []));
     const tier = (s) => pc.fixed.actions?.[s.id]?.prof || 1;
-    const practiced = attacks.find(s => tier(s) >= 2);
+    // R2. Count only PP already earned before this victory. A clean win can
+    // demonstrate applied learning before the first formal promotion.
+    const clean = (pp.trial?.start ?? 100) - (pp.trial?.low ?? 100) <= 15;
+    const early = rules.mastery && clean && attacks.find(s =>
+        (state.entities.pc.sheet.skills?.[s.id]?.pp || 0) * 2 >= promotionPp(content, s, state));
+    const practiced = attacks.find(s => tier(s) >= 2) || early;
     const strike = practiced || attacks[0];
     const stat = strike.attack.uses === 'MATK' ? 'MATK' : 'ATK';
     const precision = attacks.some(s => s.tags?.includes('Precision'));
@@ -43,6 +49,7 @@ export function combatInsight(state, content, enc, evidence) {
         const delta = c.fixed.level - pc.fixed.level;
         const standard = defeatXp(c.fixed.level, c.fixed.type, pc.fixed.rank, content, 1, state);
         const dangerous = c.model === 'character' || c.fixed.defeat_xp > 1.15 * standard;
+        if (rules.mastery) return delta >= 6 || (delta >= 4 && dangerous);
         const tested = pp.trial?.foes?.includes(c.id) && pp.trial.start - low >= 25;
         return delta >= (rules.pressure ?? 5) || (delta >= 3 && (dangerous || tested));
     });
@@ -64,17 +71,18 @@ export function combatInsight(state, content, enc, evidence) {
         if (elite) return grant('elite', 'rare', 'personally defeated an elite or boss of at least his level',
             defense ? insight('Mirror Guard', [resist('magical', 10), power('DEF', 4)], contact)
                 : insight('Heart of the Hunt', [bonus('siphon', 6), bonus('refund', 3)]));
-        if (peers.length >= 3) return grant('pack', 'rare', 'personally brought down three or more peers in one fight',
+        if (peers.length >= 3 && (!rules.mastery || gap > 0)) return grant('pack', 'rare', 'personally brought down three or more peers in one fight',
             area ? insight('Reaping Tide', [bonus('refund', 4), power(stat, 3)])
                 : insight('Thread the Needle', [bonus('crit_pp', 10), bonus('refund', 3)]));
         if (challenged) {
             let option;
             if (defense && taken.magical) option = insight('Spellcatcher', [resist('magical', 10), power(stat, 3)]);
             else if (defense && tricks.has('layered')) option = insight('Shield Reversal', [resist('physical', 10), power(stat, 4)], contact);
-            else if (low <= 35) option = insight('Red Reckoning', [bonus('siphon', 6), power(stat, 4)], wounded);
+            else if (!rules.mastery && low <= 35) option = insight('Red Reckoning', [bonus('siphon', 6), power(stat, 4)], wounded);
             else if (area) option = insight('Ashen Harvest', [bonus('refund', 3), power(stat, 3)]);
             else if (precision) option = insight('Cut the Thread', [bonus('crit_pp', 8), bonus('crit_power', 25)]);
             else if (tricks.has('closing')) option = insight('Iron Momentum', [power(stat, 4), bonus('siphon', 5)], contact);
+            else if (low <= 35) option = insight('Red Reckoning', [bonus('siphon', 6), power(stat, 4)], wounded);
             else option = insight('Break the Crown', [bonus('crit_pp', 10), power(stat, 3)]);
             return grant('giant', 'rare', 'personally overcame a foe ' + gap + ' levels above him', option);
         }
@@ -84,14 +92,14 @@ export function combatInsight(state, content, enc, evidence) {
         if (peers.length >= 2 && pair) return grant('pair', 'rare', 'linked ' + pair.map(s => s.name).join(' and ') + ' against several peers',
             insight('Second Cadence', [bonus('refund', 4), bonus('crit_pp', 8)]));
     }
-    // A P2 skill is used again against a worthy target. This is demonstrated
-    // expertise, not a reward for starting with that skill or farming low prey.
+    // The strongest personal result must still be close in level.
     if (!practiced || gap < -2) return null;
     let option;
     if (area) option = insight('Gather the Embers', [bonus('refund', 2)]);
     else if (precision) option = insight('Steady Point', [bonus('crit_pp', 6)]);
     else if (tricks.has('closing')) option = insight('Forward Lean', [power(stat, 2)], contact);
     else if (defense) option = insight('Hold the Line', [power('DEF', 2)], contact);
+    else if (rules.mastery && stat === 'ATK') option = insight('Tempered Edge', [power(stat, 2)]);
     else option = stat === 'MATK' ? insight('Spell Rhythm', [bonus('refund', 2)]) : insight('Measured Edge', [bonus('crit_pp', 6)]);
     return grant('practice', 'ordinary', 'proved his proficiency with ' + practiced.name, option);
 }

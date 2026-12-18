@@ -4,10 +4,15 @@ import { loadEngine } from '../core/engine.mjs';
 import { createAdventurer } from '../core/adventurer.mjs';
 import { spawn } from '../tactics/situation.mjs';
 import { Dice } from '../../../src/rng.js';
-import { attackAction, combatSlot, damagePreview, initEncounter, orderedPhase } from '../../../src/combat.js';
+import { attackAction, characterCombatant, combatSlot, damagePreview, initEncounter, orderedPhase } from '../../../src/combat.js';
 import { validateActionSelection } from '../../../src/action_input.js';
 import { playerTurn } from '../../../src/engine.js';
 import { applyEvent } from '../../../src/state.js';
+import { rollCrit } from '../../../src/lab_combat.js';
+import { mintGear, equipmentEvent } from '../../../src/gear.js';
+import { gearOfferProfile, wornPiece } from '../../../src/v4/items.js';
+import { foldChat, setRec } from '../../../src/host.js';
+import { reconcileRevisions, previousRevision } from '../../../src/v4/revisions.js';
 
 async function setup({ fe = { combat:{} }, cls = 'rogue', kit = 'single', type = 'normal', count = 1, seed = 7, level = 6, anchor = 'goblin' } = {}) {
     const { c } = await loadEngine(fe ? { id:'fe-tests', patches:[{ target:'rules.json:fe', set:fe }] } : null);
@@ -81,4 +86,152 @@ test('FE: fold the events over the pre-turn save and replay the action from a JS
     assert.deepEqual(copy.rng,turn.state.rng);
     assert.deepEqual(copy.entities.pc.sheet,turn.state.entities.pc.sheet);
     assert.equal(JSON.stringify(copy.encounter),JSON.stringify(turn.state.encounter));
+});
+
+test('BAL-III-05: historical double crit peaks and bounded additive FE ambush', async () => {
+    for (const [mult, product, additive] of [[2.25,3.375,2.75], [1.75,2.625,2.25]]) {
+        const old = stack => rollCrit({chance:1, mult, productMult:1.5, ambush:{mode:'product_roll',stack}},new Dice(7,1));
+        assert.equal(old('mult').mult,product);
+        assert.equal(old('add').mult,additive);
+    }
+    const {ctx,state,c,id,attack} = await setup({cls:'warrior',seed:13});
+    const skill = 'warrior.heavy_slash';
+    const preview = damagePreview(ctx.enc,c,id,state,{opening:true}).find(a=>a.skill===skill);
+    assert.equal(preview.exp,1 + 0.06 * (2.4 / 1.5 - 1));
+    const s = attack(skill,{opening:true}).strikes[0];
+    assert.equal(s.crit_roll,4);
+    assert.equal(s.crit.kind,'ambush_double');
+    assert.equal(s.crit.multiplier,2.4);
+    const enemy = await setup({type:'elite'});
+    const opening = attackAction(enemy.ctx,enemy.id,'pc',null,{opening:true}).strikes[0];
+    assert.equal(opening.crit_roll,undefined);
+    assert.equal(opening.crit.multiplier,1.5);
+});
+
+test('FE Twin Fang: a separate d100 per strike, stopping immediately on defeat', async () => {
+    const skill='rogue.twin_fang', config = {fe:{arsenal:{}, combat:{}}, kit:[skill,'rogue.piercing_thrust']};
+    const {ctx,state,c,id,dice,attack} = await setup(config);
+    const preview = damagePreview(ctx.enc,c,id,state).find(a=>a.skill===skill);
+    assert.equal(preview.strikes,2);
+    assert.equal(preview.crit_chance,0.19); // 18 + 1 PER
+    const n = dice.n;
+    const r = attack(skill);
+    assert.equal(dice.n,n+4);
+    assert.deepEqual(r.strikes.map(s=>s.crit_roll),dice.log.slice(-4).filter(d=>d.kind==='d100').map(d=>d.value));
+    const weak = await setup(config);
+    weak.foe.current.hp = 1;
+    const start = weak.dice.n;
+    assert.equal(weak.attack(skill).strikes.length,1);
+    assert.equal(weak.dice.n,start+2);
+});
+
+test('FE skill choices: short-range physical spell, closing strike with temporary magical defence', async () => {
+    const fe = {arsenal:{},combat:{}};
+    const mage = await setup({fe,cls:'mage',kit:['mage.thunderstone','mage.flame_lance']});
+    mage.foe.fixed.mdef += 30;
+    const stone = mage.attack('mage.thunderstone');
+    assert.equal(stone.strikes[0].defense,mage.foe.fixed.def);
+    assert.equal(stone.cost.resource,'mp');
+    assert.equal(mage.attack('mage.flame_lance').strikes[0].defense,mage.foe.fixed.mdef);
+    const fighter = await setup({fe,cls:'warrior',kit:['warrior.stormstep','warrior.guard'],anchor:'spirit'});
+    fighter.attack('warrior.stormstep');
+    fighter.attack('warrior.stormstep');
+    const ward = fighter.pc.current.effects.filter(e=>e.kind==='temp_mdef');
+    assert.equal(ward.length,1);
+    assert.equal(ward[0].expires,'start_of_source_next_turn');
+    const strike = attackAction(fighter.ctx,fighter.id,'pc').strikes[0];
+    assert.equal(strike.defense, fighter.pc.fixed.mdef + ward[0].value);
+});
+
+test('FE gap is symmetric and capped. Only early elites and wounded bosses roll',async()=>{
+    for (const [type,early,late] of [['normal',0,0],['elite',0.08,0],['boss',0,0.11]]) {
+        const {ctx,id,foe,attack}=await setup({type,level:5});
+        assert.equal(attack('rogue.basic_attack').strikes[0].level_gap_pct,-18);
+        for (const [factor,chance] of [[1,early],[0.5,late]]) {
+            foe.current.hp=Math.floor(foe.fixed.max_hp*factor);
+            const s=attackAction(ctx,id,'pc').strikes[0];
+            assert.equal(s.level_gap_pct,18);
+            assert.equal(s.crit?.chance ?? s.crit_chance ?? 0,chance);
+            assert.equal(!!s.crit_roll,!!chance);
+        }
+    }
+    const peer=await setup({level:12});
+    assert.equal(peer.attack('rogue.basic_attack').strikes[0].level_gap_pct,undefined);
+});
+
+test('FE passive effect boundary: barriers, overkill, surrendered targets, one refund per action', async () => {
+    // Intentional combat snapshots for effect boundaries only, not a way of earning these effects.
+    const addEffects = pc => pc.fixed.passive={combat:[{name:'Probe',effects:[
+        {kind:'crit_pp',value:8},{kind:'siphon',value:10},{kind:'refund',value:6}]}]};
+    for (const mode of ['barrier','surrender','kill']) {
+        const {pc,foe,attack}=await setup({fe:{passives:{}},cls:'mage'});
+        addEffects(pc);
+        pc.current.hp-=20;
+        foe.current.hp=10;
+        if(mode==='barrier') foe.current.effects.push({kind:'barrier',hp:100});
+        if(mode==='surrender') foe.current.surrendered=true;
+        const r=attack('mage.flame_lance');
+        assert.equal(r.strikes[0].crit?.chance ?? r.strikes[0].crit_chance,0.08);
+        assert.equal(r.siphon ?? 0,mode==='kill'?1:0);
+        assert.equal(pc.current.hp,pc.fixed.max_hp-20+(r.siphon??0));
+        assert.equal(r.refund?.amount ?? 0,mode==='kill'?6:0);
+        assert.equal(pc.current.mp,r.cost.after+(r.refund?.amount??0));
+    }
+    const group=await setup({fe:{passives:{}},cls:'warrior',kit:'aoe',count:3});
+    addEffects(group.pc);
+    group.pc.current.hp-=20;
+    for(const f of Object.values(group.ctx.enc.combatants)) if(f.side==='hostile') f.current.hp=10;
+    const r=group.attack('warrior.cleave');
+    assert.equal(r.strikes.filter(s=>s.defeated).length,3);
+    assert.equal(r.siphon,3);
+    assert.equal(r.refund.amount,6);
+    assert.equal(group.pc.current.sta,r.cost.after+6);
+});
+
+test('FE revision: editing the preceding message removes the booked attack and its draws. Restoration replays exactly',async()=>{
+    const {state,c,id}=await setup();
+    const text='Piercing thrust';
+    const turn=playerTurn(state,c,text,{intent:{kind:'attack',skill:'rogue.piercing_thrust',target:id},c:true});
+    const chat=[{mes:'A goblin'},{mes:text,is_user:true}];
+    setRec(chat[1],{events:JSON.parse(JSON.stringify(turn.events))});
+    const read=()=>{
+        const f=foldChat(chat,chat.length,{state,index:0});
+        assert.deepEqual(f.failures,[]);
+        return f.state;
+    };
+    reconcileRevisions(chat);
+    assert.ok(read().rng.n>state.rng.n);
+    function edit(mes) {
+        const rev=previousRevision(chat[0]);
+        chat[0].mes=mes;
+        reconcileRevisions(chat,0,rev);
+    }
+    edit('No goblin');
+    assert.deepEqual(read().rng,state.rng);
+    assert.equal(read().encounter,state.encounter);
+    edit('A goblin');
+    assert.deepEqual(read().rng,turn.state.rng);
+    assert.equal(JSON.stringify(read().encounter),JSON.stringify(turn.state.encounter));
+});
+
+test('FE equipment: Quarry Bell on a maul enables a heavy strike, its effect applies only when worn',async()=>{
+    const {ctx,state,c,id,attack}=await setup({cls:'warrior',seed:13,fe:{combat:{},economy:{market:true,maul:true}}});
+    const skill='warrior.basic_attack';
+    const preview=()=>damagePreview(ctx.enc,c,id,state).find(a=>a.skill===skill);
+    assert.equal(preview().crit_chance,undefined);
+    const plain=gearOfferProfile(c,{base:'maul',quality:'superior',rank:'F'});
+    const profile=mintGear(c,state,plain,{kind:'stock',key:'probe',base:'maul',pattern:'fe_hammer'});
+    assert.equal(profile.family,'heavy_melee');
+    const equip=profile=>{
+        const item=wornPiece(profile,{id:'example',name:'Maul'});
+        applyEvent(state,equipmentEvent(state,c,'pc','weapon',item));
+        ctx.enc.combatants.pc=characterCombatant(state,'pc',c,'pc');
+    };
+    equip(plain);
+    assert.equal(preview().exp,1.04);
+    equip(profile);
+    assert.equal(preview().exp,1.048);
+    const hit=attack(skill).strikes[0];
+    assert.equal(hit.crit.multiplier,2.2);
+    assert.ok(hit.crit.sources.includes('Quarry Bell'));
 });

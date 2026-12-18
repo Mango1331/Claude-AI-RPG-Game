@@ -103,3 +103,38 @@ test('F/E active budget shared by class, personal and worn effects, inactive bon
   const probe = { ...effect(7),id:'dyn.passive_probe',name:'Probe',description:'Effect',quality:'ordinary',origin:{kind:'test'},rank:'F' };
   assert.ok(passiveDefErrors(probe,c).some(s=>s.includes('1-6')));
 });
+
+const { c: mastery } = await loadEngine({ id: 'mastery', patches: [{ target:'rules.json:fe', set:{ passives:{ mastery:true } } }] });
+
+test('Mastery keeps ordinary expertise accessible on a clean win without demanding P2 or low HP', () => {
+  const a = createAdventurer(mastery, {cls:'warrior', level:5, kit:'single', prof:1}, {seed:4});
+  for (let i=0; i<2; i++) {
+    won(a,5);
+    assert.deepEqual(develop(a,'balanced').chosen.filter(d=>d.kind==='passive'),[]);
+  }
+  assert.equal(a.pc.skills['warrior.heavy_slash'].prof,1);
+  won(a,5);
+  const learned = develop(a,'balanced').chosen.find(d=>d.kind==='passive');
+  assert.equal(learned?.name,'Tempered Edge');
+  const r = fight(a,{foes:[{anchor:'wolf',level:5}],band:'MEDIUM',opening:'foe'}, {keepRecords:true});
+  assert.ok(r.records.some(x=>x.actor==='pc' && x.passive?.includes('Tempered Edge')));
+});
+
+test('Mastery reserves Rare for demonstrable threats, without rewarding extra wounds', () => {
+  const a = createAdventurer(mastery,{cls:'mage',level:5,kit:'single',prof:1},{seed:4});
+  const probe = (levels, model='creature') => {
+    const defeated = levels.map((_,i)=>'f'+i);
+    const damage = Object.fromEntries(defeated.map(k=>[k,20]));
+    const combatants = {pc:{current:{hp:10}, fixed:{rank:'F',level:5}}};
+    for (const [i,id] of defeated.entries()) combatants[id] = {id,side:'hostile',model,current:{hp:0},fixed:{type:'normal',level:levels[i]}};
+    const enc = { id:'test', combatants, defeated, career:{damage,personal:damage},
+      pp:{used:{'mage.flame_lance':true},offense:{'mage.flame_lance':true},trial:{start:100,low:5,foes:defeated}} };
+    return trialEvidence(a.s,mastery,enc)[0]?.d.evidence.key;
+  };
+  assert.equal(probe([10]),undefined);
+  assert.equal(probe([8],'character'),undefined);
+  assert.equal(probe([9],'character'),'insight:giant');
+  assert.equal(probe([11]),'insight:giant');
+  assert.equal(probe([5,5,5]),undefined);
+  assert.equal(probe([5,5,6]),'insight:pack');
+});

@@ -28,3 +28,12 @@ test('Spell shell changes a real body plan, without respawning it at player leve
   assert.ok(scaleCreature(a,5,'normal',c).mdef > scaleCreature(a,5,'normal',normal).mdef);
   assert.deepEqual(scaleCreature(c.anchors.get('wolf'),5,'normal',c), scaleCreature(c.anchors.get('wolf'),5,'normal',normal));
 });
+test('The sweeping club can threaten SHORT. Its movement, damage and the original encounter remain unchanged.', async () => {
+  const {c} = await loadEngine({id:'sweep', patches:[{target:'rules.json:fe',set:{foes:{reach:true}}}]});
+  const p = (await loadEngine()).c;
+  const spawn = pack => scaleCreature(pack.anchors.get('ogre'),12,'elite',pack);
+  const old = spawn(p), next = spawn(c);
+  assert.equal(old.attack.range,'ENGAGED');
+  assert.equal(next.attack.range,'SHORT');
+  assert.deepEqual({...next,attack:old.attack},old);
+});

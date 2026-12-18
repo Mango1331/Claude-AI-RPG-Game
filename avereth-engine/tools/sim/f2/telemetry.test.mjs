@@ -84,3 +84,21 @@ test('equipped gear keeps the base item, removing just its conditional effect re
     assert.equal(measure().gear[0].possible,0);
   }
 });
+
+test('late E fork keeps the original path untouched and skips missing E checkpoints',async()=>{
+  for (const level of [24,14]) {
+    const input={cls:'mage',level,max_contracts:3,idle_days:0,stop_level:level===14?14:32};
+    const control=await adventureTask.run(input,{c,seed:27});
+    const {trials,trial_start,...r}=await adventureTask.run({...input,trials_from:24,
+      trials:[{id:'one',foes:[{anchor:'spirit',level:24,count:2}]}]},{c,seed:27});
+    assert.deepEqual(r,control);
+    if(level===24){
+      assert.equal(trial_start.level,24);
+      assert.equal(trials[0].loaded.pc_level,24);
+      assert.equal(trials[0].rested.pc_level,24);
+    }else{
+      assert.equal(trial_start,null);
+      assert.equal(trials[0].skipped,'no E checkpoint');
+    }
+  }
+});

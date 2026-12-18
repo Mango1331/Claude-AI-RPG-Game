@@ -83,7 +83,7 @@ export function battleScore(result) {
         if (e.kind==='path') pose=e.via!=null || recipe.pose==='run' ? 'run' : 'walk';
         if (e.kind==='end') pose=recipe.pose;
         if (e.kind==='attack') pose=recipe.fx==='wave' ? 'wave' :
-            ['spark','bolt','flame'].includes(recipe.fx) ? 'cast' : 'attack';
+            ['spark','bolt','flame','stone'].includes(recipe.fx) ? 'cast' : 'attack';
         score.push({e,enter,hits,pose,recipe,duration,contact});
     }
     for(let i=0;i<timeline.length;i++) {

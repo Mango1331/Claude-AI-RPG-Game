@@ -53,7 +53,9 @@ export function roadRealm(s,plan,after){
 function fauna(s,id,row){
     const local=regionalProfiles(row?.id);
     if(!id)return local;
-    const profiles=populationsOf(s,id);
+    // A fixed population at a single work site does not raise the risk of every
+    // road crossing the surrounding district. Its local hunts stay available.
+    const profiles=populationsOf(s,id).filter(p=>!p.site_only);
     if(s.places[id]?.atlas===row?.id)return profiles;
     return [...profiles.filter(p=>!p.regional),
         ...local.filter(p=>!profiles.some(q=>!q.regional && sameSpecies(q.species,p.species)))

@@ -444,7 +444,7 @@ export function huntDangerText(s, q) {
     const levels = q.hunt?.levels || null;
     const pcLevel = s.entities.pc.sheet.level;
     return [levels?.length === 2 ? `Reported levels ${levels[0]}–${levels[1]}` : null,
-        q.hunt?.group ? `Scouts report groups of ${q.hunt.group.join('–')}. The count covers all your fights.`
+        q.hunt?.group ? `Scouts report groups of ${q.hunt.group[0] === q.hunt.group[1] ? q.hunt.group[0] : q.hunt.group.join('–')}. The count covers all your fights.`
             : 'The count covers all your fights. You may face a larger group.',
         levels?.[0] > pcLevel ? `reported minimum exceeds your level ${pcLevel}` : null].filter(Boolean).join(' · ');
 }

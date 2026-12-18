@@ -151,3 +151,52 @@ plans.H_dodge=fight(202216,60,playable,
   [mainRoles[1],mainRoles[4],mainRoles[8],mainRoles[12],heavy[3]].flatMap(row=>[true,false].map(mobile=>({
     ...row,id:row.id+(mobile?'-step':'-hold'),cls:'rogue',kit:kitOptions.duel.rogue,profile_overrides:{tactics:{policy:'tactical',mobile}}
   }))),{},['profile_overrides']);
+
+// Optimization. A population table is a second ordinary content patch, never a PC-dependent transform.
+import fs from 'node:fs';
+const originalRanges=JSON.parse(fs.readFileSync(new URL('./initial-habitats.json',import.meta.url)));
+const atSites=(arm,id,habitats)=>({...arm,id,patches:[arm.patches[0],{target:'monsters.json:f2_habitats',set:habitats}]});
+const habitat=(shade,shell,quill,bell)=>{
+ const a=structuredClone(originalRanges);
+ a['cael-03e'].group=shade;
+ a['cael-03e'].sign='The shadow under the arch moves towards the sun.';
+ a['cael-12e'].group=shell;
+ a['cael-12e'].sign='A broad shell rises through the reeds.';
+ a['vale-03b'].group=quill;
+ a['vale-03b'].sign='Two staffs keep time under the ice shelf.';
+ a['dusk-05c'].group=bell;
+ return a;
+};
+export const groves=habitat([2,2],[1,1],[2,2],[2,2]);
+export const banks=habitat([1,2],[1,2],[2,2],[1,2]);
+export const pathfinder=alter(spur,'Faehrte',{
+ combat:{basicCost:0,basicBase:4,maxMult:2.4},
+ passives:{earlyPct:50,rareGap:6,cadenceLevel:15},economy:{healPct:0.16},
+});
+const o=(id,change={},world=groves)=>atSites(alter(pathfinder,id,change),id,world);
+const center=o('Grove');
+plans.O_bridge={...plans.H_regular,reps:10,variants:[spur]};
+plans.O_world=paths(203301,32,[center,o('Bank',{},banks),o('OldPack',{},originalRanges)],profiles(trials).slice(0,1));
+plans.O_board=paths(203302,32,[center,o('Hunt',{board:{entry:1}}),o('Trail',{board:{pay:'trail'}}),o('OldPay',{board:{pay:'standard'}})],[{id:'early',stop_level:15}]);
+plans.O_growth=paths(203303,16,[center,o('NoStyle',{passives:{styles:0}}),o('Late',{passives:{earlyPct:100}}),o('Rare8',{passives:{rareGap:8}})],
+ [{id:'switch',stop_level:23,build:{passives:'mixed'}}]);
+const combos=[center,o('Cost',{combat:{basicCost:2}}),o('Main',{combat:{guardMinor:false}}),o('Step',{combat:{approach:false}}),o('NoBelt',{belt:false}),o('NoBoth',{combat:{guardMinor:false},belt:false})];
+const locks=[{id:'twins',level:5,npc:'bandit',gap:-1,count:2,band:'SHORT'},mainRoles[6],mainRoles[8],mainRoles[12],
+ {id:'elder',foe:'bear',level:19,gap:-4,type:'elite',opening:'foe',band:'SHORT'}];
+plans.O_action=fight(203304,60,combos,sets(locks,['single','duel','area']),{});
+plans.O_critical={...plans.H_critical,seed_base:203305,
+ cases:plans.H_critical.cases.map(cs=>cs.cls==='rogue'?{...cs,stats:{PER:3,AGI:1,VIT:1}}:cs),
+ variants:[center,o('Limit',{combat:{maxMult:2.1}}),o('Chance',{combat:{cap:45}})]};
+const fount=[center,o('Flat',{economy:{healPct:0}}),o('Deep',{economy:{healPct:0.2}})];
+plans.O_heal={task:'tactics.chain',reps:40,seed_base:203306,workers:4,pair_ignore:['kit','potions'],
+ defaults:{...policy,band:'MEDIUM',opening:'foe',rest:'none'},cases:[routes[1]],grid:{cls:classes,kit:['aoe','single'],potions:[{hp:0},{hp:2}]},variants:fount};
+// Earned loadouts. Compare lesson medium, master access and loss of a familiar starter slot.
+const finish=[trials[0],trials[1],{id:'gate',foes:[{anchor:'bear',level:26,type:'elite'},{anchor:'wolf',level:24}],band:'SHORT',opening:'foe'}];
+function shopping(label,cls){
+ const investment=({plain:'patron',master:'patron',stone:'study',reader:'manual',old:'study',hybrid:'scholar'})[label];
+ const lesson=cls==='mage'?'ward':cls==='warrior'?'bolt':'strike';
+ return {id:label+'-'+cls,label,cls,trials_from:24,trials:finish,market:label==='plain'?'plain':'master',
+   kit:label==='old'?'aoe':kitOptions.area[cls],strategy_overrides:{investment,lesson}};
+}
+plans.O_builds=paths(203307,32,[center],classes.flatMap(c=>['plain','master','stone','reader','old','hybrid'].map(label=>shopping(label,c))),{});
+plans.O_marsh=paths(203308,32,[center,o('Bank',{},banks)],[profiles(trials)[1]]);

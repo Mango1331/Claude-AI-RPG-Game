@@ -23,7 +23,7 @@ function cubic(p0,p1,p2,p3,t){
 
 function projected(d){
     const {source,targets,r,variant:v,fx,strike}=d;
-    const wide=fx==='cleave',heavy=fx==='heavy',swift=['cut','quick','razor','guarded'].includes(fx);
+    const wide=fx==='cleave',heavy=fx==='heavy',swift=['fang','cut','quick','razor','guarded'].includes(fx);
     const dir=source.facing || 1;
     const grip=source.grip || {x:source.x+dir*.42*r,y:source.y};
     const tip=source.tip || grip;

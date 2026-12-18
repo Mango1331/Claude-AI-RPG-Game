@@ -1,6 +1,6 @@
 """Recreate an active, isolated product from A0. Only writes into a new directory."""
 from pathlib import Path
-import json,re,subprocess,sys
+import gzip,json,re,subprocess,sys
 A0='10653b2d6259a4f5f8efd0e5dc161f60a11a3115'
 LAB='9762b0ab85832183b5e9858ae88ba5c685b2045e'
 ROOT=Path(__file__).resolve().parents[4]
@@ -38,6 +38,26 @@ def extract(target,rules,rev='HEAD'):
     # Preserve the A0 formatting outside the new key.
     dst.write_text(dst.read_text().rstrip()[:-1].rstrip()+',\n  "fe": '+json.dumps(rules,indent=2,ensure_ascii=False).replace('\n','\n  ')+'\n}\n')
     assert json.loads(dst.read_text())=={**obj,'fe':rules}
+
+    # Fixture expectations and gallery examples live here only as transfer files.
+    # The experimental checkout must continue to run the historical controls.
+    transfer='avereth-engine/tools/sim/f2/product/'
+    additions=git('ls-tree','-r','--name-only',rev,'--',transfer).decode().splitlines()
+    for entry in additions:
+        data=git('show',rev+':'+entry)
+        if entry.endswith('.patch.gz'):
+            data=gzip.decompress(data)
+            subprocess.run(['git','apply','--whitespace=error','-'],cwd=target/'avereth-engine',input=data,check=True)
+        elif entry.endswith('/frontier_ii.test.js'):
+            (target/'avereth-engine/tests/unit/frontier_ii.test.js').write_bytes(data)
+            manifest=target/'avereth-engine/tests/suite.json'
+            old=manifest.read_text()
+            line='        "tests/unit/content.test.js",'
+            assert old.count(line)==1
+            manifest.write_text(old.replace(line,line+'\n        "tests/unit/frontier_ii.test.js",'))
+    assert (target/'avereth-engine/tests/unit/frontier_ii.test.js').exists()
+    manifest=target/'avereth-engine/manifest.json'
+    manifest.write_text(manifest.read_text().replace('"display_name": "Avereth Engine"', '"display_name": "Avereth Engine · Frontier II (F/E-Test)"'))
     print('A0',A0,'source',git('rev-parse',rev).decode().strip(),'active',dst)
 if __name__=='__main__':
     extract(Path(sys.argv[1]).resolve(),json.loads(Path(sys.argv[2]).read_text()),*sys.argv[3:])

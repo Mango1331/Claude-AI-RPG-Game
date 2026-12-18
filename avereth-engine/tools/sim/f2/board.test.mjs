@@ -166,3 +166,19 @@ test('Track keeps trail pay and E/D rates, rewarding only higher-risk F hunts on
         }
     }
 });
+
+test('A resident pair stays a two-kill obligation. A possible pair is disclosed but pays for one.',async()=>{
+  for (const [range,text,n] of [[[2,2],'groups of 2.',2],[[1,2],'groups of 1–2.',1]]) {
+    const home='loc.glassmere', a=start(full,home);
+    const v=worldView(a.s,full,{branch:home,rank:'Proven'});
+    const pop={...v.populations().find(p=>p.species==='noon shade'),group:range};
+    const offer=v.hunt(pop);
+    assert.ok(offer.frame.why.includes(text));
+    assert.equal(offer.parts[0].qty,n);
+    const events=[];
+    bookOffer(a.s,full,{branch:home,rank:'Proven',day:1},offer,'quest.pair',e=>events.push(e));
+    const q=events.find(e=>e.t==='quest.created').d.quest;
+    assert.deepEqual(q.hunt.group,range);
+    assert.ok(huntDangerText(a.s,q).includes(text));
+  }
+});

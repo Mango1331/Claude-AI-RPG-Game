@@ -1,0 +1,54 @@
+{
+  "cael-03e": {
+    "species": "noon shade",
+    "anchor": "spirit",
+    "levels": [
+      22,
+      25
+    ],
+    "group": [
+      2,
+      3
+    ],
+    "sign": "Two shadows turn towards the sun."
+  },
+  "cael-12e": {
+    "species": "reed bulwark",
+    "anchor": "armored_beast",
+    "levels": [
+      26,
+      29
+    ],
+    "group": [
+      2,
+      3
+    ],
+    "sign": "A row of broad shells breaks the water like stepping stones."
+  },
+  "vale-03b": {
+    "species": "ice quill shaman",
+    "anchor": "goblin_shaman",
+    "levels": [
+      22,
+      25
+    ],
+    "group": [
+      2,
+      3
+    ],
+    "sign": "Three staffs keep time under the ice shelf."
+  },
+  "dusk-05c": {
+    "species": "bell wraith",
+    "anchor": "spirit",
+    "levels": [
+      26,
+      29
+    ],
+    "group": [
+      2,
+      3
+    ],
+    "sign": "The marsh bells answer each other against the wind."
+  }
+}

@@ -285,13 +285,17 @@ function builders(w) {
         /** DEFEAT: qty of a population (default: a third of its largest group, at least one). */
         hunt(pop, { qty = null } = {}) {
             const max = Math.max(1, pop.group?.[1] || 1);
-            const n = Number.isInteger(qty) && qty >= 1 ? Math.min(qty, max) : Math.max(1, Math.round(1 + (max - 1) / 3));
+            // A resident pair is one group hunt. A chance of meeting a pair does
+            // not bind the hunter to tracking a second animal after a lone find.
+            const knownGroup = w.content.rules.fe?.board?.danger && max > 1;
+            const duty = knownGroup && pop.group[0] > 1 ? 2 : 1;
+            const n = Number.isInteger(qty) && qty >= 1 ? Math.min(qty, max) : Math.max(duty, Math.round(1 + (max - 1) / 3));
             const what = n === 1 ? pop.species : plural(pop.species);
-            const pack = w.content.rules.fe?.board?.danger && pop.group?.[0] > 1;
+            const size = knownGroup && (pop.group[0] === max ? max : pop.group.join('–'));
             return offer([{ block: 'DEFEAT', keys: [pop.key], pop, qty: n }], {
                 level: pop.levels[0], qtype: n === 1 ? 'minor' : 'standard', scope: max > 1 ? (n - 1) / (max - 1) : 0,
                 frame: { title: `${titleCase(pop.species)} Hunt at ${pop.site.name}`, client: 'Guild patrol',
-                    why: pack ? `${pop.sign} Scouts report groups of ${pop.group.join('–')}. Defeat ${n} near ${pop.site.name}.`
+                    why: knownGroup ? `${pop.sign ? pop.sign + ' ' : ''}Scouts report groups of ${size}. Defeat ${n} near ${pop.site.name}.`
                         : n === 1 ? `Scouts spotted ${article(pop.species)} ${pop.species} near ${pop.site.name}. Hunt it down to keep the trail safe.`
                         : `Travellers report ${what} near ${pop.site.name}. Defeat ${n} to clear a path through the area.` },
             });

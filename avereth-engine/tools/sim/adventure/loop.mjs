@@ -27,6 +27,7 @@
 // Units: an attempt (one cycle with a job, deaths included), a quest (a Guild contract's id), a turn-in (paid).
 import { town, job, recover, inputsOf, INPUTS, clearScene, sitesOf, boardOffer, payContract } from '../econ/career.mjs';
 import { develop, buildOf } from '../progression/develop.mjs';
+import { travelPlan } from '../../../src/v4/routes.js';
 import { membership } from '../../../src/v4/domain.js';
 import { huntGroupSize } from '../../../src/v4/quarry.js';
 import { populationsOf } from '../../../src/v4/population.js';
@@ -146,6 +147,8 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
   after('registration');
 
   for (let n = 0; n < maxContracts; n++) {
+    // A read-only fork can capture a real return before the next purchases or night.
+    adv.atReturn?.();
     if ((stopLevel && adv.pc.level >= stopLevel) || (maxDays && (adv.minute - minute0) / DAY >= maxDays)) { run.ended = 'limit'; break; }
     if (stopTurnIns && run.contracts.filter((x) => !x.reverted && x.outcome === 'done').length >= stopTurnIns) { run.ended = 'turn-ins'; break; }
     adv.journal.observer = null; // the engine's watch is on only while he holds a catch (watchContracts)
@@ -212,6 +215,9 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     const field = !!play && play.kind !== 'hunt';
     if (field) watchContracts(adv);
     const fieldWork = field && (play.kind === 'catch' ? (a) => catchAt(a, q, catchTries) : (a) => driveAt(a, q, driveTries));
+    // Observe the route actually quoted from here. The board decision has already been made.
+    const dest = pick ? (field ? play.site : q.hunt.at) : lab.site;
+    const planned = travelPlan(adv.s,adv.c,adv.s.scene.at,dest)?.minutes ?? null;
     const res = !pick ? job(adv, model, lab, home, { danger })
       : field
         ? job(adv, model, { fam: `guild:${play.kind}`, level: play.levels?.[1] ?? adv.pc.level, site: play.site, ring: null, work: { max: 0, field: (a) => (fieldResult = fieldWork(a)), until: () => !!fieldResult?.success } }, home, { danger })
@@ -219,7 +225,9 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     clearScene(adv);
     for (const a of res.assumptions || []) run.assumptions.add(a);
     run.effort.attempts++;
-    const row = { n: run.contracts.length + 1, source: pick ? 'guild' : 'lab', kind: play?.kind || 'lab', id: q?.id || `lab.${adv.counters.jobs}`, title: q?.title || `${lab.fam} (lab board)`, rank: q?.rank || null,
+    const route = { dest, planned, outward:res.out?.minutes ?? null, stops:res.out?.halts ?? 0,
+      back:res.back?.minutes ?? null, group:q?.hunt?.group ?? null };
+    const row = { n: run.contracts.length + 1, route, source: pick ? 'guild' : 'lab', kind: play?.kind || 'lab', id: q?.id || `lab.${adv.counters.jobs}`, title: q?.title || `${lab.fam} (lab board)`, rank: q?.rank || null,
       ...(res.field ? { field: res.field } : {}), species: q?.hunt?.species || (field ? q.objectives[0].animal.species : null), window: q?.hunt?.levels || null, need, ...(!pick ? { lab_level: lab.level, lab_fam: lab.fam } : {}), outcome: res.outcome, retry: !!pick?.retry, fights: res.fights.length, avoided: res.avoided || 0,
       ...(res.outcome === 'death' ? { death: res.out?.outcome === 'death' ? { where: 'road out', foes: res.out.foes } : res.back?.outcome === 'death' ? { where: 'road back', foes: res.back.foes } : { where: 'site', foes: res.fights.at(-1)?.foes || [] } } : {}),
       reached: res.reached ?? null, home: res.home ?? null, pc_level_accepted: levelAccepted, pc_level_start: levelStart, pc_level: adv.pc.level, minute: adv.minute - minute0, input: in0 };

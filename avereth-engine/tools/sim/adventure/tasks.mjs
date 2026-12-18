@@ -45,7 +45,7 @@ const nameOf = (x, d) => (typeof x === 'string' ? x : x?.name || d);
 
 const KEYS = new Set(['id', 'pair', 'key', 'label', 'cls', 'level', 'kit', 'gear', 'potions', 'companions', 'build', 'profile', 'profile_overrides', 'strategy', 'strategy_overrides',
   'home', 'death_policy', 'max_contracts', 'stop_level', 'max_days', 'market', 'fallback', 'idle_days', 'retries', 'max_fights', 'avoid_after', 'max_reloads',
-  'danger_behaviour', 'danger_choice', 'encounter', 'stop_turn_ins', 'follow_up', 'trials', 'trace', 'kinds', 'catch_tries', 'drive_tries']);
+  'danger_behaviour', 'danger_choice', 'encounter', 'stop_turn_ins', 'follow_up', 'trials', 'trials_from', 'trace', 'kinds', 'catch_tries', 'drive_tries']);
 const ELSEWHERE = { mode: 'travel.journey (travel modes are not in the adventure loop)', animals: 'travel.journey', agi: 'travel.journey (the AGI pace is not in the adventure loop)',
   base_kph: 'travel.journey', prefer: 'travel.journey', stats: 'the build key (its weights set the stats)', evolution: 'progression (the loop takes the offers as they come)',
   foe: 'tactics.fight', count: 'tactics.fight or encounter', band: 'tactics.fight', opening: 'tactics.fight', danger: 'danger_behaviour',
@@ -55,6 +55,8 @@ export function checkKeys(cs) {
   const f = cs.follow_up;
   if (f?.rest_hours != null && (!Number.isInteger(f.rest_hours) || f.rest_hours < 0)) throw Error('follow_up.rest_hours must be a non-negative integer');
   if (f?.preload && !f.preload.foes?.length || (f?.rest_hours != null || f?.preload) && !f.foes?.length) throw Error('preload and rest require fixed follow_up.foes and preload.foes');
+  if (cs.trials_from != null && (!cs.trials || !Number.isInteger(cs.trials_from) || cs.trials_from<15 || cs.trials_from>29))
+    throw Error('trials_from requires a trial and an E level');
   if (cs.trials != null) {
     if (!Array.isArray(cs.trials) || !cs.trials.length || cs.trials.length > 3 || new Set(cs.trials.map(t=>t.id)).size !== cs.trials.length)
       throw Error('trials must contain one to three distinct trials');
@@ -164,6 +166,10 @@ export const adventureTask = {
     const gold0 = adv.pc.gold;
     const initial = { gold: gold0, level: adv.pc.level, minute: adv.minute };
     adv.loadouts = new WeakMap();
+    let fork = null;
+    if (cs.trials_from) adv.atReturn = () => {
+      if (!fork && adv.pc.level>=cs.trials_from && adv.rank==='E' && adv.pc.hp>0) fork=shadowAdventurer(adv);
+    };
     const r = adventure(adv, model, { strategy: S, home, build, deathPolicy: cs.death_policy || 'reload', maxContracts: cs.max_contracts ?? 20, stopLevel: cs.stop_level ?? 29,
       maxDays: cs.max_days ?? null, market: { master: cs.market === 'master' }, fallback: cs.fallback || 'lab', idleDays: cs.idle_days ?? 1, retries: cs.retries ?? 1, maxFights: cs.max_fights ?? 8,
       avoidAfter: cs.avoid_after === 'never' ? Infinity : cs.avoid_after ?? 2, maxReloads: cs.max_reloads ?? 20, danger, encounter, stopTurnIns: cs.stop_turn_ins ?? null,
@@ -174,7 +180,12 @@ export const adventureTask = {
     const eq = adv.pc.equipment || {}, gear = gearGold(c, adv.pc, adv.s);
     const skillsEnd = Object.fromEntries(Object.entries(adv.pc.skills || {}).map(([id, k]) => [id, k.prof ?? 1]));
     const potionsBetween = adv.counters?.['potions.between'] || 0;
-    const trials = cs.trials?.map(t => ({id:t.id,...(adv.pc.hp <= 0 || r.ended === 'death' ? {skipped:'he is dead'} : finalTrial(adv,t,true))}));
+    const source=cs.trials_from ? fork : adv;
+    const trial_start=fork && {level:fork.pc.level, minute:fork.minute-initial.minute, gold:fork.pc.gold,
+      gear:fork.describe().gear, skills:fork.describe().skills, passives:Object.keys(fork.pc.passives||{}),
+      potions:hpPotions(fork)};
+    const trials = cs.trials?.map(t => ({id:t.id,...(!source ? {skipped:'no E checkpoint'}
+      : source.pc.hp<=0 || (!fork && r.ended==='death') ? {skipped:'he is dead'} : finalTrial(source,t,true))}));
     let follow_up = null;
     if (cs.follow_up) {
       const f = cs.follow_up, [lo, hi] = f.offset || [0, 0];
@@ -191,7 +202,7 @@ export const adventureTask = {
     return {
       label: cs.label || strategy + (market === 'master' ? '+master' : ''), strategy, market, cls: cs.cls, profile: profile.name, party: companions.length, build: nameOf(cs.build, 'balanced'),
       death_policy: cs.death_policy || 'reload', fallback: cs.fallback || 'lab', home, start_gold: gold0,
-      start, end, fe, ...(trials ? {trials} : {}), ...(follow_up ? { follow_up } : {}), by_source: bySource(r.contracts), kit: Array.isArray(cs.kit) ? cs.kit.join('+') : cs.kit || 'aoe', gear_setup: typeof cs.gear === 'object' ? JSON.stringify(cs.gear) : cs.gear || 'starter',
+      start, end, fe, ...(trials ? {trials} : {}), ...(cs.trials_from ? {trial_start} : {}), ...(follow_up ? { follow_up } : {}), by_source: bySource(r.contracts), kit: Array.isArray(cs.kit) ? cs.kit.join('+') : cs.kit || 'aoe', gear_setup: typeof cs.gear === 'object' ? JSON.stringify(cs.gear) : cs.gear || 'starter',
       danger: { foes: 'pulse', ...danger }, encounter: typeof encounter === 'object' ? `fixed ${encounter.fixed}` : encounter, buy: nameOf(cs.strategy, 'sofortkaeufer'), fight_policy: profile.name,
       ended: r.ended, level: r.level, rank: r.rank, guild_rank: r.guild_rank, gold: r.gold, min_gold: r.min_gold, days: r.days, minutes: r.minutes, inputs: r.inputs, inputs_by: r.inputs_by,
       deaths: r.deaths, reloads: r.reloads, lost_inputs: r.lost_inputs,
@@ -206,7 +217,7 @@ export const adventureTask = {
       encounters: r.encounters.map((e) => [e.n, e.where, e.foes.join('+'), e.outcome, e.pc_level, e.reverted ? 1 : 0, e.gap, e.foe_types.filter((t) => t !== 'normal').length, e.potions || 0]), ...(adv.trace ? { fights: r.encounters } : {}),
       board: r.board, promotions: r.promotions, first_promotion_level: r.promotions[0]?.level ?? null, registration_fee: r.registration?.fee ?? null,
       gold_by: r.gold_by, xp_by: r.xp_by, class: r.class, developments: r.developments.length, violations: r.violations, violation_count: r.violations.length,
-      kinds: (cs.kinds || ['hunt']).join('+'), level_at: r.level_at, contract_log: r.contracts.map((x) => ({ n: x.n, id: x.id, source: x.source, kind: x.kind, ...(x.field ? { field: x.field } : {}), title: x.title, species: x.species, window: x.window, need: x.need, done: x.done, outcome: x.outcome, reached: x.reached, home: x.home,
+      kinds: (cs.kinds || ['hunt']).join('+'), level_at: r.level_at, contract_log: r.contracts.map((x) => ({ n: x.n, route:x.route, id: x.id, source: x.source, kind: x.kind, ...(x.field ? { field: x.field } : {}), title: x.title, species: x.species, window: x.window, need: x.need, done: x.done, outcome: x.outcome, reached: x.reached, home: x.home,
         ...(x.death ? { death: x.death } : {}), ...(x.reverted ? { reverted: true } : {}), pay: x.pay ?? 0, xp: x.quest_xp ?? 0, ...(x.pay_gross != null ? { pay_gross: x.pay_gross } : {}), ...(x.xp_gross != null ? { xp_gross: x.xp_gross } : {}),
         // BAL-I-03: his level as he took the contract and as this attempt started; pc_level = after the attempt (as before)
         pc_level_accepted: x.pc_level_accepted ?? null, pc_level_start: x.pc_level_start ?? null, retry: !!x.retry, avoided: x.avoided || 0, ...(x.lab_level != null ? { lab_level: x.lab_level, lab_fam: x.lab_fam } : {}), pc_level: x.pc_level, minutes: x.minutes ?? null })),

@@ -12,8 +12,13 @@ export function fieldTechniques(o) {
             range:{band, extra_band:effects.some(e => e.kind === 'extra_band'), area:null},
             attack:{base, scaling:scale, uses, share:1 / strikes, damage_type:'physical'},
             strikes, effects, effect_text:text,
-            source_text: name + ' [Offensive]\nPhysical · ' + band + ' · ' + amount + ' ' + resource.toUpperCase()
-                + '\n' + strikes + ' × (' + [base, ...scale.map(s => s.stat + ' × ' + s.coef), uses + ' × ' + (1 / strikes)].join(' + ') + ')\n' + text,
+            source_text: [
+                name+' [Offensive]', 'Rank: F', 'Complexity: 1', 'Tags: '+tags.join(', '),
+                'Type: Physical / '+(mage ? 'Projectile' : 'Melee'), 'Base Power: '+base,
+                'Scaling: '+scale.map(s=>s.stat+' × '+s.text).join(' + '),
+                'Uses: '+(strikes>1 ? (100/strikes)+'% of '+uses+' per strike' : uses),
+                'Cost: '+amount+' '+resource.toUpperCase(), 'Range: '+band, 'Effect: '+text,
+            ].join('\n'),
         };
     }
     const ward = o.ward ?? 8;
@@ -57,4 +62,65 @@ export function fieldProfile(skill, rules) {
     } else return skill;
     source_text = source_text.replace(/^Cost: .*$/m,'Cost: '+cost.amount+' '+cost.resource.toUpperCase());
     return {...skill,cost,attack,effects,range,effect_text,source_text};
+}
+
+// Keep the archived Core transcription unchanged. The System indexes the
+// effective rules of this campaign, including the actual starter cards.
+export function fieldRules(content, entry) {
+    const fe = content.rules.fe, r = fe?.combat;
+    if (!fe) return entry;
+    let {text} = entry;
+    if (r && r.crit !== false) {
+        const chance = r.cap ?? 45, ceiling = r.maxMult ?? 2.4;
+        const roll = 'A legal attack connects without a Hit roll. Only a qualifying single-target strike rolls one critical d100 after variance. '
+            + 'Technique or weapon, active equipment and passives can enable it. Chance is capped at '+chance+'%, total damage multiplier at ×'+ceiling+'.';
+        const opening = 'A true Ambush Opening Action guarantees ×1.50 on every strike. '
+            + (r.ambushRoll === false ? 'No additional critical roll on this action.'
+                : 'Eligible character strikes may add only their regular critical bonus up to ×'+ceiling+' total. Hostile ambushes receive no additional roll.');
+        switch (entry.id) {
+            case 'core.2':
+                text = text.replace('Initiative and scales only precise and ranged attacks',
+                    'Initiative, can improve an existing critical chance and scales the raw power of precise and ranged attacks');
+                if (r.resolve) text += '\n\nFor each full 5 WIL above baseline, gain '+r.resolve+' MDEF against magical attacks.';
+                break;
+            case 'core.9':
+                text = text.replace('Attacks roll no Hit and no Crit (Core #10, #11).', roll);
+                break;
+            case 'core.11':
+                text = text.replace('Critical Damage ×1.50, only for the attacks of a true Ambush Opening Action (Core #24).',
+                    'Apply the critical multiplier recorded by the engine (Core #24 for a true ambush).')
+                    .replace('There is no Crit Chance and no Crit roll.',roll)
+                    .replace(/^A Critical Hit happens only .*$/m,opening);
+                if (r.gap ?? 3) text += '\n\nLevel difference changes final damage by '+(r.gap ?? 3)
+                    +'% per level, up for a higher-level attacker and down for a lower-level attacker, up to '+(r.gapCap ?? 6)+' levels.';
+                break;
+            case 'core.27':
+                text = text.replace(/^Only the strikes of a true Ambush .*$/m,roll+' '+opening)
+                    .replace('Ambush Crit x1.5 if eligible','recorded Critical Damage if eligible');
+                break;
+            case 'core.29':
+                text = text.replace('no Hit or Crit roll was made','no Hit roll, and exactly one critical roll per qualifying strike');
+                break;
+        }
+    }
+    if (entry.id==='core.10' && (fe.belt || r?.guardMinor)) {
+        const options = ['an ordinary step'];
+        if (fe.belt) options.push('a restorative item');
+        if (r?.guardMinor) options.push('Guard');
+        text += '\n\nOne major and one minor action per turn. Only one secondary action fits, including '
+            + options.slice(0,-1).join(', ')+' or '+options.at(-1)+'. Flee and sprint take the whole turn.';
+    }
+    if (fe.arsenal) {
+        if (entry.id==='system.12') text = text.replace('six exact starter Skills','available starter Skills');
+        if (entry.id==='content.6.r2') {
+            text = text.replace('pool of six','starter pool');
+            if (fe.economy?.lessons) text = text.replace(/These starter pools are the only prewritten Skills: .*?\(no hidden later catalog, no former class's Skills as a learn list\)\./,
+                'Further skills come from actual lessons and developments offered by the engine.');
+            for (const id of ['warrior.stormstep','mage.thunderstone','rogue.twin_fang']) {
+                const skill = content.skills.get(id);
+                if (skill) text += '\n\n'+skill.source_text;
+            }
+        }
+    }
+    return text===entry.text ? entry : {...entry,text};
 }

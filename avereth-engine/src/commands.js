@@ -211,8 +211,11 @@ export function skillDetails(state, content, arg) {
     if (sk.attack) {
         lines.push(`Base Power ${sk.attack.base} | Scaling ${sk.attack.scaling.map((t) => `${t.stat} ×${t.text ?? t.coef}`).join(' + ')} | Uses ${sk.attack.share === 1 ? '' : `${sk.attack.share * 100}% of `}${sk.attack.uses} | ${sk.attack.damage_type}`);
         const roll = content.rules.fe && feSkillCrit(state, content, sk);
+        const ambush = content.rules.fe && feSkillCrit(state, content, sk, true);
+        const combined = ambush ? ' · '+Math.round(100 * ambush.chance)+'% combined ×'+
+            Number((ambush.productMult + ambush.mult - 1).toFixed(4)) : '';
         const info = content.rules.fe
-            ? ` · ${roll ? Math.round(100 * roll.chance) + '% crit ×' + roll.mult + ' per strike now' : 'no regular crit now'} · true ambush ×${content.rules.crit.multiplier} guaranteed`
+            ? ` · ${roll ? Math.round(100 * roll.chance) + '% crit ×' + roll.mult + ' per strike now' : 'no regular crit now'} · true ambush ×${content.rules.crit.multiplier} guaranteed${combined}`
             : ` (no Hit or Crit roll; only a true Ambush Opening Action crits ×${content.rules.crit.multiplier})`;
         lines.push(`A legal attack always lands${info}${sk.attack.ignores_partial_cover ? ' | ignores Partial Cover' : ''}${sk.strikes > 1 ? ` | ${sk.strikes} strikes (separate damage each)` : ''}`);
         lines.push(`Current Raw Power: ${rawPowerText(sk, effectiveStats(s, content), dv)}${prof.power !== 1 ? ` (×${prof.power} Proficiency on Modified Power)` : ''}`);

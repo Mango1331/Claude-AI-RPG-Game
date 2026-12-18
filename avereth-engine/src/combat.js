@@ -403,14 +403,14 @@ function passiveNow(ctx, c, action) {
     return combatPassive(ctx.content, c, engagedFoe, action);
 }
 
-export function feSkillCrit(state, content, skill) {
+export function feSkillCrit(state, content, skill, opening = false) {
     const enc = state.encounter;
     const pc = enc?.combatants?.pc || characterCombatant(state, 'pc', content, 'pc');
-    const edge = pc.fixed.passive && (enc ? passiveNow({ enc, content }, pc, { skill })
-        : combatPassive(content, pc, () => false, { skill }));
+    const edge = pc.fixed.passive && (enc ? passiveNow({ enc, content }, pc, { skill, opening })
+        : combatPassive(content, pc, () => false, { skill, opening }));
     const buffPowerPct = effectsOf(pc, 'next_attack_buff')
         .filter(b => b.scope !== 'ranged' || skill.range.band !== 'ENGAGED').reduce((n,b) => n + b.power_pct, 0);
-    return feCrit(content, pc, { skill, edge, buffPowerPct, area:!!skill.range.area });
+    return feCrit(content, pc, { skill, edge, buffPowerPct, ambush:opening, area:!!skill.range?.area });
 }
 
 function rangeReaches(listedBand, targetBand) {

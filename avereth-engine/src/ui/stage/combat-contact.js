@@ -28,7 +28,7 @@ export function closeup(b,t,from,targets,shift) {
     if(!from || b.e.band!=='ENGAGED' || targets.length!==1 || targets[0].place.x!==from.place.x)return null;
     const {fx}=b.recipe;
     const bare=from.type==='skeleton' && !from.f.weapon && fx==='strike';
-    if(!bare && !['slash','quick','cut','razor','guarded','heavy','charge','thrust','lunge'].includes(fx))return null;
+    if(!bare && !['storm','fang','slash','quick','cut','razor','guarded','heavy','charge','thrust','lunge'].includes(fx))return null;
     const gap=bare?.58:from.f.weapon==='spear'?1.04:fx==='lunge'?.89:from.f.weapon==='knife'?.67:.83;
     const target=targets[0],x=shift(from),y=shift(target);
     const u=Math.max(0,Math.min(1,t<b.contact ? t/b.contact : 1-(t-b.contact)/Math.min(795,b.duration-b.contact)));

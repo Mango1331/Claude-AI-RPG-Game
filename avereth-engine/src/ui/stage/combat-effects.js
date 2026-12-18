@@ -9,7 +9,7 @@ import { clamp, ease, glow, spare, ink } from './combat-fx-light.js';
 import { charge, barrier, blink, mend } from './combat-fx-magic.js';
 import { defend, steel, footwork } from './combat-fx-steel.js';
 
-const spells = new Set(['spark','bolt','flame','wave']);
+const spells = new Set(['stone','spark','bolt','flame','wave']);
 const defense = new Set(['guard','deflect']);
 const movement = new Set(['run','walk','dodge','sidestep']);
 
@@ -118,7 +118,7 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     const age = (elapsed - contact) / 1000;
     const progress = elapsed / duration;
     const hand = source.crystal || { x: source.x + (source.facing || 1)*source.height*.26, y: source.y - source.height*.16 };
-    const quick = ['quick','cut','razor','guarded','thrust','lunge','fan','dodge','deflect','bow'].includes(fx);
+    const quick = ['fang','quick','cut','razor','guarded','thrust','lunge','fan','dodge','deflect','bow'].includes(fx);
     const colors = element==='arcane' ? ink(fx,'arcane') : ink(element,quick?'steel':'gold');
     const r = Math.min(127, Math.max(29, source.height*.44)) * scale;
     // A single wave has the same outline regardless of interior targets.
@@ -147,7 +147,7 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     else if (movement.has(fx)) footwork(c, data);
     else if (attack) {
         steel(c, data);
-        if (fx === 'charge' && age < .24) footwork(c, data);
+        if ((fx === 'charge' || fx === 'storm') && age < .24) footwork(c, data);
     }
     if (healing) mend(c,source,ink('mend'),age/Math.min(.94,(duration-contact)*.001));
     if (age >= 0) for (const [i,actor] of targets.entries()) {

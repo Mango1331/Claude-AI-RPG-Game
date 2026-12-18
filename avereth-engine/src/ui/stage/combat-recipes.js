@@ -10,6 +10,9 @@ const timing = {
     cleave:   beat(1080,1610,1980,'cleave',1.15),
     quick:    beat(440,730,1390,'quick',.86),
     charge:   beat(660,1060,1710,'heavy',1.1),
+    storm:    beat(845,1280,1810,'heavy',1.09),
+    stone:    beat(1240,1880,1950,'heavy',1.08),
+    fang:     beat(470,810,1300,'quick',.9),
     deflect:  beat(540,820,1420,'deflect'),
     spark:    beat(790,1410,1500,'bolt',.77),
     bolt:     beat(1110,1840,1720,'bolt'),
@@ -39,6 +42,7 @@ const timing = {
 // Unique, authored gestures of the three active pools, not the old class
 // defaults. A class's ordinary physical swing can follow its visible prop.
 const fixed = {
+    'warrior.stormstep':'storm', 'mage.thunderstone':'stone', 'rogue.twin_fang':'fang',
     'warrior.basic_attack':'slash', 'warrior.heavy_slash':'heavy', 'warrior.guard':'guard',
     'warrior.cleave':'cleave', 'warrior.quick_slash':'quick', 'warrior.charge':'charge', 'warrior.deflect':'deflect',
     'mage.basic_attack':'spark', 'mage.arcane_bolt':'bolt', 'mage.arcane_ward':'ward',
@@ -48,8 +52,8 @@ const fixed = {
     'weapon.bow_shot':'bow', 'weapon.strike':'strike', 'weapon.unarmed_blow':'fist',
 };
 const aspects = new Set(['fire','ice','lightning','water','earth','wind','shadow','light','poison','nature','blood','sound']);
-const magic = new Set(['bolt','wave','spark','flame','ward','focus','blink']);
-const projectiles = new Set(['bolt','wave','spark','flame','bow','fan']);
+const magic = new Set(['stone','bolt','wave','spark','flame','ward','focus','blink']);
+const projectiles = new Set(['stone','bolt','wave','spark','flame','bow','fan']);
 const areas = new Set(['wave','cleave','fan']);
 
 // An allowlisted projection of the public, executed skill. No free text
@@ -128,11 +132,11 @@ export function recipeFor(e,actor,hits=[],strike=0,count=1,prior) {
     const [fx,source] = design(e,actor);
     const base = timing[fx], projectile = projectiles.has(fx);
     const composed = source==='composed' ? e.motion : null;
-    const element = composed?.element || (fx==='flame' ? 'fire' : magic.has(fx) ? 'arcane' : 'neutral');
+    const element = composed?.element || (fx==='stone' ? 'earth' : fx==='flame' ? 'fire' : magic.has(fx) ? 'arcane' : 'neutral');
     const scale = Math.min(1.35,base.scale*(composed?.scale || 1));
     const critical = hits.some(h=>h.critical);
     const impact = !hits.length ? null : hits.some(h=>h.absorbed>0) ? 'absorb' : critical ? 'critical' :
-        element==='fire' ? 'burn' : ['heavy','cleave','charge'].includes(fx) ? 'impact' : 'hit';
+        element==='fire' ? 'burn' : ['heavy','cleave','charge','storm','stone'].includes(fx) ? 'impact' : 'hit';
     const charge = magic.has(fx) && base.windup>=900 && !strike ? 'cast' : null;
     // A follow-up springs from the preceding strike. Farther launches take
     // longer to cross the stage, independently of how many targets were hit.
@@ -149,6 +153,8 @@ export function recipeFor(e,actor,hits=[],strike=0,count=1,prior) {
     let variant;
     if(e.kind==='sidestep')variant='duck';
     if(source==='fixed')switch(e.skill){
+        // Each beat corresponds to an actual strike in the receipt. No second cut on an early defeat.
+        case 'rogue.twin_fang':variant=strike ? 'rising':'falling';break;
         case 'mage.arcane_wave':parts.wave='rift';break;
         case 'warrior.cleave':variant='falling';break;
         case 'warrior.deflect':variant='high';break;

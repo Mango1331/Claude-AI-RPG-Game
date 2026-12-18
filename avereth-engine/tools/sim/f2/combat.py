@@ -83,6 +83,11 @@ def load(path):
             if spec!={k:v for k,v in cases[case].items() if k not in ('id','pair')}:
                 raise ValueError(f'Case inputs differ for {key}')
             role=case.split('|')[0]
+            weights=spec.get('stats',{})
+            focus=max(weights,key=weights.get) if isinstance(weights,dict) and weights else '-'
+            mobile=spec.get('profile_overrides',{}).get('tactics',{}).get('mobile')
+            if mobile is not None:role=role.removesuffix('-step' if mobile else '-hold')
+            if focus!='-':role=role.removesuffix('-'+focus)
             suffix='-'+r['cls']+'-'+str(spec.get('label'))
             if role.endswith(suffix): role=role[:-len(suffix)]
             a=r['acts']
@@ -92,7 +97,7 @@ def load(path):
             x={**settings[name],**{k:stable(spec.get(k,'-')) for k in ('label','stats','build','gear','opening','passives')},
                 'rank':r['rank'],'level':str(r['level']),'foe':r['foe'],'band':r['band'],'seed':r['seed'],'pair':r['pair'],
                 'case':case,'arm':name,'role':role,'kit':str(spec.get('label') or stable(spec.get('kit'))),
-                'cls':r['cls'],'rep':r['rep'],'tag':tag,'spec':spec,
+                'cls':r['cls'],'rep':r['rep'],'tag':tag,'spec':spec,'focus':focus,'mobile':stable(mobile),
                 'rounds':r['rounds'],'decisions':r['decisions'],'hp':round(r['hp_share']*100,3),
                 'potions':r['potions'],'mp':r['mp_used'],'sta':r['sta_used'],'hp_used':r['hp_used'],
                 'actions':sum(a.values()),'attacks':sum(st['skills'].values()),'guard':a.get('skill:warrior.guard',0),
@@ -116,7 +121,11 @@ def paired(rows,base,axis,wanted):
         return [(r,None) for r in rows if wanted(r)]
     def match(r):
         if axis=='arm': return r['case'],r['pair'],r['seed'],r['rep']
-        other={k:v for k,v in r['spec'].items() if k not in ('label',axis)}
+        other={k:v for k,v in r['spec'].items() if k not in ('label',axis,'stats' if axis=='focus' else None)}
+        if axis=='mobile':
+            profile=dict(other['profile_overrides'])
+            profile['tactics']={k:v for k,v in profile['tactics'].items() if k!='mobile'}
+            other['profile_overrides']=profile
         return r['arm'],r['pair'],r['seed'],r['rep'],stable(other)
     ref={}
     for r in rows:
@@ -204,7 +213,7 @@ if __name__=='__main__':
     p.add_argument('--by',default='arm')
     p.add_argument('--show',default='main')
     p.add_argument('--where',nargs='*',default=[])
-    p.add_argument('--axis',default='arm',choices=['arm','kit','band','label','opening','gear','stats','passives'])
+    p.add_argument('--axis',default='arm',choices=['arm','focus','mobile','kit','band','label','opening','gear','stats','passives'])
     p.add_argument('--base',help='Reference level. Excluded from output, independent of filters on compared rows.')
     a=p.parse_args()
     cols=[v for k in a.show.split(',') for v in FAMILIES.get(k,k).split(',')]

@@ -2,6 +2,8 @@
 
 Experiment auf [experiment/pulse-ii](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/pulse-ii/avereth-engine). Die Übernahme in A0 steht aus. Vorher sind ein unabhängiger GPT-Gegenreview und die Nutzerentscheidung erforderlich.
 
+**[Zur Abschlusskorrektur nach dem GPT-Gegenreview](#abschlusskorrektur)** · Aktueller Kandidat `75747b714`.
+
 **Abschluss der fünf Etappen** · [Experimentcommit `911d3f874401d8bda50152b0e04a2fee25e195a9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/911d3f874401d8bda50152b0e04a2fee25e195a9) · [Gesamtdiff zu A0](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/6a0d35d2b705cb8bf64d32e1dd5a9a073b46c2f9...911d3f874401d8bda50152b0e04a2fee25e195a9). Version und Modellverträge von .313 bleiben bestehen.
 
 **Direkt zur Sichtung** · [Sieben Reisen durch Avereth](KATALOG.md) · [Originalhinweise und Messwerte](STICHPROBE.md) · [Adventure Simulation Lab](SCHNITTSTELLE.md)
@@ -180,3 +182,20 @@ Eine kurze Korrekturrunde auf `experiment/pulse-ii`, ohne neue Großforschung, n
 Prüfempfehlung für die Korrekturrunde gemäß Testarchitektur 2.0: Filter vorab mit `npm run test:quick -- --list pulse_ii stage_road_pulse stage_routes b278_camp spielerhoheit` verifizieren; die betroffenen Schutztests einmal am Korrekturkandidaten mit `npm run test:quick -- pulse_ii stage_road_pulse stage_routes b278_camp spielerhoheit` ausführen. In dieselbe PULSE-Testdatei wenige mechanische Rot/Grün-Fälle aufnehmen. Das Katalogwerkzeug `node tools/pulse_catalog.mjs` einmal am Abschlussstand, ergänzt um die gezielten Wildnis-/Kenntnisgegenproben. Kein erneuter Release-/ST-Volltest in dieser reinen Korrekturrunde ohne konkreten Regressionsgrund; die bereits erfolgte Vollabnahme wird berücksichtigt. Schlussabnahme der später beauftragten Integration am tatsächlichen Integrationsstand nach Änderungsumfang (einmal, keine doppelten Teilmengen auf gleichem Stand).
 
 Am Ende des Korrekturauftrags Commit und Push auf vorhandenem Experimentbranch, Rückmeldung und knapper Nachtrag hier im Originalbericht. Danach GPT-Gegenreview und gesonderte Integrationsentscheidung. Keine Änderung an A0, keine Änderung am Simulationsbranch in dieser Runde, keine neue Produktversion und keine persönliche Installation. GPT hat für diesen Review ausschließlich die Dokumentation ergänzt, keine Produktimplementierung vorgenommen.
+
+<a name="abschlusskorrektur"></a>
+
+## 7 · Stellungnahme zur Abschlusskorrektur
+
+Alle vier Befunde bestätigt. [Korrekturcommit `75747b714`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/75747b71492bfbd195a2fca62bbd13ec470df666) · [Änderungen seit dem Gegenreview](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/911d3f874401d8bda50152b0e04a2fee25e195a9...75747b71492bfbd195a2fca62bbd13ec470df666). Die Abschnitte 1 bis 6 und die ursprüngliche Stichprobe beziehen sich weiter auf `911d3f874`.
+
+| Befund | Korrektur und Gegenprobe |
+|---|---|
+| GPT-P2-01 | Bei neuen Angreifern bindet die Weltprüfung den Körperbau auch nach dem Neuladen. Bei Seed 23 konnten zuvor zwei Käfer die beiden Schleime ersetzen. Mit den korrigierten Gewichten sind bei Minute 140 zwei Schlangen vorgesehen. Der Kampf ließ sich mit diesen eröffnen, mit Käfern nicht. Seed 667 prüft zusätzlich Schleim gegen Käfer mit gleicher Verhaltensklasse, bekannt und anonym. Die Anzahl bleibt eine Obergrenze. |
+| GPT-P2-02 | Auf Schätzwegen liefert der nähere Endpunkt bis zu 45 Reiseminuten Entfernung die Fauna. Dazwischen kommen im selben Land nur Körperformen infrage, die in mehreren Landschaften belegt und nicht ans Wasser gebunden sind. Im unklaren Grenzabschnitt entfällt diese Annahme. Die vier Wege aus dem Review ergaben unter anderem Schleim, Wolf, Goblin und Greif, jeweils ohne Zwischenort oder Besuch. Für Tithe End und Icefeather wurden gezielt Fortsetzungen nahe dem Ziel geprüft. |
+| GPT-P2-03 | Gelände und Vorkommen gewichten die Gefahr unabhängig vom Besuchsflag. Bei fünf gepaarten Seeds auf Alderwatch → Matwick blieben Zeitfenster, Familie, Körperbau bzw. Banditentyp und Anzahl gleich. Bei Seed 667 war zuvor nur im besuchten Gebiet ein Schleim vorgesehen. |
+| GPT-P2-04 | Die Regie fordert frühe sichtbare Warnzeichen. Liegt der Mindestrang der gebundenen Population über dem des Helden, fordert die Regie ausdrücklich, die Überlegenheit zu zeigen. Beim Eisgreif blieb die Gruppe für Stufe 1 und 40 gleich. Nur die Warnung änderte sich. Bei ungewisser Stärke bleibt der Hinweis auf wahrnehmbare Vorteile. |
+
+**Gezielte Abnahme** · Nach Filterprüfung bestanden 107/107 Tests in acht Dateien mit `npm run test:quick -- pulse_ii stage_road_pulse stage_routes b278_camp spielerhoheit`. Ein Durchlauf von `node tools/pulse_catalog.mjs` zeigte alle [sieben neuen Familien](KATALOG.md#handlung), 45 von insgesamt 51 Familien und 214 verschiedene Regiezeilen in 478 offenen Hauptfenstern (zuvor 44 Familien und 226 Zeilen). Wieder 103 Halte in 504 Reisestarts, davon 83 wegen Gefahr und 20 wegen Hindernissen. Keine neue Vollabnahme oder Modellprobe.
+
+**Stand** · Die [Laborschnittstelle](SCHNITTSTELLE.md) ist beschrieben. A0 und Simulationsbranch blieben unberührt. Abschließender Gegenreview und Nutzerentscheidung stehen aus.

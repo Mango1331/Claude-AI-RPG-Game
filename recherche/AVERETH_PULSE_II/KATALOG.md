@@ -1,8 +1,60 @@
 # Sieben Reisen durch Avereth
 
-[Zum Bericht](README.md) · [Die englischen Originalhinweise der Engine](STICHPROBE.md)
+[Zum Bericht](README.md) · [Originalhinweise der ersten Fassung](STICHPROBE.md)
 
 Für die persönliche Sichtung habe ich die ausgewählten Situationen auf Deutsch ausgestaltet. Der Spielcode liefert Ort, Familie, Variante, gegebenenfalls Gruppe und Halt. Dialoge, kleine Gesten und Sinneseindrücke sind hier meine Lesart. Die Beispiele stammen aus getrennten Versuchen. Die Kennung unter jedem Eintrag nennt **Startminute · Seed** aus `tools/pulse_catalog.mjs --json`. Ein Halt lässt die Reaktion offen. Bei einer Begegnung im Vorbeigehen geht die gebuchte Reise weiter.
+
+<a name="handlung"></a>
+
+## Sieben neue Handlungsmöglichkeiten
+
+Diese Beispiele gehören zum [Korrekturstand `75747b714`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/75747b71492bfbd195a2fca62bbd13ec470df666). Die englischen Hinweise stehen in der Ausgabe von `node tools/pulse_catalog.mjs`, teils bei den einzelnen Ländern. Hilfe, Handel und Streit bleiben freiwillig. Die Engine schreibt weder einen Auftrag noch eine Belohnung fest.
+
+### Ein Stiefel voller Kies
+
+In Crownheart schneidet eine Abenteurerin den Stiefel ihres Gefährten der Länge nach auf. Feiner Kies fällt heraus. Sie hinkt selbst. „Darf ich mal deinen Arm haben?“ Mit dem Kinn deutet sie auf ein Stück Papier, das unter ihrer Tasche hervorragt. „Oder halt mir wenigstens die Karte auf. Bevor noch jemand unter der Treppe durchgeht.“
+
+*Crownheart · 1380 · 93 · `returners`.* Beim Verbinden helfen oder sich die Einsturzstelle zeigen lassen.
+
+### Die Last muss runter
+
+„Schneid den Riemen durch!“ Der Fuhrmann steht am Kopf seiner Ochsen. Eine Steinplatte zieht den Wagen langsam zur Seite. Aus dem Graben kommt eine zweite Stimme. „Warte. Wenn ich hier einen Hebel ansetze, kriegen wir sie wieder hoch.“
+
+*Redhurdle → Blackgate · +50 min · 540 · 1 · `breakdown`.* Die Straße bleibt frei. Im selben Zeitfenster kippt in Caelreth eine Kiste mit Linsen, in Valedorn rutscht der Wagen einer Imkerin vom Wagenheber.
+
+### Wer schaut nach hinten?
+
+In Tithe End schiebt eine Jägerin die Klinge unter den letzten Riemen des gebrochenen Schleppgestells. Ihr Gefährte legt beide Hände unter das erlegte Tier. Dann zieht er sie wieder weg. „Wenn wir beide heben, wer behält dann die Spur im Auge?“
+
+*Tithe End · 1380 · 93 · `haul`.* Die Spur prüfen, Wache halten oder die beiden weiterziehen lassen.
+
+### Ein Ruf zu viel
+
+Zwei Läufer werfen ihre Rucksäcke ins Feld. Einer ringt nach Luft. „Das jagt uns immer noch.“ Die andere schüttelt den Kopf. „Hast du nicht gehört, wie er zwischendurch Luft holen musste? Das war ein Horn.“
+
+*Tithe End · 1180 · 53 · `flight`.* Beide getrennt befragen oder selbst lauschen. Ihre Warnung belegt keinen Verfolger.
+
+### Das lose Ende
+
+In White Tracks zieht ein weißer Hirsch die Schlinge mit jedem Sprung enger. Der Knoten sitzt dicht am Fell. Drei Schritte abseits federt ein dünner Ast im selben Takt. Dort läuft die Leine frei.
+
+*White Tracks · 540 · 61 · `snare`.* Die Leine lässt sich aus Abstand untersuchen. In Icefeather gerät beim selben Seed ein Eisgreif in die Schlinge.
+
+### Zwei Wagen, ein Spielzeug
+
+Eine Wache hält eine kleine hölzerne Gans hoch. Zwei Kutscher erkennen sie sofort. Jeder zeigt auf einen anderen Wagen. Das Kind neben der Wache greift nach der Gans und dreht sie auf den Bauch.
+
+*Crownheart · 540 · 22 · `relief`.* Das Kind zu Wort kommen lassen oder mit den Fahrern klären, was sie wirklich wiedererkannt haben.
+
+### Der zweite Ausgang
+
+Beide Gruppen haben denselben Führer für den Abstieg angeheuert. Beide Hauptleute breiten ihre Karten aus. Der Führer bittet um einen Zeugen. „Ich hab euch beiden denselben Preis genannt. Jetzt zeigt mir doch bitte, wo ihr glaubt, dass ich euch wieder raushole.“
+
+*Crownheart · 1180 · 29 · `rivals`.* Die Karten vergleichen, vermitteln oder sich aus dem Streit heraushalten. Die Karten erschließen keinen Dungeon.
+
+---
+
+Die folgenden zwanzig Beispiele gehören zum ersten Experimentstand `911d3f874`. Ihre Seeds beziehen sich auf die [damalige Stichprobe](STICHPROBE.md).
 
 ## Valedorn Crown
 

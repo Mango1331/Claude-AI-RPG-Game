@@ -1,6 +1,6 @@
 # Auswertung im Adventure Simulation Lab
 
-[Bericht](README.md) · [Produktentscheidung im Experiment](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/911d3f874401d8bda50152b0e04a2fee25e195a9/avereth-engine/src/v4/pulse.js) · [Reisepfad des Labors](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/ba467ed47b737aa06d9a3db2dbd858ce295c1d4d/avereth-engine/tools/sim/travel/journey.mjs)
+[Bericht](README.md) · [Produktentscheidung im Experiment](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/75747b71492bfbd195a2fca62bbd13ec470df666/avereth-engine/src/v4/pulse.js) · [Reisepfad des Labors](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/ba467ed47b737aa06d9a3db2dbd858ce295c1d4d/avereth-engine/tools/sim/travel/journey.mjs)
 
 ## Gemeinsamer Einstieg
 
@@ -29,7 +29,8 @@ Der Aufruf ist eine Prognose. Wie bisher anschließend genau einmal über das Jo
 | `encounter.family, variant, tone` | Stabiler Familienschlüssel, nullbasierter Variantenindex, friedlich / neutral / feindlich als peaceful / neutral / hostile. Ein neutraler blockierter Weg kann anhalten. |
 | `encounter.terrain` | Nur bei einer Geländespur der Schlüssel zur örtlichen Textvariante. Für die geografische Schichtung sonst den Streckenabschnitt aus `roadSection(plan,after)` oder den tatsächlichen Ort lesen. |
 | `encounter.group` | Optional. Bei lebender Fauna count, anchor, species, population und ggf. levels. Für eine Spur nur der Populationsbezug, die Art und ggf. das Zeichen. Bei Banditen npc und count. Keine individuellen IDs, keine erzeugten Kampfteilnehmer. |
-| `encounter.group.anonymous` | Auf unbesuchten Abschnitten bleibt nur ein Körperbau mit Anzahl für die Mechanik. Keine benannte Population, keine Stufen oder Ortsenthüllung. Der Erzähler erhält auch den Körperbau nicht. Die Welt prüft die passende Verhaltensklasse und Zahl. |
+| `encounter.group.anonymous` | Auf unbesuchten Abschnitten und Schätzwegen sind `anchor` und `count` verbindlich für Körperbau und Höchstzahl. Keine benannte Population oder Stufen. Die Welt prüft den Körperbau auch nach dem Neuladen. Der Erzähler erhält eine sichtbare Beschreibung. |
+| `encounter.superior` | Optionaler Warnhinweis bei höherem Mindestrang einer gebundenen Population. Kein Kampfmodifikator. Die Gruppe steht vor diesem Vergleich fest. |
 | `halt, passing, cue, interrupt` | Bestehende Entscheidung über Halt, Vorbeigehen, Hindernis und Rastabbruch. Die alte cue für freie Motive bleibt als Diagnose erhalten. Für die konkrete Situation gilt encounter, falls vorhanden. |
 | `road.checks` | Unveränderte Paare [Minute ab Etappenstart, Grobart oder null]. Auch geschlossene Fenster zählen zum Nenner. |
 | `road.encounters[after]` | Eine Familie je offenem Fenster. Die primäre Familie in d.encounter ist darin bereits enthalten. Keine doppelte Zählung. |
@@ -40,7 +41,7 @@ Der Aufruf ist eine Prognose. Wie bisher anschließend genau einmal über das Jo
 
 ## Spätere Auswertung
 
-1. **Nenner festlegen.** Identischer Startzustand, Seed, Uhrzeit, Wissensstand, Strecke und Fortsetzungsentscheidung je Paar. Für Raten alle erreichten Prüfungen nach Land, Wegart und Tagesphase zählen. `roadSection` bestimmt bei geschlossenen Fenstern das Straßenland. Schätzstrecken ohne belegtes Landesblatt getrennt ausweisen. Nie aus der Hauptbegegnung auf eine ganze Grenzreise schließen.
+1. **Nenner festlegen.** Identischer Startzustand, Seed, Uhrzeit, Wissensstand, Strecke und Fortsetzungsentscheidung je Paar. Für Raten alle erreichten Prüfungen nach Land, Wegart und Tagesphase zählen. `roadSection` bestimmt bei geschlossenen Fenstern das Straßenland. Bei Schätzwegen liefert `roadEvidence(s,plan)(after).land` die gleiche grobe Zuordnung wie bei der Familienwahl. Fälle mit `other` getrennt ausweisen. Die Randzone von höchstens 45 Minuten ist eine Annahme und begründet keinen Ortsbesuch. Nie aus der Hauptbegegnung auf eine ganze Grenzreise schließen.
 2. **Nur bezahlte Zeit zählen.** Pro Etappe die tatsächlich gebuchten Reiseminuten aus Journal und Passage verwenden. Alle Prüfungen nach dieser Grenze verwerfen. Ein früher erzählter Halt kann eine Prognose abschneiden. Bei Fortsetzung neu planen, keine zweite Buchung am alten Rand. Für die Spielauswertung zusätzlich `pulse.outcome`, Ankunft und `time.advanced` lesen.
 3. **Gefahr auswerten.** Nur bei danger die Auswahl mit `group.npc` bzw. `group.anchor`, Anzahl und ggf. Populationsfenster an den bestehenden Situationsaufbau übergeben. Die Stufen aus der bisherigen Gebietsauswahl bzw. dem gebundenen Fenster ableiten. Kein Skalieren am Spieler. Die Laborannahmen für die konkrete Eröffnung, Distanz, Einzellevel und Verzögerung bleiben als solche kenntlich. Falls die Annahme „jede Gefahr wird ausgefochten“ verwendet wird, gesondert kennzeichnen. Gefahrenquote, Haltquote und Kampfquote getrennt ausweisen.
 4. **Folgen dem Spielzustand entnehmen.** Geplante und verbuchte Wegminuten, Kampf, Rast und Hindernisse nach `minutes_by_cause` auseinanderhalten. Bei Ankunft die verstrichene Gesamtzeit mit der Planzeit vergleichen. Umkehr, Abbruch, Tod und verspätete Ankunft separat erfassen. Gold, Tränke, HP, MP, STA, XP, Gruppenanteile und Fristfolgen aus den bestehenden Zuständen vor und nach dem Abschnitt vergleichen. Der Familienwurf selbst kostet nichts.

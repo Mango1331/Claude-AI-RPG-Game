@@ -50,7 +50,7 @@ test('G2: the step and the strike from the HUD are booked by the engine, no mode
     assert.notEqual(band, 'MEDIUM', 'he stepped closer');
 });
 
-test('G2: a person in town (no fight) gains no attack by this; only the existing targets may be approached', () => {
+test('G2: before the fight the step keeps an optional target and adds no fight stance (same lynx fixture; no separate town case)', () => {
     const { state } = lynx();
     const a = availableActions(state, content);
     for (const x of a.actions.filter((x) => x.kind === 'move')) assert.equal(x.optionalTarget, true);

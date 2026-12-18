@@ -55,10 +55,39 @@ test('G1: a search at a landmark uses the same work level (distance and danger, 
     assert.ok(search.every((x) => x.o.level < 12), search.map((x) => x.o.level).join(','));
 });
 
-test('G1: the work level stays inside the rank (a Proven board keeps its non-fight work)', () => {
-    const proven = board('Proven');
+// GPT-K307-01: the Proven floor must not turn simple F work into well-paid E work. Alderwatch (seed 7) has both:
+// harmless searches near the town and convoy/road work in areas whose animals are themselves E (danger ≥ 15).
+const ALDERWATCH = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Alderwatch, Caelreth`';
+const a = await campaign(content, { seed: 7, greeting: ALDERWATCH });
+const as = a.state();
+const abranch = Object.values(as.places).find((p) => p.name === 'Alderwatch').id;
+const offersOf = (rank) => {
+    const w = worldView(as, content, { branch: abranch, rank, day: today(as) });
+    return { w, all: FAMILIES.flatMap((f) => f.offers(w).map((o) => ({ family: f.id, o, why: offerWhy(w, o, new Set()) }))) };
+};
+
+test('G1/K307-01: an F search stays F work, an E area makes E work (one region, two boards)', () => {
     const [lo, hi] = content.rules.guild.rank_levels.Proven;
-    const work = proven.rows.filter((x) => ['interrupt', 'open', 'escort', 'rescue', 'recover'].includes(x.family));
-    for (const x of work) assert.ok(x.o.level >= lo && x.o.level <= hi, `${x.family} ${x.o.level}`);
-    assert.ok(work.length, 'Proven non-fight work is on offer');
+    const work = ['interrupt', 'open', 'escort', 'rescue', 'recover', 'reach'];
+    const proven = offersOf('Proven'), novice = offersOf('Novice');
+    const rows = proven.all.filter((x) => work.includes(x.family));
+    // the floor no longer lifts a harmless search: it keeps its own level and is not Proven work
+    const harmless = rows.filter((x) => proven.w.dangerAt(x.o.parts[0].site) < lo);
+    assert.ok(harmless.length, 'F searches near Alderwatch exist');
+    for (const x of harmless) {
+        assert.ok(x.o.level < lo, `${x.family} ${x.o.frame.title}: L${x.o.level}`);
+        assert.match(x.why, /is not Proven work/);
+    }
+    const harmlessSearch = harmless.find((x) => x.family === 'recover' && proven.w.dangerAt(x.o.parts[0].site) === 1);
+    assert.ok(harmlessSearch, 'a search in a harmless area');
+    // the same search on the Novice board: F level, F pay (not 380 gold for a lost seal)
+    const same = novice.all.find((x) => x.o.frame.title === harmlessSearch.o.frame.title);
+    assert.ok(same && !same.why && same.o.level < 10 && contractReward(content, same.o, as).pay_gold < 150);
+    // real E work: an area whose animals are E gives the work an E level, inside the band
+    const eWork = rows.filter((x) => !x.why);
+    assert.ok(eWork.length, 'Proven non-fight work is on offer');
+    for (const x of eWork) {
+        assert.ok(proven.w.dangerAt(x.o.parts[0].site) >= lo, `${x.family} ${x.o.frame.title}`);
+        assert.ok(x.o.level >= lo && x.o.level <= hi, `${x.family} ${x.o.level}`);
+    }
 });

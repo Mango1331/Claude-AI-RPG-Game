@@ -152,3 +152,24 @@ Nebenwirkung: Einige kampffreie Aufträge in ruhigen Gebieten sinken um eine Stu
 - Abschließend `npm run test:quick` (22 Dateien): OK. Die 2 registrierten bekannten Fehler (`living_world` Scarp Hold, `quest_families` Fußweg 15 Minuten) gehören nicht zu diesem Auftrag.
 - **Abweichung:** `test:quick` lief zweimal. Der erste Lauf meldete in `tests/unit/content.test.js` `$.guild.reward: unexpected property "work"`, weil das Regelschema fehlte. Nach dem Schemanachtrag (`400ebc58`) lief er einmal vollständig grün durch.
 - Keine `test:release`, keine Batch- oder Replaykorpora, keine Altfehleraufarbeitung, keine Providerkosten.
+
+## Nachtrag nach GPT-Gegenreview der Korrekturen (18.12.2026)
+
+Grundlage: `main: testrun_10b/openrouter-naturtest-307k-vorbereitung/GPT_GEGENREVIEW.md`. G2 und G4 sind dort angenommen.
+
+**GPT-K307-01 · G1 Rangeignung, korrigiert:**
+- Problem: `workLevel` hob jede kampffreie Arbeit auf die Untergrenze des gewählten Rangs. Eine harmlose Suche (Gefahr 1) wurde dadurch auf dem Proven-Brett zum E-Auftrag L15 (380 Gold), statt wie vor G1 als ungeeignet herauszufallen.
+- Korrektur: Die Untergrenze greift jetzt nur, wenn das Gebiet selbst so gefährlich ist (`dangerAt ≥` Untergrenze). Sonst behält die Arbeit ihre eigene Stufe, und `offerWhy` hält sie wie zuvor vom höheren Brett fern. Die Obergrenze des Rangs bleibt.
+- Wirkung:
+  - Auf dem Novice-Brett ändert sich nichts, weil die Untergrenze dort 1 ist.
+  - Proven bei Alderwatch (Seed 7): Konvoi-, Weg-, Rettungs- und Suchaufträge in E-Gebieten (Gefahr 15) bleiben L15 mit 380–400 Gold. Die harmlosen Suchen bei der Stadt (L1–8) sind nicht mehr auf dem Proven-Brett, sondern nur noch auf dem Novice-Brett mit F-Vergütung.
+  - Glassmere hat bei diesem Seed keine kampffreie E-Arbeit mehr; dort gibt es kein E-Gebiet in Reichweite.
+- Test `g1_work_reward.test.js`, Fall 4 neu als F/E-Gegenfall in derselben Region:
+  - Rot auf dem vorigen Stand (`400ebc58`), mit der Korrektur 4/4 grün.
+  - Wie beauftragt keine weitere Suite.
+
+**G2 Nichtblocker, mitgenommen, da ohne Umbau möglich:**
+- `reachHint` gibt die Annäherungsstufe (`both`/`only`) jetzt strukturiert aus der Vorschau `approach_only` zurück, statt den eigenen Hinweistext zu durchsuchen.
+- Der Testfall „a person in town“ heißt jetzt ehrlich nach dem, was er prüft: derselbe Luchs, optionales Ziel beim Schritt, keine Kampfhaltung vor dem Kampf. Ein Stadtfall ist damit nicht geprüft.
+- `g2_approach_entry.test.js` grün. Die Testdateien mit Bezug auf Annäherungshinweis und Bühnenknopf sind grün bis auf die 2 registrierten Altfehler.
+- Kein neuer Browserlauf.

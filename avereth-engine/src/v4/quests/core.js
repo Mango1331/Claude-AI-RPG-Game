@@ -180,14 +180,17 @@ export function worldView(s, content, { branch, rank, day = today(s) }) {
         },
         /**
          * G1 (.305 counter-review): the quest level of work at a site without a fight (a delivery, an escort, a feature, a
-         * search). The area's danger counts by a share and the distance by its ring (rules guild.reward.work), inside the
-         * rank's band. A fight with the area's animals keeps their own level (the builders that fight, field.js).
+         * search). The area's danger counts by a share and the distance by its ring (rules guild.reward.work), at most the
+         * rank's top. A fight with the area's animals keeps their own level (the builders that fight, field.js).
+         * GPT-K307-01: the rank's floor lifts the work only where the area itself is that dangerous (an E area makes E
+         * work); a harmless search stays at its own level, and offerWhy keeps it off a higher rank's board.
          */
         workLevel(site) {
             const r = content.rules.guild.reward?.work || {};
             const [lo, hi] = content.rules.guild.rank_levels[rank] || [1, 14];
-            const level = Math.round(w.dangerAt(site) * (r.danger_share ?? 1)) + (r.per_ring ?? 0) * (site.ring || 0);
-            return Math.min(hi, Math.max(lo, 1, level));
+            const danger = w.dangerAt(site);
+            const level = Math.max(1, Math.round(danger * (r.danger_share ?? 1)) + (r.per_ring ?? 0) * (site.ring || 0));
+            return Math.min(hi, danger >= lo ? Math.max(lo, level) : level);
         },
     };
     Object.assign(w, builders(w));

@@ -6,13 +6,17 @@
 //             consumes only the windows of the minutes actually travelled (bookRoadWindows)
 //   time      travelTimeEvents for the minutes actually travelled (MP/STA regeneration of the travellers, no HP);
 //             at a halt with the passage (passageAt), so continuing and turning back use the engine's own rest of the way
-//   halt      danger → fight() on the play path; obstacle → a delay (lab assumption); then the profile decides:
+//   halt      danger → fight() on the play path against PULSE II's group; obstacle → a delay (lab assumption); then the profile decides:
 //             rest (recoveryEvents), go on, or turn back (after a flight, or low HP without a potion)
 //   arrival   arrivalEvents (the move, his company), then the travel time
-// Nothing is refilled. The foes of a danger halt are the story's choice in the product: here a labelled table
-// (DANGER), their level by the content rule monsters.json level_selection. Every result lists its lab assumptions.
+// Nothing is refilled. The foes of a danger halt are PULSE II's choice (d.encounter.group: NPC type or body plan, count,
+// population), their levels the world's (pulseSituation). Every result lists its lab assumptions.
 import { travelPlan, passageAt } from '../../../src/v4/routes.js';
 import { roadPulse } from '../../../src/v4/pulse.js';
+import { fitsDanger } from '../../../src/v4/pulse_encounter.js';
+import { roadRealm } from '../../../src/v4/road_exposure.js';
+import { realmOf } from '../../../src/v4/domain.js';
+import { isArea } from '../../../src/v4/population.js';
 import { travelTimeEvents, arrivalEvents } from '../../../src/v4/arrival.js';
 import { effectiveStats } from '../../../src/passives.js';
 import { deriveCharacter } from '../../../src/derived.js';
@@ -22,12 +26,6 @@ import { resolve } from './profiles.mjs';
 import { fight } from '../tactics/fight.mjs';
 import { restUntil } from '../tactics/chain.mjs';
 
-/** Lab table: what a danger on a way of this kind is (equal weights), and the content's level context for it. */
-export const DANGER = Object.freeze({
-  road: { context: 'settled', foes: [{ anchor: 'wolf', count: [1, 2] }, { npc: 'bandit', count: [1, 2] }] },
-  overland: { context: 'wilderness', foes: [{ anchor: 'wolf', count: [1, 3] }, { anchor: 'boar', count: [1, 2] }, { npc: 'bandit', count: [1, 2] }] },
-  wild: { context: 'wilderness', foes: [{ anchor: 'wolf', count: [2, 3] }, { anchor: 'boar', count: [1, 2] }, { anchor: 'goblin', count: [2, 3] }] },
-});
 const mapped = (plan) => plan && plan.legs.some((l) => ['road', 'wild', 'overland'].includes(l.kind));
 
 /** A fixed start (setup, no time): he and his company stand at `place` (known as a report would make it known). */
@@ -58,26 +56,56 @@ export function plannerOf(adv, { prefer = 'fast', travel = null } = {}) {
   return { lab: true, profile: { mode: profile.mode, multiplier: Math.round(profile.multiplier * 1000) / 1000, agi }, plan: (from, to) => engine.travelPlan(adv.s, c, from, to, { prefer }) };
 }
 
-function dangerSituation(adv, site, danger, tag) {
-  const rng = adv.streams.get('travel.danger');
-  const row = (danger.table || DANGER)[site.type] || (danger.table || DANGER).overland;
-  const g = rng.pick(row.foes);
-  let level;
-  if (danger.level === 'pc') level = Math.max(1, adv.pc.level + rng.int(...(danger.offset || [-2, 1])));
-  else {
-    const sel = adv.c.monsters.level_selection.find((x) => x.context === (danger.context || row.context));
-    level = rng.int(sel.min, sel.max);
+/**
+ * The danger's foes as PULSE II chose them (pulse_encounter.js regionalEncounter → d.encounter.group): the NPC type or
+ * the body plan, the count, and for a known span the species of its population; no lab table, no scaling to him. Their
+ * level is the world's for a new foe (level null: materialise draws the population's window, else the area's, else the
+ * content rule; a person: 'encounter', the world's level at an open danger). Lab assumptions, marked: the whole group
+ * (count is the product's upper bound) attacks (pulse-group-full) and he fights it (danger-fought); an anonymous group
+ * (unvisited span) gets a species word of its body plan (pulse-anonymous); opening and distance (road-opening).
+ */
+export function pulseSituation(encounter, danger, tag) {
+  const g = encounter?.group;
+  if (!g || !g.count || !(g.npc || g.anchor)) return null;
+  const foe = g.npc ? { npc: g.npc, level: 'encounter' } : { anchor: g.anchor, ...(g.anonymous || !g.species ? {} : { species: g.species }), level: null };
+  return { tag, foes: [{ ...foe, count: g.count }], band: danger.band || 'MEDIUM', ...(danger.opening !== null ? { opening: danger.opening || 'foe' } : {}), ...(danger.behaviour ? { behaviour: danger.behaviour } : {}) };
+}
+
+/**
+ * Where PULSE's halt stops him: the product's choice in world.js bookOnTheWay for a PULSE halt (inside applyWorld, not
+ * exported; mirrored here, test-guarded): the road's known area at the stop (d.road.site.at) where it lies in the land
+ * of the road there (roadRealm), else that land's realm where it is not the one he set out in, else his realm's road.
+ * The world's take-over of a foe reads its habitat there (population.js), the continuation its passage (routes.js).
+ * null: he stays where he is (no open place out on the land).
+ */
+export function haltPlace(s, d, plan, start, dest, minutes) {
+  const land = roadRealm(s, plan, minutes), realm = land || realmOf(s, start), site = d.road?.site?.at;
+  const road = site && isArea(s, site) && site !== dest && (!land || realmOf(s, site) === land) ? site
+    : land && land !== realmOf(s, start) ? land : realm;
+  return road && road !== dest && ['realm', 'region', 'wilderness'].includes(s.places[road]?.kind) ? road : null;
+}
+
+/** What PULSE II chose for the halt (no prose): land, family, tone and the group. */
+const encounterOf = (e) => (e ? { land: e.land, family: e.family, tone: e.tone, ...(e.superior ? { superior: true } : {}), group: e.group || null } : null);
+
+/** The foes he met against the group: each admitted by the world's rule, as many as the group, the population's window. */
+function matchOf(adv, encounter, r) {
+  const admitted = new Set(), g = encounter.group, refused = [];
+  for (const f of r.foes) {
+    const e = adv.s.entities[f.id];
+    if (e && fitsDanger(adv.s, encounter, e, admitted)) admitted.add(f.id); else refused.push(f.id);
   }
-  const count = rng.int(g.count[0], g.count[1]);
-  return { tag, foes: [{ ...(g.npc ? { npc: g.npc } : { anchor: g.anchor }), level, count }], band: danger.band || 'MEDIUM', ...(danger.opening !== null ? { opening: danger.opening || 'foe' } : {}), ...(danger.behaviour ? { behaviour: danger.behaviour } : {}) };
+  const window = g.levels || null;
+  const outside = window ? r.foes.filter((f) => f.level < window[0] || f.level > window[1]).length : 0;
+  return { count: r.foes.length, group: g.count, admitted: admitted.size, refused, ...(window ? { window, outside } : {}), ok: !refused.length && r.foes.length === g.count && !outside };
 }
 
 const share = (adv) => adv.pc.hp / deriveCharacter(adv.pc, adv.c).maxHp;
 const hpPotions = (adv) => Object.values(adv.s.objects || {}).filter((o) => o.holder?.entity === 'pc' && /healing/i.test(o.name || '')).reduce((n, o) => n + (o.qty ?? 1), 0);
 
 /**
- * opts: {to, prefer, travel: {mode, animals, agi, baseKph} (lab), danger: {level: 'content'|'pc', context, offset, band,
- * opening, behaviour, table}, obstacleMinutes (lab, default 30), deadlineMinute, maxHalts (6), know (place ids to report)}.
+ * opts: {to, prefer, travel: {mode, animals, agi, baseKph} (lab), danger: {band, opening, behaviour} (the situation's
+ * lab assumptions; the foes are PULSE II's), obstacleMinutes (lab, default 30), deadlineMinute, maxHalts (6), know (place ids to report)}.
  */
 export function journey(adv, { to, prefer = 'fast', travel = null, danger = {}, obstacleMinutes = 30, deadlineMinute = null, maxHalts = 6, know: reported = [] } = {}) {
   const c = adv.c, from = adv.s.scene.at, minute0 = adv.minute, n0 = adv.journal.entries.length;
@@ -109,17 +137,26 @@ export function journey(adv, { to, prefer = 'fast', travel = null, danger = {}, 
       outcome = turned ? 'returned' : 'arrived';
       break;
     }
-    // the halt: the way up to it is travelled and booked with its passage (the rest of the way stays the engine's)
+    // the halt: he stands where the product stops him on the road (haltPlace: the road's area, else the realm's road),
+    // then the way up to it is travelled and booked with its passage from there (the rest of the way stays the engine's)
+    const stop = haltPlace(adv.s, d, p, at, dest, minutes);
+    if (stop) adv.journal.book([...arrivalEvents(adv.s, c, { to: stop, party: company }), { t: 'scene.moved', d: { place: `On the way to ${adv.s.places[dest]?.name || dest}` } }], { module: 'travel', cause: 'halt-place' });
     const ev = travelTimeEvents(adv.s, c, minutes, ['pc', ...company]);
-    for (const e of ev) if (e.t === 'time.advanced') e.d.passage = passageAt(p, at, minutes);
+    for (const e of ev) if (e.t === 'time.advanced') e.d.passage = passageAt(p, adv.s.scene.at, minutes);
     adv.journal.book(ev, { module: 'travel', cause: 'travel' });
-    const halt = { after: minutes, kind: d.kind, minute: adv.minute };
+    const halt = { after: minutes, kind: d.kind, minute: adv.minute, at: adv.s.scene.at };
     halts.push(halt);
-    if (d.kind === 'danger') {
-      assumptions.add('road-foes');
-      const sit = dangerSituation(adv, d.road.site, danger, `j${jn}.h${k}`);
+    if (d.kind === 'danger') halt.encounter = encounterOf(d.encounter);
+    const sit = d.kind === 'danger' ? pulseSituation(d.encounter, danger, `j${jn}.h${k}`) : null;
+    if (d.kind === 'danger' && !sit) {
+      // no group of PULSE II (none in .314's danger families; a forced or Dungeon danger): a halt without a fight, marked
+      assumptions.add('danger-without-group');
+    } else if (d.kind === 'danger') {
+      for (const x of ['pulse-group-full', 'danger-fought', 'road-opening', ...(d.encounter.group.anonymous ? ['pulse-anonymous'] : [])]) assumptions.add(x);
       // adv.trace: a replay's decision records of every fight (cli.mjs replay); none in a series
       const r = fight(adv, sit, { path: 'play', trace: adv.trace || 'none' });
+      // the check of the simulated foes against PULSE II's group, by the world's own rule (pulse_encounter.js fitsDanger)
+      halt.match = matchOf(adv, d.encounter, r);
       halt.fight = { outcome: r.outcome, foes: r.foes.map((f) => `${f.anchor || f.npc}@${f.level}`), pc_level: r.pc_level, foe_levels: r.foes.map((f) => f.level), foe_types: r.foes.map((f) => f.type || 'normal'), rounds: r.rounds, decisions: r.decisions, xp: r.xp.pc || 0, potions: r.items_used, hp_after: r.after.hp, ...(r.returned ? { returned: r.returned } : {}), ...(r.trace ? { executed: r.executed, trace: r.trace } : {}) };
       if (r.outcome === 'death') { outcome = 'death'; break; }
       if (r.outcome === 'unfinished') { outcome = 'stuck'; break; }

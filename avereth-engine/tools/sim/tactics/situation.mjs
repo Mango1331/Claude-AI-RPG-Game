@@ -10,11 +10,15 @@
 //
 // situation = {tag, band='MEDIUM', opening='pc'|'foe', foes: [{anchor, species?, level, count=1, type='normal', band?} |
 //              {npc: template, cls?, level, count=1, band?}]}
-// level: a number, [lo, hi] (drawn by the situation's lab stream), or null (the engine draws it as materialise does).
+// level: a number, [lo, hi] (drawn by the situation's lab stream), or null (the engine draws it as materialise does:
+// a creature's population window, else its area's, else the content rule); for a person 'encounter': the level the world
+// sets for a new hostile person at an open PULSE danger (world.js: npcgen.js encounterHumanLevel on the area's levels).
 // species: the narrator's word for them (e.g. a contract's "slate crow" on the body plan raptor); default a word that maps back.
 import { applyWorld } from '../../../src/v4/world.js';
 import { materialise } from '../../../src/engine.js';
-import { speciesAnchor } from '../../../src/content.js';
+import { speciesAnchor, npcTemplate } from '../../../src/content.js';
+import { encounterHumanLevel } from '../../../src/npcgen.js';
+import { encounterArea } from '../../../src/v4/domain.js';
 import { Dice } from '../../../src/rng.js';
 import { seedOf } from '../core/rng.mjs';
 
@@ -49,7 +53,7 @@ export function spawn(adv, situation) {
   for (const [k, g] of (situation.foes || []).entries()) {
     const n = g.count ?? 1;
     const band = g.band || situation.band || 'MEDIUM';
-    const levels = Array.from({ length: n }, () => (Array.isArray(g.level) ? lab.int(g.level[0], g.level[1]) : g.level ?? null));
+    const levels = Array.from({ length: n }, () => (Array.isArray(g.level) ? lab.int(g.level[0], g.level[1]) : g.level === 'encounter' ? null : g.level ?? null));
     let made, back = [];
     if (g.npc) {
       made = [];
@@ -59,6 +63,8 @@ export function spawn(adv, situation) {
         const id = (w.events || []).find((e) => e.t === 'entity.created')?.d.entity.id;
         if (!id) throw Error(`npc ${g.npc} not created: ${JSON.stringify(w.rejected || []).slice(0, 200)}`);
         made.push(id);
+        // the world's level for a new hostile person at an open PULSE danger (world.js), with the world's own key
+        if (g.level === 'encounter') levels[i] = encounterHumanLevel(npcTemplate(c, 2, g.npc), encounterArea(adv.s, adv.s.scene.at)?.encounter_levels, `${adv.s.rng.seed}|${adv.s.scene.at}|${id}`);
       }
       adv.journal.book(made.flatMap((id, j) => [
         { t: 'entity.updated', d: { id, set: { template: g.npc, group: mainGroup ||= `grp.${tag}`, ...(g.cls ? { class: g.cls } : {}), ...(levels[j] ? { level: levels[j] } : {}) } } },

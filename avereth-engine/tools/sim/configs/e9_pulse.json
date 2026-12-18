@@ -1,0 +1,7 @@
+{
+  "_note": ".314 · PULSE II in the shared adventure: travel from Glassmere, the road's dangers as PULSE II chooses them (regional families, body plan or bandits, count, population; the world's levels), the fight, Guild hunts, live captures and drive-offs, turn-in. Three classes, three repetitions; a function proof, no balance series. The report's road line counts the danger fights and how many matched PULSE's group by the world's own rule.",
+  "task": "adventure.run",
+  "reps": 3,
+  "defaults": { "level": 1, "potions": { "hp": 1 }, "max_contracts": 12, "stop_level": 15, "death_policy": "reload", "strategy": "sofortkaeufer", "kinds": ["hunt", "catch", "drive"] },
+  "grid": { "cls": ["warrior", "mage", "rogue"] }
+}

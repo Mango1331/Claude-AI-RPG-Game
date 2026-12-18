@@ -1,8 +1,9 @@
 // Runner task of the travel module (Etappe 3): travel.journey, one journey per case repetition on a fresh adventurer.
 // Case keys: the adventurer (cls, level, kit, stats, gear, potions, companions), profile; from (start place, set up
 // without time), to, prefer ('fast'|'sheltered'); lab variants: mode ('foot'|'horse'|'coach'|'deer'|'beast'|'magic'),
-// animals, agi (true: the group's effective AGI sets the walking pace), base_kph; danger_level ('content'|'pc'),
-// danger_offset, danger_behaviour; deadline (minutes from the start), obstacle_minutes.
+// animals, agi (true: the group's effective AGI sets the walking pace), base_kph; danger_behaviour (the road foes'
+// behaviour, a lab assumption; the foes themselves are PULSE II's, their levels the world's: .314 removed danger_level and
+// danger_offset with the lab table); deadline (minutes from the start), obstacle_minutes.
 import { createAdventurer } from '../core/adventurer.mjs';
 import { band, wilson, fmtShare } from '../core/stats.mjs';
 import { specOf, SPEC_KEYS } from '../core/character.mjs';
@@ -10,19 +11,19 @@ import { cellsOf, setupOf, md } from '../core/cells.mjs';
 import { journey, placeAt } from './journey.mjs';
 
 export const journeyTask = {
-  keys: [...SPEC_KEYS, 'from', 'to', 'prefer', 'mode', 'animals', 'agi', 'base_kph', 'danger_level', 'danger_offset', 'danger_behaviour', 'deadline', 'obstacle_minutes'],
+  keys: [...SPEC_KEYS, 'from', 'to', 'prefer', 'mode', 'animals', 'agi', 'base_kph', 'danger_behaviour', 'deadline', 'obstacle_minutes'],
   run(cs, { c, seed, profile }) {
     const adv = createAdventurer(c, specOf(cs), { seed, profile });
     const setup = placeAt(adv, cs.from) ? [`start at ${cs.from} (setup)`] : [];
     const travel = cs.mode && cs.mode !== 'foot' || cs.agi ? { mode: cs.mode || 'foot', animals: cs.animals, agi: !!cs.agi, baseKph: cs.base_kph } : null;
     const r = journey(adv, {
       to: cs.to, prefer: cs.prefer || 'fast', travel,
-      danger: { level: cs.danger_level || 'content', ...(cs.danger_offset ? { offset: cs.danger_offset } : {}), ...(cs.danger_behaviour ? { behaviour: cs.danger_behaviour } : {}) },
+      danger: { ...(cs.danger_behaviour ? { behaviour: cs.danger_behaviour } : {}) },
       obstacleMinutes: cs.obstacle_minutes ?? 30, deadlineMinute: cs.deadline != null ? adv.minute + cs.deadline : null,
     });
     const fights = r.halts.filter((h) => h.fight);
     return {
-      cls: cs.cls, level: cs.level, from: r.from, to: r.to, mode: r.mode, prefer: r.prefer, agi: !!cs.agi, danger: cs.danger_level || 'content', setup,
+      cls: cs.cls, level: cs.level, from: r.from, to: r.to, mode: r.mode, prefer: r.prefer, agi: !!cs.agi, setup,
       outcome: r.outcome, planned: r.planned_minutes ?? null, minutes: r.minutes, by_cause: r.minutes_by_cause ?? {}, halts: r.halts.length,
       fights: fights.length, fights_won: fights.filter((h) => h.fight.outcome === 'win').length, fled: fights.filter((h) => h.fight.outcome === 'fled').length,
       turned_back: r.halts.some((h) => h.decision === 'turn back'), rest_hours: (r.rests || []).reduce((n, x) => n + x.hours, 0),
@@ -34,9 +35,9 @@ export const journeyTask = {
   summarize(rows) {
     // one cell per case and variant (ASL-01): prefer, animals, pace, deadline ... stay apart (setup)
     const ok = rows.filter((r) => r.status === 'ok'), all = cellsOf(ok);
-    const setup = setupOf(all, ['profile', 'cls', 'level', 'from', 'to', 'mode', 'agi', 'danger_level']);
+    const setup = setupOf(all, ['profile', 'cls', 'level', 'from', 'to', 'mode', 'agi']);
     const cells = all.map((x) => {
-      const rr = x.rows, r0 = rr[0], cell = [r0.variant, r0.profile, r0.cls, `L${r0.level}`, `${r0.from}→${r0.to}`, `${r0.mode}${r0.agi ? '+agi' : ''}`, r0.danger, setup(x)].filter(Boolean).join(' · ');
+      const rr = x.rows, r0 = rr[0], cell = [r0.variant, r0.profile, r0.cls, `L${r0.level}`, `${r0.from}→${r0.to}`, `${r0.mode}${r0.agi ? '+agi' : ''}`, setup(x)].filter(Boolean).join(' · ');
       const plans = [...new Set(rr.map((r) => r.planned))];
       const n = rr.length, cnt = (f) => rr.filter(f).length, mean = (f) => Math.round((rr.reduce((s, r) => s + (f(r) || 0), 0) / n) * 100) / 100;
       return { cell, n, arrived: wilson(cnt((r) => r.outcome === 'arrived'), n), returned: wilson(cnt((r) => r.outcome === 'returned'), n), death: wilson(cnt((r) => r.outcome === 'death'), n),

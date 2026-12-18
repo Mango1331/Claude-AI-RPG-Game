@@ -1,7 +1,8 @@
 # Avereth Adventure Simulation Lab
 
 Gemeinsame, mechanische Simulationsengine für Kampf, Reise, Wirtschaft, Quests, Ausrüstung, Fähigkeiten und Progression.
-Branch `experiment/adventure-simulation-lab`, Grundlage A0 .311 `5beeb9e7` (Engine `4.3.0-c.6.6.311`).
+Branch `experiment/adventure-simulation-lab`, Grundlage A0 .314 `10653b2d` mit PULSE II (Engine `4.3.0-c.6.6.314`; bis
+`be46ba08` auf .311 `5beeb9e7`).
 
 **Entwicklerwerkzeug, kein Produktcode.** `src/`, `content/` und `tests/` bleiben unverändert. Kein LLM, kein OpenRouter,
 kein Narrator, kein SillyTavern, keine Netzwerkzugriffe. Node ≥ 22, keine Abhängigkeiten.
@@ -47,6 +48,7 @@ node tools/sim/cli.mjs run tools/sim/configs/e8_views.json --workers auto       
 node tools/sim/cli.mjs run tools/sim/configs/e8_u36.json --workers auto          # U36-Plausibilität: zwei Startsets, drei Abgaben, Folgekampf
 node tools/sim/cli.mjs run tools/sim/configs/e8_catch.json --workers auto        # Lebendfang über die Feldwahl des Produkts gegen nur Jagden
 node tools/sim/cli.mjs run tools/sim/configs/e8_mix.json --workers auto          # kleiner Mix: Jagd, Fang, Vertreiben
+node tools/sim/cli.mjs run tools/sim/configs/e9_pulse.json --workers auto         # .314: Reise mit PULSE II, Kampf, Aufträge, Abgabe
 node tools/sim/cli.mjs run <config.json> --workers auto       # Worker-Threads
 node tools/sim/cli.mjs replay <config.json> --case <id> --rep <n> --out row.json   # eine Zeile erneut, mit allen Kampfprotokollen
 node tools/sim/cli.mjs test                                    # alle Werkzeugtests (tools/sim/**/*.test.mjs)
@@ -159,13 +161,15 @@ bleibt für reine Planwerte.
 | Plan | `travelPlan` auf seinem Wissen (Produkt: zu Fuß) | Reisemittel, Reittier, AGI-Tempo über den Profilplaner des Reiselabors (`atlas.mjs`, `profiles.mjs`), markiert `travel-profile`; die Gruppe geht im Tempo des langsamsten Mitglieds |
 | PULSE | `roadPulse` ab dem bisherigen Fortschritt, gebucht als `pulse.rolled`; verbraucht nur die Fenster der zurückgelegten Minuten | – |
 | Zeit | `travelTimeEvents` (MP/STA der Reisenden, keine HP), am Halt mit `passageAt` | – |
-| Halt | Gefahr → `fight()` auf dem Spielzugpfad; Hindernis | Gegner einer Gefahr: Tabelle `DANGER` (Laborannahme `road-foes`), Level nach `monsters.json level_selection` oder PC-Level (`danger.level: 'pc'`); Hindernis kostet `obstacleMinutes` (`obstacle-delay`) |
+| Halt | Ort des Halts wie `world.js bookOnTheWay` beim PULSE-Halt (bekanntes Gebiet des Wegabschnitts, sonst die Reichsstraße; `haltPlace`, gespiegelt, da nicht exportiert), `arrivalEvents`; Gefahr → `fight()` auf dem Spielzugpfad gegen die Gruppe von PULSE II (`d.encounter.group`: Körperbau oder NPC-Typ, Anzahl, Art der Population); Level der Welt (Population, sonst Gebiet, sonst Contentregel; Banditen `encounterHumanLevel`); Prüfung je Halt mit `fitsDanger` des Produkts (`halt.match`); Hindernis | ganze Gruppe greift an, `count` ist die Obergrenze des Produkts (`pulse-group-full`); jede Gefahr wird ausgefochten, kein Ausweichen oder Verhandeln (`danger-fought`); Eröffnung und Distanz (`road-opening`); anonyme Gruppe auf unbesuchtem Abschnitt: Artwort zum Körperbau (`pulse-anonymous`); Gefahr ohne Gruppe: Halt ohne Kampf (`danger-without-group`, in .314 nicht vorgekommen); Hindernis kostet `obstacleMinutes` (`obstacle-delay`) |
 | Entscheidung | Rast als `recoveryEvents` + Zeit | Profil: Umkehr nach Flucht oder unter `turnBackAt` ohne Trank, sonst Rast unter `restBelow` |
-| Weiter, Umkehr | `travelPlan` aus der gespeicherten Passage (Rest oder Rückweg), `arrivalEvents` | – |
+| Weiter, Umkehr | `travelPlan` aus der gespeicherten Passage ab dem Halteort (Rest oder Rückweg), `arrivalEvents` | – |
 
 Fallschlüssel von `travel.journey`: der Abenteurer, `profile`, `from` (Startort ohne Zeit), `to`, `prefer`;
-Varianten `mode`, `animals`, `agi`, `base_kph`; `danger_level`, `danger_offset`, `danger_behaviour`; `deadline`
-(Minuten ab Start), `obstacle_minutes`. Jedes Ergebnis nennt seine Laborannahmen (`assumptions`).
+Varianten `mode`, `animals`, `agi`, `base_kph`; `danger_behaviour` (Verhaltensüberlagerung der Gegner); `deadline`
+(Minuten ab Start), `obstacle_minutes`. Jedes Ergebnis nennt seine Laborannahmen (`assumptions`). Seit .314 entfallen
+die Labortabelle `DANGER`, `danger_level` und `danger_offset`: die Gegner wählt PULSE II, ihre Level die Welt, nie am
+Spieler skaliert. Der Adapter `atlas.mjs` prüft den Hash von `routes.js` (.314: nur die acht Wegbezeichnungen übersetzt).
 
 
 ### Wirtschaft (`econ/`)
@@ -259,7 +263,7 @@ Fallschlüssel `adventure.run`: `cls`, `level`, `kit`, `gear`, `potions`, `strat
 `profile_overrides`, `companions`, `build`, `home`, `death_policy`, `max_contracts`, `stop_level`, `max_days`, `market`,
 `fallback` (`lab` oder `wait`), `idle_days`, `retries`, `max_fights`, `avoid_after` (Standard 2: eine Jagd, auf der er
 zweimal starb, gibt er ab; `"never"` = beharrlicher Belastungsfall), `max_reloads` (20, vor dem Rücksprung geprüft),
-`danger_level`, `danger_offset`, `danger_behaviour` (Reisegefahr wie `travel.journey`), `encounter` (Gegnerzahl der
+`danger_behaviour` (Reisegefahr wie `travel.journey`; Gegner von PULSE II), `encounter` (Gegnerzahl der
 Jagd: `"quota"` = bisherige Regel 1 bis min(3, Rest), `{fixed: n}` = festes markiertes Szenario), `stop_turn_ins`
 (Ende nach n erledigten Aufträgen), `kinds` (`["hunt"]` Standard; `"catch"` Lebendfang, `"drive"` Vertreiben), `catch_tries` (3), `drive_tries` (3),
 `trace` (`replay`), `follow_up` (ein Folgekampf im Endzustand ohne Rast und Auffüllung:
@@ -274,7 +278,8 @@ Tode, Rücksprünge, verlorene Eingaben und Minuten, verworfene Käufe, Verkäuf
 Abstand, Elite]`: Level und Gegnerlevel bei Kampfbeginn, Abstand = höchstes Gegnerlevel − sein Level, Elite mit `*` am
 Gegner und gezählt, ASL-R03); `inputs` mit `inputs_by` je Art (`trade`, `equip`, `fight`, `travel`, `rest`,
 `contract`, `site`, `field`, `reload`; `field` = Feldwahl samt misslungener Proben, ASL-R02) und `effort.lost_by`;
-`failed` (von der Engine gescheiterte Aufträge);
+`failed` (von der Engine gescheiterte Aufträge); `road_pulse` (Gefahrenkämpfe der Straße gegen die Gruppe von PULSE II,
+übereinstimmend nach `fitsDanger`, Anzahl und Fenster, anonym, je Land und Familie; der Bericht fasst sie zusammen);
 `contract_log` mit `pay`/`xp` als persönlichem Nettoanteil und `pay_gross`/`xp_gross` als Gruppenbrutto (ASL-03),
 `reached` und `home` (ASL-04); `by_source` (Gilde, Laborbrett: Versuche, behalten, erledigt, Lohn, Quest-XP),
 `board.distinct`/`distinct_hunts`/`seen_again` (Angebote nach ID statt Aushänge), `idle_minutes` (ASL-08); `end`
@@ -296,6 +301,8 @@ Levels, ein und zwei Gegner, L5 und L10, drei Klassen, gleiche Seeds je Gegnerar
 Angebot scheitern) und `mixed` (`fallback: lab`), gleiche Seeds. Nie nachträglich filtern.
 `e8_catch.json` (ASL-08): Jagden allein gegen Jagden und Lebendfang, F → E, drei Klassen, gleiche Seeds; der Bericht
 trennt die Aufträge nach Art (`contract_log[].kind`, `field` mit Versuchen und Proben).
+`e9_pulse.json` (.314): kurze gemeinsame Abenteuersimulation mit Reise, PULSE II, Kampf, Jagd, Fang, Vertreiben und
+Abgabe, drei Klassen, drei Wiederholungen. Funktionsbeleg, keine Messreihe.
 `e8_mix.json` (Abschlusskorrektur): kleiner gemischter Lauf, Jagden allein gegen Jagd, Fang und Vertreiben, drei
 Klassen, drei Wiederholungen, gleiche Seeds. Plausibilitätskontrolle, keine Messreihe.
 `e8_u36.json` (ASL-10): Krieger L1, Quick Slash + Cleave gegen Cleave + Guard, Ende nach drei Abgaben, dann ein

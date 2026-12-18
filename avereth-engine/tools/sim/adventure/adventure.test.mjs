@@ -155,32 +155,34 @@ test('review B (ASL-03): the log’s pay and Quest XP are his own share and add 
 });
 
 test('review B (ASL-04): turned back is not arrived; work done means home; a way home turned back is tried again', () => {
-  // seed 1 turns back on the way out (journey.test.mjs): no arrival, no slack
-  const a = make(1, { cls: 'warrior', level: 6 }, 'vorsichtig');
-  const j = journey(a, { to: 'loc.blackgate', danger: { level: 'pc', offset: [-1, 1] }, deadlineMinute: 999999 });
+  // seed 2 turns back on the way out (journey.test.mjs; .314: PULSE II's road foes): no arrival, no slack
+  const a = make(2, { cls: 'warrior', level: 6 }, 'vorsichtig');
+  const j = journey(a, { to: 'loc.blackgate', deadlineMinute: 999999 });
   assert.equal(j.outcome, 'returned');
   assert.deepEqual([j.deadline.arrival, j.deadline.slack, j.deadline.late, j.deadline.status], [null, null, null, 'not arrived']);
-  const probe = { fam: 'probe', site: 'loc.blackgate', level: 6, row: { fight: false } }, danger = { level: 'pc', offset: [-1, 1] };
-  // seed 37: arrived, work done, turned back on the way home, home on the second try: done, and at home
-  const b = make(37, { cls: 'warrior', level: 6 }, 'vorsichtig');
+  const probe = { fam: 'probe', site: 'loc.blackgate', level: 6, row: { fight: false } }, danger = {};
+  // seed 59: arrived, work done, turned back on the way home, home on the second try: done, and at home
+  const b = make(59, { cls: 'warrior', level: 6 }, 'vorsichtig');
   const x = job(b, model, probe, HOME, { danger });
   assert.deepEqual([x.reached, x.work, x.home, x.back.tries, x.outcome, b.s.scene.at], [true, 'done', 'arrived', 2, 'done', HOME]);
-  // seed 8: turned back twice on the way home, then killed: death, never done away from home
-  const d = make(8, { cls: 'warrior', level: 6 }, 'vorsichtig');
+  // seed 20: killed on the way home: death, never done away from home
+  const d = make(20, { cls: 'warrior', level: 6 }, 'vorsichtig');
   const y = job(d, model, probe, HOME, { danger });
   assert.deepEqual([y.reached, y.home, y.outcome], [true, 'death', 'death']);
 });
 
 test('review C (ASL-07): kit, gear and danger reach the adventurer; the start shows them; other keys are refused with their task', async () => {
   const cfg = (extra) => ({ task: 'adventure.run', reps: 1, defaults: { cls: 'warrior', level: 3, max_contracts: 1, ...extra } });
-  const plain = (await run(cfg({}))).rows[0], quick = (await run(cfg({ kit: ['warrior.quick_slash', 'warrior.cleave'], gear: 'fine', danger_level: 'pc', danger_offset: [-1, 1] }))).rows[0];
+  const plain = (await run(cfg({}))).rows[0], quick = (await run(cfg({ kit: ['warrior.quick_slash', 'warrior.cleave'], gear: 'fine', danger_behaviour: 'morale' }))).rows[0];
   assert.equal(plain.status, 'ok'); assert.equal(quick.status, 'ok');
   // two legal start sets differ in the first state already
   assert.deepEqual(plain.start.skills.filter((k) => k !== 'warrior.basic_attack').sort(), ['warrior.cleave', 'warrior.guard']);
   assert.ok(quick.start.skills.includes('warrior.quick_slash') && !quick.start.skills.includes('warrior.guard'));
   assert.notDeepEqual(plain.start.gear, quick.start.gear);
   assert.deepEqual([plain.kit, quick.kit, plain.gear_setup, quick.gear_setup], ['aoe', 'warrior.quick_slash+warrior.cleave', 'starter', 'fine']);
-  assert.deepEqual([plain.danger.level, quick.danger.level, quick.danger.offset], ['content', 'pc', [-1, 1]]);
+  assert.deepEqual([plain.danger, quick.danger], [{ foes: 'pulse' }, { foes: 'pulse', behaviour: 'morale' }]);
+  // .314: the road foes are PULSE II's; the lab's danger table and its level keys are refused
+  await assert.rejects(run(cfg({ danger_level: 'pc' })), /"danger_level" \(use nothing since \.314: PULSE II/);
   assert.deepEqual([quick.buy, quick.fight_policy, quick.encounter], ['sofortkaeufer', 'natürlich', 'quota']);
   // a travel mode or AGI is the travel task's; no silent fall back to walking: the config is refused before any job (ASL-R04)
   await assert.rejects(run(cfg({ mode: 'horse', agi: true })), /"mode" \(use travel\.journey.*"agi" \(use travel\.journey/);
@@ -227,7 +229,7 @@ test('replay: one row again on its own seed, the same result, with the decision 
 });
 
 test('review D (ASL-08): a live capture through the product: the field choice, a failed and a passed AGI check, the latch at the hall, one payout', async () => {
-  const cfg = { task: 'adventure.run', reps: 1, defaults: { cls: 'warrior', level: 2, max_contracts: 8, kinds: ['hunt', 'catch'], catch_tries: 1, build: 'offensive' } };
+  const cfg = { task: 'adventure.run', reps: 1, defaults: { cls: 'warrior', level: 1, max_contracts: 8, kinds: ['hunt', 'catch'], catch_tries: 1, build: 'offensive' } }; // .314: level 1 (the road moved the seed's story)
   const r = (await run(cfg)).rows[0];
   assert.equal(r.status, 'ok'); assert.equal(r.violation_count, 0); assert.equal(r.kinds, 'hunt+catch');
   const caught = r.contract_log.filter((x) => x.kind === 'catch');
@@ -278,7 +280,8 @@ test('ASL-R02, ASL-R03 and the drive: field inputs counted; levels at the fight\
       assert.equal(gap, Math.max(...ls) - lvl); assert.equal(elites, foes.split('+').filter((f) => f.endsWith('*')).length);
     }
   }
-  const [paid, failed] = rows;
+  // .314: the rows by what happened in them (the road's foes moved the seeds' stories)
+  const paid = rows.find((r) => r.contract_log.some((x) => x.kind === 'drive' && x.outcome === 'done')), failed = rows.find((r) => r.failed === 1);
   // a drive: a WIL check per occupier, the watch held, judged at the window's end, paid once at the desk
   const done = paid.contract_log.find((x) => x.kind === 'drive' && x.outcome === 'done');
   assert.ok(done && done.pay > 0 && done.xp > 0 && done.done === 1 && done.field.checks.every((c) => c.stat === 'WIL') && done.field.stands > 0);

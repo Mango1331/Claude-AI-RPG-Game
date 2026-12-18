@@ -8,7 +8,7 @@
 // twice; "never": the stubborn stress case), max_reloads (20), label (the series name of the case in the pooled
 // tables; default strategy, '+master' for the master market, '*' with overrides).
 // Set-up keys passed on as in tactics.fight (ASL-07): kit ('aoe'|'single'|[skill ids]), gear ('starter'|quality|{…});
-// journey danger as in travel.journey: danger_level ('content'|'pc'), danger_offset, danger_behaviour; encounter (the
+// journey danger as in travel.journey: danger_behaviour (the road foes are PULSE II's since .314); encounter (the
 // hunt's foe count rule, loop.mjs huntWork: 'quota' = the old 1..min(3, kills left), or {fixed: n}). Any other key is
 // refused with the task that takes it (travel modes and AGI: travel.journey only); nothing falls back silently.
 // ASL-10: stop_turn_ins (he stops after n contracts done); follow_up {anchor, species, offset [lo, hi] to his level,
@@ -42,10 +42,11 @@ const nameOf = (x, d) => (typeof x === 'string' ? x : x?.name || d);
 
 const KEYS = new Set(['id', 'pair', 'key', 'label', 'cls', 'level', 'kit', 'gear', 'potions', 'companions', 'build', 'profile', 'profile_overrides', 'strategy', 'strategy_overrides',
   'home', 'death_policy', 'max_contracts', 'stop_level', 'max_days', 'market', 'fallback', 'idle_days', 'retries', 'max_fights', 'avoid_after', 'max_reloads',
-  'danger_level', 'danger_offset', 'danger_behaviour', 'encounter', 'stop_turn_ins', 'follow_up', 'trace', 'kinds', 'catch_tries', 'drive_tries']);
+  'danger_behaviour', 'encounter', 'stop_turn_ins', 'follow_up', 'trace', 'kinds', 'catch_tries', 'drive_tries']);
 const ELSEWHERE = { mode: 'travel.journey (travel modes are not in the adventure loop)', animals: 'travel.journey', agi: 'travel.journey (the AGI pace is not in the adventure loop)',
   base_kph: 'travel.journey', prefer: 'travel.journey', stats: 'the build key (its weights set the stats)', evolution: 'progression (the loop takes the offers as they come)',
-  foe: 'tactics.fight', count: 'tactics.fight or encounter', band: 'tactics.fight', opening: 'tactics.fight', danger: 'danger_level, danger_offset, danger_behaviour' };
+  foe: 'tactics.fight', count: 'tactics.fight or encounter', band: 'tactics.fight', opening: 'tactics.fight', danger: 'danger_behaviour',
+  danger_level: 'nothing since .314: PULSE II chooses the road foes, the world their levels', danger_offset: 'nothing since .314: PULSE II chooses the road foes, the world their levels' };
 /** ASL-07: every key of the case is either used or refused with the place that takes it. */
 export function checkKeys(cs) {
   const bad = Object.keys(cs).filter((k) => !KEYS.has(k));
@@ -53,8 +54,19 @@ export function checkKeys(cs) {
   if (cs.kinds != null && !(Array.isArray(cs.kinds) && cs.kinds.length && cs.kinds.every((k) => ['hunt', 'catch', 'drive'].includes(k)))) throw Error(`kinds: a list of "hunt", "catch", "drive", not ${JSON.stringify(cs.kinds)}`);
   if (cs.encounter != null && cs.encounter !== 'quota' && !(typeof cs.encounter === 'object' && Number.isInteger(cs.encounter.fixed) && cs.encounter.fixed >= 1 && cs.encounter.fixed <= 6)) throw Error(`encounter: 'quota' or {fixed: 1..6}, not ${JSON.stringify(cs.encounter)}`);
 }
-const dangerOf = (cs) => ({ ...(cs.danger_level ? { level: cs.danger_level } : {}), ...(cs.danger_offset ? { offset: cs.danger_offset } : {}), ...(cs.danger_behaviour ? { behaviour: cs.danger_behaviour } : {}) });
+const dangerOf = (cs) => ({ ...(cs.danger_behaviour ? { behaviour: cs.danger_behaviour } : {}) });
 
+/** The road's PULSE II fights of a run (kept ones): count, matched, anonymous, by land and by family. */
+function roadPulseOf(encounters) {
+  const out = { fights: 0, matched: 0, anonymous: 0, lands: {}, families: {} };
+  for (const e of encounters) {
+    if (e.reverted || !e.pulse) continue;
+    out.fights++; if (e.pulse.match) out.matched++; if (e.pulse.anonymous) out.anonymous++;
+    out.lands[e.pulse.land] = (out.lands[e.pulse.land] || 0) + 1;
+    out.families[e.pulse.family] = (out.families[e.pulse.family] || 0) + 1;
+  }
+  return out;
+}
 const reached = (r) => r.rank !== 'F';
 /** ASL-08: the contracts by source (Guild, lab board): attempts, the kept ones, done, his own pay and Quest XP. */
 function bySource(contracts) {
@@ -125,13 +137,16 @@ export const adventureTask = {
       label: cs.label || strategy + (market === 'master' ? '+master' : ''), strategy, market, cls: cs.cls, profile: profile.name, party: companions.length, build: nameOf(cs.build, 'balanced'),
       death_policy: cs.death_policy || 'reload', fallback: cs.fallback || 'lab', home, start_gold: gold0,
       start, end, ...(follow_up ? { follow_up } : {}), by_source: bySource(r.contracts), kit: Array.isArray(cs.kit) ? cs.kit.join('+') : cs.kit || 'aoe', gear_setup: typeof cs.gear === 'object' ? JSON.stringify(cs.gear) : cs.gear || 'starter',
-      danger: { level: danger.level || 'content', ...danger }, encounter: typeof encounter === 'object' ? `fixed ${encounter.fixed}` : encounter, buy: nameOf(cs.strategy, 'sofortkaeufer'), fight_policy: profile.name,
+      danger: { foes: 'pulse', ...danger }, encounter: typeof encounter === 'object' ? `fixed ${encounter.fixed}` : encounter, buy: nameOf(cs.strategy, 'sofortkaeufer'), fight_policy: profile.name,
       ended: r.ended, level: r.level, rank: r.rank, guild_rank: r.guild_rank, gold: r.gold, min_gold: r.min_gold, days: r.days, minutes: r.minutes, inputs: r.inputs, inputs_by: r.inputs_by,
       deaths: r.deaths, reloads: r.reloads, lost_inputs: r.lost_inputs,
       attempts: r.contracts.length, attempts_kept: kept.length, quests: new Set(guild.map((x) => x.id)).size, turned_in: kept.filter((x) => x.outcome === 'done' && (x.pay_gross ?? x.pay) > 0).length,
       guild_contracts: guild.length, guild_done: guild.filter((x) => x.outcome === 'done' && x.pay > 0).length, lab_contracts: kept.filter((x) => x.source === 'lab').length, idle_days: r.idle_days, idle_minutes: r.idle_minutes,
       effort: r.effort, avoided: r.avoided, abandoned: r.abandoned, failed: r.failed, at_e: r.at_e, first_death: r.first_death, max_reloads: cs.max_reloads ?? 20, avoid_after: cs.avoid_after ?? 2,
       // [contract, where, foes, outcome, his level at the start, reverted, highest foe level above his, elites] (ASL-R03)
+      // .314: the road's danger fights against PULSE II's group: how many, how many matched it (fitsDanger, count,
+      // window), by land and family; anonymous = an unvisited span (body plan only)
+      road_pulse: roadPulseOf(r.encounters),
       encounters: r.encounters.map((e) => [e.n, e.where, e.foes.join('+'), e.outcome, e.pc_level, e.reverted ? 1 : 0, e.gap, e.foe_types.filter((t) => t !== 'normal').length]), ...(adv.trace ? { fights: r.encounters } : {}),
       board: r.board, promotions: r.promotions, first_promotion_level: r.promotions[0]?.level ?? null, registration_fee: r.registration?.fee ?? null,
       gold_by: r.gold_by, xp_by: r.xp_by, class: r.class, developments: r.developments.length, violations: r.violations, violation_count: r.violations.length,
@@ -214,10 +229,18 @@ export const adventureTask = {
         gold: band(rr.map((r) => r.gold)), hp: band(rr.map((r) => Math.round((100 * r.end.hp) / r.end.max_hp))), sta: band(rr.map((r) => Math.round((100 * r.end.sta) / (r.end.max_sta || 1)))), mp: band(rr.map((r) => Math.round((100 * r.end.mp) / (r.end.max_mp || 1)))),
         to_e: band(rr.map((r) => r.end.to_e)), follow_up: fu.length ? { n: fu.length, skipped: rr.length - fu.length, outcomes: outs, death: wilson(outs.death || 0, fu.length), potions: band(fu.map((r) => r.follow_up.potions_used ?? 0)) } : null };
     });
-    return { cells, end_state: endState, series, classes, class_pool: classPool, reference: refLabel || null, paired, unpaired, deaths_by, encounters, board_kinds: kinds, violations: ok.reduce((n, r) => n + r.violation_count, 0), errors: rows.filter((r) => r.status !== 'ok').length };
+    // .314: the road's danger fights against PULSE II's group, pooled (matched: admitted by the world's rule, count, window)
+    const road = { fights: 0, matched: 0, anonymous: 0, lands: {}, families: {} };
+    for (const r of ok) if (r.road_pulse) {
+      for (const k of ['fights', 'matched', 'anonymous']) road[k] += r.road_pulse[k];
+      for (const k of ['lands', 'families']) for (const [x, n] of Object.entries(r.road_pulse[k])) road[k][x] = (road[k][x] || 0) + n;
+    }
+    return { cells, end_state: endState, series, classes, class_pool: classPool, reference: refLabel || null, paired, unpaired, deaths_by, encounters, board_kinds: kinds, road_pulse: road, violations: ok.reduce((n, r) => n + r.violation_count, 0), errors: rows.filter((r) => r.status !== 'ok').length };
   },
   report(summary) {
+    const rp = summary.road_pulse, top = (o) => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ') || '–';
     const L = ['# adventure.run (state)', '', `${summary.errors} errors, ${summary.violations} state violations.`, '',
+      ...(rp ? [`Road dangers (PULSE II, kept runs): ${rp.fights} fights against the group PULSE chose, ${rp.matched} matched by the world's rule (fitsDanger, count, window), ${rp.anonymous} anonymous (unvisited span); lands: ${md(top(rp.lands))}; families: ${md(top(rp.families))}.`, ''] : []),
       '| cell | n | level | gold end | days | inputs | deaths | runs ended by death | ended | Guild contracts (done) | Guild share of contracts | playable share of listings | offers seen (hunts) per run | idle days | waited h | promoted | first promotion at level | rank E+ |',
       '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|'];
     for (const x of summary.cells) L.push(`| ${md(x.cell)} | ${x.n} | ${fmtBand(x.level, 0)} | ${fmtBand(x.gold, 0)} | ${fmtBand(x.days, 1)} | ${fmtBand(x.inputs, 0)} | ${x.deaths} | ${fmtShare(x.runs_ended_by_death)} | ${md(Object.entries(x.ended).map(([k, v]) => `${k} ${v}`).join(', '))} | ${x.guild} (${x.guild_done}) | ${x.guild_share ?? '–'} % | ${x.playable_share ?? '–'} % | ${fmtBand(x.offers, 0)} (${fmtBand(x.hunt_offers, 0)}) | ${fmtBand(x.idle_days, 0)} | ${fmtBand(x.waited_h, 0)} | ${fmtShare(x.promoted)} | ${x.first_promotion_level.n ? fmtBand(x.first_promotion_level, 0) : '–'} | ${fmtShare(x.rank_e)} |`);

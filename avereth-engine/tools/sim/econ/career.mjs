@@ -24,7 +24,7 @@ import { following } from '../../../src/party.js';
 import { travelPlan } from '../../../src/v4/routes.js';
 import { rankRefusal } from '../../../src/v4/items.js';
 import { develop, buildOf } from '../progression/develop.mjs';
-import { journey, know, DANGER } from '../travel/journey.mjs';
+import { journey, know } from '../travel/journey.mjs';
 import { fight } from '../tactics/fight.mjs';
 import { enterMarket, leaveMarket, buyRestore, shelfPrice, gearOnOffer, hudTrade, equipObject, sellTo, lodge } from './shop.mjs';
 
@@ -194,9 +194,12 @@ export function boardOffer(adv, model, S, run, rings) {
   return offers.sort((a, b) => Math.abs(a.level - want) - Math.abs(b.level - want))[0];
 }
 
+/** The foe kinds of a lab board contract at its site (economy lab, marked lab-market; not the road: the road's foes are PULSE II's). */
+const LAB_SITE_FOES = Object.freeze([{ anchor: 'wolf' }, { anchor: 'boar' }, { anchor: 'goblin' }]);
+
 function siteSituation(adv, offer, k) {
   const r = adv.streams.get('econ.site');
-  const g = r.pick(DANGER.wild.foes);
+  const g = r.pick(LAB_SITE_FOES);
   const count = Math.max(1, Math.round(r.band(offer.row.foes_per_fight || 1)));
   const elite = r.chance(r.band(offer.row.elite_share || 0));
   const foes = [{ ...(g.npc ? { npc: g.npc } : { anchor: g.anchor }), level: offer.level, count: elite ? Math.max(1, count - 1) : count }];
@@ -228,11 +231,13 @@ export function payContract(adv, offer, ref) {
  * tries with a rest, 'death', 'stuck'). Work done but not home: outcome 'stranded', never a payout away from home.
  */
 export function job(adv, model, offer, home, opts = {}) {
-  const risk = adv.profile.risk, out = { fam: offer.fam, level: offer.level, site: offer.site, ring: offer.ring, fights: [], outcome: null };
+  const risk = adv.profile.risk, out = { fam: offer.fam, level: offer.level, site: offer.site, ring: offer.ring, fights: [], outcome: null, assumptions: [] };
   const travel = (to) => {
     const r = journey(adv, { to, danger: opts.danger || {} });
+    // the journey's lab assumptions (PULSE II's group in full, every danger fought, ...) are the run's too
+    for (const a of r.assumptions || []) if (!out.assumptions.includes(a)) out.assumptions.push(a);
     adv.count('inputs.travel', r.stretches?.length + r.halts?.length || 0);
-    for (const h of r.halts) if (h.fight) { out.fights.push({ where: 'road', ...h.fight }); adv.count('inputs.fight', h.fight.decisions || 0); }
+    for (const h of r.halts) if (h.fight) { out.fights.push({ where: 'road', ...h.fight, ...(h.encounter ? { pulse: { land: h.encounter.land, family: h.encounter.family, anonymous: !!h.encounter.group?.anonymous, match: !!h.match?.ok } } : {}) }); adv.count('inputs.fight', h.fight.decisions || 0); }
     return r;
   };
   const go = travel(offer.site);
@@ -310,6 +315,7 @@ export function career(adv, model, { strategy: S, home, deathPolicy = 'reload', 
     adv.count('inputs.contract', Math.max(1, Math.round(adv.streams.get('econ.inputs').band(model.activities.guild_quest.overhead_inputs))));
     const snap = adv.journal.snapshot(), in0 = inputsOf(adv), ref = `contract.${adv.counters.jobs}`;
     const res = job(adv, model, offer, home, { danger });
+    for (const a of res.assumptions) run.assumptions.add(a);
     if (res.outcome === 'death') {
       run.deaths++;
       run.jobs.push({ ...res, input: in0, minute: adv.minute - minute0, pc_level: adv.pc.level });

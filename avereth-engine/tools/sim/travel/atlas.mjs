@@ -1,18 +1,18 @@
-// Specialize .311's foot slot BEFORE its graph caches edge minutes. This keeps
+// Specialize the product's foot slot BEFORE its graph caches edge minutes. This keeps
 // Dijkstra, rounding, saved steps and even a second reversal on the same clock.
 // No edits to the checkout, global loader hooks or mutations of product exports.
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {atlasPlaces, parentOf} from '../../../src/v4/geography.js';
 
-// The guard (GPT-Gegenreview ASL-07): the SHA-256 of routes.js as of A0 .311. A changed file (in .313 eight translated
-// way names differ) stops the adapter until it has been reviewed against the new text: the anchors below must each be
+// The guard (GPT-Gegenreview ASL-07): the SHA-256 of routes.js as of A0 .314 (reviewed against .311: only the eight way
+// labels translated, speeds, exposure and graph unchanged). A changed file stops the adapter until it has been reviewed against the new text: the anchors below must each be
 // there once, and a reference route (travel/lab.test.mjs) must keep its minutes. The hash is never swapped blindly.
 const url = new URL('../../../src/v4/routes.js', import.meta.url);
 const source = readFileSync(url, 'utf8').replaceAll('\r\n', '\n');
 if (createHash('sha256').update(source).digest('hex') !==
-    '8cfcd57c6deac06ed6f48720241e8aa41d5b83fe53fb1bff6e97d28b6075b14a')
-    throw Error('Review the lab adapter against changed routes.js (expected the .311 text; check the anchors and the reference route)');
+    'a6772efe32b535ed77f2abe3d677968d5900ab2e0f0bb64cd67121927a2ae185')
+    throw Error('Review the lab adapter against changed routes.js (expected the .314 text; check the anchors and the reference route)');
 for (const anchor of ['const scales=', 'const graph=new Map();', "if(!route && mode!=='foot')"])
     if (source.split(anchor).length !== 2) throw Error(`routes.js: the adapter's anchor ${anchor} is not there exactly once`);
 

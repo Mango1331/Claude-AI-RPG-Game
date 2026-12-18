@@ -191,6 +191,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
         ? job(adv, model, { fam: `guild:${play.kind}`, level: play.levels?.[1] ?? adv.pc.level, site: play.site, ring: null, work: { max: 0, field: (a) => (fieldResult = fieldWork(a)), until: () => !!fieldResult?.success } }, home, { danger })
         : job(adv, model, { fam: 'guild:hunt', level: q.hunt.levels?.[1] ?? adv.pc.level, site: q.hunt.at, ring: null, work: huntWork(adv, q, need, maxFights, encounter) }, home, { danger });
     clearScene(adv);
+    for (const a of res.assumptions || []) run.assumptions.add(a);
     run.effort.attempts++;
     const row = { n: run.contracts.length + 1, source: pick ? 'guild' : 'lab', kind: play?.kind || 'lab', id: q?.id || `lab.${adv.counters.jobs}`, title: q?.title || `${lab.fam} (lab board)`, rank: q?.rank || null,
       ...(res.field ? { field: res.field } : {}), species: q?.hunt?.species || (field ? q.objectives[0].animal.species : null), window: q?.hunt?.levels || null, need, outcome: res.outcome, retry: !!pick?.retry, fights: res.fights.length,
@@ -199,7 +200,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     // every encounter of the attempt, the reverted ones included (risk per encounter, ASL-02)
     const dead = res.outcome === 'death';
     // levels as they were at each fight's start (ASL-R03), not after the expedition
-    for (const f of res.fights) run.encounters.push({ n: row.n, where: f.where, foes: f.foes || [], outcome: f.outcome, pc_level: f.pc_level ?? null, foe_levels: f.foe_levels || [], foe_types: f.foe_types || [], gap: gapOf(f), ...(dead ? { reverted: true } : {}), ...(f.trace ? { rounds: f.rounds, executed: f.executed, trace: f.trace } : {}) });
+    for (const f of res.fights) run.encounters.push({ n: row.n, where: f.where, foes: f.foes || [], outcome: f.outcome, pc_level: f.pc_level ?? null, foe_levels: f.foe_levels || [], foe_types: f.foe_types || [], gap: gapOf(f), ...(f.pulse ? { pulse: f.pulse } : {}), ...(dead ? { reverted: true } : {}), ...(f.trace ? { rounds: f.rounds, executed: f.executed, trace: f.trace } : {}) });
     if (dead) {
       run.deaths++;
       run.effort.deaths++;

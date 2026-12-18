@@ -15,6 +15,9 @@ import { boardFor, engineBoard } from '../../../src/v4/runtime.js';
 import { postBoard, promotion, defeatTally } from '../../../src/v4/guild.js';
 import { hallOfSettlement, settlementOf, membership, listingsOf, listedToday } from '../../../src/v4/domain.js';
 import { following } from '../../../src/party.js';
+import { watchWindows, latchEvents } from '../../../src/v4/objectives.js';
+import { fieldOptions } from '../../../src/v4/field.js';
+import { nativeAction } from '../../../src/v4/native_actions.js';
 
 export const HALL_WALK_MINUTES = 10; // lab assumption: from the gate or the market to the Guild hall
 const company = (adv) => following(adv.s).map((m) => m.who);
@@ -76,11 +79,67 @@ export function readBoard(adv) {
   return { posted, listed };
 }
 
-/** What a contract asks, as the lab can play it: a world hunt (DEFEAT with its hunting ground) or not playable. */
-export function playable(q) {
-  const verbs = (q.objectives || []).map((o) => o.verb);
-  if (q.hunt?.area && q.hunt.at && verbs.length && verbs.every((v) => v === 'DEFEAT')) return { kind: 'hunt', need: (q.objectives || []).reduce((n, o) => n + (o.qty || 0), 0) };
+/**
+ * What a contract asks, as the lab can play it: a world hunt (DEFEAT with its hunting ground), with kinds 'catch' also a
+ * live capture (family capture: one BRING of an animal from its place to the hall, Gegenreview ASL-08), else not playable.
+ */
+export function playable(q, kinds = ['hunt']) {
+  const objs = q.objectives || [], verbs = objs.map((o) => o.verb);
+  if (q.hunt?.area && q.hunt.at && verbs.length && verbs.every((v) => v === 'DEFEAT')) return { kind: 'hunt', need: objs.reduce((n, o) => n + (o.qty || 0), 0), levels: q.hunt.levels || null };
+  const o = objs[0];
+  if (kinds.includes('catch') && objs.length === 1 && o.block === 'BRING' && o.animal && o.from && !o.outbound) return { kind: 'catch', need: 1, site: o.from, levels: o.animal.levels || null, objective: o.id };
   return null;
+}
+
+/** His progress on a contract as the engine has it: kills it credits (hunt) or the latched objective (catch). */
+export function progressOf(adv, q, play) {
+  if (play?.kind === 'catch') { const x = adv.s.quests[q.id] || q; return { done: x.latched?.[play.objective] ? 1 : 0, need: 1 }; }
+  return huntCount(adv, q);
+}
+
+/**
+ * The engine's watch over his active contract's objectives on every booked event, as the product's emit calls it
+ * (objectives.js watchWindows; BRING: the animal comes into the scene when he arrives at its place, goes along in his
+ * custody, is handed to the Guild at the latch). A new state (a fight adopted, a reload) gets a new watch.
+ */
+export function watchContracts(adv) {
+  let s = null, watch = null;
+  adv.journal.observer = (e) => {
+    if (s !== adv.journal.s) { s = adv.journal.s; watch = watchWindows(s, adv.c, (x) => book(adv, [x], 'field')); }
+    watch(e);
+  };
+  return () => { adv.journal.observer = null; };
+}
+
+/**
+ * The catch at the animal's place: the field choice the stage and #field offer (field.js fieldOptions), resolved by the
+ * product's #field command (native_actions.js nativeAction → field_action.js: an easy AGI check, 10 minutes; success
+ * puts the animal in his custody). A failed check leaves the choice: he tries again, up to tries times (lab assumption
+ * catch-tries). Its events come watched already (observe: false).
+ */
+export function catchAt(adv, q, tries = 3) {
+  const out = { tries: 0, success: false, refused: null, checks: [] };
+  for (let k = 0; k < tries; k++) {
+    const a = fieldOptions(adv.s, adv.s.quests[q.id]).find((x) => x.act === 'catch');
+    if (!a) { out.refused = 'no catch here: the animal is not present'; break; }
+    const r = nativeAction(adv.s, adv.c, a.command);
+    adv.count('inputs.field');
+    if (!r?.events?.length) { out.refused = String(r?.command?.panels?.[0] || 'refused').slice(0, 160); break; }
+    adv.journal.book(r.events, { module: 'guild', cause: 'field', observe: false });
+    out.tries++;
+    const check = r.events.find((e) => e.t === 'check.recorded');
+    if (check) out.checks.push({ stat: check.d?.stat ?? null, chance: check.d?.chance ?? null, roll: check.d?.roll ?? null, success: !!check.d?.success });
+    if (adv.s.entities[a.id]?.custody === 'pc') { out.success = true; break; }
+  }
+  return out;
+}
+
+/** The latch of his objectives on the events booked since k0 (objectives.js latchEvents, as the product runs it after a
+ * turn's events: BRING is met when he arrives at the hall with the animal in his custody). Returns the events booked. */
+export function latchSince(adv, k0) {
+  const ev = latchEvents(adv.s, adv.journal.raw.slice(k0));
+  if (ev.length) book(adv, ev, 'field');
+  return ev;
 }
 
 /** The engine's count of his credited kills for a hunt (guild.js defeatTally): {done, need}. */

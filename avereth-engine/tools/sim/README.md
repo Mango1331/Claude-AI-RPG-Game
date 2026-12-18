@@ -45,6 +45,7 @@ node tools/sim/cli.mjs run tools/sim/configs/e7_risk.json --workers auto        
 node tools/sim/cli.mjs run tools/sim/configs/e7_spirit.json --workers auto       # Geister gegen Eber und Goblins (Todesursache)
 node tools/sim/cli.mjs run tools/sim/configs/e8_views.json --workers auto        # reine Gilde (wait) gegen gemischt (lab), vorab festgelegt
 node tools/sim/cli.mjs run tools/sim/configs/e8_u36.json --workers auto          # U36-Plausibilität: zwei Startsets, drei Abgaben, Folgekampf
+node tools/sim/cli.mjs run tools/sim/configs/e8_catch.json --workers auto        # Lebendfang über die Feldwahl des Produkts gegen nur Jagden
 node tools/sim/cli.mjs run <config.json> --workers auto       # Worker-Threads
 node tools/sim/cli.mjs replay <config.json> --case <id> --rep <n> --out row.json   # eine Zeile erneut, mit allen Kampfprotokollen
 node tools/sim/cli.mjs test                                    # alle Werkzeugtests (tools/sim/**/*.test.mjs)
@@ -96,7 +97,7 @@ gezählt, nie still verworfen.
 | `engine.mjs` | Content laden mit Variante, Quell-, Werkzeug- und Content-Hash, Commit |
 | `variants.mjs` | Patch-Sprache, Laborparameter |
 | `character.mjs` | Charakter und Gefährten über Engine-Schritte (V2-Port) |
-| `journal.mjs` | Buchungsjournal mit Invarianten und Rücksprung |
+| `journal.mjs` | Buchungsjournal mit Invarianten und Rücksprung; optionaler Beobachter je gebuchtem Ereignis (wie `emit` → `watch` im Produkt) |
 | `adventurer.mjs` | das Objekt, das alle Module weiterreichen; `shadowAdventurer` für Vorschauen (eigener Zustand, eigenes Journal, Zähler kopiert) |
 | `profiles.mjs` | die fünf gemeinsamen Profile |
 | `rng.mjs`, `stats.mjs` | Seeds und Ströme; Wilson, McNemar (exakt, im Logarithmus), Quantilbänder |
@@ -231,7 +232,8 @@ repariert.
 
 | Schritt | Engine (Produktweg) | Labor |
 |---|---|---|
-| Auftrag | Gilde des Produkts ([adventure/guild.mjs](adventure/guild.mjs)): Halle der Stadt aus dem Content, `guild.register` und Karte über `nativePay`, Tagesbrett `boardFor` → `engineBoard` → `postBoard`, `quest.accept`, `quest.turn_in`, `quest.abandon`, `guild.promote` | Wahl unter den Aushängen: eine Weltjagd (DEFEAT mit Jagdgebiet), Levelfenster nach dem Arbeitswunsch der Strategie, dann der Lohn. Andere Arten brauchen die Erzählung und bleiben hängen (gezählt). Ohne spielbare Jagd: ein Tag Warten auf das nächste Brett, dann das Brett des Wirtschaftslabors (`fallback: 'lab'`, markiert) |
+| Auftrag | Gilde des Produkts ([adventure/guild.mjs](adventure/guild.mjs)): Halle der Stadt aus dem Content, `guild.register` und Karte über `nativePay`, Tagesbrett `boardFor` → `engineBoard` → `postBoard`, `quest.accept`, `quest.turn_in`, `quest.abandon`, `guild.promote` | Wahl unter den Aushängen: eine Weltjagd (DEFEAT mit Jagdgebiet), mit `kinds: ["hunt","catch"]` auch ein Lebendfang (Familie `capture`), Levelfenster nach dem Arbeitswunsch der Strategie, dann der Lohn. Andere Arten brauchen die Erzählung und bleiben hängen (gezählt). Ohne spielbaren Auftrag: ein Tag Warten auf das nächste Brett, dann das Brett des Wirtschaftslabors (`fallback: 'lab'`, markiert) |
+| Fang (ASL-08) | Ankunft am Ort: die Beobachter der Engine (`watchWindows` → `bringEvents`) setzen das Tier in die Szene; Feldwahl `fieldOptions`, `#field catch …` über `nativeAction` (leichte AGI-Probe, 10 Minuten, Gewahrsam); das Tier reist mit; Ankunft in der Halle: `latchEvents` (Ziel erfüllt, Gewahrsam der Gilde); Abgabe `quest.turn_in` | bis zu `catch_tries` Versuche am Ort (`catch-tries`), dann ohne Tier heim; der Beobachter des Journals ist nur bei einem Fangauftrag an |
 | Einkauf, Nacht | `town()` aus `econ/career.mjs` | wie Etappe 4 |
 | Reise | `journey()` | – |
 | Jagd und Kampf | `fight()`; gezählt wird mit `defeatTally` der Engine | Gruppen der Vertragsart (Art auf ihrem Körperbau, Level im Fenster, 1–3 je Kampf; `hunt-groups`) bis die Engine genug Tötungen zählt; Rückzugsregeln des Profils |
@@ -250,7 +252,8 @@ Fallschlüssel `adventure.run`: `cls`, `level`, `kit`, `gear`, `potions`, `strat
 zweimal starb, gibt er ab; `"never"` = beharrlicher Belastungsfall), `max_reloads` (20, vor dem Rücksprung geprüft),
 `danger_level`, `danger_offset`, `danger_behaviour` (Reisegefahr wie `travel.journey`), `encounter` (Gegnerzahl der
 Jagd: `"quota"` = bisherige Regel 1 bis min(3, Rest), `{fixed: n}` = festes markiertes Szenario), `stop_turn_ins`
-(Ende nach n erledigten Aufträgen), `follow_up` (ein Folgekampf im Endzustand ohne Rast und Auffüllung:
+(Ende nach n erledigten Aufträgen), `kinds` (`["hunt"]` Standard, `["hunt","catch"]` mit Lebendfang), `catch_tries` (3),
+`trace` (`replay`), `follow_up` (ein Folgekampf im Endzustand ohne Rast und Auffüllung:
 `{anchor, species, offset, count, band, opening}`), `label` (Name der Reihe). Jeder andere Schlüssel wird mit der
 zuständigen Aufgabe abgelehnt (Reisemittel und AGI: `travel.journey`); nichts fällt still auf einen Standard zurück.
 
@@ -278,5 +281,7 @@ dem eigenen, keine Tränke) mit Rücksprung und mit Ende, gepaart mit `vorsichti
 Levels, ein und zwei Gegner, L5 und L10, drei Klassen, gleiche Seeds je Gegnerart.
 `e8_views.json` (ASL-08): zwei vorab festgelegte Ansichten je Klasse, `guild-only` (`fallback: wait`, darf am fehlenden
 Angebot scheitern) und `mixed` (`fallback: lab`), gleiche Seeds. Nie nachträglich filtern.
+`e8_catch.json` (ASL-08): Jagden allein gegen Jagden und Lebendfang, F → E, drei Klassen, gleiche Seeds; der Bericht
+trennt die Aufträge nach Art (`contract_log[].kind`, `field` mit Versuchen und Proben).
 `e8_u36.json` (ASL-10): Krieger L1, Quick Slash + Cleave gegen Cleave + Guard, Ende nach drei Abgaben, dann ein
 Folgekampf gegen drei Gegner (Anker `boar` als „ice ram“, Annahme) im Endzustand. Plausibilitätskontrolle, kein Ziel.

@@ -226,3 +226,19 @@ test('replay: one row again on its own seed, the same result, with the decision 
   assert.equal(strip(again), strip(row));
   assert.ok(again.fights.length === row.encounters.length && again.fights.every((f) => f.trace.length > 0));
 });
+
+test('review D (ASL-08): a live capture through the product: the field choice, a failed and a passed AGI check, the latch at the hall, one payout', async () => {
+  const cfg = { task: 'adventure.run', reps: 1, defaults: { cls: 'warrior', level: 2, max_contracts: 8, kinds: ['hunt', 'catch'], catch_tries: 1, build: 'offensive' } };
+  const r = (await run(cfg)).rows[0];
+  assert.equal(r.status, 'ok'); assert.equal(r.violation_count, 0); assert.equal(r.kinds, 'hunt+catch');
+  const caught = r.contract_log.filter((x) => x.kind === 'catch');
+  const failed = caught.find((x) => x.outcome === 'short'), done = caught.filter((x) => x.outcome === 'done');
+  // a failed check: home without the animal, nothing paid; the same contract later, caught and paid once
+  assert.ok(failed && failed.field.checks.length === 1 && !failed.field.checks[0].success && failed.pay === 0 && failed.done === 0);
+  assert.ok(done.some((x) => x.id === failed.id && x.field.checks[0].success && x.pay > 0 && x.xp > 0 && x.done === 1));
+  assert.ok(done.every((x) => x.field.checks.at(-1).stat === 'AGI'));
+  assert.ok(r.assumptions.includes('catch-tries'));
+  // hunts only (the default): a capture stays on the board as BRING
+  const h = (await run({ ...cfg, defaults: { ...cfg.defaults, kinds: undefined } })).rows[0];
+  assert.ok(!h.contract_log.some((x) => x.kind === 'catch') && !h.board.kinds.catch);
+});

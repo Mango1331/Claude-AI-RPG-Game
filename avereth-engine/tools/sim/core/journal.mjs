@@ -18,13 +18,16 @@ export class Journal {
     this.raw = []; // the booked events themselves, parallel to entries (readers that need the event, e.g. developmentFeats)
     this.reverted = [];
     this.refs = new Set();
+    // observer(e): called after each booked event, as the product's emit calls its watch (objectives.js watchWindows);
+    // what it emits is booked the same way. Off for events an engine call already watched itself (observe: false).
+    this.observer = null;
   }
 
   /** Apply engine events to the state. */
-  book(events, { module, cause, ref = null } = {}) {
+  book(events, { module, cause, ref = null, observe = true } = {}) {
     if (!module || !cause) throw Error('journal: module and cause required');
     this.#ref(ref);
-    for (const e of events || []) { this.#check(this.s, e); applyEvent(this.s, e); this.#record(e, module, cause, ref); }
+    for (const e of events || []) { this.#check(this.s, e); applyEvent(this.s, e); this.#record(e, module, cause, ref); if (observe && this.observer) this.observer(e); }
     return this;
   }
 

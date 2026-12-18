@@ -219,6 +219,7 @@ export function payContract(adv, offer, ref) {
  * One contract's way: there, the work at the site (fights or site work), the retreat rules, back home. offer.work
  * (optional, e.g. a Guild hunt of adventure/loop.mjs): {situation(adv, k), until(adv), max} replaces the board row's
  * fights: fights of its situation until its goal is met (until) or max fights; not met then = outcome 'short'.
+ * work.field(adv) (a catch): the work at the site without a fight; until says whether it got done.
  * Apart (GPT-Gegenreview ASL-04): reached (he arrived at the site), work (the outcome at the site), home ('arrived',
  * 'there' when he never left it, 'returned' when he turned back on the way home and did not get there after two more
  * tries with a rest, 'death', 'stuck'). Work done but not home: outcome 'stranded', never a payout away from home.
@@ -243,6 +244,8 @@ export function job(adv, model, offer, home, opts = {}) {
       adv.count('inputs.site', work);
       book(adv, [{ t: 'time.advanced', d: { minutes: work * SITE_WORK_MINUTES_PER_INPUT, why: 'site work' } }], 'site');
     }
+    // work without a fight (a Guild catch, adventure/loop.mjs): the field choice of the product at the site
+    if (work?.field) out.field = work.field(adv);
     for (let k = 0; k < n && !out.outcome; k++) {
       if (work?.until(adv)) break;
       const r = fight(adv, work ? work.situation(adv, k) : siteSituation(adv, offer, k), { path: 'play', trace: adv.trace || 'none' });

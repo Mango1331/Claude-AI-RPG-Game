@@ -1,0 +1,13 @@
+{
+  "_note": "Gegenreview ASL-08 · the second mechanical example: live captures of the board (family capture, BRING) through the product's field choice (#field catch: an easy AGI check, 10 minutes, the animal in his custody), the latch at the hall and the turn-in. F→E from level 1 at Glassmere, hunts only against hunts and captures, same seeds per class and repetition. A failed check: he goes home without the animal and tries again on his next cycle (retries), catch_tries 3 at the place.",
+  "task": "adventure.run",
+  "reps": 4,
+  "pair_ignore": ["kinds", "label"],
+  "reference": { "label": "hunts", "axis": ["kinds", "label"] },
+  "defaults": { "level": 1, "potions": { "hp": 1 }, "max_contracts": 40, "stop_level": 15, "death_policy": "reload", "strategy": "sofortkaeufer" },
+  "grid": { "cls": ["warrior", "mage", "rogue"] },
+  "cases": [
+    { "id": "hunts", "label": "hunts", "kinds": ["hunt"] },
+    { "id": "hunts+catch", "label": "hunts+catch", "kinds": ["hunt", "catch"] }
+  ]
+}

@@ -13,6 +13,8 @@
 // refused with the task that takes it (travel modes and AGI: travel.journey only); nothing falls back silently.
 // ASL-10: stop_turn_ins (he stops after n contracts done); follow_up {anchor, species, offset [lo, hi] to his level,
 // count, band, opening}: one more fight in his end state, nothing refilled, no rest (a marked lab situation).
+// ASL-08: kinds (["hunt"]; ["hunt", "catch"] also takes the board's live captures: the product's field choice, an AGI
+// check, the animal in his custody to the hall), catch_tries (3).
 // Config: reference = {label} for the paired comparison (same pair and repetition = same seed, same death policy);
 // pair the strategies with pair_ignore ["strategy", "market", "strategy_overrides", "label"] (Etappe 7).
 import { createAdventurer } from '../core/adventurer.mjs';
@@ -39,7 +41,7 @@ const nameOf = (x, d) => (typeof x === 'string' ? x : x?.name || d);
 
 const KEYS = new Set(['id', 'pair', 'key', 'label', 'cls', 'level', 'kit', 'gear', 'potions', 'companions', 'build', 'profile', 'profile_overrides', 'strategy', 'strategy_overrides',
   'home', 'death_policy', 'max_contracts', 'stop_level', 'max_days', 'market', 'fallback', 'idle_days', 'retries', 'max_fights', 'avoid_after', 'max_reloads',
-  'danger_level', 'danger_offset', 'danger_behaviour', 'encounter', 'stop_turn_ins', 'follow_up', 'trace']);
+  'danger_level', 'danger_offset', 'danger_behaviour', 'encounter', 'stop_turn_ins', 'follow_up', 'trace', 'kinds', 'catch_tries']);
 const ELSEWHERE = { mode: 'travel.journey (travel modes are not in the adventure loop)', animals: 'travel.journey', agi: 'travel.journey (the AGI pace is not in the adventure loop)',
   base_kph: 'travel.journey', prefer: 'travel.journey', stats: 'the build key (its weights set the stats)', evolution: 'progression (the loop takes the offers as they come)',
   foe: 'tactics.fight', count: 'tactics.fight or encounter', band: 'tactics.fight', opening: 'tactics.fight', danger: 'danger_level, danger_offset, danger_behaviour' };
@@ -47,6 +49,7 @@ const ELSEWHERE = { mode: 'travel.journey (travel modes are not in the adventure
 export function checkKeys(cs) {
   const bad = Object.keys(cs).filter((k) => !KEYS.has(k));
   if (bad.length) throw Error(`adventure.run does not take ${bad.map((k) => `"${k}"${ELSEWHERE[k] ? ` (use ${ELSEWHERE[k]})` : ''}`).join(', ')}; it takes ${[...KEYS].filter((k) => !['id', 'pair', 'key'].includes(k)).join(', ')}`);
+  if (cs.kinds != null && !(Array.isArray(cs.kinds) && cs.kinds.length && cs.kinds.every((k) => ['hunt', 'catch'].includes(k)))) throw Error(`kinds: a list of "hunt", "catch", not ${JSON.stringify(cs.kinds)}`);
   if (cs.encounter != null && cs.encounter !== 'quota' && !(typeof cs.encounter === 'object' && Number.isInteger(cs.encounter.fixed) && cs.encounter.fixed >= 1 && cs.encounter.fixed <= 6)) throw Error(`encounter: 'quota' or {fixed: 1..6}, not ${JSON.stringify(cs.encounter)}`);
 }
 const dangerOf = (cs) => ({ ...(cs.danger_level ? { level: cs.danger_level } : {}), ...(cs.danger_offset ? { offset: cs.danger_offset } : {}), ...(cs.danger_behaviour ? { behaviour: cs.danger_behaviour } : {}) });
@@ -98,7 +101,8 @@ export const adventureTask = {
     const gold0 = adv.pc.gold;
     const r = adventure(adv, model, { strategy: S, home, build, deathPolicy: cs.death_policy || 'reload', maxContracts: cs.max_contracts ?? 20, stopLevel: cs.stop_level ?? 29,
       maxDays: cs.max_days ?? null, market: { master: cs.market === 'master' }, fallback: cs.fallback || 'lab', idleDays: cs.idle_days ?? 1, retries: cs.retries ?? 1, maxFights: cs.max_fights ?? 8,
-      avoidAfter: cs.avoid_after === 'never' ? Infinity : cs.avoid_after ?? 2, maxReloads: cs.max_reloads ?? 20, danger, encounter, stopTurnIns: cs.stop_turn_ins ?? null });
+      avoidAfter: cs.avoid_after === 'never' ? Infinity : cs.avoid_after ?? 2, maxReloads: cs.max_reloads ?? 20, danger, encounter, stopTurnIns: cs.stop_turn_ins ?? null,
+      kinds: cs.kinds || ['hunt'], catchTries: cs.catch_tries ?? 3 });
     // what he has at the end (ASL-10): his resources as the run left them, then the follow-up fight in that state
     const dEnd = deriveCharacter(adv.pc, c), end = { hp: adv.pc.hp, max_hp: dEnd.maxHp, mp: adv.pc.mp, max_mp: dEnd.maxMp, sta: adv.pc.sta, max_sta: dEnd.maxSta, potions: hpPotions(adv), to_e: Math.max(0, 15 - adv.pc.level) };
     let follow_up = null;
@@ -127,7 +131,7 @@ export const adventureTask = {
       encounters: r.encounters.map((e) => [e.n, e.where, e.foes.join('+'), e.outcome, e.pc_level, e.reverted ? 1 : 0]), ...(adv.trace ? { fights: r.encounters } : {}),
       board: r.board, promotions: r.promotions, first_promotion_level: r.promotions[0]?.level ?? null, registration_fee: r.registration?.fee ?? null,
       gold_by: r.gold_by, xp_by: r.xp_by, class: r.class, developments: r.developments.length, violations: r.violations, violation_count: r.violations.length,
-      level_at: r.level_at, contract_log: r.contracts.map((x) => ({ n: x.n, id: x.id, source: x.source, title: x.title, species: x.species, window: x.window, need: x.need, done: x.done, outcome: x.outcome, reached: x.reached, home: x.home,
+      kinds: (cs.kinds || ['hunt']).join('+'), level_at: r.level_at, contract_log: r.contracts.map((x) => ({ n: x.n, id: x.id, source: x.source, kind: x.kind, ...(x.field ? { field: x.field } : {}), title: x.title, species: x.species, window: x.window, need: x.need, done: x.done, outcome: x.outcome, reached: x.reached, home: x.home,
         ...(x.death ? { death: x.death } : {}), ...(x.reverted ? { reverted: true } : {}), pay: x.pay ?? 0, xp: x.quest_xp ?? 0, ...(x.pay_gross != null ? { pay_gross: x.pay_gross } : {}), ...(x.xp_gross != null ? { xp_gross: x.xp_gross } : {}), pc_level: x.pc_level, minutes: x.minutes ?? null })),
       gear_gold: gear.total, gear_ranks: ['weapon', 'armor', 'offhand'].map((k) => (eq[k]?.object ? adv.s.objects[eq[k].object]?.profile?.rank || '?' : '-')).join(''),
       potions_left: hpPotions(adv),

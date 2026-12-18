@@ -1,5 +1,7 @@
 # U36 – Persönlicher Usertest .311: GPT-Review und Feinschliff-Sammlung
 
+[Feinschliff-Patch nach U36 · Bearbeitungsstand und Abnahme](../../recherche/AVERETH_FEINSCHLIFF_U36/README.md)
+
 **18.12.2026 · Glassmere, Warrior Alaric Red · bis M60 · A0 .311.** [Quellenmanifest](MANIFEST.md) · [Feedback 1](feedback/01.txt) · [Feedback 2](feedback/02.txt) · [Feedback 3](feedback/03.txt).
 
 **Nutzerentscheidung nach dem Review:** Befunde und Spielgefühl zunächst aus weiteren natürlichen Usertests sammeln. Erst anschließend einen zusammenhängenden mittleren bis größeren „Kleinigkeiten“-Patch beauftragen. Kein isolierter Sofortpatch, keine neue Architektur-, Produkt- oder persönliche Installationsfreigabe. Balancing und neue Mechaniken separat anhand des Adventure Simulation Labs untersuchen. Dieses Dokument ist ein Sammel- und Prüfstand, kein Implementierungsauftrag.

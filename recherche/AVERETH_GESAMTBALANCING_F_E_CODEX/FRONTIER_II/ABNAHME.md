@@ -18,7 +18,7 @@ source_rev=386d95cb0c2079be7e0b89f6032cd8efddfa7bde
 root=$(mktemp -d)
 python3 -B avereth-engine/tools/sim/f2/pack.py "$root/test" "$source_rev"
 (cd "$root/test" && sha256sum -c SHA256SUMS)
-(cd "$root/test/active" && sha256sum -c CHANGES.txt)
+(cd "$root/test/active" && sha256sum -c ../CHANGES.txt)
 ```
 
 Der direkte Patch lässt sich unabhängig davon auf ein neu entpacktes `git archive 10653b2d6259a4f5f8efd0e5dc161f60a11a3115 avereth-engine` anwenden. Das Ziel ist der Ordner **über** `avereth-engine`. Dort den entpackten Patch mit `git apply --check --whitespace=error /absoluter/Pfad/Frontier-II.patch` prüfen, anschließend ohne `--check` anwenden und die Dateisummen kontrollieren. Für die Übernahme nach ausdrücklicher Freigabe den Basisstand erneut prüfen. Bei inzwischen abweichendem A0 sind Konflikte und betroffene Verträge separat zu prüfen. Den Lab-Zweig als Ganzes zu übernehmen würde Versuchsdaten, Modellarme und Runner einbringen.
@@ -31,7 +31,7 @@ Der direkte Patch lässt sich unabhängig davon auf ein neu entpacktes `git arch
 | Kritische Treffer | Twin Fang pro tatsächlich ausgeführtem Schlag, Vorschau ohne Wurf, Quellen und Obergrenzen, Abbruch am besiegten Ziel, Edit, Revision und erneutes Falten | Produkt `frontier_ii`, Labor `f2/critical.test.mjs`, `fe` |
 | Aktionsplatz und Heilung | Nebenaktion konkurriert mit Schritt und Guard, Einzelverbrauch und Aktionsfolge, knappe HP, Deckel und unveränderte Preisbasis | `e7_inventory`, `r281_use_ammo`, `p03_geometry`, `stage_guild`, [Dosisprüfung](OPTIMIERUNG.md) |
 | Lehrware | Rogue mit unzureichendem Guthaben, dann Kauf von Earth Ward für 400 G, genau einmal Stein verbrauchen, laden, MP zahlen und Treffer abfangen | Produkt `frontier_ii` mit vorbereitetem Markt und Gegner |
-| Vier Passivplätze | Expliziter Tausch, alter ATK-Bonus entfällt, Kritbonus am echten Angriff wächst nach Laden | Produkt `frontier_ii` mit vorbereiteten Belegen |
+| Vier Passivplätze | Expliziter Tausch, alter ATK-Bonus entfällt, Vorschau von Twin Fang im Kampf zeigt nach dem Laden die höhere Kritchance | Produkt `frontier_ii` mit vorbereiteten Belegen |
 | Priorität | Pending, offen, abgelehnt, angenommen, mehrfach geeigneter Sieg, anderer Schlüssel und Wiederholung ohne neuen Erwerb | [GPT-FE-04 mit Rot/Grün](F2-passive.md), Labor `f2/passives.test.mjs` |
 | Kampfregie | Lokale Runde, erzählpflichtige Entwicklung, Angebot genau einmal, explizite spätere Annahme | Produkt `kampfregie` und [aktive Schwellenprobe](OPTIMIERUNG.md) |
 | Rang und Geld | Einzelware nach Kauf und nach Rangaufstieg, Ausrüstbarkeit, echte Zahlungen, unzureichende Mittel, Wiederverkauf und Vorschau | [Handel](F2-econ.md), `stage_trade_routine`, `handel_stufe2_richtpreise`, Labor `f2/economy.test.mjs` |

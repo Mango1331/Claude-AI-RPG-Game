@@ -18,6 +18,7 @@ Die Kontrollbrücke vergleicht eine Wiederholung je Fall der alten Abschlussläu
 * [Brettwahl und Standwache](F2-brettdaten.md) · [Kassen und Investitionen](F2-kasse.md)
 * [Optimierung und technische Gegenproben](OPTIMIERUNG.md) · [Kampf und Heilung](F2-handlung.md) · [Orte und Laufbahnen](O-tabellen.md)
 * [Bezahlte Builds und Korrektur des Schutzwechsels](F2-invest.md) · [O-Builds vor Korrektur](O-builds.md) · [E-Prüfungen vor Korrektur](O-late.md)
+* [Antworten auf GPT-FE-01 bis -07 und sechs Kombinationen](BEFUNDE.md) · [Lernmotive](F2-Vpassiv.md) · [Markt und Rücklage](F2-Vmarkt.md)
 * [Bestätigung der Laufbahnen](HOLDOUT.md) · [Bestätigung mit 51.264 Kämpfen](F2-Vkampf.md) · [Ketten und echte Dungeonaufträge](F2-Vwege.md) · [Spieltest und Änderungen](SPIELTEST.md) · [Technische Prüfung](ABNAHME.md)
 * [Aktionen, Schutz und Krit](F2-combat.md) · [Dungeonverträge](F2-dungeon.md)
 * [Gilde, Einstiegsangebot, Lohn und feste Gruppen](F2-board.md)

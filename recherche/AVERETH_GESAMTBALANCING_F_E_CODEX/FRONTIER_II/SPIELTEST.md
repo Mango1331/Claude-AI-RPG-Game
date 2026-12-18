@@ -23,7 +23,7 @@ Ein kurzer Hinweis auf die Situation, die erwartete Folge und das, was tatsächl
 
 **Drei Startideen.** Jede genannte Kombination verbraucht beide Plätze.
 
-* Warrior mit *Storm Step* und *Cleave* schließt schneller auf, erhält nach dem Treffer vorübergehend 8 MDEF und kann Gruppen treffen. Mit *Heavy Slash* statt *Cleave* gewinnt das harte Einzelziel an Bedeutung. Mit *Guard* gibst du einen Angriff auf, um auch bei Körperkontakt eine Schutzwahl zu haben.
+* Warrior mit *Storm Step* und *Cleave* schließt schneller auf, erhält nach dem Treffer vorübergehend 8 MDEF und kann Gruppen treffen. Mit *Heavy Slash* statt *Cleave* gewinnt das harte Einzelziel an Bedeutung. Wenn du *Guard* statt *Cleave* wählst, belegst du einen der beiden Startplätze mit Schutz. Im Kampf bleibt dein Hauptangriff frei.
 * Mage mit *Thunderstone* und *Arcane Wave* hat eine Antwort auf unterschiedliche Abwehr. Der Stein nutzt die eigene Magiestärke gegen körperliche DEF. Dafür musst du näher heran. *Flame Lance* ist die Alternative für einen gezielten Schlag aus der Distanz.
 * Rogue mit *Twin Fang* und *Fan of Blades* wählt zwischen zwei präzisen Hieben und einer Gruppe. Rüstung wirkt gegen jeden einzelnen Hieb. *Evasive Step* statt des Fächers verschafft Bewegung und 35 Prozent Schutz. Der gewöhnliche Ausweichschritt gegen Fernschaden bleibt eine eigene Aktion mit 25 Prozent.
 

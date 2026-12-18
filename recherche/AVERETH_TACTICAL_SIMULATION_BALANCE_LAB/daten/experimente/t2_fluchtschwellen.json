@@ -1,0 +1,276 @@
+{
+ "experiment": "T2 Fluchtschwellen",
+ "engine": "4.3.0-c.6.6.311",
+ "node": "v22.23.5",
+ "seeds": [
+  9000,
+  9029
+ ],
+ "skript": "avereth-engine/tools/sim/lab/exp_behaviour.mjs t2",
+ "rows": [
+  {
+   "scenario": "F-W5-bear-boss (hopeless)",
+   "fleeAt": "start",
+   "n": 30,
+   "win": 0,
+   "death": 3,
+   "fled": 27,
+   "other": 0,
+   "rounds": 3.066666666666667,
+   "perSeed": "ddffffffffffdfffffffffffffffff"
+  },
+  {
+   "scenario": "F-W5-bear-boss (hopeless)",
+   "fleeAt": 0.75,
+   "n": 30,
+   "win": 0,
+   "death": 6,
+   "fled": 24,
+   "other": 0,
+   "rounds": 4.1,
+   "perSeed": "ddffffffffffdffffffdffdfffffdf"
+  },
+  {
+   "scenario": "F-W5-bear-boss (hopeless)",
+   "fleeAt": 0.5,
+   "n": 30,
+   "win": 0,
+   "death": 10,
+   "fled": 20,
+   "other": 0,
+   "rounds": 4.766666666666667,
+   "perSeed": "dddfffffffffddfffffddfddffffdf"
+  },
+  {
+   "scenario": "F-W5-bear-boss (hopeless)",
+   "fleeAt": 0.3,
+   "n": 30,
+   "win": 0,
+   "death": 11,
+   "fled": 19,
+   "other": 0,
+   "rounds": 5.066666666666666,
+   "perSeed": "dddfffffffffddfffdfddfddffffdf"
+  },
+  {
+   "scenario": "F-W5-bear-boss (hopeless)",
+   "fleeAt": 0.15,
+   "n": 30,
+   "win": 0,
+   "death": 19,
+   "fled": 11,
+   "other": 0,
+   "rounds": 5.8,
+   "perSeed": "ddddddffdfffddddfdfddfdddfdfdf"
+  },
+  {
+   "scenario": "F-W5-bear-boss (hopeless)",
+   "fleeAt": "never",
+   "n": 30,
+   "win": 0,
+   "death": 30,
+   "fled": 0,
+   "other": 0,
+   "rounds": 6.433333333333334,
+   "perSeed": "dddddddddddddddddddddddddddddd"
+  },
+  {
+   "scenario": "F-R8-bear-elite (hopeless)",
+   "fleeAt": "start",
+   "n": 30,
+   "win": 0,
+   "death": 0,
+   "fled": 30,
+   "other": 0,
+   "rounds": 1,
+   "perSeed": "ffffffffffffffffffffffffffffff"
+  },
+  {
+   "scenario": "F-R8-bear-elite (hopeless)",
+   "fleeAt": 0.75,
+   "n": 30,
+   "win": 0,
+   "death": 0,
+   "fled": 30,
+   "other": 0,
+   "rounds": 2.066666666666667,
+   "perSeed": "ffffffffffffffffffffffffffffff"
+  },
+  {
+   "scenario": "F-R8-bear-elite (hopeless)",
+   "fleeAt": 0.5,
+   "n": 30,
+   "win": 0,
+   "death": 2,
+   "fled": 28,
+   "other": 0,
+   "rounds": 3.066666666666667,
+   "perSeed": "ffffffffffffffddffffffffffffff"
+  },
+  {
+   "scenario": "F-R8-bear-elite (hopeless)",
+   "fleeAt": 0.3,
+   "n": 30,
+   "win": 0,
+   "death": 5,
+   "fled": 25,
+   "other": 0,
+   "rounds": 3.433333333333333,
+   "perSeed": "ffdfffdfffffffddfffffffdffffff"
+  },
+  {
+   "scenario": "F-R8-bear-elite (hopeless)",
+   "fleeAt": 0.15,
+   "n": 30,
+   "win": 0,
+   "death": 5,
+   "fled": 25,
+   "other": 0,
+   "rounds": 4.8,
+   "perSeed": "fffffffdfffffffffdfffdfdfdffff"
+  },
+  {
+   "scenario": "F-R8-bear-elite (hopeless)",
+   "fleeAt": "never",
+   "n": 30,
+   "win": 0,
+   "death": 30,
+   "fled": 0,
+   "other": 0,
+   "rounds": 5.8,
+   "perSeed": "dddddddddddddddddddddddddddddd"
+  },
+  {
+   "scenario": "F-M8-wolf3 (hopeless, pack)",
+   "fleeAt": "start",
+   "n": 30,
+   "win": 0,
+   "death": 27,
+   "fled": 3,
+   "other": 0,
+   "rounds": 3.8333333333333335,
+   "perSeed": "ddfddddfdddddddddddddddddddddf"
+  },
+  {
+   "scenario": "F-M8-wolf3 (hopeless, pack)",
+   "fleeAt": 0.75,
+   "n": 30,
+   "win": 0,
+   "death": 19,
+   "fled": 11,
+   "other": 0,
+   "rounds": 4.366666666666666,
+   "perSeed": "dddfffdfffdfdddfdfdddddddffddd"
+  },
+  {
+   "scenario": "F-M8-wolf3 (hopeless, pack)",
+   "fleeAt": 0.5,
+   "n": 30,
+   "win": 3,
+   "death": 17,
+   "fled": 10,
+   "other": 0,
+   "rounds": 6,
+   "perSeed": "ffffddfdddfdddddddwddfdwffwdfd"
+  },
+  {
+   "scenario": "F-M8-wolf3 (hopeless, pack)",
+   "fleeAt": 0.3,
+   "n": 30,
+   "win": 30,
+   "death": 0,
+   "fled": 0,
+   "other": 0,
+   "rounds": 4,
+   "perSeed": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  },
+  {
+   "scenario": "F-M8-wolf3 (hopeless, pack)",
+   "fleeAt": 0.15,
+   "n": 30,
+   "win": 30,
+   "death": 0,
+   "fled": 0,
+   "other": 0,
+   "rounds": 4,
+   "perSeed": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  },
+  {
+   "scenario": "F-M8-wolf3 (hopeless, pack)",
+   "fleeAt": "never",
+   "n": 30,
+   "win": 30,
+   "death": 0,
+   "fled": 0,
+   "other": 0,
+   "rounds": 4,
+   "perSeed": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  },
+  {
+   "scenario": "F-W12-shaman2 (close)",
+   "fleeAt": "start",
+   "n": 30,
+   "win": 0,
+   "death": 0,
+   "fled": 30,
+   "other": 0,
+   "rounds": 2,
+   "perSeed": "ffffffffffffffffffffffffffffff"
+  },
+  {
+   "scenario": "F-W12-shaman2 (close)",
+   "fleeAt": 0.75,
+   "n": 30,
+   "win": 0,
+   "death": 0,
+   "fled": 30,
+   "other": 0,
+   "rounds": 3,
+   "perSeed": "ffffffffffffffffffffffffffffff"
+  },
+  {
+   "scenario": "F-W12-shaman2 (close)",
+   "fleeAt": 0.5,
+   "n": 30,
+   "win": 0,
+   "death": 0,
+   "fled": 30,
+   "other": 0,
+   "rounds": 3,
+   "perSeed": "ffffffffffffffffffffffffffffff"
+  },
+  {
+   "scenario": "F-W12-shaman2 (close)",
+   "fleeAt": 0.3,
+   "n": 30,
+   "win": 0,
+   "death": 24,
+   "fled": 6,
+   "other": 0,
+   "rounds": 4.8,
+   "perSeed": "dfffddddddddddddddfddfddddddfd"
+  },
+  {
+   "scenario": "F-W12-shaman2 (close)",
+   "fleeAt": 0.15,
+   "n": 30,
+   "win": 2,
+   "death": 27,
+   "fled": 1,
+   "other": 0,
+   "rounds": 5.466666666666667,
+   "perSeed": "ddddddwddddddddddddwdddfdddddd"
+  },
+  {
+   "scenario": "F-W12-shaman2 (close)",
+   "fleeAt": "never",
+   "n": 30,
+   "win": 19,
+   "death": 11,
+   "fled": 0,
+   "other": 0,
+   "rounds": 5.033333333333333,
+   "perSeed": "wwwwwwwdddwwddwdddwwdwwdwwdwww"
+  }
+ ]
+}

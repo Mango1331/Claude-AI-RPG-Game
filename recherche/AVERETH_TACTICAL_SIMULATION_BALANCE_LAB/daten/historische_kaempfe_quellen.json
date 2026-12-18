@@ -1,0 +1,2616 @@
+{
+ "dateien": [
+  {
+   "datei": "testrun_10b/archiv/batch-20261101-174704Z/001-guild-warrior/20261101-174705Z-current_test/evaluation.json",
+   "herkunft": "tree",
+   "format": "evaluation",
+   "begegnungen": 2
+  },
+  {
+   "datei": "testrun_10b/archiv/batch-20261101-174704Z/002-guild-mage/20261101-180428Z-current_test/evaluation.json",
+   "herkunft": "tree",
+   "format": "evaluation",
+   "begegnungen": 2
+  },
+  {
+   "datei": "testrun_10b/archiv/batch-20261101-174704Z/003-guild-rogue/20261101-181218Z-current_test/evaluation.json",
+   "herkunft": "tree",
+   "format": "evaluation",
+   "begegnungen": 21
+  },
+  {
+   "datei": "testrun_10b/archiv/codex-204-glassmere-20261120/originalchat.jsonl.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user-20261104-162404/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user-20261104-162404/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user-20261105-050449/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user-20261105-050449/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user-20261106-072640/originals/chat.jsonl.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user-20261106-072640/originals/events.json.gz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user-20261118-011503/originals/phase_b_chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user-20261118-011503/originals/phase_b_events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user-20261118-011503/originals/phase_c_chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user-20261118-011503/originals/phase_c_events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user-20261119-010838/originals/Avereth Engine Test v4 - 2026-11-19@01h08m38s866ms.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user-20261119-010838/originals/avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-11-19@01h08m38s866ms_].json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user-20261121-171341-204/ORIGINAL_CHAT_PHASE2.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user-20261121-171341-204/ORIGINAL_EVENTS_PHASE2.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user07-camp-openrouter-20261122/camp-chat.jsonl.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/user07-camp-openrouter-20261122/suche-chat.jsonl.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261204-abc-reisearchitektur/A-285-seed285/avereth-events.json.gz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261204-abc-reisearchitektur/B-284-seed286/avereth-events.json.gz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261204-abc-reisearchitektur/C-open-seed285/avereth-events.json.gz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261204-abc2-langlauf/A2-seed285/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261204-abc2-langlauf/A2-seed286/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 6,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261204-abc2-langlauf/C2-seed285-abbruch/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261204-abc2-langlauf/C2-seed285b/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261204-abc2-langlauf/CM-seed285/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261204-abc2-langlauf/CM-seed286/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261205-opt-reise/C2-seed289/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261205-opt-reise/C2-seed290-abbruch145/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261205-opt-reise/K1-seed287-explorativ/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261205-opt-reise/K1-seed288-explorativ/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261205-opt-reise/K2-seed289/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-claude-k1-abschluss/kampagnen/A0-24042/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-claude-k1-abschluss/kampagnen/A0-24046/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 5,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-claude-k1-abschluss/kampagnen/A0-24049/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 5,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-claude-k1-abschluss/kampagnen/K1-24041b/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-claude-k1-abschluss/kampagnen/K1-24042/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-claude-k1-abschluss/kampagnen/K1-24049/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-claude-k1-abschluss/kampagnen/K2-24042/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-claude-k1-abschluss/kampagnen/K2-24046/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-claude-k1-abschluss/kampagnen/K2-24049/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 5,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-claude-k1-abschluss/kampagnen/K3-24041b/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-claude-k1-abschluss/kampagnen/K3-24042/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-claude-k1-abschluss/kampagnen/K3-24042b/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-claude-k1-abschluss/kampagnen/K3-24046/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-claude-k1-abschluss/kampagnen/K3-24046b/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/A0-19013-r1/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/A0-19014/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/A0-19018-r1/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/B0-19013/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/B0-19014-r1/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/B0-19015-r1/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-codex-ab-architektur/folgeprobe/B1-19018-folge/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-codex-ab-architektur/gegenprobe/A1-19015/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-codex-ab-architektur/gegenprobe/A1-19018/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-codex-ab-architektur/gegenprobe/B1-19015/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261207-codex-ab-architektur/gegenprobe/B1-19018/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 5,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/P2-K13-R-24061/20261210-040642Z-nt_p2_rogue/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/P2-K13-W-24063/20261210-041603Z-nt_p2_warrior/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/P2-K14-M-24069/20261210-045642Z-nt_p2_mage/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/X-D-31103/20261210-023112Z-nt_d_hunt/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/X-D-31104/20261210-023738Z-nt_d_hunt/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/phase1/P1-D-31009/20261210-013136Z-nt_d_hunt/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/phase1/P1-E-31011/20261210-013456Z-nt_e_dungeon/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/phase1/P1-G-31015/20261210-014323Z-nt_g_object/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-M-24042/20261210-031149Z-nt_p2_mage/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-M-24051-T1/20261210-043007Z-nt_p2_mage/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-M-24059/20261210-034807Z-nt_p2_mage/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-R-24046/20261210-031219Z-nt_p2_rogue/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-R-24053-T1/20261210-034907Z-nt_p2_rogue/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-W-24041/20261210-031119Z-nt_p2_warrior/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-W-24049/20261210-031949Z-nt_p2_warrior/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-W-24057-T1/20261210-041847Z-nt_p2_warrior/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 8,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/abgebrochen/M3-M-32059/20261210-195951Z-nt_p2_mage_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/abgebrochen/M3-R-32061/20261210-200022Z-nt_p2_rogue_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/gegenproben/M4-A-31001/20261210-190813Z-nt_a_tavern_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/gegenproben/M4-A-31029/20261210-220321Z-nt_a_tavern_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/gegenproben/M4-D-31007/20261210-210002Z-nt_d_hunt_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/gegenproben/M4-D-31023/20261210-215849Z-nt_d_hunt_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/gegenproben/M4-E-31008/20261210-210443Z-nt_e_dungeon_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/gegenproben/M4-E-31011/20261210-210554Z-nt_e_dungeon_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/gegenproben/M4-G-31015-T1/20261210-212703Z-nt_g_object_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/phase1/M1-D-31007-T1/20261210-154824Z-nt_d_hunt_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/phase1/M1-E-31011/20261210-153638Z-nt_e_dungeon_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-M-32045/20261210-163143Z-nt_p2_mage_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-M-32051/20261210-172852Z-nt_p2_mage_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-M-32059-T1/20261210-202437Z-nt_p2_mage_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 5,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-R-32043/20261210-163033Z-nt_p2_rogue_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-R-32053/20261210-183420Z-nt_p2_rogue_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 6,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-R-32061-T1/20261210-202508Z-nt_p2_rogue_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32041/20261210-161552Z-nt_p2_warrior_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32041-T1/20261210-172921Z-nt_p2_warrior_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32047-T1/20261210-180429Z-nt_p2_warrior_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32055/20261210-190323Z-nt_p2_warrior_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32057/20261210-191856Z-nt_p2_warrior_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32063/20261210-212047Z-nt_p2_warrior_hud/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 5,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/abgebrochen/N1-G-41004/20261211-005007Z-nu_s_guild/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/abgebrochen/N2-W-42001/20261211-020107Z-nu_free_w/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/abgebrochen/N3-R-42005/20261211-032133Z-nu_free_r_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/abgebrochen/N5-R-42010/20261211-042158Z-nu_free_r_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/abgebrochen/N6-R-42010/20261211-050952Z-nu_free_r_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-M-43003/20261211-061947Z-nu_free_m_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-M-43003-N8/20261211-063949Z-nu_free_m_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-M-43003-N8-T3/20261211-070959Z-nu_free_m_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-R-43002/20261211-061927Z-nu_free_r_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-R-43002-N8/20261211-063929Z-nu_free_r_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-W-43001/20261211-061907Z-nu_free_w_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase1_nutzerprofil/N1-B-41001/20261211-005602Z-nu_s_recover/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase1_nutzerprofil/N1-B-41003/20261211-004506Z-nu_s_recover/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase1_nutzerprofil/N1-G-41004-T1/20261211-010308Z-nu_s_guild/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase1_nutzerprofil/N1-H-41003/20261211-005622Z-nu_s_hunt/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase1_nutzerprofil/N1-H-41004/20261211-004731Z-nu_s_hunt/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase1_vergleichsspieler/N1-GX-41001-T2/20261211-010250Z-nu_s_guild_old/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase2/N2-M-42003/20261211-020147Z-nu_free_m/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 6,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase2/N2-R-42002/20261211-020127Z-nu_free_r/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase2/N2-W-42001-T1/20261211-021110Z-nu_free_w/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 6,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase2/N3-M-42006/20261211-032153Z-nu_free_m_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase2/N3-R-42005-T1/20261211-033227Z-nu_free_r_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase2/N3-W-42004/20261211-032113Z-nu_free_w_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 7,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase2/N4-M-42009/20261211-035414Z-nu_free_m_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase2/N4-R-42008/20261211-035354Z-nu_free_r_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase2/N6-R-42008/20261211-050932Z-nu_free_r_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase2/N6-R-42010-T1/20261211-051536Z-nu_free_r_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase3/P3-M-43003-N8-T1/20261211-064752Z-nu_free_m_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase3/P3-R-43002-N8-T1/20261211-064710Z-nu_free_r_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase3/P3-R-43002-N8-T3/20261211-070824Z-nu_free_r_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 6,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261211-nutzertest/kampagnen/phase3/P3-W-43001-N8/20261211-063909Z-nu_free_w_v3/avereth-events.json.xz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 5,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261216-ui-naturtest/kampagnen/ivo.chat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 8,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261216-ui-naturtest/kampagnen/ivo.events.json.gz",
+   "herkunft": "tree",
+   "format": "eventliste",
+   "begegnungen": 8,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261216-ui-naturtest/kampagnen/ivo.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 8,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261216-ui-naturtest/kampagnen/linn.chat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261216-ui-naturtest/kampagnen/linn.events.json.gz",
+   "herkunft": "tree",
+   "format": "eventliste",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261216-ui-naturtest/kampagnen/linn.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261216-ui-naturtest/kampagnen/mara.chat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261216-ui-naturtest/kampagnen/mara.events.json.gz",
+   "herkunft": "tree",
+   "format": "eventliste",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261216-ui-naturtest/kampagnen/mara.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261216-ui-naturtest/kampagnen/pilot.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/bero-a.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/bero-b.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/bero-b.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/ivo-a.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/ivo-b.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/ivo-c.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/ivo-c.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/ivo-d2.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/ivo-d2.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/tavi-a.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/tavi-b.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/tavi-b.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/tavi-c.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/tavi-c.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/tavi-d.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_a/tavi-d.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_b/B1-handel.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_b/B1-handel.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_b/B4-gefaehrten.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_b/B4-gefaehrten.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_b/B5-dungeon.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_b/B5-dungeon.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_b/B5b-dungeon.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261217-naturtest-305/kampagnen/phase_b/B5b-dungeon.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A1-krieger-r.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A1-krieger-r.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A1-krieger.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A1-krieger.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A2-schurke.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A2-schurke.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A3-magier-r.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A3-magier-r.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A3-magier-r2.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A3-magier-r2.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A3-magier-r3.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A3-magier-r3.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A3-magier.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A3-magier.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A4-ersatz.gz",
+   "herkunft": "tree",
+   "format": "stage2",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261218-naturtest-307k/kampagnen/A4-ersatz.rawchat.json.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261122-161817-205/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261122-161817-205/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261123-042623-207/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261123-042623-207/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261123-075443-207/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261123-075443-207/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261124-014928-208/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261124-014928-208/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261125-005145-211/originals/User12_211_Quellenarchiv.zip!phase-a/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261125-005145-211/originals/User12_211_Quellenarchiv.zip!phase-a/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261125-005145-211/originals/User12_211_Quellenarchiv.zip!phase-b/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261125-005145-211/originals/User12_211_Quellenarchiv.zip!phase-b/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261125-212154-213/originals/avereth-events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261125-212154-213/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261126-010332-215/originals/avereth-events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261126-010332-215/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261126-085419-218/originals/avereth-events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 5,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261126-085419-218/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 5,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261126-233937-220/originals/avereth-events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261126-233937-220/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261128-163231-265/originals_266/avereth-events.json.gz",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261128-163231-265/originals_266/chat.jsonl.gz",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261129-173129-270/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261129-173129-270/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261130-143042-276/fortsetzung_2/originals/chat_M49_M78.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261130-143042-276/fortsetzung_2/originals/events_M49_M78.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261130-143042-276/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261130-143042-276/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261130-195255-277/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261130-195255-277/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261202-141141-283/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261202-141141-283/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261202-204327-283/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261202-204327-283/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261203-033638-284/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261203-033638-284/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261207-020724-286/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261207-020724-286/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261212-025145-287/originals/chat_02.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 7,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261212-025145-287/originals/events_02.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 7,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261212-092111-287/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261212-092111-287/originals/chat_02.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 5,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261212-092111-287/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261212-092111-287/originals/events_02.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 5,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261213-083903-288/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 8,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261213-083903-288/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 8,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261213-083903-288/snapshot_02/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 8,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261213-083903-288/snapshot_02/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 8,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261213-083903-288/snapshot_03/originals/chat.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 13,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261213-083903-288/snapshot_03/originals/events.json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 13,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261214-180151-290/Avereth Engine Test v4 - 2026-12-14@18h01m51s270ms.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261214-180151-290/avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-14@18h01m51s270ms_].json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261214-180151-290/snapshot_02/Avereth Engine Test v4 - 2026-12-14@18h01m51s270ms (1).jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261214-180151-290/snapshot_02/avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-14@18h01m51s270ms_] (1).json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261215-024428-290/Avereth Engine Test v4 - 2026-12-15@02h44m28s303ms.jsonl",
+   "herkunft": "tree",
+   "format": "stchat",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/user-20261215-024428-290/avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-15@02h44m28s303ms_].json",
+   "herkunft": "tree",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "avereth-engine/tests/replay/corpus/b16-rogue-sale.json.gz",
+   "herkunft": "a4b83ba0",
+   "format": "replaykorpus",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "avereth-engine/tests/replay/corpus/b17-mage.json.gz",
+   "herkunft": "a4b83ba0",
+   "format": "replaykorpus",
+   "begegnungen": 15,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "avereth-engine/tests/replay/corpus/b17-rogue.json.gz",
+   "herkunft": "a4b83ba0",
+   "format": "replaykorpus",
+   "begegnungen": 18,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "avereth-engine/tests/replay/corpus/b17-warrior.json.gz",
+   "herkunft": "a4b83ba0",
+   "format": "replaykorpus",
+   "begegnungen": 15,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "avereth-engine/tests/replay/corpus/b18-mage.json.gz",
+   "herkunft": "a4b83ba0",
+   "format": "replaykorpus",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "avereth-engine/tests/replay/corpus/b18-rogue.json.gz",
+   "herkunft": "a4b83ba0",
+   "format": "replaykorpus",
+   "begegnungen": 19,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "avereth-engine/tests/replay/corpus/b18-warrior.json.gz",
+   "herkunft": "a4b83ba0",
+   "format": "replaykorpus",
+   "begegnungen": 12,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "avereth-engine/tests/replay/corpus/b19-mage.json.gz",
+   "herkunft": "a4b83ba0",
+   "format": "replaykorpus",
+   "begegnungen": 8,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "avereth-engine/tests/replay/corpus/b19-rogue.json.gz",
+   "herkunft": "a4b83ba0",
+   "format": "replaykorpus",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "avereth-engine/tests/replay/corpus/b19-warrior.json.gz",
+   "herkunft": "a4b83ba0",
+   "format": "replaykorpus",
+   "begegnungen": 15,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "herkunft": "cedc7aef",
+   "format": "stchat",
+   "begegnungen": 25,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "herkunft": "cedc7aef",
+   "format": "stchat",
+   "begegnungen": 18,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "herkunft": "cedc7aef",
+   "format": "stchat",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "herkunft": "cedc7aef",
+   "format": "stchat",
+   "begegnungen": 31,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/batch-20261103-171839Z/originals/002-guild-mage.chat.jsonl.gz",
+   "herkunft": "cedc7aef",
+   "format": "stchat",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/archiv/batch-20261103-171839Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "herkunft": "cedc7aef",
+   "format": "stchat",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261124-kontinuitaet-b-210/engine-events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_listen",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261124-langzeit-211/alderwatch-211/engine-events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_listen",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261124-langzeit-211/revision-zahlung-211/engine-events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_listen",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-aa-234/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-ab-234/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-ac-234/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-ad-234/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-ae-235/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-af-235/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-ag-235/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-ah-235/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-ak-235/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-al-235/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-am-235/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-birch-247/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-cypress-250/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-e-224/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-elm-250/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-flint-243/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-g-226/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-hearth-243/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-heron-250/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-i-227/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-j-228/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-juniper-249/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-k-229/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-l-229/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-lantern-244/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-linden-246/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-m-230/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-moss-242/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-n-231/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-o-231/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-oriole-251/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-p-231/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-q-232/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-quill-244/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-r-232/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-rowan-244/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-s-232/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 5,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-sage-248/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-slate-242/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-t-232/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-u-233/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-v-233/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-vale-242/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-w-233/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-willow-247/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-x-233/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-y-234/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261127-z-234/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_records",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261128-e-rank-263/Delve/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_listen",
+   "begegnungen": 5,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261128-e-rank-263/Hunt/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_listen",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261128-e-rank-263/Mastery/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_listen",
+   "begegnungen": 5,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261128-e-rank-263/Pelt/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_listen",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261128-e-rank-263/Return/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_listen",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261128-e-rank-263/Sale/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_listen",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261128-fundament-262/BaseFight/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_listen",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261128-fundament-262/CandidateFight/events.json.gz",
+   "herkunft": "cedc7aef",
+   "format": "eventexport_listen",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261202-282-naturserie/a1-warrior/vollarchiv.tar.xz!openrouter-20261202-282-naturserie-a1-warrior/runner/20261202-015342Z-npc_pulse_test/avereth-events.json",
+   "herkunft": "cedc7aef",
+   "format": "eventexport",
+   "begegnungen": 1,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261202-282-naturserie/a2-warrior-fortsetzung/vollarchiv.tar.xz!openrouter-20261202-282-naturserie-a2-warrior-fortsetzung/runner/20261202-025858Z-npc_pulse_test/avereth-events.json",
+   "herkunft": "cedc7aef",
+   "format": "eventexport",
+   "begegnungen": 6,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261202-282-naturserie/a3-warrior-fortsetzung/vollarchiv.tar.xz!openrouter-20261202-282-naturserie-a3-warrior-fortsetzung/runner/20261202-042338Z-npc_pulse_test/avereth-events.json",
+   "herkunft": "cedc7aef",
+   "format": "eventexport",
+   "begegnungen": 7,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261202-282-naturserie/b1-mage/vollarchiv.tar.xz!openrouter-20261202-282-naturserie-b1-mage/runner/20261202-021040Z-npc_pulse_test/avereth-events.json",
+   "herkunft": "cedc7aef",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261202-282-naturserie/b2-mage-fortsetzung/vollarchiv.tar.xz!openrouter-20261202-282-naturserie-b2-mage-fortsetzung/runner/20261202-032237Z-npc_pulse_test/avereth-events.json",
+   "herkunft": "cedc7aef",
+   "format": "eventexport",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261202-282-naturserie/b3-mage-fortsetzung/vollarchiv.tar.xz!openrouter-20261202-282-naturserie-b3-mage-fortsetzung/runner/20261202-045345Z-npc_pulse_test/avereth-events.json",
+   "herkunft": "cedc7aef",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261202-282-naturserie/c1-rogue/vollarchiv.tar.xz!openrouter-20261202-282-naturserie-c1-rogue/runner/20261202-023600Z-npc_pulse_test/avereth-events.json",
+   "herkunft": "cedc7aef",
+   "format": "eventexport",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261202-282-naturserie/c2-rogue-fortsetzung/vollarchiv.tar.xz!openrouter-20261202-282-naturserie-c2-rogue-fortsetzung/runner/20261202-035459Z-npc_pulse_test/avereth-events.json",
+   "herkunft": "cedc7aef",
+   "format": "eventexport",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261202-282-naturserie/c3-rogue-fortsetzung/vollarchiv.tar.xz!openrouter-20261202-282-naturserie-c3-rogue-fortsetzung/runner/20261202-052858Z-npc_pulse_test/avereth-events.json",
+   "herkunft": "cedc7aef",
+   "format": "eventexport",
+   "begegnungen": 7,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/P2-K14-R-24067/salvage-20261210-0514Z/chat.jsonl.xz",
+   "herkunft": "cedc7aef",
+   "format": "stchat",
+   "begegnungen": 4,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/abgebrochen/M3-R-32049/20261210-171051Z-nt_p2_rogue_hud/partial/chat.jsonl.xz",
+   "herkunft": "cedc7aef",
+   "format": "stchat",
+   "begegnungen": 2,
+   "skips": null,
+   "fehler": null
+  },
+  {
+   "datei": "testrun_10b/openrouter-20261210-mechanik-naturtest/kampagnen/abgebrochen/M3-W-32047/20261210-171010Z-nt_p2_warrior_hud/partial/chat.jsonl.xz",
+   "herkunft": "cedc7aef",
+   "format": "stchat",
+   "begegnungen": 3,
+   "skips": null,
+   "fehler": null
+  }
+ ],
+ "uebersprungen": {
+  "abgeleitet/unbekannt": 74,
+  "abgeleitet_evaluation": 201
+ },
+ "skip_beispiele": {
+  "abgeleitet/unbekannt": [
+   "testrun_10b/archiv/batch-20261027-030034Z/BATCH_INDEX.json",
+   "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/P2-K13-R-24061/20261210-040642Z-nt_p2_rogue/digest.json.xz",
+   "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/P2-K13-W-24063/20261210-041603Z-nt_p2_warrior/digest.json.xz",
+   "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/P2-K14-M-24069/20261210-045642Z-nt_p2_mage/digest.json.xz",
+   "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/P2-K14-R-24067/salvage-20261210-0514Z/digest.json.xz",
+   "testrun_10b/openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/X-D-31103/20261210-023112Z-nt_d_hunt/digest.json.xz"
+  ],
+  "abgeleitet_evaluation": [
+   "testrun_10b/archiv/npc-20261109-160250Z/originals/evaluation.json",
+   "testrun_10b/openrouter-20261204-abc-reisearchitektur/A-285-seed285/evaluation.json.gz",
+   "testrun_10b/openrouter-20261204-abc-reisearchitektur/A-285-seed286/evaluation.json.gz",
+   "testrun_10b/openrouter-20261204-abc-reisearchitektur/B-284-seed285/evaluation.json.gz",
+   "testrun_10b/openrouter-20261204-abc-reisearchitektur/B-284-seed286/evaluation.json.gz",
+   "testrun_10b/openrouter-20261204-abc-reisearchitektur/C-open-seed285/evaluation.json.gz"
+  ]
+ },
+ "skip_dateinamen": {
+  "evaluation.json.xz": 194,
+  "digest.json.xz": 73,
+  "evaluation.json.gz": 6,
+  "BATCH_INDEX.json": 1,
+  "evaluation.json": 1
+ },
+ "zeilen_roh": 1038,
+ "duplikate_entfernt": 349,
+ "duplikate_art": {
+  "gleicher_lauf": 211,
+  "anderer_lauf": 138
+ },
+ "zeilen": 689,
+ "validierung": {
+  "erster_treffer_passt_trial": 453,
+  "zustand_nach_treffern_widerspricht_trial": 448,
+  "vorher_bekannt_passt_trial": 259,
+  "zustand_nach_treffern_passt_trial": 5
+ }
+}

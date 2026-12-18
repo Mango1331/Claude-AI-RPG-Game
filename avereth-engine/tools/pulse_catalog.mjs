@@ -85,6 +85,17 @@ if(process.argv.includes('--json')) {
         out('| '+[label,rows.length,open.length,...Object.keys(tone).map(t=>open.filter(r=>r.encounter.tone===t).length),
             size(r=>r.encounter.family),size(r=>r.cue)].join(' | ')+' |');
     }
+    out('\n## Sieben neue Handlungsmöglichkeiten\n');
+    out('Je ein tatsächliches Hauptfenster, bevorzugt am Ort. Eine Begegnung auf der Straße lässt die Reise weiterlaufen.\n');
+    out('| Familie | Ort oder Weg | Startminute · Seed | Regie im Spiel |');
+    out('|---|---|---|---|');
+    for(const family of ['returners','breakdown','haul','flight','snare','relief','rivals']){
+        const hits=records.filter(r=>r.encounter?.family===family);
+        const r=hits.find(x=>!x.to) || hits[0];
+        if(!r)continue;
+        const where=s.places[r.from].name+(r.to?' → '+s.places[r.to].name+' (+'+r.at+' min)':'');
+        out('| `'+family+'` | '+where+' | '+r.minute+' · '+r.seed+' | '+r.cue+' |');
+    }
     out('\n## Sieben Länder, sieben Routen\n');
     out('Pro Land stehen zuerst bis zu drei verschiedene Reiseausgänge und danach je zwei weitere Familien an drei Orten. Orts- und Geländemotive sowie lokale Arten haben in der Sichtung Vorrang. Δ ist die Minute seit Reisebeginn. Kampf und Rast sind nicht eingerechnet.\n');
     for(const [i,[a,b]] of routes.entries()){

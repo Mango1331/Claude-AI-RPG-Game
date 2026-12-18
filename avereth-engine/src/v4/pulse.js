@@ -28,7 +28,7 @@
 // decides its window when the handler authorizes it (pulseClaimLeg), before the steps that depend on it: on the way out
 // of a town before the gate, its fee and the Dungeon's reservation; on the way out of a Dungeon after the traps of its
 // way. A halt stops every later step of the message ('road halted'); nothing is booked and taken back.
-import {regionalEncounter, visibleEncounter, encounterCue, glimpse} from './pulse_encounter.js';
+import {regionalEncounter, authorizedEncounter, encounterCue, glimpse} from './pulse_encounter.js';
 import {travelPlan} from './routes.js';
 import {roadEvidence,roadWindows} from './road_exposure.js';
 import { hash32, normText, formatClock } from '../util.js';
@@ -1011,7 +1011,7 @@ export function pulseFinish(s, content, ctx, emit, ordered) {
         ...(P.sought.length ? { sought: P.sought } : {}), ...(hunts.length ? { hunts } : {}) };
     if (d) {
         Object.assign(auth, { rolled: true, eligible: true, frame: d.frame, phase: d.phase, p: d.p, roll: d.roll, misses: d.misses_before, open: d.open, kind: d.kind,
-            ...(d.encounter ? { encounter: visibleEncounter(d.encounter) } : {}),
+            ...(d.encounter ? { encounter: authorizedEncounter(d.encounter) } : {}),
             ...(d.road ? { road: {minutes:d.road.minutes,site:d.road.site,before:d.road.before} } : {}),
             ...(d.safety ? { safety: d.safety } : {}), ...(d.interrupt ? { interrupt: d.interrupt } : {}),
             // .278 B1 (1E): halt or passing event, the cue that decided it, a shelter that kept the weather off, the watch

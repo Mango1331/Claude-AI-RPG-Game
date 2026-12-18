@@ -2,19 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {loadProductContent} from '../helpers.js';
-import {campaign} from './patch8_lib.js';
+import {campaign,inject,say,lastUser,outcomeOf} from './patch8_lib.js';
 import {atlasPlaces,parentOf} from '../../src/v4/geography.js';
 import {travelPlan} from '../../src/v4/routes.js';
 import {roadPulse,eventCue} from '../../src/v4/pulse.js';
 import {applyEvent} from '../../src/state.js';
 import {resolveCommands} from '../../src/v4/commands.js';
 import {Dice} from '../../src/rng.js';
+import {playerActionsBlock} from '../../src/context.js';
 import {applyWorld} from '../../src/v4/world.js';
 import {parseExtraction} from '../../src/v4/extract.js';
 import {families,lands,cultures} from '../../src/v4/pulse_families.js';
-import {regionalEncounter,visibleEncounter} from '../../src/v4/pulse_encounter.js';
+import {regionalEncounter,authorizedEncounter} from '../../src/v4/pulse_encounter.js';
 import {populationByKey} from '../../src/v4/population.js';
-import {roadWindows} from '../../src/v4/road_exposure.js';
+import {roadEvidence,roadWindows} from '../../src/v4/road_exposure.js';
 
 const c = await loadProductContent();
 const routes = [
@@ -155,7 +156,7 @@ test('PULSE II · every atlas district uses its own land, habitats, group bounds
             assert.ok(lands[e.land]);
             kinds.add(e.family);
             assert.equal(e.tone==='hostile',kind==='danger');
-            const line=eventCue({...d,encounter:visibleEncounter(e)});
+            const line=eventCue({...d,encounter:authorizedEncounter(e)});
             assert.doesNotMatch(line,/undefined|NaN|\[object|#|levels|HP/);
             if(!outdoor) assert.ok(!e.group && e.tone!=='hostile');
             if(!e.group?.population)continue;
@@ -207,8 +208,9 @@ test('PULSE II · unvisited spans give no names, hidden levels or habitat keys t
         const d=decide(s,plan);
         if(!d?.encounter?.group?.anonymous)continue;
         anonymous++;
-        const e=visibleEncounter(d.encounter);
-        assert.deepEqual(Object.keys(e.group).sort(),['anonymous','count']);
+        const e=authorizedEncounter(d.encounter);
+        assert.deepEqual(Object.keys(e.group).sort(),['anchor','anonymous','count']);
+        assert.equal(e.group.anchor,d.encounter.group.anchor);
         assert.doesNotMatch(JSON.stringify([d.road.site,d.road.before,e,eventCue({...d,encounter:e})]),/fang-\d|#|population|levels|risk|bough spirit/);
     }
     assert.ok(anonymous>0);
@@ -258,4 +260,130 @@ test('PULSE II · the road gang admits a real bandit but cannot recruit a bystan
         'The gang attacks Alaric. Three bandits rush forward with knives.');
     assert.ok(gang.after.encounter,JSON.stringify(gang.rejected));
     assert.equal(Object.values(gang.after.encounter.combatants).filter(x=>x.side==='hostile').length,1);
+});
+
+// GPT-P2-01. Run through the actual trip, serialized permission, extraction,
+// campaign fold and combat opener. A shared 'creep' behaviour is insufficient.
+test('PULSE II · a road attacker must match the predicted body plan even with no visible habitat',async()=>{
+    for(const [seed,known,species,anchor,count,allowed] of [
+        [23,'unknown','giant beetle','arthropod',2,false],
+        [23,'unknown','snake','serpent',2,true],
+        [667,'unknown','giant beetle','arthropod',1,false],
+        [667,'unknown','ooze','slime',1,true],
+        [667,'visited','giant beetle','arthropod',1,false],
+        [667,'visited','river slime','slime',1,true],
+    ]){
+        const g=await campaign(c,{seed});
+        const to='town.matwick';
+        for(const id of ['town.raft-end',to,'vale-10a']){
+            const a=atlasPlaces.get(id);
+            inject(g,[{t:'place.created',d:{place:{id,name:a.name,atlas:id,kind:a.kind,parent:a.realm,
+                realm:a.realm,tags:[],known:id===to || id==='town.raft-end'?'reported':known}}}]);
+        }
+        await say(g,'I walk to Matwick.',{type:'go',to});
+        g.chat=JSON.parse(JSON.stringify(g.chat));
+        const outcome=outcomeOf(g), pulse=outcome.auth.pulse;
+        const roll=lastUser(g).events.find(e=>e.t==='pulse.rolled').d;
+        const group=roll.encounter.group;
+        assert.equal(group.anchor,seed===23?'serpent':'slime');
+        assert.equal(pulse.encounter.group.anchor,group.anchor);
+        assert.equal(group.count,count);
+        assert.ok(!g.state().encounter);
+        if(known==='unknown'){
+            assert.equal(group.anonymous,true);
+            assert.doesNotMatch(playerActionsBlock(outcome,{content:c}),/vale-\d|river slime|reed serpent|levels?\s*[:=\d]|population[=:]|anchor[=:]/i);
+            assert.match(eventCue(pulse),seed===23?/coiled snake/:/ooze/);
+        }
+        const {record}=await g.reply('The attackers rush at you from a few strides away.',{
+            expected:{1:{arrived:false,at:null,with:null}},deltas:[
+                {seq:1,type:'creature.new',ref:'attackers',species,anchor,desc:[species],count,present:true,band:'SHORT',threat:true},
+                {seq:2,type:'hostile',by:['attackers']}]});
+        const s=g.state();
+        assert.equal(s.scene.passage.paid,seed===23?140:75);
+        assert.equal(s.places['vale-10a'].known,known);
+        assert.equal(s.scene.at,known==='unknown'?'realm.valedorn_crown':'vale-10a');
+        if(!allowed){
+            assert.ok(record.rejected.some(r=>r.rule==='road'));
+            assert.ok(!s.encounter);
+        }else{
+            const ids=Object.keys(s.encounter.combatants).filter(id=>s.encounter.combatants[id].side==='hostile');
+            assert.deepEqual(ids.map(id=>s.entities[id].profile.anchor),Array(count).fill(group.anchor));
+        }
+    }
+});
+
+// GPT-P2-02. A resumed estimate uses distance already paid, never a new
+// position at the destination. The middle of a border crossing is unknown.
+test('PULSE II · wild estimates draw on reachable fauna without inventing a stop or importing a distant biome',async()=>{
+    const s=await atlas();
+    s.scene.at='town.alderwatch';
+    for(const [to,paid,seed,anchor] of [
+        ['vale-10a',0,30,'slime'], ['vale-09c',0,49,'wolf'],
+        ['vale-15a',340,26,'goblin'], ['vale-03b',670,3,'raptor'],
+        ['vale-03b',0,3,'wolf'],
+    ]){
+        const plan=travelPlan(s,c,s.scene.at,to);
+        assert.equal(plan.legs[0].kind,'wild');
+        s.clock.minute=540+paid;
+        s.rng.seed=seed;
+        const r=decide(s,{...plan,paid,minutes:plan.total-paid});
+        assert.ok(r.halt && r.kind==='danger');
+        assert.equal(r.encounter.group.anchor,anchor);
+        assert.equal(r.encounter.group.anonymous,true);
+        assert.equal(r.road.site.at,undefined);
+        assert.equal(r.road.site.species,undefined);
+        assert.equal(r.at,s.scene.at);
+        assert.doesNotMatch(eventCue(r),/vale-|griffin|river slime|grain imp|leaf wolf/i);
+    }
+    const plan=travelPlan(s,c,s.scene.at,'fang-01a');
+    const evidence=roadEvidence(s,plan);
+    assert.equal(evidence(10).land,'vale');
+    assert.equal(evidence(plan.minutes-10).land,'fang');
+    const middle=evidence(Math.floor(plan.minutes/2));
+    assert.deepEqual(middle.profiles,[]);
+    assert.equal(middle.land,'other');
+    assert.equal(middle.at,undefined);
+});
+
+// GPT-P2-03. No rate target. Compare the same physical spans one by one.
+test('PULSE II · changing only visits preserves family, body plan and size on the same roads',async()=>{
+    const s=await atlas();
+    const hidden=structuredClone(s);
+    for(const p of Object.values(hidden.places))if(p.kind==='wilderness')p.known='unknown';
+    for(const seed of [2,10,23,56,667]){
+        const forecasts=[s,hidden].map(x=>{
+            x.scene.at='town.alderwatch';
+            x.rng.seed=seed;
+            return decide(x,travelPlan(x,c,x.scene.at,'town.matwick'));
+        });
+        const [seen,unseen]=forecasts;
+        assert.equal(seen.kind,'danger');
+        assert.deepEqual(unseen.road.checks,seen.road.checks);
+        const mechanics=({encounter:{family,group}})=>[family,group.anchor,group.npc,group.count];
+        assert.deepEqual(mechanics(unseen),mechanics(seen));
+        assert.equal(unseen.encounter.group.population,undefined);
+        assert.equal(unseen.road.site.at,undefined);
+        if(seen.encounter.group.anchor)assert.ok(seen.encounter.group.population);
+    }
+});
+
+// GPT-P2-04. Only the warning depends on the viewer. Bind the exact same
+// encounter for an F and a higher-ranked hero. Never print the band.
+test('PULSE II · superior opponents are telegraphed with observable cues, never scaled',async()=>{
+    const s=await atlas();
+    const at='vale-03b';
+    const danger=()=>sample(s,at,'danger',3);
+    const low=danger();
+    assert.ok(low.encounter.group.levels[0]>=15);
+    assert.ok(low.encounter.superior);
+    s.entities.pc.sheet.level=40;
+    const high=danger();
+    assert.deepEqual(high.encounter.group,low.encounter.group);
+    assert.equal(high.encounter.family,low.encounter.family);
+    assert.ok(!high.encounter.superior);
+    const cue=d=>eventCue({...d,encounter:authorizedEncounter(d.encounter)});
+    assert.match(cue(low),/clear edge.*speed, reach or tactics/);
+    assert.match(cue(high),/visible advantage/);
+    assert.doesNotMatch(cue(low),/\b(?:rank|levels?|HP|15|17|18|21|40)\b/i);
+    assert.match(cue(low),/retreat, negotiate or fight/);
 });

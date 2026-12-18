@@ -884,7 +884,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (pulse?.governs && (bornHere.has(id) || pulseArrivedNpcs.has(id)) && (!s.encounter || regionalDanger) && !aheadBorn.has(id)) {
             if (!soughtMatch(s, content, [...(pulse.sought || []), ...(pulse.hunts || [])], id)) {
                 const g = s.entities[id].group || (s.entities[id].kind === 'npc' ? 'people' : id);
-                const fits = fitsDanger(s, content, regionalDanger, s.entities[id], pulseAttackers);
+                const fits = fitsDanger(s, regionalDanger, s.entities[id], pulseAttackers);
                 if (!(fits && pulse.open && pulse.kind === 'danger' && (!pulseHostile.size || pulseHostile.has(g)))) {
                     const travel = pulse.exposure === 'travel';
                     const why = !fits ? 'outside the local group or its size' : pulse.open && pulse.kind === 'danger' ? 'only one hostile group was authorized' : travel ? 'this leg of the road was uneventful' : 'no new attacker was authorized in this scene';
@@ -1143,7 +1143,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             for (const id of bornHere) {
                 const actor = s.entities[id];
                 if (actor?.kind !== 'npc' || !s.scene.threats?.includes(id) || roster.has(id)) continue;
-                if (fitsDanger(s, content, regionalDanger, actor, roster)) roster.add(id);
+                if (fitsDanger(s, regionalDanger, actor, roster)) roster.add(id);
                 else {
                     excluded.add(id);
                     // A plural person line may already have grouped the newcomers.

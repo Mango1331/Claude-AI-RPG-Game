@@ -39,6 +39,26 @@ export const families = [
     {id:'parley', kind:'meeting', tag:'kin', needs:'social', neutral:true, glimpse:'lookouts signalling', variants:[
         'Lookouts signal a boundary with measured taps and wait for an answering rhythm',
         'A scout lays out a pattern of pebbles to ask which way the strangers are headed']},
+    {id:'returners', kind:'meeting', tag:'frontier', outside:true, neutral:true, glimpse:'a party carrying a wounded scout', variants:[
+        'Adventurers are carrying their scout on two spears and a cloak. One asks for help with a slipping knot while the scout tries to warn them about the stairs',
+        'A limping delver cuts a crushed boot off her partner. She offers to show where the ceiling gave way on a charcoal sketch']},
+    {id:'breakdown', kind:'meeting', tag:'trade', only:'highway country city town village farm', outside:true, local:'breakdown',
+        glimpse:'a caravan making repairs off to one side'},
+    {id:'haul', kind:'meeting', tag:'frontier', only:'forest trail wild mountain farm village', outside:true, glimpse:'hunters with a broken game drag', variants:[
+        'Hunters have snapped a pole under a heavy carcass. One wants help shifting the load, another points to fresh tracks following the blood trail',
+        'A hunter is cutting the lashing on a broken game drag. Her partner wants a lookout before they try lifting the carcass again']},
+    {id:'flight', kind:'meeting', tag:'frontier', only:'dense wild trail forest pass', outside:true, neutral:true, glimpse:'travellers fleeing with cut packs', variants:[
+        'Travellers with slashed pack straps warn of a rope stretched across a bend behind them. Only the last runner saw who pulled it tight',
+        'Two runners drop their packs and shout a warning. One heard a hunting cry, the other insists it came from someone blowing a horn']},
+    {id:'snare', kind:'meeting', tag:'fauna', needs:'animal', neutral:true, glimpse:'a creature caught in a snare', variants:[
+        'One animal strains against a snare. The knot is tucked against its body, but the other end of the line runs clear',
+        'One animal drags a trailing wire. It backs away from anyone approaching its head, exposing the stake caught on the wire']},
+    {id:'relief', kind:'life', tag:'civic', only:'city town village', outside:true, variants:[
+        'The watch is taking a stretcher through a crowd. A guard asks for someone to hold a screen while the healer works',
+        'A patrol is helping a lost child find the right caravan. Two drivers recognise the painted toy, but each points to a different wagon']},
+    {id:'rivals', kind:'trouble', tag:'frontier', neutral:true, only:'city town village outdoors', outside:true, variants:[
+        'Two adventuring parties both hired the same guide for a dungeon descent. The guide asks for a witness as each captain unfolds a different map',
+        'A rival crew offers to share its route down if another party will haul up the injured on the way out. Neither side trusts the other to keep watch']},
     {id:'apprentice', kind:'life', tag:'civic', variants:[
         'An apprentice has made two left gloves and is pitching them to a pair of rivals',
         'A master sets out three identical repairs for the neighbours to judge by sound']},
@@ -135,6 +155,7 @@ export const cultures = {
 export const lands = {
     vale: {
         culture:'human', weights:{trade:1.4},
+        breakdown:['A beekeeper’s wagon has slipped off its jack. She asks for a steady hand while her brother tries to save the hives'],
         exchange:['A raft broker offers to match a split timber stamp to its owner',
             'A wax trader offers samples pressed with two different hive seals'],
         custom:['A ferryman teaches children to read two currents from streaks in a jar',
@@ -145,6 +166,7 @@ export const lands = {
     },
     cael: {
         culture:'human', weights:{civic:1.6,trade:1.1},
+        breakdown:['A cracked axle tilts a crate of lenses. The merchant calls for a blanket to catch the glass before anyone lifts the cart'],
         exchange:['A lens grinder lets customers compare the same letter through two flawed lenses',
             'A surveyor offers a fresh slate in return for a rubbing of a disputed measure'],
         custom:['Apprentices compare the drift of pocket weights against a master hanging by a hair',
@@ -155,6 +177,7 @@ export const lands = {
     },
     dusk: {
         culture:'human', weights:{frontier:1.6,civic:1.3},
+        breakdown:['A stone hauler wants to cut a slab loose to spare the oxen. The quarry crew thinks one more lever could save the load'],
         exchange:['A harness maker invites travellers to try to tear a strip of hardened hide',
             'A resin carrier offers to identify the smoke signals used by different forts'],
         custom:['A contract reader knots a cord at every place two witnesses remember differently',
@@ -165,6 +188,7 @@ export const lands = {
     },
     fang: {
         culture:'monster', weights:{kin:1.6,frontier:1.4},
+        breakdown:['A caravan driver signals for quiet. A nesting bird has settled in the stack of spare wheels. Another driver raises a stick to chase it off'],
         exchange:['A horned rain-catcher offers to mend a traveller’s cloak with woven bark',
             'A travelling monster family offers news in a game of silent gestures'],
         custom:['A horn carver lets the youngest guest read the winter in a shed antler',
@@ -175,6 +199,7 @@ export const lands = {
     },
     nord: {
         culture:'north', weights:{frontier:1.4},
+        breakdown:['A broken runner has tipped a load of hides. The driver needs someone to hold the towline while he frees a trapped dog'],
         exchange:['A shipwright sorts salvaged nails by sound, offering to trade only the silent ones',
             'A guide offers a lesson in reading the pitch of a taut snow line'],
         custom:['Two foster families exchange small wooden boats before trading news of their children',
@@ -185,6 +210,7 @@ export const lands = {
     },
     sued: {
         culture:'south', weights:{trade:1.3,kin:1.2},
+        breakdown:['A salt wagon has lost a wheel. The drovers need shade for their team, but the only canvas is holding the salt together'],
         exchange:['A salt tester offers to judge a brine filter by a single dried drop',
             'An itinerant dyer offers a different rate for each colour of unwashed fleece'],
         custom:['Drovers draw lots with knotted grass for the next turn in the shade',
@@ -195,6 +221,7 @@ export const lands = {
     },
     ash: {
         culture:'monster', weights:{kin:1.4},
+        breakdown:['A cracked wheel has tipped a kiln cart. A potter calls for long poles to lift the still-hot trays before they slide'],
         exchange:['A scale-clad trader offers to test oath clay by warming it in a closed palm',
             'A travelling monster cook invites bids for a place at the next guest table'],
         custom:['A monster household sets aside the first bowl for a stranger yet to come',

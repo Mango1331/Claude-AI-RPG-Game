@@ -4,6 +4,7 @@ import {parentOf, fixedAddress, navigationAddress, surroundings} from './geograp
 import {realmOf, settlementOf} from './domain.js';
 import {settlementSize} from './settlement.js';
 import {habitatOf, populationOf, populationsOf} from './population.js';
+import {rankOf, rankIndex} from '../derived.js';
 import {cultures, families, lands, landmarks} from './pulse_families.js';
 
 const byId = new Map(families.map(f => [f.id, f]));
@@ -25,7 +26,7 @@ function setting(s,content,d,road) {
     const row = road ? road.row : navigationAddress(s,area || at) || surroundings(s,at);
     const land = road?.land || parentOf(row,'realm')?.id || fixedAddress(s,realmOf(s,d.at))?.id;
     const tags = new Set([d.phase]);
-    const terrain = road && !at ? {forest:'forest',pass:'mountain'}[road.type] : terrains[row?.biome];
+    const terrain = terrains[row?.biome] || (road && {forest:'forest',pass:'mountain'}[road.type]);
     if (town) {
         const size = settlementSize(s,content,town);
         const sub = s.places[town].sub;
@@ -42,10 +43,14 @@ function setting(s,content,d,road) {
     if (inside) tags.add('inside');
     else if (!town) tags.add('outdoors');
     const pops = inside || town ? [] : road?.profiles ?? populationsOf(s,area);
-    if (pops.length >= 3 || row?.risk >= 4) tags.add('dense');
+    if ((!road?.broad && pops.length >= 3) || row?.risk >= 4) tags.add('dense');
     // A wide landscape can include a lake and dry heights. No pike on a pass.
     const water = !row?.biome || ['b','m','l','o','c','s','i'].includes(row.biome);
-    return {land,tags,pops:water ? pops : pops.filter(p=>!p.regional || p.anchor!=='aquatic'),hidden:!!road && !at,terrain:!inside && !town && terrain};
+    // The true terrain weights the draw. Only a public type may supply a
+    // landmark on an unknown stretch, never a hidden atlas detail.
+    const hidden=!!road && !at;
+    const visibleTerrain=hidden ? {forest:'forest',pass:'mountain'}[road.type] : terrain;
+    return {land,tags,pops:water ? pops : pops.filter(p=>!p.regional || p.anchor!=='aquatic'),hidden,terrain:!inside && !town && visibleTerrain};
 }
 
 function traits(content,p) {
@@ -85,7 +90,7 @@ function cast(content, f, eligible, hidden, draw) {
     const count = low + Math.floor(size*size*(max-low+1));
     // On unvisited spans even the local key would identify the landscape.
     // Keep only a body plan for offline mechanics. No species in the story.
-    if (hidden) return {count,anchor:p.anchor,anonymous:true};
+    if (hidden || !p.key) return {count,anchor:p.anchor,anonymous:true};
     return {count,anchor:p.anchor,species:p.species,population:p.key,
         ...(p.levels ? {levels:[...p.levels]} : {})};
 }
@@ -99,8 +104,8 @@ export function regionalEncounter(s,content,d,{road,recent,draw}) {
     const {land,tags,pops,hidden,terrain} = setting(s,content,d,road);
     const region = lands[land];
     const weights = [cultures[region?.culture],region?.weights,...[...tags].map(t=>zones[t])];
-    const sources = pops.map((p,i)=>({...p,local:i===0,traits:traits(content,p)}));
-    const eligible = f => sources.filter(p=>p.traits.includes(f.needs) && (f.needs!=='sign' || p.key));
+    const sources = pops.map((p,i)=>({...p,local:!road?.broad && i===0,traits:traits(content,p)}));
+    const eligible = f => sources.filter(p=>p.traits.includes(f.needs) && (f.needs!=='sign' || (!hidden && p.key)));
     const options = families.filter(f=>f.kind===d.kind && (!f.local || region?.[f.local])
         && (!f.terrain || landmarks[terrain])
         && (!f.outside || !tags.has('inside'))
@@ -119,7 +124,7 @@ export function regionalEncounter(s,content,d,{road,recent,draw}) {
         // A danger near a documented population is often territorial, even
         // on a busy road. Trade volume is not a measure of armed robbery.
         if (d.kind==='danger' && f.npc) w = Math.min(1,w);
-        if (d.kind==='danger' && f.needs && !hidden) w *= 3;
+        if (d.kind==='danger' && f.needs) w *= 3;
         if (recent.some(r=>r.family===f.id)) w *= 0.18;
         return w;
     };
@@ -127,19 +132,34 @@ export function regionalEncounter(s,content,d,{road,recent,draw}) {
     const variants = f.terrain ? landmarks[terrain] : f.local ? region[f.local] : f.variants;
     const group = cast(content,f,eligible(f),hidden,draw);
     const tone = d.kind==='danger' ? 'hostile' : f.neutral ? 'neutral' : 'peaceful';
+    // Only a bound population gives a reliable lower bound. Read it after
+    // selection, never fit the draw or its strength to the travelling party.
+    const hero=s.entities?.pc?.sheet?.level;
+    const superior=tone==='hostile' && group?.levels?.[0] && hero
+        && rankIndex(rankOf(group.levels[0],content),content)>rankIndex(rankOf(hero,content),content);
     return {land:land || 'other', family:f.id, variant:draw('variant',variants.length),tone,
+        ...(superior ? {superior:true} : {}),
         ...(f.terrain ? {terrain} : {}), ...(group ? {group} : {})};
 }
 
-// Expose only what the storyteller may use. All private selection inputs
-// (unvisited habitats, risk, levels) stay out of auth and the prompt.
-export function visibleEncounter(e) {
+// Internal, serialized permission for the world handler. Preserve the body
+// plan through a reload. Neither auth nor the event is narrator text.
+export function authorizedEncounter(e) {
     const g = e.group;
     if (!g) return e;
-    if (g.anonymous) return {...e,group:{anonymous:true,count:g.count}};
     const {levels,...group} = g;
     return {...e,group};
 }
+
+// Describe an observable silhouette, never a hidden species or its habitat.
+const shapes = {
+    slime:'shifting mass of ooze', arthropod:'joint-legged insectoid', aquatic:'aquatic predator',
+    wolf:'wolf-like predator', bear:'bear-like beast', feline:'hunting cat', serpent:'coiled snake',
+    raptor:'bird of prey', boar:'wild pig', armored_beast:'plated beast', ghoul:'flesh-eating undead',
+    skeleton:'animated bones', spirit:'spectral figure', goblin:'goblin-like figure',
+    goblin_shaman:'goblin spellcaster', ogre:'ogre-like figure', rat:'small rodent',
+    deer:'light hoofed animal', horse:'large grazing animal',
+};
 
 export function encounterCue(d,talk) {
     const e = d.encounter, f = byId.get(e.family);
@@ -147,9 +167,11 @@ export function encounterCue(d,talk) {
     const g = e.group;
     const local = lands[e.land]?.culture === 'monster' && !g && ['meeting','life','trouble'].includes(d.kind)
         ? 'Local monster folk. ' : '';
+    const who = g?.anonymous ? shapes[g.anchor] || 'local creature' : g?.npc || g?.species;
     const cast = !g ? local : f.needs==='sign' ? 'Signs only of '+g.species+(g.sign?' ('+g.sign+')':'')+'. '
-        : 'Cast — '+g.count+' × '+(g.npc || g.species || 'local creature')+'. ';
-    const choice = d.kind==='danger' ? 'Show numbers and intent, never stats. Leave room to avoid, negotiate or fight.'
+        : 'Cast — '+g.count+' × '+who+'. ';
+    const choice = d.kind==='danger' ? (e.superior ? 'Show their clear edge' : 'Show any visible advantage')
+        +' early through speed, reach or tactics. Show numbers and intent, never stats. Leave him free to retreat, negotiate or fight.'
         : d.halt ? 'Leave the detour or retreat to him.' : d.passing ? 'Pass by. Any follow-up is his later choice.'
         : 'He may ignore it. No action or reward for him.';
     const aside = talk && d.exposure==='scene' && !['danger','obstacle'].includes(d.kind)
@@ -160,15 +182,11 @@ export const glimpse = e => byId.get(e.family)?.glimpse;
 
 // Only spontaneous new attackers. The existing envelope still owns prior
 // opponents, sought targets, action consent, concealment and opening combat.
-export function fitsDanger(s,content,e,actor,admitted) {
+export function fitsDanger(s,e,actor,admitted) {
     const g = e?.group;
     if (!g) return true;
     if (!admitted.has(actor.id) && admitted.size >= g.count) return false;
     if (g.npc) return actor.kind === 'npc' && actor.template === g.npc;
-    if (actor.kind !== 'creature') return false;
-    if (g.anonymous) {
-        const needs = byId.get(e.family)?.needs;
-        return traits(content,{anchor:actor.anchor || actor.profile?.anchor}).includes(needs);
-    }
-    return populationOf(s,actor)?.key === g.population;
+    if (actor.kind !== 'creature' || !g.anchor || (actor.profile?.anchor || actor.anchor) !== g.anchor) return false;
+    return g.anonymous || populationOf(s,actor)?.key === g.population;
 }

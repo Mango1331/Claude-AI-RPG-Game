@@ -1,5 +1,8 @@
 // Player strategies as parameter sets. One generic decision procedure (adventurer.mjs) reads them; a new strategy is a
 // new entry, not new code. Values are assumptions to compare behaviours, not recommendations.
+// party_power_le is a provisional strength bonus of the companions in level equivalents until Tactical Lab rows with
+// a party field replace it (WIRT-GPT-07). work_offset is the PREFERENCE by which the PC picks among the board's offers;
+// the offers themselves come from the area's danger, not from the PC's level (WIRT-GPT-04).
 export const STRATEGIES = {
     beobachtet: {
         label: 'Beobachtet: kauft keine Ausrüstung, Handbuch F, wenig Dienste (Ist-Verhalten der Aufnahmen)',
@@ -25,10 +28,15 @@ export const STRATEGIES = {
         label: 'Auktionsjäger: liest den Wochenkatalog, reist zum Markttag, bietet bis zum eigenen Nutzwert; sonst Sofortkauf',
         gear: 'auction', potion_stock: 2, comfort: 0.5, sell: 1, manuals: ['F', 'E'], reserve: 30, min_gain: 0.2, bid_premium: 0.25, work_offset: [-1, 1, 3], dungeon_share: 0.1,
     },
-    gruppe: {
-        label: 'Gruppe: ein Begleiter erhält einen Lohnanteil und stärkt die Kampfkraft; sonst wie Sofortkäufer',
+    gruppe1: {
+        label: 'Gruppe mit einem Begleiter: Lohn, Quest-XP, Kampf-XP und Münzbeute werden wie in der Engine gleich geteilt (splitPool, PC zuerst); Verkaufserlös nach Vereinbarung gleich geteilt; sonst wie Sofortkäufer',
         gear: 'instant', potion_stock: 2, comfort: 0.5, sell: 1, manuals: ['F', 'E'], reserve: 30, min_gain: 0.05, work_offset: [0, 1, 3], dungeon_share: 0.15,
-        party_share: 0.33, party_power_le: 1.5,
+        companions: 1, party_power_le: 1.5,
+    },
+    gruppe2: {
+        label: 'Gruppe mit zwei Begleitern: Teilung wie gruppe1 auf drei Beteiligte; Kampfkraftzuschlag vorläufig',
+        gear: 'instant', potion_stock: 2, comfort: 0.5, sell: 1, manuals: ['F', 'E'], reserve: 30, min_gain: 0.05, work_offset: [0, 2, 4], dungeon_share: 0.15,
+        companions: 2, party_power_le: 2.5,
     },
     draufgaenger: {
         label: 'Draufgänger: Quests deutlich über dem eigenen Level, Dungeons, kauft sofort',

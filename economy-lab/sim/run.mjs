@@ -25,13 +25,15 @@ const { P, W, E } = lab;
 const CLASSES = ['warrior', 'mage', 'rogue'];
 const VARIANTS = Object.keys(lab.spec.variants);
 const STRATS = Object.keys(lab.STRATEGIES);
-const meta = { engine: P.version, engine_root: P.root, combat: lab.spec_combat.status, seeds: SEEDS, generated: new Date().toISOString().slice(0, 10) };
+const meta = { engine: P.version, engine_root: P.root, combat: lab.spec_combat.status, combat_import: lab.spec_combat.import_source || null, death_policy: 'reload', seeds: SEEDS, generated: new Date().toISOString().slice(0, 10) };
 const md = [];
 const save = (name, data) => writeFileSync(path.join(OUT, `${name}.json`), JSON.stringify({ meta, ...data }, null, 1));
 const r0 = (x) => (x == null ? '–' : Math.round(x));
 const r2 = (x) => (x == null ? '–' : (+x).toFixed(2));
 
 // --------------------------------------------------------------------------------------------- run summary helpers
+/** gear spending of a ledger: purchases, commission deposits and balances (categories gear, gear:deposit, gear:balance) */
+const gearOf = (led) => -Object.entries(led || {}).filter(([k]) => k === 'gear' || k.startsWith('gear:')).reduce((a, [, v]) => a + v, 0);
 function summary(s) {
     const inc = (led) => Object.values(led || {}).filter((v) => v > 0).reduce((a, b) => a + b, 0);
     const spend = (led) => -Object.values(led || {}).filter((v) => v < 0).reduce((a, b) => a + b, 0);
@@ -41,13 +43,14 @@ function summary(s) {
         inputs: s.inputs, level: s.level, toE: s.rankAt.E ?? null, toD: s.rankAt.D ?? null, inF, inE,
         goldEndF: s.goldAtRankEnd.F ?? null, goldEndE: s.goldAtRankEnd.E ?? null,
         incF: inc(s.byRank.F), incE: inc(s.byRank.E), spendF: spend(s.byRank.F), spendE: spend(s.byRank.E),
-        gearF: -(s.byRank.F?.gear || 0), gearE: -(s.byRank.E?.gear || 0),
+        gearF: gearOf(s.byRank.F), gearE: gearOf(s.byRank.E),
         leEndF: s.rankAt.E != null ? leAt(s.rankAt.E) : null, leEndE: s.rankAt.D != null ? leAt(s.rankAt.D) : null,
         buys: s.purchases.length, firstUpgradeLevel: s.firstUpgrade?.level ?? null, firstUpgradeHow: s.firstUpgrade?.how ?? null,
         firstBuyLevel: s.purchases[0]?.level ?? null,
         trips: s.trips.filter((t) => t.why !== 'relocate').length, tripInputs: s.trips.filter((t) => t.why !== 'relocate').reduce((a, t) => a + t.inputs, 0),
         auctions: s.auctions.length, auctionWins: s.auctions.filter((a) => a.won).length, commissions: s.purchases.filter((p) => p.how === 'commission').length,
-        deaths: s.deaths, fails: s.fails, quests: s.quests,
+        deaths: s.deaths, fails: s.fails, quests: s.quests, reloads: s.reloads, lost_inputs: s.lost_inputs, ended: s.ended, minGold: s.minGold,
+        coverage: s.coverage.encounters ? +(s.coverage.measured / s.coverage.encounters).toFixed(3) : null, unmet: s.unmet,
         ledger: s.ledger, byRank: s.byRank, purchases: s.purchases,
     };
 }

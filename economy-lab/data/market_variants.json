@@ -10,6 +10,11 @@
       "capital": 1.5,
       "regional_hub": 3,
       "auction_hub": 1.5
+    },
+    "hub_days": {
+      "home": 1.5,
+      "other": 3,
+      "_note": "Regionalbörsen sind feste Orte je Reich. Das Heimatreich der Kampagne kommt aus dem Kampagnenschlüssel, nicht aus der Klasse (U7)."
     }
   },
   "class_bases": {
@@ -304,9 +309,13 @@
           "superior",
           "exceptional"
         ],
-        "ranks": "pc_and_next",
+        "ranks": "place",
         "effects": "always",
-        "price_factor": 1.1
+        "price_factor": 1.1,
+        "rank_range": [
+          "F",
+          "E"
+        ]
       },
       "effect_surcharge": "model"
     },
@@ -332,7 +341,8 @@
         ],
         "material_credit_max": 0.3,
         "effect_pick": "base_pool",
-        "rank": "pc"
+        "rank": "pc",
+        "_booking": "Anzahlung bei Bestellung (gear:deposit), Restbetrag nur bei Abholung und nur mit genug Gold (gear:balance), Übergabe erst nach Restzahlung; das Stück wartet ohne Verfall beim Meister."
       },
       "effect_surcharge": "model"
     },
@@ -356,7 +366,11 @@
           "named_gear": 0.25,
           "stone": 0.25
         },
-        "named_bonus_effects": 2
+        "named_bonus_effects": 2,
+        "rank_range": [
+          "F",
+          "E"
+        ]
       },
       "effect_surcharge": "model"
     },
@@ -394,7 +408,8 @@
         ],
         "material_credit_max": 0.3,
         "effect_pick": "base_pool",
-        "rank": "pc"
+        "rank": "pc",
+        "_booking": "Anzahlung bei Bestellung (gear:deposit), Restbetrag nur bei Abholung und nur mit genug Gold (gear:balance), Übergabe erst nach Restzahlung; das Stück wartet ohne Verfall beim Meister."
       },
       "auction": {
         "period_days": 2,
@@ -451,7 +466,8 @@
         ],
         "material_credit_max": 0.3,
         "effect_pick": "base_pool",
-        "rank": "pc"
+        "rank": "pc",
+        "_booking": "Anzahlung bei Bestellung (gear:deposit), Restbetrag nur bei Abholung und nur mit genug Gold (gear:balance), Übergabe erst nach Restzahlung; das Stück wartet ohne Verfall beim Meister."
       },
       "auction": {
         "period_days": 7,
@@ -483,5 +499,6 @@
       "auction": 3
     },
     "_note": "Warten ist Rast: kostet wenige Eingaben und gegebenenfalls Herberge, keinen Zwangsverbrauch"
-  }
+  },
+  "class_region_note": "Nicht mehr verwendet (WIRT-GPT-05, U7): keine Heimatregion je Klasse. Behalten nur zur Nachvollziehbarkeit des ersten Laufs."
 }

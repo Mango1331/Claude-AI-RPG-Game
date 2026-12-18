@@ -1,0 +1,491 @@
+{
+ "meta": {
+  "engine": "4.3.0-c.6.6.311",
+  "seeds": 20,
+  "old": "c796d6cf"
+ },
+ "G1": {
+  "status_partial_import": "example+provisional",
+  "dungeon": {
+   "provisional": {
+    "fail_rate": 0.1285,
+    "fail_rate_if_any_measured": null,
+    "any_measured_share": 0,
+    "coverage": 0,
+    "encounters_per_activity": 6.43,
+    "multi_fight": 3897,
+    "distinct_groups_share": 0.999
+   },
+   "partial_import": {
+    "fail_rate": 0.064,
+    "fail_rate_if_any_measured": 0.0511,
+    "any_measured_share": 0.979,
+    "coverage": 0.499,
+    "encounters_per_activity": 6.67,
+    "multi_fight": 3964,
+    "distinct_groups_share": 1
+   }
+  },
+  "clear": {
+   "provisional": {
+    "fail_rate": 0.1205,
+    "fail_rate_if_any_measured": null,
+    "any_measured_share": 0,
+    "coverage": 0,
+    "encounters_per_activity": 3.88,
+    "multi_fight": 3878,
+    "distinct_groups_share": 0.989
+   },
+   "partial_import": {
+    "fail_rate": 0.0503,
+    "fail_rate_if_any_measured": 0.0437,
+    "any_measured_share": 0.983,
+    "coverage": 0.597,
+    "encounters_per_activity": 4.03,
+    "multi_fight": 3976,
+    "distinct_groups_share": 0.989
+   }
+  },
+  "dungeon_old": {
+   "provisional": {
+    "fail_rate": 0.1158,
+    "fail_rate_if_any_measured": null,
+    "any_measured_share": 0,
+    "coverage": null,
+    "encounters_per_activity": 0,
+    "multi_fight": 0,
+    "distinct_groups_share": null
+   },
+   "partial_import": {
+    "fail_rate": 0.0493,
+    "fail_rate_if_any_measured": 0,
+    "any_measured_share": 0.613,
+    "coverage": null,
+    "encounters_per_activity": 0,
+    "multi_fight": 0,
+    "distinct_groups_share": null
+   }
+  },
+  "booked": {
+   "won_normal_encounters": 731,
+   "booked_xp_total": 89913,
+   "xp_per_won_normal": 123
+  }
+ },
+ "G2": {
+  "reload": {
+   "deaths100_now": 0.73,
+   "deaths": 135,
+   "restored_exactly": 135,
+   "xp_booked_in_fatal_activity": 0,
+   "toL9": 95,
+   "deaths100": 0.73,
+   "lost_inputs_per_100": 15.3
+  },
+  "end": {
+   "runs": 60,
+   "ended_by_death": 59,
+   "ended_before_L9": 30,
+   "median_level_at_end": 10
+  },
+  "old": {
+   "toL9": 79,
+   "deaths100": 0.72,
+   "note": "alte Fassung: halbe Gegnerzahl als XP und Beute auch bei Tod, Kampagne läuft mit Todeszähler weiter"
+  }
+ },
+ "G3": {
+  "normal": {
+   "min_gold": 1,
+   "booking_errors": 0,
+   "commissions_collected": 227,
+   "collected_after_waiting_for_gold": 7,
+   "unmet_voluntary_costs": {},
+   "deposit_plus_balance": 117411,
+   "collected_prices_plus_open_deposits": 117411
+  },
+  "knapp": {
+   "min_gold": 0,
+   "booking_errors": 0,
+   "commissions_collected": 217,
+   "collected_after_waiting_for_gold": 11,
+   "unmet_voluntary_costs": {
+    "service:lodging": 16,
+    "service:meal": 12,
+    "service:healing": 3
+   },
+   "deposit_plus_balance": 110516,
+   "collected_prices_plus_open_deposits": 110516
+  },
+  "old_knapp": {
+   "min_gold_at_checkpoints": -78,
+   "runs_with_negative_gold": 3
+  }
+ },
+ "G4": {
+  "inputs_to": {
+   "5": {
+    "n": 60,
+    "p25": 36,
+    "median": 44,
+    "p75": 54
+   },
+   "9": {
+    "n": 60,
+    "p25": 68,
+    "median": 80.5,
+    "p75": 93
+   },
+   "11": {
+    "n": 60,
+    "p25": 80.5,
+    "median": 93,
+    "p75": 106
+   },
+   "15": {
+    "n": 57,
+    "p25": 107,
+    "median": 125,
+    "p75": 140
+   },
+   "16": {
+    "n": 52,
+    "p25": 111.25,
+    "median": 131,
+    "p75": 143
+   }
+  },
+  "xp_per_input": {
+   "n": 60,
+   "p25": 31.823025335320416,
+   "median": 43.15634498480243,
+   "p75": 60.46153846153846
+  },
+  "quests_per_100": 4.99,
+  "quest_xp_share": 0.46,
+  "work_gap": {
+   "p25": -1,
+   "median": 0,
+   "p75": 1
+  },
+  "family_share": {
+   "clear": 0.121,
+   "head": 0.063,
+   "hunt": 0.208,
+   "escort": 0.056,
+   "interrupt": 0.056,
+   "composite": 0.056,
+   "guard": 0.054,
+   "reclaim": 0.056,
+   "capture": 0.052,
+   "drive": 0.075,
+   "open": 0.05,
+   "recover": 0.065,
+   "supply": 0.037,
+   "rescue": 0.05
+  }
+ },
+ "G5": {
+  "V1_stufen": {
+   "stock": 20,
+   "by_pc": {
+    "warrior/F": {
+     "offers": 6,
+     "all_in_shared_stock": true
+    },
+    "mage/F": {
+     "offers": 4,
+     "all_in_shared_stock": true
+    },
+    "rogue/E": {
+     "offers": 8,
+     "all_in_shared_stock": true
+    },
+    "warrior/E": {
+     "offers": 12,
+     "all_in_shared_stock": true
+    }
+   },
+   "bought_gone_same_period": true,
+   "restocked_next_period": true,
+   "other_campaign_differs": true,
+   "hubs": [
+    "valedorn_crown:3",
+    "caelreth:3",
+    "duskreach:3",
+    "ashen_scale_dominion:3",
+    "verdant_fang_court:1.5"
+   ]
+  },
+  "V2_regional": {
+   "stock": 20,
+   "by_pc": {
+    "warrior/F": {
+     "offers": 6,
+     "all_in_shared_stock": true
+    },
+    "mage/F": {
+     "offers": 4,
+     "all_in_shared_stock": true
+    },
+    "rogue/E": {
+     "offers": 8,
+     "all_in_shared_stock": true
+    },
+    "warrior/E": {
+     "offers": 12,
+     "all_in_shared_stock": true
+    }
+   },
+   "bought_gone_same_period": true,
+   "restocked_next_period": true,
+   "other_campaign_differs": true,
+   "hubs": [
+    "valedorn_crown:3",
+    "caelreth:3",
+    "duskreach:3",
+    "ashen_scale_dominion:3",
+    "verdant_fang_court:1.5"
+   ]
+  },
+  "V3_reisehaendler": {
+   "stock": 20,
+   "by_pc": {
+    "warrior/F": {
+     "offers": 6,
+     "all_in_shared_stock": true
+    },
+    "mage/F": {
+     "offers": 4,
+     "all_in_shared_stock": true
+    },
+    "rogue/E": {
+     "offers": 8,
+     "all_in_shared_stock": true
+    },
+    "warrior/E": {
+     "offers": 12,
+     "all_in_shared_stock": true
+    }
+   },
+   "bought_gone_same_period": true,
+   "restocked_next_period": true,
+   "other_campaign_differs": true,
+   "hubs": [
+    "valedorn_crown:3",
+    "caelreth:3",
+    "duskreach:3",
+    "ashen_scale_dominion:3",
+    "verdant_fang_court:1.5"
+   ]
+  },
+  "V5_auktion": {
+   "stock": 20,
+   "by_pc": {
+    "warrior/F": {
+     "offers": 6,
+     "all_in_shared_stock": true
+    },
+    "mage/F": {
+     "offers": 4,
+     "all_in_shared_stock": true
+    },
+    "rogue/E": {
+     "offers": 8,
+     "all_in_shared_stock": true
+    },
+    "warrior/E": {
+     "offers": 12,
+     "all_in_shared_stock": true
+    }
+   },
+   "bought_gone_same_period": true,
+   "restocked_next_period": true,
+   "other_campaign_differs": true,
+   "hubs": [
+    "valedorn_crown:3",
+    "caelreth:3",
+    "duskreach:3",
+    "ashen_scale_dominion:3",
+    "verdant_fang_court:1.5"
+   ]
+  },
+  "old": {
+   "same_city_F_goods_for_F_and_E_pc": true,
+   "regional_hub_warrior_vs_mage_bases": [
+    [
+     "martial_weapon",
+     "heavy_armor",
+     "shield"
+    ],
+    [
+     "arcane_focus"
+    ]
+   ],
+   "travelling_ranks_F_pc": [
+    "F"
+   ],
+   "travelling_ranks_E_pc": [
+    "E",
+    "D"
+   ]
+  }
+ },
+ "G7": {
+  "0": {
+   "pay_own_share": 1,
+   "xp_own_share": 1,
+   "toE": 118,
+   "goldEndF": 306,
+   "deaths100": 0.12
+  },
+  "1": {
+   "pay_own_share": 0.501,
+   "xp_own_share": 0.5,
+   "toE": 178,
+   "goldEndF": 245,
+   "deaths100": 0.03
+  },
+  "2": {
+   "pay_own_share": 0.334,
+   "xp_own_share": 0.333,
+   "toE": 258,
+   "goldEndF": 246,
+   "deaths100": 0.03
+  }
+ },
+ "subset": [
+  {
+   "variant": "V0_ist",
+   "strategy": "beobachtet",
+   "now": {
+    "toE": 126,
+    "inE": 103,
+    "goldEndF": 985,
+    "gearF": 0,
+    "buys": 0,
+    "deaths100": 0.19,
+    "lost100": 4.276789139584693
+   },
+   "old": {
+    "toE": 113,
+    "inE": 88,
+    "goldEndF": 834,
+    "gearF": 0,
+    "buys": 0,
+    "deaths100": 0.29,
+    "lost100": null
+   }
+  },
+  {
+   "variant": "V0_ist",
+   "strategy": "sofortkaeufer",
+   "now": {
+    "toE": 118,
+    "inE": 93,
+    "goldEndF": 306,
+    "gearF": 400,
+    "buys": 3,
+    "deaths100": 0.12,
+    "lost100": 2.860524679836063
+   },
+   "old": {
+    "toE": 107,
+    "inE": 84,
+    "goldEndF": 339,
+    "gearF": 364,
+    "buys": 3,
+    "deaths100": 0.16,
+    "lost100": null
+   }
+  },
+  {
+   "variant": "V0_ist",
+   "strategy": "gruppe1",
+   "now": {
+    "toE": 173,
+    "inE": 161,
+    "goldEndF": 258,
+    "gearF": 400,
+    "buys": 3,
+    "deaths100": 0.04,
+    "lost100": 0.7669304374848097
+   },
+   "old": {
+    "toE": 103,
+    "inE": 75,
+    "goldEndF": 141,
+    "gearF": 244,
+    "buys": 2,
+    "deaths100": 0.11,
+    "lost100": null
+   }
+  },
+  {
+   "variant": "V4_auftrag",
+   "strategy": "sofortkaeufer",
+   "now": {
+    "toE": 118,
+    "inE": 93,
+    "goldEndF": 500,
+    "gearF": 381,
+    "buys": 5,
+    "deaths100": 0.11,
+    "lost100": 2.7669570641044032
+   },
+   "old": {
+    "toE": 109,
+    "inE": 84,
+    "goldEndF": 378,
+    "gearF": 332,
+    "buys": 5,
+    "deaths100": 0.11,
+    "lost100": null
+   }
+  },
+  {
+   "variant": "V4_auftrag",
+   "strategy": "auftraggeber",
+   "now": {
+    "toE": 122,
+    "inE": 98,
+    "goldEndF": 302,
+    "gearF": 501,
+    "buys": 5,
+    "deaths100": 0.13,
+    "lost100": 2.9341525522195946
+   },
+   "old": {
+    "toE": 103,
+    "inE": 87,
+    "goldEndF": 284,
+    "gearF": 288,
+    "buys": 5,
+    "deaths100": 0.08,
+    "lost100": null
+   }
+  },
+  {
+   "variant": "V4_auftrag",
+   "strategy": "gruppe1",
+   "now": {
+    "toE": 173,
+    "inE": 161,
+    "goldEndF": 289,
+    "gearF": 368,
+    "buys": 5,
+    "deaths100": 0.03,
+    "lost100": 0.6105148016778394
+   },
+   "old": {
+    "toE": 103,
+    "inE": 78,
+    "goldEndF": 192,
+    "gearF": 165,
+    "buys": 4,
+    "deaths100": 0.12,
+    "lost100": null
+   }
+  }
+ ]
+}

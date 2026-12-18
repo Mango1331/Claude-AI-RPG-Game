@@ -1,0 +1,10 @@
+{
+  "schema": "avereth-econ-combat-v1",
+  "status": "example",
+  "source": "PRÜFDATEN, keine Messung (Gegenprobe G2): jede Begegnung 10 % Tod, 10 % Rückzug, 80 % Sieg, um Tod und Rücksprung häufig auszulösen.",
+  "encounters": [
+    { "p_win": 0.8, "p_death": 0.1, "p_flee": 0.1 }
+  ],
+  "effect_condition_share": [],
+  "measured": []
+}

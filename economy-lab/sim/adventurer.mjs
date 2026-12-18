@@ -1,10 +1,19 @@
 // One adventurer over a campaign: guild work, fights (through the combat interface), bookings, level-ups, shopping,
 // travel, commissions and auctions. Unit of time: player inputs (the recordings' measure) and game minutes.
 // Gold changes only through book() (the lab's analogue of coin.changed), with a category for every movement.
+// Corrected after the GPT review (WIRT-GPT-02/03/04/07):
+//  - death: policy 'reload' (default, ENT-470: ST revisions restore the prior state) restores the state before the
+//    activity; the spent inputs plus the reload overhead are lost real time, nothing of the fatal activity is booked.
+//    Policy 'end' ends the campaign; such runs are flagged and left out of progression statistics.
+//  - an alive retreat keeps what the engine keeps: XP, loot and coins of foes already defeated; no quest pay.
+//  - party: pay, quest XP, combat XP and coin loot are split like the engine's splitPool (PC first); a contract's ward
+//    (rescue/escort, BRING) is no participant (.307 N1); sale proceeds of shared loot follow an equal agreement.
+//  - bookings: voluntary costs only when affordable (else counted as unmet); a commission books deposit and balance
+//    separately and hands the piece over only after the balance is paid; gold never goes below zero (checked).
+//  - work: the hall's board offers contracts of the engine's families at the AREA's danger; the PC picks by preference.
 import { rng } from './rng.mjs';
 import { RANKS, QUALITIES } from './product.mjs';
 
-const QTYPE_W = { minor: 0.4, standard: 0.5, dangerous: 0.1 };
 const BUYBACK_MATERIAL = 0.75, BUYBACK_OTHER = 0.5; // product buyback shares (material / other), capped by the guide
 const STONE_LE = 0.5; // provisional utility of a skill stone in level equivalents (assumption; the lab has no skill model)
 
@@ -18,10 +27,23 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
         cls, level: 1, xp: 0, rank: 'F', gold: 50, area: 1, inputs: 0, minute: 540, day: 1,
         gear: { weapon: { ...starter[0], src: 'starter', effects: [] }, armor: { ...starter[1], src: 'starter', effects: [] }, offhand: null },
         potions: 0, materials: 0, stones: 0, manuals: new Set(), pending: null, target: null,
-        ledger: {}, purchases: [], trips: [], auctions: [], commissions: [], deaths: 0, fails: 0, quests: 0, unmet_potions: 0,
+        ledger: {}, purchases: [], trips: [], auctions: [], commissions: [], deaths: 0, fails: 0, retreats: 0, quests: 0, unmet_potions: 0,
         timeline: [], levelAt: {}, rankAt: {}, firstUpgrade: null, special: [], acts: {}, byRank: {}, goldAtRankEnd: {},
+        reloads: 0, reload_inputs: 0, lost_inputs: 0, ended: null, minGold: 50, unmet: {}, owed: 0, coverage: { encounters: 0, measured: 0 },
+        families: {}, xpShared: 0, payShared: 0, workLevels: [],
     };
-    const book = (cat, amt) => { s.gold += amt; s.ledger[cat] = (s.ledger[cat] || 0) + amt; const lr = (s.byRank[s.rank] ||= {}); lr[cat] = (lr[cat] || 0) + amt; };
+    const MARKET = market.campaign(seed);
+    const deathPolicy = ctx.deathPolicy || 'reload';
+    const party = S.companions || 0;
+    /** The PC's part of a pool split equally among PC and companions (engine splitPool, PC first in order). */
+    const own = (x) => { const n = party + 1; x = Math.round(x); return Math.floor(x / n) + (x % n > 0 ? 1 : 0); };
+    const book = (cat, amt) => {
+        if (amt < 0 && s.gold + amt < 0) throw new Error(`booking ${cat} ${amt} would leave ${s.gold + amt} gold (invariant: gold >= 0)`);
+        s.gold += amt; s.ledger[cat] = (s.ledger[cat] || 0) + amt; const lr = (s.byRank[s.rank] ||= {}); lr[cat] = (lr[cat] || 0) + amt;
+        if (s.gold < s.minGold) s.minGold = s.gold;
+    };
+    /** A voluntary cost: booked only when affordable, otherwise counted as unmet (no negative balance, no debt). */
+    const spend = (cat, amt) => { if (amt <= 0) return true; if (s.gold >= amt) { book(cat, -amt); return true; } s.unmet[cat] = (s.unmet[cat] || 0) + 1; return false; };
     const income = () => Object.entries(s.ledger).filter(([, v]) => v > 0).reduce((n, [, v]) => n + v, 0);
     const incomePerInput = () => Math.max(3, s.inputs > 20 ? income() / s.inputs : 5);
 
@@ -51,7 +73,7 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
         s.minute += minutes;
         s.day = Math.floor(s.minute / 1440) + 1;
         for (let d = d0; d < s.day; d++) { // comfort: lodging and a meal on some nights (voluntary, ENT-109 W5)
-            if (r.chance(S.comfort)) { book('service:lodging', -P.service('lodging')); book('service:meal', -P.service('meal')); }
+            if (r.chance(S.comfort)) { spend('service:lodging', P.service('lodging')); spend('service:meal', P.service('meal')); }
         }
     };
     const travelDays = (tier) => spec.world.days[tier] ?? 0;
@@ -63,8 +85,8 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
         advance(Math.round(days * 1440));
         (s.waits ||= []).push({ why, days: +days.toFixed(2), inputs, input: s.inputs });
     }
-    function travel(tier, why) {
-        const days = travelDays(tier) * 2; // there and back
+    function travel(tier, why, oneWay = null) {
+        const days = (oneWay ?? travelDays(tier)) * 2; // there and back
         if (!days) return 0;
         const tv = ctx.spec_combat.activities.travel_leg;
         const inputs = Math.round(days * r.band(tv.inputs_per_day));
@@ -76,7 +98,7 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
     }
 
     // ---------------------------------------------------------------- rewards and work
-    function creditFoes(out, foes) {
+    function creditFoes(foes) {
         let xp = 0;
         for (const f of foes) xp += P.defeatXp(f.level, f.type, s.rank);
         return xp;
@@ -95,6 +117,7 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
     }
     function lootSpecial(list) {
         for (const x of list) {
+            if (party && !r.chance(1 / (party + 1))) continue; // Sachbeute nach Vereinbarung: reihum (assumption)
             s.special.push({ ...x, input: s.inputs });
             if (x.kind === 'potions') s.potions += 1;
             else if (x.kind === 'material') s.materials += 10 * P.lootRankFactor(x.rank);
@@ -103,58 +126,99 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
                 const base = usable[slot]?.[0] || 'shield';
                 const pool = P.effectRanks.includes(x.rank) ? P.effects.filter((e) => e.bases.includes(base)) : [];
                 const fx = pool.length && r.chance(P.effectChance[x.quality] || 0) ? [r.pick(pool).id] : [];
-                const piece = { base, slot: market.slotOfBase ? market.slotOfBase(base) : slot, quality: x.quality, rank: x.rank, effects: fx, profile: P.gearProfile(base, x.quality, x.rank) };
+                const piece = { base, quality: x.quality, rank: x.rank, effects: fx, profile: P.gearProfile(base, x.quality, x.rank) };
                 piece.slot = { martial_weapon: 'weapon', arcane_focus: 'weapon', heavy_armor: 'armor', light_armor: 'armor', shield: 'offhand' }[base];
                 if (gainOf(piece) > 0) equip(piece, 'loot');
                 else book('sale', Math.round(BUYBACK_OTHER * (P.gearPrice(base, x.quality, x.rank) || 0)));
             }
         }
     }
-    function fightOnce(activity) {
-        const out = combat.outcome(activity, { level: s.level, rank: s.rank, gearLE: leOf(s.gear), workLevel: s.level, cls }, r);
-        const foes = out.failed ? out.foes.slice(0, Math.floor(out.foes.length / 2)) : out.foes;
-        award(creditFoes(out, foes), 'combat');
-        s.materials += out.lootGuide;
-        if (out.coins) book('loot:coins', out.coins);
-        usePotions(out.potions);
-        if (out.died) s.deaths++;
-        return out;
-    }
     function usePotions(n) {
         const used = Math.min(n, s.potions);
         s.potions -= used;
         s.unmet_potions += n - used;
     }
-    function work() {
-        const dungeon = r.chance(S.dungeon_share || 0);
-        const activity = dungeon ? 'dungeon' : 'guild_quest';
-        s.acts[activity] = (s.acts[activity] || 0) + 1;
-        // G1: the guild's work has the level of the area's danger, not of the PC. The PC moves on (a trip) once the area
-        // lags behind by relocate_gap levels; until then its work is below its level (rank-gap XP applies).
-        // The hall's board reaches areas of danger area-1 … area+spread (rings R0-R2); the PC takes work near its own
-        // level within that span and moves on (a trip) once it outgrows the span.
+    /** State before a risky activity: what a reload returns to (ENT-470). */
+    const snapshot = () => { const { timeline, ...rest } = s; return structuredClone(rest); };
+    /** Death: reload restores the snapshot; the inputs of the fatal attempt and the reload overhead stay lost. */
+    function die(snap, out) {
+        const overhead = Math.round(r.band(ctx.spec_combat.risk.death_reload_inputs));
+        const keep = { inputs: s.inputs + overhead, deaths: s.deaths + 1, reloads: s.reloads + 1, reload_inputs: s.reload_inputs + overhead,
+            lost_inputs: s.lost_inputs + out.inputs + overhead, coverage: s.coverage, families: s.families, minGold: s.minGold, unmet: s.unmet, workLevels: s.workLevels };
+        const before = { xp: s.xp, level: s.level, gold: s.gold, materials: s.materials, potions: s.potions };
+        if (deathPolicy === 'end') { s.deaths++; s.ended = 'death'; s.inputs = keep.inputs; ctx.trace?.push({ kind: 'death', policy: 'end', input: s.inputs }); return; }
+        const timeline = s.timeline;
+        for (const k of Object.keys(s)) delete s[k];
+        Object.assign(s, structuredClone(snap), keep, { timeline });
+        ctx.trace?.push({ kind: 'death', policy: 'reload', input: s.inputs, snap: { xp: snap.xp, level: snap.level, gold: snap.gold, materials: snap.materials, potions: snap.potions }, before, after: { xp: s.xp, level: s.level, gold: s.gold, materials: s.materials, potions: s.potions }, lost: out.inputs + overhead });
+    }
+    /** Book an outcome that was not fatal: XP of defeated foes (or booked), loot, coins, potions, healing. */
+    function settle(out, why = 'combat') {
+        s.coverage.encounters += out.coverage.encounters;
+        s.coverage.measured += out.coverage.measured;
+        const pool = creditFoes(out.killedUnbooked);
+        award(own(pool) + (out.bookedXp || 0), why); // booked xp is already the PC's share (row matched on party size)
+        s.xpShared += pool - own(pool);
+        s.materials += own(out.lootGuide);
+        if (out.coins) book('loot:coins', own(out.coins));
+        usePotions(out.potions);
+        if (out.healing) spend('service:healing', P.service('healing'));
+        if (out.failed) { s.fails++; s.retreats++; }
+    }
+    function fightOnce(activity) {
+        const snap = snapshot();
+        const out = combat.outcome(activity, { level: s.level, rank: s.rank, gearLE: leOf(s.gear) + (S.party_power_le || 0), workLevel: Math.max(1, s.area + r.int(-1, 1)), cls, companions: party }, r);
+        if (out.died) { die(snap, out); return out; }
+        settle(out);
+        lootSpecial(out.special);
+        return out;
+    }
+    /** The hall's board: a few offers of the engine's families at the area's danger (area-1 … area+spread), never at
+     * the PC's level (WIRT-GPT-04). The PC takes the offer nearest to its preferred level (level + work_offset). */
+    function board() {
+        const B = ctx.spec_combat.work_board;
         const spread = S.board_spread ?? 4;
+        const offers = [];
+        for (let i = 0; i < (B.offers || 4); i++) {
+            const fam = r.weighted(Object.fromEntries(Object.entries(B.families).map(([k, v]) => [k, v.weight])));
+            const row = B.families[fam];
+            const danger = Math.max(1, r.int(s.area - 1, s.area + spread));
+            const level = row.fixed_level ? (row.fixed_level[s.rank] ?? row.fixed_level.F) : danger;
+            offers.push({ fam, row, level });
+        }
+        const want = s.level + Math.round(r.band(S.work_offset));
+        return offers.sort((a, b) => Math.abs(a.level - want) - Math.abs(b.level - want))[0];
+    }
+    function work() {
+        const spread = S.board_spread ?? 4;
+        // moving on is the player's choice of a region whose danger fits; the board then follows that region
         if (s.level > s.area + spread + 1) { travel('town', 'relocate'); s.area = s.level - 1; }
-        const offset = Math.round(r.band(S.work_offset));
-        const workLevel = Math.max(1, Math.min(s.area + spread, Math.max(s.area - 1, s.level + offset)));
-        const gle = (S.gearWeight ?? 1) * leOf(s.gear) - (s.potions > 0 ? 0 : 0.3) + (S.party_power_le || 0); // a companion adds strength (assumption) // an empty potion belt makes the same work a little riskier (assumption)
-        const out = combat.outcome(activity, { level: s.level, rank: s.rank, gearLE: gle, workLevel, cls, firstClear: r.chance(0.5) }, r);
+        const dungeon = r.chance(S.dungeon_share || 0);
+        const offer = dungeon ? null : board();
+        const activity = dungeon ? 'dungeon' : 'guild_quest';
+        const key = dungeon ? 'dungeon' : offer.fam;
+        s.acts[activity] = (s.acts[activity] || 0) + 1;
+        s.families[key] = (s.families[key] || 0) + 1;
+        // a dungeon: two floors of the area's dungeons on offer, the PC enters the one nearer its preference
+        const dl = () => Math.max(1, r.int(s.area, s.area + spread)), wantD = s.level + Math.round(r.band(S.work_offset));
+        const workLevel = dungeon ? [dl(), dl()].sort((a, b) => Math.abs(a - wantD) - Math.abs(b - wantD))[0] : offer.level;
+        s.workLevels.push(workLevel - s.level);
+        const gle = (S.gearWeight ?? 1) * leOf(s.gear) - (s.potions > 0 ? 0 : 0.3) + (S.party_power_le || 0); // companions add strength (provisional) ; an empty potion belt is a little riskier (assumption)
+        const snap = snapshot();
+        const out = combat.outcome(activity, { level: s.level, rank: s.rank, gearLE: gle, workLevel, cls, companions: party, firstClear: r.chance(0.5), family: offer?.row }, r);
         s.inputs += out.inputs;
         advance(out.minutes);
-        const foes = out.failed ? out.foes.slice(0, Math.floor(out.foes.length / 2)) : out.foes;
-        award(creditFoes(out, foes), 'combat');
-        s.materials += out.lootGuide;
-        if (out.coins) book('loot:coins', out.coins);
-        usePotions(out.potions);
-        if (out.healing) book('service:healing', -P.service('healing'));
-        if (out.died) s.deaths++;
-        if (out.failed) { s.fails++; return out; }
+        if (out.died) { die(snap, out); return out; }
+        settle(out);
+        if (out.failed) return out; // alive retreat: defeated foes count, no pay
         if (activity === 'guild_quest') {
-            const qtype = r.weighted(QTYPE_W);
-            const rew = P.questReward(workLevel, qtype, r.next());
+            const rew = P.questReward(workLevel, offer.row.qtype, offer.row.scope);
+            const mine = own(rew.pay_gold);
             book('quest:guild', rew.pay_gold);
-            if (S.party_share) book('quest:share_out', -Math.round(rew.pay_gold * S.party_share)); // the companion's share (recordings: quest:share_out)
-            award(rew.xp, 'quest');
+            if (rew.pay_gold - mine) book('quest:share_out', -(rew.pay_gold - mine)); // companions' shares (recordings: quest:share_out)
+            s.payShared += rew.pay_gold - mine;
+            award(own(rew.xp), 'quest'); // the ward of rescue/escort is no participant (.307 N1): only PC and companions share
+            s.xpShared += rew.xp - own(rew.xp);
             s.quests++;
         }
         lootSpecial(out.special);
@@ -164,18 +228,22 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
     // ---------------------------------------------------------------- town: sell, restock, manuals, gear
     function town() {
         if (S.sell && s.materials > 0) { const v = Math.floor(s.materials * S.sell); book('sale', Math.round(v * BUYBACK_MATERIAL)); s.materials -= v; }
-        while (s.potions < S.potion_stock && s.gold - P.restorePrice('hp') >= S.reserve) { book('consumable:restore', -P.restorePrice('hp')); s.potions++; }
+        while (s.potions < S.potion_stock && s.gold - P.restorePrice('hp') >= S.reserve + s.owed) { book('consumable:restore', -P.restorePrice('hp')); s.potions++; }
         for (const rk of S.manuals || []) {
             if (s.manuals.has(rk) || RANKS.indexOf(s.rank) < RANKS.indexOf(rk) || s.level < 3) continue;
             const price = P.skillSource('manual', rk);
-            if (price && s.gold - price >= S.reserve) { book('skill_source', -price); s.manuals.add(rk); }
+            if (price && s.gold - price >= S.reserve + s.owed) { book('skill_source', -price); s.manuals.add(rk); }
         }
         if (s.pending && s.minute / 1440 + 1 < s.pending.ready && s.pending.ready - (s.minute / 1440 + 1) <= (spec.waiting?.max_wait_days?.commission ?? 2)) wait(s.pending.ready - (s.minute / 1440 + 1), 'commission');
-        if (s.pending && s.minute / 1440 + 1 >= s.pending.ready) { // a commission is collected
-            book('gear', -(s.pending.price - s.pending.paid));
-            equip(s.pending, 'commission');
-            s.commissions.push({ ...pick(s.pending), collected: s.inputs, level: s.level });
-            s.pending = null;
+        if (s.pending && s.minute / 1440 + 1 >= s.pending.ready) { // ready: handed over only against the balance
+            const balance = s.pending.price - s.pending.paid;
+            if (s.gold >= balance) {
+                book('gear:balance', -balance);
+                s.owed = 0;
+                equip(s.pending, 'commission');
+                s.commissions.push({ ...pick(s.pending), collected: s.inputs, level: s.level, waited_for_gold: s.pending.waitedForGold || 0 });
+                s.pending = null;
+            } else s.pending.waitedForGold = (s.pending.waitedForGold || 0) + 1; // the piece waits at the master (no expiry)
         }
         if (S.gear === 'none') return;
         shop();
@@ -184,14 +252,17 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
     function buy(piece, how) {
         const gain = gainOf(piece);
         book('gear', -piece.price);
+        MARKET.markBought(piece);
         s.purchases.push({ ...pick(piece), how, gain: +gain.toFixed(3), input: s.inputs, level: s.level, pc_rank: s.rank });
         equip(piece, how);
     }
+    const usableBases = Object.values(usable).flat();
+    const cityPlace = () => MARKET.placeOf('city', s.area);
     function localOffers() {
-        return [...market.stockAt('city', s.day, cls, s.rank), ...market.travelling(s.day, cls, s.rank)];
+        return MARKET.forPc([...MARKET.stockAt('city', cityPlace(), s.day), ...MARKET.travelling(s.day, cityPlace())], usableBases, s.rank);
     }
     function shop() {
-        const budget = s.gold - S.reserve;
+        const budget = s.gold - S.reserve - s.owed; // a commission's open balance is reserved
         const ipi = incomePerInput();
         if (S.gear === 'instant' || ((S.gear === 'commission' || S.gear === 'auction') && !s.pending)) {
             // the best gain per gold among what the guild city offers today
@@ -212,9 +283,11 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
     }
     function reachable() { // tier -> offers, with the inputs a trip costs
         const out = [{ tier: 'city', offers: localOffers(), trip: 0 }];
-        for (const tier of ['capital', 'regional_hub']) {
-            const offers = market.stockAt(tier, s.day, cls, s.rank);
-            if (offers.length) out.push({ tier, offers, trip: Math.round(travelDays(tier) * 2 * 4) });
+        const capital = MARKET.forPc(MARKET.stockAt('capital', MARKET.placeOf('capital'), s.day), usableBases, s.rank);
+        if (capital.length) out.push({ tier: 'capital', place: MARKET.placeOf('capital'), offers: capital, trip: Math.round(travelDays('capital') * 2 * 4), days: travelDays('capital') });
+        for (const h of MARKET.hubs()) { // regional specialities are bound to places; the PC chooses among hubs (U7)
+            const offers = MARKET.forPc(MARKET.stockAt('regional_hub', h.place, s.day), usableBases, s.rank);
+            if (offers.length) out.push({ tier: 'regional_hub', place: h.place, offers, trip: Math.round(h.days * 2 * 4), days: h.days });
         }
         return out;
     }
@@ -222,12 +295,12 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
         if (!s.target) {
             let best = null;
             const horizon = budget + ipi * (S.horizon_inputs || 60);
-            for (const { tier, offers, trip } of reachable()) for (const o of offers) {
+            for (const { tier, place, days, offers, trip } of reachable()) for (const o of offers) {
                 if (o.price > horizon) continue;
                 const g = gainOf(o);
                 if (g < (S.min_gain ?? 0.2)) continue;
                 const v = g / (o.price + trip * ipi); // a trip costs its inputs' income
-                if (!best || v > best.v) best = { o: { ...o, tier }, v, trip };
+                if (!best || v > best.v) best = { o: { ...o, tier, place, days }, v, trip };
             }
             if (best) s.target = { ...best.o, set_at: s.inputs, set_level: s.level };
         }
@@ -235,14 +308,15 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
         if (!t) return;
         if (gainOf(t) < (S.min_gain ?? 0.2) / 2 || s.inputs - t.set_at > 3 * (S.horizon_inputs || 60)) { s.target = null; return; } // outgrown or given up
         if (t.price > budget) return;
-        if (t.tier !== 'city') travel(t.tier, 'target');
+        if (t.tier !== 'city') travel(t.tier, 'target', t.days);
         // buy the same kind of piece if the stock still holds it (rotation), else the best of the day there
-        const there = t.tier === 'city' ? localOffers() : market.stockAt(t.tier, s.day, cls, s.rank);
-        const same = there.filter((o) => o.base === t.base && o.quality === t.quality && o.rank === t.rank && o.price <= s.gold - S.reserve).sort((a, b) => gainOf(b) - gainOf(a))[0];
-        const alt = there.filter((o) => o.price <= s.gold - S.reserve && gainOf(o) >= (S.min_gain ?? 0.2)).sort((a, b) => gainOf(b) / b.price - gainOf(a) / a.price)[0];
+        const there = t.tier === 'city' ? localOffers() : MARKET.forPc(MARKET.stockAt(t.tier, t.place, s.day), usableBases, s.rank);
+        const room = s.gold - S.reserve - s.owed;
+        const same = there.filter((o) => o.base === t.base && o.quality === t.quality && o.rank === t.rank && o.price <= room).sort((a, b) => gainOf(b) - gainOf(a))[0];
+        const alt = there.filter((o) => o.price <= room && gainOf(o) >= (S.min_gain ?? 0.2)).sort((a, b) => gainOf(b) / b.price - gainOf(a) / a.price)[0];
         const o = same || alt;
         if (o) {
-            const localAlt = t.tier === 'city' ? null : localOffers().filter((x) => x.price <= s.gold - S.reserve).map((x) => gainOf(x)).sort((a, b) => b - a)[0] ?? 0;
+            const localAlt = t.tier === 'city' ? null : localOffers().filter((x) => x.price <= room).map((x) => gainOf(x)).sort((a, b) => b - a)[0] ?? 0;
             buy({ ...o, tier: t.tier }, t.tier === 'city' ? 'shop' : `trip:${t.tier}`);
             if (localAlt != null) s.purchases.at(-1).local_alt_gain = +localAlt.toFixed(3);
         }
@@ -272,14 +346,15 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
         if (s.gold - S.reserve < qt.net * qt.deposit) return; // save up for the deposit
         s.materials -= Math.round(qt.credit / BUYBACK_MATERIAL);
         const dep = Math.round(qt.net * qt.deposit);
-        book('gear', -dep);
+        book('gear:deposit', -dep);
+        s.owed = qt.net - dep;
         s.pending = { ...qt, price: qt.net, paid: dep, ready: s.minute / 1440 + 1 + qt.days, ordered: s.inputs, tier: 'city' };
         s.purchases.push({ ...pick(s.pending), how: 'commission', gain: +gainOf(qt).toFixed(3), input: s.inputs, level: s.level, pc_rank: s.rank, list: qt.list, credit: qt.credit });
     }
     function auction(budget, ipi) {
         const week = Math.floor((s.minute / 1440) / market.variant.auction.period_days);
         if (s.lastAuctionWeek === week) return false;
-        const lots = market.auctionCatalogue(week, s.rank);
+        const lots = MARKET.forPc(MARKET.auctionCatalogue(week), usableBases, s.rank);
         const trip = Math.round(travelDays('auction_hub') * 2 * 4);
         let best = null;
         for (const lot of lots) {
@@ -303,8 +378,8 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
         const res = market.bid(best.lot, best.limit);
         s.auctions.push({ kind: best.lot.kind, rank: best.lot.rank, guide: best.lot.guide, limit: best.limit, ...res, input: s.inputs, level: s.level });
         if (res.won) {
-            if (best.lot.kind === 'stone') { book('skill_source', -res.price); s.stones++; }
-            else { book('gear', -res.price); s.purchases.push({ ...pick({ ...best.lot, price: res.price, src: 'auction' }), how: 'auction', gain: +best.gain.toFixed(3), input: s.inputs, level: s.level, pc_rank: s.rank }); equip(best.lot, 'auction'); }
+            if (best.lot.kind === 'stone') { book('skill_source', -res.price); MARKET.markBought(best.lot); s.stones++; }
+            else { book('gear', -res.price); MARKET.markBought(best.lot); s.purchases.push({ ...pick({ ...best.lot, price: res.price, src: 'auction' }), how: 'auction', gain: +best.gain.toFixed(3), input: s.inputs, level: s.level, pc_rank: s.rank }); equip(best.lot, 'auction'); }
         }
         return true;
     }
@@ -314,10 +389,11 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
     s.inputs += 4;
     s.levelAt[1] = 0;
     s.rankAt.F = 0;
-    while (s.inputs < maxInputs && s.level <= stopLevel) {
+    while (s.inputs < maxInputs && s.level <= stopLevel && !s.ended) {
         town();
         work();
         s.timeline.push({ input: s.inputs, day: s.day, level: s.level, rank: s.rank, gold: s.gold, le: +leOf(s.gear).toFixed(3), xp: s.xp });
+        if (s.gold < 0) throw new Error('negative gold');
     }
     return s;
 }

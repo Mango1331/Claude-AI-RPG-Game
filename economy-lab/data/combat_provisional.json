@@ -212,5 +212,331 @@
       "cls": "…",
       "share": "0…1"
     }
-  }
+  },
+  "work_board": {
+    "_src": "Vorläufige Familientabelle nach avereth-engine src/v4/quests/families (.311): Gewichte clear 2, hunt 3, composite/head/recover 1, Feldaufträge je 1, supply 1. Kampfrahmen zahlen auf Populationslevel, Nicht-Kampfrahmen (rescue, escort, open, interrupt) auf workLevel(site) = Gefahr plus Entfernung, supply fest Level 2 (Novice) bzw. 15 (Proven), qtype minor, scope 0,3. Kampfzahl, Gegnerzahl und Zusatzeingaben sind Annahmen bis zur Questsimulation; die Arbeitsstufe kommt aus der Gefahr des Gebiets (G1), nicht aus dem Level des PC. Keine zweite Quest-Engine: die Tabelle ersetzt die Engine nicht, sie fasst ihre Familien für die Simulation zusammen.",
+    "offers": 4,
+    "families": {
+      "hunt": {
+        "weight": 3,
+        "fight": true,
+        "fights": [
+          1,
+          1.5,
+          2.5
+        ],
+        "foes_per_fight": [
+          1,
+          1.8,
+          3
+        ],
+        "elite_share": [
+          0.02,
+          0.06,
+          0.12
+        ],
+        "qtype": "standard",
+        "scope": 0.5
+      },
+      "clear": {
+        "weight": 2,
+        "fight": true,
+        "fights": [
+          2,
+          3,
+          4
+        ],
+        "foes_per_fight": [
+          1,
+          1.6,
+          2.5
+        ],
+        "elite_share": [
+          0.05,
+          0.1,
+          0.2
+        ],
+        "guardian": 1,
+        "boss_share": [
+          0,
+          0,
+          0.2
+        ],
+        "core_inputs": [
+          6,
+          10,
+          15
+        ],
+        "qtype": "standard",
+        "scope": 0.5
+      },
+      "composite": {
+        "weight": 1,
+        "fight": true,
+        "fights": [
+          1,
+          2,
+          3
+        ],
+        "foes_per_fight": [
+          1,
+          1.5,
+          2.5
+        ],
+        "elite_share": [
+          0.03,
+          0.08,
+          0.15
+        ],
+        "qtype": "standard",
+        "scope": 0.5
+      },
+      "head": {
+        "weight": 1,
+        "fight": true,
+        "fights": [
+          0,
+          1,
+          2
+        ],
+        "foes_per_fight": [
+          1,
+          1.5,
+          2
+        ],
+        "elite_share": [
+          0.03,
+          0.08,
+          0.15
+        ],
+        "guardian": 1,
+        "boss_share": [
+          0,
+          0,
+          0
+        ],
+        "qtype": "standard",
+        "scope": 0.5
+      },
+      "recover": {
+        "weight": 1,
+        "fight": true,
+        "fights": [
+          0,
+          1,
+          2
+        ],
+        "foes_per_fight": [
+          1,
+          1.4,
+          2
+        ],
+        "elite_share": [
+          0.02,
+          0.05,
+          0.1
+        ],
+        "qtype": "minor",
+        "scope": 0.3
+      },
+      "reclaim": {
+        "weight": 1,
+        "fight": true,
+        "fights": [
+          1,
+          1,
+          2
+        ],
+        "foes_per_fight": [
+          1,
+          1.5,
+          2
+        ],
+        "elite_share": [
+          0.02,
+          0.05,
+          0.1
+        ],
+        "qtype": "standard",
+        "scope": 0.5
+      },
+      "guard": {
+        "weight": 1,
+        "fight": true,
+        "fights": [
+          0,
+          1,
+          2
+        ],
+        "foes_per_fight": [
+          1,
+          1.5,
+          2
+        ],
+        "elite_share": [
+          0.02,
+          0.05,
+          0.1
+        ],
+        "qtype": "standard",
+        "scope": 0.5
+      },
+      "drive": {
+        "weight": 1,
+        "fight": true,
+        "fights": [
+          1,
+          1,
+          1
+        ],
+        "foes_per_fight": [
+          1,
+          1,
+          2
+        ],
+        "elite_share": [
+          0,
+          0.03,
+          0.08
+        ],
+        "qtype": "standard",
+        "scope": 0.5
+      },
+      "capture": {
+        "weight": 1,
+        "fight": true,
+        "fights": [
+          1,
+          1,
+          1
+        ],
+        "foes_per_fight": [
+          1,
+          1,
+          1
+        ],
+        "elite_share": [
+          0,
+          0.03,
+          0.08
+        ],
+        "qtype": "standard",
+        "scope": 0.7
+      },
+      "rescue": {
+        "weight": 1,
+        "fight": false,
+        "road_encounter": [
+          0.1,
+          0.25,
+          0.4
+        ],
+        "core_inputs": [
+          4,
+          7,
+          11
+        ],
+        "qtype": "standard",
+        "scope": 0.5,
+        "ward": true,
+        "fights": [
+          0,
+          0,
+          0
+        ]
+      },
+      "escort": {
+        "weight": 1,
+        "fight": false,
+        "road_encounter": [
+          0.1,
+          0.25,
+          0.4
+        ],
+        "core_inputs": [
+          4,
+          7,
+          11
+        ],
+        "qtype": "standard",
+        "scope": 0.5,
+        "ward": true,
+        "fights": [
+          0,
+          0,
+          0
+        ]
+      },
+      "open": {
+        "weight": 1,
+        "fight": false,
+        "road_encounter": [
+          0.05,
+          0.15,
+          0.3
+        ],
+        "core_inputs": [
+          3,
+          6,
+          10
+        ],
+        "qtype": "standard",
+        "scope": 0.5,
+        "fights": [
+          0,
+          0,
+          0
+        ]
+      },
+      "interrupt": {
+        "weight": 1,
+        "fight": false,
+        "road_encounter": [
+          0.05,
+          0.15,
+          0.3
+        ],
+        "core_inputs": [
+          3,
+          6,
+          10
+        ],
+        "qtype": "standard",
+        "scope": 0.5,
+        "fights": [
+          0,
+          0,
+          0
+        ]
+      },
+      "supply": {
+        "weight": 1,
+        "fight": false,
+        "road_encounter": [
+          0,
+          0.05,
+          0.1
+        ],
+        "core_inputs": [
+          3,
+          6,
+          10
+        ],
+        "qtype": "minor",
+        "scope": 0.3,
+        "fixed_level": {
+          "F": 2,
+          "E": 15
+        },
+        "fights": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "_ward": "Bei rescue/escort ist die Schutzperson (BRING) kein Beteiligter: sie teilt weder Lohn noch Quest-XP (Naturtest .307 N1).",
+    "_time": "Zeit je Auftrag auf die beobachteten ≈18 Eingaben je Questzyklus geeicht (5,5 Quests je 100 Eingaben); Familien unterscheiden sich in Kämpfen, Wächter und Begegnungschance unterwegs, Begleit- und Rettungsaufträge etwas länger."
+  },
+  "_interface_note": "Begegnungszeilen (encounters) gelten je Begegnung: type (normal|elite|guardian|boss), cls, level, gap, foes, profile, gear_le, party (Begleiter 0/1/2); p_win, p_death, p_flee; optional rounds, potions und gebuchte Werte xp, loot_gold, coins, items_used (Engine-Buchung je PC, TSL-GPT-05). Nicht getragene Felder bleiben vorläufig und werden als synthetisch ausgewiesen."
 }

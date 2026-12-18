@@ -6,6 +6,7 @@
 import { createAdventurer } from '../core/adventurer.mjs';
 import { band, wilson, fmtShare } from '../core/stats.mjs';
 import { specOf } from '../tactics/tasks.mjs';
+import { cellsOf, setupOf, md } from '../core/cells.mjs';
 import { journey, placeAt } from './journey.mjs';
 
 export const journeyTask = {
@@ -30,12 +31,15 @@ export const journeyTask = {
     };
   },
   summarize(rows) {
-    const ok = rows.filter((r) => r.status === 'ok'), by = {};
-    for (const r of ok) (by[`${r.variant}|${r.profile}|${r.cls}|L${r.level}|${r.from}→${r.to}|${r.mode}${r.agi ? '+agi' : ''}|${r.danger}`] ||= []).push(r);
-    const cells = Object.entries(by).map(([cell, rr]) => {
+    // one cell per case and variant (ASL-01): prefer, animals, pace, deadline ... stay apart (setup)
+    const ok = rows.filter((r) => r.status === 'ok'), all = cellsOf(ok);
+    const setup = setupOf(all, ['profile', 'cls', 'level', 'from', 'to', 'mode', 'agi', 'danger_level']);
+    const cells = all.map((x) => {
+      const rr = x.rows, r0 = rr[0], cell = [r0.variant, r0.profile, r0.cls, `L${r0.level}`, `${r0.from}→${r0.to}`, `${r0.mode}${r0.agi ? '+agi' : ''}`, r0.danger, setup(x)].filter(Boolean).join(' · ');
+      const plans = [...new Set(rr.map((r) => r.planned))];
       const n = rr.length, cnt = (f) => rr.filter(f).length, mean = (f) => Math.round((rr.reduce((s, r) => s + (f(r) || 0), 0) / n) * 100) / 100;
       return { cell, n, arrived: wilson(cnt((r) => r.outcome === 'arrived'), n), returned: wilson(cnt((r) => r.outcome === 'returned'), n), death: wilson(cnt((r) => r.outcome === 'death'), n),
-        other: cnt((r) => !['arrived', 'returned', 'death'].includes(r.outcome)), planned: rr[0].planned, minutes: band(rr.map((r) => r.minutes)), travel: band(rr.map((r) => r.by_cause.travel || 0)),
+        other: cnt((r) => !['arrived', 'returned', 'death'].includes(r.outcome)), planned: plans.length === 1 ? plans[0] : plans, minutes: band(rr.map((r) => r.minutes)), travel: band(rr.map((r) => r.by_cause.travel || 0)),
         halts: mean((r) => r.halts), fights: mean((r) => r.fights), rest_hours: mean((r) => r.rest_hours), xp: mean((r) => r.xp), potions: mean((r) => r.potions),
         late: rr.some((r) => r.late != null) ? wilson(cnt((r) => r.late), n) : null, lab: rr.some((r) => r.status_detail === 'lab') };
     });
@@ -43,7 +47,7 @@ export const journeyTask = {
   },
   report(summary) {
     const L = ['# travel.journey', '', `${summary.rows} rows, ${summary.errors} errors`, '', '| cell | n | arrived | returned | death | planned | minutes (median) | travel (median) | halts | fights | rest h | late |', '|---|---|---|---|---|---|---|---|---|---|---|---|'];
-    for (const x of summary.cells) L.push(`| ${x.cell}${x.lab ? " (lab)" : ""} | ${x.n} | ${fmtShare(x.arrived)} | ${fmtShare(x.returned)} | ${fmtShare(x.death)} | ${x.planned ?? '–'} | ${x.minutes.median} | ${x.travel.median} | ${x.halts} | ${x.fights} | ${x.rest_hours} | ${x.late ? fmtShare(x.late) : '–'} |`);
+    for (const x of summary.cells) L.push(`| ${md(x.cell)}${x.lab ? " (lab)" : ""} | ${x.n} | ${fmtShare(x.arrived)} | ${fmtShare(x.returned)} | ${fmtShare(x.death)} | ${Array.isArray(x.planned) ? x.planned.join('/') : x.planned ?? '–'} | ${x.minutes.median} | ${x.travel.median} | ${x.halts} | ${x.fights} | ${x.rest_hours} | ${x.late ? fmtShare(x.late) : '–'} |`);
     return L.join('\n');
   },
 };

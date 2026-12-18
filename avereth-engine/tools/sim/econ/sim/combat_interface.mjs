@@ -46,18 +46,30 @@ export function loadCombat(file, extraMeasuredFile = null) {
 const pin = (b, mode) => (Array.isArray(b) && mode ? b[{ low: 0, mid: 1, high: 2 }[mode]] : b);
 const inRange = (v, r) => !r || (v >= r[0] && v <= r[1]);
 
+// GPT-Gegenreview ASL-06: every matching row, never the first by file order. The fast mode's encounters name no foe
+// kind, so rows of several kinds (wolf, boar, bandit) can match alike: they form a declared pool, weighted by their
+// fights (n), and the encounter is marked 'measured-pool' with the kinds; reordering the export changes nothing
+export function matchEncounter(list, enc, ctx) {
+    const g = enc.level - ctx.level;
+    const all = list.filter((x) => (!x.type || x.type === enc.kind) && (!x.cls || x.cls === ctx.cls)
+        && inRange(ctx.level, x.level) && inRange(g, x.gap) && inRange(enc.foes.length, x.foes)
+        && (!x.profile || x.profile === (ctx.profile || 'natürlich')) && inRange(ctx.gearLE || 0, x.gear_le)
+        && (x.party == null || x.party === (ctx.companions || 0))
+        && (!enc.anchor || !x.foe || String(x.foe).split('×').pop() === enc.anchor));
+    if (all.length <= 1) return all[0] || null;
+    const rows = [...all].sort((a, b) => String(a.foe ?? '').localeCompare(String(b.foe ?? '')) || (b.n || 0) - (a.n || 0));
+    const N = rows.reduce((s, x) => s + (x.n || 1), 0), w = (f) => rows.reduce((s, x) => s + (x.n || 1) * (x[f] ?? 0), 0) / N;
+    const big = rows.reduce((a, b) => ((b.n || 1) > (a.n || 1) ? b : a));
+    return { p_win: w('p_win'), p_death: w('p_death'), p_flee: w('p_flee'), potions: rows.every((x) => x.potions != null) ? w('potions') : null,
+        rounds: big.rounds ?? null, n: N, pool: rows.map((x) => x.foe ?? '?') };
+}
+
 export function makeCombat(P, spec, { mode = null } = {}) {
     const A = spec.activities, R = spec.risk, C = spec.consumables, L = spec.loot;
     // activity-level rows (coarse, older layer): they may set the activity's provisional risk and bands
     const findActivity = (activity, rank, level, gearLE, gap) => (spec.measured || []).find((m) => m.activity === activity && m.rank === rank
         && inRange(level, m.level) && inRange(gearLE, m.gear_le) && inRange(gap, m.gap));
-    const findEncounter = (enc, ctx) => {
-        const g = enc.level - ctx.level;
-        return (spec.encounters || []).find((x) => (!x.type || x.type === enc.kind) && (!x.cls || x.cls === ctx.cls)
-            && inRange(ctx.level, x.level) && inRange(g, x.gap) && inRange(enc.foes.length, x.foes)
-            && (!x.profile || x.profile === (ctx.profile || 'natürlich')) && inRange(ctx.gearLE || 0, x.gear_le)
-            && (x.party == null || x.party === (ctx.companions || 0)));
-    };
+    const findEncounter = (enc, ctx) => matchEncounter(spec.encounters || [], enc, ctx);
     const draw = (rng, b) => rng.band(pin(b, mode));
     const weight = pin(spec.gear_utility.weight, mode) ?? 1;
     const W = Array.isArray(weight) ? weight[1] : weight;
@@ -104,7 +116,8 @@ export function makeCombat(P, spec, { mode = null } = {}) {
             const u = rng.next();
             if (row) {
                 measured++;
-                e.source = 'measured';
+                e.source = row.pool ? 'measured-pool' : 'measured';
+                if (row.pool) e.pool = row.pool;
                 e.result = u < row.p_death ? 'dead' : u < Math.max(row.p_death, 1 - row.p_win) ? 'fled' : 'won'; // not won and alive = retreat
                 e.rounds = row.rounds != null ? draw(rng, row.rounds) : null;
                 e.potions = row.potions ?? null;

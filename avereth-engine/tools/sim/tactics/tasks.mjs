@@ -9,6 +9,7 @@
 import { createAdventurer } from '../core/adventurer.mjs';
 import { band, wilson, fmtShare, mcnemar } from '../core/stats.mjs';
 import { SCHEMAS } from '../core/meta.mjs';
+import { cellsOf, setupOf, md } from '../core/cells.mjs';
 import { fight } from './fight.mjs';
 import { chain } from './chain.mjs';
 import { CATEGORIES, pairRun } from './crosscheck.mjs';
@@ -37,15 +38,15 @@ function fightRow(cs, r, adv) {
   };
 }
 
-const CELL = ['variant', 'path', 'behaviour', 'profile', 'cls', 'level', 'foe', 'count', 'gap', 'type', 'party', 'band'];
+// a cell is one case × one variant (core/cells.mjs, ASL-01): gear, kit, stats, potions, opening ... stay apart; the
+// report names the spec entries that tell cells apart beyond its columns (setup)
+const CELL = ['path', 'behaviour', 'profile', 'cls', 'level', 'foe', 'count', 'gap', 'type', 'party', 'band'];
+const SHOWN = ['path', 'behaviour', 'profile', 'cls', 'level', 'foe', 'npc', 'foes', 'count', 'gap', 'type', 'companions', 'band', 'trace'];
 function cells(rows) {
-  const by = new Map();
-  for (const r of rows.filter((x) => x.status === 'ok')) {
-    const k = CELL.map((f) => r[f]).join('|');
-    if (!by.has(k)) by.set(k, { ...Object.fromEntries(CELL.map((f) => [f, r[f]])), rows: [] });
-    by.get(k).rows.push(r);
-  }
-  return [...by.values()].map(({ rows: rr, ...cell }) => {
+  const all = cellsOf(rows.filter((x) => x.status === 'ok'));
+  const setup = setupOf(all, SHOWN);
+  return all.map(({ rows: rr, key, variant, spec }) => {
+    const cell = { key, variant, ...Object.fromEntries(CELL.map((f) => [f, rr[0][f]])), setup: setup({ spec }) };
     const n = rr.length, cnt = (o) => rr.filter((r) => r.outcome === o).length;
     const mean = (f) => Math.round((rr.reduce((s, r) => s + (r[f] || 0), 0) / n) * 100) / 100;
     return { ...cell, n, win: wilson(cnt('win'), n), death: wilson(cnt('death'), n), fled: wilson(cnt('fled'), n), unfinished: cnt('unfinished'),
@@ -60,7 +61,7 @@ export function econRows(cs) {
   return cs.filter((x) => x.gap != null).map((x) => ({
     type: x.type, cls: x.cls, level: [x.level, x.level], gap: [x.gap, x.gap], foes: [x.count, x.count], profile: x.profile, party: x.party,
     p_win: r2(x.win.p), p_death: r2(x.death.p), p_flee: r2(x.fled.p), rounds: [x.rounds.p10, x.rounds.median, x.rounds.p90], potions: x.potions, mp: x.mp, sta: x.sta,
-    xp_pc: x.xp_pc.median, n: x.n, foe: x.foe, path: x.path,
+    xp_pc: x.xp_pc.median, n: x.n, foe: x.foe, path: x.path, ...(x.setup ? { setup: x.setup } : {}),
   }));
 }
 
@@ -98,10 +99,10 @@ export const fightTask = {
     return out;
   },
   report(summary) {
-    const L = ['# tactics.fight', '', `${summary.rows} rows, ${summary.errors} errors`, '', '| variant | path | overlay | profile | class | L | foes | gap | party | n | win | death | fled | rounds (median) | HP after (median) | potions | XP |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|'];
-    for (const x of summary.cells) L.push(`| ${x.variant} | ${x.path} | ${x.behaviour} | ${x.profile} | ${x.cls} | ${x.level} | ${x.foe} | ${x.gap ?? '–'} | ${x.party} | ${x.n} | ${fmtShare(x.win)} | ${fmtShare(x.death)} | ${fmtShare(x.fled)} | ${x.rounds.median} | ${x.hp_share.median?.toFixed(2)} | ${x.potions} | ${x.xp_pc.median} |`);
+    const L = ['# tactics.fight', '', `${summary.rows} rows, ${summary.errors} errors. One line per case and variant; setup: the case entries that tell lines apart beyond the columns.`, '', '| variant | path | overlay | profile | class | L | foes | gap | party | setup | n | win | death | fled | rounds (median) | HP after (median) | potions | XP |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|'];
+    for (const x of summary.cells) L.push(`| ${md(x.variant)} | ${x.path} | ${x.behaviour} | ${md(x.profile)} | ${x.cls} | ${x.level} | ${md(x.foe)} | ${x.gap ?? '–'} | ${x.party} | ${md(x.setup || '–')} | ${x.n} | ${fmtShare(x.win)} | ${fmtShare(x.death)} | ${fmtShare(x.fled)} | ${x.rounds.median} | ${x.hp_share.median?.toFixed(2)} | ${x.potions} | ${x.xp_pc.median} |`);
     if (summary.paired?.length) {
-      L.push('', '## Variants against the product (same case, same seed)', '', '| variant | path | overlay | pairs | wins product | wins variant | only product | only variant | McNemar p |', '|---|---|---|---|---|---|---|---|---|');
+      L.push('', '## Variants against the product (same case, same seed; pooled over all cases of a variant, path and overlay)', '', '| variant | path | overlay | pairs | wins product | wins variant | only product | only variant | McNemar p |', '|---|---|---|---|---|---|---|---|---|');
       for (const x of summary.paired) L.push(`| ${x.variant} | ${x.path} | ${x.behaviour} | ${x.pairs} | ${x.win_product} | ${x.win_variant} | ${x.only_product} | ${x.only_variant} | ${x.mcnemar_p.toFixed(3)} |`);
     }
     return L.join('\n');
@@ -121,9 +122,9 @@ export const chainTask = {
     };
   },
   summarize(rows) {
-    const ok = rows.filter((r) => r.status === 'ok'), by = {};
-    for (const r of ok) (by[`${r.variant}|${r.profile}|${r.cls}|L${r.level}|${r.foe}|gap${r.gap}|${r.rest}|×${r.chain}`] ||= []).push(r);
-    return { rows: rows.length, cells: Object.entries(by).map(([k, rr]) => ({ cell: k, n: rr.length, complete: wilson(rr.filter((r) => r.outcome === 'complete').length, rr.length), death: wilson(rr.filter((r) => r.outcome === 'death').length, rr.length),
+    const all = cellsOf(rows.filter((r) => r.status === 'ok')), setup = setupOf(all, ['profile', 'cls', 'level', 'foe', 'npc', 'foes', 'count', 'gap', 'rest', 'chain']);
+    const label = (x) => { const r = x.rows[0]; return [r.variant, r.profile, r.cls, `L${r.level}`, r.foe, `gap${r.gap}`, r.rest, `×${r.chain}`, setup(x)].filter(Boolean).join(' · '); };
+    return { rows: rows.length, errors: rows.filter((r) => r.status !== 'ok').length, cells: all.map((x) => [label(x), x.rows]).map(([k, rr]) => ({ cell: k, n: rr.length, complete: wilson(rr.filter((r) => r.outcome === 'complete').length, rr.length), death: wilson(rr.filter((r) => r.outcome === 'death').length, rr.length),
       fights_won: band(rr.map((r) => r.fights_won)), rest_hours: band(rr.map((r) => r.rest_hours)), minutes: band(rr.map((r) => r.minutes)) })) };
   },
 };
@@ -137,12 +138,12 @@ export const crosscheckTask = {
     return { category: cs.category, runs: runs.length, agree: runs.filter((r) => r.agree).length, differences: runs.filter((r) => !r.agree).map(({ case: id, diff, first }) => ({ case: id, diff, first })) };
   },
   summarize(rows) {
-    const by = {};
-    for (const r of rows.filter((x) => x.status === 'ok')) { const k = `${r.variant}|${r.profile}|${r.category}`; const b = (by[k] ||= { runs: 0, agree: 0, differences: [] }); b.runs += r.runs; b.agree += r.agree; b.differences.push(...r.differences); }
+    const by = {}, all = cellsOf(rows.filter((x) => x.status === 'ok')), setup = setupOf(all, ['profile', 'category']);
+    for (const x of all) { const r0 = x.rows[0], k = [r0.variant, r0.profile, r0.category, setup(x)].filter(Boolean).join(' · '); const b = (by[k] ||= { runs: 0, agree: 0, differences: [] }); for (const r of x.rows) { b.runs += r.runs; b.agree += r.agree; b.differences.push(...r.differences); } }
     return { rows: rows.length, categories: Object.entries(by).map(([k, b]) => ({ cell: k, pass: b.runs === b.agree, ...b, differences: b.differences.slice(0, 5) })),
       loot: 'loot is booked on the play path only (lootEvents in persistCombat): named deviation, core loot is never reported' };
   },
   report(summary) {
-    return ['# tactics.crosscheck', '', '| variant · profile · category | runs | agree | pass |', '|---|---|---|---|', ...summary.categories.map((x) => `| ${x.cell} | ${x.runs} | ${x.agree} | ${x.pass ? 'yes' : '**no**'} |`), '', `Loot: ${summary.loot}`].join('\n');
+    return ['# tactics.crosscheck', '', '| variant · profile · category | runs | agree | pass |', '|---|---|---|---|', ...summary.categories.map((x) => `| ${md(x.cell)} | ${x.runs} | ${x.agree} | ${x.pass ? 'yes' : '**no**'} |`), '', `Loot: ${summary.loot}`].join('\n');
   },
 };

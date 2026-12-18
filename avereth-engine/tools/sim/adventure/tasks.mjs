@@ -12,6 +12,7 @@ import { createAdventurer } from '../core/adventurer.mjs';
 import { resolveProfile } from '../core/profiles.mjs';
 import { band, wilson, mcnemar, fmtShare, fmtBand } from '../core/stats.mjs';
 import { gearGold } from '../core/character.mjs';
+import { cellsOf, keyOf, pairsOf, setupOf, md } from '../core/cells.mjs';
 import { placeAt } from '../travel/journey.mjs';
 import { STRATEGIES } from '../econ/sim/strategies.mjs';
 import { econModel } from '../econ/model.mjs';
@@ -28,10 +29,10 @@ const strategyOf = (cs) => {
 const nameOf = (x, d) => (typeof x === 'string' ? x : x?.name || d);
 
 const reached = (r) => r.rank !== 'F';
-function pooled(key, rr) {
+function pooled(rr) {
   const sum = (f) => rr.reduce((n, r) => n + (f(r) || 0), 0), guild = sum((r) => r.guild_contracts), lab = sum((r) => r.lab_contracts);
   const got = rr.filter(reached);
-  return { key, n: rr.length, rank_e: wilson(got.length, rr.length), days: band(got.map((r) => r.days)), inputs: band(got.map((r) => r.inputs)), contracts: band(got.map((r) => r.contracts)),
+  return { n: rr.length, rank_e: wilson(got.length, rr.length), days: band(got.map((r) => r.days)), inputs: band(got.map((r) => r.inputs)), contracts: band(got.map((r) => r.contracts)),
     guild_share: guild + lab ? Math.round((100 * guild) / (guild + lab)) : null, deaths: sum((r) => r.deaths), runs_ended_by_death: wilson(rr.filter((r) => r.ended === 'death').length, rr.length),
     gold: band(rr.map((r) => r.gold)), gear_gold: band(rr.map((r) => r.gear_gold)), promoted: wilson(rr.filter((r) => r.promotions.length).length, rr.length) };
 }
@@ -68,9 +69,11 @@ export const adventureTask = {
     };
   },
   summarize(rows, { config } = {}) {
-    const ok = rows.filter((r) => r.status === 'ok'), by = {};
-    for (const r of ok) (by[`${r.variant}|${r.label}|${r.cls}|party ${r.party}|${r.build}|${r.death_policy}|${r.fallback}`] ||= []).push(r);
-    const cells = Object.entries(by).map(([cell, rr]) => {
+    const ok = rows.filter((r) => r.status === 'ok'), SERIES = ['label', 'strategy', 'market', 'strategy_overrides'];
+    // detail cells: one per case and variant (ASL-01)
+    const detail = cellsOf(ok), dSetup = setupOf(detail, ['cls', 'death_policy', 'build', 'fallback', ...SERIES]);
+    const cells = detail.map((x) => {
+      const rr = x.rows, r0 = rr[0], cell = [r0.variant, r0.label, r0.cls, `party ${r0.party}`, r0.build, r0.death_policy, r0.fallback, dSetup(x)].filter(Boolean).join(' · ');
       const sum = (f) => rr.reduce((n, r) => n + (f(r) || 0), 0);
       const guild = sum((r) => r.guild_contracts), listed = sum((r) => r.board.listed), playable = sum((r) => r.board.playable);
       return { cell, n: rr.length, level: band(rr.map((r) => r.level)), gold: band(rr.map((r) => r.gold)), days: band(rr.map((r) => r.days)), inputs: band(rr.map((r) => r.inputs)),
@@ -82,24 +85,28 @@ export const adventureTask = {
     });
     const kinds = {};
     for (const r of ok) for (const [k, v] of Object.entries(r.board.kinds || {})) kinds[k] = (kinds[k] || 0) + v;
-    // pooled over the classes (series) and over the solo series (classes): the compact tables of Etappe 7
-    const pool = (key, filter = () => true) => {
-      const g = {};
-      for (const r of ok.filter(filter)) (g[key(r)] ||= []).push(r);
-      return Object.entries(g).map(([k, rr]) => pooled(k, rr));
-    };
-    const series = pool((r) => `${r.label}|${r.death_policy}`);
-    const classes = pool((r) => `${r.cls}|${r.death_policy}`, (r) => r.party === 0);
-    // paired with the reference series: same pair and repetition (same seed), same death policy
+    // pools name what they merge (ASL-01). Series: every case dimension but the class. Classes: the solo rows, every
+    // dimension but class and death policy (the series are merged on purpose)
+    const seriesCells = cellsOf(ok, { pool: ['cls'] }), sSetup = setupOf(seriesCells, ['death_policy', ...SERIES]);
+    const seriesName = new Map(seriesCells.map((x) => [x.key, { variant: x.variant, series: x.rows[0].label, death_policy: x.rows[0].death_policy, setup: sSetup(x) }]));
+    const series = seriesCells.map((x) => ({ ...seriesName.get(x.key), ...pooled(x.rows) }));
+    const solo = ok.filter((r) => r.party === 0), allKeys = [...new Set(solo.flatMap((r) => Object.keys(r.spec || {})))];
+    const classPool = allKeys.filter((k) => !['cls', 'death_policy'].includes(k));
+    const classes = cellsOf(solo, { pool: classPool }).map((x) => ({ variant: x.variant, cls: x.rows[0].cls, death_policy: x.rows[0].death_policy, ...pooled(x.rows) }));
+    // paired with the reference series: same variant, repetition and case apart from the series (same seed); a
+    // missing or ambiguous reference is counted and left out
     const refLabel = config?.reference?.label, paired = [];
+    let unpaired = null;
     if (refLabel) {
-      const ref = new Map(ok.filter((r) => r.label === refLabel).map((r) => [`${r.pair}|${r.rep}|${r.death_policy}`, r]));
+      const axis = config.reference.axis || SERIES;
+      const P = pairsOf(ok, { axis, isRef: (r) => r.label === refLabel });
+      unpaired = { missing: P.missing, ambiguous: P.ambiguous, axis };
       const g = {};
-      for (const r of ok) { const m = r.label !== refLabel && ref.get(`${r.pair}|${r.rep}|${r.death_policy}`); if (m) (g[`${r.label}|${r.death_policy}`] ||= []).push([m, r]); }
+      for (const [a, b] of P.pairs) (g[keyOf(b, ['cls'])] ||= []).push([a, b]);
       for (const [k, pp] of Object.entries(g)) {
         const both = pp.filter(([a, b]) => reached(a) && reached(b));
         const onlyRef = pp.filter(([a, b]) => reached(a) && !reached(b)).length, onlyThis = pp.filter(([a, b]) => !reached(a) && reached(b)).length;
-        paired.push({ series: k, pairs: pp.length, both: both.length, days_diff: band(both.map(([a, b]) => b.days - a.days)), inputs_diff: band(both.map(([a, b]) => b.inputs - a.inputs)),
+        paired.push({ ...seriesName.get(k), pairs: pp.length, both: both.length, days_diff: band(both.map(([a, b]) => b.days - a.days)), inputs_diff: band(both.map(([a, b]) => b.inputs - a.inputs)),
           faster: wilson(both.filter(([a, b]) => b.days < a.days).length, both.length), deaths_ref: pp.reduce((n, [a]) => n + a.deaths, 0), deaths: pp.reduce((n, [, b]) => n + b.deaths, 0),
           only_ref: onlyRef, only_this: onlyThis, p: mcnemar(onlyRef, onlyThis).p });
       }
@@ -112,27 +119,28 @@ export const adventureTask = {
       dd[k] = (dd[k] || 0) + 1;
     }
     const deaths_by = Object.entries(dd).map(([k, n]) => { const [cls, where, foes] = k.split('|'); return { cls, where, foes, n }; }).sort((a, b) => b.n - a.n);
-    return { cells, series, classes, reference: refLabel || null, paired, deaths_by, board_kinds: kinds, violations: ok.reduce((n, r) => n + r.violation_count, 0), errors: rows.filter((r) => r.status !== 'ok').length };
+    return { cells, series, classes, class_pool: classPool, reference: refLabel || null, paired, unpaired, deaths_by, board_kinds: kinds, violations: ok.reduce((n, r) => n + r.violation_count, 0), errors: rows.filter((r) => r.status !== 'ok').length };
   },
   report(summary) {
     const L = ['# adventure.run (state)', '', `${summary.errors} errors, ${summary.violations} state violations.`, '',
       '| cell | n | level | gold end | days | inputs | deaths | runs ended by death | Guild contracts (done) | Guild share of contracts | playable share of listings | idle days | promoted | first promotion at level | rank E+ |',
       '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|'];
-    for (const x of summary.cells) L.push(`| ${x.cell} | ${x.n} | ${fmtBand(x.level, 0)} | ${fmtBand(x.gold, 0)} | ${fmtBand(x.days, 1)} | ${fmtBand(x.inputs, 0)} | ${x.deaths} | ${fmtShare(x.runs_ended_by_death)} | ${x.guild} (${x.guild_done}) | ${x.guild_share ?? '–'} % | ${x.playable_share ?? '–'} % | ${fmtBand(x.idle_days, 0)} | ${fmtShare(x.promoted)} | ${x.first_promotion_level.n ? fmtBand(x.first_promotion_level, 0) : '–'} | ${fmtShare(x.rank_e)} |`);
+    for (const x of summary.cells) L.push(`| ${md(x.cell)} | ${x.n} | ${fmtBand(x.level, 0)} | ${fmtBand(x.gold, 0)} | ${fmtBand(x.days, 1)} | ${fmtBand(x.inputs, 0)} | ${x.deaths} | ${fmtShare(x.runs_ended_by_death)} | ${x.guild} (${x.guild_done}) | ${x.guild_share ?? '–'} % | ${x.playable_share ?? '–'} % | ${fmtBand(x.idle_days, 0)} | ${fmtShare(x.promoted)} | ${x.first_promotion_level.n ? fmtBand(x.first_promotion_level, 0) : '–'} | ${fmtShare(x.rank_e)} |`);
     const head = '| runs | reached rank E | days | inputs | contracts | Guild share | deaths | runs ended by death | gold at end | gear gold | promoted |';
     const line = (x) => `| ${x.n} | ${fmtShare(x.rank_e)} | ${fmtBand(x.days, 1)} | ${fmtBand(x.inputs, 0)} | ${fmtBand(x.contracts, 0)} | ${x.guild_share ?? '–'} % | ${x.deaths} | ${fmtShare(x.runs_ended_by_death)} | ${fmtBand(x.gold, 0)} | ${fmtBand(x.gear_gold, 0)} | ${fmtShare(x.promoted)} |`;
+    const multi = new Set(summary.series.map((x) => x.variant)).size > 1, vcol = (x) => (multi ? `${md(x.variant)} · ` : '');
     if (summary.series?.length) {
-      L.push('', '## Series (pooled over the classes; median, p25–p75 in brackets; days, inputs and contracts of the runs that reached rank E)', '', `| series | death policy ${head}`, `|---|---${'|---'.repeat(11)}|`);
-      for (const x of summary.series) { const [s, d] = x.key.split('|'); L.push(`| ${s} | ${d} ${line(x)}`); }
+      L.push('', '## Series (pooled over the classes only; median, p25–p75 in brackets; days, inputs and contracts of the runs that reached rank E)', '', `| series | death policy | setup ${head}`, `|---|---|---${'|---'.repeat(11)}|`);
+      for (const x of summary.series) L.push(`| ${vcol(x)}${md(x.series)} | ${x.death_policy} | ${md(x.setup || '–')} ${line(x)}`);
     }
     if (summary.classes?.length) {
-      L.push('', '## Classes (solo series pooled)', '', `| class | death policy ${head}`, `|---|---${'|---'.repeat(11)}|`);
-      for (const x of summary.classes) { const [s, d] = x.key.split('|'); L.push(`| ${s} | ${d} ${line(x)}`); }
+      L.push('', `## Classes (solo rows; pooled over ${summary.class_pool.join(', ')})`, '', `| class | death policy ${head}`, `|---|---${'|---'.repeat(11)}|`);
+      for (const x of summary.classes) L.push(`| ${vcol(x)}${x.cls} | ${x.death_policy} ${line(x)}`);
     }
     if (summary.paired?.length) {
-      L.push('', `## Paired with ${summary.reference} (same seed, same death policy)`, '',
-        '| series | death policy | pairs | both reached E | days this − ref | inputs this − ref | faster | deaths ref / this | reached only ref / only this | McNemar p |', '|---|---|---|---|---|---|---|---|---|---|');
-      for (const x of summary.paired) { const [s, d] = x.series.split('|'); L.push(`| ${s} | ${d} | ${x.pairs} | ${x.both} | ${fmtBand(x.days_diff, 1)} | ${fmtBand(x.inputs_diff, 0)} | ${fmtShare(x.faster)} | ${x.deaths_ref} / ${x.deaths} | ${x.only_ref} / ${x.only_this} | ${x.p == null ? '–' : x.p.toFixed(3)} |`); }
+      L.push('', `## Paired with ${summary.reference} (same variant, case and seed apart from ${summary.unpaired.axis.join(', ')}; pooled over the classes; ${summary.unpaired.missing} rows without a reference, ${summary.unpaired.ambiguous} with an ambiguous one, left out)`, '',
+        '| series | death policy | setup | pairs | both reached E | days this − ref | inputs this − ref | faster | deaths ref / this | reached only ref / only this | McNemar p |', '|---|---|---|---|---|---|---|---|---|---|---|');
+      for (const x of summary.paired) { L.push(`| ${vcol(x)}${md(x.series)} | ${x.death_policy} | ${md(x.setup || '–')} | ${x.pairs} | ${x.both} | ${fmtBand(x.days_diff, 1)} | ${fmtBand(x.inputs_diff, 0)} | ${fmtShare(x.faster)} | ${x.deaths_ref} / ${x.deaths} | ${x.only_ref} / ${x.only_this} | ${x.p == null ? '–' : x.p.toFixed(3)} |`); }
     }
     if (summary.deaths_by?.length) {
       L.push('', '## Deaths by class, place and foes (all runs, reverted ones included)', '', '| class | where | foes | deaths |', '|---|---|---|---|');

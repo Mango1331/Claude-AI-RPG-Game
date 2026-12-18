@@ -19,7 +19,7 @@ import { resolveProfile } from './profiles.mjs';
 import { metaBlock, SCHEMAS } from './meta.mjs';
 import { loadTask } from './tasks.mjs';
 
-const stable = (x) => (Array.isArray(x) ? `[${x.map(stable).join(',')}]` : x && typeof x === 'object' ? `{${Object.keys(x).sort().map((k) => `${JSON.stringify(k)}:${stable(x[k])}`).join(',')}}` : JSON.stringify(x));
+import { stable } from './cells.mjs';
 
 /** Expand a config into case specs (without variant), each with id and pair key. */
 export function expandCases(config) {
@@ -65,7 +65,9 @@ export async function runJob(config, cases, variants, job) {
     row = { status: 'error', error: String(e?.message || e).slice(0, 400) };
     if (config.throw) throw e;
   }
-  return { case: cs.id, pair: cs.pair, rep: job.rep, variant: engine.variant.id, content_hash: engine.contentHash.slice(0, 16), seed, profile: profile.name, status: 'ok', ...row };
+  // spec: the case's effective parameters (defaults ⊕ grid point ⊕ case), the key of cells and pairs (core/cells.mjs)
+  const { id: _id, pair: _pair, key: _key, ...spec } = cs;
+  return { case: cs.id, pair: cs.pair, rep: job.rep, variant: engine.variant.id, content_hash: engine.contentHash.slice(0, 16), seed, profile: profile.name, status: 'ok', ...row, spec };
 }
 
 /** Run a config: returns {rows, summary, meta}; with out writes results.jsonl, summary.json, meta.json, perf.json. */
@@ -79,7 +81,11 @@ export async function run(config, { out = null, workers = config.workers ?? 0, l
   else { rows = []; for (const [i, j] of jobs.entries()) { rows.push(await runJob(config, cases, variants, j)); if ((i + 1) % 50 === 0) log(`${i + 1}/${jobs.length}`); } }
   const engines = await Promise.all(variants.map((v) => loadEngine(v)));
   const meta = { ...metaBlock({ schema: SCHEMAS.result, engine: engines[0], task: config.task, config }), variants: engines.map((e) => metaBlock({ schema: SCHEMAS.result, engine: e, task: config.task }).variant), cases: cases.length, reps: config.reps ?? 1 };
-  const summary = { schema: SCHEMAS.summary, task: config.task, ...(task.summarize ? task.summarize(rows, { cases, variants: engines.map((e) => e.variant.id), config }) : generic(rows)) };
+  // valid and failed rows openly (ASL-06): a series with failed rows is incomplete, its comparisons are not passed
+  const failed = rows.filter((r) => r.status !== 'ok');
+  const runner = { rows: rows.length, ok: rows.length - failed.length, error: failed.length, complete: failed.length === 0,
+    errors: failed.slice(0, 20).map((r) => ({ case: r.case, variant: r.variant, rep: r.rep, seed: r.seed, error: r.error })) };
+  const summary = { schema: SCHEMAS.summary, task: config.task, runner, ...(task.summarize ? task.summarize(rows, { cases, variants: engines.map((e) => e.variant.id), config }) : generic(rows)) };
   const perf = { jobs: jobs.length, workers: n > 1 ? n : 1, ms: Math.round(performance.now() - t0) };
   if (out) {
     fs.mkdirSync(out, { recursive: true });
@@ -87,7 +93,11 @@ export async function run(config, { out = null, workers = config.workers ?? 0, l
     fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify(summary, null, 1) + '\n');
     fs.writeFileSync(path.join(out, 'meta.json'), JSON.stringify(meta, null, 1) + '\n');
     fs.writeFileSync(path.join(out, 'perf.json'), JSON.stringify(perf) + '\n');
-    if (task.report) fs.writeFileSync(path.join(out, 'REPORT.md'), task.report(summary, meta) + '\n');
+    if (task.report) {
+      const warn = runner.complete ? '' : `> **Incomplete series: ${runner.error} of ${runner.rows} rows failed.** Cells and comparisons that miss rows are not valid results; the failed rows are listed in summary.json (runner.errors).\n\n`;
+      fs.writeFileSync(path.join(out, 'REPORT.md'), warn + task.report(summary, meta) + '\n');
+    }
+    fs.writeFileSync(path.join(out, 'cases.json'), JSON.stringify(cases.map(({ key: _k, ...x }) => x), null, 1) + '\n');
     // further files of a task (e.g. tactics.fight: econ_combat.json for the economy lab)
     if (task.files) for (const [name, body] of Object.entries(task.files(summary, meta) || {})) fs.writeFileSync(path.join(out, name), JSON.stringify(body, null, 1) + '\n');
   }

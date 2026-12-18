@@ -21,15 +21,16 @@ export function wilson(k, n, z = 1.96) {
 /**
  * McNemar on paired binary outcomes: b = pairs where only A has the event, c = only B. Exact two-sided binomial p.
  */
+/** Exact two-sided McNemar test on the discordant pairs b and c (binomial, p = 1/2). The binomial terms are summed in
+ * log space, so large counts stay finite (ASL-06: 550/550 gave NaN). */
 export function mcnemar(b, c) {
   const n = b + c;
-  if (!n) return { b, c, p: 1 };
+  if (!n) return { b, c, n, p: 1 };
   const k = Math.min(b, c);
-  let tail = 0;
-  for (let i = 0; i <= k; i++) tail += binom(n, i) * 0.5 ** n;
-  return { b, c, p: Math.min(1, 2 * tail) };
+  let lp = -n * Math.LN2, tail = 0; // log P(X = 0)
+  for (let i = 0; i <= k; i++) { tail += Math.exp(lp); lp += Math.log((n - i) / (i + 1)); }
+  return { b, c, n, p: Math.min(1, 2 * tail) };
 }
-function binom(n, k) { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; }
 /** Two Wilson intervals are separated (the stopping rule of the denser grid). */
 export const separated = (a, b) => a.lo != null && b.lo != null && (a.hi < b.lo || b.hi < a.lo);
 export const fmtShare = (w) => (w.p == null ? '–' : `${(100 * w.p).toFixed(0)} % (${(100 * w.lo).toFixed(0)}–${(100 * w.hi).toFixed(0)})`);

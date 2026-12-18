@@ -69,4 +69,8 @@ test('runner task travel.journey', async () => {
   assert.equal(r.rows.length, 4);
   assert.equal(r.summary.errors, 0);
   assert.equal(r.summary.cells.length, 2);
+  // review A (ASL-01): fast and sheltered on the same way stay two cells, told apart by name
+  const p = await run({ task: 'travel.journey', reps: 1, defaults: { cls: 'warrior', level: 5, from: 'loc.glassmere', to: 'loc.blackgate' }, grid: { prefer: ['fast', 'sheltered'] } });
+  assert.equal(p.summary.cells.length, 2);
+  assert.equal(new Set(p.summary.cells.map((x) => x.cell)).size, 2);
 });

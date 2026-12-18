@@ -108,10 +108,16 @@ test('series (Etappe 7): strategies paired on the same seed, pooled per series a
   const x = await run(cfg);
   const seeds = (l) => x.rows.filter((r) => r.label === l).map((r) => r.seed);
   assert.deepEqual(seeds('beobachtet'), seeds('sofortkaeufer'));
-  assert.deepEqual(x.summary.series.map((s) => [s.key, s.n]), [['sofortkaeufer|reload', 2], ['beobachtet|reload', 2]]);
+  assert.deepEqual(x.summary.series.map((s) => [s.series, s.death_policy, s.n]), [['sofortkaeufer', 'reload', 2], ['beobachtet', 'reload', 2]]);
   assert.equal(x.summary.classes[0].n, 4);
-  assert.deepEqual(x.summary.paired.map((p) => [p.series, p.pairs]), [['beobachtet|reload', 2]]);
+  assert.deepEqual(x.summary.paired.map((p) => [p.series, p.death_policy, p.pairs]), [['beobachtet', 'reload', 2]]);
+  assert.deepEqual([x.summary.unpaired.missing, x.summary.unpaired.ambiguous], [0, 0]);
   assert.ok(x.rows.filter((r) => r.label === 'beobachtet').every((r) => r.gear_gold === 0), 'beobachtet buys no gear');
+  // review A (ASL-01): two strategies × two variants: four detail cells, four series, two comparisons, one per variant
+  const v = await run({ ...cfg, reps: 1, defaults: { level: 1, max_contracts: 1 }, variants: [null, { id: 'hp', patches: [{ target: 'rules.json:derived.max_hp.per_vit', mul: 1.5 }] }] });
+  assert.equal(v.summary.cells.length, 4);
+  assert.equal(v.summary.series.length, 4);
+  assert.deepEqual(v.summary.paired.map((p) => [p.variant, p.series, p.pairs]).sort(), [['hp', 'beobachtet', 1], ['product', 'beobachtet', 1]]);
   const bought = x.rows.filter((r) => r.label === 'sofortkaeufer' && /F/.test(r.gear_ranks));
   assert.ok(bought.every((r) => r.gear_gold > 0), 'worn bought gear has an engine price');
 });

@@ -11,6 +11,7 @@
 import { createAdventurer } from '../core/adventurer.mjs';
 import { resolveProfile } from '../core/profiles.mjs';
 import { band, wilson, fmtShare, fmtBand } from '../core/stats.mjs';
+import { cellsOf, setupOf, md } from '../core/cells.mjs';
 import { placeAt } from '../travel/journey.mjs';
 import { STRATEGIES } from './sim/strategies.mjs';
 import { econModel } from './model.mjs';
@@ -60,7 +61,9 @@ export const careerTask = {
   },
   summarize(rows) {
     const ok = rows.filter((r) => r.status === 'ok'), by = {};
-    for (const r of ok) (by[`${r.variant}|${r.market}|${r.strategy}|${r.cls}|party ${r.party}|${r.death_policy}${r.build && r.build !== 'balanced' ? `|${r.build}` : ''}`] ||= []).push(r);
+    // one cell per case and variant (ASL-01)
+    const all = cellsOf(ok), setup = setupOf(all, ['market', 'strategy', 'cls', 'death_policy', 'build']);
+    for (const x of all) { const r = x.rows[0]; by[[r.variant, r.market, r.strategy, r.cls, `party ${r.party}`, r.death_policy, r.build && r.build !== 'balanced' ? r.build : '', setup(x)].filter(Boolean).join(' · ')] = x.rows; }
     const cells = Object.entries(by).map(([cell, rr]) => {
       const n = rr.length, inputs = rr.reduce((k, r) => k + r.inputs, 0);
       const byCause = {};
@@ -82,9 +85,9 @@ export const careerTask = {
     const L = ['# econ.career (state)', '', `${summary.rows} careers, ${summary.errors} errors. Inputs are the lab's count of mechanical decisions (see career.mjs).`, '',
       '| cell | n | level (median) | gold end (median) | min gold | inputs (median) | jobs done | deaths/100 inputs | runs ended by death | gear share of spending | first gear at level | rank E reached | first L15 at input |',
       '|---|---|---|---|---|---|---|---|---|---|---|---|---|'];
-    for (const x of summary.cells) L.push(`| ${x.cell} | ${x.n} | ${fmtBand(x.level, 0)} | ${fmtBand(x.gold, 0)} | ${x.min_gold} | ${fmtBand(x.inputs, 0)} | ${fmtShare(x.jobs_done)} | ${x.deaths_per_100 ?? '–'} | ${fmtShare(x.ended_death)} | ${x.gear_share.n ? x.gear_share.median + ' %' : '–'} | ${x.first_gear_level.n ? x.first_gear_level.median : '–'} | ${fmtShare(x.e_rank)} | ${x.level15_input.n ? x.level15_input.median : '–'} |`);
+    for (const x of summary.cells) L.push(`| ${md(x.cell)} | ${x.n} | ${fmtBand(x.level, 0)} | ${fmtBand(x.gold, 0)} | ${x.min_gold} | ${fmtBand(x.inputs, 0)} | ${fmtShare(x.jobs_done)} | ${x.deaths_per_100 ?? '–'} | ${fmtShare(x.ended_death)} | ${x.gear_share.n ? x.gear_share.median + ' %' : '–'} | ${x.first_gear_level.n ? x.first_gear_level.median : '–'} | ${fmtShare(x.e_rank)} | ${x.level15_input.n ? x.level15_input.median : '–'} |`);
     L.push('', '## Gold per 100 inputs by cause', '', '| cell | ' + ['quest', 'sale', 'combat', 'share_out', 'gear', 'consumable', 'lodging'].join(' | ') + ' |', '|---|---|---|---|---|---|---|---|');
-    for (const x of summary.cells) L.push(`| ${x.cell} | ${['quest', 'sale', 'combat', 'share_out', 'gear', 'consumable', 'lodging'].map((k) => x.per_100_inputs[k] ?? 0).join(' | ')} |`);
+    for (const x of summary.cells) L.push(`| ${md(x.cell)} | ${['quest', 'sale', 'combat', 'share_out', 'gear', 'consumable', 'lodging'].map((k) => x.per_100_inputs[k] ?? 0).join(' | ')} |`);
     return L.join('\n');
   },
 };
@@ -105,13 +108,14 @@ export const fastTask = {
   },
   summarize(rows) {
     const ok = rows.filter((r) => r.status === 'ok'), by = {};
-    for (const r of ok) (by[`${r.variant}|${r.strategy}|${r.cls}|${r.market}|${r.death_policy}`] ||= []).push(r);
+    const all = cellsOf(ok), setup = setupOf(all, ['strategy', 'cls', 'market', 'death_policy']);
+    for (const x of all) { const r = x.rows[0]; by[[r.variant, r.strategy, r.cls, r.market, r.death_policy, setup(x)].filter(Boolean).join(' · ')] = x.rows; }
     return { rows: rows.length, errors: rows.length - ok.length, cells: Object.entries(by).map(([cell, rr]) => ({ cell, n: rr.length, level: band(rr.map((r) => r.level)), gold: band(rr.map((r) => r.gold)),
       inputs: band(rr.map((r) => r.inputs)), gear_share: band(rr.map((r) => r.gear_share)), first_gear_level: band(rr.map((r) => r.first_gear_level)), ended_death: wilson(rr.filter((r) => r.ended === 'death').length, rr.length) })) };
   },
   report(summary) {
     const L = ['# econ.fast (FAST MODE: statistical combat bands, abstract travel)', '', `${summary.rows} runs, ${summary.errors} errors`, '', '| cell | n | level | gold end | inputs | gear share | first gear at level | ended by death |', '|---|---|---|---|---|---|---|---|'];
-    for (const x of summary.cells) L.push(`| ${x.cell} | ${x.n} | ${fmtBand(x.level, 0)} | ${fmtBand(x.gold, 0)} | ${fmtBand(x.inputs, 0)} | ${x.gear_share.n ? x.gear_share.median + ' %' : '–'} | ${x.first_gear_level.n ? x.first_gear_level.median : '–'} | ${fmtShare(x.ended_death)} |`);
+    for (const x of summary.cells) L.push(`| ${md(x.cell)} | ${x.n} | ${fmtBand(x.level, 0)} | ${fmtBand(x.gold, 0)} | ${fmtBand(x.inputs, 0)} | ${x.gear_share.n ? x.gear_share.median + ' %' : '–'} | ${x.first_gear_level.n ? x.first_gear_level.median : '–'} | ${fmtShare(x.ended_death)} |`);
     return L.join('\n');
   },
 };

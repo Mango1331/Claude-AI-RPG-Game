@@ -32,7 +32,10 @@ async function main() {
     const workers = opt('workers') === 'auto' ? 'auto' : Number(opt('workers', config.workers ?? 0));
     const out = path.resolve(opt('out', path.join('sim-out', path.basename(file, '.json'))));
     const r = await run(config, { out, workers, log: (m) => process.stderr.write(m + '\n') });
-    console.log(`${r.rows.length} rows · ${r.perf.ms} ms · ${out}`);
+    const s = r.summary.runner;
+    console.log(`${s.rows} rows · ${s.ok} ok · ${s.error} failed · ${r.perf.ms} ms · ${out}`);
+    // an incomplete series is no passed run (ASL-06)
+    if (s.error) { console.error(`incomplete: ${s.error} failed rows (summary.json runner.errors)`); process.exitCode = 2; }
     return;
   }
   console.log('usage: cli.mjs run <config.json> [--out dir] [--workers n|auto] | tasks | test');

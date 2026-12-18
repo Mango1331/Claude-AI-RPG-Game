@@ -11,6 +11,8 @@ import { Journal } from './journal.mjs';
 import { resolveProfile, PROFILE_NAMES } from './profiles.mjs';
 import { wilson, mcnemar, band } from './stats.mjs';
 import { createCharacter } from './character.mjs';
+import { cellsOf, pairsOf } from './cells.mjs';
+import { matchEncounter } from '../econ/sim/combat_interface.mjs';
 import { coinMove } from '../../../src/v4/cash.js';
 import { recoveryEvents } from '../../../src/v4/commands.js';
 import { deriveCharacter } from '../../../src/derived.js';
@@ -91,4 +93,39 @@ test('statistics: Wilson, McNemar, quantile band', () => {
   assert.ok(mcnemar(10, 0).p < 0.01);
   const b = band([1, 2, 3, 4, 5]);
   assert.equal(b.median, 3); assert.equal(b.p25, 2);
+});
+
+test('review A (ASL-01, ASL-06): cells keep every case apart, pairs stay within a variant, McNemar stays finite, failed rows are counted', async () => {
+  // two gears × four repetitions: two cells of four, never one of eight
+  const cfg = { task: 'tactics.fight', reps: 4, pair_ignore: ['gear'], defaults: { cls: 'warrior', level: 3, foe: 'wolf', count: 1, trace: 'none' }, grid: { gear: ['starter', { rank: 'F', quality: 'exceptional' }] } };
+  const x = await run(cfg);
+  assert.deepEqual(x.summary.cells.map((c) => c.n), [4, 4]);
+  assert.equal(new Set(x.summary.cells.map((c) => c.setup)).size, 2, 'the report tells the gears apart');
+  // two strategies × two variants: four detail cells; pairs only within a variant; the variants' order changes nothing
+  const rows = ['product', 'v'].flatMap((variant) => ['a', 'b'].flatMap((s) => [0, 1].map((rep) => ({ variant, rep, spec: { strategy: s, cls: 'warrior' }, strategy: s, win: s === 'a' }))));
+  assert.equal(cellsOf(rows).length, 4);
+  const P = pairsOf(rows, { axis: ['strategy'], isRef: (r) => r.strategy === 'a' });
+  assert.equal(P.pairs.length, 4);
+  assert.ok(P.pairs.every(([a, b]) => a.variant === b.variant && a.rep === b.rep));
+  assert.deepEqual(pairsOf([...rows].reverse(), { axis: ['strategy'], isRef: (r) => r.strategy === 'a' }).pairs.length, 4);
+  // a reference that is not unique blocks the pair; one that is missing is counted
+  const dup = pairsOf([...rows, { ...rows[0] }], { axis: ['strategy'], isRef: (r) => r.strategy === 'a' });
+  assert.equal(dup.ambiguous, 1);
+  assert.equal(pairsOf(rows.filter((r) => !(r.strategy === 'a' && r.rep === 1)), { axis: ['strategy'], isRef: (r) => r.strategy === 'a' }).missing, 2);
+  // McNemar: small exact, symmetric, large balanced, one-sided
+  assert.equal(mcnemar(550, 550).p, 1);
+  assert.equal(mcnemar(5, 5).p, 1);
+  assert.ok(Math.abs(mcnemar(1, 9).p - 22 / 1024) < 1e-12);
+  assert.equal(mcnemar(1, 9).p, mcnemar(9, 1).p);
+  assert.ok(mcnemar(0, 1000).p > 0 && mcnemar(0, 1000).p < 1e-250);
+  // a failing case is a counted row, the run is incomplete
+  const bad = await run({ task: 'tactics.fight', reps: 1, cases: [{ id: 'ok', cls: 'warrior', level: 3, foe: 'wolf', trace: 'none' }, { id: 'bad', cls: 'warrior', level: 3, foe: 'no_such_anchor', trace: 'none' }] });
+  assert.deepEqual([bad.summary.runner.ok, bad.summary.runner.error, bad.summary.runner.complete], [1, 1, false]);
+  assert.equal(bad.summary.runner.errors[0].case, 'bad');
+  // the fast mode's encounter rows: several kinds match alike: a declared pool, the same in any order
+  const list = [{ cls: 'warrior', level: [5, 5], gap: [0, 0], foes: [2, 2], p_win: 1, p_death: 0, n: 10, foe: '2×wolf' }, { cls: 'warrior', level: [5, 5], gap: [0, 0], foes: [2, 2], p_win: 0, p_death: 1, n: 30, foe: '2×bandit' }];
+  const enc = { kind: 'normal', level: 5, foes: [{}, {}] }, ctx = { cls: 'warrior', level: 5 };
+  const one = matchEncounter(list, enc, ctx), two = matchEncounter([...list].reverse(), enc, ctx);
+  assert.deepEqual(one, two);
+  assert.deepEqual([one.p_win, one.p_death, one.pool], [0.25, 0.75, ['2×bandit', '2×wolf']]);
 });

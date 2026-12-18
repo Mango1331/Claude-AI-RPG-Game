@@ -147,3 +147,46 @@ Empfehlung: gezielt Kontextgrenze für schon verbuchte mechanische Zusammenfassu
 - **U36-25 – modernes Englisch (hoch):** Gesamtes sichtbares Spiel einheitlich auf natürliches modernes Englisch, keine Deutsch-Englisch-Mischung, kein erzwungen mittelalterlicher/Fantasy-Sprachstil. HUD, Menüs, Buttons, Tooltips, Questtexte, Fähigkeiten, Gegenstände, Status-/Systemmeldungen, Kommentare, Dialoge und Narration. Welt bleibt High Fantasy, keine moderne Technik. GPT empfiehlt etablierte Eigennamen und technische IDs/Verträge unverändert zu lassen; keine Übersetzung interner Schlüssel oder Projektdokumentation nötig. Narrator-Stil enthält bereits eine entsprechende Präferenz; tatsächliche Ausgaben und Textquellen prüfen.
 
 Sammelstand U36-01 bis 25. U36-12 korrigiert, nicht doppelt zählen. Späterer gebündelter Feinschliff, keine Implementierungsfreigabe.
+
+
+## 6. Fortsetzung 03 – M91–138 (18.12.2026, Tod des PC)
+
+[Originalfeedback 05](feedback/05.txt) · [Manifest](MANIFEST.md). Gleiche Kampagne, Seed und Build .311, keine neue Kampagne. M0–138: 139 Nachrichten/69 Eingaben, 105 Eventblöcke/1.108 Events, davon 35 Blöcke/381 Events neu. Alle 70 alten Eventblöcke unverändert; elf ältere Chatantworten haben nur geänderte Panel-/HUD-Felder (M24/26/36/38/40/42/48/52/56/64/66). Die 104 nichtleeren Chatblöcke stimmen mit dem Eventexport überein. Letzter Chat M138 zeigt Extractor noch pending, der separat etwas später exportierte Eventblock M138 enthält `dungeon.booked` und `extract.applied` (0 Deltas/0 verworfen, 7.698 ms). Damit 1.106 Events im Chat, 1.108 im Eventexport; kein belegter Mechanikverlust. Keine Aussage zu einem späteren Reload.
+
+### Spielverlauf und technische Befunde
+
+- M91–102: Fangquest Starshade angenommen, 120 min Rast (105→138/165 HP), Reise 175 min, Bark Walker erscheint bei Ankunft. M97 `#field catch bark walker`: AGI30 vs. easy3, 90,91 %, Wurf26, 10 min Feldarbeit, custody:pc. Rückreise 175 min; Ziel erreicht, custody:guild, READY. M101 mechanische Abgabe 525 Gold und 2.700 XP einmalig, L11→13. Keine Gegenwehr, kein zusätzlicher Fangaufwand, kein XP/Gold durch Tier als Mitarbeiter. **U36-06 mechanischer Fangweg nun praktisch bestätigt**; Narration der Rückreise M100 erwähnt das gefangene Tier jedoch gar nicht. M96 wiederholt die vorherige Crow-Auszahlung und den bereits ausgeführten Rast-/Annahmevorgang (U36-23 bestätigt; kein zweites Geld/keine doppelte Rast). Vermittlung des tatsächlich gebuchten Fangvorgangs und Mitführens verbessern, ohne zweiten Fang-/Questpfad zu schaffen.
+- M103–114: AGI→40, Rare-Passivangebot bewusst abgelehnt; Rasten auf volle HP, neue fünf Board-Aufträge, zwei Ice Rams (475 Gold) angenommen. M111 Boardrefresh mit drei neuen `quest.created` in 29,3 ms Engine-Gesamtschritt, erneut ohne Board-LLM; keine isolierte Generatorzeit.
+- M115–126: 460 min Strecke nach Bleak Halo; PULSE-Halt nach 167 min mit vier Banditen F/L1,3,4,5 und zwei neutralen Pferden. Fünf Kampfrunden, HP 175→156→79→61→30, 40 STA Kosten, +1.170 XP und +23 Gold, L14. Alle fünf Runden N+X (social), insgesamt 95,953 s, fünf Extractor-Aufrufe ohne Deltas. **U36-22 erneut bestätigt**, kein neuer Befund-ID. Pferde haben mechanisch keine Kampfzüge (siehe U36-26).
+- M127–138: AGI→45; 120 min Rast HP 30→66/180, STA 60→100. Reise restliche 293 min korrekt (167+293=460), PULSE strange wird im Vorbeigehen erzählt. 60 min Suche findet drei Ice Rams F/L13,13,14 (Population, Auftragsziel nur zwei). M135 Kampf mit 66/180 HP: Cleave trifft alle drei (44/43/38 Schaden), drei Gegenangriffe kosten zusammen 51 HP. M137 Quick Slash tötet einen (64 Schaden), Ice Ram C verursacht 17 Schaden bei 15 Rest-HP, PC mechanisch tot, 0 Combat XP, Ziel 1/2, kein Payout. Narration stimmt mit Kampfresultat überein; kein Beleg eines technischen Balance-/Todfehlers. Kein Rücksprung erprobt.
+
+**Endstand:** L14/F, 759 Gold, 951 Rest-XP, 10.051 kumulative XP, 0/180 HP, STA85/100, 3 abgeschlossene Aufträge, 6 Siege (15 besiegte Gegner), eine verlorene Begegnung (ein weiterer Gegner besiegt, keine XP). Noch kein E-Aufstieg oder Handel. Letzter Eintrag 09:38 MEZ.
+
+| Metrik | Nur M91–138 | Kumulativ |
+|---|---:|---:|
+| Eingaben | 24 | 69 |
+| Engine Ø / Maximum | 28,76 / 52 ms | 22,04 / 52 ms |
+| N+X Vollnarrationen | 11 | 35 |
+| N+X Ø / Median | 25,98 / 25,80 s | 27,88 / 25,75 s |
+| N / X im Mittel | 17,82 / 8,16 s | 18,33 / 9,55 s |
+| N+X Maximum | 37,29 s | 52,21 s |
+| X erfolgreich (inkl. M138 Eventexport) | 11/11 | 35/35 |
+| ST Requests | 24 | 79 |
+
+Neue Requests 11 N + 11 X + 1 Planner + 1 Kurzkommentar. Kumulativ 35 N + 35 X + 3 Planner + 5 Kurzkommentare (ein Timeout) + 1 Passivbenennung. N+X ohne zusätzliche Planner-/UI-Zeit. Keine eigene Browsermessung. Engine weiterhin schnell; erhebliche vermeidbare Wartezeit bei einfachen Banditen; erste Ice-Ram-Runde Kurzkommentar 5,279 s, Tod vollständiges N+X 17,749 s. Keine erneute Bestätigung des literalen Rollenmarkers in dieser Fortsetzung behauptet.
+
+### U36-26 – Kampfbesetzung / Zuschauer (hoch, UI-Beobachtung mit Codebeleg)
+
+M116 vier Banditen und zwei Pferde (horse, L1) in Szene. M117 vier hostile Combatants + PC; beide Pferde fehlen korrekt in `encounter.combatants` und der Initiative, sind aber in `encounter.line.x` enthalten. `src/ui/model/combat_view.js::combatView` vereinigt Combatants, menu targets, alle Linienpositionen und ansprech-/angreifbare Zuschauer in `figures`. Damit kann die Kampfansicht neutrale Pferde und später eine große Menge Stadtzuschauer darstellen; Nutzer bestätigt die Pferde sichtbar. Kein eigener Browserlauf; kein Beleg eines fehlerhaften Pferdeangriffs. Der Grundsatz, dass ansprechbare Außenstehende nicht automatisch feindlich werden, bleibt richtig.
+
+**Empfehlung:** Weltbesetzung und aktive Kampfbesetzung trennen. Standardmäßig PC, aktive Verbündete/Helfer/Gegner, relevante unmittelbar Beteiligte und nötige Figuren einer Aktionsanimation. Neutrale Beobachter/Tiere nicht automatisch als vollwertige Kampffiguren mit HUD/Initiative ausgeben; optional zusammengefasste Zuschauer am Rand oder zugängliche Liste. Direktes Ansprechen/Angreifen weiterhin explizit ermöglichen; bei wirklichem Eingriff ins Gefecht dynamisch aufnehmen, keine Entfernung aus Welt oder Positionszustand, keine Beschränkung auf alle NPCs/auf Pferde als Sonderfall. Gezielte Fälle: vier Banditen + zwei Pferde, Duell + zehn Zuschauer, Eingreifen eines neutralen NPCs; keine neue Kampfarchitektur.
+
+### U36-27 – Fangquest-Belohnung (hoch für Balancing, belegt)
+
+525 Gold und 2.700 XP für 350 Reise- und 10 Fangminuten, eine einfache 90,91-%-Probe, ohne Kampf. Gegenüber Glimmer Queen (145 Gold, 1.688 Auftrags-XP plus Kampf-XP) und Slate Crow (30 Gold/173 Auftrags-XP plus Kampf-XP) auffällig. Der Bark Walker selbst hat Levelbereich 12–14, das tatsächliche Fangrisiko ist davon aber praktisch entkoppelt. Die Auszahlung ist korrekt gemäß Vertrag, **nicht** das Zahlungsverfahren fehlerhaft. Für die gemeinsame Abenteuer-/Wirtschaftssimulation Auftragszeit, echte Gefahren-/Fehlschlagwahrscheinlichkeit, benötigte Ressourcen, PULSE, Fangfähigkeit und Kampfrisiko vergleichen; kein bloßer Monsterlevel als Preisanker. Konkrete Werte erst im Balancing bestimmen. U36-06/24 (klare Lösungsinformation und Texte) getrennt vom späteren Preis-/Mechanikbalancing behandeln.
+
+### U36-28 – Reise und Regeneration (Nutzerfrage, Regel bestätigt; Balancing)
+
+Code .311: `src/v4/arrival.js::travelTimeEvents/travelRegenEvent` verarbeitet tatsächlich gebuchte Atlas-Reiseminuten einschließlich PULSE-Teilabschnitten (`world.js::roadEvents`, `commands.js`). `content/rules.json::recovery`: Reisen pro h **MP 5 %, STA 10 %, HP 0 %** der Maxima, Bruchteile MP/STA werden mitgeführt, Deckel am Maximum. Rasten/Schlafen pro h HP 10 %, MP 15 %, STA 50 % (`commands.js::recoveryEvents`, Abrundung je Rast). Beispiel 60 MaxMP → 3 MP/h, 100 MaxSTA → 10 STA/h. In diesem Run waren MP und STA auf den relevanten Reiseabschnitten voll, kein sichtbarer MP/STA-Zuwachs prüfbar. HP blieb auf dem Weg Starshade hin/zurück 138, nach dem Banditenkampf 30 und der Rast 66 nach 293 min Reise plus 60 min Suche unverändert. Das ist die aktuelle Spielregel, kein Beleg eines Atlasfehlers. Ob HP auf Reisen langsam regenerieren soll bzw. Risiken und Erholungswahl anders gewichtet werden, im zusammenhängenden Reise-/Kampf-/Regenerationsbalancing untersuchen, **keine Änderung beschlossen**.
+
+**Sammelstand:** U36-01 bis 28. Mehrfachbelege U36-06, U36-22 und U36-23 nicht doppelt zählen. U36-26 als eigenständiger UI-Feinschliff; U36-27/28 ins Balancing, einschließlich tödlicher Gruppenbegegnung (HP-Vorbereitung, Gegnerzahl, Fluchtschwellen, Wahl zwischen Auftrag und Lebensgefahr). Drei Auftragsfamilien erfolgreich mechanisch abgeschlossen, Reise/PULSE korrekt, Tod konsistent. Die starke Ungleichheit der Auftragsvergütung und unnötige Modellpfade sind wichtige Befunde; keine sofortige Produktänderung, kein Patchauftrag, keine neue Abnahme. 

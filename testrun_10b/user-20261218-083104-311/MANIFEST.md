@@ -26,3 +26,17 @@ Gleiche Kampagne und Build; kumulative Exportfassung, keine Duplikatkampagne. Ch
 | Userfeedback Spielgefühl(20261218-082210).txt | 694 | c12a62abb080384600d4a9dd9ef0a9238e22121286dc7e06b87be2e25ee14f50 | [feedback/04.txt](feedback/04.txt) |
 
 Keine eigene Browserprobe oder Produktänderung; keine Abnahme.
+
+
+## Fortsetzung 03 – M91–138
+
+Kumulativ 139 Nachrichten/69 Eingaben, 105 Eventblöcke/1.108 Events; alle 70 alten Blöcke identisch, 35 neue/381 Events. Elf ältere Chatantworten nur Panel-/HUD-Änderungen. 104 Eventblöcke stimmen mit dem Chat überein; M138 Chat beim Export noch Extractor-pending, Eventexport enthält zwei zusätzliche Abschlussereignisse (dungeon.booked und extract.applied; 0 Deltas). Gleiches Spiel, Seed 3254297834, Build .311; letzter Eintrag 09:38 MEZ. Rohaufnahmen wie bisher nicht auf main, Originalfeedback bytegetreu abgelegt.
+
+| Originalname | Bytes | SHA-256 | Archivstand |
+|---|---:|---|---|
+| Avereth Engine Test v4 - 2026-12-18@08h31m04s328ms (2).jsonl | 1513346 | 72d6e42deedaeff7633d07c05c4bdbe4f37b6cd126add6dbf47847a52581f184 | Nutzerupload, ausgewertet, nicht auf main |
+| avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-18@08h31m04s328ms_] (2).json | 801403 | 4f52ae8d442f8ba53f88e394d4a90623193c04af64e091448b255b6a236e69f8 | Nutzerupload, ausgewertet, nicht auf main |
+| ST_2026-12-18_08-30-18(2).txt | 9341974 | 274e1925cb8fdc152f1ab42729d2f1dee739e063b78dcea687ef0afdff96fca1 | Nutzerupload (UTF-16), ausgewertet, nicht auf main |
+| Userfeedback Spielgefühl(20261218-083921).txt | 404 | 3173b5967103eb3b6b958ac4a8a311dcfc1cbbe9de6edb8819fcb2a015cbb7ed | [feedback/05.txt](feedback/05.txt) |
+
+Keine eigene Browserprobe oder Produktänderung; keine Abnahme.

@@ -18,16 +18,17 @@ import { contractReward } from '../../../src/v4/quests/core.js';
 import { coinMove } from '../../../src/v4/cash.js';
 import { awardXp, splitPool } from '../../../src/progression.js';
 import { settleQuest } from '../../../src/party_rewards.js';
-import { recoveryEvents } from '../../../src/v4/commands.js';
+import { recoveryEvents, previewOnCopy } from '../../../src/v4/commands.js';
 import { deriveCharacter } from '../../../src/derived.js';
 import { following } from '../../../src/party.js';
 import { travelPlan } from '../../../src/v4/routes.js';
+import { finalizeGrowth, knownTechnique } from '../../../src/v4/growth.js';
 import { rankRefusal } from '../../../src/v4/items.js';
 import { develop, buildOf } from '../progression/develop.mjs';
 import { journey, know } from '../travel/journey.mjs';
 import { fight } from '../tactics/fight.mjs';
 import { drinkBetween } from '../tactics/chain.mjs';
-import { enterMarket, leaveMarket, buyRestore, shelfPrice, gearOnOffer, hudTrade, equipObject, sellTo, lodge } from './shop.mjs';
+import { enterMarket, leaveMarket, buyRestore, shelfPrice, offersOf, gearOnOffer, hudTrade, equipObject, sellTo, lodge } from './shop.mjs';
 
 export const SITE_WORK_MINUTES_PER_INPUT = 10; // lab assumption: non-fight work at a site
 export const RING_WEIGHTS = [0.5, 0.35, 0.15]; // lab assumption: how far the board's sites lie (R0 own countryside …)
@@ -93,7 +94,8 @@ function buyGear(adv, model, S, run, m, o, how) {
   const old = adv.pc.equipment?.[o.profile.slot];
   const eq = equipObject(adv, o.profile.slot, b.created[0]);
   if (!eq.ok) run.refused.push({ what: `equip ${o.what}`, reason: eq.reason });
-  run.purchases.push({ kind: 'gear', what: o.what, slot: o.profile.slot, price: b.gold, gain: +o.gain.toFixed(3), how, level: adv.pc.level, minute: adv.minute, input: inputsOf(adv) });
+  run.purchases.push({ kind: 'gear', what: o.what, slot: o.profile.slot,
+    ...(adv.c.rules.fe ? { rank:o.profile.rank, quality:o.profile.quality, effects:(o.profile.effects || []).map(x => x.id), equipped:eq.ok } : {}), price: b.gold, gain: +o.gain.toFixed(3), how, level: adv.pc.level, minute: adv.minute, input: inputsOf(adv) });
   if (run.first_gear == null) run.first_gear = { level: adv.pc.level, input: inputsOf(adv), minute: adv.minute };
   // the piece he took off: sold where it is bought, when the strategy sells
   if (old && (S.sell ?? 0) >= 1) {
@@ -113,15 +115,31 @@ function wearFromPack(adv, model, run) {
   }
 }
 
+// The old LE proxy sees neither crits nor resource returns. This shopping policy
+// chooses one actual workshop pattern per rank and protects its slot. All other
+// slots are ordinary upgrades. No forecasts, monster sheets or rerolling offers.
 function shopGear(adv, model, S, run, m) {
   wearFromPack(adv, model, run);
   if (!S.gear || S.gear === 'none') return;
   const mode = ['instant', 'target'].includes(S.gear) ? S.gear : 'instant';
   if (mode !== S.gear) run.assumptions.add(`gear ${S.gear}→instant (no product mechanism)`);
   // only what he may wear now (the product sells a piece of a higher rank, but refuses to put it on: rankRefusal)
-  const lines = gearOnOffer(adv, [m.merchants.smith, m.merchants.armor, m.merchants.arcane]).filter((o) => !rankRefusal(adv.c, adv.pc.level, o.profile))
-    .map((o) => ({ ...o, gain: gainOf(adv, model, o.profile) })).filter((o) => o.gain >= (S.min_gain ?? 0.05));
   const budget = adv.pc.gold - (S.reserve ?? 0);
+  let lines = gearOnOffer(adv, [m.merchants.smith, m.merchants.armor, m.merchants.arcane]).filter((o) => !rankRefusal(adv.c, adv.pc.level, o.profile))
+    .map((o) => ({ ...o, gain: gainOf(adv, model, o.profile) }));
+  if (S.investment === 'effect') {
+    const pattern = S.pattern ?? {warrior:'fe_hammer',rogue:'fe_needle',mage:'fe_echo'}[adv.pc.class];
+    const fits = p => p?.rank === adv.rank && p.effects?.some(e => e.id === pattern);
+    const target = lines.find(o => fits(o.profile));
+    if (target) {
+      if (target.price <= budget) buyGear(adv, model, S, run, m, target, 'pattern');
+      else run.unmet.pattern = (run.unmet.pattern || 0) + 1;
+      return;
+    }
+    const worn = setOf(adv);
+    lines = lines.filter(o => !fits(worn[o.profile.slot]));
+  }
+  lines = lines.filter(o => o.gain >= (S.min_gain ?? 0.05));
   if (mode === 'instant') {
     const best = lines.filter((o) => o.price <= budget).sort((a, b) => b.gain / b.price - a.gain / a.price)[0];
     if (best) buyGear(adv, model, S, run, m, best, 'instant');
@@ -139,6 +157,48 @@ function shopGear(adv, model, S, run, m) {
   if (o && o.price <= budget && buyGear(adv, model, S, run, m, o, 'target')) { run.targets.push({ ...run.target, bought: { level: adv.pc.level, input: inputsOf(adv) } }); run.target = null; }
 }
 
+// Optional school purchase. No credit: he saves for an actual quote at his rank.
+// Terms and profile are those shown to him, not an engine-side class entitlement.
+function study(adv, run, m, reserve, source) {
+  // A low-cost reader spends at most one two-hour session per visit, counting the
+  // engine's LP, calendar, affinities and opportunity cost. A stone saves the time.
+  if (source === 'manual') {
+    const manual = carried(adv, o => o.profile?.source === 'manual' && !knownTechnique(adv.s,o.profile,adv.c))[0];
+    if (manual) {
+      const session = previewOnCopy(structuredClone(adv.s),adv.c,{type:'activity',kind:'study',minutes:120,
+        material:manual.id,learn:manual.profile.fn});
+      if (session.status !== 'resolved') { run.refused.push({ what:manual.name,reason:session.line }); return false; }
+      book(adv,session.events,'study');
+      const grant = finalizeGrowth(adv.s,adv.c);
+      book(adv,grant.events,'study');
+      adv.count('inputs.site');
+      return false;
+    }
+  }
+  const party = m.merchants.arcane;
+  const offer = offersOf(adv,party).find(o => !o.bid && o.lines.length === 1 && o.lines[0].profile?.source === source
+    && o.lines[0].profile.rank === adv.rank && !knownTechnique(adv.s,o.lines[0].profile,adv.c));
+  if (!offer) return false;
+  const line = offer.lines[0];
+  if (adv.pc.gold - line.price_gold < reserve) { run.unmet.study = (run.unmet.study || 0) + 1; return true; }
+  const b = hudTrade(adv,party,offer.id,[{id:line.id,units:1}],'study');
+  if (!b.ok) { run.refused.push({ what:line.what,reason:b.reason }); return false; }
+  if (source === 'manual') {
+    run.purchases.push({kind:'manual',what:line.what,price:b.gold,level:adv.pc.level,minute:adv.minute,input:inputsOf(adv)});
+    return true;
+  }
+  const object = b.created[0];
+  const activation = previewOnCopy(structuredClone(adv.s),adv.c,{type:'use',object});
+  if (activation.status !== 'resolved') throw Error(activation.line);
+  const grant = finalizeGrowth(adv.s,adv.c,{},[{key:`stone:${object}:t${adv.s.turn}`,object,seq:1}]);
+  const skill = grant.learned.find(x => x.source === 'stone');
+  if (!skill) throw Error('Skill Stone not learned: ' + JSON.stringify(grant.failed));
+  book(adv, grant.events, 'study');
+  adv.count('inputs.site');
+  run.purchases.push({kind:'study',what:line.what,price:b.gold,learned:skill.skill,level:adv.pc.level,minute:adv.minute,input:inputsOf(adv)});
+  return true;
+}
+
 /** One town visit: sell, restock, gear, lodging and the night. */
 export function town(adv, model, S, run, market = {}) {
   const m = enterMarket(adv, market);
@@ -147,7 +207,8 @@ export function town(adv, model, S, run, market = {}) {
     if (r.ok) run.sales.push({ kind: 'loot', gold: r.gold, minute: adv.minute });
   }
   const reserve = S.reserve ?? 0, unit = shelfPrice(adv, m.merchants.herbs, 'hp') ?? Infinity;
-  let want = Math.max(0, (S.potion_stock ?? 0) - hpPotions(adv));
+  const target = S.investment === 'supply' ? 1 + Number(hpShare(adv) < 0.5) + Number(adv.rank === 'E') : S.potion_stock ?? 0;
+  let want = Math.max(0, target - hpPotions(adv));
   while (want > 0) {
     if (adv.pc.gold - unit < reserve) { run.unmet.potions = (run.unmet.potions || 0) + want; break; }
     const r = buyRestore(adv, m.merchants.herbs, 'hp', 1);
@@ -155,7 +216,18 @@ export function town(adv, model, S, run, market = {}) {
     run.purchases.push({ kind: 'potion', what: 'Healing Potion', price: r.gold, level: adv.pc.level, minute: adv.minute, input: inputsOf(adv) });
     want--;
   }
-  shopGear(adv, model, S, run, m);
+  if (S.investment === 'supply') {
+    const resource = adv.pc.class === 'mage' ? 'mp':'sta';
+    const stock = carried(adv, o => o.profile?.resource === resource || (resource === 'mp' ? /mana potion/i : /stamina tonic/i).test(o.name));
+    if (!stock.length) {
+      const price = shelfPrice(adv,m.merchants.herbs,resource);
+      const b = price && adv.pc.gold - price >= reserve && buyRestore(adv,m.merchants.herbs,resource,1);
+      if (b?.ok) run.purchases.push({kind:'potion',what:resource,price:b.gold,level:adv.pc.level,minute:adv.minute,input:inputsOf(adv)});
+      else run.unmet[resource] = (run.unmet[resource] || 0) + 1;
+    }
+  }
+  const source = {study:'stone',manual:'manual'}[S.investment];
+  if (!source || !study(adv,run,m,reserve,source)) shopGear(adv, model, S, run, m);
   if (adv.streams.get('econ.comfort').chance(S.comfort ?? 0)) {
     const r = lodge(adv, m.merchants.inn);
     if (r.ok) run.lodging++; else run.unmet.lodging = (run.unmet.lodging || 0) + 1;

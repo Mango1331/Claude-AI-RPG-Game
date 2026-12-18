@@ -83,7 +83,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const area=options.find(a=>a.key===choice.action)?.anyArea;
         const focus=Object.hasOwn(choice,'moveTarget') ? choice.moveTarget :
             m.dir==='closer' && !area && !choice.way ? s.target || choice.target : null;
-        const step={kind:m.kind,id:uid(),...(m.skill?{skill:m.skill}:{}),
+        const step={kind:m.kind,id:uid(),...(m.kind==='use'?{object:m.object}:{}),...(m.skill?{skill:m.skill}:{}),
             ...(m.kind==='move' || m.skill ? {dir:m.dir || 'away',target:focus??null,...choice.way?{direction:choice.way}:{}} : {})};
         return {id:s.id,kind:'phase',steps:choice.minorFirst?[step,s]:[s,step]};
     }

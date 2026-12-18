@@ -1,3 +1,4 @@
+import { workshopQuotes } from './fe_market.js';
 import { mintGear } from '../gear.js';
 // Quotes are projections of the folded offer ledger, never a saved shop inventory.
 import { hash32 } from '../util.js';
@@ -237,6 +238,7 @@ export function counterQuotes(s, content, party, offers, stock) {
                 base,quality,profile,equipment:true,kind:'goods',qty:1,price_gold,key:wareKey(content,profile),src:'engine',stock:1}]});
         }
     }
+    if (specialist && content.rules.fe?.economy) workshopQuotes(s, content, common, market, key, held, quotes);
     // the shelf of a trade without specialist stock (an arcane shop with its staves shows no potion shelf, as before)
     if (types[kind] && !quotes.length && !Object.values(s.offers).some(o=>o.seller === party && o.at === at && o.stock === 'f_gear')) {
         const lines = types[kind].flatMap(what => {

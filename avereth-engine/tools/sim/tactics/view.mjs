@@ -21,8 +21,10 @@ export function remember(memory, records) {
   memory.lastRound = [];
   for (const r of records || []) {
     // (Balancing III hit arm: a missed strike shows nothing of the area attack's damage)
-    if (r.actor === 'pc' && (r.strikes || []).filter((k) => !k.miss).length > 1) {
-      const d = Math.min(...r.strikes.filter((k) => !k.miss).map((k) => k.final ?? Math.max(0, (k.hp_before ?? 0) - (k.hp_after ?? 0))));
+    const hits = r.actor === 'pc' ? (r.strikes || []).filter(k => !k.miss) : [];
+    // Multiple strikes against the same target (Twin Fang etc.) teach nothing about area damage.
+    if (hits.some(k => k.target !== hits[0].target)) {
+      const d = Math.min(...hits.map((k) => k.final ?? Math.max(0, (k.hp_before ?? 0) - (k.hp_after ?? 0))));
       memory.areaMin = memory.areaMin ? Math.min(memory.areaMin, d) : d;
     }
     if (r.actor === 'pc' && r.kind === 'item' && r.restore?.resource === 'hp') memory.potionHeal = r.restore.of || r.restore.amount || memory.potionHeal;
@@ -84,7 +86,12 @@ export function viewOf(state, c, { memory, info = 'L1', ids = [] }) {
   const menu = availableActions(state, c);
   const skills = menu.actions.filter((a) => a.skill).map((a) => {
     const k = skillOf(c, a.skill, state);
-    return { id: k.id, name: k.name, attack: !!k.attack, area: !!k.effects?.some((e) => e.kind === 'area'), defensive: !k.attack && !!k.effects?.some((e) => DEFENSIVE.includes(e.kind)),
+    // BAL-III-02: no area HUD preview. Use only the public hit rule's floor
+    // (or its constant chance), never inspect an unseen target attribute.
+    const area = !!k.effects?.some((e) => e.kind === 'area');
+    const hit = area && c.rules.lab_rules?.hit?.[k.attack?.damage_type === 'magical' ? 'magical' : 'physical'];
+    const floor = hit && Math.max(hit.min ?? 50, hit.per_point === 0 ? Math.min(hit.base, hit.max ?? 100) : 0);
+    return { id: k.id, name: k.name, attack: !!k.attack, area, ...(hit ? { hitFloor: floor / 100 } : {}), defensive: !k.attack && !!k.effects?.some((e) => DEFENSIVE.includes(e.kind)),
       reposition: !!k.effects?.some((e) => e.kind === 'reposition'), basic: !!(k.basic || k.weapon_attack), cost: k.cost || null, slot: combatSlot({ kind: 'skill', skill: k.id }, c, state), range: k.range?.band || null,
       // Balancing II (BAL-I-01/02): what the skill text tells him (L0): an attack that closes a band itself (Charge), and
       // the size of a defence (its formula on his own values; no foe value, no die)

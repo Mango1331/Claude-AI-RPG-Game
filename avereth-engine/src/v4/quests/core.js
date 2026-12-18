@@ -59,11 +59,24 @@ const inRank = (content, rank, level) => { const [lo, hi] = content.rules.guild.
  * [up to level, min, max]), placed by the scope (0 … 1) and rounded to 5; Quest XP by the existing rule (questXp). Both
  * are fixed at publication (settle); a later content change computes nothing again.
  */
-export function contractReward(content, { level, qtype = 'standard', scope = 0.5 }, state = null) {
+export function contractReward(content, { level, qtype = 'standard', scope = 0.5, parts = [] }, state = null) {
     const bands = content.rules.guild.reward?.pay_bands || [];
     const band = bands.find((b) => level <= b[0]) || bands.at(-1) || [level, 0, 0];
     const x = Math.min(1, Math.max(0, Number.isFinite(scope) ? scope : 0.5));
-    return { pay_gold: Math.round((band[1] + (band[2] - band[1]) * x) / 5) * 5, xp: questXp(level, qtype, content, state) };
+    const base = band[1] + (band[2] - band[1]) * x;
+    const xp = questXp(level, qtype, content, state);
+    // F/E pilot: price only the obligation on the actual notice. No actor, attempt count,
+    // lucky encounter, party size or subsequent route changes these terms.
+    let factor = 1, xpFactor = 1;
+    if (content.rules.fe?.economy?.reward && level <= 29) {
+        const p = parts.length === 1 ? parts[0] : null;
+        if (p?.block === 'DRIVE' || (p?.block === 'BRING' && p.animal)) {
+            factor = 0.55 + 0.1 * Math.min(2, p.site?.ring ?? 0);
+            xpFactor = 0.65;
+        } else if (p?.block === 'DEFEAT') factor += 0.05 * Math.min(3, (p.qty || 1) - 1);
+        else if (parts.some(b => b.block === 'TARGET' || b.block === 'CLEAR')) factor = 1.1;
+    }
+    return { pay_gold: Math.round(base * factor / 5) * 5, xp: Math.round(xp * xpFactor) };
 }
 
 /** The amounts of a contract v2 as contract_terms.js checks them: the full reward, its partial tier half of it (T1). */

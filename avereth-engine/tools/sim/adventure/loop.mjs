@@ -211,8 +211,9 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
       reached: res.reached ?? null, home: res.home ?? null, pc_level_accepted: levelAccepted, pc_level_start: levelStart, pc_level: adv.pc.level, minute: adv.minute - minute0, input: in0 };
     // every encounter of the attempt, the reverted ones included (risk per encounter, ASL-02)
     const dead = res.outcome === 'death';
+    const reverted = dead && deathPolicy !== 'end' && run.reloads < maxReloads;
     // levels as they were at each fight's start (ASL-R03), not after the expedition
-    for (const f of res.fights) run.encounters.push({ n: row.n, where: f.where, foes: f.foes || [], outcome: f.outcome, pc_level: f.pc_level ?? null, foe_levels: f.foe_levels || [], foe_types: f.foe_types || [], gap: gapOf(f), potions: f.potions || 0, ...(f.pulse ? { pulse: f.pulse } : {}), ...(dead ? { reverted: true } : {}), ...(f.trace ? { rounds: f.rounds, executed: f.executed, trace: f.trace } : {}) });
+    for (const f of res.fights) run.encounters.push({ n: row.n, where: f.where, foes: f.foes || [], outcome: f.outcome, pc_level: f.pc_level ?? null, foe_levels: f.foe_levels || [], foe_types: f.foe_types || [], gap: gapOf(f), potions: f.potions || 0, ...(f.pulse ? { pulse: f.pulse } : {}), ...(reverted ? { reverted: true } : {}), ...(f.trace ? { rounds: f.rounds, executed: f.executed, trace: f.trace } : {}) });
     if (dead) {
       run.deaths++;
       run.effort.deaths++;
@@ -221,7 +222,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
       if (!run.first_death) run.first_death = { attempt: row.n, where: row.death.where, foes, pc_level: last?.pc_level ?? null, foe_levels: last?.foe_levels || [], foe_types: last?.foe_types || [], gap: last ? gapOf(last) : null };
       run.memory.quest[row.id] = (run.memory.quest[row.id] || 0) + 1;
       if (row.species) run.memory.species[row.species] = (run.memory.species[row.species] || 0) + 1;
-      run.contracts.push({ ...row, done: pick ? progressOf(adv, q, play).done : 0, reverted: deathPolicy !== 'end' && run.reloads < maxReloads });
+      run.contracts.push({ ...row, done: pick ? progressOf(adv, q, play).done : 0, reverted });
       if (deathPolicy === 'end') { run.ended = 'death'; break; }
       // the limit is checked before the reload: maxReloads reloads at most, none at 0
       if (run.reloads >= maxReloads) { run.ended = 'reload-limit'; break; }

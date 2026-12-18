@@ -1,11 +1,13 @@
 """Balancing III: careers (adventure.run) by group: progress, time, risk and the potion economy, real Guild work and the
 lab's stand-in apart. python3 -I careers.py <results.jsonl[.gz]> [group keys, default variant] [ref=<variant>] [k=v ...] [cols=risk|econ|time|all]
 
-group keys: variant, cls, death_policy, fallback, strategy, case, stock (strategy_overrides.potion_stock) or any spec key.
+group keys: variant, cls, death_policy, fallback, strategy, case, stock (strategy_overrides.potion_stock),
+            reached (1 if the run reached its stop_level, else 0) or any spec key.
 
 risk  : n, rank E %, deaths per run (reload: deaths booked and reverted), permanent death % (policy end), paired against
         the reference: new / avoided permanent deaths; deaths at the site / on the road; guild / lab contracts done
-time  : world days (median), idle days (median), active days = world − idle, inputs (the lab's count of player actions)
+time  : medians of world, waiting and active days (minutes minus idle_minutes within each run),
+        days lost on reload separately, count of runs losing time, mean minutes lost per run, inputs (the lab's count of player actions)
 econ  : quest gold, sale gold, potion spend (all gold given for healing potions), potions bought / drunk per run (drunk:
         fights kept in the valid state), potion spend per completed contract, gold after consumables (quest + sale +
         combat − potions), gear spend, level of the first gear purchase (median), gold at the end (median), lowest gold
@@ -33,6 +35,8 @@ def get(r, k):
         return r['variant']
     if k == 'case':
         return r['case'].split('|')[0]
+    if k == 'reached':
+        return int(r['level'] >= r['spec'].get('stop_level', 29))
     if k == 'stock':
         return ((r['spec'].get('strategy_overrides') or {}).get('potion_stock'))
     v = r['spec'].get(k, r.get(k))
@@ -54,7 +58,7 @@ head = ['n']
 if cols in ('risk', 'all'):
     head += ['rank E %', 'deaths/run (reload)', 'permanent death % (end)', f'vs {ref}: new/avoided', 'deaths site/road', 'done guild/lab per run']
 if cols in ('time', 'all'):
-    head += ['world days', 'idle days', 'active days', 'inputs']
+    head += ['world days', 'idle days', 'active days', 'days lost on reload', 'n losing time', 'minutes lost/run (mean)', 'inputs']
 if cols in ('econ', 'all'):
     head += ['quest gold', 'potion gold', 'potions bought/drunk', 'potion gold per done contract', 'gold after potions', 'gear gold', 'first gear at L', 'gold end · lowest', 'unmet potion wish %']
 print('| ' + ' · '.join(gk) + ' | ' + ' | '.join(head) + ' |')
@@ -77,7 +81,13 @@ for g in sorted(G, key=lambda x: [str(y) for y in x]):
               f"{100 * sum(dead(r) for r in en) / len(en):.1f}" if en else '–', f'{nd} / {av}' if pairs else '–', f'{site} / {road}',
               f"{mean([bs(r, 'guild') for r in rr]):.1f} / {mean([bs(r, 'lab') for r in rr]):.1f}"]
     if cols in ('time', 'all'):
-        c += [f"{med([r['days'] for r in rr]):.1f}", f"{med([r.get('idle_days') or 0 for r in rr]):.1f}", f"{med([r['days'] - (r.get('idle_days') or 0) for r in rr]):.1f}", f"{med([r['inputs'] for r in rr]):.0f}"]
+        # BAL-III-01: idle_days counts waits until morning and days is already rounded.
+        # All durations here are based on minutes. Reloaded time is outside the saved timeline.
+        times = [(r['minutes'], r['idle_minutes'], r['minutes'] - r['idle_minutes'],
+                  r['effort']['lost_minutes']) for r in rr]
+        c += [f'{med(values) / 1440:.2f}' for values in zip(*times)]
+        lost = [t[3] for t in times]
+        c += [str(sum(t > 0 for t in lost)), f'{mean(lost):.1f}', f"{med([r['inputs'] for r in rr]):.0f}"]
     if cols in ('econ', 'all'):
         gb = lambda r, k: (r.get('gold_by') or {}).get(k, 0) or 0
         pot_gold = [sum(x[1] for x in r.get('buys', []) if x[0] == 'potion') for r in rr]

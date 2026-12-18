@@ -1,0 +1,30 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { loadEngine } from '../core/engine.mjs';
+import { createCharacter } from '../core/character.mjs';
+import { starterPool } from '../../../src/content.js';
+import { scaleCreature } from '../../../src/npcgen.js';
+
+const fe = { arsenal: {}, foes: { carapace: 8 } };
+const spec = { id: 'choices', patches: [{ target:'rules.json:fe', set:fe }] };
+test('New techniques are choices with a slot cost. They never enter the product pool or grant a free skill.', async () => {
+  const product = (await loadEngine()).c;
+  const { c } = await loadEngine(spec);
+  for (const id of ['warrior.stormstep','mage.thunderstone','rogue.twin_fang']) {
+    const cls = id.split('.')[0];
+    const kit = [id, starterPool(product, cls, { ruleset:2 })[0]];
+    assert.equal(product.skills.has(id), false);
+    assert.throws(() => createCharacter(product, {cls, kit}, 42), /Pool/);
+    const make = kit => createCharacter(c, {cls, kit}, 42).state.entities.pc.sheet;
+    assert.equal(Object.hasOwn(make('aoe').skills, id), false);
+    assert.ok(make(kit).skills[id]);
+    assert.throws(() => make([...kit,starterPool(product,cls,{ruleset:2})[1]]), /exactly/);
+  }
+});
+test('Spell shell changes a real body plan, without respawning it at player level', async () => {
+  const {c} = await loadEngine(spec);
+  const a = c.anchors.get('ogre');
+  const normal = (await loadEngine()).c;
+  assert.ok(scaleCreature(a,5,'normal',c).mdef > scaleCreature(a,5,'normal',normal).mdef);
+  assert.deepEqual(scaleCreature(c.anchors.get('wolf'),5,'normal',c), scaleCreature(c.anchors.get('wolf'),5,'normal',normal));
+});

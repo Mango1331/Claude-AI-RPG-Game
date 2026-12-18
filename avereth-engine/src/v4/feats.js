@@ -23,18 +23,24 @@ function contextOf(s, enc, ids) {
     return `${kinds.join(',')}@${place}`;
 }
 
+// One shared definition of a personal kill. No credit for an ally's work or surrender.
+export function personalDefeats(content, enc) {
+    if (!enc.career) return [];
+    return (enc.defeated || []).filter((id) => {
+        const c = enc.combatants[id];
+        const damage = enc.career.damage[id] || 0;
+        return c?.side === 'hostile' && c.current.hp === 0 && !c.current.surrendered &&
+            damage > 0 && (enc.career.personal[id] || 0) >= content.rules.class_growth.personal_share * damage;
+    });
+}
+
 /** The engine's own result of one finished fight. Old fights without contribution data give no invented credit. */
 export function fightFeats(s, content, enc) {
     if (!enc?.career || careerOf(s).seen?.[`fight:${enc.id}`]) return [];
     const pc = enc.combatants.pc;
     const won = !enc.negotiatedEnd && !pc.current.defeated && !pc.current.escaped;
     const r = content.rules.class_growth;
-    const personal = (enc.defeated || []).filter((id) => {
-        const c = enc.combatants[id];
-        const damage = enc.career.damage[id] || 0;
-        return c?.side === 'hostile' && c.current.hp === 0 && !c.current.surrendered &&
-            damage > 0 && (enc.career.personal[id] || 0) >= r.personal_share * damage;
-    });
+    const personal = personalDefeats(content, enc);
     const source = `fight:${enc.id}`;
     const stats = { fights_won: won && personal.length ? 1 : 0, foes_defeated: personal.length,
         stronger_defeated: personal.filter((id) => enc.combatants[id].fixed.level > pc.fixed.level).length };

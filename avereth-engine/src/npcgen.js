@@ -21,6 +21,13 @@ export function scaleCreature(anchor, level, type, content, variation = null) {
         mdef: Math.max(0, roundHalfUp((anchor.mdef + 1) * (1 + sc.mdef.coef * g) - 1)),
         init: roundHalfUp(anchor.init * (1 + sc.init.coef * g)),
     };
+    // A shell on two large body plans trades physical armor for a magical barrier.
+    // Receives the creature's own level only. No scaling against an observer.
+    const shell = content.rules.fe?.foes?.carapace;
+    if (shell && ['ogre','armored_beast'].includes(anchor.id)) {
+        p.mdef += roundHalfUp(shell * (1 + sc.mdef.coef * g));
+        p.def = Math.floor(p.def / 2);
+    }
     // individual variation (Content #7): an individual the story establishes as bigger or stronger than ordinary ones of
     // its kind, after Level scaling and before Elite/Boss, fixed once (live run 30.09.2026 22:41: the "big boar" had the
     // numbers of a common one)
@@ -55,7 +62,7 @@ export function scaleCreature(anchor, level, type, content, variation = null) {
 /** Balancing II lab rule (absent in the product): the level window of a hostile person met on a road with no area window
  * of its own, by the PULSE land of the danger (content.rules.lab_rules.road_human_levels[land]); else the area's. */
 export function roadHumanWindow(content, areaLevels, land) {
-    return areaLevels || content.rules?.lab_rules?.road_human_levels?.[land] || null;
+    return areaLevels || content.rules?.fe?.foes?.roads?.[land] || content.rules?.lab_rules?.road_human_levels?.[land] || null;
 }
 
 export function encounterHumanLevel(template, areaLevels, key) {

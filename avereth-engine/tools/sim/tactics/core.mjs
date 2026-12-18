@@ -9,6 +9,7 @@ import * as C from '../../../src/combat.js';
 import { Dice } from '../../../src/rng.js';
 import { tradeObject } from '../../../src/v4/trade.js';
 import { applyEvent } from '../../../src/state.js';
+import { legalOn } from './play.mjs';
 import { newMemory, remember, viewOf } from './view.mjs';
 
 /**
@@ -34,12 +35,8 @@ export function coreSession(state, c, ids, { info = 'L1', seed = null } = {}) {
     active: () => !enc || !C.terminal(enc),
     view: () => viewOf(sess.state, c, { memory, info, ids }),
     preview: (id) => (enc ? C.damagePreview(enc, c, id, s) : []),
-    legal(act) {
-      if (!enc) return { ok: true };
-      const f = sess.fork(null);
-      const r = f.step(act, { dry: true });
-      return r.ok ? { ok: true } : { ok: false, reason: r.reason };
-    },
+    // Validate as the HUD would. No dry run of the real future turn for a legality question.
+    legal: (act) => legalOn(sess.state, c, act),
     /** Start the fight: his declared attack (the trigger carries it, as combatTurn does), an engagement, or a foe's
      * commitment ({actor}: pending until his first declaration, as on the play path). */
     open(opening) {

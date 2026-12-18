@@ -19,6 +19,7 @@ import { definePassive, gainPassive, losePassive, passiveDefErrors, passiveGain,
 import { growthOf, after, inFight } from './growth.js';
 import { deriveCharacter, fullMana } from '../derived.js';
 import { offerRoom, SKILL_EVIDENCE, plain } from './skill_growth.js';
+import { combatInsight } from './passive_insight.js';
 import { dungeonOf } from './dungeon.js';
 
 const ROMAN = ['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
@@ -65,6 +66,10 @@ export function engineEvidence(state, content, { key, quality, why, scope = 'alw
  * candidate follows. A near case (near.*) is decided once by a die of its own, kept with the evidence (replay-stable).
  */
 export function trialEvidence(state, content, enc) {
+    if (content.rules.fe?.passives) {
+        const ev = combatInsight(state, content, enc, evidenceOf(state));
+        return ev ? [evidenceEvent(state, ev)] : [];
+    }
     const r = P(content).trial;
     if (!r || !enc?.pp?.trial) return [];
     const pc = enc.combatants?.pc;
@@ -161,6 +166,7 @@ function freeName(state, content, base) {
 function effectOptions(content, ev) {
     const per = qualityBudget(content, ev.quality)?.per || {};
     if (ev.kind === 'training' || ev.kind === 'deeds') return [{ scope: 'always', condition: null, effects: [{ kind: 'core_stat_bonus', stat: ev.focus, value: per.core_stat_bonus }], base: FALLBACK.core[ev.focus] }];
+    if (ev.kind === 'insight') return [ev];
     if (ev.kind === 'trial') {
         // the danger he lived through: the damage that brought him down (physical or magical), braced against at the edge
         const order = (ev.facts?.taken?.magical || 0) > (ev.facts?.taken?.physical || 0) ? ['magical', 'physical'] : ['physical', 'magical'];

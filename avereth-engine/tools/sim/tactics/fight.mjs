@@ -186,11 +186,12 @@ export function fight(real, situation, { path = 'play', policy = null, behaviour
 export function strikeStats(records, foeIds) {
   const foes = new Set(foeIds), side = (id) => (id === 'pc' ? 'pc' : foes.has(id) ? 'foe' : 'ally');
   const blank = () => ({ n: 0, miss: 0, crit: 0, crit_ambush: 0, capable: 0, sum: 0, max: 0, max_action: 0, area_n: 0, area_crit: 0, hits: [] });
-  const out = { pc: blank(), foe: blank(), kills: [] }, onFoe = {}, firstHp = {};
+  const out = { pc: blank(), foe: blank(), kills: [], skills: {}, multipliers: { pc: [], foe: [] } }, onFoe = {}, firstHp = {};
   for (const r of records) {
     const who = side(r.actor);
     if (who === 'ally' || !r.strikes?.length) continue;
     const b = out[who], area = r.strikes.length > 1 && new Set(r.strikes.map((x) => x.target)).size > 1;
+    if (who === 'pc' && r.skill) out.skills[r.skill] = (out.skills[r.skill] || 0) + 1;
     let action = 0;
     for (const x of r.strikes) {
       if (who === 'pc' && foes.has(x.target)) {
@@ -203,7 +204,7 @@ export function strikeStats(records, foeIds) {
       const d = Number(x.final) || 0;
       b.sum += d; action += d; if (d > b.max) b.max = d;
       if (who === 'pc') b.hits.push(d);
-      if (x.crit) { b.crit++; if (x.crit.ambush) b.crit_ambush++; if (area) b.area_crit++; }
+      if (x.crit) { out.multipliers[who].push(x.crit.multiplier); b.crit++; if (x.crit.ambush) b.crit_ambush++; if (area) b.area_crit++; }
       if (x.crit || x.crit_chance !== undefined) b.capable++;
       if (area) b.area_n++;
       if (who === 'pc' && x.defeated && foes.has(x.target)) out.kills.push([Number(r.round) || 0, onFoe[x.target], onFoe[x.target] === 1 && x.hp_before === firstHp[x.target] ? 1 : 0, x.crit ? 1 : 0]);

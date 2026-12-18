@@ -3,6 +3,17 @@ import { hash32, clone, slug } from './util.js';
 import { effectErrors, qualityBudget, passiveWhen, passiveEffects } from './passives.js';
 import { deriveCharacter } from './derived.js';
 
+// Special workshop patterns use the same validated snapshots as all other equipment.
+// They are available only in the F/E market experiment and never reroll existing stock.
+const workshopPatterns = [
+    ['fe_needle', 'Split Second', 'crit_pp', 6, 'martial_weapon'],
+    ['fe_hammer', 'Quarry Bell', 'crit_power', 20, 'martial_weapon'],
+    ['fe_echo', 'Second Voice', 'refund', 2, 'arcane_focus'],
+    ['fe_thorn', 'Thorn Thread', 'siphon', 4, 'light_armor'],
+].map(([id,name,kind,value,base]) => ({
+    definition: { id, name, quality:'ordinary', scope:'combat', effects:[{kind,value}] }, bases:[base],
+}));
+
 export function indexGear(content) {
     const cfg = content.gear.equipment_effects;
     const kinds = content.gear.instances.gear_kinds;
@@ -10,7 +21,8 @@ export function indexGear(content) {
     const check = (ok, id) => { if (!ok) throw new Error('Invalid equipment effect or anchor: ' + id); };
     check(cfg.version === 1 && cfg.ranks.every(r=>['F','E'].includes(r)), 'rank configuration');
     check([cfg.floor_chance,cfg.chance.superior,cfg.chance.exceptional].every(x=>Number.isFinite(x) && x>=0 && x<=1),'probability');
-    for (const { definition: def, bases } of cfg.pool) {
+    const patterns = content.rules.fe?.economy?.market && content.rules.fe?.combat ? workshopPatterns : [];
+    for (const { definition: def, bases } of [...cfg.pool, ...patterns]) {
         const {id, condition} = def;
         check(/^[a-z][a-z0-9_]*$/.test(id) && !definitions.has(id) && def.name && def.quality === 'ordinary',id);
         check(bases.length && new Set(bases).size===bases.length && def.effects.length===1,id);
@@ -21,7 +33,7 @@ export function indexGear(content) {
         definitions.set(id,def);
         for (const base of bases) {
             check(pools.has(base) && !pools.get(base).includes(id),base);
-            pools.get(base).push(id);
+            if (!patterns.some(p => p.definition === def)) pools.get(base).push(id);
         }
     }
     for (const [base,list] of pools) {
@@ -39,19 +51,20 @@ export function indexGear(content) {
         ids.add(u.id);
         anchors.set(anchor,u);
     }
-    return {definitions,pools,anchors};
+    return {definitions,pools,anchors,patterns:new Map(patterns.map(p => [p.definition.id,p.bases[0]]))};
 }
 
 export const floorKey = (dungeon,floor) => JSON.stringify([dungeon,Number(floor)]);
 export const gearRoll = (...key) => parseInt(hash32(JSON.stringify(key)),16) / 0x100000000;
 
-export function mintGear(content, s, p, {kind, key, label, base, unique}) {
+export function mintGear(content, s, p, {kind, key, label, base, unique, pattern}) {
     const cfg = content.gear.equipment_effects;
     if (p?.kind !== 'gear' || p.gear_version || !cfg.ranks.includes(p.rank)) return p;
     const pool = content.equipment.pools.get(p.base);
     if (!pool) return p;
     const identity = [s.rng?.seed,kind,key];
-    let id = unique?.effect;
+    if (pattern && content.equipment.patterns.get(pattern) !== p.base) throw Error('Unsupported workshop pattern');
+    let id = unique?.effect || pattern;
     if (!id && gearRoll(...identity,'gear.presence.v1') < (cfg.chance[p.quality] || 0))
         id = pool[Math.floor(gearRoll(...identity,'gear.pick.v1') * pool.length)];
     // The full creation position, never a 32-bit hash, identifies the piece within a campaign.

@@ -495,11 +495,22 @@ export function priceOf(content, x, { trade = null, region = null } = {}) {
         const row = tableOf(content)?.[kind === 'service' ? 'services' : kind === 'goods' ? 'goods' : '']?.[id];
         base = Number.isSafeInteger(row?.gold) && row.gold > 0 ? row.gold : null;
     } else if (x?.kind === 'gear') base = gearRetailPrice(content, x);
-    else if (x?.kind === 'restore') base = Number.isSafeInteger(x.value_gold) && x.value_gold > 0 ? x.value_gold : null;
+    else if (x?.kind === 'restore' || (content.rules?.fe?.economy?.tuition && x?.kind === 'skill_source')) base = Number.isSafeInteger(x.value_gold) && x.value_gold > 0 ? x.value_gold : null;
     if (base === null) return null;
     if (x && typeof x === 'object') fx = [...new Set([x.effect, ...(Array.isArray(x.effects) ? x.effects.map((e) => e?.id ?? e?.kind ?? e) : [])].filter((e) => typeof e === 'string'))];
     const f = t.factors || {};
     const surcharge = fx.reduce((n, e) => n + (Number(f.effects?.[e]) || 0), 0);
+    // F/E pilot. Shared retail adjustments at quotation only. Resale stays bounded by
+    // paid_each and the base guide. Existing offers retain the price already booked.
+    const options = content.rules?.fe?.economy;
+    if (options && ['F','E'].includes(x?.rank)) {
+        if (x.kind === 'restore' && options.potion > 0) base *= options.potion;
+        if (options.market && x.kind === 'gear') {
+            if (x.slot !== 'weapon') base *= { fine: 1.3, superior: 1.8, exceptional: 2.4 }[x.quality] || 1;
+            const premium = (x.effects || []).reduce((total, e) => total + (e.id?.startsWith('fe_') ? 140 : e.condition ? 40 : 75), 0);
+            base += premium * (x.rank === 'E' ? 2 : 1);
+        }
+    }
     const factor = (Number(f.trade?.[trade]) || 1) * (Number(f.region?.[region]) || 1);
     return Math.max(1, Math.round(base * (1 + surcharge) * factor));
 }

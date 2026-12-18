@@ -27,6 +27,7 @@ import { placeAt } from '../travel/journey.mjs';
 import { STRATEGIES } from '../econ/sim/strategies.mjs';
 import { econModel } from '../econ/model.mjs';
 import { buildOf } from '../progression/develop.mjs';
+import { careerMetrics } from './telemetry.mjs';
 import { adventure } from './loop.mjs';
 import { hpPotions } from '../econ/career.mjs';
 import { fight } from '../tactics/fight.mjs';
@@ -116,12 +117,18 @@ export const adventureTask = {
     // trace ('sample'|'all'): the decision records of every fight of the run (cli.mjs replay), none in a series
     if (cs.trace && cs.trace !== 'none') adv.trace = cs.trace;
     const gold0 = adv.pc.gold;
+    const initial = { gold: gold0, level: adv.pc.level, minute: adv.minute };
+    adv.loadouts = new WeakMap();
     const r = adventure(adv, model, { strategy: S, home, build, deathPolicy: cs.death_policy || 'reload', maxContracts: cs.max_contracts ?? 20, stopLevel: cs.stop_level ?? 29,
       maxDays: cs.max_days ?? null, market: { master: cs.market === 'master' }, fallback: cs.fallback || 'lab', idleDays: cs.idle_days ?? 1, retries: cs.retries ?? 1, maxFights: cs.max_fights ?? 8,
       avoidAfter: cs.avoid_after === 'never' ? Infinity : cs.avoid_after ?? 2, maxReloads: cs.max_reloads ?? 20, danger, encounter, stopTurnIns: cs.stop_turn_ins ?? null,
       kinds: cs.kinds || ['hunt'], catchTries: cs.catch_tries ?? 3, driveTries: cs.drive_tries ?? 3 });
     // what he has at the end (ASL-10): his resources as the run left them, then the follow-up fight in that state
     const dEnd = deriveCharacter(adv.pc, c), end = { hp: adv.pc.hp, max_hp: dEnd.maxHp, mp: adv.pc.mp, max_mp: dEnd.maxMp, sta: adv.pc.sta, max_sta: dEnd.maxSta, potions: hpPotions(adv), to_e: Math.max(0, 15 - adv.pc.level) };
+    const fe = careerMetrics(adv, r, initial);
+    const eq = adv.pc.equipment || {}, gear = gearGold(c, adv.pc, adv.s);
+    const skillsEnd = Object.fromEntries(Object.entries(adv.pc.skills || {}).map(([id, k]) => [id, k.prof ?? 1]));
+    const potionsBetween = adv.counters?.['potions.between'] || 0;
     let follow_up = null;
     if (cs.follow_up) {
       const f = cs.follow_up, [lo, hi] = f.offset || [0, 0];
@@ -134,11 +141,10 @@ export const adventureTask = {
     // units apart (ASL-02): attempts (deaths included), the kept ones, Guild quests by id, turn-ins
     const kept = r.contracts.filter((x) => !x.reverted), guild = kept.filter((x) => x.source === 'guild');
     const strategy = nameOf(cs.strategy, 'sofortkaeufer') + (cs.strategy_overrides ? '*' : ''), market = cs.market || 'plain';
-    const eq = adv.pc.equipment || {}, gear = gearGold(c, adv.pc, adv.s);
     return {
       label: cs.label || strategy + (market === 'master' ? '+master' : ''), strategy, market, cls: cs.cls, profile: profile.name, party: companions.length, build: nameOf(cs.build, 'balanced'),
       death_policy: cs.death_policy || 'reload', fallback: cs.fallback || 'lab', home, start_gold: gold0,
-      start, end, ...(follow_up ? { follow_up } : {}), by_source: bySource(r.contracts), kit: Array.isArray(cs.kit) ? cs.kit.join('+') : cs.kit || 'aoe', gear_setup: typeof cs.gear === 'object' ? JSON.stringify(cs.gear) : cs.gear || 'starter',
+      start, end, fe, ...(follow_up ? { follow_up } : {}), by_source: bySource(r.contracts), kit: Array.isArray(cs.kit) ? cs.kit.join('+') : cs.kit || 'aoe', gear_setup: typeof cs.gear === 'object' ? JSON.stringify(cs.gear) : cs.gear || 'starter',
       danger: { foes: 'pulse', ...danger }, encounter: typeof encounter === 'object' ? `fixed ${encounter.fixed}` : encounter, buy: nameOf(cs.strategy, 'sofortkaeufer'), fight_policy: profile.name,
       ended: r.ended, level: r.level, rank: r.rank, guild_rank: r.guild_rank, gold: r.gold, min_gold: r.min_gold, days: r.days, minutes: r.minutes, inputs: r.inputs, inputs_by: r.inputs_by,
       deaths: r.deaths, reloads: r.reloads, lost_inputs: r.lost_inputs,
@@ -158,10 +164,10 @@ export const adventureTask = {
         // BAL-I-03: his level as he took the contract and as this attempt started; pc_level = after the attempt (as before)
         pc_level_accepted: x.pc_level_accepted ?? null, pc_level_start: x.pc_level_start ?? null, retry: !!x.retry, avoided: x.avoided || 0, ...(x.lab_level != null ? { lab_level: x.lab_level, lab_fam: x.lab_fam } : {}), pc_level: x.pc_level, minutes: x.minutes ?? null })),
       // BAL-I-06: what an E adventurer of the career holds at the end: skills with proficiency, worn pieces (quality, rank)
-      skills_end: Object.fromEntries(Object.entries(adv.pc.skills || {}).map(([id, k]) => [id, k.prof ?? 1])),
+      skills_end: skillsEnd,
       gear_end: Object.fromEntries(['weapon', 'armor', 'offhand'].map((k) => [k, eq[k]?.object ? (({ quality, rank, base }) => `${quality || '?'} ${rank || '?'} ${base || ''}`.trim())(adv.s.objects[eq[k].object]?.profile || {}) : typeof eq[k] === 'string' ? `starter ${eq[k]}` : null])),
       gear_gold: gear.total, gear_ranks: ['weapon', 'armor', 'offhand'].map((k) => (eq[k]?.object ? adv.s.objects[eq[k].object]?.profile?.rank || '?' : '-')).join(''),
-      potions_left: hpPotions(adv), potions_between: adv.counters?.['potions.between'] || 0,
+      potions_left: end.potions, potions_between: potionsBetween,
       purchases: r.purchases.length, sales: r.sales.length, lodging: r.lodging, assumptions: r.assumptions, status_detail: 'state',
       // Balancing III: the kept purchases as [kind, gold, his level, minute] (potion/gear/...), and what he wanted but could not pay
       buys: r.purchases.map((x) => [x.kind, x.price, x.level, x.minute]), unmet: r.unmet,

@@ -10,7 +10,7 @@
 //  - lab parameters steer mechanics the product does NOT have (registered by the modules, e.g. a travel speed from AGI).
 //    They are always reported with product:false; an unknown name is an error.
 // A variant changes values, never rules: a different rule needs an engine version (Tactical §1, Leitlinie 2).
-// Balancing II exception, marked: the lab branch's engine copy has switchable lab rules under rules.json lab_rules (absent
+// Balancing II exception, marked: the lab branch's engine copy has switchable lab rules under rules.json lab_rules or fe (absent
 // = the product's rule); a variant sets them like a value, its rows are never product rows.
 
 const LAB = new Map();
@@ -66,7 +66,7 @@ export function applyPatches(file, json, patches) {
       for (const n of nodes) {
         // Balancing II: a lab rule switch (rules.json:lab_rules...) may be created by a set; the engine copy of the lab reads
         // it (src/combat.js, src/v4/items.js, src/npcgen.js, src/engine.js), the product has none
-        const labRule = p.file === 'rules.json' && p.segs[0].key === 'lab_rules' && p.op === 'set';
+        const labRule = p.file === 'rules.json' && ['lab_rules', 'fe'].includes(p.segs[0].key) && p.op === 'set';
         if (labRule && n && typeof n === 'object' && !(seg.key in n) && seg.sel == null) { if (last) { apply(n, seg.key, p); continue; } n[seg.key] = {}; }
         if (n == null || typeof n !== 'object' || !(seg.key in n)) throw Error(`patch ${p.target}: no ${seg.key}`);
         if (seg.sel == null) { if (last) apply(n, seg.key, p); else next.push(n[seg.key]); continue; }

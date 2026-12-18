@@ -8,6 +8,7 @@
 //               build policy: class direction, Passives and Skills accept or decline
 // PP, proficiency and skill evolution happen inside fights (combat.js developmentEvents), XP and levels with awardXp:
 // both are booked where they occur. Nothing here computes a value of its own.
+import { passiveGain, passiveRules, passivesOf } from '../../../src/passives.js';
 import { deedEvidence, passiveDrafts, offerPassives } from '../../../src/v4/passive_growth.js';
 import { skillEvidence, skillDrafts, offerSkills } from '../../../src/v4/skill_growth.js';
 import { classDrafts, offerClass } from '../../../src/v4/class_growth.js';
@@ -71,9 +72,21 @@ export function choose(adv, build) {
         level: adv.pc.level, status: r.status, ...(r.status !== 'resolved' ? { reason: r.line } : {}) });
       continue;
     }
-    const want = d.kind === 'passive' ? B.passives : B.skills;
-    const r = handler(adv, { type: want === 'decline' ? 'development.decline' : 'development.accept', offer: d.id });
-    out.push({ kind: d.kind, offer: d.id, name: d.name || d.what || null, answer: want, level: adv.pc.level, status: r.status, ...(r.status !== 'resolved' ? { reason: String(r.line).slice(0, 200) } : {}) });
+    let want = d.kind === 'passive' ? B.passives : B.skills;
+    let replace;
+    // Explicit choice by the simulated player only. Keep equal or higher quality
+    // and never plan an exchange on future opponents, dice or item drops.
+    if (adv.c.rules.fe?.passives && d.kind === 'passive' && want !== 'decline') {
+      const held = passivesOf(adv.pc), { slots, qualities } = passiveRules(adv.c);
+      if (held.length >= slots) {
+        const rank = p => qualities.indexOf(p.quality);
+        replace = held.sort((a,b) => rank(a) - rank(b))
+          .find(p => rank(p) < rank(d.passive) && passiveGain(adv.pc, adv.c, d.passive, p.id).some(x => x > 0))?.id;
+        if (!replace) want = 'decline';
+      } else if (!passiveGain(adv.pc, adv.c, d.passive).some(x => x > 0)) want = 'decline';
+    }
+    const r = handler(adv, { type: want === 'decline' ? 'development.decline' : 'development.accept', offer: d.id, ...(replace ? { replace } : {}) });
+    out.push({ kind: d.kind, offer: d.id, name: d.name || d.what || null, answer: want, ...(replace ? { replace } : {}), level: adv.pc.level, status: r.status, ...(r.status !== 'resolved' ? { reason: String(r.line).slice(0, 200) } : {}) });
   }
   return out;
 }

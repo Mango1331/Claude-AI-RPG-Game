@@ -21,7 +21,17 @@ export const CORE_STATS = ['STR', 'VIT', 'AGI', 'INT', 'PER', 'WIL'];
 const POOLS = ['hp', 'mp', 'sta'];
 const CONDITIONS = { hp_at_most_pct: { pct: [25, 50] }, foe_engaged: {} };
 // what each effect kind takes, and the scopes it may have (a maximum or a cost changes for good, never inside a fight)
+// F/E experiment. Ranks of the source never grant effects by themselves. Gear, class
+// and acquired Passives add to the same ceilings, after their active conditions.
+const STRIKE_LIMITS = { crit_pp: 20, crit_power: 50, siphon: 10, refund: 6 };
+const STRIKE_BUDGET = {
+    ordinary: { crit_pp: 6, crit_power: 20, siphon: 4, refund: 2 },
+    rare: { crit_pp: 10, crit_power: 30, siphon: 6, refund: 4 },
+    legendary: { crit_pp: 15, crit_power: 40, siphon: 8, refund: 5 },
+};
+const strike = (k) => Object.hasOwn(STRIKE_LIMITS, k);
 const EFFECTS = {
+    ...Object.fromEntries(Object.keys(STRIKE_LIMITS).map(k => [k, { scopes: ['combat'], fields: { value: 'per' } }])),
     // Patch 9C-2c: a core stat for good (never inside a fight only: the fight's snapshot reads it once)
     core_stat_bonus: { scopes: ['always'], fields: { stat: CORE_STATS, value: 'per' } },
     stat_bonus: { scopes: ['always', 'combat'], fields: { stat: STATS, value: 'per' } },
@@ -107,7 +117,9 @@ export function effectErrors(def, content, budget, {gear = false} = {}) {
         for (const [k, rule] of Object.entries(spec.fields)) {
             const v = x[k];
             if (rule === 'per') {
-                const limit = x.kind === 'stat_bonus' && ['ATK', 'MATK'].includes(x.stat) ? (per.offensive_stat ?? per.stat_bonus) : per[x.kind];
+                const limit = strike(x.kind) && (content.rules.fe?.passives || content.rules.fe?.economy?.market)
+                    ? STRIKE_BUDGET[def.quality]?.[x.kind]
+                    : x.kind === 'stat_bonus' && ['ATK', 'MATK'].includes(x.stat) ? (per.offensive_stat ?? per.stat_bonus) : per[x.kind];
                 if (!limit) e.push(`effects[${i}] ${x.kind}: only on a Passive of a quality that allows it`);
                 else if (!isInt(v) || v < 1 || v > limit) e.push(`effects[${i}] ${x.kind}.${k}: 1-${limit}`);
             }
@@ -228,11 +240,13 @@ export function passiveGain(sheet, content, def, without = null) {
     const total = passiveRules(content).total;
     const combat = { stat: { ATK: 0, MATK: 0, DEF: 0, MDEF: 0 }, resist: { physical: 0, magical: 0 } };
     for (const p of effectSources({ ...sheet, passives: rest }).filter((x) => x.scope === 'combat')) for (const f of p.effects) {
-        if (f.kind === 'stat_bonus') combat.stat[f.stat] += f.value;
+        if (strike(f.kind)) combat[f.kind] = (combat[f.kind] || 0) + f.value;
+        else if (f.kind === 'stat_bonus') combat.stat[f.stat] += f.value;
         else if (f.kind === 'resist') combat.resist[f.damage_type] += f.pct;
     }
     return def.effects.map((x) => {
         if (def.scope === 'combat') {
+            if (strike(x.kind)) return Math.max(0, Math.min(x.value, STRIKE_LIMITS[x.kind] - (combat[x.kind] || 0)));
             if (x.kind === 'stat_bonus') return Math.max(0, Math.min(x.value, total.stat_bonus - before.stat[x.stat] - combat.stat[x.stat]));
             if (x.kind === 'resist') return Math.max(0, Math.min(x.pct, total.resist - before.resist[x.damage_type] - combat.resist[x.damage_type]));
             return 0;
@@ -296,7 +310,8 @@ export function combatPassive(content, c, engagedFoe, action = null) {
         if (!conditionHolds(x.condition, c, engagedFoe, action)) continue;
         out.names.push(x.name);
         for (const f of x.effects) {
-            if (f.kind === 'stat_bonus') out.stat[f.stat] += f.value;
+            if (strike(f.kind)) out[f.kind] = Math.min(STRIKE_LIMITS[f.kind], (out[f.kind] || 0) + f.value);
+            else if (f.kind === 'stat_bonus') out.stat[f.stat] += f.value;
             else if (f.kind === 'resist') out.resist[f.damage_type] += f.pct;
         }
     }
@@ -318,6 +333,10 @@ export function passiveText(p) {
 /** What a Passive gives: "DEF +2, Max HP +10". */
 export function passiveEffects(p) {
     return p.effects.map((x) => {
+        if (x.kind === 'crit_pp') return `crit chance +${x.value} pp`;
+        if (x.kind === 'crit_power') return `crit multiplier +${x.value / 100}`;
+        if (x.kind === 'siphon') return `drain ${x.value}% of HP taken from foes`;
+        if (x.kind === 'refund') return `killing attack restores up to ${x.value} spent MP or STA`;
         if (x.kind === 'core_stat_bonus') return `${x.stat} +${x.value}`;
         if (x.kind === 'stat_bonus') return `${x.stat} +${x.value}`;
         if (x.kind === 'max_bonus') return `Max ${x.resource.toUpperCase()} +${x.value}`;

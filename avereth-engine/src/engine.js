@@ -538,7 +538,11 @@ export function materialise(s, content, dice, emit, id) {
     // a later meeting reads the sheet and composes nothing (a trial of an area attack books it on its copy only)
     // Balancing II lab rule (absent in the product): the Level from which a template's trained people have one, by template
     const min = content.rules.lab_rules?.signature_level?.[sheet.template] ?? content.rules.growth?.development?.npc_signature_level ?? 5;
-    if (sheet.training === 'trained' && (sheet.level || 1) >= min) {
+    // The individual, not the PC, determines how experienced a roadside bandit is.
+    // Across a population signature training phases in over several levels. Guards retain their schooling.
+    const span = sheet.template === 'bandit' ? content.rules.fe?.foes?.apprentice : 0;
+    const years = span ? parseInt(hash32(`${s.rng.seed}|${id}|apprentice`), 16) % span : 0;
+    if (sheet.training === 'trained' && (sheet.level || 1) >= min + years) {
         const def = signatureSkill(s, content, e, sheet);
         const d = def ? defineSkill(s, content, def) : null;
         if (d && !d.errors.length) {

@@ -18,7 +18,13 @@ import { rng, seedOf } from '../core/rng.mjs';
 import { bandIdx } from './view.mjs';
 
 // Balancing III: p.exp is the expected factor of his own crit chance and hit chance (lab rules; absent in the product)
-const avg = (p) => ((p.min + p.max) / 2) * (p.strikes || 1) * (p.exp ?? 1);
+const avg = (p) => ((p.min + p.max) / 2) * (p.strikes || 1) * (p.exp ?? p.hit_chance ?? 1);
+// BAL-III-02: preview bounds are conditional on hits. Even a multi-hit action can miss every time.
+const sure = (p, hp) => (p.hit_chance ?? 1) === 1 && p.min * (p.strikes || 1) >= hp;
+const areaChance = (v, act) => v.skills.find(k => k.id === act?.skill)?.hitFloor ?? 1;
+// Even with overkill, budget at least the mean wait for the first successful strike.
+// Multiple strikes in one action give multiple opportunities. This is a risk estimate, not a damage formula.
+const firstHitTurns = (chance = 1, strikes = 1) => 1 / (1 - (1 - (chance ?? 1)) ** strikes);
 const key = (a) => JSON.stringify(a);
 
 function bestSingle(api, f) {
@@ -74,8 +80,8 @@ export function heuristic({ risk, verify = false, turnAware = false } = {}) {
     const best = v.foes.map((f) => ({ f, b: bestSingle(api, f) })).filter((x) => x.b && notRejected(v, x.b.act));
     const bestHit = Math.max(1, ...best.map((x) => avg(x.b.p)));
     const area = notRejected(v, areaAct(v, 2, turnAware)) ? areaAct(v, 2, turnAware) : null;
-    const areaKills = area && v.areaMin ? v.foes.filter((f) => f.band === v.foes.find((x) => x.id === area.target).band && f.hp <= v.areaMin) : [];
-    const kills = best.filter((x) => x.b.p.min * (x.b.p.strikes || 1) >= x.f.hp);
+    const areaKills = area && v.areaMin && areaChance(v, area) === 1 ? v.foes.filter((f) => f.band === v.foes.find((x) => x.id === area.target).band && f.hp <= v.areaMin) : [];
+    const kills = best.filter((x) => sure(x.b.p, x.f.hp));
     // 1. the action now ends the fight
     if (v.foes.length === 1 && kills.length) return choose(kills[0].b.act, 'finish');
     if (area && areaKills.length === v.foes.length) return choose(area, 'finish (area)');
@@ -195,19 +201,25 @@ export function tactical({ risk } = {}) {
     const refs = ak?.power != null ? cands.filter((x) => inArea.includes(x.f) && !x.act.phase && skill(x.p.skill)?.uses === ak.uses && skill(x.p.skill)?.power != null && x.p.max > 0) : [];
     const stated = refs.length ? Math.min(...refs.map((x) => x.avg + ak.power - skill(x.p.skill).power)) : 0;
     const areaEach = v.areaMin || (stated > 0 ? stated : 0.75 * bestHit);
-    const areaKills = area && v.areaMin ? inArea.filter((f) => f.hp <= v.areaMin) : [];
-    const kills = cands.filter((x) => x.p.min * (x.p.strikes || 1) >= x.f.hp);
+    const areaHit = areaChance(v, area);
+    const areaKills = area && v.areaMin && areaHit === 1 ? inArea.filter((f) => f.hp <= v.areaMin) : [];
+    const kills = cands.filter((x) => sure(x.p, x.f.hp));
     // 1. the action now ends the fight
     if (v.foes.length === 1 && kills.length) return choose(kills[0].act, 'finish');
     if (area && areaKills.length === v.foes.length) return choose(area, 'finish (area)');
     const incoming = v.foes.reduce((n, f) => n + hitOf(f), 0);
     // 2. the race: damage he takes while he fells them one after the other (fewest Turns first), against HP and potions
     // he acts now: a foe that falls at his D-th Turn (counted from this one) strikes D-1 more times before it falls
-    const turnsOf = (f) => Math.ceil(f.hp / Math.max(1, best(f)?.avg || bestHit));
+    const turnsOf = (f) => {
+      const b = best(f);
+      return Math.max(Math.ceil(f.hp / Math.max(1, b?.avg || bestHit)), firstHitTurns(b?.p.hit_chance, b?.p.strikes));
+    };
     let done = 0, taken = 0;
     for (const f of [...v.foes].sort((a, b) => turnsOf(a) - turnsOf(b))) { done += turnsOf(f); taken += hitOf(f) * (done - 1); }
     if (area && inArea.length > 1) {
-      const d = Math.ceil(Math.max(...inArea.map((f) => f.hp)) / Math.max(1, areaEach));
+      // Observed damage is conditional on a hit. The fallback from stated power is already based on avg().
+      const estimate = v.areaMin ? areaEach * areaHit : areaEach;
+      const d = Math.max(Math.ceil(Math.max(...inArea.map((f) => f.hp)) / Math.max(1, estimate)), firstHitTurns(areaHit));
       taken = Math.min(taken, inArea.reduce((n, f) => n + hitOf(f) * (d - 1), 0) + v.foes.filter((f) => !inArea.includes(f)).reduce((n, f) => n + hitOf(f) * (d + turnsOf(f) - 1), 0));
     }
     // a draught heals what its text states (view.potionKnown: the engine's restorative on his maximum, BAL-II-02), else

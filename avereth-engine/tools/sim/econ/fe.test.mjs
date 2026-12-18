@@ -1,0 +1,84 @@
+// The apprentice purse is synthetic in these narrow offer tests. Careers use normal engine income.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadEngine } from '../core/engine.mjs';
+import { createAdventurer } from '../core/adventurer.mjs';
+import { placeAt } from '../travel/journey.mjs';
+import { contractReward } from '../../../src/v4/quests/core.js';
+import { coinMove } from '../../../src/v4/cash.js';
+import { STRATEGIES } from './sim/strategies.mjs';
+import { econModel } from './model.mjs';
+import { town } from './career.mjs';
+import { enterMarket, gearOnOffer, hudTrade, shelfPrice } from './shop.mjs';
+
+const { c: ref } = await loadEngine();
+const economy = { market: true, tuition: true, reward: true, potion: 2 };
+const { c } = await loadEngine({id:'economy-test',patches:[{target:'rules.json:fe',set:{combat:{},economy}}]});
+const player = (level, pack = c, cls = 'rogue') => {
+  const a = createAdventurer(pack, { cls, level }, { seed: 387, profile: 'natürlich' });
+  placeAt(a, 'loc.glassmere');
+  a.journal.book([coinMove(a.s, {id:'pc',delta:2000,why:'fixture',base:a.pc.gold})], {module:'test',cause:'fixture'});
+  return a;
+};
+const lines = a => {
+  const { merchants } = enterMarket(a);
+  return gearOnOffer(a, [merchants.smith, merchants.arcane, merchants.armor]);
+};
+test('F/E city catalogue: predictable stock by location, admission by rank, pieces stay sold', () => {
+  assert(!lines(player(15,ref)).some(x => x.profile.rank === 'E'));
+  const early = lines(player(1));
+  assert(early.some(x => x.profile.base === 'light_armor'));
+  assert(early.some(x => x.profile.base === 'shield'));
+  assert(!early.some(x => x.profile.rank === 'E'));
+  const a = player(15);
+  const items = lines(a), gear = items.find(x => x.profile.rank === 'E' && x.profile.effects?.some(e => e.id === 'fe_needle'));
+  assert(gear);
+  assert.deepEqual(lines(a),items);
+  const buy = () => hudTrade(a, gear.party, gear.offer, [{id:gear.line,units:1}], 'gear');
+  const g = a.pc.gold, sale = buy();
+  assert(sale.ok);
+  assert.equal(g - a.pc.gold,gear.price);
+  assert.deepEqual(a.s.objects[sale.created[0]].profile,gear.profile);
+  assert(!buy().ok);
+  assert.equal(g - a.pc.gold,gear.price);
+});
+test('F/E cost and work: shelf unit price, two distinct capture routes, ordinary hunt unaltered', () => {
+  function price(pack) { const a=player(1,pack); return shelfPrice(a,enterMarket(a).merchants.herbs,'hp'); }
+  assert.equal(price(c), 2*price(ref));
+  const terms = ring => ({level:12,scope:0.7,parts:[{block:'BRING',animal:{},site:{ring}}]});
+  const old = contractReward(ref,terms(0)), local = contractReward(c,terms(0)), road = contractReward(c,terms(2));
+  assert.equal(old.pay_gold,525);
+  assert(local.pay_gold < road.pay_gold && road.pay_gold < old.pay_gold && local.xp < old.xp);
+  const normal = {level:5,parts:[{block:'DEFEAT',qty:1}]};
+  assert.deepEqual(contractReward(c,normal),contractReward(ref,normal));
+});
+test('F/E tuition: paid Skill Stone grants the real Skill and costs the stone, next visits keep it unique', async () => {
+  const a = player(15), model = await econModel();
+  const run = { purchases:[],sales:[],worn_later:[],targets:[],refused:[],unmet:{},assumptions:new Set() };
+  const study = () => town(a,model,{...STRATEGIES.beobachtet,comfort:0,investment:'study'},run);
+  const skills = Object.keys(a.pc.skills).length, gold=a.pc.gold;
+  study();
+  const buy = run.purchases.find(x => x.kind==='study');
+  assert(buy,JSON.stringify(run));
+  assert.equal(a.pc.gold,gold-buy.price);
+  assert.equal(Object.keys(a.pc.skills).length,skills+1);
+  assert(a.pc.skills[buy.learned]);
+  assert(!Object.values(a.s.objects).some(o=>o.profile?.source==='stone'&&o.holder?.entity==='pc'));
+  study();
+  assert.equal(run.purchases.filter(x => x.kind==='study').length,1);
+});
+test('F/E manual: purchase alone grants no skill. A real study session consumes time and awards LP', async () => {
+  const a = player(5,c,'mage'), model = await econModel();
+  const run = { purchases:[],sales:[],worn_later:[],targets:[],refused:[],unmet:{},assumptions:new Set() };
+  const study = () => town(a,model,{...STRATEGIES.beobachtet,comfort:0,investment:'manual'},run);
+  const skills = Object.keys(a.pc.skills).length, gold=a.pc.gold;
+  study();
+  assert.equal(gold-a.pc.gold,120);
+  assert.equal(Object.keys(a.pc.skills).length,skills);
+  const minute=a.minute;
+  study();
+  assert.equal(run.refused.length,0,JSON.stringify(run.refused));
+  assert(a.minute-minute>=120);
+  assert(Object.values(a.s.growth.goals).some(g => g.lp>0));
+  assert.equal(gold-a.pc.gold,120);
+});

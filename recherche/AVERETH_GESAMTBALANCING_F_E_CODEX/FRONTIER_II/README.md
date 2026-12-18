@@ -1,6 +1,6 @@
 # Frontier II · Balancepatch für den persönlichen F/E-Spieltest
 
-**Stand nach den Hauptkämpfen** · Die Hauptsimulation läuft. Keine Übernahme, keine persönliche Installation und keine Freigabe. Der [Auftrag](../FOLGEAUFTRAG_BALANCEPATCH.md) und der [Gegenreview zu Frontier](../GPT_GEGENREVIEW.md) gelten gemeinsam. Der Umfang des Folgeauftrags ersetzt die frühere kleine Abschlussprobe.
+**Stand nach der Hauptsimulation** · Die Optimierung läuft. Keine Übernahme, keine persönliche Installation und keine Freigabe. Der [Auftrag](../FOLGEAUFTRAG_BALANCEPATCH.md) und der [Gegenreview zu Frontier](../GPT_GEGENREVIEW.md) gelten gemeinsam. Der Umfang des Folgeauftrags ersetzt die frühere kleine Abschlussprobe.
 
 ## Ausgangspunkt
 
@@ -14,6 +14,8 @@ Die Kontrollbrücke vergleicht eine Wiederholung je Fall der alten Abschlussläu
 
 * [Screening und Auswahl](SCREENING.md) · [Tabellen der Frühkarrieren](S-tabellen.md)
 * [Hauptsimulation und technische Rückkopplung](HAUPTREIHE.md) · [Krit und Attribute](F2-kritik.md) · [Ketten](F2-ketten.md)
+* [Hauptlaufbahnen nach Klasse und Profil](H-tabellen.md) · [Passivdaten](F2-passivdaten.md)
+* [Brettwahl und Standwache](F2-brettdaten.md) · [Kassen und Investitionen](F2-kasse.md)
 * [Aktionen, Schutz und Krit](F2-combat.md) · [Dungeonverträge](F2-dungeon.md)
 * [Gilde, Einstiegsangebot, Lohn und feste Gruppen](F2-board.md)
 * [Motive, Ablehnung, Wechsel und Seltenheit](F2-passive.md)

@@ -3,6 +3,8 @@
 // party_power_le is a provisional strength bonus of the companions in level equivalents until Tactical Lab rows with
 // a party field replace it (WIRT-GPT-07). work_offset is the PREFERENCE by which the PC picks among the board's offers;
 // the offers themselves come from the area's danger, not from the PC's level (WIRT-GPT-04).
+// profile: the COMBAT profile of the shared list (Tactical Lab 05_FACHPLAN §2.2: anfänger, natürlich, vorsichtig, erfahren,
+// draufgänger); a purchase strategy is not a combat profile, it only names which one it uses (default natürlich).
 export const STRATEGIES = {
     beobachtet: {
         label: 'Beobachtet: kauft keine Ausrüstung, Handbuch F, wenig Dienste (Ist-Verhalten der Aufnahmen)',
@@ -18,7 +20,7 @@ export const STRATEGIES = {
     },
     vorsichtig: {
         label: 'Vorsichtig: Vorrat 4 Tränke, Herberge jede Nacht, Quests eher unter dem eigenen Level, kauft sofort',
-        gear: 'instant', potion_stock: 4, comfort: 1, sell: 1, manuals: ['F', 'E'], reserve: 60, min_gain: 0.05, work_offset: [-2, -1, 1], dungeon_share: 0,
+        profile: 'vorsichtig', gear: 'instant', potion_stock: 4, comfort: 1, sell: 1, manuals: ['F', 'E'], reserve: 60, min_gain: 0.05, work_offset: [-2, -1, 1], dungeon_share: 0,
     },
     auftraggeber: {
         label: 'Auftraggeber: lässt Grundart, Qualität und Effekt anfertigen (nur wo Auftrag existiert), sonst Sofortkauf',
@@ -40,6 +42,6 @@ export const STRATEGIES = {
     },
     draufgaenger: {
         label: 'Draufgänger: Quests deutlich über dem eigenen Level, Dungeons, kauft sofort',
-        gear: 'instant', potion_stock: 3, comfort: 0.3, sell: 1, manuals: ['F', 'E'], reserve: 30, min_gain: 0.05, work_offset: [0, 2, 5], dungeon_share: 0.3,
+        profile: 'draufgänger', gear: 'instant', potion_stock: 3, comfort: 0.3, sell: 1, manuals: ['F', 'E'], reserve: 30, min_gain: 0.05, work_offset: [0, 2, 5], dungeon_share: 0.3,
     },
 };

@@ -167,7 +167,7 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
     }
     function fightOnce(activity) {
         const snap = snapshot();
-        const out = combat.outcome(activity, { level: s.level, rank: s.rank, gearLE: leOf(s.gear) + (S.party_power_le || 0), workLevel: Math.max(1, s.area + r.int(-1, 1)), cls, companions: party }, r);
+        const out = combat.outcome(activity, { level: s.level, rank: s.rank, gearLE: leOf(s.gear) + (S.party_power_le || 0), workLevel: Math.max(1, s.area + r.int(-1, 1)), cls, companions: party, profile: S.profile || 'natürlich' }, r);
         if (out.died) { die(snap, out); return out; }
         settle(out);
         lootSpecial(out.special);
@@ -205,7 +205,7 @@ export function simulate(ctx, { cls, strategy, seed = 1, maxInputs = 600, stopLe
         s.workLevels.push(workLevel - s.level);
         const gle = (S.gearWeight ?? 1) * leOf(s.gear) - (s.potions > 0 ? 0 : 0.3) + (S.party_power_le || 0); // companions add strength (provisional) ; an empty potion belt is a little riskier (assumption)
         const snap = snapshot();
-        const out = combat.outcome(activity, { level: s.level, rank: s.rank, gearLE: gle, workLevel, cls, companions: party, firstClear: r.chance(0.5), family: offer?.row }, r);
+        const out = combat.outcome(activity, { level: s.level, rank: s.rank, gearLE: gle, workLevel, cls, companions: party, profile: S.profile || 'natürlich', firstClear: r.chance(0.5), family: offer?.row }, r);
         s.inputs += out.inputs;
         advance(out.minutes);
         if (out.died) { die(snap, out); return out; }

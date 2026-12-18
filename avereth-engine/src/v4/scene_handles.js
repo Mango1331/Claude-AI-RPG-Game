@@ -143,7 +143,9 @@ export function approachedBy(state, { move = null, moveTarget = null } = {}) {
         return Object.keys(enc.line.x).filter(id=>id!=='pc').map(id=>({id,from:lineBand(enc.line,'pc',id),to:lineBand(projected,'pc',id)})).filter(r=>r.from!==r.to);
     }
     const foes = tacticalHere(state, { friendly: false });
-    const among = moveTarget ? [moveTarget] : foes.length ? foes : tacticalHere(state);
+    const knot = moveTarget && clusterOf(state, moveTarget);
+    const among = knot ? (state.scene.present || []).filter(id => clusterOf(state,id) === knot && bandOf(state,id) === bandOf(state,moveTarget))
+        : moveTarget ? [moveTarget] : foes.length ? foes : tacticalHere(state);
     return among.filter((id) => id !== 'pc' && (state.scene?.present || []).includes(id) && !state.encounter?.combatants?.[id]
         && state.entities?.[id] && state.entities[id].status !== 'dead' && BANDS.includes(state.scene.positions?.[id]?.band))
         .map((id) => {

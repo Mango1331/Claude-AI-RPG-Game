@@ -1,5 +1,5 @@
 import { generationSource } from './src/v4/revisions.js';
-import { readNarratorFrames, streamReply } from './src/v4/narrator_stream.js';
+import { guardNarratorStream, readNarratorFrames, streamReply } from './src/v4/narrator_stream.js';
 import { actionStatusView } from './src/action_status.js';
 // SillyTavern binding for the Avereth Engine. All game logic lives in src/ (pure ES modules, tested in Node);
 // this file only wires SillyTavern events to src/v4/runtime.js (the one campaign protocol: Runtime V4, path C,
@@ -510,18 +510,23 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
             document.querySelector(`#chat .mes[mesid="${r.index}"]`)?.setAttribute('is_system', 'true');
             if (showOutfit(c.chat[r.index], content)) rerender(c, r.index);
             if(!type || type==='normal')stage?.book(c.chat,r.index);
-            // Kampfregie: the commentary is asked while the stage plays the round (the composer waits for it, at most
-            // COMMENT_TIMEOUT_MS); its failure leaves the receipt alone (runtime.js commentRound)
-            let said = null;
-            if (r.comment) {
-                // the round is booked: on disk before the commentary is asked (a chat left meanwhile keeps its round)
-                await saveAtOrigin(c, isCurrent);
-                setActionStatus('Kampfkommentar');
-                said = await commentRound(c.chat, r.index, content, v4Llm, { isCurrent }).catch((err) => { console.warn('[Avereth] commentary failed', err); return null; });
-                if (!isCurrent()) return;
-            }
-            postPanel(r.panels.join('\n\n'),r.hud,said?.text || null);
+            const text = r.panels.join('\n\n');
+            const panel = postPanel(text, r.hud);
+            const index = c.chat.length - 1, original = panel.mes, input = c.chat[r.index];
+            const current = () => isCurrent() && c.chat.length === index + 1 && c.chat[index] === panel &&
+                c.chat[r.index] === input && !input.avereth_inactive && panel.mes === original && !panel.extra.avereth_comment;
             await saveAtOrigin(c);
+            // The saved receipt is final. Colour may decorate only that exact, still current panel.
+            if (r.comment && current()) {
+                void commentRound(c.chat, r.index, content, v4Llm, { isCurrent: current }).then(async said => {
+                    if (!said?.text || !current()) return;
+                    panel.mes = '*' + said.text.replace(/\*/g, '') + '*\n\n' + commentedPanel(original);
+                    panel.extra.avereth_comment = true;
+                    if (r.hud) showPanel(panel, '', r.hud, { playerFacing: true });
+                    rerender(c, index);
+                    await saveAtOrigin(c);
+                }).catch(err => console.warn('[Avereth] commentary failed', err));
+            }
             // UI masterplan §5.5: a system action redraws the composer and the status too (the projection sees the panel)
             renderDebug();
             scheduleBackground(false);
@@ -610,9 +615,10 @@ globalThis.fetch = async function (url, options) {
                 characterId: c.characterId, epoch: generationRequest, index: userIndex, user, input: user.mes, inputId: input?.id, revision: input?.revision });
             inspectStream = copy => readNarratorFrames(copy.body.pipeThrough(new NativeEventSourceStream()), finish);
         }
-        return requestControl.fetchRequest(providerKey(),()=>hostFetch(url,options),{signal:options.signal,stream:!!body.stream, inspectStream,
+        const response = requestControl.fetchRequest(providerKey(),()=>hostFetch(url,options),{signal:options.signal,stream:!!body.stream, inspectStream,
             meta:{phase:options.averethPhase || ((body.messages || []).some(m=>String(m.content).includes('[AVERETH ENGINE'))?'narrator':'host_other'),
                 origin_chat:hostChatKey(c),input_id:input?.id || (user ? `user:${userIndex}:${hash32(user.mes || '')}` : null),revision:input?.revision ?? null,generation_epoch:generationRequest}});
+        return inspectStream ? response.then(guardNarratorStream) : response;
     };
     const job = narratorRequest;
     if (!job || !String(url).endsWith('/api/backends/chat-completions/generate') || options?.body !== job.body)

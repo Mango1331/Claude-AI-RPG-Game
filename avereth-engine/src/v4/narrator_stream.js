@@ -57,3 +57,49 @@ export function streamReply(owner, ctx, epoch) {
     if (owner.reply && (msg !== owner.reply || (msg.swipe_id ?? 0) !== owner.swipe)) return null;
     return msg;
 }
+
+// Literal chat-template boundaries only. Dialogue, including "User:" and ordinary angle brackets, is prose.
+const roles = ['user','assistant','system','tool','end','endoftext','im_start','im_end'].map(r => '<|' + r + '|>');
+export function narratorProse(text) {
+    return text.slice(0, Math.min(text.length, ...roles.map(r => text.indexOf(r)).filter(i => i >= 0)));
+}
+
+// ST renders SSE deltas before MESSAGE_RECEIVED. Hold only a possible split marker. The independent
+// provider receipt still drains the unmodified response through [DONE], even after a role switch.
+export function guardNarratorStream(response) {
+    if (!response.ok || !response.body) return response;
+    const tails = new Map();
+    let buffer = '';
+    function filter(line) {
+        if (!line.startsWith('data:')) return line;
+        let packet;
+        try { packet = JSON.parse(line.slice(5)); } catch { return line; }
+        if (!Array.isArray(packet?.choices)) return line;
+        for (const choice of packet.choices) {
+            const id = choice.index ?? 0;
+            const prev = tails.get(id);
+            if (prev === null) {
+                if (choice.delta?.content) choice.delta.content = '';
+                continue;
+            }
+            if (typeof choice.delta?.content !== 'string' && !(prev && choice.finish_reason)) continue;
+            const full = (prev || '') + (choice.delta?.content || '');
+            const safe = narratorProse(full);
+            const start = safe.lastIndexOf('<');
+            const tail = !choice.finish_reason && start >= 0 && roles.some(r => r.startsWith(safe.slice(start))) ? safe.slice(start) : '';
+            tails.set(id, safe.length < full.length ? null : tail);
+            choice.delta ??= {};
+            choice.delta.content = safe.slice(0, safe.length - tail.length);
+        }
+        return 'data: ' + JSON.stringify(packet) + (line.endsWith('\r') ? '\r' : '');
+    }
+    const body = response.body.pipeThrough(new TextDecoderStream()).pipeThrough(new TransformStream({
+        transform(chunk, controller) {
+            const lines = (buffer + chunk).split('\n');
+            buffer = lines.pop();
+            if (lines.length) controller.enqueue(lines.map(filter).join('\n') + '\n');
+        },
+        flush(controller) { if (buffer) controller.enqueue(filter(buffer)); },
+    })).pipeThrough(new TextEncoderStream());
+    return new Response(body, response);
+}

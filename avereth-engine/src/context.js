@@ -1798,6 +1798,7 @@ function whereLines(state, input, opts, content, notHere = null) {
         `WHERE — ${here}${town && town !== here ? ` (${town})` : ''}.${bridge ? ` ${bridge} Only established observations from here carry forward.` : ''}`,
         state.scene.focus ? `Standpoint at this site: ${state.scene.focus}` : '',
         journeyLine(state, here),
+        ...Object.values(state.entities).filter(e => e.custody === 'pc').map(e => 'Travelling with him, captured alive: ' + (e.species || e.name) + '.'),
         ...travelTargetLines(state,content,opts.outcome,true),
         `TRAVEL THIS TURN — ${steps.length ? steps.join('; ') : unbooked}.`,
         steps.length ? wayTimeLine(state, content, opts.outcome) : '',

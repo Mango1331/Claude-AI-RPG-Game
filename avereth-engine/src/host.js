@@ -357,6 +357,11 @@ export function bookedSince(chat, p, u, state) {
         if (!events.length || events.some((e) => String(e.t).startsWith('creation.')) || (rec(m)?.command && events.some((e) => e.t === 'decision.closed' && e.d?.expect))) continue;
         // Handel Stufe 1.7: a local trade with its receipt has its own block (tradeSinceBlock, from the last told reply)
         if (rec(m)?.trade_local) continue;
+        if (rec(m)?.command && events.some(e => e.t === 'scene.position')) continue;
+        for (const e of events) {
+            if (e.t === 'entity.updated' && e.d.set?.custody === 'pc')
+                lines.push('Caught alive: ' + entityLabel(state,e.d.id) + '. It travels with him until handover.');
+        }
         const outcome = events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome;
         const resolved = new Set(events.filter((e) => e.t === 'cmd.resolved' && e.d?.status === 'resolved').map((e) => String(e.d.seq)));
         const steps = (outcome?.actions || []).filter((l) => resolved.has(/^(\d+)\./.exec(String(l))?.[1]));
@@ -364,7 +369,7 @@ export function bookedSince(chat, p, u, state) {
     }
     if (!lines.length) return [];
     const shown = lines.slice(-4);
-    return [`BOOKED SINCE THE LAST REPLY (his own steps the engine has already booked before this input; no reply has told them yet: they stand as done and in effect; nobody offers, asks for, pays or books them again)${lines.length > shown.length ? ` (${lines.length - shown.length} earlier not shown)` : ''}: ${shown.join(' · ')}`];
+    return [`BOOKED SINCE THE LAST REPLY (completed before this input and already shown. Start after these events. Do not retell them or add intervening actions)${lines.length > shown.length ? ` (${lines.length - shown.length} earlier not shown)` : ''}: ${shown.join(' · ')}`];
 }
 
 /**

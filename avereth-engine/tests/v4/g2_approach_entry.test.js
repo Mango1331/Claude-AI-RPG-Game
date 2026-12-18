@@ -56,3 +56,28 @@ test('G2: before the fight the step keeps an optional target and adds no fight s
     for (const x of a.actions.filter((x) => x.kind === 'move')) assert.equal(x.optionalTarget, true);
     assert.ok(!a.actions.some((x) => x.kind === 'sidestep'), 'no fight stance before a fight without foes');
 });
+
+test('U36 M15: a generated step changes range without starting a fight or asking for prose', async () => {
+    const { chat, target } = lynx();
+    const selection = { kind: 'move', id: 'm', dir: 'closer', target };
+    chat.push({is_user:true, mes:'I move closer.', extra:{avereth_action_input:{v:1,id:'step',revision:1,mode:'hud_roleplay',base_revision:actionPrefix(chat),selection,text:'I move closer.',label:'Move closer',generated:true}}});
+    const result = await prepareGenerationAsync(chat,content,{settings:{combatNarration:'adaptive'},llm:assert.fail});
+    const after = foldChat(chat).state;
+    assert.equal(after.scene.positions[target].band, 'SHORT');
+    assert.ok(!after.encounter);
+    assert.equal(result.action, 'panels');
+});
+
+test('U36 M77: a targeted step projects an explicit cluster only, not another observer at the same range', async () => {
+    const { approachedBy } = await import('../../src/v4/scene_handles.js');
+    const { state, target } = lynx('SHORT');
+    for (const id of ['toll','other']) {
+        state.scene.present.push(id);
+        state.entities[id] = {...state.entities[target],id};
+        state.scene.positions[id] = {band:'SHORT'};
+    }
+    const ids = () => approachedBy(state,{move:'closer',moveTarget:target}).map(x=>x.id);
+    assert.deepEqual(ids(),[target]);
+    state.scene.positions[target].cluster = state.scene.positions.toll.cluster = 'gate';
+    assert.deepEqual(ids(),[target,'toll']);
+});

@@ -65,7 +65,8 @@ import { PLANNER_VERSION, MECH_TYPES, planContext, withContentSkills, plannerReq
 import { unlistedIntent } from './unlisted.js';
 import { crowdCount, personWords, bystanderEvents } from './settlement.js';
 import { combatChronicle, chronicleLine } from './combat_truth.js';
-import { combatNarration, combatCue, localCombatPanel, localTurnEnd, combatClock, worldLines, untoldRounds, untoldGrants, grantSnapshot, commentRequest, commentText, proseTail, DIRECTOR_VERSION, COMMENT_TIMEOUT_MS } from './combat_director.js';
+import { narratorProse } from './narrator_stream.js';
+import { ownWords, combatNarration, combatCue, localCombatPanel, localTurnEnd, combatClock, worldLines, untoldRounds, untoldGrants, grantSnapshot, commentRequest, commentText, proseTail, DIRECTOR_VERSION, COMMENT_TIMEOUT_MS } from './combat_director.js';
 import { specialTurn, panelTurn } from './turn_kind.js';
 import { skillOf } from '../content.js';
 import { incompleteOf } from './reply_hints.js';
@@ -951,6 +952,20 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             // books none for a fight turn, world.js)
             const clock = !r.action_error && outcome?.kind === 'combat' && !specialTurn(r) ? combatClock(outcome) : null;
             if (clock) r.events.push(clock);
+            // A plain HUD step is a scene command, never an encounter round. Preserve PULSE and
+            // actual story reactions, including newly alerted people. Never charge a fight clock.
+            if (['adaptive','mechanical'].includes(mode) && !ownWords(actionInput) && !specialTurn(r) &&
+                !before.encounter && !before.pending_combat?.length && !outcome?.auth?.pulse?.open &&
+                outcome?.resolutions?.length === 1 && outcome.resolutions[0].type === 'move' &&
+                outcome.resolutions[0].status === 'resolved' && r.events.some(e => e.t === 'scene.position') &&
+                !r.events.some(e => e.t === 'scene.awareness' && (before.entities[e.d.id]?.kind === 'npc' || before.entities[e.d.id]?.profile?.sapient))) {
+                const end = localTurnEnd(after(before, r.events), content);
+                if (!end.opened && !end.corrections.length && !end.rejected.length) {
+                    r.events.push(...end.events);
+                    const lines = [...(outcome.engine_lines || []), ...r.events.filter(e => e.t === "scene.awareness" && e.d.level === "aware").map(e => (end.state.entities[e.d.id]?.name || end.state.entities[e.d.id]?.species || "An observer") + " has spotted you."), ...worldLines(end.state,end)];
+                    r.command = { panels: [lines.join('\n')], llm: null };
+                }
+            }
             if (mode !== 'narrated' && !r.action_error && outcome?.kind === 'combat') {
                 const t1 = Date.now();
                 const done = after(before, r.events);
@@ -1033,7 +1048,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         // stage plays; a regenerate asks for a new one (the round stays booked)
         const comment = r.combat_local?.voice === 'comment';
         // .281 Etappe 7 (ENT-356): a learning goal given up by #abandon leaves the Charakter pane at once
-        const updateHud = !!r.combat_local || r.events.some(e => ['stat.assigned','growth.closed','item.equipped','resource.changed','time.advanced','party.member','party.agreement'].includes(e.t));
+        const updateHud = !!r.combat_local || r.events.some(e => ['scene.position','stat.assigned','growth.closed','item.equipped','resource.changed','time.advanced','party.member','party.agreement'].includes(e.t));
         return { action: 'panels', panels: r.command.panels, index: u, dirty: true, ...(comment ? { comment: true } : {}),
             ...(r.target_question?.length ? {hud:targetChoices(foldChat(chat).state,content,r.target_question,u)} : updateHud ? {hud:renderHud(foldChat(chat).state,content,hudMode(settings),{showFreePoints:true})} : {}) };
     }
@@ -1086,7 +1101,7 @@ export async function commentRound(chat, u, content, llm, { isCurrent = () => tr
     // the chat moved on, or this input is no longer the round that was asked about (edited, swiped away): keep nothing
     const cur = chat[u] === msg ? rec(msg) : null;
     if (!isCurrent() || !cur?.combat_local || JSON.stringify(messageEvents(msg)) !== key) return null;
-    const said = a.ok ? commentText(a.content) : null;
+    const said = a.ok ? commentText(narratorProse(a.content)) : null;
     const kept = said?.text ? { ...said, ms: a.ms, call: a.call } : { error: a.ok ? 'empty' : a.error, ms: a.ms, call: a.call };
     cur.combat_local = { ...cur.combat_local, comment: kept };
     setRec(chat[u], cur);
@@ -1176,7 +1191,7 @@ export function processReplyAny(chat, id, content, opts = {}) {
     const fold = foldChat(chat, id);
     const blocked = foldBlock(fold);
     if (blocked) return { changed: false, foldBlocked: blocked };
-    const clean = extractReport(msg.mes).clean;
+    const clean = extractReport(narratorProse(msg.mes)).clean;
     // V4 prose is also the extractor's evidence. Post-generation word swaps can corrupt canonical names/content
     // (live 28.09.: "Deliver a Ledger" became "Deliver a Register"). Keep V4 text byte-faithful apart from retired blocks
     // and (User29 P35, #22) reasoning markup: <think>…</think> blocks and lone tags. What that removes stays with the
@@ -1184,6 +1199,8 @@ export function processReplyAny(chat, id, content, opts = {}) {
     // display, extraction and text_hash read the cleaned prose. Each swipe has its own extra, so its own list.
     const reasoning = stripReasoning(opts.stripTrackers === false ? clean : stripTrackerBlocks(clean));
     msg.mes = reasoning.text;
+    if (typeof msg.swipes?.[msg.swipe_id] === "string" && narratorProse(msg.swipes[msg.swipe_id]) !== msg.swipes[msg.swipe_id])
+        msg.swipes[msg.swipe_id] = msg.mes;
     msg.extra ??= {};
     if (reasoning.removed.length) msg.extra.avereth_removed_reasoning = reasoning.removed;
     else delete msg.extra.avereth_removed_reasoning;
@@ -1271,7 +1288,7 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
     const traded = untoldTradeOf(chat, id);
     // Kampfregie: a fight that ended in those rounds was timed by the engine; this reply tells it, it books it no more
     const pastFight = o.kind === 'combat' ? 0 : untoldFightMin(chat, id);
-    if (pastFight) actions += `\nFIGHT TIME: the fight that ended since the last reply (this reply tells it as what has happened) took ${pastFight} min, already booked by the engine: report no time for that fight; report a time only for what Alaric does after it.`;
+    if (pastFight) actions += `\nFIGHT TIME: the fight that ended since the last reply (already shown, no recap) took ${pastFight} min, already booked by the engine: report no time for that fight; report a time only for what Alaric does after it.`;
     const granted = engineGrantGroups(engineGrants(state, untold));
     const tradeIds = new Set(traded.grants.map((g) => g.id));
     const since = [untold.some((g) => !tradeIds.has(g.id)) && 'IN A FIGHT END', tradeIds.size && 'IN A LOCAL TRADE'].filter(Boolean).join(' OR ');

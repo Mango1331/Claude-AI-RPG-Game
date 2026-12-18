@@ -4,6 +4,15 @@
 
 ## Stand 18.12.2026
 
+**A0 .311 · [Integration und Abnahme](recherche/AVERETH_TESTARCHITEKTUR_2/06_INTEGRATION_311.md) · [`5beeb9e7`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/5beeb9e77a235e91e4f35de2025a620cbb541d66)**. Korrekturen aus den Naturtests nach [GPT-GO](testrun_10b/openrouter-20261218-naturtest-307k/GPT_GEGENREVIEW.md):
+- G1: Gildenarbeit wird nach Aufgabe vergütet.
+- G2: Annäherung vor dem Kampf über das HUD.
+- G4: Fortsetzen nach lokalen Kampfrunden.
+- N1: Die Person eines Bring-Auftrags erhält keinen Anteil.
+- N2: Das Siegfenster gibt die Kampffiguren frei.
+
+Release 1.067/1.067 in 161 Dateien ohne Testausnahmen; gezielte ST-Browserprüfung N2 OK. Verträge wie .310. [Naturtest .307k](testrun_10b/openrouter-20261218-naturtest-307k/ABSCHLUSSBERICHT.md) archiviert. Persönliche Installation unverändert.
+
 **A0 .310 · [Referenzabnahme](recherche/AVERETH_TESTARCHITEKTUR_2/05_REFERENZ_310.md) · [`0c52c0c0`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0c52c0c032078b13340b2e66095c244022a2b3fb)**. Release 1.055/1.055, isolierte ST-Kampagne 80/80. Keine Testausnahmen. Scarp Hold und Gildenweg berücksichtigen die tatsächlichen Reisezeiten. Das isolierte Profil startet mit dem lokalen Mock. Spielregeln und Verträge wie in .309.
 
 **.309 · [Ausrüstung I + II](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/11_UMSETZUNG_309.md) · [`5aa71dff9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/5aa71dff9e4195503dcd6957732559197592dde0)**. F/E mit 14 Varianten, einmaliger zusätzlicher Fundchance von 20 %, zwei garantierten Einzelstücken, Vergleich und Inspektion (ENT-516). Release 1.051/1.053 mit den beiden registrierten Altfällen. Isolierte ST-Abnahme 78/79. Der Nutzer akzeptierte den Horde-Hostfehler für diesen Commit als Ausnahme. Erweiterungsordner ersetzen und neu laden. Keine neuen Modellverträge.
@@ -19,7 +28,7 @@ Release nach Testarchitektur 2.0 bestanden mit 1.041/1.043, ausschließlich die 
 **Grundlage auf A0**
 
 - [Atlas IV .306 `2a3df80a`](recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/INTEGRATION_306.md) vereint Karte, Ortsbuch und Reiseplanung. Öffentliche Adressen werden beim Stadtbesuch bekannt.
-- [Testarchitektur 2.0](recherche/AVERETH_TESTARCHITEKTUR_2/README.md) mit aktuell 157 Dateien, `test:quick` und `test:release`. Spielprüfung über `npm run campaign`. Replay-Korpus und Goldreferenz sind archiviert.
+- [Testarchitektur 2.0](recherche/AVERETH_TESTARCHITEKTUR_2/README.md) mit aktuell 161 Dateien, `test:quick` und `test:release`. Spielprüfung über `npm run campaign`. Replay-Korpus und Goldreferenz sind archiviert.
 - [Handel Stufe 3 .304 `a4b83ba0`](recherche/AVERETH_HANDELSARCHITEKTUR/16_UMSETZUNG_STUFE_3.md) und [Stufen 0–2 `e9929a83`](recherche/AVERETH_HANDELSARCHITEKTUR/12_UMSETZUNG_STUFEN_0_2.md): eine Kasse, bindender Engine-Preis und ein gemeinsames Angebotsbuch (ENT-504–507).
 - [Kampfregie .303 `91cd56d1`](recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/13_INTEGRATION_303.md) mit dem Standard `adaptive` (ENT-499–503).
 - Streaming und Erinnerungsfilter .302. GLM-5.3-Flash `low` bleibt für alle Rollen Standard.
@@ -30,9 +39,9 @@ Release nach Testarchitektur 2.0 bestanden mit 1.041/1.043, ausschließlich die 
 | Zweck | Stand |
 |---|---|
 | Dokumentation und Originale | `main`. Produktcode liegt nur auf Branches. |
-| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .310 `0c52c0c0` |
-| Aktive Verträge | Engine `4.3.0-c.6.6.310` (`CONTRACT_SINCE` .305) · Planner `plan-c2.0-book` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.3-atlas` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
-| Experimentreferenzen (nicht mergen) | Nachtfalter `31e058153` (in .308) · Rendering `aee56611a` (in .307) · Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `68210881` (Plan, Labor `0d3af7fb`) · Kontext `c1a49aee` |
+| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .311 `5beeb9e7` |
+| Aktive Verträge | Engine `4.3.0-c.6.6.311` (`CONTRACT_SINCE` .305) · Planner `plan-c2.0-book` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.3-atlas` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
+| Experimentreferenzen (nicht mergen) | Naturtest-Korrekturen `ce45d067` (in .311) · Nachtfalter `31e058153` (in .308) · Rendering `aee56611a` (in .307) · Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `68210881` (Plan, Labor `0d3af7fb`) · Kontext `c1a49aee` |
 
 Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekannt.
 
@@ -54,7 +63,7 @@ Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekan
 
 ## Letzter persönlicher Usertest
 
-[User35](testrun_10b/user-20261217-141700-305/REVIEW.md) · .305, Ashbridge/Mage bis M66 · [Manifest](testrun_10b/user-20261217-141700-305/MANIFEST.md). Keine Änderung am F-/E-Balancing und keine zusätzliche Dungeonwarnung. Short Commentary außerhalb von Kämpfen (U35-10) bleibt eine Idee. Separat archiviert ist der [Naturtest .305](testrun_10b/openrouter-20261217-naturtest-305/ABSCHLUSSBERICHT.md). [Frühere Tests](testrun_10b/README.md).
+[User35](testrun_10b/user-20261217-141700-305/REVIEW.md) · .305, Ashbridge/Mage bis M66 · [Manifest](testrun_10b/user-20261217-141700-305/MANIFEST.md). Keine Änderung am F-/E-Balancing und keine zusätzliche Dungeonwarnung. Short Commentary außerhalb von Kämpfen (U35-10) bleibt eine Idee. Separat archiviert ist der [Naturtest .305](testrun_10b/openrouter-20261217-naturtest-305/ABSCHLUSSBERICHT.md). Der [Naturtest .307k](testrun_10b/openrouter-20261218-naturtest-307k/ABSCHLUSSBERICHT.md) bestätigte G1/G2/G4. Seine Restbefunde N3–N10 bleiben beobachtet, die Bootsüberfahrt folgt mit den Verkehrsmitteln. [Frühere Tests](testrun_10b/README.md).
 
 ## Quellen
 

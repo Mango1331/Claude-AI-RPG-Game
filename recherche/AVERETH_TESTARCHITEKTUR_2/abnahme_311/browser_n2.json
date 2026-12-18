@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "n2Victory": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "details": {
+    "version": "4.3.0-c.6.6.311",
+    "present": {
+      "Alaric": "pc",
+      "mon.cr_slime_foam_bellvale_1": "mon.cr_slime_foam_bellvale_1",
+      "mon.cr_slime_foam_bellvale_2": "mon.cr_slime_foam_bellvale_2",
+      "mon.cr_slime_foam_bellvale_3": "mon.cr_slime_foam_bellvale_3"
+    },
+    "plan": "Entwurf Flame Lance  ·  16 MP  ·  Reichweite LONG  ·  MEDIUM · River Slime A",
+    "plateOnBoard": 1,
+    "geo": {
+      "fighting": true,
+      "plateText": "× Sieg +60 XP F-Rank River Slime Gel Flame LanceP10 → 18/75 PP",
+      "centreUnderPlate": true,
+      "centreHitsFigure": true,
+      "closeLive": true,
+      "figure": [
+        544,
+        258,
+        257,
+        436
+      ],
+      "plate": [
+        275,
+        339,
+        680,
+        270
+      ]
+    },
+    "clickMs": 231,
+    "plateAfter": 0,
+    "pressed": "true",
+    "draft": "Entwurf Figur oder Fähigkeit wählen"
+  },
+  "pageErrors": [],
+  "calls": [
+    {
+      "purpose": "comment",
+      "finished": true,
+      "durationMs": 1
+    }
+  ]
+}

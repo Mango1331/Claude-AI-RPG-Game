@@ -2,7 +2,7 @@
 
 **Phase II-B · [UI-orientierter Naturtest .298](openrouter-20261216-ui-naturtest/ABSCHLUSSBERICHT.md)** · 146 bestätigte Eingaben, [Originale und Replaygrenzen](openrouter-20261216-ui-naturtest/README.md), [Testabdeckung](openrouter-20261216-ui-naturtest/TESTABDECKUNG.md). Keine neue Sollreferenz.
 
-**Naturtest .307-Korrekturkandidat `ac125e47` (18.12.2026).** [Abschlussbericht](openrouter-20261218-naturtest-307k/ABSCHLUSSBERICHT.md) · [Befunde](openrouter-20261218-naturtest-307k/BEFUNDE.md) · [Originale](openrouter-20261218-naturtest-307k/README.md). G1/G2/G4 bestätigt, 186 Eingaben, 0,18 USD. Keine Integration auf A0.
+**Naturtest .307-Korrekturkandidat `ac125e47` (18.12.2026).** [Abschlussbericht](openrouter-20261218-naturtest-307k/ABSCHLUSSBERICHT.md) · [Befunde](openrouter-20261218-naturtest-307k/BEFUNDE.md) · [Originale](openrouter-20261218-naturtest-307k/README.md). G1/G2/G4 bestätigt, 186 Eingaben, 0,18 USD. [GPT-Gegenreview](openrouter-20261218-naturtest-307k/GPT_GEGENREVIEW.md). Mit N1/N2 integriert in [A0 .311](../recherche/AVERETH_TESTARCHITEKTUR_2/06_INTEGRATION_311.md).
 
 **User35 · persönliche Spielprobe .305 in Ashbridge und Mossback.** [GPT-Review](user-20261217-141700-305/REVIEW.md) · [Quellenmanifest](user-20261217-141700-305/MANIFEST.md) · [U35-04 bis 09 auf A0 .307](../recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md).
 

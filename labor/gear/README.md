@@ -1,5 +1,9 @@
 # Avereth · Labor für Ausrüstungsforschung
 
+**18.12.2026 · [Fachplan I + II auf Basis von A0 .308](09_FACHPLAN.md) · [Prüfauftrag an GPT](10_GPT_GEGENREVIEW_AUFTRAG.md)**
+
+Nur die Dokumentation wurde fortgeführt. Das ursprüngliche Labor und seine Ergebnisse bleiben auf dem früheren Stand.
+
 Experiment auf A0 .302 bei `8a79798bb7c0203bcf61bc8af0b1c000827ff5e0`. Ausschließlich Entwürfe. Der Spielcode bleibt unverändert. Kein LLM, keine Installation und kein Zugriff auf Chats. Die [veröffentlichte Sichtung und die Berichte](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/main/recherche/AVERETH_AUSRUESTUNGSFORSCHUNG) liegen auf main.
 
 ## Bedienproben

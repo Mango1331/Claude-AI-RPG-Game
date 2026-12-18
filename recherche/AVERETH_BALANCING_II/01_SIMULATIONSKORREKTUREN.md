@@ -188,8 +188,8 @@ Zur Lesart:
 - Ein Angebot kann über mehrere Tage gesehen und erst später angenommen werden, nachdem der PC aufgestiegen ist. Daher übersteigt „gewählt“ bei +3 bis +5 die Zahl der Angebote.
 
 **Gesichert:**
-- Ein Drittel der Jagdangebote (220 von 796) liegt sechs oder mehr Level über dem PC.
-- Die Strategie nimmt davon ein Drittel an.
+- Gut ein Viertel der Jagdangebote (220 von 796, 27,6 %) liegt sechs oder mehr Level über dem PC. *(Präzisiert nach dem Gegenreview; vorher „ein Drittel“.)*
+- 77 gewählte Versuche lagen so hoch. Angebote beim ersten Sehen und Wahl auf späterer Stufe sind verschiedene Grundgesamtheiten; eine Annahmequote lässt sich daraus nicht bilden.
 - Alle acht Gildentode stammen aus genau diesen Aufträgen.
 - Das Brett streut also weit. Die Gefahr entsteht durch die Wahl, nicht durch das Angebot an sich.
 
@@ -288,7 +288,7 @@ Unverändert in allen Spalten:
   - Evolution und F-Spitzenausrüstung machen aus „3 Goblins auf L15/18 = 100 % Verlust“ eine sichere Begegnung.
   - Proficiency 2 ändert nichts: Sie senkt nur Kosten, und STA/MP binden nicht.
 - **Unverändert schwer bleiben auf E:**
-  - zwei Banditen mit Signatur für den Krieger (65–74 % Tod);
+  - zwei Banditen mit Signatur für den Krieger (65–74 % Tod). *Präzisiert: Diese Reihe lief mit abgelehnter eigener Eröffnung und Ersatzaktion (BAL-II-03). Mit der Gegnereröffnung der übrigen Reihen und korrigierter Trankbewertung: 39–40 % Tod mit Evolution und Ausrüstung, 58–66 % ohne. Drei Goblins mit Evolution und Laufbahnausrüstung: 100 % statt 62 % Sieg.*
   - die Oger-Elite für den Magier;
   - der Oger allein für Nahkämpfer, der stets zur Flucht führt.
 - Die Aussagen von Runde I zu E-Gruppen sind deshalb als „E-Neuling ohne Entwicklung“ zu lesen, nicht als E-Normalfall.

@@ -122,7 +122,7 @@ Nach Stufe des PC beim Kampf, Tode/Kämpfe:
 | B | 32/730 | 20/879 | 5/851 |
 
 **Gelesen:**
-- **Banditen auf der Straße sind die größte Todesursache** im Produkt: 30 von 54. Jeder Straßentod ist ein Banditentod.
+- **Banditen auf der Straße sind die größte Todesursache** im Produkt: 30 von 54. Jeder Straßentod ist ein Banditentod. *Präzisiert nach dem Gegenreview (BAL-II-01): 21 dieser 30 Tode fallen auf Wegen zu Laborersatzaufträgen; auf echten Gildenjagden sterben 18 am Jagdort und 9 auf der Straße.*
 - `sig_bandit` und `road_region` greifen dieselbe Ursache von zwei Seiten an: die Signatur auf L5–9 und überlegene Banditen gegen frühe PCs. A halbiert die Banditentode (30 → 17).
 - Am Jagdort ändert A wenig (24 → 20). Hier töten Goblingruppen, gegen die keiner der Hebel wirkt.
 - Ab L10 ist die Laufbahn praktisch sicher (unter 1 % je Kampf). Das Risiko liegt in F.

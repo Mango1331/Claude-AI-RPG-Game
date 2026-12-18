@@ -82,13 +82,13 @@ Nach Situation, alle Klassen und Level gepoolt:
 
 - In 58 320 Kämpfen ändert sich kein einziges Ergebnis. Es sinkt nur der STA-Verbrauch, um 1–1,6 je Kampf.
 - In den Ketten (`d5_chain`) ändert sich ebenfalls nichts. Der Schurke endet nach fünf Kämpfen mit 22 STA, der Krieger mit 36–38.
-- **Gesichert:** STA bindet weder im Einzelkampf noch in Ketten ohne Rast. HP bindet lange vorher.
+- **Gesichert:** STA bindet weder im Einzelkampf noch in Ketten ohne Rast. HP bindet lange vorher. *Präzisiert nach dem Gegenreview: Das gilt für die gemessenen Fälle. Vereinzelt endet der Krieger auf L3 in Goblinketten mit 0 STA.*
 - **Präzisierung zum Review:** Dass kein Engpass gemessen wird, ist kein Beweis, dass Ressourcen in langen Kämpfen irrelevant sind. In den gemessenen Einzelkämpfen und Ketten bis 5 Kämpfe entscheiden sie nur nichts.
 - Der Hebel ist harmlos und nimmt einem Spieler die Sorge, mit dem Grundangriff „leerzulaufen“. Für das Balancing wirkt er nicht.
 
 ### Trank als Nebenaktion
 
-- Der wirksamste Trankhebel. Er senkt den Tod je Klasse um 0,8–1,7 Punkte, wandelt 34–90 Niederlagen in Siege und schafft fast keinen neuen Tod (1 Paar).
+- Der wirksamste Trankhebel. Er senkt den Tod je Klasse um 0,8–1,7 Punkte, wandelt 34–90 Niederlagen in Siege und schafft fast keinen neuen Tod (1 Paar). *Präzisiert nach dem Gegenreview (BAL-II-02): Die Spielerpolitik rechnete den Trank auch als Nebenaktion mit einem verlorenen Zug. Korrigiert steigt die Siegquote der Kampfmatrix unter diesem Hebel von 52,8 % (Produkt) auf 64,2 % statt auf 55,7 %.*
 - Am stärksten wirkt er gegen den überlegenen Geist und gegen den einzelnen Banditen, also überall dort, wo ein Zug zählt.
 - Gegen Elite (`d3_elite`, gleichstufig, zwei Tränke, L5/12/18 gepoolt) sinkt der Tod von 3,7 % auf 1,0 %, der Verlust von 39 % auf 29 %. Ein Elitegegner wird so ein lösbares Duell.
 - Das Muster ist im Trace zu sehen: „Trank + Flammenlanze“ in einem Zug macht aus einem Tod einen Sieg mit 18 HP.

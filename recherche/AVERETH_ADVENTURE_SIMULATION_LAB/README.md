@@ -13,6 +13,8 @@ Eine gemeinsame, mechanische Simulationsengine für Kampf, Reise, Wirtschaft, Qu
 | [05 Wirtschaft](05_WIRTSCHAFT.md) | Etappe 4: `career()` auf dem Zustand: Handel über den HUD-Weg des Produkts, Auftragsbrett, Lohn und Teilung, Tod und Rücksprung, Strategien; Schnellmodus |
 | [06 Progression](06_PROGRESSION.md) | Etappe 5: Entwicklung zwischen den Kämpfen mit den Schritten der Engine, Klassenevolution, Ausrüstungseffekte, Build-Vergleich bei gleichem Budget, Ward gegen Angriff (Klassen-Fachplan §1) |
 | [07 Abenteuer](07_ABENTEUER.md) | Etappe 6: `adventure()`: Gildenweg des Produkts (Registrierung, Tagesbrett, Annahme, Jagdzählung, Abgabe, Beförderung), Einkauf, Reise, Kampf, Erholung, Aufstieg in einer Schleife; Zustandsprüfungen nach jedem Schritt |
+| [08 Reihen](08_REIHEN.md) | Etappe 7: F → E mit Kaufstrategien, Risiko, Gruppen und Klassen; vorsichtig gegen riskant mit Rücksprung und dauerhaftem Tod; Geister als Todesursache der Nahkämpfer |
+| [09 Abschlussbericht](09_ABSCHLUSSBERICHT.md) | Funktionsumfang, Bedienung, Grenzen, Empfehlungen B1–B13 für die erste Balancingrunde, Fragen an die GPT-Gegenreview |
 
 ## Etappenstand
 
@@ -25,7 +27,7 @@ Eine gemeinsame, mechanische Simulationsengine für Kampf, Reise, Wirtschaft, Qu
 | 4 | Wirtschaftssimulation (W1) | abgeschlossen, Werkzeugtest 6/6, Gesamttest 31/31 | `d9422b83`, nachgerechnet `8efc87aa` |
 | 5 | Klassen, Fähigkeiten, Progression | abgeschlossen, Werkzeugtest 7/7, Gesamttest 38/38 | `a7b0d58f` |
 | 6 | Gemeinsame Abenteuersimulation | abgeschlossen, Werkzeugtest 5/5, Gesamttest 43/43 | `4b5db15e` |
-| 7 | Funktionsnachweis, Abschlussbericht | offen | – |
+| 7 | Funktionsnachweis, Abschlussbericht | abgeschlossen, Werkzeugtest 6/6, Gesamttest 44/44; zur GPT-Gegenreview | `7d8e92ce`, `3051499f` |
 
 ## Fortsetzen nach einer Unterbrechung
 

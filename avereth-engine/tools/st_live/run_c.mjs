@@ -336,7 +336,15 @@ scenario: try {
         SillyTavern.getContext().saveSettingsDebounced();
     }, settings.oai_settings.custom_url);
     await page.waitForLoadState('networkidle');
-    await page.evaluate(() => { if (SillyTavern.getContext().onlineStatus === 'no_connection') $('#api_button_openai').trigger('click'); });
+    // ST marks Custom as connected before its status fetch completes. Applying the preset
+    // cancels that fetch on a fresh profile. Wait for the actual response before changing presets.
+    if (await page.evaluate(() => SillyTavern.getContext().onlineStatus === 'no_connection')) {
+        const [status] = await Promise.all([
+            page.waitForResponse(r => r.request().method() === 'POST' && new URL(r.url()).pathname === '/api/backends/chat-completions/status'),
+            page.evaluate(() => { $('#api_button_openai').trigger('click'); }),
+        ]);
+        if (!status.ok() || await status.finished()) throw new Error(`Mock connection status failed (HTTP ${status.status()})`);
+    }
     await page.waitForFunction(() => SillyTavern.getContext().onlineStatus && SillyTavern.getContext().onlineStatus !== 'no_connection', null, { timeout: 30000 });
     await page.waitForLoadState('networkidle');
     await page.evaluate((name) => {

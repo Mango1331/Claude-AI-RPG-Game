@@ -68,7 +68,8 @@ export function roadEvidence(s,plan){
         const exposure=ways[type]?.exposure??1;
         const danger=exposure*(.55+.25*risk)*(native?.regional?1:native?1.25:.75);
         // Private inputs for family selection. Never spread these into auth.
-        return {type,at,danger,row,land,profiles,modifier:Math.round(3*(exposure-1)+1.5*(risk-2)),
+        const same = row && row.realm===atlasPlaces.get(land)?.realm;
+        return {type,at,danger,row:same ? row : null,land,profiles:same ? profiles : [],modifier:Math.round(3*(exposure-1)+1.5*(risk-2)),
             species:at && native?.species};
     };
 }

@@ -1,10 +1,10 @@
 // Specialise an *open* PULSE window. No rolling for exposure, no clock,
 // no entity creation and no writes to either the campaign or the atlas.
-import {atlasPlaces, fixedAddress, navigationAddress, surroundings} from './geography.js';
+import {parentOf, fixedAddress, navigationAddress, surroundings} from './geography.js';
 import {realmOf, settlementOf} from './domain.js';
 import {settlementSize} from './settlement.js';
 import {habitatOf, populationOf, populationsOf} from './population.js';
-import {cultures, families, lands} from './pulse_families.js';
+import {cultures, families, lands, landmarks} from './pulse_families.js';
 
 const byId = new Map(families.map(f => [f.id, f]));
 const terrains = {h:'mountain',r:'mountain',p:'forest',w:'forest',a:'farm',e:'farm',u:'grass',
@@ -23,8 +23,9 @@ function setting(s,content,d,road) {
     const at = road ? road.at : d.at;
     const area = !town && habitatOf(s,at);
     const row = road ? road.row : navigationAddress(s,area || at) || surroundings(s,at);
-    const land = road?.land || fixedAddress(s,realmOf(s,d.at) || row?.realm)?.id;
+    const land = road?.land || parentOf(row,'realm')?.id || fixedAddress(s,realmOf(s,d.at))?.id;
     const tags = new Set([d.phase]);
+    const terrain = road && !at ? {forest:'forest',pass:'mountain'}[road.type] : terrains[row?.biome];
     if (town) {
         const size = settlementSize(s,content,town);
         const sub = s.places[town].sub;
@@ -35,14 +36,14 @@ function setting(s,content,d,road) {
         tags.add(way);
         if (['forest','pass','overland'].includes(way)) tags.add('trail');
         if (way === 'pass') tags.add('mountain');
-        if (terrains[row?.biome]) tags.add(terrains[row.biome]);
+        if (terrain) tags.add(terrain);
     }
     const inside = d.frame === 'inside' || d.safety === 'safe';
     if (inside) tags.add('inside');
     else if (!town) tags.add('outdoors');
     const pops = inside || town ? [] : road?.profiles ?? populationsOf(s,area);
     if (pops.length >= 3 || row?.risk >= 4) tags.add('dense');
-    return {land,tags,pops,hidden:!!road && !at};
+    return {land,tags,pops,hidden:!!road && !at,terrain:!inside && !town && terrain};
 }
 
 function traits(content,p) {
@@ -89,12 +90,14 @@ export function regionalEncounter(s,content,d,{road,recent,draw}) {
     // weather, a disturbance or a sound already has its binding cause.
     if (d.forced && d.kind === 'danger') return;
     if (d.exposure === 'pause' && ['obstacle','trouble','strange'].includes(d.kind)) return;
-    const {land,tags,pops,hidden} = setting(s,content,d,road);
+    const {land,tags,pops,hidden,terrain} = setting(s,content,d,road);
     const region = lands[land];
     const weights = [cultures[region?.culture],region?.weights,...[...tags].map(t=>zones[t])];
     const sources = pops.map((p,i)=>({...p,local:i===0,traits:traits(content,p)}));
     const eligible = f => sources.filter(p=>p.traits.includes(f.needs) && (f.needs!=='sign' || p.key));
     const options = families.filter(f=>f.kind===d.kind && (!f.local || region?.[f.local])
+        && (!f.terrain || landmarks[terrain])
+        && (!f.outside || !tags.has('inside'))
         && (!f.cue || f.cue===(d.cue || 'footing'))
         && (!f.only || f.only.split(' ').some(t=>tags.has(t)))
         && (!f.needs || eligible(f).length));
@@ -105,6 +108,8 @@ export function regionalEncounter(s,content,d,{road,recent,draw}) {
     const common = options.filter(f=>!f.rare);
     const weight = f => {
         let w = weights.reduce((n,row)=>n*(row?.[f.tag] ?? 1),1);
+        if (f.terrain || f.only) w *= 2;
+        if (f.local) w *= 1.5;
         // A danger near a documented population is often territorial, even
         // on a busy road. Trade volume is not a measure of armed robbery.
         if (d.kind==='danger' && f.npc) w = Math.min(1,w);
@@ -113,11 +118,11 @@ export function regionalEncounter(s,content,d,{road,recent,draw}) {
         return w;
     };
     const f = special || pick(common,weight,unit(draw,'family'));
-    const variants = f.local ? region[f.local] : f.variants;
+    const variants = f.terrain ? landmarks[terrain] : f.local ? region[f.local] : f.variants;
     const group = cast(content,f,eligible(f),hidden,draw);
     const tone = d.kind==='danger' ? 'hostile' : f.neutral ? 'neutral' : 'peaceful';
     return {land:land || 'other', family:f.id, variant:draw('variant',variants.length),tone,
-        ...(group ? {group} : {})};
+        ...(f.terrain ? {terrain} : {}), ...(group ? {group} : {})};
 }
 
 // Expose only what the storyteller may use. All private selection inputs
@@ -132,9 +137,11 @@ export function visibleEncounter(e) {
 
 export function encounterCue(d,talk) {
     const e = d.encounter, f = byId.get(e.family);
-    const situation = (f.local ? lands[e.land][f.local] : f.variants)[e.variant];
+    const situation = (f.terrain ? landmarks[e.terrain] : f.local ? lands[e.land][f.local] : f.variants)[e.variant];
     const g = e.group;
-    const cast = !g ? '' : f.needs==='sign' ? 'Signs only of '+g.species+(g.sign?' ('+g.sign+')':'')+'. '
+    const local = lands[e.land]?.culture === 'monster' && !g && ['meeting','life','trouble'].includes(d.kind)
+        ? 'Local monster folk. ' : '';
+    const cast = !g ? local : f.needs==='sign' ? 'Signs only of '+g.species+(g.sign?' ('+g.sign+')':'')+'. '
         : 'Group of '+g.count+' ('+(g.npc || g.species || 'local creatures')+'). ';
     const choice = d.kind==='danger' ? 'Show numbers and intent, never stats. Leave room to avoid, negotiate or fight.'
         : d.halt ? 'Leave the detour or retreat to him.' : d.passing ? 'Pass by. Any follow-up is his later choice.'
@@ -147,12 +154,15 @@ export const glimpse = e => byId.get(e.family)?.glimpse;
 
 // Only spontaneous new attackers. The existing envelope still owns prior
 // opponents, sought targets, action consent, concealment and opening combat.
-export function fitsDanger(s,e,actor,admitted) {
+export function fitsDanger(s,content,e,actor,admitted) {
     const g = e?.group;
     if (!g) return true;
     if (!admitted.has(actor.id) && admitted.size >= g.count) return false;
     if (g.npc) return actor.kind === 'npc' && actor.template === g.npc;
     if (actor.kind !== 'creature') return false;
-    if (g.anonymous) return true;
+    if (g.anonymous) {
+        const needs = byId.get(e.family)?.needs;
+        return traits(content,{anchor:actor.anchor || actor.profile?.anchor}).includes(needs);
+    }
     return populationOf(s,actor)?.key === g.population;
 }

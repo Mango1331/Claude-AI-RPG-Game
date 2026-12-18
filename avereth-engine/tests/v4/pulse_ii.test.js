@@ -121,3 +121,76 @@ test('PULSE II · a natural opening authorizes at most the selected local group,
     assert.ok(extra.rejected.some(r=>r.rule==='pulse'));
     assert.equal(Object.values(extra.after.encounter.combatants).filter(x=>x.side==='hostile').length,1);
 });
+
+import {families,lands,cultures} from '../../src/v4/pulse_families.js';
+import {regionalEncounter,visibleEncounter} from '../../src/v4/pulse_encounter.js';
+import {populationByKey} from '../../src/v4/population.js';
+import {roadWindows} from '../../src/v4/road_exposure.js';
+import {parentOf} from '../../src/v4/geography.js';
+
+// Condition on an open kind to probe weights independently of exposure.
+// Use keyed road draws, never a statistical threshold based on Math.random.
+function sample(s,at,kind,seed,{frame='wild',phase='day',road,recent=[]}={}) {
+    const {draw,roll}=roadWindows(seed,539,46).next().value;
+    const d={frame,phase,at,kind,roll,open:true,exposure:road?'travel':'scene'};
+    d.encounter=regionalEncounter(s,c,d,{draw,recent,road});
+    return d;
+}
+test('PULSE II · every atlas district uses its own land, habitats, group bounds and legal cues',async()=>{
+    const s=await atlas(), kinds=new Set(), zones=new Set();
+    assert.equal(new Set(families.map(f=>f.id)).size,families.length);
+    assert.equal(new Set(Object.values(lands).map(l=>l.culture)).size,4);
+    for(const l of Object.values(lands)) assert.ok(cultures[l.culture]);
+    let wild=0,settled=0,sightings=0;
+    for (const [at,row] of atlasPlaces) {
+        const outdoor=row.type==='wild';
+        if (!outdoor && row.kind!=='settlement') continue;
+        if (outdoor) {wild++; zones.add(row.biome);} else settled++;
+        const frame=outdoor?'wild':'street';
+        for(const kind of Object.keys(c.rules.pulse.kinds[frame])) for(const seed of [18,5,1,23,29,6,9,3]) {
+            const d=sample(s,at,kind,seed,{frame});
+            const e=d.encounter;
+            assert.equal(e.land,parentOf(row,'realm').id);
+            assert.ok(lands[e.land]);
+            kinds.add(e.family);
+            assert.equal(e.tone==='hostile',kind==='danger');
+            const line=eventCue({...d,encounter:visibleEncounter(e)});
+            assert.doesNotMatch(line,/undefined|NaN|\[object|#|levels|HP/);
+            if(!outdoor) assert.ok(!e.group && e.tone!=='hostile');
+            if(!e.group?.population)continue;
+            const p=populationByKey(s,e.group.population);
+            assert.equal(p.area,at);
+            assert.equal(p.species,e.group.species);
+            if(kind==='trace') {assert.ok(!e.group.count);continue;}
+            sightings++;
+            assert.equal(p.anchor,e.group.anchor);
+            assert.deepEqual(p.levels,e.group.levels);
+            assert.ok(e.group.count>=p.group[0] && e.group.count<=p.group[1]);
+            if (e.family==='migration') assert.ok(e.group.count>=2);
+        }
+    }
+    assert.deepEqual([wild,settled,zones.size],[392,107,15]);
+    assert.ok(sightings>100);
+    for(const key of ['sign','hunt','migration','standoff','parley','claim','custom','landmark']) assert.ok(kinds.has(key),key);
+});
+test('PULSE II · trade, solitude, night, habitat density and short memory alter composition only',async()=>{
+    const s=await atlas(), at='vale-09c';
+    const tags=new Map(families.map(f=>[f.id,f.tag]));
+    function count(type,phase='day',recent=[],risk=1) {
+        const row={...atlasPlaces.get(at),risk}, profiles=[populationByKey(s,'vale-09c#leaf wolf')];
+        const road={type,at,row,land:'vale',profiles};
+        const out={trade:0,fauna:0,salvage:0};
+        for(let i=1;i<=200;i++) {
+            const {family}=sample(s,at,'meeting',i,{road,frame:'travel',phase,recent}).encounter;
+            if(family==='salvage')out.salvage++;
+            if(tags.get(family) in out)out[tags.get(family)]++;
+        }
+        return out;
+    }
+    const highway=count('highway'), trail=count('trail');
+    assert.ok(highway.trade>2*trail.trade);
+    assert.ok(trail.fauna>highway.fauna);
+    assert.ok(highway.trade>count('highway','night').trade);
+    assert.ok(count('highway','day',[],4).fauna>highway.fauna);
+    assert.ok(count('highway','day',[{family:'salvage'}]).salvage < highway.salvage/2);
+});

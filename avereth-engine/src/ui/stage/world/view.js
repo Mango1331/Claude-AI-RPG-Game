@@ -7,6 +7,9 @@ import { itineraries } from './itinerary.js';
 import { atlasMarks } from '../atlas-marks.js';
 import { layout } from './layout.js';
 import { icon, emblem } from './icons.js';
+import { relief } from './relief.js';
+import { showStreet } from './street.js';
+import { printedRoad, followRoad } from './navigator.js';
 import { indexSheets, projectAtlas, bordering } from './projection.js';
 
 // Only requested on first open. Hold immutable geography and at most three
@@ -81,7 +84,7 @@ export function show(host, api, index) {
  function crumbs(){
    const path=chain(page),town=path.find(id=>db[id].landscape)
    const area=db[db[town]?.landscape]?.up
-   if(area && db[area])path.splice(path.indexOf(town),0,area)
+   if(area && db[area]&&!path.includes(area))path.splice(path.indexOf(town),0,area)
    return path
  }
  const routes=()=>flags.goals?jobs.map(j=>j.route).filter(r=>r?.land===page):[]
@@ -96,6 +99,27 @@ function label(id){
 const map=el('map'),board=el('board'),labels=el('labels')
 const colors=['#d9b469','#66bb9e','#bc7141','#64a3b8','#d08b88','#99b669','#ccc18d']
 let token=0,cached='',frame,view,z=1,cx=0,cy=0,painting=0
+let street,art,artPage,flight,shift
+const routesPlaying=new Map()
+function stopRoutes(){
+ for(const stop of routesPlaying.values())stop()
+ routesPlaying.clear()
+}
+// Only load a moving overview when the player opens this itinerary.
+root.addEventListener('toggle',event=>{
+ const details=event.target
+ if(!details.matches('.waylist'))return
+ routesPlaying.get(details)?.();routesPlaying.delete(details)
+ if(!details.open||!details.isConnected)return
+ const to=details.dataset.destination
+ const route=printedRoad(index,model,{from:model.here,to,route:itinerary(to)?.plan})
+ if(!route)return
+ const svg=details.querySelector('svg')
+ svg.removeAttribute('hidden')
+ routesPlaying.set(details,followRoad(svg,route,model,performance.now(),{
+   preview:true,still:api.motion!=='full'||matchMedia('(prefers-reduced-motion: reduce)').matches
+ }))
+},true)
 function bbox(o){
  const [x,y,w,h]=o.box||[0,0,1500,1100]
  const pad={realm:.05,scene:.27,wild:.29,ward:.23}[o.t]||0
@@ -103,7 +127,7 @@ function bbox(o){
 }
 function baseKey(id){
  const o=db[id]
- if(o.t==='world'||o.t==='realm')return id+'-'+mode
+ if(o.t==='world'||o.t==='realm')return id+'-'+(mode==='pol'?'pol':'geo')
  if(o.t==='wild')return o.up
  return o.t==='ward'?o.up:id
 }
@@ -143,10 +167,40 @@ function decorate(){
  // In der Stadt bleibt der angrenzende Häuserzug als abgedunkelter Kontext.
  const shade=o.t==='ward'?contour('M-3000 -3000h9000v9000h-9000Z'+o.d,'#071b24','#ffe2a1',2,'fill-rule="evenodd" fill-opacity=".72"'):''
  const surround=neighboringPlates(db,near)
- map.querySelector('#below').innerHTML=clip+halo
+ if(artPage!==page){art=null;artPage=page}
+ if(mode==='relief'&&!art)art=relief(model,page,frame)
+ const raised=mode==='relief'&&art
+ map.querySelector('#below').innerHTML=clip+halo+(raised?raised.depth:'')
+ const decor=map.querySelector('#landmarks')
+ if(decor.dataset.page!==(raised?page:'')){
+   decor.innerHTML=raised?raised.top:''
+   decor.dataset.page=raised?page:''
+ }
  map.querySelector('#above').innerHTML=shade+surround+'<g'+trim+'>'+line+boundaries+mark+'</g>'
 }
-async function paint(reset=true){
+// Descend from the selected point on the old sheet. When going up, look
+// up the sheet we left on its new parent, never mixing coordinate frames.
+function anchor(target,sheet){
+ if(!view||target===sheet)return
+ const key=project(target,sheet),p=db[key]?.p
+ if(!p||key===sheet||db[key].loose)return
+ const [x,y]=pixel(p)
+ return [Math.max(0,Math.min(x,view.W)),Math.max(0,Math.min(y,view.H))]
+}
+function stopFlight(){flight?.cancel();shift?.cancel()}
+function reveal(from){
+ stopFlight()
+ if(!from||vault||document.hidden||api.motion!=='full'||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const p=from.point||anchor(from.page,page)||[view.W/2,view.H/2]
+ const origin=p.map(v=>v+'px').join(' ')
+ const shade=el('unfold')
+ shade.style.setProperty('--focus',origin)
+ flight=shade.animate([{opacity:.95,transform:'scale(.16)'},{opacity:.66,offset:.32},{opacity:0,transform:'scale(1.4)'}],
+    {duration:485,easing:'cubic-bezier(.15,.55,.3,1)'})
+ shift=map.animate([{opacity:.52,transformOrigin:origin,transform:'scale('+(from.point ? .93 : 1.06)+')'},
+    {opacity:1,transformOrigin:origin,transform:'scale(1)'}],{duration:285,easing:'ease-out'})
+}
+async function paint(reset=true,from){
  const stamp=++token,key=baseKey(page)
  el('tip').hidden=true
  if(key!==cached){
@@ -169,19 +223,18 @@ async function paint(reset=true){
    const o=db[key]||db[page]
    let [x,y,w,h]=o.box||[0,0,1500,1100]
    if(o.t==='realm'){x-=w*.1;y-=h*.1;w*=1.2;h*=1.2}
-   map.innerHTML=`<g id="below"/><image id="drawing" preserveAspectRatio="none" x="${x}" y="${y}" width="${w}" height="${h}"/><g id="above"/>`
+   map.innerHTML=`<g id="below"/><image id="drawing" preserveAspectRatio="none" x="${x}" y="${y}" width="${w}" height="${h}"/><g id="landmarks"/><g id="above"/>`
    map.querySelector('#drawing').setAttribute('href',img.src)
    cached=key
  }
  if(stamp!==token)return
  frame=bbox(db[page])
- if(reset && api.motion!=='off' && !matchMedia('(prefers-reduced-motion:reduce)').matches)
-   map.animate([{opacity:.55},{opacity:1}],{duration:215})
  if(reset){z=1;cx=frame[0]+frame[2]/2;cy=frame[1]+frame[3]/2}
  decorate()
  board.classList.remove('busy')
  position()
  board.dataset.ready=page;board.dataset.mode=mode
+ if(reset&&view)reveal(from)
 }
 function position(){
  if(!frame||board.classList.contains('busy'))return
@@ -346,7 +399,7 @@ const button=(id,n)=>`<button data-id="${id}">${esc(n)}</button>`
 const state=(id,on)=>el(id).setAttribute('aria-pressed',String(!!on))
 function panel(){
  const o=db[page],world=page==='world',region=o.t==='realm'
- const views=region||world?[['geo','Geografisch','geo'],['pol','Politisch','pol']]:[]
+ const views=vault?[]:[['geo',region||world?'Geografisch':'Karte','geo'],...(region||world?[['pol','Politisch','pol']]:[]),['relief','Relief','town']]
  el('modes').innerHTML=views.map(([key,n,s])=>`<button aria-pressed="${mode===key}" data-mode="${key}">${icon(s)}${n}</button>`).join('')
  el('modes').hidden=!views.length
  el('crumbs').innerHTML=crumbs().map(id=>id===page?'<strong>'+esc(o.n)+'</strong>':button(id,db[id].n)+icon('next')).join('')
@@ -383,9 +436,11 @@ function waylist(place){
  const lines=items=>items.map(r=>`<div><span>${esc(r.title)}</span><b>${r.minutes} Min.</b></div>`).join('')
  const summary=paid?paid+' Min. zurückgelegt':rows.length===1?rows[0].title:rows.length+' Abschnitte'
  const other=comparison?`<p>Vergleich · defensivere Route · ${comparison.minutes} Min.</p>${lines(comparison.rows)}`:''
- return `<details class="waylist"><summary>${heading} · ${esc(summary)}</summary>${lines(rows)}${other}</details>`
+ return `<details class="waylist" data-destination="${esc(place)}"><summary>${heading} · ${esc(summary)}</summary><svg hidden role="img" aria-label="Wegvorschau ohne Reisebuchung" viewBox="0 0 240 148"></svg>${lines(rows)}${other}</details>`
 }
 function contents(){
+ stopRoutes()
+ street?.();street=null
  const read=el('book')
  if(tab==='routes')read.innerHTML=panelBook.routes(query())
  else if(query())read.innerHTML=panelBook.search(query())
@@ -393,6 +448,8 @@ function contents(){
  else if(tab==='history')read.innerHTML=panelBook.history()
  else if(tab==='quests')jobList()
  else list()
+ if(selected&&place&&model.links.get(place)===selected&&model.entries.has(place)&&!vault)
+    street=showStreet(read.querySelector('.detail'),db[selected],api)
  const sending=root.querySelector('button[data-travel]')
  el('confirm').hidden=!sending
  if(tab==='history')el('caption').textContent='Letzte Stationen · Punkte verbinden aufeinanderfolgende Besuche.'
@@ -478,7 +535,8 @@ function change(id,focus=null,keepTab=false,exact,remember=true){
  selected=focus&&known(focus)?focus:null
  place=next
  const reset=id!==page
- if(reset&&!(mode==='pol'&&['realm','world'].includes(db[id].t)))mode='geo'
+ const from=reset&&view?{page,point:anchor(selected||id,page)}:null
+ if(reset&&mode==='pol'&&!['realm','world'].includes(db[id].t))mode='geo'
  page=id
  near=bordering(model,page)
  if(!keepTab)tab='places'
@@ -498,7 +556,7 @@ function change(id,focus=null,keepTab=false,exact,remember=true){
  el('filter').hidden=!!vault
  panel()
  floorPlan(el('vault'),model,place)
- return paint(reset)
+ return paint(reset,from)
 }
 function choose(id,remember=true){
  const p=model.entries.get(id)
@@ -646,6 +704,7 @@ board.onwheel=e=>{
  })
 }
 board.onpointerdown=e=>{
+ stopFlight()
  if(vault||e.button||!view||board.classList.contains('busy'))return
  board.setPointerCapture(e.pointerId)
  drag={x:e.clientX,y:e.clientY,cx,cy,id:e.target.closest('[data-id]')?.dataset.id}
@@ -689,7 +748,7 @@ const restore=!request && saved?.here===model.here &&
    [saved.z,saved.cx,saved.cy].every(Number.isFinite) && saved.z>=1 && saved.z<=6
 if(restore){
  page=saved.page
- if(saved.mode==='pol'&&['realm','world'].includes(db[page].t))mode='pol'
+ if(saved.mode==='relief'||saved.mode==='pol'&&['realm','world'].includes(db[page].t))mode=saved.mode
  z=saved.z;cx=saved.cx;cy=saved.cy
  if(tabs.includes(saved.tab))tab=saved.tab
  const savedId=model.entries.has(saved.place)?saved.place:undefined
@@ -709,6 +768,7 @@ return ()=>{
     memory.atlas={...camera,tab,place,quiet:el('quiet').checked,revision:api.revision}
  }
  ++token
+ street?.();stopFlight();stopRoutes()
  resize.disconnect()
  stageClock.cancel(painting)
  stageClock.cancel(scroll)

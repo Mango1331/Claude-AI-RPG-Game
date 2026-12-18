@@ -43,6 +43,19 @@ main{flex:1;display:flex;min-height:0;gap:18px;padding:14px 20px 10px}
 #board.busy{cursor:wait}
 #map,#leaders,#labels,#ornament{position:absolute;inset:0;width:100%;height:100%}
 #map *{pointer-events:none}
+#board[data-mode=relief]{background:radial-gradient(ellipse at 63% 28%,#354e68,#161b34 70%,#100e20)}
+#board[data-mode=relief] #drawing{filter:saturate(1.34) brightness(.77) hue-rotate(7deg)}
+#board[data-mode=relief] .hit:not(.over){stroke:#ffe3a1;stroke-opacity:.77;stroke-width:1.35}
+#board[data-mode=relief] .sign{background:#12172aef}
+#board[data-mode=relief] .tag .word{text-shadow:0 1px 3px #030921,1px 0 4px #030921}
+#unfold{position:absolute;inset:0;pointer-events:none;opacity:0;transform-origin:var(--focus);background:radial-gradient(circle at var(--focus),#fff6b8bf,#f1b34d36 13%,transparent 34%,#f8cb7744 35%,transparent 36%)}
+#modes{flex-shrink:0}
+#modes button{padding-inline:8px}
+#book .ap-window{width:100%;display:block;position:relative;margin:8px 0;border-radius:46% 46% 5px 5px / 23% 23% 5px 5px;overflow:hidden;border:1px solid #deb879;background:#0b1528;box-shadow:0 0 0 2px #76482960}
+#book .ap-window canvas{display:block;width:100%;max-height:clamp(107px,25vh,214px);object-fit:cover;object-position:center 55%}
+#book .ap-window span{display:block;background:linear-gradient(transparent,#090c17 85%);position:absolute;inset:auto 0 0;padding:19px 8px 5px;color:#ffdc91;font-size:12px;letter-spacing:1px;text-align:center}
+#book button.ap-window:hover{border-color:#fff1b1;box-shadow:0 0 13px #d7995296}
+@media(max-width:1250px){#tools{gap:4px}#tools button:not(#expand){padding-inline:6px}#modes .icon{display:none}}
 #map .hit{pointer-events:all;cursor:pointer}
 #map .hit.over{fill:#fff4af;fill-opacity:.27;stroke:#fff1ad;stroke-width:2.2}
 #ornament,#leaders,#labels,#tip{pointer-events:none}
@@ -109,6 +122,7 @@ h1,h2,h3{font:normal 29px/1.12 var(--serif);color:#ffe7b3;margin:6px 0}
 .pair button{font-size:12px;color:var(--gold);border:1px solid var(--line);padding:6px 9px;border-radius:3px}
 .pair button:hover{background:#2b4a49}
 #book .empty{color:var(--dim);padding:12px 5px;line-height:1.55}
+.waylist svg{display:block;width:100%;margin:7px 0;border:1px solid #977658;border-radius:4px;background:#19374a}
 dialog{max-width:560px;padding:30px}
 dialog p{font-size:15px;line-height:1.55;margin-top:12px}
 dialog form{float:right}
@@ -231,7 +245,7 @@ aside{width:clamp(314px,24vw,375px)}
   </div>
   <div id="board" tabindex="0" aria-label="Karte. Mausrad oder Plus und Minus zum Zoomen, ziehen oder Pfeiltasten zum Verschieben.">
    <svg id="map" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" stroke-linecap="round" stroke-linejoin="round"></svg>
-   <svg id="leaders"></svg><div id="labels"></div>
+   <div id="unfold"></div><svg id="leaders"></svg><div id="labels"></div>
    <div id="vault" hidden></div><div id="loose"></div><div id="ornament"></div><div id="tip" hidden></div>
   </div>
   <footer><span id="level"></span><span id="caption" aria-live="polite"></span><button id="help">Hilfe</button></footer>

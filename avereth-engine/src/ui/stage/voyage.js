@@ -93,10 +93,13 @@ export function playTrail(host,api){
     root.innerHTML='<div class="avv-world"><canvas aria-hidden="true"></canvas>'+
         company.map(f=>'<div class="avv-friend" aria-hidden="true">'+rig(f)+'</div>').join('')+
         '<div class="avv-hero" aria-hidden="true">'+rig(actor)+'</div></div>'+
+        (dungeon||gate?'':'<div class="avv-lamp" aria-hidden="true"><i></i></div>')+
         '<header>'+compass()+'<div><small></small><strong></strong></div></header>'+
         '<footer><span role="status"></span><button type="button" class="avv-skip">Überspringen</button></footer>';
     const get=sel=>root.querySelector(sel);
     const hero=get('.avv-hero'),stage=get('.avv-world'),canvas=get('canvas');
+    const lamp=get('.avv-lamp');
+    if(lamp)lamp.hidden=plan.part==='day';
     const friends=Array.from(root.querySelectorAll('.avv-friend'));
     const caption=get('small'),target=get('strong'),status=get('[role=status]');
     caption.textContent=face(plan)+(plan.quiet?' · Schleichen':'');
@@ -146,6 +149,7 @@ export function playTrail(host,api){
     let w=root.clientWidth,h=root.clientHeight;
     function paint(){
         const offset=sway*Math.sin(elapsed*.50);
+        if(lamp&&!lamp.hidden)lamp.style.transform='rotate('+(.084*Math.sin(elapsed*3.1))+'rad)';
         hero.style.transform='translateX('+offset*w+'px)';
         if(w && h)draw(elapsed,w,h,center+offset,walked);
     }
@@ -171,6 +175,11 @@ export function playTrail(host,api){
         if(!running || finishing)return;
         finishing=true;
         root.dataset.result=result.status;
+        if(lamp&&result.status==='halt'){
+            lamp.hidden=false;
+            lamp.style.transform='none';
+            if(!reduced)lamp.animate([{transform:'rotate(-7deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-2deg)'},{transform:'none'}],{duration:790/pace,easing:'ease-out'});
+        }
         const success=result.status==='moved';
         caption.textContent=success?'Angekommen':result.status==='halt'?'Zwischenhalt':'Am selben Ort';
         target.textContent=result.location;

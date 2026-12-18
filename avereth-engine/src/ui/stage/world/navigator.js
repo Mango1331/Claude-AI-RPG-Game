@@ -70,7 +70,7 @@ function terrain(route,model){
         <g clip-path="url(#ap-area-${i})">${image(o.id,o.box)}</g>`).join('');
 }
 
-export function travelCamera(points,start=0,stopped=false){
+export function travelCamera(points,start=0,stopped=false,preview=false){
     const lens=[0];
     for(let i=1;i<points.length;i++)lens.push(lens[i-1]+delta(points[i-1],points[i]));
     const length=lens.at(-1);
@@ -86,10 +86,11 @@ export function travelCamera(points,start=0,stopped=false){
     const centre=[Math.min(...xs)+width/2,Math.min(...ys)+height/2];
     const overview=Math.min(160/width,78/height);
     return seconds=>{
-        const zoom=stopped?1:smooth(clamp((seconds-.25)/1.65));
+        const zoom=preview?0:stopped?1:smooth(clamp((seconds-.25)/1.65));
         // Slow the pan gracefully on long waits. The flag is never reached
         // by the clock. Only the existing voyage result can end the journey.
-        const t=stopped?start:mix(start,1,.94*(1-Math.exp(-Math.max(0,seconds-.48)/31)));
+        const t=stopped?start:preview?mix(start,1,smooth(clamp((seconds-.4)/7))):
+            mix(start,1,.94*(1-Math.exp(-Math.max(0,seconds-.48)/31)));
         const {pos,i}=at(t),next=at(t+.035).pos,prev=at(t-.035).pos;
         const angle=Math.atan2(next[1]-prev[1],next[0]-prev[0]);
         const scale=overview*Math.max(5.2,Math.min(18,2.4/overview))**zoom;
@@ -103,9 +104,9 @@ export function travelCamera(points,start=0,stopped=false){
     };
 }
 
-export function followRoad(svg,route,model,started){
+export function followRoad(svg,route,model,started,{preview=false,still=false}={}){
     const {points}=route;
-    const camera=travelCamera(points,route.start,route.stopped);
+    const camera=travelCamera(points,route.start,route.stopped,preview);
     const path='M'+points.join(' ');
     const colors={pass:'#714563',forest:'#33673e',trail:'#6f5426',country:'#945c39',highway:'#985323'};
     const strokes=route.sections?.map(({path,type})=>`<path d="M${path.join(' ')}" vector-effect="non-scaling-stroke" stroke="${colors[type]}" stroke-width="2" stroke-dasharray="${type==='trail'?'1 6':'3 6'}"/>`).join('');
@@ -114,32 +115,50 @@ export function followRoad(svg,route,model,started){
             <path d="${path}" vector-effect="non-scaling-stroke" stroke="#482913" stroke-width="8"/>
             <path d="${path}" vector-effect="non-scaling-stroke" stroke="#ffdfa1" stroke-width="5.2"/>
             ${strokes||`<path d="${path}" vector-effect="non-scaling-stroke" stroke="#985323" stroke-width="1.7" stroke-dasharray="3 6"/>`}
-            <path class="ap-wake" vector-effect="non-scaling-stroke" stroke="#2087ff" stroke-width="5"/>
+            <path class="ap-wake" vector-effect="non-scaling-stroke" stroke="#098a9d" stroke-width="4"/>
         </g></g>
+        <defs><radialGradient id="wayGlow"><stop stop-color="#fffddd"/><stop offset=".35" stop-color="#fec664" stop-opacity=".85"/><stop offset="1" stop-color="#f89225" stop-opacity="0"/></radialGradient></defs>
+        <g class="ap-nodes">${(route.sections||[]).slice(1).map(()=>'<path d="M0 -5L5 0L0 5L-5 0Z" fill="#ffdb80" stroke="#603530" stroke-width="1.5"/>').join('')}</g>
         <g class="ap-flag" stroke="#4e2617" stroke-width="2.3" stroke-linejoin="round">
             <path fill="#f36432" d="M0 0V-21L15 -15 0 -11Z"/><circle r="3" fill="#ffe1a0"/>
         </g>
         <g class="ap-arrow">
-            <circle r="21" fill="#128dff44" stroke="#77eaff" stroke-width="1"/>
-            <circle r="14" fill="#0956b6" stroke="#fff9da" stroke-width="2.5"/>
+            <circle r="27" fill="url(#wayGlow)"/>
+            <circle r="13" fill="#174051" stroke="#fff3ac" stroke-width="2.5"/>
             ${route.stopped?'<circle r="18" stroke="#ffcd75" stroke-width="3" fill="none"/><circle r="6" fill="#fff6d2"/>':'<path d="M11 0-7 -8-4 0-7 8Z" fill="#edfcff" stroke="#99dfff"/>'}
-        </g>`;
+        </g>${preview?'<rect x="3" y="126" width="100" height="19" fill="#10192be8" rx="3"/><text x="53" y="139" fill="#ffeca5" text-anchor="middle" font-size="10">Wegvorschau</text>':''}`;
     const land=svg.querySelector('.ap-land'),arrow=svg.querySelector('.ap-arrow');
     const wake=svg.querySelector('.ap-wake'),flag=svg.querySelector('.ap-flag');
     const end=points.at(-1);
-    let frame,last=-Infinity;
+    const nodes=svg.querySelectorAll('.ap-nodes path');
+    let frame,last=started,seconds=0,visible=true,observer,closed=false;
     function tick(now){
-        if(!svg.isConnected)return;
-        if(!route.stopped)frame=stageClock.request(tick);
-        if(!route.stopped && (now-last<32 || document.hidden))return;
+        if(closed||!visible||!svg.isConnected)return;
+        const moving=!route.stopped&&!still;
+        if(moving&&(!preview||seconds<7.5))frame=stageClock.request(tick);
+        if(moving && seconds>0 && now-last<32)return;
+        seconds+=Math.min(.1,Math.max(0,now-last)/1000);
         last=now;
-        const {scale,dx,dy,x,y,angle,i}=camera((now-started)/1000);
+        const {scale,dx,dy,x,y,angle,i}=camera(still?0:seconds);
         land.setAttribute('transform',`translate(${dx} ${dy}) scale(${scale})`);
         arrow.setAttribute('transform',`translate(${x} ${y}) rotate(${angle*180/Math.PI})`);
         flag.setAttribute('transform',`translate(${dx+end[0]*scale} ${dy+end[1]*scale})`);
+        nodes.forEach((node,j)=>{
+            const [a,b]=route.sections[j+1].path[0];
+            node.setAttribute('transform',`translate(${dx+a*scale} ${dy+b*scale})`);
+        });
         const through=points.slice(0,i);
         wake.setAttribute('d','M'+through.join(' ')+' '+[(x-dx)/scale,(y-dy)/scale]);
     }
     tick(performance.now());
-    return ()=>stageClock.cancel(frame);
+    if(!still&&!route.stopped){
+        observer=new IntersectionObserver(([entry])=>{
+            if(closed||visible===entry.isIntersecting)return;
+            visible=entry.isIntersecting;
+            stageClock.cancel(frame);
+            if(visible){last=performance.now();tick(last)}
+        });
+        observer.observe(svg);
+    }
+    return ()=>{closed=true;observer?.disconnect();stageClock.cancel(frame)};
 }

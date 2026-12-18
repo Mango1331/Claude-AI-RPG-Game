@@ -28,6 +28,6 @@ export function itineraries(state,content){
         const heading=plan.paid?'Weiter ab Halt':plan.legs[0]?.lo!=null?'Ab Haltepunkt':'Zu Fuß';
         const other=!state.scene.passage && plan.legs.some(l=>l.kind==='road') && sheltered(from,to);
         const alternative=other && other.legs.map(l=>l.index).join('/')!==plan.legs.map(l=>l.index).join('/');
-        return {heading,rows,paid:plan.paid,comparison:alternative?{minutes:other.minutes,rows:stretches(other)}:null};
+        return {heading,rows,plan,paid:plan.paid,comparison:alternative?{minutes:other.minutes,rows:stretches(other)}:null};
     };
 }

@@ -26,7 +26,8 @@ const paths={
  route:'M7 6q14-4 10 4T6 15q-4 4 10 4M7 6a2 2 0 1 0-4 0 2 2 0 1 0 4 0M21 19a2 2 0 1 0-4 0 2 2 0 1 0 4 0',
  talk:'M3 4h18v13H10l-5 4v-4H3zM7 9h10M7 13h7'
 }
-export function icon(name){return `<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]||paths.star}"/></svg>`}
+export const iconPath=name=>paths[name]||paths.star;
+export function icon(name){return `<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPath(name)}"/></svg>`}
 export function emblem(o){
  const byType={realm:'pol',scene:'geo',wild:'tree',city:o.art==='Herrschaftssitz'?'crown':'town',village:'hut',ward:'ward',D:'cave',R:'ruin',F:'tree',H:'hunt'}
  const service={'Unterkunft':'inn','Gilde':'town','Markt':'store','Ankauf':'trade','Jagdbedarf':'hunt','Magie':'star','Bibliothek':'book','Verwaltung':'crown','Wache':'town','Hafen':'route','Alchemie':'flask','Ausrüstung':'store','Versorgung':'store','Heilung':'heal','Kult':'shrine','Lehre':'book','Schmiede':'forge'}

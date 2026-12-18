@@ -8,6 +8,11 @@
     text-shadow:0 2px 6px #040b10;
 }
 .avv-world {background:#121f22}
+.avv-lamp{position:absolute;top:-2%;left:10%;height:44%;border-left:3px solid #291f25;transform-origin:top;pointer-events:none}
+.avv-lamp[hidden]{display:none}
+.avv-lamp i{position:absolute;bottom:0;transform:translate(-52%,58%);width:10cqh;height:14cqh;border:1cqh solid #361f25;border-radius:33% 33% 22% 22%;background:repeating-linear-gradient(90deg,transparent 0 29%,#60302a 30% 35%),radial-gradient(ellipse,#fffcd7,#ffcb4b 59%,#af351d);box-shadow:0 0 8cqh 1cqh #ff9922b5,0 0 1.8cqh #e88531,inset 0 0 1.5cqh #fffcc8}
+.avv-lamp i:before,.avv-lamp i:after{content:"";position:absolute;inset:-4cqh -2cqh auto;height:5cqh;clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);background:linear-gradient(90deg,#24162b,#966239,#170f24)}
+.avv-lamp i:after{inset:auto -1cqh -2cqh;transform:rotate(180deg);height:2.6cqh}
 .avv-world[hidden]{display:none}
 .avv-world::after {
     content:"";

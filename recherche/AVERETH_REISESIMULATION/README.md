@@ -2,6 +2,8 @@
 
 18.12.2026 · [Auftrag und Diskussion](00_DISKUSSION_USER_GPT.md) · [Umsetzungsfachplan](01_FACHPLAN.md) · [Offline-Labor](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/2f1fec63982f4047320772522a6c1be3c5838e57/avereth-engine/tools/sim/travel)
 
+**Nach dem Gegenreview** · [Stellungnahme und korrigierte Laborwerte](02_STELLUNGNAHME.md) · [Fachplan](01_FACHPLAN.md) · [Labor `6ebfb4ec`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/6ebfb4ec57726baa24eb5dbb75c67f5ad801ddf8/avereth-engine/tools/sim/travel). Der ursprüngliche Bericht und seine Prüfsumme beziehen sich auf `2f1fec63`. Für Tiere gilt im korrigierten Labor ein fester Referenzwert. Der Hirsch L8 benötigt damit 185 statt 195 Minuten. Für bezahlte Fahrten sieht der Fachplan die direkte Atlasbuchung vor.
+
 **Empfehlung für A0 .311** — Den Atlas behalten. Das gewählte Verkehrsmittel muss schon vor der Wegsuche feststehen. Eine einzige verbindliche Route sollte danach Vorschau, Geld, Zeit, PULSE und Fortsetzung verbinden. Auf der Probe Alderwatch–Chalkhill ist der zulässige Reitweg 5,33 km länger als der schnellste Fußweg und spart trotzdem 95 Minuten. Wer nur die Fußzeit halbiert, reitet rechnerisch über einen gesperrten Pfad.
 
 ## Was bereits funktioniert

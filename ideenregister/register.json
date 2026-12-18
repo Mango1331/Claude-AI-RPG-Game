@@ -12381,7 +12381,7 @@
     "durch": "Nutzer (15.12.2026)",
     "hinweis": "ENT-486 und ENT-488 bestätigen die Übernahme der Bühne mit Handel und die Integration des Gesamtatlas auf A0."
    },
-   "besitzstand": "Bekannte Orte, Verbindungen und beobachtete Wege im Ortsbuch. Auf A0 ab .292 zusätzlich geografischer Atlas mit Kartenpfad, Filter, Standort, Auftragsmarkern und bekannten Eskortenstrecken. Lokale Favoriten und Kartenansicht beim Wiederöffnen am selben Ort. Der Stern führt zum bekannten Eintrag. Ab .306 auf A0 sind Atlas und Ortsbuch eine Oberfläche. Regionen und Viertel zeigen ihre räumlichen Nachbarn. Reiseentwurf, Questziele und Dungeonpläne bleiben auf der Karte erreichbar. Ab .307 bleibt die Reiseansicht über das Streamende hinweg bis zur bestätigten Übergabe erhalten. Die Kompassblende zeigt auch einen tatsächlichen Zwischenhalt (U35-06).",
+   "besitzstand": "Bekannte Orte, Verbindungen und beobachtete Wege im Ortsbuch. Auf A0 ab .292 zusätzlich geografischer Atlas mit Kartenpfad, Filter, Standort, Auftragsmarkern und bekannten Eskortenstrecken. Lokale Favoriten und Kartenansicht beim Wiederöffnen am selben Ort. Der Stern führt zum bekannten Eintrag. Ab .306 auf A0 sind Atlas und Ortsbuch eine Oberfläche. Regionen und Viertel zeigen ihre räumlichen Nachbarn. Reiseentwurf, Questziele und Dungeonpläne bleiben auf der Karte erreichbar. Ab .307 bleibt die Reiseansicht über das Streamende hinweg bis zur bestätigten Übergabe erhalten. Die Kompassblende zeigt auch einen tatsächlichen Zwischenhalt (U35-06). Nachtfalter .308 ergänzt Relief, Schauglas, ortsbezogene Übergänge und die abschnittsweise Darstellung bestätigter Reisen.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "keine erfundene Geometrie, keine unbekannten Orte",
@@ -12398,7 +12398,8 @@
     "ENT-490",
     "ENT-508",
     "ENT-509",
-    "ENT-510"
+    "ENT-510",
+    "ENT-515"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12565,7 +12566,7 @@
     "durch": "Nutzer (Ideenvorrat 30.11.)",
     "hinweis": "Erweiterungsidee, kein Implementierungsauftrag"
    },
-   "besitzstand": "#npc, Personenkarten mit Spielerwissen",
+   "besitzstand": "#npc, Personenkarten mit Spielerwissen. Ab .308 bestätigen öffentliche NPC-Porträts mechanische Interaktionen auf Englisch. Ein allgemeines Verzeichnis bleibt separat.",
    "rest": "Verzeichnis; Korrektur siehe NPC-08; Übersicht bekannter Personen (Rolle, Erlebnisse, letzter Ort); heute #npc einzeln und Personenkarten F9",
    "bedingung": "",
    "leitplanke": "nur Spielerwissen (F9)",
@@ -12580,7 +12581,8 @@
     "ENT-94",
     "UI-31",
     "ENT-511",
-    "ENT-513"
+    "ENT-513",
+    "ENT-515"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -16516,11 +16518,11 @@
    "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
-    "durch": "Nutzer (15.–17.12.2026)",
-    "hinweis": "ENT-486, ENT-488, ENT-489 und ENT-490 dokumentieren Bühne mit Handel, Atlas, Heldenatelier und Pflege. ENT-508 und ENT-509 ergänzen Atlas IV und die weiterentwickelte Kampfbühne."
+    "durch": "Nutzer (15.–18.12.2026)",
+    "hinweis": "ENT-486, ENT-488, ENT-489 und ENT-490 dokumentieren Bühne mit Handel, Atlas, Heldenatelier und Pflege. ENT-508 und ENT-509 ergänzen Atlas IV und die weiterentwickelte Kampfbühne. ENT-515 bestätigt die Übernahme von Nachtfalter auf A0 als .308."
    },
-   "besitzstand": "Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. Ab .295 auf A0. Gildenrang von Atelier und Erzähler gemeinsam gelesen. Bekannte Gefahr auf dem Teilgebietsblatt. Atlas IV ersetzt ab .306 die separate Gemäldeansicht und den Wechsel zum Ortsbuch auf A0. Die ab .307 gewählte Kampfbühne verwendet überarbeitete Gelenkfiguren, Standbein-IK, Stoffnachlauf, einen gemeinsamen Bildtakt und wiederverwendbare Figuren. Verdeckte oder abgelöste Szenen geben Animationsarbeit ab.",
-   "rest": "Endgültige Ablösung früherer HUDs bleibt offen.",
+   "besitzstand": "Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. Ab .295 auf A0. Gildenrang von Atelier und Erzähler gemeinsam gelesen. Bekannte Gefahr auf dem Teilgebietsblatt. Atlas IV ersetzt ab .306 die separate Gemäldeansicht und den Wechsel zum Ortsbuch auf A0. Die ab .307 gewählte Kampfbühne verwendet überarbeitete Gelenkfiguren, Standbein-IK, Stoffnachlauf, einen gemeinsamen Bildtakt und wiederverwendbare Figuren. Verdeckte oder abgelöste Szenen geben Animationsarbeit ab. Nachtfalter .308 ergänzt die Kampfbühne um wirkungsabhängige Zauberanimationen und englische Bestätigungen gebuchter Interaktionen mit NPC-Porträts.",
+   "rest": "Endgültige Ablösung früherer HUDs bleibt offen. Weitere spektakuläre Zauberanimationen werden im Zuge der Rangerweiterungen entwickelt.",
    "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Persönliche Sichtung der konsolidierten Oberfläche mit Bühne, Sternensaal für Charakter und Gepäck sowie Reisebuch für Künste und Chronik ausstehend. Übernahme der Bühne mit Handel auf A0 am 15.12.2026 bestätigt. Übernahme .293 auf A0 am 15.12.2026 · Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Forschung Lebendige Welt (.293, keine neue Freigabe). Im .293-Prüfkorpus nennt das Atelier Proven, die Engine-Zeile für den Narrator Novice. Gemeinsamen Leser prüfen. Die Bühnenprobe mit acht sichtbaren Zielen ergibt 58,4 s Rezeptdauer bei 1× in einem Eröffnungszug. Abgleich A0 .294 am 15.12.2026 · Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. U35-08 · In der kurzen Chromium-Probe wuchsen zwischen Duell 2 und 30 weder DOM-Knoten noch Listener weiter. Erster Duellstart und Reisestream bleiben unterschiedlich schnell. Hardware-GPU, Firefox und längere Sitzungen sind offen.",
    "bedingung": "Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme.",
    "leitplanke": "Die Bühne ersetzt die Festlegung auf ausschließlich Layout A aus MP-D1. Ein zweites vollständiges Foliant-Layout entfällt. Manuell geöffnete Bücher und alternative Leseansichten bleiben möglich. ST verwaltet den Verlauf und die Speicherung. Die Umschaltung bleibt reversibel. Alte Nachrichten-HUDs erst nach belegter Abdeckung im Experiment ausblenden und gespeicherte Inhalte erhalten.",
@@ -16558,7 +16560,8 @@
     "ENT-510",
     "ENT-511",
     "ENT-513",
-    "ENT-514"
+    "ENT-514",
+    "ENT-515"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -31388,7 +31391,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer nach dem GPT-Gegenreview der Kreativstudie",
    "gueltig": "gilt",
-   "grund": "Der Nutzer bestätigt die Empfehlungen der Gegenreview. Relief und Miniaturen sind eine Variante derselben Karte. Inszenierung, Schauglas, Wege und Halte verwenden bekannte Orte, erreichbare Aktionen, berechnete Abschnitte und bestätigte Ereignisse. Zauberkreise, Flugformen und Nachhall bauen auf der .307-Bühne auf. Neue Ganzkörperprogramme bleiben im Experiment. Die Sichtung bestätigt die allgemeine Gestaltung. ENT-514 konkretisiert die Magie. Kandidat 31e058153 wartet auf die abschließende Gegenreview.",
+   "grund": "Der Nutzer bestätigt die Empfehlungen der Gegenreview. Relief und Miniaturen sind eine Variante derselben Karte. Inszenierung, Schauglas, Wege und Halte verwenden bekannte Orte, erreichbare Aktionen, berechnete Abschnitte und bestätigte Ereignisse. Zauberkreise, Flugformen und Nachhall bauen auf der .307-Bühne auf. Neue Ganzkörperprogramme bleiben im Experiment. Die Sichtung bestätigt die allgemeine Gestaltung. ENT-514 konkretisiert die Magie. Der geprüfte Kandidat 31e058153 ist mit .308 auf A0 integriert.",
    "aliase": [],
    "kennungen": [],
    "seit": "18.12.2026 (Auswahl für die Gegenreview, A0 weiterhin .307)",
@@ -31398,7 +31401,8 @@
     "UI-31",
     "ENT-508",
     "ENT-509",
-    "ENT-514"
+    "ENT-514",
+    "ENT-515"
    ],
    "belege": [
     [
@@ -31489,7 +31493,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer nach persönlicher Sichtung des Nachtfalter-Kandidaten",
    "gueltig": "gilt",
-   "grund": "Animierte Porträts bleiben für belegte Gilden-, Handels- und Dienstleistungsaktionen. Die NPCs bestätigen auf Englisch nur das gebuchte Ergebnis. Die allgemeine Wiedergabe von Narrator-Dialogen entfällt vorerst. Die dafür ergänzten Stream-Hooks und die Erkennung von Sprechern wurden entfernt. Die frühere Studie liegt in f92ec335e. Umgesetzt auf integration/nachtfalter in 31e058153. A0-Übernahme offen.",
+   "grund": "Animierte Porträts bleiben für belegte Gilden-, Handels- und Dienstleistungsaktionen. Die NPCs bestätigen auf Englisch nur das gebuchte Ergebnis. Die allgemeine Wiedergabe von Narrator-Dialogen entfällt vorerst. Die dafür ergänzten Stream-Hooks und die Erkennung von Sprechern wurden entfernt. Die frühere Studie liegt in f92ec335e. Umgesetzt auf integration/nachtfalter in 31e058153. Auf A0 übernommen mit .308.",
    "aliase": [],
    "kennungen": [],
    "seit": "18.12.2026 (Kandidat auf Basis .307)",
@@ -31497,7 +31501,8 @@
    "siehe": [
     "UI-31",
     "UI-I3",
-    "ENT-511"
+    "ENT-511",
+    "ENT-515"
    ],
    "belege": [
     [
@@ -31516,7 +31521,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer nach persönlicher Sichtung des Nachtfalter-Kandidaten",
    "gueltig": "gilt",
-   "grund": "Die bestätigte Bühne mit Atlas, Schauglas und Reise bleibt erhalten. Der modulare Effektbaukasten unterscheidet Projektile, Fläche, Barrieren, Ortswechsel und tatsächliche Heilung. Rang und Komplexität dürfen keinen beliebigen Nachhall auslösen. Die sieben aktiven Magieraktionen des Regelwerks 2 sind einzeln gesichtet. Der Heiltrank ist ein eigener Beleg. Umgesetzt auf integration/nachtfalter in 31e058153. A0-Übernahme offen.",
+   "grund": "Die bestätigte Bühne mit Atlas, Schauglas und Reise bleibt erhalten. Der modulare Effektbaukasten unterscheidet Projektile, Fläche, Barrieren, Ortswechsel und tatsächliche Heilung. Rang und Komplexität dürfen keinen beliebigen Nachhall auslösen. Die sieben aktiven Magieraktionen des Regelwerks 2 sind einzeln gesichtet. Der Heiltrank ist ein eigener Beleg. Umgesetzt auf integration/nachtfalter in 31e058153. Auf A0 übernommen mit .308.",
    "aliase": [],
    "kennungen": [],
    "seit": "18.12.2026 (Kandidat auf Basis .307)",
@@ -31524,7 +31529,8 @@
    "siehe": [
     "UI-31",
     "ENT-509",
-    "ENT-510"
+    "ENT-510",
+    "ENT-515"
    ],
    "belege": [
     [
@@ -31534,6 +31540,36 @@
     [
      "Nachtfalter · erste Sichtung des Kandidaten f92ec335e",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/416a3223edca66260b00aaa523a1ad493101a79a/recherche/AVERETH_CREATIVE_PLAYGROUND/integration"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-515",
+   "titel": "Nachtfalter als .308 auf A0 übernehmen und weitere spektakuläre Zauber mit den Rangerweiterungen entwickeln",
+   "art": "festgelegt",
+   "entscheider": "Nutzer nach positiver abschließender GPT-Gegenreview und persönlicher Sichtung",
+   "gueltig": "gilt",
+   "grund": "Der Nutzer gibt 31e058153 für A0 frei. Build .308 (0d9f8acf7) übernimmt Atlas, Schauglas, Reise, englische NPC-Bestätigungen zu gebuchten Aktionen und den wirkungsabhängigen Nachhall. Freie Narrator-Dialoge bleiben im Chat. Weitere spektakuläre Zauberanimationen werden im Zuge der Rangerweiterungen entwickelt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "18.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "UI-I1",
+    "UI-I3",
+    "ENT-510",
+    "ENT-513",
+    "ENT-514"
+   ],
+   "belege": [
+    [
+     "Nachtfalter · Übernahme auf A0 als .308",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
+    ],
+    [
+     "Build .308 auf A0",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0d9f8acf704e925ebb512d81a40371b5e28e6461"
     ]
    ]
   }

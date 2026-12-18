@@ -4,9 +4,11 @@
 
 ## Stand 18.12.2026
 
-**A0 .307 · [Renderingarchitektur](recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md) · [`ddcf289b9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ddcf289b958dddd59578342a038788f296694846)**. Freigegeben ist die weiterentwickelte Kampfbühne (ENT-509). U35-04 bis 09 und die Atlas-Testkorrektur UIR-GPT-01 sind integriert. Release OK mit 1.034/1.036, nur die registrierten Altfälle Scarp Hold und Gildenweg. Persönliche Installation unverändert.
+**A0 .308 · [Nachtfalter](recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md) · [`0d9f8acf7`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0d9f8acf704e925ebb512d81a40371b5e28e6461)**. Nach positiver GPT-Gegenreview und persönlicher Sichtung ist `31e058153` integriert (ENT-515). Atlas, Schauglas, Reise, englische NPC-Bestätigungen zu gebuchten Aktionen und sieben Magieraktionen mit eigenem Nachhall sind übernommen. Weitere spektakuläre Zauberanimationen werden im Zuge der Rangerweiterungen entwickelt.
 
-**Zur abschließenden Gegenreview · [Nachtfalter](recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md)** auf [`integration/nachtfalter` · `31e058153`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/31e058153c3a64cf6f8382886764a5951f990fe9/avereth-engine), Basis A0 .307. Gestaltung bestätigt. Nur englische NPC-Bestätigungen zu gebuchten Aktionen, keine Narrator-Sprechblasen. Sieben Magieraktionen mit passendem Nachhall, Atlas und Reise wie gesichtet (ENT-510, 512–514). [Interaktive Sichtung](recherche/AVERETH_CREATIVE_PLAYGROUND/integration/Sichtung.html) und gezielte Prüfungen erfolgreich. Keine Release-Abnahme oder Übernahme in A0. [Claude-Korrektur G1/G2/G4](testrun_10b/openrouter-naturtest-307k-vorbereitung/GPT_GEGENREVIEW.md) bleibt separat.
+Release nach Testarchitektur 2.0 bestanden mit 1.041/1.043, ausschließlich die registrierten Altfälle Scarp Hold und Gildenweg. [Sichtung](recherche/AVERETH_CREATIVE_PLAYGROUND/integration/Sichtung.html) · [Installation](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0d9f8acf704e925ebb512d81a40371b5e28e6461/avereth-engine/docs/BUILD_308_NACHTFALTER.md). Die persönliche Installation blieb unverändert. [Claudes Korrektur G1/G2/G4](testrun_10b/openrouter-naturtest-307k-vorbereitung/GPT_GEGENREVIEW.md) und der laufende OpenRouter-Naturtest bleiben separat.
+
+**.307 · [Renderingarchitektur](recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md) · [`ddcf289b9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ddcf289b958dddd59578342a038788f296694846)**. Freigegeben ist die weiterentwickelte Kampfbühne (ENT-509). U35-04 bis 09 und die Atlas-Testkorrektur UIR-GPT-01 sind integriert. Release OK mit 1.034/1.036, nur die registrierten Altfälle Scarp Hold und Gildenweg. Persönliche Installation unverändert.
 
 **.305 · [Codekonsolidierung Phase 1](recherche/AVERETH_CODEKONSOLIDIERUNG/05_UMSETZUNG_PHASE_1.md)** · [GPT-GO](recherche/AVERETH_CODEKONSOLIDIERUNG/08_GPT_ABSCHLUSSGEGENREVIEW_PHASE_1.md). Es gilt ausschließlich V4, Pfad C, Ruleset 2 ohne private Quests. Für Chats vor .305 gilt ein Neustart. Offen für die unbeauftragte Phase 2 bleiben c-Flag, `applyWorld`/world.js, Vertrag v1, Alt-Räume und ruleset-geschlüsselte Contentdaten.
 
@@ -24,9 +26,9 @@
 | Zweck | Stand |
 |---|---|
 | Dokumentation und Originale | `main`. Produktcode liegt nur auf Branches. |
-| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .307 `ddcf289b9` |
-| Aktive Verträge | Engine `4.3.0-c.6.6.307` (`CONTRACT_SINCE` .305) · Planner `plan-c2.0-book` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.3-atlas` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
-| Experimentreferenzen (nicht mergen) | Rendering `aee56611a` (in .307) · Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `0d3af7fb` · Kontext `c1a49aee` |
+| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .308 `0d9f8acf7` |
+| Aktive Verträge | Engine `4.3.0-c.6.6.308` (`CONTRACT_SINCE` .305) · Planner `plan-c2.0-book` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.3-atlas` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
+| Experimentreferenzen (nicht mergen) | Nachtfalter `31e058153` (in .308) · Rendering `aee56611a` (in .307) · Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `0d3af7fb` · Kontext `c1a49aee` |
 
 Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekannt.
 

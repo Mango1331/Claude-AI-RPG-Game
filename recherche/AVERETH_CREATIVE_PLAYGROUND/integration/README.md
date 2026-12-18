@@ -1,8 +1,10 @@
-# Avereth · Nachtfalter zur abschließenden Gegenreview
+# Avereth · Nachtfalter auf A0 als .308
 
-**18.12.2026 · [`integration/nachtfalter` · `31e058153`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/31e058153c3a64cf6f8382886764a5951f990fe9/avereth-engine)** auf [A0 .307 · `ddcf289b9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ddcf289b958dddd59578342a038788f296694846). Der Nutzer bestätigt die allgemeine Gestaltung. Die abschließende GPT-Gegenreview und die Freigabe zur Übernahme in A0 stehen aus.
+**18.12.2026 · [Build 4.3.0-c.6.6.308 · `0d9f8acf7`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0d9f8acf704e925ebb512d81a40371b5e28e6461)** · [Installation](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0d9f8acf704e925ebb512d81a40371b5e28e6461/avereth-engine/docs/BUILD_308_NACHTFALTER.md) · [ENT-515](../../../ideenregister/REGISTER.md#ent-515)
 
-[**Interaktive Sichtung**](Sichtung.html) · [Änderungen seit der persönlichen Sichtung](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/f92ec335e225caa978577cef79b099e57a99e2d7...31e058153c3a64cf6f8382886764a5951f990fe9) · [Gesamtdiff zu A0](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/ddcf289b958dddd59578342a038788f296694846...31e058153c3a64cf6f8382886764a5951f990fe9) · [Prüfwerkzeuge](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/31e058153c3a64cf6f8382886764a5951f990fe9/avereth-engine/tools/nachtfalter) · [Erste Sichtung mit Narrator-Experiment](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/416a3223edca66260b00aaa523a1ad493101a79a/recherche/AVERETH_CREATIVE_PLAYGROUND/integration)
+Der Nutzer bestätigte die positive abschließende GPT-Gegenreview und die eigene Sichtung und gab [`integration/nachtfalter` · `31e058153`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/31e058153c3a64cf6f8382886764a5951f990fe9/avereth-engine) zur Integration frei. A0 (`experiment/211-openrouter-helper-single-runner`) übernahm den Stand von [`.307` · `ddcf289b9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ddcf289b958dddd59578342a038788f296694846) per Fast-Forward. Der anschließende Buildcommit ändert nur die Versionsangaben und die Produktdokumentation. **Weitere spektakuläre Zauberanimationen werden im Zuge der Rangerweiterungen entwickelt.**
+
+[**Interaktive Sichtung**](Sichtung.html) · [Änderungen seit der persönlichen Sichtung](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/f92ec335e225caa978577cef79b099e57a99e2d7...31e058153c3a64cf6f8382886764a5951f990fe9) · [Kandidat gegenüber .307](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/ddcf289b958dddd59578342a038788f296694846...31e058153c3a64cf6f8382886764a5951f990fe9) · [Prüfwerkzeuge](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/31e058153c3a64cf6f8382886764a5951f990fe9/avereth-engine/tools/nachtfalter) · [Erste Sichtung mit Narrator-Experiment](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/416a3223edca66260b00aaa523a1ad493101a79a/recherche/AVERETH_CREATIVE_PLAYGROUND/integration)
 
 ## Direkt ausprobieren
 
@@ -52,7 +54,7 @@ Drei zusätzliche Szenen zeigen die fachlichen Grenzen. Beim [abgefangenen Biss]
 
 **Unverändert · ENT-510 und ENT-512.** Atlas IV behält seine vier Ebenen, Relief, Miniaturen und ortsbezogenen Übergänge. Das Schauglas illustriert eine bekannte Adresse und kann die vorhandene freigegebene Aktion auslösen. Die Kronstraße hat drei Abschnitte mit 60, 55 und 60 Minuten. Der bestätigte PULSE-Halt liegt bei 87 von 175 Minuten im zweiten Abschnitt. Der Reiseablauf pausiert unter einem geöffneten Buch. Details und frühere Messgrenzen stehen im [ersten Bericht](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/416a3223edca66260b00aaa523a1ad493101a79a/recherche/AVERETH_CREATIVE_PLAYGROUND/integration). Gegenstandsdrehung und Explosionsansichten bleiben für eine spätere Ausrüstungs- und Handwerksarbeit im [Playground](../README.md) vorgemerkt.
 
-## Nachweise und Grenzen
+## Frühere Kandidatenprüfungen und Grenzen
 
 Die Dateifilter wurden mit `node tools/test_profile.mjs quick --list -- …` vorab geprüft. Alle drei Läufe der Testarchitektur 2.0 endeten mit Exitcode 0, ohne Fehler, Abbruch, Skip oder TODO.
 
@@ -66,7 +68,7 @@ Insgesamt 39 unterschiedliche Fälle aus acht Dateien. Die 17 Nachprüfungen sin
 
 **Chromium 156.0.8078.79 · Linux · 1280 × 800.** Die lokale Bühnenprobe prüfte Handel, Beitritt, Annahme, Schließen, inaktivierte Zeile, erneute Übergabe, fehlende Narrator-Sprechblase und die verdeckte Reise. Die HTML-Probe prüfte vier Kartenebenen, Nachbar, Adresse, drei Wegabschnitte, Halt, zehn Kampfszenen mit vier Phasen, sichtbaren Nachhall, Rücksprung, HP-Werte und acht Buchungen mit jeweils drei englischen Varianten. Keine gemeldeten Browserfehler und keine HTTP-Anfragen der Sichtung. Playwright lud den vollständigen HTML-Inhalt über `setContent` in ein leeres Dokument. Das direkte Öffnen per Dateimanager und eine reale SillyTavern-Sitzung sind damit nicht geprüft.
 
-Keine neue Leistungsmessung, Release-Suite, ST-Kampagne oder Modellanfrage. [Frühere Messwerte](vergleich.json) und [ungefiltertes Quick-Protokoll](test-quick.txt) gehören zur ersten Kandidatenrunde. Sie belegen keine Leistung oder Gesamtabnahme von `31e058153`.
+Bei der Kandidatenprüfung gab es keine neue Leistungsmessung, Release-Suite, ST-Kampagne oder Modellanfrage. [Frühere Messwerte](vergleich.json) und [ungefiltertes Quick-Protokoll](test-quick.txt) gehören zur ersten Kandidatenrunde. Sie belegen keine Leistung oder Gesamtabnahme von `31e058153`.
 
 <details>
 <summary>Reproduktion im Ordner <code>avereth-engine</code></summary>
@@ -88,12 +90,17 @@ SHA-256 der veröffentlichten HTML-Datei
 
 </details>
 
-## Auftrag zur abschließenden GPT-Gegenreview
+## Release-Abnahme .308
 
-Bitte den [festen Kandidaten](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/31e058153c3a64cf6f8382886764a5951f990fe9/avereth-engine) gegen [A0](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/ddcf289b958dddd59578342a038788f296694846...31e058153c3a64cf6f8382886764a5951f990fe9) prüfen. Für die jüngste Korrektur ist der [Diff seit `f92ec335e`](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/f92ec335e225caa978577cef79b099e57a99e2d7...31e058153c3a64cf6f8382886764a5951f990fe9) maßgeblich.
+Einmaliger ungefilterter Lauf von `npm run --silent test:release -- --json` gemäß Testarchitektur 2.0 am sauberen A0-Commit `0d9f8acf7` mit Node 24.22.1 und Chromium 156.0.8078.79. **Bestanden** mit Exitcode 0 in 183,085 Sekunden. Alle 156 Dateien wurden erfasst. Von 1.043 Fällen bestanden 1.041. Keine neuen Fehler, Abbrüche, übersprungenen Tests oder TODOs.
 
-- Stimmen bei Gilden- und Handelsaktionen Sichtbarkeit, Beleg, englische Formulierung und Abbruch überein? Bleibt freie Narration vollständig im Chat?
-- Folgen Kontakt, Absorption, Bewegung und HP-Licht den sichtbaren Ergebnissen, auch beim Überspringen und Wechsel der Szene?
-- Bleiben die angenommenen Grenzen von Atlas, Schauglas, Reise und Eingabe erhalten?
+| Registrierter Altfall | Unveränderte Fehlersignatur |
+|---|---|
+| `tests/v4/living_world.test.js:178` · Scarp Hold | Am ersten Begegnungsplatz waren 0 Gegner im Spiel, erwartet wurden 3. |
+| `tests/v4/quest_families.test.js:513` · Gildenweg | Der Fußweg dauerte 5 Minuten, erwartet wurden 15. |
 
-Der lokale Git-Vergleich mit [Claudes separater Korrektur `ac125e47a`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ac125e47ab64a3929dffb48defb01134b83f6107) ergab keinen textuellen Konflikt. Es wurde kein gemeinsamer Stand ausgeführt oder integriert. A0 .307, Claudes Naturtest und die persönliche Installation blieben unangetastet.
+## Integration und Installation
+
+Der [ursprüngliche Prüfauftrag](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/ef889f11f3bb9cb8efba7e9e2a530f260c2bc939/recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md#auftrag-zur-abschließenden-gpt-gegenreview) bleibt in der Historie erhalten. [Claudes separater Korrekturbranch `ac125e47a`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ac125e47ab64a3929dffb48defb01134b83f6107) und der laufende OpenRouter-Naturtest blieben unberührt. Es gab keine weiteren Forschungs-, Optimierungs- oder Testläufe für die Integration.
+
+Die persönliche Installation blieb unverändert. Für den Umstieg von .307 SillyTavern schließen, die bisherige Erweiterung separat sichern und den gesamten Ordner `SillyTavern/data/<Benutzer>/extensions/avereth-engine/` durch [`avereth-engine/` aus .308](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/0d9f8acf704e925ebb512d81a40371b5e28e6461/avereth-engine) ersetzen. SillyTavern starten, mit Strg+F5 neu laden und die Version prüfen. Erzählerkarte, Preset, Lorebook und Verbindungseinstellungen bleiben erhalten. Die Protokollgrenze bleibt .305.

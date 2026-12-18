@@ -59,7 +59,7 @@ Weitere Varianten sind reine Inhaltswerte: `basic3` (Grundangriff 3 STA) und `gr
 Drei Laborkorrekturen in Etappe 2 ändern Ergebnisse gegenüber dem ersten Etappe-1-Lauf. Die Serien c1–c4 oben sind deshalb mit dem endgültigen Stand neu gelaufen.
 
 - **Gruppenmitglieder haben eigene Vornamen** (`tactics/situation.mjs`).
-  - **Vorher:** Alle hießen „Brigand …“. Das Produkt benennt eine Signaturtechnik nach dem Vornamen. Zwei gleichnamige Personen mit gleichem Schritt teilten sich so eine Technik-ID. Bei zwei Heckenmagiern brach der Engine-Reducer ab („skill defined twice“, `src/state.js`). Das ist ein möglicher Produktrandfall und wird berichtet.
+  - **Vorher:** Alle hießen „Brigand …“. Das Produkt benennt eine Signaturtechnik nach dem Vornamen. Zwei gleichnamige Personen mit gleichem Schritt teilten sich so eine Technik-ID. Bei zwei Heckenmagiern brach der Engine-Reducer ab („skill defined twice“, `src/state.js`). Ursache war das gesammelte Buchen beim Labor-Spawn, kein Produktrandfall; behoben in Etappe 3 (siehe unten).
   - **Folge:** Bandit-Paare verschieben sich deutlich, in `c1_bridge` bei der Heuristik um rund 10 Prozentpunkte Tod.
 - **Jagdgruppen nach Produktregel** (`encounter: 'groups'`, `quarry.js` huntGroupSize) als Option. Die Laborquote 1..min(3, Rest) bleibt Standard für die alten Serien.
 - **Paarung in `tactical`:** Wo die Engine einen Trank oder einen Guard als Nebenaktion annimmt, kombiniert der Spieler ihn mit seinem Angriff. Über die Legalitätsprüfung ist das unter Produktregeln wirkungslos.

@@ -1,5 +1,5 @@
 import {S,jewels} from './controls.js';
-import {g,local,pop,cos,sin,abs,path,poly,oval,dot,line,glow,star,light,grad,brass,gem} from './ink.js';
+import {local,pop,sin,path,oval,dot,glow,star,light,grad,brass,gem} from './ink.js';
 export function flutter(x,y,a,s,t,moving=true){
     const j=jewels[S.stone];
     local(x,y,a,s);

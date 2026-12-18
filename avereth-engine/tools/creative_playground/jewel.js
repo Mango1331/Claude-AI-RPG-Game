@@ -1,7 +1,7 @@
 // An orthographic tabletop. The enamel plates have local hinges and thickness.
 // Neither the main view nor this exploded drawing reads or writes inventory.
 import {S,$,head,choices,button,action,stones,stoneNames,jewels,note,chord} from './controls.js';
-import {g,W,H,T,local,pop,cos,sin,abs,samples,random,ease,beat,clamp,layer,alpha,light,dot,oval,box,poly,path,line,star,text,grad,rad,glow,vignette,motes,grain,brass,gem,arc} from './ink.js';
+import {g,W,H,T,local,pop,cos,sin,abs,samples,random,ease,beat,clamp,layer,alpha,light,dot,oval,box,poly,path,line,star,grad,rad,glow,vignette,motes,grain,brass,gem} from './ink.js';
 const views=['Schweben','Umlauf','Von Hand'],modes=['Flügelschlag','Uhrwerk'];
 const gold='#ffdc8a',cream='#fff6c1',umber='#773c24',edge='#341a27',dark='#131328';
 const flecks=samples(152,754),plumes=samples(77,81);
@@ -225,7 +225,7 @@ export default {
     change(k,i,o){
         if(k==='view'&&i===2)[o.yaw,o.pitch]=angles(o);
         if(k==='view'&&i!==2){o.yaw=0;o.pitch=0}
-        if(k==='wear'){S.go(2);return 'goto'}
+        if(k==='wear'){S.cross(2,720,410);return 'goto'}
     },
     leave(){hitAt=-100},
     seek(){hitAt=-100},

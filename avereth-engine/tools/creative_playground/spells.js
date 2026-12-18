@@ -1,4 +1,4 @@
-import {g,W,H,T,local,pop,cos,sin,random,samples,mix,ease,beat,abs,clamp,sqrt,min,max,layer,alpha,light,dot,oval,box,poly,path,line,star,arc,text,rad,grad,glow,vignette,motes,feather,brass,gem} from './ink.js';
+import {g,T,local,pop,cos,sin,random,samples,mix,ease,max,alpha,light,dot,oval,poly,path,line,star,arc,rad,grad,glow,feather} from './ink.js';
 import {note,chord} from './controls.js';
 // Each field selects a visual element. Duration, recipients and the instant of contact
 // belong to the score. Wavelength and ornament can be varied independently.

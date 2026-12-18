@@ -1,5 +1,5 @@
 import {S,head,choices,button,action,card,select,chord,note,$} from './controls.js';
-import {g,W,H,T,images,local,pop,cos,sin,random,samples,mix,ease,abs,clamp,min,max,layer,alpha,light,dot,oval,box,poly,path,line,star,arc,text,rad,grad,glow,vignette,motes,cover,grain,brass} from './ink.js';
+import {g,W,H,T,images,local,pop,cos,sin,random,samples,mix,ease,abs,clamp,min,max,layer,alpha,light,dot,oval,box,poly,path,line,star,text,grad,glow,vignette,motes,cover,grain,brass} from './ink.js';
 import {flutter} from './motif.js';
 import {street} from './street.js';
 const {sheets,groups,places,road,halt,hall}=study.atlas;
@@ -271,7 +271,7 @@ function plate(o,t){
         const [x,y]=pin;
         const hasDoor=i===3&&places[o.area][o.door];
         const dest=i===2?'Ashbridge':hasDoor?hasDoor.n:selected.n;
-        const jump=()=>i===3?hasDoor?.id===hall.id&&S.go(2):S.command('level',i+1);
+        const jump=()=>i===3?hasDoor?.id===hall.id&&S.cross(2,x,y):S.command('level',i+1);
         const valid=i===2||i===3?i===2||hasDoor?.id===hall.id:o.area===active[i];
         const by=min(768,y+66);
         light();glow(x,y,64,'#ffab3d',.79);oval(x,y,25+6*sin(4*t),11,null,'#ffda7c',2);pop();
@@ -353,7 +353,7 @@ export default {
             old=null;return true
         }
         if(k==='next'){
-            if(o.level===3){S.go(2);return 'goto'}
+            if(o.level===3){S.cross(2,...(o.window?[1092,467]:sheet.loc(hall.p)));return 'goto'}
             k='level';j=o.level+1
         }
         if(k==='road'){o.road=+!o.road;o.flat=0;j=1}

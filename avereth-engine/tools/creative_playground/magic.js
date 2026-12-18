@@ -1,5 +1,5 @@
-import {S,head,choices,button,action,card,select,chord,note,$,set,options} from './controls.js';
-import {g,W,H,T,images,local,pop,cos,sin,random,samples,mix,ease,beat,abs,clamp,sqrt,min,max,layer,alpha,light,dot,oval,box,poly,path,line,star,arc,text,rad,grad,glow,vignette,motes,cover,grain,brass,feather,gem} from './ink.js';
+import {S,head,choices,button,action,card,select} from './controls.js';
+import {g,W,H,T,local,pop,cos,sin,random,samples,mix,ease,beat,abs,clamp,sqrt,layer,alpha,light,dot,oval,box,poly,path,line,star,text,rad,grad,glow,vignette,motes,grain,feather} from './ink.js';
 import {effects,music,names,inks,spells} from './spells.js';
 import {mage,creature} from './players.js';
 import {a0,clear,scores} from './reference.js';
@@ -109,8 +109,8 @@ function draw(o){
         const j=-19*cos(t*5+i);
         path('M-22 '+j+'Q-9 '+j+' 0 0Q12 '+j+' 26 '+j+'Q3 '+(j+4)+' 0 6Z','#130f27');pop()
     }
-    const actors=crowd===1?[[1166,620,.89],[1063,725,1.02]]:boss?[[1172,696,1.17]]:[[1114,695,1.33]];
-    const targets=actors.map(([x,y,z])=>[x-82*z,y-(boss?185:112)*z]);
+    const actors=crowd===1?[[1166,620,.89],[1063,725,1.02]]:boss?[[1183,696,1.08]]:[[1114,695,1.33]];
+    const targets=actors.map(([x,y,z])=>[x-82*z,y-(boss?234:112)*z]);
     const impact=beat(p,hit,hit+.024,hit+.028,hit+.31);
     light('screen');glow(365,412,585,c[0],charge*.38);glow(1056,543,653,c[0],impact*.58);pop();
     if(form===3)box(0,0,W,H,'rgba(9,4,26,'+(.55*beat(p,0,start,hit,.83))+')');

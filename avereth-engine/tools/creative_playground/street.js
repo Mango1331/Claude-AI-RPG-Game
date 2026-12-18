@@ -1,5 +1,4 @@
 // A vignette selected by a known service. Decoration has no coordinates on the map.
-import {S} from './controls.js';
 import {g,local,pop,cos,sin,abs,random,samples,alpha,light,dot,oval,box,poly,path,line,star,text,grad,glow,brass,gem,layer} from './ink.js';
 import {flutter} from './motif.js';
 const dark='#160f24',gold='#ffd68d',front='#211527',snow=samples(88,65);

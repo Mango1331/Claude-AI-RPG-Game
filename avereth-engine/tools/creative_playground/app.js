@@ -1,5 +1,6 @@
 import {stageClock} from '../../src/ui/stage/animation-clock.js';
-import {images,use,clamp,W,H} from './ink.js';
+import {images,use,clamp,W,H,g,ease,mix,layer,local,pop,dot,alpha,glow} from './ink.js';
+import {flutter} from './motif.js';
 import {S,$,toggleSound,note,chord} from './controls.js';
 import atlas from './atlas.js';
 import magic from './magic.js';
@@ -22,6 +23,7 @@ const canvas=$('screen'),ctx=canvas.getContext('2d',{alpha:false}),speed=[1,1.5,
 let frame=null,last,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,rate=0,ready=false;
 const scene=()=>scenes[S.page],cfg=()=>scene().opts;
 const favorites=[];
+let crossing;
 function update(){
     if(!ready)return;
     $('scrub').value=String(Math.round(S.p*1000));
@@ -31,11 +33,34 @@ function update(){
 }
 function draw(){
     if(!ready)return;
-    use(ctx,()=>scene().draw(cfg()));
+    use(ctx,()=>{
+        scene().draw(cfg());
+        if(crossing)iris()
+    });
     update()
+}
+// An iris around the active address or pin. The next scene already accepts input.
+function cross(i,x,y){
+    const still=paused?null:layer(()=>g.drawImage(canvas,0,0));
+    openScene(i);
+    if(still){crossing={still,x,y};draw()}
+}
+function iris(){
+    const p=ease(0,.91,S.stamp);
+    if(p===1){crossing=null;return}
+    const {x,y,still}=crossing;
+    const u=mix(x,S.page===2?935:720,p),v=mix(y,S.page===2?686:412,p);
+    const r=48+1220*p*p;
+    const mask=new Path2D();mask.rect(0,0,W,H);mask.arc(u,v,r,0,2*Math.PI);
+    g.save();g.clip(mask,'evenodd');
+    local(u,v,0,1+p);g.drawImage(still,-x,-y);pop();g.restore();
+    alpha(1-ease(.57,1,p));
+    dot(u,v,r,null,'#fff5b4',4);dot(u,v,r+12,null,'#f9be70',1.8);
+    glow(u,v,252,'#ffb234',.66);flutter(u,v,-.13,1.08+p,S.time);pop()
 }
 function pause(value){
     paused=value;
+    if(value&&crossing){crossing=null;draw()}
     $('play').innerHTML=icon(paused?8:7);$('play').ariaLabel=paused?'Abspielen':'Pause';
     if(frame!==null){stageClock.cancel(frame);frame=null}
     last=null;
@@ -71,6 +96,7 @@ function panel(focus){
     mark()
 }
 function openScene(i,select=true){
+    crossing=null;
     scene().leave?.();
     S.down=false;S.hover=false;S.mouse=[720,450];canvas.style.cursor='default';
     S.page=i;S.p=scene().start??0;S.time=0;S.stamp=0;
@@ -78,6 +104,7 @@ function openScene(i,select=true){
     if(select)chord([220,196,261.63,293.66][i])
 }
 function command(key,i,focus){
+    crossing=null;
     if(key==='goto'){openScene(i);return}
     if(key==='stone'){S.stone=i;chord([329.63,392,440][i])}
     else if(key==='restart'){S.p=0;S.time=0;S.stamp=0;pause(false);scene().seek?.();chord(196)}
@@ -90,7 +117,7 @@ function command(key,i,focus){
     }
     panel(focus);draw()
 }
-S.go=openScene;S.command=command;S.pause=pause;S.paused=()=>paused;S.refresh=()=>{panel();draw()};
+S.cross=cross;S.command=command;S.paused=()=>paused;S.refresh=()=>{panel();draw()};
 $('director').onclick=e=>{
     const b=e.target.closest('button[data-key]');if(!b)return;
     command(b.dataset.key,+b.dataset.i,'[data-key="'+b.dataset.key+'"][data-i="'+b.dataset.i+'"]')
@@ -113,8 +140,9 @@ function input(e,op){
     const b=canvas.getBoundingClientRect();
     const x=(e.clientX-b.left)/b.width*W,y=(e.clientY-b.top)/b.height*H;
     const [u,v]=S.mouse;S.hover=op!=='cancel';S.mouse=[x,y];
-    if(op==='down'){canvas.setPointerCapture(e.pointerId);S.down=true;down=[x,y]}
+    if(op==='down'){crossing=null;canvas.setPointerCapture(e.pointerId);S.down=true;down=[x,y]}
     if(op==='up'||op==='cancel'){S.down=false;if(op==='up'&&down&&Math.hypot(x-down[0],y-down[1])<10)op='tap';down=null}
+    if(S.page===0&&op==='tap')draw();
     scene().point?.(op,x,y,x-u,y-v,cfg());
     if(paused)draw()
 }

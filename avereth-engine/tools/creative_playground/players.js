@@ -1,6 +1,6 @@
 // Silhouette, load transfer, release and recovery share a continuous pose.
 // Boots stay anchored while cloth and hair receive the previous phase of the gust.
-import {g,local,pop,cos,sin,abs,path,poly,oval,dot,line,glow,star,light,grad,brass,gem,feather,alpha,ease,mix,random,arc,T} from './ink.js';
+import {local,pop,cos,sin,path,poly,dot,line,glow,light,grad,brass,gem,feather,random,arc} from './ink.js';
 const dark='#100f23',pearl='#fff6d8';
 function ribbon(x,y,len,w,t,drive,c,s,drop){
     const a=[],b=[];
@@ -111,17 +111,63 @@ function antler(t,k,c){
     }
     local(0,0,0,k,1);branch(0,0,-1.03,61,4);pop()
 }
-// Natural, digitigrade hind legs in profile. The crown is a free boss study.
+// The crown is a free study. Fine legs, divided hooves and a heavy neck
+// give the hart a different stride and balance from the wolves.
+function hart(t,hit,cut,metal){
+    const jade='#73fff3',ivory='#fff3c9';
+    const velvet=cut?'#1a1126':grad(-130,-358,99,-75,'#a5e7cc','#245162','#12263c','#22162f');
+    const sway=4*sin(t*1.6)+6*hit;
+    for(const k of [-1,1]){
+        for(const hind of [false,true]){
+            const u=hind?102:-66,v=u+24*k,hock=hind?42:0;
+            const dx=16*hit;
+            poly([u-16+dx,-201,u+23+dx,-192,u+6-(hind?23:0),-123,v+hock+6,-85,v+6,-19,v+6,-4,v-16,-4,v-4,-23,v+hock-8,-81,u-21-(hind?24:0),-119],k===1?velvet:dark,dark,3);
+            line([u-18-(hind?22:0),-113,v+hock-6,-85,v-4,-23],k===1?ivory:'#bb8163',2);
+            poly([v-5,-19,v+6,-15,v+9,0,v-5,0,v-3,-7,v-9,0,v-20,0],metal,dark,2);
+            gem(v+hock,-87,6,jade);
+            line([v+(hind?6:0)-8,-34,v+(hind?6:0)+10,-30],metal,5)
+        }
+    }
+    local(17*hit,sway,-.05*hit);
+    for(let i=0;i<5;i++)ribbon(123,-191,-135-i*22,16+i,t+.41*i,.35,i%2?velvet:'#d5d69c',metal,40+i*21);
+    path('M-97 -122Q-118 -166 -119 -251Q-126 -314 -143 -320L-62 -323Q-59 -266 9 -222C53 -222 105 -264 144 -216Q171 -161 124 -126L88 -121C20 -167 -37 -91 -97 -122Z',velvet,dark,4);
+    path('M-103 -121Q-145 -186 -132 -238Q-127 -291 -173 -289L-145 -309Q-92 -281 -97 -207Z',ivory,metal,3);
+    for(let j=0;j<9;j++){
+        const x=-76+j*10,y=-306+j*10;
+        feather(x,y,.66+.07*sin(t+j),88-j*4,25,velvet,metal,jade)
+    }
+    path('M-93 -245Q-39 -115 55 -179Q139 -240 158 -168 M-87 -231Q-33 -98 58 -163Q140 -227 157 -155',null,metal,3.8);
+    for(let j=0;j<9;j++){
+        const x=-20+j*19,y=-175+22*cos((x-8)*.031);
+        line([x,y,x,y+14],metal,1.8);gem(x,y+21,6,jade)
+    }
+    local(-84,-232,.13*sin(2*t)-.19*hit);
+    path('M-31 -5L-1 67L39 0',null,metal,5);gem(-1,67,22,jade);
+    light();glow(-1,67,70,jade,.42);pop();pop();
+    local(-119,-323,.076*sin(t*1.61)+.31*hit);
+    for(const k of [-1,1])antler(t,k,jade);
+    path('M13 -3Q65 -64 94 -48Q77 -1 18 2Z',velvet,metal,3);
+    path('M25 -3Q48 -36 84 -43Q71 -16 25 -3Z',metal);
+    path('M26 -22Q-42 -52 -55 -8L-112 50Q-113 77 -77 69L-40 38Q21 39 34 -9Z',velvet,dark,3);
+    path('M-48 -13L-40 6L-91 61L-111 53Z',ivory,metal,2);
+    path('M-116 49Q-103 40 -90 51L-105 64L-117 58Z',dark);
+    path('M-63 -15L-41 -50L20 -46L42 -19L-5 -14L-25 16L-20 -17L-48 -4Z',metal,dark,2);
+    gem(-22,-29,14,jade);line([-95,64,-53,34],dark,2);
+    path('M-52 -2L-15 -6L-38 10Z',dark);
+    poly([-48,-1,-25,-4,-38,5],jade);dot(-39,-1,2.4,ivory);
+    light();glow(-39,-2,32,jade,.68);pop();pop();pop()
+}
 export function creature(x,y,s,t,hit,dead,boss,cut){
     local(x,y,0,s);
-    const metal=grad(-120,-220,176,-75,...brass),base=cut?dark:boss?'#142934':'#2b2b48';
-    const body=cut?dark:grad(0,-186,25,-35,boss?'#61bcad':'#8297c6',base,'#151326');
-    const edge=cut?'#eea471':boss?'#87cfc6':'#cbdcf1',shine=boss?'#8affdd':'#ffb172';
+    if(boss){hart(t,hit,cut,grad(-120,-220,176,-75,...brass));pop();return}
+    const base=cut?dark:'#2b2b48';
+    const body=cut?dark:grad(0,-186,25,-35,'#8297c6',base,'#151326');
+    const edge=cut?'#eea471':'#cbdcf1',shine='#ffb172';
     const breath=4*sin(t*2.2);
     const sag=dead*61;
     for(const k of [1,-1]){
         local(0,0,0,1,1-dead*.52);
-        for(const [a,b,d,f,l] of [[-56,60*k,-4,-84,-38],[106,45*k,-46,117,43]]){
+        for(const [a,d,f] of [[-56,-4,-84],[106,-46,117]]){
             const r=f+31*k;
             const q=a+hit*24;
             poly([q-21,-123,q+22,-125,q+d+11,-86,r+12,-42,r+4,-13,r+4,0,r-31,0,r-23,-11,r-8,-13,r-7,-39,q+d-17,-75],
@@ -139,15 +185,10 @@ export function creature(x,y,s,t,hit,dead,boss,cut){
     path('M-126 -108Q-109 -184 -51 -189Q8 -164 73 -162Q155 -177 161 -96L134 -67L94 -87Q45 -83 1 -72L-19 -49Q-57 -43 -95 -81Z',body,dark,3);
     path('M-87 -174Q-72 -199 30 -163L13 -171L90 -159L108 -169L105 -162L137 -147Q14 -164 -1 -152Z',edge);
     local(-89,-149,.085*sin(t*2.8)+.31*hit+.12*dead);
-    if(boss){
-        path('M-39 16Q-103 -117 -28 -141L30 -96L62 -25L101 12L49 77L3 88Z',body,metal,3);
-        g.translate(-13,-93);
-        for(const k of [1,-1])antler(t,k,shine)
-    }
     path('M-12 -26L42 -105L39 -62Q111 -12 125 -10L87 -6L125 36L89 30L98 64L69 51L42 116L23 92L4 105L-26 60L-32 64L-49 14Z',body,dark,3);
     for(let j=0;j<8;j++){
         const a=.16+j*.23;
-        feather(8+j*4,-47+j*6,a,87-j*2+5*cos(t*3+j),31,cut?dark:j%2?body:base,j%2?edge:dark,boss?metal:null)
+        feather(8+j*4,-47+j*6,a,87-j*2+5*cos(t*3+j),31,cut?dark:j%2?body:base,j%2?edge:dark)
     }
     path('M-87 -8L-66 -38L-49 -47L-66 -100L-25 -54L4 -55L33 -100L31 -49L59 -6L27 -16L35 11L4 4L-27 21L-61 23L-84 16L-108 15L-119 -4Z',body,dark,3);
     path('M-107 -5L-77 -10L-66 -38L-53 -42L-24 -19L-60 2L-64 12L-96 12Z',cut?'#382534':edge);
@@ -155,11 +196,6 @@ export function creature(x,y,s,t,hit,dead,boss,cut){
     poly([-66,-22,-42,-26,-55,-17],shine);dot(-54,-22,2.8,pearl);
     line([-102,13,-59,5,-41,2],dark,3);
     poly([-83,11,-69,20,-68,9],pearl);
-    poly([4,-54,27,-88,18,-54],boss?metal:'#a96876');
-    if(boss){
-        path('M-69 -52L-38 -78L13 -64L-12 -36L-11 0L-35 -31L-60 -34Z',metal,dark,2);
-        gem(-32,-53,17,shine);
-        line([53,-33,65,56,31,86,-4,60],metal,5);gem(31,83,17,shine)
-    }
+    poly([4,-54,27,-88,18,-54],'#a96876');
     light();glow(-55,-22,26,shine,.49);pop();pop();pop();pop()
 }

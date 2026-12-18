@@ -58,10 +58,11 @@ assert.deepEqual([road.points[0],road.points.at(-1)],[road.from.p,road.to.p]);
 assert.equal(road.points.length,2);
 const pulsePlan=voyagePlan({state:state(83),content,events:rec(chat[83]).events},rec(chat[83]).action_input?.selection);
 const after={state:state(85),events:rec(chat[84]).events};
-const halt=voyageResult(pulsePlan,after);
-assert.equal(halt.status,"halt");
+const result=voyageResult(pulsePlan,after);
+assert.equal(result.status,'halt');
 // An open window is not by itself a confirmed PULSE stop.
-halt.signal=pulseStop(pulsePlan,after,halt);
+assert.equal(pulseStop(pulsePlan,after,result),false);
+const halt={location:result.location};
 const sheets=['world','dusk','dusk-04',city].map(id=>pick(m.db[id]));
 const atlas={sheets,groups,places,road,halt,hall};
 const encounters=['mage.flame_lance','mage.arcane_wave'].map(id=>{

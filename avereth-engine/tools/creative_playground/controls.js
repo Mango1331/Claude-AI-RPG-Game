@@ -6,7 +6,6 @@ export const button=(key,i,label,on=false,cls='')=>'<button type="button" class=
 export const options=(k,labels,n)=>labels.map((l,i)=>button(k,i,l,n===i)).join('');
 export const choices=(title,k,labels,n,cls)=>set(title,options(k,labels,n),cls);
 export const action=(key,label,extra='')=>'<div class="action">'+extra+button(key,0,label,false,'cta')+'</div>';
-export const hint=t=>'<p class="hint">'+t+'</p>';
 export const card=(t,b)=>'<div class="card"><strong>'+t+'</strong><p>'+b+'</p></div>';
 export const select=(title,k,labels,n)=>'<label><span class="barlabel">'+title+'</span><select data-key="'+k+'">'+labels.map((l,i)=>'<option value="'+i+'" '+(n===i?'selected':'')+'>'+l+'</option>').join('')+'</select></label>';
 export const stoneNames=['Smaragd','Rubin','Opal'];

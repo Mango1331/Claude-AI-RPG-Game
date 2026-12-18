@@ -1,6 +1,6 @@
 // Neris is a fictional portrait study. Movement follows the phrasing of three fixed lines.
 import {S,$,head,choices,button,action,stones,stoneNames,jewels,note} from './controls.js';
-import {g,W,H,T,local,pop,cos,sin,samples,random,ease,beat,clamp,layer,alpha,light,dot,oval,box,poly,path,line,star,text,grad,rad,glow,vignette,motes,images,cover,grain,brass,feather,gem} from './ink.js';
+import {g,W,H,T,local,pop,cos,sin,samples,random,beat,clamp,layer,alpha,light,dot,oval,box,path,line,star,text,grad,rad,glow,vignette,motes,images,cover,grain,brass,feather,gem} from './ink.js';
 import {flutter} from './motif.js';
 const lines=[
     {mood:'Vertraut',words:['„Als Kind dachte ich,','die Sterne wären Löcher','im Mantel der Nacht.“'],freq:330},
@@ -230,10 +230,10 @@ export default {
     phase:o=>S.p<.08?'Einatmen':S.p>.82?'Zuhören':'Erzählen',
     tip:o=>'Bewege den Zeiger für Blickkontakt. Ein Klick auf die Brosche öffnet das Uhrwerk.',
     change(k,i){
-        if(k==='inspect'){S.go(3);return 'goto'}
+        if(k==='inspect'){S.cross(3,935,686);return 'goto'}
         if(k==='mood'&&!S.paused())S.p=0
     },
-    point(op,x,y){if(op==='tap'&&onPin(x,y))S.go(3)},
+    point(op,x,y){if(op==='tap'&&onPin(x,y))S.cross(3,935,686)},
     cue(a,b,o){
         [.08,.32,.58].forEach((at,i)=>{
             if(a<at&&b>=at)note(lines[o.mood].freq*[1,1.25,1.5][o.mood===2?2-i:i],.83,.045,0,1.007,'triangle')

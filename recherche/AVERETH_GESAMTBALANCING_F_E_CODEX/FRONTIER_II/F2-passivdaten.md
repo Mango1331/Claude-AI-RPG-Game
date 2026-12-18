@@ -24,13 +24,23 @@ Die [Regeln](F2-passive.md) erklären, wo sich die Verteilung verschiebt.
 
 ## Welchen Unterschied die Figur macht
 
-PROFILE_PLACEHOLDER
+Die übrigen Reihen umfassen je 96 Starts pro Variante, 32 pro Klasse. Die Einträge zählen in dieser Reihenfolge **in F gelernt / Rare bis 29 gelernt / mindestens ein Passiv mit direkter Änderung**. Die letzte Zahl umfasst auch Ordinary.
+
+| Profil | Produkt | Frontier | Spur | Wacht | Flut |
+|---|---:|---:|---:|---:|---:|
+| H_risk, offensiv, endgültiger Tod | 19 / 19 / 5 | 79 / 70 / 82 | 66 / 26 / 67 | 74 / 31 / 71 | 78 / 60 / 79 |
+| H_study, spart auf Lernmittel | 33 / 33 / 11 | 92 / 66 / 96 | 84 / 17 / 89 | 78 / 26 / 90 | 92 / 65 / 95 |
+| H_cautious, defensiv, wägt Gefahr ab | 6 / 6 / 0 | 94 / 23 / 92 | 78 / 17 / 77 | 88 / 20 / 83 | 88 / 28 / 94 |
+
+**Risiko** lässt die seltene Entwicklung auch unter Abstand 8 zu. Bei Wacht zeigen 27 der 31 Figuren mit Rare einen messbaren Beitrag ihres Rare, bei Spur 25 der 26. Der Nenner enthält auch die tödlich endenden Läufe. In Tabellenreihenfolge starben 14, 18, 55, 66 und 57 Figuren endgültig. Von 32 Wacht-Magiern erreichen nur vier das Ziel. Der Vergleich der Überlebenden allein würde die kürzeren Chancen bis zum Tod unterschlagen.
+
+**Vorsicht** reduziert den Unterschied zwischen den Schwellen. In Ashbridge erhalten 23 bis 28 von 96 Figuren bei Abstand 6 ein Rare und 17 bis 20 beim Abstand 8. Alle 20 Rares von Wacht zeigen einen messbaren Beitrag. Im Lernprofil in Alderwatch liegen die beiden Gruppen mit 65 bis 66 und 17 bis 26 deutlich weiter auseinander. Wacht lernt dort trotz früherer Schwelle seltener in F als Spur. Gebiet, Markt, Investition und Verhalten ändern sich zwischen Profilen gemeinsam. Ebenso wechseln neben der Passivregel zwischen den Varianten Kampf und Auftragsangebot. Die Unterschiede lassen sich daraus keiner einzelnen Ursache zuschreiben.
 
 ## Namen, Wirkungen und Entscheidungen
 
 Die 394 regulären Wacht-Angebote umfassen 24 Namen und 23 mechanische Varianten. Frontier liefert 17 und 21, Spur 23 und 20, Flut 25 und 29. Wir vergleichen Geltungsbereich, Bedingung, Effekte und deren Zahlenwerte. Derselbe Name kann je nach Angriff unterschiedliche Werte verändern. Verschiedene Namen können dagegen genau denselben Bonus geben.
 
-- Beim Warrior stellen *Tempered Edge* in Frontier 57 von 64 Erstangeboten, in Wacht 27. In Wacht kommt 29-mal *Hold Fast* zuerst. Beim Rogue sinkt *Steady Point* von 49 auf 24, daneben steht 30-mal *Hold Fast*. Die gezeigte Verteidigung verschiebt die Entwicklung beider Klassen.
+- Beim Warrior stellt *Tempered Edge* in Frontier 57 von 64 Erstangeboten, in Wacht 27. In Wacht kommt 29-mal *Hold Fast* zuerst. Beim Rogue sinkt *Steady Point* von 49 auf 24, daneben steht 30-mal *Hold Fast*. Die gezeigte Verteidigung verschiebt die Entwicklung beider Klassen.
 - Beim Mage ergeben acht Wacht-Namen fünf Mechaniken. 51-mal *Spell Rhythm*, dreimal *Keep Pace* sowie je einmal *Gather the Embers* und *Rising Tide* ergeben 56 von 64 Einstiegen mit derselben Rückerstattung von bis zu zwei Punkten. Auch in Spur sind es 45 von 61. Über die ganze reguläre Laufbahn lernen bei Wacht 14 Figuren zwei mechanisch identische Passive, bei Spur 13, Flut 23 und Frontier eine. In der Lernreihe sind es sogar 19 von 96 bei Wacht. Die Boni können sich innerhalb ihrer Grenzen sinnvoll ergänzen. Für mehr Abwechslung wäre ein anderes belegtes Motiv bei bereits vorhandener gleichartiger Wirkung der erste Ansatz.
 - In der Lernreihe erhält unter Flut bei 24 von 32 Magiern zuerst ein Rare den Vortritt, davon 18-mal *Red Reckoning*. Bei Wacht sind es neun Rares, bei Spur zehn. Bei demselben Klassenprofil kann also entweder ein einzelnes Rare oder eine gewöhnliche Rückerstattung dominieren.
 
@@ -38,11 +48,11 @@ Die 394 regulären Wacht-Angebote umfassen 24 Namen und 23 mechanische Varianten
 
 **Eine echte Ablehnung** zeigt der offensive Rogue mit Seed `2845965694` in H_risk unter Wacht. Nach *Steady Point* auf 6, *Reaping Tide* auf 9 und *Ashen Harvest* auf 21 lässt er auf 25 *Break the Ring* aus und hält den letzten Platz frei. Der Flut-Mage mit Seed `2649840077` lehnt in H_regular auf 16 *Spellweave* ab und erwirbt auf 22 *Break the Crown*. Dieses Rare beeinflusst in 18 Folgekämpfen 21-mal den magischen Rohschaden.
 
-SLOTS_PLACEHOLDER
+**Die Grenze der natürlichen Stichprobe** zeigt sich bei vollen Plätzen. Die vier Reihen umfassen 2.400 Laufbahnen aus 480 Startwerten. Es gab 4.126 Angebote, davon 3.107 Ordinary und 1.019 Rare. Die simulierten Figuren nahmen 4.112 an und lehnten 14 Ordinary ab. Am Ende warteten zusätzlich 34 Belege, davon 30 wegen fehlenden Zusatznutzens. 69 Figuren belegten alle vier Plätze, keine tauschte. Die [isolierte Tauschprobe](F2-passive.md) bleibt für diesen Pfad notwendig. Die beiden beschriebenen Fälle waren die einzigen Angebote aus der E-Kombination. Die Laufbahnen lieferten keine Elite-, Boss- oder Legendary-Angebote. Separate Kampfszenarien simulieren keine solche Erwerbsfrequenz.
 
 ## Wie streng die Wirkung gemessen ist
 
-Von 394 angenommenen Wacht-Passiven in H_regular erleben 380 noch einen Kampf, 374 eine passende Situation, 360 mindestens eine Auslösung und 282 eine direkt nachweisbare Änderung. Die 343 Ordinary liefern 313 Auslösende und 241 mit Änderung, die 51 Rare entsprechend 47 und 41. Die neun auf Stufe 30 oder höher angenommenen Angebote haben keine Folgekämpfe mehr. Insgesamt sind es 9.427 Auslösungen und 5.091 Änderungen auf Ebene der Quelle. Mehrere Passive können dieselbe Aktion beeinflussen.
+Von 394 angenommenen Wacht-Passiven in H_regular erleben 380 noch einen Kampf, 374 eine passende Situation, 360 mindestens eine Auslösung und 282 eine direkt nachweisbare Änderung. Von 343 Ordinary lösen 313 aus und 241 ändern einen Messwert. Bei 51 Rare sind es 47 und 41. Die neun auf Stufe 30 oder höher angenommenen Angebote haben keine Folgekämpfe mehr. Insgesamt sind es 9.427 Auslösungen und 5.091 Änderungen auf Ebene der Quelle. Mehrere Passive können dieselbe Aktion beeinflussen.
 
 Die Messung in `adventure/telemetry.mjs` vergleicht eine Quelle mit ihrem Wegfall auf derselben Berechnungsstufe. Bei ATK und MATK betrifft das den Rohschaden, bei DEF und MDEF den Schutz nach der Untergrenze, bei Krit das Ergebnis desselben Wurfs oder den Multiplikator und bei Rückflüssen den tatsächlich noch nutzbaren Betrag. Das belegt keine zusätzlich gewonnenen Kämpfe.
 

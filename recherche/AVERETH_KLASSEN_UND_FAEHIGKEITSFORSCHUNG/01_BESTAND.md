@@ -1,5 +1,7 @@
 # 1 · Was Avereth heute tatsächlich kann
 
+[Übersicht](README.md) · [Kapitel 2 →](02_SPIELPRAXIS.md)
+
 **Prüfstand** · A0 .311 bei [5beeb9e7](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/5beeb9e77a235e91e4f35de2025a620cbb541d66), V4-C, Ruleset 2. Statische Lektüre und [gezielte Offline-Proben](02_SPIELPRAXIS.md). Zahlen in diesem Kapitel beschreiben den Iststand. Maßgeblich für die Gestaltung bleiben [Kanon §§5 und 8](../../02_DESIGN_KANON.md), [Entscheidungsregister](../../ideenregister/register.json) und spätere Nutzerentscheidungen. Die Installation eines persönlichen Spiels ist unbekannt.
 
 ## Das Angebot bei Spielbeginn

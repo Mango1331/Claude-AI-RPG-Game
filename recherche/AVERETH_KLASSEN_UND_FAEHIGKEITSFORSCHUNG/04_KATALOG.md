@@ -1,5 +1,7 @@
 # 4 · Katalog für spielbare Entscheidungen
 
+[Übersicht](README.md) · [← Kapitel 3](03_ENTWICKLUNG.md) · [Kapitel 5 →](05_ZUSTAENDE.md)
+
 Alle Namen sind Vorschläge. Der angegebene Rang bezeichnet einen sinnvollen **ersten Versuch**. Ein Fund, eine Lehre und eine persönliche Entwicklung können dieselbe zugelassene Form liefern. Die Techniken bilden keinen Klassenbaum. Die Figuren in [Kapitel 6](06_FIGUREN_UND_FELDSCHLACHT.md) tragen jeweils nur einen Teil davon.
 
 | Kürzel | Was die Engine leisten müsste |

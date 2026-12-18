@@ -1,5 +1,7 @@
 # 5 · Zustände, Gegenwehr und gemeinsame Mechanik
 
+[Übersicht](README.md) · [← Kapitel 4](04_KATALOG.md) · [Kapitel 6 →](06_FIGUREN_UND_FELDSCHLACHT.md)
+
 **Designprobe.** Ein Schurke blutet. Bleibt er stehen, hat die Gefährtin noch Zeit zum Abbinden. Läuft er, kostet die Bewegung den ohnehin fälligen Blutverlust sofort. Das kann vernünftig sein, wenn er damit dem angekündigten Ansturm entkommt. Jetzt haben der Schritt, die Position der Helferin und sogar die Zugreihenfolge Bedeutung. Der Zustand hat genau eine verständliche Folge. Niemand muss auf seinen ganzen nächsten Zug verzichten.
 
 ## Was bereits da ist
@@ -65,11 +67,12 @@ Eine Quelle beantragt genau eine definierte Wirkung. Das Zielprofil prüft nache
 | Verbrauchsgut | Der Verband stoppt Blutung, ein einzelnes Fläschchen löst spezifisches Gift | Bestand und Anwendung atomar. Ein bekannter einfacher Ausweg bleibt auch ohne Kauf. Keine automatische Entnahme aus fremdem Besitz. |
 
 Die [Vorgaben für NPC-Kampfgegenstände](../AVERETH_WIRTSCHAFTSSIMULATION/00_DISKUSSION_USER_GPT.md) gelten auch für Reiniger. Bei feindlichen Personen temporäres Inventar nach Profil, Beruf, Rang und Wohlstand nur bei neuem Kampf erzeugen. Innerhalb derselben Begegnung einschließlich Fortsetzung und Reload bleibt Verbrauch erhalten. Nur Unverbrauchtes kann gemäß Beuteregel übergehen. Rest bei überlebenden Feinden nach Abschluss verwerfen. Permanente Gegenstände, Gefährtenbesitz und temporärer Bestand dürfen nicht dieselbe Einheit liefern.
+
 ## Technischer Entwurf für einen späteren Auftrag
 
 ### Eine Definition und genau eine dauerhafte Wahrheit
 
-Die [bisherige Encounter-Faltung](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/state.js) bleibt zuständig. Laufende Instanzen liegen an `enc.combatants[id].current.effects`. Für ein Signal an einem Ort oder einer Formation braucht es später einen eigenen geprüften Encounter-Anker. Die Simulationsspur ist eine Projektion des Übergangs. Sie darf denselben Impuls nicht nochmals anwenden. Ein altes Defensivwort, das heute vom Quellzug abhängt, behält zunächst seine heutige Uhr.
+Die [bisherige Encounter-Faltung](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/state.js) bleibt zuständig. Laufende Instanzen liegen an `enc.combatants[id].current.effects`. Für ein Signal an einem Ort oder einer Formation braucht es später einen eigenen geprüften Encounter-Anker. Die Simulationsspur ist eine Projektion des Übergangs. Sie darf denselben Impuls nicht nochmals anwenden. Bestehende Schutzeffekte, die mit dem Zug des Anwenders ablaufen, behalten diesen Zeitpunkt.
 
 | Ebene | Mindestfelder und Regel |
 |---|---|
@@ -112,7 +115,7 @@ B+ bleibt [Forschungsrichtung](../../ideenregister/REGISTER.md#ent-234) mit ank�
 
 ## Die 22 symbolischen Gegenproben
 
-[windows.mjs](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a3bb44ab38311f271a2f621e6a74504933f45c26/avereth-engine/tools/skill_research/windows.mjs) verarbeitet einen Träger, eine Fälligkeit und symbolische Anforderungen. Jedes Szenario wurde an jeder Operationsgrenze als JSON gespeichert, erneut geladen, auf Kopie fortgesetzt und mit ununterbrochener Fortsetzung verglichen. Das ist keine Prüfung des produktiven Saves.
+[windows.mjs](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/33f9180a64c9aa5b789941c6f44f6d48ec72b3ea/avereth-engine/tools/skill_research/windows.mjs) verarbeitet einen Träger, eine Fälligkeit und symbolische Anforderungen. Jedes Szenario wurde an jeder Operationsgrenze als JSON gespeichert, erneut geladen, auf Kopie fortgesetzt und mit ununterbrochener Fortsetzung verglichen. Das ist keine Prüfung des produktiven Saves.
 
 | Gruppe | Fälle | Ergebnis |
 |---|---:|---|

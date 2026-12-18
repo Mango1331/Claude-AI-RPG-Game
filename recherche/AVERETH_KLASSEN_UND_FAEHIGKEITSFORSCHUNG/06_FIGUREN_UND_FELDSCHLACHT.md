@@ -1,5 +1,7 @@
 # 6 · Sechs Figuren am selben Übergang
 
+[Übersicht](README.md) · [← Kapitel 5](05_ZUSTAENDE.md) · [Kapitel 7 →](07_BEWERTUNG.md)
+
 **Ein spielbarer Vergleich auf Papier.** Eine Fähre liegt am Südufer. Auf der Rampe steht ein Karren mit Verbandszeug. Ein Bote ist noch auf der anderen Seite. Die Glocke warnt vor einem zweiten Trupp. Der Fährmann will ablegen. Die Figuren, Orte und Ereignisse hier sind Entwürfe. Kein neuer Eintrag in der Weltchronik. Rangbuchstaben bezeichnen Machtränge. Ob und wann die Gilde einen Auftrag vergibt, bleibt unabhängig.
 
 ## Zwei Magier

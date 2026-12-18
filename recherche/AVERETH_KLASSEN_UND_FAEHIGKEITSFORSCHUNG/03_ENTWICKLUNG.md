@@ -1,6 +1,8 @@
 # 3 · Wie eine Figur zu ihrem eigenen Stil kommt
 
-**Empfehlung als Vorschlag.** Die Basisklasse beantwortet, was der Figur leichtfällt. Ihre Entwicklung beantwortet, welche Probleme sie lösen gelernt hat. Die persönliche Signatur beantwortet, worauf sie dafür verzichtet. Eine Entscheidung soll sich später in einer Szene nacherzählen lassen. „Ich habe aus einer halb verbrauchten Rune einen Schutz für den Nachzügler gemacht“ ist dafür ein guter Prüfstein.
+[Übersicht](README.md) · [← Kapitel 2](02_SPIELPRAXIS.md) · [Kapitel 4 →](04_KATALOG.md)
+
+**Empfehlung.** Die Basisklasse beantwortet, was der Figur leichtfällt. Ihre Entwicklung beantwortet, welche Probleme sie lösen gelernt hat. Die persönliche Signatur beantwortet, worauf sie dafür verzichtet. Eine Entscheidung soll sich später in einer Szene nacherzählen lassen. „Ich habe aus einer halb verbrauchten Rune einen Schutz für den Nachzügler gemacht“ ist dafür ein guter Prüfstein.
 
 ## Drei Gesamtsysteme im Vergleich
 
@@ -66,6 +68,6 @@ Die aktuelle Stilzählung vermischt **womit** und **wozu**. Beides getrennt füh
 
 ## Was der kleine Lernversuch zeigt
 
-[lessons.mjs](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a3bb44ab38311f271a2f621e6a74504933f45c26/avereth-engine/tools/skill_research/lessons.mjs) stellt sechs Fälle mit je zwei Ausgängen nach. Gleiche Wirkung und passende abgeschlossene Übung liefern bei Meister, Manual oder Experiment dieselbe Wahl. 99 Kopien der Wirkung allein, Übung aus derselben Ursache, fremde Leistung, unwirksamer Einsatz, Gerücht, unvollständiges Training und verbrauchte Belege liefern keine. Eine angenommene Wahl sperrt die Schwesterform, Rücknahme des Ursprungs macht den alten Vorschlag unbrauchbar.
+[lessons.mjs](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/33f9180a64c9aa5b789941c6f44f6d48ec72b3ea/avereth-engine/tools/skill_research/lessons.mjs) stellt sechs Fälle mit je zwei Ausgängen nach. Gleiche Wirkung und passende abgeschlossene Übung liefern bei Meister, Manual oder Experiment dieselbe Wahl. 99 Kopien der Wirkung allein, Übung aus derselben Ursache, fremde Leistung, unwirksamer Einsatz, Gerücht, unvollständiges Training und verbrauchte Belege liefern keine. Eine angenommene Wahl sperrt die Schwesterform, Rücknahme des Ursprungs macht den alten Vorschlag unbrauchbar.
 
 Das prüft die Logik der Trennung. Alle Eingaben sind erfunden. Es gibt keinen Beleg dafür, dass solche Gelegenheiten im realen E-Spiel oft genug auftreten. Deshalb zuerst im bestehenden Spielprotokoll sichtbar machen, welche Alternativen entstanden wären. Falls fast alle Runs leer bleiben, Quellen verbreitern oder die gewünschte Wirkung in einer geeigneten Lehrprobe erlebbar machen. Keine neuen Zählaufgaben.

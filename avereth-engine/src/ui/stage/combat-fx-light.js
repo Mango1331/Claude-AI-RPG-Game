@@ -13,6 +13,12 @@ export function ease(t) {
 // projectile, light on the ground and the last flecks of a hit.
 const inks = {
     arcane: ['#4133ee', '#24beff', '#a8fff9'],
+    // Accents within the same arcane family. These are not new aspects.
+    spark: ['#136aaf', '#67ceff', '#f3ffff'],
+    bolt: ['#5625cc', '#ac86ff', '#d2faff'],
+    focus: ['#17438e', '#e9b65d', '#fff4bd'],
+    blink: ['#452499', '#8795ff', '#d9fff6'],
+    mend: ['#08603e', '#51e7a5', '#fcffbf'],
     fire: ['#e32306', '#ff7708', '#ffe977'],
     ice: ['#1278db', '#55e3ff', '#eeffff'],
     lightning: ['#4727dc', '#a491ff', '#fdfbc1'],

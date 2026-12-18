@@ -106,12 +106,12 @@ export function charge(c, data) {
     const { hand:{x,y}, source, r, fx, parts, colors, element, wind, flight, time } = data;
     const power = ease(wind*1.35)*(1-ease(flight*2.4));
     if (power <= 0) return;
-    const radius = r*power*(fx === 'spark' ? .48 : .91);
+    const radius = r*power*(fx === 'spark' ? .4 : .91);
     const charging = Object.hasOwn(charges,parts.charge);
     c.save();
     c.globalAlpha *= power;
     if (charging) {
-        glow(c,source.x,source.feet,r*2.35,colors[0],.49,.19);
+        if(fx!=='spark')glow(c,source.x,source.feet,r*2.35,colors[0],.49,.19);
         glow(c,x,y,radius*2.75,colors[0],.56);
         glow(c,x,y,radius*1.25,colors[1],.54);
     }
@@ -121,13 +121,16 @@ export function charge(c, data) {
         seal(c,x,y,radius,time*1.31,colors,mix(1,fx === 'wave' ? .46 : .71,wind),element === 'fire' ? 3 : 6);
     } else if (parts.sigil === 'compass') compass(c,x,y,radius,time,colors,wind);
     else if (parts.sigil === 'knot') knot(c,x,y,radius,time,colors);
-    if (charging) charges[parts.charge](c,data,radius);
+    if (charging) {
+        if(fx==='spark')star(c,x,y,radius*(.5+.45*wind),colors[2],time*.78);
+        else charges[parts.charge](c,data,radius);
+    }
     c.restore();
 }
 
 // A growing convex shell with inset scales. Focus compresses the shell
 // around a second moving lens. An actual absorption relights a small area.
-export function barrier(c, actor, colors, phase, time, focused, impact = false) {
+export function barrier(c, actor, colors, phase, time, focused, impact = false, fade = 0) {
     if (phase <= 0) return;
     const [shade, light, edge] = colors;
     const r = actor.height * (impact ? .5 : .61) * (.78 + .22*phase);
@@ -140,7 +143,7 @@ export function barrier(c, actor, colors, phase, time, focused, impact = false) 
     const center = r*(focused ? .34 : .28);
     c.save();
     c.translate(center, 0);
-    c.scale(focused ? .39 : .55, 1);
+    c.scale(focused ? .39-.23*fade : .55, 1);
     c.beginPath();
     c.arc(0, 0, r, 0, tau);
     const glass = c.createLinearGradient(-r, 0, r, 0);
@@ -148,10 +151,11 @@ export function barrier(c, actor, colors, phase, time, focused, impact = false) 
     glass.addColorStop(.33, shade+'1a');
     glass.addColorStop(.84, light+'86');
     glass.addColorStop(1, edge+'cc');
-    paint(c, glass);
+    paint(c, glass,0,1-fade);
     paint(c, light, r*.06, .55);
     paint(c, edge, 2);
     c.clip();
+    c.globalAlpha*=1-fade;
     const cell = r*.22;
     for (let i = -3; i <= 3; ++i) {
         for (let j = -3; j <= 3; ++j) {
@@ -167,9 +171,23 @@ export function barrier(c, actor, colors, phase, time, focused, impact = false) 
     }
     c.restore();
     if (focused) {
-        seal(c, .72*r, 0, .76*r, -time*1.31, colors, .47);
-        star(c, .73*r, 0, r*.43, edge, time*.47);
-    } else {
+        // The compass closes into the same gold lozenge at the lens.
+        const x=(.72-.23*fade)*r;
+        const iris=r*(1-.82*fade);
+        seal(c,x,0,.76*iris,-time*1.31,colors,.47);
+        polygon(c,[x,-iris,x+iris*.32,0,x,iris,x-iris*.32,0]);
+        paint(c,light,r*.033,.61);
+        paint(c,edge,1.56);
+        star(c,x,0,r*(.43+.32*Math.sin(Math.PI*fade)),edge,time*.47);
+    } else if(!impact) {
+        // The last sweep of light runs along the existing shell.
+        const a=1.48*fade;
+        for(const sign of [-1,1]){
+            c.beginPath();
+            c.ellipse(center,0,r*.55,r,0,sign*a-.31,sign*a+.31);
+            paint(c,light,r*.06,.53);
+            paint(c,edge,2.1);
+        }
         for (const i of [-1, 1]) {
             const a = i * (1.42 - .92*phase);
             star(c, center + Math.cos(a)*r*.55, Math.sin(a)*r, r*.18, edge, a);
@@ -178,20 +196,63 @@ export function barrier(c, actor, colors, phase, time, focused, impact = false) 
     c.restore();
 }
 
-export function blink(c, { source, colors, wind, flight, age, time, detail }) {
-    const p = ease(wind) * (1 - ease(age/.61));
-    if (p <= 0) return;
-    const [, light, edge] = colors;
-    const r = source.height*.55;
+// The actor switches anchors halfway through the booked path. Close both
+// curtains completely at that instant. No second silhouette or invented stop.
+export function blink(c,{source,colors,wind,flight,age,time,detail}){
+    const aperture=ease(Math.abs(2*flight-1));
+    const fade=ease(age/.79);
+    const power=ease(wind)*aperture*(1-fade);
+    if(power<=0)return;
+    const [shade,light,edge]=colors;
+    const r=source.height*.57;
+    const span=r*aperture*(.48+.38*fade);
     c.save();
-    c.globalAlpha *= p;
-    c.translate(source.x, source.y);
-    glow(c, 0, 0, r*1.61, light, .61, .8);
-    seal(c, 0, 0, r, time*2, colors, .16 + .58*Math.abs(2*flight-1));
-    for (let i = 0; i < 52*detail; ++i) {
-        const d = (noise(i+2) + time*.92) % 1;
-        const x = (noise(i)*2-1)*r*(.46 + .29*d);
-        gem(c, x, r*(1-2*d), r*.017, r*.29*noise(i+3), i%2 ? light : edge, Math.sin(d*Math.PI));
+    c.globalAlpha*=power;
+    c.translate(source.x,source.y);
+    glow(c,0,0,r*1.38,shade,.67);
+    glow(c,0,source.feet-source.y,r*aperture,light,.76,.14);
+    for(const sign of [-1,1]){
+        c.beginPath();
+        c.moveTo(0,-r);
+        c.bezierCurveTo(sign*span*1.41,-.73*r,sign*span*1.38,.68*r,0,r);
+        paint(c,light,r*.087,.32);
+        paint(c,edge,2.13);
+        const dir=flight<.5?-1:1;
+        for(let i=0;i<13*detail;i++){
+            const t=(noise(i+2)+time*.97)%1;
+            const y=r*(1-2*t)*dir;
+            const x=sign*span*(.41+noise(i)*.97)*Math.sin(t*Math.PI);
+            gem(c,x,y,r*.014,r*(.05+.19*noise(i+3))*(1-fade),i%2?edge:light,Math.sin(t*Math.PI));
+        }
     }
+    c.restore();
+}
+
+// Restored HP come back to this actor only. Short, climbing threads gather
+// into the chest, with no outward strike, splash or additional HP number.
+export function mend(c,source,[shade,light,edge],p){
+    if(p<0||p>=1)return;
+    const r=source.height*.51;
+    c.save();
+    c.translate(source.x,source.y);
+    c.globalAlpha*=1-ease((p-.51)*2.05);
+    glow(c,0,0,r,shade,.69);
+    glow(c,0,source.feet-source.y,r*.91,light,.67*(1-p),.19);
+    for(const sign of [-1,1]){
+        for(let i=0;i<3;i++){
+            const q=ease((p-.065*i)*1.46);
+            const x=t=>sign*r*(.39+.22*i)*Math.sin(t*Math.PI);
+            const y=t=>r*(.94-1.08*t);
+            c.beginPath();
+            for(let k=0;k<=18;k++){
+                const t=Math.max(0,q-(1-k/18)*.49);
+                c.lineTo(x(t),y(t));
+            }
+            paint(c,light,r*.089,.29);
+            paint(c,edge,1.51);
+            gem(c,x(q),y(q),r*.033,r*.11,edge);
+        }
+    }
+    star(c,0,-.14*r,r*(.12+.35*ease(p*1.22)),edge);
     c.restore();
 }

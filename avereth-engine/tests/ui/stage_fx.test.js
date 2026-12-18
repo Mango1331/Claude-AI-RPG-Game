@@ -100,7 +100,7 @@ test('Starter casts, movement, weapon beats and defense draw distinct repeatable
     })) for (const skill of skills.split(' ')) {
         const self = ['guard','deflect','arcane_ward','focused_ward','blink','evasive_step'].includes(skill);
         const to = self ? [] : ['cleave','arcane_wave','fan_of_blades'].includes(skill) ? [left,right] : [left];
-        const b = beat(cls+'.'+skill,to);
+        const b = beat(cls+'.'+skill,to,skill==='blink'?{kind:'path',from:0,to:1}:{});
         const signature = frame(b,.81,to) + frame(b,1.083,to);
         assert.ok(!signatures.has(signature), skill);
         signatures.add(signature);
@@ -119,4 +119,43 @@ test('Composed projectiles take structured aspects and stay deterministic when s
         signatures.add(release);
     }
     assert.equal(signatures.size,4);
+});
+
+test('Nachtfalter | HP restoration lights only the user after a positive, consistent receipt',()=>{
+    const restore={resource:'hp',amount:7,before:42,after:49};
+    for(const kind of ['item','skill']){
+        const b=beat(null,[],{kind,restore});
+        const copy=structuredClone(b);
+        assert.equal(frame(b,.99,[]),'[]');
+        assert.match(frame(b,1.34,[]),/51e7a5/);
+        assert.deepEqual(b,copy);
+        for(const patch of [{resource:'mp'},{amount:0,after:42},{amount:1},{after:null}]){
+            const other=beat(null,[],{kind,restore:{...restore,...patch}});
+            assert.equal(frame(other,1.34,[]),'[]');
+        }
+    }
+});
+
+test('Nachtfalter | Blink needs an actual path, and the wave has one receding seam per affected band',()=>{
+    const blink=beat('mage.blink',[]);
+    assert.equal(frame(blink,.81,[]),'[]');
+    const trip=beat('mage.blink',[],{kind:'path',from:0,to:1});
+    assert.notEqual(frame(trip,.81,[]),'[]');
+    assert.notEqual(frame(trip,1.18,[]),frame(trip,.81,[]));
+    const to=[left,center,right],b=beat('mage.arcane_wave',to);
+    const tail=frame(b,1.28,to);
+    assert.equal(tail,frame(beat('mage.arcane_wave',[left,right]),1.28,[right,left]));
+    assert.ok(tail.includes('["translate",631,270]'));
+    for(const h of b.hits){h.absorbed=h.damage;h.after=h.before;}
+    assert.ok(!frame(b,1.28,to).includes('["translate",631,270]'));
+});
+
+test('Nachtfalter | the spark ends first and absorbed heat dissipates before a direct hit',()=>{
+    const after=(b,ms)=>frame(b,1+ms/b.contact,[left]);
+    const fire=beat('mage.flame_lance',[left]);
+    assert.match(after(fire,1000),/#ff7708/);
+    fire.hits[0].absorbed=6;
+    assert.doesNotMatch(after(fire,1000),/#ff7708/);
+    assert.doesNotMatch(after(beat('mage.basic_attack',[left]),660),/#67ceff/);
+    assert.match(after(beat('mage.arcane_bolt',[left]),660),/#ac86ff/);
 });

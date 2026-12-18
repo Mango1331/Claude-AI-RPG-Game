@@ -8,8 +8,8 @@ export const slots = Object.freeze({
     path:['arc','straight','high','weave'],
     wave:['pressure','wall','rift'],
     barrier:['shell','lens'],
-    impact:['flare','nova','fracture','vortex'],
-    echo:['ring','embers','aurora','frost','petals','prisms'],
+    impact:['flare','nova','fracture','vortex','pin','jet','vent'],
+    echo:['ring','embers','aurora','frost','petals','prisms','unwind'],
     particles:['sparks','cinders','shards','stars'],
     steel:['steel','quill','prism'],
     blade:['blade','shard','crescent']
@@ -20,7 +20,13 @@ const flash = {impact:'flare',echo:'ring',particles:'sparks'};
 const fire = {impact:'flare',echo:'embers',particles:'cinders'};
 const cast = {sigil:'seal',charge:'gather'};
 const shot = {...cast,...flash,core:'bolt',trail:'braid',path:'arc'};
+const thread = {sigil:'knot',charge:'orbit',impact:'pin',echo:'unwind',particles:'off'};
 const heads = {
+    arcane:thread,
+    nature:{sigil:'knot',core:'orb',echo:'petals',particles:'off'},
+    earth:{core:'shard',path:'high',impact:'fracture',echo:'prisms',particles:'shards'},
+    water:{core:'orb',path:'high',impact:'pin',echo:'ring',particles:'off'},
+    wind:{core:'spark',path:'weave',impact:'vortex',echo:'ring',particles:'off'},
     ice: {sigil:'compass',charge:'orbit',core:'shard',trail:'frost',path:'straight',impact:'fracture',echo:'frost',particles:'shards'},
     fire: {...fire,charge:'forge',core:'orb',trail:'flame',path:'high'},
     lightning:{sigil:'knot',charge:'orbit',core:'spark',trail:'lightning',path:'weave',impact:'nova',echo:'aurora',particles:'stars'},
@@ -35,16 +41,19 @@ export function partsFor(fx,element,scale=1) {
     const parts = {...empty};
     const material = Object.hasOwn(heads,element) ? heads[element] : {};
     switch(fx){
-        case 'flame':return {...parts,...shot,...fire,core:'lance',trail:'flame'};
-        case 'spark':return {...parts,...shot,core:'spark'};
+        case 'flame':return {...parts,...shot,...fire,charge:'forge',core:'lance',trail:'flame',path:'straight',impact:'jet'};
+        case 'spark':return {...parts,charge:'gather',core:'spark',trail:'braid',path:'straight',impact:'pin',particles:'sparks'};
         case 'bolt':return {...parts,...shot,...material};
         case 'wave': {
+            // One fading seam across the band, with a brief upstroke per hit.
+            if(element==='arcane')return {...parts,...cast,wave:'pressure',impact:'vent'};
             const wave=element==='ice'?'wall':element==='shadow'||element==='lightning'?'rift':'pressure';
             const {sigil,charge,impact,echo,particles}={...cast,...flash,...material};
             return {...parts,sigil,charge,impact,echo,particles,wave};
         }
-        case 'focus':case 'ward':
-            return {...parts,...cast,barrier:fx==='focus'||element==='lightning'||scale>1.1?'lens':'shell'};
+        case 'focus':return {...parts,sigil:'compass',charge:'orbit',barrier:'lens'};
+        case 'ward':
+            return {...parts,...cast,barrier:element==='lightning'||scale>1.1?'lens':'shell'};
         case 'fan':return {...parts,...flash,blade:'blade'};
         case 'cleave':return {...parts,...flash,steel:'prism'};
         case 'cut':case 'quick':case 'razor':case 'guarded':return {...parts,...flash,steel:'quill'};
@@ -59,14 +68,13 @@ export function partsFor(fx,element,scale=1) {
 export function illuminate(parts,element,scale=1) {
     if(scale<=1||parts.sigil==='off')return;
     const grand=scale>=1.2;
-    const warm=['fire','light','wind','nature'].includes(element);
     if(grand)parts.sigil='astrolabe';
     else if(parts.sigil==='seal')parts.sigil='dial';
-    if(parts.echo!=='off'&&(grand||warm||element==='arcane'))
-        parts.echo=warm?'petals':'prisms';
-    if(parts.core!=='off'&&grand){
-        if(warm)parts.core='firebird';
-        else if(element!=='ice')parts.core='eclipse';
+    // Rank can ornament the source and projectile. It must not change
+    // the material left behind or turn a focused lance into another shape.
+    if(grand&&parts.core==='orb'){
+        if(element==='fire')parts.core='firebird';
+        if(element==='shadow')parts.core='eclipse';
     }
 }
 

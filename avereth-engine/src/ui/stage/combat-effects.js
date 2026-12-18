@@ -6,7 +6,7 @@ import { impact } from './combat-fx-impact.js';
 import { projectile } from './combat-fx-projectiles.js';
 import { wave } from './combat-fx-waves.js';
 import { clamp, ease, glow, spare, ink } from './combat-fx-light.js';
-import { charge, barrier, blink } from './combat-fx-magic.js';
+import { charge, barrier, blink, mend } from './combat-fx-magic.js';
 import { defend, steel, footwork } from './combat-fx-steel.js';
 
 const spells = new Set(['spark','bolt','flame','wave']);
@@ -97,7 +97,12 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     const magic = spells.has(fx);
     const ward = fx === 'ward' || fx === 'focus';
     const attack = e.kind === 'attack';
-    if (!attack && !ward && !movement.has(fx) && !defense.has(fx) && fx !== 'blink') return;
+    const restore=e.restore;
+    const healing=elapsed>=contact && (e.kind==='item'||e.kind==='skill') && restore?.resource==='hp' &&
+        Number.isFinite(restore.before) && Number.isFinite(restore.after) &&
+        restore.amount>0 && restore.after-restore.before===restore.amount;
+    if(fx==='blink'&&(e.kind!=='path'||!Number.isFinite(e.from)||!Number.isFinite(e.to)||e.from===e.to))return;
+    if (!healing && !attack && !ward && !movement.has(fx) && !defense.has(fx) && fx !== 'blink') return;
     // IDs survive filtering, including when a cast member is absent. Legacy
     // projections without IDs pass the target array in exact strike order.
     const targets = [], contacts = [];
@@ -114,25 +119,28 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     const progress = elapsed / duration;
     const hand = source.crystal || { x: source.x + (source.facing || 1)*source.height*.26, y: source.y - source.height*.16 };
     const quick = ['quick','cut','razor','guarded','thrust','lunge','fan','dodge','deflect','bow'].includes(fx);
-    const colors = ink(element, magic || ward || fx === 'blink' ? 'arcane' : quick ? 'steel' : 'gold');
+    const colors = element==='arcane' ? ink(fx,'arcane') : ink(element,quick?'steel':'gold');
     const r = Math.min(127, Math.max(29, source.height*.44)) * scale;
-    const detail = variant === 'clear' ? .48 : magic&&targets.length>2 ? Math.max(.26,1.8/targets.length) : 1;
+    // A single wave has the same outline regardless of interior targets.
+    const detail = variant === 'clear' ? .48 : 1;
     const data = { source, targets, hand, colors, r, wind, flight, age, progress, time: elapsed*.001,
         magic, element, fx, strike, detail, parts, variant: recipe.variant };
     c.save();
     c.lineCap = c.lineJoin = 'round';
     c.globalAlpha *= (variant === 'clear' ? .72 : 1) * ease((duration-elapsed)/220);
-    const lit = (magic || ward) && age < 1.55;
+    const lit = (magic || ward || healing || fx==='blink') && age < 1.55;
     const w = lit && (c.canvas.clientWidth || c.canvas.width);
     const h = lit && (c.canvas.clientHeight || c.canvas.height);
     if (magic || ward) {
-        if (parts.charge !== 'off') ambient(c, data, w, h);
-        if (magic && variant!=='clear' && parts.charge!=='off')gather(c,data);
+        if (fx!=='spark' && parts.charge !== 'off') ambient(c, data, w, h);
+        if (magic && fx!=='spark' && variant!=='clear' && parts.charge!=='off')gather(c,data);
         charge(c, data);
         if (ward && parts.barrier !== 'off') {
-            const power = ease((wind*.28+flight*.72))*(1-ease(age/1.49));
-            barrier(c, source, colors, power, data.time, parts.barrier === 'lens');
-        } else if (parts.wave !== 'off') wave(c, data);
+            const focused=parts.barrier==='lens';
+            const fade=ease(age/(focused?1.52:1.13));
+            const power=ease(wind*.18+flight*.82)*(1-fade);
+            barrier(c,source,colors,power,data.time,focused,false,fade);
+        } else if (parts.wave !== 'off') wave(c,data,contacts);
         else if (!ward) projectile(c, data);
     } else if (fx === 'blink') blink(c, data);
     else if (defense.has(fx)) defend(c, data);
@@ -141,14 +149,17 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
         steel(c, data);
         if (fx === 'charge' && age < .24) footwork(c, data);
     }
+    if (healing) mend(c,source,ink('mend'),age/Math.min(.94,(duration-contact)*.001));
     if (age >= 0) for (const [i,actor] of targets.entries()) {
         const hit = contacts[i];
         if (hit.absorbed > 0) {
             const power = 1-ease(age*1.25/(magic ? 1.17 : .79));
             barrier(c, actor, ink('arcane'), power, age, false, true);
-            if (hit.before === hit.after) continue;
+            if (!Number.isFinite(hit.before)||!Number.isFinite(hit.after)||hit.before<=hit.after) continue;
         }
-        impact(c, data, actor, hit);
+        const loss=Number.isFinite(hit.before)&&Number.isFinite(hit.after)?hit.before-hit.after:hit.damage;
+        if(!magic||loss>0)
+            impact(c, data, actor, hit,magic ? Math.min(1,2/targets.length) : 1);
         if(hit.defeated && variant!=='clear')landing(c,actor,age);
     }
     if (actors.length) spare(c, actors, source, targets);

@@ -146,8 +146,10 @@ function wall(c, { r, time, flight, colors, detail }, { cx, feet, band, height }
 function rift(c, { r, time, flight, colors, detail }, { cx, feet, band, height }, after) {
     const [shade,light,edge] = colors;
     const w = band*(.18+.82*ease(flight*1.32));
-    const lift = ease((flight-.43)*1.86) * (1-.68*after);
-    const h = height*(.37 + 1.63*lift);
+    // Inscribe the ground on approach. The jets break the surface only
+    // on contact, then fold back into the same line.
+    const lift = ease(after*4.8)*(1-ease((after-.22)/.78));
+    const h = height*(.12 + .14*flight + 1.91*lift);
     c.save();
     c.translate(cx,feet);
     glow(c,0,0,w*1.69,shade,.86,.27);
@@ -200,9 +202,38 @@ function rift(c, { r, time, flight, colors, detail }, { cx, feet, band, height }
     c.restore();
 }
 
-export function wave(c, data) {
+// The crack loses height first. Its two closing edges leave a single
+// seam across the affected band, independent of target order and count.
+function seam(c,{r,colors:[shade,light,edge]},frame,p){
+    const w=frame.band*(1-.64*ease(p));
+    c.save();
+    c.translate(frame.cx,frame.feet);
+    c.globalAlpha*=ease(p*5)*(1-ease(p));
+    glow(c,0,0,w*1.51,shade,.84,.22);
+    for(const sign of [-1,1]){
+        const bow=sign*r*.32*(1-p);
+        c.beginPath();
+        c.moveTo(-w,0);
+        c.bezierCurveTo(-w*.54,bow,w*.54,bow,w,0);
+        paint(c,light,r*.076,.42);
+        paint(c,edge,1.74);
+        star(c,sign*w,0,r*.27,edge);
+    }
+    for(let i=0;i<15;i++){
+        const life=clamp(p*(1+noise(i)));
+        const y=-r*(.24+noise(i+8))*life;
+        gem(c,w*(noise(i*3)-.5)*2,y,r*.021,r*.12*(1-life),edge,1-life);
+    }
+    c.restore();
+}
+
+export function wave(c, data, contacts) {
     const { hand, targets, r, flight, age, parts } = data;
     if (!targets.length || flight <= 0 || parts.wave === 'off') return;
+    if(parts.wave==='rift'&&data.element==='arcane'&&age>0&&age<1.24){
+        const affected=targets.filter((_,i)=>contacts[i].after<contacts[i].before);
+        if(affected.length)seam(c,data,waveFront(hand,affected,r,1),age/1.24);
+    }
     const after = clamp(age / .55);
     if (after >= 1) return;
     const frame = waveFront(hand,targets,r,flight,after);

@@ -55,3 +55,20 @@ test('Nachtfalter | projected spell accent never changes targets, shape or conta
         assert.equal(r.parts.wave,'off');
     }
 });
+
+test('Nachtfalter | the active mage repertoire leaves material and delivery specific traces',()=>{
+    const cast=(name,kind='attack')=>recipeFor({kind,skill:'mage.'+name,motion:{scale:1.06}}).parts;
+    const basic=cast('basic_attack'),bolt=cast('arcane_bolt'),lance=cast('flame_lance'),wave=cast('arcane_wave');
+    assert.deepEqual([basic.core,basic.sigil,basic.echo],['spark','off','off']);
+    assert.deepEqual([bolt.sigil,bolt.trail,bolt.echo],['knot','braid','unwind']);
+    assert.deepEqual([lance.charge,lance.impact,lance.echo,lance.particles],['forge','jet','embers','cinders']);
+    assert.deepEqual([wave.wave,wave.impact,wave.echo,wave.particles],['rift','vent','off','off']);
+    for(const [name,barrier] of [['arcane_ward','shell'],['focused_ward','lens'],['blink','off']]){
+        const p=cast(name,name==='blink'?'path':'skill');
+        assert.deepEqual([p.barrier,p.core,p.wave,p.impact,p.echo],[barrier,'off','off','off','off']);
+    }
+    for(const [element,echo] of Object.entries({Fire:'embers',Ice:'frost',Nature:'petals',Earth:'prisms',Water:'ring'})){
+        const motion=motionOf({rank:'A',aspects:[element],attack:{damage_type:'magical'}});
+        assert.equal(recipeFor({kind:'attack',motion}).parts.echo,echo);
+    }
+});

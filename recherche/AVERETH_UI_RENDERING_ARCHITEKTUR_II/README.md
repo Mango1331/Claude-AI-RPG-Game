@@ -39,3 +39,29 @@ NOIDLE=1 ROUNDS=2 node tools/living_stage/switches.mjs "$BASE" > noidle.json
 4. **Nachrangig auf dieser Route.** Im Kampf 4,6 ms HTML-Parsing, 1,2 ms Erzeugung der vier Figurenzeichnungen, 0,8 ms Minor-GC. Größere GC z. B. beim Gasthaus (9,5 ms) kann einzelne Spitzen verstärken. Genau ein Bühnenrender je Wechsel, Pool-Markup jeweils unter 0,5 ms. Die Standard-Minimap ist außerhalb der Reise aus. Kein Hinweis auf mehrfach verarbeitete Eingaben als Hauptursache. Kein Beleg für einen Nutzen dauerhaft geparkter DOM-Bäume.
 
 Das Profil verändert die Laufzeit. `profile` erfasst inklusive Zeit im Messfenster, `timeline` CDP-Ereignisse mit Beginn in den ersten 150 ms der zweiten Runde im Rendererprozess. Verschachtelte Zeiten und parallele Rasteraufgaben nicht addieren. Layerize und RasterTask sind keine GPU-Zeit. Offen sind der Anteil unter Textlast und die Übertragbarkeit auf reale Geräte. Nächster Schritt ist der Vergleich von Wiederverwendung nativer Spuren, gebündelten Geometriezugriffen und sofort verfügbaren Bildmaßen.
+
+## 3 · Experiment und Auswahl
+
+Produktdelta `60d2dc078`, weiterhin Version .311. [Nur Gelenkspuren](tracks.json), [zusätzlich Layout und Bild-Sofortpfad](combined.json), [mit Bildpuffer](resident.json), [Fachtests](quick.txt).
+
+- `rig.js` bindet eine ziellose native Keyframe-Vorlage über WeakMap an die bereits begrenzten Clips. Jede Figur erhält eine eigene Kopie, Laufzeit, Phase und Abbruchsteuerung. Keine Reduktion der Stützstellen. Der isolierte Versuch ergab 41,7 ms warme Median-Spitze. Mit Layoutänderungen brauchte `playRig` beim warmen Kampfeinstieg im Profil 3,4 statt 15,8 ms.
+- `frame.js` liest die alte Kamera vor dem Umschalten. `combat.js` stellt nur echte Scrollversätze nach Spurbeginn wieder her. Dadurch entfällt der zusätzliche Zugriff vor Animationsstart. Die Geometrie bleibt für die Überblendung erforderlich. In der zweiten Variante kostete diese noch 21,3 ms. Scrollzeit allein war also kein vollständig einsparbarer Betrag.
+- `scenery.js` nutzt sofort verfügbare Bildmaße. Allein half das hier nicht gegen erneute Dekodierung. Mit maximal vier erfolgreich angezeigten Paketbildern bis zusammen 7 Megapixel (ca. 27 MiB bei vier Bytes je Pixel, kein Limit für Browserspeicher) entfielen im warmen Profil alle vier Decode-Image-Vorgänge. `plate` lag nun beim ersten Aufbau-Frame. Aktives ST-Bild, Fehlerersatz und Prüfung des Zielknotens bleiben getrennt. Keine Voraussage eines Reiseziels. Die Spur beweist keinen isolierten FPS-Vorteil des Bildpuffers.
+- Keine neue Uhr, kein DOM-Pool, kein verzögertes Einblenden. Der heutige Figurenbestand bleibt vollständig. Beim ersten Anlegen fallen weiterhin Kompilierung und Layout an. Die einzelnen Profile streuen stark, insbesondere Gasthaus 93,2 ms in der zweiten Variante. Entscheidend ist der uninstrumentierte Abschlussvergleich.
+
+Aus dem Experiment unter `avereth-engine`. Die Zwischenvarianten lassen sich mit einem temporären Export nachstellen.
+
+```sh
+TMP=$(mktemp -d)
+git archive 5beeb9e77 . | tar -x -C "$TMP"
+git archive 60d2dc078 src/ui/stage/rig.js | tar -x -C "$TMP"
+ROUNDS=2 node tools/living_stage/switches.mjs "$TMP" > tracks.json
+git archive 60d2dc078 src/ui/stage/{combat,frame,scenery}.js | tar -x -C "$TMP"
+# Für combined.json den Puffer umgehen
+sed -i 's/const cached = !url && recent.get(key)/const cached = false/; /if (!url) rememberPlate(key,pic)/d' "$TMP/src/ui/stage/scenery.js"
+PROFILE=1 ROUNDS=2 node tools/living_stage/switches.mjs "$TMP" > combined.json
+PROFILE=1 ROUNDS=2 node tools/living_stage/switches.mjs > resident.json
+npm run test:quick -- stage_iv_body_browser.test stage_scenery.test stage_iv_bridge.test stage_living_browser.test stage_combat.test stage_rig.test stage_rig_cast.test
+```
+
+29/29 bestanden, keine übersprungen. Zusätzliche Browserprüfungen für unabhängige Phasen, Zielknoten und Abbruch sowie sofortige Bildrückkehr nach Fehlerersatz. Offen bleiben Dauerlast und Spielbetrieb mit überlagerten Komponenten. Als Nächstes folgen Gruppen, Effekte, Karten- und Textlast.

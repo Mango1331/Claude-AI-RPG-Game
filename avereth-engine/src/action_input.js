@@ -33,6 +33,11 @@ const canonical = x => JSON.stringify(x,(_k,v)=>v && typeof v==='object' && !Arr
 export const actionInputHash = input => input ? hash32(canonical(input)) : null;
 // Derived views and timing diagnostics cannot authorize a different action. Keep the
 // complete gameplay payload, input binding, extraction outcome and swipe identity.
+const callProof = call => {
+    if (!call || typeof call !== 'object') return call;
+    const {ms, prompt, cached, completion, reasoning, ...kept} = call;
+    return kept;
+};
 function revisionRecord(record) {
     if (!record) return record;
     const {panel, hud, reply_view, perf, narration, ...proof} = record;
@@ -43,6 +48,15 @@ function revisionRecord(record) {
         const {ms, llm, ...rest} = value;
         proof[key] = rest;
     }
+    // G4 (.305 counter-review): a local combat round's and a party call's timing and token counts are diagnostics of the
+    // run, not of the play. Its round, beats, grants, minutes and voice, and a commentary's words, stay in the stamp.
+    if (proof.combat_local && typeof proof.combat_local === 'object') {
+        const {ms, end_ms, comment, ...local} = proof.combat_local;
+        if (comment && typeof comment === 'object') { const {ms: _ms, call, ...said} = comment; local.comment = said; }
+        proof.combat_local = local;
+    }
+    if (proof.party_call) proof.party_call = callProof(proof.party_call);
+    if (Array.isArray(proof.party_calls)) proof.party_calls = proof.party_calls.map(callProof);
     if (Array.isArray(proof.events)) proof.events = proof.events.map(event => {
         if (!['cmd.interpreted', 'extract.applied', 'extract.failed'].includes(event?.t) || event.d?.ms === undefined) return event;
         const {ms, ...data} = event.d;

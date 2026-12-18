@@ -136,6 +136,7 @@
         "tests/v4/arch4_failsoft.test.js",
         "tests/v4/arch5_gegenproben.test.js",
         "tests/v4/campaign_current.test.js",
+        "tests/v4/g4_revision_timing.test.js",
         "tests/v4/history_storage.test.js",
         "tests/v4/r281_integrity.test.js",
         "tests/v4/runtime.test.js"

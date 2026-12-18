@@ -4,6 +4,8 @@
 
 **Naturtest .307-Korrekturkandidat `ac125e47` (18.12.2026).** [Abschlussbericht](openrouter-20261218-naturtest-307k/ABSCHLUSSBERICHT.md) · [Befunde](openrouter-20261218-naturtest-307k/BEFUNDE.md) · [Originale](openrouter-20261218-naturtest-307k/README.md). G1/G2/G4 bestätigt, 186 Eingaben, 0,18 USD. [GPT-Gegenreview](openrouter-20261218-naturtest-307k/GPT_GEGENREVIEW.md). Mit N1/N2 integriert in [A0 .311](../recherche/AVERETH_TESTARCHITEKTUR_2/06_INTEGRATION_311.md).
 
+**User36 · persönliche Spielprobe .311, Glassmere/Warrior bis M60.** [GPT-Review und Feinschliff-Sammlung](user-20261218-083104-311/REVIEW.md) · [Quellenmanifest und Feedback](user-20261218-083104-311/MANIFEST.md). Level 10/F, drei Kämpfe, ein Dungeonauftrag, 175 Gold. Kampfanimationen laut Nutzer deutlich flüssiger; optionale Kommentare/Positionsaktionen und Questqualität gezielt verbessern. Vorerst weitere Feinschliffe sammeln, kein Patch beauftragt.
+
 **User35 · persönliche Spielprobe .305 in Ashbridge und Mossback.** [GPT-Review](user-20261217-141700-305/REVIEW.md) · [Quellenmanifest](user-20261217-141700-305/MANIFEST.md) · [U35-04 bis 09 auf A0 .307](../recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md).
 
 **User34 · persönliche Spielprobe .298.** [GPT-Review](user-20261216-071037-298/REVIEW.md) · [Quellenmanifest](user-20261216-071037-298/MANIFEST.md).
@@ -21,7 +23,7 @@ Neue Originale (Chat-JSONL, Eventexport, ST-Log, Feedback, ggf. Screenshots) im 
 
 ## Historische Tests
 
-**Grenze seit der Testarchitektur 2.0 (17.12.2026):** Persönliche Usertests und KI-geführte Läufe vor der Spielbühne sind historisches Archiv: User31 (.289) und älter sowie die Naturtests der .282- bis .287-Linie. Die Spielbühne kam mit .290 (User32/33). Aktuell bleiben User32/33 (.290), User34 (.298), User35 (.305) und II-B (.298). Originalpfade, Links und Prüfsummen bleiben unverändert. Die Regressionsprüfungen aus diesen Läufen sind aus der aktiven Testsuite archiviert ([Bericht](../recherche/AVERETH_TESTARCHITEKTUR_2/README.md)).
+**Grenze seit der Testarchitektur 2.0 (17.12.2026):** Persönliche Usertests und KI-geführte Läufe vor der Spielbühne sind historisches Archiv: User31 (.289) und älter sowie die Naturtests der .282- bis .287-Linie. Die Spielbühne kam mit .290 (User32/33). Aktuell bleiben User32/33 (.290), User34 (.298), User35 (.305), User36 (.311) und II-B (.298). Originalpfade, Links und Prüfsummen bleiben unverändert. Die Regressionsprüfungen aus diesen Läufen sind aus der aktiven Testsuite archiviert ([Bericht](../recherche/AVERETH_TESTARCHITEKTUR_2/README.md)).
 
 ### Persönliche Usertests vor der Spielbühne
 

@@ -1,0 +1,29 @@
+Szenentransition von reise zu Ankunft sollte weltabgleich abwarten sonst wird man zwischen Narrator fertig und weltabgleich kurz beim ursprünglichen Standort wieder hingestellt und dann wieder zum neuen.
+
+NPCs haben kampfkleidung an. der Clerk sieht kampfbereit aus statt wie ein clerk. Die Hände von NPC ohne waffen in der Hand sind immer noch hässlich
+
+Quest "a slate Crow in Slateford" zeigt nicht die abgeschlossen ziele. 
+"Aushang · Novice · Stufe 1 · Adventurers' Guild hall, Glassmere
+A slate crow in Slatefold
+30 Gold
+XP bei Abrechnung
+reported near Broken Leaves: wedges snails in split tablets
+Auftraggeber
+the Guild desk"
+
+"a feverish gatherer needs help reaching the Guild infirmary" macht keinen sinn als quest?
+
+wir müssen das questsystem noch einmal anschauen. nicht cie grundfstruktur aber die Generierung.
+
+"Aushang · Novice · Stufe 12 · Adventurers' Guild hall, Glassmere
+A living specimen · Starshade
+525 Gold
+XP bei Abrechnung
+the naturalist needs a live specimen for observation
+
+BRING bark walker alive with you (Starshade → Adventurers' Guild hall)
+
+Auftraggeber
+the field naturalist"
+
+Haben wir mechaniken die mir das erlauben? Monster können nicht surrendern. ich kann es nicht schwächen und fangen?

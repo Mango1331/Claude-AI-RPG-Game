@@ -1,0 +1,9 @@
+die automatischen sätze bei mechanischen Abwicklungen sind cool. Simmulierte Minimap sollten wir anpassen an durchschnittliche Wartezeiten bei reisen damit man ca vllt 3-5 Sekunden davpr tatsächlich auf der minimap ankommt. falls das funktioniert mit PULSE und abbruch auf halben weg.
+
+im dungeon bin ich nach reinschleichen den beetles "nähergegangen" da könnte man einen 2. Stealthcheck machen. auch hat das movement ohne attacke direkt Narrator ausgelöst in einem einfachen kampf ist vielelicht eine lücke da selten "vor dem kampf" da ich mich reingeschlichen habe das passiert.
+
+nachdem ich auf short war konnte ich auf einmal näher gehen und cleave machen. beim ersten konnte ich als Opening nur eine aktion machen aber das erste näher gehen hat den kampf mechanisch eröffnet wesweegn ich nun 2 Aktionen machen konnte? das sind so mini fixes und design Ideen die wir davor nie betrachtet haben
+
+Ruckeln ist besser nur beim ersten neuer Szenen ruckelt es ganz kurz weil es dort wahrscheinlich am meisten gleichzeitige Animationen hat. im kampf wirkt okay.
+
+2. kampf. move Closer bei ahnungslosen Gegnern löst immer Narration aus. sollte geschlossen werden außer vllt bei gruppen von menschen die miteinander sprechen während ich näher schleihce und ich den Stealth check verkacke das Narrator erklären kann wie sie mich hören.

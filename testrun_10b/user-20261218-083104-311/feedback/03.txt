@@ -1,0 +1,10 @@
+bei der Glimmerqueen haben wir ganz gutes Beispiel das unser kampfsystem nicht ganz ausgereift ist design technisch. liegt viel daran dadurch das ich Feedback fast ausschließlicha us sicht von mages mache im normal fall und dann andere dinge nicht so auffallen.
+
+Basic attack hat 5 STA und auch QUick attack hat das. frage ist ob wir da was anpassen müssen sonst würde ich nie Basic atack nutzen a es schwächer ist.
+
+was sind die entscheiden Faktoren wann Narration erwartet wird und wann nicht? und senden wir manchmal sogar api aufrufe wenn es nur mechanical ist?
+
+hier beim letzten kampf hat es kurz gehangen bevor die Animation losging. hat der hybride kampf was in der Pipeline Reihenfolge geändert? wird irgendein aufruf oder chek nun zuerst gemacht?
+
+Stufe 10 Level auftieg ist im popup als Stufe   1
+						0 was nicht schön ist.

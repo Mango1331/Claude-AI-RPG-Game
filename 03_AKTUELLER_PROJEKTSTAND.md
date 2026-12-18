@@ -66,7 +66,9 @@ Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekan
 
 ## Letzter persönlicher Usertest
 
-[User35](testrun_10b/user-20261217-141700-305/REVIEW.md) · .305, Ashbridge/Mage bis M66 · [Manifest](testrun_10b/user-20261217-141700-305/MANIFEST.md). Keine Änderung am F-/E-Balancing und keine zusätzliche Dungeonwarnung. Short Commentary außerhalb von Kämpfen (U35-10) bleibt eine Idee. Separat archiviert ist der [Naturtest .305](testrun_10b/openrouter-20261217-naturtest-305/ABSCHLUSSBERICHT.md). Der [Naturtest .307k](testrun_10b/openrouter-20261218-naturtest-307k/ABSCHLUSSBERICHT.md) bestätigte G1/G2/G4. Seine Restbefunde N3–N10 bleiben beobachtet, die Bootsüberfahrt folgt mit den Verkehrsmitteln. [Frühere Tests](testrun_10b/README.md).
+[User36](testrun_10b/user-20261218-083104-311/REVIEW.md) · .311, Glassmere/Warrior bis M60, Stufe 10/F, Glimmerdeep L1 geschafft, 175 Gold. [Manifest und drei Feedbackdateien](testrun_10b/user-20261218-083104-311/MANIFEST.md). Ruckeln laut Nutzer besser; belegte Wartezeit durch optionalen Kampfkommentar (15 s Timeout), unnötige N+X bei Annäherung; Questqualität und UI-Feinschliffe gesammelt. Nutzerentscheidung: weitere Feinschliffe sammeln, danach ein gebündelter mittlerer bis größerer „Kleinigkeiten“-Patch; derzeit kein Auftrag und keine Produktfreigabe. Balancing über gemeinsame Simulation. Persönlicher Test belegt Build .311, nicht exakten lokalen Installationscommit.
+
+Vorheriger persönlicher Test: [User35](testrun_10b/user-20261217-141700-305/REVIEW.md) · .305, Ashbridge/Mage bis M66 · [Manifest](testrun_10b/user-20261217-141700-305/MANIFEST.md). Keine Änderung am F-/E-Balancing und keine zusätzliche Dungeonwarnung. Short Commentary außerhalb von Kämpfen (U35-10) bleibt eine Idee. Separat archiviert ist der [Naturtest .305](testrun_10b/openrouter-20261217-naturtest-305/ABSCHLUSSBERICHT.md). Der [Naturtest .307k](testrun_10b/openrouter-20261218-naturtest-307k/ABSCHLUSSBERICHT.md) bestätigte G1/G2/G4. Seine Restbefunde N3–N10 bleiben beobachtet, die Bootsüberfahrt folgt mit den Verkehrsmitteln. [Frühere Tests](testrun_10b/README.md).
 
 ## Quellen
 

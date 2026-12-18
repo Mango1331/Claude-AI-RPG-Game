@@ -67,3 +67,16 @@ R4 konzentriert sich auf zwei Lücken. Bei Craft sind 0 von 75 Einsatzortkämpfe
 auf Augenhöhe. Zwei an konkrete Orte gebundene Jagdpopulationen ohne Bezug zum Spieler prüfen.
 Bei ausgereizter magischer Kraft eine nutzbare Alternative aus derselben Disziplin anbieten.
 Danach keine weitere Designrunde. Validierung mit neuen Seeds, Gruppen und Profilen.
+
+## R4 · Erreichbare Bewährung
+
+Quelle e20818474. 72 Laufbahnen in zwei Armen, zusätzlich zehn zur isolierten Kontrolle der
+vollen MATK. Ab Stufe 22 trifft Frontier bei 34/137 Kämpfen am Einsatzort mindestens einen
+gleichstarken Gegner, Weave bei 0/159. Beide gewinnen alle diese Kämpfe. 40 Greifen- und 22
+Bärenaufträge erfüllt. Späte Entwicklung sichtbar, kein Beleg für genug Schwierigkeit. Die
+Krit-Alternative greift bei zwei von fünf isolierten Magierläufen, in einem mit späterem Krit.
+
+Entwurf abgeschlossen. Vor der Bestätigung eine technische Inkonsistenz korrigieren (direkte
+Trankaktion mit Bewegung gegen den Phasenvertrag). Die Laborpolitik kombiniert im Gurtpfad
+über die Phase, keine Neukalibrierung. Neue Seeds 90411 bis 90414 für Kämpfe, volle Laufbahnen,
+abweichende Profile inklusive endgültiger Tode und tatsächlich erarbeitete Builds in Asterhall.

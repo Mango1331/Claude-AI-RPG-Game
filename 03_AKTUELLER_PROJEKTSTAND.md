@@ -4,6 +4,8 @@
 
 ## Stand 18.12.2026
 
+**A0 .314 · [PULSE II](recherche/AVERETH_PULSE_II/README.md#integration) · [`10653b2d6`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/10653b2d6259a4f5f8efd0e5dc161f60a11a3115)**. Auf Nutzerauftrag integriert (ENT-519). 51 regionale Begegnungsfamilien und verbindliche Gegnerauswahl. Auslösung und Haltregeln bleiben bestehen. Release 1.088/1.088, isolierte ST-Kampagne 80/80. Die [Anbindung des Simulationslabors](recherche/AVERETH_PULSE_II/SCHNITTSTELLE.md) ist separat. Persönliche Installation unberührt.
+
 **A0 .313 · [Rendering II](recherche/AVERETH_UI_RENDERING_ARCHITEKTUR_II/README.md#integration) · [`6a0d35d2b`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6a0d35d2b705cb8bf64d32e1dd5a9a073b46c2f9)**. Nach vom Nutzer bestätigter positiver GPT-Gegenreview auf .312 übernommen (ENT-518). Optimierte Gelenkspuren, Kamera- und Kulissenwechsel für U36-12. Release 1.076/1.076 in 161 Dateien, isolierte ST-Kampagne 80/80. Spielregeln, Kampagnen und Modellverträge unverändert. Persönliche Installation unberührt.
 
 **A0 .312 · [Feinschliff nach User36](recherche/AVERETH_FEINSCHLIFF_U36/README.md) · [`c8a04e55`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c8a04e5536e4bbc08d26bde295ded6490f4ef2ce)**. Englische Oberfläche, klarere Aufträge, lokale Routinekämpfe und Annäherungen, Rollenmarkerschutz, getrennte Kampfbesetzung, Reise und Zivilfiguren. Release 1.075/1.075, isolierte ST-Kampagne 80/80. Keine Änderungen an Preisen, Wachstum oder Regeneration. Persönlicher Usertest und unabhängiger Gegenreview offen.
@@ -32,7 +34,7 @@ Release nach Testarchitektur 2.0 bestanden mit 1.041/1.043, ausschließlich die 
 **Grundlage auf A0**
 
 - [Atlas IV .306 `2a3df80a`](recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/INTEGRATION_306.md) vereint Karte, Ortsbuch und Reiseplanung. Öffentliche Adressen werden beim Stadtbesuch bekannt.
-- [Testarchitektur 2.0](recherche/AVERETH_TESTARCHITEKTUR_2/README.md) mit aktuell 161 Dateien, `test:quick` und `test:release`. Spielprüfung über `npm run campaign`. Replay-Korpus und Goldreferenz sind archiviert.
+- [Testarchitektur 2.0](recherche/AVERETH_TESTARCHITEKTUR_2/README.md) mit aktuell 162 Dateien, `test:quick` und `test:release`. Spielprüfung über `npm run campaign`. Replay-Korpus und Goldreferenz sind archiviert.
 - [Handel Stufe 3 .304 `a4b83ba0`](recherche/AVERETH_HANDELSARCHITEKTUR/16_UMSETZUNG_STUFE_3.md) und [Stufen 0–2 `e9929a83`](recherche/AVERETH_HANDELSARCHITEKTUR/12_UMSETZUNG_STUFEN_0_2.md): eine Kasse, bindender Engine-Preis und ein gemeinsames Angebotsbuch (ENT-504–507).
 - [Kampfregie .303 `91cd56d1`](recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/13_INTEGRATION_303.md) mit dem Standard `adaptive` (ENT-499–503, ab .312 präzisiert durch ENT-517).
 - Streaming und Erinnerungsfilter .302. GLM-5.3-Flash `low` bleibt für alle Rollen Standard.
@@ -43,9 +45,9 @@ Release nach Testarchitektur 2.0 bestanden mit 1.041/1.043, ausschließlich die 
 | Zweck | Stand |
 |---|---|
 | Dokumentation und Originale | `main`. Produktcode liegt nur auf Branches. |
-| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .313 `6a0d35d2b` |
-| Aktive Verträge | Engine `4.3.0-c.6.6.313` (`CONTRACT_SINCE` .305) · Planner `plan-c2.0-book` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.3-atlas` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
-| Experimentreferenzen (nicht mergen) | Rendering II `3a50320fc` (Produktteil in .313) · Naturtest-Korrekturen `ce45d067` (in .311) · Nachtfalter `31e058153` (in .308) · Rendering `aee56611a` (in .307) · Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `68210881` (Plan, Labor `0d3af7fb`) · Kontext `c1a49aee` |
+| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .314 `10653b2d6` |
+| Aktive Verträge | Engine `4.3.0-c.6.6.314` (`CONTRACT_SINCE` .305) · Planner `plan-c2.0-book` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.3-atlas` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
+| Experimentreferenzen (nicht mergen) | PULSE II `75747b714` (in .314) · Rendering II `3a50320fc` (Produktteil in .313) · Naturtest-Korrekturen `ce45d067` (in .311) · Nachtfalter `31e058153` (in .308) · Rendering `aee56611a` (in .307) · Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `68210881` (Plan, Labor `0d3af7fb`) · Kontext `c1a49aee` |
 
 Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekannt.
 

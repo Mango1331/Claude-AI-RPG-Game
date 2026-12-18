@@ -1,8 +1,21 @@
 # Avereth · PULSE II
 
-Experiment auf [experiment/pulse-ii](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/pulse-ii/avereth-engine). Die Übernahme in A0 steht aus. Vorher sind ein unabhängiger GPT-Gegenreview und die Nutzerentscheidung erforderlich.
+<a id="integration"></a>
 
-**[Zur Abschlusskorrektur nach dem GPT-Gegenreview](#abschlusskorrektur)** · Aktueller Kandidat `75747b714`.
+## Integration auf A0 .314
+
+**[Produktcommit `10653b2d6`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/10653b2d6259a4f5f8efd0e5dc161f60a11a3115)** · 18.12.2026 · [ENT-519](../../ideenregister/REGISTER.md#ent-519) · [Prüfergebnisse](abnahme-314.json)
+
+Auf ausdrücklichen Nutzerauftrag wurde der [Korrekturstand `75747b714`](#abschlusskorrektur) auf A0 .313 `6a0d35d2b` übernommen. Der Merge enthält die 51 Begegnungsfamilien, die Weltprüfung, die Tests und das Offline-Katalogwerkzeug unverändert. Gegenüber dem Experiment unterscheiden sich nur Versionsangaben und README. Abschnitt 6 dokumentiert den unabhängigen GPT-Gegenreview zum ersten Kandidaten. Ein gesondertes GPT-GO für den Korrekturstand ist hier nicht dokumentiert.
+
+| Abnahme auf dem sauberen Produktcommit | Ergebnis |
+|---|---|
+| `npm run --silent test:release -- --json` | 1.088/1.088 in 162 Dateien, 93,2 s. Keine Ausnahmen, Abbrüche, übersprungenen Tests oder TODOs. |
+| `npm run --silent smoke:st:isolated` | `campaign_current` mit SillyTavern 1.19.1 und lokalem Testanbieter, 80/80 in 177 s, null Seitenfehler. |
+
+Die technische Abnahme umfasst keine natürliche Modellprobe. Die Integration betrifft ausschließlich A0. Die persönliche Installation blieb unberührt. Für ein lokales Update von .313 den Erweiterungsordner ersetzen und SillyTavern neu laden. Karte, Preset und Lorebook bleiben bestehen. Die [Anbindung an das Adventure Simulation Lab](SCHNITTSTELLE.md) und die Feinabstimmung folgen separat.
+
+## Forschungsstand vor der Integration
 
 **Abschluss der fünf Etappen** · [Experimentcommit `911d3f874401d8bda50152b0e04a2fee25e195a9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/911d3f874401d8bda50152b0e04a2fee25e195a9) · [Gesamtdiff zu A0](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/6a0d35d2b705cb8bf64d32e1dd5a9a073b46c2f9...911d3f874401d8bda50152b0e04a2fee25e195a9). Version und Modellverträge von .313 bleiben bestehen.
 

@@ -254,14 +254,14 @@
 ### WELT-16 · Fremde Abenteurergruppen und wiederkehrende Abenteurer
 
 - **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Katalog (141er) · **Forschung:** B/G
-- **Besitzstand:** Abenteurergruppen auf Dungeonebenen; benannte fremde Gruppen in Living Dungeons, fremde Clears ohne PC-Credit
+- **Besitzstand:** Abenteurergruppen auf Dungeonebenen; benannte fremde Gruppen in Living Dungeons, fremde Clears ohne PC-Credit. Ab .314 können auch außerhalb von Dungeons heimkehrende und rivalisierende Gruppen als freiwillige Begegnungen auftreten. Die Wiederkehr bestimmter Gruppen bleibt offen.
 - **Offener Rest:** wiederkehrende Abenteurer außerhalb von Dungeons
 - **Beobachtung:** Forschung G: etablierte Dungeon-Gesellschaften als bekannte Gruppen unterwegs (Narrator) und gefallene Gesellschaft als Zyklusmerkmal/Anker (G-04/G-38).
 - **Codebelege (.276 `cd5a9536`, `avereth-engine/`):** `src/v4/living.js:414`
 - **Aliase:** `INV:H-B07`, `HIS:IK-B08`
 - **Historische Kennungen:** `141.NPC.10`, `141.DUN.12`
-- **Siehe:** [WELT-12](#welt-12), [ENT-60](#ent-60), [QUEST-04](#quest-04), [WELT-24](#welt-24)
-- **Belege:** [Codebeleg C19](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Kanon §7](../02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur) · [Bericht HIS §4 (IK-B08)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Nutzerentscheidung und GPT-Präzisierung U4](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u4) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md)
+- **Siehe:** [WELT-12](#welt-12), [ENT-60](#ent-60), [QUEST-04](#quest-04), [WELT-24](#welt-24), [ENT-519](#ent-519)
+- **Belege:** [Codebeleg C19](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Kanon §7](../02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur) · [Bericht HIS §4 (IK-B08)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Nutzerentscheidung und GPT-Präzisierung U4](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u4) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [PULSE II · Integration und Abnahme .314](../recherche/AVERETH_PULSE_II/README.md#integration)
 
 <a name="welt-17"></a>
 
@@ -300,12 +300,12 @@
 ### WELT-20 · PULSE-Vielfalt innerhalb der Arten und weiches Motivgedächtnis
 
 - **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (U12; Zielrichtung, keine Implementierungsfreigabe) · **Forschung:** B/G
-- **Besitzstand:** .281 (Fachplan B Paket 2, Etappe 10 1f8f09d6; 2B/2C): Spielarten je Art (rules.json pulse.cues, 7–8 für meeting, life, trouble, trace, strange) mit Haltung ignore/watch/follow up, seltene bemerkenswerte Spielart (rare_cue, etwa 1 von 20, trace/strange in Wildnis und Dungeon, nie Wertvolles) und Ortsmotive (place_motifs über Kopfnomen und Ortsdaten), alles aus dem Fensterwurf; Motivzeile mit den letzten zwei tatsächlichen Vorfällen, entfällt bei gleichem Thread oder gleicher Population; Diagnosefelder Weltbeleg, Motiv und genutzter Hinweis.
+- **Besitzstand:** .281 (Fachplan B Paket 2, Etappe 10 1f8f09d6; 2B/2C): Spielarten je Art (rules.json pulse.cues, 7–8 für meeting, life, trouble, trace, strange) mit Haltung ignore/watch/follow up, seltene bemerkenswerte Spielart (rare_cue, etwa 1 von 20, trace/strange in Wildnis und Dungeon, nie Wertvolles) und Ortsmotive (place_motifs über Kopfnomen und Ortsdaten), alles aus dem Fensterwurf; Motivzeile mit den letzten zwei tatsächlichen Vorfällen, entfällt bei gleichem Thread oder gleicher Population; Diagnosefelder Weltbeleg, Motiv und genutzter Hinweis. Ab .314 regional gewichtete PULSE-Familien mit Varianten und gedämpfter Wiederholung aus den letzten vier verbuchten Öffnungen. Spontane Angreifer sind an die erlaubte Besetzung gebunden.
 - **Beobachtung:** Artenschutz funktioniert bereits (.276); Motivwiederholung ist davon verschieden. Forschung G: seltene rein erzählerische Spielarten ohne Wert (G-01); mechanischer Wert nur aus Weltankern (G02-Farmhebel). .281: obstacle und danger behalten ihre Cues; Chance, Artenverteilung und Dungeonformel unverändert. Zusatzkosten je offenem Fenster offline 9–70 Tokens (Messblatt E10); natürliche Wirkung nicht gemessen.
 - **Bedingung:** Mit .281 beauftragt und umgesetzt (Fachplan B Paket 2); natürliche Bewährung ausstehend.
 - **Leitplanke:** Keine feste Quote oder neue PULSE-Würfe; unabhängige Motivwiederholungen vermeiden, tatsächliche zusammenhängende Wiederholungen ausdrücklich erlauben. Gewöhnliches Weltleben, neue und bekannte Ereignisse bleiben gleichberechtigt.
-- **Siehe:** [ENT-68](#ent-68), [WELT-01](#welt-01), [WELT-12](#welt-12), [WELT-15](#welt-15), [WELT-24](#welt-24), [ENT-161](#ent-161), [ENT-148](#ent-148)
-- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U12](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u12) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Bestätigte Forschung-G-Entscheidung](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g1) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md)
+- **Siehe:** [ENT-68](#ent-68), [WELT-01](#welt-01), [WELT-12](#welt-12), [WELT-15](#welt-15), [WELT-24](#welt-24), [ENT-161](#ent-161), [ENT-148](#ent-148), [ENT-519](#ent-519)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U12](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u12) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Bestätigte Forschung-G-Entscheidung](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g1) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [PULSE II · Integration und Abnahme .314](../recherche/AVERETH_PULSE_II/README.md#integration)
 
 <a name="welt-21"></a>
 
@@ -7608,3 +7608,12 @@
 - **Inhalt/Grund:** Ab .313 werden die Leerlaufspuren der Gelenkfiguren als unabhängige Kopien einer vorbereiteten Vorlage gestartet. Die Bühne liest die Kamera vor dem Layoutwechsel und hält höchstens vier Paketbilder mit zusammen sieben Megapixeln bereit. Der Feinschliff aus .312 bleibt erhalten. Die Messwerkzeuge bleiben im Experiment.
 - **Siehe:** [ENT-509](#ent-509), [ENT-517](#ent-517)
 - **Belege:** [Rendering II · Untersuchung und Integration](../recherche/AVERETH_UI_RENDERING_ARCHITEKTUR_II/README.md) · [Build .313 auf A0](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6a0d35d2b705cb8bf64d32e1dd5a9a073b46c2f9)
+
+<a name="ent-519"></a>
+
+### ENT-519 · PULSE II auf A0 übernehmen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer mit ausdrücklichem Integrationsauftrag · **Gültigkeit:** gilt · **Seit:** 18.12.2026
+- **Inhalt/Grund:** Ab .314 spezialisiert die Engine geöffnete PULSE-Fenster nach Region, Habitat und Tageszeit. Die Wahrscheinlichkeit und die Haltregeln bleiben bestehen. Die Welt prüft die ausgewählte spontane Angreifergruppe auch auf unbekannten Wegen. Die Simulation und das F/E-Balancing folgen separat.
+- **Siehe:** [WELT-20](#welt-20), [WELT-16](#welt-16), [ENT-492](#ent-492), [ENT-493](#ent-493)
+- **Belege:** [PULSE II · Integration und Abnahme .314](../recherche/AVERETH_PULSE_II/README.md#integration) · [Build .314 auf A0](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/10653b2d6259a4f5f8efd0e5dc161f60a11a3115)

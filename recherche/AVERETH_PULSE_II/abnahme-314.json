@@ -1,0 +1,69 @@
+{
+  "release": {
+    "profile": "release",
+    "files": 162,
+    "version": "4.3.0-c.6.6.314",
+    "sha": "10653b2d6259a4f5f8efd0e5dc161f60a11a3115",
+    "dirty": false,
+    "ms": 93239,
+    "ok": true,
+    "phases": [
+      {
+        "phase": "node",
+        "ms": 93239,
+        "status": "passed",
+        "counts": {
+          "tests": 1088,
+          "failed": 0,
+          "passed": 1088,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1088,
+          "suites": 0
+        },
+        "known": [],
+        "stale": [],
+        "problems": []
+      }
+    ]
+  },
+  "isolated": {
+    "kind": "avereth-st-smoke-isolated",
+    "started": "2026-12-18T10:54:43.858Z",
+    "st": {
+      "version": "1.19.1",
+      "commit": "82b64a45c34facbc98ff4b9f33c067d3ccab6a17"
+    },
+    "node": "24.22.1",
+    "chromium": "156.0.8078.79",
+    "engine": {
+      "version": "4.3.0-c.6.6.314",
+      "commit": "10653b2d6",
+      "branch": "experiment/211-openrouter-helper-single-runner",
+      "dirty": false
+    },
+    "runs": [
+      {
+        "mode": "campaign_current",
+        "ok": true,
+        "exit": 0,
+        "line": "LIVE SILLYTAVERN SMOKE C: OK",
+        "seconds": 177,
+        "checks": 80,
+        "passed": 80,
+        "failed": [],
+        "page_errors": 0,
+        "calls": 63,
+        "out": "/workspace/scratch/pulse-st/out/2026-12-18T10-54-43-857Z/campaign_current",
+        "log": "/workspace/scratch/pulse-st/out/2026-12-18T10-54-43-857Z/campaign_current/run.log"
+      }
+    ],
+    "open": [
+      "natural model behaviour (the mock provider answers scripted plans and reports)",
+      "personal SillyTavern profiles (never used)",
+      "other SillyTavern versions than 1.19.1"
+    ],
+    "finished": "2026-12-18T10:57:41.986Z"
+  }
+}

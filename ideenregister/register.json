@@ -3712,7 +3712,7 @@
     "durch": "Katalog (141er)",
     "hinweis": ""
    },
-   "besitzstand": "Abenteurergruppen auf Dungeonebenen; benannte fremde Gruppen in Living Dungeons, fremde Clears ohne PC-Credit",
+   "besitzstand": "Abenteurergruppen auf Dungeonebenen; benannte fremde Gruppen in Living Dungeons, fremde Clears ohne PC-Credit. Ab .314 können auch außerhalb von Dungeons heimkehrende und rivalisierende Gruppen als freiwillige Begegnungen auftreten. Die Wiederkehr bestimmter Gruppen bleibt offen.",
    "rest": "wiederkehrende Abenteurer außerhalb von Dungeons",
    "bedingung": "",
    "leitplanke": "",
@@ -3726,7 +3726,8 @@
     "WELT-12",
     "ENT-60",
     "QUEST-04",
-    "WELT-24"
+    "WELT-24",
+    "ENT-519"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3757,6 +3758,10 @@
     [
      "Forschung G (Abschlussbericht .276)",
      "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "PULSE II · Integration und Abnahme .314",
+     "recherche/AVERETH_PULSE_II/README.md#integration"
     ]
    ],
    "beobachtung": "Forschung G: etablierte Dungeon-Gesellschaften als bekannte Gruppen unterwegs (Narrator) und gefallene Gesellschaft als Zyklusmerkmal/Anker (G-04/G-38)."
@@ -3906,7 +3911,7 @@
     "durch": "Nutzer (Forschung B, 30.11.2026)",
     "hinweis": "U12; Zielrichtung, keine Implementierungsfreigabe"
    },
-   "besitzstand": ".281 (Fachplan B Paket 2, Etappe 10 1f8f09d6; 2B/2C): Spielarten je Art (rules.json pulse.cues, 7–8 für meeting, life, trouble, trace, strange) mit Haltung ignore/watch/follow up, seltene bemerkenswerte Spielart (rare_cue, etwa 1 von 20, trace/strange in Wildnis und Dungeon, nie Wertvolles) und Ortsmotive (place_motifs über Kopfnomen und Ortsdaten), alles aus dem Fensterwurf; Motivzeile mit den letzten zwei tatsächlichen Vorfällen, entfällt bei gleichem Thread oder gleicher Population; Diagnosefelder Weltbeleg, Motiv und genutzter Hinweis.",
+   "besitzstand": ".281 (Fachplan B Paket 2, Etappe 10 1f8f09d6; 2B/2C): Spielarten je Art (rules.json pulse.cues, 7–8 für meeting, life, trouble, trace, strange) mit Haltung ignore/watch/follow up, seltene bemerkenswerte Spielart (rare_cue, etwa 1 von 20, trace/strange in Wildnis und Dungeon, nie Wertvolles) und Ortsmotive (place_motifs über Kopfnomen und Ortsdaten), alles aus dem Fensterwurf; Motivzeile mit den letzten zwei tatsächlichen Vorfällen, entfällt bei gleichem Thread oder gleicher Population; Diagnosefelder Weltbeleg, Motiv und genutzter Hinweis. Ab .314 regional gewichtete PULSE-Familien mit Varianten und gedämpfter Wiederholung aus den letzten vier verbuchten Öffnungen. Spontane Angreifer sind an die erlaubte Besetzung gebunden.",
    "rest": "",
    "bedingung": "Mit .281 beauftragt und umgesetzt (Fachplan B Paket 2); natürliche Bewährung ausstehend.",
    "leitplanke": "Keine feste Quote oder neue PULSE-Würfe; unabhängige Motivwiederholungen vermeiden, tatsächliche zusammenhängende Wiederholungen ausdrücklich erlauben. Gewöhnliches Weltleben, neue und bekannte Ereignisse bleiben gleichberechtigt.",
@@ -3921,7 +3926,8 @@
     "WELT-15",
     "WELT-24",
     "ENT-161",
-    "ENT-148"
+    "ENT-148",
+    "ENT-519"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -3946,6 +3952,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "PULSE II · Integration und Abnahme .314",
+     "recherche/AVERETH_PULSE_II/README.md#integration"
     ]
    ],
    "quellen_d": "",
@@ -31698,6 +31708,34 @@
     [
      "Build .313 auf A0",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6a0d35d2b705cb8bf64d32e1dd5a9a073b46c2f9"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-519",
+   "titel": "PULSE II auf A0 übernehmen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer mit ausdrücklichem Integrationsauftrag",
+   "gueltig": "gilt",
+   "grund": "Ab .314 spezialisiert die Engine geöffnete PULSE-Fenster nach Region, Habitat und Tageszeit. Die Wahrscheinlichkeit und die Haltregeln bleiben bestehen. Die Welt prüft die ausgewählte spontane Angreifergruppe auch auf unbekannten Wegen. Die Simulation und das F/E-Balancing folgen separat.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "18.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-20",
+    "WELT-16",
+    "ENT-492",
+    "ENT-493"
+   ],
+   "belege": [
+    [
+     "PULSE II · Integration und Abnahme .314",
+     "recherche/AVERETH_PULSE_II/README.md#integration"
+    ],
+    [
+     "Build .314 auf A0",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/commit/10653b2d6259a4f5f8efd0e5dc161f60a11a3115"
     ]
    ]
   }

@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 18.12.2026 · A0 .314 · PULSE II (ENT-519) | [Regionale Begegnungen und Abnahme](recherche/AVERETH_PULSE_II/README.md#integration) · [Katalog](recherche/AVERETH_PULSE_II/KATALOG.md) · [`10653b2d6`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/10653b2d6259a4f5f8efd0e5dc161f60a11a3115) |
 | 18.12.2026 · A0 .310 ohne Testausnahmen | [Scarp Hold, Gildenweg und isolierter ST-Start](recherche/AVERETH_TESTARCHITEKTUR_2/05_REFERENZ_310.md) |
 | 18.12.2026 · Ausrüstung I + II auf A0 .309 · 14 F/E-Varianten und zwei Fundanker (ENT-516) | [Umsetzung, Abnahme und Gegenreviewauftrag](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/11_UMSETZUNG_309.md) |
 | 18.12.2026 · Nachtfalter .308 auf A0 · Atlas, Reise, englische NPC-Bestätigungen und Zaubernachhall (ENT-510–515) | [Nutzerauswahl und Prüfungen](recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md) · [Sichtung](recherche/AVERETH_CREATIVE_PLAYGROUND/integration/Sichtung.html) |

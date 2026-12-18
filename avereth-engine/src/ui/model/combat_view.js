@@ -63,7 +63,7 @@ export function combatView(state,revision,content,{relativeTo='pc',menu=availabl
 // Position and eligibility belong to the simulation. Only the default drawing
 // omits spectators. The complete list remains available for direct targeting.
 export function combatCast(view,{list=false,selected,affected=[]}={}) {
-    if(list || !view.encounter)return view.figures;
+    if(list || (!view.encounter && !view.menu.tactical))return view.figures;
     return view.figures.filter(f=>f.role!=='spectator' || f.id===selected || affected.includes(f.id));
 }
 

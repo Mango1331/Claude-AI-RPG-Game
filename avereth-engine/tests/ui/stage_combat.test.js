@@ -149,6 +149,8 @@ test('U36 · bystanders keep positions and explicit targeting without occupying 
         }
         const before=structuredClone(s),v=combatView(s,'r',content);
         assert.equal(combatCast(v).length,1+fighters);
+        const prep={...v,encounter:null,phase:'pending',menu:{...v.menu,tactical:true}};
+        assert.equal(combatCast(prep).length,1+fighters);
         assert.equal(combatCast(v,{list:true}).length,1+fighters+bystanders);
         assert.equal(combatCast(v,{selected:'npc.onlooker0'}).length,2+fighters);
         assert.equal(combatCast(v,{affected:['npc.onlooker0','npc.onlooker1']}).length,3+fighters);

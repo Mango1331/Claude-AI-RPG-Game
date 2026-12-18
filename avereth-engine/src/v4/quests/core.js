@@ -255,7 +255,7 @@ function builders(w) {
             const lost = { block: 'RECOVER', keys: [`thing:${site.atlas || site.place}:${normText(name)}`], site, thing: { name, desc: thing?.desc || null } };
             return offer([{ block: 'REACH', keys: [siteKey(site)], site, searchOnly: true }, lost], {
                 level: w.workLevel(site), qtype: 'minor', scope: 0.3, partial: partial ? { name: `${site.name} searched`, needs: [0] } : null,
-                frame: { title: 'Recover ' + name, client: thing?.client || 'the Guild desk', why: thing?.why ? `Lost near ${site.name}: ${thing.why}. Recover ${name} for its owner.` : `Find ${name}, last seen near ${site.name}.` },
+                frame: { title: 'Recover ' + name, client: thing?.client || 'the Guild desk', why: thing?.why ? `${thing.why} Look near ${site.name} and bring ${name} to the guild hall.` : `Find ${name}, last seen near ${site.name}.` },
             });
         },
         /** Several offers in one contract: every step makes the full goal; { partial: {name, needs: [indices of parts]} } optional. */

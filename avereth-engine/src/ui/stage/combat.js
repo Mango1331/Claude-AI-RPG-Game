@@ -46,7 +46,7 @@ function header(v,panel) {
     const orderList=order.map(f=>`<span data-role="${f.role}" ${v.current===f.id?'aria-current="step"':''}>${v.current===f.id?'▸ ':''}${esc(f.label)} <b>${esc(f.initiative)}</b></span>`).join('');
     const origins=v.line?v.figures.filter(f=>f.x!=null && ['companion','helper','ally'].includes(f.role) && f.status==='active'):[];
     const perspective=origins.length?`<label>Distance to <select data-avs-origin aria-label="Distance to">${[v.figures.find(f=>f.id==='pc'),...origins].map(f=>`<option value="${esc(f.id)}" ${f.id===v.origin?'selected':''}>${esc(f.label)}</option>`).join('')}</select></label>`:'';
-    return `<div class="ac-head"><strong>${title}</strong>${perspective}${button('data-avs-list',panel.list?'Figures':v.encounter && v.figures.some(f=>f.role==='spectator')?'List · including bystanders':'List',panel.list)}</div>
+    return `<div class="ac-head"><strong>${title}</strong>${perspective}${button('data-avs-list',panel.list?'Figures':(v.encounter || v.menu.tactical) && v.figures.some(f=>f.role==='spectator')?'List · including bystanders':'List',panel.list)}</div>
         ${orderList?`<div class="ac-order" tabindex="0" aria-label="Initiative"><b>Initiative</b>${orderList}</div>`:''}`;
 }
 
@@ -108,7 +108,7 @@ function choices(a,cs,panel,label,busy) {
     const step=cs.draft?.selection?.steps?.find(s=>s.kind==='move' || s.dir);
     const focus=c.way?c.way==='left'?'left':'right':step?.target || c.moveTarget?label(step?.target || c.moveTarget):'all';
     const aim=a?.area?'Anchor':'Target';
-    const aimLabel=c.aim==='band'?aim:aim+(c.target?' · '+label(c.target):' select');
+    const aimLabel=c.aim==='band'?aim:c.target?aim+' · '+label(c.target):'Choose '+aim.toLowerCase();
     // G2: an attack out of reach whose step closer makes it possible: that step as one button (the composer joins them)
     const approach=c.approach && !cs.draft?button('data-avs-action="move:closer" data-avs-approach',c.approach==='only'?'Move closer (attack later)':'Move closer + attack',false,busy):'';
     return `<div class="ac-aim">

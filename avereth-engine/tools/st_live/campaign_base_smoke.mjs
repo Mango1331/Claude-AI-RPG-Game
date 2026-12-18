@@ -11,7 +11,7 @@
 //    his own "split fifty-fifty and we team up" is the ordinary invitation, decided by her own answer;
 //  - GPT-278-02 with B1 1A: a new clerk asks him something at the hall before he sets out (stays at the hall), a passing
 //    event on the way, the arrival in the same reply;
-//  - into the Catacombs with her; a fight: the combat line in the panel (K4.1), "Taktik an Hild …" in the draft
+//  - into the Catacombs with her; a fight: the combat line in the panel (K4.1), "Tactics for Hild …" in the draft
 //    (K4.2), the fight played to its end through the panel;
 //  - the model calls of each narrated turn (plan, narrator, extract; none for a HUD action's plan);
 //  - saved, reloaded, continued, one revision (swipe and back), saved and reloaded again (R-01).
@@ -134,7 +134,7 @@ export async function campaignBaseSmoke({ page, idle, calls, send, getDriver, se
         const card = await page.evaluate(() => [...document.querySelectorAll('#chat .av-turncard')].at(-1)?.textContent || '');
         notes.sixty = { rejected: talk.events.filter((e) => e.t === 'delta.rejected').map((e) => e.d.rule), corrections: talk.corrections, open, card };
         checks.k2SixtyIsTalk = notes.sixty.rejected.includes('party_share') && open === 0 && talk.corrections.some((c) => /PARTY DISCUSSION — "Sixty-forty" is a share the engine cannot book/.test(c));
-        checks.k2TurnNote = /Anteil wie 60:40 ist nicht buchbar/.test(card);
+        checks.k2TurnNote = /Unequal shares such as 60:40 are unsupported/.test(card);
         n = calls.length;
         replies = { plan: JSON.stringify({ commands: [{ seq: 1, type: 'party', act: 'invite', who: hall.hild, loot: null, goods: null, claim: null, due: null, priority: null, target: null, agreement: null, quest: null, combat: null, share: null, amount: null, money: null, quote: FIFTY.replace(/\.$/, '') }] }),
             party_decision: (req) => { const { invitation, who } = JSON.parse(req.messages.at(-1).content); return JSON.stringify({ invitation, who, decision: 'accept' }); },
@@ -206,7 +206,7 @@ export async function campaignBaseSmoke({ page, idle, calls, send, getDriver, se
         notes.fight = { opened: opened.encounter, line, calls: purposesSince(n), log };
         checks.fightOpened = opened.encounter && opened.errors === 0;
         checks.k4LineInPanel = line.cells === 7 && line.figures.some((t) => /Hild/.test(t)) && line.figures.length >= 2 && !!line.bands?.pc;
-        checks.k4TacticInDraft = line.ask === 'Taktik an Hild …';
+        checks.k4TacticInDraft = line.ask === 'Tactics for Hild …';
         checks.hudTurnNoPlan = !notes.fight.calls.includes('plan') && notes.fight.calls.includes('narrator');
         if (ext.inFight && opened.encounter) await ext.inFight(hooks({ hall, listed, foes }));
         // the fight to its end through the panel (a target and an attack he can pay for, sent)

@@ -56,7 +56,7 @@ async function afterContractV2({ page, calls, idle, state, purposesSince, setRep
         const c = [...document.querySelectorAll('#avereth-quests .av-card')].find((x) => x.querySelector('.av-card-title')?.textContent === title);
         return c ? { goals: [...c.querySelectorAll('.av-goals li')].map((li) => li.textContent.trim()), badges: [...c.querySelectorAll('.av-badge')].map((x) => x.textContent), text: c.textContent.replace(/\s+/g, ' ').trim() } : null;
     }, offered.title);
-    checks.v2InContractPane = notes.v2Pane?.goals.length === 1 && notes.v2Pane.goals[0].includes(offered.species) && notes.v2Pane.badges.includes('aktiv');
+    checks.v2InContractPane = notes.v2Pane?.goals.length === 1 && notes.v2Pane.goals[0].includes(offered.species) && notes.v2Pane.badges.includes('active');
     await closePane(page, 'quests');
 }
 
@@ -182,7 +182,7 @@ async function localPanelViews({ page, base, send, idle, calls, checks, notes, g
     await idle();
     const after = await outfit();
     notes.outfit = { before, cancelled, after };
-    checks.outfitReceipt = [before, cancelled, after].every(x => x.hidden && x.booked && x.shown === 'Waffe abgelegt') && n === calls.length;
+    checks.outfitReceipt = [before, cancelled, after].every(x => x.hidden && x.booked && x.shown === 'Weapon unequipped') && n === calls.length;
     checks.commentProse = notes.commentColors.every(x => x.comment === x.narration);
 }
 

@@ -106,6 +106,16 @@ test('Stage guild · shown notices, acceptance, goal, travel, give up, settlemen
         const first = folded(city, 13);
         await render(first, 'quests', qid);
         assert.match(await page.locator('#pin').textContent(), /Notice/);
+        // U36 M5: a disclosed objective must survive a still unknown map region.
+        const crow = structuredClone(first);
+        const notice = crow.state.quests[qid];
+        delete notice.clear;
+        Object.assign(notice, { title:'A slate crow in Slatefold', task:'Reported near Broken Leaves.',
+            hunt:{area:'loc.private',species:'slate crow'}, objectives:[{block:'DEFEAT',qty:1,what:'slate crow'}] });
+        crow.state.places['loc.private']={id:'loc.private',name:'SECRET',known:'unknown'};
+        await render(crow, 'quests', qid);
+        assert.equal(await page.locator('.g-objective').innerText(), 'Defeat 1 slate crow');
+        assert.doesNotMatch(await page.locator('#book').innerHTML(), /SECRET/);
         const outside = structuredClone(first);
         outside.state.scene.at = 'loc.mossback_warrens';
         await render(outside, 'quests', qid);

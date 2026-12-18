@@ -116,7 +116,7 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     const quick = ['quick','cut','razor','guarded','thrust','lunge','fan','dodge','deflect','bow'].includes(fx);
     const colors = ink(element, magic || ward || fx === 'blink' ? 'arcane' : quick ? 'steel' : 'gold');
     const r = Math.min(127, Math.max(29, source.height*.44)) * scale;
-    const detail = variant === 'clear' ? .48 : 1;
+    const detail = variant === 'clear' ? .48 : magic&&targets.length>2 ? Math.max(.26,1.8/targets.length) : 1;
     const data = { source, targets, hand, colors, r, wind, flight, age, progress, time: elapsed*.001,
         magic, element, fx, strike, detail, parts, variant: recipe.variant };
     c.save();

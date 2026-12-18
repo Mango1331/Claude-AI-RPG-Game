@@ -1,4 +1,5 @@
 import { tau, clamp, ease, noise, glow, paint, polygon, gem, star, scatter } from './combat-fx-light.js';
+import {petals,prisms} from './combat-fx-script.js';
 
 // Impact, lingering light and free particles share an anchor and a clock,
 // not a simulation. The caller has already checked the target and absorption.
@@ -182,7 +183,7 @@ function stars(c, { radius:r, colors, detail, p }) {
 }
 
 const impacts = { flare, nova, fracture, vortex };
-const echoes = { ring, embers, aurora, frost };
+const echoes = { ring, embers, aurora, frost, petals, prisms };
 const particles = { sparks, cinders, shards, stars };
 
 export function impact(c, { age, colors, detail, magic, fx, parts }, actor, hit) {

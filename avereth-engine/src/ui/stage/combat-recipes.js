@@ -1,4 +1,4 @@
-import {partsFor} from './combat-parts.js';
+import {partsFor,illuminate} from './combat-parts.js';
 // Display vocabulary only. Times in milliseconds on the scene clock. The
 // third interval leaves space for recovery, hit reaction and reading the HP.
 // No range check, target selection, action cost or random roll lives here.
@@ -78,7 +78,9 @@ export function motionOf(skill) {
     else if (kinds.has('incoming_damage_reduction') || kinds.has('damage_reduction_next')) shape = 'deflect';
     else if (kinds.has('temp_def') || kinds.has('temp_mdef')) shape = 'guard';
     if (!shape) return null;
-    return {shape,element:element || null,area,scale:skill.complexity===3 ? 1.15 : skill.complexity===2 ? 1.06 : 1};
+    const complexity=skill.complexity===3 ? 1.15 : skill.complexity===2 ? 1.06 : 1;
+    const accent=['S','A','B','C'].includes(skill.rank)?1.21:['D','E'].includes(skill.rank)?1.11:1;
+    return {shape,element:element || null,area,scale:magical?Math.max(complexity,accent):complexity};
 }
 
 function physical(weapon, fallback) {
@@ -141,6 +143,7 @@ export function recipeFor(e,actor,hits=[],strike=0,count=1,prior) {
         strike+1<count ? 780 : base.release;
     const duration = contact + recovery;
     const parts=partsFor(fx,element,scale);
+    illuminate(parts,element,e.motion?.scale);
     // Keep family defaults for learned and generated actions. In particular a
     // spear thrust and the fixed Rogue attack can share a pose, but not a take.
     let variant;

@@ -1,4 +1,5 @@
 import { tau, ease, noise, glow, paint, polygon, gem, star } from './combat-fx-light.js';
+import {firebird,eclipse} from './combat-fx-script.js';
 
 // A path supplies both position and tangent. Changing it never changes the
 // release, endpoint or contact clock. Height is limited by the actual scene.
@@ -217,7 +218,7 @@ function cinders(c, { colors, time, length, height, detail, wake }) {
 }
 
 const trails = { flame, braid, lightning, smoke, frost };
-const heads = { lance, bolt, spark, shard, orb };
+const heads = { lance, bolt, spark, shard, orb, firebird, eclipse };
 
 export function projectile(c, { hand, parts, r, targets, colors, flight, age, time, detail, fx }) {
     const core = Object.hasOwn(heads,parts.core) && heads[parts.core];

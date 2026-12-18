@@ -1,5 +1,6 @@
 import { tau, clamp, mix, ease, noise, glow, paint, polygon, seal, gem, star } from './combat-fx-light.js';
 export { waveFront } from './combat-fx-waves.js';
+import { dial } from './combat-fx-script.js';
 
 // The compass opens its cardinal needles independently of its outer marks.
 function compass(c,x,y,r,time,colors,wind) {
@@ -114,7 +115,9 @@ export function charge(c, data) {
         glow(c,x,y,radius*2.75,colors[0],.56);
         glow(c,x,y,radius*1.25,colors[1],.54);
     }
-    if (parts.sigil === 'seal') {
+    if (parts.sigil === 'dial'||parts.sigil==='astrolabe') {
+        dial(c,x,y,radius,time,colors,wind,parts.sigil==='astrolabe'&&data.detail>.6);
+    } else if (parts.sigil === 'seal') {
         seal(c,x,y,radius,time*1.31,colors,mix(1,fx === 'wave' ? .46 : .71,wind),element === 'fire' ? 3 : 6);
     } else if (parts.sigil === 'compass') compass(c,x,y,radius,time,colors,wind);
     else if (parts.sigil === 'knot') knot(c,x,y,radius,time,colors);

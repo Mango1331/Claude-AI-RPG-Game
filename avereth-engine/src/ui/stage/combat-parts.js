@@ -1,15 +1,15 @@
 // A closed vocabulary of interchangeable *visual* parts. A shape comes
 // from a visible, booked action. No part selects targets or owns a clock.
 export const slots = Object.freeze({
-    sigil:['seal','compass','knot'],
+    sigil:['seal','compass','knot','dial','astrolabe'],
     charge:['gather','orbit','forge'],
-    core:['lance','spark','bolt','shard','orb'],
+    core:['lance','spark','bolt','shard','orb','firebird','eclipse'],
     trail:['flame','braid','smoke','lightning','frost'],
     path:['arc','straight','high','weave'],
     wave:['pressure','wall','rift'],
     barrier:['shell','lens'],
     impact:['flare','nova','fracture','vortex'],
-    echo:['ring','embers','aurora','frost'],
+    echo:['ring','embers','aurora','frost','petals','prisms'],
     particles:['sparks','cinders','shards','stars'],
     steel:['steel','quill','prism'],
     blade:['blade','shard','crescent']
@@ -51,6 +51,22 @@ export function partsFor(fx,element,scale=1) {
         case 'slash':case 'heavy':case 'charge':return {...parts,...flash,steel:'steel'};
         case 'bow':case 'thrust':case 'lunge':case 'strike':case 'fist':return {...parts,...flash};
         default:return parts;
+    }
+}
+
+// Ornament only. Never open a disabled slot, replace a wave with a shot,
+// or choose a colour by inspecting narration or the recipient.
+export function illuminate(parts,element,scale=1) {
+    if(scale<=1||parts.sigil==='off')return;
+    const grand=scale>=1.2;
+    const warm=['fire','light','wind','nature'].includes(element);
+    if(grand)parts.sigil='astrolabe';
+    else if(parts.sigil==='seal')parts.sigil='dial';
+    if(parts.echo!=='off'&&(grand||warm||element==='arcane'))
+        parts.echo=warm?'petals':'prisms';
+    if(parts.core!=='off'&&grand){
+        if(warm)parts.core='firebird';
+        else if(element!=='ice')parts.core='eclipse';
     }
 }
 

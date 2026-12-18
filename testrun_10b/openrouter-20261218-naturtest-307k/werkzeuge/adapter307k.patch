@@ -1,0 +1,535 @@
+diff --git a/avereth-engine/tools/st_live/live/calls.mjs b/avereth-engine/tools/st_live/live/calls.mjs
+index 8465c784..6e4a996f 100644
+--- a/avereth-engine/tools/st_live/live/calls.mjs
++++ b/avereth-engine/tools/st_live/live/calls.mjs
+@@ -18,6 +18,8 @@ export function roleOf(req, strict = false) {
+     if (sys.startsWith('You are the intent planner')) return 'plan';
+     if (sys.startsWith('You are the command interpreter')) return sys.includes('Actions with skills, in fights and on things') ? 'plan' : 'interpret';
+     if (sys.startsWith('You read one reply')) return 'extract';
++    // .303 Kampfregie: the short commentary of a local fight round (combat_director.js COMMENT_SYSTEM)
++    if (sys.startsWith('You write the short commentary of one fight round')) return 'comment';
+     if (sys.startsWith("You write the official contracts on an Adventurers' Guild board")) return 'board';
+     if (sys.startsWith('You are a test player') || sys.startsWith('You are a human test player')) return 'player';
+     if (msgs.some((m) => String(m.content ?? '').startsWith('[AVERETH ENGINE'))) return 'narrator';
+diff --git a/avereth-engine/tools/st_live/live/campaign.mjs b/avereth-engine/tools/st_live/live/campaign.mjs
+index bfa93854..003bc7d8 100644
+--- a/avereth-engine/tools/st_live/live/campaign.mjs
++++ b/avereth-engine/tools/st_live/live/campaign.mjs
+@@ -7,7 +7,7 @@ import {burrowTurn} from '../burrow.mjs';
+ import {desktop} from './desktop.mjs';
+ import {startStub} from './stub_provider.mjs';
+ import {toJsonLines} from '../../extract_adapter.mjs';
+-import {players,playerRequest,checkNaturalAction,preferControls,stalled,observe,perform,withComposerIds,validateNavigation,openBook} from './stage_player.mjs';
++import {players,playerRequest,checkNaturalAction,preferControls,stalled,observe,perform,withComposerIds,validateNavigation,openBook,decisionProblem} from './stage_player.mjs';
+ import {Tape,gateway,hash,liveBudget} from './campaign_calls.mjs';
+ import {commit,versions,delta,project,fold,compare,append,read,audit,findings} from './campaign_trace.mjs';
+ 
+@@ -19,6 +19,8 @@ const battle=[...script.slice(0,5),{text:burrow.player},'Kampf','Flame Lance','B
+ async function rehearsal(moves) {
+     let move=0, narration=0;
+     return startStub({respond:({role,messages,fallback})=>{
++        // Naturtest 307k: with the local mailbox no player request may ever reach a provider, not even the stub.
++        if (role==='player' && process.env.MAIL) throw Error('player request over HTTP');
+         if (role==='player') {
+             const screen=JSON.parse(messages.at(-1).content).screen;
+             const next=moves[move++];
+@@ -123,10 +125,14 @@ async function play(d,browser,ctx) {
+         {mode:0o600,flag:'wx',flush:true});
+     if (output) append(output,head,key,seen);
+     let previous=hash(head);
+-    const memory=[], issued=new Set(), recent=[];
+-    let inputCount=0;
++    const memory=[], issued=new Set(), recent=[], loops=[];
++    let inputCount=0, brief=campaign.brief??null;
+     for (let i=0;i<ctx.count;i++) {
+         const stepId=id+'/'+(i+1), expected=recording?.steps[i];
++        // A continuation may set a new session brief for its own new decisions only.
++        if (expected?.newBrief!==undefined) brief=expected.newBrief;
++        const freshBrief=ctx.resume && i===recording.steps.length && ctx.nextBrief!==undefined;
++        if (freshBrief) brief=ctx.nextBrief;
+         if (!expected && tape.config && inputCount>=tape.config.maxInputs) break;
+         const started=performance.now();
+         ctx.step=i+1;
+@@ -139,10 +145,16 @@ async function play(d,browser,ctx) {
+         if (ctx.verbose) console.error('step',i+1);
+         tape.begin(stepId,expected?.calls);
+         const snapshot=await observe(d.page);
+-        let decision,action,actionIds;
++        let decision,action,actionIds,toast='';
+         try {
+-            const request=playerRequest(person,snapshot.view,memory.slice(-6));
+-            const reply=await tape.answer(request,'player');
++            let request,reply,hint=null;
++            for (let attempt=0;;attempt++) {
++                request=playerRequest(person,snapshot.view,memory.slice(-6),brief,hint);
++                reply=await tape.answer(request,'player');
++                hint=campaign.demo ? null : decisionProblem(reply.text,request,snapshot.view,campaign.demo);
++                if (!hint) break;
++                if (attempt>=2) throw Error('invalid player decision: '+hint);
++            }
+             try { decision=JSON.parse(reply.text); } catch { throw Error('invalid player decision'); }
+             if (!decision || typeof decision!=='object' || (decision.stop!==undefined && typeof decision.stop!=='boolean') || [decision.stop===true,decision.text!==undefined,decision.key!==undefined].filter(Boolean).length!==1)
+                 throw Error('ambiguous player decision');
+@@ -155,11 +167,14 @@ async function play(d,browser,ctx) {
+             validateNavigation(snapshot.view,decision);
+             actionIds=await withComposerIds(d.page,expected?.actionIds,async()=>{
+                 action=decision.stop ? {kind:'stop'} : await perform(d.page,snapshot,decision);
++                // .305: a send the composer refuses shows only a toast; keep its words for the player.
++                if (action.kind==='text') toast=await d.page.evaluate(()=>[...document.querySelectorAll('#toast-container .toast')]
++                    .map(t=>(t.innerText||'').replace(/\s+/g,' ').trim()).filter(Boolean).slice(-2).join(' / ').slice(0,300));
+                 await settled(d,tape);
+                 if (decision.thenOpen) {
+                     compare('navigation identity',identity,await d.identity());
+                     compare('navigation revision',chat,await saved(d));
+-                    if (ctx.stop || tape.calls.length!==1) throw Error('interrupted book switch');
++                    if (ctx.stop || tape.calls.some(c=>c.role!=='player')) throw Error('interrupted book switch');
+                     action.next=await openBook(d.page,decision.thenOpen);
+                     await settled(d,tape);
+                 }
+@@ -178,17 +193,20 @@ async function play(d,browser,ctx) {
+             if (input && index>=chat.length && !actionIds.includes(input.id))
+                 throw Error('untracked typed input');
+         }
+-        if (action.kind==='text' && (inputs.length!==1 || after[inputs[0]].mes!==action.text)) throw Error('unconfirmed text input');
++        const unsent=action.kind==='text' && !inputs.length && hash(chat)===hash(after);
++        if (action.kind==='text' && !unsent && (inputs.length!==1 || after[inputs[0]].mes!==action.text)) throw Error('unconfirmed text input');
+         const result=await observe(d.page);
+         const view=result.view;
+         await result.handle.dispose();
+         const calls=tape.end();
+-        if (action.next && (calls.length!==1 || actionIds.length || hash(chat)!==hash(after)))
++        const local=calls.every(c=>c.role==='player');
++        if (action.next && (!local || actionIds.length || hash(chat)!==hash(after)))
+             throw Error('non-local book switch');
+-        const step={type:'step',id:stepId,previous,decision,action,actionIds,inputs,local:calls.length===1,
++        const step={type:'step',id:stepId,previous,decision,action,actionIds,inputs,local,
+             ms:expected?.ms ?? Math.round(performance.now()-started),
+             calls,patch,revision:hash(after),state:fold(after),saved:true,
+-            visible:{panel:view.panel,latest:view.chat.at(-1),composer:view.composer,dialog:view.dialog}};
++            visible:{panel:view.panel,latest:view.chat.at(-1),composer:view.composer,dialog:view.dialog},
++            ...(unsent ? {unsent:{notice:toast}} : {})};
+         if (campaign.demo && decision.text==='#item' && !/SYSTEM \/\/ BAG[\s\S]*50 gold/.test(view.chat.at(-1)))
+             throw Error('missing visible bag and balance');
+         if (campaign.demo && !campaign.path && action.label==='Aktion senden') verifyAttack(step);
+@@ -196,6 +214,8 @@ async function play(d,browser,ctx) {
+         if (expected) for (const k of Object.keys(step)) compare(stepId+' '+k,expected[k],step[k]);
+         if (expected?.newBudget) step.newBudget=expected.newBudget;
+         if (ctx.resume && i===recording.steps.length) step.newBudget=tape.config;
++        if (expected?.newBrief!==undefined) step.newBrief=expected.newBrief;
++        if (freshBrief) step.newBrief=brief;
+         if (output) {
+             append(output,step,key,seen);
+             if (key && !expected) fs.rmSync(output+'.pending',{force:true});
+@@ -204,14 +224,26 @@ async function play(d,browser,ctx) {
+         previous=hash(step);
+         inputCount+=inputs.length;
+         const issues=findings(step);
+-        if (issues.includes('extract.failed')) throw Error('failed extraction at saved checkpoint');
+-        const useControls=preferControls(step,issues);
++        // .305: a failed world takeover is a documented finding. The product stays playable
++        // ("Weltübernahme unvollständig", not blocking), so the natural session goes on.
++        if (issues.includes('extract.failed')) console.error(JSON.stringify({finding:'extract.failed',step:i+1}));
++        const useControls=preferControls(step,issues) || unsent;
+         memory.push({move:action.next?.label || action.label || action.text,note:String(decision.note||'').slice(0,320),
++            ...(unsent ? {result:'Not sent. The game said: '+(toast || 'nothing')} : {}),
+             ...(useControls ? {useControls:true} : {})});
+         if (!campaign.demo) {
+             recent.push(hash([step.revision,action,step.visible]));
+             if (recent.length>6) recent.shift();
+-            if (stalled(recent)) throw Error('repeated navigation without progress');
++            // Naturtest .305: the first loops get a plain nudge (as a player
++            // would notice); only a third loop in a short span stops the run.
++            if (stalled(recent)) {
++                loops.push(i);
++                while (loops.length && loops[0]<i-24) loops.shift();
++                if (loops.length>=3) throw Error('repeated navigation without progress');
++                memory.push({move:'(you notice you keep repeating the same moves without getting anywhere)',
++                    note:'Pick a different goal or a different way to reach it.'});
++                recent.length=0;
++            }
+         }
+         if (decision.stop) {
+             if (i+1<(recording?.steps.length||0)) throw Error('decisions after stop');
+@@ -256,10 +288,11 @@ async function run() {
+     if (paid && (!key || cfg.approved!==true)) throw Error('unapproved or incomplete configuration');
+     if (paid) checkStart(cfg);
+ 
+-    const campaign=recording?.head.campaign || {id:randomUUID(),person:cfg.person||'Ivo',seed:cfg.seed??1234,city:cfg.city||(mode==='battle'?'Alderwatch':'Glassmere'),demo:!paid};
++    const campaign=recording?.head.campaign || {id:randomUUID(),person:cfg.person||'Ivo',seed:cfg.seed??1234,city:cfg.city||(mode==='battle'?'Alderwatch':'Glassmere'),demo:!paid,
++        ...(paid && cfg.brief ? {brief:cfg.brief} : {})};
+     if (resume && (!recording.steps.length || campaign.demo || campaign.person!==cfg.person || campaign.seed!==cfg.seed || campaign.city!==cfg.city ||
+         fs.existsSync(cfg.prefix+'.pending') || cfg.steps<=recording.steps.length || cfg.maxInputs<=report.inputs ||
+-        report.issues.some(x=>x.reasons.includes('extract.failed')) || recording.steps.at(-1)?.decision.stop))
++        recording.steps.at(-1)?.decision.stop))
+         throw Error('prefix not eligible for continuation');
+     if (Object.hasOwn(paths,mode)) campaign.path=mode;
+     if (campaign.path && (!campaign.demo || !Object.hasOwn(paths,campaign.path))) throw Error('invalid rehearsal');
+@@ -271,11 +304,13 @@ async function run() {
+     const moves=campaign.path?paths[campaign.path]:mode==='battle'?battle:script;
+     const rehearsing=Object.hasOwn(paths,mode) || ['demo','battle'].includes(mode);
+     const stub=rehearsing ? await rehearsal(moves) : null;
+-    const tape=new Tape({stub,config:paid?liveBudget(cfg):null,liveKey:resume?null:key,
++    const tape=new Tape({stub,config:paid?liveBudget(cfg):null,liveKey:resume?null:key,live:!campaign.demo,
+         beforeDispatch:pending=>fs.writeFileSync(output+'.pending',JSON.stringify({pending,totals:tape.totals,
+             charged:tape.calls.map(({id,role,response:r})=>({id,role,generation:r.generation,usd:r.usd,tokens:r.tokens}))}),
+             {mode:0o600,flush:true})});
++    tape.campaignId=campaign.person+'-'+campaign.id.slice(0,8);
+     const ctx={tape,key,campaign,recording,output,resume,verbose:process.env.AVERETH_VERBOSE==='1',
++        nextBrief:resume && typeof cfg.brief==='string' ? cfg.brief : undefined,
+         count:paid?cfg.steps:recording?.steps.length??moves.length};
+     // Stop at a boundary. A result still in flight remains reserved.
+     const stop=()=>{ctx.stop=true; tape.fault=Error('interrupted');};
+@@ -291,6 +326,7 @@ async function run() {
+         console.error(JSON.stringify({step:ctx.step,totals:tape.totals,roles:tape.calls?.map(c=>c.role),failed:true}));
+         if (paid) {
+             const reason=tape.fault?.message || e.message;
++            console.error('diagnostic',reason.slice(0,300));
+             const kind=/budget|unapproved role/.test(reason)?'budget or role':/save|revision/.test(reason)?'persistence':
+                 /response|provider|cost|usage/.test(reason)?'provider or billing':
+                 /failed extraction/.test(reason)?'extraction':/navigation without progress/.test(reason)?'no progress':
+diff --git a/avereth-engine/tools/st_live/live/campaign_calls.mjs b/avereth-engine/tools/st_live/live/campaign_calls.mjs
+index 6b2e227b..b47b6f87 100644
+--- a/avereth-engine/tools/st_live/live/campaign_calls.mjs
++++ b/avereth-engine/tools/st_live/live/campaign_calls.mjs
+@@ -1,7 +1,67 @@
+ import {createHash, randomUUID} from 'node:crypto';
+ import http from 'node:http';
++import fs from 'node:fs';
++import {setTimeout as sleep} from 'node:timers/promises';
+ import {roleOf} from './calls.mjs';
+ 
++// Naturtest .305 (runner only): one shared account for all paid calls of all
++// parallel campaigns. Every dispatch reserves its per-call maximum first; the
++// sum of settled costs, open and withheld reservations never exceeds the cap.
++const ROUTE={id:'z-ai/glm-5.3-flash',provider:{order:['wafer/us'],only:['wafer/us'],allow_fallbacks:false,
++    max_price:{prompt:0.042,completion:0.184,request:0}},servedBy:'Wafer'};
++const pause=ms=>Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,ms);
++function locked(fn) {
++    const file=process.env.ACCOUNT, lock=file+'.lock';
++    if (!file) throw Error('global budget: no account');
++    for (let i=0;;i++) {
++        try { fs.mkdirSync(lock); break; }
++        catch (e) { if (e.code!=='EEXIST' || i>4000) throw Error('global budget: account lock'); pause(25); }
++    }
++    try { return fn(file); } finally { fs.rmdirSync(lock); }
++}
++export function accountState(file=process.env.ACCOUNT) {
++    const rows=fs.existsSync(file) ? fs.readFileSync(file,'utf8').split('\n').filter(Boolean).map(x=>JSON.parse(x)) : [];
++    const open=new Map(); let settled=0, held=0;
++    for (const r of rows) {
++        if (r.reserve!==undefined) { if (open.has(r.id)) throw Error('global budget: duplicate id'); open.set(r.id,r.reserve); continue; }
++        if (!open.has(r.id) || !cost(r.usd)) throw Error('global budget: broken account');
++        open.delete(r.id);
++        if (r.held) held+=r.usd; else settled+=r.usd;
++    }
++    const outstanding=[...open.values()].reduce((a,b)=>a+b,0);
++    return {settled,held,outstanding,committed:settled+held+outstanding,open:[...open.keys()]};
++}
++function meter(event) {
++    return locked(file=>{
++        const cap=Number(process.env.AVERETH_GLOBAL_CAP);
++        if (!(cap>0 && cap<=3)) throw Error('global budget: cap');
++        const state=accountState(file);
++        if (event.reserve!==undefined && state.committed+event.reserve>cap) throw Error('global budget exhausted');
++        if (event.reserve===undefined && !state.open.includes(event.id)) throw Error('global budget: account mismatch');
++        fs.writeFileSync(file,JSON.stringify({...event,at:Date.now()})+'\n',{flag:'a',flush:true});
++    });
++}
++
++// Naturtest 307k (runner only, from the .298 adapter of 16.12.): Claude decides as the test player through a private
++// local mailbox. Only the normal visible screen goes out; no HTTP request, no reservation, no cost for this role.
++// MAIL.timing records when a screen was shown and when the choice came, so the wait for the next possible input
++// (choice → next screen) stays apart from the player's own decision time.
++export const LOCAL_PLAYER='local/claude';
++async function direct(ref) {
++    const path=process.env.MAIL;
++    const screen=JSON.parse(ref.request.messages.at(-1).content);
++    const shown=Date.now(), start=performance.now();
++    fs.writeFileSync(path+'.tmp',JSON.stringify({id:ref.id,screen:screen.screen,memory:screen.memory,retry:screen.retry||null}),{mode:0o600});
++    fs.renameSync(path+'.tmp',path+'.view');
++    while (!fs.existsSync(path+'.choice')) await sleep(60);
++    const {id,decision}=JSON.parse(fs.readFileSync(path+'.choice','utf8'));
++    fs.unlinkSync(path+'.choice');
++    if (id!==ref.id) throw Error('stale operator choice');
++    const ms=Math.round(performance.now()-start);
++    fs.appendFileSync(path+'.timing',JSON.stringify({id:ref.id,shown,chosen:shown+ms})+'\n');
++    return {...ref,model:LOCAL_PLAYER,response:{model:LOCAL_PLAYER,text:JSON.stringify(decision),ms,input:0,output:0,tokens:0,usd:0,finish:'stop'}};
++}
++
+ export const hash = data => createHash('sha256').update(JSON.stringify(data)).digest('hex');
+ const keys = ['messages','max_tokens','temperature','top_p','top_k','min_p','frequency_penalty','presence_penalty',
+     'repetition_penalty','seed','stop','response_format','reasoning','reasoning_effort','thinking'];
+@@ -21,7 +81,7 @@ export function limits(config) {
+     if (!integer(maxCalls) || !integer(maxTokens) || !positive(maxUsd) || !models?.player || !models?.narrator)
+         throw Error('explicit budget and models required');
+     for (const [role,m] of Object.entries(models)) {
+-        if (!['player','narrator','plan','extract','interpret','forge','forge_repair','party_decision'].includes(role) || !/^[\w.-]+\/[\w.:-]+$/.test(m?.id) ||
++        if (!['player','narrator','plan','extract','interpret','forge','forge_repair','party_decision','comment'].includes(role) || !/^[\w.-]+\/[\w.:-]+$/.test(m?.id) ||
+             !positive(m.usdPerCall) || !integer(m.tokensPerCall) || !positive(priceCap(m).max_price.prompt)) throw Error('invalid model limits');
+     }
+     return {maxCalls,maxTokens,maxUsd,models:Object.fromEntries(Object.entries(models).map(([role,m])=>
+@@ -37,7 +97,8 @@ export function priceCap(model) {
+ }
+ 
+ export function validateCharge(m,r) {
+-    if (r.model!==m.id || r.finish!=='stop' || !integer(r.input) || !integer(r.output) || r.input+r.output!==r.tokens)
++    // .305: a truncated (length) answer goes to the host as it is; the product handles it.
++    if (r.model!==m.id || !['stop','length'].includes(r.finish) || !integer(r.input) || !integer(r.output) || r.input+r.output!==r.tokens)
+         throw Error('unexpected provider model or inconsistent usage');
+     if (!cost(r.usd) || r.usd>m.usdPerCall || r.tokens>m.tokensPerCall)
+         throw Error('missing cost or exceeded reservation');
+@@ -45,7 +106,9 @@ export function validateCharge(m,r) {
+ 
+ export function liveBudget(config) {
+     const budget=limits(config);
+-    for (const role of ['plan','extract','party_decision','forge','forge_repair','interpret'])
++    // .305: the standalone interpreter is retired (the planner carries its vocabulary);
++    // the adaptive combat director adds the short commentary call.
++    for (const role of ['plan','extract','party_decision','forge','forge_repair','comment'])
+         if (!budget.models[role]) throw Error('missing campaign role '+role);
+     if (!integer(config.maxInputs) || !integer(config.steps) || config.maxInputs>config.steps)
+         throw Error('invalid input or step limit');
+@@ -55,8 +118,9 @@ export function liveBudget(config) {
+ }
+ 
+ export class Tape {
+-    constructor({config, liveKey, stub, beforeDispatch=()=>{}}={}) {
++    constructor({config, liveKey, stub, live=false, beforeDispatch=()=>{}}={}) {
+         this.config=config;
++        this.live=live;
+         this.key=liveKey;
+         this.stub=stub;
+         this.beforeDispatch=beforeDispatch;
+@@ -84,12 +148,21 @@ export class Tape {
+             if (!this.id || !Array.isArray(body.messages) || body.stream) throw Error('unexpected request');
+             this.pending=true;
+             const request=safe(Object.fromEntries(keys.filter(k=>body[k]!==undefined).map(k=>[k,body[k]])),this.key);
++            // Reasoning low for every role, the test player included (not in stub rehearsals).
++            if (this.live && role!=='player') request.reasoning_effort='low';
+             const ref={id:this.id+'/'+this.calls.length,role,request};
+             let entry;
+-            if (this.expected) {
++            if (!this.expected && role==='player' && process.env.MAIL) entry=safe(await direct(ref),this.key);
++            else if (this.expected) {
+                 entry=this.expected[this.calls.length];
+                 if (!entry || hash(ref)!==hash({id:entry.id,role:entry.role,request:entry.request}) ||
+                     typeof entry.response?.text !== 'string') throw Error('missing or mismatched response '+ref.id+' '+role);
++                // A commentary that arrived after the host's 15 s limit was dropped there: keep the same timing.
++                if (role==='comment' && entry.response.ms>=15000) await sleep(entry.response.ms+500);
++            } else if (!this.stub) {
++                if (!this.key) throw Error('offline: missing response '+ref.id);
++                if (role==='other' || role==='board') throw Error('unapproved role '+role);
++                entry=safe(await this.dispatch(ref),this.key);
+             } else {
+                 if (!this.stub && !this.key) throw Error('offline: missing response '+ref.id);
+                 if (role==='other' || role==='board') throw Error('unapproved role '+role);
+@@ -113,7 +186,8 @@ export class Tape {
+                 entry=safe({...ref,model,response},this.key);
+             }
+             const {response}=entry;
+-            if (!integer(response.tokens) || !cost(response.usd)) throw Error('invalid recorded usage');
++            if ((entry.model===LOCAL_PLAYER ? response.tokens!==0 || response.usd!==0 : !integer(response.tokens)) || !cost(response.usd))
++                throw Error('invalid recorded usage');
+             this.totals.calls++;
+             this.totals.tokens+=response.tokens;
+             this.totals.usd+=response.usd;
+@@ -125,6 +199,75 @@ export class Tape {
+     reserve(role,request) {
+         return reserve(this.config,this.totals,role,request);
+     }
++    // Live: reserve globally, dispatch, settle. An explicit provider error
++    // (408/429/5xx) is settled at zero and retried; a lost answer keeps its
++    // whole reservation withheld before a single retry. At most two retries.
++    async dispatch(ref) {
++        const {role,request}=ref;
++        const model=this.reserve(role,request);
++        if (model!==ROUTE.id) throw Error('unapproved model');
++        const m=this.config.models[role];
++        this.beforeDispatch({id:ref.id,role,reserved:m});
++        let lastError;
++        for (let attempt=0;attempt<3;attempt++) {
++            const id=ref.id+'#'+attempt+'@'+this.campaignId;
++            meter({id,campaign:this.campaignId,role,reserve:m.usdPerCall});
++            const start=performance.now();
++            let r;
++            try {
++                r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',redirect:'error',signal:AbortSignal.timeout(90000),
++                    headers:{'content-type':'application/json',authorization:'Bearer '+this.key},
++                    body:JSON.stringify({...request,model,provider:ROUTE.provider,usage:{include:true}})});
++            } catch (e) {
++                meter({id,usd:m.usdPerCall,held:true,reason:'no answer: '+String(e?.name||e).slice(0,60)});
++                lastError=Error('provider timeout or connection: '+String(e?.name||e).slice(0,60));
++                console.error(JSON.stringify({retry:id,reason:lastError.message}));
++                await sleep(process.env.FAST?1:4000*(attempt+1));
++                continue;
++            }
++            if (!r.ok) {
++                const status=r.status;
++                await r.text().catch(()=>'');
++                meter({id,usd:0,status});
++                lastError=Error('provider status '+status);
++                console.error(JSON.stringify({retry:id,status}));
++                if (status===408 || status===429 || status>=500) { await sleep(process.env.FAST?1:5000*(attempt+1)); continue; }
++                throw lastError;
++            }
++            let json;
++            try { json=await r.json(); }
++            catch (e) {
++                meter({id,usd:m.usdPerCall,held:true,reason:'unreadable answer'});
++                throw Error('incomplete provider response or missing usage');
++            }
++            const {choices,usage,model:actual,id:generation,provider:servedBy}=json;
++            const ms=Math.round(performance.now()-start);
++            const usd=usage?.cost;
++            if (cost(usd) && usd<=m.usdPerCall) meter({id,usd,generation,servedBy,ms,
++                usage:{prompt:usage.prompt_tokens,completion:usage.completion_tokens,cached:usage.prompt_tokens_details?.cached_tokens,
++                    reasoning:usage.completion_tokens_details?.reasoning_tokens}});
++            else meter({id,usd:m.usdPerCall,held:true,reason:'missing or excessive cost',generation});
++            const finish=choices?.[0]?.finish_reason;
++            // A reasoning-only answer has no content: the host gets an empty text.
++            const text=choices?.[0] ? (choices[0].message?.content ?? '') : null;
++            if (typeof text==='string' && !['stop','length'].includes(finish) && attempt<2) {
++                // finish=error (or another abort) from the provider: its cost is booked above; ask again.
++                lastError=Error('provider finish '+finish);
++                console.error(JSON.stringify({retry:id,finish}));
++                await sleep(process.env.FAST?1:5000*(attempt+1));
++                continue;
++            }
++            if (typeof text!=='string' || !['stop','length'].includes(finish) || !integer(usage?.total_tokens))
++                throw Error('incomplete provider response or missing usage ['+(finish||'none')+']');
++            if (finish!=='stop' || !text.trim()) console.error(JSON.stringify({passed:ref.id,role,finish,chars:text.length}));
++            const response={text,model:actual,ms,generation,servedBy,finish,
++                input:usage.prompt_tokens,output:usage.completion_tokens,tokens:usage.total_tokens,usd};
++            validateCharge(m,response);
++            if (!generation || servedBy!==ROUTE.servedBy) throw Error('unexpected provider identity');
++            return {...ref,model,response};
++        }
++        throw lastError;
++    }
+ }
+ 
+ export function reserve(c,u,role,request) {
+diff --git a/avereth-engine/tools/st_live/live/campaign_engine.mjs b/avereth-engine/tools/st_live/live/campaign_engine.mjs
+index ac8a576c..2820753d 100644
+--- a/avereth-engine/tools/st_live/live/campaign_engine.mjs
++++ b/avereth-engine/tools/st_live/live/campaign_engine.mjs
+@@ -13,7 +13,8 @@ export async function engine({head,steps}) {
+     const chat=structuredClone(head.opening);
+     let inputs=0,replies=0;
+     for (const step of steps) {
+-        const queue=step.calls.filter(c=>!['player','narrator'].includes(c.role));
++        // The commentary of a local fight round binds nothing; the host asks it after the receipt.
++        const queue=step.calls.filter(c=>!['player','narrator','comment'].includes(c.role));
+         let mismatch;
+         const llm=async ({purpose})=>{
+             const entry=queue.shift();
+diff --git a/avereth-engine/tools/st_live/live/campaign_trace.mjs b/avereth-engine/tools/st_live/live/campaign_trace.mjs
+index 94b8af84..685210fc 100644
+--- a/avereth-engine/tools/st_live/live/campaign_trace.mjs
++++ b/avereth-engine/tools/st_live/live/campaign_trace.mjs
+@@ -15,7 +15,7 @@ import {ST_COMMIT} from '../sandbox.mjs';
+ import {preset} from './desktop.mjs';
+ import {visibleRefusal} from './stage_player.mjs';
+ import {INTERPRETER_VERSION} from '../../../src/v4/interpret.js';
+-import {hash,safe,liveBudget,reserve,validateCharge} from './campaign_calls.mjs';
++import {hash,safe,liveBudget,reserve,validateCharge,LOCAL_PLAYER} from './campaign_calls.mjs';
+ 
+ export function versions() {
+     const file = f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+@@ -142,8 +142,10 @@ export function audit({head,steps,end},partial=false) {
+             if (!budget || !i) throw Error('unexpected budget change');
+             budget=liveBudget(s.newBudget);
+         }
+-        if (s.calls[0]?.role!=='player' || s.calls.slice(1).some(c=>c.role==='player') ||
+-            s.local!==(s.calls.length===1) || !Number.isSafeInteger(s.ms) || s.ms<0 ||
++        // Naturtest .305: one to three player calls (re-asked after an unusable answer) lead each step.
++        const asked=s.calls.findIndex(c=>c.role!=='player'), players=asked<0?s.calls.length:asked;
++        if (players<1 || players>3 || s.calls.slice(players).some(c=>c.role==='player') ||
++            s.local!==(players===s.calls.length) || !Number.isSafeInteger(s.ms) || s.ms<0 ||
+             steps[i-1]?.decision.stop) throw Error('invalid step '+id);
+         const inputs=s.patch.tail.flatMap((m,n)=>m.is_user?[s.patch.from+n]:[]);
+         compare('actual inputs '+id,inputs,s.inputs);
+@@ -153,16 +155,21 @@ export function audit({head,steps,end},partial=false) {
+         if (s.action.kind==='text') text++;
+         const reasons=findings(s);
+         if (reasons.length) issues.push({step:i+1,action:s.action.kind,reasons});
+-        if (end && reasons.includes('extract.failed')) throw Error('failed extraction in completed run');
++        // .305: extract.failed stays a finding of the run, not a broken recording.
+         for (const {t,d} of s.patch.tail.flatMap(messageEvents)) {
+             if (t==='quest.created') families.set(d.quest.id,d.quest.family);
+             if (t==='quest.status') quests.push({step:i+1,id:d.id,family:families.get(d.id),status:d.to});
+         }
+         for (const [n,c] of s.calls.entries()) {
+-            if (c.id!==id+'/'+n || !c.role || !Array.isArray(c.request.messages) || typeof c.response?.text!=='string' || !c.response.text.trim() ||
+-                !Number.isSafeInteger(c.response.tokens) || c.response.tokens<=0 || !Number.isFinite(c.response.usd) ||
++            if (c.id!==id+'/'+n || !c.role || !Array.isArray(c.request.messages) || typeof c.response?.text!=='string' ||
++                (!c.response.text.trim() && c.response.finish==='stop' && c.role!=='player') ||
++                !Number.isSafeInteger(c.response.tokens) || (c.response.tokens<=0 && c.model!==LOCAL_PLAYER) || !Number.isFinite(c.response.usd) ||
+                 c.response.usd<0 || !Number.isSafeInteger(c.response.ms) || c.response.ms<0) throw Error('broken response '+id);
+-            if (budget) {
++            // Naturtest 307k: Claude's own choice is a local record (role player, no tokens, no cost), never a provider call.
++            if (c.model===LOCAL_PLAYER) {
++                if (c.role!=='player' || c.response.model!==LOCAL_PLAYER || c.response.tokens!==0 || c.response.usd!==0)
++                    throw Error('bad local choice '+id);
++            } else if (budget) {
+                 if (reserve(budget,totals,c.role,c.request)!==c.model) throw Error('model mismatch '+id);
+                 validateCharge(budget.models[c.role],c.response);
+             } else if (c.response.usd!==0 || c.model!=='stub-model') throw Error('charged rehearsal');
+diff --git a/avereth-engine/tools/st_live/live/stage_player.mjs b/avereth-engine/tools/st_live/live/stage_player.mjs
+index 44a5b397..f8b11aca 100644
+--- a/avereth-engine/tools/st_live/live/stage_player.mjs
++++ b/avereth-engine/tools/st_live/live/stage_player.mjs
+@@ -94,8 +94,9 @@ export const players = {
+ 
+ // No world data or engine identifiers enter the player prompt. A clarification
+ // visible on screen is a cue to switch to controls, not to keep rewording.
+-export function playerRequest(person,view,memory) {
++export function playerRequest(person,view,memory,brief=null,hint=null) {
+     if (!Object.hasOwn(players,person)) throw Error('unknown player');
++    if (brief!==null && (typeof brief!=='string' || brief.length>600 || /\b(engine|bug|test case|event|ID)\b/.test(brief))) throw Error('invalid session brief');
+     const controlsOnly=memory.at(-1)?.useControls && view.controls.some(c=>!c.disabled);
+     const system=[
+         'You are a human test player in Avereth. Play as '+person+'. '+players[person],
+@@ -106,9 +107,16 @@ export function playerRequest(person,view,memory) {
+             (controlsOnly ? '. Your previous text was not confirmed. Choose an enabled UI control now. No text this step.' :
+             ', or {"text":"..."} if the composer is available.'),
+         'On Buch schließen you may add thenOpen ("Atlas", "Inventar" or "Spellbook"). Optional short note about your aim, fun or friction. No macros, slash commands, settings or rerolling failures.',
++        ...(brief ? [brief] : []),
+     ].join(' ');
++    // Naturtest .305: an unusable answer (no JSON, unknown key, typing while
++    // the composer is closed) is asked again once or twice for the same screen.
++    const user={memory,screen:controlsOnly?{...view,composer:null}:view};
++    if (hint) user.retry='Your previous answer could not be used ('+hint+'). Return one valid JSON action for this screen.';
+     return {messages:[{role:'system',content:system},
+-        {role:'user', content:JSON.stringify({memory,screen:controlsOnly?{...view,composer:null}:view})}],max_tokens:450,temperature:0.8,response_format:{type:'json_object'}};
++        {role:'user', content:JSON.stringify(user)}],
++        // .305: reasoning (low) shares the completion budget; 450 tokens ended in finish=length.
++        max_tokens:2000,temperature:0.8,response_format:{type:'json_object'}};
+ }
+ 
+ export function visibleRefusal(action,visible) {
+@@ -194,3 +202,24 @@ export async function openBook(page,name) {
+         return await perform(page,next,{key});
+     } finally { await next.handle.dispose(); }
+ }
++
++// The same checks perform() and the loop make before anything is clicked or
++// typed, as a short plain reason for the player (no engine knowledge).
++export function decisionProblem(text,request,view,demo) {
++    let d;
++    try { d=JSON.parse(text); } catch { return 'not valid JSON'; }
++    if (!d || typeof d!=='object' || Array.isArray(d)) return 'not a JSON object';
++    if ((d.stop!==undefined && typeof d.stop!=='boolean') || [d.stop===true,d.text!==undefined,d.key!==undefined].filter(Boolean).length!==1)
++        return 'give exactly one of key, text or stop';
++    if (!demo) { try { checkNaturalAction(d,request); } catch { return 'typing is closed now or the text looked like a command; choose an enabled control or write plain prose'; } }
++    if (d.text!==undefined && (typeof d.text!=='string' || !d.text.trim() || d.text.length>3000 || /^\s*\//m.test(d.text) ||
++        d.text.includes('{{') || view.composer===null)) return 'typing is not available or the text is empty';
++    if (d.key!==undefined) {
++        const item=view.controls[d.key-1];
++        if (!item || d.key!==item.key || item.disabled) return 'that key is not an enabled control on this screen';
++        if (item.kind==='choose' && (!Number.isInteger(d.value) || item.options[d.value]==null)) return 'a choose control needs value = a zero-based index of an available option';
++        if (item.kind==='fill' && (typeof d.value!=='string' || d.value.length>400 || d.value.includes('{{'))) return 'a fill control needs a short string value';
++    }
++    try { validateNavigation(view,d); } catch { return 'thenOpen only with Buch schließen and Atlas, Inventar or Spellbook'; }
++    return null;
++}

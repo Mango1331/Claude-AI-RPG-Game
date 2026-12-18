@@ -1,0 +1,33 @@
+{
+ "limit_usd": 3.0,
+ "total_usd": 0.180493,
+ "bezahlte_testspieleraufrufe": 0,
+ "nachweis": {
+  "ledger_usd": 0.180493,
+  "openrouter_generationen": 263,
+  "provider": "Wafer (263/263)",
+  "modellversion": "z-ai/glm-5.3-flash-20260826",
+  "reasoning": "low",
+  "schluessel_usage_start": 24.154089449,
+  "schluessel_usage_ende": 24.334582417,
+  "schluessel_delta_usd": 0.180493,
+  "zeitraum_utc": "2026-12-18T02:51:33Z bis 2026-12-18T04:33:32Z"
+ },
+ "kampagnen_verify_summen_usd": {
+  "A1-krieger-r (inkl. Präfix A1-krieger)": 0.04325,
+  "A2-schurke": 0.04256,
+  "A3-magier-r3 (inkl. Präfixe A3-magier, -r, -r2)": 0.05154,
+  "A4-ersatz": 0.04315,
+  "summe": 0.1805
+ },
+ "rollen": {
+  "narrator": {"calls": 98, "usd": 0.070442, "prompt": 1306863, "completion": 86390, "reasoning": 47707, "cached": 342464, "ms_mittel": 10649},
+  "extract": {"calls": 99, "usd": 0.078744, "prompt": 1175786, "completion": 164466, "reasoning": 141037, "cached": 900288, "ms_mittel": 12617},
+  "plan": {"calls": 47, "usd": 0.030448, "prompt": 676889, "completion": 13691, "reasoning": 11393, "cached": 500800, "ms_mittel": 2712},
+  "comment": {"calls": 18, "usd": 0.000825, "prompt": 7343, "completion": 2814, "reasoning": 1306, "cached": 1088, "ms_mittel": 2229},
+  "party_decision": {"calls": 1, "usd": 0.000034, "prompt": 275, "completion": 123, "reasoning": 71, "cached": 0, "ms_mittel": 2906},
+  "player": {"calls": 0, "usd": 0.0}
+ },
+ "finish_length": {"extract": 2, "comment": 3},
+ "vergleich_305": {"total_usd": 1.270542, "davon_player_usd": 0.430734}
+}

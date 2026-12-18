@@ -1,0 +1,621 @@
+lauf	schritt	art	aktion	warten_s	claude_s
+A1-krieger	1	lokal_bedienung	Warrior	1.8	2.5
+A1-krieger	2	lokal_bedienung	Haarfarbe · Rabenschwarz	1.9	0.1
+A1-krieger	3	lokal_gebucht	Warrior wählen	2.3	0.1
+A1-krieger	4	lokal_bedienung	Heavy Slash	1.8	3.0
+A1-krieger	5	lokal_bedienung	Charge	1.7	0.1
+A1-krieger	6	lokal_gebucht	Auswahl senden	2.2	0.1
+A1-krieger	7	lokal_bedienung	Aufträge	1.8	40.9
+A1-krieger	8	lokal_bedienung	Buch schließen	3.4	2.0
+A1-krieger	9	lokal_bedienung	Adventurers' Guild hall	1.7	0.1
+A1-krieger	10	lokal_bedienung	Reise planen	1.8	1.3
+A1-krieger	11	ui_erzählt	Aktion senden	31.6	2.5
+A1-krieger	12	freitext	TEXT	27.2	10.7
+A1-krieger	13	lokal_bedienung	Angebot · Clerk	1.9	13.8
+A1-krieger	14	lokal_bedienung	Buch schließen	2.0	4.5
+A1-krieger	15	freitext	TEXT	25.5	0.1
+A1-krieger	16	freitext	TEXT	21.2	31.3
+A1-krieger	17	lokal_bedienung	Aufträge	2.2	70.6
+A1-krieger	18	lokal_bedienung	Before the next convoy · Spill House	2.0	4.1
+A1-krieger	19	lokal_bedienung	A living specimen · Lens Strand	2.0	0.1
+A1-krieger	20	lokal_bedienung	A slate crow in Slatefold	2.0	0.1
+A1-krieger	21	lokal_gebucht	Annehmen	3.1	2.9
+A1-krieger	22	lokal_bedienung	Aufträge	2.1	3.6
+A1-krieger	23	lokal_bedienung	Brett · 4	2.0	0.1
+A1-krieger	24	lokal_bedienung	Before the next convoy · Spill House	2.0	0.1
+A1-krieger	25	ui_erzählt	Annehmen	52.2	0.1
+A1-krieger	26	freitext	TEXT	43.2	12.9
+A1-krieger	27	lokal_bedienung	Broken Leaves · 190 Min.	2.2	6.4
+A1-krieger	28	ui_erzählt	Aktion senden	35.2	2.2
+A1-krieger	29	lokal_bedienung	Kampf	2.2	3.9
+A1-krieger	30	lokal_bedienung	Charge	2.2	3.1
+A1-krieger	31	lokal_bedienung	Slate Crow A	2.2	0.1
+A1-krieger	32	lokal_bedienung	Entfernen	2.3	3.7
+A1-krieger	33	lokal_bedienung	Bewegung	2.2	0.1
+A1-krieger	34	lokal_bedienung	Sprint heran (ganze Handlung, zwei Bänder, nicht leise)	2.2	1.9
+A1-krieger	35	lokal_bedienung	Slate Crow A	2.2	0.1
+A1-krieger	36	ui_erzählt	Aktion senden	27.0	4.9
+A1-krieger	37	lokal_bedienung	Heavy Slash	2.4	8.4
+A1-krieger	38	lokal_bedienung	Slate Crow A	2.4	0.1
+A1-krieger	39	lokal_bedienung	Näher gehen + Angriff	2.4	2.2
+A1-krieger	40	ui_erzählt	Aktion senden	20.0	1.8
+A1-krieger	41	lokal_bedienung	Basic Attack	2.6	32.9
+A1-krieger	42	lokal_bedienung	Slate Crow B	2.4	0.1
+A1-krieger	43	ui_erzählt	Aktion senden	8.9	2.8
+A1-krieger	44	lokal_bedienung	5 Punkte verteilen ›	2.6	6.6
+A1-krieger	45	lokal_bedienung	Stärke erhöhen	2.4	2.1
+A1-krieger	46	lokal_bedienung	Stärke erhöhen	2.4	0.1
+A1-krieger	47	lokal_bedienung	Stärke erhöhen	2.4	0.1
+A1-krieger	48	lokal_bedienung	Zähigkeit erhöhen	2.4	0.1
+A1-krieger	49	lokal_bedienung	Zähigkeit erhöhen	2.4	0.1
+A1-krieger	50	lokal_gebucht	Punkte verteilen	3.0	1.7
+A1-krieger	51	lokal_bedienung	Aufträge	2.5	2.1
+A1-krieger	52	lokal_bedienung	Im Auftrag · 2	2.3	0.1
+A1-krieger	53	lokal_bedienung	Before the next convoy · Spill House	2.4	0.1
+A1-krieger	54	lokal_bedienung	Zum Ziel	2.5	2.4
+A1-krieger	55	ui_erzählt	Aktion senden	37.3	0.1
+A1-krieger	56	lokal_bedienung	Aufträge	2.7	5.2
+A1-krieger	57	lokal_bedienung	Im Auftrag · 2	2.6	0.1
+A1-krieger	58	lokal_bedienung	Before the next convoy · Spill House	2.5	0.1
+A1-krieger	59	lokal_gebucht	Beseitigen · the false signal	3.2	2.5
+A1-krieger	60	freitext	TEXT	22.8	6.3
+A1-krieger	61	lokal_bedienung	Aufträge	2.5	3.9
+A1-krieger	62	lokal_bedienung	Im Auftrag · 2	2.5	0.1
+A1-krieger	63	lokal_bedienung	Buch schließen	2.5	54.6
+A1-krieger	64	lokal_bedienung	Adventurers' Guild hall, Glassmere · 50 Min.	2.5	0.1
+A1-krieger	65	ui_erzählt	Aktion senden	39.7	0.1
+A1-krieger	66	lokal_bedienung	Kampf	2.6	9.1
+A1-krieger	67	lokal_bedienung	Heavy Slash	2.7	3.1
+A1-krieger	68	lokal_bedienung	Channel Serpent B	2.7	0.1
+A1-krieger	69	ui_erzählt	Aktion senden	13.6	2.1
+A1-krieger	70	lokal_bedienung	5 Punkte verteilen ›	2.7	6.3
+A1-krieger	71	lokal_bedienung	Stärke erhöhen	2.7	0.1
+A1-krieger	72	lokal_bedienung	Stärke erhöhen	2.7	0.1
+A1-krieger	73	lokal_bedienung	Zähigkeit erhöhen	2.6	0.1
+A1-krieger	74	lokal_bedienung	Zähigkeit erhöhen	2.6	0.1
+A1-krieger	75	lokal_bedienung	Gewandtheit erhöhen	2.6	0.1
+A1-krieger	76	lokal_gebucht	Punkte verteilen	3.4	0.1
+A1-krieger	77	lokal_bedienung	Weiter nach Adventurers' Guild hall, Glassmere · noch 10 Min	2.7	0.1
+A1-krieger	78	ui_erzählt	Aktion senden	26.6	0.1
+A1-krieger	79	lokal_gebucht	A slate crow in Slatefold · 30 Gold · 115 XP	3.9	18.6
+A1-krieger	80	lokal_gebucht	Before the next convoy · Spill House · 135 Gold · 600 XP	4.0	2.7
+A1-krieger	81	lokal_bedienung	10 Punkte verteilen ›	3.2	7.5
+A1-krieger	82	lokal_bedienung	Stärke erhöhen	2.9	0.1
+A1-krieger	83	lokal_bedienung	Stärke erhöhen	3.1	0.1
+A1-krieger	84	lokal_bedienung	Stärke erhöhen	3.1	0.1
+A1-krieger	85	lokal_bedienung	Stärke erhöhen	2.9	0.1
+A1-krieger	86	lokal_bedienung	Zähigkeit erhöhen	2.8	0.1
+A1-krieger	87	lokal_bedienung	Zähigkeit erhöhen	2.8	0.1
+A1-krieger	88	lokal_bedienung	Zähigkeit erhöhen	3.0	0.1
+A1-krieger	89	lokal_bedienung	Gewandtheit erhöhen	2.7	0.1
+A1-krieger	90	lokal_bedienung	Gewandtheit erhöhen	2.7	0.1
+A1-krieger	91	lokal_bedienung	Wahrnehmung erhöhen	2.7	0.1
+A1-krieger	92	lokal_gebucht	Punkte verteilen	3.7	0.1
+A1-krieger	93	lokal_bedienung	Inventar	2.8	4.0
+A1-krieger	94	lokal_bedienung	Zur Spielbühne	2.8	3.6
+A1-krieger	95	lokal_bedienung	Angebot · Clerk	2.8	0.1
+A1-krieger	96	lokal_bedienung	Eigene Waren	2.7	0.1
+A1-krieger	97	lokal_bedienung	Alle 5 · F-Rank Slate Crow Feather	2.7	2.3
+A1-krieger	98	lokal_bedienung	Alle 3 · F-Rank Slate Crow Talon	2.7	0.1
+A1-krieger	99	lokal_bedienung	Hinzufügen · F-Rank Channel Serpent Skin	2.7	0.1
+A1-krieger	100	lokal_bedienung	Hinzufügen · F-Rank Channel Serpent Fang	2.7	0.1
+A1-krieger	101	ui_erzählt	Gebot erfragen	22.7	3.6
+A1-krieger	102	lokal_bedienung	Handel	2.9	4.2
+A1-krieger	103	ui_erzählt	Verhandeln	23.7	3.8
+A1-krieger	104	lokal_bedienung	Handel	2.9	3.8
+A1-krieger	105	lokal_gebucht	Verkaufen · 18 Gold	4.3	0.1
+A1-krieger	106	lokal_bedienung	Warenkunde	3.2	11.3
+A1-krieger	107	lokal_bedienung	Mehr · Primer of Mend	3.2	2.1
+A1-krieger	108	ui_erzählt	Kaufen · 80 Gold	22.6	1.6
+A1-krieger	109	lokal_bedienung	Entwicklung	3.5	6.5
+A1-krieger	110	lokal_bedienung	Lernen & Üben	3.2	1.8
+A1-krieger	111	lokal_bedienung	Handbücher	3.2	1.7
+A1-krieger	112	lokal_bedienung	1 Stunde	3.2	4.5
+A1-krieger	113	lokal_bedienung	Studieren	3.3	0.1
+A1-krieger	114	ui_erzählt	Aktion senden	16.2	1.9
+A1-krieger	115	lokal_bedienung	Spellbook	3.3	27.7
+A1-krieger	116	lokal_bedienung	Zur Spielbühne	3.8	195.1
+A1-krieger	117	lokal_bedienung	Aufträge	3.2	0.1
+A1-krieger	118	lokal_bedienung	Brett · 3	3.1	0.1
+A1-krieger	119	lokal_gebucht	Annehmen	5.0	3.2
+A1-krieger	120	lokal_bedienung	Aufträge	3.2	0.2
+A1-krieger	121	lokal_bedienung	Brett · 2	3.0	0.1
+A1-krieger	122	lokal_bedienung	A guide for the farrier · Fang Light	2.9	0.1
+A1-krieger	123	lokal_gebucht	Annehmen	4.6	3.0
+A1-krieger	124	lokal_bedienung	Aufträge	3.2	0.1
+A1-krieger	125	lokal_bedienung	Im Auftrag · 2	3.1	0.1
+A1-krieger	126	lokal_bedienung	A guide for the farrier · Fang Light	3.0	0.1
+A1-krieger	127	lokal_gebucht	Mitnehmen · the travelling farrier	4.4	0.1
+A1-krieger	128	lokal_bedienung	Aufträge	3.1	3.7
+A1-krieger	129	lokal_bedienung	Im Auftrag · 2	3.0	0.1
+A1-krieger	130	lokal_bedienung	A guide for the farrier · Fang Light	3.0	0.1
+A1-krieger	131	lokal_bedienung	Zum Ziel	3.2	1.9
+A1-krieger	132	ui_erzählt	Aktion senden	26.4	0.1
+A1-krieger	133	lokal_bedienung	Aufträge	3.2	96.6
+A1-krieger	134	lokal_bedienung	Buch schließen	3.3	4.5
+A1-krieger	135	freitext	TEXT	21.4	0.1
+A1-krieger	136	lokal_bedienung	Angebot · Innkeeper	3.5	1.9
+A1-krieger	137	lokal_bedienung	Einlegen bed, supper and breakfast	3.4	3.3
+A1-krieger	138	lokal_gebucht	Kaufen · 7 Gold	5.5	1.8
+A1-krieger	139	lokal_bedienung	Buch schließen	3.3	2.4
+A1-krieger	140	lokal_bedienung	Rasten	3.3	0.1
+A1-krieger	141	lokal_gebucht	Rast beginnen	4.6	6.5
+A1-krieger	142	lokal_gebucht	Rast beginnen	4.4	16.2
+A1-krieger	143	lokal_gebucht	Rast beginnen	4.5	0.1
+A1-krieger	144	lokal_bedienung	Rastdauer	3.3	12.8
+A1-krieger	145	lokal_gebucht	Rast beginnen	4.5	0.1
+A1-krieger	146	lokal_bedienung	Adventurers' Guild hall, Glassmere · 50 Min.	3.5	7.5
+A1-krieger	147	ui_erzählt	Aktion senden	28.9	2.7
+A1-krieger	148	lokal_bedienung	Aufträge	3.8	118.2
+A1-krieger	149	lokal_bedienung	A guide for the farrier · Fang Light	3.5	0.1
+A1-krieger	150	lokal_gebucht	Abgeben · 135 Gold	6.1	2.0
+A1-krieger	151	lokal_bedienung	Glimmerdeep Grotto · 20 Min.	3.7	8.8
+A1-krieger	152	ui_erzählt	Aktion senden	44.5	0.1
+A1-krieger	153	lokal_bedienung	5 Punkte	3.9	46.4
+A1-krieger	154	lokal_bedienung	Stärke erhöhen	3.8	2.8
+A1-krieger	155	lokal_bedienung	Stärke erhöhen	3.8	0.1
+A1-krieger	156	lokal_bedienung	Stärke erhöhen	3.6	0.1
+A1-krieger	157	lokal_bedienung	Zähigkeit erhöhen	3.6	0.1
+A1-krieger	158	lokal_bedienung	Zähigkeit erhöhen	3.4	0.1
+A1-krieger	159	lokal_gebucht	Punkte verteilen	4.8	2.0
+A1-krieger	160	lokal_bedienung	Eintreten: Glimmerdeep Grotto · Gebühr erlassen (Auftrag)	3.7	6.0
+A1-krieger	161	ui_erzählt	Aktion senden	58.0	3.9
+A1-krieger	162	lokal_bedienung	Kampf	4.2	125.2
+A1-krieger	163	lokal_bedienung	Glass Beetle A	3.7	10.7
+A1-krieger	164	lokal_bedienung	Charge	3.8	0.1
+A1-krieger	165	lokal_bedienung	Bewegung	3.7	4.6
+A1-krieger	166	lokal_bedienung	Näher gehen	3.8	3.1
+A1-krieger	167	lokal_gebucht	Aktion senden	23.4	2.6
+A1-krieger	168	lokal_bedienung	Glass Beetle A	3.8	3.0
+A1-krieger	169	lokal_bedienung	Basic Attack	3.9	0.1
+A1-krieger	170	lokal_gebucht	Aktion senden	17.3	1.7
+A1-krieger	171	lokal_bedienung	Glass Beetle B	3.9	27.4
+A1-krieger	172	lokal_bedienung	Heavy Slash	3.9	0.1
+A1-krieger	173	lokal_gebucht	Aktion senden	15.3	4.0
+A1-krieger	174	lokal_bedienung	Glass Beetle C	4.0	2.9
+A1-krieger	175	lokal_bedienung	Heavy Slash	4.1	0.1
+A1-krieger	176	ui_erzählt	Aktion senden	12.8	0.1
+A1-krieger	177	lokal_bedienung	Glass Beetle D	3.8	2.9
+A1-krieger	178	lokal_bedienung	Heavy Slash	3.8	0.1
+A1-krieger	179	ui_erzählt	Aktion senden	12.2	0.1
+A1-krieger-r	181	lokal_bedienung	5 Punkte	4.6	21.4
+A1-krieger-r	182	lokal_bedienung	Stärke erhöhen	4.4	0.1
+A1-krieger-r	183	lokal_bedienung	Stärke erhöhen	4.6	0.1
+A1-krieger-r	184	lokal_bedienung	Zähigkeit erhöhen	4.0	0.1
+A1-krieger-r	185	lokal_bedienung	Zähigkeit erhöhen	3.9	0.1
+A1-krieger-r	186	lokal_bedienung	Gewandtheit erhöhen	4.2	0.1
+A1-krieger-r	187	lokal_gebucht	Punkte verteilen	5.3	0.1
+A1-krieger-r	188	lokal_bedienung	Weiter (unerkundet): part 3 of level 1 · die Abschnittsregel	4.1	0.1
+A1-krieger-r	189	ui_erzählt	Aktion senden	24.5	2.5
+A1-krieger-r	190	lokal_bedienung	Kampf	4.2	5.6
+A1-krieger-r	191	lokal_bedienung	Mineral Slime A	4.3	0.1
+A1-krieger-r	192	lokal_bedienung	Charge	4.4	0.1
+A1-krieger-r	193	lokal_bedienung	Bewegung	4.8	3.8
+A1-krieger-r	194	lokal_bedienung	Näher gehen	4.5	0.1
+A1-krieger-r	195	lokal_gebucht	Aktion senden	18.9	0.1
+A1-krieger-r	196	lokal_bedienung	Mineral Slime A	4.4	2.2
+A1-krieger-r	197	lokal_bedienung	Heavy Slash	4.5	0.1
+A1-krieger-r	198	ui_erzählt	Aktion senden	13.4	0.1
+A1-krieger-r	199	lokal_bedienung	Mineral Slime B	4.2	2.5
+A1-krieger-r	200	lokal_bedienung	Heavy Slash	4.2	0.1
+A1-krieger-r	201	lokal_gebucht	Aktion senden	12.4	2.2
+A1-krieger-r	202	lokal_bedienung	Mineral Slime B	5.0	7.6
+A1-krieger-r	203	lokal_bedienung	Basic Attack	4.9	0.1
+A1-krieger-r	204	ui_erzählt	Aktion senden	12.1	0.1
+A1-krieger-r	205	lokal_bedienung	Rasten	4.2	6.3
+A1-krieger-r	206	lokal_bedienung	Rastdauer	4.0	0.1
+A1-krieger-r	207	lokal_gebucht	Rast beginnen	5.7	0.1
+A1-krieger-r	208	lokal_bedienung	Weiter (unerkundet): part 4 of level 1 · die Abschnittsregel	4.1	3.2
+A2-schurke	1	lokal_bedienung	Rogue	1.8	0.1
+A2-schurke	2	lokal_gebucht	Rogue wählen	2.3	0.1
+A2-schurke	3	lokal_bedienung	Piercing Thrust	1.7	3.2
+A2-schurke	4	lokal_bedienung	Evasive Step	1.7	0.1
+A2-schurke	5	lokal_gebucht	Auswahl senden	2.1	0.1
+A2-schurke	6	lokal_bedienung	Aufträge	1.8	56.9
+A2-schurke	7	lokal_bedienung	Buch schließen	3.5	0.1
+A2-schurke	8	lokal_bedienung	Adventurers' Guild hall	1.7	0.1
+A2-schurke	9	lokal_bedienung	Ashbridge	1.7	3.5
+A2-schurke	10	lokal_bedienung	Reise planen	1.7	2.7
+A2-schurke	11	ui_erzählt	Aktion senden	22.3	0.1
+A2-schurke	12	freitext	TEXT	23.8	8.3
+A2-schurke	13	lokal_bedienung	Angebot · Shopkeeper	2.0	2.1
+A2-schurke	14	lokal_bedienung	Hinzufügen · Coarse rope, hemp, ship-grade, cut to order	1.9	3.0
+A2-schurke	15	lokal_bedienung	Hinzufügen · Flint and steel	1.9	0.1
+A2-schurke	16	lokal_bedienung	Hinzufügen · Wool blanket, coarse, grey, warm	1.9	0.1
+A2-schurke	17	ui_erzählt	Kaufen · 8 Gold	13.5	1.6
+A2-schurke	18	lokal_bedienung	Atlas	2.1	7.1
+A2-schurke	19	lokal_bedienung	Adventurers' Guild hall	2.0	0.1
+A2-schurke	20	lokal_bedienung	Reise planen	2.1	0.1
+A2-schurke	21	ui_erzählt	Aktion senden	29.9	0.1
+A2-schurke	22	freitext	TEXT	20.2	2.8
+A2-schurke	23	lokal_bedienung	Handel	2.1	5.3
+A2-schurke	24	lokal_bedienung	Handelspartner	2.1	1.9
+A2-schurke	25	lokal_bedienung	Hinzufügen · Crossing the bridge, this side to that side	2.0	1.8
+A2-schurke	26	ui_erzählt	Kaufen · 1 Gold	11.8	0.1
+A2-schurke	27	lokal_bedienung	Weiter nach Adventurers' Guild hall, Ashbridge · Stadtplan ·	2.4	5.4
+A2-schurke	28	ui_erzählt	Aktion senden	50.9	0.1
+A2-schurke	29	lokal_bedienung	Weiter nach Adventurers' Guild hall, Ashbridge · Stadtplan ·	2.4	38.1
+A2-schurke	30	ui_erzählt	Aktion senden	34.3	0.1
+A2-schurke	31	freitext	TEXT	31.8	23.7
+A2-schurke	32	lokal_bedienung	Aufträge	2.4	32.6
+A2-schurke	33	lokal_bedienung	A guide for the farrier · Sheep Ford	2.3	2.8
+A2-schurke	34	lokal_gebucht	Annehmen	3.4	0.1
+A2-schurke	35	lokal_bedienung	Aufträge	2.5	37.8
+A2-schurke	36	lokal_bedienung	Im Auftrag · 1	2.5	0.1
+A2-schurke	37	lokal_gebucht	Mitnehmen · the travelling farrier	3.4	1.6
+A2-schurke	38	lokal_bedienung	Sheep Ford · 40 Min.	2.7	2.8
+A2-schurke	39	ui_erzählt	Aktion senden	19.5	0.1
+A2-schurke	40	freitext	TEXT	28.9	36.6
+A2-schurke	41	freitext	TEXT	25.1	14.1
+A2-schurke	42	lokal_bedienung	Adventurers' Guild hall, Ashbridge · 40 Min.	2.8	8.9
+A2-schurke	43	ui_erzählt	Aktion senden	22.4	0.1
+A2-schurke	44	lokal_gebucht	A guide for the farrier · Sheep Ford · 55 Gold · 450 XP	3.9	35.2
+A2-schurke	45	lokal_bedienung	10 Punkte verteilen ›	2.8	9.3
+A2-schurke	46	lokal_bedienung	Gewandtheit erhöhen	2.7	0.1
+A2-schurke	47	lokal_bedienung	Gewandtheit erhöhen	2.7	0.1
+A2-schurke	48	lokal_bedienung	Gewandtheit erhöhen	2.7	0.1
+A2-schurke	49	lokal_bedienung	Gewandtheit erhöhen	2.6	0.1
+A2-schurke	50	lokal_bedienung	Wahrnehmung erhöhen	2.6	0.1
+A2-schurke	51	lokal_bedienung	Wahrnehmung erhöhen	2.6	0.1
+A2-schurke	52	lokal_bedienung	Wahrnehmung erhöhen	2.6	0.1
+A2-schurke	53	lokal_bedienung	Zähigkeit erhöhen	2.6	0.1
+A2-schurke	54	lokal_bedienung	Zähigkeit erhöhen	2.6	0.1
+A2-schurke	55	lokal_bedienung	Stärke erhöhen	2.6	0.1
+A2-schurke	56	lokal_gebucht	Punkte verteilen	3.3	0.1
+A2-schurke	57	lokal_bedienung	Aufträge	2.7	3.3
+A2-schurke	58	lokal_bedienung	Clear Mossback Warrens, level 1	2.7	2.9
+A2-schurke	59	lokal_gebucht	Annehmen	4.2	3.3
+A2-schurke	60	lokal_bedienung	Aufträge	2.8	0.1
+A2-schurke	61	lokal_bedienung	Brett · 3	2.7	2.9
+A2-schurke	62	lokal_bedienung	A river slime in Ashbridge March	2.6	0.1
+A2-schurke	63	lokal_gebucht	Annehmen	3.9	0.1
+A2-schurke	64	lokal_bedienung	Miller’s Run · 55 Min.	2.9	5.0
+A2-schurke	65	ui_erzählt	Aktion senden	38.9	0.1
+A2-schurke	66	freitext	TEXT	24.5	95.3
+A2-schurke	67	freitext	TEXT	19.6	166.8
+A2-schurke	68	freitext	TEXT	27.6	15.6
+A2-schurke	69	lokal_bedienung	Kampf	3.3	28.5
+A2-schurke	70	lokal_bedienung	Piercing Thrust	3.5	5.6
+A2-schurke	71	lokal_gebucht	Aktion senden	11.4	1.9
+A2-schurke	72	lokal_bedienung	Basic Attack	3.3	1.6
+A2-schurke	73	ui_erzählt	Aktion senden	10.1	0.1
+A2-schurke	74	freitext	TEXT	30.9	9.7
+A2-schurke	75	lokal_bedienung	Kampf	3.3	3.1
+A2-schurke	76	lokal_bedienung	Piercing Thrust	3.4	0.1
+A2-schurke	77	lokal_bedienung	Grey-White Curd Raft B	3.4	3.8
+A2-schurke	78	lokal_bedienung	Näher gehen + Angriff	3.4	1.6
+A2-schurke	79	lokal_gebucht	Aktion senden	13.0	0.1
+A2-schurke	80	lokal_bedienung	Basic Attack	3.4	3.1
+A2-schurke	81	ui_erzählt	Aktion senden	10.3	0.1
+A2-schurke	82	lokal_bedienung	Rasten	3.6	5.0
+A2-schurke	83	lokal_bedienung	Rastdauer	3.3	5.2
+A2-schurke	84	lokal_gebucht	Rast beginnen	4.3	0.1
+A2-schurke	85	lokal_bedienung	Aufträge	3.3	6.5
+A2-schurke	86	lokal_bedienung	Im Auftrag · 2	3.2	0.1
+A2-schurke	87	lokal_bedienung	Clear Mossback Warrens, level 1	3.3	0.1
+A2-schurke	88	lokal_bedienung	Zum Ziel	3.3	0.1
+A2-schurke	89	ui_erzählt	Aktion senden	37.1	2.1
+A2-schurke	90	lokal_bedienung	Kampf	3.5	30.2
+A2-schurke	91	freitext	TEXT	33.6	82.9
+A2-schurke	92	freitext	TEXT	45.3	125.4
+A2-schurke	93	lokal_bedienung	Mossback Warrens	3.5	28.0
+A2-schurke	94	lokal_bedienung	Leise gehen	3.5	2.5
+A2-schurke	95	ui_erzählt	Aktion senden	41.9	0.1
+A2-schurke	96	lokal_bedienung	Kampf	4.4	60.2
+A2-schurke	97	lokal_bedienung	Goblin Scout A	4.0	6.0
+A2-schurke	98	lokal_bedienung	Kampf	4.6	3.0
+A2-schurke	99	lokal_bedienung	Goblin Scout A	3.8	1.5
+A2-schurke	100	lokal_bedienung	Piercing Thrust	3.9	0.1
+A2-schurke	101	lokal_bedienung	Näher gehen + Angriff	3.9	2.5
+A2-schurke	102	lokal_gebucht	Aktion senden	18.8	51.4
+A2-schurke	103	lokal_bedienung	Rückzug & Verhandlung	3.9	33.2
+A2-schurke	104	lokal_bedienung	Flucht (ganzer Zug)	4.1	1.7
+A2-schurke	105	ui_erzählt	Aktion senden	13.7	1.8
+A2-schurke	106	lokal_bedienung	Zugbilanz	3.7	6.7
+A2-schurke	107	lokal_bedienung	Inventar	3.7	0.2
+A2-schurke	108	lokal_bedienung	Zur Spielbühne	3.6	6.2
+A2-schurke	109	freitext	TEXT	22.8	0.1
+A3-magier	1	lokal_bedienung	Mage	1.8	5.3
+A3-magier	2	lokal_bedienung	Haarfarbe · Silber	1.7	0.1
+A3-magier	3	lokal_bedienung	Kleidung · Königsblau	1.7	0.1
+A3-magier	4	lokal_gebucht	Mage wählen	2.3	0.1
+A3-magier	5	lokal_bedienung	Flame Lance	1.7	3.7
+A3-magier	6	lokal_bedienung	Arcane Ward	1.7	0.1
+A3-magier	7	lokal_gebucht	Auswahl senden	2.1	0.1
+A3-magier	8	freitext	TEXT	16.5	3.9
+A3-magier	9	lokal_bedienung	Atlas	2.1	59.7
+A3-magier	10	lokal_bedienung	Adventurers' Guild hall	1.8	2.2
+A3-magier	11	lokal_bedienung	Reise planen	1.8	1.6
+A3-magier	12	ui_erzählt	Aktion senden	22.1	1.8
+A3-magier	13	freitext	TEXT	15.9	41.4
+A3-magier	14	freitext	TEXT	30.4	60.0
+A3-magier	15	lokal_bedienung	Aufträge	2.2	93.7
+A3-magier	16	lokal_bedienung	Before the fever rises · Green Pennon	2.0	2.4
+A3-magier	17	lokal_bedienung	2 reed serpents in Reedmere	2.0	0.1
+A3-magier	18	lokal_bedienung	The Gallery Warden	2.0	0.2
+A3-magier	19	lokal_bedienung	A river slime in Alder Vale	2.0	5.4
+A3-magier	20	lokal_gebucht	Annehmen	2.9	0.1
+A3-magier	21	lokal_bedienung	Angebot · Marta	2.1	2.1
+A3-magier	22	lokal_bedienung	Buch schließen	2.0	3.0
+A3-magier	23	lokal_bedienung	Bell Vale · 35 Min.	2.1	0.1
+A3-magier	24	ui_erzählt	Aktion senden	22.8	0.1
+A3-magier	25	freitext	TEXT	18.8	65.9
+A3-magier	26	lokal_bedienung	Kampf	2.4	1.8
+A3-magier	27	lokal_bedienung	River Slime A	2.4	3.1
+A3-magier	28	lokal_bedienung	Flame Lance	2.4	0.1
+A3-magier	29	ui_erzählt	Aktion senden	12.4	0.1
+A3-magier	30	lokal_bedienung	Aufträge	2.4	1.8
+A3-magier	31	lokal_bedienung	Buch schließen	2.4	3.1
+A3-magier	32	lokal_bedienung	Kampf	2.6	0.1
+A3-magier-r	33	lokal_bedienung	Kampf	2.4	22.1
+A3-magier-r2	34	lokal_bedienung	Kampf	2.9	38.8
+A3-magier-r3	35	lokal_bedienung	Adventurers' Guild hall, Alderwatch · 35 Min.	2.6	43.0
+A3-magier-r3	36	ui_erzählt	Aktion senden	31.1	0.1
+A3-magier-r3	37	lokal_bedienung	Aufträge	2.5	122.4
+A3-magier-r3	38	lokal_bedienung	A river slime in Alder Vale	2.3	0.1
+A3-magier-r3	39	lokal_gebucht	Abgeben · 30 Gold	3.0	1.9
+A3-magier-r3	40	lokal_bedienung	5 Punkte verteilen ›	2.4	6.9
+A3-magier-r3	41	lokal_bedienung	Verstand erhöhen	2.3	0.1
+A3-magier-r3	42	lokal_bedienung	Verstand erhöhen	2.3	0.1
+A3-magier-r3	43	lokal_bedienung	Verstand erhöhen	2.3	0.1
+A3-magier-r3	44	lokal_bedienung	Wille erhöhen	2.3	0.1
+A3-magier-r3	45	lokal_bedienung	Wille erhöhen	2.3	0.1
+A3-magier-r3	46	lokal_gebucht	Punkte verteilen	2.9	0.1
+A3-magier-r3	47	lokal_bedienung	Handel	2.3	4.0
+A3-magier-r3	48	lokal_bedienung	Eigene Waren	2.2	1.9
+A3-magier-r3	49	lokal_bedienung	Hinzufügen · F-Rank River Slime Gel	2.3	3.0
+A3-magier-r3	50	ui_erzählt	Gebot erfragen	18.8	6.0
+A3-magier-r3	51	lokal_bedienung	Handel	2.3	2.9
+A3-magier-r3	52	lokal_gebucht	Verkaufen · 2 Gold	3.3	5.6
+A3-magier-r3	53	lokal_bedienung	Buch schließen	2.5	40.9
+A3-magier-r3	54	lokal_bedienung	Aufträge	2.4	0.1
+A3-magier-r3	55	lokal_bedienung	Brett · 4	2.3	0.1
+A3-magier-r3	56	lokal_bedienung	Before the fever rises · Green Pennon	2.3	1.9
+A3-magier-r3	57	lokal_gebucht	Annehmen	3.3	0.1
+A3-magier-r3	58	lokal_bedienung	Im Atlas alle Reiseoptionen anzeigen	2.5	2.8
+A3-magier-r3	59	lokal_bedienung	Green Pennon	2.5	2.8
+A3-magier-r3	60	ui_erzählt	Aktion senden	25.4	2.5
+A3-magier-r3	61	freitext	TEXT	18.5	10.9
+A3-magier-r3	62	lokal_bedienung	Weiter nach Green Pennon · nur durch Bericht bekannt · noch 	2.8	86.2
+A3-magier-r3	63	ui_erzählt	Aktion senden	22.5	0.2
+A3-magier-r3	64	freitext	TEXT	50.7	68.2
+A3-magier-r3	65	lokal_bedienung	Sick Gatherer	2.8	3.1
+A3-magier-r3	66	freitext	TEXT	31.4	3.1
+A3-magier-r3	67	lokal_bedienung	Sick Gatherer	3.0	3.9
+A3-magier-r3	68	ui_erzählt	Einladen	7.0	0.1
+A3-magier-r3	69	lokal_bedienung	Adventurers' Guild hall, Alderwatch · 60 Min.	3.1	8.6
+A3-magier-r3	70	ui_erzählt	Aktion senden	52.8	0.1
+A3-magier-r3	71	lokal_bedienung	Weiter nach Adventurers' Guild hall, Alderwatch · noch 30 Mi	3.0	6.0
+A3-magier-r3	72	ui_erzählt	Aktion senden	31.6	0.1
+A3-magier-r3	73	lokal_bedienung	Aufträge	2.9	17.1
+A3-magier-r3	74	lokal_gebucht	Abgeben · 135 Gold	4.9	6.0
+A3-magier-r3	75	lokal_bedienung	Gruppe	3.1	21.1
+A3-magier-r3	76	lokal_bedienung	Verwalten	3.0	18.4
+A3-magier-r3	77	lokal_bedienung	Entfernen · Sick Gatherer	2.9	1.9
+A3-magier-r3	78	lokal_gebucht	Bestätigen	4.0	3.9
+A3-magier-r3	79	lokal_bedienung	10 Punkte	3.1	20.5
+A3-magier-r3	80	lokal_bedienung	Verstand erhöhen	2.9	0.1
+A3-magier-r3	81	lokal_bedienung	Verstand erhöhen	3.1	0.1
+A3-magier-r3	82	lokal_bedienung	Verstand erhöhen	3.2	0.1
+A3-magier-r3	83	lokal_bedienung	Verstand erhöhen	3.1	0.1
+A3-magier-r3	84	lokal_bedienung	Verstand erhöhen	2.9	0.1
+A3-magier-r3	85	lokal_bedienung	Wille erhöhen	3.1	0.1
+A3-magier-r3	86	lokal_bedienung	Wille erhöhen	2.9	0.1
+A3-magier-r3	87	lokal_bedienung	Zähigkeit erhöhen	2.9	0.1
+A3-magier-r3	88	lokal_bedienung	Zähigkeit erhöhen	2.9	0.1
+A3-magier-r3	89	lokal_bedienung	Zähigkeit erhöhen	2.9	0.1
+A3-magier-r3	90	lokal_gebucht	Punkte verteilen	4.0	0.1
+A3-magier-r3	91	freitext	TEXT	42.3	155.1
+A3-magier-r3	92	freitext	TEXT	30.7	11.4
+A3-magier-r3	93	lokal_bedienung	Angebot · Innkeeper	3.3	1.7
+A3-magier-r3	94	lokal_bedienung	Einlegen supper (barley and mutton stew), fresh bread, the r	3.2	5.0
+A3-magier-r3	95	lokal_bedienung	Gebot erfragen	3.1	2.1
+A3-magier-r3	96	lokal_bedienung	supper (barley and mutton stew), fresh bread, the room over 	3.0	4.4
+A3-magier-r3	97	lokal_bedienung	Hinzufügen · supper (barley and mutton stew), fresh bread, t	3.0	4.2
+A3-magier-r3	98	ui_erzählt	Verhandeln	20.3	0.1
+A3-magier-r3	99	lokal_bedienung	Angebot · Innkeeper	3.5	5.0
+A3-magier-r3	100	lokal_bedienung	Einlegen supper (barley and mutton stew), fresh bread, the r	3.3	3.2
+A3-magier-r3	101	ui_erzählt	Kaufen · 7 Gold	34.6	0.1
+A3-magier-r3	102	lokal_bedienung	Rasten	3.4	2.7
+A3-magier-r3	103	lokal_bedienung	Rastdauer	3.2	0.1
+A3-magier-r3	104	lokal_gebucht	Rast beginnen	4.6	0.1
+A3-magier-r3	105	freitext	TEXT	40.9	39.5
+A3-magier-r3	106	lokal_bedienung	Aufträge	3.4	1.5
+A3-magier-r3	107	lokal_bedienung	The miller's tally book lost at Stilt Mill	3.2	3.2
+A3-magier-r3	108	lokal_bedienung	The Gallery Warden	3.2	0.1
+A3-magier-r3	109	lokal_gebucht	Annehmen	5.2	0.1
+A3-magier-r3	110	lokal_bedienung	Old Crown Catacombs · 15 Min.	3.6	2.3
+A3-magier-r3	111	ui_erzählt	Aktion senden	38.7	0.1
+A3-magier-r3	112	lokal_bedienung	Eintreten: Old Crown Catacombs · freier Zugang	3.7	66.9
+A3-magier-r3	113	ui_erzählt	Aktion senden	57.8	0.1
+A3-magier-r3	114	lokal_bedienung	Kampf	4.9	191.8
+A3-magier-r3	115	lokal_bedienung	Restless Skeleton A	4.5	4.1
+A3-magier-r3	116	lokal_bedienung	Flame Lance	4.9	0.1
+A3-magier-r3	117	lokal_bedienung	Nebenaktion	4.0	2.7
+A3-magier-r3	118	lokal_gebucht	Aktion senden	29.7	0.1
+A3-magier-r3	119	lokal_bedienung	Restless Skeleton B	3.7	4.1
+A3-magier-r3	120	lokal_bedienung	Flame Lance	3.8	0.1
+A3-magier-r3	121	ui_erzählt	Aktion senden	13.0	0.1
+A3-magier-r3	122	lokal_bedienung	Restless Skeleton C	3.8	2.2
+A3-magier-r3	123	lokal_bedienung	Flame Lance	3.7	0.1
+A3-magier-r3	124	ui_erzählt	Aktion senden	12.5	0.1
+A3-magier-r3	125	lokal_bedienung	Weiter (unerkundet): part 2 of level 1 · die Abschnittsregel	3.7	3.7
+A3-magier-r3	126	ui_erzählt	Aktion senden	53.9	0.1
+A3-magier-r3	127	lokal_bedienung	Kampf	4.5	23.3
+A3-magier-r3	128	lokal_bedienung	Kampf	4.2	2.2
+A3-magier-r3	129	lokal_bedienung	Weiter (unerkundet): part 3 of level 1 · die Abschnittsregel	4.1	2.4
+A3-magier-r3	130	ui_erzählt	Aktion senden	35.3	0.1
+A3-magier-r3	131	lokal_bedienung	Kampf	4.2	3.4
+A3-magier-r3	132	lokal_bedienung	Skeletal Gravekeeper A	4.0	8.0
+A3-magier-r3	133	lokal_bedienung	Flame Lance	4.2	0.1
+A3-magier-r3	134	ui_erzählt	Aktion senden	15.5	0.1
+A3-magier-r3	135	lokal_bedienung	Aufträge	4.4	16.6
+A3-magier-r3	136	lokal_bedienung	Buch schließen	4.1	5.6
+A3-magier-r3	137	lokal_bedienung	Aufträge	4.1	0.1
+A3-magier-r3	138	lokal_bedienung	The Gallery Warden	4.2	0.1
+A3-magier-r3	139	lokal_bedienung	Buch schließen	4.0	3.7
+A3-magier-r3	140	lokal_bedienung	Weiter (unerkundet): part 4 of level 1 · die Abschnittsregel	4.2	0.1
+A3-magier-r3	141	ui_erzählt	Aktion senden	34.1	0.1
+A3-magier-r3	142	lokal_bedienung	Kampf	4.4	54.1
+A3-magier-r3	143	lokal_bedienung	Gallery Warden	4.3	6.6
+A3-magier-r3	144	lokal_bedienung	Flame Lance	4.2	0.1
+A3-magier-r3	145	lokal_gebucht	Aktion senden	19.2	0.1
+A3-magier-r3	146	lokal_bedienung	Gallery Warden	4.4	24.6
+A3-magier-r3	147	lokal_bedienung	Flame Lance	4.2	0.1
+A3-magier-r3	148	lokal_bedienung	Nebenaktion	4.1	0.1
+A3-magier-r3	149	ui_erzählt	Aktion senden	16.5	0.1
+A3-magier-r3	150	lokal_bedienung	Gallery Warden	4.1	2.5
+A3-magier-r3	151	lokal_bedienung	Flame Lance	4.3	0.1
+A3-magier-r3	152	ui_erzählt	Aktion senden	13.6	0.1
+A3-magier-r3	153	lokal_bedienung	Adventurers' Guild hall, Alderwatch · 15 Min.	4.3	7.9
+A3-magier-r3	154	ui_erzählt	Aktion senden	44.1	0.1
+A3-magier-r3	155	lokal_bedienung	Aufträge	4.0	29.3
+A3-magier-r3	156	lokal_bedienung	The Gallery Warden	3.8	0.1
+A3-magier-r3	157	lokal_gebucht	Abgeben · 145 Gold	6.2	3.0
+A3-magier-r3	158	freitext	TEXT	50.4	6.8
+A4-ersatz	1	lokal_bedienung	Rogue	1.9	33.5
+A4-ersatz	2	lokal_bedienung	Haarfarbe · Kupfer	1.7	8.6
+A4-ersatz	3	lokal_bedienung	Kleidung · Tannengrün	1.8	0.1
+A4-ersatz	4	lokal_gebucht	Rogue wählen	2.4	0.1
+A4-ersatz	5	lokal_bedienung	Long Lunge	1.7	3.3
+A4-ersatz	6	lokal_bedienung	Guarded Cut	1.7	0.1
+A4-ersatz	7	lokal_gebucht	Auswahl senden	2.0	0.1
+A4-ersatz	8	freitext	TEXT	23.7	3.7
+A4-ersatz	9	lokal_bedienung	Handel	2.0	4.7
+A4-ersatz	10	lokal_bedienung	Buch schließen	1.9	4.9
+A4-ersatz	11	freitext	TEXT	17.2	0.1
+A4-ersatz	12	lokal_bedienung	Handel	1.9	0.1
+A4-ersatz	13	lokal_bedienung	Menge · two stamina tonics (clay bottles, wax-sealed)	1.9	6.9
+A4-ersatz	14	lokal_bedienung	Hinzufügen · coil of lighter hemp rope, thirty feet	1.9	0.1
+A4-ersatz	15	ui_erzählt	Kaufen · 25 Gold	13.9	5.8
+A4-ersatz	16	lokal_bedienung	Inventar	2.0	0.1
+A4-ersatz	17	lokal_bedienung	Zur Spielbühne	2.3	18.6
+A4-ersatz	18	lokal_bedienung	Atlas	2.1	1.8
+A4-ersatz	19	lokal_bedienung	Adventurers' Guild hall	2.0	2.4
+A4-ersatz	20	lokal_bedienung	Reise planen	2.0	0.1
+A4-ersatz	21	ui_erzählt	Aktion senden	24.5	0.1
+A4-ersatz	22	freitext	TEXT	25.3	3.1
+A4-ersatz	23	lokal_bedienung	Aufträge	2.2	0.2
+A4-ersatz	24	lokal_bedienung	Provisions for the road	2.1	3.1
+A4-ersatz	25	lokal_bedienung	A shepherd's carved horn lost at Lens Strand	2.1	0.2
+A4-ersatz	26	lokal_bedienung	A shepherd's carved horn lost at Lens Strand	2.0	3.0
+A4-ersatz	27	lokal_gebucht	Annehmen	2.8	0.1
+A4-ersatz	28	lokal_bedienung	Lens Strand · 125 Min.	2.2	2.2
+A4-ersatz	29	ui_erzählt	Aktion senden	25.6	0.1
+A4-ersatz	30	freitext	TEXT	17.9	72.4
+A4-ersatz	31	freitext	TEXT	16.0	62.8
+A4-ersatz	32	lokal_bedienung	Aufträge	2.4	0.2
+A4-ersatz	33	lokal_bedienung	Buch schließen	2.3	5.0
+A4-ersatz	34	lokal_bedienung	Adventurers' Guild hall, Glassmere · 125 Min.	2.4	2.4
+A4-ersatz	35	ui_erzählt	Aktion senden	16.5	0.1
+A4-ersatz	36	lokal_bedienung	Aufträge	2.4	2.2
+A4-ersatz	37	lokal_gebucht	Abgeben · 115 Gold	3.3	5.6
+A4-ersatz	38	lokal_bedienung	Aufträge	2.4	67.5
+A4-ersatz	39	lokal_bedienung	Brett · 4	2.4	0.1
+A4-ersatz	40	lokal_bedienung	Provisions for the road	2.4	0.1
+A4-ersatz	41	lokal_gebucht	Annehmen	3.2	0.1
+A4-ersatz	42	lokal_bedienung	10 Punkte	2.7	44.0
+A4-ersatz	43	lokal_bedienung	Gewandtheit erhöhen	2.5	0.1
+A4-ersatz	44	lokal_bedienung	Gewandtheit erhöhen	2.4	0.1
+A4-ersatz	45	lokal_bedienung	Gewandtheit erhöhen	2.4	0.1
+A4-ersatz	46	lokal_bedienung	Gewandtheit erhöhen	2.4	0.1
+A4-ersatz	47	lokal_bedienung	Wahrnehmung erhöhen	2.4	0.1
+A4-ersatz	48	lokal_bedienung	Wahrnehmung erhöhen	2.5	0.1
+A4-ersatz	49	lokal_bedienung	Wahrnehmung erhöhen	2.4	0.1
+A4-ersatz	50	lokal_bedienung	Zähigkeit erhöhen	2.5	0.1
+A4-ersatz	51	lokal_bedienung	Zähigkeit erhöhen	2.5	0.1
+A4-ersatz	52	lokal_bedienung	Zähigkeit erhöhen	2.5	0.1
+A4-ersatz	53	lokal_gebucht	Punkte verteilen	3.2	0.1
+A4-ersatz	54	lokal_bedienung	Atlas	2.4	5.1
+A4-ersatz	55	lokal_bedienung	Verlauf	2.3	1.4
+A4-ersatz	56	lokal_bedienung	Buch schließen	2.4	2.6
+A4-ersatz	57	freitext	TEXT	33.0	0.1
+A4-ersatz	58	lokal_bedienung	Handel	2.8	1.7
+A4-ersatz	59	lokal_bedienung	Einlegen ships' biscuit, the keeping kind (baked twice, keep	2.5	2.4
+A4-ersatz	60	lokal_bedienung	1 × ships' biscuit, the keeping kind (baked twice, keeps in 	2.6	5.1
+A4-ersatz	61	lokal_bedienung	Liste	2.5	6.7
+A4-ersatz	62	lokal_bedienung	Kaufen	2.5	2.9
+A4-ersatz	63	lokal_bedienung	Buch schließen	2.5	5.0
+A4-ersatz	64	lokal_bedienung	Handel	2.6	0.1
+A4-ersatz	65	lokal_bedienung	Einlegen ships' biscuit, the keeping kind (baked twice, keep	2.6	2.3
+A4-ersatz	66	lokal_bedienung	Einlegen string of smoked sausage from the rail	2.5	0.1
+A4-ersatz	67	lokal_bedienung	Einlegen string of dried fish from the rail	2.5	0.1
+A4-ersatz	68	lokal_gebucht	Kaufen · 8 Gold	4.0	2.5
+A4-ersatz	69	lokal_bedienung	Buch schließen	2.5	0.1
+A4-ersatz	70	lokal_bedienung	Aufträge	2.5	0.1
+A4-ersatz	71	lokal_bedienung	Buch schließen	3.1	53.5
+A4-ersatz	72	lokal_bedienung	Adventurers' Guild hall, Glassmere · 15 Min.	3.0	1.8
+A4-ersatz	73	ui_erzählt	Aktion senden	26.2	0.1
+A4-ersatz	74	lokal_bedienung	Inventar	3.3	128.6
+A4-ersatz	75	lokal_bedienung	Zur Spielbühne	2.8	0.1
+A4-ersatz	76	lokal_bedienung	Aufträge	2.8	0.1
+A4-ersatz	77	lokal_bedienung	Provisions for the road	2.7	0.1
+A4-ersatz	78	lokal_gebucht	Abgeben · 45 Gold	4.3	2.2
+A4-ersatz	79	lokal_bedienung	Inventar	3.1	0.1
+A4-ersatz	80	lokal_bedienung	Zur Spielbühne	2.9	11.0
+A4-ersatz	81	freitext	TEXT	25.7	0.1
+A4-ersatz	82	freitext	TEXT	29.5	48.4
+A4-ersatz	83	freitext	TEXT	59.5	3.5
+A4-ersatz	84	lokal_bedienung	Atlas	3.0	9.8
+A4-ersatz	85	lokal_bedienung	Adventurers' Guild hall	2.8	2.4
+A4-ersatz	86	lokal_bedienung	Reise planen	3.2	0.1
+A4-ersatz	87	ui_erzählt	Aktion senden	42.2	0.1
+A4-ersatz	88	lokal_bedienung	Aufträge	3.3	0.1
+A4-ersatz	89	lokal_bedienung	2 river slimes in Lens Steps	3.0	2.4
+A4-ersatz	90	lokal_gebucht	Annehmen	4.5	0.1
+A4-ersatz	91	lokal_bedienung	5 Punkte	3.0	3.3
+A4-ersatz	92	lokal_bedienung	Gewandtheit erhöhen	3.0	0.1
+A4-ersatz	93	lokal_bedienung	Gewandtheit erhöhen	3.4	0.1
+A4-ersatz	94	lokal_bedienung	Gewandtheit erhöhen	3.2	0.1
+A4-ersatz	95	lokal_bedienung	Zähigkeit erhöhen	3.2	0.1
+A4-ersatz	96	lokal_bedienung	Zähigkeit erhöhen	2.9	0.1
+A4-ersatz	97	lokal_gebucht	Punkte verteilen	3.9	0.1
+A4-ersatz	98	lokal_bedienung	Im Atlas alle Reiseoptionen anzeigen	2.9	3.6
+A4-ersatz	99	lokal_bedienung	Buch schließen	2.9	3.1
+A4-ersatz	100	lokal_bedienung	Handel	3.0	0.1
+A4-ersatz	101	lokal_bedienung	Buch schließen	2.9	3.6
+A4-ersatz	102	freitext	TEXT	14.4	0.1
+A4-ersatz	103	lokal_bedienung	Angebot · Clerk	3.1	2.1
+A4-ersatz	104	lokal_bedienung	Buch schließen	3.1	4.4
+A4-ersatz	105	freitext	TEXT	41.0	0.1
+A4-ersatz	106	lokal_bedienung	Angebot · Wilkin	3.1	1.9
+A4-ersatz	107	lokal_bedienung	Hinzufügen · crossing on Hodge's boat with a crate to sit on	3.0	4.2
+A4-ersatz	108	ui_erzählt	Kaufen · 2 Gold	34.2	0.1
+A4-ersatz	109	lokal_bedienung	Inventar	3.5	4.4
+A4-ersatz	110	lokal_bedienung	Zur Spielbühne	3.2	0.1
+A4-ersatz	111	lokal_bedienung	Sandlight · 270 Min.	3.7	0.1
+A4-ersatz	112	ui_erzählt	Aktion senden	46.1	4.3
+A4-ersatz	113	freitext	TEXT	27.7	73.2
+A4-ersatz	114	lokal_bedienung	Angebot · Innkeeper	3.9	1.6
+A4-ersatz	115	lokal_bedienung	Einlegen a bed for the night, breakfast included	3.8	4.4
+A4-ersatz	116	lokal_gebucht	Kaufen · 7 Gold	5.8	0.1
+A4-ersatz	117	lokal_bedienung	Buch schließen	3.6	0.1
+A4-ersatz	118	lokal_bedienung	Rasten	3.8	0.1
+A4-ersatz	119	lokal_bedienung	Rastdauer	3.6	0.1
+A4-ersatz	120	lokal_gebucht	Rast beginnen	5.2	0.1
+A4-ersatz	121	freitext	TEXT	43.4	3.6
+A4-ersatz	122	lokal_bedienung	Kampf	3.6	17.1
+A4-ersatz	123	lokal_bedienung	River Slime A	3.9	12.6
+A4-ersatz	124	lokal_bedienung	Long Lunge	3.6	0.1
+A4-ersatz	125	lokal_bedienung	Nebenaktion	3.5	3.3
+A4-ersatz	126	lokal_gebucht	Aktion senden	15.5	0.2
+A4-ersatz	127	lokal_bedienung	River Slime A	4.3	36.6
+A4-ersatz	128	lokal_bedienung	Basic Attack	4.2	0.1
+A4-ersatz	129	ui_erzählt	Aktion senden	11.1	0.1
+A4-ersatz	130	freitext	TEXT	28.7	3.3
+A4-ersatz	131	lokal_bedienung	Kampf	3.7	0.1
+A4-ersatz	132	lokal_bedienung	Kampf	3.5	3.3
+A4-ersatz	133	freitext	TEXT	21.9	0.1
+A4-ersatz	134	lokal_bedienung	Kampf	3.6	8.5
+A4-ersatz	135	lokal_bedienung	River Slime B	3.9	11.6
+A4-ersatz	136	lokal_bedienung	Guarded Cut	3.9	0.1
+A4-ersatz	137	lokal_gebucht	Aktion senden	10.9	0.1
+A4-ersatz	138	lokal_bedienung	River Slime B	3.9	2.7
+A4-ersatz	139	lokal_bedienung	Basic Attack	3.8	0.1
+A4-ersatz	140	ui_erzählt	Aktion senden	10.8	0.1
+A4-ersatz	141	lokal_bedienung	5 Punkte	4.1	73.8
+A4-ersatz	142	lokal_bedienung	Gewandtheit erhöhen	3.9	0.1
+A4-ersatz	143	lokal_bedienung	Gewandtheit erhöhen	4.0	0.1
+A4-ersatz	144	lokal_bedienung	Wahrnehmung erhöhen	3.8	0.1
+A4-ersatz	145	lokal_bedienung	Zähigkeit erhöhen	3.8	0.1
+A4-ersatz	146	lokal_bedienung	Stärke erhöhen	3.6	0.1

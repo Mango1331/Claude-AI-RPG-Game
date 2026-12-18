@@ -47,6 +47,13 @@ function rewindRun(run, m) {
 /** The positive coin moves to him since journal index k0: the payout before the shares go out. */
 const grossGold = (adv, k0) => adv.journal.raw.slice(k0).reduce((n, e) => n + (e.t === 'coin.changed' && e.d?.id === 'pc' && e.d.delta > 0 ? e.d.delta : 0), 0);
 
+/** The board's counts for the row: listings, and the distinct offers by id (playable hunts, by kind, seen again). */
+function boardOut({ seen, ...b }) {
+  const all = Object.values(seen), kinds = {};
+  for (const x of all) kinds[x.kind] = (kinds[x.kind] || 0) + 1;
+  return { ...b, distinct: all.length, distinct_hunts: all.filter((x) => x.hunt).length, distinct_kinds: kinds, seen_again: all.filter((x) => x.n > 1).length };
+}
+
 /** Wait for the next day's board: the hours until the next morning, resting (recoveryEvents) as he waits. */
 function waitForMorning(adv) {
   const day = Math.floor(adv.minute / DAY), next = (day + 1) * DAY + MORNING;
@@ -82,16 +89,17 @@ function choose(adv, S, listed, avoid = () => false) {
 
 /**
  * opts: {strategy (economy lab entry), home, build, deathPolicy 'reload'|'end', maxContracts, stopLevel, maxDays,
- * maxReloads, danger, market, fallback 'lab'|'wait', idleDays, retries, maxFights, avoidAfter, encounter 'quota'|{fixed}}.
+ * maxReloads, danger, market, fallback 'lab'|'wait', idleDays, retries, maxFights, avoidAfter, encounter 'quota'|{fixed},
+ * stopTurnIns (he stops after that many contracts done, ASL-10)}.
  * He starts at home (placeAt).
  */
 export function adventure(adv, model, { strategy: S, home, build = null, deathPolicy = 'reload', maxContracts = 20, stopLevel = null, maxDays = null, maxReloads = 20,
-  danger = {}, market = {}, fallback = 'lab', idleDays = 1, retries = 1, maxFights = 8, avoidAfter = 2, encounter = 'quota' } = {}) {
+  danger = {}, market = {}, fallback = 'lab', idleDays = 1, retries = 1, maxFights = 8, avoidAfter = 2, encounter = 'quota', stopTurnIns = null } = {}) {
   if (adv.s.scene.at !== home) throw Error(`adventure: he starts at home (${home}), not at ${adv.s.scene.at}`);
   const minute0 = adv.minute, gold0 = adv.pc.gold, B = buildOf(build || 'balanced'), rings = sitesOf(adv, home);
   const run = { area: Math.max(1, adv.pc.level - 1), jobs: [], purchases: [], sales: [], targets: [], target: null, refused: [], unmet: {}, lodging: 0, worn_later: [],
     developments: [], deaths: 0, reloads: 0, lost_inputs: 0, first_gear: null, min_gold: adv.pc.gold, level_at: {}, ended: null,
-    contracts: [], violations: [], promotions: [], idle_days: 0, idle_minutes: 0, fallbacks: 0, board: { posted: 0, listed: 0, playable: 0, kinds: {} }, registration: null,
+    contracts: [], violations: [], promotions: [], idle_days: 0, idle_minutes: 0, fallbacks: 0, board: { posted: 0, listed: 0, playable: 0, kinds: {}, seen: {} }, registration: null,
     effort: { attempts: 0, deaths: 0, reloads: 0, lost_inputs: 0, lost_minutes: 0, discarded: { purchases: 0, sales: 0, lodging: 0 }, min_gold_seen: adv.pc.gold },
     memory: { quest: {}, species: {} }, avoided: 0, abandoned: 0, encounters: [], at_e: null, first_death: null,
     assumptions: new Set(['lab-market', 'lab-lodging', 'town-walk', 'hall-walk', 'hunt-groups', 'inputs-count', ...(market.master ? ['lab-market-master'] : []), ...(fixedOf(encounter) ? [`hunt-fixed-${fixedOf(encounter)}`] : [])]) };
@@ -106,6 +114,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
 
   for (let n = 0; n < maxContracts; n++) {
     if ((stopLevel && adv.pc.level >= stopLevel) || (maxDays && (adv.minute - minute0) / DAY >= maxDays)) { run.ended = 'limit'; break; }
+    if (stopTurnIns && run.contracts.filter((x) => !x.reverted && x.outcome === 'done').length >= stopTurnIns) { run.ended = 'turn-ins'; break; }
     const snap = adv.journal.snapshot(), mark = markRun(run), in0 = inputsOf(adv), minute = adv.minute;
     adv.count('contracts');
     // purchase and the night (econ/career.mjs town)
@@ -128,6 +137,8 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
         run.board.listed += b.listed.length;
         for (const q of b.listed) { const k = playable(q) ? 'hunt' : [...new Set((q.objectives || []).map((o) => o.block || o.verb))].join('+') || 'other'; run.board.kinds[k] = (run.board.kinds[k] || 0) + 1; }
         run.board.playable += b.listed.filter((q) => playable(q)).length;
+        // ASL-08: the offers by id (listed counts every listing of a board; one offer may be seen on several days)
+        for (const q of b.listed) { const x = (run.board.seen[q.id] ||= { n: 0, hunt: !!playable(q), kind: playable(q) ? 'hunt' : [...new Set((q.objectives || []).map((o) => o.block || o.verb))].join('+') || 'other' }); x.n++; }
       }
       const before = b.listed.filter((q) => playable(q) && avoid(q)).length;
       run.avoided += before;
@@ -164,7 +175,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
       reached: res.reached ?? null, home: res.home ?? null, pc_level: adv.pc.level, minute: adv.minute - minute0, input: in0 };
     // every encounter of the attempt, the reverted ones included (risk per encounter, ASL-02)
     const dead = res.outcome === 'death';
-    for (const f of res.fights) run.encounters.push({ n: row.n, where: f.where, foes: f.foes || [], outcome: f.outcome, pc_level: adv.pc.level, ...(dead ? { reverted: true } : {}) });
+    for (const f of res.fights) run.encounters.push({ n: row.n, where: f.where, foes: f.foes || [], outcome: f.outcome, pc_level: adv.pc.level, ...(dead ? { reverted: true } : {}), ...(f.trace ? { rounds: f.rounds, executed: f.executed, trace: f.trace } : {}) });
     if (dead) {
       run.deaths++;
       run.effort.deaths++;
@@ -239,7 +250,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     minutes: adv.minute - minute0, days: Math.round(((adv.minute - minute0) / DAY) * 10) / 10, inputs: inputsOf(adv),
     gold_by: t.gold, xp_by: t.xp, minutes_by: t.minutes, lost_inputs: run.lost_inputs, deaths: run.deaths, reloads: run.reloads,
     effort: run.effort, memory: run.memory, avoided: run.avoided, abandoned: run.abandoned, encounters: run.encounters, at_e: run.at_e, first_death: run.first_death,
-    contracts: run.contracts, board: run.board, idle_days: run.idle_days, idle_minutes: run.idle_minutes, fallbacks: run.fallbacks, promotions: run.promotions, registration: run.registration,
+    contracts: run.contracts, board: boardOut(run.board), idle_days: run.idle_days, idle_minutes: run.idle_minutes, fallbacks: run.fallbacks, promotions: run.promotions, registration: run.registration,
     purchases: run.purchases, sales: run.sales, developments: run.developments, level_at: run.level_at, refused: run.refused, unmet: run.unmet, lodging: run.lodging,
     class: adv.pc.evolution ? { name: adv.pc.evolution.name, direction: adv.pc.evolution.direction } : null, violations: run.violations, assumptions: [...run.assumptions],
   };

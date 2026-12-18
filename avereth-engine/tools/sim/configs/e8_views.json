@@ -1,0 +1,13 @@
+{
+  "_note": "Gegenreview ASL-08 · two views fixed before the start: guild-only (fallback wait: no playable Guild contract, he waits for the next board; the run may end idle) and mixed (fallback lab: after an idle day the marked lab board gives the work). Same seeds per class and repetition; contributions by source in by_source, offers by id in board.distinct, waited time in idle_minutes. Never filter the guild-only runs afterwards.",
+  "task": "adventure.run",
+  "reps": 4,
+  "pair_ignore": ["fallback", "label"],
+  "reference": { "label": "mixed", "axis": ["fallback", "label"] },
+  "defaults": { "level": 1, "potions": { "hp": 1 }, "max_contracts": 40, "stop_level": 15, "max_days": 60, "death_policy": "reload", "strategy": "sofortkaeufer" },
+  "grid": { "cls": ["warrior", "mage", "rogue"] },
+  "cases": [
+    { "id": "guild-only", "label": "guild-only", "fallback": "wait" },
+    { "id": "mixed", "label": "mixed", "fallback": "lab" }
+  ]
+}

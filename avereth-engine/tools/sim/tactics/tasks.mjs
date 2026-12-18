@@ -11,18 +11,13 @@ import { band, wilson, fmtShare, mcnemar } from '../core/stats.mjs';
 import { SCHEMAS } from '../core/meta.mjs';
 import { cellsOf, setupOf, md } from '../core/cells.mjs';
 import { fight } from './fight.mjs';
+import { situationOf } from './situation.mjs';
+import { specOf } from '../core/character.mjs';
 import { chain } from './chain.mjs';
 import { CATEGORIES, pairRun } from './crosscheck.mjs';
 import { rankOf } from '../../../src/derived.js';
 
-const SPEC_KEYS = ['cls', 'level', 'kit', 'stats', 'gear', 'potions', 'companions', 'evolution', 'prof'];
-export const specOf = (cs) => Object.fromEntries(SPEC_KEYS.filter((k) => cs[k] !== undefined).map((k) => [k, cs[k]]));
 
-/** The situation of a case: explicit foes, or one foe kind with count and level gap. */
-export function situationOf(cs) {
-  const foes = cs.foes || [{ ...(cs.npc ? { npc: cs.npc } : { anchor: cs.foe || 'wolf' }), level: Math.max(1, (cs.level || 1) + (cs.gap ?? 0)), count: cs.count ?? 1, ...(cs.type && cs.type !== 'normal' ? { type: cs.type } : {}) }];
-  return { foes, band: cs.band || 'MEDIUM', ...(cs.opening ? { opening: cs.opening } : {}), ...(cs.behaviour ? { behaviour: cs.behaviour } : {}) };
-}
 const foeLabel = (cs) => (cs.foes ? cs.foes.map((f) => `${f.count || 1}×${f.anchor || f.npc}${f.type ? `(${f.type})` : ''}@${Array.isArray(f.level) ? f.level.join('-') : f.level ?? '?'}`).join('+') : `${cs.count ?? 1}×${cs.npc || cs.foe || 'wolf'}${cs.type && cs.type !== 'normal' ? `(${cs.type})` : ''}`);
 
 function fightRow(cs, r, adv) {

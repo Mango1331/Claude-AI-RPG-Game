@@ -1,0 +1,13 @@
+{
+  "_note": "Gegenreview ASL-10 · U36 as a plausibility check, not a target: warrior from Glassmere, L1, the start set of U36 (Quick Slash + Cleave) against the lab default (Cleave + Guard), all else equal (same seed per repetition). He stops after three contracts done; then one follow-up fight in his end state, nothing refilled, no rest, against three foes one or no level below him (anchor boar named ice ram: an assumption, the content has no ram anchor). Compared: level after three contracts, Quest XP share, gold after purchases, HP/MP/STA left, levels to E, the follow-up outcome.",
+  "task": "adventure.run",
+  "reps": 12,
+  "pair_ignore": ["kit", "label"],
+  "reference": { "label": "cleave+guard", "axis": ["kit", "label"] },
+  "defaults": { "cls": "warrior", "level": 1, "potions": { "hp": 1 }, "max_contracts": 12, "stop_turn_ins": 3, "death_policy": "reload", "strategy": "sofortkaeufer",
+    "follow_up": { "anchor": "boar", "species": "ice ram", "offset": [-1, 0], "count": 3 } },
+  "cases": [
+    { "id": "quick+cleave", "label": "quick+cleave", "kit": ["warrior.quick_slash", "warrior.cleave"] },
+    { "id": "cleave+guard", "label": "cleave+guard", "kit": "aoe" }
+  ]
+}

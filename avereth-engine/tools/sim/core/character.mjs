@@ -179,6 +179,10 @@ export function addCompanion(s, c, a, i, seed) {
   return id;
 }
 
+/** The adventurer keys of a case (flat, so grids work), as every task builds him: createCharacter's spec. */
+const SPEC_KEYS = ['cls', 'level', 'kit', 'stats', 'gear', 'potions', 'companions', 'evolution', 'prof'];
+export const specOf = (cs) => Object.fromEntries(SPEC_KEYS.filter((k) => cs[k] !== undefined).map((k) => [k, cs[k]]));
+
 /** What a result row says about the character (the shared keys: class, level, rank). */
 export function describe(s, c) {
   const sh = s.entities.pc.sheet, d = deriveCharacter(sh, c);

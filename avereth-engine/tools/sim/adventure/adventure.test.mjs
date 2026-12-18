@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadEngine } from '../core/engine.mjs';
-import { run } from '../core/runner.mjs';
+import { run, jobsOf, runJob } from '../core/runner.mjs';
 import { createAdventurer } from '../core/adventurer.mjs';
 import { placeAt, journey } from '../travel/journey.mjs';
 import { fight } from '../tactics/fight.mjs';
@@ -197,4 +197,32 @@ test('review C (ASL-09): a fixed encounter meets the pack whatever is left; the 
   assert.ok(sizes(quota).every((n) => n >= 1 && n <= 3));
   assert.ok(fixed.contracts.some((x) => x.source === 'guild' && x.need === 1 && x.done === 1), 'one kill needed, three met, the engine counts one');
   assert.ok(fixed.assumptions.includes('hunt-fixed-3'));
+});
+
+test('review D (ASL-08, ASL-10): guild-only never takes lab work; sources add up; three turn-ins end the run; the follow-up starts from his end state', async () => {
+  const cfg = { task: 'adventure.run', reps: 1, pair_ignore: ['fallback'], defaults: { cls: 'warrior', level: 1, max_contracts: 6, stop_turn_ins: 3, follow_up: { anchor: 'boar', offset: [-1, 0], count: 3 } },
+    cases: [{ id: 'wait', fallback: 'wait' }, { id: 'lab', fallback: 'lab' }] };
+  const r = await run(cfg), [w, l] = ['wait', 'lab'].map((id) => r.rows.find((x) => x.case === id));
+  assert.ok(w.status === 'ok' && l.status === 'ok');
+  assert.equal(w.by_source.lab, undefined); assert.equal(w.lab_contracts, 0);
+  for (const x of [w, l]) {
+    const sum = Object.values(x.by_source).reduce((a, s) => ({ attempts: a.attempts + s.attempts, pay: a.pay + s.pay }), { attempts: 0, pay: 0 });
+    assert.equal(sum.attempts, x.attempts);
+    assert.equal(sum.pay, x.contract_log.filter((c) => !c.reverted).reduce((n, c) => n + c.pay, 0));
+    assert.ok(x.board.distinct <= x.board.listed && x.board.distinct_hunts <= x.board.distinct);
+    if (x.ended === 'turn-ins') assert.equal(x.contract_log.filter((c) => !c.reverted && c.outcome === 'done').length, 3);
+    if (x.follow_up && !x.follow_up.skipped) { assert.equal(x.follow_up.hp_before, x.end.hp); assert.equal(x.follow_up.foes.length, 3); }
+  }
+  assert.ok(r.summary.end_state.length === 2);
+});
+
+test('replay: one row again on its own seed, the same result, with the decision records of every fight', async () => {
+  const cfg = { task: 'adventure.run', reps: 2, defaults: { cls: 'rogue', level: 2, max_contracts: 2, follow_up: { anchor: 'wolf', count: 2 } } };
+  const series = await run(cfg), { cases, variants } = jobsOf(cfg);
+  cases[0] = { ...cases[0], trace: 'all' };
+  const again = await runJob(cfg, cases, variants, { ci: 0, vi: 0, rep: 1 }), row = series.rows[1];
+  const strip = (r) => JSON.stringify({ ...r, fights: undefined, follow_up: r.follow_up && { ...r.follow_up, trace: undefined }, spec: undefined });
+  assert.equal(again.seed, row.seed);
+  assert.equal(strip(again), strip(row));
+  assert.ok(again.fights.length === row.encounters.length && again.fights.every((f) => f.trace.length > 0));
 });

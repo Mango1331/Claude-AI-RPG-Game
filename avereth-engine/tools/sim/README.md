@@ -43,13 +43,28 @@ node tools/sim/cli.mjs run tools/sim/configs/e6_adventure.json --workers auto   
 node tools/sim/cli.mjs run tools/sim/configs/e7_rise.json --workers auto         # F→E: Kaufstrategien, Risiko, Gruppen, Klassen
 node tools/sim/cli.mjs run tools/sim/configs/e7_risk.json --workers auto         # vorsichtig gegen riskant, Rücksprung und Ende
 node tools/sim/cli.mjs run tools/sim/configs/e7_spirit.json --workers auto       # Geister gegen Eber und Goblins (Todesursache)
+node tools/sim/cli.mjs run tools/sim/configs/e8_views.json --workers auto        # reine Gilde (wait) gegen gemischt (lab), vorab festgelegt
+node tools/sim/cli.mjs run tools/sim/configs/e8_u36.json --workers auto          # U36-Plausibilität: zwei Startsets, drei Abgaben, Folgekampf
 node tools/sim/cli.mjs run <config.json> --workers auto       # Worker-Threads
+node tools/sim/cli.mjs replay <config.json> --case <id> --rep <n> --out row.json   # eine Zeile erneut, mit allen Kampfprotokollen
 node tools/sim/cli.mjs test                                    # alle Werkzeugtests (tools/sim/**/*.test.mjs)
 ```
 
-Ausgabe je Lauf: `results.jsonl` (eine Zeile je Fall × Variante × Wiederholung), `summary.json`, `meta.json`
-(Engine-Version, Commit, Quell- und Content-Hash, Variante, Konfiguration), `perf.json` (Laufzeit, nur hier),
-optional `REPORT.md`. Zwei Läufe derselben Konfiguration sind bytegleich.
+Ausgabe je Lauf: `results.jsonl` (eine Zeile je Fall × Variante × Wiederholung; `spec` = die wirksamen Fallschlüssel),
+`cases.json` (die aufgelösten Fälle), `summary.json` (mit `runner`: Zeilen, gültig, fehlerhaft, vollständig, erste
+Fehler), `meta.json` (Engine-Version, Commit, `source_sha256` über `src`/`content`, `tool_sha256` über `tools/sim`,
+Content-Hash, Variante, Konfiguration, Node), `perf.json` (Laufzeit, nur hier), optional `REPORT.md`. Zwei Läufe
+derselben Konfiguration sind bytegleich. Fehlerhafte Zeilen bleiben in den Ergebnissen; der Bericht beginnt dann mit
+einem Warnkopf, Vergleiche gelten als unvollständig, und `cli.mjs run` endet mit Exitcode 2.
+
+**Zurückverfolgen** (`replay`): dieselbe Zeile auf ihrem Seed (Fall, Wiederholung, Variante) noch einmal, mit
+`trace: 'all'` für jeden Kampf der Laufbahn (Reise, Ort, Folgekampf: Wahl, Erklärung, ausgeführte Aktionen,
+Gegneraktionen). Das Ergebnis gleicht der Zeile der Reihe; `trace` ändert keinen Paarschlüssel.
+
+**Zellen und Paare** ([core/cells.mjs](core/cells.mjs), Gegenreview ASL-01): Jede Zusammenfassung gruppiert nach Fall
+und Variante (`spec`). Was zusammengelegt wird, nennt der Bericht (`pool`, Spalte „setup“). Paare bilden nur Zeilen
+gleicher Variante, Wiederholung und gleichen Falls bis auf die Vergleichsachse; fehlende und mehrdeutige Partner werden
+gezählt, nie still verworfen.
 
 ### Konfiguration
 
@@ -78,13 +93,14 @@ optional `REPORT.md`. Zwei Läufe derselben Konfiguration sind bytegleich.
 
 | Datei | Inhalt |
 |---|---|
-| `engine.mjs` | Content laden mit Variante, Quell- und Content-Hash, Commit |
+| `engine.mjs` | Content laden mit Variante, Quell-, Werkzeug- und Content-Hash, Commit |
 | `variants.mjs` | Patch-Sprache, Laborparameter |
 | `character.mjs` | Charakter und Gefährten über Engine-Schritte (V2-Port) |
 | `journal.mjs` | Buchungsjournal mit Invarianten und Rücksprung |
-| `adventurer.mjs` | das Objekt, das alle Module weiterreichen |
+| `adventurer.mjs` | das Objekt, das alle Module weiterreichen; `shadowAdventurer` für Vorschauen (eigener Zustand, eigenes Journal, Zähler kopiert) |
 | `profiles.mjs` | die fünf gemeinsamen Profile |
-| `rng.mjs`, `stats.mjs` | Seeds und Ströme; Wilson, McNemar, Quantilbänder |
+| `rng.mjs`, `stats.mjs` | Seeds und Ströme; Wilson, McNemar (exakt, im Logarithmus), Quantilbänder |
+| `cells.mjs` | Zellen je Fall und Variante, Setup-Spalte, gepaarte Zeilen (ASL-01) |
 | `runner.mjs`, `worker.mjs`, `tasks.mjs` | Fälle, Varianten, Wiederholungen, Worker, Aufgabenregister |
 | `meta.mjs` | Meta-Block, Schema-Namen, gemeinsame Schlüssel |
 
@@ -93,6 +109,12 @@ optional `REPORT.md`. Zwei Läufe derselben Konfiguration sind bytegleich.
 `fight(adventurer, situation, {path, policy, behaviour})` trägt eine Kampfsituation auf dem Zustand des Abenteurers aus.
 Ergebnis: Ausgang (Sieg, Tod, Flucht), Runden, Spielminuten, Ressourcen danach, verbrauchte Gegenstände, XP und
 Gruppenanteile wie `endEncounterEvents` sie bucht, Beute wie `lootEvents` sie bucht. Nichts wird aufgefüllt.
+Dazu (Gegenreview ASL-05) Startdistanz `start_band`, Eröffnung `opening`, erster Akteur `first_actor` und `executed`,
+die tatsächlich ausgeführten eigenen Aktionen nach Art (`move (no attack)` = eine Angriffserklärung, die die Engine
+nur als Annäherung ausgeführt hat). Jeder Entscheidungsdatensatz (`trace`, vollständig mit `trace: 'all'`) nennt Wahl,
+angenommene Erklärung (`booked`), Ablehnungen und Ersatz, die ausgeführten Aktionen (`executed`) und die Zahl der
+Gegneraktionen bis zu seiner nächsten Entscheidung (`foe_acts`). Der Kernpfad (`path: 'core'`) läuft vollständig auf
+einem Schatten des Abenteurers: Zustand, Journal, Zähler und Ströme des Aufrufers bleiben unverändert.
 
 | Datei | Inhalt |
 |---|---|
@@ -100,7 +122,7 @@ Gruppenanteile wie `endEncounterEvents` sie bucht, Beute wie `lootEvents` sie bu
 | `play.mjs` | Spielzugpfad: jede Aktion über `playerTurn` (HUD-Intent), Kampfdauer wie die Runtime (`combatClock`); abgelehnte Erklärungen buchen nichts |
 | `core.mjs` | Kernpfad: `initEncounter` → `runCombat` auf einer Kopie, schnell; Eröffnungen wie der Spielzugpfad (Annäherung, Gegnereröffnung, Teilnehmerreihenfolge); `fork()` für Vorausschau |
 | `view.mjs` | was der Spieler sieht (Informationsstufen L0–L2; L3 nie als Profil) |
-| `policies.mjs` | `novice` (L0, Fehlgriffe), `heuristic` (L1/L2) mit den Risikowerten des Profils |
+| `policies.mjs` | `novice` (L0, Fehlgriffe), `heuristic` (L1/L2) mit den Risikowerten des Profils; Variante `turn_aware` (`profile_overrides: {tactics: {turn_aware: true}}`, ASL-09): Flächenangriff nur auf eine Gruppe in Reichweite, ein Trank zählt nur, wenn er einen handlungsfähigen Zug hinzufügt (sonst Flucht trotz Resttrank). Die alte Heuristik bleibt Standard |
 | `fight.mjs` | Ablauf, Ablehnung → bis zu drei Neuwahlen → HUD-konformer Ersatz, L2-Prüfung über Kopien mit neuen Würfeln |
 | `behaviour.mjs` | Gegnerverhalten als **Laborvariante**: `product` (keine Absichten), `morale`, `surrender`; bucht `combat.intent` |
 | `chain.mjs` | Begegnungsketten auf einem Abenteurer; Rast nur nach Profil, gebucht als Zeit plus `recoveryEvents` |
@@ -222,9 +244,25 @@ abgeschlossen und je Referenz höchstens eine Gutschrift; HP, MP und STA in ihre
 offener Kampf zwischen den Schritten; Gegenstände mit ganzer, nicht negativer Menge und bekanntem Halter; Journal mit
 einer Zeile je Ereignis.
 
-Fallschlüssel `adventure.run`: `cls`, `level`, `potions`, `strategy`, `strategy_overrides`, `profile`, `companions`,
-`build`, `home`, `death_policy`, `max_contracts`, `stop_level`, `max_days`, `market`, `fallback` (`lab` oder `wait`),
-`idle_days`, `retries`, `max_fights`, `label` (Name der Reihe).
+Fallschlüssel `adventure.run`: `cls`, `level`, `kit`, `gear`, `potions`, `strategy`, `strategy_overrides`, `profile`,
+`profile_overrides`, `companions`, `build`, `home`, `death_policy`, `max_contracts`, `stop_level`, `max_days`, `market`,
+`fallback` (`lab` oder `wait`), `idle_days`, `retries`, `max_fights`, `avoid_after` (Standard 2: eine Jagd, auf der er
+zweimal starb, gibt er ab; `"never"` = beharrlicher Belastungsfall), `max_reloads` (20, vor dem Rücksprung geprüft),
+`danger_level`, `danger_offset`, `danger_behaviour` (Reisegefahr wie `travel.journey`), `encounter` (Gegnerzahl der
+Jagd: `"quota"` = bisherige Regel 1 bis min(3, Rest), `{fixed: n}` = festes markiertes Szenario), `stop_turn_ins`
+(Ende nach n erledigten Aufträgen), `follow_up` (ein Folgekampf im Endzustand ohne Rast und Auffüllung:
+`{anchor, species, offset, count, band, opening}`), `label` (Name der Reihe). Jeder andere Schlüssel wird mit der
+zuständigen Aufgabe abgelehnt (Reisemittel und AGI: `travel.journey`); nichts fällt still auf einen Standard zurück.
+
+Zeile (Auszug): `start` (Fähigkeiten, Ausrüstung, Tränke, Werte am Start), `kit`, `gear_setup`, `danger`, `encounter`,
+`buy` (Kaufstrategie), `fight_policy` (Kampfprofil); Einheiten getrennt (ASL-02): `attempts` (Versuche, Tode
+eingeschlossen), `attempts_kept`, `quests` (Gildenaufträge nach ID), `turned_in`, `lab_contracts`; `effort` (Versuche,
+Tode, Rücksprünge, verlorene Eingaben und Minuten, verworfene Käufe, Verkäufe und Nächte); `first_death`, `at_e`
+(Gold und Tag beim ersten Erreichen von E), `encounters` (`[Auftrag, Ort, Gegner, Ausgang, Level, zurückgenommen]`);
+`contract_log` mit `pay`/`xp` als persönlichem Nettoanteil und `pay_gross`/`xp_gross` als Gruppenbrutto (ASL-03),
+`reached` und `home` (ASL-04); `by_source` (Gilde, Laborbrett: Versuche, behalten, erledigt, Lohn, Quest-XP),
+`board.distinct`/`distinct_hunts`/`seen_again` (Angebote nach ID statt Aushänge), `idle_minutes` (ASL-08); `end`
+(HP, MP, STA, Tränke, Level bis E) und `follow_up` (ASL-10).
 
 **Reihen (Etappe 7).** Mit `pair_ignore: ["strategy", "market", "strategy_overrides", "label"]` laufen alle Reihen
 einer Klasse und Wiederholung auf demselben Seed. `reference: {label}` in der Konfiguration vergleicht jede Reihe gepaart
@@ -238,3 +276,7 @@ Solo-Reihen) zusammen. Jede Zeile trägt `gear_gold` (Engine-Preis `priceOf` der
 dem eigenen, keine Tränke) mit Rücksprung und mit Ende, gepaart mit `vorsichtig`.
 `e7_spirit.json` (`tactics.fight`): Geister (Anker `spirit`, magischer Fernangriff) gegen Eber und Goblins gleichen
 Levels, ein und zwei Gegner, L5 und L10, drei Klassen, gleiche Seeds je Gegnerart.
+`e8_views.json` (ASL-08): zwei vorab festgelegte Ansichten je Klasse, `guild-only` (`fallback: wait`, darf am fehlenden
+Angebot scheitern) und `mixed` (`fallback: lab`), gleiche Seeds. Nie nachträglich filtern.
+`e8_u36.json` (ASL-10): Krieger L1, Quick Slash + Cleave gegen Cleave + Guard, Ende nach drei Abgaben, dann ein
+Folgekampf gegen drei Gegner (Anker `boar` als „ice ram“, Annahme) im Endzustand. Plausibilitätskontrolle, kein Ziel.

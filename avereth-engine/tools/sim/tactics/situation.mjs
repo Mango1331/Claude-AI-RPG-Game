@@ -109,3 +109,9 @@ export function spawn(adv, situation) {
 export function foeRows(adv, ids) {
   return ids.map((id) => { const e = adv.s.entities[id]; return { id, anchor: e.anchor || null, npc: e.template || null, level: e.profile?.level ?? e.sheet?.level ?? e.level ?? null, type: e.type || 'normal' }; });
 }
+
+/** The situation of a case: explicit foes, or one foe kind with count and level gap. */
+export function situationOf(cs) {
+  const foes = cs.foes || [{ ...(cs.npc ? { npc: cs.npc } : { anchor: cs.foe || 'wolf' }), level: Math.max(1, (cs.level || 1) + (cs.gap ?? 0)), count: cs.count ?? 1, ...(cs.type && cs.type !== 'normal' ? { type: cs.type } : {}) }];
+  return { foes, band: cs.band || 'MEDIUM', ...(cs.opening ? { opening: cs.opening } : {}), ...(cs.behaviour ? { behaviour: cs.behaviour } : {}) };
+}

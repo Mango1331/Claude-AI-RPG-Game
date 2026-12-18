@@ -5,7 +5,7 @@
 // danger_offset, danger_behaviour; deadline (minutes from the start), obstacle_minutes.
 import { createAdventurer } from '../core/adventurer.mjs';
 import { band, wilson, fmtShare } from '../core/stats.mjs';
-import { specOf } from '../tactics/tasks.mjs';
+import { specOf } from '../core/character.mjs';
 import { cellsOf, setupOf, md } from '../core/cells.mjs';
 import { journey, placeAt } from './journey.mjs';
 

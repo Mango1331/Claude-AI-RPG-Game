@@ -16,7 +16,7 @@ import { gearGold } from '../core/character.mjs';
 import { cellsOf, keyOf, pairsOf, setupOf, md } from '../core/cells.mjs';
 import { band, wilson, fmtShare, mcnemar } from '../core/stats.mjs';
 import { fight } from '../tactics/fight.mjs';
-import { situationOf } from '../tactics/tasks.mjs';
+import { situationOf } from '../tactics/situation.mjs';
 import { deriveCharacter, rankOf } from '../../../src/derived.js';
 import { buildOf } from './develop.mjs';
 import { wardProbe } from './ward.mjs';

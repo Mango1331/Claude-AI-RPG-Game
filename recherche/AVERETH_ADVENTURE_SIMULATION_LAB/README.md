@@ -1,6 +1,6 @@
 # Avereth – Gemeinsame Adventure Simulation Engine
 
-Stand 18.12.2026 · Branch [`experiment/adventure-simulation-lab`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/adventure-simulation-lab/avereth-engine/tools/sim) · Grundlage A0 .311 `5beeb9e7` · **Werkzeug, keine Produktfreigabe**
+Stand 18.12.2026 · Branch [`experiment/adventure-simulation-lab`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/adventure-simulation-lab/avereth-engine/tools/sim) · Grundlage A0 .314 `10653b2d` mit PULSE II (bis `be46ba08`: .311 `5beeb9e7`) · **Werkzeug, keine Produktfreigabe**
 
 Eine gemeinsame, mechanische Simulationsengine für Kampf, Reise, Wirtschaft, Quests, Ausrüstung, Fähigkeiten und Progression, einzeln und zusammen nutzbar. Kein LLM, kein OpenRouter, kein Narrator, kein SillyTavern.
 
@@ -17,6 +17,7 @@ Eine gemeinsame, mechanische Simulationsengine für Kampf, Reise, Wirtschaft, Qu
 | [09 Abschlussbericht](09_ABSCHLUSSBERICHT.md) | Funktionsumfang, Bedienung, Grenzen, Empfehlungen B1–B13 für die erste Balancingrunde, Fragen an die GPT-Gegenreview |
 | [10 GPT-Gegenreview](10_GPT_GEGENREVIEW.md) | Nachrechnung der E7-Reihen, Korrekturen ASL-01 bis ASL-10, Antworten auf die vier Fragen und Priorisierung B1–B13 vor dem F/E-Balancing |
 | [11 Umsetzung der Gegenreview](11_GEGENREVIEW_UMSETZUNG.md) | Stellungnahme und Korrektur je Befund ASL-01 bis ASL-10 (Etappen A–D), Lebendfang über das Produkt, `replay`, eigene Strukturprüfung, kleine Praxisläufe, offene Punkte |
+| [12 Aktualisierung auf .314](12_PULSE_II_314.md) | Produktstand .314 mit PULSE II: automatisch übernommen, notwendige Schnittstellenanpassungen, verbleibende Annahmen, regionale Proben und Abgleich der Gegnerauswahl |
 
 ## Etappenstand
 
@@ -34,6 +35,8 @@ Eine gemeinsame, mechanische Simulationsengine für Kampf, Reise, Wirtschaft, Qu
 | Review B | Laufbahn: Rücksprung und Einheiten, Gruppenanteile, Ankunft und Heimkehr (ASL-02 bis ASL-04) | abgeschlossen, Gesamttest 48/48 | `5619b9c3` |
 | Review C | Taktik und Konfiguration: Kernpfad-Schatten, Aktionsprotokoll, wirksame Einstellungen, Begegnungsregel, `turn_aware` (ASL-05, ASL-07, ASL-09) | abgeschlossen, Kreuzprobe 25/25 | `4a682429` |
 | Review D | Praxisnachweis: Ansichten, Lebendfang, U36-Plausibilität, `replay`, Struktur (ASL-08, ASL-10) | abgeschlossen, Gesamttest 55/55, `e7_rise --reps 2` 42/42 | `ba467ed4`, `82e40f87` |
+| Abschlusskorrektur | ASL-R01 bis R04, Vertreiben | abgeschlossen, Gesamttest 58/58 | `be46ba08` |
+| .314 | Produktstand mit PULSE II, Straßengegner aus PULSE II | abgeschlossen, Gesamttest 59/59, PULSE-Abgleich 58/58 in den Proben, 25/25 im Abenteuer | `248c4e5c`, `258870f5` |
 
 ## Fortsetzen nach einer Unterbrechung
 

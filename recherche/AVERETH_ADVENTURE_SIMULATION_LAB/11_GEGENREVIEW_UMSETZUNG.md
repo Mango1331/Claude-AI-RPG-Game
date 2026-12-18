@@ -202,3 +202,5 @@ Claude, auf dem Laborbranch als [`be46ba08`](https://github.com/Mango1331/Claude
 Das ist ein Funktionsbeleg, keine Balanceaussage.
 
 **Weiter.** Das Labor bleibt auf .311. Sobald PULSE II auf A0 produktiv integriert ist, wird der aktuelle Produktstand einmal gemeinsam übernommen und PULSE an das Labor angeschlossen (keine doppelte Aktualisierung). Danach beginnt das Balancing nach Kapitel 10. Eine weitere allgemeine Perfektionierungsrunde der Werkzeuge ist nicht vorgesehen.
+
+**Nachtrag.** Die Übernahme von .314 mit PULSE II ist erfolgt: [Kapitel 12](12_PULSE_II_314.md).

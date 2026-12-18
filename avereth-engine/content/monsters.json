@@ -1249,6 +1249,10 @@
     "aquatic": [1, 2],
     "armored_beast": [1, 2]
   },
+  "fe_habitats": {
+    "cael-03a": { "species": "white bear", "anchor": "bear", "levels": [22, 25], "group": [1, 1], "sign": "A lone set of broad pawprints crosses the snow pits." },
+    "cael-14c": { "species": "storm griffin", "anchor": "raptor", "levels": [26, 29], "group": [1, 2], "sign": "Two sets of talon marks score the chalk above the surf." }
+  },
   "outdoor": {
     "F": {
       "windows": [[1, 1], [1, 3], [4, 7], [8, 11], [12, 14]],

@@ -5,7 +5,7 @@ import { createAdventurer } from '../core/adventurer.mjs';
 import { fight } from '../tactics/fight.mjs';
 import { choose, develop, offers } from '../progression/develop.mjs';
 import { combatPassive, passiveSnapshot, passiveGain, passiveDefErrors } from '../../../src/passives.js';
-import { acceptPassive, engineEvidence, trialEvidence } from '../../../src/v4/passive_growth.js';
+import { acceptPassive, composeCandidate, engineEvidence, trialEvidence } from '../../../src/v4/passive_growth.js';
 import { applyEvent } from '../../../src/state.js';
 
 const { c } = await loadEngine({ id: 'insights', patches: [{ target:'rules.json:fe', set:{ passives:{} } }] });
@@ -178,4 +178,26 @@ test('A wounded mage who actually held long range earns an offensive alternative
     combatants:{pc:{current:{hp:30},fixed:{rank:'F',level:5}},foe:{id:'foe',side:'hostile',fixed:{type:'normal',level:11},current:{hp:0}}} };
   assert.equal(trialEvidence(a.s,cadence,enc)[0].d.evidence.base,'Break the Crown');
   assert.equal(trialEvidence(a.s,mastery,enc)[0].d.evidence.base,'Red Reckoning');
+});
+
+test('Magical E cadence offers crit only if MATK has no room, never beyond either shared ceiling', async () => {
+  const { c: overflow } = await loadEngine({ id:'overflow', patches:[{target:'rules.json:fe',
+    set:{passives:{mastery:true,cadence:true,overflow:true}}}] });
+  const a = createAdventurer(overflow,{cls:'mage',level:15,kit:'single',prof:1},{seed:4});
+  let i = 0;
+  const r = fight(a,{foes:[{anchor:'ogre',level:15}],band:'MEDIUM',opening:'foe'},
+    {policy:v=>({kind:'attack',skill:i++ ? 'mage.flame_lance' : 'mage.basic_attack',target:v.foes[0].id})});
+  assert.equal(r.outcome,'win');
+  const ev = a.s.growth.evidence['insight:cadence'];
+  const power = value => ({kind:'stat_bonus',stat:'MATK',value});
+  a.pc.evolution = {trait:{scope:'always',effects:[power(8)]}};
+  a.pc.passives = {prior:{scope:'combat',effects:[power(1)]}};
+  assert.equal(composeCandidate(a.s,overflow,ev).def.name,'Spellweave');
+  a.pc.passives.prior.effects = [power(3)];
+  assert.ok(composeCandidate(a.s,cadence,ev).refuse);
+  const alt = composeCandidate(a.s,overflow,ev).def;
+  assert.equal(alt?.name,'Forked Light');
+  assert.deepEqual(alt.effects,[{kind:'crit_pp',value:6}]);
+  for (const id of ['one','two']) a.pc.passives[id] = {scope:'combat',effects:[{kind:'crit_pp',value:10}]};
+  assert.ok(composeCandidate(a.s,overflow,ev).refuse);
 });

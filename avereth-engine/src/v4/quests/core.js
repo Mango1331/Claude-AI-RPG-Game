@@ -141,6 +141,15 @@ export function worldView(s, content, { branch, rank, day = today(s) }) {
                 add(`population:${umland}#${normText(b.species)}`, { area: { place: umland }, site: { place: umland, name: placeName(s, umland), ring: 0 },
                     species: b.species, anchor: b.anchor, levels: [...b.levels], group: [1, 1], sign: null, landscape: null });
             }
+            // A fixed population of a wild site belongs to that site, not its entire landscape.
+            if (content.rules.fe?.foes?.habitats) for (const site of reachable) {
+                if (!content.monsters.fe_habitats[site.row.id]) continue;
+                const place = placeOfAtlas(s, site.row.id);
+                for (const p of s.places[place]?.populations || []) {
+                    add(`population:${place}#${normText(p.species)}`, { ...p, area: { place },
+                        site: { place, atlas: site.row.id, name: site.row.name, ring: site.ring }, landscape: site.scene.name });
+                }
+            }
             return [...out.values()];
         },
         /**

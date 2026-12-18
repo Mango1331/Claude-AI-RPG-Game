@@ -166,7 +166,15 @@ function freeName(state, content, base) {
 function effectOptions(content, ev) {
     const per = qualityBudget(content, ev.quality)?.per || {};
     if (ev.kind === 'training' || ev.kind === 'deeds') return [{ scope: 'always', condition: null, effects: [{ kind: 'core_stat_bonus', stat: ev.focus, value: per.core_stat_bonus }], base: FALLBACK.core[ev.focus] }];
-    if (ev.kind === 'insight') return [ev];
+    if (ev.kind === 'insight') {
+        // E spell practice may overlap a permanent class bonus. Try MATK first,
+        // then the same budget and gain checks on the independent crit limit.
+        if (content.rules.fe?.passives?.overflow && ev.key === 'insight:cadence' &&
+            ev.effects[0]?.kind === 'stat_bonus' && ev.effects[0].stat === 'MATK') {
+            return [ev, { ...ev, base: 'Forked Light', effects: [{ kind: 'crit_pp', value: 6 }] }];
+        }
+        return [ev];
+    }
     if (ev.kind === 'trial') {
         // the danger he lived through: the damage that brought him down (physical or magical), braced against at the edge
         const order = (ev.facts?.taken?.magical || 0) > (ev.facts?.taken?.physical || 0) ? ['magical', 'physical'] : ['physical', 'magical'];

@@ -87,3 +87,15 @@ const toll=[
 ];
 const counter = {warrior:['warrior.stormstep','warrior.heavy_slash'],mage:['mage.thunderstone','mage.flame_lance'],rogue:['rogue.twin_fang','rogue.evasive_step']};
 plans.R3_toll=fight(3073,10,[candidate('shortClub',{...weave,foes:{...weave.foes,reach:false}}),r3],classes.flatMap(cls=>toll.flatMap(row=>[arsenal[cls],counter[cls]].map((kit,i)=>({...row,id:row.id+cls+i,kit,cls})))),{},['kit']);
+
+// Candidate as an ordinary rules.json property, shared with the host acceptance fixture.
+const proposed = JSON.parse(fs.readFileSync(new URL('./candidate.json', import.meta.url)));
+const r4 = candidate('frontier',proposed);
+const field = {foes:[{anchor:'armored_beast',level:27},{anchor:'wolf',level:24}],band:'SHORT',opening:'foe'};
+const patrol = (cls,label,kit='aoe',extra={})=>({id:label+'-'+cls,label,cls,kit,market:'master',follow_up:field,...extra});
+plans.R4_board=career(4081,6,[r3,r4],classes.flatMap(cls=>[
+  patrol(cls,'base'),patrol(cls,'specialist',cls==='warrior'?counter[cls]:arsenal[cls],{strategy_overrides:{investment:'patron'}}),
+]),{},['label','strategy_overrides','kit']);
+// Reuse an optimization cell to distinguish the cap remedy from different jobs and different play.
+plans.R4_cap=career(3070,5,[r3,candidate('alternative',{...weave,passives:proposed.passives})],
+  paths(['normal']).filter(x=>x.cls==='mage'),{},['label','strategy_overrides','kit']);

@@ -24,7 +24,7 @@ const params=new URLSearchParams(location.search);
 const id=Object.hasOwn(scenes,params.get('scene'))?params.get('scene'):'guild';
 for(const [key,[title]] of Object.entries(scenes))by('scene').add(new Option(title,key,false,key===id));
 by('scene').onchange=e=>location.search='?scene='+e.target.value;
-const {chat,state,receipt}=await fetch('/sample/'+id).then(r=>r.json());
+let {chat,state,receipt}=await fetch('/sample/'+id).then(r=>r.json());
 const content=await loadContentPack(n=>fetch('/content/'+n).then(r=>r.json()));
 let phase='',version=1,timers=[],input=null;
 const ctx={chat,chatMetadata:{},characters:[{avatar:'avereth.png',name:'Avereth V4'}],characterId:0,groupId:null,
@@ -45,7 +45,7 @@ function line(who,text){
 }
 line('Avereth · Lesebeispiel',scenes[id][2]);
 const quote=line(state.entities.pc.name,scenes[id][1]);quote.hidden=true;
-const base=JSON.stringify(state);
+let base=JSON.stringify(state);
 function change(text){
     by('free').hidden=id!=='company' || !text;
     phase=text;by('phase').textContent=text;
@@ -83,3 +83,17 @@ by('free').onclick=()=>{timers.forEach(clearTimeout);change('');};
 by('play').onclick=()=>play();by('stop').onclick=stop;
 composer.refresh();
 window.probe={play,stop,state,composer,stage,chat,change,unchanged:()=>JSON.stringify(state)===base};
+
+// Local measurements only. Feed already folded revisions into the same
+// composer and stage without a navigation or a change of chat identity.
+if(params.has('bench')){
+    window.probe.switchTo=sample=>{
+        chat.splice(0,chat.length,...sample.chat);
+        state=sample.state;receipt=sample.receipt;version++;
+        composer.refresh();stage.schedule();
+    };
+    window.probe.prepare=sample=>{
+        stop();probe.switchTo(sample);
+        probe.state=state;base=JSON.stringify(state);
+    };
+}

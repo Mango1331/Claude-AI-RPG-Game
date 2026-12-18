@@ -1,3 +1,4 @@
+import { fieldTechniques, fieldProfile, fieldRules } from './field_techniques.js';
 import { indexGear } from './gear.js';
 // Content pack loading and indexing. The pack is static knowledge (rules, classes, monsters, lore);
 // campaign state never copies it except where Core requires a locked copy (encounter Action Library).
@@ -63,7 +64,13 @@ export function indexContent(pack) {
         c.deltaVocab = { ...c.deltaVocab, outdoorRanks: c.outdoorRanks, marketRank: c.rules.ranks.order.join('/'), deltas };
     }
     for (const cls of pack.classes.classes) c.classes.set(cls.id, cls);
-    for (const s of pack.classes.skills) {
+    const extra = fieldTechniques(c.rules.fe?.arsenal);
+    if (extra.length) {
+        c.start = structuredClone(c.start);
+        for (const skill of extra) c.start.rulesets[2].starter_aoe_pools[skill.class].push(skill.id);
+    }
+    for (const source of [...pack.classes.skills, ...extra]) {
+        const s = fieldProfile(source,c.rules.fe?.combat);
         c.skills.set(s.id, s);
         const key = normText(s.name);
         if (!c.skillsByName.has(key)) c.skillsByName.set(key, []);
@@ -127,7 +134,8 @@ export function rulesetDef(content, ruleset) {
 export function rulesTextFor(content, ruleset) {
     const all = [...content.rulesText.values()];
     const replaced = new Set(all.filter((r) => r.ruleset === ruleset && r.replaces).map((r) => r.replaces));
-    return all.filter((r) => (r.ruleset ? r.ruleset === ruleset : !replaced.has(r.id)));
+    const active = all.filter((r) => (r.ruleset ? r.ruleset === ruleset : !replaced.has(r.id)));
+    return ruleset===2 && content.rules?.fe ? active.map(r=>fieldRules(content,r)) : active;
 }
 
 /** The Base Classes a new character of this ruleset may start with, in menu order. */

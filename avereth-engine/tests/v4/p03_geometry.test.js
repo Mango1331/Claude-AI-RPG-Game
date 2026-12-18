@@ -202,7 +202,7 @@ test('P03 G18/G20: Dole and Hild, a left-hand Wave, round 3 after reload, undo t
     const r=turn(s,v.mapped.intent), after=r.state.encounter;
     assert.equal(after.round,3);
     assert.equal(after.current,'pc');
-    assert.equal(after.combatants[B].current.hp,5);
+    assert.equal(after.combatants[B].current.hp,6);
     assert.ok(r.outcome.records.some(x=>x.kind==='sprint' && x.actor==='npc.hild'));
     const loaded=JSON.parse(JSON.stringify(s));
     for(const ev of JSON.parse(JSON.stringify(r.events)))applyEvent(loaded,ev);
@@ -281,7 +281,7 @@ test('REST-01: an earlier step splits SHORT, a later one cannot alter the chosen
         const mine=turn(s,act).outcome.records.filter(r=>r.actor==='pc');
         assert.deepEqual(mine.map(r=>r.kind),['attack','move']);
         assert.deepEqual(mine[0].strikes.map(k => [k.target, k.hp_before, k.final, k.hp_after]).sort(),
-            [[A,100,25,75],[B,100,22,78]]);
+            [[A,100,24,76],[B,100,21,79]]);
         assert.deepEqual(mine[0].cost, {resource:'mp', amount:14, before:58, after:44});
     }
 });
@@ -454,6 +454,8 @@ test('REST-03C: immediate and alerted group entries bracket the records, once ea
     assert.ok(!resultView(r.state,'r2',r).timeline.some(x=>x.actor===mate));
 });
 import {itemProfile} from '../../src/v4/items.js';
+import {recordLine} from '../../src/context.js';
+import {turnPanel} from '../../src/display.js';
 test('REST-03D: HP and mana receipts show the effective restoration even when capped',()=>{
     for(const [name,resource] of [['minor healing potion','hp'],['minor mana potion','mp']]) {
         const s=field(),pc=s.encounter.combatants.pc;
@@ -461,9 +463,24 @@ test('REST-03D: HP and mana receipts show the effective restoration even when ca
             profile:itemProfile(content,{name,kind:'item'})};
         applyEvent(s,{t:'object.created',d:{object}});
         pc.current[resource]=s.entities.pc.sheet[resource]=pc.fixed['max_'+resource]-3;
+        const dose=resource==='hp'?13:25;
+        const before=JSON.stringify(s);
+        const sel={id:'drink',kind:'use',object:object.id};
+        const projected=preview(s,'draft',content,{selection:sel,base_revision:'draft',encounter:s.encounter.id});
+        assert.deepEqual([projected.restore.of,projected.restore.amount],[dose,3]);
+        assert.equal(check(s,sel).preview.restore.of,dose);
+        assert.ok(availableActions(s,content).actions.some(a=>a.object===object.id && a.label.includes(dose+' '+resource.toUpperCase())));
+        assert.equal(JSON.stringify(s),before);
         const r=turn(s,{kind:'item',item:object.id});
         const receipt=r.outcome.records[0];
         assert.deepEqual([receipt.restore.resource,receipt.restore.amount],[resource,3]);
+        assert.deepEqual(receipt.restore,projected.restore);
+        assert.match(recordLine(r.state,receipt), /the rest lost at his maximum/);
+        assert.ok(turnPanel(r.state,content).includes('(max '+receipt.restore.max+')'));
+        const replay=JSON.parse(before);
+        for(const e of JSON.parse(JSON.stringify(r.events)))applyEvent(replay,e);
+        assert.deepEqual(replay.entities.pc.sheet,r.state.entities.pc.sheet);
+        assert.deepEqual(replay.objects[object.id],r.state.objects[object.id]);
         const shown=resultView(r.state,'r2',r).timeline.find(a=>a.kind==='item');
         assert.deepEqual(shown.restore,receipt.restore);
         assert.equal(shown.item,object.id);

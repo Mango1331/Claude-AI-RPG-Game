@@ -39,15 +39,15 @@ test('Public species beats role. Explicit gear beats a starter costume and never
 test('All starter cues have different joint choreography and align a pose with the booked peak',()=>{
     const poses=[];
     for(const [role,cues] of [
-        ['Mage','spark bolt ward flame wave blink focus'],
-        ['Rogue','cut razor thrust lunge dodge fan guarded'],
-        ['Warrior','slash heavy guard cleave quick charge deflect']
+        ['Mage','spark bolt ward flame wave blink focus stone'],
+        ['Rogue','cut razor thrust lunge dodge fan guarded fang'],
+        ['Warrior','slash heavy guard cleave quick charge deflect storm']
     ])for(const pose of cues.split(' ')){
         const samples=take({kind:'pc',role},'attack',{pose,peak:.41});
         assert.ok(samples.root.frames.some(f=>f.offset===.41),pose);
         poses.push(JSON.stringify(samples));
     }
-    assert.equal(new Set(poses).size,21);
+    assert.equal(new Set(poses).size,24);
 });
 
 test('Walking loops join without a rest stop. Bosses keep their own bodies during reactions.',()=>{
@@ -66,7 +66,7 @@ test('Walking loops join without a rest stop. Bosses keep their own bodies durin
 });
 
 test('Staff charge never crosses the caster’s head or leaves the top of the figure',()=>{
-    for(const action of ['spark','bolt','flame','wave','ward','focus','blink','victory']){
+    for(const action of ['spark','bolt','stone','flame','wave','ward','focus','blink','victory']){
         const moves=take({kind:'pc',role:'Mage',weapon:'staff'},action,{peak:.39});
         for(const [i] of moves.root.frames.entries()){
             const values=name=>(moves[name]?.frames[i].transform || 'rotate(0deg)').match(/-?[.\d]+/g).map(Number);

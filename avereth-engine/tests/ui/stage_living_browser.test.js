@@ -291,3 +291,33 @@ test('Atlas IV · the real stage drafts a shop visit, the confirmed scene has an
     await p.click('#avs-back');
     assert.ok(await loops.evaluate(list=>list.every(a=>a.playState==='idle')));
 });
+
+test('315 · only a moving secondary action offers a step target on the combat stage',{skip},async t=>{
+    const {scene,p}=await open(t);
+    const {duel}=await import('../../tools/stage_gallery/duels.mjs');
+    const {itemTraits}=await import('../../src/v4/items.js');
+    const {applyEvent}=await import('../../src/state.js');
+    const content=await loadProductContent();
+    const state=duel(content,'warrior.guard',{engaged:true}).api.receipt.before;
+    state.encounter.current='pc';
+    state.encounter.turn_index=state.encounter.order.indexOf('pc');
+    state.encounter.combatants.pc.current.hp=state.entities.pc.sheet.hp=30;
+    const potion={id:'obj.test.healing_potion',name:'healing potion',kind:'item',qty:1,
+        ...itemTraits(content,{name:'healing potion'},state.clock.minute),holder:{entity:'pc'},marks:[],for_quests:[]};
+    applyEvent(state,{t:'object.created',d:{object:potion}});
+    await p.route('**/sample/company',route=>route.fulfill({json:{state,chat:[]}}));
+    await scene('company');
+    await p.click('[data-avs-skill="1"]');
+    await p.click('[data-role=hostile][data-avs-figure]');
+    const step=p.locator('[data-avs-aim="move"]');
+    for(const [key,kind] of [['move:closer','move'],['skill:warrior.guard','skill'],['use:'+potion.id,'use'],['sidestep','sidestep']]){
+        await p.selectOption('#avereth-minor',key,{force:true});
+        await p.evaluate(()=>new Promise(resolve=>{probe.stage.schedule();requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()));}));
+        assert.equal(await step.count(),kind==='move'?1:0,key);
+        assert.equal(await p.evaluate(()=>probe.unchanged()),true);
+        const steps=await p.evaluate(()=>probe.composer.stageState().draft.selection.steps);
+        assert.ok(steps.some(s=>s.kind===kind),key);
+        if(kind==='move')await step.click();
+        else assert.equal(await p.locator('[data-step]').count(),0,key);
+    }
+});

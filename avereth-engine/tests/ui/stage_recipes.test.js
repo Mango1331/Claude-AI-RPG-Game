@@ -12,6 +12,8 @@ import {demoDefinitions} from './stage_recipes_fixtures.js';
 const content=await loadProductContent();
 const ruleset=content.start.ruleset;
 const classes=startClasses(content,ruleset);
+const arsenal=content.rules.fe?.arsenal;
+const expected=arsenal ? 24 : 21;
 const starters=classes.flatMap(c=>[c.basic_attack,...starterPool(content,c.id,{meta:{ruleset}})]);
 
 function fixture(id,definition=null) {
@@ -41,12 +43,34 @@ function checkBeat(b) {
 
 test('B4 | every active class action has its own gesture, clock and real receipt',()=>{
     assert.deepEqual(classes.map(c=>c.id),['warrior','mage','rogue']);
-    assert.equal(starters.length,21);
+    assert.equal(starters.length,expected);
+    if(arsenal) for(const id of ['warrior.stormstep','mage.thunderstone','rogue.twin_fang'])
+        assert.ok(starters.includes(id),id);
     const shapes=new Set(),clocks=new Set();
     for(const id of starters) {
         const {actions,score,record,slots,skill}=fixture(id);
-        assert.equal(actions.length,1,id);
+        if(id==='rogue.twin_fang') {
+            assert.equal(skill.strikes,2);
+            assert.equal(actions.length,record.strikes[0].defeated ? 1 : 2);
+            assert.equal(actions.length,record.strikes.length);
+            assert.deepEqual(actions.map(a=>a.recipe.variant),['falling','rising'].slice(0,actions.length));
+            assert.ok(actions.every(a=>a.recipe.pose==='fang' && a.hits.length===1 && a.recipe.count===actions.length));
+            if(actions.length===2){
+                assert.equal(actions[1].e.cost,null);
+                assert.equal(actions[1].hits[0].before,actions[0].hits[0].after);
+                assert.ok(actions[1].recipe.windup<actions[0].recipe.windup);
+            }
+        } else assert.equal(actions.length,1,id);
         const [b]=actions;
+        if(id==='mage.thunderstone'){
+            assert.equal(skill.attack.damage_type,'physical');
+            assert.equal(skill.attack.uses,'MATK');
+            assert.equal(b.recipe.fx,'stone');
+            assert.equal(b.recipe.parts.core,'shard');
+            assert.equal(b.recipe.parts.path,'high');
+            assert.equal(b.recipe.projectile,true);
+        }
+        if(id==='warrior.stormstep')assert.equal(b.recipe.fx,'storm');
         assert.equal(b.recipe.source,'fixed',id);
         assert.equal(b.recipe.id,id);
         assert.equal(b.recipe.pose,b.recipe.fx);
@@ -66,8 +90,8 @@ test('B4 | every active class action has its own gesture, clock and real receipt
             assert.equal(score.length,mobility?1:2);
         } else assert.equal(slots.trips.size,0,id);
     }
-    assert.equal(shapes.size,21);
-    assert.equal(clocks.size,21);
+    assert.equal(shapes.size,expected);
+    assert.equal(clocks.size,expected);
 });
 
 test('B4 | all ruleset weapon attacks and visible prop variations resolve explicitly',()=>{
@@ -132,7 +156,7 @@ test('B5 | no concealed actors, undisclosed NPC definitions or inferred hits',()
 
 test('B4/B5 | gallery exposes only projected scenes, including actual ammo, movement and absorption',()=>{
     const examples=duels(content);
-    assert.equal(examples.length,32);
+    assert.equal(examples.length,expected+11);
     for(const entry of examples) {
         assert.deepEqual(Object.keys(entry).sort(),['group','name','result','scene']);
         assert.ok(entry.group && entry.name && entry.scene);

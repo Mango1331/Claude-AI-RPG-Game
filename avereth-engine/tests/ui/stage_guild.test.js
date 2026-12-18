@@ -8,7 +8,7 @@ import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { foldChat, messageEvents } from '../../src/host.js';
 import { validateActionSelection } from '../../src/action_input.js';
-import { shopChat, exampleChat } from '../v4/counter_fixture.js';
+import { shopChat, exampleChat, expectedCounterPrices } from '../v4/counter_fixture.js';
 import { loadProductContent } from '../helpers.js';
 import { testBrowser, skip } from '../helpers/browser.js';
 
@@ -363,6 +363,8 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
     try {
         const {page,render,calls,errors}=await setup(browser);
         page.setDefaultTimeout(5000);
+        const {armor,potions}=expectedCounterPrices(content);
+        const armorCart='Buy · '+(armor[0]+armor[1])+' Gold';
         const shop=async(role,gold=380)=>{
             const chat=shopChat(content,role,gold);
             await render({...folded({chat},chat.length),motion:'full'},'trade');
@@ -387,9 +389,9 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
             await page.locator('.ct-qty button:last-child').nth(1).click();
             await page.locator('.ct-tools input').fill('superior');
             const checkout = page.locator('.ct-foot .g-primary');
-            assert.match(await checkout.innerText(),/160 Gold/);
+            assert.equal(await checkout.innerText(),armorCart);
             await page.locator('.ct-nav button').first().click();
-            assert.match(await checkout.innerText(),/160 Gold/,'active tab keeps cart');
+            assert.equal(await checkout.innerText(),armorCart,'active tab keeps cart');
             await page.locator('.ct-tally').click();
             assert.equal(await page.locator('.ct-card').count(),2);
             assert.equal(await page.locator('.ct-tools input').isVisible(),false);
@@ -408,9 +410,14 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
             assert.match(await page.locator('.ct-detail').innerText(),/use separately to learn/);
             assert.match(await checkout.innerText(),/890 Gold/);
             await shop('alchemist',10);
+            assert.match(await page.locator('.ct-card').first().innerText(),/13 HP/);
+            assert.match(await page.locator('.ct-detail').innerText(),/On use.*13 HP/);
             await page.locator('.ct-qty button:last-child').first().click();
             assert.equal(await page.locator('.ct-foot .g-primary').isDisabled(),true);
-            assert.match(await page.locator('.ct-tip').innerText(),/110 Gold/);
+            assert.match(await page.locator('.ct-tip').innerText(),new RegExp((5*potions[0]-10)+' Gold'));
+            await page.locator('.ct-tally').click();
+            assert.match(await page.locator('.ct-card').first().innerText(),/13 HP/);
+            assert.match(await page.locator('.ct-card b').first().innerText(),/5 × 24 = 120 G/);
             await shop('hide buyer');
             await page.locator('.ct-tools button').last().click();
             await page.locator('.ct-qty input').first().fill('121');

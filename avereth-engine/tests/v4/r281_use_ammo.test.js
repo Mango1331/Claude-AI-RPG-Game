@@ -50,7 +50,7 @@ test('TAKE_USE_BINDUNG (B1, B15, S2, B13): the USE of what his own TAKE got him 
     await say(g, '*I take the healing potion from the shelf and drink it*', TAKE('Healing Potion'), USE('Healing Potion'));
     assert.deepEqual(outcomeOf(g).resolutions.map((r) => r.status), ['authorized', 'conditional']);
     await g.reply('He takes the healing potion from the shelf and drinks it down.', { expected: { 1: { taken: true } }, deltas: [POTION()] });
-    assert.equal(sheet(g).hp, 50, 'the potion heals by its own profile');
+    assert.equal(sheet(g).hp, 33, 'F healing potion at 80 max HP, 16% rounded once');
     const used = replyEvents(g).filter((e) => e.t === 'object.consumed');
     assert.equal(used.length, 1, 'used up exactly once');
     assert.deepEqual(replyEvents(g).find((e) => e.t === 'cmd.completed' && e.d.seq === 2)?.d, { seq: 2, ok: true, reason: null });

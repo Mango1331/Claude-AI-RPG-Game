@@ -1,3 +1,4 @@
+import { feSkillCrit } from './combat.js';
 import { questVisible, starterPool } from './content.js';
 import { questNotes, huntTermsText } from './v4/guild.js';
 // System commands (System #1-#10) answered by the engine from state + content: zero LLM calls, zero story time,
@@ -10,7 +11,7 @@ import { classLines, className } from './v4/class_growth.js';
 import { featLines } from './v4/feats.js';
 import { effectsNow, masteryChange } from './proficiency_display.js';
 import { carriedObjects } from './v4/trade.js';
-import { profileOf, sourceText, equipmentComparison } from './v4/items.js';
+import { profileOf, sourceText, equipmentComparison, restoreOf, restoreText } from './v4/items.js';
 import { formatGold } from './economy.js';
 import { findSkill, rulesetOf, startClasses, skillOf, kitOf } from './content.js';
 import { passiveTotals, skillCostAmount, passivesOf, passiveText, effectiveStats, statsText, passiveSlots } from './passives.js';
@@ -209,7 +210,14 @@ export function skillDetails(state, content, arg) {
     if (sk.range) lines.push(`Range: ${sk.range.band}${sk.range.extra_band ? ' (EXTRA-BAND movement: may move one additional band and must end ENGAGED)' : ''}${sk.range.area ? ` | Area: ${sk.range.area}` : ''}`);
     if (sk.attack) {
         lines.push(`Base Power ${sk.attack.base} | Scaling ${sk.attack.scaling.map((t) => `${t.stat} ×${t.text ?? t.coef}`).join(' + ')} | Uses ${sk.attack.share === 1 ? '' : `${sk.attack.share * 100}% of `}${sk.attack.uses} | ${sk.attack.damage_type}`);
-        lines.push(`A legal attack always lands (no Hit or Crit roll; only a true Ambush Opening Action crits ×${content.rules.crit.multiplier})${sk.attack.ignores_partial_cover ? ' | ignores Partial Cover' : ''}${sk.strikes > 1 ? ` | ${sk.strikes} strikes (separate damage each)` : ''}`);
+        const roll = content.rules.fe && feSkillCrit(state, content, sk);
+        const ambush = content.rules.fe && feSkillCrit(state, content, sk, true);
+        const combined = ambush ? ' · '+Math.round(100 * ambush.chance)+'% combined ×'+
+            Number((ambush.productMult + ambush.mult - 1).toFixed(4)) : '';
+        const info = content.rules.fe
+            ? ` · ${roll ? Math.round(100 * roll.chance) + '% crit ×' + roll.mult + ' per strike now' : 'no regular crit now'} · true ambush ×${content.rules.crit.multiplier} guaranteed${combined}`
+            : ` (no Hit or Crit roll; only a true Ambush Opening Action crits ×${content.rules.crit.multiplier})`;
+        lines.push(`A legal attack always lands${info}${sk.attack.ignores_partial_cover ? ' | ignores Partial Cover' : ''}${sk.strikes > 1 ? ` | ${sk.strikes} strikes (separate damage each)` : ''}`);
         lines.push(`Current Raw Power: ${rawPowerText(sk, effectiveStats(s, content), dv)}${prof.power !== 1 ? ` (×${prof.power} Proficiency on Modified Power)` : ''}`);
     }
     if (sk.effect_text && !/^none\.?$/i.test(sk.effect_text)) lines.push(`Effect: ${sk.effect_text}`);
@@ -258,7 +266,7 @@ function bag(state, content) {
     const lines = ['[SYSTEM // BAG]'];
     for (const o of carriedObjects(state, content)) {
         const profile = o.template ? content.items.get(o.template) : profileOf(content, o);
-        const source = sourceText(profile);
+        const source = sourceText(profile) || restoreText(state, content, restoreOf(content, o));
         lines.push(o.name + (profile?.rank ? ' [' + profile.rank + ']' : '') + ' ×' + (o.qty ?? 1)
             + (o.template === 'standard_arrow' && s.equipment.quiver ? ' (in quiver)' : '') + (source ? ' · ' + source : ''));
     }
@@ -298,7 +306,8 @@ function item(state, content, arg) {
     if (!it.equipped && ['weapon','armor','offhand'].includes(it.slot)) lines.push(equipmentComparison(state, content, it));
     const source = sourceText(it);
     if (source) lines.push(source);
-    if (it.kind === 'restore') lines.push('Restores ' + it.amount + ' ' + it.resource.toUpperCase());
+    const dose = restoreText(state, content, restoreOf(content, it));
+    if (dose) lines.push('Restores ' + dose);
     if (it.kind === 'attack' && it.power != null) lines.push('Power: ' + it.power);
     if (it.uses != null) lines.push('Uses: ' + it.uses);
     if (it.equipped) lines.push('Equipped (' + it.equipped + ')');

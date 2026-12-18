@@ -92,6 +92,7 @@ defineBlock({
             b.booked.set(area, { ...place, populations });
         }
         b.extra.hunt = { at, area, species: p.pop.species, anchor: p.pop.anchor, age: 'adult', levels: [...p.pop.levels] };
+        if (b.content.rules.fe?.board?.danger && p.pop.group?.[1] > 1) b.extra.hunt.group = [...p.pop.group];
         b.add({ block: 'DEFEAT', verb: 'DEFEAT', what: p.qty === 1 ? p.pop.species : plural(p.pop.species), qty: p.qty, unit: null, where: b.pl.get(at)?.name || null });
     },
     keys: (s, q) => (q.hunt?.area ? [`population:${q.hunt.area}#${normText(q.hunt.species)}`] : []),

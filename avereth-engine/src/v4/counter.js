@@ -1,3 +1,4 @@
+import { workshopQuotes } from './fe_market.js';
 import { mintGear } from '../gear.js';
 // Quotes are projections of the folded offer ledger, never a saved shop inventory.
 import { hash32 } from '../util.js';
@@ -211,8 +212,20 @@ export function counterQuotes(s, content, party, offers, stock) {
     const market = marketOf(s, content, party);
     // Handel Stufe 1.2 (§3.1 Regel 2–4): je Händler und Schlüssel eine offene Zeile. Eine erzählte oder erfasste Zeile
     // verdrängt das Regal nicht mehr; das Regal zeigt nur Schlüssel, die noch keine offene Zeile hat
-    const held = new Set(Object.values(s.offers).filter(o=>o.status === 'open' && !o.bid && o.seller === party && o.at === at)
-        .flatMap(o=>o.lines.map(l=>keyOf(content,o,l))).filter(Boolean));
+    const keepE = content.rules.fe?.economy?.keepE;
+    const held = new Set();
+    for (const o of Object.values(s.offers)) {
+        if (o.bid || o.seller !== party || o.at !== at) continue;
+        // A master's single E piece can also appear under the workshop's regular key.
+        // Once sold, the same shop cannot reissue it through the other listing.
+        const sold = keepE && o.stock === 'counter' && o.status === 'accepted';
+        if (!sold && o.status !== 'open') continue;
+        for (const l of o.lines) {
+            if (sold && !(l.profile?.kind === 'gear' && l.profile.rank === 'E')) continue;
+            const ware = keyOf(content,o,l);
+            if (ware) held.add(ware);
+        }
+    }
     const specialist = ['smith','armor','arcane'].includes(kind);
     // Keep the existing daily specialist keys (openEquipmentStock skips a key already held).
     if (specialist) {
@@ -225,17 +238,20 @@ export function counterQuotes(s, content, party, offers, stock) {
         // One better piece at an established city master. Other ranks require
         // actual world evidence (a shop tag or an explicit offer).
         const ranks = content.rules.ranks.order;
+        const master = settlementSize(s,content) === 'city' && /\b(master|meister)\b/i.test(role);
         const rank = ranks.find(r=>place.tags?.includes('trade-rank:' + r))
-            ?? (settlementSize(s,content) === 'city' && /\b(master|meister)\b/i.test(role) ? ranks[1] : null);
+            ?? (master ? ranks[1] : null);
         const id = key + 'special.' + rank;
         if (rank && rank !== ranks[0] && !s.offers[id]) {
             const quality = 'fine', profile = mintGear(content,s,gearOfferProfile(content,{base,quality,rank}),{kind:'stock',key:id,base,label:s.entities[party]?.name || 'Master stock'});
             const price_gold = priceOf(content, profile, market);
             // Handel Stufe 2 (Fachplan Handel 11 §6, Sonderzeile special): ein Einzelstück mit festem Profil schon vor dem
             // Kauf, zum Profilpreis, Bestand 1 (verkauft, steht es nicht wieder da: die Kennung bleibt im Buch)
-            if (positive(price_gold)) quotes.push({...common,id,lines:[{id:'piece',what:gearOfferName(profile),
-                base,quality,profile,equipment:true,kind:'goods',qty:1,price_gold,key:wareKey(content,profile),src:'engine',stock:1}]});
+            const ware = wareKey(content,profile);
+            if (positive(price_gold) && !(keepE && rank === 'E' && held.has(ware))) quotes.push({...common,id,lines:[{id:'piece',what:gearOfferName(profile),
+                base,quality,profile,equipment:true,kind:'goods',qty:1,price_gold,key:ware,src:'engine',stock:1}]});
         }
+        if (content.rules.fe?.economy) workshopQuotes(s, content, common, market, key, held, quotes, master);
     }
     // the shelf of a trade without specialist stock (an arcane shop with its staves shows no potion shelf, as before)
     if (types[kind] && !quotes.length && !Object.values(s.offers).some(o=>o.seller === party && o.at === at && o.stock === 'f_gear')) {

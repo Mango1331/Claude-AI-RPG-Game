@@ -99,6 +99,24 @@ function charge(variant){
     ];
 }
 
+// Storm Step. Spring off the trailing foot, plant before contact, then
+// lift the blade and draw the free hand across the chest for the ward.
+function storm(variant){
+    const high=variant==='falling',low=variant==='rising';
+    return [
+        p(.16,72,126,14,100,119,70,133,81,3,-7,feet(39,112)),
+        p(.285,64,140,21,89,low?143:100,low?128:65,130,86,-2,-10,feet(35,109),.83,.87),
+        p(.37,76,108,11,91,high?43:low?123:94,high?-32:low?125:73,145,81,-7,17,feet(36,127,11,18,21,-14)),
+        p(.435,96,103,12,123,high?45:low?126:91,high?16:low?118:87,147,95,-3,27,feet(40,147,30,31,17,-14)),
+        p(.475,107,117,24,151,high?69:low?121:93,high?52:low?111:91,154,116,1,39,feet(45,150,22,28)),
+        p(.5,113,128,34,192,low?109:89,high?91:low?79:88,144,141,2,47,feet(45,150,14,29)),
+        p(.57,105,135,27,148,high?128:low?61:97,high?123:low?33:101,144,112,3,33,feet(47,150,9,23),.81,.92),
+        p(.68,91,120,9,125,83,43,117,85,-2,18,feet(47,128,0,0,7,-10)),
+        p(.78,81,127,6,123,84,21,112,101,0,11,feet(46,125),.95,.87),
+        p(.89,80,119,4,115,91,29,121,99,1,5,feet(47,118))
+    ];
+}
+
 function defend(variant){
     if(variant==='roof')return [
         p(.19,75,113,-4,100,83,20,115,83,-2,5),
@@ -139,6 +157,7 @@ export function warrior(action,variant){
         case 'guard':return defend(variant);
         case 'cleave':return variant==='falling'?descending(action):variant==='rising'?rising(action):across(true);
         case 'quick':return quick(variant);
+        case 'storm':return storm(variant);
         case 'charge':return charge(variant);
         case 'deflect':return parry(variant);
         default:return null;

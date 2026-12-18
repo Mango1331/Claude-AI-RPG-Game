@@ -6,6 +6,8 @@ export const gestureVariants={
     guard:{brace:'Firm stance',roof:'High guard',low:'Kneeling'},
     cleave:{sweep:'Wide sweep',rising:'Rising arc',falling:'Falling arc'},
     quick:{snap:'Short strike',rising:'From the hip',level:'Backhand'},
+    storm:{level:'Vault and brace',rising:'Rising arc',falling:'High arc'},
+    fang:{falling:'Downstroke',rising:'Return cut',level:'Side cut'},
     charge:{drive:'Shoulder first',shoulder:'High stance',low:'Low lunge'},
     deflect:{turn:'Pivot',high:'Lift',low:'Downward'},
     cut:{flick:'Short cut',reverse:'Backhand',low:'Crouched'},

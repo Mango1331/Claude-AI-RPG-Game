@@ -4,7 +4,7 @@ import { formatGold } from '../economy.js';
 import { recordWork, vestQuest, custodyPickups } from '../party_rewards.js';
 import { following, partyDecision, bindPartyEquipment } from '../party.js';
 import { campInspection, campObjects, vacantSite, atObserver, visibleSupply, uncoveredSupply } from './camp.js';
-import { encounterHumanLevel } from '../npcgen.js';
+import { encounterHumanLevel, roadHumanWindow } from '../npcgen.js';
 import { floorRefusal } from './dungeon.js';
 import { placeParent, placeIdentity, placeKey, localKind, holderOf as placeHolder, narratedInside, placeBoundHome } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
@@ -1506,7 +1506,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const e = s.entities[id];
                 const template = npcTemplate(content,2,e.template);
                 if (template?.id !== 'bandit' && !(d.threat && template?.training === 'trained')) continue;
-                const level = encounterHumanLevel(template,area?.encounter_levels,`${s.rng.seed}|${s.scene.at}|${id}`);
+                const level = encounterHumanLevel(template,roadHumanWindow(content,area?.encounter_levels,pulse.encounter?.land),`${s.rng.seed}|${s.scene.at}|${id}`);
                 if (!e.level && level) emit({t:'entity.updated',d:{id,set:{level}}});
             }
         }

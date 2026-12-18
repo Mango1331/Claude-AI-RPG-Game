@@ -43,6 +43,9 @@ export function partsFor(fx,element,scale=1) {
     switch(fx){
         case 'flame':return {...parts,...shot,...fire,charge:'forge',core:'lance',trail:'flame',path:'straight',impact:'jet'};
         case 'spark':return {...parts,charge:'gather',core:'spark',trail:'braid',path:'straight',impact:'pin',particles:'sparks'};
+        case 'stone':return {...parts,...shot,...heads.earth,trail:'smoke'};
+        case 'storm':return {...parts,...flash,steel:'prism',echo:'prisms'};
+        case 'fang':return {...parts,...flash,steel:'quill'};
         case 'bolt':return {...parts,...shot,...material};
         case 'wave': {
             // One fading seam across the band, with a brief upstroke per hit.

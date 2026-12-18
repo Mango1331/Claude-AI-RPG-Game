@@ -4,6 +4,12 @@ export default {
     id: 'hunt',
     weight: 3,
     offers(w) {
-        return w.populations().map((p) => w.hunt(p));
+        return w.populations().map(p => {
+            const job = w.hunt(p), board = w.content.rules.fe?.board;
+            // Relative weights inside the one hunt family. No level-one quota on later boards.
+            if (board?.entry && p.levels[1] <= 7 && p.group[1] >= 4) job.weight = 0.6;
+            if (board?.danger && p.group[0] > 1) job.weight = 1.5;
+            return job;
+        });
     },
 };

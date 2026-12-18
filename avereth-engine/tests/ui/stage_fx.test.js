@@ -93,9 +93,9 @@ test('The shield only flares on absorption. A fully stopped hit does not emit a 
 test('Starter casts, movement, weapon beats and defense draw distinct repeatable frames at the receipt clock', () => {
     const signatures = new Set();
     for (const [cls,skills] of Object.entries({
-        warrior:'basic_attack heavy_slash guard cleave quick_slash charge deflect',
-        mage:'basic_attack arcane_bolt arcane_ward flame_lance arcane_wave blink focused_ward',
-        rogue:'basic_attack razor_cut piercing_thrust long_lunge evasive_step fan_of_blades guarded_cut',
+        warrior:'basic_attack heavy_slash guard cleave quick_slash charge deflect stormstep',
+        mage:'basic_attack arcane_bolt arcane_ward flame_lance arcane_wave blink focused_ward thunderstone',
+        rogue:'basic_attack razor_cut piercing_thrust long_lunge evasive_step fan_of_blades guarded_cut twin_fang',
         weapon:'bow_shot unarmed_blow strike',
     })) for (const skill of skills.split(' ')) {
         const self = ['guard','deflect','arcane_ward','focused_ward','blink','evasive_step'].includes(skill);

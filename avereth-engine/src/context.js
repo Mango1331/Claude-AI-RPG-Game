@@ -44,7 +44,7 @@ import { paidHere, ammoStacks, offerLocationWhy, leftText } from './v4/trade.js'
 import { counterOffers } from './trade_input.js';
 import { tradeOf } from './v4/counter.js';
 import { settlementLife, gearTradeTurn, characterOccasion, characterLine, arrivalChain } from './v4/settlement.js';
-import { profileOf, sourceText, gearText, gearMarketText } from './v4/items.js';
+import { profileOf, sourceText, gearText, gearMarketText, restoreText } from './v4/items.js';
 import { DEFAULT_FLEX_BUDGET, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
 import { sectionExits } from './v4/sections.js';
 import { travelTargetLines } from './v4/movement.js';
@@ -143,7 +143,7 @@ export function pcLine(state, content, { combat = !!state.encounter, items = tru
     const arrowStacks = ammoStacks(state, content, 'pc').filter((x) => x.item === 'standard_arrow');
     const arrows = arrowStacks.length ? (s.inventory.standard_arrow || 0) + arrowStacks.reduce((n, x) => n + x.units, 0) : s.inventory.standard_arrow;
     // Patch 9C-2b: a Skill Stone or a manual says what it holds or teaches (learning from it is the engine's)
-    const inv = Object.entries(s.inventory).filter(([k]) => k !== 'standard_arrow' && !arrowStacks.some((x) => x.id === k)).map(([k, q]) => { const src = sourceText(profileOf(content, state.objects?.[k])); return `${itemLabel(state, content, k)}${q > 1 ? ` ×${q}` : ''}${src ? ` (${src})` : ''}`; });
+    const inv = Object.entries(s.inventory).filter(([k]) => k !== 'standard_arrow' && !arrowStacks.some((x) => x.id === k)).map(([k, q]) => { const p = profileOf(content, state.objects?.[k]), src = sourceText(p) || restoreText(state, content, p); return `${itemLabel(state, content, k)}${q > 1 ? ` ×${q}` : ''}${src ? ` (${src})` : ''}`; });
     const equip = Object.values(s.equipment).map((r) => (typeof r === 'string' ? content.items.get(r)?.name || r : r.name));
     const lines = [
         `${e.name} — Level ${s.level} ${cls}, Power Rank ${dv.rank}${guild ? `, Guild ${guild}` : ''} | HP ${s.hp}/${dv.maxHp} (${conditionLabel(s.hp, dv.maxHp)}) MP ${s.mp}/${dv.maxMp} STA ${s.sta}/${dv.maxSta}${s.free_points ? ` | Free Stat Points ${s.free_points}` : ''}${e.status === 'dead' ? ' | DEAD' : ''}`,
@@ -469,6 +469,8 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
         if (sk?.type_text && ranged && !r.move) parts.push(`${sk.type_text}: from where he stands, no step and no melee blow`);
         const head = `${who}:${before} ${r.skill_name}${r.opening ? ' (AMBUSH Opening Action)' : ''}${r.first_strike ? ' (FIRST STRIKE: opens the fight before the Turn order; no Ambush bonus)' : ''} -> ${name(r.strikes?.[0]?.target || r.target)}`;
         if (r.cost) parts.push(`${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after}`);
+        if (r.actor === 'pc' && r.siphon) parts.push(`drains ${r.siphon} HP`);
+        if (r.actor === 'pc' && r.refund) parts.push(`regains ${r.refund.amount} ${r.refund.resource.toUpperCase()} after the kill`);
         if (r.ammo) parts.push(`${r.ammo.used} arrow${r.ammo.used > 1 ? 's' : ''} fired`);
         // Hotfix c.6.6.18: an offensive item, thrown: its one use is spent, and its burst strikes these and no one else
         if (r.item) parts.push(`${r.item_name || 'the item'} ${r.used_up || 'used up'}; its burst strikes exactly the ${(r.strikes || []).length} below, no one else is hit or burned`);
@@ -476,7 +478,7 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
         const strikes = (r.strikes || []).map((s, i) => {
             const pre = r.strikes.length > 1 ? `strike ${i + 1}: ` : '';
             if (s.hit && !s.hit.success) return `${pre}MISS (hit ${s.hit.chance}%, d100 ${s.hit.roll})`; // pre-V3 record
-            const crit = s.crit?.ambush ? ' (AMBUSH CRITICAL HIT)' : '';
+            const crit = s.crit?.ambush ? ' (AMBUSH CRITICAL HIT)' : s.crit && s.crit_roll ? ' (CRITICAL HIT)' : '';
             const cover = s.cover === 'ignored' ? ', through cover' : s.cover ? ', cover softened it' : '';
             return `${pre}lands${crit}${cover}: ${s.final} damage${s.absorbed ? ` (${s.absorbed} absorbed)` : ''} -> ${name(s.target)} HP ${s.hp_before}->${s.hp_after}${s.defeated ? ' DEFEATED (dead)' : ''}`;
         });
@@ -484,7 +486,7 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
     }
     if (r.kind === 'skill') return `${who}: ${r.skill_name} [${r.cost ? `${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after}` : 'no cost'}]: ${r.effects.join('; ')}`;
     // Patch 7.2: a restorative drunk as his main action of the Turn: exactly this much, nothing else
-    if (r.kind === 'item' && r.restore) return `${who}: ${r.step ? `moves (${r.step}), then ` : ''}drinks ${r.item_name} (his main action this Turn; ${r.used_up || 'used up'}): ${r.restore.resource.toUpperCase()} ${r.restore.before}->${r.restore.after} (+${r.restore.amount}${r.restore.amount < r.restore.of ? `, the rest lost at his maximum ${r.restore.max}` : ''}); no other effect`;
+    if (r.kind === 'item' && r.restore) return `${who}: ${r.step ? `moves (${r.step}), then ` : ''}drinks ${r.item_name} (his ${r.phase_slot === 'minor' || r.secondary ? 'secondary' : 'main'} action this Turn; ${r.used_up || 'used up'}): ${r.restore.resource.toUpperCase()} ${r.restore.before}->${r.restore.after} (+${r.restore.amount}${r.restore.amount < r.restore.of ? `, the rest lost at his maximum ${r.restore.max}` : ''}); no other effect`;
     if (r.kind === 'move' || r.kind === 'flee') return `${who}: ${r.kind === 'flee' ? 'flees' : `moves ${r.dir}`} (${r.change || ''})${r.escaped ? ' — ESCAPED' : ''}${r.why ? ` — ${r.why}` : ''}`;
     // .282 K9 (S2): a sprint is two steps and the whole turn (no attack, no flight)
     if (r.kind === 'sprint') return `${who}: sprints ${r.dir}, two steps, the whole turn (${r.change || ''})${r.why ? ` — ${r.why}` : ''}`;
@@ -1035,7 +1037,8 @@ function tradeHere(state, content, focus = [], counter = []) {
         for (const l of o.lines || []) {
             const price = leftText(state, o, l);
             if (!price) continue; // nothing of it is left on offer here
-            const kind = l.kind === 'service' ? '' : `: ${gearText(l.profile) || sourceText(l.profile) || 'ordinary merchandise'}`;
+            const dose = content.rules.fe?.economy?.healPct && restoreText(state, content, l.profile);
+            const kind = l.kind === 'service' ? '' : `: ${gearText(l.profile) || sourceText(l.profile) || (dose ? dose + ' per use' : 'ordinary merchandise')}`;
             const shown = l.object && state.objects?.[l.object] ? ', the one shown here' : '';
             rows.push([l.kind === 'service' ? services : goods, `${l.what}${kind} · ${price}${fixed(l, o)}${o.stock === 'manuals' ? ' (Guild stock)' : ''}${shown}${terms(l)}`]);
         }

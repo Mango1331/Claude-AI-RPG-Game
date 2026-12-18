@@ -11,7 +11,7 @@ import { knownHandle, knownRole, visibleHere } from './ui/model/visibility.js';
 import { attackTargetHere, tacticalHere, sideOf, sceneStep, sceneSprint, aimedSide, quarryOf } from './v4/scene_handles.js';
 import { tradeObject, heldUnits } from './v4/trade.js';
 import { statusOf } from './knowledge.js';
-import { restoreOf, restoreEffect, useOf, profileOf, namedSource } from './v4/items.js';
+import { restoreOf, restoreEffect, restoreText, useOf, profileOf, namedSource } from './v4/items.js';
 import { stoneActivation } from './v4/growth.js';
 import { returnStone } from './v4/living.js';
 import { groupJoiners } from './v4/group_combat.js';
@@ -158,7 +158,7 @@ function validatePhase(selection,state,content) {
         selection.steps.some(s => !s || !['attack','skill','move','use','sidestep','flee','surrender'].includes(s.kind) || s.approach))
         return refusal('Invalid combination');
     const target = selection.steps.find(a => a.kind === 'attack' || a.kind === 'use' && a.target)?.target;
-    const steps=selection.steps.map(s=>s.kind==='use' ? {kind:'attack',target:s.target,item:s.object,skill:itemEffectOf(content,tradeObject(state,content,s.object))?.id} : s);
+    const steps=selection.steps.map(s=>s.kind==='use' && (!content.rules?.fe?.belt || s.target) ? {kind:'attack',target:s.target,item:s.object,skill:itemEffectOf(content,tradeObject(state,content,s.object))?.id} : s);
     const enc = target ? previewEncounter(state,content,target,{...steps.find(s=>s?.kind==='attack'),phase:steps}) : state.encounter;
     // N10 B / N5 B (HUD matrix, ENT-421/426): before a fight his step closer and then an attack on one unaware of him is
     // the concealed approach, as in free text (src/v4/planner.js mapPlan): one opening action, the step inside the strike
@@ -198,6 +198,7 @@ function validatePhase(selection,state,content) {
     }
     const lead = phase.find(a => a.kind === 'attack') || phase.find(a => combatSlot(a,content,state) === 'major') || phase[0];
     const attack = checked.records.find(r => r.kind === 'attack');
+    const restore = checked.records.find(r => r.kind === 'item')?.restore;
     // .280 (Fable F17, FV4, ENT-308): a band he chose is his choice and is kept (no silent turn to another band); a foe he
     // chose stays his target when it moves before his own turn (the attack is checked again there and must be legal)
     const aimed=selection.steps.findIndex(step=>step.kind==='attack' && step.band);
@@ -208,7 +209,7 @@ function validatePhase(selection,state,content) {
     return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack?.targets.filter(id=>visibleToPc(state,id)), band:attack?.area_band??attack?.band, area_band:attack?.area_band, paths:checked.records.flatMap((r,i)=>{
         const m=r.move||r;
         return Number.isFinite(m.from)?[{from:m.from,to:m.to,...m.via!=null?{via:m.via}:{},when:i>checked.records.indexOf(attack) && attack?'after':'before'}]:[];
-    }), costs:checked.records.filter(r=>r.cost).map(r=>r.cost),...firstUp(state,enc)}};
+    }), ...(restore ? {restore} : {}), costs:checked.records.filter(r=>r.cost).map(r=>r.cost),...firstUp(state,enc)}};
 }
 
 /**
@@ -516,6 +517,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
     }
     if(s.kind==='skill' && s.dir && !['closer','away'].includes(s.dir))return refusal('Invalid direction');
     if(s.kind==='skill' && s.target && !attackTargetHere(state,s.target))return refusal('Skill target absent or inactive');
+    let preview={legal:true};
     if(s.kind==='use') {
         object=tradeObject(state,content,s.object);
         if(!object || object.holder?.entity!=='pc' || object.qty===0)return refusal('You are not carrying that item');
@@ -529,13 +531,13 @@ export function validateActionSelection(selection,state,content,{ordered = false
             const sh=state.entities.pc.sheet,d=deriveCharacter(sh,content);
             const r=restoreEffect(content,restore,{level:sh.level,current:{hp:sh.hp,mp:sh.mp,sta:sh.sta},max:{hp:d.maxHp,mp:d.maxMp,sta:d.maxSta}});
             if(r.refused)return refusal(r.refused);
+            preview.restore=r;
         }
         if(enc && !restore && !itemAttack)return refusal('You cannot use this during combat');
         if(!restore && !itemAttack && !back && !stone && !['tool','equipment','food','consumable'].includes(useOf(content,object)) && profileOf(content,object)?.kind!=='skill_source')
             return refusal('Describe how to use this in chat');
     }
     const mapped=lowerActionSelection(s,state,content);
-    let preview={legal:true};
     if(enc && mapped.route==='v3' && !ordered) {
         // Virtual inventory objects are resolved through the same catalog resolver used by .200.
         const at=object && !state.objects[object.id] ? {...state,objects:{...state.objects,[object.id]:object}} : state;
@@ -626,7 +628,8 @@ export function availableActions(state,content) {
         if(!attack && !restore && (state.encounter || !returnStone(state,content,o) && !stoneActivation(state,content,o)))continue;
         // .281 (ENT-345, R7): before he uses it, the option says that a Return Stone carries only him
         const behind=!state.encounter && returnStone(state,content,o)?.behind || [];
-        actions.push({key:`use:${o.id}`,kind:'use',object:o.id,label:behind.length?`${o.name} (${stoneAloneText(state,content,behind)})`:o.name,needsTarget:!!attack});
+        const hint=behind.length?stoneAloneText(state,content,behind):restore && '+'+restoreText(state,content,restore);
+        actions.push({key:`use:${o.id}`,kind:'use',object:o.id,label:hint?`${o.name} (${hint})`:o.name,needsTarget:!!attack});
     }
     return {actions,targets,tactical,approach};
 }

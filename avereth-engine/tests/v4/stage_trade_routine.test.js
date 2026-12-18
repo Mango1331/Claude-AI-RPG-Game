@@ -4,15 +4,18 @@ import { foldChat, rec, inputRecordError } from '../../src/host.js';
 import { actionPrefix, validateActionSelection } from '../../src/action_input.js';
 import { tradeDraft, counterOffers, saleStock, localOffers } from '../../src/trade_input.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction, onSwipedV4, refreshRevisionDisplay, campaignStart } from '../../src/v4/runtime.js';
-import { previewCommand } from '../../src/v4/commands.js';
+import { previewCommand, previewOnCopy } from '../../src/v4/commands.js';
 import { fitting } from '../../src/ui/stage/counter-fit.js';
 import { gearOfferProfile, gearRetailPrice, itemProfile, valueOf } from '../../src/v4/items.js';
 import { heldAmmo } from '../../src/v4/trade.js';
-import { shopChat, exampleChat, party } from './counter_fixture.js';
+import { shopChat, exampleChat, party, expectedCounterPrices } from './counter_fixture.js';
 import { loadProductContent } from '../helpers.js';
 import { ENGINE_VERSION } from '../../src/util.js';
 
 const content = await loadProductContent();
+const {armor,potions:[hp,mp,sta],F:[,,fine]}=expectedCounterPrices(content);
+// Keep the original balances after a complete basket even when retail prices change.
+const armorPurse=armor.reduce((s,n)=>s+n,116), potionPurse=5*(hp+mp+sta)+85;
 const reload = chat => JSON.parse(JSON.stringify(chat));
 function fold(chat) {
     const {state,errors} = foldChat(reload(chat));
@@ -41,17 +44,18 @@ async function run(chat, action, open=false) {
 }
 const bookings = events => events.filter(e=>e.t==='transaction.completed').length;
 test('Counter · a single paid basket survives reload. Rest and stock persist across repeats', async()=>{
-    const chat = shopChat(content);
+    const chat = shopChat(content,'alchemist',potionPurse);
     const before = fold(chat);
     const a = input(chat,[2,3]);
     const {result,events,state} = await run(chat,a);
     assert.equal(result.action,'panels');
-    assert.match(result.panels[0],/TRADE.*\nPurchased.*2 × Healing Potion.*3 × Mana Potion.*\n−108 Gold/);
+    const firstCost=2*hp+3*mp;
+    assert.match(result.panels[0],new RegExp('TRADE.*\nPurchased.*2 × Healing Potion.*3 × Mana Potion.*\n−'+firstCost+' Gold'));
     assert.equal(bookings(events),1);
     assert.equal(events.filter(e=>e.t==='turn.begun').length,1);
     assert.equal(events.filter(e=>e.t==='pulse.rolled').length,1);
-    assert.equal(coin(state),272);
-    assert.equal(coin(before),380);
+    assert.equal(coin(state),potionPurse-firstCost);
+    assert.equal(coin(before),potionPurse);
     assert.deepEqual(Object.values(state.objects).filter(o=>o.source?.how==='bought').map(o=>o.qty),[2,3]);
     assert.deepEqual(offers(state)[0].lines.map(l=>l.sold || 0),[2,3,0]);
     assert.equal(order(state,offers(state)[0],[{id:'hp',units:4}]).ok,false);
@@ -167,7 +171,7 @@ test('Counter · open PULSE retains one booking through narrated answer and extr
     processReplyAny(chat,i,rules);
     await runExtraction(chat,i,rules,async()=>'{"type":"nothing"}');
     assert.equal(rec(chat[i]).extraction.status,'applied');
-    assert.equal(coin(fold(chat)),240);
+    assert.equal(coin(fold(chat)),380-fine);
     const classic=shopChat(content,'staffmaker'),a=input(classic,[1]);
     delete a.tradeRoutine;
     a.text+=' Thank you.';
@@ -179,7 +183,7 @@ test('Counter · identical new intent respects the PULSE repeat guard. Post-book
     chat.at(-1).is_system=true;
     const second=await run(chat,input(chat,[1]));
     assert.equal(second.result.action,'panels');
-    assert.equal(coin(second.state),332);
+    assert.equal(coin(second.state),380-2*hp);
     const m=chat.at(-1);
     m.mes+=' edit';
     assert.equal(inputRecordError(m,chat.length-1).type,'action.input_changed');
@@ -187,14 +191,15 @@ test('Counter · identical new intent respects the PULSE repeat guard. Post-book
     assert.equal(bookings(rec(m).events),1);
 });
 
-test('Counter · ordinary buyback of loose stock at half the paid price',async()=>{
-    for (const [role,paid] of [['staffmaker',140],['armorer',72],['blacksmith',140],['alchemist',24]]) {
+test('Counter · ordinary buyback of loose stock at half the lower of paid price and guide',async()=>{
+    for (const [role,paid,guide] of [['staffmaker',fine,140],['armorer',armor[0],72],['blacksmith',fine,140],['alchemist',hp,24]]) {
+        const bidGold=Math.floor(Math.min(paid,guide)/2);
         const chat=shopChat(content,role);
         const first=await run(chat,input(chat,[1]));
         chat.at(-1).is_system=true;
         const s=first.state;
         const bid=offers(s).find(o=>o.bid);
-        assert.equal(bid.price_gold,paid/2);
+        assert.equal(bid.price_gold,bidGold);
         const obj=s.objects[bid.lines[0].object];
         assert.equal(obj.source.paid_each,paid);
         const alt=structuredClone(s);
@@ -203,7 +208,7 @@ test('Counter · ordinary buyback of loose stock at half the paid price',async()
         assert.equal(offers(alt).some(o=>o.bid),false);
         const second=await run(chat,input(chat,[1],bid));
         assert.equal(second.result.action,'panels');
-        assert.equal(coin(second.state),380-paid/2);
+        assert.equal(coin(second.state),380-paid+bidGold);
         assert.equal(second.state.objects[obj.id].holder.entity,party);
         assert.equal(offers(second.state).some(o=>o.bid),false);
     }
@@ -230,7 +235,7 @@ test('Counter II · all ranks share a basket. One turn, one pulse, all original 
     const chat=exampleChat(content,'ranks');
     const chosen=offers(fold(chat)).filter(o=>o.lines[0].profile.quality==='fine');
     const a=multiple(chat,chosen);
-    assert.deepEqual(a.selection.terms.map(t=>t.gold),[140,350,420,702,1056,1482,1980]);
+    assert.deepEqual(a.selection.terms.map(t=>t.gold),[fine,350,420,702,1056,1482,1980]);
     const {state,result,events}=await run(chat,a);
     assert.equal(result.action,'panels');
     assert.equal(coin(state),10000-a.selection.total_gold);
@@ -299,7 +304,8 @@ test('Counter II · 7 stacks of ranked loot, rounding at 1/2/5 gold and large lo
 // ein erfasstes Erzähllos (Pfeile, Rationen, Fackeln: bis Stufe 2 ohne Preisregel) liefert nie nach, auch nicht nach einem Tag
 test('Counter II · ample: a sold-out shelf lot stands again at once; a captured lot never restocks, not after a day either', async()=>{
     for (const key of ['road','alchemist']) {
-        const chat=exampleChat(content,key), first=offers(fold(chat))[0];
+        const chat=key==='alchemist'?shopChat(content,key,potionPurse):exampleChat(content,key);
+        const first=offers(fold(chat))[0];
         const {state}=await run(chat,input(chat,first.lines.map(l=>l.qty)));
         const left=offers(state).filter(o=>!o.bid);
         if (key==='road') {
@@ -316,7 +322,7 @@ test('Counter II · ample: a sold-out shelf lot stands again at once; a captured
         assert.deepEqual(offers(fold(reload(chat))).filter(o=>!o.bid),offers(fold(chat)).filter(o=>!o.bid));
     }
 });
-test('Counter II · city master, village, site tags and organic merchant. No level scaling',()=>{
+test('Counter II · city master, village, site tags and organic merchant. Stable prices across rank access',()=>{
     const state=fold(shopChat(content,'master smith'));
     const place=state.places[state.scene.at];
     place.parent='town';
@@ -325,11 +331,18 @@ test('Counter II · city master, village, site tags and organic merchant. No lev
     state.entities.pc.sheet.level=99;
     assert.deepEqual(ranks(),['F','F','F']);
     town.sub='city';
-    assert.deepEqual(ranks(),['F','F','F','E']);
+    const e=content.rules.fe?.economy, patterns=e?.market && content.rules.fe?.combat;
+    const expected=rank=>patterns?['F','F','F',rank,'F','F']:['F','F','F',rank];
+    const expanded=e?.market?['F','F','F','E','E','F','F','E','E','E','E']:expected('E');
+    assert.deepEqual(ranks(),e?.keepE?expanded:expected('E'));
+    state.entities.pc.sheet.level=15;
+    assert.deepEqual(ranks(),expanded);
+    const cityStock=offers(state);
     state.entities.pc.sheet.level=1;
-    assert.deepEqual(ranks(),['F','F','F','E']);
+    assert.deepEqual(ranks(),expected('E'));
+    assert.deepEqual(offers(state),cityStock.filter(o=>o.lines[0].profile.rank==='F'||o.id.includes('.special.')));
     place.tags=['trade-rank:D'];
-    assert.deepEqual(ranks(),['F','F','F','D']);
+    assert.deepEqual(ranks(),expected('D'));
     const buyer=fold(shopChat(content,'merchant dealing in monster parts'));
     buyer.places[buyer.scene.at].name="Hunter's Exchange";
     assert.equal(offers(buyer)[0].bid,true);
@@ -355,9 +368,9 @@ test('Counter II · services, treatment, qualified lesson and stone purchase hav
     assert.equal(offers(s).filter(o=>!o.stock).length,1);
 });
 test('Counter II · stale second price, injected terms, insufficient funds and open PULSE',async()=>{
-    const chat=shopChat(content,'armorer'),a=multiple(chat);
+    const chat=shopChat(content,'armorer',armorPurse),a=multiple(chat);
     const s=fold(chat);
-    s.entities.pc.sheet.gold=150;
+    s.entities.pc.sheet.gold=a.selection.total_gold-1;
     assert.equal(validateActionSelection(a.selection,s,content).ok,false);
     const tampered=reload(a);
     tampered.selection.basket[1].total_gold=1;
@@ -388,7 +401,7 @@ test('Counter II · two real bids sell together. Expiry of the second rolls back
     }
 });
 test('Counter II · re-generation and prior reply swipe restore exactly one combined booking', async()=>{
-    const chat=shopChat(content,'armorer'), i=chat.length-1, m=chat[i];
+    const chat=shopChat(content,'armorer',armorPurse), i=chat.length-1, m=chat[i];
     // GK305-01: the revision hooks leave a pre-.305 campaign untouched; the shop fixture (start build .218, otherwise the
     // current protocol) plays here as a campaign of this build, like the history fixture in history_storage.test.js
     campaignStart(chat).engine_version=ENGINE_VERSION;
@@ -434,5 +447,41 @@ test('Counter II · organic traders disclose the specialty at the place. Whole f
         assert.equal(coin(state),398);
         offer.terms='conditional';
         assert.deepEqual(offers(fold(chat)),[]);
+    }
+});
+test('Counter II · E admission preserves the same settled stock across master and regular quotes',()=>{
+    for (const firstMaster of [true,false]) {
+        const s=fold(shopChat(content,firstMaster?'master smith':'blacksmith',5000));
+        s.places[s.scene.at].parent='town';
+        s.places.town={id:'town',kind:'settlement',sub:'city'};
+        s.entities.pc.sheet.level=firstMaster?14:15;
+        const fine=()=>offers(s).filter(o=>!o.bid && o.lines[0].profile?.rank==='E' && o.lines[0].profile?.quality==='fine');
+        if (!content.rules.fe?.economy?.market && !firstMaster) {
+            assert.deepEqual(fine(),[]);
+            continue;
+        }
+        const [o]=fine();
+        assert.equal(fine().length,1);
+        assert.equal(o.id.includes('.special.'),firstMaster);
+        const line=o.lines[0];
+        const d=order(s,o,[{id:line.id,units:1}]);
+        assert(d.ok,d.reason);
+        const v=validateActionSelection({id:'s',...d.selection},s,content);
+        assert(v.ok,v.reason);
+        const trade=previewOnCopy(s,content,v.mapped.commands[0]);
+        assert.equal(trade.status,'resolved');
+        assert.equal(bookings(trade.events),1);
+        assert.equal(coin(s),5000-line.price_gold);
+        if (content.rules.fe?.economy?.keepE) {
+            s.entities.pc.sheet.level=15;
+            assert.deepEqual(fine(),[],'no second listing at the same merchant after rank admission');
+            s.entities.pc.sheet.level=30;
+            s.facts['f.counter'].o=firstMaster?'blacksmith':'master smith';
+            const loaded=reload(s);
+            assert.deepEqual(fine(),[],'no second listing under a different counter id');
+            assert.deepEqual(offers(loaded),offers(s));
+            assert(offers(s).some(x=>x.lines[0].profile?.rank==='E'&&x.lines[0].profile?.quality==='superior'));
+            assert.equal(coin(loaded),5000-line.price_gold);
+        }
     }
 });

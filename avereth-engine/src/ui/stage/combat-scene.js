@@ -174,7 +174,7 @@ export function createScene(host,api,result,score,variant) {
         if(b.recipe.impact)api.sfx?.(b.recipe.impact);
         const {e}=b;
         if(from) {
-            for(const change of [e.cost,e.restore]) {
+            for(const change of [e.cost,e.restore,...(e.recovery || [])]) {
                 const pool=from.pools[change?.resource];
                 if(pool && Number.isFinite(change.after))pool.value=change.after;
             }
@@ -194,7 +194,7 @@ export function createScene(host,api,result,score,variant) {
                 from?.type==='skeleton' && !from.f.weapon && b.recipe.fx==='strike' ? {variant:b.recipe.variant || 'rake'}:undefined);
             if(h.critical){
                 a.number.dataset.critical='true';
-                add(a.number,'small','ac-block','Critical · Ambush');
+                add(a.number,'small','ac-block',h.regularCritical?'Critical':'Critical · Ambush');
             }
         }
     }

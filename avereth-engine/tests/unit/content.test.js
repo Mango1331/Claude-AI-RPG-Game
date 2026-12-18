@@ -110,7 +110,7 @@ test('skill numbers equal their verbatim source text (no transcription drift)', 
 
 // N10-03 (ENT-445): until N9 "no PER damage scaling" (Combat V3); now PER scales exactly the two aimed attacks the user
 // named, each within its former coefficient (Piercing Thrust AGI 1.75 → 0.75 + PER 1.00, Bow Shot AGI 1.25 → 0.50 + PER 0.75)
-test('Combat V3 content: no Hit or Crit value anywhere, PER scales only Piercing Thrust and Bow Shot (N10-03), defensive Skills reduce damage', async () => {
+test('No Hit roll fields, only the specified attacks scale raw power from PER, defensive Skills reduce damage', async () => {
     const c = await loadContent();
     const perSkills = [];
     for (const s of c.skills.values()) {
@@ -131,8 +131,68 @@ test('Combat V3 content: no Hit or Crit value anywhere, PER scales only Piercing
     assert.doesNotMatch(c.monsters.fauna_text, /Base Hit|Hit1|Hit ±|\/ Hit \/|\| Hit \|/);
     // the old Hit/Crit formulas with PER stay gone; N10-02's Initiative names PER × 0.5 and is no Hit formula
     for (const r of c.rulesText.values()) assert.doesNotMatch(r.text.replaceAll('floor(AGI + PER × 0.5)', ''), /PER\s*[×x*]\s*0\.5|PER\s*\/\s*10|floor\(PER|\+25 percentage points Crit|Base Hit Chance/, r.id);
-    assert.deepEqual(perSkills.sort(), ['rogue.piercing_thrust', 'weapon.bow_shot']);
+    const extra = c.rules.fe?.arsenal ? ['rogue.twin_fang'] : [];
+    assert.deepEqual(perSkills.sort(), ['rogue.piercing_thrust', ...extra, 'weapon.bow_shot']);
     const terms = (id) => c.skills.get(id).attack.scaling.map((t) => [t.stat, t.coef]);
     assert.deepEqual(terms('rogue.piercing_thrust'), [['AGI', 0.75], ['PER', 1]]);
     assert.deepEqual(terms('weapon.bow_shot'), [['AGI', 0.5], ['PER', 0.75]]);
+    if (extra.length) {
+        assert.deepEqual(terms('rogue.twin_fang'), [['AGI', 0.5], ['PER', 0.625]]);
+        const fang = c.skills.get('rogue.twin_fang');
+        assert.equal(fang.attack.share, 0.5);
+        assert.equal(fang.strikes, 2);
+        assert.match(fang.source_text, /Uses: 50% of ATK per strike/);
+        assert.deepEqual(terms('mage.thunderstone'), [['INT', 1.375], ['WIL', 1]]);
+        assert.deepEqual(terms('warrior.stormstep'), [['STR', 1.125], ['WIL', 0.5]]);
+        assert.equal(c.skills.get('warrior.stormstep').range.extra_band, c.rules.fe.combat.approach !== false);
+    }
+});
+
+test('Active rule retrieval and the three technique cards describe the indexed abilities and crit limits', async () => {
+    const {Game}=await import('../helpers.js');
+    const {rulesTextFor}=await import('../../src/content.js');
+    const {buildContext}=await import('../../src/context.js');
+    const {skillDetails}=await import('../../src/commands.js');
+    const {flatEffectValue}=await import('../../src/skills.js');
+    const c=await loadContent();
+    const fe=c.rules.fe, combat=fe?.combat;
+    const all=rulesTextFor(c,2).map(r=>r.text).join('\n');
+    const g=new Game(c);
+    g.turn('Warrior');
+    g.turn(fe?.arsenal ? 'Storm Step + Heavy Slash' : 'Guard + Heavy Slash');
+    const query=buildContext(g.state,c,{systemQuery:'How does a regular critical hit and the Ambush Crit roll work?'}).text;
+    if(combat && combat.crit!==false){
+        for(const text of [all,query]){
+            assert.doesNotMatch(text,/no Crit roll|no Hit or Crit roll|roll no Hit and no Crit|Critical Hit happens only/i);
+            assert.ok(text.includes((combat.cap ?? 45)+'%'));
+            assert.ok(text.includes('×'+(combat.maxMult ?? 2.4)));
+        }
+        const heavy=skillDetails(g.state,c,'Heavy Slash');
+        assert.equal(heavy.includes('combined ×'),combat.ambushRoll!==false);
+    }else assert.match(all,/There is no Crit Chance and no Crit roll/);
+    if(!fe?.arsenal){
+        assert.match(all,/pool of six/);
+        return;
+    }
+    assert.doesNotMatch(all,/pool of six|six exact starter Skills/);
+    for(const [cls,choice,id] of [
+        ['Warrior','Storm Step + Guard','warrior.stormstep'],
+        ['Rogue','Twin Fang + Evasive Step','rogue.twin_fang'],
+        ['Mage','Thunderstone + Flame Lance','mage.thunderstone'],
+    ]){
+        const game=new Game(c);
+        game.turn(cls);
+        game.turn(choice);
+        const sk=c.skills.get(id);
+        const card=skillDetails(game.state,c,sk.name);
+        assert.ok(card.includes('Cost: '+sk.cost.amount+' '+sk.cost.resource.toUpperCase()));
+        assert.ok(card.includes('Base Power '+sk.attack.base+' |'));
+        for(const term of sk.attack.scaling)assert.ok(card.includes(term.stat+' ×'+term.coef));
+        assert.ok(all.includes(sk.source_text));
+        if(id==='warrior.stormstep'){
+            game.state.entities.pc.sheet.skills[id].prof=5;
+            const expected=flatEffectValue(c,fe.arsenal.ward ?? 8,5);
+            assert.ok(skillDetails(game.state,c,sk.name).includes('Current effect: MDEF +'+expected+' after the attack'));
+        }
+    }
 });

@@ -77,8 +77,15 @@ test('Handel 1.3: speaking with a shopkeeper, the narrator reads her counter: sh
     const { buildContext } = await import('../../src/context.js');
     const chat = shopChat(content);
     const s = foldChat(chat).state;
+    const { offerCard } = await import('../../src/v4/items.js');
+    const { counterOffers } = await import('../../src/trade_input.js');
+    const offer=counterOffers(s,content,party)[0];
+    const card=offerCard(s,content,offer);
+    assert.match(card[0], /Healing Potion · 5 for 120 gold · 13 HP/);
+    assert.match(card[1], /25 MP/);
+    assert.match(card[2], /30 STA/);
     const shelf = section(buildContext(s, content, { input: 'What do you have for healing, and what does each cost?' }).text, 'TRADE HERE NOW');
-    assert.match(shelf, /RECORDED GOODS: Healing Potion: ordinary merchandise · 5 for \d+ gold \(engine price, fixed\).* — offered by Maren \[npc\.counter\]/);
+    assert.match(shelf, /RECORDED GOODS: Healing Potion: 13 HP per use · 5 for \d+ gold \(engine price, fixed\).* — offered by Maren \[npc\.counter\]/);
     const at = s.scene.at;
     rec(chat.at(-1)).events.push({ t: 'entity.created', d: { entity: { id: 'npc.buyer', name: 'Brann', kind: 'npc', status: 'alive', descriptors: ['merchant'], location: 'loc.ashbridge', at, template: 'commoner' } } },
         { t: 'scene.entered', d: { id: 'npc.buyer', band: 'SHORT' } },

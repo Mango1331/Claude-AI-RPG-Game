@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadProductContent, scriptedDice} from '../helpers.js';
-import {shopChat,party} from './counter_fixture.js';
+import {shopChat,party,expectedCounterPrices} from './counter_fixture.js';
 import {foldChat} from '../../src/host.js';
 import {applyEvent,fold} from '../../src/state.js';
 import {gearRoll, floorKey, mintGear, indexGear} from '../../src/gear.js';
@@ -28,16 +28,21 @@ const store=(s,p,id='obj.gear')=>{
 };
 const wear=(s,p)=>{sheet(s).equipment[p.slot]=wornPiece(p,{id:p.piece_id,name:p.title});};
 
-test('Gear · quality boundaries, stable profiles, neutral prices, invalid content and closed higher ranks',()=>{
+test('Gear · quality boundaries, stable profiles, active prices, invalid content and closed higher ranks',()=>{
     const s=fresh();
-    assert.equal(c.equipment.definitions.size,14);
-    for(const rank of ['F','E']) for(const quality of ['crude','common','fine','superior','exceptional']) {
+    const quotes=expectedCounterPrices(c);
+    const patterns=c.rules.fe?.economy?.market && c.rules.fe?.combat ? ['fe_echo','fe_hammer','fe_needle','fe_thorn'] : [];
+    assert.deepEqual([...c.equipment.patterns.keys()].sort(),patterns);
+    assert.equal(c.equipment.definitions.size,14+patterns.length);
+    for(const rank of ['F','E']) for(const [i,quality] of ['crude','common','fine','superior','exceptional'].entries()) {
         const p=basic('sword',quality,rank),ctx={kind:'test',key:quality,label:'Market'};
         const x=mintGear(c,s,p,ctx);
         assert.equal(x.effects.length,Number(quality==='exceptional'||quality==='superior'&&gearRoll(s.rng?.seed,'test',quality,'gear.presence.v1')<.25));
         assert.deepEqual(mintGear(c,s,p,ctx),x);
         assert.equal(mintGear(c,s,x,{...ctx,key:'another'}),x);
-        assert.equal(priceOf(c,p),priceOf(c,x));
+        assert.equal(priceOf(c,p),quotes[rank][i]);
+        assert.deepEqual(x.effects.map(e=>e.id),quality==='exceptional'?['ambush_v1']:[]);
+        assert.equal(priceOf(c,x),quality==='exceptional'?quotes.ambush[rank==='F'?0:1]:quotes[rank][i]);
     }
     const p=basic('sword','exceptional','D');
     assert.equal(mintGear(c,s,p,{}),p);

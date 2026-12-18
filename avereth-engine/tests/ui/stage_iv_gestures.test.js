@@ -12,7 +12,7 @@ import {Dice} from '../../src/rng.js';
 const content=await loadProductContent();
 const examples=duels(content);
 const moves=(action,variant,peak=.5)=>{
-    const rogue=['cut','razor','thrust','lunge','fan','guarded','dodge'].includes(action);
+    const rogue=['fang','cut','razor','thrust','lunge','fan','guarded','dodge'].includes(action);
     const mage=action==='hit'||action==='sidestep';
     const [type,weapon]=mage?['mage','staff']:rogue?['rogue','knife']:action==='strike'?['skeleton','']:['warrior','sword'];
     return poses(type,action,weapon,{variant,peak});
@@ -32,9 +32,15 @@ function foot(p,front){
     return {x:p.x+(front?9:-10)-42*(sin(u)+sin(v)),y:p.y+42*(cos(u)+cos(v))};
 }
 
-test('IV | 14 class actions, sidestep and unarmed skeleton have distinct full-body alternatives',()=>{
+test('IV | active martial class actions, sidestep and unarmed skeleton have distinct full-body alternatives',()=>{
     const active=examples.filter(e=>['Warrior','Rogue'].includes(e.group));
-    assert.equal(active.length,14);
+    const expected=content.rules.fe?.arsenal ? 16 : 14;
+    assert.equal(active.length,expected);
+    if(content.rules.fe?.arsenal) {
+        const pose=name=>battleScore(active.find(e=>e.name===name).result).at(-1).recipe.pose;
+        assert.equal(pose('Twin Fang'),'fang');
+        assert.equal(pose('Storm Step'),'storm');
+    }
     const defaults=[];
     for(const action of [...active.map(e=>battleScore(e.result).at(-1).recipe.pose),'strike','sidestep']){
         const names=Object.keys(gestureVariants[action]);
@@ -65,7 +71,7 @@ test('IV | 14 class actions, sidestep and unarmed skeleton have distinct full-bo
         assert.equal(shapes.size,3,action);
         defaults.push([...shapes][0]);
     }
-    assert.equal(new Set(defaults).size,16);
+    assert.equal(new Set(defaults).size,expected+2);
 });
 
 test('IV | Long Lunge plants a longer stance and straightens the arm, with or without a booked step',()=>{

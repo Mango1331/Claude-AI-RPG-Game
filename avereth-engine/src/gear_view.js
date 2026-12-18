@@ -3,7 +3,7 @@
 import { deriveCharacter } from './derived.js';
 import { skillOf } from './content.js';
 import { gearFeature, gearLimits, limitResources } from './gear.js';
-import { passiveTotals, passiveSnapshot, combatPassive, passiveRules, skillCostAmount, costReductionPct } from './passives.js';
+import { STRIKE_LIMITS, passiveTotals, passiveSnapshot, combatPassive, passiveRules, skillCostAmount, costReductionPct } from './passives.js';
 
 export function fittedSheet(sheet,p,patch={}) {
     const item = {...p, ...patch, profile:p};
@@ -26,6 +26,8 @@ function sample(sheet,content,def,skill) {
     const always = passiveTotals(sheet,content);
     const combat = combatPassive(content,actor,()=>c?.kind==='foe_engaged',{skill,opening:c?.kind==='ambush_opening'});
     const x = def.effects[0];
+    if (Object.hasOwn(STRIKE_LIMITS,x.kind)) return combat[x.kind] ?? 0;
+    if (x.kind==='core_stat_bonus') return always.core[x.stat];
     if (x.kind==='resist') return combat.resist[x.damage_type];
     if (x.kind==='max_bonus') return always.max[x.resource];
     return always.stat[x.stat] + combat.stat[x.stat];
@@ -66,10 +68,13 @@ export function compareEffects(state,content,before,next) {
         if (c?.kind === 'skill_in' && !next.skills?.[skill.id]) result.push('Skill not learned');
         const value = sh => sample(sh,content,def,skill);
         const total = value(next), gain = total-value(without);
-        const unit = x.kind === 'resist' ? '%' : '';
+        const unit = {resist:'%',crit_pp:' pp',siphon:'%',refund:' MP/STA'}[x.kind] || '';
+        // The multiplier is stored in hundredths. Keep comparison and capping in integer units.
+        const format = n => x.kind === 'crit_power' ? (n / 100).toFixed(2) : String(n);
+        const cap = STRIKE_LIMITS[x.kind] ?? caps[x.kind];
         const scope = c ? 'When active' : 'Effective';
-        result.push(`${scope} +${gain}${unit} · combined bonus ${value(before)} → ${total}${unit}` +
-            (gain < (x.value ?? x.pct) ? ` · capped at ${caps[x.kind]}${unit}` : ''));
+        result.push(`${scope} +${format(gain)}${unit} · combined bonus ${format(value(before))} → ${format(total)}${unit}` +
+            (gain < (x.value ?? x.pct) ? ` · capped at ${format(cap)}${unit}` : ''));
     }
     const a=passiveTotals(before,content), b=passiveTotals(next,content);
     if (!costSkills.size && !result.length) return result;

@@ -22,7 +22,8 @@
 //   features   id -> an obstacle or hazard of a place (Patch 6, src/v4/features.js)
 //   links      id -> a way between two rooms of a dungeon (Patch 7, src/v4/dungeon.js)
 //   anchors    id -> an anchor of the world or of a Guild contract, made with the first one (.281 Etappe 12, src/v4/anchors.js)
-import { clone, normText, hash32, oneOfKind } from '../util.js';
+import { clone, normText, hash32, oneOfKind, slug } from '../util.js';
+import { atlasPlaces } from './geography.js';
 import { NUMBER_WORDS } from '../economy.js';
 import { applyLivingEvent, clearTarget } from './living.js';
 import { applyAnchorEvent } from './anchors.js';
@@ -1046,8 +1047,24 @@ export function seedPlaces(content, loc, startName, { organic = false } = {}) {
         places.push({ id: l.id, name: l.name, kind: 'settlement', sub: l.kind, parent: l.realm || null, realm: l.realm || null, tags: [], by: 'content' });
         // Arch-Paket 2 (§13.3.4): each settlement's Umland, the area its outlying places hang in; its danger window is
         // the existing rule for settled road, farm and town outskirts (monsters.json level_selection "settled")
-        places.push({ id: umlandId(l.id), name: `${l.name} countryside`, kind: 'region', parent: l.realm || null, realm: l.realm || null, tags: ['open'], by: 'content', umland_of: l.id, danger: 'settled' });
+        const local = content.rules.fe?.board?.entry && content.monsters.f2_starters[l.id];
+        places.push({ id: umlandId(l.id), name: `${l.name} countryside`, kind: 'region', parent: l.realm || null, realm: l.realm || null,
+            tags: ['open'], by: 'content', umland_of: l.id, danger: 'settled', ...(local ? { populations: [clone(local)] } : {}) });
         if (branch.includes(l.kind)) places.push({ id: `${l.id}.guild_hall`, name: HALL_NAME, kind: 'site', parent: l.id, realm: l.realm || null, tags: ['guild_hall'], by: 'engine' });
+    }
+    // Optional wild populations at fixed atlas sites. Unknown until reported or visited;
+    // a road crossing the site already shares the same fauna before the first notice.
+    const habitats = {
+        ...(content.rules.fe?.foes?.habitats ? content.monsters.fe_habitats : {}),
+        ...(content.rules.fe?.board?.danger ? content.monsters.f2_habitats : {}),
+    };
+    for (const [atlas, pop] of Object.entries(habitats)) {
+        const site = atlasPlaces.get(atlas), scene = atlasPlaces.get(site.up);
+        const area = `loc.${slug(scene.name)}`;
+        if (!places.some(p => p.id === area)) places.push({ id: area, name: scene.name, kind: 'region',
+            parent: site.realm, realm: site.realm, atlas: scene.id, by: 'content', tags: [], known: 'unknown' });
+        places.push({ id: `${area}.${slug(site.name)}`, name: site.name, kind: 'wilderness', parent: area, realm: site.realm,
+            atlas, by: 'content', tags: [], known: 'unknown', populations: [clone(pop)] });
     }
     // review of Patch 7: the content's known Dungeons, out in the land near their settlement: explored room by room, and
     // classified by the world from the start (theme, Rank, levels, who holds access), the same place in every telling

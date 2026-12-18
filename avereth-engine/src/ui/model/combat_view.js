@@ -111,7 +111,7 @@ export function preview(state,revision,content,draft) {
     return clone({status:p.approach_only?'approach_only':'legal',reason:p.attack_not_made??null,paths,steps:p.steps||[],
         impact:strike?{x,band:p.area_band??p.band??null,reach:skill?.range?.band??null,targets:p.targets||[],
             reference:strike.target,aim:strike.aim || (strike.band?'band':'target')}:null,
-        bands,options,costs,ahead:p.ahead||[],revision});
+        bands,options,costs,...(p.restore?{restore:p.restore}:{}),ahead:p.ahead||[],revision});
 }
 
 export function resultView(state,revision,{events=[],opened=null,previousRevision,before}={}) {
@@ -155,9 +155,11 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
         walk(r.move || r,'before');
         add(r.kind,{...actor,target:seen(r.target)?r.target??null:null,skill:r.skill??null,skillName:r.skill_name??null,band:r.area_band??r.band??null,
             cost:r.cost??null,ammo:r.ammo??null,restore:r.restore??null,item:r.item??null,used_up:r.used_up??null,
+            ...(r.actor==='pc' && (r.siphon_change || r.refund) ? {recovery:[r.siphon_change,r.refund].filter(Boolean)} : {}),
             escaped:!!r.escaped,opening:!!r.opening});
         for(const hit of r.strikes||[]) if(seen(hit.target)) add('hit',{...actor,target:hit.target,before:hit.hp_before,after:hit.hp_after,
-            damage:hit.final??null,absorbed:hit.absorbed??0,critical:hit.crit?.ambush===true,defeated:!!hit.defeated,dead:!!hit.defeated && deaths.has(hit.target)});
+            damage:hit.final??null,absorbed:hit.absorbed??0,critical:hit.crit?.ambush===true || !!(hit.crit && hit.crit_roll),
+            ...(hit.crit && hit.crit_roll && !hit.crit.ambush ? {regularCritical:true} : {}),defeated:!!hit.defeated,dead:!!hit.defeated && deaths.has(hit.target)});
         walk(r.displacement,'chase');
         walk(r.after_move,'after');
     }
@@ -186,7 +188,7 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
             if(resource!=='hp' && id!=='pc' && !companion){delete pools[resource];continue;}
             for(const e of timeline) {
                 const change=e.kind==='hit' && e.target===id && resource==='hp'?e:
-                    e.actor===id && (e.cost?.resource===resource?e.cost:e.restore?.resource===resource?e.restore:null);
+                    e.actor===id && (e.cost?.resource===resource?e.cost:e.restore?.resource===resource?e.restore:e.recovery?.find(x=>x.resource===resource));
                 if(Number.isFinite(change?.before)){pools[resource].value=change.before;break;}
             }
         }

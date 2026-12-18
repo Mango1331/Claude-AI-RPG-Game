@@ -67,3 +67,19 @@ export function exampleChat(content, key) {
     }
     return chat;
 }
+
+// Independent fixture quotes. A new approved price schedule needs its own expected numbers.
+export function expectedCounterPrices(c) {
+    const e = c.rules.fe?.economy;
+    const potions = {1:[24,20,15], 1.5:[36,30,23], 2:[48,40,30]}[e?.potion ?? 1];
+    if (!potions) throw Error('Review the potion price fixture');
+    const base = {potions, F:[48,80,140,260,480], E:[120,200,350,650,1200]};
+    if (!e?.market) return {...base, armor:[72,88,104], ambush:[480,1200], forge:[140,260,480], doubled:[280,520,960]};
+    const scales = e.gearPrices ?? {};
+    if (!Object.keys(scales).length)
+        return {...base, armor:[94,158,325], ambush:[520,1280], forge:[140,335,555], doubled:[280,670,1110]};
+    if (scales.F===0.9 && scales.E===1.15 && scales.exceptional===1.1 && scales.effect===0.75)
+        return {potions, F:[43,72,126,234,475], E:[138,230,403,748,1518],
+            armor:[84,143,303], ambush:[505,1578], forge:[126,290,531], doubled:[252,581,1063]};
+    throw Error('Review the equipment price fixture');
+}

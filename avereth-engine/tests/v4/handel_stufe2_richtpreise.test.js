@@ -13,9 +13,10 @@ import { buildContext } from '../../src/context.js';
 import { gearOfferProfile, gearRetailPrice, itemProfile, priceOf, tableKey } from '../../src/v4/items.js';
 import { counterOffers } from '../../src/trade_input.js';
 import { campaign, say, walk, outcomeOf } from './patch8_lib.js';
-import { shopChat, party } from './counter_fixture.js';
+import { shopChat, party, expectedCounterPrices } from './counter_fixture.js';
 
 const product = await loadProductContent();
+const {potions:[hp],F:[,,fine],forge:swordPrices,doubled}=expectedCounterPrices(product);
 // the proposal values as the user's review would release them (HF3-A); the shipped file waits for that release
 const content = { ...product, prices: { ...product.prices, approved: true } };
 const coin = (g) => g.state().entities.pc.sheet.gold;
@@ -121,16 +122,18 @@ test('Handel 2: table keys come only from typed data – the service kind, or a 
     assert.equal(priceOf(content, 'goods:torch'), content.prices.goods.torch.gold);
 });
 
-test('Handel 2 / §6: priceOf is the one engine price – neutral factors leave every price as it was; effect, trade and region hooks are data', () => {
+test('Handel 2 / §6: priceOf is the one engine price – neutral factors preserve the active schedule; effect, trade and region hooks are data', () => {
     const gear = gearOfferProfile(content, { base: 'dagger', quality: 'fine' });
     const potion = itemProfile(content, { name: 'Healing Potion' });
-    assert.equal(priceOf(content, gear), gearRetailPrice(content, gear));
-    assert.equal(priceOf(content, potion), potion.value_gold);
+    assert.equal(gearRetailPrice(content,gear),140);
+    assert.equal(potion.value_gold,24);
+    assert.equal(priceOf(content,gear),fine);
+    assert.equal(priceOf(content,potion),hp);
     assert.equal(priceOf(content, { kind: 'attack', power: 3 }), null, 'no engine price: the captured one stands');
     const set = (factors) => ({ ...content, prices: { ...content.prices, factors: { ...content.prices.factors, ...factors } } });
-    assert.equal(priceOf(set({ effects: { [potion.effect]: 0.5 } }), potion), Math.round(potion.value_gold * 1.5), 'effect surcharge (ENT-495/496)');
-    assert.equal(priceOf(set({ trade: { herbs: 2 } }), potion, { trade: 'herbs' }), potion.value_gold * 2);
-    assert.equal(priceOf(set({ trade: { herbs: 2 } }), potion, { trade: 'smith' }), potion.value_gold);
+    assert.equal(priceOf(set({ effects: { [potion.effect]: 0.5 } }), potion), Math.round(hp * 1.5), 'effect surcharge (ENT-495/496)');
+    assert.equal(priceOf(set({ trade: { herbs: 2 } }), potion, { trade: 'herbs' }), hp * 2);
+    assert.equal(priceOf(set({ trade: { herbs: 2 } }), potion, { trade: 'smith' }), hp);
     assert.equal(priceOf(set({ region: { city: 1.5 } }), 'service:meal', { region: 'city' }), Math.round(MEAL * 1.5));
 });
 
@@ -175,9 +178,13 @@ test('GPT-HU-04: with a trade factor the smith\'s F shelf (counter), a captured 
     const { shelf, dagger } = await forge(set);
     assert.ok(shelf.length >= 3, shelf.map((l) => l.what).join(', '));
     for (const l of shelf) assert.equal(l.price_gold, priceOf(set, l.profile, { trade: 'smith' }), l.what);
-    assert.deepEqual(shelf.map((l) => l.price_gold), shelf.map((l) => 2 * priceOf(content, l.profile)), 'the factor applies on the shelf');
+    // The trade factor applies before final rounding. A half-gold tie can differ by one.
+    const swords=lines=>lines.filter(l=>/sword/.test(l.what)).map(l=>l.price_gold).sort((a,b)=>a-b);
+    assert.deepEqual(swords(shelf),doubled);
     assert.equal(dagger.price_gold, priceOf(set, dagger.profile, { trade: 'smith' }), 'and on the captured line');
-    // neutral factors (the shipped data) leave the shelf as it was
     const n = await forge(content);
-    assert.deepEqual(n.shelf.filter((l) => /sword/.test(l.what)).map((l) => l.price_gold).sort((a, b) => a - b), [140, 260, 480]);
+    assert.deepEqual(swords(n.shelf),swordPrices);
+    assert.equal(dagger.price_gold,2*fine);
+    assert.deepEqual(shelf.filter(l=>!/sword/.test(l.what)).map(l=>l.price_gold),
+        n.shelf.filter(l=>!/sword/.test(l.what)).map(l=>2*l.price_gold));
 });

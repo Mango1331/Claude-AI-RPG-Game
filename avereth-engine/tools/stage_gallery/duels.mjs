@@ -86,9 +86,9 @@ export function duels(content) {
     const ruleset=content.start.ruleset;
     for(const c of startClasses(content,ruleset)) {
         const scenes={
-            warrior:['road','quarry','warrens','crypt','forest','quarry','road'],
-            mage:['road','warrens','sanctum','forest','crypt','quarry','sanctum'],
-            rogue:['warrens','road','quarry','forest','warrens','crypt','road']
+            warrior:['road','quarry','warrens','crypt','forest','quarry','road','sanctum'],
+            mage:['road','warrens','sanctum','forest','crypt','quarry','sanctum','quarry'],
+            rogue:['warrens','road','quarry','forest','warrens','crypt','road','forest']
         }[c.id];
         const skills=[c.basic_attack,...starterPool(content,c.id,{meta:{ruleset}})];
         skills.forEach((id,i)=>add(c.name,scenes[i],id));

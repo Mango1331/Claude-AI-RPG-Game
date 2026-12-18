@@ -23,6 +23,8 @@ import { developmentEvents } from './v4/skill_growth.js';
 import { noteContribution, fightFeats } from './v4/feats.js';
 import { passiveSnapshot, skillCostAmount, combatPassive, effectiveStats } from './passives.js';
 import { rankRefusal, restoreOf, restoreEffect } from './v4/items.js';
+import { feCrit, rollFeCrit, feDefense, feGap, feRecover } from './fe_combat.js';
+
 
 const PROF = (content, level) => content.rules.proficiency.levels[String(level || 1)];
 const label = (e) => e.name || (e.descriptors && e.descriptors[0] ? `the ${e.descriptors[0]}` : e.id);
@@ -398,6 +400,16 @@ function passiveNow(ctx, c, action) {
     return combatPassive(ctx.content, c, engagedFoe, action);
 }
 
+export function feSkillCrit(state, content, skill, opening = false) {
+    const enc = state.encounter;
+    const pc = enc?.combatants?.pc || characterCombatant(state, 'pc', content, 'pc');
+    const edge = pc.fixed.passive && (enc ? passiveNow({ enc, content }, pc, { skill, opening })
+        : combatPassive(content, pc, () => false, { skill, opening }));
+    const buffPowerPct = effectsOf(pc, 'next_attack_buff')
+        .filter(b => b.scope !== 'ranged' || skill.range.band !== 'ENGAGED').reduce((n,b) => n + b.power_pct, 0);
+    return feCrit(content, pc, { skill, edge, buffPowerPct, ambush:opening, area:!!skill.range?.area });
+}
+
 function rangeReaches(listedBand, targetBand) {
     return bandIndex(targetBand) <= bandIndex(listedBand);
 }
@@ -438,13 +450,31 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
     if (opts.buffPowerPct) { power = num(power * (1 + opts.buffPowerPct / 100)); steps.push(`+${opts.buffPowerPct}% prepared = ${power}`); }
     // Patch 9B-2: a combat Passive of the target whose condition holds now adds its DEF/MDEF; its resistances below
     const guard = target.fixed.passive ? passiveNow(ctx, target) : null;
-    const defense = (magical ? target.fixed.mdef : target.fixed.def) + tempDefense(target, magical) + (guard ? guard.stat[magical ? 'MDEF' : 'DEF'] : 0);
+    const fe = content.rules.fe;
+    const will = fe && magical ? feDefense(content, target) : 0;
+    if (fe && guard?.names.length && (guard.stat[magical ? 'MDEF' : 'DEF'] || guard.resist[magical ? 'magical' : 'physical'])) {
+        rec.fe_guard = guard.names;
+        rec.fe_guard_type = magical ? 'magical' : 'physical';
+    }
+    let defense = (magical ? target.fixed.mdef + will : target.fixed.def) + tempDefense(target, magical) + (guard ? guard.stat[magical ? 'MDEF' : 'DEF'] : 0);
     const postDef = num(Math.max(power - defense, power * content.rules.damage.defense_floor_share));
     steps.push(`${magical ? 'MDEF' : 'DEF'} ${defense}: max(${power}-${defense}, ${power}×0.10) = ${postDef}`);
     const variance = dice.variance(`variance ${attacker.id}->${target.id}`); // variance is per target and strike
     let dmg = num(postDef * variance);
     steps.push(`×${variance} variance = ${dmg}`);
-    if (opts.ambush) {
+    let critP = fe ? feCrit(content, attacker, opts) : null;
+    let c;
+    if (critP) {
+        c = opts.preview ? (critP.ambush ? { kind:'ambush', mult:critP.productMult } : null)
+            : rollFeCrit(critP, dice, rec, attacker.id);
+    }
+    if (critP) {
+        if (c) {
+            rec.crit = { ambush: c.kind.startsWith('ambush'), kind: c.kind, multiplier: c.mult, chance: critP.chance, sources: critP.sources };
+            dmg = num(dmg * c.mult);
+            steps.push(`×${c.mult} ${c.kind} Crit = ${dmg}`);
+        } else if (critP.capable) rec.crit_chance = critP.chance;
+    } else if (opts.ambush) {
         const m = content.rules.crit.multiplier;
         rec.crit = { ambush: true, multiplier: m };
         dmg = num(dmg * m);
@@ -479,6 +509,12 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
         dmg = num(dmg * (1 - resist / 100));
         rec.resisted = resist;
         steps.push(`${magical ? 'magical' : 'physical'} resistance -${resist}% = ${dmg}`);
+    }
+    const gap = fe?.combat ? feGap(fe.combat, attacker, target) : 0;
+    if (gap) {
+        dmg = num(dmg * Math.max(0, 1 + gap / 100));
+        rec.level_gap_pct = gap;
+        steps.push(`Level ${gap > 0 ? '+' : ''}${gap}% = ${dmg}`);
     }
     let final = Math.max(1, roundHalfUp(dmg));
     steps.push(`round once = ${final}`);
@@ -742,7 +778,7 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         if (isArea) record.area_band = selectedBand;
         record.raw = raw;
         record.raw_text = rawPowerText(skill, actor.fixed.stats, power);
-        const opts = { raw, profPower: prof.power, buffPowerPct, ambush: !!extra.opening };
+        const opts = { raw, edge, profPower: prof.power, buffPowerPct, ambush: !!extra.opening, skill, area: !!(isArea || burst) };
         record.strikes = [];
         if (burst) {
             // Hotfix c.6.6.18, Patch 7.1: a thrown burst strikes the one it is thrown at and those the engine fixed with it
@@ -756,10 +792,17 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
                 record.strikes.push(resolveStrike(ctx, actor, target, skill.attack, opts));
             }
         }
+        if (content.rules.fe && edge) {
+            if ((edge.crit_pp || edge.crit_power) && record.strikes.some(hit => hit.crit_roll)) record.passive = edge.names;
+            feRecover(actor, record, edge, id => {
+                const foe = enc.combatants[id];
+                return isOpponent(actor, foe) && foe.side !== 'neutral' && !foe.current.surrendered;
+            });
+        }
         for (const s of record.strikes) if (s.defeated) onDefeat(ctx, enc.combatants[s.target], record);
         // post-attack effects (Guarded Thrust)
         for (const eff of skill.effects) {
-            if (eff.kind === 'post_attack_temp_def') addEffect(actor, { kind: 'temp_def', value: postAttackDef(content, state, eff, actor, skill), source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
+            if (eff.kind === 'post_attack_temp_def' || content.rules.fe && eff.kind === 'post_attack_temp_mdef') addEffect(actor, { kind: eff.kind === 'post_attack_temp_def' ? 'temp_def' : 'temp_mdef', value: postAttackDef(content, state, eff, actor, skill), source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
         }
         // a declared step back ("I kite backwards and Power Shot", Testrun 4) is the Turn's normal one-band move (Core
         // #12/#24: one move + one Main Action, either order); taken after the attack, so the attack keeps its range
@@ -925,11 +968,9 @@ function repositionPc(enc, actorId, dir, focusId) {
 }
 
 /**
- * Patch 7.2: a restorative drunk in a fight (a healing potion, a mana potion, a stamina tonic): Alaric's main action of
- * his Turn, as a skill would be. Its own amount (the item's profile), never above his maximum; with the one step a Turn
- * allows before it. Illegal, at no cost (nothing moved, drunk or used up), when he does not hold it, it is no
- * restorative the engine knows, or it would do nothing. The item is used up by the caller once it is resolved
- * (src/engine.js usedUp), as an attack item is.
+ * A restorative drunk in combat uses the current slot and the actor's fixed maximum.
+ * Refuse before movement or consumption if missing, unknown or ineffective.
+ * The caller consumes one item after resolution (src/engine.js usedUp).
  */
 export function itemAction(ctx, actorId, act, { validateOnly = false } = {}) {
     const { enc, content, state } = ctx;
@@ -938,13 +979,15 @@ export function itemAction(ctx, actorId, act, { validateOnly = false } = {}) {
     if (!o || o.holder?.entity !== actorId || o.qty === 0) return { illegal: `${actor.name} does not hold ${o ? o.name : 'that'}` };
     const p = restoreOf(content, o);
     if (!p) return { illegal: `${o.name} is no restorative the engine knows` };
+    const belt = actorId === 'pc' && content.rules.fe?.belt;
+    if (belt && act.move) return { illegal: 'Drinking and moving both require the secondary action.' };
     const x = restoreEffect(content, p, { level: actor.fixed.level, current: actor.current, max: { hp: actor.fixed.max_hp, mp: actor.fixed.max_mp, sta: actor.fixed.max_sta } });
     if (x.refused) return { illegal: `${o.name}: ${x.refused}; nothing was drunk or used up` };
     if (validateOnly) return { legal:true, restore:x };
     const step = act.move ? moveAction(ctx, actorId, act.move, act.move_target,{direction:act.direction??act.implicitDirection}) : null;
     if(step?.illegal) return step;
     actor.current[x.resource] = x.after;
-    return { round: enc.round, actor: actorId, kind: 'item', item: o.id, item_name: o.name, restore: { resource: x.resource, amount: x.amount, of: p.amount, before: x.before, after: x.after, max: x.max }, ...(step ? { step: step.change, move:step } : {}) };
+    return { round: enc.round, actor: actorId, kind: 'item', ...(belt ? { secondary: true } : {}), item: o.id, item_name: o.name, restore: x, ...(step ? { step: step.change, move:step } : {}) };
 }
 
 export function moveAction(ctx, actorId, dir, focusId, opts={}) {
@@ -1060,10 +1103,21 @@ export function damagePreview(enc, content, targetId, state = null, {opening = f
         if (partialCoverAt(target, struckAt)) cover = skill.attack.ignores_partial_cover ? 'ignored' : 'applies';
         // Same first-strike pipeline. Each bound gets its own copy of consumable defences.
         const final = variance => resolveStrike({...ctx,dice:{variance:()=>variance}},trial.combatants.pc,
-            clone(trial.combatants[targetId]),skill.attack,{raw,profPower:prof.power,buffPowerPct:buff,ambush:opening,preview:true});
+            clone(trial.combatants[targetId]),skill.attack,{raw,edge,profPower:prof.power,buffPowerPct:buff,ambush:opening,preview:true,skill});
         const min = final(d.variance_min);
         const max = final(d.variance_max);
-        out.push({ skill: sid, name: skill.name, min, max, strikes: skill.strikes || 1, cover });
+        // Preview the guaranteed share in the range, the random share only in the expectation.
+        const trialOpts = { ambush: opening, skill, edge, buffPowerPct:buff };
+        const candidate = content.rules.fe ? feCrit(content, trial.combatants.pc, trialOpts) : null;
+        let odds;
+        if (candidate) {
+            const { chance, mult, productMult, ambush } = candidate;
+            const exp = ambush ? (productMult * (1 - chance) + chance * (productMult + mult - 1)) / productMult
+                : 1 + chance * (mult - 1);
+            odds = { exp:num(exp), crit_chance:chance, hit_chance:null,
+                crit_multiplier:ambush ? productMult + (mult - 1) : mult };
+        }
+        out.push({ skill: sid, name: skill.name, min, max, strikes: skill.strikes || 1, cover, ...odds });
     }
     return out;
 }
@@ -1465,7 +1519,7 @@ export function npcTactic(ctx, me, decision, target='pc') {
     if (blow.cost && (blow.cost.resource === feint.cost?.resource ? me.current[blow.cost.resource] - spent : me.current[blow.cost.resource]) < then) return null;
     const pc = enc.combatants[target];
     const magical = blow.attack.damage_type === 'magical';
-    const defense = (magical ? pc.fixed.mdef : pc.fixed.def) + tempDefense(pc, magical);
+    let defense = (magical ? pc.fixed.mdef : pc.fixed.def) + tempDefense(pc, magical);
     const power = rawPower(blow, me.fixed.stats, { atk: me.fixed.atk, matk: me.fixed.matk });
     if (defense < 0.65 * power) return null;
     return { skill: feint.id, why: `${pc.name}'s guard (${magical ? 'MDEF' : 'DEF'} ${defense}) blunts a plain blow: feints first` };
@@ -1634,6 +1688,11 @@ export function combatSlot(act, content, state) {
     // .282 K9 (S2): a sprint is the whole Turn, as a flight is
     if (act.kind === 'flee' || act.kind === 'sprint') return 'whole';
     if (['sidestep','move'].includes(act.kind)) return 'minor';
+    if (content.rules?.fe?.belt && (act.kind === 'item' || act.kind === 'use')) {
+        const ref = act.kind === 'item' ? act.item : act.object;
+        if (ref && state && restoreOf(content, tradeObject(state, content, ref))) return 'minor';
+    }
+    if (act.kind === 'skill' && act.skill === 'warrior.guard' && content.rules?.fe?.combat?.guardMinor) return 'minor';
     const skill = act.kind === 'skill' && resolveSkill(content,act.skill,state);
     if (skill && content.skills.has(skill.id) && skill.effects?.some(e=>e.kind==='reposition' && e.bands===1 && e.extra) &&
         skill.effects.every(e=>['reposition','incoming_damage_reduction'].includes(e.kind))) return 'minor';
@@ -1684,6 +1743,9 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
     if (!Array.isArray(phase) || phase.length < 1 || phase.length > 2 ||
         phase.some(a => !['attack','skill','item','move','sprint','sidestep','flee','ability_world','surrender'].includes(a?.kind) || a.move || a.phase))
         return {illegal:'Invalid combat sequence'};
+    // The existing inventory transaction consumes one item per turn. Reject a throw + drink together.
+    if (ctx.content.rules?.fe?.belt && phase.length === 2 && phase.every(a => a.item))
+        return {illegal:'Choose a single item for this turn.'};
     const slots = phase.map(act => combatSlot(act, ctx.content, ctx.state));
     if (slots.length === 2 && (new Set(slots).size !== 2 || slots.includes('whole')))
         return {illegal:'One primary and one secondary action per turn. Fleeing takes the whole turn.'};
@@ -1869,7 +1931,8 @@ export function runCombat(ctx, pcAction) {
                 : attackAction(ctx, t.actor, aim, sid, { opening: true, move: 'closer', autoNormalMove: true });
             if (r.illegal) r = { round: 0, actor: t.actor, kind: 'hold', why: `ambush attack impossible: ${r.illegal}` };
         }
-        r.note = 'Opening Action (true Ambush: every strike is a Critical Hit ×1.5)';
+        r.note = ctx.content.rules.fe ? 'Opening Action (true Ambush, critical multiplier at least ×1.5)'
+            : 'Opening Action (true Ambush: every strike is a Critical Hit ×1.5)';
         enc.opening = true;
         enc.trigger_done = true;
         push(r);

@@ -373,8 +373,9 @@ function stepText(r, labels) {
     const cost = r.actor === 'pc' && r.cost ? ` (${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after})` : '';
     if (r.kind === 'attack') {
         const mv = r.move ? ` closes in${r.band ? ` to ${r.band}` : ''},` : '';
-        const hits = (r.strikes || []).map((s) => (s.hit && !s.hit.success ? `${L(labels, s.target)} miss` : `${L(labels, s.target)} ${lost(s)}${s.absorbed ? ` (+${s.absorbed} absorbed)` : ''}${s.crit?.ambush ? ' crit' : ''}${s.defeated ? ' †' : ''}`));
-        return `${who}${mv} ${r.skill_name}${r.opening ? ' (ambush)' : ''} -> ${hits.join(', ')}${cost}`;
+        const hits = (r.strikes || []).map((s) => (s.hit && !s.hit.success ? `${L(labels, s.target)} miss` : `${L(labels, s.target)} ${lost(s)}${s.absorbed ? ` (+${s.absorbed} absorbed)` : ''}${s.crit?.ambush || s.crit && s.crit_roll ? ' crit' : ''}${s.defeated ? ' †' : ''}`));
+        const gain = r.actor === 'pc' ? [r.siphon && ` +${r.siphon} HP`, r.refund && ` +${r.refund.amount} ${r.refund.resource.toUpperCase()}`].filter(Boolean).join('') : '';
+        return `${who}${mv} ${r.skill_name}${r.opening ? ' (ambush)' : ''} -> ${hits.join(', ')}${cost}${gain}`;
     }
     if (r.kind === 'flee' || r.kind === 'move' || r.kind === 'sprint') return `${who} ${r.kind === 'flee' || r.fleeing ? 'flees' : r.kind === 'sprint' ? 'sprints' : 'moves'}${r.dir ? ` ${r.dir}` : ''}${r.escaped ? ' and ESCAPES' : ''}`;
     if (r.kind === 'surrender') return `${who} SURRENDERS`;

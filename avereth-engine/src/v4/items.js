@@ -14,7 +14,7 @@ import { mintGear, gearFeature } from '../gear.js';
 // keeps its `use` and, for food, `fresh_until`. A document or a trophy is kept, never used up.
 import { normText, slug, hash32 } from '../util.js';
 import { itemTemplateOf, restoreTemplateOf, weaponFamily } from '../content.js';
-import { rankOf, rankIndex } from '../derived.js';
+import { rankOf, rankIndex, deriveCharacter } from '../derived.js';
 import { composerFunctions, composeTags, composeAspects } from '../skill_composer.js';
 
 const cache = new WeakMap();
@@ -235,7 +235,7 @@ export function offerCard(state, content, offer, { seller: shown = null } = {}) 
     return offer.lines.map(l => {
         const p = l.profile;
         const compare = p?.kind === 'gear' ? equipmentComparison(state, content, p) : '';
-        const info = gearText(p,{feature:false}) || sourceText(p) || (p?.kind === 'restore' ? `${p.amount} ${p.resource.toUpperCase()}` : 'ordinary merchandise');
+        const info = gearText(p,{feature:false}) || sourceText(p) || restoreText(state, content, p) || 'ordinary merchandise';
         // Build .142: a price that does not bind is shown as information, not as something to buy
         if ((l.terms ?? 'firm') !== 'firm') return clean(`NOT BINDING — ${seller}: ${l.what} · ${Number.isInteger(l.price_gold) ? `${l.qty ?? 1} for ${l.price_gold} gold` : 'no confirmed price'} · ${l.terms === 'conditional' ? `conditional${l.condition ? `: ${l.condition}` : ''}` : 'price not confirmed'} · cannot be bought yet`);
         return clean(`SHOP — ${seller}: ${l.what} · ${l.qty ?? 1} for ${l.price_gold} gold${l.kind === 'service' ? ` · ${l.service || 'service'}` : ` · ${info}`}${compare ? ` · vs ${compare}` : ''}${p?.value_gold && p.value_gold * (l.qty ?? 1) !== l.price_gold ? ` · value guide ~${p.value_gold} gold each (not the asking price)` : ''}${l.kind === 'service' ? '' : supplyFit(state, content, l)}`);
@@ -495,11 +495,27 @@ export function priceOf(content, x, { trade = null, region = null } = {}) {
         const row = tableOf(content)?.[kind === 'service' ? 'services' : kind === 'goods' ? 'goods' : '']?.[id];
         base = Number.isSafeInteger(row?.gold) && row.gold > 0 ? row.gold : null;
     } else if (x?.kind === 'gear') base = gearRetailPrice(content, x);
-    else if (x?.kind === 'restore') base = Number.isSafeInteger(x.value_gold) && x.value_gold > 0 ? x.value_gold : null;
+    else if (x?.kind === 'restore' || (content.rules?.fe?.economy?.tuition && x?.kind === 'skill_source')) base = Number.isSafeInteger(x.value_gold) && x.value_gold > 0 ? x.value_gold : null;
     if (base === null) return null;
     if (x && typeof x === 'object') fx = [...new Set([x.effect, ...(Array.isArray(x.effects) ? x.effects.map((e) => e?.id ?? e?.kind ?? e) : [])].filter((e) => typeof e === 'string'))];
     const f = t.factors || {};
     const surcharge = fx.reduce((n, e) => n + (Number(f.effects?.[e]) || 0), 0);
+    // F/E pilot. Shared retail adjustments at quotation only. Resale stays bounded by
+    // paid_each and the base guide. Existing offers retain the price already booked.
+    const options = content.rules?.fe?.economy;
+    if (options && ['F','E'].includes(x?.rank)) {
+        if (x.kind === 'restore' && options.potion > 0) base *= options.potion;
+        if (options.market && x.kind === 'gear') {
+            if (x.slot !== 'weapon') base *= { fine: 1.3, superior: 1.8, exceptional: 2.4 }[x.quality] || 1;
+            const premium = (x.effects || []).reduce((total, e) => total + (e.id?.startsWith('fe_') ? 140 : e.condition ? 40 : 75), 0);
+            // Rank and quality change the material price. Keep the effect premium separate.
+            const scales = options.gearPrices;
+            if (scales) base *= (scales[x.rank] ?? 1) * (scales[x.quality] ?? 1);
+            base += premium * (x.rank === 'E' ? 2 : 1) * (scales?.effect ?? 1);
+            // Restore decimal ties before the final gold rounding (650 × 1.15 = 747.5).
+            if (scales) base = Math.round(base * 1e6) / 1e6;
+        }
+    }
     const factor = (Number(f.trade?.[trade]) || 1) * (Number(f.region?.[region]) || 1);
     return Math.max(1, Math.round(base * (1 + surcharge) * factor));
 }
@@ -544,7 +560,7 @@ export function priceAudit(content, p, price_gold, qty = 1) {
     const each = price_gold / Math.max(1, qty || 1);
     if (each >= p.value_gold * lo && each <= p.value_gold * hi) return null;
     if (p.kind === 'skill_source') return `${each} gold for a ${p.rank}-Rank ${p.title} is ${each < p.value_gold * lo ? 'far below' : 'far above'} the guideline of about ${p.value_gold} gold`;
-    return `${each} gold for a ${p.quality} ${p.rank}-Rank ${p.kind === 'attack' ? `${p.title} (power ${p.power})` : p.kind === 'restore' ? `${p.title} (${p.amount} ${p.resource.toUpperCase()})` : `${p.slot} (${['atk', 'matk', 'def', 'mdef'].filter((k) => p[k]).map((k) => `${k.toUpperCase()} ${p[k]}`).join(', ')})`} is ${each < p.value_gold * lo ? 'far below' : 'far above'} the guideline of about ${p.value_gold} gold`;
+    return `${each} gold for a ${p.quality} ${p.rank}-Rank ${p.kind === 'attack' ? `${p.title} (power ${p.power})` : p.kind === 'restore' ? `${p.title} (base potency ${p.amount})` : `${p.slot} (${['atk', 'matk', 'def', 'mdef'].filter((k) => p[k]).map((k) => `${k.toUpperCase()} ${p[k]}`).join(', ')})`} is ${each < p.value_gold * lo ? 'far below' : 'far above'} the guideline of about ${p.value_gold} gold`;
 }
 
 /**
@@ -684,11 +700,28 @@ export function restoreOf(content, o) {
     return p?.kind === 'restore' ? p : null;
 }
 
+// The profile stores a fixed potency for trade. Both the receipt and every
+// preview need the full dose for the drinker, before the missing-HP limit.
+function restoreDose(content, p, maxHp) {
+    if (p.resource !== 'hp') return p.amount;
+    // HP scaling uses the standard F dose (30) as its unit.
+    const pct = content.rules?.fe?.economy?.healPct;
+    const rel = pct > 0 && ['F','E'].includes(p.rank) ? {pct,ref:30} : null;
+    return rel ? Math.max(1, Math.round(maxHp * rel.pct * p.amount / (rel.ref || 30))) : p.amount;
+}
+
+export function restoreText(state, content, p, who = 'pc') {
+    if (p?.kind !== 'restore') return '';
+    const maxHp = p.resource === 'hp' && (state.encounter?.combatants?.[who]?.fixed?.max_hp ??
+        deriveCharacter(state.entities[who].sheet, content).maxHp);
+    return restoreDose(content, p, maxHp) + ' ' + p.resource.toUpperCase();
+}
+
 /**
  * Patch 7.2: may Alaric drink it now, and what does it do? One of his own resources, never above its maximum; refused
  * (nothing used up) at the maximum, as a draught that does nothing is no action of his. A Rank requirement only where
  * the item's profile names one (requires_rank): the Core binds no restorative to a Power-Rank.
- * @returns {{refused: string} | {resource: string, amount: number, before: number, after: number, max: number}}
+ * @returns {{refused: string} | {resource: string, amount: number, of: number, before: number, after: number, max: number}}
  */
 export function restoreEffect(content, p, { level, current, max }) {
     if (p.requires_rank) {
@@ -698,8 +731,9 @@ export function restoreEffect(content, p, { level, current, max }) {
     const r = p.resource;
     const before = current[r] ?? 0;
     if (before >= max[r]) return { refused: `his ${r.toUpperCase()} is full (${before}/${max[r]}): the ${p.title.toLowerCase()} would do nothing` };
-    const after = Math.min(max[r], before + p.amount);
-    return { resource: r, amount: after - before, before, after, max: max[r] };
+    const gain = restoreDose(content, p, max.hp);
+    const after = Math.min(max[r], before + gain);
+    return { resource: r, amount: after - before, of: gain, before, after, max: max[r] };
 }
 
 /**

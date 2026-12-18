@@ -101,18 +101,19 @@ test('N10-02 the HUD and #status show the mechanical Initiative (until 62ab7868)
 });
 
 // ------------------------------------------------------------------------------------------------ N10-03 damage
-test('N10-03 Piercing Thrust and Bow Shot scale by AGI and PER; where AGI = PER their power is the one of N9 (until 62ab7868)', () => {
+test('N10-03 Piercing Thrust and Bow Shot scale by AGI and PER; equal attributes retain the original scaling on the selected base', () => {
     const thrust = content.skills.get('rogue.piercing_thrust');
     const shot = content.skills.get('weapon.bow_shot');
+    const base=content.rules.fe.combat.basicBase ?? 4;
     const dv = { atk: 10, matk: 0 };
     for (const v of [5, 6, 9, 14]) {
         const stats = { STR: 5, VIT: 5, AGI: v, INT: 5, PER: v, WIL: 5 };
         assert.equal(rawPower(thrust, stats, dv), 11 + v * 1.75 + 10, `thrust AGI = PER = ${v}`);
-        assert.equal(rawPower(shot, stats, dv), 4 + v * 1.25 + 10, `shot AGI = PER = ${v}`);
+        assert.equal(rawPower(shot, stats, dv), (content.rules.fe.combat.basicBase ?? 4) + v * 1.25 + 10, `shot AGI = PER = ${v}`);
     }
     const sharp = { STR: 5, VIT: 5, AGI: 5, INT: 5, PER: 11, WIL: 5 }, quick = { STR: 5, VIT: 5, AGI: 11, INT: 5, PER: 5, WIL: 5 };
     assert.deepEqual([rawPower(thrust, sharp, dv), rawPower(thrust, quick, dv)], [11 + 3.75 + 11 + 10, 11 + 8.25 + 5 + 10]);
-    assert.deepEqual([rawPower(shot, sharp, dv), rawPower(shot, quick, dv)], [4 + 2.5 + 8.25 + 10, 4 + 5.5 + 3.75 + 10]);
+    assert.deepEqual([rawPower(shot, sharp, dv), rawPower(shot, quick, dv)], [base + 2.5 + 8.25 + 10, base + 5.5 + 3.75 + 10]);
 });
 
 test('N10-03 in a fight: the Piercing Thrust of a perceptive Rogue strikes harder than that of a quick one with the same total, the same dice (until 62ab7868)', () => {
@@ -128,9 +129,9 @@ test('N10-03 in a fight: the Piercing Thrust of a perceptive Rogue strikes harde
     assert.equal(strike(9, 9), strike(9, 9));
 });
 
-test('N10-03 the Basic Attacks of the three classes and every other Skill of the content take no PER (until 62ab7868)', () => {
+test('Frontier II: Twin Fang joins the two existing PER attacks, class basics keep their scaling', () => {
     const per = [...content.skills.values()].filter((s) => s.attack?.scaling.some((t) => t.stat === 'PER')).map((s) => s.id).sort();
-    assert.deepEqual(per, ['rogue.piercing_thrust', 'weapon.bow_shot']);
+    assert.deepEqual(per, ['rogue.piercing_thrust', 'rogue.twin_fang', 'weapon.bow_shot']);
     for (const id of ['warrior.basic_attack', 'mage.basic_attack', 'rogue.basic_attack']) {
         assert.ok(!content.skills.get(id).attack.scaling.some((t) => t.stat === 'PER'), id);
     }

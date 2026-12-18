@@ -537,7 +537,11 @@ export function materialise(s, content, dice, emit, id) {
     // one technique of their own, defined before the sheet is set (and so before any fight snapshot), fixed with it:
     // a later meeting reads the sheet and composes nothing (a trial of an area attack books it on its copy only)
     const min = content.rules.growth?.development?.npc_signature_level ?? 5;
-    if (sheet.training === 'trained' && (sheet.level || 1) >= min) {
+    // The individual, not the PC, determines how experienced a roadside bandit is.
+    // Across a population signature training phases in over several levels. Guards retain their schooling.
+    const span = sheet.template === 'bandit' ? content.rules.fe?.foes?.apprentice : 0;
+    const years = span ? parseInt(hash32(`${s.rng.seed}|${id}|apprentice`), 16) % span : 0;
+    if (sheet.training === 'trained' && (sheet.level || 1) >= min + years) {
         const def = signatureSkill(s, content, e, sheet);
         const d = def ? defineSkill(s, content, def) : null;
         if (d && !d.errors.length) {

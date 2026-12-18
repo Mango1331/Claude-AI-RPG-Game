@@ -30,6 +30,21 @@ function cut(variant){
     ];
 }
 
+// Short opposing cuts. Recovery folds the wrist back close to the belt
+// so a second booked beat can come up from under the opponent's guard.
+function fang(variant){
+    const up=variant==='rising',level=variant==='level';
+    return [
+        p(.21,76,121,9,104,up?118:87,up?84:41,131,75,-4,-4),
+        p(.35,68,up?142:120,up?22:-4,88,up?144:level?95:58,up?128:level?88:9,130,up?94:73,-7,-9,feet(40,112),.75,.85),
+        p(.431,80,up?142:118,up?32:9,117,up?137:level?92:68,up?115:level?89:33,132,up?119:88,-2,10,feet(40,124,3,11,5,-8)),
+        p(.5,98,up?131:121,up?31:21,169,up?102:88,up?73:91,120,125,0,31,feet(43,130,8,22)),
+        p(.564,94,up?115:132,up?11:29,139,up?62:level?94:126,up?26:level?97:125,126,105,3,25,feet(43,130,8,18),.86,.94),
+        p(.651,83,121,13,105,up?79:116,up?31:106,140,88,-2,12,feet(44,119,1,3,7,-8),.77,.89),
+        p(.78,78,116,7,107,103,61,131,79,-1,-4)
+    ];
+}
+
 function razor(variant){
     const down=variant==='falling',across=variant==='cross';
     const wind=down?[
@@ -161,6 +176,7 @@ function guarded(variant){
 export function rogue(action,variant){
     switch(action){
         case 'cut':return cut(variant);
+        case 'fang':return fang(variant);
         case 'razor':return razor(variant);
         case 'thrust':return point(variant);
         case 'lunge':return lunge(variant);

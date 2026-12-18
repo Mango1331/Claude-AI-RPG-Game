@@ -15,7 +15,8 @@ import { inventoryModel, presentModel } from '../../src/ui/model/panes.js';
 import { inventoryHtml, presentHtml, giveAmount } from '../../src/ui/view/hub.js';
 import { systemPreview } from '../../src/ui/model/system_actions.js';
 import { turnChanges } from '../../src/ui/model/turn_changes.js';
-import { itemTraits } from '../../src/v4/items.js';
+import { rewardDescription } from '../../src/v4/special_rewards.js';
+import { itemTraits, itemProfile, restoreEffect, priceAudit, priceOf } from '../../src/v4/items.js';
 import { heldUnits } from '../../src/v4/trade.js';
 import { deriveCharacter } from '../../src/derived.js';
 
@@ -80,18 +81,23 @@ test('E7 F2/GPR5: #use of food and of a healing potion outside a fight books the
     assert.deepEqual(handlerEvents(a), handlerEvents(b));
     assert.ok(handlerEvents(a).some((e) => e.t === 'object.consumed'));
     const p = withPotions(30), q = withPotions(30);
-    await system(p, '#use obj.test.healing_potion');
+    const actual = await system(p, '#use obj.test.healing_potion');
     await planned(q, { type: 'use', object: 'obj.test.healing_potion', qty: 1 }, 'I drink a healing potion.');
     assert.deepEqual(handlerEvents(p), handlerEvents(q));
     const sp = foldChat(p).state;
-    assert.equal(sp.entities.pc.sheet.hp, 60, 'HP 30 → 60 (+30)');
+    assert.equal(sp.entities.pc.sheet.hp, 43, '16% of 80, rounded to 13');
+    assert.match(actual.panels.join(' '), /HP 30 → 43 \(\+13\)/);
+    assert.doesNotMatch(outcome(q).actions.join(' '), /lost/);
+    assert.equal(handlerEvents(p).find(e=>e.t==='resource.changed').d.why, 'healing potion (13 HP)');
     assert.equal(sp.objects['obj.test.healing_potion'].qty, 1, 'one unit used');
     // the cap: at 70 HP the potion heals to the maximum, as the planned use does (review of .275: the name promised it)
     const c = withPotions(70), d = withPotions(70), max = deriveCharacter(foldChat(c).state.entities.pc.sheet, content).maxHp;
-    assert.ok(max < 100, 'a full potion would pass the maximum');
+    assert.equal(max, 80);
+    assert.match(systemPreview(foldChat(c).state, content, {type:'use',object:'obj.test.healing_potion',qty:1}).line, /\+10; 3 beyond his maximum of 80 is lost/);
     await system(c, '#use obj.test.healing_potion');
     await planned(d, { type: 'use', object: 'obj.test.healing_potion', qty: 1 }, 'I drink a healing potion.');
     assert.deepEqual(handlerEvents(c), handlerEvents(d));
+    assert.match(outcome(d).actions.join(' '), /\+10; 3 beyond his maximum of 80 is lost/);
     assert.equal(foldChat(c).state.entities.pc.sheet.hp, max, `HP 70 → ${max} (capped)`);
     // at full HP the handler refuses: nothing used up, the reason in German before any turn
     const full = foldChat(withPotions(80)).state;
@@ -296,4 +302,47 @@ test('Bühne · Teilstapel aus dem Inventar und vom Boden bleiben nach Reload me
     await system(chat,'#drop '+piece.id+' 2');
     assert.deepEqual(handlerEvents(chat),[]);
     assert.equal(count(),total);
+});
+
+test('Dose · pack, single-item help, reward and free-text stack use read the same active profile', async () => {
+    const chat = withPotions(60), id='obj.test.healing_potion';
+    const s = foldChat(chat).state, o=s.objects[id];
+    assert.match(rewardDescription(s,content,o), /13 HP per use/);
+    assert.match((await system(structuredClone(chat), '#item '+id)).panels.join(' '), /Restores 13 HP/);
+    assert.match((await system(structuredClone(chat), '#bag')).panels.join(' '), /healing potion .*13 HP/);
+    assert.match(inventoryHtml(inventoryModel(s,content)), /13 HP/);
+    assert.equal(validateActionSelection({id:'dose',kind:'use',object:id},s,content).preview.restore.of, 13);
+    await planned(chat,{type:'use',object:id,qty:2}, 'I drink both healing potions.');
+    assert.match(outcome(chat).actions.join(' '), /HP 60 → 80 \(\+20; 6 beyond his maximum of 80 is lost\)/);
+    const events=handlerEvents(chat);
+    assert.equal(events.find(e=>e.t==='resource.changed').d.why, 'healing potion (2 × 13 HP)');
+    const replay=foldChat(JSON.parse(JSON.stringify(chat)));
+    assert.deepEqual(replay.failures, []);
+    assert.equal(replay.state.entities.pc.sheet.hp,80);
+    assert.equal(replay.state.objects[id].holder.consumed,'pc');
+    assert.deepEqual([o.profile.amount,o.profile.value_gold,o.qty],[30,24,2]);
+});
+
+test('Dose · stronger than the nominal profile at high max HP, fixed D/C, mana, stamina and retail values', () => {
+    const dose=(p,h)=>restoreEffect(content,p,{level:20,current:{hp:h,mp:0,sta:0},max:{hp:300,mp:100,sta:100}});
+    for(const [name,raw,full] of [
+        ['Healing Potion',30,48], ['E-Rank Healing Potion',53,85], ['fine E-Rank Healing Potion',66,106],
+        ['D-Rank Healing Potion',75,75], ['C-Rank Healing Potion',98,98], ['Mana Potion',25,25], ['Stamina Tonic',30,30],
+    ]) {
+        const p=itemProfile(content,{name}), x=dose(p,20);
+        assert.deepEqual([p.amount,x.of,x.amount],[raw,full,full],name);
+        if(p.resource==='hp') assert.deepEqual([dose(p,297).of,dose(p,297).amount],[full,3]);
+    }
+    const s=foldChat(withPotions(100)).state, sheet=s.entities.pc.sheet;
+    sheet.level=20;
+    sheet.stats.VIT=30;
+    assert.equal(deriveCharacter(sheet,content).maxHp,300);
+    const use={type:'use',object:'obj.test.healing_potion',qty:1};
+    assert.match(systemPreview(s,content,use).line,/HP 100 → 148 \(\+48\)/);
+    assert.match(rewardDescription(s,content,s.objects[use.object]), /48 HP per use/);
+    const p=itemProfile(content,{name:'Healing Potion'});
+    assert.equal(priceOf(content,p),24);
+    assert.doesNotMatch(priceAudit(content,p,240), /30 HP/);
+    const flat={...content,rules:{...content.rules,fe:undefined}};
+    assert.equal(restoreEffect(flat,p,{level:20,current:{hp:20},max:{hp:300}}).of,30);
 });

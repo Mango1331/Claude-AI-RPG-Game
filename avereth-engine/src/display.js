@@ -390,7 +390,8 @@ function optionsLine(state, content) {
     const near = foes.sort((a, b) => bandIndex(a.current.band) - bandIndex(b.current.band))[0];
     const opts = damagePreview(enc, content, near.id, state);
     if (!opts.length) return [];
-    const dmg = (o) => `${o.strikes > 1 ? `${o.strikes}×` : ''}${o.min === o.max ? o.min : `${o.min}–${o.max}`}${o.cover === 'ignored' ? ' (ignores cover)' : ''}`;
+    const dmg = (o) => `${o.strikes > 1 ? `${o.strikes}×` : ''}${o.min === o.max ? o.min : `${o.min}–${o.max}`}${o.cover === 'ignored' ? ' (ignores cover)' : ''}`
+        + (o.crit_multiplier ? ` (${Math.round(100 * o.crit_chance)}% crit ×${o.crit_multiplier})` : '');
     // User29 P25 (Fachplan §6 P25): the label only where the engine's own rule lets it work (combat.js partialCoverAt: not
     // ENGAGED, a sidestep counted as such), with its number from the rules
     const at = enc.line ? distance(enc, 'pc', near.id) : near.current.band;
@@ -545,13 +546,18 @@ function recordLines(name, r) {
             const pre = many ? `${name(s.target)}${r.strikes.every((x) => x.target === s.target) ? ` #${i + 1}` : ''}: ` : '';
             // a record from before Combat V3 may still carry a missed Hit roll
             if (s.hit && !s.hit.success) { lines.push(sys(`  ${pre}MISS (hit ${s.hit.chance}% · d100 ${s.hit.roll})`)); continue; }
-            const crit = s.crit?.ambush ? ` AMBUSH CRIT ×${s.crit.multiplier}` : '';
+            const crit = s.crit?.ambush ? ` AMBUSH CRIT ×${s.crit.multiplier}`
+                : s.crit && s.crit_roll ? ` CRIT ×${s.crit.multiplier}` : '';
             const mods = [s.cover === 'ignored' ? 'cover ignored' : s.cover ? `cover ${s.cover}` : null, ...(s.reduced || [])].filter(Boolean);
             // HP before - damage = HP after; a Barrier takes its share first, and HP never go below 0 (shown as "→ 0")
             const toHp = s.final - (s.absorbed || 0);
             const barrier = s.absorbed ? ` (${s.absorbed} absorbed by Barrier)` : '';
             const hp = s.hp_before - toHp < 0 ? `${s.hp_before} - ${toHp} → ${s.hp_after}` : `${s.hp_before} - ${toHp} = ${s.hp_after}`;
             lines.push(sys(`  ${pre}${s.final} damage${crit}${mods.length ? ` (${mods.join(', ')})` : ''}${barrier} → ${name(s.target)} HP ${hp}${s.defeated ? ' DEFEATED' : ''}`));
+        }
+        if (r.actor === 'pc' && (r.siphon || r.refund)) {
+            const gains = [r.siphon && `+${r.siphon} HP`, r.refund && `+${r.refund.amount} ${r.refund.resource.toUpperCase()}`];
+            lines.push(sys(`  ${who} recovers ${gains.filter(Boolean).join(' · ')}`));
         }
         return lines;
     }

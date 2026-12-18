@@ -20,7 +20,8 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
-import { prepareGenerationAsync, processReplyAny } from '../../src/v4/runtime.js';
+import { scaleCreature } from '../../src/npcgen.js';
+import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
 import { actionPrefix, availableActions } from '../../src/action_input.js';
 import { naturalText } from '../../src/action_text.js';
 import { combatNarration, combatBeats, combatCue, ownWords, combatSinceBlock, SINCE_CAP } from '../../src/v4/combat_director.js';
@@ -76,8 +77,8 @@ test('Kampfregie hybrid: an opening against a speechless boss stays local, books
     assert.equal(r.panels[0], [
         '[SYSTEM // COMBAT — local round, no narration]',
         'COMBAT START',
-        'R1: Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437)',
-        'Alaric 224/275 HP · MP 437/472 · STA 100/100 — his side: Ossen 51/155 — foes: Ossuary Lord 272/540',
+        'R1: Alaric Flame Lance -> Ossuary Lord 151 (MP 451->437)',
+        'Alaric 224/275 HP · MP 437/472 · STA 100/100 — his side: Ossen 51/155 — foes: Ossuary Lord 298/540',
         'See the turn summary for each action.',
     ].join('\n'));
     assert.ok(r.hud, 'the HUD follows the local round');
@@ -116,7 +117,7 @@ test('Kampfregie hybrid: the boss badly hurt is a beat; the told turn carries th
     assert.deepEqual(rec(chat[u]).combat_cue.beats.map((b) => b.beat), ['champion']);
     const text = r.context.text;
     assert.match(text, /COMBAT SINCE THE LAST REPLY — one turn of his \(rounds 1–2\)/);
-    assert.match(text, /- R1: Ossuary Lord sprints closer · Alaric Flame Lance -> Ossuary Lord 161 \(MP 451->437\) · Ossen Flame Lance -> Ossuary Lord 107/);
+    assert.match(text, /- R1: Ossuary Lord sprints closer · Alaric Flame Lance -> Ossuary Lord 151 \(MP 451->437\) · Ossen Flame Lance -> Ossuary Lord 91/);
     assert.match(text, /COMBAT BEAT \(why this round is told; no order\): Ossuary Lord \(boss\) is badly hurt\./);
     assert.ok(text.indexOf('COMBAT SINCE') < text.indexOf('RESOLVED THIS TURN'), 'before this turn\'s own steps');
     assert.ok(REGISTER.has('combat_since'));
@@ -154,6 +155,54 @@ test('Kampfregie mechanical: a party fight runs to its end without a model; its 
     assert.match(text, /LEVEL UP -> Level 2 \(\+5 free Stat Points each; resources are not refilled\)/);
     assert.equal((text.match(/LEVEL UP/g) || []).length, 1, 'the end is told once');
     assert.doesNotMatch(text, /Combat is over\./);
+});
+
+test('Kampfregie mechanical: an earned Rare Passive opens the story and waits for his decision', async () => {
+    const chat = structuredClone(scenarios.s09_party.chat.slice(0, 31));
+    // The local control above has a Level 2 lizard (+1). Use a full Level 3 profile here (+2).
+    const lizard = rec(chat[28]).events.find(e => e.t === 'entity.updated' && e.d.id === 'mon.creaturegnashers_small_2' && e.d.set.profile);
+    assert.equal(lizard.d.set.profile.level, 2);
+    lizard.d.set.profile = scaleCreature(content.anchors.get('aquatic'), 3, 'normal', content);
+    const settings = { planner: true, combatNarration: 'mechanical' };
+    const prepare = () => prepareGenerationAsync(chat, content, { settings, llm: noModel });
+    calls.length = 0;
+    hudRound(chat, { skill: 'mage.arcane_wave' });
+    const first = await prepare();
+    assert.equal(first.action, 'panels');
+    assert.deepEqual(calls, []);
+    settle(chat, first);
+
+    const u = hudRound(chat, { skill: 'mage.arcane_wave' });
+    const end = await prepare();
+    assert.equal(end.action, 'context');
+    assert.equal(rec(chat[u]).combat_local, undefined);
+    assert.equal(rec(chat[u]).combat_cue.reason, 'growth');
+    assert.deepEqual(calls, ['forge', 'forge_repair'], 'only the naming attempts, on the told turn');
+    assert.match(end.context.text, /COMBAT SINCE THE LAST REPLY — one turn of his/);
+    assert.match(end.context.text, /POSSIBLE PASSIVE .*NOT his yet: Reaping Tide \[Rare\]/);
+    const { state, errors } = foldChat(chat);
+    assert.deepEqual(errors, []);
+    const evidence = state.growth.evidence['insight:pack'];
+    assert.deepEqual([evidence.status, evidence.facts.level, evidence.facts.peers, evidence.facts.gap], ['offered', 1, 3, 2]);
+    const decision = state.decisions.find(d => d.id === evidence.decision);
+    assert.equal(state.entities.pc.sheet.passives?.[decision.passive.id], undefined);
+    assert.equal(events(chat, u).filter(e => e.t === 'growth.offered').length, 1);
+
+    chat.push({ is_user: false, mes: 'The last gnasher falls still.', extra: {} });
+    const id = chat.length - 1;
+    assert.equal(processReplyAny(chat, id, content, {}).extract, true);
+    await runExtraction(chat, id, content, async () => '{"type":"answer","step":"1"}');
+    assert.equal(foldChat(chat).state.growth.evidence['insight:pack'].status, 'offered');
+    chat.push({ is_user: true, mes: '#passives accept ' + decision.id, extra: {} });
+    calls.length = 0;
+    const accept = await prepare();
+    assert.equal(accept.action, 'panels');
+    assert.deepEqual(calls, []);
+    const accepted = foldChat(chat);
+    assert.deepEqual(accepted.errors, []);
+    assert.equal(accepted.state.growth.evidence['insight:pack'].status, 'accepted');
+    assert.ok(accepted.state.entities.pc.sheet.passives[decision.passive.id]);
+    assert.equal(events(chat, accept.index).filter(e => e.t === 'passive.gained').length, 1);
 });
 
 test('Kampfregie: own words always open the story, also in the mechanical mode', async () => {

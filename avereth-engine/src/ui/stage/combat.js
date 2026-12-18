@@ -102,7 +102,7 @@ function toolbar(menu,cs,panel,api) {
         <div class="ac-actions">${actions || 'No actions available'}</div>`;
 }
 function choices(a,cs,panel,label,busy) {
-    const moving=cs.minor && cs.minor!=='sidestep';
+    const moving=cs.minorMoves;
     const c=cs.choice;
     const canAim=!a || a.needsTarget || a.optionalTarget;
     const step=cs.draft?.selection?.steps?.find(s=>s.kind==='move' || s.dir);
@@ -130,7 +130,8 @@ function plan(a,cs,panel,projected,label) {
     const warning=p.status==='approach_only'?'Approach only · no attack':cs.choice.hint||p.reason;
     const action=p.status==='legal' && a?.label;
     const changes=p.paths?.length?[]:(p.steps||[]).map(s=>label(s.id)+' '+path(s));
-    const text=[...before,action,...costs,ref,action && impact?.reach && 'Range '+impact.reach,
+    const dose=p.restore && p.restore.resource.toUpperCase()+' '+p.restore.before+' → '+p.restore.after+' / '+p.restore.max;
+    const text=[...before,action,dose,...costs,ref,action && impact?.reach && 'Range '+impact.reach,
         action && impact && [impact.band,...impact.targets.map(label)].filter(Boolean).join(' · '),
         ...after,...changes,warning,p.ahead?.length && 'May act first · '+p.ahead.map(label).join(', '),
         panel.move && 'Choose movement target',!a && 'Choose a figure or skill'].filter(Boolean);
@@ -154,7 +155,7 @@ function field(v,panel,api,cs,a,p,cast) {
         const affected=impact?.targets.includes(id);
         const chosen=current===id && (!a || a.needsTarget || a.optionalTarget);
         const step=cs.draft?.selection?.steps?.find(s=>s.kind==='move' || s.dir);
-        const move=(cs.minor && cs.minor!=='sidestep' && (step?.target || c.moveTarget)===id) || (a?.optionalTarget && chosen);
+        const move=(cs.minorMoves && (step?.target || c.moveTarget)===id) || (a?.optionalTarget && chosen);
         const band=f.band && (id!=='pc' || v.origin!=='pc')?f.band:'';
         const place=[f.x!=null?'x '+signed(f.x):'',band,f.steps!=null && id!==v.origin?signed(f.dx):''].filter(Boolean).join(' · ');
         const tag=[roles[role],states[f.status],covers[f.cover],f.sidestep?'Dodge':''].filter(Boolean).join(' · ');
@@ -210,14 +211,14 @@ export function renderCombat(container,api,controls,prior=api.motion==='full'?ca
     const v=combatView(state,revision,content,{relativeTo:panel.origin,menu:cs.view?.menu});
     const label=id=>v.figures.find(f=>f.id===id)?.label || 'Unknown';
     const notes=planningBar(api,cs,v);
-    if(api.planning)cs={...cs,minor:null,choice:{...api.pencil.note,aim:'target'},draft:null,bands:[]};
+    if(api.planning)cs={...cs,minor:null,minorMoves:false,choice:{...api.pencil.note,aim:'target'},draft:null,bands:[]};
     const a=cs.options.find(o=>o.key===cs.choice.action);
     if(panel.action!==a?.key) {
         panel.action=a?.key;
         if(a)panel.group=category(a);
         panel.move=false;
     }
-    if(!cs.minor || cs.minor==='sidestep')panel.move=false;
+    if(!cs.minorMoves)panel.move=false;
     const p=a && cs.draft?.selection?preview(state,revision,content,{encounter:v.encounter,...cs.draft}):null;
     const root=document.createElement('section');
     root.className='avs-combat';

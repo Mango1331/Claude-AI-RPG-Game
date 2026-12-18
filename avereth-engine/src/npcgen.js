@@ -18,6 +18,13 @@ export function scaleCreature(anchor, level, type, content, variation = null) {
         mdef: Math.max(0, roundHalfUp((anchor.mdef + 1) * (1 + sc.mdef.coef * g) - 1)),
         init: roundHalfUp(anchor.init * (1 + sc.init.coef * g)),
     };
+    // A shell on two large body plans trades physical armor for a magical barrier.
+    // Receives the creature's own level only. No scaling against an observer.
+    const shell = content.rules.fe?.foes?.carapace;
+    if (shell && ['ogre','armored_beast'].includes(anchor.id)) {
+        p.mdef += roundHalfUp(shell * (1 + sc.mdef.coef * g));
+        p.def = Math.floor(p.def / 2);
+    }
     // individual variation (Content #7): an individual the story establishes as bigger or stronger than ordinary ones of
     // its kind, after Level scaling and before Elite/Boss, fixed once (live run 30.09.2026 22:41: the "big boar" had the
     // numbers of a common one)
@@ -40,7 +47,9 @@ export function scaleCreature(anchor, level, type, content, variation = null) {
     return {
         model: 'creature', anchor: anchor.id, body_plan: anchor.name, level, rank: rankOf(level, content), type: type || 'normal', ...(variation === 'strong' ? { variation } : {}),
         max_hp: p.hp, atk: p.atk, def: p.def, mdef: p.mdef, init: p.init,
-        attack: { name: anchor.attack, damage_type: anchor.damage_type, range: anchor.range },
+        attack: content.rules.fe?.foes?.reach && anchor.id === 'ogre'
+            ? { name: 'Sweeping Club', damage_type: anchor.damage_type, range: 'SHORT' }
+            : { name: anchor.attack, damage_type: anchor.damage_type, range: anchor.range },
         // a body plan without a temperament (slime, skeleton, ghoul, goblin shaman) has none: no undefined field that a
         // save and reload would drop (research 10: the start fight's slime showed the difference)
         ...(anchor.temperament !== undefined ? { temperament: anchor.temperament } : {}),
@@ -49,6 +58,11 @@ export function scaleCreature(anchor, level, type, content, variation = null) {
 
 /** Level for a newly instantiated creature without an established Level (Content #7). */
 /** A new outdoor threat's fixed level comes from its role and local world danger. */
+/** Local windows take precedence over the land on the open road. */
+export function roadHumanWindow(content, areaLevels, land) {
+    return areaLevels || content.rules?.fe?.foes?.roads?.[land] || null;
+}
+
 export function encounterHumanLevel(template, areaLevels, key) {
     const band = template?.level;
     if (!band || !Number.isInteger(band.min) || !Number.isInteger(band.max) || band.max < band.min) return null;

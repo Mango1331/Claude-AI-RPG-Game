@@ -1,5 +1,5 @@
 // Core rules executed by the engine, on a Level-1 PC of Ruleset 2: the defense floor, Combat V3 (legal attacks connect,
-// no random Crit, true Ambush ×1.5, cover), Initiative from AGI and half of PER (N10-02), range legality, effects, NPC
+// source-bound criticals when enabled, true Ambush ×1.5, cover), Initiative from AGI and half of PER (N10-02), range legality, effects, NPC
 // policy, DefeatXP lock and the Level-up loop. .305: the worked examples of the Ruleset-1 class kits are retired with it.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -53,22 +53,62 @@ test('defense floor: damage never drops below 10% of Modified Power before varia
     assert.equal(s.final, Math.max(1, Math.round(s.post_def * 0.9)));
 });
 
-test('an ordinary legal attack always connects and never crits: 300 seeded attacks, every strike deals damage', () => {
-    let strikes = 0;
+// Independent expectation for the starter sword and the specific Heavy Slash fixture.
+function expectedSlash(per = 5, opening = false) {
+    const rules = content.rules.fe?.combat;
+    if (!rules || rules.crit === false || opening && rules.ambushRoll === false) return {chance:0};
+    const defined = rules.skills?.['warrior.heavy_slash'] || { chance:6, mult:2.1 };
+    const base = defined.chance * (rules.critScale ?? 100) / 100;
+    const bonus = Math.max(0, Math.floor((per - 5) / 5)) * (rules.precision ?? 1);
+    const chance = base ? Math.round(Math.min(rules.cap ?? 45, base + bonus)) : 0;
+    const multiplier = Math.min(rules.maxMult ?? 2.4, defined.mult + (opening ? 0.5 : 0));
+    return {chance,multiplier};
+}
+
+test('300 seeded legal attacks connect. Only an enabled Heavy Slash has a critical roll on the starter sword', () => {
+    const {chance,multiplier} = expectedSlash();
+    let strikes = 0, criticals = 0;
     for (let seed = 1; seed <= 150; seed++) {
         for (const skill of ['warrior.basic_attack', 'warrior.heavy_slash']) {
             const g = newWarrior();
             spawn(g, 'mon.boar', { band: 'ENGAGED' });
             const ctx = encounter(g, new Dice(seed, 0), { actor: 'pc', target: 'mon.boar', skill }, ['mon.boar']);
+            const index = ctx.dice.n;
+            const canCrit = skill === 'warrior.heavy_slash' && chance > 0;
+            const panel = damagePreview(ctx.enc, content, 'mon.boar', g.state).find(p=>p.skill===skill);
+            assert.equal(panel.crit_chance, canCrit ? chance/100 : undefined);
+            assert.equal(panel.crit_multiplier, canCrit ? multiplier : undefined);
+            assert.equal(ctx.dice.n, index);
             const r = attackAction(ctx, 'pc', 'mon.boar', skill);
+            assert.deepEqual(ctx.dice.log.filter(d=>d.n>=index).map(d=>d.kind),
+                canCrit ? ['variance','d100'] : ['variance']);
+            assert.equal(ctx.dice.n, index + (canCrit ? 2 : 1));
             for (const s of r.strikes) {
                 strikes += 1;
                 assert.ok(s.final >= 1 && s.hp_after < s.hp_before, `seed ${seed} ${skill}`);
-                assert.equal(s.crit, undefined, `seed ${seed} ${skill}: no random Crit`);
+                if (!canCrit) {
+                    assert.equal(s.crit_roll, undefined);
+                    assert.equal(s.crit, undefined);
+                    assert.equal(s.crit_chance, undefined);
+                    continue;
+                }
+                const roll = new Dice(seed, index + 1).d100();
+                assert.equal(s.crit_roll, roll);
+                assert.equal(ctx.dice.log.at(-1).value, roll);
+                if (roll <= chance) {
+                    criticals++;
+                    assert.deepEqual(s.crit, {ambush:false,kind:'regular',multiplier,chance:chance/100,sources:[skill]});
+                } else {
+                    assert.equal(s.crit, undefined);
+                    assert.equal(s.crit_chance, chance/100);
+                }
+                assert.equal(s.final, Math.max(1, Math.round(s.post_def * s.variance * (roll <= chance ? multiplier : 1))));
             }
         }
     }
     assert.equal(strikes, 300);
+    if (chance > 0 && chance < 100) assert.ok(criticals>0 && criticals<150);
+    else assert.equal(criticals, chance ? 150 : 0);
     // creatures too: the boar's Gore lands every time, with no Hit value in its profile
     for (let seed = 1; seed <= 50; seed++) {
         const g = newWarrior();
@@ -158,20 +198,31 @@ test('an out-of-range attack is illegal before any cost, ammunition or roll (Cor
     assert.equal(dice.n, rolled);
 });
 
-test('Alaric\'s Ambush only against a genuinely unaware target; its Opening Action is a guaranteed Critical Hit ×1.5', () => {
+test('Only an unaware target grants a guaranteed ×1.5 opening. The optional roll shares its ceiling', () => {
+    const {chance,multiplier} = expectedSlash(5, true);
     for (const [aware, ambush] of [['unaware', true], ['suspicious', false], ['aware', false]]) {
-        const g = newWarrior();
-        spawn(g, 'mon.boar', { aware, band: 'ENGAGED' });
-        const dice = scriptedDice({ variance: [1] });
-        const ctx = encounter(g, dice, { actor: 'pc', target: 'mon.boar', skill: 'warrior.heavy_slash' }, ['mon.boar']);
-        assert.equal(ctx.enc.ambush, ambush, aware);
-        if (!ambush) continue;
-        const res = runCombat(ctx, null);
-        const opening = res.records[0];
-        assert.equal(opening.opening, true);
-        assert.equal(opening.strikes[0].crit.multiplier, 1.5);
-        assert.equal(opening.strikes[0].final, Math.round(opening.strikes[0].post_def * 1.5)); // variance 1.0, ×1.5, round once
-        assert.equal(dice.log.filter((x) => x.kind === 'd100').length, 0, 'no Hit or Crit roll');
+        for (const roll of [1,100]) {
+            const g = newWarrior();
+            spawn(g, 'mon.boar', { aware, band: 'ENGAGED' });
+            const dice = scriptedDice({ variance:[1], d100:[roll] });
+            const ctx = encounter(g, dice, { actor:'pc', target:'mon.boar', skill:'warrior.heavy_slash' }, ['mon.boar']);
+            assert.equal(ctx.enc.ambush, ambush, aware);
+            if (!ambush) continue;
+            const opening = runCombat(ctx, null).records[0];
+            const hit = opening.strikes[0];
+            const expected = roll <= chance ? multiplier : 1.5;
+            assert.equal(opening.opening, true);
+            assert.equal(hit.crit.ambush, true);
+            assert.equal(hit.crit.multiplier, expected);
+            assert.equal(hit.final, Math.round(hit.post_def * expected));
+            const draws = dice.log.filter(x=>x.kind === 'd100');
+            assert.deepEqual(draws.map(x=>x.value), chance ? [roll] : []);
+            assert.equal(hit.crit_roll, chance ? roll : undefined);
+            if (chance) {
+                assert.equal(draws[0].label,'critical pc->mon.boar');
+                assert.equal(hit.crit.kind, roll<=chance ? 'ambush_double' : 'ambush');
+            }
+        }
     }
 });
 
@@ -195,14 +246,15 @@ test('N10-02 Initiative = floor(AGI + PER × 0.5) for every core-stat combatant;
     assert.deepEqual(initiativeOrder(ctx.enc, scriptedDice({ pick: ['npc.b', 'pc'] })), ['npc.b', 'pc', 'npc.a', 'npc.c']);
 });
 
-// N10-02/N10-03 (ENT-444/445): until N9 "PER stays out of combat math". PER now enters a fight only through Initiative and
-// the Skills whose scaling names it (Piercing Thrust, Bow Shot, dynamic precision Skills); an AGI Skill deals the same
-test('PER enters combat only through Initiative and the Skills that name it: the same Heavy Slash fight with PER 1 and PER 11 deals the same damage; its non-combat checks stay', () => {
+test('PER changes Initiative and eligible crit chance, not Heavy Slash raw power or guaranteed connection', () => {
     const fight = (per) => {
         const g = newWarrior();
         Object.assign(g.state.entities.pc.sheet.stats, { AGI: 6, PER: per });
         spawn(g, 'mon.wolf', { anchor: 'wolf', band: 'ENGAGED' });
         const ctx = encounter(g, new Dice(99, 0), { actor: 'pc', target: 'mon.wolf', skill: 'warrior.heavy_slash' }, ['mon.wolf']);
+        const p = damagePreview(ctx.enc, content, 'mon.wolf', g.state).find(a=>a.skill==='warrior.heavy_slash');
+        const {chance} = expectedSlash(per);
+        assert.equal(p.crit_chance, chance ? chance/100 : undefined);
         const res = runCombat(ctx, null);
         return { order: ctx.enc.order, init: ctx.enc.combatants.pc.fixed.init, records: res.records.map((r) => (r.strikes || []).map((s) => s.final)) };
     };

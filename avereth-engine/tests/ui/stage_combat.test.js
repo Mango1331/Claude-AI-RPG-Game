@@ -112,7 +112,9 @@ test('G20 · Sofortiges Ende ohne aktive Begegnung, keine Animation allein aus d
     const feedback=result(s,r);
     assert.equal(feedback.timeline.at(-1).kind,'end');
     assert.equal(feedback.timeline.at(-1).xp,165);
-    assert.equal(feedback.timeline.filter(e=>e.kind==='hit').length,2);
+    // The level difference leaves the second lookout on 1 HP. Retaliation and Dole's hit finish this same turn.
+    assert.deepEqual(feedback.timeline.filter(e=>e.kind==='hit').map(e=>[e.actor,e.target]),
+        [['pc',left],['pc',right],[right,'pc'],[dole,right]]);
     assert.equal(result(s,{state:r.state,events:[]}),null);
     r.state.scene.concealed.push(right);
     assert.equal(JSON.stringify(result(s,r)).includes(right),false);

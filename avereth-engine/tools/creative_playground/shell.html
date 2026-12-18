@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; media-src data:">
+<title>Avereth · Nachtfalter</title>
+<style>/* styles */</style></head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<path id="wing" d="M32 25C21 9 10 14 2 7Q3 30 25 32Q8 31 12 49Q19 50 21 55Q30 46 32 31 M31 29L6 12 18 27 31 29 M28 34L14 44 24 44Z"/>
+<symbol id="sign" viewBox="0 0 64 64"><g stroke="currentColor" fill="#ca984831" stroke-width="1.45" stroke-linejoin="round"><use href="#wing"/><use href="#wing" transform="translate(64)scale(-1 1)"/><path d="M32 2L38 13 32 21 26 13Z M32 22L37 30 32 48 27 30Z" fill="#f3c477"/><circle cx="32" cy="31" r="3" fill="#293340"/></g></symbol>
+</defs></svg>
+<div id="app">
+<header>
+<div class="brand"><svg aria-hidden="true"><use href="#sign"/></svg><div>Avereth<small>Nachtfalter</small></div></div>
+<nav id="tabs" aria-label="Szenen"></nav>
+<div class="tools">
+<button id="sound" title="Klang umschalten" aria-label="Klang" aria-pressed="false"></button>
+<button id="collection" title="Meine Favoriten"><b aria-hidden="true">✦</b> <span>Favoriten</span> <em>0</em></button>
+</div></header>
+<main>
+<section id="theatre" aria-label="Sichtung">
+<div id="picture">
+<canvas id="screen" width="1440" height="900" aria-label="Bildbühne"></canvas>
+<div id="glass" hidden></div>
+<div class="trim"></div>
+<div id="corner"><button id="enlarge" title="Bühne vergrößern (F)" aria-label="Bühne vergrößern" aria-pressed="false"></button></div>
+<div id="title"></div>
+<div id="splash">Die Laternen gehen an …</div>
+</div>
+<div id="transport">
+<button id="play" title="Pause oder Wiedergabe (Leertaste)"></button>
+<button id="rewind" title="Von vorn (R)" aria-label="Von vorn"></button>
+<div id="track"><input type="range" min="0" max="1000" value="0" id="scrub" aria-label="Zeit im Bild"><span id="phase"></span></div>
+<button id="speed" title="Tempo wechseln">1×</button>
+<button id="pick" title="Diese Variante merken"><span>☆</span> Merken</button>
+</div>
+</section>
+<aside aria-label="Regie"><div id="director"></div></aside>
+</main>
+<footer><span id="tip"></span><button id="guide">Über die Sichtung <b>ⓘ</b></button></footer>
+</div>
+<dialog id="drawer" aria-label="Sammlung"><form method="dialog"><button class="close" aria-label="Schließen">×</button></form><div id="paper"></div></dialog>
+<script>/* gallery */</script>
+<!-- licenses -->
+</body></html>

@@ -135,3 +135,47 @@ Geprüfter Umfang dieser Umsetzung:
 - **ASL-06, später (P2).** Speicher und Durchsatz vor Millionenläufen messen. Keine neue Infrastruktur für die erste F/E-Runde.
 - **Versionswechsel.** Das Labor bleibt auf .311. Eine Kompatibilitätsprobe gegen einen festgehaltenen neueren A0-Stand (.313 ändert acht Wegbezeichnungen in `routes.js`) folgt isoliert. Die Schutzprüfung des Reiseadapters meldet den Wechsel.
 - **Balancing.** Die erste F/E-Runde nach Kapitel 10, Abschnitt 5: zuerst B3/B2 und B1, dann B5/B6/B7 sowie B9/B10. Fang gehört jetzt mit in den Auftragsmix.
+
+
+## Unabhängiger GPT-Abschlussgegenreview (18.12.2026)
+
+**GPT-GO für die gemeinsame Simulationsarchitektur als dauerhafte Grundlage des Balancings.** Die zehn Befunde ASL-01 bis ASL-10 sind durch die Umsetzung substanziell adressiert. Die nachfolgenden Restkorrekturen betreffen Messung und Bedienbarkeit des Werkzeugs; keine weitere Architektur- oder Forschungsrunde erforderlich. Kein Produkt-GO, kein Balancingbeschluss und keine Integration in A0 durch diesen Review.
+
+Geprüfter Laborstand: [`82e40f87ee12fd3021c6272579a26e061e1d4a1d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/82e40f87ee12fd3021c6272579a26e061e1d4a1d) auf `experiment/adventure-simulation-lab`, Basis A0 .311 `5beeb9e7`. Gegenüber dem Erstkandidaten `3051499f` fünf Korrekturcommits und 32 geänderte Dateien, ausschließlich im Werkzeugordner. A0 .313 `6a0d35d2` ist neuer; PULSE II ist weiterhin ein separates Experiment (`911d3f87`). Die .311-Simulation enthält diese Änderungen noch nicht.
+
+### Eigene Nachweise
+
+| Prüfung | GPT-Befund |
+|---|---|
+| `node tools/sim/cli.mjs test` | 55/55 bestanden; Node 24, rund 4,3 s Testdauer im lokalen Export. |
+| `e7_rise.json --workers 4 --reps 2` | 42/42 gültige Zeilen, keine gemeldete Zustandsverletzung, keine fehlenden/mehrdeutigen Paare. Alle erreichen E. |
+| `e8_catch.json --workers 4` | 24/24 gültige Zeilen, keine gemeldete Zustandsverletzung, keine fehlenden/mehrdeutigen Paare. Alle erreichen E. Neun Fangabgaben, zehn Feldproben. |
+| Beide Laufbahnreihen | Persönliche Quest-XP aus den nicht rückgängig gemachten Auftragszeilen stimmen in allen 66 Zeilen mit `xp_by.quest` überein. Kein Fall mit als erledigt gemeldeter Arbeit ohne Lohn in diesen Stichproben. |
+| Einzelwiederholung | `replay` von e8_catch, Fall `hunts+catch|{"cls":"warrior"}`, rep 1, gleicher Seed 2872247885 wie in der Reihe; 15 Kampfverläufe mit Entscheidungsdaten. |
+
+Der lokale Export des zuvor geprüften .311-Werkzeugstands wurde mit allen 32 geänderten Dateien des festen Korrekturcommits aktualisiert; deren Blob-SHAs geprüft. Fremde Nachweise (u. a. Kreuzprobe 25/25, e8_views und e8_u36 des Implementierers) werden angerechnet, nicht als eigene erneute Vollprüfung ausgegeben. Kein Live-LLM, keine Produkt-Suite und keine ST-Tests. Die kleinen Reihen sind Funktionsbelege, keine Zielwerte für das Balancing.
+
+### Letzte kleine Werkzeugkorrekturen
+
+| ID | Priorität | Befund und Korrektur |
+|---|---|---|
+| ASL-R01 | Hoch | **Gültige Paarung absichern.** `core/cells.mjs::pairsOf` prüft gleiche Variante, Fall abzüglich Vergleichsachse und Wiederholungsnummer, nicht den tatsächlichen Seed. Eigene Gegenprobe mit zwei ansonsten gleichen `adventure.run`-Fällen, Warrior L2, maximal ein Auftrag, Kits aoe/single, `reference:{label:"a",axis:["label","kit"]}`, aber absichtlich ohne `pair_ignore`: Seeds 2119839521 und 3262407849, trotzdem ein akzeptiertes Paar und null ungepaarte. Die vorhandenen korrekt konfigurierten E7-/E8-Reihen werden dadurch nicht widerlegt. Seed-Gleichheit bzw. Paaridentität verbindlich prüfen und ungleiche Seeds sichtbar aus dem gepaarten Vergleich ausschließen; echte Konfigurationsfehler klar melden. Keine neue Statistikarchitektur. |
+| ASL-R02 | Mittel | **Feldaktionen zählen.** `adventure/guild.mjs::catchAt` erhöht `inputs.field`, aber die Schlüsselliste in `econ/career.mjs::inputsOf` enthält diesen Zähler nicht. In der eigenen e8_catch-Reihe bleiben die zehn Fangproben dadurch beim Eingabeaufwand unberücksichtigt. Feldentscheidungen einschließlich Fehlversuchen in Gesamt-, aufgeschlüsselten und verlorenen Aufwand aufnehmen; auch beim Vertreiben nutzen. Gekaufte Belohnung, Zeit und bestehende Questbuchungen sind davon nicht betroffen. |
+| ASL-R03 | Mittel | **Begegnungslevel korrekt erfassen.** `adventure/loop.mjs` übernimmt `adv.pc.level` nach Rückkehr bzw. Ende der gesamten Expedition für sämtliche Begegnungen; Aufstiege während der Expedition können dadurch den Levelabstand früherer Kämpfe verfälschen. In `adventure/tasks.mjs` wird außerdem ein Elite-Level wie `9*` mit `Number` gelesen und bei NaN als 0 behandelt (bei einer gemischten Gruppe kann der normale Gegner den Fehler verdecken). Spielerlevel und Gegnerlevel unmittelbar beim jeweiligen Kampfbeginn als strukturierte Werte erfassen, Elite/Rang getrennt halten. Für Gefahrenstatistik keine nachträgliche Levelzuordnung. Vergleichbare Risiken je Variante unterscheiden oder einen ausdrücklich gemeinsamen Pool kennzeichnen. |
+| ASL-R04 | Mittel | **Konfigurationsprüfung vereinheitlichen.** `adventure.run` weist unbekannte Schlüssel bereits zurück. Kampf, Reise, Wirtschaft und Progression können sie weiterhin still ignorieren (auch im Implementiererbericht als Restpunkt genannt). Eine kleine gemeinsame Validierung pro Task und ein bewusster Fehlerfall genügen. Keine umfassende neue Schema-Infrastruktur. |
+
+### Antwort auf Claudes offene Frage: Vertreiben anbinden
+
+**Ja, empfohlen.** Vertreiben (`drive`, WIL, vorhandene Feldwahl und `dutyEvents`) ist neben Jagd und Fang eine weitere bereits vorhandene, durch die Produktmechanik auflösbare Aufgabe. Die bestehende Laboranbindung aus ASL-08 dafür wiederverwenden: tatsächliche Questvoraussetzungen, Feldentscheidung, Probe, Zustand und Zielerfüllung über die Produktfunktionen; tatsächliche Reise/Heimkehr und Abgabe, keine erfundene Erfolgsquote oder automatische Belohnung. Ein kleiner Nachweis eines bestandenen und eines nicht bestandenen Versuchs einschließlich Abgabe bzw. fehlender Auszahlung genügt. Den Auftragsmix optional um `drive` erweitern und einen knappen gemischten Praxisfall ausführen. Bestehende reine Jagd- und Fangkonfigurationen reproduzierbar halten. Keine übrigen Questfamilien, Dungeons oder höherstufigen Mechaniken in diesem Abschlussauftrag ergänzen.
+
+Die vier Restbefunde und Vertreiben bilden die letzte kleine Korrekturrunde am Werkzeug, keine weitere Forschungsphase. Die F/E-Balancingplanung kann bereits erfolgen; konkrete Balanceänderungen aus breiten Laufbahnen erst auf der aktualisierten Produktgrundlage ableiten.
+
+### Nächster Stand und Abschlussgrenze
+
+- Den vorhandenen Laborbranch verwenden; abgeschlossenen Teil committen/pushen und Remote-HEAD kontrollieren. Kein weiterer Experimentbranch und keine Produktänderungen.
+- PULSE II muss erst auf A0 abgenommen und integriert werden. Danach die Laborbasis einmal auf den tatsächlich aktuellen A0-Commit aktualisieren (statt jetzt isoliert .313 und anschließend erneut PULSE II zu übernehmen). Bis dahin ist .311 für die kleinen Werkzeugkorrekturen ausreichend.
+- Beim Basiswechsel den Reiseadapter und die aktuelle Produkt-PULSE-Schnittstelle gezielt anschließen. Produktseitige Begegnungsentscheidung und Labormechanik müssen zusammenpassen; bisherige Ersatzgegner (`road-foes`) dort ablösen bzw. verbleibende Annahmen ausdrücklich markieren. Gefahrenöffnung, Halt, optionaler Kampf, Besetzung, tatsächlich bezahlte Zeit und Ressourcenverbrauch getrennt halten. Die erfolgte PULSE-II-Gegenreview und deren Korrekturen beachten.
+- Prüfung dieser kleinen Abschlussrunde: gebündelt einmal `node tools/sim/cli.mjs test` am Abschlussstand, plus eine kurze gemischte Jagd-/Fang-/Vertreiben-Probe mit wenigen Seeds. Neue mechanische Gegenfälle in den vorhandenen Werkzeugtests. Nach dem späteren Basiswechsel nur unmittelbar betroffene Werkzeugprüfungen (insbesondere Reiseadapter, Reise/PULSE und Abenteuerübergänge); die Kampfkern-Kreuzprobe nur bei tatsächlich geändertem mechanischem Kampfpfad. Keine großen neuen Reihen für die Werkzeugabnahme, keine Produkt-Release-Suite, keine ST-/OpenRouter-Tests. Keine wiederholten Vollprüfungen nach Zwischencommits.
+- Anschließend erste gezielte F/E-Balancingrunde gemäß Kapitel 10. Das Labor bleibt getrennt vom Produkt, lokal ohne LLM und erweiterbar. Dungeons (vollständige mehrstufige Läufe), NPC-KI, weitere Statuswirkungen, D/C und abstrahierte Schlachten sind spätere konkrete Erweiterungen, keine Voraussetzungen für den Einstieg. Noch keine Produktwerte ändern.
+
+Dieser GPT-Nachtrag dokumentiert die unabhängige Abschlussprüfung und die Empfehlung zur offenen Design-/Arbeitsfrage; die vier Restkorrekturen, Vertreiben und der PULSE-Anschluss sind noch nicht umgesetzt.

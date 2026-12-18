@@ -25,17 +25,17 @@
 // (run.effort). The strategy's memory of a failed attempt is the player's, not the state's: it survives the reload
 // (run.memory) and makes him give up a hunt after avoidAfter deaths on it (Infinity: the stubborn stress case).
 // Units: an attempt (one cycle with a job, deaths included), a quest (a Guild contract's id), a turn-in (paid).
-import { town, job, recover, inputsOf, clearScene, sitesOf, boardOffer, payContract } from '../econ/career.mjs';
+import { town, job, recover, inputsOf, INPUTS, clearScene, sitesOf, boardOffer, payContract } from '../econ/career.mjs';
 import { develop, buildOf } from '../progression/develop.mjs';
 import { membership } from '../../../src/v4/domain.js';
-import { enterHall, leaveHall, register, readBoard, playable, progressOf, huntCount, accept, turnIn, abandon, promote, watchContracts, catchAt, latchSince } from './guild.mjs';
+import { enterHall, leaveHall, register, readBoard, playable, progressOf, huntCount, accept, turnIn, abandon, promote, watchContracts, endTurn, catchAt, driveAt, latchSince } from './guild.mjs';
 import { check } from './invariants.mjs';
 
 const DAY = 1440, MORNING = 8 * 60;
 
 // the lab's records of a cycle that go back with the journal on a reload (ASL-02)
 const RUN_LISTS = ['purchases', 'sales', 'refused', 'targets', 'worn_later'];
-const RUN_VALUES = ['lodging', 'min_gold', 'first_gear', 'target', 'unmet', 'board', 'fallbacks', 'area', 'idle_days', 'idle_minutes'];
+const RUN_VALUES = ['lodging', 'min_gold', 'first_gear', 'target', 'unmet', 'board', 'fallbacks', 'area', 'idle_days', 'idle_minutes', 'failed'];
 const markRun = (run) => ({ len: Object.fromEntries(RUN_LISTS.map((k) => [k, run[k].length])), val: JSON.parse(JSON.stringify(Object.fromEntries(RUN_VALUES.map((k) => [k, run[k] ?? null])))) });
 function rewindRun(run, m) {
   const lost = { purchases: run.purchases.length - m.len.purchases, sales: run.sales.length - m.len.sales, lodging: run.lodging - m.val.lodging };
@@ -77,8 +77,12 @@ const huntWork = (adv, q, need, maxFights, encounter = 'quota') => ({
   },
 });
 
-/** The animal of a catch contract once the engine has made it (field.js ward: the bound ref of its anchor). */
-const fieldWard = (adv, q) => { const x = adv.s.quests[q.id], o = x?.objectives?.[0]; return o ? adv.s.anchors?.[x.anchors?.[o.anchor]]?.bound?.self?.ref : null; };
+
+/** The highest foe level above his own, both at the fight's start (null without levels). */
+const gapOf = (f) => (f.foe_levels?.length && f.pc_level != null ? Math.max(...f.foe_levels) - f.pc_level : null);
+
+/** His inputs by kind (econ/career.mjs INPUTS; field = catch and drive tries, ASL-R02). */
+const inputsBy = (adv) => Object.fromEntries(INPUTS.map((k) => [k, adv.counters[`inputs.${k}`] || 0]));
 
 /** Choose among today's listings: playable, the level window nearest his wish (strategy work_offset), then the payout. */
 function choose(adv, S, listed, avoid = () => false, kinds = ['hunt']) {
@@ -95,20 +99,20 @@ function choose(adv, S, listed, avoid = () => false, kinds = ['hunt']) {
  * opts: {strategy (economy lab entry), home, build, deathPolicy 'reload'|'end', maxContracts, stopLevel, maxDays,
  * maxReloads, danger, market, fallback 'lab'|'wait', idleDays, retries, maxFights, avoidAfter, encounter 'quota'|{fixed},
  * stopTurnIns (he stops after that many contracts done, ASL-10), kinds (['hunt'], with 'catch' also live captures, ASL-08),
- * catchTries (3: catch attempts at the place before he goes home without the animal)}.
+ * catchTries, driveTries (3: field attempts at the place before he goes home with the work undone)}.
  * He starts at home (placeAt).
  */
 export function adventure(adv, model, { strategy: S, home, build = null, deathPolicy = 'reload', maxContracts = 20, stopLevel = null, maxDays = null, maxReloads = 20,
   danger = {}, market = {}, fallback = 'lab', idleDays = 1, retries = 1, maxFights = 8, avoidAfter = 2, encounter = 'quota', stopTurnIns = null,
-  kinds = ['hunt'], catchTries = 3 } = {}) {
+  kinds = ['hunt'], catchTries = 3, driveTries = 3 } = {}) {
   if (adv.s.scene.at !== home) throw Error(`adventure: he starts at home (${home}), not at ${adv.s.scene.at}`);
   const minute0 = adv.minute, gold0 = adv.pc.gold, B = buildOf(build || 'balanced'), rings = sitesOf(adv, home);
   const run = { area: Math.max(1, adv.pc.level - 1), jobs: [], purchases: [], sales: [], targets: [], target: null, refused: [], unmet: {}, lodging: 0, worn_later: [],
     developments: [], deaths: 0, reloads: 0, lost_inputs: 0, first_gear: null, min_gold: adv.pc.gold, level_at: {}, ended: null,
     contracts: [], violations: [], promotions: [], idle_days: 0, idle_minutes: 0, fallbacks: 0, board: { posted: 0, listed: 0, playable: 0, kinds: {}, seen: {} }, registration: null,
-    effort: { attempts: 0, deaths: 0, reloads: 0, lost_inputs: 0, lost_minutes: 0, discarded: { purchases: 0, sales: 0, lodging: 0 }, min_gold_seen: adv.pc.gold },
-    memory: { quest: {}, species: {} }, avoided: 0, abandoned: 0, encounters: [], at_e: null, first_death: null,
-    assumptions: new Set(['lab-market', 'lab-lodging', 'town-walk', 'hall-walk', 'hunt-groups', 'inputs-count', ...(market.master ? ['lab-market-master'] : []), ...(fixedOf(encounter) ? [`hunt-fixed-${fixedOf(encounter)}`] : []), ...(kinds.includes('catch') ? ['catch-tries'] : [])]) };
+    effort: { attempts: 0, deaths: 0, reloads: 0, lost_inputs: 0, lost_by: {}, lost_minutes: 0, discarded: { purchases: 0, sales: 0, lodging: 0 }, min_gold_seen: adv.pc.gold },
+    memory: { quest: {}, species: {} }, avoided: 0, abandoned: 0, failed: 0, encounters: [], at_e: null, first_death: null,
+    assumptions: new Set(['lab-market', 'lab-lodging', 'town-walk', 'hall-walk', 'hunt-groups', 'inputs-count', ...(market.master ? ['lab-market-master'] : []), ...(fixedOf(encounter) ? [`hunt-fixed-${fixedOf(encounter)}`] : []), ...(kinds.some((k) => k !== 'hunt') ? ['field-tries'] : [])]) };
   const after = (step) => { const v = check(adv, step, { gold0 }); if (v.length) run.violations.push(...v.slice(0, 5)); };
   let since = adv.journal.raw.length, idle = 0, active = null;
 
@@ -122,7 +126,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     if ((stopLevel && adv.pc.level >= stopLevel) || (maxDays && (adv.minute - minute0) / DAY >= maxDays)) { run.ended = 'limit'; break; }
     if (stopTurnIns && run.contracts.filter((x) => !x.reverted && x.outcome === 'done').length >= stopTurnIns) { run.ended = 'turn-ins'; break; }
     adv.journal.observer = null; // the engine's watch is on only while he holds a catch (watchContracts)
-    const snap = adv.journal.snapshot(), mark = markRun(run), in0 = inputsOf(adv), minute = adv.minute;
+    const snap = adv.journal.snapshot(), mark = markRun(run), in0 = inputsOf(adv), by0 = inputsBy(adv), minute = adv.minute;
     adv.count('contracts');
     // purchase and the night (econ/career.mjs town)
     town(adv, model, S, run, market);
@@ -134,6 +138,8 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     let pick = null, lab = null;
     // his memory: a hunt he died on avoidAfter times is given up at the desk, and not taken again
     const avoid = (q) => (run.memory.quest[q.id] || 0) >= avoidAfter;
+    // a drive's window past without the occupiers gone: the engine fails the contract at the turn's end (no pay, no penalty)
+    if (endTurn(adv).length) { run.failed++; if (active && adv.s.quests[active.id]?.status === 'failed') active = null; }
     if (active && adv.s.quests[active.id]?.status === 'active' && avoid(adv.s.quests[active.id])) { abandon(adv, adv.s.quests[active.id]); run.abandoned++; run.avoided++; active = null; }
     if (active && adv.s.quests[active.id]?.status === 'active') pick = { q: adv.s.quests[active.id], play: playable(adv.s.quests[active.id], kinds), retry: true };
     else {
@@ -152,6 +158,8 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
       run.avoided += before;
       pick = choose(adv, S, b.listed, avoid, kinds);
       if (pick) {
+        // field work: the engine's watch sees the acceptance (dutyEvents books the site's occupation on it)
+        if (pick.play.kind !== 'hunt') watchContracts(adv);
         const r = accept(adv, pick.q);
         if (r.status !== 'resolved') { run.refused.push({ what: pick.q.title, reason: r.line?.slice(0, 160) }); pick = null; } else active = { id: pick.q.id, tries: 0 };
       }
@@ -171,27 +179,33 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     idle = 0;
     // journey, fights or retreat at the ground, journey back (econ/career.mjs job)
     const q = pick?.q, play = pick?.play;
+    let fieldResult = null;
     const need = pick ? play.need : 0;
-    // a catch: the engine watches his contract from here (the animal at its place, in his custody, the latch at the hall)
-    if (play?.kind === 'catch') watchContracts(adv);
+    // field work (catch, drive): the engine watches his contract from here (the animals at their place, the catch in his
+    // custody and the latch at the hall, the drive judged at its window's end)
+    const field = !!play && play.kind !== 'hunt';
+    if (field) watchContracts(adv);
+    const fieldWork = field && (play.kind === 'catch' ? (a) => catchAt(a, q, catchTries) : (a) => driveAt(a, q, driveTries));
     const res = !pick ? job(adv, model, lab, home, { danger })
-      : play.kind === 'catch'
-        ? job(adv, model, { fam: 'guild:catch', level: play.levels?.[1] ?? adv.pc.level, site: play.site, ring: null, work: { max: 0, field: (a) => catchAt(a, q, catchTries), until: (a) => !!a.s.entities[fieldWard(a, q)]?.custody } }, home, { danger })
+      : field
+        ? job(adv, model, { fam: `guild:${play.kind}`, level: play.levels?.[1] ?? adv.pc.level, site: play.site, ring: null, work: { max: 0, field: (a) => (fieldResult = fieldWork(a)), until: () => !!fieldResult?.success } }, home, { danger })
         : job(adv, model, { fam: 'guild:hunt', level: q.hunt.levels?.[1] ?? adv.pc.level, site: q.hunt.at, ring: null, work: huntWork(adv, q, need, maxFights, encounter) }, home, { danger });
     clearScene(adv);
     run.effort.attempts++;
     const row = { n: run.contracts.length + 1, source: pick ? 'guild' : 'lab', kind: play?.kind || 'lab', id: q?.id || `lab.${adv.counters.jobs}`, title: q?.title || `${lab.fam} (lab board)`, rank: q?.rank || null,
-      ...(res.field ? { field: res.field } : {}), species: q?.hunt?.species || (play?.kind === 'catch' ? q.objectives[0].animal.species : null), window: q?.hunt?.levels || null, need, outcome: res.outcome, retry: !!pick?.retry, fights: res.fights.length,
+      ...(res.field ? { field: res.field } : {}), species: q?.hunt?.species || (field ? q.objectives[0].animal.species : null), window: q?.hunt?.levels || null, need, outcome: res.outcome, retry: !!pick?.retry, fights: res.fights.length,
       ...(res.outcome === 'death' ? { death: res.out?.outcome === 'death' ? { where: 'road out', foes: res.out.foes } : res.back?.outcome === 'death' ? { where: 'road back', foes: res.back.foes } : { where: 'site', foes: res.fights.at(-1)?.foes || [] } } : {}),
       reached: res.reached ?? null, home: res.home ?? null, pc_level: adv.pc.level, minute: adv.minute - minute0, input: in0 };
     // every encounter of the attempt, the reverted ones included (risk per encounter, ASL-02)
     const dead = res.outcome === 'death';
-    for (const f of res.fights) run.encounters.push({ n: row.n, where: f.where, foes: f.foes || [], outcome: f.outcome, pc_level: adv.pc.level, ...(dead ? { reverted: true } : {}), ...(f.trace ? { rounds: f.rounds, executed: f.executed, trace: f.trace } : {}) });
+    // levels as they were at each fight's start (ASL-R03), not after the expedition
+    for (const f of res.fights) run.encounters.push({ n: row.n, where: f.where, foes: f.foes || [], outcome: f.outcome, pc_level: f.pc_level ?? null, foe_levels: f.foe_levels || [], foe_types: f.foe_types || [], gap: gapOf(f), ...(dead ? { reverted: true } : {}), ...(f.trace ? { rounds: f.rounds, executed: f.executed, trace: f.trace } : {}) });
     if (dead) {
       run.deaths++;
       run.effort.deaths++;
       const foes = row.death.foes || [];
-      if (!run.first_death) run.first_death = { attempt: row.n, where: row.death.where, foes, pc_level: adv.pc.level, gap: foes.length ? Math.max(...foes.map((f) => Number(String(f).split('@')[1]) || 0)) - adv.pc.level : null };
+      const last = res.fights.at(-1);
+      if (!run.first_death) run.first_death = { attempt: row.n, where: row.death.where, foes, pc_level: last?.pc_level ?? null, foe_levels: last?.foe_levels || [], foe_types: last?.foe_types || [], gap: last ? gapOf(last) : null };
       run.memory.quest[row.id] = (run.memory.quest[row.id] || 0) + 1;
       if (row.species) run.memory.species[row.species] = (run.memory.species[row.species] || 0) + 1;
       run.contracts.push({ ...row, done: pick ? progressOf(adv, q, play).done : 0, reverted: deathPolicy !== 'end' && run.reloads < maxReloads });
@@ -202,6 +216,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
       adv.count('inputs.reload', overhead);
       run.lost_inputs += inputsOf(adv) - in0;
       run.effort.lost_inputs += inputsOf(adv) - in0;
+      for (const [k, v] of Object.entries(inputsBy(adv))) if (v - by0[k]) run.effort.lost_by[k] = (run.effort.lost_by[k] || 0) + v - by0[k];
       run.effort.lost_minutes += adv.minute - minute;
       adv.journal.restore(snap, `death in contract ${row.n}`);
       const lost = rewindRun(run, mark);
@@ -225,7 +240,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
       // into the hall: a catch latches on that arrival (the animal handed over), then the engine counts the progress
       const k0 = adv.journal.raw.length;
       enterHall(adv);
-      if (play.kind === 'catch') latchSince(adv, k0);
+      if (field) latchSince(adv, k0);
       const count = progressOf(adv, q, play);
       let gross = 0;
       if (count.done >= count.need) {
@@ -262,9 +277,9 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
   adv.journal.observer = null;
   return {
     ended: run.ended, level: adv.pc.level, rank: adv.rank, guild_rank: membership(adv.s)?.rank || null, gold: adv.pc.gold, min_gold: run.min_gold, xp: adv.pc.xp,
-    minutes: adv.minute - minute0, days: Math.round(((adv.minute - minute0) / DAY) * 10) / 10, inputs: inputsOf(adv),
+    minutes: adv.minute - minute0, days: Math.round(((adv.minute - minute0) / DAY) * 10) / 10, inputs: inputsOf(adv), inputs_by: inputsBy(adv),
     gold_by: t.gold, xp_by: t.xp, minutes_by: t.minutes, lost_inputs: run.lost_inputs, deaths: run.deaths, reloads: run.reloads,
-    effort: run.effort, memory: run.memory, avoided: run.avoided, abandoned: run.abandoned, encounters: run.encounters, at_e: run.at_e, first_death: run.first_death,
+    effort: run.effort, memory: run.memory, avoided: run.avoided, abandoned: run.abandoned, failed: run.failed, encounters: run.encounters, at_e: run.at_e, first_death: run.first_death,
     contracts: run.contracts, board: boardOut(run.board), idle_days: run.idle_days, idle_minutes: run.idle_minutes, fallbacks: run.fallbacks, promotions: run.promotions, registration: run.registration,
     purchases: run.purchases, sales: run.sales, developments: run.developments, level_at: run.level_at, refused: run.refused, unmet: run.unmet, lodging: run.lodging,
     class: adv.pc.evolution ? { name: adv.pc.evolution.name, direction: adv.pc.evolution.direction } : null, violations: run.violations, assumptions: [...run.assumptions],

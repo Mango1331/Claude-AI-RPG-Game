@@ -1,0 +1,13 @@
+{
+  "_note": "Abschlusskorrektur · the optional contract mix, small: hunts only against hunts, live captures and drive-offs of the board (family drive, DRIVE: the product's field choice, #field drive an easy WIL check per occupier present, #field stand to hold the watch, judged at the window's end; a window passed without the occupiers gone: the engine fails the contract). Few seeds, a plausibility check, no measurement series.",
+  "task": "adventure.run",
+  "reps": 3,
+  "pair_ignore": ["kinds", "label"],
+  "reference": { "label": "hunts", "axis": ["kinds", "label"] },
+  "defaults": { "level": 1, "potions": { "hp": 1 }, "max_contracts": 20, "stop_level": 15, "death_policy": "reload", "strategy": "sofortkaeufer" },
+  "grid": { "cls": ["warrior", "mage", "rogue"] },
+  "cases": [
+    { "id": "hunts", "label": "hunts", "kinds": ["hunt"] },
+    { "id": "mix", "label": "hunt+catch+drive", "kinds": ["hunt", "catch", "drive"] }
+  ]
+}

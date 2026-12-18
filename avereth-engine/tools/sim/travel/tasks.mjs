@@ -5,11 +5,12 @@
 // danger_offset, danger_behaviour; deadline (minutes from the start), obstacle_minutes.
 import { createAdventurer } from '../core/adventurer.mjs';
 import { band, wilson, fmtShare } from '../core/stats.mjs';
-import { specOf } from '../core/character.mjs';
+import { specOf, SPEC_KEYS } from '../core/character.mjs';
 import { cellsOf, setupOf, md } from '../core/cells.mjs';
 import { journey, placeAt } from './journey.mjs';
 
 export const journeyTask = {
+  keys: [...SPEC_KEYS, 'from', 'to', 'prefer', 'mode', 'animals', 'agi', 'base_kph', 'danger_level', 'danger_offset', 'danger_behaviour', 'deadline', 'obstacle_minutes'],
   run(cs, { c, seed, profile }) {
     const adv = createAdventurer(c, specOf(cs), { seed, profile });
     const setup = placeAt(adv, cs.from) ? [`start at ${cs.from} (setup)`] : [];

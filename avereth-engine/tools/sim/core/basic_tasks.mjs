@@ -1,13 +1,14 @@
 // Two small tasks of the foundation (Etappe 1), as working examples of runner, variants, journal and profiles:
 //   core.character  build a character by engine steps and report its derived values
 //   core.rest       a character at reduced HP/MP/STA rests for N hours: time.advanced + recoveryEvents through the journal
-import { createCharacter, describe } from './character.mjs';
+import { createCharacter, describe, SPEC_KEYS } from './character.mjs';
 import { Journal } from './journal.mjs';
 import { recoveryEvents } from '../../../src/v4/commands.js';
 import { deriveCharacter } from '../../../src/derived.js';
 import { band } from './stats.mjs';
 
 export const character = {
+  keys: SPEC_KEYS,
   run(cs, { c, seed }) {
     const { state, setup } = createCharacter(c, cs, seed);
     return { cls: cs.cls, level: state.entities.pc.sheet.level, ...describe(state, c), setup, status_detail: 'product' };
@@ -20,6 +21,7 @@ export const character = {
 };
 
 export const rest = {
+  keys: [...SPEC_KEYS, 'start', 'hours', 'why'],
   run(cs, { c, seed }) {
     const { state } = createCharacter(c, cs, seed);
     const sh = state.entities.pc.sheet, d = deriveCharacter(sh, c);

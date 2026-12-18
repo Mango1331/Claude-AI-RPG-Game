@@ -16,7 +16,7 @@ import { gearGold } from '../core/character.mjs';
 import { cellsOf, keyOf, pairsOf, setupOf, md } from '../core/cells.mjs';
 import { band, wilson, fmtShare, mcnemar } from '../core/stats.mjs';
 import { fight } from '../tactics/fight.mjs';
-import { situationOf } from '../tactics/situation.mjs';
+import { situationOf, SITUATION_KEYS } from '../tactics/situation.mjs';
 import { deriveCharacter, rankOf } from '../../../src/derived.js';
 import { buildOf } from './develop.mjs';
 import { wardProbe } from './ward.mjs';
@@ -26,6 +26,7 @@ const gearLabel = (g) => (!g || g === 'starter' ? 'starter' : typeof g === 'stri
 const sum = (o) => Object.values(o || {}).reduce((a, b) => a + (Number(b) || 0), 0);
 
 export const buildTask = {
+  keys: ['cls', 'level', 'kit', 'gear', 'potions', 'companions', 'build', 'path', ...SITUATION_KEYS],
   async run(cs, { c, seed, profile }) {
     const B = buildOf(cs.build || 'balanced'), level = cs.level ?? 5;
     const evolution = level >= 15 ? { direction: B.direction } : null;
@@ -78,7 +79,7 @@ export const buildTask = {
       b.gear_gold[c.gear] = c.gear_gold;
     }
     return {
-      reference: { build: ref.build || 'balanced', gear: ref.gear || 'starter' }, cells, unpaired: { missing: P.missing, ambiguous: P.ambiguous },
+      reference: { build: ref.build || 'balanced', gear: ref.gear || 'starter' }, cells, unpaired: { missing: P.missing, ambiguous: P.ambiguous, seed_mismatch: P.seed_mismatch },
       paired: Object.values(pairs).map((x) => ({ ...x, mcnemar_p: mcnemar(x.only_ref, x.only_this).p })),
       budget: Object.fromEntries(Object.entries(budget).map(([k, v]) => [k, { points: [...v.points], same_points: v.points.size === 1, gear_gold: v.gear_gold }])),
       errors: rows.filter((r) => r.status !== 'ok').length,
@@ -88,7 +89,8 @@ export const buildTask = {
     const L = ['# progression.build', '', `Reference: build ${summary.reference.build}, gear ${summary.reference.gear}. ${summary.errors} errors.`, '',
       '| situation | build | gear | gold | points | evolution | max HP | ATK/MATK | n | win | death | fled | HP left (median) |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|'];
     for (const x of summary.cells) L.push(`| ${md(x.situation)} | ${x.build} | ${x.gear} | ${x.gear_gold} | ${x.points} | ${x.evolution || '–'} | ${x.max_hp} | ${x.atk}/${x.matk} | ${x.n} | ${fmtShare(x.win)} | ${fmtShare(x.death)} | ${fmtShare(x.fled)} | ${x.hp_share.median} |`);
-    L.push('', `## Paired with the reference (same variant, case and seed; ${summary.unpaired.missing} rows without a reference, ${summary.unpaired.ambiguous} with an ambiguous one, left out)`, '', '| situation | build | gear | pairs | wins ref | wins | only ref | only this | HP better/worse | McNemar p |', '|---|---|---|---|---|---|---|---|---|---|');
+    L.push('', `## Paired with the reference (same variant, case and seed; ${summary.unpaired.missing} rows without a reference, ${summary.unpaired.ambiguous} with an ambiguous one, ${summary.unpaired.seed_mismatch} on another seed, left out)`, '',
+      ...(summary.unpaired.seed_mismatch ? ['**Configuration error:** rows meet their reference on another seed: put build and gear into pair_ignore.', ''] : []), '| situation | build | gear | pairs | wins ref | wins | only ref | only this | HP better/worse | McNemar p |', '|---|---|---|---|---|---|---|---|---|---|');
     for (const x of summary.paired) L.push(`| ${md(x.situation)} | ${x.build} | ${x.gear} | ${x.pairs} | ${x.win_ref} | ${x.win} | ${x.only_ref} | ${x.only_this} | ${x.hp_better}/${x.hp_worse} | ${x.mcnemar_p.toFixed(3)} |`);
     L.push('', '## Budget', '', '| situation | same points | points | gear gold by set |', '|---|---|---|---|');
     for (const [k, v] of Object.entries(summary.budget)) L.push(`| ${md(k)} | ${v.same_points ? 'yes' : '**no**'} | ${v.points.join(', ')} | ${Object.entries(v.gear_gold).map(([g, x]) => `${g} ${x}`).join(' · ')} |`);
@@ -97,6 +99,7 @@ export const buildTask = {
 };
 
 export const wardTask = {
+  keys: ['cls', 'level', 'kit', 'stats', 'potions', 'foe', 'gap', 'count', 'band', 'opening', 'first', 'then', 'ward', 'attack'],
   async run(cs, { c, seed, profile }) {
     const level = cs.level ?? 4;
     const adv = createAdventurer(c, { cls: cs.cls || 'mage', level, kit: cs.kit || 'single', stats: cs.stats || { INT: 1, WIL: 1, AGI: 1 }, potions: cs.potions ?? null }, { seed, profile });

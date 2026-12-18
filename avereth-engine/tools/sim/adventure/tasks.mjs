@@ -14,7 +14,8 @@
 // ASL-10: stop_turn_ins (he stops after n contracts done); follow_up {anchor, species, offset [lo, hi] to his level,
 // count, band, opening}: one more fight in his end state, nothing refilled, no rest (a marked lab situation).
 // ASL-08: kinds (["hunt"]; ["hunt", "catch"] also takes the board's live captures: the product's field choice, an AGI
-// check, the animal in his custody to the hall), catch_tries (3).
+// check, the animal in his custody to the hall), catch_tries (3); "drive" also the board's drive-offs (the product's
+// field choice, a WIL check per occupier, the watch held where none is present, judged at the window's end), drive_tries (3).
 // Config: reference = {label} for the paired comparison (same pair and repetition = same seed, same death policy);
 // pair the strategies with pair_ignore ["strategy", "market", "strategy_overrides", "label"] (Etappe 7).
 import { createAdventurer } from '../core/adventurer.mjs';
@@ -41,7 +42,7 @@ const nameOf = (x, d) => (typeof x === 'string' ? x : x?.name || d);
 
 const KEYS = new Set(['id', 'pair', 'key', 'label', 'cls', 'level', 'kit', 'gear', 'potions', 'companions', 'build', 'profile', 'profile_overrides', 'strategy', 'strategy_overrides',
   'home', 'death_policy', 'max_contracts', 'stop_level', 'max_days', 'market', 'fallback', 'idle_days', 'retries', 'max_fights', 'avoid_after', 'max_reloads',
-  'danger_level', 'danger_offset', 'danger_behaviour', 'encounter', 'stop_turn_ins', 'follow_up', 'trace', 'kinds', 'catch_tries']);
+  'danger_level', 'danger_offset', 'danger_behaviour', 'encounter', 'stop_turn_ins', 'follow_up', 'trace', 'kinds', 'catch_tries', 'drive_tries']);
 const ELSEWHERE = { mode: 'travel.journey (travel modes are not in the adventure loop)', animals: 'travel.journey', agi: 'travel.journey (the AGI pace is not in the adventure loop)',
   base_kph: 'travel.journey', prefer: 'travel.journey', stats: 'the build key (its weights set the stats)', evolution: 'progression (the loop takes the offers as they come)',
   foe: 'tactics.fight', count: 'tactics.fight or encounter', band: 'tactics.fight', opening: 'tactics.fight', danger: 'danger_level, danger_offset, danger_behaviour' };
@@ -49,7 +50,7 @@ const ELSEWHERE = { mode: 'travel.journey (travel modes are not in the adventure
 export function checkKeys(cs) {
   const bad = Object.keys(cs).filter((k) => !KEYS.has(k));
   if (bad.length) throw Error(`adventure.run does not take ${bad.map((k) => `"${k}"${ELSEWHERE[k] ? ` (use ${ELSEWHERE[k]})` : ''}`).join(', ')}; it takes ${[...KEYS].filter((k) => !['id', 'pair', 'key'].includes(k)).join(', ')}`);
-  if (cs.kinds != null && !(Array.isArray(cs.kinds) && cs.kinds.length && cs.kinds.every((k) => ['hunt', 'catch'].includes(k)))) throw Error(`kinds: a list of "hunt", "catch", not ${JSON.stringify(cs.kinds)}`);
+  if (cs.kinds != null && !(Array.isArray(cs.kinds) && cs.kinds.length && cs.kinds.every((k) => ['hunt', 'catch', 'drive'].includes(k)))) throw Error(`kinds: a list of "hunt", "catch", "drive", not ${JSON.stringify(cs.kinds)}`);
   if (cs.encounter != null && cs.encounter !== 'quota' && !(typeof cs.encounter === 'object' && Number.isInteger(cs.encounter.fixed) && cs.encounter.fixed >= 1 && cs.encounter.fixed <= 6)) throw Error(`encounter: 'quota' or {fixed: 1..6}, not ${JSON.stringify(cs.encounter)}`);
 }
 const dangerOf = (cs) => ({ ...(cs.danger_level ? { level: cs.danger_level } : {}), ...(cs.danger_offset ? { offset: cs.danger_offset } : {}), ...(cs.danger_behaviour ? { behaviour: cs.danger_behaviour } : {}) });
@@ -81,6 +82,8 @@ function pooled(rr) {
 }
 
 export const adventureTask = {
+  keys: [...KEYS],
+  check: checkKeys,
   async run(cs, { c, seed }) {
     checkKeys(cs);
     const model = await econModel();
@@ -102,7 +105,7 @@ export const adventureTask = {
     const r = adventure(adv, model, { strategy: S, home, build, deathPolicy: cs.death_policy || 'reload', maxContracts: cs.max_contracts ?? 20, stopLevel: cs.stop_level ?? 29,
       maxDays: cs.max_days ?? null, market: { master: cs.market === 'master' }, fallback: cs.fallback || 'lab', idleDays: cs.idle_days ?? 1, retries: cs.retries ?? 1, maxFights: cs.max_fights ?? 8,
       avoidAfter: cs.avoid_after === 'never' ? Infinity : cs.avoid_after ?? 2, maxReloads: cs.max_reloads ?? 20, danger, encounter, stopTurnIns: cs.stop_turn_ins ?? null,
-      kinds: cs.kinds || ['hunt'], catchTries: cs.catch_tries ?? 3 });
+      kinds: cs.kinds || ['hunt'], catchTries: cs.catch_tries ?? 3, driveTries: cs.drive_tries ?? 3 });
     // what he has at the end (ASL-10): his resources as the run left them, then the follow-up fight in that state
     const dEnd = deriveCharacter(adv.pc, c), end = { hp: adv.pc.hp, max_hp: dEnd.maxHp, mp: adv.pc.mp, max_mp: dEnd.maxMp, sta: adv.pc.sta, max_sta: dEnd.maxSta, potions: hpPotions(adv), to_e: Math.max(0, 15 - adv.pc.level) };
     let follow_up = null;
@@ -123,12 +126,13 @@ export const adventureTask = {
       death_policy: cs.death_policy || 'reload', fallback: cs.fallback || 'lab', home, start_gold: gold0,
       start, end, ...(follow_up ? { follow_up } : {}), by_source: bySource(r.contracts), kit: Array.isArray(cs.kit) ? cs.kit.join('+') : cs.kit || 'aoe', gear_setup: typeof cs.gear === 'object' ? JSON.stringify(cs.gear) : cs.gear || 'starter',
       danger: { level: danger.level || 'content', ...danger }, encounter: typeof encounter === 'object' ? `fixed ${encounter.fixed}` : encounter, buy: nameOf(cs.strategy, 'sofortkaeufer'), fight_policy: profile.name,
-      ended: r.ended, level: r.level, rank: r.rank, guild_rank: r.guild_rank, gold: r.gold, min_gold: r.min_gold, days: r.days, minutes: r.minutes, inputs: r.inputs,
+      ended: r.ended, level: r.level, rank: r.rank, guild_rank: r.guild_rank, gold: r.gold, min_gold: r.min_gold, days: r.days, minutes: r.minutes, inputs: r.inputs, inputs_by: r.inputs_by,
       deaths: r.deaths, reloads: r.reloads, lost_inputs: r.lost_inputs,
       attempts: r.contracts.length, attempts_kept: kept.length, quests: new Set(guild.map((x) => x.id)).size, turned_in: kept.filter((x) => x.outcome === 'done' && (x.pay_gross ?? x.pay) > 0).length,
       guild_contracts: guild.length, guild_done: guild.filter((x) => x.outcome === 'done' && x.pay > 0).length, lab_contracts: kept.filter((x) => x.source === 'lab').length, idle_days: r.idle_days, idle_minutes: r.idle_minutes,
-      effort: r.effort, avoided: r.avoided, abandoned: r.abandoned, at_e: r.at_e, first_death: r.first_death, max_reloads: cs.max_reloads ?? 20, avoid_after: cs.avoid_after ?? 2,
-      encounters: r.encounters.map((e) => [e.n, e.where, e.foes.join('+'), e.outcome, e.pc_level, e.reverted ? 1 : 0]), ...(adv.trace ? { fights: r.encounters } : {}),
+      effort: r.effort, avoided: r.avoided, abandoned: r.abandoned, failed: r.failed, at_e: r.at_e, first_death: r.first_death, max_reloads: cs.max_reloads ?? 20, avoid_after: cs.avoid_after ?? 2,
+      // [contract, where, foes, outcome, his level at the start, reverted, highest foe level above his, elites] (ASL-R03)
+      encounters: r.encounters.map((e) => [e.n, e.where, e.foes.join('+'), e.outcome, e.pc_level, e.reverted ? 1 : 0, e.gap, e.foe_types.filter((t) => t !== 'normal').length]), ...(adv.trace ? { fights: r.encounters } : {}),
       board: r.board, promotions: r.promotions, first_promotion_level: r.promotions[0]?.level ?? null, registration_fee: r.registration?.fee ?? null,
       gold_by: r.gold_by, xp_by: r.xp_by, class: r.class, developments: r.developments.length, violations: r.violations, violation_count: r.violations.length,
       kinds: (cs.kinds || ['hunt']).join('+'), level_at: r.level_at, contract_log: r.contracts.map((x) => ({ n: x.n, id: x.id, source: x.source, kind: x.kind, ...(x.field ? { field: x.field } : {}), title: x.title, species: x.species, window: x.window, need: x.need, done: x.done, outcome: x.outcome, reached: x.reached, home: x.home,
@@ -173,7 +177,7 @@ export const adventureTask = {
     if (refLabel) {
       const axis = config.reference.axis || SERIES;
       const P = pairsOf(ok, { axis, isRef: (r) => r.label === refLabel });
-      unpaired = { missing: P.missing, ambiguous: P.ambiguous, axis };
+      unpaired = { missing: P.missing, ambiguous: P.ambiguous, seed_mismatch: P.seed_mismatch, axis };
       const g = {};
       for (const [a, b] of P.pairs) (g[keyOf(b, ['cls'])] ||= []).push([a, b]);
       for (const [k, pp] of Object.entries(g)) {
@@ -195,10 +199,10 @@ export const adventureTask = {
     // risk per encounter (ASL-02): every fight of every attempt (reverted ones included) by foe kind, number and level
     // above him (the highest foe), with its outcome
     const ee = {};
-    for (const r of ok) for (const [, where, foes, outcome, lvl] of r.encounters || []) {
+    // per variant (a content variant changes the risk); level gap and elites as recorded at the fight's start (ASL-R03)
+    for (const r of ok) for (const [, where, foes, outcome, , , gap, elites] of r.encounters || []) {
       const list = foes ? foes.split('+') : [], kinds = [...new Set(list.map((f) => f.split('@')[0]))].sort().join('+') || '?';
-      const gap = list.length ? Math.max(...list.map((f) => Number(f.split('@')[1]) || 0)) - lvl : null;
-      const k = `${kinds}|${list.length}|${gap}|${where}`, x = (ee[k] ||= { foes: kinds, count: list.length, gap, where, n: 0, win: 0, fled: 0, death: 0, other: 0 });
+      const k = `${r.variant}|${kinds}|${list.length}|${gap}|${elites}|${where}`, x = (ee[k] ||= { variant: r.variant, foes: kinds, count: list.length, gap, elites: elites || 0, where, n: 0, win: 0, fled: 0, death: 0, other: 0 });
       x.n++; x[['win', 'fled', 'death'].includes(outcome) ? outcome : 'other']++;
     }
     const encounters = Object.values(ee).sort((a, b) => b.death - a.death || b.n - a.n);
@@ -230,7 +234,8 @@ export const adventureTask = {
       for (const x of summary.classes) L.push(`| ${vcol(x)}${x.cls} | ${x.death_policy} ${line(x)}`);
     }
     if (summary.paired?.length) {
-      L.push('', `## Paired with ${summary.reference} (same variant, case and seed apart from ${summary.unpaired.axis.join(', ')}; pooled over the classes; ${summary.unpaired.missing} rows without a reference, ${summary.unpaired.ambiguous} with an ambiguous one, left out)`, '',
+      L.push('', `## Paired with ${summary.reference} (same variant, case and seed apart from ${summary.unpaired.axis.join(', ')}; pooled over the classes; ${summary.unpaired.missing} rows without a reference, ${summary.unpaired.ambiguous} with an ambiguous one, ${summary.unpaired.seed_mismatch} on another seed, left out)`, '',
+        ...(summary.unpaired.seed_mismatch ? [`**Configuration error:** ${summary.unpaired.seed_mismatch} rows meet their reference on another seed: put ${summary.unpaired.axis.join(', ')} into pair_ignore.`, ''] : []),
         '| series | death policy | setup | pairs | both reached E | days this − ref | inputs this − ref | faster | deaths ref / this | reached only ref / only this | McNemar p |', '|---|---|---|---|---|---|---|---|---|---|---|');
       for (const x of summary.paired) { L.push(`| ${vcol(x)}${md(x.series)} | ${x.death_policy} | ${md(x.setup || '–')} | ${x.pairs} | ${x.both} | ${fmtBand(x.days_diff, 1)} | ${fmtBand(x.inputs_diff, 0)} | ${fmtShare(x.faster)} | ${x.deaths_ref} / ${x.deaths} | ${x.only_ref} / ${x.only_this} | ${x.p == null ? '–' : x.p.toFixed(3)} |`); }
     }
@@ -244,8 +249,8 @@ export const adventureTask = {
       for (const x of summary.deaths_by) L.push(`| ${x.cls} | ${x.where} | ${x.foes} | ${x.n} |`);
     }
     if (summary.encounters?.length) {
-      L.push('', '## Encounters by foes, number and level above him (all attempts, reverted ones included; the 30 with most deaths, then most fights)', '', '| foes | number | level above him | where | fights | won | fled | died | other |', '|---|---|---|---|---|---|---|---|---|');
-      for (const x of summary.encounters.slice(0, 30)) L.push(`| ${md(x.foes)} | ${x.count} | ${x.gap ?? '–'} | ${x.where} | ${x.n} | ${x.win} | ${x.fled} | ${x.death} | ${x.other} |`);
+      L.push('', '## Encounters by foes, number and level above him (all attempts, reverted ones included; the 30 with most deaths, then most fights)', '', '| variant | foes | number | elites | level above him (at the start) | where | fights | won | fled | died | other |', '|---|---|---|---|---|---|---|---|---|---|---|');
+      for (const x of summary.encounters.slice(0, 30)) L.push(`| ${x.variant} | ${md(x.foes)} | ${x.count} | ${x.elites} | ${x.gap ?? '–'} | ${x.where} | ${x.n} | ${x.win} | ${x.fled} | ${x.death} | ${x.other} |`);
     }
     L.push('', '## Board listings by kind (all runs)', '', '| kind | listings |', '|---|---|');
     for (const [k, v] of Object.entries(summary.board_kinds).sort((a, b) => b[1] - a[1])) L.push(`| ${k} | ${v} |`);

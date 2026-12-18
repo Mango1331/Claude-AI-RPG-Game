@@ -43,16 +43,18 @@ export function pairsOf(rows, { axis, isRef }) {
     refs.set(k, r);
   }
   const pairs = [];
-  let missing = 0, ambiguous = 0;
+  let missing = 0, ambiguous = 0, seed_mismatch = 0;
   for (const r of rows) {
     if (isRef(r)) continue;
     const k = `${keyOf(r, axis)}|${r.rep}`;
     if (dup.has(k)) { ambiguous++; continue; }
     const ref = refs.get(k);
     if (!ref) { missing++; continue; }
+    // ASL-R01: a pair is one only on the same dice; another seed (the axis is not in pair_ignore) is left out and named
+    if (ref.seed !== r.seed) { seed_mismatch++; continue; }
     pairs.push([ref, r]);
   }
-  return { pairs, missing, ambiguous };
+  return { pairs, missing, ambiguous, seed_mismatch };
 }
 
 /** A markdown table cell: pipes escaped. */

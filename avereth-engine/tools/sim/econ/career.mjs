@@ -30,10 +30,13 @@ import { enterMarket, leaveMarket, buyRestore, shelfPrice, gearOnOffer, hudTrade
 
 export const SITE_WORK_MINUTES_PER_INPUT = 10; // lab assumption: non-fight work at a site
 export const RING_WEIGHTS = [0.5, 0.35, 0.15]; // lab assumption: how far the board's sites lie (R0 own countryside …)
-const INPUTS = ['trade', 'equip', 'fight', 'travel', 'rest', 'contract', 'site', 'reload'];
+// field: a field choice (catch, drive), failed tries included (ASL-R02)
+export const INPUTS = ['trade', 'equip', 'fight', 'travel', 'rest', 'contract', 'site', 'field', 'reload'];
 
 export const company = (adv) => following(adv.s).map((m) => m.who);
 const book = (adv, events, cause, ref = null) => adv.journal.book(events, { module: 'econ', cause, ref });
+/** Levels at the fight's start (ASL-R03): his, and each foe's with its type apart (never read back from a label). */
+export const levelsAt = (r) => ({ pc_level: r.pc_level, foe_levels: r.foes.map((f) => f.level), foe_types: r.foes.map((f) => f.type || 'normal') });
 export const inputsOf = (adv) => INPUTS.reduce((n, k) => n + (adv.counters[`inputs.${k}`] || 0), 0);
 const hpShare = (adv) => adv.pc.hp / deriveCharacter(adv.pc, adv.c).maxHp;
 const carried = (adv, f) => Object.values(adv.s.objects || {}).filter((o) => o.holder?.entity === 'pc' && f(o));
@@ -250,7 +253,7 @@ export function job(adv, model, offer, home, opts = {}) {
       if (work?.until(adv)) break;
       const r = fight(adv, work ? work.situation(adv, k) : siteSituation(adv, offer, k), { path: 'play', trace: adv.trace || 'none' });
       adv.count('inputs.fight', r.decisions || 0);
-      out.fights.push({ where: 'site', outcome: r.outcome, foes: r.foes.map((f) => `${f.anchor || f.npc}@${f.level}${f.type === 'elite' ? '*' : ''}`), rounds: r.rounds, potions: r.items_used, xp: r.xp.pc || 0, gold: r.gold, ...(r.returned ? { returned: r.returned } : {}), ...(r.trace ? { executed: r.executed, trace: r.trace } : {}) });
+      out.fights.push({ where: 'site', outcome: r.outcome, foes: r.foes.map((f) => `${f.anchor || f.npc}@${f.level}${f.type === 'elite' ? '*' : ''}`), ...levelsAt(r), rounds: r.rounds, potions: r.items_used, xp: r.xp.pc || 0, gold: r.gold, ...(r.returned ? { returned: r.returned } : {}), ...(r.trace ? { executed: r.executed, trace: r.trace } : {}) });
       if (r.outcome === 'death') return { ...out, outcome: 'death' };
       clearScene(adv);
       if (r.outcome !== 'win') { out.outcome = 'retreat'; break; }

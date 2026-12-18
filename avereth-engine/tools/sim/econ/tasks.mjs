@@ -29,6 +29,7 @@ const sum = (o, f = () => true) => Object.entries(o || {}).filter(([k, v]) => f(
 const per100 = (x, inputs) => (inputs ? Math.round((100 * x) / inputs * 10) / 10 : null);
 
 export const careerTask = {
+  keys: ['cls', 'level', 'potions', 'stats', 'build', 'strategy', 'strategy_overrides', 'companions', 'home', 'death_policy', 'max_jobs', 'stop_level', 'max_minutes', 'danger', 'market'],
   async run(cs, { c, seed }) {
     const model = await econModel();
     const S = strategyOf(cs);
@@ -94,6 +95,7 @@ export const careerTask = {
 
 let lab = null;
 export const fastTask = {
+  keys: ['cls', 'strategy', 'variant_market', 'max_inputs', 'stop_level', 'mode', 'death_policy'],
   async run(cs, { seed }) {
     if (!lab) lab = await (await import('./sim/lab.mjs')).makeLab();
     const s = lab.run({ cls: cs.cls, strategy: cs.strategy || 'sofortkaeufer', variant: cs.variant_market || 'V0_ist', seed, maxInputs: cs.max_inputs ?? 600, stopLevel: cs.stop_level ?? 29,

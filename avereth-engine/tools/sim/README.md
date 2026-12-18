@@ -46,6 +46,7 @@ node tools/sim/cli.mjs run tools/sim/configs/e7_spirit.json --workers auto      
 node tools/sim/cli.mjs run tools/sim/configs/e8_views.json --workers auto        # reine Gilde (wait) gegen gemischt (lab), vorab festgelegt
 node tools/sim/cli.mjs run tools/sim/configs/e8_u36.json --workers auto          # U36-Plausibilität: zwei Startsets, drei Abgaben, Folgekampf
 node tools/sim/cli.mjs run tools/sim/configs/e8_catch.json --workers auto        # Lebendfang über die Feldwahl des Produkts gegen nur Jagden
+node tools/sim/cli.mjs run tools/sim/configs/e8_mix.json --workers auto          # kleiner Mix: Jagd, Fang, Vertreiben
 node tools/sim/cli.mjs run <config.json> --workers auto       # Worker-Threads
 node tools/sim/cli.mjs replay <config.json> --case <id> --rep <n> --out row.json   # eine Zeile erneut, mit allen Kampfprotokollen
 node tools/sim/cli.mjs test                                    # alle Werkzeugtests (tools/sim/**/*.test.mjs)
@@ -84,6 +85,13 @@ gezählt, nie still verworfen.
 - **Fälle:** `defaults` ⊕ Rasterpunkt aus `grid` ⊕ Eintrag aus `cases`.
 - **Seeds:** aus dem Fallschlüssel ohne Variante. Alle Varianten eines Falls würfeln gleich (gepaarter Vergleich).
   `pair_ignore` nennt Fallschlüssel, die den Seed nicht ändern (etwa `path`: Spielzug- und Kernpfad auf denselben Würfeln).
+  Ein Paar gilt nur auf demselben Seed (ASL-R01, `core/cells.mjs pairsOf`): eine Reihe, die ihre Referenz auf anderem
+  Seed trifft, bleibt draußen und erscheint als `seed_mismatch` mit **Konfigurationsfehler** im Bericht (Achse fehlt in
+  `pair_ignore`).
+- **Konfigurationsprüfung (ASL-R04):** vor dem ersten Job prüft `checkCases` (`core/runner.mjs`) jeden Fall jeder
+  Aufgabe gegen `COMMON_KEYS` (`id`, `pair`, `key`, `label`, `profile`, `profile_overrides`) und die Schlüssel der
+  Aufgabe (`task.keys`, dazu `task.check` für Werte). Ein unbekannter Schlüssel bricht den Lauf mit
+  `config: <Aufgabe> does not take "<Schlüssel>"` ab; nichts fällt still auf einen Standard zurück.
 - **Varianten:** `patches` ändern Content-Werte im Speicher, bevor die Engine sie liest (`set`, `mul`, `add`;
   Pfad `<datei>.json:<pfad>` mit `[id=wolf]`, `[*]`, `[3]`). Ganze Zahlen bleiben ganz. `lab` setzt registrierte
   Laborparameter für Mechaniken, die das Produkt nicht hat; sie erscheinen im Meta-Block mit `product: false`.
@@ -232,8 +240,9 @@ repariert.
 
 | Schritt | Engine (Produktweg) | Labor |
 |---|---|---|
-| Auftrag | Gilde des Produkts ([adventure/guild.mjs](adventure/guild.mjs)): Halle der Stadt aus dem Content, `guild.register` und Karte über `nativePay`, Tagesbrett `boardFor` → `engineBoard` → `postBoard`, `quest.accept`, `quest.turn_in`, `quest.abandon`, `guild.promote` | Wahl unter den Aushängen: eine Weltjagd (DEFEAT mit Jagdgebiet), mit `kinds: ["hunt","catch"]` auch ein Lebendfang (Familie `capture`), Levelfenster nach dem Arbeitswunsch der Strategie, dann der Lohn. Andere Arten brauchen die Erzählung und bleiben hängen (gezählt). Ohne spielbaren Auftrag: ein Tag Warten auf das nächste Brett, dann das Brett des Wirtschaftslabors (`fallback: 'lab'`, markiert) |
-| Fang (ASL-08) | Ankunft am Ort: die Beobachter der Engine (`watchWindows` → `bringEvents`) setzen das Tier in die Szene; Feldwahl `fieldOptions`, `#field catch …` über `nativeAction` (leichte AGI-Probe, 10 Minuten, Gewahrsam); das Tier reist mit; Ankunft in der Halle: `latchEvents` (Ziel erfüllt, Gewahrsam der Gilde); Abgabe `quest.turn_in` | bis zu `catch_tries` Versuche am Ort (`catch-tries`), dann ohne Tier heim; der Beobachter des Journals ist nur bei einem Fangauftrag an |
+| Auftrag | Gilde des Produkts ([adventure/guild.mjs](adventure/guild.mjs)): Halle der Stadt aus dem Content, `guild.register` und Karte über `nativePay`, Tagesbrett `boardFor` → `engineBoard` → `postBoard`, `quest.accept`, `quest.turn_in`, `quest.abandon`, `guild.promote` | Wahl unter den Aushängen: eine Weltjagd (DEFEAT mit Jagdgebiet), mit `kinds: ["hunt","catch","drive"]` auch ein Lebendfang (Familie `capture`) und ein Vertreiben (Familie `drive`), Levelfenster nach dem Arbeitswunsch der Strategie, dann der Lohn. Andere Arten brauchen die Erzählung und bleiben hängen (gezählt). Ohne spielbaren Auftrag: ein Tag Warten auf das nächste Brett, dann das Brett des Wirtschaftslabors (`fallback: 'lab'`, markiert) |
+| Fang (ASL-08) | Ankunft am Ort: die Beobachter der Engine (`watchWindows` → `bringEvents`) setzen das Tier in die Szene; Feldwahl `fieldOptions`, `#field catch …` über `nativeAction` (leichte AGI-Probe, 10 Minuten, Gewahrsam); das Tier reist mit; Ankunft in der Halle: `latchEvents` (Ziel erfüllt, Gewahrsam der Gilde); Abgabe `quest.turn_in` | bis zu `catch_tries` Versuche am Ort (`field-tries`), dann ohne Tier heim; der Beobachter des Journals ist nur bei einem Fangauftrag an |
+| Vertreiben | Annahme: die Beobachter (`dutyEvents`) buchen die Besetzung; Ankunft am Ort: die Besetzer in der Szene; Feldwahl `#field drive …` je anwesendem Besetzer (leichte WIL-Probe, Erfolg: er flieht lebend), ohne Anwesende `#field stand` (Wache bis zur Rückkehr oder zum Fensterende); am Fensterende urteilt die Engine (`windowEvents`): erfüllt, dann Abgabe `quest.turn_in`; Fenster vorbei ohne Erfolg: `impossibleEvents` setzt den Auftrag auf gescheitert (kein Lohn, keine Strafe) | bis zu `drive_tries` misslungene Proben am Ort (`field-tries`), dann heim; das Rundenende des Produkts (`windowEvents`, `impossibleEvents`, `slipMarks`) läuft beim Betreten der Halle (`endTurn`) |
 | Einkauf, Nacht | `town()` aus `econ/career.mjs` | wie Etappe 4 |
 | Reise | `journey()` | – |
 | Jagd und Kampf | `fight()`; gezählt wird mit `defeatTally` der Engine | Gruppen der Vertragsart (Art auf ihrem Körperbau, Level im Fenster, 1–3 je Kampf; `hunt-groups`) bis die Engine genug Tötungen zählt; Rückzugsregeln des Profils |
@@ -252,7 +261,7 @@ Fallschlüssel `adventure.run`: `cls`, `level`, `kit`, `gear`, `potions`, `strat
 zweimal starb, gibt er ab; `"never"` = beharrlicher Belastungsfall), `max_reloads` (20, vor dem Rücksprung geprüft),
 `danger_level`, `danger_offset`, `danger_behaviour` (Reisegefahr wie `travel.journey`), `encounter` (Gegnerzahl der
 Jagd: `"quota"` = bisherige Regel 1 bis min(3, Rest), `{fixed: n}` = festes markiertes Szenario), `stop_turn_ins`
-(Ende nach n erledigten Aufträgen), `kinds` (`["hunt"]` Standard, `["hunt","catch"]` mit Lebendfang), `catch_tries` (3),
+(Ende nach n erledigten Aufträgen), `kinds` (`["hunt"]` Standard; `"catch"` Lebendfang, `"drive"` Vertreiben), `catch_tries` (3), `drive_tries` (3),
 `trace` (`replay`), `follow_up` (ein Folgekampf im Endzustand ohne Rast und Auffüllung:
 `{anchor, species, offset, count, band, opening}`), `label` (Name der Reihe). Jeder andere Schlüssel wird mit der
 zuständigen Aufgabe abgelehnt (Reisemittel und AGI: `travel.journey`); nichts fällt still auf einen Standard zurück.
@@ -261,7 +270,11 @@ Zeile (Auszug): `start` (Fähigkeiten, Ausrüstung, Tränke, Werte am Start), `k
 `buy` (Kaufstrategie), `fight_policy` (Kampfprofil); Einheiten getrennt (ASL-02): `attempts` (Versuche, Tode
 eingeschlossen), `attempts_kept`, `quests` (Gildenaufträge nach ID), `turned_in`, `lab_contracts`; `effort` (Versuche,
 Tode, Rücksprünge, verlorene Eingaben und Minuten, verworfene Käufe, Verkäufe und Nächte); `first_death`, `at_e`
-(Gold und Tag beim ersten Erreichen von E), `encounters` (`[Auftrag, Ort, Gegner, Ausgang, Level, zurückgenommen]`);
+(Gold und Tag beim ersten Erreichen von E), `encounters` (`[Auftrag, Ort, Gegner, Ausgang, Level, zurückgenommen,
+Abstand, Elite]`: Level und Gegnerlevel bei Kampfbeginn, Abstand = höchstes Gegnerlevel − sein Level, Elite mit `*` am
+Gegner und gezählt, ASL-R03); `inputs` mit `inputs_by` je Art (`trade`, `equip`, `fight`, `travel`, `rest`,
+`contract`, `site`, `field`, `reload`; `field` = Feldwahl samt misslungener Proben, ASL-R02) und `effort.lost_by`;
+`failed` (von der Engine gescheiterte Aufträge);
 `contract_log` mit `pay`/`xp` als persönlichem Nettoanteil und `pay_gross`/`xp_gross` als Gruppenbrutto (ASL-03),
 `reached` und `home` (ASL-04); `by_source` (Gilde, Laborbrett: Versuche, behalten, erledigt, Lohn, Quest-XP),
 `board.distinct`/`distinct_hunts`/`seen_again` (Angebote nach ID statt Aushänge), `idle_minutes` (ASL-08); `end`
@@ -283,5 +296,7 @@ Levels, ein und zwei Gegner, L5 und L10, drei Klassen, gleiche Seeds je Gegnerar
 Angebot scheitern) und `mixed` (`fallback: lab`), gleiche Seeds. Nie nachträglich filtern.
 `e8_catch.json` (ASL-08): Jagden allein gegen Jagden und Lebendfang, F → E, drei Klassen, gleiche Seeds; der Bericht
 trennt die Aufträge nach Art (`contract_log[].kind`, `field` mit Versuchen und Proben).
+`e8_mix.json` (Abschlusskorrektur): kleiner gemischter Lauf, Jagden allein gegen Jagd, Fang und Vertreiben, drei
+Klassen, drei Wiederholungen, gleiche Seeds. Plausibilitätskontrolle, keine Messreihe.
 `e8_u36.json` (ASL-10): Krieger L1, Quick Slash + Cleave gegen Cleave + Guard, Ende nach drei Abgaben, dann ein
 Folgekampf gegen drei Gegner (Anker `boar` als „ice ram“, Annahme) im Endzustand. Plausibilitätskontrolle, kein Ziel.

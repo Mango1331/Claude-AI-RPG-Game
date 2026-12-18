@@ -71,7 +71,7 @@ export function fight(real, situation, { path = 'play', policy = null, behaviour
   const tag = situation.tag || `f${adv.counters.fight || 0}`;
   adv.count('fight');
   const { ids, notes, returned } = spawn(adv, { ...situation, tag });
-  const before = res(adv.pc), dv = deriveCharacter(adv.pc, c);
+  const before = res(adv.pc), dv = deriveCharacter(adv.pc, c), level0 = adv.pc.level;
   const decide = policy || policyOf(adv.profile, { seed: seedOf(adv.seed, tag) });
   const sess = path === 'play' ? playSession(adv, ids, { info }) : coreSession(adv.s, c, ids, { info });
   const before0 = prefightPreview(adv, ids);
@@ -149,7 +149,7 @@ export function fight(real, situation, { path = 'play', policy = null, behaviour
   const sample = trace === 'all' || (trace === 'sample' && (outcome !== 'win' || seedOf('trace', adv.seed, tag) % 100 === 0));
   return {
     path, info, profile: adv.profile.name, behaviour: beh.id, status_detail: beh.product ? 'product' : 'lab', tag, outcome, rounds, minutes,
-    foes: foeRows(adv, ids), spawn_notes: notes, returned: returned.length, start_band: situation.band || 'MEDIUM', opening: situation.opening || 'pc',
+    pc_level: level0, foes: foeRows(adv, ids), spawn_notes: notes, returned: returned.length, start_band: situation.band || 'MEDIUM', opening: situation.opening || 'pc',
     first_actor: sess.out.records.find((x) => x.actor)?.actor === 'pc' ? 'pc' : sess.out.records.length ? 'foe' : null,
     executed: summariseActs(decisions),
     before, after, max: { hp: dv.maxHp, mp: dv.maxMp, sta: dv.maxSta },

@@ -40,6 +40,22 @@ export function expandCases(config) {
   return out;
 }
 
+// keys every task takes: the case's name and pairing (runner), the profile (runJob resolves it)
+export const COMMON_KEYS = ['id', 'pair', 'key', 'label', 'profile', 'profile_overrides'];
+/**
+ * ASL-R04: one check of a config's cases for every task: a key the task does not read is a configuration error before
+ * any job runs (no silent default); task.keys lists what it reads, task.check adds its own value checks.
+ */
+export function checkCases(id, task, cases) {
+  if (!task.keys) return;
+  const known = new Set([...COMMON_KEYS, ...task.keys]), bad = new Map();
+  for (const cs of cases) {
+    for (const k of Object.keys(cs)) if (!known.has(k) && cs[k] !== undefined) bad.set(k, (bad.get(k) || 0) + 1);
+    if (task.check) task.check(cs);
+  }
+  if (bad.size) throw Error(`config: ${id} does not take ${[...bad.keys()].map((k) => `"${k}"`).join(', ')} (it takes ${task.keys.join(', ')}; and ${COMMON_KEYS.filter((k) => !['pair', 'key'].includes(k)).join(', ')})`);
+}
+
 /** The jobs of a config in output order. */
 export function jobsOf(config) {
   const cases = expandCases(config);
@@ -75,6 +91,7 @@ export async function run(config, { out = null, workers = config.workers ?? 0, l
   const t0 = performance.now();
   const { cases, variants, jobs } = jobsOf(config);
   const task = await loadTask(config.task);
+  checkCases(config.task, task, cases);
   let rows;
   const n = Math.min(workers === 'auto' ? os.availableParallelism() : workers, jobs.length);
   if (n > 1) rows = await inWorkers(config, jobs, n, log);

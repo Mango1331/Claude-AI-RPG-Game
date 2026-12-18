@@ -11,8 +11,8 @@ import { band, wilson, fmtShare, mcnemar } from '../core/stats.mjs';
 import { SCHEMAS } from '../core/meta.mjs';
 import { cellsOf, setupOf, md } from '../core/cells.mjs';
 import { fight } from './fight.mjs';
-import { situationOf } from './situation.mjs';
-import { specOf } from '../core/character.mjs';
+import { situationOf, SITUATION_KEYS } from './situation.mjs';
+import { specOf, SPEC_KEYS } from '../core/character.mjs';
 import { chain } from './chain.mjs';
 import { CATEGORIES, pairRun } from './crosscheck.mjs';
 import { rankOf } from '../../../src/derived.js';
@@ -75,6 +75,7 @@ function paired(rows) {
 }
 
 export const fightTask = {
+  keys: [...SPEC_KEYS, ...SITUATION_KEYS, 'path', 'trace'],
   run(cs, { c, seed, profile }) {
     const adv = createAdventurer(c, specOf(cs), { seed, profile });
     const r = fight(adv, situationOf(cs), { path: cs.path || 'play', trace: cs.trace || 'sample' });
@@ -105,6 +106,7 @@ export const fightTask = {
 };
 
 export const chainTask = {
+  keys: [...SPEC_KEYS, ...SITUATION_KEYS, 'chain', 'rest'],
   run(cs, { c, seed, profile }) {
     const adv = createAdventurer(c, specOf(cs), { seed, profile });
     const sit = situationOf(cs), n = cs.chain ?? 3;
@@ -125,6 +127,7 @@ export const chainTask = {
 };
 
 export const crosscheckTask = {
+  keys: ['category', 'case'],
   /** cs: {category, case: id|'*'}; one paired run per case at this seed. */
   run(cs, { c, seed, profile }) {
     const list = CATEGORIES[cs.category];

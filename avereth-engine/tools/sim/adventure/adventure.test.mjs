@@ -7,6 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadEngine } from '../core/engine.mjs';
 import { run, jobsOf, runJob } from '../core/runner.mjs';
+import { pairsOf } from '../core/cells.mjs';
 import { createAdventurer } from '../core/adventurer.mjs';
 import { placeAt, journey } from '../travel/journey.mjs';
 import { fight } from '../tactics/fight.mjs';
@@ -181,10 +182,8 @@ test('review C (ASL-07): kit, gear and danger reach the adventurer; the start sh
   assert.deepEqual([plain.kit, quick.kit, plain.gear_setup, quick.gear_setup], ['aoe', 'warrior.quick_slash+warrior.cleave', 'starter', 'fine']);
   assert.deepEqual([plain.danger.level, quick.danger.level, quick.danger.offset], ['content', 'pc', [-1, 1]]);
   assert.deepEqual([quick.buy, quick.fight_policy, quick.encounter], ['sofortkaeufer', 'natürlich', 'quota']);
-  // a travel mode or AGI is the travel task's; no silent fall back to walking
-  const refused = (await run(cfg({ mode: 'horse', agi: true }))).rows[0];
-  assert.equal(refused.status, 'error');
-  assert.match(refused.error, /"mode" \(use travel\.journey/); assert.match(refused.error, /"agi" \(use travel\.journey/);
+  // a travel mode or AGI is the travel task's; no silent fall back to walking: the config is refused before any job (ASL-R04)
+  await assert.rejects(run(cfg({ mode: 'horse', agi: true })), /"mode" \(use travel\.journey.*"agi" \(use travel\.journey/);
 });
 
 test('review C (ASL-09): a fixed encounter meets the pack whatever is left; the old quota rule stays the default', () => {
@@ -237,8 +236,55 @@ test('review D (ASL-08): a live capture through the product: the field choice, a
   assert.ok(failed && failed.field.checks.length === 1 && !failed.field.checks[0].success && failed.pay === 0 && failed.done === 0);
   assert.ok(done.some((x) => x.id === failed.id && x.field.checks[0].success && x.pay > 0 && x.xp > 0 && x.done === 1));
   assert.ok(done.every((x) => x.field.checks.at(-1).stat === 'AGI'));
-  assert.ok(r.assumptions.includes('catch-tries'));
+  assert.ok(r.assumptions.includes('field-tries'));
   // hunts only (the default): a capture stays on the board as BRING
   const h = (await run({ ...cfg, defaults: { ...cfg.defaults, kinds: undefined } })).rows[0];
   assert.ok(!h.contract_log.some((x) => x.kind === 'catch') && !h.board.kinds.catch);
+});
+
+test('ASL-R01: a pair only on the same seed; a series axis outside pair_ignore is named as a configuration error', async () => {
+  const row = (label, seed) => ({ variant: 'v', rep: 0, seed, spec: { cls: 'warrior', label } });
+  const isRef = (r) => r.spec.label === 'a';
+  assert.deepEqual(pairsOf([row('a', 1), row('b', 2)], { axis: ['label'], isRef }), { pairs: [], missing: 0, ambiguous: 0, seed_mismatch: 1 });
+  assert.equal(pairsOf([row('a', 1), row('b', 1)], { axis: ['label'], isRef }).pairs.length, 1);
+  const cfg = (extra) => ({ task: 'adventure.run', reps: 1, reference: { label: 'a' }, defaults: { cls: 'warrior', level: 1, max_contracts: 1 },
+    cases: [{ id: 'a', label: 'a', strategy: 'sofortkaeufer' }, { id: 'b', label: 'b', strategy: 'zielsparer' }], ...extra });
+  const off = (await run(cfg({}))).summary, on = (await run(cfg({ pair_ignore: ['strategy', 'label'] }))).summary;
+  assert.ok(off.unpaired.seed_mismatch === 1 && off.paired.length === 0, JSON.stringify(off.unpaired));
+  assert.ok(on.unpaired.seed_mismatch === 0 && on.paired.length > 0);
+});
+
+test('ASL-R04: one config check for every task: a key a task does not read refuses the config before any job', async () => {
+  const tasks = { 'tactics.fight': { cls: 'warrior', level: 1, foe: 'wolf' }, 'travel.journey': { from: 'a', to: 'b' }, 'econ.career': { cls: 'warrior' },
+    'progression.build': { cls: 'warrior', level: 1 }, 'progression.ward': { cls: 'warrior', level: 1 }, 'core.character': { cls: 'warrior', level: 1 }, 'tactics.chain': { cls: 'warrior', level: 1 } };
+  for (const [task, d] of Object.entries(tasks)) await assert.rejects(run({ task, reps: 1, defaults: { ...d, spead: 3 } }), new RegExp(`config: ${task.replace('.', '\\.')} does not take "spead"`), task);
+  // a key of the task and the common ones (id, label, profile) pass the check
+  assert.equal((await run({ task: 'core.character', reps: 1, cases: [{ id: 'x', label: 'x', cls: 'warrior', level: 1 }] })).rows[0].status, 'ok');
+});
+
+test('ASL-R02, ASL-R03 and the drive: field inputs counted; levels at the fight\'s start; a drive through the product, paid once or failed by the engine', async () => {
+  const cfg = { task: 'adventure.run', reps: 2, defaults: { cls: 'warrior', level: 2, max_contracts: 8, kinds: ['hunt', 'drive'], drive_tries: 1, build: 'offensive' } };
+  const rows = (await run(cfg)).rows;
+  for (const r of rows) {
+    assert.equal(r.status, 'ok'); assert.equal(r.violation_count, 0); assert.equal(r.kinds, 'hunt+drive');
+    // ASL-R02: every input once, the field choice (failed tries included) among them
+    assert.equal(Object.values(r.inputs_by).reduce((a, b) => a + b, 0), r.inputs);
+    const drives = r.contract_log.filter((x) => x.kind === 'drive');
+    assert.equal(r.inputs_by.field, drives.reduce((n, x) => n + x.field.tries + x.field.stands, 0));
+    // ASL-R03: his level and the foes' when the fight began; the gap from them; an elite apart
+    assert.equal(r.encounters[0][4], 2);
+    for (const [, , foes, , lvl, , gap, elites] of r.encounters) {
+      const ls = foes.split('+').map((f) => Number(f.split('@')[1].replace('*', '')));
+      assert.equal(gap, Math.max(...ls) - lvl); assert.equal(elites, foes.split('+').filter((f) => f.endsWith('*')).length);
+    }
+  }
+  const [paid, failed] = rows;
+  // a drive: a WIL check per occupier, the watch held, judged at the window's end, paid once at the desk
+  const done = paid.contract_log.find((x) => x.kind === 'drive' && x.outcome === 'done');
+  assert.ok(done && done.pay > 0 && done.xp > 0 && done.done === 1 && done.field.checks.every((c) => c.stat === 'WIL') && done.field.stands > 0);
+  // the occupier back and the check failed: home without pay; the window passes and the engine fails the contract
+  const short = failed.contract_log.find((x) => x.kind === 'drive');
+  assert.ok(short.outcome === 'short' && short.pay === 0 && short.done === 0 && short.field.checks.some((c) => !c.success));
+  assert.equal(failed.failed, 1);
+  assert.ok(!failed.contract_log.some((x) => x.kind === 'drive' && x.pay > 0));
 });

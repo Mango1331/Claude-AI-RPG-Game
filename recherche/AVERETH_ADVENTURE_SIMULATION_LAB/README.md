@@ -12,6 +12,7 @@ Eine gemeinsame, mechanische Simulationsengine für Kampf, Reise, Wirtschaft, Qu
 | [04 Reise](04_REISE.md) | Etappe 3: `journey()` auf dem Zustand: PULSE, Halt, Kampf, Rast, Umkehr, Frist, Reisemittel als Varianten |
 | [05 Wirtschaft](05_WIRTSCHAFT.md) | Etappe 4: `career()` auf dem Zustand: Handel über den HUD-Weg des Produkts, Auftragsbrett, Lohn und Teilung, Tod und Rücksprung, Strategien; Schnellmodus |
 | [06 Progression](06_PROGRESSION.md) | Etappe 5: Entwicklung zwischen den Kämpfen mit den Schritten der Engine, Klassenevolution, Ausrüstungseffekte, Build-Vergleich bei gleichem Budget, Ward gegen Angriff (Klassen-Fachplan §1) |
+| [07 Abenteuer](07_ABENTEUER.md) | Etappe 6: `adventure()`: Gildenweg des Produkts (Registrierung, Tagesbrett, Annahme, Jagdzählung, Abgabe, Beförderung), Einkauf, Reise, Kampf, Erholung, Aufstieg in einer Schleife; Zustandsprüfungen nach jedem Schritt |
 
 ## Etappenstand
 
@@ -23,7 +24,7 @@ Eine gemeinsame, mechanische Simulationsengine für Kampf, Reise, Wirtschaft, Qu
 | 3 | Reisesimulation | abgeschlossen, Werkzeugtest 5/5, Gesamttest 25/25 | `5ef916bd`, nachgerechnet `8efc87aa` |
 | 4 | Wirtschaftssimulation (W1) | abgeschlossen, Werkzeugtest 6/6, Gesamttest 31/31 | `d9422b83`, nachgerechnet `8efc87aa` |
 | 5 | Klassen, Fähigkeiten, Progression | abgeschlossen, Werkzeugtest 7/7, Gesamttest 38/38 | `a7b0d58f` |
-| 6 | Gemeinsame Abenteuersimulation | offen | – |
+| 6 | Gemeinsame Abenteuersimulation | abgeschlossen, Werkzeugtest 5/5, Gesamttest 43/43 | `4b5db15e` |
 | 7 | Funktionsnachweis, Abschlussbericht | offen | – |
 
 ## Fortsetzen nach einer Unterbrechung

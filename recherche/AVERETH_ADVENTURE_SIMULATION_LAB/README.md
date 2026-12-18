@@ -16,6 +16,7 @@ Eine gemeinsame, mechanische Simulationsengine für Kampf, Reise, Wirtschaft, Qu
 | [08 Reihen](08_REIHEN.md) | Etappe 7: F → E mit Kaufstrategien, Risiko, Gruppen und Klassen; vorsichtig gegen riskant mit Rücksprung und dauerhaftem Tod; Geister als Todesursache der Nahkämpfer |
 | [09 Abschlussbericht](09_ABSCHLUSSBERICHT.md) | Funktionsumfang, Bedienung, Grenzen, Empfehlungen B1–B13 für die erste Balancingrunde, Fragen an die GPT-Gegenreview |
 | [10 GPT-Gegenreview](10_GPT_GEGENREVIEW.md) | Nachrechnung der E7-Reihen, Korrekturen ASL-01 bis ASL-10, Antworten auf die vier Fragen und Priorisierung B1–B13 vor dem F/E-Balancing |
+| [11 Umsetzung der Gegenreview](11_GEGENREVIEW_UMSETZUNG.md) | Stellungnahme und Korrektur je Befund ASL-01 bis ASL-10 (Etappen A–D), Lebendfang über das Produkt, `replay`, eigene Strukturprüfung, kleine Praxisläufe, offene Punkte |
 
 ## Etappenstand
 
@@ -29,6 +30,10 @@ Eine gemeinsame, mechanische Simulationsengine für Kampf, Reise, Wirtschaft, Qu
 | 5 | Klassen, Fähigkeiten, Progression | abgeschlossen, Werkzeugtest 7/7, Gesamttest 38/38 | `a7b0d58f` |
 | 6 | Gemeinsame Abenteuersimulation | abgeschlossen, Werkzeugtest 5/5, Gesamttest 43/43 | `4b5db15e` |
 | 7 | Funktionsnachweis, Abschlussbericht | abgeschlossen, Werkzeugtest 6/6, Gesamttest 44/44; zur GPT-Gegenreview | `7d8e92ce`, `3051499f` |
+| Review A | Auswertung: Zellen und Paare, Statistik, Fehlerzeilen, Schnellmodus (ASL-01, ASL-06) | abgeschlossen, Gesamttest 45/45 | `9edd867e` |
+| Review B | Laufbahn: Rücksprung und Einheiten, Gruppenanteile, Ankunft und Heimkehr (ASL-02 bis ASL-04) | abgeschlossen, Gesamttest 48/48 | `5619b9c3` |
+| Review C | Taktik und Konfiguration: Kernpfad-Schatten, Aktionsprotokoll, wirksame Einstellungen, Begegnungsregel, `turn_aware` (ASL-05, ASL-07, ASL-09) | abgeschlossen, Kreuzprobe 25/25 | `4a682429` |
+| Review D | Praxisnachweis: Ansichten, Lebendfang, U36-Plausibilität, `replay`, Struktur (ASL-08, ASL-10) | abgeschlossen, Gesamttest 55/55, `e7_rise --reps 2` 42/42 | `ba467ed4`, `82e40f87` |
 
 ## Fortsetzen nach einer Unterbrechung
 

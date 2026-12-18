@@ -7590,3 +7590,12 @@
 - **Inhalt/Grund:** Freigabe für die Implementierung und nach der Abnahme die Integration auf A0. Der Nutzer akzeptiert ausdrücklich den belegten externen Horde-Hostfehler bei 78/79 isolierten ST-Prüfungen als Ausnahme für diesen Commit. Kein erneuter Lauf. .309 enthält 14 passive Varianten. Superior 25 %, Exceptional regulär 100 %. Pro berechtigter Dungeonebene und Kampagne ein Versuch mit 20 % statt 10 % im Plan. Zwei garantierte Unikate ersetzen dort den Versuch. Keine Effektaufschläge oder Änderung der Bossverteilung. Kleine Detailansicht jetzt, weitere Balance später.
 - **Siehe:** [PROG-15](#prog-15), [UI-I5](#ui-i5), [ENT-495](#ent-495), [ENT-496](#ent-496), [ENT-497](#ent-497), [ENT-498](#ent-498), [ENT-512](#ent-512)
 - **Belege:** [Ausrüstung I + II · Umsetzung und Abnahme .309](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/11_UMSETZUNG_309.md) · [Build .309 auf A0](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/5aa71dff9e4195503dcd6957732559197592dde0)
+
+<a name="ent-517"></a>
+
+### ENT-517 · U36 auf A0 bündeln, Routinekämpfe lokal halten und Spieleroberfläche auf Englisch führen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer mit dem Umsetzungsauftrag nach User36 · **Gültigkeit:** gilt · **Seit:** 18.12.2026
+- **Inhalt/Grund:** Ab .312 genügen gewöhnliche Gegner und mechanisch geklärte HUD-Schritte in adaptive für die lokale Darstellung. Soziale Wendungen und besondere Gegner bleiben erzählbar. Optionale Kommentare blockieren die Anzeige und die Buchung nicht. Zuschauer bleiben direkt erreichbar, unabhängig von der gezeichneten Besetzung. Neue Gildentexte erklären die vorhandene Mechanik. Modernes Englisch für die Spieleroberfläche. Balance, weiterer Artenausbau und Performanceforschung bleiben getrennt.
+- **Siehe:** [ENT-499](#ent-499), [ENT-500](#ent-500), [ENT-502](#ent-502), [ENT-420](#ent-420)
+- **Belege:** [Feinschliff U36 und Abnahme .312](../recherche/AVERETH_FEINSCHLIFF_U36/README.md) · [User36](../testrun_10b/user-20261218-083104-311/REVIEW.md) · [Build .312 auf A0](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c8a04e5536e4bbc08d26bde295ded6490f4ef2ce)

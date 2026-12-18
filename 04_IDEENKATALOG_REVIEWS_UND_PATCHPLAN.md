@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-18:** 213 Einträge (48 umgesetzt, 74 teilweise, 89 nicht umgesetzt, 2 ungeklärt) · 516 Entscheidungen.
+**Stand 2026-12-18:** 213 Einträge (48 umgesetzt, 74 teilweise, 89 nicht umgesetzt, 2 ungeklärt) · 517 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -787,6 +787,7 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-514](ideenregister/REGISTER.md#ent-514) | Zauberaufbau und Nachhall auf Element, Wirkung und Treffer abstimmen | festgelegt | Nutzer nach persönlicher Sichtung des Nachtfalter-Kandidaten | gilt |
 | [ENT-515](ideenregister/REGISTER.md#ent-515) | Nachtfalter als .308 auf A0 übernehmen und weitere spektakuläre Zauber mit den Rangerweiterungen entwickeln | festgelegt | Nutzer nach positiver abschließender GPT-Gegenreview und persönlicher Sichtung | gilt |
 | [ENT-516](ideenregister/REGISTER.md#ent-516) | Ausrüstung I und II für F/E freigeben, einmalige Ebenenchance auf 20 % setzen | festgelegt | Nutzer nach GPT-Gegenreview des Fachplans | gilt |
+| [ENT-517](ideenregister/REGISTER.md#ent-517) | U36 auf A0 bündeln, Routinekämpfe lokal halten und Spieleroberfläche auf Englisch führen | festgelegt | Nutzer mit dem Umsetzungsauftrag nach User36 | gilt |
 
 ## Historische Quellen
 

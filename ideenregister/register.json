@@ -31642,6 +31642,38 @@
      "https://github.com/Mango1331/Claude-AI-RPG-Game/commit/5aa71dff9e4195503dcd6957732559197592dde0"
     ]
    ]
+  },
+  {
+   "id": "ENT-517",
+   "titel": "U36 auf A0 bündeln, Routinekämpfe lokal halten und Spieleroberfläche auf Englisch führen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer mit dem Umsetzungsauftrag nach User36",
+   "gueltig": "gilt",
+   "grund": "Ab .312 genügen gewöhnliche Gegner und mechanisch geklärte HUD-Schritte in adaptive für die lokale Darstellung. Soziale Wendungen und besondere Gegner bleiben erzählbar. Optionale Kommentare blockieren die Anzeige und die Buchung nicht. Zuschauer bleiben direkt erreichbar, unabhängig von der gezeichneten Besetzung. Neue Gildentexte erklären die vorhandene Mechanik. Modernes Englisch für die Spieleroberfläche. Balance, weiterer Artenausbau und Performanceforschung bleiben getrennt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "18.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-499",
+    "ENT-500",
+    "ENT-502",
+    "ENT-420"
+   ],
+   "belege": [
+    [
+     "Feinschliff U36 und Abnahme .312",
+     "recherche/AVERETH_FEINSCHLIFF_U36/README.md"
+    ],
+    [
+     "User36",
+     "testrun_10b/user-20261218-083104-311/REVIEW.md"
+    ],
+    [
+     "Build .312 auf A0",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c8a04e5536e4bbc08d26bde295ded6490f4ef2ce"
+    ]
+   ]
   }
  ]
 }

@@ -17,7 +17,7 @@
 import { applyWorld } from '../../../src/v4/world.js';
 import { materialise } from '../../../src/engine.js';
 import { speciesAnchor, npcTemplate } from '../../../src/content.js';
-import { encounterHumanLevel } from '../../../src/npcgen.js';
+import { encounterHumanLevel, roadHumanWindow } from '../../../src/npcgen.js';
 import { encounterArea } from '../../../src/v4/domain.js';
 import { Dice } from '../../../src/rng.js';
 import { seedOf } from '../core/rng.mjs';
@@ -59,12 +59,14 @@ export function spawn(adv, situation) {
       made = [];
       for (let i = 0; i < n; i++) {
         const ref = `per.${tag}_${k}_${i}`;
-        const w = bookWorld(adv, { type: 'person.new', ref, name: `${g.name || 'Brigand'} ${tag}${k}${i}`, role: g.npc, desc: [`a hostile ${g.npc}`], present: true, band }, `A hostile ${g.npc} stands in his way.`);
+        // a first name of their own for each member of a group (src/skill_composer.js names a signature technique by the first
+        // name; two of the same first name and step would define one skill twice, src/state.js: a product edge case, reported)
+        const w = bookWorld(adv, { type: 'person.new', ref, name: `${i ? FIRST[(i - 1) % FIRST.length] : g.name || 'Brigand'} ${tag}${k}${i}`, role: g.npc, desc: [`a hostile ${g.npc}`], present: true, band }, `A hostile ${g.npc} stands in his way.`);
         const id = (w.events || []).find((e) => e.t === 'entity.created')?.d.entity.id;
         if (!id) throw Error(`npc ${g.npc} not created: ${JSON.stringify(w.rejected || []).slice(0, 200)}`);
         made.push(id);
         // the world's level for a new hostile person at an open PULSE danger (world.js), with the world's own key
-        if (g.level === 'encounter') levels[i] = encounterHumanLevel(npcTemplate(c, 2, g.npc), encounterArea(adv.s, adv.s.scene.at)?.encounter_levels, `${adv.s.rng.seed}|${adv.s.scene.at}|${id}`);
+        if (g.level === 'encounter') levels[i] = encounterHumanLevel(npcTemplate(c, 2, g.npc), roadHumanWindow(c, encounterArea(adv.s, adv.s.scene.at)?.encounter_levels, g.land), `${adv.s.rng.seed}|${adv.s.scene.at}|${id}`);
       }
       adv.journal.book(made.flatMap((id, j) => [
         { t: 'entity.updated', d: { id, set: { template: g.npc, group: mainGroup ||= `grp.${tag}`, ...(g.cls ? { class: g.cls } : {}), ...(levels[j] ? { level: levels[j] } : {}) } } },
@@ -117,6 +119,7 @@ export function foeRows(adv, ids) {
 }
 
 /** The case keys of a situation (situationOf). */
+const FIRST = ['Corwin', 'Dalla', 'Edrik', 'Fenna', 'Garet', 'Hilde', 'Ivo', 'Jorun'];
 export const SITUATION_KEYS = ['foes', 'npc', 'foe', 'gap', 'count', 'type', 'band', 'opening', 'behaviour'];
 
 /** The situation of a case: explicit foes, or one foe kind with count and level gap. */

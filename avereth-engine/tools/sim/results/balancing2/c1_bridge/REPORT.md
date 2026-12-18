@@ -10,7 +10,7 @@
 | product | play | product | natürlich | warrior | 3 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 65 % (50–78) | 35 % (22–50) | 5 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | warrior | 3 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 4 | 0.09 | 1 | 0 |
 | product | play | product | natürlich | warrior | 3 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.55 | 0.18 | 180 |
-| product | play | product | natürlich | warrior | 3 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 28 % (16–43) | 50 % (35–65) | 23 % (12–38) | 6 | 0.00 | 1 | 0 |
+| product | play | product | natürlich | warrior | 3 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 55 % (40–69) | 25 % (14–40) | 20 % (10–35) | 5 | 0.23 | 0.45 | 360 |
 | product | play | product | natürlich | warrior | 3 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 8 | 0.17 | 1 | 350 |
 | product | play | product | natürlich | warrior | 3 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.87 | 0 | 720 |
 | product | play | product | natürlich | warrior | 3 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.56 | 0 | 400 |
@@ -18,7 +18,7 @@
 | product | play | product | natürlich | warrior | 3 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 2 | 0.43 | 0 | 0 |
 | product | play | product | natürlich | warrior | 3 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 2 | 0.42 | 0 | 0 |
 | product | play | product | natürlich | warrior | 3 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.55 | 0.15 | 180 |
-| product | play | product | natürlich | warrior | 3 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 35 % (22–50) | 65 % (50–78) | 3.5 | 0.20 | 0 | 0 |
+| product | play | product | natürlich | warrior | 3 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 30 % (18–45) | 40 % (26–55) | 30 % (18–45) | 4 | 0.27 | 0 | 0 |
 | product | play | product | natürlich | warrior | 3 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 8 | 0.17 | 0.93 | 350 |
 | product | play | product | natürlich | warrior | 3 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.74 | 0 | 720 |
 | product | play | product | natürlich | warrior | 3 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.61 | 0 | 400 |
@@ -26,7 +26,7 @@
 | product | play | product | natürlich | warrior | 3 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 85 % (71–93) | 15 % (7–29) | 5 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | warrior | 3 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 3 % (0–13) | 98 % (87–100) | 4 | 0.07 | 0.98 | 0 |
 | product | play | product | natürlich | warrior | 3 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.75 | 0 | 180 |
-| product | play | product | natürlich | warrior | 3 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 88 % (74–95) | 13 % (5–26) | 5.5 | 0.00 | 1 | 0 |
+| product | play | product | natürlich | warrior | 3 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 20 % (10–35) | 75 % (60–86) | 5 % (1–17) | 5.5 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | warrior | 3 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.36 | 0 | 350 |
 | product | play | product | natürlich | warrior | 3 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.74 | 0 | 720 |
 | product | play | product | natürlich | warrior | 3 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5.5 | 0.57 | 0 | 400 |
@@ -34,7 +34,7 @@
 | product | play | product | natürlich | warrior | 3 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 2 | 0.44 | 0 | 0 |
 | product | play | product | natürlich | warrior | 3 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 2 | 0.41 | 0 | 0 |
 | product | play | product | natürlich | warrior | 3 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.75 | 0 | 180 |
-| product | play | product | natürlich | warrior | 3 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 60 % (45–74) | 40 % (26–55) | 4 | 0.00 | 0 | 0 |
+| product | play | product | natürlich | warrior | 3 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 48 % (33–63) | 53 % (37–67) | 4 | 0.16 | 0 | 0 |
 | product | play | product | natürlich | warrior | 3 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.36 | 0 | 350 |
 | product | play | product | natürlich | warrior | 8 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.74 | 0 | 1920 |
 | product | play | product | natürlich | warrior | 8 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.47 | 0 | 1080 |
@@ -42,7 +42,7 @@
 | product | play | product | natürlich | warrior | 8 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 73 % (57–84) | 28 % (16–43) | 5 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | warrior | 8 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 88 % (74–95) | 13 % (5–26) | 4 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | warrior | 8 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 45 % (31–60) | 48 % (33–63) | 8 % (3–20) | 6 | 0.03 | 0.55 | 0 |
-| product | play | product | natürlich | warrior | 8 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 95 % (83–99) | 5 % (1–17) | 4 | 0.00 | 0.93 | 0 |
+| product | play | product | natürlich | warrior | 8 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 5 % (1–17) | 93 % (80–97) | 3 % (0–13) | 3 | 0.00 | 0.95 | 0 |
 | product | play | product | natürlich | warrior | 8 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 8 % (3–20) | 93 % (80–97) | 7 | 0.05 | 1 | 0 |
 | product | play | product | natürlich | warrior | 8 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.74 | 0 | 1920 |
 | product | play | product | natürlich | warrior | 8 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.47 | 0 | 1080 |
@@ -50,7 +50,7 @@
 | product | play | product | natürlich | warrior | 8 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 28 % (16–43) | 73 % (57–84) | 3 | 0.27 | 0 | 0 |
 | product | play | product | natürlich | warrior | 8 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 15 % (7–29) | 85 % (71–93) | 2 | 0.46 | 0 | 0 |
 | product | play | product | natürlich | warrior | 8 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 53 % (37–67) | 33 % (20–48) | 15 % (7–29) | 5 | 0.15 | 0.08 | 480 |
-| product | play | product | natürlich | warrior | 8 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 70 % (55–82) | 30 % (18–45) | 3 | 0.00 | 0 | 0 |
+| product | play | product | natürlich | warrior | 8 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 3 % (0–13) | 68 % (52–80) | 30 % (18–45) | 3 | 0.00 | 0 | 0 |
 | product | play | product | natürlich | warrior | 8 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 4 | 0.45 | 0 | 0 |
 | product | play | product | natürlich | warrior | 8 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 70 % (55–82) | 30 % (18–45) | 9 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | warrior | 8 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 7 | 0.19 | 0.1 | 1080 |
@@ -66,7 +66,7 @@
 | product | play | product | natürlich | warrior | 8 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 20 % (10–35) | 10 % (4–23) | 70 % (55–82) | 3 | 0.40 | 0.5 | 0 |
 | product | play | product | natürlich | warrior | 8 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 18 % (9–32) | 83 % (68–91) | 2 | 0.31 | 0.03 | 0 |
 | product | play | product | natürlich | warrior | 8 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 95 % (83–99) | 3 % (0–13) | 3 % (0–13) | 4 | 0.31 | 0.03 | 480 |
-| product | play | product | natürlich | warrior | 8 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 65 % (50–78) | 35 % (22–50) | 3 | 0.00 | 0 | 0 |
+| product | play | product | natürlich | warrior | 8 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 63 % (47–76) | 38 % (24–53) | 3 | 0.00 | 0 | 0 |
 | product | play | product | natürlich | warrior | 8 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 65 % (50–78) | 3 % (0–13) | 33 % (20–48) | 6 | 0.07 | 0.57 | 960 |
 | product | play | product | natürlich | warrior | 12 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.71 | 0 | 2880 |
 | product | play | product | natürlich | warrior | 12 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.26 | 0 | 1610 |
@@ -74,7 +74,7 @@
 | product | play | product | natürlich | warrior | 12 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 13 % (5–26) | 68 % (52–80) | 20 % (10–35) | 5 | 0.00 | 0.88 | 0 |
 | product | play | product | natürlich | warrior | 12 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 40 % (26–55) | 60 % (45–74) | 4 | 0.02 | 1 | 0 |
 | product | play | product | natürlich | warrior | 12 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 57 % (42–71) | 43 % (29–58) | 0 % (0–9) | 5 | 0.26 | 0.43 | 720 |
-| product | play | product | natürlich | warrior | 12 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 100 % (91–100) | 0 % (0–9) | 4 | 0.00 | 0.98 | 0 |
+| product | play | product | natürlich | warrior | 12 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 15 % (7–29) | 80 % (65–90) | 5 % (1–17) | 3.5 | 0.00 | 0.85 | 0 |
 | product | play | product | natürlich | warrior | 12 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 40 % (26–55) | 60 % (45–74) | 6 | 0.11 | 1 | 0 |
 | product | play | product | natürlich | warrior | 12 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.71 | 0 | 2880 |
 | product | play | product | natürlich | warrior | 12 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.30 | 0 | 1610 |
@@ -82,7 +82,7 @@
 | product | play | product | natürlich | warrior | 12 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 38 % (24–53) | 10 % (4–23) | 53 % (37–67) | 4 | 0.07 | 0.05 | 0 |
 | product | play | product | natürlich | warrior | 12 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 50 % (35–65) | 50 % (35–65) | 3 | 0.12 | 0 | 0 |
 | product | play | product | natürlich | warrior | 12 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 68 % (52–80) | 23 % (12–38) | 10 % (4–23) | 5 | 0.28 | 0.08 | 720 |
-| product | play | product | natürlich | warrior | 12 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 73 % (57–84) | 28 % (16–43) | 3 | 0.00 | 0 | 0 |
+| product | play | product | natürlich | warrior | 12 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 13 % (5–26) | 60 % (45–74) | 28 % (16–43) | 3 | 0.00 | 0 | 0 |
 | product | play | product | natürlich | warrior | 12 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 4 | 0.43 | 0 | 0 |
 | product | play | product | natürlich | warrior | 12 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 60 % (45–74) | 40 % (26–55) | 7 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | warrior | 12 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 80 % (65–90) | 3 % (0–13) | 18 % (9–32) | 8 | 0.11 | 0.93 | 1610 |
@@ -90,7 +90,7 @@
 | product | play | product | natürlich | warrior | 12 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 48 % (33–63) | 28 % (16–43) | 25 % (14–40) | 4 | 0.14 | 0.6 | 0 |
 | product | play | product | natürlich | warrior | 12 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 57 % (42–71) | 43 % (29–58) | 4 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | warrior | 12 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 78 % (62–88) | 18 % (9–32) | 5 % (1–17) | 4 | 0.70 | 0.23 | 720 |
-| product | play | product | natürlich | warrior | 12 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 95 % (83–99) | 5 % (1–17) | 4 | 0.00 | 1 | 0 |
+| product | play | product | natürlich | warrior | 12 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 3 % (0–13) | 93 % (80–97) | 5 % (1–17) | 5 | 0.00 | 0.98 | 0 |
 | product | play | product | natürlich | warrior | 12 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 33 % (20–48) | 68 % (52–80) | 6 | 0.11 | 1 | 0 |
 | product | play | product | natürlich | warrior | 12 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 45 % (31–60) | 55 % (40–69) | 4 | 0.15 | 0 | 0 |
 | product | play | product | natürlich | warrior | 12 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 83 % (68–91) | 0 % (0–9) | 18 % (9–32) | 7 | 0.11 | 0.63 | 1610 |
@@ -98,7 +98,7 @@
 | product | play | product | natürlich | warrior | 12 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 80 % (65–90) | 0 % (0–9) | 20 % (10–35) | 4 | 0.26 | 0.23 | 2865 |
 | product | play | product | natürlich | warrior | 12 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 40 % (26–55) | 60 % (45–74) | 3 | 0.26 | 0 | 0 |
 | product | play | product | natürlich | warrior | 12 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 83 % (68–91) | 13 % (5–26) | 5 % (1–17) | 4 | 0.70 | 0.18 | 720 |
-| product | play | product | natürlich | warrior | 12 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 70 % (55–82) | 30 % (18–45) | 3 | 0.00 | 0 | 0 |
+| product | play | product | natürlich | warrior | 12 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 55 % (40–69) | 45 % (31–60) | 3 | 0.00 | 0 | 0 |
 | product | play | product | natürlich | warrior | 12 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 4 | 0.40 | 0.03 | 0 |
 | product | play | product | natürlich | warrior | 16 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.38 | 0 | 3840 |
 | product | play | product | natürlich | warrior | 16 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 78 % (62–88) | 23 % (12–38) | 0 % (0–9) | 6 | 0.11 | 0.23 | 2170 |
@@ -106,7 +106,7 @@
 | product | play | product | natürlich | warrior | 16 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 60 % (45–74) | 40 % (26–55) | 0 % (0–9) | 5 | 0.03 | 0.5 | 1810 |
 | product | play | product | natürlich | warrior | 16 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 43 % (29–58) | 57 % (42–71) | 4 | 0.03 | 1 | 0 |
 | product | play | product | natürlich | warrior | 16 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 45 % (31–60) | 53 % (37–67) | 3 % (0–13) | 5 | 0.00 | 0.55 | 0 |
-| product | play | product | natürlich | warrior | 16 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 98 % (87–100) | 3 % (0–13) | 4 | 0.00 | 1 | 0 |
+| product | play | product | natürlich | warrior | 16 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 18 % (9–32) | 80 % (65–90) | 3 % (0–13) | 3 | 0.00 | 0.85 | 0 |
 | product | play | product | natürlich | warrior | 16 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 70 % (55–82) | 30 % (18–45) | 6 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | warrior | 16 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.38 | 0 | 3840 |
 | product | play | product | natürlich | warrior | 16 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.18 | 0 | 2170 |
@@ -114,7 +114,7 @@
 | product | play | product | natürlich | warrior | 16 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 95 % (83–99) | 3 % (0–13) | 3 % (0–13) | 5 | 0.07 | 0.05 | 1810 |
 | product | play | product | natürlich | warrior | 16 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 43 % (29–58) | 57 % (42–71) | 3 | 0.25 | 0 | 0 |
 | product | play | product | natürlich | warrior | 16 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 53 % (37–67) | 33 % (20–48) | 15 % (7–29) | 5 | 0.06 | 0.05 | 960 |
-| product | play | product | natürlich | warrior | 16 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 73 % (57–84) | 28 % (16–43) | 3 | 0.00 | 0 | 0 |
+| product | play | product | natürlich | warrior | 16 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 5 % (1–17) | 63 % (47–76) | 33 % (20–48) | 3 | 0.00 | 0.03 | 0 |
 | product | play | product | natürlich | warrior | 16 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 4 | 0.43 | 0 | 0 |
 | product | play | product | natürlich | warrior | 16 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 60 % (45–74) | 40 % (26–55) | 5 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | warrior | 16 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 78 % (62–88) | 10 % (4–23) | 13 % (5–26) | 8 | 0.13 | 0.98 | 2170 |
@@ -122,7 +122,7 @@
 | product | play | product | natürlich | warrior | 16 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 98 % (87–100) | 3 % (0–13) | 0 % (0–9) | 4 | 0.30 | 0.13 | 1810 |
 | product | play | product | natürlich | warrior | 16 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 50 % (35–65) | 50 % (35–65) | 4 | 0.01 | 1 | 0 |
 | product | play | product | natürlich | warrior | 16 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 93 % (80–97) | 8 % (3–20) | 0 % (0–9) | 4 | 0.65 | 0.08 | 960 |
-| product | play | product | natürlich | warrior | 16 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 98 % (87–100) | 3 % (0–13) | 4 | 0.00 | 1 | 0 |
+| product | play | product | natürlich | warrior | 16 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 20 % (10–35) | 78 % (62–88) | 3 % (0–13) | 5 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | warrior | 16 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 57 % (42–71) | 43 % (29–58) | 6 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | warrior | 16 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 35 % (22–50) | 65 % (50–78) | 4 | 0.08 | 0 | 0 |
 | product | play | product | natürlich | warrior | 16 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 83 % (68–91) | 0 % (0–9) | 18 % (9–32) | 8 | 0.14 | 0.98 | 2170 |
@@ -130,7 +130,7 @@
 | product | play | product | natürlich | warrior | 16 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.30 | 0.03 | 1810 |
 | product | play | product | natürlich | warrior | 16 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 43 % (29–58) | 57 % (42–71) | 3 | 0.24 | 0 | 0 |
 | product | play | product | natürlich | warrior | 16 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 98 % (87–100) | 3 % (0–13) | 0 % (0–9) | 4 | 0.65 | 0.03 | 960 |
-| product | play | product | natürlich | warrior | 16 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 65 % (50–78) | 35 % (22–50) | 3 | 0.00 | 0 | 0 |
+| product | play | product | natürlich | warrior | 16 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 5 % (1–17) | 68 % (52–80) | 28 % (16–43) | 4 | 0.00 | 0.03 | 0 |
 | product | play | product | natürlich | warrior | 16 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 4 | 0.41 | 0 | 0 |
 | product | play | product | natürlich | mage | 3 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.76 | 0 | 720 |
 | product | play | product | natürlich | mage | 3 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.67 | 0 | 400 |
@@ -138,7 +138,7 @@
 | product | play | product | natürlich | mage | 3 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.15 | 0 | 635 |
 | product | play | product | natürlich | mage | 3 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.32 | 0 | 450 |
 | product | play | product | natürlich | mage | 3 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.62 | 0 | 180 |
-| product | play | product | natürlich | mage | 3 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 60 % (45–74) | 35 % (22–50) | 5 % (1–17) | 5 | 0.13 | 0.73 | 360 |
+| product | play | product | natürlich | mage | 3 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 43 % (29–58) | 57 % (42–71) | 0 % (0–9) | 4 | 0.00 | 0.53 | 0 |
 | product | play | product | natürlich | mage | 3 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.60 | 0 | 350 |
 | product | play | product | natürlich | mage | 3 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.76 | 0 | 720 |
 | product | play | product | natürlich | mage | 3 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.67 | 0 | 400 |
@@ -146,7 +146,7 @@
 | product | play | product | natürlich | mage | 3 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.15 | 0 | 635 |
 | product | play | product | natürlich | mage | 3 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.32 | 0 | 450 |
 | product | play | product | natürlich | mage | 3 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.82 | 0 | 180 |
-| product | play | product | natürlich | mage | 3 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 90 % (77–96) | 8 % (3–20) | 3 % (0–13) | 5 | 0.55 | 0 | 360 |
+| product | play | product | natürlich | mage | 3 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 43 % (29–58) | 53 % (37–67) | 5 % (1–17) | 3 | 0.00 | 0 | 0 |
 | product | play | product | natürlich | mage | 3 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.80 | 0 | 350 |
 | product | play | product | natürlich | mage | 3 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.51 | 0 | 720 |
 | product | play | product | natürlich | mage | 3 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.56 | 0 | 400 |
@@ -154,7 +154,7 @@
 | product | play | product | natürlich | mage | 3 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.15 | 0 | 635 |
 | product | play | product | natürlich | mage | 3 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.19 | 0.08 | 450 |
 | product | play | product | natürlich | mage | 3 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.68 | 0 | 180 |
-| product | play | product | natürlich | mage | 3 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 3 % (0–13) | 90 % (77–96) | 8 % (3–20) | 5 | 0.00 | 0.98 | 0 |
+| product | play | product | natürlich | mage | 3 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 15 % (7–29) | 80 % (65–90) | 5 % (1–17) | 5 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | mage | 3 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.60 | 0 | 350 |
 | product | play | product | natürlich | mage | 3 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.51 | 0 | 720 |
 | product | play | product | natürlich | mage | 3 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.56 | 0 | 400 |
@@ -162,7 +162,7 @@
 | product | play | product | natürlich | mage | 3 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.15 | 0 | 635 |
 | product | play | product | natürlich | mage | 3 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.18 | 0.05 | 450 |
 | product | play | product | natürlich | mage | 3 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.90 | 0 | 180 |
-| product | play | product | natürlich | mage | 3 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 78 % (62–88) | 23 % (12–38) | 4 | 0.00 | 0 | 0 |
+| product | play | product | natürlich | mage | 3 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 13 % (5–26) | 65 % (50–78) | 23 % (12–38) | 3 | 0.00 | 0 | 0 |
 | product | play | product | natürlich | mage | 3 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.80 | 0 | 350 |
 | product | play | product | natürlich | mage | 8 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.64 | 0 | 1920 |
 | product | play | product | natürlich | mage | 8 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.52 | 0 | 1080 |
@@ -170,7 +170,7 @@
 | product | play | product | natürlich | mage | 8 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.27 | 0 | 1065 |
 | product | play | product | natürlich | mage | 8 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 95 % (83–99) | 5 % (1–17) | 4 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | mage | 8 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.60 | 0 | 480 |
-| product | play | product | natürlich | mage | 8 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 15 % (7–29) | 80 % (65–90) | 5 % (1–17) | 3 | 0.00 | 0.5 | 0 |
+| product | play | product | natürlich | mage | 8 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 30 % (18–45) | 68 % (52–80) | 3 % (0–13) | 3.5 | 0.00 | 0.57 | 0 |
 | product | play | product | natürlich | mage | 8 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3.5 | 0.47 | 0 | 960 |
 | product | play | product | natürlich | mage | 8 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.64 | 0 | 1920 |
 | product | play | product | natürlich | mage | 8 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.52 | 0 | 1080 |
@@ -178,7 +178,7 @@
 | product | play | product | natürlich | mage | 8 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.27 | 0 | 1065 |
 | product | play | product | natürlich | mage | 8 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 2 | 0.35 | 0 | 0 |
 | product | play | product | natürlich | mage | 8 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.88 | 0 | 480 |
-| product | play | product | natürlich | mage | 8 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 28 % (16–43) | 65 % (50–78) | 8 % (3–20) | 4 | 0.00 | 0 | 0 |
+| product | play | product | natürlich | mage | 8 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 45 % (31–60) | 45 % (31–60) | 10 % (4–23) | 3.5 | 0.18 | 0 | 0 |
 | product | play | product | natürlich | mage | 8 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.78 | 0 | 960 |
 | product | play | product | natürlich | mage | 8 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.45 | 0 | 1920 |
 | product | play | product | natürlich | mage | 8 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.53 | 0 | 1080 |
@@ -186,7 +186,7 @@
 | product | play | product | natürlich | mage | 8 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.27 | 0 | 1065 |
 | product | play | product | natürlich | mage | 8 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 88 % (74–95) | 13 % (5–26) | 0 % (0–9) | 5 | 0.03 | 1 | 1270 |
 | product | play | product | natürlich | mage | 8 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.72 | 0 | 480 |
-| product | play | product | natürlich | mage | 8 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 100 % (91–100) | 0 % (0–9) | 3 | 0.00 | 0.73 | 0 |
+| product | play | product | natürlich | mage | 8 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 13 % (5–26) | 88 % (74–95) | 0 % (0–9) | 5 | 0.00 | 0.85 | 0 |
 | product | play | product | natürlich | mage | 8 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.55 | 0 | 960 |
 | product | play | product | natürlich | mage | 8 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.45 | 0 | 1920 |
 | product | play | product | natürlich | mage | 8 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.53 | 0 | 1080 |
@@ -194,7 +194,7 @@
 | product | play | product | natürlich | mage | 8 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.27 | 0 | 1065 |
 | product | play | product | natürlich | mage | 8 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 78 % (62–88) | 0 % (0–9) | 23 % (12–38) | 5 | 0.05 | 0.65 | 1270 |
 | product | play | product | natürlich | mage | 8 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 1.00 | 0 | 480 |
-| product | play | product | natürlich | mage | 8 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 80 % (65–90) | 20 % (10–35) | 3 | 0.00 | 0 | 0 |
+| product | play | product | natürlich | mage | 8 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 15 % (7–29) | 63 % (47–76) | 23 % (12–38) | 3 | 0.00 | 0 | 0 |
 | product | play | product | natürlich | mage | 8 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.77 | 0 | 960 |
 | product | play | product | natürlich | mage | 12 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.62 | 0 | 2880 |
 | product | play | product | natürlich | mage | 12 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.39 | 0 | 1610 |
@@ -202,7 +202,7 @@
 | product | play | product | natürlich | mage | 12 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.31 | 0 | 2865 |
 | product | play | product | natürlich | mage | 12 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 20 % (10–35) | 80 % (65–90) | 3 | 0.10 | 0.95 | 0 |
 | product | play | product | natürlich | mage | 12 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.49 | 0 | 720 |
-| product | play | product | natürlich | mage | 12 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 10 % (4–23) | 85 % (71–93) | 5 % (1–17) | 3 | 0.00 | 0.63 | 0 |
+| product | play | product | natürlich | mage | 12 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 23 % (12–38) | 78 % (62–88) | 0 % (0–9) | 3 | 0.00 | 0.55 | 0 |
 | product | play | product | natürlich | mage | 12 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.35 | 0 | 1480 |
 | product | play | product | natürlich | mage | 12 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.62 | 0 | 2880 |
 | product | play | product | natürlich | mage | 12 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.39 | 0 | 1610 |
@@ -210,7 +210,7 @@
 | product | play | product | natürlich | mage | 12 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.31 | 0 | 2865 |
 | product | play | product | natürlich | mage | 12 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 2 | 0.33 | 0 | 0 |
 | product | play | product | natürlich | mage | 12 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.75 | 0 | 720 |
-| product | play | product | natürlich | mage | 12 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 23 % (12–38) | 65 % (50–78) | 13 % (5–26) | 4 | 0.00 | 0 | 0 |
+| product | play | product | natürlich | mage | 12 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 40 % (26–55) | 60 % (45–74) | 0 % (0–9) | 3 | 0.00 | 0 | 0 |
 | product | play | product | natürlich | mage | 12 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.56 | 0 | 1480 |
 | product | play | product | natürlich | mage | 12 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.44 | 0 | 2880 |
 | product | play | product | natürlich | mage | 12 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.51 | 0 | 1610 |
@@ -218,7 +218,7 @@
 | product | play | product | natürlich | mage | 12 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.31 | 0 | 2865 |
 | product | play | product | natürlich | mage | 12 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 85 % (71–93) | 15 % (7–29) | 5 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | mage | 12 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.72 | 0 | 720 |
-| product | play | product | natürlich | mage | 12 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 3 % (0–13) | 98 % (87–100) | 0 % (0–9) | 3 | 0.00 | 0.65 | 0 |
+| product | play | product | natürlich | mage | 12 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 15 % (7–29) | 83 % (68–91) | 3 % (0–13) | 5.5 | 0.00 | 0.73 | 0 |
 | product | play | product | natürlich | mage | 12 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.34 | 0 | 1480 |
 | product | play | product | natürlich | mage | 12 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.44 | 0 | 2880 |
 | product | play | product | natürlich | mage | 12 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.51 | 0 | 1610 |
@@ -226,7 +226,7 @@
 | product | play | product | natürlich | mage | 12 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.31 | 0 | 2865 |
 | product | play | product | natürlich | mage | 12 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 23 % (12–38) | 8 % (3–20) | 70 % (55–82) | 2 | 0.29 | 0.2 | 0 |
 | product | play | product | natürlich | mage | 12 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 1.00 | 0 | 720 |
-| product | play | product | natürlich | mage | 12 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 70 % (55–82) | 30 % (18–45) | 4 | 0.00 | 0 | 0 |
+| product | play | product | natürlich | mage | 12 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 25 % (14–40) | 60 % (45–74) | 15 % (7–29) | 3 | 0.00 | 0 | 0 |
 | product | play | product | natürlich | mage | 12 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.56 | 0 | 1480 |
 | product | play | product | natürlich | mage | 16 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.62 | 0 | 3840 |
 | product | play | product | natürlich | mage | 16 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.40 | 0 | 2170 |
@@ -234,7 +234,7 @@
 | product | play | product | natürlich | mage | 16 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.34 | 0 | 1810 |
 | product | play | product | natürlich | mage | 16 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 48 % (33–63) | 53 % (37–67) | 3 | 0.11 | 0.95 | 0 |
 | product | play | product | natürlich | mage | 16 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.75 | 0 | 960 |
-| product | play | product | natürlich | mage | 16 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 23 % (12–38) | 73 % (57–84) | 5 % (1–17) | 4 | 0.00 | 0.68 | 0 |
+| product | play | product | natürlich | mage | 16 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 48 % (33–63) | 53 % (37–67) | 0 % (0–9) | 5 | 0.00 | 0.55 | 0 |
 | product | play | product | natürlich | mage | 16 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.34 | 0 | 1960 |
 | product | play | product | natürlich | mage | 16 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.62 | 0 | 3840 |
 | product | play | product | natürlich | mage | 16 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.40 | 0 | 2170 |
@@ -242,7 +242,7 @@
 | product | play | product | natürlich | mage | 16 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.34 | 0 | 1810 |
 | product | play | product | natürlich | mage | 16 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 2 | 0.32 | 0 | 0 |
 | product | play | product | natürlich | mage | 16 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 1.00 | 0 | 960 |
-| product | play | product | natürlich | mage | 16 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 28 % (16–43) | 65 % (50–78) | 8 % (3–20) | 4 | 0.00 | 0 | 0 |
+| product | play | product | natürlich | mage | 16 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 65 % (50–78) | 30 % (18–45) | 5 % (1–17) | 5 | 0.57 | 0 | 1920 |
 | product | play | product | natürlich | mage | 16 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.56 | 0 | 1960 |
 | product | play | product | natürlich | mage | 16 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.43 | 0 | 3840 |
 | product | play | product | natürlich | mage | 16 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.52 | 0 | 2170 |
@@ -250,7 +250,7 @@
 | product | play | product | natürlich | mage | 16 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.33 | 0 | 1810 |
 | product | play | product | natürlich | mage | 16 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 25 % (14–40) | 60 % (45–74) | 15 % (7–29) | 5 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | mage | 16 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.73 | 0 | 960 |
-| product | play | product | natürlich | mage | 16 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 3 % (0–13) | 98 % (87–100) | 0 % (0–9) | 4 | 0.00 | 0.78 | 0 |
+| product | play | product | natürlich | mage | 16 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 30 % (18–45) | 70 % (55–82) | 0 % (0–9) | 4 | 0.00 | 0.68 | 0 |
 | product | play | product | natürlich | mage | 16 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.34 | 0 | 1960 |
 | product | play | product | natürlich | mage | 16 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.43 | 0 | 3840 |
 | product | play | product | natürlich | mage | 16 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.51 | 0 | 2170 |
@@ -258,7 +258,7 @@
 | product | play | product | natürlich | mage | 16 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.33 | 0 | 1810 |
 | product | play | product | natürlich | mage | 16 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 20 % (10–35) | 0 % (0–9) | 80 % (65–90) | 2 | 0.30 | 0.05 | 0 |
 | product | play | product | natürlich | mage | 16 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.88 | 0 | 960 |
-| product | play | product | natürlich | mage | 16 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 80 % (65–90) | 20 % (10–35) | 4 | 0.00 | 0 | 0 |
+| product | play | product | natürlich | mage | 16 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 25 % (14–40) | 63 % (47–76) | 13 % (5–26) | 3 | 0.00 | 0 | 0 |
 | product | play | product | natürlich | mage | 16 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.55 | 0 | 1960 |
 | product | play | product | natürlich | rogue | 3 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.67 | 0 | 720 |
 | product | play | product | natürlich | rogue | 3 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.56 | 0 | 400 |
@@ -266,7 +266,7 @@
 | product | play | product | natürlich | rogue | 3 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 60 % (45–74) | 40 % (26–55) | 5 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | rogue | 3 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.56 | 0 | 450 |
 | product | play | product | natürlich | rogue | 3 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 73 % (57–84) | 28 % (16–43) | 0 % (0–9) | 6 | 0.24 | 0.48 | 180 |
-| product | play | product | natürlich | rogue | 3 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 3 % (0–13) | 65 % (50–78) | 33 % (20–48) | 5 | 0.00 | 0.98 | 0 |
+| product | play | product | natürlich | rogue | 3 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 45 % (31–60) | 55 % (40–69) | 5 | 0.01 | 1 | 0 |
 | product | play | product | natürlich | rogue | 3 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 10 % (4–23) | 90 % (77–96) | 7 | 0.06 | 1 | 0 |
 | product | play | product | natürlich | rogue | 3 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.67 | 0 | 720 |
 | product | play | product | natürlich | rogue | 3 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.56 | 0 | 400 |
@@ -274,7 +274,7 @@
 | product | play | product | natürlich | rogue | 3 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 13 % (5–26) | 88 % (74–95) | 3 | 0.41 | 0 | 0 |
 | product | play | product | natürlich | rogue | 3 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.56 | 0 | 450 |
 | product | play | product | natürlich | rogue | 3 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 70 % (55–82) | 5 % (1–17) | 25 % (14–40) | 6 | 0.26 | 0.25 | 180 |
-| product | play | product | natürlich | rogue | 3 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 23 % (12–38) | 78 % (62–88) | 3 | 0.60 | 0 | 0 |
+| product | play | product | natürlich | rogue | 3 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 13 % (5–26) | 88 % (74–95) | 3 | 0.76 | 0 | 0 |
 | product | play | product | natürlich | rogue | 3 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 4 | 0.41 | 0 | 0 |
 | product | play | product | natürlich | rogue | 3 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.18 | 0 | 720 |
 | product | play | product | natürlich | rogue | 3 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.34 | 0 | 400 |
@@ -282,7 +282,7 @@
 | product | play | product | natürlich | rogue | 3 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 45 % (31–60) | 35 % (22–50) | 20 % (10–35) | 4 | 0.08 | 0.55 | 0 |
 | product | play | product | natürlich | rogue | 3 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 6 | 0.24 | 0.83 | 450 |
 | product | play | product | natürlich | rogue | 3 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.52 | 0 | 180 |
-| product | play | product | natürlich | rogue | 3 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 65 % (50–78) | 35 % (22–50) | 4 | 0.00 | 1 | 0 |
+| product | play | product | natürlich | rogue | 3 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 68 % (52–80) | 33 % (20–48) | 5 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | rogue | 3 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.20 | 0.08 | 350 |
 | product | play | product | natürlich | rogue | 3 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.18 | 0 | 720 |
 | product | play | product | natürlich | rogue | 3 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.34 | 0 | 400 |
@@ -290,7 +290,7 @@
 | product | play | product | natürlich | rogue | 3 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 45 % (31–60) | 0 % (0–9) | 55 % (40–69) | 2 | 0.38 | 0 | 0 |
 | product | play | product | natürlich | rogue | 3 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 6 | 0.23 | 0.65 | 450 |
 | product | play | product | natürlich | rogue | 3 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.52 | 0 | 180 |
-| product | play | product | natürlich | rogue | 3 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 38 % (24–53) | 63 % (47–76) | 3 | 0.16 | 0 | 0 |
+| product | play | product | natürlich | rogue | 3 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 38 % (24–53) | 63 % (47–76) | 3 | 0.18 | 0 | 0 |
 | product | play | product | natürlich | rogue | 3 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 5 | 0.20 | 0.08 | 350 |
 | product | play | product | natürlich | rogue | 8 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.63 | 0 | 1920 |
 | product | play | product | natürlich | rogue | 8 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.31 | 0 | 1080 |
@@ -298,7 +298,7 @@
 | product | play | product | natürlich | rogue | 8 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 57 % (42–71) | 43 % (29–58) | 5 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | rogue | 8 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.31 | 0 | 1270 |
 | product | play | product | natürlich | rogue | 8 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 18 % (9–32) | 48 % (33–63) | 35 % (22–50) | 6 | 0.02 | 0.83 | 0 |
-| product | play | product | natürlich | rogue | 8 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 98 % (87–100) | 3 % (0–13) | 4 | 0.00 | 0.98 | 0 |
+| product | play | product | natürlich | rogue | 8 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 75 % (60–86) | 25 % (14–40) | 4 | 0.00 | 0.98 | 0 |
 | product | play | product | natürlich | rogue | 8 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 15 % (7–29) | 85 % (71–93) | 6 | 0.08 | 1 | 0 |
 | product | play | product | natürlich | rogue | 8 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.63 | 0 | 1920 |
 | product | play | product | natürlich | rogue | 8 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.31 | 0 | 1080 |
@@ -314,7 +314,7 @@
 | product | play | product | natürlich | rogue | 8 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 90 % (77–96) | 10 % (4–23) | 0 % (0–9) | 4.5 | 0.20 | 0.5 | 1065 |
 | product | play | product | natürlich | rogue | 8 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 25 % (14–40) | 75 % (60–86) | 4 | 0.11 | 1 | 0 |
 | product | play | product | natürlich | rogue | 8 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 38 % (24–53) | 43 % (29–58) | 20 % (10–35) | 5 | 0.07 | 0.65 | 0 |
-| product | play | product | natürlich | rogue | 8 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 80 % (65–90) | 20 % (10–35) | 3 | 0.00 | 1 | 0 |
+| product | play | product | natürlich | rogue | 8 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 50 % (35–65) | 50 % (35–65) | 3 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | rogue | 8 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 15 % (7–29) | 85 % (71–93) | 6 | 0.08 | 1 | 0 |
 | product | play | product | natürlich | rogue | 8 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 13 % (5–26) | 88 % (74–95) | 2 | 0.63 | 0 | 0 |
 | product | play | product | natürlich | rogue | 8 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 8 % (3–20) | 8 % (3–20) | 85 % (71–93) | 5 | 0.23 | 0.45 | 0 |
@@ -322,7 +322,7 @@
 | product | play | product | natürlich | rogue | 8 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 83 % (68–91) | 18 % (9–32) | 0 % (0–9) | 4 | 0.22 | 0.2 | 1065 |
 | product | play | product | natürlich | rogue | 8 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 30 % (18–45) | 70 % (55–82) | 3 | 0.28 | 0.03 | 0 |
 | product | play | product | natürlich | rogue | 8 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 28 % (16–43) | 10 % (4–23) | 63 % (47–76) | 4 | 0.43 | 0.05 | 0 |
-| product | play | product | natürlich | rogue | 8 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 28 % (16–43) | 73 % (57–84) | 2 | 0.46 | 0 | 0 |
+| product | play | product | natürlich | rogue | 8 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 33 % (20–48) | 68 % (52–80) | 2 | 0.42 | 0 | 0 |
 | product | play | product | natürlich | rogue | 8 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 4 | 0.35 | 0.2 | 0 |
 | product | play | product | natürlich | rogue | 12 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.63 | 0 | 2880 |
 | product | play | product | natürlich | rogue | 12 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.27 | 0 | 1610 |
@@ -330,7 +330,7 @@
 | product | play | product | natürlich | rogue | 12 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 35 % (22–50) | 25 % (14–40) | 40 % (26–55) | 5 | 0.08 | 0.65 | 0 |
 | product | play | product | natürlich | rogue | 12 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.28 | 0 | 1970 |
 | product | play | product | natürlich | rogue | 12 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 30 % (18–45) | 18 % (9–32) | 53 % (37–67) | 6 | 0.08 | 0.7 | 0 |
-| product | play | product | natürlich | rogue | 12 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 95 % (83–99) | 5 % (1–17) | 4 | 0.00 | 0.95 | 0 |
+| product | play | product | natürlich | rogue | 12 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 70 % (55–82) | 30 % (18–45) | 4 | 0.00 | 0.98 | 0 |
 | product | play | product | natürlich | rogue | 12 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 45 % (31–60) | 55 % (40–69) | 6 | 0.01 | 1 | 0 |
 | product | play | product | natürlich | rogue | 12 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.63 | 0 | 2880 |
 | product | play | product | natürlich | rogue | 12 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.27 | 0 | 1610 |
@@ -338,7 +338,7 @@
 | product | play | product | natürlich | rogue | 12 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 75 % (60–86) | 3 % (0–13) | 23 % (12–38) | 5 | 0.07 | 0.2 | 2865 |
 | product | play | product | natürlich | rogue | 12 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 3 | 0.28 | 0 | 1970 |
 | product | play | product | natürlich | rogue | 12 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 30 % (18–45) | 0 % (0–9) | 70 % (55–82) | 3 | 0.50 | 0 | 0 |
-| product | play | product | natürlich | rogue | 12 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 5 % (1–17) | 95 % (83–99) | 3 | 0.59 | 0 | 0 |
+| product | play | product | natürlich | rogue | 12 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 5 % (1–17) | 95 % (83–99) | 3 | 0.68 | 0 | 0 |
 | product | play | product | natürlich | rogue | 12 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 3 | 0.56 | 0 | 0 |
 | product | play | product | natürlich | rogue | 12 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 75 % (60–86) | 25 % (14–40) | 3 | 0.00 | 0.95 | 0 |
 | product | play | product | natürlich | rogue | 12 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 10 % (4–23) | 90 % (77–96) | 6 | 0.05 | 1 | 805 |
@@ -346,7 +346,7 @@
 | product | play | product | natürlich | rogue | 12 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 68 % (52–80) | 20 % (10–35) | 13 % (5–26) | 5 | 0.13 | 0.73 | 2865 |
 | product | play | product | natürlich | rogue | 12 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 15 % (7–29) | 85 % (71–93) | 4 | 0.04 | 1 | 0 |
 | product | play | product | natürlich | rogue | 12 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 35 % (22–50) | 15 % (7–29) | 50 % (35–65) | 5 | 0.09 | 0.68 | 0 |
-| product | play | product | natürlich | rogue | 12 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 55 % (40–69) | 45 % (31–60) | 3 | 0.00 | 1 | 0 |
+| product | play | product | natürlich | rogue | 12 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 38 % (24–53) | 63 % (47–76) | 3 | 0.05 | 0.98 | 0 |
 | product | play | product | natürlich | rogue | 12 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 35 % (22–50) | 65 % (50–78) | 6 | 0.01 | 1 | 0 |
 | product | play | product | natürlich | rogue | 12 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 2 | 0.62 | 0 | 0 |
 | product | play | product | natürlich | rogue | 12 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 3 % (0–13) | 98 % (87–100) | 4 | 0.27 | 0.1 | 0 |
@@ -354,7 +354,7 @@
 | product | play | product | natürlich | rogue | 12 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 88 % (74–95) | 3 % (0–13) | 10 % (4–23) | 5 | 0.13 | 0.18 | 2865 |
 | product | play | product | natürlich | rogue | 12 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 15 % (7–29) | 85 % (71–93) | 3 | 0.28 | 0 | 0 |
 | product | play | product | natürlich | rogue | 12 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 30 % (18–45) | 3 % (0–13) | 68 % (52–80) | 4 | 0.46 | 0.13 | 0 |
-| product | play | product | natürlich | rogue | 12 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 33 % (20–48) | 68 % (52–80) | 2 | 0.48 | 0 | 0 |
+| product | play | product | natürlich | rogue | 12 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 35 % (22–50) | 65 % (50–78) | 2 | 0.46 | 0 | 0 |
 | product | play | product | natürlich | rogue | 12 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 0 % (0–9) | 100 % (91–100) | 3 | 0.56 | 0 | 0 |
 | product | play | product | natürlich | rogue | 16 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.63 | 0 | 3840 |
 | product | play | product | natürlich | rogue | 16 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.28 | 0 | 2170 |
@@ -362,7 +362,7 @@
 | product | play | product | natürlich | rogue | 16 | 1×spirit | 5 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 60 % (45–74) | 40 % (26–55) | 0 % (0–9) | 5 | 0.03 | 0.53 | 1810 |
 | product | play | product | natürlich | rogue | 16 | 2×spirit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 53 % (37–67) | 15 % (7–29) | 33 % (20–48) | 4 | 0.09 | 0.48 | 2690 |
 | product | play | product | natürlich | rogue | 16 | 1×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 18 % (9–32) | 57 % (42–71) | 25 % (14–40) | 5 | 0.00 | 0.83 | 0 |
-| product | play | product | natürlich | rogue | 16 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 57 % (42–71) | 43 % (29–58) | 4 | 0.00 | 1 | 0 |
+| product | play | product | natürlich | rogue | 16 | 2×bandit | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 75 % (60–86) | 25 % (14–40) | 3 | 0.00 | 1 | 0 |
 | product | play | product | natürlich | rogue | 16 | 1×ogre | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 15 % (7–29) | 85 % (71–93) | 6 | 0.07 | 1 | 0 |
 | product | play | product | natürlich | rogue | 16 | 4×wolf | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 2 | 0.63 | 0 | 3840 |
 | product | play | product | natürlich | rogue | 16 | 2×goblin | 0 | 0 | kit=aoe profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 100 % (91–100) | 0 % (0–9) | 0 % (0–9) | 4 | 0.28 | 0 | 2170 |
@@ -378,7 +378,7 @@
 | product | play | product | natürlich | rogue | 16 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 50 % (35–65) | 50 % (35–65) | 0 % (0–9) | 5 | 0.00 | 0.73 | 905 |
 | product | play | product | natürlich | rogue | 16 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 15 % (7–29) | 85 % (71–93) | 4 | 0.06 | 1 | 0 |
 | product | play | product | natürlich | rogue | 16 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 57 % (42–71) | 20 % (10–35) | 23 % (12–38) | 6 | 0.18 | 0.53 | 960 |
-| product | play | product | natürlich | rogue | 16 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 83 % (68–91) | 18 % (9–32) | 3 | 0.00 | 0.95 | 0 |
+| product | play | product | natürlich | rogue | 16 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 63 % (47–76) | 38 % (24–53) | 3 | 0.00 | 0.9 | 0 |
 | product | play | product | natürlich | rogue | 16 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"heuristic"}} | 40 | 0 % (0–9) | 18 % (9–32) | 83 % (68–91) | 6 | 0.06 | 1 | 0 |
 | product | play | product | natürlich | rogue | 16 | 4×wolf | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 3 % (0–13) | 98 % (87–100) | 2 | 0.61 | 0 | 0 |
 | product | play | product | natürlich | rogue | 16 | 2×goblin | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 3 % (0–13) | 98 % (87–100) | 4 | 0.26 | 0.1 | 0 |
@@ -386,5 +386,5 @@
 | product | play | product | natürlich | rogue | 16 | 1×spirit | 5 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 98 % (87–100) | 0 % (0–9) | 3 % (0–13) | 5 | 0.06 | 0.03 | 1810 |
 | product | play | product | natürlich | rogue | 16 | 2×spirit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 20 % (10–35) | 80 % (65–90) | 3 | 0.26 | 0 | 0 |
 | product | play | product | natürlich | rogue | 16 | 1×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 33 % (20–48) | 5 % (1–17) | 63 % (47–76) | 4 | 0.47 | 0.25 | 0 |
-| product | play | product | natürlich | rogue | 16 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 10 % (4–23) | 90 % (77–96) | 2 | 0.51 | 0 | 0 |
+| product | play | product | natürlich | rogue | 16 | 2×bandit | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 10 % (4–23) | 90 % (77–96) | 2 | 0.49 | 0 | 0 |
 | product | play | product | natürlich | rogue | 16 | 1×ogre | 0 | 0 | kit=single profile_overrides={"tactics":{"policy":"tactical"}} | 40 | 0 % (0–9) | 3 % (0–13) | 98 % (87–100) | 3 | 0.55 | 0 | 0 |

@@ -1634,6 +1634,11 @@ export function combatSlot(act, content, state) {
     // .282 K9 (S2): a sprint is the whole Turn, as a flight is
     if (act.kind === 'flee' || act.kind === 'sprint') return 'whole';
     if (['sidestep','move'].includes(act.kind)) return 'minor';
+    // Balancing II lab rule (absent in the product: content.rules.lab_rules): a restorative drink, or a named skill, as the
+    // secondary action of a Turn, inside the existing one-primary-one-secondary budget
+    const lab = content.rules?.lab_rules;
+    if (lab?.potion_minor && act.kind === 'item') return 'minor';
+    if (act.kind === 'skill' && lab?.minor_skills?.includes(act.skill)) return 'minor';
     const skill = act.kind === 'skill' && resolveSkill(content,act.skill,state);
     if (skill && content.skills.has(skill.id) && skill.effects?.some(e=>e.kind==='reposition' && e.bands===1 && e.extra) &&
         skill.effects.every(e=>['reposition','incoming_damage_reduction'].includes(e.kind))) return 'minor';

@@ -28,6 +28,8 @@
 import { town, job, recover, inputsOf, INPUTS, clearScene, sitesOf, boardOffer, payContract } from '../econ/career.mjs';
 import { develop, buildOf } from '../progression/develop.mjs';
 import { membership } from '../../../src/v4/domain.js';
+import { huntGroupSize } from '../../../src/v4/quarry.js';
+import { populationsOf } from '../../../src/v4/population.js';
 import { enterHall, leaveHall, register, readBoard, playable, progressOf, huntCount, accept, turnIn, abandon, promote, watchContracts, endTurn, catchAt, driveAt, latchSince } from './guild.mjs';
 import { check } from './invariants.mjs';
 
@@ -75,7 +77,13 @@ const huntWork = (adv, q, need, maxFights, encounter = 'quota') => ({
   situation: (a, k) => {
     const r = a.streams.get('adventure.hunt'), left = Math.max(1, need - huntCount(a, q).done);
     const [lo, hi] = q.hunt.levels?.length === 2 ? q.hunt.levels : [a.pc.level, a.pc.level];
-    return { tag: `q${a.counters.contracts || 0}.${k}`, foes: [{ anchor: q.hunt.anchor, species: q.hunt.species, level: [lo, Math.max(lo, hi)], count: fixedOf(encounter) || r.int(1, Math.min(3, left)) }], band: 'MEDIUM', opening: 'foe' };
+    // 'groups' (Balancing II): as many as its kind goes about together, the product's own roll (quarry.js huntGroupSize:
+    // content monsters.hunt_groups by body plan or the population's group, smaller groups the commoner), never by the
+    // kills still needed or his level
+    const count = fixedOf(encounter) || (encounter === 'groups'
+      ? (() => { const pop = populationsOf(a.s, q.hunt.area).find((p) => p.species === q.hunt.species); return huntGroupSize(a.s, a.c, { anchor: q.hunt.anchor, group: pop?.group }, `${pop?.key || q.id}|${a.s.turn}|${k}`); })()
+      : r.int(1, Math.min(3, left)));
+    return { tag: `q${a.counters.contracts || 0}.${k}`, foes: [{ anchor: q.hunt.anchor, species: q.hunt.species, level: [lo, Math.max(lo, hi)], count }], band: 'MEDIUM', opening: 'foe' };
   },
 });
 

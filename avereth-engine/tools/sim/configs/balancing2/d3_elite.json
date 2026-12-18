@@ -1,0 +1,121 @@
+{
+ "_note": "Balancing II Etappe 3 · elite and boss alone (normal as reference) at the PC level and 3 below, L5/12/18, single kit, two potions: what the potion, STA and scaling levers do to them (no elite/boss change in this round).",
+ "task": "tactics.fight",
+ "reps": 30,
+ "pair_ignore": [
+  "foe",
+  "gap",
+  "type"
+ ],
+ "defaults": {
+  "stats": "balanced",
+  "kit": "single",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "count": 1,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  }
+ },
+ "grid": {
+  "cls": [
+   "warrior",
+   "mage",
+   "rogue"
+  ],
+  "level": [
+   5,
+   12,
+   18
+  ],
+  "type": [
+   "normal",
+   "elite",
+   "boss"
+  ],
+  "gap": [
+   -3,
+   0
+  ]
+ },
+ "variants": [
+  null,
+  {
+   "id": "basic3",
+   "label": "Basic Attack of warrior and rogue 3 STA (product 5)",
+   "patches": [
+    {
+     "target": "classes.json:skills[0].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "classes.json:skills[35].cost.amount",
+     "set": 3
+    }
+   ]
+  },
+  {
+   "id": "potion_minor",
+   "label": "healing potion as the secondary action (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_minor": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "potion_pct",
+   "label": "healing potion 25 % of max HP x amount/30 (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_pct": {
+       "pct": 0.25,
+       "ref": 30
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "scale_q3",
+   "label": "creature HP/ATK + 0.003 g^2 (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "scaling_quad": {
+       "hp": 0.003,
+       "atk": 0.003
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "goblin",
+   "foe": "goblin"
+  },
+  {
+   "id": "ogre",
+   "foe": "ogre"
+  },
+  {
+   "id": "spirit",
+   "foe": "spirit"
+  }
+ ]
+}

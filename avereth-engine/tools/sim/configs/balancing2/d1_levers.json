@@ -1,0 +1,179 @@
+{
+ "_note": "Balancing II Etappe 3 · single levers against the corrected baseline (product .314, tactical player) on the fight matrix of round I/II: three classes, levels 3/8/12/16, aoe and single kit, nine situations (groups, superior spirit, two spirits, bandits 1-2, a trained guard as the signature control, an ogre). Same seeds across variants and situations.",
+ "task": "tactics.fight",
+ "reps": 30,
+ "pair_ignore": [
+  "foe",
+  "npc",
+  "count",
+  "gap"
+ ],
+ "defaults": {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  }
+ },
+ "grid": {
+  "cls": [
+   "warrior",
+   "mage",
+   "rogue"
+  ],
+  "level": [
+   3,
+   8,
+   12,
+   16
+  ],
+  "kit": [
+   "aoe",
+   "single"
+  ]
+ },
+ "variants": [
+  null,
+  {
+   "id": "basic3",
+   "label": "Basic Attack of warrior and rogue 3 STA (product 5)",
+   "patches": [
+    {
+     "target": "classes.json:skills[0].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "classes.json:skills[35].cost.amount",
+     "set": 3
+    }
+   ]
+  },
+  {
+   "id": "potion_minor",
+   "label": "healing potion as the secondary action (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_minor": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "potion_pct",
+   "label": "healing potion 25 % of max HP x amount/30 (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_pct": {
+       "pct": 0.25,
+       "ref": 30
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "scale_q3",
+   "label": "creature HP/ATK + 0.003 g^2 (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "scaling_quad": {
+       "hp": 0.003,
+       "atk": 0.003
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sig_bandit",
+   "label": "no signature technique for common bandits (template threshold 7; others 5) (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "signature_level": {
+       "bandit": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard_minor",
+   "label": "warrior Guard as the secondary action (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "minor_skills": [
+       "warrior.guard"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "wolf4",
+   "foe": "wolf",
+   "count": 4
+  },
+  {
+   "id": "goblin2",
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "goblin3",
+   "foe": "goblin",
+   "count": 3
+  },
+  {
+   "id": "spirit1+5",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 5
+  },
+  {
+   "id": "spirit2",
+   "foe": "spirit",
+   "count": 2
+  },
+  {
+   "id": "bandit1",
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "bandit2",
+   "npc": "bandit",
+   "count": 2
+  },
+  {
+   "id": "guard1",
+   "npc": "guard",
+   "count": 1
+  },
+  {
+   "id": "ogre1",
+   "foe": "ogre",
+   "count": 1
+  }
+ ]
+}

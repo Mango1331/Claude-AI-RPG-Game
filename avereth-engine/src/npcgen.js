@@ -11,9 +11,11 @@ import { roundHalfUp, hash32 } from './util.js';
 export function scaleCreature(anchor, level, type, content, variation = null) {
     const g = level - 1;
     const sc = content.monsters.scaling;
+    // Balancing II lab rule (absent in the product): a quadratic term on HP and ATK, q × g² (Level 1 unchanged)
+    const quad = content.rules?.lab_rules?.scaling_quad || null;
     const p = {
-        hp: roundHalfUp(anchor.hp * (1 + sc.hp.coef * g)),
-        atk: roundHalfUp(anchor.atk * (1 + sc.atk.coef * g)),
+        hp: roundHalfUp(anchor.hp * (1 + sc.hp.coef * g + (quad?.hp || 0) * g * g)),
+        atk: roundHalfUp(anchor.atk * (1 + sc.atk.coef * g + (quad?.atk || 0) * g * g)),
         def: Math.max(0, roundHalfUp((anchor.def + 1) * (1 + sc.def.coef * g) - 1)),
         mdef: Math.max(0, roundHalfUp((anchor.mdef + 1) * (1 + sc.mdef.coef * g) - 1)),
         init: roundHalfUp(anchor.init * (1 + sc.init.coef * g)),
@@ -49,6 +51,12 @@ export function scaleCreature(anchor, level, type, content, variation = null) {
 
 /** Level for a newly instantiated creature without an established Level (Content #7). */
 /** A new outdoor threat's fixed level comes from its role and local world danger. */
+/** Balancing II lab rule (absent in the product): the level window of a hostile person met on a road with no area window
+ * of its own, by the PULSE land of the danger (content.rules.lab_rules.road_human_levels[land]); else the area's. */
+export function roadHumanWindow(content, areaLevels, land) {
+    return areaLevels || content.rules?.lab_rules?.road_human_levels?.[land] || null;
+}
+
 export function encounterHumanLevel(template, areaLevels, key) {
     const band = template?.level;
     if (!band || !Number.isInteger(band.min) || !Number.isInteger(band.max) || band.max < band.min) return null;

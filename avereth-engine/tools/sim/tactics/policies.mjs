@@ -224,6 +224,22 @@ export function tactical({ risk } = {}) {
     const drink = potionAct(v, 'hp');
     // (or that turns a race he loses now into one he wins: the drinking Turn paid)
     const savesRace = !wins(v.me.hp, 0) && v.potions.hp && wins(v.me.hp + healed, 1);
+    // where the engine takes a drink or a skill as the secondary action (a lab rule of Balancing II), it rides along with
+    // his attack in one Turn; the engine's own legality check decides (under the product's rules the pair is refused)
+    const tMain = [...cands].sort((x, y) => y.f.dealt - x.f.dealt || x.f.hp - y.f.hp || y.avg - x.avg)[0];
+    const mainAct = area || (tMain ? best(tMain.f).act : null);
+    // (an attack declared with a step away after it gives the step up for the pair: the secondary action is taken)
+    const plainOf = (a) => (a?.phase ? a.phase[0] : a);
+    const pair = (first0, second0) => {
+      const first = plainOf(first0), second = plainOf(second0);
+      if (!first || !second || first.move || second.move || first.phase || second.phase) return null;
+      const a = { ...first, phase: [first, second] };
+      return ok(a) ? a : null;
+    };
+    if (drink && (savesRace || (hp < potionAt && healed >= 0.5 * heal) || (fallsAnyway && v.me.hp + heal > incoming))) {
+      const both = pair(drink, mainAct);
+      if (both) return choose(both, 'potion + attack');
+    }
     if (drink && ok(drink) && (savesRace || potionGain > 0) && ((fallsAnyway && v.me.hp + heal > incoming) || (hp < potionAt && v.me.hp <= 2 * incoming) || (savesRace && v.me.hp <= 2 * incoming))) return choose(drink, savesRace ? 'potion (wins the race)' : fallsAnyway ? 'potion (tempo)' : 'potion (threshold)');
     if (killNow) return choose(killNow.act, killNow.why + ' (no better option)');
     // 5. out of the resource his attacks need
@@ -239,14 +255,19 @@ export function tactical({ risk } = {}) {
     }, 0) + Math.min(k.guard.barrier || 0, striking.reduce((n, f) => n + hitOf(f), 0));
     const defence = v.skills.filter((k) => k.defensive && k.guard && affordable(v, k) && k.id !== last).map((k) => ({ k, held: holds(k) })).sort((a, b) => b.held - a.held)[0];
     const anyReach = cands.length > 0 || !!area;
-    if (defence && anyReach && defence.held >= 0.9 * incoming && incoming >= 0.1 * (v.me.maxHp || 100)) {
+    if (defence && anyReach && defence.held >= 0.9 * incoming && incoming >= 0.1 * (v.me.maxHp || 100) && !pair(mainAct, { kind: 'skill', skill: defence.k.id })) {
       const act = { kind: 'skill', skill: defence.k.id, ...(defence.k.reposition ? { dir: 'away' } : {}) };
       if (ok(act)) return choose(act, `defence (holds ${Math.round(defence.held)} of ${Math.round(incoming)})`);
     }
-    // 7. offence: area on a group, else the most dangerous foe he can reach
+    // 7. offence: area on a group, else the most dangerous foe he can reach (with a defence as the secondary action where
+    //    the engine takes it so)
+    const guardBy = v.skills.filter((k) => k.defensive && k.guard && !k.reposition && affordable(v, k)).map((k) => ({ k, held: holds(k) })).sort((a, b) => b.held - a.held)[0];
+    if (mainAct && guardBy && guardBy.held > 0 && striking.length) {
+      const both = pair(mainAct, { kind: 'skill', skill: guardBy.k.id });
+      if (both) return choose(both, `${area ? 'area' : 'threat'} + defence`);
+    }
     if (area) return choose(area, 'area');
-    const t = [...cands].sort((x, y) => y.f.dealt - x.f.dealt || x.f.hp - y.f.hp || y.avg - x.avg)[0];
-    if (t) return choose(best(t.f).act, 'threat');
+    if (tMain) return choose(best(tMain.f).act, 'threat');
     // 8. nothing reaches: step closer, with a defence in the same Turn when he has one
     const f = [...v.foes].sort((a, b) => bandIdx(a.band) - bandIdx(b.band))[0];
     const step = f && { kind: 'move', dir: 'closer', target: f.id };

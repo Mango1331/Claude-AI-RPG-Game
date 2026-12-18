@@ -698,7 +698,11 @@ export function restoreEffect(content, p, { level, current, max }) {
     const r = p.resource;
     const before = current[r] ?? 0;
     if (before >= max[r]) return { refused: `his ${r.toUpperCase()} is full (${before}/${max[r]}): the ${p.title.toLowerCase()} would do nothing` };
-    const after = Math.min(max[r], before + p.amount);
+    // Balancing II lab rule (absent in the product): an HP draught restores a share of his maximum instead, scaled by its
+    // own amount against the common F potion's (quality and Rank keep their order): pct × max × amount / ref
+    const rel = content.rules?.lab_rules?.potion_pct;
+    const gain = rel && r === 'hp' ? Math.max(1, Math.round(max[r] * rel.pct * p.amount / (rel.ref || 30))) : p.amount;
+    const after = Math.min(max[r], before + gain);
     return { resource: r, amount: after - before, before, after, max: max[r] };
 }
 

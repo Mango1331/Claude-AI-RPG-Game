@@ -52,7 +52,7 @@ export function checkKeys(cs) {
   const bad = Object.keys(cs).filter((k) => !KEYS.has(k));
   if (bad.length) throw Error(`adventure.run does not take ${bad.map((k) => `"${k}"${ELSEWHERE[k] ? ` (use ${ELSEWHERE[k]})` : ''}`).join(', ')}; it takes ${[...KEYS].filter((k) => !['id', 'pair', 'key'].includes(k)).join(', ')}`);
   if (cs.kinds != null && !(Array.isArray(cs.kinds) && cs.kinds.length && cs.kinds.every((k) => ['hunt', 'catch', 'drive'].includes(k)))) throw Error(`kinds: a list of "hunt", "catch", "drive", not ${JSON.stringify(cs.kinds)}`);
-  if (cs.encounter != null && cs.encounter !== 'quota' && !(typeof cs.encounter === 'object' && Number.isInteger(cs.encounter.fixed) && cs.encounter.fixed >= 1 && cs.encounter.fixed <= 6)) throw Error(`encounter: 'quota' or {fixed: 1..6}, not ${JSON.stringify(cs.encounter)}`);
+  if (cs.encounter != null && cs.encounter !== 'quota' && cs.encounter !== 'groups' && !(typeof cs.encounter === 'object' && Number.isInteger(cs.encounter.fixed) && cs.encounter.fixed >= 1 && cs.encounter.fixed <= 6)) throw Error(`encounter: 'quota', 'groups' or {fixed: 1..6}, not ${JSON.stringify(cs.encounter)}`);
 }
 // danger_choice: 'fight' (default: every PULSE danger is fought, a stress assumption) or 'judge' (BAL-I-04: a group PULSE
 // shows as of a higher rank is avoided, he turns back)

@@ -1,0 +1,85 @@
+{
+ "_note": "Balancing II Etappe 3 · level gaps under the product scaling and the moderate quadratic curve: a single goblin, wolf or spirit from 3 below to 5 above the PC, at L5, L12 and L18; plus the equal-level groups (goblin3) to show what the curve costs at the same level.",
+ "task": "tactics.fight",
+ "reps": 30,
+ "pair_ignore": [
+  "gap",
+  "foe",
+  "count"
+ ],
+ "defaults": {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  }
+ },
+ "grid": {
+  "cls": [
+   "warrior",
+   "mage",
+   "rogue"
+  ],
+  "level": [
+   5,
+   12,
+   18
+  ],
+  "gap": [
+   -3,
+   0,
+   2,
+   3,
+   5
+  ]
+ },
+ "variants": [
+  null,
+  {
+   "id": "scale_q3",
+   "label": "creature HP/ATK + 0.003 g^2 (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "scaling_quad": {
+       "hp": 0.003,
+       "atk": 0.003
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "goblin",
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "wolf",
+   "foe": "wolf",
+   "count": 1
+  },
+  {
+   "id": "spirit",
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "goblin3",
+   "foe": "goblin",
+   "count": 3
+  }
+ ]
+}

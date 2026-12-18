@@ -67,7 +67,7 @@ export function plannerOf(adv, { prefer = 'fast', travel = null } = {}) {
 export function pulseSituation(encounter, danger, tag) {
   const g = encounter?.group;
   if (!g || !g.count || !(g.npc || g.anchor)) return null;
-  const foe = g.npc ? { npc: g.npc, level: 'encounter' } : { anchor: g.anchor, ...(g.anonymous || !g.species ? {} : { species: g.species }), level: null };
+  const foe = g.npc ? { npc: g.npc, level: 'encounter', land: encounter.land } : { anchor: g.anchor, ...(g.anonymous || !g.species ? {} : { species: g.species }), level: null };
   return { tag, foes: [{ ...foe, count: g.count }], band: danger.band || 'MEDIUM', ...(danger.opening !== null ? { opening: danger.opening || 'foe' } : {}), ...(danger.behaviour ? { behaviour: danger.behaviour } : {}) };
 }
 

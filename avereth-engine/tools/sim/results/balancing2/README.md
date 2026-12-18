@@ -40,3 +40,26 @@ Auswertehilfen liegen unter `tools/sim/balance2/`:
 - `cases.py`: Tabelle nach Teilen der Fall-ID.
 
 Hinzu kommt `tools/sim/balance1/analysis/md.py`, eine Tabelle nach Spec-Schlüsseln (`pol` = Politik).
+
+## Etappe 2 – schaltbare Laborregeln
+
+Die Laborregeln sind kleine Haken in der Engine-Kopie *dieses* Laborbranches. A0 bleibt unverändert. Jede Regel ist nur aktiv, wenn eine Variante `rules.json:lab_rules` setzt. Fehlt der Schlüssel, rechnet die Engine exakt wie das Produkt; das ist geprüft: Ein Neulauf von `c1_bridge` und `c2_career` mit den Haken ergab 0 abweichende Zeilen. Definiert sind die Regeln in `tools/sim/configs/balancing2/make.py`.
+
+| Schlüssel | Ort | Wirkung |
+|---|---|---|
+| `potion_minor` | `src/combat.js` combatSlot | Ein Trank ist eine Nebenaktion, einmal pro Zug im bestehenden Haupt-/Nebenaktionsbudget. |
+| `minor_skills` | `src/combat.js` combatSlot | Genannte Fähigkeiten (hier `warrior.guard`) sind Nebenaktionen. |
+| `potion_pct {pct, ref}` | `src/v4/items.js` restoreEffect | Ein HP-Trank heilt `pct × maxHP × Menge/ref`. Dieselbe Quelle gilt für Vorschau und Wirkung. |
+| `scaling_quad {hp, atk}` | `src/npcgen.js` scaleCreature | Zusätzlicher Term `q·g²`; Stufe 1 bleibt unverändert. |
+| `signature_level {template: L}` | `src/engine.js` | Signaturschwelle je NPC-Vorlage. |
+| `road_human_levels {land: [lo, hi]}` | `src/npcgen.js` roadHumanWindow; `src/v4/world.js` und Labor-Spawn | Stufenfenster für Straßenbanditen nach PULSE-Land, nur wo der Ort kein eigenes Fenster hat. |
+
+Weitere Varianten sind reine Inhaltswerte: `basic3` (Grundangriff 3 STA) und `groups_early` (Jagdgruppen).
+
+Drei Laborkorrekturen in Etappe 2 ändern Ergebnisse gegenüber dem ersten Etappe-1-Lauf. Die Serien c1–c4 oben sind deshalb mit dem endgültigen Stand neu gelaufen.
+
+- **Gruppenmitglieder haben eigene Vornamen** (`tactics/situation.mjs`).
+  - **Vorher:** Alle hießen „Brigand …“. Das Produkt benennt eine Signaturtechnik nach dem Vornamen. Zwei gleichnamige Personen mit gleichem Schritt teilten sich so eine Technik-ID. Bei zwei Heckenmagiern brach der Engine-Reducer ab („skill defined twice“, `src/state.js`). Das ist ein möglicher Produktrandfall und wird berichtet.
+  - **Folge:** Bandit-Paare verschieben sich deutlich, in `c1_bridge` bei der Heuristik um rund 10 Prozentpunkte Tod.
+- **Jagdgruppen nach Produktregel** (`encounter: 'groups'`, `quarry.js` huntGroupSize) als Option. Die Laborquote 1..min(3, Rest) bleibt Standard für die alten Serien.
+- **Paarung in `tactical`:** Wo die Engine einen Trank oder einen Guard als Nebenaktion annimmt, kombiniert der Spieler ihn mit seinem Angriff. Über die Legalitätsprüfung ist das unter Produktregeln wirkungslos.

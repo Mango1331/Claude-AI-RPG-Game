@@ -161,10 +161,11 @@ test('review B (ASL-04): turned back is not arrived; work done means home; a way
   assert.equal(j.outcome, 'returned');
   assert.deepEqual([j.deadline.arrival, j.deadline.slack, j.deadline.late, j.deadline.status], [null, null, null, 'not arrived']);
   const probe = { fam: 'probe', site: 'loc.blackgate', level: 6, row: { fight: false } }, danger = {};
-  // seed 59: arrived, work done, turned back on the way home, home on the second try: done, and at home
+  // seed 59: arrived, work done, turned back on the way home, home on a later try (Balancing II: the third, since the road
+  // group's members have first names of their own): done, and at home
   const b = make(59, { cls: 'warrior', level: 6 }, 'vorsichtig');
   const x = job(b, model, probe, HOME, { danger });
-  assert.deepEqual([x.reached, x.work, x.home, x.back.tries, x.outcome, b.s.scene.at], [true, 'done', 'arrived', 2, 'done', HOME]);
+  assert.deepEqual([x.reached, x.work, x.home, x.back.tries, x.outcome, b.s.scene.at], [true, 'done', 'arrived', 3, 'done', HOME]);
   // seed 20: killed on the way home: death, never done away from home
   const d = make(20, { cls: 'warrior', level: 6 }, 'vorsichtig');
   const y = job(d, model, probe, HOME, { danger });
@@ -265,7 +266,7 @@ test('ASL-R04: one config check for every task: a key a task does not read refus
 });
 
 test('ASL-R02, ASL-R03 and the drive: field inputs counted; levels at the fight\'s start; a drive through the product, paid once or failed by the engine', async () => {
-  const cfg = { task: 'adventure.run', reps: 2, defaults: { cls: 'warrior', level: 2, max_contracts: 8, kinds: ['hunt', 'drive'], drive_tries: 1, build: 'offensive' } };
+  const cfg = { task: 'adventure.run', reps: 2, defaults: { cls: 'warrior', level: 2, max_contracts: 16, kinds: ['hunt', 'drive'], drive_tries: 1, build: 'offensive' } };
   const rows = (await run(cfg)).rows;
   for (const r of rows) {
     assert.equal(r.status, 'ok'); assert.equal(r.violation_count, 0); assert.equal(r.kinds, 'hunt+drive');
@@ -286,8 +287,9 @@ test('ASL-R02, ASL-R03 and the drive: field inputs counted; levels at the fight\
   const done = paid.contract_log.find((x) => x.kind === 'drive' && x.outcome === 'done');
   assert.ok(done && done.pay > 0 && done.xp > 0 && done.done === 1 && done.field.checks.every((c) => c.stat === 'WIL') && done.field.stands > 0);
   // the occupier back and the check failed: home without pay; the window passes and the engine fails the contract
-  const short = failed.contract_log.find((x) => x.kind === 'drive');
+  const short = failed.contract_log.find((x) => x.kind === 'drive' && x.outcome !== 'done');
   assert.ok(short.outcome === 'short' && short.pay === 0 && short.done === 0 && short.field.checks.some((c) => !c.success));
   assert.equal(failed.failed, 1);
-  assert.ok(!failed.contract_log.some((x) => x.kind === 'drive' && x.pay > 0));
+  // (Balancing II: the failed run may hold a paid drive of another contract too; only done drives are paid)
+  assert.ok(failed.contract_log.filter((x) => x.kind === 'drive' && x.pay > 0).every((x) => x.outcome === 'done'));
 });

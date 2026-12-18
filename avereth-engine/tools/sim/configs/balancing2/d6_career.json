@@ -1,0 +1,197 @@
+{
+ "_note": "Balancing II Etappe 3 · F->E careers from level 1 at Glassmere for every lever, corrected player, hunts with the product's own group roll (encounter groups, quarry.js huntGroupSize; round I/c2: the lab quota 1..min(3, left)); every PULSE danger fought (stress assumption, as round I). Same seeds across variants.",
+ "task": "adventure.run",
+ "reps": 24,
+ "pair_ignore": [
+  "death_policy"
+ ],
+ "defaults": {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  }
+ },
+ "grid": {
+  "cls": [
+   "warrior",
+   "mage",
+   "rogue"
+  ],
+  "death_policy": [
+   "reload",
+   "end"
+  ]
+ },
+ "variants": [
+  null,
+  {
+   "id": "basic3",
+   "label": "Basic Attack of warrior and rogue 3 STA (product 5)",
+   "patches": [
+    {
+     "target": "classes.json:skills[0].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "classes.json:skills[35].cost.amount",
+     "set": 3
+    }
+   ]
+  },
+  {
+   "id": "potion_minor",
+   "label": "healing potion as the secondary action (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_minor": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "potion_pct",
+   "label": "healing potion 25 % of max HP x amount/30 (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_pct": {
+       "pct": 0.25,
+       "ref": 30
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "scale_q3",
+   "label": "creature HP/ATK + 0.003 g^2 (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "scaling_quad": {
+       "hp": 0.003,
+       "atk": 0.003
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sig_bandit",
+   "label": "no signature technique for common bandits (template threshold 7; others 5) (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "signature_level": {
+       "bandit": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "road_region",
+   "label": "road bandit levels by PULSE land (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "road_human_levels": {
+       "cael": [
+        1,
+        3
+       ],
+       "vale": [
+        2,
+        4
+       ],
+       "nord": [
+        2,
+        5
+       ],
+       "sued": [
+        2,
+        5
+       ],
+       "dusk": [
+        3,
+        6
+       ],
+       "fang": [
+        3,
+        6
+       ],
+       "ash": [
+        4,
+        6
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard_minor",
+   "label": "warrior Guard as the secondary action (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "minor_skills": [
+       "warrior.guard"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "groups_early",
+   "label": "hunt groups raptor 1-3, arthropod 1-4, aquatic 1-3 (product 1-2/1-3/1-2)",
+   "patches": [
+    {
+     "target": "monsters.json:hunt_groups.raptor",
+     "set": [
+      1,
+      3
+     ]
+    },
+    {
+     "target": "monsters.json:hunt_groups.arthropod",
+     "set": [
+      1,
+      4
+     ]
+    },
+    {
+     "target": "monsters.json:hunt_groups.aquatic",
+     "set": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "hunt",
+   "kinds": [
+    "hunt"
+   ]
+  }
+ ]
+}

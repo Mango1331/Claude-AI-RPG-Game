@@ -2,9 +2,9 @@
  "schema": "avereth-sim-result-v1",
  "task": "tactics.fight",
  "engine_version": "4.3.0-c.6.6.314",
- "commit": "cd286d4b5c55bb4a9d8d18bc17d88e2b37623370",
- "source_sha256": "38c55ea197336e34b23a9405dff8cfd4adbb07b0ca55a310770ff79f82c1f1e7",
- "tool_sha256": "97be99af0a4189cd38d9e9cdc4e57f09ea6c0c71bbe82b1df5ada48918da7df6",
+ "commit": "0c41475327e5bb7caceee8cf2e7211af6bff4492",
+ "source_sha256": "e9299d9c0a356f745aa00b0157f8d096609c4a24c0b5829d25e6b36568b298f5",
+ "tool_sha256": "586ef629a909bb8ba50aca368b1c00359a292eb796fbffc4008d424cf376eb9b",
  "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
  "variant": {
   "id": "product",

@@ -4,19 +4,21 @@
 
 **Ein spielbarer Vergleich auf Papier.** Eine Fähre liegt am Südufer. Auf der Rampe steht ein Karren mit Verbandszeug. Ein Bote ist noch auf der anderen Seite. Die Glocke warnt vor einem zweiten Trupp. Der Fährmann will ablegen. Die Figuren, Orte und Ereignisse hier sind Entwürfe. Kein neuer Eintrag in der Weltchronik. Rangbuchstaben bezeichnen Machtränge. Ob und wann die Gilde einen Auftrag vergibt, bleibt unabhängig.
 
+Die Lernereignisse sind Beispiele aus sechs Biografien. Die [E-Wahl](03_ENTWICKLUNG.md#e--zwei-sinnvolle-angebote-aus-derselben-spielweise) setzt keine dieser Geschichten oder eine bestimmte Anzahl Übungen voraus. Auf F können alle zusätzlich eine einfache Gefahr kennenlernen. Eda setzt gegen eine brennende Robe ihren Ward ein, Saren beendet das Duell vor dem Brandimpuls. Runa bindet eine Blutung ab, Bren riskiert sie für einen Ansturm. Vey entzieht sich vor dem Stich der Reichweite einer Giftklinge, Tessa verbraucht ihr Gegengift und behält ihre Hauptaktion.
+
 ## Zwei Magier
 
 ### Eda trägt ein Stück des letzten Schildes
 
 - **F.** Arcane Ward und Arcane Bolt. Gegen einen einzelnen sichtbaren Räuber reicht ihr oft der kostenlose Basic. Vor dem Schuss des zweiten nimmt sie einen Treffer mit Ward. Die abblätternde Rune zeigt, wie viel Schutz ungenutzt blieb. Sie bevorzugt WIL, behält aber INT für Angriffe und MP im Blick.
-- **E.** Sie kauft kein stärkeres Schwert. Sie sucht einen Glaser, lässt sich an einem Übungsstück zeigen, wie ein Rest gebunden wird, und prüft das selbst. Ihr Vorschlag **Runenhüterin** entsteht aus getestetem Schutz und der Lehre. Im heutigen System trägt eine belegte Defense-Richtung hauptsächlich körperliche Abwehr. Die Übertragung wäre neu.
+- **E.** Sie kauft kein stärkeres Schwert. Sie sucht einen Glaser, lässt sich an einem Übungsstück zeigen, wie ein Rest gebunden wird, und prüft das selbst. Ihr Vorschlag **Runenhüterin** entsteht aus getestetem Schutz und der Lehre. Im heutigen System trägt eine belegte Defense-Richtung hauptsächlich körperliche Abwehr. Auf E behält sie einen tatsächlich verbliebenen Rest für den nächsten Treffer. Die Übertragung an andere wird erst auf D möglich.
 - **D.** Eda entscheidet sich für **Glasbrief**. Das vorhandene Einzelziel bleibt ihr Angriff. Im Getümmel kann sie nur den tatsächlich übrigen Teil des Schildes an den Boten schicken. Ihr Wunschstück ist ein Fokus, der die Bindung lesbar macht. `scholar` oder `deepglass` sind heutige Alternativen für längere Einsätze. Das seltene Passive **Stille Hand** wäre für verdeckte Übergaben sinnvoll.
 - **C.** Als **Schwellenhüterin** schützt sie einen wechselnden Empfänger an der Landungsstelle. Die Übergabe scheitert, wenn das Boot vorher ablegt. Solo kann sie weiter sich selbst schützen, der Rest hat dann keinen Empfänger. Ihr schlechtester Gegner trifft sie so hart, dass nichts übrig bleibt.
 
 ### Saren schneidet eine Gasse in die Welle
 
 - **F.** Flame Lance und Arcane Wave. INT belohnt beide Angriffe, AGI und PER verändern die Zugreihenfolge. Der abschließende Einzelstoß aus LONG und der frühe Bandangriff sind verschiedene Entscheidungen. Unter leerem MP-Vorrat fällt Saren auf den kürzer reichenden Basic zurück.
-- **E.** Immer wieder steht ein Gegner so, dass Saren ihn lieber aus dem Band lösen würde. Er untersucht die Lücke an einem Übungsziel. Ein **Brecher** wäre durch mehrere tatsächlich getroffene Ziele, einen belegten präzisen Einzelstoß und die Übung gestützt. Er lässt die zunächst attraktive Brennschrift liegen. Ein Stab mit `ember` muss am konkret gewählten Merkmal geprüft werden.
+- **E.** Immer wieder steht ein Gegner so, dass Saren ihn lieber aus dem Band lösen würde. Er untersucht die Lücke an einem Übungsziel. Ein **Brecher** wäre durch mehrere tatsächlich getroffene Ziele, einen belegten präzisen Einzelstoß und die Übung gestützt. Er spart den schwächeren Feind aus und konzentriert die Welle auf den Anführer. Die separate Signatur Brennschrift lässt er liegen. Ein Stab mit `ember` muss am konkret gewählten Merkmal geprüft werden.
 - **D.** **Gassenfeuer** spart den Träger des gegnerischen Signals ausdrücklich aus. Der Mann kann stehen bleiben und weiter Zeichen geben oder in die gefährliche Lücke laufen. Verbündete waren schon vorher sicher. Saren erkauft eine Bewegungsentscheidung des Gegners durch den Verzicht auf einen sicheren Treffer.
 - **C.** Saren sperrt den Zugang zur Winde, während das Schiff ablegt. Ein Schütze auf der anderen Seite ignoriert den Korridor. Gegen einen einzelnen robusten Gegner ist die alte Lance oft besser. In längeren Einsätzen ist sein wichtigster Engpass die nächste Begegnung ohne sichere Rast.
 
@@ -25,14 +27,14 @@
 ### Runa hält eine Stellung, die man auch verlassen kann
 
 - **F.** Guard und Cleave. VIT trägt HP und Guard, STR den Hieb. Beim ersten Ansturm steht sie zunächst allein. Statt noch eine Runde zu blocken, beendet sie den Kampf mit Cleave, sobald die Gegner zusammenstehen.
-- **E.** Ein geführter Rückzug und eine Übung mit der Wache begründen den Weg zur **Schleusenwache**. Ein Schild mit `bridge` ist bei häufigem Kontakt nützlich, bis die gemeinsame DEF-Grenze erreicht ist. Das vorgeschlagene Passive **Gegengewicht** tauscht ihre Stellung gegen Schutz vor einem einzigen Versatz.
+- **E.** Ein geführter Rückzug und eine Übung mit der Wache begründen den Weg zur **Schleusenwache**. Runa hält beim stationären Einzelhieb ihren auslaufenden Guard. Ein Schild mit `bridge` ist bei häufigem Kontakt nützlich, bis die gemeinsame DEF-Grenze erreicht ist. Das vorgeschlagene Passive **Gegengewicht** tauscht ihre Stellung gegen Schutz vor einem einzigen Versatz.
 - **D.** **Schleusentor** bindet sie an der Rampenkante. Läuft ein Gegner vorbei, darf ihre bezahlte Vorbereitung den Ansturm abschwächen. Das ist eine eigene neue Regel. Das bestehende Partykommando „Person schützen“ wählt in der heutigen Engine nur ein Angriffsziel.
 - **C.** Sie gewinnt, wenn die Nachhut die Fähre erreicht, auch falls der feindliche Hauptmann entkommt. Ihre Alternative Rückholseil hätte einem einzelnen Boten besser geholfen. Eine zweite, entgegengesetzte Front zwingt sie, eine Seite preiszugeben.
 
 ### Bren weiß, wann er seinen Angriff abbrechen muss
 
 - **F.** Charge und Heavy Slash. Bren investiert in STR und genug AGI für einen frühen Kontakt. Er kann schnell bei einem Schützen sein und danach für den Rückweg zu wenig STA haben. `breath` hilft an einem anderen Engpass als zusätzlicher Angriff.
-- **E.** Beim Üben an einer markierten Schwelle fällt ihm auf, dass das Ankommen oft mehr wert ist als der Treffer. Mit einer realen Annäherung und einem unabhängigen Manöver entsteht der **Vorläufer**.
+- **E.** Beim Üben an einer markierten Schwelle fällt ihm auf, dass das Ankommen oft mehr wert ist als der Treffer. Als **Vorläufer** kann er einen Ansturm für Deckung abbremsen. Der Treffer entfällt.
 - **D.** **Keiltritt** verbraucht den Angriff. Er verschiebt den Bediener der Winde und gibt einem Gefährten den Zugang frei. Ein standfester Gegner kann nur seine Vorbereitung verlieren. Bei einem verankerten Ziel ohne laufende Vorbereitung ist das gewöhnliche Schwert die bessere Wahl.
 - **C.** Die Stoßgruppe darf eine tatsächlich geöffnete Lücke nutzen. Bleibt sie zurück, steht Bren auf der falschen Seite. Außerhalb des Kampfes setzt er dieselbe Lastprobe ein, um eine verklemmte Rampe unter Spannung zu lösen. Das braucht ein geeignetes Weltmerkmal.
 
@@ -41,14 +43,14 @@
 ### Vey bringt jemanden ungesehen zurück
 
 - **F.** Razor Cut und Evasive Step. Vey benutzt die Bewegung vor oder nach dem Angriff. Ausweichen statt Angriff wäre eine falsche Beschreibung seines Minors. AGI hilft, sich rechtzeitig zu lösen. Ein getesteter Rückzug ist wertvoller als ein Schritt im leeren Hof.
-- **E.** Am nassen Ufer erkennt Vey seine eigene Spur vom Vortag. Eine bestandene Spurenprobe und eine absichtlich gelegte Übungsfährte begründen den **Fährtenleger**. **Falsche Fährte** ersetzt ein geeignetes Merkmal. Sie löscht keinen Augenzeugen.
+- **E.** Am nassen Ufer erkennt Vey seine eigene Spur vom Vortag. Eine bestandene Spurenprobe und eine absichtlich gelegte Übungsfährte begründen den **Fährtenleger**. Im Kampf gibt Vey beim Rückschritt den Nachschutz auf, um eine Hemmung zu lösen. **Falsche Fährte** ersetzt ein geeignetes Merkmal. Sie löscht keinen Augenzeugen.
 - **D.** Die persönliche Weiterentwicklung **Leerstelle** wäre nach neuer Praxis ein möglicher bewusster Umbau. Vey lässt einen ortsgebundenen Angriff auf seinen früheren Standort fallen. Der Preis ist die ruhende frühere Spezialisierung. Ein direkter Verfolger lässt sich nicht umlenken.
 - **C.** Vor dem Angriff legt er eine falsche Marschrichtung aus. Der Feind darf ihr misstrauen. Der Erfolg liegt in gewonnener Zeit für den Boten. Ein erschöpfter Begleiter kann die neue Route ablehnen. Es entsteht keine automatische Gruppentarnung.
 
 ### Tessa entscheidet, wer die Öffnung nutzt
 
 - **F.** Piercing Thrust und Guarded Cut. PER lohnt sich beim Stoß und in der Initiative. Ein tatsächlich ausgerüsteter Bogen eröffnet später Bow Shot. Ohne Pfeile ist der Wechsel kein Ausweg.
-- **E.** Ein Deckungswechsel des Gegners und Unterricht bei einer beobachteten Schützin eröffnen die **Nahtleserin**. Sie kann eine Schwachstelle selbst ausnutzen. Bei ausreichender Vorbereitung ist ein gewöhnlicher Schuss oft wertvoller als das Signal.
+- **E.** Ein Deckungswechsel des Gegners und Unterricht bei einer beobachteten Schützin eröffnen die **Nahtleserin**. Sie tauscht einen Teil ihres ersten Stoßes gegen die Öffnung für einen späteren Treffer. Bei ausreichender Vorbereitung ist ein gewöhnlicher Schuss oft wertvoller als das Signal.
 - **D.** Nach einer bewussten Umorientierung entscheidet sie sich für **Stillzeichen**. Ein Partner kann seine eigene Attacke durch die beobachtete Lücke führen. Dreht sich das Ziel vorher weg, ist der Hinweis veraltet. `ambush` begünstigt den eigenen Eröffnungsschlag und damit eine andere Entscheidung.
 - **C.** Als **Zeichendeuterin** prüft sie vor der Schlacht gegnerische Signale. Mit einer bestätigten Beobachtung kann sie die falsche Glocke entlarven. Ohne Zeugen, Sicht und Zeit bleibt die Behauptung eine Vermutung.
 

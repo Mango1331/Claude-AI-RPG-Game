@@ -1,109 +1,45 @@
-# 8 · Fachplan für eine modulare Umsetzung
+# 8 · Fachplan für Klassen, Fähigkeiten und Zustände
 
-[Übersicht](README.md) · [← Kapitel 7](07_BEWERTUNG.md)
+[Übersicht und Gegenreview](README.md) · [Messvertrag](07_BEWERTUNG.md) · [ursprünglicher Plan M0–M10](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/ff5fd7c2382a9c6a0036cfa610f1e0c1807578c8/recherche/AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/08_FACHPLAN.md)
 
-**Status** · Entscheidungsvorlage zur fachlichen und technischen Gegenprüfung. Ausgangspunkt A0 .311 `5beeb9e7`. Dieser Plan enthält keine Freigabe zur Produktarbeit. Kein Produktmerge, kein neues Rangbudget und kein Pflichtrun mit einem Modell. Vor jedem Folgeauftrag den dann aktuellen Entwicklungsstand und die parallelen Schnittstellen abgleichen.
+**Planungsstand nach FAEH-GPT-01 bis 06.** Grundlage A0 .311 `5beeb9e7`. Vier Arbeitspakete bis zur gemeinsamen F/E-Runde. Umsetzung und Übernahme brauchen einen gesonderten Auftrag und Gegenreview. Keine Änderung von Kanon, Preisen, Schadenswerten, Schwellen oder Chancen durch diesen Plan.
 
-**Erstes empfohlenes Arbeitspaket** ist eine lesende Studie der Klassenangebote und der Schutzgelegenheiten auf dem gemeinsamen Simulationsfundament. Zwei Ergebnisse würden die Richtung ändern. Wenn ein heutiger Ward in der belegten Gefahr fast immer klar unterliegt, muss zuerst die Begegnung oder der Preis eines ganzen Zugs überprüft werden. Wenn er eine gute Wahl ist, die niemand erkennt, gehören Vorschau, Anlass und Lehre an die erste Stelle.
+## 1 · An den gemeinsamen Simulator anschließen
 
-## Abhängigkeiten
+**Einstieg.** Zuerst [Taktik E1](../AVERETH_TACTICAL_SIMULATION_BALANCE_LAB/05_FACHPLAN.md#3-etappen) nutzbar machen. In `avereth-engine/tools/sim/tactics/` vorhandene Fälle, Gateway, Runner, Informationsstufen und Ausgabe verwenden. Nur die Auswertung um fehlende Bezüge zu Technik, Ausrüstung, Klasse und Effekt ergänzen. Das Kampflabor baut die Situation auf. Keine eigene Kampfberechnung oder neue Archivauswertung.
 
-```text
-M0 Messvertrag ─── M1 heutige Gelegenheiten ─── M2 E-Angebote auf Probe
-                          │                          │
-                          ├── M3 Effektverlauf       └── M6 Lernwege und Signaturen
-                          │         │                         │
-                          │         ├── M4 Blutung und Hilfe ─┤
-                          │         └── M5 Schutzübergabe ────┘
-                          │                      │
-                          └──────── M7 Gegner und Gegenmittel
-                                        │
-                       gemeinsame F/E-Auswertung mit Taktik, Reise, Wirtschaft
-                                        │
-                       M8 D-Operation ─── M9 C-Formation
-                                        │
-                               M10 B–S nur Ausblick
-```
+**Erstes Ergebnis.** Einen vorhandenen Ward gegen den legalen direkten Angriff vergleichen. Dieselbe Ausgangslage und denselben Startseed verwenden. Gegner vor der ersten Wahl mitführen. Sichtbarkeit, Bezahlbarkeit, Wahl, Ablehnung, Ersatz, Ausführung, Absorption und HP am nächsten eigenen Entscheidungspunkt sowie am Ende getrennt berichten. Die [Wolfsprobe](02_SPIELPRAXIS.md#wie-lange-hilft-ein-schild) ist eine Kontrolle für beide Zeitpunkte. Ein zweiter Fall erlaubt eine andere Folgeentscheidung, etwa Rückzug. Scheitert die Kreuzprobe Kern gegen Spielzug, den betroffenen Kernpfad bis zur Klärung ausschließen.
 
-M2 kann ohne neue Zustände fertig werden. M6 kann zunächst mit bestehenden Formen arbeiten. Eine Glasbrief-Variante benötigt M5, eine Blutungsvariante M4. M7 kann zunächst vorhandene Angriffe und Statusabwehr im Modell abbilden. Eine produktive Gegner-KI bleibt ein eigener Auftrag. Die Module sind getrennt abnehmbar und keine automatische Kette von Freigaben.
+**Abhängigkeit.** [E2](../AVERETH_TACTICAL_SIMULATION_BALANCE_LAB/05_FACHPLAN.md#3-etappen) misst F/E unverändert mit produktiver KI. Nach E1 können die kleinen Proben aus 2 und 3 auf `experiment/class-skill-development` parallel zu E2 vorbereitet werden. Keine Expeditionsmatrix als Vorbedingung. Die Vergleichsbasis bleibt frei von Versuchsinhalt.
 
-## M0 · Begriffe und Messvertrag sichern
+## 2 · Eine kleine Effektbasis für F und E
 
-**Ort und Ergebnis.** Später im gemeinsamen `avereth-engine/tools/sim` einen lesenden Adapter für [S1/S4](../AVERETH_TACTICAL_SIMULATION_BALANCE_LAB/05_FACHPLAN.md) und die [Sätze aus Kapitel 7](07_BEWERTUNG.md) vereinbaren. Den bereits vorhandenen Runner übernehmen. Keine zweite Kampf-, Buchungs- oder Reiseroutine. Bestand, Quellenstand, Testmodus und künstliche Eingaben gemeinsam kennzeichnen.
+**Reihenfolge.** In `content.js`, `skills.js` und `skill_composer.js` nur erlaubte Definitionen, Ziele, Bedingungen, Zeitpunkte und Operationen zulassen. In `combat.js` die bestehenden Effekte um Zieluhr, Konfliktgruppe, Ursache, Verbrauch und Endgrund ergänzen. Schutzeffekte behalten ihre bisherige Quelluhr. `passives.js` verrechnet weiterhin Werte und Grenzen. Fähigkeiten, Gegner, Klassenmerkmale, Passive und Gegenstände nutzen dieselben [Bausteine](05_ZUSTAENDE.md#gemeinsame-bausteine-für-alle-quellen). Gemeinsamer Abschluss für HP, Niederlage und Urheber. `persistCombat` und Fold speichern einmal, `endEncounterEvents` und der Spielzug rechnen XP und Beute ab.
 
-**Aufgaben.** Skill-ID, Familien-ID, Form, Herkunft, Klasse vor/nach Wahl, vorhandene Ausrüstung, nutzbare Aktion, ausgelöster Effekt und tatsächlicher Verlust getrennt ausgeben. Für jeden Lauf kontrollieren, dass die Testfigur wirklich die vorgesehene Ausrüstung und das Klassenmerkmal trägt. Das Erreichen von Level 15 erzeugt kein angenommenes Merkmal. Wiederholte Aktion, neuer Versuch, Revision und Sichtwechsel brauchen verschiedene Kennungen oder nachvollziehbare Beziehung zum Original.
-
-**Übergabe.** Die gemeinsamen Schlüssel mit [Wirtschaft §3](../AVERETH_WIRTSCHAFTSSIMULATION/05_FACHPLAN.md#3-schnittstelle-zum-tactical-simulation-lab) an einem fiktiven Hin- und Rückweg prüfen. Ausrüstungsprofil einlesen, für eine gebuchte Aktion Bedingung und realen Zusatznutzen getrennt melden, Abschluss und Revision genau einmal verarbeiten. Bei unvereinbaren Profilen, unklarer Bedingung oder fehlender Version keine stille Zusammenführung. Für W8 auf das Taktik-Etappenziel E3 und die übrigen Voraussetzungen des Wirtschaftsfachplans warten. Die Einzelproben bleiben unabhängig möglich.
-
-**Abnahme.** Die acht [Stabzellen](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/33f9180a64c9aa5b789941c6f44f6d48ec72b3ea/avereth-engine/tools/skill_research/contrast.mjs) und der Barrierentest ergeben die belegten Unterschiede auf .311. Gleiche Eingabe erzeugt dieselben Zeilen. Unvollständige Komponentendaten erreichen keinen Tagesabschluss. Ohne erhöhte Wissensstufe bleiben Handlungslisten bei vertauschten geheimen Werten gleich. Kein Schreiben an Produktzustand oder RNG im Messpfad.
-
-## M1 · Heutige Gelegenheiten nachstellen
-
-**Ort und Ergebnis.** Im Labor die verfügbaren Startpaare und eine kleine Auswahl bestätigter Starts aus [Spielpraxis](02_SPIELPRAXIS.md) als Szenarien dokumentieren. Jede Rekonstruktion führt ein Feld für unbekannte oder angenommene Ausgangsdaten. Die [frühere Simulator-V2-Arbeit](../AVERETH_277_FACHPLAN_E_SIMULATOR_V2_KALIBRIERUNG/README.md) und den neuen Gateway nutzen.
-
-**Versuche.** Mit der [Wolfsprobe](02_SPIELPRAXIS.md#wie-lange-hilft-ein-schild) als Kontrolle für die zwei Messzeitpunkte beginnen. Dann A3 vor M73 mit und ohne eigene Angriffsinitiative, B5b mit tatsächlicher Ausdauer, Ivo vor dem Barrierentreffer. Dazu ein kontrollierter Gegenfall mit demselben Gegner in sicherer Tötungsreichweite. Alternativen einzeln prüfen, dann freie Folgeentscheidungen zulassen. Einen Schritt plus Angriff in beiden Reihenfolgen mit einem normalen Schritt, Blink und Evasive Step vergleichen. Standalone- und `phase_slot`-Pfad protokollieren, bevor eine Paarregel geändert wird.
-
-**Abnahme.** Zu jeder nicht verfügbaren Alternative gibt es einen tatsächlichen Grund oder eine Datenlücke. Kampfbeginn, vorgezogene Gegneraktion, Schutzverlauf und Ausstieg stimmen in der Kontrollstichprobe zwischen Kern und [Spielzug](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/engine.js#L717) überein oder die Zelle ist als unzulässig für die schnellere Messung gekennzeichnet. Kein Erfolg durch Weglassen des ersten Gegnerzugs. Keine erfundene Wiederholung eines alten Saves.
-
-**Entscheidung danach.** Liegt die Schwierigkeit in der Liquidität, beim Quellenangebot oder beim fehlenden Zeitfenster, zuerst dort ansetzen. Liegt sie an der Konkurrenz von Angriff und Schutz, einen angekündigten Angriff und ein schutzwürdiges Ziel als nächste unabhängige Veränderung testen. Keine pauschale Kostenkorrektur.
-
-## M2 · E-Klassenangebote zunächst ohne Buchung vergleichen
-
-**Eingang.** [feats.js](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/v4/feats.js), [class_growth.js](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/v4/class_growth.js), [passives.js](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/passives.js) und [growthModel](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/ui/model/growth.js). Heutige Reihenfolge als Kontrolle. Im Labor wirkungsgestützte Kandidaten auf derselben Figur danebenstellen. Pro Option zwei verständliche Gründe, konkret passende bekannte Handlungen und eine Vorschau des effektiven Zuwachses einschließlich gemeinsamer Grenzen anzeigen.
-
-**Regeln im Entwurf.** Einen generischen Offensivbeleg getrennt von tatsächlicher Disziplin lesen. Nur gesichert bekannte und nutzbare Komponenten als passende Vertiefung bezeichnen. Eine unter aktuellen Bedingungen vollständig leere Option verwerfen. Bei einer einzigen gestützten Richtung die funktionierende allgemeine Alternative prüfen oder die Wahl offen lassen. Ein späterer Wunsch nach einem Stilwechsel bleibt möglich, auch wenn der alte Stil häufiger benutzt wurde. Für seltene Qualität keine neue Tat einrechnen.
-
-**Abnahme.** U31-artiges Profil, Schutzmage, reiner Krieger, Bogenschütze mit und ohne Munition, Schurke mit Minor, dokumentierter Hybrid und stark gedeckelte Figur. Ohne Martial-Beleg kein als magische Vertiefung ausgegebener physischer Rabatt. Kein unverdienter Hybrid aus zwei Tags derselben Aktion. Vorher und nachher dieselbe Qualität. Aufschub würfelt nichts neu. Vorschau verändert weder Besitz noch Annahme. Erst nach fachlicher Auswahl eine Änderung an der [tatsächlichen Angebotsbildung](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/v4/runtime.js#L575-L640) separat beauftragen.
-
-## M3 · Befristete Effekte an dieselbe Auflösung anschließen
-
-**Verantwortung.** Definition und Inhaltsprüfung in der Umgebung von [Content](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/content.js), [Skillvalidierung](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/skills.js) und [Composer](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/skill_composer.js). Eine kleine deterministische Funktion neben [combat.js](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/combat.js) übersetzt einen geprüften Auslöser in Wirkaufträge. Die vorhandene Kampfroutine bleibt Eigentümerin von Zug, Ziel, Schaden und Terminalzustand. [persistCombat](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/engine.js#L1055-L1105) und [Encounter-Ersatz im Fold](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/state.js#L488) bleiben der eine dauerhafte Buchungsweg.
-
-1. Zunächst heutige Ward, Next-Hit, Sidestep und Vorbereitung in einer Lesesicht erklären. Bestehende Dauer und bisherige Reihenfolge unverändert prüfen.
-2. Gemeinsamen Abschluss für HP-Änderung, Absorption, Urheber, Niederlage und Beendigung isolieren. Ein verzögerter Impuls kann dort anschließen, ohne einen neuen Angriff vorzutäuschen.
-3. Neue Definitionen geschlossen validieren. Ziel- und Quelluhr, Ablauf, Konfliktgruppe, Einsatzart, beitragende Person, Sichtwissen und Antwort sind Pflicht. Eigenständige Identität neben Anzeigename. Keine generische Ausführung von Modelltext.
-4. Eine neue Wirkung zuerst nur als Testinhalt prüfen. Vorschau und verbindliche Auflösung benutzen denselben Übergang. Der Testadapter darf nicht selbst den Impuls buchen.
-
-**Abnahme.** Vorhandene Referenzfälle mit identischen Aktionen und Würfen unverändert. Jeder bestehende Effekt verschwindet zum bisherigen Zeitpunkt. Gegner mit gleichem Anzeigenamen bleiben getrennt. Quelle verlässt den Kampf, Träger tritt spät bei, Reihenfolge ändert sich, Spielstand wird vor und nach Fälligkeit geladen. Keine Doppelwirkung beim Laden oder der späteren Narration. Ein unerlaubter Zieltyp, eine unbekannte Operation oder ein zyklisches Rezept scheitert vor dem Spiel.
-
-## M4 · Eine Wunde und ihre Antworten
-
-**Kleinster vertikaler Versuch.** Ein qualifizierender Schnitt, Blutung, stationäres Abbinden, tatsächlich besessener Verband, Immunität eines klar unverwundbaren Körpers. Zuerst ein PC und ein Gegner. Danach Hilfe durch einen freiwillig handelnden Gefährten. Eine echte Bewegung löst maximal eine vorgezogene Folge aus. Die [22 Symbolproben](05_ZUSTAENDE.md) sind Vorlagen, keine fertigen Produkttests.
-
-**Abnahme.** Vollständig absorbierter Treffer ohne Blutung. Absichtlich riskierter Schritt, zweimaliger Sprint, abgebrochener Schritt, Schub, erfolgreicher und gescheiterter Fluchtversuch. Ein tödlicher Schritt stoppt den anschließenden Schlag. Ein ungültiger Verband verbraucht nichts. Kein Giftmittel gegen Blutung. Zwei Quellen, mehrere Treffer, dasselbe Ziel, genau ein fälliger Impuls. Aufgabenziel, Todesursache, Erfahrung und Beute korrekt bei Tod zwischen Zügen. Fällt der letzte Gegner, endet das Gefecht ohne zweite Endabrechnung.
-
-**Stoppkriterium.** Wenn ein Ziel in seinen realistischen Startlagen vor der ersten sichtbaren Gegenmöglichkeit regelmäßig an der neuen Folge stirbt, zuerst den Eintrittszeitpunkt oder die Ankündigung ändern. Keine Pflichtversorgung beim Händler. Gift, Brand, Regeneration und Hemmung jeweils erst nach dem Lebenszyklusnachweis einzeln hinzufügen.
-
-## M5 · Einen Empfänger schützen
-
-**Kleinster Versuch.** Zuerst nur einen echten, in Reichweite anwesenden Verbündeten mit einem Ward schützen. Dann Leihlicht gegen Glasbrief auf identischen Starts. [Partylinie](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/party_line.js), [Kampfansicht](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/ui/model/combat_view.js), [Beteiligung](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/party_rewards.js) und verfügbare Taktikabreden als Grenzen. Schutz der Person als bestehende Zielpriorität bleibt getrennt.
-
-**Abnahme.** Gleiche Position, verschiedene Seiten, verdeckter Gegner, unbeteiligter NPC, neutraler Beobachter, getrennter Empfänger, eigener und fremder Rückzug. Transfer höchstens in Höhe des tatsächlich vorhandenen Restes. Verbrauch vor Folgeauslösung, keine Kette über zwei Partner. Geänderte Reichweite erklärt ausbleibende Übertragung. Keine doppelte Belohnung. Sichtbarer Abbruch, freiwillige Zustimmung bei persönlicher Handlung oder Positionsänderung. Erst danach physisches Abfangen und Unterbrechung einer Vorbereitung als gesonderte Varianten.
-
-## M6 · Vorhaben und Signatur
-
-**Verantwortung.** In [growth.js](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/v4/growth.js), [skill_growth.js](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/v4/skill_growth.js) und [passive_growth.js](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/src/v4/passive_growth.js) an bestehende Ziele, einmalige Nachweise, sichere Angebote und Erwerbswege anschließen. Ein kleiner Satz tatsächlich erfolgreicher Ereignisse mit Ursprungs-ID genügt. Keine vollständige Statistik aller Handlungen im Save. NPC-Beobachtung enthält nur Sichtbares. Die Forge darf den Namen gestalten.
-
-**Erste Inhalte.** Ein belegter Schutz, eine Übung wahlweise beim Lehrmeister, per Manual oder mit geeignetem Material, eine bestehende Technik als Träger und zwei gegenseitig ausschließende Anwendungen. Dazu ein Gegenfall mit demselben Lehrer, aber fehlender Praxis. Einen gewöhnlichen, einen besonderen und einen unerreichbaren Zugang unterscheiden. Die Liste der [sechs Lernfälle](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/33f9180a64c9aa5b789941c6f44f6d48ec72b3ea/avereth-engine/tools/skill_research/lessons.mjs) ist das spätere Vergleichsset.
-
-**Abnahme.** Keine Fortschreibung aus gerüchteweiser Beobachtung, gleicher Ursache, abgelehnter Handlung, nicht gestelltem Primärziel, hypothetischem Treffer oder erneut gelesenem identischen Buch. Wechsel zu einer legitimen gleichwertigen Quelle, Lernabbruch, Freitext und HUD, drei belegte Plätze, sicherer Zeitpunkt, Zurückstellung und Ablehnung. Bei Annahme aus einem Zustand entweder vollständig austauschen oder vollständig unverändert lassen. Richtiger Nachfolger, betroffene Stücke vorab sichtbar, altes Angebot ungültig. Historische Belege erzeugen keinen zweiten kostenlosen Erwerb und verändern die Rare-Klasse nicht.
-
-## M7 bis M10 · Ausbau nach Befund
-
-| Modul | Ergebnis und Abhängigkeit | Woran die Abnahme scheitert |
+| Schritt | Enger erster Umfang | Kriterium für die spätere Abnahme |
 |---|---|---|
-| M7 · Gegenmittel und Gegner | Auf M3 aufbauend mit dem [Gegnerlabor](../AVERETH_TACTICAL_SIMULATION_BALANCE_LAB/04_GEGNER_MECHANIK_UND_VERHALTEN.md) einen angekündigten Angriff, einen gestörten Anker, eine Abschwächung und ein Gegneritem erproben. Normales Monster, magisches Wesen, Personen-NPC, Elite und Boss als verschiedene Profile. | Verdecktes Wissen bestimmt die Spielerwahl. Gewöhnliche Tiere benötigen MP. Boss ist pauschal immun. Reload füllt Gegnerinventar auf. Verbrauchte Einheit fällt als Beute. |
-| Gemeinsame F/E-Auswertung | Baseline zuerst, dann veränderte Profile getrennt. Erwerb, Effekte, Halt, Reisezeit, Rast, Beute, Ausrüstung, XP und Kaufkraft in derselben Expedition nachvollziehen. | Tagesmodell heilt automatisch, benutzt Vor-Barriere-Schaden oder Tötungsquote statt Buchungen, zählt einen Reiseabschnitt doppelt oder vergleicht verschiedene Inhaltsstände ungekennzeichnet. |
-| M8 · D-Operation | Gesonderte Rangfreigabe. Ein Übergang, eine vorbereitete Reaktion, eine Hilfe, ein unterbrechbares Signal und ein eigener Rückweg. Der PC kann auch allein Teilaufgaben lösen. | Nur eine bestimmte Klasse kann gewinnen. Ein ausgefallener Begleiter blockiert alles. Der Auftrag zählt allein besiegte Gegner. |
-| M9 · C-Formation | Erst nach M8 und gesondertem Auftrag für [KAMPF-26](../DISKUSSION_USER_GPT_FELDSCHLACHTEN_20261217.md). Eine Formation, ein persönlicher Ausschnitt, ein eindeutiges Rückspiel und ein Rettungs- oder Versorgungszustand. | Dieselbe Figur wird persönlich und im Verband getroffen, ein Signal breit multipliziert, die Übersicht erfindet ein zweites Ergebnis. |
-| M10 · B–S | Zunächst nur die Frage prüfen, ob eine angekündigte örtliche Regel mit Unterhalt und Gegenwehr die bestehenden Signaturen interessanter macht. S als Welt-NPC. | Universelle Rangunterdrückung, immer mehr Slots als Ersatz für Entscheidungen oder vorzeitig festgeschriebene Klassenleiter. |
+| F · Schnitt | Blutiger Hieb, echte Wunde, Abbinden, eigener Verband | Vollabsorption oder ungeeigneter Körper verhindert die Blutung. Sonst ein Impuls am nächsten eigenen Zugende. Selbsthilfe kostet die Hauptaktion, Materialeinsatz im Versuch die Nebenaktion. |
+| F · Übertragung auf zwei weitere Quellen | Giftklinge mit Dosis, Feuerball, gezielte Antworten, Nachglut als erste Passive | Gift setzt Stoffwechsel voraus. Brand braucht brennbare Oberfläche. Innere Folgen umgehen spätere Barrieren, Brand prüft sie. Nur aktive Löschung bei Nachglut erstattet begrenzt tatsächlich gezahlte MP. Kein Stapeln oder Auffrischen durch zweite Quelle. |
+| E · Vertiefung | Zeitlich begrenzte Regeneration, Schwächung und einfache Hemmung. Frostprojektil, Donnerschrei und Schattenschritt als erste Klassenbeispiele | Schaden vor Heilung, Tod stoppt Folge. Schwächung einmal pro Aktion. Schritt bleibt legal. Aderknoten später als eigene Variante, Schritt und Zugende verbrauchen denselben Impuls. |
 
-## Querschnitt und Abschluss jedes Produktauftrags
+**Spielbarkeit.** Auf F Gefahren einzeln einführen. Kurzer englischer Hinweis, Fälligkeit, bekannte Gegenwehr und Einsatz im vorhandenen HUD. Kein Pflichtkauf. Normale Monster überwiegend mit Standardangriff ohne MP/STA. Eine passende Giftquelle genügt. Gegenproben mit Personen-NPC, Gefährten, magischem Wesen, Elite und Boss. Eignung und Widerstand je Wirkung. Gegneroptionen und temporäres NPC-Inventar mit [Taktik E4](../AVERETH_TACTICAL_SIMULATION_BALANCE_LAB/05_FACHPLAN.md#3-etappen) nach der Baseline vergleichen. Verhalten nach Wissen und Profil in der KI. Erzähler und Animation buchen nichts.
 
-- **Gleiche Bedeutung auf allen Wegen.** Freitext, HUD, lokaler Kampf, normale Modellrunde und Wiederaufnahme führen zur gleichen mechanischen Entscheidung. Bewegung und Angriff können verschiedene Ziele haben. Keine stille Umdeutung, kein Zusatzaufruf pro Impuls, keine eigene Schadensrechnung in der UI.
-- **Tests am jeweiligen Zielstand.** Neue mechanische Fälle im passenden Thema von [tests/suite.json](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/tests/suite.json) registrieren. Die .311-Auswahl sieht für betroffene Pfade etwa `npm run test:quick -- regeln kampf save` vor. Änderungen an Modellverträgen, Bühne oder Handel gezielt ergänzen. Abnahme nach [Arbeitsweise](../../01_ARBEITSWEISE_GPT_CODEX.md) und [Teststrategie](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5beeb9e77a235e91e4f35de2025a620cbb541d66/avereth-engine/docs/TESTS.md), ein vollständiger Release-Lauf und eine getrennte isolierte Hostprobe bei entsprechend großem Produktpaket. Keine schweren Simulationen in der Release-Suite.
-- **Schutzprobe im selben Build.** Neuer Chat, Auftrag, Kampf, Effekt vor/nach Fälligkeit, Speichern, Neuladen, Fortsetzen, Revision, Rückkehr mit neuem Weltzustand. Insbesondere keine Doppelbuchung bei lokalen Kampfrunden. Frühere Archive dienen der Forschung. Keine buildübergreifende Migrationspflicht.
-- **Rückfall.** Vor Übernahme bleiben Varianten außerhalb des Produkts. Bei offener Abweichung im Buchungsweg keine Freigabe des betroffenen Moduls. Getrennte Daten- und Mechanikpakete ermöglichen, einen problematischen Inhalt vor Auslieferung auszuklammern. Bereits begonnene Kampagnen desselben Builds müssen weiterhin deterministisch auflösbar bleiben.
-- **Freigabe.** Nach der technischen Probe eine kurze Spielsitzung mit Möglichkeit zum Ablehnen und freiem Handeln. Zuerst ohne Erklärung fragen, welche Handlung jetzt noch möglich war, warum die Wirkung eingetreten ist und was man beim nächsten Mal anders machen würde. Dann eine andersartige Lage mit demselben Build zeigen. Technischer Test, unabhängiger Review und persönliche Freigabe bleiben getrennt.
+**Stoppfälle.** Verschobene Ward-Dauer, Tod vor möglicher Gegenwehr durch die neue Folge, doppelte Dosis, verbrauchtes Item als Beute, erneute Impulse nach Ende oder Wiederladen. Eintritt, Reinigung, Tod, Flucht und Kapitulation vor und nach Fälligkeit prüfen. Erfolgreicher Ausstieg beendet lokale Folgen, gescheiterte Flucht lässt den Zug regulär enden. Revision entfernt auch Folge, Beitrag und Belohnung. Keine Weltverletzung.
 
-**Nächster konkreter Auftrag nach Entscheidung.** M0 und M1 sowie der rein lesende Vergleich aus M2. Ergebnis wären ein geprüfter Messadapter, reproduzierbare Varianten der drei Archivfälle und eine Gegenüberstellung wirklicher E-Optionen einschließlich wirksamer Ausrüstungsanteile. Erst danach einen der beiden Versuche Blutung oder Schutzübergabe im Produktumfang auswählen.
+## 3 · E-Angebote korrigieren und individuelle Entwicklung ermöglichen
+
+**Zuerst die bestehende Auswahl.** `feats.js` und `class_growth.js` trennen Disziplin und belegte Wirkung. Bei Angebot und Annahme die Eignung ohne ablegbare Ausrüstung prüfen, den Zusatznutzen im aktuellen Set separat zeigen. Mechanisch gleiche Ergebnisse zusammenführen, dann priorisieren und kürzen. Qualitative Merkmale brauchen eine validierte Änderung einer legalen Handlung. Im Entwicklungsfenster Anlass, betroffene Handlung, effektiven Vorteil und Verzicht nennen. Mindestens eine weitere sinnvolle Wahl anstreben. Bei fehlender Alternative Aufschub ermöglichen, keine Zwangsmischung. Erworbene Evolutionen und offene Entscheidungen erhalten.
+
+**Dann ein qualitativer Versuch.** [Fernwirker und Brecher](03_ENTWICKLUNG.md#e--zwei-sinnvolle-angebote-aus-derselben-spielweise) am U31-artigen Profil vergleichen. Weitere Kontrollfälle sind Ward-Magierin, Krieger, beweglicher Schurke, leere Munition, echter Hybrid und ausgeschöpfte Boni. Keine Martial-Vergünstigung als magische Vertiefung. Eine nutzlose zweite Option zählt als Lücke. `ember_v1` mit und ohne Rare-Arcane sowie vor und nach ID-Wechsel prüfen. Exakte Bindung anzeigen, Familienbindung nur bei ausdrücklich erlaubten Nachfolgern. Keine Cap-Anhebung.
+
+**Lernen.** In `growth.js`, `skill_growth.js` und `passive_growth.js` reguläre PP, LP und Steine erhalten. [Lehre, Buch, Beobachtung, Experiment, Leistung und Fund](03_ENTWICKLUNG.md) können denselben freigegebenen Weg eröffnen. Als erste freiwillige Signatur Brennschrift an einer bekannten Lance erproben. Spätere Umarbeitung löst die alte Variante ab. Kein weiterer Pflichtkampf und keine allgemeine Technikgrenze. Abnahme mit regulärem Erwerb ohne Signatur, Aufschub, Ablehnung, Quellenwechsel, Doppelbeleg und Rücknahme. Vier Passivplätze und bestehende Qualitätsprüfung erhalten. Rettung und Kontrolle zunächst nur messen, O-B1 getrennt entscheiden.
+
+## 4 · Gemeinsam kalibrieren
+
+Die [Übergabe](07_BEWERTUNG.md) nutzt Taktik E2, gezielte E3-Fragen und relevante E4-Vergleiche mit [Wirtschaft W8](../AVERETH_WIRTSCHAFTSSIMULATION/05_FACHPLAN.md), [Reise §5](../AVERETH_REISESIMULATION/01_FACHPLAN.md), Ausrüstung und Progression. Für jede freizugebende Änderung einen gepaarten Vergleich mit tatsächlichem Aufwand, Endergebnis, Wissensstand und Unsicherheit vorlegen.
+
+- Solo und ein bis zwei Gefährten zuerst. Größere Gruppen stichprobenartig. Gleiches Punktebudget, besonders STR und PER. Folgebegegnung ohne Gratiserholung, echte Lernzeit, Gold, Vorräte und Empfänger.
+- Bei fehlender Gelegenheit zunächst Quelle, Reichweite oder Sichtbarkeit prüfen. Bei schlechter Wirkung trotz guter Gelegenheit den verlorenen Zug und die Gegenwehr untersuchen. Zahlen erst nach dieser Trennung vorschlagen.
+- Keine Freigabe bei unklarer Buchung, verdecktem Wissen oder ungekennzeichneter Ersatzschätzung. Gezielte Mechanik-, Save- und Revisionsfälle zum jeweiligen Produktauftrag gemäß [Arbeitsweise](../../01_ARBEITSWEISE_GPT_CODEX.md). Lange Simulationen bleiben außerhalb der Release-Suite.
+
+**Danach gesondert.** D erweitert Gegneroptionen, angekündigte Unterbrechung, Gegenangriff, komplexe Kontrolle und Schutzübergabe mit Leihlicht oder Glasbrief. C erprobt [eine Operation an einem Übergang](06_FIGUREN_UND_FELDSCHLACHT.md) mit persönlichem Gefecht und Übersicht. Eine Wirkung wird genau einmal gebucht. B–S bleiben offen.

@@ -70,3 +70,10 @@ Reproduktion ab `avereth-engine`
 ```sh
 node --test tools/sim/f2/board.test.mjs tools/sim/fe/habitats.test.mjs tests/v4/{quest_field,quest_families,ap06_board_mix,p3h_hunt_area}.test.js
 ```
+## Folgerung aus dem Screening · Kurze Fangroute
+
+Die Zahl der Eingaben allein unterschätzt den Zeitaufwand eines Treibauftrags. Auch nach erfolgreichem Vertreiben muss am Stichtag die Bedingung erfüllt sein. Das macht einen kurzen Fang in der Nähe zu einer interessanten Alternative. `entry: 3` lässt die gewöhnlichen Treibaufträge und ihre Fristen bestehen. Nur der Fang nutzt die zusätzlich erschlossenen Wildnisorte. Auf dem ersten Brett wird dafür der Platz für einen Auftrag ohne Kampf genutzt, wenn ein geeigneter Fang bis Auftragsstufe 4 verfügbar ist. Die Gilde wählt den nächsten freien Ring und innerhalb dieses Rings mit dem regulären gewichteten Verfahren. Die Einstiegsjagd bleibt eine eigene Möglichkeit.
+
+`pay: "track"` behält die Goldbeträge von `trail`. In F bringt der Lebendfang 90 % und Treiben 100 % der Quest-XP. Eine Jagd auf Auftragsstufe 6–14 erhält 115 %, wenn mehrere Abschüsse verlangt werden, ein fester Gruppenbestand vorliegt oder das Ziel mindestens zwei Ringe entfernt ist. Der Zuschlag wird nur einmal angewendet. Frühe Leichtjagden und die Sätze ab E bleiben gegenüber `trail` unverändert.
+
+**Kontrollbeispiel.** An allen drei Startorten war die zusätzliche Fangoption im innersten Ring verfügbar. Bei einer Gegenprobe in Glassmere mit Mage auf Stufe 1, ausgeschalteter zufälliger Weggefahr und regulärer AGI-Probe lag der ausgeschriebene Fang von Thorn Runner am Lantern Edge bei 110 G und 540 XP. Seed 4 scheiterte bei einer Erfolgschance von 62,5 % dreimal und erhielt keine Zahlung. Seed 5 gelang der erste Fang. Nach Rückreise und Übergabe wurden genau 110 G und 540 XP gebucht. Dieses Beispiel prüft die Buchung und erlaubt keine Schätzung der Ausfallhäufigkeit. Die beiden neuen Prüfungen zu Aushang und Vergütung schlugen vor der Ergänzung fehl. Danach bestanden alle sechs Brettprüfungen in `tools/sim/f2/board.test.mjs`.

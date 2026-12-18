@@ -329,7 +329,7 @@ body.avs-active #avs-stage .avs-sheet:is([data-book=character],[data-book=growth
     #avs-transit:has(~ .ap-map .ap-nav) .avv-journey header{max-width:51%}
 }
 
-/* Dialogue is an optional reading aid. Only its two controls intercept input. */
+/* Only the dismiss button on a counter receipt intercepts input. */
 #avs-stage .avs-voice{
     position:absolute;z-index:5;pointer-events:none;display:flex;align-items:center;
     bottom:16px;left:50%;transform:translateX(-50%);width:min(94%,576px);

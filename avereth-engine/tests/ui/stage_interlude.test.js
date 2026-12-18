@@ -6,7 +6,7 @@ import { loadProductContent } from '../helpers.js';
 import { foldChat } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
 import { tradeScene } from '../../src/ui/stage/interlude-model.js';
-import {counterLine,spoken} from '../../src/ui/stage/dialogue-model.js';
+import {counterLine} from '../../src/ui/stage/dialogue-model.js';
 import { playInterlude } from '../../src/ui/stage/interlude.js';
 
 const content = await loadProductContent();
@@ -77,7 +77,10 @@ test('Sale uses transferred units, not the size or bid on the original stack', (
     assert.ok(sale.sale);
     assert.equal(sale.change,3);
     assert.deepEqual(sale.goods,[{name:'trail ration',units:2}]);
+    assert.equal(counterLine(api).kind,'sell');
+    assert.match(counterLine(api).text,/fair trade/i);
     state.objects['obj.sale'].hidden = true;
+    assert.equal(counterLine(api),null);
     assert.equal(tradeScene(api),null);
 });
 
@@ -107,7 +110,7 @@ test('Phase changes update one live caption. Cancellation cannot finish a replac
 });
 
 test('Dialogue | only a settled counter, a grant or an actual Guild receipt can speak',()=>{
-    for(const [sample,index,kind] of [['s01_stadt',9,'join'],['s01_stadt',13,'accept'],['s01_stadt',67,'hand'],
+    for(const [sample,index,kind] of [['s01_stadt',9,'join'],['s01_stadt',11,'board'],['s01_stadt',13,'accept'],['s01_stadt',67,'hand'],
         ['s08_handel',23,'buy'],['s01_stadt',73,'service']]){
         const view=purchase(sample,index);
         const first=counterLine(view,0),second=counterLine(view,1);
@@ -122,16 +125,24 @@ test('Dialogue | only a settled counter, a grant or an actual Guild receipt can 
     }
 });
 
-test('Dialogue | exact public speaker, page boundaries, partial streams and ambiguous attribution',()=>{
-    const sera={id:'a',label:'Sera'},dann={id:'b',label:'Dann Weaver'},cast=[sera,dann];
-    assert.equal(spoken('Sera fragt: „Was',cast,true)[0].speaker,sera);
-    assert.deepEqual(spoken('Sera fragt: „Was',cast),[]);
-    assert.deepEqual(spoken('Sera fragt: „Was?“ »Nichts«, sagte Dann Weaver.',cast).map(p=>p.speaker),cast);
-    assert.equal(spoken('“Hello,” said Sera.',cast)[0].speaker,sera);
-    assert.equal(spoken('Sera: "Yes"',cast.concat({...sera,id:'c'}))[0].speaker,undefined);
-    assert.equal(spoken('Sera: "Yes", said Dann Weaver.',cast)[0].speaker,undefined);
-    assert.equal(spoken('Er grüßt Sera. «Morgen!»',cast)[0].speaker,undefined);
-    assert.deepEqual(spoken('<think>Sera: "hidden"</think> \`"tool"\`',cast),[]);
-    const words='leise bewegt sich das Wasser '.repeat(11).trim();
-    assert.equal(spoken('Sera: „'+words+'“',cast).map(p=>p.text).join(' '),words);
+test('Dialogue | English desk receipts distinguish a partial return, a booking and a board refresh',()=>{
+    const desk=purchase('s01_stadt',9);
+    assert.match(counterLine(desk).text,/Welcome to the Guild/);
+    const invoice=purchase('s01_stadt',67);
+    const id=invoice.events.find(e=>e.t==='quest.status').d.id;
+    invoice.state.quests[id].result='partial';
+    assert.match(counterLine(invoice).text,/partial/);
+    const view=purchase('s01_stadt',73);
+    assert.match(counterLine(view).text,/inn/);
+    const grant=view.events.find(e=>e.t==='service.granted');
+    grant.d.service='healing';
+    assert.match(counterLine(view).text,/booked your treatment/);
+    grant.d.by='npc.different';
+    assert.equal(counterLine(view),null);
+    const board=purchase('s01_stadt',11);
+    assert.match(counterLine(board).text,/contract board/);
+    board.events=board.events.filter(e=>e.t!=='cmd.resolved');
+    assert.equal(counterLine(board),null);
+    assert.equal(counterLine({...board,selection:{kind:'board.read'}}).kind,'board');
+    assert.equal(counterLine({...desk,events:[],chat:[{mes:'Clerk: "You are registered!"'}]}),null);
 });

@@ -27,73 +27,34 @@ try{
         await click('#play');
         await bubble.waitFor();
         assert.ok(await run(()=>probe.unchanged()));
+        const words=await bubble.locator('p[lang=en]').innerText();
+        assert.match(words,{trade:/choice|custom|yours/i,seal:/welcome/i,contract:/contract|name|yours/i}[id]);
+        assert.equal(await bubble.locator('button').count(),1);
         await shot('stage-'+id);
         await click('#stop');assert.equal(await bubble.isVisible(),false);
     }
+    await scene('contract');
+    await click('#play');await bubble.waitFor();
+    await click('.avs-voice button');await bubble.waitFor({state:'hidden'});
+    await run(()=>probe.stage.book(probe.chat,probe.chat.length-1));
+    await wait(140);assert.equal(await bubble.isVisible(),false);
+    await scene('trade');
+    await click('#play');await bubble.waitFor();
+    await run(()=>{const {chat}=probe;chat[chat.length-1].avereth_inactive=true;});
+    await bubble.waitFor({state:'hidden'});
     await scene('guild');
-    await run(async()=>{
-        const {stage,chat}=probe;
-        const {hash32}=await import('/src/util.js');
-        const {streamReply}=await import('/src/v4/narrator_stream.js');
-        const base=chat.length;
-        window.input=()=>{
-            chat.length=base;
-            const user={is_user:true,mes:'Sera?',extra:{avereth:{events:[]}}};
-            chat.push(user);
-            stage.start(chat,base);stage.book(chat,base,true);
-            const msg={mes:'',swipe_id:0,extra:{}};
-            const processor={messageId:chat.push(msg)-1};
-            const ctx={chat,getCurrentChatId:()=>1,streamingProcessor:processor};
-            const owner={chat,index:base,user,input:user.mes,processor,reply:msg,swipe:0,chatId:1,epoch:1};
-            window.speak=(text,done=false)=>{
-                if(!streamReply(owner,ctx,1))return false;
-                msg.mes=text;
-                if(done)msg.extra.avereth={narration:{},text_hash:hash32(text),extraction:{status:'applied'}};
-                stage.narrate(chat,base+1,done);
-                if(done)stage.settle(chat,base+1);
-                return true;
-            };
-        };
-        input();speak('Sera fragt: „Komm');
-    });
-    await bubble.waitFor();
-    assert.equal(await bubble.locator('strong').innerText(),'Sera');
-    const text='Sera fragt: „Kommst du mit?“ »Gleich«, sagt Dann Weaver. „Warte!“';
-    await run(t=>speak(t,true),text);
-    await p.locator('.avs-voice:not([hidden]) button').first().waitFor();
-    assert.equal(await bubble.locator('p').innerText(),'Kommst du mit?');
-    await shot('stage-rede');
-    await click('.avs-voice button');
-    assert.equal(await bubble.locator('strong').innerText(),'Dann Weaver');
-    await click('.avs-voice button');
-    assert.equal(await bubble.locator('strong').innerText(),'Direkte Rede');
-    await click('.avs-voice button:last-child');
+    const text='Sera: "Coming along?" "Wait," said Dann Weaver.';
+    assert.ok(await run(text=>{
+        const {stage,chat}=probe,base=chat.length;
+        chat.push({is_user:true,mes:'Sera?',extra:{avereth:{events:[]}}});
+        stage.start(chat,base);stage.book(chat,base,true);
+        chat.push({mes:text,extra:{avereth:{events:[],narration:{},extraction:{status:'applied'}}}});
+        stage.settle(chat,base+1);
+        return !('narrate' in stage || 'cancelSpeech' in stage);
+    },text));
+    await wait(280);
+    assert.equal(await bubble.isVisible(),false);
     assert.equal(await run(()=>probe.chat.at(-1).mes),text);
-    await run(()=>{input();speak('Sera: "Halt');});
-    await bubble.waitFor();
-    await click('.avs-voice button:last-child');
-    await run(()=>speak('Sera: "Halt!"',true));
-    await wait(120);assert.equal(await bubble.isVisible(),false);
-    for(const why of ['cancel','reset','swipe','replace','next','fail']){
-        await run(()=>{input();speak('Sera: "Halt');});
-        await bubble.waitFor();
-        await run(why=>{
-            const {chat,stage}=probe,i=chat.length-1;
-            if(why==='cancel')stage.cancelSpeech(chat,i);
-            if(why==='reset')stage.reset();
-            if(why==='swipe'){chat[i].swipe_id++;if(speak('late'))throw Error('swipe');}
-            if(why==='replace')chat[i]={...chat[i]};
-            if(why==='next')stage.start(chat,chat.push({is_user:true,mes:'weiter'})-1);
-            if(why==='fail')stage.settle(chat,i);
-        },why);
-        await bubble.waitFor({state:'hidden'});
-    }
-    assert.ok(await run(()=>probe.unchanged()));
-    await run(()=>{input();speak('Sera: "Halt');});
-    await bubble.waitFor();
-    await click('#avs-place');await bubble.waitFor({state:'hidden'});
-    await p.waitForSelector('#board[data-ready]');
-    await click('#avs-back');
     await scene('gate');
     await click('#play');
     await p.waitForSelector('.avv-journey');
@@ -105,7 +66,7 @@ try{
     await click('#avs-back');await wait(430);assert.notEqual(await position(),covered);
     await click('.avv-skip');assert.ok(await run(()=>probe.unchanged()));
     await click('#stop');await wait(270);
-    console.log('Bühne OK · Handel, Beitritt, Annahme, laufender Text, Abschluss, drei Stimmen, Abbruch, Wechsel, Swipe, Fehler, Überspringen, verdeckte Reise');
+    console.log('Bühne OK · Handel, Beitritt, Annahme, keine Narrator-Sprechblase, Abbruch, Inaktivierung, Überspringen, verdeckte Reise');
     await p.goto('about:blank');
     const requests=[];
     p.on('request',req=>{if(/^https?:/.test(req.url()))requests.push(req.url())});
@@ -155,13 +116,19 @@ try{
         }
         await ui('Weiter');await wait(150);
     }
-    await ui('Gespräche');await wait(1320);await shot('rede');
-    for(const n of ['Gilde','Annahme','Abgabe','Kauf','Verkauf','Dienstleistung']){
-        await ui(n);await bubble.waitFor();
-        assert.ok((await bubble.locator('p').innerText()).length>4);
+    await ui('Gespräche');await bubble.waitFor();
+    for(const n of ['Gilde','Brett','Annahme','Abgabe','Kauf','Verkauf','Dienstleistung']){
+        const texts=new Set();
+        for(let i=0;i<3;i++){
+            await ui(n);await bubble.waitFor();
+            texts.add(await bubble.locator('p[lang=en]').innerText());
+            if(i===0&&n==='Kauf')await shot('rede');
+        }
+        assert.equal(texts.size,3,n);
     }
+    await click('.avs-voice button');assert.equal(await bubble.isVisible(),false);
     await ui('Atlas IV');await p.waitForSelector('.ap-window');await wait(450);
     assert.deepEqual(requests,[]);
     assert.deepEqual(issues,[]);
-    console.log('HTML OK · Nachbar, Adresse, vier Ebenen, 3 Abschnitte, Halt, 5 Zaubervarianten, 6 Buchungen, null HTTP-Anfragen');
+    console.log('HTML OK · Nachbar, Adresse, vier Ebenen, 3 Abschnitte, Halt, 5 Zaubervarianten, 7 Buchungen mit je 3 Sätzen, null HTTP-Anfragen');
 }finally{await b.close();server.close()}

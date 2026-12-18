@@ -110,37 +110,18 @@ function journey(){
     button('Bestätigten Halt zeigen',()=>halt());
 }
 function talk(){
-    const names=['join','accept','hand','buy','sell','service'];
-    const prose='Sera fragt: „Hörst du das auch?“\n»Nur den Regen«, sagt Dann Weaver.\nEine Stimme aus dem Saal ruft: „Die Lampen flackern!“';
-    let count=0;
-    choose(['Erzählstrom','Gilde','Annahme','Abgabe','Kauf','Verkauf','Dienstleistung'],i=>{
-        const root=mount('<div id="prose"><strong></strong><span></span></div>',i>=4?'market':'guild-night');
-        const field=root.getElementById('avs-field');
-        const voice=dialogue(field);
-        const own=generation;
-        const paper=root.querySelector('#prose span');
-        root.querySelector('#prose strong').textContent=i?'Lokaler Buchungsbeleg':'Erzählung · simuliertes Streaming';
-        note(i?'Erneut anklicken für eine andere Formulierung zum selben Beleg. Die Sätze sind reine Darstellung.':
-            'Der vollständige Text bleibt sichtbar. Zwei benannte Stimmen, dann eine unklare Zuordnung. Mit × die Sprechblasen beenden.');
-        const line=i&&study.lines[names[i-1]][count++%3];
-        let frame;
-        voice.start({alive:()=>own===generation,line,animate:true});
-        if(i){
-            paper.textContent=['','Registrierung in der Gilde','Gildenauftrag angenommen','Gildenauftrag abgegeben','Ration gekauft','Ration zurückverkauft','Übernachtung gebucht'][i];
-        }else{
-            let time=0,last,n=0;
-            function stream(now){
-                time+=last?Math.min(96,now-last):0;last=now;
-                const end=Math.min(prose.length,Math.floor(time/45)+3);
-                if(n!==end){
-                    n=end;paper.textContent=prose.slice(0,n);
-                    voice.update(()=>({text:prose.slice(0,n),cast:study.castNPC,partial:n<prose.length}));
-                }
-                if(n<prose.length)frame=stageClock.request(stream);
-            }
-            frame=stageClock.request(stream);
-        }
-        stop=()=>{stageClock.cancel(frame);voice.clear()};
+    const names=['join','board','accept','hand','buy','sell','service'];
+    const receipts=['Registrierung in der Gilde','Gildenbrett gelesen','Gildenauftrag angenommen',
+        'Gildenauftrag abgegeben','Ration gekauft','Ration zurückverkauft','Unterkunft gebucht'];
+    const count=names.map(()=>0);
+    choose(['Gilde','Brett','Annahme','Abgabe','Kauf','Verkauf','Dienstleistung'],i=>{
+        const root=mount('<div id="prose"><strong>Lokaler Buchungsbeleg</strong><span></span></div>',i>=4?'market':'guild-night');
+        const voice=dialogue(root.getElementById('avs-field'));
+        const own=generation,lines=study.lines[names[i]],n=count[i]++%lines.length;
+        root.querySelector('#prose span').textContent=receipts[i]+' · '+(n+1)+' / '+lines.length;
+        note('Erneut anklicken für eine andere englische Formulierung zum selben Beleg. Mit × ausblenden.');
+        voice.start({alive:()=>own===generation,line:lines[n],animate:true});
+        stop=voice.clear;
     });
 }
 

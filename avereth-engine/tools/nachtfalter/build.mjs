@@ -41,7 +41,7 @@ const css=string(src+'frame.css').replace(/url\('\.\/(fonts\/[^']+)'\)/g,(_,s)=>
 const fonts=css.match(/@font-face\s*\{[^}]+\}/g).join('\n');
 const data={town,address,from,plan,route,halt,result,pulse,rules:content.rules,world,blocks,
     cast:voyageCast({state:from,content,chat:[],hero:{label:'Alaric'}}),encounters,...voices(content)};
-assert.doesNotMatch(JSON.stringify({encounters,cast:data.castNPC,lines:data.lines}),/input_hash|extraction|narration|chat_id|skill_defs|message_id|extra\.avereth|api_key/);
+assert.doesNotMatch(JSON.stringify({encounters,lines:data.lines}),/input_hash|extraction|narration|chat_id|skill_defs|message_id|extra\.avereth|api_key/);
 const study={...data,images,plates,css:css.replace(/@font-face\s*\{[^}]+\}/g,'')+string(src+'combat.css')+string(src+'voyage.css')};
 // Only change asset resolution. Use the same projection, buttons, transitions,
 // camera, poses and rendering code as the running product.

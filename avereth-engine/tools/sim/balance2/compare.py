@@ -11,7 +11,7 @@ def get(r, k):
     if k == 'case': return r['case'].split('|')[0]
     if k == 'pol': return ((r['spec'].get('profile_overrides') or {}).get('tactics') or {}).get('policy', 'heuristic')
     v = r['spec'].get(k, r.get(k)); return json.dumps(v) if isinstance(v, (dict, list)) else v
-out = lambda r: r.get('outcome') or ('death' if r.get('ended') == 'death' else r.get('ended'))
+out = lambda r: {'complete': 'win'}.get(r.get('outcome'), r.get('outcome')) or ('death' if r.get('ended') == 'death' else r.get('ended'))
 G = collections.defaultdict(list)
 for k, b in B.items():
     a = A.get(k)

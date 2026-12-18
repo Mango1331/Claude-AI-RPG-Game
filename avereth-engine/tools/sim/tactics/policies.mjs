@@ -187,7 +187,13 @@ export function tactical({ risk } = {}) {
     }
     const areaBand = area ? v.foes.find((x) => x.id === area.target).band : null;
     const inArea = area ? v.foes.filter((f) => f.band === areaBand) : [];
-    const areaEach = v.areaMin || 0.75 * bestHit;
+    // what his area attack does to each foe before he has seen it hit (the engine's preview leaves area attacks out):
+    // the preview of a single attack of the same kind on those foes, plus the difference of the two skills' stated
+    // power (the foes' DEF is in the preview already); else three quarters of his best single hit
+    const ak = area && skill(area.skill);
+    const refs = ak?.power != null ? cands.filter((x) => inArea.includes(x.f) && !x.act.phase && skill(x.p.skill)?.uses === ak.uses && skill(x.p.skill)?.power != null && x.p.max > 0) : [];
+    const stated = refs.length ? Math.min(...refs.map((x) => x.avg + ak.power - skill(x.p.skill).power)) : 0;
+    const areaEach = v.areaMin || (stated > 0 ? stated : 0.75 * bestHit);
     const areaKills = area && v.areaMin ? inArea.filter((f) => f.hp <= v.areaMin) : [];
     const kills = cands.filter((x) => x.p.min * (x.p.strikes || 1) >= x.f.hp);
     // 1. the action now ends the fight

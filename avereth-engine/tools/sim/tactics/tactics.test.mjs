@@ -181,3 +181,19 @@ test('BAL-II-02/03: the view reads the draught from the engine, and a melee open
   assert.equal(r.fallbacks, 0); assert.equal(r.rejections, 0);
   assert.match(r.trace[0].why, /^opening/);
 });
+
+test('BAL-II review: before his first area hit, tactical reads its size from the single preview and the stated power', async () => {
+  const { tactical } = await import('./policies.mjs');
+  const risk = { fleeAt: 0.15, potionAt: 0.3 };
+  // three foes of 100 HP in contact, 25 per hit; his basic attack previews 40 (stated power 26), his Cleave states 46:
+  // 60 on each, two Turns, 75 to take against 150 HP: he cleaves (three quarters of 40 would make it four Turns and a
+  // lost race: 225)
+  const skills = [{ id: 'warrior.basic_attack', attack: true, range: 'ENGAGED', basic: true, uses: 'ATK', power: 26 },
+    { id: 'warrior.cleave', attack: true, area: true, range: 'ENGAGED', uses: 'ATK', power: 46 }];
+  const foes = ['a', 'b', 'c'].map((id) => ({ id, hp: 100, band: 'ENGAGED', maxHit: 25, meanHit: 25, dealt: 25, struckLastRound: true }));
+  const v = { me: { hp: 150, maxHp: 300, sta: 100 }, round: 2, rejected: [], areaMin: 0, potionHeal: 0, canFlee: true, potions: { hp: 0 }, potionIds: {}, skills, foes };
+  const api = { preview: () => [{ skill: 'warrior.basic_attack', min: 38, max: 42, strikes: 1 }], verify: () => 0, legal: () => ({ ok: true }) };
+  const a = tactical({ risk })(v, api);
+  assert.equal(a.skill, 'warrior.cleave');
+  assert.equal(tactical({ risk })({ ...v, skills: skills.map(({ power, ...k }) => k) }, api).kind, 'flee');
+});

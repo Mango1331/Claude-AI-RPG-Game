@@ -87,7 +87,10 @@ export function viewOf(state, c, { memory, info = 'L1', ids = [] }) {
       reposition: !!k.effects?.some((e) => e.kind === 'reposition'), basic: !!(k.basic || k.weapon_attack), cost: k.cost || null, slot: combatSlot({ kind: 'skill', skill: k.id }, c, state), range: k.range?.band || null,
       // Balancing II (BAL-I-01/02): what the skill text tells him (L0): an attack that closes a band itself (Charge), and
       // the size of a defence (its formula on his own values; no foe value, no die)
-      extraBand: !!k.range?.extra_band, guard: guardOf(k, me.stats) };
+      extraBand: !!k.range?.extra_band, guard: guardOf(k, me.stats),
+      // BAL-II review: an attack's raw power as its text states it on his own values (base + stat × coef; the weapon's
+      // ATK/MATK adds to every attack of the same kind alike), for an area attack the engine's preview leaves out
+      ...(k.attack ? { uses: k.attack.uses || null, power: (k.attack.base || 0) + (k.attack.scaling || []).reduce((n, x) => n + (me.stats?.[x.stat] || 0) * (x.coef || 0), 0) } : {}) };
   });
   const potions = { hp: 0, mp: 0, sta: 0 }, potionIds = {};
   for (const a of menu.actions.filter((x) => x.kind === 'use')) {

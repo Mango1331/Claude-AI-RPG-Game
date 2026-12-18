@@ -1,0 +1,134 @@
+[
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "death_policy": "reload",
+  "id": "hunt|{\"cls\":\"warrior\",\"death_policy\":\"reload\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "1tsvskx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "death_policy": "end",
+  "id": "hunt|{\"cls\":\"warrior\",\"death_policy\":\"end\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "1tsvskx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "death_policy": "reload",
+  "id": "hunt|{\"cls\":\"mage\",\"death_policy\":\"reload\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "5z16mp"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "death_policy": "end",
+  "id": "hunt|{\"cls\":\"mage\",\"death_policy\":\"end\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "5z16mp"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "death_policy": "reload",
+  "id": "hunt|{\"cls\":\"rogue\",\"death_policy\":\"reload\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "bnw6yx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "death_policy": "end",
+  "id": "hunt|{\"cls\":\"rogue\",\"death_policy\":\"end\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "bnw6yx"
+ }
+]

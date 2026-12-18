@@ -142,6 +142,7 @@ export function fight(real, situation, { path = 'play', policy = null, behaviour
     decisions.push(rec(v, d));
     if (!d) break;
   }
+  adv.effortStep?.(decisions.length); // the fight may have granted a level while still on the road
   // ---- what happened
   const enc = path === 'core' ? sess.enc : null;
   const ended = path === 'play' ? sess.out.ended : sess.out.ended && { pc_dead: enc.combatants.pc.current.defeated, pc_escaped: !!enc.combatants.pc.current.escaped };

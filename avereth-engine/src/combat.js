@@ -24,7 +24,10 @@ import { noteContribution, fightFeats } from './v4/feats.js';
 import { passiveSnapshot, skillCostAmount, combatPassive, effectiveStats } from './passives.js';
 import { rankRefusal, restoreOf, restoreEffect } from './v4/items.js';
 import { feCrit, rollFeCrit, feDefense, feGap, feRecover } from './fe_combat.js';
+// LAB ONLY BEGIN
 import { labRules, critProfile, rollCrit, critExpectation, guaranteedMult, strikeMods, hitChance, rollHit } from './lab_combat.js';
+// LAB ONLY END
+
 
 const PROF = (content, level) => content.rules.proficiency.levels[String(level || 1)];
 const label = (e) => e.name || (e.descriptors && e.descriptors[0] ? `the ${e.descriptors[0]}` : e.id);
@@ -400,6 +403,16 @@ function passiveNow(ctx, c, action) {
     return combatPassive(ctx.content, c, engagedFoe, action);
 }
 
+export function feSkillCrit(state, content, skill) {
+    const enc = state.encounter;
+    const pc = enc?.combatants?.pc || characterCombatant(state, 'pc', content, 'pc');
+    const edge = pc.fixed.passive && (enc ? passiveNow({ enc, content }, pc, { skill })
+        : combatPassive(content, pc, () => false, { skill }));
+    const buffPowerPct = effectsOf(pc, 'next_attack_buff')
+        .filter(b => b.scope !== 'ranged' || skill.range.band !== 'ENGAGED').reduce((n,b) => n + b.power_pct, 0);
+    return feCrit(content, pc, { skill, edge, buffPowerPct, area:!!skill.range.area });
+}
+
 function rangeReaches(listedBand, targetBand) {
     return bandIndex(targetBand) <= bandIndex(listedBand);
 }
@@ -440,33 +453,43 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
     if (opts.buffPowerPct) { power = num(power * (1 + opts.buffPowerPct / 100)); steps.push(`+${opts.buffPowerPct}% prepared = ${power}`); }
     // Patch 9B-2: a combat Passive of the target whose condition holds now adds its DEF/MDEF; its resistances below
     const guard = target.fixed.passive ? passiveNow(ctx, target) : null;
-    // Balancing III lab rules (src/lab_combat.js; absent in the product: every value below is neutral)
-    const labMods = labRules(content) ? strikeMods(ctx, attacker, target, attack, opts) : null;
     const fe = content.rules.fe;
     const will = fe && magical ? feDefense(content, target) : 0;
     if (fe && guard?.names.length && (guard.stat[magical ? 'MDEF' : 'DEF'] || guard.resist[magical ? 'magical' : 'physical'])) {
         rec.fe_guard = guard.names;
         rec.fe_guard_type = magical ? 'magical' : 'physical';
     }
-    const defense = (magical ? target.fixed.mdef + will : target.fixed.def) + tempDefense(target, magical) + (guard ? guard.stat[magical ? 'MDEF' : 'DEF'] : 0) + (labMods ? labMods[magical ? 'mdef' : 'def'] : 0);
+    let defense = (magical ? target.fixed.mdef + will : target.fixed.def) + tempDefense(target, magical) + (guard ? guard.stat[magical ? 'MDEF' : 'DEF'] : 0);
+// LAB ONLY BEGIN
+    const labMods = labRules(content) ? strikeMods(ctx, attacker, target, attack, opts) : null;
+    if (labMods) defense += labMods[magical ? 'mdef' : 'def'];
+// LAB ONLY END
     const postDef = num(Math.max(power - defense, power * content.rules.damage.defense_floor_share));
     steps.push(`${magical ? 'MDEF' : 'DEF'} ${defense}: max(${power}-${defense}, ${power}×0.10) = ${postDef}`);
     const variance = dice.variance(`variance ${attacker.id}->${target.id}`); // variance is per target and strike
     let dmg = num(postDef * variance);
     steps.push(`×${variance} variance = ${dmg}`);
+// LAB ONLY BEGIN
     const hitP = labMods && !opts.preview ? hitChance(ctx, attacker, target, attack) : null;
     if (hitP !== null && !rollHit(hitP, dice)) {
         // lab arm: a miss deals nothing (no crit, no modifier, no minimum damage)
         Object.assign(rec, { miss: true, hit_chance: hitP, power, defense, post_def: postDef, variance, final: 0, absorbed: 0, hp_before: target.current.hp, hp_after: target.current.hp, steps: [...steps, `missed (${Math.round(hitP * 100)}%)`] });
         return rec;
     }
-    const candidate = fe ? feCrit(content, attacker, opts) : null;
-    const critP = candidate || (labMods ? critProfile(ctx, attacker, target, attack, opts) : null);
+// LAB ONLY END
+    let critP = fe ? feCrit(content, attacker, opts) : null;
+    let c;
     if (critP) {
-        // lab crit: chance, multiplier and the Ambush variant by lab_rules.crit; the preview rolls nothing
+        c = opts.preview ? (critP.ambush ? { kind:'ambush', mult:critP.productMult } : null)
+            : rollFeCrit(critP, dice, rec, attacker.id);
+    }
+// LAB ONLY BEGIN
+    else if (labMods && (critP = critProfile(ctx, attacker, target, attack, opts))) {
         const g = guaranteedMult(critP);
-        const c = opts.preview ? (g !== 1 ? { kind: 'ambush', mult: g } : null)
-            : candidate ? rollFeCrit(candidate, dice, rec, attacker.id) : rollCrit(critP, dice);
+        c = opts.preview ? (g !== 1 ? { kind: 'ambush', mult: g } : null) : rollCrit(critP, dice);
+    }
+// LAB ONLY END
+    if (critP) {
         if (c) {
             rec.crit = { ambush: c.kind.startsWith('ambush'), kind: c.kind, multiplier: c.mult, chance: critP.chance, sources: critP.sources };
             dmg = num(dmg * c.mult);
@@ -508,11 +531,13 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
         rec.resisted = resist;
         steps.push(`${magical ? 'magical' : 'physical'} resistance -${resist}% = ${dmg}`);
     }
+// LAB ONLY BEGIN
     if (labMods?.pct) {
         dmg = num(dmg * Math.max(0, 1 + labMods.pct / 100));
         rec.lab_mods = labMods.ids;
         steps.push(`lab ${labMods.pct > 0 ? '+' : ''}${labMods.pct}% (${labMods.ids.join(', ')}) = ${dmg}`);
     }
+// LAB ONLY END
     const gap = fe?.combat ? feGap(fe.combat, attacker, target) : 0;
     if (gap) {
         dmg = num(dmg * Math.max(0, 1 + gap / 100));
@@ -1111,18 +1136,26 @@ export function damagePreview(enc, content, targetId, state = null, {opening = f
             clone(trial.combatants[targetId]),skill.attack,{raw,edge,profPower:prof.power,buffPowerPct:buff,ambush:opening,preview:true,skill});
         const min = final(d.variance_min);
         const max = final(d.variance_max);
-        // Balancing III lab rules: his own crit chance and multiplier and his hit chance are sheet knowledge (the HUD
-        // would show them); the range stays the one without a regular crit or a miss
+        // Preview the guaranteed share in the range, the random share only in the expectation.
         const trialOpts = { ambush: opening, skill, edge, buffPowerPct:buff };
         const candidate = content.rules.fe ? feCrit(content, trial.combatants.pc, trialOpts) : null;
-        const lab = candidate || labRules(content) ? {
-            crit: candidate || critProfile(ctx, trial.combatants.pc, trial.combatants[targetId], skill.attack, trialOpts),
-            hit: hitChance(ctx, trial.combatants.pc, trial.combatants[targetId], skill.attack),
-        } : null;
-        const exp = lab ? (lab.crit ? critExpectation(lab.crit) / guaranteedMult(lab.crit) : 1) * (lab.hit ?? 1) : null;
-        out.push({ skill: sid, name: skill.name, min, max, strikes: skill.strikes || 1, cover, ...(lab ? { exp: num(exp), crit_chance: lab.crit?.chance ?? 0, hit_chance: lab.hit } : {}),
-            ...(candidate ? { crit_multiplier: candidate.ambush
-                ? candidate.productMult + (candidate.mult - 1) : candidate.mult } : {}) });
+        let odds;
+        if (candidate) {
+            const { chance, mult, productMult, ambush } = candidate;
+            const exp = ambush ? (productMult * (1 - chance) + chance * (productMult + mult - 1)) / productMult
+                : 1 + chance * (mult - 1);
+            odds = { exp:num(exp), crit_chance:chance, hit_chance:null,
+                crit_multiplier:ambush ? productMult + (mult - 1) : mult };
+        }
+// LAB ONLY BEGIN
+        if (labRules(content)) {
+            const crit = candidate || critProfile(ctx, trial.combatants.pc, trial.combatants[targetId], skill.attack, trialOpts);
+            const hit = hitChance(ctx, trial.combatants.pc, trial.combatants[targetId], skill.attack);
+            const exp = (crit ? critExpectation(crit) / guaranteedMult(crit) : 1) * (hit ?? 1);
+            odds = { ...odds, exp:num(exp), crit_chance:crit?.chance ?? 0, hit_chance:hit };
+        }
+// LAB ONLY END
+        out.push({ skill: sid, name: skill.name, min, max, strikes: skill.strikes || 1, cover, ...odds });
     }
     return out;
 }
@@ -1524,7 +1557,7 @@ export function npcTactic(ctx, me, decision, target='pc') {
     if (blow.cost && (blow.cost.resource === feint.cost?.resource ? me.current[blow.cost.resource] - spent : me.current[blow.cost.resource]) < then) return null;
     const pc = enc.combatants[target];
     const magical = blow.attack.damage_type === 'magical';
-    const defense = (magical ? pc.fixed.mdef : pc.fixed.def) + tempDefense(pc, magical);
+    let defense = (magical ? pc.fixed.mdef : pc.fixed.def) + tempDefense(pc, magical);
     const power = rawPower(blow, me.fixed.stats, { atk: me.fixed.atk, matk: me.fixed.matk });
     if (defense < 0.65 * power) return null;
     return { skill: feint.id, why: `${pc.name}'s guard (${magical ? 'MDEF' : 'DEF'} ${defense}) blunts a plain blow: feints first` };
@@ -1693,15 +1726,20 @@ export function combatSlot(act, content, state) {
     // .282 K9 (S2): a sprint is the whole Turn, as a flight is
     if (act.kind === 'flee' || act.kind === 'sprint') return 'whole';
     if (['sidestep','move'].includes(act.kind)) return 'minor';
+// LAB ONLY BEGIN
     // Balancing II lab rule (absent in the product: content.rules.lab_rules): a restorative drink, or a named skill, as the
     // secondary action of a Turn, inside the existing one-primary-one-secondary budget
     const lab = content.rules?.lab_rules;
     if (lab?.potion_minor && act.kind === 'item') return 'minor';
+// LAB ONLY END
     if (content.rules?.fe?.belt && (act.kind === 'item' || act.kind === 'use')) {
         const ref = act.kind === 'item' ? act.item : act.object;
         if (ref && state && restoreOf(content, tradeObject(state, content, ref))) return 'minor';
     }
+    if (act.kind === 'skill' && act.skill === 'warrior.guard' && content.rules?.fe?.combat?.guardMinor) return 'minor';
+// LAB ONLY BEGIN
     if (act.kind === 'skill' && lab?.minor_skills?.includes(act.skill)) return 'minor';
+// LAB ONLY END
     const skill = act.kind === 'skill' && resolveSkill(content,act.skill,state);
     if (skill && content.skills.has(skill.id) && skill.effects?.some(e=>e.kind==='reposition' && e.bands===1 && e.extra) &&
         skill.effects.every(e=>['reposition','incoming_damage_reduction'].includes(e.kind))) return 'minor';

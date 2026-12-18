@@ -13,12 +13,14 @@
 // refused with the task that takes it (travel modes and AGI: travel.journey only); nothing falls back silently.
 // ASL-10: stop_turn_ins (he stops after n contracts done); follow_up {foes: fixed situation groups} or {anchor, species, offset [lo, hi] to his level,
 // count, band, opening}: one more fight in his end state, nothing refilled, no rest (a marked lab situation).
+// trials: up to three {id, foes, band, opening, preload?, rest_hours?} with fixed enemy levels.
+// Both arms continue from the same state after an optional preload fight, one with an engine rest up to 8 hours by default.
 // ASL-08: kinds (["hunt"]; ["hunt", "catch"] also takes the board's live captures: the product's field choice, an AGI
 // check, the animal in his custody to the hall), catch_tries (3); "drive" also the board's drive-offs (the product's
 // field choice, a WIL check per occupier, the watch held where none is present, judged at the window's end), drive_tries (3).
 // Config: reference = {label} for the paired comparison (same pair and repetition = same seed, same death policy);
 // pair the strategies with pair_ignore ["strategy", "market", "strategy_overrides", "label"] (Etappe 7).
-import { createAdventurer } from '../core/adventurer.mjs';
+import { createAdventurer, shadowAdventurer } from '../core/adventurer.mjs';
 import { resolveProfile } from '../core/profiles.mjs';
 import { band, wilson, mcnemar, fmtShare, fmtBand } from '../core/stats.mjs';
 import { gearGold, specOf } from '../core/character.mjs';
@@ -27,9 +29,9 @@ import { placeAt } from '../travel/journey.mjs';
 import { STRATEGIES } from '../econ/sim/strategies.mjs';
 import { econModel } from '../econ/model.mjs';
 import { buildOf } from '../progression/develop.mjs';
-import { careerMetrics } from './telemetry.mjs';
+import { careerMetrics, trialEffects } from './telemetry.mjs';
 import { adventure } from './loop.mjs';
-import { hpPotions } from '../econ/career.mjs';
+import { hpPotions, clearScene, recover } from '../econ/career.mjs';
 import { fight } from '../tactics/fight.mjs';
 import { deriveCharacter } from '../../../src/derived.js';
 
@@ -43,13 +45,25 @@ const nameOf = (x, d) => (typeof x === 'string' ? x : x?.name || d);
 
 const KEYS = new Set(['id', 'pair', 'key', 'label', 'cls', 'level', 'kit', 'gear', 'potions', 'companions', 'build', 'profile', 'profile_overrides', 'strategy', 'strategy_overrides',
   'home', 'death_policy', 'max_contracts', 'stop_level', 'max_days', 'market', 'fallback', 'idle_days', 'retries', 'max_fights', 'avoid_after', 'max_reloads',
-  'danger_behaviour', 'danger_choice', 'encounter', 'stop_turn_ins', 'follow_up', 'trace', 'kinds', 'catch_tries', 'drive_tries']);
+  'danger_behaviour', 'danger_choice', 'encounter', 'stop_turn_ins', 'follow_up', 'trials', 'trace', 'kinds', 'catch_tries', 'drive_tries']);
 const ELSEWHERE = { mode: 'travel.journey (travel modes are not in the adventure loop)', animals: 'travel.journey', agi: 'travel.journey (the AGI pace is not in the adventure loop)',
   base_kph: 'travel.journey', prefer: 'travel.journey', stats: 'the build key (its weights set the stats)', evolution: 'progression (the loop takes the offers as they come)',
   foe: 'tactics.fight', count: 'tactics.fight or encounter', band: 'tactics.fight', opening: 'tactics.fight', danger: 'danger_behaviour',
   danger_level: 'nothing since .314: PULSE II chooses the road foes, the world their levels', danger_offset: 'nothing since .314: PULSE II chooses the road foes, the world their levels' };
 /** ASL-07: every key of the case is either used or refused with the place that takes it. */
 export function checkKeys(cs) {
+  const f = cs.follow_up;
+  if (f?.rest_hours != null && (!Number.isInteger(f.rest_hours) || f.rest_hours < 0)) throw Error('follow_up.rest_hours must be a non-negative integer');
+  if (f?.preload && !f.preload.foes?.length || (f?.rest_hours != null || f?.preload) && !f.foes?.length) throw Error('preload and rest require fixed follow_up.foes and preload.foes');
+  if (cs.trials != null) {
+    if (!Array.isArray(cs.trials) || !cs.trials.length || cs.trials.length > 3 || new Set(cs.trials.map(t=>t.id)).size !== cs.trials.length)
+      throw Error('trials must contain one to three distinct trials');
+    for (const t of cs.trials) {
+      if (!t.id || !t.foes?.length || [...t.foes, ...(t.preload?.foes || [])].some(x => !Number.isInteger(x.level) || x.level <= 0))
+        throw Error('each trial needs id, foes and fixed positive levels');
+      checkKeys({follow_up:t});
+    }
+  }
   const bad = Object.keys(cs).filter((k) => !KEYS.has(k));
   if (bad.length) throw Error(`adventure.run does not take ${bad.map((k) => `"${k}"${ELSEWHERE[k] ? ` (use ${ELSEWHERE[k]})` : ''}`).join(', ')}; it takes ${[...KEYS].filter((k) => !['id', 'pair', 'key'].includes(k)).join(', ')}`);
   if (cs.kinds != null && !(Array.isArray(cs.kinds) && cs.kinds.length && cs.kinds.every((k) => ['hunt', 'catch', 'drive'].includes(k)))) throw Error(`kinds: a list of "hunt", "catch", "drive", not ${JSON.stringify(cs.kinds)}`);
@@ -96,6 +110,37 @@ function pooled(rr) {
     gold: band(rr.map((r) => r.gold)), gear_gold: band(rr.map((r) => r.gear_gold)), promoted: wilson(rr.filter((r) => r.promotions.length).length, rr.length) };
 }
 
+// Fixed lab check after the campaign, with the actual inventory and no free refills.
+// A failed first encounter is retained as such, never silently dropped or replayed.
+function finalTrial(origin, f, paired = false) {
+  const a = shadowAdventurer(origin);
+  a.trace = origin.trace;
+  a.loadouts = new WeakMap();
+  const battle = (player, spec, tag) => {
+    const n0 = player.journal.raw.length;
+    const x = fight(player,{ tag, foes:spec.foes, band:spec.band || 'MEDIUM', opening:spec.opening || 'foe' },
+      { trace:player.trace || 'none', keepRecords:true });
+    return { outcome:x.outcome, foes:x.foes.map(e => `${e.anchor || e.npc}@${e.level}`), rounds:x.rounds,
+      pc_level:x.pc_level, hp_before:x.before.hp, hp_after:x.after.hp, before:x.before, after:x.after, max:x.max,
+      minutes:x.minutes, inputs:x.decisions, potions_used:x.items_used, executed:x.executed, strikes:x.strikes,
+      effects:trialEffects(player,n0,x.records), ...(x.trace ? { trace:x.trace } : {}) };
+  };
+  const preload = f.preload && battle(a, f.preload, 'preload');
+  if (preload && preload.outcome !== 'win') return { skipped:'preload ' + preload.outcome, preload };
+  if (preload) clearScene(a);
+  const challenge = (player, hours) => {
+    player.trace = origin.trace;
+    player.loadouts ??= new WeakMap();
+    const rested = recover(player,{maxHours:hours, to:1, why:'rest before follow-up'});
+    return { ...battle(player, f, 'follow'), rest_minutes:rested * 60, assumption:'fixed follow-up on earned state, no resupply' };
+  };
+  if (paired) {
+    const copy = shadowAdventurer(a);
+    return { ...(preload ? { preload } : {}), loaded:challenge(a, 0), rested:challenge(copy, f.rest_hours ?? 8) };
+  }
+  return { ...challenge(a, f.rest_hours ?? 0), ...(preload ? { preload } : {}) };
+}
+
 export const adventureTask = {
   keys: [...KEYS],
   check: checkKeys,
@@ -129,13 +174,15 @@ export const adventureTask = {
     const eq = adv.pc.equipment || {}, gear = gearGold(c, adv.pc, adv.s);
     const skillsEnd = Object.fromEntries(Object.entries(adv.pc.skills || {}).map(([id, k]) => [id, k.prof ?? 1]));
     const potionsBetween = adv.counters?.['potions.between'] || 0;
+    const trials = cs.trials?.map(t => ({id:t.id,...(adv.pc.hp <= 0 || r.ended === 'death' ? {skipped:'he is dead'} : finalTrial(adv,t,true))}));
     let follow_up = null;
     if (cs.follow_up) {
       const f = cs.follow_up, [lo, hi] = f.offset || [0, 0];
       if (adv.pc.hp <= 0 || r.ended === 'death') follow_up = { skipped: 'he is dead' };
+      else if (f.foes) follow_up = finalTrial(adv, f);
       else {
         const x = fight(adv, { tag: 'follow', foes: f.foes || [{ anchor: f.anchor || 'boar', ...(f.species ? { species: f.species } : {}), level: [Math.max(1, adv.pc.level + lo), Math.max(1, adv.pc.level + hi)], count: f.count ?? 3 }], band: f.band || 'MEDIUM', opening: f.opening || 'foe' }, { trace: adv.trace || 'none' });
-        follow_up = { outcome: x.outcome, foes: x.foes.map((e) => `${e.anchor || e.npc}@${e.level}`), rounds: x.rounds, hp_before: end.hp, hp_after: adv.pc.hp, potions_used: x.items_used, executed: x.executed, ...(f.foes ? {strikes:x.strikes} : {}), ...(x.trace ? { trace: x.trace } : {}), assumption: 'follow-up fight in his end state, no rest, nothing refilled' };
+        follow_up = { outcome: x.outcome, foes: x.foes.map((e) => `${e.anchor || e.npc}@${e.level}`), rounds: x.rounds, hp_before: end.hp, hp_after: adv.pc.hp, potions_used: x.items_used, executed: x.executed, ...(x.trace ? { trace: x.trace } : {}), assumption: 'follow-up fight in his end state, no rest, nothing refilled' };
       }
     }
     // units apart (ASL-02): attempts (deaths included), the kept ones, Guild quests by id, turn-ins
@@ -144,7 +191,7 @@ export const adventureTask = {
     return {
       label: cs.label || strategy + (market === 'master' ? '+master' : ''), strategy, market, cls: cs.cls, profile: profile.name, party: companions.length, build: nameOf(cs.build, 'balanced'),
       death_policy: cs.death_policy || 'reload', fallback: cs.fallback || 'lab', home, start_gold: gold0,
-      start, end, fe, ...(follow_up ? { follow_up } : {}), by_source: bySource(r.contracts), kit: Array.isArray(cs.kit) ? cs.kit.join('+') : cs.kit || 'aoe', gear_setup: typeof cs.gear === 'object' ? JSON.stringify(cs.gear) : cs.gear || 'starter',
+      start, end, fe, ...(trials ? {trials} : {}), ...(follow_up ? { follow_up } : {}), by_source: bySource(r.contracts), kit: Array.isArray(cs.kit) ? cs.kit.join('+') : cs.kit || 'aoe', gear_setup: typeof cs.gear === 'object' ? JSON.stringify(cs.gear) : cs.gear || 'starter',
       danger: { foes: 'pulse', ...danger }, encounter: typeof encounter === 'object' ? `fixed ${encounter.fixed}` : encounter, buy: nameOf(cs.strategy, 'sofortkaeufer'), fight_policy: profile.name,
       ended: r.ended, level: r.level, rank: r.rank, guild_rank: r.guild_rank, gold: r.gold, min_gold: r.min_gold, days: r.days, minutes: r.minutes, inputs: r.inputs, inputs_by: r.inputs_by,
       deaths: r.deaths, reloads: r.reloads, lost_inputs: r.lost_inputs,

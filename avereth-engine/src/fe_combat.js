@@ -22,7 +22,7 @@ export function feCrit(content, fighter, {skill, area, ambush, edge, buffPowerPc
     const rules = content.rules.fe?.combat;
     if (rules?.crit === false || area || skill?.item || (!rules && !edge?.crit_pp)) return null;
     // Unaware targets still take the normal guaranteed multiplier. Do not double-roll an enemy ambush.
-    if (ambush && fighter.side === 'hostile') return null;
+    if (ambush && (fighter.side === 'hostile' || rules?.ambushRoll === false)) return null;
     const sources = [];
     let base;
     if (rules && fighter.model === 'creature') {
@@ -39,7 +39,13 @@ export function feCrit(content, fighter, {skill, area, ambush, edge, buffPowerPc
             if (base) sources.push(fighter.fixed.weapon_family);
         }
     }
-    let pct = (base?.chance ?? 0) + (edge?.crit_pp || 0);
+    // Tune the technique or weapon only. Acquired bonuses and creature phases are independent.
+    let pct = base?.chance ?? 0;
+    if (skill && rules) {
+        pct *= (rules.critScale ?? 100) / 100;
+        if (skill.strikes > 1) pct *= (rules.twinScale ?? 100) / 100;
+    }
+    pct += edge?.crit_pp || 0;
     if (!pct) return null;
     if (edge?.crit_pp || edge?.crit_power) sources.push(...edge.names);
     if (rules && skill) {

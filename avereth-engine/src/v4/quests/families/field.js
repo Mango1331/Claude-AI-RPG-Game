@@ -41,10 +41,22 @@ function suitable(w, id) {
     const [landmarks, terrain] = settings[id];
     const rows = locations(w);
     const named = rows.filter(({ site }) => landmarks.includes(site.type === 'site' ? site.detail : site.type));
-    return named.length ? named : rows.filter(({ site }) => {
+    const options = named.length ? named : rows.filter(({ site }) => {
         const row = atlasPlaces.get(site.atlas);
         return row?.type === 'wild' && terrain.includes(row.biome);
     });
+    // The early field route can also start on an actual outdoor hunting ground.
+    // Preserve all existing choices, site identity and the family's terrain checks.
+    if (w.rank === 'Novice' && w.content.rules.fe?.board?.entry === 2 && ['capture', 'drive'].includes(id)) {
+        const sites = new Set(options.map(x => x.site.atlas));
+        for (const pop of w.populations()) {
+            const row = atlasPlaces.get(pop.site.atlas);
+            if (pop.levels[1] > 7 || row?.type !== 'wild' || !terrain.includes(row.biome) || sites.has(row.id)) continue;
+            sites.add(row.id);
+            options.push({ site: { ...pop.site, area: pop.area }, pop });
+        }
+    }
+    return options;
 }
 
 function local(id, frame) {

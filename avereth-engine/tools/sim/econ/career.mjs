@@ -164,11 +164,16 @@ function shopGear(adv, model, S, run, m) {
 
 // Optional school purchase. No credit: he saves for an actual quote at his rank.
 // Terms and profile are those shown to him, not an engine-side class entitlement.
-function study(adv, run, m, reserve, source) {
+function study(adv, run, m, reserve, source, preference) {
+  // The chosen role is a shopping preference. An unavailable or already learned
+  // technique leaves the buyer free to shop for gear instead.
+  const lesson = preference === 'adaptive' ? {mage:'ward',rogue:'bolt',warrior:'mend'}[adv.pc.class]
+    : preference ?? (adv.c.rules.fe?.economy?.lessons ? 'bolt' : null);
+  const wanted = p => (!lesson || p.fn === lesson) && !knownTechnique(adv.s,p,adv.c);
   // A low-cost reader spends at most one two-hour session per visit, counting the
   // engine's LP, calendar, affinities and opportunity cost. A stone saves the time.
   if (source === 'manual') {
-    const manual = carried(adv, o => o.profile?.source === 'manual' && !knownTechnique(adv.s,o.profile,adv.c))[0];
+    const manual = carried(adv, o => o.profile?.source === 'manual' && wanted(o.profile))[0];
     if (manual) {
       const session = previewOnCopy(structuredClone(adv.s),adv.c,{type:'activity',kind:'study',minutes:120,
         material:manual.id,learn:manual.profile.fn});
@@ -182,7 +187,7 @@ function study(adv, run, m, reserve, source) {
   }
   const party = m.merchants.arcane;
   const offer = offersOf(adv,party).find(o => !o.bid && o.lines.length === 1 && o.lines[0].profile?.source === source
-    && o.lines[0].profile.rank === adv.rank && !knownTechnique(adv.s,o.lines[0].profile,adv.c));
+    && o.lines[0].profile.rank === adv.rank && wanted(o.lines[0].profile));
   if (!offer) return false;
   const line = offer.lines[0];
   if (adv.pc.gold - line.price_gold < reserve) { run.unmet.study = (run.unmet.study || 0) + 1; return true; }
@@ -232,7 +237,7 @@ export function town(adv, model, S, run, market = {}) {
     }
   }
   const source = {study:'stone',scholar:'stone',manual:'manual'}[S.investment];
-  if (!source || !study(adv,run,m,reserve,source)) shopGear(adv, model, S, run, m);
+  if (!source || !study(adv,run,m,reserve,source,S.lesson)) shopGear(adv, model, S, run, m);
   if (adv.streams.get('econ.comfort').chance(S.comfort ?? 0)) {
     const r = lodge(adv, m.merchants.inn);
     if (r.ok) run.lodging++; else run.unmet.lodging = (run.unmet.lodging || 0) + 1;

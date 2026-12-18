@@ -354,6 +354,15 @@ function noteActorUse(ctx, r, who) {
         const onHim = r.kind === 'attack' && (r.strikes || []).some((s) => s.target === who);
         if (onHim && hostile(r.actor)) {
             pp.threatened = true;
+            if (pp.minorGuard) {
+                // A major can be an attack or a second defence. Only credit a still-active guard.
+                const guard = skillOf(ctx.content, pp.minorGuard, ctx.state);
+                if (enc.combatants[who].current.effects.some(e => e.kind === 'temp_def' && e.name === guard?.name)) {
+                    pp.used[guard.id] ||= 'a defense under attack';
+                    if (r.strikes.some(s => s.target === who && s.final > (s.absorbed || 0))) mark(pp, guard.id, 'layered');
+                }
+                delete pp.minorGuard;
+            }
             if (pp.wait?.kind === 'defense') { pp.used[pp.wait.skill] ||= 'a defense under attack'; pp.wait = null; }
             if (who === 'pc') trialNote(ctx, pp, r);
             // 9C completion: a foe's strike before his next turn answers the attack he made; a defense that still let
@@ -366,6 +375,8 @@ function noteActorUse(ctx, r, who) {
     }
     // A minor is part of this turn: keep the major's defense/attack evidence until the opponent acts.
     if (r.phase_slot === 'minor') {
+        if (r.skill === 'warrior.guard' && ctx.content.rules.fe?.combat?.guardMinor && enc.combatants[who].fixed.actions[r.skill])
+            pp.minorGuard = r.skill;
         if (r.skill && r.reposition && enc.combatants[who].fixed.actions[r.skill])
             pp.used[r.skill] ||= 'a step that moved him';
         return;

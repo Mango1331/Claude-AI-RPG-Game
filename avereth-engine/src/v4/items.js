@@ -508,7 +508,12 @@ export function priceOf(content, x, { trade = null, region = null } = {}) {
         if (options.market && x.kind === 'gear') {
             if (x.slot !== 'weapon') base *= { fine: 1.3, superior: 1.8, exceptional: 2.4 }[x.quality] || 1;
             const premium = (x.effects || []).reduce((total, e) => total + (e.id?.startsWith('fe_') ? 140 : e.condition ? 40 : 75), 0);
-            base += premium * (x.rank === 'E' ? 2 : 1);
+            // Rank and quality change the material price. Keep the effect premium separate.
+            const scales = options.gearPrices;
+            if (scales) base *= (scales[x.rank] ?? 1) * (scales[x.quality] ?? 1);
+            base += premium * (x.rank === 'E' ? 2 : 1) * (scales?.effect ?? 1);
+            // Restore decimal ties before the final gold rounding (650 × 1.15 = 747.5).
+            if (scales) base = Math.round(base * 1e6) / 1e6;
         }
     }
     const factor = (Number(f.trade?.[trade]) || 1) * (Number(f.region?.[region]) || 1);
@@ -709,9 +714,10 @@ export function restoreEffect(content, p, { level, current, max }) {
     const r = p.resource;
     const before = current[r] ?? 0;
     if (before >= max[r]) return { refused: `his ${r.toUpperCase()} is full (${before}/${max[r]}): the ${p.title.toLowerCase()} would do nothing` };
-    // Balancing II lab rule (absent in the product): an HP draught restores a share of his maximum instead, scaled by its
-    // own amount against the common F potion's (quality and Rank keep their order): pct × max × amount / ref
-    const rel = content.rules?.lab_rules?.potion_pct;
+    // HP scaling uses the standard F dose (30) as its unit. Preserve the historical
+    // Balancing II control when no F/E rule has been enabled.
+    const pct = content.rules?.fe?.economy?.healPct;
+    const rel = pct > 0 && ['F','E'].includes(p.rank) ? {pct,ref:30} : content.rules?.lab_rules?.potion_pct;
     const gain = rel && r === 'hp' ? Math.max(1, Math.round(max[r] * rel.pct * p.amount / (rel.ref || 30))) : p.amount;
     const after = Math.min(max[r], before + gain);
     return { resource: r, amount: after - before, before, after, max: max[r] };

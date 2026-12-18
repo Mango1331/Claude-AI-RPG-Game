@@ -54,6 +54,36 @@ export function rankLetters(content, rank) {
 const inRank = (content, rank, level) => { const [lo, hi] = content.rules.guild.rank_levels[rank] || [1, 14]; return level >= lo && level <= hi; };
 
 // ------------------------------------------------------------------------------------------------ reward
+// Percentages of published gold, Quest XP, then gold percentage points per travel ring.
+// Different field duties: capture needs a living return, driving animals out must hold to a deadline.
+// The later schedules leave more of E progression to actual combat and repeated use of skills.
+const guildRates = {
+    trail: {
+        F: { capture: [72,100,4], drive: [68,85,6], hunt: [100,100,3], clear: [110,100], target: [115,100] },
+        E: { capture: [52,60,4], drive: [62,73,4], hunt: [86,80,3], clear: [110,95], target: [115,100] },
+    },
+    guild: {
+        F: { capture: [68,90,6], drive: [78,100,4], hunt: [95,100,5], clear: [120,100], target: [110,100] },
+        E: { capture: [50,48,5], drive: [58,58,5], hunt: [72,64,5], clear: [120,90], target: [110,95] },
+    },
+};
+
+function noticeRates(rates, parts) {
+    // One schedule per obligation. Never stack unrelated components of a composite.
+    if (parts.some(p => p.block === 'CLEAR')) return rates.clear;
+    if (parts.some(p => p.block === 'TARGET')) return rates.target;
+    if (parts.length !== 1) return null;
+    const p = parts[0];
+    const kind = p.block === 'DEFEAT' ? 'hunt' : p.block === 'DRIVE' ? 'drive'
+        : p.block === 'BRING' && p.animal ? 'capture' : null;
+    if (!kind) return null;
+    const [gold, xp, travel] = rates[kind];
+    const ring = Math.min(4, Math.max(0, (p.pop?.site || p.site)?.ring ?? 0));
+    const extra = kind === 'hunt' ? Math.min(3, (p.qty || 1) - 1) : 0;
+    const pack = kind === 'hunt' && p.pop?.group?.[0] > 1;
+    return [gold + travel * ring + extra * 5 + (pack ? 20 : 0), xp + (pack ? 10 : 0)];
+}
+
 /**
  * The one reward rule (Fachplan §6): gold from the pay band of the quest level (rules.json guild.reward.pay_bands,
  * [up to level, min, max]), placed by the scope (0 … 1) and rounded to 5; Quest XP by the existing rule (questXp). Both
@@ -68,6 +98,12 @@ export function contractReward(content, { level, qtype = 'standard', scope = 0.5
     // F/E pilot: price only the obligation on the actual notice. No actor, attempt count,
     // lucky encounter, party size or subsequent route changes these terms.
     let factor = 1, xpFactor = 1;
+    const pay = content.rules.fe?.board?.pay;
+    const rates = level <= 29 && guildRates[pay]?.[level < 15 ? 'F' : 'E'];
+    if (rates) {
+        const [goldPct, xpPct] = noticeRates(rates, parts) || [100, 100];
+        return { pay_gold: Math.round(base * goldPct / 500) * 5, xp: Math.round(xp * xpPct / 100) };
+    }
     if (content.rules.fe?.economy?.reward && level <= 29) {
         const p = parts.length === 1 ? parts[0] : null;
         if (p?.block === 'DRIVE' || (p?.block === 'BRING' && p.animal)) {
@@ -142,8 +178,10 @@ export function worldView(s, content, { branch, rank, day = today(s) }) {
                     species: b.species, anchor: b.anchor, levels: [...b.levels], group: [1, 1], sign: null, landscape: null });
             }
             // A fixed population of a wild site belongs to that site, not its entire landscape.
-            if (content.rules.fe?.foes?.habitats) for (const site of reachable) {
-                if (!content.monsters.fe_habitats[site.row.id]) continue;
+            const fe = content.rules.fe;
+            if (fe?.foes?.habitats || fe?.board?.danger) for (const site of reachable) {
+                if (!(fe.foes?.habitats && content.monsters.fe_habitats[site.row.id])
+                    && !(fe.board?.danger && content.monsters.f2_habitats[site.row.id])) continue;
                 const place = placeOfAtlas(s, site.row.id);
                 for (const p of s.places[place]?.populations || []) {
                     add(`population:${place}#${normText(p.species)}`, { ...p, area: { place },
@@ -240,10 +278,12 @@ function builders(w) {
             const max = Math.max(1, pop.group?.[1] || 1);
             const n = Number.isInteger(qty) && qty >= 1 ? Math.min(qty, max) : Math.max(1, Math.round(1 + (max - 1) / 3));
             const what = n === 1 ? pop.species : plural(pop.species);
+            const pack = w.content.rules.fe?.board?.danger && pop.group?.[0] > 1;
             return offer([{ block: 'DEFEAT', keys: [pop.key], pop, qty: n }], {
                 level: pop.levels[0], qtype: n === 1 ? 'minor' : 'standard', scope: max > 1 ? (n - 1) / (max - 1) : 0,
                 frame: { title: `${titleCase(pop.species)} Hunt at ${pop.site.name}`, client: 'Guild patrol',
-                    why: n === 1 ? `Scouts spotted ${article(pop.species)} ${pop.species} near ${pop.site.name}. Hunt it down to keep the trail safe.`
+                    why: pack ? `${pop.sign} Scouts report groups of ${pop.group.join('–')}. Defeat ${n} near ${pop.site.name}.`
+                        : n === 1 ? `Scouts spotted ${article(pop.species)} ${pop.species} near ${pop.site.name}. Hunt it down to keep the trail safe.`
                         : `Travellers report ${what} near ${pop.site.name}. Defeat ${n} to clear a path through the area.` },
             });
         },
@@ -441,7 +481,11 @@ export function planBoard(s, content, need, families) {
         const own = new Map(pool.filter((o) => o.parts.length === 1 && o.parts[0].block === 'DEFEAT' && o.parts[0].qty === 1).map((o) => [o.parts[0].pop.key, o]));
         const easy = w.populations().filter((p) => p.levels[1] <= start)
             .map((p) => own.get(p.key) || { ...w.hunt(p, { qty: 1 }), family: 'hunt' }).filter((o) => !offerWhy(w, o, bound));
-        const body = (o) => { const a = content.anchors.get(o.parts[0].pop.anchor); return [a?.hp ?? 999, a?.atk ?? 999, o.parts[0].pop.site.ring ?? 9]; };
+        const body = (o) => {
+            const p = o.parts[0].pop, a = content.anchors.get(p.anchor);
+            const stats = [a?.hp ?? 999, a?.atk ?? 999, p.site.ring ?? 9];
+            return content.rules.fe?.board?.entry ? [p.group?.[1] ?? 1, p.site.ring ?? 9, ...stats] : stats;
+        };
         const cmp = (a, b) => { const x = body(a), y = body(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
         const sorted = [...easy].sort(cmp);
         const ties = sorted.filter((o) => cmp(o, sorted[0]) === 0);
@@ -457,6 +501,12 @@ export function planBoard(s, content, need, families) {
     if (chosen.length < want && !hanging.some((q) => q.objectives?.length && calm(q))) {
         const jobs = pool.filter((o) => calm(o) && free(o));
         if (jobs.length) chosen.push({ ...draw(jobs, z('calm')), calm: true });
+    }
+    // Optional live catch or drive beside the introductory hunt. Respect the calm and Dungeon seats.
+    if (content.rules.fe?.board?.entry === 2 && chosen.some(o => o.start) && chosen.length < want) {
+        const field = o => (o.family === 'capture' || o.family === 'drive') && o.level <= 4;
+        const jobs = pool.filter(o => field(o) && free(o));
+        if (jobs.length && !chosen.some(field)) chosen.push(draw(jobs, z('field')));
     }
     // 4. weighted draws up to the size
     let rest = pool.filter((o) => !dungeon(o));

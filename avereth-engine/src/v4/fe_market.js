@@ -1,16 +1,26 @@
 // Fixed makers' pieces and primers. A quote only: the existing counter, consent,
 // purchase, skill activation and equipment handlers still own all state changes.
 import { mintGear } from '../gear.js';
-import { rankOf } from '../derived.js';
+import { rankIndex, rankOf } from '../derived.js';
 import { settlementOf } from './domain.js';
 import { gearOfferProfile, gearOfferName, itemProfile, priceOf, wareKey } from './items.js';
 
+// Each title names what the regular skill composer can actually teach.
+// Keep Ice Bolt's existing key so earlier purchases remain sold.
+const academy = [
+    { title:'Ice Bolt', fn:'bolt', tag:'Arcane', aspect:'Ice' },
+    { title:'Earth Ward', fn:'ward', tag:'Arcane', aspect:'Earth' },
+    { title:'Light Mend', fn:'mend', tag:'Control', aspect:'Light' },
+    { title:'Wind Strike', fn:'strike', tag:'Precision', aspect:'Wind' },
+];
+
 export function workshopQuotes(s, content, common, market, key, held, quotes, master) {
-    const { market: gear, tuition, maul, masterpiece } = content.rules.fe.economy;
+    const { market: gear, tuition, maul, masterpiece, lessons, keepE } = content.rules.fe.economy;
     const town = s.places[settlementOf(s, common.at)];
     if (!town || !['city','town'].includes(market.region)) return;
     const city = market.region === 'city', capital = ['capital','seat'].includes(town.sub);
-    const reachE = rankOf(s.entities.pc.sheet.level,content) === 'E' && city;
+    const own = rankOf(s.entities.pc.sheet.level,content);
+    const reachE = city && (keepE ? rankIndex(own,content) >= rankIndex('E',content) : own === 'E');
     const quote = (id, what, profile, extra = {}) => {
         const ware = wareKey(content, profile);
         if (!ware || held.has(ware) || s.offers[id] || quotes.some(o => o.lines.some(l => l.key === ware))) return;
@@ -59,10 +69,13 @@ export function workshopQuotes(s, content, common, market, key, held, quotes, ma
     if (tuition && market.trade === 'arcane') {
         for (const rank of reachE ? ['F','E'] : ['F']) {
             for (const source of city ? ['manual','stone'] : ['manual']) {
-                const title = source === 'stone' ? 'Skill Stone':'Manual';
-                const what = rank + '-Rank ' + title + ' · Ice Bolt';
-                const profile = itemProfile(content,{name:what, teaches:{source, fn:'bolt', tags:['Arcane'], aspects:['Ice']}});
-                if (profile?.fn) quote(key + 'academy.' + source + '.' + rank,what,profile);
+                const medium = source === 'stone' ? 'Skill Stone':'Manual';
+                for (const {title,fn,tag,aspect} of lessons ? academy : [academy[0]]) {
+                    const what = rank + '-Rank ' + medium + ' · ' + title;
+                    const profile = itemProfile(content,{name:what, teaches:{source,fn,tags:[tag],aspects:[aspect]}});
+                    const id = key + 'academy.' + source + '.' + rank + (fn === 'bolt' ? '' : '.' + fn);
+                    if (profile?.fn) quote(id,what,profile);
+                }
             }
         }
     }

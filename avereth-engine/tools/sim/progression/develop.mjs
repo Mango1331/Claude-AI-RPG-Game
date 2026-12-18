@@ -8,7 +8,7 @@
 //               build policy: class direction, Passives and Skills accept or decline
 // PP, proficiency and skill evolution happen inside fights (combat.js developmentEvents), XP and levels with awardXp:
 // both are booked where they occur. Nothing here computes a value of its own.
-import { passiveGain, passiveRules, passivesOf } from '../../../src/passives.js';
+import { passiveGain, passiveRules, passivesOf, passiveSnapshot, combatPassive } from '../../../src/passives.js';
 import { deedEvidence, passiveDrafts, offerPassives } from '../../../src/v4/passive_growth.js';
 import { skillEvidence, skillDrafts, offerSkills } from '../../../src/v4/skill_growth.js';
 import { classDrafts, offerClass } from '../../../src/v4/class_growth.js';
@@ -60,6 +60,59 @@ const handler = (adv, command) => {
   return r;
 };
 
+// Agent choice only. Ask the same engine for the potential effect of a slot
+// with current gear and class, assuming close contact and low HP. This is a
+// comparison of visible bonuses, not an estimate of actual trigger frequency.
+function selectPassive(adv, candidate, preference) {
+  const { pc, c } = adv, held = passivesOf(pc), { slots, qualities } = passiveRules(c);
+  const full = held.length >= slots;
+  const rank = p => qualities.indexOf(p.quality);
+  if (full && candidate.quality === 'ordinary') return null;
+  const projected = passives => {
+    const passive = passiveSnapshot({...pc,passives}, c);
+    return combatPassive(c, { fixed:{passive,max_hp:100},current:{hp:25} }, () => true);
+  };
+  const effective = (p, old) => {
+    const room = passiveGain(pc,c,p,old?.id);
+    const useful = p.effects.filter((_,i) => room[i] > 0);
+    if (p.scope !== 'combat' || !useful.length) return useful;
+    const rest = {...pc.passives};
+    if (old) delete rest[old.id];
+    const before = projected(rest), after = projected({...rest,[p.id]:p});
+    const value = (effects,x) => x.kind === 'stat_bonus' ? effects.stat[x.stat]
+      : x.kind === 'resist' ? effects.resist[x.damage_type] : effects[x.kind] || 0;
+    return useful.filter(x => value(after,x) > value(before,x));
+  };
+  const fits = x => preference === 'defensive'
+    ? ['DEF','MDEF','VIT','WIL'].includes(x.stat) || x.resource === 'hp' || ['siphon','resist'].includes(x.kind)
+    : preference === 'offensive'
+      ? ['ATK','MATK','STR','INT','PER','AGI'].includes(x.stat) || ['crit_pp','crit_power'].includes(x.kind)
+      : true;
+  // Keep the last free slot for a personally useful direction. Never exchange
+  // a higher rarity. At equal quality keep the current one unless fit improves.
+  if (!full) {
+    const effects = effective(candidate);
+    return effects.length && (held.length < slots-1 || effects.some(fits) || candidate.quality === 'legendary')
+      ? {answer:'accept'} : null;
+  }
+  const value = (p,effects) => [Number(effects.some(fits)), rank(p), effects.length, Number(!p.condition)];
+  const compare = (a,b) => {
+    for (let i=0;i<a.length;i++) if (a[i] !== b[i]) return a[i]-b[i];
+    return 0;
+  };
+  const exchanges = [];
+  for (const old of held) {
+    if (rank(old) > rank(candidate)) continue;
+    const gain = effective(candidate,old);
+    if (!gain.length) continue;
+    const loss = value(old,effective(old,old));
+    if ((candidate.quality === 'legendary' && rank(old) < rank(candidate)) || compare(value(candidate,gain),loss) > 0)
+      exchanges.push({id:old.id,loss});
+  }
+  const best = exchanges.sort((a,b) => compare(a.loss,b.loss))[0];
+  return best ? {answer:'accept',replace:best.id} : null;
+}
+
 /** His answers to the open developments (engine handlers), by the build policy. Returns what he chose. */
 export function choose(adv, build) {
   const B = buildOf(build), out = [];
@@ -74,9 +127,15 @@ export function choose(adv, build) {
     }
     let want = d.kind === 'passive' ? B.passives : B.skills;
     let replace;
-    // Explicit choice by the simulated player only. Keep equal or higher quality
-    // and never plan an exchange on future opponents, dice or item drops.
-    if (adv.c.rules.fe?.passives && d.kind === 'passive' && want !== 'decline') {
+    const preference = ['mixed','offensive','defensive'].includes(B.passives) ? B.passives
+      : adv.c.rules.fe?.passives?.styles ? B.stats : null;
+    // Only the simulated player chooses. Older content keeps its original
+    // strict quality rule without forecasting opponents, dice or purchases.
+    if (adv.c.rules.fe?.passives && d.kind === 'passive' && want !== 'decline' && preference) {
+      const decision = selectPassive(adv,d.passive,preference);
+      want = decision?.answer || 'decline';
+      replace = decision?.replace;
+    } else if (adv.c.rules.fe?.passives && d.kind === 'passive' && want !== 'decline') {
       const held = passivesOf(adv.pc), { slots, qualities } = passiveRules(adv.c);
       if (held.length >= slots) {
         const rank = p => qualities.indexOf(p.quality);

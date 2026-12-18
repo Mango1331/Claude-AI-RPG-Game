@@ -1047,12 +1047,18 @@ export function seedPlaces(content, loc, startName, { organic = false } = {}) {
         places.push({ id: l.id, name: l.name, kind: 'settlement', sub: l.kind, parent: l.realm || null, realm: l.realm || null, tags: [], by: 'content' });
         // Arch-Paket 2 (§13.3.4): each settlement's Umland, the area its outlying places hang in; its danger window is
         // the existing rule for settled road, farm and town outskirts (monsters.json level_selection "settled")
-        places.push({ id: umlandId(l.id), name: `${l.name} countryside`, kind: 'region', parent: l.realm || null, realm: l.realm || null, tags: ['open'], by: 'content', umland_of: l.id, danger: 'settled' });
+        const local = content.rules.fe?.board?.entry && content.monsters.f2_starters[l.id];
+        places.push({ id: umlandId(l.id), name: `${l.name} countryside`, kind: 'region', parent: l.realm || null, realm: l.realm || null,
+            tags: ['open'], by: 'content', umland_of: l.id, danger: 'settled', ...(local ? { populations: [clone(local)] } : {}) });
         if (branch.includes(l.kind)) places.push({ id: `${l.id}.guild_hall`, name: HALL_NAME, kind: 'site', parent: l.id, realm: l.realm || null, tags: ['guild_hall'], by: 'engine' });
     }
-    // Two optional wild populations at fixed atlas sites. Unknown until reported or visited;
+    // Optional wild populations at fixed atlas sites. Unknown until reported or visited;
     // a road crossing the site already shares the same fauna before the first notice.
-    if (content.rules.fe?.foes?.habitats) for (const [atlas, pop] of Object.entries(content.monsters.fe_habitats)) {
+    const habitats = {
+        ...(content.rules.fe?.foes?.habitats ? content.monsters.fe_habitats : {}),
+        ...(content.rules.fe?.board?.danger ? content.monsters.f2_habitats : {}),
+    };
+    for (const [atlas, pop] of Object.entries(habitats)) {
         const site = atlasPlaces.get(atlas), scene = atlasPlaces.get(site.up);
         const area = `loc.${slug(scene.name)}`;
         if (!places.some(p => p.id === area)) places.push({ id: area, name: scene.name, kind: 'region',

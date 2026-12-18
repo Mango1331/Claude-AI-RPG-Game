@@ -131,6 +131,7 @@ export function journey(adv, { to, prefer = 'fast', travel = null, danger = {}, 
     const minutes = haltAt ?? p.minutes;
     if (d) adv.journal.book([{ t: 'pulse.rolled', d: { ...d, road: { ...d.road, booked: minutes } } }], { module: 'travel', cause: 'pulse' });
     stretches.push({ from: at, to: dest, planned: p.minutes, travelled: minutes, pulse: d ? { kind: d.kind ?? null, halt: !!d.halt, checks: d.road?.checks?.length ?? 0 } : null });
+    adv.effortStep?.(haltAt == null ? 1 : 2); // stretch and any halt, before its fight
     if (haltAt == null) {
       adv.journal.book(arrivalEvents(adv.s, c, { to: dest, party: company }), { module: 'travel', cause: 'arrival' });
       adv.journal.book(travelTimeEvents(adv.s, c, minutes, ['pc', ...company]), { module: 'travel', cause: 'travel' });

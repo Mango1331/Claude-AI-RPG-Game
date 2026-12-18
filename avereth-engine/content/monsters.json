@@ -1253,6 +1253,17 @@
     "cael-03a": { "species": "white bear", "anchor": "bear", "levels": [22, 25], "group": [1, 1], "sign": "A lone set of broad pawprints crosses the snow pits." },
     "cael-14c": { "species": "storm griffin", "anchor": "raptor", "levels": [26, 29], "group": [1, 2], "sign": "Two sets of talon marks score the chalk above the surf." }
   },
+  "f2_starters": {
+    "loc.alderwatch": { "species": "cider vole", "anchor": "rat", "levels": [1, 3], "group": [1, 1], "sign": "A narrow trail runs between the press and the fallen apples." },
+    "loc.glassmere": { "species": "lantern mouse", "anchor": "rat", "levels": [1, 3], "group": [1, 1], "sign": "Small teeth have stripped the tallow from the lantern wicks." },
+    "loc.ashbridge": { "species": "mill rat", "anchor": "rat", "levels": [1, 3], "group": [1, 1], "sign": "A single burrow opens under the flour bin." }
+  },
+  "f2_habitats": {
+    "cael-03e": { "species": "noon shade", "anchor": "spirit", "levels": [22, 25], "group": [2, 3], "sign": "Two shadows turn towards the sun." },
+    "cael-12e": { "species": "reed bulwark", "anchor": "armored_beast", "levels": [26, 29], "group": [2, 3], "sign": "A row of broad shells breaks the water like stepping stones." },
+    "vale-03b": { "species": "ice quill shaman", "anchor": "goblin_shaman", "levels": [22, 25], "group": [2, 3], "sign": "Three staffs keep time under the ice shelf." },
+    "dusk-05c": { "species": "bell wraith", "anchor": "spirit", "levels": [26, 29], "group": [2, 3], "sign": "The marsh bells answer each other against the wind." }
+  },
   "outdoor": {
     "F": {
       "windows": [[1, 1], [1, 3], [4, 7], [8, 11], [12, 14]],

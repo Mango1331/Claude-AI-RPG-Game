@@ -27,3 +27,34 @@ export function fieldTechniques(o) {
             o.fangBase ?? 6, {AGI:0.5, PER:0.625}, [], 'Two precise cuts. Armor applies to each. Stop on defeat.', 2),
     ];
 }
+
+// Resolve the selected rules before indexing. A single skill definition then feeds the
+// HUD, narrator, movement validation, paid cost and every combatant using that skill.
+export function fieldProfile(skill, rules) {
+    if (!rules) return skill;
+    let {cost, attack, effects, range, effect_text, source_text} = skill;
+    if (skill.basic && attack?.uses === 'ATK' && (rules.basicCost != null || rules.basicBase != null)) {
+        cost = {...cost,amount:rules.basicCost ?? cost.amount};
+        attack = {...attack,base:attack.base+(rules.basicBase ?? 4)-4};
+        source_text = source_text.replace(/^Base Power: .*$/m,'Base Power: '+attack.base);
+    } else if (skill.id === 'warrior.guard' && (rules.guardMinor || rules.guardScale != null || rules.guardCost != null)) {
+        cost = {...cost,amount:rules.guardCost ?? cost.amount};
+        effects = effects.map(e=>({...e,coef:rules.guardScale ?? e.coef}));
+        effect_text = (rules.guardMinor ? 'Secondary' : 'Primary')+' action. Gain '+effects[0].base+
+            ' + floor(VIT × '+effects[0].coef+') DEF until the start of your next turn.';
+        source_text = source_text.replace(/Effect:[\s\S]*$/,'Effect: '+effect_text);
+    } else if (skill.id === 'rogue.evasive_step' && rules.stepPct != null) {
+        effects = effects.map(e=>e.kind === 'incoming_damage_reduction' ? {...e,pct:rules.stepPct} : e);
+        effect_text = effect_text.replace('25%',rules.stepPct+'%');
+        source_text = source_text.replace('25%',rules.stepPct+'%');
+    } else if (rules.approach === false && ['warrior.stormstep','warrior.charge'].includes(skill.id)) {
+        range = {...range,extra_band:false};
+        effects = effects.filter(e=>e.kind !== 'extra_band');
+        const text = skill.id === 'warrior.charge' ? 'Requires contact after normal movement.' :
+            effect_text.replace('Close an extra band. ', '');
+        source_text = source_text.replace(effect_text,text);
+        effect_text = text;
+    } else return skill;
+    source_text = source_text.replace(/^Cost: .*$/m,'Cost: '+cost.amount+' '+cost.resource.toUpperCase());
+    return {...skill,cost,attack,effects,range,effect_text,source_text};
+}

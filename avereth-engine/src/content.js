@@ -1,4 +1,4 @@
-import { fieldTechniques } from './field_techniques.js';
+import { fieldTechniques, fieldProfile } from './field_techniques.js';
 import { indexGear } from './gear.js';
 // Content pack loading and indexing. The pack is static knowledge (rules, classes, monsters, lore);
 // campaign state never copies it except where Core requires a locked copy (encounter Action Library).
@@ -69,7 +69,8 @@ export function indexContent(pack) {
         c.start = structuredClone(c.start);
         for (const skill of extra) c.start.rulesets[2].starter_aoe_pools[skill.class].push(skill.id);
     }
-    for (const s of [...pack.classes.skills, ...extra]) {
+    for (const source of [...pack.classes.skills, ...extra]) {
+        const s = fieldProfile(source,c.rules.fe?.combat);
         c.skills.set(s.id, s);
         const key = normText(s.name);
         if (!c.skillsByName.has(key)) c.skillsByName.set(key, []);

@@ -73,8 +73,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     const minor = controls.querySelector('#avereth-minor'), order = controls.querySelector('#avereth-order');
     const clearControls=()=>{choice={};minor.value='';direction.value='away';}; // choice.openFight (E10) goes with it
     const direction = controls.querySelector('#avereth-mobility-dir');
+    // A secondary defence may have no movement at all. Never invent direction or target for it.
+    const mobilitySkill=a=>a?.kind==='skill' && combatSlot(a,content(),state())==='minor' &&
+        skillOf(content(),a.skill,state())?.effects?.some(e=>e.kind==='reposition');
     function minorChoices() {
-        return options.filter(a=>combatSlot(a,content(),state())==='minor').flatMap(a=>a.skill
+        return options.filter(a=>combatSlot(a,content(),state())==='minor').flatMap(a=>mobilitySkill(a)
             ? ['away','closer'].map(dir=>({...a,key:a.key+':'+dir,dir,label:a.label+(dir==='away'?' · back':' · closer')})) : [a]);
     }
     function compose(s) {
@@ -84,7 +87,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const focus=Object.hasOwn(choice,'moveTarget') ? choice.moveTarget :
             m.dir==='closer' && !area && !choice.way ? s.target || choice.target : null;
         const step={kind:m.kind,id:uid(),...(m.kind==='use'?{object:m.object}:{}),...(m.skill?{skill:m.skill}:{}),
-            ...(m.kind==='move' || m.skill ? {dir:m.dir || 'away',target:focus??null,...choice.way?{direction:choice.way}:{}} : {})};
+            ...(m.kind==='move' || mobilitySkill(m) ? {dir:m.dir || 'away',target:focus??null,...choice.way?{direction:choice.way}:{}} : {})};
         return {id:s.id,kind:'phase',steps:choice.minorFirst?[step,s]:[s,step]};
     }
     function bands(s) {
@@ -449,7 +452,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             if (negotiation.released.length) statusText+=' · Already handed over '+describeTerms(negotiation.released);
         }
         controls.querySelector('#avereth-negotiation-status').textContent=statusText;
-        const mobility=a?.kind==='skill' && combatSlot(a,content(),s)==='minor';
+        const mobility=mobilitySkill(a);
         controls.querySelector('#avereth-mobility-label').hidden=!mobility;
         // G2: an attack before a fight may take its step closer as the side action wherever a target may be approached
         const allowMinor=(projected.tactical || projected.approach) && a && a.kind!=='negotiation_answer' && (s.encounter || a.kind==='attack' || a.kind==='use' && a.needsTarget) && combatSlot(a,content(),s)==='major';
@@ -461,10 +464,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // User29 P02: the step's own aim beside the area's anchor and band (three choices, each visible)
         const moveBox=controls.querySelector('#avereth-move-target-label'),moveSel=controls.querySelector('#avereth-move-target');
         const minorMove=minorChoices().find(m=>m.key===minor.value);
-        const moving=minorMove?.kind==='move' || minorMove?.skill;
+        const moving=minorMove?.kind==='move' || mobilitySkill(minorMove);
         const way=controls.querySelector('#avereth-way');
         way.value=choice.way || '';
-        controls.querySelector('#avereth-way-label').hidden=!(s.encounter?.line && (moving || a?.optionalTarget || a?.kind==='skill' && combatSlot(a,content(),s)==='minor'));
+        controls.querySelector('#avereth-way-label').hidden=!(s.encounter?.line && (moving || a?.optionalTarget || mobility));
         moveBox.hidden=!moving;
         if(!moveBox.hidden){
             moveSel.replaceChildren(new Option('(all visible enemies)',''),...targets.filter(t=>t.hostile || t.quarry).map(t=>new Option(t.label+(t.band?' · '+t.band:''),t.id)));
@@ -584,7 +587,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }
         if(kind==='negotiation_answer')selection.accept=a.accept;
         if(kind==='attack')selection.approach=false;
-        if(kind==='skill' && combatSlot(a,content(),state())==='minor') {
+        if(mobilitySkill(a)) {
             selection.dir=direction.value;
             if(choice.way)selection.direction=choice.way;
             if(choice.target)selection.target=choice.target;

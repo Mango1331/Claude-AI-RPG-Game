@@ -1,3 +1,4 @@
+import { feSkillCrit } from './combat.js';
 import { questVisible, starterPool } from './content.js';
 import { questNotes, huntTermsText } from './v4/guild.js';
 // System commands (System #1-#10) answered by the engine from state + content: zero LLM calls, zero story time,
@@ -209,7 +210,11 @@ export function skillDetails(state, content, arg) {
     if (sk.range) lines.push(`Range: ${sk.range.band}${sk.range.extra_band ? ' (EXTRA-BAND movement: may move one additional band and must end ENGAGED)' : ''}${sk.range.area ? ` | Area: ${sk.range.area}` : ''}`);
     if (sk.attack) {
         lines.push(`Base Power ${sk.attack.base} | Scaling ${sk.attack.scaling.map((t) => `${t.stat} ×${t.text ?? t.coef}`).join(' + ')} | Uses ${sk.attack.share === 1 ? '' : `${sk.attack.share * 100}% of `}${sk.attack.uses} | ${sk.attack.damage_type}`);
-        lines.push(`A legal attack always lands (no Hit or Crit roll; only a true Ambush Opening Action crits ×${content.rules.crit.multiplier})${sk.attack.ignores_partial_cover ? ' | ignores Partial Cover' : ''}${sk.strikes > 1 ? ` | ${sk.strikes} strikes (separate damage each)` : ''}`);
+        const roll = content.rules.fe && feSkillCrit(state, content, sk);
+        const info = content.rules.fe
+            ? ` · ${roll ? Math.round(100 * roll.chance) + '% crit ×' + roll.mult + ' per strike now' : 'no regular crit now'} · true ambush ×${content.rules.crit.multiplier} guaranteed`
+            : ` (no Hit or Crit roll; only a true Ambush Opening Action crits ×${content.rules.crit.multiplier})`;
+        lines.push(`A legal attack always lands${info}${sk.attack.ignores_partial_cover ? ' | ignores Partial Cover' : ''}${sk.strikes > 1 ? ` | ${sk.strikes} strikes (separate damage each)` : ''}`);
         lines.push(`Current Raw Power: ${rawPowerText(sk, effectiveStats(s, content), dv)}${prof.power !== 1 ? ` (×${prof.power} Proficiency on Modified Power)` : ''}`);
     }
     if (sk.effect_text && !/^none\.?$/i.test(sk.effect_text)) lines.push(`Effect: ${sk.effect_text}`);

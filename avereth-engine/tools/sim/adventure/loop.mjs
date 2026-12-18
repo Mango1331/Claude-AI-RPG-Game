@@ -123,6 +123,19 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     effort: { attempts: 0, deaths: 0, reloads: 0, lost_inputs: 0, lost_by: {}, lost_minutes: 0, discarded: { purchases: 0, sales: 0, lodging: 0 }, min_gold_seen: adv.pc.gold },
     memory: { quest: {}, species: {} }, avoided: 0, abandoned: 0, failed: 0, encounters: [], at_e: null, first_death: null,
     assumptions: new Set(['lab-market', 'lab-lodging', 'town-walk', 'hall-walk', 'hunt-groups', 'inputs-count', ...(market.master ? ['lab-market-master'] : []), ...(fixedOf(encounter) ? [`hunt-fixed-${fixedOf(encounter)}`] : []), ...(kinds.some((k) => k !== 'hunt') ? ['field-tries'] : [])]) };
+  // The trade/contract inputs are counted when the commands resolve, but travel and
+  // combat inputs are posted in bulk at the end of a journey. Observe their original
+  // steps without touching any counter. Lost effort survives each journal restore.
+  const level_effort = {};
+  let reached = adv.pc.level, steps = (adv.counters['inputs.fight'] || 0) + (adv.counters['inputs.travel'] || 0);
+  adv.effortStep = (n = 0) => {
+    steps += n;
+    while (reached < adv.pc.level) {
+      const by = inputsBy(adv);
+      level_effort[++reached] = { inputs:inputsOf(adv) - by.travel - by.fight + steps,
+        lost_inputs:run.lost_inputs, lost_minutes:run.effort.lost_minutes };
+    }
+  };
   const after = (step) => { const v = check(adv, step, { gold0 }); if (v.length) run.violations.push(...v.slice(0, 5)); };
   let since = adv.journal.raw.length, idle = 0, active = null;
 
@@ -142,6 +155,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     town(adv, model, S, run, market);
     run.min_gold = Math.min(run.min_gold, adv.pc.gold);
     run.effort.min_gold_seen = Math.min(run.effort.min_gold_seen, adv.pc.gold);
+    adv.effortStep();
     after('purchase');
     // contract: the one he still holds, else today's board
     enterHall(adv);
@@ -233,6 +247,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
       for (const [k, v] of Object.entries(inputsBy(adv))) if (v - by0[k]) run.effort.lost_by[k] = (run.effort.lost_by[k] || 0) + v - by0[k];
       run.effort.lost_minutes += adv.minute - minute;
       adv.journal.restore(snap, `death in contract ${row.n}`);
+      reached = adv.pc.level;
       const lost = rewindRun(run, mark);
       for (const k of ['purchases', 'sales', 'lodging']) run.effort.discarded[k] += lost[k];
       active = active && adv.s.quests[active.id]?.status === 'active' ? active : null;
@@ -263,6 +278,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
         // personal net (his purse, his Quest XP) and the group's gross payout apart (ASL-03)
         if (r.status === 'resolved') { pay = adv.pc.gold - g; xp = (adv.journal.totals().xp?.quest || 0) - x0; gross = grossGold(adv, k0); active = null; } else run.refused.push({ what: q.title, reason: r.line?.slice(0, 160) });
       } else if (++active.tries > retries) { abandon(adv, q); run.abandoned++; active = null; }
+      adv.effortStep();
       const p = promote(adv);
       if (p.promoted) run.promotions.push({ rank: p.rank, level: adv.pc.level, contract: row.n, minute: adv.minute - minute0 });
       leaveHall(adv);
@@ -273,6 +289,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
       const rew = payContract(adv, lab, `contract.${row.id}`);
       Object.assign(row, { done: null, pay: adv.pc.gold - g, quest_xp: (adv.journal.totals().xp?.quest || 0) - x0, pay_gross: rew.pay_gold, xp_gross: rew.xp });
     } else Object.assign(row, { done: null, pay: 0, quest_xp: 0 });
+    adv.effortStep();
     after('reward');
     // advancement: points, offers and answers at a safe turn
     const d = develop(adv, B, Math.min(since, adv.journal.raw.length));
@@ -287,6 +304,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     run.min_gold = Math.min(run.min_gold, adv.pc.gold);
   }
   if (!run.ended) run.ended = 'contracts';
+  delete adv.effortStep;
   const t = adv.journal.totals();
   adv.journal.observer = null;
   return {
@@ -295,7 +313,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     gold_by: t.gold, xp_by: t.xp, minutes_by: t.minutes, lost_inputs: run.lost_inputs, deaths: run.deaths, reloads: run.reloads,
     effort: run.effort, memory: run.memory, avoided: run.avoided, abandoned: run.abandoned, failed: run.failed, encounters: run.encounters, at_e: run.at_e, first_death: run.first_death,
     contracts: run.contracts, board: boardOut(run.board), idle_days: run.idle_days, idle_minutes: run.idle_minutes, fallbacks: run.fallbacks, promotions: run.promotions, registration: run.registration,
-    purchases: run.purchases, sales: run.sales, developments: run.developments, level_at: run.level_at, refused: run.refused, unmet: run.unmet, lodging: run.lodging,
+    purchases: run.purchases, sales: run.sales, developments: run.developments, level_at: run.level_at, level_effort, refused: run.refused, unmet: run.unmet, lodging: run.lodging,
     class: adv.pc.evolution ? { name: adv.pc.evolution.name, direction: adv.pc.evolution.direction } : null, violations: run.violations, assumptions: [...run.assumptions],
   };
 }

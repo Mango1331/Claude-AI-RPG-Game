@@ -147,7 +147,7 @@ export function heuristic({ risk, verify = false, turnAware = false } = {}) {
  *    fleeAt + 0.35 of his HP (balanced: half), since a held flight may take more than one roll
  * Weights are provisional and stated with the profile.
  */
-export function tactical({ risk } = {}) {
+export function tactical({ risk, mobile = false } = {}) {
   let last = null;
   const fleeAt = risk.fleeAt ?? 0.15, potionAt = risk.potionAt ?? 0.3, raceAt = Math.min(0.65, fleeAt + 0.35);
   return (v, api) => {
@@ -288,6 +288,13 @@ export function tactical({ risk } = {}) {
       const both = pair(mainAct, { kind: 'skill', skill: guardBy.k.id });
       if (both) return choose(both, `${area ? 'area' : 'threat'} + defence`);
     }
+    if (mobile && mainAct && striking.length) {
+      const dodge = v.skills.find(k => k.slot === 'minor' && k.defensive && k.reposition && k.guard && affordable(v, k));
+      if (dodge) {
+        const both = pair(mainAct, { kind:'skill', skill:dodge.id, dir:'away' });
+        if (both) return choose(both, 'strike and evade');
+      }
+    }
     if (area) return choose(area, 'area');
     if (tMain) return choose(best(tMain.f).act, 'threat');
     // 8. nothing reaches: step closer, with a defence in the same Turn when he has one
@@ -312,7 +319,7 @@ export function tactical({ risk } = {}) {
 export function policyOf(profile, { seed = 1 } = {}) {
   const t = profile.tactics;
   if (t.policy === 'novice') return novice({ epsilon: t.epsilon ?? 0.15, potionAt: profile.risk.potionAt ?? 0.2, seed });
-  if (t.policy === 'tactical') return tactical({ risk: profile.risk });
+  if (t.policy === 'tactical') return tactical({ risk: profile.risk, mobile:t.mobile });
   if (t.policy === 'heuristic') return heuristic({ risk: profile.risk, verify: !!t.verify && t.info === 'L2', turnAware: !!t.turn_aware });
   throw Error(`unknown policy ${t.policy}`);
 }

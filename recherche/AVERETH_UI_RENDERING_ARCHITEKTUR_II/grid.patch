@@ -1,0 +1,53 @@
+diff --git a/avereth-engine/src/ui/stage/world/city.js b/avereth-engine/src/ui/stage/world/city.js
+index bb1388381..31dbb1c42 100644
+--- a/avereth-engine/src/ui/stage/world/city.js
++++ b/avereth-engine/src/ui/stage/world/city.js
+@@ -31,7 +31,12 @@ export function citySheets(printed) {
+         const placed = pinned.get(pin.up);
+         let best=-Infinity;
+         for (const {p,margin} of grids.get(pin.up)) {
+-            const score = Math.min(margin*1.6,...placed.map(q=>dist(p,q)));
++            // Each neighbour can only lower this candidate's score.
++            // Keep the original order and strict tie break, without
++            // allocating a list of distances for every grid point.
++            let score = margin*1.6;
++            for (let i=0; i<placed.length && score>best; i++)
++                score = Math.min(score,dist(p,placed[i]));
+             if (score>best) { best=score; pin.p=p; }
+         }
+         placed.push(pin.p);
+@@ -44,18 +49,26 @@ function slots(o) {
+     const [l,t,w,h]=o.box||[190,160,1120,780];
+     const points=o.d?.match(/-?[\d.]+,-?[\d.]+/g).map(s=>s.split(',').map(Number))
+         || [[l,t],[l+w,t],[l+w,t+h],[l,t+h]];
++    const edges=[];
++    for (let a=0,b=points.length-1;a<points.length;b=a++) {
++        const [u,v]=points[a], dx=points[b][0]-u, dy=points[b][1]-v;
++        if (dx||dy) edges.push({u,v,endY:points[b][1],dx,dy,length2:dx*dx+dy*dy});
++    }
+     const cells=[];
+     for (let i=1;i<16;i++) for (let j=1;j<16;j++) {
+         const x=l+i*w/16, y=t+j*h/16;
+-        let inside=false,margin=Infinity;
+-        for (let a=0,b=points.length-1;a<points.length;b=a++) {
+-            const [u,v]=points[a], dx=points[b][0]-u, dy=points[b][1]-v;
+-            if (!dx&&!dy) continue;
+-            if ((v>y)!==(points[b][1]>y) && x<u+(y-v)*dx/dy) inside=!inside;
+-            const f=Math.max(0,Math.min(1,((x-u)*dx+(y-v)*dy)/(dx*dx+dy*dy)));
+-            margin=Math.min(margin,Math.hypot(x-u-f*dx,y-v-f*dy));
++        let inside=false;
++        for (const {u,v,endY,dx,dy} of edges)
++            if ((v>y)!==(endY>y) && x<u+(y-v)*dx/dy) inside=!inside;
++        if (!inside) continue;
++        // Only the nearest edge contributes to clearance.
++        let min=Infinity, mx=0, my=0;
++        for (const {u,v,dx,dy,length2} of edges) {
++            const f=Math.max(0,Math.min(1,((x-u)*dx+(y-v)*dy)/length2));
++            const rx=x-u-f*dx, ry=y-v-f*dy, d=rx*rx+ry*ry;
++            if (d<min) { min=d; mx=rx; my=ry; }
+         }
+-        if (inside) cells.push({p:[x,y],margin});
++        cells.push({p:[x,y],margin:Math.hypot(mx,my)});
+     }
+     return cells;
+ }

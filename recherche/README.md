@@ -50,6 +50,8 @@ Logischer Index ohne Verschieben: Die Ordner bleiben an ihrem Ort. Den Umsetzung
 
 ## Karten, Spielbühne und visuelle Entwicklung
 
+- **Rendering II · Experiment auf .311** · [Szenenwechsel, Vergleichsaufnahmen und Integrationsplan](AVERETH_UI_RENDERING_ARCHITEKTUR_II/README.md)
+
 [Medien- und Sichtungsindex](MEDIENINDEX.md) · Galerien, Animationen, Karten, lokale HTML-Proben und historische ST-Pakete. **Ein zentraler Einstieg, keine zweite Kopie der Medien.** Alle Originalpfade bleiben erhalten.
 
 ## Abgeschlossene Architekturarbeiten und letzte Teststände

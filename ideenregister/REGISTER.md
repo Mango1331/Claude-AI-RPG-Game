@@ -7599,3 +7599,12 @@
 - **Inhalt/Grund:** Ab .312 genügen gewöhnliche Gegner und mechanisch geklärte HUD-Schritte in adaptive für die lokale Darstellung. Soziale Wendungen und besondere Gegner bleiben erzählbar. Optionale Kommentare blockieren die Anzeige und die Buchung nicht. Zuschauer bleiben direkt erreichbar, unabhängig von der gezeichneten Besetzung. Neue Gildentexte erklären die vorhandene Mechanik. Modernes Englisch für die Spieleroberfläche. Balance, weiterer Artenausbau und Performanceforschung bleiben getrennt.
 - **Siehe:** [ENT-499](#ent-499), [ENT-500](#ent-500), [ENT-502](#ent-502), [ENT-420](#ent-420)
 - **Belege:** [Feinschliff U36 und Abnahme .312](../recherche/AVERETH_FEINSCHLIFF_U36/README.md) · [User36](../testrun_10b/user-20261218-083104-311/REVIEW.md) · [Build .312 auf A0](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c8a04e5536e4bbc08d26bde295ded6490f4ef2ce)
+
+<a name="ent-518"></a>
+
+### ENT-518 · Rendering II für wiederholte Szenenwechsel auf A0 übernehmen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer nach bestätigter positiver GPT-Gegenreview · **Gültigkeit:** gilt · **Seit:** 18.12.2026
+- **Inhalt/Grund:** Ab .313 werden die Leerlaufspuren der Gelenkfiguren als unabhängige Kopien einer vorbereiteten Vorlage gestartet. Die Bühne liest die Kamera vor dem Layoutwechsel und hält höchstens vier Paketbilder mit zusammen sieben Megapixeln bereit. Der Feinschliff aus .312 bleibt erhalten. Die Messwerkzeuge bleiben im Experiment.
+- **Siehe:** [ENT-509](#ent-509), [ENT-517](#ent-517)
+- **Belege:** [Rendering II · Untersuchung und Integration](../recherche/AVERETH_UI_RENDERING_ARCHITEKTUR_II/README.md) · [Build .313 auf A0](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6a0d35d2b705cb8bf64d32e1dd5a9a073b46c2f9)

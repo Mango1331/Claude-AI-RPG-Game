@@ -4,6 +4,8 @@
 
 ## Stand 18.12.2026
 
+**A0 .313 · [Rendering II](recherche/AVERETH_UI_RENDERING_ARCHITEKTUR_II/README.md#integration) · [`6a0d35d2b`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6a0d35d2b705cb8bf64d32e1dd5a9a073b46c2f9)**. Nach vom Nutzer bestätigter positiver GPT-Gegenreview auf .312 übernommen (ENT-518). Optimierte Gelenkspuren, Kamera- und Kulissenwechsel für U36-12. Release 1.076/1.076 in 161 Dateien, isolierte ST-Kampagne 80/80. Spielregeln, Kampagnen und Modellverträge unverändert. Persönliche Installation unberührt.
+
 **A0 .312 · [Feinschliff nach User36](recherche/AVERETH_FEINSCHLIFF_U36/README.md) · [`c8a04e55`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c8a04e5536e4bbc08d26bde295ded6490f4ef2ce)**. Englische Oberfläche, klarere Aufträge, lokale Routinekämpfe und Annäherungen, Rollenmarkerschutz, getrennte Kampfbesetzung, Reise und Zivilfiguren. Release 1.075/1.075, isolierte ST-Kampagne 80/80. Keine Änderungen an Preisen, Wachstum oder Regeneration. Persönlicher Usertest und unabhängiger Gegenreview offen.
 
 **A0 .311 · [Integration und Abnahme](recherche/AVERETH_TESTARCHITEKTUR_2/06_INTEGRATION_311.md) · [`5beeb9e7`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/5beeb9e77a235e91e4f35de2025a620cbb541d66)**. Korrekturen aus den Naturtests nach [GPT-GO](testrun_10b/openrouter-20261218-naturtest-307k/GPT_GEGENREVIEW.md):
@@ -41,9 +43,9 @@ Release nach Testarchitektur 2.0 bestanden mit 1.041/1.043, ausschließlich die 
 | Zweck | Stand |
 |---|---|
 | Dokumentation und Originale | `main`. Produktcode liegt nur auf Branches. |
-| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .312 `c8a04e55` |
-| Aktive Verträge | Engine `4.3.0-c.6.6.312` (`CONTRACT_SINCE` .305) · Planner `plan-c2.0-book` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.3-atlas` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
-| Experimentreferenzen (nicht mergen) | Naturtest-Korrekturen `ce45d067` (in .311) · Nachtfalter `31e058153` (in .308) · Rendering `aee56611a` (in .307) · Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `68210881` (Plan, Labor `0d3af7fb`) · Kontext `c1a49aee` |
+| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .313 `6a0d35d2b` |
+| Aktive Verträge | Engine `4.3.0-c.6.6.313` (`CONTRACT_SINCE` .305) · Planner `plan-c2.0-book` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.3-atlas` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
+| Experimentreferenzen (nicht mergen) | Rendering II `3a50320fc` (Produktteil in .313) · Naturtest-Korrekturen `ce45d067` (in .311) · Nachtfalter `31e058153` (in .308) · Rendering `aee56611a` (in .307) · Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `68210881` (Plan, Labor `0d3af7fb`) · Kontext `c1a49aee` |
 
 Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekannt.
 
@@ -68,7 +70,7 @@ Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekan
 
 ## Letzter persönlicher Usertest
 
-[User36](testrun_10b/user-20261218-083104-311/REVIEW.md) · .311, Glassmere/Warrior bis M138, Stufe 14/F, drei Aufträge/6 Siege/759 Gold, PC-Tod gegen drei Ice Rams. [Manifest und fünf Feedbackdateien](testrun_10b/user-20261218-083104-311/MANIFEST.md). Ruckeln bei jedem Szenenwechsel laut Nutzer; unnötige Vollnarration einfacher Banditen/Positionsaktionen, Rollenmarker-Leckage mit geschützter Mechanik, Questtexte und einheitliches modernes Englisch, Kampfbesetzung ohne neutrale Zuschauer als vollwertige Figuren. Fangquest korrekt, 525 Gold/2.700 XP für eine leichte Probe als Balancebefund, PULSE 167+293=460 min korrekt; HP regenerieren auf Reisen derzeit nicht. U36-01 bis 28. [Gebündelter Patch .312](recherche/AVERETH_FEINSCHLIFF_U36/README.md) auf A0 umgesetzt. Szenenwechsel separat in [Rendering II](recherche/AVERETH_UI_RENDERING_ARCHITEKTUR_II/README.md). Balancing über gemeinsame Simulation. Persönlicher Test belegt Build .311, nicht exakten lokalen Installationscommit.
+[User36](testrun_10b/user-20261218-083104-311/REVIEW.md) · .311, Glassmere/Warrior bis M138, Stufe 14/F, drei Aufträge/6 Siege/759 Gold, PC-Tod gegen drei Ice Rams. [Manifest und fünf Feedbackdateien](testrun_10b/user-20261218-083104-311/MANIFEST.md). Ruckeln bei jedem Szenenwechsel laut Nutzer; unnötige Vollnarration einfacher Banditen/Positionsaktionen, Rollenmarker-Leckage mit geschützter Mechanik, Questtexte und einheitliches modernes Englisch, Kampfbesetzung ohne neutrale Zuschauer als vollwertige Figuren. Fangquest korrekt, 525 Gold/2.700 XP für eine leichte Probe als Balancebefund, PULSE 167+293=460 min korrekt; HP regenerieren auf Reisen derzeit nicht. U36-01 bis 28. [Gebündelter Patch .312](recherche/AVERETH_FEINSCHLIFF_U36/README.md) auf A0 umgesetzt. Szenenwechsel ab .313 mit [Rendering II](recherche/AVERETH_UI_RENDERING_ARCHITEKTUR_II/README.md). Balancing über gemeinsame Simulation. Persönlicher Test belegt Build .311, nicht exakten lokalen Installationscommit.
 
 Vorheriger persönlicher Test: [User35](testrun_10b/user-20261217-141700-305/REVIEW.md) · .305, Ashbridge/Mage bis M66 · [Manifest](testrun_10b/user-20261217-141700-305/MANIFEST.md). Keine Änderung am F-/E-Balancing und keine zusätzliche Dungeonwarnung. Short Commentary außerhalb von Kämpfen (U35-10) bleibt eine Idee. Separat archiviert ist der [Naturtest .305](testrun_10b/openrouter-20261217-naturtest-305/ABSCHLUSSBERICHT.md). Der [Naturtest .307k](testrun_10b/openrouter-20261218-naturtest-307k/ABSCHLUSSBERICHT.md) bestätigte G1/G2/G4. Seine Restbefunde N3–N10 bleiben beobachtet, die Bootsüberfahrt folgt mit den Verkehrsmitteln. [Frühere Tests](testrun_10b/README.md).
 

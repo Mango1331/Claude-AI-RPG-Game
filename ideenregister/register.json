@@ -31674,6 +31674,32 @@
      "https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c8a04e5536e4bbc08d26bde295ded6490f4ef2ce"
     ]
    ]
+  },
+  {
+   "id": "ENT-518",
+   "titel": "Rendering II für wiederholte Szenenwechsel auf A0 übernehmen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer nach bestätigter positiver GPT-Gegenreview",
+   "gueltig": "gilt",
+   "grund": "Ab .313 werden die Leerlaufspuren der Gelenkfiguren als unabhängige Kopien einer vorbereiteten Vorlage gestartet. Die Bühne liest die Kamera vor dem Layoutwechsel und hält höchstens vier Paketbilder mit zusammen sieben Megapixeln bereit. Der Feinschliff aus .312 bleibt erhalten. Die Messwerkzeuge bleiben im Experiment.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "18.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-509",
+    "ENT-517"
+   ],
+   "belege": [
+    [
+     "Rendering II · Untersuchung und Integration",
+     "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR_II/README.md"
+    ],
+    [
+     "Build .313 auf A0",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6a0d35d2b705cb8bf64d32e1dd5a9a073b46c2f9"
+    ]
+   ]
   }
  ]
 }

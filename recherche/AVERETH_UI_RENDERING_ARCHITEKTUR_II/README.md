@@ -2,9 +2,17 @@
 
 **U36-12** · [Review und nachträgliche Präzisierung](../../testrun_10b/user-20261218-083104-311/REVIEW.md) · [Vorarbeiten .307](../AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md)
 
-**Ergebnis für die Gegenreview** · [Experiment 3a50320fc](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/3a50320fcab896918042c5e4ac0442f91971e7d1) · [Produktänderung und Tests](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/60d2dc078f74cea59fce09c346a720028bf06c25) · [Abschluss und Fachplan](#abschluss)
+<a id="integration"></a>
 
-Bei wiederholten Wechseln sinkt die Aufbaudauer im Median von 26,3 auf 17,5 ms. Die längste gemessene Framepause fällt von 90,8 auf 56,6 ms. Vor allem der Kampfeinstieg profitiert. Kurze Pausen bleiben, insbesondere bei Gruppenreisen. Kein Produktrelease, keine Änderung der Installation.
+**Integration auf A0 .313** · [Produktcommit `6a0d35d2b`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6a0d35d2b705cb8bf64d32e1dd5a9a073b46c2f9) auf .312 `c8a04e553` · ENT-518
+
+Der Nutzer bestätigte die positive GPT-Gegenreview ohne weitere Auflagen und beauftragte den Push. Der Produktteil aus `60d2dc078` und beide Teständerungen wurden übernommen. Der zwischenzeitliche U36-Feinschliff berührte alle vier Bühnenmodule. Der Vergleich der hinzugefügten und entfernten Zeilen mit dem Experiment ergab keine Abweichungen. Die Laborwerkzeuge bleiben im Experiment. Der untenstehende Fachplan dokumentiert den damaligen Stand.
+
+**Abnahme auf .313** · [Release und isolierter Hosttest](abnahme-313.json) am unveränderten Commit. `npm run test:release` bestand in 138,8 s mit 1.076/1.076 Tests aus 161 Dateien ohne Ausnahmen oder übersprungene Tests. `npm run smoke:st:isolated` bestand mit 80/80 Prüfungen und null Seitenfehlern in 177 s unter SillyTavern 1.19.1 und Chromium 156 mit lokalem Mockanbieter. Die folgenden Performancewerte stammen aus dem Versuch auf .311. Für .313 wurden keine neuen Leistungswerte erhoben. Die persönliche Installation blieb unverändert. Für den Wechsel von .312 den Erweiterungsordner ersetzen und SillyTavern neu laden. Karte, Preset, Lorebook und Spielstände bleiben bestehen.
+
+**Forschungsstand** · [Experiment 3a50320fc](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/3a50320fcab896918042c5e4ac0442f91971e7d1) · [Produktänderung und Tests](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/60d2dc078f74cea59fce09c346a720028bf06c25) · [Abschluss und Fachplan](#abschluss)
+
+Bei wiederholten Wechseln sinkt die Aufbaudauer im Median von 26,3 auf 17,5 ms. Die längste gemessene Framepause fällt von 90,8 auf 56,6 ms. Vor allem der Kampfeinstieg profitiert. Kurze Pausen bleiben, insbesondere bei Gruppenreisen.
 
 ## 1 · Reproduktion auf A0 .311
 

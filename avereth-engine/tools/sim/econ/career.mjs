@@ -237,6 +237,7 @@ export function job(adv, model, offer, home, opts = {}) {
     // the journey's lab assumptions (PULSE II's group in full, every danger fought, ...) are the run's too
     for (const a of r.assumptions || []) if (!out.assumptions.includes(a)) out.assumptions.push(a);
     adv.count('inputs.travel', r.stretches?.length + r.halts?.length || 0);
+    out.avoided = (out.avoided || 0) + r.halts.filter((h) => h.avoided).length;
     for (const h of r.halts) if (h.fight) { out.fights.push({ where: 'road', ...h.fight, ...(h.encounter ? { pulse: { land: h.encounter.land, family: h.encounter.family, anonymous: !!h.encounter.group?.anonymous, match: !!h.match?.ok } } : {}) }); adv.count('inputs.fight', h.fight.decisions || 0); }
     return r;
   };

@@ -1,0 +1,124 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "tactics.fight",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "cd286d4b5c55bb4a9d8d18bc17d88e2b37623370",
+ "source_sha256": "38c55ea197336e34b23a9405dff8cfd4adbb07b0ca55a310770ff79f82c1f1e7",
+ "tool_sha256": "97be99af0a4189cd38d9e9cdc4e57f09ea6c0c71bbe82b1df5ada48918da7df6",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing II · bridge (BAL-I-01/02): the old player (heuristic, round I) against the corrected one (tactical) on the unchanged product, same seeds. Cells of the round I core matrix plus the warrior's superior-spirit case and an ogre; aoe and single kit; one potion; foe opens at MEDIUM.",
+  "task": "tactics.fight",
+  "reps": 40,
+  "pair_ignore": [
+   "profile_overrides",
+   "foe",
+   "npc",
+   "count",
+   "gap"
+  ],
+  "defaults": {
+   "profile": "natürlich",
+   "stats": "balanced",
+   "potions": {
+    "hp": 1
+   },
+   "band": "MEDIUM",
+   "opening": "foe",
+   "gap": 0,
+   "path": "play",
+   "trace": "none"
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ],
+   "level": [
+    3,
+    8,
+    12,
+    16
+   ],
+   "kit": [
+    "aoe",
+    "single"
+   ],
+   "profile_overrides": [
+    {
+     "tactics": {
+      "policy": "heuristic"
+     }
+    },
+    {
+     "tactics": {
+      "policy": "tactical"
+     }
+    }
+   ]
+  },
+  "cases": [
+   {
+    "id": "wolf4",
+    "foe": "wolf",
+    "count": 4
+   },
+   {
+    "id": "goblin2",
+    "foe": "goblin",
+    "count": 2
+   },
+   {
+    "id": "goblin3",
+    "foe": "goblin",
+    "count": 3
+   },
+   {
+    "id": "spirit1+5",
+    "foe": "spirit",
+    "count": 1,
+    "gap": 5
+   },
+   {
+    "id": "spirit2",
+    "foe": "spirit",
+    "count": 2
+   },
+   {
+    "id": "bandit1",
+    "npc": "bandit",
+    "count": 1
+   },
+   {
+    "id": "bandit2",
+    "npc": "bandit",
+    "count": 2
+   },
+   {
+    "id": "ogre1",
+    "foe": "ogre",
+    "count": 1
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  }
+ ],
+ "cases": 384,
+ "reps": 40
+}

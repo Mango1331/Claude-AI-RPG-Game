@@ -1,0 +1,17 @@
+{
+  "_note": "Balancing II · Etappe 1 (BAL-I-02/03/04): F→E careers from level 1 at Glassmere on .314 with the corrected recording (his level at acceptance and attempt start, offered windows) and the corrected player. Bridge: old heuristic vs tactical policy; danger_choice fight (every PULSE danger fought: stress assumption, as round I) vs judge (a group PULSE shows as of a higher rank is avoided); hunts only vs hunt+catch+drive (small probe of the field families). Same seeds across policy, choice and kinds.",
+  "task": "adventure.run",
+  "reps": 24,
+  "pair_ignore": ["profile_overrides", "danger_choice", "kinds", "death_policy"],
+  "defaults": { "level": 1, "potions": { "hp": 1 }, "max_contracts": 40, "stop_level": 15, "strategy": "sofortkaeufer" },
+  "grid": {
+    "cls": ["warrior", "mage", "rogue"],
+    "death_policy": ["reload", "end"],
+    "profile_overrides": [{ "tactics": { "policy": "heuristic" } }, { "tactics": { "policy": "tactical" } }],
+    "danger_choice": ["fight", "judge"]
+  },
+  "cases": [
+    { "id": "hunt", "kinds": ["hunt"] },
+    { "id": "field", "kinds": ["hunt", "catch", "drive"] }
+  ]
+}

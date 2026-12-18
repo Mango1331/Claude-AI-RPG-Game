@@ -34,18 +34,28 @@ export const startClassIds = (c) => startClasses(c, 2).map((k) => k.id);
 
 /** Spend all of Alaric's free points by weights (progression.js assignStat, the player's #assign). Returns the events.
  * Companions get theirs from the engine at their level-up (awardXp, template priority). */
-export function spendPoints(s, c, weights) {
+export function spendPoints(s, c, weights, shift = null) {
   const sh = s.entities.pc.sheet, free = sh.free_points || 0, events = [];
   if (!free) return events;
   const w = Object.entries(weights), total = w.reduce((a, [, x]) => a + x, 0);
   if (!w.length || w.some(([, x]) => !Number.isFinite(x) || x <= 0)) throw Error('positive stat weights required');
+  // the points per stat by the weights (the last one takes the rest), then a budget-equal shift (BAL-I-05: n points
+  // moved from one stat to another, the sum unchanged)
+  const n = {};
   let left = free;
-  for (const [i, [stat, x]] of w.entries()) {
-    const n = i === w.length - 1 ? left : Math.floor((free * x) / total);
-    if (!n) continue;
-    const r = assignStat(sh, stat, n, c);
+  for (const [i, [stat, x]] of w.entries()) { n[stat] = i === w.length - 1 ? left : Math.floor((free * x) / total); left -= n[stat]; }
+  if (shift) {
+    const sum = Object.values(shift).reduce((a, b) => a + b, 0);
+    if (sum !== 0) throw Error(`a stat shift keeps the budget: ${JSON.stringify(shift)} sums to ${sum}`);
+    for (const [stat, d] of Object.entries(shift)) n[stat] = (n[stat] || 0) + d;
+    const neg = Object.entries(n).find(([, x]) => x < 0);
+    if (neg) throw Error(`stat shift takes more ${neg[0]} than the build spends`);
+  }
+  for (const [stat, k] of Object.entries(n)) {
+    if (!k) continue;
+    const r = assignStat(sh, stat, k, c);
     if (r.errors) throw Error(r.errors.join(';'));
-    book(s, r.events); events.push(...r.events); left -= n;
+    book(s, r.events); events.push(...r.events);
   }
   return events;
 }
@@ -144,7 +154,8 @@ export function createCharacter(c, spec, seed) {
     setup.push(`level ${level} by synthetic XP`);
   }
   const sh = s.entities.pc.sheet;
-  spendPoints(s, c, weightsOf(c, cls, stats));
+  spendPoints(s, c, weightsOf(c, cls, stats), spec.shift || null);
+  if (spec.shift) setup.push(`stat shift ${JSON.stringify(spec.shift)}`);
   if (evolution) {
     if (level < 15) throw Error('class evolution needs rank E');
     if (evolution.quality === 'rare') { book(s, [{ t: 'career.recorded', d: { source: 'sim:synthetic', feats: [{ key: 'sim:giant', kind: 'giant', context: 'sim:synthetic', facts: { gap: 5 } }] } }]); setup.push('rare evolution by a synthetic feat'); }
@@ -180,7 +191,7 @@ export function addCompanion(s, c, a, i, seed) {
 }
 
 /** The adventurer keys of a case (flat, so grids work), as every task builds him: createCharacter's spec. */
-export const SPEC_KEYS = ['cls', 'level', 'kit', 'stats', 'gear', 'potions', 'companions', 'evolution', 'prof'];
+export const SPEC_KEYS = ['cls', 'level', 'kit', 'stats', 'shift', 'gear', 'potions', 'companions', 'evolution', 'prof'];
 export const specOf = (cs) => Object.fromEntries(SPEC_KEYS.filter((k) => cs[k] !== undefined).map((k) => [k, cs[k]]));
 
 /** What a result row says about the character (the shared keys: class, level, rank). */

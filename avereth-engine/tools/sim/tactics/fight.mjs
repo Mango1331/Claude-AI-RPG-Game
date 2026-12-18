@@ -63,6 +63,13 @@ function fallbacks(v) {
  * Core path results do not change the adventurer: the whole fight, the foes' spawn and the counters included, runs on a
  * shadow of him (core/adventurer.mjs shadowAdventurer, ASL-05); play path results are booked in his journal.
  */
+const foesBefore = (records) => {
+  const r = records.some((x) => Number(x.round) === 2) ? 2 : 1, actors = [];
+  for (const x of records) if (Number(x.round) === r && x.actor && !actors.includes(x.actor)) actors.push(x.actor);
+  const k = actors.indexOf('pc');
+  return k < 0 ? null : k;
+};
+
 export function fight(real, situation, { path = 'play', policy = null, behaviour = null, maxSteps = 150, trace = 'sample', keepRecords = false } = {}) {
   const adv = path === 'core' ? shadowAdventurer(real) : real;
   const c = adv.c, info = adv.profile.tactics.info;
@@ -75,7 +82,7 @@ export function fight(real, situation, { path = 'play', policy = null, behaviour
   const decide = policy || policyOf(adv.profile, { seed: seedOf(adv.seed, tag) });
   const sess = path === 'play' ? playSession(adv, ids, { info }) : coreSession(adv.s, c, ids, { info });
   const before0 = prefightPreview(adv, ids);
-  const api = { preview: (id) => (sess.enc ? sess.preview(id) : before0(id)), verify: info === 'L2' ? verifier(sess, adv) : () => 0 };
+  const api = { preview: (id) => (sess.enc ? sess.preview(id) : before0(id)), verify: info === 'L2' ? verifier(sess, adv) : () => 0, legal: (act) => (sess.enc && sess.legal ? sess.legal(act) : { ok: true }) };
   const decisions = [];
   let rejections = 0, fallbacksUsed = 0, intents = 0;
   // the foe overlay (lab variant) books its narrated intents before each of his declarations
@@ -151,6 +158,8 @@ export function fight(real, situation, { path = 'play', policy = null, behaviour
     path, info, profile: adv.profile.name, behaviour: beh.id, status_detail: beh.product ? 'product' : 'lab', tag, outcome, rounds, minutes,
     pc_level: level0, foes: foeRows(adv, ids), spawn_notes: notes, returned: returned.length, start_band: situation.band || 'MEDIUM', opening: situation.opening || 'pc',
     first_actor: sess.out.records.find((x) => x.actor)?.actor === 'pc' ? 'pc' : sess.out.records.length ? 'foe' : null,
+    // BAL-I-05: how many acted before him in the first full round (round 2 when there is one; Initiative order)
+    foes_before_pc: foesBefore(sess.out.records),
     executed: summariseActs(decisions),
     before, after, max: { hp: dv.maxHp, mp: dv.maxMp, sta: dv.maxSta },
     xp: xpBooked, gold: goldBooked, items_used: consumed, items_gained: created,

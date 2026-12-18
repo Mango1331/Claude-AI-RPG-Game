@@ -1,0 +1,4334 @@
+[
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.goblin3.R1|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "x0p241"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.goblin3.evo|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "x0p241"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.goblin3.evo+gear|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "pair": "x0p241"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.goblin3.evo+gear+prof2|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "prof": 2,
+  "pair": "x0p241"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.goblin3.evo+Egear|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "x0p241"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.wolf3.R1|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "pair": "18g8b8i"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.wolf3.evo|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "18g8b8i"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.wolf3.evo+gear|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "pair": "18g8b8i"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.wolf3.evo+gear+prof2|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "prof": 2,
+  "pair": "18g8b8i"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.wolf3.evo+Egear|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "18g8b8i"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.bandit2.R1|{\"level\":15}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1w8ydhg"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.bandit2.evo|{\"level\":15}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1w8ydhg"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.bandit2.evo+gear|{\"level\":15}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "pair": "1w8ydhg"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.bandit2.evo+gear+prof2|{\"level\":15}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1w8ydhg"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.bandit2.evo+Egear|{\"level\":15}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1w8ydhg"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.ogre1.R1|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "rouukz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.ogre1.evo|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "rouukz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.ogre1.evo+gear|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "pair": "rouukz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.ogre1.evo+gear+prof2|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "prof": 2,
+  "pair": "rouukz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.ogre1.evo+Egear|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "rouukz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.spirit1+3.R1|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "pair": "y9xmkk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.spirit1+3.evo|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "y9xmkk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.spirit1+3.evo+gear|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "pair": "y9xmkk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.spirit1+3.evo+gear+prof2|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "prof": 2,
+  "pair": "y9xmkk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.spirit1+3.evo+Egear|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "y9xmkk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.ogre_elite.R1|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "pair": "1us504y"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.ogre_elite.evo|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1us504y"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.ogre_elite.evo+gear|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "pair": "1us504y"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.ogre_elite.evo+gear+prof2|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1us504y"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "warrior.ogre_elite.evo+Egear|{\"level\":15}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1us504y"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.goblin3.R1|{\"level\":15}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "72pj8x"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.goblin3.evo|{\"level\":15}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "72pj8x"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.goblin3.evo+gear|{\"level\":15}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "72pj8x"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.goblin3.evo+gear+prof2|{\"level\":15}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "72pj8x"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.goblin3.evo+Egear|{\"level\":15}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "72pj8x"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.wolf3.R1|{\"level\":15}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "pair": "67aahu"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.wolf3.evo|{\"level\":15}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "67aahu"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.wolf3.evo+gear|{\"level\":15}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "67aahu"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.wolf3.evo+gear+prof2|{\"level\":15}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "67aahu"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.wolf3.evo+Egear|{\"level\":15}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "67aahu"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.bandit2.R1|{\"level\":15}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "85m5j8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.bandit2.evo|{\"level\":15}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "85m5j8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.bandit2.evo+gear|{\"level\":15}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "85m5j8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.bandit2.evo+gear+prof2|{\"level\":15}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "85m5j8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.bandit2.evo+Egear|{\"level\":15}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "85m5j8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.ogre1.R1|{\"level\":15}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "1hzqtjn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.ogre1.evo|{\"level\":15}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1hzqtjn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.ogre1.evo+gear|{\"level\":15}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "1hzqtjn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.ogre1.evo+gear+prof2|{\"level\":15}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1hzqtjn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.ogre1.evo+Egear|{\"level\":15}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1hzqtjn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.spirit1+3.R1|{\"level\":15}",
+  "cls": "mage",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "pair": "16c6qis"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.spirit1+3.evo|{\"level\":15}",
+  "cls": "mage",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "16c6qis"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.spirit1+3.evo+gear|{\"level\":15}",
+  "cls": "mage",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "16c6qis"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.spirit1+3.evo+gear+prof2|{\"level\":15}",
+  "cls": "mage",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "16c6qis"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.spirit1+3.evo+Egear|{\"level\":15}",
+  "cls": "mage",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "16c6qis"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.ogre_elite.R1|{\"level\":15}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "pair": "gvdwoi"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.ogre_elite.evo|{\"level\":15}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "gvdwoi"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.ogre_elite.evo+gear|{\"level\":15}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "gvdwoi"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.ogre_elite.evo+gear+prof2|{\"level\":15}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "gvdwoi"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "mage.ogre_elite.evo+Egear|{\"level\":15}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "gvdwoi"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.goblin3.R1|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1v9vh95"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.goblin3.evo|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1v9vh95"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.goblin3.evo+gear|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "1v9vh95"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.goblin3.evo+gear+prof2|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1v9vh95"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.goblin3.evo+Egear|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1v9vh95"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.wolf3.R1|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "pair": "16yor2i"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.wolf3.evo|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "16yor2i"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.wolf3.evo+gear|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "16yor2i"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.wolf3.evo+gear+prof2|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "16yor2i"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.wolf3.evo+Egear|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "16yor2i"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.bandit2.R1|{\"level\":15}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1h441bg"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.bandit2.evo|{\"level\":15}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1h441bg"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.bandit2.evo+gear|{\"level\":15}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "1h441bg"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.bandit2.evo+gear+prof2|{\"level\":15}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1h441bg"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.bandit2.evo+Egear|{\"level\":15}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1h441bg"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.ogre1.R1|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "1b0n1uz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.ogre1.evo|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1b0n1uz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.ogre1.evo+gear|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "1b0n1uz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.ogre1.evo+gear+prof2|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1b0n1uz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.ogre1.evo+Egear|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1b0n1uz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.spirit1+3.R1|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "pair": "16rpqk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.spirit1+3.evo|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "16rpqk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.spirit1+3.evo+gear|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "16rpqk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.spirit1+3.evo+gear+prof2|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "16rpqk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.spirit1+3.evo+Egear|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "16rpqk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.ogre_elite.R1|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "pair": "ryy4tm"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.ogre_elite.evo|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "ryy4tm"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.ogre_elite.evo+gear|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "ryy4tm"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.ogre_elite.evo+gear+prof2|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "ryy4tm"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 15,
+  "id": "rogue.ogre_elite.evo+Egear|{\"level\":15}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "ryy4tm"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.goblin3.R1|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1rsvy5m"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.goblin3.evo|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1rsvy5m"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.goblin3.evo+gear|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "pair": "1rsvy5m"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.goblin3.evo+gear+prof2|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1rsvy5m"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.goblin3.evo+Egear|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1rsvy5m"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.wolf3.R1|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "pair": "1eq9vsp"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.wolf3.evo|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1eq9vsp"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.wolf3.evo+gear|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "pair": "1eq9vsp"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.wolf3.evo+gear+prof2|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1eq9vsp"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.wolf3.evo+Egear|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1eq9vsp"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.bandit2.R1|{\"level\":18}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1o2vqnx"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.bandit2.evo|{\"level\":18}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1o2vqnx"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.bandit2.evo+gear|{\"level\":18}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "pair": "1o2vqnx"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.bandit2.evo+gear+prof2|{\"level\":18}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1o2vqnx"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.bandit2.evo+Egear|{\"level\":18}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1o2vqnx"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.ogre1.R1|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "1amujkk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.ogre1.evo|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1amujkk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.ogre1.evo+gear|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "pair": "1amujkk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.ogre1.evo+gear+prof2|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1amujkk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.ogre1.evo+Egear|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1amujkk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.spirit1+3.R1|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "pair": "1ju81c3"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.spirit1+3.evo|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1ju81c3"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.spirit1+3.evo+gear|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "pair": "1ju81c3"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.spirit1+3.evo+gear+prof2|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1ju81c3"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.spirit1+3.evo+Egear|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1ju81c3"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.ogre_elite.R1|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "pair": "zw4j87"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.ogre_elite.evo|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "zw4j87"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.ogre_elite.evo+gear|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "pair": "zw4j87"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.ogre_elite.evo+gear+prof2|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional",
+   "armor": "exceptional"
+  },
+  "prof": 2,
+  "pair": "zw4j87"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "warrior.ogre_elite.evo+Egear|{\"level\":18}",
+  "cls": "warrior",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "zw4j87"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.goblin3.R1|{\"level\":18}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "7fi4iy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.goblin3.evo|{\"level\":18}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "7fi4iy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.goblin3.evo+gear|{\"level\":18}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "7fi4iy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.goblin3.evo+gear+prof2|{\"level\":18}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "7fi4iy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.goblin3.evo+Egear|{\"level\":18}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "7fi4iy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.wolf3.R1|{\"level\":18}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "pair": "1slv2m1"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.wolf3.evo|{\"level\":18}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1slv2m1"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.wolf3.evo+gear|{\"level\":18}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "1slv2m1"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.wolf3.evo+gear+prof2|{\"level\":18}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1slv2m1"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.wolf3.evo+Egear|{\"level\":18}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1slv2m1"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.bandit2.R1|{\"level\":18}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1ahhyf1"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.bandit2.evo|{\"level\":18}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1ahhyf1"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.bandit2.evo+gear|{\"level\":18}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "1ahhyf1"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.bandit2.evo+gear+prof2|{\"level\":18}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1ahhyf1"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.bandit2.evo+Egear|{\"level\":18}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1ahhyf1"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.ogre1.R1|{\"level\":18}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "1aaw9ck"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.ogre1.evo|{\"level\":18}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1aaw9ck"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.ogre1.evo+gear|{\"level\":18}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "1aaw9ck"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.ogre1.evo+gear+prof2|{\"level\":18}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1aaw9ck"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.ogre1.evo+Egear|{\"level\":18}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1aaw9ck"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.spirit1+3.R1|{\"level\":18}",
+  "cls": "mage",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "pair": "plifpf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.spirit1+3.evo|{\"level\":18}",
+  "cls": "mage",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "plifpf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.spirit1+3.evo+gear|{\"level\":18}",
+  "cls": "mage",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "plifpf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.spirit1+3.evo+gear+prof2|{\"level\":18}",
+  "cls": "mage",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "plifpf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.spirit1+3.evo+Egear|{\"level\":18}",
+  "cls": "mage",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "plifpf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.ogre_elite.R1|{\"level\":18}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "pair": "pqqivr"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.ogre_elite.evo|{\"level\":18}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "pqqivr"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.ogre_elite.evo+gear|{\"level\":18}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "pqqivr"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.ogre_elite.evo+gear+prof2|{\"level\":18}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "pqqivr"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "mage.ogre_elite.evo+Egear|{\"level\":18}",
+  "cls": "mage",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "pqqivr"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.goblin3.R1|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "cc0g2"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.goblin3.evo|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "cc0g2"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.goblin3.evo+gear|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "cc0g2"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.goblin3.evo+gear+prof2|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "cc0g2"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.goblin3.evo+Egear|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "cc0g2"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.wolf3.R1|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "pair": "5s5369"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.wolf3.evo|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "5s5369"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.wolf3.evo+gear|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "5s5369"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.wolf3.evo+gear+prof2|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "5s5369"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.wolf3.evo+Egear|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "5s5369"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.bandit2.R1|{\"level\":18}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1m5tz1x"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.bandit2.evo|{\"level\":18}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1m5tz1x"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.bandit2.evo+gear|{\"level\":18}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "1m5tz1x"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.bandit2.evo+gear+prof2|{\"level\":18}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1m5tz1x"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.bandit2.evo+Egear|{\"level\":18}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1m5tz1x"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.ogre1.R1|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "1p9pyf0"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.ogre1.evo|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "1p9pyf0"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.ogre1.evo+gear|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "1p9pyf0"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.ogre1.evo+gear+prof2|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "1p9pyf0"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.ogre1.evo+Egear|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "1p9pyf0"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.spirit1+3.R1|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "pair": "6eal2z"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.spirit1+3.evo|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "6eal2z"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.spirit1+3.evo+gear|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "6eal2z"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.spirit1+3.evo+gear+prof2|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "6eal2z"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.spirit1+3.evo+Egear|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "spirit",
+  "count": 1,
+  "gap": 3,
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "6eal2z"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.ogre_elite.R1|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "pair": "77oxrz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.ogre_elite.evo|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "pair": "77oxrz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.ogre_elite.evo+gear|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "pair": "77oxrz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.ogre_elite.evo+gear+prof2|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "exceptional"
+  },
+  "prof": 2,
+  "pair": "77oxrz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 18,
+  "id": "rogue.ogre_elite.evo+Egear|{\"level\":18}",
+  "cls": "rogue",
+  "foe": "ogre",
+  "count": 1,
+  "type": "elite",
+  "evolution": {
+   "quality": "normal",
+   "direction": "own"
+  },
+  "gear": {
+   "weapon": "fine",
+   "armor": "fine",
+   "rank": "E"
+  },
+  "pair": "77oxrz"
+ }
+]

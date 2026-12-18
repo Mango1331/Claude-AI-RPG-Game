@@ -51,7 +51,9 @@ const grossGold = (adv, k0) => adv.journal.raw.slice(k0).reduce((n, e) => n + (e
 function boardOut({ seen, ...b }) {
   const all = Object.values(seen), kinds = {};
   for (const x of all) kinds[x.kind] = (kinds[x.kind] || 0) + 1;
-  return { ...b, distinct: all.length, distinct_hunts: all.filter((x) => x.hunt).length, distinct_kinds: kinds, seen_again: all.filter((x) => x.n > 1).length };
+  return { ...b, distinct: all.length, distinct_hunts: all.filter((x) => x.hunt).length, distinct_kinds: kinds, seen_again: all.filter((x) => x.n > 1).length,
+    // BAL-I-04: every distinct offer [kind, window low, window high, his level when first seen, listings] (offered vs chosen)
+    offers: all.map((x) => [x.kind, x.window?.[0] ?? null, x.window?.[1] ?? null, x.pc_level ?? null, x.n]) };
 }
 
 /** Wait for the next day's board: the hours until the next morning, resting (recoveryEvents) as he waits. */
@@ -152,7 +154,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
         for (const q of b.listed) { const k = kindOf(q); run.board.kinds[k] = (run.board.kinds[k] || 0) + 1; }
         run.board.playable += b.listed.filter((q) => playable(q, kinds)).length;
         // ASL-08: the offers by id (listed counts every listing of a board; one offer may be seen on several days)
-        for (const q of b.listed) { const x = (run.board.seen[q.id] ||= { n: 0, hunt: playable(q)?.kind === 'hunt', kind: kindOf(q) }); x.n++; }
+        for (const q of b.listed) { const x = (run.board.seen[q.id] ||= { n: 0, hunt: playable(q)?.kind === 'hunt', kind: kindOf(q), window: playable(q, kinds)?.levels || q.hunt?.levels || null, pc_level: adv.pc.level, rank: q.rank || null }); x.n++; }
       }
       const before = b.listed.filter((q) => playable(q) && avoid(q)).length;
       run.avoided += before;
@@ -161,7 +163,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
         // field work: the engine's watch sees the acceptance (dutyEvents books the site's occupation on it)
         if (pick.play.kind !== 'hunt') watchContracts(adv);
         const r = accept(adv, pick.q);
-        if (r.status !== 'resolved') { run.refused.push({ what: pick.q.title, reason: r.line?.slice(0, 160) }); pick = null; } else active = { id: pick.q.id, tries: 0 };
+        if (r.status !== 'resolved') { run.refused.push({ what: pick.q.title, reason: r.line?.slice(0, 160) }); pick = null; } else active = { id: pick.q.id, tries: 0, level: adv.pc.level };
       }
     }
     leaveHall(adv);
@@ -180,6 +182,8 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     // journey, fights or retreat at the ground, journey back (econ/career.mjs job)
     const q = pick?.q, play = pick?.play;
     let fieldResult = null;
+    // BAL-I-03: his level as the attempt starts (and as he took the contract), not after the expedition
+    const levelStart = adv.pc.level, levelAccepted = active?.level ?? levelStart;
     const need = pick ? play.need : 0;
     // field work (catch, drive): the engine watches his contract from here (the animals at their place, the catch in his
     // custody and the latch at the hall, the drive judged at its window's end)
@@ -194,9 +198,9 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     for (const a of res.assumptions || []) run.assumptions.add(a);
     run.effort.attempts++;
     const row = { n: run.contracts.length + 1, source: pick ? 'guild' : 'lab', kind: play?.kind || 'lab', id: q?.id || `lab.${adv.counters.jobs}`, title: q?.title || `${lab.fam} (lab board)`, rank: q?.rank || null,
-      ...(res.field ? { field: res.field } : {}), species: q?.hunt?.species || (field ? q.objectives[0].animal.species : null), window: q?.hunt?.levels || null, need, outcome: res.outcome, retry: !!pick?.retry, fights: res.fights.length,
+      ...(res.field ? { field: res.field } : {}), species: q?.hunt?.species || (field ? q.objectives[0].animal.species : null), window: q?.hunt?.levels || null, need, ...(!pick ? { lab_level: lab.level, lab_fam: lab.fam } : {}), outcome: res.outcome, retry: !!pick?.retry, fights: res.fights.length, avoided: res.avoided || 0,
       ...(res.outcome === 'death' ? { death: res.out?.outcome === 'death' ? { where: 'road out', foes: res.out.foes } : res.back?.outcome === 'death' ? { where: 'road back', foes: res.back.foes } : { where: 'site', foes: res.fights.at(-1)?.foes || [] } } : {}),
-      reached: res.reached ?? null, home: res.home ?? null, pc_level: adv.pc.level, minute: adv.minute - minute0, input: in0 };
+      reached: res.reached ?? null, home: res.home ?? null, pc_level_accepted: levelAccepted, pc_level_start: levelStart, pc_level: adv.pc.level, minute: adv.minute - minute0, input: in0 };
     // every encounter of the attempt, the reverted ones included (risk per encounter, ASL-02)
     const dead = res.outcome === 'death';
     // levels as they were at each fight's start (ASL-R03), not after the expedition

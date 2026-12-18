@@ -1,0 +1,15 @@
+{
+  "_note": "Balancing II · bridge (BAL-I-01/02): the old player (heuristic, round I) against the corrected one (tactical) on the unchanged product, same seeds. Cells of the round I core matrix plus the warrior's superior-spirit case and an ogre; aoe and single kit; one potion; foe opens at MEDIUM.",
+  "task": "tactics.fight",
+  "reps": 40,
+  "pair_ignore": ["profile_overrides", "foe", "npc", "count", "gap"],
+  "defaults": { "profile": "natürlich", "stats": "balanced", "potions": { "hp": 1 }, "band": "MEDIUM", "opening": "foe", "gap": 0, "path": "play", "trace": "none" },
+  "grid": { "cls": ["warrior", "mage", "rogue"], "level": [3, 8, 12, 16], "kit": ["aoe", "single"], "profile_overrides": [ { "tactics": { "policy": "heuristic" } }, { "tactics": { "policy": "tactical" } } ] },
+  "cases": [
+    { "id": "wolf4", "foe": "wolf", "count": 4 },
+    { "id": "goblin2", "foe": "goblin", "count": 2 }, { "id": "goblin3", "foe": "goblin", "count": 3 },
+    { "id": "spirit1+5", "foe": "spirit", "count": 1, "gap": 5 }, { "id": "spirit2", "foe": "spirit", "count": 2 },
+    { "id": "bandit1", "npc": "bandit", "count": 1 }, { "id": "bandit2", "npc": "bandit", "count": 2 },
+    { "id": "ogre1", "foe": "ogre", "count": 1 }
+  ]
+}

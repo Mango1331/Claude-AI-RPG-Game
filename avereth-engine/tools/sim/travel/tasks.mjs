@@ -11,14 +11,14 @@ import { cellsOf, setupOf, md } from '../core/cells.mjs';
 import { journey, placeAt } from './journey.mjs';
 
 export const journeyTask = {
-  keys: [...SPEC_KEYS, 'from', 'to', 'prefer', 'mode', 'animals', 'agi', 'base_kph', 'danger_behaviour', 'deadline', 'obstacle_minutes'],
+  keys: [...SPEC_KEYS, 'from', 'to', 'prefer', 'mode', 'animals', 'agi', 'base_kph', 'danger_behaviour', 'danger_choice', 'deadline', 'obstacle_minutes'],
   run(cs, { c, seed, profile }) {
     const adv = createAdventurer(c, specOf(cs), { seed, profile });
     const setup = placeAt(adv, cs.from) ? [`start at ${cs.from} (setup)`] : [];
     const travel = cs.mode && cs.mode !== 'foot' || cs.agi ? { mode: cs.mode || 'foot', animals: cs.animals, agi: !!cs.agi, baseKph: cs.base_kph } : null;
     const r = journey(adv, {
       to: cs.to, prefer: cs.prefer || 'fast', travel,
-      danger: { ...(cs.danger_behaviour ? { behaviour: cs.danger_behaviour } : {}) },
+      danger: { ...(cs.danger_behaviour ? { behaviour: cs.danger_behaviour } : {}), ...(cs.danger_choice ? { choice: cs.danger_choice } : {}) },
       obstacleMinutes: cs.obstacle_minutes ?? 30, deadlineMinute: cs.deadline != null ? adv.minute + cs.deadline : null,
     });
     const fights = r.halts.filter((h) => h.fight);

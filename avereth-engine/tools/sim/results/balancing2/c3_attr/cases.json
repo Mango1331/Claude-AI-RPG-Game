@@ -1,0 +1,6302 @@
+[
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin1.base|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "19uh0ot"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin1.STR-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "19uh0ot"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin1.AGI-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "19uh0ot"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin1.PER-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "19uh0ot"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin1.WIL-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "19uh0ot"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin1.INT-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "19uh0ot"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin1.VIT-STR|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "VIT": 5,
+   "STR": -5
+  },
+  "pair": "19uh0ot"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin2.base|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "xg5r2q"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin2.STR-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "xg5r2q"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin2.AGI-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "xg5r2q"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin2.PER-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "xg5r2q"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin2.WIL-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "xg5r2q"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin2.INT-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "xg5r2q"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin2.VIT-STR|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "STR": -5
+  },
+  "pair": "xg5r2q"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin3.base|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "ob6rgr"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin3.STR-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "ob6rgr"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin3.AGI-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "ob6rgr"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin3.PER-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "ob6rgr"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin3.WIL-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "ob6rgr"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin3.INT-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "ob6rgr"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.goblin3.VIT-STR|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "VIT": 5,
+   "STR": -5
+  },
+  "pair": "ob6rgr"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.wolf2.base|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 2,
+  "pair": "s1lhaf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.wolf2.STR-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "s1lhaf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.wolf2.AGI-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "s1lhaf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.wolf2.PER-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "s1lhaf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.wolf2.WIL-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "s1lhaf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.wolf2.INT-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "s1lhaf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.wolf2.VIT-STR|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "STR": -5
+  },
+  "pair": "s1lhaf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.wolf3.base|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "pair": "tvpefq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.wolf3.STR-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "tvpefq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.wolf3.AGI-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "tvpefq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.wolf3.PER-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "tvpefq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.wolf3.WIL-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "tvpefq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.wolf3.INT-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "tvpefq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.wolf3.VIT-STR|{\"level\":8}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "VIT": 5,
+   "STR": -5
+  },
+  "pair": "tvpefq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.bandit1.base|{\"level\":8}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "1elx6nh"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.bandit1.STR-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "1elx6nh"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.bandit1.AGI-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "1elx6nh"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.bandit1.PER-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "1elx6nh"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.bandit1.WIL-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "1elx6nh"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.bandit1.INT-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "1elx6nh"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.bandit1.VIT-STR|{\"level\":8}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "VIT": 5,
+   "STR": -5
+  },
+  "pair": "1elx6nh"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.bandit2.base|{\"level\":8}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "edt16y"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.bandit2.STR-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "edt16y"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.bandit2.AGI-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "edt16y"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.bandit2.PER-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "edt16y"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.bandit2.WIL-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "edt16y"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.bandit2.INT-VIT|{\"level\":8}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "edt16y"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "warrior.bandit2.VIT-STR|{\"level\":8}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "STR": -5
+  },
+  "pair": "edt16y"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin1.base|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "1fnxipp"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin1.STR-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "1fnxipp"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin1.AGI-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "1fnxipp"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin1.PER-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "1fnxipp"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin1.WIL-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "1fnxipp"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin1.INT-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "1fnxipp"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin1.VIT-INT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "VIT": 5,
+   "INT": -5
+  },
+  "pair": "1fnxipp"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin2.base|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "dbewlu"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin2.STR-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "dbewlu"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin2.AGI-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "dbewlu"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin2.PER-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "dbewlu"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin2.WIL-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "dbewlu"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin2.INT-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "dbewlu"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin2.VIT-INT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "INT": -5
+  },
+  "pair": "dbewlu"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin3.base|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "w08vkb"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin3.STR-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "w08vkb"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin3.AGI-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "w08vkb"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin3.PER-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "w08vkb"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin3.WIL-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "w08vkb"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin3.INT-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "w08vkb"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.goblin3.VIT-INT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "VIT": 5,
+   "INT": -5
+  },
+  "pair": "w08vkb"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.wolf2.base|{\"level\":8}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 2,
+  "pair": "1bl42kn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.wolf2.STR-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "1bl42kn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.wolf2.AGI-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "1bl42kn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.wolf2.PER-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "1bl42kn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.wolf2.WIL-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "1bl42kn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.wolf2.INT-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "1bl42kn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.wolf2.VIT-INT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "INT": -5
+  },
+  "pair": "1bl42kn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.wolf3.base|{\"level\":8}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "pair": "1iffzpy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.wolf3.STR-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "1iffzpy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.wolf3.AGI-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "1iffzpy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.wolf3.PER-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "1iffzpy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.wolf3.WIL-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "1iffzpy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.wolf3.INT-VIT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "1iffzpy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.wolf3.VIT-INT|{\"level\":8}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "VIT": 5,
+   "INT": -5
+  },
+  "pair": "1iffzpy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.bandit1.base|{\"level\":8}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "1l3hagd"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.bandit1.STR-VIT|{\"level\":8}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "1l3hagd"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.bandit1.AGI-VIT|{\"level\":8}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "1l3hagd"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.bandit1.PER-VIT|{\"level\":8}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "1l3hagd"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.bandit1.WIL-VIT|{\"level\":8}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "1l3hagd"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.bandit1.INT-VIT|{\"level\":8}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "1l3hagd"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.bandit1.VIT-INT|{\"level\":8}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "VIT": 5,
+   "INT": -5
+  },
+  "pair": "1l3hagd"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.bandit2.base|{\"level\":8}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "oukzgq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.bandit2.STR-VIT|{\"level\":8}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "oukzgq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.bandit2.AGI-VIT|{\"level\":8}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "oukzgq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.bandit2.PER-VIT|{\"level\":8}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "oukzgq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.bandit2.WIL-VIT|{\"level\":8}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "oukzgq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.bandit2.INT-VIT|{\"level\":8}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "oukzgq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "mage.bandit2.VIT-INT|{\"level\":8}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "INT": -5
+  },
+  "pair": "oukzgq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin1.base|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "1y1pgyt"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin1.STR-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "1y1pgyt"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin1.AGI-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "1y1pgyt"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin1.PER-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "1y1pgyt"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin1.WIL-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "1y1pgyt"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin1.INT-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "1y1pgyt"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin1.VIT-AGI|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "VIT": 5,
+   "AGI": -5
+  },
+  "pair": "1y1pgyt"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin2.base|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "76gl6"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin2.STR-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "76gl6"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin2.AGI-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "76gl6"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin2.PER-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "76gl6"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin2.WIL-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "76gl6"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin2.INT-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "76gl6"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin2.VIT-AGI|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "AGI": -5
+  },
+  "pair": "76gl6"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin3.base|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "m4a0wj"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin3.STR-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "m4a0wj"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin3.AGI-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "m4a0wj"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin3.PER-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "m4a0wj"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin3.WIL-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "m4a0wj"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin3.INT-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "m4a0wj"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.goblin3.VIT-AGI|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "VIT": 5,
+   "AGI": -5
+  },
+  "pair": "m4a0wj"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.wolf2.base|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 2,
+  "pair": "1c17le7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.wolf2.STR-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "1c17le7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.wolf2.AGI-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "1c17le7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.wolf2.PER-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "1c17le7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.wolf2.WIL-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "1c17le7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.wolf2.INT-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "1c17le7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.wolf2.VIT-AGI|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "AGI": -5
+  },
+  "pair": "1c17le7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.wolf3.base|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "pair": "1rr44xq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.wolf3.STR-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "1rr44xq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.wolf3.AGI-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "1rr44xq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.wolf3.PER-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "1rr44xq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.wolf3.WIL-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "1rr44xq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.wolf3.INT-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "1rr44xq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.wolf3.VIT-AGI|{\"level\":8}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "VIT": 5,
+   "AGI": -5
+  },
+  "pair": "1rr44xq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.bandit1.base|{\"level\":8}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "1oegr5h"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.bandit1.STR-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "1oegr5h"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.bandit1.AGI-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "1oegr5h"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.bandit1.PER-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "1oegr5h"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.bandit1.WIL-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "1oegr5h"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.bandit1.INT-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "1oegr5h"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.bandit1.VIT-AGI|{\"level\":8}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "VIT": 5,
+   "AGI": -5
+  },
+  "pair": "1oegr5h"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.bandit2.base|{\"level\":8}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "7n2xwy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.bandit2.STR-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "7n2xwy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.bandit2.AGI-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "7n2xwy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.bandit2.PER-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "7n2xwy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.bandit2.WIL-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "7n2xwy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.bandit2.INT-VIT|{\"level\":8}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "7n2xwy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 8,
+  "id": "rogue.bandit2.VIT-AGI|{\"level\":8}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "AGI": -5
+  },
+  "pair": "7n2xwy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin1.base|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "1bfv2wq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin1.STR-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "1bfv2wq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin1.AGI-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "1bfv2wq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin1.PER-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "1bfv2wq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin1.WIL-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "1bfv2wq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin1.INT-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "1bfv2wq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin1.VIT-STR|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "VIT": 5,
+   "STR": -5
+  },
+  "pair": "1bfv2wq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin2.base|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "9rhgyb"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin2.STR-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "9rhgyb"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin2.AGI-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "9rhgyb"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin2.PER-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "9rhgyb"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin2.WIL-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "9rhgyb"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin2.INT-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "9rhgyb"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin2.VIT-STR|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "STR": -5
+  },
+  "pair": "9rhgyb"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin3.base|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "t81uvk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin3.STR-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "t81uvk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin3.AGI-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "t81uvk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin3.PER-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "t81uvk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin3.WIL-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "t81uvk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin3.INT-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "t81uvk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.goblin3.VIT-STR|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "VIT": 5,
+   "STR": -5
+  },
+  "pair": "t81uvk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.wolf2.base|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 2,
+  "pair": "iywhc4"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.wolf2.STR-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "iywhc4"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.wolf2.AGI-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "iywhc4"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.wolf2.PER-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "iywhc4"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.wolf2.WIL-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "iywhc4"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.wolf2.INT-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "iywhc4"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.wolf2.VIT-STR|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "STR": -5
+  },
+  "pair": "iywhc4"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.wolf3.base|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "pair": "glwosf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.wolf3.STR-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "glwosf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.wolf3.AGI-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "glwosf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.wolf3.PER-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "glwosf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.wolf3.WIL-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "glwosf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.wolf3.INT-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "glwosf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.wolf3.VIT-STR|{\"level\":12}",
+  "cls": "warrior",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "VIT": 5,
+   "STR": -5
+  },
+  "pair": "glwosf"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.bandit1.base|{\"level\":12}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "x5ljk6"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.bandit1.STR-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "x5ljk6"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.bandit1.AGI-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "x5ljk6"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.bandit1.PER-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "x5ljk6"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.bandit1.WIL-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "x5ljk6"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.bandit1.INT-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "x5ljk6"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.bandit1.VIT-STR|{\"level\":12}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "VIT": 5,
+   "STR": -5
+  },
+  "pair": "x5ljk6"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.bandit2.base|{\"level\":12}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "c38j5z"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.bandit2.STR-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "c38j5z"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.bandit2.AGI-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "c38j5z"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.bandit2.PER-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "c38j5z"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.bandit2.WIL-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "c38j5z"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.bandit2.INT-VIT|{\"level\":12}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "c38j5z"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "warrior.bandit2.VIT-STR|{\"level\":12}",
+  "cls": "warrior",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "STR": -5
+  },
+  "pair": "c38j5z"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin1.base|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "1h3a916"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin1.STR-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "1h3a916"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin1.AGI-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "1h3a916"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin1.PER-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "1h3a916"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin1.WIL-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "1h3a916"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin1.INT-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "1h3a916"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin1.VIT-INT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "VIT": 5,
+   "INT": -5
+  },
+  "pair": "1h3a916"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin2.base|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "ih8slv"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin2.STR-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "ih8slv"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin2.AGI-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "ih8slv"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin2.PER-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "ih8slv"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin2.WIL-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "ih8slv"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin2.INT-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "ih8slv"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin2.VIT-INT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "INT": -5
+  },
+  "pair": "ih8slv"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin3.base|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1so1r9s"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin3.STR-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "1so1r9s"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin3.AGI-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "1so1r9s"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin3.PER-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "1so1r9s"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin3.WIL-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "1so1r9s"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin3.INT-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "1so1r9s"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.goblin3.VIT-INT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "VIT": 5,
+   "INT": -5
+  },
+  "pair": "1so1r9s"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.wolf2.base|{\"level\":12}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 2,
+  "pair": "1tbprb8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.wolf2.STR-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "1tbprb8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.wolf2.AGI-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "1tbprb8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.wolf2.PER-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "1tbprb8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.wolf2.WIL-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "1tbprb8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.wolf2.INT-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "1tbprb8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.wolf2.VIT-INT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "INT": -5
+  },
+  "pair": "1tbprb8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.wolf3.base|{\"level\":12}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "pair": "n2hrun"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.wolf3.STR-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "n2hrun"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.wolf3.AGI-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "n2hrun"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.wolf3.PER-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "n2hrun"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.wolf3.WIL-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "n2hrun"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.wolf3.INT-VIT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "n2hrun"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.wolf3.VIT-INT|{\"level\":12}",
+  "cls": "mage",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "VIT": 5,
+   "INT": -5
+  },
+  "pair": "n2hrun"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.bandit1.base|{\"level\":12}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "1r1qebq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.bandit1.STR-VIT|{\"level\":12}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "1r1qebq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.bandit1.AGI-VIT|{\"level\":12}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "1r1qebq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.bandit1.PER-VIT|{\"level\":12}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "1r1qebq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.bandit1.WIL-VIT|{\"level\":12}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "1r1qebq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.bandit1.INT-VIT|{\"level\":12}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "1r1qebq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.bandit1.VIT-INT|{\"level\":12}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "VIT": 5,
+   "INT": -5
+  },
+  "pair": "1r1qebq"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.bandit2.base|{\"level\":12}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "18zjgsn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.bandit2.STR-VIT|{\"level\":12}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "18zjgsn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.bandit2.AGI-VIT|{\"level\":12}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "18zjgsn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.bandit2.PER-VIT|{\"level\":12}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "18zjgsn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.bandit2.WIL-VIT|{\"level\":12}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "18zjgsn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.bandit2.INT-VIT|{\"level\":12}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "18zjgsn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "mage.bandit2.VIT-INT|{\"level\":12}",
+  "cls": "mage",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "INT": -5
+  },
+  "pair": "18zjgsn"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin1.base|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "18zoxc2"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin1.STR-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "18zoxc2"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin1.AGI-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "18zoxc2"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin1.PER-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "18zoxc2"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin1.WIL-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "18zoxc2"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin1.INT-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "18zoxc2"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin1.VIT-AGI|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 1,
+  "shift": {
+   "VIT": 5,
+   "AGI": -5
+  },
+  "pair": "18zoxc2"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin2.base|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "w355h7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin2.STR-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "w355h7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin2.AGI-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "w355h7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin2.PER-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "w355h7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin2.WIL-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "w355h7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin2.INT-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "w355h7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin2.VIT-AGI|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "AGI": -5
+  },
+  "pair": "w355h7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin3.base|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "178lok8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin3.STR-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "178lok8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin3.AGI-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "178lok8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin3.PER-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "178lok8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin3.WIL-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "178lok8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin3.INT-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "178lok8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.goblin3.VIT-AGI|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "goblin",
+  "count": 3,
+  "shift": {
+   "VIT": 5,
+   "AGI": -5
+  },
+  "pair": "178lok8"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.wolf2.base|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 2,
+  "pair": "szozyk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.wolf2.STR-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "szozyk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.wolf2.AGI-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "szozyk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.wolf2.PER-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "szozyk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.wolf2.WIL-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "szozyk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.wolf2.INT-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "szozyk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.wolf2.VIT-AGI|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "AGI": -5
+  },
+  "pair": "szozyk"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.wolf3.base|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "pair": "16nlug7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.wolf3.STR-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "16nlug7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.wolf3.AGI-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "16nlug7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.wolf3.PER-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "16nlug7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.wolf3.WIL-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "16nlug7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.wolf3.INT-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "16nlug7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.wolf3.VIT-AGI|{\"level\":12}",
+  "cls": "rogue",
+  "foe": "wolf",
+  "count": 3,
+  "shift": {
+   "VIT": 5,
+   "AGI": -5
+  },
+  "pair": "16nlug7"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.bandit1.base|{\"level\":12}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "15s7lvy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.bandit1.STR-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "15s7lvy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.bandit1.AGI-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "15s7lvy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.bandit1.PER-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "15s7lvy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.bandit1.WIL-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "15s7lvy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.bandit1.INT-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "15s7lvy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.bandit1.VIT-AGI|{\"level\":12}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 1,
+  "shift": {
+   "VIT": 5,
+   "AGI": -5
+  },
+  "pair": "15s7lvy"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.bandit2.base|{\"level\":12}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "micujz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.bandit2.STR-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "STR": 5,
+   "VIT": -5
+  },
+  "pair": "micujz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.bandit2.AGI-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "AGI": 5,
+   "VIT": -5
+  },
+  "pair": "micujz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.bandit2.PER-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "PER": 5,
+   "VIT": -5
+  },
+  "pair": "micujz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.bandit2.WIL-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "WIL": 5,
+   "VIT": -5
+  },
+  "pair": "micujz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.bandit2.INT-VIT|{\"level\":12}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "INT": 5,
+   "VIT": -5
+  },
+  "pair": "micujz"
+ },
+ {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "level": 12,
+  "id": "rogue.bandit2.VIT-AGI|{\"level\":12}",
+  "cls": "rogue",
+  "npc": "bandit",
+  "count": 2,
+  "shift": {
+   "VIT": 5,
+   "AGI": -5
+  },
+  "pair": "micujz"
+ }
+]

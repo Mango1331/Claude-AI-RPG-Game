@@ -1,0 +1,1106 @@
+[
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "hunt|{\"cls\":\"warrior\",\"danger_choice\":\"fight\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "field|{\"cls\":\"warrior\",\"danger_choice\":\"fight\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "hunt|{\"cls\":\"warrior\",\"danger_choice\":\"judge\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "field|{\"cls\":\"warrior\",\"danger_choice\":\"judge\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "hunt|{\"cls\":\"warrior\",\"danger_choice\":\"fight\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "field|{\"cls\":\"warrior\",\"danger_choice\":\"fight\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "hunt|{\"cls\":\"warrior\",\"danger_choice\":\"judge\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "field|{\"cls\":\"warrior\",\"danger_choice\":\"judge\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "hunt|{\"cls\":\"warrior\",\"danger_choice\":\"fight\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "field|{\"cls\":\"warrior\",\"danger_choice\":\"fight\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "hunt|{\"cls\":\"warrior\",\"danger_choice\":\"judge\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "field|{\"cls\":\"warrior\",\"danger_choice\":\"judge\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "hunt|{\"cls\":\"warrior\",\"danger_choice\":\"fight\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "field|{\"cls\":\"warrior\",\"danger_choice\":\"fight\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "hunt|{\"cls\":\"warrior\",\"danger_choice\":\"judge\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "field|{\"cls\":\"warrior\",\"danger_choice\":\"judge\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "krwk5b"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "hunt|{\"cls\":\"mage\",\"danger_choice\":\"fight\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "field|{\"cls\":\"mage\",\"danger_choice\":\"fight\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "hunt|{\"cls\":\"mage\",\"danger_choice\":\"judge\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "field|{\"cls\":\"mage\",\"danger_choice\":\"judge\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "hunt|{\"cls\":\"mage\",\"danger_choice\":\"fight\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "field|{\"cls\":\"mage\",\"danger_choice\":\"fight\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "hunt|{\"cls\":\"mage\",\"danger_choice\":\"judge\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "field|{\"cls\":\"mage\",\"danger_choice\":\"judge\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "hunt|{\"cls\":\"mage\",\"danger_choice\":\"fight\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "field|{\"cls\":\"mage\",\"danger_choice\":\"fight\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "hunt|{\"cls\":\"mage\",\"danger_choice\":\"judge\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "field|{\"cls\":\"mage\",\"danger_choice\":\"judge\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "hunt|{\"cls\":\"mage\",\"danger_choice\":\"fight\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "field|{\"cls\":\"mage\",\"danger_choice\":\"fight\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "hunt|{\"cls\":\"mage\",\"danger_choice\":\"judge\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "field|{\"cls\":\"mage\",\"danger_choice\":\"judge\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "138th27"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "hunt|{\"cls\":\"rogue\",\"danger_choice\":\"fight\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "field|{\"cls\":\"rogue\",\"danger_choice\":\"fight\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "hunt|{\"cls\":\"rogue\",\"danger_choice\":\"judge\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "field|{\"cls\":\"rogue\",\"danger_choice\":\"judge\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "hunt|{\"cls\":\"rogue\",\"danger_choice\":\"fight\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "field|{\"cls\":\"rogue\",\"danger_choice\":\"fight\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "hunt|{\"cls\":\"rogue\",\"danger_choice\":\"judge\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "reload",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "field|{\"cls\":\"rogue\",\"danger_choice\":\"judge\",\"death_policy\":\"reload\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "hunt|{\"cls\":\"rogue\",\"danger_choice\":\"fight\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "field|{\"cls\":\"rogue\",\"danger_choice\":\"fight\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "hunt|{\"cls\":\"rogue\",\"danger_choice\":\"judge\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "heuristic"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "field|{\"cls\":\"rogue\",\"danger_choice\":\"judge\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"heuristic\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "hunt|{\"cls\":\"rogue\",\"danger_choice\":\"fight\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "fight",
+  "id": "field|{\"cls\":\"rogue\",\"danger_choice\":\"fight\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "hunt|{\"cls\":\"rogue\",\"danger_choice\":\"judge\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "32wn07"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "death_policy": "end",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "danger_choice": "judge",
+  "id": "field|{\"cls\":\"rogue\",\"danger_choice\":\"judge\",\"death_policy\":\"end\",\"profile_overrides\":{\"tactics\":{\"policy\":\"tactical\"}}}",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "32wn07"
+ }
+]

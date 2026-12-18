@@ -1,0 +1,91 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "adventure.run",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "cd286d4b5c55bb4a9d8d18bc17d88e2b37623370",
+ "source_sha256": "38c55ea197336e34b23a9405dff8cfd4adbb07b0ca55a310770ff79f82c1f1e7",
+ "tool_sha256": "97be99af0a4189cd38d9e9cdc4e57f09ea6c0c71bbe82b1df5ada48918da7df6",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing II · Etappe 1 (BAL-I-02/03/04): F→E careers from level 1 at Glassmere on .314 with the corrected recording (his level at acceptance and attempt start, offered windows) and the corrected player. Bridge: old heuristic vs tactical policy; danger_choice fight (every PULSE danger fought: stress assumption, as round I) vs judge (a group PULSE shows as of a higher rank is avoided); hunts only vs hunt+catch+drive (small probe of the field families). Same seeds across policy, choice and kinds.",
+  "task": "adventure.run",
+  "reps": 24,
+  "pair_ignore": [
+   "profile_overrides",
+   "danger_choice",
+   "kinds",
+   "death_policy"
+  ],
+  "defaults": {
+   "level": 1,
+   "potions": {
+    "hp": 1
+   },
+   "max_contracts": 40,
+   "stop_level": 15,
+   "strategy": "sofortkaeufer"
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ],
+   "death_policy": [
+    "reload",
+    "end"
+   ],
+   "profile_overrides": [
+    {
+     "tactics": {
+      "policy": "heuristic"
+     }
+    },
+    {
+     "tactics": {
+      "policy": "tactical"
+     }
+    }
+   ],
+   "danger_choice": [
+    "fight",
+    "judge"
+   ]
+  },
+  "cases": [
+   {
+    "id": "hunt",
+    "kinds": [
+     "hunt"
+    ]
+   },
+   {
+    "id": "field",
+    "kinds": [
+     "hunt",
+     "catch",
+     "drive"
+    ]
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  }
+ ],
+ "cases": 48,
+ "reps": 24
+}

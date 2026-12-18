@@ -151,8 +151,13 @@ export function journey(adv, { to, prefer = 'fast', travel = null, danger = {}, 
     if (d.kind === 'danger' && !sit) {
       // no group of PULSE II (none in .314's danger families; a forced or Dungeon danger): a halt without a fight, marked
       assumptions.add('danger-without-group');
+    } else if (d.kind === 'danger' && danger.choice === 'judge' && d.encounter.superior) {
+      // BAL-I-04: PULSE II shows a group of a higher rank as such ("Show their clear edge", pulse_encounter.js) and
+      // leaves dealing, avoiding or fighting to him; the judging player avoids it and turns back (lab assumption)
+      assumptions.add('danger-judged');
+      halt.avoided = true;
     } else if (d.kind === 'danger') {
-      for (const x of ['pulse-group-full', 'danger-fought', 'road-opening', ...(d.encounter.group.anonymous ? ['pulse-anonymous'] : [])]) assumptions.add(x);
+      for (const x of ['pulse-group-full', danger.choice === 'judge' ? 'danger-judged' : 'danger-fought', 'road-opening', ...(d.encounter.group.anonymous ? ['pulse-anonymous'] : [])]) assumptions.add(x);
       // adv.trace: a replay's decision records of every fight (cli.mjs replay); none in a series
       const r = fight(adv, sit, { path: 'play', trace: adv.trace || 'none' });
       // the check of the simulated foes against PULSE II's group, by the world's own rule (pulse_encounter.js fitsDanger)
@@ -170,7 +175,7 @@ export function journey(adv, { to, prefer = 'fast', travel = null, danger = {}, 
     }
     // his decision at the halt (profile): turn back after a flight or when hurt without a potion; else rest if low
     const risk = adv.profile.risk, hp = share(adv);
-    if (!turned && (halt.fight?.outcome === 'fled' || (hp < (risk.turnBackAt ?? 0) && !hpPotions(adv)))) {
+    if (!turned && (halt.fight?.outcome === 'fled' || halt.avoided || (hp < (risk.turnBackAt ?? 0) && !hpPotions(adv)))) {
       turned = true; dest = from; halt.decision = 'turn back';
     } else if (hp < (risk.restBelow ?? 0)) {
       const hours = restUntil(adv, { to: 0.9, maxHours: 8, why: 'rest on the road' });

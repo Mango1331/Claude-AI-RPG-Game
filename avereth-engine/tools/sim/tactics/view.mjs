@@ -12,7 +12,7 @@ export const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
 export const bandIdx = (b) => Math.max(0, BANDS.indexOf(b));
 
 export function newMemory() {
-  return { dealt: {}, maxHit: {}, maxHitTaken: 0, lastRound: [], areaMin: 0, potionHeal: 0 };
+  return { dealt: {}, hits: {}, maxHit: {}, magical: {}, maxHitTaken: 0, lastRound: [], areaMin: 0, potionHeal: 0 };
 }
 
 /** Book what the records showed him (L1 memory). */
@@ -28,6 +28,9 @@ export function remember(memory, records) {
       const dmg = Math.max(0, (k.hp_before ?? 0) - (k.hp_after ?? 0));
       memory.dealt[r.actor] = (memory.dealt[r.actor] || 0) + dmg;
       memory.maxHit[r.actor] = Math.max(memory.maxHit[r.actor] || 0, dmg);
+      if (dmg > 0) (memory.hits ||= {})[r.actor] = (memory.hits[r.actor] || 0) + 1;
+      // the combat log names the defence the hit went against ("MDEF 3: …"): a magical attacker, as he read it
+      if ((k.steps || []).some((t) => /^MDEF\b/.test(t))) (memory.magical ||= {})[r.actor] = true;
       memory.maxHitTaken = Math.max(memory.maxHitTaken, dmg);
       if (!memory.lastRound.includes(r.actor)) memory.lastRound.push(r.actor);
     }
@@ -35,6 +38,18 @@ export function remember(memory, records) {
 }
 
 const DEFENSIVE = ['temp_def', 'temp_mdef', 'barrier', 'incoming_damage_reduction', 'damage_reduction_next'];
+/** A defensive skill's size as its text states it: flat DEF/MDEF per hit, a barrier's pool, a share of each hit. */
+function guardOf(k, stats = {}) {
+  const out = {};
+  for (const e of k.effects || []) {
+    const v = (e.base || 0) + (e.stat ? (stats[e.stat] || 0) * (e.coef || 0) : 0);
+    if (e.kind === 'temp_def') out.def = (out.def || 0) + (e.floor ? Math.floor(v) : v);
+    if (e.kind === 'temp_mdef') out.mdef = (out.mdef || 0) + (e.floor ? Math.floor(v) : v);
+    if (e.kind === 'barrier') out.barrier = (out.barrier || 0) + v;
+    if (e.kind === 'incoming_damage_reduction' || e.kind === 'damage_reduction_next') out.pct = (out.pct || 0) + (e.pct || 0);
+  }
+  return Object.keys(out).length ? out : null;
+}
 const potionKinds = { hp: /healing/i, mp: /mana/i, sta: /stamina/i };
 
 /**
@@ -48,6 +63,8 @@ export function viewOf(state, c, { memory, info = 'L1', ids = [] }) {
     ? (({ current: x, fixed: f }) => ({ hp: x.hp, maxHp: f.max_hp, mp: x.mp, maxMp: f.max_mp, sta: x.sta, maxSta: f.max_sta }))(enc.combatants.pc)
     : { hp: pc.hp, maxHp: null, mp: pc.mp, maxMp: null, sta: pc.sta, maxSta: null };
   me.cls = pc.class; me.level = pc.level;
+  // Balancing II (BAL-I-02): his own values as his sheet shows them (L0), for what his defensive skills would hold
+  me.stats = enc?.combatants.pc.fixed.stats || pc.stats || {};
   const foes = [], allies = [];
   const list = enc ? Object.values(enc.combatants) : ids.map((id) => ({ id, side: 'hostile', current: { hp: state.entities[id]?.profile?.hp ?? state.entities[id]?.sheet?.hp, band: state.scene.positions[id]?.band }, fixed: { max_hp: state.entities[id]?.profile?.max_hp ?? null } }));
   for (const x of list) {
@@ -56,8 +73,8 @@ export function viewOf(state, c, { memory, info = 'L1', ids = [] }) {
     if (!living) continue;
     const row = { id: x.id, label: x.label || state.entities[x.id]?.name, hp: x.current.hp, maxHp: x.fixed?.max_hp ?? null, band: x.current.band || state.scene.positions[x.id]?.band || 'MEDIUM' };
     if (x.side === 'hostile') {
-      if (info !== 'L0') Object.assign(row, { dealt: memory.dealt[x.id] || 0, maxHit: memory.maxHit[x.id] || 0, struckLastRound: memory.lastRound.includes(x.id) });
-      else Object.assign(row, { dealt: 0, maxHit: 0, struckLastRound: false });
+      if (info !== 'L0') Object.assign(row, { dealt: memory.dealt[x.id] || 0, maxHit: memory.maxHit[x.id] || 0, meanHit: memory.hits?.[x.id] ? memory.dealt[x.id] / memory.hits[x.id] : 0, struckLastRound: memory.lastRound.includes(x.id), magical: !!memory.magical?.[x.id] });
+      else Object.assign(row, { dealt: 0, maxHit: 0, meanHit: 0, struckLastRound: false });
       if (info === 'L2') { const e = state.entities[x.id]; Object.assign(row, { anchor: e?.anchor || null, type: e?.type || 'normal', level: e?.profile?.level ?? e?.sheet?.level ?? e?.level ?? null }); }
       foes.push(row);
     } else allies.push(row);
@@ -66,7 +83,10 @@ export function viewOf(state, c, { memory, info = 'L1', ids = [] }) {
   const skills = menu.actions.filter((a) => a.skill).map((a) => {
     const k = skillOf(c, a.skill, state);
     return { id: k.id, name: k.name, attack: !!k.attack, area: !!k.effects?.some((e) => e.kind === 'area'), defensive: !k.attack && !!k.effects?.some((e) => DEFENSIVE.includes(e.kind)),
-      reposition: !!k.effects?.some((e) => e.kind === 'reposition'), basic: !!(k.basic || k.weapon_attack), cost: k.cost || null, slot: combatSlot({ kind: 'skill', skill: k.id }, c, state), range: k.range?.band || null };
+      reposition: !!k.effects?.some((e) => e.kind === 'reposition'), basic: !!(k.basic || k.weapon_attack), cost: k.cost || null, slot: combatSlot({ kind: 'skill', skill: k.id }, c, state), range: k.range?.band || null,
+      // Balancing II (BAL-I-01/02): what the skill text tells him (L0): an attack that closes a band itself (Charge), and
+      // the size of a defence (its formula on his own values; no foe value, no die)
+      extraBand: !!k.range?.extra_band, guard: guardOf(k, me.stats) };
   });
   const potions = { hp: 0, mp: 0, sta: 0 }, potionIds = {};
   for (const a of menu.actions.filter((x) => x.kind === 'use')) {

@@ -128,3 +128,26 @@ test('ASL-09: turn_aware flees with a potion that adds no Turn and declares no a
   const old = heuristic({ risk })(view(190, 'LONG'), api), aware = heuristic({ risk, turnAware: true })(view(190, 'LONG'), api);
   assert.equal(old.skill, 'warrior.cleave'); assert.notEqual(aware.skill, 'warrior.cleave');
 });
+
+test('BAL-I-01/02: tactical declares no step when the target is in reach, sees Charge two bands out, and leaves a lost race', async () => {
+  const { tactical, heuristic } = await import('./policies.mjs');
+  const api = (pv) => ({ preview: () => pv, verify: () => 0, legal: () => ({ ok: true }) });
+  const view = (me, skills, foes, extra = {}) => ({ me: { maxHp: 100, ...me }, round: 2, rejected: [], areaMin: 0, potionHeal: 30, canFlee: true,
+    potions: { hp: 0 }, potionIds: {}, skills, foes, ...extra });
+  const risk = { fleeAt: 0.15, potionAt: 0.3 };
+  // a mage at MEDIUM with Flame Lance (reach MEDIUM): the old heuristic declares a step, the corrected player does not
+  const lance = [{ id: 'mage.flame_lance', attack: true, range: 'MEDIUM' }];
+  const foe = { id: 'f', hp: 200, band: 'MEDIUM', maxHit: 10, meanHit: 10, dealt: 10, struckLastRound: true };
+  const pv = [{ skill: 'mage.flame_lance', min: 30, max: 36, strikes: 1 }];
+  assert.equal(heuristic({ risk })(view({ hp: 100 }, lance, [foe]), api(pv)).move, 'closer');
+  const a = tactical({ risk })(view({ hp: 100 }, lance, [foe]), api(pv));
+  assert.equal(a.skill, 'mage.flame_lance'); assert.equal(a.move, undefined);
+  // a warrior two bands from his foe: no preview there, Charge (one band and one extra) is still declared
+  const charge = [{ id: 'warrior.charge', attack: true, range: 'ENGAGED', extraBand: true }];
+  const far = { ...foe, band: 'MEDIUM' };
+  const c = tactical({ risk })(view({ hp: 100, sta: 50 }, charge, [far]), api([]));
+  assert.equal(c.skill, 'warrior.charge'); assert.equal(c.move, 'closer');
+  // a race he loses clearly (40 HP, 25 per hit, the foe needs five of his Turns): he leaves while three rolls still fit
+  const lost = tactical({ risk })(view({ hp: 40 }, lance, [{ ...foe, band: 'ENGAGED', meanHit: 25, maxHit: 25 }]), api([{ skill: 'mage.flame_lance', min: 38, max: 42, strikes: 1 }]));
+  assert.equal(lost.kind, 'flee');
+});

@@ -122,10 +122,145 @@ export function heuristic({ risk, verify = false, turnAware = false } = {}) {
   };
 }
 
+/**
+ * Balancing II (BAL-I-01/02): `tactical`, the corrected player of round II. Same information as `heuristic` (L1: the HUD,
+ * his preview, the skill texts on his own values, the hits he saw and the defence the log named), same risk axis, and
+ * the engine's own legality check on a copy (api.legal: the HUD's "would it be accepted", no die). Differences:
+ *  - reach: an attack declares a step only when its target is out of reach now; a step that buys nothing is never
+ *    declared (the engine turns a declared step into a real one, src/combat.js approachInstead), an attack that closes a
+ *    band itself (Charge) is seen two bands out, and a ranged attacker steps away from a melee foe after his attack when
+ *    the attack still reaches from there
+ *  - approach: when nothing reaches, the step goes with a defensive skill when he has one (move + guard in one Turn)
+ *  - defence by value: what a defensive skill holds of the hits expected before his next Turn (mean seen hits, DEF
+ *    guards no magical hit). As a main action it delays his whole race by one Turn and so costs all incoming minus what
+ *    it holds: chosen alone only when it holds nearly all (>= 90 %), otherwise it rides along with an approach step
+ *  - potions turn-aware (a potion counts when it buys a Turn he can act in, ASL-09, or turns a lost race into a won one)
+ *  - flight by the race: expected damage (mean seen hits) while he fells the foes one after the other (fewest Turns
+ *    first, he acts now) against his HP and one more potion with its Turn paid; he leaves a race lost even so below
+ *    fleeAt + 0.35 of his HP (balanced: half), since a held flight may take more than one roll
+ * Weights are provisional and stated with the profile.
+ */
+export function tactical({ risk } = {}) {
+  let last = null;
+  const fleeAt = risk.fleeAt ?? 0.15, potionAt = risk.potionAt ?? 0.3, raceAt = Math.min(0.65, fleeAt + 0.35);
+  return (v, api) => {
+    const choose = (a, why) => { last = a?.skill || a?.kind; return { ...a, why }; };
+    const ok = (a) => a && notRejected(v, a) && (!api.legal || api.legal(a).ok);
+    const hp = v.me.maxHp ? v.me.hp / v.me.maxHp : 1;
+    const skill = (id) => v.skills.find((k) => k.id === id);
+    const reachNow = (k, f) => !k?.range || bandIdx(f.band) <= bandIdx(k.range);
+    // one declaration of an attack on a foe: no step when it reaches, else one step (Charge closes a second band itself)
+    const declare = (id, f) => {
+      const k = skill(id);
+      if (reachNow(k, f)) {
+        const plain = { kind: 'attack', skill: id, target: f.id };
+        // a ranged attack from a melee foe's contact: strike, then step away, if the attack still reaches from there
+        if (k?.range && k.range !== 'ENGAGED' && f.band === 'ENGAGED' && !f.magical && bandIdx(k.range) >= 1) {
+          const away = { ...plain, phase: [plain, { kind: 'move', dir: 'away' }] };
+          if (ok(away)) return away;
+        }
+        return ok(plain) ? plain : null;
+      }
+      const step = { kind: 'attack', skill: id, target: f.id, move: 'closer', move_target: f.id };
+      return ok(step) ? step : null;
+    };
+    // a foe's expected hit: the mean of the hits he saw from it (the highest one only overstates the race)
+    const hitOf = (f) => (f.meanHit || f.maxHit || 0.1 * (v.me.maxHp || 100));
+    const cands = [];
+    for (const f of v.foes) {
+      const seen = new Set();
+      for (const p of api.preview(f.id)) { seen.add(p.skill); const act = declare(p.skill, f); if (act) cands.push({ f, act, p, avg: avg(p) }); }
+      // an attack that closes a band itself, two bands out: no preview there, so it counts as the weakest reach
+      for (const k of v.skills.filter((k) => k.attack && !k.area && k.extraBand && !seen.has(k.id) && affordable(v, k))) {
+        if (bandIdx(f.band) - bandIdx(k.range) === 2) { const act = declare(k.id, f); if (act) cands.push({ f, act, p: { min: 0, max: 0 }, avg: 0.5 }); }
+      }
+    }
+    const best = (f) => cands.filter((x) => x.f === f).sort((a, b) => b.avg - a.avg)[0] || null;
+    const bestHit = Math.max(1, ...cands.map((x) => x.avg));
+    // area: on the band his skill reaches this Turn (its range, one step included), declared with a step only when needed
+    let area = null;
+    const a0 = areaAct(v, 2, true);
+    if (a0 && notRejected(v, a0)) {
+      const k = skill(a0.skill), f = v.foes.find((x) => x.id === a0.target);
+      const plain = { kind: 'attack', skill: a0.skill, target: a0.target };
+      area = reachNow(k, f) && ok(plain) ? plain : ok(a0) ? a0 : null;
+    }
+    const areaBand = area ? v.foes.find((x) => x.id === area.target).band : null;
+    const inArea = area ? v.foes.filter((f) => f.band === areaBand) : [];
+    const areaEach = v.areaMin || 0.75 * bestHit;
+    const areaKills = area && v.areaMin ? inArea.filter((f) => f.hp <= v.areaMin) : [];
+    const kills = cands.filter((x) => x.p.min * (x.p.strikes || 1) >= x.f.hp);
+    // 1. the action now ends the fight
+    if (v.foes.length === 1 && kills.length) return choose(kills[0].act, 'finish');
+    if (area && areaKills.length === v.foes.length) return choose(area, 'finish (area)');
+    const incoming = v.foes.reduce((n, f) => n + hitOf(f), 0);
+    // 2. the race: damage he takes while he fells them one after the other (fewest Turns first), against HP and potions
+    // he acts now: a foe that falls at his D-th Turn (counted from this one) strikes D-1 more times before it falls
+    const turnsOf = (f) => Math.ceil(f.hp / Math.max(1, best(f)?.avg || bestHit));
+    let done = 0, taken = 0;
+    for (const f of [...v.foes].sort((a, b) => turnsOf(a) - turnsOf(b))) { done += turnsOf(f); taken += hitOf(f) * (done - 1); }
+    if (area && inArea.length > 1) {
+      const d = Math.ceil(Math.max(...inArea.map((f) => f.hp)) / Math.max(1, areaEach));
+      taken = Math.min(taken, inArea.reduce((n, f) => n + hitOf(f) * (d - 1), 0) + v.foes.filter((f) => !inArea.includes(f)).reduce((n, f) => n + hitOf(f) * (d + turnsOf(f) - 1), 0));
+    }
+    const heal = v.potionHeal || 0.3 * (v.me.maxHp || 100), healed = Math.min(heal, Math.max(0, (v.me.maxHp || v.me.hp) - v.me.hp));
+    const survives = (h) => Math.floor(Math.max(0, h - 1) / Math.max(1, incoming));
+    const potionGain = v.potions.hp ? survives(v.me.hp + healed) - survives(v.me.hp) - 1 : -1;
+    // lost: he falls before the last foe, also when he drinks once more (each drink costs one Turn of all their hits)
+    const wins = (h, drinks) => taken + drinks * incoming < h;
+    const lost = !wins(v.me.hp, 0) && !(v.potions.hp && wins(v.me.hp + healed, 1));
+    // (or earlier, while his HP still bears three failed escape rolls against foes in contact, when the race is
+    // lost clearly: a quarter more damage than his HP and a potion hold; seen hits are few and the estimate rough)
+    const engaged = v.foes.some((f) => f.band === 'ENGAGED');
+    const clearly = taken >= 1.25 * (v.me.hp + (v.potions.hp ? healed - incoming : 0));
+    if (lost && (hp < raceAt || (engaged && clearly && v.me.hp <= 3 * incoming)) && v.canFlee && notRejected(v, { kind: 'flee' })) return choose({ kind: 'flee' }, 'lost race');
+    // 3. a kill that removes enough incoming damage to survive the round
+    const opts = kills.map((x) => ({ act: x.act, removed: hitOf(x.f), n: 1, why: 'sure kill' }));
+    if (areaKills.length) opts.push({ act: area, removed: areaKills.reduce((n, f) => n + hitOf(f), 0) + 0.01, n: areaKills.length, why: areaKills.length > 1 ? 'area multi-kill' : 'area kill' });
+    const killNow = opts.sort((a, b) => b.n - a.n || b.removed - a.removed)[0] || null;
+    const fallsAnyway = v.me.hp <= incoming;
+    if (killNow && (!fallsAnyway || v.me.hp > incoming - killNow.removed)) return choose(killNow.act, killNow.why);
+    // 4. a potion that buys a Turn he can act in
+    const drink = potionAct(v, 'hp');
+    // (or that turns a race he loses now into one he wins: the drinking Turn paid)
+    const savesRace = !wins(v.me.hp, 0) && v.potions.hp && wins(v.me.hp + healed, 1);
+    if (drink && ok(drink) && (savesRace || potionGain > 0) && ((fallsAnyway && v.me.hp + heal > incoming) || (hp < potionAt && v.me.hp <= 2 * incoming) || (savesRace && v.me.hp <= 2 * incoming))) return choose(drink, savesRace ? 'potion (wins the race)' : fallsAnyway ? 'potion (tempo)' : 'potion (threshold)');
+    if (killNow) return choose(killNow.act, killNow.why + ' (no better option)');
+    // 5. out of the resource his attacks need
+    const res = resourcePotion(v);
+    if (res && ok(res)) return choose(res, 'resource potion');
+    // 6. defence by value against what he expects before his next Turn (foes that struck him last round, seen hits).
+    //    As his main action it delays his whole race by one Turn, which costs all incoming hits minus what it holds:
+    //    worth it only when it holds (nearly) all of them; otherwise a defence rides along with a step (8.)
+    const striking = v.foes.filter((f) => f.struckLastRound);
+    const holds = (k) => striking.reduce((n, f) => {
+      const g = k.guard, h = hitOf(f);
+      return n + Math.min(h, (f.magical ? g.mdef || 0 : g.def || 0) + h * (g.pct || 0) / 100);
+    }, 0) + Math.min(k.guard.barrier || 0, striking.reduce((n, f) => n + hitOf(f), 0));
+    const defence = v.skills.filter((k) => k.defensive && k.guard && affordable(v, k) && k.id !== last).map((k) => ({ k, held: holds(k) })).sort((a, b) => b.held - a.held)[0];
+    const anyReach = cands.length > 0 || !!area;
+    if (defence && anyReach && defence.held >= 0.9 * incoming && incoming >= 0.1 * (v.me.maxHp || 100)) {
+      const act = { kind: 'skill', skill: defence.k.id, ...(defence.k.reposition ? { dir: 'away' } : {}) };
+      if (ok(act)) return choose(act, `defence (holds ${Math.round(defence.held)} of ${Math.round(incoming)})`);
+    }
+    // 7. offence: area on a group, else the most dangerous foe he can reach
+    if (area) return choose(area, 'area');
+    const t = [...cands].sort((x, y) => y.f.dealt - x.f.dealt || x.f.hp - y.f.hp || y.avg - x.avg)[0];
+    if (t) return choose(best(t.f).act, 'threat');
+    // 8. nothing reaches: step closer, with a defence in the same Turn when he has one
+    const f = [...v.foes].sort((a, b) => bandIdx(a.band) - bandIdx(b.band))[0];
+    const step = f && { kind: 'move', dir: 'closer', target: f.id };
+    const guard = v.skills.filter((k) => k.defensive && k.guard && !k.reposition && affordable(v, k)).sort((a, b) => holds(b) - holds(a))[0];
+    if (step && guard && striking.length && holds(guard) > 0) { const both = { kind: 'skill', skill: guard.id, phase: [step, { kind: 'skill', skill: guard.id }] }; if (ok(both)) return choose(both, 'approach under guard'); }
+    return choose(firstOk(v, step) || { kind: 'hold' }, 'approach');
+  };
+}
+
 /** The decision procedure of a resolved profile (core/profiles.mjs). */
 export function policyOf(profile, { seed = 1 } = {}) {
   const t = profile.tactics;
   if (t.policy === 'novice') return novice({ epsilon: t.epsilon ?? 0.15, potionAt: profile.risk.potionAt ?? 0.2, seed });
+  if (t.policy === 'tactical') return tactical({ risk: profile.risk });
   if (t.policy === 'heuristic') return heuristic({ risk: profile.risk, verify: !!t.verify && t.info === 'L2', turnAware: !!t.turn_aware });
   throw Error(`unknown policy ${t.policy}`);
 }

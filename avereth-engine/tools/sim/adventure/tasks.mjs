@@ -42,7 +42,7 @@ const nameOf = (x, d) => (typeof x === 'string' ? x : x?.name || d);
 
 const KEYS = new Set(['id', 'pair', 'key', 'label', 'cls', 'level', 'kit', 'gear', 'potions', 'companions', 'build', 'profile', 'profile_overrides', 'strategy', 'strategy_overrides',
   'home', 'death_policy', 'max_contracts', 'stop_level', 'max_days', 'market', 'fallback', 'idle_days', 'retries', 'max_fights', 'avoid_after', 'max_reloads',
-  'danger_behaviour', 'encounter', 'stop_turn_ins', 'follow_up', 'trace', 'kinds', 'catch_tries', 'drive_tries']);
+  'danger_behaviour', 'danger_choice', 'encounter', 'stop_turn_ins', 'follow_up', 'trace', 'kinds', 'catch_tries', 'drive_tries']);
 const ELSEWHERE = { mode: 'travel.journey (travel modes are not in the adventure loop)', animals: 'travel.journey', agi: 'travel.journey (the AGI pace is not in the adventure loop)',
   base_kph: 'travel.journey', prefer: 'travel.journey', stats: 'the build key (its weights set the stats)', evolution: 'progression (the loop takes the offers as they come)',
   foe: 'tactics.fight', count: 'tactics.fight or encounter', band: 'tactics.fight', opening: 'tactics.fight', danger: 'danger_behaviour',
@@ -54,7 +54,9 @@ export function checkKeys(cs) {
   if (cs.kinds != null && !(Array.isArray(cs.kinds) && cs.kinds.length && cs.kinds.every((k) => ['hunt', 'catch', 'drive'].includes(k)))) throw Error(`kinds: a list of "hunt", "catch", "drive", not ${JSON.stringify(cs.kinds)}`);
   if (cs.encounter != null && cs.encounter !== 'quota' && !(typeof cs.encounter === 'object' && Number.isInteger(cs.encounter.fixed) && cs.encounter.fixed >= 1 && cs.encounter.fixed <= 6)) throw Error(`encounter: 'quota' or {fixed: 1..6}, not ${JSON.stringify(cs.encounter)}`);
 }
-const dangerOf = (cs) => ({ ...(cs.danger_behaviour ? { behaviour: cs.danger_behaviour } : {}) });
+// danger_choice: 'fight' (default: every PULSE danger is fought, a stress assumption) or 'judge' (BAL-I-04: a group PULSE
+// shows as of a higher rank is avoided, he turns back)
+const dangerOf = (cs) => ({ ...(cs.danger_behaviour ? { behaviour: cs.danger_behaviour } : {}), ...(cs.danger_choice ? { choice: cs.danger_choice } : {}) });
 
 /** The road's PULSE II fights of a run (kept ones): count, matched, anonymous, by land and by family. */
 function roadPulseOf(encounters) {
@@ -151,7 +153,12 @@ export const adventureTask = {
       board: r.board, promotions: r.promotions, first_promotion_level: r.promotions[0]?.level ?? null, registration_fee: r.registration?.fee ?? null,
       gold_by: r.gold_by, xp_by: r.xp_by, class: r.class, developments: r.developments.length, violations: r.violations, violation_count: r.violations.length,
       kinds: (cs.kinds || ['hunt']).join('+'), level_at: r.level_at, contract_log: r.contracts.map((x) => ({ n: x.n, id: x.id, source: x.source, kind: x.kind, ...(x.field ? { field: x.field } : {}), title: x.title, species: x.species, window: x.window, need: x.need, done: x.done, outcome: x.outcome, reached: x.reached, home: x.home,
-        ...(x.death ? { death: x.death } : {}), ...(x.reverted ? { reverted: true } : {}), pay: x.pay ?? 0, xp: x.quest_xp ?? 0, ...(x.pay_gross != null ? { pay_gross: x.pay_gross } : {}), ...(x.xp_gross != null ? { xp_gross: x.xp_gross } : {}), pc_level: x.pc_level, minutes: x.minutes ?? null })),
+        ...(x.death ? { death: x.death } : {}), ...(x.reverted ? { reverted: true } : {}), pay: x.pay ?? 0, xp: x.quest_xp ?? 0, ...(x.pay_gross != null ? { pay_gross: x.pay_gross } : {}), ...(x.xp_gross != null ? { xp_gross: x.xp_gross } : {}),
+        // BAL-I-03: his level as he took the contract and as this attempt started; pc_level = after the attempt (as before)
+        pc_level_accepted: x.pc_level_accepted ?? null, pc_level_start: x.pc_level_start ?? null, retry: !!x.retry, avoided: x.avoided || 0, ...(x.lab_level != null ? { lab_level: x.lab_level, lab_fam: x.lab_fam } : {}), pc_level: x.pc_level, minutes: x.minutes ?? null })),
+      // BAL-I-06: what an E adventurer of the career holds at the end: skills with proficiency, worn pieces (quality, rank)
+      skills_end: Object.fromEntries(Object.entries(adv.pc.skills || {}).map(([id, k]) => [id, k.prof ?? 1])),
+      gear_end: Object.fromEntries(['weapon', 'armor', 'offhand'].map((k) => [k, eq[k]?.object ? (({ quality, rank, base }) => `${quality || '?'} ${rank || '?'} ${base || ''}`.trim())(adv.s.objects[eq[k].object]?.profile || {}) : typeof eq[k] === 'string' ? `starter ${eq[k]}` : null])),
       gear_gold: gear.total, gear_ranks: ['weapon', 'armor', 'offhand'].map((k) => (eq[k]?.object ? adv.s.objects[eq[k].object]?.profile?.rank || '?' : '-')).join(''),
       potions_left: hpPotions(adv),
       purchases: r.purchases.length, sales: r.sales.length, lodging: r.lodging, assumptions: r.assumptions, status_detail: 'state',

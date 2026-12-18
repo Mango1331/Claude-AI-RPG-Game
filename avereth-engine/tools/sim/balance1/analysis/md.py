@@ -4,12 +4,14 @@ f=sys.argv[1]; rk=sys.argv[2].split('+'); ck=sys.argv[3].split('+'); flt=[a.spli
 NAMES={'warrior':'Krieger','mage':'Magier','rogue':'Schurke'}
 def get(r,k):
     if k=='case': return r['case'].split('|')[0]
+    if k=='pol': return ((r['spec'].get('profile_overrides') or {}).get('tactics') or {}).get('policy','heuristic')
     if k=='kitn':
         v=r['spec'].get('kit'); return v if isinstance(v,str) else '+'.join(x.split('.')[1] for x in v)
     v=r['spec'][k] if k in r['spec'] else r.get(k)
     if isinstance(v,dict): v=''.join(f'{a}{b}' for a,b in v.items())
     return NAMES.get(v,v) if isinstance(v,str) else v
-rows=[json.loads(l) for l in open(f)]
+import gzip
+rows=[json.loads(l) for l in (gzip.open(f,'rt') if f.endswith('.gz') else open(f))]
 rows=[r for r in rows if r['status']=='ok' and all(str(get(r,k))==v for k,v in flt)]
 C=collections.defaultdict(list)
 for r in rows: C[(tuple(get(r,k) for k in rk), tuple(get(r,k) for k in ck))].append(r)

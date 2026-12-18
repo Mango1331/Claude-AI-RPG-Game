@@ -26,7 +26,7 @@ function fightRow(cs, r, adv) {
     cls: cs.cls, level: cs.level, rank: rankOf(cs.level, adv.c), path: r.path, info: r.info, behaviour: r.behaviour, status_detail: r.status_detail,
     foe: foeLabel(cs), count: cs.foes ? cs.foes.reduce((n, f) => n + (f.count || 1), 0) : cs.count ?? 1, gap: cs.foes ? null : cs.gap ?? 0, type: cs.type || 'normal',
     party: (cs.companions || []).length, band: cs.band || 'MEDIUM',
-    outcome: r.outcome, rounds: r.rounds, minutes: r.minutes, hp_share: Math.round((r.after.hp / r.max.hp) * 1000) / 1000,
+    outcome: r.outcome, rounds: r.rounds, minutes: r.minutes, foes_before_pc: r.foes_before_pc ?? null, hp_share: Math.round((r.after.hp / r.max.hp) * 1000) / 1000,
     hp_used: used('hp'), mp_used: used('mp'), sta_used: used('sta'), potions: r.items_used, xp_pc: r.xp.pc || 0, xp: r.xp, gold: r.gold, loot_objects: r.items_gained,
     killed: r.killed, escaped_foes: r.escaped_foes, intents: r.intents, decisions: r.decisions, rejections: r.rejections, fallbacks: r.fallbacks,
     ...(r.trace ? { trace: r.trace } : {}),

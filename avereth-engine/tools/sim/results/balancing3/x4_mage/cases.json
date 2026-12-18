@@ -1,0 +1,1658 @@
+[
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "aoe",
+  "id": "wolf4|{\"kit\":\"aoe\",\"level\":3}",
+  "foe": "wolf",
+  "count": 4,
+  "pair": "1d604x8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "aoe",
+  "id": "goblin2|{\"kit\":\"aoe\",\"level\":3}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "1d604x8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "aoe",
+  "id": "goblin3|{\"kit\":\"aoe\",\"level\":3}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1d604x8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 5,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "aoe",
+  "id": "spirit1+5|{\"kit\":\"aoe\",\"level\":3}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "1d604x8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "aoe",
+  "id": "spirit2|{\"kit\":\"aoe\",\"level\":3}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1d604x8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "aoe",
+  "id": "bandit1|{\"kit\":\"aoe\",\"level\":3}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "1d604x8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "aoe",
+  "id": "bandit2|{\"kit\":\"aoe\",\"level\":3}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1d604x8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "aoe",
+  "id": "guard1|{\"kit\":\"aoe\",\"level\":3}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "1d604x8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "aoe",
+  "id": "ogre1|{\"kit\":\"aoe\",\"level\":3}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "1d604x8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "single",
+  "id": "wolf4|{\"kit\":\"single\",\"level\":3}",
+  "foe": "wolf",
+  "count": 4,
+  "pair": "19w3v85"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "single",
+  "id": "goblin2|{\"kit\":\"single\",\"level\":3}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "19w3v85"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "single",
+  "id": "goblin3|{\"kit\":\"single\",\"level\":3}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "19w3v85"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 5,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "single",
+  "id": "spirit1+5|{\"kit\":\"single\",\"level\":3}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "19w3v85"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "single",
+  "id": "spirit2|{\"kit\":\"single\",\"level\":3}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "19w3v85"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "single",
+  "id": "bandit1|{\"kit\":\"single\",\"level\":3}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "19w3v85"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "single",
+  "id": "bandit2|{\"kit\":\"single\",\"level\":3}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "19w3v85"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "single",
+  "id": "guard1|{\"kit\":\"single\",\"level\":3}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "19w3v85"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 3,
+  "kit": "single",
+  "id": "ogre1|{\"kit\":\"single\",\"level\":3}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "19w3v85"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "aoe",
+  "id": "wolf4|{\"kit\":\"aoe\",\"level\":8}",
+  "foe": "wolf",
+  "count": 4,
+  "pair": "1i7pvt"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "aoe",
+  "id": "goblin2|{\"kit\":\"aoe\",\"level\":8}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "1i7pvt"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "aoe",
+  "id": "goblin3|{\"kit\":\"aoe\",\"level\":8}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1i7pvt"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 5,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "aoe",
+  "id": "spirit1+5|{\"kit\":\"aoe\",\"level\":8}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "1i7pvt"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "aoe",
+  "id": "spirit2|{\"kit\":\"aoe\",\"level\":8}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1i7pvt"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "aoe",
+  "id": "bandit1|{\"kit\":\"aoe\",\"level\":8}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "1i7pvt"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "aoe",
+  "id": "bandit2|{\"kit\":\"aoe\",\"level\":8}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1i7pvt"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "aoe",
+  "id": "guard1|{\"kit\":\"aoe\",\"level\":8}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "1i7pvt"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "aoe",
+  "id": "ogre1|{\"kit\":\"aoe\",\"level\":8}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "1i7pvt"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "single",
+  "id": "wolf4|{\"kit\":\"single\",\"level\":8}",
+  "foe": "wolf",
+  "count": 4,
+  "pair": "7qu6nc"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "single",
+  "id": "goblin2|{\"kit\":\"single\",\"level\":8}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "7qu6nc"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "single",
+  "id": "goblin3|{\"kit\":\"single\",\"level\":8}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "7qu6nc"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 5,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "single",
+  "id": "spirit1+5|{\"kit\":\"single\",\"level\":8}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "7qu6nc"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "single",
+  "id": "spirit2|{\"kit\":\"single\",\"level\":8}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "7qu6nc"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "single",
+  "id": "bandit1|{\"kit\":\"single\",\"level\":8}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "7qu6nc"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "single",
+  "id": "bandit2|{\"kit\":\"single\",\"level\":8}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "7qu6nc"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "single",
+  "id": "guard1|{\"kit\":\"single\",\"level\":8}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "7qu6nc"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "kit": "single",
+  "id": "ogre1|{\"kit\":\"single\",\"level\":8}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "7qu6nc"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "aoe",
+  "id": "wolf4|{\"kit\":\"aoe\",\"level\":12}",
+  "foe": "wolf",
+  "count": 4,
+  "pair": "yp4raw"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "aoe",
+  "id": "goblin2|{\"kit\":\"aoe\",\"level\":12}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "yp4raw"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "aoe",
+  "id": "goblin3|{\"kit\":\"aoe\",\"level\":12}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "yp4raw"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 5,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "aoe",
+  "id": "spirit1+5|{\"kit\":\"aoe\",\"level\":12}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "yp4raw"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "aoe",
+  "id": "spirit2|{\"kit\":\"aoe\",\"level\":12}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "yp4raw"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "aoe",
+  "id": "bandit1|{\"kit\":\"aoe\",\"level\":12}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "yp4raw"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "aoe",
+  "id": "bandit2|{\"kit\":\"aoe\",\"level\":12}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "yp4raw"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "aoe",
+  "id": "guard1|{\"kit\":\"aoe\",\"level\":12}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "yp4raw"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "aoe",
+  "id": "ogre1|{\"kit\":\"aoe\",\"level\":12}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "yp4raw"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "single",
+  "id": "wolf4|{\"kit\":\"single\",\"level\":12}",
+  "foe": "wolf",
+  "count": 4,
+  "pair": "shs95b"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "single",
+  "id": "goblin2|{\"kit\":\"single\",\"level\":12}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "shs95b"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "single",
+  "id": "goblin3|{\"kit\":\"single\",\"level\":12}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "shs95b"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 5,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "single",
+  "id": "spirit1+5|{\"kit\":\"single\",\"level\":12}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "shs95b"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "single",
+  "id": "spirit2|{\"kit\":\"single\",\"level\":12}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "shs95b"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "single",
+  "id": "bandit1|{\"kit\":\"single\",\"level\":12}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "shs95b"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "single",
+  "id": "bandit2|{\"kit\":\"single\",\"level\":12}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "shs95b"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "single",
+  "id": "guard1|{\"kit\":\"single\",\"level\":12}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "shs95b"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "kit": "single",
+  "id": "ogre1|{\"kit\":\"single\",\"level\":12}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "shs95b"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "aoe",
+  "id": "wolf4|{\"kit\":\"aoe\",\"level\":16}",
+  "foe": "wolf",
+  "count": 4,
+  "pair": "yxuxx8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "aoe",
+  "id": "goblin2|{\"kit\":\"aoe\",\"level\":16}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "yxuxx8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "aoe",
+  "id": "goblin3|{\"kit\":\"aoe\",\"level\":16}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "yxuxx8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 5,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "aoe",
+  "id": "spirit1+5|{\"kit\":\"aoe\",\"level\":16}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "yxuxx8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "aoe",
+  "id": "spirit2|{\"kit\":\"aoe\",\"level\":16}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "yxuxx8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "aoe",
+  "id": "bandit1|{\"kit\":\"aoe\",\"level\":16}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "yxuxx8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "aoe",
+  "id": "bandit2|{\"kit\":\"aoe\",\"level\":16}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "yxuxx8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "aoe",
+  "id": "guard1|{\"kit\":\"aoe\",\"level\":16}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "yxuxx8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "aoe",
+  "id": "ogre1|{\"kit\":\"aoe\",\"level\":16}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "yxuxx8"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "single",
+  "id": "wolf4|{\"kit\":\"single\",\"level\":16}",
+  "foe": "wolf",
+  "count": 4,
+  "pair": "mx94qb"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "single",
+  "id": "goblin2|{\"kit\":\"single\",\"level\":16}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "mx94qb"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "single",
+  "id": "goblin3|{\"kit\":\"single\",\"level\":16}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "mx94qb"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 5,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "single",
+  "id": "spirit1+5|{\"kit\":\"single\",\"level\":16}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "mx94qb"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "single",
+  "id": "spirit2|{\"kit\":\"single\",\"level\":16}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "mx94qb"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "single",
+  "id": "bandit1|{\"kit\":\"single\",\"level\":16}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "mx94qb"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "single",
+  "id": "bandit2|{\"kit\":\"single\",\"level\":16}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "mx94qb"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "single",
+  "id": "guard1|{\"kit\":\"single\",\"level\":16}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "mx94qb"
+ },
+ {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 16,
+  "kit": "single",
+  "id": "ogre1|{\"kit\":\"single\",\"level\":16}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "mx94qb"
+ }
+]

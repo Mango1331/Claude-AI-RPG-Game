@@ -1,0 +1,2324 @@
+[
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L5.warrens.profile|{\"cls\":\"warrior\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 5
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 5
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "14x6hdz"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L5.warrens.none|{\"cls\":\"warrior\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 5
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 5
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "14x6hdz"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L5.crypt.profile|{\"cls\":\"warrior\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "14x6hdz"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L5.crypt.none|{\"cls\":\"warrior\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "14x6hdz"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L5.road.profile|{\"cls\":\"warrior\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "14x6hdz"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L5.road.none|{\"cls\":\"warrior\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "14x6hdz"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L12.warrens.profile|{\"cls\":\"warrior\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 12
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 12
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "ofyyjp"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L12.warrens.none|{\"cls\":\"warrior\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 12
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 12
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "ofyyjp"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L12.crypt.profile|{\"cls\":\"warrior\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "ofyyjp"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L12.crypt.none|{\"cls\":\"warrior\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "ofyyjp"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L12.road.profile|{\"cls\":\"warrior\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "ofyyjp"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L12.road.none|{\"cls\":\"warrior\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "ofyyjp"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L18.warrens.profile|{\"cls\":\"warrior\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 18
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 18
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "mr5zen"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L18.warrens.none|{\"cls\":\"warrior\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 18
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 18
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "mr5zen"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L18.crypt.profile|{\"cls\":\"warrior\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "mr5zen"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L18.crypt.none|{\"cls\":\"warrior\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "mr5zen"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L18.road.profile|{\"cls\":\"warrior\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "mr5zen"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "id": "L18.road.none|{\"cls\":\"warrior\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "mr5zen"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L5.warrens.profile|{\"cls\":\"mage\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 5
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 5
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "1sqe81z"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L5.warrens.none|{\"cls\":\"mage\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 5
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 5
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "1sqe81z"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L5.crypt.profile|{\"cls\":\"mage\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "1sqe81z"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L5.crypt.none|{\"cls\":\"mage\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "1sqe81z"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L5.road.profile|{\"cls\":\"mage\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "1sqe81z"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L5.road.none|{\"cls\":\"mage\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "1sqe81z"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L12.warrens.profile|{\"cls\":\"mage\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 12
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 12
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "jpz351"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L12.warrens.none|{\"cls\":\"mage\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 12
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 12
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "jpz351"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L12.crypt.profile|{\"cls\":\"mage\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "jpz351"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L12.crypt.none|{\"cls\":\"mage\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "jpz351"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L12.road.profile|{\"cls\":\"mage\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "jpz351"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L12.road.none|{\"cls\":\"mage\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "jpz351"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L18.warrens.profile|{\"cls\":\"mage\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 18
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 18
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "v7kr7j"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L18.warrens.none|{\"cls\":\"mage\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 18
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 18
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "v7kr7j"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L18.crypt.profile|{\"cls\":\"mage\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "v7kr7j"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L18.crypt.none|{\"cls\":\"mage\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "v7kr7j"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L18.road.profile|{\"cls\":\"mage\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "v7kr7j"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "id": "L18.road.none|{\"cls\":\"mage\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "v7kr7j"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L5.warrens.profile|{\"cls\":\"rogue\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 5
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 5
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "1r5o8cf"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L5.warrens.none|{\"cls\":\"rogue\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 5
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 5
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "1r5o8cf"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L5.crypt.profile|{\"cls\":\"rogue\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "1r5o8cf"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L5.crypt.none|{\"cls\":\"rogue\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "1r5o8cf"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L5.road.profile|{\"cls\":\"rogue\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "1r5o8cf"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L5.road.none|{\"cls\":\"rogue\"}",
+  "level": 5,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "1r5o8cf"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L12.warrens.profile|{\"cls\":\"rogue\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 12
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 12
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "z0zvl9"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L12.warrens.none|{\"cls\":\"rogue\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 12
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 12
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "z0zvl9"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L12.crypt.profile|{\"cls\":\"rogue\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "z0zvl9"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L12.crypt.none|{\"cls\":\"rogue\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "z0zvl9"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L12.road.profile|{\"cls\":\"rogue\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "z0zvl9"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L12.road.none|{\"cls\":\"rogue\"}",
+  "level": 12,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "z0zvl9"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L18.warrens.profile|{\"cls\":\"rogue\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 18
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 18
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "2sfw7"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L18.warrens.none|{\"cls\":\"rogue\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "foe": "goblin",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 3,
+    "gap": 0
+   },
+   {
+    "foes": [
+     {
+      "anchor": "goblin",
+      "count": 2,
+      "level": 18
+     },
+     {
+      "anchor": "goblin_shaman",
+      "count": 1,
+      "level": 18
+     }
+    ]
+   },
+   {
+    "foe": "goblin",
+    "count": 1,
+    "type": "elite",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "2sfw7"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L18.crypt.profile|{\"cls\":\"rogue\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "2sfw7"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L18.crypt.none|{\"cls\":\"rogue\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "foe": "skeleton",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "spirit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "ghoul",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "foe": "skeleton",
+    "count": 1,
+    "type": "boss",
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "2sfw7"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L18.road.profile|{\"cls\":\"rogue\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "profile",
+  "pair": "2sfw7"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "id": "L18.road.none|{\"cls\":\"rogue\"}",
+  "level": 18,
+  "sequence": [
+   {
+    "npc": "bandit",
+    "count": 1,
+    "gap": 0
+   },
+   {
+    "foe": "wolf",
+    "count": 2,
+    "gap": 0
+   },
+   {
+    "npc": "bandit",
+    "count": 2,
+    "gap": 0
+   }
+  ],
+  "rest": "none",
+  "pair": "2sfw7"
+ }
+]

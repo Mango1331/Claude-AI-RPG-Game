@@ -1,0 +1,249 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "tactics.fight",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "d0ce8e57437e06bd3c1aa0df19838b04179ffae2",
+ "source_sha256": "714dfc413a9e6fe847708802a908ba8e9755cbd6a83d476e168ab59e370b8a82",
+ "tool_sha256": "3d2c9453ec728a59d28052d797e06b116930ab0c4c78a93cc37ecf42f2a5c19b",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing III x4b · where the mage's edge comes from: the start distance (SHORT/MEDIUM/LONG, foe opens) for all three classes, and stronger damage cuts for the mage (-10/-20/-30 %) to find where his certain wins start to fall.",
+  "task": "tactics.fight",
+  "reps": 20,
+  "pair_ignore": [
+   "foe",
+   "npc",
+   "count",
+   "gap"
+  ],
+  "defaults": {
+   "stats": "balanced",
+   "potions": {
+    "hp": 1
+   },
+   "band": "MEDIUM",
+   "opening": "foe",
+   "gap": 0,
+   "path": "play",
+   "trace": "none",
+   "profile_overrides": {
+    "tactics": {
+     "policy": "tactical"
+    }
+   },
+   "kit": "aoe"
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ],
+   "level": [
+    5,
+    12,
+    18
+   ],
+   "band": [
+    "SHORT",
+    "MEDIUM",
+    "LONG"
+   ]
+  },
+  "variants": [
+   null,
+   {
+    "id": "mage_dmg10",
+    "label": "his magical damage -10 %",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "mods": [
+        {
+         "id": "mage_dmg10",
+         "when": {
+          "side": "pc",
+          "class": "mage",
+          "damage_type": "magical"
+         },
+         "dmg_pct": -10
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "mage_dmg20",
+    "label": "his magical damage -20 % (threshold search)",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "mods": [
+        {
+         "id": "mage_dmg20",
+         "when": {
+          "side": "pc",
+          "class": "mage",
+          "damage_type": "magical"
+         },
+         "dmg_pct": -20
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "mage_dmg30",
+    "label": "his magical damage -30 % (threshold search)",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "mods": [
+        {
+         "id": "mage_dmg30",
+         "when": {
+          "side": "pc",
+          "class": "mage",
+          "damage_type": "magical"
+         },
+         "dmg_pct": -30
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "cases": [
+   {
+    "id": "goblin3",
+    "foe": "goblin",
+    "count": 3
+   },
+   {
+    "id": "wolf4",
+    "foe": "wolf",
+    "count": 4
+   },
+   {
+    "id": "bandit2",
+    "npc": "bandit",
+    "count": 2
+   },
+   {
+    "id": "guard1",
+    "npc": "guard",
+    "count": 1
+   },
+   {
+    "id": "ogre1",
+    "foe": "ogre",
+    "count": 1
+   },
+   {
+    "id": "spirit2",
+    "foe": "spirit",
+    "count": 2
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  },
+  {
+   "id": "mage_dmg10",
+   "label": "his magical damage -10 %",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "mods": [
+       {
+        "id": "mage_dmg10",
+        "when": {
+         "side": "pc",
+         "class": "mage",
+         "damage_type": "magical"
+        },
+        "dmg_pct": -10
+       }
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "mage_dmg20",
+   "label": "his magical damage -20 % (threshold search)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "mods": [
+       {
+        "id": "mage_dmg20",
+        "when": {
+         "side": "pc",
+         "class": "mage",
+         "damage_type": "magical"
+        },
+        "dmg_pct": -20
+       }
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "mage_dmg30",
+   "label": "his magical damage -30 % (threshold search)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "mods": [
+       {
+        "id": "mage_dmg30",
+        "when": {
+         "side": "pc",
+         "class": "mage",
+         "damage_type": "magical"
+        },
+        "dmg_pct": -30
+       }
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  }
+ ],
+ "cases": 162,
+ "reps": 20
+}

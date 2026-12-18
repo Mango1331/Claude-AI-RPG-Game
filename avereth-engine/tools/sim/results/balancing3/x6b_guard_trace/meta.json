@@ -1,0 +1,337 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "tactics.fight",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "d0ce8e57437e06bd3c1aa0df19838b04179ffae2",
+ "source_sha256": "714dfc413a9e6fe847708802a908ba8e9755cbd6a83d476e168ab59e370b8a82",
+ "tool_sha256": "3d2c9453ec728a59d28052d797e06b116930ab0c4c78a93cc37ecf42f2a5c19b",
+ "content_sha256": "a77f2f3493c769b96a8a3a76c72b6a9d2b789429524038a7b2d7274f3a8b24d7",
+ "variant": {
+  "id": "guard_minor_b2",
+  "label": "Guard as the secondary action, product effect (B-II)",
+  "product": false,
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "op": "set",
+    "value": {
+     "minor_skills": [
+      "warrior.guard"
+     ]
+    }
+   }
+  ],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing III x6b · Guard as the secondary action with the full decision trace: in how many of his Turns after a foe struck him he guards (the \"duty\" question).",
+  "task": "tactics.fight",
+  "reps": 10,
+  "pair_ignore": [
+   "foe",
+   "npc",
+   "count",
+   "gap"
+  ],
+  "defaults": {
+   "stats": "balanced",
+   "potions": {
+    "hp": 1
+   },
+   "band": "MEDIUM",
+   "opening": "foe",
+   "gap": 0,
+   "path": "play",
+   "trace": "all",
+   "profile_overrides": {
+    "tactics": {
+     "policy": "tactical"
+    }
+   },
+   "cls": "warrior",
+   "kit": "aoe"
+  },
+  "grid": {
+   "level": [
+    5,
+    12,
+    18
+   ]
+  },
+  "variants": [
+   {
+    "id": "guard_minor_b2",
+    "label": "Guard as the secondary action, product effect (B-II)",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "minor_skills": [
+        "warrior.guard"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "guard_minor_half",
+    "label": "Guard as the secondary action, half effect (1 + VIT×0.25)",
+    "patches": [
+     {
+      "target": "classes.json:skills[2].effects",
+      "set": [
+       {
+        "kind": "temp_def",
+        "base": 1,
+        "stat": "VIT",
+        "coef": 0.25,
+        "floor": true,
+        "until": "own_next_turn"
+       }
+      ]
+     },
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "minor_skills": [
+        "warrior.guard"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "guard_minor_sta10",
+    "label": "Guard as the secondary action, 10 STA (product 5)",
+    "patches": [
+     {
+      "target": "classes.json:skills[2].cost.amount",
+      "set": 10
+     },
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "minor_skills": [
+        "warrior.guard"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "combo_a",
+    "label": "A: basic3 + potion_minor + guard_minor + sig_bandit + road_region (B-II)",
+    "patches": [
+     {
+      "target": "classes.json:skills[0].cost.amount",
+      "set": 3
+     },
+     {
+      "target": "classes.json:skills[35].cost.amount",
+      "set": 3
+     },
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "potion_minor": true,
+       "minor_skills": [
+        "warrior.guard"
+       ],
+       "signature_level": {
+        "bandit": 10
+       },
+       "road_human_levels": {
+        "cael": [
+         1,
+         3
+        ],
+        "vale": [
+         2,
+         4
+        ],
+        "nord": [
+         2,
+         5
+        ],
+        "sued": [
+         2,
+         5
+        ],
+        "dusk": [
+         3,
+         6
+        ],
+        "fang": [
+         3,
+         6
+        ],
+        "ash": [
+         4,
+         6
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "cases": [
+   {
+    "id": "goblin1",
+    "foe": "goblin",
+    "count": 1
+   },
+   {
+    "id": "goblin3",
+    "foe": "goblin",
+    "count": 3
+   },
+   {
+    "id": "bandit2",
+    "npc": "bandit",
+    "count": 2
+   },
+   {
+    "id": "ogre1",
+    "foe": "ogre",
+    "count": 1
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "guard_minor_b2",
+   "label": "Guard as the secondary action, product effect (B-II)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "minor_skills": [
+       "warrior.guard"
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "guard_minor_half",
+   "label": "Guard as the secondary action, half effect (1 + VIT×0.25)",
+   "product": false,
+   "patches": [
+    {
+     "target": "classes.json:skills[2].effects",
+     "op": "set",
+     "value": [
+      {
+       "kind": "temp_def",
+       "base": 1,
+       "stat": "VIT",
+       "coef": 0.25,
+       "floor": true,
+       "until": "own_next_turn"
+      }
+     ]
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "minor_skills": [
+       "warrior.guard"
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "guard_minor_sta10",
+   "label": "Guard as the secondary action, 10 STA (product 5)",
+   "product": false,
+   "patches": [
+    {
+     "target": "classes.json:skills[2].cost.amount",
+     "op": "set",
+     "value": 10
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "minor_skills": [
+       "warrior.guard"
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "combo_a",
+   "label": "A: basic3 + potion_minor + guard_minor + sig_bandit + road_region (B-II)",
+   "product": false,
+   "patches": [
+    {
+     "target": "classes.json:skills[0].cost.amount",
+     "op": "set",
+     "value": 3
+    },
+    {
+     "target": "classes.json:skills[35].cost.amount",
+     "op": "set",
+     "value": 3
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "potion_minor": true,
+      "minor_skills": [
+       "warrior.guard"
+      ],
+      "signature_level": {
+       "bandit": 10
+      },
+      "road_human_levels": {
+       "cael": [
+        1,
+        3
+       ],
+       "vale": [
+        2,
+        4
+       ],
+       "nord": [
+        2,
+        5
+       ],
+       "sued": [
+        2,
+        5
+       ],
+       "dusk": [
+        3,
+        6
+       ],
+       "fang": [
+        3,
+        6
+       ],
+       "ash": [
+        4,
+        6
+       ]
+      }
+     }
+    }
+   ],
+   "lab": {}
+  }
+ ],
+ "cases": 12,
+ "reps": 10
+}

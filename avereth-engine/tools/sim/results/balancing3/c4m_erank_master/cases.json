@@ -1,0 +1,74 @@
+[
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 80,
+  "stop_level": 22,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "death_policy": "reload",
+  "fallback": "wait",
+  "market": "master",
+  "cls": "warrior",
+  "id": "hunt|{\"cls\":\"warrior\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "1ueldpr"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 80,
+  "stop_level": 22,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "death_policy": "reload",
+  "fallback": "wait",
+  "market": "master",
+  "cls": "mage",
+  "id": "hunt|{\"cls\":\"mage\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "1qdtpxr"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 80,
+  "stop_level": 22,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "death_policy": "reload",
+  "fallback": "wait",
+  "market": "master",
+  "cls": "rogue",
+  "id": "hunt|{\"cls\":\"rogue\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "114u8mv"
+ }
+]

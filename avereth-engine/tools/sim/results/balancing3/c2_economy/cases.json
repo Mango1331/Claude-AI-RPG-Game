@@ -1,0 +1,236 @@
+[
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "death_policy": "reload",
+  "fallback": "wait",
+  "cls": "warrior",
+  "id": "stock1|{\"cls\":\"warrior\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "strategy_overrides": {
+   "potion_stock": 1
+  },
+  "pair": "1tsvskx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "death_policy": "reload",
+  "fallback": "wait",
+  "cls": "warrior",
+  "id": "stock2|{\"cls\":\"warrior\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "strategy_overrides": {
+   "potion_stock": 2
+  },
+  "pair": "1tsvskx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "death_policy": "reload",
+  "fallback": "wait",
+  "cls": "warrior",
+  "id": "stock4|{\"cls\":\"warrior\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "strategy_overrides": {
+   "potion_stock": 4
+  },
+  "pair": "1tsvskx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "death_policy": "reload",
+  "fallback": "wait",
+  "cls": "mage",
+  "id": "stock1|{\"cls\":\"mage\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "strategy_overrides": {
+   "potion_stock": 1
+  },
+  "pair": "5z16mp"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "death_policy": "reload",
+  "fallback": "wait",
+  "cls": "mage",
+  "id": "stock2|{\"cls\":\"mage\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "strategy_overrides": {
+   "potion_stock": 2
+  },
+  "pair": "5z16mp"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "death_policy": "reload",
+  "fallback": "wait",
+  "cls": "mage",
+  "id": "stock4|{\"cls\":\"mage\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "strategy_overrides": {
+   "potion_stock": 4
+  },
+  "pair": "5z16mp"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "death_policy": "reload",
+  "fallback": "wait",
+  "cls": "rogue",
+  "id": "stock1|{\"cls\":\"rogue\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "strategy_overrides": {
+   "potion_stock": 1
+  },
+  "pair": "bnw6yx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "death_policy": "reload",
+  "fallback": "wait",
+  "cls": "rogue",
+  "id": "stock2|{\"cls\":\"rogue\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "strategy_overrides": {
+   "potion_stock": 2
+  },
+  "pair": "bnw6yx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "death_policy": "reload",
+  "fallback": "wait",
+  "cls": "rogue",
+  "id": "stock4|{\"cls\":\"rogue\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "strategy_overrides": {
+   "potion_stock": 4
+  },
+  "pair": "bnw6yx"
+ }
+]

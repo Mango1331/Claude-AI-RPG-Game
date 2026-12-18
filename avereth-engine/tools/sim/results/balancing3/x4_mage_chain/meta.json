@@ -1,0 +1,463 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "tactics.chain",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "44d2f723e6b0628178d35980811b923bff9641d4",
+ "source_sha256": "81624a73bc370b4cbd0c5e8f29b57d797e23f222e02e4f7db2a1ad3aa9281873",
+ "tool_sha256": "c057b390fa737bd1f35b123c075b0323fc2544250c2550e1063f1130014ab26c",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing III x4b · the mage over chains of five fights without regeneration (d5 setup, one potion): where MP costs bind.",
+  "task": "tactics.chain",
+  "reps": 30,
+  "pair_ignore": [
+   "foe"
+  ],
+  "defaults": {
+   "stats": "balanced",
+   "kit": "aoe",
+   "potions": {
+    "hp": 1
+   },
+   "band": "MEDIUM",
+   "opening": "foe",
+   "gap": 0,
+   "count": 2,
+   "chain": 5,
+   "rest": "none",
+   "profile_overrides": {
+    "tactics": {
+     "policy": "tactical"
+    }
+   },
+   "cls": "mage"
+  },
+  "grid": {
+   "level": [
+    3,
+    8,
+    14
+   ]
+  },
+  "variants": [
+   null,
+   {
+    "id": "mage_dmg10",
+    "label": "his magical damage -10 %",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "mods": [
+        {
+         "id": "mage_dmg10",
+         "when": {
+          "side": "pc",
+          "class": "mage",
+          "damage_type": "magical"
+         },
+         "dmg_pct": -10
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "mage_mp20",
+    "label": "mage spells +20 % MP",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "cost": [
+        {
+         "id": "mage_mp20",
+         "when": {
+          "class": "mage",
+          "resource": "mp"
+         },
+         "pct": 20
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "mage_mp40",
+    "label": "mage spells +40 % MP",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "cost": [
+        {
+         "id": "mage_mp40",
+         "when": {
+          "class": "mage",
+          "resource": "mp"
+         },
+         "pct": 40
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "mage_area30",
+    "label": "mage area spells +30 % MP",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "cost": [
+        {
+         "id": "mage_area30",
+         "when": {
+          "class": "mage",
+          "area": true
+         },
+         "pct": 30
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "mage_area60",
+    "label": "mage area spells +60 % MP",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "cost": [
+        {
+         "id": "mage_area60",
+         "when": {
+          "class": "mage",
+          "area": true
+         },
+         "pct": 60
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "mage_mix_a",
+    "label": "mage -5 % damage, area +30 % MP",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "mods": [
+        {
+         "id": "mage_dmg5",
+         "when": {
+          "side": "pc",
+          "class": "mage",
+          "damage_type": "magical"
+         },
+         "dmg_pct": -5
+        }
+       ],
+       "cost": [
+        {
+         "id": "mage_area30",
+         "when": {
+          "class": "mage",
+          "area": true
+         },
+         "pct": 30
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "mage_mix_b",
+    "label": "mage -5 % damage, +20 % MP, +10 % physical taken",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "mods": [
+        {
+         "id": "mage_dmg5",
+         "when": {
+          "side": "pc",
+          "class": "mage",
+          "damage_type": "magical"
+         },
+         "dmg_pct": -5
+        },
+        {
+         "id": "mage_frail10",
+         "target": {
+          "side": "pc",
+          "class": "mage"
+         },
+         "when": {
+          "damage_type": "physical"
+         },
+         "dmg_pct": 10
+        }
+       ],
+       "cost": [
+        {
+         "id": "mage_mp20",
+         "when": {
+          "class": "mage",
+          "resource": "mp"
+         },
+         "pct": 20
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "cases": [
+   {
+    "id": "goblin2",
+    "foe": "goblin"
+   },
+   {
+    "id": "wolf2",
+    "foe": "wolf"
+   },
+   {
+    "id": "goblin3",
+    "foe": "goblin",
+    "count": 3
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  },
+  {
+   "id": "mage_dmg10",
+   "label": "his magical damage -10 %",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "mods": [
+       {
+        "id": "mage_dmg10",
+        "when": {
+         "side": "pc",
+         "class": "mage",
+         "damage_type": "magical"
+        },
+        "dmg_pct": -10
+       }
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "mage_mp20",
+   "label": "mage spells +20 % MP",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "cost": [
+       {
+        "id": "mage_mp20",
+        "when": {
+         "class": "mage",
+         "resource": "mp"
+        },
+        "pct": 20
+       }
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "mage_mp40",
+   "label": "mage spells +40 % MP",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "cost": [
+       {
+        "id": "mage_mp40",
+        "when": {
+         "class": "mage",
+         "resource": "mp"
+        },
+        "pct": 40
+       }
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "mage_area30",
+   "label": "mage area spells +30 % MP",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "cost": [
+       {
+        "id": "mage_area30",
+        "when": {
+         "class": "mage",
+         "area": true
+        },
+        "pct": 30
+       }
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "mage_area60",
+   "label": "mage area spells +60 % MP",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "cost": [
+       {
+        "id": "mage_area60",
+        "when": {
+         "class": "mage",
+         "area": true
+        },
+        "pct": 60
+       }
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "mage_mix_a",
+   "label": "mage -5 % damage, area +30 % MP",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "mods": [
+       {
+        "id": "mage_dmg5",
+        "when": {
+         "side": "pc",
+         "class": "mage",
+         "damage_type": "magical"
+        },
+        "dmg_pct": -5
+       }
+      ],
+      "cost": [
+       {
+        "id": "mage_area30",
+        "when": {
+         "class": "mage",
+         "area": true
+        },
+        "pct": 30
+       }
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "mage_mix_b",
+   "label": "mage -5 % damage, +20 % MP, +10 % physical taken",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "mods": [
+       {
+        "id": "mage_dmg5",
+        "when": {
+         "side": "pc",
+         "class": "mage",
+         "damage_type": "magical"
+        },
+        "dmg_pct": -5
+       },
+       {
+        "id": "mage_frail10",
+        "target": {
+         "side": "pc",
+         "class": "mage"
+        },
+        "when": {
+         "damage_type": "physical"
+        },
+        "dmg_pct": 10
+       }
+      ],
+      "cost": [
+       {
+        "id": "mage_mp20",
+        "when": {
+         "class": "mage",
+         "resource": "mp"
+        },
+        "pct": 20
+       }
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  }
+ ],
+ "cases": 9,
+ "reps": 30
+}

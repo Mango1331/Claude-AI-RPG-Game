@@ -1,0 +1,278 @@
+[
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "death_policy": "reload",
+  "fallback": "lab",
+  "id": "hunt|{\"cls\":\"warrior\",\"death_policy\":\"reload\",\"fallback\":\"lab\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "1tsvskx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "death_policy": "reload",
+  "fallback": "wait",
+  "id": "hunt|{\"cls\":\"warrior\",\"death_policy\":\"reload\",\"fallback\":\"wait\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "1tsvskx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "death_policy": "end",
+  "fallback": "lab",
+  "id": "hunt|{\"cls\":\"warrior\",\"death_policy\":\"end\",\"fallback\":\"lab\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "1tsvskx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "death_policy": "end",
+  "fallback": "wait",
+  "id": "hunt|{\"cls\":\"warrior\",\"death_policy\":\"end\",\"fallback\":\"wait\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "1tsvskx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "death_policy": "reload",
+  "fallback": "lab",
+  "id": "hunt|{\"cls\":\"mage\",\"death_policy\":\"reload\",\"fallback\":\"lab\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "5z16mp"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "death_policy": "reload",
+  "fallback": "wait",
+  "id": "hunt|{\"cls\":\"mage\",\"death_policy\":\"reload\",\"fallback\":\"wait\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "5z16mp"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "death_policy": "end",
+  "fallback": "lab",
+  "id": "hunt|{\"cls\":\"mage\",\"death_policy\":\"end\",\"fallback\":\"lab\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "5z16mp"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "death_policy": "end",
+  "fallback": "wait",
+  "id": "hunt|{\"cls\":\"mage\",\"death_policy\":\"end\",\"fallback\":\"wait\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "5z16mp"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "death_policy": "reload",
+  "fallback": "lab",
+  "id": "hunt|{\"cls\":\"rogue\",\"death_policy\":\"reload\",\"fallback\":\"lab\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "bnw6yx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "death_policy": "reload",
+  "fallback": "wait",
+  "id": "hunt|{\"cls\":\"rogue\",\"death_policy\":\"reload\",\"fallback\":\"wait\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "bnw6yx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "death_policy": "end",
+  "fallback": "lab",
+  "id": "hunt|{\"cls\":\"rogue\",\"death_policy\":\"end\",\"fallback\":\"lab\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "bnw6yx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "death_policy": "end",
+  "fallback": "wait",
+  "id": "hunt|{\"cls\":\"rogue\",\"death_policy\":\"end\",\"fallback\":\"wait\"}",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "bnw6yx"
+ }
+]

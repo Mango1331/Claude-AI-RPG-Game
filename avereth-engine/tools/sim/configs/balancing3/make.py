@@ -273,6 +273,14 @@ def make_careers():
         'grid': {'cls': ['warrior', 'mage', 'rogue']},
         'variants': vs('product', 'price50', 'price100', 'price200', 'combo_a', 'a_price100', 'a_potion45'),
         'cases': [{'id': f'stock{k}', 'kinds': ['hunt'], 'strategy_overrides': {'potion_stock': k}} for k in (2, 4)]})
+    # c4m: the E careers with the master market (the product sells E gear only at a city master: counter.js)
+    write('c4m_erank_master', {
+        '_note': 'Balancing III c4m · control of c4: careers L1→L22 on the real board (wait, reload) with the master market (market master), since the product sells gear of a higher rank only at an established city master; product and A.',
+        'task': 'adventure.run', 'reps': 32, 'pair_ignore': ['death_policy', 'fallback', 'market'],
+        'defaults': {**CAREER, 'death_policy': 'reload', 'fallback': 'wait', 'stop_level': 22, 'max_contracts': 80, 'market': 'master'},
+        'grid': {'cls': ['warrior', 'mage', 'rogue']},
+        'variants': vs('product', 'combo_a'),
+        'cases': [{'id': 'hunt', 'kinds': ['hunt']}]})
     # c3: risk strategies and a companion on the real board
     write('c3_risk', {
         '_note': 'Balancing III c3 · risk strategies (sofortkaeufer, vorsichtig: stock 4, quests below his level; draufgaenger: quests well above, stock 3) and a companion (gruppe1) on the real Guild board (fallback wait), reload and permanent death; product, A, A + K1.',

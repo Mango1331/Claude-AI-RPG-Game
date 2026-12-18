@@ -1,0 +1,244 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "tactics.fight",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "d0ce8e57437e06bd3c1aa0df19838b04179ffae2",
+ "source_sha256": "714dfc413a9e6fe847708802a908ba8e9755cbd6a83d476e168ab59e370b8a82",
+ "tool_sha256": "3d2c9453ec728a59d28052d797e06b116930ab0c4c78a93cc37ecf42f2a5c19b",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing III x9b · the level difference as its own damage factor (±4 % or ±8 % per level, both sides, capped) against the curves: the x9 gap series.",
+  "task": "tactics.fight",
+  "reps": 30,
+  "pair_ignore": [
+   "gap",
+   "foe",
+   "count"
+  ],
+  "defaults": {
+   "stats": "balanced",
+   "potions": {
+    "hp": 1
+   },
+   "band": "MEDIUM",
+   "opening": "foe",
+   "gap": 0,
+   "path": "play",
+   "trace": "none",
+   "profile_overrides": {
+    "tactics": {
+     "policy": "tactical"
+    }
+   },
+   "kit": "aoe"
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ],
+   "level": [
+    5,
+    12,
+    18,
+    24
+   ],
+   "gap": [
+    -3,
+    0,
+    3,
+    6
+   ]
+  },
+  "variants": [
+   null,
+   {
+    "id": "level_gap4",
+    "label": "damage ±4 % per level between attacker and target (cap ±10 levels), both sides",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "level_gap": {
+        "pct": 4,
+        "cap": 10
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "level_gap8",
+    "label": "damage ±8 % per level between attacker and target (cap ±8 levels), both sides",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "level_gap": {
+        "pct": 8,
+        "cap": 8
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "scale_q3_from13",
+    "label": "creature HP/ATK + 0.003 (g-13)² from L14 (bends at the E boundary)",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "scaling_quad": {
+        "hp": 0.003,
+        "atk": 0.003,
+        "from": 13
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "joint_scale",
+    "label": "both sides: creature curve from L14 + HP +8 per level",
+    "patches": [
+     {
+      "target": "rules.json:derived.max_hp.per_level",
+      "set": 8
+     },
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "scaling_quad": {
+        "hp": 0.003,
+        "atk": 0.003,
+        "from": 13
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "cases": [
+   {
+    "id": "goblin",
+    "foe": "goblin",
+    "count": 1
+   },
+   {
+    "id": "wolf",
+    "foe": "wolf",
+    "count": 1
+   },
+   {
+    "id": "spirit",
+    "foe": "spirit",
+    "count": 1
+   },
+   {
+    "id": "goblin3",
+    "foe": "goblin",
+    "count": 3
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  },
+  {
+   "id": "level_gap4",
+   "label": "damage ±4 % per level between attacker and target (cap ±10 levels), both sides",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "level_gap": {
+       "pct": 4,
+       "cap": 10
+      }
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "level_gap8",
+   "label": "damage ±8 % per level between attacker and target (cap ±8 levels), both sides",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "level_gap": {
+       "pct": 8,
+       "cap": 8
+      }
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "scale_q3_from13",
+   "label": "creature HP/ATK + 0.003 (g-13)² from L14 (bends at the E boundary)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "scaling_quad": {
+       "hp": 0.003,
+       "atk": 0.003,
+       "from": 13
+      }
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "joint_scale",
+   "label": "both sides: creature curve from L14 + HP +8 per level",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:derived.max_hp.per_level",
+     "op": "set",
+     "value": 8
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "scaling_quad": {
+       "hp": 0.003,
+       "atk": 0.003,
+       "from": 13
+      }
+     }
+    }
+   ],
+   "lab": {}
+  }
+ ],
+ "cases": 192,
+ "reps": 30
+}

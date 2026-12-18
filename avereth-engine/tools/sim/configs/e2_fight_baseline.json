@@ -1,0 +1,8 @@
+{
+  "_note": "Etappe 2 · small F/E baseline as proof of function (not a balancing statement): three start classes at F (L5) and E (L15) against two foes of three kinds (wolf, boar, bandit as a person), gap 0 and +2, profile natürlich, play path, product content.",
+  "task": "tactics.fight",
+  "reps": 10,
+  "defaults": { "profile": "natürlich", "kit": "aoe", "stats": "balanced", "potions": { "hp": 2 }, "count": 2, "band": "MEDIUM", "path": "play", "trace": "none" },
+  "grid": { "cls": ["warrior", "mage", "rogue"], "level": [5, 15], "gap": [0, 2] },
+  "cases": [ { "id": "wolf", "foe": "wolf" }, { "id": "boar", "foe": "boar" }, { "id": "bandit", "npc": "bandit" } ]
+}

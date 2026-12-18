@@ -1,10 +1,10 @@
 // The shared runner (D9, U13, Reise §5): cases × variants × repetitions, paired seeds, optional worker threads,
-// JSONL rows + summary + meta. A task is a module function run(caseSpec, ctx) → row fields; tasks are registered in
+// JSONL rows + summary + meta (+ REPORT.md and further files of the task). A task is a module function run(caseSpec, ctx) → row fields; tasks are registered in
 // core/tasks.mjs or named as "<module path>#<export>".
 //
 // Config (JSON):
 //   {task, reps=1, seed_base=0, defaults={}, grid={axis:[values]}, cases=[{...}], variants=[null|{id,patches,lab}],
-//    workers=0, trace=false}
+//    pair_ignore=[case keys that keep the seed], workers=0, trace=false}
 // Every case is defaults ⊕ grid point ⊕ explicit case. Its pair key is the case without variant and repetition: all
 // variants of one case and repetition get the same engine seed (common random numbers). Rows are written in a fixed
 // order (case, variant, repetition), so a rerun is byte-identical (no timestamps, timings go to perf.json).
@@ -31,7 +31,9 @@ export function expandCases(config) {
   for (const p of points) for (const e of explicit) {
     const spec = { ...(config.defaults || {}), ...p, ...e };
     const key = stable(Object.fromEntries(Object.entries(spec).filter(([k]) => k !== 'id')));
-    out.push({ ...spec, id: spec.id ? (points.length > 1 ? `${spec.id}|${stable(p)}` : spec.id) : `c${seedOf(key).toString(36)}`, pair: seedOf(key).toString(36), key });
+    // pair_ignore: case keys that do not change the seed (e.g. "path": play and core on the same dice)
+    const pairKey = stable(Object.fromEntries(Object.entries(spec).filter(([k]) => k !== 'id' && !(config.pair_ignore || []).includes(k))));
+    out.push({ ...spec, id: spec.id ? (points.length > 1 ? `${spec.id}|${stable(p)}` : spec.id) : `c${seedOf(key).toString(36)}`, pair: seedOf(pairKey).toString(36), key });
   }
   const ids = new Set(out.map((x) => x.id));
   if (ids.size !== out.length) throw Error('case ids must be unique');
@@ -86,6 +88,8 @@ export async function run(config, { out = null, workers = config.workers ?? 0, l
     fs.writeFileSync(path.join(out, 'meta.json'), JSON.stringify(meta, null, 1) + '\n');
     fs.writeFileSync(path.join(out, 'perf.json'), JSON.stringify(perf) + '\n');
     if (task.report) fs.writeFileSync(path.join(out, 'REPORT.md'), task.report(summary, meta) + '\n');
+    // further files of a task (e.g. tactics.fight: econ_combat.json for the economy lab)
+    if (task.files) for (const [name, body] of Object.entries(task.files(summary, meta) || {})) fs.writeFileSync(path.join(out, name), JSON.stringify(body, null, 1) + '\n');
   }
   return { rows, summary, meta, perf };
 }

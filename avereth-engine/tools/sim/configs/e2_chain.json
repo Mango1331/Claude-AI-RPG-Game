@@ -1,0 +1,7 @@
+{
+  "_note": "Etappe 2 · encounter chains without free regeneration: four fights in a row, with the profile's rest and without any rest.",
+  "task": "tactics.chain",
+  "reps": 8,
+  "defaults": { "cls": "rogue", "level": 5, "potions": { "hp": 2 }, "foe": "wolf", "gap": 0, "count": 2, "band": "MEDIUM", "chain": 4 },
+  "grid": { "profile": ["natürlich", "vorsichtig", "draufgänger"], "rest": ["profile", "none"] }
+}

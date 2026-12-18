@@ -8,6 +8,9 @@ const SIM = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const TASKS = {
   'core.character': './core/basic_tasks.mjs#character',
   'core.rest': './core/basic_tasks.mjs#rest',
+  'tactics.fight': './tactics/tasks.mjs#fightTask',
+  'tactics.chain': './tactics/tasks.mjs#chainTask',
+  'tactics.crosscheck': './tactics/tasks.mjs#crosscheckTask',
 };
 
 const loaded = new Map();

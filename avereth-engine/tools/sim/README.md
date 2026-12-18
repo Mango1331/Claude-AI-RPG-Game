@@ -31,6 +31,8 @@ Im Verzeichnis `avereth-engine`:
 ```bash
 node tools/sim/cli.mjs tasks                                   # registrierte Aufgaben
 node tools/sim/cli.mjs run tools/sim/configs/e1_character.json --out sim-out/e1
+node tools/sim/cli.mjs run tools/sim/configs/e2_crosscheck.json --workers auto   # Kreuzprobe Kern- gegen Spielzugpfad
+node tools/sim/cli.mjs run tools/sim/configs/e2_fight_baseline.json --workers auto
 node tools/sim/cli.mjs run <config.json> --workers auto       # Worker-Threads
 node tools/sim/cli.mjs test                                    # alle Werkzeugtests (tools/sim/**/*.test.mjs)
 ```
@@ -55,6 +57,7 @@ optional `REPORT.md`. Zwei Läufe derselben Konfiguration sind bytegleich.
 
 - **Fälle:** `defaults` ⊕ Rasterpunkt aus `grid` ⊕ Eintrag aus `cases`.
 - **Seeds:** aus dem Fallschlüssel ohne Variante. Alle Varianten eines Falls würfeln gleich (gepaarter Vergleich).
+  `pair_ignore` nennt Fallschlüssel, die den Seed nicht ändern (etwa `path`: Spielzug- und Kernpfad auf denselben Würfeln).
 - **Varianten:** `patches` ändern Content-Werte im Speicher, bevor die Engine sie liest (`set`, `mul`, `add`;
   Pfad `<datei>.json:<pfad>` mit `[id=wolf]`, `[*]`, `[3]`). Ganze Zahlen bleiben ganz. `lab` setzt registrierte
   Laborparameter für Mechaniken, die das Produkt nicht hat; sie erscheinen im Meta-Block mit `product: false`.
@@ -74,3 +77,33 @@ optional `REPORT.md`. Zwei Läufe derselben Konfiguration sind bytegleich.
 | `rng.mjs`, `stats.mjs` | Seeds und Ströme; Wilson, McNemar, Quantilbänder |
 | `runner.mjs`, `worker.mjs`, `tasks.mjs` | Fälle, Varianten, Wiederholungen, Worker, Aufgabenregister |
 | `meta.mjs` | Meta-Block, Schema-Namen, gemeinsame Schlüssel |
+
+### Kampf (`tactics/`)
+
+`fight(adventurer, situation, {path, policy, behaviour})` trägt eine Kampfsituation auf dem Zustand des Abenteurers aus.
+Ergebnis: Ausgang (Sieg, Tod, Flucht), Runden, Spielminuten, Ressourcen danach, verbrauchte Gegenstände, XP und
+Gruppenanteile wie `endEncounterEvents` sie bucht, Beute wie `lootEvents` sie bucht. Nichts wird aufgefüllt.
+
+| Datei | Inhalt |
+|---|---|
+| `situation.mjs` | Gegner in die Szene setzen: Anker (Monster, Elite, Boss) über `creature.new`, Personen über `person.new` mit Haltung −100 und Szenenmarke `threat` |
+| `play.mjs` | Spielzugpfad: jede Aktion über `playerTurn` (HUD-Intent), Kampfdauer wie die Runtime (`combatClock`); abgelehnte Erklärungen buchen nichts |
+| `core.mjs` | Kernpfad: `initEncounter` → `runCombat` auf einer Kopie, schnell; Eröffnungen wie der Spielzugpfad (Annäherung, Gegnereröffnung, Teilnehmerreihenfolge); `fork()` für Vorausschau |
+| `view.mjs` | was der Spieler sieht (Informationsstufen L0–L2; L3 nie als Profil) |
+| `policies.mjs` | `novice` (L0, Fehlgriffe), `heuristic` (L1/L2) mit den Risikowerten des Profils |
+| `fight.mjs` | Ablauf, Ablehnung → bis zu drei Neuwahlen → HUD-konformer Ersatz, L2-Prüfung über Kopien mit neuen Würfeln |
+| `behaviour.mjs` | Gegnerverhalten als **Laborvariante**: `product` (keine Absichten), `morale`, `surrender`; bucht `combat.intent` |
+| `chain.mjs` | Begegnungsketten auf einem Abenteurer; Rast nur nach Profil, gebucht als Zeit plus `recoveryEvents` |
+| `crosscheck.mjs` | Kern- gegen Spielzugpfad je Kategorie (Eröffnung, Gruppen, Gegenstände, Ressourcen, XP); Beute nur Spielzugpfad |
+| `tasks.mjs` | Runner-Aufgaben `tactics.fight`, `tactics.chain`, `tactics.crosscheck`; Export `econ_combat.json` |
+
+Fallschlüssel der Aufgaben (flach, damit Raster gehen): `cls`, `level`, `kit`, `stats`, `gear`, `potions`, `companions`,
+`evolution` für den Abenteurer; `foes` (Liste) oder `foe`/`npc` mit `count`, `gap` (Gegnerlevel = Level + gap) und
+`type` für die Gegner; `band`, `opening` (`foe`), `behaviour`; `path` (`play` oder `core`); `chain`, `rest` für Ketten.
+
+`tactics.fight` schreibt `econ_combat.json` (Schema `avereth-econ-combat-v1`, nur Produktzellen des Spielzugpfads) und
+`econ_combat_lab.json` (Varianten, Overlays, Kernpfad). Das Wirtschaftslabor liest die Datei mit
+`node tools/sim/econ/sim/run.mjs matrix --combat <econ_combat.json>`.
+
+Kernpfad-Ergebnisse gelten nur für Kategorien, die die Kreuzprobe bestehen. Beute bucht nur der Spielzugpfad.
+

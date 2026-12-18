@@ -1,0 +1,103 @@
+// A combat situation in the adventurer's scene: the foes stand where he is, as the product has them after a reply
+// reported them (port of Simulator V2 spawn): one creature.new per group through applyWorld (the extractor's delta,
+// species word mapping back to the body plan), then level and type fixed (entity.updated) and the profile drawn by the
+// engine (materialise). Mixed groups are several groups of one situation; they share one group id, so the engine's
+// groupJoiners treat them as one hostile group. Persons (NPC foes) come by person.new with a template role and a hostile
+// attitude, their sheet by materialise.
+//
+// Placing foes is a LAB MAPPING of what a narrator reports (status "lab"); their profiles, levels' effects, gear,
+// sheets and everything after are the engine's.
+//
+// situation = {tag, band='MEDIUM', opening='pc'|'foe', foes: [{anchor, level, count=1, type='normal', band?} |
+//              {npc: template, cls?, level, count=1, band?}]}
+// level: a number, [lo, hi] (drawn by the situation's lab stream), or null (the engine draws it as materialise does).
+import { applyWorld } from '../../../src/v4/world.js';
+import { materialise } from '../../../src/engine.js';
+import { speciesAnchor } from '../../../src/content.js';
+import { Dice } from '../../../src/rng.js';
+import { seedOf } from '../core/rng.mjs';
+
+const speciesCache = new WeakMap();
+/** A species word the product maps back to this body plan (content.js speciesAnchor), as a narrator would name it. */
+export function speciesFor(c, id) {
+  let m = speciesCache.get(c); if (!m) speciesCache.set(c, (m = new Map()));
+  if (m.has(id)) return m.get(id);
+  const a = c.anchors.get(id);
+  if (!a) throw Error(`unknown anchor ${id}`);
+  const words = [...(a.aliases || []), a.name, id.replace(/_/g, ' ')].map((x) => String(x).toLowerCase());
+  const w = words.find((x) => speciesAnchor(c, x, id)?.id === id);
+  if (!w) throw Error(`no species word maps to anchor ${id}`);
+  m.set(id, w);
+  return w;
+}
+
+function bookWorld(adv, delta, prose) {
+  const w = applyWorld(adv.s, adv.c, { deltas: [delta] }, { msg: 0, prose });
+  if (w.state) adv.journal.adopt(w.state, w.events || [], { module: 'tactics', cause: 'spawn' });
+  else adv.journal.book(w.events || [], { module: 'tactics', cause: 'spawn' });
+  return w;
+}
+
+/** Put the situation's foes into his scene. Returns {ids, groups:[{spec, ids}], notes}. */
+export function spawn(adv, situation) {
+  const c = adv.c, tag = situation.tag || `s${adv.counters.spawn || 0}`;
+  adv.count('spawn');
+  const lab = adv.streams.get(`situation:${tag}`);
+  const ids = [], groups = [], notes = [], refOf = {};
+  let mainGroup = null;
+  for (const [k, g] of (situation.foes || []).entries()) {
+    const n = g.count ?? 1;
+    const band = g.band || situation.band || 'MEDIUM';
+    const levels = Array.from({ length: n }, () => (Array.isArray(g.level) ? lab.int(g.level[0], g.level[1]) : g.level ?? null));
+    let made;
+    if (g.npc) {
+      made = [];
+      for (let i = 0; i < n; i++) {
+        const ref = `per.${tag}_${k}_${i}`;
+        const w = bookWorld(adv, { type: 'person.new', ref, name: `${g.name || 'Brigand'} ${tag}${k}${i}`, role: g.npc, desc: [`a hostile ${g.npc}`], present: true, band }, `A hostile ${g.npc} stands in his way.`);
+        const id = (w.events || []).find((e) => e.t === 'entity.created')?.d.entity.id;
+        if (!id) throw Error(`npc ${g.npc} not created: ${JSON.stringify(w.rejected || []).slice(0, 200)}`);
+        made.push(id);
+      }
+      adv.journal.book(made.flatMap((id, j) => [
+        { t: 'entity.updated', d: { id, set: { template: g.npc, group: mainGroup ||= `grp.${tag}`, ...(g.cls ? { class: g.cls } : {}), ...(levels[j] ? { level: levels[j] } : {}) } } },
+        { t: 'relation.set', d: { rel: { id: `rel.${id}.attitude.pc`, a: id, type: 'attitude', b: 'pc', value: -100, since: { turn: adv.s.turn, minute: adv.s.clock.minute }, history: [] } } },
+        { t: 'scene.position', d: { id, band, cover: 'none' } },
+        // a hostile person is a marked threat of the scene (as the road and the story mark them): without it an area
+        // attack at him opens the fight with him as a bystander (src/v4/scene_handles.js sideOf/tacticalHere)
+        { t: 'scene.tactical', d: { id, relevant: true, threat: true } },
+      ]), { module: 'tactics', cause: 'spawn' });
+    } else {
+      const a = c.anchors.get(g.anchor);
+      if (!a) throw Error(`unknown anchor ${g.anchor}`);
+      const joinRef = refOf[a.id];
+      const delta = { type: 'creature.new', ref: joinRef || `cre.${tag}_${k}`, ...(joinRef ? { more: true } : {}), species: speciesFor(c, a.id), anchor: a.id, count: n,
+        threat: true, present: true, life_stage: 'adult', population: 'independent', desc: Array.from({ length: n }, () => `a ${a.name.toLowerCase()}`), band };
+      const w = bookWorld(adv, delta, `${n} ${a.name} ahead.`);
+      made = (w.events || []).filter((e) => e.t === 'entity.created').map((e) => e.d.entity.id);
+      if (made.length !== n) throw Error(`spawn ${g.anchor}: ${made.length}/${n} ${JSON.stringify(w.rejected || []).slice(0, 300)}`);
+      refOf[a.id] ||= `cre.${tag}_${k}`;
+      const group = adv.s.entities[made[0]].group || `cre.${tag}_${k}`;
+      mainGroup ||= group;
+      adv.journal.book(made.map((id, j) => ({ t: 'entity.updated', d: { id, set: { ...(levels[j] ? { level: levels[j] } : {}), type: g.type || 'normal', profile: null, ...(group !== mainGroup || !adv.s.entities[id].group ? { group: mainGroup } : {}) } } })),
+        { module: 'tactics', cause: 'spawn' });
+    }
+    // the engine draws profiles/sheets with the situation's own dice (never the fight's)
+    const dice = new Dice(seedOf(adv.seed, tag, k));
+    const ev = [];
+    for (const id of made) materialise(adv.s, c, dice, (e) => ev.push(e), id);
+    adv.journal.book(ev, { module: 'tactics', cause: 'spawn' });
+    for (const id of made) {
+      const e = adv.s.entities[id];
+      if (!g.npc && e.anchor !== g.anchor) notes.push(`${id}: the product read the body plan ${e.anchor} for ${g.anchor}`);
+    }
+    ids.push(...made);
+    groups.push({ spec: g, ids: made });
+  }
+  return { ids, groups, notes };
+}
+
+/** What a situation's foes are, as rows (anchor/template, level, type) after the engine drew them. */
+export function foeRows(adv, ids) {
+  return ids.map((id) => { const e = adv.s.entities[id]; return { id, anchor: e.anchor || null, npc: e.template || null, level: e.profile?.level ?? e.sheet?.level ?? e.level ?? null, type: e.type || 'normal' }; });
+}

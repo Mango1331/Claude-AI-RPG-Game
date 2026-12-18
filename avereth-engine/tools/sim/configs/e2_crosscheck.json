@@ -1,0 +1,7 @@
+{
+  "_note": "Etappe 2 · cross-check core path against play path, per category and profile (Tactical 05 §2.1 duty 3). Core results of a category that does not pass are not to be reported.",
+  "task": "tactics.crosscheck",
+  "reps": 4,
+  "grid": { "category": ["opening", "groups", "items", "resources", "xp"], "profile": ["anfänger", "natürlich", "vorsichtig", "erfahren", "draufgänger"] },
+  "defaults": { "case": "*" }
+}

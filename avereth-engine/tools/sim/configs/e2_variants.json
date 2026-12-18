@@ -1,0 +1,54 @@
+{
+  "_note": "Etappe 2 · lab variants as proof of function, paired seeds: product against a foe-side content variant (monster HP ×1.25), a PC-side content variant (HP per VIT ×1.5) and a foe overlay (morale); play and core path. Results of variants and overlays are lab results. pair_ignore path: play and core of one case run on the same seed (their results must agree, see the cross-check).",
+  "task": "tactics.fight",
+  "reps": 16,
+  "defaults": {
+    "profile": "natürlich",
+    "cls": "warrior",
+    "level": 6,
+    "potions": {
+      "hp": 2
+    },
+    "foe": "boar",
+    "gap": 2,
+    "count": 2,
+    "band": "MEDIUM",
+    "trace": "none"
+  },
+  "grid": {
+    "behaviour": [
+      "product",
+      "morale"
+    ],
+    "path": [
+      "play",
+      "core"
+    ]
+  },
+  "variants": [
+    null,
+    {
+      "id": "foe-hp+25%",
+      "label": "Lab variant: every monster anchor's HP ×1.25",
+      "patches": [
+        {
+          "target": "monsters.json:anchors[*].hp",
+          "mul": 1.25
+        }
+      ]
+    },
+    {
+      "id": "vit-hp+50%",
+      "label": "Lab variant: HP per VIT ×1.5",
+      "patches": [
+        {
+          "target": "rules.json:derived.max_hp.per_vit",
+          "mul": 1.5
+        }
+      ]
+    }
+  ],
+  "pair_ignore": [
+    "path"
+  ]
+}

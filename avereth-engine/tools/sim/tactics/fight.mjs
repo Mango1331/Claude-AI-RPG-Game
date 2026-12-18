@@ -1,0 +1,157 @@
+// fight(situation) (Tactical 05 §2.5): one combat situation that actually arose (from a contract, a road halt, a
+// dungeon) fought out on the adventurer's state. Input: the adventurer (current resources, items, companions), the
+// situation (foes, bands, who opens), the backend path. Output: outcome including flight, rounds and game minutes,
+// resources after, items used, XP and party shares as endEncounterEvents booked them, loot as lootEvents booked it.
+// Nothing is refilled: HP, MP, STA and items go on as they are (no free regeneration).
+//
+// Duties (Tactical 05 §2.1): the policy computes no damage; a refused action is chosen again with its reason (at most
+// three times), then a HUD-conform fallback; the trace separates decision, booked action and fallback.
+import { spawn, foeRows } from './situation.mjs';
+import { playSession } from './play.mjs';
+import { coreSession, outcomeOf } from './core.mjs';
+import { policyOf } from './policies.mjs';
+import { behaviourOf, overlayEvents } from './behaviour.mjs';
+import { bandIdx } from './view.mjs';
+import { seedOf } from '../core/rng.mjs';
+import { deriveCharacter } from '../../../src/derived.js';
+import * as C from '../../../src/combat.js';
+import { Dice } from '../../../src/rng.js';
+
+/** The HUD's damage ranges before the fight starts: a preview encounter on a copy, with its own dice (ranges roll nothing). */
+function prefightPreview(adv, ids) {
+  let trial = null;
+  return (id) => {
+    if (!trial) {
+      const s = structuredClone(adv.s);
+      const enc = C.initEncounter(s, adv.c, new Dice(seedOf('preview', adv.seed, ids[0]), 0), { actor: 'pc', target: ids[0], engage: true }, ids.map((x) => ({ id: x, side: 'hostile' })), 'preview', { c: true, preview: true });
+      trial = { s, enc };
+    }
+    return trial.enc.combatants[id] ? C.damagePreview(trial.enc, adv.c, id, trial.s) : [];
+  };
+}
+
+const res = (sh) => ({ hp: sh.hp, mp: sh.mp, sta: sh.sta });
+const actKey = (a) => (!a ? 'none' : a.kind === 'attack' ? `${a.skill}>${a.target}` : a.kind === 'skill' ? a.skill : a.kind === 'item' ? `item:${a.item}` : a.kind);
+
+/** L2 lookahead: the action on k engine copies with NEW dice; his HP share minus the foes' HP share, death −10. */
+function verifier(sess, adv, samples = 2) {
+  return (act) => {
+    let sum = 0;
+    for (let k = 0; k < samples; k++) {
+      const base = sess.path === 'core' ? sess : coreSession(adv.s, adv.c, sess.ids, { info: 'L2' });
+      const f = base.fork(seedOf('verify', adv.seed, sess.out.steps, k, actKey(act)));
+      const r = f.step(act, { dry: true });
+      if (!r.ok || !f.enc) return -Infinity;
+      const pc = f.enc.combatants.pc, foes = Object.values(f.enc.combatants).filter((x) => x.side === 'hostile');
+      sum += pc.current.defeated ? -10 : pc.current.hp / pc.fixed.max_hp - foes.reduce((n, x) => n + (x.current.defeated || x.current.escaped ? 0 : x.current.hp), 0) / foes.reduce((n, x) => n + x.fixed.max_hp, 0);
+    }
+    adv.count('verify', samples);
+    return sum / samples;
+  };
+}
+
+function fallbacks(v) {
+  const f = [...v.foes].sort((a, b) => bandIdx(a.band) - bandIdx(b.band))[0];
+  const basic = v.skills.find((k) => k.basic && k.attack)?.id || `${v.me.cls}.basic_attack`;
+  return f ? [{ kind: 'attack', skill: basic, target: f.id, move: 'closer', move_target: f.id }, { kind: 'move', dir: 'closer', target: f.id }, { kind: 'hold' }] : [{ kind: 'hold' }];
+}
+
+/**
+ * opts: {path:'play'|'core', policy (default: the adventurer's profile), behaviour (foe overlay, default situation.behaviour
+ * or 'product'), maxSteps, trace: 'none'|'sample'|'all'}.
+ * Core path results do not change the adventurer (they run on a copy); play path results are booked in his journal.
+ */
+export function fight(adv, situation, { path = 'play', policy = null, behaviour = null, maxSteps = 150, trace = 'sample', keepRecords = false } = {}) {
+  const c = adv.c, info = adv.profile.tactics.info;
+  const n0 = adv.journal.entries.length;
+  const minute0 = adv.minute;
+  const tag = situation.tag || `f${adv.counters.fight || 0}`;
+  adv.count('fight');
+  const { ids, notes } = spawn(adv, { ...situation, tag });
+  const before = res(adv.pc), dv = deriveCharacter(adv.pc, c);
+  const decide = policy || policyOf(adv.profile, { seed: seedOf(adv.seed, tag) });
+  const sess = path === 'play' ? playSession(adv, ids, { info }) : coreSession(adv.s, c, ids, { info });
+  const before0 = prefightPreview(adv, ids);
+  const api = { preview: (id) => (sess.enc ? sess.preview(id) : before0(id)), verify: info === 'L2' ? verifier(sess, adv) : () => 0 };
+  const decisions = [];
+  let rejections = 0, fallbacksUsed = 0, intents = 0;
+  // the foe overlay (lab variant) books its narrated intents before each of his declarations
+  const beh = behaviourOf(behaviour ?? situation.behaviour ?? 'product'), told = new Set();
+  const overlay = () => {
+    const ev = sess.enc ? overlayEvents(sess.state, beh, told) : [];
+    if (!ev.length) return;
+    intents += ev.length;
+    if (path === 'play') adv.journal.book(ev, { module: 'tactics', cause: 'lab-behaviour' });
+    else for (const e of ev) sess.enc.intents[e.d.who] = e.d.intent;
+  };
+  const choose = (v) => {
+    v.rejected = [];
+    for (let attempt = 0; attempt <= 3; attempt++) {
+      const act = decide(v, api);
+      const r = act.kind === 'hold' && attempt === 0 && !sess.enc && path === 'play' ? { ok: false, reason: 'no fight yet' } : sess.step(stripWhy(act));
+      if (r.ok) return { act, booked: act, rejected: v.rejected.slice(), fallback: false };
+      v.rejected.push({ act: stripWhy(act), reason: String(r.reason || 'refused').slice(0, 160) });
+      rejections++;
+    }
+    for (const alt of fallbacks(v)) {
+      const r = sess.step(alt);
+      if (r.ok) { fallbacksUsed++; return { act: null, booked: alt, rejected: v.rejected.slice(), fallback: true }; }
+    }
+    return null;
+  };
+  // ---- opening: the foe commits (it acts by its Initiative) or he declares his first attack
+  if (situation.opening === 'foe') {
+    if (path === 'play') adv.journal.book([{ t: 'combat.pending', d: { by: ids[0], at: adv.s.scene.at, intent: 'attack' } }], { module: 'tactics', cause: 'combat' });
+    else sess.open({ actor: ids[0] });
+  }
+  let steps = 0;
+  if (!sess.enc && !sess.pendingFoe && !(adv.s.pending_combat || []).length) {
+    const v = sess.view();
+    const d = choose(v);
+    decisions.push(rec(v, d));
+    if (!sess.enc) { sess.step({ kind: 'engage', targets: ids }); adv.count('open_engage'); }
+  }
+  while (sess.active() && steps++ < maxSteps) {
+    overlay();
+    const v = sess.view();
+    if (!v.foes.length && sess.enc) { if (!sess.step({ kind: 'hold' }).ok) break; continue; }
+    const d = choose(v);
+    decisions.push(rec(v, d));
+    if (!d) break;
+  }
+  // ---- what happened
+  const enc = path === 'core' ? sess.enc : null;
+  const ended = path === 'play' ? sess.out.ended : sess.out.ended && { pc_dead: enc.combatants.pc.current.defeated, pc_escaped: !!enc.combatants.pc.current.escaped };
+  const outcome = path === 'play'
+    ? (!ended ? 'unfinished' : ended.pc_dead || adv.s.entities.pc.status === 'dead' ? 'death' : ended.pc_escaped ? 'fled' : 'win')
+    : (outcomeOf(enc) || 'unfinished');
+  const entries = adv.journal.entries.slice(n0);
+  const after = path === 'play' ? res(adv.pc) : (({ current: x }) => ({ hp: x.hp, mp: x.mp, sta: x.sta }))(enc.combatants.pc);
+  const xpBooked = {};
+  if (path === 'play') for (const e of entries.filter((e) => e.t === 'xp.changed' && e.xp)) xpBooked[e.id] = (xpBooked[e.id] || 0) + e.xp;
+  else for (const x of sess.out.xp || []) xpBooked[x.id] = (xpBooked[x.id] || 0) + x.amount;
+  const goldBooked = entries.filter((e) => e.t === 'coin.changed' && e.id === 'pc').reduce((n, e) => n + (e.gold || 0), 0);
+  const consumed = path === 'play' ? entries.filter((e) => e.t === 'object.consumed').length : sess.out.used.length;
+  const created = path === 'play' ? entries.filter((e) => e.t === 'object.created').length : null;
+  const rounds = Math.max(0, ...sess.out.records.map((r) => Number(r.round) || 0), Number(ended?.rounds) || 0);
+  const minutes = path === 'play' ? adv.minute - minute0 : Math.max(1, Math.ceil((rounds * 10) / 60));
+  const sample = trace === 'all' || (trace === 'sample' && (outcome !== 'win' || seedOf('trace', adv.seed, tag) % 100 === 0));
+  return {
+    path, info, profile: adv.profile.name, behaviour: beh.id, status_detail: beh.product ? 'product' : 'lab', tag, outcome, rounds, minutes,
+    foes: foeRows(adv, ids), spawn_notes: notes,
+    before, after, max: { hp: dv.maxHp, mp: dv.maxMp, sta: dv.maxSta },
+    xp: xpBooked, gold: goldBooked, items_used: consumed, items_gained: created,
+    party: Object.keys(xpBooked).filter((id) => id !== 'pc').length,
+    decisions: decisions.length, rejections, fallbacks: fallbacksUsed, steps: sess.out.steps, intents,
+    killed: path === 'play' ? (ended?.defeated || []).length : Object.values(enc.combatants).filter((x) => x.side === 'hostile' && x.current.defeated).length,
+    escaped_foes: path === 'play' ? (ended?.escaped || []).length : Object.values(enc.combatants).filter((x) => x.side === 'hostile' && x.current.escaped).length,
+    ...(sample ? { trace: decisions } : {}),
+    ...(keepRecords ? { records: sess.out.records } : {}),
+  };
+}
+
+const stripWhy = (a) => { if (!a) return a; const { why, ...rest } = a; return rest; };
+function rec(v, d) {
+  return { round: v.round, hp: v.me.hp, foes: v.foes.length, chose: d?.act ? actKey(d.act) : null, why: d?.act?.why || null, booked: d ? actKey(d.booked) : null,
+    rejected: d?.rejected?.map((r) => `${actKey(r.act)}: ${r.reason}`) || [], fallback: !!d?.fallback };
+}

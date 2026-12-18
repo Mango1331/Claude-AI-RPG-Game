@@ -28,6 +28,17 @@ export function sourceFingerprint() {
   return (sourceHash = h.digest('hex'));
 }
 
+let toolHash = null;
+/** SHA-256 over the lab's own code and configs (tools/sim: .mjs, .json, .md; ASL-07): sourceFingerprint covers the product
+ * (src, content), this the tool that drove it; outside git it is the tool's version. Output folders are not read. */
+export function toolFingerprint() {
+  if (toolHash) return toolHash;
+  const h = createHash('sha256'), base = path.join(ROOT, 'tools', 'sim');
+  const walk = (d) => { for (const n of fs.readdirSync(d).sort()) { if (n.startsWith('.') || n === 'node_modules' || n === 'sim-out') continue; const p = path.join(d, n); if (fs.statSync(p).isDirectory()) walk(p); else if (/\.(mjs|json|md)$/.test(n)) { h.update(path.relative(base, p)); h.update(fs.readFileSync(p)); } } };
+  walk(base);
+  return (toolHash = h.digest('hex'));
+}
+
 /** The checkout's commit (null outside a git checkout). Informational: results are compared by hashes. */
 export function gitCommit() {
   if (commit !== undefined) return commit;

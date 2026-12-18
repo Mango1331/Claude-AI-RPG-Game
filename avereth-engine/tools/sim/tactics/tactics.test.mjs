@@ -55,6 +55,26 @@ test('two runs of the same fight are byte-identical, and the play path books thr
   assert.ok(x.r.minutes >= 1);
 });
 
+test('ASL-05: a core fight is a preview only; the decision record shows what the engine executed', () => {
+  const make = () => createAdventurer(c, { cls: 'warrior', level: 10, kit: 'aoe', potions: { hp: 2 } }, { seed: 2358195218, profile: 'natürlich' });
+  const sit = { foes: [{ anchor: 'spirit', level: 10, count: 2 }], band: 'MEDIUM', opening: 'foe' };
+  // the preview leaves state, journal, counters and streams as they were …
+  const a = make(), s0 = JSON.stringify(a.s), n0 = a.journal.entries.length, k0 = JSON.stringify(a.counters);
+  const preview = fight(a, sit, { path: 'core', trace: 'none' });
+  assert.ok(preview.outcome);
+  assert.equal(JSON.stringify(a.s), s0); assert.equal(a.journal.entries.length, n0); assert.equal(JSON.stringify(a.counters), k0);
+  // … so the real fight after it is byte-identical to the one without it
+  const withPreview = fight(a, sit, { trace: 'all' }), b = make(), without = fight(b, sit, { trace: 'all' });
+  assert.equal(JSON.stringify(withPreview), JSON.stringify(without));
+  assert.equal(JSON.stringify(a.s), JSON.stringify(b.s));
+  // declared Cleave at MEDIUM: the engine moves him closer, no attack is made, both spirits act before his next turn
+  const d0 = without.trace[0];
+  assert.equal(d0.booked, d0.chose); assert.match(d0.booked, /^warrior\.cleave/);
+  assert.deepEqual(d0.executed, ['move:closer (no attack)']); assert.equal(d0.foe_acts, 2);
+  assert.ok(without.executed['move (no attack)'] >= 1);
+  assert.equal(without.start_band, 'MEDIUM'); assert.equal(without.opening, 'foe');
+});
+
 test('chain: nothing is refilled between fights; a rest is booked as time and engine recovery', () => {
   const sits = [0, 1, 2].map(() => ({ foes: [{ anchor: 'wolf', level: 5, count: 2 }], band: 'MEDIUM' }));
   const a = createAdventurer(c, { cls: 'rogue', level: 5 }, { seed: 4, profile: 'natürlich' });
@@ -92,4 +112,19 @@ test('runner task tactics.fight: play and core agree on paired seeds; the export
   assert.equal(econ.encounters[0].path, 'play');
   assert.ok(fs.existsSync(path.join(out, 'econ_combat_lab.json')), 'core cells go to the lab file only');
   fs.rmSync(out, { recursive: true, force: true });
+});
+
+test('ASL-09: turn_aware flees with a potion that adds no Turn and declares no area attack out of reach; the old heuristic stays', async () => {
+  const { heuristic } = await import('./policies.mjs');
+  const api = { preview: () => [{ skill: 'warrior.basic_attack', min: 5, max: 8, strikes: 1 }], verify: () => 0 };
+  const view = (hp, band) => ({ me: { hp, maxHp: 200, sta: 50, maxSta: 50 }, round: 3, rejected: [], areaMin: 0, potionHeal: 30, canFlee: true,
+    potions: { hp: 1 }, potionIds: { hp: 'obj.p' }, skills: [{ id: 'warrior.cleave', attack: true, area: true, range: 'ENGAGED' }],
+    foes: ['a', 'b'].map((id) => ({ id, hp: 100, band, maxHit: 30, dealt: 0, struckLastRound: false })) });
+  const risk = { fleeAt: 0.3, potionAt: 0.45 };
+  // 20 of 200 HP, 60 may come in: a potion of 30 adds no Turn he can act in, he loses the race
+  assert.equal(heuristic({ risk })(view(20, 'ENGAGED'), api).kind, 'item');
+  assert.equal(heuristic({ risk, turnAware: true })(view(20, 'ENGAGED'), api).kind, 'flee');
+  // both foes at LONG: Cleave (ENGAGED) would only be an approach
+  const old = heuristic({ risk })(view(190, 'LONG'), api), aware = heuristic({ risk, turnAware: true })(view(190, 'LONG'), api);
+  assert.equal(old.skill, 'warrior.cleave'); assert.notEqual(aware.skill, 'warrior.cleave');
 });

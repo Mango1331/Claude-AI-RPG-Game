@@ -53,14 +53,20 @@ function waitForMorning(adv) {
   recover(adv, { maxHours: Math.max(1, Math.ceil((next - adv.minute) / 60)), to: 2, why: 'waits for the next board' });
 }
 
-/** The hunt situation of a contract at its ground: 1–3 of its kind, level in its window (lab draw). */
-const huntWork = (adv, q, need, maxFights) => ({
+/**
+ * The hunt situation of a contract at its ground, level in its window (lab draw). The foe count is a lab rule
+ * (ASL-09): 'quota' (default, the old rule) draws 1..min(3, kills still needed), so the last kill is always one foe;
+ * {fixed: n} meets n of its kind whatever is left (a marked scenario; the engine credits the kills and books the rest).
+ */
+// (a string has a .fixed of its own: String.prototype.fixed)
+const fixedOf = (e) => (e && typeof e === 'object' ? e.fixed : null);
+const huntWork = (adv, q, need, maxFights, encounter = 'quota') => ({
   max: maxFights,
   until: (a) => huntCount(a, q).done >= need,
   situation: (a, k) => {
     const r = a.streams.get('adventure.hunt'), left = Math.max(1, need - huntCount(a, q).done);
     const [lo, hi] = q.hunt.levels?.length === 2 ? q.hunt.levels : [a.pc.level, a.pc.level];
-    return { tag: `q${a.counters.contracts || 0}.${k}`, foes: [{ anchor: q.hunt.anchor, species: q.hunt.species, level: [lo, Math.max(lo, hi)], count: r.int(1, Math.min(3, left)) }], band: 'MEDIUM', opening: 'foe' };
+    return { tag: `q${a.counters.contracts || 0}.${k}`, foes: [{ anchor: q.hunt.anchor, species: q.hunt.species, level: [lo, Math.max(lo, hi)], count: fixedOf(encounter) || r.int(1, Math.min(3, left)) }], band: 'MEDIUM', opening: 'foe' };
   },
 });
 
@@ -76,10 +82,11 @@ function choose(adv, S, listed, avoid = () => false) {
 
 /**
  * opts: {strategy (economy lab entry), home, build, deathPolicy 'reload'|'end', maxContracts, stopLevel, maxDays,
- * maxReloads, danger, market, fallback 'lab'|'wait', idleDays, retries, maxFights}. He starts at home (placeAt).
+ * maxReloads, danger, market, fallback 'lab'|'wait', idleDays, retries, maxFights, avoidAfter, encounter 'quota'|{fixed}}.
+ * He starts at home (placeAt).
  */
 export function adventure(adv, model, { strategy: S, home, build = null, deathPolicy = 'reload', maxContracts = 20, stopLevel = null, maxDays = null, maxReloads = 20,
-  danger = {}, market = {}, fallback = 'lab', idleDays = 1, retries = 1, maxFights = 8, avoidAfter = 2 } = {}) {
+  danger = {}, market = {}, fallback = 'lab', idleDays = 1, retries = 1, maxFights = 8, avoidAfter = 2, encounter = 'quota' } = {}) {
   if (adv.s.scene.at !== home) throw Error(`adventure: he starts at home (${home}), not at ${adv.s.scene.at}`);
   const minute0 = adv.minute, gold0 = adv.pc.gold, B = buildOf(build || 'balanced'), rings = sitesOf(adv, home);
   const run = { area: Math.max(1, adv.pc.level - 1), jobs: [], purchases: [], sales: [], targets: [], target: null, refused: [], unmet: {}, lodging: 0, worn_later: [],
@@ -87,7 +94,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     contracts: [], violations: [], promotions: [], idle_days: 0, idle_minutes: 0, fallbacks: 0, board: { posted: 0, listed: 0, playable: 0, kinds: {} }, registration: null,
     effort: { attempts: 0, deaths: 0, reloads: 0, lost_inputs: 0, lost_minutes: 0, discarded: { purchases: 0, sales: 0, lodging: 0 }, min_gold_seen: adv.pc.gold },
     memory: { quest: {}, species: {} }, avoided: 0, abandoned: 0, encounters: [], at_e: null, first_death: null,
-    assumptions: new Set(['lab-market', 'lab-lodging', 'town-walk', 'hall-walk', 'hunt-groups', 'inputs-count', ...(market.master ? ['lab-market-master'] : [])]) };
+    assumptions: new Set(['lab-market', 'lab-lodging', 'town-walk', 'hall-walk', 'hunt-groups', 'inputs-count', ...(market.master ? ['lab-market-master'] : []), ...(fixedOf(encounter) ? [`hunt-fixed-${fixedOf(encounter)}`] : [])]) };
   const after = (step) => { const v = check(adv, step, { gold0 }); if (v.length) run.violations.push(...v.slice(0, 5)); };
   let since = adv.journal.raw.length, idle = 0, active = null;
 
@@ -147,7 +154,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     const q = pick?.q;
     const need = pick ? pick.play.need : 0;
     const res = pick
-      ? job(adv, model, { fam: 'guild:hunt', level: q.hunt.levels?.[1] ?? adv.pc.level, site: q.hunt.at, ring: null, work: huntWork(adv, q, need, maxFights) }, home, { danger })
+      ? job(adv, model, { fam: 'guild:hunt', level: q.hunt.levels?.[1] ?? adv.pc.level, site: q.hunt.at, ring: null, work: huntWork(adv, q, need, maxFights, encounter) }, home, { danger })
       : job(adv, model, lab, home, { danger });
     clearScene(adv);
     run.effort.attempts++;

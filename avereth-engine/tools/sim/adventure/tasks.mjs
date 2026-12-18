@@ -7,6 +7,10 @@
 // fallback ('lab'|'wait'), idle_days (1), retries (1), max_fights (8), avoid_after (2: he gives up a hunt he died on
 // twice; "never": the stubborn stress case), max_reloads (20), label (the series name of the case in the pooled
 // tables; default strategy, '+master' for the master market, '*' with overrides).
+// Set-up keys passed on as in tactics.fight (ASL-07): kit ('aoe'|'single'|[skill ids]), gear ('starter'|quality|{…});
+// journey danger as in travel.journey: danger_level ('content'|'pc'), danger_offset, danger_behaviour; encounter (the
+// hunt's foe count rule, loop.mjs huntWork: 'quota' = the old 1..min(3, kills left), or {fixed: n}). Any other key is
+// refused with the task that takes it (travel modes and AGI: travel.journey only); nothing falls back silently.
 // Config: reference = {label} for the paired comparison (same pair and repetition = same seed, same death policy);
 // pair the strategies with pair_ignore ["strategy", "market", "strategy_overrides", "label"] (Etappe 7).
 import { createAdventurer } from '../core/adventurer.mjs';
@@ -29,6 +33,20 @@ const strategyOf = (cs) => {
 };
 const nameOf = (x, d) => (typeof x === 'string' ? x : x?.name || d);
 
+const KEYS = new Set(['id', 'pair', 'key', 'label', 'cls', 'level', 'kit', 'gear', 'potions', 'companions', 'build', 'profile', 'profile_overrides', 'strategy', 'strategy_overrides',
+  'home', 'death_policy', 'max_contracts', 'stop_level', 'max_days', 'market', 'fallback', 'idle_days', 'retries', 'max_fights', 'avoid_after', 'max_reloads',
+  'danger_level', 'danger_offset', 'danger_behaviour', 'encounter']);
+const ELSEWHERE = { mode: 'travel.journey (travel modes are not in the adventure loop)', animals: 'travel.journey', agi: 'travel.journey (the AGI pace is not in the adventure loop)',
+  base_kph: 'travel.journey', prefer: 'travel.journey', stats: 'the build key (its weights set the stats)', evolution: 'progression (the loop takes the offers as they come)',
+  foe: 'tactics.fight', count: 'tactics.fight or encounter', band: 'tactics.fight', opening: 'tactics.fight', danger: 'danger_level, danger_offset, danger_behaviour' };
+/** ASL-07: every key of the case is either used or refused with the place that takes it. */
+export function checkKeys(cs) {
+  const bad = Object.keys(cs).filter((k) => !KEYS.has(k));
+  if (bad.length) throw Error(`adventure.run does not take ${bad.map((k) => `"${k}"${ELSEWHERE[k] ? ` (use ${ELSEWHERE[k]})` : ''}`).join(', ')}; it takes ${[...KEYS].filter((k) => !['id', 'pair', 'key'].includes(k)).join(', ')}`);
+  if (cs.encounter != null && cs.encounter !== 'quota' && !(typeof cs.encounter === 'object' && Number.isInteger(cs.encounter.fixed) && cs.encounter.fixed >= 1 && cs.encounter.fixed <= 6)) throw Error(`encounter: 'quota' or {fixed: 1..6}, not ${JSON.stringify(cs.encounter)}`);
+}
+const dangerOf = (cs) => ({ ...(cs.danger_level ? { level: cs.danger_level } : {}), ...(cs.danger_offset ? { offset: cs.danger_offset } : {}), ...(cs.danger_behaviour ? { behaviour: cs.danger_behaviour } : {}) });
+
 const reached = (r) => r.rank !== 'F';
 function pooled(rr) {
   const sum = (f) => rr.reduce((n, r) => n + (f(r) || 0), 0), guild = sum((r) => r.guild_contracts), lab = sum((r) => r.lab_contracts);
@@ -45,19 +63,23 @@ function pooled(rr) {
 
 export const adventureTask = {
   async run(cs, { c, seed }) {
+    checkKeys(cs);
     const model = await econModel();
     const S = strategyOf(cs);
     const profile = resolveProfile(cs.profile || S.profile || 'natürlich', cs.profile_overrides || {});
     const n = cs.companions ?? S.companions ?? 0;
     const companions = Array.isArray(n) ? n : Array.from({ length: n }, (_, i) => ({ cls: COMPANION_CLASSES[i % 3] }));
     const build = buildOf(cs.build || 'balanced');
-    const adv = createAdventurer(c, { cls: cs.cls, level: cs.level ?? 1, stats: build.stats, potions: cs.potions ?? { hp: 1 }, companions }, { seed, profile });
+    const adv = createAdventurer(c, { cls: cs.cls, level: cs.level ?? 1, stats: build.stats, potions: cs.potions ?? { hp: 1 }, companions, ...(cs.kit ? { kit: cs.kit } : {}), ...(cs.gear ? { gear: cs.gear } : {}) }, { seed, profile });
+    // what he actually starts with (ASL-07): skills, worn gear, potions, gold; the danger and the strategies in force
+    const d0 = adv.describe(), start = { skills: d0.skills, gear: d0.gear, potions: hpPotions(adv), stats: d0.stats };
+    const danger = dangerOf(cs), encounter = cs.encounter ?? 'quota';
     const home = cs.home || 'loc.glassmere';
     placeAt(adv, home);
     const gold0 = adv.pc.gold;
     const r = adventure(adv, model, { strategy: S, home, build, deathPolicy: cs.death_policy || 'reload', maxContracts: cs.max_contracts ?? 20, stopLevel: cs.stop_level ?? 29,
       maxDays: cs.max_days ?? null, market: { master: cs.market === 'master' }, fallback: cs.fallback || 'lab', idleDays: cs.idle_days ?? 1, retries: cs.retries ?? 1, maxFights: cs.max_fights ?? 8,
-      avoidAfter: cs.avoid_after === 'never' ? Infinity : cs.avoid_after ?? 2, maxReloads: cs.max_reloads ?? 20 });
+      avoidAfter: cs.avoid_after === 'never' ? Infinity : cs.avoid_after ?? 2, maxReloads: cs.max_reloads ?? 20, danger, encounter });
     // units apart (ASL-02): attempts (deaths included), the kept ones, Guild quests by id, turn-ins
     const kept = r.contracts.filter((x) => !x.reverted), guild = kept.filter((x) => x.source === 'guild');
     const strategy = nameOf(cs.strategy, 'sofortkaeufer') + (cs.strategy_overrides ? '*' : ''), market = cs.market || 'plain';
@@ -65,6 +87,8 @@ export const adventureTask = {
     return {
       label: cs.label || strategy + (market === 'master' ? '+master' : ''), strategy, market, cls: cs.cls, profile: profile.name, party: companions.length, build: nameOf(cs.build, 'balanced'),
       death_policy: cs.death_policy || 'reload', fallback: cs.fallback || 'lab', home, start_gold: gold0,
+      start, kit: Array.isArray(cs.kit) ? cs.kit.join('+') : cs.kit || 'aoe', gear_setup: typeof cs.gear === 'object' ? JSON.stringify(cs.gear) : cs.gear || 'starter',
+      danger: { level: danger.level || 'content', ...danger }, encounter: typeof encounter === 'object' ? `fixed ${encounter.fixed}` : encounter, buy: nameOf(cs.strategy, 'sofortkaeufer'), fight_policy: profile.name,
       ended: r.ended, level: r.level, rank: r.rank, guild_rank: r.guild_rank, gold: r.gold, min_gold: r.min_gold, days: r.days, minutes: r.minutes, inputs: r.inputs,
       deaths: r.deaths, reloads: r.reloads, lost_inputs: r.lost_inputs,
       attempts: r.contracts.length, attempts_kept: kept.length, quests: new Set(guild.map((x) => x.id)).size, turned_in: kept.filter((x) => x.outcome === 'done' && (x.pay_gross ?? x.pay) > 0).length,

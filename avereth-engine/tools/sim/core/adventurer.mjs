@@ -8,10 +8,24 @@ import { rankOf } from '../../../src/derived.js';
 
 export function createAdventurer(c, spec, { seed, profile = null, variant = null } = {}) {
   const { state, setup } = createCharacter(c, spec, seed);
-  const journal = new Journal(state);
+  return wrap(c, new Journal(state), { seed, spec, setup, variant, profile: profile && typeof profile === 'object' ? profile : resolveProfile(profile ?? spec.profile, spec.profile_overrides || {}) });
+}
+
+/**
+ * A shadow of the adventurer for a preview (GPT-Gegenreview ASL-05): a copy of his state in a journal of its own, his
+ * counters copied, the streams fresh from his seed. Whatever runs on it (spawn, a core fight, a lookahead) leaves his
+ * state, journal, counters and streams as they were.
+ */
+export function shadowAdventurer(adv) {
+  const s = wrap(adv.c, new Journal(structuredClone(adv.s)), { seed: adv.seed, spec: adv.spec, setup: adv.setup, variant: adv.variant, profile: adv.profile });
+  Object.assign(s.counters, adv.counters);
+  s.shadow = true;
+  return s;
+}
+
+function wrap(c, journal, { seed, spec, setup, variant, profile }) {
   const a = {
-    c, seed, spec, setup, variant,
-    profile: profile && typeof profile === 'object' ? profile : resolveProfile(profile ?? spec.profile, spec.profile_overrides || {}),
+    c, seed, spec, setup, variant, profile,
     journal, streams: streams(seed), timeline: [], counters: {},
     get s() { return journal.s; },
     get pc() { return journal.s.entities.pc.sheet; },

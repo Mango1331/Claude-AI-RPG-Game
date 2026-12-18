@@ -13,6 +13,7 @@ import { policyOf } from './policies.mjs';
 import { behaviourOf, overlayEvents } from './behaviour.mjs';
 import { bandIdx } from './view.mjs';
 import { seedOf } from '../core/rng.mjs';
+import { shadowAdventurer } from '../core/adventurer.mjs';
 import { deriveCharacter } from '../../../src/derived.js';
 import * as C from '../../../src/combat.js';
 import { Dice } from '../../../src/rng.js';
@@ -59,9 +60,11 @@ function fallbacks(v) {
 /**
  * opts: {path:'play'|'core', policy (default: the adventurer's profile), behaviour (foe overlay, default situation.behaviour
  * or 'product'), maxSteps, trace: 'none'|'sample'|'all'}.
- * Core path results do not change the adventurer (they run on a copy); play path results are booked in his journal.
+ * Core path results do not change the adventurer: the whole fight, the foes' spawn and the counters included, runs on a
+ * shadow of him (core/adventurer.mjs shadowAdventurer, ASL-05); play path results are booked in his journal.
  */
-export function fight(adv, situation, { path = 'play', policy = null, behaviour = null, maxSteps = 150, trace = 'sample', keepRecords = false } = {}) {
+export function fight(real, situation, { path = 'play', policy = null, behaviour = null, maxSteps = 150, trace = 'sample', keepRecords = false } = {}) {
+  const adv = path === 'core' ? shadowAdventurer(real) : real;
   const c = adv.c, info = adv.profile.tactics.info;
   const n0 = adv.journal.entries.length;
   const minute0 = adv.minute;
@@ -84,18 +87,25 @@ export function fight(adv, situation, { path = 'play', policy = null, behaviour 
     if (path === 'play') adv.journal.book(ev, { module: 'tactics', cause: 'lab-behaviour' });
     else for (const e of ev) sess.enc.intents[e.d.who] = e.d.intent;
   };
+  // what the engine actually did after an accepted declaration (ASL-05): his own acts (a declared attack can become an
+  // approach only) and the foes' acts before his next decision, from the combat records of that step
+  const foeSet = new Set(ids);
+  const did = (k0) => {
+    const recs = sess.out.records.slice(k0), mine = recs.filter((x) => x.actor === 'pc');
+    return { executed: mine.map((x) => [x.kind, x.skill || x.item || x.dir || ''].filter(Boolean).join(':') + (x.attack_not_made ? ' (no attack)' : '')), foe_acts: recs.filter((x) => foeSet.has(x.actor)).length };
+  };
   const choose = (v) => {
     v.rejected = [];
     for (let attempt = 0; attempt <= 3; attempt++) {
-      const act = decide(v, api);
+      const act = decide(v, api), k0 = sess.out.records.length;
       const r = act.kind === 'hold' && attempt === 0 && !sess.enc && path === 'play' ? { ok: false, reason: 'no fight yet' } : sess.step(stripWhy(act));
-      if (r.ok) return { act, booked: act, rejected: v.rejected.slice(), fallback: false };
+      if (r.ok) return { act, booked: act, rejected: v.rejected.slice(), fallback: false, ...did(k0) };
       v.rejected.push({ act: stripWhy(act), reason: String(r.reason || 'refused').slice(0, 160) });
       rejections++;
     }
     for (const alt of fallbacks(v)) {
-      const r = sess.step(alt);
-      if (r.ok) { fallbacksUsed++; return { act: null, booked: alt, rejected: v.rejected.slice(), fallback: true }; }
+      const k0 = sess.out.records.length, r = sess.step(alt);
+      if (r.ok) { fallbacksUsed++; return { act: null, booked: alt, rejected: v.rejected.slice(), fallback: true, ...did(k0) }; }
     }
     return null;
   };
@@ -139,7 +149,9 @@ export function fight(adv, situation, { path = 'play', policy = null, behaviour 
   const sample = trace === 'all' || (trace === 'sample' && (outcome !== 'win' || seedOf('trace', adv.seed, tag) % 100 === 0));
   return {
     path, info, profile: adv.profile.name, behaviour: beh.id, status_detail: beh.product ? 'product' : 'lab', tag, outcome, rounds, minutes,
-    foes: foeRows(adv, ids), spawn_notes: notes, returned: returned.length,
+    foes: foeRows(adv, ids), spawn_notes: notes, returned: returned.length, start_band: situation.band || 'MEDIUM', opening: situation.opening || 'pc',
+    first_actor: sess.out.records.find((x) => x.actor)?.actor === 'pc' ? 'pc' : sess.out.records.length ? 'foe' : null,
+    executed: summariseActs(decisions),
     before, after, max: { hp: dv.maxHp, mp: dv.maxMp, sta: dv.maxSta },
     xp: xpBooked, gold: goldBooked, items_used: consumed, items_gained: created,
     party: Object.keys(xpBooked).filter((id) => id !== 'pc').length,
@@ -154,5 +166,11 @@ export function fight(adv, situation, { path = 'play', policy = null, behaviour 
 const stripWhy = (a) => { if (!a) return a; const { why, ...rest } = a; return rest; };
 function rec(v, d) {
   return { round: v.round, hp: v.me.hp, foes: v.foes.length, chose: d?.act ? actKey(d.act) : null, why: d?.act?.why || null, booked: d ? actKey(d.booked) : null,
-    rejected: d?.rejected?.map((r) => `${actKey(r.act)}: ${r.reason}`) || [], fallback: !!d?.fallback };
+    executed: d?.executed || [], foe_acts: d?.foe_acts ?? 0, rejected: d?.rejected?.map((r) => `${actKey(r.act)}: ${r.reason}`) || [], fallback: !!d?.fallback };
+}
+/** The compact summary of his executed acts (counts by kind; the full course with trace 'all'). */
+function summariseActs(decisions) {
+  const out = {};
+  for (const d of decisions) for (const x of d.executed || []) { const k = x.split(':')[0] + (x.endsWith('(no attack)') ? ' (no attack)' : ''); out[k] = (out[k] || 0) + 1; }
+  return out;
 }

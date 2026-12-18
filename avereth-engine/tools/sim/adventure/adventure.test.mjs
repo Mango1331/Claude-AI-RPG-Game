@@ -169,3 +169,32 @@ test('review B (ASL-04): turned back is not arrived; work done means home; a way
   const y = job(d, model, probe, HOME, { danger });
   assert.deepEqual([y.reached, y.home, y.outcome], [true, 'death', 'death']);
 });
+
+test('review C (ASL-07): kit, gear and danger reach the adventurer; the start shows them; other keys are refused with their task', async () => {
+  const cfg = (extra) => ({ task: 'adventure.run', reps: 1, defaults: { cls: 'warrior', level: 3, max_contracts: 1, ...extra } });
+  const plain = (await run(cfg({}))).rows[0], quick = (await run(cfg({ kit: ['warrior.quick_slash', 'warrior.cleave'], gear: 'fine', danger_level: 'pc', danger_offset: [-1, 1] }))).rows[0];
+  assert.equal(plain.status, 'ok'); assert.equal(quick.status, 'ok');
+  // two legal start sets differ in the first state already
+  assert.deepEqual(plain.start.skills.filter((k) => k !== 'warrior.basic_attack').sort(), ['warrior.cleave', 'warrior.guard']);
+  assert.ok(quick.start.skills.includes('warrior.quick_slash') && !quick.start.skills.includes('warrior.guard'));
+  assert.notDeepEqual(plain.start.gear, quick.start.gear);
+  assert.deepEqual([plain.kit, quick.kit, plain.gear_setup, quick.gear_setup], ['aoe', 'warrior.quick_slash+warrior.cleave', 'starter', 'fine']);
+  assert.deepEqual([plain.danger.level, quick.danger.level, quick.danger.offset], ['content', 'pc', [-1, 1]]);
+  assert.deepEqual([quick.buy, quick.fight_policy, quick.encounter], ['sofortkaeufer', 'natürlich', 'quota']);
+  // a travel mode or AGI is the travel task's; no silent fall back to walking
+  const refused = (await run(cfg({ mode: 'horse', agi: true }))).rows[0];
+  assert.equal(refused.status, 'error');
+  assert.match(refused.error, /"mode" \(use travel\.journey/); assert.match(refused.error, /"agi" \(use travel\.journey/);
+});
+
+test('review C (ASL-09): a fixed encounter meets the pack whatever is left; the old quota rule stays the default', () => {
+  const S = STRATEGIES.sofortkaeufer;
+  const go = (encounter) => adventure(make(5, { cls: 'warrior', level: 4, potions: { hp: 3 } }), model, { strategy: S, home: HOME, maxContracts: 2, idleDays: 0, encounter });
+  // the rule is the Guild hunt's (a lab contract's fights stay the economy lab's row)
+  const sizes = (r) => { const guild = new Set(r.contracts.filter((x) => x.source === 'guild').map((x) => x.n)); return r.encounters.filter((e) => e.where === 'site' && guild.has(e.n)).map((e) => e.foes.length); };
+  const fixed = go({ fixed: 3 }), quota = go('quota');
+  assert.ok(sizes(fixed).length > 0 && sizes(fixed).every((n) => n === 3), JSON.stringify(sizes(fixed)));
+  assert.ok(sizes(quota).every((n) => n >= 1 && n <= 3));
+  assert.ok(fixed.contracts.some((x) => x.source === 'guild' && x.need === 1 && x.done === 1), 'one kill needed, three met, the engine counts one');
+  assert.ok(fixed.assumptions.includes('hunt-fixed-3'));
+});

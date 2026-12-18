@@ -5,11 +5,16 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {atlasPlaces, parentOf} from '../../../src/v4/geography.js';
 
+// The guard (GPT-Gegenreview ASL-07): the SHA-256 of routes.js as of A0 .311. A changed file (in .313 eight translated
+// way names differ) stops the adapter until it has been reviewed against the new text: the anchors below must each be
+// there once, and a reference route (travel/lab.test.mjs) must keep its minutes. The hash is never swapped blindly.
 const url = new URL('../../../src/v4/routes.js', import.meta.url);
 const source = readFileSync(url, 'utf8').replaceAll('\r\n', '\n');
 if (createHash('sha256').update(source).digest('hex') !==
     '8cfcd57c6deac06ed6f48720241e8aa41d5b83fe53fb1bff6e97d28b6075b14a')
-    throw Error('Review the lab adapter against changed routes.js');
+    throw Error('Review the lab adapter against changed routes.js (expected the .311 text; check the anchors and the reference route)');
+for (const anchor of ['const scales=', 'const graph=new Map();', "if(!route && mode!=='foot')"])
+    if (source.split(anchor).length !== 2) throw Error(`routes.js: the adapter's anchor ${anchor} is not there exactly once`);
 
 const body = source.replaceAll("from './", "from '" + new URL('.', url).href)
     .replaceAll('export ', '')

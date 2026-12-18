@@ -1,7 +1,7 @@
 // The meta block every output carries (Tactical §2.1 duty 6, Reise §5, Wirtschaft §3.4): what the result was computed
 // with. Results with different source or content hashes are never one experiment. No timestamps: two runs of the same
 // case are byte-identical.
-import { ENGINE_VERSION, sourceFingerprint, gitCommit } from './engine.mjs';
+import { ENGINE_VERSION, sourceFingerprint, toolFingerprint, gitCommit } from './engine.mjs';
 import { labParams } from './variants.mjs';
 
 export const SCHEMAS = Object.freeze({
@@ -22,7 +22,7 @@ export function metaBlock({ schema, engine, task, config = null, seeds = null, e
   const lab = Object.keys(v.lab).length ? Object.fromEntries(Object.entries(v.lab).map(([k, x]) => [k, { value: x, product: false, desc: labParams()[k]?.desc }])) : {};
   return {
     schema, task,
-    engine_version: ENGINE_VERSION, commit: gitCommit(), source_sha256: sourceFingerprint(), content_sha256: engine.contentHash,
+    engine_version: ENGINE_VERSION, commit: gitCommit(), source_sha256: sourceFingerprint(), tool_sha256: toolFingerprint(), content_sha256: engine.contentHash,
     variant: { id: v.id, label: v.label, product: v.product, patches: v.patches.map(({ target, op, value }) => ({ target, op, value })), lab },
     node: process.version, ...(seeds ? { seeds } : {}), ...(config ? { config } : {}), ...extra,
   };

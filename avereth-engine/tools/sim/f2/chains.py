@@ -62,6 +62,35 @@ def require(ok, text):
     if not ok:
         raise ValueError(text)
 
+def patrol_repair(root,tool):
+    # The exit-patrol adapter changed between the two archives. Require that the
+    # old AoE cohort never entered the repaired branch, and that every previous
+    # valid single-target result is unchanged by the complete rerun.
+    prior=root/'incomplete'/'V_single'
+    sums={n:h for h,n in (s.split() for s in (prior/'SHA256SUMS').read_text().splitlines())}
+    for name in ['plan.json.gz','results.jsonl.gz']:
+        with (prior/name).open('rb') as f:
+            require(file_digest(f,'sha256').hexdigest()==sums[name],f'Old kit archive: {name}')
+    with gzip.open(prior/'plan.json.gz','rt') as f: previous=json.load(f)
+    with gzip.open(root/'V_single'/'plan.json.gz','rt') as f: final=json.load(f)
+    require(previous['tool']==tool and previous['config']==final['config'] and
+            previous['product']==final['product'],'Unrelated kit archive')
+    with gzip.open(root/'V_delve'/'results.jsonl.gz','rt') as f:
+        for x in map(json.loads,f):
+            require(not x.get('exit',{}).get('wander') and not x.get('exit_halts') and
+                    not any(v.get('wander') for v in x['steps']),'Affected AoE job')
+    repaired=0
+    with gzip.open(prior/'results.jsonl.gz','rt') as a, gzip.open(root/'V_single'/'results.jsonl.gz','rt') as b:
+        for x,y in zip(map(json.loads,a),map(json.loads,b),strict=True):
+            if x['status']=='ok':
+                require(x==y,'Earlier valid single-target case changed')
+                continue
+            require(x['seed']==4261262232 and 'dungeon_foe' in x['error'] and
+                    all(x[k]==y[k] for k in ('case','variant','seed','rep','pair','spec','content_hash')) and
+                    y.get('exit_halts') and y['exit_halts'][0]['slot']=='slimes','Unexpected kit repair')
+            repaired+=1
+    require(repaired==1,'Expected one interrupted departure')
+
 def load(path):
     if path.name=='V_kits':
         jobs = []
@@ -71,9 +100,12 @@ def load(path):
             group = [r for r in load(folder) if r['arm']=='Faehrte']
             with gzip.open(folder/'plan.json.gz','rt') as f: plan=json.load(f)
             cfg = plan['config']
-            settings = (plan['product'],plan['tool'],cfg['seed_base'],cfg['reps'],
+            settings = (plan['product'],cfg['seed_base'],cfg['reps'],
                         next(v for v in cfg['variants'] if v and v['id']=='Faehrte'))
-            if identity is None: identity = settings
+            if identity is None:
+                identity,tool = settings,plan['tool']
+            elif tool!=plan['tool']:
+                patrol_repair(path.parent,tool)
             require(group and settings==identity and all(r['kit']==kit for r in group),'Nonmatching kit archives')
             jobs.extend(group)
         pairs = pair(jobs,'kit','aoe',[])

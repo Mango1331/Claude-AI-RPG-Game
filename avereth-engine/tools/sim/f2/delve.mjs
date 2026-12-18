@@ -61,16 +61,20 @@ function act(a, root, command, quote, cause) {
   if (!t.outcome) return { refused: t.command?.panels?.[0] || 'not resolved' };
   a.journal.adopt(t.state, t.events, {module:'delve', cause});
   if (move && !go) return { refused: t.outcome.actions[0] };
-  const expected = move ? {1:{arrived:true, at:go.to || null, with:null}} : {};
   const d = a.s.dungeons[root], ahead = d.ahead?.turn === a.s.turn ? d.ahead : null;
   const slot = ahead && d.run.floors[ahead.floor].slots.find(s => s.id === ahead.slot);
-  const deltas = [];
+  // PULSE wander meets the party HERE (pulse.js). The extractor reports a
+  // stop before setting out, so the reserved creatures bind on the right floor.
+  const halt = move && ahead?.wander;
+  const expected = move && !halt ? {1:{arrived:true, at:go.to || null, with:null}} : {};
+  const deltas = halt ? [{seq:1,type:'halt',step:go.seq,minutes:0}] : [];
   if (slot && !slot.entities.length) {
     if (slot.roster) throw Error('A mixed slot needs the full roster adapter.');
     deltas.push({seq:2, type:'creature.new', ref:slot.ref, species:slot.species, anchor:slot.anchor,
       desc:[slot.species], count:slot.count, present:true, band:'MEDIUM', threat:true});
   }
-  const reply = replyTurnV4(a.s, a.c, {expected,deltas}, {prose: move ? 'The party walks on.' : 'The party pauses.'});
+  const reply = replyTurnV4(a.s, a.c, {expected,deltas}, {prose: halt ? 'The patrol reaches them before they can leave.' : move ? 'The party walks on.' : 'The party pauses.'});
+  if (halt && reply.state.scene.at !== a.s.scene.at) throw Error('A wandering encounter cannot move to the destination.');
   a.journal.adopt(reply.state, reply.events, {module:'delve', cause});
   const ids = slot ? a.s.dungeons[root].run.floors[ahead.floor].slots.find(s => s.id === slot.id).entities : [];
   if (slot && !slot.entities.length && ids.length !== slot.count)
@@ -79,7 +83,7 @@ function act(a, root, command, quote, cause) {
   if (live.some(id => a.s.entities[id].slot?.dungeon !== root || a.s.entities[id].slot.id !== slot.id))
     throw Error('Foreign dungeon slot');
   return { to: a.s.scene.at, floor: ahead?.floor, minutes: a.minute - start, slot: slot?.id || null, wander: !!ahead?.wander,
-    interrupted: t.events.some(e => e.t === 'pulse.rolled' && e.d.halt), ids: live };
+    interrupted: !!halt || t.events.some(e => e.t === 'pulse.rolled' && e.d.halt), ids: live };
 }
 
 function resolveRoom(a, step, row, build) {
@@ -107,7 +111,7 @@ function explore(a, q, row, cs) {
     const previous = a.s.scene.at;
     const step = act(a, root, {type:'go',to:{new:down ? 'down':'on'}}, down ? 'I go down.' : 'I go on.', 'section');
     row.steps.push(step);
-    if (step.refused || a.s.scene.at === previous) return 'blocked';
+    if (step.refused || (a.s.scene.at === previous && !step.wander)) return 'blocked';
     if (!step.ids.length) continue;
     const outcome = resolveRoom(a, step, row, cs.build);
     if (outcome !== 'win') return outcome;
@@ -206,12 +210,23 @@ export async function delve(cs, { c, seed, profile = resolveProfile(cs.profile, 
   row.reached = true;
   const entered = a.journal.raw.length;
   row.work = explore(a,q,row,cs);
+  // Each wandering group comes from a distinct free slot. Keep the decision
+  // to leave after resolving it, even on a failed quest or flight from combat.
+  let last = row.work;
+  while (last !== 'death' && last !== 'unfinished' && insideOf(a.s,q.dungeon)) {
+    row.exit = act(a,q.dungeon,{type:'go',to:q.dungeon},'I return to the gate.','exit');
+    if (!row.exit.wander) break;
+    const stops = row.exit_halts ||= [];
+    if (!row.exit.ids.length || stops.some(x => x.ids.some(id => row.exit.ids.includes(id))))
+      throw Error('Expected a new patrol before leaving.');
+    stops.push(row.exit);
+    last = resolveRoom(a,row.exit,row,cs.build);
+  }
   row.loot = loot(a,entered);
   row.gear_rolls = a.journal.raw.slice(entered).filter(e => e.t === 'dungeon.gear_checked')
     .map(e => ({floor:e.d.floor, piece:e.d.piece || null}));
   row.cleared = !!a.s.dungeons[q.dungeon].run.floors[floor]?.cleared;
-  if (a.s.entities.pc.status === 'dead' || row.work === 'unfinished') return finish(row.work);
-  if (insideOf(a.s,q.dungeon)) row.exit = act(a,q.dungeon,{type:'go',to:q.dungeon},'I return to the gate.','exit');
+  if (last === 'death' || last === 'unfinished') return finish(last);
   if (a.s.scene.at !== q.dungeon) return finish('exit_blocked');
   row.back = road(a,home);
   if (row.back.outcome !== 'arrived' || a.s.scene.at !== home) return finish('back_'+row.back.outcome);

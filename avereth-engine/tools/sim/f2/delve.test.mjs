@@ -102,3 +102,21 @@ test('a PULSE halt after a dungeon exit stays on the road and binds the real gro
     assert.ok(x.returned && x.back.at===x.home && !x.paid);
   }
 });
+
+test('a wandering patrol interrupts the exit in the current room before the gate', async () => {
+  const set = JSON.parse(readFileSync(new URL('./final.json',import.meta.url)));
+  const { c } = await loadEngine({id:'Faehrte',patches:[{target:'rules.json:fe',set}]});
+  const x = await delve({cls:'mage',kit:'single',home:'loc.glassmere',companions:0,prelude:1,rest:false,shop:false,
+    profile_overrides:{tactics:{policy:'tactical',mobile:true}}}, {c,seed:4261262232});
+  assert.equal(x.work,'retreat');
+  assert.equal(x.exit_halts.length,1);
+  const halt = x.exit_halts[0];
+  assert.ok(halt.wander && halt.interrupted && halt.minutes === 0);
+  assert.equal(halt.to,x.steps[0].to);
+  assert.notEqual(halt.to,x.notice.site);
+  assert.deepEqual(x.fights.map(f=>f.slot),['beetles','slimes']);
+  assert.deepEqual(x.fights[1].foes.map(f=>f.id),halt.ids);
+  assert.equal(halt.ids.length,2);
+  assert.equal(x.outcome,'death');
+  assert.ok(!x.returned && !x.back && !x.paid);
+});

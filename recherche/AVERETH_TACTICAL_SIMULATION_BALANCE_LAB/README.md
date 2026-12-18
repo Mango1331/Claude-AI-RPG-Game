@@ -1,8 +1,8 @@
 # Avereth · Tactical Simulation & Balance Lab
 
-**18.12.2026 · Forschungsbericht und Fachplan auf A0 .311 `5beeb9e7` · zur GPT-Gegenprüfung und Nutzerentscheidung**
+**18.12.2026 · Forschungsbericht und Fachplan auf A0 .311 `5beeb9e7` · Fachplan nach GPT-Gegenreview korrigiert, D1–D9 beschlossen**
 
-[Fachplan](05_FACHPLAN.md) · [Nutzerentscheidungen D1–D9](05_FACHPLAN.md#7-nutzerentscheidungen) · [Auftrag und Diskussion](00_DISKUSSION_USER_GPT.md) · [Prototypen auf `experiment/tactical-simulation-lab` `c1cfa4ab`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/c1cfa4ab54f4e8fd5f6565bb910928916cdfeab0/avereth-engine/tools/sim/lab)
+[Fachplan](05_FACHPLAN.md) · [Stellungnahme zum GPT-Review](06_STELLUNGNAHME_GPT_REVIEW.md) · [Beschlossene Entscheidungen D1–D9](05_FACHPLAN.md#8-beschlossene-entscheidungen-d1d9) · [Auftrag und Diskussion](00_DISKUSSION_USER_GPT.md) · [Prototypen auf `experiment/tactical-simulation-lab` `c1cfa4ab`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/c1cfa4ab54f4e8fd5f6565bb910928916cdfeab0/avereth-engine/tools/sim/lab)
 
 **Nicht enthalten:**
 - keine Produktänderung, keine Balanceanpassung, kein Merge;
@@ -15,13 +15,14 @@ Geprüft wurde nur gezielt offline mit Forschungsprototypen.
 
 1. **Die Engine trägt das Labor, eine zweite Kampfengine ist unnötig.**
    - Simulator V2 (.277) läuft unverändert auf .311.
-   - Der Kernpfad (`runCombat`) schafft rund 900–1.000 Kämpfe/s je Kern und etwa 2.400/s auf 4 Kernen. Eine Million Kämpfe mit einer Heuristik dauert damit rund 7 Minuten.
+   - Der Kernpfad (`runCombat`) schafft mit einer einfachen Vorschau-Policy rund 900–1.000 Kämpfe/s je Kern und etwa 2.400/s auf 4 Kernen. Mit der klügeren Heuristik kplus sind es geschätzt etwa 1.500/s, eine Million Kämpfe also in rund 10–15 Minuten. Das ist ein Richtwert, keine Abnahme (korrigiert nach [TSL-GPT-06](06_STELLUNGNAHME_GPT_REVIEW.md#tsl-gpt-06--durchsatz-als-richtwert--übernommen)).
    - Der echte Spielzugpfad schafft etwa 100 Kämpfe/s je Kern und dient Dungeons und Kontrollstichproben.
 2. **Intelligente Spieler entstehen aus „Heuristik schlägt vor, Engine prüft“.**
    - Eine schnelle Heuristik mit Tempoprüfung, dazu eine Einschritt-Gegenprobe in der Engine.
    - An kritischen Entscheidungen ein **Portfolio-Rollout** mit neuen Würfeln.
-   - In zehn Testszenarien erreicht diese Hybridform so viele Siege wie die beste einfache Policy, mit **4 statt 59 Toden**.
-   - Die perfekte Information als Obergrenze liegt nur wenig darüber.
+   - In acht gewinnbaren Testszenarien erreicht diese Hybridform so viele Siege wie greedy (181), mit **4 statt 59 Toden**. Gegenüber der besten schnellen Heuristik kplus (195 Siege, 45 Tode) tauscht sie 14 Siege und 41 Tode gegen 55 Fluchten. Ob das besser ist, entscheidet das Risikoprofil.
+   - Die Variante mit bekannten Würfeln ist eine Referenz, **keine Obergrenze**. Sie prüft nur eine Vorauswahl von Zügen (korrigiert nach [TSL-GPT-01](06_STELLUNGNAHME_GPT_REVIEW.md#tsl-gpt-01--l3-ist-keine-obergrenze--übernommen)).
+   - Gegenprobe und Rollouts verwenden heute verdeckte Gegnerwerte, sind also Informationsstufe L2 ([TSL-GPT-02](06_STELLUNGNAHME_GPT_REVIEW.md#tsl-gpt-02--informationsstufen--übernommen-präzisiert)).
    - Eine handgebaute Bewertungsformel (Einschritt-Utility) versagt. Die V2-K-Reihenfolge hat einen blinden Fleck: Trank und Defensive kosten die Aktion, die den Kampf gewonnen hätte.
 3. **Wann fliehen?** Vor dem Kontakt.
    - Ist niemand ENGAGED, gelingt die Flucht sicher. Danach kostet jeder Fehlwurf einen Zug.
@@ -37,7 +38,7 @@ Geprüft wurde nur gezielt offline mit Forschungsprototypen.
    - Die bereits beschlossene Linie aus der [Wirtschaftsdiskussion](../AVERETH_WIRTSCHAFTSSIMULATION/00_DISKUSSION_USER_GPT.md#schnittstelle-zur-gegnerentwicklung) ist berücksichtigt: Gewöhnliche Monster behalten den ressourcenfreien Standardangriff. Magische Wesen, Eliten und Bosse bekommen Zusatzoptionen. NPC-Kampfitems kommen als temporäres Kampfinventar.
    - Empfohlene Reihenfolge:
      1. Simulator und Baseline.
-     2. Vorläufige Messung normaler Begegnungen; parallel die erste Signatur im Labor.
+     2. Vorläufige Messung normaler Begegnungen. Gegnersignaturen entstehen danach als Engine-Experiment, nicht im Laborcode (korrigiert nach [TSL-GPT-04](06_STELLUNGNAHME_GPT_REVIEW.md#tsl-gpt-04--zu-schmale-aufbauten--übernommen-präzisiert)).
      3. Gegnererweiterung.
      4. NPC-Kampf-KI auf gemeinsamem Bewertungskern.
      5. Gemeinsame F/E-Kalibrierung mit Wirtschaft, Ausrüstung und Progression.
@@ -54,7 +55,8 @@ Geprüft wurde nur gezielt offline mit Forschungsprototypen.
 | [02 · Historische Kämpfe](02_HISTORISCHE_KAEMPFE.md) | Was die Daten für Profile, Flucht, Tränke und Gegner bedeuten; 15 Entscheidungspunkte für Gegenfaktik · [Datensatz und Methode](daten/HISTORISCHE_KAEMPFE.md) · [Werkzeug](werkzeuge/historische_kaempfe.py) |
 | [03 · Entscheidungsarchitektur und Gegenproben](03_ENTSCHEIDUNGSARCHITEKTUR_UND_EXPERIMENTE.md) | Verfahren im Vergleich, T1 Entscheidungsqualität, T2 Flucht, Informationsstufen, Spielerprofile |
 | [04 · Gegner: Mechanik, Verhalten, Reihenfolge](04_GEGNER_MECHANIK_UND_VERHALTEN.md) | Ist-Stand Monster/Elite/Boss/NPC, T3 Gegnerverhalten, Darstellung ohne Moralzahl, Wiederverwendung, Reihenfolge |
-| [05 · Fachplan](05_FACHPLAN.md) | Zielarchitektur S0–S6, Etappen E0–E6 mit Abnahmen, Kennzahlen, Risiken, Nutzerentscheidungen D1–D9 |
+| [05 · Fachplan](05_FACHPLAN.md) | Korrigiert nach GPT-Review: fünf Bausteine, Etappen E1–E4 mit Abnahmen, Schnittstellen zu Wirtschaft und Reise, Richtwerte, beschlossene Entscheidungen D1–D9 |
+| [06 · Stellungnahme zum GPT-Review](06_STELLUNGNAHME_GPT_REVIEW.md) | TSL-GPT-01 bis 06 am Code geprüft; Regeneration, Gruppen, Attribute; Abgleich mit Wirtschaft, Reise und Klassenforschung |
 | [daten/experimente/](daten/experimente/) | Zusammenfassungen T1–T3 (JSON) |
 
 ## Reproduktion
@@ -85,10 +87,11 @@ python3 -I recherche/AVERETH_TACTICAL_SIMULATION_BALANCE_LAB/werkzeuge/historisc
 |---|---|
 | Bestandsanalyse, Durchsatz, Gegnermechanik-Ist-Stand | vollständig geprüft |
 | Historische Erhebung | vollständig geprüft für die verfügbaren Bestände |
-| Entscheidungsverfahren (T1/T2), Gegnerverhalten (T3) | teilweise geprüft: kleine Stichproben, Kernpfad, Overlay mit Rundenverzug |
+| Entscheidungsverfahren (T1/T2), Gegnerverhalten (T3) | teilweise geprüft: kleine Stichproben, Kernpfad, L2-Vorausschau, Overlay mit Rundenverzug |
+| GPT-Gegenreview TSL-GPT-01 bis 06, Schnittstellen zu Wirtschaft und Reise | vollständig geprüft (statisch) bzw. teilweise geprüft (Profilnamen und Ausrüstungs-LE abzustimmen), siehe [06](06_STELLUNGNAHME_GPT_REVIEW.md) |
 | Wiederverwendung für Gegnererweiterungen | teilweise geprüft: Code gelesen, nicht gebaut |
-| Dungeon-, Abenteurertag- und Progressionsebene, Gegenfaktik historischer Zustände | bewusst zurückgestellt (Etappen E1–E3) |
-| Informationsstufen L0/L1 in der Vorausschau, Destillation, ISMCTS | offen |
+| Dungeon-, Abenteurertag- und Progressionsebene, Gegenfaktik historischer Zustände | bewusst zurückgestellt (Dungeon bei Bedarf; Abenteurertag im Wirtschaftslabor; Gegenfaktik bei Bedarf in E3) |
+| L1-Vorausschau mit Annahme-Kopien, Beutebuchung im Kernpfad, Destillation | offen (E1/E3, Destillation bei Bedarf) |
 
 
 ---

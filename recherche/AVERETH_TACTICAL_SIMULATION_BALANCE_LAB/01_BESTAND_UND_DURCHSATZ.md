@@ -107,13 +107,14 @@ Die reine Eigenzeit von `structuredClone` beträgt 50,2 %.
 
 | Stufe | Kämpfe/s (4 Kerne) | 1 Mio. Kämpfe |
 |---|---|---|
-| Kernpfad mit Heuristik | ≈ 2.000–2.400 | **7–9 min** |
+| Kernpfad mit einfacher Vorschau-Policy (gemessen) | ≈ 2.000–2.400 | **7–9 min** |
+| Kernpfad mit kplus (aus T1-Zeiten geschätzt, [TSL-GPT-06](06_STELLUNGNAHME_GPT_REVIEW.md#tsl-gpt-06--durchsatz-als-richtwert--übernommen)) | ≈ 1.500 | **10–15 min** |
 | Echter Spielzug (V2-Pfad) mit Heuristik | ≈ 280–350 | **50–60 min** |
 | Kernpfad mit Rollout an jeder Entscheidung | ≈ 15–25 | **11–18 h** |
 | Kernpfad, Hybrid (Rollout nur an kritischen Entscheidungen) | in kurzen Kämpfen kaum billiger, weil 50–100 % der Entscheidungen eskalieren | **8–18 h** |
 
 **Folgerung.**
-- Millionenläufe sind mit einer guten Heuristik auf dem Kernpfad realistisch. Auf dem echten Spielzugpfad sind sie in einer Stunde machbar.
+- Millionenläufe sind mit einer guten Heuristik auf dem Kernpfad realistisch. Auf dem echten Spielzugpfad sind sie in einer Stunde machbar. Das sind bedingte Hochrechnungen und Richtwerte, keine Abnahmeziele.
 - Monte-Carlo-Vorausschau ist für Millionenläufe zu teuer. Sie ist das Werkzeug für kalibrierte Stichproben und für die Verbesserung der Heuristik, nicht für die Masse.
 - Der größte technische Hebel ist billigeres Verzweigen. Die Kopie nur der Begegnung kostet ein Drittel. Kopiert man nur die veränderlichen Teile des Zustands, fällt der Kopieranteil weiter. Eine Prüfung gegen die volle Kopie (Differenztest) bleibt dabei Pflicht.
 

@@ -12,7 +12,7 @@ Eine dünne **Gateway-Schicht** (`gateway.mjs`, 162 Zeilen) führt jede Spielera
 | `candidates(ctx)` | Aktionsraum: Angriffe × Ziele mit und ohne Annäherung, Neben- und Hauptphase (z. B. Ausweichschritt + Angriff), Fernkampf mit Abstand, Tränke, Flucht, Bewegung. Legal ist, was die Engine annimmt. |
 | `step(ctx, act, overlay)` | Eine Spielerentscheidung bis zum nächsten eigenen Zug, einschließlich aller Gegnerzüge. Bucht Tränke und merkt sich, was der Spieler gesehen hat: wer wie hart getroffen hat, eigener Flächenschaden. |
 | `view(ctx)` | HUD-Sicht: HP, Pools, Bänder, Tränke, gesehene Treffer. Keine verborgenen Werte. |
-| `fork(ctx, seed)` | Kopie mit **neuem** Würfelstrom. Ohne Seed entsteht absichtlich die perfekte Information (Obergrenze). |
+| `fork(ctx, seed)` | Kopie mit **neuem** Würfelstrom. Ohne Seed entsteht absichtlich eine Referenz mit bekannten Würfeln (keine Obergrenze, [TSL-GPT-01](06_STELLUNGNAHME_GPT_REVIEW.md#tsl-gpt-01--l3-ist-keine-obergrenze--übernommen)). Die Kopie enthält auch verdeckte Gegnerwerte, Vorausschau darüber ist L2 ([TSL-GPT-02](06_STELLUNGNAHME_GPT_REVIEW.md#tsl-gpt-02--informationsstufen--übernommen-präzisiert)). |
 | `applyOverlay` | Experimentelles Gegnerverhalten über die vorhandenen erzählten Absichten (`enc.intents`), siehe [04](04_GEGNER_MECHANIK_UND_VERHALTEN.md) |
 
 ### Untersuchte Policies
@@ -27,7 +27,7 @@ Eine dünne **Gateway-Schicht** (`gateway.mjs`, 162 Zeilen) führt jede Spielera
 | `utility` | Einschritt-Expectimax: jede Aktion in 4 Verzweigungen, Bewertung durch einen Lanchester-artigen Wettlauf (Züge bis zum Sieg gegen Züge bis zum Tod) | Negativbefund (§3) |
 | `rollout-*` | Monte-Carlo-Policy-Rollout. Die 4 besten Einschritt-Kandidaten plus Flucht und Trank werden in 8 Verzweigungen bis zum Kampfende ausgespielt, Basis `kplus`. Endzustände werden nach Risikoprofil bewertet. | Vorausschau |
 | `rollout-portfolio` | Wie Rollout, aber jede Aktion wird mit **zwei** Basispolicies (`kplus`, `greedy`) ausgespielt. Es zählt die bessere („parallel rollout“). | Robuste Vorausschau |
-| `rollout-perfect` | Rollout auf dem **echten** Würfelstrom | Theoretische Obergrenze, nie Spielerprofil |
+| `rollout-perfect` | Rollout auf dem **echten** Würfelstrom, aber nur über die Vorauswahl und mit Basispolicies ohne Flucht | Referenz mit bekannten Würfeln, keine Obergrenze, nie Spielerprofil |
 | `hybrid` | `kplus` entscheidet. Nur an kritischen Entscheidungen fragt es den Portfolio-Rollout: erste Entscheidung, Sturz vor dem nächsten Zug möglich, unter 50 % HP. | **Empfohlene Form** |
 
 **Risikoprofile** bewerten Endzustände:
@@ -92,7 +92,7 @@ Jede Zelle zeigt **Siege/Tode/Fluchten** aus 30 gepaarten Kämpfen. Die Laufzeit
 | Portfolio aggressiv | 193 | 8 | 39 |
 | perfekte Information | 197 | 6 | 37 |
 
-**In den aussichtslosen Kämpfen** endeten greedy 60 von 60 Kämpfen tödlich und kplus 39. Rollout, Portfolio und hybrid verloren je 4 von 60. Die perfekte Information verlor ebenfalls 4. Diese 4 Tode waren also aus der gegebenen Lage nicht vermeidbar.
+**In den aussichtslosen Kämpfen** endeten greedy 60 von 60 Kämpfen tödlich und kplus 39. Rollout, Portfolio und hybrid verloren je 4 von 60. Die perfekte Information verlor ebenfalls 4. ~~Diese 4 Tode waren also aus der gegebenen Lage nicht vermeidbar.~~ **Zurückgenommen ([TSL-GPT-01](06_STELLUNGNAHME_GPT_REVIEW.md#tsl-gpt-01--l3-ist-keine-obergrenze--übernommen)):** Auch die Variante mit bekannten Würfeln prüft nur eine Vorauswahl und spielt ohne spätere Flucht weiter. Ob die 4 Tode vermeidbar waren, ist offen.
 
 #### Was die Zahlen zeigen
 
@@ -109,8 +109,8 @@ Jede Zelle zeigt **Siege/Tode/Fluchten** aus 30 gepaarten Kämpfen. Die Laufzeit
 
    Jede solche Formel braucht eine eigene Kalibrierung. Sie ist kein tragfähiges Fundament.
 4. **Ein Rollout ist nur so gut wie seine Basispolicy.** Mit `klite` als Basis floh der Rollout in W12 in 30/30 Fällen. Grund: `klite` verlor diesen Kampf selbst fast immer, also sah der Rollout nur Niederlagen. Das ist das bekannte Ergebnis der Rollout-Theorie: Ein Rollout verbessert seine Basispolicy, übertrifft sie aber nicht beliebig. Abhilfe: ein **Portfolio** aus mehreren Basispolicies, je Aktion zählt die beste.
-5. **Vorausschau senkt die Tode drastisch, der Preis ist Flucht.** Hybrid und Portfolio erzielen so viele Siege wie greedy (181), aber 4 statt 59 Tode. Die 55 Fluchten fallen fast nur in W12 und W17. Dort verliert greedy 23 % bzw. 63 % der Kämpfe. Für das ausgewogene Profil ist ein Kampf mit 23 % Todesrisiko ungefähr gleich viel wert wie eine sichere Flucht. Für das aggressive Profil ist er es nicht. **Das Risikoprofil verschiebt genau diese Grenzfälle.** Das ist erwünscht: Es macht die Spielerprofile aus der Diskussion messbar verschieden.
-6. **Die Obergrenze liegt nahe.** Perfekte Information schafft 197 Siege bei 6 Toden. Hybrid schafft 181 bei 4. Der Rest geht vor allem auf vorsichtige Fluchten in Grenzfällen zurück, nicht auf schlechte Kampfführung.
+5. **Vorausschau senkt die Tode drastisch, der Preis ist Flucht.** Hybrid und Portfolio erzielen so viele Siege wie greedy (181), aber 4 statt 59 Tode. Gegenüber kplus (195 Siege, 45 Tode) tauschen sie 14 Siege und 41 Tode gegen 55 Fluchten. Die 55 Fluchten fallen fast nur in W12 und W17. Dort verliert greedy 23 % bzw. 63 % der Kämpfe. Für das ausgewogene Profil ist ein Kampf mit 23 % Todesrisiko ungefähr gleich viel wert wie eine sichere Flucht. Für das aggressive Profil ist er es nicht. **Das Risikoprofil verschiebt genau diese Grenzfälle.** Das ist erwünscht: Es macht die Spielerprofile aus der Diskussion messbar verschieden.
+6. **Die Referenz mit bekannten Würfeln liegt nahe.** Sie schafft 197 Siege bei 6 Toden, Hybrid 181 bei 4. Der Rest geht vor allem auf vorsichtige Fluchten in Grenzfällen zurück. *Korrektur ([TSL-GPT-01](06_STELLUNGNAHME_GPT_REVIEW.md#tsl-gpt-01--l3-ist-keine-obergrenze--übernommen)):* Das ist keine Obergrenze. Die Abnahme bindet sich an Profilziele, nicht an diese Referenz.
 7. **Kosten.** Hybrid kostet in diesen kurzen Kämpfen 21–107 ms je Entscheidung. Es eskaliert in 50–100 % der Entscheidungen, weil fast jeder Zug kritisch ist. In längeren Kämpfen und Expeditionen sinkt der Anteil. Für Millionenläufe ist das zu teuer ([01 §4](01_BESTAND_UND_DURCHSATZ.md#4-durchsatz-gemessen)). Für kalibrierte Stichproben ist es tragbar.
 
 ### T2 · Wann sollte der Spieler fliehen?
@@ -143,7 +143,7 @@ Jeder Fehlversuch kostet die Hauptaktion. Alle Halter schlagen weiter zu.
 3. **Vor einem schnellen Rudel ist Flucht fast immer tödlich.** Drei Halter und unterlegene Initiative bedeuten 15–25 % Fluchtchance. Wer bei der ersten Entscheidung flieht, stirbt in 27/30 Kämpfen. Wer kämpft, gewinnt 30/30. Die Wölfe sind bereits heran, bevor der Magier zum ersten Mal handelt.
 4. **Die eigentliche Fluchtentscheidung gehört vor den Kampf.** Sie fällt beim Erkunden, Umkehren oder Meiden einer Begegnung. Dafür braucht der Simulator die Expeditionsebene (V2-Rückzug) und eine **Vorab-Einschätzung** „Kampf annehmen?“. Der Rollout liefert diese Einschätzung bereits bei der ersten Entscheidung. Dort fällt in den aussichtslosen Kämpfen die Flucht in 26–30 von 30 Fällen.
 
-Das ist eine Analyse der heutigen Regel (ENT-372: Fluchtregel unverändert), keine Empfehlung, sie zu ändern. Ob späte Flucht so riskant bleiben soll, ist eine Designfrage ([05 §7](05_FACHPLAN.md#7-nutzerentscheidungen)).
+Das ist eine Analyse der heutigen Regel (ENT-372: Fluchtregel unverändert), keine Empfehlung, sie zu ändern. Ob späte Flucht so riskant bleiben soll, ist eine Designfrage (D8, [05 §8](05_FACHPLAN.md#8-beschlossene-entscheidungen-d1d9): Regel zunächst unverändert, erst messen).
 
 ## 4. Verfahren im Vergleich
 
@@ -184,10 +184,10 @@ Das ist eine Analyse der heutigen Regel (ENT-372: Fluchtregel unverändert), kei
 
 | Stufe | Spieler weiß | Umsetzung |
 |---|---|---|
-| L0 | Nur das HUD: Namen, HP, Bänder, eigene Vorschau | `view` |
-| L1 | L0 und alles, was er in diesem Kampf gesehen hat: Treffer, eigener Flächenschaden, Trankwirkung | `ctx.lab.seen`; heute in `kplus` |
-| L2 | L1 und Bestiarwissen: die Werte der Gegnerart. Vorausschau mit echten Gegnerprofilen, aber **neuen** Würfeln. | Heutige Rollouts. Später mit Stichprobe aus einer Bestiar-Verteilung (Determinisierung), wenn der Spieler die Art nicht kennt. |
-| L3 | Perfekte Information: echte künftige Würfel | Nur als Obergrenze, nie als Spielerprofil |
+| L0 | Nur das HUD: Namen, HP, Bänder, eigene Vorschau. Gegner-HP zeigt der HUD, Level und Typ nicht. | `view` |
+| L1 | L0 und alles, was er in diesem Kampf gesehen hat: Treffer, eigener Flächenschaden, Trankwirkung | `ctx.lab.seen`; heute in `kplus` **ohne** Gegenprobe |
+| L2 | L1 und Bestiarwissen: die Werte der Gegnerart. Vorausschau mit echten Gegnerprofilen, aber **neuen** Würfeln. | Heutige Rollouts **und die Einschritt-Gegenprobe in `kplus`**. Sie kopieren sogar den ganzen Zustand, also auch aktuelle Ressourcen und NPC-Inventar. Präzise Definition und Einschränkung im [Fachplan §2.2](05_FACHPLAN.md#22-policies-informationsstufen-und-profile-d3-d4) ([TSL-GPT-02](06_STELLUNGNAHME_GPT_REVIEW.md#tsl-gpt-02--informationsstufen--übernommen-präzisiert)). |
+| L3 | Echte künftige Würfel | Nur als gesonderte Referenz, keine Obergrenze, nie als Spielerprofil |
 
 **Spielerprofile aus der Diskussion:**
 
@@ -198,20 +198,23 @@ Das ist eine Analyse der heutigen Regel (ENT-372: Fluchtregel unverändert), kei
 | Ausgewogen | hybrid | L1 | ausgewogen | gering |
 | Vorsichtig | hybrid | L1 | vorsichtig | gering |
 | Erfahren | hybrid | L2 | ausgewogen | keines |
-| Obergrenze | Rollout | L3 | ausgewogen | keines |
+| Referenz | Rollout | L3 | ausgewogen | keines |
+
+*Korrektur nach GPT-Review:* Hybrid ist heute L2. Für die L1-Profile braucht die Vorausschau Annahme-Kopien. Die beschlossenen Profilnamen und Stufen stehen im [Fachplan §2.2](05_FACHPLAN.md#22-policies-informationsstufen-und-profile-d3-d4).
 
 ## 6. Grenzen der Gegenproben
 
 - Kleine Stichproben (n = 30), zehn ausgewählte Zellen, ein Kampf je Lauf. Keine Aussage über Klassenbalance.
 - **Kernpfad**, also ohne Eröffnung über `combatTurn` ([01 §3](01_BESTAND_UND_DURCHSATZ.md#3-vereinfachungen-veraltete-annahmen-abweichungen-von-der-engine)). Nur Klassenstarter-Ausrüstung, keine .309-Passiven im Test. Eine Gegnerart je Kampf.
 - Die Risikoprofile sind gesetzte Annahmen. Ihre Gewichte ändern die Grenzfälle (T1 Befund 5).
-- Rollouts nutzen L2 (echte Gegnerwerte). L0/L1-Vorausschau mit Bestiar-Stichprobe ist noch nicht gebaut.
+- Rollouts und die Gegenprobe in `kplus` nutzen L2 (echte Gegnerwerte). L1-Vorausschau mit Annahme-Kopien ist noch nicht gebaut.
+- `novice` hatte 20 abgelehnte Aktionen. Der Prototyp ersetzte sie durch einen festen Ersatzzug und übernahm vorherige Gegnerzüge nicht in die Beobachtung ([TSL-GPT-03](06_STELLUNGNAHME_GPT_REVIEW.md#tsl-gpt-03--engine-treue-im-prototyp--übernommen-präzisiert)). Alle anderen Policies hatten keine Ablehnung.
 - Die Laufzeiten stammen aus parallelen Prozessen auf 4 vCPU.
 
 **Status:**
 - T1 und T2 sind **teilweise geprüft**: Verfahren belegt, keine Balanceaussage.
 - Die Architekturempfehlung ist **vollständig ausgearbeitet**.
-- L0/L1-Vorausschau, gelernte Bewertung und ISMCTS sind **offen** und als spätere Etappen eingeplant.
+- L1-Vorausschau ist **offen** und für E3 eingeplant, falls die Baseline sie braucht. Gelernte Bewertung und ISMCTS sind bewusst zurückgestellt.
 
 ## 7. Quellen (Fachliteratur, in dieser Sitzung nicht online nachgeprüft)
 

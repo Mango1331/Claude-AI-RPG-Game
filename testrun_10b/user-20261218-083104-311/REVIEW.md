@@ -77,3 +77,64 @@ Priorität dient späterer Bündelung, keine unmittelbare Patchfreigabe. „Bele
 - Weitere Userfeedbacks in ihrem jeweiligen Run sammeln und hier bzw. im zukünftigen Sammelauftrag referenzieren. Keine doppelte Befundzählung und keine Wiederholung der früheren Architektur- oder Volltests aus diesem Review.
 
 **Abgrenzung:** statische Code-/Logprüfung, persönliche Sichtbeobachtungen des Nutzers, keine unabhängigen eigenen Produkttests. Keine Produktänderung, keine Abnahme, kein GPT-GO; Nutzer möchte erst weitere Feinschliffe sammeln.
+
+
+## 4. Fortsetzung 02 – M61–90 (18.12.2026)
+
+[Originalfeedback 04](feedback/04.txt) · [Manifest, Fortsetzung 02](MANIFEST.md). Gleiche Kampagne, Seed und Build .311. Der neue Eventexport enthält alle 44 bisherigen Blöcke unverändert plus 26 neue. 91 Nachrichten M0–90, 45 Eingaben, 727 Events kumulativ; 15 neue Eingaben, 267 neue Events. Im Chatpräfix wurden vier alte Anzeige-/Panel-/HUD-Felder (M6/12/14/16) verändert; Texte, mechanische Events und übrige Felder gleich. Keine zweite Kampagne, keine Doppelzählung. Der Lauf geht bis 09:21 MEZ.
+
+### Neuer Spielverlauf und Messungen
+
+Rast bis Tagesanbruch (M61, 1092 Spielminuten, HP 13→150, STA 78→100), Slate-Crow-Auftrag angenommen, 190 min Reise nach Broken Leaves, Suche (20 min), vier Crows gefunden, alle vier mit einem Cleave im regulären Kampf besiegt (+720 XP, L11, 14 Federn/6 Krallen), Rückreise nach 80 von 190 min durch PULSE-Gefahr unterbrochen. Bandit (F/L4, normal, sapient) in drei Runden besiegt (+360 XP, +6 Gold), Tollmann bleibt nichtfeindlicher NPC, Dialog und Weiterreise ohne Zahlung, restliche 110 min korrekt gebucht. M89 Slate-Crow-Auftrag einmalig abgegeben (+30 Gold, +173 XP).
+
+**Endstand des Uploads:** L11/F, 211 Gold, 105/165 HP, STA 100, 681 Rest-XP, 6181 kumulative XP, 5 siegreiche Begegnungen mit 11 Gegnern, 2 Auftragsabschlüsse. Kein Handel, kein E-Aufstieg.
+
+| Metrik | Nur M61–90 | Kumulativ |
+|---|---:|---:|
+| Eingaben | 15 | 45 |
+| Engine Ø / Maximum | 24,53 / 33 ms | 18,46 / 33 ms |
+| N+X Vollnarrationen | 11 | 24 |
+| N+X Ø / Median | 34,18 / 29,93 s | 28,76 / 25,32 s |
+| N / X im Mittel | 21,23 / 12,94 s | 18,57 / 10,19 s |
+| N+X Maximum | 52,21 s (M64) | 52,21 s |
+| X erfolgreich | 11/11 | 24/24 |
+| ST Requests | 25 | 55 |
+
+Neue Requests: 11 N + 11 X + 2 Planner + 1 Kurzkommentar. Kumulativ 24 N + 24 X + 4 Kommentare (davon 1 Timeout) + 2 Planner + 1 Passivbenennung. N+X erfasst nicht ggf. zusätzliche Planner-Zeit und nicht die vollständige Zeit bis UI-Freigabe. Die Fortsetzung ist merklich langsamer, vor allem bei der laufenden Pflichtnarration; Engine bleibt schnell. Kein Beleg einer allgemeinen Browser- oder Renderingregression.
+
+### U36-20 – Krähen: Spielerhoheit und Rollenmarker (hoch, belegt)
+
+**M67:** Spieler fordert lediglich „i look around for a slate crow“. Planner `plan-c2.0-book` (3,059 s) korrekt: eine Suchaktivität, kein Angriff. Engine bucht HUNT SUCCESS und autorisiert das Auffinden, nicht Töten. Tatsächlicher ST-Narrator-Request #36: `SEARCHES a slate crow ... he finds slate crow here: show the animal itself (or its group, as such animals live here) in sight and in reach ... what he does next is his choice.` Allgemeiner Vertrag enthält explizit Spielerhoheit und nur autorisierte Aktionen. `stop: undefined`, max_tokens 4096, reasoning low. Der Prompt veranlasst keinen Angriff.
+
+**M68:** Anfang entspricht dem Suchauftrag. In der tatsächlichen Providerantwort (ST-Log #36, `finish_reason: stop`, 787 completion tokens) steht sichtbar einmal `<|user|>`, gefolgt von wiederholtem Text und eigenmächtigem Angriff/Tötung einer Krähe. Marker war nicht im zugehörigen Requesttext. Dass die Ausgabe den Rollenwechsel nicht beendet hat, ist belegt; ob Modell, Chattemplate oder Provider-Handling die Ursache ist, lässt sich aus einem Fall nicht endgültig trennen. Keine Benutzeranweisung durch dieses Zeichen.
+
+Extractor #37 erkennt wörtlich die nicht gebuchte Aktion (`overreach.noted`), erzeugt vier **lebende** Crows, bucht nur autorisierte Suchzeit 20 min. Vor M71 kein `encounter.started`, keine Tötung, kein XP/Beute, kein READY; in M71 tatsächliche Cleave mit vier lebenden Gegnern und korrekter XP-/Loot-/READY-Buchung. Die Mechaniksicherung funktionierte, sichtbare Erzählung und Verlaufstext blieben jedoch fehlerhaft. Kein komplett unveränderter Weltzustand: erlaubte Funde wurden persistiert.
+
+**Empfehlung für Sammelpatch:** gezielt prüfen, ob Provider/ST unterstützte Rollen-Stopsequenzen zuverlässig anwendet; zusätzlich klar abgegrenzte literale Protokoll-Rollenmarker generisch an der Narrator-Ausgabegrenze erkennen und sicher beenden, auch über Stream-Chunk-Grenzen, bevor Folgeprosa Extractor/gedächtnisrelevantem Verlauf übergeben wird. Gültigen ersten Abschnitt möglichst erhalten, nicht pauschal jede unpassende Prosa nach Schlüsselwörtern abschneiden. Bei leerem/praktisch unbrauchbarem Ergebnis bestehende Recovery nutzen und keine Mechanik erneut buchen. Einen gezielten Gegenfall mit dem Originalmarker sowie normalen Dialogen belegen. Kein allgemeiner Promptumbau und kein Krähen-Sonderfall. 
+
+### U36-21 – Positionsberechnung vor und während Kampf (mittel, belegt/Design)
+
+M76: Tollmann und Bandit beide SHORT; kein Gruppen-/Clusterbeleg in den Positionsevents, beide stehen erzählerisch am gleichen Wegabschnitt. M77 gezielte Annäherung an Bandit setzt ausschließlich diese auf ENGAGED. M78 erzählt, dass der Spieler am Tollmann vorbeigeht; keine mechanische Neupositionierung des Tollmanns. M79 aktive Kampfgerade: PC x=0, Bandit x=0, Tollmann x=1. Code `scene_handles.js::approachedBy` nutzt vor Kampf bei explizitem Target nur [moveTarget], in `encounter.line` dagegen Projektion der Koordinaten aller Personen. `party_line.js` baut die Linie aus zuvor gespeicherten Bändern. **Die Distanzarchitektur existiert; die Vor-Kampf-Szene nutzt sie noch nicht durchgängig.** Ein gleiches Band allein beweist jedoch nicht dieselbe Position (Personen können auf verschiedenen Seiten stehen). 
+
+Empfehlung: Vor-Kampf- und Kampfbewegung konsistent verbinden, soweit bekannte Gruppen-/Positionsinformationen das zulassen. Bei ausdrücklich zusammenstehenden Figuren Bewegung nachvollziehbar gemeinsam projizieren; nicht automatisch alle Personen im gleichen Band in Reichweite ziehen. Gezielt M76–79 sowie zwei getrennte Personen im gleichen Band prüfen. Bestehende einfache Raumabstraktion behalten, keine neue geometrische Welt.
+
+### U36-22 – Normaler Bandit: Kurzkommentar statt Vollnarration (hoch, neue ausdrückliche Nutzerpräferenz)
+
+M79, M81, M83 alle drei Runden mit C (social: Opening, HP-Schwelle, Closing): N+X 24,890 + 43,016 + 24,843 = **92,749 s** Modellzeit. Engine pro Runde 29/23/27 ms, echter Gegner F/L4 und normal. M80 versucht Position der aktiven Gegnerin zu ändern: Engine weist ab. M82 X ohne Deltas. M84 X liefert Thread-Auflösung und NPC-Fakt, also nicht pauschal alle Weltreaktionen streichen. M85 expliziter Dialog mit Tollmann ist weiterhin eine reguläre Szene. Statisch `combat_director.js::socialBeat` wertet opening/talker immer social, closing bei sapient/minded oder bekanntem Gegner; die heutige Entscheidung beruht nicht auf Rang oder Wichtigkeit.
+
+**Jüngere Nutzerpräferenz (ersetzt die frühere reine sapient/nicht-sapient-Unterscheidung als Wunsch):** gewöhnliche Banditen und andere normale anonyme NPC-Gegner sollen ebenfalls nur Kurzkommentare erhalten (oder mechanisch bleiben). Vollnarration für besondere Boss-/Elite-/starke bzw. storyrelevante NPC-Situationen, tatsächlichen Gesprächswunsch oder relevante Weltänderungen; nicht automatisch jede Runde eines Bosses/Elite. Offene Aufgabe ist die präzise Auswahlregel; kein generelles Ranglimit für Gespräche. Unveränderte mechanische Wahrheit und NPC-Autonomie. Optionaler Kommentar niemals blockierend (U36-15). U36-14 konkretisieren statt als zweites unabhängiges Problem zählen.
+
+### U36-23 – Wiederholung und erneute autonome Reise/Übernachtung (mittel, neu belegt)
+
+M64 nimmt korrekten Crow-Auftrag an, PULSE meeting legitim. Narration wiederholt die frühere 145-Gold-Abgabe, erfindet eine Inn-Nacht und den erneuten Gang zur Gilde. X verwirft doppeltes Gold (`guild_payout`) und zusätzliche 600 Minuten (`time_authority`), erfasst `overreach.noted travel`; kein zweites Geld oder zusätzliche Zeit gebucht. Der vom Spieler gebuchte Rastvorgang war bereits M61 in der Gilde (keine Inn-Buchung). Ein neuer Inn-Ort wird jedoch als Weltwissen angelegt; legitime PULSE-Carterin/Angebot sind separat erhalten. M76 erzählt auch die bereits mechanisch aufgelöste Crow-Schlacht vor der Reise erneut. Kein neuer Spielerwunsch, keine Mechanikdoppelung. 
+
+Empfehlung: gezielt Kontextgrenze für schon verbuchte mechanische Zusammenfassungen/Kommentar-Historie und die aktuelle Aktion prüfen; vorherige Aktionen nicht im nächsten Turn erneut erzählen oder um eigenmächtige Entscheidungen erweitern. Zusammenhang mit U36-20 untersuchen, aber die Rollenmarker-Leckage nicht als Ursache sämtlicher Wiederholungen voraussetzen. Kein umfangreiches allgemeines Narrator-Redesign.
+
+### U36-18/19 – Jagdanimationen und Population-Assets (Spielerfeedback)
+
+| ID | Priorität | Beobachtung / Empfehlung |
+|---|---|---|
+| U36-18 | mittel, UI | Jagd-Findeszenen erscheinen nicht oder zu schwach animiert. Such-/Spurensucher-Animation während realer Wartezeit, Abschluss/Begegnung erst nach Weltabgleich, analog U36-08. Nutzerbeobachtung; keine eigene Browserprobe und kein Beweis, dass alle Hunt-Animationen fehlen. |
+| U36-19 | mittel, Content/Assets | Slate Crows ohne passende Figuren laut Nutzer. Größere getrennte Asset-Runde anhand realer Weltpopulation in Zukunft, gelenkige Tier-/Monsterfiguren und passende Bewegungen mit wiederverwendbaren Körperbau-Familien und artspezifischen Varianten, Abdeckungsübersicht; nicht blind alle Arten als individuelles Unikat neu erstellen. Nicht Teil eines kleinen Sofortpatches. |
+
+**Sammelstand nach M90:** U36-01 bis 23, keine neuen Sofortaufträge. Höchste Priorität Spielerhoheit/Rollenmarker und blockierende Modellpfade, danach Szene-Positionskonsistenz, Jagd/Quest-UI und sichtbare Feinschliffe. Neuen ausdrücklichen Bandit-Kommentar-Wunsch bei späterem Auftrag berücksichtigen. Umfangreiche Monster-Asset-Runde als geplante separate Arbeit vormerken; Balancebelege L11 und leichter Crow-Kampf an Simulation. Positiv: PULSE-Halt und Fortsetzung 80+110=190 min korrekt, zwei Gildenabgaben und Goldbuchung korrekt, Vergangenheit nicht als zweite Kampagne zählen. Keine neue Produkt- oder Testfreigabe. 

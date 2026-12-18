@@ -1070,11 +1070,10 @@ export function useItem(s, content, o, { qty = null, seq = null, ctx = null, emi
     // never used up here with its effect left to the story; where no attack is made of it, it stays his
     if (itemEffectOf(content, o)?.attack) return { status: 'refused', reason: 'an attack item', line: `CANNOT USE — ${o.name} is an attack: thrown at a foe, the engine resolves it in a fight; nothing was used up, it stays his, nothing burns and nothing is struck.` };
     // Patch 7.2: a restorative (a healing potion, a mana potion, a stamina tonic) restores what its own profile says,
-    // never more than his maximum and never what the story claims; outside a fight here, in one it is his main action
-    // on his Turn (src/combat.js itemAction). One that would do nothing is refused and stays his
+    // never above his maximum. In a fight, combat.js itemAction handles the slot and the dose.
     const rp = restoreOf(content, o);
     if (rp) {
-        if (s.encounter || (s.pending_combat || []).length) return { status: 'refused', reason: 'in a fight', line: `CANNOT USE — in a fight ${o.name} is his main action on his Turn; nothing was drunk or used up.` };
+        if (s.encounter || (s.pending_combat || []).length) return { status: 'refused', reason: 'in a fight', line: `CANNOT USE — use ${o.name} on his combat turn; nothing was drunk or used up.` };
         const sheet = s.entities.pc.sheet;
         const dv = deriveCharacter(sheet, content);
         const max = { hp: dv.maxHp, mp: dv.maxMp, sta: dv.maxSta };
@@ -1088,12 +1087,12 @@ export function useItem(s, content, o, { qty = null, seq = null, ctx = null, emi
             done.push(x);
         }
         const R = rp.resource.toUpperCase();
-        emit({ t: 'resource.changed', d: { id: 'pc', resource: rp.resource, value: current[rp.resource], ...fullMana(sheet,rp.resource,current[rp.resource],max.mp,max.sta), why: `${o.name} (${done.length > 1 ? `${done.length} × ` : ''}${rp.amount} ${R})` } });
+        emit({ t: 'resource.changed', d: { id: 'pc', resource: rp.resource, value: current[rp.resource], ...fullMana(sheet,rp.resource,current[rp.resource],max.mp,max.sta), why: `${o.name} (${done.length > 1 ? `${done.length} × ` : ''}${done[0].of} ${R})` } });
         const left = (o.qty ?? 1) - done.length;
         if (o.template) emit({ t: 'item.changed', d: { id: 'pc', item: o.template, qty: -done.length, why: 'used' } });
         else emit({ t: 'object.consumed', d: { id: o.id, by: 'pc', ...(left > 0 ? { qty: done.length } : {}) } });
         const gained = done.reduce((a, x) => a + x.amount, 0);
-        const lost = done.length * rp.amount - gained;
+        const lost = done.reduce((n, x) => n + x.of - x.amount, 0);
         return { status: 'resolved', line: `USES — ${o.name}${done.length > 1 ? ` (${done.length})` : ''}: ${R} ${done[0].before} → ${current[rp.resource]} (+${gained}${lost ? `; ${lost} beyond his maximum of ${max[rp.resource]} is lost` : ''}); ${left > 0 ? `${left} left` : 'it is used up'}. The engine booked it; no other effect.` };
     }
     const use = useOf(content, o);

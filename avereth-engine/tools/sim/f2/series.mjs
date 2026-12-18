@@ -200,3 +200,46 @@ function shopping(label,cls){
 }
 plans.O_builds=paths(203307,32,[center],classes.flatMap(c=>['plain','master','stone','reader','old','hybrid'].map(label=>shopping(label,c))),{});
 plans.O_marsh=paths(203308,32,[center,o('Bank',{},banks)],[profiles(trials)[1]]);
+
+// Confirmation. The profile is also used unchanged for the product transfer.
+export const finalist={id:'Faehrte',patches:[{target:'rules.json:fe',set:JSON.parse(fs.readFileSync(new URL('./final.json',import.meta.url)))}]};
+const confirmed=[product,frontier,finalist];
+const checks=[{id:'court',foes:[{anchor:'goblin_shaman',level:25},{anchor:'armored_beast',level:24}],band:'MEDIUM',opening:'foe'},
+ {id:'rush',foes:[{anchor:'raptor',level:23,count:2},{anchor:'spirit',level:24}],band:'SHORT',opening:'foe',preload:{foes:[{anchor:'wolf',level:21,count:2}],opening:'foe',band:'MEDIUM'}},
+ {id:'stand',foes:[{anchor:'bear',level:25,type:'elite'},{anchor:'wolf',level:23}],band:'SHORT',opening:'foe'}];
+const branches=profiles(checks).map(x=>({...x,trials_from:24}));
+const routesV=[{id:'ravine',level:23,sequence:[{foe:'wolf',count:3,gap:-8},{foe:'goblin_shaman',gap:-4},{foes:[{anchor:'spirit',level:18},{anchor:'raptor',level:17}]},{foe:'armored_beast',gap:-5,type:'elite'}]}];
+const delveGrid={cls:classes,companions:[0,1],rest:[true,false],shop:[true,false]};
+const perimeter=[
+ {id:'robber',level:1,npc:'bandit',band:'SHORT'},
+ {id:'patrol',level:3,npc:'bandit',count:2,gap:-1,band:'SHORT'},
+ {id:'bridge',level:6,npc:'bandit',count:3,gap:-3,band:'MEDIUM'},
+ {id:'teeth',level:3,foe:'wolf',count:2},
+ {id:'marsh',level:7,foe:'aquatic',count:3,gap:-2,band:'SHORT'},
+ {id:'raiders',level:9,foe:'goblin',count:3,gap:-1},
+ {id:'mist',level:10,foe:'spirit',gap:2,band:'LONG'},
+ {id:'bolt',level:12,foe:'goblin_shaman',gap:1,band:'LONG'},
+ {id:'old',level:22,foe:'wolf',gap:-10,count:3},
+ {id:'pass',level:24,foes:[{anchor:'goblin_shaman',level:23},{anchor:'armored_beast',level:21}],band:'SHORT'},
+ {id:'field',level:26,foe:'armored_beast',gap:2,band:'SHORT'},
+ {id:'toll',level:28,foe:'spirit',count:2,gap:-1,band:'LONG'}];
+const threats=[
+ {id:'outlaw',level:8,npc:'bandit',gap:-2,count:3,opening:'foe_ambush',band:'SHORT'},
+ {id:'bear',level:13,foe:'bear',type:'elite',gap:-2,opening:'foe_ambush',band:'SHORT'},
+ {id:'stone',level:23,foe:'armored_beast',type:'boss',gap:-5,opening:'ambush',band:'SHORT'},
+ {id:'crown',level:23,foe:'armored_beast',type:'boss',gap:-5,opening:'pc',band:'SHORT'},
+ {id:'chase',level:27,foe:'ogre',type:'elite',gap:-1,opening:'foe',band:'SHORT'}];
+Object.assign(plans,{
+ ...chronicle('V',204401,confirmed,branches),
+ V_novice:paths(204405,32,confirmed,[{id:'novice',profile:'anfänger',profile_overrides:{},strategy:'beobachtet',death_policy:'end'}]),
+ V_party:paths(204401,32,confirmed,[{...branches[0],id:'party',strategy:'gruppe1'}]),
+ V_reserve:paths(204406,32,[finalist],['wait','lab'].map(fallback=>({id:fallback,fallback,stop_level:15})),{cls:classes},['fallback']),
+ V_choices:paths(204407,32,[finalist],['decline','offensive','mixed','defensive'].map(passives=>({id:passives,build:{passives},stop_level:24}))),
+ V_roles:fight(204410,64,confirmed,perimeter,{cls:classes,kit:['aoe','single']}),
+ V_open:fight(204411,96,[...historic,finalist],threats,{cls:classes,kit:['aoe','single']},['label','kit','opening']),
+ V_sets:fight(204412,64,[frontier,finalist],sets([1,4,6,9,10,11].flatMap(i=>['SHORT','LONG'].map(band=>({...perimeter[i],id:perimeter[i].id+'-'+band,band}))),['aoe','single','area','duel','ward']),{}),
+ V_chain:chainPlan(204414,confirmed,routesV,true),
+ V_delve:delve(204415,confirmed,[{id:'quarry'}],delveGrid),
+ V_single:delve(204415,[finalist],[{id:'quarry',kit:'single'}],delveGrid),
+ V_deep:delve(204416,confirmed,[{id:'catacombs',floor:2,prelude:12,home:'loc.ashbridge'}],{cls:classes,companions:[0,1]}),
+});

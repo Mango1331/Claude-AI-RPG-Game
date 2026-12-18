@@ -89,7 +89,7 @@ def measure(r,chain):
     tag = {'complete':'W','done':'W','death':'D','fled':'F','retreat':'R','no_notice':'N','gate':'G'}.get(outcome,'U')
     if outcome.endswith('_death'): tag = 'D'
     elif outcome.startswith('prelude_'): tag = 'P'
-    party = s.get('companions',0)
+    party = s.get('companions',[] if chain else 0)
     x = dict(spec=s,arm=r['variant'],case=r['case'],pair=r['pair'],seed=r['seed'],rep=r['rep'],cls=s['cls'],
         kit=stable(s['kit']),party=str(len(party) if chain else party),rest=str(int(s['rest']=='profile' if chain else s['rest'])),
         shop='-' if chain else str(int(s['shop'])),stock=str(s['potions']['hp']) if chain else '-',

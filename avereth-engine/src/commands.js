@@ -11,7 +11,7 @@ import { classLines, className } from './v4/class_growth.js';
 import { featLines } from './v4/feats.js';
 import { effectsNow, masteryChange } from './proficiency_display.js';
 import { carriedObjects } from './v4/trade.js';
-import { profileOf, sourceText, equipmentComparison } from './v4/items.js';
+import { profileOf, sourceText, equipmentComparison, restoreOf, restoreText } from './v4/items.js';
 import { formatGold } from './economy.js';
 import { findSkill, rulesetOf, startClasses, skillOf, kitOf } from './content.js';
 import { passiveTotals, skillCostAmount, passivesOf, passiveText, effectiveStats, statsText, passiveSlots } from './passives.js';
@@ -266,7 +266,7 @@ function bag(state, content) {
     const lines = ['[SYSTEM // BAG]'];
     for (const o of carriedObjects(state, content)) {
         const profile = o.template ? content.items.get(o.template) : profileOf(content, o);
-        const source = sourceText(profile);
+        const source = sourceText(profile) || restoreText(state, content, restoreOf(content, o));
         lines.push(o.name + (profile?.rank ? ' [' + profile.rank + ']' : '') + ' ×' + (o.qty ?? 1)
             + (o.template === 'standard_arrow' && s.equipment.quiver ? ' (in quiver)' : '') + (source ? ' · ' + source : ''));
     }
@@ -306,7 +306,8 @@ function item(state, content, arg) {
     if (!it.equipped && ['weapon','armor','offhand'].includes(it.slot)) lines.push(equipmentComparison(state, content, it));
     const source = sourceText(it);
     if (source) lines.push(source);
-    if (it.kind === 'restore') lines.push('Restores ' + it.amount + ' ' + it.resource.toUpperCase());
+    const dose = restoreText(state, content, restoreOf(content, it));
+    if (dose) lines.push('Restores ' + dose);
     if (it.kind === 'attack' && it.power != null) lines.push('Power: ' + it.power);
     if (it.uses != null) lines.push('Uses: ' + it.uses);
     if (it.equipped) lines.push('Equipped (' + it.equipped + ')');

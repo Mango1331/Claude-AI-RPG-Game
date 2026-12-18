@@ -6,7 +6,8 @@ python3 f2/motives.py H_regular --view cards --by arm,name --where arm=Wacht
 python3 f2/motives.py H_regular --view pairs --base frontier
 python3 f2/motives.py H_regular --view trials --by arm,trial,rest
 All series reported separately. Use --where key=value1,value2 ... for exact unions.
-Run axes: arm,cls,label,case,kit,build,end,rank,profile,strategy,gap,early,cadence,style,market.
+Run axes: arm,cls,label,case,kit,build,end,rank,profile,strategy,gap,early,cadence,style,market,stop.
+reached counts runs that reached their case-specific stop level.
 Card axes: name,quality,motive,phase,status,condition,first,signature,seed,id,level.
 Additional axes for trials: trial,rest,encounterLevel,encounterRank. Effects: effect.
 phase is the offer's rank. Activity is cumulative after acceptance, including any D spill.
@@ -98,7 +99,10 @@ def rows(path):
                         encounterRank=phases(result['pc_level']) if result else '-',
                         encounterLevel=result['pc_level'] if result else '-'))
             meta={k:r.get(k) for k in ('seed','case','rep','cls','kit','profile','rank','label','strategy','build','market')}
+            for k,v in meta.items():
+                if isinstance(v,(dict,list)): meta[k]=json.dumps(v,sort_keys=True,separators=(',',':'))
             out.append(dict(**meta,**arms[arm],arm=arm,end=r['ended'],finish=r['level'],cards=ps,pending=fe['pending'],
+                stop=r['spec'].get('stop_level',29),
                 refused=fe['refused'],held=len(held),trials=trials))
     assert len(out)==len(cases)*len(arms)*cfg['reps']==summary['rows']
     print(path,plan['commit'],len(out),'runs',len(set(seeds.values())),'seeds',file=sys.stderr)
@@ -122,7 +126,7 @@ def run_summary(group):
     flags0=[flags(r) for r in group]
     n=len(group)
     seeds=len({r['seed'] for r in group})
-    out=dict(n=n,seeds=seeds,reached=sum(r['finish']>=29 for r in group),died=sum(r['end']=='death' for r in group),
+    out=dict(n=n,seeds=seeds,reached=sum(r['finish']>=r['stop'] for r in group),died=sum(r['end']=='death' for r in group),
         crossed=sum(r['finish']>=30 for r in group))
     for k in flags0[0]:
         if k!='firstLevel':out[k]=sum(x[k] for x in flags0)

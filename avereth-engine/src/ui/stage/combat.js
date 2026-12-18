@@ -130,7 +130,8 @@ function plan(a,cs,panel,projected,label) {
     const warning=p.status==='approach_only'?'Approach only · no attack':cs.choice.hint||p.reason;
     const action=p.status==='legal' && a?.label;
     const changes=p.paths?.length?[]:(p.steps||[]).map(s=>label(s.id)+' '+path(s));
-    const text=[...before,action,...costs,ref,action && impact?.reach && 'Range '+impact.reach,
+    const dose=p.restore && p.restore.resource.toUpperCase()+' '+p.restore.before+' → '+p.restore.after+' / '+p.restore.max;
+    const text=[...before,action,dose,...costs,ref,action && impact?.reach && 'Range '+impact.reach,
         action && impact && [impact.band,...impact.targets.map(label)].filter(Boolean).join(' · '),
         ...after,...changes,warning,p.ahead?.length && 'May act first · '+p.ahead.map(label).join(', '),
         panel.move && 'Choose movement target',!a && 'Choose a figure or skill'].filter(Boolean);

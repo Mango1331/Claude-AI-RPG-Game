@@ -1259,10 +1259,10 @@
     "loc.ashbridge": { "site_only": true, "species": "mill rat", "anchor": "rat", "levels": [1, 3], "group": [1, 1], "sign": "A single burrow opens under the flour bin." }
   },
   "f2_habitats": {
-    "cael-03e": { "species": "noon shade", "anchor": "spirit", "levels": [22, 25], "group": [2, 3], "sign": "Two shadows turn towards the sun." },
-    "cael-12e": { "species": "reed bulwark", "anchor": "armored_beast", "levels": [26, 29], "group": [2, 3], "sign": "A row of broad shells breaks the water like stepping stones." },
-    "vale-03b": { "species": "ice quill shaman", "anchor": "goblin_shaman", "levels": [22, 25], "group": [2, 3], "sign": "Three staffs keep time under the ice shelf." },
-    "dusk-05c": { "species": "bell wraith", "anchor": "spirit", "levels": [26, 29], "group": [2, 3], "sign": "The marsh bells answer each other against the wind." }
+    "cael-03e": { "species": "noon shade", "anchor": "spirit", "levels": [22, 25], "group": [1, 2], "sign": "The shadow under the arch moves towards the sun." },
+    "cael-12e": { "species": "reed bulwark", "anchor": "armored_beast", "levels": [26, 29], "group": [1, 1], "sign": "A broad shell rises through the reeds." },
+    "vale-03b": { "species": "ice quill shaman", "anchor": "goblin_shaman", "levels": [22, 25], "group": [2, 2], "sign": "Two staffs keep time under the ice shelf." },
+    "dusk-05c": { "species": "bell wraith", "anchor": "spirit", "levels": [26, 29], "group": [1, 2], "sign": "The marsh bells answer each other against the wind." }
   },
   "outdoor": {
     "F": {

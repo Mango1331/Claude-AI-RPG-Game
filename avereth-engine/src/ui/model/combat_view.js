@@ -111,7 +111,7 @@ export function preview(state,revision,content,draft) {
     return clone({status:p.approach_only?'approach_only':'legal',reason:p.attack_not_made??null,paths,steps:p.steps||[],
         impact:strike?{x,band:p.area_band??p.band??null,reach:skill?.range?.band??null,targets:p.targets||[],
             reference:strike.target,aim:strike.aim || (strike.band?'band':'target')}:null,
-        bands,options,costs,ahead:p.ahead||[],revision});
+        bands,options,costs,...(p.restore?{restore:p.restore}:{}),ahead:p.ahead||[],revision});
 }
 
 export function resultView(state,revision,{events=[],opened=null,previousRevision,before}={}) {

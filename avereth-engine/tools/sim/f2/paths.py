@@ -50,7 +50,7 @@ def byclass(rs):
  for k,g in pack(rs).items():
   yield k,g
   for c,v in group(g,lambda r:r['cls']).items():yield '↳ '+c,v
-def chapter(rs,ref=('product','frontier'),full=True):
+def chapter(rs,ref=('product','frontier','Grove'),full=True):
  title('Ziel und Verlust','Arm | L15 | L29 | L30+ | mit Tod [95 %] | Tode/Reload | verlorene Eing./Min. gesamt | Abbruchgründe vor Ziel | Verstöße')
  for v,b in byclass(rs):
   early=Counter(r['ended'] for r in b if r['level']<r['spec']['stop_level'])
@@ -115,4 +115,4 @@ if __name__=='__main__':
  for name in sys.argv[1:]:
   for key,rs in group(read(name),lambda r:r['tag']).items():
    print('\n## '+name+' · '+key)
-   chapter(rs)
+   chapter(rs,ref=() if name=='O_builds' else ('product','frontier','Grove'))

@@ -44,7 +44,7 @@ import { paidHere, ammoStacks, offerLocationWhy, leftText } from './v4/trade.js'
 import { counterOffers } from './trade_input.js';
 import { tradeOf } from './v4/counter.js';
 import { settlementLife, gearTradeTurn, characterOccasion, characterLine, arrivalChain } from './v4/settlement.js';
-import { profileOf, sourceText, gearText, gearMarketText } from './v4/items.js';
+import { profileOf, sourceText, gearText, gearMarketText, restoreText } from './v4/items.js';
 import { DEFAULT_FLEX_BUDGET, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
 import { sectionExits } from './v4/sections.js';
 import { travelTargetLines } from './v4/movement.js';
@@ -143,7 +143,7 @@ export function pcLine(state, content, { combat = !!state.encounter, items = tru
     const arrowStacks = ammoStacks(state, content, 'pc').filter((x) => x.item === 'standard_arrow');
     const arrows = arrowStacks.length ? (s.inventory.standard_arrow || 0) + arrowStacks.reduce((n, x) => n + x.units, 0) : s.inventory.standard_arrow;
     // Patch 9C-2b: a Skill Stone or a manual says what it holds or teaches (learning from it is the engine's)
-    const inv = Object.entries(s.inventory).filter(([k]) => k !== 'standard_arrow' && !arrowStacks.some((x) => x.id === k)).map(([k, q]) => { const src = sourceText(profileOf(content, state.objects?.[k])); return `${itemLabel(state, content, k)}${q > 1 ? ` ×${q}` : ''}${src ? ` (${src})` : ''}`; });
+    const inv = Object.entries(s.inventory).filter(([k]) => k !== 'standard_arrow' && !arrowStacks.some((x) => x.id === k)).map(([k, q]) => { const p = profileOf(content, state.objects?.[k]), src = sourceText(p) || restoreText(state, content, p); return `${itemLabel(state, content, k)}${q > 1 ? ` ×${q}` : ''}${src ? ` (${src})` : ''}`; });
     const equip = Object.values(s.equipment).map((r) => (typeof r === 'string' ? content.items.get(r)?.name || r : r.name));
     const lines = [
         `${e.name} — Level ${s.level} ${cls}, Power Rank ${dv.rank}${guild ? `, Guild ${guild}` : ''} | HP ${s.hp}/${dv.maxHp} (${conditionLabel(s.hp, dv.maxHp)}) MP ${s.mp}/${dv.maxMp} STA ${s.sta}/${dv.maxSta}${s.free_points ? ` | Free Stat Points ${s.free_points}` : ''}${e.status === 'dead' ? ' | DEAD' : ''}`,
@@ -1037,7 +1037,8 @@ function tradeHere(state, content, focus = [], counter = []) {
         for (const l of o.lines || []) {
             const price = leftText(state, o, l);
             if (!price) continue; // nothing of it is left on offer here
-            const kind = l.kind === 'service' ? '' : `: ${gearText(l.profile) || sourceText(l.profile) || 'ordinary merchandise'}`;
+            const dose = content.rules.fe?.economy?.healPct && restoreText(state, content, l.profile);
+            const kind = l.kind === 'service' ? '' : `: ${gearText(l.profile) || sourceText(l.profile) || (dose ? dose + ' per use' : 'ordinary merchandise')}`;
             const shown = l.object && state.objects?.[l.object] ? ', the one shown here' : '';
             rows.push([l.kind === 'service' ? services : goods, `${l.what}${kind} · ${price}${fixed(l, o)}${o.stock === 'manuals' ? ' (Guild stock)' : ''}${shown}${terms(l)}`]);
         }

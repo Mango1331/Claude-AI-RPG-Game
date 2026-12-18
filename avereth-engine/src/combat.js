@@ -996,11 +996,9 @@ function repositionPc(enc, actorId, dir, focusId) {
 }
 
 /**
- * Patch 7.2: a restorative drunk in a fight (a healing potion, a mana potion, a stamina tonic): Alaric's main action of
- * his Turn, as a skill would be. Its own amount (the item's profile), never above his maximum; with the one step a Turn
- * allows before it. Illegal, at no cost (nothing moved, drunk or used up), when he does not hold it, it is no
- * restorative the engine knows, or it would do nothing. The item is used up by the caller once it is resolved
- * (src/engine.js usedUp), as an attack item is.
+ * A restorative drunk in combat uses the current slot and the actor's fixed maximum.
+ * Refuse before movement or consumption if missing, unknown or ineffective.
+ * The caller consumes one item after resolution (src/engine.js usedUp).
  */
 export function itemAction(ctx, actorId, act, { validateOnly = false } = {}) {
     const { enc, content, state } = ctx;
@@ -1017,7 +1015,7 @@ export function itemAction(ctx, actorId, act, { validateOnly = false } = {}) {
     const step = act.move ? moveAction(ctx, actorId, act.move, act.move_target,{direction:act.direction??act.implicitDirection}) : null;
     if(step?.illegal) return step;
     actor.current[x.resource] = x.after;
-    return { round: enc.round, actor: actorId, kind: 'item', ...(belt ? { secondary: true } : {}), item: o.id, item_name: o.name, restore: { resource: x.resource, amount: x.amount, of: p.amount, before: x.before, after: x.after, max: x.max }, ...(step ? { step: step.change, move:step } : {}) };
+    return { round: enc.round, actor: actorId, kind: 'item', ...(belt ? { secondary: true } : {}), item: o.id, item_name: o.name, restore: x, ...(step ? { step: step.change, move:step } : {}) };
 }
 
 export function moveAction(ctx, actorId, dir, focusId, opts={}) {

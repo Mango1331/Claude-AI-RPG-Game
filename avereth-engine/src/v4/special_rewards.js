@@ -2,7 +2,7 @@ import { gearComparison } from '../gear_view.js';
 // Bossloot V1 (.193): independent hash draws, existing item profiles and object events only.
 import { mintGear } from '../gear.js';
 import { hash32, slug } from '../util.js';
-import { gearBases, itemProfile, itemTraits, profileOf, rankRefusal, sourceText, gearText } from './items.js';
+import { gearBases, itemProfile, itemTraits, profileOf, rankRefusal, sourceText, gearText, restoreText } from './items.js';
 import { instanceOf } from './living.js';
 
 const roll = key => parseInt(hash32(key), 16) / 0x100000000;
@@ -35,7 +35,7 @@ export function firstReward(s, e, seen = new Set()) {
 
 export function rewardDescription(s, content, o, carrier='pc') {
     const p = profileOf(content, o);
-    let info = gearText(p) || sourceText(p) || (p?.kind === 'restore' ? `${p.amount} ${p.resource.toUpperCase()} per use` : 'trade material, no effect');
+    let info = gearText(p) || sourceText(p) || (p?.kind === 'restore' ? `${restoreText(s, content, p, carrier)} per use` : 'trade material, no effect');
     if (p?.kind === 'gear') {
         const eq = s.entities[carrier].sheet.equipment?.[p.slot];
         const current = typeof eq === 'string' ? content.items.get(eq) : eq;

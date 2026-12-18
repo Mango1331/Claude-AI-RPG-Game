@@ -18,7 +18,7 @@ import { featuresAt } from '../../v4/features.js';
 import { carriedObjects, heldUnits, wareOnSale } from '../../v4/trade.js';
 import { visibleToPc } from '../../party_line.js';
 import { openCard } from '../../v4/native_pay.js';
-import { useOf, profileOf, equipmentComparison, restoreOf } from '../../v4/items.js';
+import { useOf, profileOf, equipmentComparison, restoreOf, restoreText } from '../../v4/items.js';
 import { validateActionSelection, stoneAloneText } from '../../action_input.js';
 import { returnStone } from '../../v4/living.js';
 import { stoneActivation } from '../../v4/growth.js';
@@ -155,7 +155,8 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
         // equip handler wears it
         const tpl = o.template ? content.items.get(o.template) : null;
         const p = profileOf(content, o) || (tpl?.slot && !['ammo', 'container'].includes(tpl.slot) ? tpl : null);
-        const plain = !!restoreOf(content, o) || use === 'food';
+        const restore = restoreOf(content, o);
+        const plain = !!restore || use === 'food';
         // a turn of its own: a tool, a Return Stone, a Skill Stone that can teach (the existing check decides); gear is
         // worn (Ausrüsten) and loot parts are traded, both stay open to free text
         const back = returnStone(s, content, o);
@@ -163,7 +164,8 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
         const turn = calm && (!plain || foes) && (!!kind || plain) && validateActionSelection({ id: 'probe', kind: 'use', object: o.id }, s, content).ok;
         // .281 (ENT-345, R7): before he uses it: a Return Stone carries only him, whoever is with him stays
         const alone = turn && back?.behind?.length ? `${stoneAloneText(s, content, back.behind).replace(/^t/, 'T')}.` : null;
-        return { id: o.id, name: o.name, units, use, quest, usable: can.has(o.id), equippable: calm && !foes && use === 'equipment' && !!p, ...(alone ? { hint: alone } : {}),
+        const hint = restore ? '+' + restoreText(s, content, restore) + ' per use' : alone;
+        return { id: o.id, name: o.name, units, use, quest, usable: can.has(o.id), equippable: calm && !foes && use === 'equipment' && !!p, ...(hint ? { hint } : {}),
             useAs: calm ? (plain && !foes ? 'system' : turn ? 'turn' : null) : null, drop: calm && !foes, give: calm && people.length > 0,
             compare: use === 'equipment' && p ? equipmentComparison(s, content, p) || null : null };
     }).filter((x) => x.units > 0);

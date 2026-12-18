@@ -1,3 +1,4 @@
+import { restoreText } from '../../v4/items.js';
 import {gearFeature} from '../../gear.js';
 import { tradeDraft, offerRows } from '../../trade_input.js';
 import { shopKind } from '../../v4/counter.js';
@@ -170,7 +171,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
     function inspect(r, wear = false) {
         chosen = r;
         if(api.memory?.basket?.signature===signature)api.memory.basket.chosen=all.indexOf(r);
-        const l = r?.line, p = l?.profile;
+        const l = r?.line, p = l?.profile || s.objects[l?.object]?.profile;
         const fit = l && !sale && fitting(s,content,l);
         const tried = !!(fit?.preview && wear);
         face(hero,portrait(tried ? fit.preview : s,api.chat,{kind:'pc',id:'pc',look:api.look},content),api,tried);
@@ -202,7 +203,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
                 for (const change of fit.skills) difference(detail,change);
             } else detail.append(el('small','','No change to the base power of learned attacks.'));
         } else if (p?.kind === 'restore') {
-            detail.append(el('p','',line('On use','+' + p.amount + ' ' + p.resource.toUpperCase(),p.uses + ' Use')));
+            detail.append(el('p','',line('On use','+' + restoreText(s,content,p),p.uses + ' Use')));
         } else if (p?.kind === 'skill_source') {
             detail.append(el('p','',line(p.title, p.rank, p.fn)),el('small','','Purchase only · use separately to learn'));
         } else if (l.kind === 'service') {
@@ -241,7 +242,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             const desc = el('span','ct-desc');
             const p = l.profile || s.objects[l.object]?.profile || s.objects[l.object] || {};
             card.dataset.grade = p.quality || '';
-            desc.append(el('strong','',l.what),el('small','',line(p.rank && 'Rank '+p.rank,grade[p.quality],p.effects?.[0]?.name,stock(r,' available'))));
+            desc.append(el('strong','',l.what),el('small','',line(p.rank && 'Rank '+p.rank,grade[p.quality],restoreText(s,content,p) || p.effects?.[0]?.name,stock(r,' available'))));
             const cost=el('b',price > gold && !sale ? 'ct-down' : '',r.tag);
             view.append(symbol,desc,cost);
             const qty = el('div','ct-qty');

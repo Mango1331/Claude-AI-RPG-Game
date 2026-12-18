@@ -13,8 +13,10 @@ import { Dice } from '../../../src/rng.js';
 import { findIndividual, huntGroupSize } from '../../../src/v4/quarry.js';
 import { populationsOf } from '../../../src/v4/population.js';
 
-const make = async board => (await loadEngine({ id:'board-' + (board.pay || 'base'),
-    patches:[{target:'rules.json:fe',set:{board, economy:{reward:true}, foes:{habitats:true}}}] })).c;
+import fs from 'node:fs';
+const prior=JSON.parse(fs.readFileSync(new URL('./initial-habitats.json',import.meta.url)));
+const make = async (board, world=prior) => (await loadEngine({ id:'board-' + (board.pay || 'base'),
+    patches:[{target:'rules.json:fe',set:{board, economy:{reward:true}, foes:{habitats:true}}}, ...(world ? [{target:'monsters.json:f2_habitats',set:world}] : [])] })).c;
 const full = await make({entry:2,pay:'trail',danger:true});
 const base = await make({});
 const homes = ['loc.alderwatch','loc.glassmere','loc.ashbridge'];
@@ -181,4 +183,29 @@ test('A resident pair stays a two-kill obligation. A possible pair is disclosed 
     assert.deepEqual(q.hunt.group,range);
     assert.ok(huntDangerText(a.s,q).includes(text));
   }
+});
+
+test('Final deployments are fixed per region with no extrapolation from player rank',async()=>{
+    const c=await make({danger:true,entry:3,pay:'track'},null);
+    const expected={'noon shade':[1,2],'reed bulwark':[1,1],'ice quill shaman':[2,2],'bell wraith':[1,2]};
+    const seen={};
+    for (const home of homes) {
+        const a=start(c,home,1), b=start(c,home,29);
+        const populations=adv=>worldView(adv.s,c,{branch:home,rank:'Proven'}).populations().filter(p=>expected[p.species]);
+        assert.deepEqual(populations(a),populations(b));
+        for(const pop of populations(a)){
+            const group=seen[pop.species]=pop.group;
+            assert.deepEqual(pop.group,expected[pop.species]);
+            const offer=worldView(a.s,c,{branch:home,rank:'Proven'}).hunt(pop);
+            assert.ok(offer);
+            assert.equal(offer.parts[0].qty,group[0]);
+            if(group[1]>1) assert.match(offer.frame.why,/groups of (1–2|2)\./);
+            const live=populationsOf(a.s,pop.area.place).find(x=>x.species===pop.species);
+            for (let i=0;i<32;i++) {
+                const n=huntGroupSize(a.s,c,live,'quest.'+i);
+                assert.ok(n>=group[0] && n<=group[1]);
+            }
+        }
+    }
+    assert.deepEqual(seen,expected);
 });

@@ -29,3 +29,10 @@ Abnahme je Mechanik über lokale Tests, gezielte Quick-Gruppen zum Zusammenspiel
 Kombinations- und Abschlussstand. Abschließend genau ein test:release und der isolierte ST-Mock
 mit lokaler Kampagne, keine Live-Provider. Rote Einzelproben vor einer Reparatur zählen nicht als
 Balanceergebnis. Messung und Übernahme bleiben getrennt.
+
+**R1 Ergebnis, Quelle e46dfe271.** 2.016 Kämpfe, 252 Technikwahlen und 60 F-Laufbahnen ohne Runnerfehler.
+Forge besiegt 89/112 (Warrior), 112/112 (Mage), 95/112 (Rogue), Produkt 66/112, 112/112, 72/112.
+Beim Mage 18 Tränke statt 0. Neue Techniken sparen im Geisterduell HP, kosten beim Warrior deutlich mehr STA.
+14/15 Forge-Karrieren mit Angebot, 12/15 mit beobachteter Wirkung, aber bereits 13 Rare bei 11 Ordinary.
+Median 616 statt 973 Gold beim ersten E-Stopp. Weiter: seltene Taten selektiver, Spezialisierung statt
+allgemeiner Resistenz, Investitionsarme und Nutzungsnachweis bis L29. Direkte Gruppen-/Dungeon-Gegenprobe.

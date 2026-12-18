@@ -2,6 +2,7 @@
 
 | Datei | Inhalt |
 |---|---|
+| [BUILD_308_NACHTFALTER.md](BUILD_308_NACHTFALTER.md) | Build .308 mit Nachtfalter. Änderungen und Installation ab .305. |
 | [BUILD_307_BUEHNE.md](BUILD_307_BUEHNE.md) | Build .307 mit überarbeiteter Kampfbühne, Reiseübergang und PP-Fortschritt. Umstieg ab .305. |
 | [BUILD_306_ATLAS_IV.md](BUILD_306_ATLAS_IV.md) | Build .306 mit gemeinsamem Atlas, öffentlichen Stadtvierteln und Reiseplanung. Umstieg ab .305. |
 | [BUILD_304_HANDEL.md](BUILD_304_HANDEL.md) | Build .304: Handelsstufen 0–3 (ein Angebotsbuch, Planner-Vertrag cmd-2.0, Zustimmung Z1–Z6 ohne Wortlisten, R5, HF4-A), GPT-HU-01–06, Richtpreise, ST-Einstellungen für den persönlichen Test |

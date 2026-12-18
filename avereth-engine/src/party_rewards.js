@@ -27,10 +27,21 @@ export function feeAgreement(s, who, quest) {
     return a?.phase === 'accepted' && a.terms.quest === quest && (a.terms.half || a.terms.gold > 0 || a.terms.installment > 0) ? a : null;
 }
 
+/**
+ * Naturtest .307 N1: the beings a contract is about (BRING's ward: the sick gatherer carried to the hall, the stray brought
+ * in) are its subject, never its workers, whichever way they joined the party: invited as a companion as well as taken
+ * along by the field action (duty). They earn no share of its payout and no Quest XP. Read from the contract's anchors.
+ */
+export function contractWards(s, quest) {
+    return new Set(Object.values(quest?.anchors || {}).map((id) => s.anchors?.[id])
+        .filter((a) => a?.kind === 'being').map((a) => a.bound?.self?.ref).filter(Boolean));
+}
+
 export function recordWork(s, emit, quest, source, members) {
     if (!quest || quest.status !== 'active' || !members.length || quest.party_work?.[source]) return;
-    // A traveller under protection goes with the party but does not earn its contract shares.
-    const workers=[...new Set(members)].filter(id => !s.party?.members[id]?.duty);
+    // A traveller under protection goes with the party but does not earn its contract shares; nor does the contract's ward.
+    const wards=contractWards(s,quest);
+    const workers=[...new Set(members)].filter(id => !s.party?.members[id]?.duty && !wards.has(id));
     if (!workers.length) return;
     const standard=workers.filter(id=>id!=='pc' && s.party?.members[id] && !feeAgreement(s,id,quest.id));
     emit({t:'quest.party_work', d:{id:quest.id, source, members:workers,...(standard.length?{standard}: {})}});
@@ -43,7 +54,8 @@ export function recordWork(s, emit, quest, source, members) {
 
 export function vestQuest(s, emit, quest, pool = quest?.payout_gold || 0) {
     if (!quest?.party_work) return;
-    const worked = new Set(Object.values(quest.party_work).flat());
+    const wards = contractWards(s, quest);
+    const worked = new Set(Object.values(quest.party_work).flat().filter((id) => !wards.has(id)));
     for (const m of Object.values(s.party?.members || {})) {
         const a = feeAgreement(s,m.who,quest.id);
         if (!worked.has(m.who) || m.mode === 'left' || !a) continue;
@@ -156,7 +168,9 @@ export function settleQuest(s, emit, q, pool = q.payout_gold || 0) {
     // ordinary share of the work done (as an ordinary worker who left does); the special pay of a fee or half agreement
     // was earned only where it vested (the contract ready when they left), never in full for a condition not met
     const leftEarly=(id)=>s.party?.members[id]?.mode==='left';
-    const ordinary=[...new Set([...(q.standard_workers || []),...partners])].filter(id=>!reserved.has(id) && (!feeAgreement(s,id,q.id) || leftEarly(id)));
+    // Naturtest .307 N1: a ward recorded as a worker before (an older save) still earns no ordinary share
+    const wards=contractWards(s,q);
+    const ordinary=[...new Set([...(q.standard_workers || []),...partners])].filter(id=>!reserved.has(id) && !wards.has(id) && (!feeAgreement(s,id,q.id) || leftEarly(id)));
     const shares=splitPool(Math.max(0,(pool || 0)-earned),['pc',...ordinary]);
     for(const who of ordinary) {
         const id=q.id+'/'+who;

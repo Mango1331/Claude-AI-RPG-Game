@@ -177,6 +177,48 @@ test('Both plates wait for dismissal. Disposing an older receipt cannot remove a
     assert.deepEqual(presented, [-20, 0]);
 });
 
+// Naturtest .307 N2 (P8/F6 of .305): after a local victory the plate stayed over the combat board and covered the next
+// figures; a click on River Slime B never arrived. Over the board it lets clicks through (rewards.css) and closes with the
+// player's next step on the board; a click on the plate itself or outside a fight keeps it until dismissed.
+test('Over the combat board the next step on the board closes the plate; elsewhere it waits', () => {
+    const css = fs.readFileSync(new URL('../../src/ui/stage/rewards.css', import.meta.url), 'utf8');
+    assert.match(css, /#avs-stage\.avs-fighting #avs-rewards \.avr-toast \{ pointer-events: none; \}/);
+    assert.match(css, /#avs-stage\.avs-fighting #avs-rewards \.avr-toast :is\(\.avr-close, \.avr-cta\) \{ pointer-events: auto; \}/);
+    const stage = { fighting: true, classList: { contains: cls => cls === 'avs-fighting' && stage.fighting } };
+    const listeners = new Set();
+    const field = {
+        closest: sel => sel === '#avs-stage' ? stage : null,
+        addEventListener: (type, fn, capture) => { assert.equal(type, 'pointerdown'); assert.equal(capture, true); listeners.add(fn); },
+        removeEventListener: (type, fn) => listeners.delete(fn),
+    };
+    const inside = {};
+    const host = {
+        parentElement: field,
+        set innerHTML(html) {
+            const close = {};
+            const plate = this.firstElementChild = {
+                close, querySelector: sel => sel === '.avr-close' ? close : null, contains: node => node === inside || node === close,
+                classList: { contains: cls => html.includes(cls) }, addEventListener() {},
+                remove: () => { if (host.firstElementChild === plate) host.firstElementChild = null; },
+            };
+        },
+    };
+    const down = target => [...listeners].forEach(fn => fn({ target }));
+    playRewards(host, { receipt: receipt('s01_stadt', 9), content });
+    down(inside);
+    assert.ok(host.firstElementChild, 'a click on the plate itself keeps it');
+    stage.fighting = false;
+    down({});
+    assert.ok(host.firstElementChild, 'outside a fight the plate waits for dismissal');
+    stage.fighting = true;
+    down({});
+    assert.equal(host.firstElementChild, null, 'a step on the combat board closes it');
+    assert.equal(listeners.size, 0, 'its listener goes with it');
+    playRewards(host, { receipt: receipt('s01_stadt', 9), content });
+    host.firstElementChild.close.onclick();
+    assert.equal(listeners.size, 0, 'the close button removes the listener too');
+});
+
 test('Special quality, guide value and effects are read from the acquired gear', () => {
     const r = receipt('s01_stadt', 51);
     const m = rewardModel(r, content);

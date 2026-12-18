@@ -152,7 +152,17 @@
           "additionalProperties": false,
           "properties": {
             "_doc": { "type": "string" },
-            "pay_bands": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 0 } } }
+            "pay_bands": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 0 } } },
+            "work": {
+              "type": "object",
+              "required": ["danger_share", "per_ring"],
+              "additionalProperties": false,
+              "properties": {
+                "_doc": { "type": "string" },
+                "danger_share": { "type": "number", "minimum": 0, "maximum": 1 },
+                "per_ring": { "type": "integer", "minimum": 0 }
+              }
+            }
           }
         }
       }

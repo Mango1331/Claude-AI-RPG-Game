@@ -109,8 +109,10 @@ function choices(a,cs,panel,label,busy) {
     const focus=c.way?c.way==='left'?'links':'rechts':step?.target || c.moveTarget?label(step?.target || c.moveTarget):'alle';
     const aim=a?.area?'Anker':'Ziel';
     const aimLabel=c.aim==='band'?aim:aim+(c.target?' · '+label(c.target):' wählen');
+    // G2: an attack out of reach whose step closer makes it possible: that step as one button (the composer joins them)
+    const approach=c.approach && !cs.draft?button('data-avs-action="move:closer" data-avs-approach',c.approach==='only'?'Näher gehen (Angriff erst danach)':'Näher gehen + Angriff',false,busy):'';
     return `<div class="ac-aim">
-        ${moving?button('data-avs-aim="move"','Schritt · '+esc(focus),panel.move,busy):''}
+        ${approach}${moving?button('data-avs-aim="move"','Schritt · '+esc(focus),panel.move,busy):''}
         ${canAim?button('data-avs-aim="target"',esc(aimLabel),!panel.move && c.aim!=='band',busy):''}
         ${a?.area?cs.bands.map(b=>button(`data-avs-band="${esc(b.band)}" data-avs-reference="${esc(b.target)}" title="${esc(b.targets.map(label).join(', '))}" aria-label="Festes Band ${esc(b.band)} · Referenz ${esc(label(b.target))}"`,
             'Fest · '+esc(b.band),c.aim==='band' && c.band===b.band && c.reference===b.target,busy)).join(''):''}

@@ -33,6 +33,11 @@ const canonical = x => JSON.stringify(x,(_k,v)=>v && typeof v==='object' && !Arr
 export const actionInputHash = input => input ? hash32(canonical(input)) : null;
 // Derived views and timing diagnostics cannot authorize a different action. Keep the
 // complete gameplay payload, input binding, extraction outcome and swipe identity.
+const callProof = call => {
+    if (!call || typeof call !== 'object') return call;
+    const {ms, prompt, cached, completion, reasoning, ...kept} = call;
+    return kept;
+};
 function revisionRecord(record) {
     if (!record) return record;
     const {panel, hud, reply_view, perf, narration, ...proof} = record;
@@ -43,6 +48,15 @@ function revisionRecord(record) {
         const {ms, llm, ...rest} = value;
         proof[key] = rest;
     }
+    // G4 (.305 counter-review): a local combat round's and a party call's timing and token counts are diagnostics of the
+    // run, not of the play. Its round, beats, grants, minutes and voice, and a commentary's words, stay in the stamp.
+    if (proof.combat_local && typeof proof.combat_local === 'object') {
+        const {ms, end_ms, comment, ...local} = proof.combat_local;
+        if (comment && typeof comment === 'object') { const {ms: _ms, call, ...said} = comment; local.comment = said; }
+        proof.combat_local = local;
+    }
+    if (proof.party_call) proof.party_call = callProof(proof.party_call);
+    if (Array.isArray(proof.party_calls)) proof.party_calls = proof.party_calls.map(callProof);
     if (Array.isArray(proof.events)) proof.events = proof.events.map(event => {
         if (!['cmd.interpreted', 'extract.applied', 'extract.failed'].includes(event?.t) || event.d?.ms === undefined) return event;
         const {ms, ...data} = event.d;
@@ -593,7 +607,11 @@ export function availableActions(state,content) {
     if (state.encounter) actions.push({key:'flee',kind:'flee',label:'Flucht (ganzer Zug)'});
     // User29 P01: a step closer or back with or without a target (without one: the visible foes, in a fight all living
     // foes, on the line the one side they stand on); only with foes on both sides of the line is a target his to choose
-    if(tactical) for(const dir of ['closer','away'])actions.push({key:`move:${dir}`,kind:'move',dir,label:dir==='closer'?'Näher gehen':'Zurückweichen',needsTarget:sideChoice(state,dir),optionalTarget:true});
+    // G2 (.305 counter-review; tavi-b S98–113, bero-c2 S80–102): before a fight every target an attack here may open it
+    // against may also be approached – an animal the story marked as no threat (Außenstehend) had the attacks and no step,
+    // and a melee strike from MEDIUM was a dead end. The step is the scene's own (sceneStep), the rules unchanged.
+    const approach=tactical || targets.length>0;
+    if(approach) for(const dir of ['closer','away'])actions.push({key:`move:${dir}`,kind:'move',dir,label:dir==='closer'?'Näher gehen':'Zurückweichen',needsTarget:sideChoice(state,dir),optionalTarget:true});
     // .282 K9 (S2): a sprint, two bands as the whole turn (no attack, no flight); User29 P04: before a fight too, with a
     // visible foe here (sceneSprint), never while a fight begins
     const sceneRun=!state.encounter && !state.pending_combat?.length && !sceneSprint(state,{dir:'away'}).none?.startsWith('no tactical target');
@@ -610,7 +628,7 @@ export function availableActions(state,content) {
         const behind=!state.encounter && returnStone(state,content,o)?.behind || [];
         actions.push({key:`use:${o.id}`,kind:'use',object:o.id,label:behind.length?`${o.name} (${stoneAloneText(state,content,behind)})`:o.name,needsTarget:!!attack});
     }
-    return {actions,targets,tactical};
+    return {actions,targets,tactical,approach};
 }
 
 /** Band choice is only a view of the existing target-band attack, never a new AoE rule. GPT-U31-01 (User31 M184: two

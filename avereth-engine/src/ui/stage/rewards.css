@@ -53,6 +53,11 @@
     text-align: left; text-shadow: 0 2px 3px #020913; overflow-wrap: anywhere; pointer-events: auto;
 }
 #avs-rewards .avr-rare { --avr-glint: #a0f1ff; --avr-dust: #59bdea; }
+/* Naturtest .307 N2 (P8/F6 of .305): over the combat board the plate covered the figures and swallowed every click on them.
+   There it lets clicks through to the board; its own buttons stay live, and the next step on the board closes it
+   (rewards.js playPlate). Elsewhere it catches clicks over obscured controls as before. */
+#avs-stage.avs-fighting #avs-rewards .avr-toast { pointer-events: none; }
+#avs-stage.avs-fighting #avs-rewards .avr-toast :is(.avr-close, .avr-cta) { pointer-events: auto; }
 #avs-rewards .avr-toast::before {
     content: ''; position: absolute; z-index: -1; inset: 0; border: 1px solid #ddbd77;
     background: radial-gradient(ellipse at 18% 72%,#11637177,transparent 58%),

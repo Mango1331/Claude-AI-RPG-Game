@@ -451,7 +451,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         controls.querySelector('#avereth-negotiation-status').textContent=statusText;
         const mobility=a?.kind==='skill' && combatSlot(a,content(),s)==='minor';
         controls.querySelector('#avereth-mobility-label').hidden=!mobility;
-        const allowMinor=projected.tactical && a && a.kind!=='negotiation_answer' && (s.encounter || a.kind==='attack' || a.kind==='use' && a.needsTarget) && combatSlot(a,content(),s)==='major';
+        // G2: an attack before a fight may take its step closer as the side action wherever a target may be approached
+        const allowMinor=(projected.tactical || projected.approach) && a && a.kind!=='negotiation_answer' && (s.encounter || a.kind==='attack' || a.kind==='use' && a.needsTarget) && combatSlot(a,content(),s)==='major';
         controls.querySelector('#avereth-phase-controls').hidden=!allowMinor;
         const prior=minor.value;
         minor.replaceChildren(new Option('Keine Nebenaktion',''));
@@ -554,18 +555,20 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     }
     // HUD-01: a single attack out of reach that the step closer before it reaches – the hint says how to choose both
     function reachHint(selection,check){
-        if(selection.kind!=='attack' || selection.approach || !/step closer first/.test(check.reason || ''))return '';
+        if(selection.kind!=='attack' || selection.approach || !/step closer first/.test(check.reason || ''))return {text:'',approach:false};
         const step=minorChoices().find(m=>m.kind==='move' && m.dir==='closer');
         const both=step && {id:selection.id,kind:'phase',steps:[{kind:'move',id:uid(),dir:'closer',target:selection.target},selection]};
         // N1-B-41003 Zug 15: Bei LONG bringt der Schritt nur auf MEDIUM; die Kombination ist gültig (ENT-421 N5 B), aber der
         // Angriff bleibt aus (preview.approach_only). Der Hinweis verspricht dann nicht mehr, dass beides zusammen geht.
         const v=both && validateActionSelection(both,state(),content());
-        if(!v?.ok)return '';
-        return v.preview?.approach_only ? ' — „Näher gehen“ zusätzlich wählen: der Schritt bringt dich näher, für den Angriff reicht er noch nicht (er bleibt aus).' : ' — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.';
+        if(!v?.ok)return {text:'',approach:false};
+        // GPT-K307 (Nichtblocker): die Stufe der Annäherung kommt aus der Vorschau, nicht aus dem eigenen Hinweistext
+        const only=!!v.preview?.approach_only;
+        return {approach:only?'only':'both',text:only ? ' — „Näher gehen“ zusätzlich wählen: der Schritt bringt dich näher, für den Angriff reicht er noch nicht (er bleibt aus).' : ' — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.'};
     }
     function selectChoice(){
         drafts.delete(key());
-        choice.hint='';
+        choice.hint='';choice.approach=false;
         function explain(message) {
             choice.hint=message;
             refresh();
@@ -614,7 +617,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         selection=compose(main);
         if (!selection) return explain('Ziel für die Annäherung wählen.');
         const check=validateActionSelection(selection,state(),content());
-        if(!check.ok)return explain(check.reason+reachHint(selection,check));
+        if(!check.ok){
+            // G2: the step closer that makes this attack possible is offered as one choice (the stage's button)
+            const hint=reachHint(selection,check);choice.approach=hint.approach;
+            return explain(check.reason+hint.text);
+        }
         const affected=check.preview?.targets || [];
         // .281 (GPT-280-05): the label says whether he aims at a foe ("Ziel …") or at a band ("Band …")
         let label=a.label+aimLabel(main,id=>actionLabel(state(),content(),id))+(affected.length>1?` · trifft: ${affected.map(id=>actionLabel(state(),content(),id)).join(', ')}`:'');

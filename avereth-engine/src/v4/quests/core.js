@@ -175,8 +175,22 @@ export function worldView(s, content, { branch, rank, day = today(s) }) {
         },
         /** The danger of a landmark's subarea: the lowest window of its populations (at least 1). */
         dangerAt(site) {
-            const lows = regionalProfiles(site.wild?.id).map((p) => p.levels[0]);
+            const lows = regionalProfiles(site.wild?.id || site.atlas).map((p) => p.levels[0]);
             return lows.length ? Math.max(1, Math.min(...lows)) : 1;
+        },
+        /**
+         * G1 (.305 counter-review): the quest level of work at a site without a fight (a delivery, an escort, a feature, a
+         * search). The area's danger counts by a share and the distance by its ring (rules guild.reward.work), at most the
+         * rank's top. A fight with the area's animals keeps their own level (the builders that fight, field.js).
+         * GPT-K307-01: the rank's floor lifts the work only where the area itself is that dangerous (an E area makes E
+         * work); a harmless search stays at its own level, and offerWhy keeps it off a higher rank's board.
+         */
+        workLevel(site) {
+            const r = content.rules.guild.reward?.work || {};
+            const [lo, hi] = content.rules.guild.rank_levels[rank] || [1, 14];
+            const danger = w.dangerAt(site);
+            const level = Math.max(1, Math.round(danger * (r.danger_share ?? 1)) + (r.per_ring ?? 0) * (site.ring || 0));
+            return Math.min(hi, danger >= lo ? Math.max(lo, level) : level);
         },
     };
     Object.assign(w, builders(w));
@@ -229,7 +243,7 @@ function builders(w) {
         /** REACH: a landmark. */
         reach(site) {
             return offer([{ block: 'REACH', keys: [siteKey(site)], site }], {
-                level: w.dangerAt(site), qtype: 'minor', scope: 0.2,
+                level: w.workLevel(site), qtype: 'minor', scope: 0.2,
                 frame: { title: `Word from ${site.name}`, client: 'the Guild desk', why: `someone must go to ${site.name}` },
             });
         },
@@ -238,7 +252,7 @@ function builders(w) {
             const name = String(thing?.name || '').trim();
             const lost = { block: 'RECOVER', keys: [`thing:${site.atlas || site.place}:${normText(name)}`], site, thing: { name, desc: thing?.desc || null } };
             return offer([{ block: 'REACH', keys: [siteKey(site)], site, searchOnly: true }, lost], {
-                level: w.dangerAt(site), qtype: 'minor', scope: 0.3, partial: partial ? { name: `${site.name} searched`, needs: [0] } : null,
+                level: w.workLevel(site), qtype: 'minor', scope: 0.3, partial: partial ? { name: `${site.name} searched`, needs: [0] } : null,
                 frame: { title: cap(`${name} lost at ${site.name}`), client: thing?.client || 'the Guild desk', why: thing?.why || `it was lost at ${site.name}` },
             });
         },

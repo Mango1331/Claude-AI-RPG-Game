@@ -1,0 +1,14 @@
+{
+  "_note": "Etappe 3 · journeys on the shared state as proof of function: one route of each kind from Glassmere (road to Asterhall, overland to Blackgate), three profiles, foot (product) against lab variants (horse on the road, AGI pace), danger foes by the content's level rule and by the PC's level (lab). The foes of a danger halt are a lab assumption (journey.mjs DANGER).",
+  "task": "travel.journey",
+  "reps": 12,
+  "defaults": { "cls": "warrior", "level": 5, "potions": { "hp": 2 }, "from": "loc.glassmere", "deadline": 1500 },
+  "grid": { "profile": ["natürlich", "vorsichtig", "draufgänger"] },
+  "cases": [
+    { "id": "road-foot", "to": "loc.asterhall" },
+    { "id": "road-horse", "to": "loc.asterhall", "mode": "horse" },
+    { "id": "overland-foot", "to": "loc.blackgate" },
+    { "id": "overland-agi", "to": "loc.blackgate", "agi": true },
+    { "id": "overland-hard", "to": "loc.blackgate", "danger_level": "pc", "danger_offset": [0, 2] }
+  ]
+}

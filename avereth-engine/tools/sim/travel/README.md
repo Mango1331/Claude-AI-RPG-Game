@@ -1,6 +1,6 @@
 # Reiselabor für A0 .311
 
-Offline-Versuch auf `5beeb9e77a235e91e4f35de2025a620cbb541d66`. Alle Profile, Verbindungen außerhalb des Landnetzes und Geldbeträge sind Versuchsdaten. Das Labor plant Strecken und prüft Reisehalte. Es schreibt weder Spielstände noch Buchungen.
+Offline-Versuch auf `5beeb9e77a235e91e4f35de2025a620cbb541d66`. Alle Profile, Verbindungen außerhalb des Landnetzes und Geldbeträge sind Versuchsdaten. Das Labor plant Strecken und prüft Reisehalte. Es schreibt weder Spielstände noch Buchungen. Gebuchte Reisen auf dem gemeinsamen Zustand (Halt, Kampf, Rast, Umkehr, Ankunft) macht [journey.mjs](journey.mjs), siehe [../README.md](../README.md) Abschnitt „Reise“.
 
 ## Start
 

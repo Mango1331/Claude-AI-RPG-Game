@@ -33,6 +33,7 @@ node tools/sim/cli.mjs tasks                                   # registrierte Au
 node tools/sim/cli.mjs run tools/sim/configs/e1_character.json --out sim-out/e1
 node tools/sim/cli.mjs run tools/sim/configs/e2_crosscheck.json --workers auto   # Kreuzprobe Kern- gegen Spielzugpfad
 node tools/sim/cli.mjs run tools/sim/configs/e2_fight_baseline.json --workers auto
+node tools/sim/cli.mjs run tools/sim/configs/e3_journeys.json --workers auto     # Reisen auf dem Zustand
 node tools/sim/cli.mjs run <config.json> --workers auto       # Worker-Threads
 node tools/sim/cli.mjs test                                    # alle Werkzeugtests (tools/sim/**/*.test.mjs)
 ```
@@ -106,4 +107,23 @@ Fallschlüssel der Aufgaben (flach, damit Raster gehen): `cls`, `level`, `kit`, 
 `node tools/sim/econ/sim/run.mjs matrix --combat <econ_combat.json>`.
 
 Kernpfad-Ergebnisse gelten nur für Kategorien, die die Kreuzprobe bestehen. Beute bucht nur der Spielzugpfad.
+
+### Reise (`travel/`)
+
+`journey(abenteurer, {to, prefer, travel, danger, deadlineMinute})` reist auf dem Zustand des Abenteurers
+([travel/journey.mjs](travel/journey.mjs)); `simulate(fall)` des Reiselabors ([travel/README.md](travel/README.md))
+bleibt für reine Planwerte.
+
+| Schritt | Engine | Labor |
+|---|---|---|
+| Plan | `travelPlan` auf seinem Wissen (Produkt: zu Fuß) | Reisemittel, Reittier, AGI-Tempo über den Profilplaner des Reiselabors (`atlas.mjs`, `profiles.mjs`), markiert `travel-profile`; die Gruppe geht im Tempo des langsamsten Mitglieds |
+| PULSE | `roadPulse` ab dem bisherigen Fortschritt, gebucht als `pulse.rolled`; verbraucht nur die Fenster der zurückgelegten Minuten | – |
+| Zeit | `travelTimeEvents` (MP/STA der Reisenden, keine HP), am Halt mit `passageAt` | – |
+| Halt | Gefahr → `fight()` auf dem Spielzugpfad; Hindernis | Gegner einer Gefahr: Tabelle `DANGER` (Laborannahme `road-foes`), Level nach `monsters.json level_selection` oder PC-Level (`danger.level: 'pc'`); Hindernis kostet `obstacleMinutes` (`obstacle-delay`) |
+| Entscheidung | Rast als `recoveryEvents` + Zeit | Profil: Umkehr nach Flucht oder unter `turnBackAt` ohne Trank, sonst Rast unter `restBelow` |
+| Weiter, Umkehr | `travelPlan` aus der gespeicherten Passage (Rest oder Rückweg), `arrivalEvents` | – |
+
+Fallschlüssel von `travel.journey`: der Abenteurer, `profile`, `from` (Startort ohne Zeit), `to`, `prefer`;
+Varianten `mode`, `animals`, `agi`, `base_kph`; `danger_level`, `danger_offset`, `danger_behaviour`; `deadline`
+(Minuten ab Start), `obstacle_minutes`. Jedes Ergebnis nennt seine Laborannahmen (`assumptions`).
 

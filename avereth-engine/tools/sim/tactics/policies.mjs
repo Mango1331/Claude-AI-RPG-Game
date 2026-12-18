@@ -75,8 +75,10 @@ export function heuristic({ risk, verify = false } = {}) {
     const hitOf = (f) => (f.maxHit ? f.maxHit : 0.1 * (v.me.maxHp || 100));
     const incoming = v.foes.reduce((n, f) => n + hitOf(f), 0);
     const foeHp = v.foes.reduce((n, f) => n + f.hp, 0);
-    // 2. hopeless: below his flight threshold, no potion, the foes need far more than he has left
-    const hopeless = hp < fleeAt && !v.potions.hp && foeHp > 3 * bestHit && v.me.hp <= 2 * incoming;
+    // 2. hopeless: below his flight threshold (the profile's risk), no potion, and he loses the race: he needs more of
+    // his Turns to fell them than he survives at what comes in (Etappe 3: was "far more than three hits", too strict
+    // for a cautious profile to ever flee)
+    const hopeless = hp < fleeAt && !v.potions.hp && foeHp / bestHit > Math.max(1, v.me.hp / Math.max(1, incoming));
     if (hopeless && v.canFlee && notRejected(v, { kind: 'flee' })) return choose({ kind: 'flee' }, 'hopeless');
     // 3. a kill that removes enough incoming damage to survive the round
     const opts = kills.map((x) => ({ act: x.b.act, removed: hitOf(x.f), n: 1, why: 'sure kill' }));

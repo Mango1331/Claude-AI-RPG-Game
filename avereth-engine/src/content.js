@@ -1,3 +1,4 @@
+import { indexGear } from './gear.js';
 // Content pack loading and indexing. The pack is static knowledge (rules, classes, monsters, lore);
 // campaign state never copies it except where Core requires a locked copy (encounter Action Library).
 import { normText } from './util.js';
@@ -92,6 +93,7 @@ export function indexContent(pack) {
         for (const d of t.descriptors) c.templateDescriptors.push([normText(d), t.id]);
     }
     c.templateDescriptors.sort((x, y) => y[0].length - x[0].length);
+    c.equipment = indexGear(c);
     return c;
 }
 

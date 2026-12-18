@@ -1,3 +1,4 @@
+import { equipmentEvent } from './gear.js';
 import { knownHandle, visibleHere } from './ui/model/visibility.js';
 import { allyAssets, decisionOf } from './v4/surrender.js';
 import { restoreOf, restoreEffect, rankRefusal, freeObjectId, gearProfile, wornPiece, pieceObject, pieceReturn } from './v4/items.js';
@@ -481,7 +482,7 @@ export function partyDecision(s, content, command, source, actor, emit, contract
                 equippedRef=freeObjectId(s,asset.ref+'.equipped');
                 emit({t:'object.moved',d:{id:asset.ref,qty:1,split:equippedRef,to:{entity:who}}});
             }
-            emit({t:'item.equipped',d:{id:who,slot:p.slot,item:equippedRef ? wornPiece(p,{id:equippedRef,object:equippedRef,name:bag.name}):asset.template}});
+            emit(equipmentEvent(s,content,who,p.slot,equippedRef ? wornPiece(p,{id:equippedRef,object:equippedRef,name:bag.name}):asset.template));
         } else if (c.act==='use') {
             if (qty!==1 || asset.slot) return failure('Quote one actual use.');
             const sh=person.sheet,d=deriveCharacter(sh,content),effect=restoreOf(content,bag);
@@ -496,7 +497,7 @@ export function partyDecision(s, content, command, source, actor, emit, contract
             if (!other || other.status==='dead' || recipient===who ||
                 !recipientOf(s,deed,recipient,actor) ||
                 (numberRuns(deed).length ? numberRuns(deed).some(n=>n!==qty) : qty!==1)) return failure('Identify the actual recipient and quantity.');
-            if (asset.slot) emit({t:'item.equipped',d:{id:who,slot:asset.slot,item:null}});
+            if (asset.slot) emit(equipmentEvent(s,content,who,asset.slot,null));
             if (asset.ref) emit({t:'object.moved',d:{id:asset.ref,to:{entity:recipient},...(qty<asset.qty?{qty,split:freeObjectId(s,asset.ref+'.part')}:{})}});
             else if ((asset.template || asset.wornTemplate) && other.sheet) {
                 if (asset.template) emit({t:'item.changed',d:{id:who,item:asset.template,qty:-qty}});

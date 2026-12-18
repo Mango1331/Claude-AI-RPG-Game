@@ -76,15 +76,21 @@ export function passiveDefErrors(def, content, state = null) {
 }
 
 /** Shared closed effect primitives; a class supplies its own rank budget, never pretends to be an F Passive. */
-export function effectErrors(def, content, budget) {
+export function effectErrors(def, content, budget, {gear = false} = {}) {
     const e = [];
     if (!['always', 'combat'].includes(def.scope)) e.push('scope: always or combat');
     const c = def.condition ?? null;
     if (c !== null) {
-        const spec = CONDITIONS[c?.kind];
+        const action = gear && ['skill_in','ambush_opening'].includes(c.kind);
+        const spec = action ? {} : CONDITIONS[c?.kind];
+        if (action) {
+            const x = def.effects?.[0];
+            if (x?.kind !== 'stat_bonus' || x.stat !== (c.kind === 'skill_in' ? 'MATK' : 'ATK')) e.push('invalid offensive bonus');
+            if (c.kind === 'skill_in' && (!Array.isArray(c.skills) || !c.skills.length)) e.push('missing offensive skills');
+        }
         if (!spec) e.push(`condition: one of ${Object.keys(CONDITIONS).join(', ')}`);
         else {
-            for (const k of Object.keys(c)) if (k !== 'kind' && !(k in spec)) e.push(`condition ${c.kind}: unknown field ${k}`);
+            for (const k of Object.keys(c)) if (k !== 'kind' && !(action && c.kind === 'skill_in' && k === 'skills') && !(k in spec)) e.push(`condition ${c.kind}: unknown field ${k}`);
             for (const [k, [lo, hi]] of Object.entries(spec)) if (!isInt(c[k]) || c[k] < lo || c[k] > hi) e.push(`condition ${c.kind}.${k}: ${lo}-${hi}`);
         }
         if (def.scope !== 'combat') e.push('condition: only with scope combat (it is checked in a fight)');
@@ -154,7 +160,8 @@ export function losePassive(state, who, passiveId, why, replacedBy = null) {
 export const passivesOf = (sheet) => Object.values(sheet?.passives || {});
 
 /** 9D: exactly one active class trait shares effect totals, never Passive slots or ownership. */
-export const effectSources = (sheet) => [...passivesOf(sheet), ...(sheet?.evolution?.trait ? [{ ...sheet.evolution.trait, name: sheet.evolution.name, id: sheet.evolution.id }] : [])];
+export const effectSources = (sheet) => [...passivesOf(sheet), ...(sheet?.evolution?.trait ? [{ ...sheet.evolution.trait, name: sheet.evolution.name, id: sheet.evolution.id }] : []),
+    ...['weapon','offhand','armor','clothing'].flatMap(slot => sheet?.equipment?.[slot]?.profile?.effects || [])];
 
 const capped = (sum, cap) => Math.min(sum, cap);
 
@@ -212,6 +219,8 @@ export function statsText(sheet, content, sep = ' | ') {
  * whose every effect would add nothing is no development: it is not offered (a legendary Passive is never a no-op).
  */
 export function passiveGain(sheet, content, def, without = null) {
+    // A removable item must never disqualify a permanent skill gain.
+    sheet = {...sheet, equipment:{}};
     const rest = Object.fromEntries(Object.entries(sheet?.passives || {}).filter(([id]) => id !== without));
     const before = passiveTotals({ ...sheet, passives: rest }, content);
     const after = passiveTotals({ ...sheet, passives: { ...rest, [def.id]: def } }, content);
@@ -264,8 +273,10 @@ export function passiveSnapshot(sheet, content) {
  * Patch 9B-2: does a combat Passive's condition hold for this combatant now (its own HP, a foe ENGAGED with it)?
  * @param {(c: object) => boolean} engagedFoe whether an active opponent stands ENGAGED with it
  */
-export function conditionHolds(condition, c, engagedFoe) {
+export function conditionHolds(condition, c, engagedFoe, action) {
     if (!condition) return true;
+    if (condition.kind === 'skill_in') return !!action?.skill?.attack?.share && action.skill.attack.uses === 'MATK' && condition.skills.includes(action.skill.id);
+    if (condition.kind === 'ambush_opening') return !!action?.opening && action.skill?.attack?.uses === 'ATK' && !!action.skill.attack.share;
     if (condition.kind === 'hp_at_most_pct') return c.current.hp * 100 <= condition.pct * c.fixed.max_hp;
     if (condition.kind === 'foe_engaged') return engagedFoe(c);
     return false;
@@ -275,13 +286,13 @@ export function conditionHolds(condition, c, engagedFoe) {
  * Patch 9B-2: what a combatant's combat Passives give now, on top of the lasting ones, within the same total caps:
  * {stat: {ATK, MATK, DEF, MDEF}, resist: {physical, magical}, names}. Nothing for a snapshot without Passives.
  */
-export function combatPassive(content, c, engagedFoe) {
+export function combatPassive(content, c, engagedFoe, action = null) {
     const p = c.fixed.passive;
     const out = { stat: { ATK: 0, MATK: 0, DEF: 0, MDEF: 0 }, resist: { physical: 0, magical: 0 }, names: [] };
     if (!p) return out;
     const total = passiveRules(content).total;
     for (const x of p.combat || []) {
-        if (!conditionHolds(x.condition, c, engagedFoe)) continue;
+        if (!conditionHolds(x.condition, c, engagedFoe, action)) continue;
         out.names.push(x.name);
         for (const f of x.effects) {
             if (f.kind === 'stat_bonus') out.stat[f.stat] += f.value;
@@ -294,7 +305,9 @@ export function combatPassive(content, c, engagedFoe) {
 }
 
 /** When a Passive acts: "always", "in a fight at 50% HP or less", "in a fight with a foe ENGAGED". */
-export const passiveWhen = (p) => (p.condition ? (p.condition.kind === 'hp_at_most_pct' ? `in a fight at ${p.condition.pct}% HP or less` : 'in a fight with a foe ENGAGED') : p.scope === 'combat' ? 'in a fight' : 'always');
+export const passiveWhen = (p) => p.condition?.kind === 'skill_in' ? 'Flame Lance only'
+    : p.condition?.kind === 'ambush_opening' ? 'ATK-based Ambush opening only'
+    : (p.condition ? (p.condition.kind === 'hp_at_most_pct' ? `in a fight at ${p.condition.pct}% HP or less` : 'in a fight with a foe ENGAGED') : p.scope === 'combat' ? 'in a fight' : 'always');
 
 /** A Passive in a few words for #class and the panels: "Iron Hide (always): DEF +2, Max HP +10". */
 export function passiveText(p) {

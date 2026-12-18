@@ -693,5 +693,340 @@
       "_note": ".281 Etappe 6 (E1-N1; ENT-107, ENT-170 O-D2-A; Fachplan E §B4): the quality weights of the starter weapon and armor a newly materialised, actively fighting adventurer of a Rank above F gets in place of the F starter kit (src/engine.js rulesetTwoPerson, src/v4/items.js starterPiece): the kit's bases at that Rank's values (E: e_weapon_values, armor by the reference curve), the quality drawn once from hash32(seed|person|gear|slot). A first calibratable starting value (confirmed 10/60/25/5/0), fixed on the sheet when it is first set; never a second set, never an upgrade with a later Level, never by Alaric's Level. A Rank without weights here keeps the F kit (D and above are not released).",
       "E": { "crude": 10, "common": 60, "fine": 25, "superior": 5, "exceptional": 0 }
     }
+  },
+  "equipment_effects": {
+    "version": 1,
+    "ranks": [
+      "F",
+      "E"
+    ],
+    "chance": {
+      "superior": 0.25,
+      "exceptional": 1
+    },
+    "floor_chance": 0.2,
+    "pool": [
+      {
+        "bases": [
+          "heavy_armor",
+          "light_armor",
+          "shield"
+        ],
+        "definition": {
+          "id": "bridge_v1",
+          "name": "Bridge Guard",
+          "quality": "ordinary",
+          "scope": "combat",
+          "effects": [
+            {
+              "kind": "stat_bonus",
+              "stat": "DEF",
+              "value": 2
+            }
+          ],
+          "condition": {
+            "kind": "foe_engaged"
+          }
+        }
+      },
+      {
+        "bases": [
+          "arcane_focus",
+          "heavy_armor",
+          "light_armor"
+        ],
+        "definition": {
+          "id": "last_light_v1",
+          "name": "Last Light",
+          "quality": "ordinary",
+          "scope": "combat",
+          "effects": [
+            {
+              "kind": "stat_bonus",
+              "stat": "MATK",
+              "value": 2
+            }
+          ],
+          "condition": {
+            "kind": "hp_at_most_pct",
+            "pct": 40
+          }
+        }
+      },
+      {
+        "bases": [
+          "heavy_armor",
+          "light_armor",
+          "shield"
+        ],
+        "definition": {
+          "id": "anchor_v1",
+          "name": "Still Point",
+          "quality": "ordinary",
+          "scope": "always",
+          "effects": [
+            {
+              "kind": "resist",
+              "damage_type": "magical",
+              "pct": 4
+            }
+          ]
+        }
+      },
+      {
+        "bases": [
+          "martial_weapon",
+          "heavy_armor",
+          "light_armor"
+        ],
+        "definition": {
+          "id": "breath_v1",
+          "name": "Second Wind",
+          "quality": "ordinary",
+          "scope": "always",
+          "effects": [
+            {
+              "kind": "max_bonus",
+              "resource": "sta",
+              "value": 8
+            }
+          ]
+        }
+      },
+      {
+        "bases": [
+          "arcane_focus",
+          "heavy_armor",
+          "light_armor"
+        ],
+        "definition": {
+          "id": "deepglass_v1",
+          "name": "Deepglass",
+          "quality": "ordinary",
+          "scope": "always",
+          "effects": [
+            {
+              "kind": "max_bonus",
+              "resource": "mp",
+              "value": 10
+            }
+          ]
+        }
+      },
+      {
+        "bases": [
+          "arcane_focus"
+        ],
+        "definition": {
+          "id": "scholar_v1",
+          "name": "Scholar’s Stitch",
+          "quality": "ordinary",
+          "scope": "always",
+          "effects": [
+            {
+              "kind": "cost_reduction",
+              "resource": "mp",
+              "pct": 5,
+              "tag": "Arcane"
+            }
+          ]
+        }
+      },
+      {
+        "bases": [
+          "martial_weapon"
+        ],
+        "definition": {
+          "id": "rampart_v1",
+          "name": "Rampart",
+          "quality": "ordinary",
+          "scope": "combat",
+          "effects": [
+            {
+              "kind": "stat_bonus",
+              "stat": "ATK",
+              "value": 2
+            }
+          ],
+          "condition": {
+            "kind": "foe_engaged"
+          }
+        }
+      },
+      {
+        "bases": [
+          "heavy_armor",
+          "light_armor",
+          "shield"
+        ],
+        "definition": {
+          "id": "breach_v1",
+          "name": "Breakwater",
+          "quality": "ordinary",
+          "scope": "combat",
+          "effects": [
+            {
+              "kind": "resist",
+              "damage_type": "physical",
+              "pct": 5
+            }
+          ],
+          "condition": {
+            "kind": "hp_at_most_pct",
+            "pct": 35
+          }
+        }
+      },
+      {
+        "bases": [
+          "heavy_armor",
+          "light_armor",
+          "shield"
+        ],
+        "definition": {
+          "id": "stillwater_v1",
+          "name": "Stillwater",
+          "quality": "ordinary",
+          "scope": "always",
+          "effects": [
+            {
+              "kind": "stat_bonus",
+              "stat": "MDEF",
+              "value": 2
+            }
+          ]
+        }
+      },
+      {
+        "bases": [
+          "martial_weapon"
+        ],
+        "definition": {
+          "id": "balance_v1",
+          "name": "Counterweight",
+          "quality": "ordinary",
+          "scope": "always",
+          "effects": [
+            {
+              "kind": "stat_bonus",
+              "stat": "MATK",
+              "value": 2
+            }
+          ]
+        }
+      },
+      {
+        "bases": [
+          "heavy_armor",
+          "light_armor",
+          "shield"
+        ],
+        "definition": {
+          "id": "ferryman_v1",
+          "name": "Ferryman’s Due",
+          "quality": "ordinary",
+          "scope": "always",
+          "effects": [
+            {
+              "kind": "max_bonus",
+              "resource": "hp",
+              "value": 10
+            }
+          ]
+        }
+      },
+      {
+        "bases": [
+          "heavy_armor",
+          "light_armor",
+          "shield"
+        ],
+        "definition": {
+          "id": "backlight_v1",
+          "name": "Backlight",
+          "quality": "ordinary",
+          "scope": "combat",
+          "effects": [
+            {
+              "kind": "resist",
+              "damage_type": "magical",
+              "pct": 5
+            }
+          ],
+          "condition": {
+            "kind": "foe_engaged"
+          }
+        }
+      },
+      {
+        "bases": [
+          "arcane_focus"
+        ],
+        "definition": {
+          "id": "ember_v1",
+          "name": "Ember Lance",
+          "quality": "ordinary",
+          "scope": "combat",
+          "effects": [
+            {
+              "kind": "stat_bonus",
+              "stat": "MATK",
+              "value": 2
+            }
+          ],
+          "condition": {
+            "kind": "skill_in",
+            "skills": [
+              "mage.flame_lance"
+            ]
+          }
+        }
+      },
+      {
+        "bases": [
+          "martial_weapon"
+        ],
+        "definition": {
+          "id": "ambush_v1",
+          "name": "First Blood",
+          "quality": "ordinary",
+          "scope": "combat",
+          "effects": [
+            {
+              "kind": "stat_bonus",
+              "stat": "ATK",
+              "value": 2
+            }
+          ],
+          "condition": {
+            "kind": "ambush_opening"
+          }
+        }
+      }
+    ],
+    "uniques": [
+      {
+        "id": "floodwatch",
+        "name": "Floodwatch",
+        "origin": "Recovered from the hidden ferry stone",
+        "base": "shield",
+        "rank": "F",
+        "quality": "fine",
+        "effect": "bridge_v1",
+        "dungeon": "loc.mossback_warrens",
+        "floor": 1
+      },
+      {
+        "id": "night_due",
+        "name": "Night’s Due",
+        "origin": "An oath sworn at the millpond",
+        "base": "light_armor",
+        "rank": "E",
+        "quality": "fine",
+        "effect": "last_light_v1",
+        "dungeon": "loc.mossback_warrens",
+        "floor": 2
+      }
+    ]
   }
 }

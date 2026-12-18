@@ -393,9 +393,9 @@ function skillOf(content, id, state = null) {
 }
 
 /** Patch 9B-2: what a combatant's combat Passives give now (src/passives.js combatPassive): their conditions on this fight. */
-function passiveNow(ctx, c) {
+function passiveNow(ctx, c, action) {
     const engagedFoe = (me) => Object.values(ctx.enc.combatants).some((o) => isOpponent(me, o) && alive(o) && !o.current.surrendered && distance(ctx.enc, me.id, o.id) === 'ENGAGED');
-    return combatPassive(ctx.content, c, engagedFoe);
+    return combatPassive(ctx.content, c, engagedFoe, action);
 }
 
 function rangeReaches(listedBand, targetBand) {
@@ -482,6 +482,7 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
     }
     let final = Math.max(1, roundHalfUp(dmg));
     steps.push(`round once = ${final}`);
+    if (opts.preview) return final;
     // BARRIER then HP
     let absorbed = 0;
     for (const b of effectsOf(target, 'barrier')) {
@@ -734,7 +735,7 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         record.skill_name = skill.name;
         if (byItem) record.item = extra.item;
         // Patch 9B-2: a combat Passive whose condition holds now adds its ATK/MATK to the attack's
-        const edge = actor.fixed.passive ? passiveNow(ctx, actor) : null;
+        const edge = actor.fixed.passive ? passiveNow(ctx, actor, {skill, opening:!!extra.opening}) : null;
         const power = { atk: actor.fixed.atk + (edge?.stat.ATK || 0), matk: actor.fixed.matk + (edge?.stat.MATK || 0) };
         if (edge && (edge.stat.ATK || edge.stat.MATK)) record.passive = edge.names;
         const raw = rawPower(skill, actor.fixed.stats, power);
@@ -1026,7 +1027,7 @@ export function sprintAction(ctx, actorId, dir, focusId = null, { validateOnly =
  * arrows) are left out.
  * @returns {{skill, name, min, max, strikes, cover: null|'ignored'|'applies'}[]}
  */
-export function damagePreview(enc, content, targetId, state = null) {
+export function damagePreview(enc, content, targetId, state = null, {opening = false} = {}) {
     const pc = enc?.combatants?.pc;
     const target = enc?.combatants?.[targetId];
     if (!pc || !target || !alive(target) || target.current.cover === 'full') return [];
@@ -1042,7 +1043,7 @@ export function damagePreview(enc, content, targetId, state = null) {
         const arrows = skill.ammo && pc.fixed.weapon_family === 'bow' ? (pc.current.ammo?.[skill.ammo.item] || 0) >= skill.ammo.qty : true;
         if (!reach || (skill.cost && pc.current[skill.cost.resource] < cost) || !arrows) continue;
         const view=enc.line && attackAction({enc,state,content,c:true},'pc',targetId,sid,{validateOnly:true,autoNormalMove:true});
-        if(view?.illegal) continue;
+        if(view?.illegal || view?.approach_only) continue;
         const isRanged = skill.range.band !== 'ENGAGED';
         const magical = skill.attack.damage_type === 'magical';
         // review of 9B-2: the same steps, in the same order and with the same roundings, as attackAction and
@@ -1053,29 +1054,14 @@ export function damagePreview(enc, content, targetId, state = null) {
         if (view?.move) placeActor(trial,'pc',view.move.to);
         if (!enc.line) trial.combatants[targetId].current.band=struckAt;
         const ctx={enc:trial,content,state};
-        const edge = pc.fixed.passive ? passiveNow(ctx, trial.combatants.pc) : null;
-        const guard = target.fixed.passive ? passiveNow(ctx, trial.combatants[targetId]) : null;
-        let power = rawPower(skill, pc.fixed.stats, { atk: pc.fixed.atk + (edge?.stat.ATK || 0), matk: pc.fixed.matk + (edge?.stat.MATK || 0) });
-        if (prof.power && prof.power !== 1) power = num(power * prof.power);
+        const edge = pc.fixed.passive ? passiveNow(ctx, trial.combatants.pc, {skill, opening}) : null;
+        const raw = rawPower(skill, pc.fixed.stats, { atk: pc.fixed.atk + (edge?.stat.ATK || 0), matk: pc.fixed.matk + (edge?.stat.MATK || 0) });
         const buff = effectsOf(pc, 'next_attack_buff').filter((b) => b.scope !== 'ranged' || isRanged).reduce((a, b) => a + b.power_pct, 0);
-        if (buff) power = num(power * (1 + buff / 100));
-        const defense = (magical ? target.fixed.mdef : target.fixed.def) + tempDefense(target, magical) + (guard ? guard.stat[magical ? 'MDEF' : 'DEF'] : 0);
-        const postDef = num(Math.max(power - defense, power * d.defense_floor_share));
         let cover = null;
         if (partialCoverAt(target, struckAt)) cover = skill.attack.ignores_partial_cover ? 'ignored' : 'applies';
-        const resist = guard ? guard.resist[magical ? 'magical' : 'physical'] : 0;
-        const endure = effectsOf(target, 'damage_reduction_next')[0];
-        const final = (variance) => {
-            let dmg = num(postDef * variance);
-            if (cover === 'applies') dmg = num(dmg * (1 - content.rules.cover.partial_damage_reduction_pct / 100));
-            for (const e of target.current.effects) {
-                const pct = reductionPct(e);
-                if (pct) dmg = num(dmg * (1 - pct / 100));
-            }
-            if (endure && dmg > 0) dmg = num(dmg * (1 - endure.pct / 100));
-            if (resist) dmg = num(dmg * (1 - resist / 100));
-            return Math.max(1, roundHalfUp(dmg));
-        };
+        // Same first-strike pipeline. Each bound gets its own copy of consumable defences.
+        const final = variance => resolveStrike({...ctx,dice:{variance:()=>variance}},trial.combatants.pc,
+            clone(trial.combatants[targetId]),skill.attack,{raw,profPower:prof.power,buffPowerPct:buff,ambush:opening,preview:true});
         const min = final(d.variance_min);
         const max = final(d.variance_max);
         out.push({ skill: sid, name: skill.name, min, max, strikes: skill.strikes || 1, cover });

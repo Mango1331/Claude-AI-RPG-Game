@@ -1,3 +1,4 @@
+import { equipmentEvent } from '../gear.js';
 import { coinMove } from './cash.js';
 import { hasPartner, activePartner } from '../combat_roles.js';
 // One material line per physical source. Equipped slots and bag copies are separate choices.
@@ -414,7 +415,7 @@ export function allyReceiptEvents(s,content,reply) {
             events.push({t:'object.created',d:{object:{id:'obj.'+s.encounter.negotiation.id+'.'+m.id+'.coin',name:'Loose coin',kind:'item',qty:p.qty,unit:'gold',holder:recipient,source:{surrender_gold:1}}}});
             events.push({t:'transaction.completed',d:{from:m.id,to:reply.speaker,gold:p.qty,for:'combat surrender'}});
         } else {
-            if(a.slot) events.push({t:'item.equipped',d:{id:m.id,slot:a.slot,item:null}});
+            if(a.slot) events.push(equipmentEvent(s,content,m.id,a.slot,null));
             if(a.ref) events.push({t:'object.moved',d:{id:a.ref,to:recipient,...p.qty<a.qty?{qty:p.qty,split:a.ref+'.'+s.encounter.negotiation.id}:{}}});
             else {
                 if(a.template) events.push({t:'item.changed',d:{id:m.id,item:a.template,qty:-p.qty}});

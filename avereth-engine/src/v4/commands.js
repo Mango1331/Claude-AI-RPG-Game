@@ -1,3 +1,4 @@
+import { equipmentEvent } from '../gear.js';
 import { coinMove } from './cash.js';
 import { namedFor } from './quests/blocks.js';
 import { chosenQuarry, findIndividual, quarryTrail } from './quarry.js';
@@ -2683,7 +2684,7 @@ const HANDLERS = {
         }
         else emit({ t: 'object.consumed', d: { id: o.id, by: 'equipped' } });
         for (const e of pieceReturn(s, content, 'pc', slot, current)) emit(e);
-        emit({ t: 'item.equipped', d: { id: 'pc', slot, item: own ? item : tpl } });
+        emit(equipmentEvent(s,content,'pc',slot,own ? item : tpl));
         const vals = ['atk', 'matk', 'def', 'mdef'].filter((k) => item[k]).map((k) => `${k.toUpperCase()} ${item[k]}`).join(', ');
         return { status: 'resolved', line: `EQUIPS — ${item.name} (${slot}${vals ? `; ${vals}` : ''}). ${compare}` };
     },
@@ -2702,7 +2703,7 @@ const HANDLERS = {
         const slot = Object.keys(eq).find((k) => eq[k] === ref || (typeof eq[k] === 'object' && (eq[k]?.object === ref || eq[k]?.id === ref || normText(eq[k]?.name) === normText(content.items.get(ref)?.name || ref))));
         if (!slot) return { status: 'refused', reason: 'not equipped', line: 'NOTHING TO DO — he has nothing like that equipped.' };
         const cur = eq[slot];
-        emit({ t: 'item.equipped', d: { id: 'pc', slot, item: null } });
+        emit(equipmentEvent(s,content,'pc',slot,null));
         // Patch 7.1: a piece of his own goes back to his pack with its own values (.281 Etappe 6: the one return path)
         for (const e of pieceReturn(s, content, 'pc', slot, cur)) emit(e);
         return { status: 'resolved', line: `UNEQUIPS — ${typeof cur === 'string' ? content.items.get(cur)?.name || cur : cur.name}.` };
@@ -2728,7 +2729,7 @@ export function previewCommand(state, content, command) {
 }
 
 // Caller owns a disposable copy. Consecutive steps see the earlier events.
-export function previewOnCopy(s, content, command) {
+export function previewOnCopy(s, content, command, {deferLimits=false}={}) {
     const ctx = newTurnContext(content), events = [];
     // the context commandSequence gives a planner-path handler (no PULSE window, no dice: a preview rolls nothing)
     ctx.auth.c = true;
@@ -2736,7 +2737,10 @@ export function previewOnCopy(s, content, command) {
     const c = { seq: 1, ...command };
     ctx.env = { msg: s.turn, commands: [c], text: '' };
     ctx.pulse = null;
-    const r = HANDLERS[command.type](s, content, c, ctx, (e) => { events.push(e); applyEvent(s, e); }, { c: true });
+    const r = HANDLERS[command.type](s, content, c, ctx, (e) => {
+        events.push(e);
+        applyEvent(s,deferLimits && e.d.limits ? {...e,d:{...e.d,limits:null}} : e);
+    }, { c: true });
     return { ...r, events };
 }
 

@@ -6,9 +6,96 @@
   "required": [
     "items",
     "starter_kits",
-    "bootstrap"
+    "bootstrap",
+    "equipment_effects"
   ],
   "properties": {
+    "equipment_effects": {
+      "type": "object",
+      "required": [
+        "version",
+        "ranks",
+        "chance",
+        "floor_chance",
+        "pool",
+        "uniques"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "ranks": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "F",
+              "E"
+            ]
+          }
+        },
+        "chance": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "floor_chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pool": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "bases",
+              "definition"
+            ],
+            "properties": {
+              "bases": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "definition": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "scope",
+                  "quality",
+                  "effects"
+                ]
+              }
+            }
+          }
+        },
+        "uniques": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "origin",
+              "base",
+              "rank",
+              "quality",
+              "effect",
+              "dungeon",
+              "floor"
+            ]
+          }
+        }
+      }
+    },
     "items": {
       "type": "object",
       "additionalProperties": {

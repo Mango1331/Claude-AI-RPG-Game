@@ -1,3 +1,4 @@
+import { limitResources } from './gear.js';
 import { syncSpectator } from './party_line.js';
 import { sharedFight } from './combat_roles.js';
 import { reduceParty, rememberMember } from './party.js';
@@ -366,6 +367,7 @@ export function applyEvent(state, e) {
             const s = sheetOf(state, d.id);
             if (d.item === null) delete s.equipment[d.slot];
             else s.equipment[d.slot] = clone(d.item);
+            if (d.limits) limitResources(s,d.limits);
             break;
         }
         case 'coin.changed':

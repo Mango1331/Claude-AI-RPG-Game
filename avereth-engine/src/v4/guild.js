@@ -1,3 +1,4 @@
+import { equipmentEvent } from '../gear.js';
 // Runtime V4: the Adventurers' Guild as engine procedure (docs/RUNTIME_V4_PLAN.md §6.3, §6.4). Everything here is
 // engine_resolution in the authority matrix (src/v4/firewall.js): the registration and its canon fee, the plate, the
 // board and its listings (planned and booked locally before the narrator describes them), the
@@ -933,7 +934,7 @@ export function completeContract(s, content, q, emit, { step, c = false, partial
         // surrender take worn gear off), then the Guild takes it; nothing of it stays worn
         if (wornByPc(s.objects[id])) for (const [slot, piece] of Object.entries({ ...s.entities.pc.sheet.equipment })) {
             if (piece?.object !== id) continue;
-            emit({ t: 'item.equipped', d: { id: 'pc', slot, item: null } });
+            emit(equipmentEvent(s,content,'pc',slot,null));
             for (const e of pieceReturn(s, content, 'pc', slot, piece)) emit(e);
         }
         emit({ t: 'object.consumed', d: { id, by: 'guild', ...(typeof x === 'object' ? { qty: x.qty } : {}) } });

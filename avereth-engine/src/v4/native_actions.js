@@ -1,3 +1,4 @@
+import { gearLimits, limitResources } from '../gear.js';
 import { fieldAction, playerPanelLine } from './field_action.js';
 import { previewOnCopy } from './commands.js';
 import { normText, hash32 } from '../util.js';
@@ -192,17 +193,23 @@ export function previewOutfit(state, content, changes, expected) {
             steps.push({type:'equip',slot,object:id});
         }
     }
-    const guard = hash32(JSON.stringify([state.turn,sheet.equipment,sheet.level,changes,
+    const guard = hash32(JSON.stringify([state.turn,sheet.equipment,sheet.level,changes,sheet.passives,sheet.evolution,sheet.hp,sheet.mp,sheet.sta,sheet.skills,sheet.stats,content.gear.equipment_effects.version,
         [...ids].map(id => [bag.get(id),heldUnits(state,id)])]));
     if (expected !== undefined && expected !== guard) return fail('Bestand geändert. Bitte neu öffnen.');
     const copy = structuredClone(state), events = [], lines = [];
     for (const step of steps) {
-        const result = previewOnCopy(copy,content,step);
+        const result = previewOnCopy(copy,content,step,{deferLimits:true});
         const worn = result.events.filter(e => e.t === 'item.equipped');
         if (result.status !== 'resolved' || worn.length !== 1 || worn[0].d.slot !== step.slot)
             return fail(result.line || 'Wechsel nicht möglich.');
         events.push(...result.events);
         lines.push(result.line);
+    }
+    const last = events.findLast(e => e.t === 'item.equipped');
+    if (events.some(e => e.d.limits)) {
+        for (const e of events) delete e.d.limits;
+        last.d.limits = gearLimits(copy.entities.pc.sheet,content);
+        limitResources(copy.entities.pc.sheet,last.d.limits);
     }
     return {ok:true, state:copy, events, lines, command:'#outfit '+encodeURIComponent(JSON.stringify([guard,changes]))};
 }

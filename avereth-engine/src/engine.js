@@ -882,7 +882,7 @@ function refreshCombatGear(s,content,enc,id='pc') {
     const pc=enc.combatants[id], fresh=characterCombatant(s,id,content,pc.side);
     pc.fixed=fresh.fixed;
     pc.current.ammo=fresh.current.ammo;
-    pc.current.hp=Math.min(pc.current.hp,pc.fixed.max_hp);
+    for (const pool of ['hp','mp','sta']) pc.current[pool]=Math.min(pc.current[pool],pc.fixed['max_'+pool]);
 }
 
 // The major and its optional minor are already complete. Resume at the stored initiative cursor.

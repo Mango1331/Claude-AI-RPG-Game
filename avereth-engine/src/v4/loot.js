@@ -1,3 +1,4 @@
+import { equipmentEvent } from '../gear.js';
 import { coinMove } from './cash.js';
 import { sharedFight } from '../combat_roles.js';
 // Prototype C (4.3.0-c.6.6.4): automatic loot at the end of a fight Alaric won. A video-game comfort the engine owns:
@@ -159,7 +160,7 @@ export function lootEvents(s, content, enc) {
                 const own = typeof g === 'object' && g.object ? s.objects?.[g.object] : null;
                 if (own) {
                     if (own.holder?.entity !== c.id) continue;
-                    events.push({ t: 'item.equipped', d: { id: c.id, slot, item: null } });
+                    events.push(equipmentEvent(s,content,c.id,slot,null));
                     events.push({ t: 'object.moved', d: { id: own.id, to: { entity: carrier } } });
                     lines.push(own.name);
                     continue;

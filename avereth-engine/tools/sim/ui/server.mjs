@@ -68,9 +68,14 @@ function openLocal(value, folder = false) {
     ? folder ? ['explorer.exe', value] : ['cmd.exe', '/d', '/c', 'start', '""', value]
     : [process.platform === 'darwin' ? 'open' : 'xdg-open', value];
   return new Promise((resolve, reject) => {
-    const p = spawn(cmd, args, { stdio: 'ignore', windowsHide: true });
+    const p = spawn(cmd, args, { stdio: 'ignore', windowsHide: !folder });
     p.once('error', reject);
-    p.once('exit', code => code && !(folder && process.platform === 'win32' && code === 1)
+    // Explorer can stay alive for as long as its window is open.
+    if (folder && process.platform === 'win32') {
+      p.once('spawn', () => { p.unref(); resolve(); });
+      return;
+    }
+    p.once('exit', code => code
       ? reject(Error('Automatisches Öffnen fehlgeschlagen. Bitte manuell öffnen: ' + value)) : resolve());
   });
 }

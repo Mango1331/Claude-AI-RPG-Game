@@ -1,0 +1,15 @@
+V_roles 72 identical including content hash
+V_open 30 identical including content hash
+V_sets 180 identical including content hash
+V_chain 24 identical including content hash
+V_delve 24 identical including content hash
+V_single 24 identical including content hash
+V_deep 6 identical including content hash
+V_regular 3 identical including content hash
+V_cautious 3 identical including content hash
+V_risk 3 identical including content hash
+V_study 3 identical including content hash
+V_party 3 identical including content hash
+V_novice 3 identical including content hash
+V_reserve 6 identical including content hash
+V_choices 12 identical including content hash

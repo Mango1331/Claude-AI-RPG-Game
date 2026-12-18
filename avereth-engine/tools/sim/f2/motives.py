@@ -89,12 +89,15 @@ def rows(path):
             statuses=Counter(p['status'] for p in ps)
             for k in ('accepted','declined'): assert statuses[k]==fe['evidence_by'].get(k,0)
             assert len(fe['pending'])==fe['evidence_by'].get('pending',0)
+            # A fork before the end of the run cannot know later offers or swaps.
+            expected=set(r['trial_start']['passives']) if r.get('trial_start') else held
+            assert len(expected)<=4
             trials=[]
             for t in r.get('trials',[]):
                 for rest in ('loaded','rested'):
                     result=t.get(rest)
                     effects=result['effects']['passives'] if result else []
-                    if result: assert {e['id'] for e in effects}==held
+                    if result: assert {e['id'] for e in effects}==expected
                     trials.append(dict(trial=t['id'],rest=rest,skipped=t.get('skipped'),effects=effects,
                         encounterRank=phases(result['pc_level']) if result else '-',
                         encounterLevel=result['pc_level'] if result else '-'))

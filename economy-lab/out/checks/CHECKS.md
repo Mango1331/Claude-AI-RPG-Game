@@ -78,6 +78,23 @@ Medianwerte über 3 Klassen × Seeds; „alt“ = Prototyp c796d6cf (dort „gru
 | V0_ist | beobachtet | 113 → 126 | 88 → 103 | 834 → 985 | 0 → 0 | 0 → 0 | 0.29 → 0.19 | 4.28 |
 | V0_ist | sofortkaeufer | 107 → 118 | 84 → 93 | 339 → 306 | 364 → 400 | 3 → 3 | 0.16 → 0.12 | 2.86 |
 | V0_ist | gruppe1 | 103 → 173 | 75 → 161 | 141 → 258 | 244 → 400 | 2 → 3 | 0.11 → 0.04 | 0.77 |
+| V1_stufen | sofortkaeufer | 109 → 118 | 84 → 93 | 355 → 466 | 332 → 388 | 4 → 5 | 0.11 → 0.11 | 2.77 |
+| V2_regional | zielsparer | 109 → 123 | 101 → 118 | 340 → 276 | 345 → 351 | 5 → 5 | 0.10 → 0.08 | 1.77 |
+| V3_reisehaendler | sofortkaeufer | 109 → 118 | 84 → 93 | 357 → 458 | 332 → 412 | 5 → 5 | 0.11 → 0.11 | 2.77 |
 | V4_auftrag | sofortkaeufer | 109 → 118 | 84 → 93 | 378 → 500 | 332 → 381 | 5 → 5 | 0.11 → 0.11 | 2.77 |
 | V4_auftrag | auftraggeber | 103 → 122 | 87 → 98 | 284 → 302 | 288 → 501 | 5 → 5 | 0.08 → 0.13 | 2.93 |
 | V4_auftrag | gruppe1 | 103 → 173 | 78 → 161 | 192 → 289 | 165 → 368 | 4 → 5 | 0.12 → 0.03 | 0.61 |
+| V5_auktion | auktionsjaeger | 109 → 126 | 91 → 107 | 400 → 516 | 152 → 281 | 4 → 4 | 0.11 → 0.10 | 2.54 |
+
+| Variante | Strategie | LE Ende F (alt → neu) | LE Ende E | Ausrüstungsanteil am E-Einkommen | erster Kauf bei Level | Auktions-Siegquote |
+|---|---|---|---|---|---|---|
+| V0_ist | beobachtet | 0.00 → 0.00 | 0.00 → 0.45 | 0.00 → 0.00 | – → – | – |
+| V0_ist | sofortkaeufer | 1.01 → 1.42 | 1.83 → 2.61 | 0.31 → 0.29 | 9 → 8 | – |
+| V0_ist | gruppe1 | 0.92 → 1.22 | 2.29 → 2.58 | 0.29 → 0.17 | 11 → 9 | – |
+| V1_stufen | sofortkaeufer | 1.84 → 1.61 | 2.29 → 2.37 | 0.22 → 0.25 | 7 → 7 | – |
+| V2_regional | zielsparer | 1.61 → 2.02 | 3.42 → 4.25 | 0.34 → 0.48 | 8 → 7 | – |
+| V3_reisehaendler | sofortkaeufer | 1.49 → 1.72 | 3.16 → 2.87 | 0.45 → 0.30 | 7 → 7 | – |
+| V4_auftrag | sofortkaeufer | 1.49 → 1.61 | 2.19 → 2.45 | 0.28 → 0.27 | 7 → 7 | – |
+| V4_auftrag | auftraggeber | 1.94 → 2.19 | 4.25 → 4.15 | 0.71 → 0.73 | 7 → 7 | – |
+| V4_auftrag | gruppe1 | 1.47 → 1.50 | 2.31 → 2.32 | 0.31 → 0.15 | 10 → 7 | – |
+| V5_auktion | auktionsjaeger | 1.29 → 1.72 | 3.47 → 2.91 | 0.38 → 0.21 | 7 → 7 | 0.62 → 0.62 |

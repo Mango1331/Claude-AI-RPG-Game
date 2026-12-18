@@ -255,15 +255,22 @@ const old = OLD ? {
 
 // ------------------------------------------------------------------------------------------------ small subset: do headline claims shift?
 {
-    const cells = [['V0_ist', 'beobachtet'], ['V0_ist', 'sofortkaeufer'], ['V0_ist', 'gruppe1'], ['V4_auftrag', 'sofortkaeufer'], ['V4_auftrag', 'auftraggeber'], ['V4_auftrag', 'gruppe1']];
+    const cells = [['V0_ist', 'beobachtet'], ['V0_ist', 'sofortkaeufer'], ['V0_ist', 'gruppe1'], ['V1_stufen', 'sofortkaeufer'], ['V2_regional', 'zielsparer'], ['V3_reisehaendler', 'sofortkaeufer'],
+        ['V4_auftrag', 'sofortkaeufer'], ['V4_auftrag', 'auftraggeber'], ['V4_auftrag', 'gruppe1'], ['V5_auktion', 'auktionsjaeger']];
     const run1 = (L, variant, strategy) => {
         const rows = [];
         for (const cls of CLASSES) for (let i = 1; i <= SEEDS; i++) {
             const s = L.run({ cls, strategy, variant, seed: 7919 * i + 13 * cls.length, maxInputs: 700, stopLevel: 29 });
             const gear = -Object.entries(s.byRank.F || {}).filter(([k]) => k === 'gear' || k.startsWith('gear:')).reduce((a, [, v]) => a + v, 0);
-            rows.push({ toE: s.rankAt.E ?? null, inE: s.rankAt.D != null && s.rankAt.E != null ? s.rankAt.D - s.rankAt.E : null, goldEndF: s.goldAtRankEnd.F ?? null, gearF: gear, buys: s.purchases.length, deaths100: 100 * s.deaths / s.inputs, lost100: s.lost_inputs != null ? 100 * s.lost_inputs / s.inputs : null });
+            const leAt = (n) => { if (n == null) return null; let v = 0; for (const t of s.timeline) { if (t.input <= n) v = t.le; else break; } return v; };
+            const incE = Object.values(s.byRank.E || {}).filter((v) => v > 0).reduce((a, x) => a + x, 0);
+            const gearE = -Object.entries(s.byRank.E || {}).filter(([k]) => k === 'gear' || k.startsWith('gear:')).reduce((a, [, v]) => a + v, 0);
+            const won = (s.auctions || []).filter((a) => a.won != null);
+            rows.push({ toE: s.rankAt.E ?? null, inE: s.rankAt.D != null && s.rankAt.E != null ? s.rankAt.D - s.rankAt.E : null, goldEndF: s.goldAtRankEnd.F ?? null, gearF: gear, buys: s.purchases.length, deaths100: 100 * s.deaths / s.inputs, lost100: s.lost_inputs != null ? 100 * s.lost_inputs / s.inputs : null,
+                leEndF: leAt(s.rankAt.E), leEndE: leAt(s.rankAt.D), gearShareE: incE ? gearE / incE : null, firstBuy: s.purchases[0]?.level ?? null, aucWin: won.length ? won.filter((a) => a.won).length / won.length : null });
         }
-        return { toE: med(rows.map((r) => r.toE)), inE: med(rows.map((r) => r.inE)), goldEndF: med(rows.map((r) => r.goldEndF)), gearF: med(rows.map((r) => r.gearF)), buys: med(rows.map((r) => r.buys)), deaths100: +mean(rows.map((r) => r.deaths100)).toFixed(2), lost100: mean(rows.map((r) => r.lost100)) };
+        return { toE: med(rows.map((r) => r.toE)), inE: med(rows.map((r) => r.inE)), goldEndF: med(rows.map((r) => r.goldEndF)), gearF: med(rows.map((r) => r.gearF)), buys: med(rows.map((r) => r.buys)), deaths100: +mean(rows.map((r) => r.deaths100)).toFixed(2), lost100: mean(rows.map((r) => r.lost100)),
+            leEndF: med(rows.map((r) => r.leEndF)), leEndE: med(rows.map((r) => r.leEndE)), gearShareE: med(rows.map((r) => r.gearShareE)), firstBuy: med(rows.map((r) => r.firstBuy)), aucWin: mean(rows.map((r) => r.aucWin)) };
     };
     const OL = old ? await old.lab.makeLab() : null;
     const out = [];
@@ -272,7 +279,9 @@ const old = OLD ? {
     md.push('## Kleine Teilmenge: verschieben sich die Kernaussagen?', '',
         'Medianwerte über 3 Klassen × Seeds; „alt“ = Prototyp c796d6cf (dort „gruppe“ mit 33 % Lohnabzug ohne XP-Teilung).', '',
         '| Variante | Strategie | bis E (alt → neu) | Dauer E | Gold Ende F | Ausrüstung F | Käufe | Tod je 100 | verlorene Eingaben je 100 |', '|---|---|---|---|---|---|---|---|---|',
-        ...out.map((o) => `| ${o.variant} | ${o.strategy} | ${o.old ? r0(o.old.toE) + ' → ' : ''}${r0(o.now.toE)} | ${o.old ? r0(o.old.inE) + ' → ' : ''}${r0(o.now.inE)} | ${o.old ? r0(o.old.goldEndF) + ' → ' : ''}${r0(o.now.goldEndF)} | ${o.old ? r0(o.old.gearF) + ' → ' : ''}${r0(o.now.gearF)} | ${o.old ? r0(o.old.buys) + ' → ' : ''}${r0(o.now.buys)} | ${o.old ? r2(o.old.deaths100) + ' → ' : ''}${r2(o.now.deaths100)} | ${r2(o.now.lost100)} |`), '');
+        ...out.map((o) => `| ${o.variant} | ${o.strategy} | ${o.old ? r0(o.old.toE) + ' → ' : ''}${r0(o.now.toE)} | ${o.old ? r0(o.old.inE) + ' → ' : ''}${r0(o.now.inE)} | ${o.old ? r0(o.old.goldEndF) + ' → ' : ''}${r0(o.now.goldEndF)} | ${o.old ? r0(o.old.gearF) + ' → ' : ''}${r0(o.now.gearF)} | ${o.old ? r0(o.old.buys) + ' → ' : ''}${r0(o.now.buys)} | ${o.old ? r2(o.old.deaths100) + ' → ' : ''}${r2(o.now.deaths100)} | ${r2(o.now.lost100)} |`), '',
+        '| Variante | Strategie | LE Ende F (alt → neu) | LE Ende E | Ausrüstungsanteil am E-Einkommen | erster Kauf bei Level | Auktions-Siegquote |', '|---|---|---|---|---|---|---|',
+        ...out.map((o) => `| ${o.variant} | ${o.strategy} | ${o.old ? r2(o.old.leEndF) + ' → ' : ''}${r2(o.now.leEndF)} | ${o.old ? r2(o.old.leEndE) + ' → ' : ''}${r2(o.now.leEndE)} | ${o.old ? r2(o.old.gearShareE) + ' → ' : ''}${r2(o.now.gearShareE)} | ${o.old ? r0(o.old.firstBuy) + ' → ' : ''}${r0(o.now.firstBuy)} | ${o.old && o.old.aucWin != null ? r2(o.old.aucWin) + ' → ' : ''}${r2(o.now.aucWin)} |`), '');
 }
 
 writeFileSync(path.join(OUT, 'checks.json'), JSON.stringify({ meta: { engine: P.version, seeds: SEEDS, old: OLD ? 'c796d6cf' : null }, ...res }, null, 1));

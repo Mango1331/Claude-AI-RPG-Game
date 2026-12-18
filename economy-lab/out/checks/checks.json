@@ -365,7 +365,12 @@
     "gearF": 0,
     "buys": 0,
     "deaths100": 0.19,
-    "lost100": 4.276789139584693
+    "lost100": 4.276789139584693,
+    "leEndF": 0,
+    "leEndE": 0.446,
+    "gearShareE": 0,
+    "firstBuy": null,
+    "aucWin": null
    },
    "old": {
     "toE": 113,
@@ -374,7 +379,12 @@
     "gearF": 0,
     "buys": 0,
     "deaths100": 0.29,
-    "lost100": null
+    "lost100": null,
+    "leEndF": 0,
+    "leEndE": 0,
+    "gearShareE": 0,
+    "firstBuy": null,
+    "aucWin": null
    }
   },
   {
@@ -387,7 +397,12 @@
     "gearF": 400,
     "buys": 3,
     "deaths100": 0.12,
-    "lost100": 2.860524679836063
+    "lost100": 2.860524679836063,
+    "leEndF": 1.416,
+    "leEndE": 2.613,
+    "gearShareE": 0.2855443188578227,
+    "firstBuy": 8,
+    "aucWin": null
    },
    "old": {
     "toE": 107,
@@ -396,7 +411,12 @@
     "gearF": 364,
     "buys": 3,
     "deaths100": 0.16,
-    "lost100": null
+    "lost100": null,
+    "leEndF": 1.009,
+    "leEndE": 1.826,
+    "gearShareE": 0.31088082901554404,
+    "firstBuy": 9,
+    "aucWin": null
    }
   },
   {
@@ -409,7 +429,12 @@
     "gearF": 400,
     "buys": 3,
     "deaths100": 0.04,
-    "lost100": 0.7669304374848097
+    "lost100": 0.7669304374848097,
+    "leEndF": 1.22,
+    "leEndE": 2.583,
+    "gearShareE": 0.16500515641113786,
+    "firstBuy": 9,
+    "aucWin": null
    },
    "old": {
     "toE": 103,
@@ -418,7 +443,108 @@
     "gearF": 244,
     "buys": 2,
     "deaths100": 0.11,
-    "lost100": null
+    "lost100": null,
+    "leEndF": 0.923,
+    "leEndE": 2.293,
+    "gearShareE": 0.2883922134102379,
+    "firstBuy": 11,
+    "aucWin": null
+   }
+  },
+  {
+   "variant": "V1_stufen",
+   "strategy": "sofortkaeufer",
+   "now": {
+    "toE": 118,
+    "inE": 93,
+    "goldEndF": 466,
+    "gearF": 388,
+    "buys": 5,
+    "deaths100": 0.11,
+    "lost100": 2.7669570641044032,
+    "leEndF": 1.615,
+    "leEndE": 2.365,
+    "gearShareE": 0.2482501166588894,
+    "firstBuy": 7,
+    "aucWin": null
+   },
+   "old": {
+    "toE": 109,
+    "inE": 84,
+    "goldEndF": 355,
+    "gearF": 332,
+    "buys": 4,
+    "deaths100": 0.11,
+    "lost100": null,
+    "leEndF": 1.841,
+    "leEndE": 2.294,
+    "gearShareE": 0.22417209170676478,
+    "firstBuy": 7,
+    "aucWin": null
+   }
+  },
+  {
+   "variant": "V2_regional",
+   "strategy": "zielsparer",
+   "now": {
+    "toE": 123,
+    "inE": 118,
+    "goldEndF": 276,
+    "gearF": 351,
+    "buys": 5,
+    "deaths100": 0.08,
+    "lost100": 1.7713075472723079,
+    "leEndF": 2.022,
+    "leEndE": 4.247,
+    "gearShareE": 0.4824654622741764,
+    "firstBuy": 7,
+    "aucWin": null
+   },
+   "old": {
+    "toE": 109,
+    "inE": 101,
+    "goldEndF": 340,
+    "gearF": 345,
+    "buys": 5,
+    "deaths100": 0.1,
+    "lost100": null,
+    "leEndF": 1.613,
+    "leEndE": 3.424,
+    "gearShareE": 0.3449447748513169,
+    "firstBuy": 8,
+    "aucWin": null
+   }
+  },
+  {
+   "variant": "V3_reisehaendler",
+   "strategy": "sofortkaeufer",
+   "now": {
+    "toE": 118,
+    "inE": 93,
+    "goldEndF": 458,
+    "gearF": 412,
+    "buys": 5,
+    "deaths100": 0.11,
+    "lost100": 2.7669570641044032,
+    "leEndF": 1.72,
+    "leEndE": 2.873,
+    "gearShareE": 0.3001955671447197,
+    "firstBuy": 7,
+    "aucWin": null
+   },
+   "old": {
+    "toE": 109,
+    "inE": 84,
+    "goldEndF": 357,
+    "gearF": 332,
+    "buys": 5,
+    "deaths100": 0.11,
+    "lost100": null,
+    "leEndF": 1.488,
+    "leEndE": 3.16,
+    "gearShareE": 0.4521330198186093,
+    "firstBuy": 7,
+    "aucWin": null
    }
   },
   {
@@ -431,7 +557,12 @@
     "gearF": 381,
     "buys": 5,
     "deaths100": 0.11,
-    "lost100": 2.7669570641044032
+    "lost100": 2.7669570641044032,
+    "leEndF": 1.615,
+    "leEndE": 2.446,
+    "gearShareE": 0.2676056338028169,
+    "firstBuy": 7,
+    "aucWin": null
    },
    "old": {
     "toE": 109,
@@ -440,7 +571,12 @@
     "gearF": 332,
     "buys": 5,
     "deaths100": 0.11,
-    "lost100": null
+    "lost100": null,
+    "leEndF": 1.488,
+    "leEndE": 2.19,
+    "gearShareE": 0.28187919463087246,
+    "firstBuy": 7,
+    "aucWin": null
    }
   },
   {
@@ -453,7 +589,12 @@
     "gearF": 501,
     "buys": 5,
     "deaths100": 0.13,
-    "lost100": 2.9341525522195946
+    "lost100": 2.9341525522195946,
+    "leEndF": 2.189,
+    "leEndE": 4.148,
+    "gearShareE": 0.7253068381063705,
+    "firstBuy": 7,
+    "aucWin": null
    },
    "old": {
     "toE": 103,
@@ -462,7 +603,12 @@
     "gearF": 288,
     "buys": 5,
     "deaths100": 0.08,
-    "lost100": null
+    "lost100": null,
+    "leEndF": 1.943,
+    "leEndE": 4.245,
+    "gearShareE": 0.7133956386292835,
+    "firstBuy": 7,
+    "aucWin": null
    }
   },
   {
@@ -475,7 +621,12 @@
     "gearF": 368,
     "buys": 5,
     "deaths100": 0.03,
-    "lost100": 0.6105148016778394
+    "lost100": 0.6105148016778394,
+    "leEndF": 1.495,
+    "leEndE": 2.317,
+    "gearShareE": 0.14934057408844065,
+    "firstBuy": 7,
+    "aucWin": null
    },
    "old": {
     "toE": 103,
@@ -484,7 +635,44 @@
     "gearF": 165,
     "buys": 4,
     "deaths100": 0.12,
-    "lost100": null
+    "lost100": null,
+    "leEndF": 1.473,
+    "leEndE": 2.312,
+    "gearShareE": 0.30866999546073537,
+    "firstBuy": 10,
+    "aucWin": null
+   }
+  },
+  {
+   "variant": "V5_auktion",
+   "strategy": "auktionsjaeger",
+   "now": {
+    "toE": 126,
+    "inE": 107,
+    "goldEndF": 516,
+    "gearF": 281,
+    "buys": 4,
+    "deaths100": 0.1,
+    "lost100": 2.5427131378807255,
+    "leEndF": 1.723,
+    "leEndE": 2.906,
+    "gearShareE": 0.2104464014576374,
+    "firstBuy": 7,
+    "aucWin": 0.6226795803066989
+   },
+   "old": {
+    "toE": 109,
+    "inE": 91,
+    "goldEndF": 400,
+    "gearF": 152,
+    "buys": 4,
+    "deaths100": 0.11,
+    "lost100": null,
+    "leEndF": 1.294,
+    "leEndE": 3.47,
+    "gearShareE": 0.3803680981595092,
+    "firstBuy": 7,
+    "aucWin": 0.6169444444444444
    }
   }
  ]

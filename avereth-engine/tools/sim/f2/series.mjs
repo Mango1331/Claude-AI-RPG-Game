@@ -75,3 +75,79 @@ export const plans={
    id:strategy+'-'+label,strategy,label,strategy_overrides:label==='supply'?{investment:'supply'}:{},stop_level:10
  })))),
 };
+// Three hybrid variants from the screen. Additional single removals follow separately.
+export const spur=alter(screen[0],'Spur',{
+  board:{entry:3,pay:'track'},
+  combat:{basicCost:2,guardCost:8,guardScale:0.375,gap:2,resolve:1,cap:35,maxMult:2.2,critScale:100,twinScale:100,elite:8,boss:11},
+  passives:{earlyPct:100},economy:{potion:1},
+});
+export const watch=alter(screen[3],'Wacht',{
+  board:{entry:1,pay:'guild'},combat:{approach:false,critScale:100,ambushRoll:true},
+  economy:{potion:1.5},
+});
+export const tide=alter(screen[1],'Flut',{
+  board:{entry:3,pay:'trail'},combat:{twinScale:100,elite:8,boss:11},
+});
+export const contenders=[spur,watch,tide];
+const mainRoles=roles.map(r=>r.id==='risk'?{...r,band:'SHORT'}:r);
+const heavy=[
+ {id:'cave',level:12,foe:'goblin',type:'elite',opening:'foe',band:'SHORT'},
+ {id:'cut',level:20,foe:'armored_beast',type:'boss',gap:-4,opening:'ambush',band:'SHORT'},
+ {id:'open',level:20,foe:'armored_beast',type:'boss',gap:-4,opening:'pc',band:'SHORT'},
+ {id:'rush',level:26,foe:'ogre',type:'elite',gap:-2,opening:'foe_ambush',band:'SHORT'},
+];
+const preload={foes:[{anchor:'raptor',level:23,count:2}],opening:'foe',band:'MEDIUM'};
+const trials=[
+ {id:'pack',foes:[{anchor:'spirit',level:25,count:2}],band:'LONG',opening:'foe',preload},
+ {id:'council',foes:[{anchor:'goblin_shaman',level:27},{anchor:'armored_beast',level:27},{anchor:'wolf',level:24}],band:'MEDIUM',opening:'foe'},
+ {id:'tower',foes:[{anchor:'ogre',level:27,type:'elite'},{anchor:'goblin_shaman',level:26}],opening:'foe',band:'MEDIUM',preload},
+];
+function profiles(trials){
+ return [
+  {id:'regular',trials},
+  {id:'cautious',profile:'vorsichtig',strategy:'vorsichtig',build:'defensive',danger_choice:'judge',home:'loc.ashbridge',trials},
+  {id:'risk',profile:'draufgänger',strategy:'draufgaenger',build:'offensive',death_policy:'end',market:'master',trials},
+  {id:'study',strategy:'zielsparer',strategy_overrides:{investment:'manual',lesson:'adaptive'},home:'loc.alderwatch',market:'master',trials},
+ ];
+}
+const chronicle=(prefix,seed,variants,cases)=>Object.fromEntries(cases.map((row,i)=>[prefix+'_'+row.id,paths(seed+i,i?32:64,variants,[row])]));
+// Fixed party, stock and time constraints. Fractional design in H, complementary/rest-arm controls in V.
+function chainPlan(seed_base,variants,sequence,confirm=false) {
+ const cases=sequence.flatMap((row,i)=>['none','profile'].flatMap(rest=>[0,1].flatMap(p=>['aoe','single'].map(kit=>{
+   const hp=(+confirm+i+Number(rest==='none')+p+Number(kit==='aoe'))%2 ? 2:0;
+   return {...row,id:[row.id,rest,p,kit,hp].join('-'),rest,companions:p?[{cls:'warrior'}]:[],kit,potions:{hp}};
+ }))));
+ return {task:'tactics.chain',seed_base,reps:32,workers:4,pair_ignore:['companions','rest','kit','potions'],
+   defaults:{...policy,band:'MEDIUM',opening:'foe'},cases,grid:{cls:classes},variants};
+}
+const routes=[
+ {id:'ford',level:7,sequence:[{npc:'bandit',gap:-3},{foe:'aquatic',gap:-2,count:2}]},
+ {id:'tomb',level:22,sequence:[{foe:'skeleton',count:2,gap:-8},{foe:'spirit',gap:-4},{foes:[{anchor:'goblin_shaman',level:18},{anchor:'armored_beast',level:16}]},{foe:'bear',gap:-5,type:'elite'}]},
+];
+function delve(seed_base,variants,cases,grid){
+ return {task:'f2/delve.mjs#delveTask',reps:32,workers:4,seed_base,variants,cases,grid,
+  defaults:{...policy,kit:'aoe',home:'loc.glassmere',prelude:1,shop:true,rest:true},
+  pair_ignore:['kit','shop','rest','companions','label']};
+}
+const focus=['STR','VIT','AGI','INT','WIL','PER'];
+const attribute=[{id:'arc',level:13,foe:'spirit',gap:2},{id:'shell',level:13,foe:'armored_beast',gap:1},{id:'team',level:19,foes:[{anchor:'goblin_shaman',level:17},{anchor:'wolf',level:16}]}];
+const historic=[product,A,K1,frontier];
+const main=[product,frontier,...contenders];
+const playable=[frontier,...contenders];
+Object.assign(plans,{
+ ...chronicle('H',202201,main,profiles(trials)),
+ H_roles:fight(202210,40,[...historic,...contenders],mainRoles,{cls:classes,kit:['aoe','single']}),
+ H_open:fight(202211,80,[...historic,...contenders],heavy,{cls:classes,kit:['aoe','single']},['label','kit','opening']),
+ H_sets:fight(202212,40,playable,sets([1,4,6,7,8,9,10,12].map(i=>mainRoles[i]),['aoe','single','area','duel','ward']),{}),
+ H_budget:fight(202213,40,contenders,sets(attribute,['area']).flatMap(row=>focus.map(k=>({...row,id:row.id+'-'+k,stats:{STR:1,VIT:1,AGI:1,INT:1,WIL:1,PER:1,[k]:5}}))),{},['stats']),
+ H_chain:chainPlan(202214,contenders,routes),
+ H_critical:{...fight(202215,60,playable,
+  ['warrior','rogue'].flatMap(cls=>['single','duel'].flatMap(label=>['armored_beast','spirit'].map(foe=>({
+   id:[cls,label,foe].join('-'),cls,label,level:18,foe,kit:kitOptions[label]?.[cls]??label,type:'elite',gap:-1,band:'SHORT'
+  })))),{opening:['pc','ambush'],passive:[false,true],weaponFx:[false,true]},['label','kit','opening','passive','weaponFx']),
+  task:'f2/critical.mjs#criticalTask'},
+});
+plans.H_dodge=fight(202216,60,playable,
+  [mainRoles[1],mainRoles[4],mainRoles[8],mainRoles[12],heavy[3]].flatMap(row=>[true,false].map(mobile=>({
+    ...row,id:row.id+(mobile?'-step':'-hold'),cls:'rogue',kit:kitOptions.duel.rogue,profile_overrides:{tactics:{policy:'tactical',mobile}}
+  }))),{},['profile_overrides']);

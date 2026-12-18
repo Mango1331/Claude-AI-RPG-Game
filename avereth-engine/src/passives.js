@@ -23,7 +23,7 @@ const CONDITIONS = { hp_at_most_pct: { pct: [25, 50] }, foe_engaged: {} };
 // what each effect kind takes, and the scopes it may have (a maximum or a cost changes for good, never inside a fight)
 // F/E experiment. Ranks of the source never grant effects by themselves. Gear, class
 // and acquired Passives add to the same ceilings, after their active conditions.
-const STRIKE_LIMITS = { crit_pp: 20, crit_power: 50, siphon: 10, refund: 6 };
+export const STRIKE_LIMITS = Object.freeze({ crit_pp: 20, crit_power: 50, siphon: 10, refund: 6 });
 const STRIKE_BUDGET = {
     ordinary: { crit_pp: 6, crit_power: 20, siphon: 4, refund: 2 },
     rare: { crit_pp: 10, crit_power: 30, siphon: 6, refund: 4 },

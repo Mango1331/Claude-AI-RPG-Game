@@ -47,7 +47,9 @@ function suitable(w, id) {
     });
     // The early field route can also start on an actual outdoor hunting ground.
     // Preserve all existing choices, site identity and the family's terrain checks.
-    if (w.rank === 'Novice' && w.content.rules.fe?.board?.entry === 2 && ['capture', 'drive'].includes(id)) {
+    const entry = w.content.rules.fe?.board?.entry;
+    const expand = entry === 2 ? ['capture', 'drive'].includes(id) : entry === 3 && id === 'capture';
+    if (w.rank === 'Novice' && expand) {
         const sites = new Set(options.map(x => x.site.atlas));
         for (const pop of w.populations()) {
             const row = atlasPlaces.get(pop.site.atlas);

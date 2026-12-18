@@ -125,3 +125,44 @@ test('Optional Proven pack hunts belong to real wilderness and retain their grou
         }
     }
 });
+
+test('Entry 3 adds the nearest available early catch and preserves the regular drive pool', async () => {
+    const track = await make({entry:3,pay:'track',danger:true});
+    const regular = await make({entry:1,pay:'trail',danger:true});
+    for (const branch of homes) {
+        const a = start(track,branch);
+        const pool = (c,id) => familiesOf(c).find(f=>f.id===id)
+            .offers(worldView(start(c,branch).s,c,{branch,rank:'Novice',day:1}));
+        assert.deepEqual(pool(track,'drive'),pool(regular,'drive'));
+        assert.deepEqual(pool(track,'capture'),pool(full,'capture'));
+        const catches = pool(track,'capture').filter(o=>o.level<=4);
+        const nearest = Math.min(...catches.map(o=>o.parts[0].site.ring));
+        assert.equal(nearest,0);
+        for (const day of [1,3,7]) {
+            const {offers,refused} = planBoard(a.s,track,{branch,rank:'Novice',day},familiesOf(track));
+            assert.deepEqual(refused,[]);
+            assert.equal(offers.length,5);
+            assert.ok(offers.some(o=>o.start));
+            assert.ok(offers.some(o=>o.family==='capture' && o.level<=4 && o.parts[0].site.ring===nearest));
+        }
+    }
+});
+
+test('Track keeps trail pay and E/D rates, rewarding only higher-risk F hunts once', async () => {
+    const track = await make({entry:3,pay:'track',danger:true});
+    const notice = (c,block,level,qty=1,ring=0) => contractReward(c,{level,parts:[{
+        block,animal:{},site:{ring},pop:{site:{ring}},qty}]});
+    assert.equal(notice(track,'BRING',8).xp,1080);
+    assert.equal(notice(track,'DRIVE',8).xp,1200);
+    for (const [qty,ring,xp] of [[1,1,1200],[2,1,1380],[1,2,1380],[2,2,1380]]) {
+        assert.equal(notice(track,'DEFEAT',8,qty,ring).xp,xp);
+    }
+    for (const block of ['DRIVE','BRING','DEFEAT','TARGET','CLEAR','SUPPLY']) {
+        for (const level of [1,5,6,14,15,29,30]) {
+            const current = notice(track,block,level,2,2), prior = notice(full,block,level,2,2);
+            assert.equal(current.pay_gold,prior.pay_gold);
+            if (level>=15 || !['DRIVE','BRING','DEFEAT'].includes(block)) assert.deepEqual(current,prior);
+            if (block==='DEFEAT' && level<15) assert.equal(current.xp, level<6 ? prior.xp : Math.round(prior.xp*115/100));
+        }
+    }
+});

@@ -57,10 +57,15 @@ const inRank = (content, rank, level) => { const [lo, hi] = content.rules.guild.
 // Percentages of published gold, Quest XP, then gold percentage points per travel ring.
 // Different field duties: capture needs a living return, driving animals out must hold to a deadline.
 // The later schedules leave more of E progression to actual combat and repeated use of skills.
+const trail = {
+    F: { capture: [72,100,4], drive: [68,85,6], hunt: [100,100,3], clear: [110,100], target: [115,100] },
+    E: { capture: [52,60,4], drive: [62,73,4], hunt: [86,80,3], clear: [110,95], target: [115,100] },
+};
 const guildRates = {
-    trail: {
-        F: { capture: [72,100,4], drive: [68,85,6], hunt: [100,100,3], clear: [110,100], target: [115,100] },
-        E: { capture: [52,60,4], drive: [62,73,4], hunt: [86,80,3], clear: [110,95], target: [115,100] },
+    trail,
+    track: {
+        F: { ...trail.F, capture: [72,90,4], drive: [68,100,6], huntBonus: 15 },
+        E: trail.E,
     },
     guild: {
         F: { capture: [68,90,6], drive: [78,100,4], hunt: [95,100,5], clear: [120,100], target: [110,100] },
@@ -68,7 +73,7 @@ const guildRates = {
     },
 };
 
-function noticeRates(rates, parts) {
+function noticeRates(rates, parts, level) {
     // One schedule per obligation. Never stack unrelated components of a composite.
     if (parts.some(p => p.block === 'CLEAR')) return rates.clear;
     if (parts.some(p => p.block === 'TARGET')) return rates.target;
@@ -81,7 +86,11 @@ function noticeRates(rates, parts) {
     const ring = Math.min(4, Math.max(0, (p.pop?.site || p.site)?.ring ?? 0));
     const extra = kind === 'hunt' ? Math.min(3, (p.qty || 1) - 1) : 0;
     const pack = kind === 'hunt' && p.pop?.group?.[0] > 1;
-    return [gold + travel * ring + extra * 5 + (pack ? 20 : 0), xp + (pack ? 10 : 0)];
+    // A group obligation or an outlying dangerous hunt earns one premium, agreed at posting.
+    // The F-only schedule leaves the easy starter hunts and the E pack premium unchanged.
+    const risk = kind === 'hunt' && level >= 6 && (extra > 0 || pack || ring >= 2);
+    const bonus = Math.max(pack ? 10 : 0, risk ? rates.huntBonus ?? 0 : 0);
+    return [gold + travel * ring + extra * 5 + (pack ? 20 : 0), xp + bonus];
 }
 
 /**
@@ -101,7 +110,7 @@ export function contractReward(content, { level, qtype = 'standard', scope = 0.5
     const pay = content.rules.fe?.board?.pay;
     const rates = level <= 29 && guildRates[pay]?.[level < 15 ? 'F' : 'E'];
     if (rates) {
-        const [goldPct, xpPct] = noticeRates(rates, parts) || [100, 100];
+        const [goldPct, xpPct] = noticeRates(rates, parts, level) || [100, 100];
         return { pay_gold: Math.round(base * goldPct / 500) * 5, xp: Math.round(xp * xpPct / 100) };
     }
     if (content.rules.fe?.economy?.reward && level <= 29) {
@@ -499,7 +508,16 @@ export function planBoard(s, content, need, families) {
     // 3. one contract without a fight where the pool has one, unless a notice still hanging is one (AP-06)
     const calm = (q) => !(q.parts || q.objectives || []).some((p) => blockOf(p.block)?.combat);
     if (chosen.length < want && !hanging.some((q) => q.objectives?.length && calm(q))) {
-        const jobs = pool.filter((o) => calm(o) && free(o));
+        let jobs = pool.filter((o) => calm(o) && free(o));
+        // A live catch already fulfils the non-combat seat. Use the nearest available
+        // travel ring, then the normal weighted draw. Keep the calm fallback when none fit.
+        if (content.rules.fe?.board?.entry === 3 && chosen.some(o => o.start)) {
+            const catches = jobs.filter(o => o.family === 'capture' && o.level <= 4);
+            if (catches.length) {
+                const nearest = Math.min(...catches.map(o => o.parts[0].site.ring));
+                jobs = catches.filter(o => o.parts[0].site.ring === nearest);
+            }
+        }
         if (jobs.length) chosen.push({ ...draw(jobs, z('calm')), calm: true });
     }
     // Optional live catch or drive beside the introductory hunt. Respect the calm and Dungeon seats.

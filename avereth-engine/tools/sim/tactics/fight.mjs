@@ -77,7 +77,13 @@ export function fight(real, situation, { path = 'play', policy = null, behaviour
   const minute0 = adv.minute;
   const tag = situation.tag || `f${adv.counters.fight || 0}`;
   adv.count('fight');
-  const { ids, notes, returned } = spawn(adv, { ...situation, tag });
+  // A Living Dungeon already materialised its encounter through the world's own slot.
+  // Never run spawn() again here or substitute a fresh creature for an existing one.
+  const existing = situation.existing;
+  if (existing && (path !== 'play' || !existing.length || new Set(existing).size !== existing.length ||
+      existing.some(id => !adv.s.scene.present.includes(id) || !adv.s.entities[id]?.slot || !adv.s.entities[id].profile)))
+    throw Error('A dungeon encounter needs its visible, profiled slot occupants.');
+  const { ids, notes, returned } = existing ? { ids: existing, notes: [], returned: [] } : spawn(adv, { ...situation, tag });
   const before = res(adv.pc), dv = deriveCharacter(adv.pc, c), level0 = adv.pc.level;
   const decide = policy || policyOf(adv.profile, { seed: seedOf(adv.seed, tag) });
   const sess = path === 'play' ? playSession(adv, ids, { info }) : coreSession(adv.s, c, ids, { info });

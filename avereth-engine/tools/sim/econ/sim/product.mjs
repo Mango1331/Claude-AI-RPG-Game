@@ -3,7 +3,7 @@
 // worktree's avereth-engine/ and can be pointed elsewhere with AVERETH_ENGINE (e.g. another A0 checkout).
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ENGINE_ROOT = process.env.AVERETH_ENGINE || path.resolve(HERE, '../../../..');
@@ -11,7 +11,7 @@ export const RANKS = ['F', 'E', 'D', 'C', 'B', 'A', 'S'];
 export const QUALITIES = ['crude', 'common', 'fine', 'superior', 'exceptional'];
 
 export async function loadProduct(root = ENGINE_ROOT) {
-    const imp = (p) => import(path.join(root, p));
+    const imp = (p) => import(pathToFileURL(path.join(root, p)));
     const { loadContentPack } = await imp('src/content.js');
     const items = await imp('src/v4/items.js');
     const prog = await imp('src/progression.js');

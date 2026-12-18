@@ -87,15 +87,15 @@ export async function runJob(config, cases, variants, job) {
 }
 
 /** Run a config: returns {rows, summary, meta}; with out writes results.jsonl, summary.json, meta.json, perf.json. */
-export async function run(config, { out = null, workers = config.workers ?? 0, log = () => {} } = {}) {
+export async function run(config, { out = null, workers = config.workers ?? 0, log = () => {}, onRow = null } = {}) {
   const t0 = performance.now();
   const { cases, variants, jobs } = jobsOf(config);
   const task = await loadTask(config.task);
   checkCases(config.task, task, cases);
   let rows;
   const n = Math.min(workers === 'auto' ? os.availableParallelism() : workers, jobs.length);
-  if (n > 1) rows = await inWorkers(config, jobs, n, log);
-  else { rows = []; for (const [i, j] of jobs.entries()) { rows.push(await runJob(config, cases, variants, j)); if ((i + 1) % 50 === 0) log(`${i + 1}/${jobs.length}`); } }
+  if (n > 1) rows = await inWorkers(config, jobs, n, log, onRow);
+  else { rows = []; for (const [i, j] of jobs.entries()) { rows.push(await runJob(config, cases, variants, j)); onRow?.(rows[i]); if ((i + 1) % 50 === 0) log(`${i + 1}/${jobs.length}`); } }
   const engines = await Promise.all(variants.map((v) => loadEngine(v)));
   const meta = { ...metaBlock({ schema: SCHEMAS.result, engine: engines[0], task: config.task, config }), variants: engines.map((e) => metaBlock({ schema: SCHEMAS.result, engine: e, task: config.task }).variant), cases: cases.length, reps: config.reps ?? 1 };
   // valid and failed rows openly (ASL-06): a series with failed rows is incomplete, its comparisons are not passed
@@ -127,7 +127,7 @@ function generic(rows) {
   return { rows: rows.length, status: by };
 }
 
-async function inWorkers(config, jobs, n, log) {
+async function inWorkers(config, jobs, n, log, onRow) {
   const file = fileURLToPath(new URL('./worker.mjs', import.meta.url));
   const parts = Array.from({ length: n }, () => []);
   jobs.forEach((j, i) => parts[i % n].push({ ...j, i }));
@@ -135,7 +135,12 @@ async function inWorkers(config, jobs, n, log) {
   let done = 0;
   await Promise.all(parts.map((part) => new Promise((resolve, reject) => {
     const w = new Worker(file, { workerData: { config, jobs: part } });
-    w.on('message', (m) => { if (m.row) { results[m.i] = m.row; if (++done % 50 === 0) log(`${done}/${jobs.length}`); } });
+    w.on('message', (m) => {
+      if (!m.row) return;
+      results[m.i] = m.row;
+      try { onRow?.(m.row); } catch (e) { reject(e); }
+      if (++done % 50 === 0) log(`${done}/${jobs.length}`);
+    });
     w.on('error', reject);
     w.on('exit', (code) => (code ? reject(Error(`worker exit ${code}`)) : resolve()));
   })));

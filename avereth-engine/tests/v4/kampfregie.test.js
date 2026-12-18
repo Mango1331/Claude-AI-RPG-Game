@@ -39,7 +39,7 @@ function hudRound(chat, { skill = 'mage.flame_lance', text = null, narrate = fal
     const selection = { id: `h${chat.length}`, kind: 'attack', skill, target, approach: true };
     const said = naturalText(selection, s, content);
     const mes = text ?? said;
-    const input = { v: 1, id: `i${chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(chat), text: mes, label: 'Angriff', ...(text == null ? { generated: true } : {}), ...(narrate ? { narrate: true } : {}) };
+    const input = { v: 1, id: `i${chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(chat), text: mes, label: 'Attack', ...(text == null ? { generated: true } : {}), ...(narrate ? { narrate: true } : {}) };
     chat.push({ is_user: true, mes, extra: { avereth_action_input: input } });
     return chat.length - 1;
 }
@@ -78,7 +78,7 @@ test('Kampfregie hybrid: an opening against a speechless boss stays local, books
         'COMBAT START',
         'R1: Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437)',
         'Alaric 224/275 HP · MP 437/472 · STA 100/100 — his side: Ossen 51/155 — foes: Ossuary Lord 272/540',
-        'Every step: the stage, Zugbilanz.',
+        'See the turn summary for each action.',
     ].join('\n'));
     assert.ok(r.hud, 'the HUD follows the local round');
     // the same player-turn events as the told round, then what the turn end a reply would run booked (perception)
@@ -165,8 +165,8 @@ test('Kampfregie: own words always open the story, also in the mechanical mode',
         assert.equal(rec(chat[u]).combat_local, undefined);
     }
     assert.equal(ownWords({ mode: 'hud_roleplay', text: 'a', label: 'b', generated: true }), false);
-    assert.equal(ownWords({ mode: 'hud_roleplay', text: 'Angriff', label: 'Angriff' }), false);
-    assert.equal(ownWords({ mode: 'hud_roleplay', text: 'my words', label: 'Angriff' }), true);
+    assert.equal(ownWords({ mode: 'hud_roleplay', text: 'Attack', label: 'Attack' }), false);
+    assert.equal(ownWords({ mode: 'hud_roleplay', text: 'my words', label: 'Attack' }), true);
     assert.equal(ownWords({ mode: 'hud_free', text: 'a', label: 'b', generated: true }), true);
     assert.equal(ownWords({ mode: 'hud_roleplay', text: 'a', label: 'b', generated: true, narrate: true }), true);
     assert.equal(ownWords(null), true);

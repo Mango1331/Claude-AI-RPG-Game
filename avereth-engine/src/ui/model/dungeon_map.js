@@ -75,6 +75,6 @@ export function mapLines(m) {
     if (!m) return [];
     const levels = new Map();
     for (const n of m.nodes) { const k = n.level ?? -1; levels.set(k, [...(levels.get(k) || []), n]); }
-    return [...levels.entries()].sort((a, b) => a[0] - b[0]).map(([k, ns]) => `${k === 0 ? 'Eingang' : k < 0 ? 'Ebene unbekannt' : `Ebene ${k}`}: ${ns.sort(order).map((n) => `${n.name}${n.here ? ' (hier)' : ''}${n.visited ? '' : ' (gesehen)'}`).join(' · ')}`);
+    return [...levels.entries()].sort((a, b) => a[0] - b[0]).map(([k, ns]) => `${k === 0 ? 'Entrance' : k < 0 ? 'Floor unknown' : `Floor ${k}`}: ${ns.sort(order).map((n) => `${n.name}${n.here ? ' (here)' : ''}${n.visited ? '' : ' (seen)'}`).join(' · ')}`);
 }
 const order = (a, b) => (a.section ?? 999) - (b.section ?? 999) || a.name.localeCompare(b.name);

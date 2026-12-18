@@ -83,18 +83,18 @@ const YIELDING = new Set(['gather', 'search', 'craft']);
 const ROAMING = new Set(['gather', 'search', 'errand']);
 const RESTING = new Set(['rest', 'sleep']);
 // User29 P30 (#54/#74/#84/#118): the player's line of a booked pause (a panel shows it; the narrator keeps `line`)
-const PAUSE_DE = { rest: 'Rast', sleep: 'Schlaf', wait: 'Warten', work: 'Arbeit', train: 'Training', study: 'Studium', craft: 'Handwerk', gather: 'Sammeln', errand: 'Besorgungen' };
-const UNTIL_DE = { done: 'bis es getan ist', noon: 'bis Mittag', evening: 'bis zum Abend', end_of_day: 'bis Tagesende', night: 'bis zur Nacht', dawn: 'bis Tagesanbruch', morning: 'bis zum Morgen' };
-const CAUSE_DE = { danger: 'eine feindliche Gruppe kam heran', obstacle: 'Wetter oder Gelände wandten sich gegen ihn', strange: 'ein unerklärliches Licht oder Geräusch ganz nah', trouble: 'jemand an seinen Sachen oder ein Streit direkt neben ihm' };
-const clockDe = (minute) => { const m = Math.max(0, Math.floor(minute)); return `Tag ${Math.floor(m / 1440) + 1}, ${String(Math.floor((m % 1440) / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
-const recoveredDe = (text) => (/^nothing to recover/.test(text) ? 'nichts zu erholen (HP, MP und STA voll)' : text);
+const PAUSE_LABELS = { rest: 'Rest', sleep: 'Sleep', wait: 'Wait', work: 'Work', train: 'Training', study: 'Study', craft: 'Crafting', gather: 'Gathering', errand: 'Errands' };
+const UNTIL_LABELS = { done: 'until done', noon: 'until noon', evening: 'until evening', end_of_day: 'until end of day', night: 'until night', dawn: 'until dawn', morning: 'until morning' };
+const CAUSE_LABELS = { danger: 'a hostile group approached', obstacle: 'weather or terrain turned against him', strange: 'a strange light or sound nearby', trouble: 'someone touched his gear or started a dispute nearby' };
+const pauseClock = (minute) => { const m = Math.max(0, Math.floor(minute)); return `Day ${Math.floor(m / 1440) + 1}, ${String(Math.floor((m % 1440) / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+const recoveryText = (text) => (/^nothing to recover/.test(text) ? 'already at full HP, MP and STA' : text);
 function pauseDisplay(s, c, { booked, planned, cut, rec, companions }) {
-    const what = `${PAUSE_DE[c.kind] || c.kind}${c.what ? ` (${String(c.what).slice(0, 60)})` : ''}`;
-    const span = cut && !cut.at_end ? `unterbrochen nach ${booked} von ${planned} Minuten` : c.until && UNTIL_DE[c.until] ? `${UNTIL_DE[c.until]} (${booked} Minuten)` : `${booked} Minuten`;
-    const parts = [`${what} ${span}`, `jetzt ${clockDe(s.clock.minute)}`];
-    if (rec) parts.push(`erholt: ${recoveredDe(rec)}`);
-    for (const m of companions) parts.push(`${m.name}: ${recoveredDe(m.text)}`);
-    if (cut) parts.push(`${cut.at_end ? 'am Ende gestört' : 'Grund'}: ${CAUSE_DE[cut.cause] || 'siehe Erzählung'}`);
+    const what = `${PAUSE_LABELS[c.kind] || c.kind}${c.what ? ` (${String(c.what).slice(0, 60)})` : ''}`;
+    const span = cut && !cut.at_end ? `interrupted after ${booked} of ${planned} minutes` : c.until && UNTIL_LABELS[c.until] ? `${UNTIL_LABELS[c.until]} (${booked} minutes)` : `${booked} minutes`;
+    const parts = [`${what} ${span}`, `now ${pauseClock(s.clock.minute)}`];
+    if (rec) parts.push(`recovered ${recoveryText(rec)}`);
+    for (const m of companions) parts.push(`${m.name}: ${recoveryText(m.text)}`);
+    if (cut) parts.push(`${cut.at_end ? 'interrupted at the end' : 'Reason'}: ${CAUSE_LABELS[cut.cause] || 'see story'}`);
     return parts.join(' · ');
 }
 const PAUSE_KINDS = new Set(['rest', 'sleep', 'wait']); // PULSE: the pauses of a turn's window (src/v4/pulse.js)
@@ -2785,14 +2785,14 @@ function sceneSprintStep(s, content, c, ctx, emit) {
     const r = sceneSprint(s, { dir: c.dir, target: typeof c.target === 'string' ? c.target : null });
     if (r.none) {
         // the player's note (engine lines): why nothing was booked
-        ctx.engineLines?.push(r.none.startsWith('no tactical target') ? 'SPRINT — Kein taktisches Ziel: Laufen wird erzählt, nichts gebucht' : `SPRINT — nicht gebucht: ${r.none}`);
+        ctx.engineLines?.push(r.none.startsWith('no tactical target') ? 'SPRINT — No tactical target. Narration only' : `SPRINT — skipped ${r.none}`);
         return { status: 'resolved', line: `SPRINT — not booked: ${r.none}; tell him running as it happens, and put no one nearer or farther for it.` };
     }
     for (const x of r.moved) emit({ t: 'scene.position', d: { id: x.id, band: x.to, cover: 'none' } });
     for (const id of r.aware) emit({ t: 'scene.awareness', d: { id, level: 'aware' } });
     const label = (id) => sceneHandle(s, content, id);
     const now = r.moved.map((x) => `${label(x.id)} ${x.from} → ${x.to}`).join(' · ');
-    ctx.engineLines?.push(`SPRINT — ${now}${r.note === 'one step already reaches' ? ' (Ein Schritt reicht bereits)' : r.note ? ' (nur ein Schritt zurück möglich: LONG)' : ''}`);
+    ctx.engineLines?.push(`SPRINT — ${now}${r.note === 'one step already reaches' ? ' (one step is enough)' : r.note ? ' (only one step back possible)' : ''}`);
     return { status: 'resolved',
         line: `SPRINT — resolved: he runs ${c.dir === 'away' ? 'back' : 'in'} as fast as he can, his whole action (no attack with it): ${r.moved.map((x) => `${label(x.id)} now ${x.to}`).join(', ')}${r.note ? ` (${r.note})` : ''}. It is not quiet: ${r.aware.length ? `${r.aware.map(label).join(', ')} ${r.aware.length > 1 ? 'are' : 'is'} aware of him now` : 'whoever he runs at sees him come'}. Tell the run and how they answer it; put no one nearer or farther than this.` };
 }

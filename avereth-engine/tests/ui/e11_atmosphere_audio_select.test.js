@@ -155,8 +155,8 @@ test('T5/T6 titles: the fight\'s title stable per fight; the start title per cam
     assert.equal(trackFile(road, both2), 'avereth_music_road_exploration.ogg');
     assert.equal(trackFile(road, both2, (ext) => ext !== 'ogg'), 'avereth_music_road_exploration.wav', 'Safari before 18.4: the original');
     const choice = audioChoice(sitOf(atHour(verge, 10)), FILES, { campaign: 1 });
-    assert.equal(choice.music.label, 'Stadt');
-    assert.equal(choice.ambient.label, 'Siedlung');
+    assert.equal(choice.music.label, 'City');
+    assert.equal(choice.ambient.label, 'Settlement');
     assert.equal(C.tracks[choice.music.track].cat, 'settlement');
 });
 

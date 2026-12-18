@@ -273,7 +273,7 @@ test('ENT-356 (B10): #abandon gives up an active or ready goal: its place is fre
     const pane = (ui = {}) => sheetHtml(sheetModel(g.state(), content), growthModel(g.state(), content), { learnOpen: true, ...ui });
     assert.match(pane(), /data-av-goal-abandon="learn\.2"/);
     // .282 K10 (E7-06): the goal by technique, discipline, Rank, source and LP (until .282: "Lernziel strike")
-    assert.match(pane({ confirm: { kind: 'goal-abandon', id: 'learn.2' } }), /Lernziel Strike \(Martial\) · Rang F · Primer of the Iron Strike · \d+\/100 LP endgültig aufgeben\? Der Fortschritt verfällt, der Platz wird frei\..*data-av-goal-abandon-yes="learn\.2"/s);
+    assert.match(pane({ confirm: { kind: 'goal-abandon', id: 'learn.2' } }), /Learning goal Strike \(Martial\) · Rank F · Primer of the Iron Strike · \d+\/100 LP abandon permanently\? Progress will be lost and the slot freed\..*data-av-goal-abandon-yes="learn\.2"/s);
     // until .280: "Unknown command #abandon", the goal kept its place for good
     await say(g, '#abandon learn.2');
     assert.match(panel(g), new RegExp(`GIVEN UP — learn\\.2: strike \\(Martial\\) from Primer of the Iron Strike at ${strikeLp}/100 LP\\. Its place among his 3 learning goals is free`));
@@ -340,7 +340,7 @@ test('ENT-357 (B12): no Stat Point distribution in a running or beginning fight,
     assert.ok((outcomeOf(g)?.plan_notes || []).some((x) => /#assign <STAT> <n>, and only once the fight is over \(not during it\).*Free Stat Points: 5/.test(x)), JSON.stringify(outcomeOf(g)?.plan_notes));
     assert.deepEqual([sheet(g).stats, sheet(g).free_points], [stats, 5]);
     // the Charakter pane says the same (the HUD has no distribution of its own: the command is typed)
-    assert.match(sheetHtml(sheetModel(g.state(), content), growthModel(g.state(), content)), /5 freie Attributpunkte – nach dem Kampf verteilen mit #assign/);
+    assert.match(sheetHtml(sheetModel(g.state(), content), growthModel(g.state(), content)), /5 free points\. Assign after combat with #assign/);
     // a fight that is about to begin (a commitment the reply reported) is a fight too
     const pending = structuredClone(g.state());
     pending.encounter = null;

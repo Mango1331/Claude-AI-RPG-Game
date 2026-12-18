@@ -50,7 +50,7 @@ test('B7: a double-click on a tab opens its pane; nothing in the pane is hit by 
     // a disclosure or a tab that came under the pointer only shows something: it opens (no send, no booking, no draft)
     const d = clickGuard();
     d(click('SUMMARY:Ossen · follow', { toggle: true }));
-    assert.equal(d(click('SUMMARY:Taktik anfragen', { t: 120, toggle: true })), true, 'the pane grew upwards: "Taktik anfragen" opens');
+    assert.equal(d(click('SUMMARY:Request tactics', { t: 120, toggle: true })), true, 'the pane grew upwards: "Request tactics" opens');
     assert.equal(d(click('data-party-action=wait|data-ref=npc.ossen', { t: 200 })), false, 'an action there does not act');
 });
 
@@ -74,7 +74,7 @@ test('controlKey: the identity of a control across redraws', () => {
     assert.equal(controlKey(el({ 'data-av-abandon': 'q1', class: 'x' })), 'data-av-abandon=q1');
     assert.equal(controlKey(el({ 'data-party-action': 'remove', 'data-ref': 'npc.a' })), 'data-party-action=remove|data-ref=npc.a');
     assert.notEqual(controlKey(el({ 'data-party-action': 'remove', 'data-ref': 'npc.a' })), controlKey(el({ 'data-party-action': 'remove', 'data-ref': 'npc.b' })));
-    assert.equal(controlKey(el({}, 'SUMMARY', ' Mehr (3) ')), 'SUMMARY:Mehr (3)');
+    assert.equal(controlKey(el({}, 'SUMMARY', ' More (3) ')), 'SUMMARY:More (3)');
 });
 
 test('B5: the keys the area handles go no further; Escape and other keys reach SillyTavern', () => {
@@ -120,26 +120,26 @@ test('B7 (D3): dismissing a companion and disbanding the party ask again in the 
         installPartyPanel(box, { state: () => s, content: () => content, revision: () => 'r1', blocked: () => '', send: (t) => sent.push(t), tell: () => {} }).open();
         const buttons = () => [...box.all()].filter((n) => n.tagName === 'BUTTON');
         const find = (re) => buttons().find((b) => re.test(b.textContent));
-        const remove = find(/^Entfernen · /), disband = find(/^Party auflösen$/);
+        const remove = find(/^Remove · /), disband = find(/^Disband party$/);
         assert.ok(remove && disband, 'both are offered with companions here');
         remove.onclick();
         const row = remove.nextElementSibling;
         assert.equal(row?.dataset.partyAsk, 'remove');
-        assert.match(row.textContent, /wirklich aus der Party entlassen\? Ob sie wieder mitkommt, entscheidet sie selbst\./);
-        assert.equal(focusedEl?.textContent, 'Abbrechen', 'the safe choice has the focus');
+        assert.match(row.textContent, /from the party\? They decide whether to rejoin\./);
+        assert.equal(focusedEl?.textContent, 'Cancel', 'the safe choice has the focus');
         assert.deepEqual(sent, [], 'asking sends nothing');
-        find(/^Abbrechen$/).onclick();
+        find(/^Cancel$/).onclick();
         assert.equal(remove.nextElementSibling?.dataset?.partyAsk, undefined, 'cancelled: the row is gone');
         disband.onclick();
         assert.equal(disband.nextElementSibling?.dataset.partyAsk, 'disband');
         assert.deepEqual(sent, []);
-        find(/^Ja, auflösen$/).onclick();
+        find(/^Yes, disband$/).onclick();
         assert.deepEqual(sent, ['#party disband']);
         remove.onclick();
-        find(/^Ja, entlassen$/).onclick();
+        find(/^Yes, dismiss$/).onclick();
         assert.deepEqual(sent, ['#party disband', `#party remove ${remove.dataset.ref}`]);
         // everything else sends at once as before (no new dialog): waiting here, coming along, an invitation
-        const wait = find(/^(Hier warten|Mitkommen) · /);
+        const wait = find(/^(Wait here|Follow) · /);
         if (wait) { wait.onclick(); assert.match(sent.at(-1), /^#party (wait|follow) /); }
     } finally { globalThis.document = prior; }
 });

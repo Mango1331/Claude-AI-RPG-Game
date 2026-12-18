@@ -63,7 +63,7 @@ test('M19 · Ein Zug mit Sprint, Feuerspeer, tödlichem Treffer und Ergebnis tro
     assert.equal(hit.damage,39);
     assert.equal(hit.before,23);
     assert.equal(hit.after,0);
-    assert.match(hit.text,/39 Schaden · HP 23 → 0 · tot/);
+    assert.match(hit.text,/39 Damage · HP 23 → 0 · tot/);
     assert.ok(score[2].duration-score[2].contact>1400);
     assert.deepEqual(api,clone);
     assert.deepEqual(combatResult(api),result);
@@ -134,7 +134,7 @@ test('Besiegt, tot und kampflos beendet bleiben verschieden',()=>{
     const [hit]=battleScore(combatResult(api))[2].hits;
     assert.equal(hit.defeated,true);
     assert.equal(hit.dead,false);
-    assert.match(hit.text,/besiegt$/);
+    assert.match(hit.text,/defeated$/);
     const peace=receipt({pc:player(),other:enemy(70)},{pc:0,other:1},[],{ended:{reason:'negotiated'}});
     assert.equal(battleScore(combatResult(peace)).at(-1).pose,'idle');
 });
@@ -147,7 +147,7 @@ test('Mehrfachangriff · Teiltreffer gegen dasselbe Ziel behalten ihre HP-Stufen
     const steps=battleScore(combatResult(api)).filter(b=>b.e.kind==='attack');
     assert.deepEqual(steps.map(b=>b.hits[0].after),[18,12]);
     assert.equal(steps.filter(b=>b.e.cost).length,1);
-    assert.match(steps[0].hits[0].text,/9 Schaden · 5 absorbiert · HP 22 → 18/);
+    assert.match(steps[0].hits[0].text,/9 Damage · 5 absorbed · HP 22 → 18/);
 });
 
 test('Abräumen vor dem nächsten Frame verwirft den Übergang zu den Belohnungen',async()=>{

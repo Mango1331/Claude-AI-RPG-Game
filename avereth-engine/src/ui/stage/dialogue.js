@@ -5,10 +5,10 @@ import {cameo} from './cameo.js';
 export function dialogue(field){
     const box=document.createElement('aside');
     box.className='avs-voice';box.hidden=true;
-    box.setAttribute('aria-label','Bestätigung');
+    box.setAttribute('aria-label','Confirmation');
     box.innerHTML=`<canvas width="300" height="300" aria-hidden="true"></canvas>
       <div><strong></strong><p lang="en"></p></div>
-      <button type="button" aria-label="Bestätigung ausblenden" title="Ausblenden">×</button>`;
+      <button type="button" aria-label="Hide confirmation" title="Hide">×</button>`;
     field.append(box);
     const name=box.querySelector('strong'),words=box.querySelector('p'),canvas=box.querySelector('canvas');
     let frame;

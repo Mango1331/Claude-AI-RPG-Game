@@ -53,7 +53,7 @@ test('A receipt bridges the native stop → save → world-job gap only for this
     for(const mode of ['complete','error','swipe','replace','partial','edit','skip']){
         const {screen:s,chat,commit,api,sequence,close}=setup();
         s.start(chat,1);commit();s.update(api,'N');
-        const reply={mes:'Erzählung',swipe_id:0};
+        const reply={mes:'Narration',swipe_id:0};
         chat.push(reply);
         const leave=s.accept(chat,2);
         s.update(api,null);

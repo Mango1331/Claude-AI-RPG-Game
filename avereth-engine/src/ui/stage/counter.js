@@ -9,9 +9,9 @@ import { rig, playRig } from './rig.js';
 import { portrait, propType } from './portraits.js';
 import { fitting } from './counter-fit.js';
 
-const titles = {smith:'Waffenschmiede', armor:'Rüstkammer', herbs:'Alchemie', arcane:'Arkanes Atelier',
-    loot:'Monsterbeute', goods:'Reisebedarf', shop:'Warenhandel'};
-const grade = {common:'Gewöhnlich', fine:'Fein', superior:'Hochwertig', exceptional:'Meisterlich', crude:'Grob'};
+const titles = {smith:'Weaponsmith', armor:'Armory', herbs:'Alchemy', arcane:'Arcane workshop',
+    loot:'Monster loot', goods:'Travel supplies', shop:'Trading post'};
+const grade = {common:'Common', fine:'Fine', superior:'High quality', exceptional:'Masterwork', crude:'Rough'};
 const number = v => v == null ? '–' : v.toLocaleString('de-DE');
 function engraving(l) {
     const p = l.profile;
@@ -47,7 +47,7 @@ export function counterRows(s, offers) {
     }));
 }
 export const unlimited = r => !Number.isSafeInteger(r.max) || r.max >= Number.MAX_SAFE_INTEGER;
-export const stock = (r, where) => unlimited(r) ? 'vorrätig' : r.max + where;
+export const stock = (r, where) => unlimited(r) ? 'in stock' : r.max + where;
 
 // Only the order lives in this view. The host owns the turn, funds and stock.
 export function mountCounter(api, stamp, page, party, offers, pick) {
@@ -90,14 +90,14 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
     const search = el('input');
     if(remembered?.signature===signature) search.value=remembered.search;
     search.type = 'search';
-    search.placeholder = 'Ware, Rang, Qualität …';
-    search.setAttribute('aria-label','Ware suchen');
+    search.placeholder = 'Item, rank, quality…';
+    search.setAttribute('aria-label','Search goods');
     search.addEventListener('input', draw);
-    const filter = button('Bezahlbar',() => { affordable = !affordable; draw(); });
-    const layout = button('Liste',() => { compact = !compact; draw(); });
+    const filter = button('Affordable',() => { affordable = !affordable; draw(); });
+    const layout = button('List',() => { compact = !compact; draw(); });
     tools.append(search,filter,layout);
-    const talk = button('Gespräch',() => {
-        if (stamp !== trade.revision()) return api.notify('Die Szene hat sich geändert.');
+    const talk = button('Conversation',() => {
+        if (stamp !== trade.revision()) return api.notify('Scene changed.');
         if (trade.draftText(chosen ? 'I ask ' + who + ' about ' + chosen.line.what + '.' : 'I talk to ' + who + '.')) api.close();
     });
     function switchSide(next) {
@@ -112,17 +112,17 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
         cart.clear();
         draw();
     }
-    const buy = button('Kaufen',() => switchSide(false)), sell = button('Verkaufen',() => switchSide(true));
-    if (!all.some(r => r.offer.bid)) sell.textContent = 'Gebot erfragen';
-    if (!all.some(r => !r.offer.bid)) buy.textContent = 'Sortiment erfragen';
+    const buy = button('Buy',() => switchSide(false)), sell = button('Sell',() => switchSide(true));
+    if (!all.some(r => r.offer.bid)) sell.textContent = 'Request a bid';
+    if (!all.some(r => !r.offer.bid)) buy.textContent = 'Ask about stock';
     nav.append(buy,sell,talk);
-    const reset = button('Leeren',() => { cart.clear(); invalid.clear(); review=false; draw(); });
+    const reset = button('Clear',() => { cart.clear(); invalid.clear(); review=false; draw(); });
     const send = button('', e => {
         if (locked || invalid.size || e.detail > 1 || api.blocked) return;
-        if (stamp !== trade.revision()) return api.notify('Die Szene hat sich geändert. Handel erneut öffnen.');
+        if (stamp !== trade.revision()) return api.notify('Scene changed. Reopen trade.');
         const result = order(trade.live());
         if (!result?.ok || !result.routine || JSON.stringify(result.selection) !== JSON.stringify(order(s)?.selection))
-            return api.notify('Bestand oder Preis geändert. Bitte neu auswählen.');
+            return api.notify('Stock or price changed. Select again.');
         locked = true;
         send.disabled = true;
         if (trade.submit({...result,direct:true},stamp,false)) api.close();
@@ -153,19 +153,19 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
         const count=new Set([...cart.keys(),...invalid.keys()]).size;
         tally.disabled=!count;
         tally.setAttribute('aria-pressed',String(review));
-        tally.textContent=review?'‹ Zurück zum Angebot':count?'Warenkorb ansehen · '+count:'Warenkorb leer';
+        tally.textContent=review?'‹ Back to offer':count?'View cart · '+count:'Empty cart';
         tally.title=[...cart].map(([r,n])=>n+' × '+r.line.what).join(' · ');
         money.textContent = gold + ' Gold  →  ' + after + ' Gold';
         money.classList.toggle('ct-down',after < 0);
-        tip.textContent = after < 0 ? 'Es fehlen ' + (-after) + ' Gold.' : draft?.reason || '';
+        tip.textContent = after < 0 ? 'Short by ' + (-after) + ' Gold.' : draft?.reason || '';
         send.disabled = !!api.blocked || !draft?.ok || !draft.routine || locked;
         reset.disabled = !count;
         if(invalid.size){
             const r=invalid.keys().next().value;
-            tip.textContent = r.line.what + ' · ' + (r.step > 1 ? 'Menge in Losen zu ' + r.step : 'Ganze Menge') + (unlimited(r) ? ' wählen.' : ' zwischen 0 und ' + r.max + ' wählen.');
+            tip.textContent = r.line.what + ' · ' + (r.step > 1 ? 'Lots of ' + r.step : 'Full quantity') + (unlimited(r) ? ' to select.' : ' between 0 and ' + r.max + ' to select.');
             send.disabled=true;
         }
-        send.textContent = (sale ? 'Verkaufen' : 'Kaufen') + (total ? ' · ' + total + ' Gold' : '');
+        send.textContent = (sale ? 'Sell' : 'Buy') + (total ? ' · ' + total + ' Gold' : '');
     }
     function inspect(r, wear = false) {
         chosen = r;
@@ -182,7 +182,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
         const head = el('div','ct-focus');
         head.append(el('strong','',l.what));
         if (fit?.preview) {
-            const toggle = button(tried ? 'Zurücksetzen' : 'Anprobieren', () => {
+            const toggle = button(tried ? 'Reset' : 'Try on', () => {
                 inspect(r,!tried);
                 detail.querySelector('button').focus({preventScroll:true});
             });
@@ -194,25 +194,25 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
         if (feature) detail.append(el('p','',feature));
         for (const note of fit?.notes||[]) if (note!==feature) detail.append(el('small','',note));
         if (fit) {
-            detail.append(el('small','',line(tried ? 'Anprobe' : 'Vergleich','Getragen',fit.name)));
-            if (fit.blocked) return detail.append(el('p','ct-down','Rang zu niedrig.'));
+            detail.append(el('small','',line(tried ? 'Try on' : 'Compare','Equipped',fit.name)));
+            if (fit.blocked) return detail.append(el('p','ct-down','Rank too low.'));
             for (const stat of fit.stats) difference(detail,stat);
             if (fit.skills.length) {
-                detail.append(el('small','ct-caption','Erlernt · Rohkraft je Treffer'));
+                detail.append(el('small','ct-caption','Learned · base power per hit'));
                 for (const change of fit.skills) difference(detail,change);
-            } else detail.append(el('small','','Keine Änderung der Rohkraft erlernter Angriffe.'));
+            } else detail.append(el('small','','No change to the base power of learned attacks.'));
         } else if (p?.kind === 'restore') {
-            detail.append(el('p','',line('Bei Verwendung','+' + p.amount + ' ' + p.resource.toUpperCase(),p.uses + ' Anwendung')));
+            detail.append(el('p','',line('On use','+' + p.amount + ' ' + p.resource.toUpperCase(),p.uses + ' Use')));
         } else if (p?.kind === 'skill_source') {
-            detail.append(el('p','',line(p.title, p.rank, p.fn)),el('small','','Erwerb ohne Lernerfolg · separat verwenden'));
+            detail.append(el('p','',line(p.title, p.rank, p.fn)),el('small','','Purchase only · use separately to learn'));
         } else if (l.kind === 'service') {
-            const info = {lodging:'Unterkunft bezahlen · Rast separat',meal:'Mahlzeit bezahlen · Verzehr separat',
-                healing:'Sofortige Behandlung · bis zu ' + content.rules.recovery.treatment_pct + ' % der maximalen HP',
-                training:'Unterricht bezahlen · Lernen separat'};
+            const info = {lodging:'Pay for lodging · rest separately',meal:'Pay for meal · eat separately',
+                healing:'Immediate treatment · up to ' + content.rules.recovery.treatment_pct + ' % of max HP',
+                training:'Pay for lessons · study separately'};
             detail.append(el('p','',info[l.service]));
-        } else detail.append(el('p','',line(stock(r, sale ? ' im Gepäck' : ' verfügbar'), r.step > 1 ? r.tag : r.price + ' Gold je Stück')));
+        } else detail.append(el('p','',line(stock(r, sale ? ' in pack' : ' available'), r.step > 1 ? r.tag : r.price + ' gold each')));
         if (r.offer.stock === 'counter' && sale) detail.append(el('small','ct-caption',
-            ((s.objects[l.object]?.kind === 'resource' && (s.objects[l.object]?.material || s.objects[l.object]?.source?.how === 'loot')) ? '¾ Richtwert · gerundet' : '½ Richtwert · abgerundet') + ' · Kaufpreis als Obergrenze'));
+            ((s.objects[l.object]?.kind === 'resource' && (s.objects[l.object]?.material || s.objects[l.object]?.source?.how === 'loot')) ? '¾ market price · rounded' : '½ market price · rounded down') + ' · capped at purchase price'));
     }
     function draw() {
         buy.setAttribute('aria-pressed',String(!sale));
@@ -220,7 +220,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
         filter.hidden = sale || review;
         search.hidden=review;
         filter.setAttribute('aria-pressed',String(affordable));
-        layout.textContent = compact ? 'Regal' : 'Liste';
+        layout.textContent = compact ? 'Regal' : 'List';
         goods.classList.toggle('ct-list',compact);
         goods.replaceChildren();
         controls.clear();
@@ -229,7 +229,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             if(review)return cart.has(r)||invalid.has(r);
             if(!!r.offer.bid!==sale || (affordable && r.price>gold))return false;
             const p=r.line.profile || s.objects[r.line.object]?.profile || {};
-            return line(r.line.what,gearFeature(p),p.rank && 'Rang '+p.rank,grade[p.quality]).toLocaleLowerCase('de').includes(needle);
+            return line(r.line.what,gearFeature(p),p.rank && 'Rank '+p.rank,grade[p.quality]).toLocaleLowerCase('de').includes(needle);
         });
         for (const r of matches) {
             const {line:l, max, price, step} = r;
@@ -241,7 +241,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             const desc = el('span','ct-desc');
             const p = l.profile || s.objects[l.object]?.profile || s.objects[l.object] || {};
             card.dataset.grade = p.quality || '';
-            desc.append(el('strong','',l.what),el('small','',line(p.rank && 'Rang '+p.rank,grade[p.quality],p.effects?.[0]?.name,stock(r,' verfügbar'))));
+            desc.append(el('strong','',l.what),el('small','',line(p.rank && 'Rank '+p.rank,grade[p.quality],p.effects?.[0]?.name,stock(r,' available'))));
             const cost=el('b',price > gold && !sale ? 'ct-down' : '',r.tag);
             view.append(symbol,desc,cost);
             const qty = el('div','ct-qty');
@@ -269,7 +269,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             input.min = 0;
             if (!endless) input.max = max;
             input.step = step;
-            input.setAttribute('aria-label','Menge ' + l.what);
+            input.setAttribute('aria-label','Quantity ' + l.what);
             input.addEventListener('input',() => {
                 const empty = !input.value;
                 set(input.validity.badInput || (empty && review) ? NaN : +input.value);
@@ -277,9 +277,9 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             });
             input.addEventListener('blur',() => updateInput());
             const plus = button('+',() => set((cart.get(r)||0)+step));
-            const take = button(max === 1 ? 'Einlegen' : 'Alle',() => set(cart.get(r) === max ? 0 : max));
-            minus.setAttribute('aria-label','Weniger ' + l.what);
-            plus.setAttribute('aria-label','Mehr ' + l.what);
+            const take = button(max === 1 ? 'Add' : 'All',() => set(cart.get(r) === max ? 0 : max));
+            minus.setAttribute('aria-label','Less ' + l.what);
+            plus.setAttribute('aria-label','More ' + l.what);
             if (max > 1) qty.append(minus,input,plus);
             if (!endless) qty.append(take);
             const updateInput = () => {
@@ -293,13 +293,13 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
                 updateInput();
                 minus.disabled = !n;
                 plus.disabled = n + step > max;
-                take.textContent = n === max ? 'Entfernen' : max === 1 ? 'Einlegen' : 'Alle';
+                take.textContent = n === max ? 'Remove' : max === 1 ? 'Add' : 'All';
                 take.setAttribute('aria-label',take.textContent + ' ' + l.what);
             });
             card.append(view,qty);
             goods.append(card);
         }
-        if (!matches.length) goods.append(el('p','','Keine passenden Waren.'));
+        if (!matches.length) goods.append(el('p','','No matching goods.'));
         if (!matches.includes(chosen) || !detail.childElementCount) inspect(matches.includes(chosen)?chosen:matches[0]);
         update();
     }
@@ -307,7 +307,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
     let timer;
     const receipt = api.memory?.lastTrade;
     if (receipt?.party === party) {
-        const note = el('div','ct-receipt', (receipt.direction === 'sell' ? 'Verkauft  +' : 'Gekauft  −') + receipt.total_gold + ' Gold');
+        const note = el('div','ct-receipt', (receipt.direction === 'sell' ? 'Sold  +' : 'Bought  −') + receipt.total_gold + ' Gold');
         note.setAttribute('role','status');
         stage.append(note);
         if (api.motion === 'full' && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {

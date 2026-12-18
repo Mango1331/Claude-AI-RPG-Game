@@ -45,7 +45,7 @@ test('Handel 1.8: a free payment the payee refuses in the reply closes its card 
     assert.deepEqual(cards(g), [], 'no open card: no executable payment button');
     const r = rec(g.chat.at(-1));
     assert.ok((r.events || []).some((e) => e.t === 'decision.closed' && e.d.id === card.id && e.d.status === 'refused'));
-    assert.ok((r.system || []).some((l) => /^ZAHLUNG ABGELEHNT — Odo nimmt 5 Gold \(the errand\) nicht an\. Die Karte ist geschlossen/.test(l)), JSON.stringify(r.system));
+    assert.ok((r.system || []).some((l) => /^PAYMENT DECLINED — Odo declined 5 Gold \(the errand\)\. Offer closed/.test(l)), JSON.stringify(r.system));
     assert.equal(coin(g), before);
     const paid = await say(g, `#pay ${card.id}`);
     assert.match(paid.panels.join('\n'), /NOT PAID — there is no open payment card/);

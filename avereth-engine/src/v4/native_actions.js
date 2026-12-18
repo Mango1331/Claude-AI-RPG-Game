@@ -138,7 +138,7 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
         // an ordinary restorative or food only; a tool, a stone, a manual or an attack item is a turn of its own
         const a = objectQty(arg), o = a && tradeObject(state, content, a.ref);
         if (!o || o.holder?.entity !== 'pc' || !heldUnits(state, o.id)) return panel('Use #use <inventory id> for a healing item or food he carries.');
-        if (!restoreOf(content, o) && useOf(content, o) !== 'food') return panel(`#use is for healing items and food. ${o.name} is used in a turn of its own (the inventory's "Benutzen" or free text).`);
+        if (!restoreOf(content, o) && useOf(content, o) !== 'food') return panel(`#use is for healing items and food. ${o.name} is used in a turn of its own (the inventory's "Use" or free text).`);
         action = {type:'use',object:o.id,qty:1};
     } else {
         // E6 (action catalog §3.3): "until dawn" and "until morning" are the planner command's own `until` (the activity
@@ -173,35 +173,35 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
 export function previewOutfit(state, content, changes, expected) {
     const fail = reason => ({ok:false, events:[], reason});
     if (state.mode !== 'story' || state.encounter || state.pending_combat?.length ||
-        state.entities.pc?.status === 'dead' || adminBlocked(state)) return fail('Ausrüstung ist gerade gesperrt.');
-    if (!Array.isArray(changes) || !changes.length || changes.length > 4) return fail('Ungültiger Plan.');
+        state.entities.pc?.status === 'dead' || adminBlocked(state)) return fail('Equipment locked.');
+    if (!Array.isArray(changes) || !changes.length || changes.length > 4) return fail('Invalid plan.');
     const sheet = state.entities.pc.sheet;
     const bag = new Map(carriedObjects(state, content).map(o => [o.id,o]));
     const slots = new Set(), ids = new Set(), steps = [];
     for (const pair of changes) {
-        if (!Array.isArray(pair) || pair.length !== 2) return fail('Ungültiger Eintrag.');
+        if (!Array.isArray(pair) || pair.length !== 2) return fail('Invalid entry.');
         const [slot,id] = pair;
-        if (!['weapon','offhand','armor','clothing'].includes(slot) || slots.has(slot)) return fail('Ungültiger Platz.');
+        if (!['weapon','offhand','armor','clothing'].includes(slot) || slots.has(slot)) return fail('Invalid slot.');
         slots.add(slot);
         if (id === null) {
             const ref = sheet.equipment[slot];
-            if (!ref) return fail('Dieser Platz ist leer.');
+            if (!ref) return fail('Empty slot.');
             steps.push({type:'unequip',slot,object:'item.'+(typeof ref === 'string' ? ref : ref.object || ref.id)});
         } else {
-            if (typeof id !== 'string' || !bag.has(id) || ids.has(id) || !heldUnits(state,id)) return fail('Stück nicht verfügbar.');
+            if (typeof id !== 'string' || !bag.has(id) || ids.has(id) || !heldUnits(state,id)) return fail('Item unavailable.');
             ids.add(id);
             steps.push({type:'equip',slot,object:id});
         }
     }
     const guard = hash32(JSON.stringify([state.turn,sheet.equipment,sheet.level,changes,sheet.passives,sheet.evolution,sheet.hp,sheet.mp,sheet.sta,sheet.skills,sheet.stats,content.gear.equipment_effects.version,
         [...ids].map(id => [bag.get(id),heldUnits(state,id)])]));
-    if (expected !== undefined && expected !== guard) return fail('Bestand geändert. Bitte neu öffnen.');
+    if (expected !== undefined && expected !== guard) return fail('Stock changed. Reopen.');
     const copy = structuredClone(state), events = [], lines = [];
     for (const step of steps) {
         const result = previewOnCopy(copy,content,step,{deferLimits:true});
         const worn = result.events.filter(e => e.t === 'item.equipped');
         if (result.status !== 'resolved' || worn.length !== 1 || worn[0].d.slot !== step.slot)
-            return fail(result.line || 'Wechsel nicht möglich.');
+            return fail(result.line || 'Cannot change equipment.');
         events.push(...result.events);
         lines.push(result.line);
     }
@@ -217,7 +217,7 @@ export function previewOutfit(state, content, changes, expected) {
 function outfitAction(state,content,arg,panel) {
     let order;
     try { order = JSON.parse(decodeURIComponent(arg)); } catch { /* malformed input */ }
-    if (!Array.isArray(order) || order.length !== 2 || typeof order[0] !== 'string') return panel('Ungültiger Ausrüstungsplan.');
+    if (!Array.isArray(order) || order.length !== 2 || typeof order[0] !== 'string') return panel('Invalid equipment plan.');
     const result = previewOutfit(state,content,order[1],order[0]);
     if (!result.ok) return panel(result.reason);
     return {...panel(result.lines.join('\n')),events:result.events,state:result.state};

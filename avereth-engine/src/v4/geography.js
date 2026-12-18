@@ -124,7 +124,7 @@ export function genericAddress(s,n,parent) {
     return ['site','interior'].includes(n.kind) ? only(services) : undefined;
 }
 export const riskWords = [null,'low','guarded','dangerous','severe'];
-export const riskLabels = [null,'gering','erhöht','hoch','sehr hoch'];
+export const riskLabels = [null,'low','elevated','high','very high'];
 // No inference from mere membership in a visited realm or a pin on a map.
 export function knownRisk(p,here=false) {
     const row=atlasPlaces.get(p?.atlas);

@@ -42,7 +42,8 @@ export function plural(name) {
                 : /(?:s|x|z|ch|sh)$/i.test(last) ? `${last}es` : `${last}s`;
     return head + p;
 }
-const article = (t) => (/^[aeiou]/i.test(t) ? 'an' : 'a');
+const article = t => /^[aeiou]/i.test(t) ? 'an' : 'a';
+const titleCase = text => text.replace(/\b[a-z]/g, c => c.toUpperCase());
 /** The Rank of a level of a Dungeon by its classification (living.js levelRank). */
 const levelRank = (c, n) => c?.levels?.[n] || c?.rank || c?.levels?.[1] || { min: 'F', max: 'F' };
 /** The rank letters a Guild rank's quest levels overlap (Novice: F; as guild.js rankFits). */
@@ -219,8 +220,9 @@ function builders(w) {
             const what = n === 1 ? pop.species : plural(pop.species);
             return offer([{ block: 'DEFEAT', keys: [pop.key], pop, qty: n }], {
                 level: pop.levels[0], qtype: n === 1 ? 'minor' : 'standard', scope: max > 1 ? (n - 1) / (max - 1) : 0,
-                frame: { title: cap(`${n === 1 ? article(what) : n} ${what}${pop.landscape ? ` in ${pop.landscape}` : ''}`), client: 'the Guild desk',
-                    why: pop.sign ? `reported near ${pop.site.name}: ${pop.sign}` : `reported near ${pop.site.name}` },
+                frame: { title: `${titleCase(pop.species)} Hunt at ${pop.site.name}`, client: 'Guild patrol',
+                    why: n === 1 ? `Scouts spotted ${article(pop.species)} ${pop.species} near ${pop.site.name}. Hunt it down to keep the trail safe.`
+                        : `Travellers report ${what} near ${pop.site.name}. Defeat ${n} to clear a path through the area.` },
             });
         },
         /** CLEAR: a level of a Dungeon the Guild knows. */
@@ -228,7 +230,7 @@ function builders(w) {
             const ref = clearReference(w.s, w.content, { dungeon: lv.dungeon, floor: lv.floor });
             return offer([{ block: 'CLEAR', keys: levelKeys(lv), lv }], {
                 level: ref?.level ?? 1, qtype: ref?.qtype || 'standard', scope: 1,
-                frame: { title: `Clear ${lv.name}, level ${lv.floor}`, client: 'the Guild desk', why: 'the level is due for clearing' },
+                frame: { title: `Clear ${lv.name}, level ${lv.floor}`, client: 'the Guild desk', why: `A survey team needs safe passage through level ${lv.floor}. Clear the entire floor before they go in.` },
             });
         },
         /** TARGET: the named head of a level (boss or guard): one individual. */
@@ -237,14 +239,14 @@ function builders(w) {
             const name = h.name || `the ${h.role} of ${lv.name}, level ${lv.floor}`;
             return offer([{ block: 'TARGET', keys: [...levelKeys(lv), `target:${lv.dungeon}:${lv.floor}:${h.slot}`], lv }], {
                 level: h.level, qtype: h.role === 'boss' ? 'dangerous' : 'standard', scope: 0.6,
-                frame: { title: cap(name), client: 'the Guild desk', why: `the ${h.role} of ${lv.name}, level ${lv.floor}` },
+                frame: { title: `Bounty on ${name}`, client: 'Guild expedition office', why: `${cap(name)} controls level ${lv.floor} of ${lv.name}. Defeat this ${h.role} to reopen the route.` },
             });
         },
         /** REACH: a landmark. */
         reach(site) {
             return offer([{ block: 'REACH', keys: [siteKey(site)], site }], {
                 level: w.workLevel(site), qtype: 'minor', scope: 0.2,
-                frame: { title: `Word from ${site.name}`, client: 'the Guild desk', why: `someone must go to ${site.name}` },
+                frame: { title: `Scout ${site.name}`, client: 'Guild cartographers', why: `The last survey is out of date. Reach ${site.name} to confirm the route is still open.` },
             });
         },
         /** RECOVER a thing lost at a landmark, with the REACH of the landmark (the partial tier where asked). */
@@ -253,7 +255,7 @@ function builders(w) {
             const lost = { block: 'RECOVER', keys: [`thing:${site.atlas || site.place}:${normText(name)}`], site, thing: { name, desc: thing?.desc || null } };
             return offer([{ block: 'REACH', keys: [siteKey(site)], site, searchOnly: true }, lost], {
                 level: w.workLevel(site), qtype: 'minor', scope: 0.3, partial: partial ? { name: `${site.name} searched`, needs: [0] } : null,
-                frame: { title: cap(`${name} lost at ${site.name}`), client: thing?.client || 'the Guild desk', why: thing?.why || `it was lost at ${site.name}` },
+                frame: { title: 'Recover ' + name, client: thing?.client || 'the Guild desk', why: thing?.why ? `Lost near ${site.name}: ${thing.why}. Recover ${name} for its owner.` : `Find ${name}, last seen near ${site.name}.` },
             });
         },
         /** Several offers in one contract: every step makes the full goal; { partial: {name, needs: [indices of parts]} } optional. */

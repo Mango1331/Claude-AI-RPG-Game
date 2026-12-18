@@ -19,12 +19,12 @@ function numberField(parent, id, title, maximum, step = 1, meta = '') {
     if (meta) { const m = element('span', meta); m.className = 'avereth-qty-meta av-dim'; row.append(m); }
     const full = title + (meta ? ' · ' + meta : '');
     if (maximum === 1 && step === 1) {
-        const add = element('button', 'Hinzufügen');
+        const add = element('button', 'Add');
         add.type = 'button'; add.dataset.single = id; add.dataset.avAdd = id; add.disabled = maximum <= 0;
-        add.setAttribute('aria-pressed', 'false'); add.setAttribute('aria-label', 'Hinzufügen: ' + full);
+        add.setAttribute('aria-pressed', 'false'); add.setAttribute('aria-label', 'Add ' + full);
         add.addEventListener('click', () => {
             const on = add.getAttribute('aria-pressed') !== 'true';
-            add.setAttribute('aria-pressed', String(on)); add.textContent = on ? '✓ Hinzugefügt' : 'Hinzufügen';
+            add.setAttribute('aria-pressed', String(on)); add.textContent = on ? '✓ Added' : 'Add';
             add.dispatchEvent(new Event('input', { bubbles: true }));
         });
         controls.append(add);
@@ -32,10 +32,10 @@ function numberField(parent, id, title, maximum, step = 1, meta = '') {
         const input = element('input');
         input.type = 'number'; input.min = '0'; input.max = String(maximum); input.step = String(step);
         input.value = '0'; input.dataset.row = id; input.dataset.avQty = id; input.disabled = maximum <= 0;
-        input.setAttribute('aria-label', 'Menge: ' + full);
-        const all = element('button', 'Alles');
+        input.setAttribute('aria-label', 'Quantity ' + full);
+        const all = element('button', 'All');
         all.type = 'button'; all.dataset.avAll = id; all.disabled = maximum <= 0;
-        all.setAttribute('aria-label', 'Alles: ' + full + ' (' + maximum + ')');
+        all.setAttribute('aria-label', 'All ' + full + ' (' + maximum + ')');
         all.addEventListener('click', () => { input.value = String(maximum - (maximum % step)); input.dispatchEvent(new Event('input', { bubbles: true })); });
         controls.append(input, all);
     }
@@ -52,21 +52,21 @@ function button(text, click) {
 
 /** Current composer only. Reading, selecting and composing text have no game side effects. */
 export function installTradePanel(parent, { revision, live, submit, draftText, notice }) {
-    const trade = element('details'), title = element('summary','Handel');
+    const trade = element('details'), title = element('summary','Trade');
     trade.id = 'avereth-trade'; trade.className = 'avereth-shop';
     const party = element('select'), source = element('select'), purse = element('span');
-    party.setAttribute('aria-label','Gegenpartei'); source.setAttribute('aria-label','Waren und Gebote');
+    party.setAttribute('aria-label','Other party'); source.setAttribute('aria-label','Goods and bids');
     const rows = element('div'), output = element('output'), buttons = element('div');
     rows.className = 'avereth-quantity-list'; buttons.className = 'avereth-trade-buttons';
-    const confirm = button('Bestätigen', () => send(false));
-    const ask = button('Verhandeln', () => send(true));
-    const free = button('Als freien Text vorbereiten', () => {
+    const confirm = button('Confirm', () => send(false));
+    const ask = button('Negotiate', () => send(true));
+    const free = button('Prepare chat message', () => {
         const result = currentChoice(false);
         if (result.ok) draftText(result.label);
         else notice(result.reason);
     });
-    const companionLabel = element('label','Zusatztext ist nur Rollenspiel ');
-    const companion = element('input'); companion.type = 'checkbox'; companion.setAttribute('aria-label','Zusatztext ist nur Rollenspiel'); companionLabel.append(companion);
+    const companionLabel = element('label','Extra text is roleplay only ');
+    const companion = element('input'); companion.type = 'checkbox'; companion.setAttribute('aria-label','Extra text is roleplay only'); companionLabel.append(companion);
     // HUD-07 (Mechanik-Naturtest: the trade tab opened eleven times in Phases 1–3, its offer rows never used through the HUD): the
     // controls carry ids like every other control of the composer (a quantity its data-av-qty), so a keyboard or test path
     // names them; a closed confirmation names its reason (the price line) for assistive technology. Nothing else changes.
@@ -88,7 +88,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         return {kind:'trade.accept',party:party.value,offer:o.id,rows:selected};
     }
     function currentChoice(renegotiate) {
-        if (stamp !== revision()) return {ok:false,reason:'Die Welt hat sich geändert. Bitte neu auswählen.'};
+        if (stamp !== revision()) return {ok:false,reason:'The world has changed. Select again.'};
         return tradeDraft(live(),content,choice(renegotiate));
     }
     function send(renegotiate) {
@@ -105,10 +105,10 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         confirm.disabled = !result.ok || empty;
         free.hidden = c.kind !== 'trade.accept';
         free.disabled = confirm.disabled;
-        output.textContent = empty ? 'Ware zum Anbieten hinzufügen oder ihre Menge wählen.' : result.ok ? result.label : result.reason;
-        if (!offer()) confirm.textContent = source.value === 'catalog' ? 'Sortiment erfragen' : 'Gebot erfragen';
+        output.textContent = empty ? 'Add items to offer or choose a quantity.' : result.ok ? result.label : result.reason;
+        if (!offer()) confirm.textContent = source.value === 'catalog' ? 'Ask about stock' : 'Request a bid';
         else {
-            const verb = offer().bid ? 'Verkaufen' : 'Kaufen';
+            const verb = offer().bid ? 'Sell' : 'Buy';
             confirm.textContent = result.ok ? verb + ' · ' + result.selection.total_gold + ' gold' : verb;
         }
         ask.hidden = !offer();
@@ -123,7 +123,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         if (source.value === 'inventory') {
             for (const item of saleStock(s,content)) {
                 const qty = heldUnits(s,item.id);
-                numberField(rows,item.id,[item.name,gearFeature(s.objects[item.id]?.profile)].filter(Boolean).join(' · '),qty,1,'Bestand ' + qty);
+                numberField(rows,item.id,[item.name,gearFeature(s.objects[item.id]?.profile)].filter(Boolean).join(' · '),qty,1,'Stock ' + qty);
             }
         } else if (o) {
             const cards = !o.bid && offerCard(s,content,o,{seller:knownSeller(s,content,o.seller)});
@@ -133,8 +133,8 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
                 if (!row) rows.append(element('div', label));
                 else numberField(rows,l.id,label,row.max,l.price_gold % (l.qty ?? 1) === 0 ? 1 : l.qty);
             }
-            if (selectedLot) rows.append(element('div','Paketgebot · gilt für das gesamte Los.'));
-            if (o.bid && (o.terms ?? 'firm') !== 'firm') rows.append(element('div',o.condition || 'Kein verbindliches Gebot.'));
+            if (selectedLot) rows.append(element('div','Bid for the entire lot.'));
+            if (o.bid && (o.terms ?? 'firm') !== 'firm') rows.append(element('div',o.condition || 'No firm bid.'));
         }
         updatePrice();
     }
@@ -148,11 +148,11 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         offers = [...open, ...info];
         source.replaceChildren();
         for (const o of offers) {
-            const label = (o.bid ? 'Gebot' : 'Kaufen') + ' · ' + o.lines.map(l=>l.what).join(', ') + (info.includes(o) ? ' · nur Auskunft: nichts davon ist jetzt kaufbar' : '');
+            const label = (o.bid ? 'Bid' : 'Buy') + ' · ' + o.lines.map(l=>l.what).join(', ') + (info.includes(o) ? ' · information only, unavailable for purchase' : '');
             source.add(new Option(label,o.id));
         }
-        source.add(new Option('Verkaufen · eigenes Inventar','inventory'));
-        source.add(new Option('Sortiment erfragen','catalog'));
+        source.add(new Option('Sell from inventory','inventory'));
+        source.add(new Option('Ask about stock','catalog'));
         const newest = open.reduce((a, o) => (!a || (o.turn ?? 0) >= (a.turn ?? 0) ? o : a), null);
         if (keep && picked && [...source.options].some(x => x.value === prev)) source.value = prev;
         else { picked = false; source.value = newest?.id || offers.find(o=>o.bid)?.id || 'inventory'; }
@@ -161,10 +161,10 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
     function drawElsewhere() {
         const far = remoteOffers(s);
         elsewhere.hidden = !far.length;
-        elsewhereTitle.textContent = 'Offene Angebote anderswo (' + far.length + ')';
-        elsewhereList.replaceChildren(...far.map(o => element('div', knownSeller(s,content,o.seller) + ' · ' + (s.places?.[o.at]?.name || 'ein anderer Ort') + ' · '
-            + o.lines.map(l => l.what + (Number.isInteger(l.price_gold) ? ' ' + (l.qty > 1 ? l.qty + ' für ' : '') + l.price_gold + ' gold' : '') + ((l.terms ?? 'firm') !== 'firm' ? ' (nicht verbindlich)' : '')).join(', ')
-            + ' · früheres Angebot, kann sich geändert haben')));
+        elsewhereTitle.textContent = 'Open offers elsewhere (' + far.length + ')';
+        elsewhereList.replaceChildren(...far.map(o => element('div', knownSeller(s,content,o.seller) + ' · ' + (s.places?.[o.at]?.name || 'another location') + ' · '
+            + o.lines.map(l => l.what + (Number.isInteger(l.price_gold) ? ' ' + (l.qty > 1 ? l.qty + ' for ' : '') + l.price_gold + ' gold' : '') + ((l.terms ?? 'firm') !== 'firm' ? ' (nonbinding)' : '')).join(', ')
+            + ' · past offer, may have changed')));
     }
     function draw(trading = trade.open) {
         const now = revision();
@@ -175,7 +175,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
             party.replaceChildren();
             for (const id of tradePartnerOrder(s)) party.add(new Option(knownSeller(s,content,id),id));
             if ([...party.options].some(o=>o.value===prev)) party.value = prev;
-            purse.textContent = 'Guthaben ' + s.entities.pc.sheet.gold + ' gold';
+            purse.textContent = 'Balance ' + s.entities.pc.sheet.gold + ' gold';
             drawSources(true); drawElsewhere();
         }
     }
@@ -189,7 +189,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         // User29 P08: the title counts what can be chosen now; offers with nothing to choose are "Auskünfte"
         const here = Object.values(s.offers || {}).filter(o=>partners.includes(o.seller) && o.status==='open' && !o.gate && !offerLocationWhy(s,o));
         const count = here.filter(o => choosableOffer(s,o)).length, info = here.length - count;
-        title.textContent = 'Handel' + (count ? ' · ' + count + (count === 1 ? ' Angebot' : ' Angebote') : '') + (info ? (count ? ' + ' : ' · ') + info + (info === 1 ? ' Auskunft' : ' Auskünfte') : '');
+        title.textContent = 'Trade' + (count ? ' · ' + count + (count === 1 ? ' Offer' : ' Offers') : '') + (info ? (count ? ' + ' : ' · ') + info + (info === 1 ? ' Information' : ' Details') : '');
         if (trade.open && stamp !== revision()) draw();
     };
 }

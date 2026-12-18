@@ -148,7 +148,7 @@ test('Atlas III · reverse from a saved bend, turn again, book only the remainin
         let s=await halt(dest);
         assert.equal(option(s,home).minutes,87);
         const preview=itineraries(s,c);
-        assert.equal(preview(home).heading,'Ab Haltepunkt');
+        assert.equal(preview(home).heading,'From stop');
         assert.equal(preview(to).rows[0].minutes,27);
         assert.equal(preview(dest).paid,87);
         assert.equal(preview(dest).rows[0].minutes,88);
@@ -374,7 +374,7 @@ test('Atlas IV · each capital, seat and starting city has a reachable Noble Dis
         arrive(town.id);
         const row=genericAddress(state,{kind:'district',name:'the noble district'},town.id);
         assert.equal(row?.district,'Noble District',town.name);
-        assert.equal(genericAddress(state,{kind:'district',name:'Adelsviertel'},town.id),row);
+        assert.equal(genericAddress(state,{kind:'district',name:'Noble quarter'},town.id),row);
         assert.equal(matchAddress(state,{kind:'district',name:row.alias},town.id),row);
         const m=projectAtlas(state,c,index),id=m.reverse.get(row.id);
         assert.equal(m.db[row.id].n,'Noble District');

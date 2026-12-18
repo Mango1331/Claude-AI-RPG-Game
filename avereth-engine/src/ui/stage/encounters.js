@@ -38,13 +38,13 @@ export function localActions(host,api,people){
             door.lastElementChild.append(detail);
         }
     }
-    if(travel.options.length)button({label:'Alle Wege',glyph:'atlas',title:'Im Atlas alle Reiseoptionen anzeigen',
+    if(travel.options.length)button({label:'All routes',glyph:'atlas',title:'Show all travel options on the map',
         run:()=>api.open('atlas',{target:'routes',quiet:quiet.input.checked})},tray).dataset.route='all';
     const cards=paymentsModel(s,content);
     const seller=people.find(p=>p.actions.trade && localOffers(s,p.id).some(o=>choosableOffer(s,o)));
     if(cards.length || seller){
         const payment=!!cards.length;
-        button({label:payment?'Offene Zahlung':('Angebot · '+seller.label),glyph:'trade',
+        button({label:payment?'Payment pending':('Offer · '+seller.label),glyph:'trade',
             run:()=>api.open('trade',payment?'payments':seller.id)},tray).dataset.deal='open';
     }
     if(!tray.childElementCount)tray.hidden=true;
@@ -96,14 +96,14 @@ export function bindPeople(host,api,people) {
             button({label,glyph,title,run:()=>{hide();run();},disabled},menu);
         }
         const {id,actions:a}=p;
-        if(a.talk)add('Ansprechen','talk',()=>api.action('talk',id),api.blocked);
+        if(a.talk)add('Talk','talk',()=>api.action('talk',id),api.blocked);
         const register=api.registration(id);
         if(register)add(register.label,'quests',register.run,register.disabled,register.title);
-        if(a.trade)add('Handeln','trade',()=>api.open('trade',id));
-        if(a.invite)add('Einladen','people',()=>api.action('invite',id),api.blocked);
-        if(a.give)add('Gegenstand geben','inventory',()=>api.open('inventory',id));
-        if(a.attack)add('Ziel markieren','fight',()=>api.action('attackTarget',id),api.blocked);
-        add('Mehr …','chronicle',()=>api.open('people',id));
+        if(a.trade)add('Trade','trade',()=>api.open('trade',id));
+        if(a.invite)add('Invite','people',()=>api.action('invite',id),api.blocked);
+        if(a.give)add('Give item','inventory',()=>api.open('inventory',id));
+        if(a.attack)add('Mark target','fight',()=>api.action('attackTarget',id),api.blocked);
+        add('More…','chronicle',()=>api.open('people',id));
         menu.hidden=false;position();
         resize.observe(host);
         document.addEventListener('pointerdown',outside,true);

@@ -10,19 +10,19 @@ import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { profileOf } from '../../v4/items.js';
 import { openGoals, teachingCommitment } from '../../v4/growth.js';
 
-/** .282 K10 (E7-06): "Ward (Arcane, Control) · Rang F · Primer of Ward · 15/100 LP" */
+/** .282 K10 (E7-06): "Ward (Arcane, Control) · Rank F · Primer of Ward · 15/100 LP" */
 export const goalLabel = (g) => {
     const t = g.target || {};
-    if (t.passive) return `${t.name || `Passiv ${t.stat}`} · ${g.lp ?? 0}/${g.need ?? '?'} LP`;
+    if (t.passive) return `${t.name || `Passive ${t.stat}`} · ${g.lp ?? 0}/${g.need ?? '?'} LP`;
     const head = t.name || [t.aspects?.length ? t.aspects.join('/') : null, t.fn ? t.fn.charAt(0).toUpperCase() + t.fn.slice(1) : g.id].filter(Boolean).join(' ');
-    return `${head}${t.tags?.length ? ` (${t.tags.join(', ')})` : ''} · Rang ${t.rank || 'F'}${g.source?.name ? ` · ${g.source.name}` : ''} · ${g.lp ?? 0}/${g.need ?? '?'} LP`;
+    return `${head}${t.tags?.length ? ` (${t.tags.join(', ')})` : ''} · Rank ${t.rank || 'F'}${g.source?.name ? ` · ${g.source.name}` : ''} · ${g.lp ?? 0}/${g.need ?? '?'} LP`;
 };
 import { skillOf } from '../../content.js';
 import { knownHandle, visiblePeople } from './visibility.js';
 import { statusOf } from '../../knowledge.js';
 
-const STAT_DE = { STR: 'Stärke', VIT: 'Zähigkeit', AGI: 'Gewandtheit', INT: 'Verstand', PER: 'Wahrnehmung', WIL: 'Wille' };
-export const LEARN_DURATIONS = [{ value: '60', label: '1 Stunde' }, { value: '120', label: '2 Stunden' }, { value: '240', label: '4 Stunden' }, { value: 'until:evening', label: 'Bis zum Abend' }];
+const STAT_DE = { STR: 'Strength', VIT: 'Endurance', AGI: 'Agility', INT: 'Intelligence', PER: 'Perception', WIL: 'Willpower' };
+export const LEARN_DURATIONS = [{ value: '60', label: '1 hour' }, { value: '120', label: '2 hours' }, { value: '240', label: '4 hours' }, { value: 'until:evening', label: 'Until evening' }];
 const span = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
 const hhmm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 /**
@@ -32,7 +32,7 @@ const hhmm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${Strin
 export function learnDurations(s, content) {
     const fixed = LEARN_DURATIONS.filter((d) => !d.value.startsWith('until:'));
     const evening = content.rules.time.until.evening, now = (s?.clock?.minute ?? 0) % 1440;
-    return now < evening ? [...fixed, { value: 'until:evening', label: `Bis zum Abend – ${hhmm(evening)}, ${span(evening - now)}` }] : fixed;
+    return now < evening ? [...fixed, { value: 'until:evening', label: `Until evening – ${hhmm(evening)}, ${span(evening - now)}` }] : fixed;
 }
 /** A duration choice of the pane as the fields of a study/train selection ({minutes} or {until}). */
 export const durationFields = (v) => (String(v).startsWith('until:') ? { until: String(v).slice(6) } : { minutes: Number(v) });
@@ -45,9 +45,9 @@ export function growthModel(s, content) {
     const full = held.length >= passiveSlots(content);
     const offers = developmentOffers(s).map((d) => d.kind === 'skill'
         ? { id: d.id, kind: 'skill', name: d.skill?.name || d.what, text: d.skill?.description || '', evolution: d.development === 'evolution' }
-        : { id: d.id, kind: 'passive', name: d.passive?.name || d.what, text: d.passive ? passiveText(d.passive) : '', replace: full && d.passive?.quality !== 'ordinary' ? held.map((p) => ({ id: p.id, name: p.name })) : null, blocked: full && d.passive?.quality === 'ordinary' ? 'Alle Passiv-Plätze sind belegt; ein gewöhnliches Passiv verdrängt keines.' : null });
+        : { id: d.id, kind: 'passive', name: d.passive?.name || d.what, text: d.passive ? passiveText(d.passive) : '', replace: full && d.passive?.quality !== 'ordinary' ? held.map((p) => ({ id: p.id, name: p.name })) : null, blocked: full && d.passive?.quality === 'ordinary' ? 'Passive slots full. A common passive cannot replace an existing one.' : null });
     const cls = classOffer(s);
-    if (cls) offers.push({ id: cls.id, kind: 'class', name: 'Klassenwahl (Rang E)', text: 'Eine Entwicklung der Klasse; Ablehnen verschiebt die Wahl nur.', options: (cls.options || []).map((o) => ({ id: o.id, name: o.name, text: classText(o) })) });
+    if (cls) offers.push({ id: cls.id, kind: 'class', name: 'Class choice (rank E)', text: 'Declining a class upgrade defers your choice.', options: (cls.options || []).map((o) => ({ id: o.id, name: o.name, text: classText(o) })) });
     // learning: a manual he holds, a Skill he knows, a core stat; a teacher here who committed to teach him
     const manuals = carriedObjects(s, content).filter((o) => heldUnits(s, o.id) && profileOf(content, o)?.kind === 'skill_source' && profileOf(content, o).source === 'manual')
         .map((o) => ({ id: o.id, name: o.name }));

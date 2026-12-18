@@ -38,7 +38,7 @@ test('Return to selection fits a short list of defeats and respects a scrolled o
         a.finish();await a.finished;
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
         const after=flow();
-        document.querySelector('.ac-past').textContent='Goblin Warrior A · Besiegt　'.repeat(300);
+        document.querySelector('.ac-past').textContent='Goblin Warrior A · Defeated　'.repeat(300);
         board.scrollTop=51;
         rerender();
         return {seen,during,after,scroll:board.scrollTop,overflow:flow(),room:document.querySelector('.ac-field').clientHeight};

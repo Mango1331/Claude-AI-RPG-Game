@@ -359,7 +359,7 @@ export function localCombatPanel(state, content, cue, { stage = true, world = []
         if (pools) lines.push(pools);
     }
     lines.push(...took, ...world);
-    lines.push('Every step: the stage, Zugbilanz.');
+    lines.push('See the turn summary for each action.');
     return lines.join('\n');
 }
 

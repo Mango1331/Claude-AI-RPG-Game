@@ -34,25 +34,25 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     const escape=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     const displayInput=(m,input)=>{
         const included = m.mes === input.label || m.mes.startsWith(input.label + '\n');
-        const mode = input.mode === 'hud_roleplay' ? 'Auswahl + Rollenspiel' : 'Auswahl und Text gemeinsam geplant';
+        const mode = input.mode === 'hud_roleplay' ? 'Selection + roleplay' : 'Plan selection and text together';
         m.extra.display_text = escape(m.mes) + '\n\n<small class="avereth-action-sent">'
             + (included ? '' : escape(input.label) + ' · ') + mode + '</small>';
     };
     const box=document.createElement('div');box.id='avereth-action-composer';box.className='avereth-action-composer av-ui';
-    box.innerHTML=`<div><span id="avereth-action-status" role="status"></span> <button id="avereth-action-retry" type="button" hidden>Abschluss prüfen / fortsetzen</button></div><div id="avereth-action-home"></div>`;
+    box.innerHTML=`<div><span id="avereth-action-status" role="status"></span> <button id="avereth-action-retry" type="button" hidden>Check or resume turn</button></div><div id="avereth-action-home"></div>`;
     const area=textarea();if(!area)return null;area.closest('#send_form')?.prepend(box);
     const controls=document.createElement('section');controls.className='avereth-action-controls av-ui';
     controls.innerHTML=`<div id="avereth-action-choices"></div><div id="avereth-action-targets"></div>
-      <div id="avereth-negotiation-status" role="status"></div><fieldset id="avereth-surrender-terms" hidden><legend>Angebot</legend></fieldset>
-      <label id="avereth-mobility-label" hidden>Bewegungsrichtung <select id="avereth-mobility-dir"><option value="away">Zurück</option><option value="closer">Näher</option></select></label>
-        <label id="avereth-way-label" hidden>Weg <select id="avereth-way"><option value="">Automatisch</option><option value="left">← Nach links</option><option value="right">Nach rechts →</option></select></label>
-      <div id="avereth-phase-controls" hidden><select id="avereth-minor" aria-label="Nebenaktion"></select>
-        <label id="avereth-move-target-label" hidden>Bewegungsziel <select id="avereth-move-target" aria-label="Bewegungsziel"></select></label>
-        <button type="button" id="avereth-order" aria-label="Reihenfolge umkehren" hidden>⇄ Tauschen</button></div>
-      <div id="avereth-action-chip" class="av-ui" hidden><span role="status"></span><label id="avereth-travel-stealth" class="av-check" hidden><input type="checkbox"> <span>Leise gehen</span></label><button id="avereth-action-clear" type="button">Entfernen</button></div>
-      <div id="avereth-action-send-row" hidden><label>Optionaler Text im ST-Eingabefeld: <select id="avereth-action-mode" aria-label="Bedeutung des Begleittexts"><option value="hud_free">Auch Handlungen im Text berücksichtigen</option><option value="hud_roleplay">Text ist nur Rollenspiel</option></select></label><label id="avereth-action-narrate-row" hidden title="Kampfregie: diese Runde erzählen lassen, auch ohne eigenen Text"><input type="checkbox" id="avereth-action-narrate"> Runde erzählen</label><button id="avereth-action-send" type="button">Aktion senden</button></div>
-      <details id="avereth-tactic-ask" hidden><summary></summary><select aria-label="Taktische Anfrage"></select> <button type="button" id="avereth-tactic-send"></button><div class="av-note av-dim" id="avereth-tactic-note"></div></details>
-      <button id="avereth-action-revise" type="button" hidden>Ungebuchte Eingabe: nur Auswahl mit Rollenspiel ausführen</button>`;
+      <div id="avereth-negotiation-status" role="status"></div><fieldset id="avereth-surrender-terms" hidden><legend>Offer</legend></fieldset>
+      <label id="avereth-mobility-label" hidden>Direction <select id="avereth-mobility-dir"><option value="away">Back</option><option value="closer">Closer</option></select></label>
+        <label id="avereth-way-label" hidden>Route <select id="avereth-way"><option value="">Auto</option><option value="left">← Left</option><option value="right">Right →</option></select></label>
+      <div id="avereth-phase-controls" hidden><select id="avereth-minor" aria-label="Secondary action"></select>
+        <label id="avereth-move-target-label" hidden>Movement target <select id="avereth-move-target" aria-label="Movement target"></select></label>
+        <button type="button" id="avereth-order" aria-label="Reverse order" hidden>⇄ Swap</button></div>
+      <div id="avereth-action-chip" class="av-ui" hidden><span role="status"></span><label id="avereth-travel-stealth" class="av-check" hidden><input type="checkbox"> <span>Sneak</span></label><button id="avereth-action-clear" type="button">Remove</button></div>
+      <div id="avereth-action-send-row" hidden><label>Optional text in the chat box <select id="avereth-action-mode" aria-label="How to use your message"><option value="hud_free">Include actions from my message</option><option value="hud_roleplay">Roleplay only</option></select></label><label id="avereth-action-narrate-row" hidden title="Narrate this round even without a message"><input type="checkbox" id="avereth-action-narrate"> Narrate round</label><button id="avereth-action-send" type="button">Send action</button></div>
+      <details id="avereth-tactic-ask" hidden><summary></summary><select aria-label="Tactical request"></select> <button type="button" id="avereth-tactic-send"></button><div class="av-note av-dim" id="avereth-tactic-note"></div></details>
+      <button id="avereth-action-revise" type="button" hidden>Use selection with roleplay only</button>`;
     box.querySelector('#avereth-action-home').append(controls);
     const chip=controls.querySelector('#avereth-action-chip'),mode=controls.querySelector('#avereth-action-mode');
     const statusLine=box.querySelector('#avereth-action-status');
@@ -75,7 +75,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     const direction = controls.querySelector('#avereth-mobility-dir');
     function minorChoices() {
         return options.filter(a=>combatSlot(a,content(),state())==='minor').flatMap(a=>a.skill
-            ? ['away','closer'].map(dir=>({...a,key:a.key+':'+dir,dir,label:a.label+(dir==='away'?' · zurück':' · näher')})) : [a]);
+            ? ['away','closer'].map(dir=>({...a,key:a.key+':'+dir,dir,label:a.label+(dir==='away'?' · back':' · closer')})) : [a]);
     }
     function compose(s) {
         const m=minorChoices().find(a=>a.key===minor.value);
@@ -97,13 +97,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     // own `until` (rules.time.until 06:00 and 08:00), the same minutes, PULSE and recovery as any rest
     // HUD-07 (Mechanik-Naturtest M3-R-32049-T1 turn 39): the pane's controls carry ids like every other control of the
     // composer, so a keyboard or test path names them (avereth-rest-duration/-minutes/-start); nothing else changes
-    rest.innerHTML = '<summary>Rasten</summary><select id="avereth-rest-duration" aria-label="Rastdauer"><option value="30">30 Minuten</option><option value="60">1 Stunde</option><option value="120">2 Stunden</option><option value="until dawn">Bis Tagesanbruch (06:00)</option><option value="until morning">Bis zum Morgen (08:00)</option><option value="">Eigene Dauer</option></select> <input id="avereth-rest-minutes" aria-label="Rastdauer in Minuten" type="number" min="1" max="1440" value="30" hidden> <button id="avereth-rest-start" type="button" aria-describedby="avereth-rest-reason">Rast beginnen</button> <span id="avereth-rest-reason" role="status"></span><div id="avereth-rest-place" class="av-dim"></div>';
+    rest.innerHTML = '<summary>Rest</summary><select id="avereth-rest-duration" aria-label="Rest duration"><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="until dawn">Until dawn (06:00)</option><option value="until morning">Until morning (08:00)</option><option value="">Custom duration</option></select> <input id="avereth-rest-minutes" aria-label="Rest duration in minutes" type="number" min="1" max="1440" value="30" hidden> <button id="avereth-rest-start" type="button" aria-describedby="avereth-rest-reason">Start rest</button> <span id="avereth-rest-reason" role="status"></span><div id="avereth-rest-place" class="av-dim"></div>';
     box.append(rest);
     const partyPanel=installPartyPanel(box,{state,content,revision:()=>key()+'|'+stampNow(),
-        blocked:()=>blocked() || (generating?'Erzählung läuft.':null) ||
-            (state().pending_combat?.length?'Begegnung zuerst auflösen.':null) ||
-            (draft() || textarea().value.trim()?'Vorbereitete Eingabe zuerst senden oder entfernen.':null) || choice.hint ||
-            (textarea().disabled || textarea().readOnly?'Eingabe gesperrt.':null),
+        blocked:()=>blocked() || (generating?'Narration in progress.':null) ||
+            (state().pending_combat?.length?'Resolve the encounter first.':null) ||
+            (draft() || textarea().value.trim()?'Send or clear the current draft first.':null) || choice.hint ||
+            (textarea().disabled || textarea().readOnly?'Input locked.':null),
         send:text=>{
             textarea().value=text;
             textarea().dispatchEvent(new Event('input',{bubbles:true}));
@@ -113,7 +113,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     // (src/v4/travel_options.js) that #go uses too; a click makes a draft (D3: "Aktion senden" plays it), never a turn.
     const travel=document.createElement('details');
     travel.id='avereth-travel';travel.className='avereth-shop av-ui av-panel';
-    travel.innerHTML='<summary>Wege &amp; Ziele <small class="av-count"></small></summary><div class="av-travel-body"></div>';
+    travel.innerHTML='<summary>Routes &amp; destinations <small class="av-count"></small></summary><div class="av-travel-body"></div>';
     box.append(travel);
     const travelOpen=new Set();let travelFilter='',travelKeys=new Map(),travelCount=0,travelBlocked=null;
     const SHOWN=6;
@@ -124,7 +124,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const more=o.detail?`<details class="av-option-more"><summary>Details</summary><p class="av-dim">${escape(o.detail)}</p></details>`:'';
         const card=`<button type="button" class="av-option" data-avereth-travel="${escape(o.key)}" aria-pressed="${pressed}"${o.disabled?' disabled aria-disabled="true"':''}${o.detail?` title="${escape(o.detail)}"`:''}>`
             + `<span class="av-option-title">${escape(o.label)}</span>${o.sub?`<span class="av-option-sub">${escape(o.sub)}</span>`:''}`
-            + `${tags?`<span class="av-tags">${tags}</span>`:''}${o.disabled?`<span class="av-why">Gesperrt: ${escape(o.disabled)}</span>`:''}</button>`;
+            + `${tags?`<span class="av-tags">${tags}</span>`:''}${o.disabled?`<span class="av-why">Locked ${escape(o.disabled)}</span>`:''}</button>`;
         return more?`<div class="av-option-wrap">${card}${more}</div>`:card;
     }
     let view;
@@ -142,10 +142,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(t.options.length<10)travelFilter='';
         const want=travelFilter.trim().toLowerCase();
         const match=o=>!want || `${o.label} ${o.sub}`.toLowerCase().includes(want);
-        const party=[t.party.follow.length?`Folgt dir: ${t.party.follow.map(f=>escape(f.label)).join(', ')} (reist mit)`:'',
-            t.party.wait.length?`Wartet: ${t.party.wait.map(w=>escape(w.label)+(w.at && s.places[w.at]?` (${escape(s.places[w.at].name)})`:'')).join(', ')} (bleibt)`:''].filter(Boolean).join(' · ');
+        const party=[t.party.follow.length?`Following you ${t.party.follow.map(f=>escape(f.label)).join(', ')} travels with you`:'',
+            t.party.wait.length?`Waiting ${t.party.wait.map(w=>escape(w.label)+(w.at && s.places[w.at]?` (${escape(s.places[w.at].name)})`:'')).join(', ')} (stays here)`:''].filter(Boolean).join(' · ');
         const html=[party?`<div class="av-note av-dim">${party}</div>`:''];
-        if(t.options.length>=10)html.push(`<input type="search" class="av-search" aria-label="Ziel suchen" placeholder="Ziel suchen" value="${escape(travelFilter)}">`);
+        if(t.options.length>=10)html.push(`<input type="search" class="av-search" aria-label="Find destination" placeholder="Find destination" value="${escape(travelFilter)}">`);
         for(const g of t.groups){
             const list=g.options.filter(match);
             if(!list.length)continue;
@@ -156,9 +156,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             const shown=want?list:g.key==='out'?list.filter(o=>!o.more).slice(0,OUT_SHOWN):list.filter(o=>!o.more).slice(0,SHOWN);
             const more=list.filter(o=>!shown.includes(o));
             html.push(`<div class="av-group" data-group="${g.key}"><div class="av-h">${escape(g.label)}</div><div class="av-options">${shown.map(travelCard).join('')}</div>`
-                +(more.length?`<details class="av-more" data-more="${g.key}"${travelOpen.has(g.key)?' open':''}><summary>Mehr (${more.length})</summary><div class="av-options">${more.map(travelCard).join('')}</div></details>`:'')+'</div>');
+                +(more.length?`<details class="av-more" data-more="${g.key}"${travelOpen.has(g.key)?' open':''}><summary>More (${more.length})</summary><div class="av-options">${more.map(travelCard).join('')}</div></details>`:'')+'</div>');
         }
-        if(t.situation?.kind==='gate')html.push('<div class="av-note av-dim">Eine Reise zum Tor ist keine Zustimmung zum Eintritt oder zur Gebühr; das Tor fragt beim Eintreten.</div>');
+        if(t.situation?.kind==='gate')html.push('<div class="av-note av-dim">Travelling to a gate does not accept entry or fees. Choose when you arrive.</div>');
         const focused=document.activeElement && body.contains(document.activeElement) ? (document.activeElement.dataset?.averethTravel || (document.activeElement.classList.contains('av-search')?'search':null)) : null;
         body.innerHTML=html.join('');
         const search=body.querySelector('.av-search');
@@ -170,14 +170,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     /** The travel draft of a chosen card (D3: a draft, sent deliberately; F5/UI-1: "Text ist nur Rollenspiel" by default). */
     function proposeTravel(o,stealth=false){
         const field=textarea(),d=draft();
-        const why=blocked() || (generating && 'Erzählung läuft.') || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
-            || (/^\s*[#/]/.test(field.value) && 'Systembefehl im Eingabefeld: zuerst senden oder leeren.')
-            || (d && d.selection.kind!=='go' && 'Eine andere Aktion ist bereits gewählt. Erst senden oder entfernen.') || (o.disabled && `Gesperrt: ${o.disabled}`) || null;
+        const why=blocked() || (generating && 'Narration in progress.') || ((field.disabled || field.readOnly) && 'Input locked.')
+            || (/^\s*[#/]/.test(field.value) && 'Send or clear the command first.')
+            || (d && d.selection.kind!=='go' && 'Send or remove the selected action first.') || (o.disabled && `Locked ${o.disabled}`) || null;
         if(why){tell(why);return false;}
         const selection={id:uid(),kind:'go',move:o.kind,...(o.kind==='go'?{to:o.to}:{}),...(o.gate?{gate:true}:{}),...(o.enter?{enter:true}:{}),label:o.label,...(stealth && stealthOf(o)?{stealth:true}:{})};
         const check=validateActionSelection(selection,state(),content());
         if(!check.ok){tell(check.reason);return false;}
-        drafts.set(key(),{selection,label:`Reise: ${o.label}${selection.stealth?" · "+stealthOf(o).label:""}`,mode:'hud_roleplay',base_revision:stampNow(),optionKey:o.key,stealth:stealthOf(o)});
+        drafts.set(key(),{selection,label:`Travel ${o.label}${selection.stealth?" · "+stealthOf(o).label:""}`,mode:'hud_roleplay',base_revision:stampNow(),optionKey:o.key,stealth:stealthOf(o)});
         refresh();return true;
     }
     const duration = rest.querySelector('select'), minutes = rest.querySelector('input');
@@ -189,13 +189,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         && s.mode !== 'creation' && !s.encounter && !s.pending_combat?.length;
     function updateRest(_event,block=blocked()) {
         const field = textarea(), selected = draft(), n = restMinutes();
-        const reason = block || (generating && 'Erzählung läuft.')
-            || (selected && 'Vorbereitete Aktion zuerst senden oder entfernen: ' + selected.label)
-            || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
-            || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.')
+        const reason = block || (generating && 'Narration in progress.')
+            || (selected && 'Send or remove the prepared action first ' + selected.label)
+            || ((field.disabled || field.readOnly) && 'Input locked.')
+            || (field.value.trim() && 'Send or clear your message first.')
             // review of .275: an open hint of "Kampf beginnen" holds back the rest as every send
             || choice.hint
-            || (!restUntil() && (!Number.isInteger(n) || n < 1 || n > 1440) && 'Eine Rastdauer von 1 bis 1440 Minuten wählen.') || '';
+            || (!restUntil() && (!Number.isInteger(n) || n < 1 || n > 1440) && 'Choose a rest of 1 to 1440 minutes.') || '';
         startRest.disabled = !!reason;
         restReason.textContent = reason;
         // the engine's own reading of the place (pulse.js pauseSafety): qualitative, never a chance
@@ -220,7 +220,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         draftText(text, system = false) {
             const field = textarea();
             if (draft() || field.disabled || field.readOnly || (system && field.value.trim()) || /^\s*[#/]/.test(field.value)) {
-                tell('Vorhandene Eingabe oder Auswahl zuerst abschließen.'); return false;
+                tell('Finish the current entry or selection first.'); return false;
             }
             field.value = [text, field.value.trim()].filter(Boolean).join('\n');
             field.dispatchEvent(new Event('input',{bubbles:true})); field.focus();return true;
@@ -228,11 +228,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         submit(result, stamp, companion) {
             const field = textarea(), extra = field.value.trim();
             if (draft() || field.disabled || field.readOnly || generating || blocked() || stamp !== tradeRevision() || /^\s*[#/]/.test(extra)) {
-                tell(blocked() || 'Zug läuft oder die Auswahl muss erneuert werden.'); return false;
+                tell(blocked() || 'Turn in progress or selection out of date.'); return false;
             }
             const settling = result.selection.kind === 'trade.accept';
             if (settling && extra && !companion) {
-                tell('Bedingungen als freien Text vorbereiten. Für einen festen Abschluss den Zusatz als Begleitrede bestätigen.'); return false;
+                tell('Write conditions in chat. For a firm deal, mark added text as roleplay only.'); return false;
             }
             const text = [result.label, extra].filter(Boolean).join('\n');
             const selection = {...result.selection, id:uid()};
@@ -250,8 +250,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     // to the draft, which stays for his own turn
     let passSystem=null;
     const sendSystem=(text,why,{keepDraft=false}={})=>{
-        const field=textarea(),busy=blocked() || (generating && 'Erzählung läuft.') || (!keepDraft && draft() && 'Vorbereitete Aktion zuerst senden oder entfernen.')
-            || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.') || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.')
+        const field=textarea(),busy=blocked() || (generating && 'Narration in progress.') || (!keepDraft && draft() && 'Send or remove the prepared action first.')
+            || ((field.disabled || field.readOnly) && 'Input locked.') || (field.value.trim() && 'Send or clear your message first.')
             // review of .275: an open hint of "Kampf beginnen" holds back every send; say so before anything is written
             || choice.hint || why || null;
         if(busy){tell(busy);return false;}
@@ -265,13 +265,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
      */
     function proposeTyped(selection,label,{immediate=false,guildRoutine=false}={}){
         const field=textarea(),d=draft();
-        const why=blocked() || (generating && 'Erzählung läuft.') || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
-            || (/^\s*[#/]/.test(field.value) && 'Systembefehl im Eingabefeld: zuerst senden oder leeren.')
-            || (d && 'Eine andere Aktion ist bereits gewählt. Erst senden oder entfernen.') || null;
+        const why=blocked() || (generating && 'Narration in progress.') || ((field.disabled || field.readOnly) && 'Input locked.')
+            || (/^\s*[#/]/.test(field.value) && 'Send or clear the command first.')
+            || (d && 'Send or remove the selected action first.') || null;
         if(why){tell(why);return false;}
         const local = guildRoutine && immediate && !field.value.trim();
         if(selection.kind==='guild.register' && !local){
-            tell('Für die Registrierung zuerst die Eingabe senden oder leeren.');return false;
+            tell('Send or clear your message before registering.');return false;
         }
         const sel={id:uid(),...selection},check=validateActionSelection(sel,state(),content());
         if(!check.ok){tell(check.reason);return false;}
@@ -294,7 +294,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     function moveStack(type,id,qty){
         if(qty==null)return systemAction('#'+type+' '+id,{type,object:id});
         if(!Number.isSafeInteger(qty) || qty<1 || qty>9999){
-            tell('Bitte eine ganze Stückzahl zwischen 1 und 9999 wählen.');
+            tell('Enter a whole number from 1 to 9999.');
             return false;
         }
         return systemAction('#'+type+' '+id+' '+qty,{type,object:id,qty});
@@ -305,52 +305,52 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const o=(s?.decisions||[]).find(x=>x.kind==='class')?.options?.find(x=>x.id===id);return o?.name || id;};
     // his own words with one person named (E10 "Ansprechen…", E8 a teacher's lesson): put into the input, never sent
     const wordsWith=(id,make)=>{const s=state(),label=s?.entities?.[id]?sceneHandle(s,content(),id):id,field=textarea();
-        if(draft() || /^\s*[#/]/.test(field.value) || field.disabled || field.readOnly){tell('Vorhandene Eingabe oder Auswahl zuerst abschließen.');return;}
+        if(draft() || /^\s*[#/]/.test(field.value) || field.disabled || field.readOnly){tell('Finish the current entry or selection first.');return;}
         field.value=make(label,id,field.value);
         field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();return true;};
     const actions={
             travelOption:id=>travelById(state(),content(),id),
-            travel:id=>{const o=travelById(state(),content(),id);if(o)proposeTravel(o);else tell('Dieses Ziel ist von hier aus nicht verfügbar.');},
+            travel:id=>{const o=travelById(state(),content(),id);if(o)proposeTravel(o);else tell('Destination unavailable from here.');},
             // E9: a map node is the travel option of "Wege & Ziele" with that key (the map has no way of its own)
             travelKey:(key,stealth=false)=>{
                 const o=travelOptions(state(),content()).options.find(x=>x.key===key);
                 if(o)return proposeTravel(o,stealth);
-                tell('Dieses Ziel ist von hier aus nicht verfügbar.');return false;
+                tell('Destination unavailable from here.');return false;
             },
             usable:()=>options.filter(a=>a.kind==='use').map(a=>a.object),
-            use:id=>{const a=options.find(x=>x.kind==='use' && x.object===id);if(!a){tell('Dieser Gegenstand ist jetzt nicht als Aktion verfügbar.');return;}choice.action=a.key;choice.band=null;selectChoice();},
+            use:id=>{const a=options.find(x=>x.kind==='use' && x.object===id);if(!a){tell('You cannot use this item right now.');return;}choice.action=a.key;choice.band=null;selectChoice();},
             // .276 (review C4): the same foe check as #equip itself, before anything is sent
             equip:id=>{const s=state(),why=adminBlocked(s)?FOES:null;if(why){tell(why);return;}return sendSystem('#equip '+id);},
-            board:()=>proposeTyped({kind:'board.read'},'Gildenbrett lesen',{immediate:true}),
-            turnIn:id=>proposeTyped({kind:'quest.turn_in',quest:id},`Abgeben: ${questTitle(id)}`,{immediate:true}),
-            abandon:id=>proposeTyped({kind:'quest.abandon',quest:id},`Aufgeben: ${questTitle(id)}`,{immediate:true}),
+            board:()=>proposeTyped({kind:'board.read'},'Read guild board',{immediate:true}),
+            turnIn:id=>proposeTyped({kind:'quest.turn_in',quest:id},`Turn in ${questTitle(id)}`,{immediate:true}),
+            abandon:id=>proposeTyped({kind:'quest.abandon',quest:id},`Abandon ${questTitle(id)}`,{immediate:true}),
             useNow:id=>systemAction('#use '+id,{type:'use',object:id,qty:1}),
-            useTurn:id=>proposeTyped({kind:'use',object:id},`Benutzen: ${itemName(id)}`),
+            useTurn:id=>proposeTyped({kind:'use',object:id},`Use ${itemName(id)}`),
             unequip:slot=>{const r=state()?.entities?.pc?.sheet?.equipment?.[slot];const ref=typeof r==='string'?r:r?.object || r?.id;
-                if(!ref){tell('Das ist nicht ausgerüstet.');return;}return systemAction('#unequip '+slot,{type:'unequip',object:'item.'+ref});},
+                if(!ref){tell('That item is not equipped.');return;}return systemAction('#unequip '+slot,{type:'unequip',object:'item.'+ref});},
             take:(id,qty)=>moveStack('take',id,qty),
             drop:(id,qty)=>moveStack('drop',id,qty),
-            give:(id,to,qty)=>proposeTyped({kind:'give',object:id,to,...(qty?{qty}:{})},`Geben: ${itemName(id)}${qty?` ×${qty}`:''} an ${to && state()?.entities?.[to] ? sceneHandle(state(),content(),to) : to}`,{immediate:true}),
+            give:(id,to,qty)=>proposeTyped({kind:'give',object:id,to,...(qty?{qty}:{})},`Give ${itemName(id)}${qty?` ×${qty}`:''} to ${to && state()?.entities?.[to] ? sceneHandle(state(),content(),to) : to}`,{immediate:true}),
             // User29 P16 (E5): an offered Passive is answered by the System command itself (the same path as typing it); a
             // Skill or the class choice stays a typed turn
             accept:(offer,replace)=>isPassiveOffer(offer)?sendSystem(`#passives accept ${offer}${replace?` replace ${replace}`:''}`)
-                :proposeTyped({kind:'development.accept',offer,...(replace?{replace}:{})},`Annehmen: ${offerName(offer)}`,{immediate:true}),
+                :proposeTyped({kind:'development.accept',offer,...(replace?{replace}:{})},`Accept ${offerName(offer)}`,{immediate:true}),
             decline:offer=>isPassiveOffer(offer)?sendSystem(`#passives decline ${offer}`)
-                :proposeTyped({kind:'development.decline',offer},`Ablehnen: ${offerName(offer)}`,{immediate:true}),
-            learn:(selection,what,duration)=>proposeTyped(selection,`Lernen: ${what}${duration?` (${duration})`:''}`),
+                :proposeTyped({kind:'development.decline',offer},`Decline ${offerName(offer)}`,{immediate:true}),
+            learn:(selection,what,duration)=>proposeTyped(selection,`Learn ${what}${duration?` (${duration})`:''}`),
             // .281 Etappe 7 (ENT-356): giving up a learning goal is the System command, confirmed in the pane
             abandonGoal:id=>sendSystem('#abandon '+id),
-            pay:id=>{const d=(state()?.decisions||[]).find(x=>x.id===id);if(!d){tell('Diese Zahlungskarte gilt nicht mehr.');return;}return sendSystem('#pay '+id);},
+            pay:id=>{const d=(state()?.decisions||[]).find(x=>x.id===id);if(!d){tell('This payment is no longer valid.');return;}return sendSystem('#pay '+id);},
             // E10 (§6.9): the jumps of a person card; nothing here is sent but the party's invitation (a request)
             talk:id=>wordsWith(id,talkDraft),
             // E8 (review of .275): a teacher's lesson starts with his own words (what to learn is his to name)
             teach:id=>wordsWith(id,teachDraft),
-            tradeWith:id=>setTimeout(()=>{const sel=box.querySelector('#avereth-trade select[aria-label="Gegenpartei"]');
+            tradeWith:id=>setTimeout(()=>{const sel=box.querySelector('#avereth-trade select[aria-label="Other party"]');
                 if(sel && [...sel.options].some(o=>o.value===id)){sel.value=id;sel.dispatchEvent(new Event('change'));}},60),
             // a mark is no draft and no hint (a hint holds back every send): it is told in the status line only
             // review of .275: a skill already chosen follows the new mark (its draft is made again, as a target button does)
             attackTarget:id=>{choice.target=id;choice.openFight=true;if(choice.action)selectChoice();else refresh();
-                tell(`Ziel markiert: ${sceneHandle(state(),content(),id)}. Fähigkeit wählen; angegriffen wird erst mit „Aktion senden“.`);
+                tell(`Target selected ${sceneHandle(state(),content(),id)}. Choose a skill, then press “Send action” to attack.`);
                 controls.querySelector('#avereth-action-targets')?.scrollIntoView?.({block:'nearest'});},
             invite:id=>sendSystem('#party invite '+id),
     };
@@ -370,7 +370,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const retryButton=box.querySelector('#avereth-action-retry');
         retryButton.hidden=typeof v==='string' || !v.retry;
         // Arch-Paket 4 (§13.7.4): an incomplete world takeover offers "Erneut übernehmen" (a user action, never automatic)
-        retryButton.textContent=typeof v==='object' && v.retryLabel || 'Abschluss prüfen / fortsetzen';
+        retryButton.textContent=typeof v==='object' && v.retryLabel || 'Check or resume turn';
         controls.querySelector('#avereth-action-send').disabled=generating || !!block;
     }
     // U28-02: the line under the aims of an area attack: what a fixed band and a foe as anchor do, and, when foes may act
@@ -381,12 +381,12 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // now (combat.js expected_band against act.target): if that foe leaves it before his turn or falls, the attack lapses
         // at no cost, even if others stand there; a foe as anchor is followed, and only on his turn does the engine check
         // reach and whom the area strikes there
-        const ahead=a?.ahead.length?`${a.ahead.map(name).join(', ')} ${a.ahead.length>1?'können':'kann'} vor ihm handeln. `:'';
-        const band=a=>`Die Fläche zielt auf das Band ${a.band}, in dem ${name(a.target)} jetzt steht. Verlässt ${name(a.target)} es vor seinem Zug oder fällt aus, entfällt der Angriff (ohne Kosten), auch wenn andere dort stehen.`;
-        const follow=a=>`Die Fläche folgt ${name(a.target)} in das Band, in dem er bei seinem Zug steht. Ob sie dort jemanden trifft und ob es in Reichweite liegt, prüft die Engine erst dann.`;
-        if(a?.aim==='band' && a.target)return (ahead?'Achtung: '+ahead:'')+band(a)+(ahead?' Einen Gegner als Anker wählen, damit die Fläche ihm folgt.':'');
+        const ahead=a?.ahead.length?`${a.ahead.map(name).join(', ')} ${a.ahead.length>1?'may':'may'} act before you. `:'';
+        const band=a=>`The attack targets the ${a.band}range band where ${name(a.target)} stands. If ${name(a.target)} leaves or falls before your turn, the attack is cancelled at no cost, even if others remain.`;
+        const follow=a=>`The attack follows ${name(a.target)} to their range band. Range and hits are checked on your turn.`;
+        if(a?.aim==='band' && a.target)return (ahead?'Warning '+ahead:'')+band(a)+(ahead?' Select an enemy to follow their position.':'');
         if(a?.aim==='target' && a.target)return ahead+follow(a);
-        return 'Festes Band: zielt auf das Band, in dem der gewählte Gegner jetzt steht; verlässt er es vor seinem Zug oder fällt aus, entfällt der Angriff (ohne Kosten), auch wenn andere dort stehen. Gegner als Anker: die Fläche folgt dem Gegner in sein Band; ob sie dort jemanden trifft, prüft die Engine bei seinem Zug.';
+        return 'Fixed range targets the current band. If the chosen enemy leaves or falls before your turn, the attack is cancelled at no cost. Follow target instead tracks the enemy and checks range on your turn.';
     }
     function refresh(){
         box.hidden=!enabled();controls.hidden=box.hidden;if(box.hidden){view=null;stageUpdate?.();return;}
@@ -416,22 +416,22 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // User20 R1 (UI-1 §4.1): outside a fight the attacks are "Kampf beginnen", open while foes are present, folded
         // when only someone attackable is; choosing a target or a skill only marks, the sent draft attacks
         const startFight=!s.encounter && targets.length && actions.length;
-        const fightStart=startFight?`<details class="avereth-combat-start"${projected.tactical || choice.openFight?' open':''}><summary>Kampf beginnen</summary><div class="avereth-action-buttons">${actions.map(button).join('')}</div><div class="av-note av-dim">Ziel und Fähigkeit wählen markiert nur; angegriffen wird erst mit „Aktion senden“.${actions.some(a=>a.kind==='move')?' „Näher gehen“ allein ist ein Schritt in der Szene, kein Kampfbeginn.':''}</div></details>`:'';
-        paint('#avereth-action-choices',`${s.encounter?`<div class="avereth-action-buttons">${actions.map(button).join('')}</div>`:fightStart}${items.length?`<details><summary>Gegenstände</summary><div class="avereth-action-buttons">${items.map(button).join('')}</div></details>`:''}`);
+        const fightStart=startFight?`<details class="avereth-combat-start"${projected.tactical || choice.openFight?' open':''}><summary>Start combat</summary><div class="avereth-action-buttons">${actions.map(button).join('')}</div><div class="av-note av-dim">Choose a target and skill, then press “Send action” to attack.${actions.some(a=>a.kind==='move')?' Moving closer alone does not start combat.':''}</div></details>`:'';
+        paint('#avereth-action-choices',`${s.encounter?`<div class="avereth-action-buttons">${actions.map(button).join('')}</div>`:fightStart}${items.length?`<details><summary>Items</summary><div class="avereth-action-buttons">${items.map(button).join('')}</div></details>`:''}`);
         const a=options.find(a=>a.key===choice.action);
         const offer=controls.querySelector('#avereth-surrender-terms');
         offer.hidden=a?.kind!=='surrender';
         if (!offer.hidden) {
             const recipients=negotiators(s).map(n=>new Option(n.label || n.name,n.id));
             const who=document.createElement('select');
-            who.setAttribute('aria-label','Verhandlungspartner');
-            who.replaceChildren(new Option('Anwesende ansprechen',''),...recipients);
+            who.setAttribute('aria-label','Negotiator');
+            who.replaceChildren(new Option('Speak to someone here',''),...recipients);
             who.value=choice.recipient || '';
             who.onchange=()=>{choice.recipient=who.value;selectChoice();};
-            offer.replaceChildren(Object.assign(document.createElement('legend'),{textContent:'Angebot'}),who);
+            offer.replaceChildren(Object.assign(document.createElement('legend'),{textContent:'Offer'}),who);
             for (const asset of surrenderAssets(s,content())) {
                 const label=document.createElement('label');
-                label.append(asset.name+(asset.slot?' (ausgerüstet)':'')+' · verfügbar '+asset.qty+' ');
+                label.append(asset.name+(asset.slot?' (equipped)':'')+' · available '+asset.qty+' ');
                 const qty=document.createElement('input');
                 Object.assign(qty,{type:'number',min:'0',step:'1',max:String(asset.qty),value:String(choice.quantities?.[asset.object] ?? 0)});
                 qty.dataset.averethAsset=asset.object;
@@ -440,13 +440,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             }
         }
         const negotiation=s.encounter?.negotiation;
-        let statusText=negotiation?'Antwort auf das Angebot steht aus.':'';
+        let statusText=negotiation?'Waiting for a response.':'';
         if (negotiation?.reply) {
             const reply=negotiation.reply, assets=surrenderAssets(s,content());
             const terms=reply.terms.map(l=>({...l,name:[...assets,...negotiation.released].find(a=>a.object===l.object)?.name}));
             statusText=actionLabel(s,content(),reply.speaker)+' · '+reply.evidence+
-                ' · Forderung '+(terms.length?describeTerms(terms):'ohne Gegenleistung');
-            if (negotiation.released.length) statusText+=' · Bereits herausgegeben '+describeTerms(negotiation.released);
+                ' · demand '+(terms.length?describeTerms(terms):'nothing in return');
+            if (negotiation.released.length) statusText+=' · Already handed over '+describeTerms(negotiation.released);
         }
         controls.querySelector('#avereth-negotiation-status').textContent=statusText;
         const mobility=a?.kind==='skill' && combatSlot(a,content(),s)==='minor';
@@ -455,8 +455,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const allowMinor=(projected.tactical || projected.approach) && a && a.kind!=='negotiation_answer' && (s.encounter || a.kind==='attack' || a.kind==='use' && a.needsTarget) && combatSlot(a,content(),s)==='major';
         controls.querySelector('#avereth-phase-controls').hidden=!allowMinor;
         const prior=minor.value;
-        minor.replaceChildren(new Option('Keine Nebenaktion',''));
-        if (allowMinor) for (const m of minorChoices()) minor.add(new Option(m.kind==='sidestep'?'Ausweichen · Distanzschutz':m.label,m.key));
+        minor.replaceChildren(new Option('No secondary action',''));
+        if (allowMinor) for (const m of minorChoices()) minor.add(new Option(m.kind==='sidestep'?'Dodge · ranged defense':m.label,m.key));
         minor.value=[...minor.options].some(o=>o.value===prior)?prior:'';
         // User29 P02: the step's own aim beside the area's anchor and band (three choices, each visible)
         const moveBox=controls.querySelector('#avereth-move-target-label'),moveSel=controls.querySelector('#avereth-move-target');
@@ -467,7 +467,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         controls.querySelector('#avereth-way-label').hidden=!(s.encounter?.line && (moving || a?.optionalTarget || a?.kind==='skill' && combatSlot(a,content(),s)==='minor'));
         moveBox.hidden=!moving;
         if(!moveBox.hidden){
-            moveSel.replaceChildren(new Option('(alle sichtbaren Gegner)',''),...targets.filter(t=>t.hostile || t.quarry).map(t=>new Option(t.label+(t.band?' · '+t.band:''),t.id)));
+            moveSel.replaceChildren(new Option('(all visible enemies)',''),...targets.filter(t=>t.hostile || t.quarry).map(t=>new Option(t.label+(t.band?' · '+t.band:''),t.id)));
             moveSel.value=[...moveSel.options].some(o=>o.value===(choice.moveTarget || ''))?(choice.moveTarget || ''):'';
         }
         order.hidden=!minor.value;
@@ -481,17 +481,17 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             // lost): the two ways to aim an area attack side by side, named: a fixed band, or a foe the area follows to the
             // band it stands in on his turn (the existing aim 'target', .281 GPT-280-05; the fight rules are unchanged)
             const anchors=[...new Set(choices.flatMap(b=>b.targets))].map(id=>targets.find(t=>t.id===id)).filter(t=>t?.hostile || t?.quarry);
-            if(choices.length)aims=`<span class="av-dim avereth-aim-group">Festes Band:</span>${aims}`
-                +(anchors.length?`<span class="av-dim avereth-aim-group">Gegner als Anker:</span>${anchors.map(t=>`<button type="button" data-avereth-aim="${escape(t.id)}" aria-pressed="${choice.aim==='target' && choice.target===t.id}">${escape(t.label)}${t.band?' · '+escape(t.band):''}</button>`).join('')}`:'')
+            if(choices.length)aims=`<span class="av-dim avereth-aim-group">Fixed range</span>${aims}`
+                +(anchors.length?`<span class="av-dim avereth-aim-group">Follow target</span>${anchors.map(t=>`<button type="button" data-avereth-aim="${escape(t.id)}" aria-pressed="${choice.aim==='target' && choice.target===t.id}">${escape(t.label)}${t.band?' · '+escape(t.band):''}</button>`).join('')}`:'')
                 +`<div class="av-note av-dim" id="avereth-aim-hint">${escape(aimHint(draft()))}</div>`;
         } else if(!activePanel && (a?.needsTarget || projected.tactical || choice.openFight)){
             aims=targets.filter(t=>projected.tactical?t.hostile || t.id===choice.target:true).map(t=>`<button type="button" data-avereth-aim="${escape(t.id)}" aria-pressed="${choice.target===t.id}">${escape(t.label)} · ${escape(t.band || '')}</button>`).join('');
             // User29 P01: a step or sprint needs no target; the first choice is the step among all visible foes
-            if(a?.optionalTarget && !a.needsTarget)aims=`<button type="button" data-avereth-aim="" aria-pressed="${!choice.target}">(alle sichtbaren Gegner)</button>`+aims;
-            else if(a?.optionalTarget && a.needsTarget)aims=`<span class="av-dim avereth-aim-group">Richtung wählen: Gegner links oder rechts</span>`+aims;
+            if(a?.optionalTarget && !a.needsTarget)aims=`<button type="button" data-avereth-aim="" aria-pressed="${!choice.target}">(all visible enemies)</button>`+aims;
+            else if(a?.optionalTarget && a.needsTarget)aims=`<span class="av-dim avereth-aim-group">Choose a direction, left or right</span>`+aims;
         } else if(activePanel && a?.optionalTarget && !a.needsTarget){
             // in a fight the foes are chosen in the combat panel; the step among all of them is chosen here
-            aims=`<button type="button" data-avereth-aim="" aria-pressed="${!choice.target}">(alle sichtbaren Gegner)</button>`;
+            aims=`<button type="button" data-avereth-aim="" aria-pressed="${!choice.target}">(all visible enemies)</button>`;
         }
         paint('#avereth-action-targets',aims);
         const d=draft();chip.hidden=!d && !choice.hint;controls.querySelector('#avereth-action-send-row').hidden=!d;
@@ -564,7 +564,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(!v?.ok)return {text:'',approach:false};
         // GPT-K307 (Nichtblocker): die Stufe der Annäherung kommt aus der Vorschau, nicht aus dem eigenen Hinweistext
         const only=!!v.preview?.approach_only;
-        return {approach:only?'only':'both',text:only ? ' — „Näher gehen“ zusätzlich wählen: der Schritt bringt dich näher, für den Angriff reicht er noch nicht (er bleibt aus).' : ' — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.'};
+        return {approach:only?'only':'both',text:only ? ' — Choose “Move closer” to approach. You will still be out of range to attack.' : ' — Choose “Move closer” to move and attack together.'};
     }
     function selectChoice(){
         drafts.delete(key());
@@ -599,8 +599,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
                     : targets.find(t=>t.hostile && t.band===choice.band) || (!available.length && targets.find(t=>t.hostile));
                 const attempted=anchor && compose({...selection, target:anchor.id, band:anchor.band});
                 const reason=attempted && validateActionSelection(attempted,state(),content()).reason;
-                return explain(reason || (aim.missing==='target'?'Das gewählte Ziel ist mit diesem Angriff nicht erreichbar. Ziel oder Band neu wählen.'
-                    : available.length?'Angriffsband wählen.':'Kein erreichbares Angriffsband.'));
+                return explain(reason || (aim.missing==='target'?'Out of reach. Choose another target or range.'
+                    : available.length?'Select a range band.':'No range band in reach.'));
             }
             selection.target=aim.target;selection.band=aim.band;selection.aim=aim.aim;
         }else if(a.optionalTarget && choice.way) {
@@ -610,12 +610,12 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             // Mechanik-Naturtest HUD-10 (M3-W-32047-T1 #11, #22: "Aktionsziel wählen." in a fight with one foe left, one more
             // look each): the one foe there is is the target of an action against a foe; with several he chooses
             if(!choice.target){const foes=targets.filter(t=>t.hostile);if(foes.length===1)choice.target=foes[0].id;}
-            if(!choice.target)return explain(a.optionalTarget?'Richtung wählen: Gegner links oder rechts (ein Ziel wählen).':'Aktionsziel wählen.');selection.target=choice.target;}
+            if(!choice.target)return explain(a.optionalTarget?'Choose a target to the left or right.':'Choose a target.');selection.target=choice.target;}
         // User29 P01: a target he chose for his step or sprint is kept; without one the step goes among all visible foes
         else if(a.optionalTarget && choice.target)selection.target=choice.target;
         const main=selection;
         selection=compose(main);
-        if (!selection) return explain('Ziel für die Annäherung wählen.');
+        if (!selection) return explain('Choose who to approach.');
         const check=validateActionSelection(selection,state(),content());
         if(!check.ok){
             // G2: the step closer that makes this attack possible is offered as one choice (the stage's button)
@@ -624,14 +624,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }
         const affected=check.preview?.targets || [];
         // .281 (GPT-280-05): the label says whether he aims at a foe ("Ziel …") or at a band ("Band …")
-        let label=a.label+aimLabel(main,id=>actionLabel(state(),content(),id))+(affected.length>1?` · trifft: ${affected.map(id=>actionLabel(state(),content(),id)).join(', ')}`:'');
+        let label=a.label+aimLabel(main,id=>actionLabel(state(),content(),id))+(affected.length>1?` · hits ${affected.map(id=>actionLabel(state(),content(),id)).join(', ')}`:'');
         const walks=check.preview?.paths || (check.preview?.move?[check.preview.move]:[]);
         for(const m of walks) if(Number.isFinite(m.from)) label+=' · '+[m.from,m.via,m.to].filter(Number.isFinite).join(' → ');
         if(a.kind==='surrender'){
             const assets=surrenderAssets(state(),content());
-            label+=' · '+(main.terms.map(l=>l.qty+' × '+assets.find(a=>a.object===l.object).name).join(' + ') || 'ohne Gegenleistung');
+            label+=' · '+(main.terms.map(l=>l.qty+' × '+assets.find(a=>a.object===l.object).name).join(' + ') || 'nothing in return');
         }
-        if(a.kind==='skill' && main.dir)label+=main.dir==='away'?' · zurück':' · näher';
+        if(a.kind==='skill' && main.dir)label+=main.dir==='away'?' · back':' · closer';
         // User29 P01/P04: the bands the step or sprint changes now (the engine's own functions; no promise for after the
         // others' turns)
         if(check.preview?.steps?.length)label+=' · '+check.preview.steps.map(x=>`${actionLabel(state(),content(),x.id)} ${x.from} → ${x.to}`).join(', ');
@@ -639,18 +639,18 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             const m=minorChoices().find(o=>o.key===minor.value);
             const step=selection.steps[choice.minorFirst?0:1];
             const second=m.label+(step.target?' · '+actionLabel(state(),content(),step.target):step.direction==='left'?' ←':step.direction==='right'?' →':'');
-            if (check.preview.band && main.band && check.preview.band!==main.band) label+=' · Angriffsband '+check.preview.band;
+            if (check.preview.band && main.band && check.preview.band!==main.band) label+=' · range '+check.preview.band;
             label=choice.minorFirst?second+' → '+label:label+' → '+second;
             if(check.preview.costs.length) label+=' · '+check.preview.costs.map(c=>c.amount+' '+c.resource.toUpperCase()).join(' + ');
             // N5 B (Mechanikrunde, ENT-421): before a fight the step is made, the attack still out of reach is not
-            if(check.preview.approach_only) label+=' · nur die Annäherung: der Angriff bleibt danach außer Reichweite';
+            if(check.preview.approach_only) label+=' · move only, still out of attack range';
         } else if(check.preview.cost && a.skill) {
             const resource=skillOf(content(),a.skill,state())?.cost?.resource;
             if(resource)label+=' · '+check.preview.cost+' '+resource.toUpperCase();
         }
         // .280 (FV4): before the fight begins, who may act first (no promise: the order is drawn as it begins)
         // U28-02: a fixed band is no promise that the foes stay in it; a chosen foe is followed (aimHint says it in full)
-        if(check.preview?.ahead?.length)label+=' · vor ihm am Zug möglich: '+check.preview.ahead.map(id=>actionLabel(state(),content(),id)).join(', ')+(main.aim==='band'?' (festes Band)':main.aim==='target'?' (folgt dem Ziel)':'');
+        if(check.preview?.ahead?.length)label+=' · may act before you '+check.preview.ahead.map(id=>actionLabel(state(),content(),id)).join(', ')+(main.aim==='band'?' (fixed range)':main.aim==='target'?' (follows target)':'');
         const area=a.area && main.band?{aim:main.aim,band:main.band,target:main.target,ahead:check.preview?.ahead || []}:undefined;
         drafts.set(key(),{selection,label,mode:settings().actionTextMode || 'hud_free',base_revision:stampNow(),...(area?{area}:{})});refresh();
     }
@@ -662,7 +662,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const selection={...d.selection};if(e.target.checked)selection.stealth=true;else delete selection.stealth;
         const check=validateActionSelection(selection,state(),content());
         if(!check.ok){tell(check.reason);refresh();return;}
-        d.selection=selection;d.label=`Reise: ${selection.label}${selection.stealth?` · ${d.stealth.label.toLowerCase()}`:''}`;refresh();
+        d.selection=selection;d.label=`Travel ${selection.label}${selection.stealth?` · ${d.stealth.label.toLowerCase()}`:''}`;refresh();
     };
     direction.onchange=selectChoice;
     // HUD-01: a side action that steps closer goes before the attack unless he turns the order (⇄ Tauschen)
@@ -683,11 +683,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     controls.querySelector('#avereth-tactic-send').onclick=()=>{
         const box=controls.querySelector('#avereth-tactic-ask'),value=box.querySelector('select').value;
         if(!value || box.hidden)return;
-        const field=textarea(),busy=blocked() || (generating && 'Erzählung läuft.') || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
-            || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.') || null;
+        const field=textarea(),busy=blocked() || (generating && 'Narration in progress.') || ((field.disabled || field.readOnly) && 'Input locked.')
+            || (field.value.trim() && 'Send or clear your message first.') || null;
         if(busy){tell(busy);return;}
         const ask=tacticAsk(state(),content(),{draft:!!draft()}),option=ask?.options.find(o=>o.value===value);
-        if(!option){refresh();tell('Die Welt hat sich geändert. Auswahl prüfen.');return;}
+        if(!option){refresh();tell('The world has changed. Check your selection.');return;}
         // .280 (FV2): within an agreed lead the instruction costs no turn: the drafted action stays for his own send (its
         // base follows the booked instruction once it still holds there: rebase, see refresh). .281 (GPT-280-06, ENT-306):
         // whether the lead holds is the chosen companion's, not everyone's: a request to one outside it is his turn
@@ -702,14 +702,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     controls.querySelector('#avereth-action-revise').onclick=async()=>{
         try {
             const c=context(),d=draft(),u=c.chat.findLastIndex(m=>m.is_user),m=c.chat[u],r=m?.extra?.avereth,old=actionInputOf(m);
-            if(!d || !old || !r?.action_error || r.events?.length || c.chat.slice(u+1).some(m=>m.extra?.avereth?.events?.length))throw new Error('Nur die letzte noch ungebuchte Auswahl kann hier ersetzt werden');
+            if(!d || !old || !r?.action_error || r.events?.length || c.chat.slice(u+1).some(m=>m.extra?.avereth?.events?.length))throw new Error('Only the last pending selection can be replaced here');
             const check=validateActionSelection(d.selection,state(),content());if(!check.ok)throw new Error(check.reason);
             m.extra.avereth_action_input={...old,revision:old.revision+1,text:m.mes,mode:'hud_roleplay',selection:structuredClone(d.selection),label:d.label,base_revision:actionPrefix(c.chat,u)};
             displayInput(m,m.extra.avereth_action_input);
             const owner=key();while(c.chat.at(-1)?.extra?.avereth_notice_for===u)c.chat.pop();
             await save(c);drafts.delete(owner);
-            if(key()!==owner)throw new Error('Ursprungschat hat gewechselt');
-            await c.reloadCurrentChat();if(key()!==owner)throw new Error('Ursprungschat hat gewechselt');
+            if(key()!==owner)throw new Error('Chat changed');
+            await c.reloadCurrentChat();if(key()!==owner)throw new Error('Chat changed');
             await context().generate('regenerate');
         }catch(e){tell(e.message);}
     };
@@ -727,11 +727,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const block=blocked({slash:/^\s*\//.test(textarea().value)});if(block)return block;
         if(passSystem && textarea().value.trim()===passSystem)return null;
         // HUD-01: a mark that is no action yet stops the send and says that "Entfernen" sends his words alone
-        const d=draft();if(!d)return choice.hint ? `HUD-Auswahl nicht sendbar: ${choice.hint} (oder „Entfernen“: nur der Text wird gesendet)` : null;
-        if(/^\s*[#/]/.test(textarea().value))return 'Systembefehl: Auswahl zuerst entfernen';
-        if(d.expectedText !== undefined && d.expectedText !== textarea().value)return 'Handelstext geändert. Bitte Auswahl entfernen und neu bestätigen.';
+        const d=draft();if(!d)return choice.hint ? `Cannot send selection ${choice.hint} or press “Remove” to send just the text` : null;
+        if(/^\s*[#/]/.test(textarea().value))return 'Remove the selection before using a command';
+        if(d.expectedText !== undefined && d.expectedText !== textarea().value)return 'Trade text changed. Remove and confirm the selection again.';
         rebaseKept();
-        if(d.base_revision!==stampNow())return 'Die Welt hat sich geändert. Aktion erneut auswählen.';
+        if(d.base_revision!==stampNow())return 'The world has changed. Select your action again.';
         const valid=validateActionSelection(d.selection,state(),content());return valid.ok?null:valid.reason;
     }
     function intercept(e){
@@ -770,11 +770,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const quest=event.target.closest?.('[data-avereth-quest]');
         if(quest && quest.closest('#chat')){
             event.preventDefault();
-            if(blocked() || generating){tell(blocked() || 'Erzählung läuft');return;}
-            if(draft()){tell('Eine Aktion ist bereits gewählt. Erst senden oder entfernen.');return;}
+            if(blocked() || generating){tell(blocked() || 'Narrating');return;}
+            if(draft()){tell('Send or remove the selected action first.');return;}
             const selection={id:uid(),kind:'quest.accept',quest:quest.dataset.averethQuest},check=validateActionSelection(selection,state(),content());
             if(!check.ok){tell(check.reason);return;}
-            drafts.set(key(),{selection,label:`Annehmen: ${state().quests[selection.quest].title}`,mode:settings().actionTextMode || 'hud_free',base_revision:stampNow()});
+            drafts.set(key(),{selection,label:`Accept ${state().quests[selection.quest].title}`,mode:settings().actionTextMode || 'hud_free',base_revision:stampNow()});
             refresh();if(!textarea().value.trim())document.getElementById('send_but')?.click();return;
         }
         const go=event.target.closest?.('[data-avereth-travel]');
@@ -820,10 +820,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     }
     function stageChoice(input,revision) {
         if(!enabled() || revision!==stampNow() || controlsOrigin!==key() || generating || binding || blocked()){
-            tell('Zug läuft oder die Szene wurde geändert. Auswahl erneuern.');return false;
+            tell('Turn in progress or scene changed. Select again.');return false;
         }
         if(draft()?.pane || ['go','trade.accept','trade.ask','quest.accept'].includes(draft()?.selection.kind)){
-            tell('Eine andere Aktion ist vorbereitet. Erst senden oder entfernen.');return false;
+            tell('Send or clear the prepared action first.');return false;
         }
         if(input.action && !options.some(a=>a.key===input.action))return false;
         if([input.moveTarget,input.reference].some(id=>id && !targets.some(t=>t.id===id)))return false;
@@ -841,7 +841,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     }
     function reserve(type,params,dryRun){
         if(dryRun || !enabled() || type && type!=='normal')return;
-        if(!capture || originKey(capture.origin)!==key()){if(capture)capture.blocked='Ursprungschat hat gewechselt';return;}
+        if(!capture || originKey(capture.origin)!==key()){if(capture)capture.blocked='Chat changed';return;}
         capture.blocked=refusal();if(capture.blocked){tell(capture.blocked);return;}
         // .277 (decision E3): the narrated turn has started: the open pane closes (not for a system action)
         if(!capture.system)hub?.closeForTurn?.();
@@ -861,8 +861,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     async function bind(index){
         const c=context(),owner=capture,p=c.chatMetadata.pending_action_input;if(!p)return;
         if(index!==p.index || !c.chat[index]?.is_user || c.chat[index].mes!==p.expectedText || originKey(p.input.origin)!==key() || actionPrefix(c.chat,index)!==p.input.base_revision){
-            if(capture)capture.blocked='HUD-Eingabe passt nicht zur gespeicherten Nachricht; nicht ausgeführt';
-            tell('Eingabebindung offen – Auswahl und Text prüfen');return;
+            if(capture)capture.blocked='Action skipped. Selection and saved message differ.';
+            tell('Check your selection and message');return;
         }
         c.chat[index].extra ||= {};c.chat[index].extra.avereth_action_input=structuredClone(p.input);
         displayInput(c.chat[index],p.input);
@@ -874,10 +874,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     }
     async function guard(){
         if(binding?.key===key())await binding.promise;
-        if(capture && (capture.blocked || originKey(capture.origin)!==key()))return capture.blocked || 'Ursprungschat hat gewechselt';
+        if(capture && (capture.blocked || originKey(capture.origin)!==key()))return capture.blocked || 'Chat changed';
         const c=context(),p=c.chatMetadata.pending_action_input;
-        if(p){await bind(p.index);if(c.chatMetadata.pending_action_input)return 'Nicht eindeutig gebundene HUD-Auswahl';}
-        if(capture?.reserved && capture.bound===undefined)return 'HUD-Bindung wurde nicht bestätigt';
+        if(p){await bind(p.index);if(c.chatMetadata.pending_action_input)return 'Ambiguous HUD selection';}
+        if(capture?.reserved && capture.bound===undefined)return 'HUD selection unconfirmed';
         return null;
     }
     const c=context(),e=c.eventTypes;

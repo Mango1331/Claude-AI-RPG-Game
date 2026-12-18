@@ -48,14 +48,14 @@ test('E3/F3: the tabs: open when calm; travel, contracts, trade and rest closed 
     assert.ok(pending.pending_combat.length && !pending.encounter, 'an attack about to begin, no encounter yet');
     for (const s of [fight, pending]) {
         const t = tabStates(s, content, { trade: 1, travel: 3 });
-        for (const k of FIGHT) assert.equal(t[k].disabled, 'Nicht während eines Kampfes.', k);
+        for (const k of FIGHT) assert.equal(t[k].disabled, 'Unavailable during combat.', k);
         for (const k of ['present', 'inventory', 'sheet']) assert.equal(t[k].disabled, undefined, `${k}: readable in a fight`);
     }
 });
 
 test('E3: character creation closes every tab with its reason; a generating turn leaves them readable (busy), not closed', () => {
     const creation = tabStates(foldChat(SC.s01_stadt.chat, 1).state, content, { trade: 1 });
-    for (const [k, t] of Object.entries(creation)) assert.equal(t.disabled, 'Charaktererstellung läuft.', k);
+    for (const [k, t] of Object.entries(creation)) assert.equal(t.disabled, 'Creating character.', k);
     const busy = tabStates(foldChat(SC.s01_stadt.chat, 74).state, content, { generating: true, trade: 1 });
     for (const [k, t] of Object.entries(busy)) assert.deepEqual([t.busy, t.disabled], [true, undefined], k);
 });
@@ -65,7 +65,7 @@ test('E8/F3: the final answers of the Charakter pane (accept, decline, later) wa
     assert.ok(g.calm && g.offers.some((o) => o.kind === 'class') && g.offers.some((o) => o.kind !== 'class'), 'a class offer and another offer');
     const enabled = (html, label) => [...html.matchAll(/<button\b[^>]*>([^<]*)<\/button>/g)].filter((b) => b[1].trim() === label).map((b) => !/\bdisabled\b/.test(b[0]));
     const calmHtml = sheetHtml(m, g, {}), fightHtml = sheetHtml(m, { ...g, calm: false }, {});
-    for (const label of ['Annehmen…', 'Ablehnen…', 'Später', 'Wählen…']) {
+    for (const label of ['Accept…', 'Decline…', 'Later', 'Choose…']) {
         const a = enabled(calmHtml, label), b = enabled(fightHtml, label);
         assert.ok(a.length > 0 && a.every(Boolean), `${label}: offered when calm`);
         assert.ok(b.length === a.length && b.every((x) => !x), `${label}: closed outside a calm moment`);

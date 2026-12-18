@@ -4142,7 +4142,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     function refusedCard(k) {
         for (const d of (s.decisions || []).filter((x) => x.kind === 'payment' && x.state === 'needs_confirmation' && x.turn === s.turn && String(x.source?.seq) === String(k))) {
             emit({ t: 'decision.closed', d: { id: d.id, status: 'refused' } });
-            const line = `ZAHLUNG ABGELEHNT — ${entityLabel(s, d.seller)} nimmt ${d.amount_gold} Gold (${String(d.what).slice(0, 80)}) nicht an. Die Karte ist geschlossen; nichts hat den Besitzer gewechselt.`;
+            const line = `PAYMENT DECLINED — ${entityLabel(s, d.seller)} declined ${d.amount_gold} Gold (${String(d.what).slice(0, 80)}). Offer closed. Nothing transferred.`;
             if (!system.includes(line)) system.push(line);
             corrections.push(`PAYMENT REFUSED — ${entityLabel(s, d.seller)} refused ${d.amount_gold} gold (${String(d.what).slice(0, 80)}) in the last reply; that card is closed and nothing changed hands. Alaric may ask again.`);
         }
@@ -5342,7 +5342,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const correction = `${entityLabel(s, seller)} sells ${target.what} at the engine's fixed price, ${formatGold(each)} each; the ${told} gold the story named (or haggled) does not apply. Tell that price if the story names one.`;
             if (!corrections.includes(correction)) corrections.push(correction);
             // Nutzertest N1-T-41004 #10: eine bedingte Zeile hat ihre Notiz NOT A BINDING OFFER; kein Preisschild daneben
-            if ((target.terms ?? 'firm') === 'firm') system.push(`PREISSCHILD — ${entityLabel(s, seller)} · ${unitsText(target.what, line.qty)} · ${each * line.qty} Gold (erzählt: ${told} Gold; es gilt der Engine-Preis)`);
+            if ((target.terms ?? 'firm') === 'firm') system.push(`CONFIRMED PRICE — ${entityLabel(s, seller)} · ${unitsText(target.what, line.qty)} · ${each * line.qty} Gold (quoted ${told} gold, confirmed price applies)`);
         }
         // dieselbe Ware zweimal in einer Erzählung („ihr eigener Trank, der vom Fuhrmann“, beide derselbe Katalogtrank) ist
         // eine Zeile, die erste Nennung, zum Engine-Preis; der Betrag der zweiten ist told (oben). Keine Summe der Mengen:
@@ -5593,7 +5593,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 reject({ seq: d.seq ?? 0, type: 'bid', seller: buyer, bid: true, objects: lines.map((l) => l.object), what: goods, told_gold: said, price_gold: sum },
                     'price_told', `the reply named ${said} gold for ${goods}; the engine buys at ${sum} gold`);
                 corrections.push(`${entityLabel(s, buyer)} buys ${goods} at the engine's fixed price, ${formatGold(sum)}; the ${said} gold the story named does not apply. Tell that price if the story names one.`);
-                system.push(`PREISSCHILD — ${entityLabel(s, buyer)} kauft ${goods} · ${sum} Gold (erzählt: ${said} Gold; es gilt der Engine-Preis)`);
+                system.push(`CONFIRMED PRICE — ${entityLabel(s, buyer)} buys ${goods} · ${sum} Gold (quoted ${said} gold, confirmed price applies)`);
             }
             t = { ...t, price: sum };
         }

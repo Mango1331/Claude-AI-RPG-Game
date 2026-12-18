@@ -4,10 +4,6 @@ export default {
     id: 'head',
     weight: 1,
     offers(w) {
-        return w.levels().filter((lv) => lv.head).map((lv) => {
-            const o = w.head(lv);
-            o.frame = { ...o.frame, why: `a bounty of the Guild on ${o.frame.title.replace(/^The /, 'the ')}, who holds level ${lv.floor} of ${lv.name}` };
-            return o;
-        });
+        return w.levels().filter(lv => lv.head).map(lv => w.head(lv));
     },
 };

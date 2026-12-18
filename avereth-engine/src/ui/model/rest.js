@@ -5,14 +5,14 @@ import { pauseSafety } from '../../v4/pulse.js';
 import { townExposure } from '../../v4/settlement.js';
 
 const LINES = {
-    dungeon: 'Im Dungeon: Eine Rast kann jederzeit unterbrochen werden.',
-    safe: 'Unter einem Dach: Hier rastet es sich ruhig.',
-    street: 'Auf der Straße: Leute kommen vorbei; eine Rast kann gestört werden.',
+    dungeon: 'Dungeon rest may be interrupted at any time.',
+    safe: 'Sheltered. You can rest peacefully here.',
+    street: 'Passing travellers may interrupt roadside rest.',
     // .278 B1 (1C, 1D): an open place of a town, a place of a town nothing marks as a building, a sheltered camp
-    open: 'Auf einem offenen Platz: Leute kommen vorbei; eine Rast kann gestört werden.',
-    unknown: 'Kein gesicherter Innenraum: Eine Rast kann gestört werden.',
-    sheltered: 'Geschützter Lagerplatz: Wetter stört die Rast nicht; andere Gefahren bleiben möglich.',
-    exposed: 'Unter freiem Himmel: Eine Rast kann gestört werden.',
+    open: 'Passersby may interrupt your rest.',
+    unknown: 'Unsecured interior. Rest may be interrupted.',
+    sheltered: 'Sheltered camp. Safe from weather, but other dangers remain.',
+    exposed: 'Open sky. Rest may be interrupted.',
 };
 /** The qualitative line of this place for a rest ('' without a place). */
 export function restPlaceLine(s, content) {

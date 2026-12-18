@@ -33,13 +33,13 @@ test('Two actual level gains and a floor boss appear in a single non-mutating re
     assert.equal(m.offers, true);
     assert.deepEqual(m.items.filter(o => o.special).map(o => o.name), ['E-Rank Skill Stone', 'E-Rank Ossuary Lord Trophy']);
     const html = rewardsHtml(m);
-    for (const text of ['Stufe 20', '→ 21', '→ 22', '+3610 XP', '10 Punkte verteilen', 'data-avs-focus="points"',
-        'E-Rank Ossuary Lord Trophy', 'Richtwert 800 Gold', 'Richtwert 180 Gold', 'Return Stone']) {
+    for (const text of ['Level 20', '→ 21', '→ 22', '+3610 XP', '10 Assign points', 'data-avs-focus="points"',
+        'E-Rank Ossuary Lord Trophy', 'Market price 800 Gold', 'Market price 180 Gold', 'Return Stone']) {
         assert.ok(html.includes(text), text);
     }
     assert.equal(html.match(/<article/g).length, 1);
     assert.match(html, /data-honor="boss"/);
-    assert.match(html, /Boss bezwungen/);
+    assert.match(html, /Boss defeated/);
     assert.match(html, /avr-champion/);
     assert.match(html, /avr-banner/);
     assert.match(html, /avr-corona/);
@@ -56,11 +56,11 @@ test('Honor is for a defeated visible hostile, never a hidden or unengaged boss'
     const m = rewardModel(r, content);
     assert.equal(m.elite, true);
     assert.equal(m.boss, false);
-    assert.match(rewardsHtml(m), /Elitesieg/);
+    assert.match(rewardsHtml(m), /Elite victory/);
     r.after.scene.concealed = [foe];
     const masked = rewardModel(r, content);
     assert.equal(masked.elite, false);
-    assert.doesNotMatch(rewardsHtml(masked), /Elitesieg|Boss bezwungen/);
+    assert.doesNotMatch(rewardsHtml(masked), /Elite victory|Boss defeated/);
 });
 
 test('Identical drops share one count on the plate and stay separate in inventory', () => {
@@ -104,7 +104,7 @@ test('Mastery ends on a full bar, no progress from an uncommitted or incomplete 
     assert.deepEqual(rewardModel(r, content).progress, []);
     r.after.entities.pc.sheet.skills[first.skill] = first.to;
     const html = rewardsHtml(rewardModel(r, content));
-    assert.match(html, /&lt;Lance&gt;[\s\S]*P4 → P5[\s\S]*Gemeistert[\s\S]*--avr-to:1/);
+    assert.match(html, /&lt;Lance&gt;[\s\S]*P4 → P5[\s\S]*Mastered[\s\S]*--avr-to:1/);
     assert.doesNotMatch(html, /<Lance>|0\/75 PP|Basic Attack/);
 });
 
@@ -113,9 +113,9 @@ test('A small guild notice mentions the document only when it was actually recei
     const m = rewardModel(r, content);
     const html = rewardsHtml(m);
     assert.ok(html.includes('avr-brief'));
-    assert.ok(html.includes('Auftrag angenommen'));
+    assert.ok(html.includes('Quest accepted'));
     assert.ok(html.includes('Clear Mossback Warrens Level 1'));
-    assert.ok(html.includes('Gildenschein im Gepäck'));
+    assert.ok(html.includes('Guild slip in pack'));
     const events = r.events.filter(e => e.t !== 'object.created');
     assert.equal(rewardModel({ ...r, events }, content).slip, false);
 });
@@ -123,11 +123,11 @@ test('A small guild notice mentions the document only when it was actually recei
 test('Registration and shopping are compact. Even a victory without level gains earns the seal.', () => {
     const join = rewardModel(receipt('s01_stadt', 9), content);
     assert.ok(join.registered);
-    assert.match(rewardsHtml(join), /avr-brief[\s\S]*registriert[\s\S]*Novice[\s\S]*−20 Gold/);
+    assert.match(rewardsHtml(join), /avr-brief[\s\S]*Registered with the guild[\s\S]*Novice[\s\S]*−20 Gold/);
     assert.match(rewardsHtml(rewardModel(receipt('s08_handel', 23), content)), /avr-brief[\s\S]*−2 Gold[\s\S]*trail ration/);
     const win = rewardModel(receipt('s01_stadt', 91), content);
     assert.deepEqual(win.levels, []);
-    assert.match(rewardsHtml(win), /avr-festival[\s\S]*Sieg[\s\S]*\+255 XP/);
+    assert.match(rewardsHtml(win), /avr-festival[\s\S]*Victory[\s\S]*\+255 XP/);
 });
 
 test('A handover uses the visible change of holder, including part of a stack', () => {
@@ -138,12 +138,12 @@ test('A handover uses the visible change of holder, including part of a stack', 
     const after = structuredClone(before);
     applyEvent(after, hand);
     const outgoing = rewardModel({ before, after, events: [hand] }, content);
-    assert.match(rewardsHtml(outgoing), /avr-brief[\s\S]*Übergeben/);
+    assert.match(rewardsHtml(outgoing), /avr-brief[\s\S]*Hand over/);
     const back = { t: 'object.moved', d: { id: 'obj.part', to: { entity: 'pc' } } };
     const final = structuredClone(after);
     applyEvent(final, back);
     const received = rewardModel({ before: after, after: final, events: [back] }, content);
-    assert.match(rewardsHtml(received), /avr-brief[\s\S]*Erhalten[\s\S]*Wolf Fang/);
+    assert.match(rewardsHtml(received), /avr-brief[\s\S]*Received[\s\S]*Wolf Fang/);
     assert.equal(received.items[0].count, 1);
     final.objects['obj.part'].hidden = true;
     assert.equal(rewardModel({ before: after, after: final, events: [back] }, content), null);
@@ -258,9 +258,9 @@ test('No benefit inferred from another actor, unknown places, a hidden enemy, a 
 
 test('Learning, evolution, guild and rank use named, distinct presentations', () => {
     for (const [name, i, expected] of [
-        ['s07_kampf', 45, ['Neue Fähigkeit', 'Rimed Aegis Ward']],
-        ['s10_charakter', 83, ['Weiterentwickelt', 'Ascendant Flame Lance']],
-        ['s10_charakter', 85, ['Klassenentwicklung', "Spellweaver's Insight"]],
+        ['s07_kampf', 45, ['New skill', 'Rimed Aegis Ward']],
+        ['s10_charakter', 83, ['Evolved', 'Ascendant Flame Lance']],
+        ['s10_charakter', 85, ['Class progression', "Spellweaver's Insight"]],
     ]) assert.deepEqual(rewardModel(receipt(name, i), content).learned, [expected]);
     const entry = rewardModel(receipt('s01_stadt', 9), content);
     assert.equal(entry.guild, 'Novice');
@@ -270,8 +270,8 @@ test('Learning, evolution, guild and rank use named, distinct presentations', ()
     after.entities.pc.sheet.level = 15;
     const events = [{ t: 'level.up', d: { id: 'pc', level: 15 } }];
     const html = rewardsHtml(rewardModel({ before, after, events }, content));
-    assert.match(html, /Rangaufstieg/);
-    assert.match(html, /Rang E/);
+    assert.match(html, /Rank up/);
+    assert.match(html, /Rank E/);
 });
 
 test('Equipped gear and direct links to three chapters reflect the current hero', () => {

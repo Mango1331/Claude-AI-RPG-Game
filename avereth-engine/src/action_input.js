@@ -75,7 +75,7 @@ export function actionPrefix(chat, end = chat.length) {
 export const actionInputOf = msg => msg?.extra?.avereth_action_input || null;
 const refusal = reason => ({ok:false,reason});
 /** User29 P01: on the party line with foes on both sides a step without a target needs his choice of side. */
-const SIDE_CHOICE = 'Richtung wählen: Gegner links oder rechts (ein Ziel wählen).';
+const SIDE_CHOICE = 'Choose a target to the left or right.';
 export const sideChoice = (state,dir) => !!state?.encounter?.line && /^Choose which side/.test(projectedStep(state.encounter,'pc',dir,null,{state}).illegal || '');
 const sideRefusal = (illegal) => refusal(/^(?:Sprint: )?Choose which side/.test(illegal || '') ? SIDE_CHOICE : illegal);
 /**
@@ -156,7 +156,7 @@ function validatePhase(selection,state,content) {
     if (!selection.id || typeof selection.id !== 'string' || Object.keys(selection).some(k => !['id','kind','steps'].includes(k)) ||
         !Array.isArray(selection.steps) || selection.steps.length !== 2 ||
         selection.steps.some(s => !s || !['attack','skill','move','use','sidestep','flee','surrender'].includes(s.kind) || s.approach))
-        return refusal('Unerlaubte Kombination');
+        return refusal('Invalid combination');
     const target = selection.steps.find(a => a.kind === 'attack' || a.kind === 'use' && a.target)?.target;
     const steps=selection.steps.map(s=>s.kind==='use' ? {kind:'attack',target:s.target,item:s.object,skill:itemEffectOf(content,tradeObject(state,content,s.object))?.id} : s);
     const enc = target ? previewEncounter(state,content,target,{...steps.find(s=>s?.kind==='attack'),phase:steps}) : state.encounter;
@@ -177,14 +177,14 @@ function validatePhase(selection,state,content) {
         if(!partial || partial.refuse) return partial?.refuse ? refusal(partial.refuse) : checked;
         return {ok:true,mapped:lowerActionSelection(single,state,content),preview:approachPreview(partial,state,enc)};
     }
-    if (!state.encounter && enc?.ambush) return refusal('Hinterhalt: Der erste Zug erlaubt eine einzelne Eröffnungsaktion. Wähle nur den Angriff.');
-    if (!enc || !state.encounter && !target) return refusal('Eine Kombination braucht einen regulären Kampfzug oder offenen Erstschlag');
+    if (!state.encounter && enc?.ambush) return refusal('Ambush allows one opening action. Choose the attack alone.');
+    if (!enc || !state.encounter && !target) return refusal('Combos require a regular combat turn or an open first strike');
     const projected = {...state, encounter:enc};
     const phase = [];
     for (const step of selection.steps) {
         const checked = validateActionSelection(step, projected, content, {ordered:true});
         if (!checked.ok) return checked;
-        if (checked.mapped.route !== 'v3') return refusal('Diese Handlung ist kein Kampfakt');
+        if (checked.mapped.route !== 'v3') return refusal('This is not a combat action');
         phase.push(checked.mapped.intent);
     }
     const checked = orderedPhase({enc,content,state:projected,c:true},phase,{preview:true});
@@ -202,7 +202,7 @@ function validatePhase(selection,state,content) {
     // chose stays his target when it moves before his own turn (the attack is checked again there and must be legal)
     const aimed=selection.steps.findIndex(step=>step.kind==='attack' && step.band);
     if(aimed>=0) {
-        if(selection.steps[aimed].band!==attack?.area_band) return refusal('Das gewählte Flächenband hat sich geändert. Erneut wählen.');
+        if(selection.steps[aimed].band!==attack?.area_band) return refusal('The selected range has changed. Select again.');
         if(selection.steps[aimed].aim!=='target') phase[aimed].expected_band=attack.area_band;
     }
     return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack?.targets.filter(id=>visibleToPc(state,id)), band:attack?.area_band??attack?.band, area_band:attack?.area_band, paths:checked.records.flatMap((r,i)=>{
@@ -235,16 +235,16 @@ export const SELECTION_TYPES = {
     'guild.register': {
         fields: ['clerk', 'fee'],
         check(s, state, content) {
-            const why = storyBlocked(state) || (membership(state) && 'Du bist schon registriert.')
-                || (s.fee !== feeOf(content) && 'Die Gebühr hat sich geändert.')
-                || (!registrationClerks(state, content).includes(s.clerk) && 'Kein zuständiger Gildenschalter in Sicht.')
-                || (state.entities.pc.sheet.gold < s.fee && 'Du hast zu wenig Gold für die Registrierung.');
+            const why = storyBlocked(state) || (membership(state) && 'You are already registered.')
+                || (s.fee !== feeOf(content) && 'The fee has changed.')
+                || (!registrationClerks(state, content).includes(s.clerk) && 'No guild clerk in sight.')
+                || (state.entities.pc.sheet.gold < s.fee && 'Not enough gold to register.');
             if (why) return refusal(why);
             const command = registrationCommand(s);
             const r = previewCommand(state, content, command);
             if (r.status !== 'resolved' || !r.events.some(e => e.t === 'guild.registered')
                 || !r.events.some(e => e.t === 'coin.changed' && e.d.id === 'pc' && e.d.delta === -s.fee))
-                return refusal('Die Gilde kann die Registrierung jetzt nicht abschließen.');
+                return refusal('Registration is unavailable right now.');
             return { ok: true, mapped: { route: 'v4', commands: [command] }, preview: { fee: s.fee } };
         },
         bound(s) { return [registrationCommand(s)]; },
@@ -254,9 +254,9 @@ export const SELECTION_TYPES = {
         hostGuided: true,
         check(s, state, content) {
             if (!['go', 'continue'].includes(s.move) || ['gate', 'enter', 'stealth'].some(k => s[k] !== undefined && typeof s[k] !== 'boolean')
-                || (s.label !== undefined && typeof s.label !== 'string')) return refusal('Ungültige Reiseauswahl');
+                || (s.label !== undefined && typeof s.label !== 'string')) return refusal('Invalid travel selection');
             const o = travelChoice(state, content, { kind: s.move, to: s.to ?? null, gate: !!s.gate, enter: !!s.enter });
-            if (!o) return refusal('Dieses Ziel ist von hier aus nicht (mehr) wählbar.');
+            if (!o) return refusal('This destination is no longer available from here.');
             return { ok: true, mapped: { route: 'v4', commands: travelCommands(o, { stealth: !!s.stealth, quote: travelQuote(state, o) }) }, preview: { label: o.label, stealth: s.stealth ? stealthOf(o) : null } };
         },
         // the planner binds a travel step by its kind and destination only; gate, entry and stealth are the host's
@@ -271,10 +271,10 @@ export const SELECTION_TYPES = {
     'board.read': {
         fields: ['rank'],
         check(s, state, content) {
-            if (s.rank != null && !content.rules.guild.ranks.includes(s.rank)) return refusal('Unbekannter Rang');
-            const why = storyBlocked(state) || (!hallOf(state, state.scene.at) && 'Das Gildenbrett hängt in einer Gildenhalle.');
+            if (s.rank != null && !content.rules.guild.ranks.includes(s.rank)) return refusal('Unknown rank');
+            const why = storyBlocked(state) || (!hallOf(state, state.scene.at) && 'Visit a guild hall to see the board.');
             if (why) return refusal(why);
-            return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'board.read', rank: s.rank ?? null }] }, preview: { label: 'Gildenbrett lesen' } };
+            return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'board.read', rank: s.rank ?? null }] }, preview: { label: 'Read guild board' } };
         },
         bound(s) { return [{ seq: 1, type: 'board.read', rank: s.rank ?? null }]; },
     },
@@ -282,17 +282,17 @@ export const SELECTION_TYPES = {
         fields: ['quest'],
         check(s, state, content) {
             const q = state.quests?.[s.quest];
-            const why = storyBlocked(state) || ((!q || q.kind !== 'guild_contract' || q.status !== 'active') && 'Dieser Auftrag ist nicht (mehr) aktiv.')
-                || (!hallOf(state, state.scene.at) && 'Abgeben nur in einer Gildenhalle.');
+            const why = storyBlocked(state) || ((!q || q.kind !== 'guild_contract' || q.status !== 'active') && 'This quest is no longer active.')
+                || (!hallOf(state, state.scene.at) && 'Turn in quests at a guild hall.');
             if (why) return refusal(why);
             // .281 Gegenreview 2 (Fachplan D §8.3 N3, ENT-120 O4-C; one gate with the desk and the planner path): a contract
             // v2 by what the desk settles at this turn-in (contractSettlement): its full goal, or its reached partial tier
             // where the full goal can no longer be met (the authorized hand-over of the tier, T1)
             const ready = isV2(q) ? contractSettlement(state, content, q) : contractReady(state, content, q, { c: true });
-            if (!ready.ok) return refusal(`Noch nicht abgabebereit: ${ready.reason || 'das Ergebnis steht noch aus'}.`);
+            if (!ready.ok) return refusal(`Not ready to turn in ${ready.reason || 'result pending'}.`);
             // the desk itself on a private copy: what it pays and books (nothing changes)
             const r = previewCommand(state, content, { type: 'quest.turn_in', quest: q.id });
-            if (r.status !== 'resolved') return refusal(r.reason || 'Die Gilde nimmt den Auftrag so nicht an.');
+            if (r.status !== 'resolved') return refusal(r.reason || 'The guild cannot accept this yet.');
             const paid = r.events.filter((e) => e.t === 'coin.changed' && e.d.id === 'pc').reduce((n, e) => n + (e.d.delta || 0), 0);
             // Only the share this settlement would actually book for the player.
             const xp = r.events.filter(e => e.t === 'xp.changed' && e.d.id === 'pc' && e.d.quest === q.id)
@@ -306,7 +306,7 @@ export const SELECTION_TYPES = {
         confirm: true,
         check(s, state, content) {
             const q = state.quests?.[s.quest];
-            const why = storyBlocked(state) || ((!q || q.status !== 'active') && 'Dieser Auftrag ist nicht (mehr) aktiv.');
+            const why = storyBlocked(state) || ((!q || q.status !== 'active') && 'This quest is no longer active.');
             if (why) return refusal(why);
             const desk = !!hallOf(state, state.scene.at);
             const slip = Object.values(state.objects || {}).some((o) => (o.for_quests || []).includes(q.id) && o.holder?.entity === 'pc' && o.kind === 'document');
@@ -325,13 +325,13 @@ export const SELECTION_TYPES = {
             const why = storyBlocked(state);
             if (why) return refusal(why);
             const o = tradeObject(state, content, s.object);
-            if (!o || o.holder?.entity !== 'pc' || !heldUnits(state, o.id)) return refusal('Er trägt das nicht bei sich.');
-            if (s.qty != null && (!Number.isInteger(s.qty) || s.qty < 1 || s.qty > heldUnits(state, o.id))) return refusal('Ungültige Menge');
+            if (!o || o.holder?.entity !== 'pc' || !heldUnits(state, o.id)) return refusal('You are not carrying that.');
+            if (s.qty != null && (!Number.isInteger(s.qty) || s.qty < 1 || s.qty > heldUnits(state, o.id))) return refusal('Invalid quantity');
             const to = state.entities?.[s.to];
             if (typeof s.to !== 'string' || s.to === 'pc' || to?.kind !== 'npc' || statusOf(state, s.to) === 'dead' || !(state.scene.present || []).includes(s.to))
-                return refusal('Diese Person ist nicht hier.');
+                return refusal('That person is not here.');
             return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'give', object: o.id, to: s.to, ...(s.qty ? { qty: s.qty } : {}) }] },
-                preview: { label: `${o.name} an ${knownHandle(state, content, s.to)}`, qty: s.qty ?? null } };
+                preview: { label: `${o.name} to ${knownHandle(state, content, s.to)}`, qty: s.qty ?? null } };
         },
         bound(s) { return [{ seq: 1, type: 'give', object: s.object, to: s.to, qty: s.qty ?? null }]; },
     },
@@ -376,9 +376,9 @@ export const SELECTION_TYPES = {
 function growthCheck(state, content, command) {
     const why = storyBlocked(state);
     if (why) return refusal(why);
-    if (typeof command.offer !== 'string' || (command.replace != null && typeof command.replace !== 'string')) return refusal('Ungültige Auswahl');
+    if (typeof command.offer !== 'string' || (command.replace != null && typeof command.replace !== 'string')) return refusal('Invalid selection');
     const r = previewCommand(state, content, command);
-    if (r.status !== 'resolved') return refusal(`Nicht möglich: ${String(r.line || r.reason || '').replace(/^[A-Z][A-Z ,'—-]+—\s*/, '').slice(0, 220)}`);
+    if (r.status !== 'resolved') return refusal(`Unavailable ${String(r.line || r.reason || '').replace(/^[A-Z][A-Z ,'—-]+—\s*/, '').slice(0, 220)}`);
     return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, ...command }] }, preview: { line: r.line } };
 }
 const LEARN_UNTIL = ['noon', 'evening', 'end_of_day', 'night', 'dawn', 'morning'];
@@ -386,20 +386,20 @@ function learnCheck(state, content, s, { kind, material, teacher }) {
     const why = storyBlocked(state);
     if (why) return refusal(why);
     const timed = (Number.isInteger(s.minutes) && s.minutes >= 1 && s.minutes <= 1440 ? 1 : 0) + (LEARN_UNTIL.includes(s.until) ? 1 : 0);
-    if (timed !== 1 || (s.minutes != null && !Number.isInteger(s.minutes)) || (s.until != null && !LEARN_UNTIL.includes(s.until))) return refusal('Eine Dauer wählen.');
+    if (timed !== 1 || (s.minutes != null && !Number.isInteger(s.minutes)) || (s.until != null && !LEARN_UNTIL.includes(s.until))) return refusal('Select a duration.');
     // .276 (review B8): an end of the day already past would run to the same hour tomorrow (a day in one turn): the
     // typed learning takes an end only while it lies ahead today ("Bis zum Abend" before 18:00), checked again on sending
     const end = s.until != null ? content.rules.time.until[s.until] : null;
-    if (Number.isInteger(end) && end <= state.clock.minute % 1440) return refusal(s.until === 'evening' ? 'Bis zum Abend geht nur vor 18:00 Uhr; eine Dauer wählen.' : 'Diese Endzeit ist heute vorbei; eine Dauer wählen.');
-    if (s.learn != null && typeof s.learn !== 'string') return refusal('Ungültige Auswahl');
+    if (Number.isInteger(end) && end <= state.clock.minute % 1440) return refusal(s.until === 'evening' ? 'It is past 18:00. Choose a duration.' : 'That time has passed. Choose a duration.');
+    if (s.learn != null && typeof s.learn !== 'string') return refusal('Invalid selection');
     const command = { type: 'activity', kind, what: null, minutes: s.minutes ?? null, until: s.until ?? null, learn: s.learn ?? null, learn_rank: null, teacher, tags: null, aspects: null, material };
     const r = previewCommand(state, content, command);
-    if (r.status !== 'resolved') return refusal(`Nicht möglich: ${String(r.line || r.reason || '').replace(/^[A-Z][A-Z ,'—-]+—\s*/, '').slice(0, 220)}`);
+    if (r.status !== 'resolved') return refusal(`Unavailable ${String(r.line || r.reason || '').replace(/^[A-Z][A-Z ,'—-]+—\s*/, '').slice(0, 220)}`);
     return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, ...command }] }, preview: { line: r.line } };
 }
 /** A story command of the table is refused in a fight or a beginning one (planner.js: story commands wait), at creation. */
 function storyBlocked(state) {
-    if (state.encounter || state.pending_combat?.length) return 'Nicht während eines Kampfes.';
+    if (state.encounter || state.pending_combat?.length) return 'Unavailable during combat.';
     return null;
 }
 export const hostGuided = kind => kind?.startsWith?.('trade.') || !!SELECTION_TYPES[kind]?.hostGuided;
@@ -417,90 +417,90 @@ export function validateActionSelection(selection,state,content,{ordered = false
     if (selection?.kind === 'phase') return validatePhase(selection,state,content);
     const typed = SELECTION_TYPES[selection?.kind];
     if (typed) {
-        if (Object.keys(selection).some(k => !['id','kind',...typed.fields].includes(k))) return refusal('Unbekannte Aktionsfelder');
-        if (typeof selection.id !== 'string' || !selection.id) return refusal('Auswahl-ID fehlt');
-        if (state.mode === 'creation' || state.entities.pc?.status === 'dead') return refusal('Der Charakter kann jetzt keine HUD-Aktion ausführen');
+        if (Object.keys(selection).some(k => !['id','kind',...typed.fields].includes(k))) return refusal('Unknown action fields');
+        if (typeof selection.id !== 'string' || !selection.id) return refusal('Missing selection ID');
+        if (state.mode === 'creation' || state.entities.pc?.status === 'dead') return refusal('HUD actions unavailable right now');
         return typed.check(selection, state, content);
     }
     const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],sidestep:[],flee:['together'],attack:['skill','target','approach','band','aim','move_target','direction'],skill:['skill','target','dir','direction'],move:['dir','target','direction'],sprint:['dir','target','direction'],use:['object','target'],'quest.accept':['quest']};
     if (s?.kind === 'trade.accept' || s?.kind === 'trade.ask') {
-        if (typeof s.id !== 'string' || !s.id) return refusal('Auswahl-ID fehlt');
+        if (typeof s.id !== 'string' || !s.id) return refusal('Missing selection ID');
         const {id, ...choice} = s;
         const draft = tradeDraft(state, content, choice);
         if (!draft.ok) return draft;
-        if (canonical(choice) !== canonical(draft.selection)) return refusal('Position, Preis oder Ort hat sich geändert.');
+        if (canonical(choice) !== canonical(draft.selection)) return refusal('Item, price or location changed.');
         const commands = tradeCommands(choice).map(c => boundTradeCommand(choice, c, draft.label));
         return {ok:true, mapped:{route:'v4',commands}, preview:{label:draft.label}};
     }
-    if(!s || !Object.hasOwn(fields,s.kind) || Object.keys(s).some(k=>!['id','kind',...fields[s.kind]].includes(k)))return refusal('Unbekannte Aktionsfelder');
-    if(typeof s.id!=='string' || !s.id)return refusal('Auswahl-ID fehlt');
-    if(state.mode==='creation' || state.entities.pc?.status==='dead')return refusal('Der Charakter kann jetzt keine HUD-Aktion ausführen');
+    if(!s || !Object.hasOwn(fields,s.kind) || Object.keys(s).some(k=>!['id','kind',...fields[s.kind]].includes(k)))return refusal('Unknown action fields');
+    if(typeof s.id!=='string' || !s.id)return refusal('Missing selection ID');
+    if(state.mode==='creation' || state.entities.pc?.status==='dead')return refusal('HUD actions unavailable right now');
     if(s.kind==='negotiation_answer'){
         const offer=state.encounter?.negotiation, stage=offer?.stage;
         if (s.accept && stage==='counter') {
             const error=checkTerms(state,content,offer.reply.terms,{credit:offer.released});
-            if (error) return refusal('Die geforderte Gegenleistung ist nicht verfügbar. Verhandlung abbrechen.');
+            if (error) return refusal('The requested payment is unavailable. End negotiations.');
         }
         return typeof s.accept==='boolean' && (stage==='counter' || stage==='offered' && !s.accept)
-            ? {ok:true,mapped:lowerActionSelection(s,state,content),preview:{}} : refusal('Kein passendes offenes Angebot.');
+            ? {ok:true,mapped:lowerActionSelection(s,state,content),preview:{}} : refusal('No matching open offer.');
     }
     if ((s.group != null || s.together != null) && (!hasPartner(state.encounter) || (s.group ?? s.together)!==true))
-        return refusal('Dafür braucht es eine aktive Kampfgruppe.');
-    if(state.encounter?.negotiation)return refusal('Die offene Verhandlung zuerst beantworten oder abbrechen.');
+        return refusal('Requires an active combat group.');
+    if(state.encounter?.negotiation)return refusal('Respond to the current negotiation or cancel it first.');
     if(s.kind==='surrender'){
         const people=negotiators(state);
         const why=checkTerms(state,content,s.terms);
         if (state.encounter?.negotiation || state.encounter?.current!=='pc' || !people.length || (s.target!==null && !people.some(c=>c.id===s.target)) || why || (!s.target && s.terms.some(l=>l.mode==='give')))
-            return refusal(why || 'Kein gültiger Verhandlungspartner für diese Auswahl.');
+            return refusal(why || 'No eligible negotiator.');
         return {ok:true,mapped:lowerActionSelection(s,state,content),preview:{}};
     }
-    if(s.direction!==undefined && (!state.encounter?.line || !['left','right'].includes(s.direction) || s.kind==='attack' && !s.approach))return refusal('Ungültige Richtungswahl');
-    if(s.approach!==undefined && typeof s.approach!=='boolean')return refusal('Ungültige Annäherung');
+    if(s.direction!==undefined && (!state.encounter?.line || !['left','right'].includes(s.direction) || s.kind==='attack' && !s.approach))return refusal('Invalid direction');
+    if(s.approach!==undefined && typeof s.approach!=='boolean')return refusal('Invalid approach');
     if(s.kind==='quest.accept') {
         const q=state.quests[s.quest];
         // Nutzertest N5 BOARD-03 (N4-M-42009 #40: "Annehmen" on the board card of the day before for the contract he had turned in
         // and been paid for; the refusal gave no reason): the refusal says why where the engine knows it
-        const because=state.encounter || state.pending_combat?.length ? ' (nicht während eines Kampfes)'
-            : q?.kind!=='guild_contract' ? '' : q.status==='completed' ? ' (er hat ihn schon abgegeben und ist bezahlt)'
-            : q.status==='active' ? ' (er gehört ihm schon: Reiter Quests)' : q.status==='failed' ? ' (er ist gescheitert)'
+        const because=state.encounter || state.pending_combat?.length ? ' (unavailable during combat)'
+            : q?.kind!=='guild_contract' ? '' : q.status==='completed' ? ' (already turned in and paid)'
+            : q.status==='active' ? ' (already accepted, see Quests)' : q.status==='failed' ? ' (failed)'
             // N6-R-42008 #59: the notice of a board of an earlier day (status expired), five clicks without a reason
-            : q.status==='expired' ? ' (der Aushang ist abgelaufen: die Gilde erneuert ihr Brett jeden Tag; die Aushänge von heute hängen am Brett in der Gildenhalle, dort liest er sie in eigenen Worten)' : '';
-        if(state.encounter || state.pending_combat?.length || !q || q.kind!=='guild_contract' || q.status!=='listed')return refusal(`Dieser Vertrag ist hier nicht mehr annehmbar${because}`);
+            : q.status==='expired' ? ' (notice expired, check the guild board for new quests)' : '';
+        if(state.encounter || state.pending_combat?.length || !q || q.kind!=='guild_contract' || q.status!=='listed')return refusal(`This contract is no longer available here${because}`);
         // Use the authoritative handler on a private copy: membership, branch, current board and duplicate hunts.
         const result=previewQuestAcceptance(state,content,s.quest);
         // Nutzertest N5 BOARD-02 (N4-R-42008 #32: "Annehmen" on the board of the day before, five times "the listing expired" and
         // no way named, the run ended at the look limit): the refusal names where today's notices are
         const why=result.reason==='the listing expired' ? "the listing expired: the Guild renews its board every day; today's notices are on the board in the Guild hall (he reads it there, in his own words)" : result.reason;
-        return result.status==='resolved'?{ok:true,mapped:lowerActionSelection(s,state,content),preview:{legal:true}}:refusal(why || 'Vertrag nicht verfügbar');
+        return result.status==='resolved'?{ok:true,mapped:lowerActionSelection(s,state,content),preview:{legal:true}}:refusal(why || 'Contract unavailable');
     }
     const known=actionsOf(state.entities.pc.sheet,content,rulesetOf(state),state);
     let enc=state.encounter, object;
     if(['attack','skill'].includes(s.kind)) {
         const skill=skillOf(content,s.skill,state);
-        if(!known[s.skill] || !skill)return refusal('Diese Fähigkeit ist nicht verfügbar');
-        if(!!skill.attack !== (s.kind==='attack'))return refusal('Falscher Fähigkeitstyp');
-        if(s.kind==='skill' && !enc)return refusal('Diese Kampffähigkeit benötigt einen laufenden Kampf');
+        if(!known[s.skill] || !skill)return refusal('Skill unavailable');
+        if(!!skill.attack !== (s.kind==='attack'))return refusal('Wrong skill type');
+        if(s.kind==='skill' && !enc)return refusal('This skill requires combat');
     }
     const itemAttack=s.kind==='use' && itemEffectOf(content,tradeObject(state,content,s.object))?.attack;
     // User29 P01: a step closer or back needs no target; one he names must be here (the P01 rule moves among the rest)
     if(s.kind==='attack' || (s.kind==='move' && s.target!=null) || itemAttack) {
-        if(typeof s.target!=='string' || !attackTargetHere(state,s.target))return refusal('Das gewählte Ziel ist nicht aktiv anwesend');
+        if(typeof s.target!=='string' || !attackTargetHere(state,s.target))return refusal('Target absent or inactive');
         if(s.kind!=='move')enc=previewEncounter(state,content,s.target,lowerActionSelection(s,state,content).intent);
-        if(!enc && s.kind!=='move')return refusal('Für dieses Ziel fehlt noch ein Kampfprofil; Freitext verwenden');
-        if(enc?.combatants[s.target] && !alive(enc.combatants[s.target]))return refusal('Das Ziel ist nicht mehr kampffähig');
+        if(!enc && s.kind!=='move')return refusal('Use chat to interact with this target first');
+        if(enc?.combatants[s.target] && !alive(enc.combatants[s.target]))return refusal('Target can no longer fight');
     }
-    if (['sidestep','flee'].includes(s.kind) && !state.encounter) return refusal('Diese Aktion benötigt einen Kampf');
+    if (['sidestep','flee'].includes(s.kind) && !state.encounter) return refusal('Requires combat');
     // User29 P04: before a fight a sprint needs a foe here (sceneSprint); a fight that begins keeps the fight's sprint
-    if (s.kind==='sprint' && !state.encounter && state.pending_combat?.length) return refusal('Die beginnende Begegnung zuerst auflösen; Freitext verwenden');
+    if (s.kind==='sprint' && !state.encounter && state.pending_combat?.length) return refusal('Resolve the encounter in chat first');
     if (s.kind==='sprint' && !state.encounter) {
-        if (!['closer','away'].includes(s.dir)) return refusal('Ungültige Bewegungsrichtung');
+        if (!['closer','away'].includes(s.dir)) return refusal('Invalid movement direction');
         const r=sceneSprint(state,{dir:s.dir,target:s.target ?? null});
-        if (r.none) return refusal(r.none.startsWith('no tactical target') ? 'Kein taktisches Ziel: Laufen wird erzählt, nichts gebucht.' : `Kein Sprint möglich: ${r.none}.`);
+        if (r.none) return refusal(r.none.startsWith('no tactical target') ? 'No tactical target. Running is narrated only.' : `Cannot sprint ${r.none}.`);
     }
     // .282 K9 (S2): both steps of a sprint are checked on the fight as it stands; nothing is moved
     else if (s.kind==='sprint') {
-        if (!['closer','away'].includes(s.dir)) return refusal('Ungültige Bewegungsrichtung');
-        if (s.target!=null && !state.encounter.combatants[s.target]) return refusal('Das gewählte Ziel ist nicht aktiv anwesend');
+        if (!['closer','away'].includes(s.dir)) return refusal('Invalid movement direction');
+        if (s.target!=null && !state.encounter.combatants[s.target]) return refusal('Target absent or inactive');
         const check=sprintAction({enc:clone(state.encounter),state,content,c:true},'pc',s.dir,s.target ?? null,{validateOnly:true,...way(s)});
         if (check.illegal) return sideRefusal(check.illegal);
     }
@@ -509,30 +509,30 @@ export function validateActionSelection(selection,state,content,{ordered = false
             const step=projectMove(state.encounter,'pc',s.dir,s.target ?? null,{state,...way(s)});
             if(step.illegal) return sideRefusal(step.illegal);
         }
-        if(!['closer','away'].includes(s.dir))return refusal('Ungültige Bewegungsrichtung');
+        if(!['closer','away'].includes(s.dir))return refusal('Invalid movement direction');
         // N5 B (Mechanikrunde, ENT-421): before a fight his step is the scene's step (src/v4/commands.js moveStep), one band
         // nearer to the one he names (from MEDIUM where it has no band) or back from those here; never a fight of its own
-        if(!state.encounter && !ordered && !sceneStep(state,{move:s.dir,moveTarget:s.target ?? null}).length) return refusal('Dieser Schritt bringt ihn niemandem hier näher oder ferner');
+        if(!state.encounter && !ordered && !sceneStep(state,{move:s.dir,moveTarget:s.target ?? null}).length) return refusal('This step would not change your distance from anyone');
     }
-    if(s.kind==='skill' && s.dir && !['closer','away'].includes(s.dir))return refusal('Ungültige Richtung');
-    if(s.kind==='skill' && s.target && !attackTargetHere(state,s.target))return refusal('Ziel der Fähigkeit ist nicht aktiv anwesend');
+    if(s.kind==='skill' && s.dir && !['closer','away'].includes(s.dir))return refusal('Invalid direction');
+    if(s.kind==='skill' && s.target && !attackTargetHere(state,s.target))return refusal('Skill target absent or inactive');
     if(s.kind==='use') {
         object=tradeObject(state,content,s.object);
-        if(!object || object.holder?.entity!=='pc' || object.qty===0)return refusal('Der Gegenstand wird nicht getragen');
-        if(!enc && (state.pending_combat || []).length)return refusal('Die beginnende Begegnung zuerst auflösen; Freitext verwenden');
-        if(s.target && !itemAttack)return refusal('Diese Nutzung hat kein Angriffsziel');
+        if(!object || object.holder?.entity!=='pc' || object.qty===0)return refusal('You are not carrying that item');
+        if(!enc && (state.pending_combat || []).length)return refusal('Resolve the encounter in chat first');
+        if(s.target && !itemAttack)return refusal('No attack target for this use');
         const back=returnStone(state,content,object),stone=stoneActivation(state,content,object);
         if(back?.refuse || stone?.refuse)return refusal(back?.refuse || stone.refuse);
-        if(!back && !stone && ['stone','passive_stone'].includes(namedSource(content,object)))return refusal('Keine gültige Lernquelle');
+        if(!back && !stone && ['stone','passive_stone'].includes(namedSource(content,object)))return refusal('No valid learning source');
         const restore=restoreOf(content,object);
         if(restore && !enc) {
             const sh=state.entities.pc.sheet,d=deriveCharacter(sh,content);
             const r=restoreEffect(content,restore,{level:sh.level,current:{hp:sh.hp,mp:sh.mp,sta:sh.sta},max:{hp:d.maxHp,mp:d.maxMp,sta:d.maxSta}});
             if(r.refused)return refusal(r.refused);
         }
-        if(enc && !restore && !itemAttack)return refusal('Diese Nutzung ist während des Kampfes keine verfügbare Kampfaktion');
+        if(enc && !restore && !itemAttack)return refusal('You cannot use this during combat');
         if(!restore && !itemAttack && !back && !stone && !['tool','equipment','food','consumable'].includes(useOf(content,object)) && profileOf(content,object)?.kind!=='skill_source')
-            return refusal('Diese Anwendung braucht eine Beschreibung im Freitext');
+            return refusal('Describe how to use this in chat');
     }
     const mapped=lowerActionSelection(s,state,content);
     let preview={legal:true};
@@ -546,14 +546,14 @@ export function validateActionSelection(selection,state,content,{ordered = false
     }
     // User29 P02 (GPT-FP01): his step's own aim, apart from the foe he attacks; null is a step on purpose without one
     if(Object.hasOwn(s,'move_target')) {
-        if(!s.approach)return refusal('Ein Bewegungsziel gehört zu einer Annäherung');
-        if(s.move_target!==null && (typeof s.move_target!=='string' || !attackTargetHere(state,s.move_target)))return refusal('Das gewählte Bewegungsziel ist nicht aktiv anwesend');
+        if(!s.approach)return refusal('Select a movement target when approaching');
+        if(s.move_target!==null && (typeof s.move_target!=='string' || !attackTargetHere(state,s.move_target)))return refusal('Movement target absent or inactive');
         if(s.move_target===null && !s.direction && sideChoice(state,'closer'))return refusal(SIDE_CHOICE);
     }
-    if(s.aim!==undefined && !['target','band'].includes(s.aim))return refusal('Ungültige Zielart');
+    if(s.aim!==undefined && !['target','band'].includes(s.aim))return refusal('Invalid target type');
     if(s.band!==undefined) {
         const sk=skillOf(content,s.skill,state);
-        if(!sk?.effects?.some(e=>e.kind==='area' && e.shape==='target_band') || !BANDS.includes(s.band) || !ordered && !preview.illegal && preview.area_band!==s.band)return refusal('Das gewählte Flächenband hat sich geändert; erneut wählen');
+        if(!sk?.effects?.some(e=>e.kind==='area' && e.shape==='target_band') || !BANDS.includes(s.band) || !ordered && !preview.illegal && preview.area_band!==s.band)return refusal('Range changed. Select again');
         // .281 (GPT-280-05, ENT-308): a band he chose binds his single attack too, not only one in a combination
         // (validatePhase); a foe he chose (aim 'target') stays his target and is checked again on his turn
         if(!ordered && s.kind==='attack' && s.aim!=='target')mapped.intent.expected_band=s.band;
@@ -579,7 +579,7 @@ export function actionLabel(state,content,id) {
     return knownHandle(state,content,id);
 }
 /** .281 (ENT-345, R7): the hint before a Return Stone is used where someone is with him (living.js returnStone behind). */
-export const stoneAloneText = (state,content,behind) => `trägt nur Alaric zum Tor; ${behind.map(id=>actionLabel(state,content,id)).join(', ')} ${behind.length>1?'bleiben':'bleibt'} zurück`;
+export const stoneAloneText = (state,content,behind) => `takes only Alaric to the gate. ${behind.map(id=>actionLabel(state,content,id)).join(', ')} ${behind.length>1?'stay':'stays'} back`;
 export function availableActions(state,content) {
     if(!state?.entities?.pc?.sheet || state.mode==='creation')return {actions:[],targets:[],tactical:false};
     const ids=[...new Set([...tacticalHere(state),...Object.keys(state.encounter?.combatants || {})])];
@@ -589,33 +589,33 @@ export function availableActions(state,content) {
     const tactical=!!state.encounter || !!state.pending_combat?.length || targets.some(t=>t.hostile),actions=[];
     const negotiation=state.encounter?.negotiation;
     if (negotiation) {
-        if (negotiation.stage==='counter') actions.push({key:'negotiation:accept',kind:'negotiation_answer',accept:true,label:'Gegenforderung annehmen'});
-        actions.push({key:'negotiation:refuse',kind:'negotiation_answer',accept:false,label:'Verhandlung abbrechen'});
+        if (negotiation.stage==='counter') actions.push({key:'negotiation:accept',kind:'negotiation_answer',accept:true,label:'Accept counteroffer'});
+        actions.push({key:'negotiation:refuse',kind:'negotiation_answer',accept:false,label:'End negotiations'});
         return {actions,targets:[],tactical};
     }
     if (hasPartner(state.encounter) && state.encounter.current==='pc' && negotiators(state).length)
-        actions.push({key:'surrender:group',kind:'surrender',group:true,label:'Für die Gruppe um Gnade bitten'});
-    if (state.encounter?.current==='pc' && negotiators(state).length) actions.push({key:'surrender',kind:'surrender',label:'Kapitulieren'});
+        actions.push({key:'surrender:group',kind:'surrender',group:true,label:'Ask for mercy for the party'});
+    if (state.encounter?.current==='pc' && negotiators(state).length) actions.push({key:'surrender',kind:'surrender',label:'Surrender'});
     for(const id of Object.keys(actionsOf(state.entities.pc.sheet,content,rulesetOf(state),state))) {
         const skill=skillOf(content,id,state);
         if(skill.attack || state.encounter || tactical && combatSlot({kind:'skill',skill:id},content,state)==='minor')actions.push({key:`skill:${id}`,label:skill.name,kind:skill.attack?'attack':'skill',skill:id,needsTarget:!!skill.attack,area:skill.effects?.some(e=>e.kind==='area' && e.shape==='target_band'),
             // User29 P02: any area attack (Cleave's foes ENGAGED with him too): his step closer with it has its own aim
             ...(skill.effects?.some(e=>e.kind==='area')?{anyArea:true}:{})});
     }
-    if (tactical) actions.push({key:'sidestep',kind:'sidestep',label:'Ausweichen (−25 % Distanzschaden bis zum nächsten Zug)'});
-    if (hasPartner(state.encounter)) actions.push({key:'flee:group',kind:'flee',together:true,label:'Gemeinsamer Rückzug'});
-    if (state.encounter) actions.push({key:'flee',kind:'flee',label:'Flucht (ganzer Zug)'});
+    if (tactical) actions.push({key:'sidestep',kind:'sidestep',label:'Dodge (−25% ranged damage until your next turn)'});
+    if (hasPartner(state.encounter)) actions.push({key:'flee:group',kind:'flee',together:true,label:'Retreat together'});
+    if (state.encounter) actions.push({key:'flee',kind:'flee',label:'Flee (full turn)'});
     // User29 P01: a step closer or back with or without a target (without one: the visible foes, in a fight all living
     // foes, on the line the one side they stand on); only with foes on both sides of the line is a target his to choose
     // G2 (.305 counter-review; tavi-b S98–113, bero-c2 S80–102): before a fight every target an attack here may open it
     // against may also be approached – an animal the story marked as no threat (Außenstehend) had the attacks and no step,
     // and a melee strike from MEDIUM was a dead end. The step is the scene's own (sceneStep), the rules unchanged.
     const approach=tactical || targets.length>0;
-    if(approach) for(const dir of ['closer','away'])actions.push({key:`move:${dir}`,kind:'move',dir,label:dir==='closer'?'Näher gehen':'Zurückweichen',needsTarget:sideChoice(state,dir),optionalTarget:true});
+    if(approach) for(const dir of ['closer','away'])actions.push({key:`move:${dir}`,kind:'move',dir,label:dir==='closer'?'Move closer':'Step back',needsTarget:sideChoice(state,dir),optionalTarget:true});
     // .282 K9 (S2): a sprint, two bands as the whole turn (no attack, no flight); User29 P04: before a fight too, with a
     // visible foe here (sceneSprint), never while a fight begins
     const sceneRun=!state.encounter && !state.pending_combat?.length && !sceneSprint(state,{dir:'away'}).none?.startsWith('no tactical target');
-    if(state.encounter || sceneRun) for(const dir of ['closer','away'])actions.push({key:`sprint:${dir}`,kind:'sprint',dir,label:state.encounter?(dir==='closer'?'Sprint heran (ganzer Zug, zwei Bänder)':'Sprint weg (ganzer Zug, zwei Bänder)'):(dir==='closer'?'Sprint heran (ganze Handlung, zwei Bänder, nicht leise)':'Sprint weg (ganze Handlung, zwei Bänder)'),needsTarget:sideChoice(state,dir),optionalTarget:true});
+    if(state.encounter || sceneRun) for(const dir of ['closer','away'])actions.push({key:`sprint:${dir}`,kind:'sprint',dir,label:state.encounter?(dir==='closer'?'Sprint closer (full turn, two bands)':'Sprint away (full turn, two bands)'):(dir==='closer'?'Sprint closer (full action, two bands, breaks stealth)':'Sprint away (full action, two bands)'),needsTarget:sideChoice(state,dir),optionalTarget:true});
     const refs=[...Object.keys(state.objects || {}),...Object.keys(state.entities.pc.sheet.inventory || {}).map(id=>`item.${id}`)],seen=new Set();
     for(const ref of refs){
         const o=tradeObject(state,content,ref);
@@ -700,12 +700,12 @@ function fullBinding(expected,commands,seqs,ignored) {
 // contradicts it and how to correct it simply; the internal reason stays in the record (code). Roleplay words beside
 // the action (speech, manner, flavour) are no contradiction, and planner noise that changes nothing (a field left
 // empty, a person named for a surrender the selection leaves open) does not block either.
-const KIND_TEXT={attack:'Angriff',skill:'Fähigkeit',use_skill:'Fähigkeit',sidestep:'Ausweichen',flee:'Flucht',move:'Bewegung',sprint:'Sprint',
-    use:'Gegenstand benutzen',surrender:'Kapitulation',negotiation_answer:'Antwort auf das Angebot','quest.accept':'Vertrag annehmen',
-    'quest.turn_in':'Vertrag abgeben','quest.abandon':'Vertrag aufgeben','board.read':'Aushang lesen',go:'Reise','journey.continue':'Weiterreise',
-    trade:'Handel',pay:'Zahlung',give:'Übergabe',drop:'Ablegen',take:'Nehmen','offer.accept':'Angebot annehmen',
-    'guild.register':'Gildenregistrierung',activity:'Tätigkeit',attempt:'Versuch','development.accept':'Entwicklung annehmen',
-    'development.decline':'Entwicklung ablehnen'};
+const KIND_TEXT={attack:'Attack',skill:'Skill',use_skill:'Skill',sidestep:'Dodge',flee:'Flee',move:'Move',sprint:'Sprint',
+    use:'Use item',surrender:'Surrender',negotiation_answer:'Respond to offer','quest.accept':'Accept contract',
+    'quest.turn_in':'Turn in contract','quest.abandon':'Abandon contract','board.read':'Read notice',go:'Travel','journey.continue':'Continue journey',
+    trade:'Trade',pay:'Payment',give:'Hand over',drop:'Unequip',take:'Take','offer.accept':'Accept offer',
+    'guild.register':'Guild registration',activity:'Activity',attempt:'Attempt','development.accept':'Accept upgrade',
+    'development.decline':'Decline upgrade'};
 const COMBAT_TYPES=new Set(['attack','use_skill','skill','sidestep','flee','move','sprint']);
 const humanId=id=>String(id ?? '').replace(/^[a-z]+\./,'').replace(/[_.]+/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase()).trim();
 function hudNames(view) {
@@ -719,46 +719,46 @@ function hudNames(view) {
         place:id=>id==null ? null : safe(()=>st && typeof id==='string' && placeName(st,id),id),
     };
 }
-const termsText=terms=>!terms?.length ? 'ohne Gegenleistung' : terms.map(t=>t.quote ? `„${String(t.quote).slice(0,60)}“` : `${t.qty ?? ''} ${humanId(t.object)}`.trim()).join(', ');
+const termsText=terms=>!terms?.length ? 'nothing in return' : terms.map(t=>t.quote ? `„${String(t.quote).slice(0,60)}“` : `${t.qty ?? ''} ${humanId(t.object)}`.trim()).join(', ');
 /** One planned (or selected) step in the player's words: kind, skill or thing, target or destination. */
 function stepText(c,names) {
     const kind=c.type || c.kind;
     const what=c.skill ? names.skill(c.skill) : c.object ? names.thing(c.object) : c.quest ? `„${names.quest(c.quest)}“` : null;
     const to=c.target ? names.who(c.target) : typeof c.to==='string' ? names.place(c.to) : null;
-    const dir=c.dir==='closer' ? 'näher' : c.dir==='away' ? 'zurück' : null;
+    const dir=c.dir==='closer' ? 'closer' : c.dir==='away' ? 'back' : null;
     // a skill is named by its own name ("Heavy Slash → Wolf A"), every other step by its kind first
     const head=c.skill && ['use_skill','skill','attack'].includes(kind) ? null : KIND_TEXT[kind] || kind;
     return [head, what, dir, to ? `→ ${to}` : null, kind==='surrender' ? termsText(c.terms) : null].filter(Boolean).join(' ');
 }
-const saidText=(c,names)=>c ? `${typeof c.quote==='string' && c.quote.trim() ? `„${c.quote.trim().slice(0,140)}“ – ` : ''}geplant als ${stepText(c,names)}` : null;
+const saidText=(c,names)=>c ? `${typeof c.quote==='string' && c.quote.trim() ? `„${c.quote.trim().slice(0,140)}“ – ` : ''}planned as ${stepText(c,names)}` : null;
 /** The explained refusal of a HUD input: what was chosen, what contradicts it, how to correct it. */
 export function hudConflict(input,{code,why,said=null,fix=[],view=null,real=true}) {
-    const chosen=input?.label ? `„${input.label}“` : input?.selection ? stepText(input.selection,hudNames(view)) : 'eine HUD-Aktion';
+    const chosen=input?.label ? `„${input.label}“` : input?.selection ? stepText(input.selection,hudNames(view)) : 'a HUD action';
     const ways=[...fix,
-        'nur den Text gelten lassen: die Nachricht ohne HUD-Auswahl erneut senden',
-        'nur die Auswahl gelten lassen: die Aktion erneut wählen und „Text ist nur Rollenspiel“ einstellen oder den Text passend zur Auswahl schreiben'];
+        'to use only your text, resend it without a selection',
+        'to use only the selection, choose “Roleplay only” or revise your message'];
     const reason=[
-        real ? 'Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich; die Engine entscheidet das nicht selbst.'
-            : 'Nicht ausgeführt – Auswahl und Text konnten nicht sicher verbunden werden; die Engine rät nicht.',
-        `Ausgewählt: ${chosen}.`,
-        said ? `Dein Text: ${said}.` : null,
-        `${real ? 'Widerspruch' : 'Problem'}: ${why}.`,
-        `So korrigierst du es: ${ways.map((w,i)=>i ? w : w[0].toUpperCase()+w.slice(1)).join('; oder ')}.`,
+        real ? 'Action skipped. Your message conflicts with your selection.'
+            : 'Action skipped. Your selection could not be matched to your message.',
+        `Selected ${chosen}.`,
+        said ? `Your message ${said}.` : null,
+        `${real ? 'Conflict' : 'Problem'}: ${why}.`,
+        `How to fix it ${ways.map((w,i)=>i ? w : w[0].toUpperCase()+w.slice(1)).join(' or ')}.`,
     ].filter(Boolean).join('\n');
     return {ok:false,reason,code};
 }
 const emptyValue=v=>v==null || (Array.isArray(v) && !v.length);
-const FIELD_TEXT={target:'Ziel',skill:'Fähigkeit',object:'Gegenstand',quest:'Vertrag',dir:'Richtung',to:'Ziel der Reise',terms:'Gegenleistung',offer:'Angebot',
-    learn:'Lernziel',teacher:'Lehrer',material:'Material',minutes:'Dauer',until:'Ende',rank:'Rang',qty:'Menge',kind:'Art der Tätigkeit',replace:'Ersatz',move:'Reiseart'};
+const FIELD_TEXT={target:'Target',skill:'Skill',object:'Item',quest:'Contract',dir:'Direction',to:'Destination',terms:'In return',offer:'Offer',
+    learn:'Learning goal',teacher:'Teacher',material:'Material',minutes:'Duration',until:'End',rank:'Rank',qty:'Quantity',kind:'Activity type',replace:'Ersatz',move:'Travel mode'};
 function fieldValue(k,v,names) {
-    if(v==null)return 'nichts';
+    if(v==null)return 'nothing';
     if(k==='target')return names.who(v);
     if(k==='skill')return names.skill(v);
     if(k==='object')return names.thing(v);
     if(k==='quest')return `„${names.quest(v)}“`;
-    if(k==='to')return typeof v==='string' ? names.place(v) : 'ein anderer Ort';
+    if(k==='to')return typeof v==='string' ? names.place(v) : 'another location';
     if(k==='terms')return termsText(v);
-    if(k==='dir')return v==='closer' ? 'näher' : v==='away' ? 'zurück' : String(v);
+    if(k==='dir')return v==='closer' ? 'closer' : v==='away' ? 'back' : String(v);
     return typeof v==='object' ? JSON.stringify(v).slice(0,60) : String(v);
 }
 /** The HUD hint for doing both: the chosen Minor beside a typed attack is chosen in the HUD as its Nebenaktion. */
@@ -766,9 +766,9 @@ function bothHint(selection,extra,names) {
     const minorKinds=['sidestep','move','sprint'];
     const attackTypes=['attack','use_skill','skill'];
     if(minorKinds.includes(selection.kind) && attackTypes.includes(extra?.type || extra?.kind))
-        return `für beides: ${stepText(extra,names)} als Aktion wählen und „${KIND_TEXT[selection.kind]}“ darunter als Nebenaktion, dann mit deinem Text senden`;
+        return `for both, select ${stepText(extra,names)} as your action and “${KIND_TEXT[selection.kind]}” as the secondary action, then send your message`;
     if(['attack','skill'].includes(selection.kind) && minorKinds.includes(extra?.type || extra?.kind))
-        return `für beides: die ausgewählte Aktion behalten und „${KIND_TEXT[extra.type || extra.kind]}“ als Nebenaktion dazuwählen, dann senden`;
+        return `for both, keep your selection and add “${KIND_TEXT[extra.type || extra.kind]}” as a secondary action, then send`;
     return null;
 }
 export function reconcileHudPlan(input,commands,binding,view=null) {
@@ -776,7 +776,7 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
     const unsure=(code,why,extra={})=>hudConflict(input,{code,why,view,real:false,...extra});
     const real=(code,why,extra={})=>hudConflict(input,{code,why,view,...extra});
     if(!Array.isArray(commands) || commands.some(c=>!c || typeof c!=='object' || !Number.isInteger(c.seq) || c.seq<1)
-        || new Set(commands.map(c=>c.seq)).size!==commands.length)return unsure('Unvollständige Kommandobindung','die Planung deiner Eingabe war unvollständig',{fix:['dieselbe Eingabe einfach erneut senden']});
+        || new Set(commands.map(c=>c.seq)).size!==commands.length)return unsure('Incomplete action match','your message could not be fully interpreted',{fix:['resend your message']});
     if (binding?.decision === 'conflict' && binding.id === input.selection.id && Array.isArray(binding.seqs) && !binding.seqs.length &&
         input.selection.kind === 'attack' && !input.selection.approach && commands.length === 1) {
         const c = commands[0], words = String(input.text || '').trim().replace(/^\*|\*$/g,'').trim();
@@ -803,11 +803,11 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
         // first step of his plan that differs from the selection's step in its place, not the first step of all
         const differs=own.find((c,i)=>c.type!=='clarify' && !same(c,expected[i]));
         const other=own.find(c=>c.type!=='clarify') && !mirrors ? differs || own[0] : null;
-        return real('HUD und Freitext sind noch nicht eindeutig verbunden (conflict)','dein Text beschreibt etwas anderes als die ausgewählte Aktion (eine andere Handlung, ein anderes Ziel oder eine Verneinung)',
+        return real('Selection and text conflict','your message describes another action, a different target or a refusal',
             {said:other ? saidText(other,names) : input.text ? `„${String(input.text).trim().slice(0,140)}“` : null,fix:[bothHint(input.selection,other,names)].filter(Boolean)});
     }
     if(binding?.id!==input.selection.id || binding.decision!=='use' || !Array.isArray(binding.seqs))
-        return unsure('HUD und Freitext sind noch nicht eindeutig verbunden','die Planung hat deinen Text nicht mit der ausgewählten Aktion verbunden',{fix:['dieselbe Eingabe erneut senden']});
+        return unsure('Selection and message do not match','your message could not be matched to your selection',{fix:['resend your message']});
     const expected=hudCommands(input.selection);
     // D6 (M3-W-32063 #150: "I start the fight, aim at it, move closer and strike" with the chosen approach and attack, the
     // plan empty but bound to both steps): words that only restate the selection plan no step of their own; the selection
@@ -821,8 +821,8 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
     const bound=commands.filter(c=>seqs.includes(c.seq));
     if(bound.length!==expected.length || seqs.length!==expected.length || new Set(seqs).size!==expected.length) {
         const extra=commands.find(c=>!bound.includes(c) && c.type!=='other');
-        return unsure('Auswahlbindung fehlt oder ist doppelt',`die Planung hat ${bound.length ? 'nur einen Teil der' : 'keinen Schritt der'} ausgewählten Aktion in deinem Text gefunden`,
-            {said:extra ? saidText(extra,names) : null,fix:[bothHint(input.selection,extra,names),'dieselbe Eingabe erneut senden'].filter(Boolean)});
+        return unsure('Missing or duplicate selection',`the plan matched ${bound.length ? 'only part of the' : 'none of the'} selected action in your message`,
+            {said:extra ? saidText(extra,names) : null,fix:[bothHint(input.selection,extra,names),'resend your message'].filter(Boolean)});
     }
     // a host-guided type of the table: fields the host sets itself may stand in the planner's command, never decide
     const ignored=SELECTION_TYPES[input.selection.kind]?.ignored || [];
@@ -843,16 +843,16 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
         }
         // D6: another kind of action than the chosen one (Ausweichen chosen, an attack typed: M3-W-32063 #17)
         if(c.type!==fields.type)
-            return real('Unbekannte Felder in der Auswahlbindung',`dein Text beschreibt eine andere Handlung als die ausgewählte (${stepText(c,names)} statt ${stepText(steps[i] || expected[i],names)})`,
+            return real('Unexpected selection fields',`your message describes a different action (${stepText(c,names)} instead of ${stepText(steps[i] || expected[i],names)})`,
                 {said:saidText(c,names),fix:[bothHint(input.selection,c,names)].filter(Boolean)});
         // .282 K9 (plan-c0.4): a move's sprint null (or absent) is the ordinary step; HUD-05: so is sprint false. D6: any
         // other field the planner names empty (null, []) changes nothing of the selection and is no reason to refuse
         // (HUD-15: the quiet manner of a chosen step closer outside a fight is how he takes it, nothing beside it)
         const unknown=Object.keys(c).filter(k=>!['seq','quote','needs',...ignored,...Object.keys(fields)].includes(k) && !(k==='sprint' && c.type==='move' && ordinaryStep(c)) && !emptyValue(c[k])
             && !(k==='manner' && c.type==='move' && fields.type==='move' && !view?.state?.encounter && quiet(c)));
-        if(unknown.length)return real('Unbekannte Felder in der Auswahlbindung',`dein Text ergänzt die Auswahl um etwas, das sie nicht enthält (${unknown.map(k=>FIELD_TEXT[k] || k).join(', ')}: ${unknown.map(k=>fieldValue(k,c[k],names)).join(', ')})`,
+        if(unknown.length)return real('Unexpected selection fields',`your message adds something to your selection (${unknown.map(k=>FIELD_TEXT[k] || k).join(', ')}: ${unknown.map(k=>fieldValue(k,c[k],names)).join(', ')})`,
             {said:saidText(c,names)});
-        if(c.needs!=null && (!Number.isInteger(c.needs) || c.needs>=c.seq || !commands.some(p=>p.seq===c.needs)))return unsure('Ungültige Bedingung','die Planung hat die Auswahl an eine Bedingung geknüpft, die es in deinem Text nicht gibt',{fix:['dieselbe Eingabe erneut senden']});
+        if(c.needs!=null && (!Number.isInteger(c.needs) || c.needs>=c.seq || !commands.some(p=>p.seq===c.needs)))return unsure('Invalid condition','the selection depends on a condition missing from your message',{fix:['resend your message']});
         // Mechanik-Naturtest HUD-06 (M3-R-32049 t11): in a chosen combat phase the host runs the selection's own steps, so a
         // field the plan leaves empty (skill null for "strike at the wolf") changes nothing; a different value still does.
         // D6 (M4-G-31015-T1 #15: "Enough — you win. I surrender." with "Kapitulieren", the planner naming the band's leader):
@@ -877,10 +877,10 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
         const differs=Object.entries(fields).filter(([k,v])=>canonical(c[k]??null)!==canonical(v??null) && !(input.selection.kind==='phase' && c[k]==null)
             && !(fields.type==='surrender' && k==='target' && v==null && !(c.terms || []).some(t=>t.mode==='give')));
         if(differs.length)
-            return real('Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert',differs.map(([k,v])=>`${FIELD_TEXT[k] || k}: ausgewählt ${fieldValue(k,v,names)}, dein Text ${fieldValue(k,c[k]??null,names)}`).join('; '),
-                {said:saidText(c,names),fix:fields.type==='surrender' && differs.some(([k])=>k==='terms') ? ['soll das Teil deines Angebots sein, wähle es im HUD unter „Angebot“ aus und sende erneut'] : []});
+            return real('Target, skill or item changed during planning',differs.map(([k,v])=>`${FIELD_TEXT[k] || k}, selected ${fieldValue(k,v,names)}, your message ${fieldValue(k,c[k]??null,names)}`).join('; '),
+                {said:saidText(c,names),fix:fields.type==='surrender' && differs.some(([k])=>k==='terms') ? ['to include this in your offer, select it under “Offer” and resend'] : []});
         if(c.targets?.length || c.item || c.area)
-            return real('Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert',`dein Text nennt ${c.item ? `zusätzlich einen Gegenstand (${names.thing(c.item)})` : c.area ? 'ein Gebiet statt des ausgewählten Ziels' : 'mehrere Ziele statt des ausgewählten'}`,
+            return real('Target, skill or item changed during planning',`your message mentions ${c.item ? `an extra item (${names.thing(c.item)})` : c.area ? 'an area instead of the selected target' : 'multiple targets instead of one'}`,
                 {said:saidText(c,names)});
     }
     // One trade per structured input. Extra speech and travel can accompany a price enquiry;
@@ -888,8 +888,8 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
     const trade=input.selection.kind.startsWith('trade.') && commands.find(c => !bound.includes(c)
         && ['trade','pay','give','drop','take','offer.accept','guild.register'].includes(c.type));
     if (trade)
-        return real('Zusätzlichen Handel als eigene freie Eingabe klären.','neben dem ausgewählten Handel beschreibt dein Text ein weiteres Geschäft; je Eingabe gilt ein Handel',
-            {said:saidText(trade,names),fix:['erst den ausgewählten Handel senden und das weitere Geschäft danach als eigene Eingabe']});
+        return real('Discuss additional trades separately.','your message describes another deal. Only one trade is allowed per turn',
+            {said:saidText(trade,names),fix:['send the selected trade first, then the other separately']});
     const twice=commands.find(c=>!bound.includes(c) && expected.some(e=>c.type===e.type && (c.skill===e.skill && c.skill || c.object===e.object && c.object || c.type==='move'
         // UI-1 (UI-R1): a second GO to the chosen destination or a second continuation duplicates the travel choice
         || (c.type==='go' && canonical(c.to??null)===canonical(e.to??null)) || c.type==='journey.continue'
@@ -902,17 +902,17 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
         || (c.type==='activity' && c.kind===e.kind && ['learn','material','teacher'].some(k=>c[k]!=null)
             && ['learn','material','teacher'].every(k=>c[k]==null || c[k]===e[k])))));
     if(twice)
-        return real('Die ausgewählte Aktion steht nochmals im Plan','dein Text beschreibt die ausgewählte Aktion ein zweites Mal als eigene Handlung; sie würde doppelt zählen',
-            {said:saidText(twice,names),fix:['die Handlung nur einmal nennen: entweder über die Auswahl oder im Text']});
+        return real('Duplicate action','your message repeats the selected action as a separate step',
+            {said:saidText(twice,names),fix:['specify the action only once in the HUD or in chat']});
     // UI-1 (planner.js stealth rule): a quiet movement is one travel leg; the host adds its manner only after binding,
     // so it checks the rule itself here
     if (input.selection.kind==='go' && input.selection.stealth && commands.filter(c=>['go','journey.continue'].includes(c.type)).length>1)
-        return real('Leise unterwegs geht nur eine Reiseetappe je Zug; die weitere Etappe getrennt senden.','leise unterwegs geht nur eine Reiseetappe je Zug, dein Text nennt eine weitere',
-            {fix:['die weitere Etappe danach als eigene Eingabe senden']});
+        return real('Stealth travel allows one leg per turn. Send the next leg separately.','your message adds another leg to a stealth journey',
+            {fix:['send the next leg separately']});
     if (input.selection.kind === 'phase' && commands.some(c=>!bound.includes(c) || c.needs!=null)) {
         const extra=commands.find(c=>!bound.includes(c));
-        return real('Zusatzhandlung und gewählte Kampffolge getrennt klären','neben der gewählten Kampffolge beschreibt dein Text eine weitere Handlung; ein Zug hat nur die gewählte Aktion und Nebenaktion',
-            {said:extra ? saidText(extra,names) : null,fix:['die weitere Handlung im nächsten Zug senden']});
+        return real('Separate the extra action from the combat sequence','your message adds a third action to your turn',
+            {said:extra ? saidText(extra,names) : null,fix:['send the extra action next turn']});
     }
     if (input.selection.kind === 'attack' && !input.selection.approach && bound.length === 1 && commands.length === 2) {
         const c = commands.find(x=>x!==bound[0]);
@@ -926,21 +926,21 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
     const fight=!!view?.state?.encounter || ['attack','skill','sidestep','flee','sprint'].includes(input.selection.kind);
     const combat=fight && commands.find(c=>!bound.includes(c) && COMBAT_TYPES.has(c.type));
     if (combat && !['surrender','negotiation_answer'].includes(input.selection.kind))
-        return real('Zusätzliche Kampfhandlung neben der Auswahl',`neben der ausgewählten Aktion beschreibt dein Text eine weitere Kampfhandlung (${stepText(combat,names)}); die Engine fügt sie nicht selbst hinzu`,
+        return real('Additional combat action',`your message adds a combat action (${stepText(combat,names)}) that needs a separate turn`,
             {said:saidText(combat,names),fix:[bothHint(input.selection,combat,names)].filter(Boolean)});
     return {ok:true,bound:bound.map(c=>c.seq),commands:clone(commands)};
 }
 
 // Nutzertest P3 SURR-01 (P3-W-43001 #22/#24: „Coin amount is not established.“, „An offer or condition cannot release
 // property.“ in English, without a way out, at 3 HP): the reason of a refused surrender in his language, with the easy fix
-const OFFER_HUD='oder wähle es im HUD unter „Angebot“ und sende erneut';
+const OFFER_HUD='or select it under “Offer” and resend';
 const TERMS_SAID={
-    'Invalid or unavailable amount, item or handover.':`Kapitulation nicht ausgeführt: diesen Betrag oder Gegenstand hat er so nicht. Nenne, was er wirklich bei sich hat, ${OFFER_HUD}.`,
-    'Each material term needs its own literal evidence.':`Kapitulation nicht ausgeführt: jeder angebotene Betrag und Gegenstand braucht seine eigenen Worte in deinem Text. Nenne ihn dort, ${OFFER_HUD}.`,
-    'An offer or condition cannot release property.':`Kapitulation nicht ausgeführt: deine Worte halten die Übergabe zurück (verneint, „would“, „won't“). Biete es ausdrücklich an („i offer him …“), ${OFFER_HUD}.`,
-    'Coin amount is not established.':`Kapitulation nicht ausgeführt: der Goldbetrag steht nicht in deinen Worten. Nenne ihn mit „gold“ („65 gold“, „all my gold“), ${OFFER_HUD}.`,
-    'Item or quantity is not established by the quoted words.':`Kapitulation nicht ausgeführt: Gegenstand oder Menge stehen nicht in deinen Worten. Nenne ihn beim Namen und mit der Menge, ${OFFER_HUD}.`,
-    'The explicit coin release is missing from this offer.':`Kapitulation nicht ausgeführt: dein Text übergibt Gold, das in der geplanten Kapitulation fehlt. Sende ihn erneut, ${OFFER_HUD}.`,
+    'Invalid or unavailable amount, item or handover.':`Surrender cancelled. Offer only gold or items you have, ${OFFER_HUD}.`,
+    'Each material term needs its own literal evidence.':`Surrender cancelled. Name each item and amount, ${OFFER_HUD}.`,
+    'An offer or condition cannot release property.':`Surrender cancelled. Make an explicit offer (“I offer…”), ${OFFER_HUD}.`,
+    'Coin amount is not established.':`Surrender cancelled. State the amount in gold (“65 gold” or “all my gold”), ${OFFER_HUD}.`,
+    'Item or quantity is not established by the quoted words.':`Surrender cancelled. Include the item name and quantity, ${OFFER_HUD}.`,
+    'The explicit coin release is missing from this offer.':`Surrender cancelled. Your gold offer was missing from the plan. Send again, ${OFFER_HUD}.`,
 };
 
 // A typed and a spoken step share the very same phase validator. Never execute the legal
@@ -965,16 +965,16 @@ export function plannedNegotiation(commands,input,hud,state,content,text) {
             continue;
         }
         if (c.needs!=null || typeof c.quote!=='string' || !text.includes(c.quote))
-            return refusal('Kampfhandlungen und Voraussetzungen ausdrücklich klären.');
+            return refusal('Clarify combat actions and prerequisites.');
         const start=text.indexOf(c.quote);
         if (/\b(?:do not|don’t|don't|never|won't|refuse to)\s*$/i.test(text.slice(0,start)) ||
             /\b(?:do not|don’t|don't|never|won't|refuse to)\s+(?:give|surrender|yield|accept|step|move|agree)\b/i.test(c.quote))
-            return refusal('Die verneinte Handlung wurde nicht ausgeführt.');
+            return refusal('The negated action was skipped.');
         if (c.type==='surrender') {
             const error=checkTerms(state,content,c.terms,{text});
             if (error) return refusal(TERMS_SAID[error] || error);
             if (c.terms.some(t=>t.mode==='give') && !identifiesRecipient(state,c.target,text))
-                return refusal('Die direkte Übergabe braucht einen eindeutig bezeichneten Empfänger.');
+                return refusal('Name the recipient of the handover.');
             steps.push({id,kind:c.type,target:c.target ?? null,terms:c.terms,...hasPartner(state.encounter) && /\b(?:we|all of us|our party|both of us|together)\b/i.test(c.quote)?{group:true}:{}});
         } else if (c.type==='negotiation_answer') {
             const error=c.accept && counterConsentError(state,content,text);
@@ -984,7 +984,7 @@ export function plannedNegotiation(commands,input,hud,state,content,text) {
             steps.push(c.type==='sidestep'?{id,kind:c.type}:{id,kind:c.type,dir:c.dir,target:c.target});
         } else if (c.type==='use_skill' && combatSlot({kind:'skill',skill:c.skill},content,state)==='minor') {
             steps.push({id,kind:'skill',skill:c.skill,dir:c.dir || 'away',target:c.target || null});
-        } else return refusal('Nur die Kapitulation mit einer kompatiblen Nebenaktion ist möglich.');
+        } else return refusal('Surrender only allows a compatible secondary action.');
     }
     return validateActionSelection(steps.length===1?steps[0]:{id:'negotiation',kind:'phase',steps},state,content);
 }

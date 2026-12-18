@@ -27,7 +27,7 @@ function hudRound(chat, skill = 'mage.arcane_wave') {
     const target = availableActions(s, content).targets.find((t) => t.hostile).id;
     const selection = { id: `h${chat.length}`, kind: 'attack', skill, target, approach: true };
     const mes = naturalText(selection, s, content);
-    chat.push({ is_user: true, mes, extra: { avereth_action_input: { v: 1, id: `i${chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(chat), text: mes, label: 'Angriff', generated: true } } });
+    chat.push({ is_user: true, mes, extra: { avereth_action_input: { v: 1, id: `i${chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(chat), text: mes, label: 'Attack', generated: true } } });
     return chat.length - 1;
 }
 /** What the host does with a panel answer: the input becomes a System line, the panel a System message (the prose above). */
@@ -188,7 +188,7 @@ test('Kampfforschung III adaptive: own words always open the story; a known face
     const { state: before } = foldChat(chat, 75);
     const { state: after } = foldChat(chat, 77);
     const r = rec(chat[76]);
-    const input = { mode: 'hud_roleplay', generated: false, text: 'Hold on, Ossen!', label: 'Angriff' };
+    const input = { mode: 'hud_roleplay', generated: false, text: 'Hold on, Ossen!', label: 'Attack' };
     assert.equal(combatCue({ before, after, record: r, input, mode: 'adaptive', content }).reason, 'own_words');
     assert.equal(combatCue({ before, after, record: r, input: { ...input, narrate: true }, mode: 'commentary', content }).reason, 'own_words');
 });

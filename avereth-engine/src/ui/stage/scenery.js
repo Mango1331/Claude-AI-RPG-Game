@@ -82,7 +82,7 @@ function legacy(el,index) {
     tile.style.backgroundPosition = (index%2 ? '99.5%' : '.5%')+' '+(index%4 > 1 ? '99.5%' : '.5%');
     el.replaceChildren(tile);
     el.dataset.scene = 'legacy';
-    el.title = 'Illustrative Ersatzkulisse';
+    el.title = 'Fallback scenery';
 }
 
 /** The ST layer owns all file discovery and manual overrides. The stage never writes to it. */

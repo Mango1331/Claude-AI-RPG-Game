@@ -79,7 +79,7 @@ test('the one repair carries the invalid answer and the errors', () => {
 test('delta-0.10 keeps hard money/agency domains but treats ordinary world causality as persistence', () => {
     assert.ok(vocab.rules.some((r) => /registration fee are the engine's; report the story's words about them only as facts/.test(r)));
     assert.ok(vocab.rules.some((r) => /A price someone merely mentions is a fact/.test(r)));
-    assert.deepEqual(Object.keys(vocab.expected.pay.shape), ['priced', 'taken_anyway']); // Handel Stufe 3: buy is gone (R5)
+    assert.deepEqual(Object.keys(vocab.expected.pay.shape), ['priced', 'taken_anyway']); // Trade Level 3: buy is gone (R5)
     assert.equal(vocab.expected.buy, undefined);
     // .305: the vocabulary is the one the extractor is sent (no private jobs; formerly worldVocab's translation)
     assert.match(vocab.deltas.find((d) => d.type === 'coin.gift').summary, /^An actual coin handover now.*no formal job/);

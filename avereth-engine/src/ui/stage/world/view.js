@@ -89,11 +89,11 @@ export function show(host, api, index) {
  }
  const routes=()=>flags.goals?jobs.map(j=>j.route).filter(r=>r?.land===page):[]
 
-const types={world:'Kontinent',realm:'Land',scene:'Region',city:'Stadt',village:'Dorf',wild:'Teilgebiet',ward:'Stadtviertel',D:'Dungeon',R:'Ruine',F:'Wald',H:'Jagdgebiet',site:'Entdeckung',service:'Anlaufstelle',guest:'Entdeckung'}
+const types={world:'Continent',realm:'Realm',scene:'Region',city:'City',village:'Village',wild:'Region',ward:'District',D:'Dungeon',R:'Ruin',F:'Forest',H:'Hunting grounds',site:'Discovery',service:'Service',guest:'Discovery'}
 function label(id){
  const o=db[id]
- if(o.t==='realm')return ['sued','nord'].includes(id)?'Freies Randgebiet':'Reich'
- if(o.t==='service'&&o.tag!=='Bestand 3/3B')return o.tag||types.service
+ if(o.t==='realm')return ['sued','nord'].includes(id)?'Frontier':'Realm'
+ if(o.t==='service'&&o.tag!=='Map 3/3B')return o.tag||types.service
  return o.art||types[o.t]
 }
 const map=el('map'),board=el('board'),labels=el('labels')
@@ -216,7 +216,7 @@ async function paint(reset=true,from){
      board.classList.remove('busy')
      map.replaceChildren()
      frame=null;cached=''
-     el('caption').textContent='Kartenbild fehlt. Blatt erneut wählen oder Installation prüfen.'
+     el('caption').textContent='Map missing. Select it again or check your installation.'
      return
    }
    if(stamp!==token)return
@@ -348,10 +348,10 @@ function pins(){
    return ''
  }
  for(const {x,y,id,main,r,me,qs,obj,urgent} of queue){
-   const capital=obj.art==='Herrschaftssitz',isLand=o.t==='realm'
+   const capital=obj.art==='Seat of power',isLand=o.t==='realm'
    const detail=['wild','village','ward','city','scene'].includes(o.t)
    const bare=isLand&&obj.t==='scene'
-   const name=me && model.pin!==at && id===model.pin?'Vor '+obj.n:obj.role==='market'?obj.n:obj.title||obj.n
+   const name=me && model.pin!==at && id===model.pin?'Forward '+obj.n:obj.role==='market'?obj.n:obj.title||obj.n
    const showName=page!=='world'&&(urgent||flags.names&&(main||capital||detail||z>=1.55||obj.t==='city'))
    const txt=showName?word(name,x,y,r,bare,detail,detail||urgent):''
    if(!txt&&!r)continue
@@ -380,7 +380,7 @@ function pins(){
      if(x!==y)stems.push(`<path d="M${x.x} ${x.y} L${y.x} ${y.y}" stroke="#fff1ba" stroke-width="3" stroke-dasharray="3 7"/>`)
    }
  }
- const rail=tray.length?(now===page&&!model.coarse?'<small>Standort</small>':'<small>Ohne genaue Lage</small>')+tray.join(''):''
+ const rail=tray.length?(now===page&&!model.coarse?'<small>Location</small>':'<small>Unmapped</small>')+tray.join(''):''
  if(rail!==lastRail){el('loose').innerHTML=rail;lastRail=rail}
  labels.innerHTML=all.join('')
  el('leaders').innerHTML=stems.join('')
@@ -392,14 +392,14 @@ function el(id){return root.getElementById(id)}
 let page='world',mode='geo',tab='places',selected=null,tracking=null
 const tabs=['places','tree','routes','history','quests']
 const flags={goals:true,services:true,finds:true,names:true}
-const filters={goals:'Aufträge und Weglinie',services:'Einrichtungen',finds:'Entdeckungen',names:'Ortsnamen'}
-const intros={world:'Fünf Reiche und zwei freie Randgebiete. Wähle ein Land auf der Karte.',ward:'Wähle ein Zeichen für Einzelheiten.',city:'Wähle ein Viertel.',village:'Die Anlaufstellen liegen auf dem Dorfblatt.'}
+const filters={goals:'Quests and routes',services:'Services',finds:'Discoveries',names:'Place names'}
+const intros={world:'Five realms and two frontiers. Select a region.',ward:'Choose a symbol for details.',city:'Select a district.',village:'See the village map for services.'}
 const levels=['','I','II','III','IV']
 const button=(id,n)=>`<button data-id="${id}">${esc(n)}</button>`
 const state=(id,on)=>el(id).setAttribute('aria-pressed',String(!!on))
 function panel(){
  const o=db[page],world=page==='world',region=o.t==='realm'
- const views=vault?[]:[['geo',region||world?'Geografisch':'Karte','geo'],...(region||world?[['pol','Politisch','pol']]:[]),['relief','Relief','town']]
+ const views=vault?[]:[['geo',region||world?'Geographic':'Map','geo'],...(region||world?[['pol','Political','pol']]:[]),['relief','Relief','town']]
  el('modes').innerHTML=views.map(([key,n,s])=>`<button aria-pressed="${mode===key}" data-mode="${key}">${icon(s)}${n}</button>`).join('')
  el('modes').hidden=!views.length
  el('crumbs').innerHTML=crumbs().map(id=>id===page?'<strong>'+esc(o.n)+'</strong>':button(id,db[id].n)+icon('next')).join('')
@@ -407,10 +407,10 @@ function panel(){
  el('previous').disabled=!prev.length
  el('shortcuts').innerHTML=panelBook.shortcutsBar()
  el('level').textContent=vault?'IV · Dungeon':levels[level(page)]+'  ·  '+label(page)
- el('caption').textContent=routes().length?'Vereinbarte Strecke · keine Pflichtstopps':region&&mode==='pol'?'Farben zeigen politische Räume':world?'Land wählen · Mausrad zum Zoomen · Ziehen zum Verschieben':'Flächen und Zeichen auswählen · Über den Pfad zurück'
- el('locate').title=model.location || 'Standort unbekannt'
+ el('caption').textContent=routes().length?'Agreed route · no required stops':region&&mode==='pol'?'Colors show territories':world?'Choose a region · Scroll to zoom · Drag to pan':'Select regions or symbols · Use the path to go back'
+ el('locate').title=model.location || 'Unknown location'
  el('locate').disabled=!model.here
- el('quests').textContent='Ziele · '+quests().length
+ el('quests').textContent='Objectives · '+quests().length
  for(const t of tabs)state(t,tab===t)
  let sub=o.sub||intros[o.t]||''
  if(o.t==='wild'){
@@ -424,9 +424,9 @@ function panel(){
    if(sub && !o.n.includes(sub))el('title').insertAdjacentHTML('beforeend','<p>'+esc(sub)+'</p>')
    if(place && place===model.reverse.get(page))el('title').insertAdjacentHTML('beforeend',panelBook.travel(place))
  }
- if(!vault && near.length)el('title').insertAdjacentHTML('beforeend',`<details id="nearby"><summary>Angrenzend · ${near.length}</summary>${near.map(k=>button(k,db[k].n)).join('')}</details>`)
+ if(!vault && near.length)el('title').insertAdjacentHTML('beforeend',`<details id="nearby"><summary>Nearby · ${near.length}</summary>${near.map(k=>button(k,db[k].n)).join('')}</details>`)
  let q=flags.goals&&tracking&&jobs[tracking]
- el('follow').innerHTML=q?`<button data-track="${tracking}">${icon(q.symbol)}<span><small>Verfolgt · ${q.type}</small>${esc(q.n)}<em>${esc(db[q.target].n)}</em></span>${icon('next')}</button>`:`<button id="homeHint">${icon('here')}<span><small>Alaric</small>${esc(model.location||'Standort unbekannt')}</span></button>`
+ el('follow').innerHTML=q?`<button data-track="${tracking}">${icon(q.symbol)}<span><small>Tracking · ${q.type}</small>${esc(q.n)}<em>${esc(db[q.target].n)}</em></span>${icon('next')}</button>`:`<button id="homeHint">${icon('here')}<span><small>Alaric</small>${esc(model.location||'Unknown location')}</span></button>`
  contents()
 }
 function waylist(place){
@@ -434,9 +434,9 @@ function waylist(place){
  if(!route)return ''
  const {rows,comparison,heading,paid}=route
  const lines=items=>items.map(r=>`<div><span>${esc(r.title)}</span><b>${r.minutes} Min.</b></div>`).join('')
- const summary=paid?paid+' Min. zurückgelegt':rows.length===1?rows[0].title:rows.length+' Abschnitte'
- const other=comparison?`<p>Vergleich · defensivere Route · ${comparison.minutes} Min.</p>${lines(comparison.rows)}`:''
- return `<details class="waylist" data-destination="${esc(place)}"><summary>${heading} · ${esc(summary)}</summary><svg hidden role="img" aria-label="Wegvorschau ohne Reisebuchung" viewBox="0 0 240 148"></svg>${lines(rows)}${other}</details>`
+ const summary=paid?paid+' min travelled':rows.length===1?rows[0].title:rows.length+' Sections'
+ const other=comparison?`<p>Compare · safer route · ${comparison.minutes} Min.</p>${lines(comparison.rows)}`:''
+ return `<details class="waylist" data-destination="${esc(place)}"><summary>${heading} · ${esc(summary)}</summary><svg hidden role="img" aria-label="Route preview only" viewBox="0 0 240 148"></svg>${lines(rows)}${other}</details>`
 }
 function contents(){
  stopRoutes()
@@ -452,18 +452,18 @@ function contents(){
     street=showStreet(read.querySelector('.detail'),db[selected],api)
  const sending=root.querySelector('button[data-travel]')
  el('confirm').hidden=!sending
- if(tab==='history')el('caption').textContent='Letzte Stationen · Punkte verbinden aufeinanderfolgende Besuche.'
+ if(tab==='history')el('caption').textContent='Recent stops · dots connect consecutive visits.'
 }
 function query(){return el('search').value.trim().toLocaleLowerCase()}
 function jobList(){
  const rows=quests().map(id=>{
    const job=jobs[id],active=id===tracking
-   return `<article class="target ${active?'focus':''}"><small>${job.type}${active?' · verfolgt':''}</small><h3>${esc(job.n)}</h3><em>${esc(db[job.target].n)}</em><p>${esc(job.text)}</p><div class="pair"><button data-toggle="${id}">${active?'Nicht verfolgen':'Verfolgen'}</button><button data-track="${id}">${job.route?'Strecke zeigen':'Ziel zeigen'}</button></div><button class="toQuest" data-quest="${esc(job.quest)}">Auftrag öffnen ›</button>${panelBook.travel(job.place)}</article>`
+   return `<article class="target ${active?'focus':''}"><small>${job.type}${active?' · tracked':''}</small><h3>${esc(job.n)}</h3><em>${esc(db[job.target].n)}</em><p>${esc(job.text)}</p><div class="pair"><button data-toggle="${id}">${active?'Stop tracking':'Track'}</button><button data-track="${id}">${job.route?'Show route':'Show objective'}</button></div><button class="toQuest" data-quest="${esc(job.quest)}">Open quest ›</button>${panelBook.travel(job.place)}</article>`
  })
  for(const p of model.entries.values())for(const q of p.quests){
    if(!jobs.some(j=>j.place===p.id && j.quest===q.id))rows.push('<article class="target">'+panelBook.station(p.id,'✦',q.label+' · '+q.title)+panelBook.travel(p.id)+'</article>')
  }
- el('book').innerHTML=(rows.length?(flags.goals?'':'<p class="empty">Auftragszeichen sind ausgeblendet.</p>')+rows.join(''):'<p class="empty">Keine bekannten Ziele aktiver Aufträge.</p>')+'<button class="toQuest" data-quest="">Auftragsbuch öffnen ›</button>'
+ el('book').innerHTML=(rows.length?(flags.goals?'':'<p class="empty">Quest markers hidden.</p>')+rows.join(''):'<p class="empty">No known active quest targets.</p>')+'<button class="toQuest" data-quest="">Open quest log ›</button>'
 }
 function list(){
  const o=db[page],{now,qmap}=roles()
@@ -473,19 +473,19 @@ function list(){
  if(p && (selected || vault || place!==model.reverse.get(page)))text+=panelBook.detail(place)
  else if(p){
    const star=marks.marked(p)
-   text+=`<button id="star" aria-pressed="${star}">${star?'★':'☆'} Favorit</button>`
+   text+=`<button id="star" aria-pressed="${star}">${star?'★':'☆'} Favorite</button>`
    text+=panelBook.info(p)
  } else if(selected && db[selected]) {
     const a=db[selected]
     text+=`<div class="detail"><small>${esc(label(selected))}</small><h3>${esc(a.n)}</h3><p>${esc(a.sub)}</p></div>`
  }
- if(selected||vault||place&&place!==model.reverse.get(page))text+='<button id="dismiss">Zur Kartenübersicht</button>'
+ if(selected||vault||place&&place!==model.reverse.get(page))text+='<button id="dismiss">Map overview</button>'
  const favorites=marks.list()
  if(favorites.length){
-   text+='<small>Favoriten</small>'+favorites.map(p=>`<button class="row" data-favorite="${esc(p.id)}"><span class="badge">★</span><span class="name">${esc(p.name)}</span></button>`).join('')
+   text+='<small>Favorites</small>'+favorites.map(p=>`<button class="row" data-favorite="${esc(p.id)}"><span class="badge">★</span><span class="name">${esc(p.name)}</span></button>`).join('')
  }
  if(vault){el('book').innerHTML=text;return}
- const order=['Reiche','Freie Randgebiete','Städte und Sitze','Teilgebiete','Viertel','Anlaufstellen','Entdeckungen','Siedlungen','Abenteuerziele','Landschaften','Dörfer']
+ const order=['Realms','Frontiers','Cities and seats','Regions','District','Services','Discoveries','Settlements','Adventure sites','Landscapes','Villages']
  for(const id of ids){
    const t=db[id].t
    const section=({realm:['sued','nord'].includes(id)?order[1]:order[0],city:order[2],village:order[10],wild:order[3],ward:order[4],guest:order[6],site:order[6],service:order[5],scene:order[9]})[t]||order[8]
@@ -498,24 +498,24 @@ function list(){
    if(a.title)sub=a.n
    if(a.role==='market')sub=a.title
    const status=model.entries.get(model.reverse.get(id))
-   if(status?.visited && !me)sub=[sub,'Besucht'].filter(Boolean).join(' · ')
-   if(qs?.includes(tracking)&&a.t==='wild')sub='Suchgebiet · '+a.sub
-   if(a.art==='Herrschaftssitz')sub='Herrschaftssitz'
+   if(status?.visited && !me)sub=[sub,'Visited'].filter(Boolean).join(' · ')
+   if(qs?.includes(tracking)&&a.t==='wild')sub='Search area · '+a.sub
+   if(a.art==='Seat of power')sub='Seat of power'
    if(['D','R','H','F'].includes(a.t))sub=label(id)
    if(mode==='pol'&&a.rule)sub=a.rule
-   if(a.t==='realm'&&!visited.has(id))sub='Landeskarte nach dem ersten Besuch'
-   return `<button class="row ${selected===id?'chosen':''}" data-id="${id}"><span class="badge ${me?'here':''}" style="${a.color?'color:#fff2c4;background:'+a.color:''}">${icon(emblem(a))}</span><span class="name">${esc(a.role==='market'?a.n:a.title||a.n)}${sub?'<em>'+esc(sub)+'</em>':''}</span>${me?'<span class="here" title="Mein Standort">'+icon('here')+'</span>':''}${qs?'<span class="hot" title="Aufträge">'+icon('quest')+'</span>':''}${isMap(id)?icon('next'):''}</button>`
+   if(a.t==='realm'&&!visited.has(id))sub='Visit to unlock map'
+   return `<button class="row ${selected===id?'chosen':''}" data-id="${id}"><span class="badge ${me?'here':''}" style="${a.color?'color:#fff2c4;background:'+a.color:''}">${icon(emblem(a))}</span><span class="name">${esc(a.role==='market'?a.n:a.title||a.n)}${sub?'<em>'+esc(sub)+'</em>':''}</span>${me?'<span class="here" title="My location">'+icon('here')+'</span>':''}${qs?'<span class="hot" title="Quests">'+icon('quest')+'</span>':''}${isMap(id)?icon('next'):''}</button>`
  }
  for(const section of order)if(groups[section]){
    const ids0=groups[section]
    text+='<small>'+section+'</small>'+ids0.map(row).join('')
  }
- if(o.landscape)text+=`<div class="pair"><button data-id="${db[o.landscape].up}">${icon('geo')}Umland · ${esc(db[db[o.landscape].up].n)}</button></div>`
- if(!ids.length)text+='<p class="empty">'+(['city','village'].includes(o.t)&&!visited.has(page)?'Beim Betreten werden öffentliche Anlaufstellen eingetragen.':'Hier sind derzeit keine weiteren Ziele verzeichnet.')+'</p>'
+ if(o.landscape)text+=`<div class="pair"><button data-id="${db[o.landscape].up}">${icon('geo')}Outskirts · ${esc(db[db[o.landscape].up].n)}</button></div>`
+ if(!ids.length)text+='<p class="empty">'+(['city','village'].includes(o.t)&&!visited.has(page)?'Public services are added on entry.':'No other destinations listed.')+'</p>'
  if(o.t==='scene'){
     const related=(byParent[page]||[]).map(i=>db[i])
     const links=[...new Set(related.flatMap(a=>[...(a.water||[]),...(a.roads||[])]))]
-    if(links.length)text+='<small>Wasser und Wege</small><p class="empty">'+esc(links.join(' · '))+'</p>'
+    if(links.length)text+='<small>Water and roads</small><p class="empty">'+esc(links.join(' · '))+'</p>'
  }
  if(p && !selected && place===model.reverse.get(page))text+=panelBook.visits(place)
  el('book').innerHTML=text
@@ -523,7 +523,7 @@ function list(){
 function change(id,focus=null,keepTab=false,exact,remember=true){
  if(!id||!known(id))return
  if(db[id].t==='realm'&&!visited.has(id)){
-   el('caption').textContent='Landeskarte nach dem ersten Besuch verfügbar.'
+   el('caption').textContent='Visit to unlock the regional map.'
    return
  }
  if(!isMap(id)){focus=id;id=holder(id)}
@@ -601,7 +601,7 @@ function track(id,open){
  }else{panel();paint(false)}
 }
 function filterUI(){
- el('options').innerHTML=Object.entries(filters).map(([id,name])=>`<label><input type="checkbox" data-flag="${id}" ${flags[id]?'checked':''}>${name}</label>`).join('')+'<p class="empty">Standort und aktive Zielzeichen haben Vorrang.</p>'
+ el('options').innerHTML=Object.entries(filters).map(([id,name])=>`<label><input type="checkbox" data-flag="${id}" ${flags[id]?'checked':''}>${name}</label>`).join('')+'<p class="empty">Location and active quests take priority.</p>'
 }
 function menu(on){
  el('filter').setAttribute('aria-expanded',String(on))
@@ -727,7 +727,7 @@ board.onpointermove=e=>{
  if(!id)return
  const b=board.getBoundingClientRect()
  const {now,qmap}=roles()
- const notes=[label(id),id===now?'Mein Standort':'',...(qmap[id]||[]).map(k=>jobs[k].n)].filter(Boolean)
+ const notes=[label(id),id===now?'My location':'',...(qmap[id]||[]).map(k=>jobs[k].n)].filter(Boolean)
  tip.innerHTML=esc(db[id].n)+'<span>'+esc(notes.join(' · '))+'</span>'
  tip.style.left=Math.max(2,Math.min(e.clientX-b.left+16,b.width-tip.offsetWidth-12))+'px'
  tip.style.top=Math.max(2,Math.min(e.clientY-b.top+20,b.height-tip.offsetHeight-12))+'px'

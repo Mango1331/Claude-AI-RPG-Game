@@ -64,7 +64,7 @@ export function presentation(host, modules, sound) {
         }
         // Losing the host job before a verified answer must not turn a walk
         // into an arrival. Ordinary reads and old records cannot resume it.
-        if(!phase && owner.handoff?.open)phase='Erzählung wird übernommen';
+        if(!phase && owner.handoff?.open)phase='Applying narration';
         if(!phase)return cancel();
         const {voyage,interlude}=modules;
         if(!interlude || !voyage)return;
@@ -96,6 +96,6 @@ export function presentation(host, modules, sound) {
     return {start,cancel,commit,accept,end,gesture,cover:blocked=>ctrl?.cover?.(blocked),
         plan:()=>owner && !owner.reply ? owner.plan : null,
         departure:()=>owner?.receipt?.before,update(api,phase){
-        try{draw(api,phase);}catch(e){cancel();console.warn('[Avereth] Zwischenszene',e);}
+        try{draw(api,phase);}catch(e){cancel();console.warn('[Avereth] Interlude',e);}
     }};
 }

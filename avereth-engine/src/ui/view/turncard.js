@@ -13,7 +13,7 @@ export function turnCardHtml(model) {
     if (!model || (!model.items.length && !model.world)) return '';
     const chips = model.items.map((i) => chip(`${ICON[i.group] || ''} ${i.text}`.trim(), i.tone)).join(' ');
     const more = model.details.length ? disclosure(`Details (${model.details.length})`, `<ul class="av-list">${model.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>`, { cls: 'av-more av-turncard-details' }) : '';
-    return `<div class="av-turncard-head">Was hat sich geändert?</div><div class="av-turncard-chips">${chips}</div>${more}`;
+    return `<div class="av-turncard-head">What changed?</div><div class="av-turncard-chips">${chips}</div>${more}`;
 }
 
 /** The turns of the chat: [player message, its answer] for the last `limit` answered player messages. */
@@ -48,7 +48,7 @@ export function decorateTurnCards({ chat, projection, content, root = document }
             card = root.createElement('div');
             card.className = 'av-turncard av-ui';
             card.setAttribute('role', 'note');
-            card.setAttribute('aria-label', 'Was hat sich geändert');
+            card.setAttribute('aria-label', 'What changed');
             (mes.querySelector('.mes_text') || mes).after(card);
         }
         if (card.dataset.averethTurncard !== String(r) || card.dataset.html !== String(html.length) || card.innerHTML !== html) {

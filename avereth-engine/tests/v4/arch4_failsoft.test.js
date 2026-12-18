@@ -85,7 +85,7 @@ function pending(g, prose = PROSE) {
 }
 /** "Erneut übernehmen": the reply's reading is reopened and read again with `answer`. */
 async function reread(g, id, answer) {
-    assert.equal(rereadableReply(g.chat), id, 'the latest reply is offered for "Erneut übernehmen"');
+    assert.equal(rereadableReply(g.chat), id, 'the latest reply is offered for "Apply again"');
     assert.equal(reopenExtraction(g.chat, id, content), true);
     assert.equal(rec(g.chat[id]).extraction.status, 'pending');
     g.answer = answer;
@@ -108,7 +108,7 @@ test('Arch-P4: an answer with one good and one broken line applies the good line
     assert.match(panel(g, r.id), /WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read/);
     const c = card(g, r.id);
     assert.equal(c.world, 'incomplete');
-    assert.ok(c.items.some((i) => i.text === 'Weltübernahme unvollständig · erneut übernehmen · Swipe'), JSON.stringify(c.items));
+    assert.ok(c.items.some((i) => i.text === 'Incomplete world update · Apply again · Swipe'), JSON.stringify(c.items));
     assert.equal(rereadableReply(g.chat), r.id);
     assert.deepEqual(validateState(g.state(), content), []);
 });
@@ -136,15 +136,15 @@ test('Arch-P4: no usable line gets exactly one emergency retry; failing that, th
     assert.deepEqual(failedWorld, emptyWorld, 'the standard results equal those of a clean empty report');
     assert.ok(failedLast.extract_error);
     assert.equal(g.state().scene.at, 'loc.redmarch.guild_hall', 'his way arrives by default (Paket 3)');
-    assert.match(panel(g, r.id), /WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe/);
+    assert.match(panel(g, r.id), /WORLD TAKEOVER INCOMPLETE — no line of the report could be read. This turn’s results stand · Apply again · Swipe/);
     assert.equal(card(g, r.id).world, 'incomplete');
     // not blocked: the status offers "Erneut übernehmen" next to the swipe, the next action plays
-    const status = actionStatusView({ worldIncomplete: rereadableReply(g.chat) >= 0, phase: 'Bereit' });
+    const status = actionStatusView({ worldIncomplete: rereadableReply(g.chat) >= 0, phase: 'Ready' });
     assert.equal(status.blocked, false);
-    assert.equal(status.retryLabel, 'Erneut übernehmen');
+    assert.equal(status.retryLabel, 'Apply again');
     const next = await g.player(T('t2').player, T('t2').commands);
     assert.equal(next.action, 'context', 'the next action is not blocked');
-    assert.equal(rereadableReply(g.chat), -1, 'a later turn closes "Erneut übernehmen"');
+    assert.equal(rereadableReply(g.chat), -1, 'a later turn closes "Apply again"');
     assert.deepEqual(validateState(g.state(), content), []);
 });
 
@@ -313,7 +313,7 @@ test('Arch-P4: an integrity error still blocks: no extractor call, no emergency 
     const h = await walking();
     const r = await h.reply(PROSE, GARBAGE);
     earlier(h).events.push(structuredClone(GHOST));
-    assert.equal(reopenExtraction(h.chat, r.id, content), false, '"Erneut übernehmen" is refused on a broken fold');
+    assert.equal(reopenExtraction(h.chat, r.id, content), false, '"Apply again" is refused on a broken fold');
     assert.equal(rec(h.chat[r.id]).extraction.status, 'failed');
     h.chat.push({ mes: 'I look around.', is_user: true, is_system: false, extra: {} });
     const next = await prepareGenerationAsync(h.chat, content, { type: 'normal', settings: {}, llm: h.llm });
@@ -367,7 +367,7 @@ test('Arch-P4 hint (a): an overreach (a P change Alaric had not decided) is not 
     assert.ok(r.record.events.some((e) => e.t === 'overreach.noted'));
     assert.equal(g.state().entities.pc.sheet.gold, coin);
     assert.match(panel(g, r.id), /OVERREACH — the reply decided for Alaric what he had not decided \(.+\); it was not applied · swipe to retell/);
-    assert.ok(card(g, r.id).items.some((i) => i.tone === 'warn' && i.text.startsWith('Überreach nicht übernommen') && i.text.endsWith('· Swipe')));
+    assert.ok(card(g, r.id).items.some((i) => i.tone === 'warn' && i.text.startsWith('Unauthorized action ignored') && i.text.endsWith('· Swipe')));
 });
 
 test('Arch-P4 hints (b)–(d): coupled journey, incomplete takeover and an open P booking are each shown in the panel and on the card', async () => {
@@ -385,10 +385,10 @@ test('Arch-P4 hints (b)–(d): coupled journey, incomplete takeover and an open 
     assert.match(text, /WORLD TAKEOVER INCOMPLETE — 2 lines of the report could not be read/);
     assert.match(text, /BOOKING OPEN — the purse handed to "the guard": unclear who was meant, nothing was booked · swipe to retell/);
     assert.equal(hintPanelLines(reply).filter((l) => l.startsWith('COUPLED')).length, 0, 'the coupled journey keeps its own line of the world application');
-    assert.deepEqual(hintCardItems(reply).map((i) => i.text), ['Widerspruch zur gekoppelten Reise · Swipe', 'Weltübernahme unvollständig · erneut übernehmen · Swipe', 'Buchung offen: unklar, wer gemeint war · Swipe']);
+    assert.deepEqual(hintCardItems(reply).map((i) => i.text), ['Journey conflict · Swipe', 'Incomplete world update · Apply again · Swipe', 'Unclear recipient · Swipe']);
     const u = g.chat.findLastIndex((m) => m.is_user);
     const c = turnChanges(g.state(u), s, rec(g.chat[u]), { ...rec(g.chat.at(-1)), ...reply }, content);
-    for (const t of ['Widerspruch zur gekoppelten Reise · Swipe', 'Buchung offen: unklar, wer gemeint war · Swipe']) assert.ok(c.items.some((i) => i.text === t), t);
+    for (const t of ['Journey conflict · Swipe', 'Unclear recipient · Swipe']) assert.ok(c.items.some((i) => i.text === t), t);
     // an open P booking as an event of its own
     assert.deepEqual(replyHints({ events: [{ t: 'open_p_identity', d: { what: '5 gold to "him"' } }] }), [{ kind: 'open_p', what: ['5 gold to "him"'] }]);
 });

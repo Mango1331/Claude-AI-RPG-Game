@@ -80,12 +80,12 @@ test('Desktop player respects shadow sheets, disabled and stale choices and reje
         await page.locator('[role=dialog]').evaluate(el=>el.hidden=true);
         // The real action composer is outside #avs-stage, even during combat.
         await page.evaluate(()=>{
-            document.body.insertAdjacentHTML('beforeend','<section id="avereth-action-composer"><button id="avereth-action-send">Aktion senden</button></section>');
+            document.body.insertAdjacentHTML('beforeend','<section id="avereth-action-composer"><button id="avereth-action-send">Send action</button></section>');
             const button=document.querySelector('#avereth-action-send');
             button.onclick=()=>button.textContent='Sent once';
         });
         const draft=await observe(page);
-        const confirm=draft.view.controls.find(c=>c.label==='Aktion senden');
+        const confirm=draft.view.controls.find(c=>c.label==='Send action');
         await perform(page,draft,{key:confirm.key});
         await assert.rejects(perform(page,draft,{key:confirm.key}),/stale/);
         assert.equal(await page.locator('#avereth-action-send').innerText(),'Sent once');
@@ -161,9 +161,9 @@ test('Only direct editor UUIDs replay, even across nested callers and aborted ac
 });
 
 test('Book switch only follows an explicit close and a unique public navigation target',{skip},async()=>{
-    const view={controls:[{label:'Buch schließen'},{label:'Kaufen'}]};
+    const view={controls:[{label:'Close book'},{label:'Buy'}]};
     validateNavigation(view,{key:1,thenOpen:'Atlas'});
-    assert.throws(()=>validateNavigation(view,{key:1,thenOpen:'Kaufen'}));
+    assert.throws(()=>validateNavigation(view,{key:1,thenOpen:'Buy'}));
     assert.throws(()=>validateNavigation(view,{key:2,thenOpen:'Atlas'}));
     const browser=await testBrowser();
     try {
@@ -203,7 +203,7 @@ test('The first text refusal is retained and the next decision can use the quest
     const browser=await testBrowser();
     try {
         const page=await browser.newPage();
-        await page.setContent('<main id="avs-stage"><button onclick="this.disabled=true">Mitnehmen · Farrier</button></main><textarea id="send_textarea"></textarea>');
+        await page.setContent('<main id="avs-stage"><button onclick="this.disabled=true">Take along · Farrier</button></main><textarea id="send_textarea"></textarea>');
         const shot=await observe(page);
         const normal=playerRequest('Ivo',shot.view,[]);
         checkNaturalAction({text:'How long have you worked here?'},normal);

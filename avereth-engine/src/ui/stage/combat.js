@@ -13,12 +13,12 @@ export {playResult,combatResult} from './combat-motion.js';
 const sessions=new WeakMap();
 const esc=value=>String(value??'').replace(/[<>"'&]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const signed=x=>x>0?'+'+x:x<0?'−'+Math.abs(x):'0';
-const roles={pc:'Du',companion:'Gefährte',helper:'Hilfe auf Zeit',hostile:'Gegner',spectator:'Außenstehend',ally:'Verbündet',neutral:'Neutral'};
-const states={escaped:'Geflohen',surrendered:'Ergeben',agreed:'Einigung',defeated:'Besiegt',withdrawn:'Zurückgezogen'};
-const covers={partial:'Teildeckung',full:'Volle Deckung'};
+const roles={pc:'You',companion:'Companion',helper:'Temporary ally',hostile:'Enemy',spectator:'Bystander',ally:'Allied',neutral:'Neutral'};
+const states={escaped:'Fled',surrendered:'Surrendered',agreed:'Agreement',defeated:'Defeated',withdrawn:'Withdrawn'};
+const covers={partial:'Partial cover',full:'Full cover'};
 const category=a=>a.skill?'skills':a.kind==='use'?'items':['sidestep','move','sprint'].includes(a.kind)?'steps':'other';
-const groups={skills:'Fähigkeiten',steps:'Bewegung',items:'Gegenstände',other:'Rückzug & Verhandlung'};
-const names={sidestep:'Ausweichen',flee:'Flucht','sprint:closer':'Heransprinten','sprint:away':'Wegsprinten'};
+const groups={skills:'Skills',steps:'Move',items:'Items',other:'Retreat & negotiation'};
+const names={sidestep:'Dodge',flee:'Flee','sprint:closer':'Sprint closer','sprint:away':'Sprint away'};
 const icons={
     fire:'M12 2C14 9 23 10 18 19Q12 25 6 19Q3 14 8 9L9 12Q12 8 12 2ZM12 14L10 18Q12 22 14 18Z',
     wave:'M8 3Q18 7 11 12T16 21M4 13Q11 11 6 7M16 5Q24 12 16 15M3 17Q7 16 9 20',
@@ -41,12 +41,12 @@ function health(hp) {
     return `<span class="ac-pool" style="--pct:${pct}%">HP ${esc(value)}${max!=null?'/'+esc(max):''}</span>`;
 }
 function header(v,panel) {
-    const title=v.phase==='negotiation'?'Verhandlung':v.encounter?'Runde '+v.round:v.phase==='pending'?'Begegnung':'Vorbereitung';
+    const title=v.phase==='negotiation'?'Negotiation':v.encounter?'Round '+v.round:v.phase==='pending'?'Encounter':'Preparation';
     const order=v.order.map(id=>v.figures.find(f=>f.id===id)).filter(f=>f && f.status==='active');
     const orderList=order.map(f=>`<span data-role="${f.role}" ${v.current===f.id?'aria-current="step"':''}>${v.current===f.id?'▸ ':''}${esc(f.label)} <b>${esc(f.initiative)}</b></span>`).join('');
     const origins=v.line?v.figures.filter(f=>f.x!=null && ['companion','helper','ally'].includes(f.role) && f.status==='active'):[];
-    const perspective=origins.length?`<label>Abstand zu <select data-avs-origin aria-label="Abstand zu">${[v.figures.find(f=>f.id==='pc'),...origins].map(f=>`<option value="${esc(f.id)}" ${f.id===v.origin?'selected':''}>${esc(f.label)}</option>`).join('')}</select></label>`:'';
-    return `<div class="ac-head"><strong>${title}</strong>${perspective}${button('data-avs-list',panel.list?'Figuren':'Liste',panel.list)}</div>
+    const perspective=origins.length?`<label>Distance to <select data-avs-origin aria-label="Distance to">${[v.figures.find(f=>f.id==='pc'),...origins].map(f=>`<option value="${esc(f.id)}" ${f.id===v.origin?'selected':''}>${esc(f.label)}</option>`).join('')}</select></label>`:'';
+    return `<div class="ac-head"><strong>${title}</strong>${perspective}${button('data-avs-list',panel.list?'Figures':'List',panel.list)}</div>
         ${orderList?`<div class="ac-order" tabindex="0" aria-label="Initiative"><b>Initiative</b>${orderList}</div>`:''}`;
 }
 
@@ -58,7 +58,7 @@ function combatStrip(m){
     }).join('');
     return `<div class="ac-strip">${button('data-avs-open="character"',esc(m.name)+' · '+esc(m.level))}
         ${button('data-avs-open="growth"',meters)}
-        ${m.party?.length?button('data-avs-open="party"','Gruppe · '+m.party.length):''}</div>`;
+        ${m.party?.length?button('data-avs-open="party"','Party · '+m.party.length):''}</div>`;
 }
 
 // A pencilled name and target are not a draft. The presenter can forget
@@ -78,10 +78,10 @@ function planningBar(api,cs,v){
     if(note && (!action || action.skill!==api.pencil.skill || !usable(api,action.skill) ||
         (note.target && (!target || target.label!==api.pencil.label || target.role!==api.pencil.role))))api.pencil.note=null;
     if(!api.planning && !api.pencil?.note)return '';
-    const text=api.pencil.note?[action.label,target?.label].filter(Boolean).join(' → '):'Fähigkeit und ggf. Ziel vormerken';
-    return `<div class="ac-notes"><span role="status"><b>${api.planning?'Weltabgleich':'Vorgemerkt'}</b> · ${esc(text)}</span>
-        ${!api.planning?button('data-avs-prepare','Als Entwurf prüfen',null,cs.busy || api.blocked):''}
-        ${api.pencil.note?button('data-avs-forget','Verwerfen'):''}</div>`;
+    const text=api.pencil.note?[action.label,target?.label].filter(Boolean).join(' → '):'Queue a skill and target if needed';
+    return `<div class="ac-notes"><span role="status"><b>${api.planning?'World update':'Queued'}</b> · ${esc(text)}</span>
+        ${!api.planning?button('data-avs-prepare','Review draft',null,cs.busy || api.blocked):''}
+        ${api.pencil.note?button('data-avs-forget','Discard'):''}</div>`;
 }
 
 function toolbar(menu,cs,panel,api) {
@@ -93,29 +93,29 @@ function toolbar(menu,cs,panel,api) {
         const hot=key && key<10;
         const skill=a.skill && combatSkillInfo(api.state,api.content,a.skill);
         const info=[skill?.range,skill?.amount && skill.amount+' '+skill.resource.toUpperCase(),
-            skill?.short && 'zu wenig',skill?.arrows && skill.arrows+' × Pfeil'].filter(Boolean).join(' · ');
+            skill?.short && 'insufficient',skill?.arrows && skill.arrows+' × arrow'].filter(Boolean).join(' · ');
         return button(`data-avs-action="${esc(a.key)}" title="${esc(a.label)}"${hot?` data-avs-skill="${key}" aria-keyshortcuts="${key}"`:''}`,
             `${hot?'<kbd>'+key+'</kbd>':''}${icon(a)}<span>${esc(names[a.key]||a.label)}${info?'<small>'+esc(info)+'</small>':''}</span>`,
             cs.choice.action===a.key,api.planning ? !usable(api,a.skill) : api.blocked || cs.busy);
     }).join('');
     return `<div class="ac-tabs">${tabs.map(g=>button(`data-avs-group="${g}"`,groups[g],g===here)).join('')}</div>
-        <div class="ac-actions">${actions || 'Keine Aktion verfügbar'}</div>`;
+        <div class="ac-actions">${actions || 'No actions available'}</div>`;
 }
 function choices(a,cs,panel,label,busy) {
     const moving=cs.minor && cs.minor!=='sidestep';
     const c=cs.choice;
     const canAim=!a || a.needsTarget || a.optionalTarget;
     const step=cs.draft?.selection?.steps?.find(s=>s.kind==='move' || s.dir);
-    const focus=c.way?c.way==='left'?'links':'rechts':step?.target || c.moveTarget?label(step?.target || c.moveTarget):'alle';
-    const aim=a?.area?'Anker':'Ziel';
-    const aimLabel=c.aim==='band'?aim:aim+(c.target?' · '+label(c.target):' wählen');
+    const focus=c.way?c.way==='left'?'left':'right':step?.target || c.moveTarget?label(step?.target || c.moveTarget):'all';
+    const aim=a?.area?'Anchor':'Target';
+    const aimLabel=c.aim==='band'?aim:aim+(c.target?' · '+label(c.target):' select');
     // G2: an attack out of reach whose step closer makes it possible: that step as one button (the composer joins them)
-    const approach=c.approach && !cs.draft?button('data-avs-action="move:closer" data-avs-approach',c.approach==='only'?'Näher gehen (Angriff erst danach)':'Näher gehen + Angriff',false,busy):'';
+    const approach=c.approach && !cs.draft?button('data-avs-action="move:closer" data-avs-approach',c.approach==='only'?'Move closer (attack later)':'Move closer + attack',false,busy):'';
     return `<div class="ac-aim">
-        ${approach}${moving?button('data-avs-aim="move"','Schritt · '+esc(focus),panel.move,busy):''}
+        ${approach}${moving?button('data-avs-aim="move"','Step · '+esc(focus),panel.move,busy):''}
         ${canAim?button('data-avs-aim="target"',esc(aimLabel),!panel.move && c.aim!=='band',busy):''}
-        ${a?.area?cs.bands.map(b=>button(`data-avs-band="${esc(b.band)}" data-avs-reference="${esc(b.target)}" title="${esc(b.targets.map(label).join(', '))}" aria-label="Festes Band ${esc(b.band)} · Referenz ${esc(label(b.target))}"`,
-            'Fest · '+esc(b.band),c.aim==='band' && c.band===b.band && c.reference===b.target,busy)).join(''):''}
+        ${a?.area?cs.bands.map(b=>button(`data-avs-band="${esc(b.band)}" data-avs-reference="${esc(b.target)}" title="${esc(b.targets.map(label).join(', '))}" aria-label="Fixed range ${esc(b.band)} · Reference ${esc(label(b.target))}"`,
+            'Fixed · '+esc(b.band),c.aim==='band' && c.band===b.band && c.reference===b.target,busy)).join(''):''}
     </div>`;
 }
 
@@ -126,15 +126,15 @@ function plan(a,cs,panel,projected,label) {
     const before=(p.paths||[]).filter(m=>m.when!=='after').map(path);
     const after=(p.paths||[]).filter(m=>m.when==='after').map(path);
     const costs=(p.costs||[]).map(c=>c.amount+' '+c.resource.toUpperCase());
-    const ref=impact?.aim==='band'?'Referenz '+label(impact.reference):a?.area && impact?'Anker '+label(impact.reference):null;
-    const warning=p.status==='approach_only'?'Nur Annäherung · kein Angriff':cs.choice.hint||p.reason;
+    const ref=impact?.aim==='band'?'Reference '+label(impact.reference):a?.area && impact?'Anchor '+label(impact.reference):null;
+    const warning=p.status==='approach_only'?'Approach only · no attack':cs.choice.hint||p.reason;
     const action=p.status==='legal' && a?.label;
     const changes=p.paths?.length?[]:(p.steps||[]).map(s=>label(s.id)+' '+path(s));
-    const text=[...before,action,...costs,ref,action && impact?.reach && 'Reichweite '+impact.reach,
+    const text=[...before,action,...costs,ref,action && impact?.reach && 'Range '+impact.reach,
         action && impact && [impact.band,...impact.targets.map(label)].filter(Boolean).join(' · '),
-        ...after,...changes,warning,p.ahead?.length && 'Eventuell früher am Zug · '+p.ahead.map(label).join(', '),
-        panel.move && 'Bewegungsziel wählen',!a && 'Figur oder Fähigkeit wählen'].filter(Boolean);
-    return `<div class="ac-plan" role="status"${warning?' data-warning':''}><b>Entwurf</b> ${esc(text.join('  ·  '))}</div>`;
+        ...after,...changes,warning,p.ahead?.length && 'May act first · '+p.ahead.map(label).join(', '),
+        panel.move && 'Choose movement target',!a && 'Choose a figure or skill'].filter(Boolean);
+    return `<div class="ac-plan" role="status"${warning?' data-warning':''}><b>Draft</b> ${esc(text.join('  ·  '))}</div>`;
 }
 function field(v,panel,api,cs,a,p,cast) {
     const c=cs.choice;
@@ -156,8 +156,8 @@ function field(v,panel,api,cs,a,p,cast) {
         const move=(cs.minor && cs.minor!=='sidestep' && (step?.target || c.moveTarget)===id) || (a?.optionalTarget && chosen);
         const band=f.band && (id!=='pc' || v.origin!=='pc')?f.band:'';
         const place=[f.x!=null?'x '+signed(f.x):'',band,f.steps!=null && id!==v.origin?signed(f.dx):''].filter(Boolean).join(' · ');
-        const tag=[roles[role],states[f.status],covers[f.cover],f.sidestep?'Ausweichen':''].filter(Boolean).join(' · ');
-        const flag=[move?'Schritt':'',chosen && !a?.optionalTarget?c.aim==='band'?'Referenz':a?.area?'Anker':'Ziel':'',affected?'Wirkung':''].filter(Boolean).join(' · ');
+        const tag=[roles[role],states[f.status],covers[f.cover],f.sidestep?'Dodge':''].filter(Boolean).join(' · ');
+        const flag=[move?'Step':'',chosen && !a?.optionalTarget?c.aim==='band'?'Reference':a?.area?'Anchor':'Target':'',affected?'Effect':''].filter(Boolean).join(' · ');
         const art={id,label,kind:id==='pc'?'pc':actor?.kind==='creature'?'monster':'npc',side:role==='hostile'?'hostile':'ally'};
         if(id==='pc')art.role=actor.sheet?.class;
         const design=portrait(api.state,api.chat || [],art,api.content);
@@ -180,14 +180,14 @@ function field(v,panel,api,cs,a,p,cast) {
     let last=null,tracks=0;
     const slots=list?[]:lanes.map(([x,people])=>{
         const f=people[0],exact=f.x!=null;
-        const gap=exact && last!=null && x-last>1?`<span class="ac-gap" title="${x-last} Schritte zwischen den Plätzen">↔${x-last}</span>`:'';
+        const gap=exact && last!=null && x-last>1?`<span class="ac-gap" title="${x-last} Steps between positions">↔${x-last}</span>`:'';
         const empty=exact && last!=null?Math.min(3,Math.max(0,x-last-1)):0;
         if(exact)last=x;
         tracks+=empty;
         const start=tracks+1;
         tracks+=people.length;
         const position=exact?'x '+signed(x):f.id==='pc'?'Alaric':'';
-        const text=exact?f.band+(f.steps?' ('+signed(f.dx)+')':''):f.id==='pc'?'':f.band || 'Unbekannt';
+        const text=exact?f.band+(f.steps?' ('+signed(f.dx)+')':''):f.id==='pc'?'':f.band || 'Unknown';
         const inReach=reach && !(p?.paths||[]).some(m=>m.when==='before') && v.origin==='pc' && f.band && bandRank(f.band)<=bandRank(reach);
         const destination=exact && p?.paths?.some(m=>m.to===x);
         return `<div class="ac-lane" style="--ac-start:${start};--ac-span:${people.length}"${inReach?' data-reach':''}${destination?' data-destination':''}${people.length>1?' data-stack':''}>
@@ -197,7 +197,7 @@ function field(v,panel,api,cs,a,p,cast) {
     const main=list?`<div class="ac-roster">${lanes.flatMap(([,people])=>people.map(figure)).join('')}</div>`:
         `<div class="ac-field" style="--columns:${Math.max(lanes.length,1)};--ac-cells:${tracks};--ac-width:${Math.min(100,30+17*tracks+7*lanes.length)}%">${slots.join('')}</div>`;
     const past=inactive.map(f=>esc(f.label)+' · '+states[f.status]).join('　');
-    return `<div class="ac-board" tabindex="0" aria-label="${list?'Figurenliste':'Kampfplätze'}">${main}${past?`<div class="ac-past">${past}</div>`:''}</div>`;
+    return `<div class="ac-board" tabindex="0" aria-label="${list?'Figure list':'Combat positions'}">${main}${past?`<div class="ac-past">${past}</div>`:''}</div>`;
 }
 
 export function renderCombat(container,api,controls) {
@@ -207,7 +207,7 @@ export function renderCombat(container,api,controls) {
     const panel=previous?.revision===revision?previous:{revision,origin:'pc',list:false};
     sessions.set(container,panel);
     const v=combatView(state,revision,content,{relativeTo:panel.origin,menu:cs.view?.menu});
-    const label=id=>v.figures.find(f=>f.id===id)?.label || 'Unbekannt';
+    const label=id=>v.figures.find(f=>f.id===id)?.label || 'Unknown';
     const notes=planningBar(api,cs,v);
     if(api.planning)cs={...cs,minor:null,choice:{...api.pencil.note,aim:'target'},draft:null,bands:[]};
     const a=cs.options.find(o=>o.key===cs.choice.action);
@@ -220,7 +220,7 @@ export function renderCombat(container,api,controls) {
     const p=a && cs.draft?.selection?preview(state,revision,content,{encounter:v.encounter,...cs.draft}):null;
     const root=document.createElement('section');
     root.className='avs-combat';
-    root.setAttribute('aria-label','Kampfbühne');
+    root.setAttribute('aria-label','Combat stage');
     const cast=actorLayer(container,['selection',api.motion,panel.list,activeWard(state)],api.look);
     root.innerHTML=header(v,panel)+(state.encounter?combatStrip(api.status):'')+field(v,panel,api,cs,a,p,cast)+
         (notes || choices(a,cs,panel,label,api.blocked || cs.busy)+plan(a,cs,panel,p,label))+
@@ -273,7 +273,7 @@ export function renderCombat(container,api,controls) {
             if(api.blocked || cs.busy)return;
             if(api.pencil)api.pencil.note=null;
             panel.move=false;
-            if(!composer.stageChoice(command,revision))api.notify('Auswahl gesperrt oder veraltet. Bitte den Entwurf prüfen.');
+            if(!composer.stageChoice(command,revision))api.notify('Selection locked or out of date. Review your draft.');
         }
         if(command)api.update();
         else renderCombat(container,api);

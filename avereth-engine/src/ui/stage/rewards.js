@@ -8,7 +8,7 @@ const sprite = icon => `<i class="avr-art avr-${icon}" aria-hidden="true"></i>`;
 const signed = n => (n > 0 ? '+' : '−') + Math.abs(n);
 const lootLine = o => `${o.count > 1 ? o.count + ' × ' : ''}${o.name}`;
 const join = rows => rows.filter(Boolean).join(' · ');
-const details = o => join([o.quality, o.rank && 'Rang ' + o.rank, o.effects, o.worth != null && 'Richtwert ' + o.worth + ' Gold']);
+const details = o => join([o.quality, o.rank && 'Rank ' + o.rank, o.effects, o.worth != null && 'Market price ' + o.worth + ' Gold']);
 
 function ordinaryLoot(items) {
     // Two drops with the same label but different effects are still distinct.
@@ -19,14 +19,14 @@ function ordinaryLoot(items) {
         const total = (rows.get(key)?.count || 0) + o.count;
         rows.set(key, { name: o.name, count: total });
     }
-    return join([...rows.values()].slice(0, 3).map(lootLine).concat(rows.size > 3 && '+' + (rows.size - 3) + ' weitere'));
+    return join([...rows.values()].slice(0, 3).map(lootLine).concat(rows.size > 3 && '+' + (rows.size - 3) + ' more'));
 }
-const victoryTitle = m => m.boss ? 'Boss bezwungen' : m.elite ? 'Elitesieg' : 'Sieg';
+const victoryTitle = m => m.boss ? 'Boss defeated' : m.elite ? 'Elite victory' : 'Victory';
 function skillLine({ name, from, to, need }) {
     const promoted = to.prof > from.prof;
     const mastered = to.prof === 5;
     const level = promoted ? `P${from.prof} → P${to.prof}` : `P${to.prof}`;
-    const amount = mastered ? 'Gemeistert' : `${promoted ? '' : from.pp + ' → '}${to.pp}/${need} PP`;
+    const amount = mastered ? 'Mastered' : `${promoted ? '' : from.pp + ' → '}${to.pp}/${need} PP`;
     return `<div class="avr-pp${promoted ? ' avr-up' : ''}${mastered ? ' avr-mastered' : ''}">
         <span>${esc(name)}</span><b>${esc(level)}</b><span>${esc(amount)}</span>
         <div aria-hidden="true" style="--avr-from:${from.pp / need};--avr-to:${mastered ? 1 : to.pp / need}"></div>
@@ -34,22 +34,22 @@ function skillLine({ name, from, to, need }) {
 }
 
 function heading(m) {
-    if (m.special) return 'Besondere Beute';
-    if (m.rank) return 'Rangaufstieg';
-    if (m.levels.length > 1) return 'Mehrfachaufstieg';
-    if (m.levels.length) return 'Stufenaufstieg';
+    if (m.special) return 'Special loot';
+    if (m.rank) return 'Rank up';
+    if (m.levels.length > 1) return 'Multiple levels gained';
+    if (m.levels.length) return 'Level up';
     if (m.learned.length) return m.learned[0][0];
-    if (m.registered) return 'Bei der Gilde registriert';
-    if (m.guild) return 'Gildenrang';
-    if (m.dungeon) return 'Ebene geschafft';
-    if (m.completed) return 'Auftrag erfüllt';
-    if (m.accepted) return 'Auftrag angenommen';
+    if (m.registered) return 'Registered with the guild';
+    if (m.guild) return 'Guild rank';
+    if (m.dungeon) return 'Floor cleared';
+    if (m.completed) return 'Quest complete';
+    if (m.accepted) return 'Quest accepted';
     if (m.victory) return victoryTitle(m);
-    if (m.offers) return 'Entwicklung verfügbar';
-    if (m.gold) return m.gold < 0 ? 'Bezahlt' : 'Erhalten';
-    if (m.received) return 'Erhalten';
-    if (m.transfer) return 'Übergeben';
-    return m.items.length ? 'Beute' : 'Erfahrung';
+    if (m.offers) return 'Upgrade available';
+    if (m.gold) return m.gold < 0 ? 'Paid' : 'Received';
+    if (m.received) return 'Received';
+    if (m.transfer) return 'Hand over';
+    return m.items.length ? 'Loot' : 'Experience';
 }
 function engraving() {
     // Radial ticks, a pair of curved gilded fronds and a crown, all original artwork.
@@ -71,7 +71,7 @@ function emblem(m, icon, animated) {
     if (m.levels.length && !m.special) {
         const run = animated ? m.levels.slice(-8) : m.levels.slice(-1);
         const numbers = run.map((n, i) => `<b style="--at:${i * .56}">${esc(n)}</b>`).join('');
-        return `<span>Stufe<span class="avr-count">${numbers}</span></span>`;
+        return `<span>Level<span class="avr-count">${numbers}</span></span>`;
     }
     if (/\btrophy\b/i.test(m.special?.name)) {
         return `<svg class="avr-trophy" viewBox="0 0 100 100" stroke="#573018" stroke-width="2">
@@ -122,14 +122,14 @@ export function rewardsHtml(m, animated = true, pace = 1) {
     const title = heading(m);
     const prompt = m.levels.length && m.free ? 'points' : m.offers ? 'offers' : '';
     const subtitle = join([m.victory && title !== victoryTitle(m) && victoryTitle(m),
-        m.dungeon && m.dungeon.name + (m.dungeon.floor ? ' · Ebene ' + m.dungeon.floor + ' geschafft' : ''),
-        m.completed && (title === 'Auftrag erfüllt' ? m.completed : 'Auftrag erfüllt · ' + m.completed)]);
+        m.dungeon && m.dungeon.name + (m.dungeon.floor ? ' · Floor ' + m.dungeon.floor + ' cleared' : ''),
+        m.completed && (title === 'Quest complete' ? m.completed : 'Quest complete · ' + m.completed)]);
     const rewards = [
-        m.rank && 'Rang ' + m.rank, m.guild && 'Gilde · ' + m.guild,
+        m.rank && 'Rank ' + m.rank, m.guild && 'Guild · ' + m.guild,
         ...m.learned.map(([type, name]) => title === type ? name : type + ' · ' + name),
     ].filter(Boolean);
     const levels = m.levels.length ? `<div class="avr-route">
-        <span>Stufe ${esc(m.prior)}</span>${m.levels.map((lv, idx) =>
+        <span>Level ${esc(m.prior)}</span>${m.levels.map((lv, idx) =>
             `<strong style="--reveal:${Math.max(0, idx - Math.max(0, m.levels.length - 8)) * .56 + .75}">→ ${esc(lv)}</strong>`).join('')}</div>` : '';
     const main = m.special;
     const itemText = ordinaryLoot(m.items);
@@ -139,13 +139,13 @@ export function rewardsHtml(m, animated = true, pace = 1) {
     const kind = m.boss ? 'boss' : m.elite ? 'elite' : m.learned.length ? 'study' : m.levels.length ? 'level' : m.victory ? 'victory' : 'ordinary';
     return `<article class="avr-toast ${rich ? 'avr-festival' : 'avr-brief'}${main ? ' avr-rare' : ''}${animated ? ' avr-animate' : ''}"
         data-honor="${kind}" style="--avr-step:${1000 / ([1,2,3].includes(pace) ? pace : 1)}ms">
-        <button type="button" class="avr-close" aria-label="Meldung schließen">×</button>
+        <button type="button" class="avr-close" aria-label="Dismiss">×</button>
         ${rich ? medallion(m, animated) : m.registered || m.accepted || m.completed ? charter : sprite(icon)}
         <div class="avr-main">
             <div role="status" aria-atomic="true">
                 ${subtitle ? `<div class="avr-cap">${esc(subtitle)}</div>` : ''}
                 <div class="avr-head">${esc(title)}</div>
-                ${m.accepted ? `<div class="avr-itemline">${esc(m.accepted)}</div>${m.slip ? '<small>Gildenschein im Gepäck</small>' : ''}` : ''}
+                ${m.accepted ? `<div class="avr-itemline">${esc(m.accepted)}</div>${m.slip ? '<small>Guild slip in pack</small>' : ''}` : ''}
                 ${special}
                 ${rewards.length ? `<div class="avr-learned">${esc(join(rewards))}</div>` : ''}
                 <div class="avr-numbers">${levels}
@@ -156,7 +156,7 @@ export function rewardsHtml(m, animated = true, pace = 1) {
                 ${(m.progress || []).map(skillLine).join('')}
             </div>
             ${prompt ? `<button type="button" class="avr-cta" data-avs-open="character" data-avs-focus="${prompt}">${prompt === 'points' ?
-                esc(m.free + (m.free === 1 ? ' Punkt verteilen' : ' Punkte verteilen')) : 'Entwicklung ansehen'} <span aria-hidden="true">›</span></button>` : ''}
+                esc(m.free + (m.free === 1 ? ' Assign point' : ' Assign points')) : 'View upgrade'} <span aria-hidden="true">›</span></button>` : ''}
         </div></article>`;
 }
 

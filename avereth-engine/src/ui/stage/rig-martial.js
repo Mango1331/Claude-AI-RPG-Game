@@ -1,20 +1,20 @@
 // Family fallbacks come first. Specific starter takes live in combat-recipes.
 // The gallery can still select every take, including the previous default.
 export const gestureVariants={
-    slash:{diagonal:'Diagonaler Hieb',level:'Querschlag',rising:'Von unten'},
-    heavy:{overhead:'Überkopf',shoulder:'Über die Schulter',low:'Tiefer Schwung'},
-    guard:{brace:'Fester Stand',roof:'Hohe Deckung',low:'Im Knien'},
-    cleave:{sweep:'Breiter Halbkreis',rising:'Aufsteigender Bogen',falling:'Fallender Bogen'},
-    quick:{snap:'Kurzer Hieb',rising:'Aus der Hüfte',level:'Rückhand'},
-    charge:{drive:'Schulter voran',shoulder:'Hoch angesetzt',low:'Tiefer Antritt'},
-    deflect:{turn:'Abdrehen',high:'Anheben',low:'Nach unten'},
-    cut:{flick:'Kurzer Schnitt',reverse:'Rückhand',low:'Geduckt'},
-    razor:{rising:'Aufwärts',falling:'Von oben',cross:'Quer vor der Brust'},
-    thrust:{straight:'Gerader Stich',high:'Überhand',low:'Tief angesetzt'},
-    lunge:{deep:'Weiter Ausfall',spring:'Sprungausfall',low:'Bis zum Boden'},
-    dodge:{duck:'Abtauchen',sway:'Zurücklehnen',bound:'Federsprung'},
-    fan:{spread:'Breiter Wurf',rising:'Von unten',high:'Überkopf'},
-    guarded:{return:'Zurück in Deckung',low:'Geduckte Deckung',high:'Hohe Deckung'},
-    sidestep:{sway:'Zurücklehnen',duck:'Abtauchen',bound:'Federsprung'},
-    strike:{rake:'Seitlicher Prankenhieb',hammer:'Von oben',rush:'Beide Hände'}
+    slash:{diagonal:'Diagonal slash',level:'Cross cut',rising:'From below'},
+    heavy:{overhead:'Overhead',shoulder:'Over the shoulder',low:'Low swing'},
+    guard:{brace:'Firm stance',roof:'High guard',low:'Kneeling'},
+    cleave:{sweep:'Wide sweep',rising:'Rising arc',falling:'Falling arc'},
+    quick:{snap:'Short strike',rising:'From the hip',level:'Backhand'},
+    charge:{drive:'Shoulder first',shoulder:'High stance',low:'Low lunge'},
+    deflect:{turn:'Pivot',high:'Lift',low:'Downward'},
+    cut:{flick:'Short cut',reverse:'Backhand',low:'Crouched'},
+    razor:{rising:'Upward',falling:'From above',cross:'Across the chest'},
+    thrust:{straight:'Straight thrust',high:'Overhand',low:'Low stance'},
+    lunge:{deep:'Long lunge',spring:'Leaping lunge',low:'To the ground'},
+    dodge:{duck:'Duck',sway:'Lean back',bound:'Spring'},
+    fan:{spread:'Wide throw',rising:'From below',high:'Overhead'},
+    guarded:{return:'Back to cover',low:'Low guard',high:'High guard'},
+    sidestep:{sway:'Lean back',duck:'Duck',bound:'Spring'},
+    strike:{rake:'Paw swipe',hammer:'From above',rush:'Both hands'}
 };

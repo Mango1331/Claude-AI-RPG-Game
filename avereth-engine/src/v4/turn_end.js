@@ -21,9 +21,9 @@ const REASON = {
     condition: 'what his way waited for did not happen first',
 };
 const GRUND = {
-    blocked: 'versperrt', limit: 'nur bis dorthin gewählt', chosen: 'nicht sein gewähltes Ziel', area: 'außerhalb des Gebiets seines Wegs',
-    not_chosen: 'nicht von ihm gewählt', combat: 'Kampf', halt: 'unterwegs aufgehalten', unclear: 'Ort unklar', identity: 'kein eigener Ort',
-    way: 'sein Weg führt nicht dorthin', unconfirmed: 'Ankunft nicht bestätigt', condition: 'Bedingung nicht erfüllt',
+    blocked: 'versperrt', limit: 'chosen only up to this point', chosen: 'not the chosen destination', area: 'outside the route',
+    not_chosen: 'not chosen', combat: 'Combat', halt: 'unterwegs aufgehalten', unclear: 'Ort unklar', identity: 'no separate location',
+    way: 'off route', unconfirmed: 'arrival unconfirmed', condition: 'unmet condition',
 };
 export const endReason = (cls) => REASON[cls] || REASON.unconfirmed;
 export const endGrund = (cls) => GRUND[cls] || GRUND.unconfirmed;
@@ -61,14 +61,14 @@ export function endCardItems(end, state) {
     const at = here(state, end);
     // a halt on his way (a trap, an encounter, the road) is a journey cut short where he stands (UI-1, .275: "Halt in …")
     const items = (end.missed || []).map((m) => (m.cls === 'halt'
-        ? { tone: 'warn', text: `Reise unterbrochen: ${m.name} nicht erreicht (Halt in ${at})` }
+        ? { tone: 'warn', text: `Travel interrupted ${m.name} not reached (stopped in ${at})` }
         : m.told === false
-            ? { tone: 'warn', text: `Reise unterbrochen: ${m.name} nicht erreicht (jetzt in ${at})` }
-            : { tone: 'warn', text: `Nicht angekommen: ${m.name} (${endGrund(m.cls)}) · jetzt in ${at}` }));
-    for (const name of stayed(end)) items.push({ tone: 'warn', text: `Nicht mitgekommen: ${name} · jetzt in ${at}` });
+            ? { tone: 'warn', text: `Travel interrupted ${m.name} not reached (now in ${at})` }
+            : { tone: 'warn', text: `Not reached ${m.name} (${endGrund(m.cls)}) · jetzt in ${at}` }));
+    for (const name of stayed(end)) items.push({ tone: 'warn', text: `Left behind ${name} · jetzt in ${at}` });
     // what fell with a place he did not reach is said beside a journey still underway or a companion who stayed, as the
     // panel line says it (endPanelLine: no deviation, something fell)
-    if (!items.length || (scenes(end) && !endDeviations(end).length)) items.push({ tone: 'warn', text: `Nicht gebucht: Teile der Antwort an einem nicht erreichten Ort · jetzt in ${at}` });
+    if (!items.length || (scenes(end) && !endDeviations(end).length)) items.push({ tone: 'warn', text: `Events beyond the stop ignored · now in ${at}` });
     return items;
 }
 

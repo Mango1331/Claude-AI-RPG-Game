@@ -19,7 +19,7 @@ export function areaAim(rows, choice) {
 
 /** The draft label's aim: "Ziel <name>" for a chosen foe, "Band <band>" for a chosen band, else the plain target. */
 export function aimLabel(selection, name) {
-    if (selection.band && selection.aim === 'target') return ` → Ziel ${name(selection.target)}`;
+    if (selection.band && selection.aim === 'target') return ` → Target ${name(selection.target)}`;
     if (selection.band) return ` → Band ${selection.band}`;
     return selection.target ? ` → ${name(selection.target)}` : '';
 }

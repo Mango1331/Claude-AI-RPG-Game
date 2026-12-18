@@ -51,7 +51,7 @@ test('Handel 2 / L77: the narrated supper becomes the table line at the guide pr
     assert.deepEqual([line.key, line.src, line.price_gold], ['service:meal', 'table', MEAL]);
     const told = g.state().last.rejected.filter((r) => r.rule === 'price_told');
     assert.deepEqual(told.map((r) => [r.item.seller, r.item.key, r.item.told_gold, r.item.price_gold]), [[wren, 'service:meal', 2, MEAL]]);
-    assert.ok(system(g).some((x) => x === `PREISSCHILD — Wren · supper of mutton and barley · ${MEAL} Gold (erzählt: 2 Gold; es gilt der Engine-Preis)`), JSON.stringify(system(g)));
+    assert.ok(system(g).some((x) => x === `CONFIRMED PRICE — Wren · supper of mutton and barley · ${MEAL} Gold (quoted 2 gold, confirmed price applies)`), JSON.stringify(system(g)));
     // the narrator in focus names the fixed price (HF2-A): the table line is the engine's
     const text = buildContext(g.state(), content, { input: 'I ask about supper.', outcome: { c: true, auth: { trade: [wren] } }, budget: 8000 }).text;
     // (the served meal's "left" count is an old display matter of trade.js leftText, unchanged here)
@@ -81,7 +81,7 @@ test('Handel 2 / L77 (good version): the reply names the guide price; his accept
     const { g, line } = await inn(MEAL);
     assert.deepEqual([line.key, line.src, line.price_gold], ['service:meal', 'table', MEAL]);
     assert.deepEqual(g.state().last.rejected.filter((r) => r.rule === 'price_told'), [], 'nothing told: the story named the price');
-    assert.ok(!system(g).some((x) => x.startsWith('PREISSCHILD')));
+    assert.ok(!system(g).some((x) => x.startsWith('CONFIRMED PRICE')));
     const before = coin(g);
     await say(g, 'I take the supper.', { type: 'offer.accept', offer: line.offer, lines: [line.id], qty: null, quote: 'I take the supper.' });
     assert.equal(coin(g), before - MEAL, steps(g));

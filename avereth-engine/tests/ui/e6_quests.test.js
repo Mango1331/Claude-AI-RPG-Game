@@ -32,7 +32,7 @@ function scripted(queue, calls = []) {
     };
 }
 /** A new player message with a typed selection, bound as the composer binds it. */
-async function typed(chat, selection, { text = 'Aktion', mode = 'hud_roleplay', answers = [], calls = [] } = {}) {
+async function typed(chat, selection, { text = 'Action', mode = 'hud_roleplay', answers = [], calls = [] } = {}) {
     chat.push({ mes: text, is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in-1', revision: 1, base_revision: actionPrefix(chat), encounter: null, mode, selection: { id: 'sel-1', ...selection }, text, label: text } } });
     return prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(structuredClone(answers), calls) });
 }
@@ -55,7 +55,7 @@ test('E6 equality: a typed turn-in at the Guild hall books the planned turn-in: 
     assert.equal(check.preview.pay, q.payout_gold);
     assert.deepEqual(foldChat(base).state, s, 'the preview changes nothing');
     const a = structuredClone(base), b = structuredClone(base), calls = [];
-    await typed(a, { kind: 'quest.turn_in', quest: q.id }, { text: `Abgeben: ${q.title}`, calls });
+    await typed(a, { kind: 'quest.turn_in', quest: q.id }, { text: `Turn in ${q.title}`, calls });
     assert.deepEqual(calls, [], 'no planner call in hud_roleplay');
     await planned(b, { type: 'quest.turn_in', quest: q.id }, 'I turn the contract in at the desk.');
     assert.deepEqual(booked(a), booked(b), 'the same booked events');
@@ -66,25 +66,25 @@ test('E6 equality: a typed turn-in at the Guild hall books the planned turn-in: 
 
 test('E6 counter-probes of the turn-in: not ready, not at a hall (with the way to one), a fight, a stale choice', async () => {
     const early = stateAt(15), q15 = activeContract(early);
-    assert.match(validateActionSelection({ id: 'x', kind: 'quest.turn_in', quest: q15.id }, early, content).reason, /Noch nicht abgabebereit/);
+    assert.match(validateActionSelection({ id: 'x', kind: 'quest.turn_in', quest: q15.id }, early, content).reason, /Not ready to turn in/);
     const road = stateAt(53), q53 = activeContract(road);
-    assert.equal(validateActionSelection({ id: 'x', kind: 'quest.turn_in', quest: q53.id }, road, content).reason, 'Abgeben nur in einer Gildenhalle.');
+    assert.equal(validateActionSelection({ id: 'x', kind: 'quest.turn_in', quest: q53.id }, road, content).reason, 'Turn in quests at a guild hall.');
     const m = questsModel(road, content).find((x) => x.id === q53.id);
     assert.equal(m.turnIn.ok, false);
     assert.ok(m.hall && road.places[m.hall].tags.includes('guild_hall'), 'the way to a hall');
     const fight = stateAt(21);
-    assert.equal(validateActionSelection({ id: 'x', kind: 'quest.turn_in', quest: activeContract(fight).id }, fight, content).reason, 'Nicht während eines Kampfes.');
+    assert.equal(validateActionSelection({ id: 'x', kind: 'quest.turn_in', quest: activeContract(fight).id }, fight, content).reason, 'Unavailable during combat.');
     // a stale choice: refused without a turn or a call
     const chat = upTo(67), q = activeContract(foldChat(chat).state), calls = [];
-    chat.push({ mes: 'Abgeben', is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in-1', revision: 1, base_revision: 'stale', encounter: null, mode: 'hud_roleplay', selection: { id: 's', kind: 'quest.turn_in', quest: q.id }, text: 'Abgeben', label: 'Abgeben' } } });
+    chat.push({ mes: 'Turn in', is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in-1', revision: 1, base_revision: 'stale', encounter: null, mode: 'hud_roleplay', selection: { id: 's', kind: 'quest.turn_in', quest: q.id }, text: 'Turn in', label: 'Turn in' } } });
     await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([], calls) });
     assert.deepEqual(calls, []);
     assert.equal(rec(chat.at(-1)).events?.length || 0, 0);
-    assert.match(rec(chat.at(-1)).action_error || '', /Welt hat sich/);
+    assert.match(rec(chat.at(-1)).action_error || '', /world has changed/);
     // the turn-in on the road: nothing paid (the handler refuses on sending too)
     const away = upTo(53);
     const before = foldChat(away).state.entities.pc.sheet.gold;
-    away.push({ mes: 'Abgeben', is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in-1', revision: 1, base_revision: actionPrefix(away), encounter: null, mode: 'hud_roleplay', selection: { id: 's', kind: 'quest.turn_in', quest: q53.id }, text: 'Abgeben', label: 'Abgeben' } } });
+    away.push({ mes: 'Turn in', is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in-1', revision: 1, base_revision: actionPrefix(away), encounter: null, mode: 'hud_roleplay', selection: { id: 's', kind: 'quest.turn_in', quest: q53.id }, text: 'Turn in', label: 'Turn in' } } });
     await prepareGenerationAsync(away, content, { type: 'normal', llm: scripted([]) });
     assert.equal(foldChat(away).state.entities.pc.sheet.gold, before, 'no payout without the hall');
     assert.equal(foldChat(away).state.quests[q53.id].status, 'active');
@@ -97,7 +97,7 @@ test('E6 equality: giving up at the desk and on the road books the planned aband
         assert.ok(check.ok);
         assert.equal(check.preview.desk, n === 15);
         const a = structuredClone(base), b = structuredClone(base), calls = [];
-        await typed(a, { kind: 'quest.abandon', quest: q.id }, { text: `Aufgeben: ${q.title}`, calls });
+        await typed(a, { kind: 'quest.abandon', quest: q.id }, { text: `Abandon ${q.title}`, calls });
         assert.deepEqual(calls, []);
         await planned(b, { type: 'quest.abandon', quest: q.id }, 'I give up the contract.');
         assert.deepEqual(booked(a), booked(b), `the same events (message ${n})`);
@@ -108,7 +108,7 @@ test('E6 equality: giving up at the desk and on the road books the planned aband
     assert.match(questsHtml(list), /data-av-abandon="/);
     assert.doesNotMatch(questsHtml(list), /data-av-abandon-yes/);
     const asked = questsHtml(list, { confirm: q.id });
-    assert.match(asked, /Wirklich aufgeben\?/);
+    assert.match(asked, /Abandon without/);
     assert.match(asked, /data-av-abandon-yes="/);
     assert.match(asked, /data-av-abandon-no="/);
 });
@@ -117,12 +117,12 @@ test('E6: the board is read in a Guild hall only; the typed read books what the 
     const hall = stateAt(67), road = stateAt(53);
     assert.equal(boardHere(hall), true);
     assert.equal(boardHere(road), false);
-    assert.equal(validateActionSelection({ id: 'x', kind: 'board.read' }, road, content).reason, 'Das Gildenbrett hängt in einer Gildenhalle.');
-    assert.equal(validateActionSelection({ id: 'x', kind: 'board.read', rank: 'Nobody' }, hall, content).reason, 'Unbekannter Rang');
+    assert.equal(validateActionSelection({ id: 'x', kind: 'board.read' }, road, content).reason, 'Visit a guild hall to see the board.');
+    assert.equal(validateActionSelection({ id: 'x', kind: 'board.read', rank: 'Nobody' }, hall, content).reason, 'Unknown rank');
     assert.equal(validateActionSelection({ id: 'x', kind: 'board.read' }, stateAt(21), content).ok, false);
     // the board of this hall was read earlier today: no new board, no generator call, the same lines and events
     const a = upTo(67), b = upTo(67), calls = [];
-    await typed(a, { kind: 'board.read' }, { text: 'Gildenbrett lesen', calls });
+    await typed(a, { kind: 'board.read' }, { text: 'Read guild board', calls });
     await planned(b, { type: 'board.read', rank: null }, 'I look over the contract board.');
     assert.deepEqual(calls, [], 'no planner and no generator call');
     assert.ok(booked(a).some((e) => e.t === 'board.shown'), 'the board is shown');
@@ -172,7 +172,7 @@ test('E6: #rest until morning books the minutes of the planner\'s `until` (06:00
 });
 
 test('E6: the rest pane names the kind of place only (the engine\'s pauseSafety), never a chance', () => {
-    assert.match(restPlaceLine(stateAt(67), content), /Unter einem Dach/);
+    assert.match(restPlaceLine(stateAt(67), content), /Sheltered/);
     assert.match(restPlaceLine(stateAt(37), content), /Dungeon/);
     for (const n of [53, 67, 37, 85]) assert.doesNotMatch(restPlaceLine(stateAt(n), content), /%|\d/);
 });

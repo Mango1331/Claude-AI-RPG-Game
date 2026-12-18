@@ -206,7 +206,7 @@ export const MEDIA_CATALOG = deep({
         water: ["avereth_ambient_water_ammer"],
     },
     labels: {
-        music: { settlement: 'Stadt', village: 'Dorf', market: 'Markt', inn: 'Taverne', guild: 'Gilde', road: 'Reise', road_evening: 'Reise am Abend', wilderness: 'Wildnis', night: 'Nacht', dungeon: 'Dungeon', combat: 'Kampf', boss: 'Bosskampf' },
-        ambient: { settlement: 'Siedlung', interior: 'Innenraum', smith: 'Schmiede', forest: 'Wald', outdoor_night: 'Nacht draußen', dungeon: 'Dungeon', river: 'Fluss', water: 'Wasser', camp: 'Lagerfeuer', rain: 'Regen' },
+        music: { settlement: 'City', village: 'Village', market: 'Market', inn: 'Tavern', guild: 'Guild', road: 'Travel', road_evening: 'Evening journey', wilderness: 'Wilderness', night: 'Night', dungeon: 'Dungeon', combat: 'Combat', boss: 'Boss fight' },
+        ambient: { settlement: 'Settlement', interior: 'Interior', smith: 'Smithy', forest: 'Forest', outdoor_night: 'Outdoors at night', dungeon: 'Dungeon', river: 'Fluss', water: 'Water', camp: 'Campfire', rain: 'Rain' },
     },
 });

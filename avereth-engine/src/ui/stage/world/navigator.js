@@ -1,3 +1,4 @@
+import { mapLabel } from './labels.js';
 import {stageClock} from '../animation-clock.js';
 import {geometry} from '../../../v4/routes.js';
 // The animation consumes a route. It never writes to the game clock.
@@ -24,7 +25,7 @@ export function printedRoad(index,model,plan){
             !index.roads.some(r=>r.land===leg.land && r.name===leg.name))return null;
         if(points.length && delta(points.at(-1),path[0])>.1)return null;
         sections.push({path,type:leg.type});
-        names.add(leg.name);
+        names.add(mapLabel(leg.name));
         lands.add(leg.land);
         const size=path.slice(1).reduce((d,p,i)=>d+delta(path[i],p),0);
         length+=size;
@@ -40,7 +41,7 @@ export function printedRoad(index,model,plan){
 // without a known atlas segment. Never draw this line on a geographic sheet.
 export function vignette(mode='road'){
     const points=Array.from({length:101},(_,i)=>[i,4*Math.sin(i*.14)-.28*i]);
-    return {points,name:'Wegskizze',outdoors:['road','return'].includes(mode)};
+    return {points,name:'Route sketch',outdoors:['road','return'].includes(mode)};
 }
 
 function terrain(route,model){
@@ -126,7 +127,7 @@ export function followRoad(svg,route,model,started,{preview=false,still=false}={
             <circle r="27" fill="url(#wayGlow)"/>
             <circle r="13" fill="#174051" stroke="#fff3ac" stroke-width="2.5"/>
             ${route.stopped?'<circle r="18" stroke="#ffcd75" stroke-width="3" fill="none"/><circle r="6" fill="#fff6d2"/>':'<path d="M11 0-7 -8-4 0-7 8Z" fill="#edfcff" stroke="#99dfff"/>'}
-        </g>${preview?'<rect x="3" y="126" width="100" height="19" fill="#10192be8" rx="3"/><text x="53" y="139" fill="#ffeca5" text-anchor="middle" font-size="10">Wegvorschau</text>':''}`;
+        </g>${preview?'<rect x="3" y="126" width="100" height="19" fill="#10192be8" rx="3"/><text x="53" y="139" fill="#ffeca5" text-anchor="middle" font-size="10">Route preview</text>':''}`;
     const land=svg.querySelector('.ap-land'),arrow=svg.querySelector('.ap-arrow');
     const wake=svg.querySelector('.ap-wake'),flag=svg.querySelector('.ap-flag');
     const end=points.at(-1);

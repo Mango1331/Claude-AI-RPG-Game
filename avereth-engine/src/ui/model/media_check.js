@@ -32,10 +32,10 @@ export function mediaReport({ backgrounds = [], music = [], ambient = [] } = {})
 /** The report as the settings show it (German, short). */
 export function mediaReportText(r, names = {}) {
     const caps = r.capitals_without_image.map((id) => names[id] || id.replace(/^loc\./, '')).join(', ');
-    const lines = [`Bilder ${r.pictures.present}/${r.pictures.total}, Musik ${r.music.present}/${r.music.total}, Umgebung ${r.ambient.present}/${r.ambient.total}${r.music.ogg + r.ambient.ogg ? ` (OGG-Kopien: ${r.music.ogg + r.ambient.ogg})` : ''}.`];
+    const lines = [`Images ${r.pictures.present}/${r.pictures.total}, music ${r.music.present}/${r.music.total}, ambience ${r.ambient.present}/${r.ambient.total}${r.music.ogg + r.ambient.ogg ? ` (OGG-Kopien: ${r.music.ogg + r.ambient.ogg})` : ''}.`];
     const miss = [...r.pictures.missing, ...r.music.missing, ...r.ambient.missing];
-    if (miss.length) lines.push(`Fehlt (${miss.length}): ${miss.slice(0, 12).join(', ')}${miss.length > 12 ? ' …' : ''}`);
-    lines.push(`Kein eigenes Bild, allgemeines Motiv: ${caps}.`);
-    if (!r.complete) lines.push('Installation: im Engine-Ordner tools\\media\\Install-AverethMedia.ps1 (Vorschau, dann -Ausfuehren); danach Chat neu öffnen und erneut prüfen.');
+    if (miss.length) lines.push(`Missing (${miss.length}): ${miss.slice(0, 12).join(', ')}${miss.length > 12 ? ' …' : ''}`);
+    lines.push(`No custom image, using default ${caps}.`);
+    if (!r.complete) lines.push('Run tools\\media\\Install-AverethMedia.ps1 in the engine folder. Preview first, then use -Ausfuehren. Reopen chat and check again.');
     return lines.join('\n');
 }

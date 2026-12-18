@@ -219,7 +219,7 @@ async function u29AfterRevision(h) {
     await idle();
     const rest = await folded(page, base, "return { minute: s.clock.minute, panel: c.chat.at(-1)?.mes || '', errors: (f.errors || []).length };");
     notes.u29Rest = { before, ...rest, calls: purposesSince(n) };
-    checks.u29P30RestPanel = !before.fight && /^(?:```\n)?\[SYSTEM \/\/ REST\]\nRast 30 Minuten · jetzt Tag \d+, \d\d:\d\d · erholt: /.test(rest.panel)
+    checks.u29P30RestPanel = !before.fight && /^(?:```\n)?\[SYSTEM \/\/ REST\]\nRest 30 minutes · now Day \d+, \d\d:\d\d · recovered /.test(rest.panel)
         && !/RECOVERY —|TIME —/.test(rest.panel) && rest.minute === before.minute + 30 && notes.u29Rest.calls.length === 0 && rest.errors === 0;
     // P16: an engine source's evidence (as tests/v4/user29_ap3_regen_passive.test.js), offered by the next story turn
     const evidence = await page.evaluate(async (base) => {
@@ -252,7 +252,7 @@ async function u29AfterRevision(h) {
     await idle();
     const reloaded = await folded(page, base, "return { passives: Object.keys(s.entities.pc.sheet.passives || {}).length, errors: (f.errors || []).length, verify: globalThis.averethProjection?.verify?.() ?? null };");
     notes.u29Passive = { evidence, offered, taken, accepted, reloaded };
-    checks.u29P16PassiveCommand = !evidence.length && !!offered && /^(?:```\n)?\[SYSTEM \/\/ PASSIVE\]\nNeue Passive: .+ · Passiv-Plätze \d+\/\d+/.test(taken.panel) && taken.passives >= 1
+    checks.u29P16PassiveCommand = !evidence.length && !!offered && /^(?:```\n)?\[SYSTEM \/\/ PASSIVE\]\nNew passive .+ · passive slots \d+\/\d+/.test(taken.panel) && taken.passives >= 1
         && taken.minute === clock && accepted === 0 && taken.errors === 0 && reloaded.passives === taken.passives && reloaded.errors === 0 && reloaded.verify === true;
 }
 

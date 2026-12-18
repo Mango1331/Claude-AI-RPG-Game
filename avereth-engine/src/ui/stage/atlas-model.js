@@ -6,25 +6,25 @@ import { dungeonMapModel } from '../model/dungeon_map.js';
 import { placeClass } from '../model/atmosphere.js';
 import { questsModel } from '../model/panes.js';
 
-const kinds = { realm: 'Reich', settlement: 'Siedlung', region: 'Region', district: 'Viertel',
-    wilderness: 'Wildnis', site: 'Ort', interior: 'Innenraum' };
-const settlements = { city: 'Stadt', capital: 'Hauptstadt', seat: 'Herrschersitz', town: 'Kleinstadt', village: 'Dorf', hamlet: 'Weiler' };
-const trades = { smith: 'Schmiede', inn: 'Gasthaus', market: 'Markt', apothecary: 'Apotheke',
-    arcane: 'Magiehandel', general: 'Gemischtwaren', library: 'Bibliothek', temple: 'Tempel',
-    guest_room: 'Gästezimmer', cottage: 'Hütte', bookshop: 'Buchhandlung', guild_hall: 'Gildenhalle' };
+const kinds = { realm: 'Realm', settlement: 'Settlement', region: 'Region', district: 'District',
+    wilderness: 'Wilderness', site: 'Location', interior: 'Interior' };
+const settlements = { city: 'City', capital: 'Capital', seat: 'Seat of power', town: 'Town', village: 'Village', hamlet: 'Hamlet' };
+const trades = { smith: 'Smithy', inn: 'Inn', market: 'Market', apothecary: 'Apothecary',
+    arcane: 'Magic shop', general: 'General store', library: 'Library', temple: 'Temple',
+    guest_room: 'Guest room', cottage: 'Hut', bookshop: 'Bookshop', guild_hall: 'Guild hall' };
 
 function description(p, view, content) {
     if (p.dungeon?.real) return ['Dungeon', 'gate'];
-    if (p.kind === 'realm') return ['Reich', 'realm'];
-    if (p.kind === 'settlement') return [settlements[p.sub] || 'Siedlung', 'city'];
-    if (p.umland_of) return ['Umland', 'forest'];
+    if (p.kind === 'realm') return ['Realm', 'realm'];
+    if (p.kind === 'settlement') return [settlements[p.sub] || 'Settlement', 'city'];
+    if (p.umland_of) return ['Outskirts', 'forest'];
     if (p.tags?.includes('guild_hall')) return [trades.guild_hall, 'guild'];
     // Look only at the place itself. Private professions, presence, a temporary
     // scene description and a night's lodging must not turn a building into a room.
     const fn = placeClass(view, content, p.id)?.fn;
     if (fn && fn !== 'guild_hall' && trades[fn]) return [trades[fn], fn === 'market' ? 'stall' : 'house'];
-    if (view.booked === p.id) return ['Unterkunft', 'house'];
-    return [kinds[p.kind] || 'Ort', ['wilderness', 'region'].includes(p.kind) ? 'forest' : p.kind === 'district' ? 'city' : 'stone'];
+    if (view.booked === p.id) return ['Lodging', 'house'];
+    return [kinds[p.kind] || 'Location', ['wilderness', 'region'].includes(p.kind) ? 'forest' : p.kind === 'district' ? 'city' : 'stone'];
 }
 
 // Use the confirmed place name only. An explicit trading role and a recorded
@@ -78,7 +78,7 @@ export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
     const entries = new Map();
     for (const p of known) {
         const node = rooms.get(p.id);
-        const [type, art] = node && !node.gate ? ['Raum', 'chamber'] : description(p, view, content);
+        const [type, art] = node && !node.gate ? ['Room', 'chamber'] : description(p, view, content);
         const { name, subtitle, where } = placeCaption(p.name);
         const here = p.id === s.scene.at;
         const hints = [where, ...(p.reports || []).map(r => r.where)].filter(t => typeof t === 'string' && t.trim());
@@ -96,7 +96,7 @@ export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
     const roots = [];
     for (const p of entries.values()) (entries.get(p.parent)?.children || roots).push(p.id);
     for (const q of active) {
-        for (const [id, label] of [[q.target, 'Auftragsziel'], [q.hall, 'Abgabe']])
+        for (const [id, label] of [[q.target, 'Quest objective'], [q.hall, 'Turn-in']])
             entries.get(id)?.quests.push({ id: q.id, title: q.title, label });
     }
     const ongoing = [];
@@ -122,12 +122,12 @@ export function atlasShortcuts(model, id = model.here) {
     const town = city(id) || [...recent].reverse().map(city).find(Boolean);
     const region = town && places.find(p => p.umlandFor === town.id);
     const halls = places.filter(p => p.art === 'guild');
-    const guild = halls.find(p => p.quests.some(q => q.label === 'Abgabe')) ||
+    const guild = halls.find(p => p.quests.some(q => q.label === 'Turn-in')) ||
         halls.find(p => town && ancestry(model,p.id).includes(town.id)) || (halls.length === 1 ? halls[0] : null);
     // The quest model supplies a hall only for a contract that can be settled.
     // Keep both locations in the index, but lead the player to the next stop.
-    const ready = new Set(places.flatMap(p => p.quests.filter(q => q.label==='Abgabe').map(q => q.id)));
-    const targets = places.filter(p => p.quests.some(q => q.label==='Abgabe' || !ready.has(q.id)));
+    const ready = new Set(places.flatMap(p => p.quests.filter(q => q.label==='Turn-in').map(q => q.id)));
+    const targets = places.filter(p => p.quests.some(q => q.label==='Turn-in' || !ready.has(q.id)));
     return { town: town?.id, region: region?.id, guild: guild?.id, targets: targets.map(p => p.id) };
 }
 

@@ -64,7 +64,7 @@ test('N10-01 an ordinary hunt search rolls nothing, even where every check would
     assert.match(outcome(t).auth?.pulse ? JSON.stringify(outcome(t).auth.pulse.sought || []) : JSON.stringify(rec(t.chat[t.u]).events.filter((e) => e.t === 'outcome.recorded').map((e) => e.d.outcome.auth?.pulse?.sought)), /ditch serpent/, 'he seeks the population');
     assert.equal(state(t.chat).encounter, null, 'no fight by itself');
     // the player's panel shows no failed or passed "Probe" for it
-    assert.doesNotMatch(JSON.stringify(t.chat[t.u].extra || {}), /Probe (gelungen|misslungen): ditch serpents/);
+    assert.doesNotMatch(JSON.stringify(t.chat[t.u].extra || {}), /Probe (success|failure): ditch serpents/);
 });
 
 test('N10-01 the encounter the narrator establishes for the hunt is taken over: the serpent is present and targetable, no fight starts by itself, and nothing is counted before a kill', async () => {

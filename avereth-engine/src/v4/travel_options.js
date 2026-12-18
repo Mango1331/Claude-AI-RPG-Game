@@ -19,12 +19,12 @@ import { contractReady } from './guild.js';
 import { sceneHandle } from './scene_handles.js';
 
 export const TRAVEL_GROUPS = [
-    ['underway', 'Unterwegs'],
-    ['exits', 'Wege von hier'],
-    ['out', 'Hinaus und weiter'],
-    ['here', 'Hier'],
-    ['far', 'Weiter weg'],
-    ['archive', 'Ältere Hinweise'],
+    ['underway', 'On the road'],
+    ['exits', 'Routes from here'],
+    ['out', 'Exit and continue'],
+    ['here', 'Here'],
+    ['far', 'Further away'],
+    ['archive', 'Earlier leads'],
 ];
 /**
  * User29 P29 (U28-07, F9): a place known only by report drops into "Ältere Hinweise" (collapsed) after this many game
@@ -68,11 +68,11 @@ function playerView(s) {
 
 /** Can travel be chosen now at all? A reason when not (the same blockers as the composer). */
 export function travelBlocked(s) {
-    if (!s?.entities?.pc?.sheet || s.mode === 'creation') return 'Charaktererstellung läuft.';
-    if (s.entities.pc.status === 'dead') return 'Alaric ist tot.';
-    if (s.encounter?.negotiation) return 'Erst die Verhandlung beantworten.';
-    if (s.encounter) return 'Nicht während eines Kampfes.';
-    if (s.pending_combat?.length) return 'Ein Angriff steht unmittelbar bevor.';
+    if (!s?.entities?.pc?.sheet || s.mode === 'creation') return 'Creating character.';
+    if (s.entities.pc.status === 'dead') return 'Alaric is dead.';
+    if (s.encounter?.negotiation) return 'Respond to negotiations first.';
+    if (s.encounter) return 'Unavailable during combat.';
+    if (s.pending_combat?.length) return 'Attack imminent.';
     return null;
 }
 
@@ -90,26 +90,26 @@ export function travelSituation(s) {
 function wayReason(view, content, from, to) {
     const w = wayBetween(view, from, to);
     if (w.path) return null;
-    if (w.blocked) return `versperrt: ${w.blocked.feature.name}`;
-    if (w.danger) return `führt durch ${placeName(view, w.danger.at)}, wo er ${w.danger.who.map((e) => sceneHandle(view, content, e.id)).join(', ')} zurückließ`;
-    return 'kein bekannter offener Weg';
+    if (w.blocked) return `blocked ${w.blocked.feature.name}`;
+    if (w.danger) return `passes through ${placeName(view, w.danger.at)}, wo er ${w.danger.who.map((e) => sceneHandle(view, content, e.id)).join(', ')} left behind`;
+    return 'no known open route';
 }
 
 /** D11: the one stealth switch of a choice, labelled by what the step is (the host sets its scope). */
 export function stealthOf(option) {
     if (!option || option.disabled) return null;
-    return option.scope === 'destination' ? { label: 'Leise ankommen', scope: 'destination' } : { label: 'Leise gehen', scope: 'action' };
+    return option.scope === 'destination' ? { label: 'Arrive quietly', scope: 'destination' } : { label: 'Sneak', scope: 'action' };
 }
 
 /** The gate's known terms for the "Eintreten" card (UI-1 §3.5): fee due, waived, paid pass, Guild only, full. */
 function gateTerms(s, content, root) {
     const g = gateState(s, content, root, { group: entryGroup(s) });
-    if (!g) return { sub: 'Zugang prüft die Engine', disabled: null };
-    if (g.refuse) return { sub: g.full ? 'voll' : 'nur für Gildenmitglieder', disabled: g.full ? `${placeName(s, root)} ist voll` : 'nur für registrierte Gildenmitglieder' };
-    if (g.pass) return { sub: 'Pass bezahlt', disabled: null };
-    if (g.waived) return { sub: 'Gebühr erlassen (Auftrag)', disabled: null };
-    if (g.fee) return { sub: `Gebühr ${g.fee} gold fällig (das Tor fragt; Zahlung bleibt deine Entscheidung)`, disabled: null };
-    return { sub: 'freier Zugang', disabled: null };
+    if (!g) return { sub: 'Access checked at entry', disabled: null };
+    if (g.refuse) return { sub: g.full ? 'full' : 'guild members only', disabled: g.full ? `${placeName(s, root)} is full` : 'registered guild members only' };
+    if (g.pass) return { sub: 'Pass paid', disabled: null };
+    if (g.waived) return { sub: 'Fee waived (quest)', disabled: null };
+    if (g.fee) return { sub: `Fee ${g.fee} gold due (decide whether to pay at the gate)`, disabled: null };
+    return { sub: 'free entry', disabled: null };
 }
 
 /**
@@ -121,19 +121,19 @@ function gateTerms(s, content, root) {
 export function travelOptions(s, content) {
     const blocked = travelBlocked(s);
     const at = s?.scene?.at;
-    if (blocked || !at || !s.places?.[at]) return { blocked: blocked || 'Kein bekannter Standort.', situation: null, groups: [], options: [], party: { follow: [], wait: [] } };
+    if (blocked || !at || !s.places?.[at]) return { blocked: blocked || 'Unknown location.', situation: null, groups: [], options: [], party: { follow: [], wait: [] } };
     const view = playerView(s);
     const sit = travelSituation(s);
     const town = settlementOf(s, at), realm = realmOf(s, at);
     const options = [], seen = new Set();
     const tagsOf = (id) => {
         const p = s.places[id], tags = [];
-        if (p.known === 'reported') tags.push(p.directoryEntry?'Stadtplan':'gehört');
-        else if ((s.scene.history || []).includes(id)) tags.push('besucht');
-        if (contracts(s).some((q) => q.status === 'active' && (q.hunt?.at === id || q.clear?.dungeon === id))) tags.push('Auftrag');
-        if (Object.values(s.intents || {}).some((i) => (i.status === 'active' || i.status === 'paused') && i.place === id)) tags.push('Ziel');
+        if (p.known === 'reported') tags.push(p.directoryEntry?'City map':'heard');
+        else if ((s.scene.history || []).includes(id)) tags.push('visited');
+        if (contracts(s).some((q) => q.status === 'active' && (q.hunt?.at === id || q.clear?.dungeon === id))) tags.push('Quest');
+        if (Object.values(s.intents || {}).some((i) => (i.status === 'active' || i.status === 'paused') && i.place === id)) tags.push('Target');
         if (p.dungeon?.real) tags.push('Dungeon');
-        if ((p.tags || []).includes('guild_hall')) tags.push('Gilde');
+        if ((p.tags || []).includes('guild_hall')) tags.push('Guild');
         return tags;
     };
     // a place he may name as a destination: known, no land, no room of another Dungeon, a room only of his own and known
@@ -154,7 +154,7 @@ export function travelOptions(s, content) {
             const plan=price(at,o.to);
             if(plan && plan.legs[0]?.kind!=='dungeon'){
                 o.minutes=plan.minutes;
-                const duration=(plan.paid?'noch ':'')+plan.minutes+' Min.';
+                const duration=(plan.paid?'remaining ':'')+plan.minutes+' Min.';
                 // Keep the compact rank line on dungeon cards. Time is
                 // visible beside the other badges in both travel views.
                 if(o.gate)o.tags=[...(o.tags||[]),duration];
@@ -166,13 +166,13 @@ export function travelOptions(s, content) {
     };
     // .277 (User21 UI-01/UI-04): the kind of a place as the world has it (Stadt, Hauptstadt, Herrschersitz, Dorf; else
     // Siedlung) and a true Dungeon as one short line (its Rank as he knows it); the full description is a detail
-    const SETTLEMENT = { city: 'Stadt', capital: 'Hauptstadt', seat: 'Herrschersitz', town: 'Kleinstadt', village: 'Dorf', hamlet: 'Weiler' };
-    const kindOf = (p) => SETTLEMENT[p.sub] || 'Siedlung';
+    const SETTLEMENT = { city: 'City', capital: 'Capital', seat: 'Seat of power', town: 'Town', village: 'Village', hamlet: 'Hamlet' };
+    const kindOf = (p) => SETTLEMENT[p.sub] || 'Settlement';
     const dungeonLine = (id) => {
         const c = s.places[id]?.dungeon || {};
         const own = c.real && c.rank && !(c.hidden || []).includes('rank');
         const rank = own ? c.rank : (c.heard || []).map((h) => h.rank).filter(Boolean).at(-1);
-        return `Dungeon${rank ? ` · Rang ${rankText(rank)}${own ? '' : ' (Gerücht)'}` : ''}`;
+        return `Dungeon${rank ? ` · Rank ${rankText(rank)}${own ? '' : ' (rumor)'}` : ''}`;
     };
     const add = (group, id, extra = {}) => {
         if (!fits(id)) return null;
@@ -185,44 +185,44 @@ export function travelOptions(s, content) {
         const key = `${extra.kind || 'go'}:${id}:${gate ? 'gate' : ''}`;
         if (seen.has(key)) return null;
         const sub = [p.kind === 'settlement' ? kindOf(p) : null, root ? dungeonLine(id) : null,
-            p.known === 'reported' ? p.directoryEntry?'Stadtplan · unbesucht':'nur durch Bericht bekannt' : null].filter(Boolean).join(' · ');
+            p.known === 'reported' ? p.directoryEntry?'City map · unvisited':'reported only' : null].filter(Boolean).join(' · ');
         const detail = root ? (dungeonText(s, id) || '').replace(/^a Dungeon: /, '') : '';
         // D11: the handler's own distinction of a step (its time cap, commands.js go): within this Dungeon or this
         // settlement "leise gehen" (scope action), a journey to another place "leise ankommen" (scope destination)
         const local = !gate && ((!!sit.complex && dungeonOf(s, id) === sit.complex) || sameSettlement(s, id, at));
         return push({ key, kind: 'go', to: id, label: placeName(s, id), say: `head for ${the(id)}`, sub, ...(detail ? { detail } : {}), tags: tagsOf(id), group, scope: local ? 'action' : 'destination',
-            ...(gate ? { gate: true, label: `Zum Tor: ${placeName(s, id)}`, say: `head for the gate of ${the(id)}` } : {}), ...extra, ...(extra.gate === false ? { gate: undefined } : {}) });
+            ...(gate ? { gate: true, label: `To gate ${placeName(s, id)}`, say: `head for the gate of ${the(id)}` } : {}), ...extra, ...(extra.gate === false ? { gate: undefined } : {}) });
     };
 
     // Unterwegs: a stored journey to continue; the goal he left for a detour and the way back to it (not in a Dungeon)
     const ready = journeyReady(s, { c: true });
-    if (ready && sit.kind !== 'inside') push({ key: `continue:${ready.id}`, kind: 'continue', to: null, label: `Weiter: ${ready.label}`, say: 'continue on my way', sub: ready.companion ? 'mit Begleitung des Auftrags' : 'laufende Reise', tags: ['Reise'], group: 'underway', rank: -3, scope: 'destination' });
+    if (ready && sit.kind !== 'inside') push({ key: `continue:${ready.id}`, kind: 'continue', to: null, label: `Continue ${ready.label}`, say: 'continue on my way', sub: ready.companion ? 'with quest companion' : 'current journey', tags: ['Travel'], group: 'underway', rank: -3, scope: 'destination' });
     const passage=s.scene.passage;
     if(passage?.at===at && sit.kind!=='inside' && knownPlace(s,passage.to))
-        add('underway',passage.to,{label:'Weiter nach '+placeName(s,passage.to),rank:-2});
+        add('underway',passage.to,{label:'Continue to '+placeName(s,passage.to),rank:-2});
     const goal = s.scene?.approaching;
     if (sit.kind !== 'inside' && goal && s.places[goal]) {
         if (!approachingHere(s) && s.scene.approaching_at && s.scene.approaching_at !== at)
-            add('underway', s.scene.approaching_at, { label: `Zurück zum Weg: ${placeName(s, s.scene.approaching_at)}`, say: `head back to ${the(s.scene.approaching_at)}`, sub: 'Rückkehr vom Abstecher', rank: -2 });
-        add('underway', goal, { label: `Weiter nach ${placeName(s, goal)}`, say: `travel on to ${the(goal)}`, sub: 'Ziel der Reise', rank: -1 });
+            add('underway', s.scene.approaching_at, { label: `Back to route ${placeName(s, s.scene.approaching_at)}`, say: `head back to ${the(s.scene.approaching_at)}`, sub: 'Return from detour', rank: -2 });
+        add('underway', goal, { label: `Continue to ${placeName(s, goal)}`, say: `travel on to ${the(goal)}`, sub: 'Destination', rank: -1 });
     }
     if (sit.kind === 'out') for (const i of Object.values(s.intents || {})) if ((i.status === 'active' || i.status === 'paused') && s.places[i.place])
-        add('underway', i.place, { label: `Weiter nach ${placeName(s, i.place)}`, say: `travel on to ${the(i.place)}`, sub: `Ziel: ${i.goal}` });
+        add('underway', i.place, { label: `Continue to ${placeName(s, i.place)}`, say: `travel on to ${the(i.place)}`, sub: `Target ${i.goal}` });
 
     if (sit.kind === 'inside') {
         // Wege von hier: the ways he knows from this room; "Zum Ausgang"; the next part or the way down as the section
         // rules know them (never a pre-made id, never the length of a level)
         for (const e of exitsFrom(view, at)) {
-            const label = e.out ? `Hinaus: ${placeName(s, e.to)}` : `${e.name ? `${e.name} → ` : ''}${placeName(s, e.to)}`;
-            add('exits', e.to, { label, ...(e.out ? { say: `head out to ${the(e.to)}` } : {}), sub: e.link.both ? '' : 'Einbahnweg', gate: false, ...(e.blocker ? { disabled: `versperrt: ${e.blocker.name}` } : {}) });
+            const label = e.out ? `Exit ${placeName(s, e.to)}` : `${e.name ? `${e.name} → ` : ''}${placeName(s, e.to)}`;
+            add('exits', e.to, { label, ...(e.out ? { say: `head out to ${the(e.to)}` } : {}), sub: e.link.both ? '' : 'One way', gate: false, ...(e.blocker ? { disabled: `blocked ${e.blocker.name}` } : {}) });
         }
         const out = sit.root || sit.complex;
         const toGate = wayReason(view, content, at, out);
-        add('exits', out, { label: `Zum Ausgang: ${placeName(s, out)}`, say: `make my way out of ${the(out)}`, sub: 'über die bekannten Wege', gate: false, rank: -1, ...(toGate ? { disabled: toGate } : {}) });
-        if (sit.root && livingOf(s, sit.root)) for (const [word, label] of [['on', 'Weiter (unerkundet)'], ['down', 'Hinab (unerkundet)']]) {
+        add('exits', out, { label: `To exit ${placeName(s, out)}`, say: `make my way out of ${the(out)}`, sub: 'via known routes', gate: false, rank: -1, ...(toGate ? { disabled: toGate } : {}) });
+        if (sit.root && livingOf(s, sit.root)) for (const [word, label] of [['on', 'Continue (unexplored)'], ['down', 'Descend (unexplored)']]) {
             const st = sectionStep(s, word);
-            if (st?.preview && !seen.has('go:new:on')) push({ key: `go:new:${word}`, kind: 'go', to: { new: word }, label: `${label}: ${st.preview.name}`, say: word === 'down' ? `take the way down, unexplored, to ${st.preview.name}` : `press on into the unexplored ${st.preview.name}`, sub: 'die Abschnittsregel des Dungeons entscheidet', tags: ['Dungeon'], group: 'exits', scope: 'action' });
-            else if (word === 'down' && st?.refuse && /sealed/i.test(st.refuse)) push({ key: 'go:new:down', kind: 'go', to: { new: 'down' }, label: 'Hinab', sub: '', tags: ['Dungeon'], group: 'exits', scope: 'action', disabled: 'versiegelt, bis der Wächter dieser Ebene fällt' });
+            if (st?.preview && !seen.has('go:new:on')) push({ key: `go:new:${word}`, kind: 'go', to: { new: word }, label: `${label}: ${st.preview.name}`, say: word === 'down' ? `take the way down, unexplored, to ${st.preview.name}` : `press on into the unexplored ${st.preview.name}`, sub: 'dungeon rules apply', tags: ['Dungeon'], group: 'exits', scope: 'action' });
+            else if (word === 'down' && st?.refuse && /sealed/i.test(st.refuse)) push({ key: 'go:new:down', kind: 'go', to: { new: 'down' }, label: 'Descend', sub: '', tags: ['Dungeon'], group: 'exits', scope: 'action', disabled: 'sealed until the floor guardian falls' });
         }
         // D10: out of the Dungeon and on in one step, only to destinations of the four sources (UI-1 §3.2), never a
         // room; open when the known way to the gate is (the GO handler's own way check decides when it is sent)
@@ -238,7 +238,7 @@ export function travelOptions(s, content) {
             let n = 0;
             for (const id of far) {
                 if (!id || dungeonOf(s, id) === sit.complex) continue;
-                const o = add('out', id, { label: `Hinaus und weiter: ${placeName(s, id)}`, say: `leave ${the(out)} and head on to ${the(id)}`, sub: `durch ${placeName(s, out)} hinaus`, gate: false, scope: 'destination', ...(toGate ? { disabled: toGate } : {}) });
+                const o = add('out', id, { label: `Exit and continue ${placeName(s, id)}`, say: `leave ${the(out)} and head on to ${the(id)}`, sub: `via ${placeName(s, out)}`, gate: false, scope: 'destination', ...(toGate ? { disabled: toGate } : {}) });
                 if (o && ++n > OUT_SHOWN) o.more = true;
             }
         }
@@ -246,7 +246,7 @@ export function travelOptions(s, content) {
     if (sit.kind === 'gate') {
         // standing at the gate: going in is its own deliberate choice through the existing gate check (fee, seals)
         const terms = gateTerms(s, content, at);
-        push({ key: `go:${at}:enter`, kind: 'go', to: at, enter: true, label: `Eintreten: ${placeName(s, at)}`, say: `enter ${the(at)}`, sub: terms.sub, tags: ['Dungeon'], group: 'exits', rank: -1, scope: 'action', ...(terms.disabled ? { disabled: terms.disabled } : {}) });
+        push({ key: `go:${at}:enter`, kind: 'go', to: at, enter: true, label: `Enter ${placeName(s, at)}`, say: `enter ${the(at)}`, sub: terms.sub, tags: ['Dungeon'], group: 'exits', rank: -1, scope: 'action', ...(terms.disabled ? { disabled: terms.disabled } : {}) });
         const outside = s.places[at]?.parent;
         if (outside && s.places[outside]?.kind !== 'realm') add('here', outside);
     }

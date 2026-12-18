@@ -11,7 +11,7 @@ export function citySheets(printed) {
         const old = sheets.get(row.id);
         if (row.type==='ward' && old) {
             sheets.set(row.id,{...old, n:row.district, alias:row.alias,
-                sub:old.sub||row.alias, tag:row.functions.includes('Noble')?'Adelsviertel':old.tag});
+                sub:old.sub||row.alias, tag:row.functions.includes('Noble')?'Noble quarter':old.tag});
         }
         if (!row.role || (!old && !row.added) || !sheets.has(row.up)) continue;
         const [title,tag] = facilities[row.role];

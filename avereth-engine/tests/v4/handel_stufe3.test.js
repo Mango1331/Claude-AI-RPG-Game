@@ -143,8 +143,8 @@ test('GPT-HU-06: a lot whose price does not divide into whole gold per piece is 
     const manuals = { id: 'offer.hu06m', seller: party, at: s.scene.at, status: 'open', terms: 'firm', stock: 'manuals', lines: [{ id: 'l1', what: 'Primer of Mend', kind: 'goods', qty: 1, price_gold: 40 }] };
     const [primer] = counterRows(s, [manuals]);
     assert.ok(unlimited(primer));
-    assert.equal(stock(primer, ' verfügbar'), 'vorrätig');
-    assert.equal(stock(fish, ' verfügbar'), '3 verfügbar');
+    assert.equal(stock(primer, ' available'), 'in stock');
+    assert.equal(stock(fish, ' available'), '3 available');
 });
 
 test('GPT-HU-07: a later purchase of the same party that waits on an open step of his message is not booked with the first; once that step is done it books', () => {

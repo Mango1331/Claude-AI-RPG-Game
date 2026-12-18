@@ -1,3 +1,4 @@
+import { mapLabel } from './labels.js';
 import {routePlanner,ways} from '../../../v4/routes.js';
 
 // Read-only comparison. Never imply that an alternative or a vehicle
@@ -10,8 +11,8 @@ export function stretches(plan){
         paid-=leg.minutes-minutes;
         if(!minutes)continue;
         const type=leg.type||leg.kind;
-        const label=ways[type]?.label||'Zeit geschätzt';
-        const title=leg.name?leg.name+' · '+label:label;
+        const label=ways[type]?.label||'Estimated time';
+        const title=leg.name?mapLabel(leg.name)+' · '+label:label;
         if(rows.at(-1)?.title===title)rows.at(-1).minutes+=minutes;
         else rows.push({title,minutes});
     }
@@ -25,7 +26,7 @@ export function itineraries(state,content){
         const plan=fast(from,to);
         if(!plan?.minutes || !plan.legs.some(l=>['road','overland','wild'].includes(l.kind)))return;
         const rows=stretches(plan);
-        const heading=plan.paid?'Weiter ab Halt':plan.legs[0]?.lo!=null?'Ab Haltepunkt':'Zu Fuß';
+        const heading=plan.paid?'Resume from stop':plan.legs[0]?.lo!=null?'From stop':'On foot';
         const other=!state.scene.passage && plan.legs.some(l=>l.kind==='road') && sheltered(from,to);
         const alternative=other && other.legs.map(l=>l.index).join('/')!==plan.legs.map(l=>l.index).join('/');
         return {heading,rows,plan,paid:plan.paid,comparison:alternative?{minutes:other.minutes,rows:stretches(other)}:null};

@@ -30,16 +30,16 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
         const {base,slot}=draft;
         const figure=(f,t)=>`<div>${rig(f)}<small>${t}</small></div>`;
         return `<section class="fittingPlaces scroll">
-          <div class="mirror">${figure(base.avatar,'Getragen')}${figure(result.figure,'Vorschau')}</div>
+          <div class="mirror">${figure(base.avatar,'Equipped')}${figure(result.figure,'Preview')}</div>
           <div class="socketList">${slots.map(k=>{
             const old=previous(k),next=result.items[k],dirty=changed(k);
             const feature=next?.feature?`<small>${escape(next.feature)}</small>`:'';
-            const summary=dirty?`<span class="replaced">${name(old)}</span><strong>→ ${next?name(next):'Ablegen'}</strong>`:
+            const summary=dirty?`<span class="replaced">${name(old)}</span><strong>→ ${next?name(next):'Unequip'}</strong>`:
                 `<strong>${name(old)}</strong>`;
             return `<div class="place ${dirty?'modified':''}" data-slot="${k}">
               ${action('place:'+k,(next?part(next,39):`<i>${icon('shield',21)}</i>`)+
                 `<span><small>${slotText[k]}</small>${summary}${feature}</span>`,'choosePlace',pressed(k===slot))}
-              ${dirty?action('undo:'+k,icon('reset',19),'undo',hint(slotText[k]+' rückgängig machen')):''}
+              ${dirty?action('undo:'+k,icon('reset',19),'undo',hint(slotText[k]+' Undo')):''}
             </div>`;
           }).join('')}</div>
         </section>`;
@@ -54,21 +54,21 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
         const rows=matches.map(x=>{
             const bonus=['atk','matk','def','mdef'].filter(k=>x[k]).map(k=>vals[k]+' '+de(x[k])).join(' · ');
             return action('try:'+x.anchor,part(x,38)+
-                `<span><strong>${name(x)}</strong><small>${escape(grade(x)||'Ohne Rangangabe')}${x.mark?' · '+escape(x.mark):''}</small></span>
+                `<span><strong>${name(x)}</strong><small>${escape(grade(x)||'Unranked')}${x.mark?' · '+escape(x.mark):''}</small></span>
                 <span class="pieceStats">${bonus}</span>`,'tryPiece',pressed(changes[slot]===x.anchor));
         });
-        return rows.join('')||`<div class="empty">${term?'Keine Treffer. '+action('clearSearch','Suche löschen','link'):'Keine passenden Stücke im Gepäck.'}</div>`;
+        return rows.join('')||`<div class="empty">${term?'No results. '+action('clearSearch','Clear search','link'):'No matching items in your pack.'}</div>`;
     }
     function choices(){
         const {base,slot,sort,query}=draft;
         const fields=slot==='weapon'?['atk','matk']:['def','mdef'];
-        const sorts={'':'Bestand',name:'Name A–Z',...Object.fromEntries(fields.map(k=>[k,vals[k]+' ↓']))};
+        const sorts={'':'Stock',name:'Name A–Z',...Object.fromEntries(fields.map(k=>[k,vals[k]+' ↓']))};
         const old=previous(slot),count=base.pack.filter(x=>x.slot===slot&&x.on).length;
         return `<section class="fittingBag">
-          ${headline(slotText[slot],count+' im Gepäck')}
-          ${count>1?`<div class="findRow">${search('piece',query,'Stück suchen')}
-          <select aria-label="Stücke sortieren">${Object.entries(sorts).map(([v,t])=>`<option value="${v}" ${sort===v?'selected':''}>${t}</option>`).join('')}</select></div>`:''}
-          ${old?.off?action('remove:'+slot,icon('swap',16)+' Ablegen','takeOff',pressed(draft.changes[slot]===null)):''}
+          ${headline(slotText[slot],count+' in pack')}
+          ${count>1?`<div class="findRow">${search('piece',query,'Find item')}
+          <select aria-label="Sort items">${Object.entries(sorts).map(([v,t])=>`<option value="${v}" ${sort===v?'selected':''}>${t}</option>`).join('')}</select></div>`:''}
+          ${old?.off?action('remove:'+slot,icon('swap',16)+' Unequip','takeOff',pressed(draft.changes[slot]===null)):''}
           <div class="pieceList scroll">${choiceList()}</div>
         </section>`;
     }
@@ -85,23 +85,23 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
                 <b class="${b<a?'weaker':'stronger'}">${de(a)} → ${de(b)}</b></div>`];
         });
         if(base.weaponSkill?.id!==next.weaponSkill?.id){
-            for(const [skill,change] of [[base.weaponSkill,'entfällt'],[next.weaponSkill,'verfügbar']]){
-                if(skill)abilities.push(`<div class="impact">${badge(skill,30)}<span>${name(skill)}<small>Waffenangriff</small></span><b>${change}</b></div>`);
+            for(const [skill,change] of [[base.weaponSkill,'removed'],[next.weaponSkill,'available']]){
+                if(skill)abilities.push(`<div class="impact">${badge(skill,30)}<span>${name(skill)}<small>Weapon attack</small></span><b>${change}</b></div>`);
             }
         }
         const passive=base.passives;
         const details=(key,title,body)=>`<details data-info="${key}" ${draft.expanded.has(key)?'open':''}>
             <summary>${title}</summary>${body}</details>`;
         return `<section class="fittingEffects scroll">
-          ${headline('Gesamtwirkung')}
-          ${base.calm?'':'<p>Ein Wechsel ist in Gefahr gesperrt.</p>'}
+          ${headline('Combined effect')}
+          ${base.calm?'':'<p>Cannot change gear in danger.</p>'}
           ${next.notes.map(n=>'<p class="gearLine">'+escape(n)+'</p>').join('')}
           ${prominent.map(row).join('')}
-          ${prominent.length<keys.length?details('values','Weitere Werte',keys.filter(k=>!prominent.includes(k)).map(row).join('')):''}
-          ${passive.length?details('passives',`${passive.length} passive Effekte · unverändert`,passive.map(p=>
+          ${prominent.length<keys.length?details('values','More stats',keys.filter(k=>!prominent.includes(k)).map(row).join('')):''}
+          ${passive.length?details('passives',`${passive.length} passives · unchanged`,passive.map(p=>
             `<div class="passiveLine">${name(p)}<small>${escape(p.description)} · ${escape(p.when)}</small></div>`).join('')):''}
-          ${headline('Fähigkeiten',abilities.length?abilities.length+' verändert':'')}
-          ${abilities.join('')||'<small>Keine veränderten Fähigkeiten</small>'}
+          ${headline('Skills',abilities.length?abilities.length+' changed':'')}
+          ${abilities.join('')||'<small>No skills changed</small>'}
         </section>`;
     }
     function render(focus='',preserve=false){
@@ -112,14 +112,14 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
         const n=Object.keys(draft.changes).length;
         const result=draft.session.project(draft.changes);
         dialog.innerHTML=`<div class="outfit">
-          <div class="fittingTitle">${icon('crest',25)}<h2 id="outfitHeading">Ausrüstung</h2><span class="eyebrow">${name(draft.base.pc)} · Anprobe</span>
-            ${action('discard',icon('close',21),'leave',hint('Schließen und Änderungen verwerfen'))}</div>
+          <div class="fittingTitle">${icon('crest',25)}<h2 id="outfitHeading">Equipment</h2><span class="eyebrow">${name(draft.base.pc)} · Try on</span>
+            ${action('discard',icon('close',21),'leave',hint('Close and discard changes'))}</div>
           <div class="outfitBody">${places(result)}${choices()}${effects(result)}</div>
           <div class="fittingBar">
-            <span role="status">${n?n===1?'1 Änderung geplant':n+' Änderungen geplant':'Wie getragen'}</span>
-            ${action('jump','Wirkung ↓','jump link')}
-            ${action('discard','Verwerfen','link')}
-            ${action('apply','Änderungen übernehmen','gold',disable(!n||!draft.base.calm))}
+            <span role="status">${n?n===1?'1 pending change':n+' pending changes':'As equipped'}</span>
+            ${action('jump','Effect ↓','jump link')}
+            ${action('discard','Discard','link')}
+            ${action('apply','Apply changes','gold',disable(!n||!draft.base.calm))}
           </div></div>`;
         if(preserve)dialog.querySelector('.pieceList').scrollTop=before;
         dialog.querySelector('.outfitBody').scrollTop=top;
@@ -130,7 +130,7 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
         const body=e.target;
         const effects=dialog.querySelector('.fittingEffects');
         const end=body.scrollTop+body.clientHeight>=body.scrollHeight-4 || body.scrollTop>=effects.offsetTop-body.offsetTop-15;
-        dialog.querySelector('.jump').textContent=end?'Plätze ↑':'Wirkung ↓';
+        dialog.querySelector('.jump').textContent=end?'Slots ↑':'Effect ↓';
     },true);
     function refreshList(){
         dialog.querySelector('.pieceList').innerHTML=choiceList();
@@ -179,7 +179,7 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
             render(op==='undo'?'place:'+v:key,op!=='place');
         }catch(error){
             if(!draft)throw error;
-            dialog.querySelector('[role=status]').textContent='Wechsel ungültig. Bitte neu öffnen.';
+            dialog.querySelector('[role=status]').textContent='Invalid change. Please reopen.';
             dialog.querySelector('[data-a=apply]').disabled=true;
         }
     });

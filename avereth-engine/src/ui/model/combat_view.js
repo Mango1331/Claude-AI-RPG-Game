@@ -74,12 +74,12 @@ export function combatSkillInfo(state,content,id) {
 }
 export function preview(state,revision,content,draft) {
     if(!draft || revision!==draft.base_revision || (state.encounter?.id??null)!==(draft.encounter??null) ||
-        draft.scene && draft.scene!==state.scene.at) return refuse('Die Welt hat sich geändert. Aktion erneut auswählen.');
+        draft.scene && draft.scene!==state.scene.at) return refuse('The world has changed. Select your action again.');
     const sel=draft.selection;
     if(!sel) return {status:'choose',options:clone(availableActions(state,content))};
     const steps=sel.kind==='phase'?sel.steps:[sel];
     if(!Array.isArray(steps) || steps.some(s=>!s || !visibleToPc(state,s.target) || !visibleToPc(state,s.move_target)))
-        return refuse('Kein bekanntes Ziel.');
+        return refuse('No known target.');
     const strike=steps.find(s=>s.kind==='attack');
     const skill=skillOf(content,(strike || sel).skill,state);
     const cast=action=>sel.kind==='phase'?{...sel,steps:steps.map(s=>s===strike?action:s)}:action;
@@ -92,7 +92,7 @@ export function preview(state,revision,content,draft) {
     if(strike && !strike.target) return {status:'choose',bands,options};
     const v=validateActionSelection(sel,state,content);
     if(!v.ok) {
-        if(/Richtung wählen|Choose which side/.test(v.reason)) return {status:'choose',reason:v.reason,directions:['left','right'],bands,options};
+        if(/Choose a direction|Choose which side/.test(v.reason)) return {status:'choose',reason:v.reason,directions:['left','right'],bands,options};
         return {...refuse(v.reason),bands,options};
     }
     const p=v.preview || {}, enc=state.encounter;

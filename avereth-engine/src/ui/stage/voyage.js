@@ -8,13 +8,13 @@ import {compass,openIris} from './voyage-iris.js';
 export {voyagePlan,voyageResult} from './voyage-plan.js';
 
 const labels={
-    road:'Unterwegs',city:'Durch die Stadt',entry:'Eintreten',leave:'Hinaus',
-    gate:'Am Eingang',corridor:'Durch die Gänge',stairs:'Auf der Treppe',
-    exit:'Zum Ausgang',return:'Auf dem Rückweg',
+    road:'On the road',city:'Through town',entry:'Enter',leave:'Leave',
+    gate:'At the entrance',corridor:'Through the halls',stairs:'On the stairs',
+    exit:'To the exit',return:'On the way back',
 };
 
 function face(plan) {
-    if(plan.mode==='stairs')return plan.descent?'Die Treppe hinab':'Die Treppe hinauf';
+    if(plan.mode==='stairs')return plan.descent?'Downstairs':'Upstairs';
     return labels[plan.mode];
 }
 const duration={walk:850,run:520,sneak:1160};
@@ -95,22 +95,22 @@ export function playTrail(host,api){
         '<div class="avv-hero" aria-hidden="true">'+rig(actor)+'</div></div>'+
         (dungeon||gate?'':'<div class="avv-lamp" aria-hidden="true"><i></i></div>')+
         '<header>'+compass()+'<div><small></small><strong></strong></div></header>'+
-        '<footer><span role="status"></span><button type="button" class="avv-skip">Überspringen</button></footer>';
+        '<footer><span role="status"></span><button type="button" class="avv-skip">Skip</button></footer>';
     const get=sel=>root.querySelector(sel);
     const hero=get('.avv-hero'),stage=get('.avv-world'),canvas=get('canvas');
     const lamp=get('.avv-lamp');
     if(lamp)lamp.hidden=plan.part==='day';
     const friends=Array.from(root.querySelectorAll('.avv-friend'));
     const caption=get('small'),target=get('strong'),status=get('[role=status]');
-    caption.textContent=face(plan)+(plan.quiet?' · Schleichen':'');
-    target.textContent=plan.destination || 'Auf Erkundung';
+    caption.textContent=face(plan)+(plan.quiet?' · Stealth':'');
+    target.textContent=plan.destination || 'Exploring';
     target.title=target.textContent;
     get('.avv-skip').onclick=done;
     host.append(root);
     function update(phase){
         if(!finishing && running && phase && phase!==status.textContent)status.textContent=phase;
     }
-    update(api.phase || 'Unterwegs');
+    update(api.phase || 'On the road');
     const draw=paintTrail(canvas,plan,pan,reduced ? still : null);
     const canRun=['road','return'].includes(plan.mode);
     const fast=()=>canRun && elapsed%18>6 && elapsed%18<11;
@@ -181,10 +181,10 @@ export function playTrail(host,api){
             if(!reduced)lamp.animate([{transform:'rotate(-7deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-2deg)'},{transform:'none'}],{duration:790/pace,easing:'ease-out'});
         }
         const success=result.status==='moved';
-        caption.textContent=success?'Angekommen':result.status==='halt'?'Zwischenhalt':'Am selben Ort';
+        caption.textContent=success?'Arrived':result.status==='halt'?'Stopover':'Same location';
         target.textContent=result.location;
         target.title=result.location;
-        status.textContent=result.pulse?'Ereignis unterwegs':'';
+        status.textContent=result.pulse?'Road event':'';
         stageClock.cancel(frame);
         for(const a of joints)a.pause();
         companySteps.forEach(a=>a.pause());
@@ -197,9 +197,9 @@ export function playTrail(host,api){
             root.classList.add('avv-stop');
             root.style.setProperty('--avv-beat',1000/pace+'ms');
             caption.textContent='PULSE';
-            target.textContent='Reise unterbrochen';
+            target.textContent='Journey interrupted';
             status.textContent=result.location;
-            status.setAttribute('aria-label','Reise unterbrochen · '+result.location);
+            status.setAttribute('aria-label','Journey interrupted · '+result.location);
             if(reduced){later(1860,done);return;}
             const start=rigStart(joints);
             for(const a of joints)a.cancel();

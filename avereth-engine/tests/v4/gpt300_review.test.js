@@ -50,7 +50,7 @@ async function supplyCampaign(goods) {
     assert.ok(porter && g.state().scene.present.includes(porter));
     return { g, clerk, porter, q: () => g.state().quests[QID] };
 }
-const TURN_IN = { type: 'quest.turn_in', quest: QID, partial: null, quote: 'turn in Provisions for the road' };
+const TURN_IN = { type: 'quest.turn_in', quest: QID, partial: null, quote: 'turn in Supply the Caravan' };
 const GIVE = (to, qty, quote) => ({ type: 'give', object: 'obj.jerky', qty, to, quote });
 const holder = (g, id = 'obj.jerky') => g.state().objects[id]?.holder?.entity ?? null;
 const qty = (g, id = 'obj.jerky') => g.state().objects[id]?.qty ?? 0;
@@ -59,7 +59,7 @@ const completions = (g) => all(g, 'quest.status').filter((e) => e.d.id === QID &
 test('GPT-300 hand-over: a GIVE to another person before the turn-in leaves his hands first; the desk counts what is left', async () => {
     const { g, porter, q } = await supplyCampaign([['obj.jerky', 'strips of jerky', 3]]);
     const before = gold(g);
-    const r = await act(g, 'I give Tam the jerky, then turn in Provisions for the road.', GIVE(porter, 3, 'I give Tam the jerky'), TURN_IN);
+    const r = await act(g, 'I give Tam the jerky, then turn in Supply the Caravan.', GIVE(porter, 3, 'I give Tam the jerky'), TURN_IN);
     const lines = stepLines(r).join('\n');
     assert.match(lines, /GIVES — strips of jerky \(3\) to Tam|GIVES — strips of jerky to Tam/);
     assert.match(lines, /the desk refuses it, rations: 0\/3/);
@@ -70,7 +70,7 @@ test('GPT-300 hand-over: a GIVE to another person before the turn-in leaves his 
 
 test('GPT-300 hand-over: part of the stack to another person before the turn-in; the desk takes its three of the rest', async () => {
     const { g, porter, q } = await supplyCampaign([['obj.jerky', 'strips of jerky', 5]]);
-    await act(g, 'I give Tam two strips of jerky and turn in Provisions for the road.', GIVE(porter, 2, 'I give Tam two strips of jerky'), TURN_IN);
+    await act(g, 'I give Tam two strips of jerky and turn in Supply the Caravan.', GIVE(porter, 2, 'I give Tam two strips of jerky'), TURN_IN);
     assert.equal(q().status, 'completed');
     const tam = Object.values(g.state().objects).filter((o) => o.holder?.entity === porter && /jerky/.test(o.name));
     assert.equal(tam.reduce((n, o) => n + (o.qty ?? 1), 0), 2, 'Tam has his two strips');
@@ -80,7 +80,7 @@ test('GPT-300 hand-over: part of the stack to another person before the turn-in;
 
 test('GPT-300 hand-over: the turn-in first, then the rest of the stack to another person: that GIVE is his, not the Guild\'s', async () => {
     const { g, porter, q } = await supplyCampaign([['obj.jerky', 'strips of jerky', 5]]);
-    const r = await act(g, 'I turn in Provisions for the road, then give Tam the other two strips.', TURN_IN, GIVE(porter, 2, 'give Tam the other two strips'));
+    const r = await act(g, 'I turn in Supply the Caravan, then give Tam the other two strips.', TURN_IN, GIVE(porter, 2, 'give Tam the other two strips'));
     assert.equal(q().status, 'completed');
     assert.doesNotMatch(stepLines(r).join('\n'), /handed over to the Guild with the turn-in/);
     assert.equal(holder(g), porter);
@@ -91,8 +91,8 @@ test('GPT-300 hand-over: the turn-in first, then the rest of the stack to anothe
 test('GPT-300 hand-over: to the clerk all five, three asked: the desk takes three, two stay his, paid once', async () => {
     const { g, clerk, q } = await supplyCampaign([['obj.jerky', 'strips of jerky', 5]]);
     const before = gold(g);
-    const r = await act(g, 'I hand Maren all five strips and turn in Provisions for the road.', GIVE(clerk, 5, 'I hand Maren all five strips'), TURN_IN);
-    assert.match(stepLines(r).join('\n'), /laid on the Guild desk for .*Provisions for the road.*hand-over of what the contract takes, and anything more stays his/);
+    const r = await act(g, 'I hand Maren all five strips and turn in Supply the Caravan.', GIVE(clerk, 5, 'I hand Maren all five strips'), TURN_IN);
+    assert.match(stepLines(r).join('\n'), /laid on the Guild desk for .*Supply the Caravan.*hand-over of what the contract takes, and anything more stays his/);
     assert.equal(q().status, 'completed');
     assert.equal(holder(g), 'pc');
     assert.equal(qty(g), 2);
@@ -102,11 +102,11 @@ test('GPT-300 hand-over: to the clerk all five, three asked: the desk takes thre
 
 test('GPT-300 hand-over: the desk by words ("the clerk") is the turn-in\'s hand-over; a gift to the clerk is an ordinary GIVE', async () => {
     const words = await supplyCampaign([['obj.jerky', 'strips of jerky', 3]]);
-    await act(words.g, 'I hand the jerky to the clerk to complete Provisions for the road.', GIVE({ new: 'the clerk' }, 3, 'I hand the jerky to the clerk'), TURN_IN);
+    await act(words.g, 'I hand the jerky to the clerk to complete Supply the Caravan.', GIVE({ new: 'the clerk' }, 3, 'I hand the jerky to the clerk'), TURN_IN);
     assert.equal(words.q().status, 'completed', 'the desk by its words takes them for the contract');
     assert.equal(completions(words.g), 1);
     const gift = await supplyCampaign([['obj.jerky', 'strips of jerky', 5]]);
-    await act(gift.g, 'I give Maren two strips as a gift and turn in Provisions for the road.', GIVE(gift.clerk, 2, 'I give Maren two strips as a gift'), TURN_IN);
+    await act(gift.g, 'I give Maren two strips as a gift and turn in Supply the Caravan.', GIVE(gift.clerk, 2, 'I give Maren two strips as a gift'), TURN_IN);
     const hers = Object.values(gift.g.state().objects).filter((o) => o.holder?.entity === gift.clerk && /jerky/.test(o.name));
     assert.equal(hers.reduce((n, o) => n + (o.qty ?? 1), 0), 2, 'the gift is hers');
     assert.equal(gift.q().status, 'completed', 'the desk counts the three that are left');
@@ -214,7 +214,7 @@ test('GPT-300 terms: a contract v2 is judged by the same rule ("them" after its 
     const note = (text) => applyWorld(s, content, { expected: {}, deltas: [{ seq: 1, type: 'quest.detail', quest: QID, note: text, schedule: null }] }, { msg: 92, prose: text });
     const cut = note('Maren keeps the ledger. Leave them with the cook before dusk.');
     assert.equal(cut.state.quests[QID].details.at(-1)?.note, 'Maren keeps the ledger.');
-    assert.ok(cut.corrections.some((c) => /"Provisions for the road": its terms are the engine's and unchanged/.test(c)), JSON.stringify(cut.corrections));
+    assert.ok(cut.corrections.some((c) => /"Supply the Caravan": its terms are the engine's and unchanged/.test(c)), JSON.stringify(cut.corrections));
     const kept = note('The mule must be fed by noon beside an empty ration sack.');
     assert.equal(kept.state.quests[QID].details.at(-1)?.note, 'The mule must be fed by noon beside an empty ration sack.');
 });

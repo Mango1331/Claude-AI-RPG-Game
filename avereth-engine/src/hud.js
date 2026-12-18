@@ -75,7 +75,7 @@ export function renderBoardCards(state, content, board) {
     return `<section class="avereth-board" data-board-lines="${quests.length + 1}" aria-label="Official Guild board"><h4>Guild board · ${esc(board.rank)}</h4>${quests.map(q => {
         const duplicate = quests.some(other => other.id !== q.id && normText(other.title) === normText(q.title));
         const details = [q.task || q.desired_end_state, q.client ? `Client: ${q.client}` : '', duplicate ? `Contract: ${q.id}` : ''].filter(Boolean);
-        return `<article class="avereth-board-card"><header><strong>${esc(q.title)}</strong><button type="button" data-avereth-quest="${attr(q.id)}">Annehmen</button></header><div class="avereth-board-meta">${esc(q.rank || board.rank)} · quest level ${esc(q.level)} · reward: ${esc(formatGold(q.payout_gold || 0))}</div><p>${esc(goalText(state, content, q, { board: true, danger: true }).replace(/^ — /, ''))}</p>${details.length ? `<details><summary>Contract details</summary><div>${details.map(esc).join('<br>')}</div></details>` : ''}</article>`;
+        return `<article class="avereth-board-card"><header><strong>${esc(q.title)}</strong><button type="button" data-avereth-quest="${attr(q.id)}">Accept</button></header><div class="avereth-board-meta">${esc(q.rank || board.rank)} · quest level ${esc(q.level)} · reward: ${esc(formatGold(q.payout_gold || 0))}</div><p>${esc(goalText(state, content, q, { board: true, danger: true }).replace(/^ — /, ''))}</p>${details.length ? `<details><summary>Contract details</summary><div>${details.map(esc).join('<br>')}</div></details>` : ''}</article>`;
     }).join('')}</section>`;
 }
 

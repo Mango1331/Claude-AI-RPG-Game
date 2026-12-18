@@ -1054,7 +1054,7 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
             const phase=[];
             // User29 P04 (Fachplan §6 P04): before a fight too a sprint with an attack is not taken; his step is the one step
             // of the approach (N5 B), and he is told so
-            const sprintNotes = !ctx.fight ? actions.filter(c=>c.type==='move' && c.sprint===true).map(c=>`sprint not taken (Sprint ist die ganze Handlung; Annäherung plus Angriff ist ein Schritt): "${String(c.quote ?? '').replace(/[<>`]/g, '').slice(0, 80)}"`) : [];
+            const sprintNotes = !ctx.fight ? actions.filter(c=>c.type==='move' && c.sprint===true).map(c=>`sprint skipped (a sprint takes the entire action, an approach and attack allow one step): "${String(c.quote ?? '').replace(/[<>`]/g, '').slice(0, 80)}"`) : [];
             for (const command of actions) {
                 // .282 K9 (S2): with another action a sprint is his ordinary step (rule of the command list)
                 if (command.type==='move') phase.push({kind:'move',dir:command.dir,target:command.target,...command.direction?{direction:command.direction}:{}});
@@ -1195,7 +1195,7 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
     for (const c of moves.slice(1)) notTaken(c, 'not taken this turn (one move per turn)');
     // User29 P04 (Fachplan §6 P04): before a fight a sprint is his whole action; with an attack his step is the ordinary
     // one step of the approach (N5 B, ENT-421), never two bands and a strike
-    if (!fight && move?.sprint === true && main) notTaken(move, 'sprint not taken (Sprint ist die ganze Handlung; Annäherung plus Angriff ist ein Schritt)');
+    if (!fight && move?.sprint === true && main) notTaken(move, 'sprint skipped (a sprint takes the entire action, an approach and attack allow one step)');
     if (wait && (main || move)) { notTaken(wait, 'not taken this turn (one main action per turn)'); wait = null; }
     // a step the engine does not take with the main action: visible in a fight, story fiction outside one
     const leaveMove = (why) => { if (!move) return; if (fight) notTaken(move, why); else free.push(`move: ${said(move)}`); };

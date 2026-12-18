@@ -31,7 +31,7 @@ function hudRound(chat) {
     const target = availableActions(s, content).targets.find((t) => t.hostile).id;
     const selection = { id: `h${chat.length}`, kind: 'attack', skill: 'mage.flame_lance', target, approach: true };
     const mes = naturalText(selection, s, content);
-    chat.push({ is_user: true, mes, extra: { avereth_action_input: { v: 1, id: `i${chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(chat), text: mes, label: 'Angriff', generated: true } } });
+    chat.push({ is_user: true, mes, extra: { avereth_action_input: { v: 1, id: `i${chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(chat), text: mes, label: 'Attack', generated: true } } });
     return chat.length - 1;
 }
 async function localRound(chat) {

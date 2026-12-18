@@ -38,7 +38,7 @@ export function journal(s, content) {
         if (!label(row.s) || !label(row.o)) return [];
         const text = propText(s, row, content, label);
         return [{ subject: row.s, other: row.o, text, when: when(row.minute),
-            stance: ({ knows: 'Bekannt', believes: 'Vermutung', doubts: 'Zweifel' })[row.stance] || 'Bericht' }];
+            stance: ({ knows: 'Known', believes: 'Guess', doubts: 'Doubt' })[row.stance] || 'Report' }];
     }).reverse();
 }
 

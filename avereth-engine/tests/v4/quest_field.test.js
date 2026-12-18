@@ -167,6 +167,7 @@ test('a late rescue, a missing traveller and a dead specimen never earn credit',
     b.go(b.o.to);
     assert.equal(goalState(b.s, content, b.q).ready, false);
     const c = scenario('capture');
+    assert.match(c.q.task, /Capture alive.*Agility.*alive to the guild hall/);
     c.go(c.o.from);
     c.emit({ t: 'entity.status', d: { id: ward(c.s, c.q, c.o), status: 'dead' } });
     c.finish();

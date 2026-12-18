@@ -31,7 +31,7 @@ test('Browser | stop only on confirmation, one signal, static reduced mode, clea
         let done=0;
         const api = {
             state:{entities:{pc:{sheet:{class:'mage'}}}},plan:{mode:'road',from:'start',to:'town'},
-            phase:'Erzählung',sfx:(name,options)=>cues.push(options.key),onDone:()=>done++,
+            phase:'Narration',sfx:(name,options)=>cues.push(options.key),onDone:()=>done++,
         };
         function reply(at,halt) {
             return {state:{scene:{at},places:{[at]:{name:at}}},events:[
@@ -58,8 +58,8 @@ test('Browser | stop only on confirmation, one signal, static reduced mode, clea
             done,left:host.childElementCount,running:document.getAnimations().length};
     });
     assert.deepEqual(outcomes, {
-        waiting:['Auf Erkundung',false], reached:['town',false,false],
-        stop:['Reise unterbrochen',true,'crossing'], reduced:['Reise unterbrochen',0],
+        waiting:['Exploring',false], reached:['town',false,false],
+        stop:['Journey interrupted',true,'crossing'], reduced:['Journey interrupted',0],
         signals:1,done:1,left:0,running:0,
     });
     const sales = await page.evaluate(async () => {

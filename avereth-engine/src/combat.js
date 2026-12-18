@@ -982,7 +982,7 @@ const SPRINT_SHORT = 'One step already reaches: a sprint is two steps.';
 export function sprintAction(ctx, actorId, dir, focusId = null, { validateOnly = false, direction } = {}) {
     const { enc } = ctx;
     const actor = enc.combatants[actorId];
-    if (!actor || !['closer', 'away'].includes(dir)) return { illegal: 'Ungültige Bewegungsrichtung' };
+    if (!actor || !['closer', 'away'].includes(dir)) return { illegal: 'Invalid movement direction' };
     const record = { round: enc.round, actor: actorId, kind: 'sprint', dir };
     if (enc.line) {
         const path=projectMove(enc,actorId,dir,focusId,{state:ctx.state,direction,sprint:true});
@@ -1642,7 +1642,7 @@ export function combatSlot(act, content, state) {
 
 // .280 (Fable F17, FV4, ENT-308) and .281 (GPT-280-05): a band he chose for an area attack is his choice; it is never turned
 // to the band its anchor foe stands in once that foe has moved before his turn
-const BAND_LOST = 'Das gewählte Angriffsband ist vor dem eigenen Zug nicht mehr erreichbar.';
+const BAND_LOST = 'The chosen range band is now out of reach.';
 function singlePcAction(ctx, act) {
     const {enc} = ctx;
     let r;
@@ -1683,10 +1683,10 @@ function singlePcAction(ctx, act) {
 export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
     if (!Array.isArray(phase) || phase.length < 1 || phase.length > 2 ||
         phase.some(a => !['attack','skill','item','move','sprint','sidestep','flee','ability_world','surrender'].includes(a?.kind) || a.move || a.phase))
-        return {illegal:'Ungültige Kampffolge'};
+        return {illegal:'Invalid combat sequence'};
     const slots = phase.map(act => combatSlot(act, ctx.content, ctx.state));
     if (slots.length === 2 && (new Set(slots).size !== 2 || slots.includes('whole')))
-        return {illegal:'Ein Major und ein Minor pro Zug. Flucht verbraucht den ganzen Zug.'};
+        return {illegal:'One primary and one secondary action per turn. Fleeing takes the whole turn.'};
     for (const act of phase) {
         if (actor !== 'pc' && !['move','sprint','skill','sidestep','attack'].includes(act.kind)) return {illegal:'Unsupported NPC action sequence.'};
         if (act.item) {
@@ -1696,9 +1696,9 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
         if (act.target && (actor==='pc' && !visibleToPc(ctx.state,act.target) ||
             (!ctx.enc.combatants[act.target] ? !(act.kind==='move' && Number.isFinite(ctx.enc.line?.x[act.target])) :
                 !alive(ctx.enc.combatants[act.target]) || ctx.enc.combatants[act.target].current.surrendered)))
-            return {illegal:'Ungültiges Kampfziel'};
-        if (['move','sprint'].includes(act.kind) && !['closer','away'].includes(act.dir)) return {illegal:'Ungültige Bewegungsrichtung'};
-        if (act.kind==='skill' && !resolveSkill(ctx.content,act.skill,ctx.state)) return {illegal:'Unbekannte Fähigkeit'};
+            return {illegal:'Invalid combat target'};
+        if (['move','sprint'].includes(act.kind) && !['closer','away'].includes(act.dir)) return {illegal:'Invalid movement direction'};
+        if (act.kind==='skill' && !resolveSkill(ctx.content,act.skill,ctx.state)) return {illegal:'Unknown skill'};
     }
     const enc = clone(ctx.enc), origin = ctx.dice || Dice.from(ctx.state);
     const dice = new Dice(origin.seed, origin.n), staged = {...ctx, enc, dice};
@@ -1856,7 +1856,7 @@ export function runCombat(ctx, pcAction) {
         const t = enc.trigger;
         let r;
         if (t.actor === 'pc') {
-            if (t.phase?.length > 1) return {enc,records,stopped:'illegal',illegal:'Ein echter Hinterhalt eröffnet mit einem einzelnen Angriff.'};
+            if (t.phase?.length > 1) return {enc,records,stopped:'illegal',illegal:'An ambush opens with a single attack.'};
             r = attackAction(ctx, 'pc', t.target, t.skill, { opening: true, move: t.move, moveTarget: t.move_target, direction:t.direction??t.implicitDirection, expected_band:t.expected_band, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd });
             if (r.illegal) return { enc, records, stopped: 'illegal', ...r };
             pcActed = true;

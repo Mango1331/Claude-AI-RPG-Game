@@ -105,7 +105,7 @@ test('Stage guild · shown notices, acceptance, goal, travel, give up, settlemen
         const { page, render, click, calls, errors } = await setup(browser);
         const first = folded(city, 13);
         await render(first, 'quests', qid);
-        assert.match(await page.locator('#pin').textContent(), /Aushang/);
+        assert.match(await page.locator('#pin').textContent(), /Notice/);
         const outside = structuredClone(first);
         outside.state.scene.at = 'loc.mossback_warrens';
         await render(outside, 'quests', qid);
@@ -117,13 +117,13 @@ test('Stage guild · shown notices, acceptance, goal, travel, give up, settlemen
         const otherBoard = structuredClone(first);
         for (const q of Object.values(otherBoard.state.quests)) if (q.source?.board) q.source.board = 'loc.other.guild_hall';
         await render(otherBoard, 'quests');
-        assert.match(await page.locator('#pin').innerText(), /Zum Gildenbrett/);
-        assert.doesNotMatch(await page.locator('#pin').textContent(), /Aushang/);
+        assert.match(await page.locator('#pin').innerText(), /Guild board/);
+        assert.doesNotMatch(await page.locator('#pin').textContent(), /Notice/);
         await render(first, 'quests', qid);
         assert.doesNotMatch(await page.locator('.g-facts').innerText(), /\d+ XP/);
-        await click('Annehmen');
+        await click('Accept');
         assert.deepEqual((await calls())[0][1], { kind: 'quest.accept', quest: qid });
-        await click('Gildenbrett lesen');
+        await click('Read guild board');
         assert.equal((await calls())[1][1].kind, 'board.read');
         const hidden = structuredClone(first);
         delete hidden.state.quests[qid].shown;
@@ -137,25 +137,25 @@ test('Stage guild · shown notices, acceptance, goal, travel, give up, settlemen
 
         await render(folded(city, 15), 'quests');
         assert.match(await page.locator('#pin').innerText(), /Mossback/);
-        await click('Im Atlas');
+        await click('Show on map');
         assert.deepEqual((await calls())[0], ['open', 'atlas', 'loc.mossback_warrens']);
-        await click('Aufgeben …');
-        await click('Abbrechen');
+        await click('Abandon…');
+        await click('Cancel');
         assert.equal((await calls()).length, 1);
-        await click('Aufgeben …');
-        await click('Ja, aufgeben');
+        await click('Abandon…');
+        await click('Yes, abandon');
         assert.deepEqual((await calls())[1][1], { kind: 'quest.abandon', quest: qid });
         const active = folded(city, 15);
         active.state.places['loc.mossback_warrens'].known = 'unknown';
         active.state.places['loc.mossback_warrens'].name = 'SECRET';
         await render(active, 'quests');
-        assert.doesNotMatch(await page.locator('#book').innerHTML(), /SECRET|Im Atlas|Zum Ziel/);
+        assert.doesNotMatch(await page.locator('#book').innerHTML(), /SECRET|Show on map|To objective/);
 
         const ready = folded(city, 67);
         await render(ready, 'quests');
-        assert.match(await page.locator('.g-facts').innerText(), /Bei Abgabe · 900 XP für dich/);
-        assert.match(await page.locator('#pin').innerText(), /Jetzt abgeben · 900 XP/);
-        await click('Abgeben · 180 Gold');
+        assert.match(await page.locator('.g-facts').innerText(), /On turn-in · 900 XP for you/);
+        assert.match(await page.locator('#pin').innerText(), /Turn in now · 900 XP/);
+        await page.locator('.g-page').getByRole('button', {name:'Turn in · 180 Gold'}).click();
         const [, action, , options] = (await calls())[0];
         assert.equal(action.kind, 'quest.turn_in');
         assert.equal(validateActionSelection({ id: 'check', ...action }, ready.state, content).ok, true);
@@ -179,14 +179,14 @@ test('Stage trade · direct purchase, negotiation, stale revision, nonbinding an
             lines:['fang','pelt'].map(id=>({id,object:'obj.test.'+id,what:'Wolf '+id,kind:'goods',qty:1,price_gold:null}))};
         scene.state.offers[whole.id]=whole;
         await render(scene,'trade');
-        assert.match(await page.locator('.g-highlight').first().innerText(),/Paketgebot/);
-        await click('Verkaufen · 18 Gold');
+        assert.match(await page.locator('.g-highlight').first().innerText(),/Bundle bid/);
+        await click('Sell · 18 Gold');
         const saleResult=(await calls())[0][1];
         assert.equal(saleResult.direct,true);
         assert.equal(saleResult.selection.rows.length,2);
         const openRoom = async () => {
             await render(room, 'trade');
-            assert.match(await page.locator('.ct-detail').innerText(),/Rast separat/);
+            assert.match(await page.locator('.ct-detail').innerText(),/rest separately/);
             await page.locator('.ct-paths').selectOption({label:'a room for the night'});
         };
         const hidden = structuredClone(room);
@@ -201,9 +201,9 @@ test('Stage trade · direct purchase, negotiation, stale revision, nonbinding an
         await openRoom();
         assert.equal(await page.locator('select').inputValue(), 'npc.broken_spear_innkeeper');
         assert.match(await page.locator('.g-item[aria-pressed=true]').innerText(), /room for the night/);
-        await click('Hinzufügen');
+        await click('Add');
         assert.deepEqual(await calls(), []);
-        await click('Kaufen · 8 Gold');
+        await click('Buy · 8 Gold');
         const [[verb, result, stamp, companion], end] = await calls();
         assert.equal(verb, 'submit');
         assert.equal(result.selection.offer, 'offer.t76.4');
@@ -213,26 +213,26 @@ test('Stage trade · direct purchase, negotiation, stale revision, nonbinding an
         assert.equal(companion, false);
         assert.deepEqual(end, ['close']);
         await openRoom();
-        await click('Hinzufügen');
+        await click('Add');
         await page.evaluate(() => { window.stamp = 'b'; });
-        await click('Kaufen · 8 Gold');
+        await click('Buy · 8 Gold');
         assert.deepEqual((await calls()).map(([k]) => k), ['notify']);
         await click('dinner');
-        assert.match(await page.locator('.g-ware').innerText(), /Nur Auskunft/);
+        assert.match(await page.locator('.g-ware').innerText(), /Information only/);
         assert.equal(await page.locator('.g-primary').count(), 0);
         await openRoom();
-        await click('Verhandeln');
+        await click('Negotiate');
         assert.equal((await calls())[0][1].selection.kind, 'trade.ask');
         await openRoom();
-        await click('Eigene Waren');
-        await click('Hinzufügen · Small Pouch');
+        await click('Your goods');
+        await click('Add · Small Pouch');
         await page.locator('.g-primary').click();
         const sale = (await calls())[0][1].selection;
         assert.equal(sale.kind, 'trade.ask');
         assert.equal(sale.rows[0].units, 1);
         assert.equal(validateActionSelection({ id: 'check', ...sale }, room.state, content).ok, true);
         await render(folded(inn, 81), 'trade');
-        await page.locator('.ct-paths').selectOption({label:'Anderswo'});
+        await page.locator('.ct-paths').selectOption({label:'Elsewhere'});
         assert.match(await page.locator('.g-page').innerText(), /6 Gold/);
         assert.equal(await page.locator('.g-quantity,.g-primary').count(), 0);
         assert.deepEqual(await calls(), []);
@@ -245,10 +245,10 @@ test('Stage trade · finite stock, unrestricted guild manuals, native prices, ty
     try {
         const { page, render, click, calls, errors } = await setup(browser);
         await render(folded(town, 12), 'trade');
-        await click('Mehr · Primer of Strike');
-        assert.match(await page.locator('output').innerText(), /übersteigt/);
+        await click('More · Primer of Strike');
+        assert.match(await page.locator('output').innerText(), /exceeds/);
         assert.equal(await page.locator('.g-primary').isDisabled(), true);
-        assert.doesNotMatch(await page.locator('.g-ware').first().innerText(), /9007199|Alle/);
+        assert.doesNotMatch(await page.locator('.g-ware').first().innerText(), /9007199|All/);
         assert.deepEqual(await calls(), []);
 
         // Counterfactual test only. Use the same price and quantity functions as a real stall.
@@ -258,18 +258,18 @@ test('Stage trade · finite stock, unrestricted guild manuals, native prices, ty
         offer.lines[0].price_gold = 16;
         await render(stall, 'trade');
         await page.locator('.ct-paths').selectOption({label:'trail ration'});
-        await click('Mehr ·');
-        await click('Mehr ·');
-        await click('Weniger ·');
+        await click('More ·');
+        await click('More ·');
+        await click('Less ·');
         const field = page.getByRole('spinbutton');
         assert.equal(await field.inputValue(), '1');
-        await click('Alle 8');
+        await click('All 8');
         assert.equal(await field.inputValue(), '8');
         await field.fill('12');
         assert.equal(await page.locator('.g-primary').isDisabled(), true);
         await field.fill('3');
         assert.deepEqual(await calls(), []);
-        await click('Kaufen · 6 Gold');
+        await click('Buy · 6 Gold');
         const selection = (await calls())[0][1].selection;
         assert.equal(selection.rows[0].units, 3);
         assert.equal(validateActionSelection({ id: 'check', ...selection }, stall.state, content).ok, true);
@@ -283,7 +283,7 @@ test('Stage Guild · direct consent, contextual shortcuts and the open book acro
         const { page, render, click, calls } = await setup(browser);
         const first = folded(city, 7);
         await render(first, 'quests');
-        await click('Registrieren – 20 Gold');
+        await click('Register – 20 Gold');
         const [verb, sel, , opts] = (await calls())[0];
         assert.equal(verb, 'typed');
         assert.equal(sel.kind, 'guild.register');
@@ -308,7 +308,7 @@ test('Stage Guild · direct consent, contextual shortcuts and the open book acro
         assert.equal(await page.locator('.g-actions .g-primary').isDisabled(), true);
         assert.deepEqual(await calls(), []);
         await render(folded(city, 65), 'quests');
-        assert.equal(await page.locator('#pin [data-avs-guild=travel]').innerText(), 'Zur Halle');
+        assert.equal(await page.locator('#pin [data-avs-guild=travel]').innerText(), 'To hall');
         await render(folded(city, 67), 'quests');
         await page.locator('#pin [data-avs-guild=turn_in]').click();
         assert.equal((await calls())[0][1].kind, 'quest.turn_in');
@@ -323,9 +323,9 @@ test('Stage Guild · trade remembers an open draft only under the same terms, no
         const room = folded(inn, 77);
         await render(room, 'trade');
         await page.locator('.ct-paths').selectOption({label:'a room for the night'});
-        await click('Hinzufügen');
+        await click('Add');
         await render({ ...room, remount: true, blocked: true }, 'trade');
-        assert.match(await page.locator('.g-primary').innerText(), /Kaufen · 8 Gold/);
+        assert.match(await page.locator('.g-primary').innerText(), /Buy · 8 Gold/);
         assert.equal(await page.locator('.g-primary').isDisabled(), true);
         await render({ ...room, remount: true }, 'trade');
         assert.equal(await page.locator('.g-primary').isEnabled(), true);
@@ -343,7 +343,7 @@ test('Stage Guild · trade remembers an open draft only under the same terms, no
         await field.fill('3');
         await render({ ...stall, remount: true }, 'trade');
         assert.equal(await field.inputValue(), '3');
-        assert.equal(await page.locator('.g-primary').innerText(), 'Kaufen · 6 Gold');
+        assert.equal(await page.locator('.g-primary').innerText(), 'Buy · 6 Gold');
         assert.deepEqual(await calls(), []);
     } finally { await closePages(browser); }
 });
@@ -393,9 +393,9 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
             const lesson = exampleChat(content,'study');
             await render({...folded({chat:lesson},lesson.length),motion:'full'},'trade');
             await page.locator('.ct-qty button:last-child').nth(1).click();
-            assert.match(await page.locator('.ct-detail').innerText(),/Lernen separat/);
+            assert.match(await page.locator('.ct-detail').innerText(),/study separately/);
             await page.locator('.ct-qty button:last-child').first().click();
-            assert.match(await page.locator('.ct-detail').innerText(),/ohne Lernerfolg/);
+            assert.match(await page.locator('.ct-detail').innerText(),/use separately to learn/);
             assert.match(await checkout.innerText(),/890 Gold/);
             await shop('alchemist',10);
             await page.locator('.ct-qty button:last-child').first().click();
@@ -404,7 +404,7 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
             await shop('hide buyer');
             await page.locator('.ct-tools button').last().click();
             await page.locator('.ct-qty input').first().fill('121');
-            assert.match(await page.locator('.ct-tip').innerText(),/zwischen 0 und 120/);
+            assert.match(await page.locator('.ct-tip').innerText(),/between 0 and 120/);
             assert.equal(await page.locator('.ct-foot .g-primary').isDisabled(),true);
             await page.locator('.ct-qty input').nth(1).fill('1');
             assert.equal(await checkout.isDisabled(),true,'invalid position blocks entire checkout');
@@ -457,7 +457,7 @@ test('Stage guild · an active escort offers the bound traveller once and change
     try {
         const { render, page, click, calls } = await setup(browser);
         await render({ state, chat: g.chat }, 'quests', id);
-        await click(/Mitnehmen/);
+        await click(/Take along/);
         const [[verb, command]] = await calls();
         assert.equal(verb, 'command');
         // AP-16 (I365): the button's message reads as words; the engine's id is not in it (the id form stays valid input)
@@ -467,7 +467,7 @@ test('Stage guild · an active escort offers the bound traveller once and change
         result.events.forEach(e => applyEvent(state, e));
         assert.equal(nativeAction(state, content, command).events.length, 0);
         await render({ state, chat: g.chat }, 'quests', id);
-        assert.equal(await page.getByRole('button', { name: /Mitnehmen/ }).count(), 0);
+        assert.equal(await page.getByRole('button', { name: /Take along/ }).count(), 0);
         assert.equal(questsModel(state, content).find(x => x.id === id).target, q.objectives[0].to);
     } finally { await closePages(browser); }
 });

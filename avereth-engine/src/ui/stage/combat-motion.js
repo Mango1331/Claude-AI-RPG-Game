@@ -9,10 +9,10 @@ export {combatResult};
 function caption(b,result) {
     if(b.enter.length) {
         const ids=b.enter.map(e=>e.actor);
-        if(ids.includes('pc'))return 'Kampfbeginn';
-        return b.enter.length===1?b.enter[0].text:result.cast.filter(f=>ids.includes(f.id)).map(f=>f.label).join(' · ')+' treten ein';
+        if(ids.includes('pc'))return 'Combat begins';
+        return b.enter.length===1?b.enter[0].text:result.cast.filter(f=>ids.includes(f.id)).map(f=>f.label).join(' · ')+' enter';
     }
-    if(b.e.kind==='path' && !b.e.skillName)return (b.pose==='run'?'Sprint':'Schritt')+' · '+b.e.text;
+    if(b.e.kind==='path' && !b.e.skillName)return (b.pose==='run'?'Sprint':'Step')+' · '+b.e.text;
     return b.e.text;
 }
 
@@ -48,11 +48,11 @@ export function playSequence(overlay,api,result,arrange){
     root.dataset.battle=variant;
     const close=variant==='actor' && api.motion==='full' && result.cast.length===2;
     if(close)root.dataset.duel='true';
-    root.innerHTML=`<details><summary>Zugbilanz</summary><ol></ol></details>
+    root.innerHTML=`<details><summary>Turn summary</summary><ol></ol></details>
         <div class="ac-cinema"><div class="ac-controls">
           <span class="ac-round"></span><span class="ac-working"></span><span class="ac-queue"></span>
-          <select aria-label="Kampftempo" data-ac-speed><option value="1">1 ×</option><option value="2">2 ×</option><option value="3">3 ×</option></select>
-          <button type="button" data-ac-skip>Überspringen</button>
+          <select aria-label="Combat speed" data-ac-speed><option value="1">1 ×</option><option value="2">2 ×</option><option value="3">3 ×</option></select>
+          <button type="button" data-ac-skip>Skip</button>
         </div><div class="ac-report"><span role="status"></span><span class="ac-beats"></span></div></div>`;
     const details=root.querySelector('details'),head=root.querySelector('summary');
     const list=root.querySelector('ol'),report=root.querySelector('[role=status]');
@@ -93,7 +93,7 @@ export function playSequence(overlay,api,result,arrange){
         done=true;stop();cinema.remove();
         if(body)bridge(body,prior,api,660);
         const end=entries.find(e=>e.kind==='end');
-        head.textContent='Zugbilanz'+(end?' · '+end.text:'');
+        head.textContent='Turn summary'+(end?' · '+end.text:'');
         root.classList.add('ac-done');
         complete();
     }
@@ -120,7 +120,7 @@ export function playSequence(overlay,api,result,arrange){
         root.dataset.phase=b.e.kind;
         root.dataset.pose=b.pose;
         root.dataset.gesture=b.recipe.pose;
-        round.textContent=b.e.round!=null?'Runde '+b.e.round:b.e.kind==='end'?'Ergebnis':'Begegnung';
+        round.textContent=b.e.round!=null?'Round '+b.e.round:b.e.kind==='end'?'Result':'Encounter';
         report.textContent=caption(b,result);
         if(variant==='clear') {
             const names=score.slice(index).filter(u=>u.e.actor && !u.enter.length).map(u=>result.cast.find(f=>f.id===u.e.actor)?.label);
@@ -152,7 +152,7 @@ export function playSequence(overlay,api,result,arrange){
     }
     function advance(now) {
         try {tick(now);} catch(error) {
-            console.warn('[Avereth] Kampfanimation',error);
+            console.warn('[Avereth] Combat animation',error);
             finish();
         }
     }
@@ -167,7 +167,7 @@ export function playSequence(overlay,api,result,arrange){
         }
     } catch(error) {
         // Preserve the plain-text receipt on browsers missing a graphics feature.
-        console.warn('[Avereth] Kampfanimation',error);
+        console.warn('[Avereth] Combat animation',error);
         finish();
     }
     return cleanup;

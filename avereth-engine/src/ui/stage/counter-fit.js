@@ -11,7 +11,7 @@ export function fitting(state, content, line) {
     if (p?.kind !== 'gear') return null;
     const ref = sheet.equipment[p.slot];
     const current = typeof ref === 'string' ? content.items.get(ref) : ref;
-    const name = current?.name || 'Freier Platz';
+    const name = current?.name || 'Empty slot';
     if (rankRefusal(content, sheet.level, p)) return { name, blocked:true };
     const item = wornPiece(p, {id:'preview', name:line.what});
     const next = {...sheet, equipment:{...sheet.equipment, [p.slot]:item}};

@@ -28,7 +28,7 @@ export function card({ title, meta = '', body = '', actions = '', badges = [], c
 export function meter(kind, value, max, { label = kind.toUpperCase() } = {}) {
     const v = Math.max(0, Number(value) || 0), m = Math.max(1, Number(max) || 1);
     const pct = Math.max(0, Math.min(100, Math.round((v / m) * 100)));
-    return `<div class="av-meter av-meter-${esc(kind)}" role="meter" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="${m}" aria-valuenow="${v}" aria-valuetext="${esc(`${label} ${v} von ${m}`)}">`
+    return `<div class="av-meter av-meter-${esc(kind)}" role="meter" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="${m}" aria-valuenow="${v}" aria-valuetext="${esc(`${label} ${v} of ${m}`)}">`
         + `<span class="av-meter-label">${esc(label)}</span><span class="av-meter-track"><span class="av-meter-fill" style="width:${pct}%"></span></span>`
         + `<span class="av-meter-num">${v}<small>/${m}</small></span></div>`;
 }

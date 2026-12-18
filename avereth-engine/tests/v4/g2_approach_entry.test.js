@@ -25,7 +25,7 @@ const both = (target) => ({ id: 'p', kind: 'phase', steps: [{ kind: 'move', id: 
 test('G2: an animal of no threat out of reach: the HUD offers the step closer beside the attacks', () => {
     const { state, target } = lynx();
     const a = availableActions(state, content);
-    assert.equal(a.targets.find((t) => t.id === target).hostile, false, 'no foe before the fight (Außenstehend)');
+    assert.equal(a.targets.find((t) => t.id === target).hostile, false, 'no foe before the fight (Bystander)');
     assert.ok(a.actions.some((x) => x.key === 'skill:warrior.basic_attack'), 'the attack is offered');
     assert.ok(a.actions.some((x) => x.key === 'move:closer'), 'and the step that makes it possible');
     assert.equal(a.approach, true);
@@ -39,7 +39,7 @@ test('G2: an animal of no threat out of reach: the HUD offers the step closer be
 test('G2: the step and the strike from the HUD are booked by the engine, no model asked', async () => {
     const { chat, target } = lynx();
     const selection = both(target);
-    chat.push({ is_user: true, mes: 'I close in on the lynx and strike.', extra: { avereth_action_input: { v: 1, id: 'g2', revision: 1, mode: 'hud_roleplay', base_revision: actionPrefix(chat), selection, text: 'I close in on the lynx and strike.', label: 'Näher gehen → Basic Attack' } } });
+    chat.push({ is_user: true, mes: 'I close in on the lynx and strike.', extra: { avereth_action_input: { v: 1, id: 'g2', revision: 1, mode: 'hud_roleplay', base_revision: actionPrefix(chat), selection, text: 'I close in on the lynx and strike.', label: 'Move closer → Basic Attack' } } });
     await prepareGenerationAsync(chat, content, { settings: { planner: true }, llm: async () => { throw new Error('unexpected model request'); } });
     const r = rec(chat.at(-1));
     assert.equal(r.action_error, undefined, r.action_error);

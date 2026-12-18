@@ -458,9 +458,9 @@ export const isOutfit = (msg) => msg?.is_user && /^\s*#outfit\b[^#]*$/i.test(msg
 export function showOutfit(msg, content) {
     if (!isOutfit(msg)) return false;
     const r = rec(msg);
-    let text = 'Ausrüstung wechseln';
-    if (!activeMessage(msg)) text = '[AVERETH · Inactive revision / inaktiver Verlauf]\n\n' + text;
-    else if (msg.avereth_unplayed) text += ' · noch nicht ausgeführt';
+    let text = 'Change equipment';
+    if (!activeMessage(msg)) text = '[AVERETH · Inactive revision]\n\n' + text;
+    else if (msg.avereth_unplayed) text += ' · pending';
     else if (r?.command && r.input_hash === hash32(msg.mes))
         text = displayEsc(outfitSummary(messageEvents(msg), content));
     if (msg.extra?.display_text === text) return false;
@@ -537,7 +537,7 @@ function displaySystemPanel(panel, { tactical = false, playerFacing = false, boa
     if (!raw.length) return '';
     const combat = raw.some((line) => /COMBAT|Round|Range:|COMBAT TARGETS/.test(clean(line)));
     const shop = raw.filter(line => clean(line).startsWith('SHOP — '));
-    const history = shop.length ? '<details class="avereth-offer-history"><summary>Warenangebot (' + shop.length + ')</summary>'
+    const history = shop.length ? '<details class="avereth-offer-history"><summary>Goods offered (' + shop.length + ')</summary>'
         + shop.map(line => '<div>' + displayEsc(clean(line)) + '</div>').join('') + '</details>' : '';
     return `<div class="avereth-system-panel${combat ? ' avereth-system-combat' : ''}">${raw.filter(line=>!shop.includes(line)).map((line) => {
         const text = clean(line);

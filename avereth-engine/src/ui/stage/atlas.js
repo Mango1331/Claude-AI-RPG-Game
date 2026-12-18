@@ -3,7 +3,7 @@
 export function mountWorldBook(container,api) {
     const host=document.createElement('div');
     host.className='avs-world';
-    host.textContent='Atlas wird geöffnet …';
+    host.textContent='Opening atlas…';
     container.append(host);
     let closed=false,dispose;
     import('./world/view.js').then(async view=>{
@@ -14,7 +14,7 @@ export function mountWorldBook(container,api) {
         if(closed)return;
         console.warn('[Avereth] Atlas',error);
         const retry=document.createElement('button');
-        retry.textContent='Karte nicht verfügbar · Erneut öffnen';
+        retry.textContent='Map unavailable · Retry';
         retry.onclick=()=>api.open('atlas',api.placeId);
         container.replaceChildren(retry);
     });

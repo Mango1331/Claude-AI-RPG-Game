@@ -77,7 +77,7 @@ export function guardArea(list, { tell = null, now = () => performance.now() } =
         const ok = check({ detail: e.detail || 0, x: e.clientX, y: e.clientY, t: now(), key: controlKey(control), toggle: control.matches(TOGGLES) });
         if (ok) return;
         e.preventDefault(); e.stopImmediatePropagation();
-        if (tell && !control.matches(TOGGLES)) tell('Doppelklick: Der zweite Klick wurde nicht ausgeführt.');
+        if (tell && !control.matches(TOGGLES)) tell('Double click ignored.');
     };
     /** A further container of the area (the fight controls of the last fight message); one guard for the whole area. */
     function add(r) {

@@ -25,23 +25,23 @@ export function tacticAsk(state, content, { draft = false } = {}) {
     const name = (id) => knownHandle(state, content, id);
     const options = asked.flatMap((m) => m.options.map((o) => ({ value: [m.who, o.kind, o.target].filter(Boolean).join(' '), label: asked.length > 1 ? `${name(m.who)} · ${o.label}` : o.label, lead: m.lead })));
     // .280 (Fable §6.2): what protecting means, once, under the choice
-    const protect = options.some((o) => / protect /.test(` ${o.value} `)) ? ' „Person schützen“: greift an, wer diese Person trifft; fängt keine Angriffe ab.' : '';
+    const protect = options.some((o) => / protect /.test(` ${o.value} `)) ? ' Protect targets attackers but does not intercept blows.' : '';
     // .280 (FV2, ENT-306): with the tactical lead agreed, an instruction holds at once and costs him nothing of his turn
-    const leadNote = (who) => `Führung vereinbart: Die Anweisung gilt sofort und kostet keinen Zug${draft ? '; die gewählte Aktion bleibt und wird danach gesendet' : ''}. ${who} handelt in der eigenen Initiative.${protect}`;
-    const askNote = (who, each) => `Fragen ist Alarics Zug: Er wartet ab${draft ? ', die gewählte Aktion wird nicht ausgeführt' : ''}. Ob ${who} zustimmt, entscheidet ${each} selbst; es gilt erst die Antwort im Kampfbericht.${protect}`;
-    const askButton = draft ? 'Statt der Aktion fragen' : 'Fragen und Zug abwarten';
+    const leadNote = (who) => `Orders apply immediately without using a turn${draft ? ', your selected action follows' : ''}. ${who} acts in initiative order.${protect}`;
+    const askNote = (who, each) => `Asking takes your turn. Alaric waits${draft ? ', replacing your selected action' : ''}. ${who} can decline. Check the combat report for the response.${protect}`;
+    const askButton = draft ? 'Ask instead' : 'Ask and wait';
     const one = asked.length === 1 ? name(asked[0].who) : null;
     if (asked.every((m) => m.lead))
-        return { summary: one ? `Anweisung an ${one} …` : 'Anweisung …', options, lead: true, note: leadNote(one || 'Jede Person'), button: 'Anweisen' };
+        return { summary: one ? `Order for ${one} …` : 'Order…', options, lead: true, note: leadNote(one || 'Each person'), button: 'Order' };
     if (asked.every((m) => !m.lead))
-        return { summary: one ? `Taktik an ${one} …` : 'Taktik anfragen …', options, note: askNote(one || 'Gefährten', one || 'jede Person'), button: askButton };
+        return { summary: one ? `Tactics for ${one} …` : 'Request tactics…', options, note: askNote(one || 'Companions', one || 'each person'), button: askButton };
     // .281 (GPT-280-06): A within the lead, B without: an instruction to A holds at once and costs no turn, a request to B
     // stays his turn and B's own decision; the note and the button follow the chosen option
     for (const o of options) {
         const who = name(o.value.split(' ')[0]);
-        Object.assign(o, o.lead ? { note: leadNote(who), button: 'Anweisen' } : { note: askNote(who, who), button: askButton });
+        Object.assign(o, o.lead ? { note: leadNote(who), button: 'Order' } : { note: askNote(who, who), button: askButton });
     }
-    return { summary: 'Anweisung oder Taktik anfragen …', options, mixed: true, note: options[0].note, button: options[0].button };
+    return { summary: 'Order or request tactics…', options, mixed: true, note: options[0].note, button: options[0].button };
 }
 
 /**

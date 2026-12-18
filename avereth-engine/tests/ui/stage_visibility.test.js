@@ -162,9 +162,9 @@ test('Open payment cards hide a concealed seller while a Guild registration name
     const card = { kind:'payment', route:'free', turn:s.turn, at:s.scene.at, amount_gold:5, state:'needs_confirmation' };
     s.decisions = [{ ...card, id:'payment', seller:id }, { ...card, id:'registration', seller:'guild', route:'registration' }];
     const payees = () => paymentsModel(s, content).map(d => d.payee);
-    assert.deepEqual(payees(), ['Tess','Gilde']);
+    assert.deepEqual(payees(), ['Tess','Guild']);
     s.scene.concealed = [id];
-    assert.deepEqual(payees(), ['Gilde']);
+    assert.deepEqual(payees(), ['Guild']);
 });
 
 test('D6 · a public combat-only view keeps its labels, concealed or missing actors stay unnamed',()=>{

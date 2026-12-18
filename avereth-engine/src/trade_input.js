@@ -164,16 +164,16 @@ const describe = picks => picks.map(p => p.units + ' × ' + p.name + (p.feature 
 function basketDraft(s, content, party, rows, who) {
     const groups = new Map();
     for (const r of rows) {
-        if (!r || typeof r.offer !== 'string' || !r.offer) return fail('Angebot fehlt.');
+        if (!r || typeof r.offer !== 'string' || !r.offer) return fail('Missing offer.');
         if (!groups.has(r.offer)) groups.set(r.offer,[]);
         groups.get(r.offer).push({id:r.id,units:r.units});
     }
-    if (groups.size < 2) return fail('Einzelangebot auswählen.');
+    if (groups.size < 2) return fail('Select one offer.');
     const basket = [], issues = [];
     for (const [offer,positions] of groups) {
         const d = tradeDraft(s,content,{kind:'trade.accept',party,offer,rows:positions});
         if (!d.ok) return d;
-        if (!d.routine || d.selection.terms.some(t=>t.gold == null)) return fail('Sonderangebote bitte einzeln besprechen.');
+        if (!d.routine || d.selection.terms.some(t=>t.gold == null)) return fail('Discuss special offers separately.');
         if (d.issued) issues.push(d.issued);
         basket.push(d.selection);
     }
@@ -182,11 +182,11 @@ function basketDraft(s, content, party, rows, who) {
     const objects = terms.map(t=>t.object).filter(Boolean);
     const services = terms.map(t=>t.service).filter(Boolean);
     if (basket.some(p=>p.direction !== direction) || new Set(objects).size !== objects.length
-        || new Set(services).size !== services.length) return fail('Getrennt oder nur einmal handelbare Positionen.');
+        || new Set(services).size !== services.length) return fail('Some items must be traded separately or only once.');
     const total_gold = basket.reduce((sum,p)=>sum+p.total_gold,0);
     if (!Number.isSafeInteger(total_gold) || !Number.isSafeInteger(s.entities.pc.sheet.gold + (sale ? total_gold : -total_gold)))
-        return fail('Gesamtpreis zu groß.');
-    if (!sale && total_gold > s.entities.pc.sheet.gold) return fail('Gesamtpreis übersteigt dein Guthaben.');
+        return fail('Total too high.');
+    if (!sale && total_gold > s.entities.pc.sheet.gold) return fail('You cannot afford the total.');
     const selection = {kind:'trade.accept',party,at:s.scene.at,offer:null,
         rows:rows.map(({offer,id,units})=>({offer,id,units})),direction,total_gold,terms,basket};
     const label = (sale ? 'I sell ' : 'I buy ') + describe(terms) + (sale ? ' to ' : ' from ') + who + ' for ' + total_gold + ' gold in total.';
@@ -195,7 +195,7 @@ function basketDraft(s, content, party, rows, who) {
 
 /** Freeze the displayed terms. Running the same function on send reconstructs them from live IDs. */
 export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
-    if (!tradePartners(s).includes(party)) return fail('Die gewählte Person ist hier nicht verfügbar.');
+    if (!tradePartners(s).includes(party)) return fail('That person is unavailable here.');
     // Keep an established description when all of it is player-facing. No template, private role or true
     // name may fill an undisclosed part of the description in the visible request.
     const e = s.entities[party], role = truth(s, party, 'occupation')[0]?.o;
@@ -207,18 +207,18 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
     const quote = !live && kind === 'trade.accept' && typeof offer === 'string' && (offer.startsWith('offer.counter.') || offer.startsWith('offer.gear.'))
         ? counterOffers(s, content, party).find(o => o.id === offer) : null;
     const o = live || quote;
-    if (offer && !o) return fail('Dieses Angebot ist hier nicht mehr offen.');
+    if (offer && !o) return fail('This offer is no longer available here.');
     if (!Array.isArray(rows) || rows.some(p => !p || typeof p.id !== 'string' || !Number.isSafeInteger(p.units) || p.units < 1)
-        || new Set(rows.map(p => p.id)).size !== rows.length) return fail('Ungültige Position oder Menge.');
+        || new Set(rows.map(p => p.id)).size !== rows.length) return fail('Invalid item or quantity.');
     const positions = rows.map(({id,units}) => ({id,units}));
     const selection = {kind, party, at:s.scene.at, offer, rows:positions};
     if (kind === 'trade.ask') {
-        if (offer && rows.length) return fail('Gebot oder neue Inventarauswahl wählen.');
+        if (offer && rows.length) return fail('Select a bid or choose items from your inventory.');
         const stock = saleStock(s, content);
         const picks = [];
         for (const {id, units} of positions) {
             const object = stock.find(o => o.id === id);
-            if (!object || units > heldUnits(s,id)) return fail('Dieser Bestand ist nicht verfügbar.');
+            if (!object || units > heldUnits(s,id)) return fail('Stock unavailable.');
             picks.push({name:object.name,units});
         }
         let label = 'I ask ' + who + ' what wares and prices are available.';
@@ -233,11 +233,11 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
         const why = offerAvailability(s, o);
         if (why) return fail(why);
         const { lot, rows: open } = offerRows(s, o);
-        if (!lot && !open.length) return fail('Keine direkt wählbare Position: Gebühren, Arbeit für die Gegenseite und Angebote unter Bedingungen werden im Gespräch vereinbart. Schreib als normale Chatnachricht, was du davon nehmen willst.');
-        if (!lot && open.every(r => r.max <= 0)) return fail('Die angebotene Ware ist derzeit in keiner Menge verfügbar.');
-        return fail(o.bid ? 'Bei der Ware, die du verkaufen willst, eine Menge eintragen.' : 'Bei der gewünschten Ware eine Menge eintragen.');
+        if (!lot && !open.length) return fail('Discuss fees, work and conditional offers in chat. Write what you want to accept.');
+        if (!lot && open.every(r => r.max <= 0)) return fail('The offered goods are unavailable.');
+        return fail(o.bid ? 'Enter the quantity you want to sell.' : 'Enter the quantity you want to buy.');
     }
-    if (kind !== 'trade.accept' || !o || !positions.length) return fail('Zuerst Ware und Menge auswählen.');
+    if (kind !== 'trade.accept' || !o || !positions.length) return fail('Select an item and quantity first.');
     const why = offerAvailability(s, o) || tradeTermsWhy(o, positions.map(p => p.id));
     if (why) return fail(why);
     const picked = o.bid ? bidSale(s, o, null, positions) : pricePositions(o, positions);
@@ -246,29 +246,29 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
     const details = [];
     for (const p of positions) {
         const line = o.lines.find(l => l.id === p.id);
-        if (!selectableLine(o, line)) return fail('Gebühren, Arbeit für die Gegenseite und Angebote unter Bedingungen werden im Gespräch vereinbart.');
+        if (!selectableLine(o, line)) return fail('Discuss fees, work and conditional offers in chat.');
         // Handel Stufe 1.6: ein veraltetes Angebot im HUD (Doppelklick, offene Karte) bucht keine gesperrte Zeile
-        if (lineLocked(s, o, line)) return fail('Diese Ware wartet auf eine offene Entscheidung (Karte oder bedingter Handel).');
+        if (lineLocked(s, o, line)) return fail('This item has a pending payment or conditional trade.');
         if (o.bid ? !stock.some(item => item.id === line.object) : p.units > purchaseQuantityLimit(s,o,line))
-            return fail('Die ausgewählte Ware ist in dieser Menge nicht verfügbar.');
+            return fail('That quantity is unavailable.');
         const gold = o.bid ? (Number.isSafeInteger(line.price_gold) ? pricePositions(o,[p]).picks?.[0]?.gold ?? null : null)
             : picked.picks.find(x=>x.line.id === p.id).gold;
         const gear = line.profile || s.objects[line.object]?.profile;
         details.push({name:line.what, ...(gear?.gear_version && {piece:gear.piece_id,feature:gearFeature(gear)}), units:p.units, gold, object:line.object ?? null, ...(line.kind === 'service' ? {service:line.service} : {})});
     }
-    if (!Number.isSafeInteger(picked.gold) || picked.gold < 0) return fail('Kein verbindlicher Gesamtpreis.');
-    if (!o.bid && s.entities.pc.sheet.gold < picked.gold) return fail('Gesamtpreis ' + picked.gold + ' gold übersteigt dein Guthaben.');
+    if (!Number.isSafeInteger(picked.gold) || picked.gold < 0) return fail('No confirmed total.');
+    if (!o.bid && s.entities.pc.sheet.gold < picked.gold) return fail('Total ' + picked.gold + ' gold exceeds your balance.');
     selection.direction = o.bid ? 'sell' : 'buy';
     selection.total_gold = picked.gold;
     selection.terms = details;
     const label = (o.bid ? 'I sell ' : 'I buy ') + describe(details) + (o.bid ? ' to ' : ' from ') + who + ' for ' + picked.gold + ' gold in total.';
-    if (o.bid && !Number.isSafeInteger(s.entities.pc.sheet.gold + picked.gold)) return fail('Gesamtpreis zu groß.');
+    if (o.bid && !Number.isSafeInteger(s.entities.pc.sheet.gold + picked.gold)) return fail('Total too high.');
     if (!ordinaryOffer(s, content, o)) return {ok:true, selection, label};
     if (!o.bid && details.some(d=>d.service)) {
         const services = details.filter(d=>d.service);
         if (services.some(d=>d.units !== 1) || new Set(services.map(d=>d.service)).size !== services.length
             || paidAgainWhy(s,o,picked.picks) || claimAgainWhy(s,o,picked.picks))
-            return fail('Leistung doppelt oder schon bezahlt. Bitte einzeln prüfen.');
+            return fail('Duplicate or paid service. Check each item separately.');
     }
     if (!quote) return {ok:true, selection, label, routine:true};
     // A projected bid covers exactly the confirmed basket. Nothing else stays open.

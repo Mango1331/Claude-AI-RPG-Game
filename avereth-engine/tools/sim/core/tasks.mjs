@@ -14,6 +14,8 @@ export const TASKS = {
   'travel.journey': './travel/tasks.mjs#journeyTask',
   'econ.career': './econ/tasks.mjs#careerTask',
   'econ.fast': './econ/tasks.mjs#fastTask',
+  'progression.build': './progression/tasks.mjs#buildTask',
+  'progression.ward': './progression/tasks.mjs#wardTask',
 };
 
 const loaded = new Map();

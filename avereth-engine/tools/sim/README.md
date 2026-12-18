@@ -16,7 +16,7 @@ Bericht, Etappenstand und Bedienung auf `main`: `recherche/AVERETH_ADVENTURE_SIM
 | `tactics/` | Kampf: Aufbau, Kern- und Spielzugpfad, Policies L0–L2, Gegnerverhalten, `fight(situation)`, Kreuzprobe, Export `avereth-econ-combat-v1` | neu nach Tactical-Fachplan; Vorlagen `experiment/tactical-simulation-lab` `c1cfa4ab` und Simulator V2 (.277) |
 | `travel/` | Reise: Atlasrouten, Profile, PULSE-Spur; dazu die Bindung an den gemeinsamen Zustand | übernommen von `experiment/travel-simulation-lab` `6ebfb4ec` |
 | `econ/` | Wirtschaft: Produktadapter, Markt, Strategien, Effektbepreisung, Schnellmodus mit vorläufigen Kampfbändern, Gegenproben G1–G7 | übernommen von `experiment/economy-simulation-lab` `3bb2f4cf` |
-| `progression/` | XP, Level, Rang, Attributverteilung, Klassenevolution, Fähigkeiten | neu; Klassenforschung `experiment/class-skill-development` `33f9180a` als fachliche Vorlage |
+| `progression/` | Entwicklung zwischen den Kämpfen (Punkte, Angebote, Antworten), Klassenevolution, Ausrüstungseffekte, Build-Vergleich, Ward-Probe | neu; Klassenforschung `experiment/class-skill-development` `33f9180a` als fachliche Vorlage |
 | `adventure/` | Gemeinsamer Abenteuerablauf: Auftrag, Einkauf, Reise, Kampf, Erholung, Belohnung, Aufstieg | neu |
 | `combat.mjs`, `balance/` | bestehender Kampf-Harness (10B) und Balance-Matrix, unverändert; Doku in [COMBAT_HARNESS.md](COMBAT_HARNESS.md) | A0 |
 
@@ -36,6 +36,9 @@ node tools/sim/cli.mjs run tools/sim/configs/e2_fight_baseline.json --workers au
 node tools/sim/cli.mjs run tools/sim/configs/e3_journeys.json --workers auto     # Reisen auf dem Zustand
 node tools/sim/cli.mjs run tools/sim/configs/e4_career.json --workers auto       # Wirtschaftslaufbahnen auf dem Zustand
 node tools/sim/cli.mjs run tools/sim/configs/e4_fast.json --workers auto         # Schnellmodus (statistischer Kampf)
+node tools/sim/cli.mjs run tools/sim/configs/e5_builds.json --workers auto       # Build-Vergleich bei gleichem Budget
+node tools/sim/cli.mjs run tools/sim/configs/e5_ward.json --workers auto         # Ward gegen Angriff (Klassen-Fachplan §1)
+node tools/sim/cli.mjs run tools/sim/configs/e5_career.json --workers auto       # Laufbahnen mit Entwicklung
 node tools/sim/cli.mjs run <config.json> --workers auto       # Worker-Threads
 node tools/sim/cli.mjs test                                    # alle Werkzeugtests (tools/sim/**/*.test.mjs)
 ```
@@ -144,14 +147,50 @@ Wirtschaftslabors auf dem Zustand des Abenteurers ([econ/career.mjs](econ/career
 | Auftrag | `contractReward`, `coinMove`, `awardXp` mit `splitPool`, Anteile der Gefährten über `settleQuest` | Auftragsbrett aus der Familientabelle `work_board` auf der Gebietsgefahr (`work-board`, WIRT-GPT-04); Orte: Umland der Stadt und Nachbarumländer nach Reisezeit; Gegner am Ort aus der Reisetabelle `DANGER.wild` (`site-foes`) |
 | Reise, Kampf | `journey()` mit PULSE, `fight()` auf dem Spielzugpfad | – |
 | Tod | – | `reload` (ENT-470): Journal zurück auf den Stand vor dem Auftrag, verlorene Eingaben und Minuten zählen; `end`: Laufbahn endet (WIRT-GPT-02) |
-| Aufstieg | `assignStat` über `spendPoints` | Gewichte des Builds |
+| Aufstieg | nach jedem Auftrag `develop()` (siehe Progression): Punkte über `assignStat`, Entwicklungsangebote und Antworten über die Engine-Handler | Build: Punkteschlüssel, Klassenrichtung, Annahme oder Ablehnung |
 
 Eingaben sind eine Laborzählung: Entscheidungen im Kampf, Handel, Reiseabschnitte und Halte, Rast, Arbeit am Ort,
 Rücksprung, dazu je Auftrag der Eingabenaufwand aus den Aufnahmen (`activities.guild_quest.overhead_inputs`,
 `inputs-overhead`). Fallschlüssel von `econ.career`: `cls`, `level`, `potions`, `stats`, `strategy`,
 `strategy_overrides`, `profile` (sonst das der Strategie), `companions` (sonst die Zahl der Strategie), `home`,
-`death_policy`, `max_jobs`, `stop_level`, `max_minutes`, `market` (`plain` oder `master`: Meister als Fachhändler, dann
+`death_policy`, `max_jobs`, `stop_level`, `max_minutes`, `build` (siehe Progression), `market` (`plain` oder `master`: Meister als Fachhändler, dann
 bietet der Tresen der Stadt sein besseres Stück des nächsten Rangs an). `econ.fast` ruft `econ/sim/lab.mjs` auf
 (`strategy`, `cls`, `variant_market` V0–V6, `max_inputs`, `stop_level`, `death_policy`); seine Zeilen tragen
 `status_detail: 'fast'`. Auftragsanfertigung, Auktion, Reisehändler und Regionalbörsen gibt es nur dort, weil das
 Produkt sie nicht hat.
+
+### Progression (`progression/`)
+
+Zwischen den Kämpfen entwickelt sich der Abenteurer mit den Schritten der Engine ([progression/develop.mjs](progression/develop.mjs)).
+XP, Level und PP buchen Kampf (`combat.js`) und Auftrag (`awardXp`) dort, wo sie entstehen.
+
+| Schritt | Engine | Labor |
+|---|---|---|
+| Punkte | `assignStat` über `spendPoints` | Gewichte des Builds (`balanced`, `offensive`, `defensive`, `favored` oder eigene) |
+| Angebote | die Kette aus `runtime.js withGrowth`: `developmentFeats`, `deedEvidence`, `passiveDrafts`/`offerPassives`, `skillEvidence`, `skillDrafts`/`offerSkills`, `classDrafts`/`offerClass` | ohne Forge-Aufruf: Es gelten die deterministischen Ersatznamen der Engine |
+| Antworten | Handler `development.accept` / `development.decline` (`previewOnCopy`) | Build-Politik: Klassenrichtung; Passive und Fähigkeiten annehmen oder ablehnen |
+| Ausrüstungseffekte | `profile.effects` eines Stücks, gelesen von `passives.js` | `<slot>Effect` in der Ausrüstungsangabe setzt einen Effekt aus dem Pool des Contents; `gearGold` bepreist mit `priceOf` |
+
+Klassenrichtung: Die E-Linien unterscheiden sich nach Klasse und nach dem, was er getan hat. `own` ist die erste
+nicht-defensive Linie in der Reihenfolge der Engine, `defense` die Verteidigung; jede andere Richtung gilt genau, sonst
+die eigene Linie ([core/character.mjs](core/character.mjs) `classOption`). Die Zeile hält fest, was angeboten und was
+genommen wurde.
+
+Aufgaben ([progression/tasks.mjs](progression/tasks.mjs)):
+- `progression.build`: Build-Vergleich bei gleichem Budget. Gleiches Level gibt jedem Build dieselben Punkte; ab Level 15
+  die Klassenevolution in seiner Richtung. Ausrüstung als Satz (`rank: 'auto'` = Rang des Levels), Gold nach `priceOf`.
+  Ein Kampf über das gemeinsame Gateway, gepaart über `build` und `gear` (`pair_ignore`), McNemar gegen die Referenz
+  (`reference: {build, gear}` in der Konfiguration). Der Bericht prüft das Punktebudget je Lage.
+- `progression.ward`: Klassen-Fachplan §1. Ward zuerst gegen den direkten Angriff zuerst, gleicher Start und Seed, die
+  Gegner handeln vor seiner ersten Wahl. Getrennt berichtet: sichtbar (vor und im Kampf), bezahlbar, gewählt, abgelehnt,
+  Ersatz, ausgeführt, absorbiert, HP an der nächsten eigenen Entscheidung und am Ende. `then: 'attack'` ist die
+  Wolfsprobe der Klassenforschung (danach immer der Angriff auf den ersten lebenden Gegner), `then: 'profile'` lässt
+  das Profil entscheiden, etwa einen Rückzug.
+- `econ.career` mit `build`: Laufbahnen, die sich entwickeln (`developments`, `class` in der Zeile).
+
+Fallschlüssel `progression.build`: `cls`, `level`, `kit`, `potions`, `profile`, `build`, `gear`, dazu die Lageschlüssel
+von `tactics.fight`. `progression.ward`: `cls`, `level`, `kit`, `stats`, `potions`, `profile`, `count`, `foe`, `gap`,
+`band`, `first`, `then`, `ward`, `attack`.
+
+Nicht abgebildet: Passive brauchen Belege außerhalb des Kampfes (gewürfelte Proben, `state.deeds`), die das Labor nicht
+erzeugt; Lernziele mit Lehrer, Buch oder Stein (`finalizeGrowth`) ebenso.

@@ -1,0 +1,34 @@
+{
+  "_note": "Etappe 5 · careers that develop: after each contract his points by the build, the developments the engine offers at a safe turn (feats, deeds, Passives, Skills, the class evolution from level 15) and his answers through the engine's handlers (progression/develop.mjs). Strategy vorsichtig, from level 1 at Glassmere, 20 contracts or level 29, reload. Builds: balanced (own line), defensive (defense points and direction), balanced/defense (the direction alone).",
+  "task": "econ.career",
+  "reps": 8,
+  "pair_ignore": [
+    "build"
+  ],
+  "defaults": {
+    "level": 1,
+    "potions": {
+      "hp": 1
+    },
+    "max_jobs": 20,
+    "stop_level": 29,
+    "death_policy": "reload",
+    "strategy": "vorsichtig"
+  },
+  "grid": {
+    "cls": [
+      "warrior",
+      "mage",
+      "rogue"
+    ],
+    "build": [
+      "balanced",
+      "defensive",
+      {
+        "name": "balanced/defense",
+        "stats": "balanced",
+        "direction": "defense"
+      }
+    ]
+  }
+}

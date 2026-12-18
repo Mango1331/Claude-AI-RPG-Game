@@ -5,7 +5,8 @@
 //                marked status_detail 'fast'; never mixed into a state result
 // Case keys (career): cls, level (1), potions ({hp: 1}), stats, strategy (economy lab name), profile (default: the
 // strategy's), companions (default: the strategy's count, classes warrior, mage), home (loc.glassmere), death_policy
-// ('reload'|'end'), max_jobs (20), stop_level (29), max_minutes, market ('plain'|'master': master specialists, lab). Fast: cls, strategy, variant (V0_ist), max_inputs (600),
+// ('reload'|'end'), max_jobs (20), stop_level (29), max_minutes, market ('plain'|'master': master specialists, lab),
+// build (progression/develop.mjs BUILDS name or object: stats, class direction, Passives/Skills accept|decline). Fast: cls, strategy, variant (V0_ist), max_inputs (600),
 // stop_level (29), death_policy, mode (combat mode of the fast model).
 import { createAdventurer } from '../core/adventurer.mjs';
 import { resolveProfile } from '../core/profiles.mjs';
@@ -14,6 +15,7 @@ import { placeAt } from '../travel/journey.mjs';
 import { STRATEGIES } from './sim/strategies.mjs';
 import { econModel } from './model.mjs';
 import { career } from './career.mjs';
+import { buildOf } from '../progression/develop.mjs';
 
 const COMPANION_CLASSES = ['warrior', 'mage', 'rogue'];
 const strategyOf = (cs) => {
@@ -32,12 +34,13 @@ export const careerTask = {
     const profile = resolveProfile(cs.profile || S.profile || 'natürlich', cs.profile_overrides || {});
     const n = cs.companions ?? S.companions ?? 0;
     const companions = Array.isArray(n) ? n : Array.from({ length: n }, (_, i) => ({ cls: COMPANION_CLASSES[i % 3] }));
-    const adv = createAdventurer(c, { cls: cs.cls, level: cs.level ?? 1, stats: cs.stats || 'balanced', potions: cs.potions ?? { hp: 1 }, companions }, { seed, profile });
+    const build = buildOf(cs.build || { stats: cs.stats || 'balanced' });
+    const adv = createAdventurer(c, { cls: cs.cls, level: cs.level ?? 1, stats: build.stats, potions: cs.potions ?? { hp: 1 }, companions }, { seed, profile });
     const home = cs.home || 'loc.glassmere';
     placeAt(adv, home);
     const gold0 = adv.pc.gold;
     const r = career(adv, model, { strategy: S, home, deathPolicy: cs.death_policy || 'reload', maxJobs: cs.max_jobs ?? 20, stopLevel: cs.stop_level ?? 29,
-      maxMinutes: cs.max_minutes ?? null, stats: cs.stats || 'balanced', danger: cs.danger || {}, market: { master: cs.market === 'master' } });
+      maxMinutes: cs.max_minutes ?? null, stats: build.stats, build, danger: cs.danger || {}, market: { master: cs.market === 'master' } });
     const spend = -sum(r.gold_by, (k, v) => v < 0 && k !== 'share_out');
     const gear = -(r.gold_by.gear || 0);
     return {
@@ -50,12 +53,14 @@ export const careerTask = {
       first_gear_level: r.first_gear?.level ?? null, first_gear_input: r.first_gear?.input ?? null, purchases: r.purchases, targets: r.targets, open_target: r.open_target,
       unmet: r.unmet, lodging: r.lodging, refused: r.refused.length, refusals: r.refused.slice(0, 5), worn_later: r.worn_later, level_at: r.level_at, gear: r.gear, potions_left: r.potions_left,
       job_log: r.jobs.map((j) => ({ fam: j.fam, level: j.level, ring: j.ring, outcome: j.outcome, pay: j.pay ?? 0, fights: j.fights.map((f) => `${f.where}:${f.outcome}`).join(','), pc_level: j.pc_level ?? null })),
+      build: typeof cs.build === 'object' ? cs.build.name || 'custom' : cs.build || (cs.stats && typeof cs.stats === 'string' ? cs.stats : 'balanced'),
+      class: r.class, developments: r.developments,
       assumptions: r.assumptions, status_detail: cs.market === 'master' ? 'lab' : 'state',
     };
   },
   summarize(rows) {
     const ok = rows.filter((r) => r.status === 'ok'), by = {};
-    for (const r of ok) (by[`${r.variant}|${r.market}|${r.strategy}|${r.cls}|party ${r.party}|${r.death_policy}`] ||= []).push(r);
+    for (const r of ok) (by[`${r.variant}|${r.market}|${r.strategy}|${r.cls}|party ${r.party}|${r.death_policy}${r.build && r.build !== 'balanced' ? `|${r.build}` : ''}`] ||= []).push(r);
     const cells = Object.entries(by).map(([cell, rr]) => {
       const n = rr.length, inputs = rr.reduce((k, r) => k + r.inputs, 0);
       const byCause = {};

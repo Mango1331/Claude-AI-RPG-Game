@@ -1,0 +1,18 @@
+{
+  "_note": "Etappe 5 · build comparison at the same budget: per level every build spends the same free points (assignStat by its weights), from level 15 its class evolution in its direction (engine offer, acceptClass). Gear: the same fine set of his rank, plain or with the armour effect Ferryman's Due (the engine prices both alike). One fight on the play path, foes open. balanced/defense and balanced/precision: balanced points with the defense or (rogue) precision evolution, the direction alone (at level 5 both equal balanced; precision is the rogue's Keen Rogue, for warrior and mage their own line as in balanced). Paired over build and gear on the same seed; reference balanced/fine.",
+  "task": "progression.build",
+  "reps": 24,
+  "pair_ignore": ["build", "gear"],
+  "reference": { "build": "balanced", "gear": "fine" },
+  "defaults": { "potions": { "hp": 1 }, "opening": "foe", "kit": "single" },
+  "grid": {
+    "cls": ["warrior", "mage", "rogue"],
+    "level": [5, 15],
+    "build": ["balanced", "offensive", "defensive", "favored", { "name": "balanced/defense", "stats": "balanced", "direction": "defense" }, { "name": "balanced/precision", "stats": "balanced", "direction": "precision" }],
+    "gear": [
+      { "label": "fine", "weapon": "fine", "armor": "fine", "rank": "auto" },
+      { "label": "fine+ferryman", "weapon": "fine", "armor": "fine", "armorEffect": "ferryman_v1", "rank": "auto" }
+    ]
+  },
+  "cases": [ { "foe": "goblin", "count": 3, "gap": 0 }, { "foe": "boar", "count": 2, "gap": 0 } ]
+}

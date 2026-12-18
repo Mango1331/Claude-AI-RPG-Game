@@ -12,7 +12,7 @@ import { awardXp, assignStat } from '../../../src/progression.js';
 import { deriveCharacter, rankOf } from '../../../src/derived.js';
 import { applyWorld } from '../../../src/v4/world.js';
 import { classDrafts, offerClass, acceptClass } from '../../../src/v4/class_growth.js';
-import { itemProfile, rankRefusal } from '../../../src/v4/items.js';
+import { itemProfile, rankRefusal, priceOf } from '../../../src/v4/items.js';
 import { startClasses } from '../../../src/content.js';
 import { Dice } from '../../../src/rng.js';
 import { seedOf } from './rng.mjs';
@@ -67,7 +67,8 @@ export function gearPiece(c, { base, quality = 'fine', rank = 'F' }, level) {
 }
 const defaultBase = (cls, slot, spec) => (slot === 'weapon' ? (spec.bow ? 'bow' : cls === 'mage' ? 'staff' : cls === 'rogue' ? 'dagger' : 'longsword')
   : slot === 'armor' ? (spec.armorBase || (cls === 'warrior' ? 'heavy armor' : 'robes')) : 'shield');
-/** Equip gear on a sheet: 'starter' keeps the class kit; {weapon, armor, offhand: quality|'none', rank, bow} as the balance matrix. */
+/** Equip gear on a sheet: 'starter' keeps the class kit; {weapon, armor, offhand: quality|'none', rank, bow} as the balance matrix;
+ * <slot>Effect: an effect id of the content's pool on that piece (synthetic setup, priced by gearGold). */
 export function equip(c, sh, gear = 'starter') {
   if (!gear || gear === 'starter') return;
   const spec = typeof gear === 'string' ? (gear === 'mixed' ? { weapon: 'superior', armor: 'fine' } : { weapon: gear, armor: gear }) : gear;
@@ -75,9 +76,30 @@ export function equip(c, sh, gear = 'starter') {
     const q = spec[slot];
     if (!q || q === 'starter') continue;
     if (q === 'none') { delete sh.equipment[slot]; continue; }
-    sh.equipment[slot] = gearPiece(c, { base: spec[slot + 'Base'] || defaultBase(sh.class, slot, spec), quality: q, rank: spec[slot + 'Rank'] || spec.rank || 'F' }, sh.level);
+    const piece = gearPiece(c, { base: spec[slot + 'Base'] || defaultBase(sh.class, slot, spec), quality: q, rank: spec[slot + 'Rank'] || spec.rank || 'F' }, sh.level);
+    // an equipment effect of the content's pool (gear.json equipment_effects), as a minted piece carries it (profile.effects)
+    const fx = spec[slot + 'Effect'];
+    if (fx) {
+      const def = c.equipment.definitions.get(fx);
+      if (!def) throw Error(`no equipment effect ${fx}`);
+      if (!c.equipment.pools.get(piece.base)?.includes(fx)) throw Error(`effect ${fx} does not exist on ${piece.base}`);
+      piece.profile = { ...piece, gear_version: c.gear.equipment_effects.version, effects: [structuredClone(def)] };
+    }
+    sh.equipment[slot] = piece;
   }
   if (spec.bow) sh.inventory.standard_arrow = spec.arrows ?? 20;
+}
+
+/** The engine price (priceOf, effects included) of the gear a spec sets up, per slot and in total. */
+export function gearGold(c, sh) {
+  const out = {};
+  for (const slot of ['weapon', 'armor', 'offhand']) {
+    const p = sh.equipment?.[slot];
+    if (!p || typeof p === 'string') { out[slot] = 0; continue; }
+    out[slot] = priceOf(c, { ...p, effects: p.profile?.effects || [] });
+  }
+  out.total = Object.values(out).reduce((a, b) => a + b, 0);
+  return out;
 }
 
 /** Potions and tonics as objects held by `who` (the domain event every acquisition books). */
@@ -95,6 +117,17 @@ export function potionEvents(c, who, { hp = 0, mp = 0, sta = 0 } = {}, level = 1
  * evolution: {quality:'normal'|'rare', direction}, gear, prof, potions: {hp, mp, sta}, companions: [{cls, level, gear}]}.
  * Returns {state, setup} – setup lists what was synthetic.
  */
+/** The class evolution option of a direction. The E directions differ by class and by what he did (a fresh warrior
+ * offense/defense, mage arcane/defense, rogue mobility/defense/precision; in a career the engine also offers e.g. the
+ * mage an 'offense' line, Iron Mage): 'own' = the class's own line, the first option the engine ranks that is not
+ * 'defense'; any other direction exactly, else (not 'defense') the own line. The row records what was taken. */
+export function classOption(options, direction = 'own') {
+  const o = options || [];
+  const own = () => o.find((x) => x.direction !== 'defense') || null;
+  if (direction === 'own') return own();
+  return o.find((x) => x.direction === direction) || (direction !== 'defense' ? own() : null);
+}
+
 export function createCharacter(c, spec, seed) {
   const { cls, level = 1, kit = 'aoe', stats = 'balanced', evolution = null, gear = 'starter', prof = null, potions = null } = spec;
   if (!startClassIds(c).includes(cls)) throw Error(`start class ${cls}? (${startClassIds(c).join(', ')})`);
@@ -114,7 +147,7 @@ export function createCharacter(c, spec, seed) {
     if (level < 15) throw Error('class evolution needs rank E');
     if (evolution.quality === 'rare') { book(s, [{ t: 'career.recorded', d: { source: 'sim:synthetic', feats: [{ key: 'sim:giant', kind: 'giant', context: 'sim:synthetic', facts: { gap: 5 } }] } }]); setup.push('rare evolution by a synthetic feat'); }
     book(s, offerClass(s, c, classDrafts(s, c)).events);
-    const option = s.decisions.find((d) => d.kind === 'class')?.options.find((o) => o.direction === (evolution.direction || 'offense'));
+    const option = classOption(s.decisions.find((d) => d.kind === 'class')?.options, evolution.direction || 'own');
     if (!option) throw Error(`class direction ${evolution.direction} not offered`);
     const r = acceptClass(s, c, option.id); if (r.refuse) throw Error(r.refuse); book(s, r.events);
   }

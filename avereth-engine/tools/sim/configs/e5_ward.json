@@ -1,0 +1,9 @@
+{
+  "_note": "Etappe 5 · Klassen-Fachplan §1: Arcane Ward first against Flame Lance first, same start and seed, the wolves act before his first choice. Control: the class research's wolf probe (mage L4, points equally on INT, WIL, AGI, normal L4 wolves at ENGAGED, then always the Lance on the first living foe). Second case: after the first choice his profile decides (vorsichtig: a retreat is allowed).",
+  "task": "progression.ward",
+  "reps": 32,
+  "pair_ignore": ["first"],
+  "defaults": { "cls": "mage", "level": 4, "kit": "single", "stats": { "INT": 1, "WIL": 1, "AGI": 1 }, "foe": "wolf", "band": "ENGAGED", "opening": "foe" },
+  "grid": { "first": ["ward", "attack"], "count": [1, 2, 3] },
+  "cases": [ { "then": "attack", "profile": "natürlich" }, { "then": "profile", "profile": "vorsichtig" } ]
+}

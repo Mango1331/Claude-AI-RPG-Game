@@ -10,7 +10,7 @@
 //             splitPool and awardXp, the companions' shares by the product's settleQuest (ordinary workers)
 //   death     policy 'reload' (ENT-470): the journal returns to the snapshot before the job; the job's inputs plus
 //             the reload overhead are lost, nothing of it stays booked; 'end': the career ends (WIRT-GPT-02)
-//   level     free points spent by the build's weights (character.mjs spendPoints) – Etappe 5 extends this
+//   level     after each contract: points by the build, the engine's development offers and his answers (progression/develop.mjs)
 // Inputs (the economy's time unit) are a lab count: decisions in fights, trades, journey stretches and halts, rests,
 // site work, reload overhead, plus per contract the recordings' inputs around it (talk, notice, report: the economy
 // lab's activities.guild_quest.overhead_inputs). Every result lists its lab assumptions.
@@ -23,7 +23,7 @@ import { deriveCharacter } from '../../../src/derived.js';
 import { following } from '../../../src/party.js';
 import { travelPlan } from '../../../src/v4/routes.js';
 import { rankRefusal } from '../../../src/v4/items.js';
-import { spendPoints, weightsOf } from '../core/character.mjs';
+import { develop, buildOf } from '../progression/develop.mjs';
 import { journey, know, DANGER } from '../travel/journey.mjs';
 import { fight } from '../tactics/fight.mjs';
 import { enterMarket, leaveMarket, buyRestore, shelfPrice, gearOnOffer, hudTrade, equipObject, sellTo, lodge } from './shop.mjs';
@@ -262,16 +262,21 @@ function job(adv, model, offer, home, opts) {
  * opts: {strategy (economy lab entry), home, deathPolicy 'reload'|'end', maxJobs, stopLevel, maxMinutes, maxReloads,
  * stats (build weights), danger (journey danger opts)}. The caller sets him up at home (placeAt).
  */
-export function career(adv, model, { strategy: S, home, deathPolicy = 'reload', maxJobs = 30, stopLevel = null, maxMinutes = null, maxReloads = 20, stats = 'balanced', danger = {}, market = {} } = {}) {
+export function career(adv, model, { strategy: S, home, deathPolicy = 'reload', maxJobs = 30, stopLevel = null, maxMinutes = null, maxReloads = 20, stats = 'balanced', build = null, danger = {}, market = {} } = {}) {
   if (adv.s.scene.at !== home) throw Error(`career: he starts at home (${home}), not at ${adv.s.scene.at}`);
   const minute0 = adv.minute, rings = sitesOf(adv, home);
   if (!rings.some((x) => x.length)) throw Error(`career: no work site around ${home}`);
   const run = { area: Math.max(1, adv.pc.level - 1), jobs: [], purchases: [], sales: [], targets: [], target: null, refused: [], unmet: {}, lodging: 0, worn_later: [],
-    deaths: 0, reloads: 0, lost_inputs: 0, first_gear: null, min_gold: adv.pc.gold, level_at: {}, ended: null,
+    developments: [], deaths: 0, reloads: 0, lost_inputs: 0, first_gear: null, min_gold: adv.pc.gold, level_at: {}, ended: null,
     assumptions: new Set(['lab-market', 'lab-lodging', 'town-walk', 'work-board', 'site-foes', 'inputs-count', 'inputs-overhead', 'le-proxy', ...(market.master ? ['lab-market-master'] : [])]) };
+  // after each contract (a safe turn): his points by the build, the developments the engine offers and his answers
+  // (progression/develop.mjs: the product's withGrowth chain, fallback names, no Forge call)
+  const B = buildOf(build || { stats });
+  let since = adv.journal.raw.length;
   const levelUp = () => {
-    const copy = structuredClone(adv.s), ev = spendPoints(copy, adv.c, weightsOf(adv.c, adv.pc.class, stats));
-    if (ev.length) adv.journal.adopt(copy, ev, { module: 'progression', cause: 'points' });
+    const d = develop(adv, B, Math.min(since, adv.journal.raw.length));
+    since = adv.journal.raw.length;
+    for (const x of d.chosen) run.developments.push({ ...x, job: run.jobs.length });
     if (!run.level_at[adv.pc.level]) run.level_at[adv.pc.level] = { input: inputsOf(adv), minute: adv.minute - minute0 };
   };
   for (let j = 0; j < maxJobs; j++) {
@@ -307,7 +312,7 @@ export function career(adv, model, { strategy: S, home, deathPolicy = 'reload', 
     minutes: adv.minute - minute0, inputs: inputsOf(adv), inputs_by: Object.fromEntries(INPUTS.map((k) => [k, adv.counters[`inputs.${k}`] || 0])),
     gold_by: t.gold, xp_by: t.xp, minutes_by: t.minutes, lost_minutes: t.lostMinutes, lost_inputs: run.lost_inputs,
     jobs: run.jobs, deaths: run.deaths, reloads: run.reloads, purchases: run.purchases, sales: run.sales, targets: run.targets, open_target: run.target,
-    first_gear: run.first_gear, worn_later: run.worn_later, unmet: run.unmet, lodging: run.lodging, refused: run.refused, level_at: run.level_at,
+    first_gear: run.first_gear, worn_later: run.worn_later, developments: run.developments, class: adv.pc.evolution ? { id: adv.pc.evolution.id, name: adv.pc.evolution.name, direction: adv.pc.evolution.direction } : null, unmet: run.unmet, lodging: run.lodging, refused: run.refused, level_at: run.level_at,
     gear: Object.fromEntries(Object.entries(adv.pc.equipment || {}).map(([k, v]) => [k, typeof v === 'string' ? v : v?.name || v?.object || v?.id])),
     potions_left: hpPotions(adv), assumptions: [...run.assumptions],
   };

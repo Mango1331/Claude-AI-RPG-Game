@@ -15,6 +15,7 @@ export class Journal {
   constructor(state) {
     this.s = state;
     this.entries = [];
+    this.raw = []; // the booked events themselves, parallel to entries (readers that need the event, e.g. developmentFeats)
     this.reverted = [];
     this.refs = new Set();
   }
@@ -66,6 +67,7 @@ export class Journal {
 
   #record(e, module, cause, ref, shadow = null) {
     const d = e.d || {};
+    this.raw.push(e);
     const row = { n: this.entries.length, module, cause, t: e.t, minute: shadow ? shadow.minute : this.s.clock.minute };
     if (ref) row.ref = ref;
     if (e.t === 'coin.changed') Object.assign(row, { id: d.id, gold: d.delta ?? null, why: d.why });
@@ -81,6 +83,7 @@ export class Journal {
   /** Rewind to a snapshot; what was booked after it is kept as reverted (with why), never counted as booked. */
   restore(snap, why) {
     const gone = this.entries.splice(snap.n);
+    this.raw.splice(snap.n);
     for (const r of gone) this.reverted.push({ ...r, reverted: why });
     this.s = structuredClone(snap.state);
     this.refs = new Set(snap.refs);

@@ -1,0 +1,87 @@
+// Progression on the shared state (Etappe 5): what happens to him between fights, by the engine's own steps.
+//   points      free attribute points spent by the build's weights (progression.js assignStat via spendPoints)
+//   offers      the developments a safe turn offers, in the product's order (runtime.js withGrowth): career feats of
+//               the turn's skill evolutions (developmentFeats), deed evidence, Passive drafts and offers, Skill evidence,
+//               drafts and offers, the class evolution drafts and offer (from level 15). The Forge's names are an LLM
+//               call in the product; without it the engine's own deterministic fallback names stand (no model call)
+//   choose      his answer through the engine's handlers (development.accept / passive.decline …, previewOnCopy), by a
+//               build policy: class direction, Passives and Skills accept or decline
+// PP, proficiency and skill evolution happen inside fights (combat.js developmentEvents), XP and levels with awardXp:
+// both are booked where they occur. Nothing here computes a value of its own.
+import { deedEvidence, passiveDrafts, offerPassives } from '../../../src/v4/passive_growth.js';
+import { skillEvidence, skillDrafts, offerSkills } from '../../../src/v4/skill_growth.js';
+import { classDrafts, offerClass } from '../../../src/v4/class_growth.js';
+import { developmentFeats } from '../../../src/v4/feats.js';
+import { after } from '../../../src/v4/growth.js';
+import { previewOnCopy } from '../../../src/v4/commands.js';
+import { spendPoints, weightsOf, classOption } from '../core/character.mjs';
+
+/** Build policies (lab): the class direction at E ('own' = the class's own line, see character.mjs classOption),
+ * and whether he takes the Passives and Skills he is offered. */
+export const BUILDS = Object.freeze({
+  balanced: { stats: 'balanced', direction: 'own', passives: 'accept', skills: 'accept' },
+  offensive: { stats: 'offensive', direction: 'own', passives: 'accept', skills: 'accept' },
+  defensive: { stats: 'defensive', direction: 'defense', passives: 'accept', skills: 'accept' },
+  favored: { stats: 'favored', direction: 'own', passives: 'accept', skills: 'accept' },
+});
+export const buildOf = (b) => (typeof b === 'object' && b ? { ...BUILDS.balanced, ...b } : BUILDS[b || 'balanced'] || (() => { throw Error(`unknown build ${b}`); })());
+
+/** Spend his free points by the build's weights (booked through the journal). */
+export function spend(adv, build) {
+  const copy = structuredClone(adv.s), ev = spendPoints(copy, adv.c, weightsOf(adv.c, adv.pc.class, buildOf(build).stats));
+  if (ev.length) adv.journal.adopt(copy, ev, { module: 'progression', cause: 'points' });
+  return ev.length;
+}
+
+/** The offers of a safe turn (see header); `since` = the journal index of the turn's first event. Returns the offers. */
+export function offers(adv, since = 0) {
+  const c = adv.c, s0 = adv.s;
+  if (s0.encounter || (s0.pending_combat || []).length) return [];
+  const turn = adv.journal.raw.slice(since);
+  const ev = [], out = [];
+  const step = (s, events) => { ev.push(...events); return events.length ? after(s, events) : s; };
+  let s = step(s0, developmentFeats(s0, c, turn));
+  s = step(s, deedEvidence(s, c));
+  const pd = passiveDrafts(s, c);
+  if (pd.length) { const o = offerPassives(s, c, pd); out.push(...o.offers.map((x) => ({ kind: 'passive', ...x }))); s = step(s, o.events); }
+  s = step(s, skillEvidence(s, c));
+  const sd = skillDrafts(s, c);
+  if (sd.length) { const o = offerSkills(s, c, sd); out.push(...o.offers.map((x) => ({ kind: 'skill', ...x }))); s = step(s, o.events); }
+  const cd = classDrafts(s, c);
+  if (cd.length) { const o = offerClass(s, c, cd); out.push(...o.offers.map((x) => ({ kind: 'class', ...x }))); s = step(s, o.events); }
+  if (ev.length) adv.journal.book(ev, { module: 'progression', cause: 'development' });
+  return out;
+}
+
+const handler = (adv, command) => {
+  const r = previewOnCopy(structuredClone(adv.s), adv.c, command);
+  if (r.status === 'resolved' && r.events.length) adv.journal.book(r.events, { module: 'progression', cause: 'development' });
+  return r;
+};
+
+/** His answers to the open developments (engine handlers), by the build policy. Returns what he chose. */
+export function choose(adv, build) {
+  const B = buildOf(build), out = [];
+  for (const d of (adv.s.decisions || []).filter((x) => !x.closed && ['class', 'passive', 'skill'].includes(x.kind) && x.state !== 'closed')) {
+    if (d.kind === 'class') {
+      const opt = classOption(d.options, B.direction) || d.options?.[0];
+      if (!opt) continue;
+      const r = handler(adv, { type: 'development.accept', offer: opt.id });
+      out.push({ kind: 'class', offer: opt.id, direction: opt.direction, name: opt.name, wanted: B.direction, options: (d.options || []).map((o) => `${o.direction}:${o.name}${o.quality && o.quality !== 'normal' ? `(${o.quality})` : ''}`),
+        level: adv.pc.level, status: r.status, ...(r.status !== 'resolved' ? { reason: r.line } : {}) });
+      continue;
+    }
+    const want = d.kind === 'passive' ? B.passives : B.skills;
+    const r = handler(adv, { type: want === 'decline' ? 'development.decline' : 'development.accept', offer: d.id });
+    out.push({ kind: d.kind, offer: d.id, name: d.name || d.what || null, answer: want, level: adv.pc.level, status: r.status, ...(r.status !== 'resolved' ? { reason: String(r.line).slice(0, 200) } : {}) });
+  }
+  return out;
+}
+
+/** Between fights: points, the safe turn's offers and his answers. `since`: journal index where the turn began. */
+export function develop(adv, build, since = 0) {
+  const points = spend(adv, build);
+  const offered = offers(adv, since);
+  const chosen = choose(adv, build);
+  return { points, offered: offered.map((o) => ({ kind: o.kind, key: o.key || null, name: o.name || null })), chosen };
+}

@@ -1,5 +1,7 @@
 # Testarchitektur 2.0 · Produktstand .304
 
+**Nachtrag vom 18.12.2026** · [Referenzabnahme .310](05_REFERENZ_310.md). Die beiden offenen Fälle aus §7 sind geklärt. Release und isolierte ST-Kampagne sind ohne Ausnahmen grün. Der folgende Bericht dokumentiert .304.
+
 **17.12.2026 · Auf A0 integriert: `experiment/211-openrouter-helper-single-runner` @ `15c56899` (.304, §7).** Entwickelt
 auf [`experiment/testarchitecture-2`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/testarchitecture-2),
 Bericht zum Stand `b8eb426b`. Kein Produktcode geändert (`src`, `content`, `lorebook`, `presets`, `regex`, `schemas`,

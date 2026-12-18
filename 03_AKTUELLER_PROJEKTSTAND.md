@@ -4,7 +4,9 @@
 
 ## Stand 18.12.2026
 
-**A0 .309 · [Ausrüstung I + II](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/11_UMSETZUNG_309.md) · [`5aa71dff9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/5aa71dff9e4195503dcd6957732559197592dde0)**. F/E mit 14 Varianten, einmaliger zusätzlicher Fundchance von 20 %, zwei garantierten Einzelstücken, Vergleich und Inspektion (ENT-516). Release 1.051/1.053 mit den beiden registrierten Altfällen. Isolierte ST-Abnahme 78/79. Der Nutzer akzeptierte den Horde-Hostfehler für diesen Commit als Ausnahme. Erweiterungsordner ersetzen und neu laden. Keine neuen Modellverträge.
+**A0 .310 · [Referenzabnahme](recherche/AVERETH_TESTARCHITEKTUR_2/05_REFERENZ_310.md) · [`0c52c0c0`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0c52c0c032078b13340b2e66095c244022a2b3fb)**. Release 1.055/1.055, isolierte ST-Kampagne 80/80. Keine Testausnahmen. Scarp Hold und Gildenweg berücksichtigen die tatsächlichen Reisezeiten. Das isolierte Profil startet mit dem lokalen Mock. Spielregeln und Verträge wie in .309.
+
+**.309 · [Ausrüstung I + II](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/11_UMSETZUNG_309.md) · [`5aa71dff9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/5aa71dff9e4195503dcd6957732559197592dde0)**. F/E mit 14 Varianten, einmaliger zusätzlicher Fundchance von 20 %, zwei garantierten Einzelstücken, Vergleich und Inspektion (ENT-516). Release 1.051/1.053 mit den beiden registrierten Altfällen. Isolierte ST-Abnahme 78/79. Der Nutzer akzeptierte den Horde-Hostfehler für diesen Commit als Ausnahme. Erweiterungsordner ersetzen und neu laden. Keine neuen Modellverträge.
 
 **.308 · [Nachtfalter](recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md) · [`0d9f8acf7`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0d9f8acf704e925ebb512d81a40371b5e28e6461)**. Nach positiver GPT-Gegenreview und persönlicher Sichtung ist `31e058153` integriert (ENT-515). Atlas, Schauglas, Reise, englische NPC-Bestätigungen zu gebuchten Aktionen und sieben Magieraktionen mit eigenem Nachhall sind übernommen. Weitere spektakuläre Zauberanimationen werden im Zuge der Rangerweiterungen entwickelt.
 
@@ -28,8 +30,8 @@ Release nach Testarchitektur 2.0 bestanden mit 1.041/1.043, ausschließlich die 
 | Zweck | Stand |
 |---|---|
 | Dokumentation und Originale | `main`. Produktcode liegt nur auf Branches. |
-| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .309 `5aa71dff9` |
-| Aktive Verträge | Engine `4.3.0-c.6.6.309` (`CONTRACT_SINCE` .305) · Planner `plan-c2.0-book` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.3-atlas` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
+| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .310 `0c52c0c0` |
+| Aktive Verträge | Engine `4.3.0-c.6.6.310` (`CONTRACT_SINCE` .305) · Planner `plan-c2.0-book` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.3-atlas` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
 | Experimentreferenzen (nicht mergen) | Nachtfalter `31e058153` (in .308) · Rendering `aee56611a` (in .307) · Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `68210881` (Plan, Labor `0d3af7fb`) · Kontext `c1a49aee` |
 
 Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekannt.

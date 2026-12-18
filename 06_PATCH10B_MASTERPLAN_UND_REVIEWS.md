@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 18.12.2026 · A0 .310 ohne Testausnahmen | [Scarp Hold, Gildenweg und isolierter ST-Start](recherche/AVERETH_TESTARCHITEKTUR_2/05_REFERENZ_310.md) |
 | 18.12.2026 · Ausrüstung I + II auf A0 .309 · 14 F/E-Varianten und zwei Fundanker (ENT-516) | [Umsetzung, Abnahme und Gegenreviewauftrag](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/11_UMSETZUNG_309.md) |
 | 18.12.2026 · Nachtfalter .308 auf A0 · Atlas, Reise, englische NPC-Bestätigungen und Zaubernachhall (ENT-510–515) | [Nutzerauswahl und Prüfungen](recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md) · [Sichtung](recherche/AVERETH_CREATIVE_PLAYGROUND/integration/Sichtung.html) |
 | 17.12.2026 · .307 auf A0 · Renderingarchitektur und User35 (ENT-509) | [Integration und Abnahme](recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md) · [GPT-Gegenreview](recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/GPT_GEGENREVIEW.md) · [Sichtung](recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/Sichtung.html) |

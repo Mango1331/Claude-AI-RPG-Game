@@ -105,17 +105,38 @@ try{
     const marker=await p.locator('.ap-arrow').getAttribute('transform');
     await wait(140);assert.equal(await p.locator('.ap-arrow').getAttribute('transform'),marker);
     await ui('Magie');
-    for(const [scene,style] of [[0,'fire'],[0,'shadow'],[1,''],[2,''],[3,'']]){
-        await p.locator('[aria-label=Fähigkeit]').selectOption(String(scene));
-        await p.locator('[aria-label=Stil]').selectOption(style);
-        const range=p.locator('[type=range]');
-        for(const t of ['320','450','620','190']){
-            await range.fill(t);
-            if(t==='450'&&style==='fire')await shot('feuer');
-            if(t==='620'&&scene===1)await shot('welle');
+    const ability=p.locator('[aria-label=Fähigkeit]');
+    const range=p.locator('[aria-label="Moment der Aktion"]');
+    const ink=()=>p.locator('.ac-effects').evaluate(canvas=>{
+        const tile=document.createElement('canvas');
+        tile.width=200;tile.height=96;
+        const ctx=tile.getContext('2d',{willReadFrequently:true});
+        ctx.drawImage(canvas,0,0,tile.width,tile.height);
+        return new Uint32Array(ctx.getImageData(0,0,200,96).data.buffer).some(n=>(n>>>24)>20);
+    });
+    const scenes=['feuer','funke','knoten','welle','schild','linse','blink','absorption','heilung','eis'];
+    assert.equal(await ability.locator('option').count(),scenes.length);
+    for(const [i,name] of scenes.entries()){
+        await ability.selectOption(String(i));
+        const values=[];
+        const hp=p.locator('.ac-heads[data-team=pc] .ac-health');
+        for(const phase of ['Aufbau','Ausführung','Wirkung','Nachhall']){
+            await ui(phase);values.push(Number(await range.inputValue()));
+            if(name==='heilung')assert.match(await hp.innerText(),values.length>2?/80 \/ 80/:/66 \/ 80/);
+            if(name==='absorption')assert.match(await hp.innerText(),/80 \/ 80/);
+            if(phase==='Nachhall'){
+                assert.ok(await ink(),name+' without residual light');
+                await shot(name);
+            }
+            if(name==='feuer'&&phase==='Ausführung')await shot('lanze');
         }
-        await ui('Weiter');await wait(150);
+        assert.ok(values.every((n,i)=>n>(values[i-1]||0)),name);
+        await range.fill('190');
+        if(name==='heilung')assert.match(await hp.innerText(),/66 \/ 80/);
+        await ui('Weiter');await wait(160);
+        assert.ok(+await range.inputValue()>190);
     }
+    await ui('Zeitlupe');assert.equal(await p.getByText('Zeitlupe',{exact:true}).getAttribute('aria-pressed'),'true');
     await ui('Gespräche');await bubble.waitFor();
     for(const n of ['Gilde','Brett','Annahme','Abgabe','Kauf','Verkauf','Dienstleistung']){
         const texts=new Set();
@@ -130,5 +151,5 @@ try{
     await ui('Atlas IV');await p.waitForSelector('.ap-window');await wait(450);
     assert.deepEqual(requests,[]);
     assert.deepEqual(issues,[]);
-    console.log('HTML OK · Nachbar, Adresse, vier Ebenen, 3 Abschnitte, Halt, 5 Zaubervarianten, 7 Buchungen mit je 3 Sätzen, null HTTP-Anfragen');
+    console.log('HTML OK · Nachbar, Adresse, vier Ebenen, 3 Abschnitte, Halt, 10 Kampfszenen mit vier Phasen, 7 Buchungen mit je 3 Sätzen, null HTTP-Anfragen');
 }finally{await b.close();server.close()}

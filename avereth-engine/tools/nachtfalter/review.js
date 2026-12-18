@@ -8,7 +8,6 @@ import {battleScore} from '../../src/ui/stage/combat-timeline.js';
 import {createScene} from '../../src/ui/stage/combat-scene.js';
 import {playbackOptions} from '../../src/ui/stage/scene-model.js';
 import {phaseAt} from '../../src/ui/stage/combat-recipes.js';
-import {composeParts,illuminate} from '../../src/ui/stage/combat-parts.js';
 
 const $=id=>document.getElementById(id);
 const {study}=window;
@@ -126,34 +125,39 @@ function talk(){
 }
 
 function battle(){
-    const scene=menu([['Flammenlanze · F',0],['Arkanwelle · F',1],['Grundangriff · F',2],['Eisbogen · Testrezept',3]],'Fähigkeit');
-    const decor=menu([['Originalrezept',''],['Feuervogel · Studie','fire'],['Eklipse · Studie','shadow'],['Prismen · Studie','ice']],'Stil');
-    const echo=menu([['Nachhall · Auto',''],['Blüten','petals'],['Kristalle','prisms'],['Keiner','off']],'Nachhall');
-    let seek,toggle;
+    const scene=menu(study.encounters.map((entry,i)=>[entry.name,i]),'Fähigkeit');
+    let seek,toggle,steps,speed=1;
     const play=button('Pause',()=>toggle());
+    for(const [i,label] of ['Aufbau','Ausführung','Wirkung','Nachhall'].entries())button(label,()=>seek(steps[i]));
+    const slow=button('Zeitlupe',()=>{
+        speed=speed===1?.36:1;
+        slow.setAttribute('aria-pressed',String(speed!==1));
+    });
+    slow.setAttribute('aria-pressed','false');
     const slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=1000;
-    slider.setAttribute('aria-label','Moment der Aktion');slider.oninput=()=>seek(+slider.value/1000);
+    slider.setAttribute('aria-label','Moment der Aktion');slider.oninput=()=>seek(+slider.value/1000*steps[4]);
     $('controls').append(slider);
     function start(){
         const root=mount('<div id="avs-motion" class="ac-playing"><div class="avs-combat ac-results" data-battle="actor"><div class="ac-cinema"><div class="ac-report"></div></div></div></div>','forest');
         const cinema=root.querySelector('.ac-cinema'),el=root.querySelector('.avs-combat');
-        const example=study.encounters[scene.value],score=battleScore(example),beat=score[0];
+        const example=study.encounters[scene.value],score=battleScore(example),beat=score.at(-1);
         const {contact,duration,recipe}=beat;
-        if(decor.value){
-            recipe.element=decor.value;
-            illuminate(recipe.parts,recipe.element,1.21);
-            if(recipe.parts.core!=='off')recipe.parts=composeParts(recipe.parts,{trail:{ice:'frost',shadow:'smoke',fire:'flame'}[decor.value],core:decor.value==='ice'?'shard':recipe.parts.core});
-        }
-        if(echo.value)recipe.parts=composeParts(recipe.parts,{echo:echo.value});
+        steps=[recipe.windup*.78,recipe.windup+(contact-recipe.windup)*.74,contact+92,
+            contact+example.tail,duration-1];
         el.dataset.duel=String(beat.hits.length===1);el.dataset.pose=beat.pose;el.dataset.phase=beat.e.kind;
         root.querySelector('.ac-report').textContent=beat.e.text;
-        note((decor.value||echo.value?'Stilprobe auf demselben Beleg. ':'Bühnenrezept. ')+
-            (recipe.area?'Eine Front für die Gruppe. ':'')+'Ziele und Kontakt bleiben gleich. Mit dem Regler einzelne Momente betrachten.');
+        note(example.caption+' Die Phasentasten halten das Bild an.');
         let stage,frame,last,elapsed=-1,playing=true;
         function draw(ms){
             if(!stage||ms<elapsed){
                 stage?.remove();elapsed=-1;
                 stage=createScene(cinema,playbackOptions({motion:'full',pace:1,battle:'actor'}),example,score,'actor');
+                // When viewing absorption, first apply the recorded ward
+                // so that resource costs and its surviving glint are visible.
+                for(const prior of score.slice(0,-1)){
+                    stage.begin(prior,-prior.duration);
+                    stage.draw(prior,prior.duration,0);
+                }
                 stage.begin(beat,0);
             }
             for(const step of [contact,contact+430])if(elapsed<step&&ms>step)stage.draw(beat,step,step);
@@ -162,7 +166,7 @@ function battle(){
             slider.value=Math.round(ms/duration*1000);
         }
         function tick(now){
-            const ms=elapsed+(last==null?0:Math.min(96,now-last));last=now;
+            const ms=elapsed+(last==null?0:Math.min(96,now-last)*speed);last=now;
             draw(ms>=duration?0:ms);
             frame=stageClock.request(tick);
         }
@@ -172,11 +176,11 @@ function battle(){
             if(playing)frame=stageClock.request(tick);
         }
         toggle=()=>{playing=!playing;update()};
-        seek=f=>{playing=false;update();draw(f*(duration-1))};
+        seek=ms=>{playing=false;update();draw(ms)};
         draw(0);update();
         stop=()=>{stageClock.cancel(frame);stage?.remove()};
     }
-    scene.onchange=decor.onchange=echo.onchange=start;
+    scene.onchange=start;
     start();
 }
 const chapters=[['Atlas IV',atlas],['Reise',journey],['Magie',battle],['Gespräche',talk]];

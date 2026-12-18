@@ -90,3 +90,47 @@ Die kumulativen privaten Originale aus Fortsetzung 03 wurden über die zugehöri
 Empfohlene Nutzerentscheidungen: frühe Ordinary beibehalten, Rare/Legendary nicht künstlich garantieren; Trank als Nebenaktion grundsätzlich behalten, pauschalen doppelten Preis vorläufig als Abstimmungsparameter behandeln; E-Zugang, vier Werkstattmuster und echte Lernwege übernehmen wollen, nicht als Pflichtkauf; keine Mage-Pauschalabsenkung, festen Weltstufen treu bleiben. Für den Krieger vor allem Storm Step + Heavy Slash im Einzelziel und als Alternative Cleave für Gruppen; keine stillschweigende Grundauswahl. Ein persönlicher Test soll F-Tempo, erste Passive, tatsächliche Taktikwahl, Vorrat und später E-Entwicklung erfassen, nicht nur den Sieg. D/C behutsam vorbereiten, nicht freigeben.
 
 Keine Produktänderung, kein Merge, keine Änderung der Regeln, keine Providerkosten durch diesen Review.
+
+
+## 6. Nachtrag – Vergleich Claude I–III und Codex Frontier (Arbeitsqualität, Simulationstiefe und Zeit)
+
+**Fazit:** Codex hat für den ausdrücklich kreativen Folgeauftrag mindestens gleichwertige, hinsichtlich konkreter Spielmechaniken und experimenteller Produktnähe sogar bessere Ergebnisse geliefert. Das ist kein Beweis, dass Codex generell das bessere Forschungsmodell ist. Claude war in der Breite der Ursachenforschung, kontrollierten Einzelhebel und statistischen Abdeckung deutlich tiefer. Codex hat diese bereits erarbeiteten Grundlagen gezielt genutzt statt sie zu wiederholen, und dadurch wesentlich effizienter aus Hypothesen tatsächlich spielbare Entwürfe gemacht. Die wesentlich kleinere Simulationsmatrix erklärt einen großen Teil der beobachteten kürzeren Zeit.
+
+### Messbarer Vergleich
+
+Direkt ausgewertet wurden die archivierten `perf.json` (Claude) und `perf.json.gz` (Codex) auf den festgehaltenen Labor- und Archivcommits. Gezählt sind die in den **erhaltenen Runnerprotokollen** angegebenen Jobs (Einzelkampf, Kette oder Karriere, nicht jeweils ein identischer Aufwand und nicht unabhängige Stichproben). Die Summe der je Reihe angegebenen Millisekunden ist **summierte Runner-Walltime**, keine gemessene End-to-End-Zeit der Modellsitzung, keine CPU-Zeit, keine Tokenzahl und keine Abrechnung. Überlappende Reihen, frühere nicht archivierte Fehlversuche, Export, Codeentwicklung, Review, Testausführung und Modelllaufzeit sind nicht als äquivalente Zeit enthalten.
+
+| Stand | Archivierte Serien | Runner-Jobs | Summierte Runnerlaufzeit |
+|---|---:|---:|---:|
+| Claude Balancing I | 13 | 100.104 | 5,28 min |
+| Claude Balancing II, Hauptserien | 12 | 156.396 | 15,49 min |
+| Claude Balancing II, Kontrollserien nach Review | 9 | 90.576 | 8,03 min |
+| Claude Balancing III | 25 | 605.082 | 91,18 min |
+| Claude I–III einschließlich II-Kontrollen | 59 | 952.158 | 119,98 min |
+| Codex Frontier, vier Entwicklungsrunden plus Holdout | 17 | 8.422 | 9,32 min |
+
+Quellen: [I](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/9762b0ab85832183b5e9858ae88ba5c685b2045e/avereth-engine/tools/sim/results/balancing1), [II](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/9762b0ab85832183b5e9858ae88ba5c685b2045e/avereth-engine/tools/sim/results/balancing2), [III](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/9762b0ab85832183b5e9858ae88ba5c685b2045e/avereth-engine/tools/sim/results/balancing3), [Frontier](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/ab82dc8c45b7c3ad0217397b4af10c9e6ce1e88a/avereth-engine/tools/sim/results/fe). Die gerundeten Umfangsangaben der älteren Forschungsberichte können von den archivierten Runnerjobs abweichen; einzelne Sonderversuche außerhalb des Runners oder überschriebenen Erstläufe sind hier bewusst nicht hinzugerechnet. Plausibilitätskontrolle: III 551.910 Einzelkämpfe + 31.860 Ketten + 21.312 Karrieren = 605.082; Frontier 7.452 + 324 + 646 = 8.422.
+
+Allein Claude III hat somit rund **72-mal so viele archivierte Runnerjobs** und knapp **9,8-mal so viel summierte Runnerzeit** wie Codex Frontier. Besonders große Claude-Reihen: 161.280 Hinterhaltsfälle, 77.760 Kritfälle; Karriere-Reihen 6.912 (c1), 5.760 (c2), 4.608 (c3). Die Codex-Karrieren reichen dafür bis L29 und enthalten echte Erwerbs- und Zahlungswege; ein Job ist nicht mit einem synthetischen Einzelkampf auf vorgegebener Stufe gleichzusetzen. Der Umfang allein misst nicht Erkenntnisgewinn.
+
+### Wo Claude stärker war
+
+- **Grundlagen und kausale Isolation.** Claude hat Gruppenstärke, Ganzzahlschwellen, Reichweite, Banditensignaturen, Kritstapelung, Trank- und Schutzökonomie, Attribut- und Levelhebel systematisch über deutlich mehr Szenarien und Varianten getrennt. Das liefert die robuste Ursache-Wirkungs-Grundlage für spätere Designs.
+- **Messbreite.** In III häufig 20–30 Wiederholungen pro Kampfzelle, Karriere-Reihen 32–96 je Konfigurationszelle. Codex in Entwicklung oft 5–6 Karrieren pro Klasse/Arm, im finalen V_path 8, in V_styles 4 pro Klasse/Profil/Arm; V_fight mit 28 ist je Einzelzelle durchaus vergleichbar, umfasst aber nur acht Begegnungsfälle pro Klasse und fünf Regelarme. Die seltenen Passive, Todes-/Fluchtrisiken, spezifische E-Builds und Dungeonoptionen haben dadurch deutlich schwächere allgemeine statistische Absicherung als in großen Claude-Matrizen. Auch dort sind gepaarte Varianten keine zusätzlichen unabhängigen Personen.
+- **Grenzfälle und Variantenmatrix.** Die 324 Codex-Ketten betreffen den Zwischenentwurf Craft, der finale Holdout ist keine breite Dungeon-Matrix. Claude untersuchte 31.860 Ketten im III. Teil. Frontier muss noch nicht in jeder Lage besser sein. Geringe Unterschiede sind kein Anlass für scheinpräzise Spielbalance.
+
+### Wo Codex stärker war
+
+- **Mechaniktiefe und reale Erreichbarkeit.** Statt eines Labor-Klassenfilters für Krit oder Anti-Magie erwirbt die Figur tatsächlich eine passende Fähigkeit, Passive oder Waffe, bezahlt sie, setzt sie ein und erleidet ihre Opportunitätskosten. Vorhandene Produktmechaniken und geschützte Buchungen bleiben der gemeinsame Pfad.
+- **Kreative Entwurfsarbeit.** Sturmangriff, magisch skalierender physischer Angriff, Mehrfachschlag, 24 verschiedene Passivmotive inklusive E-Disziplin und Ausweichangebot am gemeinsamen Limit, Werkstattmuster und zwei ortsfeste Reviere. Deutlich konkreterer Fortschritt in Richtung eines spielbaren RPG als ein weiteres großes Parameter-Screening.
+- **Arbeitsweise.** Vier bewusst begrenzte Iterationen; erfolglose Hebel wurden verworfen (Ogerreichweite), neue Beobachtungen lösten nächste Runden aus (zu viele Rare → Erwerbsbedingungen, MATK-Limit → Forked Light, fehlendes E-Gegnerangebot → feste Reviere). Getrennter Holdout mit neuen Seeds, ohne anschließendes Tuning. User36-Originale wurden gezielt zum konkreten Fang und zur Passivenentscheidung verwendet statt historische Vollinventur.
+- **Technische Produktnähe.** Claude III hatte gezielte Laborprüfungen, keine Release- oder Hostabnahme; Codex meldet zusätzlich 1.088/1.088 Releaseprüfungen (Paket deaktiviert), 80/80 isolierte aktive Hostprüfungen und gezielte Rot/Grün-Nachweise. Das ist für einen tatsächlich implementierten Experimentkandidaten angemessen, kein pauschaler Vergleich der Codequalität zweier unterschiedlicher Auftragsarten. GPT-FE-04/-07 bleiben offen.
+
+### Konsequenz für die nächsten Aufträge und Modellwahl
+
+Die Geschwindigkeit ist **nicht** allein dem Modell zuzuschreiben. Neben der wesentlich kleineren Matrix profitiert Codex von drei bereits vorhandenen Grundlagenrunden, dem gemeinsam aufgebauten Simulator und der klaren Auftragsschranke (vier Entwicklungsiterationen + eine Validierung). Die großen Claude-Simulationen waren zum Aufzeigen unerwarteter Ursachen und für Grenzwerte sinnvoll; sie nochmals vollständig zu wiederholen wäre hier ineffizient gewesen. Codex hat bei geringerem Stichprobenumfang jedoch keine gleichwertige allgemeine statistische Sicherheit erzeugt. Deshalb übernehmen wir die kreative Richtung und nicht jede Zahl als endgültige Balance.
+
+**Wichtig zur Modellkonfiguration:** Im [Abschlussbericht](README.md) steht ausdrücklich, dass der Wechsel zum gewünschten Astra 6.3 Ultra in dieser Sitzung nicht möglich war und der Auftrag mit dem verfügbaren Codex-Modell bearbeitet wurde. Der tatsächlich aktive Modellname/Denktiefe sowie der Verbrauch des Wochenbudgets sind aus diesen Repositorydaten nicht belastbar. Keine Schlussfolgerung „Ultra war schneller und günstiger“ oder Versprechen eines bestimmten Kontingentverbrauchs. Falls die Oberfläche tatsächlich Ultra anzeigte, muss dies von Codex' dokumentiertem Selbstbericht getrennt betrachtet werden.
+
+Empfohlener künftiger Workflow: Für stark unbekannte Ursachen zuerst gezielte tiefgehende Grundlagenanalyse (Claude oder Codex, begrenzte Breite). Für kreative Mechaniken und Produktumsetzung bevorzugt Codex mit kleiner Vorselektion und ausdrücklich vorher festgelegter Holdout-Grenze. Große Matrizen nur bei einer konkreten Entscheidung, bei seltenen Folgen oder wenn Ergebnisse von wenigen Seeds/Begegnungen getragen werden. Regelmäßig günstiger eingestellte Denktiefe für klar definierte Umsetzung und gezielte Tests; höchste Denktiefe nur für wirklich offene, komplexe Architektur-/Designentscheidungen, nicht für jeden Patch. Keine zusätzlichen Provideraufrufe und keine automatische Mehrfachreview-Kaskade. Der jetzige Korrekturauftrag braucht weder einen neuen Ultra-Gesamtauftrag noch eine weitere Balancing-Grundlagenforschung.
+

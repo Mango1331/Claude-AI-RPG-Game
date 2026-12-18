@@ -1,0 +1,12 @@
+{
+  "_note": "Etappe 4 · death policy on the shared state: reload (ENT-470) against end (permanent death), same seeds (pair_ignore death_policy). 'riskant' is the draufgaenger strategy with work well above his level, a wider board (board_spread 8) and no potions (strategy_overrides), to make deaths frequent enough to see.",
+  "task": "econ.career",
+  "reps": 12,
+  "pair_ignore": ["death_policy"],
+  "defaults": { "level": 1, "potions": { "hp": 1 }, "max_jobs": 12, "stop_level": 29 },
+  "grid": { "death_policy": ["reload", "end"], "cls": ["warrior", "mage"] },
+  "cases": [
+    { "id": "draufgaenger", "strategy": "draufgaenger" },
+    { "id": "riskant", "strategy": "draufgaenger", "strategy_overrides": { "work_offset": [6, 7, 8], "board_spread": 8, "potion_stock": 0 } }
+  ]
+}

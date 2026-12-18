@@ -34,6 +34,8 @@ node tools/sim/cli.mjs run tools/sim/configs/e1_character.json --out sim-out/e1
 node tools/sim/cli.mjs run tools/sim/configs/e2_crosscheck.json --workers auto   # Kreuzprobe Kern- gegen Spielzugpfad
 node tools/sim/cli.mjs run tools/sim/configs/e2_fight_baseline.json --workers auto
 node tools/sim/cli.mjs run tools/sim/configs/e3_journeys.json --workers auto     # Reisen auf dem Zustand
+node tools/sim/cli.mjs run tools/sim/configs/e4_career.json --workers auto       # Wirtschaftslaufbahnen auf dem Zustand
+node tools/sim/cli.mjs run tools/sim/configs/e4_fast.json --workers auto         # Schnellmodus (statistischer Kampf)
 node tools/sim/cli.mjs run <config.json> --workers auto       # Worker-Threads
 node tools/sim/cli.mjs test                                    # alle Werkzeugtests (tools/sim/**/*.test.mjs)
 ```
@@ -127,3 +129,29 @@ Fallschlüssel von `travel.journey`: der Abenteurer, `profile`, `from` (Startort
 Varianten `mode`, `animals`, `agi`, `base_kph`; `danger_level`, `danger_offset`, `danger_behaviour`; `deadline`
 (Minuten ab Start), `obstacle_minutes`. Jedes Ergebnis nennt seine Laborannahmen (`assumptions`).
 
+
+### Wirtschaft (`econ/`)
+
+`career(abenteurer, model, {strategy, home, deathPolicy, maxJobs, stopLevel, market})` spielt eine Strategie des
+Wirtschaftslabors auf dem Zustand des Abenteurers ([econ/career.mjs](econ/career.mjs)); Handel über
+[econ/shop.mjs](econ/shop.mjs). Der bisherige Wirtschaftssimulator (`econ/sim/`) bleibt als **Schnellmodus**.
+
+| Schritt | Engine (Produktweg) | Labor |
+|---|---|---|
+| Kauf, Verkauf | HUD-Handelsweg: `counterOffers` → `tradeDraft` → `boundTradeCommand` → Handler `offer.accept` (`bookPurchase`, `acceptBid`/`bookSale`) auf einer Kopie, seine Ereignisse ins Journal | Laborplatz am Atlas-Markt der Stadt mit je einem Händler für smith, armor, arcane, herbs, loot und einer Wirtin (`lab-market`); Fußweg in der Stadt `town-walk` |
+| Anlegen | `previewOutfit` (HUD-Ausrüstungsplan); Rangsperre `rankRefusal` | Auswahl nach dem LE-Proxy des Wirtschaftslabors (`le-proxy`, WIRT-GPT-06) |
+| Herberge | Angebot über denselben Handelsweg, Preis aus `priceOf('service:lodging'/'meal')` | Das Angebot selbst stellt das Labor wie eine Erzählung (`lab-lodging`) |
+| Auftrag | `contractReward`, `coinMove`, `awardXp` mit `splitPool`, Anteile der Gefährten über `settleQuest` | Auftragsbrett aus der Familientabelle `work_board` auf der Gebietsgefahr (`work-board`, WIRT-GPT-04); Orte: Umland der Stadt und Nachbarumländer nach Reisezeit; Gegner am Ort aus der Reisetabelle `DANGER.wild` (`site-foes`) |
+| Reise, Kampf | `journey()` mit PULSE, `fight()` auf dem Spielzugpfad | – |
+| Tod | – | `reload` (ENT-470): Journal zurück auf den Stand vor dem Auftrag, verlorene Eingaben und Minuten zählen; `end`: Laufbahn endet (WIRT-GPT-02) |
+| Aufstieg | `assignStat` über `spendPoints` | Gewichte des Builds |
+
+Eingaben sind eine Laborzählung: Entscheidungen im Kampf, Handel, Reiseabschnitte und Halte, Rast, Arbeit am Ort,
+Rücksprung, dazu je Auftrag der Eingabenaufwand aus den Aufnahmen (`activities.guild_quest.overhead_inputs`,
+`inputs-overhead`). Fallschlüssel von `econ.career`: `cls`, `level`, `potions`, `stats`, `strategy`,
+`strategy_overrides`, `profile` (sonst das der Strategie), `companions` (sonst die Zahl der Strategie), `home`,
+`death_policy`, `max_jobs`, `stop_level`, `max_minutes`, `market` (`plain` oder `master`: Meister als Fachhändler, dann
+bietet der Tresen der Stadt sein besseres Stück des nächsten Rangs an). `econ.fast` ruft `econ/sim/lab.mjs` auf
+(`strategy`, `cls`, `variant_market` V0–V6, `max_inputs`, `stop_level`, `death_policy`); seine Zeilen tragen
+`status_detail: 'fast'`. Auftragsanfertigung, Auktion, Reisehändler und Regionalbörsen gibt es nur dort, weil das
+Produkt sie nicht hat.

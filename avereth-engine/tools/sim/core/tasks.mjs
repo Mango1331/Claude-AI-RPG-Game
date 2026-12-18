@@ -12,6 +12,8 @@ export const TASKS = {
   'tactics.chain': './tactics/tasks.mjs#chainTask',
   'tactics.crosscheck': './tactics/tasks.mjs#crosscheckTask',
   'travel.journey': './travel/tasks.mjs#journeyTask',
+  'econ.career': './econ/tasks.mjs#careerTask',
+  'econ.fast': './econ/tasks.mjs#fastTask',
 };
 
 const loaded = new Map();

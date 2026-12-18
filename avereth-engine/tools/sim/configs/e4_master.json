@@ -1,0 +1,8 @@
+{
+  "_note": "Etappe 4 · lab market variant 'master': the three specialists are masters, so the product's counter adds its one better piece of the next rank (E) in a city (counterQuotes special line). Same seeds as e4_career for these strategies (pair_ignore market); marked status_detail 'lab'.",
+  "task": "econ.career",
+  "reps": 8,
+  "pair_ignore": ["market"],
+  "defaults": { "level": 1, "potions": { "hp": 1 }, "max_jobs": 20, "stop_level": 29, "death_policy": "reload" },
+  "grid": { "market": ["plain", "master"], "strategy": ["sofortkaeufer", "zielsparer", "vorsichtig"], "cls": ["warrior", "mage", "rogue"] }
+}

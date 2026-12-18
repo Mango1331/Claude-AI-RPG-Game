@@ -1,0 +1,7 @@
+{
+  "_note": "Etappe 4 · economic careers on the shared state: the economy lab's strategies × start classes, from level 1 at Glassmere, 20 contracts or level 29. Trades through the product's HUD path at a lab market, journeys with PULSE, fights on the play path, payouts as the turn-in books them. Inputs are the lab's count of mechanical decisions.",
+  "task": "econ.career",
+  "reps": 8,
+  "defaults": { "level": 1, "potions": { "hp": 1 }, "max_jobs": 20, "stop_level": 29, "death_policy": "reload" },
+  "grid": { "strategy": ["beobachtet", "sofortkaeufer", "zielsparer", "vorsichtig", "draufgaenger", "gruppe1", "gruppe2"], "cls": ["warrior", "mage", "rogue"] }
+}

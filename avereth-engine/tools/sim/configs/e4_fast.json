@@ -1,0 +1,7 @@
+{
+  "_note": "Etappe 4 · FAST MODE (economy lab's statistical model: combat bands, abstract travel) for the same strategies and classes, market V0 (product) and V6 (all recommended trade ways: settlement tiers, regional hubs, travelling traders, commissions, auctions) as the example of the market variants that exist only here. Results are marked status_detail 'fast' and are never mixed with state careers.",
+  "task": "econ.fast",
+  "reps": 8,
+  "defaults": { "max_inputs": 400, "stop_level": 29 },
+  "grid": { "strategy": ["beobachtet", "sofortkaeufer", "zielsparer", "vorsichtig", "draufgaenger", "gruppe1", "gruppe2"], "cls": ["warrior", "mage", "rogue"], "variant_market": ["V0_ist", "V6_alles"] }
+}

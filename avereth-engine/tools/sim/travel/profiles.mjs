@@ -33,9 +33,9 @@ function animal(c, anchorId, {level=1, variation=null, init}={}) {
     const a = c.monsters.anchors.find(x => x.id === anchorId);
     if (!a || ![null,'strong'].includes(variation)) throw Error('Unknown creature or variation');
     const fixed = scaleCreature(a, integer(level,'animal level',1), 'normal', c, variation);
-    // Compress rank growth by comparing to the same body plan at the same
-    // level. A supplied init models a fixed individual, never a combat roll.
-    const reference = scaleCreature(a,level,'normal',c).init;
+    // Keep the content anchor fixed. Level affects the individual's init
+    // through scaleCreature only. A supplied init already includes growth.
+    const reference = a.init;
     return {anchor:anchorId, level, rank:fixed.rank, variation, init:init ?? fixed.init,
         reference, factor:factor(init ?? fixed.init,reference)};
 }

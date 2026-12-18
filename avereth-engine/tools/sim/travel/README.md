@@ -13,7 +13,9 @@ sha256sum travel.jsonl
 node tools/sim/travel/lab.mjs mein-fall.json
 ```
 
-[22 Stichproben](samples.json) ergeben 22 JSON-Zeilen, SHA-256 `253faa48529baeb4244d4c930ceef2e4343fdaca6bc3af0a20b8a7deed4e0194` (LF). Änderungen an der Konfiguration ändern die Ausgabe. Beispiel für `mein-fall.json` mit begrenztem Wissen, festem Pferd und absoluter Frist in Spielminuten
+[22 Stichproben](samples.json) ergeben 22 JSON-Zeilen. Seit REISE-GPT-01 ist der Referenzwert die feste Initiative des Körperplans aus dem Content. Level wirkt nur über die individuelle Initiative. Die frühere Prüfsumme im Forschungsbericht gilt ausschließlich für `2f1fec63`. Die Korrektur betrifft in der Beispieldatei den Hirsch auf Stufe 8. Nur die gezielten Tests wurden erneut ausgeführt.
+
+Beispiel für `mein-fall.json` mit begrenztem Wissen, festem Pferd und absoluter Frist in Spielminuten
 
 ```json
 {

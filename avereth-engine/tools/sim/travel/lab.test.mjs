@@ -27,19 +27,32 @@ test('neutral land profiles match untouched Atlas including arcs and time per ed
     assert.equal(sample('town').trip.legs[0].minutes,10);
 });
 
-test('one bounded factor, no automatic rank or rider bonus, slowest animal limits coach',()=>{
+test('fixed anchor preserves bounded growth without a second rank multiplier',t=>{
     assert.ok(factor(.001,5)>.6 && factor(1e8,5)<1.4);
+    let previous = 0;
     for (const {min:level,rank} of c.rules.ranks.bands) {
         const p = resolve(c,{pc:{level,rank},mode:'horse',animals:[{level}]});
-        assert.equal(p.multiplier,1);
         assert.equal(p.team[0].rank,rank);
+        assert.equal(p.team[0].reference,12);
+        assert.ok(p.multiplier>previous && p.multiplier<1.4);
+        previous = p.multiplier;
+        const sameInit = resolve(c,{mode:'horse',animals:[{level,init:18}]});
+        assert.equal(sameInit.multiplier,factor(18,12));
     }
+    const senior = simulate({from,to,mode:'horse',animals:[{level:90}]});
+    assert.equal(senior.profile.team[0].init,65);
+    assert.ok(senior.trip.minutes < sample('ordinary').trip.minutes);
+    const deer = sample('deer');
+    assert.deepEqual(deer.profile.team.map(a=>[a.init,a.reference]),[[21,14]]);
+    t.diagnostic(JSON.stringify({horseL90:senior.trip,deerL8:deer.trip}));
+});
+
+test('rider AGI, team limit and additional mount profiles',()=>{
     assert.equal(simulate({from,to,mode:'horse',pc:{agi:300}}).trip.minutes,160);
     assert.ok(sample('swift').savedMinutes>0);
     assert.ok(sample('high').trip.minutes>sample('ordinary').trip.minutes);
     assert.ok(sample('fast').trip.minutes<160);
     assert.equal(sample('team').profile.multiplier,factor(9,12));
-    assert.deepEqual(sample('deer').profile.team.map(a=>[a.init,a.reference]),[[21,19]]);
     assert.equal(sample('beast').profile.team[0].anchor,'armored_beast');
     assert.equal(sample('magic').profile.team[0].anchor,'spirit');
 });

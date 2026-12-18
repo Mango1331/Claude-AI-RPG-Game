@@ -1,0 +1,78 @@
+{
+ "_note": "Balancing II Etappe 3 · signatures by kind: a bandit and a trained guard (signature control) of the PC's level, one and two, at L5, L8, L9 and L12, product (both from 5) against the bandit threshold 10. Same seeds.",
+ "task": "tactics.fight",
+ "reps": 40,
+ "pair_ignore": [
+  "npc",
+  "count"
+ ],
+ "defaults": {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  }
+ },
+ "grid": {
+  "cls": [
+   "warrior",
+   "mage",
+   "rogue"
+  ],
+  "level": [
+   5,
+   8,
+   9,
+   12
+  ]
+ },
+ "variants": [
+  null,
+  {
+   "id": "sig_bandit",
+   "label": "bandit signature technique from level 10 (others 5) (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "signature_level": {
+       "bandit": 10
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "bandit1",
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "bandit2",
+   "npc": "bandit",
+   "count": 2
+  },
+  {
+   "id": "guard1",
+   "npc": "guard",
+   "count": 1
+  },
+  {
+   "id": "guard2",
+   "npc": "guard",
+   "count": 2
+  }
+ ]
+}

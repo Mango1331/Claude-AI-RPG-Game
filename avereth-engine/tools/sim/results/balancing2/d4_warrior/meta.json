@@ -1,0 +1,482 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "tactics.fight",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "51d4365810b46f7fa8eedbf554d1f6161d27f59b",
+ "source_sha256": "e9299d9c0a356f745aa00b0157f8d096609c4a24c0b5829d25e6b36568b298f5",
+ "tool_sha256": "49d171f159ad6ab04ea6715eb683f6b7b07ad879191b20caaa62ee6d296734cb",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing II Etappe 3 · the warrior's options: four kits of his existing pool skills (Cleave+Guard, Heavy Slash+Guard, Charge+Guard, Cleave+Charge) with and without Guard as the secondary action, against groups, ranged and magical foes; mage and rogue (aoe kit) as the reference on the same seeds.",
+  "task": "tactics.fight",
+  "reps": 30,
+  "pair_ignore": [
+   "foe",
+   "npc",
+   "count",
+   "gap"
+  ],
+  "defaults": {
+   "stats": "balanced",
+   "potions": {
+    "hp": 1
+   },
+   "band": "MEDIUM",
+   "opening": "foe",
+   "gap": 0,
+   "path": "play",
+   "trace": "none",
+   "profile_overrides": {
+    "tactics": {
+     "policy": "tactical"
+    }
+   }
+  },
+  "grid": {
+   "level": [
+    5,
+    12,
+    18
+   ]
+  },
+  "variants": [
+   null,
+   {
+    "id": "guard_minor",
+    "label": "warrior Guard as the secondary action (lab rule)",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "minor_skills": [
+        "warrior.guard"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "cases": [
+   {
+    "id": "cleave_guard.goblin3",
+    "cls": "warrior",
+    "kit": [
+     "warrior.cleave",
+     "warrior.guard"
+    ],
+    "foe": "goblin",
+    "count": 3
+   },
+   {
+    "id": "cleave_guard.wolf4",
+    "cls": "warrior",
+    "kit": [
+     "warrior.cleave",
+     "warrior.guard"
+    ],
+    "foe": "wolf",
+    "count": 4
+   },
+   {
+    "id": "cleave_guard.spirit1+5",
+    "cls": "warrior",
+    "kit": [
+     "warrior.cleave",
+     "warrior.guard"
+    ],
+    "foe": "spirit",
+    "count": 1,
+    "gap": 5
+   },
+   {
+    "id": "cleave_guard.spirit2",
+    "cls": "warrior",
+    "kit": [
+     "warrior.cleave",
+     "warrior.guard"
+    ],
+    "foe": "spirit",
+    "count": 2
+   },
+   {
+    "id": "cleave_guard.bandit2",
+    "cls": "warrior",
+    "kit": [
+     "warrior.cleave",
+     "warrior.guard"
+    ],
+    "npc": "bandit",
+    "count": 2
+   },
+   {
+    "id": "cleave_guard.hedge_mage2",
+    "cls": "warrior",
+    "kit": [
+     "warrior.cleave",
+     "warrior.guard"
+    ],
+    "npc": "hedge_mage",
+    "count": 2
+   },
+   {
+    "id": "cleave_guard.ogre1",
+    "cls": "warrior",
+    "kit": [
+     "warrior.cleave",
+     "warrior.guard"
+    ],
+    "foe": "ogre",
+    "count": 1
+   },
+   {
+    "id": "heavy_guard.goblin3",
+    "cls": "warrior",
+    "kit": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ],
+    "foe": "goblin",
+    "count": 3
+   },
+   {
+    "id": "heavy_guard.wolf4",
+    "cls": "warrior",
+    "kit": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ],
+    "foe": "wolf",
+    "count": 4
+   },
+   {
+    "id": "heavy_guard.spirit1+5",
+    "cls": "warrior",
+    "kit": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ],
+    "foe": "spirit",
+    "count": 1,
+    "gap": 5
+   },
+   {
+    "id": "heavy_guard.spirit2",
+    "cls": "warrior",
+    "kit": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ],
+    "foe": "spirit",
+    "count": 2
+   },
+   {
+    "id": "heavy_guard.bandit2",
+    "cls": "warrior",
+    "kit": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ],
+    "npc": "bandit",
+    "count": 2
+   },
+   {
+    "id": "heavy_guard.hedge_mage2",
+    "cls": "warrior",
+    "kit": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ],
+    "npc": "hedge_mage",
+    "count": 2
+   },
+   {
+    "id": "heavy_guard.ogre1",
+    "cls": "warrior",
+    "kit": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ],
+    "foe": "ogre",
+    "count": 1
+   },
+   {
+    "id": "charge_guard.goblin3",
+    "cls": "warrior",
+    "kit": [
+     "warrior.charge",
+     "warrior.guard"
+    ],
+    "foe": "goblin",
+    "count": 3
+   },
+   {
+    "id": "charge_guard.wolf4",
+    "cls": "warrior",
+    "kit": [
+     "warrior.charge",
+     "warrior.guard"
+    ],
+    "foe": "wolf",
+    "count": 4
+   },
+   {
+    "id": "charge_guard.spirit1+5",
+    "cls": "warrior",
+    "kit": [
+     "warrior.charge",
+     "warrior.guard"
+    ],
+    "foe": "spirit",
+    "count": 1,
+    "gap": 5
+   },
+   {
+    "id": "charge_guard.spirit2",
+    "cls": "warrior",
+    "kit": [
+     "warrior.charge",
+     "warrior.guard"
+    ],
+    "foe": "spirit",
+    "count": 2
+   },
+   {
+    "id": "charge_guard.bandit2",
+    "cls": "warrior",
+    "kit": [
+     "warrior.charge",
+     "warrior.guard"
+    ],
+    "npc": "bandit",
+    "count": 2
+   },
+   {
+    "id": "charge_guard.hedge_mage2",
+    "cls": "warrior",
+    "kit": [
+     "warrior.charge",
+     "warrior.guard"
+    ],
+    "npc": "hedge_mage",
+    "count": 2
+   },
+   {
+    "id": "charge_guard.ogre1",
+    "cls": "warrior",
+    "kit": [
+     "warrior.charge",
+     "warrior.guard"
+    ],
+    "foe": "ogre",
+    "count": 1
+   },
+   {
+    "id": "cleave_charge.goblin3",
+    "cls": "warrior",
+    "kit": [
+     "warrior.cleave",
+     "warrior.charge"
+    ],
+    "foe": "goblin",
+    "count": 3
+   },
+   {
+    "id": "cleave_charge.wolf4",
+    "cls": "warrior",
+    "kit": [
+     "warrior.cleave",
+     "warrior.charge"
+    ],
+    "foe": "wolf",
+    "count": 4
+   },
+   {
+    "id": "cleave_charge.spirit1+5",
+    "cls": "warrior",
+    "kit": [
+     "warrior.cleave",
+     "warrior.charge"
+    ],
+    "foe": "spirit",
+    "count": 1,
+    "gap": 5
+   },
+   {
+    "id": "cleave_charge.spirit2",
+    "cls": "warrior",
+    "kit": [
+     "warrior.cleave",
+     "warrior.charge"
+    ],
+    "foe": "spirit",
+    "count": 2
+   },
+   {
+    "id": "cleave_charge.bandit2",
+    "cls": "warrior",
+    "kit": [
+     "warrior.cleave",
+     "warrior.charge"
+    ],
+    "npc": "bandit",
+    "count": 2
+   },
+   {
+    "id": "cleave_charge.hedge_mage2",
+    "cls": "warrior",
+    "kit": [
+     "warrior.cleave",
+     "warrior.charge"
+    ],
+    "npc": "hedge_mage",
+    "count": 2
+   },
+   {
+    "id": "cleave_charge.ogre1",
+    "cls": "warrior",
+    "kit": [
+     "warrior.cleave",
+     "warrior.charge"
+    ],
+    "foe": "ogre",
+    "count": 1
+   },
+   {
+    "id": "mage_ref.goblin3",
+    "cls": "mage",
+    "kit": "aoe",
+    "foe": "goblin",
+    "count": 3
+   },
+   {
+    "id": "mage_ref.wolf4",
+    "cls": "mage",
+    "kit": "aoe",
+    "foe": "wolf",
+    "count": 4
+   },
+   {
+    "id": "mage_ref.spirit1+5",
+    "cls": "mage",
+    "kit": "aoe",
+    "foe": "spirit",
+    "count": 1,
+    "gap": 5
+   },
+   {
+    "id": "mage_ref.spirit2",
+    "cls": "mage",
+    "kit": "aoe",
+    "foe": "spirit",
+    "count": 2
+   },
+   {
+    "id": "mage_ref.bandit2",
+    "cls": "mage",
+    "kit": "aoe",
+    "npc": "bandit",
+    "count": 2
+   },
+   {
+    "id": "mage_ref.hedge_mage2",
+    "cls": "mage",
+    "kit": "aoe",
+    "npc": "hedge_mage",
+    "count": 2
+   },
+   {
+    "id": "mage_ref.ogre1",
+    "cls": "mage",
+    "kit": "aoe",
+    "foe": "ogre",
+    "count": 1
+   },
+   {
+    "id": "rogue_ref.goblin3",
+    "cls": "rogue",
+    "kit": "aoe",
+    "foe": "goblin",
+    "count": 3
+   },
+   {
+    "id": "rogue_ref.wolf4",
+    "cls": "rogue",
+    "kit": "aoe",
+    "foe": "wolf",
+    "count": 4
+   },
+   {
+    "id": "rogue_ref.spirit1+5",
+    "cls": "rogue",
+    "kit": "aoe",
+    "foe": "spirit",
+    "count": 1,
+    "gap": 5
+   },
+   {
+    "id": "rogue_ref.spirit2",
+    "cls": "rogue",
+    "kit": "aoe",
+    "foe": "spirit",
+    "count": 2
+   },
+   {
+    "id": "rogue_ref.bandit2",
+    "cls": "rogue",
+    "kit": "aoe",
+    "npc": "bandit",
+    "count": 2
+   },
+   {
+    "id": "rogue_ref.hedge_mage2",
+    "cls": "rogue",
+    "kit": "aoe",
+    "npc": "hedge_mage",
+    "count": 2
+   },
+   {
+    "id": "rogue_ref.ogre1",
+    "cls": "rogue",
+    "kit": "aoe",
+    "foe": "ogre",
+    "count": 1
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  },
+  {
+   "id": "guard_minor",
+   "label": "warrior Guard as the secondary action (lab rule)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "minor_skills": [
+       "warrior.guard"
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  }
+ ],
+ "cases": 126,
+ "reps": 30
+}

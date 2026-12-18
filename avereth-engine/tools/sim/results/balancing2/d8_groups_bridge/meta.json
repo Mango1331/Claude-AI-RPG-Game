@@ -1,0 +1,74 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "adventure.run",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "51d4365810b46f7fa8eedbf554d1f6161d27f59b",
+ "source_sha256": "e9299d9c0a356f745aa00b0157f8d096609c4a24c0b5829d25e6b36568b298f5",
+ "tool_sha256": "458c241ebb98ae41a5d79340f96042d1f4b69b5eb1804645c24cda837f1b9904",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing II Etappe 3 · bridge on the seeds of d6 (product content, corrected player): the hunt foe count by the lab quota 1..min(3, kills left) (round I and c2) against the product's own group roll (quarry.js huntGroupSize, d6).",
+  "task": "adventure.run",
+  "reps": 64,
+  "pair_ignore": [
+   "death_policy",
+   "encounter"
+  ],
+  "defaults": {
+   "level": 1,
+   "potions": {
+    "hp": 1
+   },
+   "max_contracts": 40,
+   "stop_level": 15,
+   "strategy": "sofortkaeufer",
+   "profile_overrides": {
+    "tactics": {
+     "policy": "tactical"
+    }
+   },
+   "kinds": [
+    "hunt"
+   ]
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ],
+   "death_policy": [
+    "reload",
+    "end"
+   ],
+   "encounter": [
+    "quota",
+    "groups"
+   ]
+  },
+  "cases": [
+   {
+    "id": "hunt"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  }
+ ],
+ "cases": 12,
+ "reps": 64
+}

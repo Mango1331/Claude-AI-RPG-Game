@@ -63,3 +63,28 @@ Drei Laborkorrekturen in Etappe 2 ändern Ergebnisse gegenüber dem ersten Etapp
   - **Folge:** Bandit-Paare verschieben sich deutlich, in `c1_bridge` bei der Heuristik um rund 10 Prozentpunkte Tod.
 - **Jagdgruppen nach Produktregel** (`encounter: 'groups'`, `quarry.js` huntGroupSize) als Option. Die Laborquote 1..min(3, Rest) bleibt Standard für die alten Serien.
 - **Paarung in `tactical`:** Wo die Engine einen Trank oder einen Guard als Nebenaktion annimmt, kombiniert der Spieler ihn mit seinem Angriff. Über die Legalitätsprüfung ist das unter Produktregeln wirkungslos.
+
+## Etappe 3 – zweite Simulationsrunde: Hebel einzeln und kombiniert
+
+Alle Serien nutzen die korrigierte Politik `tactical` und Produktinhalte .314. Erzeugt werden sie aus einer Quelle: `python3 -I tools/sim/configs/balancing2/make.py`. Innerhalb einer Serie laufen alle Varianten auf denselben Seeds (`pair_ignore: ["variant", …]`). Zwischen Serien sind die Seeds verschieden.
+
+| Serie | Inhalt | Zeilen |
+|---|---|---|
+| `d1_levers` | Jeder Hebel einzeln und die Kombinationen A/B gegen das Produkt: drei Klassen auf L3/8/12/16, Flächen- und Einzelkit, neun Situationen. | 58 320 |
+| `d2_gap` | Stufenabstand −3..+5: einzelner Goblin, Wolf oder Geist um L5/12/18, dazu gleichstufig drei Goblins. Produkt gegen `scale_q3`. | 10 800 |
+| `d3_elite` | Normal, Elite und Boss allein, gleichstufig und 3 darunter, L5/12/18, Einzelkit, zwei Tränke, sieben Varianten. Elite- und Bosswerte bleiben unverändert. | 34 020 |
+| `d4_warrior` | Krieger mit vier Kits aus seinem Pool (Cleave+Guard, Heavy Slash+Guard, Charge+Guard, Cleave+Charge) gegen Gruppen, Fernkämpfer und magische Gegner, L5/12/18; Magier und Schurke (Flächenkit) als Referenz. Produkt gegen `guard_minor`. | 7 560 |
+| `d5_chain` | Fünf Kämpfe gegen zwei Goblins bzw. zwei Wölfe in Folge, ohne Rast, ein Trank, L3/8/14: Was bindet zuerst, und was ändern `basic3` und die Trankhebel? | 2 160 |
+| `d6_career` | F→E-Laufbahnen für jeden Hebel und beide Kombinationen. Jagden mit der Gruppenregel des Produkts (`encounter: groups`), jede PULSE-Gefahr wird gekämpft. reload und end, 64 Seeds. | 3 456 |
+| `d7_signature` | Ein und zwei Banditen bzw. trainierte Wächter (Signaturkontrolle) auf Stufe des SC, L5/8/9/12: Produkt gegen `sig_bandit` (Signatur für Banditen erst ab L10). | 3 840 |
+| `d8_groups_bridge` | Aufbau von d6 auf eigenen Seeds: Laborquote gegen Gruppenregel des Produkts, gepaart. | 768 |
+
+Auswertehilfen, zusätzlich zu Etappe 1:
+
+- `tools/sim/balance2/levers.py`: jede Variante gepaart gegen das Produkt (Tod, Niederlage, diskordante Paare, Runden, Ressourcen; bei Laufbahnen E erreicht, Tod, Tode je Lauf).
+- `tools/sim/balance2/window.py`: Auftragsrisiko nach Fensterabstand, wahlweise mit der Stufe bei Versuchsbeginn oder nach dem Versuch.
+
+Eine Laborkorrektur in Etappe 3:
+
+- **Spawn einzeln buchen** (`tactics/situation.mjs`). Das Labor hat die Materialisierung aller Gruppenmitglieder gesammelt und erst danach gebucht. Das Produkt bucht jedes Ereignis sofort (`emit` in `src/engine.js`). Zwei Mitglieder ohne verwendbaren Vornamen mit gleicher Technik bekamen so dieselbe Technik-ID, der Reducer brach ab. Das betraf 2 von 768 Läufen in d8, nur dort. Es ist ein reiner Laborfehler.
+- Geprüft: `c1_bridge`, `d6_career` und `d7_signature` sind nach der Korrektur zeilengleich mit dem Lauf davor. In `d8_groups_bridge` haben sich nur die zwei zuvor abgebrochenen Läufe geändert.

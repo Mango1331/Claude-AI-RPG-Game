@@ -101,13 +101,13 @@
   },
   {
    "id": "sig_bandit",
-   "label": "no signature technique for common bandits (template threshold 7; others 5) (lab rule)",
+   "label": "bandit signature technique from level 10 (others 5) (lab rule)",
    "patches": [
     {
      "target": "rules.json:lab_rules",
      "set": {
       "signature_level": {
-       "bandit": 7
+       "bandit": 10
       }
      }
     }
@@ -123,6 +123,143 @@
       "minor_skills": [
        "warrior.guard"
       ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "combo_a",
+   "label": "A: basic3 + potion_minor + guard_minor + sig_bandit + road_region",
+   "patches": [
+    {
+     "target": "classes.json:skills[0].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "classes.json:skills[35].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_minor": true,
+      "minor_skills": [
+       "warrior.guard"
+      ],
+      "signature_level": {
+       "bandit": 10
+      },
+      "road_human_levels": {
+       "cael": [
+        1,
+        3
+       ],
+       "vale": [
+        2,
+        4
+       ],
+       "nord": [
+        2,
+        5
+       ],
+       "sued": [
+        2,
+        5
+       ],
+       "dusk": [
+        3,
+        6
+       ],
+       "fang": [
+        3,
+        6
+       ],
+       "ash": [
+        4,
+        6
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "combo_b",
+   "label": "B: A + scale_q3 + groups_early",
+   "patches": [
+    {
+     "target": "classes.json:skills[0].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "classes.json:skills[35].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "monsters.json:hunt_groups.raptor",
+     "set": [
+      1,
+      3
+     ]
+    },
+    {
+     "target": "monsters.json:hunt_groups.arthropod",
+     "set": [
+      1,
+      4
+     ]
+    },
+    {
+     "target": "monsters.json:hunt_groups.aquatic",
+     "set": [
+      1,
+      3
+     ]
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_minor": true,
+      "minor_skills": [
+       "warrior.guard"
+      ],
+      "signature_level": {
+       "bandit": 10
+      },
+      "road_human_levels": {
+       "cael": [
+        1,
+        3
+       ],
+       "vale": [
+        2,
+        4
+       ],
+       "nord": [
+        2,
+        5
+       ],
+       "sued": [
+        2,
+        5
+       ],
+       "dusk": [
+        3,
+        6
+       ],
+       "fang": [
+        3,
+        6
+       ],
+       "ash": [
+        4,
+        6
+       ]
+      },
+      "scaling_quad": {
+       "hp": 0.003,
+       "atk": 0.003
+      }
      }
     }
    ]

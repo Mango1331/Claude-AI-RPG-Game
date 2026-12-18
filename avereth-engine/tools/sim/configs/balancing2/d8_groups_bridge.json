@@ -1,0 +1,46 @@
+{
+ "_note": "Balancing II Etappe 3 · bridge, the setup of d6 on its own seeds (product content, corrected player; quota and groups paired): the hunt foe count by the lab quota 1..min(3, kills left) (round I and c2) against the product's own group roll (quarry.js huntGroupSize, d6).",
+ "task": "adventure.run",
+ "reps": 64,
+ "pair_ignore": [
+  "death_policy",
+  "encounter"
+ ],
+ "defaults": {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "kinds": [
+   "hunt"
+  ]
+ },
+ "grid": {
+  "cls": [
+   "warrior",
+   "mage",
+   "rogue"
+  ],
+  "death_policy": [
+   "reload",
+   "end"
+  ],
+  "encounter": [
+   "quota",
+   "groups"
+  ]
+ },
+ "cases": [
+  {
+   "id": "hunt"
+  }
+ ]
+}

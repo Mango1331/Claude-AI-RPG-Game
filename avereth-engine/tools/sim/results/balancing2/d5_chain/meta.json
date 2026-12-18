@@ -1,0 +1,171 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "tactics.chain",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "51d4365810b46f7fa8eedbf554d1f6161d27f59b",
+ "source_sha256": "e9299d9c0a356f745aa00b0157f8d096609c4a24c0b5829d25e6b36568b298f5",
+ "tool_sha256": "49d171f159ad6ab04ea6715eb683f6b7b07ad879191b20caaa62ee6d296734cb",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing II Etappe 3 · resources over a chain: five fights of two goblins (or two wolves) in a row without free regeneration, one potion; where STA and potions bind and what Basic 3 STA and the potion levers change.",
+  "task": "tactics.chain",
+  "reps": 30,
+  "pair_ignore": [
+   "foe"
+  ],
+  "defaults": {
+   "stats": "balanced",
+   "kit": "aoe",
+   "potions": {
+    "hp": 1
+   },
+   "band": "MEDIUM",
+   "opening": "foe",
+   "gap": 0,
+   "count": 2,
+   "chain": 5,
+   "rest": "none",
+   "profile_overrides": {
+    "tactics": {
+     "policy": "tactical"
+    }
+   }
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ],
+   "level": [
+    3,
+    8,
+    14
+   ]
+  },
+  "variants": [
+   null,
+   {
+    "id": "basic3",
+    "label": "Basic Attack of warrior and rogue 3 STA (product 5)",
+    "patches": [
+     {
+      "target": "classes.json:skills[0].cost.amount",
+      "set": 3
+     },
+     {
+      "target": "classes.json:skills[35].cost.amount",
+      "set": 3
+     }
+    ]
+   },
+   {
+    "id": "potion_minor",
+    "label": "healing potion as the secondary action (lab rule)",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "potion_minor": true
+      }
+     }
+    ]
+   },
+   {
+    "id": "potion_pct",
+    "label": "healing potion 25 % of max HP x amount/30 (lab rule)",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "potion_pct": {
+        "pct": 0.25,
+        "ref": 30
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "cases": [
+   {
+    "id": "goblin2",
+    "foe": "goblin"
+   },
+   {
+    "id": "wolf2",
+    "foe": "wolf"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  },
+  {
+   "id": "basic3",
+   "label": "Basic Attack of warrior and rogue 3 STA (product 5)",
+   "product": false,
+   "patches": [
+    {
+     "target": "classes.json:skills[0].cost.amount",
+     "op": "set",
+     "value": 3
+    },
+    {
+     "target": "classes.json:skills[35].cost.amount",
+     "op": "set",
+     "value": 3
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "potion_minor",
+   "label": "healing potion as the secondary action (lab rule)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "potion_minor": true
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "potion_pct",
+   "label": "healing potion 25 % of max HP x amount/30 (lab rule)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "potion_pct": {
+       "pct": 0.25,
+       "ref": 30
+      }
+     }
+    }
+   ],
+   "lab": {}
+  }
+ ],
+ "cases": 18,
+ "reps": 30
+}

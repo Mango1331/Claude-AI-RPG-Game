@@ -1,0 +1,1106 @@
+[
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 5,
+  "id": "bandit1|{\"cls\":\"warrior\",\"level\":5}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "ra39zc"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 5,
+  "id": "bandit2|{\"cls\":\"warrior\",\"level\":5}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "ra39zc"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 5,
+  "id": "guard1|{\"cls\":\"warrior\",\"level\":5}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "ra39zc"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 5,
+  "id": "guard2|{\"cls\":\"warrior\",\"level\":5}",
+  "npc": "guard",
+  "count": 2,
+  "pair": "ra39zc"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 8,
+  "id": "bandit1|{\"cls\":\"warrior\",\"level\":8}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "1ojemb7"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 8,
+  "id": "bandit2|{\"cls\":\"warrior\",\"level\":8}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1ojemb7"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 8,
+  "id": "guard1|{\"cls\":\"warrior\",\"level\":8}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "1ojemb7"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 8,
+  "id": "guard2|{\"cls\":\"warrior\",\"level\":8}",
+  "npc": "guard",
+  "count": 2,
+  "pair": "1ojemb7"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 9,
+  "id": "bandit1|{\"cls\":\"warrior\",\"level\":9}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "i7rp8k"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 9,
+  "id": "bandit2|{\"cls\":\"warrior\",\"level\":9}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "i7rp8k"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 9,
+  "id": "guard1|{\"cls\":\"warrior\",\"level\":9}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "i7rp8k"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 9,
+  "id": "guard2|{\"cls\":\"warrior\",\"level\":9}",
+  "npc": "guard",
+  "count": 2,
+  "pair": "i7rp8k"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 12,
+  "id": "bandit1|{\"cls\":\"warrior\",\"level\":12}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "1lbpejm"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 12,
+  "id": "bandit2|{\"cls\":\"warrior\",\"level\":12}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1lbpejm"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 12,
+  "id": "guard1|{\"cls\":\"warrior\",\"level\":12}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "1lbpejm"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "level": 12,
+  "id": "guard2|{\"cls\":\"warrior\",\"level\":12}",
+  "npc": "guard",
+  "count": 2,
+  "pair": "1lbpejm"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 5,
+  "id": "bandit1|{\"cls\":\"mage\",\"level\":5}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "1l7qweg"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 5,
+  "id": "bandit2|{\"cls\":\"mage\",\"level\":5}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1l7qweg"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 5,
+  "id": "guard1|{\"cls\":\"mage\",\"level\":5}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "1l7qweg"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 5,
+  "id": "guard2|{\"cls\":\"mage\",\"level\":5}",
+  "npc": "guard",
+  "count": 2,
+  "pair": "1l7qweg"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "id": "bandit1|{\"cls\":\"mage\",\"level\":8}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "4g1i9f"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "id": "bandit2|{\"cls\":\"mage\",\"level\":8}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "4g1i9f"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "id": "guard1|{\"cls\":\"mage\",\"level\":8}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "4g1i9f"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 8,
+  "id": "guard2|{\"cls\":\"mage\",\"level\":8}",
+  "npc": "guard",
+  "count": 2,
+  "pair": "4g1i9f"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 9,
+  "id": "bandit1|{\"cls\":\"mage\",\"level\":9}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "1de7mbo"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 9,
+  "id": "bandit2|{\"cls\":\"mage\",\"level\":9}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1de7mbo"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 9,
+  "id": "guard1|{\"cls\":\"mage\",\"level\":9}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "1de7mbo"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 9,
+  "id": "guard2|{\"cls\":\"mage\",\"level\":9}",
+  "npc": "guard",
+  "count": 2,
+  "pair": "1de7mbo"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "id": "bandit1|{\"cls\":\"mage\",\"level\":12}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "no73qa"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "id": "bandit2|{\"cls\":\"mage\",\"level\":12}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "no73qa"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "id": "guard1|{\"cls\":\"mage\",\"level\":12}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "no73qa"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "mage",
+  "level": 12,
+  "id": "guard2|{\"cls\":\"mage\",\"level\":12}",
+  "npc": "guard",
+  "count": 2,
+  "pair": "no73qa"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 5,
+  "id": "bandit1|{\"cls\":\"rogue\",\"level\":5}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "fulynk"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 5,
+  "id": "bandit2|{\"cls\":\"rogue\",\"level\":5}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "fulynk"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 5,
+  "id": "guard1|{\"cls\":\"rogue\",\"level\":5}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "fulynk"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 5,
+  "id": "guard2|{\"cls\":\"rogue\",\"level\":5}",
+  "npc": "guard",
+  "count": 2,
+  "pair": "fulynk"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 8,
+  "id": "bandit1|{\"cls\":\"rogue\",\"level\":8}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "pkdtbf"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 8,
+  "id": "bandit2|{\"cls\":\"rogue\",\"level\":8}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "pkdtbf"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 8,
+  "id": "guard1|{\"cls\":\"rogue\",\"level\":8}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "pkdtbf"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 8,
+  "id": "guard2|{\"cls\":\"rogue\",\"level\":8}",
+  "npc": "guard",
+  "count": 2,
+  "pair": "pkdtbf"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 9,
+  "id": "bandit1|{\"cls\":\"rogue\",\"level\":9}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "1ioxblo"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 9,
+  "id": "bandit2|{\"cls\":\"rogue\",\"level\":9}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1ioxblo"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 9,
+  "id": "guard1|{\"cls\":\"rogue\",\"level\":9}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "1ioxblo"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 9,
+  "id": "guard2|{\"cls\":\"rogue\",\"level\":9}",
+  "npc": "guard",
+  "count": 2,
+  "pair": "1ioxblo"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 12,
+  "id": "bandit1|{\"cls\":\"rogue\",\"level\":12}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "oe1lei"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 12,
+  "id": "bandit2|{\"cls\":\"rogue\",\"level\":12}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "oe1lei"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 12,
+  "id": "guard1|{\"cls\":\"rogue\",\"level\":12}",
+  "npc": "guard",
+  "count": 1,
+  "pair": "oe1lei"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "rogue",
+  "level": 12,
+  "id": "guard2|{\"cls\":\"rogue\",\"level\":12}",
+  "npc": "guard",
+  "count": 2,
+  "pair": "oe1lei"
+ }
+]

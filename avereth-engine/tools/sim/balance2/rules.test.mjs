@@ -50,7 +50,7 @@ test('quadratic scaling leaves level 1 alone and grows with the level; road wind
   assert.deepEqual(roadHumanWindow(road, [4, 6], 'cael'), [4, 6]);
 });
 
-test('signature by template: a common bandit at level 6 has none under the lab rule, a guard keeps it', async () => {
+test('signature by template: a bandit at level 6 has none under the lab rule, a guard keeps it', async () => {
   const sig = async (rules, npc) => {
     const { c: cc } = await loadEngine(rules ? { id: 'v', patches: [{ target: 'rules.json:lab_rules', set: rules }] } : null);
     const adv = createAdventurer(cc, { cls: 'warrior', level: 6 }, { seed: 7 });
@@ -59,6 +59,6 @@ test('signature by template: a common bandit at level 6 has none under the lab r
     return !!adv.s.entities[id]?.sheet?.generated?.signature;
   };
   assert.equal(await sig(null, 'bandit'), true);
-  assert.equal(await sig({ signature_level: { bandit: 7 } }, 'bandit'), false);
-  assert.equal(await sig({ signature_level: { bandit: 7 } }, 'guard'), true);
+  assert.equal(await sig({ signature_level: { bandit: 10 } }, 'bandit'), false);
+  assert.equal(await sig({ signature_level: { bandit: 10 } }, 'guard'), true);
 });

@@ -20,9 +20,10 @@ V = {
     'potion_pct': {'id': 'potion_pct', 'label': 'healing potion 25 % of max HP x amount/30 (lab rule)', 'patches': LAB({'potion_pct': {'pct': 0.25, 'ref': 30}})},
     # 3. creature scaling with a moderate quadratic term on HP and ATK (Level 1 unchanged; L8 +6 %, L15 +15 %, L18 +20 %)
     'scale_q3': {'id': 'scale_q3', 'label': 'creature HP/ATK + 0.003 g^2 (lab rule)', 'patches': LAB({'scaling_quad': {'hp': 0.003, 'atk': 0.003}})},
-    # 4. signatures by template: the common bandit (band 1-6) has none; trained guards, hedge mages, adventurers from 5 as now
-    'sig_bandit': {'id': 'sig_bandit', 'label': 'no signature technique for common bandits (template threshold 7; others 5) (lab rule)',
-                   'patches': LAB({'signature_level': {'bandit': 7}})},
+    # 4. signatures by experience and kind: a bandit (an untrained road robber in the story, though the template is 'trained')
+    #    has one only as a veteran from level 10; guards, hedge mages and adventurers from 5 as now (round I: a global 8)
+    'sig_bandit': {'id': 'sig_bandit', 'label': 'bandit signature technique from level 10 (others 5) (lab rule)',
+                   'patches': LAB({'signature_level': {'bandit': 10}})},
     # 5. road bandits by the PULSE land of the danger, where the road has no area window (product: the template band 1-6)
     'road_region': {'id': 'road_region', 'label': 'road bandit levels by PULSE land (lab rule)',
                     'patches': LAB({'road_human_levels': {'cael': [1, 3], 'vale': [2, 4], 'nord': [2, 5], 'sued': [2, 5], 'dusk': [3, 6], 'fang': [3, 6], 'ash': [4, 6]}})},
@@ -49,6 +50,11 @@ def combined(*names, id='combined', label=None):
     return {'id': id, 'label': label or ' + '.join(names), 'patches': patches}
 
 
+# the combined variants (after the single levers of d1-d6): A = the levers that help without a new burden, B = A with the
+# two that raise the challenge (scaling, early F groups)
+V['combo_a'] = combined('basic3', 'potion_minor', 'guard_minor', 'sig_bandit', 'road_region', id='combo_a', label='A: basic3 + potion_minor + guard_minor + sig_bandit + road_region')
+V['combo_b'] = combined('basic3', 'potion_minor', 'guard_minor', 'sig_bandit', 'road_region', 'scale_q3', 'groups_early', id='combo_b', label='B: A + scale_q3 + groups_early')
+
 TACTICAL = {'tactics': {'policy': 'tactical'}}
 SITS = {
     'wolf4': {'foe': 'wolf', 'count': 4}, 'goblin2': {'foe': 'goblin', 'count': 2}, 'goblin3': {'foe': 'goblin', 'count': 3},
@@ -65,7 +71,7 @@ def write(name, cfg):
 
 
 def main():
-    singles = ['product', 'basic3', 'potion_minor', 'potion_pct', 'scale_q3', 'sig_bandit', 'guard_minor']
+    singles = ['product', 'basic3', 'potion_minor', 'potion_pct', 'scale_q3', 'sig_bandit', 'guard_minor', 'combo_a', 'combo_b']
     # d1: the fight matrix (classes, levels F/E, both kits, nine situations) for every single lever, paired seeds
     write('d1_levers', {
         '_note': 'Balancing II Etappe 3 · single levers against the corrected baseline (product .314, tactical player) on the fight matrix of round I/II: three classes, levels 3/8/12/16, aoe and single kit, nine situations (groups, superior spirit, two spirits, bandits 1-2, a trained guard as the signature control, an ogre). Same seeds across variants and situations.',
@@ -88,7 +94,7 @@ def main():
         'task': 'tactics.fight', 'reps': 30, 'pair_ignore': ['foe', 'gap', 'type'],
         'defaults': {'stats': 'balanced', 'kit': 'single', 'potions': {'hp': 2}, 'band': 'MEDIUM', 'opening': 'foe', 'count': 1, 'path': 'play', 'trace': 'none', 'profile_overrides': TACTICAL},
         'grid': {'cls': ['warrior', 'mage', 'rogue'], 'level': [5, 12, 18], 'type': ['normal', 'elite', 'boss'], 'gap': [-3, 0]},
-        'variants': [V[n] for n in ['product', 'basic3', 'potion_minor', 'potion_pct', 'scale_q3']],
+        'variants': [V[n] for n in ['product', 'basic3', 'potion_minor', 'potion_pct', 'scale_q3', 'combo_a', 'combo_b']],
         'cases': [{'id': 'goblin', 'foe': 'goblin'}, {'id': 'ogre', 'foe': 'ogre'}, {'id': 'spirit', 'foe': 'spirit'}]})
     # d4: warrior options: kits with Charge, Guard as the secondary action, against ranged/magical foes and groups
     write('d4_warrior', {
@@ -111,11 +117,27 @@ def main():
     # d6: F->E careers for every lever (hunts with the product's group roll), reload and permanent death
     write('d6_career', {
         '_note': 'Balancing II Etappe 3 · F->E careers from level 1 at Glassmere for every lever, corrected player, hunts with the product\'s own group roll (encounter groups, quarry.js huntGroupSize; round I/c2: the lab quota 1..min(3, left)); every PULSE danger fought (stress assumption, as round I). Same seeds across variants.',
-        'task': 'adventure.run', 'reps': 24, 'pair_ignore': ['death_policy'],
+        'task': 'adventure.run', 'reps': 64, 'pair_ignore': ['death_policy'],
         'defaults': {'level': 1, 'potions': {'hp': 1}, 'max_contracts': 40, 'stop_level': 15, 'strategy': 'sofortkaeufer', 'encounter': 'groups', 'profile_overrides': TACTICAL},
         'grid': {'cls': ['warrior', 'mage', 'rogue'], 'death_policy': ['reload', 'end']},
-        'variants': [V[n] for n in ['product', 'basic3', 'potion_minor', 'potion_pct', 'scale_q3', 'sig_bandit', 'road_region', 'guard_minor', 'groups_early']],
+        # (basic3 and potion_pct dropped after the first 24-rep run: no career row changed with them; reps 24 -> 64)
+        'variants': [V[n] for n in ['product', 'potion_minor', 'scale_q3', 'sig_bandit', 'road_region', 'guard_minor', 'groups_early', 'combo_a', 'combo_b']],
         'cases': [{'id': 'hunt', 'kinds': ['hunt']}]})
+    # d7: the signature control: a bandit and a trained guard of the same level, alone and in pairs, where the threshold bites
+    write('d7_signature', {
+        '_note': 'Balancing II Etappe 3 · signatures by kind: a bandit and a trained guard (signature control) of the PC\'s level, one and two, at L5, L8, L9 and L12, product (both from 5) against the bandit threshold 10. Same seeds.',
+        'task': 'tactics.fight', 'reps': 40, 'pair_ignore': ['npc', 'count'],
+        'defaults': {'stats': 'balanced', 'kit': 'aoe', 'potions': {'hp': 1}, 'band': 'MEDIUM', 'opening': 'foe', 'gap': 0, 'path': 'play', 'trace': 'none', 'profile_overrides': TACTICAL},
+        'grid': {'cls': ['warrior', 'mage', 'rogue'], 'level': [5, 8, 9, 12]},
+        'variants': [V['product'], V['sig_bandit']],
+        'cases': [{'id': 'bandit1', 'npc': 'bandit', 'count': 1}, {'id': 'bandit2', 'npc': 'bandit', 'count': 2}, {'id': 'guard1', 'npc': 'guard', 'count': 1}, {'id': 'guard2', 'npc': 'guard', 'count': 2}]})
+    # d8: the bridge between the lab's hunt quota (round I, c2) and the product's group roll (d6), same seeds as d6
+    write('d8_groups_bridge', {
+        '_note': 'Balancing II Etappe 3 · bridge, the setup of d6 on its own seeds (product content, corrected player; quota and groups paired): the hunt foe count by the lab quota 1..min(3, kills left) (round I and c2) against the product\'s own group roll (quarry.js huntGroupSize, d6).',
+        'task': 'adventure.run', 'reps': 64, 'pair_ignore': ['death_policy', 'encounter'],
+        'defaults': {'level': 1, 'potions': {'hp': 1}, 'max_contracts': 40, 'stop_level': 15, 'strategy': 'sofortkaeufer', 'profile_overrides': TACTICAL, 'kinds': ['hunt']},
+        'grid': {'cls': ['warrior', 'mage', 'rogue'], 'death_policy': ['reload', 'end'], 'encounter': ['quota', 'groups']},
+        'cases': [{'id': 'hunt'}]})
 
 
 if __name__ == '__main__':

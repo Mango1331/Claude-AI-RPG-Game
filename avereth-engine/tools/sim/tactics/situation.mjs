@@ -98,9 +98,13 @@ export function spawn(adv, situation) {
     }
     // the engine draws profiles/sheets with the situation's own dice (never the fight's)
     const dice = new Dice(seedOf(adv.seed, tag, k));
-    const ev = [];
-    for (const id of made) materialise(adv.s, c, dice, (e) => ev.push(e), id);
-    adv.journal.book(ev, { module: 'tactics', cause: 'spawn' });
+    // one by one, as the product's emit applies each event at once (engine.js): two members drawing the same
+    // technique must see each other's id (skill_composer.js freeId), else both book dyn.<same> and state.js refuses
+    for (const id of made) {
+      const ev = [];
+      materialise(adv.s, c, dice, (e) => ev.push(e), id);
+      adv.journal.book(ev, { module: 'tactics', cause: 'spawn' });
+    }
     for (const id of made) {
       const e = adv.s.entities[id];
       if (!g.npc && e.anchor !== g.anchor) notes.push(`${id}: the product read the body plan ${e.anchor} for ${g.anchor}`);

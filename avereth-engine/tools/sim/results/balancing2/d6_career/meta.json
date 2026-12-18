@@ -1,0 +1,626 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "adventure.run",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "51d4365810b46f7fa8eedbf554d1f6161d27f59b",
+ "source_sha256": "e9299d9c0a356f745aa00b0157f8d096609c4a24c0b5829d25e6b36568b298f5",
+ "tool_sha256": "458c241ebb98ae41a5d79340f96042d1f4b69b5eb1804645c24cda837f1b9904",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing II Etappe 3 · F->E careers from level 1 at Glassmere for every lever, corrected player, hunts with the product's own group roll (encounter groups, quarry.js huntGroupSize; round I/c2: the lab quota 1..min(3, left)); every PULSE danger fought (stress assumption, as round I). Same seeds across variants.",
+  "task": "adventure.run",
+  "reps": 64,
+  "pair_ignore": [
+   "death_policy"
+  ],
+  "defaults": {
+   "level": 1,
+   "potions": {
+    "hp": 1
+   },
+   "max_contracts": 40,
+   "stop_level": 15,
+   "strategy": "sofortkaeufer",
+   "encounter": "groups",
+   "profile_overrides": {
+    "tactics": {
+     "policy": "tactical"
+    }
+   }
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ],
+   "death_policy": [
+    "reload",
+    "end"
+   ]
+  },
+  "variants": [
+   null,
+   {
+    "id": "potion_minor",
+    "label": "healing potion as the secondary action (lab rule)",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "potion_minor": true
+      }
+     }
+    ]
+   },
+   {
+    "id": "scale_q3",
+    "label": "creature HP/ATK + 0.003 g^2 (lab rule)",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "scaling_quad": {
+        "hp": 0.003,
+        "atk": 0.003
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sig_bandit",
+    "label": "bandit signature technique from level 10 (others 5) (lab rule)",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "signature_level": {
+        "bandit": 10
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "road_region",
+    "label": "road bandit levels by PULSE land (lab rule)",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "road_human_levels": {
+        "cael": [
+         1,
+         3
+        ],
+        "vale": [
+         2,
+         4
+        ],
+        "nord": [
+         2,
+         5
+        ],
+        "sued": [
+         2,
+         5
+        ],
+        "dusk": [
+         3,
+         6
+        ],
+        "fang": [
+         3,
+         6
+        ],
+        "ash": [
+         4,
+         6
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "guard_minor",
+    "label": "warrior Guard as the secondary action (lab rule)",
+    "patches": [
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "minor_skills": [
+        "warrior.guard"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "groups_early",
+    "label": "hunt groups raptor 1-3, arthropod 1-4, aquatic 1-3 (product 1-2/1-3/1-2)",
+    "patches": [
+     {
+      "target": "monsters.json:hunt_groups.raptor",
+      "set": [
+       1,
+       3
+      ]
+     },
+     {
+      "target": "monsters.json:hunt_groups.arthropod",
+      "set": [
+       1,
+       4
+      ]
+     },
+     {
+      "target": "monsters.json:hunt_groups.aquatic",
+      "set": [
+       1,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "id": "combo_a",
+    "label": "A: basic3 + potion_minor + guard_minor + sig_bandit + road_region",
+    "patches": [
+     {
+      "target": "classes.json:skills[0].cost.amount",
+      "set": 3
+     },
+     {
+      "target": "classes.json:skills[35].cost.amount",
+      "set": 3
+     },
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "potion_minor": true,
+       "minor_skills": [
+        "warrior.guard"
+       ],
+       "signature_level": {
+        "bandit": 10
+       },
+       "road_human_levels": {
+        "cael": [
+         1,
+         3
+        ],
+        "vale": [
+         2,
+         4
+        ],
+        "nord": [
+         2,
+         5
+        ],
+        "sued": [
+         2,
+         5
+        ],
+        "dusk": [
+         3,
+         6
+        ],
+        "fang": [
+         3,
+         6
+        ],
+        "ash": [
+         4,
+         6
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "combo_b",
+    "label": "B: A + scale_q3 + groups_early",
+    "patches": [
+     {
+      "target": "classes.json:skills[0].cost.amount",
+      "set": 3
+     },
+     {
+      "target": "classes.json:skills[35].cost.amount",
+      "set": 3
+     },
+     {
+      "target": "monsters.json:hunt_groups.raptor",
+      "set": [
+       1,
+       3
+      ]
+     },
+     {
+      "target": "monsters.json:hunt_groups.arthropod",
+      "set": [
+       1,
+       4
+      ]
+     },
+     {
+      "target": "monsters.json:hunt_groups.aquatic",
+      "set": [
+       1,
+       3
+      ]
+     },
+     {
+      "target": "rules.json:lab_rules",
+      "set": {
+       "potion_minor": true,
+       "minor_skills": [
+        "warrior.guard"
+       ],
+       "signature_level": {
+        "bandit": 10
+       },
+       "road_human_levels": {
+        "cael": [
+         1,
+         3
+        ],
+        "vale": [
+         2,
+         4
+        ],
+        "nord": [
+         2,
+         5
+        ],
+        "sued": [
+         2,
+         5
+        ],
+        "dusk": [
+         3,
+         6
+        ],
+        "fang": [
+         3,
+         6
+        ],
+        "ash": [
+         4,
+         6
+        ]
+       },
+       "scaling_quad": {
+        "hp": 0.003,
+        "atk": 0.003
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "cases": [
+   {
+    "id": "hunt",
+    "kinds": [
+     "hunt"
+    ]
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  },
+  {
+   "id": "potion_minor",
+   "label": "healing potion as the secondary action (lab rule)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "potion_minor": true
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "scale_q3",
+   "label": "creature HP/ATK + 0.003 g^2 (lab rule)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "scaling_quad": {
+       "hp": 0.003,
+       "atk": 0.003
+      }
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "sig_bandit",
+   "label": "bandit signature technique from level 10 (others 5) (lab rule)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "signature_level": {
+       "bandit": 10
+      }
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "road_region",
+   "label": "road bandit levels by PULSE land (lab rule)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "road_human_levels": {
+       "cael": [
+        1,
+        3
+       ],
+       "vale": [
+        2,
+        4
+       ],
+       "nord": [
+        2,
+        5
+       ],
+       "sued": [
+        2,
+        5
+       ],
+       "dusk": [
+        3,
+        6
+       ],
+       "fang": [
+        3,
+        6
+       ],
+       "ash": [
+        4,
+        6
+       ]
+      }
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "guard_minor",
+   "label": "warrior Guard as the secondary action (lab rule)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "minor_skills": [
+       "warrior.guard"
+      ]
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "groups_early",
+   "label": "hunt groups raptor 1-3, arthropod 1-4, aquatic 1-3 (product 1-2/1-3/1-2)",
+   "product": false,
+   "patches": [
+    {
+     "target": "monsters.json:hunt_groups.raptor",
+     "op": "set",
+     "value": [
+      1,
+      3
+     ]
+    },
+    {
+     "target": "monsters.json:hunt_groups.arthropod",
+     "op": "set",
+     "value": [
+      1,
+      4
+     ]
+    },
+    {
+     "target": "monsters.json:hunt_groups.aquatic",
+     "op": "set",
+     "value": [
+      1,
+      3
+     ]
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "combo_a",
+   "label": "A: basic3 + potion_minor + guard_minor + sig_bandit + road_region",
+   "product": false,
+   "patches": [
+    {
+     "target": "classes.json:skills[0].cost.amount",
+     "op": "set",
+     "value": 3
+    },
+    {
+     "target": "classes.json:skills[35].cost.amount",
+     "op": "set",
+     "value": 3
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "potion_minor": true,
+      "minor_skills": [
+       "warrior.guard"
+      ],
+      "signature_level": {
+       "bandit": 10
+      },
+      "road_human_levels": {
+       "cael": [
+        1,
+        3
+       ],
+       "vale": [
+        2,
+        4
+       ],
+       "nord": [
+        2,
+        5
+       ],
+       "sued": [
+        2,
+        5
+       ],
+       "dusk": [
+        3,
+        6
+       ],
+       "fang": [
+        3,
+        6
+       ],
+       "ash": [
+        4,
+        6
+       ]
+      }
+     }
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "combo_b",
+   "label": "B: A + scale_q3 + groups_early",
+   "product": false,
+   "patches": [
+    {
+     "target": "classes.json:skills[0].cost.amount",
+     "op": "set",
+     "value": 3
+    },
+    {
+     "target": "classes.json:skills[35].cost.amount",
+     "op": "set",
+     "value": 3
+    },
+    {
+     "target": "monsters.json:hunt_groups.raptor",
+     "op": "set",
+     "value": [
+      1,
+      3
+     ]
+    },
+    {
+     "target": "monsters.json:hunt_groups.arthropod",
+     "op": "set",
+     "value": [
+      1,
+      4
+     ]
+    },
+    {
+     "target": "monsters.json:hunt_groups.aquatic",
+     "op": "set",
+     "value": [
+      1,
+      3
+     ]
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "op": "set",
+     "value": {
+      "potion_minor": true,
+      "minor_skills": [
+       "warrior.guard"
+      ],
+      "signature_level": {
+       "bandit": 10
+      },
+      "road_human_levels": {
+       "cael": [
+        1,
+        3
+       ],
+       "vale": [
+        2,
+        4
+       ],
+       "nord": [
+        2,
+        5
+       ],
+       "sued": [
+        2,
+        5
+       ],
+       "dusk": [
+        3,
+        6
+       ],
+       "fang": [
+        3,
+        6
+       ],
+       "ash": [
+        4,
+        6
+       ]
+      },
+      "scaling_quad": {
+       "hp": 0.003,
+       "atk": 0.003
+      }
+     }
+    }
+   ],
+   "lab": {}
+  }
+ ],
+ "cases": 6,
+ "reps": 64
+}

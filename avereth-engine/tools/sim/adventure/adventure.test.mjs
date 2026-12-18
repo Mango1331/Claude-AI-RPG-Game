@@ -1,7 +1,8 @@
 // Tool test of the shared adventure loop (Etappe 6): the Guild path through the engine's handlers (registration once,
 // the day's board once, a hunt counted by the engine, a turn-in paid once and never twice), the loop's state checks
 // find a double payout and a purse changed outside the journal, a loop runs without violations, a death rewinds the
-// whole cycle, the runner repeats byte for byte. node --test tools/sim/adventure/adventure.test.mjs
+// whole cycle, the runner repeats byte for byte; series pair strategies on one seed (Etappe 7).
+// node --test tools/sim/adventure/adventure.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadEngine } from '../core/engine.mjs';
@@ -99,4 +100,18 @@ test('runner: adventure.run repeats byte for byte; rows carry the loop’s count
   assert.equal(JSON.stringify(x.rows), JSON.stringify(y.rows));
   assert.ok(x.rows.every((r) => r.status === 'ok' && r.violation_count === 0 && r.contracts >= 1));
   assert.equal(x.summary.violations, 0);
+});
+
+test('series (Etappe 7): strategies paired on the same seed, pooled per series and class, bought gear priced by the engine', async () => {
+  const cfg = { task: 'adventure.run', reps: 2, pair_ignore: ['strategy', 'label'], reference: { label: 'sofortkaeufer' },
+    defaults: { level: 1, max_contracts: 2 }, grid: { cls: ['warrior'] }, cases: [{ id: 'a', strategy: 'sofortkaeufer' }, { id: 'b', strategy: 'beobachtet' }] };
+  const x = await run(cfg);
+  const seeds = (l) => x.rows.filter((r) => r.label === l).map((r) => r.seed);
+  assert.deepEqual(seeds('beobachtet'), seeds('sofortkaeufer'));
+  assert.deepEqual(x.summary.series.map((s) => [s.key, s.n]), [['sofortkaeufer|reload', 2], ['beobachtet|reload', 2]]);
+  assert.equal(x.summary.classes[0].n, 4);
+  assert.deepEqual(x.summary.paired.map((p) => [p.series, p.pairs]), [['beobachtet|reload', 2]]);
+  assert.ok(x.rows.filter((r) => r.label === 'beobachtet').every((r) => r.gear_gold === 0), 'beobachtet buys no gear');
+  const bought = x.rows.filter((r) => r.label === 'sofortkaeufer' && /F/.test(r.gear_ranks));
+  assert.ok(bought.every((r) => r.gear_gold > 0), 'worn bought gear has an engine price');
 });

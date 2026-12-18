@@ -90,13 +90,15 @@ export function equip(c, sh, gear = 'starter') {
   if (spec.bow) sh.inventory.standard_arrow = spec.arrows ?? 20;
 }
 
-/** The engine price (priceOf, effects included) of the gear a spec sets up, per slot and in total. */
-export function gearGold(c, sh) {
+/** The engine price (priceOf, effects included) of the gear a spec sets up, per slot and in total. With the state s, a
+ * worn object ({object: id}, bought on the HUD path) is priced too; starter gear (a catalog id) counts 0. */
+export function gearGold(c, sh, s = null) {
   const out = {};
   for (const slot of ['weapon', 'armor', 'offhand']) {
-    const p = sh.equipment?.[slot];
-    if (!p || typeof p === 'string') { out[slot] = 0; continue; }
-    out[slot] = priceOf(c, { ...p, effects: p.profile?.effects || [] });
+    const raw = sh.equipment?.[slot];
+    const obj = raw?.object && s ? s.objects[raw.object] : null, p = obj ? obj.profile : raw;
+    if (!p || typeof p === 'string' || p.object) { out[slot] = 0; continue; }
+    out[slot] = priceOf(c, { ...p, effects: (obj ? p.effects : p.profile?.effects) || [] }) ?? 0;
   }
   out.total = Object.values(out).reduce((a, b) => a + b, 0);
   return out;

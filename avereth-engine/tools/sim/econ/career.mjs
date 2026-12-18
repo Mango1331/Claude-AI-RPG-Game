@@ -229,7 +229,7 @@ export function job(adv, model, offer, home, opts = {}) {
     return r;
   };
   const go = travel(offer.site);
-  out.out = { outcome: go.outcome, minutes: go.minutes, halts: go.halts.length };
+  out.out = { outcome: go.outcome, minutes: go.minutes, halts: go.halts.length, ...(go.outcome === 'death' ? { foes: go.halts.at(-1)?.fight?.foes || [] } : {}) };
   if (go.outcome === 'death') return { ...out, outcome: 'death' };
   if (go.outcome === 'arrived') {
     const row = offer.row || {}, work = offer.work || null;
@@ -256,7 +256,7 @@ export function job(adv, model, offer, home, opts = {}) {
   } else out.outcome = go.outcome === 'returned' ? 'retreat' : 'stuck';
   if (adv.s.scene.at !== home) {
     const back = travel(home);
-    out.back = { outcome: back.outcome, minutes: back.minutes, halts: back.halts.length };
+    out.back = { outcome: back.outcome, minutes: back.minutes, halts: back.halts.length, ...(back.outcome === 'death' ? { foes: back.halts.at(-1)?.fight?.foes || [] } : {}) };
     if (back.outcome === 'death') return { ...out, outcome: 'death' };
     if (!['arrived', 'returned'].includes(back.outcome)) return { ...out, outcome: 'stuck' };
   }

@@ -40,6 +40,8 @@ node tools/sim/cli.mjs run tools/sim/configs/e5_builds.json --workers auto      
 node tools/sim/cli.mjs run tools/sim/configs/e5_ward.json --workers auto         # Ward gegen Angriff (Klassen-Fachplan §1)
 node tools/sim/cli.mjs run tools/sim/configs/e5_career.json --workers auto       # Laufbahnen mit Entwicklung
 node tools/sim/cli.mjs run tools/sim/configs/e6_adventure.json --workers auto    # gemeinsame Abenteuerschleife
+node tools/sim/cli.mjs run tools/sim/configs/e7_rise.json --workers auto         # F→E: Kaufstrategien, Risiko, Gruppen, Klassen
+node tools/sim/cli.mjs run tools/sim/configs/e7_risk.json --workers auto         # vorsichtig gegen riskant, Rücksprung und Ende
 node tools/sim/cli.mjs run <config.json> --workers auto       # Worker-Threads
 node tools/sim/cli.mjs test                                    # alle Werkzeugtests (tools/sim/**/*.test.mjs)
 ```
@@ -221,4 +223,15 @@ einer Zeile je Ereignis.
 
 Fallschlüssel `adventure.run`: `cls`, `level`, `potions`, `strategy`, `strategy_overrides`, `profile`, `companions`,
 `build`, `home`, `death_policy`, `max_contracts`, `stop_level`, `max_days`, `market`, `fallback` (`lab` oder `wait`),
-`idle_days`, `retries`, `max_fights`.
+`idle_days`, `retries`, `max_fights`, `label` (Name der Reihe).
+
+**Reihen (Etappe 7).** Mit `pair_ignore: ["strategy", "market", "strategy_overrides", "label"]` laufen alle Reihen
+einer Klasse und Wiederholung auf demselben Seed. `reference: {label}` in der Konfiguration vergleicht jede Reihe gepaart
+mit der Referenz (gleicher Seed, gleiche Todesregel): Tage und Eingaben bis Rang E als Differenz, Anteil schneller,
+Tode, McNemar für „Rang E erreicht“. Der Bericht fasst außerdem je Reihe (über die Klassen) und je Klasse (nur
+Solo-Reihen) zusammen. Jede Zeile trägt `gear_gold` (Engine-Preis `priceOf` der getragenen Ausrüstung, Startausrüstung
+0), `gear_ranks` (Rang je Waffe, Rüstung, Nebenhand) und `potions_left`.
+`e7_rise.json`: bis Level 15, Kaufstrategien `beobachtet`, `sofortkaeufer`, `zielsparer`, Risiko `vorsichtig`,
+`draufgaenger`, Gruppen `gruppe1`, `gruppe2`, drei Klassen, gepaart mit `sofortkaeufer`.
+`e7_risk.json`: bis Level 15, `vorsichtig`, `sofortkaeufer`, `draufgaenger`, `riskant` (Arbeitswunsch 6–8 Level über
+dem eigenen, keine Tränke) mit Rücksprung und mit Ende, gepaart mit `vorsichtig`.

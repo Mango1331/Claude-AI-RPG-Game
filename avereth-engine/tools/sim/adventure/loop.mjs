@@ -107,6 +107,9 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
       if (idle < idleDays || fallback === 'wait') { idle++; run.idle_days++; waitForMorning(adv); after('idle'); n--; if (run.idle_days > 60) { run.ended = 'idle'; break; } continue; }
       // the economy lab's board gives the work (marked); paid as the turn-in books it (econ/career.mjs payContract)
       lab = boardOffer(adv, model, S, run, rings);
+      // its own situation tags (job<n>), as career() counts them: a ref used again would name an earlier group to the
+      // product's world (a newcomer numbered onto a group present here is taken for it, Etappe 7)
+      adv.count('jobs');
       run.fallbacks++;
       run.assumptions.add('lab-board-fallback');
     }
@@ -120,6 +123,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     clearScene(adv);
     const row = { n: run.contracts.length + 1, source: pick ? 'guild' : 'lab', id: q?.id || null, title: q?.title || `${lab.fam} (lab board)`, rank: q?.rank || null,
       species: q?.hunt?.species || null, window: q?.hunt?.levels || null, need, outcome: res.outcome, retry: !!pick?.retry, fights: res.fights.length,
+      ...(res.outcome === 'death' ? { death: res.out?.outcome === 'death' ? { where: 'road out', foes: res.out.foes } : res.back?.outcome === 'death' ? { where: 'road back', foes: res.back.foes } : { where: 'site', foes: res.fights.at(-1)?.foes || [] } } : {}),
       pc_level: adv.pc.level, minute: adv.minute - minute0, input: in0 };
     if (res.outcome === 'death') {
       run.deaths++;

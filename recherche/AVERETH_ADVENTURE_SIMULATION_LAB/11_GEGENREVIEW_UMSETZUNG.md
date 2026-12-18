@@ -179,3 +179,26 @@ Die vier Restbefunde und Vertreiben bilden die letzte kleine Korrekturrunde am W
 - Anschließend erste gezielte F/E-Balancingrunde gemäß Kapitel 10. Das Labor bleibt getrennt vom Produkt, lokal ohne LLM und erweiterbar. Dungeons (vollständige mehrstufige Läufe), NPC-KI, weitere Statuswirkungen, D/C und abstrahierte Schlachten sind spätere konkrete Erweiterungen, keine Voraussetzungen für den Einstieg. Noch keine Produktwerte ändern.
 
 Dieser GPT-Nachtrag dokumentiert die unabhängige Abschlussprüfung und die Empfehlung zur offenen Design-/Arbeitsfrage; die vier Restkorrekturen, Vertreiben und der PULSE-Anschluss sind noch nicht umgesetzt.
+
+## Abschlusskorrektur umgesetzt (18.12.2026)
+
+Claude, auf dem Laborbranch als [`be46ba08`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/be46ba08) (Remote-HEAD geprüft). Grundlage weiter .311; `src/`, `content/`, `tests/` unverändert.
+
+| ID | Umsetzung |
+|---|---|
+| ASL-R01 | `pairsOf` vergleicht auch den Seed. Ein Paar auf anderem Seed bleibt draußen und erscheint als `seed_mismatch` mit dem Hinweis **Konfigurationsfehler** (Achse fehlt in `pair_ignore`) im Bericht von `adventure.run` und `progression`. Die Gegenprobe aus R01 ohne `pair_ignore` ergibt jetzt 0 Paare und 1 auf anderem Seed. |
+| ASL-R02 | `field` ist ein eigener Eingabeschlüssel (Fang und Vertreiben, Fehlversuche eingeschlossen). Jede Zeile trägt `inputs_by` (Summe = `inputs`) und bei Rücksprüngen `effort.lost_by`. |
+| ASL-R03 | Spieler- und Gegnerlevel werden bei jedem Kampfbeginn festgehalten (`pc_level`, `foe_levels`, `foe_types`), auch im Reisehalt und beim ersten Tod. Der Abstand wird daraus berechnet; Eliten zählen getrennt. Die Begegnungstabelle wird je Variante geführt und liest kein `9*` mehr als Zahl. |
+| ASL-R04 | Der Runner prüft mit `checkCases` vor dem ersten Job jede Aufgabe: Jeder Task listet seine Schlüssel. Ein unbekannter Schlüssel bricht ab mit `config: <Aufgabe> does not take "…"`. Alle 20 vorhandenen Konfigurationen bestehen die Prüfung. |
+| Vertreiben | `kinds: [..., "drive"]`, `drive_tries` (3). Die Besetzung bucht `dutyEvents`. Je anwesendem Besetzer gibt es `#field drive` (leichte WIL-Probe); sind keine da, `#field stand` (Wache bis zur Rückkehr oder zum Fensterende). Das Urteil fällt die Engine am Fensterende, danach folgt die Abgabe mit Lohn. Das Rundenende des Produkts (`windowEvents`, `impossibleEvents`, `slipMarks`) läuft beim Betreten der Halle: Ist das Fenster ohne Erfolg verstrichen, setzt die Engine den Auftrag auf gescheitert (`failed`, ohne Lohn und ohne Strafe). Keine eigene Erfolgsquote, keine automatische Belohnung. Reine Jagd- und Fangkonfigurationen bleiben unverändert (Standard `["hunt"]`). |
+
+**Prüfung einmal am Abschlussstand.** `node tools/sim/cli.mjs test`: 58/58. Neue Gegenfälle für R01–R04 und für das Vertreiben: ein Auftrag bestanden und bezahlt, einer nach Fehlprobe ohne Lohn heimgekehrt und von der Engine als gescheitert gesetzt. Kleiner Mix `e8_mix.json` (drei Klassen, drei Wiederholungen, nur Jagden gegen Jagd + Fang + Vertreiben):
+
+- 18/18 gültige Zeilen, keine Zustandsverletzung.
+- 9 Paare auf gleichem Seed, 0 auf anderem.
+- Alle erreichen E.
+- Im Mix 10 Fangabgaben und 3 bezahlte Vertreibungen; 28 Feldeingaben; Proben AGI 10/11, WIL 6/11.
+
+Das ist ein Funktionsbeleg, keine Balanceaussage.
+
+**Weiter.** Das Labor bleibt auf .311. Sobald PULSE II auf A0 produktiv integriert ist, wird der aktuelle Produktstand einmal gemeinsam übernommen und PULSE an das Labor angeschlossen (keine doppelte Aktualisierung). Danach beginnt das Balancing nach Kapitel 10. Eine weitere allgemeine Perfektionierungsrunde der Werkzeuge ist nicht vorgesehen.

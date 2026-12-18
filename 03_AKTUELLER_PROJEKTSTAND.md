@@ -2,9 +2,11 @@
 
 **Verbindlich für Folgeaufträge** · [Pre-Beta bis zur ausdrücklichen Beta-Entscheidung](01_ARBEITSWEISE_GPT_CODEX.md#spielstände-vor-der-beta--verbindlich-seit-30112026) · [Gezielte Testauswahl](01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie) · [Etappen](06_PATCH10B_MASTERPLAN_UND_REVIEWS.md) · [Ausführlicher Snapshot](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/03_AKTUELLER_PROJEKTSTAND.md)
 
-## Stand 17.12.2026
+## Stand 18.12.2026
 
 **A0 .307 · [Renderingarchitektur](recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md) · [`ddcf289b9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ddcf289b958dddd59578342a038788f296694846)**. Freigegeben ist die weiterentwickelte Kampfbühne (ENT-509). U35-04 bis 09 und die Atlas-Testkorrektur UIR-GPT-01 sind integriert. Release OK mit 1.034/1.036, nur die registrierten Altfälle Scarp Hold und Gildenweg. Persönliche Installation unverändert.
+
+**Zur Gegenreview · [Nachtfalter](recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md)** auf `integration/nachtfalter` · `f92ec335e`, Basis A0 .307. Die Nutzerauswahl umfasst Atlas IV, Reise, Zauberschrift und NPC-Sprechblasen (ENT-510–512). [Sichtung](recherche/AVERETH_CREATIVE_PLAYGROUND/integration/Sichtung.html) und Quick mit 224/226, nur die beiden registrierten Altfälle. A0-Übernahme offen. [Claude-Korrektur G1/G2/G4](testrun_10b/openrouter-naturtest-307k-vorbereitung/GPT_GEGENREVIEW.md) bleibt separat.
 
 **.305 · [Codekonsolidierung Phase 1](recherche/AVERETH_CODEKONSOLIDIERUNG/05_UMSETZUNG_PHASE_1.md)** · [GPT-GO](recherche/AVERETH_CODEKONSOLIDIERUNG/08_GPT_ABSCHLUSSGEGENREVIEW_PHASE_1.md). Es gilt ausschließlich V4, Pfad C, Ruleset 2 ohne private Quests. Für Chats vor .305 gilt ein Neustart. Offen für die unbeauftragte Phase 2 bleiben c-Flag, `applyWorld`/world.js, Vertrag v1, Alt-Räume und ruleset-geschlüsselte Contentdaten.
 

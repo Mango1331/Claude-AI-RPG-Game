@@ -1,0 +1,14 @@
+
+> avereth-engine@4.3.0-c.6.6.307 test:quick
+> node tools/test_profile.mjs quick --
+
+node passed (8864 ms) 224/226 · Fehler 2 · Abbruch 0 · Skip 0 · TODO 0
+bekannt tests/v4/living_world.test.js · World | Scarp Hold through the host, mixed encounter, player targets, saved roles, clear
+bekannt tests/v4/quest_families.test.js · the real walk from the hall takes 15 minutes, including after a saved event fold
+[test:quick] 4.3.0-c.6.6.307 f92ec335 · 22 Dateien · 8.9 s · OK · 2 bekannte Fehler
+Entwicklungssatz, keine Abnahme. Themen: regeln, spielerhoheit, handel, quests, kampf, welt, save, vertraege, buehne, host, werkzeuge
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-17:** 213 Einträge (47 umgesetzt, 74 teilweise, 90 nicht umgesetzt, 2 ungeklärt) · 509 Entscheidungen.
+**Stand 2026-12-18:** 213 Einträge (47 umgesetzt, 74 teilweise, 90 nicht umgesetzt, 2 ungeklärt) · 512 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -781,6 +781,9 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-507](ideenregister/REGISTER.md#ent-507) | Handel Stufe 3 umgesetzt: Zustimmung über das gemeinsame Angebotsbuch (Build .304) | festgelegt | Nutzer (Auftrag „Handelskorrektur und Abschluss der Architekturvereinfachung“, 17.12.2026), angewandt nach den Abnahmekriterien des Nachvergleichs | gilt |
 | [ENT-508](ideenregister/REGISTER.md#ent-508) | Atlas IV und funktionale Stadtviertel auf A0 übernehmen | festgelegt | Nutzer nach GPT-Gegenreview und Korrektur AT4-GPT-01 | gilt |
 | [ENT-509](ideenregister/REGISTER.md#ent-509) | Weiterentwickelte Kampfbühne und Renderingarchitektur auf A0 übernehmen | festgelegt | Nutzer nach Sichtung und GPT-Gegenreview | gilt |
+| [ENT-510](ideenregister/REGISTER.md#ent-510) | Nachtfalter selektiv in Atlas IV und die bestehende Kampfpartitur übernehmen | festgelegt | Nutzer nach dem GPT-Gegenreview der Kreativstudie | gilt |
+| [ENT-511](ideenregister/REGISTER.md#ent-511) | Öffentliche NPC-Porträts und unterbrechbare Sprechblasen für Belege und Erzählung | festgelegt | Nutzer nach dem GPT-Gegenreview der Kreativstudie | gilt |
+| [ENT-512](ideenregister/REGISTER.md#ent-512) | Gegenstandsdrehung und Explosionsansichten für Ausrüstung und Handwerk vormerken | festgelegt | Nutzer nach dem GPT-Gegenreview der Kreativstudie | gilt |
 
 ## Historische Quellen
 

@@ -2,7 +2,7 @@
 
 [**Sichtung.html herunterladen**](Sichtung.html) · [Sechs Einblicke](Einblicke.jpg) · [Quellcode und Browserprüfung](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/05f8753c45cefebc9a5cf30574e8f4e68d988554/avereth-engine/tools/creative_playground)
 
-**Creative Playground · 18.12.2026** · Eigenständige Bildstudie auf [A0 .307](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ddcf289b958dddd59578342a038788f296694846). Die Auswahl der Favoriten ist offen. Es gab keine Produktübernahme.
+**Creative Playground · 18.12.2026** · Eigenständige Bildstudie auf [A0 .307](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ddcf289b958dddd59578342a038788f296694846). Die ursprüngliche Studie ist erhalten. [Die spätere Nutzerauswahl und der Kandidat zur Gegenreview](integration/README.md) haben eine [eigene interaktive Sichtung](integration/Sichtung.html).
 
 Ein kleiner Falter zieht über das beleuchtete Relief von Ashbridge. Im Fenster der Gilde flattert er vor den Fahnen. Im Gespräch trägt Neris ihn als Brosche. Erst aus der Nähe sieht man, wie die Flügel aus Glas und Messing ineinandergreifen. Ein Motiv verbindet Karte, Figur und Fundstück, auch wenn sie in ganz verschiedenen Maßstäben erscheinen.
 

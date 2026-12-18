@@ -1,6 +1,6 @@
 {
  "meta": {
-  "stand": "2026-12-17",
+  "stand": "2026-12-18",
   "produkt": "cd5a9536642524b8cb8e47140aae1e6258445928",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
@@ -10751,7 +10751,8 @@
     "PROG-15",
     "ENT-153",
     "ENT-497",
-    "ENT-498"
+    "ENT-498",
+    "ENT-512"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10796,6 +10797,10 @@
     [
      "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ],
+    [
+     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
     ]
    ],
    "beobachtung": "Forschung G: freiwillige Anfertigung bei Handwerkern bestätigt (G6-B); G05: Material je Räumung 8–55 cp, zwei bis drei Räumungen je Stück lediglich Simulationshypothese, keine Grindvorgabe; Trophäen-Unikate über PROG-15. G §5: vor Crafting/Anfertigung gemeinsame Ausrüstungsprofil- und Bestandspfade E1 prüfen; Herkunft und echte Materialmengen erhalten."
@@ -12392,7 +12397,8 @@
     "ENT-488",
     "ENT-490",
     "ENT-508",
-    "ENT-509"
+    "ENT-509",
+    "ENT-510"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12454,6 +12460,10 @@
     [
      "Renderingarchitektur auf A0 · .307",
      "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md"
+    ],
+    [
+     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
     ]
    ],
    "nutzen": "Bekannte Siedlungen, Orte und tatsächlich bekannte Verbindungen außerhalb von Dungeons; bessere Orientierung und Reiseentwürfe, keine erfundene Geometrie oder Offenlegung unbekannter Orte.",
@@ -12568,7 +12578,8 @@
     "NPC-14",
     "ENT-90",
     "ENT-94",
-    "UI-31"
+    "UI-31",
+    "ENT-511"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12606,6 +12617,10 @@
     [
      "Bühne III · Aufnahmen und Varianten",
      "recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md"
+    ],
+    [
+     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
     ]
    ],
    "nutzen": "Übersicht bereits kennengelernter Personen, bekannte Rollen, gemeinsame Erlebnisse und letzter bekannter Aufenthaltsort; keine verborgene Haltung oder internen Persönlichkeitsdaten.",
@@ -12682,7 +12697,8 @@
     "UI-31",
     "ENT-487",
     "ENT-489",
-    "ENT-509"
+    "ENT-509",
+    "ENT-512"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12731,6 +12747,10 @@
     [
      "Renderingarchitektur auf A0 · .307",
      "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md"
+    ],
+    [
+     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
     ]
    ],
    "nutzen": "Verständlicher Vergleich von getragenen und verfügbaren Gegenständen, vorhandenen Werten und relevanten Auswirkungen; keine zweite Berechnung der Spielmechanik.",
@@ -16533,7 +16553,9 @@
     "ENT-490",
     "ENT-491",
     "ENT-508",
-    "ENT-509"
+    "ENT-509",
+    "ENT-510",
+    "ENT-511"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16726,6 +16748,10 @@
     [
      "Produktmessung und Gegenprobe",
      "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/messung/README.md"
+    ],
+    [
+     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
     ]
    ]
   },
@@ -31350,6 +31376,101 @@
     [
      "Produktstand .307",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/ddcf289b958dddd59578342a038788f296694846/avereth-engine/docs/BUILD_307_BUEHNE.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-510",
+   "titel": "Nachtfalter selektiv in Atlas IV und die bestehende Kampfpartitur übernehmen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer nach dem GPT-Gegenreview der Kreativstudie",
+   "gueltig": "gilt",
+   "grund": "Der Nutzer bestätigt die Empfehlungen der Gegenreview. Relief und Miniaturen sind eine Variante derselben Karte. Inszenierung, Schauglas, Wege und Halte verwenden bekannte Orte, erreichbare Aktionen, berechnete Abschnitte und bestätigte Ereignisse. Zauberkreise, Flugformen und Nachhall bauen auf der .307-Bühne auf. Neue Ganzkörperprogramme bleiben im Experiment. Kandidat f92ec335e wartet auf GPT-Gegenreview und Freigabe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "18.12.2026 (Auswahl für die Gegenreview, A0 weiterhin .307)",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-I1",
+    "UI-31",
+    "ENT-508",
+    "ENT-509"
+   ],
+   "belege": [
+    [
+     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
+    ],
+    [
+     "GPT-Gegenreview der Studie",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/GPT_GEGENREVIEW.md"
+    ],
+    [
+     "Nachtfalter · ursprüngliche Sichtung",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-511",
+   "titel": "Öffentliche NPC-Porträts und unterbrechbare Sprechblasen für Belege und Erzählung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer nach dem GPT-Gegenreview der Kreativstudie",
+   "gueltig": "gilt",
+   "grund": "Der Nutzer erweitert die Neris-Studie auf wiedererkennbare NPCs. Unterschiedliche vorbereitete Sätze dürfen nur ein tatsächlich gebuchtes Ergebnis bestätigen. Direkte Rede folgt dem sichtbaren Erzählstrom, bei mehrdeutiger Zuordnung mit neutralem Zeichen. Der gesamte Text bleibt im Chat. Es gibt keine zusätzliche Modellrolle, Erzählentscheidung oder Sperre der Eingabe. In f92ec335e für die Gegenreview umgesetzt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "18.12.2026 (Auswahl für die Gegenreview, A0 weiterhin .307)",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "UI-I3",
+    "ENT-509",
+    "ENT-510"
+   ],
+   "belege": [
+    [
+     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
+    ],
+    [
+     "GPT-Gegenreview der Studie",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/GPT_GEGENREVIEW.md"
+    ],
+    [
+     "Nachtfalter · ursprüngliche Sichtung",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-512",
+   "titel": "Gegenstandsdrehung und Explosionsansichten für Ausrüstung und Handwerk vormerken",
+   "art": "festgelegt",
+   "entscheider": "Nutzer nach dem GPT-Gegenreview der Kreativstudie",
+   "gueltig": "gilt",
+   "grund": "Drehbare Gegenstände, auseinandergezogene Baugruppen, mechanischer Schmuck und besondere Fundstückanimationen bleiben im Creative Playground als Referenz erhalten. Eine Gegenstandsarchitektur ist bis zur später beauftragten Ausrüstungs- und Handwerkerweiterung zurückgestellt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "18.12.2026 (Auswahl für die Gegenreview, A0 weiterhin .307)",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-I5",
+    "HANDEL-08",
+    "ENT-510"
+   ],
+   "belege": [
+    [
+     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
+    ],
+    [
+     "GPT-Gegenreview der Studie",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/GPT_GEGENREVIEW.md"
+    ],
+    [
+     "Nachtfalter · ursprüngliche Sichtung",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/README.md"
     ]
    ]
   }

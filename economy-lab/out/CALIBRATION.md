@@ -93,6 +93,14 @@ Werte als Median (p25–p75). Beobachtung, kein Sollwert.
 | ai_natural_C2 | 11 | 39 (25–47) | 4 (2.5–4) | 16.38 (11.67–22.03) | 76.92 (69.09–279.55) | 64.52 (48–93.07) | 60 (59.5–151) | 18.9 (10.79–26.03) | – | 29 (24.5–33.5) n=2 | 96 (96–96) n=1 | – |
 | ai_knowing_C3 | 4 | 41.5 (37–47.75) | 6 (4.5–7.25) | 40.48 (24.73–53.83) | 516.22 (361.49–619.57) | 184.73 (145.27–202.5) | 204.5 (130–262.75) | 31.23 (24.98–33.6) | – | 35 (28–36) n=3 | – | – |
 
+Geldflüsse je 100 Eingaben, gepoolt je Segment:
+
+- **user_human**: quest:guild +466.3, sale +31.7, loot:coins +7.6, service:bath -1.8, service:healing -8.8, service:lodging -15.5, payment:other -22, skill_source -35.2, registration -41.1
+- **ai_user_sim_C1**: quest:guild +181.5, sale +18.9, loot:coins +0.6, consumable:restore -0.1, service:bath -0.2, goods:other -0.3, service:meal -1.8, service:healing -2.1, service:lodging -5.9, registration -45.5
+- **ai_natural_C1**: quest:guild +80.8, sale +6.5, income:other +4, loot:coins +0.2, consumable:restore -0.1, service:travel -0.1, service:bath -0.1, supplies -0.1, goods:other -0.4, service:other -1.3, payment:other -1.8, quest:share_out -2.5, service:healing -2.6, service:meal -2.8, service:lodging -4.1, expense:other -4.3, gear -7.8, registration -26.5
+- **ai_natural_C2**: quest:guild +287.6, loot:coins +1.1, income:other +1.1, payment:other -0.4, supplies -0.6, service:other -0.9, service:lodging -1.5, service:meal -2.4, quest:share_out -15.5, skill_source -17.2, registration -42.9
+- **ai_knowing_C3**: quest:guild +476.9, sale +11.6, service:other -1.7, supplies -5.2, goods:other -7.5, consumable:restore -11, service:lodging -12.1, quest:share_out -38.7, registration -46.2, skill_source -46.2
+
 ## Lange Läufe
 
 | Pfad | Kohorte | Build | Quelle | Klasse | Eingaben | Level | XP | Endgold | Quests | Kämpfe | Tod | Ausr.-Käufe | Wechsel |

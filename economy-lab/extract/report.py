@@ -205,6 +205,12 @@ def main(src, outdir):
                     for r in rs if any(x["level"] >= Lv and x["input"] is not None for x in r["levels"])]
             if vals:
                 sg["inputs_to_level"][Lv] = band(vals)
+        # gepoolte Geldflüsse je 100 Eingaben (Summe der Buchungen / Summe der Eingaben)
+        pool, n_in = {}, sum(r["inputs"] for r in rs)
+        for r in rs:
+            for k_, v_ in r["flows"].items():
+                pool[k_] = pool.get(k_, 0) + v_
+        sg["flows_per_100_pooled"] = {k_: round(100 * v_ / n_in, 1) for k_, v_ in sorted(pool.items(), key=lambda t: -t[1])}
         cal["segments"][sname] = sg
 
     # Einzelliste der langen Läufe (für Nachvollzug)
@@ -293,6 +299,12 @@ def write_md(cal, path):
         il = s_["inputs_to_level"]
         L.append(f"| {k} | {s_['n']} | {fmt(s_['inputs'])} | {fmt(s_['final_level'])} | {fmt(s_['xp_per_input'])} | {fmt(s_['income_per_100'])} | {fmt(s_['spend_per_100'])} | {fmt(s_['gold_end'])} | {fmt(s_['game_min_per_input'])} | {fmt(s_['real_min_per_input'])} | "
                  + " | ".join((fmt(il.get(x)) + f" n={il[x]['n']}") if il.get(x) else "–" for x in (5, 9, 11)) + " |")
+    L.append("")
+    L.append("Geldflüsse je 100 Eingaben, gepoolt je Segment:")
+    L.append("")
+    for k, s_ in cal["segments"].items():
+        fl = ", ".join(f"{kk} {vv:+g}" for kk, vv in s_["flows_per_100_pooled"].items())
+        L.append(f"- **{k}**: {fl}")
     L.append("")
     L.append("## Lange Läufe")
     L.append("")

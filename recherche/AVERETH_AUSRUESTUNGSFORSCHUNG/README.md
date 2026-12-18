@@ -1,10 +1,12 @@
 # Avereth · Die Rüstkammer der sieben Gebiete
 
-**Fachlich abgeschlossen · Designrichtung freigegeben · 16.12.2026**
+**18.12.2026 · Designrichtung freigegeben · Fachplan auf Basis von A0 .308 zur unabhängigen Gegenreview**
 
-[GPT-Gegenreview, Nutzerentscheidungen und offene Fragen](08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md) · ENT-495–498
+[**Fachplan I + II**](09_FACHPLAN.md) · [**Prüfauftrag an GPT**](10_GPT_GEGENREVIEW_AUFTRAG.md) · [Bisheriger GPT-Gegenreview und Nutzerentscheidungen ENT-495–498](08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md)
 
-Qualität und Herkunft bestimmen gemeinsam die besonderen Möglichkeiten eines Stücks. Für F/E dienen etwa 10–16 einfache Effektvarianten als Orientierung. Der gemeinsame Fachplan folgt nach Abschluss, Gegenreview und Klärung der Kampf- und Handelsforschung. Keine Produktbeauftragung und kein Merge.
+Der Fachplan verbindet Ausrüstung mit Kampf, gemeinsamem Angebotsbuch, Aufträgen und Heldenatelier. Er folgt einem Stück vom Fund bis zum Weiterverkauf. Die 14 vorgeschlagenen F/E-Wirkungen, Verteilungen und Fundorte sind Gegenstand der Prüfung. Die Gegenstandsinspektion kann mit dem vorhandenen Symbol beginnen. Drehung und Explosionsansicht bleiben vorgemerkt.
+
+[Planstand auf dem Experimentierbranch](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/6821088110b7b4194b0ce17275139528bf237b35/labor/gear) · Unabhängiges Urteil ausstehend. Die spätere Umsetzung erfordert einen gesonderten Auftrag auf dem dann freigegebenen A0. Keine Integration des Laborzweigs.
 
 ## Ursprüngliche Forschung vor der Entscheidung
 
@@ -53,6 +55,6 @@ Die beiden höchsten Qualitäten automatisch auszuzeichnen wäre leichter zu erk
 - Die Anprobe verwendet Grundprofile und berechnet die vier Ausrüstungswerte samt aktiven einfachen Kampfwertboni. Weitere Wirkungen werden erläutert. Die Figuren zeigen die Grundform von Ausrüstung. Es gibt keine vollständige Kampfsimulation, keine Produktabnahme, keine historische Testkampagne und keine kostenpflichtigen Modellaufrufe.
 - Eigene Vektorsymbole, Screenshots der Sichtung und Bühnengrafiken aus A0 unter src/ui/stage mit rig.js, scenery und fonts. Die OFL-Lizenztexte der drei eingebetteten Schriften stehen im HTML. Keine übernommenen Grafiken der untersuchten Fremdspiele.
 
-**Nächster Entscheidungspunkt** ist die Sichtung mit unabhängigem GPT-Gegenreview. Die Ergebnisse von Kampf- und Handelsforschung sind vor einem Fachplan abzugleichen. Kein Integrationsauftrag.
+Die seinerzeit offene Designfrage ist in [Kapitel 08](08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md) entschieden. Für den nächsten Schritt gilt der [Prüfauftrag zum Fachplan](10_GPT_GEGENREVIEW_AUFTRAG.md).
 
 > **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 1 Dateien (1.3 MiB; `*.zip`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

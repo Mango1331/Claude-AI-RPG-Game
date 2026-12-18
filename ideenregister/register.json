@@ -8799,7 +8799,7 @@
    "besitzstand": "",
    "rest": "F/E nach ENT-495/496. Auch reguläre Ausrüstung kann Effekte tragen. Für besondere Einzelstücke gilt weiterhin das bisherige Budget. Bisherige Unikatregel: Ein Stück aus außergewöhnlicher Herkunft (Trophäen-Anfertigung, Weltanker, Hort) trägt höchstens ein Merkmal aus dem vorhandenen Effektvokabular (core_stat_bonus nur always, stat_bonus, max_bonus, cost_reduction, resist; Bedingungen wie Passive) mit Budget ordinary bzw. rare; als weitere Quelle in effectSources neben Passiven und Klassenmerkmal unter den gemeinsamen Gesamtgrenzen; nur getragen wirksam. Trophäen-Unikate durch Weltinhalt begrenzt (heute höchstens fünf Erstsieg-Rollen). Höhere Ränge später gesondert entscheiden. Echte Ausrüstungspfade (An-/Ablegen, Tausch, Weitergabe, Kampf, Ressourcen, Caps) prüfen.",
    "beobachtung": "G06: effectErrors validiert 4/4 sinnvolle und lehnt 4/4 falsche Merkmale ab; passiveTotals hält die Gesamtgrenze bei zusätzlichem Unikat. G06 simuliert Effektquelle über Passivenstruktur, keine vollständige Ausrüstungsintegration; sein Caps-Beispiel enthält zwei Effekte an einem simulierten Stück. Forschung J: wachsendes Erbstück widerspricht G5-B („fest bei Entstehung“); Alternative Umarbeitung = neue Entstehung G §5 vor Unikaten S3/B7 gemeinsame Ausrüstungstransformation mit vollständigem Profil, keine Neugenerierung/Verluste bei Loot/Tausch. B14 keine Verschmelzung verschiedener besonderer Merkmale. .281 (Etappe 6): Der Profilpfad hält spätere Merkmalsfelder über Besitzwechsel; G-K1 nicht gebaut.",
-   "bedingung": "Gemeinsamer Fachplan nach ENT-498. Umsetzung nicht beauftragt.",
+   "bedingung": "Fachplan I + II auf Basis von A0 .308 zur GPT-Gegenreview vorgelegt. ENT-498 bleibt maßgeblich. Umsetzung nicht beauftragt.",
    "leitplanke": "Keine parallele Bonusengine (Kanon §8), keine freien Modellwirkungen, kein Neu-Würfeln, kein Lootbox-Mechanismus (ENT-22); Merkmal bei Entstehung fest.",
    "einwaende": [],
    "spielerwunsch": "",
@@ -8829,6 +8829,10 @@
    "kennungen": [],
    "aliase": [],
    "belege": [
+    [
+     "Fachplan I + II · Planung auf A0 .308, Gegenreview ausstehend",
+     "recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/09_FACHPLAN.md"
+    ],
     [
      "Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen",
      "recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md"

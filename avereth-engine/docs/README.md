@@ -2,6 +2,7 @@
 
 | Datei | Inhalt |
 |---|---|
+| [KORREKTUR_307_G1_G2_G4.md](KORREKTUR_307_G1_G2_G4.md) | Korrekturbranch auf .307: aufgabengerechte Questvergütung, HUD-Annäherung vor dem Kampf, Revisionsstempel ohne Zeitdiagnose. Noch nicht in A0. |
 | [BUILD_307_BUEHNE.md](BUILD_307_BUEHNE.md) | Build .307 mit überarbeiteter Kampfbühne, Reiseübergang und PP-Fortschritt. Umstieg ab .305. |
 | [BUILD_306_ATLAS_IV.md](BUILD_306_ATLAS_IV.md) | Build .306 mit gemeinsamem Atlas, öffentlichen Stadtvierteln und Reiseplanung. Umstieg ab .305. |
 | [BUILD_304_HANDEL.md](BUILD_304_HANDEL.md) | Build .304: Handelsstufen 0–3 (ein Angebotsbuch, Planner-Vertrag cmd-2.0, Zustimmung Z1–Z6 ohne Wortlisten, R5, HF4-A), GPT-HU-01–06, Richtpreise, ST-Einstellungen für den persönlichen Test |

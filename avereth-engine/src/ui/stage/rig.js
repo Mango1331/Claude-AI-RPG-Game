@@ -262,6 +262,25 @@ function clipFor(type,action,weapon,recipe,loop) {
     return clip;
 }
 
+// Reuse the browser's parsed transforms as well as our sampled values.
+// Templates have no target or timeline. Their lifetime follows the clip.
+const idleEffects=new WeakMap();
+function startIdle(node,frames,options){
+    if(!node.ownerDocument?.timeline || typeof KeyframeEffect!=='function' || typeof Animation!=='function')
+        return node.animate(frames,options);
+    let template=idleEffects.get(frames);
+    if(!template){
+        template=new KeyframeEffect(null,frames);
+        idleEffects.set(frames,template);
+    }
+    const effect=new KeyframeEffect(template);
+    effect.updateTiming(options);
+    effect.target=node;
+    const animation=new Animation(effect,node.ownerDocument.timeline);
+    animation.play();
+    return animation;
+}
+
 export function playRig(el,action,duration=1000,recipe={},start) {
     const svg=el?.matches('.avs-rig')?el:el?.querySelector('.avs-rig');
     if(!svg||!Number.isFinite(duration)||duration<=0)return [];
@@ -297,7 +316,7 @@ export function playRig(el,action,duration=1000,recipe={},start) {
             frames=[{...frames[0],transform:initial},...frames.filter(f=>f.offset>=blend)];
         }
         if(!(name==='brace'&&clip.samples[0].brace)&&frames.every(k=>k.transform===frames[0].transform&&k.opacity===frames[0].opacity))continue;
-        const animation=node.animate(frames,options);
+        const animation=action==='idle'?startIdle(node,frames,options):node.animate(frames,options);
         tracks.set(animation,{node,frames,options,action});
         animations.push(animation);
     }

@@ -201,7 +201,7 @@ function field(v,panel,api,cs,a,p,cast) {
     return `<div class="ac-board" tabindex="0" aria-label="${list?'Figure list':'Combat positions'}">${main}${past?`<div class="ac-past">${past}</div>`:''}</div>`;
 }
 
-export function renderCombat(container,api,controls) {
+export function renderCombat(container,api,controls,prior=api.motion==='full'?camera(container):null) {
     const {state,content,revision,composer}=api;
     let cs=controls || composer.stageState();
     const previous=sessions.get(container);
@@ -229,12 +229,15 @@ export function renderCombat(container,api,controls) {
     const classes=['.ac-board','.ac-order','.ac-aim','.ac-tabs','.ac-actions'];
     const offsets=classes.map(s=>container.querySelector(s)).map(e=>[e?.scrollLeft || 0,e?.scrollTop || 0]);
     const focused=container.contains(document.activeElement)?document.activeElement:null;
-    const prior=api.motion==='full'?camera(container):null;
     cast.mount(root,'.ac-art');
     container.replaceChildren(root);
-    classes.forEach((s,i)=>root.querySelector(s)?.scrollTo(...offsets[i]));
     if(activeWard(state))glint(root.querySelector('[data-avs-figure="pc"]'),api.motion);
     breathe(root,api);
+    // New scrollports already start at zero. Restore actual offsets only,
+    // after starting the tracks so bridge reads the same layout.
+    offsets.forEach(([x,y],i)=>{
+        if(x || y)root.querySelector(classes[i])?.scrollTo(x,y);
+    });
     bridge(root,prior,api);
     if(focused) {
         const attr=focused.getAttributeNames().find(k=>k.startsWith('data-avs-'));

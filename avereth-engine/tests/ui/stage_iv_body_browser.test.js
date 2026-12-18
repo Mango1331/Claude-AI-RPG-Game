@@ -5,9 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { testBrowser, skip } from '../helpers/browser.js';
 
 
-test('Body IV | the arrow nock lies on the painted string in both directions', {
-    skip
-},async t=>{
+async function rigPage(t){
     const browser=await testBrowser();
     t.after(()=>browser.close());
     const page=await browser.newPage();
@@ -19,6 +17,34 @@ test('Body IV | the arrow nock lies on the painted string in both directions', {
         return route.fulfill({path:fileURLToPath(new URL('../../src/ui/stage'+file,import.meta.url))});
     });
     await page.goto('http://avereth.test/');
+    return page;
+}
+
+test('Body IV | idle clones retain independent targets, phase and timing',{skip},async t=>{
+    const page=await rigPage(t);
+    const result=await page.evaluate(async()=>{
+        const {rig,playRig,rigStart}=await import('/rig.js');
+        const host=document.querySelector('div');
+        host.innerHTML=rig({archetype:'mage'}).repeat(2);
+        const [left,right]=host.querySelectorAll('.avs-rig');
+        const a=playRig(left,'idle',3450),b=playRig(right,'idle',4024,{},{phase:.25});
+        for(const track of [...a,...b]){track.pause();track.currentTime=0;}
+        const same=b.every((track,i)=>right.contains(track.effect.target) &&
+            left.contains(a[i].effect.target) &&
+            JSON.stringify(track.effect.getKeyframes())===JSON.stringify(a[i].effect.getKeyframes()));
+        const timing=b[0].effect.getTiming();
+        const phase=rigStart(b).phase;
+        for(const track of a)track.cancel();
+        const active=right.getAnimations({subtree:true}).length;
+        for(const track of b)track.cancel();
+        return {same,phase,duration:timing.duration,loop:timing.iterations===Infinity,
+            independent:active===b.length && active>1,remaining:document.getAnimations().length};
+    });
+    assert.deepEqual(result,{same:true,phase:.25,duration:4024,loop:true,independent:true,remaining:0});
+});
+
+test('Body IV | the arrow nock lies on the painted string in both directions',{skip},async t=>{
+    const page=await rigPage(t);
     const out=await page.evaluate(async()=>{
         const {rig,playRig}=await import('/rig.js');
         const host=document.querySelector('div');

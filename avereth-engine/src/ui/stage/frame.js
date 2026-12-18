@@ -267,7 +267,7 @@ export function installStage({context,composer,enabled,projection,content,record
         const d=composer.stageState(state);
         const changed=origin!==chat || rev!==revision;
         const sameChat=origin===chat;
-        let previous;
+        let previous,combatPrior;
         if(changed){
             if(turn?.hasLine&&(head.failures?.length||state.encounter||state.entities?.pc?.status==='dead'||
                 state.scene?.at!==turn.place))voice.clear();
@@ -292,6 +292,15 @@ export function installStage({context,composer,enabled,projection,content,record
         api.pencil=pencil;
         api.gesture=motion==='full' && acting!=='quiet' && !state.encounter &&
             !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? waits.gesture(chat) : '';
+        // Read the outgoing pose before changing the backdrop, meters or board layout.
+        const {fight,kind,key:signature}=sceneModel({mode:state.mode,encounter:state.encounter,dead:m?.dead,
+            prep,controls:d,gesture:api.gesture,planning:api.planning,motion,combatReady:!!modules.combat});
+        const hold=d.busy && !api.planning && !pending && !fxMessage && scene.querySelector('.avs-combat') && fight;
+        const redraw=!hold && signature!==last;
+        if(redraw && sameChat && motion==='full'){
+            if(kind==='combat')combatPrior=camera(scene);
+            else if(kind==='tableau' && !pending?.combat && !covered)previous=camera(scene);
+        }
         if(root.dataset.acting!==acting)root.dataset.acting=acting;
         by('avs-again').disabled=d.busy || !!d.draft;
         // Keep Neu at the right edge. Stopp appears beside it so a fast, deliberate
@@ -308,12 +317,7 @@ export function installStage({context,composer,enabled,projection,content,record
             body.classList.add('avs-routes');composer.hub.refresh();
         }
         body.classList.toggle('avs-selection',!!modules.combat);
-        const {fight,kind,key:signature}=sceneModel({mode:state.mode,encounter:state.encounter,dead:m?.dead,
-            prep,controls:d,gesture:api.gesture,planning:api.planning,motion,combatReady:!!modules.combat});
-        const hold=d.busy && !api.planning && !pending && !fxMessage && scene.querySelector('.avs-combat') && fight;
         scene.inert=!!hold;
-        const redraw=!hold && signature!==last;
-        if(redraw && sameChat && motion==='full' && kind==='tableau' && !pending?.combat && !covered)previous=camera(scene);
         if(!hold && (!last || changed)){
             by('avs-hud').hidden=!by('chat').querySelector(copies);
             heading(state,m);
@@ -336,7 +340,7 @@ export function installStage({context,composer,enabled,projection,content,record
             if(typeof clearScene==='function')clearScene();clearScene=null;
             if(kind==='creation'){clearBoard();clearScene=creation(scene,api);}
             else if(kind==='combat'){
-                clearScene=modules.combat.renderCombat(scene,api,d);
+                clearScene=modules.combat.renderCombat(scene,api,d,combatPrior);
                 if(prev)scene.querySelector('[data-avs-skill="'+CSS.escape(prev)+'"]')?.focus({preventScroll:true});
             }else if(m){
                 clearScene=tableau(scene,api,m);

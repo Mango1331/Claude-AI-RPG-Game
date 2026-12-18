@@ -150,7 +150,7 @@ function rememberPulse(st,d){
         st.counts = { outdoor: 0, settlement: 0, dungeon: 0, ...(st.counts || {}) };
         st.counts[region] = d.open ? 0 : st.counts[region] + 1;
     }
-    if (d.open) st.recent = [...st.recent, { turn: d.turn, frame: d.frame, kind: d.kind, ...(typeof d.halt === 'boolean' ? { halt: d.halt } : {}) }].slice(-4);
+    if (d.open) st.recent = [...st.recent, { turn: d.turn, frame: d.frame, kind: d.kind, ...(d.encounter ? {family:d.encounter.family} : {}), ...(typeof d.halt === 'boolean' ? { halt: d.halt } : {}) }].slice(-4);
     st.pause = d.exposure === 'pause' ? { at: d.at, turn: d.turn } : null;
 }
 
@@ -165,6 +165,7 @@ export function bookRoadWindows(state,minutes,seq){
     for(const [after,kind] of checks){
         if(after>minutes)break;
         rememberPulse(st,{turn:road.turn,frame:'travel',exposure:'travel',kind,open:!!kind,
+            encounter:(stage || road).encounters?.[after],
             halt:road.halt && (!stage || road.stages.length===1) && after===checks.at(-1)[0]});
     }
     if(stage && minutes===stage.minutes && road.stages.length>1)road.stages.shift();
@@ -182,7 +183,7 @@ export function applyDomainEvent(state, e) {
             const st = state.pulse || (state.pulse = { v: 1, misses: 0, recent: [], pause: null });
             if (e.t === 'pulse.rolled') {
                 if(d.road){
-                    st.road={turn:d.turn,checks:clone(d.road.checks),halt:d.halt};
+                    st.road={turn:d.turn,checks:clone(d.road.checks),encounters:clone(d.road.encounters || {}),halt:d.halt};
                     if(d.road.stages){
                         st.road.stages=clone(d.road.stages);
                         for(const part of d.road.stages){

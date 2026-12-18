@@ -10,6 +10,7 @@
         "tests/unit/xp_balance.test.js",
         "tests/v4/b278_camp.test.js",
         "tests/v4/coverage.test.js",
+        "tests/v4/gear.test.js",
         "tests/v4/n10_1_search.test.js",
         "tests/v4/n10_hunt_search.test.js",
         "tests/v4/n10_per.test.js",

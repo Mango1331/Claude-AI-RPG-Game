@@ -1,3 +1,4 @@
+import {gearFeature} from '../../gear.js';
 // E3 (UI masterplan §6.4): the display panes "Aufträge", "Anwesende", "Inventar" and "Charakter" as pure functions of
 // the projected state: only what the HUD, #quests, #bag and #npc already show the player. The actions they offer are the
 // existing ones (a travel draft to a goal, "Benutzen" of an item the combat composer offers, #equip, the "Take…" draft
@@ -142,7 +143,7 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
     // .276 (review C4): with a foe at hand nothing goes by the silent system path; a restorative or food is a turn of the
     // story ("Benutzen…"), equipping, taking off and dropping are his own words (src/v4/native_actions.js adminBlocked)
     const foes = calm && !!adminBlocked(s);
-    const worn = Object.entries(sh.equipment || {}).filter(([, r]) => r).map(([slot, r]) => ({ slot, name: typeof r === 'string' ? content.items.get(r)?.name || r : r?.name || String(r), unequip: calm && !foes }));
+    const worn = Object.entries(sh.equipment || {}).filter(([, r]) => r).map(([slot, r]) => ({ slot, feature:gearFeature(r?.profile), name: typeof r === 'string' ? content.items.get(r)?.name || r : r?.name || String(r), unequip: calm && !foes }));
     const can = new Set(usable);
     const people = calm ? visiblePeople(s).filter((id) => s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && sideOf(s, id) !== 'hostile')
         .map((id) => ({ id, label: knownHandle(s, content, id) })) : [];

@@ -1,3 +1,4 @@
+import { mintGear } from '../gear.js';
 import { coinMove } from './cash.js';
 import { formatGold } from '../economy.js';
 import { recordWork, vestQuest, custodyPickups } from '../party_rewards.js';
@@ -4852,6 +4853,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const named = ` ${normText(String(d.name || '')).replace(/[^a-z-]+/g, ' ').trim()}`;
         const gearHead = (content.gear?.instances?.gear_kinds || []).some((k) => (k.words || []).some((w) => named.endsWith(` ${w}`) || named.endsWith(` ${w}s`)));
         const toolOnly = (d.equipment === false || (d.equipment == null && !gearHead)) && traits.profile?.kind === 'gear';
+        if (!toolOnly && traits.profile?.kind === 'gear' && (d.qty ?? 1) === 1)
+            traits.profile = mintGear(content,s,traits.profile,{kind:'find',key:id,label:holder.entity === 'pc' ? 'Field find' : 'Local stock'});
         emit({ t: 'object.created', d: { object: { id, name: String(d.name).slice(0, 80), kind: d.kind, stack: d.kind === 'resource', qty: d.qty ?? 1, unit: d.unit || null, ...(toolOnly ? { use: 'tool', profile: null } : traits), holder, marks: [], for_quests: q ? [q.id] : [], ...(box ? { in: box } : d.in && holder.loc ? { in_name: String(d.in).slice(0, 80) } : {}), source: { turn: s.turn, how: holder.entity === 'pc' ? (((auth.take || []).length || auth.gather) ? 'taken' : 'world_gift') : 'story', ...(engineDup?.possible ? { possible_duplicate_of: engineDup.possible.ids } : {}) } } } });
         if (campAt() && holder.loc === s.scene.at && !d.in) newlySeen.push(id);
         const key = normText(d.name);
@@ -5180,7 +5183,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             let creative = null;
             const said = regular && !higherNamed ? quoted(l) : null;
             if (regular && !higherNamed) {
-                const existing = openOffers(s).filter(o=>!o.bid && o.seller===seller).flatMap(o=>o.lines).find(x=>normText(l.what) === normText(x.what) && (x.qty??1)===(l.qty??1) && x.price_gold===said);
+                const matches = openOffers(s).filter(o=>!o.bid && o.seller===seller && o.at===s.scene.at).flatMap(o=>o.lines)
+                    .filter(x=>normText(l.what) === normText(x.what) && (x.qty??1)===(l.qty??1));
+                if (matches.length > 1 && matches.some(x=>x.profile?.gear_version)) {
+                    reject({...d,lines:[l]},'gear_offer','select a specific equipment line');
+                    return null;
+                }
+                const existing = matches.find(x=>x.price_gold===said);
                 if(existing) return {...existing,engine_price:true};
                 const profile = gearOfferProfile(content,l);
                 if (!profile && l.quality == null) creative = creativeGearProfile(content, l);
@@ -5268,6 +5277,23 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // Handel Stufe 1.2 (Fachplan Handel 11 §3.1, R3; HF1 a/b): Heil- und Stärkungsware hat ihren Katalogwert als
             // Engine-Preis wie F-Ausrüstung ihren Marktpreis; ein erzählter anderer Betrag ändert ihn nicht
             // Handel Stufe 2: beide über priceOf (eine Preisquelle je Schlüssel, Faktoren und Effektaufschlag)
+            if (profile.kind === 'gear' && !l.creative && content.gear.equipment_effects.ranks.includes(profile.rank)) {
+                if (line.qty !== 1 && ['superior','exceptional'].includes(profile.quality)) {
+                    reject({...d,lines:[l]},'gear_offer','individual equipment variants require one line per piece');
+                    return null;
+                }
+                if (line.qty === 1) {
+                    const prior = openOffers(s).filter(o=>!o.bid && o.seller===seller && o.at===s.scene.at).flatMap(o=>o.lines)
+                        .filter(x=>x.profile?.kind==='gear' && normText(x.what)===normText(line.what) && x.profile.rank===profile.rank && x.profile.quality===profile.quality);
+                    const match = displayedWare(s,{...line,profile},{seller,at:s.scene.at,resolve:true});
+                    if (match === false || prior.length > 1) {
+                        reject({...d,lines:[l]},'gear_offer','ambiguous equipment variant');
+                        return null;
+                    }
+                    profile = prior[0]?.profile || s.objects[match]?.profile || mintGear(content,s,profile,{
+                        kind:'offer',key:[seller,s.scene.at,tag,Object.keys(s.offers).length,line.id],base:l.base,label:s.entities[seller]?.name || 'Merchant stock'});
+                }
+            }
             const restoreEach = cPath && profile.kind === 'restore' && !l.creative ? priceOf(content, profile, market) : null;
             const retail = cPath && profile.rank === 'F' && !l.creative && !l.revised ? (profile.kind === 'gear' ? priceOf(content, profile, market) : null) ?? restoreEach : restoreEach;
             // Repeating an existing bargain never silently reprices that stored contract.

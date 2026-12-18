@@ -71,7 +71,7 @@ export const V4_EVENTS = new Set([
     'cmd.interpreted', 'cmd.resolved', 'cmd.completed', 'cmd.expired',
     'extract.applied', 'extract.failed', 'overreach.noted',
     // Patch 8: a Living Dungeon's structure, cycle and companies (src/v4/living.js)
-    'dungeon.established', 'dungeon.ahead', 'dungeon.slot', 'dungeon.part', 'dungeon.cleared', 'dungeon.reset', 'dungeon.party', 'dungeon.booked', 'dungeon.pass', 'dungeon.resource',
+    'dungeon.established', 'dungeon.ahead', 'dungeon.slot', 'dungeon.part', 'dungeon.cleared', 'dungeon.reset', 'dungeon.party', 'dungeon.booked', 'dungeon.pass', 'dungeon.resource', 'dungeon.gear_checked',
     // PULSE package A (src/v4/pulse.js): the one window of a turn, a pause block going on, the diagnosis of a reply
     'pulse.rolled', 'pulse.pause', 'pulse.outcome',
     // .281 Etappe 12 (G-M0): the one anchor stock of D and G (src/v4/anchors.js ANCHOR_EVENTS; named here, not imported:

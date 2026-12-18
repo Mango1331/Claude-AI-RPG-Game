@@ -1,3 +1,4 @@
+import {gearFeature} from '../../gear.js';
 import { tradeDraft, offerRows } from '../../trade_input.js';
 import { shopKind } from '../../v4/counter.js';
 import { knownHandle } from '../model/visibility.js';
@@ -189,6 +190,9 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             head.append(toggle);
         }
         detail.append(head);
+        const feature=gearFeature(p||s.objects[l.object]?.profile);
+        if (feature) detail.append(el('p','',feature));
+        for (const note of fit?.notes||[]) if (note!==feature) detail.append(el('small','',note));
         if (fit) {
             detail.append(el('small','',line(tried ? 'Anprobe' : 'Vergleich','Getragen',fit.name)));
             if (fit.blocked) return detail.append(el('p','ct-down','Rang zu niedrig.'));
@@ -225,7 +229,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             if(review)return cart.has(r)||invalid.has(r);
             if(!!r.offer.bid!==sale || (affordable && r.price>gold))return false;
             const p=r.line.profile || s.objects[r.line.object]?.profile || {};
-            return line(r.line.what,p.rank && 'Rang '+p.rank,grade[p.quality]).toLocaleLowerCase('de').includes(needle);
+            return line(r.line.what,gearFeature(p),p.rank && 'Rang '+p.rank,grade[p.quality]).toLocaleLowerCase('de').includes(needle);
         });
         for (const r of matches) {
             const {line:l, max, price, step} = r;
@@ -237,7 +241,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             const desc = el('span','ct-desc');
             const p = l.profile || s.objects[l.object]?.profile || s.objects[l.object] || {};
             card.dataset.grade = p.quality || '';
-            desc.append(el('strong','',l.what),el('small','',line(p.rank && 'Rang '+p.rank,grade[p.quality],stock(r,' verfügbar'))));
+            desc.append(el('strong','',l.what),el('small','',line(p.rank && 'Rang '+p.rank,grade[p.quality],p.effects?.[0]?.name,stock(r,' verfügbar'))));
             const cost=el('b',price > gold && !sale ? 'ct-down' : '',r.tag);
             view.append(symbol,desc,cost);
             const qty = el('div','ct-qty');

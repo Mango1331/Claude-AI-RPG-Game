@@ -1,4 +1,4 @@
-import { equipmentEvent } from '../gear.js';
+import { equipmentEvent, gearRoll, floorKey, mintGear } from '../gear.js';
 import { coinMove } from './cash.js';
 import { sharedFight } from '../combat_roles.js';
 // Prototype C (4.3.0-c.6.6.4): automatic loot at the end of a fight Alaric won. A video-game comfort the engine owns:
@@ -15,7 +15,7 @@ import { sharedFight } from '../combat_roles.js';
 import { splitPool } from '../progression.js';
 import { hash32, slug, normText } from '../util.js';
 import { kindShown } from './domain.js';
-import { gearProfile } from './items.js';
+import { gearProfile, gearBases, gearOfferProfile, gearOfferName, gearText } from './items.js';
 import { specialReward } from './special_rewards.js';
 
 const ORDER = ['F', 'E', 'D', 'C', 'B', 'A', 'S'];
@@ -58,7 +58,7 @@ const valueOf = (base, rank, factor) => Math.max(1, Math.round((base || 1) * fac
  */
 function piece(content, label, worn, from) {
     const profile = gearProfile(content, worn);
-    return profile ? { name: `${profile.rank}-Rank ${label}`, profile, from } : null;
+    return profile ? { name: profile.gear_version ? worn.name : `${profile.rank}-Rank ${label}`, profile, from } : null;
 }
 
 /**
@@ -101,7 +101,7 @@ export function lootEvents(s, content, enc) {
         else stacks.set(k, { ...item, qty });
     };
     let coin = 0;
-    const items = []; // non-stacking gear
+    const items = [], finds = new Map(); // non-stacking gear
     for (const c of Object.values(enc.combatants)) {
         if (c.id === 'pc' || enc.participation?.[c.id] || (sharedFight(enc) && c.side !== 'hostile') || c.current.escaped || c.current.surrendered) continue;
         if (pc.current.escaped && !c.current.resolution?.observedAfterFlight) continue;
@@ -110,6 +110,19 @@ export function lootEvents(s, content, enc) {
         const seed = `${enc.id}|${c.id}`;
         if (e.kind === 'creature') {
             const prof = e.profile || {};
+            const slot = e.slot;
+            if (slot?.role === 'minion' && content.gear.equipment_effects.ranks.includes(prof.rank)) {
+                const dungeon = s.dungeons?.[slot.dungeon];
+                const floor = dungeon?.run.floors[slot.floor];
+                const group = floor?.slots.find(g => g.id === slot.id);
+                // Mixed boss escorts are also stamped "minion". Check the original group.
+                if (group?.role === 'minion' && !group.taken && group.entities.includes(c.id) &&
+                    floor.instance === slot.instance && !dungeon.gear_checks?.[slot.floor]) {
+                    const key = floorKey(slot.dungeon,slot.floor);
+                    const order = JSON.stringify([slot.id,c.id]);
+                    if (!finds.has(key) || order < finds.get(key).order) finds.set(key,{order,e});
+                }
+            }
             const anchorId = prof.anchor || e.anchor;
             const anchor = content.anchors.get(anchorId);
             const rank = prof.rank || 'F';
@@ -153,7 +166,7 @@ export function lootEvents(s, content, enc) {
             // the one profile path (src/v4/items.js gearProfile): its own snapshot, Rank, quality and values, never the
             // Rank of the one who wore it (until .280: generated.rank, an F starter sword of a Level 16 person "E-Rank",
             // 200 cp). A piece an object stands behind is that object: it changes hands, it is not copied.
-            for (const slot of ['weapon', 'armor']) {
+            for (const slot of ['weapon', 'armor', 'offhand', 'clothing']) {
                 const g = e.sheet.equipment?.[slot];
                 const name = typeof g === 'string' ? content.items.get(g)?.name : g?.name;
                 if (!g || /improvised|unarmed|fists?/i.test(name || '')) continue;
@@ -193,6 +206,23 @@ export function lootEvents(s, content, enc) {
         }
         events.push({ t: 'entity.updated', d: { id: c.id, set: { looted: enc.id, ...(reward ? {reward: reward.meta} : {}) } } });
     }
+    // Resolve only after the usual eligibility and ownership checks. A miss is a booked result too.
+    for (const [key,{e}] of finds) {
+        const {dungeon:id,floor} = e.slot;
+        const unique = content.equipment.anchors.get(key);
+        let piece = null;
+        if (unique || gearRoll(s.rng?.seed,key,'floor.v1') < content.gear.equipment_effects.floor_chance) {
+            const all = gearBases(content).map(x => x.id);
+            const themed = content.monsters.loot.special.theme_pool[e.profile.anchor]?.filter(x => all.includes(x));
+            const pool = (themed?.length ? themed : all).slice().sort();
+            const base = unique?.base || pool[Math.floor(gearRoll(s.rng?.seed,key,'base.v1')*pool.length)];
+            const p = gearOfferProfile(content,{base,rank:unique?.rank || e.profile.rank,quality:unique?.quality || 'superior'});
+            const profile = mintGear(content,s,p,{kind:'dungeon',key,base,unique,label:`${s.dungeons[id].name} · level ${floor}`});
+            piece = profile.piece_id;
+            items.push({name:unique?.name || gearOfferName(profile),profile,from:e.id});
+        }
+        events.push({t:'dungeon.gear_checked',d:{id,floor,turn:s.turn,piece}});
+    }
     for (const [k, m] of stacks) {
         const a = allocated(m.name);
         const base = `obj.loot.${k}` + (a ? '.'+a.id : '');
@@ -215,7 +245,7 @@ export function lootEvents(s, content, enc) {
             rank: p.rank, gear: { slot: p.slot, atk: p.atk || 0, matk: p.matk || 0, def: p.def || 0, mdef: p.mdef || 0 },
             // Patch 7.1: the piece's own values as its profile (what it is worth, what it needs), fixed now
             use: 'equipment', profile: p } } });
-        lines.push(g.name);
+        lines.push(p.gear_version ? g.name + " · " + gearText(p) : g.name);
     }
     if (coin > 0) {
         const present=Object.keys(enc.participation || {}).filter(id=>{

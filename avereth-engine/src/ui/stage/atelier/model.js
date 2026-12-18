@@ -1,3 +1,5 @@
+import {gearFeature} from '../../../gear.js';
+import {compareEffects,fittedSheet} from '../../../gear_view.js';
 import {pointPreview} from '../../../commands.js';
 import {statusModel} from '../../model/status.js';
 import {inventoryModel} from '../../model/panes.js';
@@ -15,7 +17,7 @@ import {history,chapters} from './history.js';
 
 export const slots=['weapon','armor','offhand','clothing'];
 const describe=p=>({...p,description:passiveEffects(p),when:passiveWhen(p)});
-const gear=p=>({slot:p.slot,rank:p.rank,quality:p.quality||p.profile?.quality,family:p.family,
+const gear=p=>({feature:gearFeature(p.profile||p),mark:(p.profile||p).effects?.[0]?.name,slot:p.slot,rank:p.rank,quality:p.quality||p.profile?.quality,family:p.family,
     atk:p.atk,matk:p.matk,def:p.def,mdef:p.mdef});
 
 export function atelierModel(api) {
@@ -41,7 +43,8 @@ export function atelierModel(api) {
     const worn=bag.worn.map(w=>{
         const ref=sh.equipment[w.slot],piece=itemOf(ref,c);
         const id=typeof ref==='string'?'item.'+ref:ref.object||ref.id;
-        return {...gear(piece),slot:w.slot,name:w.name,anchor:log.identity(id),off:w.unequip};
+        const without = {...sh,equipment:{...sh.equipment,[w.slot]:null}};
+        return {...gear(piece),notes:compareEffects(s,c,without,sh),slot:w.slot,name:w.name,anchor:log.identity(id),off:w.unequip};
     });
     const pack=bag.groups.flatMap(g=>g.items.map(a=>{
         const obj=s.objects[a.id],src=obj?.source;
@@ -57,7 +60,7 @@ export function atelierModel(api) {
         const on=piece && a.equippable && !reason;
         return {...a,anchor:log.identity(a.id),category,group:g.label,source,turn:src?.turn,
             rank:p?.rank??obj?.rank,...piece,reason,on,
-            score:on?deriveCharacter({...sh,equipment:{...sh.equipment,[piece.slot]:p}},c):null};
+            score:on?deriveCharacter(fittedSheet(sh,p),c):null};
     }));
     const byAnchor=new Map(pack.map(x=>[x.anchor,x]));
     function project(changes){
@@ -71,7 +74,7 @@ export function atelierModel(api) {
         const result=pairs.length?previewOutfit(s,c,pairs):{ok:true,state:s};
         if(!result.ok)throw new Error(result.reason);
         const sheet=result.state.entities.pc.sheet;
-        return {items,sheet,weaponSkill:weaponAttackOf(sheet,c,ruleset)?.skill,command:result.command,figure:portraitOf(result.state),
+        return {items,sheet,notes:compareEffects(s,c,sh,sheet),weaponSkill:weaponAttackOf(sheet,c,ruleset)?.skill,command:result.command,figure:portraitOf(result.state),
             values:deriveCharacter(sheet,c),effective:effectiveStats(sheet,c)};
     }
     const current=project({});

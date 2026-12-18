@@ -1,3 +1,4 @@
+import { mintGear } from '../gear.js';
 // Arch-Paket 4 (Fachplan §13.6, P4-R): the restoration of a missing action possibility. When the target of his action
 // (a person, creature, thing or place a command needs) has no catalog id, the planner – in its one ordinary call, no
 // extra one – reads the end of the last reply and gives on that command unlisted {kind, name, here}: whether it is in the
@@ -184,6 +185,8 @@ function thingEvents(s, content, u) {
     const named = ` ${normText(name).replace(/[^a-z-]+/g, ' ').trim()}`;
     const gearHead = (content.gear?.instances?.gear_kinds || []).some((k) => (k.words || []).some((w) => named.endsWith(` ${w}`) || named.endsWith(` ${w}s`)));
     const toolOnly = !gearHead && traits.profile?.kind === 'gear';
+    if (!toolOnly && traits.profile?.kind === 'gear')
+        traits.profile = mintGear(content,s,traits.profile,{kind:'find',key:id,label:'Field find'});
     const object = { id, name, kind: 'item', stack: false, qty: 1, unit: null, ...(toolOnly ? { use: 'tool', profile: null } : traits),
         holder: { loc: s.scene.at }, marks: [], for_quests: [], source: { turn: s.turn, how: 'story', why: 'unlisted' } };
     return { id, events: [{ t: 'object.created', d: { object } }] };

@@ -295,7 +295,8 @@ function shownFor(s, offer, line, units, taken) {
     const fits = (o) => { const n = normText(o.name || ''); return n.length >= 3 && words.some((w) => w.includes(` ${n} `) || ` ${n} `.includes(w)); };
     const linked = new Set(Object.values(s.offers || {}).flatMap((x) => (x.lines || []).map((l) => l.object)).filter(Boolean));
     const found = Object.values(s.objects || {}).filter((o) => physical(s, o, offer) && !taken.has(o.id) && !linked.has(o.id)
-        && o.source?.how === 'story' && o.source.turn === offer.turn && (o.qty ?? 1) >= units && fits(o));
+        && o.source?.how === 'story' && o.source.turn === offer.turn && (o.qty ?? 1) >= units && fits(o)
+        && (!(line.profile?.gear_version || o.profile?.gear_version) || sameGear(line.profile,o.profile)));
     return found.length === 1 ? found[0] : null;
 }
 /**
@@ -388,20 +389,26 @@ export function closeLines(s, emit, offerId, ids, status) {
 /** A position of an offer by its id, open or settled (what a granted service or a transaction was sold under). */
 export const offerLine = (o, id) => (o?.lines || []).find((l) => l.id === id) || (o?.settled || []).find((l) => l.id === id) || null;
 
-const sameGear = (a, b) => a?.kind === 'gear' && b?.kind === 'gear' && a.base === b.base && a.quality === b.quality && (a.slot ?? null) === (b.slot ?? null);
+const sameGear = (a, b) => a?.kind === 'gear' && b?.kind === 'gear' && a.base === b.base && a.quality === b.quality && (a.slot ?? null) === (b.slot ?? null)
+    && a.rank === b.rank && a.family === b.family
+    && (!(a.gear_version || b.gear_version) || (a.piece_id === b.piece_id && JSON.stringify(a.effects) === JSON.stringify(b.effects)));
 /**
  * The one object of the place or the seller that an offered goods line is (or null): the same name (the line's or its
  * appearance), enough units, the same equipment profile if either is equipment, and no other open line naming it. Two
  * candidates, too few units or another variant leave the line unlinked (the purchase then creates its goods as before).
  */
-export function displayedWare(s, line, { seller, at, taken = null }) {
+export function displayedWare(s, line, { seller, at, taken = null, resolve = false }) {
     if (!line || line.kind !== 'goods') return null;
     const names = [line.what, line.appearance].filter((x) => typeof x === 'string' && x.trim()).map(normText);
     // .178 (GPT review §3.2, P3): taken: what an earlier line of the same new offer already names
     const linked = new Set([...Object.values(s.offers || {}).filter((o) => o.status === 'open').flatMap((o) => (o.lines || []).map((l) => l.object)), ...(taken || [])].filter(Boolean));
     const fit = Object.values(s.objects || {}).filter((o) => physical(s, o, { seller, at }) && names.includes(normText(o.name || '')) && !linked.has(o.id));
-    if (fit.length !== 1) return null;
+    if (fit.length !== 1) return resolve && fit.some(o=>o.profile?.gear_version) ? false : null;
     const o = fit[0];
+    if (resolve && o.profile?.gear_version) {
+        const a = line.profile, b = o.profile;
+        return a.base === b.base && a.quality === b.quality && a.rank === b.rank && a.family === b.family ? o.id : false;
+    }
     if ((o.qty ?? 1) < (line.qty ?? 1)) return null;
     const gear = line.profile?.kind === 'gear' || o.profile?.kind === 'gear';
     if (gear && !sameGear(line.profile, o.profile)) return null;
@@ -726,6 +733,8 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
     const selection = pricePositions(live, picks.map(p => ({ id: p.line.id, units: p.units })));
     if (selection.error || selection.gold !== gold || selection.picks.some((p,i) => p.gold !== picks[i].gold))
         return { error: selection.error || 'selection or price changed' };
+    if (selection.picks.some(({line},i) => (line.profile?.gear_version || picks[i].line.profile?.gear_version)
+        && !sameGear(line.profile,picks[i].line.profile))) return {error:'Equipment changed. Review the current offer.'};
     offer = live; picks = selection.picks;
     // Build .142 (§6.2): the last boundary checks the binding of exactly these positions, whoever called
     const terms = tradeTermsWhy(offer, picks.map((p) => p.line.id));
@@ -754,6 +763,8 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
         const worn = Object.values(s.entities?.[offer.seller]?.sheet?.equipment || {}).some((p) => p && typeof p === 'object' && p.object === line.object);
         if (worn) return { error: `${s.entities[offer.seller]?.name || offer.seller} still wears ${line.what}: it changes hands only once taken off` };
         const shown = s.objects[line.object];
+        if ((line.profile?.gear_version || shown?.profile?.gear_version) && !sameGear(line.profile,shown?.profile))
+            return {error:'The equipment on display has changed. Check the offer again.'};
         if (shownIds.has(line.object) || !physical(s, shown, offer) || (shown.qty ?? 1) < units)
             return { error: 'the displayed goods are no longer available in that quantity' };
         shownIds.add(line.object);

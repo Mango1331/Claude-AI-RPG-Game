@@ -177,7 +177,7 @@ export function presentHtml(m, people = null) {
  */
 export function inventoryHtml(m, { pending = null, to = null, qty = null } = {}) {
     const toLabel = to ? m.people.find((p) => p.id === to)?.label : null;
-    const worn = m.worn.length ? `<div class="av-equipped">${m.worn.map((w) => `<span class="av-chip av-chip-gold">${esc(w.slot)}: ${esc(w.name)}`
+    const worn = m.worn.length ? `<div class="av-equipped">${m.worn.map((w) => `<span class="av-chip av-chip-gold">${esc(w.slot)}: ${esc(w.name)}${w.feature ? " · "+esc(w.feature) : ""}`
         + `${w.unequip ? ` ${button('Ablegen', { kind: 'small', data: { 'av-unequip': w.slot }, aria: `${w.name} ablegen` })}` : ''}</span>`).join('')}</div>` : '';
     const row = (i) => {
         if (pending?.id === i.id && pending.kind === 'drop') return `<span class="av-confirm" role="group" aria-label="Fallen lassen bestätigen"><span>${esc(`${i.name} gehört zu einem Auftrag. Wirklich hier liegen lassen?`)}</span> `

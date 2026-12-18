@@ -1,3 +1,4 @@
+import { specialGear } from '../../gear.js';
 // Questarchitektur (research 10_UMSETZUNG, 11_CODEX_ANLEITUNG): the objective blocks of a contract v2, each defined
 // once. A block is the engine's judge of one kind of work. Families combine blocks into offers (./core.js builders,
 // w.offer), the core books them (bookOffer), the desk reads them (objectives.js goalState, guild.js); nothing of the
@@ -408,7 +409,8 @@ function namedFits(content, o) {
     };
 }
 function supplyFits(s, content, o) {
-    return o.goods && content ? (x) => fitsGoods(s, content, x, o.goods) : namedFits(content, o);
+    const fits = o.goods && content ? (x) => fitsGoods(s, content, x, o.goods) : namedFits(content, o);
+    return x => !specialGear(x.profile) && fits(x);
 }
 /** Stufe 0.5: ob ein Ding dem Gegenstand eines Ziels entspricht (Schlüsselbasis, sonst Kopfwort), ohne Warenklasse. */
 export const namedFor = (content, o, x) => !!o?.what && namedFits(content, o)(x);

@@ -1,3 +1,4 @@
+import {gearFeature} from './gear.js';
 import { offerRows, tradePartners, tradePartnerOrder, localOffers, saleStock, tradeDraft, choosableOffer, remoteOffers } from './trade_input.js';
 import { knownSeller } from './ui/model/visibility.js';
 import { offerLocationWhy, heldUnits } from './v4/trade.js';
@@ -122,12 +123,12 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         if (source.value === 'inventory') {
             for (const item of saleStock(s,content)) {
                 const qty = heldUnits(s,item.id);
-                numberField(rows,item.id,item.name,qty,1,'Bestand ' + qty);
+                numberField(rows,item.id,[item.name,gearFeature(s.objects[item.id]?.profile)].filter(Boolean).join(' · '),qty,1,'Bestand ' + qty);
             }
         } else if (o) {
             const cards = !o.bid && offerCard(s,content,o,{seller:knownSeller(s,content,o.seller)});
             for (const [i,l] of o.lines.entries()) {
-                const label = o.bid ? l.what + ' ×' + l.qty + (Number.isInteger(l.price_gold) ? ' · ' + l.price_gold + ' gold' : '') : cards[i];
+                const label = o.bid ? [l.what,gearFeature(s.objects[l.object]?.profile)].filter(Boolean).join(' · ') + ' ×' + l.qty + (Number.isInteger(l.price_gold) ? ' · ' + l.price_gold + ' gold' : '') : cards[i];
                 const row = choosable.rows.find(r => r.line === l);
                 if (!row) rows.append(element('div', label));
                 else numberField(rows,l.id,label,row.max,l.price_gold % (l.qty ?? 1) === 0 ? 1 : l.qty);

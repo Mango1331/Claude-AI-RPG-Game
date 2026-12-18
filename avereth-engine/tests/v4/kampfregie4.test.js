@@ -382,3 +382,22 @@ test('Kampfregie .303 (Z-K10): a fight\'s first round counts from the HP his she
     assert.equal(peril({ encounter: null, entities: { pc: { sheet: { hp: 22 } } } }), false, 'he entered the fight in peril already');
     assert.equal(peril({ encounter: null, entities: {} }), true, 'no sheet: full strength, as before');
 });
+
+test('Gear · an equipped Arcane cost reduction books the same fight in all three modes',async()=>{
+    const {gearOfferProfile,wornPiece}=await import('../../src/v4/items.js');
+    const {mintGear}=await import('../../src/gear.js');
+    const p=mintGear(content,{},gearOfferProfile(content,{base:'staff',quality:'fine',rank:'F'}),
+        {kind:'test',key:'test.staff',unique:{id:'test',origin:'Test',effect:'scholar_v1'}});
+    const results=[];
+    for (const mode of ['mechanical','adaptive','narrated']) {
+        const chat=PARTY();
+        rec(chat.at(-1)).events.push({t:'item.equipped',d:{id:'pc',slot:'weapon',item:wornPiece(p,{id:'test.staff',name:'Tideglass'})}});
+        const sh=foldChat(chat).state.entities.pc.sheet;
+        assert.equal(sh.equipment.weapon.profile.effects[0].id,'scholar_v1');
+        await fight(chat,mode);
+        results.push(bookings(chat));
+    }
+    assert.deepEqual(results[0],results[1]);
+    assert.deepEqual(results[1],results[2]);
+    assert.ok(results[0].foes.some(x=>x[1]==='dead'));
+});

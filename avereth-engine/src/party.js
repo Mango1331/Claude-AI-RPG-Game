@@ -471,7 +471,7 @@ export function partyDecision(s, content, command, source, actor, emit, contract
         if (c.act==='equip') {
             // .281 Etappe 6 (S3, I5; ENT-364): the one profile path: the object's own snapshot, a template by its id
             const p=bag ? gearProfile(content,asset.ref ? bag : asset.template) : null;
-            if (!['armor','weapon'].includes(p?.slot) ||
+            if (!['armor','weapon','offhand','clothing'].includes(p?.slot) ||
                 rankRefusal(content,person.sheet.level,p) || qty!==1) return failure('No usable equipment choice.');
             const old=person.sheet.equipment[p.slot];
             if (asset.slot || asset.ref && old?.object===asset.ref) return failure('Already equipped.');

@@ -1,4 +1,6 @@
+import { gearComparison } from '../gear_view.js';
 // Bossloot V1 (.193): independent hash draws, existing item profiles and object events only.
+import { mintGear } from '../gear.js';
 import { hash32, slug } from '../util.js';
 import { gearBases, itemProfile, itemTraits, profileOf, rankRefusal, sourceText, gearText } from './items.js';
 import { instanceOf } from './living.js';
@@ -39,6 +41,8 @@ export function rewardDescription(s, content, o, carrier='pc') {
         const current = typeof eq === 'string' ? content.items.get(eq) : eq;
         if (current) info += ' · vs equipped ' + ['atk', 'matk', 'def', 'mdef'].filter(k => p[k] || current[k]).map(k => `${k.toUpperCase()} ${current[k] || 0} → ${p[k] || 0} (${p[k] - (current[k] || 0) >= 0 ? '+' : ''}${(p[k] || 0) - (current[k] || 0)})`).join(', ');
     }
+    if (p?.kind === 'gear' && !rankRefusal(content,s.entities[carrier].sheet.level,p))
+        for (const change of gearComparison(s,content,p,carrier)) if (!info.includes(change)) info += ' · '+change;
     if (p?.kind === 'skill_source') info += ' · use outside combat to learn; no reroll if known';
     const refusal = p?.kind !== 'restore' && rankRefusal(content, s.entities[carrier].sheet.level, p);
     return `${o.name}${o.qty > 1 ? ` ×${o.qty}` : ''} · ${info}${refusal ? ` · ${refusal}` : ''} · value guide ~${o.value_gold ?? p?.value_gold} gold each (not a guaranteed sale price)`;
@@ -55,8 +59,9 @@ export function specialReward(s, content, enc, e, seen, carrier='pc') {
     const identity = e.slot ? JSON.stringify([e.slot.dungeon, e.slot.cycle, e.slot.floor, e.slot.id, e.id]) : `${enc.id}|${e.id}`;
     const key = `${s.rng?.seed}|${identity}|special_reward`;
     const chosen = [];
-    const object = (name, kind = 'item', teaches = null, qty = 1, value_gold = null) => {
-        const profile = itemProfile(content, {name, kind, teaches, balance: true});
+    const object = (name, kind = 'item', teaches = null, qty = 1, value_gold = null, base = null) => {
+        const profile = mintGear(content,s,itemProfile(content,{name,kind,teaches,balance:true}),{
+            kind:'reward',key:[identity,chosen.length],base,label:`${e.name || e.species || tier} · ${tier} reward`});
         const id = `obj.reward.${slug(enc.id)}.${slug(e.id)}.${chosen.length + 1}`;
         chosen.push({ id, name, kind, qty, stack: qty > 1, unit: null, holder: {entity: carrier}, marks: [], for_quests: [],
             source: {turn: s.turn, how: 'special_reward', encounter: enc.id, foe: e.id}, rank,
@@ -76,7 +81,7 @@ export function specialReward(s, content, enc, e, seen, carrier='pc') {
                     : cfg.theme_pool[e.profile.anchor] || cfg.theme_pool.default;
                 const base = gearBases(content).find(b => b.id === pick(`${key}|base`, pool));
                 if (!base) throw new Error('special reward: unsupported gear base');
-                object(`${quality} ${rank}-Rank ${base.name}`);
+                object(`${quality} ${rank}-Rank ${base.name}`,'item',null,1,null,base.id);
             } else if (type === 'potions') {
                 const count = tier === 'boss' ? 3 : 2;
                 for (let i = 0; i < count; i++) {

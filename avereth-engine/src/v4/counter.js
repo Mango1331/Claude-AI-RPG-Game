@@ -1,3 +1,4 @@
+import { mintGear } from '../gear.js';
 // Quotes are projections of the folded offer ledger, never a saved shop inventory.
 import { hash32 } from '../util.js';
 import { deriveCharacter, rankIndex } from '../derived.js';
@@ -228,7 +229,7 @@ export function counterQuotes(s, content, party, offers, stock) {
             ?? (settlementSize(s,content) === 'city' && /\b(master|meister)\b/i.test(role) ? ranks[1] : null);
         const id = key + 'special.' + rank;
         if (rank && rank !== ranks[0] && !s.offers[id]) {
-            const quality = 'fine', profile = gearOfferProfile(content,{base,quality,rank});
+            const quality = 'fine', profile = mintGear(content,s,gearOfferProfile(content,{base,quality,rank}),{kind:'stock',key:id,base,label:s.entities[party]?.name || 'Master stock'});
             const price_gold = priceOf(content, profile, market);
             // Handel Stufe 2 (Fachplan Handel 11 §6, Sonderzeile special): ein Einzelstück mit festem Profil schon vor dem
             // Kauf, zum Profilpreis, Bestand 1 (verkauft, steht es nicht wieder da: die Kennung bleibt im Buch)

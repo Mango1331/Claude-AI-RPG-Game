@@ -116,7 +116,7 @@ export function eventKind(e, s = null) {
         case 'guild.registered': case 'guild.promoted': return 'guild.standing';
         // Patch 8: a Living Dungeon's structure, cycle and companies (src/v4/living.js)
         case 'dungeon.established': case 'dungeon.ahead': case 'dungeon.slot': case 'dungeon.part': case 'dungeon.cleared': case 'dungeon.reset':
-        case 'dungeon.party': case 'dungeon.booked': case 'dungeon.pass': case 'dungeon.resource':
+        case 'dungeon.party': case 'dungeon.booked': case 'dungeon.pass': case 'dungeon.resource': case 'dungeon.gear_checked':
             return 'dungeons';
         case 'anchor.established': case 'anchor.bound': case 'anchor.found': return 'anchors';
         default:

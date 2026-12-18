@@ -282,6 +282,10 @@ export function applyLivingEvent(state, e) {
             break;
         case 'dungeon.booked': x.booked_to = d.to; break;
         case 'dungeon.pass': x.pass = d.pass ? clone(d.pass) : null; break;
+        // Campaign-level entitlement survives replacement of the run and its floor instances.
+        case 'dungeon.gear_checked':
+            (x.gear_checks ||= {})[d.floor] ??= {turn:d.turn, piece:d.piece};
+            break;
         case 'dungeon.resource': x.run.resources = { ...x.run.resources, [d.node]: d.left }; break;
         default: throw new Error(`unknown dungeon event ${e.t}`);
     }

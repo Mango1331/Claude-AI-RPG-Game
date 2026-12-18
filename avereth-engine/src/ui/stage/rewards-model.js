@@ -1,3 +1,5 @@
+import {gearFeature} from '../../gear.js';
+import {equipmentComparison} from '../../v4/items.js';
 // Display projections for the player, based on a single already committed message.
 // No award tables, no dice, no use of narrative predictions or NPC inventories.
 import { itemOf, rankOf } from '../../derived.js';
@@ -31,7 +33,7 @@ export function gearSummary(s, content) {
         if (!eq[slot] || (typeof eq[slot] === 'string' && !content.items.has(eq[slot]))) return [];
         const gear = itemOf(eq[slot], content);
         if (!gear.name || gear.hidden) return [];
-        return [{ slot, name: gear.name, icon: emblem(gear, { ...gear, slot }), effects: values(gear) }];
+        return [{ slot, name: gear.name, icon: emblem(gear, { ...gear, slot }), effects: [values(gear),gearFeature(gear.profile)].filter(Boolean).join(' · ') }];
     });
 }
 
@@ -45,9 +47,9 @@ function gainedItems(before, after, events, content) {
         const count = heldUnits(after, o.id) - heldUnits(before, o.id);
         if (count < 1) return [];
         const p = o.profile || {};
-        const special = created.has(o.id) && o.source?.how === 'special_reward';
+        const special = created.has(o.id) && (o.source?.how === 'special_reward' || !!p.origin?.unique_id);
         return [{ name: o.name, count, icon: emblem(o), special, quality: p.quality, rank: p.rank || o.rank,
-            effects: values(p), worth: p.value_gold ?? o.value_gold }];
+            effects: p.gear_version ? equipmentComparison(after,content,p) : values(p), worth: p.value_gold ?? o.value_gold }];
     });
 }
 

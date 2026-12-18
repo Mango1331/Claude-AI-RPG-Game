@@ -1,3 +1,5 @@
+import { gearComparison } from '../gear_view.js';
+import { mintGear, gearFeature } from '../gear.js';
 // How a thing behaves when Alaric uses it (Patch 3, live run of 18.10.2026: "I use the flint and steel to make a small
 // light" was read as an unknown skill, and the use command would have used the flint up; the boar meat was one thing,
 // eaten whole or not at all). One small model over the objects the engine already keeps, no second inventory:
@@ -208,7 +210,7 @@ export function gearText(profile) {
     if (profile === null) return 'ordinary item; no combat stats';
     if (profile?.kind !== 'gear') return '';
     const stats = ['atk', 'matk', 'def', 'mdef'].filter(k => profile[k]).map(k => `${k.toUpperCase()} ${profile[k]}`).join(', ');
-    return `${profile.rank} ${profile.slot}: ${stats}`;
+    return [`${profile.rank} ${profile.slot}: ${stats}`,gearFeature(profile)].filter(Boolean).join(' · ');
 }
 
 export function equipmentComparison(state, content, p) {
@@ -219,7 +221,9 @@ export function equipmentComparison(state, content, p) {
         const old = current?.[k] || 0, next = p[k] || 0, delta = next - old;
         return `${k.toUpperCase()} equipped ${old}, ${delta >= 0 ? '+' : ''}${delta} → ${next}`;
     });
-    return [p.rank, p.quality, ...stats, rankRefusal(content, sheet.level, p)].filter(Boolean).join(' · ');
+    const blocked = rankRefusal(content,sheet.level,p);
+    const effects = blocked ? [] : gearComparison(state,content,p);
+    return [p.rank, p.quality, ...stats, !effects.includes(gearFeature(p)) && gearFeature(p), ...effects, blocked].filter(Boolean).join(' · ');
 }
 
 /** Player-visible confirmed offers. A price is for the stated lot; comparisons use the actual equipped snapshot. */
@@ -758,14 +762,15 @@ export function openEquipmentStock(s, content, emit, market = () => ({})) {
         // Handel Stufe 1.2 (Fachplan Handel 11 §3.1 Regel 4): je Händler und Warenschlüssel eine offene Zeile; eine erzählte
         // Engine-Zeile derselben Ware steht schon im Buch
         const held = new Set(Object.values(s.offers).filter((o) => o.status === 'open' && !o.bid && o.seller === id && o.at === s.scene.at)
-            .flatMap((o) => o.lines.map((x) => x.key ?? (o.stock && x.profile ? wareKey(content, x.profile) : null))).filter(Boolean));
+            .flatMap((o) => o.lines.map((x) => x.profile?.gear_version ? wareKey(content,{...x.profile,effects:[]}) : x.key ?? (o.stock && x.profile ? wareKey(content, x.profile) : null))).filter(Boolean));
         for (const quality of ['fine', 'superior', 'exceptional']) {
             const key = `offer.gear.${slug(id)}.${slug(s.scene.at)}.${Math.floor(s.clock.minute / 1440)}.${quality}`;
             if (s.offers[key]) continue; // consumed stock stays consumed for this day, including replay
             const base = slug(kind);
-            const profile = gearOfferProfile(content, {base, quality});
+            const plain = gearOfferProfile(content, {base, quality});
+            if (held.has(wareKey(content, plain))) continue;
+            const profile = mintGear(content,s,plain,{kind:'stock',key,base,label:e.name || 'Specialist stock'});
             const what = gearOfferName(profile);
-            if (held.has(wareKey(content, profile))) continue;
             emit({ t: 'offer.created', d: { offer: { id: key, seller: id, at: s.scene.at, status: 'open', canon: false, stock: 'f_gear', turn: s.turn,
                 lines: [{ id: 'l1', what, base, quality, kind: 'goods', equipment: true, qty: 1, price_gold: priceOf(content, profile, market(id)), profile, key: wareKey(content, profile), src: 'engine' }] } } });
         }

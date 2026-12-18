@@ -265,7 +265,7 @@ function matches(){
     const term=query.trim().toLowerCase();
     const set=state.pack.filter(x=>(!category||x.category===category)&&(!slot||x.slot===slot)&&(!rank||x.rank===rank)&&
         (!qualityPick||x.quality===qualityPick)&&(!source||x.source===source)&&
-        (!term||[x.name,x.category,slotText[x.slot],x.source,x.family,quality(x),x.quality].join(' ').toLowerCase().includes(term)));
+        (!term||[x.name,x.feature,x.category,slotText[x.slot],x.source,x.family,quality(x),x.quality].join(' ').toLowerCase().includes(term)));
     const gradeOrder=x=>Object.keys(qual).indexOf(x.quality);
     if(sort==='name')set.sort((a,b)=>a.name.localeCompare(b.name,'de'));
     if(sort==='quality')set.sort((a,b)=>gradeOrder(b)-gradeOrder(a));
@@ -274,7 +274,7 @@ function matches(){
     if(sort==='matk'||sort==='atk')set.sort((a,b)=>(b.score?.[sort]??-1)-(a.score?.[sort]??-1));
     return set;
 }
-const itemInfo=x=>[slotText[x.slot]||x.category,grade(x)].filter(Boolean).join(' · ');
+const itemInfo=x=>[slotText[x.slot]||x.category,grade(x),x.mark].filter(Boolean).join(' · ');
 const resultLabel=x=>x.on&&['atk','matk'].includes(sort)?sort.toUpperCase()+' '+x.score[sort]:'';
 function seals(x) {
     return `<span class="rankSeal">${icon('crest',15)} Rang ${escape(x.rank||'–')}</span><span class="qualitySeal">${icon('INT',14)} Qualität · ${escape(quality(x))}</span>`;
@@ -284,12 +284,20 @@ function inspectItem(){
     const worn=state.worn.includes(pick),other=state.worn.find(w=>w.slot===pick.slot);
     let change;
     if(pick.on)try{change=state.project({[pick.slot]:pick.anchor})}catch{/* engine refused this item */}
+    const notes=change?.notes||pick.notes||[];
+    const inspection=pick.slot ? `<details class="gearInspect"><summary>Inspect · ${escape(pick.mark||pick.name)}</summary>
+        <div>${part(pick,92)}<section><b>${escape(pick.name)}</b>
+        <p>${escape([pick.rank,pick.feature||pick.quality].filter(Boolean).join(' · '))}</p>
+        <p>${['atk','matk','def','mdef'].filter(k=>pick[k]).map(k=>vals[k]+' '+pick[k]).join(' · ')}</p>
+        ${notes.filter(n=>n!==pick.feature).map(n=>'<p>'+escape(n)+'</p>').join('')}</section></div></details>` : '';
     const desc=`<div class="cardTop">${part(pick,52)}<div><div class="kindLine">${worn?'Getragen · ':''}${escape(slotText[pick.slot]||pick.category)}${pick.slot||pick.rank||pick.quality?seals(pick):''}</div>
         <h3>${escape(pick.name)}</h3></div>${book.mark(pick.anchor)}</div>
+        ${pick.feature?'<p class="gearLine">'+escape(pick.feature)+'</p>':''}
+        ${inspection}
         <div class="actions">${action('itemActions','Details & Aktionen','outline')}</div>
         ${pick.reason?'<p>'+escape(pick.reason)+'</p>':''}`;
     const tagline=[pick.source,pick.turn?'Zug '+pick.turn:null,pick.quest?'Auftragsbezug':null].filter(Boolean).join(' · ');
-    if(!change)return `<div class="inspect">${desc}<p>${[tagline,pick.units+' im Gepäck'].filter(Boolean).join(' · ')}</p>
+    if(!change)return `<div class="inspect">${desc}<p>${[tagline,!worn&&pick.units+' im Gepäck'].filter(Boolean).join(' · ')}</p>
         ${pick.source==='Sonderbeute'?action('loot','Fund ansehen '+icon('star'),'outline'):''}</div>`;
     const before=state.values,after=change.values;
     const differences=Object.keys(vals).filter(k=>before[k]!==after[k])
@@ -323,7 +331,7 @@ function bag(){
         <div class="listTitle"><span>${items.length} / ${state.pack.length} Positionen</span><small>${slot?slotText[slot]:source||'Im Gepäck'}</small></div>
         <div class="items scroll ${mode}" data-scroll="items">
         ${items.map(x=>action('item:'+state.pack.indexOf(x),`${part(x,mode==='list'?32:45)}
-          <span class="itemName">${escape(x.name)}<small>${mode==='list'&&x.slot?'<span class="kindLine">'+slotText[x.slot]+seals(x)+'</span>':escape(itemInfo(x))}</small></span>
+          <span class="itemName">${escape(x.name)}${x.mark?' · '+escape(x.mark):''}<small>${mode==='list'&&x.slot?'<span class="kindLine">'+slotText[x.slot]+seals(x)+'</span>':escape(itemInfo(x))}</small></span>
           ${resultLabel(x)?'<b class="score">'+resultLabel(x)+'</b>':''}
           ${x.units>1?'<b class="qty">×'+x.units+'</b>':''}${x.rank?'<small class="grade">'+icon('crest',11)+escape(x.rank)+'</small>':''}
           ${mode==='grid'&&x.quality?'<small class="gemGrade" '+hint('Qualität · '+quality(x))+'>'+icon('INT',12)+'</small>':''}`,'item',

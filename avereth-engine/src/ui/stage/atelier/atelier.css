@@ -905,3 +905,9 @@ button.choosePlace[aria-pressed=true]{background:none;color:var(--ink)}
 .skyMap:has(.aster:nth-of-type(16)) > svg{display:none}
 .skyMap:has(.aster:nth-of-type(16)) :is(.aster,.axis){position:relative;transform:none;inset:auto!important}
 .skyMap:has(.aster:nth-of-type(16)) .axis{width:100%;aspect-ratio:auto;border-radius:4px;padding:8px;flex-direction:row;margin-bottom:8px;outline:none}
+.gearInspect{border:1px solid var(--line);border-radius:6px;margin:.45rem 0;background:#0a1a21}
+.gearInspect summary{color:var(--gold);cursor:pointer;padding:.42rem .65rem}
+.gearInspect>div{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;border-top:1px solid var(--faint);padding:.65rem;background:radial-gradient(ellipse at 12% 50%,#1d3e42,transparent 58%)}
+.gearInspect section{flex:1 1 12em;overflow-wrap:anywhere}
+.gearInspect p,.gearLine{line-height:1.45;font-size:13px;margin:.28em 0;overflow-wrap:anywhere}
+.gearLine,.gearInspect b{color:var(--mint)}

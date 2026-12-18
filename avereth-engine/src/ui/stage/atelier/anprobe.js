@@ -46,14 +46,14 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
     function choiceList(){
         const {base,slot,changes,query,sort}=draft;
         const term=query.trim().toLocaleLowerCase('de');
-        const matches=base.pack.filter(x=>x.slot===slot && x.on && [x.name,grade(x),x.source]
+        const matches=base.pack.filter(x=>x.slot===slot && x.on && [x.name,grade(x),x.source,x.feature]
           .join(' ').toLocaleLowerCase('de').includes(term));
         if(sort==='name')matches.sort((a,b)=>a.name.localeCompare(b.name,'de'));
         else if(sort)matches.sort((a,b)=>(b[sort]||0)-(a[sort]||0));
         const rows=matches.map(x=>{
             const bonus=['atk','matk','def','mdef'].filter(k=>x[k]).map(k=>vals[k]+' '+de(x[k])).join(' · ');
             return action('try:'+x.anchor,part(x,38)+
-                `<span><strong>${name(x)}</strong><small>${escape(grade(x)||'Ohne Rangangabe')}</small></span>
+                `<span><strong>${name(x)}</strong><small>${escape(grade(x)||'Ohne Rangangabe')}${x.mark?' · '+escape(x.mark):''}</small></span>
                 <span class="pieceStats">${bonus}</span>`,'tryPiece',pressed(changes[slot]===x.anchor));
         });
         return rows.join('')||`<div class="empty">${term?'Keine Treffer. '+action('clearSearch','Suche löschen','link'):'Keine passenden Stücke im Gepäck.'}</div>`;
@@ -94,6 +94,7 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
         return `<section class="fittingEffects scroll">
           ${headline('Gesamtwirkung')}
           ${base.calm?'':'<p>Ein Wechsel ist in Gefahr gesperrt.</p>'}
+          ${next.notes.map(n=>'<p class="gearLine">'+escape(n)+'</p>').join('')}
           ${prominent.map(row).join('')}
           ${prominent.length<keys.length?details('values','Weitere Werte',keys.filter(k=>!prominent.includes(k)).map(row).join('')):''}
           ${passive.length?details('passives',`${passive.length} passive Effekte · unverändert`,passive.map(p=>

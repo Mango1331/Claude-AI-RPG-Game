@@ -1,3 +1,4 @@
+import {gearFeature} from './gear.js';
 // A HUD choice is a request against the folded state. It owns no stock, prices or transactions.
 import { counterQuotes, lineLocked, ordinaryOffer } from './v4/counter.js';
 import { personLabel } from './v4/catalog.js';
@@ -125,6 +126,7 @@ export function bookOf(s, content) {
             const price = Number.isInteger(l.price_gold) ? l.price_gold : o.bid && o.lines.length === 1 ? o.price_gold : null;
             rows.push({
                 ref: `${o.id}/${l.id}`, offer: o.id, line: l.id, party: o.seller ?? null, seller, side: o.bid ? 'sell' : 'buy',
+                ...(l.profile?.effects?.length && {feature:gearFeature(l.profile)}),
                 what: l.what || l.object, object: l.object || null, qty, left, price, each: price !== null && qty ? price / qty : null,
                 key: l.key || wareKey(content, l.profile || l, { offer: o.id }) || null, src: l.src || (o.stock ? 'engine' : 'captured'),
                 stock: l.stock ?? null, terms: l.terms ?? 'firm', origin, canon: !!o.canon, gate: !!o.gate,
@@ -150,13 +152,13 @@ export function bookText(rows) {
         const units = r.stock === 'ample' ? `${r.qty} on the shelf, more on request` : r.left < r.qty ? `${r.left} of ${r.qty} left` : r.qty > 1 ? `${r.qty} units` : '1 unit';
         const price = r.price === null ? 'price not named yet' : r.qty > 1 ? `${r.price} gold for ${r.qty} (${+(r.each).toFixed(2)} each)` : `${r.price} gold`;
         const firm = r.terms !== 'firm' ? '; price not binding yet' : '';
-        return `${r.ref} (${r.party ? `${r.party}: ` : ''}${r.seller} ${r.side === 'buy' ? 'SELLS to Alaric' : 'BUYS from Alaric'}: ${r.what}${r.object ? ` [${r.object}]` : ''}; ${units}; ${price}${firm})`;
+        return `${r.ref} (${r.party ? `${r.party}: ` : ''}${r.seller} ${r.side === 'buy' ? 'SELLS to Alaric' : 'BUYS from Alaric'}: ${r.what}${r.feature ? ' ['+r.feature+']' : ''}${r.object ? ` [${r.object}]` : ''}; ${units}; ${price}${firm})`;
     };
     return `BOOK (the open trade lines here; trade names ONE line id; the engine holds every price): ${rows.map(part).join(' · ')}`;
 }
 
 const fail = reason => ({ok:false, reason});
-const describe = picks => picks.map(p => p.units + ' × ' + p.name).join(', ');
+const describe = picks => picks.map(p => p.units + ' × ' + p.name + (p.feature ? ' (' + p.feature + ')' : '')).join(', ');
 
 // Rows keep their original offer IDs, even when two offers both have a line "l1".
 function basketDraft(s, content, party, rows, who) {
@@ -251,7 +253,8 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
             return fail('Die ausgewählte Ware ist in dieser Menge nicht verfügbar.');
         const gold = o.bid ? (Number.isSafeInteger(line.price_gold) ? pricePositions(o,[p]).picks?.[0]?.gold ?? null : null)
             : picked.picks.find(x=>x.line.id === p.id).gold;
-        details.push({name:line.what, units:p.units, gold, object:line.object ?? null, ...(line.kind === 'service' ? {service:line.service} : {})});
+        const gear = line.profile || s.objects[line.object]?.profile;
+        details.push({name:line.what, ...(gear?.gear_version && {piece:gear.piece_id,feature:gearFeature(gear)}), units:p.units, gold, object:line.object ?? null, ...(line.kind === 'service' ? {service:line.service} : {})});
     }
     if (!Number.isSafeInteger(picked.gold) || picked.gold < 0) return fail('Kein verbindlicher Gesamtpreis.');
     if (!o.bid && s.entities.pc.sheet.gold < picked.gold) return fail('Gesamtpreis ' + picked.gold + ' gold übersteigt dein Guthaben.');

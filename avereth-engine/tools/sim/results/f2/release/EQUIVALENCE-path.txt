@@ -1,0 +1,8 @@
+V_regular 3 identical including content hash
+V_cautious 3 identical including content hash
+V_risk 3 identical including content hash
+V_study 3 identical including content hash
+V_party 3 identical including content hash
+V_novice 3 identical including content hash
+V_reserve 6 identical including content hash
+V_choices 12 identical including content hash

@@ -1,0 +1,10 @@
+{
+  "task": "core.character",
+  "reps": 1,
+  "grid": { "cls": ["warrior", "mage", "rogue"], "level": [1, 10, 15] },
+  "defaults": { "stats": "balanced", "kit": "aoe" },
+  "variants": [
+    null,
+    { "id": "vit-hp+50%", "label": "Lab variant of content: HP per VIT ×1.5", "patches": [ { "target": "rules.json:derived.max_hp.per_vit", "mul": 1.5 } ] }
+  ]
+}

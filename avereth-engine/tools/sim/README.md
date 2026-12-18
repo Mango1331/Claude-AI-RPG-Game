@@ -23,3 +23,54 @@ Bericht, Etappenstand und Bedienung auf `main`: `recherche/AVERETH_ADVENTURE_SIM
 Grundsatz: **Ein Abenteurer ist ein echter Engine-Zustand.** Jedes Modul ändert ihn nur über Engine-Ereignisse, die Engine-
 Funktionen erzeugen (`applyEvent`). Das Buchungsjournal ordnet jedes Ereignis einer Ursache zu. Gold, XP, Zeit und
 Ressourcen werden dadurch genau einmal gebucht.
+
+## Bedienung
+
+Im Verzeichnis `avereth-engine`:
+
+```bash
+node tools/sim/cli.mjs tasks                                   # registrierte Aufgaben
+node tools/sim/cli.mjs run tools/sim/configs/e1_character.json --out sim-out/e1
+node tools/sim/cli.mjs run <config.json> --workers auto       # Worker-Threads
+node tools/sim/cli.mjs test                                    # alle Werkzeugtests (tools/sim/**/*.test.mjs)
+```
+
+Ausgabe je Lauf: `results.jsonl` (eine Zeile je Fall × Variante × Wiederholung), `summary.json`, `meta.json`
+(Engine-Version, Commit, Quell- und Content-Hash, Variante, Konfiguration), `perf.json` (Laufzeit, nur hier),
+optional `REPORT.md`. Zwei Läufe derselben Konfiguration sind bytegleich.
+
+### Konfiguration
+
+```json
+{
+  "task": "core.rest",
+  "reps": 5,
+  "seed_base": 0,
+  "defaults": { "level": 6, "hours": 3, "profile": "natürlich" },
+  "grid": { "cls": ["warrior", "mage", "rogue"] },
+  "cases": [ { "id": "optional", "start": { "hp": 0.3 } } ],
+  "variants": [ null, { "id": "regen20", "patches": [ { "target": "rules.json:recovery.per_hour_pct.hp", "set": 20 } ] } ]
+}
+```
+
+- **Fälle:** `defaults` ⊕ Rasterpunkt aus `grid` ⊕ Eintrag aus `cases`.
+- **Seeds:** aus dem Fallschlüssel ohne Variante. Alle Varianten eines Falls würfeln gleich (gepaarter Vergleich).
+- **Varianten:** `patches` ändern Content-Werte im Speicher, bevor die Engine sie liest (`set`, `mul`, `add`;
+  Pfad `<datei>.json:<pfad>` mit `[id=wolf]`, `[*]`, `[3]`). Ganze Zahlen bleiben ganz. `lab` setzt registrierte
+  Laborparameter für Mechaniken, die das Produkt nicht hat; sie erscheinen im Meta-Block mit `product: false`.
+- **Profile:** `anfänger`, `natürlich` (Standard), `vorsichtig`, `erfahren`, `draufgänger` mit den Achsen `tactics`,
+  `risk`, `economy` ([core/profiles.mjs](core/profiles.mjs)); `profile_overrides` ändert einzelne Werte.
+
+### Fundament (`core/`)
+
+| Datei | Inhalt |
+|---|---|
+| `engine.mjs` | Content laden mit Variante, Quell- und Content-Hash, Commit |
+| `variants.mjs` | Patch-Sprache, Laborparameter |
+| `character.mjs` | Charakter und Gefährten über Engine-Schritte (V2-Port) |
+| `journal.mjs` | Buchungsjournal mit Invarianten und Rücksprung |
+| `adventurer.mjs` | das Objekt, das alle Module weiterreichen |
+| `profiles.mjs` | die fünf gemeinsamen Profile |
+| `rng.mjs`, `stats.mjs` | Seeds und Ströme; Wilson, McNemar, Quantilbänder |
+| `runner.mjs`, `worker.mjs`, `tasks.mjs` | Fälle, Varianten, Wiederholungen, Worker, Aufgabenregister |
+| `meta.mjs` | Meta-Block, Schema-Namen, gemeinsame Schlüssel |

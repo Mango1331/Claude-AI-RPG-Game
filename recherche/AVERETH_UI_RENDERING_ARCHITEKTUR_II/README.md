@@ -23,3 +23,19 @@ node tools/living_stage/switches.mjs "$BASE" > reference.json
 | 16 Wiederholungen | 57,3 | 55,7 | 90,8 | 48,8 | 8 |
 
 Beim Übergang vom Raum in den Kampf bleibt das Bild `warrens` identisch. Trotzdem entstehen 78,0 und 73,7 ms Pause. Das widerspricht einer reinen Erstladeursache. Nächster Schritt ist die Trennung von Figurenaufbau, Layout, Bild und HUD innerhalb der Spitzen.
+
+## 2 · Wo die Zeit bleibt
+
+Werkzeug `859bbb61f`. [Profil](profile.json) und [Gegenprobe](noidle.json) mit derselben Route.
+
+```sh
+PROFILE=1 ROUNDS=2 node tools/living_stage/switches.mjs "$BASE" > profile.json
+NOIDLE=1 ROUNDS=2 node tools/living_stage/switches.mjs "$BASE" > noidle.json
+```
+
+1. **Synchrones Layout der Figuren.** Im warmen Kampfeinstieg mit Trace entfallen von 65,1 ms im Renderer 11,3 auf die alte Kameraposition, 19,2 auf fünf Scroll-Aufrufe am neuen Brett und 5,3 auf die Überblendung. Das Lesen der Geometrie nach HUD- und Kulissenänderungen bzw. das Scrollen nach dem DOM-Austausch erzwingt Browserarbeit. Die Kameramessung erfolgt teilweise erst nach dem Umschalten des Layouts.
+2. **Start der Gelenkspuren.** 83 Aufrufe von `animate` kosten im selben Fall 14,7 ms. Für den Raum davor sind es 58 in 12,8 ms. .307 puffert die Transformationsdaten, der Browser interpretiert die Keyframes bei jedem Neustart erneut. Allein der diagnostische Verzicht auf `breathe` reduziert die warme Median-Spitze auf 32,3 ms, die Zahl der Layouts je Fenster im Median von rund 41 auf 4. Das isoliert auch die laufende Arbeit an den Gelenken. Die Bewegung abzuschalten scheidet als Lösung aus.
+3. **Bildwechsel.** Auch bei Wiederholung gibt es 36–58 ms Dekodierarbeit für einzelne Bilder auf Arbeitsthreads, beim Kampf keine. Das Setzen der Bildstile wartet bei neuem Schlüssel nochmals auf ein Ladeereignis. Rasterung und Paint bleiben auch ohne neue Datei nötig.
+4. **Nachrangig auf dieser Route.** Im Kampf 4,6 ms HTML-Parsing, 1,2 ms Erzeugung der vier Figurenzeichnungen, 0,8 ms Minor-GC. Größere GC z. B. beim Gasthaus (9,5 ms) kann einzelne Spitzen verstärken. Genau ein Bühnenrender je Wechsel, Pool-Markup jeweils unter 0,5 ms. Die Standard-Minimap ist außerhalb der Reise aus. Kein Hinweis auf mehrfach verarbeitete Eingaben als Hauptursache. Kein Beleg für einen Nutzen dauerhaft geparkter DOM-Bäume.
+
+Das Profil verändert die Laufzeit. `profile` erfasst inklusive Zeit im Messfenster, `timeline` CDP-Ereignisse mit Beginn in den ersten 150 ms der zweiten Runde im Rendererprozess. Verschachtelte Zeiten und parallele Rasteraufgaben nicht addieren. Layerize und RasterTask sind keine GPU-Zeit. Offen sind der Anteil unter Textlast und die Übertragbarkeit auf reale Geräte. Nächster Schritt ist der Vergleich von Wiederverwendung nativer Spuren, gebündelten Geometriezugriffen und sofort verfügbaren Bildmaßen.

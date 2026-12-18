@@ -23,7 +23,7 @@ Ein kurzer Hinweis auf die Situation, die erwartete Folge und das, was tatsächl
 
 **Drei Startideen.** Jede genannte Kombination verbraucht beide Plätze.
 
-* Warrior mit *Storm Step* und *Cleave* schließt schneller auf, erhält nach dem Treffer vorübergehend 8 MDEF und kann Gruppen treffen. Mit *Heavy Slash* statt *Cleave* gewinnt das harte Einzelziel an Bedeutung. Wenn du *Guard* statt *Cleave* wählst, belegst du einen der beiden Startplätze mit Schutz. Im Kampf bleibt dein Hauptangriff frei.
+* Warrior mit *Storm Step* und *Cleave* schließt schneller auf, erhält nach dem Treffer anfangs vorübergehend 8 MDEF und kann Gruppen treffen. Mit *Heavy Slash* statt *Cleave* gewinnt das harte Einzelziel an Bedeutung. Wenn du *Guard* statt *Cleave* wählst, belegst du einen der beiden Startplätze mit Schutz. Im Kampf bleibt dein Hauptangriff frei.
 * Mage mit *Thunderstone* und *Arcane Wave* hat eine Antwort auf unterschiedliche Abwehr. Der Stein nutzt die eigene Magiestärke gegen körperliche DEF. Dafür musst du näher heran. *Flame Lance* ist die Alternative für einen gezielten Schlag aus der Distanz.
 * Rogue mit *Twin Fang* und *Fan of Blades* wählt zwischen zwei präzisen Hieben und einer Gruppe. Rüstung wirkt gegen jeden einzelnen Hieb. *Evasive Step* statt des Fächers verschafft Bewegung und 35 Prozent Schutz. Der gewöhnliche Ausweichschritt gegen Fernschaden bleibt eine eigene Aktion mit 25 Prozent.
 
@@ -39,7 +39,7 @@ Ein kurzer Hinweis auf die Situation, die erwartete Folge und das, was tatsächl
 
 * Das frühe Brett bietet eine zusätzliche nahe Wahl. Jagd, Fang, Treiben, Räumung und Zielauftrag haben unterschiedliche Vergütungen. Während E verlagert sich ein Teil des Fortschritts auf wirkliche Kämpfe und das Üben der gewählten Techniken.
 * Der gewöhnliche F-Trank kostet wieder 24 statt 48 Gold. Seine Wirkung hängt von der Dosis und den maximalen HP ab. Der gemeinsame Nebenplatz wird durch Guard interessanter.
-* Die drei zusätzlichen Starttechniken bleiben. Guard kostet acht STA, schützt mit dem Grundwert plus dem abgerundeten 0,375-Fachen von VIT und lässt den Hauptangriff frei. Evasive Step schützt stärker. Die maximale Kritchance sinkt von 45 auf 35 Prozent. Der Hinterhalt erhält keinen zweiten Krit mehr.
+* Die drei zusätzlichen Starttechniken bleiben. Guard kostet acht STA, lässt den Hauptangriff frei und gibt anfangs 3 DEF plus das abgerundete 0,375-Fache von VIT. Mit wachsender Übung steigen die Schutzwerte von Guard und Storm Step. Evasive Step schützt stärker. Die maximale Kritchance sinkt von 45 auf 35 Prozent. Der Hinterhalt erhält keinen zweiten Krit mehr.
 * Bereits entschiedene oder noch offene Motive blockieren keine andere Leistung eines späteren Kampfes. Seltene Gruppenerfolge verlangen einen stärkeren Gegner. In E kommen weitere Stilrichtungen hinzu.
 * Neben dem Eisangriff sind Earth Ward, Light Mend und Wind Strike über passende Unterrichtsware erreichbar. E-Angebote bleiben beim Rangwechsel zugänglich. Bereits gekaufte Einzelstücke erscheinen beim selben Händler nicht ein zweites Mal. Angebotszugang und Tragbarkeit werden getrennt geprüft.
 * Vier feste späte Jagdgebiete erweitern die Auswahl. D und C wurden nicht auf Balance geprüft.

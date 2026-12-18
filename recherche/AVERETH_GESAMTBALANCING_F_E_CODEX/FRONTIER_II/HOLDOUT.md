@@ -63,3 +63,43 @@ Bei vorsichtiger Wahl in Ashbridge und beim Lernziel in Alderwatch kommen mit Re
 Der [Dungeonbericht](F2-Vwege.md) trennt fest aufgestellte Gruppen in der Schlucht, den bezahlten Glimmerdeep-Auftrag ab dem ersten Besuch und die Prüfung auf der tieferen Ebene. Im Viererabschnitt schließen 593/768 mit Fährte ab, 587 mit Frontier und 400 mit .314. Gegen Frontier liegt die gepaarte Differenz bei 0,78 Prozentpunkten [−0,23 bis +1,80]. Alle 69 Fährte-Tode betreffen Solo ohne Rast.
 
 In der echten Grotte werden mit dem Flächenset 486/768 Versuche bezahlt, gegenüber 487 in Frontier und 494 in .314. Die Unterschiede in der Summe sind klein. Der Wechsel zum Einzelzielset bringt Gruppen-Warrior und Gruppen-Rogue häufiger zum Ziel und kostet Solo-Mage 38 von 128 Auszahlungen. Der Rogue erhält solo mit beiden Sets jeweils nur 21 von 128 Auszahlungen. Das ist eine anspruchsvolle freiwillige Wahl. Auf Ebene 2 verhindert der Weg zur Freigabe eine belastbare Aussage über echte Zweiergruppen. Von 96 mit Begleitung gestarteten Figuren treten nur drei tatsächlich zu zweit ein.
+
+## Wie viel kostet Begleitung?
+
+V_party verwendet pro Klasse die ersten 32 regulären Starts aus Glassmere. In beiden Richtungen wird sofort gekauft. Die Gruppenstrategie beginnt mit einer Begleitperson, die bei späteren Auszahlungen nicht immer beteiligt ist. Beim Vergleich ändern sich auch akzeptierte Aufträge und der weitere Weg. Die Buchungen zählen endgültige Abgaben, die Versuche zusätzlich alle später verworfenen. XP sind persönliche Quest-XP. Die Gilde protokolliert nur beim Gold eine gesonderte Bruttosumme.
+
+| Arm | Ziel solo / Gruppe von je 96 | Versuche solo / Gruppe | Gruppenspiel mit Teilung / Abgaben | Gruppengold brutto / persönlich | Eingaben mehr bis 29, gepaart |
+|---|---:|---:|---:|---:|---:|
+| .314 | 96 / 95 | 1.930 / 2.606 | 1.400 / 2.525 | 766.790 / 611.772 | 90,2 [79,2 bis 101,2] |
+| Frontier | 95 / 95 | 1.759 / 2.662 | 1.827 / 2.599 | 759.605 / 512.782 | 115,6 [102,6 bis 128,7] |
+| Fährte | 96 / 96 | 1.909 / 2.710 | 1.532 / 2.602 | 722.570 / 510.665 | 92,0 [80,3 bis 103,8] |
+
+Fährte verbucht solo 499.305 G und 2.132.594 Quest-XP. Mit Begleitung bleiben bei den Figuren 510.665 G und 2.215.507 Quest-XP. Bis zum Übergang nach E kostet die Gruppenwahl bereits 53,9 zusätzliche Eingaben [48,5 bis 59,3] und 2.433 aktive Minuten [2.129 bis 2.738]. Bis 29 sind es kumulativ 7.767 aktive Minuten [6.191 bis 9.342] und 5.143 Warteminuten [3.705 bis 6.581] mehr. Drei Figuren sterben ausschließlich solo, sechs ausschließlich im Gruppenprofil. Insgesamt gibt es 15 beziehungsweise 16 Tode mit Reload. Das ist kein klarer Schutzgewinn in der ganzen Karriere. Der starke Rast- und Gruppenvorteil in den einzelnen Raumfolgen lässt sich nicht auf den gesamten Weg übertragen.
+
+## Der erste Auftrag gelingt, die nächsten Jagden sind zu gefährlich
+
+V_novice spielt ab Stufe 1 mit dem bestehenden L0-Profil. Der Agent probiert mit 15 Prozent Wahrscheinlichkeit eine zufällige Menüaktion, konzentriert sich sonst auf einen Gegner, trinkt bei weniger als 20 Prozent HP und wählt keine Flucht. Er kauft keine Ausrüstung und lädt bei Tod nicht neu. Das ist eine besonders strenge Prüfung für Spieler, die Gefahren unterschätzen. Ein Mensch kann umkehren, sich neu ausrüsten oder aus einer Niederlage lernen.
+
+| Arm | erster Auftrag erledigt | L15 / L29 | L29 nach Warrior / Mage / Rogue, je 32 | Tode vor E / davon bis L3 | Tode in E |
+|---|---:|---:|---:|---:|---:|
+| .314 | 96 | 58 / 54 | 14 / 27 / 13 | 38 / 10 | 4 |
+| Frontier | 96 | 52 / 42 | 12 / 22 / 8 | 44 / 8 | 10 |
+| Fährte | 96 | 37 / 30 | 7 / 18 / 5 | 59 / 1 | 7 |
+
+Bei 32 Startpaaren kommt nur die Figur in .314 ans Ziel, bei acht nur die in Fährte. Der Unterschied am gemeinsamen Start ist −25,0 Prozentpunkte [−37,2 bis −12,8]. Gegenüber Frontier sind es 27 gegen 15 und −12,5 Punkte [−25,8 bis +0,8]. Die unterschiedlichen Laufwege lassen sich trotz Paarung keinem einzelnen Hebel zurechnen. Von den 96 Starts schaffen nur 27 in Fährte und .314 gemeinsam überhaupt F. Auf diese kleine Auswahl beschränkte schnelle Zeiten können den Verlust nicht ausgleichen.
+
+**Der problematische Moment kommt nach dem Einstieg.** Alle 59 F-Tode im Kandidaten betreffen Jagden am Einsatzort mit mindestens einem stärkeren Gegner. In 45 Fällen liegt die höchste Stufe mindestens vier über der Figur. 18 Todesfälle betreffen den Aushang zur Water Shade und 15 den zum Gale Spirit. Es gibt keinen Tod unterwegs. Fährte verschiebt den ersten Engpass und verschärft ihn in diesem Profil. Gerade für unerfahrene Nahkämpfer bleibt offen, wie gut sich nach dem ersten Erfolg eine zu schwierige Jagd erkennen und vermeiden lässt. Das ist der wichtigste Einwand gegen eine allgemeine Übernahme.
+
+## Was ein künstlich verfügbares Brett verändert
+
+V_reserve variiert in 96 gepaarten Fährte-Starts bis 15 ausschließlich die Erlaubnis zum Laborersatz bei fehlendem Auftrag. Beide Varianten kommen vollständig ans Ziel. Ohne Ersatz werden 854 von 889 Gildenversuchen bezahlt. Mit Ersatz erhalten 68 Figuren mindestens einen Laborauftrag. In dieser Variante fallen 639 Gildenabgaben und 147 Laborabgaben an. Allein die letzteren liefern 28.945 G und 145.055 Quest-XP. Bietet das Labor diese Arbeit an, entfallen bis 15 im Mittel 16,0 Eingaben [10,0 bis 22,0], 482 aktive Minuten [216 bis 748] und 5.674 Warteminuten [4.127 bis 7.221]. Damit würde eine Ersatzregel das F-Urteil erheblich beschönigen. Die vier Kernprofile warten am echten Brett.
+
+## Wie viel ändert eine Präferenz bei Passiven?
+
+V_choices paart 96 Starts von Fährte bis L24 jeweils mit Verzicht, offensiver, defensiver und gemischter Auswahl. Die übrigen Entscheidungen folgen demselben Profil. Alle erreichen die Schwelle. Der [Vergleich](V-entscheidungen.md) zählt 384 Runnerjobs auf 96 gemeinsamen Starts.
+
+* **Annehmen gegen Ablehnen.** Bei vollständigem Verzicht werden alle 202 Angebote abgelehnt. Die gemischte Figur nimmt 197 von 198 an. Bei 131 angenommenen Passiven lässt sich ein lokaler Beitrag nachweisen. 95 Startpaare haben einen anderen Passivverlauf, 46 ein anderes Auftragsprotokoll und 32 andere Begegnungsverläufe. Im Mittel bis L24 bleiben die Unterschiede klein und unsicher, −0,4 Eingaben [−1,9 bis +1,0] und +44 aktive Minuten [−227 bis +315]. Einer von 96 Starts kommt nur bei Annahme mit einem Tod in Berührung. Für einen zuverlässigen Gewinn an Sicherheit fehlt der Nachweis.
+* **Stilpräferenz gegen gemischte Wahl.** Bei der defensiven Wahl ändert sich kein Angebot und keine Entscheidung. Offensiv verzichtet nur der Warrior mit Seed `1188707149` auf *Blood Price* als viertes Passiv. Das geschieht auf Stufe 24 ohne folgenden Kampf. In beiden Richtungen bleiben Auftrags- und Begegnungsprotokolle identisch. Bei 84 von 96 Figuren beginnt die Entwicklung bereits in F, 26 lernen ein Rare und bei 22 davon verändert es einen Wert. Diese 96 Starts zählen für die Aussage einmal.
+* **Grund der Ähnlichkeit.** Die [festgelegte Taktik](F2-passive.md) nimmt die ersten nutzbaren Angebote grundsätzlich an. Die Präferenz trennt die Figuren besonders bei Konkurrenz um den letzten Platz. Nur ein gemischter Verlauf belegt vier Plätze, keiner löst einen Tausch aus. Aus der technischen Tauschprobe und unterschiedlichen Namen im Katalog lässt sich keine Vielfalt der tatsächlich getroffenen Wahl ableiten.
+
+Die [Klassen- und Verlaufsdaten](V-tabellen.md), [Entwicklung und Kassen](V-entwicklung.md), [Anschlusskämpfe](V-spaet.md) und [Nebenvergleiche](V-entscheidungen.md) zeigen die Einzelwerte und Nenner. Die [Auswertungsanleitung](REPRODUKTION.md) verweist auf die geprüften Archive.

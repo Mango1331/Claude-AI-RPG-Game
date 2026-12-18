@@ -6,19 +6,21 @@
 
 1. `export.py` beginnt mit dem vollständigen Verzeichnis `avereth-engine` aus einem Git-Archiv der unveränderten .314. Es verwendet die gegenüber Lab `9762b0ab8` geänderten Engine- und Inhaltsdateien, einschließlich der Übergabe des Landes in `world.js`. Die Kontrollzweige für Claude, Kostenproben, prozentuale Laborheilung und synthetische NPC-Kurven werden entfernt. Eine Textprüfung bricht ab, falls die erkannten Laborverweise noch im Produkt liegen. Die eigenen Einsatzregeln stehen direkt unter `fe` in der ausgelieferten `content/rules.json`. Es ist kein Schalter im Profil des Spielers erforderlich.
 2. Die Übertragungen unter `f2/product/` enthalten angepasste Erwartungen, die Beispielduelle und zusätzliche **aktive** Produkttests. Sie werden ausschließlich auf den isolierten Export angewandt. Die beiden Kontrollarme im Labor behalten ihre ursprüngliche Konfiguration. Der Testname in der Erweiterung lautet „Avereth Engine · Frontier II (F/E-Test)“. Die Paketversion .314 bleibt erhalten. Maßgeblich sind Quellenkennung und Prüfsumme.
-3. `pack.py` erzeugt einen Git-Patch nur für diesen Teilbaum. Auf einem zweiten frischen A0-Archiv laufen `git apply --check --whitespace=error` und der eigentliche Auftrag. Dateiliste, Bytes und Ausführbarkeit werden gegen den erstgebauten Kandidaten verglichen. Auch der ZIP-Inhalt wird einzeln geprüft. Die 73 betroffenen Dateien einschließlich Tests und Beispielgalerie stehen mit SHA-256 in `CHANGES.txt`. Weder Simulator noch Rohdaten gehören zum Transfer.
+3. `pack.py` erzeugt einen Git-Patch nur für diesen Teilbaum. Auf einem zweiten frischen A0-Archiv laufen `git apply --check --whitespace=error` und der eigentliche Auftrag. Dateiliste, Bytes und Ausführbarkeit werden gegen den erstgebauten Kandidaten verglichen. Auch der ZIP-Inhalt wird einzeln geprüft. Die 73 betroffenen Dateien einschließlich Tests und Beispielgalerie stehen mit SHA-256 in `CHANGES.txt`. Der Patch enthält weder das F/E-Labor noch seine Rohdaten. Der vollständige ZIP-Export behält die bereits in .314 enthaltenen Werkzeuge bei.
 
 ### Reproduktion im Experiment
 
-Mit lokal vorhandenen Git-Objekten von A0 und dem Experiment, Node 24.22.1, Python 3.12, Git und tar. Die Befehle arbeiten aus dem Repository-Stamm am angegebenen Quellstand in einem neuen temporären Ziel. Für die Python-Skripte ist keine Paketinstallation erforderlich.
+Mit lokal vorhandenen Git-Objekten von A0, Lab `9762b0ab85832183b5e9858ae88ba5c685b2045e` und dem Experiment, Node 24.22.1, Python 3.12, Git und tar. Die Befehle arbeiten aus dem Repository-Stamm am Archivstand des Experiments in einem neuen temporären Ziel. Der Quellstand für das Produkt wird ausdrücklich übergeben. Die abschließende Prüfung vergleicht den entpackten Testbestand mit der auf GitHub gesicherten Liste. Die ZIP-Bytes können je nach Kompressionsbibliothek abweichen. Für die Python-Skripte ist keine Paketinstallation erforderlich.
 
 ```sh
 set -eu
 source_rev=386d95cb0c2079be7e0b89f6032cd8efddfa7bde
+beleg=$(pwd)/avereth-engine/tools/sim/results/f2/release
+(cd "$beleg" && sha256sum -c SHA256SUMS)
 root=$(mktemp -d)
 python3 -B avereth-engine/tools/sim/f2/pack.py "$root/test" "$source_rev"
 (cd "$root/test" && sha256sum -c SHA256SUMS)
-(cd "$root/test/active" && sha256sum -c ../CHANGES.txt)
+(cd "$root/test/active" && sha256sum -c "$beleg/CHANGES.txt")
 ```
 
 Der direkte Patch lässt sich unabhängig davon auf ein neu entpacktes `git archive 10653b2d6259a4f5f8efd0e5dc161f60a11a3115 avereth-engine` anwenden. Das Ziel ist der Ordner **über** `avereth-engine`. Dort den entpackten Patch mit `git apply --check --whitespace=error /absoluter/Pfad/Frontier-II.patch` prüfen, anschließend ohne `--check` anwenden und die Dateisummen kontrollieren. Für die Übernahme nach ausdrücklicher Freigabe den Basisstand erneut prüfen. Bei inzwischen abweichendem A0 sind Konflikte und betroffene Verträge separat zu prüfen. Den Lab-Zweig als Ganzes zu übernehmen würde Versuchsdaten, Modellarme und Runner einbringen.
@@ -57,6 +59,8 @@ Kein OpenRouter, keine bezahlten Aufrufe, keine Prüfung natürlicher Modellantw
 ## Produktidentität
 
 Der [isolierte Übernahmepatch mit Prüfdateien](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/98fc6c4d77e7a012bd00583f285338a516adc4ca/avereth-engine/tools/sim/results/f2/release) enthält die Git-Differenz als `Frontier-II.patch.gz`. Der entpackte Patch hat SHA-256 `4a42cce4df0728a85fe0848a04adc3db6a2c3cfc17132eae551034ed335ca3de`, das lokal bereitgestellte Gesamtpaket `7ea8857937354813b8dae7c4f96c4e150114899a708e35961938415073122246`. Das über 100 MiB große ZIP ist aus den gespeicherten Quellen vollständig erzeugbar. Im Archiv steht auch die unabhängige Anwendungsprobe des komprimierten Patches. Der Vergleich nach dem Entpacken ergibt dieselben 73 Einzelprüfsummen und keine Abweichung im vollständigen Verzeichnis.
+
+Ein unabhängiger zweiter Aufbau aus dem späteren Archivstand mit festem Quellcommit ergab hier auch bytegleiche ZIP- und Patchdateien. Alle vier Summen aus `UNPACKED.sha256` und die 73 Prüfsummen aus der archivierten `CHANGES.txt` stimmen überein.
 
 Die mechanische Gleichheitsprobe kopiert ausschließlich für die Prüfung den unveränderten Simulator in ein frisches Verzeichnis mit Produktquellen. Die ökonomische Präferenz zur Einschätzung von Ausrüstung bleibt an das gemeinsame Modell gebunden. Preise, Buchung, Ausrüstung, Aktionen, Würfe und Fortschritt kommen aus der jeweils geprüften Engine. Für die erste Wiederholung aller 396 V-Fälle stimmen in der ersten Prüfung die vollständigen Ergebnisobjekte nach Angleichung der Armbezeichnung überein, einschließlich Inhaltskennung. Das ist eine vollständige Abdeckung der **Falltypen**, pro Fall ein Seed. Die Vergleichsgruppe mit mehreren Rängen einer Schutztechnik spielt bereits mit der korrigierten taktischen Entscheidung.
 

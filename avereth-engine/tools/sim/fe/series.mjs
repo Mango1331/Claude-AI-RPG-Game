@@ -60,3 +60,30 @@ plans.R2_dungeon={task:'tactics.chain',reps:9,seed_base:2054,workers:4,pair_igno
  defaults:{...policy,kit:'aoe',potions:{hp:2},band:'MEDIUM',opening:'foe'},
  cases:delves.flatMap(row=>[{rest:'none'},{rest:'profile'},{rest:'profile',companions:[{cls:'warrior'}]}].map((x,i)=>({...row,...x,id:row.id+i}))),
  grid:{cls:classes},variants:[null,r2]};
+
+const weave = {...craft,passives:{...craft.passives,cadence:true},economy:{...craft.economy,masterpiece:true}};
+const r3 = candidate('weave',weave);
+// Fixed post-career challenge, not a population rule. New characters pay for every item and earn all their PP.
+const tower={foes:[{anchor:'ogre',level:27,type:'elite'},{anchor:'goblin_shaman',level:26}],opening:'foe',band:'MEDIUM'};
+const paths = (choices,extra={})=>classes.flatMap(cls=>choices.map(v=>({
+  ...extra,id:v+'-'+cls,label:v,cls,market:'master',follow_up:tower,
+  ...(v==='starter'?{}:{kit:arsenal[cls]}),
+  strategy_overrides:['starter','normal'].includes(v)?{}:{investment:v},
+})));
+plans.R3_paths=career(3070,5,[r3],paths(['starter','normal','patron','scholar']),{},['label','strategy_overrides','kit']);
+const spending = ['STR','VIT','AGI','INT','WIL','PER'];
+const trials = [
+  {cls:'warrior',foe:'spirit',gap:2},{cls:'mage',foe:'ogre',gap:2},{cls:'rogue',foe:'goblin',type:'elite',gap:2},
+];
+plans.R3_stats=fight(3071,20,[r3],trials.flatMap(x=>spending.map(k=>({
+  ...x,level:13,id:x.cls+'-'+k,kit:arsenal[x.cls],stats:{STR:1,VIT:1,AGI:1,INT:1,WIL:1,PER:1,[k]:5},
+}))),{},['stats']);
+plans.R3_gap=fight(3072,10,[candidate('noGap',{...weave,combat:{...weave.combat,gap:0}}),r3],
+  [5,11,17,26].map(level=>({id:'fixed'+level,level,foes:[{anchor:'goblin',level:11,count:2}]})),{cls:classes},['level']);
+const toll=[
+  {id:'club',level:10,foe:'ogre',gap:1},
+  {id:'elite',level:12,foe:'ogre',type:'elite',gap:-3},
+  {id:'two',level:22,foes:[{anchor:'goblin_shaman',level:19},{anchor:'armored_beast',level:18}]},
+];
+const counter = {warrior:['warrior.stormstep','warrior.heavy_slash'],mage:['mage.thunderstone','mage.flame_lance'],rogue:['rogue.twin_fang','rogue.evasive_step']};
+plans.R3_toll=fight(3073,10,[candidate('shortClub',{...weave,foes:{...weave.foes,reach:false}}),r3],classes.flatMap(cls=>toll.flatMap(row=>[arsenal[cls],counter[cls]].map((kit,i)=>({...row,id:row.id+cls+i,kit,cls})))),{},['kit']);

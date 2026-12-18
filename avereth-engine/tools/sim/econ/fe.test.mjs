@@ -111,3 +111,46 @@ test('F/E R2: Quarry Bell can carry its own crit chance, with identical price an
     assert.equal(crit.mult,2.2);
   }
 });
+
+test('F/E R3: master stock requires a real master, E access and money. Scholars also buy a technique',async()=>{
+  const { c: r3 } = await loadEngine({id:'economy-master',patches:[
+    {target:'rules.json:fe',set:{combat:{},economy:{...economy,maul:true,masterpiece:true}}}
+  ]});
+  const model=await econModel(), master={master:true};
+  const pieces=(a,market) => {
+    const {merchants:m}=enterMarket(a,market);
+    return gearOnOffer(a,[m.smith,m.arcane,m.armor]).filter(o=>o.profile.quality==='exceptional' &&
+      o.profile.effects?.some(e=>e.id.startsWith('fe_')));
+  };
+  assert.equal(pieces(player(12,r3),master).length,0);
+  assert.equal(pieces(player(23,r3),{}).length,0);
+  assert.equal(pieces(player(23,c),master).length,0);
+  const poor=createAdventurer(r3,{cls:'warrior',level:23},{seed:387,profile:'natürlich'});
+  placeAt(poor,'loc.glassmere');
+  const offers=pieces(poor,master), money=poor.pc.gold;
+  assert.deepEqual(offers.map(x=>x.price).sort((a,b)=>a-b),[885,1480,1480,1480]);
+  const [expensive]=offers;
+  assert(!hudTrade(poor,expensive.party,expensive.offer,[{id:expensive.line,units:1}],'gear').ok);
+  assert.equal(poor.pc.gold,money);
+  assert.deepEqual(pieces(poor,master),offers);
+  for(const investment of ['patron','scholar']) {
+    const a=player(23,r3,'warrior'), run={purchases:[],sales:[],worn_later:[],targets:[],refused:[],unmet:{},assumptions:new Set()};
+    const strategy={...STRATEGIES.sofortkaeufer,investment,potion_stock:0,sell:0,comfort:0};
+    const shop=()=>town(a,model,strategy,run,master);
+    const initial=a.pc.gold;
+    shop();
+    if(investment==='scholar'){
+      assert(a.pc.skills[run.purchases[0].learned]);
+      assert.equal(a.pc.gold,initial-800);
+      a.journal.book([coinMove(a.s,{id:'pc',delta:800,why:'fixture',base:a.pc.gold})],{module:'test',cause:'fixture'});
+      shop();
+    }
+    const buy=run.purchases.at(-1);
+    assert.equal(buy.how,'masterpiece');
+    assert.equal(buy.quality,'exceptional');
+    assert(buy.equipped && buy.effects.includes('fe_hammer'));
+    assert.equal(initial-a.pc.gold,buy.price);
+    assert.equal(pieces(a,master).length,3);
+    assert.deepEqual(run.refused,[]);
+  }
+});

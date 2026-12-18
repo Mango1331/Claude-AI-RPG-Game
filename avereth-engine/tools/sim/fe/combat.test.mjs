@@ -9,6 +9,9 @@ import { validateActionSelection } from '../../../src/action_input.js';
 import { playerTurn } from '../../../src/engine.js';
 import { applyEvent } from '../../../src/state.js';
 import { rollCrit } from '../../../src/lab_combat.js';
+import { turnPanel } from '../../../src/display.js';
+import { recordLine } from '../../../src/context.js';
+import { combatResult, battleScore } from '../../../src/ui/stage/combat-timeline.js';
 import { mintGear, equipmentEvent } from '../../../src/gear.js';
 import { gearOfferProfile, wornPiece } from '../../../src/v4/items.js';
 import { foldChat, setRec } from '../../../src/host.js';
@@ -234,4 +237,47 @@ test('FE equipment: Quarry Bell on a maul enables a heavy strike, its effect app
     const hit=attack(skill).strikes[0];
     assert.equal(hit.crit.multiplier,2.2);
     assert.ok(hit.crit.sources.includes('Quarry Bell'));
+});
+
+test('FE crit is visible in the attack options, turn, narration and stage, never labelled as an ambush',async()=>{
+    const {state,c,id}=await setup({seed:15});
+    const turn=playerTurn(state,c,'test',{intent:{kind:'attack',skill:'rogue.piercing_thrust',target:id},c:true});
+    const attack=turn.outcome.records.find(r=>r.actor==='pc');
+    assert.equal(attack.strikes[0].crit.kind,'regular');
+    const before=JSON.stringify(turn);
+    const panel=turnPanel(turn.state,c);
+    assert.match(panel,/damage CRIT ×1\.55/);
+    assert.match(panel,/Piercing Thrust .*16% crit ×1\.55/);
+    assert.match(recordLine(turn.state,attack),/\(CRITICAL HIT\)/);
+    const stage=combatResult({content:c,state:turn.state,revision:1,receipt:{before:state,events:turn.events}});
+    const hit=stage.timeline.find(t=>t.kind==='hit' && t.actor==='pc');
+    assert.equal(hit.critical,true);
+    assert.match(hit.text,/Critical/);
+    assert.doesNotMatch(hit.text,/Ambush/);
+    assert.equal(hit.crit,undefined);
+    assert.equal(hit.crit_roll,undefined);
+    assert.equal(JSON.stringify(turn),before);
+});
+
+test('FE recovery appears once on the final strike, separate from the cost, as booked',async()=>{
+    const skill='rogue.twin_fang', {state,c,id}=await setup({fe:{arsenal:{}, combat:{}},kit:[skill,'rogue.piercing_thrust']});
+    const sheet=state.entities.pc.sheet;
+    sheet.hp-=40;
+    const def=(id,kind,value)=>({id,name:id,scope:'combat',effects:[{kind,value}]});
+    sheet.passives={leech:def('leech','siphon',10),saver:def('saver','refund',4)};
+    state.entities[id].profile.hp=26;
+    state.entities[id].profile.max_hp=26;
+    const turn=playerTurn(state,c,'test',{intent:{kind:'attack',skill,target:id},c:true});
+    const r=turn.outcome.records.find(r=>r.actor==='pc');
+    assert.equal(r.strikes.length,2);
+    assert.equal(r.siphon,2);
+    assert.equal(r.refund.amount,4);
+    const stage=combatResult({content:c,state:turn.state,revision:1,receipt:{before:state,events:turn.events}});
+    const beats=battleScore(stage).filter(b=>b.e.actor==='pc' && b.hits.length);
+    assert.equal(beats.length,2);
+    assert.equal(beats[0].e.cost.amount,r.cost.amount);
+    assert.equal(beats[0].e.recovery,undefined);
+    assert.equal(beats[1].e.cost,null);
+    assert.deepEqual(beats[1].e.recovery,[r.siphon_change,r.refund]);
+    assert.match(turnPanel(turn.state,c),/\+2 HP.*\+4 STA/);
 });

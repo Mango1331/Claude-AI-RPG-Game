@@ -37,3 +37,14 @@ test('The sweeping club can threaten SHORT. Its movement, damage and the origina
   assert.equal(next.attack.range,'SHORT');
   assert.deepEqual({...next,attack:old.attack},old);
 });
+
+test('Fixed after-career probe respects the world levels and leaves the career ledger untouched', async () => {
+  const { adventureTask } = await import('../adventure/tasks.mjs');
+  const ctx = {c:(await loadEngine(spec)).c,seed:75};
+  const base = {cls:'mage',level:4,max_contracts:1,fallback:'wait'};
+  const ref = await adventureTask.run(base,ctx);
+  const {follow_up,...same} = await adventureTask.run({...base,follow_up:{foes:[{anchor:'ogre',level:9},{anchor:'wolf',level:3}]}},ctx);
+  assert.deepEqual(follow_up.foes,['ogre@9','wolf@3']);
+  assert.ok(follow_up.strikes.pc.n + follow_up.strikes.foe.n > 0);
+  assert.deepEqual(same,ref);
+});

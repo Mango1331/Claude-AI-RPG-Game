@@ -138,3 +138,44 @@ test('Mastery reserves Rare for demonstrable threats, without rewarding extra wo
   assert.equal(probe([5,5,5]),undefined);
   assert.equal(probe([5,5,6]),'insight:pack');
 });
+
+const { c: cadence } = await loadEngine({ id: 'cadence', patches: [{ target:'rules.json:fe', set:{ passives:{ mastery:true, cadence:true } } }] });
+
+test('Cadence rewards two techniques actually linked in an E fight, once, then contributes to the next attack', () => {
+  const a = createAdventurer(cadence,{cls:'mage',level:15,kit:'single',prof:1},{seed:4});
+  let i = 0;
+  const r = fight(a,{foes:[{anchor:'ogre',level:15}],band:'MEDIUM',opening:'foe'},
+    {policy:v=>({kind:'attack',skill:i++ ? 'mage.flame_lance' : 'mage.basic_attack',target:v.foes[0].id})});
+  assert.equal(r.outcome,'win');
+  assert.equal(develop(a,'balanced').chosen.find(d=>d.kind==='passive')?.name,'Spellweave');
+  const next = fight(a,{foes:[{anchor:'wolf',level:15}],band:'MEDIUM',opening:'foe'}, {keepRecords:true});
+  assert.ok(next.records.some(r=>r.actor==='pc' && r.passive?.includes('Spellweave')));
+  assert.equal(develop(a,'balanced').chosen.filter(d=>d.name==='Spellweave').length,0);
+});
+
+test('Cadence requires a qualifying attack in the chain, E rank and a worthy personal result', () => {
+  const a = createAdventurer(cadence,{cls:'rogue',level:15,kit:'single',prof:1},{seed:4});
+  const enc = { id:'linked', defeated:['foe'], career:{damage:{foe:30},personal:{foe:30}},
+    pp:{used:{'rogue.piercing_thrust':true,'rogue.basic_attack':true},offense:{'rogue.piercing_thrust':true}},
+    combatants:{pc:{current:{hp:30},fixed:{rank:'E',level:15}},foe:{id:'foe',side:'hostile',fixed:{type:'normal',level:13},current:{hp:0}}} };
+  const earned = () => trialEvidence(a.s,cadence,enc)[0]?.d.evidence;
+  assert.equal(earned(),undefined);
+  enc.pp.pairs = ['rogue.piercing_thrust+rogue.basic_attack'];
+  assert.equal(earned().effects[0].kind,'crit_pp');
+  a.pc.passives = {prior:{effects:[{kind:'crit_pp',value:6}]}};
+  assert.equal(earned().effects[0].kind,'crit_power');
+  enc.combatants.pc.fixed.rank = 'F';
+  assert.equal(earned(),undefined);
+  enc.combatants.pc.fixed.rank = 'E';
+  enc.combatants.foe.fixed.level = 12;
+  assert.equal(earned(),undefined);
+});
+
+test('A wounded mage who actually held long range earns an offensive alternative to Red Reckoning', () => {
+  const a = createAdventurer(cadence,{cls:'mage',level:5,kit:'single',prof:1},{seed:4});
+  const enc = { id:'reaching', defeated:['foe'], career:{damage:{foe:30},personal:{foe:30}},
+    pp:{used:{'mage.flame_lance':true},offense:{'mage.flame_lance':true},trial:{start:100,low:30},marks:{'mage.flame_lance':['reach']}},
+    combatants:{pc:{current:{hp:30},fixed:{rank:'F',level:5}},foe:{id:'foe',side:'hostile',fixed:{type:'normal',level:11},current:{hp:0}}} };
+  assert.equal(trialEvidence(a.s,cadence,enc)[0].d.evidence.base,'Break the Crown');
+  assert.equal(trialEvidence(a.s,mastery,enc)[0].d.evidence.base,'Red Reckoning');
+});

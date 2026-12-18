@@ -127,14 +127,19 @@ function shopGear(adv, model, S, run, m) {
   const budget = adv.pc.gold - (S.reserve ?? 0);
   let lines = gearOnOffer(adv, [m.merchants.smith, m.merchants.armor, m.merchants.arcane]).filter((o) => !rankRefusal(adv.c, adv.pc.level, o.profile))
     .map((o) => ({ ...o, gain: gainOf(adv, model, o.profile) }));
-  if (S.investment === 'effect') {
+  const patron = ['patron','scholar'].includes(S.investment);
+  if (S.investment === 'effect' || (patron && adv.rank === 'E')) {
     const pattern = S.pattern ?? {warrior:'fe_hammer',rogue:'fe_needle',mage:'fe_echo'}[adv.pc.class];
-    const fits = p => p?.rank === adv.rank && p.effects?.some(e => e.id === pattern);
+    const fits = p => p?.rank === adv.rank && (!patron || p.quality === 'exceptional') && p.effects?.some(e => e.id === pattern);
     const target = lines.find(o => fits(o.profile));
     if (target) {
-      if (target.price <= budget) buyGear(adv, model, S, run, m, target, 'pattern');
-      else run.unmet.pattern = (run.unmet.pattern || 0) + 1;
-      return;
+      const how = patron ? 'masterpiece' : 'pattern';
+      if (target.price <= budget) {
+        buyGear(adv, model, S, run, m, target, how);
+        return;
+      }
+      run.unmet[how] = (run.unmet[how] || 0) + 1;
+      if (!patron) return; // patrons keep buying ordinary upgrades while saving
     }
     const worn = setOf(adv);
     lines = lines.filter(o => !fits(worn[o.profile.slot]));
@@ -226,7 +231,7 @@ export function town(adv, model, S, run, market = {}) {
       else run.unmet[resource] = (run.unmet[resource] || 0) + 1;
     }
   }
-  const source = {study:'stone',manual:'manual'}[S.investment];
+  const source = {study:'stone',scholar:'stone',manual:'manual'}[S.investment];
   if (!source || !study(adv,run,m,reserve,source)) shopGear(adv, model, S, run, m);
   if (adv.streams.get('econ.comfort').chance(S.comfort ?? 0)) {
     const r = lodge(adv, m.merchants.inn);

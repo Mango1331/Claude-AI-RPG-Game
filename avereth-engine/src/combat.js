@@ -1118,7 +1118,9 @@ export function damagePreview(enc, content, targetId, state = null, {opening = f
             hit: hitChance(ctx, trial.combatants.pc, trial.combatants[targetId], skill.attack),
         } : null;
         const exp = lab ? (lab.crit ? critExpectation(lab.crit) / guaranteedMult(lab.crit) : 1) * (lab.hit ?? 1) : null;
-        out.push({ skill: sid, name: skill.name, min, max, strikes: skill.strikes || 1, cover, ...(lab ? { exp: num(exp), crit_chance: lab.crit?.chance ?? 0, hit_chance: lab.hit } : {}) });
+        out.push({ skill: sid, name: skill.name, min, max, strikes: skill.strikes || 1, cover, ...(lab ? { exp: num(exp), crit_chance: lab.crit?.chance ?? 0, hit_chance: lab.hit } : {}),
+            ...(candidate ? { crit_multiplier: candidate.ambush
+                ? candidate.productMult + (candidate.mult - 1) : candidate.mult } : {}) });
     }
     return out;
 }
@@ -1749,7 +1751,7 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
         phase.some(a => !['attack','skill','item','move','sprint','sidestep','flee','ability_world','surrender'].includes(a?.kind) || a.move || a.phase))
         return {illegal:'Invalid combat sequence'};
     // The existing inventory transaction consumes one item per turn. Reject a throw + drink together.
-    if (ctx.content.rules.fe?.belt && phase.length === 2 && phase.every(a => a.item))
+    if (ctx.content.rules?.fe?.belt && phase.length === 2 && phase.every(a => a.item))
         return {illegal:'Choose a single item for this turn.'};
     const slots = phase.map(act => combatSlot(act, ctx.content, ctx.state));
     if (slots.length === 2 && (new Set(slots).size !== 2 || slots.includes('whole')))

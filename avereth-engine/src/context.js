@@ -469,6 +469,8 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
         if (sk?.type_text && ranged && !r.move) parts.push(`${sk.type_text}: from where he stands, no step and no melee blow`);
         const head = `${who}:${before} ${r.skill_name}${r.opening ? ' (AMBUSH Opening Action)' : ''}${r.first_strike ? ' (FIRST STRIKE: opens the fight before the Turn order; no Ambush bonus)' : ''} -> ${name(r.strikes?.[0]?.target || r.target)}`;
         if (r.cost) parts.push(`${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after}`);
+        if (r.actor === 'pc' && r.siphon) parts.push(`drains ${r.siphon} HP`);
+        if (r.actor === 'pc' && r.refund) parts.push(`regains ${r.refund.amount} ${r.refund.resource.toUpperCase()} after the kill`);
         if (r.ammo) parts.push(`${r.ammo.used} arrow${r.ammo.used > 1 ? 's' : ''} fired`);
         // Hotfix c.6.6.18: an offensive item, thrown: its one use is spent, and its burst strikes these and no one else
         if (r.item) parts.push(`${r.item_name || 'the item'} ${r.used_up || 'used up'}; its burst strikes exactly the ${(r.strikes || []).length} below, no one else is hit or burned`);
@@ -476,7 +478,7 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
         const strikes = (r.strikes || []).map((s, i) => {
             const pre = r.strikes.length > 1 ? `strike ${i + 1}: ` : '';
             if (s.hit && !s.hit.success) return `${pre}MISS (hit ${s.hit.chance}%, d100 ${s.hit.roll})`; // pre-V3 record
-            const crit = s.crit?.ambush ? ' (AMBUSH CRITICAL HIT)' : '';
+            const crit = s.crit?.ambush ? ' (AMBUSH CRITICAL HIT)' : s.crit && s.crit_roll ? ' (CRITICAL HIT)' : '';
             const cover = s.cover === 'ignored' ? ', through cover' : s.cover ? ', cover softened it' : '';
             return `${pre}lands${crit}${cover}: ${s.final} damage${s.absorbed ? ` (${s.absorbed} absorbed)` : ''} -> ${name(s.target)} HP ${s.hp_before}->${s.hp_after}${s.defeated ? ' DEFEATED (dead)' : ''}`;
         });
@@ -484,7 +486,7 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
     }
     if (r.kind === 'skill') return `${who}: ${r.skill_name} [${r.cost ? `${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after}` : 'no cost'}]: ${r.effects.join('; ')}`;
     // Patch 7.2: a restorative drunk as his main action of the Turn: exactly this much, nothing else
-    if (r.kind === 'item' && r.restore) return `${who}: ${r.step ? `moves (${r.step}), then ` : ''}drinks ${r.item_name} (his main action this Turn; ${r.used_up || 'used up'}): ${r.restore.resource.toUpperCase()} ${r.restore.before}->${r.restore.after} (+${r.restore.amount}${r.restore.amount < r.restore.of ? `, the rest lost at his maximum ${r.restore.max}` : ''}); no other effect`;
+    if (r.kind === 'item' && r.restore) return `${who}: ${r.step ? `moves (${r.step}), then ` : ''}drinks ${r.item_name} (his ${r.phase_slot === 'minor' ? 'secondary' : 'main'} action this Turn; ${r.used_up || 'used up'}): ${r.restore.resource.toUpperCase()} ${r.restore.before}->${r.restore.after} (+${r.restore.amount}${r.restore.amount < r.restore.of ? `, the rest lost at his maximum ${r.restore.max}` : ''}); no other effect`;
     if (r.kind === 'move' || r.kind === 'flee') return `${who}: ${r.kind === 'flee' ? 'flees' : `moves ${r.dir}`} (${r.change || ''})${r.escaped ? ' — ESCAPED' : ''}${r.why ? ` — ${r.why}` : ''}`;
     // .282 K9 (S2): a sprint is two steps and the whole turn (no attack, no flight)
     if (r.kind === 'sprint') return `${who}: sprints ${r.dir}, two steps, the whole turn (${r.change || ''})${r.why ? ` — ${r.why}` : ''}`;

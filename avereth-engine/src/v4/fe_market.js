@@ -5,8 +5,8 @@ import { rankOf } from '../derived.js';
 import { settlementOf } from './domain.js';
 import { gearOfferProfile, gearOfferName, itemProfile, priceOf, wareKey } from './items.js';
 
-export function workshopQuotes(s, content, common, market, key, held, quotes) {
-    const { market: gear, tuition, maul } = content.rules.fe.economy;
+export function workshopQuotes(s, content, common, market, key, held, quotes, master) {
+    const { market: gear, tuition, maul, masterpiece } = content.rules.fe.economy;
     const town = s.places[settlementOf(s, common.at)];
     if (!town || !['city','town'].includes(market.region)) return;
     const city = market.region === 'city', capital = ['capital','seat'].includes(town.sub);
@@ -40,17 +40,20 @@ export function workshopQuotes(s, content, common, market, key, held, quotes) {
                 if (capital && specialty === market.trade) piece(base,'exceptional','E');
             }
         }
-        if (city && market.trade === 'smith') {
-            piece('dagger','fine','F','fe_needle');
-            piece(maul ? 'maul' : 'sword','superior','F','fe_hammer');
+        const designs = {
+            smith:[['dagger','fe_needle'],[maul ? 'maul' : 'sword','fe_hammer']],
+            arcane:[['wand','fe_echo']],
+            armor:[['robes','fe_thorn']],
+        }[market.trade] || [];
+        if (city) {
+            for (const [base,id] of designs) piece(base,id === 'fe_needle' ? 'fine' : 'superior','F',id);
             if (reachE) {
-                piece('dagger','superior','E','fe_needle');
-                piece(maul ? 'maul' : 'sword','superior','E','fe_hammer');
+                for (const [base,id] of designs) piece(base,'superior','E',id);
+                // The known occupation in the game world authorizes this stock.
+                if (master && masterpiece) {
+                    for (const [base,id] of designs) piece(base,'exceptional','E',id);
+                }
             }
-        }
-        for (const rank of reachE ? ['F','E'] : ['F']) {
-            if (city && market.trade === 'arcane') piece('wand','superior',rank,'fe_echo');
-            if (city && market.trade === 'armor') piece('robes','superior',rank,'fe_thorn');
         }
     }
     if (tuition && market.trade === 'arcane') {

@@ -11,7 +11,7 @@
 // journey danger as in travel.journey: danger_behaviour (the road foes are PULSE II's since .314); encounter (the
 // hunt's foe count rule, loop.mjs huntWork: 'quota' = the old 1..min(3, kills left), or {fixed: n}). Any other key is
 // refused with the task that takes it (travel modes and AGI: travel.journey only); nothing falls back silently.
-// ASL-10: stop_turn_ins (he stops after n contracts done); follow_up {anchor, species, offset [lo, hi] to his level,
+// ASL-10: stop_turn_ins (he stops after n contracts done); follow_up {foes: fixed situation groups} or {anchor, species, offset [lo, hi] to his level,
 // count, band, opening}: one more fight in his end state, nothing refilled, no rest (a marked lab situation).
 // ASL-08: kinds (["hunt"]; ["hunt", "catch"] also takes the board's live captures: the product's field choice, an AGI
 // check, the animal in his custody to the hall), catch_tries (3); "drive" also the board's drive-offs (the product's
@@ -134,8 +134,8 @@ export const adventureTask = {
       const f = cs.follow_up, [lo, hi] = f.offset || [0, 0];
       if (adv.pc.hp <= 0 || r.ended === 'death') follow_up = { skipped: 'he is dead' };
       else {
-        const x = fight(adv, { tag: 'follow', foes: [{ anchor: f.anchor || 'boar', ...(f.species ? { species: f.species } : {}), level: [Math.max(1, adv.pc.level + lo), Math.max(1, adv.pc.level + hi)], count: f.count ?? 3 }], band: f.band || 'MEDIUM', opening: f.opening || 'foe' }, { trace: adv.trace || 'none' });
-        follow_up = { outcome: x.outcome, foes: x.foes.map((e) => `${e.anchor || e.npc}@${e.level}`), rounds: x.rounds, hp_before: end.hp, hp_after: adv.pc.hp, potions_used: x.items_used, executed: x.executed, ...(x.trace ? { trace: x.trace } : {}), assumption: 'follow-up fight in his end state, no rest, nothing refilled' };
+        const x = fight(adv, { tag: 'follow', foes: f.foes || [{ anchor: f.anchor || 'boar', ...(f.species ? { species: f.species } : {}), level: [Math.max(1, adv.pc.level + lo), Math.max(1, adv.pc.level + hi)], count: f.count ?? 3 }], band: f.band || 'MEDIUM', opening: f.opening || 'foe' }, { trace: adv.trace || 'none' });
+        follow_up = { outcome: x.outcome, foes: x.foes.map((e) => `${e.anchor || e.npc}@${e.level}`), rounds: x.rounds, hp_before: end.hp, hp_after: adv.pc.hp, potions_used: x.items_used, executed: x.executed, ...(f.foes ? {strikes:x.strikes} : {}), ...(x.trace ? { trace: x.trace } : {}), assumption: 'follow-up fight in his end state, no rest, nothing refilled' };
       }
     }
     // units apart (ASL-02): attempts (deaths included), the kept ones, Guild quests by id, turn-ins

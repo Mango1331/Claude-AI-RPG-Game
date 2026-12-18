@@ -87,7 +87,11 @@ export function feRecover(actor, record, edge, hostile) {
         const taken = hits.reduce((n, hit) => n + hit.hp_before - hit.hp_after, 0);
         const hp = Math.min(Math.floor(taken * edge.siphon / 100),
             Math.floor(actor.fixed.max_hp * 8 / 100), actor.fixed.max_hp - pools.hp);
-        if (hp > 0) { pools.hp += hp; record.siphon = hp; }
+        if (hp > 0) {
+            record.siphon_change = {resource:'hp', amount:hp, before:pools.hp, after:pools.hp+hp};
+            pools.hp += hp;
+            record.siphon = hp;
+        }
     }
     if (edge.refund && record.cost && hits.some(hit => hit.defeated)) {
         const {resource, amount} = record.cost;

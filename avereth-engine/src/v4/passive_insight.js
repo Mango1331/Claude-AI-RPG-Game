@@ -75,22 +75,43 @@ export function combatInsight(state, content, enc, evidence) {
             area ? insight('Reaping Tide', [bonus('refund', 4), power(stat, 3)])
                 : insight('Thread the Needle', [bonus('crit_pp', 10), bonus('refund', 3)]));
         if (challenged) {
+            const keptRange = rules.cadence && attacks.some(s =>
+                s.attack.uses === 'MATK' && pp.marks?.[s.id]?.includes('reach'));
+            const rally = () => insight('Red Reckoning', [bonus('siphon', 6), power(stat, 4)], wounded);
             let option;
             if (defense && taken.magical) option = insight('Spellcatcher', [resist('magical', 10), power(stat, 3)]);
             else if (defense && tricks.has('layered')) option = insight('Shield Reversal', [resist('physical', 10), power(stat, 4)], contact);
-            else if (!rules.mastery && low <= 35) option = insight('Red Reckoning', [bonus('siphon', 6), power(stat, 4)], wounded);
+            else if (!rules.mastery && low <= 35 && !keptRange) option = rally();
             else if (area) option = insight('Ashen Harvest', [bonus('refund', 3), power(stat, 3)]);
             else if (precision) option = insight('Cut the Thread', [bonus('crit_pp', 8), bonus('crit_power', 25)]);
             else if (tricks.has('closing')) option = insight('Iron Momentum', [power(stat, 4), bonus('siphon', 5)], contact);
-            else if (low <= 35) option = insight('Red Reckoning', [bonus('siphon', 6), power(stat, 4)], wounded);
+            else if (low <= 35 && !keptRange) option = rally();
             else option = insight('Break the Crown', [bonus('crit_pp', 10), power(stat, 3)]);
             return grant('giant', 'rare', 'personally overcame a foe ' + gap + ' levels above him', option);
         }
         // An E technique paired with another real action under pressure.
-        const pair = (pp.pairs || []).map(k => k.split('+').map(id => skills.find(s => s.id === id)))
-            .find(([a,b]) => a && b && (a.rank === 'E' || b.rank === 'E') && (a.attack || b.attack));
+        const links = (pp.pairs || []).map(k => k.split('+').map(id => skills.find(s => s.id === id)))
+            .filter(([a,b]) => a && b && (a.attack || b.attack));
+        const pair = links.find(([a,b]) => a.rank === 'E' || b.rank === 'E');
         if (peers.length >= 2 && pair) return grant('pair', 'rare', 'linked ' + pair.map(s => s.name).join(' and ') + ' against several peers',
             insight('Second Cadence', [bonus('refund', 4), bonus('crit_pp', 8)]));
+        // E rewards adapting a learned attack or actually linking two techniques.
+        // Teaching, owning or queuing either skill alone cannot trigger the offer.
+        if (rules.cadence && pc.fixed.rank === 'E' && gap >= -2 && !evidence['insight:cadence']) {
+            const signature = attacks.find(s => s.rank === 'E' || ['breakthrough','evolution'].includes(s.origin?.kind));
+            const link = links.find(pair => pair.some(s => attacks.includes(s)));
+            const focus = signature || link?.find(s => attacks.includes(s));
+            if (focus) {
+                const why = signature ? 'put ' + signature.name + ' to the test at E rank'
+                    : 'linked ' + link.map(s => s.name).join(' and ') + ' at E rank';
+                const crit = held.some(p => p.effects.some(e => e.kind === 'crit_pp'));
+                const option = focus.attack.uses === 'MATK' ? insight('Spellweave', [power('MATK', 2)])
+                    : focus.tags?.includes('Precision') ? (crit ? insight('Follow Through', [bonus('crit_power', 20)])
+                        : insight('Find the Seam', [bonus('crit_pp', 6)]))
+                    : insight('Draw Breath', [bonus('siphon', 4)]);
+                return grant('cadence', 'ordinary', why, option);
+            }
+        }
     }
     // The strongest personal result must still be close in level.
     if (!practiced || gap < -2) return null;

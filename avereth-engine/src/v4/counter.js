@@ -226,8 +226,9 @@ export function counterQuotes(s, content, party, offers, stock) {
         // One better piece at an established city master. Other ranks require
         // actual world evidence (a shop tag or an explicit offer).
         const ranks = content.rules.ranks.order;
+        const master = settlementSize(s,content) === 'city' && /\b(master|meister)\b/i.test(role);
         const rank = ranks.find(r=>place.tags?.includes('trade-rank:' + r))
-            ?? (settlementSize(s,content) === 'city' && /\b(master|meister)\b/i.test(role) ? ranks[1] : null);
+            ?? (master ? ranks[1] : null);
         const id = key + 'special.' + rank;
         if (rank && rank !== ranks[0] && !s.offers[id]) {
             const quality = 'fine', profile = mintGear(content,s,gearOfferProfile(content,{base,quality,rank}),{kind:'stock',key:id,base,label:s.entities[party]?.name || 'Master stock'});
@@ -237,8 +238,8 @@ export function counterQuotes(s, content, party, offers, stock) {
             if (positive(price_gold)) quotes.push({...common,id,lines:[{id:'piece',what:gearOfferName(profile),
                 base,quality,profile,equipment:true,kind:'goods',qty:1,price_gold,key:wareKey(content,profile),src:'engine',stock:1}]});
         }
+        if (content.rules.fe?.economy) workshopQuotes(s, content, common, market, key, held, quotes, master);
     }
-    if (specialist && content.rules.fe?.economy) workshopQuotes(s, content, common, market, key, held, quotes);
     // the shelf of a trade without specialist stock (an arcane shop with its staves shows no potion shelf, as before)
     if (types[kind] && !quotes.length && !Object.values(s.offers).some(o=>o.seller === party && o.at === at && o.stock === 'f_gear')) {
         const lines = types[kind].flatMap(what => {

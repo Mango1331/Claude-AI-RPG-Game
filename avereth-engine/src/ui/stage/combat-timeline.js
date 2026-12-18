@@ -27,7 +27,7 @@ function describe(e,name,item) {
     if(e.kind==='hit') {
         const hp=Number.isFinite(e.before) && Number.isFinite(e.after)?' · HP '+e.before+' → '+e.after:'';
         const amount=Number.isFinite(e.damage)?' · '+e.damage+' Damage':'';
-        const critical=e.critical?' · Ambush · Critical':'';
+        const critical=e.regularCritical?' · Critical':e.critical?' · Ambush · Critical':'';
         const barrier=e.absorbed?' · '+e.absorbed+' absorbed':'';
         return name(e.target)+amount+critical+barrier+hp+(e.dead?' · tot':e.defeated?' · defeated':'');
     }
@@ -35,6 +35,7 @@ function describe(e,name,item) {
     return prefix+[label,e.target && name(e.target),e.band,
         e.cost?.amount && '−'+e.cost.amount+' '+e.cost.resource.toUpperCase(),
         e.restore && '+'+e.restore.amount+' '+e.restore.resource.toUpperCase(),
+        ...(e.recovery || []).map(x=>'+'+x.amount+' '+x.resource.toUpperCase()),
         e.ammo?.used && 'Munition −'+e.ammo.used].filter(Boolean).join(' · ');
 }
 
@@ -109,7 +110,9 @@ export function battleScore(result) {
                 for(const [index,hit] of hits.entries()) {
                     const event=index?{...e,cost:null,ammo:null,restore:null,
                         text:(e.skillName || 'Attack')+' · Hit '+(index+1)+'/'+hits.length}:e;
-                    emit(event,[hit],[],index,hits.length,prior);
+                    // The engine pays once after the last strike. Keep earlier impacts at their paid cost.
+                    const beat=e.recovery && index<hits.length-1 ? {...event,recovery:undefined} : event;
+                    emit(beat,[hit],[],index,hits.length,prior);
                 }
                 continue;
             }

@@ -8,6 +8,7 @@ Eine gemeinsame, mechanische Simulationsengine für Kampf, Reise, Wirtschaft, Qu
 |---|---|
 | [01 Architektur](01_ARCHITEKTUR.md) | Etappe 0: Zusammenführung der Fachpläne und Prototypen, Leitentscheidungen A1–A10, Zuständigkeiten |
 | [02 Fundament](02_FUNDAMENT.md) | Etappe 1: Zustand, Varianten, Seeds, Profile, Journal, Runner, Statistik |
+| [03 Kampf](03_KAMPF.md) | Etappe 2: `fight(situation)`, Spielzug- und Kernpfad, Kreuzprobe, Overlays, Ketten, Export an die Wirtschaft |
 
 ## Etappenstand
 
@@ -15,7 +16,7 @@ Eine gemeinsame, mechanische Simulationsengine für Kampf, Reise, Wirtschaft, Qu
 |---|---|---|---|
 | 0 | Zusammenführung, Architektur | abgeschlossen | `28790f98` |
 | 1 | Gemeinsames Fundament | abgeschlossen, Werkzeugtest 5/5 | `2d9c06ba` |
-| 2 | Kampfsimulation (Tactical E1) | offen | – |
+| 2 | Kampfsimulation (Tactical E1) | abgeschlossen, Kreuzprobe bestanden, Werkzeugtest 6/6 | `d28ee9b0` |
 | 3 | Reisesimulation | offen | – |
 | 4 | Wirtschaftssimulation (W1) | offen | – |
 | 5 | Klassen, Fähigkeiten, Progression | offen | – |

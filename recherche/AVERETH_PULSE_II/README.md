@@ -31,3 +31,21 @@ Als Nächstes folgen die Auswahl innerhalb des geöffneten Fensters, die Überga
 Die Erinnerung benutzt denselben Vierer-Rückblick wie die Grobarten. Auf der Straße vermerkt die Prognose alle offenen Familien nach Minute. Erst die Buchung des zurückgelegten Teils schreibt sie in den Rückblick. Die wichtigste Begegnung ersetzt die bisherige generische Anregung im Erzählerkontext. Ältere Unterwegs-Ereignisse erhalten wenige Worte im bestehenden Straßenhinweis. Frühere Begegnungen, Wache, Wiederkehr und gesuchte Kontakte behalten ihre Wege.
 
 **Prüfung** · Ein erster Lauf zeigte bei Seed 667 am besuchten Ufer eine Übergewichtung der Banditen durch das Handelsgewicht. Dessen Wirkung auf Räuber ist jetzt begrenzt, belegte Fauna bekommt innerhalb von Gefahr mehr Gewicht. Im Originalfall bleibt der Flussschleim erreichbar. In einem weiteren echten Seed-Fenster akzeptiert die Weltverarbeitung den vorgesehenen Wolf, weist Bär und überzähligen Angreifer ab. Ohne Antwort gibt es keinen automatischen Kampf. `npm run test:quick -- pulse_ii stage_road_pulse stage_routes b278_camp spielerhoheit` 98/98. Offen sind die übrigen Länder, regionale Gegenproben und der Sichtungskatalog.
+
+## 4 · Regionen
+
+`b7a5fe8ab320c5dbf43c00c57a0bb0c155c31a8e` · Die vier Grundprofile gewichten Menschenreiche eher nach Handel und öffentlichen Diensten, Monsterreiche nach Gemeinschaft, den Norden nach Ortskenntnis und Tierwelt, den Süden nach Handel und Gemeinschaft. Abweichungen folgen den Beschreibungen im Atlas.
+
+| Land | Schwerpunkt der Situationen |
+|---|---|
+| Valedorn Crown | Holzmarken der Flößer, Wachs, Strömungen und Fässer |
+| Caelreth | Gewichte, Linsen, Sternwarte und Fährpflicht für einen Mast |
+| Duskreach | Weiderechte, Steinbrüche, gehärtete Häute und Signale der Forts |
+| Ashen Scale Dominion | Gastmahl, Töpferton für Eide und warme Dampfadern |
+| Verdant Fang Court | Gäste im Wechsel, geborgene Federn, Zeichensprache und Rindenfasern |
+| Rimewall Wilds | Tauwerk, Treibholz, Pflegefamilien und Wärme unter dem Schnee |
+| Saltgrass Downs | Schattenlose für die Herden, Lagerplatz, Wolle und Solefilter |
+
+Stadt, Sitz der Macht, Dorf, Straße und Innenraum steuern den Rahmen. Die fünfzehn Biome liefern acht Gruppen von Geländespuren, z. B. umgedrehte Harzschalen im Wald, ein Streifen Getreide entlang der alten Feldgrenze oder ein verlegter Muschelpfad am Ufer. An der Grenze gilt die ausgeschilderte Straße. Ein abweichendes Nachbarpolygon liefert dort keine fremde Art. Ohne präzise Kartierung wird kein Zwischenort erfunden.
+
+**Prüfung** · `npm run test:quick -- welt` 130/130 in 22 Dateien. Bedingte Stichproben aller 392 Teilgebiete und 107 Siedlungen über alle zulässigen Grobarten, acht Seeds je Kombination. Geprüft wurden Landesbezug, Siedlungsschutz, gültige Population, Stufenband, Einzelgänger und Gruppen. Bei jeweils 200 offenen Begegnungen am gleichen Habitat überwiegt auf dem Handelsweg Handel gegenüber dem Pfad, auf dem Pfad häufiger Fauna. Nacht, hohe Gebietsexposition und jüngste Wiederholung wirken in der erwarteten Richtung. Das sind Auswahlproben, keine Schätzung realer Kampagnenraten. Nächster Schritt ist der Vergleich generierter Reise- und Ortsbeispiele samt Schlussprüfung.

@@ -191,3 +191,31 @@ Beide sind `verify`-fest; engine-replaybar erst nach einer Behebung von P5.
 - `tavi-b` (P2)
 
 Keine automatische Referenzabnahme.
+
+## 10. Nutzerentscheidungen nach dem GPT-Gegenreview (18.12.2026)
+
+Grundlage: [GPT_GEGENREVIEW.md](GPT_GEGENREVIEW.md). Die Befunde und Zahlen in Abschnitt 1–9 bleiben unverändert.
+
+| Punkt | Entscheidung der Nutzerin / des Nutzers | Stand |
+|---|---|---|
+| G1 Questbelohnungen (P1) | Vergütung nach tatsächlicher Schwierigkeit, Gefahr und Aufwand. Lieferungen und Begleitungen durch gefährliche Gebiete bringen mehr, aber nicht automatisch so viel wie entsprechende Kampfaufträge. Questarchitektur beibehalten. | korrigiert auf dem Korrekturbranch |
+| G2 Kampfeinstieg (P2) | Vollständig mechanische Annäherung und Angriffsvorbereitung über das HUD. | korrigiert, Browsercheck bestanden |
+| G3 Handel (P3/P7) | **Abweichend von der GPT-Empfehlung:** vorläufig keine weitere Umstrukturierung. Der Handel ist bereits überwiegend mechanisch; zuerst beobachten, wie zuverlässig er bei realistischer, hauptsächlich UI-basierter Bedienung funktioniert. | keine Änderung; Schwerpunkt im nächsten Naturtest |
+| G4 Revisionsstempel (P5) | Zeitabhängige Diagnosedaten von der spielmechanischen Revision trennen. | korrigiert |
+| G5, G6 (P4, P6, P8–P11, M1) | Nur bei klarer, kleiner Korrekturmöglichkeit. | geprüft, keine Codeänderung: P4 über Spielstil und einen gezielten Drittpersonfall beobachten; P6 hängt an G3; P9 dokumentiert; P8 und M1 beobachten; P11 höchstens ein bis zwei Browser parallel |
+| Ausgeschlossen | Keine neue Architekturforschung, keine zusätzliche Dungeonwarnung, keine pauschale Veränderung der Kampfschwierigkeit. | eingehalten |
+| Nächster Naturtest | Claude übernimmt selbst die Rolle des Testspielers; OpenRouter nur für die regulären Modellrollen der Engine. Überwiegend UI-Bedienung, kurze natürliche Ich-Sätze, keine künstliche Provokation. GLM-5.3-Flash, Reasoning low, Budget 3 USD. | Durchführungsplan zur Freigabe vorgelegt; bezahlter Test nicht gestartet |
+
+**Korrekturen:**
+- Branch `claude/a0-307-korrektur-g1-g2-g4` auf A0 .307 (`ddcf289b`).
+- Produktstand `400ebc58`, Doku `f7a32658`.
+- Einzelheiten, Tests und Wirkung: `avereth-engine/docs/KORREKTUR_307_G1_G2_G4.md`. Kurzfassung:
+  - **G1:** Kampffreie Feldaufträge (Rettung, Begleitung, Weg öffnen, Signal unterbrechen) sowie Bergen und Erreichen rechnen mit einer Auftragsstufe aus halber Ortsgefahr plus Entfernungsring, statt mit der Stufe des stärksten Tiers am Ort. Spill House: 135 Gold / 600 XP statt 475 / 1800; Kampfaufträge am selben Ort bleiben bei 475 Gold.
+  - **G2:** Vor dem Kampf bietet das HUD auch bei außenstehenden Zielen „Bewegung“. Ein zu weiter Nahkampfangriff führt zu „Näher gehen + Angriff“ bzw. „Näher gehen (Angriff erst danach)“; die Engine bucht ehrlich nur die Annäherung, wenn der Angriff noch nicht reicht.
+  - **G4:** Zeit- und Abrechnungsfelder lokaler Kampfrunden und Gruppenaufrufe zählen nicht mehr zum Revisionsstempel. Ein HUD-Zug nach Wiederaufnahme wird nicht mehr wegen „Welt geändert“ abgelehnt.
+- Prüfung:
+  - gezielte Tests je Mechanik (Rot auf der Basis, Grün mit Korrektur);
+  - ein Browsercheck in der Sandbox;
+  - einmal `npm run test:quick`, OK mit 2 registrierten Altfehlern. Ein vorheriger Lauf war am fehlenden Schemaeintrag gescheitert.
+- Nicht in A0 übernommen; die Übernahme entscheidet die Nutzerin / der Nutzer.
+- Archivierte Aufnahmen dieses Runs wurden nicht neu abgespielt.

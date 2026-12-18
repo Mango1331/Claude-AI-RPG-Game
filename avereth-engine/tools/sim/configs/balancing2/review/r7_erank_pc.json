@@ -1,0 +1,1117 @@
+{
+ "_note": "Balancing II review · BAL-II-03: c4_erank with his own opening, declared as an attack with its approach (no refused step, no fallback). Derived from c4_erank (same cases, grid, reps and seeds).",
+ "task": "tactics.fight",
+ "reps": 40,
+ "pair_ignore": [
+  "id",
+  "evolution",
+  "gear",
+  "prof"
+ ],
+ "defaults": {
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  }
+ },
+ "grid": {
+  "level": [
+   15,
+   18
+  ]
+ },
+ "cases": [
+  {
+   "id": "warrior.goblin3.R1",
+   "cls": "warrior",
+   "foe": "goblin",
+   "count": 3
+  },
+  {
+   "id": "warrior.goblin3.evo",
+   "cls": "warrior",
+   "foe": "goblin",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "warrior.goblin3.evo+gear",
+   "cls": "warrior",
+   "foe": "goblin",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional",
+    "armor": "exceptional"
+   }
+  },
+  {
+   "id": "warrior.goblin3.evo+gear+prof2",
+   "cls": "warrior",
+   "foe": "goblin",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional",
+    "armor": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "warrior.goblin3.evo+Egear",
+   "cls": "warrior",
+   "foe": "goblin",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "warrior.wolf3.R1",
+   "cls": "warrior",
+   "foe": "wolf",
+   "count": 3
+  },
+  {
+   "id": "warrior.wolf3.evo",
+   "cls": "warrior",
+   "foe": "wolf",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "warrior.wolf3.evo+gear",
+   "cls": "warrior",
+   "foe": "wolf",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional",
+    "armor": "exceptional"
+   }
+  },
+  {
+   "id": "warrior.wolf3.evo+gear+prof2",
+   "cls": "warrior",
+   "foe": "wolf",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional",
+    "armor": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "warrior.wolf3.evo+Egear",
+   "cls": "warrior",
+   "foe": "wolf",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "warrior.bandit2.R1",
+   "cls": "warrior",
+   "npc": "bandit",
+   "count": 2
+  },
+  {
+   "id": "warrior.bandit2.evo",
+   "cls": "warrior",
+   "npc": "bandit",
+   "count": 2,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "warrior.bandit2.evo+gear",
+   "cls": "warrior",
+   "npc": "bandit",
+   "count": 2,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional",
+    "armor": "exceptional"
+   }
+  },
+  {
+   "id": "warrior.bandit2.evo+gear+prof2",
+   "cls": "warrior",
+   "npc": "bandit",
+   "count": 2,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional",
+    "armor": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "warrior.bandit2.evo+Egear",
+   "cls": "warrior",
+   "npc": "bandit",
+   "count": 2,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "warrior.ogre1.R1",
+   "cls": "warrior",
+   "foe": "ogre",
+   "count": 1
+  },
+  {
+   "id": "warrior.ogre1.evo",
+   "cls": "warrior",
+   "foe": "ogre",
+   "count": 1,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "warrior.ogre1.evo+gear",
+   "cls": "warrior",
+   "foe": "ogre",
+   "count": 1,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional",
+    "armor": "exceptional"
+   }
+  },
+  {
+   "id": "warrior.ogre1.evo+gear+prof2",
+   "cls": "warrior",
+   "foe": "ogre",
+   "count": 1,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional",
+    "armor": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "warrior.ogre1.evo+Egear",
+   "cls": "warrior",
+   "foe": "ogre",
+   "count": 1,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "warrior.spirit1+3.R1",
+   "cls": "warrior",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3
+  },
+  {
+   "id": "warrior.spirit1+3.evo",
+   "cls": "warrior",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "warrior.spirit1+3.evo+gear",
+   "cls": "warrior",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional",
+    "armor": "exceptional"
+   }
+  },
+  {
+   "id": "warrior.spirit1+3.evo+gear+prof2",
+   "cls": "warrior",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional",
+    "armor": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "warrior.spirit1+3.evo+Egear",
+   "cls": "warrior",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "warrior.ogre_elite.R1",
+   "cls": "warrior",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite"
+  },
+  {
+   "id": "warrior.ogre_elite.evo",
+   "cls": "warrior",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite",
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "warrior.ogre_elite.evo+gear",
+   "cls": "warrior",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite",
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional",
+    "armor": "exceptional"
+   }
+  },
+  {
+   "id": "warrior.ogre_elite.evo+gear+prof2",
+   "cls": "warrior",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite",
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional",
+    "armor": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "warrior.ogre_elite.evo+Egear",
+   "cls": "warrior",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite",
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "mage.goblin3.R1",
+   "cls": "mage",
+   "foe": "goblin",
+   "count": 3
+  },
+  {
+   "id": "mage.goblin3.evo",
+   "cls": "mage",
+   "foe": "goblin",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "mage.goblin3.evo+gear",
+   "cls": "mage",
+   "foe": "goblin",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   }
+  },
+  {
+   "id": "mage.goblin3.evo+gear+prof2",
+   "cls": "mage",
+   "foe": "goblin",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "mage.goblin3.evo+Egear",
+   "cls": "mage",
+   "foe": "goblin",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "mage.wolf3.R1",
+   "cls": "mage",
+   "foe": "wolf",
+   "count": 3
+  },
+  {
+   "id": "mage.wolf3.evo",
+   "cls": "mage",
+   "foe": "wolf",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "mage.wolf3.evo+gear",
+   "cls": "mage",
+   "foe": "wolf",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   }
+  },
+  {
+   "id": "mage.wolf3.evo+gear+prof2",
+   "cls": "mage",
+   "foe": "wolf",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "mage.wolf3.evo+Egear",
+   "cls": "mage",
+   "foe": "wolf",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "mage.bandit2.R1",
+   "cls": "mage",
+   "npc": "bandit",
+   "count": 2
+  },
+  {
+   "id": "mage.bandit2.evo",
+   "cls": "mage",
+   "npc": "bandit",
+   "count": 2,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "mage.bandit2.evo+gear",
+   "cls": "mage",
+   "npc": "bandit",
+   "count": 2,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   }
+  },
+  {
+   "id": "mage.bandit2.evo+gear+prof2",
+   "cls": "mage",
+   "npc": "bandit",
+   "count": 2,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "mage.bandit2.evo+Egear",
+   "cls": "mage",
+   "npc": "bandit",
+   "count": 2,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "mage.ogre1.R1",
+   "cls": "mage",
+   "foe": "ogre",
+   "count": 1
+  },
+  {
+   "id": "mage.ogre1.evo",
+   "cls": "mage",
+   "foe": "ogre",
+   "count": 1,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "mage.ogre1.evo+gear",
+   "cls": "mage",
+   "foe": "ogre",
+   "count": 1,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   }
+  },
+  {
+   "id": "mage.ogre1.evo+gear+prof2",
+   "cls": "mage",
+   "foe": "ogre",
+   "count": 1,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "mage.ogre1.evo+Egear",
+   "cls": "mage",
+   "foe": "ogre",
+   "count": 1,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "mage.spirit1+3.R1",
+   "cls": "mage",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3
+  },
+  {
+   "id": "mage.spirit1+3.evo",
+   "cls": "mage",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "mage.spirit1+3.evo+gear",
+   "cls": "mage",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   }
+  },
+  {
+   "id": "mage.spirit1+3.evo+gear+prof2",
+   "cls": "mage",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "mage.spirit1+3.evo+Egear",
+   "cls": "mage",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "mage.ogre_elite.R1",
+   "cls": "mage",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite"
+  },
+  {
+   "id": "mage.ogre_elite.evo",
+   "cls": "mage",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite",
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "mage.ogre_elite.evo+gear",
+   "cls": "mage",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite",
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   }
+  },
+  {
+   "id": "mage.ogre_elite.evo+gear+prof2",
+   "cls": "mage",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite",
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "mage.ogre_elite.evo+Egear",
+   "cls": "mage",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite",
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "rogue.goblin3.R1",
+   "cls": "rogue",
+   "foe": "goblin",
+   "count": 3
+  },
+  {
+   "id": "rogue.goblin3.evo",
+   "cls": "rogue",
+   "foe": "goblin",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "rogue.goblin3.evo+gear",
+   "cls": "rogue",
+   "foe": "goblin",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   }
+  },
+  {
+   "id": "rogue.goblin3.evo+gear+prof2",
+   "cls": "rogue",
+   "foe": "goblin",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "rogue.goblin3.evo+Egear",
+   "cls": "rogue",
+   "foe": "goblin",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "rogue.wolf3.R1",
+   "cls": "rogue",
+   "foe": "wolf",
+   "count": 3
+  },
+  {
+   "id": "rogue.wolf3.evo",
+   "cls": "rogue",
+   "foe": "wolf",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "rogue.wolf3.evo+gear",
+   "cls": "rogue",
+   "foe": "wolf",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   }
+  },
+  {
+   "id": "rogue.wolf3.evo+gear+prof2",
+   "cls": "rogue",
+   "foe": "wolf",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "rogue.wolf3.evo+Egear",
+   "cls": "rogue",
+   "foe": "wolf",
+   "count": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "rogue.bandit2.R1",
+   "cls": "rogue",
+   "npc": "bandit",
+   "count": 2
+  },
+  {
+   "id": "rogue.bandit2.evo",
+   "cls": "rogue",
+   "npc": "bandit",
+   "count": 2,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "rogue.bandit2.evo+gear",
+   "cls": "rogue",
+   "npc": "bandit",
+   "count": 2,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   }
+  },
+  {
+   "id": "rogue.bandit2.evo+gear+prof2",
+   "cls": "rogue",
+   "npc": "bandit",
+   "count": 2,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "rogue.bandit2.evo+Egear",
+   "cls": "rogue",
+   "npc": "bandit",
+   "count": 2,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "rogue.ogre1.R1",
+   "cls": "rogue",
+   "foe": "ogre",
+   "count": 1
+  },
+  {
+   "id": "rogue.ogre1.evo",
+   "cls": "rogue",
+   "foe": "ogre",
+   "count": 1,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "rogue.ogre1.evo+gear",
+   "cls": "rogue",
+   "foe": "ogre",
+   "count": 1,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   }
+  },
+  {
+   "id": "rogue.ogre1.evo+gear+prof2",
+   "cls": "rogue",
+   "foe": "ogre",
+   "count": 1,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "rogue.ogre1.evo+Egear",
+   "cls": "rogue",
+   "foe": "ogre",
+   "count": 1,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "rogue.spirit1+3.R1",
+   "cls": "rogue",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3
+  },
+  {
+   "id": "rogue.spirit1+3.evo",
+   "cls": "rogue",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "rogue.spirit1+3.evo+gear",
+   "cls": "rogue",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   }
+  },
+  {
+   "id": "rogue.spirit1+3.evo+gear+prof2",
+   "cls": "rogue",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "rogue.spirit1+3.evo+Egear",
+   "cls": "rogue",
+   "foe": "spirit",
+   "count": 1,
+   "gap": 3,
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  },
+  {
+   "id": "rogue.ogre_elite.R1",
+   "cls": "rogue",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite"
+  },
+  {
+   "id": "rogue.ogre_elite.evo",
+   "cls": "rogue",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite",
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   }
+  },
+  {
+   "id": "rogue.ogre_elite.evo+gear",
+   "cls": "rogue",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite",
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   }
+  },
+  {
+   "id": "rogue.ogre_elite.evo+gear+prof2",
+   "cls": "rogue",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite",
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "exceptional"
+   },
+   "prof": 2
+  },
+  {
+   "id": "rogue.ogre_elite.evo+Egear",
+   "cls": "rogue",
+   "foe": "ogre",
+   "count": 1,
+   "type": "elite",
+   "evolution": {
+    "quality": "normal",
+    "direction": "own"
+   },
+   "gear": {
+    "weapon": "fine",
+    "armor": "fine",
+    "rank": "E"
+   }
+  }
+ ]
+}

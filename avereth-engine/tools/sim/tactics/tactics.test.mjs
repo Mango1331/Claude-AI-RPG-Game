@@ -151,3 +151,33 @@ test('BAL-I-01/02: tactical declares no step when the target is in reach, sees C
   const lost = tactical({ risk })(view({ hp: 40 }, lance, [{ ...foe, band: 'ENGAGED', meanHit: 25, maxHit: 25 }]), api([{ skill: 'mage.flame_lance', min: 38, max: 42, strikes: 1 }]));
   assert.equal(lost.kind, 'flee');
 });
+
+test('BAL-II-02: tactical prices a drink by its stated heal and its slot (a secondary drink costs no Turn of the race)', async () => {
+  const { tactical } = await import('./policies.mjs');
+  const api = { preview: () => [{ skill: 'mage.flame_lance', min: 38, max: 42, strikes: 1 }], verify: () => 0, legal: () => ({ ok: true }) };
+  const risk = { fleeAt: 0.15, potionAt: 0.3 };
+  // 30 of 200 HP, a foe of three of his Turns hitting 25: 50 HP to take. The F draught heals 30 (not 30 % = 60): drunk as
+  // the primary action it costs a Turn of 25 and the race stays lost (he leaves); as the secondary one it wins the race
+  const v = (slot) => ({ me: { hp: 30, maxHp: 200 }, round: 2, rejected: [], areaMin: 0, potionHeal: 0, potionKnown: 30, potionSlot: slot, canFlee: true,
+    potions: { hp: 1 }, potionIds: { hp: 'o.potion' }, skills: [{ id: 'mage.flame_lance', attack: true, range: 'MEDIUM' }],
+    foes: [{ id: 'f', hp: 120, band: 'MEDIUM', maxHit: 25, meanHit: 25, dealt: 25, struckLastRound: true }] });
+  assert.equal(tactical({ risk })(v('major'), api).kind, 'flee');
+  const a = tactical({ risk })(v('minor'), api);
+  assert.equal(a.kind, 'item'); assert.equal(a.phase.length, 2); assert.equal(a.phase[1].skill, 'mage.flame_lance');
+});
+
+test('BAL-II-02/03: the view reads the draught from the engine, and a melee opening is an attack with its approach', async () => {
+  const { viewOf, newMemory } = await import('./view.mjs');
+  const a = createAdventurer(c, { cls: 'warrior', level: 12, potions: { hp: 1 } }, { seed: 5 });
+  const v = viewOf(a.s, c, { memory: newMemory(), ids: [] });
+  assert.equal(v.potionKnown, 30); assert.equal(v.potionSlot, 'major');
+  // under the lab rules: a share of his maximum, and the secondary slot
+  const lab = { ...c, rules: { ...c.rules, lab_rules: { potion_pct: { pct: 0.25, ref: 30 }, potion_minor: true } } };
+  const w = viewOf(a.s, lab, { memory: newMemory(), ids: [] });
+  assert.ok(w.potionKnown > 30); assert.equal(w.potionSlot, 'minor');
+  // a warrior opening a fight at MEDIUM: no refused step or hold, no fallback act
+  const b = createAdventurer(c, { cls: 'warrior', level: 15, potions: { hp: 1 } }, { seed: 7, profile: { ...a.profile, tactics: { ...a.profile.tactics, policy: 'tactical' } } });
+  const r = fight(b, { foes: [{ anchor: 'goblin', level: 15, count: 3 }], band: 'MEDIUM', opening: 'pc' }, { trace: 'all' });
+  assert.equal(r.fallbacks, 0); assert.equal(r.rejections, 0);
+  assert.match(r.trace[0].why, /^opening/);
+});

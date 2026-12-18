@@ -7,6 +7,7 @@
 import { skillOf } from '../../../src/content.js';
 import { alive, combatSlot } from '../../../src/combat.js';
 import { availableActions } from '../../../src/action_input.js';
+import { restoreOf, restoreEffect } from '../../../src/v4/items.js';
 
 export const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
 export const bandIdx = (b) => Math.max(0, BANDS.indexOf(b));
@@ -93,10 +94,18 @@ export function viewOf(state, c, { memory, info = 'L1', ids = [] }) {
     const o = state.objects?.[a.object];
     for (const [k, re] of Object.entries(potionKinds)) if (re.test(o?.name || a.label)) { potions[k] += o?.qty ?? 1; potionIds[k] ||= a.object; }
   }
+  // Balancing II review (BAL-II-02): what his healing draught does as its own text states it (L0): the engine's own
+  // restorative profile and effect on his maximum, the lab rule potion_pct included; and the slot it takes this Turn
+  const hpObj = potionIds.hp && state.objects?.[potionIds.hp];
+  const hpProfile = hpObj && restoreOf(c, hpObj);
+  const maxHp = me.maxHp || pc.max_hp || pc.hp;
+  const fx = hpProfile && maxHp && restoreEffect(c, hpProfile, { level: me.level, current: { hp: 0 }, max: { hp: maxHp } });
+  const potionKnown = fx && !fx.refused ? fx.amount : 0;
+  const potionSlot = potionIds.hp ? combatSlot({ kind: 'item', item: potionIds.hp }, c, state) : null;
   return {
     info, round: enc?.round ?? 0, inFight: !!enc, me, foes, allies, skills, potions, potionIds,
     canFlee: menu.actions.some((a) => a.kind === 'flee' && !a.together), canFleeTogether: menu.actions.some((a) => a.kind === 'flee' && a.together),
     canSidestep: menu.actions.some((a) => a.kind === 'sidestep'),
-    maxHitTaken: info === 'L0' ? 0 : memory.maxHitTaken, areaMin: info === 'L0' ? 0 : memory.areaMin, potionHeal: memory.potionHeal,
+    maxHitTaken: info === 'L0' ? 0 : memory.maxHitTaken, areaMin: info === 'L0' ? 0 : memory.areaMin, potionHeal: memory.potionHeal, potionKnown, potionSlot,
   };
 }

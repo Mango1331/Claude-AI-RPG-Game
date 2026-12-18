@@ -203,16 +203,19 @@ export function tactical({ risk } = {}) {
       const d = Math.ceil(Math.max(...inArea.map((f) => f.hp)) / Math.max(1, areaEach));
       taken = Math.min(taken, inArea.reduce((n, f) => n + hitOf(f) * (d - 1), 0) + v.foes.filter((f) => !inArea.includes(f)).reduce((n, f) => n + hitOf(f) * (d + turnsOf(f) - 1), 0));
     }
-    const heal = v.potionHeal || 0.3 * (v.me.maxHp || 100), healed = Math.min(heal, Math.max(0, (v.me.maxHp || v.me.hp) - v.me.hp));
+    // a draught heals what its text states (view.potionKnown: the engine's restorative on his maximum, BAL-II-02), else
+    // what he saw it heal; a drink taken as the secondary action costs no Turn of the race, as the primary one it costs one
+    const heal = v.potionKnown || v.potionHeal || 0.3 * (v.me.maxHp || 100), healed = Math.min(heal, Math.max(0, (v.me.maxHp || v.me.hp) - v.me.hp));
+    const drinkTurn = v.potionSlot === 'minor' ? 0 : 1;
     const survives = (h) => Math.floor(Math.max(0, h - 1) / Math.max(1, incoming));
-    const potionGain = v.potions.hp ? survives(v.me.hp + healed) - survives(v.me.hp) - 1 : -1;
+    const potionGain = v.potions.hp ? survives(v.me.hp + healed) - survives(v.me.hp) - drinkTurn : -1;
     // lost: he falls before the last foe, also when he drinks once more (each drink costs one Turn of all their hits)
     const wins = (h, drinks) => taken + drinks * incoming < h;
-    const lost = !wins(v.me.hp, 0) && !(v.potions.hp && wins(v.me.hp + healed, 1));
+    const lost = !wins(v.me.hp, 0) && !(v.potions.hp && wins(v.me.hp + healed, drinkTurn));
     // (or earlier, while his HP still bears three failed escape rolls against foes in contact, when the race is
     // lost clearly: a quarter more damage than his HP and a potion hold; seen hits are few and the estimate rough)
     const engaged = v.foes.some((f) => f.band === 'ENGAGED');
-    const clearly = taken >= 1.25 * (v.me.hp + (v.potions.hp ? healed - incoming : 0));
+    const clearly = taken >= 1.25 * (v.me.hp + (v.potions.hp ? healed - drinkTurn * incoming : 0));
     if (lost && (hp < raceAt || (engaged && clearly && v.me.hp <= 3 * incoming)) && v.canFlee && notRejected(v, { kind: 'flee' })) return choose({ kind: 'flee' }, 'lost race');
     // 3. a kill that removes enough incoming damage to survive the round
     const opts = kills.map((x) => ({ act: x.act, removed: hitOf(x.f), n: 1, why: 'sure kill' }));
@@ -223,7 +226,7 @@ export function tactical({ risk } = {}) {
     // 4. a potion that buys a Turn he can act in
     const drink = potionAct(v, 'hp');
     // (or that turns a race he loses now into one he wins: the drinking Turn paid)
-    const savesRace = !wins(v.me.hp, 0) && v.potions.hp && wins(v.me.hp + healed, 1);
+    const savesRace = !wins(v.me.hp, 0) && v.potions.hp && wins(v.me.hp + healed, drinkTurn);
     // where the engine takes a drink or a skill as the secondary action (a lab rule of Balancing II), it rides along with
     // his attack in one Turn; the engine's own legality check decides (under the product's rules the pair is refused)
     const tMain = [...cands].sort((x, y) => y.f.dealt - x.f.dealt || x.f.hp - y.f.hp || y.avg - x.avg)[0];
@@ -270,6 +273,15 @@ export function tactical({ risk } = {}) {
     if (tMain) return choose(best(tMain.f).act, 'threat');
     // 8. nothing reaches: step closer, with a defence in the same Turn when he has one
     const f = [...v.foes].sort((a, b) => bandIdx(a.band) - bandIdx(b.band))[0];
+    // (when he opens the fight himself, a step or a hold is no act of one: the engine refuses it as narrative (BAL-II-03).
+    //  He opens it the way the product takes an opening: an attack on the nearest foe, declared with its approach; Charge
+    //  when it closes the second band itself, else the plainest attack he can pay. A fight a foe has committed to is
+    //  pending already: there his step stands, as before)
+    if (v.opening && f) {
+      const opening = v.skills.filter((k) => k.attack && !k.area && affordable(v, k))
+        .sort((a, b) => (b.extraBand && bandIdx(f.band) - bandIdx(b.range) === 2) - (a.extraBand && bandIdx(f.band) - bandIdx(a.range) === 2) || b.basic - a.basic);
+      for (const k of opening) { const act = declare(k.id, f); if (act) return choose(act, 'opening (attack with its approach)'); }
+    }
     const step = f && { kind: 'move', dir: 'closer', target: f.id };
     const guard = v.skills.filter((k) => k.defensive && k.guard && !k.reposition && affordable(v, k)).sort((a, b) => holds(b) - holds(a))[0];
     if (step && guard && striking.length && holds(guard) > 0) { const both = { kind: 'skill', skill: guard.id, phase: [step, { kind: 'skill', skill: guard.id }] }; if (ok(both)) return choose(both, 'approach under guard'); }

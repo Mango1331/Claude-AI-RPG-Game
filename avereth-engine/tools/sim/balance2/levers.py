@@ -1,7 +1,7 @@
 """Balancing II: every variant against the product on the same seeds (pairs: same case, grid cell and rep).
 python3 -I levers.py <results.jsonl[.gz]> [groupkeys, default cls] [k=v filters]
 Group keys: spec keys (cls, level, kit, type, gap ...), 'case' (case id before '|'), 'sit' (case id part 1 when dotted).
-Per group and variant: death % and loss % (product -> variant), discordant pairs for death (+ only the variant / - only
+Per group and variant: win, fled and death % (product -> variant), discordant pairs for death (+ only the variant / - only
 the product) and win, mean change of rounds, HP share at the end, potions, STA and MP used. Careers (adventure.run):
 E reached, ended by death, deaths per run."""
 import json, sys, gzip, collections
@@ -38,9 +38,11 @@ if career:
             print(f"| {' · '.join(map(str, g))} | {v} | {len(rr)} | {100*m([r['rank'] not in (None, 'F') for r in rr]):.0f} % | {100*m([r['ended'] == 'death' for r in rr]):.0f} % | {m([r['deaths'] for r in rr]):.2f} | +{dp}/−{dm} |")
     sys.exit()
 chain = 'fights_won' in rows[0]
-print('| ' + ' · '.join(gk) + ' | variant | n | death % | loss % | Δdeath pairs +/− | Δwin pairs +/− | Δrounds | ΔHP end | potions | ΔSTA | ΔMP |' if not chain else
+# BAL-II review: win, flight and death apart (loss = flight + death hides which); fled->death: fights the product left
+# alive that end in death under the variant (and back)
+print('| ' + ' · '.join(gk) + ' | variant | n | win % | fled % | death % | Δdeath pairs +/− | Δwin pairs +/− | fled→death / death→fled | Δrounds | ΔHP end | potions | ΔSTA | ΔMP |' if not chain else
       '| ' + ' · '.join(gk) + ' | variant | n | death % | chains complete % | fights won (mean) | Δdeath pairs +/− |')
-print('|' + '---|' * (12 if not chain else 6))
+print('|' + '---|' * (15 if not chain else 6))
 for g in groups:
     for v in order:
         rr = G.get((g, v))
@@ -52,4 +54,6 @@ for g in groups:
             continue
         wp = sum(a['outcome'] == 'win' and b['outcome'] != 'win' for a, b in pairs); wm = sum(b['outcome'] == 'win' and a['outcome'] != 'win' for a, b in pairs)
         d = lambda k: m([(a.get(k) or 0) - (b.get(k) or 0) for a, b in pairs])
-        print(f"| {' · '.join(map(str, g))} | {v} | {len(rr)} | {100*m([r['outcome'] == 'death' for r in rr]):.1f} | {100*m([r['outcome'] != 'win' for r in rr]):.1f} | +{dp}/−{dm} | +{wp}/−{wm} | {d('rounds'):+.2f} | {d('hp_share'):+.3f} | {m([r.get('potions') or 0 for r in rr]):.2f} | {d('sta_used'):+.1f} | {d('mp_used'):+.1f} |")
+        fd = sum(b['outcome'] == 'fled' and a['outcome'] == 'death' for a, b in pairs); df = sum(b['outcome'] == 'death' and a['outcome'] == 'fled' for a, b in pairs)
+        pct = lambda o: 100 * m([r['outcome'] == o for r in rr])
+        print(f"| {' · '.join(map(str, g))} | {v} | {len(rr)} | {pct('win'):.1f} | {pct('fled'):.1f} | {pct('death'):.1f} | +{dp}/−{dm} | +{wp}/−{wm} | {fd}/{df} | {d('rounds'):+.2f} | {d('hp_share'):+.3f} | {m([r.get('potions') or 0 for r in rr]):.2f} | {d('sta_used'):+.1f} | {d('mp_used'):+.1f} |")

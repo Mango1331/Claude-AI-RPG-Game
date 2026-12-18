@@ -1,0 +1,148 @@
+{
+ "_note": "Balancing II review · BAL-II-02 control: elite and boss for the potion levers and combination A. Derived from d3_elite (same cases, grid, reps and seeds).",
+ "task": "tactics.fight",
+ "reps": 30,
+ "pair_ignore": [
+  "foe",
+  "gap",
+  "type"
+ ],
+ "defaults": {
+  "stats": "balanced",
+  "kit": "single",
+  "potions": {
+   "hp": 2
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "count": 1,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  }
+ },
+ "grid": {
+  "cls": [
+   "warrior",
+   "mage",
+   "rogue"
+  ],
+  "level": [
+   5,
+   12,
+   18
+  ],
+  "type": [
+   "normal",
+   "elite",
+   "boss"
+  ],
+  "gap": [
+   -3,
+   0
+  ]
+ },
+ "variants": [
+  null,
+  {
+   "id": "potion_minor",
+   "label": "healing potion as the secondary action (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_minor": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "potion_pct",
+   "label": "healing potion 25 % of max HP x amount/30 (lab rule)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_pct": {
+       "pct": 0.25,
+       "ref": 30
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "combo_a",
+   "label": "A: basic3 + potion_minor + guard_minor + sig_bandit + road_region",
+   "patches": [
+    {
+     "target": "classes.json:skills[0].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "classes.json:skills[35].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_minor": true,
+      "minor_skills": [
+       "warrior.guard"
+      ],
+      "signature_level": {
+       "bandit": 10
+      },
+      "road_human_levels": {
+       "cael": [
+        1,
+        3
+       ],
+       "vale": [
+        2,
+        4
+       ],
+       "nord": [
+        2,
+        5
+       ],
+       "sued": [
+        2,
+        5
+       ],
+       "dusk": [
+        3,
+        6
+       ],
+       "fang": [
+        3,
+        6
+       ],
+       "ash": [
+        4,
+        6
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "goblin",
+   "foe": "goblin"
+  },
+  {
+   "id": "ogre",
+   "foe": "ogre"
+  },
+  {
+   "id": "spirit",
+   "foe": "spirit"
+  }
+ ]
+}

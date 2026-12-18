@@ -124,7 +124,8 @@ export function fight(real, situation, { path = 'play', policy = null, behaviour
   }
   let steps = 0;
   if (!sess.enc && !sess.pendingFoe && !(adv.s.pending_combat || []).length) {
-    const v = sess.view();
+    // his own opening (BAL-II-03): no fight is pending yet, so a step or a hold is no act of one (the engine refuses it)
+    const v = { ...sess.view(), opening: true };
     const d = choose(v);
     decisions.push(rec(v, d));
     if (!sess.enc) { sess.step({ kind: 'engage', targets: ids }); adv.count('open_engage'); }

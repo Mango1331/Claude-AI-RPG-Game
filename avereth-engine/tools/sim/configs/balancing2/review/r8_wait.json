@@ -1,0 +1,57 @@
+{
+ "_note": "Balancing II review · BAL-II-01/06: careers on the real guild board alone (fallback wait) against the lab board (fallback lab), hunts only and hunts with catch and drive; product, reload. Derived from d6_career (same cases, grid, reps and seeds).",
+ "task": "adventure.run",
+ "reps": 64,
+ "pair_ignore": [
+  "death_policy",
+  "fallback"
+ ],
+ "defaults": {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  }
+ },
+ "grid": {
+  "cls": [
+   "warrior",
+   "mage",
+   "rogue"
+  ],
+  "death_policy": [
+   "reload"
+  ],
+  "fallback": [
+   "lab",
+   "wait"
+  ]
+ },
+ "variants": [
+  null
+ ],
+ "cases": [
+  {
+   "id": "hunt",
+   "kinds": [
+    "hunt"
+   ]
+  },
+  {
+   "id": "field",
+   "kinds": [
+    "hunt",
+    "catch",
+    "drive"
+   ]
+  }
+ ]
+}

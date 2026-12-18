@@ -224,6 +224,7 @@ Abzustimmen bleibt nur das Profilvokabular. Das Schema nennt `natürlich`, `vors
 **Reise: passt.**
 - Laut [Reise-Fachplan §5](../AVERETH_REISESIMULATION/01_FACHPLAN.md#5--vertrag-für-spätere-simulationen) bekommt das Kampflabor nur eine tatsächlich entstandene Kampfsituation. Zurück gehen getrennt Dauer, Verbrauch, Beute und Rückzug.
 - REISE-GPT-05 bestätigt: Solo und 1–2 Gefährten sind primär, Übergabe mit Zeit, PULSE, Rast und Regeneration, Abbruch und Umkehr.
+- Der inzwischen abgeschlossene [Reise-Fachplan §5](../AVERETH_REISESIMULATION/01_FACHPLAN.md#5--vertrag-für-spätere-simulationen) bestätigt das. Er verlangt zusätzlich Gruppenanteile und Runner-Metadaten (Variante, Content-Stand, Vergleichspaar, Intervall, Ergebnisstatus) und schließt automatisches Auffüllen vor Kämpfen aus. Beides ist im Fachplan ergänzt.
 - Der Fachplan sieht dafür `fight(situation)` vor.
 
 **Klassenforschung: passt.** Ihr [Fachplan](../AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/08_FACHPLAN.md) plant einen lesenden Adapter auf Gateway und Runner, ohne eigene Kampfroutine. Attribute behandelt er nicht. Die Attributfrage bleibt daher im Kampflabor, mit Abstimmung.

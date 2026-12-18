@@ -166,7 +166,7 @@ Historische Häufigkeiten sind Orientierung, kein Sollwert.
   - Runden und Spielminuten (`combatClock`, 10 s je Runde);
   - Ressourcen danach;
   - verbrauchte Gegenstände;
-  - XP aus `endEncounterEvents`;
+  - XP und Gruppenanteile aus `endEncounterEvents`;
   - Beute.
 
 **Kette:**
@@ -222,12 +222,12 @@ Gold je Stunde, Käufe und Levelzeit rechnet das Wirtschaftslabor.
 | Partner | Übergabe |
 |---|---|
 | [Wirtschaft](../AVERETH_WIRTSCHAFTSSIMULATION/05_FACHPLAN.md#3-schnittstelle-zum-tactical-simulation-lab) | **An die Wirtschaft:** `avereth-econ-combat-v1` mit `encounters[]` (`p_win`, `p_death`, `p_flee`, Runden, Tränke, MP, STA, Umkehr je Typ, Klasse, Level, Abstand, Gruppengröße, Profil, Ausrüstungs-LE), dazu die gebuchten Werte `xp`, `loot_gold`, `coins`, `items_used`, `party_share` mit `proxy: true` bei Näherungen. Außerdem `effect_condition_share[]`, `gear_value[]` (Δ`p_win`, Δ`p_death`, Δ`rounds` je Platz) und `meta` (Engine, Content-Hash, Policy-Profil, Seeds, Status). Spielminuten als Zusatzfeld. **Von der Wirtschaft:** `avereth-econ-loadout-v1` mit Ausrüstung, Trankbudget und Begegnungsmix. Gemeinsame Profilnamen (§2.2). |
-| [Reise](../AVERETH_REISESIMULATION/01_FACHPLAN.md#5--vertrag-für-spätere-simulationen) | `fight(situation)` nur für tatsächlich entstandene Kampfsituationen. Rückgabe von Dauer, Verbrauch, Beute und Rückzug getrennt. Die Reise liefert Zeit, tatsächliches PULSE, Rast, Abbruch und Umkehr (REISE-GPT-05). Die Uhr führt die Reisesimulation. |
+| [Reise](../AVERETH_REISESIMULATION/01_FACHPLAN.md#5--vertrag-für-spätere-simulationen) | `fight(situation)` nur für tatsächlich entstandene Kampfsituationen. Rückgabe von Dauer, Verbrauch, Beute, Rückzug und Gruppenanteilen getrennt; Ressourcen ohne automatisches Auffüllen. Die Reise liefert Zeit, tatsächliches PULSE, Rast, Abbruch und Umkehr (REISE-GPT-05). Die Uhr führt die Reisesimulation. |
 | Quest und Progression | Kennzahlen je Begegnungskomposition: Ressourcenbedarf, Rückzugsrisiko, echte XP und Beute. Keine Questwerte aus diesem Labor. F schnell, E an Ist-Daten, D/C später. |
 | [Klassen und Fähigkeiten](../AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/08_FACHPLAN.md), Ausrüstung | Die Klassenforschung plant einen lesenden Adapter auf dieses Gateway und den Runner, ohne eigene Kampfroutine. Das Kampflabor liefert Grenznutzen je Attribut, Schutzgelegenheiten und Effektbedingungen. Klassen- und Ausrüstungsforschung bleiben fachlich zuständig. |
 
 **Grundsätze:**
-- Gemeinsame Schlüssel aller Labore: Fall-ID, Engine-Version, Profil, Klasse, Level, Rang, Seed, absolute Startminute.
+- Gemeinsame Schlüssel aller Labore: Fall-ID, Engine-Version, Profil, Klasse, Level, Rang, Seed, absolute Startminute. Der gemeinsame Runner ergänzt Variante, Content-Stand, Vergleichspaar, Intervall und Ergebnisstatus. Näherungen werden markiert (wie [Reise §5](../AVERETH_REISESIMULATION/01_FACHPLAN.md#5--vertrag-für-spätere-simulationen)).
 - Keine Seite wartet auf die andere: Bis Messungen vorliegen, gelten die vorläufigen Bänder der Partner.
 - Kampfsituationen baut nur das Kampflabor auf.
 

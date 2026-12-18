@@ -80,3 +80,28 @@ Entwurf abgeschlossen. Vor der Bestätigung eine technische Inkonsistenz korrigi
 Trankaktion mit Bewegung gegen den Phasenvertrag). Die Laborpolitik kombiniert im Gurtpfad
 über die Phase, keine Neukalibrierung. Neue Seeds 90411 bis 90414 für Kämpfe, volle Laufbahnen,
 abweichende Profile inklusive endgültiger Tode und tatsächlich erarbeitete Builds in Asterhall.
+
+## Abschlussvalidierung · Quelle 80c28745b
+
+Der Direktbefehl trank im Vorversuch mit zusätzlichem Schritt, die Phase lehnte dies ab.
+Jetzt ein gemeinsamer Aktionspreis, kein zusätzlicher Schritt, richtige Anzeige auch allein.
+Gezielter Test vor und nach der Korrektur. Keine nachträgliche Änderung der Explorationsdaten.
+
+V_fight hat 3.360 Kämpfe. Frontier gewinnt 128/224 als Warrior, 201/224 als Mage, 113/224
+als Rogue. 47 von 88 zusätzlichen Siegen gegenüber .314 in einer Bosszelle. V_path mit 24
+Starts je Arm bis mindestens 29 zeigt in Frontier 59/64 später aktive Passive und mindestens eine
+Anwendung bei allen 24 Figuren. Die F-Phase braucht mehr Eingaben, E weniger aktive Tage,
+das Standardregal bindet zum Schluss weiterhin zu wenig Gold. V_styles zeigt sieben von zwölf
+endgültige Tode bei Anfängern ohne Ausrüstungskäufe. V_earned in Asterhall zeigt 16 von 18
+gezielte Meisterwaffen und 26 Erwerbe aus 36 Manualen. Der Nachkampf trennt die Builds nicht.
+Entwicklung beendet. Gegenreview und Nutzerentscheidung stehen vor jeder Übernahme.
+
+**Reproduktion.** Die 17 Serien samt SHA256SUMS liegen in results/fe, der Schlüssel ist
+MANIFEST.tsv. Ab tools/sim mit python3 -B fe/confirmation.py die Ergebnistabellen erzeugen.
+Ab avereth-engine mit node tools/sim/fe/FE-kassen.mjs R1_path R2_path R2_invest R3_paths
+die Datei budgets.json reproduzieren. Quick bei 129f97705. Release bei 80c28745b mit
+ausgeschaltetem Regelpaket und parallelen neuen Ergebnisdateien, Quellbaum unverändert.
+Aktiver Host auf git archive desselben Commits, nur content/rules.json.fe aus fe/candidate.json
+vor dem isolierten Test ergänzt. Kein .git im Export. Die 592 Quelldateien und das Regelpaket im
+installierten Mock wurden abgeglichen. Der isolierte Runner erzwingt zusätzlich seine üblichen
+PULSE-Fenster. Prüfprotokolle unter results/fe/Abnahme. Kein persönliches Profil.

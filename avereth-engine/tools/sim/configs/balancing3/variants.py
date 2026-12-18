@@ -167,6 +167,14 @@ V['aw_charge'] = lab({'mods': [{'id': 'aw_charge', 'when': {**WAR, 'skill': 'war
                       'cost': [{'id': 'aw_charge_cost', 'when': {'class': 'warrior', 'skill': 'warrior.charge'}, 'pct': -25}]}, 'aw_charge',
                      'Charge against a caster/ranged-magical foe +40 % damage, Charge -25 % STA')
 
+# ---------------------------------------------------------------- heavy foes (x4c): the matchup instead of the class
+HEAVY = [{'anchor': 'ogre'}, {'template': 'guard'}]
+V['heavy_resist'] = lab({'mods': [{'id': f'heavy_resist_{i}', 'target': t, 'when': {'damage_type': 'magical'}, 'dmg_pct': -30} for i, t in enumerate(HEAVY)]},
+                        'heavy_resist', 'ogre and NPC guard: magical damage taken -30 % (their warding, not the mage)')
+V['heavy_soft'] = lab({'mods': [{'id': f'heavy_soft_{i}', 'target': t, 'when': {'damage_type': 'physical'}, 'dmg_pct': 30} for i, t in enumerate(HEAVY)]},
+                      'heavy_soft', 'ogre and NPC guard: physical damage taken +30 % (weak spots a fighter finds)')
+V['heavy_both'] = combine(V['heavy_resist'], V['heavy_soft'], id='heavy_both', label='heavy_resist + heavy_soft')
+
 # ---------------------------------------------------------------- Guard variants
 def guard(id, label, effects=None, cost=None, minor=False):
     patches = []

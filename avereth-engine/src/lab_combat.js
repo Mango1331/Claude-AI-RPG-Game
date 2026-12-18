@@ -46,7 +46,7 @@ function facts(ctx, c) {
     return {
         side: c.id === 'pc' ? 'pc' : c.side === 'hostile' ? 'foe' : 'ally', class: c.fixed.class || null, template: sheet?.template || null,
         body_plan: c.fixed.body_plan || null, anchor: e?.profile?.anchor || null, type: c.fixed.type || 'normal', level: c.fixed.level || 1, weapon: c.fixed.weapon_family || null,
-        model: c.model, equipped, passives: (sheet?.passives || []).map((p) => p.id),
+        model: c.model, equipped, passives: Array.isArray(sheet?.passives) ? sheet.passives.map((p) => p.id) : Object.keys(sheet?.passives || {}),
         magical: c.model === 'creature' ? c.fixed.attack?.damage_type === 'magical' : c.fixed.class === 'mage',
     };
 }

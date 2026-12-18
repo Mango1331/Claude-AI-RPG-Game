@@ -1,0 +1,184 @@
+{
+ "_note": "Balancing III x4c · the mage's certain wins against single heavy foes come from the matchup: heavy foes (ogre, NPC guard) with magical damage taken -30 % and/or physical +30 %, three classes, L5/12/18, MEDIUM, with groups as controls.",
+ "task": "tactics.fight",
+ "reps": 30,
+ "pair_ignore": [
+  "foe",
+  "npc",
+  "count",
+  "gap"
+ ],
+ "defaults": {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "kit": "aoe"
+ },
+ "grid": {
+  "cls": [
+   "warrior",
+   "mage",
+   "rogue"
+  ],
+  "level": [
+   5,
+   12,
+   18
+  ]
+ },
+ "variants": [
+  null,
+  {
+   "id": "heavy_resist",
+   "label": "ogre and NPC guard: magical damage taken -30 % (their warding, not the mage)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "mods": [
+       {
+        "id": "heavy_resist_0",
+        "target": {
+         "anchor": "ogre"
+        },
+        "when": {
+         "damage_type": "magical"
+        },
+        "dmg_pct": -30
+       },
+       {
+        "id": "heavy_resist_1",
+        "target": {
+         "template": "guard"
+        },
+        "when": {
+         "damage_type": "magical"
+        },
+        "dmg_pct": -30
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "heavy_soft",
+   "label": "ogre and NPC guard: physical damage taken +30 % (weak spots a fighter finds)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "mods": [
+       {
+        "id": "heavy_soft_0",
+        "target": {
+         "anchor": "ogre"
+        },
+        "when": {
+         "damage_type": "physical"
+        },
+        "dmg_pct": 30
+       },
+       {
+        "id": "heavy_soft_1",
+        "target": {
+         "template": "guard"
+        },
+        "when": {
+         "damage_type": "physical"
+        },
+        "dmg_pct": 30
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "heavy_both",
+   "label": "heavy_resist + heavy_soft",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "mods": [
+       {
+        "id": "heavy_resist_0",
+        "target": {
+         "anchor": "ogre"
+        },
+        "when": {
+         "damage_type": "magical"
+        },
+        "dmg_pct": -30
+       },
+       {
+        "id": "heavy_resist_1",
+        "target": {
+         "template": "guard"
+        },
+        "when": {
+         "damage_type": "magical"
+        },
+        "dmg_pct": -30
+       },
+       {
+        "id": "heavy_soft_0",
+        "target": {
+         "anchor": "ogre"
+        },
+        "when": {
+         "damage_type": "physical"
+        },
+        "dmg_pct": 30
+       },
+       {
+        "id": "heavy_soft_1",
+        "target": {
+         "template": "guard"
+        },
+        "when": {
+         "damage_type": "physical"
+        },
+        "dmg_pct": 30
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "ogre1",
+   "foe": "ogre",
+   "count": 1
+  },
+  {
+   "id": "guard1",
+   "npc": "guard",
+   "count": 1
+  },
+  {
+   "id": "goblin3",
+   "foe": "goblin",
+   "count": 3
+  },
+  {
+   "id": "bandit2",
+   "npc": "bandit",
+   "count": 2
+  }
+ ]
+}

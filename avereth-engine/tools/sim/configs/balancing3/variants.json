@@ -2795,6 +2795,125 @@
    }
   ]
  },
+ "heavy_resist": {
+  "id": "heavy_resist",
+  "label": "ogre and NPC guard: magical damage taken -30 % (their warding, not the mage)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "heavy_resist_0",
+       "target": {
+        "anchor": "ogre"
+       },
+       "when": {
+        "damage_type": "magical"
+       },
+       "dmg_pct": -30
+      },
+      {
+       "id": "heavy_resist_1",
+       "target": {
+        "template": "guard"
+       },
+       "when": {
+        "damage_type": "magical"
+       },
+       "dmg_pct": -30
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "heavy_soft": {
+  "id": "heavy_soft",
+  "label": "ogre and NPC guard: physical damage taken +30 % (weak spots a fighter finds)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "heavy_soft_0",
+       "target": {
+        "anchor": "ogre"
+       },
+       "when": {
+        "damage_type": "physical"
+       },
+       "dmg_pct": 30
+      },
+      {
+       "id": "heavy_soft_1",
+       "target": {
+        "template": "guard"
+       },
+       "when": {
+        "damage_type": "physical"
+       },
+       "dmg_pct": 30
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "heavy_both": {
+  "id": "heavy_both",
+  "label": "heavy_resist + heavy_soft",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "heavy_resist_0",
+       "target": {
+        "anchor": "ogre"
+       },
+       "when": {
+        "damage_type": "magical"
+       },
+       "dmg_pct": -30
+      },
+      {
+       "id": "heavy_resist_1",
+       "target": {
+        "template": "guard"
+       },
+       "when": {
+        "damage_type": "magical"
+       },
+       "dmg_pct": -30
+      },
+      {
+       "id": "heavy_soft_0",
+       "target": {
+        "anchor": "ogre"
+       },
+       "when": {
+        "damage_type": "physical"
+       },
+       "dmg_pct": 30
+      },
+      {
+       "id": "heavy_soft_1",
+       "target": {
+        "template": "guard"
+       },
+       "when": {
+        "damage_type": "physical"
+       },
+       "dmg_pct": 30
+      }
+     ]
+    }
+   }
+  ]
+ },
  "guard_major": {
   "id": "guard_major",
   "label": "Guard as the main action (product)",

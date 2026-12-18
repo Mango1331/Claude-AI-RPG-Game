@@ -105,3 +105,15 @@ test('potions between fights: drunk on the product path (HUD use, useItem) only 
   assert.ok(adv.pc.hp > max * 0.2);
   assert.equal(drinkBetween(adv, 0.99) + n <= 2, true); // never more than he holds
 });
+
+test('crit filter on passives: a sheet keeps its passives by id (object), as a career grants them', async () => {
+  const { c } = await loadEngine(null);
+  const content = { ...c, rules: { ...c.rules, lab_rules: { crit: { sources: [{ id: 'p', from: 'passive', when: { side: 'pc', passive: ['x.keen'] }, chance: 30 }] } } } };
+  const pc = { id: 'pc', side: 'ally', model: 'character', fixed: { class: 'rogue', level: 8, weapon_family: 'precision' } };
+  const foe = { id: 'm', side: 'hostile', model: 'creature', fixed: { level: 8 } };
+  const atk = { id: 'rogue.basic_attack', damage_type: 'physical' };
+  const withP = critProfile({ content, state: { entities: { pc: { sheet: { passives: { 'x.keen': { id: 'x.keen' } } } } } } }, pc, foe, atk, {});
+  const without = critProfile({ content, state: { entities: { pc: { sheet: { passives: {} } } } } }, pc, foe, atk, {});
+  assert.equal(withP.chance, 0.3);
+  assert.equal(without.chance, 0);
+});

@@ -128,6 +128,12 @@ def make_deep():
         'grid': {'cls': ['warrior', 'mage', 'rogue'], 'level': [5, 12, 18], 'band': ['SHORT', 'MEDIUM', 'LONG']},
         'variants': vs('product', 'mage_dmg10', 'mage_dmg20', 'mage_dmg30'),
         'cases': [{'id': k, **x} for k, x in R_SITS.items()]})
+    write('x4c_heavy', {
+        '_note': 'Balancing III x4c · the mage\'s certain wins against single heavy foes come from the matchup: heavy foes (ogre, NPC guard) with magical damage taken -30 % and/or physical +30 %, three classes, L5/12/18, MEDIUM, with groups as controls.',
+        'task': 'tactics.fight', 'reps': 30, 'pair_ignore': ['foe', 'npc', 'count', 'gap'], 'defaults': {**FIGHT, 'kit': 'aoe'},
+        'grid': {'cls': ['warrior', 'mage', 'rogue'], 'level': [5, 12, 18]},
+        'variants': vs('product', 'heavy_resist', 'heavy_soft', 'heavy_both'),
+        'cases': [{'id': k, **SITS[k]} for k in ('ogre1', 'guard1', 'goblin3', 'bandit2')]})
     G_SITS = {'goblin1': {'foe': 'goblin', 'count': 1}, 'goblin3': SITS['goblin3'], 'bandit2': SITS['bandit2'], 'ogre1': SITS['ogre1']}
     write('x6b_guard_trace', {
         '_note': 'Balancing III x6b · Guard as the secondary action with the full decision trace: in how many of his Turns after a foe struck him he guards (the "duty" question).',

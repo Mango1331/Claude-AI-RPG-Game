@@ -1,72 +1,99 @@
-# Avereth · Nachtfalter auf der Spielbühne
+# Avereth · Nachtfalter zur abschließenden Gegenreview
 
-**Integrationskandidat vom 18.12.2026 · GPT-Gegenreview und endgültige Freigabe offen**
+**18.12.2026 · [`integration/nachtfalter` · `31e058153`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/31e058153c3a64cf6f8382886764a5951f990fe9/avereth-engine)** auf [A0 .307 · `ddcf289b9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ddcf289b958dddd59578342a038788f296694846). Der Nutzer bestätigt die allgemeine Gestaltung. Die abschließende GPT-Gegenreview und die Freigabe zur Übernahme in A0 stehen aus.
 
-[**Interaktive Sichtung herunterladen**](Sichtung.html) · [Produktdiff](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/ddcf289b958dddd59578342a038788f296694846...f92ec335e225caa978577cef79b099e57a99e2d7) · [Prüfwerkzeuge](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/f92ec335e225caa978577cef79b099e57a99e2d7/avereth-engine/tools/nachtfalter) · [Gegenreview der ursprünglichen Studie](../GPT_GEGENREVIEW.md) · [Freie Studien](../README.md)
+[**Interaktive Sichtung**](Sichtung.html) · [Änderungen seit der persönlichen Sichtung](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/f92ec335e225caa978577cef79b099e57a99e2d7...31e058153c3a64cf6f8382886764a5951f990fe9) · [Gesamtdiff zu A0](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/ddcf289b958dddd59578342a038788f296694846...31e058153c3a64cf6f8382886764a5951f990fe9) · [Prüfwerkzeuge](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/31e058153c3a64cf6f8382886764a5951f990fe9/avereth-engine/tools/nachtfalter) · [Erste Sichtung mit Narrator-Experiment](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/416a3223edca66260b00aaa523a1ad493101a79a/recherche/AVERETH_CREATIVE_PLAYGROUND/integration)
 
-Der Nutzer hat die Empfehlungen zu Nachtfalter übernommen und ein allgemeines animiertes NPC-Dialogsystem beauftragt. Die Auswahl ist auf [`integration/nachtfalter` · `f92ec335e`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/f92ec335e225caa978577cef79b099e57a99e2d7/avereth-engine) spielseitig umgesetzt. A0 bleibt auf [.307 · `ddcf289b9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ddcf289b958dddd59578342a038788f296694846). Die Versionsnummer des Kandidaten wurde für die Gegenreview beibehalten. Die persönliche Installation und [`experiment/creative-playground` · `05f8753c4`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/05f8753c45cefebc9a5cf30574e8f4e68d988554) blieben unverändert.
+## Direkt ausprobieren
 
-## In fünf Minuten ansehen
+[Sichtung.html](Sichtung.html) auf GitHub über **Download raw file** vollständig speichern und lokal im Desktop-Browser öffnen. Die Datei enthält Karten, Figuren, Schriften, Bühnenmodule und die für die Beispiele erforderlichen Belege. Sie braucht weder Spielstand noch Server. Die Phasentasten, die Zeitlupe und die Schleife gehören zur Sichtung.
 
-Die [HTML-Datei](Sichtung.html) über **Download raw file** vollständig speichern und lokal im Desktop-Browser öffnen. Die rund 38 MB enthalten unter anderem 98 Kartenbilder, die Kartenprojektion, Schriften und Bühnenmodule. Es gibt keinen Server, keinen Spielstand und keine Modellverbindung. Die vier Kapitel benutzen denselben Darstellungscode wie der Kandidat. Der Rahmen, die Testbelege, der Zeitregler und die Auswahl der Stilproben gehören zur Sichtung.
+1. Unter **Magie** dieselbe Phase für Basic Attack, Arcane Bolt, Flame Lance und Arcane Wave wählen. **Nachhall** hält jede Szene an einem passenden Zeitpunkt an. **Weiter** setzt die Wiedergabe fort. Der Regler erlaubt auch Rücksprünge.
+2. **Arcane Ward**, **Focused Ward** und **Blink** in Zeitlupe vergleichen. Danach **Absorption** und **Heiltrank** wählen. Vor und nach der Wirkung die HP prüfen.
+3. Unter **Gespräche** dieselbe Aktion mehrfach anklicken. Jede der acht Buchungen zeigt drei englische Varianten. Mit **×** lässt sich die Bestätigung sofort schließen.
+4. Über [Atlas IV](atlas.jpg) die Schmiede, das Schauglas, ein Nachbarviertel und die Weltkarte aufrufen. Unter **Weg nach Matwick** die Strecke ansehen, dann in [Reise](halt.jpg) den bestätigten Halt zeigen.
 
-| Kapitel | Ausprobieren | Worauf achten |
-|---|---|---|
-| [Atlas IV](atlas.jpg) | Mit „Schmiede“ anfangen, am Schild die Aktion prüfen, ins Nachbarviertel wechseln. Über den Ortspfad zurück bis zur Weltkarte. Karte und Relief vergleichen. | Der ausgewählte Ort bestimmt die Übergangsrichtung. Beim Klick auf das Schauglas hält die Sichtung vor dem Senden an. Die Suche und die Reiseplanung bleiben erreichbar. |
-| [Reise](halt.jpg) | Im Atlas „Weg nach Matwick“ wählen. Unter „Reise“ zwischen Tag und freier Nachtbeleuchtung wechseln und den bestätigten Halt zeigen. | Drei Teilstücke der Kronstraße mit 60, 55 und 60 Minuten. Der Marker steht nach 87 von 175 Minuten im zweiten Teilstück. Das ist ein reproduzierbarer PULSE-Testfall mit lokal vorgegebenem Ereignis. |
-| [Magie](feuer.jpg) | Grundangriff, Flammenlanze, Gruppenwelle und das Testrezept Eisbogen wählen. Einen Moment am Regler anhalten. Nachhall oder Stil wechseln. | Der Feuervogel und die Eklipse sind farbliche und geometrische Vorschauen höherer Ränge auf demselben Beleg. Kein zusätzlicher Angriff. Bei einer Flächenwirkung bleibt es bei der gemeinsamen Front. |
-| [Gespräche](rede.jpg) | Den simulierten Erzählstrom ansehen. Mit › weiterblättern oder mit × ausblenden. Bei den sechs mechanischen Beispielen wiederholt dieselbe Schaltfläche wählen. | Sera hat eine vorangestellte, Dann Weaver eine nachgestellte Sprecherangabe. Die dritte Stimme bleibt neutral. Die Erzählerzeile wächst auch nach dem Schließen weiter. |
+## Was nach der Sichtung gilt
 
-| Darstellung in der interaktiven Sichtung | Einbettung in die echte Bühnenoberfläche der lokalen Probe |
+**NPCs · ENT-513 ersetzt ENT-511.** Die animierten Porträts bleiben. Ein bestätigter Spielerzug kann eine kurze englische Aussage auslösen. Sie wird weder in den Chat noch ins Modellgedächtnis geschrieben. Der Narrator bleibt im Chat. Die frühere Auswertung direkter Rede, die Seitenfolge und die nur dafür eingeführten Stream-Aufrufe sind entfernt. `index.js` ist wieder bytegleich mit A0 .307. Das Experiment bleibt über [`f92ec335e`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/f92ec335e225caa978577cef79b099e57a99e2d7/avereth-engine/src/ui/stage) zugänglich.
+
+| Buchung | Voraussetzung für die Darstellung |
 |---|---|
-| ![Sera mit animiertem Porträt in der Gildenhalle](rede.jpg) | ![Gespräch über der laufenden Bühne mit Eingabebereich](stage-rede.jpg) |
-| ![Nachthalt auf der Kronstraße](halt.jpg) | ![Bestätigte Questannahme mit Sprechblase und Auftragsbeleg](stage-contract.jpg) |
+| Gildeneintritt und Aufstieg | Registrierung oder Beförderung und passender Rangwechsel. Ein eindeutiger öffentlich sichtbarer Gildenschreiber darf als Porträt erscheinen. Sonst bleibt es beim Gildenzeichen. |
+| Brett, Annahme und Abgabe | Bestätigtes Brettlesen bzw. passender Vertragswechsel am Ort. Eine Teilabrechnung hat eigene Aussagen. |
+| Kauf und Verkauf | Eindeutiger Vorgang mit sichtbarer Gegenpartei, passender Ware und Geldbewegung bei positivem Preis. Eine Gildengebühr ist kein Warenkauf. |
+| Dienstleistung | Zur Transaktion passender Leistungsbeleg. Eigene Varianten für Unterkunft, Unterricht, Mahlzeit und Behandlung. Die Bestätigung verspricht weder eine abgeschlossene Rast noch einen Heilwert oder einen bestimmten Patienten. |
 
-## Was übernommen wurde
+Die Sichtung verwendet lokale Szenariobelege. Für den Verkauf bucht `bookSale` die erworbene Ration in einer Kopie zurück. Für den Gildenaufstieg wird das registrierte Ereignis aus `s07_kampf` nach dem dort dokumentierten Ortswechsel am Schalter abgespielt. Im Spiel werden keine Dialoge aus Chatverläufen nachträglich rekonstruiert.
 
-**Atlas und Reise · ENT-510.** Atlas IV liefert weiterhin Orte, Entdeckungsstand, Nachbarn, Suchergebnisse und alle ausführbaren Optionen. `world/view.js` setzt den Übergang am projizierten Punkt des verlassenen bzw. gewählten Blattes an. Ohne gemeinsamen Anker bleibt der Übergang zentriert. Die beiden bisherigen Kartenansichten bleiben verfügbar. `world/relief.js` erzeugt Lichtkanten und wiederverwendbare SVG-Symbole im selben Koordinatensystem. Miniaturhäuser innerhalb bekannter Viertel sind Dekor ohne Orts-ID. Die gewählte öffentliche Adresse liefert Fassade, Schild und Bezeichnung für `world/street.js`. Die Hausansicht ist als Illustration markiert. Nur bei genau einer freigegebenen Aktion leitet sie den Klick an die bestehende Schaltfläche weiter.
+| [Kauf in der Bühnenprobe](stage-rede.jpg) · Porträt in der Sichtung | Questannahme in der Bühnenprobe |
+|---|---|
+| ![Englische Kaufbestätigung mit Porträt in der Sichtung](rede.jpg) | ![Gildenangestellte bestätigt den Vertrag auf Englisch](stage-contract.jpg) |
 
-`world/navigator.js` zerlegt den berechneten Weg anhand der vorhandenen Geometrie in Abschnitte. Der bezahlte Zeitanteil je Abschnitt wird auf dessen Bogenlänge abgebildet. Die ausklappbare Wegvorschau zeigt die gesamte Strecke. Die laufende Reise illustriert Bewegung ohne gemessenen Positionsanspruch und erreicht die Zielflagge nicht per Uhr. Erst das Ergebnis aus dem Reisebeleg löst Halt oder Ankunft aus. Für Wege ohne verlässliche Geometrie bleibt die bisherige unkartierte Darstellung. Die Laterne reagiert auf die Tagesphase und den belegten Halt. Unter einem geöffneten Buch pausiert der Reiseablauf auf der Bühne, während die Verarbeitung des Zuges weiterläuft.
+**Magie · ENT-514.** Verbindlich sind der Grundangriff und der aktive Pool aus `campaign_start.json` für Regelwerk 2. Die frühere Angabe von acht aktiven Magierfähigkeiten war falsch. Die Klassendatei enthält zusätzlich Arcane Burst aus dem alten Pool. Aktuell belegt Arcane Wave diesen Platz. Beim Bau der Sichtung wird die Auswahl mit dem aktiven Angebot verglichen. Alle sieben Aktionen haben Rang F.
 
-**Kampf · ENT-510.** Die Partitur, Figuren, Ausrüstung, Kamera, Bewegungsanker und Trefferreihenfolge aus .307 bleiben erhalten. Die alternativen, auf einzelne Figuren zugeschnittenen Zeichenprogramme wurden nicht übernommen. Die Bausteine in `combat-parts.js` und `combat-fx-script.js` ergänzen Runenzifferblatt, Astrolabium, Feuervogel, Eklipse, Blüten und Prismen. Das bestehende Elementspektrum färbt alle Phasen. Einfache F-Zauber behalten den kleinen Aufbau. Komplexere Zauber und D/E erhalten Akzente, ab C ist die aufwendige Stufe vorgesehen. Die acht aktuellen Magierfähigkeiten tragen Rang F. Die Stufung betrifft ausschließlich die Darstellung. Mehrere Ziele teilen sich ein geringeres Detailbudget. Die Partitur zeichnet den Nachhall ab Kontakt an sichtbaren, protokollierten Treffern. Eine vollständige Absorption behält den Schild.
+| Aktion | Vom Aufbau zum Abklingen |
+|---|---|
+| [Basic Attack](funke.jpg) | Ein Lichtpunkt am Stab, ein schmaler Schuss und wenige kurze Funken neben der Schadenszahl. |
+| [Arcane Bolt](knoten.jpg) | Der violette Knoten geht in ein geflochtenes Geschoss über. Am Ziel lösen sich drei Fäden aus der ursprünglichen Form. |
+| [Flame Lance](lanze.jpg) | Die Spitze setzt sich beim Kontakt in Flugrichtung fort. [Glut und Funken](feuer.jpg) steigen aus der Einschlagstelle auf. |
+| [Arcane Wave](welle.jpg) | Am Boden zeichnet sich die Breite der Gruppe ab. Erst beim Kontakt bricht die Welle auf. Unter den Zielen mit HP-Verlust schließt sich eine gemeinsame Lichtnaht. |
+| [Arcane Ward](schild.jpg) | Licht läuft über die gewölbte blaue Schale und verliert sich an ihrem Rand. |
+| [Focused Ward](linse.jpg) | Ein goldener Kompass verdichtet sich zu einer schmalen Linse. Für beide Schilde gilt weiterhin die bestehende Prüfung, ob ein Schutz im Endzustand fortbesteht. |
+| [Blink](blink.jpg) | Schräge Lichtspuren schließen sich am Ausgangspunkt und lösen sich am gebuchten Ziel auf. Ohne bestätigten Positionswechsel erscheint kein Sprungeffekt. |
 
-**Lebendige Gespräche · ENT-511.** Die Bühne nutzt einen gemeinsamen Sprechblasenbereich für zwei Quellen.
+| Arcane Bolt | Blink |
+|---|---|
+| ![Violetter Knoten am Ziel](knoten.jpg) | ![Lichtspuren hinter Alaric](blink.jpg) |
 
-- Die bestätigten Ereignisse eines laufenden Spielerzugs liefern die kurzen Varianten für Gildenbeitritt, Brett, Annahme, Abgabe einschließlich Teilabrechnung, Kauf, Verkauf und gebuchte Dienstleistung. Gildengebühren zählen nicht als Warenkauf. Eine Dienstleistungsbuchung verspricht keine bereits geleistete Heilung. Für den Handel werden Beteiligte, Sichtbarkeit, Geld- und Warenwechsel bzw. der Dienstleistungsbeleg geprüft. Im wieder geöffneten Handelsbuch kann die Zeile in der Titelleiste sitzen.
-- Der Host übergibt die zum bestehenden Stream gehörende Chatzeile. Die Bühne liest den aktuellen Text höchstens einmal pro gemeinsamem Frame. Sie erhält keine Rohdaten des Providers. Die Endfassung muss zum gespeicherten Text-Hash gehören. Bei der Extraktion werden die sichtbaren Personen aktualisiert. Der nächste Zug, Abbruch, bearbeitete oder ersetzte Nachricht, Chatwechsel und fehlgeschlagene Extraktion verwerfen die Wiedergabe. Die Eingabe wird unabhängig von der Lesedauer freigegeben.
-- `dialogue-model.js` erkennt typografische und gerade Anführungszeichen sowie Guillemets. Es prüft nahe vor- und nachgestellte Redebegleitsätze auf einen eindeutigen öffentlichen Namen. Unklare, widersprüchliche oder nur angedeutete Sprecher bleiben neutral. Ein verdeckter Name wird nicht aufgelöst. Die Erkennung ist regelbasiert. Zitat im Zitat, Ironie, zusammengesetzte Redebegleitsätze und Pronomen können zu neutralen oder unvollständigen Abschnitten führen. Der vollständige Chat bleibt maßgeblich.
-- `cameo.js` bezieht Haar, Teint, Augen, Mantel, Brille und Bart aus dem bestehenden Figurenmodell. Zwei vorbereitete Zeichenebenen pro aktivem Porträt tragen die ruhenden Teile. Blick, Blinzeln, Mundbewegung, Kopfneigung und Schmuck werden nach Zeit und Interpunktion gezeichnet. Das ist eine illustrierte Lesegeste ohne Analyse von Sprache oder Stimmung. Bei fehlender Zuordnung erscheint ein neutrales Zeichen. Die Darstellung schreibt keine Daten zurück.
+Die Komponenten für Aufbau, Flug, Kontakt und Nachhall bleiben kombinierbar. Der vorige Rangakzent ersetzte bei der Flammenlanze die Glut durch Blüten und bei der Welle den Ausklang durch Prismen. Rang und Komplexität dürfen jetzt den Aufbau und passende Geschossformen verzieren. Blüten sind der Natur, Prismen der Erde zugeordnet. Eis behält seinen Reif. Trefferzeiten, Ziele, Kosten, Kampfpartitur und Aktionsdauer bleiben unverändert.
 
-Der gemeinsame `stageClock` ruht im Hintergrund. Das Schauglas stoppt außerhalb des sichtbaren Ausschnitts. Bei reduzierter Bewegung bleiben Porträt und Fassade still. Die abschaltbare Bühnenbewegung und die Abbruchpfade bleiben erhalten. Die Hoständerung in `index.js` betrifft das Weiterreichen und Verwerfen der Anzeige. Narratorvertrag, Rollen, Kosten, Befehle und Berechnungen bleiben unverändert.
+Drei zusätzliche Szenen zeigen die fachlichen Grenzen. Beim [abgefangenen Biss](absorption.jpg) bleiben 80 HP erhalten. Vollständige Absorption unterdrückt den individuellen Schadensnachhall, teilweise Absorption verkleinert und verkürzt ihn. Beim [Heiltrank](heilung.jpg) löst `itemAction` in einem separaten Testkampf den Anstieg von 66 auf 80 HP aus. Das Licht steigt nur bei einem positiven, zum Vorher- und Nachherwert passenden HP-Beleg am Anwender auf. Der Trank ist ein Gegenstand. [Frost Arc](eis.jpg) ist ein zusätzliches Testrezept. Beide erweitern das Magierangebot nicht.
 
-## Kurzer Vergleich mit .307
+**Unverändert · ENT-510 und ENT-512.** Atlas IV behält seine vier Ebenen, Relief, Miniaturen und ortsbezogenen Übergänge. Das Schauglas illustriert eine bekannte Adresse und kann die vorhandene freigegebene Aktion auslösen. Die Kronstraße hat drei Abschnitte mit 60, 55 und 60 Minuten. Der bestätigte PULSE-Halt liegt bei 87 von 175 Minuten im zweiten Abschnitt. Der Reiseablauf pausiert unter einem geöffneten Buch. Details und frühere Messgrenzen stehen im [ersten Bericht](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/416a3223edca66260b00aaa523a1ad493101a79a/recherche/AVERETH_CREATIVE_PLAYGROUND/integration). Gegenstandsdrehung und Explosionsansichten bleiben für eine spätere Ausrüstungs- und Handwerksarbeit im [Playground](../README.md) vorgemerkt.
 
-[Messdaten](vergleich.json) aus der lokalen Bühnenprobe mit Node 24.22.1, Chromium 156.0.8078.79, 1280 × 800 und Linux, vier CPU-Zeitäquivalente im Container. WebGL meldete ANGLE/SwiftShader. Keine zusätzliche CPU-Drosselung. Die Werte belegen weder eine Hardware-GPU noch Laptop-Leistung. Je Szene und Stand ein aufgewärmtes Fenster von 4,2 Sekunden. Beide Stände nutzten dieselben lokalen Belege. Keine Engine- oder Modellwartezeit im Messfenster.
+## Nachweise und Grenzen
 
-| Szene | Stand | Bilder/s | Median / p95 in ms | Frames über 50 ms | Skript / Layout in ms | Erster Beleg im DOM in ms |
-|---|---|---:|---:|---:|---:|---:|
-| Flammenlanze | .307 | 57,8 | 16,7 / 19,4 | 1 | 231,9 / 117,3 | 107,1 |
-| Flammenlanze | Kandidat | 58,1 | 16,7 / 20,8 | 2 | 261,8 / 102,4 | 71,2 |
-| Questannahme | .307 | 59,8 | 16,7 / 18,0 | 0 | 15,1 / 99,7 | 26,3 |
-| Questannahme | mit Porträt | 58,3 | 16,8 / 18,8 | 1 | 77,8 / 98,8 | 37,5 |
+Die Dateifilter wurden mit `node tools/test_profile.mjs quick --list -- …` vorab geprüft. Alle drei Läufe der Testarchitektur 2.0 endeten mit Exitcode 0, ohne Fehler, Abbruch, Skip oder TODO.
 
-Die Bildrate im Duell blieb ähnlich. Die Questannahme mit Porträt brauchte im Messfenster rund 63 ms mehr Skriptzeit. Die gesamte gemessene Browser-Aufgabenzeit stieg dabei von 807 auf 1.396 ms. Dieser Zusatzaufwand ist bei längeren Dialogen auf echter Hardware zu beobachten. Die erste DOM-Beobachtung ist kein Messwert für den tatsächlich ausgegebenen Bildpunkt. Ein einzelner Durchgang erlaubt keine Aussage über statistische Beschleunigung, Dauerbetrieb, Firefox oder größere Gruppen. Der Vergleich erfolgte vor den abschließenden Korrekturen an der Freigabe nach Extraktion, verdeckten Reisen und Atlasdarstellung. Die abschließende Browserprüfung lief mit diesen Korrekturen.
+| Stand und Umfang | Ergebnis |
+|---|---|
+| Dialogänderungen, im Commit `1fd2568cd` gesichert · `stage_interlude.test` | 6/6 in 1,1 s |
+| Magieänderungen, im Commit `5906ce9a9` gesichert · sieben Dateien einschließlich `stage_iv_parts.test` | 33/33 in 2,3 s |
+| Nach Sichtkorrektur von Blink, Funken, Glut und Dialogen · `31e058153` · nur die drei betroffenen Dateien | 17/17 in 2,4 s |
 
-## Prüfstand und Übergabe
+Insgesamt 39 unterschiedliche Fälle aus acht Dateien. Die 17 Nachprüfungen sind darin enthalten. Die ersten beiden Läufe prüften jeweils den lokalen Stand unmittelbar vor dem zugehörigen Commit.
 
-- [Einmaliger Quick-Test](test-quick.txt) am sauberen Stand `f92ec335e` mit Exitcode 0. 22 Dateien, 224 von 226 bestanden, keine Abbrüche oder übersprungenen Prüfungen. Die beiden registrierten Signaturen Scarp Hold und Gildenweg blieben bestehen. Die zusätzlichen Fachfälle in `stage_interlude.test.js` und `stage_iv_parts.test.js` gehören nicht zum ungefilterten Quick-Profil und wurden in diesem Auftrag nicht als gesonderte Suite gestartet.
-- Die gezielte Chromium-Probe prüfte den echten Bühnenaufbau mit lokalen Belegen, den Übergang von Teiltext zu Endfassung und den Wechsel über drei Stimmen. Geprüft wurden auch Überspringen, Verwerfen, Reset, Swipe, Zeilentausch, neuer Zug, fehlgeschlagene Extraktion, Buchwechsel und der pausierende Reiseablauf. Die HTML-Prüfung besuchte vier Ebenen und ein Nachbarviertel, wählte die Adressaktion, prüfte die bewegte Dreiteilung und den stehenden Marker, fünf Zauberkonfigurationen mit Zeitsprüngen sowie sechs mechanische Interaktionen. Keine gemeldeten Browserfehler und keine HTTP-Anfragen der Sichtung.
-- Die Cloud sperrte die direkte Navigation zu `file://`. Playwright lud den vollständigen HTML-Inhalt per `setContent` in ein leeres Dokument. Die Probe simuliert den eingehenden Erzählstrom und prüft die Nachrichtenzuordnung und Bühnenfunktionen. Der reale ST-Ereignisablauf mit einem Provider ist damit nicht belegt. Keine ST-Gesamtkampagne, Release-Suite, historischen Batches oder kostenpflichtigen Modellaufrufe.
-- **Gegenreview erbeten** für die Übergabe aus `index.js`, die Grenzen der Sprechererkennung, das Schließen nach Abbruch und Freigabe, die Sichtbarkeit im Atlas und den Kontaktzeitpunkt der Effekte. Ein späterer Merge ist auf den dann verifizierten A0-Stand zu beziehen. Ein lokaler `git merge-tree --write-tree` mit [Claudes separater Korrektur `ac125e47a`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ac125e47ab64a3929dffb48defb01134b83f6107) ergab ohne Textkonflikte `2fb5d5e5e60e8975c2ef15877c1d9738a31139d3`. Das ist eine Konfliktprüfung ohne gemeinsamen Lauf oder Branchänderung.
+**Chromium 156.0.8078.79 · Linux · 1280 × 800.** Die lokale Bühnenprobe prüfte Handel, Beitritt, Annahme, Schließen, inaktivierte Zeile, erneute Übergabe, fehlende Narrator-Sprechblase und die verdeckte Reise. Die HTML-Probe prüfte vier Kartenebenen, Nachbar, Adresse, drei Wegabschnitte, Halt, zehn Kampfszenen mit vier Phasen, sichtbaren Nachhall, Rücksprung, HP-Werte und acht Buchungen mit jeweils drei englischen Varianten. Keine gemeldeten Browserfehler und keine HTTP-Anfragen der Sichtung. Playwright lud den vollständigen HTML-Inhalt über `setContent` in ein leeres Dokument. Das direkte Öffnen per Dateimanager und eine reale SillyTavern-Sitzung sind damit nicht geprüft.
 
-**Wiedergabe** im Verzeichnis `avereth-engine` des Kandidaten. Der HTML-Bau verwendet extern bereitgestelltes esbuild 0.25.12 über `ESBUILD_MODULE` oder die lokale Modulauflösung. Die Prüfungen nutzen das vorhandene Playwright mit Chromium. Der Vergleich benötigt zusätzlich die entpackte .307-Basis.
+Keine neue Leistungsmessung, Release-Suite, ST-Kampagne oder Modellanfrage. [Frühere Messwerte](vergleich.json) und [ungefiltertes Quick-Protokoll](test-quick.txt) gehören zur ersten Kandidatenrunde. Sie belegen keine Leistung oder Gesamtabnahme von `31e058153`.
+
+<details>
+<summary>Reproduktion im Ordner <code>avereth-engine</code></summary>
+
+Für den HTML-Bau wird extern bereitgestelltes esbuild 0.25.12 über `ESBUILD_MODULE` oder die lokale Modulauflösung verwendet. Die Browserprobe nutzt das vorhandene Playwright und Chromium.
 
 ```sh
+npm run test:quick -- stage_interlude.test
+npm run test:quick -- stage_iv_parts.test stage_fx.test stage_iv_magic.test stage_recipes.test stage_combat_motion.test stage_final_takes.test stage_iv_aegis.test
+# Gezielter Nachlauf nach der Sichtkorrektur
+npm run test:quick -- stage_fx.test stage_iv_magic.test stage_interlude.test
 node tools/nachtfalter/build.mjs /tmp/Sichtung.html
 node tools/nachtfalter/check.mjs /tmp/Sichtung.html
-node tools/nachtfalter/compare.mjs /pfad/zur/entpackten/avereth-engine
 ```
 
-## Für Ausrüstung und Handwerk vorgemerkt
+SHA-256 der veröffentlichten HTML-Datei
 
-**ENT-512.** Drehbare Gegenstände, Explosionsansichten, mechanische Schmuckstücke und besondere Animationen einzelner Fundstücke bleiben als Grundlage im [ursprünglichen Playground](../Sichtung.html). Die Opalflügel zeigen etwa, wie sich die Fassung öffnen und der Aufbau in Schichten erklären ließe. Später kommen eine Anbindung an tatsächlich bekannte Material- und Ausrüstungsdaten und eine bedarfsgesteuerte Einzelansicht infrage. Keine neue Gegenstandsarchitektur, keine Haltbarkeit, keine Rezept- oder Handwerksregel in diesem Paket.
+`9e6e2b9380b330797161f32e8e39e1d7b39e81b595a6b5e442ca2ec345dcfdda`
+
+</details>
+
+## Auftrag zur abschließenden GPT-Gegenreview
+
+Bitte den [festen Kandidaten](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/31e058153c3a64cf6f8382886764a5951f990fe9/avereth-engine) gegen [A0](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/ddcf289b958dddd59578342a038788f296694846...31e058153c3a64cf6f8382886764a5951f990fe9) prüfen. Für die jüngste Korrektur ist der [Diff seit `f92ec335e`](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/f92ec335e225caa978577cef79b099e57a99e2d7...31e058153c3a64cf6f8382886764a5951f990fe9) maßgeblich.
+
+- Stimmen bei Gilden- und Handelsaktionen Sichtbarkeit, Beleg, englische Formulierung und Abbruch überein? Bleibt freie Narration vollständig im Chat?
+- Folgen Kontakt, Absorption, Bewegung und HP-Licht den sichtbaren Ergebnissen, auch beim Überspringen und Wechsel der Szene?
+- Bleiben die angenommenen Grenzen von Atlas, Schauglas, Reise und Eingabe erhalten?
+
+Der lokale Git-Vergleich mit [Claudes separater Korrektur `ac125e47a`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ac125e47ab64a3929dffb48defb01134b83f6107) ergab keinen textuellen Konflikt. Es wurde kein gemeinsamer Stand ausgeführt oder integriert. A0 .307, Claudes Naturtest und die persönliche Installation blieben unangetastet.

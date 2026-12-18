@@ -6,7 +6,7 @@ Ein Einstieg zu visuellen Proben und historischen Paketen (Pakete nur noch über
 
 ## Spielbühne, Animationen, Gesten und Atlas-Reisen
 
-- **Nachtfalter · Integrationskandidat** · [Atlas, Reise, Magie und Gespräche](AVERETH_CREATIVE_PLAYGROUND/integration/Sichtung.html) · [Prüfbericht und Bilder](AVERETH_CREATIVE_PLAYGROUND/integration/README.md) · [Ursprüngliche Kreativstudie](AVERETH_CREATIVE_PLAYGROUND/Sichtung.html)
+- **Nachtfalter · Integrationskandidat** · [Atlas, Reise, Zauber in Zeitlupe und englische NPC-Bestätigungen](AVERETH_CREATIVE_PLAYGROUND/integration/Sichtung.html) · [Prüfbericht und Bilder](AVERETH_CREATIVE_PLAYGROUND/integration/README.md) · [Ursprüngliche Kreativstudie](AVERETH_CREATIVE_PLAYGROUND/Sichtung.html)
 - **Renderingarchitektur (.307)** · [HTML-Vergleich, fünf Bildstudien und Formationen](AVERETH_UI_RENDERING_ARCHITEKTUR/Sichtung.html) · [Kurzfilm](AVERETH_UI_RENDERING_ARCHITEKTUR/Kurzsichtung.mp4) · [Übernommene Gestaltung](AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md)
 - **Atlas IV (.306)** · [Stadteintritt, Nachbarregionen, Standardgeschäfte und Reiseplanung](AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/README.md#bildschirmaufnahmen-der-erstfassung) · [Adelsviertel in Ashbridge, Crownheart und Cinder Throne](AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/KORREKTUR_AT4_GPT_01.md#aufnahmen-aus-dem-prüflauf).
 - **Spielgefühl II / Atlas II und III (.301)** · [Sichtung mit Filmen und Bildern](AVERETH_LEBENDIGE_SPIELBUEHNE/Sichtung.html) · [Bericht](AVERETH_LEBENDIGE_SPIELBUEHNE/README.md) · [Atlas II](AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-ii/README.md) · [Atlas III](AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iii/README.md) · [Produktintegration](AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md)

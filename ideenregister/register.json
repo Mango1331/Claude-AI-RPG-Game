@@ -10799,7 +10799,7 @@
      "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ],
     [
-     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "Nachtfalter · Auswahl und Schlussprüfung des Kandidaten 31e058153",
      "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
     ]
    ],
@@ -12462,7 +12462,7 @@
      "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md"
     ],
     [
-     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "Nachtfalter · Auswahl und Schlussprüfung des Kandidaten 31e058153",
      "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
     ]
    ],
@@ -12579,7 +12579,8 @@
     "ENT-90",
     "ENT-94",
     "UI-31",
-    "ENT-511"
+    "ENT-511",
+    "ENT-513"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12619,7 +12620,7 @@
      "recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md"
     ],
     [
-     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "Nachtfalter · Auswahl und Schlussprüfung des Kandidaten 31e058153",
      "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
     ]
    ],
@@ -12749,7 +12750,7 @@
      "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md"
     ],
     [
-     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "Nachtfalter · Auswahl und Schlussprüfung des Kandidaten 31e058153",
      "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
     ]
    ],
@@ -16555,7 +16556,9 @@
     "ENT-508",
     "ENT-509",
     "ENT-510",
-    "ENT-511"
+    "ENT-511",
+    "ENT-513",
+    "ENT-514"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16750,7 +16753,7 @@
      "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/messung/README.md"
     ],
     [
-     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "Nachtfalter · Auswahl und Schlussprüfung des Kandidaten 31e058153",
      "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
     ]
    ]
@@ -31385,7 +31388,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer nach dem GPT-Gegenreview der Kreativstudie",
    "gueltig": "gilt",
-   "grund": "Der Nutzer bestätigt die Empfehlungen der Gegenreview. Relief und Miniaturen sind eine Variante derselben Karte. Inszenierung, Schauglas, Wege und Halte verwenden bekannte Orte, erreichbare Aktionen, berechnete Abschnitte und bestätigte Ereignisse. Zauberkreise, Flugformen und Nachhall bauen auf der .307-Bühne auf. Neue Ganzkörperprogramme bleiben im Experiment. Kandidat f92ec335e wartet auf GPT-Gegenreview und Freigabe.",
+   "grund": "Der Nutzer bestätigt die Empfehlungen der Gegenreview. Relief und Miniaturen sind eine Variante derselben Karte. Inszenierung, Schauglas, Wege und Halte verwenden bekannte Orte, erreichbare Aktionen, berechnete Abschnitte und bestätigte Ereignisse. Zauberkreise, Flugformen und Nachhall bauen auf der .307-Bühne auf. Neue Ganzkörperprogramme bleiben im Experiment. Die Sichtung bestätigt die allgemeine Gestaltung. ENT-514 konkretisiert die Magie. Kandidat 31e058153 wartet auf die abschließende Gegenreview.",
    "aliase": [],
    "kennungen": [],
    "seit": "18.12.2026 (Auswahl für die Gegenreview, A0 weiterhin .307)",
@@ -31394,11 +31397,12 @@
     "UI-I1",
     "UI-31",
     "ENT-508",
-    "ENT-509"
+    "ENT-509",
+    "ENT-514"
    ],
    "belege": [
     [
-     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "Nachtfalter · Auswahl und Schlussprüfung des Kandidaten 31e058153",
      "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
     ],
     [
@@ -31416,8 +31420,8 @@
    "titel": "Öffentliche NPC-Porträts und unterbrechbare Sprechblasen für Belege und Erzählung",
    "art": "festgelegt",
    "entscheider": "Nutzer nach dem GPT-Gegenreview der Kreativstudie",
-   "gueltig": "gilt",
-   "grund": "Der Nutzer erweitert die Neris-Studie auf wiedererkennbare NPCs. Unterschiedliche vorbereitete Sätze dürfen nur ein tatsächlich gebuchtes Ergebnis bestätigen. Direkte Rede folgt dem sichtbaren Erzählstrom, bei mehrdeutiger Zuordnung mit neutralem Zeichen. Der gesamte Text bleibt im Chat. Es gibt keine zusätzliche Modellrolle, Erzählentscheidung oder Sperre der Eingabe. In f92ec335e für die Gegenreview umgesetzt.",
+   "gueltig": "historisch",
+   "grund": "Der Nutzer erweitert die Neris-Studie auf wiedererkennbare NPCs. Unterschiedliche vorbereitete Sätze dürfen nur ein tatsächlich gebuchtes Ergebnis bestätigen. Direkte Rede folgt dem sichtbaren Erzählstrom, bei mehrdeutiger Zuordnung mit neutralem Zeichen. Der gesamte Text bleibt im Chat. Es gibt keine zusätzliche Modellrolle, Erzählentscheidung oder Sperre der Eingabe. In f92ec335e für die Gegenreview umgesetzt. Nach persönlicher Sichtung durch ENT-513 ersetzt. Die frühere Auswertung des Erzählstroms ist nur im Vorgängercommit erhalten.",
    "aliase": [],
    "kennungen": [],
    "seit": "18.12.2026 (Auswahl für die Gegenreview, A0 weiterhin .307)",
@@ -31426,12 +31430,17 @@
     "UI-31",
     "UI-I3",
     "ENT-509",
-    "ENT-510"
+    "ENT-510",
+    "ENT-513"
    ],
    "belege": [
     [
-     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "Nachtfalter · Auswahl und Schlussprüfung des Kandidaten 31e058153",
      "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
+    ],
+    [
+     "Nachtfalter · erste Sichtung des Kandidaten f92ec335e",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/416a3223edca66260b00aaa523a1ad493101a79a/recherche/AVERETH_CREATIVE_PLAYGROUND/integration"
     ],
     [
      "GPT-Gegenreview der Studie",
@@ -31461,7 +31470,7 @@
    ],
    "belege": [
     [
-     "Nachtfalter · Auswahl und Integrationskandidat f92ec335e",
+     "Nachtfalter · Auswahl und Schlussprüfung des Kandidaten 31e058153",
      "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
     ],
     [
@@ -31471,6 +31480,60 @@
     [
      "Nachtfalter · ursprüngliche Sichtung",
      "recherche/AVERETH_CREATIVE_PLAYGROUND/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-513",
+   "titel": "Englische NPC-Sprechblasen ausschließlich für bestätigte mechanische Interaktionen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer nach persönlicher Sichtung des Nachtfalter-Kandidaten",
+   "gueltig": "gilt",
+   "grund": "Animierte Porträts bleiben für belegte Gilden-, Handels- und Dienstleistungsaktionen. Die NPCs bestätigen auf Englisch nur das gebuchte Ergebnis. Die allgemeine Wiedergabe von Narrator-Dialogen entfällt vorerst. Die dafür ergänzten Stream-Hooks und die Erkennung von Sprechern wurden entfernt. Die frühere Studie liegt in f92ec335e. Umgesetzt auf integration/nachtfalter in 31e058153. A0-Übernahme offen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "18.12.2026 (Kandidat auf Basis .307)",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "UI-I3",
+    "ENT-511"
+   ],
+   "belege": [
+    [
+     "Nachtfalter · Auswahl und Schlussprüfung des Kandidaten 31e058153",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
+    ],
+    [
+     "Nachtfalter · erste Sichtung des Kandidaten f92ec335e",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/416a3223edca66260b00aaa523a1ad493101a79a/recherche/AVERETH_CREATIVE_PLAYGROUND/integration"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-514",
+   "titel": "Zauberaufbau und Nachhall auf Element, Wirkung und Treffer abstimmen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer nach persönlicher Sichtung des Nachtfalter-Kandidaten",
+   "gueltig": "gilt",
+   "grund": "Die bestätigte Bühne mit Atlas, Schauglas und Reise bleibt erhalten. Der modulare Effektbaukasten unterscheidet Projektile, Fläche, Barrieren, Ortswechsel und tatsächliche Heilung. Rang und Komplexität dürfen keinen beliebigen Nachhall auslösen. Die sieben aktiven Magieraktionen des Regelwerks 2 sind einzeln gesichtet. Der Heiltrank ist ein eigener Beleg. Umgesetzt auf integration/nachtfalter in 31e058153. A0-Übernahme offen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "18.12.2026 (Kandidat auf Basis .307)",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "ENT-509",
+    "ENT-510"
+   ],
+   "belege": [
+    [
+     "Nachtfalter · Auswahl und Schlussprüfung des Kandidaten 31e058153",
+     "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
+    ],
+    [
+     "Nachtfalter · erste Sichtung des Kandidaten f92ec335e",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/416a3223edca66260b00aaa523a1ad493101a79a/recherche/AVERETH_CREATIVE_PLAYGROUND/integration"
     ]
    ]
   }

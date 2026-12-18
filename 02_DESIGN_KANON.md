@@ -246,6 +246,8 @@ Narration **Englisch, dritte Person, Vergangenheit**; Wahrnehmung/Dialog statt S
 
 **[VERBINDLICH für die Entwicklungslinie · seit .208 umgesetzt]** Pro normalem Turn sind höchstens eine Haupt- und eine Nebenaktion in frei gewählter Reihenfolge möglich. Ein Bandschritt, eine zugelassene Mobilitätsfähigkeit und Ausweichen belegen denselben Minor-Slot. Flucht belegt den ganzen Turn, seit .282 auch Sprint. [Kampffachplan](patch_plans_10b/PATCH_COMBAT_MAIN_MINOR_ACTIONS.md) · [Technische Abnahme des .208-Experiments](recherche/ABNAHME_208_TAGESBOARD_UND_KAMPFAKTIONEN.md)
 
+**[A0 .315 · Fährte im persönlichen F/E-Test](recherche/AVERETH_GESAMTBALANCING_F_E_CODEX/FRONTIER_II/INTEGRATION_315.md) · ENT-520.** Guard und ein regenerierender Trank des Spielers konkurrieren mit Schritt, Mobilität und Ausweichen um dieselbe Nebenaktion. Flucht und Sprint bleiben ganze Züge. Storm Step, Thunderstone und Twin Fang erweitern die Klassenauswahl bei weiterhin zwei Startplätzen. Qualifizierte Einzelangriffe können pro tatsächlich ausgeführtem Schlag kritisch treffen. PER kann eine vorhandene Chance steigern. Die Grenzen sind 35 % und ×2,4. Ein echter Hinterhalt gewährt ×1,5 ohne weiteren Kritwurf. Kein allgemeiner Trefferwurf. Die [Regeln für Erwerb, Vergütung, Ausrüstung und feste Populationen](recherche/AVERETH_GESAMTBALANCING_F_E_CODEX/FRONTIER_II/SPIELTEST.md) sind für den Spieltest übernommen. Die Balancebewertung folgt nach Nutzerfeedback. D/C bleiben offen.
+
 ## 6. Quests und Gilde
 
 **[VERBINDLICH]** Nur Gildenquests sind formal. Hilfe, Gefallen, Rettung, Arbeit und Geschenke bleiben freie Weltvorgänge, keine formalen Privatquests oder automatische XP-Ereignisse; tatsächlich vereinbarte Bezahlung bleibt möglich.

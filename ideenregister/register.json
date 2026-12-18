@@ -6184,7 +6184,7 @@
     "durch": "Nutzer",
     "hinweis": "designbeschlossen, .208"
    },
-   "besitzstand": ".208 Engine, .209 kompakte Auswahl. P03 (.290) – Gemeinsame Schritt- und Reichweitenprüfung in Vorschau und Ausführung, inklusive Skill-Zusatzweg und Reihenfolge.",
+   "besitzstand": ".208 Engine, .209 kompakte Auswahl. P03 (.290) – Gemeinsame Schritt- und Reichweitenprüfung in Vorschau und Ausführung, inklusive Skill-Zusatzweg und Reihenfolge. Ab .315 konkurrieren Guard und Trank mit dem Schritt um die Nebenaktion.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -6198,7 +6198,8 @@
     "ENT-370",
     "ENT-381",
     "ENT-463",
-    "ENT-464"
+    "ENT-464",
+    "ENT-520"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -7718,7 +7719,7 @@
     "durch": "Nutzer",
     "hinweis": "E-Fachentscheidungen .263; XP nicht zu wenig (ENT-48)"
    },
-   "besitzstand": "5+0 .195, E-Rang .263; E-Waffen F×1,4, Richtpreise, XP-Rangabstand (.263)",
+   "besitzstand": "5+0 .195, E-Rang .263; E-Waffen F×1,4, Richtpreise, XP-Rangabstand (.263). Fährte auf A0 .315 für den persönlichen Test. Endgültige F/E-Balance nach Nutzerfeedback offen.",
    "rest": "natürliche Beobachtung in User21; Kaufkraft beobachten, Materialwert-Drift vor D, F-fine-Schild E-Beobachtung in längerer natürlicher Kampagne: Klassen, PP/Evolution, XP-Teilung, Eröffnung/Hinterhalt, Solo/Party, Rast/Verbrauchsmittel und tatsächliche Kaufkraft. F-fine-Schild ist bereits belegter Besitzstand PROG-03.",
    "bedingung": "Natürliche F-/E-Erfahrung insbesondere nach .277-Kampfkorrekturen; keine D+-Freigabe.",
    "leitplanke": "",
@@ -7741,7 +7742,8 @@
     "PROG-12",
     "QUEST-14",
     "ENT-357",
-    "ENT-462"
+    "ENT-462",
+    "ENT-520"
    ],
    "klassifikation": "REG „umgesetzt als Fachentscheidung“, INV/HIS „teilweise“. Entschieden: teilweise (Beobachtung offen).",
    "kennungen": [
@@ -31736,6 +31738,38 @@
     [
      "Build .314 auf A0",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/commit/10653b2d6259a4f5f8efd0e5dc161f60a11a3115"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-520",
+   "titel": "Fährte auf A0 als .315 für den persönlichen F/E-Spieltest übernehmen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer mit ausdrücklichem Integrationsauftrag nach GPT-Gegenreview",
+   "gueltig": "gilt",
+   "grund": "Der geprüfte Produktpatch auf .314 übernimmt die Mechaniken von Frontier II unverändert. Technische Vorbereitung mit neuer Kampagne. Die endgültige Balanceabnahme bleibt dem Nutzerfeedback vorbehalten. Keine persönliche Installation und keine D/C-Abnahme.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "18.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-01",
+    "PROG-01",
+    "ENT-444",
+    "ENT-519"
+   ],
+   "belege": [
+    [
+     "Integration und Abnahme .315",
+     "recherche/AVERETH_GESAMTBALANCING_F_E_CODEX/FRONTIER_II/INTEGRATION_315.md"
+    ],
+    [
+     "Unabhängiger Gegenreview",
+     "recherche/AVERETH_GESAMTBALANCING_F_E_CODEX/FRONTIER_II/GPT_GEGENREVIEW.md"
+    ],
+    [
+     "Build .315 auf A0",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/commit/f3717673eba7b1d6e4d9ae3ed798fec39ddb7fa1"
     ]
    ]
   }

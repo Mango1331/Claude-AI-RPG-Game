@@ -1,6 +1,12 @@
 # Fährte · Vorbereitung auf den persönlichen Spieltest
 
-**Stand für den Gegenreview** · [Eingefrorene Regeln](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/386d95cb0c2079be7e0b89f6032cd8efddfa7bde/avereth-engine/tools/sim/f2/final.json) auf Basis von A0 .314. Das vorbereitete Testpaket trägt im Erweiterungsnamen den Zusatz „Frontier II (F/E-Test)“. Die reguläre Installation bleibt unverändert. Erst nach Gegenreview und deiner Freigabe ist der persönliche Einsatz vorgesehen.
+**Spielstand für deinen Test** · [A0 .315 · Fährte](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/f3717673eba7b1d6e4d9ae3ed798fec39ddb7fa1) trägt den regulären Namen „Avereth Engine“. Die Versionsanzeige und `#audit` nennen `4.3.0-c.6.6.315`. Das frühere „Frontier II (F/E-Test)“-Paket mit .314 bleibt die Forschungsreferenz. [Übernahme und Prüfnachweise](INTEGRATION_315.md).
+
+## Start mit .315
+
+Wenn du die Erweiterung aktualisierst, ersetze den vollständigen Ordner `avereth-engine` und lade SillyTavern neu. Erzählerkarte, Preset und Lorebook bleiben bestehen. **Beginne in einem eigenen Chat eine neue Kampagne.** Die Welt legt die neuen festen Jagdgebiete beim Start an. Bewahre frühere Chats getrennt auf.
+
+Der erste Auftrag kann leicht gelingen und die nächste Jagd deutlich gefährlicher sein. Auf dem Aushang stehen die gemeldete Stufenspanne und mögliche Gruppengröße. Eine höhere Mindeststufe löst einen ausdrücklichen Hinweis aus. Für dein Feedback ist besonders interessant, ob du die Gefahr schon bei der Wahl einschätzen konntest und welche Alternativen dir sinnvoll erschienen.
 
 ## So kannst du spielen
 

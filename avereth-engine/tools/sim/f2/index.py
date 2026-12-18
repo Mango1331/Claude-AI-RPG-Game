@@ -8,7 +8,7 @@ url='https://github.com/Mango1331/Claude-AI-RPG-Game'
 archives=Path('results/f2')
 base='avereth-engine/tools/sim/results/f2/'
 ref=sys.argv[1] if len(sys.argv)>1 else subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
-phases=dict(S='Screening',H='Hauptreihen',O='Optimierung',V='Bestätigung')
+phases=dict(S='Screening',H='Hauptreihen',O='Optimierung',R='Technische Nachprüfung',V='Bestätigung')
 types={'adventure.run':'Karrieren','tactics.fight':'Kämpfe','tactics.chain':'Ketten','f2/critical.mjs#criticalTask':'Kämpfe','f2/delve.mjs#delveTask':'Dungeons'}
 tot=Counter()
 timing=0

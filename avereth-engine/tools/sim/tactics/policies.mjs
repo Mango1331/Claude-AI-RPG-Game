@@ -148,10 +148,15 @@ export function heuristic({ risk, verify = false, turnAware = false } = {}) {
  * Weights are provisional and stated with the profile.
  */
 export function tactical({ risk, mobile = false } = {}) {
-  let last = null;
+  let lastWasDefence = false;
   const fleeAt = risk.fleeAt ?? 0.15, potionAt = risk.potionAt ?? 0.3, raceAt = Math.min(0.65, fleeAt + 0.35);
   return (v, api) => {
-    const choose = (a, why) => { last = a?.skill || a?.kind; return { ...a, why }; };
+    const choose = (a, why) => {
+      // Alternating two tiers of the same barrier must not stall offence indefinitely.
+      // Remember the type of the standalone choice. A guard paired with an attack or a step is progress.
+      lastWasDefence = !a?.phase && a?.kind === 'skill' && v.skills.some(k => k.id === a.skill && k.defensive);
+      return { ...a, why };
+    };
     const ok = (a) => a && notRejected(v, a) && (!api.legal || api.legal(a).ok);
     const hp = v.me.maxHp ? v.me.hp / v.me.maxHp : 1;
     const skill = (id) => v.skills.find((k) => k.id === id);
@@ -275,7 +280,7 @@ export function tactical({ risk, mobile = false } = {}) {
       const g = k.guard, h = hitOf(f);
       return n + Math.min(h, (f.magical ? g.mdef || 0 : g.def || 0) + h * (g.pct || 0) / 100);
     }, 0) + Math.min(k.guard.barrier || 0, striking.reduce((n, f) => n + hitOf(f), 0));
-    const defence = v.skills.filter((k) => k.defensive && k.guard && affordable(v, k) && k.id !== last).map((k) => ({ k, held: holds(k) })).sort((a, b) => b.held - a.held)[0];
+    const defence = !lastWasDefence && v.skills.filter((k) => k.defensive && k.guard && affordable(v, k)).map((k) => ({ k, held: holds(k) })).sort((a, b) => b.held - a.held)[0];
     const anyReach = cands.length > 0 || !!area;
     if (defence && anyReach && defence.held >= 0.9 * incoming && incoming >= 0.1 * (v.me.maxHp || 100) && !pair(mainAct, { kind: 'skill', skill: defence.k.id })) {
       const act = { kind: 'skill', skill: defence.k.id, ...(defence.k.reposition ? { dir: 'away' } : {}) };

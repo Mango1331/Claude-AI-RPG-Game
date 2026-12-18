@@ -17,7 +17,7 @@ def read(name):
   assert r['status']=='ok' and r['gold']==r['start_gold']+sum(r['gold_by'].values())
   r['f']=next((x for x in r['fe']['checkpoints'] if x['level']==15),None)
   r['e']=next((x for x in r['fe']['checkpoints'] if x['level']==29),None)
-  r['tag']=r['spec']['label'] if name=='O_builds' else r['case'].split('|')[0]
+  r['tag']=r['spec']['label'] if name in ('O_builds','R_ward') else r['case'].split('|')[0]
   r['dead']=int(r['deaths']>0)
  for rr in group(rs,lambda r:(r['case'],r['rep'])).values():
   assert len(rr)==len(p['variants']) and len(set(r['seed'] for r in rr))==1
@@ -115,4 +115,4 @@ if __name__=='__main__':
  for name in sys.argv[1:]:
   for key,rs in group(read(name),lambda r:r['tag']).items():
    print('\n## '+name+' · '+key)
-   chapter(rs,ref=() if name=='O_builds' else ('product','frontier','Grove'))
+   chapter(rs,ref=() if name in ('O_builds','R_ward') else ('product','frontier','Grove'))

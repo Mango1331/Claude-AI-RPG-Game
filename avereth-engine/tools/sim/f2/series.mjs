@@ -243,3 +243,8 @@ Object.assign(plans,{
  V_single:delve(204415,[finalist],[{id:'quarry',kit:'single'}],delveGrid),
  V_deep:delve(204416,confirmed,[{id:'catacombs',floor:2,prelude:12,home:'loc.ashbridge'}],{cls:classes,companions:[0,1]}),
 });
+
+// Same earned routes and seeds as O_builds for every assignment with two learned wards.
+// Retain the archived population and guard contract. Only the decision error is under test.
+plans.R_ward={...plans.O_builds,cases:plans.O_builds.cases.filter(c=>c.cls==='mage' && c.strategy_overrides.lesson==='ward'
+  && ['stone','reader','old','hybrid'].includes(c.label))};

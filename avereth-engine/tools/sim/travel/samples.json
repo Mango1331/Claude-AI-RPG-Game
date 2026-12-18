@@ -1,0 +1,32 @@
+{
+  "defaults": {
+    "from":"town.alderwatch", "to":"town.chalkhill",
+    "startMinute":480, "seed":7, "deadlineMinute":700
+  },
+  "cases":[
+    {"id":"foot","mode":"foot"},
+    {"id":"swift","mode":"foot","pc":{"level":10,"rank":"F","agi":20}},
+    {"id":"high","mode":"foot","pc":{"level":90,"rank":"S","agi":300}},
+    {"id":"shelter","mode":"foot","prefer":"sheltered"},
+    {"id":"ordinary","mode":"horse","interruptAt":42},
+    {"id":"fast","mode":"horse","animals":[{"init":18}]},
+    {"id":"coach","mode":"coach","fareGold":4},
+    {"id":"team","mode":"coach","animals":[{"init":18},{"init":9}],"fareGold":4},
+    {"id":"deer","mode":"deer","animals":[{"level":8,"variation":"strong"}]},
+    {"id":"beast","mode":"beast"},
+    {"id":"magic","mode":"magic","animals":[{"init":14}]},
+    {"id":"flight","mode":"flight","links":[{"mode":"flight","from":"town.alderwatch","to":"town.chalkhill","km":17}]},
+    {"id":"forest","from":"town.cairnwall","to":"town.lodge-end","mode":"horse"},
+    {"id":"pass","from":"town.sandprism","to":"town.icecell","mode":"horse"},
+    {"id":"blocked","from":"town.sandprism","to":"town.icecell","mode":"coach","fareGold":4},
+    {"id":"trail","from":"town.nib-end","to":"town.upper-ferry","mode":"horse"},
+    {"id":"town","from":"town.alderwatch.at1","to":"town.crownheart","mode":"coach"},
+    {"id":"pulse","to":"town.matwick","mode":"foot","seed":667,"startMinute":540,"interruptAt":"pulse"},
+    {"id":"wild","to":"vale-01b","mode":"foot","interruptAt":17},
+    {"id":"ferry","from":"town.glassmere","to":"town.asterhall","mode":"ferry","fareGold":2,"interruptAt":11,
+     "links":[{"mode":"ferry","from":"town.glassmere","to":"town.asterhall","km":4}]},
+    {"id":"ship","from":"town.glassmere","to":"town.asterhall","mode":"ship","fareGold":5,
+     "links":[{"mode":"ship","from":"town.glassmere","to":"town.asterhall","km":4}]},
+    {"id":"missing","from":"town.glassmere","to":"town.asterhall","mode":"ferry","fareGold":2}
+  ]
+}

@@ -1,0 +1,19 @@
+variant,setup,n,ok,reached_e,ended_death,deaths_total
+product,"{""cls"": ""mage"", ""death_policy"": ""end"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""draufgaenger""}",16,16,8,8,8
+product,"{""cls"": ""mage"", ""death_policy"": ""end"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""sofortkaeufer""}",16,16,13,3,3
+product,"{""cls"": ""mage"", ""death_policy"": ""end"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""vorsichtig""}",16,16,13,3,3
+product,"{""cls"": ""mage"", ""death_policy"": ""reload"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""draufgaenger""}",16,16,16,0,12
+product,"{""cls"": ""mage"", ""death_policy"": ""reload"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""sofortkaeufer""}",16,16,16,0,4
+product,"{""cls"": ""mage"", ""death_policy"": ""reload"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""vorsichtig""}",16,16,16,0,4
+product,"{""cls"": ""rogue"", ""death_policy"": ""end"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""draufgaenger""}",16,16,7,9,9
+product,"{""cls"": ""rogue"", ""death_policy"": ""end"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""sofortkaeufer""}",16,16,12,4,4
+product,"{""cls"": ""rogue"", ""death_policy"": ""end"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""vorsichtig""}",16,16,14,2,2
+product,"{""cls"": ""rogue"", ""death_policy"": ""reload"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""draufgaenger""}",16,16,16,0,24
+product,"{""cls"": ""rogue"", ""death_policy"": ""reload"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""sofortkaeufer""}",16,16,16,0,7
+product,"{""cls"": ""rogue"", ""death_policy"": ""reload"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""vorsichtig""}",16,16,16,0,4
+product,"{""cls"": ""warrior"", ""death_policy"": ""end"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""draufgaenger""}",16,16,5,11,11
+product,"{""cls"": ""warrior"", ""death_policy"": ""end"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""sofortkaeufer""}",16,16,9,7,7
+product,"{""cls"": ""warrior"", ""death_policy"": ""end"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""vorsichtig""}",16,16,8,8,8
+product,"{""cls"": ""warrior"", ""death_policy"": ""reload"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""draufgaenger""}",16,16,16,0,22
+product,"{""cls"": ""warrior"", ""death_policy"": ""reload"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""sofortkaeufer""}",16,16,16,0,15
+product,"{""cls"": ""warrior"", ""death_policy"": ""reload"", ""level"": 1, ""max_contracts"": 40, ""potions"": {""hp"": 1}, ""stop_level"": 15, ""strategy"": ""vorsichtig""}",16,16,16,0,12

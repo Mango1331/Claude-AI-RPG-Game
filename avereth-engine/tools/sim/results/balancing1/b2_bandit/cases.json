@@ -1,0 +1,1826 @@
+[
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "c1sh9jo2",
+  "pair": "1sh9jo2"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "ciwgq55",
+  "pair": "iwgq55"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 1,
+  "kit": "single",
+  "opening": "foe",
+  "id": "c1kl2d51",
+  "pair": "1kl2d51"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 1,
+  "kit": "single",
+  "opening": "pc",
+  "id": "cg4zv8s",
+  "pair": "g4zv8s"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "c1oqjlw1",
+  "pair": "1oqjlw1"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c122v5rs",
+  "pair": "122v5rs"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 2,
+  "kit": "single",
+  "opening": "foe",
+  "id": "csq16zk",
+  "pair": "sq16zk"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 2,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c7rqo67",
+  "pair": "7rqo67"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 6,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "c1i0pzs3",
+  "pair": "1i0pzs3"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 6,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c1i45uia",
+  "pair": "1i45uia"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 6,
+  "count": 1,
+  "kit": "single",
+  "opening": "foe",
+  "id": "c1hjjoxg",
+  "pair": "1hjjoxg"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 6,
+  "count": 1,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c44t7mb",
+  "pair": "44t7mb"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 6,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "c24ld7c",
+  "pair": "24ld7c"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 6,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "ckfpfsn",
+  "pair": "kfpfsn"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 6,
+  "count": 2,
+  "kit": "single",
+  "opening": "foe",
+  "id": "c1h4qq3d",
+  "pair": "1h4qq3d"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 6,
+  "count": 2,
+  "kit": "single",
+  "opening": "pc",
+  "id": "ctsag5c",
+  "pair": "tsag5c"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "cipbkpm",
+  "pair": "ipbkpm"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c1bau4ip",
+  "pair": "1bau4ip"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 1,
+  "kit": "single",
+  "opening": "foe",
+  "id": "czu5bn7",
+  "pair": "zu5bn7"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 1,
+  "kit": "single",
+  "opening": "pc",
+  "id": "cpkqfpe",
+  "pair": "pkqfpe"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "cczphmv",
+  "pair": "czphmv"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c18ow22u",
+  "pair": "18ow22u"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 2,
+  "kit": "single",
+  "opening": "foe",
+  "id": "c1cc5yto",
+  "pair": "1cc5yto"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 2,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c1ywr44r",
+  "pair": "1ywr44r"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "c1nsfxwu",
+  "pair": "1nsfxwu"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "cridb7p",
+  "pair": "ridb7p"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 1,
+  "kit": "single",
+  "opening": "foe",
+  "id": "cv83zqn",
+  "pair": "v83zqn"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 1,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c19xbmmm",
+  "pair": "19xbmmm"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "ck6ioej",
+  "pair": "k6ioej"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "cji9ahm",
+  "pair": "ji9ahm"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 2,
+  "kit": "single",
+  "opening": "foe",
+  "id": "c1phfcfk",
+  "pair": "1phfcfk"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 2,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c1itgnzj",
+  "pair": "1itgnzj"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 3,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "cj015le",
+  "pair": "j015le"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 3,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c2p9kpl",
+  "pair": "2p9kpl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 3,
+  "count": 1,
+  "kit": "single",
+  "opening": "foe",
+  "id": "ct4q1tx",
+  "pair": "t4q1tx"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 3,
+  "count": 1,
+  "kit": "single",
+  "opening": "pc",
+  "id": "cjtlfak",
+  "pair": "jtlfak"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 3,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "c1p9mt75",
+  "pair": "1p9mt75"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 3,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c1g3serc",
+  "pair": "1g3serc"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 3,
+  "count": 2,
+  "kit": "single",
+  "opening": "foe",
+  "id": "caxch28",
+  "pair": "axch28"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 3,
+  "count": 2,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c1b9oom7",
+  "pair": "1b9oom7"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 6,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "c1u9copv",
+  "pair": "1u9copv"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 6,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c16izdde",
+  "pair": "16izdde"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 6,
+  "count": 1,
+  "kit": "single",
+  "opening": "foe",
+  "id": "c17c4qes",
+  "pair": "17c4qes"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 6,
+  "count": 1,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c10vlfgz",
+  "pair": "10vlfgz"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 6,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "cyf2r4o",
+  "pair": "yf2r4o"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 6,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c1ioszqv",
+  "pair": "1ioszqv"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 6,
+  "count": 2,
+  "kit": "single",
+  "opening": "foe",
+  "id": "c9em1y1",
+  "pair": "9em1y1"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 6,
+  "count": 2,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c12vqg3k",
+  "pair": "12vqg3k"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 12,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "c1a2l1ay",
+  "pair": "1a2l1ay"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 12,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "ctv8joh",
+  "pair": "tv8joh"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 12,
+  "count": 1,
+  "kit": "single",
+  "opening": "foe",
+  "id": "c15yswhf",
+  "pair": "15yswhf"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 12,
+  "count": 1,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c12vtbnm",
+  "pair": "12vtbnm"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 12,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "ckl8ybr",
+  "pair": "kl8ybr"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 12,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c1taiy12",
+  "pair": "1taiy12"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 12,
+  "count": 2,
+  "kit": "single",
+  "opening": "foe",
+  "id": "culhrd8",
+  "pair": "ulhrd8"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 12,
+  "count": 2,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c1ler1m3",
+  "pair": "1ler1m3"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 16,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "caie27i",
+  "pair": "aie27i"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 16,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c9jlhs5",
+  "pair": "9jlhs5"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 16,
+  "count": 1,
+  "kit": "single",
+  "opening": "foe",
+  "id": "cjp7tgv",
+  "pair": "jp7tgv"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 16,
+  "count": 1,
+  "kit": "single",
+  "opening": "pc",
+  "id": "cie14lq",
+  "pair": "ie14lq"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 16,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "cgboitn",
+  "pair": "gboitn"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 16,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c16fkyoq",
+  "pair": "16fkyoq"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 16,
+  "count": 2,
+  "kit": "single",
+  "opening": "foe",
+  "id": "c14q8ttc",
+  "pair": "14q8ttc"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "mage",
+  "level": 16,
+  "count": 2,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c1wle2lr",
+  "pair": "1wle2lr"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "czeva5m",
+  "pair": "zeva5m"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "cevn0tt",
+  "pair": "evn0tt"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 1,
+  "kit": "single",
+  "opening": "foe",
+  "id": "c1nlounh",
+  "pair": "1nlounh"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 1,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c1krmnas",
+  "pair": "1krmnas"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "c1emvvgp",
+  "pair": "1emvvgp"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c19aza7k",
+  "pair": "19aza7k"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 2,
+  "kit": "single",
+  "opening": "foe",
+  "id": "c19ehoy0",
+  "pair": "19ehoy0"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 2,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c1we3qf",
+  "pair": "1we3qf"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 6,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "c1ilbgpn",
+  "pair": "1ilbgpn"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 6,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "ch8lu0a",
+  "pair": "h8lu0a"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 6,
+  "count": 1,
+  "kit": "single",
+  "opening": "foe",
+  "id": "c1w1pdoc",
+  "pair": "1w1pdoc"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 6,
+  "count": 1,
+  "kit": "single",
+  "opening": "pc",
+  "id": "cxnq26z",
+  "pair": "xnq26z"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 6,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "cb5jg28",
+  "pair": "b5jg28"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 6,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "cohmfkf",
+  "pair": "ohmfkf"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 6,
+  "count": 2,
+  "kit": "single",
+  "opening": "foe",
+  "id": "cyvmyyp",
+  "pair": "yvmyyp"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 6,
+  "count": 2,
+  "kit": "single",
+  "opening": "pc",
+  "id": "cvat7jc",
+  "pair": "vat7jc"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "ci3uoy",
+  "pair": "i3uoy"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c1kghh9l",
+  "pair": "1kghh9l"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 1,
+  "kit": "single",
+  "opening": "foe",
+  "id": "cl6jtaj",
+  "pair": "l6jtaj"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 1,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c1mtbpsq",
+  "pair": "1mtbpsq"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "c1lfylr",
+  "pair": "1lfylr"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c1cnsc5q",
+  "pair": "1cnsc5q"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 2,
+  "kit": "single",
+  "opening": "foe",
+  "id": "c1fjcu84",
+  "pair": "1fjcu84"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 2,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c1gjygpv",
+  "pair": "1gjygpv"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "cv03gl2",
+  "pair": "v03gl2"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 1,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "ccqchal",
+  "pair": "cqchal"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 1,
+  "kit": "single",
+  "opening": "foe",
+  "id": "cdzqmiv",
+  "pair": "dzqmiv"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 1,
+  "kit": "single",
+  "opening": "pc",
+  "id": "ccyufeu",
+  "pair": "cyufeu"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "foe",
+  "id": "cnv11mb",
+  "pair": "nv11mb"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 2,
+  "kit": "aoe",
+  "opening": "pc",
+  "id": "c1x5kj7m",
+  "pair": "1x5kj7m"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 2,
+  "kit": "single",
+  "opening": "foe",
+  "id": "c1j7chc8",
+  "pair": "1j7chc8"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "npc": "bandit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 2,
+  "kit": "single",
+  "opening": "pc",
+  "id": "c9enuef",
+  "pair": "9enuef"
+ }
+]

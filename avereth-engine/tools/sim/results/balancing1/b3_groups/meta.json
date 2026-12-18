@@ -1,0 +1,92 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "tactics.fight",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "3aef5c25e7632db216a6b6c3827ce19ff0f63596",
+ "source_sha256": "38c55ea197336e34b23a9405dff8cfd4adbb07b0ca55a310770ff79f82c1f1e7",
+ "tool_sha256": "3a4f88efa02e4e7118e373e6b4828e2c36d366341bef818e2dd5e4eda7e854b6",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing I · group-size jump: 1-5 foes of the PC's level (goblin: melee bruiser, skeleton: armored melee, wolf: weak pack animal), kit aoe/single, healing potions 0/2, foe opens at MEDIUM. F middle (5), F late (12), E (18). Paired seeds across foe, count and potions.",
+  "task": "tactics.fight",
+  "reps": 30,
+  "pair_ignore": [
+   "foe",
+   "count",
+   "potions"
+  ],
+  "defaults": {
+   "profile": "natürlich",
+   "stats": "balanced",
+   "band": "MEDIUM",
+   "opening": "foe",
+   "gap": 0,
+   "path": "play",
+   "trace": "none"
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ],
+   "level": [
+    5,
+    12,
+    18
+   ],
+   "count": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kit": [
+    "aoe",
+    "single"
+   ],
+   "potions": [
+    {
+     "hp": 0
+    },
+    {
+     "hp": 2
+    }
+   ]
+  },
+  "cases": [
+   {
+    "id": "goblin",
+    "foe": "goblin"
+   },
+   {
+    "id": "skeleton",
+    "foe": "skeleton"
+   },
+   {
+    "id": "wolf",
+    "foe": "wolf"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  }
+ ],
+ "cases": 540,
+ "reps": 30
+}

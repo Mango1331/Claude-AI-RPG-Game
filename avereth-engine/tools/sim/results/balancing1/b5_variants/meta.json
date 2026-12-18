@@ -1,0 +1,245 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "tactics.fight",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "3aef5c25e7632db216a6b6c3827ce19ff0f63596",
+ "source_sha256": "38c55ea197336e34b23a9405dff8cfd4adbb07b0ca55a310770ff79f82c1f1e7",
+ "tool_sha256": "7caaccf219b55ae94d10e6c3634bd0e08988389cc758dae121809fa775f27dc6",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing I · paired content variants against the product on the same fights: goblins, spirits, bandits 1-3 and one ogre of the PC's level, foe opens at MEDIUM, aoe kit, one potion. Each variant tests one cause found in b1-b4: NPC signature from level 8 instead of 5 (bandits of the 1-6 band keep their starters); creature ATK growth 0.20 like HP; damage variance 0.8-1.2 (do the group cliffs soften?); Basic Attack 3 STA (U36-13); the F healing potion 45 instead of 30 HP.",
+  "task": "tactics.fight",
+  "reps": 30,
+  "pair_ignore": [
+   "foe",
+   "npc",
+   "count"
+  ],
+  "defaults": {
+   "profile": "natürlich",
+   "stats": "balanced",
+   "kit": "aoe",
+   "potions": {
+    "hp": 1
+   },
+   "band": "MEDIUM",
+   "opening": "foe",
+   "gap": 0,
+   "path": "play",
+   "trace": "none"
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ],
+   "level": [
+    3,
+    6,
+    12,
+    16
+   ]
+  },
+  "cases": [
+   {
+    "id": "goblin1",
+    "foe": "goblin",
+    "count": 1
+   },
+   {
+    "id": "goblin2",
+    "foe": "goblin",
+    "count": 2
+   },
+   {
+    "id": "goblin3",
+    "foe": "goblin",
+    "count": 3
+   },
+   {
+    "id": "spirit1",
+    "foe": "spirit",
+    "count": 1
+   },
+   {
+    "id": "spirit2",
+    "foe": "spirit",
+    "count": 2
+   },
+   {
+    "id": "bandit1",
+    "npc": "bandit",
+    "count": 1
+   },
+   {
+    "id": "bandit2",
+    "npc": "bandit",
+    "count": 2
+   },
+   {
+    "id": "ogre1",
+    "foe": "ogre",
+    "count": 1
+   }
+  ],
+  "variants": [
+   null,
+   {
+    "id": "signature-L8",
+    "label": "Lab variant: a trained person's signature technique from level 8 (product 5)",
+    "patches": [
+     {
+      "target": "rules.json:growth.development.npc_signature_level",
+      "set": 8
+     }
+    ]
+   },
+   {
+    "id": "creature-atk-0.20",
+    "label": "Lab variant: creature ATK grows 0.20 per level like HP (product 0.22)",
+    "patches": [
+     {
+      "target": "monsters.json:scaling.atk.coef",
+      "set": 0.2,
+      "round": false
+     }
+    ]
+   },
+   {
+    "id": "variance-0.8-1.2",
+    "label": "Lab variant: damage variance 0.8-1.2 (product 0.9-1.1)",
+    "patches": [
+     {
+      "target": "rules.json:damage.variance_min",
+      "set": 0.8,
+      "round": false
+     },
+     {
+      "target": "rules.json:damage.variance_max",
+      "set": 1.2,
+      "round": false
+     }
+    ]
+   },
+   {
+    "id": "basic-3sta",
+    "label": "Lab variant: warrior and rogue Basic Attack 3 STA (product 5, U36-13)",
+    "patches": [
+     {
+      "target": "classes.json:skills[0].cost.amount",
+      "set": 3
+     },
+     {
+      "target": "classes.json:skills[35].cost.amount",
+      "set": 3
+     }
+    ]
+   },
+   {
+    "id": "potion-45",
+    "label": "Lab variant: F healing potion restores 45 HP (product 30)",
+    "patches": [
+     {
+      "target": "gear.json:item_effects.effects[1].restore.amount",
+      "set": 45
+     }
+    ]
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  },
+  {
+   "id": "signature-L8",
+   "label": "Lab variant: a trained person's signature technique from level 8 (product 5)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:growth.development.npc_signature_level",
+     "op": "set",
+     "value": 8
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "creature-atk-0.20",
+   "label": "Lab variant: creature ATK grows 0.20 per level like HP (product 0.22)",
+   "product": false,
+   "patches": [
+    {
+     "target": "monsters.json:scaling.atk.coef",
+     "op": "set",
+     "value": 0.2
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "variance-0.8-1.2",
+   "label": "Lab variant: damage variance 0.8-1.2 (product 0.9-1.1)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:damage.variance_min",
+     "op": "set",
+     "value": 0.8
+    },
+    {
+     "target": "rules.json:damage.variance_max",
+     "op": "set",
+     "value": 1.2
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "basic-3sta",
+   "label": "Lab variant: warrior and rogue Basic Attack 3 STA (product 5, U36-13)",
+   "product": false,
+   "patches": [
+    {
+     "target": "classes.json:skills[0].cost.amount",
+     "op": "set",
+     "value": 3
+    },
+    {
+     "target": "classes.json:skills[35].cost.amount",
+     "op": "set",
+     "value": 3
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "potion-45",
+   "label": "Lab variant: F healing potion restores 45 HP (product 30)",
+   "product": false,
+   "patches": [
+    {
+     "target": "gear.json:item_effects.effects[1].restore.amount",
+     "op": "set",
+     "value": 45
+    }
+   ],
+   "lab": {}
+  }
+ ],
+ "cases": 96,
+ "reps": 30
+}

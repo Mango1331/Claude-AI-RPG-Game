@@ -1,0 +1,2282 @@
+[
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "anfänger",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"anfänger\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "c4y1zm"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "anfänger",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"anfänger\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "kc7tdb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "anfänger",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"anfänger\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "96zrkk"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "anfänger",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"anfänger\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "meb88w"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "anfänger",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"anfänger\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "c4y1zm"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "anfänger",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"anfänger\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "kc7tdb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "anfänger",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"anfänger\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "96zrkk"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "anfänger",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"anfänger\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "meb88w"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "natürlich",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"natürlich\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "c4y1zm"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "natürlich",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"natürlich\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "kc7tdb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "natürlich",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"natürlich\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "96zrkk"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "natürlich",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"natürlich\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "meb88w"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "natürlich",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"natürlich\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "c4y1zm"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "natürlich",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"natürlich\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "kc7tdb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "natürlich",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"natürlich\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "96zrkk"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "natürlich",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"natürlich\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "meb88w"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "vorsichtig",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"vorsichtig\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "c4y1zm"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "vorsichtig",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"vorsichtig\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "kc7tdb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "vorsichtig",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"vorsichtig\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "96zrkk"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "vorsichtig",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"vorsichtig\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "meb88w"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "vorsichtig",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"vorsichtig\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "c4y1zm"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "vorsichtig",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"vorsichtig\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "kc7tdb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "vorsichtig",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"vorsichtig\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "96zrkk"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "vorsichtig",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"vorsichtig\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "meb88w"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "erfahren",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"erfahren\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "c4y1zm"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "erfahren",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"erfahren\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "kc7tdb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "erfahren",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"erfahren\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "96zrkk"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "erfahren",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"erfahren\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "meb88w"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "erfahren",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"erfahren\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "c4y1zm"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "erfahren",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"erfahren\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "kc7tdb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "erfahren",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"erfahren\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "96zrkk"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "erfahren",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"erfahren\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "meb88w"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "draufgänger",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"draufgänger\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "c4y1zm"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "draufgänger",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"draufgänger\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "kc7tdb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "draufgänger",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"draufgänger\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "96zrkk"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "draufgänger",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"warrior\",\"opening\":\"foe\",\"profile\":\"draufgänger\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "meb88w"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "draufgänger",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"draufgänger\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "c4y1zm"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "draufgänger",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"draufgänger\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "kc7tdb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "draufgänger",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"draufgänger\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "96zrkk"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "profile": "draufgänger",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"warrior\",\"opening\":\"pc\",\"profile\":\"draufgänger\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "meb88w"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "anfänger",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"anfänger\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1gaapxu"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "anfänger",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"anfänger\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "lwe3zj"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "anfänger",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"anfänger\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "873tec"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "anfänger",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"anfänger\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "b8obsw"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "anfänger",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"anfänger\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1gaapxu"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "anfänger",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"anfänger\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "lwe3zj"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "anfänger",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"anfänger\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "873tec"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "anfänger",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"anfänger\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "b8obsw"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "natürlich",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"natürlich\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1gaapxu"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "natürlich",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"natürlich\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "lwe3zj"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "natürlich",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"natürlich\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "873tec"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "natürlich",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"natürlich\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "b8obsw"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "natürlich",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"natürlich\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1gaapxu"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "natürlich",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"natürlich\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "lwe3zj"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "natürlich",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"natürlich\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "873tec"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "natürlich",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"natürlich\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "b8obsw"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "vorsichtig",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"vorsichtig\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1gaapxu"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "vorsichtig",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"vorsichtig\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "lwe3zj"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "vorsichtig",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"vorsichtig\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "873tec"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "vorsichtig",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"vorsichtig\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "b8obsw"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "vorsichtig",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"vorsichtig\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1gaapxu"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "vorsichtig",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"vorsichtig\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "lwe3zj"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "vorsichtig",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"vorsichtig\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "873tec"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "vorsichtig",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"vorsichtig\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "b8obsw"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "erfahren",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"erfahren\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1gaapxu"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "erfahren",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"erfahren\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "lwe3zj"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "erfahren",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"erfahren\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "873tec"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "erfahren",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"erfahren\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "b8obsw"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "erfahren",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"erfahren\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1gaapxu"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "erfahren",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"erfahren\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "lwe3zj"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "erfahren",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"erfahren\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "873tec"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "erfahren",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"erfahren\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "b8obsw"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "draufgänger",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"draufgänger\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1gaapxu"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "draufgänger",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"draufgänger\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "lwe3zj"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "draufgänger",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"draufgänger\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "873tec"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "draufgänger",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"mage\",\"opening\":\"foe\",\"profile\":\"draufgänger\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "b8obsw"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "draufgänger",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"draufgänger\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1gaapxu"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "draufgänger",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"draufgänger\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "lwe3zj"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "draufgänger",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"draufgänger\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "873tec"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "profile": "draufgänger",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"mage\",\"opening\":\"pc\",\"profile\":\"draufgänger\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "b8obsw"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "anfänger",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"anfänger\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "msikiy"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "anfänger",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"anfänger\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1uyd3rb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "anfänger",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"anfänger\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "7y108c"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "anfänger",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"anfänger\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "jwv2y0"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "anfänger",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"anfänger\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "msikiy"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "anfänger",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"anfänger\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1uyd3rb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "anfänger",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"anfänger\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "7y108c"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "anfänger",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"anfänger\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "jwv2y0"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "natürlich",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"natürlich\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "msikiy"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "natürlich",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"natürlich\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1uyd3rb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "natürlich",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"natürlich\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "7y108c"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "natürlich",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"natürlich\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "jwv2y0"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "natürlich",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"natürlich\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "msikiy"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "natürlich",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"natürlich\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1uyd3rb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "natürlich",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"natürlich\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "7y108c"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "natürlich",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"natürlich\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "jwv2y0"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "vorsichtig",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"vorsichtig\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "msikiy"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "vorsichtig",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"vorsichtig\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1uyd3rb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "vorsichtig",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"vorsichtig\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "7y108c"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "vorsichtig",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"vorsichtig\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "jwv2y0"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "vorsichtig",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"vorsichtig\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "msikiy"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "vorsichtig",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"vorsichtig\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1uyd3rb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "vorsichtig",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"vorsichtig\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "7y108c"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "vorsichtig",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"vorsichtig\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "jwv2y0"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "erfahren",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"erfahren\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "msikiy"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "erfahren",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"erfahren\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1uyd3rb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "erfahren",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"erfahren\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "7y108c"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "erfahren",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"erfahren\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "jwv2y0"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "erfahren",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"erfahren\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "msikiy"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "erfahren",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"erfahren\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1uyd3rb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "erfahren",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"erfahren\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "7y108c"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "erfahren",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"erfahren\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "jwv2y0"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "draufgänger",
+  "opening": "foe",
+  "id": "goblin3|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"draufgänger\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "msikiy"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "draufgänger",
+  "opening": "foe",
+  "id": "spirit2|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"draufgänger\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1uyd3rb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "draufgänger",
+  "opening": "foe",
+  "id": "bandit1|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"draufgänger\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "7y108c"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "draufgänger",
+  "opening": "foe",
+  "id": "ogre1|{\"cls\":\"rogue\",\"opening\":\"foe\",\"profile\":\"draufgänger\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "jwv2y0"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "draufgänger",
+  "opening": "pc",
+  "id": "goblin3|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"draufgänger\"}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "msikiy"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "draufgänger",
+  "opening": "pc",
+  "id": "spirit2|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"draufgänger\"}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1uyd3rb"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "draufgänger",
+  "opening": "pc",
+  "id": "bandit1|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"draufgänger\"}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "7y108c"
+ },
+ {
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "gap": 0,
+  "level": 12,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "profile": "draufgänger",
+  "opening": "pc",
+  "id": "ogre1|{\"cls\":\"rogue\",\"opening\":\"pc\",\"profile\":\"draufgänger\"}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "jwv2y0"
+ }
+]

@@ -1,0 +1,118 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "tactics.fight",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "258870f52cdf5725dbd25e395df4abe23f66ba9f",
+ "source_sha256": "38c55ea197336e34b23a9405dff8cfd4adbb07b0ca55a310770ff79f82c1f1e7",
+ "tool_sha256": "fdfc2f71d72892585ba9db7f2d5cfec57b3c6d9e9bfb4533317be3b3222fdfb8",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing I · B1 root cause: spirits (magical discharge, MEDIUM) of the PC's level. Start band (ENGAGED/MEDIUM), kit (aoe/single), 1-2 spirits, foe opens. Variants: the spirit's attack physical (tests MDEF as cause), its range ENGAGED (tests reach as cause). Paired seeds per cell.",
+  "task": "tactics.fight",
+  "reps": 40,
+  "defaults": {
+   "profile": "natürlich",
+   "stats": "balanced",
+   "potions": {
+    "hp": 1
+   },
+   "opening": "foe",
+   "gap": 0,
+   "path": "play",
+   "trace": "none",
+   "foe": "spirit"
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ],
+   "level": [
+    3,
+    12,
+    16
+   ],
+   "count": [
+    1,
+    2
+   ],
+   "kit": [
+    "aoe",
+    "single"
+   ],
+   "band": [
+    "ENGAGED",
+    "MEDIUM"
+   ]
+  },
+  "variants": [
+   null,
+   {
+    "id": "spirit-physical",
+    "label": "Lab variant: the spirit's discharge is physical (against DEF)",
+    "patches": [
+     {
+      "target": "monsters.json:anchors[id=spirit].damage_type",
+      "set": "physical"
+     }
+    ]
+   },
+   {
+    "id": "spirit-engaged",
+    "label": "Lab variant: the spirit's discharge reaches only ENGAGED",
+    "patches": [
+     {
+      "target": "monsters.json:anchors[id=spirit].range",
+      "set": "ENGAGED"
+     }
+    ]
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  },
+  {
+   "id": "spirit-physical",
+   "label": "Lab variant: the spirit's discharge is physical (against DEF)",
+   "product": false,
+   "patches": [
+    {
+     "target": "monsters.json:anchors[id=spirit].damage_type",
+     "op": "set",
+     "value": "physical"
+    }
+   ],
+   "lab": {}
+  },
+  {
+   "id": "spirit-engaged",
+   "label": "Lab variant: the spirit's discharge reaches only ENGAGED",
+   "product": false,
+   "patches": [
+    {
+     "target": "monsters.json:anchors[id=spirit].range",
+     "op": "set",
+     "value": "ENGAGED"
+    }
+   ],
+   "lab": {}
+  }
+ ],
+ "cases": 72,
+ "reps": 40
+}

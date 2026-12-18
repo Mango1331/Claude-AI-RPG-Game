@@ -1,0 +1,236 @@
+[
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "warrior",
+  "death_policy": "reload",
+  "id": "vorsichtig|{\"cls\":\"warrior\",\"death_policy\":\"reload\"}",
+  "strategy": "vorsichtig",
+  "pair": "q9yk7o"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "warrior",
+  "death_policy": "reload",
+  "id": "sofortkaeufer|{\"cls\":\"warrior\",\"death_policy\":\"reload\"}",
+  "strategy": "sofortkaeufer",
+  "pair": "q9yk7o"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "warrior",
+  "death_policy": "reload",
+  "id": "draufgaenger|{\"cls\":\"warrior\",\"death_policy\":\"reload\"}",
+  "strategy": "draufgaenger",
+  "pair": "q9yk7o"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "warrior",
+  "death_policy": "end",
+  "id": "vorsichtig|{\"cls\":\"warrior\",\"death_policy\":\"end\"}",
+  "strategy": "vorsichtig",
+  "pair": "q9yk7o"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "warrior",
+  "death_policy": "end",
+  "id": "sofortkaeufer|{\"cls\":\"warrior\",\"death_policy\":\"end\"}",
+  "strategy": "sofortkaeufer",
+  "pair": "q9yk7o"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "warrior",
+  "death_policy": "end",
+  "id": "draufgaenger|{\"cls\":\"warrior\",\"death_policy\":\"end\"}",
+  "strategy": "draufgaenger",
+  "pair": "q9yk7o"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "mage",
+  "death_policy": "reload",
+  "id": "vorsichtig|{\"cls\":\"mage\",\"death_policy\":\"reload\"}",
+  "strategy": "vorsichtig",
+  "pair": "9xm29g"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "mage",
+  "death_policy": "reload",
+  "id": "sofortkaeufer|{\"cls\":\"mage\",\"death_policy\":\"reload\"}",
+  "strategy": "sofortkaeufer",
+  "pair": "9xm29g"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "mage",
+  "death_policy": "reload",
+  "id": "draufgaenger|{\"cls\":\"mage\",\"death_policy\":\"reload\"}",
+  "strategy": "draufgaenger",
+  "pair": "9xm29g"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "mage",
+  "death_policy": "end",
+  "id": "vorsichtig|{\"cls\":\"mage\",\"death_policy\":\"end\"}",
+  "strategy": "vorsichtig",
+  "pair": "9xm29g"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "mage",
+  "death_policy": "end",
+  "id": "sofortkaeufer|{\"cls\":\"mage\",\"death_policy\":\"end\"}",
+  "strategy": "sofortkaeufer",
+  "pair": "9xm29g"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "mage",
+  "death_policy": "end",
+  "id": "draufgaenger|{\"cls\":\"mage\",\"death_policy\":\"end\"}",
+  "strategy": "draufgaenger",
+  "pair": "9xm29g"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "rogue",
+  "death_policy": "reload",
+  "id": "vorsichtig|{\"cls\":\"rogue\",\"death_policy\":\"reload\"}",
+  "strategy": "vorsichtig",
+  "pair": "uv46ws"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "rogue",
+  "death_policy": "reload",
+  "id": "sofortkaeufer|{\"cls\":\"rogue\",\"death_policy\":\"reload\"}",
+  "strategy": "sofortkaeufer",
+  "pair": "uv46ws"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "rogue",
+  "death_policy": "reload",
+  "id": "draufgaenger|{\"cls\":\"rogue\",\"death_policy\":\"reload\"}",
+  "strategy": "draufgaenger",
+  "pair": "uv46ws"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "rogue",
+  "death_policy": "end",
+  "id": "vorsichtig|{\"cls\":\"rogue\",\"death_policy\":\"end\"}",
+  "strategy": "vorsichtig",
+  "pair": "uv46ws"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "rogue",
+  "death_policy": "end",
+  "id": "sofortkaeufer|{\"cls\":\"rogue\",\"death_policy\":\"end\"}",
+  "strategy": "sofortkaeufer",
+  "pair": "uv46ws"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "cls": "rogue",
+  "death_policy": "end",
+  "id": "draufgaenger|{\"cls\":\"rogue\",\"death_policy\":\"end\"}",
+  "strategy": "draufgaenger",
+  "pair": "uv46ws"
+ }
+]

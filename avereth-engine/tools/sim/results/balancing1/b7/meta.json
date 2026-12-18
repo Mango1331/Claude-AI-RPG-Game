@@ -1,0 +1,99 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "tactics.fight",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "3aef5c25e7632db216a6b6c3827ce19ff0f63596",
+ "source_sha256": "38c55ea197336e34b23a9405dff8cfd4adbb07b0ca55a310770ff79f82c1f1e7",
+ "tool_sha256": "7310fd07e9179fa22543e0f837fdb074496627103eeb7681e45f18921dc3d7ba",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing I · why the warrior dies most on the way to E: his start kits against foes above his level (spirit: MEDIUM magical; goblin, boar: melee) alone and as a pair. Kits from his starter pool: aoe (cleave+guard), single (heavy_slash+guard), heavy_slash+charge, cleave+charge, quick_slash+cleave (U36), heavy_slash+deflect. Paired seeds across kit and foe.",
+  "task": "tactics.fight",
+  "reps": 40,
+  "pair_ignore": [
+   "kit",
+   "foe"
+  ],
+  "defaults": {
+   "profile": "natürlich",
+   "cls": "warrior",
+   "stats": "balanced",
+   "potions": {
+    "hp": 1
+   },
+   "band": "MEDIUM",
+   "opening": "foe",
+   "path": "play",
+   "trace": "none"
+  },
+  "grid": {
+   "level": [
+    3,
+    8,
+    12
+   ],
+   "gap": [
+    0,
+    3,
+    5
+   ],
+   "count": [
+    1,
+    2
+   ],
+   "kit": [
+    "aoe",
+    "single",
+    [
+     "warrior.heavy_slash",
+     "warrior.charge"
+    ],
+    [
+     "warrior.cleave",
+     "warrior.charge"
+    ],
+    [
+     "warrior.quick_slash",
+     "warrior.cleave"
+    ],
+    [
+     "warrior.heavy_slash",
+     "warrior.deflect"
+    ]
+   ]
+  },
+  "cases": [
+   {
+    "id": "spirit",
+    "foe": "spirit"
+   },
+   {
+    "id": "goblin",
+    "foe": "goblin"
+   },
+   {
+    "id": "boar",
+    "foe": "boar"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  }
+ ],
+ "cases": 324,
+ "reps": 40
+}

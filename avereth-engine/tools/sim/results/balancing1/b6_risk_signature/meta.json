@@ -1,0 +1,101 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "adventure.run",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "3aef5c25e7632db216a6b6c3827ce19ff0f63596",
+ "source_sha256": "38c55ea197336e34b23a9405dff8cfd4adbb07b0ca55a310770ff79f82c1f1e7",
+ "tool_sha256": "4e35678adecd2d340b8ea1696dab0d584099e4cde11fd4b578cc6eb121cfacdc",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing I · side effects of the NPC signature variant on whole F→E careers (b4_risk on the same seeds): product against signature from level 8.",
+  "task": "adventure.run",
+  "reps": 16,
+  "pair_ignore": [
+   "strategy",
+   "strategy_overrides",
+   "label",
+   "death_policy"
+  ],
+  "reference": {
+   "label": "vorsichtig"
+  },
+  "defaults": {
+   "level": 1,
+   "potions": {
+    "hp": 1
+   },
+   "max_contracts": 40,
+   "stop_level": 15
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ],
+   "death_policy": [
+    "reload",
+    "end"
+   ]
+  },
+  "cases": [
+   {
+    "id": "vorsichtig",
+    "strategy": "vorsichtig"
+   },
+   {
+    "id": "sofortkaeufer",
+    "strategy": "sofortkaeufer"
+   },
+   {
+    "id": "draufgaenger",
+    "strategy": "draufgaenger"
+   }
+  ],
+  "variants": [
+   null,
+   {
+    "id": "signature-L8",
+    "label": "Lab variant: a trained person's signature technique from level 8 (product 5)",
+    "patches": [
+     {
+      "target": "rules.json:growth.development.npc_signature_level",
+      "set": 8
+     }
+    ]
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  },
+  {
+   "id": "signature-L8",
+   "label": "Lab variant: a trained person's signature technique from level 8 (product 5)",
+   "product": false,
+   "patches": [
+    {
+     "target": "rules.json:growth.development.npc_signature_level",
+     "op": "set",
+     "value": 8
+    }
+   ],
+   "lab": {}
+  }
+ ],
+ "cases": 18,
+ "reps": 16
+}

@@ -1,0 +1,6806 @@
+[
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "spirit",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "goblin",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": "aoe",
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "boar",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": "single",
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":\"single\",\"level\":3}",
+  "foe": "spirit",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": "single",
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":\"single\",\"level\":3}",
+  "foe": "goblin",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": "single",
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":\"single\",\"level\":3}",
+  "foe": "boar",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "dbvigi"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "spirit",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "goblin",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": "aoe",
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "boar",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": "single",
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":\"single\",\"level\":3}",
+  "foe": "spirit",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": "single",
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":\"single\",\"level\":3}",
+  "foe": "goblin",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": "single",
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":\"single\",\"level\":3}",
+  "foe": "boar",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "14602vj"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "spirit",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "goblin",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": "aoe",
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "boar",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": "single",
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":\"single\",\"level\":3}",
+  "foe": "spirit",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": "single",
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":\"single\",\"level\":3}",
+  "foe": "goblin",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": "single",
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":\"single\",\"level\":3}",
+  "foe": "boar",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "1arj4in"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "spirit",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "goblin",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": "aoe",
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "boar",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": "single",
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":\"single\",\"level\":3}",
+  "foe": "spirit",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": "single",
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":\"single\",\"level\":3}",
+  "foe": "goblin",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": "single",
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":\"single\",\"level\":3}",
+  "foe": "boar",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "y36lcy"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "spirit",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "goblin",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": "aoe",
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "boar",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": "single",
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":\"single\",\"level\":3}",
+  "foe": "spirit",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": "single",
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":\"single\",\"level\":3}",
+  "foe": "goblin",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": "single",
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":\"single\",\"level\":3}",
+  "foe": "boar",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "1cycet5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "spirit",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "goblin",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": "aoe",
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":\"aoe\",\"level\":3}",
+  "foe": "boar",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": "single",
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":\"single\",\"level\":3}",
+  "foe": "spirit",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": "single",
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":\"single\",\"level\":3}",
+  "foe": "goblin",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": "single",
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":\"single\",\"level\":3}",
+  "foe": "boar",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "spirit",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "goblin",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 3,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":3}",
+  "foe": "boar",
+  "pair": "uyel0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "spirit",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "goblin",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": "aoe",
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "boar",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": "single",
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":\"single\",\"level\":8}",
+  "foe": "spirit",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": "single",
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":\"single\",\"level\":8}",
+  "foe": "goblin",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": "single",
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":\"single\",\"level\":8}",
+  "foe": "boar",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "uhrv5b"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "spirit",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "goblin",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": "aoe",
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "boar",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": "single",
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":\"single\",\"level\":8}",
+  "foe": "spirit",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": "single",
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":\"single\",\"level\":8}",
+  "foe": "goblin",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": "single",
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":\"single\",\"level\":8}",
+  "foe": "boar",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "1k2m9g2"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "spirit",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "goblin",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": "aoe",
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "boar",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": "single",
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":\"single\",\"level\":8}",
+  "foe": "spirit",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": "single",
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":\"single\",\"level\":8}",
+  "foe": "goblin",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": "single",
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":\"single\",\"level\":8}",
+  "foe": "boar",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "1g0dy1u"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "spirit",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "goblin",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": "aoe",
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "boar",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": "single",
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":\"single\",\"level\":8}",
+  "foe": "spirit",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": "single",
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":\"single\",\"level\":8}",
+  "foe": "goblin",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": "single",
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":\"single\",\"level\":8}",
+  "foe": "boar",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "subrtr"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "spirit",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "goblin",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": "aoe",
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "boar",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": "single",
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":\"single\",\"level\":8}",
+  "foe": "spirit",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": "single",
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":\"single\",\"level\":8}",
+  "foe": "goblin",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": "single",
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":\"single\",\"level\":8}",
+  "foe": "boar",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "8nbd0o"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "spirit",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "goblin",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": "aoe",
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":\"aoe\",\"level\":8}",
+  "foe": "boar",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": "single",
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":\"single\",\"level\":8}",
+  "foe": "spirit",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": "single",
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":\"single\",\"level\":8}",
+  "foe": "goblin",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": "single",
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":\"single\",\"level\":8}",
+  "foe": "boar",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "spirit",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "goblin",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 8,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":8}",
+  "foe": "boar",
+  "pair": "ue5yd5"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "spirit",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "goblin",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": "aoe",
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "boar",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": "single",
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":\"single\",\"level\":12}",
+  "foe": "spirit",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": "single",
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":\"single\",\"level\":12}",
+  "foe": "goblin",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": "single",
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":\"single\",\"level\":12}",
+  "foe": "boar",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1fghrbo"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "spirit",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "goblin",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": "aoe",
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "boar",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": "single",
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":\"single\",\"level\":12}",
+  "foe": "spirit",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": "single",
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":\"single\",\"level\":12}",
+  "foe": "goblin",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": "single",
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":\"single\",\"level\":12}",
+  "foe": "boar",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 0,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":0,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1wh3b83"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "spirit",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "goblin",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": "aoe",
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "boar",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": "single",
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":\"single\",\"level\":12}",
+  "foe": "spirit",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": "single",
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":\"single\",\"level\":12}",
+  "foe": "goblin",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": "single",
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":\"single\",\"level\":12}",
+  "foe": "boar",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1xetz8j"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "spirit",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "goblin",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": "aoe",
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "boar",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": "single",
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":\"single\",\"level\":12}",
+  "foe": "spirit",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": "single",
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":\"single\",\"level\":12}",
+  "foe": "goblin",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": "single",
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":\"single\",\"level\":12}",
+  "foe": "boar",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 3,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":3,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "13e8fgk"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "spirit",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "goblin",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": "aoe",
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "boar",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": "single",
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":\"single\",\"level\":12}",
+  "foe": "spirit",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": "single",
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":\"single\",\"level\":12}",
+  "foe": "goblin",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": "single",
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":\"single\",\"level\":12}",
+  "foe": "boar",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 1,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":1,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "1j97i8p"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": "aoe",
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "spirit",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": "aoe",
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "goblin",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": "aoe",
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":\"aoe\",\"level\":12}",
+  "foe": "boar",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": "single",
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":\"single\",\"level\":12}",
+  "foe": "spirit",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": "single",
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":\"single\",\"level\":12}",
+  "foe": "goblin",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": "single",
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":\"single\",\"level\":12}",
+  "foe": "boar",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.charge\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.cleave",
+   "warrior.charge"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.cleave\",\"warrior.charge\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.quick_slash",
+   "warrior.cleave"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.quick_slash\",\"warrior.cleave\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "spirit|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "spirit",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "goblin|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "goblin",
+  "pair": "edap9y"
+ },
+ {
+  "profile": "natürlich",
+  "cls": "warrior",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "path": "play",
+  "trace": "none",
+  "level": 12,
+  "gap": 5,
+  "count": 2,
+  "kit": [
+   "warrior.heavy_slash",
+   "warrior.deflect"
+  ],
+  "id": "boar|{\"count\":2,\"gap\":5,\"kit\":[\"warrior.heavy_slash\",\"warrior.deflect\"],\"level\":12}",
+  "foe": "boar",
+  "pair": "edap9y"
+ }
+]

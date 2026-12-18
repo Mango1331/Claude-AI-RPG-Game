@@ -1,0 +1,87 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "tactics.fight",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "258870f52cdf5725dbd25e395df4abe23f66ba9f",
+ "source_sha256": "38c55ea197336e34b23a9405dff8cfd4adbb07b0ca55a310770ff79f82c1f1e7",
+ "tool_sha256": "f679f1087dd9f4d88aa235cb9ef457a66c223ad79ddd2d073f39bdcbcdba920f",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing I · E1 core matrix: three start classes with their aoe start kit, balanced build, starter gear, one healing potion, profile natürlich, play path; foes of the same level as the PC (gap 0), 1-4 of them, band MEDIUM, the foe opens (acts by its initiative). F early (3), F late (12), E early (16). Same seeds across foe kinds and counts (pair_ignore foe, count).",
+  "task": "tactics.fight",
+  "reps": 40,
+  "pair_ignore": [
+   "foe",
+   "npc",
+   "count"
+  ],
+  "defaults": {
+   "profile": "natürlich",
+   "kit": "aoe",
+   "stats": "balanced",
+   "potions": {
+    "hp": 1
+   },
+   "band": "MEDIUM",
+   "opening": "foe",
+   "gap": 0,
+   "path": "play",
+   "trace": "none"
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ],
+   "level": [
+    3,
+    12,
+    16
+   ],
+   "count": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "cases": [
+   {
+    "id": "wolf",
+    "foe": "wolf"
+   },
+   {
+    "id": "goblin",
+    "foe": "goblin"
+   },
+   {
+    "id": "spirit",
+    "foe": "spirit"
+   },
+   {
+    "id": "bandit",
+    "npc": "bandit"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  }
+ ],
+ "cases": 144,
+ "reps": 40
+}

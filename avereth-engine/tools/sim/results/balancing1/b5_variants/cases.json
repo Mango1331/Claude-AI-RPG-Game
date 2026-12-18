@@ -1,0 +1,1826 @@
+[
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 3,
+  "id": "goblin1|{\"cls\":\"warrior\",\"level\":3}",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "i5x6x1"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 3,
+  "id": "goblin2|{\"cls\":\"warrior\",\"level\":3}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "i5x6x1"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 3,
+  "id": "goblin3|{\"cls\":\"warrior\",\"level\":3}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "i5x6x1"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 3,
+  "id": "spirit1|{\"cls\":\"warrior\",\"level\":3}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "i5x6x1"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 3,
+  "id": "spirit2|{\"cls\":\"warrior\",\"level\":3}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "i5x6x1"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 3,
+  "id": "bandit1|{\"cls\":\"warrior\",\"level\":3}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "i5x6x1"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 3,
+  "id": "bandit2|{\"cls\":\"warrior\",\"level\":3}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "i5x6x1"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 3,
+  "id": "ogre1|{\"cls\":\"warrior\",\"level\":3}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "i5x6x1"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 6,
+  "id": "goblin1|{\"cls\":\"warrior\",\"level\":6}",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "1kyb5di"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 6,
+  "id": "goblin2|{\"cls\":\"warrior\",\"level\":6}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "1kyb5di"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 6,
+  "id": "goblin3|{\"cls\":\"warrior\",\"level\":6}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1kyb5di"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 6,
+  "id": "spirit1|{\"cls\":\"warrior\",\"level\":6}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "1kyb5di"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 6,
+  "id": "spirit2|{\"cls\":\"warrior\",\"level\":6}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1kyb5di"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 6,
+  "id": "bandit1|{\"cls\":\"warrior\",\"level\":6}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "1kyb5di"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 6,
+  "id": "bandit2|{\"cls\":\"warrior\",\"level\":6}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1kyb5di"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 6,
+  "id": "ogre1|{\"cls\":\"warrior\",\"level\":6}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "1kyb5di"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 12,
+  "id": "goblin1|{\"cls\":\"warrior\",\"level\":12}",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "b9jv99"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 12,
+  "id": "goblin2|{\"cls\":\"warrior\",\"level\":12}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "b9jv99"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 12,
+  "id": "goblin3|{\"cls\":\"warrior\",\"level\":12}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "b9jv99"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 12,
+  "id": "spirit1|{\"cls\":\"warrior\",\"level\":12}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "b9jv99"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 12,
+  "id": "spirit2|{\"cls\":\"warrior\",\"level\":12}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "b9jv99"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 12,
+  "id": "bandit1|{\"cls\":\"warrior\",\"level\":12}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "b9jv99"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 12,
+  "id": "bandit2|{\"cls\":\"warrior\",\"level\":12}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "b9jv99"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 12,
+  "id": "ogre1|{\"cls\":\"warrior\",\"level\":12}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "b9jv99"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 16,
+  "id": "goblin1|{\"cls\":\"warrior\",\"level\":16}",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "1fs06vl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 16,
+  "id": "goblin2|{\"cls\":\"warrior\",\"level\":16}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "1fs06vl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 16,
+  "id": "goblin3|{\"cls\":\"warrior\",\"level\":16}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1fs06vl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 16,
+  "id": "spirit1|{\"cls\":\"warrior\",\"level\":16}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "1fs06vl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 16,
+  "id": "spirit2|{\"cls\":\"warrior\",\"level\":16}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1fs06vl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 16,
+  "id": "bandit1|{\"cls\":\"warrior\",\"level\":16}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "1fs06vl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 16,
+  "id": "bandit2|{\"cls\":\"warrior\",\"level\":16}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1fs06vl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "warrior",
+  "level": 16,
+  "id": "ogre1|{\"cls\":\"warrior\",\"level\":16}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "1fs06vl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 3,
+  "id": "goblin1|{\"cls\":\"mage\",\"level\":3}",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "190fhj9"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 3,
+  "id": "goblin2|{\"cls\":\"mage\",\"level\":3}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "190fhj9"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 3,
+  "id": "goblin3|{\"cls\":\"mage\",\"level\":3}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "190fhj9"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 3,
+  "id": "spirit1|{\"cls\":\"mage\",\"level\":3}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "190fhj9"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 3,
+  "id": "spirit2|{\"cls\":\"mage\",\"level\":3}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "190fhj9"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 3,
+  "id": "bandit1|{\"cls\":\"mage\",\"level\":3}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "190fhj9"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 3,
+  "id": "bandit2|{\"cls\":\"mage\",\"level\":3}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "190fhj9"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 3,
+  "id": "ogre1|{\"cls\":\"mage\",\"level\":3}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "190fhj9"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 6,
+  "id": "goblin1|{\"cls\":\"mage\",\"level\":6}",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "29npdi"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 6,
+  "id": "goblin2|{\"cls\":\"mage\",\"level\":6}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "29npdi"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 6,
+  "id": "goblin3|{\"cls\":\"mage\",\"level\":6}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "29npdi"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 6,
+  "id": "spirit1|{\"cls\":\"mage\",\"level\":6}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "29npdi"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 6,
+  "id": "spirit2|{\"cls\":\"mage\",\"level\":6}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "29npdi"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 6,
+  "id": "bandit1|{\"cls\":\"mage\",\"level\":6}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "29npdi"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 6,
+  "id": "bandit2|{\"cls\":\"mage\",\"level\":6}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "29npdi"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 6,
+  "id": "ogre1|{\"cls\":\"mage\",\"level\":6}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "29npdi"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 12,
+  "id": "goblin1|{\"cls\":\"mage\",\"level\":12}",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "11tpxa5"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 12,
+  "id": "goblin2|{\"cls\":\"mage\",\"level\":12}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "11tpxa5"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 12,
+  "id": "goblin3|{\"cls\":\"mage\",\"level\":12}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "11tpxa5"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 12,
+  "id": "spirit1|{\"cls\":\"mage\",\"level\":12}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "11tpxa5"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 12,
+  "id": "spirit2|{\"cls\":\"mage\",\"level\":12}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "11tpxa5"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 12,
+  "id": "bandit1|{\"cls\":\"mage\",\"level\":12}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "11tpxa5"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 12,
+  "id": "bandit2|{\"cls\":\"mage\",\"level\":12}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "11tpxa5"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 12,
+  "id": "ogre1|{\"cls\":\"mage\",\"level\":12}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "11tpxa5"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 16,
+  "id": "goblin1|{\"cls\":\"mage\",\"level\":16}",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "1fzh4sx"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 16,
+  "id": "goblin2|{\"cls\":\"mage\",\"level\":16}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "1fzh4sx"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 16,
+  "id": "goblin3|{\"cls\":\"mage\",\"level\":16}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "1fzh4sx"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 16,
+  "id": "spirit1|{\"cls\":\"mage\",\"level\":16}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "1fzh4sx"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 16,
+  "id": "spirit2|{\"cls\":\"mage\",\"level\":16}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "1fzh4sx"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 16,
+  "id": "bandit1|{\"cls\":\"mage\",\"level\":16}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "1fzh4sx"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 16,
+  "id": "bandit2|{\"cls\":\"mage\",\"level\":16}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "1fzh4sx"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "mage",
+  "level": 16,
+  "id": "ogre1|{\"cls\":\"mage\",\"level\":16}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "1fzh4sx"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 3,
+  "id": "goblin1|{\"cls\":\"rogue\",\"level\":3}",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "xjscjh"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 3,
+  "id": "goblin2|{\"cls\":\"rogue\",\"level\":3}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "xjscjh"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 3,
+  "id": "goblin3|{\"cls\":\"rogue\",\"level\":3}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "xjscjh"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 3,
+  "id": "spirit1|{\"cls\":\"rogue\",\"level\":3}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "xjscjh"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 3,
+  "id": "spirit2|{\"cls\":\"rogue\",\"level\":3}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "xjscjh"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 3,
+  "id": "bandit1|{\"cls\":\"rogue\",\"level\":3}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "xjscjh"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 3,
+  "id": "bandit2|{\"cls\":\"rogue\",\"level\":3}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "xjscjh"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 3,
+  "id": "ogre1|{\"cls\":\"rogue\",\"level\":3}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "xjscjh"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 6,
+  "id": "goblin1|{\"cls\":\"rogue\",\"level\":6}",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "vo9wq6"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 6,
+  "id": "goblin2|{\"cls\":\"rogue\",\"level\":6}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "vo9wq6"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 6,
+  "id": "goblin3|{\"cls\":\"rogue\",\"level\":6}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "vo9wq6"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 6,
+  "id": "spirit1|{\"cls\":\"rogue\",\"level\":6}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "vo9wq6"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 6,
+  "id": "spirit2|{\"cls\":\"rogue\",\"level\":6}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "vo9wq6"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 6,
+  "id": "bandit1|{\"cls\":\"rogue\",\"level\":6}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "vo9wq6"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 6,
+  "id": "bandit2|{\"cls\":\"rogue\",\"level\":6}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "vo9wq6"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 6,
+  "id": "ogre1|{\"cls\":\"rogue\",\"level\":6}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "vo9wq6"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 12,
+  "id": "goblin1|{\"cls\":\"rogue\",\"level\":12}",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "av3k1x"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 12,
+  "id": "goblin2|{\"cls\":\"rogue\",\"level\":12}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "av3k1x"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 12,
+  "id": "goblin3|{\"cls\":\"rogue\",\"level\":12}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "av3k1x"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 12,
+  "id": "spirit1|{\"cls\":\"rogue\",\"level\":12}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "av3k1x"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 12,
+  "id": "spirit2|{\"cls\":\"rogue\",\"level\":12}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "av3k1x"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 12,
+  "id": "bandit1|{\"cls\":\"rogue\",\"level\":12}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "av3k1x"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 12,
+  "id": "bandit2|{\"cls\":\"rogue\",\"level\":12}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "av3k1x"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 12,
+  "id": "ogre1|{\"cls\":\"rogue\",\"level\":12}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "av3k1x"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 16,
+  "id": "goblin1|{\"cls\":\"rogue\",\"level\":16}",
+  "foe": "goblin",
+  "count": 1,
+  "pair": "6t4ghl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 16,
+  "id": "goblin2|{\"cls\":\"rogue\",\"level\":16}",
+  "foe": "goblin",
+  "count": 2,
+  "pair": "6t4ghl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 16,
+  "id": "goblin3|{\"cls\":\"rogue\",\"level\":16}",
+  "foe": "goblin",
+  "count": 3,
+  "pair": "6t4ghl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 16,
+  "id": "spirit1|{\"cls\":\"rogue\",\"level\":16}",
+  "foe": "spirit",
+  "count": 1,
+  "pair": "6t4ghl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 16,
+  "id": "spirit2|{\"cls\":\"rogue\",\"level\":16}",
+  "foe": "spirit",
+  "count": 2,
+  "pair": "6t4ghl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 16,
+  "id": "bandit1|{\"cls\":\"rogue\",\"level\":16}",
+  "npc": "bandit",
+  "count": 1,
+  "pair": "6t4ghl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 16,
+  "id": "bandit2|{\"cls\":\"rogue\",\"level\":16}",
+  "npc": "bandit",
+  "count": 2,
+  "pair": "6t4ghl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "kit": "aoe",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "cls": "rogue",
+  "level": 16,
+  "id": "ogre1|{\"cls\":\"rogue\",\"level\":16}",
+  "foe": "ogre",
+  "count": 1,
+  "pair": "6t4ghl"
+ }
+]

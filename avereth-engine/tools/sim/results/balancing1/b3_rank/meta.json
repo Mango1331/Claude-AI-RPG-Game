@@ -1,0 +1,90 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "tactics.fight",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "3aef5c25e7632db216a6b6c3827ce19ff0f63596",
+ "source_sha256": "38c55ea197336e34b23a9405dff8cfd4adbb07b0ca55a310770ff79f82c1f1e7",
+ "tool_sha256": "3a4f88efa02e4e7118e373e6b4828e2c36d366341bef818e2dd5e4eda7e854b6",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing I · normal/elite/boss alone, at the PC's level and 3 below; single kit, two potions, foe opens at MEDIUM. Paired seeds across type, gap and foe.",
+  "task": "tactics.fight",
+  "reps": 30,
+  "pair_ignore": [
+   "foe",
+   "gap",
+   "type"
+  ],
+  "defaults": {
+   "profile": "natürlich",
+   "stats": "balanced",
+   "kit": "single",
+   "potions": {
+    "hp": 2
+   },
+   "band": "MEDIUM",
+   "opening": "foe",
+   "count": 1,
+   "path": "play",
+   "trace": "none"
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ],
+   "level": [
+    5,
+    12,
+    18
+   ],
+   "type": [
+    "normal",
+    "elite",
+    "boss"
+   ],
+   "gap": [
+    -3,
+    0
+   ]
+  },
+  "cases": [
+   {
+    "id": "goblin",
+    "foe": "goblin"
+   },
+   {
+    "id": "ogre",
+    "foe": "ogre"
+   },
+   {
+    "id": "spirit",
+    "foe": "spirit"
+   },
+   {
+    "id": "bear",
+    "foe": "bear"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  }
+ ],
+ "cases": 216,
+ "reps": 30
+}

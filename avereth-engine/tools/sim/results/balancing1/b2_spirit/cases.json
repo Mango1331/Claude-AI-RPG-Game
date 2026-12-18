@@ -1,0 +1,1370 @@
+[
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 1,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "c1wwluza",
+  "pair": "1wwluza"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 1,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "cxvnt1a",
+  "pair": "xvnt1a"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 1,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "c1nkjobd",
+  "pair": "1nkjobd"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 1,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "c41r60h",
+  "pair": "41r60h"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 2,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "c1mlzp71",
+  "pair": "1mlzp71"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 2,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "c1fnrgs5",
+  "pair": "1fnrgs5"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 2,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "c1d69s4w",
+  "pair": "1d69s4w"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 3,
+  "count": 2,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "ck8rklk",
+  "pair": "k8rklk"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 1,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "c1ias6ds",
+  "pair": "1ias6ds"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 1,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "c1il8rvs",
+  "pair": "1il8rvs"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 1,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "chbke7t",
+  "pair": "hbke7t"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 1,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "cyqzzz5",
+  "pair": "yqzzz5"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 2,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "c884ej9",
+  "pair": "884ej9"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 2,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "c1yjzk31",
+  "pair": "1yjzk31"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 2,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "ciysvym",
+  "pair": "iysvym"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 12,
+  "count": 2,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "c67ioly",
+  "pair": "67ioly"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 1,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "c7m9tt8",
+  "pair": "7m9tt8"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 1,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "c13ec77o",
+  "pair": "13ec77o"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 1,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "cldjhs5",
+  "pair": "ldjhs5"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 1,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "c12fajnx",
+  "pair": "12fajnx"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 2,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "c12rubbd",
+  "pair": "12rubbd"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 2,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "cynu9c1",
+  "pair": "ynu9c1"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 2,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "c3q4owq",
+  "pair": "3q4owq"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "warrior",
+  "level": 16,
+  "count": 2,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "c1sp2gea",
+  "pair": "1sp2gea"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 3,
+  "count": 1,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "c18wtb12",
+  "pair": "18wtb12"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 3,
+  "count": 1,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "c2pc3i",
+  "pair": "2pc3i"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 3,
+  "count": 1,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "c5g9789",
+  "pair": "5g9789"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 3,
+  "count": 1,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "c1julxpt",
+  "pair": "1julxpt"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 3,
+  "count": 2,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "cym758t",
+  "pair": "ym758t"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 3,
+  "count": 2,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "c18xj4ad",
+  "pair": "18xj4ad"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 3,
+  "count": 2,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "c1u33d0w",
+  "pair": "1u33d0w"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 3,
+  "count": 2,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "cczdsqw",
+  "pair": "czdsqw"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 12,
+  "count": 1,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "c18tgaxc",
+  "pair": "18tgaxc"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 12,
+  "count": 1,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "c1f2weaw",
+  "pair": "1f2weaw"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 12,
+  "count": 1,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "cdrvyt5",
+  "pair": "drvyt5"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 12,
+  "count": 1,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "c1jo85cx",
+  "pair": "1jo85cx"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 12,
+  "count": 2,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "c1xrwl1x",
+  "pair": "1xrwl1x"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 12,
+  "count": 2,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "c3nbpv1",
+  "pair": "3nbpv1"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 12,
+  "count": 2,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "cff4gjy",
+  "pair": "ff4gjy"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 12,
+  "count": 2,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "cboggm",
+  "pair": "boggm"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 16,
+  "count": 1,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "c1x620bw",
+  "pair": "1x620bw"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 16,
+  "count": 1,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "c1uvhx38",
+  "pair": "1uvhx38"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 16,
+  "count": 1,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "chtv2dh",
+  "pair": "htv2dh"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 16,
+  "count": 1,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "c1nm1fm5",
+  "pair": "1nm1fm5"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 16,
+  "count": 2,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "ctaifux",
+  "pair": "taifux"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 16,
+  "count": 2,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "cjlesqp",
+  "pair": "jlesqp"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 16,
+  "count": 2,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "c6g9i2",
+  "pair": "6g9i2"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "mage",
+  "level": 16,
+  "count": 2,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "c1ug7qgy",
+  "pair": "1ug7qgy"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 1,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "c1sufi5a",
+  "pair": "1sufi5a"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 1,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "c1tyus7q",
+  "pair": "1tyus7q"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 1,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "cpx2hht",
+  "pair": "px2hht"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 1,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "cpgjz89",
+  "pair": "pgjz89"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 2,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "c1gw6b2t",
+  "pair": "1gw6b2t"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 2,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "cqjs0d",
+  "pair": "qjs0d"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 2,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "ce7eyg8",
+  "pair": "e7eyg8"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 3,
+  "count": 2,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "c1lkmz8w",
+  "pair": "1lkmz8w"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 1,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "c17p7r48",
+  "pair": "17p7r48"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 1,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "cawjmz4",
+  "pair": "awjmz4"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 1,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "c134gabl",
+  "pair": "134gabl"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 1,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "cjdg7uh",
+  "pair": "jdg7uh"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 2,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "c134so25",
+  "pair": "134so25"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 2,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "c16g0x91",
+  "pair": "16g0x91"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 2,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "cc66a2e",
+  "pair": "c66a2e"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 12,
+  "count": 2,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "c1lj6c26",
+  "pair": "1lj6c26"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 1,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "cqcpi04",
+  "pair": "qcpi04"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 1,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "c1162m7g",
+  "pair": "1162m7g"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 1,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "cowxotp",
+  "pair": "owxotp"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 1,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "c4k6vlx",
+  "pair": "4k6vlx"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 2,
+  "kit": "aoe",
+  "band": "ENGAGED",
+  "id": "cz6zdsx",
+  "pair": "z6zdsx"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 2,
+  "kit": "aoe",
+  "band": "MEDIUM",
+  "id": "c1hgvseh",
+  "pair": "1hgvseh"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 2,
+  "kit": "single",
+  "band": "ENGAGED",
+  "id": "c129rfxe",
+  "pair": "129rfxe"
+ },
+ {
+  "profile": "natürlich",
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "foe": "spirit",
+  "cls": "rogue",
+  "level": 16,
+  "count": 2,
+  "kit": "single",
+  "band": "MEDIUM",
+  "id": "c1329716",
+  "pair": "1329716"
+ }
+]

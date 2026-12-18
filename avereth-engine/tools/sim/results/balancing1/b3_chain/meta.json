@@ -1,0 +1,83 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "tactics.chain",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": "3aef5c25e7632db216a6b6c3827ce19ff0f63596",
+ "source_sha256": "38c55ea197336e34b23a9405dff8cfd4adbb07b0ca55a310770ff79f82c1f1e7",
+ "tool_sha256": "c9be4943c7e4070d5a7c3397305d869a1491e4c78c72813bf5b76231d8b8cef6",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Balancing I · partly spent resources: four fights in a row against a winnable pair (2 goblins, 2 wolves) or one spirit of his level, without rest and with the profile's rest; single and aoe kit, one potion. Paired seeds across rest.",
+  "task": "tactics.chain",
+  "reps": 30,
+  "pair_ignore": [
+   "rest"
+  ],
+  "defaults": {
+   "profile": "natürlich",
+   "stats": "balanced",
+   "potions": {
+    "hp": 1
+   },
+   "band": "MEDIUM",
+   "gap": 0,
+   "chain": 4
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ],
+   "level": [
+    5,
+    12,
+    18
+   ],
+   "kit": [
+    "aoe",
+    "single"
+   ],
+   "rest": [
+    "none",
+    "profile"
+   ]
+  },
+  "cases": [
+   {
+    "id": "goblin2",
+    "foe": "goblin",
+    "count": 2
+   },
+   {
+    "id": "wolf2",
+    "foe": "wolf",
+    "count": 2
+   },
+   {
+    "id": "spirit1",
+    "foe": "spirit",
+    "count": 1
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  }
+ ],
+ "cases": 108,
+ "reps": 30
+}

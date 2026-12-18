@@ -19,6 +19,7 @@
 | [04 Attribute, Skalierung, Ausblick](04_ATTRIBUTE_SKALIERUNG_AUSBLICK.md) | Grenznutzen der Attribute, Trefferarm, Levelkurven, neuer Hebel Levelabstand, Rechenmodell D/C |
 | [05 Gruppen, Dungeons, Laufbahn](05_GRUPPEN_DUNGEONS_LAUFBAHN.md) | gemischte Gruppen, Eröffnungen, Begleiter, Dungeon-Läufe, Laufbahnen F→E, Risikostrategien, Zeit |
 | [06 Katalog für Codex](06_CODEX_KATALOG.md) | Hebel einzeln, Wechselwirkungen, Schwellen, Gescheitertes und Vielversprechendes, sechs Richtungen, offene Fragen, Grenzen |
+| [GPT-Gegenreview](06_CODEX_KATALOG.md#gpt-gegenreview-balancing-iii) | Rekonstruiertes Abschlussreview, technische Befunde und GO für den kreativen Codex-Balancingauftrag; keine Produktfreigabe |
 
 **Umfang:**
 - 551 910 Einzelkämpfe in 14 Reihen.

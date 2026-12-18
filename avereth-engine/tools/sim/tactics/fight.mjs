@@ -67,7 +67,7 @@ export function fight(adv, situation, { path = 'play', policy = null, behaviour 
   const minute0 = adv.minute;
   const tag = situation.tag || `f${adv.counters.fight || 0}`;
   adv.count('fight');
-  const { ids, notes } = spawn(adv, { ...situation, tag });
+  const { ids, notes, returned } = spawn(adv, { ...situation, tag });
   const before = res(adv.pc), dv = deriveCharacter(adv.pc, c);
   const decide = policy || policyOf(adv.profile, { seed: seedOf(adv.seed, tag) });
   const sess = path === 'play' ? playSession(adv, ids, { info }) : coreSession(adv.s, c, ids, { info });
@@ -101,7 +101,8 @@ export function fight(adv, situation, { path = 'play', policy = null, behaviour 
   };
   // ---- opening: the foe commits (it acts by its Initiative) or he declares his first attack
   if (situation.opening === 'foe') {
-    if (path === 'play') adv.journal.book([{ t: 'combat.pending', d: { by: ids[0], at: adv.s.scene.at, intent: 'attack' } }], { module: 'tactics', cause: 'combat' });
+    // every attacker commits on its own (delta.js: one combat.pending per individual the story names in "combat")
+    if (path === 'play') adv.journal.book(ids.map((id) => ({ t: 'combat.pending', d: { by: id, target: 'pc', at: adv.s.scene.at, intent: 'attack' } })), { module: 'tactics', cause: 'combat' });
     else sess.open({ actor: ids[0] });
   }
   let steps = 0;
@@ -138,7 +139,7 @@ export function fight(adv, situation, { path = 'play', policy = null, behaviour 
   const sample = trace === 'all' || (trace === 'sample' && (outcome !== 'win' || seedOf('trace', adv.seed, tag) % 100 === 0));
   return {
     path, info, profile: adv.profile.name, behaviour: beh.id, status_detail: beh.product ? 'product' : 'lab', tag, outcome, rounds, minutes,
-    foes: foeRows(adv, ids), spawn_notes: notes,
+    foes: foeRows(adv, ids), spawn_notes: notes, returned: returned.length,
     before, after, max: { hp: dv.maxHp, mp: dv.maxMp, sta: dv.maxSta },
     xp: xpBooked, gold: goldBooked, items_used: consumed, items_gained: created,
     party: Object.keys(xpBooked).filter((id) => id !== 'pc').length,

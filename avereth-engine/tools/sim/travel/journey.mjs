@@ -115,7 +115,7 @@ export function journey(adv, { to, prefer = 'fast', travel = null, danger = {}, 
       assumptions.add('road-foes');
       const sit = dangerSituation(adv, d.road.site, danger, `h${k}`);
       const r = fight(adv, sit, { path: 'play', trace: 'none' });
-      halt.fight = { outcome: r.outcome, foes: r.foes.map((f) => `${f.anchor || f.npc}@${f.level}`), rounds: r.rounds, decisions: r.decisions, xp: r.xp.pc || 0, potions: r.items_used, hp_after: r.after.hp };
+      halt.fight = { outcome: r.outcome, foes: r.foes.map((f) => `${f.anchor || f.npc}@${f.level}`), rounds: r.rounds, decisions: r.decisions, xp: r.xp.pc || 0, potions: r.items_used, hp_after: r.after.hp, ...(r.returned ? { returned: r.returned } : {}) };
       if (r.outcome === 'death') { outcome = 'death'; break; }
       if (r.outcome === 'unfinished') { outcome = 'stuck'; break; }
       // whoever of the halt is not of his company stays behind on the road when he moves on (as arrivalEvents does at a

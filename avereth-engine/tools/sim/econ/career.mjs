@@ -237,7 +237,7 @@ function job(adv, model, offer, home, opts) {
     for (let k = 0; k < n && !out.outcome; k++) {
       const r = fight(adv, siteSituation(adv, offer, k), { path: 'play', trace: 'none' });
       adv.count('inputs.fight', r.decisions || 0);
-      out.fights.push({ where: 'site', outcome: r.outcome, foes: r.foes.map((f) => `${f.anchor || f.npc}@${f.level}${f.type === 'elite' ? '*' : ''}`), rounds: r.rounds, potions: r.items_used, xp: r.xp.pc || 0, gold: r.gold });
+      out.fights.push({ where: 'site', outcome: r.outcome, foes: r.foes.map((f) => `${f.anchor || f.npc}@${f.level}${f.type === 'elite' ? '*' : ''}`), rounds: r.rounds, potions: r.items_used, xp: r.xp.pc || 0, gold: r.gold, ...(r.returned ? { returned: r.returned } : {}) });
       if (r.outcome === 'death') return { ...out, outcome: 'death' };
       clearScene(adv);
       if (r.outcome !== 'win') { out.outcome = 'retreat'; break; }

@@ -43,13 +43,13 @@ export function spawn(adv, situation) {
   const c = adv.c, tag = situation.tag || `s${adv.counters.spawn || 0}`;
   adv.count('spawn');
   const lab = adv.streams.get(`situation:${tag}`);
-  const ids = [], groups = [], notes = [], refOf = {};
+  const ids = [], groups = [], notes = [], refOf = {}, returned = [];
   let mainGroup = null;
   for (const [k, g] of (situation.foes || []).entries()) {
     const n = g.count ?? 1;
     const band = g.band || situation.band || 'MEDIUM';
     const levels = Array.from({ length: n }, () => (Array.isArray(g.level) ? lab.int(g.level[0], g.level[1]) : g.level ?? null));
-    let made;
+    let made, back = [];
     if (g.npc) {
       made = [];
       for (let i = 0; i < n; i++) {
@@ -75,9 +75,14 @@ export function spawn(adv, situation) {
         threat: true, present: true, life_stage: 'adult', population: 'independent', desc: Array.from({ length: n }, () => `a ${a.name.toLowerCase()}`), band };
       const w = bookWorld(adv, delta, `${n} ${a.name} ahead.`);
       made = (w.events || []).filter((e) => e.t === 'entity.created').map((e) => e.d.entity.id);
-      if (made.length !== n) throw Error(`spawn ${g.anchor}: ${made.length}/${n} ${JSON.stringify(w.rejected || []).slice(0, 300)}`);
+      // world.js Patch 5/BACK-01: a living group of this kind he left at this very place a short while ago comes back as
+      // itself, hurt as it was (scene.entered), and only those beyond it are new. They stay as the product has them
+      // (level, profile, wounds); the situation's level and type apply to the new ones only
+      back = (w.events || []).filter((e) => e.t === 'scene.entered' && !made.includes(e.d.id) && adv.s.entities[e.d.id]?.anchor === a.id).map((e) => e.d.id);
+      if (made.length + back.length !== n) throw Error(`spawn ${g.anchor}: ${made.length}+${back.length}/${n} ${JSON.stringify(w.rejected || []).slice(0, 300)}`);
+      if (back.length) notes.push(`${back.join(', ')}: the product brought back the ${g.anchor} he left here before (world.js Patch 5), hurt as it was`);
       refOf[a.id] ||= `cre.${tag}_${k}`;
-      const group = adv.s.entities[made[0]].group || `cre.${tag}_${k}`;
+      const group = adv.s.entities[made[0] || back[0]].group || `cre.${tag}_${k}`;
       mainGroup ||= group;
       adv.journal.book(made.map((id, j) => ({ t: 'entity.updated', d: { id, set: { ...(levels[j] ? { level: levels[j] } : {}), type: g.type || 'normal', profile: null, ...(group !== mainGroup || !adv.s.entities[id].group ? { group: mainGroup } : {}) } } })),
         { module: 'tactics', cause: 'spawn' });
@@ -91,10 +96,12 @@ export function spawn(adv, situation) {
       const e = adv.s.entities[id];
       if (!g.npc && e.anchor !== g.anchor) notes.push(`${id}: the product read the body plan ${e.anchor} for ${g.anchor}`);
     }
-    ids.push(...made);
-    groups.push({ spec: g, ids: made });
+    const all = [...made, ...back];
+    returned.push(...back);
+    ids.push(...all);
+    groups.push({ spec: g, ids: all });
   }
-  return { ids, groups, notes };
+  return { ids, groups, notes, returned };
 }
 
 /** What a situation's foes are, as rows (anchor/template, level, type) after the engine drew them. */

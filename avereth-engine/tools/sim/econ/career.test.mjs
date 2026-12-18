@@ -73,7 +73,7 @@ test('a career: gold never below zero, the purse is the sum of its bookings, eac
 });
 
 test('death: reload books nothing of the fatal job and counts what was lost; end stops the career', () => {
-  const a = make(5, { cls: 'mage', level: 1 }, 'draufgänger');
+  const a = make(3, { cls: 'mage', level: 1 }, 'draufgänger');
   const g0 = a.pc.gold;
   const r = career(a, model, { strategy: RISKY, home: HOME, maxJobs: 4, deathPolicy: 'reload' });
   assert.equal(r.deaths, 1);
@@ -85,7 +85,7 @@ test('death: reload books nothing of the fatal job and counts what was lost; end
   assert.equal(a.journal.entries.some((e) => e.ref === 'contract.1'), false, 'nothing of the fatal job stays booked');
   assert.equal(a.s.entities.pc.status === 'dead', false);
   assert.equal(a.pc.gold, g0 + booked(a));
-  const b = make(5, { cls: 'mage', level: 1 }, 'draufgänger');
+  const b = make(3, { cls: 'mage', level: 1 }, 'draufgänger');
   const e = career(b, model, { strategy: RISKY, home: HOME, maxJobs: 4, deathPolicy: 'end' });
   assert.equal(e.ended, 'death');
   assert.equal(e.jobs.length, 1);

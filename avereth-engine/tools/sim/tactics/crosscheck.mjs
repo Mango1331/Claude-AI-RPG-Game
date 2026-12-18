@@ -12,6 +12,8 @@ export const CATEGORIES = {
     { id: 'reach-melee', spec: { cls: 'warrior', level: 5 }, situation: { foes: [{ anchor: 'wolf', level: 5, count: 1 }], band: 'ENGAGED' } },
     { id: 'approach-melee', spec: { cls: 'warrior', level: 5 }, situation: { foes: [{ anchor: 'wolf', level: 5, count: 2 }], band: 'MEDIUM' } },
     { id: 'foe-opens', spec: { cls: 'warrior', level: 4, potions: { hp: 1 } }, situation: { foes: [{ anchor: 'boar', level: 5, count: 1 }], band: 'SHORT', opening: 'foe' } },
+    // Etappe 5: a group that opens (every attacker commits on its own; the play path booked only the first before)
+    { id: 'group-opens', spec: { cls: 'mage', level: 3, kit: 'single' }, situation: { foes: [{ anchor: 'wolf', level: 4, count: 3 }], band: 'MEDIUM', opening: 'foe' } },
   ],
   groups: [
     { id: 'mixed-kinds', spec: { cls: 'mage', level: 8, potions: { hp: 2, mp: 1 } }, situation: { foes: [{ anchor: 'goblin', level: 7, count: 2 }, { anchor: 'goblin_shaman', level: 8, count: 1 }], band: 'MEDIUM' } },

@@ -1,5 +1,6 @@
 // Run from avereth-engine. Optional argv[2] points to another avereth-engine
 // directory. Both sides use this harness and exactly the same folded data.
+import {instrument,measures,trace} from './profile.mjs';
 import {lab} from './lab.mjs';
 import {testBrowser} from '../../tests/helpers/browser.js';
 import {foldChat} from '../../src/host.js';
@@ -20,7 +21,7 @@ for(const [id,index] of Object.entries({desk:13,gate:17,room:19,fight:20,clear:2
     samples[id]={state,chat:chat.slice(0,index)};
 }
 const route=['gate','room','fight','clear','corridor','next','inn','desk'];
-const browser=await testBrowser(),server=await lab(0,product);
+const browser=await testBrowser(),server=await lab(0,product,instrument);
 const errors=[];
 try{
     const p=await browser.newPage({viewport:{width:1280,height:800}});
@@ -35,6 +36,7 @@ try{
     }
     const sys=await browser.newBrowserCDPSession();
     const gpu=(await sys.send('SystemInfo.getInfo')).gpu.auxAttributes.glRenderer;
+    if(process.env.PROFILE)await p.addInitScript(measures);
     await p.goto(server.url+'/?scene=contract&bench');
     await p.waitForSelector('body.avs-selection .avs-troupe .avs-rig');
     await p.evaluate(async samples=>{
@@ -66,6 +68,7 @@ try{
             await raf();
             const t=await raf();let last=t,frame,plate;
             draws.length=0;long.length=0;
+            if(window.account){window.stats={};performance.mark('scene-'+id)}
             probe.switchTo(samples[id]);
             const submit=performance.now()-t;
             do{
@@ -78,7 +81,9 @@ try{
                 last=now;
             }while(last-t<ms);
             observer.disconnect();
-            return {id,at:samples[id].state.scene.at,art:land.dataset.scene,submit,frame,plate,
+            const profile=window.stats;
+            window.stats=null;
+            return {id,profile,at:samples[id].state.scene.at,art:land.dataset.scene,submit,frame,plate,
                 render:draws.reduce((a,x)=>a+x.end-x.t,0),renders:draws.length,
                 dom:root.querySelectorAll('*').length,svg:root.querySelectorAll('svg *').length,
                 rigs:root.querySelectorAll('.avs-rig').length,animations:root.getAnimations({subtree:true}).length,
@@ -95,6 +100,7 @@ try{
     };
     await heap();
     for(let round=0;round<rounds;round++){
+        const finish=process.env.PROFILE&&round===1?await trace(cdp,logs):null;
         for(const id of route){
             const before=await metrics();
             const row=await p.evaluate(id=>measure(id,640),id);
@@ -106,6 +112,7 @@ try{
             logs.push({round,...row});
             if(process.env.SHOTS&&round===1)await p.screenshot({path:join(process.env.SHOTS,id+'.jpg'),quality:90});
         }
+        await finish?.();
         await heap();
     }
     assert.deepEqual(errors,[]);
@@ -119,6 +126,6 @@ try{
             long:rows.flatMap(r=>r.long).length,...Object.fromEntries(['submit','frame','plate','render','TaskDuration',
                 'LayoutDuration','RecalcStyleDuration','ScriptDuration','LayoutCount','dom','svg','animations'].map(k=>[k,med(k)]))};
     };
-    console.log(JSON.stringify({version:browser.version(),gpu,rate,rounds,memory,first:stats(logs.slice(0,route.length)),
+    console.log(JSON.stringify({noIdle:!!process.env.NOIDLE,version:browser.version(),gpu,rate,rounds,memory,first:stats(logs.slice(0,route.length)),
         warm:rounds>1?stats(logs.slice(route.length)):null,logs},(_,v)=>typeof v==='number'?Math.round(v*100)/100:v));
 }finally{await browser.close();server.close()}

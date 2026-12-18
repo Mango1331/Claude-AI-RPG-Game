@@ -14,7 +14,7 @@ const scenes={guild:'s02_gildenbrett',lane:'s01_stadt',gate:'s09_party',watch:'s
     cave:'s06_dungeon',market:'s08_handel',company:'s07_kampf',road:'s05_pulse_halt'};
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json',
     '.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.wav':'audio/wav','.woff2':'font/woff2'};
-export async function lab(port=0,product=root){
+export async function lab(port=0,product=root,transform){
     const c=await loadProductContent();
     const server=createServer(async(req,res)=>{
         try{
@@ -47,7 +47,7 @@ export async function lab(port=0,product=root){
             const file=new URL('.'+path,files);
             if(!file.href.startsWith(files.href))throw Error();
             const data=await readFile(file);
-            res.writeHead(200,{'Content-Type':mime}).end(data);
+            res.writeHead(200,{'Content-Type':mime}).end(transform?transform(path,data):data);
         }catch{res.writeHead(404).end();}
     });
     await new Promise((ok,fail)=>server.once('error',fail).listen(port,'127.0.0.1',ok));

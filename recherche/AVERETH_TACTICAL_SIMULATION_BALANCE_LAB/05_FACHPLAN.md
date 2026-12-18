@@ -99,7 +99,7 @@ Vorausschau verwendet immer einen eigenen Würfelstrom. Die heutigen Rollouts un
 - Gewichte vorläufig wie im Prototyp und immer offengelegt (D3);
 - später nach beobachteten Entscheidungen und gewünschten Profilen differenziert.
 
-**Profilnamen gemeinsam mit dem Wirtschaftslabor:**
+**Profilnamen: festgelegt am 18.12.2026 durch den Nutzer, gemeinsam für Kampf- und Wirtschaftslabor:**
 
 | Profil | Stufe | Risiko |
 |---|---|---|
@@ -108,6 +108,11 @@ Vorausschau verwendet immer einen eigenen Würfelstrom. Die heutigen Rollouts un
 | `vorsichtig` | L1 | vorsichtig |
 | `erfahren` | L2 | ausgewogen |
 | `draufgänger` | L1 | aggressiv |
+
+- Die Namen stehen genau so, klein geschrieben in UTF-8, im Feld `profile` der Begegnungszeilen und im `meta` jeder Ausgabe.
+- Ohne Angabe gilt `natürlich`, wie im Wirtschaftsschema.
+- Die Kaufstrategien des Wirtschaftslabors (`beobachtet`, `zielsparer` …) sind keine Kampfprofile. Welches Kampfprofil eine Strategie nutzt, steht in der Loadout-Datei `avereth-econ-loadout-v1`.
+- Ein weiteres Profil kommt nur über diese gemeinsame Liste dazu.
 
 **Kalibrierung von „natürlich“:**
 - je Quellgruppe getrennt: Mensch, OpenRouter, Agent/Batch;
@@ -221,7 +226,7 @@ Gold je Stunde, Käufe und Levelzeit rechnet das Wirtschaftslabor.
 
 | Partner | Übergabe |
 |---|---|
-| [Wirtschaft](../AVERETH_WIRTSCHAFTSSIMULATION/05_FACHPLAN.md#3-schnittstelle-zum-tactical-simulation-lab) | **An die Wirtschaft:** `avereth-econ-combat-v1` mit `encounters[]` je Begegnungskomposition, auch gemischt sowie mit Guardian oder Boss, Tod und Flucht getrennt (WIRT-GPT-01/02) (`p_win`, `p_death`, `p_flee`, Runden, Tränke, MP, STA, Umkehr je Typ, Klasse, Level, Abstand, Gruppengröße, Profil, Ausrüstungs-LE), dazu die gebuchten Werte `xp`, `loot_gold`, `coins`, `items_used`, `party_share` mit `proxy: true` bei Näherungen. Außerdem `effect_condition_share[]`, `gear_value[]` (Δ`p_win`, Δ`p_death`, Δ`rounds` je Platz) und `meta` (Engine, Content-Hash, Policy-Profil, Seeds, Status). Spielminuten als Zusatzfeld. **Von der Wirtschaft:** `avereth-econ-loadout-v1` mit Ausrüstung, Trankbudget und Begegnungsmix. Gemeinsame Profilnamen (§2.2). |
+| [Wirtschaft](../AVERETH_WIRTSCHAFTSSIMULATION/05_FACHPLAN.md#3-schnittstelle-zum-tactical-simulation-lab) | **An die Wirtschaft:** `avereth-econ-combat-v1` mit `encounters[]` je Begegnungskomposition, auch gemischt sowie mit Guardian oder Boss, Tod und Flucht getrennt (WIRT-GPT-01/02) (`p_win`, `p_death`, `p_flee`, Runden, Tränke, MP, STA, Umkehr je Typ, Klasse, Level, Abstand, Gruppengröße, Profil, Ausrüstungs-LE), dazu die gebuchten Werte `xp`, `loot_gold`, `coins`, `items_used`, `party_share` mit `proxy: true` bei Näherungen. Außerdem `effect_condition_share[]`, `gear_value[]` (Δ`p_win`, Δ`p_death`, Δ`rounds` je Platz) und `meta` (Engine, Content-Hash, Policy-Profil, Seeds, Status). Spielminuten als Zusatzfeld. **Von der Wirtschaft:** `avereth-econ-loadout-v1` mit Ausrüstung, Trankbudget und Begegnungsmix. Festgelegte Profilnamen (§2.2). |
 | [Reise](../AVERETH_REISESIMULATION/01_FACHPLAN.md#5--vertrag-für-spätere-simulationen) | `fight(situation)` nur für tatsächlich entstandene Kampfsituationen. Rückgabe von Dauer, Verbrauch, Beute, Rückzug und Gruppenanteilen getrennt; Ressourcen ohne automatisches Auffüllen. Die Reise liefert Zeit, tatsächliches PULSE, Rast, Abbruch und Umkehr (REISE-GPT-05). Die Uhr führt die Reisesimulation. |
 | Quest und Progression | Kennzahlen je Begegnungskomposition: Ressourcenbedarf, Rückzugsrisiko, echte XP und Beute. Keine Questwerte aus diesem Labor. F schnell, E an Ist-Daten, D/C später. |
 | [Klassen und Fähigkeiten](../AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/08_FACHPLAN.md), Ausrüstung | Die Klassenforschung plant einen lesenden Adapter auf dieses Gateway und den Runner, ohne eigene Kampfroutine. Das Kampflabor liefert Grenznutzen je Attribut, Schutzgelegenheiten und Effektbedingungen. Klassen- und Ausrüstungsforschung bleiben fachlich zuständig. |
@@ -293,7 +298,7 @@ Wirtschafts-, Reise- und Klassenfachplan verweisen auf die erste Fassung dieses 
 |---|---|
 | Bestandsanalyse, Durchsatz, Gegnermechanik-Ist-Stand | vollständig geprüft |
 | GPT-Review TSL-GPT-01 bis 06 | vollständig geprüft, statisch ([06](06_STELLUNGNAHME_GPT_REVIEW.md)) |
-| Schnittstellen Wirtschaft, Reise und Klassen | teilweise geprüft: Code und Fachpläne gelesen, Felder übernommen; Profilnamen noch abzustimmen |
+| Schnittstellen Wirtschaft, Reise und Klassen | teilweise geprüft: Code und Fachpläne gelesen, Felder übernommen, Profilnamen festgelegt; Umsetzung offen (E1) |
 | Entscheidungsverfahren T1/T2, Gegnerverhalten T3 | teilweise geprüft: kleine Stichproben, Kernpfad, L2-Vorausschau, Overlay mit Rundenverzug |
 | Beutebuchung im Kernpfad, `availableActions` im Kernpfad | offen (E1) |
 | Dungeon, Expedition, Destillation, Oberfläche | bewusst zurückgestellt |

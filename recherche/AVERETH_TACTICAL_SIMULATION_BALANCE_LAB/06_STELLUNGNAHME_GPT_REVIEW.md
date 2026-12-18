@@ -8,7 +8,7 @@
 - TSL-GPT-02 bis 04 präzisiere ich am Code. Die Präzisierungen ändern keine Empfehlung.
 - Zwei eigene Planpunkte nehme ich zurück, weil sie TSL-GPT-04 widersprechen: „Gegner-Kampfitems im Labor messen, bevor sie gebaut sind“ und „erste Gegnersignatur im Labor“. Beides wären Spielregeln im Laborcode.
 - Die Designentscheidungen D1–D9 sind unverändert übernommen.
-- Die Schnittstellen zu Wirtschafts-, Reise- und Klassenforschung passen in der Sache. Die Felder des Wirtschaftsfachplans übernehme ich, abzustimmen ist nur das Profilvokabular.
+- Die Schnittstellen zu Wirtschafts-, Reise- und Klassenforschung passen in der Sache. Die Felder des Wirtschaftsfachplans übernehme ich. Das Profilvokabular hat der Nutzer danach festgelegt.
 
 **Prüfweg:** nur statisch.
 - Gelesen: Prototyp, A0-Engine, die T1/T3-Ergebnisdaten auf `main`, [Reise-Fachplan](../AVERETH_REISESIMULATION/01_FACHPLAN.md) mit [Labor `2f1fec63`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/2f1fec63982f4047320772522a6c1be3c5838e57/avereth-engine/tools/sim/travel), [Wirtschaftslabor `c796d6cf`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/c796d6cfdc256409b1f6cf463cb8ecff529ed295/economy-lab) und [Klassenlabor `a3bb44ab`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/a3bb44ab38311f271a2f621e6a74504933f45c26/avereth-engine/tools/skill_research).
@@ -221,7 +221,7 @@ Während dieser Prüfung erschienen auf `main` der [Wirtschaftsfachplan](../AVER
 
 Das inzwischen ergänzte [GPT-Review der Wirtschaft](../AVERETH_WIRTSCHAFTSSIMULATION/README.md) verlangt Kennzahlen je Begegnung mit gemischten Gruppen, Guardian und Boss (WIRT-GPT-01), die Trennung von Tod, Reload und Flucht (WIRT-GPT-02) und gebuchte Gruppenanteile (WIRT-GPT-07). Der Fachplan liefert genau das: Zeilen je Begegnungskomposition, Ausgang mit getrennter Flucht und `party_share` aus `endEncounterEvents`. U13 legt die Werkzeuge gemeinsam unter `avereth-engine/tools/sim`, wie D2.
 
-Abzustimmen bleibt nur das Profilvokabular. Das Schema nennt `natürlich`, `vorsichtig`, `erfahren`. Vorschlag: dazu `anfänger` (L0) und `draufgänger` (aggressiv), siehe [Fachplan §2.2](05_FACHPLAN.md#22-policies-informationsstufen-und-profile-d3-d4). Die Spielminuten aus `combatClock` kommen als Zusatzfeld dazu, weil das Wirtschaftslabor Runden ungefähr gleich Eingaben setzt.
+**Profilvokabular, nachträglich vom Nutzer festgelegt:** `anfänger`, `natürlich`, `vorsichtig`, `erfahren`, `draufgänger`. Das sind die drei Namen des Wirtschaftsschemas plus `anfänger` (L0) und `draufgänger` (aggressiv). Regeln siehe [Fachplan §2.2](05_FACHPLAN.md#22-policies-informationsstufen-und-profile-d3-d4). Die Spielminuten aus `combatClock` kommen als Zusatzfeld dazu, weil das Wirtschaftslabor Runden ungefähr gleich Eingaben setzt.
 
 **Reise: passt.**
 - Laut [Reise-Fachplan §5](../AVERETH_REISESIMULATION/01_FACHPLAN.md#5--vertrag-für-spätere-simulationen) bekommt das Kampflabor nur eine tatsächlich entstandene Kampfsituation. Zurück gehen getrennt Dauer, Verbrauch, Beute und Rückzug.

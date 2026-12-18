@@ -88,7 +88,7 @@ python3 -I recherche/AVERETH_TACTICAL_SIMULATION_BALANCE_LAB/werkzeuge/historisc
 | Bestandsanalyse, Durchsatz, Gegnermechanik-Ist-Stand | vollständig geprüft |
 | Historische Erhebung | vollständig geprüft für die verfügbaren Bestände |
 | Entscheidungsverfahren (T1/T2), Gegnerverhalten (T3) | teilweise geprüft: kleine Stichproben, Kernpfad, L2-Vorausschau, Overlay mit Rundenverzug |
-| GPT-Gegenreview TSL-GPT-01 bis 06, Schnittstellen zu Wirtschaft und Reise | vollständig geprüft (statisch) bzw. teilweise geprüft (Profilnamen und Ausrüstungs-LE abzustimmen), siehe [06](06_STELLUNGNAHME_GPT_REVIEW.md) |
+| GPT-Gegenreview TSL-GPT-01 bis 06, Schnittstellen zu Wirtschaft und Reise | vollständig geprüft (statisch) bzw. teilweise geprüft (Felder übernommen, Profilnamen festgelegt, Umsetzung offen), siehe [06](06_STELLUNGNAHME_GPT_REVIEW.md) |
 | Wiederverwendung für Gegnererweiterungen | teilweise geprüft: Code gelesen, nicht gebaut |
 | Dungeon-, Abenteurertag- und Progressionsebene, Gegenfaktik historischer Zustände | bewusst zurückgestellt (Dungeon bei Bedarf; Abenteurertag im Wirtschaftslabor; Gegenfaktik bei Bedarf in E3) |
 | L1-Vorausschau mit Annahme-Kopien, Beutebuchung im Kernpfad, Destillation | offen (E1/E3, Destillation bei Bedarf) |

@@ -151,20 +151,20 @@ export function decisionOf(statement) {
 // actually hand over, a missing physical article (especially the pouch) stays theirs.
 export function counterConsentError(state,content,text,{selected=false}={}) {
     if (/\b(?:except|only|unless|instead|not the|without the)\b/i.test(text))
-        return 'Die Gegenforderung wurde nicht vollständig angenommen.';
+        return 'Counteroffer not fully accepted.';
     const offer=state.encounter?.negotiation;
-    if (!offer?.reply) return 'Keine offene Gegenforderung.';
+    if (!offer?.reply) return 'No open counteroffer.';
     const demands=offer.reply.terms, price=demands.find(l=>l.object==='coin');
     const money=goldEvidence(text);
     if (money.sums.some(sum=>sum.gold!==price?.qty))
-        return 'Der genannte Betrag weicht von der Gegenforderung ab.';
+        return 'Amount differs from the counteroffer.';
     const clauses=text.split(/[.!*;\n]/).map(s=>s.trim()).filter(Boolean);
     const decisions=clauses.map(decisionOf);
     const handover=/^(?:i )?(?:(?:say|accept|agree) and (?:i )?)?(?:give|hand|pass|gebe|übergebe)\b(.*)$/i;
     const handing=clauses.filter(c=>!c.includes('?')).map(c=>handover.exec(c)).find(Boolean);
     if (decisions.includes('refuse') || noCommit.test(text) || /\b(?:if|counteroffer|i (?:offer|propose))\b/i.test(text)
         || !selected && !decisions.includes('accept') && !(handing && demands.length))
-        return 'Die Gegenforderung wurde nicht verbindlich angenommen.';
+        return 'Counteroffer unconfirmed.';
     if (!handing) return null;
     const specified=handing[1].toLowerCase().split(/\b(?:out of|from|inside)\b/)[0], assets=surrenderAssets(state,content);
     if (/^\s*(?:it|them|that|what they ask(?:ed)? for|everything (?:they asked for|agreed))[ .!*]*$/.test(specified)) return null;
@@ -177,9 +177,9 @@ export function counterConsentError(state,content,text,{selected=false}={}) {
         if (named && line.object!=='coin') {
             const itemClause=specified.split(/,|\b(?:and|und)\b/).find(part=>names.some(n=>n.length>2 && part.includes(n)));
             const quantities=numbersIn(itemClause || '');
-            if (quantities.size && !quantities.has(line.qty)) return 'Die Stückzahl weicht von der Gegenforderung ab.';
+            if (quantities.size && !quantities.has(line.qty)) return 'Quantity differs from the counteroffer.';
         }
-        if (!named) return 'Die genannte Herausgabe deckt die Gegenforderung nicht. Es wurde nichts übergeben.';
+        if (!named) return 'Offer does not cover the counteroffer. Nothing transferred.';
     }
     return null;
 }

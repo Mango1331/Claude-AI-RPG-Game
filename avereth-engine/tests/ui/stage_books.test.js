@@ -92,7 +92,7 @@ test('Journal displays a belief without disclosing its truth or source', () => {
     s.claims.rumour = { s: 'pc', p: 'believes', o: 'a rumour', truth: 'false' };
     s.knowledge.pc.rumour = { stance: 'believes', source: 'ZZSecret' };
     const a = journal(s, content);
-    assert.equal(a[0].stance, 'Vermutung');
+    assert.equal(a[0].stance, 'Guess');
     assert.ok(a[0].text.includes('a rumour'));
     assert.doesNotMatch(JSON.stringify(a), /ZZSecret/);
     s.claims.rumour.truth = 'true';

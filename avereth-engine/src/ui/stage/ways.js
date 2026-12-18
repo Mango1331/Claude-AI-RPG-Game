@@ -7,8 +7,8 @@ export function sneakControl(checked, blocked) {
     input.type = 'checkbox';
     input.checked = !!checked;
     input.disabled = !!blocked;
-    label.append(input, 'Schleichen');
-    label.title = 'Auf kurzen Wegen leise gehen, auf Reisen leise ankommen.';
+    label.append(input, 'Stealth');
+    label.title = 'Move quietly on short routes or arrive quietly after a journey.';
     return { label, input };
 }
 
@@ -22,21 +22,21 @@ export function shortcuts(state, travel) {
         const dest = state.places[o.to];
         let glyph, route, label, priority, detail = dest?.name || o.label;
         if (o.enter) {
-            glyph = 'door'; label = 'Eintreten'; priority = 0;
+            glyph = 'door'; label = 'Enter'; priority = 0;
             detail = o.sub || detail;
         } else if (o.kind === 'continue' || o.to?.new) {
-            glyph = 'steps'; label = o.to?.new === 'down' ? 'Hinab' : 'Weitergehen'; priority = 1;
+            glyph = 'steps'; label = o.to?.new === 'down' ? 'Descend' : 'Continue'; priority = 1;
             detail = o.label.replace(/^[^:]+: /,'');
         } else if (o.group === 'exits' && o.to === (site.root || site.complex)) {
-            glyph = 'exit'; label = 'Zum Ausgang'; priority = 2;
+            glyph = 'exit'; label = 'To the exit'; priority = 2;
         } else if (o.group === 'exits' && o.to === previous) {
-            glyph = 'steps'; route = 'back'; label = 'Zurück'; priority = 3;
-        } else if (o.group === 'out' && o.tags.includes('Gilde') && !o.more) {
-            glyph = 'atlas'; label = 'Hinaus zur Gilde'; priority = 3;
+            glyph = 'steps'; route = 'back'; label = 'Back'; priority = 3;
+        } else if (o.group === 'out' && o.tags.includes('Guild') && !o.more) {
+            glyph = 'atlas'; label = 'Exit to guild'; priority = 3;
         } else if (o.group === 'underway') {
             glyph = 'steps'; label = o.label; priority = 4;
         } else if (o.group === 'here' && here?.parent === o.to && here.kind === 'interior') {
-            glyph = 'exit'; label = 'Hinaus'; priority = 4;
+            glyph = 'exit'; label = 'Leave'; priority = 4;
         } else if (o.scope === 'action' && o.group === 'here' && dest?.kind === 'interior' && dest.parent === here?.id) {
             glyph = 'door'; label = dest.name; priority = 5;
         } else continue;

@@ -48,7 +48,7 @@ test('299 · a brief turn, cancellation, trade, guild seal, motion preferences',
     await scene('trade');
     await p.click('#play');
     await p.waitForSelector('.avi-vendor [data-resident]');
-    assert.match(await p.innerText('.avi-caption'),/Gekauft.*2 Gold/i);
+    assert.match(await p.innerText('.avi-caption'),/Purchased.*2 Gold/i);
     await p.click('#stop');
     await p.waitForSelector('.avi-counter',{state:'detached'});
     for(const id of ['seal','contract']){
@@ -80,7 +80,7 @@ test('299 · gate, jointed party, skip, map modes, local hiding and atlas neighb
     assert.match(await p.innerText('.ap-chart'),/Crownheart/);
     const camera=await p.locator('.ap-land').getAttribute('transform');
     const marker=await p.locator('.ap-arrow').getAttribute('transform');
-    assert.match(await p.innerText('.ap-chart'),/Kronstraße · simuliert/);
+    assert.match(await p.innerText('.ap-chart'),/Crown Road · simulated/);
     await p.waitForFunction(([a,b])=>document.querySelector('.ap-land')?.getAttribute('transform')!==a &&
         document.querySelector('.ap-arrow')?.getAttribute('transform')!==b,[camera,marker]);
     // ST hides Stop and saves the reply before starting extraction. Even with
@@ -92,7 +92,7 @@ test('299 · gate, jointed party, skip, map modes, local hiding and atlas neighb
         const paint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
         change('');await paint();
         const held=route.isConnected && !route.dataset.result;
-        change('Weltabgleich läuft');leave();await paint();
+        change('Updating world');leave();await paint();
         const resumed=route.isConnected && !route.dataset.result;
         return [held,resumed];
     }),[true,true]);
@@ -207,7 +207,7 @@ test('Points survive refresh, reserve once on a verified reply and expire on a c
     await plus.click();await plus.click();
     assert.ok(await plus.isDisabled());
     await p.click('[data-a="dec:INT"]');
-    await p.evaluate(()=>probe.change('Weltabgleich läuft'));
+    await p.evaluate(()=>probe.change('Updating world'));
     await p.click('[data-a=assign]');
     await p.waitForSelector('[data-a=unreserve]');
     const release=n=>p.evaluate(n=>{
@@ -246,7 +246,7 @@ test('Combat pencil expires on loss of target, skill, resource or reply',{skip},
             if(cause==='failure')stage.settle(chat,chat.push({extra:{avereth:{extraction:{status:'failed'}}}})-1);
             probe.change('');
         },cause);
-        await p.waitForFunction(()=>!document.querySelector('.ac-notes b') || document.querySelector('.ac-notes b').innerText!=='Weltabgleich');
+        await p.waitForFunction(()=>!document.querySelector('.ac-notes b') || document.querySelector('.ac-notes b').innerText!=='World update');
         assert.equal(await p.locator('.ac-notes').count(),0,cause);
         assert.equal(await p.evaluate(()=>!!probe.composer.stageState().draft),false,cause);
     }

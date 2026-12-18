@@ -348,7 +348,7 @@ export function acceptPassive(s, content, ref, replace = null) {
         return {
             events, gained,
             // User29 P30: the player's words of the same booking (a #passives panel shows them, the narrator keeps line)
-            display: `Neue Passive: ${def.name} (${quality(def.quality)}) · ${passiveWhen(def)}, ${passiveEffects(def)}${lose ? ` · ${lose.name} aufgegeben, seine Wirkung endet${lowered.length ? ` (${lowered.join(', ')})` : ''}` : ''} · Passiv-Plätze ${gained.slots}`,
+            display: `New passive ${def.name} (${quality(def.quality)}) · ${passiveWhen(def)}, ${passiveEffects(def)}${lose ? ` · ${lose.name} abandoned, effect ends${lowered.length ? ` (${lowered.join(', ')})` : ''}` : ''} · passive slots ${gained.slots}`,
             line: `NEW PASSIVE — ${def.name} (${quality(def.quality)}), booked by the engine: ${passiveWhen(def)}, ${passiveEffects(def)}${lose ? `; ${lose.name} is given up for good (its effects end${lowered.length ? `: ${lowered.join(', ')}` : ''})` : ''}. Passive slots ${gained.slots}. Show the change settling in him in a sentence or two; its numbers are the engine's, nothing else about him changes.`,
         };
     } catch (err) {
@@ -361,7 +361,7 @@ export function declinePassive(s, content, ref) {
     const offer = offerOf(s, ref);
     if (!offer) return { refuse: 'no such offer', line: `NOTHING TO DECLINE — ${passiveOffers(s).length ? `which of ${passiveOffers(s).map((d) => d.passive.name).join(' or ')}?` : 'no development is offered to him'}` };
     const events = [{ t: 'growth.decided', d: { key: offer.evidence, status: 'declined' } }, { t: 'decision.closed', d: { id: offer.id, status: 'declined' } }];
-    return { events, display: `Abgelehnt: ${offer.passive.name} (${quality(offer.quality)}) · diese Entwicklung kommt nicht wieder${offer.object ? ' · der Stein bleibt unverbraucht' : ''}`, line: `DECLINES — ${offer.passive.name} (${quality(offer.quality)}): he lets this development pass; it does not come back. Nothing about him changes${offer.object ? ' and the stone stays his, unspent' : ''}.` };
+    return { events, display: `Declined ${offer.passive.name} (${quality(offer.quality)}) · this upgrade will not return${offer.object ? ' · stone retained' : ''}`, line: `DECLINES — ${offer.passive.name} (${quality(offer.quality)}): he lets this development pass; it does not come back. Nothing about him changes${offer.object ? ' and the stone stays his, unspent' : ''}.` };
 }
 
 // ------------------------------------------------------------------------------------------------ texts

@@ -112,7 +112,7 @@ async function hudRound(g, target, skill = 'mage.flame_lance') {
     const s = g.state();
     const selection = { id: `h${g.chat.length}`, kind: 'attack', skill, target, approach: true };
     const mes = naturalText(selection, s, content);
-    g.chat.push({ is_user: true, mes, extra: { avereth_action_input: { v: 1, id: `i${g.chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(g.chat), text: mes, label: 'Angriff', generated: true } } });
+    g.chat.push({ is_user: true, mes, extra: { avereth_action_input: { v: 1, id: `i${g.chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(g.chat), text: mes, label: 'Attack', generated: true } } });
     const u = g.chat.length - 1;
     const r = await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'normal', settings: ADAPTIVE, llm: g.llm }));
     if (r.action === 'context') { await answer(g, 'The lance strikes the wolf.'); return 'C'; }
@@ -221,7 +221,7 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
         assert.equal(g.state().entities[w2].status, 'dead');
         assert.equal(g.state().encounter, null);
         // a routine fight against a beast stays on the stage: the receipt alone (A), the commentary for its beat (B)
-        assert.ok(voices.includes('B') && !voices.includes('C'), `a routine fight stays on the stage: ${voices.join('')}`);
+        assert.ok(voices.length && voices.every(v => v === 'A'), `a routine fight stays on the stage: ${voices.join('')}`);
         const local = g.chat.filter((m) => m.is_user && rec(m)?.combat_local);
         assert.equal(local.length, voices.filter((v) => v !== 'C').length);
         assert.deepEqual(g.chat.flatMap(messageEvents).filter((e) => e.t === 'time.advanced' && e.d.why === 'combat').length, 1, 'the fight\'s time, once');
@@ -336,8 +336,8 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
 
         // ---- 8. the whole chat, and the cost
         whole(g, 'r282_campaign');
-        // .303: the HUD fight's commentary is the one call beside them (its local round with a beat in "adaptive")
-        assert.deepEqual([...new Set(g.log)].sort(), ['comment', 'extract', 'plan'], 'no repair, no other call');
+        // .312: routine adaptive combat needs no commentary
+        assert.deepEqual([...new Set(g.log)].sort(), ['extract', 'plan'], 'no repair, no other call');
         assert.equal(g.log.filter((x) => x === 'board').length, 0, 'the engine posts the board: no model call for it (research 09)');
     });
 });

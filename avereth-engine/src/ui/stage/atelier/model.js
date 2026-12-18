@@ -49,11 +49,11 @@ export function atelierModel(api) {
     const pack=bag.groups.flatMap(g=>g.items.map(a=>{
         const obj=s.objects[a.id],src=obj?.source;
         const p=obj && profileOf(c,obj) || c.items.get(a.id.replace(/^item\./,''));
-        const category=a.use==='equipment'?'Ausrüstung':/trophy/i.test(a.name)?'Trophäen':
-            obj?.kind==='resource'?'Material':a.quest||obj?.kind==='document'?'Dokumente':
-            p?.kind==='skill_source'?'Lernen':['food','consumable'].includes(a.use)?'Verbrauch':'Sonstiges';
-        const source=({special_reward:'Sonderbeute',loot:'Kampfbeute',bought:'Gekauft',guild:'Gilde'})[src?.how] || null;
-        const piece=category==='Ausrüstung' && p?.slot && slots.includes(p.slot)?gear(p):null;
+        const category=a.use==='equipment'?'Equipment':/trophy/i.test(a.name)?'Trophies':
+            obj?.kind==='resource'?'Material':a.quest||obj?.kind==='document'?'Documents':
+            p?.kind==='skill_source'?'Learn':['food','consumable'].includes(a.use)?'Consumables':'Other';
+        const source=({special_reward:'Special loot',loot:'Combat loot',bought:'Purchased',guild:'Guild'})[src?.how] || null;
+        const piece=category==='Equipment' && p?.slot && slots.includes(p.slot)?gear(p):null;
         const reason=piece && rankRefusal(c,sh.level,{...p,kind:'gear',title:a.name});
         // Sorting needs only the stat projection. Only a selected piece invokes
         // the transaction validator, never one full world clone per inventory row.
@@ -67,7 +67,7 @@ export function atelierModel(api) {
         const items=Object.fromEntries(worn.map(x=>[x.slot,x]));
         const pairs=Object.entries(changes).map(([slot,anchor])=>{
             const x=anchor===null?null:byAnchor.get(anchor);
-            if(anchor!==null && (!x?.on || x.slot!==slot))throw new Error('Bestand geändert');
+            if(anchor!==null && (!x?.on || x.slot!==slot))throw new Error('Stock changed');
             items[slot]=x;
             return [slot,x?.id??null];
         });

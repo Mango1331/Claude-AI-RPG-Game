@@ -73,38 +73,38 @@ export default [
     local('reclaim', ({ at, animal, site }) => {
         const asset = site.detail === 'mill' ? 'the mill gearing' : site.detail === 'farm' ? 'the pressing gear' :
             atlasPlaces.get(site.atlas)?.biome === 'r' ? 'the quarry hoist' : 'the timber winch';
-        return { title: 'The occupied yard', client: 'the yard foreman', why: 'the crew needs its machinery back intact',
+        return { title: 'Reclaim the Workyard', client: 'the yard foreman', why: 'The crew fled when animals moved into the yard. Clear them out and keep the machinery intact.',
             parts: [at('FREE', { animal, count: animal.levels[0] < 4 ? 2 : 1 }, 'occupied'), at('KEEP', { what: asset }, 'kept')] };
     }),
     local('guard', ({ at, reach, animal, travel }) => ({
-        title: 'Until the relief arrives', client: 'the bee keepers', why: `${animal.species} tracks lead to the hives`,
+        title: 'Guard the Hives', client: 'the beekeepers', why: `Tracks lead straight to our hives. Stand guard until the relief crew arrives.`,
         parts: [{ ...reach, window: by(travel) }, at('KEEP', { what: 'the hives', animal, presence: true, window: { judge: 'hold', end: travel + 120 } }, 'kept')],
     })),
     local('rescue', ({ bring, travel }) => ({
-        title: 'Before the fever rises', client: 'the healers', why: 'a feverish gatherer needs help reaching the Guild infirmary',
+        title: 'Rescue a Stranded Gatherer', client: 'the healers', why: 'A gatherer is stranded with a high fever, too weak to make the return trip alone. Escort the patient back to the guild hall for treatment.',
         parts: [bring('the sick gatherer', false, by(2 * travel))], fight: false,
     })),
     local('escort', ({ bring }) => ({
-        title: 'A guide for the farrier', client: 'the carters', why: 'their farrier is waiting in the Guild hall and needs a guide',
+        title: 'Escort the Farrier', client: 'the carters', why: 'Our horses need new shoes. Guide the farrier from the guild hall along the exposed road.',
         parts: [bring('the travelling farrier', true)], fight: false,
     })),
     local('capture', ({ bring, animal }) => ({
-        title: 'A living specimen', client: 'the field naturalist', why: 'the naturalist needs a live specimen for observation',
+        title: `Live Capture: ${animal.species.replace(/\b[a-z]/g, c => c.toUpperCase())}`, client: 'the field naturalist', why: 'I need a live specimen to study its behavior. Once you spot it, choose “Capture alive” for an Agility check. Bring it back alive to the guild hall.',
         parts: [bring(animal.species, false, null, animal)], scope: 0.7,
     })),
     local('drive', ({ at, animal, travel }) => ({
-        title: 'Keep them off the drying racks', client: 'the tanners', why: 'drive them away alive before the hides are laid out',
+        title: 'Protect the Drying Racks', client: 'the tanners', why: 'Animals are nesting by the racks. Drive them away without killing them so we can lay out the hides.',
         parts: [at('DRIVE', { animal, count: 1, window: { judge: 'at', end: travel + 120 } }, 'occupied')],
     })),
     local('open', ({ at, site }) => {
         const rocks = ['r', 'u'].includes(atlasPlaces.get(site.atlas)?.biome);
         return {
-            title: 'Clear the haul road', client: 'the hauliers', why: 'the carts cannot get past the blockage',
+            title: 'Clear the Haul Road', client: 'the hauliers', why: 'Our loaded carts cannot get through. Remove the obstruction so deliveries can resume.',
             parts: [at('DISABLE', { what: rocks ? 'the fallen rocks' : 'the jammed logs', stat: 'STR' }, 'feature')], fight: false,
         };
     }),
     local('interrupt', ({ at, travel }) => ({
-        title: 'Before the next convoy', client: 'the drovers', why: 'someone has signalled an unsafe detour',
+        title: 'Remove the False Signal', client: 'the drovers', why: 'A false signal points herds toward an unsafe detour. Disable it before the next convoy passes.',
         parts: [at('DISABLE', { what: 'the false signal', stat: 'INT', window: by(travel) }, 'feature')], fight: false,
     })),
     { id: 'supply', weight: 1, ranks, offers(w) {
@@ -115,7 +115,7 @@ export default [
         const goods = w.content.rules.items?.goods?.provisions ? { goods: 'provisions', counts: w.content.rules.items.goods.provisions.text } : {};
         return [w.offer([{ block: 'SUPPLY', keys: [`supply:${client}:ration`], client, what: 'rations', qty, ...goods }], {
             level: large ? 15 : 2, qtype: 'minor', scope: 0.3,
-            frame: { title: 'Provisions for the road', client, why: 'the next caravan is short of food' },
+            frame: { title: 'Supply the Caravan', client, why: 'Our next caravan is short of food. Supply the missing rations for the journey.' },
         })];
     } },
 ];

@@ -17,11 +17,11 @@ const payable = q => q.ready || partial(q);
 const price = q => q.turnIn?.pay ?? (partial(q) ? q.partial.pay : q.reward);
 
 function status(q) {
-    if (submitted(q)) return 'Abgerechnet';
-    if (posted(q)) return 'Aushang';
-    if (q.ready) return 'Abgabebereit';
-    if (partial(q)) return 'Teilstufe abgeben';
-    return q.status === 'offered' ? 'Angeboten' : 'Aktiv';
+    if (submitted(q)) return 'Paid';
+    if (posted(q)) return 'Notice';
+    if (q.ready) return 'Ready to turn in';
+    if (partial(q)) return 'Claim partial reward';
+    return q.status === 'offered' ? 'Offered' : 'Active';
 }
 
 // A shown notice is its own source. Neither an unshown board nor a map anchor
@@ -68,9 +68,9 @@ function ledger(s, chat) {
 function progress(s, q) {
     if (q.goals?.length) {
         const required = q.goals.filter((x) => !x.optional);
-        return required.filter((x) => x.done).length + '/' + required.length + ' Ziele';
+        return required.filter((x) => x.done).length + '/' + required.length + ' Objectives';
     }
-    if (q.ready) return 'Zur Gildenhalle';
+    if (q.ready) return 'To guild hall';
     if (q.goal && knownTerms(s, s.quests[q.id])) return q.goal.split(' · ')[0];
     return null;
 }
@@ -89,8 +89,8 @@ export function registration(api, id = null) {
     if (!clerk || !clerks.includes(clerk)) return null;
     const selection = { kind: 'guild.register', clerk, fee: feeOf(content) };
     const check = validateActionSelection({ id: 'preview', ...selection }, s, content);
-    const title = 'Namen an ' + knownHandle(s, content, clerk) + ' weitergeben und Gebühr zahlen.';
-    const action = routine(api, 'register', selection, 'Registrieren – ' + gold(selection.fee), title);
+    const title = 'Give your name to ' + knownHandle(s, content, clerk) + ' and pay the fee.';
+    const action = routine(api, 'register', selection, 'Register – ' + gold(selection.fee), title);
     return check.ok ? action : { ...action, disabled: true, title: check.reason, run: () => false };
 }
 
@@ -101,21 +101,21 @@ export function guildActions(api, q = active(api.state, api.content)[0]) {
         if (q.turnIn?.ok) {
             const sel = { kind: 'quest.turn_in', quest: q.id };
             const probe = validateActionSelection({ id: 'preview', ...sel }, s, content);
-            if (probe.ok) actions.push(routine(api, 'turn_in', sel, 'Abgeben', line(q.title, gold(probe.preview.net), probe.preview.xp + ' XP')));
+            if (probe.ok) actions.push(routine(api, 'turn_in', sel, 'Turn in', line(q.title, gold(probe.preview.net), probe.preview.xp + ' XP')));
         }
         const target = payable(q) ? q.hall : q.target;
         if (target && knownPlace(s, target)) {
             const title = placeName(s, target);
             const way = travelById(s, content, target);
-            if (way) actions.push({ kind: 'travel', label: payable(q) ? 'Zur Halle' : 'Zum Ziel',
+            if (way) actions.push({ kind: 'travel', label: payable(q) ? 'To hall' : 'To objective',
                 title:line(title,way.minutes!=null && way.minutes+' Min.'), disabled: !!api.blocked, run: () => !api.blocked && api.go(way.key) });
-            actions.push({ kind: 'atlas', label: 'Atlas', title: 'Im Atlas anzeigen · ' + title,
+            actions.push({ kind: 'atlas', label: 'Atlas', title: 'Show on map · ' + title,
                 disabled: false, run: () => api.open('atlas', target) });
         }
     }
     const register = registration(api);
     if (register) actions.push(register);
-    if (boardHere(s) && !notices(s).length) actions.push(routine(api, 'board', { kind: 'board.read' }, 'Brett lesen', 'Aushänge für heute lesen'));
+    if (boardHere(s) && !notices(s).length) actions.push(routine(api, 'board', { kind: 'board.read' }, 'Read board', 'Read today’s notices'));
     return actions;
 }
 
@@ -140,10 +140,10 @@ export function questPin(container, api) {
         if (payable(q)) pin.classList.add('g-ready');
         text.append(el('small', '', line(state, gold(price(q)))), el('strong', '', q.title));
         const xp = q.turnIn?.ok && validateActionSelection({ id: 'preview', kind: 'quest.turn_in', quest: q.id }, s, api.content).preview?.xp;
-        const note = q.turnIn?.ok ? line('Jetzt abgeben', Number.isSafeInteger(xp) && xp + ' XP') : progress(s, q);
-        if (note || list.length > 1) text.append(el('span', '', line(list.length > 1 && list.length + ' Aufträge', note)));
+        const note = q.turnIn?.ok ? line('Turn in now', Number.isSafeInteger(xp) && xp + ' XP') : progress(s, q);
+        if (note || list.length > 1) text.append(el('span', '', line(list.length > 1 && list.length + ' Quests', note)));
     } else {
-        text.append(el('small', '', 'Gildenbuch'), el('strong', '', 'Zum Gildenbrett'));
+        text.append(el('small', '', 'Guild ledger'), el('strong', '', 'Guild board'));
     }
     const shortcuts = guildActions(api, list[0] || null).filter(x => x.kind !== 'register' && (!q || x.kind !== 'board'));
     if (!shortcuts.length) return container.replaceChildren(pin);
@@ -160,13 +160,13 @@ function typed(api, selection, label) {
 
 function destinations(api, q, page) {
     const { state: s, content } = api;
-    const routes = [[q.hall, 'Zur Halle'], [q.target, 'Zum Ziel']];
+    const routes = [[q.hall, 'To hall'], [q.target, 'To objective']];
     for (const [id, label] of routes) {
         if (!id || !knownPlace(s, id)) continue;
         const row = el('div', 'g-way');
         const travel = id === q.target && payable(q) ? null : travelById(s, content, id);
-        row.append(el('span', '', line(id === s.scene?.at && 'Hier', placeName(s, id), travel?.minutes!=null && travel.minutes+' Min.')),
-            button('Im Atlas', () => api.open('atlas', id)));
+        row.append(el('span', '', line(id === s.scene?.at && 'Here', placeName(s, id), travel?.minutes!=null && travel.minutes+' Min.')),
+            button('Show on map', () => api.open('atlas', id)));
         if (travel) row.append(button(label, e => { if (e.detail <= 1) api.go(travel.key); }, 'g-go', api.blocked));
         page.append(row);
     }
@@ -174,13 +174,13 @@ function destinations(api, q, page) {
 
 function abandon(api, q) {
     const zone = el('div', 'g-abandon');
-    const ask = button('Aufgeben …', () => {
+    const ask = button('Abandon…', () => {
         const hint = q.abandon.guild
-            ? (q.abandon.desk ? 'Der Schein geht an die Gilde zurück.' : 'Den Schein behältst du bis zur Rückgabe in einer Halle.')
+            ? (q.abandon.desk ? 'The slip goes back to the guild.' : 'Keep the slip until you return it at a guild hall.')
             : '';
-        const no = button('Abbrechen', () => { zone.replaceChildren(ask); ask.focus(); });
-        const yes = button('Ja, aufgeben', typed(api, { kind: 'quest.abandon', quest: q.id }, 'Aufgeben: ' + q.title), 'g-danger');
-        zone.replaceChildren(el('span', '', 'Ohne Belohnung aufgeben? ' + hint), no, yes);
+        const no = button('Cancel', () => { zone.replaceChildren(ask); ask.focus(); });
+        const yes = button('Yes, abandon', typed(api, { kind: 'quest.abandon', quest: q.id }, 'Abandon ' + q.title), 'g-danger');
+        zone.replaceChildren(el('span', '', 'Abandon without reward? ' + hint), no, yes);
         no.focus();
     }, '', api.blocked);
     zone.append(ask);
@@ -191,17 +191,22 @@ function termLines(s, content, q, page) {
     const raw = s.quests[q.id];
     const safe = knownTerms(s, raw);
     const clearReason = raw.clear && !q.ready && q.readyText;
-    if (q.guild && (raw.task || raw.desired_end_state)) page.append(el('p', 'g-task', raw.task || raw.desired_end_state));
+    if (q.guild && (raw.task || (safe && raw.desired_end_state))) page.append(el('p', 'g-task', raw.task || raw.desired_end_state));
     if (q.goals?.length) {
         const list = el('ul', 'g-goals');
         for (const goal of q.goals) {
             const kind = goal.done ? 'g-good' : goal.impossible ? 'g-bad' : '';
-            const state = goal.done ? 'Erfüllt' : goal.impossible ? 'Unerfüllbar' : 'Offen';
+            const state = goal.done ? 'Complete' : goal.impossible ? 'Impossible' : 'Open';
             const row = el('li', kind);
             row.append(el('strong', '', state), el('span', '', goal.text));
             list.append(row);
         }
         page.append(list);
+    } else if (!safe && raw.objectives?.length) {
+        // The notice discloses a task even when its destination is not yet a known map pin.
+        for (const o of raw.objectives) {
+            if (o.block === 'DEFEAT') page.append(el('p', 'g-objective', `Defeat ${o.qty} ${o.what}`));
+        }
     } else if (safe) {
         const goal = posted(q) ? goalText(s, content, raw, { board: true, danger: true })
             .replace(/^ — /, '').trim().replace(/^\(\d+\) · /, '')
@@ -210,17 +215,17 @@ function termLines(s, content, q, page) {
     }
     if (q.partial) {
         const t = q.partial;
-        const rule = !t.reached ? 'Noch offen' : t.impossible ? 'Vollziel unerfüllbar. Bei Abgabe wird die Teilstufe abgerechnet.'
-            : 'Erreicht. Für die Teilabrechnung ausdrücklich im Gespräch darum bitten.';
-        page.append(el('p', 'g-highlight', line('Teilstufe', t.name, gold(t.pay), rule)));
+        const rule = !t.reached ? 'Pending' : t.impossible ? 'Full objective impossible. Turn in for a partial reward.'
+            : 'Reached. Ask in chat to claim the partial reward.';
+        page.append(el('p', 'g-highlight', line('Partial reward', t.name, gold(t.pay), rule)));
     }
     // Objective text comes from the disclosed contract. Internal readiness
     // reasons can name a different physical object or its whereabouts.
     if (q.readyText && safe && !q.goals && !raw.clear) {
         page.append(el('p', q.ready ? 'g-good' : 'g-note', q.readyText));
     }
-    if (posted(q) && raw.client) page.append(el('div', 'g-label', 'Auftraggeber'), el('p', '', raw.client));
-    if (raw.proof?.length && q.guild) page.append(el('div', 'g-label', 'Nachweis'), el('p', '', proofText(raw)));
+    if (posted(q) && raw.client) page.append(el('div', 'g-label', 'Client'), el('p', '', raw.client));
+    if (raw.proof?.length && q.guild) page.append(el('div', 'g-label', 'Proof'), el('p', '', proofText(raw)));
 }
 
 function contract(api, q, page) {
@@ -231,17 +236,17 @@ function contract(api, q, page) {
     const tag = submitted(q) || payable(q) ? 'complete' : 'charter';
     const branch = raw.source?.board;
     const place = posted(q) && knownPlace(s, branch) && placeName(s, branch);
-    const level = Number.isSafeInteger(raw.level) && q.guild && 'Stufe ' + raw.level;
+    const level = Number.isSafeInteger(raw.level) && q.guild && 'Level ' + raw.level;
     head.append(signet(tag), heading(q.title, line(status(q), q.rank, level, place)));
     const facts = el('div', 'g-facts');
     if (price(q) != null) facts.append(el('strong', '', gold(price(q))));
     if (Number.isSafeInteger(q.xp)) facts.append(el('strong', 'g-good', q.xp + ' XP'));
-    else if (!submitted(q) && q.guild && !q.turnIn?.ok) facts.append(el('span', '', 'XP bei Abrechnung'));
+    else if (!submitted(q) && q.guild && !q.turnIn?.ok) facts.append(el('span', '', 'XP on turn-in'));
     sheet.append(head, facts);
     const foot = el('div', 'g-actions');
     const actions = el('div', 'g-steps');
     if (submitted(q)) {
-        sheet.append(el('p', '', facts.childNodes.length ? 'Gebuchte Belohnung laut Gildenabrechnung.' : 'Keine Buchungsdetails in dieser Chronik.'));
+        sheet.append(el('p', '', facts.childNodes.length ? 'Reward paid by the guild.' : 'No payment details recorded.'));
     } else {
         termLines(s, content, q, sheet);
         destinations(api, q, sheet);
@@ -250,17 +255,17 @@ function contract(api, q, page) {
         if (posted(q) || q.turnIn) {
             const selection = { kind: posted(q) ? 'quest.accept' : 'quest.turn_in', quest: q.id };
             const probe = validateActionSelection({ id: 'preview', ...selection }, s, content);
-            const verb = posted(q) ? 'Annehmen' : 'Abgeben';
+            const verb = posted(q) ? 'Accept' : 'Turn in';
             if (!probe.ok) {
                 const why = q.turnIn?.reason || refusal(s, probe.reason);
                 foot.append(el('span', 'g-note', why));
                 if (probe.reason === 'not a Guild member' && paymentsModel(s, content).some(p => p.route === 'registration')) {
-                    actions.append(button('Zur Registrierung', () => api.open('trade', 'payments')));
+                    actions.append(button('Register', () => api.open('trade', 'payments')));
                 }
             } else if (Number.isSafeInteger(probe.preview?.net) && probe.preview.net !== price(q)) {
-                foot.append(el('span', 'g-note', 'Dein Anteil · ' + gold(probe.preview.net)));
+                foot.append(el('span', 'g-note', 'Your share · ' + gold(probe.preview.net)));
             }
-            if (Number.isSafeInteger(probe.preview?.xp)) facts.append(el('span', 'g-good', 'Bei Abgabe · ' + probe.preview.xp + ' XP für dich'));
+            if (Number.isSafeInteger(probe.preview?.xp)) facts.append(el('span', 'g-good', 'On turn-in · ' + probe.preview.xp + ' XP for you'));
             const label = posted(q) ? verb : line(verb, gold(price(q)));
             actions.append(button(label, typed(api, selection, verb + ': ' + q.title), 'g-primary', api.blocked || !probe.ok));
         }
@@ -272,12 +277,12 @@ function contract(api, q, page) {
 }
 
 function refusal(s, reason) {
-    if (s.encounter || s.pending_combat?.length) return 'Während eines Kampfes gesperrt.';
-    if (!boardHere(s)) return 'Den Auftrag am Gildenbrett vor Ort annehmen.';
-    if (reason === 'not a Guild member') return 'Vor der Annahme bei der Gilde registrieren.';
-    if (reason === 'rank too high') return 'Dein Gildenrang reicht dafür noch nicht.';
-    if (reason?.includes('already holds')) return 'Du hast bereits einen Auftrag mit demselben Ziel.';
-    if (reason?.includes('withdraws the notice')) return 'Das Ziel ist nicht mehr erreichbar. Die Gilde zieht den Aushang zurück.';
+    if (s.encounter || s.pending_combat?.length) return 'Locked during combat.';
+    if (!boardHere(s)) return 'Accept at the local guild board.';
+    if (reason === 'not a Guild member') return 'Register with the guild first.';
+    if (reason === 'rank too high') return 'Your guild rank is too low.';
+    if (reason?.includes('already holds')) return 'You already have a quest for this objective.';
+    if (reason?.includes('withdraws the notice')) return 'The guild withdrew this notice because the objective is no longer reachable.';
     return reason;
 }
 
@@ -285,9 +290,9 @@ function quests(root, api) {
     const { state: s, content, memory = {} } = api;
     const focus = memory.quest ?? api.focus;
     const tabs = [
-        ['Im Auftrag', active(s, content), 'Keine laufenden Aufträge', 'Gelesene Aushänge findest du unter „Brett“.'],
-        ['Brett', notices(s), 'Keine gelesenen Aushänge für heute', boardHere(s) ? 'Lies das Brett hier in der Halle.' : 'Lies das Gildenbrett in einer Gildenhalle.'],
-        ['Archiv', ledger(s, api.chat), 'Noch keine Abrechnung', 'Nach der Abgabe findest du hier deine Gildenaufträge mit gebuchten Belohnungen.'],
+        ['On assignment', active(s, content), 'No active quests', 'Find notices under Board.'],
+        ['Board', notices(s), 'No notices read today', boardHere(s) ? 'Read the board here in the hall.' : 'Visit a guild hall to read the board.'],
+        ['Archive', ledger(s, api.chat), 'No payments yet', 'Completed quests and rewards appear here after turn-in.'],
     ];
     const bar = el('div', 'g-toolbar');
     const notes = el('div', 'g-choices');
@@ -303,12 +308,12 @@ function quests(root, api) {
         notes.replaceChildren();
         const head = el('div', 'g-shelf');
         const rank = membership(s)?.rank;
-        head.append(el('span', 'g-label', line(rank ? 'Rang ' + rank : 'Ohne Gildenrang', 'Tag ' + today(s))));
+        head.append(el('span', 'g-label', line(rank ? 'Rank ' + rank : 'Unranked', 'Day ' + today(s))));
         const register = registration(api);
         if (register) {
             head.append(shortcut(register, 'g-primary'), el('span', 'g-note', register.title));
         }
-        if (boardHere(s)) head.append(button('Gildenbrett lesen', typed(api, { kind: 'board.read' }, 'Gildenbrett lesen'), 'g-go', api.blocked));
+        if (boardHere(s)) head.append(button('Read guild board', typed(api, { kind: 'board.read' }, 'Read guild board'), 'g-go', api.blocked));
         notes.append(head);
         if (!q) {
             page.replaceChildren(blank(title, hint));

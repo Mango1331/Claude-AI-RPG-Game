@@ -1,3 +1,4 @@
+import { englishPlate, mapLabel } from './labels.js';
 // Read-only join of the published sheets with the existing place/quest book.
 // Nothing here is an engine destination. Never write these ids into the fold.
 import { citySheets } from './city.js';
@@ -13,7 +14,7 @@ const maps = ['world', 'realm', ...towns, ...areas, 'ward'];
 
 // Static only. No chat, discoveries, flags or choices in the shared index.
 export function indexSheets(world, blocks) {
-    const all = citySheets([...world, ...blocks.flatMap(b => b.items)]);
+    const all = citySheets([...world, ...blocks.flatMap(b => b.items)].map(englishPlate));
     const db = Object.fromEntries(all.map(o => [o.id, o]));
     const paths = new Map(), children = {}, names = new Map();
     function chain(id) {
@@ -45,7 +46,7 @@ function escort(where, origin, resolve, index, seen) {
     if (!match) return null;
     const start = match[1] ? resolve(match[1]) : origin, end = resolve(match[2]);
     if (!start || !end || start === end) return null;
-    const road = unique(index.roads.filter(r => name(r.name) === name(match[3]) &&
+    const road = unique(index.roads.filter(r => (name(r.name) === name(match[3]) || name(mapLabel(r.name)) === name(match[3])) &&
         index.db[start]?.up === r.land && index.db[end]?.up === r.land));
     if (!road) return null;
     const a = road.stops.indexOf(index.db[start].n), b = road.stops.indexOf(index.db[end].n);
@@ -59,7 +60,7 @@ function escort(where, origin, resolve, index, seen) {
     if (!known) return null;
     const points = road.points.slice(lo,hi);
     return {land:road.land, points:a < b ? points : points.reverse(), target:end,
-        text:index.db[start].n + ' → ' + index.db[end].n + ' · ' + road.name};
+        text:index.db[start].n + ' → ' + index.db[end].n + ' · ' + mapLabel(road.name)};
 }
 
 import {knownRisk,navigationAddress} from '../../../v4/geography.js';
@@ -130,7 +131,7 @@ export function projectAtlas(state, content, index) {
         if (city) {
             const scope = index.db[parent].t === 'ward' ? parent : city;
             if (p.art === 'guild') match = unique(index.all.filter(o => o.t === 'service' &&
-                (o.sym === 'guild' || o.tag === 'Gilde') && fixed(o.id).includes(scope)));
+                (o.sym === 'guild' || o.tag === 'Guild') && fixed(o.id).includes(scope)));
             match ??= named(p, p.kind === 'district' ? ['ward'] : ['service'], scope);
         } else if (region || parent) {
             const under = areas.includes(index.db[parent]?.t) ? parent : region || parent;
@@ -153,7 +154,7 @@ export function projectAtlas(state, content, index) {
     for (const [id,address] of links) {
         if (db[address]?.t !== 'wild') continue;
         const risk=knownRisk(state.places[id],here===id);
-        if (risk) db[address]={...index.db[address],sub:`Gefahr ${risk} · ${index.db[address].sub}`};
+        if (risk) db[address]={...index.db[address],sub:`Danger ${risk} · ${index.db[address].sub}`};
     }
     let serial = 0;
     const loose = new Set();
@@ -169,11 +170,11 @@ export function projectAtlas(state, content, index) {
         // sheet. No synthetic town, district, coordinate or travel connection.
         if (!db[up] || ['realm','world'].includes(db[up].t)) return;
         const id = 'local-' + (++serial);
-        const note = p.reported ? 'Berichtet' : p.type;
-        const sym = ({'Schmiede':'forge','Gasthaus':'inn','Gildenhalle':'town','Markt':'store',
-            'Dungeon':'cave','Wildnis':'tree'})[p.type] || 'star';
+        const note = p.reported ? 'Reported' : p.type;
+        const sym = ({'Smithy':'forge','Inn':'inn','Guild hall':'town','Market':'store',
+            'Dungeon':'cave','Wilderness':'tree'})[p.type] || 'star';
         attach({id, n:p.name, t:'guest', up, sym, loose:true,
-            sub:[note, parent.n, 'Lage nicht kartiert'].join(' · ')});
+            sub:[note, parent.n, 'Unmapped'].join(' · ')});
         links.set(p.id,id);
         reverse.set(id,p.id);
         return id;
@@ -216,7 +217,7 @@ export function projectAtlas(state, content, index) {
             used.add(id);
             jobs.push({quest:q.id,place:place||reverse.get(id),n:q.title, type, symbol:route?'route':'quest', target:id, route, text:route?.text || db[id].sub || ''});
         }
-        if (q.hall) add(links.get(q.hall), 'Abgabe',null,q.hall);
+        if (q.hall) add(links.get(q.hall), 'Turn-in',null,q.hall);
         if (q.turnIn?.ok || q.hall) continue;
         for (const o of saved.objectives || []) {
             if (o.status && o.status !== 'open') continue;
@@ -230,10 +231,10 @@ export function projectAtlas(state, content, index) {
             const route = o.verb === 'ESCORT' && [o.where, ...notes].filter(Boolean)
                 .map(text => escort(text, town, resolve, index, seen))
                 .find(r => r && (!resolve(o.where) || resolve(o.where) === r.target));
-            if (route) add(route.target, 'Eskorte', route);
-            else if (!q.target) add(resolve(o.delivery?.place || o.where), o.verb === 'ESCORT' ? 'Eskorte' : 'Auftragsziel');
+            if (route) add(route.target, 'Escort', route);
+            else if (!q.target) add(resolve(o.delivery?.place || o.where), o.verb === 'ESCORT' ? 'Escort' : 'Quest objective');
         }
-        add(links.get(q.target), 'Auftragsziel',null,q.target);
+        add(links.get(q.target), 'Quest objective',null,q.target);
     }
     const current = links.get(here) || currentLand;
     const start=state.places[here];

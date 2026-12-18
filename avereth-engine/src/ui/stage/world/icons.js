@@ -29,8 +29,8 @@ const paths={
 export const iconPath=name=>paths[name]||paths.star;
 export function icon(name){return `<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPath(name)}"/></svg>`}
 export function emblem(o){
- const byType={realm:'pol',scene:'geo',wild:'tree',city:o.art==='Herrschaftssitz'?'crown':'town',village:'hut',ward:'ward',D:'cave',R:'ruin',F:'tree',H:'hunt'}
- const service={'Unterkunft':'inn','Gilde':'town','Markt':'store','Ankauf':'trade','Jagdbedarf':'hunt','Magie':'star','Bibliothek':'book','Verwaltung':'crown','Wache':'town','Hafen':'route','Alchemie':'flask','Ausrüstung':'store','Versorgung':'store','Heilung':'heal','Kult':'shrine','Lehre':'book','Schmiede':'forge'}
+ const byType={realm:'pol',scene:'geo',wild:'tree',city:o.art==='Seat of power'?'crown':'town',village:'hut',ward:'ward',D:'cave',R:'ruin',F:'tree',H:'hunt'}
+ const service={'Lodging':'inn','Guild':'town','Market':'store','Buying':'trade','Hunting supplies':'hunt','Magic':'star','Library':'book','Administration':'crown','Guard':'town','Harbor':'route','Alchemy':'flask','Equipment':'store','Supplies':'store','Healing':'heal','Worship':'shrine','Education':'book','Smithy':'forge'}
  const previous={guild:'town',vats:'trade',market:'store',chapel:'shrine',temple:'shrine',academy:'book',ward:'heal',palace:'crown',throne:'crown',keep:'town',root:'tree',farm:'hut',lodge:'hut',pit:'cave',cairn:'ruin'}
  return byType[o.t]||service[o.tag]||previous[o.sym]||o.sym
 }

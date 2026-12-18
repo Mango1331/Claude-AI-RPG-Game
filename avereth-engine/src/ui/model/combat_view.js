@@ -38,7 +38,9 @@ export function combatView(state,revision,content,{relativeTo='pc',menu=availabl
     const figures=[...ids].filter(seen).map(id=>{
         const c=enc?.combatants[id], cur=c?.current, pos=state.scene.positions[id];
         const member=state.party?.members?.[id]?.mode!=='left' && state.party?.members?.[id];
-        const role=id==='pc'?'pc':!c?(member?'companion':menu.targets.find(t=>t.id===id)?.hostile?'hostile':'spectator'):
+        const threat=state.scene.threats?.includes(id) || state.pending_combat?.some(p=>p.by===id) ||
+            (!enc && menu.targets.some(t=>t.id===id && t.hostile));
+        const role=id==='pc'?'pc':!c?(member?'companion':threat?'hostile':'spectator'):
             c.side==='hostile'?'hostile':enc.helpers?.[id]?'helper':member?'companion':c.side;
         const status=cur?.surrendered?'surrendered':cur?.defeated?'defeated':cur?.escaped?'escaped':
             cur?.peace?'agreed':enc?.helpers?.[id]?.stood_down?'withdrawn':c?'active':'present';
@@ -58,6 +60,13 @@ export function combatView(state,revision,content,{relativeTo='pc',menu=availabl
         origin,figures,party:knownParty(state,content),line:combatLine(state,label),menu});
 }
 
+// Position and eligibility belong to the simulation. Only the default drawing
+// omits spectators. The complete list remains available for direct targeting.
+export function combatCast(view,{list=false,selected,affected=[]}={}) {
+    if(list || (!view.encounter && !view.menu.tactical))return view.figures;
+    return view.figures.filter(f=>f.role!=='spectator' || f.id===selected || affected.includes(f.id));
+}
+
 const refuse=reason=>({status:'refused',reason});
 /** Match combat.js's current proficiency, mastery and passive modifiers. The
  * static skill definition alone only gives a rank-one price. */
@@ -74,12 +83,12 @@ export function combatSkillInfo(state,content,id) {
 }
 export function preview(state,revision,content,draft) {
     if(!draft || revision!==draft.base_revision || (state.encounter?.id??null)!==(draft.encounter??null) ||
-        draft.scene && draft.scene!==state.scene.at) return refuse('Die Welt hat sich geändert. Aktion erneut auswählen.');
+        draft.scene && draft.scene!==state.scene.at) return refuse('The world has changed. Select your action again.');
     const sel=draft.selection;
     if(!sel) return {status:'choose',options:clone(availableActions(state,content))};
     const steps=sel.kind==='phase'?sel.steps:[sel];
     if(!Array.isArray(steps) || steps.some(s=>!s || !visibleToPc(state,s.target) || !visibleToPc(state,s.move_target)))
-        return refuse('Kein bekanntes Ziel.');
+        return refuse('No known target.');
     const strike=steps.find(s=>s.kind==='attack');
     const skill=skillOf(content,(strike || sel).skill,state);
     const cast=action=>sel.kind==='phase'?{...sel,steps:steps.map(s=>s===strike?action:s)}:action;
@@ -92,7 +101,7 @@ export function preview(state,revision,content,draft) {
     if(strike && !strike.target) return {status:'choose',bands,options};
     const v=validateActionSelection(sel,state,content);
     if(!v.ok) {
-        if(/Richtung wählen|Choose which side/.test(v.reason)) return {status:'choose',reason:v.reason,directions:['left','right'],bands,options};
+        if(/Choose a direction|Choose which side/.test(v.reason)) return {status:'choose',reason:v.reason,directions:['left','right'],bands,options};
         return {...refuse(v.reason),bands,options};
     }
     const p=v.preview || {}, enc=state.encounter;

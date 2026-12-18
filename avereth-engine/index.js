@@ -1,5 +1,5 @@
 import { generationSource } from './src/v4/revisions.js';
-import { readNarratorFrames, streamReply } from './src/v4/narrator_stream.js';
+import { guardNarratorStream, readNarratorFrames, streamReply } from './src/v4/narrator_stream.js';
 import { actionStatusView } from './src/action_status.js';
 // SillyTavern binding for the Avereth Engine. All game logic lives in src/ (pure ES modules, tested in Node);
 // this file only wires SillyTavern events to src/v4/runtime.js (the one campaign protocol: Runtime V4, path C,
@@ -106,14 +106,14 @@ let llmPath = null; // Runtime V4: which call the last LLM request used ('custom
 let narrationStart = null; // Patch 8.2: {chatId, user, t}: when the engine block of a story turn was handed to SillyTavern
 let narratorRequest = null;
 let generationRequest = 0; // an older async interceptor must never publish into a newer request or chat
-let actionStatus = 'Bereit';
+let actionStatus = 'Ready';
 let actionComposer = null, stage = null;
 const modernHost = () => !!ctx().eventTypes?.MESSAGE_SENT && !!ctx().chatMetadata;
 function setActionStatus(text) {
     actionStatus=text;
     refreshActionStatus();
 }
-const streamNotice = 'Erzählung unvollständig – per Swipe oder Regenerate neu erzählen';
+const streamNotice = 'Incomplete narration. Swipe or regenerate to retry.';
 const streamOwners = new WeakMap();
 let NativeEventSourceStream;
 const incomplete = msg => rec(msg)?.extraction?.status === 'incomplete';
@@ -148,7 +148,7 @@ function providerKey() {
     return `${s.chat_completion_source || ctx().mainApi}:${endpoint}`;
 }
 const requestControl = createRequestControl({storage:globalThis.localStorage,locks:globalThis.navigator?.locks,
-    changed:(_key,s) => { if (s.leases.some(l=>l.status==='unknown')) setActionStatus('Remoteabschluss unbekannt – kein automatischer neuer Versuch'); },
+    changed:(_key,s) => { if (s.leases.some(l=>l.status==='unknown')) setActionStatus('Provider status unknown. Automatic retry disabled.'); },
 });
 let persistence;
 async function saveAtOrigin(c, current = () => true) {
@@ -168,16 +168,16 @@ function actionBlocked({slash=false}={}) {
     // §5.5 (review of .275): a campaign record that no longer folds whole refuses every action of the composer and the
     // hub with the host's reason, before anything is written into the input (the turn path would block it anyway)
     const c=ctx(),block=hasCampaign(c.chat)?foldBlock(projection.current(c.chat)):null;
-    return block?`Gesperrt: Nachricht ${block.index} lässt sich nicht mehr anwenden. Einen gültigen Stand laden oder die Nachrichten ab ${block.index} löschen.`:null;
+    return block?`Locked. Message ${block.index} can no longer be applied. Load a valid save or delete all messages starting at ${block.index} .`:null;
 }
 async function resumeActionCompletion() {
     if(requestControl.blocked(providerKey())) {
-        if(!globalThis.confirm('Der vorige Remoteabschluss ist unbekannt. Prüfe die Providerbelegung. Ein einziger neuer Versuch kann eine noch laufende Anfrage überlappen. Trotzdem freigeben?'))return;
-        if(!await requestControl.allowOne(providerKey()))throw new Error('Kein weiterer Wiederholungsversuch freigegeben');
+        if(!globalThis.confirm('The last request may still be running. Check the provider before retrying. Allow one retry despite possible overlap?'))return;
+        if(!await requestControl.allowOne(providerKey()))throw new Error('No further retries allowed');
     }
     const c=ctx();
     // Arch-Paket 4 (§13.7.4): the button says "Erneut übernehmen" only for an incomplete world takeover and nothing else open
-    const reread=actionView().retryLabel==='Erneut übernehmen';
+    const reread=actionView().retryLabel==='Apply again';
     // Retry only the exact save / extraction. Never replay the user mechanics to repair persistence.
     await saveAtOrigin(c);persistenceBlocked=null;
     const open=worldOpen();
@@ -191,7 +191,7 @@ async function resumeActionCompletion() {
             await saveAtOrigin(c);await startWorld(id);
         }
     }
-    setActionStatus(worldOpen()?'Weltabgleich weiterhin offen':'Gespeichert');
+    setActionStatus(worldOpen()?'World update still pending':'Saved');
 }
 
 function hostChatKey(c) { return JSON.stringify([c.characters?.[c.characterId]?.avatar || '',c.getCurrentChatId()]); }
@@ -291,7 +291,7 @@ async function v4Llm({ messages, temperature = 0.1, maxTokens = 2500, signal = n
         if (signal?.aborted) ctl.abort();
         else signal?.addEventListener('abort', abortWithWorld, { once: true });
         const timer = setTimeout(() => {
-            if (modernHost()) setActionStatus('Provider antwortet noch – Belegung bleibt reserviert');
+            if (modernHost()) setActionStatus('Waiting for the provider. Request slot reserved');
             else { timedOut = true; ctl.abort(); }
         }, LLM_TIMEOUT_MS);
         try {
@@ -386,7 +386,7 @@ const worldJobs = createWorldJobs({
     onError: (err) => console.error('[Avereth] world extraction failed', err),
 });
 function startWorld(id) {
-    setActionStatus('Weltabgleich läuft');
+    setActionStatus('Updating world');
     return worldJobs.start(id);
 }
 
@@ -408,7 +408,7 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
                 abort(true); setActionStatus(streamNotice); return;
             }
             if(bindingError || requestControl.blocked(providerKey())) {
-                abort(true);setActionStatus(bindingError || 'Remoteabschluss unbekannt');return;
+                abort(true);setActionStatus(bindingError || 'Provider status unknown');return;
             }
         }
         // B1 review (.131): the version guard reads the stored start record before anything may start a campaign, so a
@@ -457,7 +457,7 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
             if (persistenceBlocked === blocked) persistenceBlocked = null;
         }
         if(!type || type==='normal')stage?.start(c.chat,lastPlayerIndex(c.chat));
-        setActionStatus('Aktion wird aufgelöst');
+        setActionStatus('Resolving action');
         const r = await prepareGenerationAsync(c.chat, content, { type, settings: engineSettings(), llm: v4Llm, waited, isCurrent });
         // ST's abort callback is local to this interceptor invocation, not the shared generation AbortController.
         if (!isCurrent()) { abort(true); return; }
@@ -510,18 +510,23 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
             document.querySelector(`#chat .mes[mesid="${r.index}"]`)?.setAttribute('is_system', 'true');
             if (showOutfit(c.chat[r.index], content)) rerender(c, r.index);
             if(!type || type==='normal')stage?.book(c.chat,r.index);
-            // Kampfregie: the commentary is asked while the stage plays the round (the composer waits for it, at most
-            // COMMENT_TIMEOUT_MS); its failure leaves the receipt alone (runtime.js commentRound)
-            let said = null;
-            if (r.comment) {
-                // the round is booked: on disk before the commentary is asked (a chat left meanwhile keeps its round)
-                await saveAtOrigin(c, isCurrent);
-                setActionStatus('Kampfkommentar');
-                said = await commentRound(c.chat, r.index, content, v4Llm, { isCurrent }).catch((err) => { console.warn('[Avereth] commentary failed', err); return null; });
-                if (!isCurrent()) return;
-            }
-            postPanel(r.panels.join('\n\n'),r.hud,said?.text || null);
+            const text = r.panels.join('\n\n');
+            const panel = postPanel(text, r.hud);
+            const index = c.chat.length - 1, original = panel.mes, input = c.chat[r.index];
+            const current = () => isCurrent() && c.chat.length === index + 1 && c.chat[index] === panel &&
+                c.chat[r.index] === input && !input.avereth_inactive && panel.mes === original && !panel.extra.avereth_comment;
             await saveAtOrigin(c);
+            // The saved receipt is final. Colour may decorate only that exact, still current panel.
+            if (r.comment && current()) {
+                void commentRound(c.chat, r.index, content, v4Llm, { isCurrent: current }).then(async said => {
+                    if (!said?.text || !current()) return;
+                    panel.mes = '*' + said.text.replace(/\*/g, '') + '*\n\n' + commentedPanel(original);
+                    panel.extra.avereth_comment = true;
+                    if (r.hud) showPanel(panel, '', r.hud, { playerFacing: true });
+                    rerender(c, index);
+                    await saveAtOrigin(c);
+                }).catch(err => console.warn('[Avereth] commentary failed', err));
+            }
             // UI masterplan §5.5: a system action redraws the composer and the status too (the projection sees the panel)
             renderDebug();
             scheduleBackground(false);
@@ -529,7 +534,7 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
         }
         lastContext = r.context;
         setPrompt(r.context.text);
-        setActionStatus('Erzählung läuft');
+        setActionStatus('Narrating');
         const user = lastPlayerIndex(c.chat);
         if(!type || type==='normal')stage?.book(c.chat,user,true);
         narrationStart = { chatId: hostChatKey(c), user, source: type === 'continue' ? null : generationSource(c.chat, user), t: Date.now(), inputHash: hash32(c.chat[lastPlayerIndex(c.chat)]?.mes || ''), context: r.context.diagnostics, epoch: generationRequest, chat: c.chat };
@@ -581,7 +586,7 @@ persistence = createChatPersistence({request:hostFetch,headers:()=>ctx().getRequ
         try {if(key!==originKey(chatOrigin(ctx())))return;}catch{return;}
         if(status==='saved')persistenceBlocked=null;
         if(status==='error' && !/Stale|Older native/.test(error?.message || ''))blockPersistence(ctx(),ctx().chat.length-1);
-        setActionStatus(status==='saving'?'Speichern':status==='saved'?'Gespeichert':`Speichern offen: ${error?.message || ''}`);
+        setActionStatus(status==='saving'?'Save':status==='saved'?'Saved':`Save pending ${error?.message || ''}`);
     },
 });
 globalThis.fetch = async function (url, options) {
@@ -610,9 +615,10 @@ globalThis.fetch = async function (url, options) {
                 characterId: c.characterId, epoch: generationRequest, index: userIndex, user, input: user.mes, inputId: input?.id, revision: input?.revision });
             inspectStream = copy => readNarratorFrames(copy.body.pipeThrough(new NativeEventSourceStream()), finish);
         }
-        return requestControl.fetchRequest(providerKey(),()=>hostFetch(url,options),{signal:options.signal,stream:!!body.stream, inspectStream,
+        const response = requestControl.fetchRequest(providerKey(),()=>hostFetch(url,options),{signal:options.signal,stream:!!body.stream, inspectStream,
             meta:{phase:options.averethPhase || ((body.messages || []).some(m=>String(m.content).includes('[AVERETH ENGINE'))?'narrator':'host_other'),
                 origin_chat:hostChatKey(c),input_id:input?.id || (user ? `user:${userIndex}:${hash32(user.mes || '')}` : null),revision:input?.revision ?? null,generation_epoch:generationRequest}});
+        return inspectStream ? response.then(guardNarratorStream) : response;
     };
     const job = narratorRequest;
     if (!job || !String(url).endsWith('/api/backends/chat-completions/generate') || options?.body !== job.body)
@@ -685,7 +691,7 @@ async function onMessageReceived(messageId, type) {
             if (type !== 'first_message' || chat.length !== 1 || chat[0] !== msg ||
                 chat !== ctx().chat || chatId !== hostChatKey(ctx()) || !hasCampaign(chat)) throw error;
             blockPersistence(c, 0);
-            setActionStatus('Speichern offen – Kampagnenstart prüfen');
+            setActionStatus('Save pending. Check campaign start');
             renderDebug();
             console.warn('[Avereth] greeting save pending', error);
             return;
@@ -838,10 +844,10 @@ function mountSettings() {
     <div class="inline-drawer-content">
       <label class="avereth-row"><input type="checkbox" id="avereth_enabled"> Engine active</label>
       ${secureContextNote()}
-      <label class="avereth-row" title="Kampfregie: how a HUD round of a fight without own words appears. The engine books every round alike; only its telling differs. Adaptiv: a moment with people in it (who can be talked to, a known face, a companion, a boss, someone leaving or turning, the end of a fight against minds) is narrated; another turning point gets a short commentary that binds nothing; a round without one stays on the stage with its receipt. Erzählt: every round is narrated (narrator and extraction). Mechanisch: every such round stays on the stage with its receipt, the end of the fight too. Always narrated: own words (typed text, HUD + own text, the box Runde erzählen), Alaric's death and a development. Without the stage (the classic view) every round is narrated, except in Mechanisch.">Kampfregie <select id="avereth_combatnarration">
-        <option value="adaptive">Adaptiv (Personen erzählt, Wendepunkte kommentiert, sonst Bühne)</option>
-        <option value="narrated">Erzählt (jede Runde)</option>
-        <option value="mechanical">Mechanisch (nur Bühne und Quittung)</option>
+      <label class="avereth-row" title="Combat narration for HUD actions. Adaptive reserves full narration for story events and significant opponents. Routine rounds resolve locally. Optional commentary can follow. Narrated tells every round. Mechanical shows the stage and a summary. Custom text, negotiations, death and character development still get narration. Without the stage, only Mechanical skips routine narration.">Combat narration <select id="avereth_combatnarration">
+        <option value="adaptive">Adaptive (story moments and highlights)</option>
+        <option value="narrated">Narrated (every round)</option>
+        <option value="mechanical">Mechanical (stage and summary)</option>
       </select></label>
       <label class="avereth-row" title=".281 F5b: the planner's and the extractor's catalogs show their directories in tiers: what the turn refers to or needs, and the known names of the message and the last reply, always in full; places, objects, contracts and people beyond the starting caps short or by name (every id stays valid); the gear market in full only in a trade. Off: the full directories of .280."><input type="checkbox" id="avereth_catalogcaps"> Directory caps (planner/extractor)</label>
       <label class="avereth-row" title=".281 B 2F/2C: at most one optional engine hint per turn for the narrator (world evidence of a PULSE window, an open matter he knows of, a person he knows who may come by; later the people present), never offered twice unchanged, and a soft line with the last two actual incidents. Off: no optional occasion lines; the PULSE window itself, its booked event and cue, presence and every booking stay the same."><input type="checkbox" id="avereth_hintslot"> Hint slot (optional occasion lines)</label>
@@ -863,19 +869,19 @@ function mountSettings() {
         <option value="open">Open</option>
         <option value="off">Off</option>
       </select></label>
-      <label class="avereth-row" title="Die letzten 20 Antworten behalten ihre Anzeige. Ältere Anzeigen werden beim Lesen rekonstruiert."><input type="checkbox" id="avereth_compact_history"> Ältere Kampagnenanzeigen kompakt speichern</label>
-      <label class="avereth-row" title="E4: a short card under the last answers: what changed (place, time, resources, items, quests); display only"><input type="checkbox" id="avereth_turncards"> Zugkarte „Was hat sich geändert?“</label>
-      <label class="avereth-row" title=".277 (decision E4): the old character and party HUD in every answer; hidden by default (the status bar, the tabs and the World panel show the same and more); nothing stored changes"><input type="checkbox" id="avereth_legacyhud"> Altes Charakter- und Party-HUD in den Antworten zeigen</label>
-      <label class="avereth-row" title="E5: a background image from your own SillyTavern backgrounds folder by place and time of day; a chat background you locked in SillyTavern always wins"><input type="checkbox" id="avereth_scenebg"> Automatische Hintergrundbilder</label>
-      <div class="avereth-row avereth-bgmap-head"><span>Eigene Bilder je Ort</span> <div class="menu_button" id="avereth_bg_here" title="the current place of this chat; generated places are stored for this campaign only">Bild für diesen Ort</div></div>
+      <label class="avereth-row" title="Keep the last 20 replies ready to display. Older views are rebuilt as you read."><input type="checkbox" id="avereth_compact_history"> Compact older campaign displays</label>
+      <label class="avereth-row" title="E4: a short card under the last answers: what changed (place, time, resources, items, quests); display only"><input type="checkbox" id="avereth_turncards"> Show turn summary</label>
+      <label class="avereth-row" title=".277 (decision E4): the old character and party HUD in every answer; hidden by default (the status bar, the tabs and the World panel show the same and more); nothing stored changes"><input type="checkbox" id="avereth_legacyhud"> Show classic character and party HUD in replies</label>
+      <label class="avereth-row" title="E5: a background image from your own SillyTavern backgrounds folder by place and time of day; a chat background you locked in SillyTavern always wins"><input type="checkbox" id="avereth_scenebg"> Automatic backgrounds</label>
+      <div class="avereth-row avereth-bgmap-head"><span>Custom location images</span> <div class="menu_button" id="avereth_bg_here" title="the current place of this chat; generated places are stored for this campaign only">Image for this location</div></div>
       <div id="avereth_bgmap" class="avereth-bgmap"></div>
-      <div class="avereth-row avereth-atmo-head"><b>Atmosphäre (Musik und Umgebung)</b></div>
-      <label class="avereth-row" title="Fachplan IMM: Musik und Umgebungsgeräusche aus deinen eigenen Dateien in SillyTavern (data/&lt;Benutzer&gt;/assets/bgm und assets/ambient), nach Ort, Tageszeit und Kampf. Gilt für dieses Gerät; nichts davon gelangt in Chat, Spielstand oder Prompt."><input type="checkbox" id="avereth_atmo_on"> Musik und Umgebungsgeräusche</label>
-      <label class="avereth-row" title="die kompakte Leiste unter der Statusleiste: Lautstärke, Stumm, Sperre und Titelwechsel je Kanal"><input type="checkbox" id="avereth_atmo_bar"> Audioleiste anzeigen</label>
-      <div class="avereth-row"><div class="menu_button" id="avereth_media_check" title="vergleicht die von SillyTavern gelisteten Bilder, Musik- und Umgebungsdateien mit dem Medienkatalog">Mediendateien prüfen</div><div class="menu_button" id="avereth_atmo_reset" title="hebt Sperren und Handwahl beider Kanäle auf und versucht übersprungene Dateien erneut">Sperren und Auswahl zurücksetzen</div></div>
+      <div class="avereth-row avereth-atmo-head"><b>Atmosphere (music and ambience)</b></div>
+      <label class="avereth-row" title="Play your SillyTavern music and ambient files based on location, time and combat. These settings stay on this device."><input type="checkbox" id="avereth_atmo_on"> Music and ambience</label>
+      <label class="avereth-row" title="Volume, mute, lock and skip controls for each channel"><input type="checkbox" id="avereth_atmo_bar"> Show audio bar</label>
+      <div class="avereth-row"><div class="menu_button" id="avereth_media_check" title="Compare your SillyTavern backgrounds and audio files with the media catalog">Check media files</div><div class="menu_button" id="avereth_atmo_reset" title="Clear locks and manual selections on both channels and retry skipped files">Reset locks and selections</div></div>
       <div class="avereth-status avereth-media-report" id="avereth_media_report"></div>
       <div class="avereth-status" id="avereth_dynamic_audio"></div>
-      <label class="avereth-row" title="Nur für persönliche Tests (User30 .289): jede ab jetzt neu gestartete Kampagne erhält alle regulären XP (Kampf und Aufträge) mal diesem Faktor und behält ihn. Laufende Kampagnen ändern sich nicht. Levelschwellen, Gegner, Gold und Beute bleiben gleich. 1 = normal.">Test: XP-Multiplikator neuer Kampagnen <input type="number" id="avereth_xp_multiplier" min="0.1" max="10" step="0.1"></label>
+      <label class="avereth-row" title="Applies to combat and quest XP in new campaigns only. Set to 1 for normal XP. Level thresholds, enemies, gold and loot stay the same.">Test XP multiplier for new campaigns <input type="number" id="avereth_xp_multiplier" min="0.1" max="10" step="0.1"></label>
       <label class="avereth-row"><input type="checkbox" id="avereth_debug_toggle"> Show last engine block</label>
       <div class="avereth-status" id="avereth_status"></div>
       <textarea id="avereth_debug" readonly></textarea>
@@ -939,11 +945,11 @@ function showDynamicAudio() {
     const el = document.getElementById('avereth_dynamic_audio');
     if (!el) return;
     const d = dynamicAudio();
-    el.textContent = !d.installed ? 'Dynamic Audio: nicht installiert.' : d.active ? 'Dynamic Audio ist installiert und aktiv: die Avereth-Atmosphäre pausiert, solange es läuft (im Erweiterungsmenü abschaltbar).' : `Dynamic Audio: installiert, ${d.disabled ? 'deaktiviert' : 'aus'}.`;
+    el.textContent = !d.installed ? 'Dynamic Audio is not installed.' : d.active ? 'Avereth audio pauses while Dynamic Audio is active. You can turn it off in Extensions.' : `Dynamic Audio installed, ${d.disabled ? 'disabled' : 'off'}.`;
 }
 async function checkMediaFiles() {
     const box = document.getElementById('avereth_media_report');
-    if (box) box.textContent = 'Prüfe …';
+    if (box) box.textContent = 'Checking…';
     const c = ctx();
     const [pics, audio] = await Promise.all([backgroundFiles(c.getRequestHeaders(), { refresh: true }), refreshAudioFiles()]);
     const report = mediaReport({ backgrounds: [...pics], music: audio.music, ambient: audio.ambient });
@@ -973,17 +979,17 @@ async function drawBackgroundMap() {
         for (const f of [...new Set([file, ...files])]) pick.add(new Option(f, f));
         pick.value = file;
         pick.onchange = () => { editBackgroundMap((m) => { m[key] = pick.value; }); scheduleBackground(); };
-        const del = document.createElement('div'); del.className = 'menu_button'; del.textContent = 'Entfernen';
+        const del = document.createElement('div'); del.className = 'menu_button'; del.textContent = 'Remove';
         del.onclick = () => { editBackgroundMap((m) => { delete m[key]; }); drawBackgroundMap(); scheduleBackground(); };
         row.append(label, pick, del); box.append(row);
     }
-    if (!Object.keys(map).length) { const none = document.createElement('div'); none.className = 'avereth-row'; none.textContent = 'Keine eigenen Zuordnungen. Bilder liegen im SillyTavern-Hintergrundordner (z. B. avereth_city.jpg).'; box.append(none); }
+    if (!Object.keys(map).length) { const none = document.createElement('div'); none.className = 'avereth-row'; none.textContent = 'No custom images. Place images such as avereth_city.jpg in the SillyTavern backgrounds folder.'; box.append(none); }
 }
 async function addBackgroundHere() {
     const c = ctx(), s = projection.current(c.chat).state, at = s?.scene?.at;
-    if (!at || !content) { toastr.info('Kein Ort in diesem Chat.'); return; }
+    if (!at || !content) { toastr.info('No location in this chat.'); return; }
     const files = [...await backgroundFiles(c.getRequestHeaders(), { refresh: true })].sort();
-    if (!files.length) { toastr.info('Im SillyTavern-Hintergrundordner liegen keine Bilder.'); return; }
+    if (!files.length) { toastr.info('No images in the SillyTavern backgrounds folder.'); return; }
     const key = placeKey(s, content, at, campaignSeed(c.chat));
     // the row starts with the picture shown now (else one of his Avereth pictures); he picks the one he wants in it
     const now = sceneBackgroundState().shown?.file;
@@ -1108,7 +1114,7 @@ function runBackground(chatChanged) {
         narratorRequest = { body: JSON.stringify(data), chat: a.chat, chatId: hostChatKey(a), epoch: generationRequest,
             u, user, input: user.mes, record, length: a.chat.length };
     });
-    c.eventSource.on(ev.GENERATION_STOPPED, () => { stage?.reset(); bindStreamReply(); generationRequest++; actionComposer?.invalidate('Generierung gestoppt; keine neue Aktion gebucht'); worldJobs.invalidate(); narratorRecovery.invalidate(); narrationStart = null; });
+    c.eventSource.on(ev.GENERATION_STOPPED, () => { stage?.reset(); bindStreamReply(); generationRequest++; actionComposer?.invalidate('Generation stopped. No new action taken.'); worldJobs.invalidate(); narratorRecovery.invalidate(); narrationStart = null; });
     c.eventSource.on(ev.MESSAGE_EDITED, onMessageEdited);
     // state is always re-folded from the chat, so these events only refresh the status line; the interceptor sets
     // the engine block before every generation (normal, swipe, regenerate, continue)
@@ -1118,7 +1124,7 @@ function runBackground(chatChanged) {
         sceneHistory.reset();
         if (settings().enabled && content && playable(ctx().chat)) refreshRevisionDisplay(ctx().chat);
         restoreVisible();
-        actionStatus='Bereit'; // transient phase labels belong to the chat being left, not its successor
+        actionStatus='Ready'; // transient phase labels belong to the chat being left, not its successor
         generationRequest++;
         narrationStart = null;
         narratorRecovery.invalidate();
@@ -1178,15 +1184,15 @@ function runBackground(chatChanged) {
         stage=installStage({context:ctx,
             planning:()=>!!worldJobs.currentJob() && !requestControl.blocked(providerKey()),
             phase:generating=>{
-                if(worldJobs.currentJob())return 'Weltabgleich läuft';
+                if(worldJobs.currentJob())return 'Updating world';
                 if(!generating){
                     const c=ctx(),processor=c.streamingProcessor,owner=streamOwners.get(processor);
                     return processor?.isFinished && !processor.isStopped && !processor.abortController.signal.aborted &&
-                        owner && !owner.handled && streamReply(owner,c,generationRequest) ? 'Erzählung wird übernommen' : null;
+                        owner && !owner.handled && streamReply(owner,c,generationRequest) ? 'Applying narration' : null;
                 }
-                if(worldOpen())return 'Weltabgleich steht aus';
-                if(narrationStart)return 'Erzählung läuft';
-                return actionStatus==='Aktion wird aufgelöst'?actionStatus:'Zug wird vorbereitet';
+                if(worldOpen())return 'World update pending';
+                if(narrationStart)return 'Narrating';
+                return actionStatus==='Resolving action'?actionStatus:'Preparing turn';
             },
             profile:()=>hash32(JSON.stringify([hostChatKey(ctx()),campaignSeed(ctx().chat)])).toString(36),composer:actionComposer,projection,content:()=>content,record:rec,
             enabled:()=>settings().enabled && hasCampaign(ctx().chat) && !campaignSupport(ctx().chat)});

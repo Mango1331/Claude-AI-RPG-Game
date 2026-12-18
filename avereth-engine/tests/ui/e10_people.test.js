@@ -84,9 +84,9 @@ test('E10: the jumps are the existing actions: trade with a trade partner, invit
     const s = foldChat(SC.s07_kampf.chat, 25).state;
     // .277 (User21 UI-03): a draft is marked ✎ and says that nothing is sent; the legend explains ✎ and "…"
     const present = presentHtml(presentModel(s, content), peopleModel(s, content));
-    assert.match(present, /✎ Ansprechen/);
-    assert.match(present, /title="Entwurf: füllt nur dein Eingabefeld, nichts wird gesendet"/);
-    assert.match(present, /✎ Entwurf: füllt nur das Eingabefeld und sendet nichts/);
+    assert.match(present, /✎ Talk/);
+    assert.match(present, /title="Draft only. Nothing sent."/);
+    assert.match(present, /✎ fills the chat box/);
 });
 
 test('E10: "Ansprechen" is his own words with the one person named; text he typed stays first', () => {

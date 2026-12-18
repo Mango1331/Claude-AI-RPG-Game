@@ -68,3 +68,10 @@ test('Four companions may travel together without rendering concealed or waiting
     assert.equal(companions(api).length,4);
     assert.ok(!companions(api).some(f=>f.id==='npc.c'));
 });
+
+test('U36 · Slate Crow uses a winged silhouette from a visible name',async()=>{
+    const {rig}=await import('../../src/ui/stage/rig.js');
+    assert.match(rig({kind:'monster',label:'Slate Crow A'}),/data-rig="crow".*data-joint="shell"/s);
+    const {intention}=await import('../../src/ui/stage/living.js');
+    assert.equal(intention({is_user:true,mes:'I look around for a slate crow.'}),'trail');
+});

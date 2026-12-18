@@ -59,7 +59,7 @@ export function signet(kind = 'charter') {
 
 export function wallet(api) {
     const value = api.state.entities?.pc?.sheet?.gold;
-    return el('span', 'g-wallet', Number.isSafeInteger(value) ? 'Beutel · ' + gold(value) : 'Beutel');
+    return el('span', 'g-wallet', Number.isSafeInteger(value) ? 'Pouch · ' + gold(value) : 'Pouch');
 }
 
 export function blank(title, hint) {

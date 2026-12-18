@@ -11,7 +11,7 @@ import { placeName, placeTrail } from '../../v4/domain.js';
 import { membersOf } from '../../party.js';
 import { knownHandle, visibleHere } from './visibility.js';
 
-const PART = { day: 'Tag', evening: 'Abend', night: 'Nacht' };
+const PART = { day: 'Day', evening: 'Evening', night: 'Night' };
 
 export function statusModel(s, content) {
     const pc = s?.entities?.pc, sh = pc?.sheet;
@@ -35,7 +35,7 @@ export function statusModel(s, content) {
         }];
     });
     return {
-        name: pc.name || 'Alaric', level: sh.level, cls: sh.class ? className(sh, content) : 'ohne Klasse', power: dv.rank, guild: guildRankOf(s),
+        name: pc.name || 'Alaric', level: sh.level, cls: sh.class ? className(sh, content) : 'No class', power: dv.rank, guild: guildRankOf(s),
         hp: { v: sh.hp, max: dv.maxHp }, mp: { v: sh.mp, max: dv.maxMp }, sta: { v: sh.sta, max: dv.maxSta }, xp: { v: sh.xp, max: sh.level * per },
         coin: formatGold(sh.gold), gold: sh.gold,
         // User29 P28: the readable chain (Umland or town · place); the town is part of it, not a second label

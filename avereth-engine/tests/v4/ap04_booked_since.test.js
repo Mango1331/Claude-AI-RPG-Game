@@ -7,7 +7,7 @@ import { registered, listed, content, act, answer } from './chain_lib.js';
 import { turnBlock, bookedSince, lastReplyIndex } from '../../src/host.js';
 
 const block = (g) => turnBlock(g.chat, g.chat.length - 1, content, {}).context.text;
-const BOOKED = /BOOKED SINCE THE LAST REPLY \(his own steps the engine has already booked before this input[^)]*\): (.*)/;
+const BOOKED = /BOOKED SINCE THE LAST REPLY \(completed before this input and already shown.*Do not retell them or add intervening actions[^)]*\): (.*)/;
 
 test('AP-04 steps booked without a reply reach the next narrator request; refused ones and told ones do not', async () => {
     const { g } = await registered();

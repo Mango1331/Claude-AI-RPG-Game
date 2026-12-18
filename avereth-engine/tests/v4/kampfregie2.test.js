@@ -38,7 +38,7 @@ function hudRound(chat, skill = 'mage.arcane_wave') {
     const target = availableActions(s, content).targets.find((t) => t.hostile).id;
     const selection = { id: `h${chat.length}`, kind: 'attack', skill, target, approach: true };
     const mes = naturalText(selection, s, content);
-    chat.push({ is_user: true, mes, extra: { avereth_action_input: { v: 1, id: `i${chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(chat), text: mes, label: 'Angriff', generated: true } } });
+    chat.push({ is_user: true, mes, extra: { avereth_action_input: { v: 1, id: `i${chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(chat), text: mes, label: 'Attack', generated: true } } });
     return chat.length - 1;
 }
 const settle = (chat, result) => {
@@ -282,14 +282,14 @@ test('Kampfregie 2: the local receipt is compact with the stage and complete in 
     const chat = structuredClone(scenarios.s09_party.chat.slice(0, 31));
     const panels = (await partyFight(chat)).map((r) => r.panels[0]);
     assert.ok(panels.every((p) => p.split('\n').length <= 10), panels.join('\n---\n'));
-    assert.ok(panels.every((p) => p.endsWith('Every step: the stage, Zugbilanz.')));
+    assert.ok(panels.every((p) => p.endsWith('See the turn summary for each action.')));
     assert.match(panels.at(-1), /\nCOMBAT END — .*\nLOOT: F-Rank Gnasher Lizard Scale ×11, F-Rank Gnasher Lizard Tooth ×9\n/);
     assert.match(panels.at(-1), /\nLEVEL UP → Level 2 \(\+5 free Stat Points\) · spend them with #assign/);
     const classic = structuredClone(scenarios.s09_party.chat.slice(0, 31));
     const full = (await partyFight(classic, 'mechanical', { combatStage: false })).map((r) => r.panels[0]);
     assert.match(full[0], /\nInitiative: .*\n— Round 1 —\n/, 'every step without the stage');
     assert.ok(full[0].split('\n').length > 20);
-    assert.doesNotMatch(full[0], /Zugbilanz/);
+    assert.doesNotMatch(full[0], /Turn summary/);
 });
 
 // .303 (GPT correction to Fachplan 12 §5.4): no placeholder for later gear effects or a foe's tactic. The research's

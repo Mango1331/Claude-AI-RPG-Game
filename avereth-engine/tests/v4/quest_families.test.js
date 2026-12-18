@@ -65,9 +65,11 @@ test('the first board: engine notices only, no model call; its binding rules hol
     }
     const startFight = first.filter((q) => q.source.start);
     assert.equal(startFight.length, 1, 'one manageable fight on his first board');
+    assert.match(startFight[0].title, /Hunt at /);
+    assert.ok(startFight[0].task.includes(startFight[0].objectives[0].what));
     // MECH-01: state the count rule before acceptance, on a real engine notice.
     const terms = goalText(start.g.state(), content, startFight[0], { board: true, danger: true });
-    assert.match(terms, /DEFEAT 1 .*counts: grown .* kind, level 1\+, killed in his fights anywhere in Alderwatch countryside/);
+    assert.match(terms, /DEFEAT 1 .*Any adult .*, level 1\+, counts if killed in your fights in Alderwatch countryside/);
     assert.ok(startFight[0].hunt.levels[1] <= content.rules.guild.board.start_level && startFight[0].objectives[0].qty === 1);
     assert.equal(first.filter((q) => q.clear || q.target).length, 1, 'one Dungeon job');
     assert.ok(first.some((q) => q.hunt), 'a fight besides the Dungeon job');
@@ -467,7 +469,7 @@ test('a search hint never cancels a real trip, even to the same site, in either 
         assert.equal(goalText(s, content, q).includes('not needed'), ['optional', 'other'].includes(mode));
         const pane = questsModel(s, content).find((x) => x.id === q.id);
         assert.equal(pane.goals.filter((x) => x.optional).length, ['optional', 'other'].includes(mode) ? 1 : 0);
-        assert.equal(pane.goals.filter((x) => x.text.includes('nicht nötig')).length, ['optional', 'other'].includes(mode) ? 1 : 0);
+        assert.equal(pane.goals.filter((x) => x.text.includes('optional for full reward')).length, ['optional', 'other'].includes(mode) ? 1 : 0);
         if (mandatory.length) {
             const at = s.anchors[q.anchors[mandatory[0].anchor]].place;
             assert.equal(pane.target, at);
@@ -512,7 +514,7 @@ test('the real walk from the hall takes 5 minutes on the town map, including aft
             trip.parts[0].window = { end, judge: 'by' };
             const q = book(s, content, trip, 'quest.timed');
             assert.ok(acceptContract(s, content, q, fold(s)).ok);
-            assert.match(questsModel(s, content).find((x) => x.id === q.id).goals[0].text, /bis Day/);
+            assert.match(questsModel(s, content).find((x) => x.id === q.id).goals[0].text, /until Day/);
             const p = playerTurnV4(s, content, 'I walk out into town.', { c: true, commands: [{ seq: 1, ...GO(BRANCH, 'I walk out into town') }] });
             const r = replyTurnV4(p.state, content, { deltas: [], expected: {} });
             assert.equal(r.state.scene.at, BRANCH);

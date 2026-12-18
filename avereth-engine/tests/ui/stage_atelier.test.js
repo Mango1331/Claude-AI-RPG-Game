@@ -47,7 +47,7 @@ test('Atelier · one receipt for two slots, identical preview and replay, no pla
     assert.doesNotMatch(told,/#outfit/i);
     const record=structuredClone(rec(own));
     assert.equal(restoreStoredReply([own],0,content),true);
-    assert.match(own.extra.display_text,/Waffe.*Starter Arcane Staff.*Rüstung.*abgelegt/);
+    assert.match(own.extra.display_text,/Weapon.*Starter Arcane Staff.*Armor.*unequipped/);
     assert.equal(own.mes,both.command);
     assert.deepEqual(rec(own),record);
     const loaded=JSON.parse(JSON.stringify(own));
@@ -70,16 +70,16 @@ test('Outfit · only a matching, active booking can name the new equipment',()=>
     const m={is_user:true,mes:'#outfit %00',extra:{}};
     const events=[{t:'item.equipped',d:{id:'pc',slot:'weapon',item:{name:'Orb <F> & Flame'}}}];
     const refresh=()=>{restoreStoredReply([m],0,content);return m.extra.display_text;};
-    assert.equal(refresh(),'Ausrüstung wechseln');
+    assert.equal(refresh(),'Change equipment');
     m.extra.avereth={input_hash:hash32(m.mes),command:{},events:[]};
-    assert.equal(refresh(),'Ausrüstung unverändert');
+    assert.equal(refresh(),'Equipment unchanged');
     rec(m).events=events;
     assert.match(refresh(),/Orb &lt;F&gt; &amp; Flame/);
     m.avereth_inactive=true;
-    assert.match(refresh(),/inaktiver Verlauf/);
+    assert.match(refresh(),/Inactive revision/);
     delete m.avereth_inactive;
     m.avereth_unplayed=true;
-    assert.match(refresh(),/noch nicht ausgeführt/);
+    assert.match(refresh(),/pending/);
     delete m.avereth_unplayed;
     m.mes='#outfit %01';
     assert.doesNotMatch(refresh(),/Orb|#outfit/);
@@ -98,7 +98,7 @@ test('M6 · a confirmation belongs to the turn that produced the preview', () =>
     const before = structuredClone(later);
     const refused = nativeAction(later, content, plan.command, 1);
     assert.deepEqual(refused.events, []);
-    assert.match(refused.command.panels.join(' '), /Bestand geändert/);
+    assert.match(refused.command.panels.join(' '), /Stock changed/);
     assert.deepEqual(later, before);
     const fresh = previewOutfit(later, content, changes);
     assert.ok(fresh.ok);
@@ -130,7 +130,7 @@ test('Atelier · actual evolution, proficiency, guild membership and passive eff
     assert.ok(before.offers.length);
     assert.ok(!before.book.flatMap(b=>b.rows).some(e=>e.from));
     const api=read(),sh=api.state.entities.pc.sheet;
-    sh.passives={p:{name:'Wache',scope:'always',effects:[{kind:'stat_bonus',stat:'def',value:2}]}};
+    sh.passives={p:{name:'Guard',scope:'always',effects:[{kind:'stat_bonus',stat:'def',value:2}]}};
     const m=atelierModel(api);
     assert.equal(m.pc.guild,'Proven');
     const evolved=m.skills.find(x=>x.was==='Flame Lance');
@@ -168,7 +168,7 @@ test('Atelier · anchors survive save, reorder of unrelated messages and sale, n
         {t:'object.moved',d:{id:item.id,to:{entity:'npc.buyer'}}},
         {t:'transaction.completed',d:{to:'pc',from:'npc.buyer',gold:12}}]}}});
     const past=chapters(active(),[]).flatMap(b=>b.rows).find(x=>x.item===item.anchor);
-    assert.equal(past.past,'Verkauft');
+    assert.equal(past.past,'Sold');
     assert.notEqual(atelierModel({...api,profile:'other'}).campaign,m.campaign);
     assert.ok(!history({...api,historyEnd:3}).rows.some(e=>e.item===item.anchor));
 });

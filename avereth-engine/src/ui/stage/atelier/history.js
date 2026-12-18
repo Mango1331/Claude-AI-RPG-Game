@@ -40,13 +40,13 @@ export function history({chat,content:c,state:s,historyEnd=chat.length}) {
             function add(cat,title,desc,more={}){
                 if(title)rows.push({id:anchor(),turn,n:i+1,source:t,cat,title,desc,main:cat!=='relic',...more});
             }
-            if(t==='creation.class_selected')add('class',c.classes?.get?.(d.class)?.name || d.class,'Klassenwahl');
-            if(t==='creation.completed')for(const skill of d.skills||[])add('skill',skillName(skill),'Startfähigkeit',{skill,main:false});
+            if(t==='creation.class_selected')add('class',c.classes?.get?.(d.class)?.name || d.class,'Class choice');
+            if(t==='creation.completed')for(const skill of d.skills||[])add('skill',skillName(skill),'Starting skill',{skill,main:false});
             if(personal && t==='class.evolved')add('class',d.profile?.name,d.profile?.description);
-            if(personal && t==='level.up')add('growth','Stufe '+d.level,d.rank?'Machtrang '+d.rank:'Stufenaufstieg',{main:false});
-            if(t==='guild.registered'||t==='guild.promoted')add('guild',d.rank,t==='guild.registered'?'Gildenbeitritt':'Gildenaufstieg'+(d.from?' · '+d.from+' → '+d.rank:''));
+            if(personal && t==='level.up')add('growth','Level '+d.level,d.rank?'Power rank '+d.rank:'Level up',{main:false});
+            if(t==='guild.registered'||t==='guild.promoted')add('guild',d.rank,t==='guild.registered'?'Joined guild':'Guild promotion'+(d.from?' · '+d.from+' → '+d.rank:''));
             if(personal && t==='skill.learned'){
-                const title=d.why||'Erlernt';
+                const title=d.why||'Learned';
                 add('skill',skillName(d.skill),title,{skill:d.skill});
                 cite(d.skill,i+1,title);
             }
@@ -60,12 +60,12 @@ export function history({chat,content:c,state:s,historyEnd=chat.length}) {
                 if(next)cite(next,i+1,previous.get(next).name+' · '+title);
                 else cite(d.skill,i+1,title);
             }
-            if(personal && t==='passive.gained')add('skill',s.passive_defs?.[d.passive]?.name,'Passive Fähigkeit erhalten');
+            if(personal && t==='passive.gained')add('skill',s.passive_defs?.[d.passive]?.name,'Passive gained');
             if(t==='quest.status' && (d.taker==='pc'||s.quests?.[d.id]?.taker==='pc')){
-                const desc={active:'Auftrag angenommen',completed:'Auftrag abgeschlossen',failed:'Auftrag gescheitert',turned_in:'Auftrag abgegeben'}[d.to];
+                const desc={active:'Quest accepted',completed:'Quest completed',failed:'Quest failed',turned_in:'Quest turned in'}[d.to];
                 if(desc)add('quest',s.quests[d.id]?.title,desc,{main:d.to!=='active'});
             }
-            if(t==='dungeon.cleared' && d.credit==='pc')add('place',s.places?.[d.id]?.name||s.dungeons?.[d.id]?.name,'Ebene '+d.floor+' gemeistert');
+            if(t==='dungeon.cleared' && d.credit==='pc')add('place',s.places?.[d.id]?.name||s.dungeons?.[d.id]?.name,'Floor '+d.floor+' cleared');
             const obj=t==='object.created'?d.object:null;
             if(obj || (t==='object.moved' && d.to?.entity==='pc')){
                 const id=obj?.id||d.split||d.id;
@@ -74,7 +74,7 @@ export function history({chat,content:c,state:s,historyEnd=chat.length}) {
                 const item='o'+token(id,anchor());
                 objects.set(id,item);
                 const special=o.source?.how==='special_reward';
-                add('relic',o.name,special?'Sonderbeute':o.source?.how==='bought'?'Gekauft':'Erhalten',
+                add('relic',o.name,special?'Special loot':o.source?.how==='bought'?'Purchased':'Received',
                     {item,art:special?'prize':'pack',main:special});
             }
             if(t==='object.moved' && !d.split && d.to?.entity!=='pc'){
@@ -92,14 +92,14 @@ export function chapters({rows,sold},items) {
     const held=new Set(items.map(x=>x.anchor));
     const book=[];
     for(const entry of rows){
-        if(entry.item && !held.has(entry.item))entry.past=sold.has(entry.item)?'Verkauft':'Nicht mehr im Besitz';
+        if(entry.item && !held.has(entry.item))entry.past=sold.has(entry.item)?'Sold':'No longer owned';
         let chapter=book.at(-1);
         if(!chapter || (chapter.rows.length>=12 && entry.turn!==chapter.rows.at(-1).turn)){
             chapter={rows:[]};book.push(chapter);
         }
         chapter.rows.push(entry);
     }
-    if(!book.length)return [{title:'Werdegang',scene:'study',lead:'Noch keine belegten Wegmarken.',rows:[]}];
+    if(!book.length)return [{title:'History',scene:'study',lead:'No milestones yet.',rows:[]}];
     for(const chapter of book){
         const focus=chapter.rows.findLast(e=>e.main)||chapter.rows[0];
         chapter.title=focus.title;

@@ -177,7 +177,7 @@ export function showStreet(detail,row,api){
         frame.onclick=e=>{if(e.detail<=1&&link.isConnected)link.click()};
     }
     const label=document.createElement('span');
-    label.textContent='Schauglas · Illustration'+(link?'   ›':'');
+    label.textContent='Spyglass · illustration'+(link?'   ›':'');
     frame.append(canvas,label);
     detail.querySelector('h3').after(frame);
     const night=dayPart(api.state)!=='day';

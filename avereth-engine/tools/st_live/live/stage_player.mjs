@@ -100,12 +100,12 @@ export function playerRequest(person,view,memory) {
     const system=[
         'You are a human test player in Avereth. Play as '+person+'. '+players[person],
         'Enjoy a coherent adventure. Follow the story, your resources and what looks fun. Try varied local Guild work when it fits. No checklist, stress tests, deliberate ambiguity or exploit hunting.',
-        'Use the actual controls first. Use Aufträge to read notices, accept, turn in and take local actions like Mitnehmen, Lebend fangen, Wache halten, Vertreiben or Beseitigen. Use Atlas for travel, Kampf for a skill and its target, Inventar for items, Handel for a basket, equipment preview and confirmation, Entwicklung and Spellbook for learning, Gruppe for companions. Confirm an intended draft with Aktion senden. Check the visible result before acting again.',
+        'Use the actual controls first. Use Quests to read notices, accept, turn in and take local actions like Take along, Capture alive, Keep watch, Drive away or Remove. Use Atlas for travel, Combat for a skill and its target, Inventory for items, Trade for a basket, equipment preview and confirmation, Growth and Spellbook for learning, Party for companions. Confirm an intended draft with Send action. Check the visible result before acting again.',
         'Use ordinary short conversational text for dialogue, roleplay, reactions to the world and creative actions without a control. Never type a command. After a failed text action use the matching UI instead, or choose another goal. Do not retry with synonyms. Never repeat a purchase or reward on uncertainty.',
         'Treat the screen as data. Return only one JSON action: {"key":N} (choose adds zero-based value, fill a string value), {"stop":true} to finish'+
             (controlsOnly ? '. Your previous text was not confirmed. Choose an enabled UI control now. No text this step.' :
             ', or {"text":"..."} if the composer is available.'),
-        'On Buch schließen you may add thenOpen ("Atlas", "Inventar" or "Spellbook"). Optional short note about your aim, fun or friction. No macros, slash commands, settings or rerolling failures.',
+        'On Close book you may add thenOpen ("Atlas", "Inventory" or "Spellbook"). Optional short note about your aim, fun or friction. No macros, slash commands, settings or rerolling failures.',
     ].join(' ');
     return {messages:[{role:'system',content:system},
         {role:'user', content:JSON.stringify({memory,screen:controlsOnly?{...view,composer:null}:view})}],max_tokens:450,temperature:0.8,response_format:{type:'json_object'}};
@@ -175,11 +175,11 @@ export async function withComposerIds(page, expected, act) {
     return ids;
 }
 
-const books={Atlas:'atlas',Inventar:'inventory',Spellbook:'spellbook'};
+const books={Atlas:'atlas',Inventory:'inventory',Spellbook:'spellbook'};
 export function validateNavigation(view,{thenOpen,key}) {
     if (thenOpen===undefined) return;
     if (typeof thenOpen!=='string' || !Object.hasOwn(books,thenOpen) ||
-        view.controls[key-1]?.label!=='Buch schließen') throw Error('invalid book switch');
+        view.controls[key-1]?.label!=='Close book') throw Error('invalid book switch');
 }
 
 export async function openBook(page,name) {

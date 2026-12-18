@@ -279,15 +279,15 @@ export function localTradePanel(order, turn, growth) {
         || receipts[i].d.gold !== p.total_gold || (receipts[i].d.to === 'pc') !== (order.direction === 'sell'))) return null;
     const sold = receipt.to === 'pc';
     const items = order.terms.map(l => l.units + ' × ' + l.name).join(' · ');
-    const line = (sold ? 'Verkauft' : 'Gekauft') + ' · ' + items + '\n' +
-        (sold ? '+' : '−') + order.total_gold + ' Gold · Beutel ' + state.entities.pc.sheet.gold + ' Gold';
+    const line = (sold ? 'Sold' : 'Purchased') + ' · ' + items + '\n' +
+        (sold ? '+' : '−') + order.total_gold + ' Gold · Pouch ' + state.entities.pc.sheet.gold + ' Gold';
     const notes = [];
     for (const e of growth.events) {
-        if (e.t === 'service.granted') notes.push(({training:'Unterricht bezahlt · Lernen separat',lodging:'Unterkunft bezahlt · Rast separat',
-            meal:'Mahlzeit bezahlt',healing:'Behandlung bezahlt'})[e.d.service]);
-        if (e.t === 'resource.changed' && e.d.resource === 'hp' && e.d.id === 'pc') notes.push('HP jetzt ' + e.d.value);
+        if (e.t === 'service.granted') notes.push(({training:'Lessons paid · study separately',lodging:'Lodging paid · rest separately',
+            meal:'Meal paid',healing:'Treatment paid'})[e.d.service]);
+        if (e.t === 'resource.changed' && e.d.resource === 'hp' && e.d.id === 'pc') notes.push('HP now ' + e.d.value);
     }
-    return { panels: [['[SYSTEM // HANDEL]',line,...notes].join('\n')], llm:null };
+    return { panels: [['[SYSTEM // TRADE]',line,...notes].join('\n')], llm:null };
 }
 
 /**

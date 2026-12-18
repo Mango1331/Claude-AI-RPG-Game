@@ -38,7 +38,7 @@ async function supplyCampaign(goods = []) {
 }
 const PARCELS = 'obj.t215.three_hardtack_parcels_sealed_in_oil_paper_ties_thrown_in';
 const IVO = [PARCELS, 'three hardtack parcels, sealed in oil-paper, ties thrown in', 3];
-const TURN_IN = { type: 'quest.turn_in', quest: QID, partial: null, quote: 'to complete Provisions for the road' };
+const TURN_IN = { type: 'quest.turn_in', quest: QID, partial: null, quote: 'to complete Supply the Caravan' };
 const holderOf = (g, id) => g.state().objects[id]?.holder?.entity ?? null;
 
 test('AP-02 the goods class: food that keeps counts by what it is; fresh, spoiled and non-food things do not', () => {
@@ -59,11 +59,11 @@ test('AP-02 Ivo I348 shape: bought hardtack parcels count, the combined GIVE + t
     assert.match(q().objectives[0].counts, /food that keeps/);
     assert.equal(goalState(g.state(), content, q()).ready, true, '3 parcels are 3 rations');
     const before = gold(g);
-    const r = await act(g, 'I hand Maren the three parcels from Rudd\'s to complete Provisions for the road.',
+    const r = await act(g, 'I hand Maren the three parcels from Rudd\'s to complete Supply the Caravan.',
         { type: 'give', object: PARCELS, qty: 3, to: clerk, quote: 'I hand Maren the three parcels from Rudd\'s' }, TURN_IN);
     const lines = stepLines(r).join('\n');
-    assert.match(lines, /GIVES — three hardtack parcels.*laid on the Guild desk for .*Provisions for the road.*turn-in below makes the hand-over/);
-    assert.match(lines, /TURNS IN — .*Provisions for the road.*pays 45 gold/);
+    assert.match(lines, /GIVES — three hardtack parcels.*laid on the Guild desk for .*Supply the Caravan.*turn-in below makes the hand-over/);
+    assert.match(lines, /TURNS IN — .*Supply the Caravan.*pays 45 gold/);
     assert.equal(q().status, 'completed');
     assert.equal(gold(g), before + q().settle.full.pay_gold);
     // the parcels went to the Guild with the turn-in, never to the clerk by the GIVE
@@ -72,7 +72,7 @@ test('AP-02 Ivo I348 shape: bought hardtack parcels count, the combined GIVE + t
     assert.equal(all(g, 'object.consumed').filter((e) => e.d.id === PARCELS && e.d.by === 'guild').length, 1);
     await answer(g, 'Maren counts the parcels into the kitchen crate and pays out.');
     // a second turn-in pays nothing
-    const again = await act(g, 'I turn in Provisions for the road.', TURN_IN);
+    const again = await act(g, 'I turn in Supply the Caravan.', TURN_IN);
     assert.match(stepLines(again).join('\n'), /NOTHING TO DO — .*already turned in/);
     assert.equal(gold(g), before + q().settle.full.pay_gold);
     assert.equal(all(g, 'quest.status').filter((e) => e.d.id === QID && e.d.to === 'completed').length, 1);
@@ -80,7 +80,7 @@ test('AP-02 Ivo I348 shape: bought hardtack parcels count, the combined GIVE + t
 
 test('AP-02 the turn-in first, the GIVE after it: the GIVE is that hand-over, nothing more changes hands; a partial stack keeps the rest', async () => {
     const { g, clerk, q } = await supplyCampaign([['obj.jerky', 'strips of jerky', 5]]);
-    const r = await act(g, 'I turn in Provisions for the road and hand Maren the jerky.', TURN_IN,
+    const r = await act(g, 'I turn in Supply the Caravan and hand Maren the jerky.', TURN_IN,
         { type: 'give', object: 'obj.jerky', qty: 3, to: clerk, quote: 'hand Maren the jerky' });
     const lines = stepLines(r).join('\n');
     assert.equal(q().status, 'completed');
@@ -92,7 +92,7 @@ test('AP-02 the turn-in first, the GIVE after it: the GIVE is that hand-over, no
 test('AP-02 refusals: fresh bread and a short count are named, and what he offered for the contract stays his', async () => {
     const { g, clerk, q } = await supplyCampaign([['obj.bread', 'a fresh loaf of bread', 2], ['obj.tack', 'hardtack', 2]]);
     const before = gold(g);
-    const r = await act(g, 'I hand Maren the hardtack for Provisions for the road and turn it in.',
+    const r = await act(g, 'I hand Maren the hardtack for Supply the Caravan and turn it in.',
         { type: 'give', object: 'obj.tack', qty: 2, to: clerk, quote: 'I hand Maren the hardtack' }, TURN_IN);
     const lines = stepLines(r).join('\n');
     assert.match(lines, /the desk refuses it, rations: 2\/3 \(counted: provisions that keep\) · not counted: a fresh loaf of bread \(does not keep\)/);
@@ -105,7 +105,7 @@ test('AP-02 refusals: fresh bread and a short count are named, and what he offer
 
 test('AP-02 an unrelated GIVE beside a turn-in stays an ordinary GIVE', async () => {
     const { g, clerk } = await supplyCampaign([IVO, ['obj.letter', 'a sealed letter', 1, { use: 'tool', unit: undefined, fresh_until: undefined }]]);
-    await act(g, 'I give Maren the letter and turn in Provisions for the road.',
+    await act(g, 'I give Maren the letter and turn in Supply the Caravan.',
         { type: 'give', object: 'obj.letter', qty: null, to: clerk, quote: 'I give Maren the letter' }, TURN_IN);
     assert.equal(holderOf(g, 'obj.letter'), clerk);
 });
@@ -117,8 +117,8 @@ test('AP-02 before the purchase: the shop line says whether goods count for his 
         { id: 'l1', what: 'three hardtack parcels, sealed in oil-paper, ties thrown in', kind: 'goods', qty: 3, price_gold: 3, profile: null },
         { id: 'l2', what: 'a fresh loaf of bread', kind: 'goods', qty: 1, price_gold: 1, profile: null }] };
     const [tack, bread] = offerCard(s, content, offer, { seller: 'Rudd' });
-    assert.match(tack, /counts for "Provisions for the road" \(provisions that keep\)/);
-    assert.match(bread, /does not count for "Provisions for the road" \(does not keep\)/);
+    assert.match(tack, /counts for "Supply the Caravan" \(provisions that keep\)/);
+    assert.match(bread, /does not count for "Supply the Caravan" \(does not keep\)/);
     // the narrator's contract line names what counts and how much of it he holds
     assert.match(contractShortLine(s, content, s.quests[QID]), /SUPPLY rations \(0\/3 in his hands; counts: any ready-to-eat food that keeps: hardtack.*fresh or spoiled food does not count\)/);
     assert.equal(goalState(s, content, s.quests[QID]).ready, false);
@@ -137,7 +137,7 @@ test('AP-05 a note that binds the contract to a place, deadline or condition of 
     assert.deepEqual(q.notes, ['Serra directs Alaric to Rudd & Sons, the provisioners on the water lane east past the cooper\'s yard; ask for Helewise at the front.']);
     assert.equal(q.schedule.starts_at, 'the convoy cook keeps a stall at the market most mornings', 'heard story timing stays (text, no countdown)');
     assert.equal(q.schedule.deadline, null);
-    assert.ok(r.record.corrections.some((c) => /"Provisions for the road": its terms are the engine's and unchanged \(SUPPLY 3 × rations — counts: any ready-to-eat food that keeps.*paid only at a Guild desk at his turn-in\)/.test(c)));
+    assert.ok(r.record.corrections.some((c) => /"Supply the Caravan": its terms are the engine's and unchanged \(SUPPLY 3 × rations — counts: any ready-to-eat food that keeps.*paid only at a Guild desk at his turn-in\)/.test(c)));
 });
 
 test('AP-05 an access window the story sets for the contract work (I215) is not kept as its note or schedule', async () => {

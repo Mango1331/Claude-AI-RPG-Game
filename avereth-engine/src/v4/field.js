@@ -96,18 +96,18 @@ export function fieldOptions(s, q) {
         if (o.from) {
             const id = ward(s, q, o);
             if (!id || !s.scene.present.includes(id) || dead(s, id) || s.entities[id].custody) continue;
-            if (o.animal) add('catch', `Lebend fangen · ${o.what}`, id);
-            else if (!s.party?.members[id]) add('guide', `Mitnehmen · ${o.what}`, id, 0);
+            if (o.animal) add('catch', `Capture alive · ${o.what}`, id);
+            else if (!s.party?.members[id]) add('guide', `Take along · ${o.what}`, id, 0);
         } else if (here(s, o.site)) {
             if (o.block === 'DISABLE' && ['active', 'passed'].includes(s.features[o.feature]?.status) && s.scene.at === o.site)
-                add('clear', `Beseitigen · ${o.what}`, o.feature);
+                add('clear', `Remove · ${o.what}`, o.feature);
             const work = occupation(s, o);
             if (!work) continue;
             const threats = work.members.filter(id => !resolved(s, id));
-            for (const id of threats) if (s.scene.present.includes(id)) add('drive', `Vertreiben · ${o.animal.species} ${work.members.indexOf(id) + 1}`, id);
+            for (const id of threats) if (s.scene.present.includes(id)) add('drive', `Drive away · ${o.animal.species} ${work.members.indexOf(id) + 1}`, id);
             if (o.window && !threats.length) {
                 const end = q.history.filter(h => h.status === 'active').at(-1).minute + o.window.end;
-                if (end > s.clock.minute) add('stand', 'Wache halten', o.work, end - s.clock.minute);
+                if (end > s.clock.minute) add('stand', 'Keep watch', o.work, end - s.clock.minute);
             }
         }
     }

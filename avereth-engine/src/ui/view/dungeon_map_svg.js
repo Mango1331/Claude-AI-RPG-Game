@@ -31,7 +31,7 @@ function layout(m) {
 const short = (t, n = LINE) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
 /** A node's label as at most two lines that fit its box: a part of a level is "Teil n" (its row names the level). */
 function labelLines(n) {
-    const name = Number.isInteger(n.section) && !n.gate ? `Teil ${n.section}` : n.name;
+    const name = Number.isInteger(n.section) && !n.gate ? `Part ${n.section}` : n.name;
     const words = String(name).split(/\s+/).filter(Boolean);
     const lines = [''];
     for (const w of words) {
@@ -53,7 +53,7 @@ function borderPoint(a, b) {
 
 /** The map as SVG plus its lines (escaped HTML). Nodes with a travel option are buttons (data-av-map-travel). */
 export function dungeonMapHtml(m) {
-    if (!m) return '<div class="av-empty">Keine Karte hier.</div>';
+    if (!m) return '<div class="av-empty">No map here.</div>';
     const { pos, levels } = layout(m);
     const back = new Set(m.back.slice(1).map((id, i) => `${m.back[i]}|${id}`));
     const onBack = (e) => back.has(`${e.from}|${e.to}`) || back.has(`${e.to}|${e.from}`);
@@ -63,19 +63,19 @@ export function dungeonMapHtml(m) {
     const mid = (p) => ({ x: p.x + BOX_W / 2, y: p.y + BOX_H / 2 });
     const parts = [];
     // level labels
-    for (const [i, lv] of levels.entries()) parts.push(`<text class="av-map-level" x="4" y="${18 + i * H}">${esc(lv === 0 ? 'Eingang' : lv === 99 ? 'Ebene ?' : `Ebene ${lv}`)}</text>`);
+    for (const [i, lv] of levels.entries()) parts.push(`<text class="av-map-level" x="4" y="${18 + i * H}">${esc(lv === 0 ? 'Entrance' : lv === 99 ? 'Floor ?' : `Floor ${lv}`)}</text>`);
     for (const e of m.edges) {
         const a = pos.get(e.from), b = pos.get(e.to);
         if (!a || !b) continue;
         const p = borderPoint(mid(a), mid(b)), q = borderPoint(mid(b), mid(a));
-        parts.push(`<line class="av-map-way${onBack(e) ? ' av-map-back' : ''}${e.blocked ? ' av-map-blocked' : ''}" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}"${e.oneWay ? ' marker-end="url(#av-map-arrow)"' : ''}><title>${esc(e.blocked ? `versperrt: ${e.blocked}` : e.oneWay ? 'nur in eine Richtung' : 'Weg')}</title></line>`);
+        parts.push(`<line class="av-map-way${onBack(e) ? ' av-map-back' : ''}${e.blocked ? ' av-map-blocked' : ''}" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}"${e.oneWay ? ' marker-end="url(#av-map-arrow)"' : ''}><title>${esc(e.blocked ? `blocked ${e.blocked}` : e.oneWay ? 'one way only' : 'Route')}</title></line>`);
         if (e.blocked) parts.push(`<text class="av-map-bar" x="${(p.x + q.x) / 2}" y="${(p.y + q.y) / 2 - 4}" text-anchor="middle">⛔</text>`);
     }
     for (const n of m.nodes) {
         const p = pos.get(n.id);
         const cls = ['av-map-node', n.here ? 'av-map-here' : '', n.gate ? 'av-map-gate' : '', n.visited ? '' : 'av-map-seen', n.travel && !n.travel.disabled ? 'av-map-go' : ''].filter(Boolean).join(' ');
-        const label = `${n.name}${n.here ? ' (hier)' : ''}${n.visited ? '' : ' (gesehen, nicht betreten)'}${n.notes.length ? ` · ${n.notes.map((f) => `${f.name} (${f.status})`).join(', ')}` : ''}${n.danger ? ` · ${n.danger} bekannte Gefahr${n.danger > 1 ? 'en' : ''}` : ''}`;
-        const go = n.travel && !n.travel.disabled ? ` role="button" tabindex="0" data-av-map-travel="${esc(n.travel.key)}" aria-label="${esc(`Reise: ${n.name}`)}"` : '';
+        const label = `${n.name}${n.here ? ' (here)' : ''}${n.visited ? '' : ' (seen, unvisited)'}${n.notes.length ? ` · ${n.notes.map((f) => `${f.name} (${f.status})`).join(', ')}` : ''}${n.danger ? ` · ${n.danger} known danger${n.danger > 1 ? 'en' : ''}` : ''}`;
+        const go = n.travel && !n.travel.disabled ? ` role="button" tabindex="0" data-av-map-travel="${esc(n.travel.key)}" aria-label="${esc(`Travel ${n.name}`)}"` : '';
         parts.push(`<g class="${cls}"${go}><title>${esc(label)}</title><rect x="${p.x}" y="${p.y}" width="${BOX_W}" height="${BOX_H}" rx="7"/>`
             + (() => { const ls = labelLines(n), y0 = p.y + BOX_H / 2 + 4 - (ls.length - 1) * 6.5;
                 return `<text x="${p.x + BOX_W / 2}" y="${y0}" text-anchor="middle">${ls.map((l, i) => `<tspan x="${p.x + BOX_W / 2}"${i ? ' dy="13"' : ''}>${esc(l)}</tspan>`).join('')}</text>`; })()
@@ -88,10 +88,10 @@ export function dungeonMapHtml(m) {
         parts.push(`<g class="av-map-stub${st.disabled ? ' av-map-sealed' : ''}"${go}><title>${esc(st.disabled ? `${st.label} – ${st.disabled}` : st.label)}</title><line x1="${p.x + BOX_W / 2}" y1="${p.y}" x2="${x}" y2="${y + 8}"/>`
             + `<text x="${x + 4}" y="${y + 12}">${st.disabled ? '🔒' : st.down ? '↓ ?' : '→ ?'}</text></g>`);
     }
-    const svg = `<svg class="av-map" role="img" aria-label="${esc(`Karte: ${m.name}`)}" viewBox="0 0 ${maxX} ${maxY}" width="${maxX}" height="${maxY}">`
+    const svg = `<svg class="av-map" role="img" aria-label="${esc(`Map ${m.name}`)}" viewBox="0 0 ${maxX} ${maxY}" width="${maxX}" height="${maxY}">`
         + `<defs><marker id="av-map-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z"/></marker></defs>${parts.join('')}</svg>`;
     const lines = mapLines(m);
-    return `<div class="av-map-head"><b>${esc(m.name)}</b>${m.back.length ? ` <span class="av-dim">· bekannter Rückweg ${m.back.length - 1} Abschnitt${m.back.length === 2 ? '' : 'e'}</span>` : ''}</div>`
+    return `<div class="av-map-head"><b>${esc(m.name)}</b>${m.back.length ? ` <span class="av-dim">· known return route ${m.back.length - 1} Section${m.back.length === 2 ? '' : 'e'}</span>` : ''}</div>`
         + `<div class="av-map-scroll">${svg}</div>`
-        + `<details class="av-more"><summary>Als Liste</summary><ul class="av-list">${lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>`;
+        + `<details class="av-more"><summary>List view</summary><ul class="av-list">${lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>`;
 }

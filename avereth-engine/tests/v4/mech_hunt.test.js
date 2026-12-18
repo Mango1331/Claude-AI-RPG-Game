@@ -101,7 +101,7 @@ test('N4 B region: anywhere in the hunt\'s countryside, also below it; not anoth
     kill(w, { habitat: FARAWAY });
     kill(w, { habitat: REALM });
     assert.equal(done(w, 'quest.meadow'), 2);
-    assert.match(goalText(w.s, content, w.s.quests['quest.meadow']), /counts: grown adder kind, level 1\+, killed in his fights anywhere in /);
+    assert.match(goalText(w.s, content, w.s.quests['quest.meadow']), /Any adult adder, level 1\+, counts if killed in your fights in /);
 });
 
 test('protections stay: a corpse found, a kill before acceptance and another kind never count', () => {

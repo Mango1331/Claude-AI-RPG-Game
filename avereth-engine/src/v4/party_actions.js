@@ -16,8 +16,8 @@ const standard = 'Travel and fight together; equal shares of shared quest work. 
 const available = (s,id) => s.scene.present.includes(id) && s.entities[id]?.kind==='npc' && s.entities[id].status!=='dead';
 
 const tacticLabels = {
-    target:'Ziel bevorzugen', protect:'Person schützen', independent:'Ohne Ziel- oder Schutzpriorität',
-    front:'Vorne (normale Position)', rear:'Hinten beginnen', watch:'Wache (bemerkt Anschleichende eher, kostet die Erholung der Rast)', rest:'Wache beenden',
+    target:'Prioritize target', protect:'Protect person', independent:'No priority',
+    front:'Front (default)', rear:'Start at the back', watch:'Keep watch (better detection, no rest recovery)', rest:'End watch',
 };
 
 function activeCombatant(enc,id) {
@@ -103,27 +103,27 @@ export function partyControls(s, content = null, displayName = null) {
         const m=s.party?.members[id];
         const name=label(id);
         const offers=agreementsOf(s).filter(a=>a.who===id && a.phase==='open' && a.proposer===id);
-        for(const a of offers) actions.push({act:'accept',ref:a.id,label:'Annehmen · '+name+' · '+a.terms.text});
+        for(const a of offers) actions.push({act:'accept',ref:a.id,label:'Accept · '+name+' · '+a.terms.text});
         if (!m || m.mode==='left') {
-            if (!offers.length) actions.push({act:'invite',ref:id,label:'Einladen · '+name});
-        } else actions.push(m.mode==='wait' ? {act:'follow',ref:id,label:'Mitkommen · '+name}
-            : {act:'wait',ref:id,label:'Hier warten · '+name});
+            if (!offers.length) actions.push({act:'invite',ref:id,label:'Invite · '+name});
+        } else actions.push(m.mode==='wait' ? {act:'follow',ref:id,label:'Follow · '+name}
+            : {act:'wait',ref:id,label:'Wait here · '+name});
     }
     for (const row of Object.values(s.party?.claims || {})) {
         const due = openOf(row);
         if (due > 0 && available(s, row.who) && s.entities.pc.sheet.gold >= due)
-            actions.push({act:'pay', ref:row.id+' '+due, label:'Anspruch bezahlen · '+label(row.who)+' · '+due+' gold · '+(s.quests[row.source]?.title || row.source)});
+            actions.push({act:'pay', ref:row.id+' '+due, label:'Pay share · '+label(row.who)+' · '+due+' gold · '+(s.quests[row.source]?.title || row.source)});
     }
     // User29 P06 (Fachplan §6 P06 item 7): before a fight here or in it, a present person outside his party may be asked for
     // help in this one fight (their own decision; in a fight the request is his Turn)
     for (const id of s.scene.present.filter(id=>available(s,id) && !helperRefusal(s,id))) {
         const h=s.helpers?.[id];
         if (h?.phase==='accepted' && h.at===s.scene.at) continue;
-        actions.push({act:'help',ref:id,label:'Um Kampfhilfe bitten · '+label(id)+(s.encounter?' (eigener Zug)':'')});
+        actions.push({act:'help',ref:id,label:'Ask for combat support · '+label(id)+(s.encounter?' (uses your turn)':'')});
     }
     const members=membersOf(s).filter(m=>m.mode!=='left');
-    for(const m of members) actions.push({act:'remove',ref:m.who,label:'Entfernen · '+label(m.who)});
-    if(members.length) actions.push({act:'disband',ref:'',label:'Party auflösen'});
+    for(const m of members) actions.push({act:'remove',ref:m.who,label:'Remove · '+label(m.who)});
+    if(members.length) actions.push({act:'disband',ref:'',label:'Disband party'});
     return actions;
 }
 

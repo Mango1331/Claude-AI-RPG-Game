@@ -117,8 +117,8 @@ test('V3/FV2: within the agreed tactical lead an instruction holds at once: no m
     assert.deepEqual(after.party.members[DOLE].priority, { kind: 'protect', target: 'pc' });
     const ask = tacticAsk(s, content, { draft: true });
     assert.equal(ask.lead, true);
-    assert.equal(ask.button, 'Anweisen');
-    assert.match(ask.note, /kostet keinen Zug; die gewählte Aktion bleibt/);
+    assert.equal(ask.button, 'Order');
+    assert.match(ask.note, /without using a turn, your selected action follows/);
 });
 test('V3/F15: a request outside the lead is the companion\'s decision, with the fight as it stands; the narrator\'s line is English', async () => {
     const s = structuredClone(foldChat(u22, 44).state);
@@ -129,14 +129,14 @@ test('V3/F15: a request outside the lead is the companion\'s decision, with the 
     });
     assert.ok(payload.situation?.hp, 'until .279: no situation');
     assert.equal(typeof payload.situation.target_struck_this_round, 'boolean');
-    assert.equal(r.combatRequest, 'Dole agreed to protect Alaric (strike whoever attacks them; no intercepting blows)', 'until .279: "Dole agreed: Person schützen · Alaric (greift an …)"');
-    assert.doesNotMatch(r.combatRequest, /Person schützen|greift/);
+    assert.equal(r.combatRequest, 'Dole agreed to protect Alaric (strike whoever attacks them; no intercepting blows)', 'until .279: "Dole agreed: Protect person · Alaric (greift an …)"');
+    assert.doesNotMatch(r.combatRequest, /Protect person|greift/);
 });
 test('§6.2: the draft\'s tactic request only in a fight; the protection note once, not in every option', () => {
     const fight = structuredClone(foldChat(u22, 44).state);
     const ask = tacticAsk(fight, content, { draft: true });
     assert.ok(ask.options.every((o) => !/greift an/.test(o.label)), 'until .279: in every protect option');
-    assert.match(ask.note, /„Person schützen“: greift an, wer diese Person trifft; fängt keine Angriffe ab\./);
+    assert.match(ask.note, /Protect targets attackers but does not intercept blows\./);
     assert.equal(tacticAsk(structuredClone(foldChat(u22, 41).state), content), null, 'until .279: shown outside a fight');
 });
 
@@ -159,6 +159,6 @@ test('F17: a foe he chose for his wave stays his target when it closes in before
     assert.ok(!foe.o?.illegal, `until .279: refused (${foe.o?.illegal})`);
     assert.ok(foe.o.records.some((r) => r.actor === 'pc' && r.kind === 'attack' && (r.strikes || []).some((k) => k.target === GHOUL)), 'the wave hits the ghoul where it now stands');
     const band = await wave('band');
-    assert.match(band.o?.illegal || '', /Angriffsband ist vor dem eigenen Zug nicht mehr erreichbar/, 'his band choice is not turned to another band');
+    assert.match(band.o?.illegal || '', /chosen range band is now out of reach/, 'his band choice is not turned to another band');
     assert.deepEqual(foe.v.preview.ahead, [GHOUL], 'until .279: no hint');
 });

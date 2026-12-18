@@ -27,7 +27,7 @@ function hudRound(chat, skill = 'mage.arcane_wave') {
     const target = availableActions(s, content).targets.find((t) => t.hostile).id;
     const selection = { id: `h${chat.length}`, kind: 'attack', skill, target, approach: true };
     const mes = naturalText(selection, s, content);
-    chat.push({ is_user: true, mes, extra: { avereth_action_input: { v: 1, id: `i${chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(chat), text: mes, label: 'Angriff', generated: true } } });
+    chat.push({ is_user: true, mes, extra: { avereth_action_input: { v: 1, id: `i${chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(chat), text: mes, label: 'Attack', generated: true } } });
     return chat.length - 1;
 }
 /** What the host does with a panel answer: the input becomes a System line, the panel a System message (the prose above). */
@@ -161,7 +161,7 @@ test('Kampfforschung III adaptive: the beats choose the voice: a beast\'s last s
     assert.deepEqual(calls.filter((p) => p !== 'comment'), [], 'no model call to choose a voice');
 });
 
-test('Kampfforschung III adaptive: a round without a beat stays on the stage alone; a boss badly hurt and a development are told', async () => {
+test('Kampfforschung III adaptive: a round without a beat stays on the stage alone; a wounded beast boss gets only commentary', async () => {
     const chat = structuredClone(scenarios.s07_kampf.chat.slice(0, 75));
     const u1 = hudRound(chat, 'mage.flame_lance');
     const r1 = await prepareGenerationAsync(chat, content, { settings: SETTINGS('adaptive'), llm: noModel });
@@ -171,8 +171,8 @@ test('Kampfforschung III adaptive: a round without a beat stays on the stage alo
     settle(chat, r1);
     const u2 = hudRound(chat, 'mage.flame_lance');
     const r2 = await prepareGenerationAsync(chat, content, { settings: SETTINGS('adaptive'), llm: noModel });
-    assert.equal(r2.action, 'context');
-    assert.deepEqual(rec(chat[u2]).combat_cue.beats.map((b) => [b.beat, b.weight]), [['champion', 'social']], 'a boss is story');
+    assert.equal(r2.action, 'panels');
+    assert.equal(rec(chat[u2]).combat_local.voice,'comment');
     // the same round in the commentary mode: a commentary (only what is always told is told there)
     const alt = structuredClone(scenarios.s07_kampf.chat.slice(0, 75));
     hudRound(alt, 'mage.flame_lance');
@@ -188,7 +188,7 @@ test('Kampfforschung III adaptive: own words always open the story; a known face
     const { state: before } = foldChat(chat, 75);
     const { state: after } = foldChat(chat, 77);
     const r = rec(chat[76]);
-    const input = { mode: 'hud_roleplay', generated: false, text: 'Hold on, Ossen!', label: 'Angriff' };
+    const input = { mode: 'hud_roleplay', generated: false, text: 'Hold on, Ossen!', label: 'Attack' };
     assert.equal(combatCue({ before, after, record: r, input, mode: 'adaptive', content }).reason, 'own_words');
     assert.equal(combatCue({ before, after, record: r, input: { ...input, narrate: true }, mode: 'commentary', content }).reason, 'own_words');
 });
@@ -279,7 +279,7 @@ test('Kampfforschung III (GPT review): a told reply after a fight that ended unt
     // the reply tells the fight's one minute again: nothing new is booked
     const a = await play();
     const r1 = await told(a, 1);
-    assert.match(r1.request, /FIGHT TIME: the fight that ended since the last reply \(this reply tells it as what has happened\) took 1 min, already booked by the engine: report no time for that fight; report a time only for what Alaric does after it\./);
+    assert.match(r1.request, /FIGHT TIME: the fight that ended since the last reply \(already shown, no recap\) took 1 min, already booked by the engine: report no time for that fight; report a time only for what Alaric does after it\./);
     assert.deepEqual(r1.booked, [], 'the fight is timed once');
     // the reply tells the fight and a search after it: the search's time is booked (the fight's minute counted first)
     const b = await play();
@@ -300,8 +300,8 @@ test('Kampfforschung III (GPT review): a fight that opens and ends in one input 
     const hud = { mode: 'hud_roleplay', text: 'a', label: 'b', generated: true };
     const cue = (list, w) => combatCue({ before: w, after: { ...w, encounter: null }, record: record(list), input: hud, mode: 'adaptive', content });
     const alone = cue([pc, beast], world());
-    assert.equal(alone.local, true, 'a beast alone: the end is a commentary');
-    assert.equal(alone.voice, 'comment');
+    assert.equal(alone.local, true, 'a beast alone: local receipt');
+    assert.equal(alone.voice, 'none');
     const beside = cue([pc, beast, sera], world({ party: { members: { 'npc.sera': {} } } }));
     assert.equal(beside.local, false, 'his companion is in the fight: the end is told');
     assert.equal(beside.reason, 'social');
@@ -322,4 +322,15 @@ test('Kampfforschung III (GPT review): the commentary sees a person\'s look with
     const panel = r.panels.join('\n\n');
     assert.match(panel, /^\[SYSTEM \/\/ COMBAT — local round, no narration\]/, 'without its commentary (fail-soft) the receipt stays as it was');
     assert.match(commentedPanel(panel), /^\[SYSTEM \/\/ COMBAT — local round, short commentary\]/);
+});
+
+test('U36: ordinary armed people need no social narration, but intervention and surrender still do', async () => {
+    const { socialBeat } = await import('../../src/v4/combat_director.js');
+    const bandit = {id:'bandit',side:'hostile',model:'character',fixed:{type:'normal',sapient:true}};
+    const before = {encounter:{combatants:{bandit}}};
+    const social = beat => socialBeat({beat,id:beat+':bandit'},{before,after:before,content});
+    for (const beat of ['opening','talker','last','closing']) assert.equal(social(beat),false);
+    assert.ok(social('cast'));
+    bandit.fixed.type='elite';
+    assert.ok(social('opening'));
 });

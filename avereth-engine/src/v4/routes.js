@@ -20,14 +20,14 @@ function measure(kind,length){
 // Relative exposure is public road character, never a hidden local danger
 // rating. Speeds are km/h. An absent speed explicitly excludes that mode.
 export const ways={
-    highway:{label:'Handelsstraße',foot:5,horse:10,coach:8,exposure:.7},
-    country:{label:'Landstraße',foot:5,horse:8,coach:6,exposure:1},
-    forest:{label:'Waldweg',foot:4,horse:6,exposure:1.3},
-    trail:{label:'Schmaler Pfad',foot:3.5,exposure:1.45},
-    pass:{label:'Passweg',foot:3,horse:4,exposure:1.6},
-    wild:{label:'Wildnis',foot:3,exposure:1.5},
-    overland:{label:'Landweg geschätzt',foot:3,exposure:1.25},
-    town:{label:'Stadtweg',foot:4,exposure:.35},
+    highway:{label:'Trade route',foot:5,horse:10,coach:8,exposure:.7},
+    country:{label:'Highway',foot:5,horse:8,coach:6,exposure:1},
+    forest:{label:'Forest road',foot:4,horse:6,exposure:1.3},
+    trail:{label:'Narrow trail',foot:3.5,exposure:1.45},
+    pass:{label:'Mountain pass',foot:3,horse:4,exposure:1.6},
+    wild:{label:'Wilderness',foot:3,exposure:1.5},
+    overland:{label:'Estimated overland route',foot:3,exposure:1.25},
+    town:{label:'City route',foot:4,exposure:.35},
 };
 function roadType(name,spans){
     if(/straße|markt|Postweg|Salzzug/i.test(name))return 'highway';

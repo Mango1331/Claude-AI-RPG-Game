@@ -25,7 +25,7 @@ const both = (target) => ({ id: 'p', kind: 'phase', steps: [{ kind: 'move', id: 
 test('G2: an animal of no threat out of reach: the HUD offers the step closer beside the attacks', () => {
     const { state, target } = lynx();
     const a = availableActions(state, content);
-    assert.equal(a.targets.find((t) => t.id === target).hostile, false, 'no foe before the fight (Außenstehend)');
+    assert.equal(a.targets.find((t) => t.id === target).hostile, false, 'no foe before the fight (Bystander)');
     assert.ok(a.actions.some((x) => x.key === 'skill:warrior.basic_attack'), 'the attack is offered');
     assert.ok(a.actions.some((x) => x.key === 'move:closer'), 'and the step that makes it possible');
     assert.equal(a.approach, true);
@@ -39,7 +39,7 @@ test('G2: an animal of no threat out of reach: the HUD offers the step closer be
 test('G2: the step and the strike from the HUD are booked by the engine, no model asked', async () => {
     const { chat, target } = lynx();
     const selection = both(target);
-    chat.push({ is_user: true, mes: 'I close in on the lynx and strike.', extra: { avereth_action_input: { v: 1, id: 'g2', revision: 1, mode: 'hud_roleplay', base_revision: actionPrefix(chat), selection, text: 'I close in on the lynx and strike.', label: 'Näher gehen → Basic Attack' } } });
+    chat.push({ is_user: true, mes: 'I close in on the lynx and strike.', extra: { avereth_action_input: { v: 1, id: 'g2', revision: 1, mode: 'hud_roleplay', base_revision: actionPrefix(chat), selection, text: 'I close in on the lynx and strike.', label: 'Move closer → Basic Attack' } } });
     await prepareGenerationAsync(chat, content, { settings: { planner: true }, llm: async () => { throw new Error('unexpected model request'); } });
     const r = rec(chat.at(-1));
     assert.equal(r.action_error, undefined, r.action_error);
@@ -55,4 +55,29 @@ test('G2: before the fight the step keeps an optional target and adds no fight s
     const a = availableActions(state, content);
     for (const x of a.actions.filter((x) => x.kind === 'move')) assert.equal(x.optionalTarget, true);
     assert.ok(!a.actions.some((x) => x.kind === 'sidestep'), 'no fight stance before a fight without foes');
+});
+
+test('U36 M15: a generated step changes range without starting a fight or asking for prose', async () => {
+    const { chat, target } = lynx();
+    const selection = { kind: 'move', id: 'm', dir: 'closer', target };
+    chat.push({is_user:true, mes:'I move closer.', extra:{avereth_action_input:{v:1,id:'step',revision:1,mode:'hud_roleplay',base_revision:actionPrefix(chat),selection,text:'I move closer.',label:'Move closer',generated:true}}});
+    const result = await prepareGenerationAsync(chat,content,{settings:{combatNarration:'adaptive'},llm:assert.fail});
+    const after = foldChat(chat).state;
+    assert.equal(after.scene.positions[target].band, 'SHORT');
+    assert.ok(!after.encounter);
+    assert.equal(result.action, 'panels');
+});
+
+test('U36 M77: a targeted step projects an explicit cluster only, not another observer at the same range', async () => {
+    const { approachedBy } = await import('../../src/v4/scene_handles.js');
+    const { state, target } = lynx('SHORT');
+    for (const id of ['toll','other']) {
+        state.scene.present.push(id);
+        state.entities[id] = {...state.entities[target],id};
+        state.scene.positions[id] = {band:'SHORT'};
+    }
+    const ids = () => approachedBy(state,{move:'closer',moveTarget:target}).map(x=>x.id);
+    assert.deepEqual(ids(),[target]);
+    state.scene.positions[target].cluster = state.scene.positions.toll.cluster = 'gate';
+    assert.deepEqual(ids(),[target,'toll']);
 });

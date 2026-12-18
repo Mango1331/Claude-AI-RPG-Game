@@ -23,8 +23,8 @@ test('Atlas | User30 · a recorded parent outranks proximity, a booking or the c
     const before = structuredClone(s);
     const m = atlasModel(s,content);
     assert.deepEqual(s,before);
-    assert.equal(m.entries.get(inn).type,'Unterkunft');
-    assert.equal(m.entries.get(m.here).type,'Gästezimmer');
+    assert.equal(m.entries.get(inn).type,'Lodging');
+    assert.equal(m.entries.get(m.here).type,'Guest room');
     assert.equal(m.entries.get(m.here).parent,s.places[s.scene.at].parent);
     s.scene.place = 'Private exchange tonight at the desk';
     assert.deepEqual(atlasModel(s,content),m);

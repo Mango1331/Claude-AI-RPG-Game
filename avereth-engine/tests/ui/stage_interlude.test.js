@@ -92,16 +92,16 @@ test('Phase changes update one live caption. Cancellation cannot finish a replac
         style:{setProperty(){}}, classList:{add(){}}, querySelector:()=>text,
         remove(){ this.parentNode=null; },
     }) }, replaceChildren(node){ node.parentNode=this; } };
-    const wait = () => playInterlude(host, { phase:'Erzählung', motion:'reduced', onDone:()=>count++ });
+    const wait = () => playInterlude(host, { phase:'Narration', motion:'reduced', onDone:()=>count++ });
     const first = wait();
-    first.update('Weltabgleich');
-    assert.equal(text.textContent,'Weltabgleich');
+    first.update('World update');
+    assert.equal(text.textContent,'World update');
     first.finish();
     first.cancel();
     const next = wait();
     first.update('Veraltet');
     t.mock.timers.tick(1000);
-    assert.equal(text.textContent,'Erzählung');
+    assert.equal(text.textContent,'Narration');
     assert.equal(count,0);
     next.finish();
     next.finish();

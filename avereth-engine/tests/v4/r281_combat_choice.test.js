@@ -25,7 +25,7 @@ const AA = await import('../../src/ui/model/area_aim.js').catch(() => ({})); // 
 const gz = (name) => gunzipSync(fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url))).toString().split('\n').filter(Boolean).slice(1).map((l) => JSON.parse(l));
 const full21 = gz('user21_276_full.jsonl.gz'), u22 = gz('user22_277.jsonl.gz');
 const GHOUL = 'mon.creaturegrave_ghoul_1', CHIEF = 'mon.mossback_warrens_c1_l1_e3', DOLE = 'npc.dole';
-const LOST = /Angriffsband ist vor dem eigenen Zug nicht mehr erreichbar/;
+const LOST = /chosen range band is now out of reach/;
 const noModel = async () => { throw new Error('no model'); };
 
 // his HUD input of message `i` replaced by `sel` (mode as given), played once; the PC's records and the refusal
@@ -101,7 +101,7 @@ test('GPT-280-05: the draft aims at the foe or the band he chose last, never the
     assert.deepEqual(areaAim(rows, { aim: 'band', target: GHOUL, band: 'MEDIUM' }), { aim: 'band', target: GHOUL, band: 'MEDIUM' });
     assert.deepEqual(areaAim(rows, { aim: 'band', band: 'SHORT' }), { missing: 'band' });
     const name = () => 'Grave Ghoul';
-    assert.equal(aimLabel({ target: GHOUL, band: 'MEDIUM', aim: 'target' }, name), ' → Ziel Grave Ghoul', 'until .280: " → MEDIUM" for a chosen foe');
+    assert.equal(aimLabel({ target: GHOUL, band: 'MEDIUM', aim: 'target' }, name), ' → Target Grave Ghoul', 'until .280: " → MEDIUM" for a chosen foe');
     assert.equal(aimLabel({ target: GHOUL, band: 'MEDIUM', aim: 'band' }, name), ' → Band MEDIUM');
     assert.equal(aimLabel({ target: GHOUL }, name), ' → Grave Ghoul');
     // the composer takes both from here (model and view apart, ENT-316)
@@ -135,10 +135,10 @@ test('GPT-280-06: Dole within the lead, Wren without: an instruction to Dole cos
     assert.equal(dole.lead, true, 'until .280: the lead only when every companion agreed to it (asked.every)');
     assert.equal(wren.lead, false);
     assert.notEqual(ask.lead, true, 'not an instruction for everyone');
-    assert.equal(dole.button, 'Anweisen');
-    assert.match(dole.note, /^Führung vereinbart: Die Anweisung gilt sofort und kostet keinen Zug; die gewählte Aktion bleibt und wird danach gesendet\. Dole handelt in der eigenen Initiative\./);
-    assert.equal(wren.button, 'Statt der Aktion fragen');
-    assert.match(wren.note, /^Fragen ist Alarics Zug: Er wartet ab, die gewählte Aktion wird nicht ausgeführt\. Ob Wren zustimmt, entscheidet Wren selbst;/);
+    assert.equal(dole.button, 'Order');
+    assert.match(dole.note, /^Orders apply immediately without using a turn, your selected action follows\. Dole acts in initiative order\./);
+    assert.equal(wren.button, 'Ask instead');
+    assert.match(wren.note, /^Asking takes your turn. Alaric waits, replacing your selected action\. Wren can decline\./);
     assert.ok(ask.options.every((o) => o.lead === (o.value.split(' ')[0] === DOLE)));
     // the engine decides per companion as well (party_actions.js partyControl)
     let asked = 0;
@@ -158,11 +158,11 @@ test('GPT-280-06: Dole within the lead, Wren without: an instruction to Dole cos
     // uniform parties keep their texts: both within the lead, or neither
     const both = mixed(); both.party.agreements['party.wren'].terms.tactics = true;
     const all = TA.tacticAsk(both, content, { draft: true });
-    assert.equal(all.lead, true); assert.equal(all.button, 'Anweisen'); assert.equal(all.mixed, undefined);
-    assert.match(all.note, /Jede Person handelt in der eigenen Initiative/);
+    assert.equal(all.lead, true); assert.equal(all.button, 'Order'); assert.equal(all.mixed, undefined);
+    assert.match(all.note, /Each person acts in initiative order/);
     const none = mixed(); delete none.party.agreements[none.party.members[DOLE].agreement].terms.tactics;
     const no = TA.tacticAsk(none, content, { draft: false });
-    assert.equal(no.lead, undefined); assert.equal(no.button, 'Fragen und Zug abwarten'); assert.equal(no.summary, 'Taktik anfragen …');
+    assert.equal(no.lead, undefined); assert.equal(no.button, 'Ask and wait'); assert.equal(no.summary, 'Request tactics…');
     // the composer decides by the chosen option, not by the whole party
     const src = fs.readFileSync(new URL('../../src/action_composer.js', import.meta.url), 'utf8');
     assert.match(src, /if\(draft\(\) && !option\.lead\)/);

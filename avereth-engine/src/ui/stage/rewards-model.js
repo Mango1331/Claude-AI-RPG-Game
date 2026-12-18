@@ -81,12 +81,12 @@ export function rewardModel({ before, after, events = [] }, content) {
     const registered = !membership(before) && !!membership(after) && events.some(e => e.t === 'guild.registered');
     const learned = [];
     for (const { t, d } of player) {
-        if (t === 'class.evolved' && sh.evolution?.name) learned.push(['Klassenentwicklung', sh.evolution.name]);
-        if (t === 'passive.gained' && sh.passives?.[d.passive]) learned.push(['Neues Passiv', sh.passives[d.passive].name]);
+        if (t === 'class.evolved' && sh.evolution?.name) learned.push(['Class progression', sh.evolution.name]);
+        if (t === 'passive.gained' && sh.passives?.[d.passive]) learned.push(['New passive', sh.passives[d.passive].name]);
         if (t === 'skill.learned' || t === 'skill.evolved') {
             const id = d.skill || d.to;
             const name = sh.skills?.[id] && skillOf(content, id, after)?.name;
-            if (name) learned.push([t === 'skill.evolved' ? 'Weiterentwickelt' : 'Neue Fähigkeit', name]);
+            if (name) learned.push([t === 'skill.evolved' ? 'Evolved' : 'New skill', name]);
         }
     }
     const offers = events.some(e => e.t === 'decision.opened' && ['class','skill','passive'].includes(e.d.decision?.kind));

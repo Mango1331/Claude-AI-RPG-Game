@@ -101,6 +101,6 @@ test('Handel 1.5 / GPT-Korrektur 4: a firm narrated bid for engine-valued goods 
         price_gold: 120, said: '120 gold for the eight pelts', phase: 'firm', condition: null, pricing: { basis: 'total', quote: '120 gold for the eight pelts' } }] }, { msg: 50, prose });
     const bid = r.events.find((e) => e.t === 'offer.created' && e.d.offer.bid)?.d.offer;
     assert.equal(bid?.price_gold, 88, 'the engine price, not the narrated 120');
-    assert.ok(r.system.some((x) => /^PREISSCHILD — .* kauft .*Wolf Pelt.* · 88 Gold \(erzählt: 120 Gold; es gilt der Engine-Preis\)$/.test(x)), JSON.stringify(r.system));
+    assert.ok(r.system.some((x) => /^CONFIRMED PRICE — .* buys .*Wolf Pelt.* · 88 Gold \(quoted 120 gold, confirmed price applies\)$/.test(x)), JSON.stringify(r.system));
     assert.deepEqual(r.events.filter((e) => e.t === 'delta.rejected' && e.d.rule === 'price_told').map((e) => [e.d.item.told_gold, e.d.item.price_gold]), [[120, 88]]);
 });

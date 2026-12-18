@@ -32,7 +32,7 @@ export function pocketModel(m,plan) {
     add(target,'destination');
     for(const job of jobs)if(pins.length<5)add(job.target,'quest');
     const key=sheet+(['realm','world'].includes(page.t)?'-geo':'');
-    const here=m.pin && m.pin!==at?'Vor '+db[m.pin].n:pins.find(p=>p.here)?.name || page.n;
+    const here=m.pin && m.pin!==at?'Outside '+db[m.pin].n:pins.find(p=>p.here)?.name || page.n;
     const quest=jobs.find(j=>db[j.target]);
     const task=quest && quest.type+' · '+db[quest.target].n;
     return {key,bounds,pins,here,task,goal:goal?.name,area:page.n,coarse:!!(m.coarse || db[at].loose),
@@ -91,20 +91,20 @@ export function pocket(){
             if(!m && !moving)return clear();
             const ride=moving?(printedRoad(index,model,plan) || vignette(plan.mode)):pause && printedRoad(index,model,trip);
             if(ride && pause)ride.stopped=true;
-            const caption=pause?`Halt · ${pause.paid} / ${pause.total} Min.`:'Simulierte Reise ohne Positionsmessung';
-            const title=ride?[ride.name,m?.goal,caption].filter(Boolean).join(' · '):[m.area,m.coarse?'Nur Gebiet bekannt':'Standort · '+m.here,m.goal && 'Ziel · '+m.goal,m.task].filter(Boolean).join(' · ');
+            const caption=pause?`Stop · ${pause.paid} / ${pause.total} Min.`:'Simulated journey, no position tracking';
+            const title=ride?[ride.name,m?.goal,caption].filter(Boolean).join(' · '):[m.area,m.coarse?'Area only':'Location · '+m.here,m.goal && 'Target · '+m.goal,m.task].filter(Boolean).join(' · ');
             const face=ride?`<svg viewBox="0 0 240 148" aria-hidden="true" class="ap-nav"></svg>
-                <span>${pause?caption:esc(ride.name)+' · simuliert'}</span>
+                <span>${pause?caption:esc(ride.name)+' · simulated'}</span>
                 ${m?.goal?'<span class="ap-goal">⚑ '+esc(m.goal)+'</span>':''}`:`
                 ${drawing(m)}
-                <span>${m.coarse?'Gebiet':'◉'} ${esc(m.here)}</span>
+                <span>${m.coarse?'Area':'◉'} ${esc(m.here)}</span>
                 ${m.goal?'<span class="ap-goal">⚑ '+esc(m.goal)+'</span>':''}
                 ${m.task?'<span class="ap-task">◆ '+esc(m.task)+'</span>':''}`;
-            el.innerHTML=`<button type="button" class="ap-chart" data-avs-open="atlas" title="${esc(title)}" aria-label="Atlas öffnen · ${esc(title)}">
+            el.innerHTML=`<button type="button" class="ap-chart" data-avs-open="atlas" title="${esc(title)}" aria-label="Open atlas · ${esc(title)}">
                 ${face}
-            </button><button type="button" class="ap-hide" aria-label="Minimap ausblenden" title="Ausblenden · über ⚙ wieder einblenden">×</button>`;
+            </button><button type="button" class="ap-hide" aria-label="Hide minimap" title="Hide · restore in ⚙">×</button>`;
             el.lastElementChild.onclick=hide;
-            if(ride)last.stop=followRoad(el.querySelector('.ap-nav'),ride,model,departures.get(plan)??performance.now());
+            if(ride)last.stop=followRoad(el.querySelector('.ap-nav'),ride,model,departures.get(plan)??performance.now(),{panSeconds:plan?.panSeconds});
         }).catch(()=>{if(last?.el===el)clear();});
     }
     return {draw,clear};

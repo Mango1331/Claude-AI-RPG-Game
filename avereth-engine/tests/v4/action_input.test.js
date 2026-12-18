@@ -45,7 +45,7 @@ test('A02/A03/A07: stale target, MP and impossible range refuse without mutation
  const before=structuredClone(state);validateActionSelection(selection,state,content);assert.deepEqual(state,before);
  const {msg}=input(g,{...selection,target:'missing'});let calls=0;
  await prepareGenerationAsync(g.chat,content,{settings:{planner:true},llm:async()=>{calls++;return '{"commands":[]}';}});
- assert.equal(calls,0);assert.deepEqual(rec(msg).events,[]);assert.match(rec(msg).action_error,/Ziel/);
+ assert.equal(calls,0);assert.deepEqual(rec(msg).events,[]);assert.match(rec(msg).action_error,/Target/);
 });
 test('A16: regenerate/reload reuses action; changing booked choice cannot roll again',async()=>{
  const g=await fixture();input(g);const opts={settings:{planner:true},llm:async()=>'{"commands":[]}'};
@@ -196,7 +196,7 @@ test('A20: a late F plan cannot book after Stop or a changed input revision',asy
 test('A17/A19: editing unbooked text without revising its input identity refuses before planning',async()=>{
  const g=await fixture(),{msg}=input(g);msg.mes='Instead I drink a potion.';let calls=0;
  await prepareGenerationAsync(g.chat,content,{settings:{planner:true},llm:async()=>{calls++;return '{}';}});
- assert.equal(calls,0);assert.equal(rec(msg).events.length,0);assert.match(rec(msg).action_error,/Eingaberevision/);
+ assert.equal(calls,0);assert.equal(rec(msg).events.length,0);assert.match(rec(msg).action_error,/Review your input/);
 });
 test('A24: classified unknown remote completion makes exactly one Planner attempt and no booking',async()=>{
  const g=await fixture(),{msg}=input(g,selection,'I use the selected action.','hud_free');let calls=0;

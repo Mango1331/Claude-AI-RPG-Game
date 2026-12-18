@@ -49,7 +49,7 @@ test('The ride uses a visible direct road in either direction, never exposes hid
     const s=state('s09_party');
     plan.route=travelPlan(s,content,plan.from,plan.to);
     const road=printedRoad(index,m,plan);
-    assert.equal(road.name,'Kronstraße');
+    assert.equal(road.name,'Crown Road');
     assert.deepEqual(road.points,[[890,596],[957,630]]);
     assert.equal(printedRoad(index,m,{...plan,to:'secret'}),null);
     assert.equal(printedRoad(index,{...m,coarse:true},plan),null);
@@ -88,7 +88,7 @@ test('Atlas II · outside start, public directory on first entry, single stable 
     const start=projectAtlas(s,content,index);
     assert.equal(start.at,'vale-09c');
     assert.equal(pocketModel(start).pins.find(p=>p.here).key,'town.alderwatch');
-    assert.equal(pocketModel(start).here,'Vor Alderwatch');
+    assert.equal(pocketModel(start).here,'Outside Alderwatch');
     assert.ok(!start.db['town.alderwatch.at12']);
     assert.deepEqual(cityDirectory(s,s.scene.at),[]);
     s.mode='play';
@@ -136,4 +136,13 @@ test('Atlas IV · every city is connected through visible borders or its printed
     const west='town.stadt_bild.2',east='town.stadt_bild.4';
     assert.ok(bordering(index,west).includes(east));
     assert.deepEqual(bordering({db:{[west]:index.db[west]}},west),[]);
+});
+
+test('U36 · the approach scales with prior waits, independent of a confirmed halt',()=>{
+    const points=[[0,0],[80,0]];
+    const fast=travelCamera(points,0,false,false,10);
+    const slow=travelCamera(points,0,false,false,40);
+    assert.ok(fast(10).t>.85 && fast(10).t<1);
+    assert.ok(slow(10).t<fast(10).t);
+    assert.equal(travelCamera(points,.32,true,false,10)(3600).t,.32);
 });

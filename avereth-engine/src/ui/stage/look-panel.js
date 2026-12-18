@@ -4,7 +4,7 @@ import {place} from './cast-palette.js';
 import {options, normalizeLook, paintLook} from './look.js';
 import {rig, playRig} from './rig.js';
 
-const labels={hair:'Frisur',hairColor:'Haarfarbe',eyes:'Augenfarbe',cloth:'Kleidung',armor:'Rüstung'};
+const labels={hair:'Hairstyle',hairColor:'Hair color',eyes:'Eye color',cloth:'Clothing',armor:'Armor'};
 const supported=['warrior','mage','rogue'];
 
 function row(field){
@@ -21,17 +21,17 @@ export function chooseHero(host,api,choices,detail) {
     const drafts=choices.map(a=>normalizeLook(a.id,api.lookFor?.(a.id)));
     let index=Math.max(0,choices.findIndex(a=>a.id==='warrior')),tracks=[];
     host.innerHTML=`<section class="avs-create av-look">
-        <h2>Wähle deine Klasse</h2>
+        <h2>Choose your class</h2>
         <section class="av-classes">${choices.map((a,i)=>`<button type="button" data-start="${i}">
             <strong>${esc(a.name)}</strong><small>${esc(detail(a))}</small></button>`).join('')}</section>
         <article>
-          <button type="button" class="av-mirror" aria-pressed="false" aria-label="Gesicht vergrößern">
-            <span class="av-model"></span><span class="av-zoom">Gesicht ansehen</span>
+          <button type="button" class="av-mirror" aria-pressed="false" aria-label="Zoom in">
+            <span class="av-model"></span><span class="av-zoom">View face</span>
           </button>
           <section class="av-swatches">${Object.keys(labels).map(row).join('')}</section>
         </article>
-        <footer><button type="button" data-default>Vorgabe</button>
-        <button type="button" data-begin>Klasse wählen</button></footer>
+        <footer><button type="button" data-default>Default</button>
+        <button type="button" data-begin>Choose class</button></footer>
     </section>`;
     const find=key=>host.querySelector(key);
     const mirror=find('.av-mirror'),model=find('.av-model'),reset=find('[data-default]'),begin=find('[data-begin]');
@@ -56,7 +56,7 @@ export function chooseHero(host,api,choices,detail) {
             }
         }
         previewKey=key;
-        begin.textContent=name+' wählen';
+        begin.textContent='Choose '+name;
         const elapsed=tracks[0]?.currentTime || 0;
         stop();
         model.innerHTML=editable?rig({kind:'pc',role,look}):api.art({label:name});
@@ -71,7 +71,7 @@ export function chooseHero(host,api,choices,detail) {
     mirror.onclick=()=>{
         const close=mirror.classList.toggle('av-close');
         mirror.setAttribute('aria-pressed',String(close));
-        find('.av-zoom').textContent=close?'Ganze Figur':'Gesicht ansehen';
+        find('.av-zoom').textContent=close?'Full body':'View face';
     };
     reset.onclick=()=>{drafts[index]=normalizeLook(choices[index].id);paint();};
     begin.disabled=!!api.blocked;

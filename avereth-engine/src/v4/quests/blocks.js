@@ -147,7 +147,7 @@ const headCredit = (t, head) => `target:${t.dungeon}:${t.floor}:${head.slot.inst
  * head a company took and one ended before he took the contract never count.
  */
 defineBlock({
-    id: 'TARGET', label: 'Einzelziel', combat: true, dungeon: true, single: true, field: 'target',
+    id: 'TARGET', label: 'Target', combat: true, dungeon: true, single: true, field: 'target',
     book(b, p) {
         const lv = { dungeon: p.lv.dungeon, floor: p.lv.floor };
         const h = p.lv.head;
@@ -189,7 +189,7 @@ export function searchSite(q, o) {
 
 /** REACH: a site (anchor), latched at his first arrival there or under it after he took the contract. */
 defineBlock({
-    id: 'REACH', anchor: 'site', label: 'Aufsuchen',
+    id: 'REACH', anchor: 'site', label: 'Visit',
     book(b, p) {
         const at = b.pl.site(p.site, b.pl.area(p.site.area));
         const k = b.key('site');
@@ -226,7 +226,7 @@ defineBlock({
  * it at the turn-in (handover).
  */
 defineBlock({
-    id: 'RECOVER', anchor: 'object', label: 'Bergen',
+    id: 'RECOVER', anchor: 'object', label: 'Recover',
     book(b, p) {
         const at = b.pl.site(p.site, b.pl.area(p.site.area));
         const name = p.thing.name.slice(0, 80);
@@ -299,7 +299,7 @@ const fieldKeys = kind => (s, q, o) => [`site:${atlasOf(s, o.site)}`, `${kind}:$
 const lost = why => ({ ...none(why), impossible: true });
 
 defineBlock({
-    id: 'BRING', label: 'Lebend hinbringen', anchor: 'being', observe: bringEvents,
+    id: 'BRING', label: 'Escort alive', anchor: 'being', observe: bringEvents,
     book(b, p) {
         const f = fieldSite(b, p);
         if (f.error) return f;
@@ -331,7 +331,7 @@ defineBlock({
 });
 
 for (const drive of [false, true]) defineBlock({
-    id: drive ? 'DRIVE' : 'FREE', label: drive ? 'Vertreiben' : 'Zurückerobern', combat: !drive,
+    id: drive ? 'DRIVE' : 'FREE', label: drive ? 'Drive away' : 'Reclaim', combat: !drive,
     anchor: 'site', keys: fieldKeys('occupied'), observe: dutyEvents,
     book(b, p) {
         const f = fieldSite(b, p);
@@ -372,7 +372,7 @@ function bookFeature(b, p) {
     b.add({ ...f, block: p.block, feature, what: p.what, presence: !!p.presence, animal: p.animal || null });
 }
 defineBlock({
-    id: 'DISABLE', label: 'Beseitigen', anchor: 'site', book: bookFeature, why: featureWhy, keys: fieldKeys('feature'),
+    id: 'DISABLE', label: 'Remove', anchor: 'site', book: bookFeature, why: featureWhy, keys: fieldKeys('feature'),
     acceptWhy: (s, content, q, o) => !['active', 'passed'].includes(s.features[o.feature]?.status) ? 'already cleared' : null,
     evaluate: (s, content, q, o) => ['disabled', 'destroyed'].includes(s.features[o.feature]?.status)
         ? met(o.feature, o.work) : none('the obstacle still stands'),
@@ -380,7 +380,7 @@ defineBlock({
     result: o => `${o.what} removed`,
 });
 defineBlock({
-    id: 'KEEP', label: 'Schützen', book: bookFeature, why: featureWhy, keys: fieldKeys('kept'),
+    id: 'KEEP', label: 'Protect', book: bookFeature, why: featureWhy, keys: fieldKeys('kept'),
     observe: (s, c, q, o, emit, event, end) => { if (o.presence) dutyEvents(s, c, q, o, emit, event, end); },
     acceptWhy: (s, content, q, o) => !['active', 'passed'].includes(s.features[o.feature]?.status) ? 'protection target unavailable' : null,
     evaluate(s, content, q, o) {
@@ -443,7 +443,7 @@ const supplyCount = (s, content, o) => Object.values(s.objects).filter((x) => x.
 /** The units of his own that would count for this SUPPLY (a thing, by its class or name). */
 export const suppliesFor = (s, content, o, x) => supplyFits(s, content, o)(x);
 defineBlock({
-    id: 'SUPPLY', label: 'Beschaffen',
+    id: 'SUPPLY', label: 'Supply',
     book(b, p) {
         if (!p.what || !Number.isSafeInteger(p.qty) || p.qty < 1) return { error: 'invalid supply' };
         b.add({ block: 'SUPPLY', what: p.what, qty: p.qty, client: p.client, source: p.source || null, ...(p.goods ? { goods: p.goods, counts: p.counts || p.goods } : {}) });

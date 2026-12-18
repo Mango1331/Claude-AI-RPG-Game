@@ -37,7 +37,7 @@ function stall(scene, api) {
             <div class="avi-client">${figure}</div>
             <div class="avi-vendor">${shop.resident?rig(shop):(api.art || art)(shop)}</div>
             ${counter}
-            <div class="avi-caption"><span><em>${sale ? 'Verkauft' : 'Gekauft'} · </em>${Math.abs(change)} Gold</span><b>${esc(shop.label)}</b></div>
+            <div class="avi-caption"><span><em>${sale ? 'Sold' : 'Purchased'} · </em>${Math.abs(change)} Gold</span><b>${esc(shop.label)}</b></div>
             <div class="avi-goods">${wares(goods)}</div>${goldPile(change)}
         </div></div>`;
 }
@@ -66,7 +66,7 @@ export function playCounter(el, api, scene) {
     }
     function update(phase) {
         if (closing || disposed) return;
-        const text = phase || 'Zug läuft';
+        const text = (api.gesture==='trail' && !scene ? 'Tracking · ' : '') + (phase || 'Turn in progress');
         if (label.textContent !== text) label.textContent = text;
     }
     update(api.phase);

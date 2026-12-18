@@ -8,8 +8,8 @@
 // to ask. Whatever the voice, the engine books the round alike (localTurnEnd: the turn end of a reply without a report).
 //
 //   settings.combatNarration, the player's modes (src/settings.js PLAYER_MODES):
-//     'adaptive'    a social or story moment (a person who can be talked to, a known face, a companion, a boss, someone
-//                   who leaves or turns, the end of a fight against minds) is told; a turning point without that weight
+//     'adaptive'    a social or story moment (a known face, a companion, a special opponent, someone
+//                   who leaves or turns) is told; a turning point without that weight
 //                   (his peril, a beast's last stand, an elite hurt) gets a commentary; a round with no beat is local
 //     'narrated'    every round is told (the engine's value when the key is missing: tests, replay)
 //     'mechanical'  every such round stays local, the end of the fight too, except what is always told
@@ -50,7 +50,7 @@ import { specialTurn, negotiating } from './turn_kind.js';
 export { PLAYER_MODES } from '../settings.js';
 
 export const COMBAT_NARRATION = Object.freeze(['narrated', 'hybrid', 'hybrid_strict', 'mechanical', 'commentary', 'adaptive']);
-export const DIRECTOR_VERSION = 5;
+export const DIRECTOR_VERSION = 6;
 /** HP thresholds of the beats (a share of max HP); crossing one from above opens the story once. */
 export const THRESHOLDS = Object.freeze({ peril: 0.25, hurt: Object.freeze([0.5, 0.25]), champion: 0.5 });
 /**
@@ -72,7 +72,7 @@ const RANK = { A: 0, B: 1, C: 2 };
 /** The commentary's length in words: the request's guide, and the display's hard cut (a cut ends at a sentence). */
 export const COMMENT_WORDS = Object.freeze({ min: 30, max: 80, cut: 120 });
 /**
- * The longest the receipt waits for a commentary, in ms (fail-soft: then it stands alone, the answer is dropped). The
+ * The longest a commentary stays eligible for the current receipt, in ms (fail-soft: then it stands alone, the answer is dropped). The
  * request is not aborted: a local abort proves no remote end, and the provider lease (request_control.js) would then hold
  * the next told turn; the next call queues behind it instead.
  */
@@ -230,7 +230,9 @@ export function combatCue({ before, after, record: r, input, mode = 'narrated', 
     const all = V.social !== V.beat ? found.map((b) => (b.weight === 'beat' && socialBeat(b, { before, after, content, enc: seen }) ? { ...b, weight: 'social' } : b)) : found;
     const told = all.filter((b) => V[b.weight] === 'C');
     // the voice of a local round: 'comment' (B: a short commentary call) or 'none' (A: the receipt and the stage alone)
-    const strongest = all.reduce((x, b) => (RANK[V[b.weight] || 'A'] > RANK[x] ? V[b.weight] : x), V.none);
+    // Routine openings, damage and victories need only the receipt in Adaptive.
+    const voiced = mode === 'adaptive' ? all.filter(b => !['opening','talker','closing'].includes(b.beat)) : all;
+    const strongest = voiced.reduce((x, b) => (RANK[V[b.weight] || 'A'] > RANK[x] ? V[b.weight] : x), V.none);
     if (!told.length) return { local: true, mode, beats: [], seen: all, reason: 'local', voice: strongest === 'B' ? 'comment' : 'none' };
     const always = told.find((b) => b.weight === 'always');
     return no(always ? (['growth', 'world'].includes(always.beat) ? always.beat : 'always') : told.some((b) => b.weight === 'beat') ? 'beat' : told.some((b) => b.weight === 'social') ? 'social' : 'scope', told);
@@ -245,22 +247,23 @@ export const roundEncounter = (events) => (events || []).findLast((e) => e.t ===
 /** The combatant a beat names (its id after the colon: 'hurt:npc.x'), or null (a beat of the round as a whole). */
 const beatWho = (b) => (/^[a-z_]+:([^+]+)$/.exec(b.id || '')?.[1] || null);
 /**
- * adaptive: does this beat carry people, so that the narrator (N + X) should tell it? From booked data only: who can
- * be talked to (negotiators), a mind of its own (minded), a known face (known), his companions, a boss. A beast's last
- * stand, his own peril, an elite merely hurt: a commentary is enough.
+ * A speaking enemy is not necessarily a story character. Preserve established relationships,
+ * significant opponents, interventions and negotiated changes. A beast crossing half HP is visual.
  */
 export function socialBeat(b, { before, after, content, enc: round = null }) {
     const enc = after?.encounter || before?.encounter || round;
-    const c = (id) => enc?.combatants?.[id] || before?.encounter?.combatants?.[id] || null;
-    // known before this round: the fight's own memory (booked at its end) makes no face known
-    const person = (id) => { const x = c(id); return !!x && (minded(x, after, content) || known(before, id)); };
+    const cast = { ...before?.encounter?.combatants, ...enc?.combatants };
+    const important = x => x && (known(before, x.id) || ['boss','elite'].includes(x.fixed?.type));
+    const foe = x => x.side === 'hostile' && important(x);
     switch (b.beat) {
-        case 'opening': case 'talker': case 'ally': return true;
-        case 'cast': return !b.id.startsWith('joined:') || person(beatWho(b));
-        case 'champion': return c(beatWho(b))?.fixed?.type === 'boss' || person(beatWho(b));
-        case 'last': return person(beatWho(b));
-        case 'closing': return Object.values({ ...(before?.encounter?.combatants || {}), ...(enc?.combatants || {}) })
-            .some((x) => x.id !== 'pc' && (x.fixed?.type === 'boss' || (x.side === 'hostile' && minded(x, after, content)) || known(before, x.id)));
+        case 'ally': case 'cast': return true;
+        case 'opening': case 'talker': return Object.values(cast).some(foe);
+        case 'champion': {
+            const x = cast[beatWho(b)];
+            return !!x && (b.id.startsWith('champion_down:') || known(before, x.id) || minded(x, after, content));
+        }
+        case 'last': return important(cast[beatWho(b)]);
+        case 'closing': return Object.values(cast).some(x => x.id !== 'pc' && (important(x) || x.side === 'ally'));
         default: return false;
     }
 }
@@ -356,7 +359,7 @@ export function localCombatPanel(state, content, cue, { stage = true, world = []
         if (pools) lines.push(pools);
     }
     lines.push(...took, ...world);
-    lines.push('Every step: the stage, Zugbilanz.');
+    lines.push('See the turn summary for each action.');
     return lines.join('\n');
 }
 
@@ -538,12 +541,12 @@ export function combatSinceBlock(rounds, { beats = [], skillName = (id) => id, c
     const fights = fightsOf(rounds);
     // the commentaries of these rounds do not reach the narrator. It gets the booked
     // steps alone; a commentary binds nothing and founds no fact of the world (combat_local.comment stays in the record)
-    const ended = fights.filter((f) => f.at(-1).outcome.ended).length;
+
     const render = ({ late, pairs, ends = 'full', drop = 0 }) => {
         const kept = fights.slice(drop);
         const parts = kept.map((f, i) => fightLines(f, labels, skillName, { late, pairs, compact: ends === 'all' || (ends === 'earlier' && i < kept.length - 1) }));
         const span = fights.length === 1 && parts[0].rounds.length ? ` (round${parts[0].rounds.length > 1 ? `s ${parts[0].rounds[0]}–${parts[0].rounds.at(-1)}` : ` ${parts[0].rounds[0]}`})` : fights.length > 1 ? ` (${fights.length} fights)` : '';
-        const head = `COMBAT SINCE THE LAST REPLY — ${rounds.length === 1 ? 'one turn of his' : `${rounds.length} turns of his`}${span}, resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn${ended ? `; tell the end of ${ended > 1 ? 'each fight' : 'the fight'} and its aftermath briefly` : ''}):`;
+        const head = `COMBAT SINCE THE LAST REPLY — ${rounds.length === 1 ? 'one turn of his' : `${rounds.length} turns of his`}${span}, already resolved and shown. Background only: continue from the current input. Do not replay these rounds, their rewards or their aftermath. HP lost and deaths (†) are binding):`;
         const body = parts.flatMap((p, i) => (fights.length > 1 ? [`- Fight ${drop + i + 1}:`, ...p.lines.map((l) => `  ${l}`)] : p.lines));
         return [head, ...(drop ? [foldedFights(fights.slice(0, drop))] : []), ...body, why, length].filter(Boolean).join('\n');
     };

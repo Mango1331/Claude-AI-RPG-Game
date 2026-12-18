@@ -109,9 +109,9 @@ test('Voyage | browser loops, phase, confirmed crossing, voluntary skip and disp
         window.cues=[]; window.count=0;
         window.play=(motion='full')=>{
             window.ctrl=playVoyage(document.getElementById('view'),{state,plan,motion,pace:3,
-                phase:'Erzählung',sfx:name=>window.cues.push(name),onDone:()=>window.count++});
+                phase:'Narration',sfx:name=>window.cues.push(name),onDone:()=>window.count++});
         };
-        window.finish=()=>window.ctrl.finish({state:{scene:{at:plan.to},places:{[plan.to]:{name:'Gilde'}}},
+        window.finish=()=>window.ctrl.finish({state:{scene:{at:plan.to},places:{[plan.to]:{name:'Guild'}}},
             events:[{t:'scene.moved',d:{at:plan.to}}]});
         window.play();
         // Inspect synchronously, before the first requestAnimationFrame.
@@ -120,8 +120,8 @@ test('Voyage | browser loops, phase, confirmed crossing, voluntary skip and disp
     },{plan,state:s});
     assert.deepEqual(initial,['40.5%',255]);
     await page.waitForSelector('.avv-hero[data-gait="walk"]');
-    await page.evaluate(()=>window.ctrl.update('Weltabgleich'));
-    assert.equal(await page.innerText('[role="status"]'),'Weltabgleich');
+    await page.evaluate(()=>window.ctrl.update('World update'));
+    assert.equal(await page.innerText('[role="status"]'),'World update');
     assert.ok(await page.evaluate(()=>document.getAnimations().some(a=>a.effect.getTiming().iterations===Infinity)));
     assert.ok(!await page.locator('.avv-journey').getAttribute('data-result'));
     await page.evaluate(()=>{window.finish();window.ctrl.cancel();window.ctrl.update('stale');});

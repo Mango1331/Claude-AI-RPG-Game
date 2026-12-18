@@ -174,6 +174,21 @@ function cuff(c,length) {
         path(c[2],'M-6 -23 6 -22 5 -5 0 -3Z')+path(c[3],'M0 -24 6 -22 3 -8Z')+
         pen(gold,2,'M-8 -21 0 -18 8 -22M-6 -5 0 -3 6 -5'));
 }
+// Unarmed residents have shirt sleeves, soft cuffs and a relaxed palm.
+function sleeveAndHand(j,far,c,[skin,light,shade]) {
+    const hand=j(far?'farHand':'hand',0,28,
+        ink(skin,'M-4 -3Q-7 0 -4 5L-1 9Q2 11 4 7L5 3Q8 2 7 -1L4 -4Z')+
+        path(shade,'M-4 0L-1 6 3 8 1 9 -3 6Z')+
+        pen(shade,1,'M1 3 3 7 M-2 4 0 8 M4 0 5 3')+pen(light,1.3,'M0 -1 3 0'));
+    const forearm=j(far?'farElbow':'elbow',0,28,
+        ink(c[1],'M-8 -3Q1 -10 8 -2L6 21 3 25 -6 22Z')+
+        path(c[2],'M-2 1L6 -1 4 17 1 20Z')+hand+
+        ink('#efdbab','M-7 18Q0 21 7 18L6 25 -6 25Z')+dot(brass,-2,22,1.4));
+    return j(far?'farShoulder':'shoulder',far?15:-14,-42,j(far?'farArm':'arm',0,0,
+        ink(c[1],'M-9 5Q-10 -10 1 -8Q12 -7 9 10L7 28 -7 29Z')+
+        path(c[2],'M-5 2Q3 -9 7 1L5 16 2 22 0 10Z')+
+        pen(c[0],1.3,'M-6 15L1 21 -5 19')+forearm));
+}
 function arm(j,type,c,plate,far,weapon,trim,shield) {
     const mage=type==='mage';
     const prop=(weapon==='bow')!==far?'':weapon==='staff'?staff:weapon==='sword'?blade(-88,steel[2]):
@@ -235,8 +250,9 @@ function person(type,j,weapon,look) {
     // standing silhouette, even with swept hair or a helmet.
     const head=ink(dark,'M-7 0 -6 -11 4 -11 6 0Z')+path('#c27b56','M-1 -8 4 -8 5 -1 -2 -3Z')+
         group(visage,'transform="translate(0 -5) scale(.73 .78)"');
-    const neck=look&&rogue?foldedHood(c,look.armor):collar(c,plate,look?.armor);
-    const sash=look&&rogue?fastener('rogue',look.armor):'';
+    const sleeves=far=>resident?sleeveAndHand(j,far,c,look.skin):arm(j,type,c,plate,far,weapon,look?.armor,far?look?.shield:null);
+    const neck=resident?ink('#f5e1b4','M-9 -52 5 -46 15 -52 13 -42 8 -37 5 -44 0 -37 -9 -43Z'):look&&rogue?foldedHood(c,look.armor):collar(c,plate,look?.armor);
+    const sash=!resident&&look&&rogue?fastener('rogue',look.armor):'';
     // Cloth and plume follow through after the shoulder has settled.
     const scarf=j('scarf',-10,-49,
         ink(c[0],'M5 -2Q-8 -7 -24 2C-43 13 -46 -3 -72 8L-61 9 -69 15Q-59 10 -42 14Q-31 16 -19 9L2 4Z')+
@@ -244,11 +260,14 @@ function person(type,j,weapon,look) {
         pen(c[3],1.2,'M-56 6Q-47 6 -41 8T-22 4 M-18 7 -7 3')+
         pen(light,.9,'M-64 12 -54 10 -46 13 M-54 6 -50 11'));
     return j('body',0,0,
-        j('cape',-11,-48,group(cloak(c,rogue),resident ? (resident.craft==='road'?'transform="scale(.95 .85)"':'transform="scale(.68 .43)"') : rogue?'transform="scale(.95 .6)"':''))+(resident?'':scarf))+
+        j('cape',-11,-48,resident && resident.craft!=='road'?'':group(cloak(c,rogue),resident?'transform="scale(.95 .85)"':rogue?'transform="scale(.95 .6)"':''))+(resident?'':scarf))+
         leg(j,plate,true)+leg(j,plate,false)+
-        j('chest',0,0,stowed+back+arm(j,type,c,plate,true,weapon,look?.armor,look?.shield)+
-            j('skirt',0,0,tunic(type,c,plate,form))+
-            chest(c,plate)+(form==='light'?harness(look.armor):'')+sash+(resident?residentCoat(look):'')+belt+j('head',4,-52,head)+neck+arm(j,type,c,plate,false,weapon,look?.armor));
+        j('chest',0,0,stowed+back+sleeves(true)+
+            j('skirt',0,0,resident && ['ink','leaf'].includes(resident.craft)?
+                ink(c[0],'M-16 -9 15 -9 28 48 9 51 3 32 -1 53 -30 47Z')+
+                path(c[1],'M-13 0 13 0 21 42 11 44 2 23 -4 47 -22 43Z')+
+                pen(c[3],2,'M-28 43 -3 48 3 23 11 46 25 43'):tunic(type,c,plate,form))+
+            chest(c,plate)+(form==='light'?harness(look.armor):'')+sash+(resident?residentCoat(look):belt)+j('head',4,-52,head)+neck+sleeves(false));
 }
 const fur='#778398',pelt='#acb5c3',snow='#ebe7d7',shadow='#46516a';
 function paw(j,front,far) {
@@ -300,9 +319,28 @@ function mist(j) {
 export function drawActor(type,p,weapon,creature,look) {
     const j=hinge(p);
     const art=creature?castBody(type,weapon,p):j('root',0,0,
-        type==='wolf'?wolf(j):type==='unknown'?mist(j):person(type,j,weapon,look));
+        type==='crow'?crow(j):type==='wolf'?wolf(j):type==='unknown'?mist(j):person(type,j,weapon,look));
     const coat=look?.resident;
     const width=coat?.cut==='broad'?1.16:coat?.cut==='fitted' ? .91:1;
     const image=coat?group(art,`data-resident="true" transform="translate(80 196) scale(${width} .965) translate(-80 -196)"`):art;
     return `<svg class="avs-rig" data-rig="${type}" data-weapon="${weapon}"${look?` data-armor="${look.armorForm}"`:''}${look?.stowed?' data-stowed="true"':''} aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 160 200" style="overflow:visible;pointer-events:none" stroke-linecap="round" stroke-linejoin="round">${image}</svg>`;
+}
+
+// A corvid folds its wing against its body at rest. The shell track on
+// the small-creature rig opens it during a hop or strike.
+function crow(j){
+    const legs=[-9,6].map(x=>place(x,12,
+        pen(line,3,'M0 0 -4 12 0 24 11 28 M0 24 -7 28 M0 24 4 29')+
+        pen('#77798e',1,'M-3 13 1 23 8 26'))).join('');
+    const wing=ink('#202438','M9 -9Q-14 -24 -34 -8L-62 21 -49 18 -53 24 -39 20 -41 24Q7 16 9 -9Z')+
+        path('#454d69','M3 -6Q-15 -18 -33 -4L-47 10 -28 0 -32 5 -17 0 -21 5 -9 2Z')+
+        pen('#818fa9',1.8,'M-4 -9Q-20 -13 -30 -5 M-33 5 -46 15 M-26 7 -39 17 M-17 8 -29 16');
+    return j('body',0,0,legs+
+        ink('#16172a','M-18 -9 -63 15 -59 21 -64 25 -15 12Q24 35 27 -14L13 -23Z')+
+        path('#343852','M-17 0L20 -19Q24 13 1 16Z')+
+        j('head',20,-19,ink('#1c2034','M-18 7Q-12 -20 9 -15L18 -8 16 4 4 12 1 20 -5 16 -10 19Z')+
+            path('#535976','M-11 -5Q-4 -17 10 -11L14 -8 4 -9Z')+
+            ink('#51556a','M12 -7Q32 -8 37 2L15 4Z')+pen(line,1.3,'M16 0 34 1')+
+            dot(gold,6,-5,3.8)+dot(line,7,-5,2.4)+dot(shine,6,-6,1))+
+        j('shell',3,-3,wing));
 }

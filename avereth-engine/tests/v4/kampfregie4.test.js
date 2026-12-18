@@ -52,7 +52,7 @@ function hudRound(chat, skill = 'mage.arcane_wave') {
     const target = availableActions(s, content).targets.find((t) => t.hostile).id;
     const selection = { id: `h${chat.length}`, kind: 'attack', skill, target, approach: true };
     const mes = naturalText(selection, s, content);
-    chat.push({ is_user: true, mes, extra: { avereth_action_input: { v: 1, id: `i${chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(chat), text: mes, label: 'Angriff', generated: true } } });
+    chat.push({ is_user: true, mes, extra: { avereth_action_input: { v: 1, id: `i${chat.length}`, revision: 1, selection, mode: 'hud_roleplay', base_revision: actionPrefix(chat), text: mes, label: 'Attack', generated: true } } });
     return chat.length - 1;
 }
 /** What the host does with a panel answer: the input becomes a System line, the panel a System message. */
@@ -354,6 +354,7 @@ test('Kampfregie .303 (T10): a told round of adaptive carries the card of a know
         const seen = [];
         for (let n = 0; n < 2; n++) {
             const u = hudRound(chat, 'mage.flame_lance');
+            if (n === 1) chat[u].extra.avereth_action_input.narrate = true;
             const r = await prepareGenerationAsync(chat, content, { settings: SETTINGS(mode), llm: noModel });
             seen.push(r);
             if (r.action === 'panels') settle(chat, r);
@@ -362,7 +363,7 @@ test('Kampfregie .303 (T10): a told round of adaptive carries the card of a know
         }
         contexts[mode] = seen;
     }
-    assert.deepEqual(contexts.adaptive.map((r) => r.action), ['panels', 'context'], 'a quiet round local, the boss badly hurt told (social)');
+    assert.deepEqual(contexts.adaptive.map((r) => r.action), ['panels', 'context'], 'a quiet round local, requested narration on the next round');
     const card = cardOf(contexts.adaptive[1].context.text);
     assert.ok(card.some((l) => /^ {2}shared with Alaric: in his party since/.test(l)), card.join('\n'));
     assert.ok(card.some((l) => /^ {2}also remembers: .*\[Day 1, 12:35\] Fight at Old Crown Catacombs/.test(l)), card.join('\n'));

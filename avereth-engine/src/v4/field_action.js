@@ -60,7 +60,7 @@ export function fieldEvents(s, content, dice, emit, action) {
         // the watch's own judgement (objectives.js watchWindows) brings the alarm's animals into the scene
         const was = new Set(s.scene.present);
         advance(until > 0 ? Math.min(minutes, until) : minutes);
-        text += s.scene.present.some(x => !was.has(x)) ? ` · Alarm! ${o.animal.species}` : ' · Ablösung erreicht';
+        text += s.scene.present.some(x => !was.has(x)) ? ` · Alarm! ${o.animal.species}` : ' · relief arrived';
     } else {
         const capture = act === 'catch';
         const roll = check(s, content, dice, emit, { seq: 1, label, stat: capture ? 'AGI' : 'WIL', difficulty: 'easy', feature: null, aim: act });

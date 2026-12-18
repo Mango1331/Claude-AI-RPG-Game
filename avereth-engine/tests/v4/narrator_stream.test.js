@@ -43,3 +43,16 @@ test('empty metering stop for the same generation preserves a completed narratio
         assert.deepEqual(receipts,[valid]);
     }
 });
+
+test('M68: cut a role change across SSE packets and network chunks, preserve dialogue and stop', async () => {
+    const { narratorProse,guardNarratorStream } = await import('../../src/v4/narrator_stream.js');
+    const good = '“User: <hello>,” she said. Four crows stirred.';
+    const parts = [good, '<|us','er|>','Alaric killed one.'];
+    assert.equal(narratorProse(parts.join('')),good);
+    assert.equal(narratorProse('<|user|>attack'),'');
+    const raw = [...parts.map(content=>JSON.stringify({choices:[{delta:{content}}]})),stop,done].map(x=>'data: '+x+'\r\n\r\n').join('');
+    const stream = new ReadableStream({start(c){ for (const byte of new TextEncoder().encode(raw)) c.enqueue(Uint8Array.of(byte)); c.close(); }});
+    const result = await guardNarratorStream(new Response(stream)).text();
+    assert.ok(result.includes(done) && result.includes(stop));
+    assert.equal(result.split('\r\n').filter(l=>l.startsWith('data: {')).map(l=>JSON.parse(l.slice(6)).choices[0].delta.content).join(''),good);
+});

@@ -3,24 +3,24 @@
 import { serviceTags } from './routes_data.js';
 
 export const facilities = {
-    smith: ['Blacksmith', 'Schmiede', 'smith'],
-    herbs: ['Alchemist', 'Alchemie', 'apothecary'],
-    arcane: ['Magic Shop', 'Magie', 'arcane'],
-    game: ['Game Store', 'Jagdbedarf', 'monster_parts'],
-    goods: ['General Store', 'Versorgung', 'general'],
-    armor: ['Armorer', 'Ausrüstung', 'leather'],
-    guild: ["Adventurers’ Guild", 'Gilde'],
-    inn: ['Inn', 'Unterkunft', 'inn'],
-    market: ['Market', 'Markt', 'market'],
-    temple: ['Temple', 'Kult'],
-    healer: ['Healer', 'Heilung'],
-    academy: ['Academy', 'Lehre'],
-    library: ['Library', 'Bibliothek'],
-    civic: ['Town Hall', 'Verwaltung'],
-    guard: ['City Watch', 'Wache'],
-    dock: ['Harbor', 'Hafen']
+    smith: ['Blacksmith', 'Smithy', 'smith'],
+    herbs: ['Alchemist', 'Alchemy', 'apothecary'],
+    arcane: ['Magic Shop', 'Magic', 'arcane'],
+    game: ['Game Store', 'Hunting supplies', 'monster_parts'],
+    goods: ['General Store', 'Supplies', 'general'],
+    armor: ['Armorer', 'Equipment', 'leather'],
+    guild: ["Adventurers’ Guild", 'Guild'],
+    inn: ['Inn', 'Lodging', 'inn'],
+    market: ['Market', 'Market', 'market'],
+    temple: ['Temple', 'Worship'],
+    healer: ['Healer', 'Healing'],
+    academy: ['Academy', 'Education'],
+    library: ['Library', 'Library'],
+    civic: ['Town Hall', 'Administration'],
+    guard: ['City Watch', 'Guard'],
+    dock: ['Harbor', 'Harbor']
 };
-const byTag = Object.fromEntries(Object.entries(facilities).map(([k,[,tag]])=>[tag,k]));
+const byTag = {Schmiede:'smith',Alchemie:'herbs',Magie:'arcane',Jagdbedarf:'game',Versorgung:'goods',Ausrüstung:'armor',Gilde:'guild',Unterkunft:'inn',Markt:'market',Kult:'temple',Heilung:'healer',Lehre:'academy',Bibliothek:'library',Verwaltung:'civic',Wache:'guard',Hafen:'dock'};
 const bySymbol = {guild:'guild',inn:'inn',temple:'temple',chapel:'temple',market:'market',
     forge:'smith',jewel:'arcane',academy:'academy',pier:'dock',jetty:'dock'};
 const types = {smith:'forge',game:'hunt',goods:'store',herbs:'flask',healer:'heal',library:'book',

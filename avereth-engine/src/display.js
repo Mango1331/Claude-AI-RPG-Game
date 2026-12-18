@@ -538,7 +538,7 @@ function recordLines(name, r) {
         // area_band and target, as booked), and how many it struck; never the first struck as if it were the aim. A record
         // without area_band (a single target, an older record) keeps the line as it was; no anchor is made up
         const struck = new Set((r.strikes || []).filter((s) => !(s.hit && !s.hit.success)).map((s) => s.target)).size;
-        const aim = r.area_band ? `Band ${r.area_band}${r.target ? ` (Anker: ${name(r.target)})` : ''} · ${struck} getroffen` : name(r.strikes?.[0]?.target || r.target);
+        const aim = r.area_band ? `Band ${r.area_band}${r.target ? ` (Anchor ${name(r.target)})` : ''} · ${struck} getroffen` : name(r.strikes?.[0]?.target || r.target);
         const lines = [sys(`${who}${move}: ${r.skill_name}${r.opening ? ' (AMBUSH opening)' : ''}${r.first_strike ? ' (FIRST STRIKE)' : ''} → ${aim}${cost}${ammo}${back}`)];
         const many = (r.strikes || []).length > 1;
         for (const [i, s] of (r.strikes || []).entries()) {
@@ -555,7 +555,7 @@ function recordLines(name, r) {
         }
         return lines;
     }
-    if (r.kind === 'sidestep') return [sys(`${who}: Ausweichen · −25 % Distanzschaden bis zum nächsten eigenen Zug`)];
+    if (r.kind === 'sidestep') return [sys(`${who}: Dodge · −25% ranged damage until your next turn`)];
     if (r.kind === 'skill') return [sys(`${who}: ${r.skill_name}${cost}${r.effects?.length ? ` — ${r.effects.join('; ')}` : ''}`)];
     // Patch 7.2: a restorative drunk as his main action
     if (r.kind === 'item' && r.restore) return [sys(`${who}: ${r.step ? `moves (${String(r.step).replace(/ -> /g, ' → ')}), then ` : ''}drinks ${String(r.item_name).replace(/[<>`]/g, '')} → ${r.restore.resource.toUpperCase()} ${r.restore.before} + ${r.restore.amount} = ${r.restore.after}${r.restore.amount < r.restore.of ? ` (max ${r.restore.max})` : ''}${ammo}`)];

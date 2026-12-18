@@ -52,34 +52,34 @@ test('E10 Party pane: the contract work credited to a companion is shown with th
     const s = foldChat(CHAT, 46).state, quest = s.quests['quest.rid_the_coldwell_boathouses_of_the_dock_bear'];
     assert.deepEqual(quest.party_work['mon.creaturedock_bear'], ['pc', 'npc.ossen']);
     const p = pane(s);
-    assert.ok(p.box.textContent.includes(`Angerechnet: ${quest.title}`), 'Ossen\'s line names the contract');
+    assert.ok(p.box.textContent.includes(`Counted ${quest.title}`), 'Ossen\'s line names the contract');
     // once the contract is done the line is gone (only active contracts)
     const after = pane(foldChat(CHAT, 47).state);
-    assert.ok(!after.box.textContent.includes('Angerechnet:'));
+    assert.ok(!after.box.textContent.includes('Counted'));
     assert.deepEqual([...p.sent, ...after.sent], [], 'opening and reading send nothing');
 });
 
 test('E10 Party pane (D3): paying a claim asks again in the same row; only "Ja, zahlen" sends exactly #party pay <claim> <due>', () => {
     const paid = foldChat(CHAT, 47).state;
     assert.equal(paid.party.claims[CLAIM].paid, 165, 'the archived claim was paid at the desk');
-    assert.equal(pane(paid).find(/^Anspruch bezahlen/), undefined, 'nothing due, nothing to pay');
+    assert.equal(pane(paid).find(/^Pay share/), undefined, 'nothing due, nothing to pay');
     const s = structuredClone(paid);
     s.party.claims[CLAIM].paid = 0;
-    const p = pane(s), pay = p.find(/^Anspruch bezahlen/);
+    const p = pane(s), pay = p.find(/^Pay share/);
     assert.match(pay.textContent, /165 gold/);
     pay.onclick();
     const row = pay.nextElementSibling;
     assert.equal(row?.dataset.partyConfirm, '1');
-    assert.match(row.textContent, /Wirklich zahlen\? Die Münzen gehen sofort über\./);
-    assert.equal(focused?.textContent, 'Abbrechen', 'the safe choice has the focus');
+    assert.match(row.textContent, /Pay now\? Coins transfer immediately\./);
+    assert.equal(focused?.textContent, 'Cancel', 'the safe choice has the focus');
     pay.onclick();
     assert.equal(p.buttons().filter((b) => b.dataset.partyPayYes).length, 1, 'a second click adds no second row');
     assert.deepEqual(p.sent, [], 'asking sends nothing');
-    p.find(/^Abbrechen$/).onclick();
+    p.find(/^Cancel$/).onclick();
     assert.equal(pay.nextElementSibling?.dataset?.partyConfirm, undefined, 'cancelled: the row is gone');
     assert.deepEqual(p.sent, []);
     pay.onclick();
-    p.find(/^Ja, zahlen$/).onclick();
+    p.find(/^Yes, pay$/).onclick();
     assert.deepEqual(p.sent, [`#party pay ${CLAIM} 165`]);
 });
 
@@ -88,9 +88,9 @@ test('E10 Party pane: a changed world between asking and "Ja, zahlen" sends noth
     s.party.claims[CLAIM].paid = 0;
     let stamp = 'r1';
     const p = pane(s, { stamp: () => stamp });
-    p.find(/^Anspruch bezahlen/).onclick();
+    p.find(/^Pay share/).onclick();
     stamp = 'r2';
-    p.find(/^Ja, zahlen$/).onclick();
+    p.find(/^Yes, pay$/).onclick();
     assert.deepEqual(p.sent, []);
-    assert.deepEqual(p.told, ['Die Welt hat sich geändert. Auswahl prüfen.']);
+    assert.deepEqual(p.told, ['The world has changed. Check your selection.']);
 });

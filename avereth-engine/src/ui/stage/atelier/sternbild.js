@@ -29,8 +29,8 @@ export function zodiac({state,axis,action,hint,badge,pressed,escape,de,power,met
         <path d="M50 2L98 50 50 98 2 50Z" opacity=".33"/>${lines}</svg>
         <div class="axis">${icon(branch,32)}${branch} · ${state.effective[branch]}</div>${stars}</div>
       <section><div class="row wrap">${axes.map(x=>action('axis:'+x.key,icon(x.key,16)+x.label,'outline',pressed(branch===x.key))).join('')}</div>
-      <p>${lit.length} von ${points.length} Künsten nutzen ${focus.label} direkt. ${plus?'Die Werte rechts zeigen die Probe mit einem freien Punkt mehr in '+branch+'.':'Die Zeilen zeigen den Istwert.'}</p>
+      <p>${lit.length} of ${points.length} skills use ${focus.label} direkt. ${plus?'Values on the right preview one extra point in '+branch+'.':'Rows show current values.'}</p>
       <div class="starList">${steps}</div></section>
       </div>
-      <p class="finePrint">Nur erlernte Techniken. Linien zeigen eine gemeinsame Berechnungsgrundlage. Sie geben weder Lernwege noch Synergieboni vor. Die Ein-Punkt-Probe beginnt beim getragenen Stand.</p>`;
+      <p class="finePrint">Learned techniques only. Lines indicate shared scaling, without bonuses or prerequisites. The one-point preview uses your equipped gear.</p>`;
 }

@@ -73,6 +73,21 @@ export function sceneryFor(state,content) {
 }
 
 const pending = new WeakMap();
+// Keep only recent, successfully displayed pack resources. No ST URLs,
+// callbacks, stage elements or guessed destinations in this working set.
+const recent = new Map();
+function rememberPlate(key,pic) {
+    recent.delete(key);
+    recent.set(key,pic);
+    const pixels = image => image.naturalWidth*image.naturalHeight;
+    let size = 0;
+    for (const image of recent.values()) size += pixels(image);
+    while (recent.size > 4 || size > 7_000_000) {
+        const oldest = recent.keys().next().value;
+        size -= pixels(recent.get(oldest));
+        recent.delete(oldest);
+    }
+}
 
 // If an incomplete install lacks a plate, show a bounded tile of the old stage illustration.
 function legacy(el,index) {
@@ -82,7 +97,7 @@ function legacy(el,index) {
     tile.style.backgroundPosition = (index%2 ? '99.5%' : '.5%')+' '+(index%4 > 1 ? '99.5%' : '.5%');
     el.replaceChildren(tile);
     el.dataset.scene = 'legacy';
-    el.title = 'Illustrative Ersatzkulisse';
+    el.title = 'Fallback scenery';
 }
 
 /** The ST layer owns all file discovery and manual overrides. The stage never writes to it. */
@@ -102,7 +117,8 @@ export function setScenery(el,state,content,source='pack') {
     if (pending.get(el) === token) return;
     pending.set(el,token);
     const show = url => {
-        const pic = new Image();
+        const cached = !url && recent.get(key);
+        const pic = cached || new Image();
         const plate = el.ownerDocument.createElement('span');
         plate.className = 'avs-backdrop';
         el.replaceChildren(plate);
@@ -110,7 +126,9 @@ export function setScenery(el,state,content,source='pack') {
         el.dataset.light = url ? 'natural' : light;
         el.title = url ? 'ST-Medium' : 'Avereth III';
         pic.onload = () => {
+            pic.onload = pic.onerror = null;
             if (plate.parentNode !== el) return;
+            if (!url) rememberPlate(key,pic);
             // Keep the focused layer at or below natural size, even on an ultrawide display.
             plate.style.setProperty('--aw',pic.naturalWidth+'px');
             plate.style.setProperty('--ah',pic.naturalHeight+'px');
@@ -129,7 +147,10 @@ export function setScenery(el,state,content,source='pack') {
             if (url) show(null);
             else legacy(el,fallback);
         };
-        pic.src = url || new URL('./scenery/'+key+'.webp',import.meta.url).href;
+        if (!cached) pic.src = url || new URL('./scenery/'+key+'.webp',import.meta.url).href;
+        // A resident resource exposes its dimensions synchronously. Don't
+        // leave an empty plate until the queued load event on a revisit.
+        if (pic.complete && pic.naturalWidth) pic.onload?.();
     };
     show(local);
 }

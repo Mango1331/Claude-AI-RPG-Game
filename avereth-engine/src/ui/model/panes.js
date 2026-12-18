@@ -59,11 +59,11 @@ export function questsModel(s, content) {
         const g = guild && active && isV2(q) ? goalState(s, content, q) : null;
         // Nutzertest D4 (ENT-431): the place of a thing to recover is where it was lost, a hint (found anywhere, it counts);
         // the REACH of it in a recover contract is no condition of the full goal
-        const note = (o) => o.block === 'RECOVER' && o.where ? ` (verloren bei: ${o.where}; ein Fund anderswo zählt auch)` : searchSite(q, o) ? ' (für das volle Ziel nicht nötig)' : o.where ? ` (Suchgebiet: ${o.where})` : '';
+        const note = (o) => o.block === 'RECOVER' && o.where ? ` (lost near ${o.where}, finds elsewhere also count)` : searchSite(q, o) ? ' (optional for full reward)' : o.where ? ` (search area ${o.where})` : '';
         const goals = g ? (q.objectives || []).map((o) => {
             const end = windowEnd(q, o);
-            const time = end === null ? '' : ` · ${({ by: 'bis', at: 'am Stichtag', hold: 'durchgehend bis' })[o.window.judge]} ${formatClock(end)}`;
-            const terms = o.work || o.block === 'SUPPLY' ? blockOf(o.block).line(o, q) : `${o.what || o.id}${note(o)}`;
+            const time = end === null ? '' : ` · ${({ by: 'until', at: 'on the deadline', hold: 'continuously until' })[o.window.judge]} ${formatClock(end)}`;
+            const terms = o.work || o.block === 'SUPPLY' ? blockOf(o.block).line(o, q) : `${o.block === 'DEFEAT' ? o.qty + ' ' : ''}${o.what || o.id}${note(o)}`;
             return { text: `${blockOf(o.block)?.label || o.block}: ${terms}${time}`,
                 ...(searchSite(q, o) ? { optional: true } : {}), done: !!g.objectives[o.id]?.met, impossible: !!g.objectives[o.id]?.impossible };
         }) : null;
@@ -73,7 +73,7 @@ export function questsModel(s, content) {
             goal: guild ? goalText(s, content, q, { danger: true }).replace(/^ — /, '') : (q.desired_end_state || ''),
             reward: Number.isInteger(q.payout_gold) ? q.payout_gold : null, target: target && s.places[target] ? target : null,
             targetName: target && s.places[target] ? placeName(s, target) : null,
-            turnIn: guild && active ? (here ? (can ? { ok: true, ...(settles ? { pay: settles.amounts.pay_gold ?? 0 } : {}) } : { ok: false, reason: 'Noch nicht abgabebereit.' }) : { ok: false, reason: 'Abgeben nur in einer Gildenhalle.' }) : null,
+            turnIn: guild && active ? (here ? (can ? { ok: true, ...(settles ? { pay: settles.amounts.pay_gold ?? 0 } : {}) } : { ok: false, reason: 'Not ready to turn in.' }) : { ok: false, reason: 'Turn in quests at a guild hall.' }) : null,
             hall: hall && s.places[hall] ? hall : null, hallName: hall && s.places[hall] ? placeName(s, hall) : null,
             abandon: active ? { desk: !!here, guild } : null });
     }
@@ -90,7 +90,7 @@ export function paymentsModel(s, content) {
     return (s.decisions || []).filter((d) => openCard(d) && d.turn === s.turn && d.at === s.scene?.at && visibleToPc(s, d.seller))
         .map((d) => {
             const incoming = d.route === 'sale' || d.route === 'receipt';
-            return { id: d.id, route: d.route, amount: d.amount_gold, amountText: formatGold(d.amount_gold), payee: d.route === 'registration' && d.seller === 'guild' ? 'Gilde' : knownSeller(s, content, d.seller),
+            return { id: d.id, route: d.route, amount: d.amount_gold, amountText: formatGold(d.amount_gold), payee: d.route === 'registration' && d.seller === 'guild' ? 'Guild' : knownSeller(s, content, d.seller),
                 what: d.what && d.what !== 'a payment' ? String(d.what).slice(0, 80) : null, enough: incoming || coin >= d.amount_gold,
                 afterText: formatGold(incoming ? coin + d.amount_gold : Math.max(0, coin - d.amount_gold)) };
         });
@@ -128,7 +128,7 @@ export function presentModel(s, content) {
     return { people, ground, features };
 }
 
-const CATEGORY = [['equipment', 'Ausrüstung'], ['consumable', 'Verbrauchsgüter'], ['food', 'Nahrung'], ['tool', 'Werkzeug und Sonstiges']];
+const CATEGORY = [['equipment', 'Equipment'], ['consumable', 'Consumables'], ['food', 'Food'], ['tool', 'Tools and supplies']];
 
 /**
  * What he carries, by kind, with the units he holds; what he wears; his coin. E7 (action catalog §3.2, F2): per item the
@@ -172,7 +172,7 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
     return { worn, groups, gold: sh.gold, count: items.length, people, calm, foes };
 }
 
-const SHEET_LABEL = { Level: 'Stufe', Resources: 'Ressourcen', Stats: 'Werte', Combat: 'Kampfwerte', Skills: 'Fähigkeiten', Passives: 'Passive', Equipped: 'Ausgerüstet', Carried: 'Mitgeführt', Coin: 'Münzen', Quests: 'Aufträge', Effects: 'Effekte' };
+const SHEET_LABEL = { Level: 'Level', Resources: 'Resources', Stats: 'Stats', Combat: 'Combat stats', Skills: 'Skills', Passives: 'Passive', Equipped: 'Equipped', Carried: 'Carried', Coin: 'Coins', Quests: 'Quests', Effects: 'Effects' };
 // .277 (User21 UI-05, E4): what the status bar, the inventory and the quest pane already show (level, resources, coin,
 // worn and carried things, contracts) is not repeated here; the sheet keeps his stats, combat values, Skills (each one
 // opened on its own), Passives and effects

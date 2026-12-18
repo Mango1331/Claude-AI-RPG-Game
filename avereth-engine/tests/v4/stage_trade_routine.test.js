@@ -46,7 +46,7 @@ test('Counter · a single paid basket survives reload. Rest and stock persist ac
     const a = input(chat,[2,3]);
     const {result,events,state} = await run(chat,a);
     assert.equal(result.action,'panels');
-    assert.match(result.panels[0],/HANDEL.*\nGekauft.*2 × Healing Potion.*3 × Mana Potion.*\n−108 Gold/);
+    assert.match(result.panels[0],/TRADE.*\nPurchased.*2 × Healing Potion.*3 × Mana Potion.*\n−108 Gold/);
     assert.equal(bookings(events),1);
     assert.equal(events.filter(e=>e.t==='turn.begun').length,1);
     assert.equal(events.filter(e=>e.t==='pulse.rolled').length,1);
@@ -134,7 +134,7 @@ test('Counter · stale prices, wrong owner, bad amounts and changed input cannot
         assert.equal(coin(state),380);
     }
     const poor=fold(shopChat(content,'alchemist',23));
-    assert.match(order(poor,offers(poor)[0],[{id:'hp',units:1}]).reason,/Guthaben/);
+    assert.match(order(poor,offers(poor)[0],[{id:'hp',units:1}]).reason,/balance/i);
     const s=fold(chat);
     s.objects['obj.test.fang'].holder={entity:party};
     assert.equal(validateActionSelection(a.selection,s,content).ok,false);

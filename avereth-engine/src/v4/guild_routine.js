@@ -37,20 +37,20 @@ function receipt(selection, state, events) {
     const net = events.filter(e => e.t === 'coin.changed' && e.d.id === 'pc').reduce((n, e) => n + e.d.delta, 0);
     if (selection.kind === 'guild.register') {
         const r = events.find(e => e.t === 'guild.registered')?.d;
-        return r && net === -selection.fee && 'Registriert · ' + net + ' Gold · Gildenrang ' + r.rank + ' · Power Rank ' + r.power_rank + ' · Guild Plate';
+        return r && net === -selection.fee && 'Registered · ' + net + ' Gold · Guild rank ' + r.rank + ' · Power Rank ' + r.power_rank + ' · Guild Plate';
     }
     if (selection.kind === 'board.read') {
         const board = events.find(e => e.t === 'board.shown')?.d;
-        return board && 'Gildenbrett · ' + board.rank + ' · ' + board.listings.length + ' Aushänge im Gildenbuch';
+        return board && 'Guild board · ' + board.rank + ' · ' + board.listings.length + ' notices in guild ledger';
     }
     const id = selection.quest;
     const status = events.find(e => e.t === 'quest.status' && e.d.id === id)?.d.to;
     const title = state.quests[id].title;
-    if (selection.kind === 'quest.accept') return status === 'active' && 'Angenommen · ' + title;
+    if (selection.kind === 'quest.accept') return status === 'active' && 'Accepted · ' + title;
     const xp = events.filter(e => e.t === 'xp.changed' && e.d.id === 'pc' && e.d.quest === id).reduce((n, e) => n + e.d.amount, 0);
-    const level = events.some(e => e.t === 'level.up' && e.d.id === 'pc') ? ' · Stufe ' + state.entities.pc.sheet.level : '';
+    const level = events.some(e => e.t === 'level.up' && e.d.id === 'pc') ? ' · Level ' + state.entities.pc.sheet.level : '';
     const partial = state.quests[id].result === 'partial';
-    return status === 'completed' && (partial ? 'Teilabrechnung' : 'Abgegeben') + ' · ' + title + ' · ' + net + ' Gold · ' + xp + ' XP' + level;
+    return status === 'completed' && (partial ? 'Partial payment' : 'Turned in') + ' · ' + title + ' · ' + net + ' Gold · ' + xp + ' XP' + level;
 }
 
 export function localGuildPanel(selection, turn, growth, content) {
@@ -71,5 +71,5 @@ export function localGuildPanel(selection, turn, growth, content) {
     slipMarks(s, content, e => { applyEvent(s, e); marks.push(e); });
     const index = growth.events.findLastIndex(e => e.t === 'outcome.recorded');
     growth.events.splice(index, 0, ...marks);
-    return { panels: ['[SYSTEM // GILDE]\n' + line], llm: null };
+    return { panels: ['[SYSTEM // GUILD]\n' + line], llm: null };
 }

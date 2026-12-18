@@ -19,7 +19,7 @@ export function intention(message) {
     if(/^(?:read|study|practise|practice|train|learn|lese|studiere|lerne|übe|trainiere)\b/u.test(words))return 'study';
     if(/^(?:rest|sleep|camp|pause|raste|ruhe|schlafe|lagere)\b/u.test(words))return 'ease';
     if(/^(?:search|hunt|track|scout|inspect|investigate|look|survey|explore|suche|spür\w*|jag\w*|untersuche|schaue|sehe|erkunde|prüfe)\b/u.test(words))
-        return /\b(?:track\w*|prints?|traces?|hunt|trail|spuren?|fährte\w*|boden|monster\w*|wild|jag\w*)\b/u.test(words)?'trail':'scout';
+        return /\b(?:search for|look(?: around)? for|track\w*|prints?|traces?|hunt|trail|spuren?|fährte\w*|boden|monster\w*|wild|jag\w*)\b/u.test(words)?'trail':'scout';
     return '';
 }
 
@@ -76,7 +76,9 @@ export function stageBusiness(scene,action) {
             gesture(partner,pose==='listen'?'speak':'listen',pose==='listen'?2240:1800);
         }
         // Alternate pauses with offbeats rather than speeding up short actions.
-        timer=setTimeout(next,length[pose]+[1650,3680,2180,4460,3170,2590][turn++%6]);
+        const pause=action==='trail'?520:[1650,3680,2180,4460,3170,2590][turn%6];
+        turn++;
+        timer=setTimeout(next,length[pose]+pause);
     }
     troupe.dataset.activity=action;
     next();

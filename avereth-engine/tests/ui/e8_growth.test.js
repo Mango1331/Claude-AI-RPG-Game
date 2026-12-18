@@ -36,7 +36,7 @@ function scripted(queue, calls = []) {
         return next.content;
     };
 }
-async function typed(chat, selection, text = 'Aktion') {
+async function typed(chat, selection, text = 'Action') {
     const calls = [];
     chat.push({ mes: text, is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in', revision: 1, base_revision: actionPrefix(chat), encounter: null, mode: 'hud_roleplay', selection: { id: 'sel', ...selection }, text, label: text } } });
     const r = await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([], calls) });
@@ -70,15 +70,15 @@ test('E8 equality: accepting the Skill evolution, declining it and choosing the 
 
 test('E8 counter-probes: an offer that is gone, a fight, a missing source, no duration; the preview changes nothing', () => {
     const s = foldChat(base()).state, copy = JSON.stringify(s);
-    assert.match(validateActionSelection({ id: 'x', kind: 'development.accept', offer: 'dec.none' }, s, content).reason, /^Nicht möglich: /);
-    assert.equal(validateActionSelection({ id: 'x', kind: 'train', learn: 'STR' }, s, content).reason, 'Eine Dauer wählen.');
-    assert.equal(validateActionSelection({ id: 'x', kind: 'train', learn: 'STR', minutes: 60, until: 'noon' }, s, content).reason, 'Eine Dauer wählen.');
-    assert.match(validateActionSelection({ id: 'x', kind: 'study', material: 'obj.no_such_manual', minutes: 60 }, s, content).reason, /^Nicht möglich: /);
+    assert.match(validateActionSelection({ id: 'x', kind: 'development.accept', offer: 'dec.none' }, s, content).reason, /^Unavailable /);
+    assert.equal(validateActionSelection({ id: 'x', kind: 'train', learn: 'STR' }, s, content).reason, 'Select a duration.');
+    assert.equal(validateActionSelection({ id: 'x', kind: 'train', learn: 'STR', minutes: 60, until: 'noon' }, s, content).reason, 'Select a duration.');
+    assert.match(validateActionSelection({ id: 'x', kind: 'study', material: 'obj.no_such_manual', minutes: 60 }, s, content).reason, /^Unavailable /);
     assert.equal(JSON.stringify(s), copy, 'nothing of the state changed');
     const fight = foldChat(SC.s07_kampf.chat, 81).state;
     assert.ok(fight.encounter && fight.decisions.some((d) => d.kind === 'class'));
-    assert.equal(validateActionSelection({ id: 'x', kind: 'development.accept', offer: 'class.e.arcane' }, fight, content).reason, 'Nicht während eines Kampfes.');
-    assert.equal(validateActionSelection({ id: 'x', kind: 'train', learn: 'STR', minutes: 60 }, fight, content).reason, 'Nicht während eines Kampfes.');
+    assert.equal(validateActionSelection({ id: 'x', kind: 'development.accept', offer: 'class.e.arcane' }, fight, content).reason, 'Unavailable during combat.');
+    assert.equal(validateActionSelection({ id: 'x', kind: 'train', learn: 'STR', minutes: 60 }, fight, content).reason, 'Unavailable during combat.');
 });
 
 test('E8 equality: practising a Skill and training a stat as a typed turn book the planned activity (time and progress)', async () => {
@@ -96,7 +96,7 @@ test('E8 equality: practising a Skill and training a stat as a typed turn book t
     assert.equal(reconcileHudPlan(input, [{ seq: 1, type: 'activity', kind: 'train', minutes: 120, until: null, learn: 'STR', quote: 'x' }], { id: 'sel', decision: 'use', seqs: [1] }).ok, false);
 });
 
-/** A typed selection in the mixed mode ("Auch Handlungen im Text berücksichtigen"): the planner reads the text and binds. */
+/** A typed selection in the mixed mode ("Include actions from my message"): the planner reads the text and binds. */
 async function mixed(chat, selection, plan, text = 'I train by the fire.') {
     const calls = [];
     chat.push({ mes: text, is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in', revision: 1, base_revision: actionPrefix(chat), encounter: null, mode: 'hud_free', selection: { id: 'sel', ...selection }, text, label: text } } });
@@ -151,15 +151,15 @@ test('E8 mixed mode (review of .275): the chosen training restated, or the same 
     const host = { seq: 1, type: 'activity', kind: 'train', what: null, minutes: 60, until: null, learn: 'STR', learn_rank: null, teacher: null, tags: null, aspects: null, material: null, quote: 'I train by the fire.' };
     const twice = base();
     await mixed(twice, { kind: 'train', learn: 'STR', minutes: 60 }, { commands: [host, { ...host, seq: 2, quote: 'and again' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } });
-    assert.match(rec(twice.at(-1)).plan?.hud_conflict || '', /steht nochmals im Plan/); // Nutzertest D6: internal reason in the plan record
-    assert.match(rec(twice.at(-1)).action_error || '', /ein zweites Mal/);
+    assert.match(rec(twice.at(-1)).plan?.hud_conflict || '', /Duplicate action/); // Nutzertest D6: internal reason in the plan record
+    assert.match(rec(twice.at(-1)).action_error || '', /repeats the selected action/);
     assert.deepEqual(booked(twice), [], 'no booking');
     // the chosen lesson restated without its teacher is still the chosen lesson (a field it leaves out is the chosen one)
     const lesson = withPrimerAndTeacher(), text = 'Mira shows me the bolt. Then I go over the bolt once more.';
     const bound = { ...host, learn: 'bolt', teacher: 'npc.mira', quote: 'Mira shows me the bolt' };
     await mixed(lesson, { kind: 'train', learn: 'bolt', teacher: 'npc.mira', minutes: 60 }, { commands: [bound, { ...bound, seq: 2, teacher: null, quote: 'Then I go over the bolt once more' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } }, text);
-    assert.match(rec(lesson.at(-1)).plan?.hud_conflict || '', /steht nochmals im Plan/); // Nutzertest D6: internal reason in the plan record
-    assert.match(rec(lesson.at(-1)).action_error || '', /ein zweites Mal/);
+    assert.match(rec(lesson.at(-1)).plan?.hud_conflict || '', /Duplicate action/); // Nutzertest D6: internal reason in the plan record
+    assert.match(rec(lesson.at(-1)).action_error || '', /repeats the selected action/);
     assert.deepEqual(booked(lesson), []);
     // a further training that names no goal is no duplicate (second review of .275: the turn was refused as a whole).
     // .281 Etappe 7 (Wirtschaftsreview B11, ENT-356; expected behaviour changed by the confirmed decision): with the one
@@ -167,14 +167,14 @@ test('E8 mixed mode (review of .275): the chosen training restated, or the same 
     // further hour was spent and learned nothing)
     const unnamed = base();
     await mixed(unnamed, { kind: 'train', learn: 'STR', minutes: 60 }, { commands: [host, { ...host, seq: 2, learn: null, quote: 'Then I train some more' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } }, 'I train by the fire. Then I train some more.');
-    assert.ok(!/steht nochmals im Plan/.test(rec(unnamed.at(-1)).plan?.hud_conflict || ''), rec(unnamed.at(-1)).action_error); // Nutzertest D6: internal reason in the plan record
+    assert.ok(!/Duplicate action/.test(rec(unnamed.at(-1)).plan?.hud_conflict || ''), rec(unnamed.at(-1)).action_error); // Nutzertest D6: internal reason in the plan record
     assert.equal(booked(unnamed).filter((e) => e.t === 'growth.opened').length, 1, 'the chosen training opens its goal once');
     assert.deepEqual(booked(unnamed).filter((e) => e.t === 'growth.progress').map((e) => [e.d.goal, e.d.lp, e.d.total]), [['learn.2', 10, 10], ['learn.2', 10, 20]], 'the chosen training, then the further hour on the same goal');
     assert.deepEqual(booked(unnamed).filter((e) => e.t === 'time.advanced').map((e) => e.d.minutes), [60, 60], 'and the further hour is spent');
     const answers = base();
     await mixed(answers, { kind: 'development.accept', offer: EVO }, { commands: [{ seq: 1, type: 'development.accept', offer: EVO, replace: null, quote: 'I accept' }, { seq: 2, type: 'development.accept', offer: EVO, replace: null, quote: 'yes, I accept' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } }, 'I accept. Yes, I accept.');
-    assert.match(rec(answers.at(-1)).plan?.hud_conflict || '', /steht nochmals im Plan/); // Nutzertest D6: internal reason in the plan record
-    assert.match(rec(answers.at(-1)).action_error || '', /ein zweites Mal/);
+    assert.match(rec(answers.at(-1)).plan?.hud_conflict || '', /Duplicate action/); // Nutzertest D6: internal reason in the plan record
+    assert.match(rec(answers.at(-1)).action_error || '', /repeats the selected action/);
     assert.deepEqual(booked(answers), []);
     // another goal in his words is an extra action of the mixed mode: both are booked
     const other = base();
@@ -192,7 +192,7 @@ test('E8 (review of .275): a teacher here is asked in his own words; no typed le
     assert.equal(g.learning.goals.length, 0);
     assert.ok(label);
     // without what to learn the typed lesson can only be refused: the pane does not offer it
-    assert.match(validateActionSelection({ id: 'x', kind: 'train', teacher: T, minutes: 60 }, s, content).reason || '', /^Nicht möglich/);
+    assert.match(validateActionSelection({ id: 'x', kind: 'train', teacher: T, minutes: 60 }, s, content).reason || '', /^Unavailable/);
     const html = sheetHtml(sheetModel(s, content), g, { learnOpen: true });
     assert.ok(html.includes(`data-av-teach="${T}"`));
     assert.ok(!html.includes('train|teacher|'));
@@ -215,10 +215,10 @@ test('E8/.277: the Stat Points are spent by #assign; the pane names them and has
     assert.equal(g.free, 10);
     // .277 (User21 UI-10, ENT-40): no point distribution area; the free points and the command stay
     assert.doesNotMatch(sheetHtml(m, g), /data-av-assign|data-av-pt-plus|Endgültig verteilen/);
-    assert.match(sheetHtml(m, g), /10 freie Attributpunkte – verteilen mit #assign \(z\. B\. #assign INT 2 WIL 1\)\./);
+    assert.match(sheetHtml(m, g), /10 free points\. Use #assign INT 2 WIL 1, for example\./);
     // the offers: final answers asked again; the class choice can be postponed
     const html = sheetHtml(m, g, { confirm: { kind: 'accept', id: EVO } });
-    assert.match(html, /Ascendant Flame Lance endgültig annehmen\?/);
+    assert.match(html, /Ascendant Flame Lance as a permanent choice\?/);
     assert.match(sheetHtml(m, g), /data-av-accept="class\.e\.arcane"/);
     assert.match(sheetHtml(m, g), /data-av-decline="dec\.class\.e"/);
     assert.match(sheetHtml(m, g, { learnOpen: true }), /data-av-learn="train\|learn\|STR"/);
@@ -240,7 +240,7 @@ test('E8: a payment card of this turn and place is paid by exactly #pay <id> (as
     const id = list[0].id;
     assert.equal(list[0].amount, 5);
     assert.match(paymentsHtml(list), new RegExp(`data-av-pay="${id.replace(/\./g, '\\.')}"`));
-    assert.match(paymentsHtml(list, { confirm: id }), /Wirklich zahlen\?.*data-av-pay-yes/s);
+    assert.match(paymentsHtml(list, { confirm: id }), /Confirm payment\?.*data-av-pay-yes/s);
     const coin = st.entities.pc.sheet.gold;
     chat.push({ mes: `#pay ${id}`, is_user: true, is_system: false, extra: {} });
     const calls = [];

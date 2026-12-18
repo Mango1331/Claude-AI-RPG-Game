@@ -166,7 +166,7 @@ test('Atlas IV | city entry, spatial neighbors, unified search, travel drafts an
     await click('#previous');await ready('dusk-04');
     await page.fill('#search','Magic Shop');
     assert.equal(await page.locator('#book [data-place]').count(),0);
-    await page.fill('#search','Adelsviertel');
+    await page.fill('#search','Noble quarter');
     assert.equal(await page.locator('#book .row').count(),0);
     await show(city);
     const key='town.stadt_bild';
@@ -189,7 +189,7 @@ test('Atlas IV | city entry, spatial neighbors, unified search, travel drafts an
     assert.ok(await page.locator('#title [data-travel="go:loc.town.stadt_bild.5:"]').isVisible());
     await shot('10-kingsyard');
     await click('#previous');await ready(key+'.4');
-    await page.fill('#search','Adelsviertel');
+    await page.fill('#search','Noble quarter');
     await page.press('#search','Enter');await ready(key+'.5');
     assert.deepEqual(await log(),[]);
     await page.fill('#search','Magic Shop');
@@ -201,7 +201,7 @@ test('Atlas IV | city entry, spatial neighbors, unified search, travel drafts an
     await shot('07-weg');
     await click('#star');
     await click('#tree');
-    assert.match(await page.innerText('#book'),/Favoriten/i);
+    assert.match(await page.innerText('#book'),/Favorites/i);
     await click('#routes');
     await page.fill('#search','Magic Shop');
     await click('#quiet');

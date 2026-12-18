@@ -47,7 +47,7 @@ function legs(stride,fold=0) {
     return p;
 }
 export function other(type,action,loop) {
-    const origin=rest(type,''),winged=type==='beetle'||type==='queen',slime=type==='slime';
+    const origin=rest(type,''),winged=type==='crow'||type==='beetle'||type==='queen',slime=type==='slime';
     const pose=(at,x=80,dy=0,body=0,head=0,jaw=0,shell=0,step=0,squash=1,fold=0)=>({
         ...origin,at,x,y:origin.y+dy,body,head,jaw,shell,cape:body*-1.5,...legs(step,fold),
         ...(slime?{stretch:[1+(1-squash)*.58,squash]}:{})

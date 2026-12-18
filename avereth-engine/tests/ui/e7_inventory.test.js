@@ -95,7 +95,7 @@ test('E7 F2/GPR5: #use of food and of a healing potion outside a fight books the
     assert.equal(foldChat(c).state.entities.pc.sheet.hp, max, `HP 70 → ${max} (capped)`);
     // at full HP the handler refuses: nothing used up, the reason in German before any turn
     const full = foldChat(withPotions(80)).state;
-    assert.deepEqual(systemPreview(full, content, { type: 'use', object: 'obj.test.healing_potion', qty: 1 }), { ok: false, reason: 'Es hätte jetzt keine Wirkung.' });
+    assert.deepEqual(systemPreview(full, content, { type: 'use', object: 'obj.test.healing_potion', qty: 1 }), { ok: false, reason: 'No effect right now.' });
 });
 
 test('E7 F2/GPR5: #drop and #unequip book the planned drop and unequip; worn gear comes back to the pack', async () => {
@@ -115,7 +115,7 @@ test('E7 F2/GPR5: #drop and #unequip book the planned drop and unequip; worn gea
     assert.ok(!turnEvents(c).includes('pulse.rolled'));
     // the starter staff taken off is template gear of the sheet: the pane offers to wear it again, #equip does it
     const back = inventoryModel(foldChat(c).state, content).groups.flatMap((g) => g.items).find((i) => i.id === `item.${ref}`);
-    assert.ok(back?.equippable, 'Ausrüsten for the template gear');
+    assert.ok(back?.equippable, 'Equip for the template gear');
     await system(c, `#equip item.${ref}`);
     assert.equal(foldChat(c).state.entities.pc.sheet.equipment.weapon, ref);
 });
@@ -139,7 +139,7 @@ test('E7 refusals: a keeper\'s thing, a tool through #use, a fight; each a Germa
     // a fight: every admin action waits
     const fight = SC.s07_kampf.chat.slice(0, 81);
     assert.ok(foldChat(fight).state.encounter);
-    assert.equal(systemPreview(foldChat(fight).state, content, { type: 'take', object: SWORD }).reason, 'Nicht während eines Kampfes.');
+    assert.equal(systemPreview(foldChat(fight).state, content, { type: 'take', object: SWORD }).reason, 'Unavailable during combat.');
     const f = structuredClone(fight);
     const rf = await system(f, `#drop ${RATION}`);
     assert.match(rf.panels.join('\n'), /Finish the current encounter/);
@@ -149,7 +149,7 @@ test('E7 refusals: a keeper\'s thing, a tool through #use, a fight; each a Germa
     assert.equal(r2.action, 'panels');
     assert.equal(handlerEvents(u).length, 0, 'nothing drunk');
     const card = turnChanges(foldChat(u, u.length - 1).state, foldChat(u).state, rec(u.at(-1)), null, content);
-    assert.ok(card.items.some((i) => i.text === 'Nicht benutzt: Es hätte jetzt keine Wirkung.'), JSON.stringify(card.items));
+    assert.ok(card.items.some((i) => i.text === 'Not used: No effect right now.'), JSON.stringify(card.items));
 });
 
 test('E7: handing over is a typed turn with its story; the same booking as the planned give; only to a person here; confirmed', async () => {
@@ -158,7 +158,7 @@ test('E7: handing over is a typed turn with its story; the same booking as the p
     const sel = { id: 'g', kind: 'give', object: RATION, to };
     const check = validateActionSelection(sel, s, content);
     assert.ok(check.ok);
-    assert.match(check.preview.label, / an /);
+    assert.match(check.preview.label, / to /);
     const a = structuredClone(base), b = structuredClone(base), calls = [];
     a.push({ mes: 'Geben', is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in', revision: 1, base_revision: actionPrefix(a), encounter: null, mode: 'hud_roleplay', selection: sel, text: 'Geben', label: 'Geben' } } });
     const r = await prepareGenerationAsync(a, content, { type: 'normal', llm: scripted([], calls) });
@@ -168,8 +168,8 @@ test('E7: handing over is a typed turn with its story; the same booking as the p
     assert.deepEqual(handlerEvents(a), handlerEvents(b));
     assert.equal(foldChat(a).state.objects[RATION].holder.entity, to);
     // only a person here; not more than he carries
-    assert.equal(validateActionSelection({ ...sel, to: 'npc.nobody' }, s, content).reason, 'Diese Person ist nicht hier.');
-    assert.equal(validateActionSelection({ ...sel, qty: 5 }, s, content).reason, 'Ungültige Menge');
+    assert.equal(validateActionSelection({ ...sel, to: 'npc.nobody' }, s, content).reason, 'That person is not here.');
+    assert.equal(validateActionSelection({ ...sel, qty: 5 }, s, content).reason, 'Invalid quantity');
     // the mixed mode binds object, person and amount
     const input = { selection: sel, text: 'x' };
     assert.equal(reconcileHudPlan(input, [{ seq: 1, type: 'give', object: RATION, to, quote: 'x' }], { id: 'g', decision: 'use', seqs: [1] }).ok, true);
@@ -213,7 +213,7 @@ test('E7 (review of .275): a dead PC: no system action (a potion books nothing: 
         assert.deepEqual(handlerEvents(c), [], `${cmd}: nothing booked`);
         assert.equal(foldChat(c).state.entities.pc.sheet.hp, 0, `${cmd}: no HP for a dead character`);
     }
-    assert.equal(systemPreview(s, content, { type: 'use', object: 'obj.test.healing_potion', qty: 1 }).reason, 'Alaric ist tot; die Kampagne ist beendet.');
+    assert.equal(systemPreview(s, content, { type: 'use', object: 'obj.test.healing_potion', qty: 1 }).reason, 'Alaric is dead. Campaign over.');
     const to = s.scene.present.find((id) => id !== 'pc' && s.entities[id]?.kind === 'npc');
     // typed turns were refused for a dead PC before (validateActionSelection), unchanged
     assert.equal(validateActionSelection({ id: 'g', kind: 'give', object: RATION, to }, s, content).ok, false);
@@ -225,10 +225,10 @@ test('E7 F2 (review of .275): #take only of a free thing nobody may keep: not by
         ['s01_stadt', 95, 'obj.t94.intact_weir_basket', 'foes', /Not with foes at hand/]]) {
         const chat = structuredClone(SC[id].chat.slice(0, n)), s = foldChat(chat).state, m = presentModel(s, content);
         const g = m.ground.find((o) => o.id === obj);
-        assert.deepEqual([g.take, g.why], [false, why], `${id}: no Aufheben`);
+        assert.deepEqual([g.take, g.why], [false, why], `${id}: no Pick up`);
         assert.ok(!presentHtml(m).includes(`data-av-take="${obj}"`), `${id}: no button`);
         // the pane says why (second review of .275)
-        assert.match(presentHtml(m), why === 'trader' ? /Ein Händler ist hier/ : /Gegner in der Nähe/, `${id}: the reason`);
+        assert.match(presentHtml(m), why === 'trader' ? /Merchant present/ : /Enemies nearby/, `${id}: the reason`);
         const r = await system(chat, `#take ${obj}`);
         assert.equal(r.action, 'panels');
         assert.match(r.panels.join('\n'), said);
@@ -250,14 +250,14 @@ test('E7 panes: the actions each item allows; contract pieces and handing over a
     assert.match(html, new RegExp(`data-av-drop-ask="${slip.id.replace(/\./g, '\\.')}"`), 'a contract piece asks again');
     assert.match(html, /data-av-unequip="weapon"/);
     assert.match(inventoryHtml(m, { pending: { kind: 'give', id: RATION } }), /data-av-give-select=.*data-av-give-yes/s);
-    assert.match(inventoryHtml(m, { pending: { kind: 'drop', id: slip.id } }), /Wirklich hier liegen lassen\?/);
+    assert.match(inventoryHtml(m, { pending: { kind: 'drop', id: slip.id } }), /Drop it here\?/);
     // the ground: a free object is taken at once
     assert.match(presentHtml(presentModel(foldChat(U20, 25).state, content)), /data-av-take="obj\.t20\.rusted_old_sword"/);
     // a fight: no action in the pane (F3)
     const fight = inventoryModel(foldChat(SC.s07_kampf.chat, 81).state, content);
     assert.ok(fight.groups.flatMap((g) => g.items).every((i) => !i.useAs && !i.drop && !i.give && !i.equippable));
     assert.ok(fight.worn.every((w) => !w.unequip));
-    assert.match(inventoryHtml(fight), /Kampfsteuerung/);
+    assert.match(inventoryHtml(fight), /controls on the latest combat message/);
 });
 
 test('E7 F2 (second review of .275): what he laid down himself he takes back at once, a trader here or not', async () => {
@@ -269,7 +269,7 @@ test('E7 F2 (second review of .275): what he laid down himself he takes back at 
     const laid = Object.values(foldChat(chat).state.objects).find((o) => o.laid_by_pc && o.holder?.loc);
     assert.ok(laid, 'laid down here');
     const g = presentModel(foldChat(chat).state, content).ground.find((x) => x.id === laid.id);
-    assert.deepEqual([g.take, g.why], [true, null], 'his own: Aufheben');
+    assert.deepEqual([g.take, g.why], [true, null], 'his own: Pick up');
     await system(chat, `#take ${laid.id}`);
     assert.equal(foldChat(chat).state.objects[laid.id].holder?.entity, 'pc', 'back in his pack');
 });
@@ -277,7 +277,7 @@ test('E7 F2 (second review of .275): what he laid down himself he takes back at 
 test('E7 (review of .275): the amount of a give row: 1 to the stack as that quantity (1 included), nothing else; no field, no quantity', () => {
     assert.deepEqual(giveAmount(null, undefined), { ok: true, qty: null }, 'a single unit has no amount field');
     for (const [raw, qty] of [['1', 1], ['2', 2], ['3', 3]]) assert.deepEqual(giveAmount(raw, '3'), { ok: true, qty }, raw);
-    for (const raw of ['', ' ', '0', '4', '-1', '1.5', 'x']) assert.deepEqual(giveAmount(raw, '3'), { ok: false, reason: 'Menge zwischen 1 und 3 wählen.' }, `'${raw}'`);
+    for (const raw of ['', ' ', '0', '4', '-1', '1.5', 'x']) assert.deepEqual(giveAmount(raw, '3'), { ok: false, reason: 'Quantity between 1 and 3 to select.' }, `'${raw}'`);
 });
 
 test('Bühne · Teilstapel aus dem Inventar und vom Boden bleiben nach Reload mengengetreu', async () => {

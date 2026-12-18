@@ -36,7 +36,7 @@ function showPage(container, api, saved) {
     container.replaceChildren(root);
     const pc = statusModel(s, c);
     if (!pc || pc.creation) {
-        root.textContent = 'Das Buch öffnet sich nach der Charaktererstellung.';
+        root.textContent = 'Available after character creation.';
         return { view: () => null, destroy: () => root.remove() };
     }
     const ui = { tab: '', search: '', offset: 0, selected: null, qty: 1, invites: new Set(), ...saved?.ui };
@@ -74,7 +74,7 @@ function showPage(container, api, saved) {
             if (!chosen) render(key);
         };
         const html = `<label class="bb-field">${esc(label)}<select data-bkey="${key}" data-bchange="${on(change)}">
-            ${chosen ? '' : '<option selected disabled>Neu auswählen</option>'}
+            ${chosen ? '' : '<option selected disabled>Select again</option>'}
             ${rows.map((r, i) => `<option value="${i}"${r === chosen ? ' selected' : ''}>${esc(r.label ?? r.name)}</option>`).join('')}</select></label>`;
         return { current, html };
     }
@@ -95,7 +95,7 @@ function showPage(container, api, saved) {
         layer.className = 'bb-shade';
         layer.setAttribute('role', 'alertdialog');
         layer.setAttribute('aria-label', question);
-        layer.innerHTML = `<section><p>${esc(question)}</p><div class="bb-row"><button type="button">Abbrechen</button>
+        layer.innerHTML = `<section><p>${esc(question)}</p><div class="bb-row"><button type="button">Cancel</button>
             <button type="button" class="bb-highlight">${esc(yes)}</button></div></section>`;
         const [cancel, confirm] = layer.querySelectorAll('button');
         const page = root.firstElementChild;
@@ -108,7 +108,7 @@ function showPage(container, api, saved) {
     }
     function tabs(rows) {
         if (!ui.tab) ui.tab = rows[0][0];
-        return `<nav class="bb-tabs" aria-label="Kapitel">${rows.map(([key, text]) => button(text, () => {
+        return `<nav class="bb-tabs" aria-label="Chapter">${rows.map(([key, text]) => button(text, () => {
             Object.assign(ui, { tab: key, selected: null, missing: false, offset: 0, search: '', qty: 1 });
             render('tab-' + key, true);
         }, { current: ui.tab === key, key: 'tab-' + key })).join('')}</nav>`;
@@ -121,7 +121,7 @@ function showPage(container, api, saved) {
     const title = (over, text) => `<div class="bb-eyebrow">${esc(over)}</div><h3>${esc(text)}</h3>`;
     const seal = person => `<div class="bb-seal" aria-hidden="true">${api.art(person)}</div>`;
     // Keep only a page of buttons even in a long campaign. Search the entire source.
-    function browse(rows, name, subtitle, detail, { heading = '', empty = 'Keine Einträge.', terms = name } = {}) {
+    function browse(rows, name, subtitle, detail, { heading = '', empty = 'No entries.', terms = name } = {}) {
         if (ui.restore != null) {
             ui.selected = rows.find(row => keyOf(row) === ui.restore);
             ui.missing = !ui.selected;
@@ -137,9 +137,9 @@ function showPage(container, api, saved) {
         if (!page.includes(ui.selected)) Object.assign(ui, { selected: ui.missing ? null : page[0], tactic: null, replacement: null, qty: 1 });
         const move = step => { ui.selected = null; ui.missing = false; ui.offset += step; render('entry-0', true); };
         const pagination = matches.length > size ? `<div class="bb-row bb-pages">${button('‹', () => move(-size),
-            { label: 'Vorige Seite', disabled: ui.offset === 0 })}${ui.offset + 1}–${ui.offset + page.length} / ${matches.length}
-            ${button('›', () => move(size), { label: 'Nächste Seite', disabled: ui.offset + size >= matches.length })}</div>` : '';
-        const find = rows.length > 5 || ui.search ? `<input type="search" aria-label="Einträge durchsuchen" placeholder="Suchen …"
+            { label: 'Previous page', disabled: ui.offset === 0 })}${ui.offset + 1}–${ui.offset + page.length} / ${matches.length}
+            ${button('›', () => move(size), { label: 'Next page', disabled: ui.offset + size >= matches.length })}</div>` : '';
+        const find = rows.length > 5 || ui.search ? `<input type="search" aria-label="Search entries" placeholder="Search…"
             data-bkey="search" value="${esc(ui.search)}">` : '';
         const buttons = page.map((r, i) => button('', () => {
             ui.selected = r; ui.missing = false; ui.qty = 1; ui.replacement = null; ui.tactic = null; render('entry-' + i);
@@ -147,8 +147,8 @@ function showPage(container, api, saved) {
         }, { style: 'bb-entry', current: ui.selected === r, key: 'entry-' + i,
             html: `<strong>${esc(name(r))}</strong><small>${esc(subtitle(r))}</small>` })).join('');
         return split(`<div class="bb-tools">${heading}${find}${pagination}</div>${buttons}`,
-            ui.selected ? detail(ui.selected) : note(ui.missing && page.length ? 'Eintrag nicht mehr verfügbar. Bitte neu auswählen.' :
-                needle ? 'Keine Treffer.' : empty));
+            ui.selected ? detail(ui.selected) : note(ui.missing && page.length ? 'Entry unavailable. Select again.' :
+                needle ? 'No results.' : empty));
     }
     const ctx = { api, s, c, pc, model, entries, ui, button, act, ask, action, command, select, on,
         tabs, split, browse, note, title, seal, render };
@@ -158,7 +158,7 @@ function showPage(container, api, saved) {
         handlers = [];
         const draw = ({ offers, learning, item: itemActions, ground: itemActions, people: peopleBook,
             party: partyBook, chronicle: chronicleBook })[book];
-        root.innerHTML = `<div class="bb-body">${locked ? note(pc.dead ? 'Die Reise ist zu Ende.' : 'Abgleich läuft. Du kannst bereits auswählen und später bestätigen.') : ''}${draw(ctx)}</div>`;
+        root.innerHTML = `<div class="bb-body">${locked ? note(pc.dead ? 'Journey over.' : 'Updating world. You can select now and confirm later.') : ''}${draw(ctx)}</div>`;
         root.querySelectorAll(scrollables).forEach((el, i) => { el.scrollTop = scroll[i] || 0; });
         if (key) {
             const target = [...root.querySelectorAll('[data-bkey]')].find(e => e.dataset.bkey === key);

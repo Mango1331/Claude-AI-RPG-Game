@@ -47,7 +47,7 @@ test('Atlas · archived guild, entrance, organic trade address, reverse revision
         if(id)assert.equal(m.at,id);
         assert.ok(!m.db['town.stadt_bild']);
         assert.ok(!m.visited.has('dusk'));
-        if(n===97)assert.ok(m.jobs.some(j=>j.type==='Abgabe'&&j.target==='town.alderwatch.at5'));
+        if(n===97)assert.ok(m.jobs.some(j=>j.type==='Turn-in'&&j.target==='town.alderwatch.at5'));
         if(n===199){
             assert.equal(m.db[m.at].n,'Hart & Hide');
             assert.ok(m.db[m.at].loose && !m.db[m.at].p);

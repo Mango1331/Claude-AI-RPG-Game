@@ -225,11 +225,11 @@ aside{width:clamp(314px,24vw,375px)}
  <g id="rose"><circle r="25" fill="#0c2028" stroke="#cfac66"/><circle r="21" fill="none" stroke="#b48149" stroke-dasharray="1 3"/>
  <path d="M-19 -19 0 -8 19 -19 8 0 19 19 0 8 -19 19 -8 0Z" fill="#acdaC9" stroke="#366769"/>
  <use href="#needle"/><use href="#needle" transform="rotate(90)"/><use href="#needle" transform="rotate(180)"/><use href="#needle" transform="rotate(270)"/><circle r="5" fill="#152931" stroke="#e9b869" stroke-width="2"/></g></defs>
- <use href="#rose"/></svg><div>Avereth<small>Weltatlas</small></div></div>
- <button id="previous" title="Vorherige Ansicht" aria-label="Vorherige Ansicht"></button>
- <button id="back" title="Eine Ebene zurück" aria-label="Zurück"></button>
- <nav id="crumbs" aria-label="Kartenpfad"></nav>
- <button id="locate">Mein Standort</button>
+ <use href="#rose"/></svg><div>Avereth<small>World atlas</small></div></div>
+ <button id="previous" title="Previous view" aria-label="Previous view"></button>
+ <button id="back" title="Up one level" aria-label="Back"></button>
+ <nav id="crumbs" aria-label="Map path"></nav>
+ <button id="locate">My location</button>
 
 </header>
 <main>
@@ -240,28 +240,28 @@ aside{width:clamp(314px,24vw,375px)}
     <button id="filter" aria-expanded="false">Filter</button>
     <div id="options" hidden></div>
    </div>
-   <div id="zoom"><button id="minus" aria-label="Verkleinern">−</button><button id="scale" title="Ganze Karte (0)">100 %</button><button id="plus" aria-label="Vergrößern">+</button></div>
-   <button id="expand" title="Buch umschalten (L)" aria-label="Buch umschalten"></button>
+   <div id="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="scale" title="Full map (0)">100 %</button><button id="plus" aria-label="Zoom in">+</button></div>
+   <button id="expand" title="Toggle book (L)" aria-label="Toggle book"></button>
   </div>
-  <div id="board" tabindex="0" aria-label="Karte. Mausrad oder Plus und Minus zum Zoomen, ziehen oder Pfeiltasten zum Verschieben.">
+  <div id="board" tabindex="0" aria-label="Map. Scroll or press plus and minus to zoom. Drag or use arrow keys to pan.">
    <svg id="map" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" stroke-linecap="round" stroke-linejoin="round"></svg>
    <div id="unfold"></div><svg id="leaders"></svg><div id="labels"></div>
    <div id="vault" hidden></div><div id="loose"></div><div id="ornament"></div><div id="tip" hidden></div>
   </div>
-  <footer><span id="level"></span><span id="caption" aria-live="polite"></span><button id="help">Hilfe</button></footer>
+  <footer><span id="level"></span><span id="caption" aria-live="polite"></span><button id="help">Help</button></footer>
  </section>
  <aside>
   <section id="title"></section>
-  <div id="tabs"><button id="places">Karte</button><button id="tree">Ortsbaum</button><button id="routes">Wege</button><button id="history">Verlauf</button><button id="quests">Ziele</button></div>
-  <input id="search" type="search" autocomplete="off" placeholder="Ort, Viertel oder Geschäft suchen …" aria-label="Atlas durchsuchen">
+  <div id="tabs"><button id="places">Map</button><button id="tree">Places</button><button id="routes">Routes</button><button id="history">History</button><button id="quests">Objectives</button></div>
+  <input id="search" type="search" autocomplete="off" placeholder="Find a place, district or shop…" aria-label="Search atlas">
   <section id="book"></section>
-  <div id="confirm" hidden><label><input id="quiet" type="checkbox">Schleichen</label>Erst Senden startet die Reise.</div>
+  <div id="confirm" hidden><label><input id="quiet" type="checkbox">Stealth</label>Travel starts when you send.</div>
   <div id="follow"></div>
  </aside>
 </main>
-<dialog id="guide"><form method="dialog"><button>Schließen</button></form>
-<small>Am Kartentisch</small><h2>Den Atlas lesen</h2>
-<p>Eine Fläche, ein Symbol oder einen Eintrag rechts wählen. Über die Pfadleiste direkt zurückspringen. Mausrad zum Zoomen, Karte ziehen, 0 für die Gesamtansicht, Esc zum Schließen, L für das Seitenbuch.</p>
-<p><b>Türkis</b> zeigt Alarics Standort. <b>Goldene Rauten</b> stehen für aktive Aufträge. Die Zahl fasst Aufträge am selben Ziel zusammen. Im Buch unter „Ziele“ ein Ziel hervorheben oder auf der Karte zeigen. Eine gestrichelte goldene Linie folgt einer vereinbarten Strecke.</p>
-<p>Ein Land öffnet sich nach dem ersten Besuch. Ortszeichen am unteren Rand gehören zum Blatt, ihre genaue Lage ist unbekannt. Unter „Wege“ findest du Reiseaktionen. „Ortsbaum“ zeigt auch Adressen ohne genaue Lage und bekannte Dungeonräume. Ein Klick auf eine dunkle Nachbarfläche rückt sie ins Zentrum.</p>
-<p>Das Blättern ändert weder Standort noch Zeit.</p></dialog></div>`;
+<dialog id="guide"><form method="dialog"><button>Close</button></form>
+<small>At the map table</small><h2>Using the atlas</h2>
+<p>Choose a region, symbol or entry. Go back via the path bar. Scroll to zoom, drag to pan, 0 to reset, Esc to close and L to toggle the book.</p>
+<p><b>Turquoise</b> marks Alaric’s location. <b>Gold diamonds</b> mark active quests. Numbers group quests by destination. Highlight one under Objectives. A dashed gold line shows an agreed route.</p>
+<p>Visit a realm to unlock its map. Symbols at the edge have no exact location. Routes lists travel options. Places includes known dungeon rooms and unmapped addresses. Click a neighboring area to center it.</p>
+<p>Browsing costs no time and does not move you.</p></dialog></div>`;

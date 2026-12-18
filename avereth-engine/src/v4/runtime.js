@@ -65,7 +65,8 @@ import { PLANNER_VERSION, MECH_TYPES, planContext, withContentSkills, plannerReq
 import { unlistedIntent } from './unlisted.js';
 import { crowdCount, personWords, bystanderEvents } from './settlement.js';
 import { combatChronicle, chronicleLine } from './combat_truth.js';
-import { combatNarration, combatCue, localCombatPanel, localTurnEnd, combatClock, worldLines, untoldRounds, untoldGrants, grantSnapshot, commentRequest, commentText, proseTail, DIRECTOR_VERSION, COMMENT_TIMEOUT_MS } from './combat_director.js';
+import { narratorProse } from './narrator_stream.js';
+import { ownWords, combatNarration, combatCue, localCombatPanel, localTurnEnd, combatClock, worldLines, untoldRounds, untoldGrants, grantSnapshot, commentRequest, commentText, proseTail, DIRECTOR_VERSION, COMMENT_TIMEOUT_MS } from './combat_director.js';
 import { specialTurn, panelTurn } from './turn_kind.js';
 import { skillOf } from '../content.js';
 import { incompleteOf } from './reply_hints.js';
@@ -317,7 +318,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     };
     const interp = { version: PLANNER_VERSION, ms: pl.ms, failed: !!pl.failed, repaired: !!pl.repaired, commands: pl.commands, ...(pl.error ? { error: pl.error } : {}) };
     if (pl.failed && before.encounter?.negotiation)
-        return actionRefused(inputHash,'Die offene Verhandlung konnte nicht eindeutig gelesen werden. Eingabe erneut versuchen oder die HUD-Antwort wählen.',{plan,interp});
+        return actionRefused(inputHash,'Unclear negotiations. Retry or select a response.',{plan,interp});
     if (pl.failed) return { v: RECORD_V4, input_hash: inputHash, route: 'v4', ir: { v: IR_VERSION, route: 'v4', reason: 'planner', links: ir.links, acts: [] }, plan, interp, events: [], command: null };
     const hud=actionInput ? reconcileHudPlan(actionInput,pl.commands,pl.hud_binding,{state:before,content}) : null;
     // Nutzertest D6 (ENT-433): the player reads why and how to correct it; the internal reason stays in the plan record
@@ -327,7 +328,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     const pending=before.encounter?.negotiation;
     if (pending && !pl.commands.some(c=>c.type==='negotiation_answer')) {
         if (pending.stage==='offered')
-            return actionRefused(inputHash,'Antwort steht aus. Den Erzählzug wiederholen oder die Verhandlung abbrechen.',{plan,interp});
+            return actionRefused(inputHash,'Response pending. Regenerate or end negotiations.',{plan,interp});
         return executeMappedTurn(chat,content,{u,before,inputHash,llm,previous,plan,interp,typed:true,
             m:{route:'v3',intent:{kind:'negotiation_answer',accept:false}},irRec:{v:IR_VERSION,route:'v3',reason:'counteroffer declined',links:[],acts:[]}});
     }
@@ -343,9 +344,9 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         const guard = guardCommands(msg.mes,supplementary,guardContext(before,content,catalog));
         if (guard.dropped.length) {
             const extra=guard.dropped[0]?.command;
-            const r=hudConflict(actionInput,{code:'Zusätzliche Kampfhandlung nicht autorisiert.',view:{state:before,content},
-                why:'neben der gewählten Kampffolge beschreibt dein Text eine weitere Handlung, die in diesem Zug nicht zusätzlich geht',
-                said:extra?.quote ? `„${String(extra.quote).slice(0,140)}“` : null,fix:['die weitere Handlung im nächsten Zug senden']});
+            const r=hudConflict(actionInput,{code:'Extra combat action unauthorized.',view:{state:before,content},
+                why:'your message adds an action that does not fit this turn',
+                said:extra?.quote ? `„${String(extra.quote).slice(0,140)}“` : null,fix:['send the extra action next turn']});
             return actionRefused(inputHash,r.reason,{plan:{...plan,hud_conflict:r.code},interp});
         }
         const valid = validateActionSelection(combatChoice,before,content);
@@ -425,7 +426,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         // destination, gate, entry and stealth stay the player's choice
         if (m.route === 'v4' && hostGuided(actionInput.selection.kind)) {
             if (!hud.bound.every(seq => m.commands.some(c => c.seq === seq)))
-                return actionRefused(inputHash,actionInput.selection.kind.startsWith('trade.') ? 'Die Handelsauswahl ist im Gesamtplan unvollständig.' : actionInput.selection.kind==='go' ? 'Die Reiseauswahl ist im Gesamtplan unvollständig.' : 'Die ausgewählte Aktion ist im Gesamtplan unvollständig.',{plan,interp});
+                return actionRefused(inputHash,actionInput.selection.kind.startsWith('trade.') ? 'Incomplete trade selection.' : actionInput.selection.kind==='go' ? 'Incomplete route selection.' : 'Incomplete action selection.',{plan,interp});
             m.commands = m.commands.map(c => {
                 const i = hud.bound.indexOf(c.seq);
                 return i < 0 ? c : { ...chosen.commands[i], seq:c.seq, ...(c.needs != null ? {needs:c.needs} : {}) };
@@ -434,7 +435,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         // Combat's existing mapper has no command dependency executor. Only the selected, prevalidated
         // approach+attack pair is atomic here; never erase an external condition while lowering it.
         if(m.route==='v3' && pl.commands.some(c=>hud.bound.includes(c.seq) && c.needs!=null && !hud.bound.includes(c.needs)))
-            return actionRefused(inputHash,'Die Voraussetzung dieser Kampfauswahl ist noch nicht aufgelöst; Auswahl und Bedingung klären',{plan,interp});
+            return actionRefused(inputHash,'Check the unresolved combat condition',{plan,interp});
 
         const kept=chosen.route===m.route && (m.route==='v3'
             ? Object.entries(chosen.intent).filter(([k])=>!['target_how','expected_band'].includes(k)).every(([k,v])=>(m.intent[k]??null)===(v??null))
@@ -443,9 +444,9 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
             // D6: which part of the chosen action the plan of his words did not keep, said in the player's terms
             const diff=m.route==='v3' && chosen.route==='v3' ? Object.entries(chosen.intent).filter(([k])=>!['target_how','expected_band'].includes(k))
                 .filter(([k,v])=>(m.intent[k]??null)!==(v??null)).map(([k])=>k) : [];
-            const r=hudConflict(actionInput,{code:'Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten',view:{state:before,content},
-                why:diff.length ? `dein Text führt zu einer anderen Handlung als der ausgewählten (abweichend: ${diff.map(k=>({kind:'Art der Handlung',skill:'Fähigkeit',target:'Ziel',move:'Bewegung',move_target:'Bewegungsziel',item:'Gegenstand',dir:'Richtung'})[k] || k).join(', ')})`
-                    : 'die Planung deines Textes hat die ausgewählte Aktion nicht so übernommen, wie du sie gewählt hast',
+            const r=hudConflict(actionInput,{code:'Action or condition missing from plan',view:{state:before,content},
+                why:diff.length ? `your message describes another action (difference ${diff.map(k=>({kind:'Action type',skill:'Skill',target:'Target',move:'Move',move_target:'Movement target',item:'Item',dir:'Direction'})[k] || k).join(', ')})`
+                    : 'the plan changed your selected action',
                 fix:[]});
             return actionRefused(inputHash,r.reason,{plan:{...plan,hud_conflict:r.code},interp});
         }
@@ -535,7 +536,7 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
     const calls = [];
     let step = sequence.next();
     while (!step.done) {
-        if (!isCurrent()) return actionRefused(inputHash,'Die Eingabe wurde geändert.');
+        if (!isCurrent()) return actionRefused(inputHash,'Input changed.');
         const {state,command} = step.value;
         const receipt = await partyControl(state,content,{act:'invite',ref:command.who,source:msg.mes,quote:command.quote,
             revision:actionPrefix(chat,u),proposal:(command.act==='offer' || hasPartyTerms(msg.mes,content,command)) && !ordinaryEqualSplit(state,msg.mes,command.who,command.quote) ? command : null},
@@ -548,7 +549,7 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
     // where that day was not certain, before the story goes on in the hall he reached (arrivalBoard)
     const arrival = !routine && !board && !t.command && t.state ? arrivalBoard(t.state, content, t.outcome) : null;
     const posted = arrival ? engineBoard(t.state, content, arrival) : null;
-    if (!isCurrent()) return actionRefused(inputHash,'Die Eingabe wurde geändert.');
+    if (!isCurrent()) return actionRefused(inputHash,'Input changed.');
     if (posted) postArrival(t, content, posted);
     const growth = await withGrowth(t, content, llm, previous);
     const local = routine && !t.command ? (routine.kind === 'trade.accept' ? localTradePanel(routine, t, growth) : localGuildPanel(routine, t, growth, content)) : null;
@@ -852,7 +853,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
     const inputHash = hash32(msg.mes);
     const actionInput=actionInputOf(msg), actionHash=actionInputHash(actionInput);
     if(r?.events?.length && r.action_input_hash!=null && (r.action_input_hash!==actionHash || r.input_hash!==inputHash))
-        return {action:'abort',dirty:false,notice:'Diese HUD-Aktion wurde bereits gebucht. Eine Text- oder Auswahledition würfelt sie nicht erneut.'};
+        return {action:'abort',dirty:false,notice:'Already resolved. Editing does not reroll this action.'};
     // A native regenerate can target the protected payment source itself; folding only its
     // predecessor would otherwise bypass the failed, still unreconciled confirmation.
     if (msg.avereth_protected_edit) {
@@ -886,7 +887,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         // the deterministic control channels they are in A
         const control = ir.reason === 'creation' || ir.reason === 'dead' || ir.intent?.kind === 'command';
         if (before.encounter?.negotiation && control && !/^#(?:system|status|sheet|inventory|help)\b/i.test(msg.mes.trim())) {
-            r=actionRefused(inputHash,'Die Verhandlung zuerst beantworten oder abbrechen.');commit();
+            r=actionRefused(inputHash,'Respond or end negotiations first.');commit();
             return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
         }
         let routine = guildRoutine(actionInput, before, content);
@@ -897,17 +898,17 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
                 if (actionInput.tradeRoutine === true && trade.routine && trade.label === actionInput.text) {
                     routine = actionInput.selection;
                 } else if (trade.issued || trade.issues || actionInput.tradeRoutine) {
-                    r=actionRefused(inputHash,'Bitte Waren und Preis am Tresen erneut bestätigen.');commit();
+                    r=actionRefused(inputHash,'Confirm goods and price at the counter again.');commit();
                     return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
                 }
             }
             if (actionInput.selection?.kind === 'guild.register' && !routine) {
-                r=actionRefused(inputHash,'Bitte die Registrierung am Gildenschalter ausdrücklich bestätigen.');commit();
+                r=actionRefused(inputHash,'Confirm registration at the guild desk.');commit();
                 return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
             }
-            const reason=actionInput.text!==msg.mes?'Text und gespeicherte HUD-Eingabe unterscheiden sich; Eingaberevision ausdrücklich korrigieren':control?'Systemeingaben werden nicht mit einer HUD-Aktion kombiniert':actionInput.base_revision!==actionPrefix(chat,u)?'Die Welt hat sich seit der Auswahl geändert':!['hud_roleplay','hud_free'].includes(actionInput.mode)?'Unbekannter Eingabemodus':!valid.ok?valid.reason:null;
+            const reason=actionInput.text!==msg.mes?'Saved selection and text differ. Review your input.':control?'Commands cannot include HUD actions':actionInput.base_revision!==actionPrefix(chat,u)?'The world has changed since your selection':!['hud_roleplay','hud_free'].includes(actionInput.mode)?'Unknown input mode':!valid.ok?valid.reason:null;
             if (actionInput.selection?.kind === 'trade.accept' && actionInput.mode !== 'hud_roleplay') {
-                r=actionRefused(inputHash,'Preis und Menge ausdrücklich bestätigen oder den freien Handelsentwurf verwenden.');commit();
+                r=actionRefused(inputHash,'Confirm price and quantity or use a free trade draft.');commit();
                 return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
             }
             if(reason){r=actionRefused(inputHash,reason);commit();return {action:'not_executed',dirty:true,index:u,notice:reason};}
@@ -928,7 +929,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             const choice = before.entities.pc?.status!=='dead' ? travelById(before, content, dest[1]) : null;
             r = choice
                 ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:travelCommands(choice,{quote:msg.mes})},inputHash,llm,previous:null,typed:true,irRec:irRecord(ir),hintSlot:settings.hintSlot !== false})
-                : actionRefused(inputHash,'Dieses Ziel ist von hier aus nicht verfügbar.');
+                : actionRefused(inputHash,'Destination unavailable from here.');
         } else if (native?.combatRequest) {
             // A standalone coordination request already uses the PC's hold in battle.
             r=await executeMappedTurn(chat,content,{u,before:after(before,native.events),m:{route:'v3',intent:{kind:'hold'}},
@@ -951,6 +952,20 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             // books none for a fight turn, world.js)
             const clock = !r.action_error && outcome?.kind === 'combat' && !specialTurn(r) ? combatClock(outcome) : null;
             if (clock) r.events.push(clock);
+            // A plain HUD step is a scene command, never an encounter round. Preserve PULSE and
+            // actual story reactions, including newly alerted people. Never charge a fight clock.
+            if (['adaptive','mechanical'].includes(mode) && !ownWords(actionInput) && !specialTurn(r) &&
+                !before.encounter && !before.pending_combat?.length && !outcome?.auth?.pulse?.open &&
+                outcome?.resolutions?.length === 1 && outcome.resolutions[0].type === 'move' &&
+                outcome.resolutions[0].status === 'resolved' && r.events.some(e => e.t === 'scene.position') &&
+                !r.events.some(e => e.t === 'scene.awareness' && (before.entities[e.d.id]?.kind === 'npc' || before.entities[e.d.id]?.profile?.sapient))) {
+                const end = localTurnEnd(after(before, r.events), content);
+                if (!end.opened && !end.corrections.length && !end.rejected.length) {
+                    r.events.push(...end.events);
+                    const lines = [...(outcome.engine_lines || []), ...r.events.filter(e => e.t === "scene.awareness" && e.d.level === "aware").map(e => (end.state.entities[e.d.id]?.name || end.state.entities[e.d.id]?.species || "An observer") + " has spotted you."), ...worldLines(end.state,end)];
+                    r.command = { panels: [lines.join('\n')], llm: null };
+                }
+            }
             if (mode !== 'narrated' && !r.action_error && outcome?.kind === 'combat') {
                 const t1 = Date.now();
                 const done = after(before, r.events);
@@ -1033,7 +1048,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         // stage plays; a regenerate asks for a new one (the round stays booked)
         const comment = r.combat_local?.voice === 'comment';
         // .281 Etappe 7 (ENT-356): a learning goal given up by #abandon leaves the Charakter pane at once
-        const updateHud = !!r.combat_local || r.events.some(e => ['stat.assigned','growth.closed','item.equipped','resource.changed','time.advanced','party.member','party.agreement'].includes(e.t));
+        const updateHud = !!r.combat_local || r.events.some(e => ['scene.position','stat.assigned','growth.closed','item.equipped','resource.changed','time.advanced','party.member','party.agreement'].includes(e.t));
         return { action: 'panels', panels: r.command.panels, index: u, dirty: true, ...(comment ? { comment: true } : {}),
             ...(r.target_question?.length ? {hud:targetChoices(foldChat(chat).state,content,r.target_question,u)} : updateHud ? {hud:renderHud(foldChat(chat).state,content,hudMode(settings),{showFreePoints:true})} : {}) };
     }
@@ -1086,7 +1101,7 @@ export async function commentRound(chat, u, content, llm, { isCurrent = () => tr
     // the chat moved on, or this input is no longer the round that was asked about (edited, swiped away): keep nothing
     const cur = chat[u] === msg ? rec(msg) : null;
     if (!isCurrent() || !cur?.combat_local || JSON.stringify(messageEvents(msg)) !== key) return null;
-    const said = a.ok ? commentText(a.content) : null;
+    const said = a.ok ? commentText(narratorProse(a.content)) : null;
     const kept = said?.text ? { ...said, ms: a.ms, call: a.call } : { error: a.ok ? 'empty' : a.error, ms: a.ms, call: a.call };
     cur.combat_local = { ...cur.combat_local, comment: kept };
     setRec(chat[u], cur);
@@ -1176,7 +1191,7 @@ export function processReplyAny(chat, id, content, opts = {}) {
     const fold = foldChat(chat, id);
     const blocked = foldBlock(fold);
     if (blocked) return { changed: false, foldBlocked: blocked };
-    const clean = extractReport(msg.mes).clean;
+    const clean = extractReport(narratorProse(msg.mes)).clean;
     // V4 prose is also the extractor's evidence. Post-generation word swaps can corrupt canonical names/content
     // (live 28.09.: "Deliver a Ledger" became "Deliver a Register"). Keep V4 text byte-faithful apart from retired blocks
     // and (User29 P35, #22) reasoning markup: <think>…</think> blocks and lone tags. What that removes stays with the
@@ -1184,6 +1199,8 @@ export function processReplyAny(chat, id, content, opts = {}) {
     // display, extraction and text_hash read the cleaned prose. Each swipe has its own extra, so its own list.
     const reasoning = stripReasoning(opts.stripTrackers === false ? clean : stripTrackerBlocks(clean));
     msg.mes = reasoning.text;
+    if (typeof msg.swipes?.[msg.swipe_id] === "string" && narratorProse(msg.swipes[msg.swipe_id]) !== msg.swipes[msg.swipe_id])
+        msg.swipes[msg.swipe_id] = msg.mes;
     msg.extra ??= {};
     if (reasoning.removed.length) msg.extra.avereth_removed_reasoning = reasoning.removed;
     else delete msg.extra.avereth_removed_reasoning;
@@ -1271,7 +1288,7 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
     const traded = untoldTradeOf(chat, id);
     // Kampfregie: a fight that ended in those rounds was timed by the engine; this reply tells it, it books it no more
     const pastFight = o.kind === 'combat' ? 0 : untoldFightMin(chat, id);
-    if (pastFight) actions += `\nFIGHT TIME: the fight that ended since the last reply (this reply tells it as what has happened) took ${pastFight} min, already booked by the engine: report no time for that fight; report a time only for what Alaric does after it.`;
+    if (pastFight) actions += `\nFIGHT TIME: the fight that ended since the last reply (already shown, no recap) took ${pastFight} min, already booked by the engine: report no time for that fight; report a time only for what Alaric does after it.`;
     const granted = engineGrantGroups(engineGrants(state, untold));
     const tradeIds = new Set(traded.grants.map((g) => g.id));
     const since = [untold.some((g) => !tradeIds.has(g.id)) && 'IN A FIGHT END', tradeIds.size && 'IN A LOCAL TRADE'].filter(Boolean).join(' OR ');
@@ -1630,7 +1647,7 @@ export function refreshRevisionDisplay(chat, id = -1, prior = null) {
         if (!activeMessage(msg)) {
             msg.extra ??= {};
             if (msg.extra.display_text && !r?.hud && !r?.panel) msg.avereth_prior_display = msg.extra.display_text;
-            msg.extra.display_text = '[AVERETH · Inactive revision / inaktiver Verlauf]\n\n' + msg.mes;
+            msg.extra.display_text = '[AVERETH · Inactive revision]\n\n' + msg.mes;
         } else {
             if (msg.extra) delete msg.extra.display_text;
             if (msg.avereth_prior_display) {
@@ -1655,11 +1672,11 @@ export function restoreEditedView(chat, id, content, hud = 'closed') {
     if (!msg || !r) return;
     if (isOutfit(msg)) { showOutfit(msg, content); return; }
     if (!activeMessage(msg)) {
-        (msg.extra ??= {}).display_text = '[AVERETH · Inactive revision / inaktiver Verlauf]\n\n' + msg.mes;
+        (msg.extra ??= {}).display_text = '[AVERETH · Inactive revision]\n\n' + msg.mes;
     } else if (msg.avereth_unplayed && !msg.avereth_protected_edit && content) {
         const prefix = foldChat(chat, id);
         if (!foldBlock(prefix))
-            showPanel(msg, 'Geänderte Eingabe · noch nicht ausgeführt', renderHud(prefix.state, content, hud), { playerFacing: true });
+            showPanel(msg, 'Edited input · pending', renderHud(prefix.state, content, hud), { playerFacing: true });
     } else if (r.panel || r.hud) showPanel(msg, r.panel, r.hud, { playerFacing: true });
 }
 

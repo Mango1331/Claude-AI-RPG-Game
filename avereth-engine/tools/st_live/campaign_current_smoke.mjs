@@ -56,7 +56,7 @@ async function afterContractV2({ page, calls, idle, state, purposesSince, setRep
         const c = [...document.querySelectorAll('#avereth-quests .av-card')].find((x) => x.querySelector('.av-card-title')?.textContent === title);
         return c ? { goals: [...c.querySelectorAll('.av-goals li')].map((li) => li.textContent.trim()), badges: [...c.querySelectorAll('.av-badge')].map((x) => x.textContent), text: c.textContent.replace(/\s+/g, ' ').trim() } : null;
     }, offered.title);
-    checks.v2InContractPane = notes.v2Pane?.goals.length === 1 && notes.v2Pane.goals[0].includes(offered.species) && notes.v2Pane.badges.includes('aktiv');
+    checks.v2InContractPane = notes.v2Pane?.goals.length === 1 && notes.v2Pane.goals[0].includes(offered.species) && notes.v2Pane.badges.includes('active');
     await closePane(page, 'quests');
 }
 
@@ -182,7 +182,7 @@ async function localPanelViews({ page, base, send, idle, calls, checks, notes, g
     await idle();
     const after = await outfit();
     notes.outfit = { before, cancelled, after };
-    checks.outfitReceipt = [before, cancelled, after].every(x => x.hidden && x.booked && x.shown === 'Waffe abgelegt') && n === calls.length;
+    checks.outfitReceipt = [before, cancelled, after].every(x => x.hidden && x.booked && x.shown === 'Weapon unequipped') && n === calls.length;
     checks.commentProse = notes.commentColors.every(x => x.comment === x.narration);
 }
 
@@ -219,7 +219,7 @@ async function u29AfterRevision(h) {
     await idle();
     const rest = await folded(page, base, "return { minute: s.clock.minute, panel: c.chat.at(-1)?.mes || '', errors: (f.errors || []).length };");
     notes.u29Rest = { before, ...rest, calls: purposesSince(n) };
-    checks.u29P30RestPanel = !before.fight && /^(?:```\n)?\[SYSTEM \/\/ REST\]\nRast 30 Minuten · jetzt Tag \d+, \d\d:\d\d · erholt: /.test(rest.panel)
+    checks.u29P30RestPanel = !before.fight && /^(?:```\n)?\[SYSTEM \/\/ REST\]\nRest 30 minutes · now Day \d+, \d\d:\d\d · recovered /.test(rest.panel)
         && !/RECOVERY —|TIME —/.test(rest.panel) && rest.minute === before.minute + 30 && notes.u29Rest.calls.length === 0 && rest.errors === 0;
     // P16: an engine source's evidence (as tests/v4/user29_ap3_regen_passive.test.js), offered by the next story turn
     const evidence = await page.evaluate(async (base) => {
@@ -252,7 +252,7 @@ async function u29AfterRevision(h) {
     await idle();
     const reloaded = await folded(page, base, "return { passives: Object.keys(s.entities.pc.sheet.passives || {}).length, errors: (f.errors || []).length, verify: globalThis.averethProjection?.verify?.() ?? null };");
     notes.u29Passive = { evidence, offered, taken, accepted, reloaded };
-    checks.u29P16PassiveCommand = !evidence.length && !!offered && /^(?:```\n)?\[SYSTEM \/\/ PASSIVE\]\nNeue Passive: .+ · Passiv-Plätze \d+\/\d+/.test(taken.panel) && taken.passives >= 1
+    checks.u29P16PassiveCommand = !evidence.length && !!offered && /^(?:```\n)?\[SYSTEM \/\/ PASSIVE\]\nNew passive .+ · passive slots \d+\/\d+/.test(taken.panel) && taken.passives >= 1
         && taken.minute === clock && accepted === 0 && taken.errors === 0 && reloaded.passives === taken.passives && reloaded.errors === 0 && reloaded.verify === true;
 }
 

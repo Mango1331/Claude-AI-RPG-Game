@@ -10,72 +10,72 @@ import { DEFAULT_PREFS } from '../../src/ui/view/audio_engine.js';
 
 const css = fs.readFileSync(new URL('../../style.css', import.meta.url), 'utf8');
 const prefs = (over = {}) => ({ ...structuredClone(DEFAULT_PREFS), ...over });
-const ch = (over = {}) => ({ status: 'playing', cat: 'inn', label: 'Taverne', track: 'avereth_music_tavern_old_tower_inn', title: 'Old Tower Inn', held: null, titles: 2,
+const ch = (over = {}) => ({ status: 'playing', cat: 'inn', label: 'Tavern', track: 'avereth_music_tavern_old_tower_inn', title: 'Old Tower Inn', held: null, titles: 2,
     list: ['avereth_music_tavern_old_tower_inn', 'avereth_music_tavern_minstrel_dance', 'avereth_music_night_rising_moon'], ...over });
-const amb = (over = {}) => ch({ cat: 'interior', label: 'Innenraum', track: 'avereth_ambient_interior_indoor_murmur', title: 'Indoor Murmur', titles: 1, list: ['avereth_ambient_interior_indoor_murmur'], ...over });
+const amb = (over = {}) => ch({ cat: 'interior', label: 'Interior', track: 'avereth_ambient_interior_indoor_murmur', title: 'Indoor Murmur', titles: 1, list: ['avereth_ambient_interior_indoor_murmur'], ...over });
 const st = (over = {}) => ({ on: true, dynamic: false, waiting: false, music: ch(), ambient: amb(), ...over });
-const html = (s = st(), p = prefs(), o = {}) => barHtml(barModel(s, p, { clock: 'Day 1, 20:30 · Abend', ...o }), o);
+const html = (s = st(), p = prefs(), o = {}) => barHtml(barModel(s, p, { clock: 'Day 1, 20:30 · Evening', ...o }), o);
 
 test('T9 folded: one line, both channels with title and category, mute, next (music), lock, the toggle; aria groups and labels', () => {
     const h = html();
     assert.match(h, /class="av-atmo av-atmo-collapsed"/);
     assert.equal((h.match(/role="group"/g) || []).length, 2);
-    assert.match(h, /aria-label="Musik"/);
-    assert.match(h, /aria-label="Umgebung"/);
-    assert.match(h, /Old Tower Inn<\/button>.*Taverne/s);
-    assert.match(h, /Indoor Murmur<\/button>.*Innenraum/s);
-    assert.match(h, /data-av-atmo="mute" data-ch="music" aria-pressed="false" aria-label="Musik stumm"/);
-    assert.match(h, /data-av-atmo="next" data-ch="music" aria-label="Musik: nächster Titel"/);
+    assert.match(h, /aria-label="Music"/);
+    assert.match(h, /aria-label="Ambience"/);
+    assert.match(h, /Old Tower Inn<\/button>.*Tavern/s);
+    assert.match(h, /Indoor Murmur<\/button>.*Interior/s);
+    assert.match(h, /data-av-atmo="mute" data-ch="music" aria-pressed="false" aria-label="Music muted"/);
+    assert.match(h, /data-av-atmo="next" data-ch="music" aria-label="Music, next track"/);
     assert.ok(!/data-av-atmo="next" data-ch="ambient"/.test(h), 'folded: no next button for the ambient channel (template)');
     assert.match(h, /data-av-atmo="lock" data-ch="ambient" aria-pressed="false"/);
-    assert.match(h, /data-av-atmo="expand"[^>]*aria-label="Audioleiste ausklappen"[^>]*>▾/);
+    assert.match(h, /data-av-atmo="expand"[^>]*aria-label="Expand audio bar"[^>]*>▾/);
     assert.ok(!/type="range"/.test(h), 'no slider in the folded line');
 });
 
 test('T9 unfolded (template IMM10): head with the clock, per channel percent, sub line, slider with aria value text; Automatik, off, fold', () => {
     const h = html(st({ music: ch({ title: 'Old Tower Inn' }) }), prefs({ expanded: true, music: { vol: 58, muted: false, lock: null } }));
     assert.match(h, /class="av-atmo av-atmo-open"/);
-    assert.match(h, /Avereth · Atmosphäre<\/span><span class="av-atmo-clock">Day 1, 20:30 · Abend</);
+    assert.match(h, /Avereth · Audio<\/span><span class="av-atmo-clock">Day 1, 20:30 · Evening</);
     assert.match(h, /58 %/);
-    assert.match(h, /Taverne · Musik/);
-    assert.match(h, /Innenraum · Umgebung/);
-    assert.match(h, /<input type="range" class="av-atmo-range" min="0" max="100" step="1" value="58" data-av-atmo="vol" data-ch="music" aria-label="Musik Lautstärke" aria-valuetext="58 Prozent">/);
-    assert.match(h, /value="35"[^>]*aria-valuetext="35 Prozent"/);
-    assert.match(h, /data-av-atmo="auto"[^>]*>↺ Automatik/);
-    assert.match(h, /data-av-atmo="off"[^>]*>⏻ Atmosphäre aus/);
+    assert.match(h, /Tavern · Music/);
+    assert.match(h, /Interior · Ambience/);
+    assert.match(h, /<input type="range" class="av-atmo-range" min="0" max="100" step="1" value="58" data-av-atmo="vol" data-ch="music" aria-label="Music Volume" aria-valuetext="58 percent">/);
+    assert.match(h, /value="35"[^>]*aria-valuetext="35 percent"/);
+    assert.match(h, /data-av-atmo="auto"[^>]*>↺ Auto/);
+    assert.match(h, /data-av-atmo="off"[^>]*>⏻ Audio off/);
     assert.match(h, /data-av-atmo="collapse"[^>]*>▴/);
-    assert.match(h, /data-av-atmo="next" data-ch="ambient"[^>]*title="nur ein passender Titel" disabled aria-disabled="true"/, 'one title: next disabled with its reason');
+    assert.match(h, /data-av-atmo="next" data-ch="ambient"[^>]*title="only one matching track" disabled aria-disabled="true"/, 'one title: next disabled with its reason');
 });
 
 test('T9 states: waiting for a click (start button, polite live region), missing files, silence, Dynamic Audio, locked and hand-chosen titles, off', () => {
     const w = html(st({ waiting: true, music: ch({ status: 'waiting' }) }));
-    assert.match(w, /data-av-atmo="start"[^>]*>▶ Atmosphäre starten/);
+    assert.match(w, /data-av-atmo="start"[^>]*>▶ Start audio/);
     assert.match(w, /aria-live="polite"/);
-    assert.match(html(st({ music: ch({ status: 'missing', title: null }) })), /keine Datei gefunden – Einstellungen › Mediendateien prüfen/);
-    assert.match(html(st({ ambient: amb({ status: 'silent', title: null, label: null, cat: null }) })), /– Stille –/);
+    assert.match(html(st({ music: ch({ status: 'missing', title: null }) })), /no file found. Open Settings › Check media files/);
+    assert.match(html(st({ ambient: amb({ status: 'silent', title: null, label: null, cat: null }) })), /– Silence –/);
     const d = html(st({ dynamic: true }));
-    assert.match(d, /role="status">Dynamic Audio ist aktiv – Avereth-Atmosphäre pausiert/);
+    assert.match(d, /role="status">Dynamic Audio active · Avereth audio paused/);
     const locked = html(st({ music: ch({ held: 'lock' }) }), prefs({ music: { vol: 45, muted: false, lock: 'avereth_music_tavern_old_tower_inn' } }));
-    assert.match(locked, /class="av-atmo-mark" title="gesperrt">🔒/);
+    assert.match(locked, /class="av-atmo-mark" title="locked">🔒/);
     assert.match(locked, /data-av-atmo="lock" data-ch="music" aria-pressed="true"[^>]*class|class="av-atmo-btn av-atmo-lock av-atmo-locked" data-av-atmo="lock" data-ch="music" aria-pressed="true"/);
-    assert.match(locked, /data-av-atmo="next" data-ch="music"[^>]*title="gesperrt: erst entsperren" disabled/);
-    assert.match(html(st({ music: ch({ held: 'hand' }) })), /title="von Hand gewählt">•/);
+    assert.match(locked, /data-av-atmo="next" data-ch="music"[^>]*title="locked, unlock first" disabled/);
+    assert.match(html(st({ music: ch({ held: 'hand' }) })), /title="manual selection">•/);
     const muted = html(st(), prefs({ music: { vol: 45, muted: true, lock: null } }));
     assert.match(muted, /data-av-atmo="mute" data-ch="music" aria-pressed="true"/);
     // off: no bar unless the player switched it off in the bar itself (then a single line to switch it on)
     assert.equal(html(st({ on: false }), prefs({ on: false })), '');
-    assert.match(barHtml(barModel(st({ on: false }), prefs({ on: false }), { offFromBar: true })), /data-av-atmo="on"[^>]*>♫ Atmosphäre aus – einschalten/);
-    assert.equal(barHtml(barModel(st(), prefs({ bar: false }))), '', '"Audioleiste anzeigen" off: no bar');
+    assert.match(barHtml(barModel(st({ on: false }), prefs({ on: false }), { offFromBar: true })), /data-av-atmo="on"[^>]*>♫ Audio off · enable/);
+    assert.equal(barHtml(barModel(st(), prefs({ bar: false }))), '', '"Show audio bar" off: no bar');
     assert.equal(barHtml(barModel(st(), prefs(), { visible: false })), '', 'no V4 campaign or the engine off: no bar');
 });
 
 test('T9 the title list: grouped by category, the current title selected, a pick locks; an empty list says what to do', () => {
     const h = html(st(), prefs(), { listOpen: 'music' });
-    assert.match(h, /role="listbox" aria-label="Musik: Titel"/);
-    assert.match(h, /av-atmo-group-head">Taverne<\/span><button type="button" role="option" class="av-atmo-pick" data-av-atmo="pick" data-ch="music" data-track="avereth_music_tavern_old_tower_inn" aria-selected="true">Old Tower Inn/);
-    assert.match(h, /av-atmo-group-head">Nacht</);
+    assert.match(h, /role="listbox" aria-label="Music, track"/);
+    assert.match(h, /av-atmo-group-head">Tavern<\/span><button type="button" role="option" class="av-atmo-pick" data-av-atmo="pick" data-ch="music" data-track="avereth_music_tavern_old_tower_inn" aria-selected="true">Old Tower Inn/);
+    assert.match(h, /av-atmo-group-head">Night</);
     assert.match(h, /data-av-atmo="list" data-ch="music" aria-expanded="true"/);
-    assert.match(html(st({ ambient: amb({ list: [] }) }), prefs(), { listOpen: 'ambient' }), /av-atmo-empty">keine Datei gefunden/);
+    assert.match(html(st({ ambient: amb({ list: [] }) }), prefs(), { listOpen: 'ambient' }), /av-atmo-empty">no file found/);
     assert.match(barHtml(barModel(st(), prefs()), { listOpen: null }), /aria-expanded="false"/);
 });
 
@@ -111,12 +111,12 @@ test('T9 the controls call the player only: mute, next, lock, list and pick, fol
     assert.match(el.innerHTML, /av-atmo-collapsed/);
     const click = (act, ch = null, extra = {}) => listeners.click({ target: { closest: () => ({ disabled: false, dataset: { avAtmo: act, ...(ch ? { ch } : {}), ...extra } }) } });
     click('mute', 'music'); click('next', 'music'); click('lock', 'ambient'); click('list', 'music');
-    assert.match(el.innerHTML, /role="listbox" aria-label="Musik: Titel"/);
+    assert.match(el.innerHTML, /role="listbox" aria-label="Music, track"/);
     click('pick', 'music', { track: 'avereth_music_night_rising_moon' });
     assert.ok(!/role="listbox"/.test(el.innerHTML), 'a pick closes the list');
     click('expand'); assert.match(el.innerHTML, /av-atmo-open/);
     click('auto'); click('start');
-    click('off'); assert.match(el.innerHTML, /Atmosphäre aus – einschalten/);
+    click('off'); assert.match(el.innerHTML, /Audio off · enable/);
     click('on'); assert.match(el.innerHTML, /av-atmo-open/);
     let prevented = false;
     listeners.contextmenu({ target: { closest: () => ({ dataset: { avAtmo: 'lock', ch: 'music' } }) }, preventDefault: () => { prevented = true; } });

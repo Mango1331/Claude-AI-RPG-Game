@@ -60,14 +60,14 @@ test('(1) Standardware: der Enginepreis bindet, der erzählte Preis wird korrigi
     const o = tamOffer(w.state);
     assert.ok(o.lines[0].price_gold > 30, `engine price, not the narrated 30 (${o.lines[0].price_gold})`);
     // Handel Stufe 1.2 (Fachplan Handel 11 §7.2): „PRICE CONFIRMED“ entfällt, das Preisschild nennt Engine-Preis und Erzählung
-    assert.match(w.system.join('\n'), /^PREISSCHILD — .*staff · \d+ Gold \(erzählt: 30 Gold; es gilt der Engine-Preis\)$/m);
+    assert.match(w.system.join('\n'), /^CONFIRMED PRICE — .*staff · \d+ Gold \(quoted 30 gold, confirmed price applies\)$/m);
     const price = o.lines[0].price_gold;
     // his consent to the narrated 30 is no consent to the engine price
     const cheap = accept(w.state, o, 'I buy the staff for 30 gold.', { agreed_gold: 30, price_evidence: { basis: 'total', quote: '30 gold' } });
     // Handel Stufe 3: seine 30 passen nicht zum Engine-Preis: Z6, ein Preisschild, nichts bezahlt
     assert.deepEqual([status(cheap), paid(cheap)], [['pending'], []]);
     // Handel Stufe 3 (Fachplan 11 §3.2 Z2/Z3): nach dem korrigierten erzählten Preis bucht seine Zusage nicht sofort; sie
-    // bekommt das Preisschild zum Engine-Preis, der Knopf (#pay) kauft genau diesen
+    // bekommt das Preisschild zum Engine-Preis, der Knopf (#pay) buys genau diesen
     const plain = accept(w.state, o, 'I buy the staff.');
     assert.deepEqual([status(plain), paid(plain)], [['pending'], []]);
     assert.ok(plain.state.decisions.some((d) => d.kind === 'payment' && d.state === 'needs_confirmation' && d.amount_gold === price));

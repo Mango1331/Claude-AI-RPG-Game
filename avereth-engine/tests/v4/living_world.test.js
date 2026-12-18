@@ -94,11 +94,11 @@ test('World | terrain is public, risk is not. Projecting another revision never 
     assert.ok(before);
     for(const [how,danger,known] of [['map','severe',true],['written','severe',true],['rumor','severe',false],['map','low',false],['told','severe',false]]) {
         const [seen]=report(base,'Wolf Steam','wilderness',{how,danger});
-        assert.equal(draw(seen).includes('Gefahr sehr hoch'),known);
+        assert.equal(draw(seen).includes('Danger very high'),known);
         assert.equal(draw(s),before);
     }
     for (const e of visitEvents(s,p.id)) applyEvent(s,e);
-    assert.match(draw(s),/Gefahr sehr hoch/);
+    assert.match(draw(s),/Danger very high/);
     assert.doesNotMatch(draw(s),/sentinel|wolf/i);
 });
 test('World | E2 paired draws and E3 groups ignore level, preserve a lone animal and a booked window',()=>{

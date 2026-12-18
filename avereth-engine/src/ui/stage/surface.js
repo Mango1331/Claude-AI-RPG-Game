@@ -10,9 +10,9 @@ import { rulesetOf, startClasses, starterPool, skillOf } from '../../content.js'
 import { icon } from './figures.js';
 import { gearSummary } from './rewards-model.js';
 
-export const titles={atlas:'Atlas',quests:'Aufträge',character:'Charakter',spellbook:'Spellbook',inventory:'Inventar',people:'Personen',trade:'Handel',chronicle:'Archiv',fight:'Kampf',party:'Gruppe',growth:'Entwicklung',options:'Bühnenbild'};
+export const titles={atlas:'Atlas',quests:'Quests',character:'Character',spellbook:'Spellbook',inventory:'Inventory',people:'People',trade:'Trade',chronicle:'Archive',fight:'Combat',party:'Party',growth:'Growth',options:'Scenery'};
 export const nav=(keys)=>keys.map(k=>{
-    const label=k==='chronicle'?'Archiv · Erzählungen und Wissen':titles[k];
+    const label=k==='chronicle'?'Archive · stories and lore':titles[k];
     return `<button type="button" data-avs-open="${k}" title="${label}" aria-label="${label}">${icon(k)}<span>${titles[k]}</span></button>`;
 }).join('');
 export function pools(m, state, content) {
@@ -25,13 +25,13 @@ export function pools(m, state, content) {
             <span><span>${esc(g.name)}</span><b>${esc(g.effects)}</b></span></button>`).join('')}</div>` : '';
     const badge = (count, label, focus) => count ? `<button type="button" data-avs-open="character" data-avs-focus="${focus}"><b>${esc(count)}</b> ${label}</button>` : '';
     const growth = m.offers || m.freePoints ? `<span class="avr-badges">
-        ${badge(m.freePoints, m.freePoints === 1 ? 'Punkt' : 'Punkte', 'points')}
-        ${badge(m.offers, m.offers === 1 ? 'Angebot' : 'Angebote', 'offers')}</span>` : '';
+        ${badge(m.freePoints, m.freePoints === 1 ? 'Point' : 'Points', 'points')}
+        ${badge(m.offers, m.offers === 1 ? 'Offer' : 'Offers', 'offers')}</span>` : '';
     return `<button class="avs-char" data-avs-open="character"><strong>${esc(m.name)} · ${m.level}</strong><span>${esc(m.cls)} · ${esc(m.coin)}</span></button>
-      <button class="avs-meters" data-avs-open="growth" aria-label="Werte und Entwicklung">
+      <button class="avs-meters" data-avs-open="growth" aria-label="Stats and growth">
       ${meter('HP',m.hp)}${meter('MP',m.mp)}${meter('STA',m.sta)}${meter('XP',m.xp)}
       </button>${growth}${gear}
-      ${m.party.map(p=>`<button data-avs-open="party" class="avs-companion"><strong>${esc(p.label)}${p.here?'':' · zuletzt bekannt'}</strong>
+      ${m.party.map(p=>`<button data-avs-open="party" class="avs-companion"><strong>${esc(p.label)}${p.here?'':' · last known'}</strong>
       <span>${pool('HP',p.hp,p.max)}${pool('MP',p.mp,p.maxMp)}${pool('STA',p.sta,p.maxSta)}</span></button>`).join('')}`;
 }
 const layouts=new WeakMap();
@@ -50,14 +50,14 @@ export function tableau(host,api,m){
     const actors=[{id:'pc',label:m.name,kind:'pc',role:m.cls},...people.slice(0,4)];
     const layout=`<div class="avs-troupe">${actors.map((a,i)=>`<button data-actor="${i}" ${!i && m.dead?'class="avs-fallen"':''}>${standing(a)}<strong>${esc(a.label)}${a.role && String(a.label).toLowerCase()!==String(a.role).toLowerCase()?`<small>${esc(a.role)}</small>`:''}${a.hostile || a.kind==='creature' && a.actions?.attack ? perception(a.awareness):''}</strong></button>`).join('')}</div>
         <div class="avs-interact" role="group" hidden></div><div class="avs-doors"></div>
-        <div class="avs-context">${m.dead?`<section class="avs-farewell" aria-label="Kampagnenende">
-            <strong>${esc(m.name)} ist gefallen</strong>
-            <p>Die Reise ist zu Ende. Im Chat kannst du einen früheren Stand öffnen oder ein neues Spiel beginnen.</p>
-            <button type="button" data-avs-open="character" data-avs-focus="history">Chronik lesen</button>
-            <button type="button" data-avs-history>Zum ST-Chat</button></section>`:`
-        ${people.length?`<button data-avs-open="people">Anwesend · ${people.length}</button>`:''}
-        <button data-avs-open="party">Gruppe</button><button data-avs-open="growth">Entwicklung</button>
-        <button data-avs-rest>Rasten</button>`}</div>`;
+        <div class="avs-context">${m.dead?`<section class="avs-farewell" aria-label="Campaign over">
+            <strong>${esc(m.name)} has fallen</strong>
+            <p>Your journey ends here. Open an earlier save in chat or start a new game.</p>
+            <button type="button" data-avs-open="character" data-avs-focus="history">Read journal</button>
+            <button type="button" data-avs-history>Back to chat</button></section>`:`
+        ${people.length?`<button data-avs-open="people">Present · ${people.length}</button>`:''}
+        <button data-avs-open="party">Party</button><button data-avs-open="growth">Growth</button>
+        <button data-avs-rest>Rest</button>`}</div>`;
     if(layouts.get(host.firstElementChild)!==layout){
         host.innerHTML=layout;
         layouts.set(host.firstElementChild,layout);
@@ -91,18 +91,18 @@ export function creation(host,api){
     const selected=new Set();
     function detail(a) {
         return [a.cost?.amount!=null?a.cost.amount+' '+a.cost.resource.toUpperCase():null,a.range?.band,
-            a.type_text || a.category,a.range?.area?'Fläche':null].filter(Boolean).join(' · ');
+            a.type_text || a.category,a.range?.area?'Area':null].filter(Boolean).join(' · ');
     }
-    host.innerHTML=`<div class="avs-create"><h2>Wähle ${max} Fähigkeiten</h2>
+    host.innerHTML=`<div class="avs-create"><h2>Choose ${max} Skills</h2>
       <div>${choices.map((a,i)=>`<button data-start="${i}" aria-pressed="false"><strong>${esc(a.name)}</strong>
       <small>${esc(detail(a))}</small></button>`).join('')}</div>
-      <button disabled type="button" data-begin>Auswahl senden</button></div>`;
+      <button disabled type="button" data-begin>Send selection</button></div>`;
     const submit=host.querySelector('[data-begin]');
     const buttons=host.querySelectorAll('[data-start]');
     buttons.forEach((b,i)=>b.onclick=()=>{
         if(selected.has(i))selected.delete(i);
         else if(selected.size<max)selected.add(i);
-        else api.notify('Löse zuerst eine der markierten Fähigkeiten.');
+        else api.notify('Unpin a highlighted skill first.');
         buttons.forEach((e,j)=>e.setAttribute('aria-pressed',String(selected.has(j))));
         submit.disabled=api.blocked || selected.size!==max;
     });

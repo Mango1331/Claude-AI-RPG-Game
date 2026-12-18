@@ -80,7 +80,7 @@ test('Stufe 0 B03: Verkauftes gehört dem Käufer; abgelegt ist es für ihn nich
     assert.equal(moved.d.sold_to, HAL);
     assert.equal(s.objects['obj.knife'].owner, HAL);
     layDown(s, 'obj.knife');
-    assert.equal(s.objects['obj.knife'].owner, HAL, 'Ablegen ändert das Eigentum nicht');
+    assert.equal(s.objects['obj.knife'].owner, HAL, 'Unequip ändert das Eigentum nicht');
     assert.equal(foreignOwner(s, s.objects['obj.knife']), HAL);
     const r = take(s, 'obj.knife');
     assert.equal(r.reason, 'owned');
@@ -193,8 +193,8 @@ const gearLine = (base = 'sword', quality = 'superior', what = 'finer blade') =>
 
 test('Stufe 0.2: der Schlüssel ist die Warenklasse – ohne Richtung, ohne Objekt-ID; Unikate behalten ihre Zeile', () => {
     const fine = itemProfile(content, { name: 'fine longsword', balance: true });
-    assert.equal(wareKey(content, fine), wareKey(content, itemProfile(content, { name: 'fine sword', balance: true })), 'gleiche Klasse, anderer Name');
-    assert.notEqual(wareKey(content, fine), wareKey(content, itemProfile(content, { name: 'common longsword', balance: true })), 'Qualität gehört zur Klasse');
+    assert.equal(wareKey(content, fine), wareKey(content, itemProfile(content, { name: 'fine sword', balance: true })), 'gleiche Class, anderer Name');
+    assert.notEqual(wareKey(content, fine), wareKey(content, itemProfile(content, { name: 'common longsword', balance: true })), 'Quality heard zur Class');
     assert.notEqual(wareKey(content, itemProfile(content, { name: 'healing potion' })), wareKey(content, itemProfile(content, { name: 'mana potion' })));
     assert.equal(wareBase(wareKey(content, fine)), wareBase(wareKey(content, itemProfile(content, { name: 'common longsword', balance: true }))));
     // dieselbe Zeile als Angebot und als Gebot: derselbe Schlüssel, die Richtung steht am Angebot
@@ -205,7 +205,7 @@ test('Stufe 0.2: der Schlüssel ist die Warenklasse – ohne Richtung, ohne Obje
     assert.equal(wareKeyOf(content, { id: 'obj.a', name: 'shiny blade', profile: fine }), wareKey(content, fine));
     assert.equal(wareKeyOf(content, { id: 'obj.b', name: 'x', ware: { key: 'line:offer.a/l2', line: 'l2', seller: 'npc.x' } }), 'line:offer.a/l2');
     assert.equal(wareKeyOf(content, { id: 'obj.c', name: 'Feral Dog Hide', kind: 'resource', material: 'hide', species: 'Feral Dog', rank: 'F' }), 'resource:feral_dog.hide:f');
-    assert.equal(wareKeyOf(content, { id: 'obj.d', name: 'a length of rope', kind: 'item' }), null, 'ohne Klasse gilt der Name');
+    assert.equal(wareKeyOf(content, { id: 'obj.d', name: 'a length of rope', kind: 'item' }), null, 'No class gilt der Name');
 });
 
 test('Stufe 0.2: ein gekauftes Objekt trägt Klasse, Zeile und Verkäufer ab der Entstehung', () => {
@@ -216,7 +216,7 @@ test('Stufe 0.2: ein gekauftes Objekt trägt Klasse, Zeile und Verkäufer ab der
     assert.equal(bookPurchase(r.state, (e) => { events.push(e); applyEvent(r.state, e); }, { offer: r.state.offers[o.id], picks: p.picks, gold: p.gold, content, objectId: () => 'obj.bought' }).error, undefined);
     const made = events.find((e) => e.t === 'object.created').d.object;
     assert.deepEqual(made.ware, { key: wareKey(content, o.lines[0].profile), line: o.lines[0].id, seller: 'npc.alda' });
-    assert.equal(made.source.paid_each, o.lines[0].price_gold, 'die Preisbasis ist der gezahlte Preis je Einheit');
+    assert.equal(made.source.paid_each, o.lines[0].price_gold, 'die Preisbasis ist der gezahlte Price je Unit');
     assert.equal(wareKeyOf(content, r.state.objects[made.id]), made.ware.key);
 });
 
@@ -227,7 +227,7 @@ test('Stufe 0.2: SUPPLY ohne Warenklasse zählt Ware mit Profil nach ihrer Basis
     const mana = { id: 'obj.mana', name: 'blue potion', ...itemTraits(content, { name: 'mana potion' }, 0) };
     assert.equal(suppliesFor(s, content, ob, vial), true, 'umbenannter Heiltrank zählt');
     assert.equal(suppliesFor(s, content, ob, mana), false, 'ein Manatrank zählt nicht, auch wenn das Kopfwort passt');
-    assert.equal(suppliesFor(s, content, { block: 'SUPPLY', what: 'rope', qty: 1 }, { id: 'obj.r', name: 'hemp rope' }), true, 'ohne Schlüssel bleibt das Kopfwort');
+    assert.equal(suppliesFor(s, content, { block: 'SUPPLY', what: 'rope', qty: 1 }, { id: 'obj.r', name: 'hemp rope' }), true, 'ohne Schlüssel stays das Kopfwort');
 });
 
 // ---------------------------------------------------------------------------------------------- 0.4 ein GEAR-MARKET-Text
@@ -275,7 +275,7 @@ test('Stufe 0.5 B07 F1: was er für den Vertrag übergibt, bleibt seines, wenn d
     assert.match(lines, /GIVES — rations: laid on the Guild desk with the turn-in of .* below; only what the Guild takes/);
     assert.match(lines, /the desk refuses it/);
     assert.equal(g.state().quests[QID].status, 'active');
-    assert.equal(g.state().objects['obj.old'].holder.entity, 'pc', 'die Übergabe wurde mit der gescheiterten Abgabe nicht gebucht');
+    assert.equal(g.state().objects['obj.old'].holder.entity, 'pc', 'die Hand over wurde mit der gescheiterten Turn-in nicht gebucht');
     assert.deepEqual(all(g, 'object.moved').filter((e) => e.d.id === 'obj.old'), []);
 });
 

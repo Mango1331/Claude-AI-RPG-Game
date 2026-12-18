@@ -14,7 +14,7 @@ test('Awareness | known scene and targets agree before and during combat. Concea
         const {api}=duel(c,'mage.arcane_wave'),s=api.receipt.before;
         if(!fight)s.encounter=null;
         s.scene.concealed=['mon.b'];
-        const cases={aware:'Hat Alaric bemerkt',suspicious:'Misstrauisch',unaware:'Ahnungslos',unknown:'Unbekannt'};
+        const cases={aware:'Spotted Alaric',suspicious:'Suspicious',unaware:'Unaware',unknown:'Unknown'};
         for(const value of [...Object.keys(cases),null,'<svg onload=bad>','constructor']){
             s.scene.awareness={'mon.b':'unaware'};
             if(value)s.scene.awareness['mon.a']=value;
@@ -28,7 +28,7 @@ test('Awareness | known scene and targets agree before and during combat. Concea
             assert.equal(awarenessOf(s,'mon.b'),'unknown');
             assert.equal(figures.find(f=>f.id==='pc').awareness,undefined);
             assert.ok(perception(expected).includes(cases[expected]));
-            assert.doesNotMatch(perception(value),/onload|Hinterhalt|%/);
+            assert.doesNotMatch(perception(value),/onload|Ambush|%/);
             assert.deepEqual(s,copy);
         }
     }
@@ -38,8 +38,8 @@ test('Hinterhalt belongs exclusively to a booked ambush strike',()=>{
     const {api,record}=duel(c,'rogue.razor_cut');
     api.state.scene.awareness['mon.a']='unaware';
     const hit=()=>combatResult(api).timeline.find(e=>e.kind==='hit');
-    assert.doesNotMatch(hit().text,/Hinterhalt/);
+    assert.doesNotMatch(hit().text,/Ambush/);
     record.strikes[0].crit={ambush:true};
-    assert.match(hit().text,/Hinterhalt/);
+    assert.match(hit().text,/Ambush/);
     assert.equal(hit().damage,record.strikes[0].final);
 });

@@ -170,6 +170,11 @@ test('Stage III | browser caps detail to native size, honours personal images an
     assert.deepEqual(await motes('full'),['none',0]);
     await page.evaluate(()=>window.draw('local',true));
     await page.waitForSelector('#avs-land[data-scene="legacy"] .avs-backdrop-tile');
-    await page.evaluate(()=>{window.draw('pack');window.clearStage();});
+    assert.equal(await page.evaluate(()=>{
+        window.draw('pack');
+        const ready=!!document.querySelector('.avs-backdrop')?.style.getPropertyValue('--plate');
+        window.clearStage();
+        return ready;
+    }),true,'a recent pack image returns in the same frame after local fallback');
     assert.equal(await page.locator('#avs-land > *').count(),0);
 });

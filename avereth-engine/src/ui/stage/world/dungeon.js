@@ -91,7 +91,7 @@ export function floorPlan(node,model,id) {
     for (const {y,level} of grid.bands) {
         const name=document.createElement('small');
         name.style.top=y+'px';
-        name.textContent='Ebene '+level;
+        name.textContent='Floor '+level;
         floor.append(name);
     }
     for (const p of rooms) {
@@ -101,7 +101,7 @@ export function floorPlan(node,model,id) {
         b.className=(id===p.id?'chosen ':'')+(p.here?'here':'');
         b.style.left=x+'px';
         b.style.top=y+'px';
-        b.textContent=(p.here?'◆ ':'')+(p.room.gate?'Tor · ':'')+p.name+(p.room.dropped.length?' ▣':'');
+        b.textContent=(p.here?'◆ ':'')+(p.room.gate?'Gate · ':'')+p.name+(p.room.dropped.length?' ▣':'');
         b.title=p.name;
         floor.append(b);
     }

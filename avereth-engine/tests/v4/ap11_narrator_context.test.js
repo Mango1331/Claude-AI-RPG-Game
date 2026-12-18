@@ -30,7 +30,7 @@ test('AP-11 K-01: LOCAL SETTING keeps the place\'s own description, in English; 
     assert.deepEqual(missing.map((r) => r.id), [], 'an English narrator text for each');
     assert.deepEqual(rows.filter((r) => /[äöüß]/i.test(englishDescription(r))).map((r) => r.id), []);
     // counterexample: a description the table does not know is left out, never told in German
-    assert.equal(englishDescription({ description: 'Ein neuer Ort am Fluss' }), null);
+    assert.equal(englishDescription({ description: 'Ein neuer Location am Fluss' }), null);
 });
 
 test('AP-11 K-01: the atlas animals are no second source beside the populations; Thornfell (cleft wolf) has no lynx', async () => {

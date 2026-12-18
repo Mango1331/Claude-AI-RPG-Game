@@ -357,6 +357,11 @@ export function bookedSince(chat, p, u, state) {
         if (!events.length || events.some((e) => String(e.t).startsWith('creation.')) || (rec(m)?.command && events.some((e) => e.t === 'decision.closed' && e.d?.expect))) continue;
         // Handel Stufe 1.7: a local trade with its receipt has its own block (tradeSinceBlock, from the last told reply)
         if (rec(m)?.trade_local) continue;
+        if (rec(m)?.command && events.some(e => e.t === 'scene.position')) continue;
+        for (const e of events) {
+            if (e.t === 'entity.updated' && e.d.set?.custody === 'pc')
+                lines.push('Caught alive: ' + entityLabel(state,e.d.id) + '. It travels with him until handover.');
+        }
         const outcome = events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome;
         const resolved = new Set(events.filter((e) => e.t === 'cmd.resolved' && e.d?.status === 'resolved').map((e) => String(e.d.seq)));
         const steps = (outcome?.actions || []).filter((l) => resolved.has(/^(\d+)\./.exec(String(l))?.[1]));
@@ -364,7 +369,7 @@ export function bookedSince(chat, p, u, state) {
     }
     if (!lines.length) return [];
     const shown = lines.slice(-4);
-    return [`BOOKED SINCE THE LAST REPLY (his own steps the engine has already booked before this input; no reply has told them yet: they stand as done and in effect; nobody offers, asks for, pays or books them again)${lines.length > shown.length ? ` (${lines.length - shown.length} earlier not shown)` : ''}: ${shown.join(' · ')}`];
+    return [`BOOKED SINCE THE LAST REPLY (completed before this input and already shown. Start after these events. Do not retell them or add intervening actions)${lines.length > shown.length ? ` (${lines.length - shown.length} earlier not shown)` : ''}: ${shown.join(' · ')}`];
 }
 
 /**
@@ -453,9 +458,9 @@ export const isOutfit = (msg) => msg?.is_user && /^\s*#outfit\b[^#]*$/i.test(msg
 export function showOutfit(msg, content) {
     if (!isOutfit(msg)) return false;
     const r = rec(msg);
-    let text = 'Ausrüstung wechseln';
-    if (!activeMessage(msg)) text = '[AVERETH · Inactive revision / inaktiver Verlauf]\n\n' + text;
-    else if (msg.avereth_unplayed) text += ' · noch nicht ausgeführt';
+    let text = 'Change equipment';
+    if (!activeMessage(msg)) text = '[AVERETH · Inactive revision]\n\n' + text;
+    else if (msg.avereth_unplayed) text += ' · pending';
     else if (r?.command && r.input_hash === hash32(msg.mes))
         text = displayEsc(outfitSummary(messageEvents(msg), content));
     if (msg.extra?.display_text === text) return false;
@@ -532,7 +537,7 @@ function displaySystemPanel(panel, { tactical = false, playerFacing = false, boa
     if (!raw.length) return '';
     const combat = raw.some((line) => /COMBAT|Round|Range:|COMBAT TARGETS/.test(clean(line)));
     const shop = raw.filter(line => clean(line).startsWith('SHOP — '));
-    const history = shop.length ? '<details class="avereth-offer-history"><summary>Warenangebot (' + shop.length + ')</summary>'
+    const history = shop.length ? '<details class="avereth-offer-history"><summary>Goods offered (' + shop.length + ')</summary>'
         + shop.map(line => '<div>' + displayEsc(clean(line)) + '</div>').join('') + '</details>' : '';
     return `<div class="avereth-system-panel${combat ? ' avereth-system-combat' : ''}">${raw.filter(line=>!shop.includes(line)).map((line) => {
         const text = clean(line);

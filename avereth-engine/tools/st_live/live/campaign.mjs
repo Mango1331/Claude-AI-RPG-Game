@@ -11,11 +11,11 @@ import {players,playerRequest,checkNaturalAction,preferControls,stalled,observe,
 import {Tape,gateway,hash,liveBudget} from './campaign_calls.mjs';
 import {commit,versions,delta,project,fold,compare,append,read,audit,findings} from './campaign_trace.mjs';
 
-const script=['Mage','Mage wählen','Flame Lance','Arcane Wave','Auswahl senden',
-    {text:'I look toward the city.'},'Letzte Antwort in SillyTavern neu generieren',
-    {text:'#item'},'Atlas','Ortsbaum',{button:'Buch schließen',thenOpen:'Inventar'},'Zur Spielbühne','Aufträge'];
+const script=['Mage','Choose Mage','Flame Lance','Arcane Wave','Send selection',
+    {text:'I look toward the city.'},'Regenerate last reply in SillyTavern',
+    {text:'#item'},'Atlas','Places',{button:'Close book',thenOpen:'Inventory'},'Back to stage','Quests'];
 const burrow=burrowTurn((command)=>({commands:[{seq:1,...command}]}));
-const battle=[...script.slice(0,5),{text:burrow.player},'Kampf','Flame Lance','Barkscorpion A','Aktion senden'];
+const battle=[...script.slice(0,5),{text:burrow.player},'Combat','Flame Lance','Barkscorpion A','Send action'];
 async function rehearsal(moves) {
     let move=0, narration=0;
     return startStub({respond:({role,messages,fallback})=>{
@@ -191,7 +191,7 @@ async function play(d,browser,ctx) {
             visible:{panel:view.panel,latest:view.chat.at(-1),composer:view.composer,dialog:view.dialog}};
         if (campaign.demo && decision.text==='#item' && !/SYSTEM \/\/ BAG[\s\S]*50 gold/.test(view.chat.at(-1)))
             throw Error('missing visible bag and balance');
-        if (campaign.demo && !campaign.path && action.label==='Aktion senden') verifyAttack(step);
+        if (campaign.demo && !campaign.path && action.label==='Send action') verifyAttack(step);
         if (campaign.path) checkPath(campaign.path,i,step,chat,after);
         if (expected) for (const k of Object.keys(step)) compare(stepId+' '+k,expected[k],step[k]);
         if (expected?.newBudget) step.newBudget=expected.newBudget;

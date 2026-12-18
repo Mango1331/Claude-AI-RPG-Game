@@ -172,7 +172,7 @@
 }
 #avs-rewards .avr-award b { display:block; font:600 calc(var(--avr-sigil) * .16)/1 AvDisplay,serif; color:#fff5cb; }
 #avs-rewards .avr-award .avr-art, #avs-rewards .avr-trophy { width:82%; }
-#avs-rewards .avr-count { display:grid; overflow:hidden; padding:2% 5%; }
+#avs-rewards .avr-count { display:grid; grid-template-columns:max-content; justify-content:center; padding:2% 0; white-space:nowrap; font-variant-numeric:tabular-nums; }
 #avs-rewards .avr-count b { grid-area:1/1; }
 #avs-rewards .avr-crest .avr-corona {
     position:absolute; inset:6%; border-radius:50%; opacity:0;
@@ -199,7 +199,7 @@
 }
 #avs-rewards .avr-opposite { left:66%; rotate:-7deg; }
 #avs-rewards .avr-rare .avr-gem { border-left:2px solid var(--avr-glint); padding:3px 9px; background:linear-gradient(90deg,#ffd89514,transparent); }
-#avs-rewards .avr-route strong { display:inline-block; }
+#avs-rewards .avr-route strong { display:inline-block; white-space:nowrap; flex:none; }
 @media (prefers-reduced-motion: no-preference) {
     #avs-rewards .avr-animate { animation: avr-rise calc(.68 * var(--avr-step)) cubic-bezier(.16,.76,.19,1) both; }
     #avs-rewards .avr-animate .avr-award { animation:avr-mint calc(1.08 * var(--avr-step)) calc(.52 * var(--avr-step)) both; }

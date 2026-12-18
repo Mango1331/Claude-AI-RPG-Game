@@ -188,13 +188,13 @@ export function createScene(host,api,result,score,variant) {
             const lost=Number.isFinite(h.before) && Number.isFinite(h.after)?h.before-h.after:null;
             const value=h.absorbed?lost:Number.isFinite(h.damage)?h.damage:lost;
             a.number.textContent=value==null?'':value===0?'0':'−'+value;
-            if(h.absorbed)add(a.number,'small','ac-block',h.absorbed+' absorbiert');
+            if(h.absorbed)add(a.number,'small','ac-block',h.absorbed+' absorbed');
             if(a.pools.hp && Number.isFinite(h.after))a.pools.hp.value=h.after;
             a.refresh();a.play(h.absorbed && !lost?'block':h.critical?'stagger':'hit',clock,h.defeated?640:875,
                 from?.type==='skeleton' && !from.f.weapon && b.recipe.fx==='strike' ? {variant:b.recipe.variant || 'rake'}:undefined);
             if(h.critical){
                 a.number.dataset.critical='true';
-                add(a.number,'small','ac-block','Kritisch · Hinterhalt');
+                add(a.number,'small','ac-block','Critical · Ambush');
             }
         }
     }
@@ -207,7 +207,7 @@ export function createScene(host,api,result,score,variant) {
             a.defeated=true;
             a.node.classList.add('ac-fallen');
             a.hud.classList.add('ac-fallen');
-            a.badge.textContent=h.dead?'Tot':'Besiegt';
+            a.badge.textContent=h.dead?'Tot':'Defeated';
             a.play('death',clock,1410);
         }
     }

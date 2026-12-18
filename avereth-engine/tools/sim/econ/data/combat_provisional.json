@@ -1,0 +1,542 @@
+{
+  "schema": "avereth-econ-combat-v1",
+  "status": "provisional",
+  "source": "Aufnahmen .281-.307k (out/calibration.json, Segment user_human und ai_knowing_C3) und Annahmen. Wird durch Messwerte des Tactical Simulation Lab ersetzt (Tabelle 'measured', gleiche Felder).",
+  "bands_note": "Jede Größe ist [niedrig, typisch, hoch] und wird dreieckig gezogen. Szenario 'low'/'high' setzt alle Bänder auf ihr Ende (Sensitivität).",
+  "activities": {
+    "guild_quest": {
+      "core_inputs": [
+        5,
+        8,
+        13
+      ],
+      "overhead_inputs": [
+        3,
+        8,
+        14
+      ],
+      "fights": [
+        1,
+        1.4,
+        2.5
+      ],
+      "foes_per_fight": [
+        1,
+        1.6,
+        2.5
+      ],
+      "elite_share": [
+        0.03,
+        0.08,
+        0.15
+      ],
+      "game_minutes_per_input": [
+        13,
+        22,
+        31
+      ],
+      "_src": "Eingaben Annahme→Abschluss 8 (5-13) in C1-C3; Quests je 100 Eingaben 5,5-5,6 (Mensch und wissender Tester) → ~18 Eingaben je Questzyklus. Kämpfe×Gegner so gewählt, dass Quest-XP ≈ 50 % der XP (beobachtet 0,37-0,62) und ≈ 6,3 Eingaben je Level (Mensch: L5 nach 25,5, L9 nach 52, L11 nach 66) herauskommen; Rohquote Kämpfe/Quest 1,4-2,2 schließt Kämpfe außerhalb von Quests ein"
+    },
+    "hunt": {
+      "core_inputs": [
+        3,
+        5,
+        8
+      ],
+      "overhead_inputs": [
+        1,
+        3,
+        6
+      ],
+      "fights": [
+        1,
+        1.5,
+        2.5
+      ],
+      "foes_per_fight": [
+        1,
+        1.8,
+        3
+      ],
+      "elite_share": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "game_minutes_per_input": [
+        13,
+        22,
+        31
+      ],
+      "_src": "freie Jagd ohne Auftrag: nur Kampf-XP und Beute; Annahme"
+    },
+    "dungeon": {
+      "core_inputs": [
+        15,
+        25,
+        40
+      ],
+      "overhead_inputs": [
+        3,
+        6,
+        10
+      ],
+      "fights": [
+        3,
+        5,
+        8
+      ],
+      "foes_per_fight": [
+        1,
+        2,
+        3
+      ],
+      "elite_share": [
+        0.1,
+        0.2,
+        0.3
+      ],
+      "guardian": 1,
+      "boss_share": [
+        0,
+        0.5,
+        1
+      ],
+      "game_minutes_per_input": [
+        10,
+        18,
+        26
+      ],
+      "_src": "Dungeonetage mit Wächter, Boss in jedem zweiten Lauf; Sonderbeute nach monsters.json loot.special (Produkt); Annahme bis Tactical Lab"
+    },
+    "travel_leg": {
+      "inputs_per_day": [
+        2,
+        4,
+        7
+      ],
+      "encounter_chance_per_day": [
+        0.1,
+        0.25,
+        0.4
+      ],
+      "_src": "Atlasreise: wenige Eingaben je Reisetag (UI-Reise), Zufallsbegegnung als ein Kampf"
+    }
+  },
+  "risk": {
+    "fail_at_parity": [
+      0.03,
+      0.06,
+      0.12
+    ],
+    "fail_logit_per_level_gap": [
+      0.4,
+      0.6,
+      0.8
+    ],
+    "death_share_of_failures": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "death_reload_inputs": [
+      3,
+      6,
+      12
+    ],
+    "_src": "Tod je 100 Eingaben: Mensch 0,20, KI 0,16, .307k 0,58 (out/calibration.json). Tactical Lab 02 (689 Kämpfe): Tod je Kampf 0-3 % bis gleiches Level, 6,8 % bei +1…+2, 20,8 % ab +3; Sieg 92,5 %. Ein Fehlschlag kostet den Questzyklus ohne Lohn, ein Tod zusätzlich das Neuladen."
+  },
+  "consumables": {
+    "potions_per_fight_at_parity": [
+      0,
+      0.05,
+      0.3
+    ],
+    "potion_logit_per_level_gap": 0.35,
+    "healing_service_per_quest": [
+      0,
+      0.15,
+      0.4
+    ],
+    "_src": "Tactical Lab 02: im ganzen Korpus genau eine Tranknutzung im Kampf, 20 von 689 Kämpfen mit Trank im Inventar. Ausgaben in den Aufnahmen 0-11 Gold je 100 Eingaben, Heildienst 0-6. Rast heilt kostenlos (10 %/h): kein Zwangsverbrauch. Strategien mit Trankvorrat sind ein Profil, keine Norm."
+  },
+  "loot": {
+    "guide_value_per_foe_F": [
+      2,
+      5,
+      10
+    ],
+    "coins_per_fight_F": [
+      0,
+      1,
+      4
+    ],
+    "_src": "Beutewert je Gegner (Richtwert, F) Mensch 5,05, KI 4,35, .307k 3,47; Münzen aus Beuteln; höhere Ränge mal rank_value_factor^R (Produkt)"
+  },
+  "gear_utility": {
+    "model": "power_proxy",
+    "weight": [
+      0.5,
+      1.0,
+      1.5
+    ],
+    "_src": "Ausrüstung wirkt über Level-Äquivalente (sim/power.mjs) auf die effektive Stufe im Risiko- und Verbrauchsmodell; weight skaliert den Einfluss (Sensitivität), bis das Tactical Lab Siegquoten je Ausrüstungsstufe liefert"
+  },
+  "measured": [],
+  "encounters": [],
+  "encounters_schema": {
+    "_note": "Begegnungskennzahlen des Tactical Simulation Lab (05_FACHPLAN S5: je Begegnungstyp, Klasse, Level und Spielerprofil). Eine passende Zeile ersetzt für jeden Kampf eines Aktivitätszyklus das vorläufige Risikomodell.",
+    "fields": {
+      "type": "normal|elite|boss oder Anker-ID",
+      "cls": "warrior|mage|rogue",
+      "level": "[lo, hi] PC-Level",
+      "gap": "[lo, hi] Gegnerlevel minus PC-Level",
+      "foes": "[lo, hi] Gruppengröße",
+      "profile": "natürlich|vorsichtig|erfahren …",
+      "gear_le": "[lo, hi] Level-Äquivalent der Ausrüstung oder null",
+      "p_win": "Anteil Siege",
+      "p_death": "Anteil Tod",
+      "p_flee": "Anteil gelungene Flucht",
+      "rounds": "[lo, mid, hi] Runden ≈ Eingaben",
+      "potions": "Tränke je Kampf (Mittel)",
+      "mp": "MP je Kampf",
+      "sta": "STA je Kampf",
+      "turnback": "Umkehrwahrscheinlichkeit (Expedition)"
+    }
+  },
+  "effect_condition_share": [],
+  "effect_condition_share_schema": {
+    "_note": "Gemessene Anteile der Kampfzeit, in denen eine Effektbedingung gilt (Tactical Lab Kennzahl Gear-Effekt-Auslösungen). Ersetzt sim/power.mjs CONDITION_SHARE.",
+    "fields": {
+      "condition": "foe_engaged|hp_at_most_pct|ambush_opening|skill_in",
+      "cls": "…",
+      "share": "0…1"
+    }
+  },
+  "work_board": {
+    "_src": "Vorläufige Familientabelle nach avereth-engine src/v4/quests/families (.311): Gewichte clear 2, hunt 3, composite/head/recover 1, Feldaufträge je 1, supply 1. Kampfrahmen zahlen auf Populationslevel, Nicht-Kampfrahmen (rescue, escort, open, interrupt) auf workLevel(site) = Gefahr plus Entfernung, supply fest Level 2 (Novice) bzw. 15 (Proven), qtype minor, scope 0,3. Kampfzahl, Gegnerzahl und Zusatzeingaben sind Annahmen bis zur Questsimulation; die Arbeitsstufe kommt aus der Gefahr des Gebiets (G1), nicht aus dem Level des PC. Keine zweite Quest-Engine: die Tabelle ersetzt die Engine nicht, sie fasst ihre Familien für die Simulation zusammen.",
+    "offers": 4,
+    "families": {
+      "hunt": {
+        "weight": 3,
+        "fight": true,
+        "fights": [
+          1,
+          1.5,
+          2.5
+        ],
+        "foes_per_fight": [
+          1,
+          1.8,
+          3
+        ],
+        "elite_share": [
+          0.02,
+          0.06,
+          0.12
+        ],
+        "qtype": "standard",
+        "scope": 0.5
+      },
+      "clear": {
+        "weight": 2,
+        "fight": true,
+        "fights": [
+          2,
+          3,
+          4
+        ],
+        "foes_per_fight": [
+          1,
+          1.6,
+          2.5
+        ],
+        "elite_share": [
+          0.05,
+          0.1,
+          0.2
+        ],
+        "guardian": 1,
+        "boss_share": [
+          0,
+          0,
+          0.2
+        ],
+        "core_inputs": [
+          6,
+          10,
+          15
+        ],
+        "qtype": "standard",
+        "scope": 0.5
+      },
+      "composite": {
+        "weight": 1,
+        "fight": true,
+        "fights": [
+          1,
+          2,
+          3
+        ],
+        "foes_per_fight": [
+          1,
+          1.5,
+          2.5
+        ],
+        "elite_share": [
+          0.03,
+          0.08,
+          0.15
+        ],
+        "qtype": "standard",
+        "scope": 0.5
+      },
+      "head": {
+        "weight": 1,
+        "fight": true,
+        "fights": [
+          0,
+          1,
+          2
+        ],
+        "foes_per_fight": [
+          1,
+          1.5,
+          2
+        ],
+        "elite_share": [
+          0.03,
+          0.08,
+          0.15
+        ],
+        "guardian": 1,
+        "boss_share": [
+          0,
+          0,
+          0
+        ],
+        "qtype": "standard",
+        "scope": 0.5
+      },
+      "recover": {
+        "weight": 1,
+        "fight": true,
+        "fights": [
+          0,
+          1,
+          2
+        ],
+        "foes_per_fight": [
+          1,
+          1.4,
+          2
+        ],
+        "elite_share": [
+          0.02,
+          0.05,
+          0.1
+        ],
+        "qtype": "minor",
+        "scope": 0.3
+      },
+      "reclaim": {
+        "weight": 1,
+        "fight": true,
+        "fights": [
+          1,
+          1,
+          2
+        ],
+        "foes_per_fight": [
+          1,
+          1.5,
+          2
+        ],
+        "elite_share": [
+          0.02,
+          0.05,
+          0.1
+        ],
+        "qtype": "standard",
+        "scope": 0.5
+      },
+      "guard": {
+        "weight": 1,
+        "fight": true,
+        "fights": [
+          0,
+          1,
+          2
+        ],
+        "foes_per_fight": [
+          1,
+          1.5,
+          2
+        ],
+        "elite_share": [
+          0.02,
+          0.05,
+          0.1
+        ],
+        "qtype": "standard",
+        "scope": 0.5
+      },
+      "drive": {
+        "weight": 1,
+        "fight": true,
+        "fights": [
+          1,
+          1,
+          1
+        ],
+        "foes_per_fight": [
+          1,
+          1,
+          2
+        ],
+        "elite_share": [
+          0,
+          0.03,
+          0.08
+        ],
+        "qtype": "standard",
+        "scope": 0.5
+      },
+      "capture": {
+        "weight": 1,
+        "fight": true,
+        "fights": [
+          1,
+          1,
+          1
+        ],
+        "foes_per_fight": [
+          1,
+          1,
+          1
+        ],
+        "elite_share": [
+          0,
+          0.03,
+          0.08
+        ],
+        "qtype": "standard",
+        "scope": 0.7
+      },
+      "rescue": {
+        "weight": 1,
+        "fight": false,
+        "road_encounter": [
+          0.1,
+          0.25,
+          0.4
+        ],
+        "core_inputs": [
+          4,
+          7,
+          11
+        ],
+        "qtype": "standard",
+        "scope": 0.5,
+        "ward": true,
+        "fights": [
+          0,
+          0,
+          0
+        ]
+      },
+      "escort": {
+        "weight": 1,
+        "fight": false,
+        "road_encounter": [
+          0.1,
+          0.25,
+          0.4
+        ],
+        "core_inputs": [
+          4,
+          7,
+          11
+        ],
+        "qtype": "standard",
+        "scope": 0.5,
+        "ward": true,
+        "fights": [
+          0,
+          0,
+          0
+        ]
+      },
+      "open": {
+        "weight": 1,
+        "fight": false,
+        "road_encounter": [
+          0.05,
+          0.15,
+          0.3
+        ],
+        "core_inputs": [
+          3,
+          6,
+          10
+        ],
+        "qtype": "standard",
+        "scope": 0.5,
+        "fights": [
+          0,
+          0,
+          0
+        ]
+      },
+      "interrupt": {
+        "weight": 1,
+        "fight": false,
+        "road_encounter": [
+          0.05,
+          0.15,
+          0.3
+        ],
+        "core_inputs": [
+          3,
+          6,
+          10
+        ],
+        "qtype": "standard",
+        "scope": 0.5,
+        "fights": [
+          0,
+          0,
+          0
+        ]
+      },
+      "supply": {
+        "weight": 1,
+        "fight": false,
+        "road_encounter": [
+          0,
+          0.05,
+          0.1
+        ],
+        "core_inputs": [
+          3,
+          6,
+          10
+        ],
+        "qtype": "minor",
+        "scope": 0.3,
+        "fixed_level": {
+          "F": 2,
+          "E": 15
+        },
+        "fights": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "_ward": "Bei rescue/escort ist die Schutzperson (BRING) kein Beteiligter: sie teilt weder Lohn noch Quest-XP (Naturtest .307 N1).",
+    "_time": "Zeit je Auftrag auf die beobachteten ≈18 Eingaben je Questzyklus geeicht (5,5 Quests je 100 Eingaben); Familien unterscheiden sich in Kämpfen, Wächter und Begegnungschance unterwegs, Begleit- und Rettungsaufträge etwas länger."
+  },
+  "_interface_note": "Begegnungszeilen (encounters) gelten je Begegnung: type (normal|elite|guardian|boss), cls, level, gap, foes, profile, gear_le, party (Begleiter 0/1/2); p_win, p_death, p_flee; optional rounds, potions und gebuchte Werte xp, loot_gold, coins, items_used (Engine-Buchung je PC, TSL-GPT-05). Nicht getragene Felder bleiben vorläufig und werden als synthetisch ausgewiesen."
+}

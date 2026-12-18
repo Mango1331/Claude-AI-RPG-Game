@@ -1,0 +1,10 @@
+{
+  "schema": "avereth-econ-combat-v1",
+  "status": "example",
+  "source": "PRÜFDATEN, keine Messung (Gegenprobe G1b): gebuchte Werte je PC für normale Begegnungen ohne Begleiter (xp, loot_gold, coins), wie sie TSL-GPT-05 verlangt.",
+  "encounters": [
+    { "type": "normal", "party": 0, "p_win": 1.0, "p_death": 0.0, "p_flee": 0.0, "xp": 123, "loot_gold": 7, "coins": 2, "items_used": 0 }
+  ],
+  "effect_condition_share": [],
+  "measured": []
+}

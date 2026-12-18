@@ -1,0 +1,14 @@
+{
+  "schema": "avereth-econ-combat-v1",
+  "status": "example",
+  "source": "BEISPIEL, keine Messung: zeigt das Format, in dem das Tactical Simulation Lab Begegnungskennzahlen an das Wirtschaftslabor gibt. Aufruf: node sim/run.mjs matrix --combat data/example_tactical_lab_import.json",
+  "encounters": [
+    { "type": "normal", "cls": "mage", "level": [1, 14], "gap": [-5, 0], "foes": [1, 2], "profile": "natürlich", "p_win": 0.97, "p_death": 0.01, "p_flee": 0.01, "rounds": [2, 4, 7], "potions": 0.0 },
+    { "type": "normal", "cls": "mage", "level": [1, 14], "gap": [1, 2], "foes": [1, 2], "profile": "natürlich", "p_win": 0.9, "p_death": 0.06, "p_flee": 0.02, "rounds": [3, 5, 9], "potions": 0.05 },
+    { "type": "normal", "cls": "mage", "level": [1, 14], "gap": [3, 9], "foes": [1, 9], "profile": "natürlich", "p_win": 0.7, "p_death": 0.2, "p_flee": 0.05, "rounds": [4, 7, 12], "potions": 0.1 }
+  ],
+  "effect_condition_share": [
+    { "condition": "foe_engaged", "cls": "mage", "share": 0.25 }
+  ],
+  "measured": []
+}

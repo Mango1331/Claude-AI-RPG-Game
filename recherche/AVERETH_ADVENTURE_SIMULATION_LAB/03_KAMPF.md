@@ -46,6 +46,14 @@ Auf dem Weg dahin zeigten sich sechs Abweichungen. Alle gingen auf Produktregeln
 | Andere Initiative. | Die Engine würfelt in Teilnehmerreihenfolge, das Ziel zuerst. | Der Kernpfad übernimmt diese Reihenfolge. |
 | Gegner eröffnet: andere Lage bei der ersten Wahl. | Der Kampf beginnt mit der ersten Erklärung des Spielers, auch wenn sie abgelehnt wird. | Der Kernpfad hält die Eröffnung bis dahin offen. |
 
+**Nachtrag Etappe 5 (Commit `8efc87aa`): Fehler im Spielzugpfad des Labors bei Gegnereröffnung.**
+- Im Produkt verpflichtet sich jeder Angreifer einzeln (`delta.js`: ein `combat.pending` je Individuum, das die Erzählung im Kampf nennt).
+- Der Spielzugpfad des Labors buchte nur den ersten Gegner. Bei einer Gruppe griff deshalb nur ein Gegner an, bis der Spieler selbst eröffnete.
+- Die Kreuzprobe fand das nicht, weil ihre Eröffnungsfälle nur einen Gegner hatten. Neuer Fall `group-opens`: Magier L3 gegen drei Wölfe L4, die Gegner eröffnen. Mit dem alten Pfad stimmen nur 12 von 16 Läufen je Profil überein, die Kategorie fällt durch. Korrigiert stimmen alle 16 überein.
+- Betroffen waren Reisehalte (Etappe 3) und Auftragskämpfe (Etappe 4); beide Reihen sind nachgerechnet ([04](04_REISE.md), [05](05_WIRTSCHAFT.md)). Die F/E-Baseline unten eröffnet der Spieler und ist nicht betroffen.
+
+**Rückkehrende Gegner.** Hat er eine lebende Gruppe an einem Ort zurückgelassen und zeigt die Erzählung dort wieder diese Art, bringt das Produkt dieselben Tiere verletzt zurück (`world.js`, Patch 5). Neu sind nur die übrigen. Der Spawn zählt solche Rückkehrer jetzt mit, setzt sie nicht neu auf und vermerkt sie (`returned`, `spawn_notes`). Vorher brach ein solcher Fall mit `spawn goblin: 2/3` ab (1 von 168 Laufbahnen).
+
 ## Funktionsnachweis: kleine F/E-Baseline
 
 Lauf: 3 Klassen × Level 5 und 15 × 2 Gegner aus drei Arten × Abstand ±0 und +2. Profil `natürlich`, Spielzugpfad, Produkt-Content, 10 Seeds je Zelle. 360 Kämpfe in 1,7 s (4 Worker).

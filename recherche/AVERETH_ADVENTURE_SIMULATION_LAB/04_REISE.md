@@ -39,25 +39,27 @@ Jedes Ergebnis nennt seine Laborannahmen und ist ohne Annahmen `product`, sonst 
 
 ## Funktionsnachweis
 
-Lauf: Krieger L5 mit 2 Heiltränken ab Glassmere, Frist 1500 Minuten, 12 Seeds je Zelle. Je Profil zwei Strecken (Straße, Überland) und Varianten. 180 Reisen in 1,2 s.
+Lauf: Krieger L5 mit 2 Heiltränken ab Glassmere, Frist 1500 Minuten, 12 Seeds je Zelle. Je Profil zwei Strecken (Straße, Überland) und Varianten. 180 Reisen in 1,1 s.
+
+**Nachgerechnet mit Commit `8efc87aa`.** Bis dahin griff bei einem Reisehalt nur der erste Gegner einer Gruppe an (Fehler im Spielzugpfad des Labors, siehe [03](03_KAMPF.md#kreuzprobe)). Jetzt eröffnet jeder Gegner einzeln wie im Produkt. Die Reisen mit Content-Gegnern ändern sich kaum, weil dort meist ein einzelnes Tier steht. Bei Gegnern auf PC-Level rasten die Profile länger und kommen öfter zu spät; `draufgänger` stirbt in der Hälfte der Reisen.
 
 | Strecke · Variante | Profil | angekommen | Tod | Minuten (Median) | Halte / Kämpfe | Rast h | verspätet |
 |---|---|---|---|---|---|---|---|
 | Asterhall, Straße, zu Fuß (70 min) | alle drei | 100 % | 0 % | 70 | 0–0,1 | 0 | 0 % |
 | Asterhall, Straße, Pferd | alle drei | 100 % | 0 % | 35 | 0 | 0 | 0 % |
-| Blackgate, Überland (1245 min) | `natürlich` | 100 % | 0 % | 1277 | 2,6 / 2,0 | 1,7 | 25 % |
-| | `vorsichtig` | 100 % | 0 % | 1276 | 1,6 / 1,1 | 1,2 | 17 % |
+| Blackgate, Überland (1245 min) | `natürlich` | 100 % | 0 % | 1277 | 2,6 / 2,0 | 2,1 | 25 % |
+| | `vorsichtig` | 100 % | 0 % | 1276 | 1,5 / 1,0 | 1,0 | 17 % |
 | | `draufgänger` | 100 % | 0 % | 1262 | 2,0 / 1,4 | 0 | 0 % |
 | Blackgate, AGI-Tempo (1115 min) | `natürlich` | 100 % | 0 % | 1147 | 2,1 / 1,4 | 2,2 | 17 % |
-| Blackgate, Gegner auf PC-Level (Variante) | `natürlich` | 58 % | 42 % | 1246 | 1,4 / 1,0 | 1,7 | 67 % |
-| | `vorsichtig` | 92 % | 8 % | 1382 | 1,9 / 1,4 | 3,3 | 33 % |
-| | `draufgänger` | 58 % | 42 % | 1245 | 1,3 / 1,1 | 1,1 | 50 % |
+| Blackgate, Gegner auf PC-Level (Variante) | `natürlich` | 58 % | 42 % | 1261 | 1,5 / 1,0 | 2,7 | 83 % |
+| | `vorsichtig` | 92 % | 8 % | 1426 | 1,8 / 1,3 | 4,3 | 42 % |
+| | `draufgänger` | 50 % | 50 % | 1132 | 1,3 / 1,1 | 1,1 | 58 % |
 
 „Verspätet“ zählt jede Reise, die nicht vor der Frist ankommt, Tod eingeschlossen.
 
 In einer gezielten Probe kehrten 4 von 40 Reisen um (Krieger L6 `vorsichtig` ohne Trank, Gegner auf PC-Level).
 
-**Befund:** Die Profile unterscheiden sich wie vorgesehen. `vorsichtig` rastet mehr und stirbt bei harten Gegnern seltener (8 % gegen 42 %), kommt dafür später an. `draufgänger` rastet nicht und hält bei Content-Gegnern die Frist immer ein.
+**Befund:** Die Profile unterscheiden sich wie vorgesehen. `vorsichtig` rastet mehr und stirbt bei harten Gegnern seltener (8 % gegen 42 bis 50 %), kommt dafür später an. `draufgänger` rastet nicht und hält bei Content-Gegnern die Frist immer ein.
 
 ## Änderung an der Kampfheuristik
 

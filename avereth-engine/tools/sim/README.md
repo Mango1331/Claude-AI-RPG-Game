@@ -42,6 +42,7 @@ node tools/sim/cli.mjs run tools/sim/configs/e5_career.json --workers auto      
 node tools/sim/cli.mjs run tools/sim/configs/e6_adventure.json --workers auto    # gemeinsame Abenteuerschleife
 node tools/sim/cli.mjs run tools/sim/configs/e7_rise.json --workers auto         # F→E: Kaufstrategien, Risiko, Gruppen, Klassen
 node tools/sim/cli.mjs run tools/sim/configs/e7_risk.json --workers auto         # vorsichtig gegen riskant, Rücksprung und Ende
+node tools/sim/cli.mjs run tools/sim/configs/e7_spirit.json --workers auto       # Geister gegen Eber und Goblins (Todesursache)
 node tools/sim/cli.mjs run <config.json> --workers auto       # Worker-Threads
 node tools/sim/cli.mjs test                                    # alle Werkzeugtests (tools/sim/**/*.test.mjs)
 ```
@@ -235,3 +236,5 @@ Solo-Reihen) zusammen. Jede Zeile trägt `gear_gold` (Engine-Preis `priceOf` der
 `draufgaenger`, Gruppen `gruppe1`, `gruppe2`, drei Klassen, gepaart mit `sofortkaeufer`.
 `e7_risk.json`: bis Level 15, `vorsichtig`, `sofortkaeufer`, `draufgaenger`, `riskant` (Arbeitswunsch 6–8 Level über
 dem eigenen, keine Tränke) mit Rücksprung und mit Ende, gepaart mit `vorsichtig`.
+`e7_spirit.json` (`tactics.fight`): Geister (Anker `spirit`, magischer Fernangriff) gegen Eber und Goblins gleichen
+Levels, ein und zwei Gegner, L5 und L10, drei Klassen, gleiche Seeds je Gegnerart.

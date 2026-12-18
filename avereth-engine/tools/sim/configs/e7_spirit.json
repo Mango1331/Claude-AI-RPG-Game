@@ -1,0 +1,9 @@
+{
+  "_note": "Etappe 7 · the cause of the melee deaths in the series F→E: spirits (anchor spirit: magical discharge at MEDIUM, DEF 0, MDEF 5) against boars and goblins (physical, ENGAGED) of the same level, one or two foes opening, band MEDIUM, starter gear, profile natürlich, play path, product content. Same seeds for the three foe kinds (pair_ignore foe).",
+  "task": "tactics.fight",
+  "reps": 24,
+  "pair_ignore": ["foe"],
+  "defaults": { "profile": "natürlich", "kit": "aoe", "stats": "balanced", "potions": { "hp": 2 }, "band": "MEDIUM", "opening": "foe", "gap": 0, "path": "play", "trace": "none" },
+  "grid": { "cls": ["warrior", "mage", "rogue"], "level": [5, 10], "count": [1, 2] },
+  "cases": [ { "id": "spirit", "foe": "spirit" }, { "id": "boar", "foe": "boar" }, { "id": "goblin", "foe": "goblin" } ]
+}

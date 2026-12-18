@@ -1,0 +1,11 @@
+{
+  "_note": "Balancing I · B4 root cause: a bandit (PULSE road foe, human template) of the PC's level. From level 5 a trained person has a signature technique (one starter skill developed one step, complexity 2, src/skill_composer.js signatureSkill). Kit (aoe/single), opening (foe/pc), 1-2 bandits; variant: no NPC signature (rules.json growth.development.npc_signature_level 99). Paired seeds per cell.",
+  "task": "tactics.fight",
+  "reps": 40,
+  "defaults": { "profile": "natürlich", "stats": "balanced", "potions": { "hp": 1 }, "band": "MEDIUM", "gap": 0, "path": "play", "trace": "none", "npc": "bandit" },
+  "grid": { "cls": ["warrior", "mage", "rogue"], "level": [3, 6, 12, 16], "count": [1, 2], "kit": ["aoe", "single"], "opening": ["foe", "pc"] },
+  "variants": [
+    null,
+    { "id": "no-signature", "label": "Lab variant: trained persons have no signature technique", "patches": [ { "target": "rules.json:growth.development.npc_signature_level", "set": 99 } ] }
+  ]
+}

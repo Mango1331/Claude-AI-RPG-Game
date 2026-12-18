@@ -1,0 +1,12 @@
+{
+  "_note": "Balancing I · B1 root cause: spirits (magical discharge, MEDIUM) of the PC's level. Start band (ENGAGED/MEDIUM), kit (aoe/single), 1-2 spirits, foe opens. Variants: the spirit's attack physical (tests MDEF as cause), its range ENGAGED (tests reach as cause). Paired seeds per cell.",
+  "task": "tactics.fight",
+  "reps": 40,
+  "defaults": { "profile": "natürlich", "stats": "balanced", "potions": { "hp": 1 }, "opening": "foe", "gap": 0, "path": "play", "trace": "none", "foe": "spirit" },
+  "grid": { "cls": ["warrior", "mage", "rogue"], "level": [3, 12, 16], "count": [1, 2], "kit": ["aoe", "single"], "band": ["ENGAGED", "MEDIUM"] },
+  "variants": [
+    null,
+    { "id": "spirit-physical", "label": "Lab variant: the spirit's discharge is physical (against DEF)", "patches": [ { "target": "monsters.json:anchors[id=spirit].damage_type", "set": "physical" } ] },
+    { "id": "spirit-engaged", "label": "Lab variant: the spirit's discharge reaches only ENGAGED", "patches": [ { "target": "monsters.json:anchors[id=spirit].range", "set": "ENGAGED" } ] }
+  ]
+}

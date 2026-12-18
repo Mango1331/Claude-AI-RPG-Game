@@ -1,0 +1,9 @@
+{
+  "_note": "Balancing I · E1 core matrix: three start classes with their aoe start kit, balanced build, starter gear, one healing potion, profile natürlich, play path; foes of the same level as the PC (gap 0), 1-4 of them, band MEDIUM, the foe opens (acts by its initiative). F early (3), F late (12), E early (16). Same seeds across foe kinds and counts (pair_ignore foe, count).",
+  "task": "tactics.fight",
+  "reps": 40,
+  "pair_ignore": ["foe", "npc", "count"],
+  "defaults": { "profile": "natürlich", "kit": "aoe", "stats": "balanced", "potions": { "hp": 1 }, "band": "MEDIUM", "opening": "foe", "gap": 0, "path": "play", "trace": "none" },
+  "grid": { "cls": ["warrior", "mage", "rogue"], "level": [3, 12, 16], "count": [1, 2, 3, 4] },
+  "cases": [ { "id": "wolf", "foe": "wolf" }, { "id": "goblin", "foe": "goblin" }, { "id": "spirit", "foe": "spirit" }, { "id": "bandit", "npc": "bandit" } ]
+}

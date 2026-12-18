@@ -13,3 +13,13 @@ Remote zu Beginn am 18.12.2026 · main `20bad54f380f745ce7289c1b31f51005137894e5
 - [journey](../AVERETH_ADVENTURE_SIMULATION_LAB/04_REISE.md) ruft bereits `roadPulse` auf, wählt Gegner danach noch per Labortabelle. Hier sollen aus derselben Produktentscheidung auslesbare Daten entstehen. Das Labor bleibt unberührt.
 
 **Gesichert** · `5cfe65bf13ea60d261169fe046b2b3cc8fab59e6`. Referenz über 504 Reiseanfänge (7 echte Wege × 3 Uhrzeiten × 24 Seeds), inklusive ruhiger Reisen. Vergleich der Minuten, Fenster, Grobarten, primären Chance, Wurf, Tagesphase und Halte. `npm run test:quick -- pulse_ii stage_road_pulse` 11/11. Nächster Schritt ist der Familienentwurf, danach Einbindung, Regionen und gezielte Abnahme.
+
+## 2 · Begegnungslabor
+
+`1680167378ea3c964c099c216a648cf3a3161b90` · Die Daten in `src/v4/pulse_families.js` sind zunächst ohne Laufzeitanschluss gesichert. Syntax, eindeutige Schlüssel und Varianten für Valedorn Crown und Ashen Scale Dominion geprüft. Je 70 mögliche Texte vor den örtlichen Einschränkungen.
+
+**Auswahlversuch.** Aus zwölf allgemeinen „meeting“-Familien passen im städtischen Innenraum ohne Tierbeleg sechs. Ein freier Textpool würde dort etwa Herden oder Spurensucher im Gelände zulassen. Ein Wald ohne belegte Population erlaubt sieben, darunter Feldkunde. Deshalb erst die Orts- und Verhaltensbedingungen anwenden, dann zulässige Familien gewichten, erst zuletzt Motive variieren. Mehr Textvarianten sollen einer Familie kein höheres Gewicht verschaffen.
+
+**Sichtung.** Ein vorgeblicher Wegezoll ist als Gefahr mit Verhandlungsspielraum brauchbar, als automatische Abbuchung unzulässig. Der Fund einer einzelnen Kerbhälfte wirft eine Frage auf, ohne einen Gegenstand zu schenken. Zwei Haushalte im Dominion zanken sich darum, wer den Gast bewirten darf. Das trägt eine andere Szene als eine menschliche Wache im Schuppenkostüm. Für die seltene Sternenspalte bleibt nur ein Blick, kein Artefakt. Eine automatische Wiederkehr namentlicher Helfer würde mit dem bestehenden Hinweisplatz konkurrieren und entfällt.
+
+Als Nächstes folgen die Auswahl innerhalb des geöffneten Fensters, die Übergabe an Erzähler und Fold sowie die Verbindung zum bestehenden Schutz vor neuen Angreifern.

@@ -12,3 +12,17 @@
 | Userfeedback Spielgefühl(20261218-080030).txt | 851 | f1c6f5e34601bebd17c0f32e5ecf10cfe86d23fdeacb4d09cc3118762bf9db8a | [feedback/03.txt](feedback/03.txt) |
 
 **Archivumfang:** gemäß aktuellem Auftrag Feedback und GPT-Review; wie U34/35 keine großen Rohaufnahmen auf main, auch zur Vermeidung der Veröffentlichung lokaler Pfade im ST-Log. Die sechs Originaldateien bleiben in den Nutzeruploads. Die drei Feedbackdateien werden bytegetreu abgelegt, lediglich der Pfadname wird verkürzt. Die Originalprüfsummen erlauben eine spätere Zuordnung/Übertragung nach gesondertem Auftrag. Keine eigene Browseraufnahme, kein erzwungener Reload und keine neue Produktfreigabe. 
+
+
+## Fortsetzung 02 – M61–90
+
+Gleiche Kampagne und Build; kumulative Exportfassung, keine Duplikatkampagne. Chat 91 Nachrichten M0–90, 45 Eingaben; Eventexport 70 Blöcke/727 Events, 44 alte Blöcke inhaltlich identisch, 26 neu, 267 zusätzliche Events. Events identisch in Chat und Eventexport. Chatpräfix M0–60: Texte/Events gleich, zu vier alten Antworten (M6/12/14/16) wurden `display_text`, `panel` und `hud`-Darstellung verändert. 09:21 MEZ letzter Eintrag; Quelle lokale Zeitdarstellung. Rohlogs bleiben Nutzeruploads, nur das zusätzliche Feedback wird unverändert auf main abgelegt.
+
+| Originalname | Bytes | SHA-256 | Archivstand |
+|---|---:|---|---|
+| Avereth Engine Test v4 - 2026-12-18@08h31m04s328ms (1).jsonl | 1023282 | 71f8c416f29ae89afe53af5a73170b75a004a664e3ce1134a5cc4d89f18805d2 | Nutzerupload, ausgewertet, nicht auf main |
+| avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-18@08h31m04s328ms_] (1).json | 468960 | b3c87cb0a0af2c9bcb8e3098401328cb62a6cf5e1beb67914c592f079232b71c | Nutzerupload, ausgewertet, nicht auf main |
+| ST_2026-12-18_08-30-18(1).txt | 6407518 | 24124aa3eab692f3aedeb7dd83e286d1b21367f82d95875307222373a7851387 | Nutzerupload (UTF-16), ausgewertet, nicht auf main |
+| Userfeedback Spielgefühl(20261218-082210).txt | 694 | c12a62abb080384600d4a9dd9ef0a9238e22121286dc7e06b87be2e25ee14f50 | [feedback/04.txt](feedback/04.txt) |
+
+Keine eigene Browserprobe oder Produktänderung; keine Abnahme.

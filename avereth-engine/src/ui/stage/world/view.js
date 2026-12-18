@@ -182,7 +182,7 @@ function decorate(){
 // up the sheet we left on its new parent, never mixing coordinate frames.
 function anchor(target,sheet){
  if(!view||target===sheet)return
- const key=project(target,sheet),p=db[key]?.p
+ const key=near.includes(target)?target:project(target,sheet),p=db[key]?.p
  if(!p||key===sheet||db[key].loose)return
  const [x,y]=pixel(p)
  return [Math.max(0,Math.min(x,view.W)),Math.max(0,Math.min(y,view.H))]

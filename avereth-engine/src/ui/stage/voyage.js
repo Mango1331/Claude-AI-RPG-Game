@@ -35,7 +35,7 @@ export function playVoyage(host,api) {
     const {plan,motion,sfx,pace,phase,carry,voyageStyle,onDone}=api;
     const cast=plan && motion!=='off' ? voyageCast(api) : {};
     const view=playTrail(host,{...cast,plan,motion,sfx,pace,phase,carry,voyageStyle,onDone});
-    return {cancel:view.cancel,update:view.update,finish(after){
+    return {cancel:view.cancel,update:view.update,cover:view.cover,finish(after){
         if(!plan)return;
         const result=voyageResult(plan,after);
         view.finish(result,pulseStop(plan,after,result));
@@ -57,7 +57,7 @@ export function playTrail(host,api){
     const reduced=motion==='reduced',pan=api.voyageStyle==='pan';
     const pace=[1,2,3].includes(api.pace)?api.pace:1;
     const root=document.createElement('div');
-    let running=true,finishing=false,frame=0,last,elapsed=0,walked=0,lastFoot=-1;
+    let running=true,finishing=false,covered=false,frame=0,last,elapsed=0,walked=0,lastFoot=-1;
     let joints=[],companySteps=[],gait='',since=0,observer;
     const timers=new Set();
     function cancel(){
@@ -115,7 +115,7 @@ export function playTrail(host,api){
     const canRun=['road','return'].includes(plan.mode);
     const fast=()=>canRun && elapsed%18>6 && elapsed%18<11;
     function tick(now){
-        if(!running || finishing)return;
+        if(!running || finishing || covered)return;
         if(!root.isConnected){cancel();return;}
         const dt=last==null?0:Math.min(96,now-last)*pace/1000;
         last=now;
@@ -218,5 +218,13 @@ export function playTrail(host,api){
             later(1350,done);
         }
     }
-    return {cancel,update,finish};
+    function cover(blocked){
+        if(blocked===covered||!running||finishing)return;
+        covered=blocked;
+        last=null;
+        for(const a of [...joints,...companySteps])blocked?a.pause():a.play();
+        if(blocked)stageClock.cancel(frame);
+        else still();
+    }
+    return {cancel,update,finish,cover};
 }

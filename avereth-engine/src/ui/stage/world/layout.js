@@ -52,7 +52,7 @@ main{flex:1;display:flex;min-height:0;gap:18px;padding:14px 20px 10px}
 #modes{flex-shrink:0}
 #modes button{padding-inline:8px}
 #book .ap-window{width:100%;display:block;position:relative;margin:8px 0;border-radius:46% 46% 5px 5px / 23% 23% 5px 5px;overflow:hidden;border:1px solid #deb879;background:#0b1528;box-shadow:0 0 0 2px #76482960}
-#book .ap-window canvas{display:block;width:100%;max-height:clamp(107px,25vh,214px);object-fit:cover;object-position:center 55%}
+#book .ap-window canvas{display:block;width:100%;max-height:clamp(128px,100cqh - 95px,214px);object-fit:cover;object-position:center 33%}
 #book .ap-window span{display:block;background:linear-gradient(transparent,#090c17 85%);position:absolute;inset:auto 0 0;padding:19px 8px 5px;color:#ffdc91;font-size:12px;letter-spacing:1px;text-align:center}
 #book button.ap-window:hover{border-color:#fff1b1;box-shadow:0 0 13px #d7995296}
 @media(max-width:1250px){#tools{gap:4px}#tools button:not(#expand){padding-inline:6px}#modes .icon{display:none}}
@@ -93,7 +93,7 @@ h1,h2,h3{font:normal 29px/1.12 var(--serif);color:#ffe7b3;margin:6px 0}
 #tabs{margin:0 15px;border-bottom:1px solid var(--line)}
 #tabs button{padding:10px 4px;flex:1;color:#94aaa9;border-bottom:2px solid transparent;font-size:13px;white-space:nowrap}
 #tabs button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
-#book{flex:1;overflow:auto;scrollbar-color:#826e49 #0c2127;scrollbar-width:thin;padding:8px 14px 14px}
+#book{container-type:size;flex:1;overflow:auto;scrollbar-color:#826e49 #0c2127;scrollbar-width:thin;padding:8px 14px 14px}
 #book small{margin:12px 4px 7px;color:#bb9c6a;letter-spacing:1.8px}
 .row{width:100%;justify-content:start;text-align:left;gap:11px;padding:8px 6px;border-bottom:1px solid #87b4a317;color:#f5e8cb}
 .row:hover,.row.over,.row.chosen{background:#588a802e;color:#ffe397}

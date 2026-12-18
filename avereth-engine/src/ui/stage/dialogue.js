@@ -18,6 +18,7 @@ export function dialogue(field){
     let pages=[],index=0,frame,last,age=0,painted=-1,face,person,active,valid,motion,read;
     function hide(){
         box.hidden=true;
+        next.hidden=true;
         words.textContent=name.textContent='';
         last=active=person=face=null;
         if(frame)stageClock.cancel(frame);

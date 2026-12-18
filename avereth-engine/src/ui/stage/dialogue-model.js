@@ -2,6 +2,7 @@
 import {knownHandle,knownRole,visiblePeople,visibleHere} from '../model/visibility.js';
 import {portrait} from './portraits.js';
 import {counterReceipts,tradeScene} from './interlude-model.js';
+import {stripTrackerBlocks} from '../../util.js';
 
 export function speakers(state,chat,content){
     return visiblePeople(state).filter(id=>state.entities[id].kind==='npc').map(id=>{
@@ -90,7 +91,7 @@ const pairs=new Map([['„','“”'],['“','”'],['"','"'],['»','«'],['«',
 export function spoken(text,cast=[],stream=false){
     const pages=[];
     if(typeof text!=='string'||/^\s*\[(?:SYSTEM|AVERETH|OOC)/i.test(text))return pages;
-    const source=text.replace(/<(think|reasoning|analysis|details|script|style)\b[^>]*>[\s\S]*?(?:<\/\1>|$)|\x60\x60\x60[\s\S]*?(?:\x60\x60\x60|$)|<!--[\s\S]*?(?:-->|$)|<[^>]*(?:>|$)|\x60[^\x60]*(?:\x60|$)/gi,m=>' '.repeat(m.length));
+    const source=stripTrackerBlocks(text).replace(/<(think|reasoning|analysis|details|script|style|avereth)\b[^>]*>[\s\S]*?(?:<\/\1>|$)|\x60\x60\x60[\s\S]*?(?:\x60\x60\x60|$)|<!--[\s\S]*?(?:-->|$)|<[^>]*(?:>|$)|\x60[^\x60]*(?:\x60|$)/gi,m=>' '.repeat(m.length));
     let end=0;
     for(let i=0;i<source.length;i++){
         const closes=pairs.get(source[i]);

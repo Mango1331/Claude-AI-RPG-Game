@@ -79,6 +79,8 @@ export function installStage({context,composer,enabled,projection,content,record
     }
     function syncCover(force=false){
         const hidden=document.hidden || !!page || !!waits.plan() || by('avs-motion').classList.contains('ac-playing');
+        waits.cover(!!page);
+        if(page)map?.clear();
         if(page?.key==='trade'&&turn?.atCounter)voice.dock(sheet.querySelector('.avs-title'));
         else if(page||waits.plan()||by('avs-motion').classList.contains('ac-playing'))silence();
         else voice.dock();
@@ -96,7 +98,7 @@ export function installStage({context,composer,enabled,projection,content,record
     }
     function converse(receipt){
         const {chat,index,before,after,selection,events,narrated,combat}=receipt;
-        if(!liveTurn(chat)||turn.index!==index||turn.conversation||combat||after.encounter||
+        if(!liveTurn(chat)||turn.index!==index||turn.conversation||combat||after.encounter||record(turn.row)?.command?.llm||
             after.entities?.pc?.status==='dead'||motion==='off'||selection?.kind==='go')return;
         const owner=turn;
         const line=counterLine({chat,before,state:after,events,selection,content:content()},index);
@@ -104,7 +106,10 @@ export function installStage({context,composer,enabled,projection,content,record
         owner.atCounter=['buy','sell','service'].includes(line?.kind);
         const session=owner.conversation={place:after.scene?.at,narrated,state:after};
         const alive=()=>{
-            if(turn!==owner||!active||owner.conversation!==session||owner.row.avereth_inactive||
+            // A successful extraction releases the action lock immediately.
+            // The final quote may finish under its own row/swipe guard.
+            if((turn!==owner&&!(turn==null&&session.verified))||!active||origin!==chat||
+                owner.conversation!==session||owner.row.avereth_inactive||
                 owner.row.avereth_unplayed||chat[index]!==owner.row||owner.row.mes!==owner.text||
                 chat.at(-1)?.is_user&&chat.at(-1)!==owner.row)return false;
             const m=session.reply;
@@ -136,7 +141,7 @@ export function installStage({context,composer,enabled,projection,content,record
     guardArea([root],{tell:notify});
     function close(){
         if(!page)return;
-        page=null;cleanup?.();cleanup=null;book.replaceChildren();sheet.hidden=true;syncCover();
+        page=null;cleanup?.();cleanup=null;book.replaceChildren();sheet.hidden=true;syncCover();schedule();
         if(returnTo?.isConnected)returnTo.focus({preventScroll:true});
         returnTo=null;
     }
@@ -404,7 +409,7 @@ export function installStage({context,composer,enabled,projection,content,record
         syncCover(redraw);
         if(modules.pocket && !map)map=modules.pocket.pocket();
         const plan=waits.plan(),stopping=!!state.scene?.passage && !!transition.querySelector('.avv-journey');
-        if(map && mapMode!=='off' && (mapMode!=='trip' || plan || stopping) && !fight && m && !m.creation && !m.dead &&
+        if(map && !page && mapMode!=='off' && (mapMode!=='trip' || plan || stopping) && !fight && m && !m.creation && !m.dead &&
             !by('avs-motion').firstElementChild && !transition.querySelector('.avi-counter') && (plan || stopping || !transition.querySelector('.avv-journey'))){
             const host=!plan && mapMode==='large'?by('avs-pools'):by('avs-field');
             host.style.setProperty('--ap-top',transition.style.top);
@@ -565,7 +570,7 @@ export function installStage({context,composer,enabled,projection,content,record
         if(turn?.conversation){
             const head=projection.current(chat),s=turn.conversation;
             if(!turn.verified()||head.state.scene?.at!==s.place||head.state.encounter)silence();
-            else if(s.narrated){s.state=head.state;s.cast=null;narrate(chat,index,true);}
+            else if(s.narrated){s.verified=true;s.state=head.state;s.cast=null;narrate(chat,index,true);}
         }
         if(ok && projection.current(chat).failures?.length)waits.cancel();
         else waits.end(chat,index,receipt);

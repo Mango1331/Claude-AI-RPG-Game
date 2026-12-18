@@ -93,7 +93,8 @@ export function presentation(host, modules, sound) {
             owner.phase=phase;
         }
     }
-    return {start,cancel,commit,accept,end,gesture,plan:()=>owner && !owner.reply ? owner.plan : null,
+    return {start,cancel,commit,accept,end,gesture,cover:blocked=>ctrl?.cover?.(blocked),
+        plan:()=>owner && !owner.reply ? owner.plan : null,
         departure:()=>owner?.receipt?.before,update(api,phase){
         try{draw(api,phase);}catch(e){cancel();console.warn('[Avereth] Zwischenszene',e);}
     }};

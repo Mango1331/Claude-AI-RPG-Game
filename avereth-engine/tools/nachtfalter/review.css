@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffda92;--sea:#96daca;--line:#77603d}
+body{margin:0;height:100dvh;min-height:685px;min-width:920px;background:radial-gradient(ellipse at 30% 0,#243b3d,#0a171e 70%);display:flex;flex-direction:column;color:#fff4d7;font:14px/1.35 AvText,system-ui}
+header,footer,nav,#controls,.row{display:flex;align-items:center;gap:9px}
+header{height:74px;padding:4px 2vw;border-bottom:1px solid var(--line);background:linear-gradient(115deg,#20363b,#0d1828 62%,#122e32)}
+header>div{font:600 24px/1 AvDisplay,serif;letter-spacing:3px;color:var(--gold)}
+header>span{margin-left:auto;color:var(--sea);font-size:12px}
+small{display:block;color:var(--gold);font:11px/1.6 AvText,system-ui;letter-spacing:2px;text-transform:uppercase}
+nav{margin-left:3vw;height:100%}
+button,select{cursor:pointer;color:inherit;font:inherit;background:#152b33;padding:8px 13px;border:1px solid #536563;border-radius:4px}
+button:focus-visible,select:focus-visible{outline:2px solid var(--sea)}
+button:hover,select:hover{border-color:var(--gold);color:var(--gold)}
+button[aria-pressed=true]{color:#10202a;background:linear-gradient(#ffebae,#d3a257);border-color:#f0d093}
+nav button{font:600 17px AvDisplay,Georgia,serif;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;height:100%}
+nav button[aria-pressed=true]{color:var(--gold);border-color:currentColor;background:linear-gradient(transparent,#c480361c)}
+#controls{flex-wrap:wrap;padding:9px 2vw;background:#091921ad;min-height:58px}
+#viewer{margin:0 1.4vw;position:relative;min-height:480px;flex:1;border:1px solid #be9559;box-shadow:0 7px 20px #0005;background:#0b1c22;overflow:hidden}
+#viewer>div{position:absolute;inset:0}
+footer{padding:9px 2vw;min-height:48px;color:#d9e8e2;justify-content:space-between}
+footer small{white-space:nowrap;font-size:10px}
+input[type=range]{width:clamp(120px,16vw,340px);accent-color:#e2af6c}
+select{max-width:210px}
+#controls label{color:var(--sea)}
+@media(max-width:1100px){header>span{display:none}nav button{font-size:15px}#controls{gap:5px;font-size:13px}}

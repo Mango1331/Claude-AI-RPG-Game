@@ -34,6 +34,7 @@ Logischer Index ohne Verschieben: Die Ordner bleiben an ihrem Ort. Den Umsetzung
 |---|---|
 | Ausrüstung, Handwerk | [Ausrüstungsforschung](AVERETH_AUSRUESTUNGSFORSCHUNG/README.md) · [Monsterdesign](MONSTERDESIGN_ANALYSE_20261028.md) |
 | Kampf, NPC-Kampf-KI, Feldschlachten | [Kampfarchitektur](AVERETH_HYBRIDE_KAMPFARCHITEKTUR/README.md) · [Kampf und Dungeons](AVERETH_LEBENDIGE_WELT/01_KAMPF_UND_DUNGEONS.md) · [Feldschlachten](DISKUSSION_USER_GPT_FELDSCHLACHTEN_20261217.md) |
+| Tactical Simulation & Balance Lab | [Nutzer-/GPT-Diskussion und Forschungsgrundlage](AVERETH_TACTICAL_SIMULATION_BALANCE_LAB/00_DISKUSSION_USER_GPT.md) · [Simulator V2 .277](AVERETH_277_FACHPLAN_E_SIMULATOR_V2_KALIBRIERUNG/README.md) |
 | Höhere Ränge D–S | [Forschung J](AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md) · [Fachplan E](AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md) · [E-Fachentscheidungen](AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Simulator v2](AVERETH_277_FACHPLAN_E_SIMULATOR_V2_KALIBRIERUNG.md) |
 | Wirtschaft, Handel | [Handelsarchitektur](AVERETH_HANDELSARCHITEKTUR/README.md) · [Handel .291](AVERETH_HANDEL_291/PRUEFBERICHT.md) |
 | Weltentwicklung, Politik, PULSE | [Fachplan B](AVERETH_FACHPLAN_B_WELT_UND_PULSE.md) · [Fachplan I](AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md) · [Welt-PULSE](DISKUSSION_USER_GPT_WELTPULSE_POLITIK_20261215.md) · [Atlas](AVERETH_ATLAS/UEBERNAHME.md) |

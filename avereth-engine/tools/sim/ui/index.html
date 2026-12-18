@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avereth · Simulation Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside>
+    <div class="brand"><svg viewBox="0 0 52 60" aria-hidden="true"><path d="M26 2 47 43 26 56 5 43Z M26 2V56 M5 43 26 31 47 43 M13 28 26 6 39 28 M1 33H51 M26 20 33 33 26 46 19 33Z"/><circle cx="26" cy="33" r="3"/></svg><div>AVERETH<small>Simulation Lab</small></div></div>
+    <p class="cap">Module</p><nav id="nav"></nav>
+    <div id="library"></div>
+    <footer><span id="local">Verbinde …</span><small id="version"></small></footer>
+  </aside>
+  <main>
+    <header><div class="crumb"><span id="crumb"></span> <b>/</b> <span id="name">Neuer Versuch</span></div><div id="files"></div></header>
+    <div id="error" role="alert" hidden></div>
+    <div class="workspace">
+      <section id="hero"></section>
+      <form id="plan">
+        <div id="part"></div>
+        <div class="rail"><section class="card"><div id="settings"></div><div id="total"></div><div id="launch"></div></section><div id="recent" aria-live="polite"></div></div>
+      </form>
+    </div>
+    <input id="upload" type="file" accept=".json,application/json" hidden>
+    <dialog id="templates"></dialog>
+  </main>
+</body></html>

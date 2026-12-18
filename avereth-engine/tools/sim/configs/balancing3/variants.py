@@ -142,6 +142,8 @@ V['amb_product_roll_rbuild'] = lab({'crit': {'sources': W_SRC + R_SRC + M_SRC + 
 MAGE = {'side': 'pc', 'class': 'mage'}
 for p in (5, 10):
     V[f'mage_dmg{p}'] = lab({'mods': [{'id': f'mage_dmg{p}', 'when': {**MAGE, 'damage_type': 'magical'}, 'dmg_pct': -p}]}, f'mage_dmg{p}', f'his magical damage -{p} %')
+for p in (20, 30):
+    V[f'mage_dmg{p}'] = lab({'mods': [{'id': f'mage_dmg{p}', 'when': {**MAGE, 'damage_type': 'magical'}, 'dmg_pct': -p}]}, f'mage_dmg{p}', f'his magical damage -{p} % (threshold search)')
 for p in (20, 40):
     V[f'mage_mp{p}'] = lab({'cost': [{'id': f'mage_mp{p}', 'when': {'class': 'mage', 'resource': 'mp'}, 'pct': p}]}, f'mage_mp{p}', f'mage spells +{p} % MP')
 for p in (30, 60):
@@ -201,6 +203,8 @@ V['scale_q15'] = lab({'scaling_quad': {'hp': 0.0015, 'atk': 0.0015}}, 'scale_q15
 V['scale_q3_from13'] = lab({'scaling_quad': {'hp': 0.003, 'atk': 0.003, 'from': 13}}, 'scale_q3_from13', 'creature HP/ATK + 0.003 (g-13)² from L14 (bends at the E boundary)')
 V['player_hp8'] = {'id': 'player_hp8', 'label': 'PC and person HP +8 per level (product 5)', 'patches': [{'target': 'rules.json:derived.max_hp.per_level', 'set': 8}]}
 V['player_pts6'] = {'id': 'player_pts6', 'label': '6 free points per level (product 5)', 'patches': [{'target': 'rules.json:progression.free_points_per_level', 'set': 6}]}
+V['level_gap4'] = lab({'level_gap': {'pct': 4, 'cap': 10}}, 'level_gap4', 'damage ±4 % per level between attacker and target (cap ±10 levels), both sides')
+V['level_gap8'] = lab({'level_gap': {'pct': 8, 'cap': 8}}, 'level_gap8', 'damage ±8 % per level between attacker and target (cap ±8 levels), both sides')
 V['joint_scale'] = combine(V['scale_q3_from13'], V['player_hp8'], id='joint_scale', label='both sides: creature curve from L14 + HP +8 per level')
 
 # ---------------------------------------------------------------- hit chance (separate small arm; never with the crit baseline)

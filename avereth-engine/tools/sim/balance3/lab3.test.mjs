@@ -80,3 +80,28 @@ test('foe crits, mods, hit arm and cost act on their side only', async () => {
   assert.equal(skillCostAmount(c, sk('warrior.heavy_slash'), 1), 7);
   assert.equal(costPct(c, sk('rogue.razor_cut')), 0);
 });
+
+test('level gap: damage by the level difference, both sides, capped', async () => {
+  const { c } = await loadEngine(LAB({ level_gap: { pct: 10, cap: 3 } }));
+  const { strikeMods } = await import('../../../src/lab_combat.js');
+  const ctx = { content: c, state: { entities: {} } };
+  const a = { id: 'pc', side: 'ally', fixed: { level: 12 } }, t = (l) => ({ id: 'g', side: 'hostile', fixed: { level: l } });
+  assert.equal(strikeMods(ctx, a, t(10), { damage_type: 'physical' }, {}).pct, 20);
+  assert.equal(strikeMods(ctx, a, t(2), { damage_type: 'physical' }, {}).pct, 30);
+  assert.equal(strikeMods(ctx, t(2), a, { damage_type: 'physical' }, {}).pct, -30);
+  assert.equal(strikeMods(ctx, a, t(12), { damage_type: 'physical' }, {}).pct, 0);
+});
+
+test('potions between fights: drunk on the product path (HUD use, useItem) only below the threshold, stock booked', async () => {
+  const { drinkBetween } = await import('../tactics/chain.mjs');
+  const { deriveCharacter } = await import('../../../src/derived.js');
+  const { c } = await loadEngine(null);
+  const adv = createAdventurer(c, { cls: 'warrior', level: 6, potions: { hp: 2 } }, { seed: 5 });
+  const max = deriveCharacter(adv.pc, adv.c).maxHp;
+  assert.equal(drinkBetween(adv, 0.5), 0); // full HP: nothing drunk
+  adv.journal.book([{ t: 'resource.changed', d: { id: 'pc', resource: 'hp', value: Math.floor(max * 0.2), why: 'test' } }], { module: 'tactics', cause: 'test' });
+  const n = drinkBetween(adv, 0.5);
+  assert.ok(n >= 1 && n <= 2);
+  assert.ok(adv.pc.hp > max * 0.2);
+  assert.equal(drinkBetween(adv, 0.99) + n <= 2, true); // never more than he holds
+});

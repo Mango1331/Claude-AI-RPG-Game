@@ -22,6 +22,7 @@
 //     ambush.side 'pc' keeps a foe's Ambush at the product's rule (the variant is his alone)
 //   lab_rules.mods  [{id, when?, target?, dmg_pct?, def?, mdef?}]  damage of a matching strike ±%, as a Final Damage
 //                   modifier after the crit (like a resistance); def/mdef added to the defender's defence in the strike
+//   lab_rules.level_gap {pct, cap}  damage ±pct per level between attacker and target (both sides; a Final Damage modifier)
 //   lab_rules.cost  [{id, when?, pct}]  a matching skill's cost ±% (one rounding with the product's cost reductions)
 //   lab_rules.hit   {physical: {base, stat, vs, per_point, min, max}, magical: {...}, creature_stat: {base, per_level}}
 //                   a separate arm: a hit roll before the damage; a miss deals nothing (not with the crit baseline)
@@ -156,8 +157,17 @@ export function critExpectation(prof) {
 
 /** Final damage ±% and defence of a strike by lab_rules.mods: {pct, def, mdef, ids}. */
 export function strikeMods(ctx, attacker, target, attack, opts) {
-    const list = matching(labRules(ctx.content)?.mods, ctx, attacker, target, attack, opts);
-    return { pct: list.reduce((n, x) => n + (x.dmg_pct || 0), 0), def: list.reduce((n, x) => n + (x.def || 0), 0), mdef: list.reduce((n, x) => n + (x.mdef || 0), 0), ids: list.map((x) => x.id) };
+    const rules = labRules(ctx.content);
+    const list = matching(rules?.mods, ctx, attacker, target, attack, opts);
+    const out = { pct: list.reduce((n, x) => n + (x.dmg_pct || 0), 0), def: list.reduce((n, x) => n + (x.def || 0), 0), mdef: list.reduce((n, x) => n + (x.mdef || 0), 0), ids: list.map((x) => x.id) };
+    // lab_rules.level_gap {pct, cap}: damage ±pct per level the attacker stands above/below the target (capped), both
+    // sides alike: the level DIFFERENCE as its own factor, independent of how the curves grow
+    const g = rules?.level_gap;
+    if (g) {
+        const d = Math.max(-(g.cap ?? 10), Math.min(g.cap ?? 10, (attacker.fixed.level || 1) - (target.fixed.level || 1)));
+        if (d) { out.pct += d * g.pct; out.ids.push(`level_gap ${d > 0 ? '+' : ''}${d}`); }
+    }
+    return out;
 }
 
 /** A skill's cost ±% by lab_rules.cost (on the person who uses it when known): the summed pct, 0 without the rule. */

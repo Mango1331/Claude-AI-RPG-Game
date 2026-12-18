@@ -161,7 +161,7 @@ export const adventureTask = {
       skills_end: Object.fromEntries(Object.entries(adv.pc.skills || {}).map(([id, k]) => [id, k.prof ?? 1])),
       gear_end: Object.fromEntries(['weapon', 'armor', 'offhand'].map((k) => [k, eq[k]?.object ? (({ quality, rank, base }) => `${quality || '?'} ${rank || '?'} ${base || ''}`.trim())(adv.s.objects[eq[k].object]?.profile || {}) : typeof eq[k] === 'string' ? `starter ${eq[k]}` : null])),
       gear_gold: gear.total, gear_ranks: ['weapon', 'armor', 'offhand'].map((k) => (eq[k]?.object ? adv.s.objects[eq[k].object]?.profile?.rank || '?' : '-')).join(''),
-      potions_left: hpPotions(adv),
+      potions_left: hpPotions(adv), potions_between: adv.counters?.['potions.between'] || 0,
       purchases: r.purchases.length, sales: r.sales.length, lodging: r.lodging, assumptions: r.assumptions, status_detail: 'state',
       // Balancing III: the kept purchases as [kind, gold, his level, minute] (potion/gear/...), and what he wanted but could not pay
       buys: r.purchases.map((x) => [x.kind, x.price, x.level, x.minute]), unmet: r.unmet,

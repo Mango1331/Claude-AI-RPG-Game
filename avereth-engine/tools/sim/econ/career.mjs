@@ -26,6 +26,7 @@ import { rankRefusal } from '../../../src/v4/items.js';
 import { develop, buildOf } from '../progression/develop.mjs';
 import { journey, know } from '../travel/journey.mjs';
 import { fight } from '../tactics/fight.mjs';
+import { drinkBetween } from '../tactics/chain.mjs';
 import { enterMarket, leaveMarket, buyRestore, shelfPrice, gearOnOffer, hudTrade, equipObject, sellTo, lodge } from './shop.mjs';
 
 export const SITE_WORK_MINUTES_PER_INPUT = 10; // lab assumption: non-fight work at a site
@@ -265,6 +266,8 @@ export function job(adv, model, offer, home, opts = {}) {
       if (r.outcome !== 'win') { out.outcome = 'retreat'; break; }
       if (k < n - 1 && !work?.until(adv)) {
         if (hpShare(adv) < (risk.turnBackAt ?? 0) && !hpPotions(adv)) { out.outcome = 'retreat'; break; }
+        // Balancing III (lab option risk.drinkBelow, default off): potions between the site's fights instead of resting
+        if (risk.drinkBelow && hpShare(adv) < risk.drinkBelow) adv.count('potions.between', drinkBetween(adv, risk.drinkBelow));
         if (hpShare(adv) < (risk.restBelow ?? 0)) recover(adv, { maxHours: 8, to: 0.9, why: 'rest at the site' });
       }
     }

@@ -1,0 +1,137 @@
+{
+ "_note": "Balancing III x9b · the level difference as its own damage factor (±4 % or ±8 % per level, both sides, capped) against the curves: the x9 gap series.",
+ "task": "tactics.fight",
+ "reps": 30,
+ "pair_ignore": [
+  "gap",
+  "foe",
+  "count"
+ ],
+ "defaults": {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "kit": "aoe"
+ },
+ "grid": {
+  "cls": [
+   "warrior",
+   "mage",
+   "rogue"
+  ],
+  "level": [
+   5,
+   12,
+   18,
+   24
+  ],
+  "gap": [
+   -3,
+   0,
+   3,
+   6
+  ]
+ },
+ "variants": [
+  null,
+  {
+   "id": "level_gap4",
+   "label": "damage ±4 % per level between attacker and target (cap ±10 levels), both sides",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "level_gap": {
+       "pct": 4,
+       "cap": 10
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "level_gap8",
+   "label": "damage ±8 % per level between attacker and target (cap ±8 levels), both sides",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "level_gap": {
+       "pct": 8,
+       "cap": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "scale_q3_from13",
+   "label": "creature HP/ATK + 0.003 (g-13)² from L14 (bends at the E boundary)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "scaling_quad": {
+       "hp": 0.003,
+       "atk": 0.003,
+       "from": 13
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "joint_scale",
+   "label": "both sides: creature curve from L14 + HP +8 per level",
+   "patches": [
+    {
+     "target": "rules.json:derived.max_hp.per_level",
+     "set": 8
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "scaling_quad": {
+       "hp": 0.003,
+       "atk": 0.003,
+       "from": 13
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "goblin",
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "wolf",
+   "foe": "wolf",
+   "count": 1
+  },
+  {
+   "id": "spirit",
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "goblin3",
+   "foe": "goblin",
+   "count": 3
+  }
+ ]
+}

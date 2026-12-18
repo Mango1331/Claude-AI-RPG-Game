@@ -110,6 +110,31 @@ def main():
 
     make_more()
     make_careers()
+    make_deep()
+
+
+def make_deep():
+    # deepening after the first two waves
+    write('x9b_levelgap', {
+        '_note': 'Balancing III x9b · the level difference as its own damage factor (±4 % or ±8 % per level, both sides, capped) against the curves: the x9 gap series.',
+        'task': 'tactics.fight', 'reps': 30, 'pair_ignore': ['gap', 'foe', 'count'], 'defaults': {**FIGHT, 'kit': 'aoe'},
+        'grid': {'cls': ['warrior', 'mage', 'rogue'], 'level': [5, 12, 18, 24], 'gap': [-3, 0, 3, 6]},
+        'variants': vs('product', 'level_gap4', 'level_gap8', 'scale_q3_from13', 'joint_scale'),
+        'cases': [{'id': 'goblin', 'foe': 'goblin', 'count': 1}, {'id': 'wolf', 'foe': 'wolf', 'count': 1}, {'id': 'spirit', 'foe': 'spirit', 'count': 1}, {'id': 'goblin3', 'foe': 'goblin', 'count': 3}]})
+    R_SITS = {k: SITS[k] for k in ('goblin3', 'wolf4', 'bandit2', 'guard1', 'ogre1', 'spirit2')}
+    write('x4b_mage_range', {
+        '_note': 'Balancing III x4b · where the mage\'s edge comes from: the start distance (SHORT/MEDIUM/LONG, foe opens) for all three classes, and stronger damage cuts for the mage (-10/-20/-30 %) to find where his certain wins start to fall.',
+        'task': 'tactics.fight', 'reps': 20, 'pair_ignore': ['foe', 'npc', 'count', 'gap'], 'defaults': {**FIGHT, 'kit': 'aoe'},
+        'grid': {'cls': ['warrior', 'mage', 'rogue'], 'level': [5, 12, 18], 'band': ['SHORT', 'MEDIUM', 'LONG']},
+        'variants': vs('product', 'mage_dmg10', 'mage_dmg20', 'mage_dmg30'),
+        'cases': [{'id': k, **x} for k, x in R_SITS.items()]})
+    G_SITS = {'goblin1': {'foe': 'goblin', 'count': 1}, 'goblin3': SITS['goblin3'], 'bandit2': SITS['bandit2'], 'ogre1': SITS['ogre1']}
+    write('x6b_guard_trace', {
+        '_note': 'Balancing III x6b · Guard as the secondary action with the full decision trace: in how many of his Turns after a foe struck him he guards (the "duty" question).',
+        'task': 'tactics.fight', 'reps': 10, 'pair_ignore': ['foe', 'npc', 'count', 'gap'], 'defaults': {**FIGHT, 'cls': 'warrior', 'kit': 'aoe', 'trace': 'all'},
+        'grid': {'level': [5, 12, 18]},
+        'variants': vs('guard_minor_b2', 'guard_minor_half', 'guard_minor_sta10', 'combo_a'),
+        'cases': [{'id': k, **x} for k, x in G_SITS.items()]})
 
 
 def make_more():
@@ -128,6 +153,13 @@ def make_more():
         'grid': {'cls': ['warrior', 'mage', 'rogue'], 'level': [3, 8, 14]},
         'variants': vs('product', 'potion_minor', 'potion_minor_20', 'potion_45', 'combo_a'),
         'cases': [{'id': f'p{n}.{k}', 'potions': {'hp': n}, 'foe': k} for n in (1, 3) for k in ('goblin', 'wolf')]})
+    write('x7c_potion_drink', {
+        '_note': 'Balancing III x7c · the chains of x7b with potions drunk between fights below 50 % HP (the HUD use action, commands.js useItem outside a fight), carried 0/1/3: the stock as a resource over a chain.',
+        'task': 'tactics.chain', 'reps': 30, 'pair_ignore': ['foe'],
+        'defaults': {'stats': 'balanced', 'kit': 'aoe', 'band': 'MEDIUM', 'opening': 'foe', 'gap': 0, 'count': 2, 'chain': 5, 'rest': 'none', 'drink_below': 0.5, 'profile_overrides': TACTICAL},
+        'grid': {'cls': ['warrior', 'mage', 'rogue'], 'level': [3, 8, 14]},
+        'variants': vs('product', 'potion_20', 'potion_45', 'potion_pct', 'potion_minor', 'combo_a'),
+        'cases': [{'id': f'p{n}.{k}', 'potions': {'hp': n}, 'foe': k} for n in (0, 1, 3) for k in ('goblin', 'wolf')]})
     # x8: attributes: 5 and 10 points moved from VIT into each other stat (budget-equal), F/E levels and an early-D
     # outlook (L30), single foes and a pair; and the hit-chance arm apart (PER and WIL then matter for hitting)
     shifts = {'base': None}
@@ -190,6 +222,13 @@ def make_more():
                     seq.append({k: x for k, x in st.items()} | {'gap': 0})
             for rest in ('profile', 'none'):
                 cases.append({'id': f'L{lv}.{wk}.{rest}', 'level': lv, 'sequence': seq, 'rest': rest})
+    write('x11b_dungeon_drink', {
+        '_note': 'Balancing III x11b · the dungeon walks of x11 with potions drunk between fights below half HP (the HUD use action, commands.js useItem), rest by profile or none; two potions; product, A, the potion variants.',
+        'task': 'tactics.chain', 'reps': 30, 'pair_ignore': ['sequence', 'rest', 'id'],
+        'defaults': {'stats': 'balanced', 'kit': 'aoe', 'potions': {'hp': 2}, 'band': 'MEDIUM', 'opening': 'foe', 'drink_below': 0.5, 'profile_overrides': TACTICAL},
+        'grid': {'cls': ['warrior', 'mage', 'rogue']},
+        'variants': vs('product', 'potion_20', 'potion_45', 'potion_pct', 'combo_a'),
+        'cases': cases})
     write('x11_dungeon', {
         '_note': 'Balancing III x11 · dungeon walks: three fixed sequences of mixed fights (warrens with an elite at the end, a crypt with spirits and a boss skeleton, a road of bandits and wolves), rest by the profile between fights or none, two potions; L5/12/18, three classes; product, A, A + K1, A + K1 + mage mix A.',
         'task': 'tactics.chain', 'reps': 30, 'pair_ignore': ['sequence', 'rest', 'id'],
@@ -219,6 +258,15 @@ def make_careers():
         'grid': {'cls': ['warrior', 'mage', 'rogue']},
         'variants': vs('product', 'price50', 'price100', 'price200', 'combo_a', 'a_price50', 'a_price100', 'a_price200', 'a_potion20', 'a_potion45'),
         'cases': [{'id': f'stock{k}', 'kinds': ['hunt'], 'strategy_overrides': {'potion_stock': k}} for k in (1, 2, 4)]})
+    # c2b: the same economy with potions drunk between the site's fights (risk.drinkBelow 0.5: he drinks before he
+    # would rest) – time against gold; rest stays free below restBelow when no potion is left
+    write('c2b_economy_drink', {
+        '_note': 'Balancing III c2b · c2 with potions drunk between the fights at the site below half HP (lab option risk.drinkBelow, the HUD use action, commands.js useItem) instead of resting first: what a potion costs when the player trades gold for time; stock 2/4, price +0/50/100/200 %, product and A.',
+        'task': 'adventure.run', 'reps': 64, 'pair_ignore': ['death_policy', 'fallback', 'strategy_overrides'],
+        'defaults': {**CAREER, 'death_policy': 'reload', 'fallback': 'wait', 'profile_overrides': {**TACTICAL, 'risk': {'drinkBelow': 0.5}}},
+        'grid': {'cls': ['warrior', 'mage', 'rogue']},
+        'variants': vs('product', 'price50', 'price100', 'price200', 'combo_a', 'a_price100', 'a_potion45'),
+        'cases': [{'id': f'stock{k}', 'kinds': ['hunt'], 'strategy_overrides': {'potion_stock': k}} for k in (2, 4)]})
     # c3: risk strategies and a companion on the real board
     write('c3_risk', {
         '_note': 'Balancing III c3 · risk strategies (sofortkaeufer, vorsichtig: stock 4, quests below his level; draufgaenger: quests well above, stock 3) and a companion (gruppe1) on the real Guild board (fallback wait), reload and permanent death; product, A, A + K1.',

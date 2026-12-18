@@ -1,0 +1,175 @@
+{
+ "_note": "Balancing III x6b · Guard as the secondary action with the full decision trace: in how many of his Turns after a foe struck him he guards (the \"duty\" question).",
+ "task": "tactics.fight",
+ "reps": 10,
+ "pair_ignore": [
+  "foe",
+  "npc",
+  "count",
+  "gap"
+ ],
+ "defaults": {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "all",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior",
+  "kit": "aoe"
+ },
+ "grid": {
+  "level": [
+   5,
+   12,
+   18
+  ]
+ },
+ "variants": [
+  {
+   "id": "guard_minor_b2",
+   "label": "Guard as the secondary action, product effect (B-II)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "minor_skills": [
+       "warrior.guard"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard_minor_half",
+   "label": "Guard as the secondary action, half effect (1 + VIT×0.25)",
+   "patches": [
+    {
+     "target": "classes.json:skills[2].effects",
+     "set": [
+      {
+       "kind": "temp_def",
+       "base": 1,
+       "stat": "VIT",
+       "coef": 0.25,
+       "floor": true,
+       "until": "own_next_turn"
+      }
+     ]
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "minor_skills": [
+       "warrior.guard"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard_minor_sta10",
+   "label": "Guard as the secondary action, 10 STA (product 5)",
+   "patches": [
+    {
+     "target": "classes.json:skills[2].cost.amount",
+     "set": 10
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "minor_skills": [
+       "warrior.guard"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "combo_a",
+   "label": "A: basic3 + potion_minor + guard_minor + sig_bandit + road_region (B-II)",
+   "patches": [
+    {
+     "target": "classes.json:skills[0].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "classes.json:skills[35].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_minor": true,
+      "minor_skills": [
+       "warrior.guard"
+      ],
+      "signature_level": {
+       "bandit": 10
+      },
+      "road_human_levels": {
+       "cael": [
+        1,
+        3
+       ],
+       "vale": [
+        2,
+        4
+       ],
+       "nord": [
+        2,
+        5
+       ],
+       "sued": [
+        2,
+        5
+       ],
+       "dusk": [
+        3,
+        6
+       ],
+       "fang": [
+        3,
+        6
+       ],
+       "ash": [
+        4,
+        6
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "goblin1",
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "goblin3",
+   "foe": "goblin",
+   "count": 3
+  },
+  {
+   "id": "bandit2",
+   "npc": "bandit",
+   "count": 2
+  },
+  {
+   "id": "ogre1",
+   "foe": "ogre",
+   "count": 1
+  }
+ ]
+}

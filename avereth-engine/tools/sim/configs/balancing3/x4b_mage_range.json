@@ -1,0 +1,146 @@
+{
+ "_note": "Balancing III x4b · where the mage's edge comes from: the start distance (SHORT/MEDIUM/LONG, foe opens) for all three classes, and stronger damage cuts for the mage (-10/-20/-30 %) to find where his certain wins start to fall.",
+ "task": "tactics.fight",
+ "reps": 20,
+ "pair_ignore": [
+  "foe",
+  "npc",
+  "count",
+  "gap"
+ ],
+ "defaults": {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "kit": "aoe"
+ },
+ "grid": {
+  "cls": [
+   "warrior",
+   "mage",
+   "rogue"
+  ],
+  "level": [
+   5,
+   12,
+   18
+  ],
+  "band": [
+   "SHORT",
+   "MEDIUM",
+   "LONG"
+  ]
+ },
+ "variants": [
+  null,
+  {
+   "id": "mage_dmg10",
+   "label": "his magical damage -10 %",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "mods": [
+       {
+        "id": "mage_dmg10",
+        "when": {
+         "side": "pc",
+         "class": "mage",
+         "damage_type": "magical"
+        },
+        "dmg_pct": -10
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mage_dmg20",
+   "label": "his magical damage -20 % (threshold search)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "mods": [
+       {
+        "id": "mage_dmg20",
+        "when": {
+         "side": "pc",
+         "class": "mage",
+         "damage_type": "magical"
+        },
+        "dmg_pct": -20
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mage_dmg30",
+   "label": "his magical damage -30 % (threshold search)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "mods": [
+       {
+        "id": "mage_dmg30",
+        "when": {
+         "side": "pc",
+         "class": "mage",
+         "damage_type": "magical"
+        },
+        "dmg_pct": -30
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "goblin3",
+   "foe": "goblin",
+   "count": 3
+  },
+  {
+   "id": "wolf4",
+   "foe": "wolf",
+   "count": 4
+  },
+  {
+   "id": "bandit2",
+   "npc": "bandit",
+   "count": 2
+  },
+  {
+   "id": "guard1",
+   "npc": "guard",
+   "count": 1
+  },
+  {
+   "id": "ogre1",
+   "foe": "ogre",
+   "count": 1
+  },
+  {
+   "id": "spirit2",
+   "foe": "spirit",
+   "count": 2
+  }
+ ]
+}

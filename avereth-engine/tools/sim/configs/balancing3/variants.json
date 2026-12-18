@@ -2385,6 +2385,50 @@
    }
   ]
  },
+ "mage_dmg20": {
+  "id": "mage_dmg20",
+  "label": "his magical damage -20 % (threshold search)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "mage_dmg20",
+       "when": {
+        "side": "pc",
+        "class": "mage",
+        "damage_type": "magical"
+       },
+       "dmg_pct": -20
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "mage_dmg30": {
+  "id": "mage_dmg30",
+  "label": "his magical damage -30 % (threshold search)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "mage_dmg30",
+       "when": {
+        "side": "pc",
+        "class": "mage",
+        "damage_type": "magical"
+       },
+       "dmg_pct": -30
+      }
+     ]
+    }
+   }
+  ]
+ },
  "mage_mp20": {
   "id": "mage_mp20",
   "label": "mage spells +20 % MP",
@@ -2993,6 +3037,36 @@
    {
     "target": "rules.json:progression.free_points_per_level",
     "set": 6
+   }
+  ]
+ },
+ "level_gap4": {
+  "id": "level_gap4",
+  "label": "damage ±4 % per level between attacker and target (cap ±10 levels), both sides",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "level_gap": {
+      "pct": 4,
+      "cap": 10
+     }
+    }
+   }
+  ]
+ },
+ "level_gap8": {
+  "id": "level_gap8",
+  "label": "damage ±8 % per level between attacker and target (cap ±8 levels), both sides",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "level_gap": {
+      "pct": 8,
+      "cap": 8
+     }
+    }
    }
   ]
  },

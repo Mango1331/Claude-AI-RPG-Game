@@ -6,6 +6,26 @@
 import { fight } from './fight.mjs';
 import { recoveryEvents } from '../../../src/v4/commands.js';
 import { deriveCharacter } from '../../../src/derived.js';
+import { availableActions } from '../../../src/action_input.js';
+import { useItem } from '../../../src/v4/commands.js';
+import { restoreOf } from '../../../src/v4/items.js';
+
+/** Balancing III: drink healing potions between fights while HP is below `below` of max, on the product path (the
+ *  HUD's use action, commands.js useItem outside a fight). Returns the potions drunk. */
+export function drinkBetween(adv, below) {
+  let n = 0;
+  const max = () => deriveCharacter(adv.pc, adv.c).maxHp;
+  for (let guard = 0; guard < 6 && adv.pc.hp < max() * below; guard++) {
+    const a = availableActions(adv.s, adv.c).actions.find((x) => x.kind === 'use' && restoreOf(adv.c, adv.s.objects?.[x.object])?.resource === 'hp');
+    if (!a) break;
+    const ev = [];
+    const r = useItem(adv.s, adv.c, adv.s.objects[a.object], { emit: (e) => ev.push(e) });
+    if (r.status !== 'resolved' || !ev.length) break;
+    adv.journal.book(ev, { module: 'tactics', cause: 'potion between fights' });
+    n++;
+  }
+  return n;
+}
 
 /** Rest hour by hour until HP reaches `to` of max (or maxHours). Returns the hours booked. */
 export function restUntil(adv, { to = 0.9, maxHours = 8, why = 'rest' } = {}) {
@@ -23,8 +43,8 @@ export function restUntil(adv, { to = 0.9, maxHours = 8, why = 'rest' } = {}) {
  * situations: [situation, …] fought in order. opts: {rest: 'profile'|'none', restTo, maxRestHours, stopOnFlee, …fight opts}.
  * Returns {outcome: 'complete'|'death'|'fled'|'unfinished', fights: [fight result…], rests: [{after, hours}], minutes}.
  */
-export function chain(adv, situations, { rest = 'profile', restTo = 0.9, maxRestHours = 8, stopOnFlee = true, ...opts } = {}) {
-  const minute0 = adv.minute, fights = [], rests = [];
+export function chain(adv, situations, { rest = 'profile', restTo = 0.9, maxRestHours = 8, stopOnFlee = true, drinkBelow = 0, ...opts } = {}) {
+  const minute0 = adv.minute, fights = [], rests = [], drinks = [];
   let outcome = 'complete';
   for (const [i, sit] of situations.entries()) {
     const r = fight(adv, { ...sit, tag: sit.tag || `c${i}` }, { ...opts, path: 'play' });
@@ -38,6 +58,7 @@ export function chain(adv, situations, { rest = 'profile', restTo = 0.9, maxRest
       const hours = restUntil(adv, { to: restTo, maxHours: maxRestHours, why: 'rest between fights' });
       rests.push({ after: i, share: Math.round(share * 100) / 100, hours });
     }
+    if (drinkBelow > 0) { const n = drinkBetween(adv, drinkBelow); if (n) drinks.push({ after: i, n }); }
   }
-  return { outcome, fights, rests, minutes: adv.minute - minute0, end: { hp: adv.pc.hp, mp: adv.pc.mp, sta: adv.pc.sta } };
+  return { outcome, fights, rests, drinks, minutes: adv.minute - minute0, end: { hp: adv.pc.hp, mp: adv.pc.mp, sta: adv.pc.sta } };
 }

@@ -107,18 +107,18 @@ export const fightTask = {
 };
 
 export const chainTask = {
-  keys: [...SPEC_KEYS, ...SITUATION_KEYS, 'chain', 'rest', 'sequence'],
+  keys: [...SPEC_KEYS, ...SITUATION_KEYS, 'chain', 'rest', 'sequence', 'drink_below'],
   run(cs, { c, seed, profile }) {
     const adv = createAdventurer(c, specOf(cs), { seed, profile });
     // Balancing III: sequence = a dungeon walk of different situations (each its own foe keys over the case's), else the
     // case's one situation `chain` times
     const sit = situationOf(cs), sits = cs.sequence ? cs.sequence.map((x) => situationOf({ ...cs, ...x })) : null, n = sits ? sits.length : cs.chain ?? 3;
-    const r = chain(adv, sits || Array.from({ length: n }, () => sit), { rest: cs.rest || 'profile', trace: 'none' });
+    const r = chain(adv, sits || Array.from({ length: n }, () => sit), { rest: cs.rest || 'profile', drinkBelow: cs.drink_below || 0, trace: 'none' });
     const t = adv.journal.totals();
     return {
       cls: cs.cls, level: cs.level, level_end: adv.pc.level, foe: foeLabel(cs), gap: cs.gap ?? null, chain: n, rest: cs.rest || 'profile', path: 'play', behaviour: sit.behaviour || 'product',
       outcome: r.outcome, fights_won: r.fights.filter((f) => f.outcome === 'win').length, fights: r.fights.map((f) => ({ outcome: f.outcome, hp_before: f.before.hp, hp_after: f.after.hp, potions: f.items_used, rounds: f.rounds })),
-      rests: r.rests, rest_hours: r.rests.reduce((s, x) => s + x.hours, 0), minutes: r.minutes, minutes_by_cause: t.minutes, xp: t.xp, end: r.end,
+      rests: r.rests, drinks_between: r.drinks.reduce((s, x) => s + x.n, 0), rest_hours: r.rests.reduce((s, x) => s + x.hours, 0), minutes: r.minutes, minutes_by_cause: t.minutes, xp: t.xp, end: r.end,
     };
   },
   summarize(rows) {

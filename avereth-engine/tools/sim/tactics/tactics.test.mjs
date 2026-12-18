@@ -25,6 +25,26 @@ test('cross-check: core and play path agree in every category (two profiles, two
   }
 });
 
+test('PULSE II: five hostile raptors after a field action stay one real group even without a recorded planner outcome', () => {
+  // V_cautious, product, rogue rep 23, halt j40.h0. A local field action cleared last.outcome.
+  const run = (outcome) => {
+    const a = createAdventurer(c, { cls: 'rogue' }, { seed: 2287422657, profile: 'vorsichtig' });
+    a.s.last = { ...a.s.last, input: '#field stand ridge griffin', outcome };
+    const start = a.journal.raw.length;
+    const { ids } = spawn(a, { tag: 'j40.h0', foes: [{ anchor: 'raptor', count: 5, level: null }], band: 'MEDIUM', opening: 'foe' });
+    assert.equal(new Set(ids).size, 5);
+    assert.ok(ids.every(id => a.s.scene.present.includes(id) && a.s.entities[id].profile?.anchor === 'raptor'));
+    assert.equal(new Set(ids.map(id => a.s.entities[id].group)).size, 1);
+    assert.deepEqual(a.s.last.outcome, outcome);
+    const events = a.journal.raw.slice(start);
+    assert.equal(events.filter(e => e.t === 'entity.created').length, 5);
+    assert.ok(!events.some(e => e.d.fact?.p === 'background_fauna'));
+    return events;
+  };
+  const planner = run({ kind: 'v4', auth: { c: true } });
+  assert.deepEqual(run(null), planner, 'same group and event stream as an explicit planner turn');
+});
+
 test('fork: without a seed it replays the same dice, with a seed it never moves the real dice', () => {
   const a = createAdventurer(c, { cls: 'warrior', level: 5 }, { seed: 11 });
   const { ids } = spawn(a, { tag: 't', foes: [{ anchor: 'wolf', level: 5, count: 2 }], band: 'ENGAGED' });

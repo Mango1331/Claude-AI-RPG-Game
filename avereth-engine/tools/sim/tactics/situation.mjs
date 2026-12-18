@@ -37,7 +37,18 @@ export function speciesFor(c, id) {
 }
 
 function bookWorld(adv, delta, prose) {
-  const w = applyWorld(adv.s, adv.c, { deltas: [delta] }, { msg: 0, prose });
+  const report = state => applyWorld(state, adv.c, { deltas: [delta] }, { msg: 0, prose });
+  const w = report(adv.s);
+  // A local field action may leave no planner outcome. The legacy reader then folds a
+  // whole skittish flock into background fauna despite the explicit threat. In this
+  // case alone, discard the unbooked reading and use the planner's threat semantics.
+  // Book only its events, so the temporary context never becomes an action or a GO.
+  if (!adv.s.last?.outcome && delta.type === 'creature.new' && delta.threat === true &&
+      w.events.some(e => e.t === 'fact.asserted' && e.d.fact?.p === 'background_fauna')) {
+    const current = report({ ...adv.s, last: { ...adv.s.last, outcome: { kind: 'v4', auth: { c: true } } } });
+    adv.journal.book(current.events, { module: 'tactics', cause: 'spawn', observe: false });
+    return current;
+  }
   if (w.state) adv.journal.adopt(w.state, w.events || [], { module: 'tactics', cause: 'spawn' });
   else adv.journal.book(w.events || [], { module: 'tactics', cause: 'spawn' });
   return w;

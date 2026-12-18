@@ -128,6 +128,9 @@ function bindStreamReply() {
         setRec(msg, { v: RECORD_V4, events: [], extraction: { status: 'incomplete' } });
         refreshActionStatus();
     }
+    if(msg && !owner.handled && narrationStart?.chat===c.chat && narrationStart.epoch===owner.epoch &&
+        narrationStart.user===owner.index && !owner.processor.abortController.signal.aborted)
+        stage?.narrate?.(c.chat,owner.processor.messageId);
     return msg;
 }
 function latestReply(c) { return c.chat[lastReplyIndex(c.chat, c.chat.length)]; }
@@ -649,6 +652,7 @@ async function onMessageReceived(messageId, type) {
             const complete = processor.isFinished && !processor.isStopped && !processor.abortController.signal.aborted && await owner.receipt;
             if (streamReply(owner, ctx(), generationRequest) !== msg || msg.mes !== text) return;
             if (!complete || processor.abortController.signal.aborted) {
+                stage?.cancelSpeech?.(chat,Number(messageId));
                 showPanel(msg, streamNotice, '', {playerFacing:true});
                 setRec(msg, { v: RECORD_V4, text_hash:hash32(text), events:[], panel:streamNotice, extraction:{status:'incomplete'} });
                 rerender(c, Number(messageId));
@@ -673,8 +677,9 @@ async function onMessageReceived(messageId, type) {
             narratorContext: validSnapshot ? snapshot.context : null,
             generatedFrom: validSnapshot && type !== 'first_message' ? snapshot.source : null,
         });
-        if (r.foldBlocked) { showFoldBlock(r.foldBlocked); renderDebug(); return; }
+        if (r.foldBlocked) { stage?.cancelSpeech?.(chat,Number(messageId)); showFoldBlock(r.foldBlocked); renderDebug(); return; }
         if (!r.changed) return;
+        if(validSnapshot)stage?.narrate?.(chat,Number(messageId),true);
         rerender(c, Number(messageId));
         try {
             await saveAtOrigin(c);

@@ -1,4 +1,7 @@
 import {stageClock} from './animation-clock.js';
+import {dialogue} from './dialogue.js';
+import {counterLine,speakers} from './dialogue-model.js';
+import {hash32} from '../../util.js';
 import {wardrobe} from './look-store.js';
 import {rig} from './rig.js';
 import {presentation} from './presentation.js';
@@ -65,6 +68,8 @@ export function installStage({context,composer,enabled,projection,content,record
     let page=null,origin=null,rev=null,frame=0,last='',returnTo=null,toast=0,pending=null,cleanup,clearScene,clearFx,prep=false;
     const modules={};
     const waits=presentation(by('avs-transit'),modules,stageSfx);
+    const voice=dialogue(by('avs-field'));
+    scene.addEventListener('click',()=>silence(),true);
     let framing=null,pencil={},turn=null;
     let lastHead,lastStatus,poolMarkup='',renderedSource,pinSource,pinBlocked,covered=false;
     const transition=by('avs-transit'),bodyArea=by('avs-body');
@@ -74,6 +79,9 @@ export function installStage({context,composer,enabled,projection,content,record
     }
     function syncCover(force=false){
         const hidden=document.hidden || !!page || !!waits.plan() || by('avs-motion').classList.contains('ac-playing');
+        if(page?.key==='trade'&&turn?.atCounter)voice.dock(sheet.querySelector('.avs-title'));
+        else if(page||waits.plan()||by('avs-motion').classList.contains('ac-playing'))silence();
+        else voice.dock();
         if(force || covered!==hidden)restActors(scene,hidden);
         covered=hidden;
     }
@@ -81,6 +89,47 @@ export function installStage({context,composer,enabled,projection,content,record
         if(!turn || turn.chat!==chat || chat[turn.index]!==turn.row || turn.row.mes!==turn.text ||
             chat.slice(turn.index+1).some(m=>m.is_user))return null;
         return turn;
+    }
+    function silence(){
+        if(turn)turn.conversation=null;
+        voice.clear();
+    }
+    function converse(receipt){
+        const {chat,index,before,after,selection,events,narrated,combat}=receipt;
+        if(!liveTurn(chat)||turn.index!==index||turn.conversation||combat||after.encounter||
+            after.entities?.pc?.status==='dead'||motion==='off'||selection?.kind==='go')return;
+        const owner=turn;
+        const line=counterLine({chat,before,state:after,events,selection,content:content()},index);
+        if(!line&&!narrated)return;
+        owner.atCounter=['buy','sell','service'].includes(line?.kind);
+        const session=owner.conversation={place:after.scene?.at,narrated,state:after};
+        const alive=()=>{
+            if(turn!==owner||!active||owner.conversation!==session||owner.row.avereth_inactive||
+                owner.row.avereth_unplayed||chat[index]!==owner.row||owner.row.mes!==owner.text||
+                chat.at(-1)?.is_user&&chat.at(-1)!==owner.row)return false;
+            const m=session.reply;
+            return !m||chat.at(-1)===m&&chat[index+1]===m&&!m.is_user&&!m.is_system&&
+                !m.avereth_inactive&&!m.avereth_unplayed&&m.swipe_id===session.swipe&&
+                (session.final==null||session.final===m.mes);
+        };
+        voice.start({line,alive,animate:motion==='full'&&!matchMedia('(prefers-reduced-motion: reduce)').matches,
+            skip:()=>{owner.conversation=null;}});
+    }
+    function narrate(chat,index,final=false){
+        const s=turn?.conversation;
+        if(!s?.narrated||origin!==chat||index!==turn.index+1||!liveTurn(chat))return;
+        const m=chat[index];
+        if(!m||m.is_user||m.is_system||m.avereth_inactive||m.avereth_unplayed||
+            s.reply&&(m!==s.reply||m.swipe_id!==s.swipe))return silence();
+        if(final){
+            const r=record(m);
+            if(!r?.narration||r.system_answer||!m.mes||r.text_hash!==hash32(m.mes))return silence();
+            s.final=m.mes;
+        }else if(s.final!=null)return;
+        if(!s.reply){s.reply=m;s.swipe=m.swipe_id;}
+        // Some hosts signal a token before updating mes. Read once on the
+        // next shared frame, never from the provider or reasoning channel.
+        voice.update(()=>({text:m.mes,partial:!final,cast:s.cast??=speakers(s.state,chat,content())}));
     }
     let fxMessage=null,fxIndex=-1,fxPlace=null,fxVisibility='';
     function notify(t){const note=by('avs-note');note.textContent=t;note.hidden=false;clearTimeout(toast);toast=setTimeout(()=>note.hidden=true,4400);}
@@ -208,6 +257,7 @@ export function installStage({context,composer,enabled,projection,content,record
         mountPage(api);
     }
     function stopFx(){
+        silence();
         waits.cancel();
         stopResult();
     }
@@ -246,6 +296,9 @@ export function installStage({context,composer,enabled,projection,content,record
         const sameChat=origin===chat;
         let previous;
         if(changed){
+            if(turn?.conversation&&(head.failures?.length||state.encounter||state.entities?.pc?.status==='dead'||
+                state.scene?.at!==turn.conversation.place))silence();
+            voice.check();
             if(fxMessage && (chat[fxIndex]!==fxMessage || state.scene?.at!==fxPlace ||
                 JSON.stringify(state.scene?.concealed || [])!==fxVisibility || chat.slice(fxIndex+1).some(row=>row.is_user)))stopResult();
             if(!sameChat){clearBoard();turn=null;close();stopFx();pending=null;tools(false);jump();by('avs-note').hidden=true;}
@@ -484,6 +537,8 @@ export function installStage({context,composer,enabled,projection,content,record
     });
     composer.onStageUpdate(schedule);schedule();
     return {schedule,
+    narrate,
+    cancelSpeech(chat,index){if(turn?.chat===chat&&turn.index+1===index)silence();},
     isActive(){return active;},
     start(chat,index){
         if(!active || origin!==chat)return;
@@ -500,13 +555,18 @@ export function installStage({context,composer,enabled,projection,content,record
         if(!active || origin!==chat)return;
         const receipt=record(chat[index]);
         const ok=receipt?.extraction?.status==='applied' && !receipt.extraction.partial;
-        if(!ok){turn=null;pencil={};last='';}
+        if(!ok){silence();turn=null;pencil={};last='';}
         else if(liveTurn(chat) && index===turn.index+1){
             const reply=chat[index],text=reply.mes,swipe=reply.swipe_id;
             turn.verified=()=>liveTurn(chat)?.row===chat[index-1] && chat.length===index+1 &&
                 chat[index]===reply && reply.mes===text && reply.swipe_id===swipe &&
                 record(reply)?.extraction?.status==='applied' && !projection.current(chat).failures?.length;
-        }else turn=null;
+        }else {silence();turn=null;}
+        if(turn?.conversation){
+            const head=projection.current(chat),s=turn.conversation;
+            if(!turn.verified()||head.state.scene?.at!==s.place||head.state.encounter)silence();
+            else if(s.narrated){s.state=head.state;s.cast=null;narrate(chat,index,true);}
+        }
         if(ok && projection.current(chat).failures?.length)waits.cancel();
         else waits.end(chat,index,receipt);
         schedule();
@@ -521,12 +581,15 @@ export function installStage({context,composer,enabled,projection,content,record
             const display=combat || events.some(e=>['xp.changed','level.up','dungeon.cleared','quest.status','coin.changed',
                 'guild.registered','guild.promoted','encounter.ended','skill.learned','skill.evolved','class.evolved','passive.gained','object.moved',
                 'object.created','decision.opened'].includes(e.t));
-            if(!display && !narrated){waits.cancel();return;}
+            if(!display && !narrated&&!events.some(e=>['transaction.completed','service.granted','board.shown'].includes(e.t))){waits.cancel();return;}
             const before=projection.before(chat,index),after=projection.before(chat,index+1);
             if(before.failures?.length || after.failures?.length)return;
             const receipt={chat,index,message:chat[index],events,opened,combat,previousRevision:rev,
                 selection:r?.action_input?.selection,narrated,before:before.state,after:after.state};
-            if(chat[index].is_user)waits.commit(receipt);
+            if(chat[index].is_user){
+                waits.commit(receipt);
+                try{converse(receipt);}catch(e){silence();console.warn('[Avereth] Sprechblase',e);}
+            }
             if(display){
                 receipt.quiet=document.hidden;
                 if(combat && motion==='full' && !document.hidden)framing=camera(scene);

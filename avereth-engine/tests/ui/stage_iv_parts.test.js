@@ -37,3 +37,21 @@ test('Stable material choices use public structured aspects and leave each charg
     assert.equal(partsFor('ward','lightning').barrier,'lens');
     assert.ok(Object.values(partsFor('idle')).every(v=>v==='off'));
 });
+
+test('Nachtfalter | projected spell accent never changes targets, shape or contact',()=>{
+    const spell=(rank,complexity=1)=>{
+        const motion=motionOf({rank,complexity,aspects:['Fire'],attack:{damage_type:'magical'}});
+        return recipeFor({kind:'attack',motion},null,[{target:'first'}]);
+    };
+    const f=spell('F'),lance=spell('F',2),rare=spell('A');
+    assert.equal(f.parts.core,'orb');
+    assert.equal(lance.parts.sigil,'dial');
+    assert.equal(rare.parts.core,'firebird');
+    assert.equal(rare.parts.sigil,'astrolabe');
+    for(const r of [lance,rare]){
+        assert.equal(r.contact,f.contact);
+        assert.equal(r.duration,f.duration);
+        assert.equal(r.area,f.area);
+        assert.equal(r.parts.wave,'off');
+    }
+});

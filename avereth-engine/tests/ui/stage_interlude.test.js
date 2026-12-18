@@ -6,6 +6,7 @@ import { loadProductContent } from '../helpers.js';
 import { foldChat } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
 import { tradeScene } from '../../src/ui/stage/interlude-model.js';
+import {counterLine,spoken} from '../../src/ui/stage/dialogue-model.js';
 import { playInterlude } from '../../src/ui/stage/interlude.js';
 
 const content = await loadProductContent();
@@ -103,4 +104,34 @@ test('Phase changes update one live caption. Cancellation cannot finish a replac
     next.finish();
     t.mock.timers.tick(1000);
     assert.equal(count,1);
+});
+
+test('Dialogue | only a settled counter, a grant or an actual Guild receipt can speak',()=>{
+    for(const [sample,index,kind] of [['s01_stadt',9,'join'],['s01_stadt',13,'accept'],['s01_stadt',67,'hand'],
+        ['s08_handel',23,'buy'],['s01_stadt',73,'service']]){
+        const view=purchase(sample,index);
+        const first=counterLine(view,0),second=counterLine(view,1);
+        assert.equal(first.kind,kind);
+        assert.notEqual(first.text,second.text);
+        assert.equal(counterLine({...view,events:[]}),null);
+        if(['buy','service'].includes(kind)){
+            assert.equal(counterLine({...view,events:view.events.filter(e=>e.t!=='coin.changed')}),null);
+            view.state.scene.concealed=[first.speaker.id];
+            assert.equal(counterLine(view),null);
+        }
+    }
+});
+
+test('Dialogue | exact public speaker, page boundaries, partial streams and ambiguous attribution',()=>{
+    const sera={id:'a',label:'Sera'},dann={id:'b',label:'Dann Weaver'},cast=[sera,dann];
+    assert.equal(spoken('Sera fragt: „Was',cast,true)[0].speaker,sera);
+    assert.deepEqual(spoken('Sera fragt: „Was',cast),[]);
+    assert.deepEqual(spoken('Sera fragt: „Was?“ »Nichts«, sagte Dann Weaver.',cast).map(p=>p.speaker),cast);
+    assert.equal(spoken('“Hello,” said Sera.',cast)[0].speaker,sera);
+    assert.equal(spoken('Sera: "Yes"',cast.concat({...sera,id:'c'}))[0].speaker,undefined);
+    assert.equal(spoken('Sera: "Yes", said Dann Weaver.',cast)[0].speaker,undefined);
+    assert.equal(spoken('Er grüßt Sera. «Morgen!»',cast)[0].speaker,undefined);
+    assert.deepEqual(spoken('<think>Sera: "hidden"</think> \`"tool"\`',cast),[]);
+    const words='leise bewegt sich das Wasser '.repeat(11).trim();
+    assert.equal(spoken('Sera: „'+words+'“',cast).map(p=>p.text).join(' '),words);
 });

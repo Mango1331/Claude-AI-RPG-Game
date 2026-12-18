@@ -328,3 +328,27 @@ body.avs-active #avs-stage .avs-sheet:is([data-book=character],[data-book=growth
 @container field (min-width:571px){
     #avs-transit:has(~ .ap-map .ap-nav) .avv-journey header{max-width:51%}
 }
+
+/* Dialogue is an optional reading aid. Only its two controls intercept input. */
+#avs-stage .avs-voice{
+    position:absolute;z-index:5;pointer-events:none;display:flex;align-items:center;
+    bottom:16px;left:50%;transform:translateX(-50%);width:min(94%,576px);
+    padding:8px 10px 8px 7px;gap:8px;border:1px solid #e8ba74;border-radius:56px 10px 10px 56px;
+    background:linear-gradient(115deg,#492a38,#182c32 35%,#0a1a23f7);box-shadow:0 6px 16px #02051294;
+    font:18px/1.22 AvStory,Georgia,serif;color:#fff4d9;text-align:left;
+}
+#avs-stage .avs-voice canvas{width:clamp(72px,16cqw,114px);height:auto;flex:none;margin:-14px 0 -12px -5px}
+#avs-stage .avs-voice>div{flex:1;min-width:0}
+#avs-stage .avs-voice strong{display:block;color:#ffdb91;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 14px AvDisplay,serif}
+#avs-stage .avs-voice p{margin:3px 0 0;overflow-wrap:anywhere;white-space:normal;color:inherit;font:inherit}
+#avs-stage .avs-voice button{pointer-events:auto;font:22px/1 AvText,sans-serif;padding:4px 7px;color:var(--avs-gold,#ffe098)}
+#avs-stage .avs-title .avs-voice{position:static;transform:none;width:auto;max-width:62%;font-size:16px;padding:2px 6px;box-shadow:none}
+#avs-stage .avs-title .avs-voice canvas{width:38px;margin:-1px 0}
+#avs-stage .avs-title .avs-voice strong{font-size:12px}
+#avs-stage .avs-title:has(.avs-voice:not([hidden])){min-height:60px;height:auto}
+#avs-field:has(.avs-context)>.avs-voice{bottom:clamp(114px,22cqh,158px)}
+#avs-field:has(.avi-counter)>.avs-voice{bottom:54px}
+@container field (max-width:440px){
+    #avs-stage .avs-voice{gap:4px;font-size:16px;border-radius:12px;bottom:6px}
+    #avs-stage .avs-voice canvas{width:53px}
+}

@@ -4,11 +4,17 @@ import { visibleHere, knownHandle } from '../model/visibility.js';
 import { heldUnits } from '../../v4/trade.js';
 import { portrait } from './portraits.js';
 
+export function counterReceipts(events,at){
+    return events.filter(({t,d})=>t==='transaction.completed'&&
+        (d.offer&&d.seller&&d.seller!=='guild'||d.to==='pc'&&d.from&&d.from!=='guild'&&!d.quest&&
+            (d.offer||d.at===at&&events.some(e=>e.t==='item.changed'&&e.d.id==='pc'&&e.d.why==='sold'||
+                e.t==='object.moved'&&e.d.to?.entity===d.from))));
+}
+
 export function tradeScene({ state, before, content, events, selection, chat = [] }) {
     if (!before?.entities?.pc?.sheet || !state?.entities?.pc?.sheet || !events?.length ||
         state.entities.pc.status === 'dead' || before.scene?.at !== state.scene?.at) return null;
-    const receipts = events.filter(e => e.t === 'transaction.completed' && e.d.offer &&
-        (e.d.seller || e.d.to === 'pc' && e.d.from));
+    const receipts = counterReceipts(events,state.scene.at);
     if (receipts.length !== 1) return null;
     const { seller, from, gold, offer } = receipts[0].d;
     const shop = seller || from, sale = !seller;

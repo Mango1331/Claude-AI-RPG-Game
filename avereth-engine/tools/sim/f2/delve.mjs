@@ -36,6 +36,13 @@ function validate(cs) {
   for (const k of ['rest','shop']) if (cs[k] != null && typeof cs[k] !== 'boolean') throw Error(k + ': boolean');
 }
 function road(a, to) {
+  // A scripted V4 GO has already been resolved. The next road leg is a separate
+  // input. Open its turn without a second GO or PULSE draw: journey owns both.
+  // Otherwise applyWorld would replay the old destination at the first road halt.
+  if (a.s.last?.outcome?.auth?.go || a.s.last?.outcome?.auth?.gos?.length) {
+    const t = playerTurnV4(a.s, a.c, 'I travel to ' + a.s.places[to].name + '.', { c:true, commands:[], skipPulse:true });
+    a.journal.adopt(t.state, t.events, {module:'delve', cause:'road-turn'});
+  }
   const x = journey(a, { to, danger: { choice: 'judge' } });
   a.count('inputs.travel', (x.stretches?.length || 0) + x.halts.length);
   for (const h of x.halts) if (h.fight) a.count('inputs.fight', h.fight.decisions);

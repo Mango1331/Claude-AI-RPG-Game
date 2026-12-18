@@ -83,3 +83,22 @@ test('a level-2 TARGET follows earned progression, the stairs and the actual Gui
   assert.equal(x.trip.net,sum(x.sales.map(o=>o.gold))-sum(x.purchases.map(o=>o.price))+x.trip.room_gold+x.pay);
   assert.ok(x.crossed_30 && x.fights.every(f=>f.level<30));
 });
+
+test('a PULSE halt after a dungeon exit stays on the road and binds the real group', async () => {
+  const set = JSON.parse(readFileSync(new URL('./final.json',import.meta.url)));
+  const { c } = await loadEngine({id:'Faehrte',patches:[{target:'rules.json:fe',set}]});
+  for (const shop of [true,false]) {
+    const x = await delve({cls:'rogue',kit:'aoe',home:'loc.glassmere',companions:0,prelude:1,rest:true,shop,
+      profile_overrides:{tactics:{policy:'tactical',mobile:true}}}, {c,seed:2700631806});
+    assert.equal(x.outcome,'fled');
+    assert.equal(x.exit.to,x.notice.site);
+    assert.equal(x.back.halts.length,1);
+    const halt = x.back.halts[0];
+    assert.equal(halt.at,'realm.caelreth');
+    assert.equal(halt.encounter.group.anchor,'arthropod');
+    assert.ok(halt.match.ok && halt.match.admitted===2);
+    assert.equal(halt.fight.xp,120);
+    assert.equal(x.trip.xp,x.trip.room_xp + halt.fight.xp);
+    assert.ok(x.returned && x.back.at===x.home && !x.paid);
+  }
+});

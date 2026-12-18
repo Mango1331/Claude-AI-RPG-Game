@@ -6,6 +6,8 @@ python3 f2/chains.py V_chain --by route,cls,party,rest,kit,stock,arm --show main
 python3 f2/chains.py V_delve V_deep --by arm,cls,party --show main,flow,money
 python3 f2/chains.py V_delve --by arm,kit,rest,party --axis shop --base 0 --show pairs,tripdiff
 python3 f2/chains.py V_deep --by arm,cls --base product --show pairs,tripdiff
+python3 f2/chains.py V_kits --by cls,party --axis kit --base aoe --show pairs,tripdiff
+python3 f2/chains.py V_kits --by cls,kit --axis shop --base 0 --interact rest
 
 TSV. W complete/paid, D death at any stage, F fled a room, R voluntary retreat,
 P other prelude failure, N missing notice, G gate, U other. --by outcome shows exact terminal statuses.
@@ -22,7 +24,14 @@ H/V chains use parity stock: compare rule arms only. Marginal cells are descript
 Transitions reference→alternative. dW/dF/dD rate changes in points. 95% normal intervals
 cluster repeated observations by seed (combat.py). No interval when variation is absent.
 tripdiff compares trips paired through market, departure and same notice, or payout, as labeled.
-Conditional outcomes describe survivors of each filter. No pooling across series.
+Conditional outcomes describe survivors of each filter.
+V_kits pairs V_delve and V_single under Faehrte by identical seed and inputs except kit.
+evidence: PC and companion room XP and contract shares are totals, as are counts of
+paths with a waived fee, gear, road encounters and deaths. goldNoSale is mean wallet
+change after market expenses excluding sale proceeds, among those reaching market.
+Kit and party can change the prelude. sameMarket requires identical pre_market records.
+--interact: paired change of the --axis effect from 0 to 1 (kit: aoe to single),
+observed on four matching starts, all starts count. W and D differences in points.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -42,10 +51,11 @@ SHOW = {
     'flow':'preDeaths,marketN,offered,departed,reached,entered,ready,cleared,returned,paid,cross30,breaks,lootEvents,pieces',
     'money':'marketN,sales,buys,potionsBought,potionsMissing,gearBought,tripGold,tripXP,tripMin,tripInputs,departed,roadGold,paid,gross,pay,questXP',
     'supply':'departed,startGold,startStock,lStart,entered,drank,drinks,rested,breaks,gearRolls,pieces,cross30',
+    'evidence':'waived,gateDue,roadFights,roadDeaths,roomDeaths,partyDeaths,withGear,pcFightXP,allyFightXP,pcContractXP,allyContractXP,pcContractGold,allyContractGold,goldNoSale',
     'work':'marketN,tripMin,tripInputs,roomGold,roomXP,departed,lStart,paid,paidMin,paidInputs,paidNet,paidXP',
     'pairs':'n,seeds,Wgain,Wloss,Dgain,Dloss,dW,dW95,dD,dD95,dF,dF95,bothW,transitions',
     'change':'dMinutes,dMinutes95,dXP,dXP95,dDrinks,dHP,bothW,dMinWW,dMinWW95,dXPWW,dHPWW',
-    'tripdiff':'bothMarket,dNet,dNet95,dTripXP,dTripXP95,dTripInputs,bothStart,sameNotice,sameLevel,dRoadGold,dRoadGold95,bothW,dPayWW,dQuestXPWW',
+    'tripdiff':'sameMarket,bothMarket,dNet,dNet95,dTripXP,dTripXP95,dTripInputs,bothStart,sameNotice,sameLevel,dRoadGold,dRoadGold95,bothW,dPayWW,dQuestXPWW',
 }
 AXES = {'arm':'arm','kit':'kit','party':'companions','rest':'rest','shop':'shop'}
 def require(ok, text):
@@ -53,6 +63,22 @@ def require(ok, text):
         raise ValueError(text)
 
 def load(path):
+    if path.name=='V_kits':
+        jobs = []
+        identity = None
+        for name,kit in [('V_delve','aoe'),('V_single','single')]:
+            folder = path.with_name(name)
+            group = [r for r in load(folder) if r['arm']=='Faehrte']
+            with gzip.open(folder/'plan.json.gz','rt') as f: plan=json.load(f)
+            cfg = plan['config']
+            settings = (plan['product'],plan['tool'],cfg['seed_base'],cfg['reps'],
+                        next(v for v in cfg['variants'] if v and v['id']=='Faehrte'))
+            if identity is None: identity = settings
+            require(group and settings==identity and all(r['kit']==kit for r in group),'Nonmatching kit archives')
+            jobs.extend(group)
+        pairs = pair(jobs,'kit','aoe',[])
+        require(len(pairs)*2==len(jobs) and len({id(r) for _,r in pairs})==len(pairs),'Incomplete kit pairing')
+        return jobs
     sums = {n:h for h,n in (s.split() for s in (path/'SHA256SUMS').read_text().splitlines())}
     for name in ['plan.json.gz','cases.json.gz','results.jsonl.gz','summary.json.gz','perf.json.gz']:
         with (path/name).open('rb') as f:
@@ -125,6 +151,15 @@ def measure(r,chain):
         sales=sum(o['gold'] for o in r.get('sales',[])),buys=sum(o['price'] for o in r['purchases']),
         potionsBought=purchased('potion'),potionsMissing=r.get('unmet',{}).get('potions',0),gearBought=purchased('gear'),
         roadGold=r['gold']-start['gold'] if start else None,gross=r['gross'],pay=r['pay'],questXP=r['quest_xp'])
+    x.update(waived=bool(r.get('gate',{}).get('waived')),gateDue=bool(r.get('gate',{}).get('due')),
+        market=market,withGear=bool(purchased('gear')),roomDeaths=outcome=='death',
+        roadDeaths=outcome in ('out_death','back_death'),partyDeaths='dead' in r['companion_status'],
+        roadFights=any(h.get('fight') for k in ('outbound','back') for h in r.get(k,{}).get('halts',[])),
+        pcFightXP=sum(f['xp'].get('pc',0) for f in fs),
+        allyFightXP=sum(v for f in fs for k,v in f['xp'].items() if k!='pc'),
+        pcContractXP=r['quest_xp'],allyContractXP=sum(t.get('xp',0) for t in shares),
+        pcContractGold=r['pay'],allyContractGold=sum(t.get('gold',0) for t in shares),
+        goldNoSale=r['trip']['net']-x['sales'] if market else None)
     for k,j in [('tripGold','net'),('tripXP','xp'),('tripMin','minutes'),('tripInputs','inputs'),('roomGold','room_gold'),('roomXP','room_xp')]:
         x[k] = r.get('trip',{}).get(j)
     return x
@@ -182,6 +217,8 @@ def summary(pairs):
         for k in ('gross','pay','questXP'):d[k]=mean(k,paid)
         for k,j in [('paidMin','tripMin'),('paidInputs','tripInputs'),('paidNet','tripGold'),('paidXP','tripXP')]:
             d[k] = mean(j,paid)
+        for k in SHOW['evidence'].split(','):
+            d[k] = mean(k,market) if k=='goldNoSale' else total(k)
         d.update(roadGold=mean('roadGold',departed),lStart=mean('level',departed),
                  startGold=mean('startGold',departed),startStock=mean('startStock',departed),
                  gearRolls=total('gearRolls'),drank=total('drank'))
@@ -203,13 +240,34 @@ def summary(pairs):
         market = [(a,b) for a,b in pairs if a['marketN'] and b['marketN']]
         start = [(a,b) for a,b in market if a['departed'] and b['departed']]
         same = [(a,b) for a,b in start if a['notice']==b['notice']]
-        d.update(bothMarket=len(market),bothStart=len(start),sameNotice=len(same),
+        d.update(sameMarket=sum(a['market']==b['market'] for a,b in market),bothMarket=len(market),bothStart=len(start),sameNotice=len(same),
                  sameLevel=sum(a['level']==b['level'] for a,b in same))
         for k,j in [('dNet','tripGold'),('dTripXP','tripXP'),('dTripInputs','tripInputs')]:diff(k,j,market)
         diff('dRoadGold','roadGold',same)
         diff('dPayWW','pay',ww)
         diff('dQuestXPWW','questXP',ww)
     return d
+
+def interactions(rows,by,where,base,axis,other):
+    require(not rows[0]['chain'] and 'arm' not in (axis,other) and base in ('aoe','0') and axis!=other,
+            'Use two binary Guild factors and base 0 (aoe for kit)')
+    low = 'aoe' if other=='kit' else '0'
+    changes = []
+    for a,b in pair(rows,axis,base,[]):
+        changes.append({**a,'W':100*(int(a['tag']=='W')-int(b['tag']=='W')),
+                       'D':100*(int(a['tag']=='D')-int(b['tag']=='D'))})
+    groups = defaultdict(list)
+    for a,b in pair(changes,other,low,where):
+        groups[tuple(str(a[k]) for k in by)].append((a,b))
+    require(groups,'Empty selection')
+    for key in sorted(groups):
+        rr=groups[key]
+        d=dict(quads=len(rr),seeds=len({a['seed'] for a,_ in rr}))
+        for t in 'WD':
+            d[t+'low']=sum(b[t] for a,b in rr)/len(rr)
+            d[t+'high']=sum(a[t] for a,b in rr)/len(rr)
+            d['dd'+t],d['dd'+t+'95']=delta(rr,lambda x:x[t])
+        yield key,d
 
 def tables(rows,by,where=(),base=None,axis='arm'):
     groups = defaultdict(list)
@@ -228,14 +286,17 @@ if __name__=='__main__':
     p.add_argument('--where',nargs='*',default=[])
     p.add_argument('--axis',default='arm',choices=AXES)
     p.add_argument('--base')
+    p.add_argument('--interact',choices=['kit','party','shop','rest'])
     a=p.parse_args()
     cols=list(dict.fromkeys(v for k in a.show.split(',') for v in SHOW.get(k,k).split(',')))
+    if a.interact: cols='quads seeds Wlow Whigh ddW ddW95 Dlow Dhigh ddD ddD95'.split()
     by=a.by.split(',')
     w=csv.writer(sys.stdout,delimiter='\t',lineterminator='\n')
     w.writerow(['series',*by,*cols])
     for name in a.series:
         rows=load(Path(a.root)/name)
-        for key,d in tables(rows,by,a.where,a.base,a.axis):
+        groups = interactions(rows,by,a.where,a.base,a.axis,a.interact) if a.interact else tables(rows,by,a.where,a.base,a.axis)
+        for key,d in groups:
             missing = set(cols)-d.keys()
             if missing:
                 p.error(f'Unavailable fields {sorted(missing)}. Check the task and --base.')

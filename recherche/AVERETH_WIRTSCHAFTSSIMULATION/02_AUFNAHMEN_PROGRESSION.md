@@ -50,9 +50,40 @@ python3 -I recherche/AVERETH_WIRTSCHAFTSSIMULATION/werkzeuge/report.py /tmp/econ
 
 **Befunde:**
 - Menschen sind **4–10× schneller** als natürliche KI-Tester. KI-Läufe sind deshalb für Tempo und Kaufkraft nur mit Vorsicht brauchbar. Für Mechanik und Buchung taugen sie.
-- **G1 verlangsamt** (L5 nach 35 statt 25,5 Eingaben). Die Ursache ist das neue Questlevel aus der Gebietsgefahr, nicht weniger Belohnung je Quest (§4).
-- **Kein Lauf erreicht E.** Der längste menschliche Lauf endet bei L11 nach 91 Eingaben. Rang E und alles danach sind deshalb nur simuliert ([03](03_SIMULATION_UND_EXPERIMENTE.md)).
+- **Nach G1 langsamer beobachtet** (L5 nach 35 statt 25,5 Eingaben). Das ist **keine Kausalprobe**: 4 KI-Läufe .307k stehen 7 älteren menschlichen Läufen gegenüber. Spieler, Version und Spielweise unterscheiden sich gleichzeitig. Das neue Questlevel aus der Gebietsgefahr ist eine plausible Mitursache, aber nicht isoliert belegt (korrigiert nach WIRT-GPT-08).
+- **Kein maschinell extrahierter Lauf erreicht E.** Der längste extrahierte menschliche Lauf endet bei L11 nach 91 Eingaben. Für E gibt es nur die separat dokumentierte Referenz User31 (§2.1). Rang E und alles danach sind sonst nur simuliert ([03](03_SIMULATION_UND_EXPERIMENTE.md)).
 - Eine lineare Hochrechnung taugt nicht, weil XP je Eingabe mit dem Level steigt. Die kalibrierte Simulation liegt bis Eingabe 66 mit 53 XP je Eingabe zwischen Mensch (72) und .307k (40). Sie erreicht E nach ~110 Eingaben, also nach rund 6 Realstunden bei 3,3 min je Eingabe ([03 E1](03_SIMULATION_UND_EXPERIMENTE.md#e1-kalibrierung)).
+
+### 2.1 Separate historische Referenz: User31 (.289)
+
+Ergänzt nach WIRT-GPT-08. User31 ist ein persönlicher Architekturtest auf .289 (`9bef629d`) mit einem Magier. Die Originalexporte sind auf ausdrücklichen Wunsch **nicht auf Git** und deshalb nicht im maschinell extrahierten Bestand.
+
+Die Zahlen stammen nur aus den dokumentierten Reviews:
+- [Review 01](../../testrun_10b/user-20261214-061727-289/REVIEW.md);
+- [Review 02](../../testrun_10b/user-20261214-061727-289/snapshot_02/REVIEW.md).
+
+Sie werden weder nachträglich ergänzt noch erraten.
+
+| Stand | Eingaben | Level | Gold | Spieltag | Quests | Siege / besiegte Gegner | XP gesamt |
+|---|---|---|---|---|---|---|---|
+| Review 01 | 79 | 11 / F | 565 | Tag 2, 16:00 | 6 | 9 / 11 | 6.295 |
+| Review 02 | 123 | 16 / E | 867 | Tag 5, 08:30 | 7 | 16 / 21 | 12.305 |
+
+**Dokumentierte Ereignisse:**
+- **Klassenentwicklung:** L15 und L16 in einem Zug durch einen außergewöhnlichen Sieg über einen Ghast L19 bei PC L14. Danach echte Klassenentwicklung: *Leybound Savant* (Rare).
+- **Verkäufe und Lohn:** zwei Verkäufe über 92 und 60 Gold, eine Abgabe über 150 Gold und 1.125 XP.
+- **Keine Ausrüstungskäufe dokumentiert.**
+- **Ende:** Tod am E-Boss (L21) in Dungeonebene 2.
+- **Keine Rückkehr ans Brett:** Kein Proven-Aufstieg und kein E-Gildenbrett erprobt.
+- **XP-Faktor:** 1,0.
+
+**Einordnung:**
+- **Nur Plausibilisierung:** Die Referenz liegt im Tempo zwischen dem älteren menschlichen Segment und der Simulation. Die korrigierte Simulation erreicht L11 nach ~93, L15 nach ~125 und L16 nach ~131 Eingaben.
+- **Kein Kaufverhalten belegt:** Das Gold am E-Eintritt liegt in der simulierten Bandbreite eines Nicht-Käufers. Es belegt aber kein Kaufverhalten.
+- **Ausdrücklich nicht:**
+  - keine .311-Kalibrierung, weil .289 noch alte Questregeln vor G1 hat;
+  - kein zusätzlicher Lauf in den Segmenten oben;
+  - keine Hochrechnung auf andere Klassen.
 
 ## 3. Gold: Einnahmen und Ausgaben je 100 Eingaben
 
@@ -149,7 +180,8 @@ Die Simulation trifft diese Ziele innerhalb der Bandbreite ([03 E1](03_SIMULATIO
 
 ## 8. Grenzen
 
-- **Wenige menschliche Läufe:** 7 Läufe, 341 Eingaben, alle vor G1 und alle unter L12.
-- **Keine Daten für E und höher**, keine für .309-Effekte, keine für Kaufentscheidungen über 80 Gold.
+- **Wenige menschliche Läufe:** 7 extrahierte Läufe, 341 Eingaben, alle vor G1 und alle unter L12. Dazu User31 als separat dokumentierte Referenz bis L16/E (§2.1), ohne Rohdaten.
+- **Keine extrahierten Daten für E und höher**, keine für .309-Effekte, keine für Kaufentscheidungen über 80 Gold.
+- **Versionsvergleiche** zwischen Segmenten sind Beobachtungen, keine Kausalproben.
 - KI-Spieler verhalten sich anders als Menschen: langsamer, wenig Kampf, keine Sparziele.
 - Die menschlichen Läufe sind überwiegend Magier.

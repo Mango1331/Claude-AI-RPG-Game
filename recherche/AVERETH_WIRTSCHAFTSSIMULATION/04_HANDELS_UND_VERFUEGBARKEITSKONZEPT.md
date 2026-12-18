@@ -1,6 +1,11 @@
 # 04 · Handels- und Verfügbarkeitskonzept
 
-**Status:** Empfehlung zur GPT-Gegenprüfung und Nutzerentscheidung. Nichts davon ist umgesetzt oder beschlossen. Preise und Takte sind Kandidaten aus der Simulation ([03](03_SIMULATION_UND_EXPERIMENTE.md)), keine Festlegung.
+**Status (18.12.2026):** Die Richtungen U1–U13 sind nach dem GPT-Gegenreview übernommen ([05 §8](05_FACHPLAN.md#8-nutzerentscheidungen), [06](06_STELLUNGNAHME_GPT_REVIEW.md)). Nichts davon ist im Produkt umgesetzt. Preise, Takte und Anteile sind Kandidaten, keine Festlegung. Simulationszahlen stammen, wo nicht anders vermerkt, vom Prototyp vor der Korrektur. Korrigierte Werte aus der kleinen Teilmenge stehen dabei ([Gegenproben](daten/checks/CHECKS.md)).
+
+**Leitlinie: einfach und innerhalb der bestehenden Handelsarchitektur.**
+- Jede Erweiterung ist ein Angebot im bestehenden Angebotsbuch, mit Engine-Preis und Engine-Buchung (§13).
+- Jedes Angebot hat eine stabile Identität: Kampagne, Ort oder Händler, Periode.
+- Klasse und Rang des Spielers bestimmen, was er nutzen und kaufen darf. Den Bestand erzeugen sie nicht.
 
 [← Übersicht](README.md) · [01 Bestand](01_BESTAND_UND_BEFUNDE.md) · [03 Simulation](03_SIMULATION_UND_EXPERIMENTE.md) · [05 Fachplan](05_FACHPLAN.md)
 
@@ -34,7 +39,11 @@
 | **Regionalbörse** | je Reich eine Stadt mit passendem Dienstprofil (§3) | Spezialgrundarten der Region | überragend, außergewöhnlich (eigener Rang, §7) | wöchentlich | Effektwahl aus dem Regionalpool; Regionalfaktor < 1 |
 
 **Kernpunkte:**
-- **Alle Grundarten ab der Kleinstadt.** Das schließt die Sortimentslücke für Magier und Schurken (B3). In der Simulation fast verdoppelt das das LE am F-Ende (1,00 → 1,83) und zieht den ersten Kauf von L9 auf L7 vor ([03 E2](03_SIMULATION_UND_EXPERIMENTE.md#e2-strategien-und-sortimentsvarianten)).
+- **Alle Standard-Grundarten ab der Kleinstadt (U6).** Das schließt die Sortimentslücke für Magier und Schurken (B3).
+  - Erster Lauf: LE am F-Ende 1,00 → 1,83, erster Kauf L9 → L7 ([03 E2](03_SIMULATION_UND_EXPERIMENTE.md#e2-strategien-und-sortimentsvarianten)).
+  - Korrigierte Teilmenge: 1,42 → 1,61, erster Kauf L8 → L7. Die Richtung hält, der Abstand ist kleiner.
+- **Das Grundsortiment bleibt in größeren Städten.** Stadt und Hauptstadt haben dauerhaft alles, was die Kleinstadt hat. Die wöchentliche Auswahl betrifft nur die zusätzlichen, höheren Qualitäten.
+- **Sichtbarkeit:** sichtbare Standardläden in jeder Stadt und eine Warenübersicht in Atlas und HUD (mit dem Marktaushang, §12 H).
 - **Qualität wächst mit der Ortsgröße.** Roh und gewöhnlich sind überall, fein ab Kleinstadt, überragend ab Stadt, außergewöhnlich nur in Hauptstadt, Regionalbörse, Auftrag, Auktion oder als Fund. So entspricht es der Diskussionsvorlage (häufig / selektiv / seltener), ohne feste Wahrscheinlichkeiten.
 - **Die bestehenden Spezialisten bleiben** und werden zur Stadtstufe. Ihr Tagesschlüssel bleibt die Rotationsmechanik; nur die Auswahl der Grundarten und Qualitäten kommt aus der Ortsstufe.
 
@@ -58,23 +67,28 @@ Die Regionen leiten sich aus den Atlasdiensten ab ([01 §4](01_BESTAND_UND_BEFUN
 - **Wirkung in der Simulation:**
   - Eine Reise zur Börse bringt ~1 LE mehr als der beste lokale Kauf zum selben Budget.
   - Sie kostet ~3,8 Level Reisezeit.
-  - Sparer erreichen am E-Ende LE 3,35 statt 2,18 ([03 E4](03_SIMULATION_UND_EXPERIMENTE.md#e4-reisen-aufträge-auktionen)).
-- **Nebenwirkung:** Jede Klasse hat eine „Heimatregion“. Das gibt Reisezielen Identität, zwingt aber niemanden. Ware bis überragend bleibt in jeder Stadt erreichbar.
+  - Sparer erreichen am E-Ende LE 3,35 statt 2,18 ([03 E4](03_SIMULATION_UND_EXPERIMENTE.md#e4-reisen-aufträge-auktionen)). Korrigiert: 4,25. Dort wählt der Spieler unter allen Börsen, die nächste liegt im Heimatreich der Kampagne.
+- **An Orte gebunden, keine Heimatregion je Klasse (U7, WIRT-GPT-05):**
+  - Die Spezialware gehört zur Börse eines Reichs. Jede Klasse kann jede Börse nutzen.
+  - Welche Börse naheliegt, hängt vom Ort des Spielers ab, nicht von der Klasse.
+  - Ware bis überragend bleibt in jeder Stadt erreichbar.
 
 ## 4. Auftragsarbeit bei Handwerkern
 
-Grundlage sind ENT-153, ENT-181 und ENT-497. Die Auftragsarbeit ist der **wichtigste neue Kaufweg**: In der Simulation ist sie die stärkste freiwillige Senke und der stärkste Fortschritt. 71 % des E-Einkommens fließen in Ausrüstung, das LE am E-Ende ist 4,21 ([03 E2](03_SIMULATION_UND_EXPERIMENTE.md#e2-strategien-und-sortimentsvarianten)).
+Grundlage sind ENT-153, ENT-181 und ENT-497. Die Auftragsarbeit ist der **wichtigste neue Kaufweg**: In der Simulation ist sie der stärkste freiwillige Kaufweg und der stärkste Fortschritt.
+- Erster Lauf: 71 % des E-Einkommens fließen in Ausrüstung, LE am E-Ende 4,21 ([03 E2](03_SIMULATION_UND_EXPERIMENTE.md#e2-strategien-und-sortimentsvarianten)).
+- Korrigiert, mit sicherer Restzahlung: 73 % und LE 4,15.
 
 | Element | Empfehlung |
 |---|---|
-| Ort | Stadt und Hauptstadt, bei Spezialisten der Grundart |
+| Ort | vor allem größere Städte (Stadt, Hauptstadt), bei Spezialisten der Grundart (U9) |
 | Wahl | Grundart, Qualität bis außergewöhnlich (Stadt: bis überragend), **ein Effekt aus dem Pool der Grundart**, nur in Hauptstadt und Regionalbörse |
 | Preis | `priceOf` der fertigen Ware × (1 + Auftragsaufschlag); Kandidat 15–35 % je Qualität |
 | Material | Trophäen und Materialien werden angerechnet, Kandidat bis 30 % (W6). Das gibt der Beute einen Zweck: Verkauf bringt heute nur 2–7 % der Einnahmen. |
-| Anzahlung | 50 % bei Annahme, Rest bei Abholung. Setzt HANDEL-15 (Anzahlungen, zurückgestellt) um. |
+| Anzahlung | nur so hoch wie nötig (Labor-Kandidat 50 %), Rest bei Abholung. Setzt HANDEL-15 (Anzahlungen, zurückgestellt) um. Der offene Rest ist für andere Käufe reserviert. |
 | Zustände | Angebot → angenommen (Material und Anzahlung gebucht) → in Arbeit → fertig → übergeben; belegter Ausfall nach ENT-181 |
-| Lieferzeit | **0,5–2 Spieltage** (Tempotakt). Kalendertakt 3–8 Tage ist im heutigen Tempo kaum nutzbar (B7): Dann gab es in der Simulation einen Auftrag je Lauf. |
-| Abholung | Liegt ein fertiges Stück bereit, zeigt es sich im HUD. Abholen ist ein gewöhnlicher Kauf des Rests. Kein Verfall. |
+| Lieferzeit | **0,5–2 Spieltage als Kandidat** (Tempotakt). Kalendertakt 3–8 Tage ist im heutigen Tempo kaum nutzbar (B7): Dann gab es in der Simulation einen Auftrag je Lauf. Endgültige Dauer gemeinsam mit Reise und Tempo (W8). |
+| Abholung | Liegt ein fertiges Stück bereit, zeigt es sich im HUD. Abholen ist ein eigener Schritt: Die Restzahlung wird nur mit genug Gold gebucht, die Übergabe erst danach. Fehlt Gold, wartet das Stück beim Meister (Kandidat: kein Verfall). Kein Negativsaldo, keine Gratis-Ausrüstung ([05 §3.5](05_FACHPLAN.md#35-buchungsregeln-für-kaufwege)). |
 | Rang | eigener Rang (Rangschloss §7) |
 
 **Abgrenzung:** keine Hintergrund-Handwerkssimulation (ENT-181). Der Lieferstand folgt aus Annahmezeit und vereinbarter Dauer. Das spätere eigene Handwerk (ENT-497) bleibt ein eigener Auftrag.
@@ -103,13 +117,12 @@ Ein Dorf mit Handwerkstradition (WELT-25: Jäger-, Bergbau-, Weberdorf) führt *
 - **Fahrplan:** feste Routenknoten nach ENT-183, darunter Zeltlager und Ränder. Die Ankunft ist eine Funktion des Spieltags; tatsächliches Weltgeschehen hat Vorrang.
 - **Waren:**
   - 3–5 Effektstücke aus der Herkunftsregion, überragend oder außergewöhnlich;
-  - eigener Rang und einer darüber, nach Rangschloss;
+  - Rangspanne des **Händlers und seiner Route**, nicht des Spielers. Ob ein Spieler ein Stück des nächsten Rangs kaufen darf, regelt das Rangschloss als Zugang (§7);
   - Kandidat Preisfaktor 1,1.
-- **Takt:** So viele Händler und Routen, dass eine Stadt im Mittel **alle 3–4 Spieltage** einen Halt hat. Ein einzelner Händler mit 14-Tage-Runde erreicht im heutigen Tempo kaum einen Spieler.
+- **Takt (U11):** **Wenige** nachvollziehbare Routen und Halte. Die echte Weltlage hat Vorrang. Ein Halt alle 3–4 Spieltage je Stadt ist ein Kandidat. Ein einzelner Händler mit 14-Tage-Runde erreicht im heutigen Tempo kaum einen Spieler.
 - **Wirkung in der Simulation:**
-  - Ein Sofortkäufer mit Reisehändler erreicht am E-Ende LE 3,16 statt 2,18.
-  - Er gibt 44 % seines E-Einkommens für Ausrüstung aus.
-  - Er reist dafür nicht.
+  - Erster Lauf: Ein Sofortkäufer mit Reisehändler erreicht am E-Ende LE 3,16 statt 2,18, mit 44 % seines E-Einkommens für Ausrüstung, ohne Reise.
+  - Korrigiert: Die Lose sind nicht mehr auf den PC zugeschnitten. LE 2,87 statt 2,61, 30 % des E-Einkommens.
 
 ## 6. Auktionen
 
@@ -121,9 +134,9 @@ Ein Dorf mit Handwerkstradition (WELT-25: Jäger-, Bergbau-, Weberdorf) führt *
 | Mitbieter | 2–6 NPC-Bieter je Los mit **festen Obergrenzen**, gezogen aus Seed und Los. Es gibt keine NPC-Konten, kein Weiterverkauf, keine Marktsimulation. |
 | Ablauf | Gebot in Stufen (Kandidat 5 %). Die Engine bucht Zuschlag, Zahlung und Übergabe als gewöhnliches Angebot mit Zustimmung. Kein Modellaufruf. |
 | Nachvollzug | Gebote und Obergrenzen nach dem Zuschlag im Protokoll sichtbar (nachvollziehbare Gebote laut Diskussion) |
-| Wirkung | Tempotakt: Siegquote 62 %, LE am E-Ende 3,47. Ein einzelner Wochentermin: Siegquote 3 % (B7). |
+| Wirkung | Tempotakt: Siegquote 62 %, LE am E-Ende 3,47. Korrigiert, mit Losrängen des Auktionsorts statt des PC: Siegquote 62 %, LE 2,91. Ein einzelner Wochentermin: Siegquote 3 % (B7). |
 
-**Konflikt prüfen:** ENT-23 verwirft „NPC-Börsen“ und „Marktsimulation“. Das Konzept hat keine NPC-Ökonomie, nur feste Obergrenzen je Los. Ob das mit ENT-23 vereinbar ist, entscheidet der Nutzer (U10).
+**Entscheidung U10:** optional und getrennt. Es gibt Wochenauktionen geeigneter Hauptstädte an versetzten Terminen, mit transparentem Katalog und festen simulierten Obergrenzen. Es gibt keine NPC-Börse und keine Marktsimulation (ENT-23). Nicht jeder F-Spieler muss eine Auktion erleben. Takt und Reiseaufwand werden gemeinsam bewertet, eine künstliche Verkürzung ist keine Pflicht.
 
 **Hinweis D-Inversion:** Auktionslose des nächsten Rangs (D) wirken heute besonders billig, weil D-Ware unter E-Preisen liegt. Auktionen mit Rang +1 erst nach der D-Tabelle (PROG-13).
 
@@ -137,7 +150,13 @@ Heute gibt es keines: Ein F-Charakter kann das E-Meisterstück kaufen. Optionen:
 | **b · eigener Rang** | Regal-, Rotations- und Auftragsware bis zum eigenen Gildenrang | Reise und Sparen innerhalb des Rangs gewinnen an Wert. Kein Überspringen über Gold. |
 | c · +1 nur über besondere Wege | wie b; dazu Meisterstück, Reisehändler und Auktion auch Rang +1 | Seltene Vorgriffe bleiben möglich und besonders. |
 
-**Empfehlung: b für das Grundsortiment, c für die Sonderwege.** Das **Anlegen** bleibt frei. Funde, Beute und Geschenke jeden Rangs sind tragbar; das Schloss betrifft nur den Händlerverkauf. Glaubwürdig ist das als Gildenausweis: Händler verkaufen Ware höheren Rangs nur gegen Nachweis.
+**Entscheidung U8: b für das Grundsortiment, c für die Sonderwege.**
+- **Anlegen bleibt frei:** Funde, Beute und Geschenke jeden Rangs sind tragbar.
+- **Zugangsregel:** Das Schloss betrifft nur den Händlerverkauf. Glaubwürdig ist das als Gildenausweis: Händler verkaufen Ware höheren Rangs nur gegen Nachweis.
+- **Bestand unabhängig vom Spieler (WIRT-GPT-05):**
+  - Das Schloss ist eine Zugangsregel auf den vorhandenen Bestand. Es erzeugt keinen Bestand.
+  - Der Weltmarkt wird nicht nach dem Rang des Spielers erzeugt. Beim Rangaufstieg wird nichts neu gewürfelt.
+  - Ein Stück des nächsten Rangs liegt sichtbar im Laden und wird mit dem Aufstieg kaufbar.
 
 ## 8. Preis für besondere Effekte
 
@@ -163,7 +182,10 @@ Heute gibt es keines: Ein F-Charakter kann das E-Meisterstück kaufen. Optionen:
 | mittel | breath, rampart, scholar, stillwater | ~35 (29–47) | ~120 (95–150) | ~7 (5–8) | ~16 (13–35) |
 | situativ | anchor, backlight, breach, ember, ambush, last light | ~15 (9–21) | ~30 (18–42) | ~3 (1–4) | ~14 (5–17) |
 
-**Zusätzlich:** Die **wirkungslosen Kombinationen** *balance* auf Kriegswaffe und *last light* auf schwerer Rüstung aus dem Pool streichen (U12). Endgültige Werte erst mit den Auslöseraten aus dem Tactical Lab (U3).
+**Zusätzlich:**
+- **Zwei Prüffälle, nicht streichen:** *Counterweight* (`balance_v1`) auf Kriegswaffe und *Last Light* auf schwerer Rüstung zeigen im LE-Modell keinen Nutzen. LE ist ein vereinfachtes Rotationsmodell (WIRT-GPT-06). Deshalb kein Streichen auf Modellbasis (U12). Erst mit Engine und Tactical Lab prüfen. Nachweislich nutzlose Kombinationen werden dann entfernt oder sinnvoll korrigiert, ohne künftige Builds auszuschließen.
+- **Kandidatenwerte:** Die Werte oben stammen aus dem LE-Proxy und sind nur Größenordnungen. Endgültige Werte erst mit den Auslöseraten aus dem Tactical Lab (U3).
+- **Kein Gleichpreis als Ziel:** Gleiches Gold je LE für jede Preisreihe ist ausdrücklich kein Ziel.
 
 ## 9. Unikate und benannte Stücke
 
@@ -184,7 +206,10 @@ Heute gibt es keines: Ein F-Charakter kann das E-Meisterstück kaufen. Optionen:
 | Auktion | je Los 1 | je Auktionstag |
 | Auftrag | auf Bestellung | – |
 
-Gekauft bleibt gekauft, bis die Periode wechselt. Das ist die heutige Regel für den Tagesschlüssel. Es gibt kein Lager, das sich leert oder auffüllt (ENT-23).
+**Identität und Kauf:**
+- Jeder Bestand hat einen festen Schlüssel aus Kampagne, Ort oder Händler, Periode und Los.
+- Gekauft bleibt gekauft, bis die Periode wechselt. Ein Einzelstück bleibt für immer verkauft. Das ist die heutige Regel für den Tagesschlüssel.
+- Es gibt kein Lager, das sich leert oder auffüllt (ENT-23).
 
 ## 11. Was bewusst nicht überall erhältlich ist
 
@@ -193,7 +218,7 @@ Gekauft bleibt gekauft, bis die Periode wechselt. Das ist die heutige Regel für
 | Außergewöhnliche Qualität | Hauptstadt, Regionalbörse, Auftrag, Auktion, Fund | Spitzenware braucht einen Weg; sonst kein Reise- und Sparziel |
 | Effektwahl | Auftrag (Hauptstadt), Regionalbörse | Wahl ist der eigentliche Luxus |
 | Ware des nächsten Rangs | Meister, Reisehändler, Auktion (Rangschloss c) | Vorgriff bleibt selten |
-| Regionale Spezialware außergewöhnlich | Heimatregion; sonst Auftrag, Auktion, Reisehändler | Identität der Reiche |
+| Regionale Spezialware außergewöhnlich | Regionalbörse des Reichs; sonst Auftrag, Auktion, Reisehändler | Identität der Reiche, keine Klassenheimat |
 | Skill-Steine | Caelreth (Börse), Hauptstädte, Auktion | heute schon an die Skill-Stone-Börse geknüpft |
 | Unikate | nur Herkunft | ENT-240 |
 | Hochwertige Tränke | Alchemistenregion billiger, Hauptstadt normal | Ashen Scale als Ziel für Verbrauchsgüter |
@@ -215,7 +240,7 @@ Gekauft bleibt gekauft, bis die Periode wechselt. Das ist die heutige Regel für
 | **I** Materialanrechnung | Trophäen senken den Auftragspreis | Beute bekommt Zweck | Beutewert | mit W4 |
 | **J** Sammleraufträge | NPC sucht bestimmte Trophäe, zahlt über Ankauf | Beuteziel, Reiseanlass | Goldquelle statt Senke | später, mit Questfamilien |
 | **K** Markttage und Feste | Sonderstände, Reisehändler, Wettbewerbe an Festtagen (ENT-64) | Lebendigkeit | Kalender | mit W6/W7 |
-| **L** Rangaufstieg mit Gildengutschein | Die Gilde gibt beim Rangaufstieg einen Gutschein für ein Stück des neuen Rangs | garantierter Ausrüstungsschritt | neue Goldquelle, verringert Kaufanreiz | nur wenn U1 „weniger Überschuss“ verworfen wird |
+| **L** Rangaufstieg mit Gildengutschein | Die Gilde gibt beim Rangaufstieg einen Gutschein für ein Stück des neuen Rangs | garantierter Ausrüstungsschritt | neue Goldquelle, verringert Kaufanreiz | nicht vorgesehen (U1 b: freiwillige Käufe, keine zusätzliche Goldquelle nötig) |
 | **M** Effekt neu würfeln (Verzauberer) | Gold gegen neuen Zufallseffekt | Senke | **Lootbox-Nähe (ENT-22 verwirft Lootbox-Mechanik)**; ENT-497 Handwerk offen | als Wurf verwerfen; als **Wahl** im Auftrag enthalten |
 | **N** Schwarzmarkt / Hehler | Ware ohne Herkunft, Ankauf von Bedenklichem | Grauzone, Rollenspiel | braucht Legalität, Ruf, Fraktionen; nicht F/E | später (D+, mit Welt und Fraktionen) |
 | **O** Pfandleihe, Kredit, Bank, Tausch | | | **ENT-23 verworfen** | nein |
@@ -228,16 +253,28 @@ Gekauft bleibt gekauft, bis die Periode wechselt. Das ist die heutige Regel für
 | Ortsstufen | Spezialistenlager, Tagesschlüssel, `gearOfferProfile`, `priceOf` | Sortimentstabelle je Stufe und Grundart (Daten); Stufe der Siedlung aus dem Atlas |
 | Regionalbörse | Regionalfaktor in `priceOf` (heute neutral), Atlasdienste | Regionsprofil (Daten); Effektwahl als Angebotszeile |
 | Fundstück, Meisterstück | Einzelstück mit Bestand 1 (vorhanden) | Wochenwurf (Funktion), Herkunftstext als Datenfeld |
-| Auftrag | Angebotsbuch, Zustimmung, `mintGear` | Auftragszustand (ENT-181), Anzahlung (HANDEL-15), Lieferzeit |
+| Auftrag | Angebotsbuch, Zustimmung, `mintGear` | Auftragszustand (ENT-181), Anzahlung (HANDEL-15), Lieferzeit, Abholung mit gedeckter Restzahlung als eigener Schritt |
 | Reisehändler | Angebot an Person und Ort | Fahrplanfunktion (ENT-183) |
 | Auktion | Angebot, Zustimmung | Katalogfunktion, Gebotsablauf, Obergrenzen je Los |
 | Effektpreis | Effektaufschlag in `priceOf` (vorhanden, 0) | Stärkeklasse je Effekt und Faktortabelle (Daten) |
-| Rangschloss | Gildenrang im Zustand | Filter bei der Angebotserzeugung |
+| Rangschloss | Gildenrang im Zustand | Zugangsprüfung beim Kauf; der Bestand bleibt unabhängig vom Spieler |
 | Marktaushang | Board im HUD (HANDEL-02) | Liste bekannter Angebote |
 
 Alles bleibt **Daten plus Erzeugungsfunktion**. Kauf, Preis, Besitz und Buchung laufen über die vorhandenen Wege.
 
+Erzeugungsfunktionen sind deterministisch aus (Kampagne, Ort oder Händler, Periode). Sie kennen den Spieler nicht. Ein späteres eigenes Handwerk (ENT-497) bleibt ein eigener Auftrag und ist kein Teil der Auftragsanfertigung.
+
 ## 14. Erwartete Wirkung (Simulation, vorläufig)
+
+> Die Tabelle stammt vom ersten Lauf. Die korrigierte Teilmenge mit 20 Seeds, Median über 3 Klassen bestätigt die Richtung:
+>
+> | Kennzahl | Ist (V0, Sofortkäufer) | V4 Auftraggeber |
+> |---|---|---|
+> | Gold am F-Ende | 306 | 302 |
+> | Ausrüstungsanteil am E-Einkommen | 29 % | 73 % |
+> | LE am E-Ende | 2,61 | 4,15 |
+>
+> V6 wurde nicht neu gerechnet ([06](06_STELLUNGNAHME_GPT_REVIEW.md)).
 
 | | Ist (V0, Sofortkäufer) | Konzept ohne Auktion (V4 Auftraggeber) | Konzept vollständig (V6, Tempotakt) |
 |---|---|---|---|

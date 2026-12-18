@@ -1,58 +1,60 @@
 # 05 · Fachplan: Wirtschaftssimulation, Progression und Handelsvielfalt
 
-**18.12.2026 · Basis A0 .311 `5beeb9e7` · zur GPT-Gegenprüfung und Nutzerentscheidung · keine Implementierungsfreigabe**
+**18.12.2026 · korrigiert nach dem GPT-Gegenreview ([Stellungnahme](06_STELLUNGNAHME_GPT_REVIEW.md)) · Basis A0 .311 `5beeb9e7` · U1–U13 übernommen · keine Implementierungsfreigabe**
 
-[← Übersicht](README.md) · [01 Bestand](01_BESTAND_UND_BEFUNDE.md) · [02 Aufnahmen](02_AUFNAHMEN_PROGRESSION.md) · [03 Simulation](03_SIMULATION_UND_EXPERIMENTE.md) · [04 Handelskonzept](04_HANDELS_UND_VERFUEGBARKEITSKONZEPT.md)
+[← Übersicht](README.md) · [01 Bestand](01_BESTAND_UND_BEFUNDE.md) · [02 Aufnahmen](02_AUFNAHMEN_PROGRESSION.md) · [03 Simulation](03_SIMULATION_UND_EXPERIMENTE.md) · [04 Handelskonzept](04_HANDELS_UND_VERFUEGBARKEITSKONZEPT.md) · [06 Stellungnahme](06_STELLUNGNAHME_GPT_REVIEW.md)
 
 ## 1. Ziel und Abgrenzung
 
-**Ziel:** Eine langfristig interessante, ausgewogene und erweiterbare Wirtschaft. Dafür braucht es zwei Dinge:
-1. ein **Wirtschaftslabor**, das für jeden Rang beantwortet, wann sich ein Spieler welche Ausrüstung leisten kann, welche Käufe sinnvoll sind und wie sich Gold, Kampfkraft und Tempo über die Zeit entwickeln;
-2. ein **Handels- und Verfügbarkeitskonzept**, das gute Ware an Orte, Regionen und Gelegenheiten bindet und Gold in freiwillige, sinnvolle Käufe lenkt.
+**Ziel:** eine langfristig interessante, ausgewogene und erweiterbare Wirtschaft. Dafür braucht es zwei Dinge:
+1. Ein **Wirtschaftslabor**. Es beantwortet für jeden Rang:
+   - wann sich ein Spieler welche Ausrüstung leisten kann;
+   - welche Käufe sinnvoll sind;
+   - wie sich Gold, Kampfkraft und Tempo über die Zeit entwickeln.
+2. Ein **Handels- und Verfügbarkeitskonzept**. Es bindet gute Ware an Orte und Gelegenheiten und bietet freiwillige, attraktive Käufe an.
 
 **Abgrenzung:**
-- Die überarbeitete Handelsarchitektur bleibt. Alles Neue sind Angebote im bestehenden Angebotsbuch ([04 §13](04_HANDELS_UND_VERFUEGBARKEITSKONZEPT.md#13-einbettung-in-die-bestehende-handelsarchitektur)).
-- Keine Volkswirtschaft, keine NPC-Ökonomie, keine zweite Handelsengine (ENT-23). Simuliert wird der Abenteurer.
-- Keine neuen Zwangsbedürfnisse, kein Verschleiß, keine Reparatur.
-- **Keine endgültige F/E-Kalibrierung** vor gemeinsamer Betrachtung von Kampf, Wirtschaft, Ausrüstung und Progression (beschlossen). Zahlen in diesem Plan sind Kandidaten.
-- Die Kampfseite gehört dem [Tactical Simulation & Balance Lab](../AVERETH_TACTICAL_SIMULATION_BALANCE_LAB/05_FACHPLAN.md). Dieses Labor übernimmt dessen Ergebnisse über eine Schnittstelle (§3).
+- **Bestehende Architektur:** Die überarbeitete Handelsarchitektur bleibt. Alles Neue sind Angebote im bestehenden Angebotsbuch mit Engine-Preis und Engine-Buchung ([04 §13](04_HANDELS_UND_VERFUEGBARKEITSKONZEPT.md#13-einbettung-in-die-bestehende-handelsarchitektur)).
+- **Kein Ausbau des Systems:** keine Volkswirtschaft, keine NPC-Ökonomie, keine zweite Handels- oder Questengine (ENT-23). Simuliert wird der Abenteurer.
+- **Kein Zwang (U1):** keine Zwangssenken, keine Vermögensskalierung, kein Verschleiß, keine Reparatur. Ein Überschuss ohne Käufe ist akzeptabel.
+- **Keine endgültigen Zahlen:** Die F/E-Kalibrierung erfolgt erst gemeinsam mit Kampf, Ausrüstung und Progression. Alle Zahlen in diesem Plan sind Kandidaten.
+- **Kampf gehört dem Tactical Lab:** Die Kampfseite liegt beim [Tactical Simulation & Balance Lab](../AVERETH_TACTICAL_SIMULATION_BALANCE_LAB/05_FACHPLAN.md). Dieses Labor übernimmt dessen gebuchte Werte über eine Schnittstelle (§3).
 
-**Parallele Forschung (Stand main `cd079601`):**
+**Parallele Forschung (Stand main `54de65a6`):**
 
 | Strang | Stand | Bezug zu diesem Plan |
 |---|---|---|
-| [Tactical Lab](../AVERETH_TACTICAL_SIMULATION_BALANCE_LAB/README.md#gpt-gegenreview--18122026) | GPT-Gegenreview; D1–D9 übernommen. D2: Labor dauerhaft unter `avereth-engine/tools/sim`. D9: gemeinsame Seed-, Runner-, Varianten-, Intervall- und Ergebnisinfrastruktur, keine gegenseitige Blockade. | Kampfschnittstelle (§3); TSL-GPT-05 verlangt echte Engine-XP, Beute und Verbrauch statt Proxys; Ort des Labors (U13) |
-| [Reisesimulation](../AVERETH_REISESIMULATION/README.md) | Bericht, [Fachplan](../AVERETH_REISESIMULATION/01_FACHPLAN.md) und GPT-Gegenreview; Labor unter `avereth-engine/tools/sim/travel` | Reisezeit und Fahrpreise kommen von dort (§2, A2); Fristen gegen Kaufkraft |
-| [Klassen- und Fähigkeitsforschung](../AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/01_BESTAND.md) | Bestandsprüfung und Lernwege auf .311 | Lernquellen (Meister, Handbücher, Schulen) und Klassenentwicklung gehen als Daten in Ausgaben und Kampfkraftmodell ein |
+| [Tactical Lab](../AVERETH_TACTICAL_SIMULATION_BALANCE_LAB/05_FACHPLAN.md) | Fachplan nach GPT-Review korrigiert. Etappen E1 Simulator, E2 Baseline F/E, E3 gezielte Fragen. Der Export an die Wirtschaft ist an WIRT-GPT-01/02/07 angepasst. Gemeinsame Profilnamen sind festgelegt. | Kampfschnittstelle §3.1; die erste Datei `avereth-econ-combat-v1` kommt mit E2; `gear_value` und Effektbedingungen mit E3 |
+| [Reisesimulation](../AVERETH_REISESIMULATION/01_FACHPLAN.md) | Fachplan abgeschlossen; Labor unter `avereth-engine/tools/sim/travel` | Reisezeit, Fahrpreis und Fristen (§3.4) |
+| [Klassen- und Fähigkeitsforschung](../AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/08_FACHPLAN.md) | abgeschlossen nach FAEH-GPT-01 bis 06; lesender Adapter auf das gemeinsame Fundament. Counterweight und Last Light bleiben bis zur Messung am echten Build erhalten. | Lernquellen als freiwillige Ausgaben; Liquidität und Zeitfenster für Lernwege (§3.4); deckt U12; Übergabe in W8 |
 
-Aus der jüngsten Nutzer-GPT-Diskussion (im Tactical-Review festgehalten) gilt auch hier:
-- F soll relativ schnell durchlaufen werden; E wird zunächst anhand von Ist-Daten bewertet; D/C sollen später besonders interessante Phasen werden.
-- Primär kalibriert wird Solospiel mit 1–2 Gefährten. Die Gruppenstrategie des Labors entspricht zwei Gefährten mit einem Drittel Anteil.
-- Regeneration wird nicht als volles Auffüllen je Kampf modelliert. Folgebegegnungen, Rast und Reise kommen über die Schnittstellen.
+**Leitlinien aus der Nutzer-GPT-Diskussion:**
+- **F zügig, E beobachten:** F soll zügig durchlaufen werden. E wird an Ist-Daten bewertet. D und C sollen später besonders interessante Phasen werden (U2).
+- **Kalibrierfälle:** Primär kalibriert werden Solospiel, 1 und 2 Gefährten. Größere Gruppen bleiben offen.
+- **Keine volle Regeneration:** Regeneration wird nicht als volles Auffüllen je Kampf modelliert. Folgebegegnungen, Rast und Reise kommen über die Schnittstellen.
 
 ## 2. Zielarchitektur des Wirtschaftslabors
 
 ```
-A4  Berichte          RESULTS.md · JSON-Zusammenfassungen · später gemeinsamer HTML-Bericht (Tactical S6)
-A3  Experimente       E1–E7 · gemeinsamer Runner: Seeds, gepaarte Vergleiche, Intervalle (Tactical S4, D9)
-A2  Fachmodelle       Abenteurer · Markt · Effektbewertung · Kampfkraft/LE · Kampfschnittstelle
-A1  Szenariodaten     Kampf (avereth-econ-combat-v1) · Markt (avereth-econ-market-v1) · Strategien · Rangkurven-Kandidaten
+A4  Berichte          Markdown/JSON · später gemeinsamer HTML-Bericht
+A3  Experimente       E1–E7 · Gegenproben · gemeinsamer Runner: Seeds, gepaarte Vergleiche, Intervalle (Tactical D9)
+A2  Fachmodelle       Abenteurer · Markt · Auftragsbrett · Effektbewertung · Kampfkraft/LE · Kampfschnittstelle
+A1  Szenariodaten     Kampf (avereth-econ-combat-v1) · Markt (avereth-econ-market-v1) · Questfamilien · Strategien · Rangkurven-Kandidaten
 A0  Produktadapter    einziger Engine-Zugriff: priceOf, contractReward, XP, Ränge, Ausrüstung, Effekte, Beute
 ```
 
-| Schicht | Regel | Heute (Prototyp) | Ausbau |
+| Schicht | Regel | Prototyp `3bb2f4cf` | Ausbau in W1 |
 |---|---|---|---|
-| **A0 Produktadapter** | Werte kommen **nur** aus Produktfunktionen und Content. Das Labor rechnet keine Preise selbst. | `sim/product.mjs`, Engine wählbar mit `AVERETH_ENGINE` | Content-Varianten im Speicher über `loadContentPack(readJson)`, wie im Tactical Lab (S4): Preise, D-Tabelle und Rangkurven ohne Produktänderung durchspielen. Adapter-Test gegen die Engine-Funktionen. |
-| **A1 Szenariodaten** | Alles Variierbare ist JSON mit Schema und `meta` (Engine-Stand, Quelle, Status) | Kampfbänder, Varianten V0–V6 mit `extends` | Rangkurven-Kandidaten (U5); Regionsprofile aus dem Atlas statt von Hand |
-| **A2 Fachmodelle** | Jedes Modell ist austauschbar und hat eine schmale Schnittstelle | Abenteurer, Markt, Effekte, LE-Proxy, Kampfschnittstelle | **LE-Proxy durch Tactical-Lab-Messungen ersetzen** (§3). Reisezeit und Fahrpreis aus der [Reisesimulation](../AVERETH_REISESIMULATION/01_FACHPLAN.md#5--vertrag-für-spätere-simulationen) übernehmen (`reachable`, `economy.fareGold`, `savedMinutes`, Etappen; unbekannte Preise nicht als 0 Gold) statt abstrakter Reisetage je Ortsstufe. |
-| **A3 Experimente** | reproduzierbar: Ergebnis = f(Engine, Daten, Seeds) | eigene Seeds, Median und Quartile | **gemeinsamer Runner** mit dem Tactical Lab (D9): Worker, gepaarte Seeds, Bootstrap-Intervalle, Abbruch bei getrennten Intervallen |
+| **A0 Produktadapter** | Werte kommen **nur** aus Produktfunktionen und Content. Das Labor rechnet keine Preise, keinen Lohn und keine XP-Formel selbst. | `sim/product.mjs`; die Engine ist wählbar mit `AVERETH_ENGINE` | Content-Varianten im Speicher (`loadContentPack(readJson)`): Preise, D-Tabelle und Rangkurven ohne Produktänderung durchspielen. Ein Adapter-Test gegen die Engine-Funktionen. |
+| **A1 Szenariodaten** | Alles Variierbare ist JSON mit Schema und `meta` (Engine-Stand, Quelle, Status) | Kampfbänder, Questfamilien (`work_board`), Varianten V0–V6 mit `extends`, Prüfimporte | Rangkurven-Kandidaten (U5); Regionsprofile aus dem Atlas statt von Hand |
+| **A2 Fachmodelle** | Jedes Modell ist austauschbar und hat eine schmale Schnittstelle | Abenteurer mit Buchungsinvarianten, Todespolitik und Gruppenteilung; Markt je Kampagne, Ort und Periode; Auftragsbrett nach Gebietsgefahr; LE-Proxy | LE-Proxy durch Tactical-Werte ersetzen (§3.1). Reise aus der Reisesimulation übernehmen (§3.4). |
+| **A3 Experimente** | reproduzierbar: Ergebnis = f(Engine, Daten, Seeds) | eigene Seeds, Median und Quartile; Gegenproben G1–G7 | gemeinsamer Runner mit Tactical Lab und Reiselabor (D9, U13) |
 | **A4 Berichte** | Auf main gehen nur Zusammenfassungen | Markdown und JSON | gemeinsamer statischer HTML-Bericht |
 
 **Erweiterbarkeit bis S:**
-- Rangbänder, XP-Bedarf, Lohn, Beute- und Richtwertfaktoren liest das Labor heute schon für F bis S aus dem Produkt (E6).
-- Für D–S gibt es keinen Inhalt. Dort setzt A1 **Rangkurven-Kandidaten** als Content-Variante ein, bis das Produkt echte Tabellen hat.
-- Neue Ränge, Grundarten, Effekte, Orte oder Kaufwege sind Daten in A1 oder eine neue Strategie. Kein Umbau der Kernmodelle.
-- Gruppe, Region, Klasse und Spielweise sind schon heute Parameter. Weitere Klassen kommen über die Klassentabelle des Produkts.
+- **Rangdaten aus dem Produkt:** Rangbänder, XP-Bedarf, Lohn sowie Beute- und Richtwertfaktoren liest das Labor heute schon für F bis S aus dem Produkt (E6).
+- **Rangkurven-Kandidaten für D–S:** Für diese Ränge gibt es keinen Inhalt. Dort setzt A1 Kandidaten als Content-Variante ein. Vor einer D-Freigabe braucht es eine D-Tabelle (U5). B–S bleiben nur erweiterbar.
+- **Erweitern ohne Umbau:** Neue Ränge, Grundarten, Effekte, Orte, Händler, Questfamilien oder Kaufwege sind Daten in A1 oder eine neue Strategie.
 
 **Antworten, die das Labor liefert:**
 
@@ -63,136 +65,215 @@ A0  Produktadapter    einziger Engine-Zugriff: priceOf, contractReward, XP, Rän
 | Langfristige Einnahmen, Ausgaben, Vermögen je Rang | E2, E6 |
 | Goldüberschuss und Engpässe | E2, E7 |
 | Wann lohnen Reise, Auftrag, Auktion? | E4 |
-| Wirkung von Klasse und Spielweise | E2 (Klassen, Strategien) |
+| Wirkung von Klasse, Spielweise und Gruppengröße | E2 |
 | Preis besonderer Effekte | E5 |
 | Robustheit gegen Kampfannahmen | E7 |
 
 ## 3. Schnittstelle zum Tactical Simulation Lab
 
-Das Tactical Lab liefert nach seinem Fachplan (S5) **Begegnungskennzahlen**. Das Wirtschaftslabor nimmt sie in **einer** Datei entgegen. Format: `avereth-econ-combat-v1`, umgesetzt in `data/combat_provisional.json` mit Beispiel `data/example_tactical_lab_import.json`.
+Der Abschnitt behält seinen Titel, damit bestehende Verweise der Partnerlabore gültig bleiben. Er umfasst auch die Schnittstellen zu Reise-, Klassen- und Questsimulation (§3.4) und die Buchungsregeln (§3.5).
 
-### 3.1 Vom Tactical Lab zur Wirtschaft
+### 3.1 Vom Tactical Lab zur Wirtschaft (korrigiert, WIRT-GPT-01/02/07)
+
+Eine Datei im Format `avereth-econ-combat-v1`. Umgesetzt in `data/combat_provisional.json`, mit Formatbeispiel und Prüfimporten. Das Tactical Lab exportiert genau dieses Format, kein eigenes ([Tactical §5](../AVERETH_TACTICAL_SIMULATION_BALANCE_LAB/05_FACHPLAN.md)).
 
 | Block | Felder | Wirkung im Wirtschaftslabor |
 |---|---|---|
-| `encounters[]` | `type` (normal/elite/boss oder Anker), `cls`, `level` [lo, hi], `gap` [lo, hi], `foes` [lo, hi], `profile`, `gear_le` [lo, hi] oder null, `p_win`, `p_death`, `p_flee`, `rounds` [lo, mid, hi], `potions`, `mp`, `sta`, `turnback` | Die spezifischste passende Zeile entscheidet jeden Kampf. Ohne Treffer gilt das vorläufige Risikomodell. |
-| `effect_condition_share[]` | `condition` (z. B. `foe_engaged`, `hp_at_most_pct`), `cls`, optional `level`, `share` | ersetzt die angenommenen Bedingungsanteile der Effekte, also deren situative Nutzung (E5) |
-| `gear_value[]` *(neu, empfohlen)* | `cls`, `level`, `slot`, `delta` (Ausrüstung) → Δ`p_win`, Δ`p_death`, Δ`rounds` | ersetzt den LE-Proxy für die Wirkung der Ausrüstung auf den Kampf |
-| `encounters[]` Ergänzung *(neu, empfohlen nach TSL-GPT-05)* | `xp`, `loot_gold` (Richtwert), `coins`, `items_used`, `party_share`, jeweils als **tatsächlich gebuchte** Werte aus dem Spielzugpfad; `proxy: true`, wo es nur Näherungen sind | ersetzt die Kampf-XP- und Beuteformeln des Labors; Gruppenanteile direkt aus der Engine |
-| `measured[]` | historische Kennzahlen (z. B. Tod je Kampf nach Levelabstand) | nur Plausibilisierung |
-| `meta` | Engine-Build, Gegnerstand (Content-Hash), Policy-Profil, Seeds, Status (`provisional`/`measured`) | Das Labor protokolliert die Abdeckung und warnt bei abweichendem Engine- oder Gegnerstand. |
+| `encounters[]` | **je Begegnungskomposition**:<br>– Schlüssel: `type` (normal, elite, guardian, boss), `cls`, `level` [lo, hi], `gap` [lo, hi], `foes` [lo, hi], `profile`, `gear_le` [lo, hi], `party` (Gefährten 0/1/2);<br>– Ausgänge: `p_win`, `p_death`, `p_flee` (lebender Rückzug);<br>– Verlauf: `rounds`, `potions`, `mp`, `sta`, `turnback`. | Eine passende Zeile entscheidet **nur ihre** Begegnung. Gemischte Gruppen, Wächter und Boss sind eigene Kompositionen. |
+| gebuchte Werte in `encounters[]` | `xp`, `loot_gold`, `coins`, `items_used`, `party_share`, **je PC tatsächlich gebucht** aus dem Spielzugpfad (TSL-GPT-05); `proxy: true` bei Näherungen | Gebuchte Werte haben Vorrang vor den Formeln des Labors. Sie gelten nur bei passender Gefährtenzahl. |
+| `effect_condition_share[]` | `condition`, `cls`, optional `level`, `share` | ersetzt die angenommenen Bedingungsanteile der Effekte (E5) |
+| `gear_value[]` | `cls`, `level`, `slot`, Ausrüstungsdelta → Δ`p_win`, Δ`p_death`, Δ`rounds` | ersetzt den LE-Proxy (WIRT-GPT-06) |
+| `measured[]` | historische Kennzahlen | nur Plausibilisierung |
+| `meta` | Engine-Build, Content-Hash, Profil, Seeds, Status (`provisional`, `measured`, `example`) | Abdeckung protokollieren; Warnung bei abweichendem Stand |
+
+**Pflichten des Labors beim Einlesen:**
+1. **Begegnungsweise:**
+   - Jede Aktivität besteht aus Begegnungen mit eigenen Gegnern.
+   - Eine Begegnung ohne passende Zeile behält das vorläufige Risiko **für sich**. Es wird so verteilt, dass die Aktivität ihre vorläufige Fehlschlagquote behält.
+   - Die erste nicht gewonnene Begegnung beendet die Aktivität.
+2. **Keine Erträge ohne Sieg:** XP, Beute und Sonderbeute kommen nur aus gewonnenen Begegnungen. Es gibt keine hypothetischen Abschüsse.
+3. **Abdeckung ausweisen:**
+   - Der Anteil gemessener Begegnungen steht in jedem Ergebnis.
+   - Felder, die eine Zeile nicht trägt, sind als synthetisch markiert.
+   - Ein Beispiel- oder Prüfimport heißt nie `measured`.
+4. **Tod und Rückzug:**
+
+   | Fall | Behandlung |
+   |---|---|
+   | Tod, Standard **Rücksprung** (ENT-470) | Der Zustand vor der Aktivität wird wiederhergestellt. Verlorene Eingaben zählen als Kosten. |
+   | Tod, Politik **`end`** | Endgültiger Tod. Diese Läufe werden getrennt ausgewiesen und nie mit erfolgreicher Progression gemischt. |
+   | lebender Rückzug | behält XP, Beute und Münzen bereits besiegter Gegner; kein Lohn |
+
+5. **Gruppen:**
+   - Lohn, Quest-XP, Kampf-XP und Münzen werden geteilt wie `splitPool` der Engine.
+   - Die Schutzperson eines Bring-Auftrags ist kein Beteiligter (N1).
+   - Sachbeute und Verkaufserlöse folgen der Vereinbarung. Im Labor gilt Gleichteilung als markierte Annahme.
+   - Die Kampfkraft der Gefährten ist ein vorläufiger LE-Zuschlag, bis Zeilen mit `party` vorliegen. Es gibt keine NPC-Ökonomie für Gefährten.
+
+**Profile:** Die Namen kommen aus der gemeinsamen Liste des Tactical Lab: `anfänger`, `natürlich`, `vorsichtig`, `erfahren`, `draufgänger`. Ohne Angabe gilt `natürlich`.
+
+Kaufstrategien sind keine Kampfprofile. Jede Strategie nennt das Kampfprofil, das sie nutzt (Prototyp: `vorsichtig`, `draufgänger`, sonst `natürlich`). Über die Loadout-Datei geht das an das Tactical Lab.
 
 ### 3.2 Von der Wirtschaft zum Tactical Lab
 
-Damit das Tactical Lab mit **realistischen Ausrüstungen** misst, liefert das Wirtschaftslabor je Klasse, Level und Strategie:
-- **Ausrüstungsstand:** Qualität, Rang und Effekte je Platz (Median und Quartile);
+Das Wirtschaftslabor liefert die Datei `avereth-econ-loadout-v1`, damit das Tactical Lab mit **realistischen Aufbauten** misst. Inhalt je Klasse, Level, Strategie und Gefährtenzahl:
+- **Ausrüstungsstand:** Qualität, Rang und Effekte je Platz, als Median und Quartile;
 - **Trankbudget:** Tränke, die ein Spieler dieses Profils dabeihat;
-- **Begegnungsmix:** Verteilung von Typ, Levelabstand und Gruppengröße aus dem Arbeitszyklus.
+- **Begegnungsmix:** Verteilung von Typ, Komposition, Levelabstand und Gegnerzahl aus dem Auftragsbrett, je Questfamilie;
+- **Kampfprofil** der Strategie.
 
-Das ist eine Ausgabedatei (`avereth-econ-loadout-v1`) und braucht kein neues Kampfmodell. Umgekehrt nimmt das Wirtschaftslabor die Kennzahlen zur Questschwierigkeit an, die das Tactical Lab an Quest- und Wirtschaftssimulation übergeben will: Begegnungskomposition, benötigte Ressourcen, Rückzugsrisiko, tatsächliche Belohnung.
-
-Gemeinsame Schlüssel aller drei Labore (Tactical, Reise, Wirtschaft): Fall-ID, Engine-Version, Profil, Klasse, Level, Rang, Seed, absolute Startminute.
+Die Datei braucht kein neues Kampfmodell.
 
 ### 3.3 Bis zur Übernahme
 
-- Alle Berichte rechnen mit **vorläufigen Bändern** und zeigen die Sensitivität (Kampf leicht, mittel, schwer) ([03 E7](03_SIMULATION_UND_EXPERIMENTE.md#e7-sensitivität)).
-- Kalibriert wird nur gegen Aufnahmen bis ~L11.
-- Keine Balance gegen veraltete Gegner: Endgültige Werte warten auf das Tactical-Lab-Baseline-Etappenziel E3 (Messkatalog F/E gegen die produktive KI).
-- Die beschlossenen Regeln zum **temporären NPC-Kampfinventar** wirken später auf Beute und Verbrauch. Sobald das Tactical Lab sie misst, kommen sie als eigene Felder (`loot_items`, `potions_looted`) in `encounters[]`. Hier wird nichts umgesetzt.
+- **Vorläufige Bänder:** Alle Berichte rechnen mit vorläufigen Bändern und zeigen die Sensitivität (Kampf leicht, mittel, schwer).
+- **Kalibrierquellen:**
+  - Kalibriert wird gegen die Aufnahmen bis ~L11.
+  - User31 (L16/E) dient nur als separate historische Referenz, nicht als .311-Kalibrierung ([02 §2.1](02_AUFNAHMEN_PROGRESSION.md#21-separate-historische-referenz-user31-289)).
+- **Keine Balance gegen veraltete Gegner:** Endgültige Werte warten auf die Tactical-Baseline F/E (Tactical E2) und für Ausrüstung und Effekte auf Tactical E3.
+- **Temporäres NPC-Kampfinventar:** Die beschlossenen Regeln wirken später auf Beute und Verbrauch. Sie kommen als Felder `loot_items` und `potions_looted` in `encounters[]`, sobald das Tactical Lab sie misst.
+
+### 3.4 Schnittstellen zu Reise-, Klassen- und Questsimulation
+
+Gemeinsame Schlüssel aller Labore: Fall-ID, Engine-Version, Profil, Klasse, Level, Rang, Seed und absolute Startminute. Der gemeinsame Runner ergänzt Variante, Content-Stand, Vergleichspaar, Intervall und Ergebnisstatus. Näherungen werden markiert. Für den Markt kommen hinzu: Kampagne, Ort- bzw. Händler-ID und Periode.
+
+| Partner | Was die Wirtschaft übernimmt | Was die Wirtschaft liefert | Regel |
+|---|---|---|---|
+| **[Reise](../AVERETH_REISESIMULATION/01_FACHPLAN.md#5--vertrag-für-spätere-simulationen)** | `reachable`, Etappen, `economy.fareGold`, `goldDelta`, `savedMinutes`; später tatsächliche Abzüge und Erstattungen je Buchungsreferenz, Minuten je Etappe, Rast, Abbruch, Umkehr | Ziele und Anlässe einer Reise (Börse, Auftrag, Auktion, Reisehändler) mit erwartetem Mehrgewinn | Die Uhr führt die Reisesimulation. Ein unbekannter Fahrpreis bleibt `null`, er gilt nicht als Gratisreise. Kämpfe unterwegs entstehen nur aus tatsächlichen PULSE-Situationen und laufen über `fight(situation)` des Tactical Lab. Bis zur Übernahme bleiben die abstrakten Reisetage im Labor. |
+| **[Klassen und Fähigkeiten](../AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/08_FACHPLAN.md)** | Preise und Verfügbarkeit von Lernquellen (Lehrmeister, Manual, Material, Schulen) aus dem Produkt; Klassenwirkung nur über Tactical-Werte, kein eigenes Klassenmodell | Leistbarkeit und Zeitfenster für Lernwege je Rang und Strategie (E3), passend zur Frage „Liquidität, Quellenangebot oder Zeitfenster?“ der Klassenforschung (M1) | Lernquellen sind freiwillige Ausgaben (U1), Kategorie `skill_source:*`. Keine pauschale Kostenkorrektur aus dem Labor. |
+| **Quest** (künftig) | Angebote je Familie: Stufe aus der Gebietsgefahr, Begegnungsmix, Strecke, Zeit, Ressourcenbedarf, fester Lohn und XP, Schutzperson | Lohn- und XP-Anteil am Einkommen; Tempo je Familie; Ressourcenverbrauch aus dem Tactical Lab | Die Familientabelle `work_board` ist eine Zusammenfassung der Engine-Familien, **keine zweite Questengine**. Lohn und XP kommen immer aus `contractReward`. Eine Questsimulation ersetzt die Tabelle über dieselben Felder. |
+| **[Tactical](../AVERETH_TACTICAL_SIMULATION_BALANCE_LAB/05_FACHPLAN.md)** | §3.1 | §3.2 | Keine Seite wartet auf die andere: Bis Messungen vorliegen, gelten die vorläufigen Bänder. |
+
+### 3.5 Buchungsregeln für Kaufwege
+
+Diese Regeln gelten im Labor schon heute und sind die Pflichten für jede Produktumsetzung (W3–W7):
+
+1. **Ein einziger Buchungsweg:** Gold ändert sich nur über die Engine-Buchung (`coin.changed`), mit Kategorie. Das Labor bildet das mit `book()` nach.
+2. **Gold nie unter 0:**
+   - Kein Kauf, keine Anzahlung und keine Restzahlung ohne Deckung.
+   - Freiwillige Dienste wie Herberge, Mahlzeit und Heilung finden ohne Gold nicht statt. Es gibt keine Schulden und keinen Kredit (ENT-23).
+3. **Auftragsanfertigung in getrennten Schritten:**
+
+   | Schritt | Buchung |
+   |---|---|
+   | Bestellung | Anzahlung, nur so hoch wie nötig; eventuell Materialanrechnung |
+   | Fertigstellung | keine Buchung |
+   | Abholung | Restzahlung nur mit genug Gold, Übergabe erst danach |
+
+   - Ein fertiges Stück wartet beim Meister. Die Frist ist ein Kandidat.
+   - Der offene Rest ist für andere Käufe reserviert.
+   - Keine Doppelbuchung und keine Gratis-Ausrüstung. Zustände nach ENT-181 und HANDEL-15.
+4. **Gekauft bleibt gekauft:** Einzelstücke verschwinden für immer, Periodenware bis zum Nachschub.
+5. **Tod und Rücksprung:** Der Rücksprung stellt auch Auftrags-, Kauf- und Lagerstand wieder her. Ein endgültiger Tod beendet offene Aufträge nach den Produktregeln.
 
 ## 4. Handels- und Verfügbarkeitskonzept (Kurzfassung)
 
-Details und Begründung stehen in [04](04_HANDELS_UND_VERFUEGBARKEITSKONZEPT.md).
+Details stehen in [04](04_HANDELS_UND_VERFUEGBARKEITSKONZEPT.md).
 
-| Baustein | Empfehlung | Simulierter Effekt |
+**Leitlinie:**
+- Jede Erweiterung ist ein Angebot im bestehenden Angebotsbuch, mit Engine-Preis aus `priceOf` und Engine-Buchung.
+- Angebote haben eine **stabile Identität**: Ort oder Händler, Periode, Kampagne.
+- Das Spielerprofil beeinflusst Anzeige und Auswahl, nie den physischen Bestand.
+
+| Baustein | Empfehlung (übernommen) | Korrigierte Teilmenge* |
 |---|---|---|
-| Ortsstufen | Dorf / Kleinstadt / Stadt / Hauptstadt; **alle Grundarten ab Kleinstadt**; Qualität wächst mit der Ortsgröße | LE am F-Ende 1,00 → 1,83; erster Kauf L9 → L7 |
-| Regionalbörsen | Spezialware außergewöhnlich mit Effektwahl in der Heimatregion, Regionalfaktor 0,9 | Reise +1 LE; Sparer LE am E-Ende 3,35 |
-| Auftragsarbeit | Stadt und Hauptstadt; Effektwahl in der Hauptstadt; Lieferung 0,5–2 Tage; Anzahlung; Materialanrechnung | stärkste Senke: 71 % des E-Einkommens, LE 4,21 |
-| Fundstücke, Siedlungstradition | seltene Einzelstücke in Dorf und Kleinstadt; Tradition einer Grundart | Überraschung außerhalb großer Städte |
-| Reisehändler | Fahrplan nach ENT-183; Halt alle 3–4 Tage je Stadt | LE am E-Ende 3,16 ohne Reise |
-| Auktionen (optional) | Wochenauktion je Hauptstadt an eigenem Wochentag; Katalog vorab; feste NPC-Obergrenzen | Siegquote 62 %, LE 3,47 |
-| Rangschloss | Grundsortiment bis zum eigenen Rang; Rang +1 nur über Meister, Reisehändler, Auktion; Anlegen frei | Rangsprünge über Gold verhindert |
-| Effektpreise | Stärkeklasse × Platzgruppe × Rang aus Gleichwert-Aufschlägen; wirkungslose Kombinationen streichen | Aufschläge heute klein (Median 1,5 % Rangeinkommen) |
-| Marktaushang | Gildenboard zeigt bekannte Händler und Angebote | Sichtbarkeit (B1) |
-| Unikate | nie Regalware; Quelle ist die Herkunft | – |
+| Ortsstufen (U6) | Dorf: Grundversorgung, einzelne Traditionen, seltene Fundstücke. **Alle Standard-Grundarten ab Kleinstadt.** Größere Städte zusätzlich breiter und hochwertiger; ihr Grundsortiment bleibt. Sichtbare Standardläden und eine Warenübersicht in Atlas und HUD. | erster Kauf L7 statt L8; LE am F-Ende 1,61 statt 1,42 (Sofortkäufer) |
+| Regionale Spezialware (U7) | Spezialware und seltenere Spitzenware **an Orte gebunden** (Regionalbörse je Reich nach Atlasprofil). Keine Heimatregion je Klasse. | Zielsparer: LE am E-Ende 4,25 |
+| Auftragsanfertigung (U9) | Vor allem größere Städte. Wahl von Grundart, Qualität und gegebenenfalls Effekt. Nachvollziehbare Zeit (0,5–2 Tage als Kandidat), Materialanrechnung, Anzahlung nur soweit nötig, einfache Kasse, sichere Restzahlung (§3.5). Eigenes Handwerk ist getrennt. | stärkster Kaufweg: 73 % des E-Einkommens in Ausrüstung, LE am E-Ende 4,15 |
+| Reisehändler (U11) | Deterministisch, wenige nachvollziehbare Routen und Halte. Die echte Weltlage hat Vorrang. Der Takt ist ein Kandidat. | LE am E-Ende 2,87 gegen 2,61 ohne |
+| Auktionen (U10, optional, getrennt) | Wochenauktionen geeigneter Hauptstädte, versetzte Termine, transparenter Katalog, feste simulierte Obergrenzen, keine NPC-Börse. Nicht jeder F-Spieler muss eine erleben. Takt und Reiseaufwand werden gemeinsam bewertet. | Siegquote 62 %, LE am E-Ende 2,91 |
+| Rangschloss (U8) | Das Grundsortiment hat den eigenen Rang. Der nächste Rang kommt gelegentlich und begründet über Meister, Reisehändler oder Auktion. **Zugangsregel, getrennt vom Bestand.** Anlegen ist frei, auch für höherrangige Beute und Geschenke. | – |
+| Effektpreise (U3, U12) | Aufschläge nach Stärke, Platzgruppe und Rang; situative Wirkung, Seltenheit und Kaufkraft fließen ein. Noch keine Zahlen. Kombinationen werden erst nach Engine- und Tactical-Prüfung gestrichen oder korrigiert. | – |
+| Rangrahmen (U4, U5) | Ein konsistenter Rahmen für Lohn, XP, Beute, Ausrüstung und Kaufkraft, nicht ein Multiplikator für alles. Hochwertige Rüstung und Schilde eher auch als Investition, Waffen nicht pauschal verbilligen. D-Tabelle vor D-Freigabe. | – |
+| Unikate | nie Regalware; ihre Quelle ist die Herkunft | – |
 | Verworfen | Pfandleihe, Kredit, Bank, Tausch (ENT-23); Effekt-Neuwurf als Glücksspiel (ENT-22) | – |
 | Später | Schwarzmarkt (D+, Fraktionen), Sammleraufträge, Stammkunden | – |
+
+\* Korrigierter Prototyp, vorläufige Kampfbänder, 3 Klassen × 20 Seeds, Median ([Gegenproben](daten/checks/CHECKS.md)). Die Werte sind Anhaltspunkte zur Richtung, keine Zielwerte. Unterschiede unter ~10 % sind nicht belastbar.
 
 ## 5. Etappen
 
 | Etappe | Inhalt | Ergebnis / Abnahme | Abhängig von |
 |---|---|---|---|
-| **W0 · Entscheidungen** | Nutzerentscheidungen U1–U13 (§8); GPT-Gegenprüfung dieses Plans. Empfohlen: ein **persönlicher Langtest ≥ .311** bis in E, mit bewusstem Einkaufen, als wichtigste Datenquelle für Tempo nach G1 und Kaufverhalten (Kosten und Installation gesondert freigeben). | freigegebener Umfang | – |
-| **W1 · Labor härten** | Ort nach U13; gemeinsamer Runner, gepaarte Seeds und Intervalle mit dem Tactical Lab (D9); Content-Varianten im Speicher; Adapter-Test gegen Engine-Funktionen; Loadout-Ausgabe (§3.2) | gleiche Seeds → identische Ergebnisse; Adapter-Test grün; Laufzeit von `all` im Bereich weniger Minuten auf 4 Kernen (Richtwert, kein hartes Abnahmeziel) | W0; Runner mit Tactical E1 abstimmen, ohne Blockade (D9) |
-| **W2 · Preiskonsistenz und Rangkurve** | Kandidaten für eine gemeinsame Rangkurve (Waffe, Rüstung, Richtwert, Beute, Lohn ab L29) und die D-Tabelle (PROG-13); Gold je LE der Plätze (U4) | Entscheidungsvorlage mit E2/E3/E6 je Kandidat; keine Inversion; keine Produktänderung | W1 |
-| **W3 · Ortsstufen und Sichtbarkeit** | Produktauftrag: Sortimentstabelle je Stufe, alle Grundarten, Fundstücke, Siedlungstradition, Marktaushang, Rangschloss | Offline-Tests; Labor V1 mit Produktdaten statt Variante; persönlicher Kurztest: Spieler findet und kauft Rüstung | W0 (U6, U8) |
-| **W4 · Auftragsarbeit** | Produktauftrag: Auftragszustände (ENT-181), Anzahlung (HANDEL-15), Lieferzeit, Materialanrechnung, Effektwahl | Zustandstests inkl. Tod und Ausfall; keine Doppelbuchung; Labor V4 mit Produktwerten | W3, U9 |
-| **W5 · Effektpreise** | Stärkeklasse je Effekt, Faktortabelle Rang × Platzgruppe × Stärkeklasse; wirkungslose Kombinationen aus dem Pool | Preise aus `priceOf` je Effektware; Labor E5 mit Tactical-Bedingungsanteilen (vorläufig ohne) | W2, U3, U12; Tactical E3 für endgültige Werte |
-| **W6 · Regionalbörsen und Reisehändler** | Regionsprofile aus dem Atlas, Regionalfaktor, Fahrpläne (ENT-183), Markttage (ENT-64/279) | deterministische Fahrplan- und Sortimentsfunktion; Labor V2/V3 mit Produktdaten | W3, U7, U11 |
-| **W7 · Auktionen (optional)** | Katalog, Gebotsablauf, Obergrenzen, Protokoll | Reproduzierbarkeit je Seed; kein Modellaufruf; Labor V5 | W6, U10 |
-| **W8 · Gemeinsame F/E-Kalibrierung** | Import der Tactical-Begegnungskennzahlen; gemeinsame Zielwerte für Tempo, Gold, Kampfkraft und Tod; danach D/C | gemeinsamer Bericht Kampf × Wirtschaft × Progression | W2–W5, Tactical E3 |
+| **W0 · Entscheidungen** | U1–U13 übernommen (18.12.2026). Ein persönlicher Langtest ist willkommen, aber kein Blocker (U2). | erledigt | – |
+| **W1 · Laborfundament** | Umzug nach `avereth-engine/tools/sim/econ` (U13).<br>Gemeinsamer Runner, gepaarte Seeds und Intervalle mit Tactical Lab und Reiselabor (D9).<br>Content-Varianten im Speicher; Adapter-Test.<br>Loadout-Ausgabe (§3.2). Reise aus der Reisesimulation (§3.4). | Kleiner Werkzeugtest aus den Gegenproben G1–G7: Begegnungsweise, Abdeckung, Rücksprung ohne Buchung, Gold ≥ 0, Auftragsbuchung, Markt-Identität, Gruppenteilung.<br>Gleiche Seeds ergeben identische Ergebnisse.<br>Keine langen Simulationen in der Release-Suite. | W0; Runner mit Tactical E1 abstimmen, ohne Blockade |
+| **W2 · Rangrahmen und Preiskonsistenz** | Kandidaten für einen gemeinsamen Rangrahmen und die D-Tabelle (PROG-13); Gold je LE der Plätze (U4, U5) | Entscheidungsvorlage je Kandidat; keine Inversion; keine Produktänderung | W1 |
+| **W3 · Ortsstufen und Sichtbarkeit** | Produktauftrag: Sortimentstabelle je Ortsstufe, alle Standard-Grundarten ab Kleinstadt, Fundstücke, Tradition, Warenübersicht, Rangschloss als Zugangsregel | Offline-Tests: stabiler Bestand je Ort und Periode, gekauft bleibt gekauft, Zugang getrennt vom Bestand; persönlicher Kurztest: Spieler findet und kauft Rüstung | W0 (U6, U8) |
+| **W4 · Auftragsanfertigung** | Produktauftrag nach §3.5: Zustände (ENT-181), Anzahlung (HANDEL-15), Fertigstellung, Abholung mit Restzahlung, Materialanrechnung, Effektwahl | Zustandstests inklusive Tod, Rücksprung und fehlendem Restgold; keine Doppelbuchung; kein Negativsaldo | W3, U9 |
+| **W5 · Effektpreise** | Stärkeklassen, Faktortabelle Rang × Platzgruppe × Stärke; Prüfung der Kombinationen (U12) | Preise aus `priceOf`; E5 mit Tactical-Bedingungsanteilen | W2, U3; Tactical E3 für endgültige Werte |
+| **W6 · Regionalware und Reisehändler** | Spezialware je Ort aus dem Atlas, wenige Routen (ENT-183), Markttage (ENT-64/279) | deterministische Sortiments- und Fahrplanfunktion je Ort und Händler | W3, U7, U11 |
+| **W7 · Auktionen (optional)** | Katalog, Gebotsablauf, feste Obergrenzen, Protokoll | Reproduzierbarkeit je Seed; kein Modellaufruf | W6, U10 |
+| **W8 · Gemeinsame F/E-Kalibrierung** | Import der Tactical-Baseline; Reise, Klassen und Quest über §3.4; gemeinsame Zielwerte für Tempo, Gold, Kampfkraft und Tod; danach D/C | gemeinsamer Bericht Kampf × Wirtschaft × Progression | W1–W5; Tactical E2 (Baseline), E3 (Ausrüstung, Effekte) |
 
 **Reihenfolge-Begründung:**
-- W2 und W3 brauchen keine Kampfdaten und beheben die größten Befunde: Sortimentslücke, Sichtbarkeit, D-Inversion.
-- W4 ist der wirksamste neue Kaufweg.
-- Effektpreise (W5) ergeben erst mit gemessenen Auslöseraten endgültigen Sinn, vorläufige Werte sind aber möglich.
-- Regionen, Reisehändler und Auktionen (W6–W7) sind Vielfalt und Reiseanreiz und bauen auf W3 auf.
+- **W1 zuerst:** Das Fundament mit den korrigierten Pflichten verhindert, dass spätere Aussagen wieder auf falscher Buchung beruhen.
+- **Ohne Kampfdaten:** W2 und W3 brauchen keine Kampfdaten und adressieren die konkretesten Befunde: Sortimentslücke, Sichtbarkeit, D-Inversion.
+- **W4 früh:** Auftragsanfertigung ist der wirksamste neue Kaufweg.
+- **W5 mit Messungen:** Effektpreise ergeben endgültig erst mit gemessenen Auslöseraten Sinn.
+- **W6–W7 zuletzt:** Regionen, Reisehändler und Auktionen bringen Vielfalt und Reiseanreiz und bauen auf W3 auf.
 
 ## 6. Kennzahlen
 
-Zielkorridore sind **offen** (U1, U2). Diese Kennzahlen misst das Labor je Rang, Klasse und Strategie:
+Zielkorridore sind **offen** (U1, U2). Diese Kennzahlen misst das Labor je Rang, Klasse, Strategie und Gefährtenzahl:
 
 | Bereich | Kennzahl |
 |---|---|
-| Tempo | Eingaben und Realstunden je Rang; Eingaben bis Level |
-| Gold | Einnahmen und Ausgaben je 100 Eingaben nach Kategorie; Gold am Rangende; Nettoüberschuss |
+| Tempo | Eingaben und Realstunden je Rang; Eingaben bis Level; verlorene Eingaben durch Rücksprung |
+| Gold | Einnahmen und Ausgaben je 100 Eingaben nach Kategorie; Gold am Rangende; Nettoüberschuss; kleinstes Gold |
 | Kaufkraft | Eingaben und Level bis leistbar je Ware; Anteil am Rangeinkommen |
 | Ausrüstung | Ausrüstungsanteil der Ausgaben; LE am Rangende; erster Kauf bei Level; Käufe je Rang |
-| Fairness | LE-Spanne zwischen Klassen; Gold- und LE-Spanne zwischen Strategien; Solo gegen Gruppe |
-| Handelswege | Mehrgewinn einer Reise; Auftragsnutzung; Auktions-Siegquote; Reise- und Warteeingaben |
-| Risiko | Tode je 100 Eingaben; Fehlschläge; Tränke |
+| Fairness | LE-Spanne zwischen Klassen; Gold- und LE-Spanne zwischen Strategien; Solo gegen 1 und 2 Gefährten |
+| Handelswege | Mehrgewinn einer Reise; Auftragsnutzung und Wartezeit auf Restgold; Auktions-Siegquote; Reise- und Warteeingaben |
+| Risiko | Tode, Rücksprünge, lebende Rückzüge je 100 Eingaben; Anteil endgültiger Tode (Politik `end`); Tränke |
+| Datenlage | Abdeckungsanteil gemessener Begegnungen; synthetische Felder |
 | Robustheit | Spanne jeder Kennzahl über die Kampfbänder (leicht, mittel, schwer) |
 
 ## 7. Risiken
 
 | Risiko | Gegenmaßnahme |
 |---|---|
-| Kampfannahmen verschieben alles (Gold am E-Ende ×7) | Sensitivität in jedem Bericht; endgültige Werte erst mit Tactical-Daten (W8) |
-| Zu wenige menschliche Daten nach G1 und für Käufe | persönlicher Langtest (W0); KI-Läufe nur für Mechanik |
-| LE-Proxy überschätzt oder unterschätzt Ausrüstung | Austausch durch `gear_value` aus dem Tactical Lab; Gewicht 0,5–1,5 in E7 |
-| Kaufkraft wird zum Balancehebel gegen Nicht-Käufer | Zielkorridor für die LE-Spanne (U1/U2); Kauf bleibt freiwillig |
-| Kalendermechaniken passen nicht zum Tempo | Tempotakt bzw. Staffelung über Orte (U9–U11); Messung im persönlichen Test |
-| Doppelte Werkzeuge mit Tactical Lab und Reisesimulation | gemeinsamer Runner (D9); getrennte Fachmodelle; Reisezeit aus der Reisesimulation |
-| Kämpfe im Labor sind je Aktivität unabhängig (keine HP-Fortschreibung) | Folgebegegnungen und Regeneration aus Tactical- und Reiseschnittstelle; bis dahin über Kampfbänder und Tränke abgedeckt |
-| Neue Handelsformen öffnen Erzählerpflichten | Engine erzeugt Sortiment, Preis, Stand und Gebote; der Erzähler beschreibt nur |
+| Kampfannahmen verschieben alles (Gold am E-Ende ×7 über die Bänder) | Sensitivität in jedem Bericht; endgültige Werte erst mit Tactical-Daten (W8) |
+| Teilimporte täuschen Messung vor | Begegnungsweiser Rückfall, Abdeckung und synthetische Felder in jedem Ergebnis (§3.1) |
+| Tod verfälscht Progression | Rücksprung ohne Buchung; endgültiger Tod getrennt ausgewiesen |
+| Familientabelle wird zur zweiten Questengine | Nur Zusammenfassung der Engine-Familien, Lohn aus `contractReward`; Ersatz durch eine Questsimulation (§3.4) |
+| Zu wenige menschliche Daten nach G1 und für Käufe | persönliche Tests willkommen, kein Blocker; KI-Läufe nur für Mechanik; User31 nur als separate Referenz |
+| LE-Proxy über- oder unterschätzt Ausrüstung und Effekte | `gear_value` und Bedingungsanteile aus dem Tactical Lab; keine Streichung auf Modellbasis (U12) |
+| Kaufkraft wird zum Balancehebel gegen Nicht-Käufer | Kauf bleibt freiwillig; Überschuss akzeptabel (U1) |
+| Kalendermechaniken passen nicht zum Tempo | Kandidatentakte; gemeinsame Bewertung mit Reise (U9–U11) |
+| Doppelte Werkzeuge | ein Ort `tools/sim`, gemeinsamer Runner, getrennte Fachmodelle (U13) |
+| Kämpfe einer Aktivität ohne HP-Fortschreibung | Folgebegegnungen und Regeneration aus Tactical- und Reiseschnittstelle |
+| Neue Handelsformen öffnen Erzählerpflichten | Die Engine erzeugt Sortiment, Preis, Stand und Gebote; der Erzähler beschreibt nur |
 | Auktion wird zur verdeckten NPC-Börse | feste Obergrenzen je Los, keine NPC-Konten (U10) |
 
 ## 8. Nutzerentscheidungen
 
-| Nr. | Frage | Optionen | Empfehlung |
+Alle Richtungen sind wie im [GPT-Gegenreview](README.md#designentscheidungen-u1u13-für-den-folgeauftrag) empfohlen **übernommen** (18.12.2026). Zahlen bleiben Kandidaten bis W8.
+
+| Nr. | Thema | Übernommene Richtung | Umsetzung |
 |---|---|---|---|
-| **U1** | Goldüberschuss: Wie viel Gold soll ein Spieler am Rangende übrig haben? | a · Überschuss ist in Ordnung · **b · über freiwillige Käufe binden (Konzept 04)** · c · zusätzliche Senken | **b**: Ein Nicht-Käufer behält seinen Überschuss. Zielkorridor erst in W8. |
-| **U2** | Progressionstempo nach G1 | a · .307k-Tempo (L5 nach ~35 Eingaben) beibehalten · b · Richtung menschliches Alt-Tempo · c · erst nach persönlichem Langtest | **c**, mit der bereits genannten Leitlinie „F zügig, E nach Ist-Daten, D/C als besonders interessante Phase“ |
-| **U3** | Effektaufschläge (heute 0 nach ENT-516) | a · bleibt 0 · **b · Gleichwert nach Stärkeklasse × Platzgruppe × Rang** · c · ein Faktor je Effekt | **b**, vorläufig ab W5; endgültig mit Tactical-Daten |
-| **U4** | Gold je LE: Waffe/Fokus 5–10× teurer als Rüstung/Schild | a · bewusst so (Waffe als Spitzenkauf) · b · Rüstung und Schild teurer · c · Waffen billiger | **Entscheidung in W2** auf Basis der Kandidatenrechnung; Tendenz b, weil Krieger mit Schild sonst klar vorn liegt |
-| **U5** | Gemeinsame Rangkurve und D-Tabelle (PROG-13) | a · je Reihe eigener Faktor (Ist) · **b · eine Rangkurve für alle Preis- und Wertreihen, Kandidaten in W2** | **b** |
-| **U6** | Ortsstufen und Grundarten | a · Ist · **b · Stufen wie 04 §2, alle Grundarten ab Kleinstadt** · c · alle Grundarten überall | **b** |
-| **U7** | Regionale Spezialware | a · keine · **b · Regionalbörsen nach Atlasprofil** · c · nur Preisfaktor je Region | **b**, abgestimmt mit WELT-25 und Atlas |
-| **U8** | Rangschloss beim Händlerkauf | a · keines (Ist) · b · eigener Rang · **c · b plus Rang +1 über Meister, Reisehändler, Auktion** | **c**; Anlegen bleibt frei |
-| **U9** | Auftragsarbeit: Takt und Umfang | a · Kalendertakt 3–8 Tage · **b · 0,5–2 Spieltage mit Anzahlung und Materialanrechnung** | **b** |
-| **U10** | Auktionen | a · keine · **b · Wochenauktion je Hauptstadt an eigenem Wochentag, feste Obergrenzen** · c · eine zentrale Wochenauktion | **b als optionale Etappe W7**; Vereinbarkeit mit ENT-23 bestätigen |
-| **U11** | Reisehändler | a · keine · **b · mehrere Fahrpläne, Halt alle 3–4 Tage je Stadt** · c · einzelner Händler, 14 Tage | **b** |
-| **U12** | Wirkungslose Effektkombinationen (*balance* auf Kriegswaffe, *last light* auf schwerer Rüstung) | **a · aus dem Pool streichen** · b · Effekte anpassen | **a** |
-| **U13** | Ort des Labors | a · bleibt auf `experiment/economy-simulation-lab` · **b · als `avereth-engine/tools/sim/econ` neben Tactical Lab und Reiselabor (`tools/sim/travel`), gemeinsamer Runner** | **b** in W1; folgt D2/D9 des Tactical Lab. Eigener kurzer Werkzeugtest, keine Simulation in der Release-Suite. |
+| **U1** | Goldüberschuss | b: freiwillige attraktive Ausrüstung, Lernquellen, Anfertigungen und Reiseziele. Ein Überschuss ohne Käufe ist akzeptabel. Keine Zwangssenken, keine Vermögensskalierung, kein Verschleiß. | §1, §4 |
+| **U2** | Tempo | c: F zügig, E beobachten, D/C später besonders interessant. Ist-Daten und gemeinsame Simulation vor endgültigen Zielwerten. Ein persönlicher Langtest ist kein Blocker. | W0, W8 |
+| **U3** | Effektaufschläge | b: angemessene Aufschläge nach Stärke, Platzgruppe und Rang; situative Wirkung, Seltenheit und Kaufkraft berücksichtigen. Noch keine Zahlen. | W5 |
+| **U4** | Gold je LE der Plätze | in W2/W8: Tendenz, hochwertige Rüstung und Schilde ebenfalls als Investition zu bepreisen; Waffen nicht pauschal verbilligen. Erst echte Kampfdaten. | W2, W8 |
+| **U5** | Rangrahmen | b: konsistenter gemeinsamer Rangrahmen; nicht derselbe Multiplikator für jede Reihe. D-Tabelle vor D-Freigabe, B–S nur erweiterbar. | W2 |
+| **U6** | Ortsstufen | b: Dörfer Grundversorgung und Traditionen; alle Standard-Grundarten ab Kleinstadt; größere Städte zusätzlich breiter und hochwertiger, **ohne ihr Grundsortiment zu entfernen**. Sichtbare Standardläden, Warenübersicht in Atlas und HUD, seltene Fundstücke auch in Dörfern. | W3 |
+| **U7** | Regionale Spezialware | b: echte regionale Spezialisierung und seltenere Spitzenware, an Orte gebunden. Keine Pflicht-Heimatregion je Klasse. | W6 |
+| **U8** | Rangschloss | c: Grundsortiment eigener Rang; gelegentlich begründet der nächste Rang über Meister, Reisehändler, Auktion. Anlegen frei. Zugangsregel getrennt vom Bestand; kein Weltmarkt nach PC-Rang. | W3 |
+| **U9** | Auftragsanfertigung | b: vor allem größere Städte; Grundart, Qualität, gegebenenfalls Effekt; nachvollziehbare Zeit; Materialanrechnung; Anzahlung nur soweit nötig; einfache Kasse; sichere Restzahlung. 0,5–2 Tage sind Kandidaten. Eigenes Handwerk getrennt. | W4, §3.5 |
+| **U10** | Auktionen | b, optional und getrennt: Wochenauktionen je geeigneter Hauptstadt, versetzte Termine, transparenter Katalog, feste simulierte Obergrenzen; keine NPC-Börse. Nicht jeder F-Spieler muss eine erleben. Keine künstliche Verkürzung als Pflicht. | W7 |
+| **U11** | Reisehändler | b: deterministisch, wenige nachvollziehbare Routen und Halte; echte Weltlage hat Vorrang; Takt als Kandidat. | W6 |
+| **U12** | Fragliche Effektkombinationen | nicht vorschnell streichen: erst Engine- und Tactical-Prüfung; nachweislich nutzlose Kombinationen entfernen oder sinnvoll korrigieren, künftige Builds nicht ausschließen. | W5 |
+| **U13** | Ort des Labors | b: `avereth-engine/tools/sim/econ` neben Tactical und Reise; gemeinsame Runner-, Seed-, Szenario- und Ergebnisinfrastruktur, getrennte Fachmodelle; eigener kleiner Werkzeugtest. | W1 |
 
 ## 9. Status
 
 | Teil | Status |
 |---|---|
 | Bestandsanalyse Wirtschaft, Handel, Preise, Ausrüstung, Progression | vollständig geprüft |
-| Aufnahmen (246 Kampagnen, 137 lang) | vollständig ausgewertet für die verfügbaren Bestände; menschliche Daten nach G1 fehlen |
-| Simulationsprototyp E1–E7 | prototypisch geprüft: 20 Seeds je Zelle, vorläufige Kampfbänder, LE-Proxy |
-| Handelskonzept | Konzept mit simulierten Varianten; nicht im Produkt |
-| Kampfschnittstelle | Format umgesetzt und mit Beispiel geprüft; keine echten Tactical-Daten |
+| Aufnahmen (246 Kampagnen, 137 lang) | ausgewertet für die verfügbaren Bestände. User31 (.289, L16/E) ist als separate historische Referenz ergänzt. Menschliche Daten nach G1 fehlen. |
+| GPT-Gegenreview WIRT-GPT-01 bis 08 | alle übernommen; [Stellungnahme](06_STELLUNGNAHME_GPT_REVIEW.md) |
+| Simulationsprototyp | korrigiert (`3bb2f4cf`): Begegnungen, Tod und Rücksprung, Buchung, Familien, Markt-Identität, Gruppen. Gegenproben G1–G7 grün. Die E1–E7-Matrix in `daten/sim` ist der Stand vor der Korrektur. |
+| Handelskonzept | Richtung übernommen (U1–U13); nicht im Produkt |
+| Kampfschnittstelle | Format begegnungsweise umgesetzt und mit Prüfimporten geprüft; keine echten Tactical-Daten |
 | D–S | Rangkurve aus fortgeschriebenen Formeln; kein Inhalt |
+| Nächster Schritt | W1 als eigener Auftrag; keine Produktimplementierung, Balanceänderung oder Integration aus diesem Plan |

@@ -5,6 +5,13 @@
 
 [← Übersicht](README.md) · [02 Aufnahmen](02_AUFNAHMEN_PROGRESSION.md) · [04 Handelskonzept](04_HANDELS_UND_VERFUEGBARKEITSKONZEPT.md) · [05 Fachplan](05_FACHPLAN.md)
 
+> **Korrekturhinweis (18.12.2026):** Die Ergebnisse dieses Kapitels stammen vom Prototyp `c796d6cf` **vor** der Korrektur nach dem GPT-Gegenreview. Dort hatte die Kampfschnittstelle dieselbe Gruppe je Kampf, ein Tod buchte XP und Beute, die Auftragsabholung lief ungeprüft, die Arbeit war an das PC-Level gekoppelt, der Markt nach Klasse und PC-Rang erzeugt und die Gruppe ohne XP-Teilung modelliert. Korrigiert ist das in [`3bb2f4cf`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/3bb2f4cfd81ab83b86cffb25c201107f1930272c/economy-lab), mit gezielten [Gegenproben](daten/checks/CHECKS.md) und einer kleinen Teilmenge alt gegen neu ([06](06_STELLUNGNAHME_GPT_REVIEW.md)). Die Matrix wurde bewusst nicht neu erzeugt.
+>
+> Die Richtung des Handelskonzepts hält in der Teilmenge. Einzelwerte verschieben sich, deshalb gelten die Zahlen hier nur als Größenordnung:
+> - Tempo ~10 % langsamer.
+> - **Gruppe** korrigiert deutlich langsamer statt schneller.
+> - Reisehändler und Auktion schwächer, Regionalbörse stärker.
+
 Alle Zahlen sind Modellergebnisse mit **vorläufigen Kampfbändern**. Sie zeigen Richtungen und Größenordnungen, **keine Balanceentscheidung**. Angegeben ist der Median (p25–p75) über 20 Seeds je Zelle und gepoolt über drei Klassen.
 
 ## 1. Perspektive und Abgrenzung
@@ -35,7 +42,7 @@ Alle Zahlen sind Modellergebnisse mit **vorläufigen Kampfbändern**. Sie zeigen
    - Der Abenteurer nimmt eine Gildenquest vom Board. Das Questlevel liegt im Band Gebiet −1 … Gebiet +4 (G1); seine Wahl hängt von der Strategie ab.
    - Wird das Gebiet zu leicht, folgt ein Umzug: eine Reise mit Eingaben-Kosten.
    - Kämpfe, Gegner, Elitenanteil, Overhead-Eingaben und Tränke stammen aus den Kampfbändern. Lohn und XP rechnet das Produkt.
-   - Die Gruppenstrategie teilt Lohn und Beute.
+   - Die Gruppenstrategie teilt Lohn und Beute (korrigiert: Lohn, Quest-XP, Kampf-XP und Münzen wie `splitPool`, Strategien `gruppe1`/`gruppe2`).
 2. **Stadtbesuch.**
    - Beute verkaufen (75 %), Tränke auffüllen.
    - Handbücher nach Bedarf kaufen.
@@ -69,7 +76,7 @@ LE beantwortet die Frage: *Wie viele Level wäre der Charakter mit Startausrüst
 | `vorsichtig` | arbeitet unter Level, größere Reserve |
 | `auftraggeber` | nutzt Auftragsarbeit, wo vorhanden |
 | `auktionsjaeger` | bietet auf Auktionen, reist zum Markttag |
-| `gruppe` | zwei Gefährten: ein Drittel Anteil an Lohn und Beute, dafür höhere Kampfkraft (+1,5 LE) |
+| `gruppe` | im ersten Lauf: ein Drittel Abzug vom Lohn ohne XP-Teilung, +1,5 LE (WIRT-GPT-07). Korrigiert ersetzt durch `gruppe1` (1 Gefährte) und `gruppe2` (2 Gefährten) mit Teilung wie in der Engine. |
 | `draufgaenger` | arbeitet über Level, kleine Reserve |
 
 | Variante | Sortiment |
@@ -141,7 +148,7 @@ Ohne Ausrüstungskauf gibt es **keine nennenswerte Senke**.
 - **Regionale Spezialisierung (V2)** zahlt sich für Sparer aus: LE am E-Ende 3,35 statt 2,18. Das kostet Reisezeit (+43 Reise-Eingaben, ~+14 Eingaben im Rang E).
 - **Auftragsarbeit (V4)** ist die stärkste Senke und der stärkste Fortschritt: 71 % des E-Einkommens gehen in Ausrüstung, LE 4,21, Gold am E-Ende 613. Der Spieler bekommt genau sein Wunschstück.
 - **Kalendertakt (V6_kalender)** macht Aufträge und Auktionen nahezu wirkungslos (B7): ein Auftrag je Lauf, LE 1,59, Siegquote auf Auktionen 0,03.
-- **Gruppe und Draufgänger** haben am wenigsten Gold. Die Gruppe teilt, der Draufgänger scheitert und stirbt häufiger. Beide erreichen trotzdem ein ähnliches LE wie Sofortkäufer.
+- **Gruppe und Draufgänger** haben am wenigsten Gold. Die Gruppe teilt, der Draufgänger scheitert und stirbt häufiger. Beide erreichen trotzdem ein ähnliches LE wie Sofortkäufer. *Korrigiert:* Mit engine-treuer Teilung braucht ein Spieler mit einem Gefährten bis E ~1,5-mal so viele Eingaben wie solo. Er stirbt aber seltener ([06 G7](06_STELLUNGNAHME_GPT_REVIEW.md#wirt-gpt-07--gruppenanteile--übernommen)).
 
 ### Klassen
 
@@ -281,10 +288,12 @@ Strategie `sofortkaeufer`:
 |---|---|
 | Preise, Löhne, XP, Rangbänder, Effektpools, Startausrüstung | **Produktwerte**, direkt aus der Engine |
 | Tempo und Gold bis ~L11 | **kalibriert** gegen Aufnahmen |
-| Kampfausgang, Tränke, Beutemenge, Todesrate | **vorläufige Bänder**; ersetzt durch Tactical-Lab-Import |
+| Kampfausgang, Tränke, Beutemenge, Todesrate | **vorläufige Bänder**; ersetzt durch Tactical-Lab-Import, korrigiert je Begegnung mit ausgewiesener Abdeckung |
+| Tod | erster Lauf: XP und Beute trotz Tod, Kampagne lief weiter. Korrigiert: Rücksprung auf den Stand vor der Aktivität, verlorene Eingaben gezählt; endgültiger Tod getrennt |
+| Gildenarbeit | erster Lauf: einheitliches Band um das PC-Level. Korrigiert: Questfamilien der Engine auf der Gebietsgefahr |
 | Folgebegegnungen und Regeneration | nicht modelliert: Kämpfe einer Aktivität sind unabhängig, Erschöpfung wirkt nur über Fehlschlag und Tränke |
 | Reisezeit | abstrakte Reisetage je Ortsstufe; später aus dem Reiselabor (echte Atlasrouten) |
-| LE und Effektwirkung | **Proxy**; ein Ordnungsmaß, keine Kampfvorhersage |
+| LE und Effektwirkung | **Proxy**; ein Ordnungsmaß, keine Kampfvorhersage. Kombinationen ohne LE-Nutzen sind Prüffälle, keine erwiesenen Fehler (WIRT-GPT-06) |
 | Verhalten in E und höher | Modell ohne Beobachtung |
 | Sortimentsvarianten V1–V6 | **Konzeptvarianten**, nicht im Produkt |
 | D–S | Formel fortgeschrieben, kein Inhalt vorhanden |

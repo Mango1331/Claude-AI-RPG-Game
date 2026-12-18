@@ -219,6 +219,9 @@ export function payContract(adv, offer, ref) {
  * One contract's way: there, the work at the site (fights or site work), the retreat rules, back home. offer.work
  * (optional, e.g. a Guild hunt of adventure/loop.mjs): {situation(adv, k), until(adv), max} replaces the board row's
  * fights: fights of its situation until its goal is met (until) or max fights; not met then = outcome 'short'.
+ * Apart (GPT-Gegenreview ASL-04): reached (he arrived at the site), work (the outcome at the site), home ('arrived',
+ * 'there' when he never left it, 'returned' when he turned back on the way home and did not get there after two more
+ * tries with a rest, 'death', 'stuck'). Work done but not home: outcome 'stranded', never a payout away from home.
  */
 export function job(adv, model, offer, home, opts = {}) {
   const risk = adv.profile.risk, out = { fam: offer.fam, level: offer.level, site: offer.site, ring: offer.ring, fights: [], outcome: null };
@@ -229,6 +232,7 @@ export function job(adv, model, offer, home, opts = {}) {
     return r;
   };
   const go = travel(offer.site);
+  out.reached = go.outcome === 'arrived';
   out.out = { outcome: go.outcome, minutes: go.minutes, halts: go.halts.length, ...(go.outcome === 'death' ? { foes: go.halts.at(-1)?.fight?.foes || [] } : {}) };
   if (go.outcome === 'death') return { ...out, outcome: 'death' };
   if (go.outcome === 'arrived') {
@@ -254,12 +258,18 @@ export function job(adv, model, offer, home, opts = {}) {
     }
     if (!out.outcome) out.outcome = !work || work.until(adv) ? 'done' : 'short';
   } else out.outcome = go.outcome === 'returned' ? 'retreat' : 'stuck';
+  out.work = out.outcome;
   if (adv.s.scene.at !== home) {
-    const back = travel(home);
-    out.back = { outcome: back.outcome, minutes: back.minutes, halts: back.halts.length, ...(back.outcome === 'death' ? { foes: back.halts.at(-1)?.fight?.foes || [] } : {}) };
-    if (back.outcome === 'death') return { ...out, outcome: 'death' };
-    if (!['arrived', 'returned'].includes(back.outcome)) return { ...out, outcome: 'stuck' };
-  }
+    let back = travel(home), tries = 1, minutes = back.minutes, halts = back.halts.length;
+    while (back.outcome === 'returned' && adv.s.scene.at !== home && tries < 3) {
+      recover(adv, { maxHours: 8, to: 0.9, why: 'rest before setting out for home again' });
+      back = travel(home); tries++; minutes += back.minutes; halts += back.halts.length;
+    }
+    out.back = { outcome: back.outcome, minutes, halts, tries, ...(back.outcome === 'death' ? { foes: back.halts.at(-1)?.fight?.foes || [] } : {}) };
+    if (back.outcome === 'death') return { ...out, home: 'death', outcome: 'death' };
+    out.home = adv.s.scene.at === home ? 'arrived' : back.outcome === 'returned' ? 'returned' : 'stuck';
+    if (out.home !== 'arrived') return { ...out, outcome: out.outcome === 'done' ? 'stranded' : 'stuck' };
+  } else out.home = 'there';
   return out;
 }
 
@@ -298,16 +308,21 @@ export function career(adv, model, { strategy: S, home, deathPolicy = 'reload', 
       run.deaths++;
       run.jobs.push({ ...res, input: in0, minute: adv.minute - minute0, pc_level: adv.pc.level });
       if (deathPolicy === 'end') { run.ended = 'death'; break; }
+      // the limit before the reload (ASL-02): maxReloads reloads at most, none at 0
+      if (run.reloads >= maxReloads) { run.ended = 'reload-limit'; break; }
       const overhead = Math.round(adv.streams.get('econ.reload').band(model.risk.death_reload_inputs || 6));
       adv.count('inputs.reload', overhead);
       run.lost_inputs += inputsOf(adv) - in0;
       adv.journal.restore(snap, `death in ${ref}`);
       run.reloads++;
-      if (run.reloads > maxReloads) { run.ended = 'reload-limit'; break; }
       continue;
     }
+    // work done but not home: no payout away from home, the run ends visibly (ASL-04)
+    if (res.outcome === 'stranded') { run.jobs.push({ ...res, pay: 0, quest_xp: 0, input: in0, minute: adv.minute - minute0, pc_level: adv.pc.level }); run.ended = 'stranded'; break; }
+    // his own share as the journal has it, the reward before the split apart (ASL-03)
+    const g0 = adv.pc.gold, x0 = adv.journal.totals().xp?.quest || 0;
     const pay = res.outcome === 'done' ? payContract(adv, offer, ref) : null;
-    run.jobs.push({ ...res, pay: pay?.pay_gold ?? 0, quest_xp: pay?.xp ?? 0, input: in0, minute: adv.minute - minute0, pc_level: adv.pc.level });
+    run.jobs.push({ ...res, pay: adv.pc.gold - g0, quest_xp: (adv.journal.totals().xp?.quest || 0) - x0, pay_gross: pay?.pay_gold ?? 0, xp_gross: pay?.xp ?? 0, input: in0, minute: adv.minute - minute0, pc_level: adv.pc.level });
     levelUp();
     run.min_gold = Math.min(run.min_gold, adv.pc.gold);
   }

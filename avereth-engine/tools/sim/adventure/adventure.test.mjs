@@ -17,6 +17,7 @@ import { coinMove } from '../../../src/v4/cash.js';
 import { enterHall, leaveHall, register, readBoard, playable, huntCount, accept, turnIn } from './guild.mjs';
 import { check } from './invariants.mjs';
 import { adventure } from './loop.mjs';
+import { job } from '../econ/career.mjs';
 
 const { c } = await loadEngine(null);
 const model = await econModel();
@@ -98,7 +99,7 @@ test('runner: adventure.run repeats byte for byte; rows carry the loop’s count
   const cfg = { task: 'adventure.run', reps: 2, defaults: { level: 1, max_contracts: 3 }, grid: { strategy: ['vorsichtig'], cls: ['rogue'] } };
   const x = await run(cfg), y = await run(cfg);
   assert.equal(JSON.stringify(x.rows), JSON.stringify(y.rows));
-  assert.ok(x.rows.every((r) => r.status === 'ok' && r.violation_count === 0 && r.contracts >= 1));
+  assert.ok(x.rows.every((r) => r.status === 'ok' && r.violation_count === 0 && r.attempts >= 1));
   assert.equal(x.summary.violations, 0);
 });
 
@@ -120,4 +121,51 @@ test('series (Etappe 7): strategies paired on the same seed, pooled per series a
   assert.deepEqual(v.summary.paired.map((p) => [p.variant, p.series, p.pairs]).sort(), [['hp', 'beobachtet', 1], ['product', 'beobachtet', 1]]);
   const bought = x.rows.filter((r) => r.label === 'sofortkaeufer' && /F/.test(r.gear_ranks));
   assert.ok(bought.every((r) => r.gear_gold > 0), 'worn bought gear has an engine price');
+});
+
+test('review B (ASL-02): a reload takes the cycle’s purchases and nights back; effort keeps them; the limit is checked before the reload', () => {
+  const S = { ...STRATEGIES.draufgaenger, work_offset: [4, 5, 6], potion_stock: 0, comfort: 1 };
+  const a = make(4, { cls: 'warrior', level: 1, potions: { hp: 0 } }, 'draufgänger');
+  const r = adventure(a, model, { strategy: S, home: HOME, maxContracts: 1 });
+  assert.ok(r.deaths >= 1, 'the probe dies');
+  const kept = (cause) => a.journal.entries.filter((e) => e.t === 'coin.changed' && e.cause === cause).length;
+  assert.equal(r.lodging, kept('lodging'), 'nights in the valid state = nights booked and kept');
+  assert.ok(r.effort.discarded.lodging >= 1 && r.effort.attempts >= 1 && r.effort.reloads === r.reloads);
+  assert.ok(r.effort.min_gold_seen <= r.min_gold);
+  // limit 0: no reload at all, the run ends at the first death
+  const b = make(4, { cls: 'warrior', level: 1, potions: { hp: 0 } }, 'draufgänger');
+  const z = adventure(b, model, { strategy: S, home: HOME, maxContracts: 3, maxReloads: 0 });
+  assert.deepEqual([z.ended, z.reloads, b.journal.reverted.length], ['reload-limit', 0, 0]);
+  // the stubborn stress case keeps the hunt; the normal player gives it up after two deaths on it
+  const c = make(4, { cls: 'warrior', level: 1, potions: { hp: 0 } }, 'draufgänger');
+  const y = adventure(c, model, { strategy: S, home: HOME, maxContracts: 6, avoidAfter: 2 });
+  assert.ok(Object.values(y.memory.quest).every((n) => n <= 2), 'never a third death on the same hunt');
+});
+
+test('review B (ASL-03): the log’s pay and Quest XP are his own share and add up to the journal, solo and in a group', () => {
+  for (const [seed, S, spec] of [[3, STRATEGIES.vorsichtig, { cls: 'mage', level: 1 }], [5, STRATEGIES.gruppe1, { cls: 'warrior', level: 1, companions: [{ cls: 'mage' }] }]]) {
+    const a = make(seed, spec);
+    const r = adventure(a, model, { strategy: S, home: HOME, maxContracts: 4, idleDays: 0 });
+    const kept = r.contracts.filter((x) => !x.reverted);
+    assert.equal(kept.reduce((n, x) => n + (x.quest_xp || 0), 0), r.xp_by.quest || 0);
+    assert.equal(kept.reduce((n, x) => n + (x.pay || 0), 0), (r.gold_by.quest || 0) + (r.gold_by.share_out || 0));
+    if (spec.companions) assert.ok(kept.some((x) => (x.pay_gross ?? 0) > (x.pay ?? 0)), 'the group’s gross is more than his share');
+  }
+});
+
+test('review B (ASL-04): turned back is not arrived; work done means home; a way home turned back is tried again', () => {
+  // seed 1 turns back on the way out (journey.test.mjs): no arrival, no slack
+  const a = make(1, { cls: 'warrior', level: 6 }, 'vorsichtig');
+  const j = journey(a, { to: 'loc.blackgate', danger: { level: 'pc', offset: [-1, 1] }, deadlineMinute: 999999 });
+  assert.equal(j.outcome, 'returned');
+  assert.deepEqual([j.deadline.arrival, j.deadline.slack, j.deadline.late, j.deadline.status], [null, null, null, 'not arrived']);
+  const probe = { fam: 'probe', site: 'loc.blackgate', level: 6, row: { fight: false } }, danger = { level: 'pc', offset: [-1, 1] };
+  // seed 37: arrived, work done, turned back on the way home, home on the second try: done, and at home
+  const b = make(37, { cls: 'warrior', level: 6 }, 'vorsichtig');
+  const x = job(b, model, probe, HOME, { danger });
+  assert.deepEqual([x.reached, x.work, x.home, x.back.tries, x.outcome, b.s.scene.at], [true, 'done', 'arrived', 2, 'done', HOME]);
+  // seed 8: turned back twice on the way home, then killed: death, never done away from home
+  const d = make(8, { cls: 'warrior', level: 6 }, 'vorsichtig');
+  const y = job(d, model, probe, HOME, { danger });
+  assert.deepEqual([y.reached, y.home, y.outcome], [true, 'death', 'death']);
 });

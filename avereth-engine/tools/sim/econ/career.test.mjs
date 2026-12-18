@@ -96,11 +96,14 @@ test('party: the payout is shared by the engine (splitPool in settleQuest), XP t
   const ids = Object.keys(a.s.party.members);
   const purse0 = ids.map((id) => a.s.entities[id].sheet.gold || 0);
   const r = career(a, model, { strategy: STRATEGIES.gruppe2, home: HOME, maxJobs: 3 });
-  const pay = r.jobs.reduce((n, j) => n + (j.pay || 0), 0);
+  const pay = r.jobs.reduce((n, j) => n + (j.pay_gross || 0), 0);
   assert.ok(pay > 0);
   let shares = 0;
-  for (const j of r.jobs.filter((x) => x.pay)) { const s = splitPool(j.pay, ['pc', ...ids]); shares += s[ids[0]] + s[ids[1]]; }
+  for (const j of r.jobs.filter((x) => x.pay_gross)) { const s = splitPool(j.pay_gross, ['pc', ...ids]); shares += s[ids[0]] + s[ids[1]]; }
   assert.equal(-(r.gold_by.share_out || 0), shares);
+  // ASL-03: the log's own share is his net as the journal has it, gross and net apart
+  assert.equal(r.jobs.reduce((n, j) => n + (j.pay || 0), 0), (r.gold_by.quest || 0) + (r.gold_by.share_out || 0));
+  assert.equal(r.jobs.reduce((n, j) => n + (j.quest_xp || 0), 0), r.xp_by.quest || 0);
   assert.equal(ids.reduce((n, id, i) => n + (a.s.entities[id].sheet.gold || 0) - purse0[i], 0), shares);
   assert.ok(a.journal.entries.some((e) => e.t === 'xp.changed' && e.cause === 'quest' && e.id === ids[0]));
 });

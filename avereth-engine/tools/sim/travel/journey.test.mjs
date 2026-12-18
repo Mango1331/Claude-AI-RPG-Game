@@ -29,7 +29,8 @@ test('a halt splits the way, the travel minutes add up to the plan (no double bo
 });
 
 test('turning back: the way home is the way travelled out, computed by the engine from the passage', () => {
-  const { a, r } = go(6, { cls: 'warrior', level: 6 }, { to: 'loc.blackgate', danger: { level: 'pc', offset: [-1, 1] } });
+  // seed 1: he turns back (the seed moved with the journeys' own halt tags, review B)
+  const { a, r } = go(1, { cls: 'warrior', level: 6 }, { to: 'loc.blackgate', danger: { level: 'pc', offset: [-1, 1] } });
   assert.equal(r.outcome, 'returned');
   assert.equal(r.at, 'loc.glassmere');
   assert.equal(a.s.scene.at, 'loc.glassmere');

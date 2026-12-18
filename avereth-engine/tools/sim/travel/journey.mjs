@@ -81,6 +81,10 @@ const hpPotions = (adv) => Object.values(adv.s.objects || {}).filter((o) => o.ho
  */
 export function journey(adv, { to, prefer = 'fast', travel = null, danger = {}, obstacleMinutes = 30, deadlineMinute = null, maxHalts = 6, know: reported = [] } = {}) {
   const c = adv.c, from = adv.s.scene.at, minute0 = adv.minute, n0 = adv.journal.entries.length;
+  // the journey's own number: its halts' situations (and the refs of their foes) are never those of an earlier journey
+  // (a ref used again names the earlier person or group to the product's world; review B, a second way home)
+  adv.count('journeys');
+  const jn = adv.counters.journeys;
   know(adv, [to, ...reported]);
   const P = plannerOf(adv, { prefer, travel });
   const assumptions = new Set(P.lab ? ['travel-profile'] : []);
@@ -113,7 +117,7 @@ export function journey(adv, { to, prefer = 'fast', travel = null, danger = {}, 
     halts.push(halt);
     if (d.kind === 'danger') {
       assumptions.add('road-foes');
-      const sit = dangerSituation(adv, d.road.site, danger, `h${k}`);
+      const sit = dangerSituation(adv, d.road.site, danger, `j${jn}.h${k}`);
       const r = fight(adv, sit, { path: 'play', trace: 'none' });
       halt.fight = { outcome: r.outcome, foes: r.foes.map((f) => `${f.anchor || f.npc}@${f.level}`), rounds: r.rounds, decisions: r.decisions, xp: r.xp.pc || 0, potions: r.items_used, hp_after: r.after.hp, ...(r.returned ? { returned: r.returned } : {}) };
       if (r.outcome === 'death') { outcome = 'death'; break; }
@@ -140,11 +144,13 @@ export function journey(adv, { to, prefer = 'fast', travel = null, danger = {}, 
   const entries = adv.journal.entries.slice(n0);
   const byCause = {};
   for (const e of entries.filter((x) => x.t === 'time.advanced')) byCause[e.cause] = (byCause[e.cause] || 0) + e.minutes;
-  const arrival = ['arrived', 'returned'].includes(outcome) ? adv.minute : null;
+  // ASL-04: the deadline counts the arrival at the destination only; turned back is not arrived (no slack)
+  const arrival = outcome === 'arrived' ? adv.minute : null;
   return {
     ...base, outcome, at: adv.s.scene.at, planned_minutes: first.minutes, km: first.km == null ? null : Math.round(first.km * 10) / 10,
     minutes: adv.minute - minute0, minutes_by_cause: byCause, stretches, halts, rests,
-    deadline: deadlineMinute == null ? null : { arrival, slack: arrival == null ? null : deadlineMinute - arrival, late: arrival == null || arrival > deadlineMinute },
+    deadline: deadlineMinute == null ? null : { arrival, slack: arrival == null ? null : deadlineMinute - arrival, late: arrival == null ? null : arrival > deadlineMinute,
+      status: arrival == null ? 'not arrived' : arrival > deadlineMinute ? 'late' : 'on time' },
     end: { hp: adv.pc.hp, mp: adv.pc.mp, sta: adv.pc.sta, level: adv.pc.level },
     assumptions: [...assumptions], status_detail: assumptions.size ? 'lab' : 'product',
   };

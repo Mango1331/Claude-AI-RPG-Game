@@ -26,7 +26,7 @@ export const journeyTask = {
       fights: fights.length, fights_won: fights.filter((h) => h.fight.outcome === 'win').length, fled: fights.filter((h) => h.fight.outcome === 'fled').length,
       turned_back: r.halts.some((h) => h.decision === 'turn back'), rest_hours: (r.rests || []).reduce((n, x) => n + x.hours, 0),
       xp: fights.reduce((n, h) => n + h.fight.xp, 0), potions: fights.reduce((n, h) => n + h.fight.potions, 0),
-      late: r.deadline ? r.deadline.late : null, slack: r.deadline?.slack ?? null, end: r.end ?? null, assumptions: r.assumptions, status_detail: r.status_detail,
+      late: r.deadline ? r.deadline.late : null, deadline_status: r.deadline?.status ?? null, slack: r.deadline?.slack ?? null, end: r.end ?? null, assumptions: r.assumptions, status_detail: r.status_detail,
       halt_log: r.halts,
     };
   },
@@ -41,13 +41,15 @@ export const journeyTask = {
       return { cell, n, arrived: wilson(cnt((r) => r.outcome === 'arrived'), n), returned: wilson(cnt((r) => r.outcome === 'returned'), n), death: wilson(cnt((r) => r.outcome === 'death'), n),
         other: cnt((r) => !['arrived', 'returned', 'death'].includes(r.outcome)), planned: plans.length === 1 ? plans[0] : plans, minutes: band(rr.map((r) => r.minutes)), travel: band(rr.map((r) => r.by_cause.travel || 0)),
         halts: mean((r) => r.halts), fights: mean((r) => r.fights), rest_hours: mean((r) => r.rest_hours), xp: mean((r) => r.xp), potions: mean((r) => r.potions),
-        late: rr.some((r) => r.late != null) ? wilson(cnt((r) => r.late), n) : null, lab: rr.some((r) => r.status_detail === 'lab') };
+        // deadline: on time, late and not arrived, each over all journeys of the cell (ASL-04)
+        deadline: rr.some((r) => r.deadline_status) ? { on_time: cnt((r) => r.deadline_status === 'on time'), late: cnt((r) => r.deadline_status === 'late'), not_arrived: cnt((r) => r.deadline_status === 'not arrived'), n } : null,
+        lab: rr.some((r) => r.status_detail === 'lab') };
     });
     return { rows: rows.length, errors: rows.length - ok.length, cells };
   },
   report(summary) {
-    const L = ['# travel.journey', '', `${summary.rows} rows, ${summary.errors} errors`, '', '| cell | n | arrived | returned | death | planned | minutes (median) | travel (median) | halts | fights | rest h | late |', '|---|---|---|---|---|---|---|---|---|---|---|---|'];
-    for (const x of summary.cells) L.push(`| ${md(x.cell)}${x.lab ? " (lab)" : ""} | ${x.n} | ${fmtShare(x.arrived)} | ${fmtShare(x.returned)} | ${fmtShare(x.death)} | ${Array.isArray(x.planned) ? x.planned.join('/') : x.planned ?? '–'} | ${x.minutes.median} | ${x.travel.median} | ${x.halts} | ${x.fights} | ${x.rest_hours} | ${x.late ? fmtShare(x.late) : '–'} |`);
+    const L = ['# travel.journey', '', `${summary.rows} rows, ${summary.errors} errors`, '', '| cell | n | arrived | returned | death | planned | minutes (median) | travel (median) | halts | fights | rest h | deadline: on time / late / not arrived |', '|---|---|---|---|---|---|---|---|---|---|---|---|'];
+    for (const x of summary.cells) L.push(`| ${md(x.cell)}${x.lab ? " (lab)" : ""} | ${x.n} | ${fmtShare(x.arrived)} | ${fmtShare(x.returned)} | ${fmtShare(x.death)} | ${Array.isArray(x.planned) ? x.planned.join('/') : x.planned ?? '–'} | ${x.minutes.median} | ${x.travel.median} | ${x.halts} | ${x.fights} | ${x.rest_hours} | ${x.deadline ? `${x.deadline.on_time} / ${x.deadline.late} / ${x.deadline.not_arrived} of ${x.deadline.n}` : '–'} |`);
     return L.join('\n');
   },
 };

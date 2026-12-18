@@ -1,6 +1,6 @@
 # Frontier II · Balancepatch für den persönlichen F/E-Spieltest
 
-**Stand nach den gezielten Gegenproben** · Der Vergleich der erworbenen Builds läuft. Keine Übernahme, keine persönliche Installation und keine Freigabe. Der [Auftrag](../FOLGEAUFTRAG_BALANCEPATCH.md) und der [Gegenreview zu Frontier](../GPT_GEGENREVIEW.md) gelten gemeinsam. Der Umfang des Folgeauftrags ersetzt die frühere kleine Abschlussprobe.
+**Fährte ist eingefroren** · Der aktive Export und der isolierte Host sind geprüft. Die Bestätigung der Laufbahnen und Dungeons läuft. Keine Übernahme, keine persönliche Installation und keine Freigabe. Der [Auftrag](../FOLGEAUFTRAG_BALANCEPATCH.md) und der [Gegenreview zu Frontier](../GPT_GEGENREVIEW.md) gelten gemeinsam. Der Umfang des Folgeauftrags ersetzt die frühere kleine Abschlussprobe.
 
 ## Ausgangspunkt
 
@@ -17,6 +17,8 @@ Die Kontrollbrücke vergleicht eine Wiederholung je Fall der alten Abschlussläu
 * [Hauptlaufbahnen nach Klasse und Profil](H-tabellen.md) · [Passivdaten](F2-passivdaten.md)
 * [Brettwahl und Standwache](F2-brettdaten.md) · [Kassen und Investitionen](F2-kasse.md)
 * [Optimierung und technische Gegenproben](OPTIMIERUNG.md) · [Kampf und Heilung](F2-handlung.md) · [Orte und Laufbahnen](O-tabellen.md)
+* [Bezahlte Builds und Korrektur des Schutzwechsels](F2-invest.md) · [O-Builds vor Korrektur](O-builds.md) · [E-Prüfungen vor Korrektur](O-late.md)
+* [Bestätigung mit 51.264 Kämpfen](F2-Vkampf.md) · [Spieltest und Änderungen](SPIELTEST.md) · [Technische Prüfung](ABNAHME.md)
 * [Aktionen, Schutz und Krit](F2-combat.md) · [Dungeonverträge](F2-dungeon.md)
 * [Gilde, Einstiegsangebot, Lohn und feste Gruppen](F2-board.md)
 * [Motive, Ablehnung, Wechsel und Seltenheit](F2-passive.md)

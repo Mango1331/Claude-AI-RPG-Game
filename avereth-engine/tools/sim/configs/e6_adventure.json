@@ -1,0 +1,7 @@
+{
+  "_note": "Etappe 6 · the shared adventure loop: from level 1 at Glassmere, registration at the Guild, the day's board of the engine, a world hunt he can play, purchases on the HUD path, journeys with PULSE, hunts and fights on the play path, rests, the turn-in at the desk, points and developments, promotion; the state checked after every step. No playable hunt on the board: one day's wait, then the economy lab's board (marked). 20 contracts or level 29, reload.",
+  "task": "adventure.run",
+  "reps": 8,
+  "defaults": { "level": 1, "potions": { "hp": 1 }, "max_contracts": 20, "stop_level": 29, "death_policy": "reload" },
+  "grid": { "strategy": ["sofortkaeufer", "vorsichtig", "draufgaenger", "gruppe1", "gruppe2"], "cls": ["warrior", "mage", "rogue"] }
+}

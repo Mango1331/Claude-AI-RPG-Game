@@ -8,9 +8,10 @@
 // Placing foes is a LAB MAPPING of what a narrator reports (status "lab"); their profiles, levels' effects, gear,
 // sheets and everything after are the engine's.
 //
-// situation = {tag, band='MEDIUM', opening='pc'|'foe', foes: [{anchor, level, count=1, type='normal', band?} |
+// situation = {tag, band='MEDIUM', opening='pc'|'foe', foes: [{anchor, species?, level, count=1, type='normal', band?} |
 //              {npc: template, cls?, level, count=1, band?}]}
 // level: a number, [lo, hi] (drawn by the situation's lab stream), or null (the engine draws it as materialise does).
+// species: the narrator's word for them (e.g. a contract's "slate crow" on the body plan raptor); default a word that maps back.
 import { applyWorld } from '../../../src/v4/world.js';
 import { materialise } from '../../../src/engine.js';
 import { speciesAnchor } from '../../../src/content.js';
@@ -71,7 +72,7 @@ export function spawn(adv, situation) {
       const a = c.anchors.get(g.anchor);
       if (!a) throw Error(`unknown anchor ${g.anchor}`);
       const joinRef = refOf[a.id];
-      const delta = { type: 'creature.new', ref: joinRef || `cre.${tag}_${k}`, ...(joinRef ? { more: true } : {}), species: speciesFor(c, a.id), anchor: a.id, count: n,
+      const delta = { type: 'creature.new', ref: joinRef || `cre.${tag}_${k}`, ...(joinRef ? { more: true } : {}), species: g.species || speciesFor(c, a.id), anchor: a.id, count: n,
         threat: true, present: true, life_stage: 'adult', population: 'independent', desc: Array.from({ length: n }, () => `a ${a.name.toLowerCase()}`), band };
       const w = bookWorld(adv, delta, `${n} ${a.name} ahead.`);
       made = (w.events || []).filter((e) => e.t === 'entity.created').map((e) => e.d.entity.id);

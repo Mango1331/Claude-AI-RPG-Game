@@ -17,7 +17,7 @@ Bericht, Etappenstand und Bedienung auf `main`: `recherche/AVERETH_ADVENTURE_SIM
 | `travel/` | Reise: Atlasrouten, Profile, PULSE-Spur; dazu die Bindung an den gemeinsamen Zustand | übernommen von `experiment/travel-simulation-lab` `6ebfb4ec` |
 | `econ/` | Wirtschaft: Produktadapter, Markt, Strategien, Effektbepreisung, Schnellmodus mit vorläufigen Kampfbändern, Gegenproben G1–G7 | übernommen von `experiment/economy-simulation-lab` `3bb2f4cf` |
 | `progression/` | Entwicklung zwischen den Kämpfen (Punkte, Angebote, Antworten), Klassenevolution, Ausrüstungseffekte, Build-Vergleich, Ward-Probe | neu; Klassenforschung `experiment/class-skill-development` `33f9180a` als fachliche Vorlage |
-| `adventure/` | Gemeinsamer Abenteuerablauf: Auftrag, Einkauf, Reise, Kampf, Erholung, Belohnung, Aufstieg | neu |
+| `adventure/` | Gemeinsame Abenteuerschleife: Gildenauftrag über Brett und Schalter des Produkts, Einkauf, Reise, Jagd und Kampf, Erholung, Abgabe, Aufstieg; Zustandsprüfung nach jedem Schritt | neu |
 | `combat.mjs`, `balance/` | bestehender Kampf-Harness (10B) und Balance-Matrix, unverändert; Doku in [COMBAT_HARNESS.md](COMBAT_HARNESS.md) | A0 |
 
 Grundsatz: **Ein Abenteurer ist ein echter Engine-Zustand.** Jedes Modul ändert ihn nur über Engine-Ereignisse, die Engine-
@@ -39,6 +39,7 @@ node tools/sim/cli.mjs run tools/sim/configs/e4_fast.json --workers auto        
 node tools/sim/cli.mjs run tools/sim/configs/e5_builds.json --workers auto       # Build-Vergleich bei gleichem Budget
 node tools/sim/cli.mjs run tools/sim/configs/e5_ward.json --workers auto         # Ward gegen Angriff (Klassen-Fachplan §1)
 node tools/sim/cli.mjs run tools/sim/configs/e5_career.json --workers auto       # Laufbahnen mit Entwicklung
+node tools/sim/cli.mjs run tools/sim/configs/e6_adventure.json --workers auto    # gemeinsame Abenteuerschleife
 node tools/sim/cli.mjs run <config.json> --workers auto       # Worker-Threads
 node tools/sim/cli.mjs test                                    # alle Werkzeugtests (tools/sim/**/*.test.mjs)
 ```
@@ -194,3 +195,30 @@ von `tactics.fight`. `progression.ward`: `cls`, `level`, `kit`, `stats`, `potion
 
 Nicht abgebildet: Passive brauchen Belege außerhalb des Kampfes (gewürfelte Proben, `state.deeds`), die das Labor nicht
 erzeugt; Lernziele mit Lehrer, Buch oder Stein (`finalizeGrowth`) ebenso.
+
+### Abenteuer (`adventure/`)
+
+`adventure(abenteurer, model, {strategy, home, build, deathPolicy, maxContracts, stopLevel, maxDays, fallback})`
+([adventure/loop.mjs](adventure/loop.mjs)) ordnet die Module zu einer Schleife: Auftrag → Einkauf → Reise → Kampf oder
+Rückzug → Ressourcen und Erholung → Belohnung → Aufstieg → von vorn. Nach jedem Schritt prüft
+[adventure/invariants.mjs](adventure/invariants.mjs) den Zustand; eine Verletzung wird mit dem Schritt gemeldet, nie
+repariert.
+
+| Schritt | Engine (Produktweg) | Labor |
+|---|---|---|
+| Auftrag | Gilde des Produkts ([adventure/guild.mjs](adventure/guild.mjs)): Halle der Stadt aus dem Content, `guild.register` und Karte über `nativePay`, Tagesbrett `boardFor` → `engineBoard` → `postBoard`, `quest.accept`, `quest.turn_in`, `quest.abandon`, `guild.promote` | Wahl unter den Aushängen: eine Weltjagd (DEFEAT mit Jagdgebiet), Levelfenster nach dem Arbeitswunsch der Strategie, dann der Lohn. Andere Arten brauchen die Erzählung und bleiben hängen (gezählt). Ohne spielbare Jagd: ein Tag Warten auf das nächste Brett, dann das Brett des Wirtschaftslabors (`fallback: 'lab'`, markiert) |
+| Einkauf, Nacht | `town()` aus `econ/career.mjs` | wie Etappe 4 |
+| Reise | `journey()` | – |
+| Jagd und Kampf | `fight()`; gezählt wird mit `defeatTally` der Engine | Gruppen der Vertragsart (Art auf ihrem Körperbau, Level im Fenster, 1–3 je Kampf; `hunt-groups`) bis die Engine genug Tötungen zählt; Rückzugsregeln des Profils |
+| Belohnung | `quest.turn_in` (`completeContract`: Lohn, Quest-XP, Anteile, Anrechnung) | – |
+| Aufstieg | `develop()` aus Etappe 5; Beförderung, wenn `promotion()` sie erlaubt | – |
+| Tod | – | Rücksprung auf den Stand vor dem ganzen Zyklus (`reload`) oder Ende (`end`) |
+
+Zustandsprüfungen: Börse = Startgold + gebuchte Münzbewegungen und nie unter 0; jeder Auftrag höchstens einmal
+abgeschlossen und je Referenz höchstens eine Gutschrift; HP, MP und STA in ihren Grenzen; XP im Band des Levels; kein
+offener Kampf zwischen den Schritten; Gegenstände mit ganzer, nicht negativer Menge und bekanntem Halter; Journal mit
+einer Zeile je Ereignis.
+
+Fallschlüssel `adventure.run`: `cls`, `level`, `potions`, `strategy`, `strategy_overrides`, `profile`, `companions`,
+`build`, `home`, `death_policy`, `max_contracts`, `stop_level`, `max_days`, `market`, `fallback` (`lab` oder `wait`),
+`idle_days`, `retries`, `max_fights`.

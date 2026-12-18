@@ -32,13 +32,13 @@ export const SITE_WORK_MINUTES_PER_INPUT = 10; // lab assumption: non-fight work
 export const RING_WEIGHTS = [0.5, 0.35, 0.15]; // lab assumption: how far the board's sites lie (R0 own countryside …)
 const INPUTS = ['trade', 'equip', 'fight', 'travel', 'rest', 'contract', 'site', 'reload'];
 
-const company = (adv) => following(adv.s).map((m) => m.who);
+export const company = (adv) => following(adv.s).map((m) => m.who);
 const book = (adv, events, cause, ref = null) => adv.journal.book(events, { module: 'econ', cause, ref });
 export const inputsOf = (adv) => INPUTS.reduce((n, k) => n + (adv.counters[`inputs.${k}`] || 0), 0);
 const hpShare = (adv) => adv.pc.hp / deriveCharacter(adv.pc, adv.c).maxHp;
 const carried = (adv, f) => Object.values(adv.s.objects || {}).filter((o) => o.holder?.entity === 'pc' && f(o));
-const hpPotions = (adv) => carried(adv, (o) => /healing potion/i.test(o.name || '')).reduce((n, o) => n + (o.qty ?? 1), 0);
-const clearScene = (adv) => {
+export const hpPotions = (adv) => carried(adv, (o) => /healing potion/i.test(o.name || '')).reduce((n, o) => n + (o.qty ?? 1), 0);
+export const clearScene = (adv) => {
   const behind = adv.s.scene.present.filter((id) => id !== 'pc' && !company(adv).includes(id));
   if (behind.length) book(adv, behind.map((id) => ({ t: 'scene.left', d: { id } })), 'halt');
 };
@@ -215,7 +215,12 @@ export function payContract(adv, offer, ref) {
 }
 
 // ------------------------------------------------------------------------------------------------ job
-function job(adv, model, offer, home, opts) {
+/**
+ * One contract's way: there, the work at the site (fights or site work), the retreat rules, back home. offer.work
+ * (optional, e.g. a Guild hunt of adventure/loop.mjs): {situation(adv, k), until(adv), max} replaces the board row's
+ * fights: fights of its situation until its goal is met (until) or max fights; not met then = outcome 'short'.
+ */
+export function job(adv, model, offer, home, opts = {}) {
   const risk = adv.profile.risk, out = { fam: offer.fam, level: offer.level, site: offer.site, ring: offer.ring, fights: [], outcome: null };
   const travel = (to) => {
     const r = journey(adv, { to, danger: opts.danger || {} });
@@ -227,26 +232,27 @@ function job(adv, model, offer, home, opts) {
   out.out = { outcome: go.outcome, minutes: go.minutes, halts: go.halts.length };
   if (go.outcome === 'death') return { ...out, outcome: 'death' };
   if (go.outcome === 'arrived') {
-    const row = offer.row;
-    const n = row.fight ? Math.max(1, Math.round(adv.streams.get('econ.site').band(row.fights))) : 0;
-    if (!row.fight && row.core_inputs) {
+    const row = offer.row || {}, work = offer.work || null;
+    const n = work ? work.max : row.fight ? Math.max(1, Math.round(adv.streams.get('econ.site').band(row.fights))) : 0;
+    if (!work && !row.fight && row.core_inputs) {
       const work = Math.max(1, Math.round(adv.streams.get('econ.site').band(row.core_inputs)));
       adv.count('inputs.site', work);
       book(adv, [{ t: 'time.advanced', d: { minutes: work * SITE_WORK_MINUTES_PER_INPUT, why: 'site work' } }], 'site');
     }
     for (let k = 0; k < n && !out.outcome; k++) {
-      const r = fight(adv, siteSituation(adv, offer, k), { path: 'play', trace: 'none' });
+      if (work?.until(adv)) break;
+      const r = fight(adv, work ? work.situation(adv, k) : siteSituation(adv, offer, k), { path: 'play', trace: 'none' });
       adv.count('inputs.fight', r.decisions || 0);
       out.fights.push({ where: 'site', outcome: r.outcome, foes: r.foes.map((f) => `${f.anchor || f.npc}@${f.level}${f.type === 'elite' ? '*' : ''}`), rounds: r.rounds, potions: r.items_used, xp: r.xp.pc || 0, gold: r.gold, ...(r.returned ? { returned: r.returned } : {}) });
       if (r.outcome === 'death') return { ...out, outcome: 'death' };
       clearScene(adv);
       if (r.outcome !== 'win') { out.outcome = 'retreat'; break; }
-      if (k < n - 1) {
+      if (k < n - 1 && !work?.until(adv)) {
         if (hpShare(adv) < (risk.turnBackAt ?? 0) && !hpPotions(adv)) { out.outcome = 'retreat'; break; }
         if (hpShare(adv) < (risk.restBelow ?? 0)) recover(adv, { maxHours: 8, to: 0.9, why: 'rest at the site' });
       }
     }
-    if (!out.outcome) out.outcome = 'done';
+    if (!out.outcome) out.outcome = !work || work.until(adv) ? 'done' : 'short';
   } else out.outcome = go.outcome === 'returned' ? 'retreat' : 'stuck';
   if (adv.s.scene.at !== home) {
     const back = travel(home);

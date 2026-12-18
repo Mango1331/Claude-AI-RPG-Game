@@ -1,0 +1,5 @@
+HTTP 500 POST /api/horde/text-models
+error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+Unexpected token 'I', "Internal S"... is not valid JSON
+HTTP 500 POST /api/horde/status
+error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)

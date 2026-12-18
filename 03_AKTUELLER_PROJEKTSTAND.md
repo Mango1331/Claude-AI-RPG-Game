@@ -4,7 +4,9 @@
 
 ## Stand 18.12.2026
 
-**A0 .308 · [Nachtfalter](recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md) · [`0d9f8acf7`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0d9f8acf704e925ebb512d81a40371b5e28e6461)**. Nach positiver GPT-Gegenreview und persönlicher Sichtung ist `31e058153` integriert (ENT-515). Atlas, Schauglas, Reise, englische NPC-Bestätigungen zu gebuchten Aktionen und sieben Magieraktionen mit eigenem Nachhall sind übernommen. Weitere spektakuläre Zauberanimationen werden im Zuge der Rangerweiterungen entwickelt.
+**A0 .309 · [Ausrüstung I + II](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/11_UMSETZUNG_309.md) · [`5aa71dff9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/5aa71dff9e4195503dcd6957732559197592dde0)**. F/E mit 14 Varianten, einmaliger zusätzlicher Fundchance von 20 %, zwei garantierten Einzelstücken, Vergleich und Inspektion (ENT-516). Release 1.051/1.053 mit den beiden registrierten Altfällen. Isolierte ST-Abnahme 78/79. Der Nutzer akzeptierte den Horde-Hostfehler für diesen Commit als Ausnahme. Erweiterungsordner ersetzen und neu laden. Keine neuen Modellverträge.
+
+**.308 · [Nachtfalter](recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md) · [`0d9f8acf7`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0d9f8acf704e925ebb512d81a40371b5e28e6461)**. Nach positiver GPT-Gegenreview und persönlicher Sichtung ist `31e058153` integriert (ENT-515). Atlas, Schauglas, Reise, englische NPC-Bestätigungen zu gebuchten Aktionen und sieben Magieraktionen mit eigenem Nachhall sind übernommen. Weitere spektakuläre Zauberanimationen werden im Zuge der Rangerweiterungen entwickelt.
 
 Release nach Testarchitektur 2.0 bestanden mit 1.041/1.043, ausschließlich die registrierten Altfälle Scarp Hold und Gildenweg. [Sichtung](recherche/AVERETH_CREATIVE_PLAYGROUND/integration/Sichtung.html) · [Installation](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0d9f8acf704e925ebb512d81a40371b5e28e6461/avereth-engine/docs/BUILD_308_NACHTFALTER.md). Die persönliche Installation blieb unverändert. [Claudes Korrektur G1/G2/G4](testrun_10b/openrouter-naturtest-307k-vorbereitung/GPT_GEGENREVIEW.md) und der laufende OpenRouter-Naturtest bleiben separat.
 
@@ -15,7 +17,7 @@ Release nach Testarchitektur 2.0 bestanden mit 1.041/1.043, ausschließlich die 
 **Grundlage auf A0**
 
 - [Atlas IV .306 `2a3df80a`](recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/INTEGRATION_306.md) vereint Karte, Ortsbuch und Reiseplanung. Öffentliche Adressen werden beim Stadtbesuch bekannt.
-- [Testarchitektur 2.0](recherche/AVERETH_TESTARCHITEKTUR_2/README.md) mit aktuell 156 Dateien, `test:quick` und `test:release`. Spielprüfung über `npm run campaign`. Replay-Korpus und Goldreferenz sind archiviert.
+- [Testarchitektur 2.0](recherche/AVERETH_TESTARCHITEKTUR_2/README.md) mit aktuell 157 Dateien, `test:quick` und `test:release`. Spielprüfung über `npm run campaign`. Replay-Korpus und Goldreferenz sind archiviert.
 - [Handel Stufe 3 .304 `a4b83ba0`](recherche/AVERETH_HANDELSARCHITEKTUR/16_UMSETZUNG_STUFE_3.md) und [Stufen 0–2 `e9929a83`](recherche/AVERETH_HANDELSARCHITEKTUR/12_UMSETZUNG_STUFEN_0_2.md): eine Kasse, bindender Engine-Preis und ein gemeinsames Angebotsbuch (ENT-504–507).
 - [Kampfregie .303 `91cd56d1`](recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/13_INTEGRATION_303.md) mit dem Standard `adaptive` (ENT-499–503).
 - Streaming und Erinnerungsfilter .302. GLM-5.3-Flash `low` bleibt für alle Rollen Standard.
@@ -26,8 +28,8 @@ Release nach Testarchitektur 2.0 bestanden mit 1.041/1.043, ausschließlich die 
 | Zweck | Stand |
 |---|---|
 | Dokumentation und Originale | `main`. Produktcode liegt nur auf Branches. |
-| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .308 `0d9f8acf7` |
-| Aktive Verträge | Engine `4.3.0-c.6.6.308` (`CONTRACT_SINCE` .305) · Planner `plan-c2.0-book` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.3-atlas` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
+| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .309 `5aa71dff9` |
+| Aktive Verträge | Engine `4.3.0-c.6.6.309` (`CONTRACT_SINCE` .305) · Planner `plan-c2.0-book` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.3-atlas` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
 | Experimentreferenzen (nicht mergen) | Nachtfalter `31e058153` (in .308) · Rendering `aee56611a` (in .307) · Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `68210881` (Plan, Labor `0d3af7fb`) · Kontext `c1a49aee` |
 
 Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekannt.
@@ -42,7 +44,7 @@ Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekan
 |---|---|
 | **Persönlicher Test** | Kampfregie und [Handel](recherche/AVERETH_HANDELSARCHITEKTUR/README.md#nächster-persönlicher-usertest) beobachten. Kampagnen ab .305 sind fortsetzbar. Installation und Kosten separat freigeben. |
 | **Handel** | Die HU-07/08-Korrektur in `a4b83ba0` hat noch keinen eigenen Gegenreview ([16 §9](recherche/AVERETH_HANDELSARCHITEKTUR/16_UMSETZUNG_STUFE_3.md#9--nachtrag-letzte-korrektur-nach-gpt-gegenreview-18)). Folgeaufträge: Abbau der Wortregeln der Antwortseite und ein Feilschwurf. Die Balancing-Durchsicht der Richtpreise ist offen. |
-| **Ausrüstung** | [ENT-495–498](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md) · Designrichtung freigegeben. [Fachplan I + II auf A0 .308](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/09_FACHPLAN.md) zur [GPT-Gegenreview](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/10_GPT_GEGENREVIEW_AUFTRAG.md) vorgelegt. Urteil ausstehend. Umsetzung erst nach gesondertem Auftrag auf dem dann freigegebenen A0. |
+| **Ausrüstung** | [Umsetzung .309](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/11_UMSETZUNG_309.md) zur GPT-Gegenreview. Weitere Balance in der nächsten Runde. Persönliche Installation unverändert. |
 | **Quests** | [F/E-Familien](recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) auf A0. Häufigkeiten und Balance offen; höhere Ränge unverändert. Kreative Ideen: [Questwelt](recherche/AVERETH_KREATIVE_QUESTWELT/README.md) (QUEST-19). |
 | **Codekonsolidierung Phase 2** | [Befund-Backlog](recherche/AVERETH_CODEKONSOLIDIERUNG/02_BEFUNDE.md), offen und nicht beauftragt. Offene Punkte der [Problemliste .298](recherche/AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/ABSCHLIESSENDE_PROBLEMLISTE.md) siehe [Abgleich](recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/05_UMSETZUNG.md#abgleich-problemliste-298-n13). |
 | **Bühnenpflege** | UIR-GPT-02 bleibt offen. Duellstart und Streamwechsel auf echter Hardware, Firefox und längere Sitzungen sind unbelegt. [Restfragen](recherche/AVERETH_FEINSCHLIFF_I/BESTAND.md) zu Gruppen, Arcane Wave und IMM bleiben offen. |

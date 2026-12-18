@@ -1,12 +1,12 @@
 # Avereth · Die Rüstkammer der sieben Gebiete
 
-**18.12.2026 · Designrichtung freigegeben · Fachplan auf Basis von A0 .308 zur unabhängigen Gegenreview**
+**18.12.2026 · [Ausrüstung I + II auf A0 .309](11_UMSETZUNG_309.md) · [Produktcommit 5aa71dff9](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/5aa71dff9e4195503dcd6957732559197592dde0)**
 
-[**Fachplan I + II**](09_FACHPLAN.md) · [**Prüfauftrag an GPT**](10_GPT_GEGENREVIEW_AUFTRAG.md) · [Bisheriger GPT-Gegenreview und Nutzerentscheidungen ENT-495–498](08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md)
+[Umsetzung, Fundregeln und Abnahme](11_UMSETZUNG_309.md) · [Fachplan auf .308](09_FACHPLAN.md) · [Damals vorgelegte Prüffragen zur Planung](10_GPT_GEGENREVIEW_AUFTRAG.md) · [Ursprüngliche Nutzerentscheidungen](08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md)
 
-Der Fachplan verbindet Ausrüstung mit Kampf, gemeinsamem Angebotsbuch, Aufträgen und Heldenatelier. Er folgt einem Stück vom Fund bis zum Weiterverkauf. Die 14 vorgeschlagenen F/E-Wirkungen, Verteilungen und Fundorte sind Gegenstand der Prüfung. Die Gegenstandsinspektion kann mit dem vorhandenen Symbol beginnen. Drehung und Explosionsansicht bleiben vorgemerkt.
+Der Nutzer hat den Plan nach GPT-Gegenreview freigegeben. Für die zusätzliche reguläre Fundchance gelten **20 %** gemäß [ENT-516](../../ideenregister/REGISTER.md#ent-516). Die beiden festen Fundorte ersetzen dort den regulären Versuch. Der Nutzer hat bei 78/79 isolierten ST-Prüfungen den externen Horde-Fehler als Ausnahme akzeptiert. Der nächste Gegenreview betrifft die Umsetzung im Produkt. Drehung und Explosionsansichten bleiben vorgemerkt.
 
-[Planstand auf dem Experimentierbranch](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/6821088110b7b4194b0ce17275139528bf237b35/labor/gear) · Unabhängiges Urteil ausstehend. Die spätere Umsetzung erfordert einen gesonderten Auftrag auf dem dann freigegebenen A0. Keine Integration des Laborzweigs.
+[Historischer Laborstand](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/6821088110b7b4194b0ce17275139528bf237b35/labor/gear) · Die Implementierung entstand getrennt vom Labor auf Grundlage der freigegebenen .308.
 
 ## Ursprüngliche Forschung vor der Entscheidung
 
@@ -55,6 +55,6 @@ Die beiden höchsten Qualitäten automatisch auszuzeichnen wäre leichter zu erk
 - Die Anprobe verwendet Grundprofile und berechnet die vier Ausrüstungswerte samt aktiven einfachen Kampfwertboni. Weitere Wirkungen werden erläutert. Die Figuren zeigen die Grundform von Ausrüstung. Es gibt keine vollständige Kampfsimulation, keine Produktabnahme, keine historische Testkampagne und keine kostenpflichtigen Modellaufrufe.
 - Eigene Vektorsymbole, Screenshots der Sichtung und Bühnengrafiken aus A0 unter src/ui/stage mit rig.js, scenery und fonts. Die OFL-Lizenztexte der drei eingebetteten Schriften stehen im HTML. Keine übernommenen Grafiken der untersuchten Fremdspiele.
 
-Die seinerzeit offene Designfrage ist in [Kapitel 08](08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md) entschieden. Für den nächsten Schritt gilt der [Prüfauftrag zum Fachplan](10_GPT_GEGENREVIEW_AUFTRAG.md).
+Die seinerzeit offene Designfrage ist in [Kapitel 08](08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md) entschieden. Die spätere Umsetzungsfreigabe und ihre Abnahme stehen in [Kapitel 11](11_UMSETZUNG_309.md).
 
 > **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 1 Dateien (1.3 MiB; `*.zip`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

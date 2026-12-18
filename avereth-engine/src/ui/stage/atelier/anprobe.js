@@ -33,11 +33,12 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
           <div class="mirror">${figure(base.avatar,'Getragen')}${figure(result.figure,'Vorschau')}</div>
           <div class="socketList">${slots.map(k=>{
             const old=previous(k),next=result.items[k],dirty=changed(k);
+            const feature=next?.feature?`<small>${escape(next.feature)}</small>`:'';
             const summary=dirty?`<span class="replaced">${name(old)}</span><strong>→ ${next?name(next):'Ablegen'}</strong>`:
                 `<strong>${name(old)}</strong>`;
             return `<div class="place ${dirty?'modified':''}" data-slot="${k}">
               ${action('place:'+k,(next?part(next,39):`<i>${icon('shield',21)}</i>`)+
-                `<span><small>${slotText[k]}</small>${summary}</span>`,'choosePlace',pressed(k===slot))}
+                `<span><small>${slotText[k]}</small>${summary}${feature}</span>`,'choosePlace',pressed(k===slot))}
               ${dirty?action('undo:'+k,icon('reset',19),'undo',hint(slotText[k]+' rückgängig machen')):''}
             </div>`;
           }).join('')}</div>

@@ -911,3 +911,8 @@ button.choosePlace[aria-pressed=true]{background:none;color:var(--ink)}
 .gearInspect section{flex:1 1 12em;overflow-wrap:anywhere}
 .gearInspect p,.gearLine{line-height:1.45;font-size:13px;margin:.28em 0;overflow-wrap:anywhere}
 .gearLine,.gearInspect b{color:var(--mint)}
+.inspection:has(.gearInspect){max-height:min(42vh,390px);min-height:120px;overflow:auto;scrollbar-gutter:stable}
+.inspection .gearInspect p{margin-block:2px}
+.inspection .gearInspect>div{flex-wrap:nowrap}
+.inspection .gearInspect>div>.art{flex:none}
+.inspection .gearLine{margin-bottom:4px}

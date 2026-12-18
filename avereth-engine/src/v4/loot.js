@@ -209,9 +209,13 @@ export function lootEvents(s, content, enc) {
     // Resolve only after the usual eligibility and ownership checks. A miss is a booked result too.
     for (const [key,{e}] of finds) {
         const {dungeon:id,floor} = e.slot;
+        // A pre-upgrade looted group is already spent. No retrospective bonus in a continued campaign.
+        const groups = s.dungeons[id].floors[floor].slots;
+        const prior = Object.values(s.entities).some(old=>old.looted && old.slot?.dungeon===id
+            && Number(old.slot.floor)===Number(floor) && groups.some(g=>g.id===old.slot.id && g.role==='minion'));
         const unique = content.equipment.anchors.get(key);
         let piece = null;
-        if (unique || gearRoll(s.rng?.seed,key,'floor.v1') < content.gear.equipment_effects.floor_chance) {
+        if (!prior && (unique || gearRoll(s.rng?.seed,key,'floor.v1') < content.gear.equipment_effects.floor_chance)) {
             const all = gearBases(content).map(x => x.id);
             const themed = content.monsters.loot.special.theme_pool[e.profile.anchor]?.filter(x => all.includes(x));
             const pool = (themed?.length ? themed : all).slice().sort();

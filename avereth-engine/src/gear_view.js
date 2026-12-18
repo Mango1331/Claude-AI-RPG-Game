@@ -37,15 +37,22 @@ export function compareEffects(state,content,before,next) {
     for (const slot of ['weapon','offhand','armor','clothing']) {
         const old = before.equipment?.[slot]?.profile, p = next.equipment?.[slot]?.profile;
         if (old?.piece_id === p?.piece_id) continue;
-        if (old?.effects?.length) result.push('Removed · '+gearFeature(old));
+        if (old?.effects?.length) {
+            result.push('Removed · '+gearFeature(old));
+            const lost=old.effects[0], e=lost.effects[0];
+            if (e.kind==='resist') {
+                const from=sample(before,content,lost), to=sample(next,content,lost);
+                result.push(`${e.damage_type} resistance${lost.condition?' when active':''} ${from}% → ${to}%`);
+            }
+        }
         if (!p?.effects?.length) continue;
         const def = p.effects[0], x = def.effects[0], c = def.condition;
         const without = {...next,equipment:{...next.equipment,[slot]:{...next.equipment[slot],profile:{...p,effects:[]}}}};
         result.push(gearFeature(p));
         if (x.kind === 'cost_reduction') {
-            for (const [id,t] of Object.entries(next.skills||{})) {
+            for (const id of Object.keys(next.skills||{})) {
                 const skill = skillOf(content,id,state);
-                if (skill?.cost?.resource !== x.resource || !skill.tags?.includes(x.tag)) continue;
+                if (!skill?.cost?.amount || skill.cost.resource !== x.resource || !skill.tags?.includes(x.tag)) continue;
                 costSkills.add(id);
                 const pct = sh => costReductionPct(content,passiveTotals(sh,content).cost,skill);
                 const gain = pct(next)-pct(without);
@@ -68,7 +75,7 @@ export function compareEffects(state,content,before,next) {
     if (!costSkills.size && !result.length) return result;
     for (const [id,t] of Object.entries(next.skills||{})) {
         const skill=skillOf(content,id,state);
-        if (!skill?.cost) continue;
+        if (!skill?.cost?.amount) continue;
         const cost = mods => skillCostAmount(content,skill,t.prof,mods.cost,true);
         const first=cost(a), last=cost(b);
         if (costSkills.has(id) || first!==last)

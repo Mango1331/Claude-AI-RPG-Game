@@ -3098,7 +3098,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // object is that step's own (the USE that waits for it reads it, below)
                 const units = Number.isSafeInteger(auth.takeQty?.[k]) && auth.takeQty[k] > 1 ? auth.takeQty[k] : 1;
                 const id = uniqueObjectId(s, tag, name);
-                emit({ t: 'object.created', d: { object: { id, name, kind: 'item', stack: false, qty: units, unit: null, ...itemTraits(content, { name, balance: true }, s.clock.minute), holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'taken' } } } });
+                const traits = itemTraits(content, {name,balance:true},s.clock.minute);
+                const separate = traits.profile?.kind === 'gear' && content.gear.equipment_effects.ranks.includes(traits.profile.rank);
+                if (separate && units > 1 && ['superior','exceptional'].includes(traits.profile.quality)) {
+                    openP({seq:Number(k),type:'expected'},'Take individual pieces of equipment separately.');
+                    return;
+                }
+                if (separate && units === 1) traits.profile = mintGear(content,s,traits.profile,{kind:'find',key:id,label:'Field find'});
+                emit({ t: 'object.created', d: { object: { id, name, kind: 'item', stack: false, qty: units, unit: null, ...traits, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'taken' } } } });
                 takenByStep.set(String(k), id);
             }
         }
@@ -4853,6 +4860,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const named = ` ${normText(String(d.name || '')).replace(/[^a-z-]+/g, ' ').trim()}`;
         const gearHead = (content.gear?.instances?.gear_kinds || []).some((k) => (k.words || []).some((w) => named.endsWith(` ${w}`) || named.endsWith(` ${w}s`)));
         const toolOnly = (d.equipment === false || (d.equipment == null && !gearHead)) && traits.profile?.kind === 'gear';
+        if (!toolOnly && traits.profile?.kind === 'gear' && (d.qty ?? 1) > 1 &&
+            ['superior','exceptional'].includes(traits.profile.quality) && content.gear.equipment_effects.ranks.includes(traits.profile.rank)) {
+            reject(d,'gear_units','Individual equipment requires one object per piece.');
+            return;
+        }
         if (!toolOnly && traits.profile?.kind === 'gear' && (d.qty ?? 1) === 1)
             traits.profile = mintGear(content,s,traits.profile,{kind:'find',key:id,label:holder.entity === 'pc' ? 'Field find' : 'Local stock'});
         emit({ t: 'object.created', d: { object: { id, name: String(d.name).slice(0, 80), kind: d.kind, stack: d.kind === 'resource', qty: d.qty ?? 1, unit: d.unit || null, ...(toolOnly ? { use: 'tool', profile: null } : traits), holder, marks: [], for_quests: q ? [q.id] : [], ...(box ? { in: box } : d.in && holder.loc ? { in_name: String(d.in).slice(0, 80) } : {}), source: { turn: s.turn, how: holder.entity === 'pc' ? (((auth.take || []).length || auth.gather) ? 'taken' : 'world_gift') : 'story', ...(engineDup?.possible ? { possible_duplicate_of: engineDup.possible.ids } : {}) } } } });

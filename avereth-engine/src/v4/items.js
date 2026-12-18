@@ -206,11 +206,11 @@ export function gearOfferWhy(content, line, profile) {
     return null;
 }
 
-export function gearText(profile) {
+export function gearText(profile, {feature=true}={}) {
     if (profile === null) return 'ordinary item; no combat stats';
     if (profile?.kind !== 'gear') return '';
     const stats = ['atk', 'matk', 'def', 'mdef'].filter(k => profile[k]).map(k => `${k.toUpperCase()} ${profile[k]}`).join(', ');
-    return [`${profile.rank} ${profile.slot}: ${stats}`,gearFeature(profile)].filter(Boolean).join(' · ');
+    return [`${profile.rank} ${profile.slot}: ${stats}`,feature && gearFeature(profile)].filter(Boolean).join(' · ');
 }
 
 export function equipmentComparison(state, content, p) {
@@ -235,7 +235,7 @@ export function offerCard(state, content, offer, { seller: shown = null } = {}) 
     return offer.lines.map(l => {
         const p = l.profile;
         const compare = p?.kind === 'gear' ? equipmentComparison(state, content, p) : '';
-        const info = gearText(p) || sourceText(p) || (p?.kind === 'restore' ? `${p.amount} ${p.resource.toUpperCase()}` : 'ordinary merchandise');
+        const info = gearText(p,{feature:false}) || sourceText(p) || (p?.kind === 'restore' ? `${p.amount} ${p.resource.toUpperCase()}` : 'ordinary merchandise');
         // Build .142: a price that does not bind is shown as information, not as something to buy
         if ((l.terms ?? 'firm') !== 'firm') return clean(`NOT BINDING — ${seller}: ${l.what} · ${Number.isInteger(l.price_gold) ? `${l.qty ?? 1} for ${l.price_gold} gold` : 'no confirmed price'} · ${l.terms === 'conditional' ? `conditional${l.condition ? `: ${l.condition}` : ''}` : 'price not confirmed'} · cannot be bought yet`);
         return clean(`SHOP — ${seller}: ${l.what} · ${l.qty ?? 1} for ${l.price_gold} gold${l.kind === 'service' ? ` · ${l.service || 'service'}` : ` · ${info}`}${compare ? ` · vs ${compare}` : ''}${p?.value_gold && p.value_gold * (l.qty ?? 1) !== l.price_gold ? ` · value guide ~${p.value_gold} gold each (not the asking price)` : ''}${l.kind === 'service' ? '' : supplyFit(state, content, l)}`);
@@ -250,7 +250,7 @@ function supplyFit(state, content, line) {
     const asks = Object.values(state.quests || {}).filter((q) => q.status === 'active' && q.kind === 'guild_contract')
         .flatMap((q) => (q.objectives || []).filter((o) => o.block === 'SUPPLY' && o.goods && goodsClass(content, o.goods)).map((o) => ({ q, o })));
     return asks.map(({ q, o }) => {
-        const why = goodsWhy(state, content, { name: line.what, profile: line.profile }, o.goods);
+        const why = line.profile?.effects?.length ? 'protected equipment' : goodsWhy(state, content, { name: line.what, profile: line.profile }, o.goods);
         return why ? ` · does not count for "${q.title}" (${why})` : ` · counts for "${q.title}" (${goodsClass(content, o.goods).label})`;
     }).join('');
 }
@@ -654,7 +654,8 @@ export function starterPiece(content, kitItem, rank, key) {
     const profile = base ? gearOfferProfile(content, { base: base.id, quality, what: `${rank}-Rank` }) : null;
     if (profile?.kind !== 'gear' || profile.rank !== rank || profile.slot !== kitItem.slot) return null;
     const title = (t) => t.replace(/\b[a-z]/g, (c) => c.toUpperCase());
-    return wornPiece(profile, { id: kitItem.slot === 'weapon' ? 'npc_weapon' : 'npc_armor', name: title(`${quality === 'common' ? '' : `${quality} `}${base.name}`) });
+    const piece = mintGear(content,{},profile,{kind:'kit',key,base:base.id,label:'Adventurer’s kit'});
+    return wornPiece(piece, { id: kitItem.slot === 'weapon' ? 'npc_weapon' : 'npc_armor', name: title(`${quality === 'common' ? '' : `${quality} `}${base.name}`) });
 }
 
 /**

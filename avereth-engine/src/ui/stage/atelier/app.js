@@ -107,7 +107,7 @@ function pools(){
 function slots(){
     return `<div class="slots">${Object.entries(slotText).map(([k,t])=>{
         const item=state.worn.find(w=>w.slot===k);
-        return action('slot:'+k,(item?part(item):icon('shield',26))+`<small>${t}</small>`,'socket',hint(t+' · '+(item?.name||'Leer')));
+        return action('slot:'+k,(item?part(item):icon('shield',26))+`<small>${t}</small>`,'socket',hint([t,item?.name||'Leer',item?.feature].filter(Boolean).join(' · ')));
     }).join('')}</div>`;
 }
 function halo(){
@@ -274,7 +274,7 @@ function matches(){
     if(sort==='matk'||sort==='atk')set.sort((a,b)=>(b.score?.[sort]??-1)-(a.score?.[sort]??-1));
     return set;
 }
-const itemInfo=x=>[slotText[x.slot]||x.category,grade(x),x.mark].filter(Boolean).join(' · ');
+const itemInfo=x=>[slotText[x.slot]||x.category,grade(x)].filter(Boolean).join(' · ');
 const resultLabel=x=>x.on&&['atk','matk'].includes(sort)?sort.toUpperCase()+' '+x.score[sort]:'';
 function seals(x) {
     return `<span class="rankSeal">${icon('crest',15)} Rang ${escape(x.rank||'–')}</span><span class="qualitySeal">${icon('INT',14)} Qualität · ${escape(quality(x))}</span>`;
@@ -286,8 +286,7 @@ function inspectItem(){
     if(pick.on)try{change=state.project({[pick.slot]:pick.anchor})}catch{/* engine refused this item */}
     const notes=change?.notes||pick.notes||[];
     const inspection=pick.slot ? `<details class="gearInspect"><summary>Inspect · ${escape(pick.mark||pick.name)}</summary>
-        <div>${part(pick,92)}<section><b>${escape(pick.name)}</b>
-        <p>${escape([pick.rank,pick.feature||pick.quality].filter(Boolean).join(' · '))}</p>
+        <div>${part(pick,78)}<section><b>${escape(pick.name)}</b>
         <p>${['atk','matk','def','mdef'].filter(k=>pick[k]).map(k=>vals[k]+' '+pick[k]).join(' · ')}</p>
         ${notes.filter(n=>n!==pick.feature).map(n=>'<p>'+escape(n)+'</p>').join('')}</section></div></details>` : '';
     const desc=`<div class="cardTop">${part(pick,52)}<div><div class="kindLine">${worn?'Getragen · ':''}${escape(slotText[pick.slot]||pick.category)}${pick.slot||pick.rank||pick.quality?seals(pick):''}</div>
@@ -335,8 +334,8 @@ function bag(){
           ${resultLabel(x)?'<b class="score">'+resultLabel(x)+'</b>':''}
           ${x.units>1?'<b class="qty">×'+x.units+'</b>':''}${x.rank?'<small class="grade">'+icon('crest',11)+escape(x.rank)+'</small>':''}
           ${mode==='grid'&&x.quality?'<small class="gemGrade" '+hint('Qualität · '+quality(x))+'>'+icon('INT',12)+'</small>':''}`,'item',
-          hint(x.name+' · '+itemInfo(x)+' · '+x.units)+' '+pressed(pick===x))).join('')||empty('bagReset')}</div>
-        </div><div class="inspection">${inspectItem()}</div>`;
+          hint(x.name+' · '+(x.feature||itemInfo(x))+' · '+x.units)+' '+pressed(pick===x))).join('')||empty('bagReset')}</div>
+        </div><div class="inspection scroll">${inspectItem()}</div>`;
 }
 function spread(){
     if(tab===3)return book.left()+book.right();

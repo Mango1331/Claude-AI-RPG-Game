@@ -109,7 +109,8 @@ test('Gear · one physical piece from the counter to combat, transfer, resale an
     const offer=Object.values(s.offers).find(o=>o.id.endsWith('exceptional')),line=offer.lines[0],gold=line.price_gold;
     const id='obj.purchase', p=line.profile;
     const buy=l=>bookPurchase(s,emit,{offer,picks:[{line:l,units:1,gold}],gold,content:c,objectId:()=>id});
-    assert.ok(buy({...line,profile:profile('sword','ambush')}).error);
+    const alternative = profile('sword',p.effects[0].id==='balance_v1'?'ambush':'balance');
+    assert.ok(buy({...line,profile:alternative}).error);
     assert.equal(log.length,0);
     buy(line);
     assert.deepEqual(s.objects[id].profile,p);
@@ -120,7 +121,14 @@ test('Gear · one physical piece from the counter to combat, transfer, resale an
     assert.ok(plan.ok,plan.reason);
     plan.events.forEach(emit);
     assert.deepEqual(sheet(s).equipment.weapon.profile,p);
-    assert.equal(characterCombatant(s,'pc',c,'pc').fixed.matk,deriveCharacter(sheet(fit.preview),c).matk);
+    const actor=characterCombatant(s,'pc',c,'pc');
+    assert.equal(actor.fixed.matk,deriveCharacter(sheet(fit.preview),c).matk);
+    const target=structuredClone(actor);
+    Object.assign(target,{id:'foe',side:'hostile'});
+    Object.assign(target.current,{band:'SHORT',hp:500});
+    const hit=attackAction({state:s,content:c,dice:scriptedDice({variance:[1]}),enc:{round:1,combatants:{pc:actor,foe:target}}},'pc','foe','mage.flame_lance');
+    assert.ok(hit.strikes[0].hp_after<500);
+    assert.deepEqual(sheet(s).equipment.weapon.profile,p);
     assert.deepEqual(deriveCharacter(sheet(s),c),deriveCharacter(sheet(plan.state),c));
     previewOutfit(s,c,[['weapon',null]]).events.forEach(emit);
     for (const owner of [party,'pc']) {
@@ -136,7 +144,7 @@ test('Gear · one physical piece from the counter to combat, transfer, resale an
     assert.equal(sheet(revised).gold,5000-gold);
     assert.deepEqual(revised.objects[id].profile,p);
     openEquipmentStock(revised,c,e=>assert.fail(e.t));
-    assert.notEqual(wareKey(c,p),wareKey(c,profile('sword',p.effects[0].id==='balance_v1'?'ambush':'balance')));
+    assert.notEqual(wareKey(c,p),wareKey(c,alternative));
 });
 
 test('Gear · class and learned passives share the last DEF point with Floodwatch',()=>{
@@ -222,4 +230,34 @@ test('Gear · P1 Arcane discounts, contact, resistance and thresholds use the sh
     actor.current.hp++;
     assert.equal(combatPassive(c,actor,()=>true).stat.MATK,0);
     assert.equal(combatPassive(c,actor,()=>true).resist.magical,4);
+});
+
+test('Gear · equipment-only maxima, contact and physical resistance remain separate',()=>{
+    const s=fresh(),sh=sheet(s), initial=deriveCharacter(sh,c);
+    wear(s,profile('staff','deepglass'));
+    wear(s,profile('leathers','breath'));
+    let d=deriveCharacter(sh,c);
+    assert.equal(d.maxMp,initial.maxMp+10);
+    assert.equal(d.maxSta,initial.maxSta+8);
+    sh.mp=d.maxMp; sh.sta=d.maxSta;
+    const plan=previewOutfit(s,c,[['weapon',null],['armor',null]]);
+    assert.ok(plan.ok,plan.reason);
+    assert.equal(sheet(plan.state).mp,initial.maxMp);
+    assert.equal(sheet(plan.state).sta,initial.maxSta);
+    const shield=profile('shield','stillwater');
+    wear(s,{...shield,effects:[]});
+    const without=deriveCharacter(sh,c).mdef;
+    wear(s,shield);
+    assert.equal(deriveCharacter(sh,c).mdef,without+2);
+    wear(s,profile('shield','backlight'));
+    wear(s,profile('leathers','breach'));
+    wear(s,profile('sword','rampart'));
+    const actor={fixed:{passive:passiveSnapshot(sh,c),max_hp:100},current:{hp:36}};
+    assert.equal(combatPassive(c,actor,()=>true).stat.ATK,2);
+    assert.equal(combatPassive(c,actor,()=>false).stat.ATK,0);
+    assert.deepEqual(combatPassive(c,actor,()=>true).resist,{physical:0,magical:5});
+    actor.current.hp=35;
+    assert.deepEqual(combatPassive(c,actor,()=>false).resist,{physical:5,magical:0});
+    wear(s,profile('sword','balance'));
+    assert.equal(passiveTotals(sh,c).stat.MATK,2);
 });

@@ -1,3 +1,4 @@
+import { mintGear } from './gear.js';
 import { sharedFight, hasPartner } from './combat_roles.js';
 import { latchEvents, watchWindows, windowEvents } from './v4/objectives.js';
 import { defeatTally, impossibleEvents, slipMarks } from './v4/guild.js';
@@ -705,7 +706,8 @@ function heldWeapon(s, content, id) {
     const at = words.findIndex((w) => kinds.includes(w));
     const name = at < 0 ? text : [at > 0 && !WEAPON_STOP.has(words[at - 1]) ? words[at - 1] : null, words[at]].filter(Boolean).join(' ');
     const plain = at >= 0 && words.every((w) => WEAPON_STOP.has(w) || kinds.includes(w));
-    return { piece: wornPiece(p, { id: 'npc_weapon', name: name.charAt(0).toUpperCase() + name.slice(1) }), plain, word: at >= 0 ? words[at] : null };
+    const profile = mintGear(content,s,p,{kind:'held',key:[id,s.turn],label:'Personal weapon'});
+    return { piece: wornPiece(profile, { id: 'npc_weapon', name: name.charAt(0).toUpperCase() + name.slice(1) }), plain, word: at >= 0 ? words[at] : null };
 }
 
 /**

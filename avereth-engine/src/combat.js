@@ -1045,7 +1045,6 @@ export function damagePreview(enc, content, targetId, state = null, {opening = f
         const view=enc.line && attackAction({enc,state,content,c:true},'pc',targetId,sid,{validateOnly:true,autoNormalMove:true});
         if(view?.illegal || view?.approach_only) continue;
         const isRanged = skill.range.band !== 'ENGAGED';
-        const magical = skill.attack.damage_type === 'magical';
         // review of 9B-2: the same steps, in the same order and with the same roundings, as attackAction and
         // resolveStrike: his combat Passives where he would strike from (one band closer when it needs the step), the
         // target's, its resistance; the variance at its two ends

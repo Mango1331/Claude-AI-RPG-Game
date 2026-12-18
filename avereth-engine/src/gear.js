@@ -8,9 +8,12 @@ export function indexGear(content) {
     const kinds = content.gear.instances.gear_kinds;
     const definitions = new Map(), pools = new Map(kinds.map(k => [k.id, []])), anchors = new Map();
     const check = (ok, id) => { if (!ok) throw new Error('Invalid equipment effect or anchor: ' + id); };
+    check(cfg.version === 1 && cfg.ranks.every(r=>['F','E'].includes(r)), 'rank configuration');
+    check([cfg.floor_chance,cfg.chance.superior,cfg.chance.exceptional].every(x=>Number.isFinite(x) && x>=0 && x<=1),'probability');
     for (const { definition: def, bases } of cfg.pool) {
         const {id, condition} = def;
         check(/^[a-z][a-z0-9_]*$/.test(id) && !definitions.has(id) && def.name && def.quality === 'ordinary',id);
+        check(bases.length && new Set(bases).size===bases.length && def.effects.length===1,id);
         check(!effectErrors(def,content,qualityBudget(content,def.quality),{gear:true}).length,id);
         if (condition?.kind === 'skill_in') {
             check(condition.skills.every(s => content.skills.get(s)?.attack?.uses === def.effects[0].stat),id);

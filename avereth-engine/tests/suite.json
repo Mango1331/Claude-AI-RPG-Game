@@ -66,7 +66,7 @@
         "tests/v4/ap06_board_mix.test.js",
         "tests/v4/ap08_field_freetext.test.js",
         "tests/v4/ap16_player_panels.test.js",
-        "tests/v4/d1_registration.test.js",
+        "tests/v4/d1_registration.test.js", "tests/v4/g1_work_reward.test.js",
         "tests/v4/gpt300_review.test.js",
         "tests/v4/mech_hunt.test.js",
         "tests/v4/p3h_hunt_area.test.js",

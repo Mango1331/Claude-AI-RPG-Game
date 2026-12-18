@@ -60,8 +60,10 @@ function local(id, frame) {
             const travel = 360 + 720 * site.ring;
             const bring = (what, outbound, window, beast = null) =>
                 at('BRING', { what, outbound, hall, window, animal: beast }, 'being');
-            const { parts, title, client, why, scope = 0.5 } = frame({ site, at, animal, reach, travel, bring });
-            return { ...w.offer(parts, { level: pop.levels[0], qtype: 'standard', scope,
+            const { parts, title, client, why, scope = 0.5, fight = true } = frame({ site, at, animal, reach, travel, bring });
+            // G1: a frame that meets the area's animals (free, guard, catch, drive) is paid at their level; work that only
+            // passes through the area (bring a person, a feature) at the work level of its danger and distance (core.js)
+            return { ...w.offer(parts, { level: fight ? pop.levels[0] : w.workLevel(site), qtype: 'standard', scope,
                 frame: { title: `${title} · ${site.name}`, client, why } }), weight: Math.min(1, 6 / rows.length) };
         });
     } };
@@ -80,11 +82,11 @@ export default [
     })),
     local('rescue', ({ bring, travel }) => ({
         title: 'Before the fever rises', client: 'the healers', why: 'a feverish gatherer needs help reaching the Guild infirmary',
-        parts: [bring('the sick gatherer', false, by(2 * travel))],
+        parts: [bring('the sick gatherer', false, by(2 * travel))], fight: false,
     })),
     local('escort', ({ bring }) => ({
         title: 'A guide for the farrier', client: 'the carters', why: 'their farrier is waiting in the Guild hall and needs a guide',
-        parts: [bring('the travelling farrier', true)],
+        parts: [bring('the travelling farrier', true)], fight: false,
     })),
     local('capture', ({ bring, animal }) => ({
         title: 'A living specimen', client: 'the field naturalist', why: 'the naturalist needs a live specimen for observation',
@@ -98,12 +100,12 @@ export default [
         const rocks = ['r', 'u'].includes(atlasPlaces.get(site.atlas)?.biome);
         return {
             title: 'Clear the haul road', client: 'the hauliers', why: 'the carts cannot get past the blockage',
-            parts: [at('DISABLE', { what: rocks ? 'the fallen rocks' : 'the jammed logs', stat: 'STR' }, 'feature')],
+            parts: [at('DISABLE', { what: rocks ? 'the fallen rocks' : 'the jammed logs', stat: 'STR' }, 'feature')], fight: false,
         };
     }),
     local('interrupt', ({ at, travel }) => ({
         title: 'Before the next convoy', client: 'the drovers', why: 'someone has signalled an unsafe detour',
-        parts: [at('DISABLE', { what: 'the false signal', stat: 'INT', window: by(travel) }, 'feature')],
+        parts: [at('DISABLE', { what: 'the false signal', stat: 'INT', window: by(travel) }, 'feature')], fight: false,
     })),
     { id: 'supply', weight: 1, ranks, offers(w) {
         const client = 'the caravan kitchen';

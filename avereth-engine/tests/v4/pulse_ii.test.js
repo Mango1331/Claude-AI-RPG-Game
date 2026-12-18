@@ -3,9 +3,18 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {loadProductContent} from '../helpers.js';
 import {campaign} from './patch8_lib.js';
-import {atlasPlaces} from '../../src/v4/geography.js';
+import {atlasPlaces,parentOf} from '../../src/v4/geography.js';
 import {travelPlan} from '../../src/v4/routes.js';
-import {roadPulse} from '../../src/v4/pulse.js';
+import {roadPulse,eventCue} from '../../src/v4/pulse.js';
+import {applyEvent} from '../../src/state.js';
+import {resolveCommands} from '../../src/v4/commands.js';
+import {Dice} from '../../src/rng.js';
+import {applyWorld} from '../../src/v4/world.js';
+import {parseExtraction} from '../../src/v4/extract.js';
+import {families,lands,cultures} from '../../src/v4/pulse_families.js';
+import {regionalEncounter,visibleEncounter} from '../../src/v4/pulse_encounter.js';
+import {populationByKey} from '../../src/v4/population.js';
+import {roadWindows} from '../../src/v4/road_exposure.js';
 
 const c = await loadProductContent();
 const routes = [
@@ -44,12 +53,6 @@ test('PULSE II · .313 timing, opening, coarse kinds and first stops on seven at
     assert.equal(createHash('sha256').update(JSON.stringify(samples)).digest('hex'), '84a6a829762540ac68f96ff8fbb0f7266f4520c9754fd648cfe1733514005a42');
 });
 
-import {applyEvent} from '../../src/state.js';
-import {eventCue} from '../../src/v4/pulse.js';
-import {resolveCommands} from '../../src/v4/commands.js';
-import {Dice} from '../../src/rng.js';
-import {applyWorld} from './adapted/world.js';
-
 test('PULSE II · only paid windows enter family memory, even across a JSON fold',async()=>{
     const s = await atlas();
     s.scene.at='town.alderwatch';
@@ -73,26 +76,30 @@ test('PULSE II · only paid windows enter family memory, even across a JSON fold
     }
 });
 
-function look(initial,seed) {
+function look(initial,seed,input='I look around') {
     const s=structuredClone(initial);
     s.rng.seed=seed;
     const emit=e=>applyEvent(s,e);
-    const input='I look around';
     emit({t:'turn.begun',d:{turn:s.turn+1,input_hash:'look',input}});
     const ctx=resolveCommands(s,c,[{type:'other',seq:1,what:'look around',quote:input}],emit,{c:true,msg:1,dice:Dice.from(s)});
     s.last.outcome={c:true,kind:'v4',actions:ctx.actions,extra:ctx.extra,resolutions:ctx.resolutions,auth:ctx.auth,expected_keys:ctx.expectedKeys};
     return s;
 }
-function rush(s,species,anchor,count) {
-    const deltas=[
-        {seq:1,type:'creature.new',ref:'intruders',species,anchor,desc:[species],count,present:true,band:'SHORT',
-            cluster:null,stronger:null,threat:true,more:true,population:'independent',life_stage:'adult'},
-        {seq:2,type:'hostile',by:['intruders'],scope:'all',evidence:'rush the camp'},
-    ];
-    const r=applyWorld(s,c,{scene:'here',expected:{},deltas},{msg:s.turn*2+1,prose:'The intruders rush the camp.'});
+function answer(s,lines,prose) {
+    const ids={places:Object.keys(s.places),quests:Object.keys(s.quests),objects:Object.keys(s.objects)};
+    const parsed=parseExtraction(lines.map(x=>JSON.stringify(x)).join('\n'),c.deltaVocab,ids,s.last.outcome.expected_keys,{state:s});
+    assert.deepEqual(parsed.rejected,[]);
+    const r=applyWorld(s,c,parsed.value,{msg:s.turn*2+1,prose});
     const after=structuredClone(s);
     for(const e of r.events)applyEvent(after,e);
     return {after,rejected:r.rejected};
+}
+function rush(s,species,anchor,count) {
+    return answer(s,[
+        {type:'creature',ref:'intruders',species,anchor,desc:[species],count,here:true,threat:true},
+        {type:'position',who:'intruders',band:'SHORT'},
+        {type:'hostile',by:['intruders']},
+    ],'The intruders rush the camp.');
 }
 test('PULSE II · a natural opening authorizes at most the selected local group, never an attack by the player',async()=>{
     const s=(await campaign(c)).state();
@@ -121,12 +128,6 @@ test('PULSE II · a natural opening authorizes at most the selected local group,
     assert.ok(extra.rejected.some(r=>r.rule==='pulse'));
     assert.equal(Object.values(extra.after.encounter.combatants).filter(x=>x.side==='hostile').length,1);
 });
-
-import {families,lands,cultures} from '../../src/v4/pulse_families.js';
-import {regionalEncounter,visibleEncounter} from '../../src/v4/pulse_encounter.js';
-import {populationByKey} from '../../src/v4/population.js';
-import {roadWindows} from '../../src/v4/road_exposure.js';
-import {parentOf} from '../../src/v4/geography.js';
 
 // Condition on an open kind to probe weights independently of exposure.
 // Use keyed road draws, never a statistical threshold based on Math.random.
@@ -193,4 +194,68 @@ test('PULSE II · trade, solitude, night, habitat density and short memory alter
     assert.ok(highway.trade>count('highway','night').trade);
     assert.ok(count('highway','day',[],4).fauna>highway.fauna);
     assert.ok(count('highway','day',[{family:'salvage'}]).salvage < highway.salvage/2);
+});
+
+test('PULSE II · unvisited spans give no names, hidden levels or habitat keys to the story',async()=>{
+    const s=await atlas();
+    for(const place of Object.values(s.places)) if(place.kind==='wilderness') place.known='unknown';
+    s.scene.at='town.thornheart';
+    const plan=travelPlan(s,c,s.scene.at,'town.peltwater');
+    let anonymous=0;
+    for(let i=1;i<=128;i++) {
+        s.rng.seed=i;
+        const d=decide(s,plan);
+        if(!d?.encounter?.group?.anonymous)continue;
+        anonymous++;
+        const e=visibleEncounter(d.encounter);
+        assert.deepEqual(Object.keys(e.group).sort(),['anonymous','count']);
+        assert.doesNotMatch(JSON.stringify([d.road.site,d.road.before,e,eventCue({...d,encounter:e})]),/fang-\d|#|population|levels|risk|bough spirit/);
+    }
+    assert.ok(anonymous>0);
+});
+
+test('PULSE II · a familiar merchant can reappear once, with no free trade, movement or aggression',async()=>{
+    const s=(await campaign(c)).state();
+    const meet={type:'person',ref:'mender',name:'Mera',role:'merchant',desc:['travelling merchant'],here:true,relevant:true};
+    const first=answer(look(s,12),[meet],'Mera, a travelling merchant, shows her repairs.').after;
+    const mera=Object.values(first.entities).find(x=>x.name==='Mera');
+    assert.ok(mera);
+    const gone=answer(look(first,14,'I watch the road'),[{type:'gone',who:mera.id}],'Mera moves out of sight.').after;
+    assert.ok(!gone.scene.present.includes(mera.id));
+    let t;
+    for(let seed=1;seed<=500;seed++){
+        const turn=look(gone,seed);
+        if(turn.last.outcome.auth.pulse.kind==='meeting') {t=turn;break;}
+    }
+    assert.ok(t);
+    const r=answer(t,[{...meet,id:mera.id},{type:'hostile',by:[mera.id]}],'Mera comes back with a repair sample.');
+    assert.equal(Object.values(r.after.entities).filter(x=>x.name==='Mera').length,1);
+    assert.ok(r.after.scene.present.includes(mera.id));
+    assert.ok(!r.after.encounter);
+    assert.equal(r.after.scene.at,t.scene.at);
+    assert.deepEqual(r.after.objects,t.objects);
+    assert.deepEqual(r.after.entities.pc.sheet,t.entities.pc.sheet);
+});
+
+test('PULSE II · the road gang admits a real bandit but cannot recruit a bystander',async()=>{
+    const s=(await campaign(c)).state();
+    s.scene.at='realm.valedorn_crown';
+    s.scene.present=['pc'];
+    let turn;
+    for(let i=1;i<=200;i++) {
+        const t=look(s,i), d=t.last.outcome.auth.pulse;
+        if(d.kind==='danger' && d.encounter.group.npc==='bandit' && d.encounter.group.count===1) {turn=t;break;}
+    }
+    assert.ok(turn);
+    const person=(ref,role)=>({type:'person',ref,role,desc:[role],here:true,relevant:true,threat:true});
+    const result=answer(turn,[person('porter','porter'),person('thief','bandit'),
+        {type:'hostile',by:['porter','thief']}],'A porter and a bandit rush forward to attack.');
+    assert.ok(result.rejected.some(r=>r.rule==='pulse'),JSON.stringify(result.rejected));
+    assert.ok(result.after.encounter,JSON.stringify(result.rejected));
+    const hostile=Object.entries(result.after.encounter.combatants).filter(([,x])=>x.side==='hostile');
+    assert.deepEqual(hostile.map(([id])=>result.after.entities[id].template),['bandit']);
+    const gang=answer(turn,[{...person('gang','bandits'),count:3},{type:'hostile',by:['gang']}],
+        'The gang attacks Alaric. Three bandits rush forward with knives.');
+    assert.ok(gang.after.encounter,JSON.stringify(gang.rejected));
+    assert.equal(Object.values(gang.after.encounter.combatants).filter(x=>x.side==='hostile').length,1);
 });

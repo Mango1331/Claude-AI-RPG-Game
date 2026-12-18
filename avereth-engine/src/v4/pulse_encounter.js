@@ -43,7 +43,9 @@ function setting(s,content,d,road) {
     else if (!town) tags.add('outdoors');
     const pops = inside || town ? [] : road?.profiles ?? populationsOf(s,area);
     if (pops.length >= 3 || row?.risk >= 4) tags.add('dense');
-    return {land,tags,pops,hidden:!!road && !at,terrain:!inside && !town && terrain};
+    // A wide landscape can include a lake and dry heights. No pike on a pass.
+    const water = !row?.biome || ['b','m','l','o','c','s','i'].includes(row.biome);
+    return {land,tags,pops:water ? pops : pops.filter(p=>!p.regional || p.anchor!=='aquatic'),hidden:!!road && !at,terrain:!inside && !town && terrain};
 }
 
 function traits(content,p) {
@@ -51,10 +53,14 @@ function traits(content,p) {
     if (!anchor) return [];
     const result = ['sign'];
     if (['goblin','goblin_shaman','ogre'].includes(p.anchor)) return [...result,'social'];
-    if (!['skeleton','ghoul','spirit','slime'].includes(p.anchor)) result.push('animal');
+    if (['spirit','skeleton'].includes(p.anchor)) return [...result,'guardian'];
+    if (!['ghoul','slime'].includes(p.anchor)) result.push('animal');
     if (['horse','deer'].includes(p.anchor) && bounds(content,p)[1] > 1) result.push('herd');
     if (['wolf','bear','feline','ghoul'].includes(p.anchor)) result.push('predator');
-    if (anchor.temperament !== 'skittish' || p.anchor === 'raptor') result.push('territorial');
+    if (anchor.temperament !== 'skittish' || p.anchor === 'raptor') {
+        const approach = {slime:'creep',arthropod:'creep',aquatic:'water',serpent:'coil',raptor:'runner'};
+        result.push('territorial',approach[p.anchor] || 'guard');
+    }
     return result;
 }
 const bounds = (c,p) => p.group || c.monsters.hunt_groups?.[p.anchor] || [1,1];
@@ -142,7 +148,7 @@ export function encounterCue(d,talk) {
     const local = lands[e.land]?.culture === 'monster' && !g && ['meeting','life','trouble'].includes(d.kind)
         ? 'Local monster folk. ' : '';
     const cast = !g ? local : f.needs==='sign' ? 'Signs only of '+g.species+(g.sign?' ('+g.sign+')':'')+'. '
-        : 'Group of '+g.count+' ('+(g.npc || g.species || 'local creatures')+'). ';
+        : 'Cast — '+g.count+' × '+(g.npc || g.species || 'local creature')+'. ';
     const choice = d.kind==='danger' ? 'Show numbers and intent, never stats. Leave room to avoid, negotiate or fight.'
         : d.halt ? 'Leave the detour or retreat to him.' : d.passing ? 'Pass by. Any follow-up is his later choice.'
         : 'He may ignore it. No action or reward for him.';

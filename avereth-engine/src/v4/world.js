@@ -1134,7 +1134,24 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // group line of the reply its own group; the others it brought join the one group line (as before), or with several
     // the group of their kind, else they face him together as a group of their own
     const foesTogether = () => {
-        const living = (id) => s.entities[id]?.kind === 'npc' && s.scene.present.includes(id) && statusOf(s, id) !== 'dead' && !s.party?.members?.[id];
+        // groupJoiners brings an entire hostile NPC group into openCommitted,
+        // even without another attack line. Reserve the actual attackers first.
+        // Do not turn a refused bystander into their group mate here.
+        const excluded = new Set();
+        if (regionalDanger) {
+            const roster = new Set(pulseAttackers);
+            for (const id of bornHere) {
+                const actor = s.entities[id];
+                if (actor?.kind !== 'npc' || !s.scene.threats?.includes(id) || roster.has(id)) continue;
+                if (fitsDanger(s, content, regionalDanger, actor, roster)) roster.add(id);
+                else {
+                    excluded.add(id);
+                    // A plural person line may already have grouped the newcomers.
+                    if (actor.group) emit({ t: 'entity.updated', d: { id, set: { group: null } } });
+                }
+            }
+        }
+        const living = (id) => !excluded.has(id) && s.entities[id]?.kind === 'npc' && s.scene.present.includes(id) && statusOf(s, id) !== 'dead' && !s.party?.members?.[id];
         const loose = [...bornHere].filter((id) => s.entities[id]?.kind === 'npc' && (s.scene.threats || []).includes(id) && !foeGroups.some((x) => x.all.includes(id)));
         const sets = foeGroups.length <= 1 ? [{ ref: foeGroups[0]?.ref, made: foeGroups[0]?.ids || [], ids: [...(foeGroups[0]?.all || []), ...loose] }]
             : foeGroups.map((x) => ({ ref: x.ref, made: x.ids, ids: [...x.all, ...loose.filter((id) => x.kind && workKind(id) === x.kind)] }));

@@ -33,6 +33,9 @@ export const families = [
     {id:'standoff', kind:'meeting', tag:'fauna', needs:'territorial', neutral:true, glimpse:'a territorial warning', variants:[
         'Defends a narrow patch with warning displays, leaving a clear way past',
         'Shadows passers-by only as far as a particular stone, then turns back']},
+    {id:'mimic', kind:'meeting', tag:'fauna', needs:'guardian', neutral:true, glimpse:'a gesture echoed back', variants:[
+        'Mirrors the movements of passers-by, always stopping one gesture short',
+        'Rehearses the same small fragment of a forgotten ceremony, paying the living no heed']},
     {id:'parley', kind:'meeting', tag:'kin', needs:'social', neutral:true, glimpse:'lookouts signalling', variants:[
         'Lookouts signal a boundary with measured taps and wait for an answering rhythm',
         'A scout lays out a pattern of pebbles to ask which way the strangers are headed']},
@@ -50,7 +53,7 @@ export const families = [
         'Two people claim the same place in line, one by seniority and one by proxy',
         'Neighbours demand a witness after a borrowed tool comes back better than it was']},
     {id:'switch', kind:'trouble', tag:'trade', neutral:true, variants:[
-        'A porter spots the knots on two parcels have changed places and challenges the last handler',
+        'A porter notices that the knots on two parcels have changed places and challenges the last handler',
         'A dealer refuses a coin which rings true but bears the same nick as the one just returned']},
     {id:'surety', kind:'trouble', tag:'civic', neutral:true, variants:[
         'A witness withdraws a name halfway through an oath and the guarantor demands an explanation',
@@ -90,17 +93,32 @@ export const families = [
         'A seam of loose gravel rattles underfoot but the way remains open',
         'A gust lifts a veil of grit, briefly hiding the edge of the path']},
     {id:'brigands', kind:'danger', tag:'trade', npc:'bandit', variants:[
-        'Bandits hold a false toll line and demand payment, leaving room to talk or retreat',
-        'Robbers threaten a stranded carrier and turn on witnesses']},
+        'A false toll line, a demand for payment and room to talk or retreat',
+        'A robbery in progress, the threat now turned on witnesses']},
     {id:'decoy', kind:'danger', tag:'frontier', npc:'bandit', variants:[
         'An outlaw imitates a distress call, then closes in from cover, one flank still open',
         'Outlaws step out to silence witnesses before they can report the gang’s trail']},
     {id:'hunt', kind:'danger', tag:'fauna', needs:'predator', variants:[
         'Closes in on the exposed side, testing the distance before a rush',
         'Breaks off pursuit of other prey and comes straight for the nearest traveller']},
-    {id:'defend', kind:'danger', tag:'fauna', needs:'territorial', variants:[
+    {id:'defend', kind:'danger', tag:'fauna', needs:'guard', variants:[
         'Moves to strike anyone nearing a guarded hollow, with room to withdraw',
         'Lunges to drive intruders away from a fiercely guarded feeding place']},
+    {id:'encroach', kind:'danger', tag:'fauna', needs:'creep', variants:[
+        'Spreads across the only firm footing, reaching for anything that brushes the edge',
+        'Peels away from a surface that seemed safe and advances on the nearest warmth']},
+    {id:'undertow', kind:'danger', tag:'fauna', needs:'water', variants:[
+        'Rushes the waterline from below, leaving the higher bank clear',
+        'A racing wake converges on the shallows, ready to drag prey under']},
+    {id:'spring', kind:'danger', tag:'fauna', needs:'coil', variants:[
+        'A sudden strike from a concealed coil, a moment to move back before the next',
+        'Tracks each footfall from cover, poised to strike at the next vibration']},
+    {id:'feint', kind:'danger', tag:'fauna', needs:'runner', variants:[
+        'A first rush tests the travellers’ guard, the next is aimed at the unprotected side',
+        'Charges in a hooked line to drive intruders away from a hidden nest']},
+    {id:'vigil', kind:'danger', tag:'fauna', needs:'guardian', variants:[
+        'Guards a threshold that has long since vanished and strikes at anyone crossing its shadow',
+        'Echoes a challenge in a lost voice, advancing each time the echo fades']},
     {id:'raid', kind:'danger', tag:'frontier', needs:'social', variants:[
         'Armed raiders threaten to close the gap unless the strangers turn back',
         'A hostile lookout signals a challenge, demanding surrender from a distance']},
@@ -180,7 +198,7 @@ export const lands = {
         exchange:['A scale-clad trader offers to test oath clay by warming it in a closed palm',
             'A travelling monster cook invites bids for a place at the next guest table'],
         custom:['A monster household sets aside the first bowl for a stranger yet to come',
-            'Young scales practise pressing an oath into warm clay without breaking the surface'],
+            'Young kobolds practise pressing an oath into warm clay without breaking the surface'],
         dispute:['Two hosts quarrel over which household owes a guest the next meal'],
         trace:['A thumbprint in an abandoned clay token has been carefully filled with a second colour of ash'],
         wonder:['A cold patch of ground exhales a perfect ring of steam with each distant hammer stroke'],

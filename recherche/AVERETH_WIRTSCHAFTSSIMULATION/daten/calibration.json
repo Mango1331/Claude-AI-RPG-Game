@@ -1,0 +1,4689 @@
+{
+ "meta": {
+  "source": "runs.json",
+  "campaigns": 246,
+  "long_campaigns": 137,
+  "min_inputs": 20,
+  "cohorts": {
+   "C0": "vor .281: ältere Wirtschaft, keine Handelsstufen",
+   "C1": ".281-.290: Handelsbuch, alte Lohnbänder",
+   "C2": ".291-.306: Übergang, .305 mit Überzahlung von Arbeitsquests",
+   "C3": ".307k/.311: G1, Lohn nach Aufgabe und Gefahrenlage"
+  },
+  "note": "Beobachtete Werte, keine Sollwerte. Eingaben = Spielerzüge mit turn.begun (inkl. lokaler Züge)."
+ },
+ "cohorts": {
+  "C0": {
+   "campaigns_all": 20,
+   "campaigns_long": 9,
+   "sources": {
+    "archive": 4,
+    "user": 5
+   },
+   "classes": {
+    "mage": 9
+   },
+   "inputs": {
+    "n": 9,
+    "p25": 27.0,
+    "median": 33.0,
+    "p75": 36.0,
+    "min": 20,
+    "max": 47
+   },
+   "final_level": {
+    "n": 9,
+    "p25": 5.0,
+    "median": 6.0,
+    "p75": 7.0,
+    "min": 4,
+    "max": 10
+   },
+   "xp_per_input": {
+    "n": 9,
+    "p25": 49.83,
+    "median": 61.3,
+    "p75": 71.67,
+    "min": 39.0,
+    "max": 116.91489361702128
+   },
+   "quest_xp_share": {
+    "n": 9,
+    "p25": 0.05,
+    "median": 0.14,
+    "p75": 0.37,
+    "min": 0.0,
+    "max": 0.42412818096135724
+   },
+   "game_min_per_input": {
+    "n": 9,
+    "p25": 17.08,
+    "median": 27.25,
+    "p75": 40.92,
+    "min": 15.37037037037037,
+    "max": 50.45454545454545
+   },
+   "gold_end": {
+    "n": 9,
+    "p25": 87.0,
+    "median": 116.0,
+    "p75": 280.0,
+    "min": 30,
+    "max": 472
+   },
+   "income_per_100_inputs": {
+    "n": 9,
+    "p25": 181.82,
+    "median": 541.67,
+    "p75": 753.19,
+    "min": 0.0,
+    "max": 1524.1379310344828
+   },
+   "quest_pay_per_100_inputs": {
+    "n": 9,
+    "p25": 181.82,
+    "median": 264.71,
+    "p75": 541.67,
+    "min": 0.0,
+    "max": 723.4042553191489
+   },
+   "spend_per_100_inputs": {
+    "n": 9,
+    "p25": 69.7,
+    "median": 85.29,
+    "p75": 100.0,
+    "min": 51.06382978723404,
+    "max": 370.3703703703704
+   },
+   "loot_value_per_100_inputs": {
+    "n": 9,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "fights_per_100_inputs": {
+    "n": 9,
+    "p25": 10.0,
+    "median": 10.53,
+    "p75": 11.11,
+    "min": 8.823529411764707,
+    "max": 13.043478260869565
+   },
+   "quests_per_100_inputs": {
+    "n": 9,
+    "p25": 2.63,
+    "median": 3.03,
+    "p75": 3.7,
+    "min": 0.0,
+    "max": 5.555555555555555
+   },
+   "death_rate": 0.0,
+   "flows_per_100_inputs_pooled": {
+    "quest:guild": 357.1,
+    "sale": 181.5,
+    "income:other": 10.5,
+    "loot:coins": 7.0,
+    "service:bath": -0.3,
+    "service:meal": -1.4,
+    "service:lodging": -6.6,
+    "quest:share_out": -42.9,
+    "registration": -62.7
+   },
+   "checkpoints": {
+    "10": {
+     "level": {
+      "n": 9,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 1.0,
+      "min": 1,
+      "max": 1
+     },
+     "gold": {
+      "n": 9,
+      "p25": 30.0,
+      "median": 30.0,
+      "p75": 30.0,
+      "min": 30,
+      "max": 30
+     },
+     "xp": {
+      "n": 9,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "min": 0,
+      "max": 0
+     }
+    },
+    "20": {
+     "level": {
+      "n": 9,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 2.0,
+      "min": 1,
+      "max": 4
+     },
+     "gold": {
+      "n": 9,
+      "p25": 30.0,
+      "median": 30.0,
+      "p75": 34.0,
+      "min": 30,
+      "max": 52
+     },
+     "xp": {
+      "n": 9,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 204.0,
+      "min": 0,
+      "max": 920
+     }
+    },
+    "30": {
+     "level": {
+      "n": 5,
+      "p25": 6.0,
+      "median": 7.0,
+      "p75": 7.0,
+      "min": 5,
+      "max": 7
+     },
+     "gold": {
+      "n": 5,
+      "p25": 111.0,
+      "median": 112.0,
+      "p75": 182.0,
+      "min": 87,
+      "max": 220
+     },
+     "xp": {
+      "n": 5,
+      "p25": 2040.0,
+      "median": 2310.0,
+      "p75": 2315.0,
+      "min": 1194,
+      "max": 2365
+     }
+    }
+   },
+   "inputs_to_level": {
+    "3": {
+     "n": 9,
+     "p25": 12.0,
+     "median": 13.0,
+     "p75": 17.0,
+     "min": 10,
+     "max": 22
+    },
+    "5": {
+     "n": 8,
+     "p25": 20.0,
+     "median": 23.0,
+     "p75": 24.25,
+     "min": 19,
+     "max": 28
+    },
+    "7": {
+     "n": 4,
+     "p25": 19.75,
+     "median": 24.0,
+     "p75": 30.25,
+     "min": 19,
+     "max": 37
+    }
+   },
+   "gear": {
+    "campaigns_with_gear_purchase": 0,
+    "gear_purchases": [],
+    "campaigns_with_equip_change": 0,
+    "share_end_gold_ge_fine_F_weapon_140": 0.44,
+    "share_end_gold_ge_superior_F_weapon_260": 0.33,
+    "share_end_gold_ge_exceptional_F_weapon_480": 0.0
+   },
+   "quests": {
+    "n": 10,
+    "pay": {
+     "n": 0
+    },
+    "xp": {
+     "n": 0
+    },
+    "qlevel_minus_pclevel_at_take": {
+     "n": 10,
+     "p25": 0.0,
+     "median": 1.5,
+     "p75": 2.0,
+     "min": -2,
+     "max": 3
+    },
+    "levels_gained_during": {
+     "n": 10,
+     "p25": 3.25,
+     "median": 4.5,
+     "p75": 5.75,
+     "min": 1,
+     "max": 6
+    },
+    "inputs_take_to_done": {
+     "n": 10,
+     "p25": 11.75,
+     "median": 16.0,
+     "p75": 18.0,
+     "min": 5,
+     "max": 21
+    },
+    "by_family": {
+     "?/dangerous": {
+      "n": 3,
+      "pay_median": null,
+      "xp_median": null,
+      "qlevel_median": 4.0
+     },
+     "?/minor": {
+      "n": 2,
+      "pay_median": null,
+      "xp_median": null,
+      "qlevel_median": 1.0
+     },
+     "?/standard": {
+      "n": 5,
+      "pay_median": null,
+      "xp_median": null,
+      "qlevel_median": 3.0
+     }
+    }
+   },
+   "by_class": {
+    "mage": {
+     "n": 9,
+     "xp_per_input": 61.3,
+     "income_per_100": 541.67,
+     "fights_per_100": 10.53,
+     "death_rate": 0.0
+    }
+   },
+   "by_source": {
+    "archive": {
+     "n": 4,
+     "xp_per_input": 69.8,
+     "quests_per_100": 2.79,
+     "income_per_100": 209.33
+    },
+    "user": {
+     "n": 5,
+     "xp_per_input": 51.72,
+     "quests_per_100": 3.7,
+     "income_per_100": 614.81
+    }
+   }
+  },
+  "C1": {
+   "campaigns_all": 201,
+   "campaigns_long": 113,
+   "sources": {
+    "ai_natural": 80,
+    "ai_user_sim": 26,
+    "user": 7
+   },
+   "classes": {
+    "rogue": 46,
+    "mage": 33,
+    "warrior": 34
+   },
+   "inputs": {
+    "n": 113,
+    "p25": 32.0,
+    "median": 61.0,
+    "p75": 75.0,
+    "min": 20,
+    "max": 158
+   },
+   "final_level": {
+    "n": 113,
+    "p25": 2.0,
+    "median": 3.0,
+    "p75": 4.0,
+    "min": 1,
+    "max": 11
+   },
+   "xp_per_input": {
+    "n": 113,
+    "p25": 3.73,
+    "median": 9.01,
+    "p75": 16.28,
+    "min": 0.0,
+    "max": 125.02777777777777
+   },
+   "quest_xp_share": {
+    "n": 99,
+    "p25": 0.3,
+    "median": 0.5,
+    "p75": 0.66,
+    "min": 0.0,
+    "max": 1.0
+   },
+   "game_min_per_input": {
+    "n": 113,
+    "p25": 16.0,
+    "median": 24.0,
+    "p75": 37.24,
+    "min": 6.714285714285714,
+    "max": 70.76923076923077
+   },
+   "gold_end": {
+    "n": 113,
+    "p25": 53.0,
+    "median": 70.0,
+    "p75": 120.0,
+    "min": 0,
+    "max": 558
+   },
+   "income_per_100_inputs": {
+    "n": 113,
+    "p25": 46.05,
+    "median": 115.38,
+    "p75": 213.33,
+    "min": 0.0,
+    "max": 696.875
+   },
+   "quest_pay_per_100_inputs": {
+    "n": 113,
+    "p25": 39.47,
+    "median": 106.06,
+    "p75": 187.5,
+    "min": 0.0,
+    "max": 640.625
+   },
+   "spend_per_100_inputs": {
+    "n": 113,
+    "p25": 36.23,
+    "median": 53.23,
+    "p75": 90.91,
+    "min": 10.81081081081081,
+    "max": 285.7142857142857
+   },
+   "loot_value_per_100_inputs": {
+    "n": 113,
+    "p25": 0.0,
+    "median": 16.22,
+    "p75": 55.0,
+    "min": 0.0,
+    "max": 278.2608695652174
+   },
+   "fights_per_100_inputs": {
+    "n": 113,
+    "p25": 2.04,
+    "median": 4.48,
+    "p75": 7.41,
+    "min": 0.0,
+    "max": 15.0
+   },
+   "quests_per_100_inputs": {
+    "n": 113,
+    "p25": 1.3,
+    "median": 2.78,
+    "p75": 4.48,
+    "min": 0.0,
+    "max": 9.090909090909092
+   },
+   "death_rate": 0.097,
+   "flows_per_100_inputs_pooled": {
+    "quest:guild": 116.4,
+    "sale": 9.8,
+    "income:other": 3.1,
+    "loot:coins": 0.6,
+    "service:travel": -0.1,
+    "consumable:restore": -0.1,
+    "supplies": -0.1,
+    "service:bath": -0.2,
+    "goods:other": -0.3,
+    "service:other": -1.0,
+    "skill_source": -1.7,
+    "quest:share_out": -2.0,
+    "service:meal": -2.5,
+    "payment:other": -2.5,
+    "service:healing": -2.9,
+    "expense:other": -3.4,
+    "service:lodging": -5.0,
+    "gear": -6.1,
+    "registration": -30.3
+   },
+   "checkpoints": {
+    "10": {
+     "level": {
+      "n": 109,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 1.0,
+      "min": 1,
+      "max": 1
+     },
+     "gold": {
+      "n": 109,
+      "p25": 30.0,
+      "median": 30.0,
+      "p75": 30.0,
+      "min": 0,
+      "max": 80
+     },
+     "xp": {
+      "n": 109,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "min": 0,
+      "max": 90
+     }
+    },
+    "20": {
+     "level": {
+      "n": 113,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 1.0,
+      "min": 1,
+      "max": 5
+     },
+     "gold": {
+      "n": 113,
+      "p25": 30.0,
+      "median": 60.0,
+      "p75": 70.0,
+      "min": 0,
+      "max": 110
+     },
+     "xp": {
+      "n": 113,
+      "p25": 0.0,
+      "median": 60.0,
+      "p75": 60.0,
+      "min": 0,
+      "max": 1343
+     }
+    },
+    "30": {
+     "level": {
+      "n": 88,
+      "p25": 1.0,
+      "median": 2.0,
+      "p75": 2.0,
+      "min": 1,
+      "max": 8
+     },
+     "gold": {
+      "n": 88,
+      "p25": 47.5,
+      "median": 65.0,
+      "p75": 85.5,
+      "min": 0,
+      "max": 235
+     },
+     "xp": {
+      "n": 88,
+      "p25": 60.0,
+      "median": 144.5,
+      "p75": 240.0,
+      "min": 0,
+      "max": 3376
+     }
+    },
+    "40": {
+     "level": {
+      "n": 71,
+      "p25": 1.0,
+      "median": 2.0,
+      "p75": 3.0,
+      "min": 1,
+      "max": 7
+     },
+     "gold": {
+      "n": 71,
+      "p25": 46.0,
+      "median": 65.0,
+      "p75": 106.5,
+      "min": 0,
+      "max": 233
+     },
+     "xp": {
+      "n": 71,
+      "p25": 60.0,
+      "median": 175.0,
+      "p75": 475.0,
+      "min": 0,
+      "max": 2545
+     }
+    },
+    "60": {
+     "level": {
+      "n": 59,
+      "p25": 2.0,
+      "median": 3.0,
+      "p75": 4.0,
+      "min": 1,
+      "max": 9
+     },
+     "gold": {
+      "n": 59,
+      "p25": 59.5,
+      "median": 94.0,
+      "p75": 132.5,
+      "min": 13,
+      "max": 433
+     },
+     "xp": {
+      "n": 59,
+      "p25": 175.0,
+      "median": 420.0,
+      "p75": 887.5,
+      "min": 0,
+      "max": 4345
+     }
+    },
+    "80": {
+     "level": {
+      "n": 13,
+      "p25": 2.0,
+      "median": 2.0,
+      "p75": 2.0,
+      "min": 1,
+      "max": 11
+     },
+     "gold": {
+      "n": 13,
+      "p25": 57.0,
+      "median": 77.0,
+      "p75": 95.0,
+      "min": 22,
+      "max": 498
+     },
+     "xp": {
+      "n": 13,
+      "p25": 175.0,
+      "median": 175.0,
+      "p75": 290.0,
+      "min": 0,
+      "max": 6225
+     }
+    },
+    "100": {
+     "level": {
+      "n": 12,
+      "p25": 2.0,
+      "median": 2.0,
+      "p75": 2.25,
+      "min": 1,
+      "max": 3
+     },
+     "gold": {
+      "n": 12,
+      "p25": 52.75,
+      "median": 70.0,
+      "p75": 87.5,
+      "min": 19,
+      "max": 120
+     },
+     "xp": {
+      "n": 12,
+      "p25": 161.25,
+      "median": 177.5,
+      "p75": 317.5,
+      "min": 0,
+      "max": 470
+     }
+    },
+    "120": {
+     "level": {
+      "n": 12,
+      "p25": 2.0,
+      "median": 2.0,
+      "p75": 2.25,
+      "min": 1,
+      "max": 3
+     },
+     "gold": {
+      "n": 12,
+      "p25": 56.0,
+      "median": 70.0,
+      "p75": 90.0,
+      "min": 19,
+      "max": 117
+     },
+     "xp": {
+      "n": 12,
+      "p25": 161.25,
+      "median": 177.5,
+      "p75": 317.5,
+      "min": 0,
+      "max": 470
+     }
+    }
+   },
+   "inputs_to_level": {
+    "3": {
+     "n": 67,
+     "p25": 20.0,
+     "median": 25.0,
+     "p75": 35.0,
+     "min": 13,
+     "max": 105
+    },
+    "5": {
+     "n": 25,
+     "p25": 27.0,
+     "median": 40.0,
+     "p75": 52.0,
+     "min": 16,
+     "max": 66
+    },
+    "7": {
+     "n": 8,
+     "p25": 30.5,
+     "median": 51.5,
+     "p75": 60.5,
+     "min": 22,
+     "max": 66
+    },
+    "9": {
+     "n": 3,
+     "p25": 40.5,
+     "median": 52.0,
+     "p75": 58.5,
+     "min": 29,
+     "max": 65
+    }
+   },
+   "gear": {
+    "campaigns_with_gear_purchase": 7,
+    "gear_purchases": [
+     {
+      "what": "common F-Rank leather armor",
+      "gold": 48,
+      "quality": null,
+      "rank": null,
+      "input": 7
+     },
+     {
+      "what": "common F-Rank jerkin",
+      "gold": 48,
+      "quality": null,
+      "rank": null,
+      "input": 7
+     },
+     {
+      "what": "common F-Rank robes",
+      "gold": 48,
+      "quality": null,
+      "rank": null,
+      "input": 30
+     },
+     {
+      "what": "common F-Rank gambeson",
+      "gold": 48,
+      "quality": null,
+      "rank": null,
+      "input": 25
+     },
+     {
+      "what": "paid Ferren for to hold his place in the book for the made-to-measure light gambeson",
+      "gold": 56,
+      "quality": null,
+      "rank": null,
+      "input": 64
+     },
+     {
+      "what": "broth, one bowl",
+      "gold": 1,
+      "quality": null,
+      "rank": null,
+      "input": 37
+     },
+     {
+      "what": "crude F-Rank spear",
+      "gold": 48,
+      "quality": null,
+      "rank": null,
+      "input": 23
+     },
+     {
+      "what": "common F-Rank gambeson",
+      "gold": 48,
+      "quality": null,
+      "rank": null,
+      "input": 31
+     },
+     {
+      "what": "common F-Rank spear",
+      "gold": 80,
+      "quality": "common",
+      "rank": "F",
+      "input": 11
+     }
+    ],
+    "campaigns_with_equip_change": 7,
+    "share_end_gold_ge_fine_F_weapon_140": 0.21,
+    "share_end_gold_ge_superior_F_weapon_260": 0.04,
+    "share_end_gold_ge_exceptional_F_weapon_480": 0.01
+   },
+   "quests": {
+    "n": 171,
+    "pay": {
+     "n": 110,
+     "p25": 35.0,
+     "median": 40.0,
+     "p75": 60.0,
+     "min": 30,
+     "max": 160
+    },
+    "xp": {
+     "n": 46,
+     "p25": 115.0,
+     "median": 225.0,
+     "p75": 225.0,
+     "min": 115,
+     "max": 600
+    },
+    "qlevel_minus_pclevel_at_take": {
+     "n": 171,
+     "p25": 0.0,
+     "median": 0.0,
+     "p75": 0.0,
+     "min": -10,
+     "max": 4
+    },
+    "levels_gained_during": {
+     "n": 171,
+     "p25": 1.0,
+     "median": 1.0,
+     "p75": 1.0,
+     "min": 0,
+     "max": 8
+    },
+    "inputs_take_to_done": {
+     "n": 171,
+     "p25": 5.0,
+     "median": 7.0,
+     "p75": 14.0,
+     "min": 2,
+     "max": 65
+    },
+    "by_family": {
+     "?/dangerous": {
+      "n": 3,
+      "pay_median": 150.0,
+      "xp_median": null,
+      "qlevel_median": 5.0
+     },
+     "?/minor": {
+      "n": 88,
+      "pay_median": 35.0,
+      "xp_median": null,
+      "qlevel_median": 1.0
+     },
+     "?/standard": {
+      "n": 30,
+      "pay_median": 80.0,
+      "xp_median": null,
+      "qlevel_median": 3.0
+     },
+     "reach/minor": {
+      "n": 23,
+      "pay_median": 40.0,
+      "xp_median": 115.0,
+      "qlevel_median": 1.0
+     },
+     "reach/standard": {
+      "n": 1,
+      "pay_median": null,
+      "xp_median": 600,
+      "qlevel_median": 4
+     },
+     "recover/minor": {
+      "n": 18,
+      "pay_median": 50.0,
+      "xp_median": 170.0,
+      "qlevel_median": 2.0
+     },
+     "recover/standard": {
+      "n": 8,
+      "pay_median": 60.0,
+      "xp_median": 375.0,
+      "qlevel_median": 2.0
+     }
+    }
+   },
+   "by_class": {
+    "mage": {
+     "n": 33,
+     "xp_per_input": 11.62,
+     "income_per_100": 150.0,
+     "fights_per_100": 5.48,
+     "death_rate": 0.18
+    },
+    "rogue": {
+     "n": 46,
+     "xp_per_input": 6.08,
+     "income_per_100": 79.08,
+     "fights_per_100": 3.18,
+     "death_rate": 0.04
+    },
+    "warrior": {
+     "n": 34,
+     "xp_per_input": 10.13,
+     "income_per_100": 104.5,
+     "fights_per_100": 5.16,
+     "death_rate": 0.09
+    }
+   },
+   "by_source": {
+    "ai_natural": {
+     "n": 80,
+     "xp_per_input": 6.49,
+     "quests_per_100": 1.49,
+     "income_per_100": 82.43
+    },
+    "ai_user_sim": {
+     "n": 26,
+     "xp_per_input": 15.33,
+     "quests_per_100": 4.0,
+     "income_per_100": 174.23
+    },
+    "user": {
+     "n": 7,
+     "xp_per_input": 72.03,
+     "quests_per_100": 5.56,
+     "income_per_100": 504.62
+    }
+   }
+  },
+  "C2": {
+   "campaigns_all": 21,
+   "campaigns_long": 11,
+   "sources": {
+    "ai_natural": 11
+   },
+   "classes": {
+    "mage": 4,
+    "warrior": 4,
+    "rogue": 3
+   },
+   "inputs": {
+    "n": 11,
+    "p25": 25.0,
+    "median": 39.0,
+    "p75": 47.0,
+    "min": 20,
+    "max": 110
+   },
+   "final_level": {
+    "n": 11,
+    "p25": 2.5,
+    "median": 4.0,
+    "p75": 4.0,
+    "min": 1,
+    "max": 9
+   },
+   "xp_per_input": {
+    "n": 11,
+    "p25": 11.67,
+    "median": 16.38,
+    "p75": 22.03,
+    "min": 0.0,
+    "max": 62.06896551724138
+   },
+   "quest_xp_share": {
+    "n": 10,
+    "p25": 0.19,
+    "median": 0.37,
+    "p75": 0.62,
+    "min": 0.12849162011173185,
+    "max": 1.0
+   },
+   "game_min_per_input": {
+    "n": 11,
+    "p25": 10.79,
+    "median": 18.9,
+    "p75": 26.03,
+    "min": 6.85,
+    "max": 32.65909090909091
+   },
+   "gold_end": {
+    "n": 11,
+    "p25": 59.5,
+    "median": 60.0,
+    "p75": 151.0,
+    "min": 40,
+    "max": 505
+   },
+   "income_per_100_inputs": {
+    "n": 11,
+    "p25": 69.09,
+    "median": 76.92,
+    "p75": 279.55,
+    "min": 0.0,
+    "max": 1637.9310344827586
+   },
+   "quest_pay_per_100_inputs": {
+    "n": 11,
+    "p25": 64.09,
+    "median": 76.92,
+    "p75": 277.27,
+    "min": 0.0,
+    "max": 1637.9310344827586
+   },
+   "spend_per_100_inputs": {
+    "n": 11,
+    "p25": 48.0,
+    "median": 64.52,
+    "p75": 93.07,
+    "min": 0.0,
+    "max": 159.0909090909091
+   },
+   "loot_value_per_100_inputs": {
+    "n": 11,
+    "p25": 4.0,
+    "median": 34.09,
+    "p75": 49.05,
+    "min": 0.0,
+    "max": 81.81818181818181
+   },
+   "fights_per_100_inputs": {
+    "n": 11,
+    "p25": 1.0,
+    "median": 5.0,
+    "p75": 7.39,
+    "min": 0.0,
+    "max": 10.256410256410257
+   },
+   "quests_per_100_inputs": {
+    "n": 11,
+    "p25": 2.14,
+    "median": 2.56,
+    "p75": 4.65,
+    "min": 0.0,
+    "max": 6.451612903225806
+   },
+   "death_rate": 0.0,
+   "flows_per_100_inputs_pooled": {
+    "quest:guild": 287.6,
+    "loot:coins": 1.1,
+    "income:other": 1.1,
+    "payment:other": -0.4,
+    "supplies": -0.6,
+    "service:other": -0.9,
+    "service:lodging": -1.5,
+    "service:meal": -2.4,
+    "quest:share_out": -15.5,
+    "skill_source": -17.2,
+    "registration": -42.9
+   },
+   "checkpoints": {
+    "10": {
+     "level": {
+      "n": 10,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 1.0,
+      "min": 1,
+      "max": 3
+     },
+     "gold": {
+      "n": 10,
+      "p25": 30.0,
+      "median": 30.0,
+      "p75": 39.75,
+      "min": 29,
+      "max": 85
+     },
+     "xp": {
+      "n": 10,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "min": 0,
+      "max": 360
+     }
+    },
+    "20": {
+     "level": {
+      "n": 10,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 2.0,
+      "min": 1,
+      "max": 3
+     },
+     "gold": {
+      "n": 10,
+      "p25": 59.25,
+      "median": 60.0,
+      "p75": 60.0,
+      "min": 23,
+      "max": 505
+     },
+     "xp": {
+      "n": 10,
+      "p25": 0.0,
+      "median": 60.0,
+      "p75": 210.0,
+      "min": 0,
+      "max": 480
+     }
+    },
+    "30": {
+     "level": {
+      "n": 7,
+      "p25": 1.5,
+      "median": 2.0,
+      "p75": 2.5,
+      "min": 1,
+      "max": 4
+     },
+     "gold": {
+      "n": 7,
+      "p25": 44.5,
+      "median": 60.0,
+      "p75": 62.0,
+      "min": 17,
+      "max": 240
+     },
+     "xp": {
+      "n": 7,
+      "p25": 105.0,
+      "median": 175.0,
+      "p75": 387.5,
+      "min": 0,
+      "max": 820
+     }
+    },
+    "40": {
+     "level": {
+      "n": 5,
+      "p25": 1.0,
+      "median": 2.0,
+      "p75": 2.0,
+      "min": 1,
+      "max": 5
+     },
+     "gold": {
+      "n": 5,
+      "p25": 60.0,
+      "median": 60.0,
+      "p75": 62.0,
+      "min": 40,
+      "max": 120
+     },
+     "xp": {
+      "n": 5,
+      "p25": 60.0,
+      "median": 175.0,
+      "p75": 180.0,
+      "min": 60,
+      "max": 1180
+     }
+    },
+    "60": {
+     "level": {
+      "n": 2,
+      "p25": 2.75,
+      "median": 3.5,
+      "p75": 4.25,
+      "min": 2,
+      "max": 5
+     },
+     "gold": {
+      "n": 2,
+      "p25": 75.0,
+      "median": 90.0,
+      "p75": 105.0,
+      "min": 60,
+      "max": 120
+     },
+     "xp": {
+      "n": 2,
+      "p25": 430.0,
+      "median": 680.0,
+      "p75": 930.0,
+      "min": 180,
+      "max": 1180
+     }
+    }
+   },
+   "inputs_to_level": {
+    "3": {
+     "n": 8,
+     "p25": 17.5,
+     "median": 22.0,
+     "p75": 30.5,
+     "min": 8,
+     "max": 42
+    },
+    "5": {
+     "n": 2,
+     "p25": 24.5,
+     "median": 29.0,
+     "p75": 33.5,
+     "min": 20,
+     "max": 38
+    }
+   },
+   "gear": {
+    "campaigns_with_gear_purchase": 0,
+    "gear_purchases": [],
+    "campaigns_with_equip_change": 0,
+    "share_end_gold_ge_fine_F_weapon_140": 0.27,
+    "share_end_gold_ge_superior_F_weapon_260": 0.18,
+    "share_end_gold_ge_exceptional_F_weapon_480": 0.09
+   },
+   "quests": {
+    "n": 21,
+    "pay": {
+     "n": 21,
+     "p25": 30.0,
+     "median": 30.0,
+     "p75": 90.0,
+     "min": 30,
+     "max": 475
+    },
+    "xp": {
+     "n": 21,
+     "p25": 115.0,
+     "median": 115.0,
+     "p75": 450.0,
+     "min": 115,
+     "max": 1800
+    },
+    "qlevel_minus_pclevel_at_take": {
+     "n": 21,
+     "p25": 0.0,
+     "median": 0.0,
+     "p75": 0.0,
+     "min": -4,
+     "max": 11
+    },
+    "levels_gained_during": {
+     "n": 21,
+     "p25": 1.0,
+     "median": 1.0,
+     "p75": 2.0,
+     "min": 1,
+     "max": 5
+    },
+    "inputs_take_to_done": {
+     "n": 21,
+     "p25": 5.0,
+     "median": 7.0,
+     "p75": 11.0,
+     "min": 4,
+     "max": 34
+    },
+    "by_family": {
+     "capture/standard": {
+      "n": 1,
+      "pay_median": 155,
+      "xp_median": 600,
+      "qlevel_median": 4
+     },
+     "escort/standard": {
+      "n": 1,
+      "pay_median": 475,
+      "xp_median": 1800,
+      "qlevel_median": 12
+     },
+     "head/standard": {
+      "n": 1,
+      "pay_median": 145,
+      "xp_median": 600,
+      "qlevel_median": 4
+     },
+     "hunt/minor": {
+      "n": 14,
+      "pay_median": 30.0,
+      "xp_median": 115.0,
+      "qlevel_median": 1.0
+     },
+     "hunt/standard": {
+      "n": 1,
+      "pay_median": 45,
+      "xp_median": 150,
+      "qlevel_median": 1
+     },
+     "interrupt/standard": {
+      "n": 2,
+      "pay_median": 305.0,
+      "xp_median": 1200.0,
+      "qlevel_median": 8.0
+     },
+     "open/standard": {
+      "n": 1,
+      "pay_median": 55,
+      "xp_median": 150,
+      "qlevel_median": 1
+     }
+    }
+   },
+   "by_class": {
+    "mage": {
+     "n": 4,
+     "xp_per_input": 22.03,
+     "income_per_100": 243.01,
+     "fights_per_100": 4.64,
+     "death_rate": 0.0
+    },
+    "rogue": {
+     "n": 3,
+     "xp_per_input": 12.16,
+     "income_per_100": 142.86,
+     "fights_per_100": 6.82,
+     "death_rate": 0.0
+    },
+    "warrior": {
+     "n": 4,
+     "xp_per_input": 15.41,
+     "income_per_100": 61.69,
+     "fights_per_100": 4.92,
+     "death_rate": 0.0
+    }
+   },
+   "by_source": {
+    "ai_natural": {
+     "n": 11,
+     "xp_per_input": 16.38,
+     "quests_per_100": 2.56,
+     "income_per_100": 76.92
+    }
+   }
+  },
+  "C3": {
+   "campaigns_all": 4,
+   "campaigns_long": 4,
+   "sources": {
+    "ai_natural": 4
+   },
+   "classes": {
+    "warrior": 1,
+    "rogue": 2,
+    "mage": 1
+   },
+   "inputs": {
+    "n": 4,
+    "p25": 37.0,
+    "median": 41.5,
+    "p75": 47.75,
+    "min": 37,
+    "max": 53
+   },
+   "final_level": {
+    "n": 4,
+    "p25": 4.5,
+    "median": 6.0,
+    "p75": 7.25,
+    "min": 3,
+    "max": 8
+   },
+   "xp_per_input": {
+    "n": 4,
+    "p25": 24.73,
+    "median": 40.48,
+    "p75": 53.83,
+    "min": 15.405405405405405,
+    "max": 55.97826086956522
+   },
+   "quest_xp_share": {
+    "n": 4,
+    "p25": 0.46,
+    "median": 0.62,
+    "p75": 0.77,
+    "min": 0.4524271844660194,
+    "max": 0.7894736842105263
+   },
+   "game_min_per_input": {
+    "n": 4,
+    "p25": 24.98,
+    "median": 31.23,
+    "p75": 33.6,
+    "min": 10.91891891891892,
+    "max": 36.0
+   },
+   "gold_end": {
+    "n": 4,
+    "p25": 130.0,
+    "median": 204.5,
+    "p75": 262.75,
+    "min": 76,
+    "max": 268
+   },
+   "income_per_100_inputs": {
+    "n": 4,
+    "p25": 361.49,
+    "median": 516.22,
+    "p75": 619.57,
+    "min": 148.64864864864865,
+    "max": 678.2608695652174
+   },
+   "quest_pay_per_100_inputs": {
+    "n": 4,
+    "p25": 361.49,
+    "median": 499.24,
+    "p75": 593.01,
+    "min": 148.64864864864865,
+    "max": 673.9130434782609
+   },
+   "spend_per_100_inputs": {
+    "n": 4,
+    "p25": 145.27,
+    "median": 184.73,
+    "p75": 202.5,
+    "min": 78.37837837837837,
+    "max": 204.34782608695653
+   },
+   "loot_value_per_100_inputs": {
+    "n": 4,
+    "p25": 5.41,
+    "median": 13.57,
+    "p75": 40.83,
+    "min": 5.405405405405405,
+    "max": 98.11320754716981
+   },
+   "fights_per_100_inputs": {
+    "n": 4,
+    "p25": 7.01,
+    "median": 7.83,
+    "p75": 8.25,
+    "min": 5.405405405405405,
+    "max": 8.695652173913043
+   },
+   "quests_per_100_inputs": {
+    "n": 4,
+    "p25": 4.73,
+    "median": 5.53,
+    "p75": 5.88,
+    "min": 2.7027027027027026,
+    "max": 6.521739130434782
+   },
+   "death_rate": 0.25,
+   "flows_per_100_inputs_pooled": {
+    "quest:guild": 476.9,
+    "sale": 11.6,
+    "service:other": -1.7,
+    "supplies": -5.2,
+    "goods:other": -7.5,
+    "consumable:restore": -11.0,
+    "service:lodging": -12.1,
+    "quest:share_out": -38.7,
+    "registration": -46.2,
+    "skill_source": -46.2
+   },
+   "checkpoints": {
+    "10": {
+     "level": {
+      "n": 4,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 1.0,
+      "min": 1,
+      "max": 1
+     },
+     "gold": {
+      "n": 4,
+      "p25": 23.75,
+      "median": 30.0,
+      "p75": 32.75,
+      "min": 5,
+      "max": 41
+     },
+     "xp": {
+      "n": 4,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "min": 0,
+      "max": 0
+     }
+    },
+    "20": {
+     "level": {
+      "n": 4,
+      "p25": 1.75,
+      "median": 2.5,
+      "p75": 3.0,
+      "min": 1,
+      "max": 3
+     },
+     "gold": {
+      "n": 4,
+      "p25": 61.5,
+      "median": 69.0,
+      "p75": 96.25,
+      "min": 60,
+      "max": 157
+     },
+     "xp": {
+      "n": 4,
+      "p25": 131.25,
+      "median": 237.5,
+      "p75": 366.25,
+      "min": 0,
+      "max": 565
+     }
+    },
+    "30": {
+     "level": {
+      "n": 4,
+      "p25": 3.25,
+      "median": 4.0,
+      "p75": 4.25,
+      "min": 1,
+      "max": 5
+     },
+     "gold": {
+      "n": 4,
+      "p25": 111.25,
+      "median": 128.0,
+      "p75": 136.75,
+      "min": 76,
+      "max": 148
+     },
+     "xp": {
+      "n": 4,
+      "p25": 468.75,
+      "median": 707.5,
+      "p75": 846.25,
+      "min": 0,
+      "max": 1015
+     }
+    },
+    "40": {
+     "level": {
+      "n": 2,
+      "p25": 4.25,
+      "median": 4.5,
+      "p75": 4.75,
+      "min": 4,
+      "max": 5
+     },
+     "gold": {
+      "n": 2,
+      "p25": 157.5,
+      "median": 192.0,
+      "p75": 226.5,
+      "min": 123,
+      "max": 261
+     },
+     "xp": {
+      "n": 2,
+      "p25": 722.5,
+      "median": 820.0,
+      "p75": 917.5,
+      "min": 625,
+      "max": 1015
+     }
+    }
+   },
+   "inputs_to_level": {
+    "3": {
+     "n": 4,
+     "p25": 16.75,
+     "median": 18.0,
+     "p75": 19.25,
+     "min": 13,
+     "max": 23
+    },
+    "5": {
+     "n": 3,
+     "p25": 28.0,
+     "median": 35.0,
+     "p75": 36.0,
+     "min": 21,
+     "max": 37
+    },
+    "7": {
+     "n": 2,
+     "p25": 44.25,
+     "median": 44.5,
+     "p75": 44.75,
+     "min": 44,
+     "max": 45
+    }
+   },
+   "gear": {
+    "campaigns_with_gear_purchase": 0,
+    "gear_purchases": [],
+    "campaigns_with_equip_change": 0,
+    "share_end_gold_ge_fine_F_weapon_140": 0.75,
+    "share_end_gold_ge_superior_F_weapon_260": 0.5,
+    "share_end_gold_ge_exceptional_F_weapon_480": 0.0
+   },
+   "quests": {
+    "n": 9,
+    "pay": {
+     "n": 9,
+     "p25": 45.0,
+     "median": 115.0,
+     "p75": 135.0,
+     "min": 30,
+     "max": 145
+    },
+    "xp": {
+     "n": 9,
+     "p25": 225.0,
+     "median": 565.0,
+     "p75": 600.0,
+     "min": 115,
+     "max": 900
+    },
+    "qlevel_minus_pclevel_at_take": {
+     "n": 9,
+     "p25": 0.0,
+     "median": 0.0,
+     "p75": 3.0,
+     "min": -1,
+     "max": 4
+    },
+    "levels_gained_during": {
+     "n": 9,
+     "p25": 1.0,
+     "median": 2.0,
+     "p75": 2.0,
+     "min": 1,
+     "max": 4
+    },
+    "inputs_take_to_done": {
+     "n": 9,
+     "p25": 5.0,
+     "median": 8.0,
+     "p75": 13.0,
+     "min": 4,
+     "max": 14
+    },
+    "by_family": {
+     "escort/standard": {
+      "n": 2,
+      "pay_median": 95.0,
+      "xp_median": 525.0,
+      "qlevel_median": 3.5
+     },
+     "head/standard": {
+      "n": 1,
+      "pay_median": 145,
+      "xp_median": 600,
+      "qlevel_median": 4
+     },
+     "hunt/minor": {
+      "n": 2,
+      "pay_median": 30.0,
+      "xp_median": 115.0,
+      "qlevel_median": 1.0
+     },
+     "interrupt/standard": {
+      "n": 1,
+      "pay_median": 135,
+      "xp_median": 600,
+      "qlevel_median": 4
+     },
+     "recover/minor": {
+      "n": 1,
+      "pay_median": 115,
+      "xp_median": 565,
+      "qlevel_median": 5
+     },
+     "rescue/standard": {
+      "n": 1,
+      "pay_median": 135,
+      "xp_median": 900,
+      "qlevel_median": 6
+     },
+     "supply/minor": {
+      "n": 1,
+      "pay_median": 45,
+      "xp_median": 225,
+      "qlevel_median": 2
+     }
+    }
+   },
+   "by_class": {
+    "mage": {
+     "n": 1,
+     "xp_per_input": 55.97826086956522,
+     "income_per_100": 678.2608695652174,
+     "fights_per_100": 8.695652173913043,
+     "death_rate": 0.0
+    },
+    "rogue": {
+     "n": 2,
+     "xp_per_input": 21.62,
+     "income_per_100": 290.54,
+     "fights_per_100": 6.76,
+     "death_rate": 0.5
+    },
+    "warrior": {
+     "n": 1,
+     "xp_per_input": 53.113207547169814,
+     "income_per_100": 600.0,
+     "fights_per_100": 7.547169811320755,
+     "death_rate": 0.0
+    }
+   },
+   "by_source": {
+    "ai_natural": {
+     "n": 4,
+     "xp_per_input": 40.48,
+     "quests_per_100": 5.53,
+     "income_per_100": 516.22
+    }
+   }
+  }
+ },
+ "segments": {
+  "user_human": {
+   "n": 7,
+   "runs": [
+    "user-20261202-141141-283/originals/events.json",
+    "user-20261202-204327-283/originals/events.json",
+    "user-20261212-025145-287/originals/events_02.json",
+    "user-20261212-092111-287/originals/events_02.json",
+    "user-20261213-083903-288/snapshot_03/originals/events.json",
+    "user-20261214-180151-290/snapshot_02/avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-14@18h01m51s270ms_] (1).json",
+    "user-20261215-024428-290/avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-15@02h44m28s303ms_].json"
+   ],
+   "inputs": {
+    "n": 7,
+    "p25": 29.5,
+    "median": 36.0,
+    "p75": 67.0,
+    "min": 21,
+    "max": 91
+   },
+   "final_level": {
+    "n": 7,
+    "p25": 7.0,
+    "median": 8.0,
+    "p75": 10.0,
+    "min": 2,
+    "max": 11
+   },
+   "xp_per_input": {
+    "n": 7,
+    "p25": 59.42,
+    "median": 72.03,
+    "p75": 85.2,
+    "min": 5.476190476190476,
+    "max": 125.02777777777777
+   },
+   "income_per_100": {
+    "n": 7,
+    "p25": 403.7,
+    "median": 504.62,
+    "p75": 560.47,
+    "min": 214.28571428571428,
+    "max": 696.875
+   },
+   "spend_per_100": {
+    "n": 7,
+    "p25": 59.82,
+    "median": 95.24,
+    "p75": 156.47,
+    "min": 55.55555555555556,
+    "max": 214.4927536231884
+   },
+   "gold_end": {
+    "n": 7,
+    "p25": 155.0,
+    "median": 212.0,
+    "p75": 247.5,
+    "min": 75,
+    "max": 558
+   },
+   "real_min_per_input": {
+    "n": 4,
+    "p25": 2.12,
+    "median": 3.29,
+    "p75": 5.07,
+    "min": 1.5358018518518517,
+    "max": 7.442905555555556
+   },
+   "game_min_per_input": {
+    "n": 7,
+    "p25": 21.22,
+    "median": 21.5,
+    "p75": 24.61,
+    "min": 19.0,
+    "max": 31.813186813186814
+   },
+   "inputs_to_level": {
+    "3": {
+     "n": 6,
+     "p25": 18.0,
+     "median": 18.5,
+     "p75": 19.0,
+     "min": 16,
+     "max": 22
+    },
+    "5": {
+     "n": 6,
+     "p25": 22.0,
+     "median": 25.5,
+     "p75": 26.75,
+     "min": 16,
+     "max": 27
+    },
+    "7": {
+     "n": 5,
+     "p25": 29.0,
+     "median": 31.0,
+     "p75": 44.0,
+     "min": 22,
+     "max": 59
+    },
+    "9": {
+     "n": 3,
+     "p25": 40.5,
+     "median": 52.0,
+     "p75": 58.5,
+     "min": 29,
+     "max": 65
+    },
+    "11": {
+     "n": 1,
+     "p25": 66,
+     "median": 66,
+     "p75": 66,
+     "min": 66,
+     "max": 66
+    }
+   },
+   "flows_per_100_pooled": {
+    "quest:guild": 466.3,
+    "sale": 31.7,
+    "loot:coins": 7.6,
+    "service:bath": -1.8,
+    "service:healing": -8.8,
+    "service:lodging": -15.5,
+    "payment:other": -22.0,
+    "skill_source": -35.2,
+    "registration": -41.1
+   }
+  },
+  "ai_user_sim_C1": {
+   "n": 26,
+   "runs": [
+    "openrouter-20261211-nutzertest/kampagnen/abgebrochen/N2-W-42001/20261211-020107Z-nu_free_w/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/abgebrochen/N3-R-42005/20261211-032133Z-nu_free_r_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-M-43003/20261211-061947Z-nu_free_m_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-M-43003-N8/20261211-063949Z-nu_free_m_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-M-43003-N8-T3/20261211-070959Z-nu_free_m_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-R-43002/20261211-061927Z-nu_free_r_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-R-43002-N8/20261211-063929Z-nu_free_r_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-W-43001/20261211-061907Z-nu_free_w_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase1_nutzerprofil/N1-B-41001/20261211-005602Z-nu_s_recover/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase1_nutzerprofil/N1-B-41003/20261211-004506Z-nu_s_recover/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase1_nutzerprofil/N1-H-41003/20261211-005622Z-nu_s_hunt/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase1_nutzerprofil/N1-H-41004/20261211-004731Z-nu_s_hunt/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase2/N2-M-42003/20261211-020147Z-nu_free_m/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase2/N2-R-42002/20261211-020127Z-nu_free_r/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase2/N2-W-42001-T1/20261211-021110Z-nu_free_w/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase2/N3-M-42006/20261211-032153Z-nu_free_m_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase2/N3-R-42005-T1/20261211-033227Z-nu_free_r_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase2/N3-W-42004/20261211-032113Z-nu_free_w_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase2/N4-M-42009/20261211-035414Z-nu_free_m_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase2/N4-R-42008/20261211-035354Z-nu_free_r_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase2/N6-R-42008/20261211-050932Z-nu_free_r_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase2/N6-R-42010-T1/20261211-051536Z-nu_free_r_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase3/P3-M-43003-N8-T1/20261211-064752Z-nu_free_m_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase3/P3-R-43002-N8-T1/20261211-064710Z-nu_free_r_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase3/P3-R-43002-N8-T3/20261211-070824Z-nu_free_r_v3/avereth-events.json.xz",
+    "openrouter-20261211-nutzertest/kampagnen/phase3/P3-W-43001-N8/20261211-063909Z-nu_free_w_v3/avereth-events.json.xz"
+   ],
+   "inputs": {
+    "n": 26,
+    "p25": 25.5,
+    "median": 33.0,
+    "p75": 67.5,
+    "min": 20,
+    "max": 77
+   },
+   "final_level": {
+    "n": 26,
+    "p25": 2.25,
+    "median": 3.5,
+    "p75": 4.75,
+    "min": 1,
+    "max": 7
+   },
+   "xp_per_input": {
+    "n": 26,
+    "p25": 9.78,
+    "median": 15.33,
+    "p75": 20.23,
+    "min": 2.0,
+    "max": 32.27272727272727
+   },
+   "income_per_100": {
+    "n": 26,
+    "p25": 110.36,
+    "median": 174.23,
+    "p75": 237.76,
+    "min": 60.0,
+    "max": 416.90140845070425
+   },
+   "spend_per_100": {
+    "n": 26,
+    "p25": 44.83,
+    "median": 62.56,
+    "p75": 86.22,
+    "min": 26.666666666666668,
+    "max": 160.0
+   },
+   "gold_end": {
+    "n": 26,
+    "p25": 65.0,
+    "median": 76.0,
+    "p75": 142.75,
+    "min": 48,
+    "max": 315
+   },
+   "real_min_per_input": {
+    "n": 0
+   },
+   "game_min_per_input": {
+    "n": 26,
+    "p25": 13.19,
+    "median": 21.18,
+    "p75": 28.7,
+    "min": 7.045454545454546,
+    "max": 48.666666666666664
+   },
+   "inputs_to_level": {
+    "3": {
+     "n": 19,
+     "p25": 20.0,
+     "median": 23.0,
+     "p75": 28.0,
+     "min": 19,
+     "max": 31
+    },
+    "5": {
+     "n": 7,
+     "p25": 41.0,
+     "median": 41.0,
+     "p75": 56.0,
+     "min": 28,
+     "max": 66
+    },
+    "7": {
+     "n": 2,
+     "p25": 61.5,
+     "median": 63.0,
+     "p75": 64.5,
+     "min": 60,
+     "max": 66
+    }
+   },
+   "flows_per_100_pooled": {
+    "quest:guild": 181.5,
+    "sale": 18.9,
+    "loot:coins": 0.6,
+    "consumable:restore": -0.1,
+    "service:bath": -0.2,
+    "goods:other": -0.3,
+    "service:meal": -1.8,
+    "service:healing": -2.1,
+    "service:lodging": -5.9,
+    "registration": -45.5
+   }
+  },
+  "ai_natural_C1": {
+   "n": 80,
+   "runs": [
+    "openrouter-20261204-abc-reisearchitektur/A-285-seed285/avereth-events.json.gz",
+    "openrouter-20261204-abc-reisearchitektur/A-285-seed286/avereth-events.json.gz",
+    "openrouter-20261204-abc-reisearchitektur/B-284-seed285/avereth-events.json.gz",
+    "openrouter-20261204-abc-reisearchitektur/B-284-seed286/avereth-events.json.gz",
+    "openrouter-20261204-abc-reisearchitektur/C-open-seed285/avereth-events.json.gz",
+    "openrouter-20261204-abc-reisearchitektur/C-open-seed286/avereth-events.json.gz",
+    "openrouter-20261204-abc2-langlauf/A2-seed285/avereth-events.json.xz",
+    "openrouter-20261204-abc2-langlauf/A2-seed286/avereth-events.json.xz",
+    "openrouter-20261204-abc2-langlauf/C2-seed285-abbruch/avereth-events.json.xz",
+    "openrouter-20261204-abc2-langlauf/C2-seed285b/avereth-events.json.xz",
+    "openrouter-20261204-abc2-langlauf/C2-seed286/avereth-events.json.xz",
+    "openrouter-20261204-abc2-langlauf/CM-seed285/avereth-events.json.xz",
+    "openrouter-20261204-abc2-langlauf/CM-seed286/avereth-events.json.xz",
+    "openrouter-20261205-opt-reise/C2-seed289/avereth-events.json.xz",
+    "openrouter-20261205-opt-reise/C2-seed290-abbruch145/avereth-events.json.xz",
+    "openrouter-20261205-opt-reise/K1-seed287-explorativ/avereth-events.json.xz",
+    "openrouter-20261205-opt-reise/K1-seed288-explorativ/avereth-events.json.xz",
+    "openrouter-20261205-opt-reise/K2-seed289/avereth-events.json.xz",
+    "openrouter-20261205-opt-reise/K2-seed290/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/A0-24042/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/A0-24046/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/A0-24049/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/K1-24041b/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/K1-24042/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/K1-24046/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/K1-24049/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/K2-24041/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/K2-24042/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/K2-24046/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/K2-24049/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/K3-24041b/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/K3-24042/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/K3-24042b/avereth-events.json.xz",
+    "openrouter-20261207-claude-k1-abschluss/kampagnen/K3-24046b/avereth-events.json.xz",
+    "openrouter-20261207-codex-ab-architektur/ausgang/A0-19013-r1/avereth-events.json.xz",
+    "openrouter-20261207-codex-ab-architektur/ausgang/A0-19014/avereth-events.json.xz",
+    "openrouter-20261207-codex-ab-architektur/ausgang/A0-19015/avereth-events.json.xz",
+    "openrouter-20261207-codex-ab-architektur/ausgang/A0-19018-r1/avereth-events.json.xz",
+    "openrouter-20261207-codex-ab-architektur/ausgang/B0-19013/avereth-events.json.xz",
+    "openrouter-20261207-codex-ab-architektur/ausgang/B0-19014-r1/avereth-events.json.xz",
+    "openrouter-20261207-codex-ab-architektur/ausgang/B0-19015-r1/avereth-events.json.xz",
+    "openrouter-20261207-codex-ab-architektur/ausgang/B0-19018/avereth-events.json.xz",
+    "openrouter-20261207-codex-ab-architektur/folgeprobe/B1-19018-folge/avereth-events.json.xz",
+    "openrouter-20261207-codex-ab-architektur/gegenprobe/A1-19015/avereth-events.json.xz",
+    "openrouter-20261207-codex-ab-architektur/gegenprobe/A1-19018/avereth-events.json.xz",
+    "openrouter-20261207-codex-ab-architektur/gegenprobe/B1-19015/avereth-events.json.xz",
+    "openrouter-20261207-codex-ab-architektur/gegenprobe/B1-19018/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/P2-K13-R-24061/20261210-040642Z-nt_p2_rogue/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/P2-K13-W-24063/20261210-041603Z-nt_p2_warrior/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/P2-K14-M-24069/20261210-045642Z-nt_p2_mage/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/X-D-31103/20261210-023112Z-nt_d_hunt/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/X-D-31104/20261210-023738Z-nt_d_hunt/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/phase1/P1-D-31007-T1/20261210-014924Z-nt_d_hunt/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/phase1/P1-D-31009/20261210-013136Z-nt_d_hunt/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/phase1/P1-E-31008/20261210-013156Z-nt_e_dungeon/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/phase1/P1-G-31012/20261210-013952Z-nt_g_object/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/phase1/P1-G-31015/20261210-014323Z-nt_g_object/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-M-24042/20261210-031149Z-nt_p2_mage/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-M-24051-T1/20261210-043007Z-nt_p2_mage/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-M-24059/20261210-034807Z-nt_p2_mage/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-R-24046/20261210-031219Z-nt_p2_rogue/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-R-24053-T1/20261210-034907Z-nt_p2_rogue/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-W-24041/20261210-031119Z-nt_p2_warrior/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-W-24049/20261210-031949Z-nt_p2_warrior/avereth-events.json.xz",
+    "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-W-24057-T1/20261210-041847Z-nt_p2_warrior/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/abgebrochen/M3-M-32059/20261210-195951Z-nt_p2_mage_hud/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/abgebrochen/M3-R-32061/20261210-200022Z-nt_p2_rogue_hud/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/phase1/M1-G-31012/20261210-152123Z-nt_g_object_hud/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-M-32045/20261210-163143Z-nt_p2_mage_hud/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-M-32051/20261210-172852Z-nt_p2_mage_hud/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-M-32059-T1/20261210-202437Z-nt_p2_mage_hud/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-R-32043/20261210-163033Z-nt_p2_rogue_hud/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-R-32049-T1/20261210-172952Z-nt_p2_rogue_hud/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-R-32053/20261210-183420Z-nt_p2_rogue_hud/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-R-32061-T1/20261210-202508Z-nt_p2_rogue_hud/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32041/20261210-161552Z-nt_p2_warrior_hud/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32041-T1/20261210-172921Z-nt_p2_warrior_hud/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32047-T1/20261210-180429Z-nt_p2_warrior_hud/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32057/20261210-191856Z-nt_p2_warrior_hud/avereth-events.json.xz",
+    "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32063/20261210-212047Z-nt_p2_warrior_hud/avereth-events.json.xz"
+   ],
+   "inputs": {
+    "n": 80,
+    "p25": 36.75,
+    "median": 67.0,
+    "p75": 76.0,
+    "min": 20,
+    "max": 158
+   },
+   "final_level": {
+    "n": 80,
+    "p25": 2.0,
+    "median": 3.0,
+    "p75": 4.0,
+    "min": 1,
+    "max": 7
+   },
+   "xp_per_input": {
+    "n": 80,
+    "p25": 2.08,
+    "median": 6.49,
+    "p75": 13.0,
+    "min": 0.0,
+    "max": 37.972972972972975
+   },
+   "income_per_100": {
+    "n": 80,
+    "p25": 22.91,
+    "median": 82.43,
+    "p75": 161.07,
+    "min": 0.0,
+    "max": 347.82608695652175
+   },
+   "spend_per_100": {
+    "n": 80,
+    "p25": 32.43,
+    "median": 48.92,
+    "p75": 85.27,
+    "min": 10.81081081081081,
+    "max": 285.7142857142857
+   },
+   "gold_end": {
+    "n": 80,
+    "p25": 43.75,
+    "median": 62.5,
+    "p75": 96.25,
+    "min": 0,
+    "max": 265
+   },
+   "real_min_per_input": {
+    "n": 0
+   },
+   "game_min_per_input": {
+    "n": 80,
+    "p25": 17.29,
+    "median": 24.88,
+    "p75": 39.01,
+    "min": 6.714285714285714,
+    "max": 70.76923076923077
+   },
+   "inputs_to_level": {
+    "3": {
+     "n": 42,
+     "p25": 22.25,
+     "median": 29.0,
+     "p75": 47.0,
+     "min": 13,
+     "max": 105
+    },
+    "5": {
+     "n": 12,
+     "p25": 35.75,
+     "median": 41.5,
+     "p75": 52.75,
+     "min": 21,
+     "max": 60
+    },
+    "7": {
+     "n": 1,
+     "p25": 62,
+     "median": 62,
+     "p75": 62,
+     "min": 62,
+     "max": 62
+    }
+   },
+   "flows_per_100_pooled": {
+    "quest:guild": 80.8,
+    "sale": 6.5,
+    "income:other": 4.0,
+    "loot:coins": 0.2,
+    "consumable:restore": -0.1,
+    "service:travel": -0.1,
+    "service:bath": -0.1,
+    "supplies": -0.1,
+    "goods:other": -0.4,
+    "service:other": -1.3,
+    "payment:other": -1.8,
+    "quest:share_out": -2.5,
+    "service:healing": -2.6,
+    "service:meal": -2.8,
+    "service:lodging": -4.1,
+    "expense:other": -4.3,
+    "gear": -7.8,
+    "registration": -26.5
+   }
+  },
+  "ai_natural_C2": {
+   "n": 11,
+   "runs": [
+    "openrouter-20261216-ui-naturtest/kampagnen/ivo.gz",
+    "openrouter-20261217-naturtest-305/kampagnen/phase_a/bero-a.gz",
+    "openrouter-20261217-naturtest-305/kampagnen/phase_a/bero-b.gz",
+    "openrouter-20261217-naturtest-305/kampagnen/phase_a/ivo-b.gz",
+    "openrouter-20261217-naturtest-305/kampagnen/phase_a/ivo-c.gz",
+    "openrouter-20261217-naturtest-305/kampagnen/phase_a/tavi-a.gz",
+    "openrouter-20261217-naturtest-305/kampagnen/phase_a/tavi-b.gz",
+    "openrouter-20261217-naturtest-305/kampagnen/phase_a/tavi-e.gz",
+    "openrouter-20261217-naturtest-305/kampagnen/phase_b/B3-reise.gz",
+    "openrouter-20261217-naturtest-305/kampagnen/phase_b/B5b-dungeon.gz",
+    "openrouter-20261217-naturtest-305/kampagnen/phase_b/B6-fortsetzen.gz"
+   ],
+   "inputs": {
+    "n": 11,
+    "p25": 25.0,
+    "median": 39.0,
+    "p75": 47.0,
+    "min": 20,
+    "max": 110
+   },
+   "final_level": {
+    "n": 11,
+    "p25": 2.5,
+    "median": 4.0,
+    "p75": 4.0,
+    "min": 1,
+    "max": 9
+   },
+   "xp_per_input": {
+    "n": 11,
+    "p25": 11.67,
+    "median": 16.38,
+    "p75": 22.03,
+    "min": 0.0,
+    "max": 62.06896551724138
+   },
+   "income_per_100": {
+    "n": 11,
+    "p25": 69.09,
+    "median": 76.92,
+    "p75": 279.55,
+    "min": 0.0,
+    "max": 1637.9310344827586
+   },
+   "spend_per_100": {
+    "n": 11,
+    "p25": 48.0,
+    "median": 64.52,
+    "p75": 93.07,
+    "min": 0.0,
+    "max": 159.0909090909091
+   },
+   "gold_end": {
+    "n": 11,
+    "p25": 59.5,
+    "median": 60.0,
+    "p75": 151.0,
+    "min": 40,
+    "max": 505
+   },
+   "real_min_per_input": {
+    "n": 0
+   },
+   "game_min_per_input": {
+    "n": 11,
+    "p25": 10.79,
+    "median": 18.9,
+    "p75": 26.03,
+    "min": 6.85,
+    "max": 32.65909090909091
+   },
+   "inputs_to_level": {
+    "3": {
+     "n": 8,
+     "p25": 17.5,
+     "median": 22.0,
+     "p75": 30.5,
+     "min": 8,
+     "max": 42
+    },
+    "5": {
+     "n": 2,
+     "p25": 24.5,
+     "median": 29.0,
+     "p75": 33.5,
+     "min": 20,
+     "max": 38
+    },
+    "7": {
+     "n": 1,
+     "p25": 45,
+     "median": 45,
+     "p75": 45,
+     "min": 45,
+     "max": 45
+    },
+    "9": {
+     "n": 1,
+     "p25": 96,
+     "median": 96,
+     "p75": 96,
+     "min": 96,
+     "max": 96
+    }
+   },
+   "flows_per_100_pooled": {
+    "quest:guild": 287.6,
+    "loot:coins": 1.1,
+    "income:other": 1.1,
+    "payment:other": -0.4,
+    "supplies": -0.6,
+    "service:other": -0.9,
+    "service:lodging": -1.5,
+    "service:meal": -2.4,
+    "quest:share_out": -15.5,
+    "skill_source": -17.2,
+    "registration": -42.9
+   }
+  },
+  "ai_knowing_C3": {
+   "n": 4,
+   "runs": [
+    "openrouter-20261218-naturtest-307k/kampagnen/A1-krieger-r.gz",
+    "openrouter-20261218-naturtest-307k/kampagnen/A2-schurke.gz",
+    "openrouter-20261218-naturtest-307k/kampagnen/A3-magier-r3.gz",
+    "openrouter-20261218-naturtest-307k/kampagnen/A4-ersatz.gz"
+   ],
+   "inputs": {
+    "n": 4,
+    "p25": 37.0,
+    "median": 41.5,
+    "p75": 47.75,
+    "min": 37,
+    "max": 53
+   },
+   "final_level": {
+    "n": 4,
+    "p25": 4.5,
+    "median": 6.0,
+    "p75": 7.25,
+    "min": 3,
+    "max": 8
+   },
+   "xp_per_input": {
+    "n": 4,
+    "p25": 24.73,
+    "median": 40.48,
+    "p75": 53.83,
+    "min": 15.405405405405405,
+    "max": 55.97826086956522
+   },
+   "income_per_100": {
+    "n": 4,
+    "p25": 361.49,
+    "median": 516.22,
+    "p75": 619.57,
+    "min": 148.64864864864865,
+    "max": 678.2608695652174
+   },
+   "spend_per_100": {
+    "n": 4,
+    "p25": 145.27,
+    "median": 184.73,
+    "p75": 202.5,
+    "min": 78.37837837837837,
+    "max": 204.34782608695653
+   },
+   "gold_end": {
+    "n": 4,
+    "p25": 130.0,
+    "median": 204.5,
+    "p75": 262.75,
+    "min": 76,
+    "max": 268
+   },
+   "real_min_per_input": {
+    "n": 0
+   },
+   "game_min_per_input": {
+    "n": 4,
+    "p25": 24.98,
+    "median": 31.23,
+    "p75": 33.6,
+    "min": 10.91891891891892,
+    "max": 36.0
+   },
+   "inputs_to_level": {
+    "3": {
+     "n": 4,
+     "p25": 16.75,
+     "median": 18.0,
+     "p75": 19.25,
+     "min": 13,
+     "max": 23
+    },
+    "5": {
+     "n": 3,
+     "p25": 28.0,
+     "median": 35.0,
+     "p75": 36.0,
+     "min": 21,
+     "max": 37
+    },
+    "7": {
+     "n": 2,
+     "p25": 44.25,
+     "median": 44.5,
+     "p75": 44.75,
+     "min": 44,
+     "max": 45
+    }
+   },
+   "flows_per_100_pooled": {
+    "quest:guild": 476.9,
+    "sale": 11.6,
+    "service:other": -1.7,
+    "supplies": -5.2,
+    "goods:other": -7.5,
+    "consumable:restore": -11.0,
+    "service:lodging": -12.1,
+    "quest:share_out": -38.7,
+    "registration": -46.2,
+    "skill_source": -46.2
+   }
+  }
+ },
+ "long_runs": [
+  {
+   "path": "archiv/user-20261104-162404/originals/events.json",
+   "cohort": "C0",
+   "build": 155,
+   "source": "archive",
+   "class": "mage",
+   "inputs": 33,
+   "level": 7,
+   "rank": "F",
+   "xp": 2365,
+   "gold_end": 87,
+   "quests": 1,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "archiv/user-20261105-050449/originals/events.json",
+   "cohort": "C0",
+   "build": 157,
+   "source": "archive",
+   "class": "mage",
+   "inputs": 34,
+   "level": 7,
+   "rank": "F",
+   "xp": 2310,
+   "gold_end": 280,
+   "quests": 1,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "archiv/user-20261106-072640/originals/events.json.gz",
+   "cohort": "C0",
+   "build": 159,
+   "source": "archive",
+   "class": "mage",
+   "inputs": 38,
+   "level": 8,
+   "rank": "F",
+   "xp": 3290,
+   "gold_end": 112,
+   "quests": 1,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "archiv/user-20261118-011503/originals/phase_c_events.json",
+   "cohort": "C0",
+   "build": 202,
+   "source": "archive",
+   "class": "mage",
+   "inputs": 20,
+   "level": 4,
+   "rank": "F",
+   "xp": 780,
+   "gold_end": 30,
+   "quests": 0,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "user-20261122-161817-205/originals/events.json",
+   "cohort": "C0",
+   "build": 205,
+   "source": "user",
+   "class": "mage",
+   "inputs": 29,
+   "level": 6,
+   "rank": "F",
+   "xp": 1500,
+   "gold_end": 472,
+   "quests": 1,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "user-20261126-085419-218/originals/avereth-events.json",
+   "cohort": "C0",
+   "build": 218,
+   "source": "user",
+   "class": "mage",
+   "inputs": 47,
+   "level": 10,
+   "rank": "F",
+   "xp": 5495,
+   "gold_end": 380,
+   "quests": 2,
+   "fights": 5,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "user-20261128-163231-265/originals_266/avereth-events.json.gz",
+   "cohort": "C0",
+   "build": 266,
+   "source": "user",
+   "class": "mage",
+   "inputs": 36,
+   "level": 6,
+   "rank": "F",
+   "xp": 1794,
+   "gold_end": 182,
+   "quests": 2,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "user-20261129-173129-270/originals/events.json",
+   "cohort": "C0",
+   "build": 270,
+   "source": "user",
+   "class": "mage",
+   "inputs": 23,
+   "level": 5,
+   "rank": "F",
+   "xp": 1410,
+   "gold_end": 60,
+   "quests": 0,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "user-20261130-195255-277/originals/events.json",
+   "cohort": "C0",
+   "build": 277,
+   "source": "user",
+   "class": "mage",
+   "inputs": 27,
+   "level": 5,
+   "rank": "F",
+   "xp": 1061,
+   "gold_end": 116,
+   "quests": 1,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "user-20261202-141141-283/originals/events.json",
+   "cohort": "C1",
+   "build": 283,
+   "source": "user",
+   "class": "mage",
+   "inputs": 21,
+   "level": 2,
+   "rank": "F",
+   "xp": 115,
+   "gold_end": 75,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 1,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "user-20261202-204327-283/originals/events.json",
+   "cohort": "C1",
+   "build": 283,
+   "source": "user",
+   "class": "mage",
+   "inputs": 27,
+   "level": 6,
+   "rank": "F",
+   "xp": 2025,
+   "gold_end": 132,
+   "quests": 2,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261204-abc-reisearchitektur/B-284-seed285/avereth-events.json.gz",
+   "cohort": "C1",
+   "build": 284,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 32,
+   "level": 3,
+   "rank": "F",
+   "xp": 300,
+   "gold_end": 59,
+   "quests": 1,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261204-abc-reisearchitektur/B-284-seed286/avereth-events.json.gz",
+   "cohort": "C1",
+   "build": 284,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 38,
+   "level": 3,
+   "rank": "F",
+   "xp": 520,
+   "gold_end": 120,
+   "quests": 2,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261204-abc-reisearchitektur/A-285-seed285/avereth-events.json.gz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 37,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 46,
+   "quests": 0,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261204-abc-reisearchitektur/A-285-seed286/avereth-events.json.gz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 25,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 40,
+   "quests": 0,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261204-abc-reisearchitektur/C-open-seed285/avereth-events.json.gz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 36,
+   "level": 1,
+   "rank": "F",
+   "xp": 60,
+   "gold_end": 0,
+   "quests": 0,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 1,
+   "equips": 1
+  },
+  {
+   "path": "openrouter-20261204-abc-reisearchitektur/C-open-seed286/avereth-events.json.gz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 35,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 16,
+   "quests": 0,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261204-abc2-langlauf/A2-seed285/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 149,
+   "level": 4,
+   "rank": "F",
+   "xp": 810,
+   "gold_end": 60,
+   "quests": 2,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261204-abc2-langlauf/A2-seed286/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 144,
+   "level": 3,
+   "rank": "F",
+   "xp": 550,
+   "gold_end": 114,
+   "quests": 1,
+   "fights": 6,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261204-abc2-langlauf/C2-seed285-abbruch/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 44,
+   "level": 2,
+   "rank": "F",
+   "xp": 250,
+   "gold_end": 70,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261204-abc2-langlauf/C2-seed285b/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 158,
+   "level": 2,
+   "rank": "F",
+   "xp": 175,
+   "gold_end": 10,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261204-abc2-langlauf/C2-seed286/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 154,
+   "level": 2,
+   "rank": "F",
+   "xp": 115,
+   "gold_end": 53,
+   "quests": 1,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261204-abc2-langlauf/CM-seed285/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 147,
+   "level": 3,
+   "rank": "F",
+   "xp": 460,
+   "gold_end": 117,
+   "quests": 2,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261204-abc2-langlauf/CM-seed286/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 141,
+   "level": 3,
+   "rank": "F",
+   "xp": 405,
+   "gold_end": 85,
+   "quests": 1,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261205-opt-reise/C2-seed289/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 152,
+   "level": 2,
+   "rank": "F",
+   "xp": 175,
+   "gold_end": 70,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261205-opt-reise/C2-seed290-abbruch145/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 137,
+   "level": 2,
+   "rank": "F",
+   "xp": 295,
+   "gold_end": 78,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261205-opt-reise/K1-seed287-explorativ/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 143,
+   "level": 3,
+   "rank": "F",
+   "xp": 560,
+   "gold_end": 100,
+   "quests": 2,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261205-opt-reise/K1-seed288-explorativ/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 146,
+   "level": 3,
+   "rank": "F",
+   "xp": 400,
+   "gold_end": 55,
+   "quests": 2,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261205-opt-reise/K2-seed289/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 147,
+   "level": 2,
+   "rank": "F",
+   "xp": 274,
+   "gold_end": 58,
+   "quests": 0,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261205-opt-reise/K2-seed290/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 285,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 155,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 19,
+   "quests": 0,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 1,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/A0-24042/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 75,
+   "level": 4,
+   "rank": "F",
+   "xp": 835,
+   "gold_end": 73,
+   "quests": 2,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 1,
+   "equips": 1
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/A0-24046/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 64,
+   "level": 5,
+   "rank": "F",
+   "xp": 1060,
+   "gold_end": 97,
+   "quests": 2,
+   "fights": 5,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/A0-24049/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 62,
+   "level": 7,
+   "rank": "F",
+   "xp": 2220,
+   "gold_end": 122,
+   "quests": 2,
+   "fights": 5,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/K1-24041b/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 69,
+   "level": 2,
+   "rank": "F",
+   "xp": 285,
+   "gold_end": 75,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/K1-24042/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 70,
+   "level": 5,
+   "rank": "F",
+   "xp": 1054,
+   "gold_end": 59,
+   "quests": 3,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 2,
+   "equips": 1
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/K1-24046/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 52,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 30,
+   "quests": 0,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/K1-24049/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 67,
+   "level": 3,
+   "rank": "F",
+   "xp": 465,
+   "gold_end": 60,
+   "quests": 1,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/K2-24041/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 79,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 13,
+   "quests": 0,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/K2-24042/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 76,
+   "level": 5,
+   "rank": "F",
+   "xp": 1155,
+   "gold_end": 149,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 1,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/K2-24046/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 26,
+   "level": 2,
+   "rank": "F",
+   "xp": 175,
+   "gold_end": 65,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 1,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/K2-24049/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 76,
+   "level": 4,
+   "rank": "F",
+   "xp": 845,
+   "gold_end": 94,
+   "quests": 2,
+   "fights": 5,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/K3-24041b/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 73,
+   "level": 2,
+   "rank": "F",
+   "xp": 175,
+   "gold_end": 47,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/K3-24042/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 26,
+   "level": 2,
+   "rank": "F",
+   "xp": 235,
+   "gold_end": 55,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/K3-24042b/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 63,
+   "level": 5,
+   "rank": "F",
+   "xp": 1390,
+   "gold_end": 122,
+   "quests": 3,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-claude-k1-abschluss/kampagnen/K3-24046b/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 69,
+   "level": 5,
+   "rank": "F",
+   "xp": 1320,
+   "gold_end": 265,
+   "quests": 5,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-codex-ab-architektur/ausgang/A0-19013-r1/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 67,
+   "level": 2,
+   "rank": "F",
+   "xp": 250,
+   "gold_end": 60,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-codex-ab-architektur/ausgang/A0-19014/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 50,
+   "level": 4,
+   "rank": "F",
+   "xp": 640,
+   "gold_end": 72,
+   "quests": 2,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-codex-ab-architektur/ausgang/A0-19015/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 53,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 24,
+   "quests": 0,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-codex-ab-architektur/ausgang/A0-19018-r1/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 78,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 30,
+   "quests": 0,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-codex-ab-architektur/ausgang/B0-19013/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 73,
+   "level": 3,
+   "rank": "F",
+   "xp": 440,
+   "gold_end": 105,
+   "quests": 2,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-codex-ab-architektur/ausgang/B0-19014-r1/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 75,
+   "level": 3,
+   "rank": "F",
+   "xp": 575,
+   "gold_end": 56,
+   "quests": 1,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-codex-ab-architektur/ausgang/B0-19015-r1/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 76,
+   "level": 4,
+   "rank": "F",
+   "xp": 600,
+   "gold_end": 49,
+   "quests": 1,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-codex-ab-architektur/ausgang/B0-19018/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 58,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 28,
+   "quests": 0,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-codex-ab-architektur/folgeprobe/B1-19018-folge/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 74,
+   "level": 4,
+   "rank": "F",
+   "xp": 722,
+   "gold_end": 80,
+   "quests": 2,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-codex-ab-architektur/gegenprobe/A1-19015/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 59,
+   "level": 3,
+   "rank": "F",
+   "xp": 420,
+   "gold_end": 0,
+   "quests": 0,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-codex-ab-architektur/gegenprobe/A1-19018/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 57,
+   "level": 2,
+   "rank": "F",
+   "xp": 290,
+   "gold_end": 0,
+   "quests": 2,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 2,
+   "equips": 1
+  },
+  {
+   "path": "openrouter-20261207-codex-ab-architektur/gegenprobe/B1-19015/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 26,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 30,
+   "quests": 0,
+   "fights": 1,
+   "deaths": 1,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261207-codex-ab-architektur/gegenprobe/B1-19018/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 67,
+   "level": 4,
+   "rank": "F",
+   "xp": 967,
+   "gold_end": 147,
+   "quests": 3,
+   "fights": 5,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/P2-K13-R-24061/20261210-040642Z-nt_p2_rogue/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 77,
+   "level": 5,
+   "rank": "F",
+   "xp": 1000,
+   "gold_end": 96,
+   "quests": 2,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/P2-K13-W-24063/20261210-041603Z-nt_p2_warrior/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 73,
+   "level": 1,
+   "rank": "F",
+   "xp": 90,
+   "gold_end": 14,
+   "quests": 0,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 1
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/P2-K14-M-24069/20261210-045642Z-nt_p2_mage/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 27,
+   "level": 3,
+   "rank": "F",
+   "xp": 515,
+   "gold_end": 75,
+   "quests": 1,
+   "fights": 3,
+   "deaths": 1,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/X-D-31103/20261210-023112Z-nt_d_hunt/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 20,
+   "level": 2,
+   "rank": "F",
+   "xp": 210,
+   "gold_end": 30,
+   "quests": 0,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/gegenproben/X-D-31104/20261210-023738Z-nt_d_hunt/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 22,
+   "level": 2,
+   "rank": "F",
+   "xp": 175,
+   "gold_end": 60,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 1,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/phase1/P1-D-31007-T1/20261210-014924Z-nt_d_hunt/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 20,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 45,
+   "quests": 0,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/phase1/P1-D-31009/20261210-013136Z-nt_d_hunt/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 21,
+   "level": 2,
+   "rank": "F",
+   "xp": 175,
+   "gold_end": 60,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/phase1/P1-E-31008/20261210-013156Z-nt_e_dungeon/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 22,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 30,
+   "quests": 0,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 1
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/phase1/P1-G-31012/20261210-013952Z-nt_g_object/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 22,
+   "level": 2,
+   "rank": "F",
+   "xp": 225,
+   "gold_end": 75,
+   "quests": 1,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/phase1/P1-G-31015/20261210-014323Z-nt_g_object/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 22,
+   "level": 3,
+   "rank": "F",
+   "xp": 405,
+   "gold_end": 85,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-M-24042/20261210-031149Z-nt_p2_mage/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 60,
+   "level": 5,
+   "rank": "F",
+   "xp": 1235,
+   "gold_end": 192,
+   "quests": 3,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-M-24051-T1/20261210-043007Z-nt_p2_mage/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 76,
+   "level": 3,
+   "rank": "F",
+   "xp": 355,
+   "gold_end": 68,
+   "quests": 1,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-M-24059/20261210-034807Z-nt_p2_mage/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 76,
+   "level": 3,
+   "rank": "F",
+   "xp": 555,
+   "gold_end": 53,
+   "quests": 1,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-R-24046/20261210-031219Z-nt_p2_rogue/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 66,
+   "level": 4,
+   "rank": "F",
+   "xp": 885,
+   "gold_end": 190,
+   "quests": 3,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-R-24053-T1/20261210-034907Z-nt_p2_rogue/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 77,
+   "level": 2,
+   "rank": "F",
+   "xp": 175,
+   "gold_end": 60,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-W-24041/20261210-031119Z-nt_p2_warrior/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 28,
+   "level": 2,
+   "rank": "F",
+   "xp": 175,
+   "gold_end": 65,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 1,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-W-24049/20261210-031949Z-nt_p2_warrior/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 42,
+   "level": 4,
+   "rank": "F",
+   "xp": 805,
+   "gold_end": 142,
+   "quests": 2,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-architektur-naturtest/kampagnen/phase2/P2-W-24057-T1/20261210-041847Z-nt_p2_warrior/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 71,
+   "level": 4,
+   "rank": "F",
+   "xp": 925,
+   "gold_end": 27,
+   "quests": 0,
+   "fights": 8,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/abgebrochen/M3-M-32059/20261210-195951Z-nt_p2_mage_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 37,
+   "level": 5,
+   "rank": "F",
+   "xp": 1405,
+   "gold_end": 55,
+   "quests": 1,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/abgebrochen/M3-R-32061/20261210-200022Z-nt_p2_rogue_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 41,
+   "level": 2,
+   "rank": "F",
+   "xp": 210,
+   "gold_end": 65,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/phase1/M1-G-31012/20261210-152123Z-nt_g_object_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 22,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 30,
+   "quests": 0,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-M-32045/20261210-163143Z-nt_p2_mage_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 74,
+   "level": 3,
+   "rank": "F",
+   "xp": 350,
+   "gold_end": 96,
+   "quests": 2,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-M-32051/20261210-172852Z-nt_p2_mage_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 73,
+   "level": 2,
+   "rank": "F",
+   "xp": 290,
+   "gold_end": 82,
+   "quests": 2,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-M-32059-T1/20261210-202437Z-nt_p2_mage_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 74,
+   "level": 5,
+   "rank": "F",
+   "xp": 1205,
+   "gold_end": 213,
+   "quests": 3,
+   "fights": 5,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-R-32043/20261210-163033Z-nt_p2_rogue_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 76,
+   "level": 4,
+   "rank": "F",
+   "xp": 685,
+   "gold_end": 178,
+   "quests": 2,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-R-32049-T1/20261210-172952Z-nt_p2_rogue_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 33,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 0,
+   "quests": 0,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-R-32053/20261210-183420Z-nt_p2_rogue_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 57,
+   "level": 6,
+   "rank": "F",
+   "xp": 1575,
+   "gold_end": 165,
+   "quests": 3,
+   "fights": 5,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-R-32061-T1/20261210-202508Z-nt_p2_rogue_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 78,
+   "level": 2,
+   "rank": "F",
+   "xp": 175,
+   "gold_end": 74,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32041-T1/20261210-172921Z-nt_p2_warrior_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 57,
+   "level": 4,
+   "rank": "F",
+   "xp": 800,
+   "gold_end": 158,
+   "quests": 3,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32041/20261210-161552Z-nt_p2_warrior_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 35,
+   "level": 2,
+   "rank": "F",
+   "xp": 285,
+   "gold_end": 0,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 1,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32047-T1/20261210-180429Z-nt_p2_warrior_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 33,
+   "level": 3,
+   "rank": "F",
+   "xp": 475,
+   "gold_end": 60,
+   "quests": 1,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32057/20261210-191856Z-nt_p2_warrior_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 72,
+   "level": 4,
+   "rank": "F",
+   "xp": 925,
+   "gold_end": 143,
+   "quests": 2,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261210-mechanik-naturtest/kampagnen/phase3/M3-W-32063/20261210-212047Z-nt_p2_warrior_hud/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 75,
+   "level": 5,
+   "rank": "F",
+   "xp": 1395,
+   "gold_end": 155,
+   "quests": 3,
+   "fights": 5,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/abgebrochen/N2-W-42001/20261211-020107Z-nu_free_w/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "warrior",
+   "inputs": 33,
+   "level": 4,
+   "rank": "F",
+   "xp": 605,
+   "gold_end": 65,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/abgebrochen/N3-R-42005/20261211-032133Z-nu_free_r_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "rogue",
+   "inputs": 25,
+   "level": 3,
+   "rank": "F",
+   "xp": 395,
+   "gold_end": 59,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-M-43003-N8-T3/20261211-070959Z-nu_free_m_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "mage",
+   "inputs": 33,
+   "level": 2,
+   "rank": "F",
+   "xp": 190,
+   "gold_end": 50,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 1,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-M-43003-N8/20261211-063949Z-nu_free_m_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "mage",
+   "inputs": 31,
+   "level": 3,
+   "rank": "F",
+   "xp": 305,
+   "gold_end": 72,
+   "quests": 1,
+   "fights": 3,
+   "deaths": 1,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-M-43003/20261211-061947Z-nu_free_m_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "mage",
+   "inputs": 31,
+   "level": 2,
+   "rank": "F",
+   "xp": 190,
+   "gold_end": 65,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-R-43002-N8/20261211-063929Z-nu_free_r_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "rogue",
+   "inputs": 28,
+   "level": 3,
+   "rank": "F",
+   "xp": 570,
+   "gold_end": 60,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-R-43002/20261211-061927Z-nu_free_r_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "rogue",
+   "inputs": 27,
+   "level": 2,
+   "rank": "F",
+   "xp": 175,
+   "gold_end": 80,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/abgebrochen/P3-W-43001/20261211-061907Z-nu_free_w_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "warrior",
+   "inputs": 20,
+   "level": 2,
+   "rank": "F",
+   "xp": 175,
+   "gold_end": 65,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 1,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase1_nutzerprofil/N1-B-41001/20261211-005602Z-nu_s_recover/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "rogue",
+   "inputs": 23,
+   "level": 2,
+   "rank": "F",
+   "xp": 290,
+   "gold_end": 100,
+   "quests": 2,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase1_nutzerprofil/N1-B-41003/20261211-004506Z-nu_s_recover/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "warrior",
+   "inputs": 22,
+   "level": 4,
+   "rank": "F",
+   "xp": 710,
+   "gold_end": 110,
+   "quests": 2,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase1_nutzerprofil/N1-H-41003/20261211-005622Z-nu_s_hunt/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "mage",
+   "inputs": 20,
+   "level": 3,
+   "rank": "F",
+   "xp": 320,
+   "gold_end": 48,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase1_nutzerprofil/N1-H-41004/20261211-004731Z-nu_s_hunt/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "warrior",
+   "inputs": 20,
+   "level": 3,
+   "rank": "F",
+   "xp": 355,
+   "gold_end": 65,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase2/N2-M-42003/20261211-020147Z-nu_free_m/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "mage",
+   "inputs": 77,
+   "level": 4,
+   "rank": "F",
+   "xp": 895,
+   "gold_end": 69,
+   "quests": 1,
+   "fights": 6,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase2/N2-R-42002/20261211-020127Z-nu_free_r/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "rogue",
+   "inputs": 70,
+   "level": 5,
+   "rank": "F",
+   "xp": 1040,
+   "gold_end": 136,
+   "quests": 2,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase2/N2-W-42001-T1/20261211-021110Z-nu_free_w/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "warrior",
+   "inputs": 71,
+   "level": 7,
+   "rank": "F",
+   "xp": 2135,
+   "gold_end": 315,
+   "quests": 3,
+   "fights": 6,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase2/N3-M-42006/20261211-032153Z-nu_free_m_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "mage",
+   "inputs": 33,
+   "level": 4,
+   "rank": "F",
+   "xp": 930,
+   "gold_end": 145,
+   "quests": 2,
+   "fights": 4,
+   "deaths": 1,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase2/N3-R-42005-T1/20261211-033227Z-nu_free_r_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "rogue",
+   "inputs": 22,
+   "level": 2,
+   "rank": "F",
+   "xp": 175,
+   "gold_end": 70,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 1,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase2/N3-W-42004/20261211-032113Z-nu_free_w_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "warrior",
+   "inputs": 68,
+   "level": 5,
+   "rank": "F",
+   "xp": 1320,
+   "gold_end": 96,
+   "quests": 1,
+   "fights": 7,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase2/N4-M-42009/20261211-035414Z-nu_free_m_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "mage",
+   "inputs": 73,
+   "level": 6,
+   "rank": "F",
+   "xp": 1515,
+   "gold_end": 186,
+   "quests": 4,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase2/N4-R-42008/20261211-035354Z-nu_free_r_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "rogue",
+   "inputs": 30,
+   "level": 1,
+   "rank": "F",
+   "xp": 60,
+   "gold_end": 48,
+   "quests": 0,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase2/N6-R-42008/20261211-050932Z-nu_free_r_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "rogue",
+   "inputs": 49,
+   "level": 4,
+   "rank": "F",
+   "xp": 655,
+   "gold_end": 106,
+   "quests": 2,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase2/N6-R-42010-T1/20261211-051536Z-nu_free_r_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "rogue",
+   "inputs": 75,
+   "level": 4,
+   "rank": "F",
+   "xp": 950,
+   "gold_end": 294,
+   "quests": 3,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase3/P3-M-43003-N8-T1/20261211-064752Z-nu_free_m_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "mage",
+   "inputs": 60,
+   "level": 6,
+   "rank": "F",
+   "xp": 1590,
+   "gold_end": 166,
+   "quests": 3,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase3/P3-R-43002-N8-T1/20261211-064710Z-nu_free_r_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "rogue",
+   "inputs": 61,
+   "level": 3,
+   "rank": "F",
+   "xp": 595,
+   "gold_end": 59,
+   "quests": 1,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase3/P3-R-43002-N8-T3/20261211-070824Z-nu_free_r_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "rogue",
+   "inputs": 66,
+   "level": 7,
+   "rank": "F",
+   "xp": 2110,
+   "gold_end": 240,
+   "quests": 4,
+   "fights": 6,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261211-nutzertest/kampagnen/phase3/P3-W-43001-N8/20261211-063909Z-nu_free_w_v3/avereth-events.json.xz",
+   "cohort": "C1",
+   "build": 287,
+   "source": "ai_user_sim",
+   "class": "warrior",
+   "inputs": 75,
+   "level": 5,
+   "rank": "F",
+   "xp": 1490,
+   "gold_end": 190,
+   "quests": 3,
+   "fights": 5,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "user-20261212-025145-287/originals/events_02.json",
+   "cohort": "C1",
+   "build": 287,
+   "source": "user",
+   "class": "mage",
+   "inputs": 69,
+   "level": 10,
+   "rank": "F",
+   "xp": 4630,
+   "gold_end": 178,
+   "quests": 3,
+   "fights": 7,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 1
+  },
+  {
+   "path": "user-20261212-092111-287/originals/events_02.json",
+   "cohort": "C1",
+   "build": 287,
+   "source": "user",
+   "class": "warrior",
+   "inputs": 65,
+   "level": 8,
+   "rank": "F",
+   "xp": 3363,
+   "gold_end": 242,
+   "quests": 3,
+   "fights": 5,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "user-20261213-083903-288/snapshot_03/originals/events.json",
+   "cohort": "C1",
+   "build": 288,
+   "source": "user",
+   "class": "mage",
+   "inputs": 91,
+   "level": 11,
+   "rank": "F",
+   "xp": 6555,
+   "gold_end": 558,
+   "quests": 6,
+   "fights": 13,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "user-20261214-180151-290/snapshot_02/avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-14@18h01m51s270ms_] (1).json",
+   "cohort": "C1",
+   "build": 290,
+   "source": "user",
+   "class": "mage",
+   "inputs": 32,
+   "level": 8,
+   "rank": "F",
+   "xp": 3053,
+   "gold_end": 253,
+   "quests": 2,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "user-20261215-024428-290/avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-15@02h44m28s303ms_].json",
+   "cohort": "C1",
+   "build": 290,
+   "source": "user",
+   "class": "mage",
+   "inputs": 36,
+   "level": 10,
+   "rank": "F",
+   "xp": 4501,
+   "gold_end": 212,
+   "quests": 2,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261216-ui-naturtest/kampagnen/ivo.gz",
+   "cohort": "C2",
+   "build": 298,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 110,
+   "level": 9,
+   "rank": "F",
+   "xp": 3955,
+   "gold_end": 325,
+   "quests": 5,
+   "fights": 8,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261217-naturtest-305/kampagnen/phase_a/bero-a.gz",
+   "cohort": "C2",
+   "build": 305,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 40,
+   "level": 4,
+   "rank": "F",
+   "xp": 655,
+   "gold_end": 60,
+   "quests": 1,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261217-naturtest-305/kampagnen/phase_a/bero-b.gz",
+   "cohort": "C2",
+   "build": 305,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 62,
+   "level": 4,
+   "rank": "F",
+   "xp": 895,
+   "gold_end": 60,
+   "quests": 1,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261217-naturtest-305/kampagnen/phase_a/ivo-b.gz",
+   "cohort": "C2",
+   "build": 305,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 39,
+   "level": 4,
+   "rank": "F",
+   "xp": 775,
+   "gold_end": 59,
+   "quests": 1,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261217-naturtest-305/kampagnen/phase_a/ivo-c.gz",
+   "cohort": "C2",
+   "build": 305,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 50,
+   "level": 2,
+   "rank": "F",
+   "xp": 175,
+   "gold_end": 62,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261217-naturtest-305/kampagnen/phase_a/tavi-a.gz",
+   "cohort": "C2",
+   "build": 305,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 44,
+   "level": 3,
+   "rank": "F",
+   "xp": 535,
+   "gold_end": 40,
+   "quests": 1,
+   "fights": 3,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261217-naturtest-305/kampagnen/phase_a/tavi-b.gz",
+   "cohort": "C2",
+   "build": 305,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 21,
+   "level": 2,
+   "rank": "F",
+   "xp": 235,
+   "gold_end": 60,
+   "quests": 1,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261217-naturtest-305/kampagnen/phase_a/tavi-e.gz",
+   "cohort": "C2",
+   "build": 305,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 29,
+   "level": 6,
+   "rank": "F",
+   "xp": 1800,
+   "gold_end": 505,
+   "quests": 1,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261217-naturtest-305/kampagnen/phase_b/B3-reise.gz",
+   "cohort": "C2",
+   "build": 305,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 20,
+   "level": 1,
+   "rank": "F",
+   "xp": 0,
+   "gold_end": 50,
+   "quests": 0,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261217-naturtest-305/kampagnen/phase_b/B5b-dungeon.gz",
+   "cohort": "C2",
+   "build": 305,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 20,
+   "level": 3,
+   "rank": "F",
+   "xp": 355,
+   "gold_end": 60,
+   "quests": 1,
+   "fights": 1,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261217-naturtest-305/kampagnen/phase_b/B6-fortsetzen.gz",
+   "cohort": "C2",
+   "build": 305,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 31,
+   "level": 4,
+   "rank": "F",
+   "xp": 750,
+   "gold_end": 240,
+   "quests": 2,
+   "fights": 0,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261218-naturtest-307k/kampagnen/A1-krieger-r.gz",
+   "cohort": "C3",
+   "build": 307,
+   "source": "ai_natural",
+   "class": "warrior",
+   "inputs": 53,
+   "level": 8,
+   "rank": "F",
+   "xp": 2815,
+   "gold_end": 261,
+   "quests": 3,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261218-naturtest-307k/kampagnen/A2-schurke.gz",
+   "cohort": "C3",
+   "build": 307,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 37,
+   "level": 3,
+   "rank": "F",
+   "xp": 570,
+   "gold_end": 76,
+   "quests": 1,
+   "fights": 3,
+   "deaths": 1,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261218-naturtest-307k/kampagnen/A3-magier-r3.gz",
+   "cohort": "C3",
+   "build": 307,
+   "source": "ai_natural",
+   "class": "mage",
+   "inputs": 46,
+   "level": 7,
+   "rank": "F",
+   "xp": 2575,
+   "gold_end": 268,
+   "quests": 3,
+   "fights": 4,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  },
+  {
+   "path": "openrouter-20261218-naturtest-307k/kampagnen/A4-ersatz.gz",
+   "cohort": "C3",
+   "build": 307,
+   "source": "ai_natural",
+   "class": "rogue",
+   "inputs": 37,
+   "level": 5,
+   "rank": "F",
+   "xp": 1030,
+   "gold_end": 148,
+   "quests": 2,
+   "fights": 2,
+   "deaths": 0,
+   "gear_buys": 0,
+   "equips": 0
+  }
+ ]
+}

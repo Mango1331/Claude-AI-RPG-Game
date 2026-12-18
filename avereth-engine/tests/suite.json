@@ -94,6 +94,7 @@
         "tests/ui/stage_iv_magic.test.js",
         "tests/ui/stage_iv_parts.test.js",
         "tests/ui/stage_iv_steel.test.js",
+        "tests/v4/g2_approach_entry.test.js",
         "tests/v4/kampfregie.test.js",
         "tests/v4/kampfregie2.test.js",
         "tests/v4/kampfregie3.test.js",

@@ -451,7 +451,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         controls.querySelector('#avereth-negotiation-status').textContent=statusText;
         const mobility=a?.kind==='skill' && combatSlot(a,content(),s)==='minor';
         controls.querySelector('#avereth-mobility-label').hidden=!mobility;
-        const allowMinor=projected.tactical && a && a.kind!=='negotiation_answer' && (s.encounter || a.kind==='attack' || a.kind==='use' && a.needsTarget) && combatSlot(a,content(),s)==='major';
+        // G2: an attack before a fight may take its step closer as the side action wherever a target may be approached
+        const allowMinor=(projected.tactical || projected.approach) && a && a.kind!=='negotiation_answer' && (s.encounter || a.kind==='attack' || a.kind==='use' && a.needsTarget) && combatSlot(a,content(),s)==='major';
         controls.querySelector('#avereth-phase-controls').hidden=!allowMinor;
         const prior=minor.value;
         minor.replaceChildren(new Option('Keine Nebenaktion',''));
@@ -565,7 +566,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     }
     function selectChoice(){
         drafts.delete(key());
-        choice.hint='';
+        choice.hint='';choice.approach=false;
         function explain(message) {
             choice.hint=message;
             refresh();
@@ -614,7 +615,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         selection=compose(main);
         if (!selection) return explain('Ziel für die Annäherung wählen.');
         const check=validateActionSelection(selection,state(),content());
-        if(!check.ok)return explain(check.reason+reachHint(selection,check));
+        if(!check.ok){
+            // G2: the step closer that makes this attack possible is offered as one choice (the stage's button)
+            const hint=reachHint(selection,check);choice.approach=hint?/er bleibt aus/.test(hint)?'only':'both':false;
+            return explain(check.reason+hint);
+        }
         const affected=check.preview?.targets || [];
         // .281 (GPT-280-05): the label says whether he aims at a foe ("Ziel …") or at a band ("Band …")
         let label=a.label+aimLabel(main,id=>actionLabel(state(),content(),id))+(affected.length>1?` · trifft: ${affected.map(id=>actionLabel(state(),content(),id)).join(', ')}`:'');

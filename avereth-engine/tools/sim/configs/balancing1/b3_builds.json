@@ -1,0 +1,9 @@
+{
+  "_note": "Balancing I · attribute builds (offensive/balanced/defensive, STYLES weights) against four threats of the PC's level; single kit, one potion, foe opens at MEDIUM. Paired seeds across stats.",
+  "task": "tactics.fight",
+  "reps": 30,
+  "pair_ignore": ["stats"],
+  "defaults": { "profile": "natürlich", "kit": "single", "potions": { "hp": 1 }, "band": "MEDIUM", "opening": "foe", "gap": 0, "path": "play", "trace": "none" },
+  "grid": { "cls": ["warrior", "mage", "rogue"], "level": [5, 12, 18], "stats": ["offensive", "balanced", "defensive"] },
+  "cases": [ { "id": "goblin3", "foe": "goblin", "count": 3 }, { "id": "spirit2", "foe": "spirit", "count": 2 }, { "id": "bandit1", "npc": "bandit", "count": 1 }, { "id": "ogre1", "foe": "ogre", "count": 1 } ]
+}

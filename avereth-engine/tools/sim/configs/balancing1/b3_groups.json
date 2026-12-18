@@ -1,0 +1,9 @@
+{
+  "_note": "Balancing I · group-size jump: 1-5 foes of the PC's level (goblin: melee bruiser, skeleton: armored melee, wolf: weak pack animal), kit aoe/single, healing potions 0/2, foe opens at MEDIUM. F middle (5), F late (12), E (18). Paired seeds across foe, count and potions.",
+  "task": "tactics.fight",
+  "reps": 30,
+  "pair_ignore": ["foe", "count", "potions"],
+  "defaults": { "profile": "natürlich", "stats": "balanced", "band": "MEDIUM", "opening": "foe", "gap": 0, "path": "play", "trace": "none" },
+  "grid": { "cls": ["warrior", "mage", "rogue"], "level": [5, 12, 18], "count": [1, 2, 3, 4, 5], "kit": ["aoe", "single"], "potions": [{ "hp": 0 }, { "hp": 2 }] },
+  "cases": [ { "id": "goblin", "foe": "goblin" }, { "id": "skeleton", "foe": "skeleton" }, { "id": "wolf", "foe": "wolf" } ]
+}

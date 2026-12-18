@@ -1,0 +1,9 @@
+{
+  "_note": "Balancing I · partly spent resources: four fights in a row against a winnable pair (2 goblins, 2 wolves) or one spirit of his level, without rest and with the profile's rest; single and aoe kit, one potion. Paired seeds across rest.",
+  "task": "tactics.chain",
+  "reps": 30,
+  "pair_ignore": ["rest"],
+  "defaults": { "profile": "natürlich", "stats": "balanced", "potions": { "hp": 1 }, "band": "MEDIUM", "gap": 0, "chain": 4 },
+  "grid": { "cls": ["warrior", "mage", "rogue"], "level": [5, 12, 18], "kit": ["aoe", "single"], "rest": ["none", "profile"] },
+  "cases": [ { "id": "goblin2", "foe": "goblin", "count": 2 }, { "id": "wolf2", "foe": "wolf", "count": 2 }, { "id": "spirit1", "foe": "spirit", "count": 1 } ]
+}

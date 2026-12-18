@@ -1,0 +1,9 @@
+{
+  "_note": "Balancing I · player tactics: five lab profiles on the same seeds; opening by the foe or by him (open declaration, no ambush), level 12, aoe kit, one potion. Paired seeds across profile and opening.",
+  "task": "tactics.fight",
+  "reps": 40,
+  "pair_ignore": ["profile", "opening"],
+  "defaults": { "stats": "balanced", "kit": "aoe", "potions": { "hp": 1 }, "band": "MEDIUM", "gap": 0, "level": 12, "path": "play", "trace": "none" },
+  "grid": { "cls": ["warrior", "mage", "rogue"], "profile": ["anfänger", "natürlich", "vorsichtig", "erfahren", "draufgänger"], "opening": ["foe", "pc"] },
+  "cases": [ { "id": "goblin3", "foe": "goblin", "count": 3 }, { "id": "spirit2", "foe": "spirit", "count": 2 }, { "id": "bandit1", "npc": "bandit", "count": 1 }, { "id": "ogre1", "foe": "ogre", "count": 1 } ]
+}

@@ -1,0 +1,14 @@
+{
+  "_note": "Balancing I · risk layers B1-B3 on .314 (PULSE II road foes): F→E from level 1 at Glassmere, three classes, three risk strategies on the same seeds; reload (ENT-470) and permanent death. Encounter risk (per fight), adventure risk (per contract and journey), career risk (per run) from the same rows. The travel layer fights every PULSE danger it meets (assumption danger-fought), not a natural player's choice.",
+  "task": "adventure.run",
+  "reps": 16,
+  "pair_ignore": ["strategy", "strategy_overrides", "label", "death_policy"],
+  "reference": { "label": "vorsichtig" },
+  "defaults": { "level": 1, "potions": { "hp": 1 }, "max_contracts": 40, "stop_level": 15 },
+  "grid": { "cls": ["warrior", "mage", "rogue"], "death_policy": ["reload", "end"] },
+  "cases": [
+    { "id": "vorsichtig", "strategy": "vorsichtig" },
+    { "id": "sofortkaeufer", "strategy": "sofortkaeufer" },
+    { "id": "draufgaenger", "strategy": "draufgaenger" }
+  ]
+}

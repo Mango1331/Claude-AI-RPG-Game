@@ -104,3 +104,11 @@ Die lokale Spielersteuerung mit gebündelten Klickfolgen hat sich bewährt: kein
 - G1, G2 und G4 sind auf `ac125e47` im natürlichen Spiel bestätigt.
 - Vor einer Übernahme auf A0 empfehle ich N1, wegen falscher Goldvergabe ohne Hinweis, und N2.
 - Die Integration bleibt deine Entscheidung.
+
+## Nachtrag (18.12.2026)
+
+Auf Wunsch des Nutzers sind N1 und N2 auf dem Korrekturbranch behoben: Commit `ce45d067` (`claude/a0-307-korrektur-g1-g2-g4`).
+- **N1:** Die Person, um die es in einem Bring-Auftrag geht, erhält weder Gold noch XP.
+- **N2:** Im Kampf lässt das Sieg-Fenster Klicks zu den Figuren durch und schließt sich mit dem nächsten Schritt.
+
+Die Einzelheiten stehen in `avereth-engine/docs/KORREKTUR_307_G1_G2_G4.md` auf diesem Branch. Es gab keinen neuen Live-Lauf und keine Integration auf A0.

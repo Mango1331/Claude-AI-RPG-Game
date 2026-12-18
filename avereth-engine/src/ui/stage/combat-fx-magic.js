@@ -205,25 +205,33 @@ export function blink(c,{source,colors,wind,flight,age,time,detail}){
     if(power<=0)return;
     const [shade,light,edge]=colors;
     const r=source.height*.57;
-    const span=r*aperture*(.48+.38*fade);
+    const arriving=flight>=.5;
+    const spread=aperture*(.23+fade*.52);
     c.save();
     c.globalAlpha*=power;
     c.translate(source.x,source.y);
-    glow(c,0,0,r*1.38,shade,.67);
+    c.scale(source.facing||1,1);
     glow(c,0,source.feet-source.y,r*aperture,light,.76,.14);
-    for(const sign of [-1,1]){
-        c.beginPath();
-        c.moveTo(0,-r);
-        c.bezierCurveTo(sign*span*1.41,-.73*r,sign*span*1.38,.68*r,0,r);
-        paint(c,light,r*.087,.32);
-        paint(c,edge,2.13);
-        const dir=flight<.5?-1:1;
-        for(let i=0;i<13*detail;i++){
-            const t=(noise(i+2)+time*.97)%1;
-            const y=r*(1-2*t)*dir;
-            const x=sign*span*(.41+noise(i)*.97)*Math.sin(t*Math.PI);
-            gem(c,x,y,r*.014,r*(.05+.19*noise(i+3))*(1-fade),i%2?edge:light,Math.sin(t*Math.PI));
+    // Stagger the cuts along the facing direction. On arrival the last
+    // traces fall behind the moving figure instead of enclosing a shield.
+    for(let i=0;i<5;i++){
+        const s=(i-2)*.68;
+        const x=r*(s*spread-(arriving?.32+.41*fade:0));
+        const y=r*(noise(i)*.45-.27);
+        const h=r*(1-.23*Math.abs(s))*(1-fade*.48);
+        c.save();
+        c.translate(x,y);
+        c.rotate(.31);
+        glow(c,0,0,r*.26,shade,.71,2.4);
+        gem(c,0,0,r*.058,h,light,.48);
+        gem(c,0,0,r*.011,h*.91,edge);
+        for(let j=0;j<5*detail;j++){
+            const t=(noise(i*5+j)+time*1.14)%1;
+            const y=h*(1-2*t)*(arriving?1:-1);
+            const reach=r*noise(j*5+i)*(.22+.39*fade);
+            gem(c,-reach,y,r*.084,r*.013,j%2?edge:light,Math.sin(t*Math.PI));
         }
+        c.restore();
     }
     c.restore();
 }

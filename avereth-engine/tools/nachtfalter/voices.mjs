@@ -30,5 +30,16 @@ export function voices(content){
             project({...view,before:state,state:copy,events:moved},'sell');
         }
     }
+    // The rank change in this fixture follows a scene change in the same
+    // batch. Replay its event at the desk, after the recorded arrival.
+    const chat=scenarios.s07_kampf.chat;
+    const events=chat[26].extra.avereth.events;
+    const i=events.findIndex(e=>e.t==='guild.promoted');
+    assert.ok(i>=0);
+    const before=foldChat(chat,26).state;
+    for(const e of events.slice(0,i))applyEvent(before,e);
+    const state=structuredClone(before);
+    applyEvent(state,events[i]);
+    project({content,before,state,events:[events[i]],chat:chat.slice(0,26)},'promote');
     return {lines};
 }

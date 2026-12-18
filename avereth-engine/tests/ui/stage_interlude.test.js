@@ -128,6 +128,12 @@ test('Dialogue | only a settled counter, a grant or an actual Guild receipt can 
 test('Dialogue | English desk receipts distinguish a partial return, a booking and a board refresh',()=>{
     const desk=purchase('s01_stadt',9);
     assert.match(counterLine(desk).text,/Welcome to the Guild/);
+    assert.equal(counterLine({...desk,before:desk.state}),null);
+    const promotion={...desk,before:desk.state,state:structuredClone(desk.state),
+        events:[{t:'guild.promoted',d:{from:desk.state.guild.membership.rank,rank:'Proven'}}]};
+    assert.equal(counterLine(promotion),null);
+    applyEvent(promotion.state,promotion.events[0]);
+    assert.equal(counterLine(promotion).kind,'promote');
     const invoice=purchase('s01_stadt',67);
     const id=invoice.events.find(e=>e.t==='quest.status').d.id;
     invoice.state.quests[id].result='partial';
@@ -136,7 +142,9 @@ test('Dialogue | English desk receipts distinguish a partial return, a booking a
     assert.match(counterLine(view).text,/inn/);
     const grant=view.events.find(e=>e.t==='service.granted');
     grant.d.service='healing';
-    assert.match(counterLine(view).text,/booked your treatment/);
+    grant.d.patient='npc.someone_else';
+    assert.match(counterLine(view).text,/booked the treatment/);
+    for(const i of [0,1,2])assert.doesNotMatch(counterLine(view,i).text,/your (name|treatment|care)|healed/i);
     grant.d.by='npc.different';
     assert.equal(counterLine(view),null);
     const board=purchase('s01_stadt',11);

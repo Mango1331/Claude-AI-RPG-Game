@@ -138,7 +138,7 @@ try{
     }
     await ui('Zeitlupe');assert.equal(await p.getByText('Zeitlupe',{exact:true}).getAttribute('aria-pressed'),'true');
     await ui('Gespräche');await bubble.waitFor();
-    for(const n of ['Gilde','Brett','Annahme','Abgabe','Kauf','Verkauf','Dienstleistung']){
+    for(const n of ['Gilde','Brett','Annahme','Abgabe','Rangaufstieg','Kauf','Verkauf','Dienstleistung']){
         const texts=new Set();
         for(let i=0;i<3;i++){
             await ui(n);await bubble.waitFor();
@@ -151,5 +151,5 @@ try{
     await ui('Atlas IV');await p.waitForSelector('.ap-window');await wait(450);
     assert.deepEqual(requests,[]);
     assert.deepEqual(issues,[]);
-    console.log('HTML OK · Nachbar, Adresse, vier Ebenen, 3 Abschnitte, Halt, 10 Kampfszenen mit vier Phasen, 7 Buchungen mit je 3 Sätzen, null HTTP-Anfragen');
+    console.log('HTML OK · Nachbar, Adresse, vier Ebenen, 3 Abschnitte, Halt, 10 Kampfszenen mit vier Phasen, 8 Buchungen mit je 3 Sätzen, null HTTP-Anfragen');
 }finally{await b.close();server.close()}

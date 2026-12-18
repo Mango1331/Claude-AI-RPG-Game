@@ -6,16 +6,17 @@ import {counterReceipts,tradeScene} from './interlude-model.js';
 // of possible speakers or any text from an assistant message.
 const lines={
     join:["There's your name in the ledger. Welcome to the Guild!", "All signed up. Welcome, adventurer!", "The ink's still wet. Welcome to the Guild!"],
-    accept:["The contract is yours. Safe travels!", "I've put your name against it. Good luck!", "It's yours. Mind yourself out there."],
-    hand:["That settles the contract. Thank you.", "All accounted for. I'll close the file.", "Your report is in the ledger. Much obliged."],
+    accept:["The contract is yours. Safe travels!", "Your name is on the contract. Good luck!", "It's yours. Mind yourself out there."],
+    hand:["That settles the contract. Thank you.", "All accounted for. Well done!", "Your report is in the ledger. Much obliged."],
     partial:["I've marked that as a partial settlement.", "Part of the contract, then. Duly noted.", "A partial return. It's in the ledger."],
     buy:["There you are. A fine choice!", "Yours to take. Much obliged!", "Thank you for your custom. Come again!"],
     sell:["A fair trade. I'll take it.", "Sold! A pleasure doing business.", "You've got a deal. Many thanks."],
     service:["Your booking is confirmed.", "I've put you down for that.", "That's booked for you. Thank you."],
     lodging:["There's a place for you at the inn.", "Your lodging is booked. Rest easy.", "I've put you in the guest book."],
     training:["I've booked your lesson.", "Your training is on the books.", "You're down for instruction."],
-    healing:["I've booked your treatment.", "Your name is on the patient list.", "Your care is arranged."],
-    meal:["Your meal is paid for.", "One order settled. Thank you!", "The meal is on the books."],
+    healing:["I've booked the treatment.", "The treatment is on the books.", "All arranged. Leave the care to us."],
+    meal:["Your order is in.", "Thank you. I've taken your order.", "The meal is on the books."],
+    promote:["You've earned your new rank. Congratulations!", "A new rank beside your name. Well done!", "The Guild has confirmed your promotion."],
     board:["Here's the contract board.", "Have a look at the notices.", "The postings are right here."]
 };
 export function counterLine(view,sequence=0){
@@ -50,7 +51,11 @@ export function counterLine(view,sequence=0){
     }else{
         const contracts=rows('quest.status').filter(d=>d.at===at&&state.quests?.[d.id]?.kind==='guild_contract'&&
             state.quests[d.id].status===d.to&&(d.to==='active'&&d.taker==='pc'||d.to==='completed'));
-        if(rows('guild.registered').length===1)kind='join';
+        const joined=rows('guild.registered'),promoted=rows('guild.promoted');
+        const prior=before.guild?.membership?.rank,rank=state.guild?.membership?.rank;
+        if(joined.length===1&&!prior&&rank&&joined[0].rank===rank)kind='join';
+        else if(promoted.length===1&&prior&&rank&&rank!==prior&&
+            promoted[0].from===prior&&promoted[0].rank===rank)kind='promote';
         else if(contracts.length===1){
             const d=contracts[0];
             kind=d.to==='active'?'accept':state.quests[d.id].result==='partial'?'partial':'hand';

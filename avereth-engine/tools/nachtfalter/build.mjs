@@ -32,7 +32,7 @@ const takes={
     arcane_wave:[636,'Unter den getroffenen Wölfen schließt sich eine gemeinsame Lichtnaht.'],
     arcane_ward:[528,'Das Licht läuft entlang der gewölbten Schale aus.'],
     focused_ward:[760,'Der goldene Kompass schließt sich zu einer schmalen Linse.'],
-    blink:[365,'Der Vorhang schließt sich am Ausgangspunkt und öffnet sich am gebuchten Ziel.']
+    blink:[365,'Schräge Lichtspuren ziehen sich beim Verschwinden zusammen und lösen sich am gebuchten Ziel auf.']
 };
 const ruleset=content.start.ruleset,mage=startClasses(content,ruleset).find(c=>c.id==='mage');
 assert.deepEqual(new Set(Object.keys(takes).map(k=>'mage.'+k)),

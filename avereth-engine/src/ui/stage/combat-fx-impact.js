@@ -158,14 +158,18 @@ function embers(c, data) {
     c.globalAlpha *= ease(p*9)*(1 - ease(p));
     for (let i = 0; i < 18*detail; ++i) {
         const life = (p*2.4+noise(i))%1;
-        const base = (noise(2*i+3)-.5)*r*.95, peak = y-life*r*.91;
+        const base = (noise(2*i+3)-.5)*r*.95;
+        const root = y+(noise(i+9)-.5)*r*.49;
+        const peak = root-life*r*1.23;
         const sway = r * .26 * Math.sin(i*1.9 + p*12);
         const width = r*.16*(1-life);
         c.beginPath();
-        c.moveTo(base-width, y);
-        c.quadraticCurveTo(base+sway, y-r*.3, base-sway, peak);
-        c.quadraticCurveTo(base+sway*.43, y-r*.22, base+width, y);
-        paint(c, i%3 ? shade : light, 0, .68*Math.sin(life*Math.PI));
+        c.moveTo(base-width,root);
+        c.bezierCurveTo(base-width*1.7,root-r*.25,base+sway,peak+r*.14,base-sway,peak);
+        c.quadraticCurveTo(base+sway*.43,root-r*.16,base+width,root);
+        c.quadraticCurveTo(base,root+width*1.34,base-width,root);
+        paint(c,i%3?shade:light,0,.81*Math.sin(life*Math.PI));
+        gem(c,base,root,width*.38,width*1.37,edge,.73*(1-life));
         gem(c, base+sway, peak-.21*r, 1.5, 5, edge, 1-life);
     }
     c.restore();
@@ -212,7 +216,22 @@ function frost(c, { radius:r, colors, p, floor }) {
     c.restore();
 }
 
-function sparks(c, { radius:r, colors, critical, detail, magic, p }) {
+function sparks(c, { radius:r, colors, critical, detail, magic, p, fx }) {
+    if(fx==='spark'){
+        // Clear the damage numeral before fading, without a floor ring.
+        for(let i=0;i<9*detail;i++){
+            const a=tau*i/9+.31;
+            const d=r*(.26+1.79*ease(p*1.92))*(.82+.31*noise(i));
+            const x=Math.cos(a)*d,y=Math.sin(a)*d*.74+r*.22*p;
+            c.save();
+            c.translate(x,y);c.rotate(a);
+            const size=r*(1-p)**2;
+            gem(c,0,0,.61*size,.13*size,colors[1]);
+            gem(c,0,0,.48*size,.05*size,colors[2]);
+            c.restore();
+        }
+        return;
+    }
     scatter(c,0,0,r*(critical ? 1.85 : 1.39),p,colors,(critical ? 55 : 31)*detail,magic);
 }
 
@@ -264,7 +283,7 @@ export function impact(c, {age,colors,detail,magic,fx,parts,hand,r}, actor, hit,
     const radius=Math.min(actor.height*.49,158)*size*(critical?1.22:1)*(partial?.62:1);
     const floor=actor.feet-actor.y;
     const angle=parts.impact==='jet'||parts.particles==='cinders'?flightAt(hand,actor,1,r,parts.path).angle:0;
-    const data={colors,detail:detail*density*(fx==='spark'?.23:1),magic,fx,critical,radius,floor,p,angle};
+    const data={colors,detail:detail*density,magic,fx,critical,radius,floor,p,angle};
     c.save();
     c.translate(actor.x,actor.y);
     if(Object.hasOwn(impacts,parts.impact)){

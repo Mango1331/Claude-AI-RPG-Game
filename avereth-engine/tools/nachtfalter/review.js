@@ -109,12 +109,12 @@ function journey(){
     button('Bestätigten Halt zeigen',()=>halt());
 }
 function talk(){
-    const names=['join','board','accept','hand','buy','sell','service'];
+    const names=['join','board','accept','hand','promote','buy','sell','service'];
     const receipts=['Registrierung in der Gilde','Gildenbrett gelesen','Gildenauftrag angenommen',
-        'Gildenauftrag abgegeben','Ration gekauft','Ration zurückverkauft','Unterkunft gebucht'];
+        'Gildenauftrag abgegeben','Gildenrang erhöht','Ration gekauft','Ration zurückverkauft','Unterkunft gebucht'];
     const count=names.map(()=>0);
-    choose(['Gilde','Brett','Annahme','Abgabe','Kauf','Verkauf','Dienstleistung'],i=>{
-        const root=mount('<div id="prose"><strong>Lokaler Buchungsbeleg</strong><span></span></div>',i>=4?'market':'guild-night');
+    choose(['Gilde','Brett','Annahme','Abgabe','Rangaufstieg','Kauf','Verkauf','Dienstleistung'],i=>{
+        const root=mount('<div id="prose"><strong>Lokaler Buchungsbeleg</strong><span></span></div>',i>=5?'market':'guild-night');
         const voice=dialogue(root.getElementById('avs-field'));
         const own=generation,lines=study.lines[names[i]],n=count[i]++%lines.length;
         root.querySelector('#prose span').textContent=receipts[i]+' · '+(n+1)+' / '+lines.length;

@@ -13,6 +13,7 @@
 // sheet. core_stat_bonus raises a core stat for every rule that reads it (effectiveStats), never the stat he assigned.
 import { disciplineTags, plain } from './skills.js';
 import { normText, num, roundHalfUp } from './util.js';
+import { costPct } from './lab_combat.js';
 
 const TOP_KEYS = new Set(['id', 'name', 'description', 'flavor', 'origin', 'rank', 'quality', 'scope', 'condition', 'effects']);
 const STATS = ['ATK', 'MATK', 'DEF', 'MDEF'];
@@ -333,7 +334,8 @@ export function passiveEffects(p) {
 export function skillCostAmount(content, skill, prof, mods = null, meaningfulMastery = false) {
     if (!skill?.cost) return 0;
     const f = content.rules.proficiency.levels[String(prof || 1)]?.cost ?? 1;
-    const pct = costReductionPct(content, mods, skill);
+    // Balancing III lab rule (absent in the product): lab_rules.cost raises or lowers a skill's cost in the same rounding
+    const pct = costReductionPct(content, mods, skill) - costPct(content, skill);
     const amount = pct ? roundHalfUp(num(skill.cost.amount * f * (1 - pct / 100))) : roundHalfUp(skill.cost.amount * f);
     // Mastery must not disappear at a half-point boundary (Bolt P2: 9.5 rounded back to 10).
     // Preserve percentage reductions and one final rounding; only compensate a completely lost mastery discount.

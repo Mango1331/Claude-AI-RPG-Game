@@ -1,0 +1,4040 @@
+{
+ "potion_minor": {
+  "id": "potion_minor",
+  "label": "healing potion as the secondary action (B-II)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "potion_minor": true
+    }
+   }
+  ]
+ },
+ "basic3": {
+  "id": "basic3",
+  "label": "Basic Attack of warrior and rogue 3 STA (B-II)",
+  "patches": [
+   {
+    "target": "classes.json:skills[0].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "classes.json:skills[35].cost.amount",
+    "set": 3
+   }
+  ]
+ },
+ "guard_minor": {
+  "id": "guard_minor",
+  "label": "warrior Guard as the secondary action (B-II)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "minor_skills": [
+      "warrior.guard"
+     ]
+    }
+   }
+  ]
+ },
+ "sig_bandit": {
+  "id": "sig_bandit",
+  "label": "bandit signature from level 10 (B-II)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "signature_level": {
+      "bandit": 10
+     }
+    }
+   }
+  ]
+ },
+ "road_region": {
+  "id": "road_region",
+  "label": "road bandit levels by PULSE land (B-II)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "road_human_levels": {
+      "cael": [
+       1,
+       3
+      ],
+      "vale": [
+       2,
+       4
+      ],
+      "nord": [
+       2,
+       5
+      ],
+      "sued": [
+       2,
+       5
+      ],
+      "dusk": [
+       3,
+       6
+      ],
+      "fang": [
+       3,
+       6
+      ],
+      "ash": [
+       4,
+       6
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "combo_a": {
+  "id": "combo_a",
+  "label": "A: basic3 + potion_minor + guard_minor + sig_bandit + road_region (B-II)",
+  "patches": [
+   {
+    "target": "classes.json:skills[0].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "classes.json:skills[35].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "potion_minor": true,
+     "minor_skills": [
+      "warrior.guard"
+     ],
+     "signature_level": {
+      "bandit": 10
+     },
+     "road_human_levels": {
+      "cael": [
+       1,
+       3
+      ],
+      "vale": [
+       2,
+       4
+      ],
+      "nord": [
+       2,
+       5
+      ],
+      "sued": [
+       2,
+       5
+      ],
+      "dusk": [
+       3,
+       6
+      ],
+      "fang": [
+       3,
+       6
+      ],
+      "ash": [
+       4,
+       6
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "crit_flat10": {
+  "id": "crit_flat10",
+  "label": "reference: every single-target attack of his 10 % ×1.5 (no class identity)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "all10",
+        "from": "rule",
+        "when": {
+         "side": "pc",
+         "area": false
+        },
+        "chance": 10
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "crit_class": {
+  "id": "crit_class",
+  "label": "class identity K1: warrior 5 % (+5 % Heavy Slash/Power Strike) ×2.25; rogue dagger 10 % +10 pp, Precision skills +25 % rel., ×1.5; mage Flame Lance 10 % (Arcane Bolt 20 %) ×1.5; area attacks never",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "crit_class_low": {
+  "id": "crit_class_low",
+  "label": "K1 with half the chances",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 2.5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 2.5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 5.0
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 5.0
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 10.0
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 5.0
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "crit_class_high": {
+  "id": "crit_class_high",
+  "label": "K1 with twice the chances",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 10
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 20
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 20
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 40
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 20
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "crit_class_area": {
+  "id": "crit_class_area",
+  "label": "K1 and area attacks crit too (warrior 5 %, rogue 10 % +pp/rel, mage 10 %)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       },
+       {
+        "id": "w_area",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "area": true
+        },
+        "chance": 5
+       },
+       {
+        "id": "r_area",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "area": true
+        },
+        "chance": 10
+       },
+       {
+        "id": "m_area",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "mage",
+         "area": true
+        },
+        "chance": 10
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "crit_warrior": {
+  "id": "crit_warrior",
+  "label": "K1 warrior part only",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "crit_rogue": {
+  "id": "crit_rogue",
+  "label": "K1 rogue part only",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "crit_mage": {
+  "id": "crit_mage",
+  "label": "K1 mage part only",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "crit_rogue_build": {
+  "id": "crit_rogue_build",
+  "label": "rogue crit build: K1 + a gear piece +15 pp and +0.25 multiplier ((10+25)×1.25 = 44 % ×1.75)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "r_build",
+        "from": "gear",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 15,
+        "mult_add": 0.25
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "crit_warrior_heavy": {
+  "id": "crit_warrior_heavy",
+  "label": "warrior rare and very heavy: 5/10 % ×3.0",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal2",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 1.5
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "crit_foes": {
+  "id": "crit_foes",
+  "label": "foes: bandit 10 %, guard 5 % ×2, wolf 10 %, ogre 10 % ×2 (others none)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "f_bandit",
+        "from": "weapon",
+        "when": {
+         "side": "foe",
+         "template": "bandit"
+        },
+        "chance": 10
+       },
+       {
+        "id": "f_guard",
+        "from": "weapon",
+        "when": {
+         "side": "foe",
+         "template": "guard"
+        },
+        "chance": 5,
+        "mult_add": 0.5
+       },
+       {
+        "id": "f_wolf",
+        "from": "natural",
+        "when": {
+         "side": "foe",
+         "anchor": "wolf"
+        },
+        "chance": 10
+       },
+       {
+        "id": "f_ogre",
+        "from": "natural",
+        "when": {
+         "side": "foe",
+         "anchor": "ogre"
+        },
+        "chance": 10,
+        "mult_add": 0.5
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "crit_foes_elite": {
+  "id": "crit_foes_elite",
+  "label": "elites and bosses 15 % ×2 (others none)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "f_elite",
+        "from": "rank",
+        "when": {
+         "side": "foe",
+         "type": [
+          "elite",
+          "boss"
+         ]
+        },
+        "chance": 15,
+        "mult_add": 0.5
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "crit_class_foes": {
+  "id": "crit_class_foes",
+  "label": "K1 + crit_foes",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       },
+       {
+        "id": "f_bandit",
+        "from": "weapon",
+        "when": {
+         "side": "foe",
+         "template": "bandit"
+        },
+        "chance": 10
+       },
+       {
+        "id": "f_guard",
+        "from": "weapon",
+        "when": {
+         "side": "foe",
+         "template": "guard"
+        },
+        "chance": 5,
+        "mult_add": 0.5
+       },
+       {
+        "id": "f_wolf",
+        "from": "natural",
+        "when": {
+         "side": "foe",
+         "anchor": "wolf"
+        },
+        "chance": 10
+       },
+       {
+        "id": "f_ogre",
+        "from": "natural",
+        "when": {
+         "side": "foe",
+         "anchor": "ogre"
+        },
+        "chance": 10,
+        "mult_add": 0.5
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "amb_product": {
+  "id": "amb_product",
+  "label": "K1 + his ambush: guaranteed ×1.5 (product)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ],
+      "ambush": {
+       "mode": "product",
+       "side": "pc"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "amb_guaranteed": {
+  "id": "amb_guaranteed",
+  "label": "K1 + his ambush: guaranteed, his own multiplier",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ],
+      "ambush": {
+       "mode": "guaranteed",
+       "side": "pc"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "amb_bonus": {
+  "id": "amb_bonus",
+  "label": "K1 + his ambush: guaranteed, multiplier +0.5",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ],
+      "ambush": {
+       "mode": "guaranteed_bonus",
+       "mult_add": 0.5,
+       "side": "pc"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "amb_pp50": {
+  "id": "amb_pp50",
+  "label": "K1 + his ambush: +50 pp on his regular roll (no guarantee)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ],
+      "ambush": {
+       "mode": "pp",
+       "pp": 50,
+       "side": "pc"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "amb_roll50": {
+  "id": "amb_roll50",
+  "label": "K1 + his ambush: an own 50 % roll besides the regular one",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ],
+      "ambush": {
+       "mode": "roll",
+       "roll": 50,
+       "side": "pc"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "amb_double": {
+  "id": "amb_double",
+  "label": "K1 + his ambush: guaranteed + regular roll; both = M×M",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ],
+      "ambush": {
+       "mode": "guaranteed_roll",
+       "stack": "mult",
+       "side": "pc"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "amb_double_add": {
+  "id": "amb_double_add",
+  "label": "K1 + his ambush: guaranteed + regular roll; both = M+(M-1)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ],
+      "ambush": {
+       "mode": "guaranteed_roll",
+       "stack": "add",
+       "side": "pc"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "amb_product_roll": {
+  "id": "amb_product_roll",
+  "label": "K1 + his ambush: guaranteed ×1.5 (product) + regular roll; his crit = ×1.5×M",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ],
+      "ambush": {
+       "mode": "product_roll",
+       "stack": "mult",
+       "side": "pc"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "amb_product_roll_add": {
+  "id": "amb_product_roll_add",
+  "label": "K1 + his ambush: guaranteed ×1.5 (product) + regular roll; his crit = ×(1.5+M-1)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ],
+      "ambush": {
+       "mode": "product_roll",
+       "stack": "add",
+       "side": "pc"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "amb_bonus_sym": {
+  "id": "amb_bonus_sym",
+  "label": "K1 + ambush multiplier +0.5 for both sides",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ],
+      "ambush": {
+       "mode": "guaranteed_bonus",
+       "mult_add": 0.5
+      }
+     }
+    }
+   }
+  ]
+ },
+ "amb_pp50_sym": {
+  "id": "amb_pp50_sym",
+  "label": "K1 + ambush +50 pp (no guarantee) for both sides",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ],
+      "ambush": {
+       "mode": "pp",
+       "pp": 50
+      }
+     }
+    }
+   }
+  ]
+ },
+ "amb_product_roll_rbuild": {
+  "id": "amb_product_roll_rbuild",
+  "label": "rogue crit build + his ambush ×1.5 and his regular roll on top (44 % ×1.75 → ×2.63)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_build",
+        "from": "gear",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 15,
+        "mult_add": 0.25
+       }
+      ],
+      "ambush": {
+       "mode": "product_roll",
+       "stack": "mult",
+       "side": "pc"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "mage_dmg5": {
+  "id": "mage_dmg5",
+  "label": "his magical damage -5 %",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "mage_dmg5",
+       "when": {
+        "side": "pc",
+        "class": "mage",
+        "damage_type": "magical"
+       },
+       "dmg_pct": -5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "mage_dmg10": {
+  "id": "mage_dmg10",
+  "label": "his magical damage -10 %",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "mage_dmg10",
+       "when": {
+        "side": "pc",
+        "class": "mage",
+        "damage_type": "magical"
+       },
+       "dmg_pct": -10
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "mage_mp20": {
+  "id": "mage_mp20",
+  "label": "mage spells +20 % MP",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "cost": [
+      {
+       "id": "mage_mp20",
+       "when": {
+        "class": "mage",
+        "resource": "mp"
+       },
+       "pct": 20
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "mage_mp40": {
+  "id": "mage_mp40",
+  "label": "mage spells +40 % MP",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "cost": [
+      {
+       "id": "mage_mp40",
+       "when": {
+        "class": "mage",
+        "resource": "mp"
+       },
+       "pct": 40
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "mage_area30": {
+  "id": "mage_area30",
+  "label": "mage area spells +30 % MP",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "cost": [
+      {
+       "id": "mage_area30",
+       "when": {
+        "class": "mage",
+        "area": true
+       },
+       "pct": 30
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "mage_area60": {
+  "id": "mage_area60",
+  "label": "mage area spells +60 % MP",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "cost": [
+      {
+       "id": "mage_area60",
+       "when": {
+        "class": "mage",
+        "area": true
+       },
+       "pct": 60
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "mage_frail10": {
+  "id": "mage_frail10",
+  "label": "he takes +10 % physical damage",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "mage_frail10",
+       "target": {
+        "side": "pc",
+        "class": "mage"
+       },
+       "when": {
+        "damage_type": "physical"
+       },
+       "dmg_pct": 10
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "mage_frail20": {
+  "id": "mage_frail20",
+  "label": "he takes +20 % physical damage",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "mage_frail20",
+       "target": {
+        "side": "pc",
+        "class": "mage"
+       },
+       "when": {
+        "damage_type": "physical"
+       },
+       "dmg_pct": 20
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "mage_mix_a": {
+  "id": "mage_mix_a",
+  "label": "mage -5 % damage, area +30 % MP",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "mage_dmg5",
+       "when": {
+        "side": "pc",
+        "class": "mage",
+        "damage_type": "magical"
+       },
+       "dmg_pct": -5
+      }
+     ],
+     "cost": [
+      {
+       "id": "mage_area30",
+       "when": {
+        "class": "mage",
+        "area": true
+       },
+       "pct": 30
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "mage_mix_b": {
+  "id": "mage_mix_b",
+  "label": "mage -5 % damage, +20 % MP, +10 % physical taken",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "mage_dmg5",
+       "when": {
+        "side": "pc",
+        "class": "mage",
+        "damage_type": "magical"
+       },
+       "dmg_pct": -5
+      },
+      {
+       "id": "mage_frail10",
+       "target": {
+        "side": "pc",
+        "class": "mage"
+       },
+       "when": {
+        "damage_type": "physical"
+       },
+       "dmg_pct": 10
+      }
+     ],
+     "cost": [
+      {
+       "id": "mage_mp20",
+       "when": {
+        "class": "mage",
+        "resource": "mp"
+       },
+       "pct": 20
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "aw_gear_resist": {
+  "id": "aw_gear_resist",
+  "label": "warrior armour: magical damage taken -20 % (a gear effect)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "aw_gear_resist",
+       "target": {
+        "side": "pc",
+        "class": "warrior"
+       },
+       "when": {
+        "damage_type": "magical"
+       },
+       "dmg_pct": -20
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "aw_gear_mdef": {
+  "id": "aw_gear_mdef",
+  "label": "warrior armour: MDEF +6 (a warded shield or armour)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "aw_gear_mdef",
+       "target": {
+        "side": "pc",
+        "class": "warrior"
+       },
+       "mdef": 6
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "aw_passive": {
+  "id": "aw_passive",
+  "label": "warrior passive from level 8: magical damage taken -30 %",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "aw_passive",
+       "target": {
+        "side": "pc",
+        "class": "warrior",
+        "min_level": 8
+       },
+       "when": {
+        "damage_type": "magical"
+       },
+       "dmg_pct": -30
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "aw_guard_ward": {
+  "id": "aw_guard_ward",
+  "label": "Guard also gives temporary MDEF (2 + WIL×0.4, as the guardian's Brace)",
+  "patches": [
+   {
+    "target": "classes.json:skills[2].effects",
+    "set": [
+     {
+      "kind": "temp_def",
+      "base": 3,
+      "stat": "VIT",
+      "coef": 0.5,
+      "floor": true,
+      "until": "own_next_turn"
+     },
+     {
+      "kind": "temp_mdef",
+      "base": 2,
+      "stat": "WIL",
+      "coef": 0.4,
+      "floor": true,
+      "until": "own_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "aw_guard_ward_vit": {
+  "id": "aw_guard_ward_vit",
+  "label": "Guard also gives temporary MDEF scaled by VIT (2 + VIT×0.4)",
+  "patches": [
+   {
+    "target": "classes.json:skills[2].effects",
+    "set": [
+     {
+      "kind": "temp_def",
+      "base": 3,
+      "stat": "VIT",
+      "coef": 0.5,
+      "floor": true,
+      "until": "own_next_turn"
+     },
+     {
+      "kind": "temp_mdef",
+      "base": 2,
+      "stat": "VIT",
+      "coef": 0.4,
+      "floor": true,
+      "until": "own_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "aw_charge": {
+  "id": "aw_charge",
+  "label": "Charge against a caster/ranged-magical foe +40 % damage, Charge -25 % STA",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "mods": [
+      {
+       "id": "aw_charge",
+       "when": {
+        "side": "pc",
+        "class": "warrior",
+        "skill": "warrior.charge"
+       },
+       "target": {
+        "magical": true
+       },
+       "dmg_pct": 40
+      }
+     ],
+     "cost": [
+      {
+       "id": "aw_charge_cost",
+       "when": {
+        "class": "warrior",
+        "skill": "warrior.charge"
+       },
+       "pct": -25
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "guard_major": {
+  "id": "guard_major",
+  "label": "Guard as the main action (product)",
+  "patches": []
+ },
+ "guard_minor_b2": {
+  "id": "guard_minor_b2",
+  "label": "Guard as the secondary action, product effect (B-II)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "minor_skills": [
+      "warrior.guard"
+     ]
+    }
+   }
+  ]
+ },
+ "guard_minor_half": {
+  "id": "guard_minor_half",
+  "label": "Guard as the secondary action, half effect (1 + VIT×0.25)",
+  "patches": [
+   {
+    "target": "classes.json:skills[2].effects",
+    "set": [
+     {
+      "kind": "temp_def",
+      "base": 1,
+      "stat": "VIT",
+      "coef": 0.25,
+      "floor": true,
+      "until": "own_next_turn"
+     }
+    ]
+   },
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "minor_skills": [
+      "warrior.guard"
+     ]
+    }
+   }
+  ]
+ },
+ "guard_minor_sta10": {
+  "id": "guard_minor_sta10",
+  "label": "Guard as the secondary action, 10 STA (product 5)",
+  "patches": [
+   {
+    "target": "classes.json:skills[2].cost.amount",
+    "set": 10
+   },
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "minor_skills": [
+      "warrior.guard"
+     ]
+    }
+   }
+  ]
+ },
+ "guard_major_strong": {
+  "id": "guard_major_strong",
+  "label": "Guard as the main action, stronger (5 + VIT×0.8) and MDEF 2 + WIL×0.4",
+  "patches": [
+   {
+    "target": "classes.json:skills[2].effects",
+    "set": [
+     {
+      "kind": "temp_def",
+      "base": 5,
+      "stat": "VIT",
+      "coef": 0.8,
+      "floor": true,
+      "until": "own_next_turn"
+     },
+     {
+      "kind": "temp_mdef",
+      "base": 2,
+      "stat": "WIL",
+      "coef": 0.4,
+      "floor": true,
+      "until": "own_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "potion_20": {
+  "id": "potion_20",
+  "label": "healing potion 20 HP (product 30)",
+  "patches": [
+   {
+    "target": "gear.json:item_effects.effects[1].restore.amount",
+    "set": 20
+   }
+  ]
+ },
+ "potion_45": {
+  "id": "potion_45",
+  "label": "healing potion 45 HP (product 30)",
+  "patches": [
+   {
+    "target": "gear.json:item_effects.effects[1].restore.amount",
+    "set": 45
+   }
+  ]
+ },
+ "potion_pct": {
+  "id": "potion_pct",
+  "label": "healing potion 25 % of max HP × amount/30 (B-II)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "potion_pct": {
+      "pct": 0.25,
+      "ref": 30
+     }
+    }
+   }
+  ]
+ },
+ "potion_minor_20": {
+  "id": "potion_minor_20",
+  "label": "potion_minor with 20 HP",
+  "patches": [
+   {
+    "target": "gear.json:item_effects.effects[1].restore.amount",
+    "set": 20
+   },
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "potion_minor": true
+    }
+   }
+  ]
+ },
+ "potion_minor_pct": {
+  "id": "potion_minor_pct",
+  "label": "potion_minor with relative healing",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "potion_minor": true,
+     "potion_pct": {
+      "pct": 0.25,
+      "ref": 30
+     }
+    }
+   }
+  ]
+ },
+ "price50": {
+  "id": "price50",
+  "label": "healing potion +50 % shop price (prices.json factors.effects.heal)",
+  "patches": [
+   {
+    "target": "prices.json:factors.effects",
+    "set": {
+     "heal": 0.5
+    }
+   }
+  ]
+ },
+ "price100": {
+  "id": "price100",
+  "label": "healing potion +100 % shop price (prices.json factors.effects.heal)",
+  "patches": [
+   {
+    "target": "prices.json:factors.effects",
+    "set": {
+     "heal": 1.0
+    }
+   }
+  ]
+ },
+ "price200": {
+  "id": "price200",
+  "label": "healing potion +200 % shop price (prices.json factors.effects.heal)",
+  "patches": [
+   {
+    "target": "prices.json:factors.effects",
+    "set": {
+     "heal": 2.0
+    }
+   }
+  ]
+ },
+ "scale_q15": {
+  "id": "scale_q15",
+  "label": "creature HP/ATK + 0.0015 g² (half of B-II scale_q3)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "scaling_quad": {
+      "hp": 0.0015,
+      "atk": 0.0015
+     }
+    }
+   }
+  ]
+ },
+ "scale_q3_from13": {
+  "id": "scale_q3_from13",
+  "label": "creature HP/ATK + 0.003 (g-13)² from L14 (bends at the E boundary)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "scaling_quad": {
+      "hp": 0.003,
+      "atk": 0.003,
+      "from": 13
+     }
+    }
+   }
+  ]
+ },
+ "player_hp8": {
+  "id": "player_hp8",
+  "label": "PC and person HP +8 per level (product 5)",
+  "patches": [
+   {
+    "target": "rules.json:derived.max_hp.per_level",
+    "set": 8
+   }
+  ]
+ },
+ "player_pts6": {
+  "id": "player_pts6",
+  "label": "6 free points per level (product 5)",
+  "patches": [
+   {
+    "target": "rules.json:progression.free_points_per_level",
+    "set": 6
+   }
+  ]
+ },
+ "joint_scale": {
+  "id": "joint_scale",
+  "label": "both sides: creature curve from L14 + HP +8 per level",
+  "patches": [
+   {
+    "target": "rules.json:derived.max_hp.per_level",
+    "set": 8
+   },
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "scaling_quad": {
+      "hp": 0.003,
+      "atk": 0.003,
+      "from": 13
+     }
+    }
+   }
+  ]
+ },
+ "hit_per": {
+  "id": "hit_per",
+  "label": "hit roll: 90 % + (PER-AGI) physical, + (WIL-WIL) magical, 60..100 %; creatures stat 5 + level/2",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "hit": {
+      "physical": {
+       "base": 90,
+       "stat": "PER",
+       "vs": "AGI",
+       "per_point": 1,
+       "min": 60,
+       "max": 100
+      },
+      "magical": {
+       "base": 90,
+       "stat": "WIL",
+       "vs": "WIL",
+       "per_point": 1,
+       "min": 60,
+       "max": 100
+      },
+      "creature_stat": {
+       "base": 5,
+       "per_level": 0.5
+      }
+     }
+    }
+   }
+  ]
+ },
+ "hit_per_flat": {
+  "id": "hit_per_flat",
+  "label": "hit roll: a flat 85 % for everyone (control of hit_per)",
+  "patches": [
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "hit": {
+      "physical": {
+       "base": 85,
+       "stat": "PER",
+       "vs": "AGI",
+       "per_point": 0,
+       "min": 85,
+       "max": 85
+      },
+      "magical": {
+       "base": 85,
+       "stat": "WIL",
+       "vs": "WIL",
+       "per_point": 0,
+       "min": 85,
+       "max": 85
+      }
+     }
+    }
+   }
+  ]
+ },
+ "a_crit": {
+  "id": "a_crit",
+  "label": "A + K1 crit",
+  "patches": [
+   {
+    "target": "classes.json:skills[0].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "classes.json:skills[35].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "potion_minor": true,
+     "minor_skills": [
+      "warrior.guard"
+     ],
+     "signature_level": {
+      "bandit": 10
+     },
+     "road_human_levels": {
+      "cael": [
+       1,
+       3
+      ],
+      "vale": [
+       2,
+       4
+      ],
+      "nord": [
+       2,
+       5
+      ],
+      "sued": [
+       2,
+       5
+      ],
+      "dusk": [
+       3,
+       6
+      ],
+      "fang": [
+       3,
+       6
+      ],
+      "ash": [
+       4,
+       6
+      ]
+     },
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "a_crit_mage": {
+  "id": "a_crit_mage",
+  "label": "A + K1 + mage -5 % damage, area +30 % MP",
+  "patches": [
+   {
+    "target": "classes.json:skills[0].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "classes.json:skills[35].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "potion_minor": true,
+     "minor_skills": [
+      "warrior.guard"
+     ],
+     "signature_level": {
+      "bandit": 10
+     },
+     "road_human_levels": {
+      "cael": [
+       1,
+       3
+      ],
+      "vale": [
+       2,
+       4
+      ],
+      "nord": [
+       2,
+       5
+      ],
+      "sued": [
+       2,
+       5
+      ],
+      "dusk": [
+       3,
+       6
+      ],
+      "fang": [
+       3,
+       6
+      ],
+      "ash": [
+       4,
+       6
+      ]
+     },
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ]
+     },
+     "mods": [
+      {
+       "id": "mage_dmg5",
+       "when": {
+        "side": "pc",
+        "class": "mage",
+        "damage_type": "magical"
+       },
+       "dmg_pct": -5
+      }
+     ],
+     "cost": [
+      {
+       "id": "mage_area30",
+       "when": {
+        "class": "mage",
+        "area": true
+       },
+       "pct": 30
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "a_crit_mage_ward": {
+  "id": "a_crit_mage_ward",
+  "label": "A + K1 + mage mix A + Guard with MDEF",
+  "patches": [
+   {
+    "target": "classes.json:skills[0].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "classes.json:skills[35].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "classes.json:skills[2].effects",
+    "set": [
+     {
+      "kind": "temp_def",
+      "base": 3,
+      "stat": "VIT",
+      "coef": 0.5,
+      "floor": true,
+      "until": "own_next_turn"
+     },
+     {
+      "kind": "temp_mdef",
+      "base": 2,
+      "stat": "WIL",
+      "coef": 0.4,
+      "floor": true,
+      "until": "own_next_turn"
+     }
+    ]
+   },
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "potion_minor": true,
+     "minor_skills": [
+      "warrior.guard"
+     ],
+     "signature_level": {
+      "bandit": 10
+     },
+     "road_human_levels": {
+      "cael": [
+       1,
+       3
+      ],
+      "vale": [
+       2,
+       4
+      ],
+      "nord": [
+       2,
+       5
+      ],
+      "sued": [
+       2,
+       5
+      ],
+      "dusk": [
+       3,
+       6
+      ],
+      "fang": [
+       3,
+       6
+      ],
+      "ash": [
+       4,
+       6
+      ]
+     },
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ]
+     },
+     "mods": [
+      {
+       "id": "mage_dmg5",
+       "when": {
+        "side": "pc",
+        "class": "mage",
+        "damage_type": "magical"
+       },
+       "dmg_pct": -5
+      }
+     ],
+     "cost": [
+      {
+       "id": "mage_area30",
+       "when": {
+        "class": "mage",
+        "area": true
+       },
+       "pct": 30
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "a_crit_price100": {
+  "id": "a_crit_price100",
+  "label": "A + K1 + healing potion price +100 %",
+  "patches": [
+   {
+    "target": "classes.json:skills[0].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "classes.json:skills[35].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "prices.json:factors.effects",
+    "set": {
+     "heal": 1.0
+    }
+   },
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "potion_minor": true,
+     "minor_skills": [
+      "warrior.guard"
+     ],
+     "signature_level": {
+      "bandit": 10
+     },
+     "road_human_levels": {
+      "cael": [
+       1,
+       3
+      ],
+      "vale": [
+       2,
+       4
+      ],
+      "nord": [
+       2,
+       5
+      ],
+      "sued": [
+       2,
+       5
+      ],
+      "dusk": [
+       3,
+       6
+      ],
+      "fang": [
+       3,
+       6
+      ],
+      "ash": [
+       4,
+       6
+      ]
+     },
+     "crit": {
+      "sources": [
+       {
+        "id": "w_weapon",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "warrior",
+         "weapon": "melee",
+         "area": false
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_heavy",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "warrior.heavy_slash",
+          "warrior.power_strike"
+         ]
+        },
+        "chance": 5
+       },
+       {
+        "id": "w_brutal",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "warrior"
+        },
+        "mult_add": 0.75
+       },
+       {
+        "id": "r_dagger",
+        "from": "weapon",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "weapon": "precision",
+         "area": false
+        },
+        "chance": 10
+       },
+       {
+        "id": "r_precision",
+        "from": "passive",
+        "when": {
+         "side": "pc",
+         "class": "rogue"
+        },
+        "pp": 10
+       },
+       {
+        "id": "r_skill",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "class": "rogue",
+         "tag": [
+          "Precision"
+         ]
+        },
+        "rel": 25
+       },
+       {
+        "id": "m_bolt",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.arcane_bolt"
+         ]
+        },
+        "chance": 20
+       },
+       {
+        "id": "m_lance",
+        "from": "skill",
+        "when": {
+         "side": "pc",
+         "skill": [
+          "mage.flame_lance"
+         ]
+        },
+        "chance": 10
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "a_price100": {
+  "id": "a_price100",
+  "label": "A + healing potion price +100 %",
+  "patches": [
+   {
+    "target": "classes.json:skills[0].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "classes.json:skills[35].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "prices.json:factors.effects",
+    "set": {
+     "heal": 1.0
+    }
+   },
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "potion_minor": true,
+     "minor_skills": [
+      "warrior.guard"
+     ],
+     "signature_level": {
+      "bandit": 10
+     },
+     "road_human_levels": {
+      "cael": [
+       1,
+       3
+      ],
+      "vale": [
+       2,
+       4
+      ],
+      "nord": [
+       2,
+       5
+      ],
+      "sued": [
+       2,
+       5
+      ],
+      "dusk": [
+       3,
+       6
+      ],
+      "fang": [
+       3,
+       6
+      ],
+      "ash": [
+       4,
+       6
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "a_price200": {
+  "id": "a_price200",
+  "label": "A + healing potion price +200 %",
+  "patches": [
+   {
+    "target": "classes.json:skills[0].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "classes.json:skills[35].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "prices.json:factors.effects",
+    "set": {
+     "heal": 2.0
+    }
+   },
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "potion_minor": true,
+     "minor_skills": [
+      "warrior.guard"
+     ],
+     "signature_level": {
+      "bandit": 10
+     },
+     "road_human_levels": {
+      "cael": [
+       1,
+       3
+      ],
+      "vale": [
+       2,
+       4
+      ],
+      "nord": [
+       2,
+       5
+      ],
+      "sued": [
+       2,
+       5
+      ],
+      "dusk": [
+       3,
+       6
+      ],
+      "fang": [
+       3,
+       6
+      ],
+      "ash": [
+       4,
+       6
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "a_price50": {
+  "id": "a_price50",
+  "label": "A + healing potion price +50 %",
+  "patches": [
+   {
+    "target": "classes.json:skills[0].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "classes.json:skills[35].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "prices.json:factors.effects",
+    "set": {
+     "heal": 0.5
+    }
+   },
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "potion_minor": true,
+     "minor_skills": [
+      "warrior.guard"
+     ],
+     "signature_level": {
+      "bandit": 10
+     },
+     "road_human_levels": {
+      "cael": [
+       1,
+       3
+      ],
+      "vale": [
+       2,
+       4
+      ],
+      "nord": [
+       2,
+       5
+      ],
+      "sued": [
+       2,
+       5
+      ],
+      "dusk": [
+       3,
+       6
+      ],
+      "fang": [
+       3,
+       6
+      ],
+      "ash": [
+       4,
+       6
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "a_potion45": {
+  "id": "a_potion45",
+  "label": "A + healing potion 45 HP (price follows: 36 gold)",
+  "patches": [
+   {
+    "target": "classes.json:skills[0].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "classes.json:skills[35].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "gear.json:item_effects.effects[1].restore.amount",
+    "set": 45
+   },
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "potion_minor": true,
+     "minor_skills": [
+      "warrior.guard"
+     ],
+     "signature_level": {
+      "bandit": 10
+     },
+     "road_human_levels": {
+      "cael": [
+       1,
+       3
+      ],
+      "vale": [
+       2,
+       4
+      ],
+      "nord": [
+       2,
+       5
+      ],
+      "sued": [
+       2,
+       5
+      ],
+      "dusk": [
+       3,
+       6
+      ],
+      "fang": [
+       3,
+       6
+      ],
+      "ash": [
+       4,
+       6
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "a_potion20": {
+  "id": "a_potion20",
+  "label": "A + healing potion 20 HP (price follows: 16 gold)",
+  "patches": [
+   {
+    "target": "classes.json:skills[0].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "classes.json:skills[35].cost.amount",
+    "set": 3
+   },
+   {
+    "target": "gear.json:item_effects.effects[1].restore.amount",
+    "set": 20
+   },
+   {
+    "target": "rules.json:lab_rules",
+    "set": {
+     "potion_minor": true,
+     "minor_skills": [
+      "warrior.guard"
+     ],
+     "signature_level": {
+      "bandit": 10
+     },
+     "road_human_levels": {
+      "cael": [
+       1,
+       3
+      ],
+      "vale": [
+       2,
+       4
+      ],
+      "nord": [
+       2,
+       5
+      ],
+      "sued": [
+       2,
+       5
+      ],
+      "dusk": [
+       3,
+       6
+      ],
+      "fang": [
+       3,
+       6
+      ],
+      "ash": [
+       4,
+       6
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

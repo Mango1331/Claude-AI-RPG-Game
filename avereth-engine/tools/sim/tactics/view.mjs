@@ -20,8 +20,9 @@ export function newMemory() {
 export function remember(memory, records) {
   memory.lastRound = [];
   for (const r of records || []) {
-    if (r.actor === 'pc' && (r.strikes || []).length > 1) {
-      const d = Math.min(...r.strikes.map((k) => k.final ?? Math.max(0, (k.hp_before ?? 0) - (k.hp_after ?? 0))));
+    // (Balancing III hit arm: a missed strike shows nothing of the area attack's damage)
+    if (r.actor === 'pc' && (r.strikes || []).filter((k) => !k.miss).length > 1) {
+      const d = Math.min(...r.strikes.filter((k) => !k.miss).map((k) => k.final ?? Math.max(0, (k.hp_before ?? 0) - (k.hp_after ?? 0))));
       memory.areaMin = memory.areaMin ? Math.min(memory.areaMin, d) : d;
     }
     if (r.actor === 'pc' && r.kind === 'item' && r.restore?.resource === 'hp') memory.potionHeal = r.restore.of || r.restore.amount || memory.potionHeal;

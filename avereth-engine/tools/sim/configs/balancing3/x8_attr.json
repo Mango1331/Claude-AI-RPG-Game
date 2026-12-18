@@ -1,0 +1,1493 @@
+{
+ "_note": "Balancing III x8 · attribute value: 5 or 10 points moved from VIT into STR/AGI/INT/PER/WIL (budget-equal; VIT+10 takes them from the main stat), L8/15/22/29 (the product simulates F and E only: D is a mathematical outlook), four situations; the hit-chance arm apart (hit_per: PER vs AGI physical, WIL vs WIL magical; flat 85 % control).",
+ "task": "tactics.fight",
+ "reps": 30,
+ "pair_ignore": [
+  "shift",
+  "id"
+ ],
+ "defaults": {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "kit": "aoe"
+ },
+ "grid": {
+  "level": [
+   8,
+   15,
+   22,
+   29
+  ]
+ },
+ "variants": [
+  null,
+  {
+   "id": "hit_per",
+   "label": "hit roll: 90 % + (PER-AGI) physical, + (WIL-WIL) magical, 60..100 %; creatures stat 5 + level/2",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "hit": {
+       "physical": {
+        "base": 90,
+        "stat": "PER",
+        "vs": "AGI",
+        "per_point": 1,
+        "min": 60,
+        "max": 100
+       },
+       "magical": {
+        "base": 90,
+        "stat": "WIL",
+        "vs": "WIL",
+        "per_point": 1,
+        "min": 60,
+        "max": 100
+       },
+       "creature_stat": {
+        "base": 5,
+        "per_level": 0.5
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hit_per_flat",
+   "label": "hit roll: a flat 85 % for everyone (control of hit_per)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "hit": {
+       "physical": {
+        "base": 85,
+        "stat": "PER",
+        "vs": "AGI",
+        "per_point": 0,
+        "min": 85,
+        "max": 85
+       },
+       "magical": {
+        "base": 85,
+        "stat": "WIL",
+        "vs": "WIL",
+        "per_point": 0,
+        "min": 85,
+        "max": 85
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "warrior.base.goblin1",
+   "cls": "warrior",
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "warrior.base.goblin2",
+   "cls": "warrior",
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "warrior.base.spirit1",
+   "cls": "warrior",
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "warrior.base.bandit1",
+   "cls": "warrior",
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "warrior.STR+5.goblin1",
+   "cls": "warrior",
+   "shift": {
+    "STR": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "warrior.STR+5.goblin2",
+   "cls": "warrior",
+   "shift": {
+    "STR": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "warrior.STR+5.spirit1",
+   "cls": "warrior",
+   "shift": {
+    "STR": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "warrior.STR+5.bandit1",
+   "cls": "warrior",
+   "shift": {
+    "STR": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "warrior.STR+10.goblin1",
+   "cls": "warrior",
+   "shift": {
+    "STR": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "warrior.STR+10.goblin2",
+   "cls": "warrior",
+   "shift": {
+    "STR": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "warrior.STR+10.spirit1",
+   "cls": "warrior",
+   "shift": {
+    "STR": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "warrior.STR+10.bandit1",
+   "cls": "warrior",
+   "shift": {
+    "STR": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "warrior.AGI+5.goblin1",
+   "cls": "warrior",
+   "shift": {
+    "AGI": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "warrior.AGI+5.goblin2",
+   "cls": "warrior",
+   "shift": {
+    "AGI": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "warrior.AGI+5.spirit1",
+   "cls": "warrior",
+   "shift": {
+    "AGI": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "warrior.AGI+5.bandit1",
+   "cls": "warrior",
+   "shift": {
+    "AGI": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "warrior.AGI+10.goblin1",
+   "cls": "warrior",
+   "shift": {
+    "AGI": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "warrior.AGI+10.goblin2",
+   "cls": "warrior",
+   "shift": {
+    "AGI": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "warrior.AGI+10.spirit1",
+   "cls": "warrior",
+   "shift": {
+    "AGI": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "warrior.AGI+10.bandit1",
+   "cls": "warrior",
+   "shift": {
+    "AGI": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "warrior.INT+5.goblin1",
+   "cls": "warrior",
+   "shift": {
+    "INT": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "warrior.INT+5.goblin2",
+   "cls": "warrior",
+   "shift": {
+    "INT": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "warrior.INT+5.spirit1",
+   "cls": "warrior",
+   "shift": {
+    "INT": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "warrior.INT+5.bandit1",
+   "cls": "warrior",
+   "shift": {
+    "INT": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "warrior.INT+10.goblin1",
+   "cls": "warrior",
+   "shift": {
+    "INT": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "warrior.INT+10.goblin2",
+   "cls": "warrior",
+   "shift": {
+    "INT": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "warrior.INT+10.spirit1",
+   "cls": "warrior",
+   "shift": {
+    "INT": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "warrior.INT+10.bandit1",
+   "cls": "warrior",
+   "shift": {
+    "INT": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "warrior.PER+5.goblin1",
+   "cls": "warrior",
+   "shift": {
+    "PER": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "warrior.PER+5.goblin2",
+   "cls": "warrior",
+   "shift": {
+    "PER": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "warrior.PER+5.spirit1",
+   "cls": "warrior",
+   "shift": {
+    "PER": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "warrior.PER+5.bandit1",
+   "cls": "warrior",
+   "shift": {
+    "PER": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "warrior.PER+10.goblin1",
+   "cls": "warrior",
+   "shift": {
+    "PER": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "warrior.PER+10.goblin2",
+   "cls": "warrior",
+   "shift": {
+    "PER": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "warrior.PER+10.spirit1",
+   "cls": "warrior",
+   "shift": {
+    "PER": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "warrior.PER+10.bandit1",
+   "cls": "warrior",
+   "shift": {
+    "PER": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "warrior.WIL+5.goblin1",
+   "cls": "warrior",
+   "shift": {
+    "WIL": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "warrior.WIL+5.goblin2",
+   "cls": "warrior",
+   "shift": {
+    "WIL": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "warrior.WIL+5.spirit1",
+   "cls": "warrior",
+   "shift": {
+    "WIL": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "warrior.WIL+5.bandit1",
+   "cls": "warrior",
+   "shift": {
+    "WIL": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "warrior.WIL+10.goblin1",
+   "cls": "warrior",
+   "shift": {
+    "WIL": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "warrior.WIL+10.goblin2",
+   "cls": "warrior",
+   "shift": {
+    "WIL": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "warrior.WIL+10.spirit1",
+   "cls": "warrior",
+   "shift": {
+    "WIL": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "warrior.WIL+10.bandit1",
+   "cls": "warrior",
+   "shift": {
+    "WIL": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "warrior.VIT+10.goblin1",
+   "cls": "warrior",
+   "shift": {
+    "VIT": 10,
+    "STR": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "warrior.VIT+10.goblin2",
+   "cls": "warrior",
+   "shift": {
+    "VIT": 10,
+    "STR": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "warrior.VIT+10.spirit1",
+   "cls": "warrior",
+   "shift": {
+    "VIT": 10,
+    "STR": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "warrior.VIT+10.bandit1",
+   "cls": "warrior",
+   "shift": {
+    "VIT": 10,
+    "STR": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "mage.base.goblin1",
+   "cls": "mage",
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "mage.base.goblin2",
+   "cls": "mage",
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "mage.base.spirit1",
+   "cls": "mage",
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "mage.base.bandit1",
+   "cls": "mage",
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "mage.STR+5.goblin1",
+   "cls": "mage",
+   "shift": {
+    "STR": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "mage.STR+5.goblin2",
+   "cls": "mage",
+   "shift": {
+    "STR": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "mage.STR+5.spirit1",
+   "cls": "mage",
+   "shift": {
+    "STR": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "mage.STR+5.bandit1",
+   "cls": "mage",
+   "shift": {
+    "STR": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "mage.STR+10.goblin1",
+   "cls": "mage",
+   "shift": {
+    "STR": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "mage.STR+10.goblin2",
+   "cls": "mage",
+   "shift": {
+    "STR": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "mage.STR+10.spirit1",
+   "cls": "mage",
+   "shift": {
+    "STR": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "mage.STR+10.bandit1",
+   "cls": "mage",
+   "shift": {
+    "STR": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "mage.AGI+5.goblin1",
+   "cls": "mage",
+   "shift": {
+    "AGI": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "mage.AGI+5.goblin2",
+   "cls": "mage",
+   "shift": {
+    "AGI": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "mage.AGI+5.spirit1",
+   "cls": "mage",
+   "shift": {
+    "AGI": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "mage.AGI+5.bandit1",
+   "cls": "mage",
+   "shift": {
+    "AGI": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "mage.AGI+10.goblin1",
+   "cls": "mage",
+   "shift": {
+    "AGI": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "mage.AGI+10.goblin2",
+   "cls": "mage",
+   "shift": {
+    "AGI": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "mage.AGI+10.spirit1",
+   "cls": "mage",
+   "shift": {
+    "AGI": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "mage.AGI+10.bandit1",
+   "cls": "mage",
+   "shift": {
+    "AGI": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "mage.INT+5.goblin1",
+   "cls": "mage",
+   "shift": {
+    "INT": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "mage.INT+5.goblin2",
+   "cls": "mage",
+   "shift": {
+    "INT": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "mage.INT+5.spirit1",
+   "cls": "mage",
+   "shift": {
+    "INT": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "mage.INT+5.bandit1",
+   "cls": "mage",
+   "shift": {
+    "INT": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "mage.INT+10.goblin1",
+   "cls": "mage",
+   "shift": {
+    "INT": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "mage.INT+10.goblin2",
+   "cls": "mage",
+   "shift": {
+    "INT": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "mage.INT+10.spirit1",
+   "cls": "mage",
+   "shift": {
+    "INT": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "mage.INT+10.bandit1",
+   "cls": "mage",
+   "shift": {
+    "INT": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "mage.PER+5.goblin1",
+   "cls": "mage",
+   "shift": {
+    "PER": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "mage.PER+5.goblin2",
+   "cls": "mage",
+   "shift": {
+    "PER": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "mage.PER+5.spirit1",
+   "cls": "mage",
+   "shift": {
+    "PER": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "mage.PER+5.bandit1",
+   "cls": "mage",
+   "shift": {
+    "PER": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "mage.PER+10.goblin1",
+   "cls": "mage",
+   "shift": {
+    "PER": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "mage.PER+10.goblin2",
+   "cls": "mage",
+   "shift": {
+    "PER": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "mage.PER+10.spirit1",
+   "cls": "mage",
+   "shift": {
+    "PER": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "mage.PER+10.bandit1",
+   "cls": "mage",
+   "shift": {
+    "PER": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "mage.WIL+5.goblin1",
+   "cls": "mage",
+   "shift": {
+    "WIL": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "mage.WIL+5.goblin2",
+   "cls": "mage",
+   "shift": {
+    "WIL": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "mage.WIL+5.spirit1",
+   "cls": "mage",
+   "shift": {
+    "WIL": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "mage.WIL+5.bandit1",
+   "cls": "mage",
+   "shift": {
+    "WIL": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "mage.WIL+10.goblin1",
+   "cls": "mage",
+   "shift": {
+    "WIL": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "mage.WIL+10.goblin2",
+   "cls": "mage",
+   "shift": {
+    "WIL": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "mage.WIL+10.spirit1",
+   "cls": "mage",
+   "shift": {
+    "WIL": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "mage.WIL+10.bandit1",
+   "cls": "mage",
+   "shift": {
+    "WIL": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "mage.VIT+10.goblin1",
+   "cls": "mage",
+   "shift": {
+    "VIT": 10,
+    "INT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "mage.VIT+10.goblin2",
+   "cls": "mage",
+   "shift": {
+    "VIT": 10,
+    "INT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "mage.VIT+10.spirit1",
+   "cls": "mage",
+   "shift": {
+    "VIT": 10,
+    "INT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "mage.VIT+10.bandit1",
+   "cls": "mage",
+   "shift": {
+    "VIT": 10,
+    "INT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "rogue.base.goblin1",
+   "cls": "rogue",
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "rogue.base.goblin2",
+   "cls": "rogue",
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "rogue.base.spirit1",
+   "cls": "rogue",
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "rogue.base.bandit1",
+   "cls": "rogue",
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "rogue.STR+5.goblin1",
+   "cls": "rogue",
+   "shift": {
+    "STR": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "rogue.STR+5.goblin2",
+   "cls": "rogue",
+   "shift": {
+    "STR": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "rogue.STR+5.spirit1",
+   "cls": "rogue",
+   "shift": {
+    "STR": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "rogue.STR+5.bandit1",
+   "cls": "rogue",
+   "shift": {
+    "STR": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "rogue.STR+10.goblin1",
+   "cls": "rogue",
+   "shift": {
+    "STR": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "rogue.STR+10.goblin2",
+   "cls": "rogue",
+   "shift": {
+    "STR": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "rogue.STR+10.spirit1",
+   "cls": "rogue",
+   "shift": {
+    "STR": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "rogue.STR+10.bandit1",
+   "cls": "rogue",
+   "shift": {
+    "STR": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "rogue.AGI+5.goblin1",
+   "cls": "rogue",
+   "shift": {
+    "AGI": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "rogue.AGI+5.goblin2",
+   "cls": "rogue",
+   "shift": {
+    "AGI": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "rogue.AGI+5.spirit1",
+   "cls": "rogue",
+   "shift": {
+    "AGI": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "rogue.AGI+5.bandit1",
+   "cls": "rogue",
+   "shift": {
+    "AGI": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "rogue.AGI+10.goblin1",
+   "cls": "rogue",
+   "shift": {
+    "AGI": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "rogue.AGI+10.goblin2",
+   "cls": "rogue",
+   "shift": {
+    "AGI": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "rogue.AGI+10.spirit1",
+   "cls": "rogue",
+   "shift": {
+    "AGI": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "rogue.AGI+10.bandit1",
+   "cls": "rogue",
+   "shift": {
+    "AGI": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "rogue.INT+5.goblin1",
+   "cls": "rogue",
+   "shift": {
+    "INT": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "rogue.INT+5.goblin2",
+   "cls": "rogue",
+   "shift": {
+    "INT": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "rogue.INT+5.spirit1",
+   "cls": "rogue",
+   "shift": {
+    "INT": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "rogue.INT+5.bandit1",
+   "cls": "rogue",
+   "shift": {
+    "INT": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "rogue.INT+10.goblin1",
+   "cls": "rogue",
+   "shift": {
+    "INT": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "rogue.INT+10.goblin2",
+   "cls": "rogue",
+   "shift": {
+    "INT": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "rogue.INT+10.spirit1",
+   "cls": "rogue",
+   "shift": {
+    "INT": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "rogue.INT+10.bandit1",
+   "cls": "rogue",
+   "shift": {
+    "INT": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "rogue.PER+5.goblin1",
+   "cls": "rogue",
+   "shift": {
+    "PER": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "rogue.PER+5.goblin2",
+   "cls": "rogue",
+   "shift": {
+    "PER": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "rogue.PER+5.spirit1",
+   "cls": "rogue",
+   "shift": {
+    "PER": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "rogue.PER+5.bandit1",
+   "cls": "rogue",
+   "shift": {
+    "PER": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "rogue.PER+10.goblin1",
+   "cls": "rogue",
+   "shift": {
+    "PER": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "rogue.PER+10.goblin2",
+   "cls": "rogue",
+   "shift": {
+    "PER": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "rogue.PER+10.spirit1",
+   "cls": "rogue",
+   "shift": {
+    "PER": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "rogue.PER+10.bandit1",
+   "cls": "rogue",
+   "shift": {
+    "PER": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "rogue.WIL+5.goblin1",
+   "cls": "rogue",
+   "shift": {
+    "WIL": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "rogue.WIL+5.goblin2",
+   "cls": "rogue",
+   "shift": {
+    "WIL": 5,
+    "VIT": -5
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "rogue.WIL+5.spirit1",
+   "cls": "rogue",
+   "shift": {
+    "WIL": 5,
+    "VIT": -5
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "rogue.WIL+5.bandit1",
+   "cls": "rogue",
+   "shift": {
+    "WIL": 5,
+    "VIT": -5
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "rogue.WIL+10.goblin1",
+   "cls": "rogue",
+   "shift": {
+    "WIL": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "rogue.WIL+10.goblin2",
+   "cls": "rogue",
+   "shift": {
+    "WIL": 10,
+    "VIT": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "rogue.WIL+10.spirit1",
+   "cls": "rogue",
+   "shift": {
+    "WIL": 10,
+    "VIT": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "rogue.WIL+10.bandit1",
+   "cls": "rogue",
+   "shift": {
+    "WIL": 10,
+    "VIT": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  },
+  {
+   "id": "rogue.VIT+10.goblin1",
+   "cls": "rogue",
+   "shift": {
+    "VIT": 10,
+    "AGI": -10
+   },
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "rogue.VIT+10.goblin2",
+   "cls": "rogue",
+   "shift": {
+    "VIT": 10,
+    "AGI": -10
+   },
+   "foe": "goblin",
+   "count": 2
+  },
+  {
+   "id": "rogue.VIT+10.spirit1",
+   "cls": "rogue",
+   "shift": {
+    "VIT": 10,
+    "AGI": -10
+   },
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "rogue.VIT+10.bandit1",
+   "cls": "rogue",
+   "shift": {
+    "VIT": 10,
+    "AGI": -10
+   },
+   "npc": "bandit",
+   "count": 1
+  }
+ ]
+}

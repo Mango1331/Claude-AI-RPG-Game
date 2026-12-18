@@ -12,10 +12,11 @@ export function scaleCreature(anchor, level, type, content, variation = null) {
     const g = level - 1;
     const sc = content.monsters.scaling;
     // Balancing II lab rule (absent in the product): a quadratic term on HP and ATK, q × g² (Level 1 unchanged)
-    const quad = content.rules?.lab_rules?.scaling_quad || null;
+    // Balancing III: from = the g where the curve starts to bend ((g - from)² above it; 0 = as in Balancing II)
+    const quad = content.rules?.lab_rules?.scaling_quad || null, gq = Math.max(0, g - (quad?.from || 0));
     const p = {
-        hp: roundHalfUp(anchor.hp * (1 + sc.hp.coef * g + (quad?.hp || 0) * g * g)),
-        atk: roundHalfUp(anchor.atk * (1 + sc.atk.coef * g + (quad?.atk || 0) * g * g)),
+        hp: roundHalfUp(anchor.hp * (1 + sc.hp.coef * g + (quad?.hp || 0) * gq * gq)),
+        atk: roundHalfUp(anchor.atk * (1 + sc.atk.coef * g + (quad?.atk || 0) * gq * gq)),
         def: Math.max(0, roundHalfUp((anchor.def + 1) * (1 + sc.def.coef * g) - 1)),
         mdef: Math.max(0, roundHalfUp((anchor.mdef + 1) * (1 + sc.mdef.coef * g) - 1)),
         init: roundHalfUp(anchor.init * (1 + sc.init.coef * g)),

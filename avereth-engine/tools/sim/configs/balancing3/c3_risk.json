@@ -1,0 +1,256 @@
+{
+ "_note": "Balancing III c3 · risk strategies (sofortkaeufer, vorsichtig: stock 4, quests below his level; draufgaenger: quests well above, stock 3) and a companion (gruppe1) on the real Guild board (fallback wait), reload and permanent death; product, A, A + K1.",
+ "task": "adventure.run",
+ "reps": 64,
+ "pair_ignore": [
+  "death_policy",
+  "fallback",
+  "strategy"
+ ],
+ "defaults": {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "strategy": "sofortkaeufer",
+  "encounter": "groups",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "fallback": "wait"
+ },
+ "grid": {
+  "cls": [
+   "warrior",
+   "mage",
+   "rogue"
+  ],
+  "death_policy": [
+   "reload",
+   "end"
+  ],
+  "strategy": [
+   "sofortkaeufer",
+   "vorsichtig",
+   "draufgaenger",
+   "gruppe1"
+  ]
+ },
+ "variants": [
+  null,
+  {
+   "id": "combo_a",
+   "label": "A: basic3 + potion_minor + guard_minor + sig_bandit + road_region (B-II)",
+   "patches": [
+    {
+     "target": "classes.json:skills[0].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "classes.json:skills[35].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_minor": true,
+      "minor_skills": [
+       "warrior.guard"
+      ],
+      "signature_level": {
+       "bandit": 10
+      },
+      "road_human_levels": {
+       "cael": [
+        1,
+        3
+       ],
+       "vale": [
+        2,
+        4
+       ],
+       "nord": [
+        2,
+        5
+       ],
+       "sued": [
+        2,
+        5
+       ],
+       "dusk": [
+        3,
+        6
+       ],
+       "fang": [
+        3,
+        6
+       ],
+       "ash": [
+        4,
+        6
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "a_crit",
+   "label": "A + K1 crit",
+   "patches": [
+    {
+     "target": "classes.json:skills[0].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "classes.json:skills[35].cost.amount",
+     "set": 3
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_minor": true,
+      "minor_skills": [
+       "warrior.guard"
+      ],
+      "signature_level": {
+       "bandit": 10
+      },
+      "road_human_levels": {
+       "cael": [
+        1,
+        3
+       ],
+       "vale": [
+        2,
+        4
+       ],
+       "nord": [
+        2,
+        5
+       ],
+       "sued": [
+        2,
+        5
+       ],
+       "dusk": [
+        3,
+        6
+       ],
+       "fang": [
+        3,
+        6
+       ],
+       "ash": [
+        4,
+        6
+       ]
+      },
+      "crit": {
+       "sources": [
+        {
+         "id": "w_weapon",
+         "from": "weapon",
+         "when": {
+          "side": "pc",
+          "class": "warrior",
+          "weapon": "melee",
+          "area": false
+         },
+         "chance": 5
+        },
+        {
+         "id": "w_heavy",
+         "from": "skill",
+         "when": {
+          "side": "pc",
+          "skill": [
+           "warrior.heavy_slash",
+           "warrior.power_strike"
+          ]
+         },
+         "chance": 5
+        },
+        {
+         "id": "w_brutal",
+         "from": "passive",
+         "when": {
+          "side": "pc",
+          "class": "warrior"
+         },
+         "mult_add": 0.75
+        },
+        {
+         "id": "r_dagger",
+         "from": "weapon",
+         "when": {
+          "side": "pc",
+          "class": "rogue",
+          "weapon": "precision",
+          "area": false
+         },
+         "chance": 10
+        },
+        {
+         "id": "r_precision",
+         "from": "passive",
+         "when": {
+          "side": "pc",
+          "class": "rogue"
+         },
+         "pp": 10
+        },
+        {
+         "id": "r_skill",
+         "from": "skill",
+         "when": {
+          "side": "pc",
+          "class": "rogue",
+          "tag": [
+           "Precision"
+          ]
+         },
+         "rel": 25
+        },
+        {
+         "id": "m_bolt",
+         "from": "skill",
+         "when": {
+          "side": "pc",
+          "skill": [
+           "mage.arcane_bolt"
+          ]
+         },
+         "chance": 20
+        },
+        {
+         "id": "m_lance",
+         "from": "skill",
+         "when": {
+          "side": "pc",
+          "skill": [
+           "mage.flame_lance"
+          ]
+         },
+         "chance": 10
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "hunt",
+   "kinds": [
+    "hunt"
+   ]
+  }
+ ]
+}

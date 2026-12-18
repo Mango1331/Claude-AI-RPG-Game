@@ -23,6 +23,7 @@ import { developmentEvents } from './v4/skill_growth.js';
 import { noteContribution, fightFeats } from './v4/feats.js';
 import { passiveSnapshot, skillCostAmount, combatPassive, effectiveStats } from './passives.js';
 import { rankRefusal, restoreOf, restoreEffect } from './v4/items.js';
+import { labRules, critProfile, rollCrit, critExpectation, guaranteedMult, strikeMods, hitChance, rollHit } from './lab_combat.js';
 
 const PROF = (content, level) => content.rules.proficiency.levels[String(level || 1)];
 const label = (e) => e.name || (e.descriptors && e.descriptors[0] ? `the ${e.descriptors[0]}` : e.id);
@@ -438,13 +439,31 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
     if (opts.buffPowerPct) { power = num(power * (1 + opts.buffPowerPct / 100)); steps.push(`+${opts.buffPowerPct}% prepared = ${power}`); }
     // Patch 9B-2: a combat Passive of the target whose condition holds now adds its DEF/MDEF; its resistances below
     const guard = target.fixed.passive ? passiveNow(ctx, target) : null;
-    const defense = (magical ? target.fixed.mdef : target.fixed.def) + tempDefense(target, magical) + (guard ? guard.stat[magical ? 'MDEF' : 'DEF'] : 0);
+    // Balancing III lab rules (src/lab_combat.js; absent in the product: every value below is neutral)
+    const labMods = labRules(content) ? strikeMods(ctx, attacker, target, attack, opts) : null;
+    const defense = (magical ? target.fixed.mdef : target.fixed.def) + tempDefense(target, magical) + (guard ? guard.stat[magical ? 'MDEF' : 'DEF'] : 0) + (labMods ? labMods[magical ? 'mdef' : 'def'] : 0);
     const postDef = num(Math.max(power - defense, power * content.rules.damage.defense_floor_share));
     steps.push(`${magical ? 'MDEF' : 'DEF'} ${defense}: max(${power}-${defense}, ${power}×0.10) = ${postDef}`);
     const variance = dice.variance(`variance ${attacker.id}->${target.id}`); // variance is per target and strike
     let dmg = num(postDef * variance);
     steps.push(`×${variance} variance = ${dmg}`);
-    if (opts.ambush) {
+    const hitP = labMods && !opts.preview ? hitChance(ctx, attacker, target, attack) : null;
+    if (hitP !== null && !rollHit(hitP, dice)) {
+        // lab arm: a miss deals nothing (no crit, no modifier, no minimum damage)
+        Object.assign(rec, { miss: true, hit_chance: hitP, power, defense, post_def: postDef, variance, final: 0, absorbed: 0, hp_before: target.current.hp, hp_after: target.current.hp, steps: [...steps, `missed (${Math.round(hitP * 100)}%)`] });
+        return rec;
+    }
+    const critP = labMods ? critProfile(ctx, attacker, target, attack, opts) : null;
+    if (critP) {
+        // lab crit: chance, multiplier and the Ambush variant by lab_rules.crit; the preview rolls nothing
+        const g = guaranteedMult(critP);
+        const c = opts.preview ? (g !== 1 ? { kind: 'ambush', mult: g } : null) : rollCrit(critP, dice);
+        if (c) {
+            rec.crit = { ambush: c.kind.startsWith('ambush'), kind: c.kind, multiplier: c.mult, chance: critP.chance, sources: critP.sources };
+            dmg = num(dmg * c.mult);
+            steps.push(`×${c.mult} ${c.kind} Crit = ${dmg}`);
+        } else if (critP.capable) rec.crit_chance = critP.chance;
+    } else if (opts.ambush) {
         const m = content.rules.crit.multiplier;
         rec.crit = { ambush: true, multiplier: m };
         dmg = num(dmg * m);
@@ -479,6 +498,11 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
         dmg = num(dmg * (1 - resist / 100));
         rec.resisted = resist;
         steps.push(`${magical ? 'magical' : 'physical'} resistance -${resist}% = ${dmg}`);
+    }
+    if (labMods?.pct) {
+        dmg = num(dmg * Math.max(0, 1 + labMods.pct / 100));
+        rec.lab_mods = labMods.ids;
+        steps.push(`lab ${labMods.pct > 0 ? '+' : ''}${labMods.pct}% (${labMods.ids.join(', ')}) = ${dmg}`);
     }
     let final = Math.max(1, roundHalfUp(dmg));
     steps.push(`round once = ${final}`);
@@ -742,7 +766,7 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         if (isArea) record.area_band = selectedBand;
         record.raw = raw;
         record.raw_text = rawPowerText(skill, actor.fixed.stats, power);
-        const opts = { raw, profPower: prof.power, buffPowerPct, ambush: !!extra.opening };
+        const opts = { raw, profPower: prof.power, buffPowerPct, ambush: !!extra.opening, skill, area: !!(isArea || burst) };
         record.strikes = [];
         if (burst) {
             // Hotfix c.6.6.18, Patch 7.1: a thrown burst strikes the one it is thrown at and those the engine fixed with it
@@ -1060,10 +1084,14 @@ export function damagePreview(enc, content, targetId, state = null, {opening = f
         if (partialCoverAt(target, struckAt)) cover = skill.attack.ignores_partial_cover ? 'ignored' : 'applies';
         // Same first-strike pipeline. Each bound gets its own copy of consumable defences.
         const final = variance => resolveStrike({...ctx,dice:{variance:()=>variance}},trial.combatants.pc,
-            clone(trial.combatants[targetId]),skill.attack,{raw,profPower:prof.power,buffPowerPct:buff,ambush:opening,preview:true});
+            clone(trial.combatants[targetId]),skill.attack,{raw,profPower:prof.power,buffPowerPct:buff,ambush:opening,preview:true,skill});
         const min = final(d.variance_min);
         const max = final(d.variance_max);
-        out.push({ skill: sid, name: skill.name, min, max, strikes: skill.strikes || 1, cover });
+        // Balancing III lab rules: his own crit chance and multiplier and his hit chance are sheet knowledge (the HUD
+        // would show them); the range stays the one without a regular crit or a miss
+        const lab = labRules(content) ? { crit: critProfile(ctx, trial.combatants.pc, trial.combatants[targetId], skill.attack, { ambush: opening, skill }), hit: hitChance(ctx, trial.combatants.pc, trial.combatants[targetId], skill.attack) } : null;
+        const exp = lab ? (lab.crit ? critExpectation(lab.crit) / guaranteedMult(lab.crit) : 1) * (lab.hit ?? 1) : null;
+        out.push({ skill: sid, name: skill.name, min, max, strikes: skill.strikes || 1, cover, ...(lab ? { exp: num(exp), crit_chance: lab.crit?.chance ?? 0, hit_chance: lab.hit } : {}) });
     }
     return out;
 }

@@ -29,6 +29,7 @@ function fightRow(cs, r, adv) {
     outcome: r.outcome, rounds: r.rounds, minutes: r.minutes, foes_before_pc: r.foes_before_pc ?? null, hp_share: Math.round((r.after.hp / r.max.hp) * 1000) / 1000,
     hp_used: used('hp'), mp_used: used('mp'), sta_used: used('sta'), potions: r.items_used, xp_pc: r.xp.pc || 0, xp: r.xp, gold: r.gold, loot_objects: r.items_gained,
     killed: r.killed, escaped_foes: r.escaped_foes, intents: r.intents, decisions: r.decisions, rejections: r.rejections, fallbacks: r.fallbacks,
+    strikes: r.strikes, acts: r.executed,
     ...(r.trace ? { trace: r.trace } : {}),
   };
 }
@@ -106,11 +107,13 @@ export const fightTask = {
 };
 
 export const chainTask = {
-  keys: [...SPEC_KEYS, ...SITUATION_KEYS, 'chain', 'rest'],
+  keys: [...SPEC_KEYS, ...SITUATION_KEYS, 'chain', 'rest', 'sequence'],
   run(cs, { c, seed, profile }) {
     const adv = createAdventurer(c, specOf(cs), { seed, profile });
-    const sit = situationOf(cs), n = cs.chain ?? 3;
-    const r = chain(adv, Array.from({ length: n }, () => sit), { rest: cs.rest || 'profile', trace: 'none' });
+    // Balancing III: sequence = a dungeon walk of different situations (each its own foe keys over the case's), else the
+    // case's one situation `chain` times
+    const sit = situationOf(cs), sits = cs.sequence ? cs.sequence.map((x) => situationOf({ ...cs, ...x })) : null, n = sits ? sits.length : cs.chain ?? 3;
+    const r = chain(adv, sits || Array.from({ length: n }, () => sit), { rest: cs.rest || 'profile', trace: 'none' });
     const t = adv.journal.totals();
     return {
       cls: cs.cls, level: cs.level, level_end: adv.pc.level, foe: foeLabel(cs), gap: cs.gap ?? null, chain: n, rest: cs.rest || 'profile', path: 'play', behaviour: sit.behaviour || 'product',

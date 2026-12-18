@@ -17,7 +17,8 @@
 import { rng, seedOf } from '../core/rng.mjs';
 import { bandIdx } from './view.mjs';
 
-const avg = (p) => ((p.min + p.max) / 2) * (p.strikes || 1);
+// Balancing III: p.exp is the expected factor of his own crit chance and hit chance (lab rules; absent in the product)
+const avg = (p) => ((p.min + p.max) / 2) * (p.strikes || 1) * (p.exp ?? 1);
 const key = (a) => JSON.stringify(a);
 
 function bestSingle(api, f) {

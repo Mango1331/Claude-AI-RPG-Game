@@ -212,7 +212,7 @@ export function adventure(adv, model, { strategy: S, home, build = null, deathPo
     // every encounter of the attempt, the reverted ones included (risk per encounter, ASL-02)
     const dead = res.outcome === 'death';
     // levels as they were at each fight's start (ASL-R03), not after the expedition
-    for (const f of res.fights) run.encounters.push({ n: row.n, where: f.where, foes: f.foes || [], outcome: f.outcome, pc_level: f.pc_level ?? null, foe_levels: f.foe_levels || [], foe_types: f.foe_types || [], gap: gapOf(f), ...(f.pulse ? { pulse: f.pulse } : {}), ...(dead ? { reverted: true } : {}), ...(f.trace ? { rounds: f.rounds, executed: f.executed, trace: f.trace } : {}) });
+    for (const f of res.fights) run.encounters.push({ n: row.n, where: f.where, foes: f.foes || [], outcome: f.outcome, pc_level: f.pc_level ?? null, foe_levels: f.foe_levels || [], foe_types: f.foe_types || [], gap: gapOf(f), potions: f.potions || 0, ...(f.pulse ? { pulse: f.pulse } : {}), ...(dead ? { reverted: true } : {}), ...(f.trace ? { rounds: f.rounds, executed: f.executed, trace: f.trace } : {}) });
     if (dead) {
       run.deaths++;
       run.effort.deaths++;

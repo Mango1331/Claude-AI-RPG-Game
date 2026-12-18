@@ -116,8 +116,12 @@ export function fight(real, situation, { path = 'play', policy = null, behaviour
     }
     return null;
   };
+  // ---- Balancing III: a true Ambush (Core #24) as engine state, never a posture: 'ambush' = the foes are unaware of him
+  // and he is concealed when he opens (his Opening Action); 'foe_ambush' = they attack him from concealment
+  if (path === 'play' && situation.opening === 'ambush') adv.journal.book([...ids.map((id) => ({ t: 'scene.awareness', d: { id, level: 'unaware' } })), { t: 'scene.concealed', d: { ids: ['pc'] } }], { module: 'tactics', cause: 'lab-ambush' });
+  if (path === 'play' && situation.opening === 'foe_ambush') adv.journal.book([{ t: 'scene.concealed', d: { ids: [...ids] } }], { module: 'tactics', cause: 'lab-ambush' });
   // ---- opening: the foe commits (it acts by its Initiative) or he declares his first attack
-  if (situation.opening === 'foe') {
+  if (situation.opening === 'foe' || situation.opening === 'foe_ambush') {
     // every attacker commits on its own (delta.js: one combat.pending per individual the story names in "combat")
     if (path === 'play') adv.journal.book(ids.map((id) => ({ t: 'combat.pending', d: { by: id, target: 'pc', at: adv.s.scene.at, intent: 'attack' } })), { module: 'tactics', cause: 'combat' });
     else sess.open({ actor: ids[0] });
@@ -168,9 +172,46 @@ export function fight(real, situation, { path = 'play', policy = null, behaviour
     decisions: decisions.length, rejections, fallbacks: fallbacksUsed, steps: sess.out.steps, intents,
     killed: path === 'play' ? (ended?.defeated || []).length : Object.values(enc.combatants).filter((x) => x.side === 'hostile' && x.current.defeated).length,
     escaped_foes: path === 'play' ? (ended?.escaped || []).length : Object.values(enc.combatants).filter((x) => x.side === 'hostile' && x.current.escaped).length,
+    strikes: strikeStats(sess.out.records, ids),
     ...(sample ? { trace: decisions } : {}),
     ...(keepRecords ? { records: sess.out.records } : {}),
   };
+}
+
+/**
+ * Balancing III: what the strikes of the fight did, from the engine's combat records (nothing recomputed): his strikes
+ * (hits, misses, crits by kind, damage list, largest strike and largest action), the foes' strikes on him, and per foe he
+ * killed the round, his strikes on it and whether one strike took it from full HP (a one-shot).
+ */
+export function strikeStats(records, foeIds) {
+  const foes = new Set(foeIds), side = (id) => (id === 'pc' ? 'pc' : foes.has(id) ? 'foe' : 'ally');
+  const blank = () => ({ n: 0, miss: 0, crit: 0, crit_ambush: 0, capable: 0, sum: 0, max: 0, max_action: 0, area_n: 0, area_crit: 0, hits: [] });
+  const out = { pc: blank(), foe: blank(), kills: [] }, onFoe = {}, firstHp = {};
+  for (const r of records) {
+    const who = side(r.actor);
+    if (who === 'ally' || !r.strikes?.length) continue;
+    const b = out[who], area = r.strikes.length > 1 && new Set(r.strikes.map((x) => x.target)).size > 1;
+    let action = 0;
+    for (const x of r.strikes) {
+      if (who === 'pc' && foes.has(x.target)) {
+        onFoe[x.target] = (onFoe[x.target] || 0) + 1;
+        if (firstHp[x.target] === undefined) firstHp[x.target] = x.hp_before;
+      }
+      if (who === 'foe' && x.target !== 'pc') continue;
+      b.n++;
+      if (x.miss) { b.miss++; continue; }
+      const d = Number(x.final) || 0;
+      b.sum += d; action += d; if (d > b.max) b.max = d;
+      if (who === 'pc') b.hits.push(d);
+      if (x.crit) { b.crit++; if (x.crit.ambush) b.crit_ambush++; if (area) b.area_crit++; }
+      if (x.crit || x.crit_chance !== undefined) b.capable++;
+      if (area) b.area_n++;
+      if (who === 'pc' && x.defeated && foes.has(x.target)) out.kills.push([Number(r.round) || 0, onFoe[x.target], onFoe[x.target] === 1 && x.hp_before === firstHp[x.target] ? 1 : 0, x.crit ? 1 : 0]);
+    }
+    if (action > b.max_action) b.max_action = action;
+  }
+  delete out.foe.hits;
+  return out;
 }
 
 const stripWhy = (a) => { if (!a) return a; const { why, ...rest } = a; return rest; };
@@ -181,6 +222,7 @@ function rec(v, d) {
 /** The compact summary of his executed acts (counts by kind; the full course with trace 'all'). */
 function summariseActs(decisions) {
   const out = {};
-  for (const d of decisions) for (const x of d.executed || []) { const k = x.split(':')[0] + (x.endsWith('(no attack)') ? ' (no attack)' : ''); out[k] = (out[k] || 0) + 1; }
+  // (Balancing III: a skill keeps its id, so a Guard or a ward is counted as such: 'skill:warrior.guard')
+  for (const d of decisions) for (const x of d.executed || []) { const k = (x.startsWith('skill:') ? x.split(' ')[0] : x.split(':')[0]) + (x.endsWith('(no attack)') ? ' (no attack)' : ''); out[k] = (out[k] || 0) + 1; }
   return out;
 }

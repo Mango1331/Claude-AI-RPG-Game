@@ -1,0 +1,363 @@
+{
+ "_note": "Balancing III x6 · Guard variants for the warrior (kits with Guard), physical and magical foes, L5/12/18, one potion; each Guard variant with the potion as main action and as secondary action (then both compete for the secondary action). Measured: how often he guards, and the outcomes.",
+ "task": "tactics.fight",
+ "reps": 30,
+ "pair_ignore": [
+  "foe",
+  "npc",
+  "count",
+  "gap"
+ ],
+ "defaults": {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "cls": "warrior"
+ },
+ "grid": {
+  "level": [
+   5,
+   12,
+   18
+  ]
+ },
+ "variants": [
+  {
+   "id": "guard_major",
+   "label": "Guard as the main action (product)",
+   "patches": []
+  },
+  {
+   "id": "guard_minor_b2",
+   "label": "Guard as the secondary action, product effect (B-II)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "minor_skills": [
+       "warrior.guard"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard_minor_half",
+   "label": "Guard as the secondary action, half effect (1 + VIT×0.25)",
+   "patches": [
+    {
+     "target": "classes.json:skills[2].effects",
+     "set": [
+      {
+       "kind": "temp_def",
+       "base": 1,
+       "stat": "VIT",
+       "coef": 0.25,
+       "floor": true,
+       "until": "own_next_turn"
+      }
+     ]
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "minor_skills": [
+       "warrior.guard"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard_minor_sta10",
+   "label": "Guard as the secondary action, 10 STA (product 5)",
+   "patches": [
+    {
+     "target": "classes.json:skills[2].cost.amount",
+     "set": 10
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "minor_skills": [
+       "warrior.guard"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard_major_strong",
+   "label": "Guard as the main action, stronger (5 + VIT×0.8) and MDEF 2 + WIL×0.4",
+   "patches": [
+    {
+     "target": "classes.json:skills[2].effects",
+     "set": [
+      {
+       "kind": "temp_def",
+       "base": 5,
+       "stat": "VIT",
+       "coef": 0.8,
+       "floor": true,
+       "until": "own_next_turn"
+      },
+      {
+       "kind": "temp_mdef",
+       "base": 2,
+       "stat": "WIL",
+       "coef": 0.4,
+       "floor": true,
+       "until": "own_next_turn"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guard_major+pm",
+   "label": "Guard as the main action (product) + potion_minor",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_minor": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard_minor_b2+pm",
+   "label": "Guard as the secondary action, product effect (B-II) + potion_minor",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "minor_skills": [
+       "warrior.guard"
+      ],
+      "potion_minor": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard_minor_half+pm",
+   "label": "Guard as the secondary action, half effect (1 + VIT×0.25) + potion_minor",
+   "patches": [
+    {
+     "target": "classes.json:skills[2].effects",
+     "set": [
+      {
+       "kind": "temp_def",
+       "base": 1,
+       "stat": "VIT",
+       "coef": 0.25,
+       "floor": true,
+       "until": "own_next_turn"
+      }
+     ]
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "minor_skills": [
+       "warrior.guard"
+      ],
+      "potion_minor": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard_minor_sta10+pm",
+   "label": "Guard as the secondary action, 10 STA (product 5) + potion_minor",
+   "patches": [
+    {
+     "target": "classes.json:skills[2].cost.amount",
+     "set": 10
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "minor_skills": [
+       "warrior.guard"
+      ],
+      "potion_minor": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard_major_strong+pm",
+   "label": "Guard as the main action, stronger (5 + VIT×0.8) and MDEF 2 + WIL×0.4 + potion_minor",
+   "patches": [
+    {
+     "target": "classes.json:skills[2].effects",
+     "set": [
+      {
+       "kind": "temp_def",
+       "base": 5,
+       "stat": "VIT",
+       "coef": 0.8,
+       "floor": true,
+       "until": "own_next_turn"
+      },
+      {
+       "kind": "temp_mdef",
+       "base": 2,
+       "stat": "WIL",
+       "coef": 0.4,
+       "floor": true,
+       "until": "own_next_turn"
+      }
+     ]
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "potion_minor": true
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "cleave_guard.goblin1",
+   "kit": [
+    "warrior.cleave",
+    "warrior.guard"
+   ],
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "cleave_guard.goblin3",
+   "kit": [
+    "warrior.cleave",
+    "warrior.guard"
+   ],
+   "foe": "goblin",
+   "count": 3
+  },
+  {
+   "id": "cleave_guard.wolf4",
+   "kit": [
+    "warrior.cleave",
+    "warrior.guard"
+   ],
+   "foe": "wolf",
+   "count": 4
+  },
+  {
+   "id": "cleave_guard.bandit2",
+   "kit": [
+    "warrior.cleave",
+    "warrior.guard"
+   ],
+   "npc": "bandit",
+   "count": 2
+  },
+  {
+   "id": "cleave_guard.ogre1",
+   "kit": [
+    "warrior.cleave",
+    "warrior.guard"
+   ],
+   "foe": "ogre",
+   "count": 1
+  },
+  {
+   "id": "cleave_guard.guard1",
+   "kit": [
+    "warrior.cleave",
+    "warrior.guard"
+   ],
+   "npc": "guard",
+   "count": 1
+  },
+  {
+   "id": "cleave_guard.spirit2",
+   "kit": [
+    "warrior.cleave",
+    "warrior.guard"
+   ],
+   "foe": "spirit",
+   "count": 2
+  },
+  {
+   "id": "heavy_guard.goblin1",
+   "kit": [
+    "warrior.heavy_slash",
+    "warrior.guard"
+   ],
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "heavy_guard.goblin3",
+   "kit": [
+    "warrior.heavy_slash",
+    "warrior.guard"
+   ],
+   "foe": "goblin",
+   "count": 3
+  },
+  {
+   "id": "heavy_guard.wolf4",
+   "kit": [
+    "warrior.heavy_slash",
+    "warrior.guard"
+   ],
+   "foe": "wolf",
+   "count": 4
+  },
+  {
+   "id": "heavy_guard.bandit2",
+   "kit": [
+    "warrior.heavy_slash",
+    "warrior.guard"
+   ],
+   "npc": "bandit",
+   "count": 2
+  },
+  {
+   "id": "heavy_guard.ogre1",
+   "kit": [
+    "warrior.heavy_slash",
+    "warrior.guard"
+   ],
+   "foe": "ogre",
+   "count": 1
+  },
+  {
+   "id": "heavy_guard.guard1",
+   "kit": [
+    "warrior.heavy_slash",
+    "warrior.guard"
+   ],
+   "npc": "guard",
+   "count": 1
+  },
+  {
+   "id": "heavy_guard.spirit2",
+   "kit": [
+    "warrior.heavy_slash",
+    "warrior.guard"
+   ],
+   "foe": "spirit",
+   "count": 2
+  }
+ ]
+}

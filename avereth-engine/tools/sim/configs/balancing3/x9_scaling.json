@@ -1,0 +1,142 @@
+{
+ "_note": "Balancing III x9 · level gaps under scaling curves: product (linear), creature curve 0.0015 g², creature curve 0.003 (g-13)² (bends at E), PC HP +8 per level, 6 points per level, and both sides (joint); L5/12/18/24, single goblin/wolf/spirit from -3 to +6, three goblins at gap 0.",
+ "task": "tactics.fight",
+ "reps": 30,
+ "pair_ignore": [
+  "gap",
+  "foe",
+  "count"
+ ],
+ "defaults": {
+  "stats": "balanced",
+  "potions": {
+   "hp": 1
+  },
+  "band": "MEDIUM",
+  "opening": "foe",
+  "gap": 0,
+  "path": "play",
+  "trace": "none",
+  "profile_overrides": {
+   "tactics": {
+    "policy": "tactical"
+   }
+  },
+  "kit": "aoe"
+ },
+ "grid": {
+  "cls": [
+   "warrior",
+   "mage",
+   "rogue"
+  ],
+  "level": [
+   5,
+   12,
+   18,
+   24
+  ],
+  "gap": [
+   -3,
+   0,
+   3,
+   6
+  ]
+ },
+ "variants": [
+  null,
+  {
+   "id": "scale_q15",
+   "label": "creature HP/ATK + 0.0015 g² (half of B-II scale_q3)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "scaling_quad": {
+       "hp": 0.0015,
+       "atk": 0.0015
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "scale_q3_from13",
+   "label": "creature HP/ATK + 0.003 (g-13)² from L14 (bends at the E boundary)",
+   "patches": [
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "scaling_quad": {
+       "hp": 0.003,
+       "atk": 0.003,
+       "from": 13
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "player_hp8",
+   "label": "PC and person HP +8 per level (product 5)",
+   "patches": [
+    {
+     "target": "rules.json:derived.max_hp.per_level",
+     "set": 8
+    }
+   ]
+  },
+  {
+   "id": "player_pts6",
+   "label": "6 free points per level (product 5)",
+   "patches": [
+    {
+     "target": "rules.json:progression.free_points_per_level",
+     "set": 6
+    }
+   ]
+  },
+  {
+   "id": "joint_scale",
+   "label": "both sides: creature curve from L14 + HP +8 per level",
+   "patches": [
+    {
+     "target": "rules.json:derived.max_hp.per_level",
+     "set": 8
+    },
+    {
+     "target": "rules.json:lab_rules",
+     "set": {
+      "scaling_quad": {
+       "hp": 0.003,
+       "atk": 0.003,
+       "from": 13
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "goblin",
+   "foe": "goblin",
+   "count": 1
+  },
+  {
+   "id": "wolf",
+   "foe": "wolf",
+   "count": 1
+  },
+  {
+   "id": "spirit",
+   "foe": "spirit",
+   "count": 1
+  },
+  {
+   "id": "goblin3",
+   "foe": "goblin",
+   "count": 3
+  }
+ ]
+}

@@ -149,7 +149,8 @@ export const adventureTask = {
       // .314: the road's danger fights against PULSE II's group: how many, how many matched it (fitsDanger, count,
       // window), by land and family; anonymous = an unvisited span (body plan only)
       road_pulse: roadPulseOf(r.encounters),
-      encounters: r.encounters.map((e) => [e.n, e.where, e.foes.join('+'), e.outcome, e.pc_level, e.reverted ? 1 : 0, e.gap, e.foe_types.filter((t) => t !== 'normal').length]), ...(adv.trace ? { fights: r.encounters } : {}),
+      // Balancing III: [..., potions drunk in the fight] (a reverted fight's potions came back with the reload)
+      encounters: r.encounters.map((e) => [e.n, e.where, e.foes.join('+'), e.outcome, e.pc_level, e.reverted ? 1 : 0, e.gap, e.foe_types.filter((t) => t !== 'normal').length, e.potions || 0]), ...(adv.trace ? { fights: r.encounters } : {}),
       board: r.board, promotions: r.promotions, first_promotion_level: r.promotions[0]?.level ?? null, registration_fee: r.registration?.fee ?? null,
       gold_by: r.gold_by, xp_by: r.xp_by, class: r.class, developments: r.developments.length, violations: r.violations, violation_count: r.violations.length,
       kinds: (cs.kinds || ['hunt']).join('+'), level_at: r.level_at, contract_log: r.contracts.map((x) => ({ n: x.n, id: x.id, source: x.source, kind: x.kind, ...(x.field ? { field: x.field } : {}), title: x.title, species: x.species, window: x.window, need: x.need, done: x.done, outcome: x.outcome, reached: x.reached, home: x.home,
@@ -162,6 +163,8 @@ export const adventureTask = {
       gear_gold: gear.total, gear_ranks: ['weapon', 'armor', 'offhand'].map((k) => (eq[k]?.object ? adv.s.objects[eq[k].object]?.profile?.rank || '?' : '-')).join(''),
       potions_left: hpPotions(adv),
       purchases: r.purchases.length, sales: r.sales.length, lodging: r.lodging, assumptions: r.assumptions, status_detail: 'state',
+      // Balancing III: the kept purchases as [kind, gold, his level, minute] (potion/gear/...), and what he wanted but could not pay
+      buys: r.purchases.map((x) => [x.kind, x.price, x.level, x.minute]), unmet: r.unmet,
     };
   },
   summarize(rows, { config } = {}) {

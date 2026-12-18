@@ -351,7 +351,7 @@ function pins(){
    const capital=obj.art==='Seat of power',isLand=o.t==='realm'
    const detail=['wild','village','ward','city','scene'].includes(o.t)
    const bare=isLand&&obj.t==='scene'
-   const name=me && model.pin!==at && id===model.pin?'Forward '+obj.n:obj.role==='market'?obj.n:obj.title||obj.n
+   const name=me && model.pin!==at && id===model.pin?'Outside '+obj.n:obj.role==='market'?obj.n:obj.title||obj.n
    const showName=page!=='world'&&(urgent||flags.names&&(main||capital||detail||z>=1.55||obj.t==='city'))
    const txt=showName?word(name,x,y,r,bare,detail,detail||urgent):''
    if(!txt&&!r)continue

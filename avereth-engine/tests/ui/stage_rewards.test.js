@@ -33,7 +33,7 @@ test('Two actual level gains and a floor boss appear in a single non-mutating re
     assert.equal(m.offers, true);
     assert.deepEqual(m.items.filter(o => o.special).map(o => o.name), ['E-Rank Skill Stone', 'E-Rank Ossuary Lord Trophy']);
     const html = rewardsHtml(m);
-    for (const text of ['Level 20', '→ 21', '→ 22', '+3610 XP', '10 Assign points', 'data-avs-focus="points"',
+    for (const text of ['Level 20', '→ 21', '→ 22', '+3610 XP', 'Assign 10 points', 'data-avs-focus="points"',
         'E-Rank Ossuary Lord Trophy', 'Market price 800 Gold', 'Market price 180 Gold', 'Return Stone']) {
         assert.ok(html.includes(text), text);
     }

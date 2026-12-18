@@ -7,7 +7,7 @@ import { limb } from './rig-form.js';
 import { poses } from './rig-motion.js';
 import { creatureIndex, castType } from './cast-types.js';
 
-const costumes=['mage','warrior','wolf','rogue','ranger','traveller','unknown'];
+const costumes=['crow','mage','warrior','wolf','rogue','ranger','traveller','unknown'];
 const creatures=new Set([7,21,...Array.from({length:16},(_,i)=>48+i)].map(castType));
 const props=['axe','club','knife','sword','spear','staff','focus','bow'];
 const defaults={mage:'staff',warrior:'sword',rogue:'knife',ranger:'bow'};
@@ -18,6 +18,7 @@ export function rigType({archetype,role,kind,label,species}={}) {
         // Species outranks a combat role and an ambiguous caption, even if it
         // has no animated equivalent. An unknown Scout is never a ranger.
         const words=String(species||label||'');
+        if(/\b(?:crow|raven)s?\b/i.test(words))return 'crow';
         return castType(creatureIndex(words))||(/\b(wolf|wolves|warg)\b/i.test(words)?'wolf':'unknown');
     }
     if(kind==='npc')return 'traveller';

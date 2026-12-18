@@ -156,7 +156,7 @@ export function rewardsHtml(m, animated = true, pace = 1) {
                 ${(m.progress || []).map(skillLine).join('')}
             </div>
             ${prompt ? `<button type="button" class="avr-cta" data-avs-open="character" data-avs-focus="${prompt}">${prompt === 'points' ?
-                esc(m.free + (m.free === 1 ? ' Assign point' : ' Assign points')) : 'View upgrade'} <span aria-hidden="true">›</span></button>` : ''}
+                esc('Assign ' + m.free + (m.free === 1 ? ' point' : ' points')) : 'View upgrade'} <span aria-hidden="true">›</span></button>` : ''}
         </div></article>`;
 }
 

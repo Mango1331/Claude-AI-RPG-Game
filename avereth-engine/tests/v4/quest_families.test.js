@@ -69,7 +69,7 @@ test('the first board: engine notices only, no model call; its binding rules hol
     assert.ok(startFight[0].task.includes(startFight[0].objectives[0].what));
     // MECH-01: state the count rule before acceptance, on a real engine notice.
     const terms = goalText(start.g.state(), content, startFight[0], { board: true, danger: true });
-    assert.match(terms, /DEFEAT 1 .*counts: grown .* kind, level 1\+, killed in his fights anywhere in Alderwatch countryside/);
+    assert.match(terms, /DEFEAT 1 .*Any adult .*, level 1\+, counts if killed in your fights in Alderwatch countryside/);
     assert.ok(startFight[0].hunt.levels[1] <= content.rules.guild.board.start_level && startFight[0].objectives[0].qty === 1);
     assert.equal(first.filter((q) => q.clear || q.target).length, 1, 'one Dungeon job');
     assert.ok(first.some((q) => q.hunt), 'a fight besides the Dungeon job');

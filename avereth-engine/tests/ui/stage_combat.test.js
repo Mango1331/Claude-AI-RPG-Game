@@ -11,7 +11,7 @@ import {validateActionSelection} from '../../src/action_input.js';
 import {npcTemplate} from '../../src/content.js';
 import {humanSheet} from '../../src/npcgen.js';
 import {joinHelper} from '../../src/combat.js';
-import {combatView,combatSkillInfo,preview,resultView} from '../../src/ui/model/combat_view.js';
+import {combatCast,combatView,combatSkillInfo,preview,resultView} from '../../src/ui/model/combat_view.js';
 
 const content=await loadProductContent();
 const chat=gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user22_277.jsonl.gz',import.meta.url)))
@@ -45,6 +45,7 @@ test('G20 · Direkter Angriff auf einen Außenstehenden belegt genau einen Eintr
     assert.equal(validateActionSelection({...lance(visitor),id:'r'},s,content).ok,true);
     const r=turn(s,lance(visitor));
     assert.equal(r.state.encounter.combatants[visitor]?.side,'hostile');
+    assert.ok(combatCast(combatView(r.state,"next",content)).some(f=>f.id===visitor));
     assert.deepEqual(entered(s,r),[visitor]);
     assert.equal(resultView(r.state,'next',{before:s,events:r.events}).timeline[0].kind,'enter');
     s.encounter.combatants.pc.current.mp=s.entities.pc.sheet.mp=0;
@@ -125,4 +126,32 @@ test('Stufe P5 · Die Leiste und der geprüfte Entwurf zeigen dieselben tatsäch
     assert.equal(info.amount,14);
     assert.equal(info.amount,p.costs[0].amount);
     assert.equal(info.resource,p.costs[0].resource);
+});
+
+test('U36 · bystanders keep positions and explicit targeting without occupying the battlefield',()=>{
+    for(const [fighters,bystanders] of [[4,2],[1,10]]){
+        const s=field(),enc=s.encounter;
+        enc.combatants={pc:enc.combatants.pc,[left]:enc.combatants[left]};
+        enc.combatants[left].label='Bandit';
+        enc.line.x={pc:0,[left]:-1};
+        s.scene.present=[left];
+        for(let i=1;i<fighters;i++){
+            const id='npc.bandit'+i;
+            person(s,id,'Bandit '+i);
+            enc.combatants[id]={...enc.combatants[left],id,label:'Bandit '+i};
+            enc.line.x[id]=1;
+        }
+        for(let i=0;i<bystanders;i++){
+            const id='npc.onlooker'+i;
+            person(s,id,bystanders===2?'Horse':'Visitor');
+            if(bystanders===2)Object.assign(s.entities[id],{kind:'creature',species:'horse',threat:false});
+            enc.line.x[id]=2;
+        }
+        const before=structuredClone(s),v=combatView(s,'r',content);
+        assert.equal(combatCast(v).length,1+fighters);
+        assert.equal(combatCast(v,{list:true}).length,1+fighters+bystanders);
+        assert.equal(combatCast(v,{selected:'npc.onlooker0'}).length,2+fighters);
+        assert.equal(combatCast(v,{affected:['npc.onlooker0','npc.onlooker1']}).length,3+fighters);
+        assert.deepEqual(s,before);
+    }
 });

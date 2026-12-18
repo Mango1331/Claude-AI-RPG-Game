@@ -82,7 +82,7 @@ function twoLegs(type,action,weapon,recipe) {
 
 export function poses(type,action,weapon,recipe={}) {
     const samples=type==='wolf'?wolf(action,recipe.loop,recipe.variant):
-        ['beetle','queen','slime','wisp'].includes(type)?other(type,action,recipe.loop):
+        ['beetle','queen','slime','wisp','crow'].includes(type)?other(type,action,recipe.loop):
         twoLegs(type,action,weapon,recipe);
     // Only the performing actor is retimed. A hit or fall belongs to its
     // own reaction clock even if a caller forwards the attack recipe.

@@ -10,7 +10,7 @@ function setup(){
         finish=api.onDone;
         return {update:t=>sequence.push(t),finish:a=>sequence.push('end',a.events),cancel:()=>sequence.push('cancel')};
     };
-    const screen=presentation(host,{voyage:{voyagePlan:(_api,sel)=>sel?.kind==='go',playVoyage:show},interlude:{playInterlude:show}},{scope:()=>()=>{}});
+    const screen=presentation(host,{voyage:{voyagePlan:(_api,sel)=>sel?.kind==='go'?{}:null,playVoyage:show},interlude:{playInterlude:show}},{scope:()=>()=>{}});
     const chat=[{}, {is_user:true}],api={chat,motion:'full'};
     const commit=(kind='go')=>screen.commit({chat,index:1,narrated:true,selection:{kind},before:{},after:{}});
     const reply=()=>{chat.push({});screen.end(chat,2,{events:['confirmed'],extraction:{status:'applied'}});};
@@ -27,7 +27,7 @@ test('Only a submitted input can start a loop. A verified reply finishes once.',
     assert.deepEqual(sequence.slice(-2),['end',['confirmed']]);
 });
 test('Stale closures, removed inputs, inactive hosts and failed world jobs cannot finish a trip',()=>{
-    for(const mode of ['edit','switch','stop','failed','other','off','lost','skip']){
+    for(const mode of ['edit','switch','stop','failed','other','off','skip']){
         const {screen:s,api,chat,commit,reply,sequence,close}=setup();
         s.start(chat,1);commit();s.update(api,'N');
         if(mode==='edit')chat[1]={...chat[1]};
@@ -37,7 +37,7 @@ test('Stale closures, removed inputs, inactive hosts and failed world jobs canno
         if(mode==='other')chat.push({is_user:true});
         if(mode==='off')api.motion='off';
         if(mode==='skip')close()();
-        s.update(api,mode==='lost'?null:'X');reply();s.update(api,'X');
+        s.update(api,'X');reply();s.update(api,'X');
         assert.deepEqual(sequence,['travel','N','cancel'],mode);
     }
 });
@@ -114,4 +114,28 @@ test('Presentation isolates the playback and only invalidates a scene for releva
     const view=playbackOptions({...args,chat:[],state:{},action:()=>{},composer:{},receipt:{}});
     assert.equal(view.motion,'full');
     for(const key of ['chat','state','action','composer','receipt'])assert.equal(key in view,false);
+});
+
+test('U36 · keep the journey across a missing busy flag before receipt, cancel an orphan',t=>{
+    t.mock.timers.enable({apis:['setTimeout']});
+    for(const lost of [true,false]){
+        const {screen:s,chat,commit,api,sequence}=setup();
+        s.start(chat,1);commit();s.update(api,'Narrating');
+        s.update(api,null);
+        assert.ok(s.plan());
+        if(lost){
+            t.mock.timers.tick(1600);
+            assert.equal(sequence.at(-1),'cancel');
+            assert.ok(!s.plan());
+        }else{
+            chat.push({mes:'Arriving'});
+            const close=s.accept(chat,2);
+            s.update(api,null);
+            t.mock.timers.tick(2000);
+            assert.ok(s.plan());
+            s.end(chat,2,{extraction:{status:'applied'},events:['booked']});
+            close();s.update(api,null);
+            assert.deepEqual(sequence.slice(-2),['end',['booked']]);
+        }
+    }
 });

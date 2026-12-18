@@ -3,9 +3,10 @@ import {intention,stageBusiness} from './living.js';
 // The only entry points are a real player turn, its committed input and the
 // host's world-job callback. Reading a chat or restoring a tab starts no film.
 export function presentation(host, modules, sound) {
-    let owner=null, ctrl=null;
+    let owner=null, ctrl=null, expectedSeconds=25;
     function cancel(){
         const previous=ctrl;
+        clearTimeout(owner?.gap);
         owner?.activity?.cancel();
         owner=ctrl=null;
         try{previous?.cancel();}finally{host.replaceChildren();}
@@ -23,6 +24,7 @@ export function presentation(host, modules, sound) {
         if(!current(receipt.chat) || receipt.index!==owner.index)return;
         if(!receipt.narrated){cancel();return;}
         owner.receipt=receipt;
+        if(receipt.after?.last?.outcome?.search_checks?.some(c=>c.quarry))owner.gesture='trail';
     }
     // ST may hide Stop before the reply receipt or the save completes.
     // Only bridge this exact handoff. No timer, inferred arrival or extra job.
@@ -52,19 +54,33 @@ export function presentation(host, modules, sound) {
         if(!owner)return;
         const {chat,state}=api;
         const {reply,receipt}=owner;
+        if(globalThis.document?.hidden)owner.background=true;
         if(!current(chat) || !matches(chat,owner.handoff) || !matches(chat,reply) ||
             (reply && reply.message.mes!==reply.text) || api.motion==='off')return cancel();
         if(owner.done)return;
         if(reply){
             if(!ctrl)return cancel();
             owner.done=true;
+            if(owner.plan && !owner.background){
+                const seconds=(performance.now()-owner.departed)/1000;
+                if(seconds>1 && seconds<90)expectedSeconds=.6*expectedSeconds+.4*seconds;
+            }
             owner.activity?.cancel();
             ctrl.finish({...api,events:reply.events});
             return;
         }
         // Losing the host job before a verified answer must not turn a walk
         // into an arrival. Ordinary reads and old records cannot resume it.
-        if(!phase && owner.handoff?.open)phase='Applying narration';
+        // A non-streaming host can drop its busy flag BEFORE MESSAGE_RECEIVED.
+        // Keep only an existing film for this short gap. Never delay a result.
+        if(!phase && !owner.handoff && ctrl && receipt && !owner.gap){
+            const held=owner;
+            owner.gap=setTimeout(()=>{
+                if(owner===held && !held.handoff && !held.reply){cancel();api.update?.();}
+            },1500);
+        }
+        if(phase || owner.handoff){clearTimeout(owner.gap);owner.gap=null;}
+        if(!phase && (owner.handoff?.open || owner.gap))phase='Applying narration';
         if(!phase)return cancel();
         const {voyage,interlude}=modules;
         if(!interlude || !voyage)return;
@@ -77,6 +93,10 @@ export function presentation(host, modules, sound) {
                 events:receipt?.events || [],sfx:sound.scope(),onDone};
             const plan=receipt && voyage.voyagePlan({...view,state:before},view.selection);
             owner.plan=plan;
+            if(plan){
+                owner.departed=performance.now();
+                plan.panSeconds=Math.min(55,Math.max(8,expectedSeconds-4));
+            }
             const el=host.ownerDocument.createElement('div');
             el.className='avs-passage';el.dataset.travel=String(!!plan);
             host.append(el);

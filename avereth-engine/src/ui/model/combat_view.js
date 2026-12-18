@@ -38,7 +38,9 @@ export function combatView(state,revision,content,{relativeTo='pc',menu=availabl
     const figures=[...ids].filter(seen).map(id=>{
         const c=enc?.combatants[id], cur=c?.current, pos=state.scene.positions[id];
         const member=state.party?.members?.[id]?.mode!=='left' && state.party?.members?.[id];
-        const role=id==='pc'?'pc':!c?(member?'companion':menu.targets.find(t=>t.id===id)?.hostile?'hostile':'spectator'):
+        const threat=state.scene.threats?.includes(id) || state.pending_combat?.some(p=>p.by===id) ||
+            (!enc && menu.targets.some(t=>t.id===id && t.hostile));
+        const role=id==='pc'?'pc':!c?(member?'companion':threat?'hostile':'spectator'):
             c.side==='hostile'?'hostile':enc.helpers?.[id]?'helper':member?'companion':c.side;
         const status=cur?.surrendered?'surrendered':cur?.defeated?'defeated':cur?.escaped?'escaped':
             cur?.peace?'agreed':enc?.helpers?.[id]?.stood_down?'withdrawn':c?'active':'present';
@@ -56,6 +58,13 @@ export function combatView(state,revision,content,{relativeTo='pc',menu=availabl
     return clone({revision,phase,encounter:enc?.id??null,scene:state.scene.at,round:enc?.round??null,
         current:seen(enc?.current)?enc?.current??null:null,order:(enc?.order||[]).filter(seen),
         origin,figures,party:knownParty(state,content),line:combatLine(state,label),menu});
+}
+
+// Position and eligibility belong to the simulation. Only the default drawing
+// omits spectators. The complete list remains available for direct targeting.
+export function combatCast(view,{list=false,selected,affected=[]}={}) {
+    if(list || !view.encounter)return view.figures;
+    return view.figures.filter(f=>f.role!=='spectator' || f.id===selected || affected.includes(f.id));
 }
 
 const refuse=reason=>({status:'refused',reason});

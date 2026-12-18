@@ -66,7 +66,7 @@ export function playCounter(el, api, scene) {
     }
     function update(phase) {
         if (closing || disposed) return;
-        const text = phase || 'Turn in progress';
+        const text = (api.gesture==='trail' && !scene ? 'Tracking · ' : '') + (phase || 'Turn in progress');
         if (label.textContent !== text) label.textContent = text;
     }
     update(api.phase);

@@ -71,7 +71,7 @@ function terrain(route,model){
         <g clip-path="url(#ap-area-${i})">${image(o.id,o.box)}</g>`).join('');
 }
 
-export function travelCamera(points,start=0,stopped=false,preview=false){
+export function travelCamera(points,start=0,stopped=false,preview=false,panSeconds=21){
     const lens=[0];
     for(let i=1;i<points.length;i++)lens.push(lens[i-1]+delta(points[i-1],points[i]));
     const length=lens.at(-1);
@@ -91,7 +91,7 @@ export function travelCamera(points,start=0,stopped=false,preview=false){
         // Slow the pan gracefully on long waits. The flag is never reached
         // by the clock. Only the existing voyage result can end the journey.
         const t=stopped?start:preview?mix(start,1,smooth(clamp((seconds-.4)/7))):
-            mix(start,1,.94*(1-Math.exp(-Math.max(0,seconds-.48)/31)));
+            mix(start,1,.94*(1-Math.exp(-3*Math.max(0,seconds-.48)/panSeconds)));
         const {pos,i}=at(t),next=at(t+.035).pos,prev=at(t-.035).pos;
         const angle=Math.atan2(next[1]-prev[1],next[0]-prev[0]);
         const scale=overview*Math.max(5.2,Math.min(18,2.4/overview))**zoom;
@@ -105,9 +105,9 @@ export function travelCamera(points,start=0,stopped=false,preview=false){
     };
 }
 
-export function followRoad(svg,route,model,started,{preview=false,still=false}={}){
+export function followRoad(svg,route,model,started,{preview=false,still=false,panSeconds}={}){
     const {points}=route;
-    const camera=travelCamera(points,route.start,route.stopped,preview);
+    const camera=travelCamera(points,route.start,route.stopped,preview,panSeconds);
     const path='M'+points.join(' ');
     const colors={pass:'#714563',forest:'#33673e',trail:'#6f5426',country:'#945c39',highway:'#985323'};
     const strokes=route.sections?.map(({path,type})=>`<path d="M${path.join(' ')}" vector-effect="non-scaling-stroke" stroke="${colors[type]}" stroke-width="2" stroke-dasharray="${type==='trail'?'1 6':'3 6'}"/>`).join('');

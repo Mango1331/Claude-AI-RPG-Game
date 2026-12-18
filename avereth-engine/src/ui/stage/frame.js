@@ -290,7 +290,7 @@ export function installStage({context,composer,enabled,projection,content,record
         if(origin!==pencil.chat || !state.encounter || pencil.id!==state.encounter.id || d.draft ||
             (d.busy && !api.planning))pencil={chat,id:state.encounter?.id};
         api.pencil=pencil;
-        api.gesture=motion==='full' && progress && acting!=='quiet' && !state.encounter &&
+        api.gesture=motion==='full' && acting!=='quiet' && !state.encounter &&
             !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? waits.gesture(chat) : '';
         if(root.dataset.acting!==acting)root.dataset.acting=acting;
         by('avs-again').disabled=d.busy || !!d.draft;

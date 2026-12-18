@@ -32,7 +32,7 @@ export function pocketModel(m,plan) {
     add(target,'destination');
     for(const job of jobs)if(pins.length<5)add(job.target,'quest');
     const key=sheet+(['realm','world'].includes(page.t)?'-geo':'');
-    const here=m.pin && m.pin!==at?'Forward '+db[m.pin].n:pins.find(p=>p.here)?.name || page.n;
+    const here=m.pin && m.pin!==at?'Outside '+db[m.pin].n:pins.find(p=>p.here)?.name || page.n;
     const quest=jobs.find(j=>db[j.target]);
     const task=quest && quest.type+' · '+db[quest.target].n;
     return {key,bounds,pins,here,task,goal:goal?.name,area:page.n,coarse:!!(m.coarse || db[at].loose),
@@ -104,7 +104,7 @@ export function pocket(){
                 ${face}
             </button><button type="button" class="ap-hide" aria-label="Hide minimap" title="Hide · restore in ⚙">×</button>`;
             el.lastElementChild.onclick=hide;
-            if(ride)last.stop=followRoad(el.querySelector('.ap-nav'),ride,model,departures.get(plan)??performance.now());
+            if(ride)last.stop=followRoad(el.querySelector('.ap-nav'),ride,model,departures.get(plan)??performance.now(),{panSeconds:plan?.panSeconds});
         }).catch(()=>{if(last?.el===el)clear();});
     }
     return {draw,clear};

@@ -39,7 +39,7 @@ const leanByType={
     scout:15,goblin:12,warband:7,brute:9,ogre:8,ghast:21,ghoul:17,lord:8,chief:4,
     shaman:-3,gravekeeper:7,bones:8,rogue:9,skeleton:4,warden:-3
 };
-const beastFloor={beetle:133,queen:133,slime:162,wisp:112};
+const beastFloor={crow:148,beetle:133,queen:133,slime:162,wisp:112};
 export function rest(type,weapon) {
     if(beastFloor[type])return {at:0,root:0,x:80,y:beastFloor[type],head:0,body:0};
     if(type==='traveller'&&!weapon)return posture(0,80,108,2,85,115,-12,[112,106]);

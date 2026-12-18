@@ -1,0 +1,1219 @@
+{
+ "meta": {
+  "engine": "4.3.0-c.6.6.311",
+  "engine_root": "/home/user/econ-lab/avereth-engine",
+  "combat": "provisional",
+  "seeds": 20,
+  "generated": "2026-12-18"
+ },
+ "trip_cost": {
+  "village": {
+   "inputs": 2,
+   "levels_of_progress": 0.38
+  },
+  "town": {
+   "inputs": 4,
+   "levels_of_progress": 0.63
+  },
+  "city": {
+   "inputs": 0,
+   "levels_of_progress": 0
+  },
+  "capital": {
+   "inputs": 12,
+   "levels_of_progress": 1.9
+  },
+  "regional_hub": {
+   "inputs": 24,
+   "levels_of_progress": 3.81
+  },
+  "auction_hub": {
+   "inputs": 12,
+   "levels_of_progress": 1.9
+  }
+ },
+ "purchases": [
+  {
+   "key": "V0_ist|trip:capital",
+   "n": 55,
+   "gain": {
+    "n": 55,
+    "p25": 0.123,
+    "median": 0.458,
+    "p75": 0.526
+   },
+   "local_alt": {
+    "n": 55,
+    "p25": 0,
+    "median": 0.367,
+    "p75": 0.46
+   },
+   "extra_gain": {
+    "n": 55,
+    "p25": -0.1525,
+    "median": 0.017,
+    "p75": 0.1665
+   },
+   "price": {
+    "n": 55,
+    "p25": 224,
+    "median": 480,
+    "p75": 480
+   }
+  },
+  {
+   "key": "V1_stufen|trip:capital",
+   "n": 115,
+   "gain": {
+    "n": 115,
+    "p25": 0.5385,
+    "median": 0.616,
+    "p75": 0.6855
+   },
+   "local_alt": {
+    "n": 115,
+    "p25": 0.019999999999999997,
+    "median": 0.237,
+    "p75": 0.244
+   },
+   "extra_gain": {
+    "n": 115,
+    "p25": 0.3585,
+    "median": 0.39999999999999997,
+    "p75": 0.5814999999999999
+   },
+   "price": {
+    "n": 115,
+    "p25": 224,
+    "median": 266,
+    "p75": 480
+   }
+  },
+  {
+   "key": "V2_regional|trip:regional_hub",
+   "n": 86,
+   "gain": {
+    "n": 86,
+    "p25": 0.886,
+    "median": 1.1720000000000002,
+    "p75": 1.46425
+   },
+   "local_alt": {
+    "n": 86,
+    "p25": 0.134,
+    "median": 0.247,
+    "p75": 0.40675
+   },
+   "extra_gain": {
+    "n": 86,
+    "p25": 0.646,
+    "median": 0.9969999999999999,
+    "p75": 1.148
+   },
+   "price": {
+    "n": 86,
+    "p25": 260,
+    "median": 324,
+    "p75": 633.5
+   }
+  },
+  {
+   "key": "V2_regional|trip:capital",
+   "n": 24,
+   "gain": {
+    "n": 24,
+    "p25": 0.48175,
+    "median": 0.685,
+    "p75": 0.8252499999999999
+   },
+   "local_alt": {
+    "n": 24,
+    "p25": 0,
+    "median": 0,
+    "p75": 0.4105
+   },
+   "extra_gain": {
+    "n": 24,
+    "p25": 0.34725,
+    "median": 0.7164999999999999,
+    "p75": 0.8252499999999999
+   },
+   "price": {
+    "n": 24,
+    "p25": 224,
+    "median": 257,
+    "p75": 257
+   }
+  },
+  {
+   "key": "V3_reisehaendler|trip:regional_hub",
+   "n": 83,
+   "gain": {
+    "n": 83,
+    "p25": 0.7965,
+    "median": 1.086,
+    "p75": 1.6535
+   },
+   "local_alt": {
+    "n": 83,
+    "p25": 0.177,
+    "median": 0.25,
+    "p75": 0.5640000000000001
+   },
+   "extra_gain": {
+    "n": 83,
+    "p25": 0.4485,
+    "median": 0.748,
+    "p75": 1.0675000000000001
+   },
+   "price": {
+    "n": 83,
+    "p25": 260,
+    "median": 277,
+    "p75": 726
+   }
+  },
+  {
+   "key": "V3_reisehaendler|trip:capital",
+   "n": 19,
+   "gain": {
+    "n": 19,
+    "p25": 0.4705,
+    "median": 0.497,
+    "p75": 0.751
+   },
+   "local_alt": {
+    "n": 19,
+    "p25": 0,
+    "median": 0,
+    "p75": 0.5185
+   },
+   "extra_gain": {
+    "n": 19,
+    "p25": 0.3525,
+    "median": 0.394,
+    "p75": 0.4855
+   },
+   "price": {
+    "n": 19,
+    "p25": 224,
+    "median": 224,
+    "p75": 274
+   }
+  },
+  {
+   "key": "V4_auftrag|trip:regional_hub",
+   "n": 98,
+   "gain": {
+    "n": 98,
+    "p25": 0.8485,
+    "median": 1.2625,
+    "p75": 2.02
+   },
+   "local_alt": {
+    "n": 98,
+    "p25": 0.179,
+    "median": 0.3795,
+    "p75": 0.73925
+   },
+   "extra_gain": {
+    "n": 98,
+    "p25": 0.67325,
+    "median": 0.9730000000000001,
+    "p75": 1.31925
+   },
+   "price": {
+    "n": 98,
+    "p25": 260,
+    "median": 324,
+    "p75": 666
+   }
+  },
+  {
+   "key": "V4_auftrag|trip:capital",
+   "n": 17,
+   "gain": {
+    "n": 17,
+    "p25": 0.346,
+    "median": 0.355,
+    "p75": 0.367
+   },
+   "local_alt": {
+    "n": 17,
+    "p25": 0,
+    "median": 0,
+    "p75": 0.178
+   },
+   "extra_gain": {
+    "n": 17,
+    "p25": 0.343,
+    "median": 0.346,
+    "p75": 0.355
+   },
+   "price": {
+    "n": 17,
+    "p25": 224,
+    "median": 224,
+    "p75": 224
+   }
+  },
+  {
+   "key": "V5_auktion|trip:regional_hub",
+   "n": 93,
+   "gain": {
+    "n": 93,
+    "p25": 0.886,
+    "median": 1.169,
+    "p75": 1.547
+   },
+   "local_alt": {
+    "n": 93,
+    "p25": 0.177,
+    "median": 0.247,
+    "p75": 0.535
+   },
+   "extra_gain": {
+    "n": 93,
+    "p25": 0.64,
+    "median": 0.938,
+    "p75": 1.15
+   },
+   "price": {
+    "n": 93,
+    "p25": 260,
+    "median": 302,
+    "p75": 666
+   }
+  },
+  {
+   "key": "V5_auktion|trip:capital",
+   "n": 18,
+   "gain": {
+    "n": 18,
+    "p25": 0.3465,
+    "median": 0.3555,
+    "p75": 0.72175
+   },
+   "local_alt": {
+    "n": 18,
+    "p25": 0,
+    "median": 0,
+    "p75": 0.43
+   },
+   "extra_gain": {
+    "n": 18,
+    "p25": 0.343,
+    "median": 0.347,
+    "p75": 0.35575
+   },
+   "price": {
+    "n": 18,
+    "p25": 224,
+    "median": 224,
+    "p75": 224
+   }
+  },
+  {
+   "key": "V5_auktion|auction",
+   "n": 89,
+   "gain": {
+    "n": 89,
+    "p25": 0.88,
+    "median": 1.584,
+    "p75": 2.434
+   },
+   "local_alt": {
+    "n": 0,
+    "p25": null,
+    "median": null,
+    "p75": null
+   },
+   "extra_gain": {
+    "n": 0,
+    "p25": null,
+    "median": null,
+    "p75": null
+   },
+   "price": {
+    "n": 89,
+    "p25": 128,
+    "median": 522,
+    "p75": 581
+   }
+  },
+  {
+   "key": "V6_alles|trip:regional_hub",
+   "n": 75,
+   "gain": {
+    "n": 75,
+    "p25": 0.788,
+    "median": 1.083,
+    "p75": 1.5625
+   },
+   "local_alt": {
+    "n": 75,
+    "p25": 0.177,
+    "median": 0.248,
+    "p75": 0.573
+   },
+   "extra_gain": {
+    "n": 75,
+    "p25": 0.4025,
+    "median": 0.758,
+    "p75": 1.083
+   },
+   "price": {
+    "n": 75,
+    "p25": 260,
+    "median": 277,
+    "p75": 601
+   }
+  },
+  {
+   "key": "V6_alles|trip:capital",
+   "n": 23,
+   "gain": {
+    "n": 23,
+    "p25": 0.35,
+    "median": 0.84,
+    "p75": 1.0795000000000001
+   },
+   "local_alt": {
+    "n": 23,
+    "p25": 0,
+    "median": 0.25,
+    "p75": 0.256
+   },
+   "extra_gain": {
+    "n": 23,
+    "p25": 0.345,
+    "median": 0.355,
+    "p75": 0.618
+   },
+   "price": {
+    "n": 23,
+    "p25": 224,
+    "median": 224,
+    "p75": 650
+   }
+  },
+  {
+   "key": "V6_alles|auction",
+   "n": 48,
+   "gain": {
+    "n": 48,
+    "p25": 1.5307499999999998,
+    "median": 2.3125,
+    "p75": 2.568
+   },
+   "local_alt": {
+    "n": 0,
+    "p25": null,
+    "median": null,
+    "p75": null
+   },
+   "extra_gain": {
+    "n": 0,
+    "p25": null,
+    "median": null,
+    "p75": null
+   },
+   "price": {
+    "n": 48,
+    "p25": 282,
+    "median": 382,
+    "p75": 547
+   }
+  },
+  {
+   "key": "V6_kalender|trip:regional_hub",
+   "n": 89,
+   "gain": {
+    "n": 89,
+    "p25": 0.836,
+    "median": 1.16,
+    "p75": 1.544
+   },
+   "local_alt": {
+    "n": 89,
+    "p25": 0.177,
+    "median": 0.246,
+    "p75": 0.506
+   },
+   "extra_gain": {
+    "n": 89,
+    "p25": 0.655,
+    "median": 0.9199999999999999,
+    "p75": 1.1340000000000001
+   },
+   "price": {
+    "n": 89,
+    "p25": 260,
+    "median": 277,
+    "p75": 726
+   }
+  },
+  {
+   "key": "V6_kalender|trip:capital",
+   "n": 18,
+   "gain": {
+    "n": 18,
+    "p25": 0.3465,
+    "median": 0.3555,
+    "p75": 0.72175
+   },
+   "local_alt": {
+    "n": 18,
+    "p25": 0,
+    "median": 0,
+    "p75": 0.43
+   },
+   "extra_gain": {
+    "n": 18,
+    "p25": 0.343,
+    "median": 0.347,
+    "p75": 0.35575
+   },
+   "price": {
+    "n": 18,
+    "p25": 224,
+    "median": 224,
+    "p75": 224
+   }
+  },
+  {
+   "key": "V6_kalender|auction",
+   "n": 2,
+   "gain": {
+    "n": 2,
+    "p25": 1.45925,
+    "median": 1.6815,
+    "p75": 1.90375
+   },
+   "local_alt": {
+    "n": 0,
+    "p25": null,
+    "median": null,
+    "p75": null
+   },
+   "extra_gain": {
+    "n": 0,
+    "p25": null,
+    "median": null,
+    "p75": null
+   },
+   "price": {
+    "n": 2,
+    "p25": 715,
+    "median": 715,
+    "p75": 715
+   }
+  }
+ ],
+ "comparison": [
+  {
+   "strategy": "zielsparer",
+   "variant": "V0_ist",
+   "leEndE": {
+    "n": 60,
+    "p25": 1.59525,
+    "median": 1.835,
+    "p75": 2.67875
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 13,
+    "p75": 17.5
+   },
+   "inE": {
+    "n": 60,
+    "p25": 77.75,
+    "median": 88,
+    "p75": 102
+   }
+  },
+  {
+   "strategy": "zielsparer",
+   "variant": "V1_stufen",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.931,
+    "median": 2.962,
+    "p75": 4.8934999999999995
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 19.75,
+    "median": 26,
+    "p75": 31.25
+   },
+   "inE": {
+    "n": 60,
+    "p25": 76.5,
+    "median": 95,
+    "p75": 112.5
+   }
+  },
+  {
+   "strategy": "zielsparer",
+   "variant": "V2_regional",
+   "leEndE": {
+    "n": 60,
+    "p25": 3.00425,
+    "median": 3.3465,
+    "p75": 4.573
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 28,
+    "median": 43,
+    "p75": 53.25
+   },
+   "inE": {
+    "n": 60,
+    "p25": 77.5,
+    "median": 98,
+    "p75": 109
+   }
+  },
+  {
+   "strategy": "zielsparer",
+   "variant": "V3_reisehaendler",
+   "leEndE": {
+    "n": 60,
+    "p25": 3.01525,
+    "median": 3.253,
+    "p75": 7.00975
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 24.75,
+    "median": 40.5,
+    "p75": 58
+   },
+   "inE": {
+    "n": 60,
+    "p25": 82.5,
+    "median": 101.5,
+    "p75": 113.25
+   }
+  },
+  {
+   "strategy": "zielsparer",
+   "variant": "V4_auftrag",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.973,
+    "median": 3.237,
+    "p75": 5.30775
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 33,
+    "median": 44.5,
+    "p75": 58.25
+   },
+   "inE": {
+    "n": 60,
+    "p25": 78.75,
+    "median": 101,
+    "p75": 113
+   }
+  },
+  {
+   "strategy": "zielsparer",
+   "variant": "V5_auktion",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.973,
+    "median": 3.237,
+    "p75": 4.573
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 29,
+    "median": 41.5,
+    "p75": 58.5
+   },
+   "inE": {
+    "n": 60,
+    "p25": 78,
+    "median": 99.5,
+    "p75": 109.75
+   }
+  },
+  {
+   "strategy": "zielsparer",
+   "variant": "V6_alles",
+   "leEndE": {
+    "n": 60,
+    "p25": 3.03675,
+    "median": 4.325,
+    "p75": 5.3870000000000005
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 18.75,
+    "median": 36,
+    "p75": 53.25
+   },
+   "inE": {
+    "n": 60,
+    "p25": 78.75,
+    "median": 97.5,
+    "p75": 108.75
+   }
+  },
+  {
+   "strategy": "zielsparer",
+   "variant": "V6_kalender",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.973,
+    "median": 3.237,
+    "p75": 5.09975
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 28.75,
+    "median": 40,
+    "p75": 54.75
+   },
+   "inE": {
+    "n": 60,
+    "p25": 86.5,
+    "median": 103,
+    "p75": 113
+   }
+  },
+  {
+   "strategy": "sofortkaeufer",
+   "variant": "V0_ist",
+   "leEndE": {
+    "n": 60,
+    "p25": 1.4889999999999999,
+    "median": 1.8170000000000002,
+    "p75": 2.548
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 71.5,
+    "median": 84,
+    "p75": 96.25
+   }
+  },
+  {
+   "strategy": "sofortkaeufer",
+   "variant": "V1_stufen",
+   "leEndE": {
+    "n": 60,
+    "p25": 1.9284999999999999,
+    "median": 2.29,
+    "p75": 4.558
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69,
+    "median": 84,
+    "p75": 98
+   }
+  },
+  {
+   "strategy": "sofortkaeufer",
+   "variant": "V2_regional",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.072,
+    "median": 2.1845,
+    "p75": 4.558
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69.75,
+    "median": 84,
+    "p75": 98
+   }
+  },
+  {
+   "strategy": "sofortkaeufer",
+   "variant": "V3_reisehaendler",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.307,
+    "median": 3.1555,
+    "p75": 7.62
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69.75,
+    "median": 84,
+    "p75": 98
+   }
+  },
+  {
+   "strategy": "sofortkaeufer",
+   "variant": "V4_auftrag",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.072,
+    "median": 2.1845,
+    "p75": 4.502000000000001
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69,
+    "median": 84,
+    "p75": 98
+   }
+  },
+  {
+   "strategy": "sofortkaeufer",
+   "variant": "V5_auktion",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.072,
+    "median": 2.1845,
+    "p75": 4.558
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69,
+    "median": 84,
+    "p75": 98
+   }
+  },
+  {
+   "strategy": "sofortkaeufer",
+   "variant": "V6_alles",
+   "leEndE": {
+    "n": 60,
+    "p25": 3.49375,
+    "median": 3.844,
+    "p75": 6.1985
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69.75,
+    "median": 84,
+    "p75": 97.25
+   }
+  },
+  {
+   "strategy": "sofortkaeufer",
+   "variant": "V6_kalender",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.072,
+    "median": 2.1845,
+    "p75": 4.558
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 71.5,
+    "median": 84.5,
+    "p75": 98.25
+   }
+  },
+  {
+   "strategy": "auftraggeber",
+   "variant": "V0_ist",
+   "leEndE": {
+    "n": 60,
+    "p25": 1.441,
+    "median": 1.8170000000000002,
+    "p75": 2.50075
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 71.5,
+    "median": 84,
+    "p75": 96.25
+   }
+  },
+  {
+   "strategy": "auftraggeber",
+   "variant": "V1_stufen",
+   "leEndE": {
+    "n": 60,
+    "p25": 1.967,
+    "median": 2.2965,
+    "p75": 4.558
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69,
+    "median": 84,
+    "p75": 98
+   }
+  },
+  {
+   "strategy": "auftraggeber",
+   "variant": "V2_regional",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.00175,
+    "median": 2.1845,
+    "p75": 4.558
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69.75,
+    "median": 84,
+    "p75": 98
+   }
+  },
+  {
+   "strategy": "auftraggeber",
+   "variant": "V3_reisehaendler",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.307,
+    "median": 3.1555,
+    "p75": 7.62
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69.75,
+    "median": 84,
+    "p75": 98
+   }
+  },
+  {
+   "strategy": "auftraggeber",
+   "variant": "V4_auftrag",
+   "leEndE": {
+    "n": 60,
+    "p25": 3.52675,
+    "median": 4.205,
+    "p75": 6.4805
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 70,
+    "median": 86,
+    "p75": 101.75
+   }
+  },
+  {
+   "strategy": "auftraggeber",
+   "variant": "V5_auktion",
+   "leEndE": {
+    "n": 60,
+    "p25": 1.96175,
+    "median": 2.1845,
+    "p75": 4.558
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69,
+    "median": 84,
+    "p75": 98
+   }
+  },
+  {
+   "strategy": "auftraggeber",
+   "variant": "V6_alles",
+   "leEndE": {
+    "n": 60,
+    "p25": 3.5215,
+    "median": 4.157500000000001,
+    "p75": 6.337
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69,
+    "median": 86,
+    "p75": 100
+   }
+  },
+  {
+   "strategy": "auftraggeber",
+   "variant": "V6_kalender",
+   "leEndE": {
+    "n": 60,
+    "p25": 0.9465,
+    "median": 1.593,
+    "p75": 2.2555
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 70.75,
+    "median": 90.5,
+    "p75": 103
+   }
+  },
+  {
+   "strategy": "auktionsjaeger",
+   "variant": "V0_ist",
+   "leEndE": {
+    "n": 60,
+    "p25": 1.441,
+    "median": 1.8170000000000002,
+    "p75": 2.50075
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 71.5,
+    "median": 84,
+    "p75": 96.25
+   }
+  },
+  {
+   "strategy": "auktionsjaeger",
+   "variant": "V1_stufen",
+   "leEndE": {
+    "n": 60,
+    "p25": 1.967,
+    "median": 2.2965,
+    "p75": 4.558
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69,
+    "median": 84,
+    "p75": 98
+   }
+  },
+  {
+   "strategy": "auktionsjaeger",
+   "variant": "V2_regional",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.00175,
+    "median": 2.1845,
+    "p75": 4.558
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69.75,
+    "median": 84,
+    "p75": 98
+   }
+  },
+  {
+   "strategy": "auktionsjaeger",
+   "variant": "V3_reisehaendler",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.307,
+    "median": 3.1555,
+    "p75": 7.62
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69.75,
+    "median": 84,
+    "p75": 98
+   }
+  },
+  {
+   "strategy": "auktionsjaeger",
+   "variant": "V4_auftrag",
+   "leEndE": {
+    "n": 60,
+    "p25": 1.96175,
+    "median": 2.1845,
+    "p75": 4.502000000000001
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "inE": {
+    "n": 60,
+    "p25": 69,
+    "median": 84,
+    "p75": 98
+   }
+  },
+  {
+   "strategy": "auktionsjaeger",
+   "variant": "V5_auktion",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.34,
+    "median": 3.4690000000000003,
+    "p75": 4.7655
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 21.5,
+    "median": 32,
+    "p75": 44.25
+   },
+   "inE": {
+    "n": 60,
+    "p25": 78.25,
+    "median": 90,
+    "p75": 107.25
+   }
+  },
+  {
+   "strategy": "auktionsjaeger",
+   "variant": "V6_alles",
+   "leEndE": {
+    "n": 60,
+    "p25": 2.10775,
+    "median": 3.41,
+    "p75": 4.77575
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 16,
+    "median": 30.5,
+    "p75": 41
+   },
+   "inE": {
+    "n": 60,
+    "p25": 80.5,
+    "median": 96.5,
+    "p75": 113
+   }
+  },
+  {
+   "strategy": "auktionsjaeger",
+   "variant": "V6_kalender",
+   "leEndE": {
+    "n": 60,
+    "p25": 1.87375,
+    "median": 2.175,
+    "p75": 3.4072500000000003
+   },
+   "tripInputs": {
+    "n": 60,
+    "p25": 11.75,
+    "median": 16,
+    "p75": 24.25
+   },
+   "inE": {
+    "n": 60,
+    "p25": 71,
+    "median": 95,
+    "p75": 110.25
+   }
+  }
+ ]
+}

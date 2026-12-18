@@ -1,0 +1,487 @@
+{
+  "schema": "avereth-econ-market-v1",
+  "note": "Sortimentsvarianten für die Simulation. Preise rechnet immer das Produkt (priceOf); Varianten bestimmen nur, WAS WO WANN angeboten wird, plus Laborfaktoren (Effektaufschlag, Auftragsaufschlag, Regionalfaktor), die im Produkt neutral sind. V0 bildet den Ist-Stand .311 nach.",
+  "world": {
+    "_note": "Abstrakte Reisekosten von einer Gildenstadt aus, in Reisetagen (Atlas: 7 Reiche, 42 Städte, 8 Hauptstädte, 65 Dörfer).",
+    "days": {
+      "village": 0.3,
+      "town": 0.5,
+      "city": 0,
+      "capital": 1.5,
+      "regional_hub": 3,
+      "auction_hub": 1.5
+    }
+  },
+  "class_bases": {
+    "warrior": {
+      "weapon": [
+        "martial_weapon"
+      ],
+      "armor": [
+        "heavy_armor"
+      ],
+      "offhand": [
+        "shield"
+      ]
+    },
+    "mage": {
+      "weapon": [
+        "arcane_focus"
+      ],
+      "armor": [
+        "light_armor"
+      ]
+    },
+    "rogue": {
+      "weapon": [
+        "martial_weapon"
+      ],
+      "armor": [
+        "light_armor"
+      ]
+    }
+  },
+  "regions": {
+    "_note": "Abgeleitet aus Atlasdiensten je Reich (forge/market/jewel/dome/flask/hunt/tree/tent). Spezialität = an der Regionalbörse außergewöhnliche Qualität und Effektwahl für diese Grundarten.",
+    "valedorn_crown": {
+      "bases": [
+        "martial_weapon",
+        "heavy_armor",
+        "shield"
+      ],
+      "effects": [
+        "rampart_v1",
+        "bridge_v1",
+        "breath_v1"
+      ],
+      "why": "10 Schmieden, 10 Märkte, 3 Arenen"
+    },
+    "caelreth": {
+      "bases": [
+        "arcane_focus"
+      ],
+      "effects": [
+        "deepglass_v1",
+        "scholar_v1",
+        "ember_v1",
+        "last_light_v1"
+      ],
+      "why": "6 Juweliere inkl. Skill-Stone-Börse, 7 Ratskuppeln"
+    },
+    "duskreach": {
+      "bases": [
+        "shield",
+        "heavy_armor"
+      ],
+      "effects": [
+        "stillwater_v1",
+        "anchor_v1",
+        "backlight_v1"
+      ],
+      "why": "7 Schmieden, 6 Arkanläden, Grenzfesten"
+    },
+    "ashen_scale_dominion": {
+      "bases": [
+        "heavy_armor",
+        "light_armor"
+      ],
+      "effects": [
+        "breach_v1",
+        "ferryman_v1",
+        "anchor_v1"
+      ],
+      "why": "8 Alchemisten, 6 Heiler, Schuppenkultur (stone/vent/oath)"
+    },
+    "verdant_fang_court": {
+      "bases": [
+        "light_armor",
+        "martial_weapon"
+      ],
+      "effects": [
+        "ambush_v1",
+        "breath_v1",
+        "ferryman_v1"
+      ],
+      "why": "4 Wildläden, Baumhallen (tree/pod/root)"
+    }
+  },
+  "class_region": {
+    "warrior": "valedorn_crown",
+    "mage": "caelreth",
+    "rogue": "verdant_fang_court"
+  },
+  "variants": {
+    "V0_ist": {
+      "label": "Ist .311: Spezialisten je eine Grundart, F fein/überragend/außergewöhnlich täglich; Meister-Städte ein E-fein; keine leichten Rüstungen und Schilde im Spezialistenlager",
+      "tiers": {
+        "city": [
+          {
+            "bases": [
+              "martial_weapon",
+              "heavy_armor",
+              "arcane_focus"
+            ],
+            "qualities": [
+              "fine",
+              "superior",
+              "exceptional"
+            ],
+            "ranks": [
+              "F"
+            ],
+            "stock": "daily"
+          },
+          {
+            "bases": [
+              "martial_weapon",
+              "heavy_armor",
+              "arcane_focus"
+            ],
+            "qualities": [
+              "fine"
+            ],
+            "ranks": [
+              "E"
+            ],
+            "stock": 1,
+            "only_master": true
+          }
+        ],
+        "capital": [
+          {
+            "bases": [
+              "martial_weapon",
+              "heavy_armor",
+              "arcane_focus"
+            ],
+            "qualities": [
+              "fine",
+              "superior",
+              "exceptional"
+            ],
+            "ranks": [
+              "F"
+            ],
+            "stock": "daily"
+          },
+          {
+            "bases": [
+              "martial_weapon",
+              "heavy_armor",
+              "arcane_focus"
+            ],
+            "qualities": [
+              "fine"
+            ],
+            "ranks": [
+              "E"
+            ],
+            "stock": 1
+          }
+        ]
+      },
+      "effects_on_stock": "product_chance",
+      "effect_surcharge": "none",
+      "rank_gate": "none",
+      "_rank_gate": "Ist: kein Rangschloss, der E-Meisterstuck ist auch F-Charakteren zuganglich"
+    },
+    "V1_stufen": {
+      "label": "Stufensortiment: Dorf Grundbedarf, Kleinstadt bis fein, Stadt bis überragend und E-gewöhnlich/fein, Hauptstadt alles bis außergewöhnlich und E-überragend; alle Grundarten",
+      "tiers": {
+        "village": [
+          {
+            "bases": "all",
+            "qualities": [
+              "crude",
+              "common"
+            ],
+            "ranks": [
+              "F"
+            ],
+            "stock": "ample"
+          }
+        ],
+        "town": [
+          {
+            "bases": "all",
+            "qualities": [
+              "common",
+              "fine"
+            ],
+            "ranks": [
+              "F"
+            ],
+            "stock": "ample"
+          }
+        ],
+        "city": [
+          {
+            "bases": "all",
+            "qualities": [
+              "fine",
+              "superior"
+            ],
+            "ranks": [
+              "F"
+            ],
+            "stock": "weekly"
+          },
+          {
+            "bases": "all",
+            "qualities": [
+              "common",
+              "fine"
+            ],
+            "ranks": [
+              "E"
+            ],
+            "stock": "weekly",
+            "min_pc_rank": "E"
+          }
+        ],
+        "capital": [
+          {
+            "bases": "all",
+            "qualities": [
+              "fine",
+              "superior",
+              "exceptional"
+            ],
+            "ranks": [
+              "F"
+            ],
+            "stock": "weekly"
+          },
+          {
+            "bases": "all",
+            "qualities": [
+              "fine",
+              "superior"
+            ],
+            "ranks": [
+              "E"
+            ],
+            "stock": "weekly"
+          }
+        ]
+      },
+      "effects_on_stock": "product_chance",
+      "effect_surcharge": "none",
+      "rank_gate": "pc",
+      "_rank_gate": "Variante: nur Ware bis zum eigenen Rang (Gildenrang als Zugang); pc+1 als Alternative"
+    },
+    "V2_regional": {
+      "extends": "V1_stufen",
+      "label": "V1 plus Regionalbörsen: außergewöhnliche Stücke und E-außergewöhnlich nur an der Börse der Spezialregion, dort Regionalfaktor 0,9; Effekt aus dem Regionalpool wählbar",
+      "remove_exceptional_outside_region": true,
+      "regional_hub": [
+        {
+          "bases": "region",
+          "qualities": [
+            "superior",
+            "exceptional"
+          ],
+          "ranks": [
+            "F",
+            "E"
+          ],
+          "stock": "weekly",
+          "effect_pick": "region",
+          "price_factor": 0.9
+        }
+      ],
+      "effects_on_stock": "product_chance",
+      "effect_surcharge": "model"
+    },
+    "V3_reisehaendler": {
+      "extends": "V2_regional",
+      "label": "V2 plus Reisehändler mit festem Fahrplan im Tempotakt (alle 3 Spieltage 1 Tag in der Gildenstadt): 4 Effektstücke beliebiger Grundart, Rang des PC und eins darüber",
+      "travelling": {
+        "period_days": 3,
+        "stay_days": 1,
+        "lots": 4,
+        "qualities": [
+          "superior",
+          "exceptional"
+        ],
+        "ranks": "pc_and_next",
+        "effects": "always",
+        "price_factor": 1.1
+      },
+      "effect_surcharge": "model"
+    },
+    "V4_auftrag": {
+      "extends": "V2_regional",
+      "label": "V2 plus Auftragsarbeit in Städten im Tempotakt (Lieferung nach 0,5-2 Spieltagen): Grundart, Qualität bis außergewöhnlich und ein Effekt des Grundartpools frei wählbar; Aufpreis, Anzahlung, Materialanrechnung",
+      "commission": {
+        "tiers": [
+          "city",
+          "capital"
+        ],
+        "max_quality": "exceptional",
+        "premium": [
+          0.15,
+          0.25,
+          0.35
+        ],
+        "deposit": 0.5,
+        "days": [
+          0.5,
+          1,
+          2
+        ],
+        "material_credit_max": 0.3,
+        "effect_pick": "base_pool",
+        "rank": "pc"
+      },
+      "effect_surcharge": "model"
+    },
+    "V5_auktion": {
+      "extends": "V2_regional",
+      "label": "V2 plus Auktion am Markttag im Tempotakt (alle 2 Spieltage in einer Hauptstadt): Katalog vorab, 4 Lose (Effektstücke außergewöhnlich, benannte Stücke mit zwei Effekten, Skill-Steine), Mindestgebot 70 % Richtwert, NPC-Bieter mit festen Obergrenzen",
+      "auction": {
+        "period_days": 2,
+        "lots": 4,
+        "reserve": 0.7,
+        "bidders": [
+          2,
+          4,
+          6
+        ],
+        "ceiling_sigma": 0.2,
+        "ceiling_mu": -0.05,
+        "increment": 0.05,
+        "mix": {
+          "effect_gear": 0.5,
+          "named_gear": 0.25,
+          "stone": 0.25
+        },
+        "named_bonus_effects": 2
+      },
+      "effect_surcharge": "model"
+    },
+    "V6_alles": {
+      "extends": "V2_regional",
+      "label": "V2 plus Reisehändler, Auftrag und Auktion, alle im Tempotakt",
+      "travelling": {
+        "period_days": 3,
+        "stay_days": 1,
+        "lots": 4,
+        "qualities": [
+          "superior",
+          "exceptional"
+        ],
+        "ranks": "pc_and_next",
+        "effects": "always",
+        "price_factor": 1.1
+      },
+      "commission": {
+        "tiers": [
+          "city",
+          "capital"
+        ],
+        "max_quality": "exceptional",
+        "premium": [
+          0.15,
+          0.25,
+          0.35
+        ],
+        "deposit": 0.5,
+        "days": [
+          0.5,
+          1,
+          2
+        ],
+        "material_credit_max": 0.3,
+        "effect_pick": "base_pool",
+        "rank": "pc"
+      },
+      "auction": {
+        "period_days": 2,
+        "lots": 4,
+        "reserve": 0.7,
+        "bidders": [
+          2,
+          4,
+          6
+        ],
+        "ceiling_sigma": 0.2,
+        "ceiling_mu": -0.05,
+        "increment": 0.05,
+        "mix": {
+          "effect_gear": 0.5,
+          "named_gear": 0.25,
+          "stone": 0.25
+        },
+        "named_bonus_effects": 2
+      },
+      "effect_surcharge": "model"
+    },
+    "V6_kalender": {
+      "extends": "V2_regional",
+      "label": "wie V6, aber im Kalendertakt der Diskussionsvorlage: Reisehändler alle 14 Tage, Auftrag 3-8 Tage, Wochenauktion",
+      "travelling": {
+        "period_days": 14,
+        "stay_days": 2,
+        "lots": 4,
+        "qualities": [
+          "superior",
+          "exceptional"
+        ],
+        "ranks": "pc_and_next",
+        "effects": "always",
+        "price_factor": 1.1
+      },
+      "commission": {
+        "tiers": [
+          "city",
+          "capital"
+        ],
+        "max_quality": "exceptional",
+        "premium": [
+          0.15,
+          0.25,
+          0.35
+        ],
+        "deposit": 0.5,
+        "days": [
+          3,
+          5,
+          8
+        ],
+        "material_credit_max": 0.3,
+        "effect_pick": "base_pool",
+        "rank": "pc"
+      },
+      "auction": {
+        "period_days": 7,
+        "lots": 4,
+        "reserve": 0.7,
+        "bidders": [
+          2,
+          4,
+          6
+        ],
+        "ceiling_sigma": 0.2,
+        "ceiling_mu": -0.05,
+        "increment": 0.05,
+        "mix": {
+          "effect_gear": 0.5,
+          "named_gear": 0.25,
+          "stone": 0.25
+        },
+        "named_bonus_effects": 2
+      },
+      "effect_surcharge": "model"
+    }
+  },
+  "pace_note": "Ein Rang dauert im Ist-Tempo etwa 100 Eingaben ≈ 2-3 Spieltage (21,5 Spielminuten je Eingabe). Kalendermechaniken werden deshalb in zwei Takten verglichen: Tempotakt (an das Fortschrittstempo gekoppelt) und Kalendertakt (Woche/14 Tage).",
+  "waiting": {
+    "rest_inputs_per_day": 1.5,
+    "max_wait_days": {
+      "commission": 2,
+      "auction": 3
+    },
+    "_note": "Warten ist Rast: kostet wenige Eingaben und gegebenenfalls Herberge, keinen Zwangsverbrauch"
+  }
+}

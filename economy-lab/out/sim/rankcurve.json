@@ -1,0 +1,270 @@
+{
+ "meta": {
+  "engine": "4.3.0-c.6.6.311",
+  "engine_root": "/home/user/econ-lab/avereth-engine",
+  "combat": "provisional",
+  "seeds": 20,
+  "generated": "2026-12-18"
+ },
+ "rows": [
+  {
+   "rank": "F",
+   "levels": [
+    1,
+    14
+   ],
+   "xp_need": 10500,
+   "quest_xp_standard_mid": 1200,
+   "defeat_xp_mid": 480,
+   "pay_band_mid": [
+    200,
+    350
+   ],
+   "pay_band_beyond_table": false,
+   "inputs_in_rank": 109,
+   "income_in_rank": 1066,
+   "weapon_common": 80,
+   "weapon_exceptional": 480,
+   "weapon_exc_points": 22,
+   "armor_exceptional": 104,
+   "guide_factor": 1,
+   "loot_factor": 1,
+   "manual": 80,
+   "stone": 400
+  },
+  {
+   "rank": "E",
+   "levels": [
+    15,
+    29
+   ],
+   "xp_need": 33000,
+   "quest_xp_standard_mid": 3300,
+   "defeat_xp_mid": 1320,
+   "pay_band_mid": [
+    500,
+    650
+   ],
+   "pay_band_beyond_table": false,
+   "inputs_in_rank": 98.5,
+   "income_in_rank": 2477,
+   "weapon_common": 200,
+   "weapon_exceptional": 1200,
+   "weapon_exc_points": 31,
+   "armor_exceptional": 294,
+   "guide_factor": 1.75,
+   "loot_factor": 3,
+   "manual": 240,
+   "stone": 800,
+   "ratio": {
+    "xp_need": 3.14,
+    "quest_xp_standard_mid": 2.75,
+    "income_in_rank": 2.32,
+    "weapon_common": 2.5,
+    "weapon_exceptional": 2.5,
+    "weapon_exc_points": 1.41,
+    "armor_exceptional": 2.83,
+    "loot_factor": 3,
+    "guide_factor": 1.75,
+    "manual": 3,
+    "stone": 2,
+    "pay_mid": 2.09
+   }
+  },
+  {
+   "rank": "D",
+   "levels": [
+    30,
+    44
+   ],
+   "xp_need": 55500,
+   "quest_xp_standard_mid": 5550,
+   "defeat_xp_mid": 2220,
+   "pay_band_mid": [
+    600,
+    800
+   ],
+   "pay_band_beyond_table": true,
+   "inputs_in_rank": 100.5,
+   "income_in_rank": 3383,
+   "weapon_common": 300,
+   "weapon_exceptional": 580,
+   "weapon_exc_points": 29,
+   "armor_exceptional": 620,
+   "guide_factor": 2.5,
+   "loot_factor": 9,
+   "manual": null,
+   "stone": null,
+   "ratio": {
+    "xp_need": 1.68,
+    "quest_xp_standard_mid": 1.68,
+    "income_in_rank": 1.37,
+    "weapon_common": 1.5,
+    "weapon_exceptional": 0.48,
+    "weapon_exc_points": 0.94,
+    "armor_exceptional": 2.11,
+    "loot_factor": 3,
+    "guide_factor": 1.43,
+    "manual": null,
+    "stone": null,
+    "pay_mid": 1.22
+   }
+  },
+  {
+   "rank": "C",
+   "levels": [
+    45,
+    59
+   ],
+   "xp_need": 78000,
+   "quest_xp_standard_mid": 7800,
+   "defeat_xp_mid": 3120,
+   "pay_band_mid": [
+    600,
+    800
+   ],
+   "pay_band_beyond_table": true,
+   "inputs_in_rank": 80,
+   "income_in_rank": 4242.5,
+   "weapon_common": 520,
+   "weapon_exceptional": 962,
+   "weapon_exc_points": 37,
+   "armor_exceptional": 1014,
+   "guide_factor": 3.25,
+   "loot_factor": 27,
+   "manual": null,
+   "stone": null,
+   "ratio": {
+    "xp_need": 1.41,
+    "quest_xp_standard_mid": 1.41,
+    "income_in_rank": 1.25,
+    "weapon_common": 1.73,
+    "weapon_exceptional": 1.66,
+    "weapon_exc_points": 1.28,
+    "armor_exceptional": 1.64,
+    "loot_factor": 3,
+    "guide_factor": 1.3,
+    "manual": null,
+    "stone": null,
+    "pay_mid": 1
+   }
+  },
+  {
+   "rank": "B",
+   "levels": [
+    60,
+    74
+   ],
+   "xp_need": 100500,
+   "quest_xp_standard_mid": 10050,
+   "defeat_xp_mid": 4020,
+   "pay_band_mid": [
+    600,
+    800
+   ],
+   "pay_band_beyond_table": true,
+   "inputs_in_rank": 71.5,
+   "income_in_rank": 6506,
+   "weapon_common": 768,
+   "weapon_exceptional": 1472,
+   "weapon_exc_points": 46,
+   "armor_exceptional": 1568,
+   "guide_factor": 4,
+   "loot_factor": 81,
+   "manual": null,
+   "stone": null,
+   "ratio": {
+    "xp_need": 1.29,
+    "quest_xp_standard_mid": 1.29,
+    "income_in_rank": 1.53,
+    "weapon_common": 1.48,
+    "weapon_exceptional": 1.53,
+    "weapon_exc_points": 1.24,
+    "armor_exceptional": 1.55,
+    "loot_factor": 3,
+    "guide_factor": 1.23,
+    "manual": null,
+    "stone": null,
+    "pay_mid": 1
+   }
+  },
+  {
+   "rank": "A",
+   "levels": [
+    75,
+    89
+   ],
+   "xp_need": 123000,
+   "quest_xp_standard_mid": 12300,
+   "defeat_xp_mid": 4920,
+   "pay_band_mid": [
+    600,
+    800
+   ],
+   "pay_band_beyond_table": true,
+   "inputs_in_rank": 83.5,
+   "income_in_rank": 13844,
+   "weapon_common": 1102,
+   "weapon_exceptional": 2090,
+   "weapon_exc_points": 55,
+   "armor_exceptional": 2242,
+   "guide_factor": 4.75,
+   "loot_factor": 243,
+   "manual": null,
+   "stone": null,
+   "ratio": {
+    "xp_need": 1.22,
+    "quest_xp_standard_mid": 1.22,
+    "income_in_rank": 2.13,
+    "weapon_common": 1.43,
+    "weapon_exceptional": 1.42,
+    "weapon_exc_points": 1.2,
+    "armor_exceptional": 1.43,
+    "loot_factor": 3,
+    "guide_factor": 1.19,
+    "manual": null,
+    "stone": null,
+    "pay_mid": 1
+   }
+  },
+  {
+   "rank": "S",
+   "levels": [
+    90,
+    110
+   ],
+   "xp_need": 210000,
+   "quest_xp_standard_mid": 15000,
+   "defeat_xp_mid": 6000,
+   "pay_band_mid": [
+    600,
+    800
+   ],
+   "pay_band_beyond_table": true,
+   "inputs_in_rank": null,
+   "income_in_rank": 41979.5,
+   "weapon_common": 1496,
+   "weapon_exceptional": 2772,
+   "weapon_exc_points": 63,
+   "armor_exceptional": 2948,
+   "guide_factor": 5.5,
+   "loot_factor": 729,
+   "manual": null,
+   "stone": null,
+   "ratio": {
+    "xp_need": 1.71,
+    "quest_xp_standard_mid": 1.22,
+    "income_in_rank": 3.03,
+    "weapon_common": 1.36,
+    "weapon_exceptional": 1.33,
+    "weapon_exc_points": 1.15,
+    "armor_exceptional": 1.31,
+    "loot_factor": 3,
+    "guide_factor": 1.16,
+    "manual": null,
+    "stone": null,
+    "pay_mid": 1
+   }
+  }
+ ]
+}

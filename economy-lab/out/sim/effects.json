@@ -1,0 +1,1653 @@
+{
+ "meta": {
+  "engine": "4.3.0-c.6.6.311",
+  "engine_root": "/home/user/econ-lab/avereth-engine",
+  "combat": "provisional",
+  "seeds": 20,
+  "generated": "2026-12-18"
+ },
+ "rows": [
+  {
+   "effect": "bridge_v1",
+   "name": "Bridge Guard",
+   "base": "heavy_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": "foe_engaged",
+   "le": 0.431,
+   "gold_per_le": 46,
+   "base_price": 88,
+   "equal_value_premium": 20,
+   "equal_value_factor": 0.223,
+   "premium_share_of_rank_income": 0.044,
+   "flat": {
+    "0": 0,
+    "0.15": 13,
+    "0.3": 26
+   }
+  },
+  {
+   "effect": "bridge_v1",
+   "name": "Bridge Guard",
+   "base": "heavy_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": "foe_engaged",
+   "le": 0.369,
+   "gold_per_le": 90,
+   "base_price": 266,
+   "equal_value_premium": 33,
+   "equal_value_factor": 0.125,
+   "premium_share_of_rank_income": 0.02,
+   "flat": {
+    "0": 0,
+    "0.15": 40,
+    "0.3": 80
+   }
+  },
+  {
+   "effect": "bridge_v1",
+   "name": "Bridge Guard",
+   "base": "light_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": "foe_engaged",
+   "le": 0.368,
+   "gold_per_le": 54,
+   "base_price": 72,
+   "equal_value_premium": 20,
+   "equal_value_factor": 0.275,
+   "premium_share_of_rank_income": 0.044,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "bridge_v1",
+   "name": "Bridge Guard",
+   "base": "light_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": "foe_engaged",
+   "le": 0.314,
+   "gold_per_le": 127,
+   "base_price": 224,
+   "equal_value_premium": 40,
+   "equal_value_factor": 0.177,
+   "premium_share_of_rank_income": 0.023,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "bridge_v1",
+   "name": "Bridge Guard",
+   "base": "shield",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": "foe_engaged",
+   "le": 0.514,
+   "gold_per_le": 35,
+   "base_price": 72,
+   "equal_value_premium": 18,
+   "equal_value_factor": 0.248,
+   "premium_share_of_rank_income": 0.04,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "bridge_v1",
+   "name": "Bridge Guard",
+   "base": "shield",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": "foe_engaged",
+   "le": 0.384,
+   "gold_per_le": 85,
+   "base_price": 224,
+   "equal_value_premium": 33,
+   "equal_value_factor": 0.145,
+   "premium_share_of_rank_income": 0.019,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "last_light_v1",
+   "name": "Last Light",
+   "base": "arcane_focus",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": "hp_at_most_pct",
+   "le": 0.043,
+   "gold_per_le": 345,
+   "base_price": 260,
+   "equal_value_premium": 15,
+   "equal_value_factor": 0.057,
+   "premium_share_of_rank_income": 0.033,
+   "flat": {
+    "0": 0,
+    "0.15": 39,
+    "0.3": 78
+   }
+  },
+  {
+   "effect": "last_light_v1",
+   "name": "Last Light",
+   "base": "arcane_focus",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": "hp_at_most_pct",
+   "le": 0.042,
+   "gold_per_le": 708,
+   "base_price": 650,
+   "equal_value_premium": 30,
+   "equal_value_factor": 0.046,
+   "premium_share_of_rank_income": 0.018,
+   "flat": {
+    "0": 0,
+    "0.15": 98,
+    "0.3": 195
+   }
+  },
+  {
+   "effect": "last_light_v1",
+   "name": "Last Light",
+   "base": "heavy_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": "hp_at_most_pct",
+   "le": 0,
+   "gold_per_le": 46,
+   "base_price": 88,
+   "equal_value_premium": 0,
+   "equal_value_factor": 0,
+   "premium_share_of_rank_income": 0,
+   "flat": {
+    "0": 0,
+    "0.15": 13,
+    "0.3": 26
+   }
+  },
+  {
+   "effect": "last_light_v1",
+   "name": "Last Light",
+   "base": "heavy_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": "hp_at_most_pct",
+   "le": 0,
+   "gold_per_le": 90,
+   "base_price": 266,
+   "equal_value_premium": 0,
+   "equal_value_factor": 0,
+   "premium_share_of_rank_income": 0,
+   "flat": {
+    "0": 0,
+    "0.15": 40,
+    "0.3": 80
+   }
+  },
+  {
+   "effect": "last_light_v1",
+   "name": "Last Light",
+   "base": "light_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": "hp_at_most_pct",
+   "le": 0.045,
+   "gold_per_le": 52,
+   "base_price": 72,
+   "equal_value_premium": 2,
+   "equal_value_factor": 0.033,
+   "premium_share_of_rank_income": 0.005,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "last_light_v1",
+   "name": "Last Light",
+   "base": "light_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": "hp_at_most_pct",
+   "le": 0.044,
+   "gold_per_le": 122,
+   "base_price": 224,
+   "equal_value_premium": 5,
+   "equal_value_factor": 0.024,
+   "premium_share_of_rank_income": 0.003,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "anchor_v1",
+   "name": "Still Point",
+   "base": "heavy_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.077,
+   "gold_per_le": 46,
+   "base_price": 88,
+   "equal_value_premium": 3,
+   "equal_value_factor": 0.04,
+   "premium_share_of_rank_income": 0.008,
+   "flat": {
+    "0": 0,
+    "0.15": 13,
+    "0.3": 26
+   }
+  },
+  {
+   "effect": "anchor_v1",
+   "name": "Still Point",
+   "base": "heavy_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.159,
+   "gold_per_le": 90,
+   "base_price": 266,
+   "equal_value_premium": 14,
+   "equal_value_factor": 0.054,
+   "premium_share_of_rank_income": 0.008,
+   "flat": {
+    "0": 0,
+    "0.15": 40,
+    "0.3": 80
+   }
+  },
+  {
+   "effect": "anchor_v1",
+   "name": "Still Point",
+   "base": "light_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": null,
+   "le": 0.064,
+   "gold_per_le": 54,
+   "base_price": 72,
+   "equal_value_premium": 3,
+   "equal_value_factor": 0.048,
+   "premium_share_of_rank_income": 0.008,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "anchor_v1",
+   "name": "Still Point",
+   "base": "light_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": null,
+   "le": 0.133,
+   "gold_per_le": 127,
+   "base_price": 224,
+   "equal_value_premium": 17,
+   "equal_value_factor": 0.075,
+   "premium_share_of_rank_income": 0.01,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "anchor_v1",
+   "name": "Still Point",
+   "base": "shield",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.079,
+   "gold_per_le": 35,
+   "base_price": 72,
+   "equal_value_premium": 3,
+   "equal_value_factor": 0.038,
+   "premium_share_of_rank_income": 0.006,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "anchor_v1",
+   "name": "Still Point",
+   "base": "shield",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.153,
+   "gold_per_le": 85,
+   "base_price": 224,
+   "equal_value_premium": 13,
+   "equal_value_factor": 0.058,
+   "premium_share_of_rank_income": 0.008,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "breath_v1",
+   "name": "Second Wind",
+   "base": "martial_weapon",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": null,
+   "le": 0.143,
+   "gold_per_le": 252,
+   "base_price": 260,
+   "equal_value_premium": 36,
+   "equal_value_factor": 0.138,
+   "premium_share_of_rank_income": 0.08,
+   "flat": {
+    "0": 0,
+    "0.15": 39,
+    "0.3": 78
+   }
+  },
+  {
+   "effect": "breath_v1",
+   "name": "Second Wind",
+   "base": "martial_weapon",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": null,
+   "le": 0.291,
+   "gold_per_le": 516,
+   "base_price": 650,
+   "equal_value_premium": 150,
+   "equal_value_factor": 0.231,
+   "premium_share_of_rank_income": 0.088,
+   "flat": {
+    "0": 0,
+    "0.15": 98,
+    "0.3": 195
+   }
+  },
+  {
+   "effect": "breath_v1",
+   "name": "Second Wind",
+   "base": "heavy_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.117,
+   "gold_per_le": 46,
+   "base_price": 88,
+   "equal_value_premium": 5,
+   "equal_value_factor": 0.061,
+   "premium_share_of_rank_income": 0.012,
+   "flat": {
+    "0": 0,
+    "0.15": 13,
+    "0.3": 26
+   }
+  },
+  {
+   "effect": "breath_v1",
+   "name": "Second Wind",
+   "base": "heavy_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.249,
+   "gold_per_le": 90,
+   "base_price": 266,
+   "equal_value_premium": 22,
+   "equal_value_factor": 0.085,
+   "premium_share_of_rank_income": 0.013,
+   "flat": {
+    "0": 0,
+    "0.15": 40,
+    "0.3": 80
+   }
+  },
+  {
+   "effect": "breath_v1",
+   "name": "Second Wind",
+   "base": "light_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": null,
+   "le": 0.133,
+   "gold_per_le": 54,
+   "base_price": 72,
+   "equal_value_premium": 7,
+   "equal_value_factor": 0.099,
+   "premium_share_of_rank_income": 0.016,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "breath_v1",
+   "name": "Second Wind",
+   "base": "light_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": null,
+   "le": 0.274,
+   "gold_per_le": 127,
+   "base_price": 224,
+   "equal_value_premium": 35,
+   "equal_value_factor": 0.155,
+   "premium_share_of_rank_income": 0.02,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "deepglass_v1",
+   "name": "Deepglass",
+   "base": "arcane_focus",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": null,
+   "le": 0.21,
+   "gold_per_le": 345,
+   "base_price": 260,
+   "equal_value_premium": 72,
+   "equal_value_factor": 0.279,
+   "premium_share_of_rank_income": 0.161,
+   "flat": {
+    "0": 0,
+    "0.15": 39,
+    "0.3": 78
+   }
+  },
+  {
+   "effect": "deepglass_v1",
+   "name": "Deepglass",
+   "base": "arcane_focus",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": null,
+   "le": 0.428,
+   "gold_per_le": 708,
+   "base_price": 650,
+   "equal_value_premium": 303,
+   "equal_value_factor": 0.466,
+   "premium_share_of_rank_income": 0.178,
+   "flat": {
+    "0": 0,
+    "0.15": 98,
+    "0.3": 195
+   }
+  },
+  {
+   "effect": "deepglass_v1",
+   "name": "Deepglass",
+   "base": "heavy_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.182,
+   "gold_per_le": 46,
+   "base_price": 88,
+   "equal_value_premium": 8,
+   "equal_value_factor": 0.095,
+   "premium_share_of_rank_income": 0.018,
+   "flat": {
+    "0": 0,
+    "0.15": 13,
+    "0.3": 26
+   }
+  },
+  {
+   "effect": "deepglass_v1",
+   "name": "Deepglass",
+   "base": "heavy_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.388,
+   "gold_per_le": 90,
+   "base_price": 266,
+   "equal_value_premium": 35,
+   "equal_value_factor": 0.132,
+   "premium_share_of_rank_income": 0.021,
+   "flat": {
+    "0": 0,
+    "0.15": 40,
+    "0.3": 80
+   }
+  },
+  {
+   "effect": "deepglass_v1",
+   "name": "Deepglass",
+   "base": "light_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": null,
+   "le": 0.207,
+   "gold_per_le": 54,
+   "base_price": 72,
+   "equal_value_premium": 11,
+   "equal_value_factor": 0.155,
+   "premium_share_of_rank_income": 0.025,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "deepglass_v1",
+   "name": "Deepglass",
+   "base": "light_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": null,
+   "le": 0.426,
+   "gold_per_le": 127,
+   "base_price": 224,
+   "equal_value_premium": 54,
+   "equal_value_factor": 0.241,
+   "premium_share_of_rank_income": 0.032,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "scholar_v1",
+   "name": "Scholar’s Stitch",
+   "base": "arcane_focus",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": null,
+   "le": 0.084,
+   "gold_per_le": 345,
+   "base_price": 260,
+   "equal_value_premium": 29,
+   "equal_value_factor": 0.112,
+   "premium_share_of_rank_income": 0.065,
+   "flat": {
+    "0": 0,
+    "0.15": 39,
+    "0.3": 78
+   }
+  },
+  {
+   "effect": "scholar_v1",
+   "name": "Scholar’s Stitch",
+   "base": "arcane_focus",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": null,
+   "le": 0.172,
+   "gold_per_le": 708,
+   "base_price": 650,
+   "equal_value_premium": 122,
+   "equal_value_factor": 0.188,
+   "premium_share_of_rank_income": 0.072,
+   "flat": {
+    "0": 0,
+    "0.15": 98,
+    "0.3": 195
+   }
+  },
+  {
+   "effect": "rampart_v1",
+   "name": "Rampart",
+   "base": "martial_weapon",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": "foe_engaged",
+   "le": 0.187,
+   "gold_per_le": 252,
+   "base_price": 260,
+   "equal_value_premium": 47,
+   "equal_value_factor": 0.181,
+   "premium_share_of_rank_income": 0.105,
+   "flat": {
+    "0": 0,
+    "0.15": 39,
+    "0.3": 78
+   }
+  },
+  {
+   "effect": "rampart_v1",
+   "name": "Rampart",
+   "base": "martial_weapon",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": "foe_engaged",
+   "le": 0.184,
+   "gold_per_le": 516,
+   "base_price": 650,
+   "equal_value_premium": 95,
+   "equal_value_factor": 0.146,
+   "premium_share_of_rank_income": 0.056,
+   "flat": {
+    "0": 0,
+    "0.15": 98,
+    "0.3": 195
+   }
+  },
+  {
+   "effect": "breach_v1",
+   "name": "Breakwater",
+   "base": "heavy_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": "hp_at_most_pct",
+   "le": 0.045,
+   "gold_per_le": 46,
+   "base_price": 88,
+   "equal_value_premium": 2,
+   "equal_value_factor": 0.023,
+   "premium_share_of_rank_income": 0.005,
+   "flat": {
+    "0": 0,
+    "0.15": 13,
+    "0.3": 26
+   }
+  },
+  {
+   "effect": "breach_v1",
+   "name": "Breakwater",
+   "base": "heavy_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": "hp_at_most_pct",
+   "le": 0.095,
+   "gold_per_le": 90,
+   "base_price": 266,
+   "equal_value_premium": 9,
+   "equal_value_factor": 0.032,
+   "premium_share_of_rank_income": 0.005,
+   "flat": {
+    "0": 0,
+    "0.15": 40,
+    "0.3": 80
+   }
+  },
+  {
+   "effect": "breach_v1",
+   "name": "Breakwater",
+   "base": "light_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": "hp_at_most_pct",
+   "le": 0.06,
+   "gold_per_le": 52,
+   "base_price": 72,
+   "equal_value_premium": 3,
+   "equal_value_factor": 0.043,
+   "premium_share_of_rank_income": 0.007,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "breach_v1",
+   "name": "Breakwater",
+   "base": "light_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": "hp_at_most_pct",
+   "le": 0.122,
+   "gold_per_le": 122,
+   "base_price": 224,
+   "equal_value_premium": 15,
+   "equal_value_factor": 0.066,
+   "premium_share_of_rank_income": 0.009,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "breach_v1",
+   "name": "Breakwater",
+   "base": "shield",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": "hp_at_most_pct",
+   "le": 0.043,
+   "gold_per_le": 35,
+   "base_price": 72,
+   "equal_value_premium": 1,
+   "equal_value_factor": 0.021,
+   "premium_share_of_rank_income": 0.003,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "breach_v1",
+   "name": "Breakwater",
+   "base": "shield",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": "hp_at_most_pct",
+   "le": 0.097,
+   "gold_per_le": 85,
+   "base_price": 224,
+   "equal_value_premium": 8,
+   "equal_value_factor": 0.037,
+   "premium_share_of_rank_income": 0.005,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "stillwater_v1",
+   "name": "Stillwater",
+   "base": "heavy_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.163,
+   "gold_per_le": 46,
+   "base_price": 88,
+   "equal_value_premium": 7,
+   "equal_value_factor": 0.085,
+   "premium_share_of_rank_income": 0.017,
+   "flat": {
+    "0": 0,
+    "0.15": 13,
+    "0.3": 26
+   }
+  },
+  {
+   "effect": "stillwater_v1",
+   "name": "Stillwater",
+   "base": "heavy_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.143,
+   "gold_per_le": 90,
+   "base_price": 266,
+   "equal_value_premium": 13,
+   "equal_value_factor": 0.048,
+   "premium_share_of_rank_income": 0.008,
+   "flat": {
+    "0": 0,
+    "0.15": 40,
+    "0.3": 80
+   }
+  },
+  {
+   "effect": "stillwater_v1",
+   "name": "Stillwater",
+   "base": "light_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": null,
+   "le": 0.155,
+   "gold_per_le": 52,
+   "base_price": 72,
+   "equal_value_premium": 8,
+   "equal_value_factor": 0.112,
+   "premium_share_of_rank_income": 0.018,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "stillwater_v1",
+   "name": "Stillwater",
+   "base": "light_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": null,
+   "le": 0.135,
+   "gold_per_le": 122,
+   "base_price": 224,
+   "equal_value_premium": 16,
+   "equal_value_factor": 0.073,
+   "premium_share_of_rank_income": 0.01,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "stillwater_v1",
+   "name": "Stillwater",
+   "base": "shield",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.194,
+   "gold_per_le": 35,
+   "base_price": 72,
+   "equal_value_premium": 7,
+   "equal_value_factor": 0.094,
+   "premium_share_of_rank_income": 0.015,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "stillwater_v1",
+   "name": "Stillwater",
+   "base": "shield",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.148,
+   "gold_per_le": 85,
+   "base_price": 224,
+   "equal_value_premium": 13,
+   "equal_value_factor": 0.056,
+   "premium_share_of_rank_income": 0.007,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "balance_v1",
+   "name": "Counterweight",
+   "base": "martial_weapon",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0,
+   "gold_per_le": 299,
+   "base_price": 260,
+   "equal_value_premium": 0,
+   "equal_value_factor": 0,
+   "premium_share_of_rank_income": 0,
+   "flat": {
+    "0": 0,
+    "0.15": 39,
+    "0.3": 78
+   }
+  },
+  {
+   "effect": "balance_v1",
+   "name": "Counterweight",
+   "base": "martial_weapon",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0,
+   "gold_per_le": 575,
+   "base_price": 650,
+   "equal_value_premium": 0,
+   "equal_value_factor": 0,
+   "premium_share_of_rank_income": 0,
+   "flat": {
+    "0": 0,
+    "0.15": 98,
+    "0.3": 195
+   }
+  },
+  {
+   "effect": "ferryman_v1",
+   "name": "Ferryman’s Due",
+   "base": "heavy_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.284,
+   "gold_per_le": 46,
+   "base_price": 88,
+   "equal_value_premium": 13,
+   "equal_value_factor": 0.147,
+   "premium_share_of_rank_income": 0.029,
+   "flat": {
+    "0": 0,
+    "0.15": 13,
+    "0.3": 26
+   }
+  },
+  {
+   "effect": "ferryman_v1",
+   "name": "Ferryman’s Due",
+   "base": "heavy_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.286,
+   "gold_per_le": 90,
+   "base_price": 266,
+   "equal_value_premium": 26,
+   "equal_value_factor": 0.097,
+   "premium_share_of_rank_income": 0.015,
+   "flat": {
+    "0": 0,
+    "0.15": 40,
+    "0.3": 80
+   }
+  },
+  {
+   "effect": "ferryman_v1",
+   "name": "Ferryman’s Due",
+   "base": "light_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": null,
+   "le": 0.41,
+   "gold_per_le": 52,
+   "base_price": 72,
+   "equal_value_premium": 21,
+   "equal_value_factor": 0.296,
+   "premium_share_of_rank_income": 0.047,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "ferryman_v1",
+   "name": "Ferryman’s Due",
+   "base": "light_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": null,
+   "le": 0.436,
+   "gold_per_le": 122,
+   "base_price": 224,
+   "equal_value_premium": 53,
+   "equal_value_factor": 0.237,
+   "premium_share_of_rank_income": 0.031,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "ferryman_v1",
+   "name": "Ferryman’s Due",
+   "base": "shield",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.277,
+   "gold_per_le": 35,
+   "base_price": 72,
+   "equal_value_premium": 10,
+   "equal_value_factor": 0.134,
+   "premium_share_of_rank_income": 0.021,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "ferryman_v1",
+   "name": "Ferryman’s Due",
+   "base": "shield",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": null,
+   "le": 0.285,
+   "gold_per_le": 85,
+   "base_price": 224,
+   "equal_value_premium": 24,
+   "equal_value_factor": 0.108,
+   "premium_share_of_rank_income": 0.014,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "backlight_v1",
+   "name": "Backlight",
+   "base": "heavy_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": "foe_engaged",
+   "le": 0.081,
+   "gold_per_le": 46,
+   "base_price": 88,
+   "equal_value_premium": 4,
+   "equal_value_factor": 0.042,
+   "premium_share_of_rank_income": 0.008,
+   "flat": {
+    "0": 0,
+    "0.15": 13,
+    "0.3": 26
+   }
+  },
+  {
+   "effect": "backlight_v1",
+   "name": "Backlight",
+   "base": "heavy_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": "foe_engaged",
+   "le": 0.169,
+   "gold_per_le": 90,
+   "base_price": 266,
+   "equal_value_premium": 15,
+   "equal_value_factor": 0.057,
+   "premium_share_of_rank_income": 0.009,
+   "flat": {
+    "0": 0,
+    "0.15": 40,
+    "0.3": 80
+   }
+  },
+  {
+   "effect": "backlight_v1",
+   "name": "Backlight",
+   "base": "light_armor",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": "foe_engaged",
+   "le": 0.064,
+   "gold_per_le": 54,
+   "base_price": 72,
+   "equal_value_premium": 3,
+   "equal_value_factor": 0.048,
+   "premium_share_of_rank_income": 0.008,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "backlight_v1",
+   "name": "Backlight",
+   "base": "light_armor",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": "foe_engaged",
+   "le": 0.133,
+   "gold_per_le": 127,
+   "base_price": 224,
+   "equal_value_premium": 17,
+   "equal_value_factor": 0.075,
+   "premium_share_of_rank_income": 0.01,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "backlight_v1",
+   "name": "Backlight",
+   "base": "shield",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": "foe_engaged",
+   "le": 0.084,
+   "gold_per_le": 35,
+   "base_price": 72,
+   "equal_value_premium": 3,
+   "equal_value_factor": 0.041,
+   "premium_share_of_rank_income": 0.007,
+   "flat": {
+    "0": 0,
+    "0.15": 11,
+    "0.3": 22
+   }
+  },
+  {
+   "effect": "backlight_v1",
+   "name": "Backlight",
+   "base": "shield",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "warrior",
+   "condition": "foe_engaged",
+   "le": 0.163,
+   "gold_per_le": 85,
+   "base_price": 224,
+   "equal_value_premium": 14,
+   "equal_value_factor": 0.062,
+   "premium_share_of_rank_income": 0.008,
+   "flat": {
+    "0": 0,
+    "0.15": 34,
+    "0.3": 67
+   }
+  },
+  {
+   "effect": "ember_v1",
+   "name": "Ember Lance",
+   "base": "arcane_focus",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": "skill_in",
+   "le": 0.06,
+   "gold_per_le": 345,
+   "base_price": 260,
+   "equal_value_premium": 21,
+   "equal_value_factor": 0.08,
+   "premium_share_of_rank_income": 0.046,
+   "flat": {
+    "0": 0,
+    "0.15": 39,
+    "0.3": 78
+   }
+  },
+  {
+   "effect": "ember_v1",
+   "name": "Ember Lance",
+   "base": "arcane_focus",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "mage",
+   "condition": "skill_in",
+   "le": 0.059,
+   "gold_per_le": 708,
+   "base_price": 650,
+   "equal_value_premium": 42,
+   "equal_value_factor": 0.064,
+   "premium_share_of_rank_income": 0.025,
+   "flat": {
+    "0": 0,
+    "0.15": 98,
+    "0.3": 195
+   }
+  },
+  {
+   "effect": "ambush_v1",
+   "name": "First Blood",
+   "base": "martial_weapon",
+   "rank": "F",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": "ambush_opening",
+   "le": 0.035,
+   "gold_per_le": 252,
+   "base_price": 260,
+   "equal_value_premium": 9,
+   "equal_value_factor": 0.034,
+   "premium_share_of_rank_income": 0.02,
+   "flat": {
+    "0": 0,
+    "0.15": 39,
+    "0.3": 78
+   }
+  },
+  {
+   "effect": "ambush_v1",
+   "name": "First Blood",
+   "base": "martial_weapon",
+   "rank": "E",
+   "quality": "superior",
+   "cls": "rogue",
+   "condition": "ambush_opening",
+   "le": 0.035,
+   "gold_per_le": 516,
+   "base_price": 650,
+   "equal_value_premium": 18,
+   "equal_value_factor": 0.028,
+   "premium_share_of_rank_income": 0.011,
+   "flat": {
+    "0": 0,
+    "0.15": 98,
+    "0.3": 195
+   }
+  }
+ ],
+ "per_effect": [
+  {
+   "effect": "bridge_v1",
+   "condition": "foe_engaged",
+   "le_median": 0.3765,
+   "le_max": 0.514,
+   "prem_F": {
+    "n": 3,
+    "p25": 19,
+    "median": 20,
+    "p75": 20
+   },
+   "prem_E": {
+    "n": 3,
+    "p25": 33,
+    "median": 33,
+    "p75": 36.5
+   },
+   "factor_spread": [
+    0.125,
+    0.275
+   ]
+  },
+  {
+   "effect": "last_light_v1",
+   "condition": "hp_at_most_pct",
+   "le_median": 0.042499999999999996,
+   "le_max": 0.045,
+   "prem_F": {
+    "n": 3,
+    "p25": 1,
+    "median": 2,
+    "p75": 8.5
+   },
+   "prem_E": {
+    "n": 3,
+    "p25": 2.5,
+    "median": 5,
+    "p75": 17.5
+   },
+   "factor_spread": [
+    0,
+    0.057
+   ]
+  },
+  {
+   "effect": "anchor_v1",
+   "condition": null,
+   "le_median": 0.10600000000000001,
+   "le_max": 0.159,
+   "prem_F": {
+    "n": 3,
+    "p25": 3,
+    "median": 3,
+    "p75": 3
+   },
+   "prem_E": {
+    "n": 3,
+    "p25": 13.5,
+    "median": 14,
+    "p75": 15.5
+   },
+   "factor_spread": [
+    0.038,
+    0.075
+   ]
+  },
+  {
+   "effect": "breath_v1",
+   "condition": null,
+   "le_median": 0.196,
+   "le_max": 0.291,
+   "prem_F": {
+    "n": 3,
+    "p25": 6,
+    "median": 7,
+    "p75": 21.5
+   },
+   "prem_E": {
+    "n": 3,
+    "p25": 28.5,
+    "median": 35,
+    "p75": 92.5
+   },
+   "factor_spread": [
+    0.061,
+    0.231
+   ]
+  },
+  {
+   "effect": "deepglass_v1",
+   "condition": null,
+   "le_median": 0.299,
+   "le_max": 0.428,
+   "prem_F": {
+    "n": 3,
+    "p25": 9.5,
+    "median": 11,
+    "p75": 41.5
+   },
+   "prem_E": {
+    "n": 3,
+    "p25": 44.5,
+    "median": 54,
+    "p75": 178.5
+   },
+   "factor_spread": [
+    0.095,
+    0.466
+   ]
+  },
+  {
+   "effect": "scholar_v1",
+   "condition": null,
+   "le_median": 0.128,
+   "le_max": 0.172,
+   "prem_F": {
+    "n": 1,
+    "p25": 29,
+    "median": 29,
+    "p75": 29
+   },
+   "prem_E": {
+    "n": 1,
+    "p25": 122,
+    "median": 122,
+    "p75": 122
+   },
+   "factor_spread": [
+    0.112,
+    0.188
+   ]
+  },
+  {
+   "effect": "rampart_v1",
+   "condition": "foe_engaged",
+   "le_median": 0.1855,
+   "le_max": 0.187,
+   "prem_F": {
+    "n": 1,
+    "p25": 47,
+    "median": 47,
+    "p75": 47
+   },
+   "prem_E": {
+    "n": 1,
+    "p25": 95,
+    "median": 95,
+    "p75": 95
+   },
+   "factor_spread": [
+    0.146,
+    0.181
+   ]
+  },
+  {
+   "effect": "breach_v1",
+   "condition": "hp_at_most_pct",
+   "le_median": 0.0775,
+   "le_max": 0.122,
+   "prem_F": {
+    "n": 3,
+    "p25": 1.5,
+    "median": 2,
+    "p75": 2.5
+   },
+   "prem_E": {
+    "n": 3,
+    "p25": 8.5,
+    "median": 9,
+    "p75": 12
+   },
+   "factor_spread": [
+    0.021,
+    0.066
+   ]
+  },
+  {
+   "effect": "stillwater_v1",
+   "condition": null,
+   "le_median": 0.1515,
+   "le_max": 0.194,
+   "prem_F": {
+    "n": 3,
+    "p25": 7,
+    "median": 7,
+    "p75": 7.5
+   },
+   "prem_E": {
+    "n": 3,
+    "p25": 13,
+    "median": 13,
+    "p75": 14.5
+   },
+   "factor_spread": [
+    0.048,
+    0.112
+   ]
+  },
+  {
+   "effect": "balance_v1",
+   "condition": null,
+   "le_median": 0,
+   "le_max": 0,
+   "prem_F": {
+    "n": 1,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "prem_E": {
+    "n": 1,
+    "p25": 0,
+    "median": 0,
+    "p75": 0
+   },
+   "factor_spread": [
+    0,
+    0
+   ]
+  },
+  {
+   "effect": "ferryman_v1",
+   "condition": null,
+   "le_median": 0.2855,
+   "le_max": 0.436,
+   "prem_F": {
+    "n": 3,
+    "p25": 11.5,
+    "median": 13,
+    "p75": 17
+   },
+   "prem_E": {
+    "n": 3,
+    "p25": 25,
+    "median": 26,
+    "p75": 39.5
+   },
+   "factor_spread": [
+    0.097,
+    0.296
+   ]
+  },
+  {
+   "effect": "backlight_v1",
+   "condition": "foe_engaged",
+   "le_median": 0.10850000000000001,
+   "le_max": 0.169,
+   "prem_F": {
+    "n": 3,
+    "p25": 3,
+    "median": 3,
+    "p75": 3.5
+   },
+   "prem_E": {
+    "n": 3,
+    "p25": 14.5,
+    "median": 15,
+    "p75": 16
+   },
+   "factor_spread": [
+    0.041,
+    0.075
+   ]
+  },
+  {
+   "effect": "ember_v1",
+   "condition": "skill_in",
+   "le_median": 0.0595,
+   "le_max": 0.06,
+   "prem_F": {
+    "n": 1,
+    "p25": 21,
+    "median": 21,
+    "p75": 21
+   },
+   "prem_E": {
+    "n": 1,
+    "p25": 42,
+    "median": 42,
+    "p75": 42
+   },
+   "factor_spread": [
+    0.064,
+    0.08
+   ]
+  },
+  {
+   "effect": "ambush_v1",
+   "condition": "ambush_opening",
+   "le_median": 0.035,
+   "le_max": 0.035,
+   "prem_F": {
+    "n": 1,
+    "p25": 9,
+    "median": 9,
+    "p75": 9
+   },
+   "prem_E": {
+    "n": 1,
+    "p25": 18,
+    "median": 18,
+    "p75": 18
+   },
+   "factor_spread": [
+    0.028,
+    0.034
+   ]
+  }
+ ],
+ "dead_combinations": [
+  "last_light_v1@heavy_armor/F",
+  "last_light_v1@heavy_armor/E",
+  "balance_v1@martial_weapon/F",
+  "balance_v1@martial_weapon/E"
+ ],
+ "candidate_factors": {
+  "bridge_v1": 0.223,
+  "last_light_v1": 0.033,
+  "anchor_v1": 0.054,
+  "breath_v1": 0.138,
+  "deepglass_v1": 0.241,
+  "scholar_v1": 0.188,
+  "rampart_v1": 0.181,
+  "breach_v1": 0.037,
+  "stillwater_v1": 0.085,
+  "balance_v1": 0,
+  "ferryman_v1": 0.147,
+  "backlight_v1": 0.057,
+  "ember_v1": 0.08,
+  "ambush_v1": 0.034
+ },
+ "gold_per_le": {
+  "warrior/martial_weapon": {
+   "F": 299,
+   "E": 575
+  },
+  "warrior/heavy_armor": {
+   "F": 46,
+   "E": 90
+  },
+  "warrior/shield": {
+   "F": 35,
+   "E": 85
+  },
+  "mage/arcane_focus": {
+   "F": 345,
+   "E": 708
+  },
+  "mage/light_armor": {
+   "F": 52,
+   "E": 122
+  },
+  "rogue/martial_weapon": {
+   "F": 252,
+   "E": 516
+  },
+  "rogue/light_armor": {
+   "F": 54,
+   "E": 127
+  }
+ }
+}

@@ -984,13 +984,15 @@ export function itemAction(ctx, actorId, act, { validateOnly = false } = {}) {
     if (!o || o.holder?.entity !== actorId || o.qty === 0) return { illegal: `${actor.name} does not hold ${o ? o.name : 'that'}` };
     const p = restoreOf(content, o);
     if (!p) return { illegal: `${o.name} is no restorative the engine knows` };
+    const belt = actorId === 'pc' && content.rules.fe?.belt;
+    if (belt && act.move) return { illegal: 'Drinking and moving both require the secondary action.' };
     const x = restoreEffect(content, p, { level: actor.fixed.level, current: actor.current, max: { hp: actor.fixed.max_hp, mp: actor.fixed.max_mp, sta: actor.fixed.max_sta } });
     if (x.refused) return { illegal: `${o.name}: ${x.refused}; nothing was drunk or used up` };
     if (validateOnly) return { legal:true, restore:x };
     const step = act.move ? moveAction(ctx, actorId, act.move, act.move_target,{direction:act.direction??act.implicitDirection}) : null;
     if(step?.illegal) return step;
     actor.current[x.resource] = x.after;
-    return { round: enc.round, actor: actorId, kind: 'item', item: o.id, item_name: o.name, restore: { resource: x.resource, amount: x.amount, of: p.amount, before: x.before, after: x.after, max: x.max }, ...(step ? { step: step.change, move:step } : {}) };
+    return { round: enc.round, actor: actorId, kind: 'item', ...(belt ? { secondary: true } : {}), item: o.id, item_name: o.name, restore: { resource: x.resource, amount: x.amount, of: p.amount, before: x.before, after: x.after, max: x.max }, ...(step ? { step: step.change, move:step } : {}) };
 }
 
 export function moveAction(ctx, actorId, dir, focusId, opts={}) {

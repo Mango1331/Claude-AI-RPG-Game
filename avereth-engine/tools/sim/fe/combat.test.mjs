@@ -4,7 +4,7 @@ import { loadEngine } from '../core/engine.mjs';
 import { createAdventurer } from '../core/adventurer.mjs';
 import { spawn } from '../tactics/situation.mjs';
 import { Dice } from '../../../src/rng.js';
-import { attackAction, characterCombatant, combatSlot, damagePreview, initEncounter, orderedPhase } from '../../../src/combat.js';
+import { itemAction, attackAction, characterCombatant, combatSlot, damagePreview, initEncounter, orderedPhase } from '../../../src/combat.js';
 import { validateActionSelection } from '../../../src/action_input.js';
 import { playerTurn } from '../../../src/engine.js';
 import { applyEvent } from '../../../src/state.js';
@@ -280,4 +280,22 @@ test('FE recovery appears once on the final strike, separate from the cost, as b
     assert.equal(beats[1].e.cost,null);
     assert.deepEqual(beats[1].e.recovery,[r.siphon_change,r.refund]);
     assert.match(turnPanel(turn.state,c),/\+2 HP.*\+4 STA/);
+});
+
+test('Belt: a direct drink competes with a step just as in an ordered phase, also in preview', async()=>{
+    const {ctx,state,c,pc}=await setup({fe:{belt:true}});
+    const item={kind:'item',item:'obj.sim.hp.pc'};
+    state.encounter=ctx.enc;
+    Object.assign(state.encounter,{current:'pc',round:1,turn_index:state.encounter.order.indexOf('pc')});
+    state.entities.pc.sheet.hp=pc.current.hp-=40;
+    const before=structuredClone(ctx.enc);
+    assert.ok(orderedPhase(ctx,[{kind:'move',dir:'away'},item],{preview:true}).illegal);
+    for(const validateOnly of [true,false]){
+        assert.ok(itemAction(ctx,'pc',{...item,move:'away'},{validateOnly}).illegal);
+        assert.deepEqual(ctx.enc,before);
+    }
+    const result=playerTurn(state,c,'test',{intent:item,c:true});
+    const drink=result.outcome.records.find(x=>x.actor==='pc' && x.kind==='item');
+    assert.match(recordLine(state,drink),/secondary action/);
+    assert.equal(result.state.objects[item.item].qty,1);
 });

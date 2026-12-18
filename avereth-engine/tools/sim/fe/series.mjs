@@ -99,3 +99,32 @@ plans.R4_board=career(4081,6,[r3,r4],classes.flatMap(cls=>[
 // Reuse an optimization cell to distinguish the cap remedy from different jobs and different play.
 plans.R4_cap=career(3070,5,[r3,candidate('alternative',{...weave,passives:proposed.passives})],
   paths(['normal']).filter(x=>x.cls==='mage'),{},['label','strategy_overrides','kit']);
+
+// Holdout. No calibration from these seeds. Report failures, party, policy and payment separately.
+const comparisons=[null,classic.combo_a,classic.a_crit,classic.a_crit_mage,r4];
+const hold=[
+  {id:'twins',level:5,npc:'bandit',gap:-1,count:2,band:'SHORT'},
+  {id:'caster',level:9,foes:[{anchor:'spirit',level:9},{anchor:'goblin',level:6}],band:'LONG'},
+  {id:'cloud',level:11,foe:'raptor',count:3,gap:-3,opening:'pc'},
+  {id:'stalker',level:14,foe:'bear',gap:1,type:'elite',kit:'single',opening:'foe_ambush'},
+  {id:'return',level:16,foes:[{npc:'bandit',level:8},{anchor:'wolf',level:9}],band:'SHORT'},
+  {id:'ruin',level:20,foe:'armored_beast',type:'boss',gap:-4,kit:'single',opening:'ambush',band:'SHORT'},
+  {id:'crossing',level:25,foes:[{anchor:'ogre',level:22},{anchor:'goblin_shaman',level:20}],band:'MEDIUM'},
+  {id:'ridge',level:28,foe:'raptor',gap:1,count:2,band:'SHORT'},
+];
+plans.V_fight=fight(90411,28,comparisons,hold,{cls:classes});
+// Check actual careers against historical candidates at a fresh seed; old starter sets for every arm.
+plans.V_path=career(90412,8,comparisons,[{id:'common',follow_up:{foes:[{anchor:'bear',level:28,type:'elite'}],opening:'foe',band:'MEDIUM'}}]);
+const styles=[
+  {id:'newcomer',profile:'anfänger',profile_overrides:{},strategy:'beobachtet',death_policy:'end'},
+  {id:'cautious',profile:'vorsichtig',profile_overrides:{},strategy:'vorsichtig',build:'defensive',danger_choice:'judge',home:'loc.asterhall'},
+  {id:'duo',strategy:'gruppe1',market:'master',home:'loc.asterhall'},
+  {id:'risk',strategy:'draufgaenger',build:'offensive',death_policy:'end',market:'master'},
+  {id:'substitute',strategy:'zielsparer',fallback:'lab',build:{passives:'decline'}},
+];
+plans.V_styles=career(90413,4,[null,r4],styles,{cls:classes},['profile','profile_overrides','strategy','build','market','danger_choice','home','death_policy','fallback']);
+plans.V_earned=career(90414,6,[r4],classes.flatMap(cls=>[
+  patrol(cls,'standard','aoe',{home:'loc.asterhall'}),
+  patrol(cls,'magecraft',arsenal[cls],{home:'loc.asterhall',strategy_overrides:{investment:'manual'}}),
+  patrol(cls,'choice',counter[cls],{home:'loc.asterhall',strategy_overrides:{investment:'patron'}}),
+]),{},['label','strategy_overrides','kit']);

@@ -173,3 +173,37 @@ Grundlage: `main: testrun_10b/openrouter-naturtest-307k-vorbereitung/GPT_GEGENRE
 - Der Testfall „a person in town“ heißt jetzt ehrlich nach dem, was er prüft: derselbe Luchs, optionales Ziel beim Schritt, keine Kampfhaltung vor dem Kampf. Ein Stadtfall ist damit nicht geprüft.
 - `g2_approach_entry.test.js` grün. Die Testdateien mit Bezug auf Annäherungshinweis und Bühnenknopf sind grün bis auf die 2 registrierten Altfehler.
 - Kein neuer Browserlauf.
+
+## Nachtrag nach dem Naturtest des Kandidaten `ac125e47` (18.12.2026)
+
+Grundlage: `main: testrun_10b/openrouter-20261218-naturtest-307k/BEFUNDE.md`. Dort sind G1, G2 und G4 bestätigt. Die beiden Befunde N1 und N2 sind hier auf Wunsch des Nutzers behoben.
+
+**N1 · Gerettete Person erhielt Belohnungsanteil, korrigiert:**
+- Problem: Beim Bring-Auftrag „Before the fever rises“ (A3, S68/S74) wurde der kranke Sammler per „Einladen“ ein gewöhnliches Gruppenmitglied. Die Ankunft verbuchte ihn als Mitarbeiter (`quest.party_work`). Bei der Abgabe erhielt er 67 von 135 Gold und die Hälfte der Auftrags-XP.
+- Nur der Weg über „Mitnehmen“ (Feldaktion mit `duty`) war schon ausgeschlossen.
+- Korrektur: `contractWards` in `src/party_rewards.js` liest die Wesen, um die es im Auftrag geht, aus den Ankern des Auftrags (`kind: 'being'`, BRING). Diese Personen sind nie Mitarbeiter:
+  - `recordWork` verbucht sie nicht.
+  - `settleQuest` und `vestQuest` geben ihnen keinen Anteil.
+  - `completeContract` gibt ihnen keine XP.
+  - Auch ein älterer Spielstand, der sie schon als Mitarbeiter führt, zahlt beim Abgeben voll an Alaric.
+- Gefährten, die mitarbeiten, teilen weiter wie bisher.
+- Test `tests/v4/n1_bring_ward.test.js`:
+  - Grundlage ist der Originalchat bis zur Abgabe (`tests/v4/fixtures/n1_bring_ward_307k.json.gz`, 68 KB, nur Spielinhalt).
+  - Auf dem vorigen Stand rot, mit der Korrektur 2/2 grün.
+  - Ergebnis: 135 Gold und die volle XP für Alaric, keine Forderung für den Sammler.
+
+**N2 · Sieg-Fenster verdeckte die Kampffiguren, korrigiert (Ursache von P8/F6 aus .305):**
+- Problem: Nach einem lokalen Sieg blieb das Belohnungsfenster mittig über dem Kampfbrett. Es fing jeden Klick auf die dahinterliegenden Figuren ab; im Test führte das zu 3 Runnerabbrüchen.
+- Korrektur, nur wenn auf der Bühne die Kampfansicht aktiv ist (`#avs-stage.avs-fighting`):
+  - Das Fenster lässt Klicks zum Brett durch; nur × und „Punkte verteilen“ bleiben bedienbar (`rewards.css`).
+  - Der nächste Schritt auf dem Brett (Figur, Fähigkeit, Bewegung) schließt das Fenster (`rewards.js playPlate`, Pointerdown in der Capture-Phase). Ein Figurenklick legt ohnehin nur einen Entwurf an.
+- Außerhalb des Kampfes bleibt es bei der Entscheidung „Quittungen bis zum Schließen“ (`bccfe467`).
+- Prüfung:
+  - `stage_rewards.test.js` mit neuem Fall, 14/14 grün.
+  - Browserprobe mit dem Produkt-CSS: Im Kampf trifft die Figurmitte die Figur, und ein Playwright-Klick kommt an. Außerhalb des Kampfes fängt das Fenster den Klick wie bisher ab.
+
+**Prüfungen:**
+- `npm run test:quick`: OK, 2 bekannte Fehler.
+- Thema `quests` mit Gruppen- und Belohnungstests: 151/152; der eine Fehler ist der registrierte Altfehler.
+- Thema `buehne`: 231/231.
+- Kein Live- oder OpenRouter-Lauf, keine Providerkosten.

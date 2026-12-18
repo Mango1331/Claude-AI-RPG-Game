@@ -10,7 +10,7 @@ import { clearOf, clearDone, slotNameOf, floorAt, sinceTaken } from './living.js
 import { A } from './schema.js';
 import { setFactEvents, perceivers, knows, truth, currentFacts, entityLabel, PC_FULL_NAME_FACT, PC_NAME_FACT } from '../knowledge.js';
 import { formatGold } from '../economy.js';
-import { settleQuest, openOf } from '../party_rewards.js';
+import { settleQuest, openOf, contractWards } from '../party_rewards.js';
 import { awardXp, questXp, splitPool } from '../progression.js';
 import { lifeStageOf } from './population.js';
 import { rankOf, rankIndex } from '../derived.js';
@@ -952,8 +952,10 @@ export function completeContract(s, content, q, emit, { step, c = false, partial
     const paidBefore = v2 ? new Set(Object.values(s.quests).filter((x) => x.id !== q.id && x.status === 'completed').flatMap((x) => x.perf || []).map(perfBase)) : null;
     const fresh = v2 ? (check.perf || []).filter((k) => !paidBefore.has(perfBase(k))) : null;
     const xp = v2 ? ((check.perf || []).length && !fresh.length ? 0 : check.amounts.xp ?? 0) : q.level ? questXp(q.level, q.qtype || 'standard', content, s) : 0;
+    // Naturtest .307 N1: the contract's ward (BRING) shares no Quest XP, also where an older save recorded it as a worker
+    const wards = contractWards(s, q);
     const participants = q.party_work ? Object.values(q.party_work).flat().filter(id =>
-        s.entities[id]?.sheet && s.entities[id].status !== 'dead') : ['pc'];
+        !wards.has(id) && s.entities[id]?.sheet && s.entities[id].status !== 'dead') : ['pc'];
     for (const [id, amount] of Object.entries(splitPool(xp,participants))) if (amount)
         awardXp(s.entities[id].sheet, amount, content, `Quest XP: ${q.title}`, id).forEach(e =>
             emit(e.t === 'xp.changed' ? { ...e, d: { ...e.d, quest: q.id } } : e));

@@ -175,10 +175,18 @@ export function playPlate(host, api, m) {
         (m.boss ? 3480 : m.victory ? 2510 : 1950) / (api.pace || 1)) : [];
     // Keep both sizes until dismissed or invalidated. An older frame's cleanup
     // must target only its own plate, even if a new receipt has taken its place.
+    // Naturtest .307 N2: over the combat board the plate lets clicks through to the figures (rewards.css); the player's next
+    // step on the board (a figure, a skill, a movement) closes it: the receipt was seen. Elsewhere it waits as before.
+    const field = host.parentElement;
+    const onward = (e) => {
+        if (!plate.contains(e.target) && field.closest('#avs-stage')?.classList.contains('avs-fighting')) finish();
+    };
     const finish = () => {
         for (const handle of animations) handle.cancel();
+        field?.removeEventListener?.('pointerdown', onward, true);
         plate.remove();
     };
+    field?.addEventListener?.('pointerdown', onward, true);
     plate.querySelector('.avr-close').onclick = finish;
     // The frame opens the selected book through the ordinary delegated click.
     plate.querySelector('.avr-cta')?.addEventListener('click', () => queueMicrotask(finish));

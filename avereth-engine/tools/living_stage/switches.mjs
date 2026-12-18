@@ -13,6 +13,7 @@ import assert from 'node:assert/strict';
 const {scenarios}=JSON.parse(gunzipSync(readFileSync(new URL('../../tests/ui/fixtures/scenarios.json.gz',import.meta.url))));
 const product=pathToFileURL(resolve(process.argv[2]||'.')+'/');
 const rate=Number(process.env.CPU||1),rounds=Number(process.env.ROUNDS||3);
+const windowMs=Number(process.env.WINDOW_MS||640);
 const {chat}=scenarios.s01_stadt;
 const samples={};
 for(const [id,index] of Object.entries({desk:13,gate:17,room:19,fight:20,clear:26,corridor:33,next:35,inn:73})){
@@ -103,7 +104,7 @@ try{
         const finish=process.env.PROFILE&&round===1?await trace(cdp,logs):null;
         for(const id of route){
             const before=await metrics();
-            const row=await p.evaluate(id=>measure(id,640),id);
+            const row=await p.evaluate(([id,ms])=>measure(id,ms),[id,windowMs]);
             const after=await metrics();
             for(const metric of ['TaskDuration','LayoutDuration','RecalcStyleDuration','ScriptDuration','LayoutCount'])
                 row[metric]=(metric.endsWith('Duration')?1000:1)*(after[metric]-before[metric]);
@@ -126,6 +127,6 @@ try{
             long:rows.flatMap(r=>r.long).length,...Object.fromEntries(['submit','frame','plate','render','TaskDuration',
                 'LayoutDuration','RecalcStyleDuration','ScriptDuration','LayoutCount','dom','svg','animations'].map(k=>[k,med(k)]))};
     };
-    console.log(JSON.stringify({noIdle:!!process.env.NOIDLE,version:browser.version(),gpu,rate,rounds,memory,first:stats(logs.slice(0,route.length)),
+    console.log(JSON.stringify({noIdle:!!process.env.NOIDLE,version:browser.version(),gpu,rate,rounds,windowMs,memory,first:stats(logs.slice(0,route.length)),
         warm:rounds>1?stats(logs.slice(route.length)):null,logs},(_,v)=>typeof v==='number'?Math.round(v*100)/100:v));
 }finally{await browser.close();server.close()}

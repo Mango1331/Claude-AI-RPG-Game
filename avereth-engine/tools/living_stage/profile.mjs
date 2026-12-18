@@ -1,5 +1,5 @@
 // Loopback lab only. Cumulative, inclusive spans. Never load in the product.
-const methods=/export function (tableau|pools|camera|bridge|breathe|setScenery|renderCombat|playRig|battleArt|localActions|bindPeople)\(/g;
+const methods=/export function (tableau|pools|camera|bridge|breathe|setScenery|renderCombat|playRig|battleArt|playTrail|paintTrail|projectAtlas|indexSheets|followRoad|localActions|bindPeople)\(/g;
 export function instrument(path,data){
     if(!path.startsWith('/src/ui/stage/')||!path.endsWith('.js'))return data;
     let src=data.toString();

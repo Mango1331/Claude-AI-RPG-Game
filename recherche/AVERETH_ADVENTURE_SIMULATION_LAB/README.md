@@ -15,6 +15,7 @@ Eine gemeinsame, mechanische Simulationsengine für Kampf, Reise, Wirtschaft, Qu
 | [07 Abenteuer](07_ABENTEUER.md) | Etappe 6: `adventure()`: Gildenweg des Produkts (Registrierung, Tagesbrett, Annahme, Jagdzählung, Abgabe, Beförderung), Einkauf, Reise, Kampf, Erholung, Aufstieg in einer Schleife; Zustandsprüfungen nach jedem Schritt |
 | [08 Reihen](08_REIHEN.md) | Etappe 7: F → E mit Kaufstrategien, Risiko, Gruppen und Klassen; vorsichtig gegen riskant mit Rücksprung und dauerhaftem Tod; Geister als Todesursache der Nahkämpfer |
 | [09 Abschlussbericht](09_ABSCHLUSSBERICHT.md) | Funktionsumfang, Bedienung, Grenzen, Empfehlungen B1–B13 für die erste Balancingrunde, Fragen an die GPT-Gegenreview |
+| [10 GPT-Gegenreview](10_GPT_GEGENREVIEW.md) | Nachrechnung der E7-Reihen, Korrekturen ASL-01 bis ASL-10, Antworten auf die vier Fragen und Priorisierung B1–B13 vor dem F/E-Balancing |
 
 ## Etappenstand
 

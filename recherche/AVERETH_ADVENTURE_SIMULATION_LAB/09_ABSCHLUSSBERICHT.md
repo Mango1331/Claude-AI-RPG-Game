@@ -2,6 +2,8 @@
 
 Stand 18.12.2026 · Werkzeug `3051499f` auf [`experiment/adventure-simulation-lab`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/adventure-simulation-lab/avereth-engine/tools/sim) · Grundlage A0 .311 `5beeb9e7`, Engine `4.3.0-c.6.6.311` · **Werkzeug, keine Produktfreigabe**
 
+> **Nachtrag vom 18.12.2026** · [Unabhängige GPT-Gegenreview mit Korrekturplan](10_GPT_GEGENREVIEW.md). Die 174 Geistertode betreffen zwölf Laufbahnen, davon 164 Todesfälle in acht Läufen am Rücksprunglimit. Die Auswertung nach Ersttod und Levelabstand sowie die Grenzen der Varianten- und Gruppenvergleiche vor einer Balancingentscheidung berücksichtigen. Der ursprüngliche Bericht folgt unverändert.
+
 ## Ergebnis in Kürze
 
 - **Eine gemeinsame Simulationsengine** unter `avereth-engine/tools/sim/` führt Kampf, Reise, Wirtschaft, Klassen und Progression auf einem echten Engine-Zustand zusammen. Jedes Modul läuft einzeln, alle zusammen laufen in einer Abenteuerschleife.

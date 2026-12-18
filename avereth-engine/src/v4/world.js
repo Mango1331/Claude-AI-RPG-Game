@@ -43,6 +43,7 @@ import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../
 import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
 import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
 import { mayOpenFight, mayTake, attackCommitted } from './envelope.js';
+import { fitsDanger } from './pulse_encounter.js';
 import { soughtMatch, CAUSE_SHORT, motifOf, huntOwed } from './pulse.js';
 import { findIndividual, quarryTrail, reportedQuarry } from './quarry.js';
 import { hintUsed } from './hint_slot.js';
@@ -681,7 +682,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     };
     // PULSE package A: this turn's window as the engine decided it (auth.pulse), and the one hostile group it allows
     const pulse = auth.pulse || null;
-    const pulseHostile = new Set();
+    const pulseHostile = new Set(), pulseAttackers = new Set();
+    const regionalDanger = pulse?.kind === 'danger' && pulse.encounter;
     // .278 B1 (1D, U6, GPT-B-03): the group of the danger that cut his pause short may come on the camp unseen only where
     // no watch saw it in time (pulse.interrupt.watch.seen, decided before the story): then it is concealed from him and
     // its attack is an Ambush (combat.js, Core #24); seen in time it stays in plain sight. The reply's unseen counts
@@ -879,12 +881,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // unless the turn's window is open for DANGER (then one group) - on a leg as anywhere else. First the contact he
         // actively sought this turn (an authorized GO or a successful search, §5.8), at the place he actually reached:
         // it follows the envelope as ever, before any road or window rule. Whoever was there before is not touched.
-        if (pulse?.governs && (bornHere.has(id) || pulseArrivedNpcs.has(id)) && !s.encounter && !aheadBorn.has(id)) {
+        if (pulse?.governs && (bornHere.has(id) || pulseArrivedNpcs.has(id)) && (!s.encounter || regionalDanger) && !aheadBorn.has(id)) {
             if (!soughtMatch(s, content, [...(pulse.sought || []), ...(pulse.hunts || [])], id)) {
                 const g = s.entities[id].group || (s.entities[id].kind === 'npc' ? 'people' : id);
-                if (!(pulse.open && pulse.kind === 'danger' && (!pulseHostile.size || pulseHostile.has(g)))) {
+                const fits = fitsDanger(s, regionalDanger, s.entities[id], pulseAttackers);
+                if (!(fits && pulse.open && pulse.kind === 'danger' && (!pulseHostile.size || pulseHostile.has(g)))) {
                     const travel = pulse.exposure === 'travel';
-                    const why = pulse.open && pulse.kind === 'danger' ? 'only one hostile group was authorized' : travel ? 'this leg of the road was uneventful' : 'no new attacker was authorized in this scene';
+                    const why = !fits ? 'outside the local group or its size' : pulse.open && pulse.kind === 'danger' ? 'only one hostile group was authorized' : travel ? 'this leg of the road was uneventful' : 'no new attacker was authorized in this scene';
                     reject(d, travel ? 'road' : 'pulse', `${id} does not turn on Alaric: ${why}`);
                     const correction = travel && !pulse.open
                         ? `${entityLabel(s, id)} did not attack Alaric in the last reply: that leg of his journey was uneventful (no ambush or attack on it); no fight started. Whoever the story brought onto the road is there, nothing more.`
@@ -893,6 +896,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     return false;
                 }
                 pulseHostile.add(g);
+                pulseAttackers.add(id);
             }
         } else if (!pulse?.governs && auth.road === 'quiet' && bornHere.has(id) && !s.encounter) {
             // Patch 5 (older campaigns, commands.js roadLine): on a leg the engine gave as uneventful nobody the reply
@@ -1130,7 +1134,24 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // group line of the reply its own group; the others it brought join the one group line (as before), or with several
     // the group of their kind, else they face him together as a group of their own
     const foesTogether = () => {
-        const living = (id) => s.entities[id]?.kind === 'npc' && s.scene.present.includes(id) && statusOf(s, id) !== 'dead' && !s.party?.members?.[id];
+        // groupJoiners brings an entire hostile NPC group into openCommitted,
+        // even without another attack line. Reserve the actual attackers first.
+        // Do not turn a refused bystander into their group mate here.
+        const excluded = new Set();
+        if (regionalDanger) {
+            const roster = new Set(pulseAttackers);
+            for (const id of bornHere) {
+                const actor = s.entities[id];
+                if (actor?.kind !== 'npc' || !s.scene.threats?.includes(id) || roster.has(id)) continue;
+                if (fitsDanger(s, regionalDanger, actor, roster)) roster.add(id);
+                else {
+                    excluded.add(id);
+                    // A plural person line may already have grouped the newcomers.
+                    if (actor.group) emit({ t: 'entity.updated', d: { id, set: { group: null } } });
+                }
+            }
+        }
+        const living = (id) => !excluded.has(id) && s.entities[id]?.kind === 'npc' && s.scene.present.includes(id) && statusOf(s, id) !== 'dead' && !s.party?.members?.[id];
         const loose = [...bornHere].filter((id) => s.entities[id]?.kind === 'npc' && (s.scene.threats || []).includes(id) && !foeGroups.some((x) => x.all.includes(id)));
         const sets = foeGroups.length <= 1 ? [{ ref: foeGroups[0]?.ref, made: foeGroups[0]?.ids || [], ids: [...(foeGroups[0]?.all || []), ...loose] }]
             : foeGroups.map((x) => ({ ref: x.ref, made: x.ids, ids: [...x.all, ...loose.filter((id) => x.kind && workKind(id) === x.kind)] }));
@@ -1407,7 +1428,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 ? { ref, kind: 'npc', name: d.name || undefined, anonymous: !d.name, desc: [...(d.role ? [d.role] : []), ...(d.desc || [])], traits: (d.desc || []).join(', '), band: d.band || undefined, ...(d.newcomer ? { newcomer: true } : {}) }
                 : { ref, present: d.present !== false, kind: 'creature', name: undefined, species: member?.species || d.species, anchor: member?.anchor || d.anchor, desc: sightAt ? [d.desc[i-1]] : member ? [member.species] : spread && d.desc?.length === count ? [d.desc[i - 1]] : d.desc || [], band: member?.band || bandOf(i) || unplaced });
         }
-        const joins = kind === 'creature' && d.present !== false && s.encounter && hostileRefs.has(normText(d.ref));
+        const joins = !regionalDanger && kind === 'creature' && d.present !== false && s.encounter && hostileRefs.has(normText(d.ref));
         if (joins) grant('envelope.fight'); // introduced by this reply: an ambush or a reinforcement is the world's move
         const r = entries.length ? v3({ new: entries, ...(joins ? { combat: entries.map((e) => ({ by: e.ref })) } : {}) }, d) : { events: [], accepted: [] };
         if (joins) joinedByNew.add(normText(d.ref));
@@ -2385,7 +2406,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // Patch 7.2B: a group only with scope all; an attack of a group the engine cannot tell apart is not booked
                 const r = whoOf(d, d.who);
                 if (r.kind === 'unclear' && d.intent === 'attack') unbooked(d.who, r.why);
-                const whos = r.ids.filter((who) => !(d.intent === 'attack' && !s.encounter && !envelopeAllows(who, d)));
+                const whos = r.ids.filter((who) => !(d.intent === 'attack' && (!s.encounter || regionalDanger) && !envelopeAllows(who, d)));
                 if (!whos.length) break;
                 grant('narrated_intent');
                 v3({ intent: whos.map((who) => ({ who, intent: d.intent })) }, d);

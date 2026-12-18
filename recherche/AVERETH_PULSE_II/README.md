@@ -121,3 +121,62 @@ Die Zeitreihen sind gepaarte unabhängige Startzustände, keine fortlaufenden Sp
 2. Nutzer sichtet den [Katalog](KATALOG.md) und entscheidet über Motive, Verbindlichkeit und Übernahme. Für das spätere Balancing getrennt die Begegnungsdichte und die Folgen einer Gefahr prüfen.
 3. Erst bei Zustimmung den dann aktuellen A0-Stand abgleichen, die Änderungen zusammen mit den Tests übernehmen und eine eigene Produktversion vergeben. Bei verschobener Basis die Reise-, Welt-, Spielerhoheits- und Speicherfälle sowie die aktuelle isolierte Kampagne auf dem Integrationsstand prüfen.
 4. Im Adventure Simulation Lab später die von PULSE bestimmte Gegnergruppe anstelle der bisherigen Laborannahme auswerten. Dann gezielt über Kosten, Ressourcen, Reisezeit, Solo- und Gruppenrisiko entscheiden.
+
+
+## 6 · Unabhängiger GPT-Gegenreview (18.12.2026)
+
+**Urteil: Architektur und Begegnungsfamilien grundsätzlich zur Übernahme empfohlen; gezielte Korrekturrunde vor der Integration.** Keine neue Grundlagenforschung, kein gegenwärtiges GPT-GO für einen Produktmerge und keine persönliche Spielfreigabe.
+
+Geprüfter Produktkandidat: [`911d3f874401d8bda50152b0e04a2fee25e195a9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/911d3f874401d8bda50152b0e04a2fee25e195a9) auf `experiment/pulse-ii`, gegen A0 .313 `6a0d35d2b705cb8bf64d32e1dd5a9a073b46c2f9`. Beim Review lag main auf `fc3b3e17`. Das Adventure Simulation Lab war separat auf `82e40f87`; seine Übernahme der neuen PULSE-Auswahl steht noch aus.
+
+### 6.1 · Bewertung und eigene Belege
+
+- Die bestehende Entscheidung über Chance, Grobart, Zeitpunkt und Halt bleibt erhalten. Die Familienauswahl ist sinnvoll nach Voraussetzung, Gewicht und Variante strukturiert. 44 Familien in 478 offenen Hauptfenstern sind ein guter erweiterbarer Anfang; die 226 verschiedenen Regiezeilen sind keine 226 separaten Familien. Keine zusätzliche Modellrunde.
+- Der eigene Lauf des Katalogwerkzeugs reproduzierte 2.520 Stichprobenzeilen, 504 Reiseanfänge, 478 offene Hauptfenster und 103 Halte (83 Gefahr, 20 Hindernis). Die eigenen Tests `node --test tests/v4/pulse_ii.test.js` (8/8) und `node --test tests/ui/stage_road_pulse.test.js` (10/10) bestanden. Der Vergleich der Öffnung und Zeitpunkte mit der eingefrorenen Referenz wird durch den neuen Test gestützt.
+- Laut Implementiererbericht steigen unterschiedliche exakte Regiezeilen von 63 auf 226 und sinkt ihre mittlere Länge von 245,9 auf 137,6 Zeichen. Das ist eine erfreuliche Kontextverbesserung, aber kein gemessener Gesamtprompt-, Kosten- oder Latenzeffekt. Release 1.084/1.084 und isolierter ST-Smoke 80/80 sind Implementiererbelege, keine vom GPT erneut ausgeführten Volltests.
+- Eigene gezielte Gegenproben auf unbekannten Strecken und bei unkartierten Wildniswegen zeigen, dass die Engine-Prognose und die zulässige reale Besetzung bzw. die geographische Auswahl noch nicht durchgehend zusammenpassen. Kein natürlicher LLM-Lauf.
+
+### 6.2 · Korrekturen
+
+| ID | Priorität | Beobachtung | Empfehlung |
+|---|---|---|---|
+| GPT-P2-01 | Hoch | Anonyme mechanische Besetzung kann beim konkreten Welt-/Kampfstart in einen anderen Körperbau übergehen. | Private mechanische Auswahl verbindlich halten oder nachweislich exakt dieselbe zulässige Auswahl im Labor verwenden; verborgenes Weltwissen bleibt verborgen. |
+| GPT-P2-02 | Hoch | Unkartierte Wildnisetappen fallen trotz verfügbarer bekannter regionaler Fauna auf Banditen zurück. | Belastbare Gebiets-/Habitatbelege auch auf nicht als Straße kartierten Etappen nutzen, ohne Zwischenorte zu erfinden. |
+| GPT-P2-03 | Mittel | Kenntniszustand verändert durch Gewichte die Gefahrzusammensetzung auf identischen Straßen. | Wissen und reale Gefahr stärker trennen; reale abweichende Populationen dürfen weiter Einfluss haben. |
+| GPT-P2-04 | Mittel | Der alte Warnhinweis auf eine erkennbare gegnerische Überlegenheit fehlt in der neuen Gefahrenregie. | Gefahr über die wahrnehmbaren Umstände erkennbar machen, ohne versteckte exakte Werte zu verraten oder Gegner dem Spielerrang anzupassen. |
+
+**GPT-P2-01 – Übereinstimmung von Engine und Labor.** In [`pulse_encounter.js`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/911d3f874401d8bda50152b0e04a2fee25e195a9/avereth-engine/src/v4/pulse_encounter.js#L129-L174) entfernt `visibleEncounter` bei anonymen Gegnern den ausgewählten Körperbau aus der autorisierten Sicht. `fitsDanger` akzeptiert danach lediglich die passende Verhaltensklasse und die Gruppenobergrenze. Mehrere mechanisch unterschiedliche Anker teilen dieselbe Klasse. Eigene End-to-End-Gegenprobe: Reise Alderwatch → Matwick, Seed 23, Matwick und town.raft-end bekannt, vale-10a unbekannt; Gefahrenfenster bei Minute 140, Familie `encroach`, Auswahl zwei anonyme Schleime (`anchor: slime`). Geskriptete Erzähler-/Extractor-Antwort mit zwei feindlichen giant beetles (`anchor: arthropod`, kurze Entfernung) führte tatsächlich zur Buchung zweier Käfer als Gegner. Das ist weder ein Fehler der privaten Geografie noch eine zusätzliche Zwangskampfforderung; die Laborbeschreibung erwartet jedoch die ausgewählte mechanische Gruppe. Die bevorzugte kleine Korrektur erhält den mechanischen Anker intern für die Weltprüfung, ohne die verborgene Population, präzise Ortsdaten oder Werte in den Erzählerprompt zu geben. Falls die freie anonyme Verhaltensklasse bewusst erhalten bleiben soll, muss das Labor dieselbe mechanische Verteilung abbilden und die Abweichung ausdrücklich dokumentieren. Eine Gefahrenöffnung bleibt eine Gelegenheit, die gewählte Besetzung eine Obergrenze; keine automatische Kampfbuchung. Gezielte Gegenprobe für bekannte und unbekannte Gegner einschließlich zulässiger Bewegungs-/Kampfaufnahme und Abweichung.
+
+**GPT-P2-02 – Wildnis statt Banditen als pauschaler Ersatz.** [`roadSection`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/911d3f874401d8bda50152b0e04a2fee25e195a9/avereth-engine/src/v4/road_exposure.js#L23-L34) liefert für eine Nicht-Straßen-Etappe nur den Typ. Damit fehlen bei `roadEvidence` selbst bei bekanntem Zielhabitat die konkreten Gebietsbelege. Eigene Offline-Stichprobe: Alderwatch als Start, vier tatsächlich von `travelPlan` als `wild` gelieferte Einzelstrecken, Seeds 1–200 je Ziel (800 unabhängige Prognosen, keine durchgespielten Reisen). Alle folgenden Gefahrenöffnungen planten Banditen:
+
+| Ziel | Planminuten | Gefahrfenster (primär) | Lokale bekannte Arten u. a. |
+|---|---:|---:|---|
+| Petitioner’s Bank (vale-10a) | 170 | 25 | river slime, splitwater pike |
+| Bell Vale (vale-09c) | 30 | 6 | river slime, leaf wolf |
+| Tithe End (vale-15a) | 385 | 65 | grain imp, ford otter |
+| Icefeather (vale-03b) | 715 | 100 | ice griffin, crown griffin |
+
+Die Stichprobe setzt besuchte Zielhabitate voraus; sie ist keine weltweite Häufigkeitsschätzung. Gerade bei F/E-Aufträgen in der Wildnis ist ein plausibler regionaler Faunapfad wichtig. Bekannte verlässliche Gebiete nutzen, bei langen/grenzüberschreitenden Schätzstrecken keine künstlich genaue Zwischenposition oder Teleportation des Zielbioms annehmen. Ohne genaue Geografie darf eine regional plausible anonyme Auswahl eingesetzt werden, wenn belastbare Hinweise existieren. Nicht die eigentliche Roll-/Zeitarchitektur ändern.
+
+**GPT-P2-03 – Wissen ≠ Gefahrenzusammensetzung.** Beim eigenen Vergleich des unveränderten Katalograsters mit ausschließlich geänderten Besuchsflags blieben 83 primäre Straßengefahren erhalten. Bei besuchten Gebieten 71 Fauna/12 Banditen, bei unbesuchten 59 anonyme Fauna/24 Banditen. Einer der Gründe ist der zusätzliche Faktor 3 für Familien mit `needs` nur bei `!hidden` in `regionalEncounter`. Keine allgemeine Aussage über die langfristigen Raten. Bei ansonsten identischer geografischer Evidenz sollte fehlendes Spielerwissen nicht allein den Banditenanteil erhöhen. Wissen darf beeinflussen, was benannt/gezeigt wird; echte Unterschiede in gebuchten Vorkommen oder geografischer Evidenz sind legitim. Kleiner Gegenvergleich mit identischem Seed und unterschiedlichem Kenntnisstand, ohne starre Sollquote oder neues Balancing.
+
+**GPT-P2-04 – Sichtbare Gefahr.** Der alte Hinweis, erkennbare Überlegenheit wahrnehmbar zu machen, fehlt in der neuen Anweisung „Show numbers and intent, never stats“. Für eine spielbare Entscheidung ist es wichtig, dass überlegene Gegner (auch höhere Ränge auf der Reise eines F-Abenteurers) als bedrohlich erkennbar sind. Mit vorhandener Information ggf. ein grobes Gefahrensignal und in erster Linie beobachtbare Merkmale verwenden; keine exakten geheimen Werte, keine künstliche Anpassung an die Spielerlevel. F soll nicht aus Sicherheitsgründen leichter werden. Der Spieler entscheidet weiterhin selbst über Kampf, Ausweichen, Rückzug oder Verhandlung, soweit sinnvoll.
+
+### 6.3 · Spielgefühl, kreative Ergänzung
+
+Positiv sind territoriales Verhalten, unterschiedliche friedliche/neutrale/feindliche Motive, regionale Kulturen, Hinterhalte/Scheinangriffe und gedämpfte Wiederholung. Die Voraussetzungen sind eine gute Basis für weitere Begegnungen nach demselben Muster wie bei Questfamilien. Viele sehr kleinteilige, rätselhafte Handwerks-, Siegel- oder Ritualmotive tragen Atmosphäre, aber nicht unbedingt eine unmittelbar interessante Handlung. Ergänzend etwa fünf bis acht praktisch spielbare Begegnungsfamilien oder Ersatz redundanter Motive empfehlen:
+
+- verletzte oder heimkehrende Abenteurergruppen (mit glaubwürdigen Spuren ihres Abenteuers), rivalisierende Gruppen auf dem Weg zu einem Dungeon;
+- Karawane mit beschädigtem Wagen, reisender Händler, Jäger beim Abtransport ihrer Beute;
+- Wachen/Patrouillen bei gewöhnlicher Arbeit, Flüchtende mit glaubwürdiger Gefahrwarnung;
+- beobachtbare Auseinandersetzungen zwischen unabhängigen Gruppen bzw. Monsterverhalten, das eine sichtbare Entscheidung ermöglicht.
+
+Die Beispiele sind Gestaltungsanregungen, keine Pflichtliste neuer Engine-Systeme. Regional, kulturell und nach Ort/Gefahrenlage variieren; modernes natürliches Englisch in Spieltexten. Keine automatische Questerzeugung, Handlung, Zahlung, Belohnung, Kampf- oder Zustandsbuchung. Interaktionen bleiben Spielerentscheidung; gewöhnliche Narration und NPC-Kontinuität nutzen die vorhandene Architektur. Rivalen sind Begegnungen, nicht automatisch Quests. Bestehende politische, militärische und höherstufige Systeme nicht vorwegnehmen.
+
+### 6.4 · Empfehlung zum Abschluss und zur Simulation
+
+Eine kurze Korrekturrunde auf `experiment/pulse-ii`, ohne neue Großforschung, neue Provideranfragen oder F/E-Balancing. Die vier Befunde am Code gegenprüfen; bei Zustimmung gezielt korrigieren, bei einer besseren gleichwertigen Lösung diese begründen. Familie/Gruppe und ihre reale mechanische Folge müssen für das Adventure Simulation Lab eindeutig auswertbar bleiben. Die Laboranbindung ist ein nachgelagerter Schritt auf dem gemeinsamen Simulationsbranch: bestehende Labor-Ersatzgegner (road-foes) durch Produktentscheidungen ersetzen bzw. transparent begründete Annahmen markieren; Öffnung, tatsächlichen Halt, Kampf, Gruppenbesetzung, bezahlte Zeit und Ressourcenverbrauch getrennt zählen.
+
+Prüfempfehlung für die Korrekturrunde gemäß Testarchitektur 2.0: Filter vorab mit `npm run test:quick -- --list pulse_ii stage_road_pulse stage_routes b278_camp spielerhoheit` verifizieren; die betroffenen Schutztests einmal am Korrekturkandidaten mit `npm run test:quick -- pulse_ii stage_road_pulse stage_routes b278_camp spielerhoheit` ausführen. In dieselbe PULSE-Testdatei wenige mechanische Rot/Grün-Fälle aufnehmen. Das Katalogwerkzeug `node tools/pulse_catalog.mjs` einmal am Abschlussstand, ergänzt um die gezielten Wildnis-/Kenntnisgegenproben. Kein erneuter Release-/ST-Volltest in dieser reinen Korrekturrunde ohne konkreten Regressionsgrund; die bereits erfolgte Vollabnahme wird berücksichtigt. Schlussabnahme der später beauftragten Integration am tatsächlichen Integrationsstand nach Änderungsumfang (einmal, keine doppelten Teilmengen auf gleichem Stand).
+
+Am Ende des Korrekturauftrags Commit und Push auf vorhandenem Experimentbranch, Rückmeldung und knapper Nachtrag hier im Originalbericht. Danach GPT-Gegenreview und gesonderte Integrationsentscheidung. Keine Änderung an A0, keine Änderung am Simulationsbranch in dieser Runde, keine neue Produktversion und keine persönliche Installation. GPT hat für diesen Review ausschließlich die Dokumentation ergänzt, keine Produktimplementierung vorgenommen.

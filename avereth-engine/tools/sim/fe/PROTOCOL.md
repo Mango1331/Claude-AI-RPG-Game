@@ -52,3 +52,18 @@ Gebietsbelohnung. Quick 669/669, Lab 108/108.
 R3 untersucht ein spätes freiwilliges Meisterstück, Können aus kombinierter Praxis im E-Rang,
 sichtbare Krits und einen fest besetzten Anschlusskampf nach echten Käufen. Wirkung von Attributen
 bei gleichem Budget und von Stufenabstand bei festem Gegner separat prüfen.
+
+## R3 · Bezahlte Spezialisierung
+
+Quelle bdc65baa0, 960 Kämpfe und 60 Laufbahnen, je Lauf eigener Nachkampf. Mit Präsenz
+eines Meisters kommen 14/15 gezielte Käufer an die Wunschwaffe. Der Anschlusskampf ist als
+Kaufvergleich untauglich (60/60 Rückzüge). Starter und neue Kits unterscheiden sich besonders
+beim Gebrauch des Eisblitzes. Nur Rogues nutzen ihn noch im neuen Set. Die E-Disziplin bringt
+36 zusätzliche Angebote, aber keine Magier. Gemeinsames MATK-Limit statt zusätzlichem Slot prüfen.
+180/180 gleiche Endausgänge mit und ohne Ogerreichweite. Als Regel streichen. +2 % je Stufe
+reduziert gegen feste L11-Gegner auf L17 den medianen Nettoverlust von 98 auf 79,5 HP.
+
+R4 konzentriert sich auf zwei Lücken. Bei Craft sind 0 von 75 Einsatzortkämpfen ab Stufe 22
+auf Augenhöhe. Zwei an konkrete Orte gebundene Jagdpopulationen ohne Bezug zum Spieler prüfen.
+Bei ausgereizter magischer Kraft eine nutzbare Alternative aus derselben Disziplin anbieten.
+Danach keine weitere Designrunde. Validierung mit neuen Seeds, Gruppen und Profilen.

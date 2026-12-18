@@ -23,3 +23,11 @@ Remote zu Beginn am 18.12.2026 · main `20bad54f380f745ce7289c1b31f51005137894e5
 **Sichtung.** Ein vorgeblicher Wegezoll ist als Gefahr mit Verhandlungsspielraum brauchbar, als automatische Abbuchung unzulässig. Der Fund einer einzelnen Kerbhälfte wirft eine Frage auf, ohne einen Gegenstand zu schenken. Zwei Haushalte im Dominion zanken sich darum, wer den Gast bewirten darf. Das trägt eine andere Szene als eine menschliche Wache im Schuppenkostüm. Für die seltene Sternenspalte bleibt nur ein Blick, kein Artefakt. Eine automatische Wiederkehr namentlicher Helfer würde mit dem bestehenden Hinweisplatz konkurrieren und entfällt.
 
 Als Nächstes folgen die Auswahl innerhalb des geöffneten Fensters, die Übergabe an Erzähler und Fold sowie die Verbindung zum bestehenden Schutz vor neuen Angreifern.
+
+## 3 · Gemeinsame Architektur
+
+`fb0d55f23adebdb3406da1827ab4c47538f4d656` · Die bestehende Entscheidung über Chance, Grobart und Halt bleibt maßgeblich. Eine engere Familie muss zu dieser Entscheidung passen. Erst dann bestimmen regionale Gewichte, lokale Population und Gruppenrahmen die konkrete Szene. Die zusätzlichen Schlüssel family, population, size und variant stammen aus dem jeweiligen deterministischen Fenster. Kein Verbrauch des Kampfwürfelstroms.
+
+Die Erinnerung benutzt denselben Vierer-Rückblick wie die Grobarten. Auf der Straße vermerkt die Prognose alle offenen Familien nach Minute. Erst die Buchung des zurückgelegten Teils schreibt sie in den Rückblick. Die wichtigste Begegnung ersetzt die bisherige generische Anregung im Erzählerkontext. Ältere Unterwegs-Ereignisse erhalten wenige Worte im bestehenden Straßenhinweis. Frühere Begegnungen, Wache, Wiederkehr und gesuchte Kontakte behalten ihre Wege.
+
+**Prüfung** · Ein erster Lauf zeigte bei Seed 667 am besuchten Ufer eine Übergewichtung der Banditen durch das Handelsgewicht. Dessen Wirkung auf Räuber ist jetzt begrenzt, belegte Fauna bekommt innerhalb von Gefahr mehr Gewicht. Im Originalfall bleibt der Flussschleim erreichbar. In einem weiteren echten Seed-Fenster akzeptiert die Weltverarbeitung den vorgesehenen Wolf, weist Bär und überzähligen Angreifer ab. Ohne Antwort gibt es keinen automatischen Kampf. `npm run test:quick -- pulse_ii stage_road_pulse stage_routes b278_camp spielerhoheit` 98/98. Offen sind die übrigen Länder, regionale Gegenproben und der Sichtungskatalog.

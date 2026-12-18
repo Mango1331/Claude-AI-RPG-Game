@@ -1,0 +1,15 @@
+# Avereth · PULSE II
+
+Experiment auf [experiment/pulse-ii](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/pulse-ii/avereth-engine). Keine Entscheidung über A0. Zur Übernahme gehören ein unabhängiger GPT-Gegenreview und die Nutzerentscheidung.
+
+## 1 · Bestandsaufnahme
+
+Remote zu Beginn am 18.12.2026 · main `20bad54f380f745ce7289c1b31f51005137894e5`, freigegebenes A0 .313 `6a0d35d2b705cb8bf64d32e1dd5a9a073b46c2f9`, Adventure Simulation Lab `9edd867e21a6c80e6360173b8bf1dad5aaf1c707`. Der Experimentbranch wurde von diesem A0 abgezweigt. Der lokale Dokumentationsstand .295 war überholt.
+
+- `src/v4/pulse.js` prüft Ausschlüsse und Chance. Auf kartierten Wegen liefert `road_exposure.js` je 45-Minuten-Intervall einen Kandidaten in (Start, Ende]. Nur tatsächlich erreichte Fenster zählen im Fold (`domain.js`). Ein Zug hat eine primäre Entscheidung. Bei Gefahr oder versperrendem Hindernis endet die Vorhersage. `routes.js` und `world.js` besitzen Passage und Zeit. Rast, Wache und Dungeon haben eigene Schutzregeln.
+- Sieben grobe Arten steuern bisher Halt und Schutz. Die meist ortsunabhängigen Anregungen aus `rules.pulse.cues` enthalten unter anderem Handel, Spur und Streit. Bei Gefahr bleibt die Gruppe weitgehend dem Erzähler überlassen. Die erste lokale Art am Weg ist bisher ein möglicher Hinweis.
+- `geography.js`, `habitats.js` und `population.js` verbinden 98 Landschaften, 392 Teilgebiete, Jagdprofile und gebuchte Vorkommen. Auf der Straße darf nur ein besuchtes Habitat eine benannte Population liefern. Eine Gebietsdurchfahrt erteilt kein Wissen. `hint_slot.js` führt bekannte Figuren mit versionsgebundenem Anlass wieder ein. Keine zweite Personendatei.
+- Aus [Questfamilien](../AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) übernehmen wir die Kombination aus Voraussetzung und spielbarer Situation. [WELT-34](../../ideenregister/REGISTER.md#welt-34) bleibt Zukunftsmusik. Ein Gespräch stiftet keinen Krieg oder politischen Zustandswechsel.
+- [journey](../AVERETH_ADVENTURE_SIMULATION_LAB/04_REISE.md) ruft bereits `roadPulse` auf, wählt Gegner danach noch per Labortabelle. Hier sollen aus derselben Produktentscheidung auslesbare Daten entstehen. Das Labor bleibt unberührt.
+
+**Gesichert** · `5cfe65bf13ea60d261169fe046b2b3cc8fab59e6`. Referenz über 504 Reiseanfänge (7 echte Wege × 3 Uhrzeiten × 24 Seeds), inklusive ruhiger Reisen. Vergleich der Minuten, Fenster, Grobarten, primären Chance, Wurf, Tagesphase und Halte. `npm run test:quick -- pulse_ii stage_road_pulse` 11/11. Nächster Schritt ist der Familienentwurf, danach Einbindung, Regionen und gezielte Abnahme.

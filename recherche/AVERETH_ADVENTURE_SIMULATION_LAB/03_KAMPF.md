@@ -54,12 +54,14 @@ Je Zelle: Sieg / Tod / Flucht in %. Bei n = 10 reicht das 95-%-Intervall bis etw
 
 | Klasse · Level | Wolf ±0 | Wolf +2 | Eber ±0 | Eber +2 | Bandit ±0 | Bandit +2 |
 |---|---|---|---|---|---|---|
-| Krieger L5 | 100 / 0 / 0 | 100 / 0 / 0 | 100 / 0 / 0 | 50 / 50 / 0 | 0 / 90 / 10 | 0 / 100 / 0 |
-| Krieger L15 | 100 / 0 / 0 | 100 / 0 / 0 | 40 / 60 / 0 | 0 / 10 / 90 | 0 / 90 / 10 | 0 / 90 / 10 |
+| Krieger L5 | 100 / 0 / 0 | 100 / 0 / 0 | 100 / 0 / 0 | 40 / 20 / 40 | 0 / 90 / 10 | 0 / 100 / 0 |
+| Krieger L15 | 100 / 0 / 0 | 100 / 0 / 0 | 40 / 20 / 40 | 0 / 10 / 90 | 0 / 90 / 10 | 0 / 90 / 10 |
 | Magier L5 | 100 / 0 / 0 | 100 / 0 / 0 | 100 / 0 / 0 | 100 / 0 / 0 | 0 / 90 / 10 | 0 / 100 / 0 |
-| Magier L15 | 100 / 0 / 0 | 100 / 0 / 0 | 100 / 0 / 0 | 100 / 0 / 0 | 40 / 60 / 0 | 30 / 70 / 0 |
+| Magier L15 | 100 / 0 / 0 | 100 / 0 / 0 | 100 / 0 / 0 | 100 / 0 / 0 | 40 / 60 / 0 | 10 / 90 / 0 |
 | Schurke L5 | 100 / 0 / 0 | 100 / 0 / 0 | 100 / 0 / 0 | 0 / 40 / 60 | 0 / 100 / 0 | 0 / 100 / 0 |
 | Schurke L15 | 100 / 0 / 0 | 100 / 0 / 0 | 100 / 0 / 0 | 0 / 40 / 60 | 0 / 100 / 0 | 0 / 100 / 0 |
+
+Stand nach der Fluchtregel aus Etappe 3 (Commit `5ef916bd`, siehe [04](04_REISE.md)): Verlorene Rennen enden öfter in Flucht statt Tod.
 
 ### Varianten
 

@@ -219,6 +219,8 @@ Während dieser Prüfung erschienen auf `main` der [Wirtschaftsfachplan](../AVER
 | Meta | Engine, Content-Hash, Policy-Profil, Seeds, Status |
 | Rückweg | `avereth-econ-loadout-v1` mit Ausrüstung, Trankbudget und Begegnungsmix. Das liefert die realistischen Aufbauten, die TSL-GPT-04 verlangt. |
 
+Das inzwischen ergänzte [GPT-Review der Wirtschaft](../AVERETH_WIRTSCHAFTSSIMULATION/README.md) verlangt Kennzahlen je Begegnung mit gemischten Gruppen, Guardian und Boss (WIRT-GPT-01), die Trennung von Tod, Reload und Flucht (WIRT-GPT-02) und gebuchte Gruppenanteile (WIRT-GPT-07). Der Fachplan liefert genau das: Zeilen je Begegnungskomposition, Ausgang mit getrennter Flucht und `party_share` aus `endEncounterEvents`. U13 legt die Werkzeuge gemeinsam unter `avereth-engine/tools/sim`, wie D2.
+
 Abzustimmen bleibt nur das Profilvokabular. Das Schema nennt `natürlich`, `vorsichtig`, `erfahren`. Vorschlag: dazu `anfänger` (L0) und `draufgänger` (aggressiv), siehe [Fachplan §2.2](05_FACHPLAN.md#22-policies-informationsstufen-und-profile-d3-d4). Die Spielminuten aus `combatClock` kommen als Zusatzfeld dazu, weil das Wirtschaftslabor Runden ungefähr gleich Eingaben setzt.
 
 **Reise: passt.**

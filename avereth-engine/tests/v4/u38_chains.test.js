@@ -1,0 +1,161 @@
+// U38 Anschlusscheck (.321): the two chains of the U38 order across system borders, on one event log each, refolded at
+// the end (save and reload: the log alone gives the same state).
+//   1. Start kit Bow → skill choice → purchase, outfit and refill → fight and the foes' awareness → arrows to gather and
+//      progression → save/reload.
+//   2. Dagger ↔ bow → the matching techniques and their conditions (fight, HUD, practice) → practice and PULSE.
+// Deterministic; no model call.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadProductContent, Game } from '../helpers.js';
+import { applyEvent, fold } from '../../src/state.js';
+import { scaleCreature } from '../../src/npcgen.js';
+import { playerTurn } from '../../src/engine.js';
+import { nativeAction } from '../../src/v4/native_actions.js';
+import { playerTurnV4 } from '../../src/v4/turn.js';
+import { counterOffers, tradeDraft } from '../../src/trade_input.js';
+import { validateActionSelection, availableActions } from '../../src/action_input.js';
+import { quiverView } from '../../src/v4/ammo.js';
+import { atelierModel } from '../../src/ui/stage/atelier/model.js';
+import { rewardModel } from '../../src/ui/stage/rewards-model.js';
+import { weaponNeed } from '../../src/derived.js';
+
+const c = await loadProductContent();
+const SHOP = 'npc.counter';
+
+function start(pick, seed = 5) {
+    const g = new Game(c, { seed });
+    g.turn('Rogue');
+    g.turn(pick);
+    return { log: g.log, s: g.state };
+}
+const take = (w, r) => { assert.ok(r.state, JSON.stringify(r.command)); w.log.push(...r.events); w.s = r.state; return r; };
+const put = (w, ...events) => { for (const e of events) { applyEvent(w.s, e); w.log.push(e); } };
+function foe(w, id, { band = 'SHORT', aware = true, level = 1 } = {}) {
+    const profile = scaleCreature(c.anchors.get('boar'), level, 'normal', c);
+    put(w, { t: 'entity.created', d: { entity: { id, kind: 'creature', name: null, descriptors: ['boar'], anchor: 'boar', species: 'boar', status: 'alive', location: w.s.scene.location, profile } } },
+        { t: 'scene.entered', d: { id, band, cover: 'none' } }, { t: 'scene.awareness', d: { id, level: aware ? 'aware' : 'unaware' } });
+}
+function shop(w, role) {
+    const location = w.s.scene.location, at = location + '.u38shop', back = w.s.scene.at;
+    put(w, { t: 'place.created', d: { place: { id: at, name: 'Fletcher\'s shop', location, kind: 'shop', parent: location } } },
+        { t: 'scene.moved', d: { at, location, place: 'Fletcher\'s shop', reset_present: true } },
+        { t: 'entity.created', d: { entity: { id: SHOP, name: 'Maren', kind: 'npc', status: 'alive', descriptors: ['fletcher'], location, at, template: 'commoner' } } },
+        { t: 'scene.entered', d: { id: SHOP, band: 'SHORT' } },
+        { t: 'fact.asserted', d: { fact: { id: 'f.u38shop', s: SHOP, p: 'occupation', o: role, visibility: 'public', since: { turn: w.s.turn, minute: w.s.clock.minute } } } });
+    return back;
+}
+function buy(w, rows) {
+    const lines = counterOffers(w.s, c, SHOP).filter((o) => !o.bid).flatMap((o) => o.lines.map((l) => ({ offer: o.id, ...l })));
+    const picked = rows.map(([pick, units]) => ({ line: lines.find(pick), units }));
+    assert.ok(picked.every((p) => p.line), 'on the shelf');
+    const offers = [...new Set(picked.map((p) => p.line.offer))];
+    for (const offer of offers) {
+        const draft = tradeDraft(w.s, c, { kind: 'trade.accept', party: SHOP, offer, rows: picked.filter((p) => p.line.offer === offer).map((p) => ({ id: p.line.id, units: p.units })) });
+        assert.ok(draft.ok, draft.reason);
+        const v = validateActionSelection({ id: 'buy.' + offer, ...draft.selection }, w.s, c);
+        assert.ok(v.ok, v.reason);
+        take(w, playerTurnV4(w.s, c, 'I buy them.', { c: true, commands: v.mapped.commands }));
+    }
+    return picked.map((p) => p.line);
+}
+function fight(w, skill, order) {
+    const events = [];
+    let before = w.s, r = null;
+    for (let i = 0; i < 14 && (i === 0 || w.s.encounter); i++) {
+        const target = order.find((id) => w.s.entities[id].status === 'alive');
+        before = w.s;
+        r = take(w, playerTurn(w.s, c, 'I shoot.', { intent: { kind: 'attack', skill, target }, c: true }));
+        events.push(...r.events);
+    }
+    assert.equal(w.s.encounter, null, 'the fight ended');
+    return { events, before, last: r };
+}
+// the state the log alone gives (a reload) against the state played (caches and the turn's last outcome aside)
+const same = (a, b) => {
+    const strip = (x) => JSON.parse(JSON.stringify({ ...x, last: undefined }));
+    assert.deepEqual(strip(a), strip(b));
+};
+
+test('U38 chain 1: Bow start kit → skill choice → buy, outfit, refill → fight with a second foe alerted → arrows and growth → reload', () => {
+    const w = start('Bow: Aimed Shot + Quick Shot');
+    // the start kit and the choice
+    assert.equal(w.s.creation.style, 'rogue.bow');
+    assert.deepEqual(Object.keys(w.s.entities.pc.sheet.skills).filter((k) => !/basic/.test(k)).sort(), ['ranger.aimed_shot', 'ranger.quick_shot']);
+    assert.deepEqual([quiverView(w.s, c).total, quiverView(w.s, c).capacity], [20, 20], 'a worn quiver of 20 arrows');
+    // a fletcher of the city: plain arrows in a city lot, a quiver of quality; one purchase each
+    put(w, { t: 'coin.changed', d: { id: 'pc', value: 400, delta: 350, why: 'test' } });
+    const back = shop(w, 'fletcher');
+    const [arrows, better] = buy(w, [[(l) => l.what === 'Standard Arrow', 30], [(l) => l.profile?.slot === 'quiver' && l.profile.quality !== 'common', 1]]);
+    assert.equal(arrows.qty, 60, 'a city lot');
+    // the outfit plan puts the new quiver on (preview, confirm), the old one goes into the pack
+    const m = atelierModel({ state: w.s, content: c, chat: [], profile: 'u38' });
+    const piece = m.pack.find((x) => x.slot === 'quiver' && x.on && x.name !== m.worn.find((y) => y.slot === 'quiver')?.name);
+    assert.ok(piece, 'the bought quiver is offered in the fitting room');
+    const plan = m.project({ quiver: piece.anchor });
+    take(w, nativeAction(w.s, c, plan.command, w.log.length));
+    const q = quiverView(w.s, c);
+    assert.equal(q.name, piece.name);
+    assert.ok(q.capacity > 20, `the better quiver holds more (${q.capacity})`);
+    take(w, nativeAction(w.s, c, '#quiver fill', w.log.length));
+    assert.equal(quiverView(w.s, c).total, quiverView(w.s, c).capacity, 'filled from the pouch');
+    void better;
+    // out again; a boar he shoots and a second one near that has not noticed him: one fight of both
+    put(w, { t: 'scene.moved', d: { at: back, location: w.s.scene.location, reset_present: true } });
+    foe(w, 'mon.a', { band: 'SHORT', level: 2 });
+    foe(w, 'mon.b', { band: 'MEDIUM', aware: false });
+    const atHand = quiverView(w.s, c).total;
+    const f = fight(w, 'ranger.aimed_shot', ['mon.a', 'mon.b']);
+    const started = f.events.find((e) => e.t === 'encounter.started').d.encounter;
+    assert.deepEqual(Object.keys(started.combatants).sort(), ['mon.a', 'mon.b', 'pc'], 'the second boar is alerted (U38-03)');
+    assert.equal(f.events.filter((e) => e.t === 'encounter.started').length, 1);
+    const back2 = f.events.find((e) => e.t === 'ammo.recoverable')?.d;
+    assert.ok(back2?.fired >= 2, 'his shots are counted');
+    assert.equal(atHand - quiverView(w.s, c).total, back2.fired, 'every shot took one arrow from the quiver');
+    // the plate: "N of M", open (no foe left); gathering once; growth of the technique he used
+    const plate = rewardModel({ before: f.before, after: w.s, events: f.last.events }, c);
+    assert.equal(plate.arrows.fired, back2.fired);
+    assert.equal(plate.arrows.blocked, null);
+    if (plate.arrows.n) {
+        const g = take(w, nativeAction(w.s, c, '#quiver recover', w.log.length));
+        assert.ok(g.events.some((e) => e.t === 'ammo.recovered'));
+    }
+    assert.ok(f.events.some((e) => e.t === 'skill.progress' && e.d.skill === 'ranger.aimed_shot'), 'Aimed Shot grows');
+    assert.ok(w.s.career.style.Precision >= 1, 'his class development reads the aimed work of the bow (Precision)');
+    // save and reload: the log alone
+    same(fold(w.log), w.s);
+});
+
+test('U38 chain 2: Dagger ↔ bow – the techniques follow the weapon in fight, HUD and practice; practice runs like a rest', () => {
+    const w = start('Dagger: Evasive Step + Fan of Blades');
+    assert.equal(w.s.creation.style, 'rogue.dagger');
+    const fan = c.skills.get('rogue.fan_of_blades');
+    // a bow from his pack: the outfit plan's #equip
+    put(w, { t: 'item.changed', d: { id: 'pc', item: 'starter_shortbow_r2', qty: 1, why: 'test' } });
+    take(w, nativeAction(w.s, c, '#equip Starter Shortbow', w.log.length));
+    assert.equal(w.s.entities.pc.sheet.equipment.weapon, 'starter_shortbow_r2');
+    const sheet = () => w.s.entities.pc.sheet;
+    assert.equal(weaponNeed(fan, 'bow'), 'a dagger or a sword in hand');
+    // the atelier, the fight's list and practice give the same answer
+    const m = atelierModel({ state: w.s, content: c, chat: [], profile: 'u38' });
+    assert.equal(m.skills.find((k) => k.id === 'rogue.fan_of_blades').needs, 'a dagger or a sword in hand');
+    foe(w, 'mon.a', { band: 'SHORT' });
+    assert.ok(!availableActions(w.s, c).actions.some((a) => a.skill === 'rogue.fan_of_blades'), 'not offered with the bow');
+    assert.ok(availableActions(w.s, c).actions.some((a) => a.skill === 'weapon.bow_shot'), 'the bow\'s own shot is');
+    assert.match(nativeAction(w.s, c, '#practice Evasive Step 1h', w.log.length).command.panels[0], /Not with foes at hand/, 'no practice beside a foe');
+    // the foe goes; practising the blade technique with the bow in hand is refused with its reason, nothing booked
+    put(w, { t: 'entity.status', d: { id: 'mon.a', status: 'dead' } });
+    const refused = nativeAction(w.s, c, '#practice Fan of Blades 1h', w.log.length);
+    assert.ok(!refused.events.some((e) => e.t === 'time.advanced'), 'no time for a practice he cannot do');
+    assert.match(refused.command.panels[0], /NOT PRACTISING — Fan of Blades needs a dagger or a sword in hand \(draw it first\)/);
+    // his own practice of a technique without a weapon bond (Evasive Step) runs like a rest
+    const p = take(w, nativeAction(w.s, c, '#practice Evasive Step 1h', w.log.length));
+    assert.ok(p.events.some((e) => e.t === 'pulse.rolled'), 'the turn\'s window decides on it');
+    assert.equal(p.events.filter((e) => e.t === 'time.advanced').reduce((n, e) => n + e.d.minutes, 0) <= 60, true);
+    // back to the dagger: Fan of Blades is his again – in practice too
+    take(w, nativeAction(w.s, c, '#equip Starter Dagger', w.log.length));
+    assert.equal(sheet().equipment.weapon, 'starter_dagger_r2');
+    assert.equal(weaponNeed(fan, 'precision'), null, 'the dagger');
+    const again = take(w, nativeAction(w.s, c, '#practice Fan of Blades 1h', w.log.length));
+    assert.ok(again.events.some((e) => e.t === 'growth.session' && e.d.skill === 'rogue.fan_of_blades'));
+    same(fold(w.log), w.s);
+});

@@ -27,6 +27,7 @@
 //
 // Pure functions of the state; nothing here calls an LLM.
 import { skillOf, npcTemplate } from '../content.js';
+import { weaponNeed, weaponOf } from '../derived.js';
 import { calibration, affinityFor, defineSkill, learnSkill, fightQualifies, practiceProgress, skillDefErrors, disciplineTags } from '../skills.js';
 import { composeSkill, composeTags, composeAspects, composerFunctions, techniqueSignature, sameTechnique, acquiredTechnique, techniqueOf } from '../skill_composer.js';
 import { applyEvent } from '../state.js';
@@ -483,6 +484,10 @@ export function learningActivity(s, content, c, minutes, start) {
     if (!minutes) return { status: 'clarify', reason: 'how long?', line: `CLARIFY — How long does he ${c.kind}? Name a duration ("for 2 hours") or an end ("until evening").` };
     const parts = dayParts(start, minutes);
     const span = `${minutes} min`;
+    // U38 (.321, Anschlusscheck): practising a technique bound to a weapon takes that weapon in hand, the one weapon rule
+    // of the fight and the HUD (derived.js weaponNeed): Fan of Blades with a bow in hand is no practice of it
+    const need = known && c.kind === 'train' ? weaponNeed(known, weaponOf(sheet, content)?.family) : null;
+    if (need) return { status: 'refused', reason: 'weapon', line: `NOT PRACTISING — ${known.name} needs ${need} (draw it first); nothing is booked, no time passes for it.` };
     if (known) {
         const r = R(content).train_pp;
         const events = [];

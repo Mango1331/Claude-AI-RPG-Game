@@ -59,3 +59,24 @@ Goldkette 50 Start −20 Gilde +8 Beutegold +620 Quest = 658. Vier `proof.checke
 - Positive Gegenproben: beide Dungeon-Gegnergruppen gemeinsam in Initiative (M61/M77; group/slot), Ratten B/D gemeinsam (M43); Questabrechnung 4/4 erfolgreich; XP/Gold konsistent; echte Krits, Gegenstandseffekt, dynamische Entwicklung und Rang-E-Auswahl nachgewiesen. Keine Aussage, dass alle vorherigen U36-Befunde behoben seien.
 - **Priorisierung:** (1) U37-01/02 Reise- und Bewegungsdarstellung; U37-13 Entwicklungshinweis. (2) U37-03/04/05/06 als fokussierte Begegnungsregeln, Entscheidung zur Reaktion vor Initiative und zu Gruppentypen vor Produktänderung. (3) U37-07/08/09/10/11/12 Jagd/Board/Questkomfort, kurze Gen-Pfade; U37-14 erklärbare Klassenoptionen. (4) U37-15 separate Figuren/Asset-Runde. U36-01/18/21 und bestehende Rig-Idee nicht als neue Fehler doppelt erfassen.
 - Kein pauschaler neuer Balancepatch und keine unnötigen 200k+ neuen Jobs. Fährte weiter persönlicher Teststand; wenn Nutzer mechanische Reaktionsregeln ändert, gezielter Regressionstest mit 1× XP und kontrollierter Begegnung. Keine neue Freigabe über vorhandenen .315-Stand hinaus.
+
+## 6. U37-16 – Planbare, flexible Klassenevolution (Diskussion während der E-Fortsetzung)
+
+**Status: offener Design- und Prüfpunkt für die gemeinsame Auswertung nach Ende des laufenden U37; keine vorgezogene Implementierung. Ergänzt U37-14 (Erklärung der Klassenangebote).**
+
+Nutzerziel: Ein Spieler soll schon beim Start eine gewünschte spätere Klassenidentität im Kopf haben und diese durch seinen tatsächlichen Spielstil bewusst anstreben können. Keine starren Evolutionsbäume, keine garantierte Klasse allein durch einen Namen oder eine Auswahl. Die Engine soll auch ungewöhnliche, klassenübergreifende Entwicklungen zuverlässig erkennen.
+
+Konkrete Beispiele aus der Diskussion:
+- Agiler Duellant aus Warrior: Quick Strike, AGI-Investitionen, schnelle Nahkampftechniken, gegebenenfalls Parade/Konter und passende Waffe.
+- Agiler bzw. präziser Duellant aus Rogue: Precision, AGI/PER, Razor Cut, Long Lunge, passende Waffe. Beide Ausgangsklassen sollen eine verwandte Identität erreichen können, ggf. mit unterschiedlichen Boni.
+- Rogue mit STR-Investitionen und tatsächlich verwendeter STR-basierter Langwaffe: mögliche Entwicklung in Richtung beweglicher Speer-/Schwertkämpfer statt automatischer Festlegung auf Dolch/Precision.
+- Weitere illustrative Mischpfade: Warrior mit INT und erlernter Magie (Spellblade), Mage mit Nahkampf und magischer Verstärkung (Arcane Knight). Namen und Boni sind Beispiele, kein beschlossener Kanon.
+
+Nach Abschluss des Runs gezielt prüfen:
+1. Ist-Analyse von class_growth.js, Karriere-/Skillhistorie und tatsächlichen E-Angeboten: Gewichtung von Ausgangsklasse, Attributinvestitionen, verwendeten Waffenfamilien, Skills/Tags, Kampfverhalten, Passiven und Feats. Ausgerüstete Waffe von nachgewiesener Nutzung unterscheiden; prüfen, welche Daten überhaupt dauerhaft vorhanden sind.
+2. Erreichbarkeit der gewünschten Entwicklung mit beiden Startklassen und ungewöhnlichen Mischbuilds. Prüfen, ob Waffenzugang, Skalierung, Skillvoraussetzungen und verfügbare Lernquellen diese Pfade praktisch ermöglichen. Keine Behauptung, dass Quick Strike oder eine bestimmte Waffe bereits garantiert zum Duelist führt.
+3. Langfristige Entwicklung soll stärker zählen als kurzfristiger Ausrüstungswechsel oder einzelne Aktionen; keine irreversiblen Sackgassen durch Startklasse, keine triviale Farming-/Manipulationsstrategie. Sinnvolle spätere Richtungsänderungen ermöglichen.
+4. Hero Workshop: verständliche Entwicklungstendenzen bereits vor dem Rangwechsel, tatsächliche Gründe aus der Historie bei Angeboten, optional erkennbare mögliche Richtungen. Keine erfundenen Prozentwerte oder garantierten Klassennamen; konkrete UI-Ausgestaltung noch offen.
+5. Bestehende F/E-Mechanik und spätere D/C-Erweiterbarkeit gemeinsam berücksichtigen. Falls nötig kleine deterministische Vergleichslaufbahnen mit unterschiedlichen Builds, keine erneute große Balancekampagne. Erst Ist-Befund und Designentscheidung, dann gezielter Patch nach Nutzerfreigabe.
+
+Der laufende E-/Proven-Spieltest bleibt unverändert auf .315. Dieser Punkt ist ein zusätzlicher Auftrag für die spätere Gesamtauswertung, kein bereits nachgewiesener Produktfehler.

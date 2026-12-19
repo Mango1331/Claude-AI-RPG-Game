@@ -48,7 +48,7 @@ export function directions(s, content) {
     const agile = used('Agile') >= 2 && sh.stats.AGI > 5 ? used('Agile') : 0;
     const scores = [
         ['offense', tags('Martial') + used('offense') * 4 + (used('Martial') + used('Strike')) * 3 + invested('STR')],
-        ['defense', tags('Defense') + used('defense') * 7 + used('Defense') * 2 + invested('VIT') + deeds('VIT')],
+        ['defense', tags('Defense') + used('defense') * 7 + used('Defense') * 2 + (used('armor.Heavy')>=2 ? used('armor.Heavy') : 0) + invested('VIT') + deeds('VIT')],
         ['arcane', tags('Arcane') + used('Arcane') * 5 + (tags('Arcane') ? invested('INT') + deeds('INT') : 0)],
         ['precision', tags('Precision') + used('Precision') * 5 + (tags('Precision') ? invested('PER') + deeds('PER') : 0)],
         ['mobility', tags('Mobility') + used('Mobility') * 5 + agile * 2 + (tags('Mobility') || agile ? invested('AGI') + deeds('AGI') : 0)],
@@ -68,11 +68,11 @@ export function directions(s, content) {
 export function directionReason(direction, evidence) {
     const {style = {}, attributes = {}, known = {}} = evidence || {};
     const [stat, ...tags] = ({
-        offense:['STR','offense','Martial','Strike'], defense:['VIT','defense','Defense'],
+        offense:['STR','offense','Martial','Strike'], defense:['VIT','defense','Defense','armor.Heavy'],
         precision:['PER','Precision'], mobility:['AGI','Mobility','Agile'], arcane:['INT','Arcane'],
         control:['WIL','Control'], hybrid:[null,'Arcane','Martial','Precision','Strike'], endurance:['VIT']
     })[direction] || [];
-    const label = {Strike:'STR weapon wins',Agile:'Agile technique wins',offense:'Attacking',defense:'Defending'};
+    const label = {'armor.Heavy':'Heavy armor wins',Strike:'STR weapon wins',Agile:'Agile technique wins',offense:'Attacking',defense:'Defending'};
     return [direction, ...tags.flatMap(t => style[t] ? [(label[t] || t)+' ×'+style[t]] :
         known[t] ? [known[t]+' known '+t] : []), attributes[stat] && stat+' '+attributes[stat]].filter(Boolean).join(' · ');
 }

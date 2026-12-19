@@ -95,7 +95,7 @@ function toolbar(menu,cs,panel,api) {
         const info=[skill?.range,skill?.amount && skill.amount+' '+skill.resource.toUpperCase(),
             skill?.short && 'insufficient',skill?.arrows && skill.arrows+' × arrow'].filter(Boolean).join(' · ');
         return button(`data-avs-action="${esc(a.key)}" title="${esc(a.label)}"${hot?` data-avs-skill="${key}" aria-keyshortcuts="${key}"`:''}`,
-            `${hot?'<kbd>'+key+'</kbd>':''}${icon(a)}<span>${esc(names[a.key]||a.label)}${info?'<small>'+esc(info)+'</small>':''}</span>`,
+            `${hot?'<kbd>'+key+'</kbd>':''}${icon(a)}<span>${esc(a.kind==='sprint' && a.label.includes(' STA') ? a.label : names[a.key]||a.label)}${info?'<small>'+esc(info)+'</small>':''}</span>`,
             cs.choice.action===a.key,api.planning ? !usable(api,a.skill) : api.blocked || cs.busy);
     }).join('');
     return `<div class="ac-tabs">${tabs.map(g=>button(`data-avs-group="${g}"`,groups[g],g===here)).join('')}</div>

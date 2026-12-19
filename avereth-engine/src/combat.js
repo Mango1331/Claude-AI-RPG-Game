@@ -11,7 +11,7 @@ import { Dice } from './rng.js';
 import { tradeObject, heldAmmo } from './v4/trade.js';
 import { opensViolence } from './policy.js';
 import { actorTraits } from './v4/envelope.js';
-import { deriveCharacter, rawPower, rawPowerText, actionsOf } from './derived.js';
+import { armorClass, itemOf, sprintCost, deriveCharacter, rawPower, rawPowerText, actionsOf } from './derived.js';
 import { defeatXp, awardXp, splitPool, strengthOf } from './progression.js';
 import { scaleCreature } from './npcgen.js';
 import { bandIndex, bandName, clone, num, roundHalfUp } from './util.js';
@@ -44,6 +44,7 @@ export function characterCombatant(state, id, content, side) {
             level: s.level, rank: dv.rank, class: s.class, ...(s.evolution ? { evolution: { id:s.evolution.id, name:s.evolution.name, rank:s.evolution.rank, quality:s.evolution.quality } } : {}), stats: { ...effectiveStats(s, content) }, max_hp: dv.maxHp, max_mp: dv.maxMp,
             max_sta: dv.maxSta, atk: dv.atk, matk: dv.matk, def: dv.def, mdef: dv.mdef, init: dv.init, type: 'normal',
             // Patch 9A: his learned Skills and the plain attack of the weapon he holds (src/derived.js actionsOf)
+            armor_class: armorClass(itemOf(s.equipment?.armor,content)),
             actions: actionsOf(s, content, rulesetOf(state), state),
             weapon_family: (Object.values(s.equipment || {}).map((r) => (typeof r === 'string' ? content.items.get(r) : r))
                 .find((it) => it && it.slot === 'weapon') || {}).family || null,
@@ -1028,10 +1029,18 @@ export function sprintAction(ctx, actorId, dir, focusId = null, { validateOnly =
     const actor = enc.combatants[actorId];
     if (!actor || !['closer', 'away'].includes(dir)) return { illegal: 'Invalid movement direction' };
     const record = { round: enc.round, actor: actorId, kind: 'sprint', dir };
+    const cost=sprintCost(actor.fixed.armor_class,actor.fixed.stats?.STR);
+    if (cost && !(actor.current.sta >= cost)) return {illegal:'Combat sprint requires '+cost+' STA in this armor.'};
+    const pay=()=>{
+        if(!cost)return;
+        record.cost={resource:'sta',amount:cost,before:actor.current.sta,after:actor.current.sta-cost};
+        actor.current.sta-=cost;
+    };
     if (enc.line) {
         const path=projectMove(enc,actorId,dir,focusId,{state:ctx.state,direction,sprint:true});
         if(path.illegal) return path;
         if(validateOnly) return {legal:true,...path};
+        pay();
         placeActor(enc,actorId,path.to);
         return {...record,focus:focusId,...path,change:[path.from,path.via,path.to].join(' → ')};
     }
@@ -1046,6 +1055,7 @@ export function sprintAction(ctx, actorId, dir, focusId = null, { validateOnly =
             if (!any) return { illegal: dir === 'closer' ? SPRINT_SHORT : `${step === 2 ? 'Sprint: ' : ''}The edge of the encounter is reached. Flee to leave it.` };
         }
         if (validateOnly) return { legal: true };
+        pay();
         const changes = [];
         for (const c of Object.values(enc.combatants)) {
             if (c.id === 'pc' || !alive(c) || (focusId && c.id !== focusId)) continue;
@@ -1059,6 +1069,7 @@ export function sprintAction(ctx, actorId, dir, focusId = null, { validateOnly =
     if (after < 0) return { illegal: SPRINT_SHORT };
     if (after > 3) return { illegal: 'A sprint does not leave the fight: only a flight does.' };
     if (validateOnly) return { legal: true };
+    pay();
     actor.current.band = bandName(after);
     actor.current.cover = 'none';
     return { ...record, change: `${bandName(before)} -> ${bandName(before + shift)} -> ${actor.current.band}` };

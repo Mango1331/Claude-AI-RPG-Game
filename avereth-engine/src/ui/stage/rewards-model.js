@@ -3,7 +3,7 @@ import {gearFeature} from '../../gear.js';
 import {equipmentComparison} from '../../v4/items.js';
 // Display projections for the player, based on a single already committed message.
 // No award tables, no dice, no use of narrative predictions or NPC inventories.
-import { itemOf, rankOf } from '../../derived.js';
+import { armorLine, itemOf, rankOf } from '../../derived.js';
 import { skillOf, questVisible } from '../../content.js';
 import { guildRankOf } from '../../hud.js';
 import { knownPlace } from '../../v4/place_book.js';
@@ -34,7 +34,7 @@ export function gearSummary(s, content) {
         if (!eq[slot] || (typeof eq[slot] === 'string' && !content.items.has(eq[slot]))) return [];
         const gear = itemOf(eq[slot], content);
         if (!gear.name || gear.hidden) return [];
-        return [{ slot, name: gear.name, icon: emblem(gear, { ...gear, slot }), effects: [values(gear),gearFeature(gear.profile)].filter(Boolean).join(' · ') }];
+        return [{ slot, name: gear.name, icon: emblem(gear, { ...gear, slot }), effects: [values(gear),armorLine(gear,s.entities.pc.sheet,content),gearFeature(gear.profile)].filter(Boolean).join(' · ') }];
     });
 }
 

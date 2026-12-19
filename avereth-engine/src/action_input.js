@@ -7,7 +7,7 @@ import { lineBand, projectedStep,projectMove,visibleToPc } from './party_line.js
 import {negotiators,checkTerms,counterConsentError,identifiesRecipient,literalQuote,offeredTerms} from './v4/surrender.js';
 // Host-owned typed choices. These are inputs to the existing Engine, never events or model authority.
 import { hash32, clone, BANDS } from './util.js';
-import { actionsOf, deriveCharacter } from './derived.js';
+import { sprintCost, actionsOf, deriveCharacter } from './derived.js';
 import { rulesetOf, skillOf, itemEffectOf } from './content.js';
 import { reachOnly, attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, joinHelper, addCombatant, alive, sprintAction, moveAction } from './combat.js';
 import { knownHandle, knownRole, visibleHere } from './ui/model/visibility.js';
@@ -663,7 +663,9 @@ export function availableActions(state,content) {
     // .282 K9 (S2): a sprint, two bands as the whole turn (no attack, no flight); User29 P04: before a fight too, with a
     // visible foe here (sceneSprint), never while a fight begins
     const sceneRun=!state.encounter && !state.pending_combat?.length && !sceneSprint(state,{dir:'away'}).none?.startsWith('no tactical target');
-    if(state.encounter || sceneRun) for(const dir of ['closer','away'])actions.push({key:`sprint:${dir}`,kind:'sprint',dir,label:state.encounter?(dir==='closer'?'Sprint closer (full turn, two bands)':'Sprint away (full turn, two bands)'):(dir==='closer'?'Sprint closer (full action, two bands, breaks stealth)':'Sprint away (full action, two bands)'),needsTarget:sideChoice(state,dir),optionalTarget:true});
+    const pc=state.encounter?.combatants?.pc;
+    const burden=sprintCost(pc?.fixed.armor_class,pc?.fixed.stats?.STR);
+    if(state.encounter || sceneRun) for(const dir of ['closer','away'])actions.push({key:`sprint:${dir}`,kind:'sprint',dir,label:state.encounter?(dir==='closer'?'Sprint closer (full turn, two bands)':'Sprint away (full turn, two bands)')+(burden?' · '+burden+' STA':''):(dir==='closer'?'Sprint closer (full action, two bands, breaks stealth)':'Sprint away (full action, two bands)'),needsTarget:sideChoice(state,dir),optionalTarget:true});
     const refs=[...Object.keys(state.objects || {}),...Object.keys(state.entities.pc.sheet.inventory || {}).map(id=>`item.${id}`)],seen=new Set();
     for(const ref of refs){
         const o=tradeObject(state,content,ref);

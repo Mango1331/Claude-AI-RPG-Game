@@ -4,7 +4,7 @@ import {pointPreview} from '../../../commands.js';
 import {statusModel} from '../../model/status.js';
 import {inventoryModel} from '../../model/panes.js';
 import {growthModel} from '../../model/growth.js';
-import {itemOf,deriveCharacter,weaponAttackOf} from '../../../derived.js';
+import {armorLine,itemOf,deriveCharacter,weaponAttackOf} from '../../../derived.js';
 import {effectsNow} from '../../../proficiency_display.js';
 import {rulesetOf,skillOf} from '../../../content.js';
 import {promotionPp} from '../../../skills.js';
@@ -17,7 +17,7 @@ import {history,chapters} from './history.js';
 
 export const slots=['weapon','armor','offhand','clothing'];
 const describe=p=>({...p,description:passiveEffects(p),when:passiveWhen(p)});
-const gear=p=>({feature:gearFeature(p.profile||p),mark:(p.profile||p).effects?.[0]?.name,slot:p.slot,rank:p.rank,quality:p.quality||p.profile?.quality,family:p.family,
+const gear=(p,sh,c)=>({feature:[armorLine(p,sh,c),gearFeature(p.profile||p)].filter(Boolean).join(' · '),mark:(p.profile||p).effects?.[0]?.name,slot:p.slot,rank:p.rank,quality:p.quality||p.profile?.quality,family:p.family,
     atk:p.atk,matk:p.matk,def:p.def,mdef:p.mdef});
 
 export function atelierModel(api) {
@@ -44,7 +44,7 @@ export function atelierModel(api) {
         const ref=sh.equipment[w.slot],piece=itemOf(ref,c);
         const id=typeof ref==='string'?'item.'+ref:ref.object||ref.id;
         const without = {...sh,equipment:{...sh.equipment,[w.slot]:null}};
-        return {...gear(piece),notes:compareEffects(s,c,without,sh),slot:w.slot,name:w.name,anchor:log.identity(id),off:w.unequip};
+        return {...gear(piece,sh,c),notes:compareEffects(s,c,without,sh),slot:w.slot,name:w.name,anchor:log.identity(id),off:w.unequip};
     });
     const pack=bag.groups.flatMap(g=>g.items.map(a=>{
         const obj=s.objects[a.id],src=obj?.source;
@@ -53,7 +53,7 @@ export function atelierModel(api) {
             obj?.kind==='resource'?'Material':a.quest||obj?.kind==='document'?'Documents':
             p?.kind==='skill_source'?'Learn':['food','consumable'].includes(a.use)?'Consumables':'Other';
         const source=({special_reward:'Special loot',loot:'Combat loot',bought:'Purchased',guild:'Guild'})[src?.how] || null;
-        const piece=category==='Equipment' && p?.slot && slots.includes(p.slot)?gear(p):null;
+        const piece=category==='Equipment' && p?.slot && slots.includes(p.slot)?gear(p,sh,c):null;
         const reason=piece && rankRefusal(c,sh.level,{...p,kind:'gear',title:a.name});
         // Sorting needs only the stat projection. Only a selected piece invokes
         // the transaction validator, never one full world clone per inventory row.

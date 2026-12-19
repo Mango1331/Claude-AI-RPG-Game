@@ -20,6 +20,23 @@ export function itemOf(ref, content) {
     return ref;
 }
 
+// Use locked base/family only. A cosmetic name cannot reclassify saved equipment.
+export function armorClass(piece) {
+    const p = piece?.profile || piece;
+    const base = p?.family || p?.base;
+    return ({light_armor:'Light',medium_armor:'Medium',heavy_armor:'Heavy'})[base] || null;
+}
+export function sprintCost(category,strength) {
+    return category==='Heavy' ? (strength>=15 ? 3 : 5) : category==='Medium' ? 2 : 0;
+}
+export function armorLine(piece,sheet,content) {
+    const category=armorClass(piece);
+    if (!category) return '';
+    const str=sheet ? effectiveStats(sheet,content).STR : 0;
+    return category+' armor · combat sprint '+sprintCost(category,str)+' STA'+
+        (category==='Heavy' ? ' (5 below STR 15, 3 at STR 15+)' : '');
+}
+
 /** The weapon a sheet holds (its weapon slot), or null. */
 export function weaponOf(sheet, content) {
     return Object.values(sheet?.equipment || {}).map((r) => itemOf(r, content)).find((it) => it && it.slot === 'weapon') || null;

@@ -14,7 +14,7 @@ import { mintGear, gearFeature } from '../gear.js';
 // keeps its `use` and, for food, `fresh_until`. A document or a trophy is kept, never used up.
 import { normText, slug, hash32 } from '../util.js';
 import { itemTemplateOf, restoreTemplateOf, weaponFamily } from '../content.js';
-import { rankOf, rankIndex, deriveCharacter } from '../derived.js';
+import { armorLine, rankOf, rankIndex, deriveCharacter } from '../derived.js';
 import { composerFunctions, composeTags, composeAspects } from '../skill_composer.js';
 
 const cache = new WeakMap();
@@ -210,7 +210,7 @@ export function gearText(profile, {feature=true}={}) {
     if (profile === null) return 'ordinary item; no combat stats';
     if (profile?.kind !== 'gear') return '';
     const stats = ['atk', 'matk', 'def', 'mdef'].filter(k => profile[k]).map(k => `${k.toUpperCase()} ${profile[k]}`).join(', ');
-    return [`${profile.rank} ${profile.slot}: ${stats}`,feature && gearFeature(profile)].filter(Boolean).join(' · ');
+    return [`${profile.rank} ${profile.slot}: ${stats}`,armorLine(profile),feature && gearFeature(profile)].filter(Boolean).join(' · ');
 }
 
 export function equipmentComparison(state, content, p) {
@@ -223,7 +223,7 @@ export function equipmentComparison(state, content, p) {
     });
     const blocked = rankRefusal(content,sheet.level,p);
     const effects = blocked ? [] : gearComparison(state,content,p);
-    return [p.rank, p.quality, ...stats, !effects.includes(gearFeature(p)) && gearFeature(p), ...effects, blocked].filter(Boolean).join(' · ');
+    return [p.rank, p.quality, armorLine(p,sheet,content), ...stats, !effects.includes(gearFeature(p)) && gearFeature(p), ...effects, blocked].filter(Boolean).join(' · ');
 }
 
 /** Player-visible confirmed offers. A price is for the stated lot; comparisons use the actual equipped snapshot. */

@@ -266,3 +266,38 @@ test('Gear · equipment-only maxima, contact and physical resistance remain sepa
     wear(s,profile('sword','balance'));
     assert.equal(passiveTotals(sh,c).stat.MATK,2);
 });
+
+import {sprintAction} from '../../src/combat.js';
+import {armorLine} from '../../src/derived.js';
+test('U37 · a Rogue can trade magic defense and sprint cost for protection. Strength helps, preview spends nothing',()=>{
+    const s=fresh(),sh=sheet(s);
+    sh.class='rogue';
+    sh.stats.AGI=25;
+    const init=deriveCharacter(sh,c).init;
+    for(const [base,category,str,cost] of [['gambeson','Light',5,0],['lamellar','Medium',5,2],['plate_armor','Heavy',5,5],['plate_armor','Heavy',15,3]]){
+        sh.stats.STR=str;
+        const p=basic(base,'superior');
+        const fit=fitting(s,c,{profile:p,what:base});
+        assert.ok(fit.notes.some(n=>n.includes(category+' armor') && n.includes(cost+' STA')));
+        wear(s,p);
+        const actor=characterCombatant(s,'pc',c,'pc');
+        assert.equal(actor.fixed.armor_class,category);
+        assert.equal(actor.fixed.init,init);
+        assert.match(armorLine(sh.equipment.armor,sh,c),new RegExp(category+' armor'));
+        const foe={id:'foe',side:'hostile',current:{band:'LONG',hp:50}};
+        const ctx={state:s,content:c,enc:{round:1,combatants:{pc:actor,foe}}};
+        const before=actor.current.sta;
+        assert.ok(sprintAction(ctx,'pc','closer','foe',{validateOnly:true}).legal);
+        assert.equal(actor.current.sta,before);
+        assert.equal(sprintAction(ctx,'pc','closer','foe').kind,'sprint');
+        assert.equal(actor.current.sta,before-cost);
+        if(cost){
+            foe.current.band='LONG';actor.current.sta=cost-1;
+            assert.match(sprintAction(ctx,'pc','closer','foe').illegal,/STA/);
+            assert.equal(foe.current.band,'LONG');
+        }
+    }
+    const a=['gambeson','lamellar','plate_armor'].map(base=>basic(base,'superior'));
+    assert.ok(a[0].def < a[1].def && a[1].def < a[2].def);
+    assert.ok(a[0].mdef > a[1].mdef && a[1].mdef > a[2].mdef);
+});

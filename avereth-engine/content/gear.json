@@ -1,6 +1,6 @@
 {
   "_source": "Content v1.13 #9 (references) + #11 (starter kits)",
-  "references_text": "GEAR MODEL\nGear has a Rank and fixed item-instance values. Normal Gear directly contributes ATK/MATK/DEF/MDEF; it does not alter Core Stats unless an exceptional item explicitly says so.\n\nF-RANK REFERENCE\nMartial Weapon ATK 4-10\nArcane Focus MATK 4-10\nLight Armor DEF 2-4, MDEF 2-5\nHeavy Armor DEF 5-8, MDEF 1-3\nShield/secondary defensive slot DEF 3-5, MDEF 2-4\n\nHIGHER-RANK GENERATION\nLet RankIndex R: F=0, E=1, D=2, C=3, B=4, A=5, S=6.\nFor ordinary higher-Rank Gear, start from an appropriate F reference/item and use:\nRanked combat value ≈ round(F value × (1 + 0.75R)).\nChoose/fix the actual item value once. Exceptional named/enchanted artifacts may deviate through explicit effects instead of a universal rarity ladder.\n\nTypical slots:\nWarrior weapon + heavy armor; Mage focus + light armor; Guardian weapon + heavy armor + shield; Duelist weapon + light armor; Ranger weapon + light armor.\nGeneric monsters do not use Gear unless the individual actually carries/equips it.\n",
+  "references_text": "GEAR MODEL\nGear has a Rank and fixed item-instance values. Normal Gear directly contributes ATK/MATK/DEF/MDEF; it does not alter Core Stats unless an exceptional item explicitly says so.\n\nF-RANK REFERENCE\nMartial Weapon ATK 4-10\nArcane Focus MATK 4-10\nLight Armor DEF 2-4, MDEF 2-5\nMedium Armor DEF 4-6, MDEF 2-4\nHeavy Armor DEF 5-8, MDEF 1-3\nCombat sprint (two bands): Light 0 STA, Medium 2 STA, Heavy 5 STA (3 at STR 15+). Walking and normal steps are unchanged.\nShield/secondary defensive slot DEF 3-5, MDEF 2-4\n\nHIGHER-RANK GENERATION\nLet RankIndex R: F=0, E=1, D=2, C=3, B=4, A=5, S=6.\nFor ordinary higher-Rank Gear, start from an appropriate F reference/item and use:\nRanked combat value ≈ round(F value × (1 + 0.75R)).\nChoose/fix the actual item value once. Exceptional named/enchanted artifacts may deviate through explicit effects instead of a universal rarity ladder.\n\nTypical slots:\nWarrior weapon + heavy armor; Mage focus + light armor; Guardian weapon + heavy armor + shield; Duelist weapon + light armor; Ranger weapon + light armor.\nGeneric monsters do not use Gear unless the individual actually carries/equips it.\n",
   "f_rank_reference": {
     "martial_weapon_atk": [
       4,
@@ -18,6 +18,8 @@
       2,
       5
     ],
+    "medium_armor_def": [4, 6],
+    "medium_armor_mdef": [2, 4],
     "heavy_armor_def": [
       5,
       8
@@ -534,6 +536,13 @@
     ],
     "gear_kinds": [
       {
+        "id": "medium_armor",
+        "slot": "armor",
+        "family": null,
+        "words": ["medium armor", "medium armour", "lamellar", "ring mail"],
+        "values": {"def": "medium_armor_def", "mdef": "medium_armor_mdef"}
+      },
+      {
         "id": "arcane_focus",
         "slot": "weapon",
         "family": "focus",
@@ -709,6 +718,7 @@
       {
         "bases": [
           "heavy_armor",
+          "medium_armor",
           "light_armor",
           "shield"
         ],
@@ -733,6 +743,7 @@
         "bases": [
           "arcane_focus",
           "heavy_armor",
+          "medium_armor",
           "light_armor"
         ],
         "definition": {
@@ -756,6 +767,7 @@
       {
         "bases": [
           "heavy_armor",
+          "medium_armor",
           "light_armor",
           "shield"
         ],
@@ -777,6 +789,7 @@
         "bases": [
           "martial_weapon",
           "heavy_armor",
+          "medium_armor",
           "light_armor"
         ],
         "definition": {
@@ -797,6 +810,7 @@
         "bases": [
           "arcane_focus",
           "heavy_armor",
+          "medium_armor",
           "light_armor"
         ],
         "definition": {
@@ -856,6 +870,7 @@
       {
         "bases": [
           "heavy_armor",
+          "medium_armor",
           "light_armor",
           "shield"
         ],
@@ -880,6 +895,7 @@
       {
         "bases": [
           "heavy_armor",
+          "medium_armor",
           "light_armor",
           "shield"
         ],
@@ -918,6 +934,7 @@
       {
         "bases": [
           "heavy_armor",
+          "medium_armor",
           "light_armor",
           "shield"
         ],
@@ -938,6 +955,7 @@
       {
         "bases": [
           "heavy_armor",
+          "medium_armor",
           "light_armor",
           "shield"
         ],

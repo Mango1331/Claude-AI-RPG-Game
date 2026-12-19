@@ -8,6 +8,10 @@ export const careerOf = (s) => s.career || { seen: {}, stats: {}, feats: {}, sty
 
 /** Every actual HP loss is tracked before the encounter log is shortened. */
 export function noteContribution(ctx, attacker, target, lost, skill) {
+    if (target.id==='pc' && target.fixed.armor_class && lost>0 && attacker.side==='hostile') {
+        const book=(ctx.enc.career ||= { damage:{}, personal:{} });
+        (book.practice ||= {})['armor.'+target.fixed.armor_class]=1;
+    }
     if (target.side !== 'hostile' || lost <= 0) return;
     const book = (ctx.enc.career ||= { damage: {}, personal: {} });
     book.damage[target.id] = (book.damage[target.id] || 0) + lost;

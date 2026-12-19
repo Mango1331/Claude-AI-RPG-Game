@@ -550,10 +550,13 @@ function stateNow(state, content, outcome) {
     const groups = new Set(b.hp.map((h) => state.entities[h.id]?.group).filter(Boolean));
     const before = (state.scene.present || []).filter((id) => !fought.has(id) && groups.has(state.entities[id]?.group) && state.entities[id].status === 'dead');
     const pc = b.hp.find((h) => h.id === 'pc');
+    // online run 19.12.2026 (BERICHT.md 5.7, calls 0015 and 0068): the board is the fight's snapshot from before a level-up
+    // at its end, so it said "Alaric 72/85 HP" under a head of "HP 72/95"; his maximum is the one of his sheet now
+    const pcMax = state.entities.pc?.sheet ? deriveCharacter(state.entities.pc.sheet, content).maxHp : pc?.max;
     const bits = [
         ...b.hp.filter((h) => h.id !== 'pc').map((h) => `${name(h.id)} ${fate(h)}${!h.state && state.scene.awareness[h.id] ? `; ${state.scene.awareness[h.id]} of Alaric` : ''}`),
         ...before.map((id) => `${sceneHandle(state, content, id)} DEAD (earlier)`),
-        `Alaric ${pc?.state === 'defeated' ? 'DOWN' : `${pc?.hp}/${pc?.max} HP`}`,
+        `Alaric ${pc?.state === 'defeated' ? 'DOWN' : `${pc?.hp}/${pcMax} HP`}`,
         outcome.ended ? 'fight OVER' : state.encounter?.negotiation ? 'awaiting negotiation result' : 'fight goes on, Alaric\'s Turn',
     ];
     return `STATE NOW — BINDING (end the reply so; no other foe): ${bits.join(' · ')}.${b.hp.some(h => h.id !== 'pc' && !h.state && state.scene.awareness[h.id] === 'aware') ? ' Current combat awareness supersedes earlier arrival/entry stealth; not proof of exact visual contact or identity.' : ''}`;
@@ -1265,7 +1268,15 @@ export function buildContext(state, content, opts = {}) {
             const cap = Number.isFinite(opts.outcome?.auth?.timeCap) ? opts.outcome.auth.timeCap : content.rules.time.default_cap_min;
             const later = !hallOf(state, state.scene.at) && today({ clock: { minute: state.clock.minute + cap } }) !== today(state);
             const posted = hall ? boardState(state, hall, reading, later, official.some((q) => q.status === 'listed')) : null;
-            const listing = [...official.map(q => `- ${q.id}: ${q.title} [${q.status}]`), ...(posted ? [`- ${posted}`] : [])];
+            // online run 19.12.2026 (BERICHT.md 5.7, calls 0024, 0044, 0048): once the titles were listed nothing forbade the
+            // story's own payouts and fresh notices ("The capture pays best" while it paid least; "Four new ones went up");
+            // with the titles the listing carries that rule, and where he read this hall's board today (here, or by this
+            // turn's reading) each notice's reward as the engine has it, the number his HUD shows
+            const readToday = (q) => q.status === 'listed' && !!hallOf(state, state.scene.at) && (reading.has(q.id) || (!!q.shown && today({ clock: { minute: q.shown.minute } }) === today(state)));
+            const reward = (q) => (readToday(q) && Number.isFinite(q.payout_gold) ? ` — reward ${formatGold(q.payout_gold)}` : '');
+            const titled = official.filter((q) => q.status === 'listed');
+            const listing = [...official.map(q => `- ${q.id}: ${q.title} [${q.status}]${reward(q)}`), ...(posted ? [`- ${posted}`] : []),
+                ...(titled.length ? [`These [listed] notices are today's, as the engine has them: none is new, fresh or just posted. State or compare no payout, client, deadline or goal of theirs but the engine's${titled.some((q) => reward(q)) ? ' (each reward as listed here)' : ''}.`] : [])];
             // .281 F5a (§3.3.2): the rule text in the rules allowance; the listing (mandatory) keeps its authority sentence
             add('guild_rules', guildRule, 0);
             add('guild_authority', `OFFICIAL GUILD OFFERS (engine listing; only [listed] contracts are selectable, and one becomes Alaric's only by an ACCEPTS line of the engine):\n${listing.join('\n') || '- No official listings established.'}`, 0);
@@ -1318,7 +1329,7 @@ export function buildContext(state, content, opts = {}) {
         // Arch-Paket 3 (§13.4.5): the populations of the areas that matter now – where he is, where this turn's ways go, and
         // the areas of his active hunts
         const goals=(opts.outcome?.auth?.gos || []).filter(g=>!g.after && !g.guide && state.places[g.to] && !['unknown','false'].includes(state.places[g.to].known)).map(g=>g.to);
-        const brief=state.mode!=='creation' && !opts.systemQuery && localBrief(state,goals,input);
+        const brief=state.mode!=='creation' && !opts.systemQuery && localBrief(state,goals,input,content);
         if (brief) add('world_area',brief,0);
         const populations = localPops(state,goals,input);
         if (populations.length) add('world_populations', `ESTABLISHED WORLD POPULATIONS — fixed independently of Alaric; do not rescale, rename or replace them to make a contract easy. New individuals there use this supported kind, not unrelated weak wildlife. No mandatory attack or automatic spawn.\n${populations.map(p => `${state.places[p.area].name}: ${p.species}, body-plan ${p.anchor}, individual levels ${p.levels.join('-')}${p.regional ? `, typically ${p.group.join('-')}, ${p.sign}.` : '; count and risk follow the actual encounter/contract, not his level.'}`).join('\n')}`, 0);

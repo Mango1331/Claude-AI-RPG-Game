@@ -1141,7 +1141,34 @@ export function perceivers(state) {
 export function entityLabel(state, id) {
     const e = state.entities[id];
     if (!e) return id;
-    return e.name || (e.descriptors && e.descriptors[0] ? `the ${e.descriptors[0]}` : id);
+    return e.name || (e.descriptors && e.descriptors[0] ? `the ${lookLabel(e)}` : id);
+}
+
+// the stored cut of a descriptor (delta.js, world.js: 40 characters)
+const DESCRIPTOR_CUT = 40;
+const TRAILING_SMALL_WORD = /\s+(?:the|a|an|and|or|of|with|at|in|on|to|by|for|from|its|his|her|their)$/i;
+/**
+ * The look of one without a name, for "the <look>". Online run 19.12.2026 (BERICHT.md 5.7; run1 calls 15–43, run2 calls
+ * 59–78): a descriptor is stored cut at 40 characters and may bring its own article, so the facts the narrator read were
+ * "the the biggest of them, heavy-shouldered, i status dead" and "the rat-shaped, two hand-spans long, wide ea". No second
+ * article; a cut descriptor ends at a word boundary (its last word is whole where the traits, the whole description,
+ * go on with a space or a mark), and at its last whole clause where the cut fell inside one.
+ */
+export function lookLabel(e, d = e?.descriptors?.[0]) {
+    const raw = String(d ?? '').trim();
+    let text = raw;
+    if (raw.length >= DESCRIPTOR_CUT) {
+        const whole = String(e?.traits || '').toLowerCase();
+        const next = whole.startsWith(raw.toLowerCase()) ? whole.charAt(raw.length) : '';
+        const wordWhole = !!next && /[^\p{L}\p{N}'-]/u.test(next);
+        if (!wordWhole) text = text.replace(/\s*[^\s,;:]*$/, '');
+        const clauseWhole = /[,;:]$/.test(text) || (wordWhole && /[,;:.]/.test(next));
+        text = text.replace(/[\s,;:]+$/, '');
+        if (!clauseWhole && /[,;:]/.test(text)) text = text.replace(/[,;:][^,;:]*$/, '');
+        while (TRAILING_SMALL_WORD.test(text)) text = text.replace(TRAILING_SMALL_WORD, '');
+    }
+    const bare = (x) => x.replace(/^(?:the|a|an)\s+/i, '').replace(/[\s,;:]+$/, '');
+    return bare(text) || bare(raw);
 }
 
 /**
@@ -1165,7 +1192,7 @@ export function playerLabel(state, id) {
     if (!e || e.known_name === undefined || e.known_name === null) return entityLabel(state, id);
     if (e.known_name) return e.known_name;
     const look = lookOf(e);
-    return look ? `the ${look}` : e.kind === 'creature' ? 'a creature' : 'a stranger';
+    return look ? `the ${lookLabel(e, look)}` : e.kind === 'creature' ? 'a creature' : 'a stranger';
 }
 
 /** Label for an entity id OR a content location/faction id (used when rendering facts). */

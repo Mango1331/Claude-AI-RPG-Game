@@ -2,6 +2,7 @@ import {normText} from '../util.js';
 import {atlasPlaces,atlasChildren,surroundings,parentOf,riskWords,serviceWords} from './geography.js';
 import {habitatOf,populationsOf} from './population.js';
 import {englishDescription} from './geography_en.js';
+import {streetsWay} from './movement.js';
 
 function land(row) {
     const town=parentOf(row,'settlement');
@@ -40,7 +41,7 @@ function suggestion(s,row,text) {
     if (hint && !Object.values(s.places).some(p=>p.atlas===hint.id || normText(p.name)===normText(hint.name)))
         return `Possible lead only if sourced or discovered: ${hint.name} (${hint.type==='D'?'Dungeon':hint.kind}, ${atlasPlaces.get(hint.up)?.name})${englishDescription(hint) ? ` ${englishDescription(hint)}` : ''}`;
 }
-export function localBrief(s,goals,input) {
+export function localBrief(s,goals,input,content=null) {
     const lines=[],seen=new Set();
     for (const id of [s.scene.at,...goals]) {
         const row=surroundings(s,id);
@@ -54,7 +55,11 @@ export function localBrief(s,goals,input) {
         // the cleft wolf), so they are not told here
         const parts=[...new Set([scene?.name,town?.name,row.name,englishDescription(row),
             showWild?`local risk ${riskWords[wild.risk]}`:null].filter(Boolean))];
-        if (parts.length>1) lines.push((here?'Here':'Authorized destination')+' · '+parts.join(' / '));
+        // online run 19.12.2026 (BERICHT.md 5.7, call 0024): the settlement he is in, as the destination of a way out of his
+        // building, is its streets right outside it, not the bare crumb of the town (movement.js streetsWay)
+        const streets=!here && streetsWay(s,content,id);
+        if (streets) lines.push(`Authorized destination · the streets of ${streets.town} ${streets.inside?'outside':'beyond'} ${streets.from}, in the town he is in · ${parts.join(' / ')}`);
+        else if (parts.length>1) lines.push((here?'Here':'Authorized destination')+' · '+parts.join(' / '));
         if (here) {
             const lead=suggestion(s,row,normText(input));
             if (lead) lines.push(lead);

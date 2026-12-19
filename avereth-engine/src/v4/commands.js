@@ -52,7 +52,7 @@ import { journeyReady, peopleOf, peopleOfText } from './catalog.js';
 import { continueOptions, setIntentEvents, endIntentEvents, activeIntents, goSetsGoal } from './intents.js';
 import { knownByName, boardPlaceEvents } from './known.js';
 import { resolvePlaceRef } from './place_book.js';
-import { stepFields, GATE_WORDS, settlementArea, scopeOf, marksOf, placeSide, exitOf, approachFront, covers } from './movement.js';
+import { stepFields, GATE_WORDS, settlementArea, scopeOf, marksOf, placeSide, exitOf, approachFront, covers, streetsWay } from './movement.js';
 import { makeResolver } from '../delta.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
 import { quiverOf, fillPlan, loadEvent, recoverEvents, sortInfo } from './ammo.js';
@@ -1734,6 +1734,10 @@ const HANDLERS = {
         if (sought) return { status: 'authorized', line: `GOES — on to find a way to ${sought}: he knows of it, not of a way there; he gets there only by a way the story shows him find (a stair, a door, a passage), never straight.${pace}${only}` };
         if (plan && go.relation === 'exit') return { status: 'authorized', line: `GOES — out into ${name}: show where he actually gets – out of where he is, into ${name} or a place of it out in the open; he goes into no other building in this reply.${pace}${only}` };
         if (go.front) return { status: 'authorized', line: `GOES — up to ${name}: he arrives at its door, out in ${placeName(s, go.to)}; going in is not this step, and no other place is reached in this reply.${pace}${only}` };
+        // online run 19.12.2026 (BERICHT.md 5.7, call 0024): to the settlement he is in is out into its streets (movement.js
+        // streetsWay), named so; "to Glassmere" from its Guild hall kept him in the hall in the story
+        const streets = known ? streetsWay(s, content, go.to, origin) : null;
+        if (streets) return { status: 'authorized', line: `GOES — ${streets.inside ? `out of ${streets.from}` : `from ${streets.from} on`} into the streets of ${streets.town}: he is out in them unless the story shows something stop him on the way.${pace}${only}` };
         return { status: 'authorized', line: `GOES — to ${name}: he arrives there unless the story shows something stop him on the way.${pace}${only}` };
     },
     // Patch 2: his goals are his own decisions (src/v4/intents.js); setting one changes nothing in the world

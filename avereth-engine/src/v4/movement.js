@@ -270,6 +270,20 @@ export function exitOf(s, content, at = s.scene?.at) {
 }
 
 /**
+ * A way to the settlement around where he stands is a way out into its streets. Online run 19.12.2026 (BERICHT.md 5.7,
+ * run1 msg 35, call 0024): "Go to Glassmere", chosen in its Guild hall, was told as "GOES — to Glassmere: he arrives
+ * there" with five minutes of way and the bare crumb of the city, and the story kept him in the hall while the engine
+ * booked him out in the town. The words of such a way ({town, from, inside}: the building he leaves, or the open place
+ * he goes on from), or null for any other way. Wording only: the destination and its arrival stay as they are.
+ */
+export function streetsWay(s, content, to, at = s.scene?.at) {
+    if (!to || !at || to === at || settlementOf(s, at) !== to) return null;
+    const line = lineage(s, at);
+    const building = line.slice(0, line.indexOf(to)).findLast((id) => placeSide(s, content, id) === 'inside');
+    return { town: s.places[to].name, from: s.places[building || at].name, inside: !!building };
+}
+
+/**
  * §3.5/2 (V6, E3): where an approach to a known place he is not inside of stops – the place out in the open it opens onto,
  * where his way passes it; null where the building he is in holds it (he stays where he is). One reading for the cut
  * (stepsAllow) and the line that names it (commands.js).

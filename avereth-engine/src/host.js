@@ -333,10 +333,19 @@ function outfitChange(chat, u, p, state, content) {
 // resolved step, else the booked events of a native step. A paid #pay card keeps its own line (paidCardFacts), a change
 // of outfit its own (outfitChange); a refused or waiting step booked nothing and is not named.
 const RECEIPT_DIRECTION = /\s*\([^()]*\b(?:tell|narrate|display\w*|mention)\b[^()]*\)/gi;
+const RECEIPT_CHARS = 200;
+// online run 19.12.2026 (BERICHT.md 5.7, calls 0007, 0027, 0055): the registration's receipt was cut at 200 characters
+// inside its last clause ("he receives his …"), so the Guild plate he got was never named. A long first sentence first
+// loses its asides in parentheses, the steps' explanations; one still too long ends at its last whole clause (a word
+// boundary where it has none), never between a verb and its object.
 function receiptLine(line) {
     const text = String(line).split('\n')[0].replace(/^\d+\.\s*/, '').replace(RECEIPT_DIRECTION, '').replace(/\s+—\s+[A-Z ]+:$/, '.').trim();
-    const first = /^.*?[.!](?=\s|$)/.exec(text)?.[0] || text;
-    return first.length > 200 ? `${first.slice(0, 200).replace(/\s+\S*$/, '')} …` : first;
+    let first = /^.*?[.!](?=\s|$)/.exec(text)?.[0] || text;
+    if (first.length > RECEIPT_CHARS) first = first.replace(/\s*\([^()]*\)/g, '');
+    if (first.length <= RECEIPT_CHARS) return first;
+    const cut = first.slice(0, RECEIPT_CHARS);
+    const clause = cut.replace(/[;,][^;,]*$/, '');
+    return `${clause !== cut && clause.length > RECEIPT_CHARS / 2 ? clause : cut.replace(/\s+\S*$/, '')} …`;
 }
 function nativeReceipt(s, events) {
     const out = [];

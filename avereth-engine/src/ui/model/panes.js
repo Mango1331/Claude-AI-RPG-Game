@@ -28,6 +28,7 @@ import { characterRows } from '../../hud.js';
 import { skillDetails } from '../../commands.js';
 import { takeBlocked, adminBlocked } from '../../v4/native_actions.js';
 import { formatGold } from '../../economy.js';
+import { quiverView } from '../../v4/ammo.js';
 
 /**
  * Active contracts and quests: title, state, the goal and whether it is ready (the engine's own count). E6: what can be
@@ -186,7 +187,8 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
     }).filter((x) => x.units > 0);
     const groups = CATEGORY.map(([key, label]) => ({ key, label, items: items.filter((x) => (key === 'tool' ? !['equipment', 'consumable', 'food'].includes(x.use) : x.use === key)) }))
         .filter((g) => g.items.length);
-    return { worn, groups, gold: sh.gold, count: items.length, people, calm, foes };
+    // .318: the quiver, its arrows at hand and in reserve, and the arrows of the last fight to gather here
+    return { worn, groups, gold: sh.gold, count: items.length, people, calm, foes, quiver: quiverView(s, content) };
 }
 
 const SHEET_LABEL = { Level: 'Level', Resources: 'Resources', Stats: 'Stats', Combat: 'Combat stats', Skills: 'Skills', Passives: 'Passive', Equipped: 'Equipped', Carried: 'Carried', Coin: 'Coins', Quests: 'Quests', Effects: 'Effects' };

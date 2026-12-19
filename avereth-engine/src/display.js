@@ -1,4 +1,5 @@
 import { encounterArea } from './v4/domain.js';
+import { shotText } from './v4/ammo.js';
 import { endPanelLine } from './v4/turn_end.js';
 import { trueDungeonOf } from './v4/dungeon.js';
 import { offerAvailability } from './v4/trade.js';
@@ -430,7 +431,7 @@ function planLines(o) {
         const cost = o.cost ? ` · ${o.cost.resource.toUpperCase()} ${o.cost.before} - ${o.cost.amount} = ${o.cost.after}` : '';
         // Patch 6: on an obstacle or hazard the engine's own check and its result
         const roll = o.feature ? `CHECK ${o.feature.text}` : `check die d100 ${o.check_die}`;
-        out.push(sys(`Alaric: ${o.skill_name} on ${String(o.feature?.name || o.target_text).replace(/[<>`]/g, '')}${cost}${o.ammo ? ` · ${o.ammo.used} arrow${o.ammo.used > 1 ? 's' : ''}` : ''} — ${roll}`));
+        out.push(sys(`Alaric: ${o.skill_name} on ${String(o.feature?.name || o.target_text).replace(/[<>`]/g, '')}${cost}${o.ammo ? ` · ${shotText(o.ammo)}` : ''} — ${roll}`));
     }
     for (const n of o?.plan_notes || []) out.push(sys(`NOT TAKEN — ${String(n).replace(/[<>`]/g, '')}`));
     // Patch 9C-1: a Skill the engine booked as learned this turn (src/v4/growth.js finalizeGrowth)
@@ -480,6 +481,8 @@ function combatLines(state, content, o) {
     if (b && !o.ended && changed) out.push(...targetsLine(b));
     if (b) out.push(...boardLines(state, b));
     if (o.ended) out.push(...endLines(state, content, name, o.ended, o.levelups, o.loot, o.rewardLines));
+    // .318 (Arrow Recovery): what of his arrows he can gather here, once, before he leaves
+    if (o.ended && o.arrows?.length) out.push(sys(`ARROWS TO GATHER: ${o.arrows.map((a) => `${a.qty} ${String(a.name).replace(/[<>`]/g, '')}`).join(', ')} (#quiver recover · lost once he leaves)`));
     else if (o.next) {
         out.push(sys(`Next: ${o.next}`));
         if (state.encounter?.current === 'pc') out.push(...optionsLine(state, content));
@@ -531,7 +534,7 @@ function recordLines(name, r) {
     const who = `${name(r.actor)}${r.turned ? ` (turns on Alaric, ${r.turned})` : ''}`;
     // only Alaric's resources are shown; NPC costs stay in #combat / #audit
     const cost = r.actor === 'pc' && r.cost ? ` · ${r.cost.resource.toUpperCase()} ${r.cost.before} - ${r.cost.amount} = ${r.cost.after}` : '';
-    const ammo = r.ammo ? ` · ${r.ammo.used} arrow${r.ammo.used > 1 ? 's' : ''}` : r.item ? ` · ${String(r.item_name || 'item').replace(/[<>`]/g, '')} ${r.used_up || 'used up'}` : '';
+    const ammo = r.ammo ? ` · ${shotText(r.ammo)}${r.arrow_effect ? ` · ${r.arrow_effect.name}: ${name(r.arrow_effect.target)} ${r.arrow_effect.text}` : ''}` : r.item ? ` · ${String(r.item_name || 'item').replace(/[<>`]/g, '')} ${r.used_up || 'used up'}` : '';
     if (r.kind === 'attack') {
         const move = r.move ? (r.move.change
             ? ` (moves closer: ${String(r.move.change).replace(/ -> /g, ' → ')})`

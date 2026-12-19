@@ -67,8 +67,8 @@ function combatStrip(m){
 function usable(api,id){
     const detail=id && combatSkillInfo(api.state,api.content,id);
     if(!detail || detail.short || !api.state.encounter.combatants.pc.fixed.actions?.[id])return false;
-    const ammo=skillOf(api.content,id,api.state)?.ammo;
-    return !detail.arrows || (api.state.encounter.combatants.pc.current.ammo?.[ammo.item]||0)>=detail.arrows;
+    // .318: any sort in the quiver will do (the arrow row picks which)
+    return !detail.arrows || Object.values(api.state.encounter.combatants.pc.current.ammo || {}).some(n=>n>=detail.arrows);
 }
 function planningBar(api,cs,v){
     const note=api.pencil?.note;
@@ -116,7 +116,15 @@ function choices(a,cs,panel,label,busy) {
         ${canAim?button('data-avs-aim="target"',esc(aimLabel),!panel.move && c.aim!=='band',busy):''}
         ${a?.area?cs.bands.map(b=>button(`data-avs-band="${esc(b.band)}" data-avs-reference="${esc(b.target)}" title="${esc(b.targets.map(label).join(', '))}" aria-label="Fixed range ${esc(b.band)} · Reference ${esc(label(b.target))}"`,
             'Fixed · '+esc(b.band),c.aim==='band' && c.band===b.band && c.reference===b.target,busy)).join(''):''}
-    </div>`;
+    </div>${arrowRow(cs,busy)}`;
+}
+
+// .318 (Munition): the arrows in his quiver for a bow attack – count, bonus, effect; the pressed one is the sort the
+// shot takes (his last choice stays active). Picking another is free and keeps the rest of the draft.
+function arrowRow(cs,busy) {
+    if(!cs.arrows?.length)return '';
+    return `<div class="ac-aim ac-arrows" role="group" aria-label="Arrows">${cs.arrows.map(x=>button(`data-avs-ammo="${esc(x.key)}" title="${esc(x.name+' · '+x.text)}"`,
+        `${esc(x.name)} ×${x.n}<small>${esc(x.text)}</small>`,x.on,busy)).join('')}</div>`;
 }
 
 // Preview paths are the engine's ordered projection, never a subtraction of scene bands.
@@ -260,6 +268,7 @@ export function renderCombat(container,api,controls,prior=api.motion==='full'?ca
         else if(d.avsGroup)panel.group=d.avsGroup;
         else if(d.avsAction)command={action:d.avsAction};
         else if(d.avsBand)command={band:d.avsBand,reference:d.avsReference};
+        else if(d.avsAmmo)command={ammo:d.avsAmmo};
         else if(d.avsFigure)command=panel.move?{moveTarget:d.avsFigure}:{target:d.avsFigure};
         if(command && api.planning){
             if(command.action){

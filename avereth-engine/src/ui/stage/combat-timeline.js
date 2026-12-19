@@ -36,7 +36,7 @@ function describe(e,name,item) {
         e.cost?.amount && '−'+e.cost.amount+' '+e.cost.resource.toUpperCase(),
         e.restore && '+'+e.restore.amount+' '+e.restore.resource.toUpperCase(),
         ...(e.recovery || []).map(x=>'+'+x.amount+' '+x.resource.toUpperCase()),
-        e.ammo?.used && 'Arrows −'+e.ammo.used].filter(Boolean).join(' · ');
+        e.ammo?.used && (e.ammo.name?e.ammo.name+' −'+e.ammo.used:'Arrows −'+e.ammo.used)].filter(Boolean).join(' · ');
 }
 
 export function combatResult(api) {

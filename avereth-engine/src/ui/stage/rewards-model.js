@@ -132,7 +132,10 @@ export function rewardModel({ before, after, events = [] }, content) {
     const progress = victory ? fightProgress(player, ended.id, sh.skills) : [];
     // GV-08 (.317): a technique he used without PP, and the engine's reason (shown once, with this fight's card)
     const missed = victory ? (end.pp_missed || []).filter(m => typeof m?.name === 'string' && typeof m.why === 'string').map(m => ({ name: m.name, why: m.why })) : [];
+    // .318 (Arrow Recovery): the arrows of this fight he may gather now (one action for all; gone once he leaves)
+    const lying = events.some(e => e.t === 'ammo.recoverable') && after.arrows_lying?.at === after.scene?.at ? after.arrows_lying.arrows : [];
+    const arrows = lying.length ? { n: lying.reduce((n, a) => n + (a.qty || 0), 0), text: lying.map(a => `${a.qty} ${a.name}`).join(', ') } : null;
     const hero = portrait(after, [], { id:'pc', kind:'pc', role:sh.class }, content);
     return { xp, gold, items, special, victory, boss, elite, hero, dungeon, completed, accepted, slip, learned, guild, registered, rank, choices, offers: choices.length > 0, transfer, received,
-        progress, missed, levels, prior: old.level, free: sh.free_points || 0 };
+        progress, missed, levels, prior: old.level, free: sh.free_points || 0, arrows };
 }

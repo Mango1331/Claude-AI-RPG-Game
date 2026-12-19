@@ -1,4 +1,5 @@
 import { sharedFight } from './combat_roles.js';
+import { shotText } from './v4/ammo.js';
 import { partySummary } from './party.js';
 import { newNamesLine } from './v4/new_names.js';
 import { heldOf, openOf } from './party_rewards.js';
@@ -471,7 +472,7 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
         if (r.cost) parts.push(`${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after}`);
         if (r.actor === 'pc' && r.siphon) parts.push(`drains ${r.siphon} HP`);
         if (r.actor === 'pc' && r.refund) parts.push(`regains ${r.refund.amount} ${r.refund.resource.toUpperCase()} after the kill`);
-        if (r.ammo) parts.push(`${r.ammo.used} arrow${r.ammo.used > 1 ? 's' : ''} fired`);
+        if (r.ammo) parts.push(`${shotText(r.ammo)} fired${r.arrow_effect ? `; ${r.arrow_effect.name} on ${name(r.arrow_effect.target)}: ${r.arrow_effect.text} until his next turn` : ''}`);
         // Hotfix c.6.6.18: an offensive item, thrown: its one use is spent, and its burst strikes these and no one else
         if (r.item) parts.push(`${r.item_name || 'the item'} ${r.used_up || 'used up'}; its burst strikes exactly the ${(r.strikes || []).length} below, no one else is hit or burned`);
         if (r.after_move) parts.push(`then steps back: ${r.after_move.change}`);
@@ -494,7 +495,7 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
     if (r.kind === 'surrender_offer') return who + ': offers surrender (Major spent).';
     if (r.kind === 'surrender') return `${who}: SURRENDERS${r.pending_xp_added ? ` (Pending XP +${r.pending_xp_added})` : ''}`;
     if (r.kind === 'hold') return `${who}: holds (${r.why || 'no action'})`;
-    if (r.kind === 'ability_world') return `${who}: ${r.skill_name} on ${r.target_text}${r.goal ? ` (his aim: ${r.goal})` : ''} [${r.cost ? `${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after}` : 'no cost'}${r.ammo ? `; ${r.ammo.used} arrow${r.ammo.used > 1 ? 's' : ''}` : ''}]: an attempt on a thing, his action this Turn. CHECK DIE d100 = ${r.check_die}: use it for a Core #7 check only if the result is uncertain AND consequential. The engine resolves NO damage and no effect on any combatant from it: narrate none`;
+    if (r.kind === 'ability_world') return `${who}: ${r.skill_name} on ${r.target_text}${r.goal ? ` (his aim: ${r.goal})` : ''} [${r.cost ? `${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after}` : 'no cost'}${r.ammo ? `; ${shotText(r.ammo)}` : ''}]: an attempt on a thing, his action this Turn. CHECK DIE d100 = ${r.check_die}: use it for a Core #7 check only if the result is uncertain AND consequential. The engine resolves NO damage and no effect on any combatant from it: narrate none`;
     return `${who}: ${r.kind}`;
 }
 
@@ -679,7 +680,7 @@ function outcomeLines(state, content, outcome, { v4 = false, hudSpeech = false, 
         const c = outcome.cost ? `${outcome.cost.resource.toUpperCase()} ${outcome.cost.before}->${outcome.cost.after}` : 'no cost';
         // Patch 6: on an obstacle or hazard of the place the engine rolled and the result binds
         if (outcome.feature) lines.push(`Alaric uses ${outcome.skill_name} on ${outcome.feature.name} (${outcome.feature.id})${outcome.goal ? ` (his aim: ${outcome.goal})` : ''} [${c}]. The engine resolved it: ${outcome.feature.text}. ${outcome.feature.success ? 'It is made harmless, and stays so.' : 'It stays as it was; the cost is spent.'} Tell exactly this; no other effect on any creature or person.`);
-        else lines.push(`Alaric uses ${outcome.skill_name} on ${outcome.target_text}${outcome.goal ? ` (his aim: ${outcome.goal})` : ''} [${c}${outcome.ammo ? `; ${outcome.ammo.used} arrow${outcome.ammo.used > 1 ? 's' : ''}` : ''}]. The engine booked the cost; it resolves no effect on any creature or person and no lasting change by itself. CHECK DIE for this attempt: d100 = ${outcome.check_die}. Use it only if the result is genuinely uncertain AND consequential: Chance% = Actor ÷ (Actor + Opposition) × 100; success if ${outcome.check_die} ≤ Chance%. Otherwise narrate the plausible result from established fiction.`);
+        else lines.push(`Alaric uses ${outcome.skill_name} on ${outcome.target_text}${outcome.goal ? ` (his aim: ${outcome.goal})` : ''} [${c}${outcome.ammo ? `; ${shotText(outcome.ammo)}` : ''}]. The engine booked the cost; it resolves no effect on any creature or person and no lasting change by itself. CHECK DIE for this attempt: d100 = ${outcome.check_die}. Use it only if the result is genuinely uncertain AND consequential: Chance% = Actor ÷ (Actor + Opposition) × 100; success if ${outcome.check_die} ≤ Chance%. Otherwise narrate the plausible result from established fiction.`);
     }
     return lines.join('\n');
 }

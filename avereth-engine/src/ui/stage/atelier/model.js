@@ -86,6 +86,7 @@ export function atelierModel(api) {
     const current=project({});
     return {pc,avatar:current.figure,weaponSkill:current.weaponSkill,thin:sh,ruleset,pack,worn,values:current.values,effective:current.effective,
         passives,skills,project,attributes:growth.stats,offers:growth.offers,calm:growth.calm && !bag.foes,
+        quiver:bag.quiver,quiverCalm:bag.calm && !bag.foes,
         training:growth.learning.skills.map(x=>x.id),slots:passiveSlots(c),turn:s.turn,
         campaign:api.profile+'.'+log.seed,label:'Avereth',book:chapters(log,[...pack,...worn])};
 }

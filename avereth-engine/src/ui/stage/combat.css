@@ -109,6 +109,7 @@
 .avs-combat .ac-actions button span {overflow-wrap:anywhere;max-width:23ch}
 .avs-combat .ac-actions button:disabled,.avs-combat .ac-aim button:disabled {opacity:.72}
 .avs-combat .ac-actions small {display:block;color:#ded6c9;font-size:12px;margin-top:3px}
+.avs-combat .ac-arrows small {display:block;color:#ded6c9;font-size:11px;margin-top:1px}
 .avs-combat .ac-actions svg {width:23px;height:23px;flex:none;color:var(--ac-accent)}
 .avs-combat .ac-actions kbd {font:inherit;color:#fff4d8;padding:1px 4px;background:#ffffff0b;border:1px solid #ffffff36;border-radius:3px}
 @container combat (height < 670px) {

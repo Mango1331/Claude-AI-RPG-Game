@@ -23,6 +23,7 @@ import {randomId} from './util.js';
 import {tacticAsk,leadInstruction,leadBooked} from './ui/model/tactic_ask.js';
 import {areaAim,aimLabel} from './ui/model/area_aim.js';
 import {naturalText} from './action_text.js';
+import {arrowChoices} from './v4/ammo.js';
 import {combatNarration} from './v4/combat_director.js';
 
 // A single typed draft and ST send path; the current combat panel is its input surface.
@@ -350,6 +351,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             useTurn:id=>proposeTyped({kind:'use',object:id},`Use ${itemName(id)}`),
             unequip:slot=>{const r=state()?.entities?.pc?.sheet?.equipment?.[slot];const ref=typeof r==='string'?r:r?.object || r?.id;
                 if(!ref){tell('That item is not equipped.');return;}return systemAction('#unequip '+slot,{type:'unequip',object:'item.'+ref});},
+            // .318: the quiver's buttons are the #quiver command itself (no time, no narrated turn)
+            quiver:arg=>{const why=adminBlocked(state())?FOES:null;if(why){tell(why);return;}return sendSystem('#quiver '+arg);},
             take:(id,qty)=>moveStack('take',id,qty),
             drop:(id,qty)=>moveStack('drop',id,qty),
             give:(id,to,qty)=>proposeTyped({kind:'give',object:id,to,...(qty?{qty}:{})},`Give ${itemName(id)}${qty?` ×${qty}`:''} to ${to && state()?.entities?.[to] ? sceneHandle(state(),content(),to) : to}`,{immediate:true}),
@@ -617,6 +620,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }
         if(kind==='negotiation_answer')selection.accept=a.accept;
         if(kind==='attack')selection.approach=false;
+        // .318 (Munition): a bow attack takes the arrow he picked in the arrow row; none picked, the quiver's active sort
+        // (the engine's rule, pickSort). A pick no longer in the quiver is dropped, never refused
+        const arrows=kind==='attack' && skillOf(content(),skill,state())?.ammo?arrowChoices(state(),content(),choice.ammo):[];
+        if(choice.ammo && arrows.some(x=>x.key===choice.ammo))selection.ammo=choice.ammo;
         if(mobilitySkill(a)) {
             selection.dir=direction.value;
             if(choice.way)selection.direction=choice.way;
@@ -664,6 +671,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             const assets=surrenderAssets(state(),content());
             label+=' · '+(main.terms.map(l=>l.qty+' × '+assets.find(a=>a.object===l.object).name).join(' + ') || 'nothing in return');
         }
+        // .318: the arrow the shot takes, with its bonus and effect (the same sort the strike books)
+        const shot=arrows.find(x=>x.on);if(shot)label+=` · ${shot.name}${shot.bonus?' +'+shot.bonus:''}`;
         if(a.kind==='skill' && main.dir)label+=main.dir==='away'?' · back':' · closer';
         // User29 P01/P04: the bands the step or sprint changes now (the engine's own functions; no promise for after the
         // others' turns)
@@ -856,6 +865,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // after a band clears the band, so no band stays marked or is used in the foe's place)
         if(input.target!==undefined){if(!minor.value)choice.way=null;choice.target=input.target;choice.aim='target';choice.band=null;}
         if(input.band){choice.reference=input.reference;choice.band=input.band;choice.aim='band';}
+        // .318: the arrow sort he picks; changing it is free and keeps the rest of his choice
+        if(input.ammo!==undefined)choice.ammo=input.ammo || null;
         selectChoice();
     }
     function stageState(snapshot) {
@@ -863,6 +874,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         return {choice:{...choice},minor:minor.value,minorMoves:movingMinor(),direction:direction.value,options,targets,draft:draft(),
             view:snapshot && view?.state===snapshot?view:null,
             bands:a?.area?bands({id:'preview',kind:a.kind,skill:a.skill,approach:false}):[],
+            arrows:a?.kind==='attack' && skillOf(content(),a.skill,state())?.ammo?arrowChoices(state(),content(),choice.ammo):[],
             generating,busy:generating || !!binding || !!blocked()};
     }
     function stageChoice(input,revision) {
@@ -874,6 +886,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }
         if(input.action && !options.some(a=>a.key===input.action))return false;
         if([input.moveTarget,input.reference].some(id=>id && !targets.some(t=>t.id===id)))return false;
+        if(input.ammo && !arrowChoices(state(),content()).some(x=>x.key===input.ammo))return false;
         // A visible bystander need not have joined the tactical roster yet.
         // Match the native single-target path, never turn a bystander into a movement reference.
         if(input.target && !targets.some(t=>t.id===input.target)){

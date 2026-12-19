@@ -916,3 +916,9 @@ button.choosePlace[aria-pressed=true]{background:none;color:var(--ink)}
 .inspection .gearInspect>div{flex-wrap:nowrap}
 .inspection .gearInspect>div>.art{flex:none}
 .inspection .gearLine{margin-bottom:4px}
+
+/* .318: the quiver in the pack */
+.quiverBox{margin:4px 0 8px;padding:6px 8px;border:1px solid rgba(214,180,110,.35);border-radius:6px}
+.quiverBox ul{list-style:none;margin:4px 0;padding:0;display:grid;gap:3px}
+.quiverBox li small{opacity:.8}
+.quiverBox p{margin:4px 0}

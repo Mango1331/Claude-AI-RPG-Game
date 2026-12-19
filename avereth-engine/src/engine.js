@@ -899,6 +899,8 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
         // what the engine credited is booked: the story's object.new for the same pelt is no second one (firewall granted)
         if (done.rewardLines?.length) Object.assign(outcome, {rewardLines: done.rewardLines, rewards: done.rewards});
         if (done.loot || done.rewardLines?.length) Object.assign(outcome, { loot: done.loot || [], booked: { registration: false, grants: done.grantNames, turnIns: [], accepted: [] } });
+        // .318: the arrows he may gather here (the panel's line; the reward plate reads the event)
+        if (done.arrows?.length) outcome.arrows = done.arrows;
     } else {
         outcome.next = done.next;
     }
@@ -1381,7 +1383,7 @@ export function openCommitted(s, content, dice, emit, { hold = false, c = false 
             const res = runCombat({ enc, content, dice, state: s, c }, null);
             enc.preface = res.records;
             const done = persistCombat(s, content, emit, enc, res.records, true, { c });
-            return { kind: 'started', ids, board: done.board, records: res.records, ...(done.ended ? { ended: done.ended, levelups: done.levelups, ...(done.loot ? { loot: done.loot } : {}), ...(done.rewardLines?.length ? {rewardLines: done.rewardLines, rewards: done.rewards} : {}) } : {}) };
+            return { kind: 'started', ids, board: done.board, records: res.records, ...(done.ended ? { ended: done.ended, levelups: done.levelups, ...(done.loot ? { loot: done.loot } : {}), ...(done.rewardLines?.length ? {rewardLines: done.rewardLines, rewards: done.rewards} : {}), ...(done.arrows?.length ? { arrows: done.arrows } : {}) } : {}) };
         }
         emit({ t: 'encounter.started', d: { encounter: enc } });
     } else {

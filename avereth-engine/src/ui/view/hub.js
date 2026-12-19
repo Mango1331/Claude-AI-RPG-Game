@@ -199,12 +199,23 @@ export function inventoryHtml(m, { pending = null, to = null, qty = null } = {})
         ].filter(Boolean).join(' ');
         return acts;
     };
+    // .318: the quiver – arrows at hand (load/capacity) and in the pouch; fill, load, unload, choose the sort he shoots,
+    // gather the arrows of the last fight; every button is the #quiver command (no time, no narrated turn)
+    const qv = m.quiver, can = m.calm && !m.foes;
+    const qb = (label, arg, title) => can ? button(label, { kind: 'small', data: { 'av-quiver': arg }, ...(title ? { title } : {}) }) : '';
+    const quiver = qv ? heading('Quiver', `${qv.total}/${qv.capacity}`) + `<div class="av-dim">${esc(qv.name ? `${qv.name} · ${qv.line}` : qv.line)}</div>`
+        + (qv.gather ? `<p class="av-quiver-gather">Arrows to gather here: ${esc(qv.lying.map((a) => `${a.qty} ${a.name}`).join(', '))} ${qb(`Gather ${qv.gather} arrows`, 'recover', 'quiver first, the rest into the pouch')}</p>` : '')
+        + `<ul class="av-list">${qv.rows.map((r) => `<li>${esc(r.name)} · at hand ${r.load} · pouch ${r.reserve}${r.active ? ' <span class="av-tag">shoots by choice</span>' : ''} <span class="av-dim">${esc(r.text)}</span> `
+            + [r.reserve && qv.free ? qb('Load', `load ${r.key}`) : '', r.load ? qb('Unload', `unload ${r.key}`) : '',
+                r.load && !r.active ? qb('Shoot these', `use ${r.key}`, 'the sort his bow attacks take until he chooses another') : ''].filter(Boolean).join(' ') + '</li>').join('')}</ul>`
+        + (qv.fill ? qb('Fill quiver', 'fill', 'top up: the sort he shoots, the sorts in it, then plain arrows') : '')
+        + (qv.rows.some((r) => r.active) ? ' ' + qb('Shoot plain arrows', 'use plain') : '') : '';
     const groups = m.groups.map((g) => heading(g.label, g.items.length) + `<ul class="av-list">${g.items.map((i) => `<li>${esc(i.name)}${i.units > 1 ? ` ×${i.units}` : ''}${i.quest ? ' <span class="av-tag av-tag-auftrag">Quest</span>' : ''}${i.better ? ` <span class="av-tag" title="better than the piece worn now; equipping stays your choice">Better than worn · ${esc(i.better)}</span>` : ''}`
         + ` ${row(i)}${i.hint ? ` <span class="av-dim">${esc(i.hint)}</span>` : ''}${i.compare ? disclosure('Compare', `<div class="av-dim">${esc(i.compare)}</div>`) : ''}</li>`).join('')}</ul>`).join('');
     return (toLabel ? note(`Give to ${toLabel}, choose an item with “Give…”`) : '')
         // .276 (review C4): with a foe at hand the silent system path is closed, with its reason
         + (m.foes ? note('Enemies nearby. Use chat to change or drop equipment. Select “Use” for healing and food.') : '')
-        + heading('Equipped') + (worn || empty('Nothing equipped.')) + (groups || empty('No other items.'))
+        + heading('Equipped') + (worn || empty('Nothing equipped.')) + quiver + (groups || empty('No other items.'))
         + (m.calm === false ? note('Use controls on the latest combat message.') : '')
         + (m.groups.some((g) => g.items.some((i) => i.useAs === 'turn' || i.give)) ? note(DRAFT_LEGEND) : '');
 }
@@ -399,6 +410,7 @@ export function installHub(box, { state, content, generating, panes, counts, act
         else if (useTurn) { e.preventDefault(); actions.useTurn?.(useTurn.dataset.avUseTurn); }
         else if (unequip) { e.preventDefault(); actions.unequip?.(unequip.dataset.avUnequip); }
         else if (take) { e.preventDefault(); actions.take?.(take.dataset.avTake); }
+        else if (hit('av-quiver')) { e.preventDefault(); actions.quiver?.(hit('av-quiver').dataset.avQuiver); }
         else if (drop) { e.preventDefault(); actions.drop?.(drop.dataset.avDrop); }
         else if (dropAsk) { e.preventDefault(); pending = { kind: 'drop', id: dropAsk.dataset.avDropAsk }; again('inventory', '[data-av-cancel]'); }
         else if (dropYes) { e.preventDefault(); const id = dropYes.dataset.avDropYes; pending = null; drawPane('inventory'); actions.drop?.(id); }

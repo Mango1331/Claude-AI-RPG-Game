@@ -160,6 +160,7 @@ export function rewardsHtml(m, animated = true, pace = 1) {
             <div class="avr-choices">
             ${m.levels.length && m.free ? `<button type="button" class="avr-cta" data-avs-open="character" data-avs-focus="points">${esc('Assign ' + m.free + (m.free === 1 ? ' point' : ' points'))}</button>` : ''}
             ${m.offers ? '<button type="button" class="avr-cta" data-avs-open="character" data-avs-focus="offers">Review growth</button>' : ''}
+            ${m.arrows ? `<button type="button" class="avr-cta" data-avr-recover title="${esc(m.arrows.text + ' · quiver first, the rest into the pouch')}">${esc('Gather ' + m.arrows.n + (m.arrows.n === 1 ? ' arrow' : ' arrows'))}</button>` : ''}
             </div>
         </div></article>`;
 }
@@ -193,6 +194,8 @@ export function playPlate(host, api, m) {
     field?.addEventListener?.('pointerdown', onward, true);
     plate.querySelector('.avr-close').onclick = finish;
     // The frame opens the selected book through the ordinary delegated click.
+    // .318: gathering the arrows is the #quiver recover command (booked once; the plate closes with it)
+    plate.querySelector('[data-avr-recover]')?.addEventListener('click', () => api.command?.('#quiver recover'));
     plate.addEventListener('click', e => { if (e.target.closest('.avr-cta')) queueMicrotask(finish); });
     api.onReward?.(m);
     return finish;

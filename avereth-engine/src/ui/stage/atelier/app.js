@@ -329,6 +329,7 @@ function bag(){
           ${select('quality',{'':'Quality',...qual},qualityPick,'Quality')}
           ${showSlots?select('slot',{'':'Slot',...slotText},slot,'Equipment slot'):select('source',{'':'Source',...Object.fromEntries(allSources.map(k=>[k,k]))},source,'Source')}
           ${action('bagReset',icon('reset',16),'mini',hint('Reset filters'))}</div>
+        ${quiverBox()}
         <div class="listTitle"><span>${items.length} / ${state.pack.length} Items</span><small>${slot?slotText[slot]:source||'In pack'}</small></div>
         <div class="items scroll ${mode}" data-scroll="items">
         ${items.map(x=>action('item:'+state.pack.indexOf(x),`${part(x,mode==='list'?32:45)}
@@ -338,6 +339,19 @@ function bag(){
           ${mode==='grid'&&x.quality?'<small class="gemGrade" '+hint('Quality · '+quality(x))+'>'+icon('INT',12)+'</small>':''}`,'item',
           hint(x.name+' · '+(x.feature||itemInfo(x))+' · '+x.units)+' '+pressed(pick===x))).join('')||empty('bagReset')}</div>
         </div><div class="inspection scroll">${inspectItem()}</div>`;
+}
+// .318: the quiver – arrows at hand and in the pouch, the sort he shoots, the arrows of the last fight to gather; each
+// button is the #quiver command (no time, no narrated turn)
+function quiverBox(){
+    const q=state.quiver;
+    if(!q)return '';
+    const can=state.quiverCalm,b=(label,arg,title='')=>can?action('quiver',escape(label),'mini','data-q="'+escape(arg)+'"'+(title?' '+hint(title):'')):'';
+    const rows=q.rows.map(r=>`<li><b>${escape(r.name)}</b> · at hand ${r.load} · pouch ${r.reserve}${r.active?' · <i>shoots by choice</i>':''}<small> ${escape(r.text)}</small>
+        ${[r.reserve&&q.free?b('Load','load '+r.key):'',r.load?b('Unload','unload '+r.key):'',r.load&&!r.active?b('Shoot','use '+r.key,'the sort his bow attacks take until he chooses another'):''].join(' ')}</li>`).join('');
+    return `<section class="quiverBox" aria-label="Quiver"><div class="listTitle"><span>Quiver ${q.total}/${q.capacity}</span><small>${escape(q.name?q.name+' · '+q.line:q.line)}</small></div>
+        ${q.gather?`<p>Arrows to gather here: ${escape(q.lying.map(a=>a.qty+' '+a.name).join(', '))} ${b('Gather '+q.gather+' arrows','recover','quiver first, the rest into the pouch')}</p>`:''}
+        <ul>${rows}</ul>${q.fill?b('Fill quiver','fill','top up: the sort he shoots, the sorts in it, then plain arrows'):''}
+        ${q.rows.some(r=>r.active)?b('Shoot plain arrows','use plain'):''}</section>`;
 }
 function spread(){
     if(tab===3)return book.left()+book.right();
@@ -428,6 +442,7 @@ function click(e){
         case 'zodiac':return showSky();
         case 'axis':return showSky(v);
         case 'exit':return api.close();
+        case 'quiver':return api.command('#quiver '+button.dataset.q);
         case 'learn':return controls('learning','Study & practice');
         case 'itemActions':return controls('item','Item');
         case 'ground':return controls('ground','Nearby');

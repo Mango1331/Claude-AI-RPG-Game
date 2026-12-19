@@ -106,6 +106,14 @@ export function sortText(info) {
     return [info.bonus ? `+${info.bonus} damage` : '+0', line, info.conjured && 'conjured · not for sale'].filter(Boolean).join(' · ');
 }
 
+/** A shot's arrows for the logs: "2 arrows", "1 × fine F-Rank Frost Arrow (+1)", "… · 1 kept by the quiver". */
+export function shotText(a) {
+    if (!a) return '';
+    const n = a.used || 0;
+    const what = a.name ? `${n} × ${a.name}${a.bonus ? ` (+${a.bonus})` : ''}` : `${n} arrow${n === 1 ? '' : 's'}`;
+    return what + (a.kept ? ` · ${a.kept} kept by the quiver` : '');
+}
+
 // ------------------------------------------------------------------------------------------------ what he carries
 /**
  * The sorts a holder carries: Map key → {key, units, profile|null, stacks:[ids]}: the sheet's template units and every
@@ -223,6 +231,24 @@ export function quiverOf(s, content, holder = 'pc') {
     return { piece, profile, capacity, load, total, free: capacity - total, reserve, active: stored?.active ?? null, sorts };
 }
 
+/**
+ * The quiver as the inventory and the workshop show it: {name, line, capacity, total, free, rows:[{key, name, text,
+ * load, reserve, active, special}], fill, gather, lying:[{name, qty}]}; null for one who neither wears a quiver nor
+ * carries an arrow. `fill`: a top-up would move arrows; `gather`: arrows of the last fight lie here.
+ */
+export function quiverView(s, content) {
+    const q = quiverOf(s, content, 'pc');
+    if (!q || (!q.profile && !q.sorts.size)) return null;
+    const rows = [...q.sorts.keys()].map((key) => {
+        const i = sortInfo(content, key, q.sorts.get(key)?.profile);
+        return { key, name: i.name, text: sortText(i), load: q.load[key] || 0, reserve: q.reserve[key] || 0, active: key === q.active, special: i.special };
+    }).sort((a, b) => b.load - a.load || (a.name < b.name ? -1 : 1));
+    const lying = s.arrows_lying?.at === s.scene?.at ? s.arrows_lying.arrows : [];
+    return { name: q.profile ? q.piece?.name || q.profile.title : null, line: q.profile ? quiverText(content, q.profile) : `No quiver: ${q.capacity} arrows loose at hand`,
+        capacity: q.capacity, total: q.total, free: q.free, rows, fill: fillPlan(content, q).moved.length > 0,
+        lying: lying.map((a) => ({ name: a.name, qty: a.qty })), gather: lying.reduce((n, a) => n + (a.qty || 0), 0) };
+}
+
 /** The booking of a quiver's new load (and the sort he shoots by choice), when it differs from what stands. */
 export function loadEvent(s, content, holder, load, active) {
     const clean = Object.fromEntries(Object.entries(load || {}).filter(([, n]) => Number.isSafeInteger(n) && n > 0).sort(([a], [b]) => (a < b ? -1 : 1)));
@@ -290,6 +316,26 @@ export function shotBonus(content, c, key) {
     const info = c.current.arrows?.[key] || sortInfo(content, key);
     const extra = (c.current.quiver?.bonus || []).filter((b) => b.effect === info.effect?.id).reduce((n, b) => n + b.value, 0);
     return { info, bonus: (info.bonus || 0) + extra };
+}
+
+/**
+ * The arrow row of a bow attack: the sorts in the PC's quiver now (in a fight his combatant's, else his quiver's),
+ * each [{key, name, n, bonus, text, on}]; `on` is the sort a shot takes unless he picks another (pickSort's rule: his
+ * choice, else the plain arrow). Empty without arrows at hand.
+ */
+export function arrowChoices(s, content, wanted = null) {
+    const cur = s.encounter?.combatants?.pc?.current;
+    const snap = cur?.ammo ? { ammo: cur.ammo, active: cur.ammo_active, arrows: cur.arrows || {}, quiver: cur.quiver || null } : combatAmmo(s, content, 'pc');
+    if (!snap) return [];
+    const c = { current: { ...snap, ammo_active: snap.active } };
+    const keys = Object.keys(snap.ammo || {}).filter((k) => snap.ammo[k] > 0);
+    const plain = plainSort(content);
+    const on = wanted && keys.includes(wanted) ? wanted : snap.active && keys.includes(snap.active) ? snap.active : keys.includes(plain) ? plain : null;
+    return keys.sort((a, b) => (a === plain ? -1 : b === plain ? 1 : 0) || (snap.arrows[a]?.value_gold ?? 1) - (snap.arrows[b]?.value_gold ?? 1) || (a < b ? -1 : 1))
+        .map((key) => {
+            const { info, bonus } = shotBonus(content, c, key);
+            return { key, name: info.name, n: snap.ammo[key], bonus, text: sortText({ ...info, bonus }), on: key === on };
+        });
 }
 
 /** How many of n arrows shot a quiver's thrift keeps (each drawn once by the shot's position). */

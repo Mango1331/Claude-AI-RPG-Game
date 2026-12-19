@@ -409,7 +409,8 @@ export function tradeSinceBlock(chat, p, u) {
 const OPEN_STEPS = /^(?:The world reading of the last reply failed: its|Your last reply left open what happened to:) action \d/;
 function stepKind(m, seq) {
     const c = messageEvents(m).findLast((e) => e.t === 'cmd.interpreted')?.d?.commands?.find((x) => String(x.seq) === String(seq));
-    return c ? `${c.type}/${c.kind || ''}` : null;
+    // the object too (review of the change): a search for another quarry or the turn-in of another contract settles nothing
+    return c ? `${c.type}/${c.kind || ''}/${String(c.what ?? c.quest ?? c.target ?? c.to ?? '').trim().toLowerCase()}` : null;
 }
 function settledSteps(chat, p, u, line) {
     if (!OPEN_STEPS.test(String(line))) return false;
@@ -417,7 +418,9 @@ function settledSteps(chat, p, u, line) {
     const kinds = input ? [...String(line).matchAll(/\baction (\d+)/g)].map(([, k]) => stepKind(input, k)) : [];
     if (!kinds.length || kinds.includes(null)) return false;
     const booked = new Set(chat.slice(p + 1, u).filter((m) => m?.is_user).flatMap((m) => messageEvents(m)
-        .filter((e) => e.t === 'cmd.resolved' && (e.d?.status === 'resolved' || e.d?.status === 'authorized')).map((e) => stepKind(m, e.d.seq))));
+        // 'authorized' is booked only where the engine answered the input itself (a HUD or System step with its receipt); a
+        // typed step whose telling never came (stopped, failed) booked nothing that settles the line
+        .filter((e) => e.t === 'cmd.resolved' && (e.d?.status === 'resolved' || (e.d?.status === 'authorized' && rec(m)?.command))).map((e) => stepKind(m, e.d.seq))));
     return kinds.every((k) => booked.has(k));
 }
 

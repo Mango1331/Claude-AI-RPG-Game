@@ -430,6 +430,12 @@ test('Online run 19.12.2026: the line on a step left not done expires once a lat
     const rest = { mes: 'I rest.', is_user: true, is_system: true, extra: { avereth: { v: 4, events: [
         { t: 'cmd.interpreted', d: { commands: [{ seq: 1, type: 'activity', kind: 'rest' }] } }, { t: 'cmd.resolved', d: { seq: 1, type: 'activity', status: 'resolved' } }] } } };
     assert.match(turnBlock([...await readAgain(), rest, LOOK()], 20, product, {}).context.text, /^- The world reading of the last reply failed: its action 1 \(SEARCHES lantern mouse for a while\) is not booked/m);
+    // a typed search of the same kind whose telling never came (no receipt: authorized, not booked) settles nothing either
+    assert.match(turnBlock([...await readAgain(), structuredClone(B1[17]), LOOK()], 20, product, {}).context.text, OPEN_STEP, 'a told search whose narration never arrived booked nothing');
+    // a HUD search for another quarry settles nothing
+    const other = structuredClone(B1[19]);
+    for (const e of other.extra.avereth.events) if (e.t === 'cmd.interpreted') for (const c of e.d.commands) c.what = 'glass heron';
+    assert.match(turnBlock([...await readAgain(), other, LOOK()], 20, product, {}).context.text, OPEN_STEP, 'a search for another quarry settles nothing');
 });
 
 // ------------------------------------------------------------------------------------------------ the hints (a)–(d)

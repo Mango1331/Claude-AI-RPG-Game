@@ -36,7 +36,10 @@ Getippter Text offline:
 Der komplette Kernablauf ist offline spielbar: Gilde → Registrieren → Auftrag annehmen → Reisen → Suchen → Kampf →
 Rückweg → Abgabe → Aufstieg.
 
-## Online (Beta, ungetestet gegen ein Live-Modell)
+## Online (Beta)
+
+Am 19.12.2026 erstmals gegen ein echtes Modell gespielt (GLM 5.3 Flash über OpenRouter, rund 0,0015 $ pro erzähltem
+Zug); die Befunde dieses Laufs sind behoben. SillyTavern bleibt der primäre Online-Host.
 
 Der Schlüssel bleibt auf dem Rechner (Server), nie im Browser. Entweder Umgebungsvariablen
 
@@ -48,8 +51,13 @@ AVERETH_LLM_KEY=… node client/serve.mjs
 oder `client/local.config.json` (git-ignoriert):
 
 ```json
-{ "endpoint": "https://openrouter.ai/api/v1/chat/completions", "key": "…", "models": { "narrator": "…", "planner": "…", "extractor": "…" } }
+{ "endpoint": "https://openrouter.ai/api/v1/chat/completions", "key": "…", "models": { "narrator": "…", "planner": "…", "extractor": "…" },
+  "extraBody": { "provider": { "order": ["wafer/us"], "allow_fallbacks": true } } }
 ```
+
+`extraBody` geht in jede Anfrage (z. B. die Anbieter-Wahl von OpenRouter). Jeder Aufruf trägt die Reasoning-Stufe des
+Presets („low“); in den Einstellungen lässt sie sich für alle Rollen ändern. Ohne Stufe denkt ein Reasoning-Modell nach
+eigenem Maß: Im ersten Online-Lauf liefen so alle Weltlesungen mit 4000 Denk-Tokens leer.
 
 Achtung: Online-Züge kosten Modellaufrufe. Der Client spart sie, wo die Engine allein entscheidet (lokale Rückwege,
 lokale Kampfrunden, Gilde, Suche), erzählt aber Erstbesuche, Freitext und Szenen mit offenem PULSE-Fenster wie bisher.

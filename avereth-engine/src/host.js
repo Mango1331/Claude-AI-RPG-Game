@@ -400,6 +400,27 @@ export function tradeSinceBlock(chat, p, u) {
     return `LOCAL TRADE SINCE THE LAST REPLY (Alaric's clicks at the counter, booked by the engine with a receipt and no reply; they stand as done: the goods and the coin changed hands; nobody offers, asks for, pays or hands them over again)${lines.length > shown.length ? `, the last ${shown.length} of ${lines.length}` : ''}:\n${shown.map((l) => `- ${l}`).join('\n')}`;
 }
 
+// Online run 19.12.2026 (BERICHT.md 5.7): the line on the steps of a reply's input the engine treats as not done (runtime.js
+// failedExtraction after a failed world reading; applyExtraction for answer lines left out) names them by their number in
+// that input. In the browser run the told hunt's reading failed, the search done again by HUD found the quarry, and after a
+// fight, a walk and the turn-in the clerk question still heard "action 1" as not done, a step of no input of that turn.
+// A later input that booked the same kind of step (its command's type and kind) settled it: that line goes, every other
+// correction of the reply stays; a step whose command its input does not record keeps the line.
+const OPEN_STEPS = /^(?:The world reading of the last reply failed: its|Your last reply left open what happened to:) action \d/;
+function stepKind(m, seq) {
+    const c = messageEvents(m).findLast((e) => e.t === 'cmd.interpreted')?.d?.commands?.find((x) => String(x.seq) === String(seq));
+    return c ? `${c.type}/${c.kind || ''}` : null;
+}
+function settledSteps(chat, p, u, line) {
+    if (!OPEN_STEPS.test(String(line))) return false;
+    const input = chat.slice(0, p).findLast((m) => m?.is_user && activeMessage(m) && !m.avereth_unplayed);
+    const kinds = input ? [...String(line).matchAll(/\baction (\d+)/g)].map(([, k]) => stepKind(input, k)) : [];
+    if (!kinds.length || kinds.includes(null)) return false;
+    const booked = new Set(chat.slice(p + 1, u).filter((m) => m?.is_user).flatMap((m) => messageEvents(m)
+        .filter((e) => e.t === 'cmd.resolved' && (e.d?.status === 'resolved' || e.d?.status === 'authorized')).map((e) => stepKind(m, e.d.seq))));
+    return kinds.every((k) => booked.has(k));
+}
+
 export function turnBlock(chat, u, content, settings = {}) {
     const r = rec(chat[u]);
     const { state, errors, failures } = foldChat(chat, u + 1);
@@ -424,7 +445,7 @@ export function turnBlock(chat, u, content, settings = {}) {
     const context = turnContext(state, content, {
         input: r?.own_phase_refused ? '' : chat[u].mes,
         hudSpeech: !!r?.action_input,
-        corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}${hudSelectionLine(r.action_input)}`] : []), ...notExecuted, ...outfitChange(chat,u,p,state,content), ...paidCards, ...booked, ...restCut, ...(prev && !prev.system_answer ? pCorrections(prev) : [])],
+        corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}${hudSelectionLine(r.action_input)}`] : []), ...notExecuted, ...outfitChange(chat,u,p,state,content), ...paidCards, ...booked, ...restCut, ...(prev && !prev.system_answer ? pCorrections(prev).filter((c) => !settledSteps(chat, p, u, c)) : [])],
         // Fachplan Reise/Ort/Szene §4.9 (E1, AK3): the turn end of the last story reply, for WHERE and its bridge
         // (src/v4/turn_end.js); a System answer asked in between (about that very line) does not take it away
         // (a local walk since then moved him on: that reply's end no longer says where he is, nor what he missed)

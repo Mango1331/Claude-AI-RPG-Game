@@ -31,14 +31,14 @@ import { sceneHandle } from './v4/scene_handles.js';
 import { validateState, stateHints } from './validate.js';
 
 const HELP = [
-    ['#status', 'full current status (alias #stats)'], ['#skills', 'all known Skills'], ['#skill <name>', 'full Skill definition with current values'],
-    ['#feats', 'lifetime career and exceptional deeds'], ['#class', 'Base Class, growth, evolution'], ['#passives', 'Passive slots, his Passives and developments offered to him'], ['#domain', 'Domain state'], ['#equipment', 'equipped Gear and totals'],
+    ['#status', 'full current status (alias #stats)'], ['#skills', 'all known Skills; #skills accept|decline <offer> answers an offered Skill (no time passes)'], ['#skill <name>', 'full Skill definition with current values'],
+    ['#feats', 'lifetime career and exceptional deeds'], ['#class', 'Base Class, growth, evolution; #class choose <n> | later | renew answers an open class choice (no time passes)'], ['#passives', 'Passive slots, his Passives and developments offered to him'], ['#domain', 'Domain state'], ['#equipment', 'equipped Gear and totals'],
     ['#bag', 'inventory and coin (alias #inventory)'], ['#item <name>', 'Item definition'], ['#quests', 'known Quests'],
     ['#quest <name>', 'Quest details'], ['#effects', 'active effects'], ['#effect <name>', 'effect details'],
     ['#combat', 'encounter audit (read-only)'], ['#system <question>', 'mechanics question answered by the System'],
     ['#equip <item>', 'equip an item from the bag'], ['#unequip <slot or item>', 'take off worn gear (into the bag)'],
     ['#take <object id> [n]', 'take a free object from the ground here'], ['#drop <inventory id> [n]', 'put something from the bag down here'],
-    ['#use <inventory id>', 'a healing item or food, outside a fight'], ['#rest <minutes>', 'choose a duration, e.g. #rest 30 or #rest 2h, or #rest until dawn / #rest until morning'],
+    ['#use <inventory id>', 'a healing item or food, outside a fight'], ['#rest <minutes>', 'choose a duration, e.g. #rest 30 or #rest 2h, or #rest until dawn / morning / noon / evening / night'],
     ['#field', 'field work for an active contract here (also #field <act> <id>)'], ['#party <invite|tactic|wait|follow|remove|disband|…>', 'party management'],
     ['#passives accept|decline <offer>', 'answer an offered Passive at once'], ['#goal', 'open travel goals; #goal drop <id> gives one up (the way already walked stays)'],
     ['#assign <STAT> <n>', 'spend free Stat Points outside a fight (state-changing)'], ['#abandon <learning id>', 'give up a learning goal for good; its place is free (state-changing)'], ['#pay <card id>', 'confirm exactly that payment, purchase, sale or receipt card (alone in the message)'], ['#npc <name>', 'what Alaric knows about someone'],

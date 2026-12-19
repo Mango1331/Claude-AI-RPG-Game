@@ -179,3 +179,14 @@ test('GV-10: a Skill Stone or manual that cannot teach him now says why, not jus
     assert.ok(of('obj.manual.e')?.teaches, JSON.stringify(manuals));
     assert.equal(of('obj.manual.e').why, undefined, 'one he can study keeps its Study button');
 });
+
+test('MV-19 · #help names the .317 System answers: class choice, Skill offers, travel goals and the rest targets', async () => {
+    const { runCommands } = await import('../../src/commands.js');
+    const { campaign } = await import('./patch8_lib.js');
+    const s = (await campaign(c, { seed: 2 })).state();
+    const r = runCommands(s, c, '#help');
+    assert.deepEqual(r.events, [], 'help books nothing');
+    const text = r.panels[0];
+    for (const want of ['#class choose <n> | later | renew', '#skills accept|decline <offer>', '#goal drop <id>', '#rest until dawn / morning / noon / evening / night'])
+        assert.ok(text.includes(want), want);
+});

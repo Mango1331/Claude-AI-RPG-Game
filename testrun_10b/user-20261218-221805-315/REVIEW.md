@@ -100,3 +100,19 @@ Nutzeridee: Rogue beginnt mit Bogen und wechselt bei Annäherung zum Dolch. Regu
 GPT-Vorschlag: Waffenwechsel als Nebenaktion, zunächst ohne zusätzliche STA-Kosten oder Cooldown; Schildwechsel als mögliche Variante, keine Rüstungswechsel im aktiven Kampf. Vor Umsetzung prüfen und entscheiden. Besitz, Rang, Waffen-/Skillkompatibilität, Reichweite, Munition und Handbelegung validieren; Kampfwerte gezielt aktualisieren, ohne HP, Initiative, Effekte oder Encounter zurückzusetzen. Keine Gratisaktion, Duplikation oder Umgehung durch Replay/Edit. Tatsächliche Nutzung verschiedener Waffenfamilien als mögliche Evidenz für flexible Klassenevolution (U37-16), nicht bloße Wechselzahl.
 
 Beide Punkte sind Userfeedback und offene Design-/Prüfaufträge für die Gesamtauswertung nach dem laufenden Run, keine bereits beschlossene Implementierung. .315 bleibt unverändert.
+
+### U37-19 – Mechanischer Handel: Ruckeln und verdeckte Animationen
+
+Userfeedback: Beim mechanischen Kauf/Verkauf bleibt das Trade-Menü offen; die codierte Sprachblase ist sichtbar, die eigentliche Szene dahinter nicht. Kurzes starkes Ruckeln bei der Buchung. Nutzerwunsch: unnötige Handelsanimationen entfernen, wenn sie hinter dem Menü abgespielt werden.
+
+Codebefund .315: src/ui/stage/frame.js, book() und pending-Receipt-Verarbeitung (ca. L351–375, L548–565): coin.changed/object.created/object.moved können den allgemeinen Ergebnisdarstellungspfad auslösen; playRewards wird auch für nicht kämpferische Receipts aufgerufen. receipt.quiet wird anhand document.hidden gesetzt, nicht anhand des offenen Trade-Menüs. Sprachblase separat über converse(). Damit ist verdeckte Ergebnisdarstellung möglich; tatsächliche Ursache des Ruckelns noch nicht durch Browserprofiling belegt.
+
+Nach Run-Ende gezielt prüfen: mechanische Trade-Routine bei offenem Tresen ohne unsichtbare Ergebnisanimationen und unnötige Bühnen-Neudarstellung; Sprachblase, korrekte Buchung, sofort aktualisierte Gold-/Warenbestände und fortlaufender Handel erhalten. Narrativen Handel, Ankunft/Verlassen, andere Rewards und Kampfanimationen nicht pauschal deaktivieren. Browserprofiling und gezielte Regression, keine Balanceänderung.
+
+### U37-20 – Verhandeln direkt am mechanischen Verkaufstresen
+
+Userfeedback/Screenshot: At the counter bei Flint & Bell, 862 G im Beutel, Split Second superior E-Rank dagger für 930 G (68 G fehlen). Kein sichtbarer Negotiate-Button. Nutzer möchte gerade bei knapp fehlendem Gold direkt verhandeln können.
+
+Codebefund .315: src/ui/stage/guild-trade.js shopPage() enthält Negotiate (trade.ask), mountTrade() verzweigt für counter jedoch separat zu mountCounter(). Der vorhandene Button gehört somit zur separaten Angebotsansicht, nicht zum mechanischen Tresen. Freitextverhandlung bleibt ein möglicher Weg; ein erfolgreicher Rabatt ist nicht garantiert.
+
+Vorschlag für spätere Umsetzung: direkt beim ausgewählten Gegenstand bzw. Warenkorb neben Buy eine Verhandlungsoption, auch wenn der reguläre Kauf mangels Gold nicht möglich ist. Optional konkretes Gegenangebot in Gold; Händler kann annehmen, ablehnen oder Gegenangebot machen. Bestehende Preis-/Narrator-/Engine-Verträge prüfen und keine freie Preisüberschreibung oder unautorisierte Buchung zulassen. Neue Konditionen eindeutig bestätigen, stale Angebote und doppelte Zahlungen verhindern. Sympathie/Ruf als mögliche spätere Faktoren, nicht verbindlich beschlossen. Zusammen mit U37-19 als Handelskomfort-/Performance-Paket prüfen. Keine Produktänderung während des laufenden Tests.

@@ -28,29 +28,66 @@ export function presetParts(preset) {
     };
 }
 
-const lower = (s) => String(s || '').toLowerCase();
+const escapeRegex = (s) => String(s).replace(/[/\-\\^$*+?.()|[\]{}]/g, '\\$&');
+
+/** SillyTavern's parseRegexFromString: a key written "/pattern/flags" is a regular expression. */
+function regexKey(input) {
+    const m = String(input).match(/^\/([\w\W]+?)\/([gimsuy]*)$/);
+    if (!m || m[1].match(/(^|[^\\])\//)) return null;
+    try { return new RegExp(m[1].replace('\\/', '/'), m[2]); } catch { return null; }
+}
 
 /**
- * World Info activation in the spirit of SillyTavern's scanner, reduced to what the Avereth lorebook uses: constant
- * entries always, keyword entries when a key occurs (case-insensitive substring) in the scan text. The scan text is the
- * last `scanDepth` messages plus the engine's lore keys (realm, town, place), as the extension feeds them to ST.
- * Ordered by the entries' `order` (higher first), bounded by a character budget.
+ * SillyTavern's key match (WorldInfoBuffer.matchKeys, as tools/wi_sim.mjs mirrors it): case-insensitive unless the entry
+ * says otherwise; with "match whole words" (every Avereth entry) a one-word key needs a non-word character or the text
+ * edge on both sides, so 'moot' does not fire inside 'worn smooth'; a key with a space is a plain substring.
+ */
+export function matchKey(haystack, key, entry = {}) {
+    const needle = String(key ?? '').trim();
+    if (!needle) return false;
+    const re = regexKey(needle);
+    if (re) return re.test(String(haystack));
+    const cs = entry.caseSensitive ?? false;
+    const ww = entry.matchWholeWords ?? false;
+    const h = cs ? String(haystack) : String(haystack).toLowerCase();
+    const k = cs ? needle : needle.toLowerCase();
+    if (!ww || k.split(/\s+/).length > 1) return h.includes(k);
+    return new RegExp(`(?:^|\\W)(${escapeRegex(k)})(?:$|\\W)`).test(h);
+}
+
+const LORE_TOKENS = (s) => Math.ceil(String(s).length / 4.3) + 6;
+
+/**
+ * World Info activation as SillyTavern 1.19 does it for the Avereth lorebook (tools/wi_sim.mjs is the full model; the
+ * parity test in tests/session/gateway_prompt.test.js holds this one to it): constant entries always; a keyed entry when
+ * a key matches (entry flags: whole words, case) in the scan text. The scan text is the last `scanDepth` chat messages
+ * (default 2, SillyTavern's; the current input counts as one), newest first, each as "Name: text", then the engine's lore
+ * keys (realm, town, place) as one injected element, as the extension's Lore Bridge feeds them. Budget as SillyTavern:
+ * entries in Insertion Order (highest first, file order on ties) are added until the running token count reaches
+ * `budgetTokens`; that entry and every later one are dropped (no gap filling, constants included). The prompt text lists
+ * the kept entries in SillyTavern's order: ascending Insertion Order.
  * @returns {{entries: {uid, comment, content, order}[], chars: number, dropped: number}}
  */
-export function activateLore(lorebook, { messages = [], loreKeys = [], scanDepth = 4, budgetChars = 9000 } = {}) {
-    const entries = Object.values(lorebook?.entries || {}).filter((e) => e && !e.disable && e.content);
+export function activateLore(lorebook, { messages = [], loreKeys = [], scanDepth = 2, budgetTokens = 1800, user = 'Player', char = 'Avereth' } = {}) {
+    const entries = Object.values(lorebook?.entries || {}).filter((e) => e && !e.disable && e.content)
+        .map((e, i) => ({ e, i })).sort((a, b) => (b.e.order ?? 100) - (a.e.order ?? 100) || a.i - b.i).map((x) => x.e);
     if (!entries.length) return { entries: [], chars: 0, dropped: 0 };
-    const scan = lower([...messages.slice(-scanDepth).map((m) => m?.mes || ''), ...loreKeys].join('\n'));
-    const hit = (e) => e.constant || (e.key || []).some((k) => k && scan.includes(lower(k)));
-    const active = entries.filter(hit).sort((a, b) => (b.order ?? 100) - (a.order ?? 100) || (a.uid ?? 0) - (b.uid ?? 0));
-    const out = [];
-    let chars = 0, dropped = 0;
-    for (const e of active) {
-        if (chars + e.content.length > budgetChars && !e.constant) { dropped++; continue; }
-        out.push({ uid: e.uid, comment: e.comment || '', content: e.content, order: e.order ?? 100 });
-        chars += e.content.length;
+    const chat = messages.filter((m) => m && !m.is_system).map((m) => `${m.name ?? (m.is_user ? user : char)}: ${m.mes ?? ''}`.trim()).reverse();
+    const parts = chat.slice(0, Math.max(0, scanDepth));
+    const keys = loreKeys.filter(Boolean);
+    if (keys.length) parts.push(keys.join('\n'));
+    const scan = scanDepth > 0 ? '\x01' + parts.join('\n\x01') : '';
+    const hit = (e) => e.constant || (scan && (e.key || []).some((k) => matchKey(scan, k, e)));
+    const kept = [];
+    let text = '', overflow = false, dropped = 0;
+    for (const e of entries.filter(hit)) {
+        if (overflow && !e.ignoreBudget) { dropped++; continue; }
+        text += `${e.content}\n`;
+        if (!e.ignoreBudget && LORE_TOKENS(text) >= budgetTokens) { overflow = true; dropped++; continue; }
+        kept.push(e);
     }
-    return { entries: out, chars, dropped };
+    const out = kept.reverse().map((e) => ({ uid: e.uid, comment: e.comment || '', content: e.content, order: e.order ?? 100 }));
+    return { entries: out, chars: out.reduce((n, e) => n + e.content.length, 0), dropped };
 }
 
 /** SillyTavern's {{user}}/{{char}} macros as the narrator card uses them. */
@@ -77,7 +114,7 @@ export function composeNarratorRequest({ chat, u, engineBlock, loreKeys = [], pr
     const history = chat.slice(0, u + 1).filter((m) => m && !m.is_system).map((m) => ({ ...m }));
     const projection = projectPromptHistory(history, { keepTurns: historyTurns, currentInput: chat[u] });
     const visible = history.filter((m) => m && !m.is_system && typeof m.mes === 'string' && m.mes.trim());
-    const lore = activateLore(lorebook, { messages: visible, loreKeys });
+    const lore = activateLore(lorebook, { messages: visible, loreKeys, user });
     const stable = [style, substitute(contract, { user })].filter(Boolean).join('\n\n');
     const messages = [{ role: 'system', content: stable }];
     if (lore.entries.length) messages.push({ role: 'system', content: lore.entries.map((e) => e.content).join('\n\n') });

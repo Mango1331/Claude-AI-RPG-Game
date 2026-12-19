@@ -52,12 +52,18 @@ async function serverStatus() {
 
 function gatewayFor(status) {
     const models = Object.fromEntries(Object.entries(prefs.models || {}).filter(([, v]) => v));
-    const extraBody = prefs.reasoning ? { reasoning: { effort: prefs.reasoning } } : {};
+    // Every call gets a reasoning effort, as the SillyTavern route sends reasoning_effort on every request
+    // (tools/st_live/live/openrouter.mjs). Without one a reasoning model thinks at its own default: in the first online run
+    // every planner/extractor call of the client spent all 4000 tokens on reasoning and came back empty.
+    // The setting's default is the preset's effort ("(preset: low)"); a chosen effort applies to the narrator too.
+    const effort = prefs.reasoning || boot.narrator?.preset?.reasoning_effort || '';
+    const extraBody = effort ? { reasoning: { effort } } : {};
+    const roleBody = prefs.reasoning ? { narrator: { reasoning: { effort: prefs.reasoning } } } : {};
     if (prefs.llm === 'direct' && prefs.endpoint && prefs.key) {
-        return openAiGateway({ endpoint: prefs.endpoint, apiKey: prefs.key, models, extraBody });
+        return openAiGateway({ endpoint: prefs.endpoint, apiKey: prefs.key, models, extraBody, roleBody });
     }
     if (prefs.llm !== 'offline' && status?.llm?.configured) {
-        return openAiGateway({ endpoint: '/api/llm', models: { ...(status.llm.models || {}), ...models }, extraBody, headers: API });
+        return openAiGateway({ endpoint: '/api/llm', models: { ...(status.llm.models || {}), ...models }, extraBody, roleBody, headers: API });
     }
     return offlineGateway({ delayMs: 6 });
 }
@@ -162,7 +168,7 @@ function createGame() {
             if (a === 'rewind') return rewindTo(d.index);
             if (a === 'swipe') return session.selectSwipe(d.index, d.k);
             if (a === 'renarrate') return session.renarrate();
-            if (a === 'reread') return session.rereadWorld();
+            if (a === 'reread') return session.rereadWorld(Number.isInteger(d.index) ? d.index : null);
         },
     });
     const now = createNowBar({
@@ -187,7 +193,7 @@ function phase() {
     const el = $('avc-phase');
     el.dataset.status = s.status;
     const words = { idle: 'Ready', resolving: 'The engine resolves your action…', narrating: 'The narrator is telling it…', reading: 'Reading the world from the story · you can already write or choose your next action' };
-    const q = s.queued > 0 && s.status !== 'idle' ? ` · ${s.queued} waiting` : '';
+    const q = s.waiting > 0 && s.status !== 'idle' ? ` · ${s.waiting} waiting` : '';
     const t = s.telemetry.at(-1);
     const last = s.status === 'idle' && t ? ` · last turn ${(t.total / 1000).toFixed(1)} s${t.first_text_ms != null ? `, first words after ${(t.first_text_ms / 1000).toFixed(1)} s` : ''}${t.calls != null ? `, ${t.calls} model call${t.calls === 1 ? '' : 's'} before the story` : ''}` : '';
     const save = boot.store.state?.() || { status: 'saved' };

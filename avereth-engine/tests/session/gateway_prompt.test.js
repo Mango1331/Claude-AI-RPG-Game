@@ -17,16 +17,46 @@ test('presetParts reads style, output contract and sampling of the shipped V4 pr
     assert.equal(p.sampling.temperature, assets.preset.temperature);
 });
 
-test('lore activation: constant entries always, keyed entries on a hit, a budget that never drops constants', () => {
+test('lore activation: constant entries always, keyed entries on a whole-word hit, SillyTavern\'s budget', () => {
     const none = activateLore(assets.lorebook, { messages: [], loreKeys: [] });
     const constants = Object.values(assets.lorebook.entries).filter((e) => e.constant && !e.disable && e.content).length;
     assert.equal(none.entries.length, constants);
     const keyed = Object.values(assets.lorebook.entries).find((e) => !e.constant && !e.disable && e.key?.length);
     const hit = activateLore(assets.lorebook, { messages: [{ mes: `We spoke of ${keyed.key[0]} at dusk.` }] });
     assert.ok(hit.entries.some((e) => e.uid === keyed.uid));
-    const tight = activateLore(assets.lorebook, { messages: [{ mes: Object.values(assets.lorebook.entries).flatMap((e) => e.key || []).join(' ') }], budgetChars: 1 });
-    assert.equal(tight.entries.length, constants, 'over budget only keyed entries are dropped');
+    // online run 19.12.2026 (BERICHT.md 5.7): 'moot' fired inside 'worn smooth' and put the moor folk into 13 Glassmere
+    // requests; every Avereth entry matches whole words
+    const moot = Object.values(assets.lorebook.entries).find((e) => (e.key || []).includes('moot'));
+    assert.ok(moot, 'the lorebook has the moot entry');
+    assert.ok(!activateLore(assets.lorebook, { messages: [{ mes: 'He crossed a stile worn smooth at the top.' }] }).entries.some((e) => e.uid === moot.uid));
+    assert.ok(activateLore(assets.lorebook, { messages: [{ mes: 'They hold a moot at dusk.' }] }).entries.some((e) => e.uid === moot.uid));
+    // SillyTavern's scan depth 2: a key three messages back does not fire
+    const old = activateLore(assets.lorebook, { messages: [{ mes: `We spoke of ${keyed.key[0]}.` }, { mes: 'Then rain.' }, { mes: 'And wind.' }] });
+    assert.ok(!old.entries.some((e) => e.uid === keyed.uid));
+    // SillyTavern's budget: the entry that reaches it and every later one are dropped, constants included
+    const tight = activateLore(assets.lorebook, { messages: [{ mes: Object.values(assets.lorebook.entries).flatMap((e) => e.key || []).join(' ') }], budgetTokens: 1 });
+    assert.equal(tight.entries.length, 0);
     assert.ok(tight.dropped > 0);
+});
+
+test('lore activation: the same entries, in the same order, as the SillyTavern model of tools/wi_sim.mjs', async () => {
+    const { activate, lorebookEntries } = await import('../../tools/wi_sim.mjs');
+    const entries = Object.values(assets.lorebook.entries).filter((e) => !e.disable && e.content);
+    const keys = entries.flatMap((e) => (e.key || []).map((k) => String(k)));
+    // a fixed pseudo-random corpus: sentences built from real keys, parts of keys inside other words, and the engine's
+    // lore keys as the injected element
+    let seed = 7;
+    const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
+    const pick = () => keys[rnd(keys.length)];
+    const word = () => { const k = pick(); return rnd(4) === 0 ? `${k}ed` : rnd(5) === 0 ? `un${k}` : k; };
+    for (let c = 0; c < 60; c++) {
+        const messages = Array.from({ length: 1 + rnd(4) }, (_, i) => ({ name: i % 2 ? 'Avereth' : 'Player', is_user: i % 2 === 0, mes: `The road ${word()} turns. ${rnd(2) ? word() : 'Nothing'} and ${word()}.` }));
+        const loreKeys = rnd(2) ? [pick(), pick()] : [];
+        const mine = activateLore(assets.lorebook, { messages, loreKeys }).entries.map((e) => e.uid);
+        const st = activate(lorebookEntries(assets.lorebook), messages, { depth: 2, budget: 1800, inject: loreKeys.length ? [loreKeys.join('\n')] : [] });
+        const theirs = st.kept.slice().sort((a, b) => b.e.order - a.e.order).reverse().map((x) => x.e.uid);
+        assert.deepEqual(mine, theirs, `case ${c}: ${JSON.stringify(messages.map((m) => m.mes))} + ${JSON.stringify(loreKeys)}`);
+    }
 });
 
 test('the narrator request is cache-first and leaves the transcript untouched', async () => {

@@ -533,11 +533,19 @@ export function createSession({ content: pack, gateway, narrator, settings = {},
 
     function stop() { narration?.controller.abort(); }
 
-    /** 'Apply again' for a reply whose world reading failed (the runtime's reopenExtraction). */
-    function rereadWorld() {
+    /**
+     * 'Apply again' for a reply whose world reading failed or stayed partial (the runtime's reopenExtraction). Only the
+     * latest told reply, before anything was booked after it, can be read again (rereadableReply); `index` names the reply
+     * the player meant: another one is refused with a notice instead of re-reading a different reply.
+     */
+    function rereadWorld(index = null) {
         return enqueue(async (e) => {
+            if (e !== epoch) return false;
             const id = rereadableReply(chat);
-            if (e !== epoch || id < 0) return false;
+            if (id < 0 || (index != null && index !== id)) {
+                notice('NOT READ AGAIN — only the latest story can be read into the world again, and only before the next turn is booked. This story stays as it was read; the engine results of its turn stand.', { kind: 'reread_refused' });
+                return false;
+            }
             reopenExtraction(chat, id, content, { hud: hudMode(opts) });
             startWorld(id);
             return true;
@@ -553,6 +561,11 @@ export function createSession({ content: pack, gateway, narrator, settings = {},
         get meta() { return meta; },
         get status() { return status; },
         get queued() { return queued; },
+        /** Operations waiting behind the one being resolved or told (queued counts that one too). While the world is
+         *  read nothing runs, so a submitted turn waiting on the reading counts as waiting. */
+        get waiting() { return Math.max(0, queued - (status === 'resolving' || status === 'narrating' ? 1 : 0)); },
+        /** The reply 'Apply again' can read again, or -1. */
+        rereadable: () => rereadableReply(chat),
         get settings() { return opts; },
         /** the content this session plays (the pack plus the host rules, standaloneContent) */
         get content() { return content; },

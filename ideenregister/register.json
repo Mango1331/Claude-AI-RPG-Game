@@ -7229,7 +7229,7 @@
     "durch": "Nutzer (User21-Fortsetzung R2-06, K4-Auftrag 30.11.2026)",
     "hinweis": "umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": ".277 (R2-06): creature.new mit bands (ein Band je Individuum, delta-1.16): eine Gruppe über mehrere Bänder, individuelle Positionen, kein Cluster bei verteilter Gruppe; keine Gruppierung nach Art/Population/Nähe. Kampf-HUD: sichtbarer angreifbarer Nichtkämpfer (kein Gefährte) als Ziel wählbar, Eintritt erst durch den gesendeten Angriff.",
+   "besitzstand": ".277 (R2-06): creature.new mit bands (ein Band je Individuum, delta-1.16): eine Gruppe über mehrere Bänder, individuelle Positionen, kein Cluster bei verteilter Gruppe; keine Gruppierung nach Art/Population/Nähe. Kampf-HUD: sichtbarer angreifbarer Nichtkämpfer (kein Gefährte) als Ziel wählbar, Eintritt erst durch den gesendeten Angriff. .321 · (U38-03) Der erste Angriff des Spielers weckt zusätzlich feindliche taktische Anwesende desselben Orts (Ahnungslose nur im selben Knoten und bis MEDIUM; Verborgene, Geflohene, Fernbleibende und Neutrale nicht); die Gruppenidentität bleibt unverändert, keine Gruppierung nach Art. Einsammeln von Pfeilen nur ohne anwesende Feinde (dieselbe Regel wie die Knöpfe).",
    "rest": "",
    "bedingung": "Natürliche Nutzung von bands durch den Extractor in User22 beobachten.",
    "leitplanke": "Keine Gruppen-KI, keine automatische Gruppierung; neutrale, abseits bleibende oder fliehende Wesen bleiben draußen.",
@@ -7747,7 +7747,7 @@
     "durch": "Nutzer",
     "hinweis": "E-Fachentscheidungen .263; XP nicht zu wenig (ENT-48)"
    },
-   "besitzstand": "5+0 .195, E-Rang .263; E-Waffen F×1,4, Richtpreise, XP-Rangabstand (.263). Fährte auf A0 .315 für den persönlichen Test. Endgültige F/E-Balance nach Nutzerfeedback offen.",
+   "besitzstand": "5+0 .195, E-Rang .263; E-Waffen F×1,4, Richtpreise, XP-Rangabstand (.263). Fährte auf A0 .315 für den persönlichen Test. Endgültige F/E-Balance nach Nutzerfeedback offen. .321 · Startstile je Grundklasse aus den Daten (Rogue Dolch oder Bogen mit Kurzbogen, getragenem Köcher und 20 Pfeilen; Warrior/Mage je ein Stil = bisheriges Kit); Kit einmalig. Gezielte F-Plausibilität: Bogen und Dolch gegen Keiler L1–3 je 20/20 in 2–3 Zügen.",
    "rest": "natürliche Beobachtung in User21; Kaufkraft beobachten, Materialwert-Drift vor D, F-fine-Schild E-Beobachtung in längerer natürlicher Kampagne: Klassen, PP/Evolution, XP-Teilung, Eröffnung/Hinterhalt, Solo/Party, Rast/Verbrauchsmittel und tatsächliche Kaufkraft. F-fine-Schild ist bereits belegter Besitzstand PROG-03.",
    "bedingung": "Natürliche F-/E-Erfahrung insbesondere nach .277-Kampfkorrekturen; keine D+-Freigabe.",
    "leitplanke": "",
@@ -8047,7 +8047,7 @@
     "durch": "Nutzer",
     "hinweis": "Patch 9, .263"
    },
-   "besitzstand": "Patch 9A–9D, .263 Rank-Evolution .316 · Echte Kampfanwendung, Attributinvestition und ausgerüstete Waffe tragen die Entwicklungshinweise. Quick Slash kann Beweglichkeit stützen. Der Rogue kann seinen STR-Waffenschlag verwenden. .317 · Die Antwort auf ein Wachstumsangebot würfelt keinen PULSE und kostet keine Zeit (#class choose oder later, #skills accept oder decline). Eigene Bogenpraxis zählt als Precision. Mobility ist eine eigene agile Wirkung im gleichen Budget. Substanziell neue Belege erlauben vor der Wahl neue Klassenoptionen (#class renew). Das Kampfende nennt den Grund ausbleibender PP. Steine und Handbücher nennen, warum sie gerade nicht lehren.",
+   "besitzstand": "Patch 9A–9D, .263 Rank-Evolution .316 · Echte Kampfanwendung, Attributinvestition und ausgerüstete Waffe tragen die Entwicklungshinweise. Quick Slash kann Beweglichkeit stützen. Der Rogue kann seinen STR-Waffenschlag verwenden. .317 · Die Antwort auf ein Wachstumsangebot würfelt keinen PULSE und kostet keine Zeit (#class choose oder later, #skills accept oder decline). Eigene Bogenpraxis zählt als Precision. Mobility ist eine eigene agile Wirkung im gleichen Budget. Substanziell neue Belege erlauben vor der Wahl neue Klassenoptionen (#class renew). Das Kampfende nennt den Grund ausbleibender PP. Steine und Handbücher nennen, warum sie gerade nicht lehren. .321 · Waffenbindung aus `weapon_families` der Technik, sonst Mechanik; entwickelte Skills erben sie. Bogentechniken sammeln PP; der Waffenangriff selbst nie, er bricht nach drei harten Kämpfen zu einem eigenen Schuss durch. Baukastenfunktion Schuss, Primer und Lehrer je Waffe. Selbstpraxis eines bekannten Skills läuft wie eine Rast (`#practice`), mit PULSE, PP nur für die geübte Zeit.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -10641,7 +10641,7 @@
     "durch": "Fachplan Handels-HUD .207",
     "hinweis": "P2-UX"
    },
-   "besitzstand": "Mengenwähler im Handels-HUD .207; .281 (Etappe 5, ENT-354/360): Zeilenstatus je Position (settled, sold), Teilkauf und Neubepreisung lassen übrige Positionen und den Rest bestehen, genannte Menge vor Muster, bestätigter Vorrat an der Buchungsgrenze; Gegenreview 2 Nr. 19: Katalog zeigt nach Teilkauf den Rest. Der direkte Tresen unterstützt mehrere passende Positionen derselben Richtung beim selben Händler. Der Korb zeigt auch ausgefilterte Waren, Teilmengen und Zeilensummen. Ungültige Eingaben sperren die gemeinsame Bestätigung.",
+   "besitzstand": "Mengenwähler im Handels-HUD .207; .281 (Etappe 5, ENT-354/360): Zeilenstatus je Position (settled, sold), Teilkauf und Neubepreisung lassen übrige Positionen und den Rest bestehen, genannte Menge vor Muster, bestätigter Vorrat an der Buchungsgrenze; Gegenreview 2 Nr. 19: Katalog zeigt nach Teilkauf den Rest. Der direkte Tresen unterstützt mehrere passende Positionen derselben Richtung beim selben Händler. Der Korb zeigt auch ausgefilterte Waren, Teilmengen und Zeilensummen. Ungültige Eingaben sperren die gemeinsame Bestätigung. .321 · Großstädte führen Alltagsware in Stadtmengen (Rationen 25, Standardpfeile 60; Stadt 10/30, Dorf 3/10), in einem Kauf wählbar, Preis unverändert.",
    "rest": "Übernahme der gewählten Teilmenge in die freie Verhandlung bleibt offen.",
    "bedingung": "",
    "leitplanke": "",

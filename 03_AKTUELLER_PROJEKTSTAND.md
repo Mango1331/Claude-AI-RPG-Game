@@ -4,7 +4,17 @@
 
 ## Stand 19.12.2026
 
-**A0 .320 · Entwicklungsstand / gezielt geprüfter Usertest-Kandidat** · [Munitions-Hotfix](recherche/AVERETH_MUNITION_318/05_GPT_HOTFIX_320.md) · [`b2b42a16`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/b2b42a164781b8c5340970d1a177d211721b8572). Die drei in der [.319-Gegenreview](recherche/AVERETH_MUNITION_318/04_GPT_KORREKTUR_GEGENREVIEW_319.md) reproduzierten Restfälle G319-01–03 behoben: normale erzählte Pfeile zu 1 Gold, kanonische magische Köcher behalten ihren Effekt, Angriff trotz erhaltener Munition und vollem Köcher. 105/105 Engine- und 4/4 UI-Modelltests; drei neue Regressionstests rot auf .319, grün auf .320. Kein neuer vollständiger Release-/ST-/Browserlauf und kein ZIP. Persönliche Installation unverändert. Nächster Schritt: persönlicher E-Rank-Usertest.
+**A0 .321 · Kandidat zur GPT-Prüfung · [U38-Patch](testrun_10b/user-20261219-100943-320/CLAUDE_U38_UMSETZUNG_321.md) · [`76e88463`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/76e8846327036e0fe2ad6332daa7114797ba2dd0)**. Alle U38-Punkte disponiert (i120-Erzähltreue begründet offen):
+- Startstile aus den Daten; Rogue Dolch oder Bogen ab Start spielbar.
+- Waffenbindung nach Daten und Mechanik, auch für entwickelte Skills; Bogenwachstum ohne PP-Farm.
+- Köcher als Anprobe-Platz; lesbare Knöpfe; „X von N“ Pfeile und Verlusthinweis.
+- Der erste Angriff weckt nahe Feinde.
+- Selbstpraxis wie Rast.
+- Stadtmengen und klare Beschaffungsaufträge.
+
+[Mechanik-Anschlusscheck](01_ARBEITSWEISE_GPT_CODEX.md#anschlusscheck) verbindlich. Release 1.209/1.209 auf `b335ad40`, isolierte ST-Kampagne 81/81 auf `76e88463`, Desktop-Browser-Gegenprobe normal/geteilt. Übernahme der sechs Codex-Stile folgt gesondert (offen: Offhand-Kontext, CS-02, CS-03). Persönliche Installation unverändert, keine Freigabe.
+
+**A0 .320 · gezielt geprüfter Usertest-Stand (U38-Grundlage)** · [Munitions-Hotfix](recherche/AVERETH_MUNITION_318/05_GPT_HOTFIX_320.md) · [`b2b42a16`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/b2b42a164781b8c5340970d1a177d211721b8572). Die drei in der [.319-Gegenreview](recherche/AVERETH_MUNITION_318/04_GPT_KORREKTUR_GEGENREVIEW_319.md) reproduzierten Restfälle G319-01–03 behoben: normale erzählte Pfeile zu 1 Gold, kanonische magische Köcher behalten ihren Effekt, Angriff trotz erhaltener Munition und vollem Köcher. 105/105 Engine- und 4/4 UI-Modelltests; drei neue Regressionstests rot auf .319, grün auf .320. Kein neuer vollständiger Release-/ST-/Browserlauf und kein ZIP. Persönliche Installation unverändert. Nächster Schritt: persönlicher E-Rank-Usertest.
 
 **A0 .319 · [Korrekturen nach Gegenreview](recherche/AVERETH_MUNITION_318/03_CLAUDE_KORREKTUREN_319.md) · [`66a0deec`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/66a0deece3d8e7505f6f1af1c9cfbc84e0c1f973)**. Alle fünf Befunde des [GPT-Gegenreviews](recherche/AVERETH_MUNITION_318/02_GPT_GEGENREVIEW.md) behoben:
 - Nachfüllen neben einem Schuss, auch mit Spezialsorten.

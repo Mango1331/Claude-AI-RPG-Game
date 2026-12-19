@@ -887,8 +887,10 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
         && S('alias').look.record?.plan?.version === PLANNER_VERSION && S('alias').look.record?.ir?.reason === 'planner'
         && /Alaric: Flame Lance → Barkscorpion B|Flame Lance/.test(engineOf(narratorFor('alias')[0])) && !/Alaric[^\n]*Basic Attack/.test(engineOf(narratorFor('alias')[0])),
     aliasA0WasBasicAttack: S('alias').look.record?.plan?.a0?.skill === 'mage.basic_attack',
-    // 2 the safety catch: a question in a System panel, nothing spent, no narrator call
-    typoAsks: S('typo').look.next?.system === true && /CLARIFY/.test(S('typo').look.next.mes) && /Options: Basic Attack · Flame Lance · Arcane Wave/.test(S('typo').look.next.mes)
+    // 2 the safety catch: a question in a System panel, nothing spent, no narrator call.
+    // The chosen style supplies the display order. Check the exact three options, including multiplicity.
+    typoAsks: S('typo').look.next?.system === true && /CLARIFY/.test(S('typo').look.next.mes)
+        && /^Options: (.+)$/m.exec(S('typo').look.next.mes)?.[1].split(' · ').sort().join(' · ') === 'Arcane Wave · Basic Attack · Flame Lance'
         && S('typo').state.mp === S('alias').state.mp && narratorFor('typo').length === 0 && S('typo').look.record?.events?.length === 0,
     // 3 a skill on a thing: cost and check die, the narrator told it is an attempt with no effect on any combatant
     worldUseBooked: S('world').look.pcSteps[0]?.kind === 'ability_world' && S('world').look.pcSteps[0]?.goal === 'drop them into the hollow' && S('world').state.mp === S('typo').state.mp - 16

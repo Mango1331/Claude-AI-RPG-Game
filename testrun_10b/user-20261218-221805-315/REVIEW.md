@@ -80,3 +80,23 @@ Nach Abschluss des Runs gezielt prüfen:
 5. Bestehende F/E-Mechanik und spätere D/C-Erweiterbarkeit gemeinsam berücksichtigen. Falls nötig kleine deterministische Vergleichslaufbahnen mit unterschiedlichen Builds, keine erneute große Balancekampagne. Erst Ist-Befund und Designentscheidung, dann gezielter Patch nach Nutzerfreigabe.
 
 Der laufende E-/Proven-Spieltest bleibt unverändert auf .315. Dieser Punkt ist ein zusätzlicher Auftrag für die spätere Gesamtauswertung, kein bereits nachgewiesener Produktfehler.
+
+## 7. Weiteres Userfeedback während der E-Fortsetzung
+
+### U37-17 – Rüstungskategorien als echte Buildentscheidung
+
+Nutzerbeobachtung: Beim superior F-Rank gambeson (DEF 4, MDEF 5) zeigt die Inventarkarte Rang und Qualität, aber keine erkennbare Kategorie Light/Medium/Heavy. Nutzerfrage: Warum sollte ein Rogue oder Warrior leichte Rüstung tragen, wenn schwere Rüstung mehr Schutz ohne relevante Nachteile bietet?
+
+Gezielte bisherige Codeprüfung der Ausrüstungspfade in .315 (gear.js, v4/items.js, v4/commands.js): keine generelle klassenspezifische Sperre festgestellt; Rangprüfung vorhanden. Ein differenziertes Gewicht-/Nachteilssystem wurde dort nicht festgestellt. Vollständige Ist-Analyse bleibt offen.
+
+Nutzerziel: keine starren Klassenverbote für Rüstungen. Echte Vor- und Nachteile sollen die Wahl begründen. Auch ein Rogue soll schwere Rüstung bewusst tragen und sich durch tatsächliche Nutzung in eine passende Rogue-artige Spezialisierung entwickeln können.
+
+GPT-Designvorschlag zur späteren Prüfung: Light mit Mobilitäts-/Initiative-/Ausweichvorteilen, Medium ausgewogen, Heavy mit höherem Schutz und relevanten Nachteilen bei Initiative, Bewegung, Ausdauer bzw. Ausweichen. STR und erworbene Meisterschaft können Nachteile teilweise kompensieren, ohne Heavy zur universell besten Wahl zu machen. Kategorien und konkrete Auswirkungen im Inventar, Vergleich und Hero Workshop sichtbar machen. Keine festen Zahlen oder Klassennamen beschlossen. Mit U37-16 gemeinsam prüfen; tatsächliche Nutzung statt bloßem Besitz erfassen. Bestehende Kampfregeln, Gegenstandseffekte und Skalierung berücksichtigen. Gezielte Vergleichstests statt neuer Massensimulation.
+
+### U37-18 – Waffenwechsel im Kampf (ergänzende Userdiskussion)
+
+Nutzeridee: Rogue beginnt mit Bogen und wechselt bei Annäherung zum Dolch. Reguläres Ausrüsten ist in .315 bei aktiver Bedrohung gesperrt; ein eigener taktischer Wechselpfad wurde in der bisherigen Prüfung nicht festgestellt.
+
+GPT-Vorschlag: Waffenwechsel als Nebenaktion, zunächst ohne zusätzliche STA-Kosten oder Cooldown; Schildwechsel als mögliche Variante, keine Rüstungswechsel im aktiven Kampf. Vor Umsetzung prüfen und entscheiden. Besitz, Rang, Waffen-/Skillkompatibilität, Reichweite, Munition und Handbelegung validieren; Kampfwerte gezielt aktualisieren, ohne HP, Initiative, Effekte oder Encounter zurückzusetzen. Keine Gratisaktion, Duplikation oder Umgehung durch Replay/Edit. Tatsächliche Nutzung verschiedener Waffenfamilien als mögliche Evidenz für flexible Klassenevolution (U37-16), nicht bloße Wechselzahl.
+
+Beide Punkte sind Userfeedback und offene Design-/Prüfaufträge für die Gesamtauswertung nach dem laufenden Run, keine bereits beschlossene Implementierung. .315 bleibt unverändert.

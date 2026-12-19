@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avereth · Das Figurenkabinett</title>
+<style>
+/*combat*/
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#223234,transparent 58%),#0a1116;color:#f5ebd4;font:15px/1.45 system-ui,sans-serif;color-scheme:dark;min-height:100vh}
+main{width:min(1550px,96%);margin:auto;padding:22px 0}
+header,nav,.row,.play,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.legend{justify-content:space-between}header{margin-bottom:20px}
+h1,h2,.tag,.seal{font:normal clamp(28px,3vw,44px)/1.14 Georgia,serif;margin:4px 0}h2{font-size:23px}
+.seal{color:#f4c985;font-size:44px;border:1px solid #af8d56;transform:rotate(45deg);width:48px;height:48px;text-align:center;margin:10px 20px 10px 12px}
+.seal span{display:block;transform:rotate(-45deg);font-size:34px}
+small,.over,.lab{color:#e4ba79;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600}
+button,select,input{font:inherit;accent-color:#e7bc70}button,select{background:#15232b;color:#f5eede;border:1px solid #435153;padding:9px 13px;border-radius:4px;cursor:pointer;max-width:100%}
+button[aria-pressed=true],button:hover,#play{background:#ecd3a2;color:#182022;border-color:#ecd3a2}
+button:focus-visible,select:focus-visible{outline:2px solid #9de9ca}
+select{display:block;width:100%;margin-top:4px;text-overflow:ellipsis}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:18px}
+aside,.viewer{background:#0d171cdf;border:1px solid #514833;border-radius:7px;min-width:0}
+aside{padding:18px;display:flex;flex-direction:column;gap:13px}
+aside label,.play label{font-size:13px;color:#c4c9bd}aside label select{font-size:14px}
+hr{width:100%;border:0;border-bottom:1px solid #514833;margin:0}
+.viewer{overflow:hidden;align-self:start}
+.legend{padding:14px 18px}.legend p{margin:2px 0;color:#a6c2bf;font-size:13px}
+#screen{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:clamp(410px,58vh,800px);background:#121c25;border-block:1px solid #665842}
+.view{position:relative;overflow:hidden;background:linear-gradient(#050c16aa,transparent 37%,#060a1399 83%,#050909f2),var(--place) center/cover;isolation:isolate;container-type:size}
+.view+.view{border-left:1px solid #a68a59}
+.stage{position:absolute;inset:0;transform-origin:50% 62%;transform:scale(var(--zoom,1))}
+.stage.avs-combat{transform:none;inset:calc(50% - 50% * var(--zoom,1));width:auto;height:auto}
+.viewer:fullscreen #screen{height:calc(100vh - 220px)}
+.figures{display:flex;align-items:center;justify-content:space-evenly}
+.portrait{height:100%;flex:1;display:grid;place-items:center;min-width:0;position:relative}
+.portrait svg{position:relative;max-width:87%;height:64%;top:3%;z-index:1;filter:drop-shadow(1px 5px 5px #09070c77)}
+.portrait:before{content:'';position:absolute;bottom:max(15%,calc(47% - 51cqw / var(--n)));width:82%;height:8%;background:radial-gradient(ellipse,#0008,transparent 70%)}
+.tag,.plate{position:absolute;bottom:6%;text-align:center;left:0;right:0;color:#ffe4ac;text-shadow:0 2px 4px #000;font-size:clamp(15px,2.4vw,27px)}
+.lab{position:absolute;left:14px;top:12px;z-index:10;background:#09121acc;padding:6px 10px;border-left:2px solid #e4ba79;pointer-events:none}
+.play{padding:15px 18px;background:#152229;gap:10px}
+.play select{width:auto;margin:0}.play input[type=range]{flex:1;min-width:90px}output{font-variant-numeric:tabular-nums;font-size:13px}
+#hint{color:#c3c6b7;font-size:13px;margin:12px 18px 16px}
+#zoom{width:100%;margin:7px 0}.ac-arena{font-size:12px}.ac-number{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}.sub{color:#97bdb6;letter-spacing:1px;font-size:12px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:12px}aside hr,aside small{display:none}.legend{padding:10px}.layout{gap:10px}main{padding-top:10px}header{margin-bottom:12px}select,button{padding:7px 9px}}
+@media(max-width:650px){aside{grid-template-columns:repeat(2,minmax(0,1fr))}#screen{height:360px}#screen.split{grid-auto-flow:row;grid-template-rows:1fr 1fr;height:660px}.view+.view{border:0;border-top:1px solid #a68a59}nav{gap:6px}nav button{font-size:13px}.play{padding:10px 8px;gap:8px}.play input[type=range]{flex-basis:60%}.seal{display:none}header{gap:7px}.lab{font-size:9px}}
+</style>
+<main><header><div class="row"><div class="seal"><span>✦</span></div><div><div class="over">Avereth &nbsp; / &nbsp; Werkstatt IV</div><h1>Das Figurenkabinett</h1></div></div>
+<nav><button data-tab="cast">Bestiarium</button><button data-tab="actors">Ensemble</button><button data-tab="skills">Kampfprüfstand</button></nav></header>
+<div class="layout"><aside>
+<small>Auswahl</small>
+<label data-for="skills">Schule oder Familie<select id="group"></select></label>
+<label data-for="skills">Fähigkeit<select id="skill"></select></label>
+<label data-for="skills">Angriffsvariante<select id="take"></select></label>
+<label data-for="cast skills">Körperbau<select id="family"></select></label>
+<label data-for="cast skills">Kreatur<select id="animal"></select></label>
+<label data-for="cast skills">Darstellung<select id="grade"></select></label>
+<label data-for="skills">Gegnerzahl<select id="count"></select></label>
+<label data-for="actors skills">Darsteller<select id="actor"></select></label>
+<label data-for="actors skills">Ausrüstung<select id="weapon"></select></label>
+<label data-for="actors cast">Bewegung<select id="move"></select></label>
+<hr><small>Ansicht</small>
+<label>Vergleich<select id="mode"><option value="new">Neufassung</option><option value="both">.322 und Neufassung</option><option value="old">.322</option></select></label>
+<label>Kulisse<select id="place"></select></label>
+<label>Vergrößerung <output id="zoomVal">1,0 ×</output><input id="zoom" type="range" min=".65" max="2.6" value="1" step=".05"></label>
+</aside>
+<section class="viewer">
+<div class="legend"><div><div class="over" id="category"></div><h2 id="title"></h2><p id="subtitle"></p></div><div class="row"><button id="prev" title="Zurück">←</button><button id="next" title="Weiter">→</button><button id="full">Vollbild</button></div></div>
+<div id="screen"></div>
+<div class="play"><button id="play">Pause</button><button id="again" title="Von vorn">↺</button><input id="time" aria-label="Zeit" type="range" value="0" min="0" max="1000"><output id="clock"></output>
+<select aria-label="Tempo" id="speed"><option>.1</option><option>.25</option><option>.5</option><option selected>1</option><option>1.5</option><option>2</option></select><label><input id="loop" type="checkbox" checked> Schleife</label><label><input id="sound" type="checkbox"> Ton</label></div>
+<p id="hint"></p></section></div></main><script>/*script*/</script></html>

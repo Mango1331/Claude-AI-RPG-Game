@@ -3,7 +3,8 @@
 import { residentCoat } from './rig-resident.js';
 import { heroHead, foldedHood, fastener } from './rig-face.js';
 import { jointTransform, propLayer, sleeve } from './rig-arms.js';
-import { propArt } from './cast-palette.js';
+import { propArt, shaft as arrowShaft, quiver } from './cast-palette.js';
+import {livery,mantle} from './cast-mantle.js';
 import { castBody } from './cast-art.js';
 const line='#12141d', black='#191923', shine='#fff3c6', gold='#d6943d', light='#ffdb82', brass='#92512e',
     dark='#352633', leather='#694138', hide='#995941', bone='#e7d2ab', ivory='#fff3d4', shade='#937969',
@@ -189,17 +190,17 @@ function sleeveAndHand(j,far,c,[skin,light,shade]) {
         path(c[2],'M-5 2Q3 -9 7 1L5 16 2 22 0 10Z')+
         pen(c[0],1.3,'M-6 15L1 21 -5 19')+forearm));
 }
-function arm(j,type,c,plate,far,weapon,trim,shield) {
+function arm(j,type,c,plate,far,weapon,trim,shield,book) {
     const mage=type==='mage';
     const prop=(weapon==='bow')!==far?'':weapon==='staff'?staff:weapon==='sword'?blade(-88,steel[2]):
-        weapon==='knife'?blade(-51,steel[2]):propArt(weapon);
+        weapon==='knife'?blade(-51,steel[2]):propArt(book?'book':weapon);
     const fill=plate?plate[2]:mage?'#dd9267':hide;
     const draw=weapon==='bow'&&!far;
     const palm=draw?ink(fill,'M-7 -4 -2 -7 8 -7 8 -4 2 -2 5 4 2 7 -6 6Z')+
         group(ink(fill,'M-2 -3 8 -4 11 -1 8 1 11 3 6 6 -1 5Z')+
             pen(line,1.4,'M1 0 8 1M1 3 7 4')+pen(shine,1.2,'M2 -2 7 -2'),'data-joint="fingers"'):
         palmArt(fill,!prop&&(mage||!weapon));
-    const hand=j(far?'farHand':'hand',0,28,propLayer(prop,weapon)+palm+(shield==='hand'?buckler(trim,c,false):''));
+    const hand=j(far?'farHand':'hand',0,28,propLayer(prop,weapon)+(draw?group(arrowShaft,'data-joint="fetch" opacity="0"'):'')+palm+(shield==='hand'?buckler(trim,c,false):''));
     const lower=j(far?'farElbow':'elbow',0,28,
         ink(leather,'M-7 0Q0 -13 7 0L4 27H-5Z')+group(cuff(trim||plate||iron,27),'transform="scale(.82 1)"')+hand);
     const upper=ink(c[0],'M-9 -3 8 0Q11 10 7 22L5 30 -7 27 -9 13Z')+
@@ -245,12 +246,12 @@ function person(type,j,weapon,look) {
     const back=look?.shield==='back'?buckler(look.armor,c,true):'';
     const stowed=look?.stowed && weapon?group(propArt(weapon),'transform="translate(-17 -16) rotate(-27) scale(.84)"'):'';
     if(look?.stowed)weapon='';
-    const visage=look?heroHead(type,j,look):mage?mageHead(j):warrior?helm(j):hood(c);
+    const visage=resident?.helm?helm(j):look?heroHead(type,j,look):mage?mageHead(j):warrior?helm(j):hood(c);
     // Keep the pivot in the neck. The head is about one sixth of the
     // standing silhouette, even with swept hair or a helmet.
     const head=ink(dark,'M-7 0 -6 -11 4 -11 6 0Z')+path('#c27b56','M-1 -8 4 -8 5 -1 -2 -3Z')+
         group(visage,'transform="translate(0 -5) scale(.73 .78)"');
-    const sleeves=far=>resident?sleeveAndHand(j,far,c,look.skin):arm(j,type,c,plate,far,weapon,look?.armor,far?look?.shield:null);
+    const sleeves=far=>resident?sleeveAndHand(j,far,c,look.skin):arm(j,type,c,plate,far,weapon,look?.armor,far?look?.shield:null,look?.book);
     const neck=resident?ink('#f5e1b4','M-9 -52 5 -46 15 -52 13 -42 8 -37 5 -44 0 -37 -9 -43Z'):look&&rogue?foldedHood(c,look.armor):collar(c,plate,look?.armor);
     const sash=!resident&&look&&rogue?fastener('rogue',look.armor):'';
     // Cloth and plume follow through after the shoulder has settled.
@@ -262,7 +263,7 @@ function person(type,j,weapon,look) {
     return j('body',0,0,
         j('cape',-11,-48,resident && resident.craft!=='road'?'':group(cloak(c,rogue),resident?'transform="scale(.95 .85)"':rogue?'transform="scale(.95 .6)"':''))+(resident?'':scarf))+
         leg(j,plate,true)+leg(j,plate,false)+
-        j('chest',0,0,stowed+back+sleeves(true)+
+        j('chest',0,0,stowed+back+(weapon==='bow'?quiver:'')+sleeves(true)+
             j('skirt',0,0,resident && ['ink','leaf'].includes(resident.craft)?
                 ink(c[0],'M-16 -9 15 -9 28 48 9 51 3 32 -1 53 -30 47Z')+
                 path(c[1],'M-13 0 13 0 21 42 11 44 2 23 -4 47 -22 43Z')+
@@ -311,36 +312,19 @@ function wolf(j) {
         path(snow,'M-24 4 3 3 0 -2 23 8 42 -5 43 8 30 21 20 14 9 16 -10 9Z');
     return j('body',0,0,tail+paw(j,false,true)+paw(j,true,true)+body+paw(j,false,false)+paw(j,true,false)+head);
 }
-function mist(j) {
-    return j('body',0,0,j('cape',0,0,ink(smoke[1],'M-13 70Q-55 54 -38 10L-49 19Q-54 -23 -20 -57L-25 -37Q6 -69 27 -65L17 -58Q63 -32 43 24L37 5Q38 50 -13 70Z')+
-        path(smoke[2],'M-23 46Q-42 9 -11 -38L-14 -21 23 -56 8 -20 28 4 0 42 5 27Z'))+
-        j('head',0,-9,gem(0,0)+pen(light,1.6,'M-20 0 0 -24 20 0 0 24Z')+star(0,0)));
-}
-export function drawActor(type,p,weapon,creature,look) {
+export function drawActor(type,p,weapon,creature,look,f={}) {
     const j=hinge(p);
-    const art=creature?castBody(type,weapon,p):j('root',0,0,
-        type==='crow'?crow(j):type==='wolf'?wolf(j):type==='unknown'?mist(j):person(type,j,weapon,look));
+    let art;
+    if(type==='wolf'){
+        const v=livery(f,type);
+        const decorate=(name,x,y,drawing)=>j(name,x,y,name==='body'?drawing+place(8,-30,mantle(j,type,v)):drawing);
+        art=j('root',0,0,wolf(decorate));
+        if(v.cold||v.leaf||v.fire||v.sea||v.violet||v.boss||v.elite||v.text.split(' ').length>1)
+            [shadow,fur,pelt,snow].forEach((key,i)=>{art=art.replaceAll(key,v.c[i]);});
+    }else art=creature?castBody(type,weapon,p,f):j('root',0,0,person(type,j,weapon,look));
+    const grade=creature&&['boss','elite'].includes(f.grade)?' data-grade="'+f.grade+'"':'';
     const coat=look?.resident;
     const width=coat?.cut==='broad'?1.16:coat?.cut==='fitted' ? .91:1;
     const image=coat?group(art,`data-resident="true" transform="translate(80 196) scale(${width} .965) translate(-80 -196)"`):art;
-    return `<svg class="avs-rig" data-rig="${type}" data-weapon="${weapon}"${look?` data-armor="${look.armorForm}"`:''}${look?.stowed?' data-stowed="true"':''} aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 160 200" style="overflow:visible;pointer-events:none" stroke-linecap="round" stroke-linejoin="round">${image}</svg>`;
-}
-
-// A corvid folds its wing against its body at rest. The shell track on
-// the small-creature rig opens it during a hop or strike.
-function crow(j){
-    const legs=[-9,6].map(x=>place(x,12,
-        pen(line,3,'M0 0 -4 12 0 24 11 28 M0 24 -7 28 M0 24 4 29')+
-        pen('#77798e',1,'M-3 13 1 23 8 26'))).join('');
-    const wing=ink('#202438','M9 -9Q-14 -24 -34 -8L-62 21 -49 18 -53 24 -39 20 -41 24Q7 16 9 -9Z')+
-        path('#454d69','M3 -6Q-15 -18 -33 -4L-47 10 -28 0 -32 5 -17 0 -21 5 -9 2Z')+
-        pen('#818fa9',1.8,'M-4 -9Q-20 -13 -30 -5 M-33 5 -46 15 M-26 7 -39 17 M-17 8 -29 16');
-    return j('body',0,0,legs+
-        ink('#16172a','M-18 -9 -63 15 -59 21 -64 25 -15 12Q24 35 27 -14L13 -23Z')+
-        path('#343852','M-17 0L20 -19Q24 13 1 16Z')+
-        j('head',20,-19,ink('#1c2034','M-18 7Q-12 -20 9 -15L18 -8 16 4 4 12 1 20 -5 16 -10 19Z')+
-            path('#535976','M-11 -5Q-4 -17 10 -11L14 -8 4 -9Z')+
-            ink('#51556a','M12 -7Q32 -8 37 2L15 4Z')+pen(line,1.3,'M16 0 34 1')+
-            dot(gold,6,-5,3.8)+dot(line,7,-5,2.4)+dot(shine,6,-6,1))+
-        j('shell',3,-3,wing));
+    return `<svg class="avs-rig" data-rig="${type}" data-weapon="${weapon}"${grade}${look?` data-armor="${look.armorForm}"`:''}${look?.stowed?' data-stowed="true"':''} aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 160 200" style="overflow:visible;pointer-events:none" stroke-linecap="round" stroke-linejoin="round">${image}</svg>`;
 }

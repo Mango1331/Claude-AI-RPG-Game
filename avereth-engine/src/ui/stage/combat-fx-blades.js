@@ -110,7 +110,10 @@ export function fan(c,d){
 
 // The outgoing drawing inherits both ends and the length of the SVG shaft.
 // Its first tangent is the release angle, including on mirrored figures.
-export function arrow(c,{source,targets,flight,wind,age,r,colors}){
+export function arrow(c,{source,targets,flight,wind,age,r,colors,parts,variant}){
+    const tip=parts?.fletching;
+    const power=variant==='power',reed=variant==='reed';
+    const tint=tip==='frost'?'#86faff':tip==='barbed'?'#ff7850':tip==='piercing'?'#ffda78':reed?'#93ffba':colors[1];
     if(wind<1 || age>.12)return;
     const tail=source.launch || source.tip || source;
     const x0=tail.endX ?? tail.x+(source.facing || 1)*r*.96;
@@ -119,7 +122,7 @@ export function arrow(c,{source,targets,flight,wind,age,r,colors}){
     const to=targets[0], dx=to.x-x0,dy=to.y-y0;
     const span=Math.hypot(vx,vy) || r*.96;
     const rise=Math.abs(dx*vy/(vx || 1))<r ? dx*vy/(vx || 1) : 0;
-    const curve=t=>y0+rise*t+(dy-rise)*t*t-Math.min(r,Math.abs(dx)*.24)*.19*Math.sin(Math.PI*t)**2;
+    const curve=t=>y0+rise*t+(dy-rise)*t*t-Math.min(r,Math.abs(dx)*.24)*(power?.045:variant==='highBow'?.48:reed?.10:.19)*Math.sin(Math.PI*t)**2;
     const angle=Math.atan2((curve(flight+.001)-curve(flight-.001))*500,dx);
     const launch=Math.atan2(vy,vx);
     const aim=launch+Math.atan2(Math.sin(angle-launch),Math.cos(angle-launch))*ease(flight*6);
@@ -130,15 +133,29 @@ export function arrow(c,{source,targets,flight,wind,age,r,colors}){
         const p=clamp(flight-.35+i*.35/16);
         c.lineTo(mix(x0,to.x,p),curve(p));
     }
-    paint(c,colors[1],2,.48);
+    paint(c,tint,power?4:2,.58);
+    if(tip||reed||power)for(let k=1;k<=6;k++){
+        const t=flight-.052*k;
+        if(t<=0)continue;
+        const x=mix(x0,to.x,t),y=curve(t);
+        if(tip==='frost')star(c,x,y+r*.08*Math.sin(k*2),r*(7-k)*.017,tint,flight*6+k);
+        else{
+            const sign=k%2?-1:1;
+            c.beginPath();c.moveTo(x,y);
+            c.lineTo(x-Math.sign(dx)*r*.14,y+sign*r*(tip==='barbed'?.14:.06));
+            paint(c,tint,2,1-k/7);
+        }
+    }
     c.translate(mix(x0,to.x,flight),curve(flight));
     c.rotate(aim);
-    glow(c,-span*.4,0,span*.93,colors[1],.48*ease(flight*4),.31);
+    glow(c,-span*.4,0,span*.93,tint,.48*ease(flight*4),.31);
     c.scale(span/85,span/85);
     c.beginPath();c.moveTo(-85,0);c.lineTo(-9,0);
     paint(c,night,3.3);paint(c,gold,1.8);
     polygon(c,[-13,-4,0,0,-13,4,-11,0]);
-    paint(c,steel);paint(c,night,2);
+    paint(c,tip?tint:steel);paint(c,night,2);
+    if(tip==='piercing'){polygon(c,[-24,-2,0,0,-24,2]);paint(c,sun);}
+    if(tip==='barbed'){polygon(c,[-19,-7,-8,0,-19,7,-14,0]);paint(c,tint);}
     polygon(c,[-11,-3,-1,0,-10,0]);paint(c,sun);
     polygon(c,[-84,0,-89,-4,-79,-4,-73,0,-79,4,-89,4]);paint(c,sun);
     c.restore();

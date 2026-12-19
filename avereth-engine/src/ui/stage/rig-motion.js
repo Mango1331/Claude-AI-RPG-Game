@@ -1,3 +1,6 @@
+import {faunaMotion} from './rig-fauna.js';
+import {anatomy} from './cast-types.js';
+import {accent} from './rig-accents.js';
 import { everyday } from './rig-life.js';
 import { rest, limb } from './rig-form.js';
 import { steps, collapse, gestures } from './rig-step.js';
@@ -8,7 +11,7 @@ import { warrior } from './rig-warrior.js';
 import { braceSpear } from './rig-carry.js';
 import { bowDraw } from './rig-bow.js';
 import { evade, boneSwipe, boneRecoil } from './rig-evade.js';
-import { wolf, other } from './rig-animals.js';
+import { other } from './rig-animals.js';
 
 const walking=action=>['walk','run','sneak'].includes(action);
 const clawed=type=>['ghoul','ghast','lord'].includes(type);
@@ -51,16 +54,29 @@ function twoLegs(type,action,weapon,recipe) {
     if(action==='bow')return [start,...bowDraw(recipe.variant),{...start,at:1}];
     if(action==='evade')action='sidestep';
     const family=gestureVariants[bone?'strike':action];
-    const variant=family && !Object.hasOwn(family,recipe.variant) ? Object.keys(family)[0] : recipe.variant;
-    const moves=bone ? boneSwipe(variant) : action==='dodge'||action==='sidestep' ? evade(variant,weapon) :
+    const variant=recipe.variant==='blind'?'bound':family && !Object.hasOwn(family,recipe.variant) ? Object.keys(family)[0] : recipe.variant;
+    const moves=accent(recipe.variant) || (bone ? boneSwipe(variant) : action==='dodge'||action==='sidestep' ? evade(variant,weapon) :
         everyday(action) || (action==='hit' && boneRecoil(variant,weapon)) || spell(action)||warrior(action,variant)||
-        rogue(action,variant)||(action==='fist' && fist())||gestures(action,weapon);
+        rogue(action,variant)||(action==='fist' && fist())||gestures(action,weapon));
     if(!moves)return breathing(start,type);
     // A larger body transfers more weight into the same local stroke.
     const weight=['chief','brute','ogre','warden'].includes(type)?1.28:1;
     const claws=clawed(type)&&action==='fist';
     for(const p of moves){
         const drive=Math.sin(p.at*Math.PI);
+        if(recipe.variant==='fold'){
+            p.head-=14*drive;
+            p.scarf+=34*drive;
+            p.farArm-=39*drive;
+            p.chestScale=1-.32*drive;
+        }
+        if(weapon==='focus' && ['spark','bolt','stone','wave','flame','ward','focus','blink'].includes(action)){
+            // Open a page and trace the glyph with the free hand.
+            p.hand-=drive*(action==='wave'?38:24);
+            p.farArm-=drive*25;
+            p.farElbow+=drive*15;
+            p.head+=drive*9;
+        }
         p.body*=weight;
         p.chest=p.body;
         p.cape*=weight;
@@ -81,9 +97,17 @@ function twoLegs(type,action,weapon,recipe) {
 }
 
 export function poses(type,action,weapon,recipe={}) {
-    const samples=type==='wolf'?wolf(action,recipe.loop,recipe.variant):
-        ['beetle','queen','slime','wisp','crow'].includes(type)?other(type,action,recipe.loop):
-        twoLegs(type,action,weapon,recipe);
+    const family=anatomy(type);
+    const samples=family==='human'||family==='biped'?twoLegs(type,action,weapon,recipe):
+        family==='grotto'?other(type,action,recipe.loop):faunaMotion(type,action,recipe);
+    if(recipe.grade){
+        const force=recipe.grade==='boss'?1.5:1;
+        for(const p of samples){
+            const wave=p.at===1?0:Math.sin(p.at*2*Math.PI);
+            p.crest=force*(action==='death'?p.at*29:(action==='idle'?4:12)*wave);
+            if(action==='idle')p.head-=force*3*wave;
+        }
+    }
     // Only the performing actor is retimed. A hit or fall belongs to its
     // own reaction clock even if a caller forwards the attack recipe.
     if(Number.isFinite(recipe.peak) && recipe.peak>0 && recipe.peak<1 &&

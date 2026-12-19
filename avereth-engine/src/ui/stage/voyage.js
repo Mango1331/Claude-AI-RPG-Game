@@ -25,8 +25,8 @@ const stride={walk:101,run:145,sneak:82};
 export function companions({state:s,content,chat}) {
     if(!s?.scene)return [];
     return Object.values(s.party?.members || {}).filter(({who,mode})=>mode==='follow' &&
-        s.entities[who]?.kind==='npc' && s.entities[who].status!=='dead' && visibleHere(s,who))
-        .slice(0,4).map(({who:id})=>portrait(s,chat,{id,kind:'npc',label:knownHandle(s,content,id)},content));
+        ['npc','creature'].includes(s.entities[who]?.kind) && s.entities[who].status!=='dead' && visibleHere(s,who))
+        .slice(0,4).map(({who:id})=>portrait(s,chat,{id,kind:s.entities[id].kind,label:knownHandle(s,content,id)},content));
 }
 
 // Voluntary skip completes just the presentation. Revisions dispose without

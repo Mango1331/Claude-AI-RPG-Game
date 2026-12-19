@@ -66,7 +66,6 @@ body.avs-active:not(.avs-tools) :is(#avereth-tabs,.av-tabs-why,#avereth-panes,#a
 body.avs-active[data-avs-read="2"] #chat,body.avs-active[data-avs-read="2"] #avs-again{visibility:hidden}
 .avs-settings{margin:2em auto;max-width:640px;padding:16px;line-height:1.65}
 .avs-settings label{margin:20px 10px 10px 0}
-.avs-mini{display:block;filter:drop-shadow(0 3px 4px #0008)}
 @media(max-width:1210px){.avs-head nav button{flex-direction:column;gap:0;font-size:11px}.avs-head>strong{font-size:16px;margin-right:5px}}
 @media(max-width:900px){.avs-head>strong{display:none}.avs-head{padding:0 4px}.avs-head button{padding:5px}.avs-head nav{justify-content:space-evenly}}
 @media(max-width:699px){.avs-head nav span{display:none}.avs-head nav{gap:0}.avs-head{overflow:auto}body.avs-active{--avs-read:38vw}}
@@ -107,7 +106,6 @@ body.avs-active[data-avs-read="2"] #chat,body.avs-active[data-avs-read="2"] #avs
 #avs-stage .avs-create .avs-styles [aria-checked=true]{border:2px solid #f6d794;background:#534329;color:#fff4d2;box-shadow:inset 0 0 8px #f4c78255}
 .avs-create .avs-styles [aria-checked=true] strong:before{content:'✓ '}
 .avs-create .avs-kit{margin:4px auto 0;max-width:62ch;color:#e6dcc4;font:13px/1.4 AvText,sans-serif;overflow-wrap:anywhere}
-.avs-mini{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:382/510;margin:auto auto 0}
 #avs-stage:not([data-motion=full]) *{animation-duration:0s!important;transition-duration:0s!important}
 body.avs-active #chat .mes_text :is(pre,code,pre code,pre span){
   font:14px/1.53 AvText,sans-serif!important;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;
@@ -151,7 +149,6 @@ html:has(> body.avs-active),html:has(#avs-enter:not([hidden])){height:100dvh}
 #avs-place small{display:block;color:#ede0c9;font:13px/1.35 AvText,sans-serif;letter-spacing:0;margin-top:3px}
 #avs-place{-webkit-line-clamp:3}
 .avs-head nav button[aria-pressed=true]{border-bottom-color:var(--avs-gold);color:var(--avs-gold)}
-.avs-troupe button.avs-fallen .avs-mini{filter:grayscale(1);opacity:.35}
 .avs-troupe button.avs-fallen strong:before{content:'† '}
 .avs-troupe button:only-child{margin-inline:auto}
 @container field (max-width:620px){

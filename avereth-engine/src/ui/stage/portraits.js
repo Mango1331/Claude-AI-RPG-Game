@@ -87,7 +87,9 @@ function costumeOf(sheet,content){
         return item && (item.family==='shield' || item.slot==='shield' || item.profile?.base==='shield' ||
             item.base==='shield' || (!item.family && /\b(shield|buckler|schild)\b/i.test(item.name)));
     });
-    return {archetype:sheet.class,weapon:weaponForm(weaponOf(sheet,content)),armor:armorForm(armor),shield};
+    const w=weaponOf(sheet,content);
+    const book=weaponForm(w)==='focus' && /runebook|rune book/i.test(w.name);
+    return {archetype:sheet.class,weapon:weaponForm(w),...(book?{book:true}:{}),armor:armorForm(armor),shield};
 }
 
 export function portrait(s, chat, f, content) {
@@ -103,8 +105,14 @@ export function portrait(s, chat, f, content) {
         chat[first].extra.avereth.events?.some(evt => evt.t === 'entity.created' && evt.d?.entity?.id === f.id);
     // Species and the visual description belong to a reported encounter, never a template.
     if (e.kind === 'creature') {
-        const attack=witnessed && e.profile?.attack;
-        return { ...f, species: witnessed ? e.species : '', weapon:attack?.weapon===true ? propType(attack.name) : '' };
+        // Only a present subject can carry the engine's designation.
+        // Never promote pack members from another creature's slot or title.
+        const fixed=s.encounter?.combatants?.[f.id]?.fixed;
+        const rank=fixed?.type ?? e.profile?.type ?? e.type;
+        const grade=rank==='boss'||rank==='elite'?rank:undefined;
+        const observed=witnessed || (e.source?.kind==='engine' && e.source.why==='hunt');
+        const attack=observed && e.profile?.attack;
+        return { ...f, grade, species: observed ? e.species : '', weapon:attack?.weapon===true ? propType(attack.name) : '' };
     }
     const label = [f.label,role].filter(Boolean).join(' ');
     const look = witnessed ? String(e.traits || '').split(/[,;]|\bwith\b/i)[0] : '';

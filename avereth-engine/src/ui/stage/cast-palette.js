@@ -17,6 +17,14 @@ export const shard=(c,x,y,a=0,k=1)=>group(`translate(${x} ${y}) rotate(${a}) sca
 export const frost=['#256495','#3fd1ff','#bbf5ff'],jade=['#266749','#6bffa6','#cdffab'],ruby=['#8a2555','#e75367','#ffb153'];
 const haft=(h,t=17)=>ink('#824533',`M-3 ${t}V${-h}H3V${t}l-3 6Z`)+pen('#f8ba69',`M1 ${t}V${-h}`)+
     pen(gold,`M-3 ${t-4}h6M-3 ${t-1}h6M-3 ${10-h}h6`);
+export const shaft=pen(night,'M0 0H76',3.3)+pen(gold,'M0 0H76',1.8)+
+                ink(steel,'M72 -4 85 0 72 4 74 0Z')+fill(sun,'M74 -3 84 0H75Z M1 0 -4 -4 6 -4 12 0 6 4 -4 4Z');
+export const quiver=group('translate(-36 -41) rotate(-23)',
+    pen(night,'M-7 12V-25M0 10V-32M7 12V-28',3.4)+pen(gold,'M-7 12V-25M0 10V-32M7 12V-28')+
+    fill(sun,'M-7 -16 -11 -23 -10 -28 -7 -25 -4 -28 -4 -22Z M0 -22 -3 -28 -3 -35 0 -32 3 -35 3 -29Z M7 -17 4 -24 4 -31 7 -28 10 -31 11 -24Z')+
+    ink('#703734','M-12 -7H12L9 49Q0 57 -9 49Z')+fill('#af5b33','M5 -4H10L7 43 2 47Z')+
+    pen(gold,'M-11 -5H11M-11 0H11 M-9 44H9 M-10 7 0 17 10 7',2)+stud(0,22));
+
 export function propArt(type) {
     switch(type){
         case 'spear':return haft(59,63)+ink(steel,'M-4 -54 -9 -66 1 -99 8 -65 4 -54Z')+
@@ -27,6 +35,11 @@ export function propArt(type) {
             fill(sun,'M24 -68Q32 -51 24 -34L20 -40Q26 -50 21 -62Z')+stud(0,-55)+pen(brass,'M7 -56 16 -59 12 -52');
         case 'club':return haft(40)+ink('#86422d','M-5 -19 -15 -63 -10 -73 9 -71 15 -65 6 -19Z')+
             fill('#d88043','M0 -70 9 -67 4 -25Z')+pen(steel,'M-12 -60 13 -59 M-8 -36 8 -38',4)+stud(-4,-60)+stud(6,-59);
+        case 'book':return ink('#3e2542','M-22 -35 0 -30 22 -35 22 -5 0 2 -22 -5Z')+
+            fill('#fff2ce','M-20 -37Q-8 -37 0 -31Q8 -37 20 -37V-9Q9 -10 0 -4Q-9 -10 -20 -9Z')+
+            pen('#88474b','M0 -4V-31M-17 -30L-4 -26 M-17 -25 -4 -21 M-17 -20 -8 -17 M-17 -15 -9 -13M5 -14 11 -27 17 -17 5 -19 14 -14')+
+            pen(gold,'M-21 -6 0 0 21 -6',2)+fill('#dd3c45','M-13 -10V8L-10 5 -7 8V-9Z')+
+            place(0,-45,'<g data-joint="crystal">'+dot('#75fdea33',0,0,13)+pen('#94fff5','M0 -10 6 0 0 10 -6 0Z')+glint(0,0)+'</g>');
         case 'staff':case 'focus':return haft(56,type==='focus'?24:75)+
             ink(brass,'M-5 -44 -5 -53 -14 -68 -10 -79 -8 -66 1 -58 10 -68 9 -80 16 -68 5 -51 4 -44Z')+
             pen(gold,'M-11 -69 -5 -57 0 -55 10 -60 14 -69M-5 -49H5')+
@@ -40,8 +53,7 @@ export function propArt(type) {
             fill('#d68c4e','M-7 -51Q10 -32 5 -10L2 -12Q6 -28 -7 -51M-7 51Q10 32 5 10L2 12Q6 28 -7 51')+
             pen(gold,'M-7 -52Q6 -30 4 -17 M-7 52Q6 30 4 17 M-1 -9H8M-1 9H8 M-8 -50 -3 -52 M-8 50 -3 52')+place(-8,0,'<g data-joint="bowstring" transform="scale(.02 1)">'+
                 '<path d="M0 -53 -72 0 0 53" fill="none" stroke="#fff5cb" stroke-width="1.2" vector-effect="non-scaling-stroke"/></g>'+
-                '<g data-joint="arrow" opacity="0">'+pen(night,'M0 0H76',3.3)+pen(gold,'M0 0H76',1.8)+
-                ink(steel,'M72 -4 85 0 72 4 74 0Z')+fill(sun,'M74 -3 84 0H75Z M1 0 -4 -4 6 -4 12 0 6 4 -4 4Z')+'</g>');
+                '<g data-joint="arrow" opacity="0">'+shaft+'</g>');
         default:return '';
     }
 }

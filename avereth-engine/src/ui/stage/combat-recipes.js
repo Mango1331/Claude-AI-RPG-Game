@@ -42,6 +42,11 @@ const timing = {
 // Unique, authored gestures of the three active pools, not the old class
 // defaults. A class's ordinary physical swing can follow its visible prop.
 const fixed = {
+    'warrior.bell_catch':'guard','warrior.wake_cut':'guarded','rogue.blind_angle':'dodge',
+    'mage.folded_road':'blink','mage.forked_ember':'bolt','rogue.reedline_shot':'bow',
+    'guardian.shield_strike':'charge','guardian.heavy_bash':'heavy','warrior.power_strike':'heavy',
+    'duelist.precision_thrust':'thrust','duelist.lunge':'lunge','duelist.flurry':'fang',
+    'mage.arcane_burst':'wave','item.scorchburst':'wave',
     'warrior.stormstep':'storm', 'mage.thunderstone':'stone', 'rogue.twin_fang':'fang',
     'warrior.basic_attack':'slash', 'warrior.heavy_slash':'heavy', 'warrior.guard':'guard',
     'warrior.cleave':'cleave', 'warrior.quick_slash':'quick', 'warrior.charge':'charge', 'warrior.deflect':'deflect',
@@ -133,9 +138,15 @@ function design(e,actor) {
 // including several figures gets a single beat and a single release.
 export function recipeFor(e,actor,hits=[],strike=0,count=1,prior) {
     const [fx,source] = design(e,actor);
-    const base = timing[fx], projectile = projectiles.has(fx);
+    const shot=fx==='bow' ? (strike?'return':count>1?'snap':({
+        'ranger.quick_shot':'snap','ranger.aimed_shot':'aim','ranger.power_shot':'power','rogue.reedline_shot':'reed'
+    })[e.skill] || (e.band==='LONG'?'highBow':'draw')):null;
+    const base=shot==='snap'||shot==='return'?beat(695,1220,1160,'bow'):
+        shot==='power'?beat(1040,1550,1520,'bow',1.14):
+        shot==='reed'?beat(908,1530,1470,'bow'):timing[fx];
+    const projectile = projectiles.has(fx);
     const composed = source==='composed' ? e.motion : null;
-    const element = composed?.element || (fx==='stone' ? 'earth' : fx==='flame' ? 'fire' : magic.has(fx) ? 'arcane' : 'neutral');
+    const element = (e.skill==='mage.forked_ember'||e.skill==='item.scorchburst')?'fire':composed?.element || (fx==='stone' ? 'earth' : fx==='flame' ? 'fire' : magic.has(fx) ? 'arcane' : 'neutral');
     const scale = Math.min(1.35,base.scale*(composed?.scale || 1));
     const critical = hits.some(h=>h.critical);
     const impact = !hits.length ? null : hits.some(h=>h.absorbed>0) ? 'absorb' : critical ? 'critical' :
@@ -153,10 +164,28 @@ export function recipeFor(e,actor,hits=[],strike=0,count=1,prior) {
     illuminate(parts,element,e.motion?.scale);
     // Keep family defaults for learned and generated actions. In particular a
     // spear thrust and the fixed Rogue attack can share a pose, but not a take.
-    let variant;
+    let variant=shot||undefined;
+    if(fx==='bow' && ['piercing','barbed','frost'].includes(e.motion?.fletching))
+        parts.fletching=e.motion.fletching;
+    if(fx==='guard' && e.skill==='ranger.focus_aim')variant='sight';
+    if(fx==='guard' && ['rogue.feint','duelist.feint'].includes(e.skill))variant='feint';
+    if(fx==='guard' && e.skill==='guardian.bulwark')variant='low';
+    if(fx==='dodge' && e.skill==='ranger.quickstep')variant='bound';
+    if(fx==='bolt' && actor?.book)parts.sigil='dial';
     if(e.kind==='sidestep')variant='duck';
     if(source==='fixed')switch(e.skill){
         // Each beat corresponds to an actual strike in the receipt. No second cut on an early defeat.
+        case 'warrior.bell_catch':variant='bell';break;
+        case 'warrior.wake_cut':variant='wake';break;
+        case 'rogue.blind_angle':variant='blind';break;
+        case 'mage.folded_road':variant='fold';break;
+        case 'mage.forked_ember':
+            variant=strike?'soar':'dive';
+            Object.assign(parts,{core:'firebird',path:strike?'high':'weave',impact:strike?'jet':'flare',sigil:'knot'});
+            break;
+        case 'guardian.shield_strike':variant='low';break;
+        case 'guardian.heavy_bash':variant='shoulder';break;
+        case 'duelist.flurry':
         case 'rogue.twin_fang':variant=strike ? 'rising':'falling';break;
         case 'mage.arcane_wave':parts.wave='rift';break;
         case 'warrior.cleave':variant='falling';break;
@@ -172,9 +201,11 @@ export function recipeFor(e,actor,hits=[],strike=0,count=1,prior) {
                 Number.isFinite(prior.to) && prior.from!==prior.to ? 'spring':'deep';
             break;
     }
-    return {id:e.skill || 'action.'+e.kind,source,pose:fx,fx,element,scale,projectile,area:areas.has(fx),
+    const drank=e.kind==='item'&&e.restore?.amount>0&&e.restore.after-e.restore.before===e.restore.amount;
+    return {id:e.skill || 'action.'+e.kind,source,pose:drank?'ease':fx,fx,element,scale,projectile,area:areas.has(fx),
         windup,contact,duration,peak:(projectile ? windup : contact)/duration,
-        parts,variant,sound:base.sound,charge,impact,strike,count};
+        parts,variant,sound:variant==='bell'?'rim':element==='fire'&&fx==='bolt'?'flame':base.sound,
+        charge,impact,strike,count};
 }
 
 export function phaseAt(b,t) {

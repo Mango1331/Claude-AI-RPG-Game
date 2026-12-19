@@ -60,7 +60,7 @@
 .avi-client,.avi-vendor { position:absolute; height:116%; width:51%; bottom:-23%; }
 .avi-client { left:1%; }
 .avi-vendor { right:0; display:flex; justify-content:center; transform-origin:50% 77%; }
-.avi-vendor svg.avs-mini,.avi-vendor svg.avs-rig { height:100%; width:auto; margin:0; }
+.avi-vendor svg.avs-rig { height:100%; width:auto; margin:0; }
 .avi-client svg.avs-rig { height:100%; width:100%; overflow:visible; }
 .avi-counter::before {
     content:''; position:absolute; inset:5% -5% -33%; z-index:-1;

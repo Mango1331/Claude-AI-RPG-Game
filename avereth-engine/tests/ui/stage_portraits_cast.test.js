@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { hash32 } from '../../src/util.js';
 import { portrait } from '../../src/ui/stage/portraits.js';
-import { motifIndex, art } from '../../src/ui/stage/figures.js';
+import { rigType } from '../../src/ui/stage/rig.js';
+import { art } from '../../src/ui/stage/figures.js';
 
 const beast = (species,label=species) => ({kind:'monster',species,label});
 test('Every seeded guard and boss has a distinct costume, also under its anonymous species handle',()=>{
@@ -11,9 +12,9 @@ test('Every seeded guard and boss has a distinct costume, also under its anonymo
     const bosses=new Set(), ordinary=new Set();
     for(const dungeon of lore.dungeons)for(const level of Object.values(dungeon.living.floors))
         for(const slot of level.slots)for(const species of [slot.species].flat()){
-            const index=motifIndex(beast(species,slot.name));
-            assert.notEqual(index,22,species);
-            assert.equal(motifIndex(beast(species)),index,species);
+            const index=rigType(beast(species,slot.name));
+            assert.notEqual(index,'unknown',species);
+            assert.equal(rigType(beast(species)),index,species);
             if(slot.role==='minion')ordinary.add(index);
             else{
                 assert.ok(!bosses.has(index),slot.name);
@@ -23,10 +24,10 @@ test('Every seeded guard and boss has a distinct costume, also under its anonymo
     for(const i of bosses)assert.ok(!ordinary.has(i));
     assert.equal(bosses.size,5);
     assert.ok(ordinary.size>=9);
-    assert.equal(motifIndex(beast('wolf','Palisade Chief')),6);
-    assert.equal(motifIndex(beast('','Scout')),22);
-    assert.equal(motifIndex(beast('','Gallery Warden')),22);
-    assert.notEqual(motifIndex(beast('goblin scout')),motifIndex(beast('goblin warrior')));
+    assert.equal(rigType(beast('wolf','Palisade Chief')),'wolf');
+    assert.equal(rigType(beast('','Scout')),'unknown');
+    assert.equal(rigType(beast('','Gallery Warden')),'unknown');
+    assert.notEqual(rigType(beast('goblin scout')),rigType(beast('goblin warrior')));
 });
 
 test('User33 mixed loadouts use the visible, identity-bound physical attack only',()=>{
@@ -55,7 +56,7 @@ test('User33 mixed loadouts use the visible, identity-bound physical attack only
     assert.doesNotMatch(art({...f,weapon:'"><script>ZZ'}),/script|ZZ|mon\.one/);
 });
 
-test('All village and wildlife tiles resolve independently of hidden templates',()=>{
+test('All village and wildlife rigs resolve independently of hidden templates',()=>{
     const roles=[
         ['Trader','woman'],['Alchemist','man'],['Apothecary','woman'],['Blacksmith','woman'],
         ['Innkeeper','man'],['Registrar','man'],['Clerk','woman'],['Villager','']
@@ -63,12 +64,13 @@ test('All village and wildlife tiles resolve independently of hidden templates',
     const animals=['black panther','fox','hare','goat','raven','owl','crocodile','tortoise'];
     for(const [i,[role,dress]] of roles.entries()){
         const npc={kind:'npc',role,dress,older:true};
-        assert.equal(motifIndex(npc),40+i);
-        assert.equal(motifIndex(beast(animals[i])),64+i);
-        assert.match(art(npc),/cast-village\.webp/);
-        assert.match(art(beast(animals[i])),/cast-wildlife\.webp/);
+        assert.equal(rigType(npc),'traveller');
+        assert.equal(rigType(beast(animals[i])),['lynx','fox','hare','goat','crow','owl','croc','turtle'][i]);
+        assert.match(art(npc),/data-resident/);
+        assert.match(art(beast(animals[i])),/data-joint/);
     }
-    assert.equal(motifIndex({kind:'npc',role:'Clerk',sheet:{gender:'female'}}),18);
+    const clerk={kind:'npc',role:'Clerk'};
+    assert.equal(art(clerk),art({...clerk,sheet:{gender:'female'}}));
 });
 
 test('Hero equipment accepts actual catalogue and inline items without disclosing their names',()=>{
@@ -85,9 +87,9 @@ test('Hero equipment accepts actual catalogue and inline items without disclosin
 
 test('U37 · public species aliases use their existing silhouette, hidden body plans reveal nothing',()=>{
     for(const [names,index] of [
-        [['mill rats','field mouse','mice'],13],[['wild pigs'],15],[['farm dog','hounds'],20],
-        [['horses','ponies'],26],[['bears'],27],[['hawks','raptors'],28],[['adder'],30],
-        [['goblin caster'],53],[['lynx','leopards'],64]
-    ]) for(const name of names)assert.equal(motifIndex(beast(name)),index,name);
-    assert.equal(motifIndex({...beast('unidentified shape'),anchor:'wolf',role:'scout'}),22);
+        [['mill rats','field mouse','mice'],'rat'],[['wild pigs'],'boar'],[['farm dog','hounds'],'dog'],
+        [['horses','ponies'],'horse'],[['bears'],'bear'],[['hawks','raptors'],'bird'],[['adder'],'serpent'],
+        [['goblin caster'],'shaman'],[['lynx','leopards'],'lynx']
+    ]) for(const name of names)assert.equal(rigType(beast(name)),index,name);
+    assert.equal(rigType({...beast('unidentified shape'),anchor:'wolf',role:'scout'}),'unknown');
 });

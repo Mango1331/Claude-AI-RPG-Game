@@ -1,5 +1,6 @@
 // Display-only projection. A beat owns a single release, while each recorded
 // and visible strike owns its own contact. Never use a nominal aim as a hit.
+import { signature, imprint } from './combat-fx-accents.js';
 import { recipeFor } from './combat-recipes.js';
 import { partsFor } from './combat-parts.js';
 import { impact } from './combat-fx-impact.js';
@@ -131,6 +132,7 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     const lit = (magic || ward || healing || fx==='blink') && age < 1.55;
     const w = lit && (c.canvas.clientWidth || c.canvas.width);
     const h = lit && (c.canvas.clientHeight || c.canvas.height);
+    signature(c,data);
     if (magic || ward) {
         if (fx!=='spark' && parts.charge !== 'off') ambient(c, data, w, h);
         if (magic && fx!=='spark' && variant!=='clear' && parts.charge!=='off')gather(c,data);
@@ -143,7 +145,7 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
         } else if (parts.wave !== 'off') wave(c,data,contacts);
         else if (!ward) projectile(c, data);
     } else if (fx === 'blink') blink(c, data);
-    else if (defense.has(fx)) defend(c, data);
+    else if (defense.has(fx)) {if(!['sight','feint'].includes(data.variant))defend(c, data);}
     else if (movement.has(fx)) footwork(c, data);
     else if (attack) {
         steel(c, data);
@@ -158,6 +160,7 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
             if (!Number.isFinite(hit.before)||!Number.isFinite(hit.after)||hit.before<=hit.after) continue;
         }
         const loss=Number.isFinite(hit.before)&&Number.isFinite(hit.after)?hit.before-hit.after:hit.damage;
+        if(loss>0 && fx==='bow')imprint(c,data,actor);
         if(!magic||loss>0)
             impact(c, data, actor, hit,magic ? Math.min(1,2/targets.length) : 1);
         if(hit.defeated && variant!=='clear')landing(c,actor,age);

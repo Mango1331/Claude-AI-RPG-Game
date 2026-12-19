@@ -15,7 +15,7 @@ const data=JSON.stringify(gallery);
 if(/input_hash|extraction|narration|chat_id|skill_defs|message_id|extra\.avereth|api_key/.test(data))throw Error('Non-display record in sample');
 mkdirSync(dest,{recursive:true});
 for(const f of ['index.html','gallery.css'])cpSync(join(home,f),join(dest,f));
-for(const f of ['fonts','scenery','cast-village.webp','travellers.png','townsfolk.png','guests.png','rewards.png',
+for(const f of ['fonts','scenery','rewards.png',
     'frame.css','combat.css','voyage.css','interlude.css','rewards.css'])cpSync(join(stage,f),join(dest,f),{recursive:true});
 // Audio is local even on file://, where fetch of a neighbouring file is blocked.
 const wav=readFileSync(join(stage,'sfx.wav')).toString('base64');

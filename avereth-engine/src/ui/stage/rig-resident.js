@@ -5,7 +5,8 @@ import { ink, fill, pen, dot, group, brass, gold, sun } from './cast-palette.js'
 
 export function resident(n,publicRole,dress,traits,older,stout) {
     const pick=(k,options)=>options[(n>>>k)%options.length];
-    const craft=/\b(clerk|registrar|scribe|schreiber\w*|gildenmeister\w*)\b/i.test(publicRole)?'ink':
+    const craft=/\b(guard|warden|sentry|watchman|wache)\b/i.test(publicRole)?'watch':
+        /\b(clerk|registrar|scribe|schreiber\w*|gildenmeister\w*)\b/i.test(publicRole)?'ink':
         /\b(\w*smith|smithy|schmied\w*|armou?rer|tanner|blacksmith)\b/i.test(publicRole)?'forge':
         /\b(healer|apothecary|apotheker\w*|herbalist|alchemist\w*|heiler\w*)\b/i.test(publicRole)?'leaf':
         /\b(merchant|trader|vendor|innkeeper|seller|shopkeeper|händler\w*|wirt\w*)\b/i.test(publicRole)?'trade':'road';
@@ -15,7 +16,7 @@ export function resident(n,publicRole,dress,traits,older,stout) {
     const hairColor=older?'silver':/\b(?:red|copper|ginger)[ -]hair/i.test(traits)?'copper':
         /\bblond\w*/i.test(traits)?'blond':pick(16,['ash','black','chestnut','copper','blond']);
     const cloth=pick(3,['plum','teal','pine','coal','ivory','crimson','blue']);
-    return {craft,hair,hairColor,cloth,eyes:pick(12,['green','blue','grey','brown','amber']),
+    return {craft,...(craft==='watch'&&!dress?{helm:true}:{}),hair,hairColor,cloth,eyes:pick(12,['green','blue','grey','brown','amber']),
         armor:pick(18,['bronze','jade','gold','iron']),beard:dress==='man'&&(older||n%3!==0),
         tone:pick(20,[0,1,2,3]),cut:stout?'broad':dress==='woman'?'fitted':'plain',
         emblem:pick(24,[0,1,2]),glasses:craft==='ink' || older&&n%2===1};

@@ -1,28 +1,24 @@
 // Display-only projection. No scene positions, actor ids, hidden profiles,
 // combat decisions or replacement timers are needed to draw a pose.
-import { paintResident } from './rig-resident.js';
+import { paintResident, resident } from './rig-resident.js';
 import { paintLook } from './look.js';
 import { drawActor } from './rig-drawing.js';
 import { limb } from './rig-form.js';
 import { poses } from './rig-motion.js';
-import { creatureIndex, castType } from './cast-types.js';
+import { creatureType, anatomy, publicCostume } from './cast-types.js';
 
 const costumes=['crow','mage','warrior','wolf','rogue','ranger','traveller','unknown'];
-const creatures=new Set([7,21,...Array.from({length:16},(_,i)=>48+i)].map(castType));
+
 const props=['axe','club','knife','sword','spear','staff','focus','bow'];
 const defaults={mage:'staff',warrior:'sword',rogue:'knife',ranger:'bow'};
 const equipment=(type,weapon)=>weapon==null?defaults[type]||'':props.includes(weapon)?weapon:'';
 
-export function rigType({archetype,role,kind,label,species}={}) {
+export function rigType({archetype,role,kind,label,species,grade}={}) {
     if(kind==='monster'||kind==='creature') {
-        // Species outranks a combat role and an ambiguous caption, even if it
-        // has no animated equivalent. An unknown Scout is never a ranger.
-        const words=String(species||label||'');
-        if(/\b(?:crow|raven)s?\b/i.test(words))return 'crow';
-        return castType(creatureIndex(words))||(/\b(wolf|wolves|warg)\b/i.test(words)?'wolf':'unknown');
+        return creatureType(publicCostume({species,label,grade}));
     }
     if(kind==='npc')return 'traveller';
-    if(costumes.includes(archetype)||creatures.has(archetype))return archetype;
+    if(costumes.includes(archetype)||anatomy(archetype)!=='human')return archetype;
     const hint=[role,label].join(' ').toLowerCase();
     if(/\b(mage|magier|wizard|sorcerer|sorceress|witch|druid)\b/.test(hint))return 'mage';
     if(/\b(rogue|thief|dieb|schurke|bandit|assassin)\b/.test(hint))return 'rogue';
@@ -33,15 +29,16 @@ export function rigType({archetype,role,kind,label,species}={}) {
 
 export function rig(f) {
     const type=rigType(f),weapon=equipment(type,f.weapon);
-    if(f.resident && type==='traveller')return drawActor(type,poses(type,'rest','')[0],'',false,paintResident(f.resident));
+    if((f.resident || f.kind==='npc') && type==='traveller')return drawActor(type,poses(type,'rest','')[0],'',false,paintResident(f.resident||resident(17,f.role||f.label,f.dress,'',f.older,f.stout)));
     const paint=f.kind==='pc'||f.kind==='shopkeeper'?paintLook(type,f.look):null;
     if(paint){
         const initial={warrior:'heavy',rogue:'light',mage:'robe'}[type];
         paint.armorForm=['heavy','medium','light','robe','cloth'].includes(f.armor)?f.armor:initial;
+        paint.book=weapon==='focus'&&f.book===true;
         paint.stowed=f.stowed===true;
         if(f.shield===true)paint.shield=paint.stowed || ['bow','spear','staff','focus'].includes(weapon)?'back':'hand';
     }
-    return drawActor(type,poses(type,'rest',paint?.stowed?'':weapon)[0],weapon,creatures.has(type),paint);
+    return drawActor(type,poses(type,'rest',paint?.stowed?'':weapon)[0],weapon,anatomy(type)!=='human',paint,f);
 }
 
 const round=v=>Math.round(v*100)/100;
@@ -183,6 +180,10 @@ function framesOf(name,samples,loop,action,planted) {
                 frames.push({offset,transform:position});
                 continue;
             }
+            if(name==='fetch'){
+                frames.push({offset,transform:'rotate('+round(angle(i,t))+'deg)',opacity:p.carry||0});
+                continue;
+            }
             if(string) {
                 const draw=Math.max(.02,pull(i,t));
                 // Arrow and strand share the same translated bow-tip group.
@@ -245,7 +246,7 @@ export function rigStart(animations=[]) {
 // same skeleton, so compile a missing track lazily. Bound the working set.
 const clips=new Map();
 function clipFor(type,action,weapon,recipe,loop) {
-    const key=JSON.stringify([type,action,weapon,!!recipe.ready,!!recipe.loop,recipe.variant,recipe.peak]);
+    const key=JSON.stringify([type,action,weapon,recipe.grade,!!recipe.ready,!!recipe.loop,recipe.variant,recipe.peak]);
     let clip=clips.get(key);
     if(clip)clips.delete(key);
     else {
@@ -290,6 +291,7 @@ export function playRig(el,action,duration=1000,recipe={},start) {
     if(action==='rest')return [];
     const type=svg.dataset.rig,weapon=svg.dataset.stowed?'':equipment(type,svg.dataset.weapon);
     const loop=action==='idle'||!!recipe.loop&&['walk','run','sneak'].includes(action);
+    if(svg.dataset.grade)recipe={...recipe,grade:svg.dataset.grade};
     const clip=clipFor(type,action,weapon,recipe,loop);
     const options={duration,iterations:loop?Infinity:1,fill:action==='death'?'forwards':'none'};
     if(loop&&start?.phase)options.iterationStart=start.phase;

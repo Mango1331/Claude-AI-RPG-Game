@@ -12,8 +12,8 @@ export function actorLayer(host,mode,look){
         if(drawing)previous.set(drawing.id,drawing);
     }
     function add(actor){
-        const {id,kind,label,role,archetype,weapon,species,armor,shield,stowed,resident,dress,older,stout}=actor;
-        const figure={id,kind,label,role,archetype,weapon,species,armor,shield,stowed,resident,dress,older,stout};
+        const {id,kind,label,role,archetype,weapon,book,species,grade,armor,shield,stowed,resident,dress,older,stout}=actor;
+        const figure={id,kind,label,role,archetype,weapon,book,species,grade,armor,shield,stowed,resident,dress,older,stout};
         const costume=kind==='pc'?look:null;
         const key=JSON.stringify([mode,figure,costume]);
         let drawing=previous.get(id);

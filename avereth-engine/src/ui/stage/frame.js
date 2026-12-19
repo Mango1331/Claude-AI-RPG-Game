@@ -12,7 +12,6 @@ import { stageSfx,rewardCue } from './sfx.js';
 import { guardArea } from '../view/guard.js';
 import { preference, remember } from './preferences.js';
 import { portrait } from './portraits.js';
-import { art } from './figures.js';
 import { placeCaption } from './atlas-model.js';
 import { nav,titles,pools,tableau,creation } from './surface.js';
 
@@ -24,7 +23,7 @@ const loaders={pocket:()=>import('./world/pocket.js'),voyage:()=>import('./voyag
 // Only display preferences persist locally. The selected action stays in the composer.
 function residentArt(state,chat,f,content){
     const actor=portrait(state,chat,f,content);
-    return actor.resident ? rig(actor) : art(actor);
+    return rig(actor);
 }
 export function installStage({context,composer,enabled,projection,content,record,profile,phase,planning=()=>false}) {
     if(!composer || by('avs-stage'))return;

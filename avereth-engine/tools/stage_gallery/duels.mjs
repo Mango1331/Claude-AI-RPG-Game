@@ -7,6 +7,8 @@ import {skillOf,startClasses,startStyles} from '../../src/content.js';
 import {defineSkill,learnSkill} from '../../src/skills.js';
 import {applyEvent} from '../../src/state.js';
 import {scaleCreature} from '../../src/npcgen.js';
+import {ammoProfile,gainEvents,sortOf} from '../../src/v4/ammo.js';
+import {itemTraits} from '../../src/v4/items.js';
 import {Dice} from '../../src/rng.js';
 import {initEncounter,orderedPhase,attackAction} from '../../src/combat.js';
 import {combatResult} from '../../src/ui/stage/combat-timeline.js';
@@ -25,13 +27,13 @@ export function galleryMoves(content,cls) {
     return names[cls].split(' ').map(k=>cls+'.'+k).filter(id=>content.skills.has(id));
 }
 
-export function duel(content,id,{definition,weapon,armor,offhand,action,reply,engaged,bystander,scene='warrens',hero}={}) {
+export function duel(content,id,{definition,weapon,armor,offhand,action,reply,engaged,bystander,scene='warrens',hero,study=false,arrow,styleId}={}) {
     const cls=hero || (definition ? definition.tags.includes('Precision')?'rogue':'mage' :
         startClasses(content,content.start.ruleset).find(k=>startStyles(content,k.id).some(st=>st.pool.includes(id)))?.id || id.split('.')[0]);
     const g=new Game(content);
     g.input(cls);
     const styles=startStyles(content,cls);
-    const style=styles.find(x=>x.pool.includes(id)) || styles[0];
+    const style=styles.find(x=>x.id===styleId) || styles.find(x=>x.pool.includes(id)) || styles[0];
     const pool=style.pool;
     const choice=pool.includes(id)?[id,pool.find(k=>k!==id)]:pool.slice(0,2);
     g.input(style.name+': '+choice.map(k=>skillOf(content,k).name).join(' + '));
@@ -54,6 +56,25 @@ export function duel(content,id,{definition,weapon,armor,offhand,action,reply,en
     }
     if (weapon==='starter_shortbow') book([{t:'item.changed',d:{id:'pc',item:'standard_arrow',qty:1}}]);
     const skill=skillOf(content,id,g.state);
+    let ammo,item;
+    if(study && !skill.item && id!=='weapon.strike'&&id!=='weapon.bow_shot' && !g.state.entities.pc.sheet.skills[id]){
+        // An isolated test sheet for retired class techniques. The live
+        // origin, hands, range and costs are still checked by orderedPhase.
+        book([{t:'skill.learned',d:{id:'pc',skill:id,prof:1}}]);
+    }
+    if(arrow){
+        const p=ammoProfile(content,{rank:'F',quality:'fine',effect:arrow});
+        ammo=sortOf(content,p);
+        book(gainEvents(g.state,content,'pc',ammo,p,4,{how:'test'}));
+        book([{t:'ammo.loaded',d:{id:'pc',load:{[ammo]:4},active:ammo}}]);
+    }
+    if(study && skill.item){
+        item='obj.figure';
+        const name=skill.name;
+        const object={id:item,name,kind:'item',qty:1,...itemTraits(content,{name},g.state.clock.minute),
+            effect:id,holder:{entity:'pc'},marks:[],for_quests:[]};
+        book([{t:'object.created',d:{object}}]);
+    }
     const band=reply || engaged ? 'ENGAGED' : action ? 'MEDIUM' : skill.range?.extra_band ? 'SHORT' : skill.range?.band || 'SHORT';
     const ids=skill?.effects?.some(e=>e.kind==='area') ? ['mon.a','mon.b'] : ['mon.a'];
     if(bystander)ids.push('mon.c');
@@ -71,11 +92,13 @@ export function duel(content,id,{definition,weapon,armor,offhand,action,reply,en
     const target=ids[0];
     const enc=initEncounter(g.state,content,dice,{actor:'pc',target},
         ids.map(id=>({id,side:'hostile'})),'enc.stage',{c:true});
+    if(item&&!skill.attack)Object.assign(enc.combatants.pc.current,{hp:25,mp:6,sta:10});
     const before={...g.state,encounter:structuredClone(enc)};
     const ctx={content,enc,state:g.state,dice,c:true};
     const reposition=skill?.effects?.some(e=>e.kind==='reposition');
     const act=action ? action.kind==='sidestep' ? action : {...action,target} :
-        skill.attack ? {kind:'attack',skill:id,target} : reposition ?
+        skill.attack ? {kind:'attack',skill:id,target,...(ammo?{ammo}:{}),...(item?{item}:{})} :
+        item ? {kind:'item',item} : reposition ?
             {kind:'skill',skill:id,target,dir:'closer'} : {kind:'skill',skill:id};
     const phase=orderedPhase(ctx,[act]);
     assert.equal(phase.illegal,undefined,id+' '+phase.illegal);

@@ -8,7 +8,7 @@ test('Actor drawing reads only a public motif, role or caption, never hidden att
     assert.equal(rigType({kind:'monster',label:'Restless Skeleton C'}),'skeleton');
     assert.equal(rigType({kind:'monster',label:'Gallery Warden',species:'armoured skeleton'}),'warden');
     assert.equal(rigType({kind:'monster',label:'Gallery Warden'}),'unknown');
-    assert.equal(rigType({kind:'monster',label:'Herding dog',species:'dog'}),'unknown');
+    assert.equal(rigType({kind:'monster',label:'Herding dog',species:'dog'}),'dog');
     assert.equal(rigType({kind:'monster',label:'Old Foe',species:'gray wolf'}),'wolf');
     const disguised={kind:'monster',label:'?',id:'mon.wolf',anchor:'skeleton',sheet:{class:'mage'},traits:'armoured skeleton'};
     assert.equal(rigType(disguised),'unknown');

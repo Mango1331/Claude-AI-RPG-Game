@@ -57,7 +57,9 @@ export function combatResult(api) {
     const struckFirst=draw>0 && result.timeline.slice(0,draw).some(e=>e.actor==='pc' && e.kind==='attack');
     const cast=result.cast.map(f=>{
         const actor=state.entities[f.id],pc=f.id==='pc';
-        return portrait(pc && struckFirst && before ? before : state,api.chat || [],{...f,label:name(f.id),kind:pc?'pc':actor?.kind==='creature'?'monster':'npc',
+        const fallen=actor?.kind==='creature' && result.timeline.some(h=>h.kind==='hit' && h.target===f.id && h.defeated);
+        const usePrior=before && ((pc && struckFirst) || (fallen && !state.scene.concealed.includes(f.id)));
+        return portrait(usePrior ? before : state,api.chat || [],{...f,label:name(f.id),kind:pc?'pc':actor?.kind==='creature'?'monster':'npc',
             role:pc?actor?.sheet?.class:null},api.content);
     });
     const timeline=result.timeline.map(e=>{
@@ -66,6 +68,10 @@ export function combatResult(api) {
         const skill=e.skill && !e.item && api.content?.skills && ['attack','skill'].includes(e.kind)
             ? skillOf(api.content,e.skill,e.actor==='pc' ? before || state : null) : null;
         const motion=motionOf(skill);
+        // Keep the material on the gesture, not the cost. A second paid
+        // contact retains the fletching without spending the stack twice.
+        const head=e.ammo?.info?.effect?.id;
+        if(motion?.shape==='bow' && ['piercing','barbed','frost'].includes(head))motion.fletching=head;
         const barrier=e.actor==='pc' && skill?.effects?.some(x=>x.kind==='barrier');
         return {...e,text:describe(e,name,item),...(barrier ? {barrier:true} : {}),...(motion ? {motion} : {})};
     });

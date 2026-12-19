@@ -7,7 +7,7 @@ function take(f,action,recipe={}) {
     const svg=rig(f),traces={};
     const joints=[...svg.matchAll(/data-joint="(.*?)"/g)].map(m=>m[1]);
     assert.equal(new Set(joints).size,joints.length);
-    const el={matches:()=>true,dataset:{rig:rigType(f),weapon:f.weapon},querySelectorAll:()=>joints.map(joint=>({
+    const el={matches:()=>true,dataset:{rig:rigType(f),weapon:f.weapon,grade:f.grade},querySelectorAll:()=>joints.map(joint=>({
         dataset:{joint},animate:(frames,options)=>traces[joint]={frames,options}
     }))};
     assert.ok(playRig(el,action,1000,recipe).length);
@@ -26,7 +26,7 @@ test('Public species beats role. Explicit gear beats a starter costume and never
     const scout=publicActor('goblin scout','spear');
     assert.equal(rigType({...scout,role:'Ranger'}),'scout');
     assert.equal(rigType({...scout,species:'',label:'Scout'}),'unknown');
-    assert.equal(rigType({...scout,species:'boar',role:'Mage'}),'unknown');
+    assert.equal(rigType({...scout,species:'boar',role:'Mage'}),'boar');
     assert.equal(rigType({kind:'npc',label:'Guild Scholar'}),'traveller');
     assert.match(rig(scout),/data-weapon="spear"/);
     assert.doesNotMatch(rig({...scout,weapon:'"><script>ZZ'}),/script|ZZ|bowstring/);
@@ -101,4 +101,27 @@ test('Interrupted recoil carries into collapse only for the same live joints',()
     assert.equal(rigStart(hit).transforms.size,0);
     const idle=playRig(actor,'idle',1000);
     assert.equal(rigStart(idle).phase,.43);
+});
+
+import {catalogue} from '../../tools/figures/catalogue.mjs';
+test('All habitat, anchor and dungeon figures have three articulated silhouettes and finite tracks',()=>{
+    const seen=new Set();
+    for(const {species,type,name} of [...catalogue(),{species:'unnamed shape',type:'unknown'}]){
+        const grades=new Set();
+        for(const grade of ['normal','elite','boss']){
+            const f={...publicActor(species,''),grade};
+            assert.equal(rigType(f),type);
+            if(name&&grade!=='normal')assert.equal(rig({...f,species:'',label:name}),rig(f),name);
+            if(type==='unknown')assert.equal(species,'unnamed shape');
+            const svg=rig(f);
+            assert.doesNotMatch(svg,/<image|\.png|\.webp|undefined|NaN/);
+            if(grade!=='normal')assert.match(svg,/data-joint="crest"/,species);
+            grades.add(svg.replace(/ data-grade="[^"]+"/,''));
+            if(!seen.has(type))for(const action of grade==='normal'?['walk','run','guard','dodge','bolt','hit','death']:['idle','attack'])
+                take(f,action,{peak:.39});
+        }
+        seen.add(type);
+        assert.equal(grades.size,3,species);
+    }
+    assert.ok(seen.size>50);
 });

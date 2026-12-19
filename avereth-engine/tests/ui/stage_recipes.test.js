@@ -227,3 +227,27 @@ test('All six U38 kits animate the booked actions and hits of their real pools',
     }
     assert.equal(checked.size,6);
 });
+
+test('The review bench covers every catalogue skill and replays materials without adding contacts',async()=>{
+    const {scores}=await import('../../tools/figures/scores.mjs');
+    const {cases,kits}=scores(content);
+    assert.deepEqual(new Set(cases.filter(x=>content.skills.has(x.id)).map(x=>x.id)),new Set(content.skills.keys()));
+    assert.ok(kits.some(k=>k.weapon==='focus'&&k.book));
+    assert.ok(kits.some(k=>k.weapon==='staff'&&!k.book));
+    const heads=new Set(),takes=new Set();
+    for(const {result,group} of cases){
+        const prior=structuredClone(result);
+        const score=battleScore(result);
+        assert.deepEqual(result,prior);
+        assert.deepEqual(score.flatMap(b=>b.hits),result.timeline.filter(e=>e.kind==='hit'));
+        for(const b of score)if(b.recipe.fx==='bow')takes.add(b.recipe.variant);
+        if(group==='munition'){
+            assert.equal(score.length,2);
+            assert.equal(score[1].e.ammo,null);
+            assert.equal(score[1].recipe.parts.fletching,score[0].e.ammo.info.effect.id);
+            heads.add(score[1].recipe.parts.fletching);
+        }
+    }
+    assert.deepEqual([...heads].sort(),['barbed','frost','piercing']);
+    for(const v of ['return','snap','aim','reed','power'])assert.ok(takes.has(v),v);
+});

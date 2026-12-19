@@ -1,3 +1,4 @@
+import {stature} from './cast-types.js';
 import {idleEnsembleLimit} from './continuity.js';
 import {glint} from './combat-aegis.js';
 import {weaponAnchors,closeup} from './combat-contact.js';
@@ -27,11 +28,10 @@ function actor(host,f,api,variant) {
     const hp=add(data,'div','ac-health');
     const resources=add(data,'span','ac-reserves');
     const body=add(node,'div','ac-body'),face=add(body,'div','ac-facing');
-    const {type,jointed,basis,foot,html}=battleArt(f,api,variant);
+    const {type,html}=battleArt(f,api,variant);
     face.innerHTML=html;
-    if(foot)face.style.translate='0 '+(100*foot)+'%';
     face.setAttribute('aria-hidden','true');
-    const grip=jointed && face.querySelector('[data-joint=crystal]');
+    const grip=face.querySelector('[data-joint=crystal]');
     const floor=add(node,'span','ac-mark');
     const number=add(hud,'span','ac-number');
     const badge=add(hud,'span','ac-location');
@@ -43,7 +43,7 @@ function actor(host,f,api,variant) {
         idle=move==='idle';
         const start=rigStart(animations);
         stop();
-        if(!jointed || api.motion!=='full')return;
+        if(api.motion!=='full')return;
         began=t;
         animations=playRig(face,move,duration,recipe,start);
         // All animation systems, including joints and canvas effects, sample the same
@@ -62,7 +62,7 @@ function actor(host,f,api,variant) {
         resources.textContent=['mp','sta'].filter(k=>pools[k]).map(k=>k.toUpperCase()+' '+pools[k].value+'/'+pools[k].max).join('  ·  ');
     }
     refresh();
-    return {f,node,hud,face,body,floor,hp,number,badge,pools,refresh,play,sync,stop,hero,type,jointed,grip,basis,anchors:weaponAnchors(face),
+    return {f,node,hud,face,body,floor,hp,number,badge,pools,refresh,play,sync,stop,hero,type,grip,anchors:weaponAnchors(face),
         facing:f.side==='hostile'?-1:1,defeated:false};
 }
 
@@ -116,7 +116,7 @@ export function createScene(host,api,result,score,variant) {
     function face(a,x) {
         if(!a || !x)return;
         a.facing=Math.sign(x);
-        a.face.style.transform='scaleX('+(a.facing*a.basis)+')';
+        a.face.style.transform='scaleX('+(a.facing)+')';
     }
     function distances() {
         const pc=units.get('pc');
@@ -159,6 +159,7 @@ export function createScene(host,api,result,score,variant) {
                 else a.play('idle',clock,3300);
             }
         }
+        if(b.recipe.fx==='bow' && targets.length)api.sfx?.('nock',{gain:.61});
         if(b.recipe.charge)api.sfx?.(b.recipe.charge,{gain:.64});
         if(from) {
             if(path)face(from,slots.at(path.at(-1))-slots.at(path[0]));
@@ -247,7 +248,7 @@ export function createScene(host,api,result,score,variant) {
         const pair=!reduced && closeup(b,t,from,targets,shift);
         stage.style.setProperty('--ac-pan',camera*width+'px');
         for(const a of shown) {
-            const scale=a.type==='wolf' ? .7 : 1;
+            const scale=stature(a.type);
             const feet=height*.87-(a.place.slot%2?Math.min(18,height*.032):0);
             const x=shift(a);
             const p=clamp((t-contact)/510);
@@ -260,20 +261,15 @@ export function createScene(host,api,result,score,variant) {
             const blocked=blow?.absorbed && blow.before===blow.after;
             const recoil=blocked ? .027 : blow?.critical ? .115 : .079;
             const knock=hit?Math.sin(p*Math.PI)*a.height*recoil:0;
-            const bob=path && a===from && !a.jointed?Math.abs(Math.sin(progress*(path.length>2?6:3)*Math.PI))*a.height*.036:0;
             const offset=reduced?0:a.facing*(lunge-knock)+(focus?.dx || 0);
             a.point={id:a.f.id,type:a.type,x:x+offset,y:feet-a.height*scale*.50+(focus?.dy || 0),feet,height:a.height,facing:a.facing};
-            if(a.type==='mage' && !a.jointed)a.point.crystal={x:x+a.facing*a.height*.224,y:feet-a.height*.84};
             const track=focus?.track || 0;
             a.hud.style.transform=`translate3d(${x+(focus?.titles || 0)}px,${feet}px,0)`;
             a.node.style.transform=`translate3d(${x+track}px,${feet}px,0)`;
-            a.body.style.transform=`translate(${offset-track}px,${reduced?0:-bob+(focus?.dy || 0)}px)`;
+            a.body.style.transform=`translate(${offset-track}px,${reduced?0:(focus?.dy || 0)}px)`;
             a.node.style.zIndex=String(a===from?5:hit?4:a.defeated?1:2);
             a.hud.style.opacity=String(focus?.caption ?? 1);
             a.floor.style.visibility=focus?.caption===0?"hidden":"visible";
-            if(!a.jointed && !reduced && a.defeated) {
-                a.body.style.transform+=` rotate(${-a.facing*81*ease(fallProgress)}deg)`;
-            }
             a.body.style.opacity=String((1-.66*fallProgress)*(focus?.opacity ?? 1));
             if(path && a===from && b.recipe.pose==='blink' && !reduced)
                 a.body.style.opacity=String(1-clamp(Math.sin(Math.PI*clamp((t-b.recipe.windup)/(contact-b.recipe.windup)))*1.6));

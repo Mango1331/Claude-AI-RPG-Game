@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { hash32 } from '../../src/util.js';
 import { portrait } from '../../src/ui/stage/portraits.js';
-import { art, motifIndex } from '../../src/ui/stage/figures.js';
+import { rigType } from '../../src/ui/stage/rig.js';
+import { art } from '../../src/ui/stage/figures.js';
 import { remember, preference } from '../../src/ui/stage/preferences.js';
 
 const id='npc.probe';
@@ -19,47 +20,47 @@ function narration(mes,create=false) {
 }
 test('Only public, identity-bound episodes affect desk art. Active history is reversible.',()=>{
     const s=actor(), chat=[narration('A clerk files papers.',true)];
-    const frame=()=>motifIndex(portrait(s,chat,clerk));
+    const frame=()=>(portrait(s,chat,clerk).dress||'');
     Object.assign(s.entities[id], {name:'ZZWoman',known_name:'',role:'merchant',sheet:{gender:'male'}});
-    assert.equal(frame(),18);
-    assert.equal(motifIndex(portrait(s,[narration('The clerk set down her pen and looked his way.',true)],clerk)),16);
+    assert.equal(frame(),'');
+    assert.equal((portrait(s,[narration('The clerk set down her pen and looked his way.',true)],clerk).dress),'woman');
     chat.push(narration('The clerk brings her ledger. She points.'));
-    assert.equal(frame(),16);
+    assert.equal(frame(),'woman');
     chat.push(narration('A clerk lifts his head. He speaks.'));
-    assert.equal(frame(),16);
+    assert.equal(frame(),'woman');
     chat.pop();
     s.scene.concealed=[id];
-    assert.equal(frame(),18);
+    assert.equal(frame(),'');
     s.scene.concealed=[];
     chat[1].avereth_inactive=true;
-    assert.equal(frame(),18);
+    assert.equal(frame(),'');
     chat[1].avereth_inactive=false;
     chat[1].extra.avereth.events[0].d.memory.about.push('another');
-    assert.equal(frame(),18);
+    assert.equal(frame(),'');
     chat[1].extra.avereth.events[0].d.memory.about=[id];
     chat[1].mes='The clerk brings her scroll. She points.';
-    assert.equal(frame(),18);
+    assert.equal(frame(),'');
 });
 test('Visible species precedes captions. A domestic dog never borrows its wolf anchor.',()=>{
     const s=actor('creature'), f={id,kind:'creature',label:'Companion'};
     const chat=[narration('A dog barked.',true)];
     const animal=s.entities[id];
     animal.anchor='wolf';
-    assert.equal(motifIndex(portrait(s,chat,f)),22);
+    assert.equal(rigType(portrait(s,chat,f)),'unknown');
     animal.species='shaggy herding dog';
-    assert.equal(motifIndex(portrait(s,chat,f)),20);
+    assert.equal(rigType(portrait(s,chat,f)),'dog');
     s.scene.present=[];
-    assert.equal(motifIndex(portrait(s,chat,f)),22);
+    assert.equal(rigType(portrait(s,chat,f)),'unknown');
     s.scene.present=[id];
     animal.species='armoured skeleton';
-    assert.equal(motifIndex(portrait(s,chat,{...f,label:'Gallery Warden'})),21);
-    assert.equal(motifIndex({kind:'monster',label:'Ewe A'}),24);
+    assert.equal(rigType(portrait(s,chat,{...f,label:'Gallery Warden'})),'warden');
+    assert.equal(rigType({kind:'monster',label:'Ewe A'}),'ram');
     assert.doesNotMatch(art({...f,label:'<script>ZZ'}), /script|ZZ|npc\.probe/);
 });
 test('A narrated shepherd keeps his occupation when other animals occur in the description',()=>{
     const s=actor(),chat=[narration('A shepherd and his dog.',true)];
     s.entities[id].traits='countryman on the ridge, shaggy dog at his feet';
-    assert.equal(motifIndex(portrait(s,chat,{...clerk,label:'Shepherd'})),17);
+    assert.equal(portrait(s,chat,{...clerk,label:'Shepherd'}).dress,'man');
 });
 test('Preferences survive views, validate shape and tolerate storage denial',()=>{
     const mem=new Map();
@@ -81,10 +82,24 @@ test('A visible guard uses a closed helm until the public description identifies
     const s=actor(),f={...clerk,label:'Temple Warden'};
     s.entities[id].traits='older woman, silver hair';
     const chat=[narration('An older woman keeps the gate.',true)];
-    assert.equal(motifIndex(portrait(s,[],f)),35);
-    assert.equal(motifIndex(portrait(s,chat,f)),32);
+    assert.equal(portrait(s,[],f).resident.helm,true);
+    assert.equal(portrait(s,chat,f).resident.hairColor,'silver');
     const bones=actor('creature');
     bones.entities[id].species='armoured skeleton';
     const later=[narration('A skeletal warden lurks in the armour.',true)];
-    assert.equal(motifIndex(portrait(bones,later,{...f,kind:'creature'})),21);
+    assert.equal(rigType(portrait(bones,later,{...f,kind:'creature'})),'warden');
+});
+
+test('Rank is a present creature’s own engine designation, never the name or a pack leader',()=>{
+    const s=actor('creature'), f={id,kind:'creature',label:'Boss wolf'};
+    const see=()=>portrait(s,[],f);
+    assert.equal(see().grade,undefined);
+    s.entities[id].profile={type:'elite'};
+    assert.equal(see().grade,'elite');
+    s.encounter={combatants:{[id]:{fixed:{type:'normal'}}}};
+    assert.equal(see().grade,undefined);
+    s.encounter.combatants[id].fixed.type='boss';
+    assert.equal(see().grade,'boss');
+    s.scene.concealed=[id];
+    assert.deepEqual(see(),f);
 });

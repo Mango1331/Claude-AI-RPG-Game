@@ -47,7 +47,7 @@ function legs(stride,fold=0) {
     return p;
 }
 export function other(type,action,loop) {
-    const origin=rest(type,''),winged=type==='crow'||type==='beetle'||type==='queen',slime=type==='slime';
+    const origin=rest(type,''),winged=type==='beetle'||type==='queen',slime=type==='slime';
     const pose=(at,x=80,dy=0,body=0,head=0,jaw=0,shell=0,step=0,squash=1,fold=0)=>({
         ...origin,at,x,y:origin.y+dy,body,head,jaw,shell,cape:body*-1.5,...legs(step,fold),
         ...(slime?{stretch:[1+(1-squash)*.58,squash]}:{})
@@ -75,9 +75,11 @@ export function other(type,action,loop) {
             pose(1,72,winged?29:51,winged?-13:-34,37,8,17,-9,.4,48)];
         case 'hit':case 'stagger':return [first,pose(.16,62,7,-12,-16,19,10,6,.68,9),
             pose(.35,69,-4,-7,-8,6,-5,2,1.19),pose(.64,84,4,6,4,0,3,-4,.93),last];
+        case 'dodge':case 'blink':case 'sidestep':return [first,pose(.22,74,7,5,-11,0,4,0,.8),pose(.5,51,-19,-17,9,0,-19,7,1.13),pose(.8,66,8,7,-4,0,0,0,.74),last];
+        case 'ward':case 'focus':case 'deflect':
         case 'guard':case 'block':return [first,pose(.5,74,9,7,-9,4,9,-4,.77,12),last];
         case 'victory':return [first,pose(.5,80,-13,-12,-29,24,9,12,1.22),last];
-        default:if(strikes(action)||action==='cast'||action==='bolt'||action==='wave')return [
+        default:if(strikes(action)||['cast','bolt','wave','flame','spark','stone','fan','bow','cleave','lunge','razor'].includes(action))return [
             first,pose(.23,65,10,9,-16,24,10,-11,.7),pose(.42,88,-16,-16,1,29,-5,16,1.2),
             pose(.5,111,-11,-5,-9,-6,-12,19,1.13),pose(.68,93,9,8,3,12,5,5,.77),last];
         return [first,pose(.3,81,winged?-2:-8,-2,4,6,-2,1,1.09),

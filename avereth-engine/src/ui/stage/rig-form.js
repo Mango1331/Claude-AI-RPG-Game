@@ -27,7 +27,7 @@ export function posture(at,x,y,body,hx,hy,prop,[fx,fy],neck=0,cloth=0,feet=platf
     const p={at,x,y,root:0,body,chest:body,head:neck-body*.72,
         cape:cloth-body*.52,skirt:cloth*.45-body*.6,plume:cloth*.67+neck*.4,
         scarf:cloth*.72-body*.6,hair:cloth*.31-neck*.38,
-        jaw:0,crystal:0,brace:0,bowstring:.02,arrow:0,drawSleeve:1,drawReach:0,fingers:0,weaponScale:1,chestScale:1};
+        jaw:0,crystal:0,brace:0,bowstring:.02,arrow:0,fetch:0,drawSleeve:1,drawReach:0,fingers:0,weaponScale:1,chestScale:1};
     limb(p,'root','hip','knee','foot',-10,0,...feet.slice(0,3),42,-1);
     limb(p,'root','farHip','farKnee','farFoot',9,0,...feet.slice(3),42,-1);
     reach(p,false,hx,hy,prop);
@@ -39,7 +39,7 @@ const leanByType={
     scout:15,goblin:12,warband:7,brute:9,ogre:8,ghast:21,ghoul:17,lord:8,chief:4,
     shaman:-3,gravekeeper:7,bones:8,rogue:9,skeleton:4,warden:-3
 };
-const beastFloor={crow:148,beetle:133,queen:133,slime:162,wisp:112};
+const beastFloor={beetle:133,queen:133,slime:162,wisp:112};
 export function rest(type,weapon) {
     if(beastFloor[type])return {at:0,root:0,x:80,y:beastFloor[type],head:0,body:0};
     if(type==='traveller'&&!weapon)return posture(0,80,108,2,85,115,-12,[112,106]);

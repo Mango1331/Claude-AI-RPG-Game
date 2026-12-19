@@ -37,7 +37,7 @@ list('family',{'':'Alle Formen',named:'Benannte Begegnungen',...names});
 list('group',{'':'Alle Techniken',...titles});
 list('move',{idle:'Atmen',walk:'Gehen',run:'Laufen',sneak:'Anschleichen',attack:'Angriff',bow:'Bogenschuss',bolt:'Zauber',ward:'Schutz',guard:'Deckung',dodge:'Ausweichen',hit:'Treffer',death:'Niederlage',victory:'Triumph',listen:'Zuhören',speak:'Gespräch',offer:'Überreichen',scout:'Umschauen'});
 list('weapon',{'':'Original',sword:'Schwert',shield:'Schwert & Schild',knife:'Dolch',axe:'Axt',spear:'Speer',club:'Keule',staff:'Stab',focus:'Fokus',book:'Runenbuch',bow:'Bogen',none:'Unbewaffnet'});
-list('count',{1:'Nur gebuchte Ziele',3:'3 · gemischt',6:'6 · gemischt',10:'10 · gemischt'});
+list('count',{1:'Beleg',3:'3 · gemischt',6:'6 · gemischt',10:'10 · gemischt'});
 list('place',{'forest-night':'Abendwald',forest:'Lichtung',quarry:'Steinbruch',crypt:'Krypta',street:'Stadt'});
 choices();techniques();
 $('animal').value=animals.findIndex(x=>x.species==='storm griffin');
@@ -53,24 +53,25 @@ function enemy(i){
     const grade=val('grade')==='mixed'?variants[(i+2)%3]:val('grade');
     return {kind:'monster',species,label:!i&&x.name?x.name:species,grade};
 }
-function encounter(){
-    const result=structuredClone(selected().result);
+function encounter(second){
+    const sample=second?cases[val('other')]:selected();
+    const result=structuredClone(sample.result);
     const hero=result.cast.find(f=>f.id==='pc');
-    const chosen=people[val('actor')];
-    Object.assign(hero,dress(chosen?{...chosen,id:'pc',label:chosen.name}:hero));
+    const chosen=!second&&people[val('actor')];
+    if(!second)Object.assign(hero,dress(chosen?{...chosen,id:'pc',label:chosen.name}:hero));
     for(let i=1;i<Math.max(+val('count')+1,result.cast.length);i++){
         const f=result.cast[i]||{...result.cast[1],id:'bench.'+i,x:2+Math.floor(i/2),pools:{}};
         result.cast[i]={...f,...enemy(i-1)};
     }
     return result;
 }
-function combat(lib,host,audible){
-    const result=encounter(),score=lib.battleScore(result);
+function combat(lib,host,audible,second){
+    const result=encounter(second),score=lib.battleScore(result);
     let at=0;
     for(const b of score){
         b.start=at;
         at+=b.duration;
-        if(val('take')&&b.e.actor==='pc'&&b.e.skill&&b.e.kind!=='path')b.recipe.variant=val('take');
+        if(!second&&val('take')&&b.e.actor==='pc'&&b.e.skill&&b.e.kind!=='path')b.recipe.variant=val('take');
     }
     const api={motion:'full',sfx:audible?cue:null};
     let scene,position=-1,now=-1;
@@ -95,9 +96,10 @@ function combat(lib,host,audible){
         now=t;
     }};
 }
-function lineup(lib,host){
+function lineup(lib,host,second){
     const group=tab==='cast'? (val('grade')==='all'?variants:[val('grade')]).map(grade=>({...enemy(0),grade,caption:gradeNames[grade]})):
-        [dress(people[val('actor')||0])];
+        [second?people[val('other')]:dress(people[val('actor')||0])];
+    if(second&&tab==='cast')for(const f of group)f.species=animals[val('other')].species;
     const tracks=[],duration=val('move')==='idle'?3200:val('move')==='bow'?3290:1900;
     host.style.setProperty('--n',group.length);
     for(const f of group){
@@ -130,23 +132,26 @@ function render(){
     silence();for(const v of views)v.stop();
     const screen=$('screen'),skill=tab==='skills',cast=tab==='cast';
     screen.replaceChildren();views=[];elapsed=0;last=0;
-    const x=profile(),sample=selected();
+    const x=profile(),sample=selected(),hits=sample.result.timeline.filter(e=>e.kind==='hit').length;
     $('category').textContent=cast?names[x.family]:skill?titles[sample.group]:'Avereth · Ensemble';
     $('title').textContent=cast?x.name||x.species:skill?sample.name:people[val('actor')].name;
-    $('subtitle').textContent=cast?x.species+'   /   '+x.type+'   ·   '+x.sources.join(' · '):skill?sample.id+'   /   '+sample.result.timeline.filter(e=>e.kind==='hit').length+' gebuchte Treffer':$('move').selectedOptions[0].text;
+    $('subtitle').textContent=cast?x.species+'   /   '+x.type+'   ·   '+x.sources.join(' · '):skill?sample.id+'   /   '+hits+(hits===1?' gebuchter Treffer':' gebuchte Treffer'):$('move').selectedOptions[0].text;
     $('hint').textContent=cast?'Die Ränge sind Modellstudien. Im Spiel bestimmt allein die Engine den Rang. Die alte Darstellung kennt keine getrennten Rangstufen.':
         skill?'Lokale Testbelege · zusätzliche Figuren sind Statisten. Figur, Rang, Waffe und Variante verändern nur die Ansicht. Ältere Klassentechniken verwenden isolierte Testbögen. Der Vergleich läuft auf derselben Zeitachse.':
         'Die sechs Startstile und öffentliche Rollen in frei wählbaren Posen. Mit dem Bogen wird die vollständige Schussbewegung sichtbar.';
-    const libs=val('mode')==='both'?[Before,After]:[val('mode')==='new'?After:Before];
+    const pair=val('mode')==='pair';
+    $('otherField').hidden=!pair;
+    const libs=pair?[After,After]:val('mode')==='both'?[Before,After]:[val('mode')==='new'?After:Before];
     screen.classList.toggle('split',libs.length===2);
-    screen.style.setProperty('--place','url('+library.places[val('place')]+')');
-    for(const lib of libs){
+    screen.style.setProperty('--place','url('+media[val('place')]+')');
+    for(const [index,lib] of libs.entries()){
         const div=document.createElement('div');div.className='view';
         div.innerHTML='<div class="lab">'+(lib===After?'Neufassung':'A0 · .322')+'</div><div class="stage '+(skill?'avs-combat ac-results':'figures')+'" data-battle="actor"></div>';
+        if(pair)div.firstElementChild.textContent=index?$('other').selectedOptions[0].text:skill?sample.name:cast?x.species:people[val('actor')].name;
         screen.append(div);
     }
     const stages=screen.querySelectorAll('.stage');
-    libs.forEach((lib,i)=>views.push(skill?combat(lib,stages[i],i===libs.length-1):lineup(lib,stages[i])));
+    libs.forEach((lib,i)=>views.push(skill?combat(lib,stages[i],pair?i===0:i===libs.length-1,pair&&i===1):lineup(lib,stages[i],pair&&i===1)));
     lengthMs=Math.max(...views.map(v=>v.duration));paint();
 }
 function changeTab(next){
@@ -155,6 +160,8 @@ function changeTab(next){
     for(const l of document.querySelectorAll('[data-for]'))l.hidden=!l.dataset.for.split(' ').includes(tab);
     list('grade',tab==='cast'?{all:'Alle drei Ränge',...gradeNames}:{...gradeNames,mixed:'Gemischte Ränge'},tab==='cast'?'all':'boss');
     opts('actor',[...(tab==='skills'?[['','Original']]:[]),...people.map((p,i)=>[i,p.name]).filter((_,i)=>tab!=='skills'||i<kits.length)],tab==='actors'?'0':'');
+    opts('other',(tab==='skills'?cases:tab==='cast'?animals:people).map((x,i)=>[i,x.name||x.species]),
+        tab==='skills'?cases.findIndex(x=>x.id==='mage.flame_lance'):tab==='cast'?animals.findIndex(x=>x.species==='vault ray'):1);
     $('weapon').value='';
     pickTake();render();
 }

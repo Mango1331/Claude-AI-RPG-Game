@@ -39,6 +39,14 @@ hr{width:100%;border:0;border-bottom:1px solid #514833;margin:0}
 #hint{color:#c3c6b7;font-size:13px;margin:12px 18px 16px}
 #zoom{width:100%;margin:7px 0}.ac-arena{font-size:12px}.ac-number{font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}.sub{color:#97bdb6;letter-spacing:1px;font-size:12px}
+@media(min-width:901px){
+  .viewer{position:sticky;top:10px}
+  .layout:has([data-for="skills"]:not([hidden])){grid-template-columns:298px 1fr}
+  aside:has([data-for="skills"]:not([hidden])){display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+  aside:has([data-for="skills"]:not([hidden]))>*{grid-column:span 2;min-width:0}
+  aside:has([data-for="skills"]:not([hidden])) label:is(:has(#grade),:has(#count),:has(#actor),:has(#weapon)){grid-column:span 1}
+  aside select{padding:8px 7px}
+}
 @media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:12px}aside hr,aside small{display:none}.legend{padding:10px}.layout{gap:10px}main{padding-top:10px}header{margin-bottom:12px}select,button{padding:7px 9px}}
 @media(max-width:650px){aside{grid-template-columns:repeat(2,minmax(0,1fr))}#screen{height:360px}#screen.split{grid-auto-flow:row;grid-template-rows:1fr 1fr;height:660px}.view+.view{border:0;border-top:1px solid #a68a59}nav{gap:6px}nav button{font-size:13px}.play{padding:10px 8px;gap:8px}.play input[type=range]{flex-basis:60%}.seal{display:none}header{gap:7px}.lab{font-size:9px}}
 </style>
@@ -57,7 +65,8 @@ hr{width:100%;border:0;border-bottom:1px solid #514833;margin:0}
 <label data-for="actors skills">Ausrüstung<select id="weapon"></select></label>
 <label data-for="actors cast">Bewegung<select id="move"></select></label>
 <hr><small>Ansicht</small>
-<label>Vergleich<select id="mode"><option value="new">Neufassung</option><option value="both">.322 und Neufassung</option><option value="old">.322</option></select></label>
+<label>Vergleich<select id="mode"><option value="new">Neufassung</option><option value="both">.322 und Neufassung</option><option value="old">.322</option><option value="pair">Zwei Studien</option></select></label>
+<label id="otherField" hidden>Zweite Studie<select id="other"></select></label>
 <label>Kulisse<select id="place"></select></label>
 <label>Vergrößerung <output id="zoomVal">1,0 ×</output><input id="zoom" type="range" min=".65" max="2.6" value="1" step=".05"></label>
 </aside>

@@ -1,8 +1,10 @@
 const media={};
-for(const [k,url] of Object.entries(library.sheets)){
+for(const [k,url] of Object.entries({...library.sheets,...library.places})){
     const [mime,bytes]=url.split(',');
     media[k]=URL.createObjectURL(new Blob([Uint8Array.from(atob(bytes),c=>c.charCodeAt(0))],{type:mime.slice(5,-7)}));
 }
+delete library.sheets;
+delete library.places;
 let audio,buffer;
 const voices=new Set();
 async function enableSound(){

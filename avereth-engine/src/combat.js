@@ -1,3 +1,4 @@
+import { previewOnCopy } from './v4/commands.js';
 import { sharedFight, beginParticipation, hasPartner } from './combat_roles.js';
 import { fighters } from './party.js';
 import { startLine, memberX, projectMove, placeActor, relation, visibleToPc, canFight, protectedPair, renewedTerms, lineTarget, lineBand, projectBands, projectedStep, stepLine } from './party_line.js';
@@ -1687,7 +1688,7 @@ function sidestep(ctx, id) {
 export function combatSlot(act, content, state) {
     // .282 K9 (S2): a sprint is the whole Turn, as a flight is
     if (act.kind === 'hold' || act.kind === 'flee' || act.kind === 'sprint') return 'whole';
-    if (['sidestep','move'].includes(act.kind)) return 'minor';
+    if (['sidestep','move','switch_weapon'].includes(act.kind)) return 'minor';
     if (content.rules?.fe?.belt && (act.kind === 'item' || act.kind === 'use')) {
         const ref = act.kind === 'item' ? act.item : act.object;
         if (ref && state && restoreOf(content, tradeObject(state, content, ref))) return 'minor';
@@ -1702,9 +1703,34 @@ export function combatSlot(act, content, state) {
 // .280 (Fable F17, FV4, ENT-308) and .281 (GPT-280-05): a band he chose for an area attack is his choice; it is never turned
 // to the band its anchor foe stands in once that foe has moved before his turn
 const BAND_LOST = 'The chosen range band is now out of reach.';
+// Stage the normal inventory transaction next to the phase copy. No inventory event escapes
+// a rejected phase. Keep the initiative cursor, ammunition spent earlier in the phase and all effects.
+export function weaponChange(state,content,object) {
+    if (!state.encounter || state.encounter.negotiation || state.encounter.current!=='pc' || typeof object!=='string')
+        return {illegal:'Weapon change requires your combat turn.'};
+    const held=tradeObject(state,content,object);
+    if (!held || held.holder?.entity!=='pc' || held.qty===0) return {illegal:'Weapon not in pack.'};
+    const copy=clone(state);
+    const r=previewOnCopy(copy,content,{type:'equip',object,slot:'weapon'});
+    if (r.status!=='resolved' || !r.events.some(e=>e.t==='item.equipped' && e.d.slot==='weapon'))
+        return {illegal:r.reason || 'Choose a carried weapon.'};
+    return {state:copy,events:r.events,name:held.name};
+}
+
 function singlePcAction(ctx, act) {
     const {enc} = ctx;
     let r;
+    if (act.kind === 'switch_weapon') {
+        const swap=weaponChange(ctx.state,ctx.content,act.object);
+        if (swap.illegal) return swap;
+        const pc=enc.combatants.pc;
+        const fresh=characterCombatant(swap.state,'pc',ctx.content,pc.side);
+        pc.fixed=fresh.fixed;
+        for (const pool of ['hp','mp','sta']) pc.current[pool]=Math.min(pc.current[pool],pc.fixed['max_'+pool]);
+        ctx.state=swap.state;
+        ctx.weaponEvents=swap.events;
+        return {round:enc.round,actor:'pc',kind:act.kind,phase_slot:'minor',skill_name:'Draw '+swap.name};
+    }
     if (act.kind === 'attack') {
         const how = { move: act.move, moveTarget: act.move_target, direction:act.direction??act.implicitDirection, item: act.item, burst: act.burst, field: act.field, crowd: act.crowd };
         // .281 (GPT-280-05): the chosen band binds a single attack as it binds one in a combination (orderedPhase), checked
@@ -1741,8 +1767,10 @@ function singlePcAction(ctx, act) {
 // Stage only the acting player's phase. Earlier initiative and reactions already belong to the encounter.
 export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
     if (!Array.isArray(phase) || phase.length < 1 || phase.length > 2 ||
-        phase.some(a => !['attack','skill','item','move','sprint','sidestep','flee','ability_world','surrender'].includes(a?.kind) || a.move || a.phase))
+        phase.some(a => !['attack','skill','item','move','sprint','sidestep','flee','ability_world','surrender','switch_weapon'].includes(a?.kind) || a.move || a.phase))
         return {illegal:'Invalid combat sequence'};
+    if (phase.some(a=>a.kind==='switch_weapon') && phase.some(a=>a.kind==='surrender'))
+        return {illegal:'Choose the equipment before offering terms.'};
     // The existing inventory transaction consumes one item per turn. Reject a throw + drink together.
     if (ctx.content.rules?.fe?.belt && phase.length === 2 && phase.every(a => a.item))
         return {illegal:'Choose a single item for this turn.'};
@@ -1796,6 +1824,7 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
         if (!alive(enc.combatants.pc) || r.kind==='attack' && !activeHostiles(enc).length) {
             // Even a lethal opening cannot launder an unaffordable selected mobility skill.
             const trailing=phase[i+1];
+            if (trailing?.kind==='switch_weapon' && alive(enc.combatants.pc)) continue;
             if (trailing?.kind==='skill') {
                 const valid=skillAction(staged,actor,trailing.skill,{validateOnly:true,dir:trailing.dir,target:trailing.target,direction:trailing.direction,after:true});
                 if (valid.illegal) return {illegal:valid.illegal};
@@ -1804,6 +1833,10 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
         }
     }
     if (!preview) {
+        if (staged.weaponEvents) {
+            ctx.weaponEvents=staged.weaponEvents;
+            ctx.state=staged.state;
+        }
         Object.assign(ctx.enc, enc);
         origin.n = dice.n;
         origin.log.push(...dice.log);

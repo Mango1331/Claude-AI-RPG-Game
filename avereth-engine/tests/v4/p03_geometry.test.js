@@ -547,3 +547,57 @@ test('Visible pack intercepts one open approach in initiative. Wait yields the t
     s.pending_intents[B]='flee';
     assert.deepEqual(join(),[]);
 });
+
+import { characterCombatant } from '../../src/combat.js';
+import {guardCommands} from '../../src/v4/agency.js';
+import {guardContext} from '../../src/v4/catalog.js';
+test('U37 · switch a bow to a dagger on the same line, by HUD and by a guarded plan',()=>{
+    const s=field(0,1),sh=s.entities.pc.sheet;
+    sh.class='rogue';sh.skills={'rogue.basic_attack':{prof:1,pp:0},'rogue.razor_cut':{prof:1,pp:0}};
+    sh.equipment.weapon='starter_shortbow';Object.assign(sh.inventory,{starter_dagger:1,standard_arrow:4});
+    const pc=s.encounter.combatants.pc;
+    const fresh=characterCombatant(s,'pc',content,pc.side);pc.fixed=fresh.fixed;pc.current.ammo=fresh.current.ammo;
+    const sel={id:'a',kind:'switch_weapon',object:'item.starter_dagger'},strike={id:'b',kind:'attack',skill:'rogue.razor_cut',target:A}
+    const combo={id:'test',kind:'phase',steps:[sel,strike]};
+    assert.ok(availableActions(s,content).actions.some(a=>a.kind===sel.kind && a.object===sel.object));
+    const orig=structuredClone(s);
+    const valid=check(s,combo);
+    assert.ok(valid.ok,valid.reason);
+    assert.deepEqual(s,orig);
+    const switched=turn(s,valid.mapped.intent);
+    const next=switched.state;
+    assert.deepEqual(switched.outcome.records.filter(r=>r.actor==='pc').map(r=>[r.kind,r.phase_slot]),[['switch_weapon','minor'],['attack','major']]);
+    assert.equal(next.encounter.id,s.encounter.id);
+    assert.deepEqual(next.encounter.order,s.encounter.order);
+    assert.equal(next.encounter.combatants.pc.fixed.weapon_family,'precision');
+    assert.equal(next.entities.pc.sheet.inventory.starter_shortbow,1);
+    assert.equal(next.entities.pc.sheet.inventory.starter_dagger,undefined);
+    assert.ok(!check(next,sel).ok);
+    assert.ok(!check(s,{...combo,steps:[sel,sel]}).ok);
+    assert.ok(!check(s,{...combo,steps:[sel,{...strike,skill:'weapon.bow_shot'}]}).ok);
+    const alone=turn(s,check(s,sel).mapped.intent);
+    assert.equal(alone.outcome.records.filter(r=>r.actor==='pc').length,1);
+    assert.ok(alone.outcome.records.some(r=>r.actor!=='pc'));
+    const shot=turn(s,check(s,{...combo,steps:[{...strike,skill:'weapon.bow_shot'},sel]}).mapped.intent);
+    assert.equal(shot.state.entities.pc.sheet.inventory.standard_arrow,3);
+    assert.equal(shot.state.encounter.combatants.pc.current.ammo.standard_arrow,3);
+    assert.equal(shot.state.entities.pc.sheet.equipment.weapon,'starter_dagger');
+    const invalid=turn(s,{...valid.mapped.intent,phase:[valid.mapped.intent.phase[0],{...valid.mapped.intent.phase[1],skill:'weapon.bow_shot'}]});
+    assert.ok(invalid.outcome.illegal);
+    assert.equal(invalid.state.entities.pc.sheet.equipment.weapon,'starter_shortbow');
+    assert.ok(!invalid.events.some(e=>e.t==='item.equipped'));
+    sh.inventory.starter_heavy_armor=1;
+    assert.ok(!check(s,{...sel,object:'item.starter_heavy_armor'}).ok);
+    next.entities.pc.sheet.equipment.offhand='starter_shield';
+    assert.ok(!check(next,{...sel,object:'item.starter_shortbow'}).ok);
+    const ctx=withContentSkills(planContext(s,content,buildCatalog(s,content)),content,s)
+    const commands=[{seq:1,type:'equip',slot:'weapon',object:sel.object,quote:'I draw my dagger'},{seq:2,type:'use_skill',skill:strike.skill,target:A,quote:'use Razor Cut on A'}];
+    const text=commands.map(c=>c.quote).join(' and '),parsed=parsePlan(JSON.stringify({commands}),content.commandVocab,ctx,text)
+    assert.deepEqual(parsed.errors,[]);
+    const guarded=guardCommands(text,parsed.commands,guardContext(s,content,ctx.catalog));
+    assert.deepEqual(guarded.dropped,[]);
+    const mapped=mapPlan(guarded.kept,ctx,content,text,s,{orderedTurn:true});
+    const result=turn(s,mapped.intent);
+    assert.equal(result.state.entities.pc.sheet.equipment.weapon,'starter_dagger');
+    assert.deepEqual(result.outcome.records,switched.outcome.records);
+});

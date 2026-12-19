@@ -2671,6 +2671,11 @@ const HANDLERS = {
         if (ranked) return { status: 'refused', reason: 'rank', line: `CANNOT EQUIP — ${ranked}. It stays in his pack.` };
         const slot = c.slot || item.slot;
         if (!equipmentSlotKnown(content, slot) || slot !== item.slot) return { status: 'refused', reason: 'wrong equipment slot', line: `CANNOT EQUIP — ${o.name} fits the ${item.slot} slot only. It stays in his pack.` };
+        const ref = eq.weapon;
+        const weapon = slot === 'weapon' ? item : typeof ref === 'string' ? content.items.get(ref) : ref;
+        if ((slot === 'offhand' || slot === 'weapon' && eq.offhand) &&
+            (weapon?.family === 'bow' || weapon?.hands === 2 || /\b(two[- ]handed|greatsword|longbow|halberd|glaive)\b/i.test(weapon?.name || '')))
+            return {status:'refused',reason:'Both hands required',line:'CANNOT EQUIP — this weapon needs both hands free.'};
         const current = s.entities.pc.sheet.equipment[slot];
         if (o.template) emit({ t: 'item.changed', d: { id: 'pc', item: tpl, qty: -1, why: 'equipped' } });
         else if ((o.qty ?? 1) > 1) {

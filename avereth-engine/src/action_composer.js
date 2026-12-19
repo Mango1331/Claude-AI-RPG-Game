@@ -90,7 +90,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const area=options.find(a=>a.key===choice.action)?.anyArea;
         const focus=Object.hasOwn(choice,'moveTarget') ? choice.moveTarget :
             m.dir==='closer' && !area && !choice.way ? s.target || choice.target : null;
-        const step={kind:m.kind,id:uid(),...(m.kind==='use'?{object:m.object}:{}),...(m.skill?{skill:m.skill}:{}),
+        const step={kind:m.kind,id:uid(),...(['use','switch_weapon'].includes(m.kind)?{object:m.object}:{}),...(m.skill?{skill:m.skill}:{}),
             ...(m.kind==='move' || mobilitySkill(m) ? {dir:m.dir || 'away',target:focus??null,...choice.way?{direction:choice.way}:{}} : {})};
         return {id:s.id,kind:'phase',steps:choice.minorFirst?[step,s]:[s,step]};
     }
@@ -419,7 +419,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // N5 B / N10 B (HUD matrix, ENT-421/426): before a fight "Näher gehen" and "Zurückweichen" stand beside the attacks
         // (the scene's step, one band; nothing starts): the step alone the engine accepts there had no button of its own
         // User29 P04: and the sprint, his whole action before a fight with a foe here (action_input offers it only then)
-        const actions=options.filter(a=>a.kind!=='use' && (s.encounter || a.kind==='attack' || a.kind==='move' || a.kind==='sprint') && (!activePanel || ['hold','move','sprint','flee','sidestep','surrender','negotiation_answer'].includes(a.kind)));
+        const actions=options.filter(a=>a.kind!=='use' && (s.encounter || a.kind==='attack' || a.kind==='move' || a.kind==='sprint') && (!activePanel || ['hold','move','sprint','flee','sidestep','switch_weapon','surrender','negotiation_answer'].includes(a.kind)));
         // User20 R1 (UI-1 §4.1): outside a fight the attacks are "Kampf beginnen", open while foes are present, folded
         // when only someone attackable is; choosing a target or a skill only marks, the sent draft attacks
         const startFight=!s.encounter && targets.length && actions.length;
@@ -802,10 +802,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             // attack chosen one after the other are both his choices – the attack with the step as its side action, the step
             // first (the approach before the strike); neither replaces the other any more. Nothing is chosen for him.
             const was=options.find(a=>a.key===choice.action),now=options.find(a=>a.key===next);
-            const step=[was,now].find(a=>a?.kind==='move' && a.dir==='closer'),strike=[was,now].find(a=>a?.kind==='attack');
+            const step=[was,now].find(a=>a?.kind==='switch_weapon' || a?.kind==='move' && a.dir==='closer'),strike=[was,now].find(a=>a?.kind==='attack');
             if(step && strike && was!==now){
                 choice.action=strike.key;choice.band=null;refresh();
-                if([...minor.options].some(o=>o.value===step.key)){minor.value=step.key;choice.minorFirst=true;}
+                if([...minor.options].some(o=>o.value===step.key)){minor.value=step.key;choice.minorFirst=step.kind!=='switch_weapon' || was===step;}
                 selectChoice();return;
             }
             if(next!==choice.action){delete choice.moveTarget;delete choice.way;delete choice.reference;delete choice.quantities;delete choice.recipient;minor.value='';choice.minorFirst=false;direction.value='away';}

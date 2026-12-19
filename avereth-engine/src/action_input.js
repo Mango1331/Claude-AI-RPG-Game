@@ -1,3 +1,4 @@
+import { weaponChange } from './combat.js';
 import { huntSearchChoice } from './v4/quarry.js';
 import { fieldChoices } from './v4/field_action.js';
 import { hasPartner } from './combat_roles.js';
@@ -127,6 +128,7 @@ export function lowerActionSelection(selection,state,content) {
     if(s.kind==='negotiation_answer')return {route:'v3',intent:{kind:s.kind,accept:s.accept}};
     if (['move','sprint'].includes(s.kind) && interceptors(state,s).length)
         return {route:'v3',intent:{kind:s.kind,dir:s.dir,target:s.target ?? null}};
+    if(s.kind==='switch_weapon')return {route:'v3',intent:{kind:s.kind,object:s.object}};
     if(s.kind==='hold' || s.kind==='sidestep' || s.kind==='flee')return {route:'v3',intent:{kind:s.kind,...s.kind==='flee' && s.together?{together:true}:{}}};
     if(s.kind==='quest.accept')return {route:'v4',commands:[{seq:1,type:'quest.accept',quest:s.quest}]};
     // User29 P02 (GPT-FP01): a selection that carries move_target names his step's aim itself, null too (on purpose
@@ -159,7 +161,7 @@ function approachPreview(partial,state,enc) {
 function validatePhase(selection,state,content) {
     if (!selection.id || typeof selection.id !== 'string' || Object.keys(selection).some(k => !['id','kind','steps'].includes(k)) ||
         !Array.isArray(selection.steps) || selection.steps.length !== 2 ||
-        selection.steps.some(s => !s || !['attack','skill','move','use','sidestep','flee','surrender'].includes(s.kind) || s.approach))
+        selection.steps.some(s => !s || !['attack','skill','move','use','sidestep','flee','surrender','switch_weapon'].includes(s.kind) || s.approach))
         return refusal('Invalid combination');
     const target = selection.steps.find(a => a.kind === 'attack' || a.kind === 'use' && a.target)?.target;
     const steps=selection.steps.map(s=>s.kind==='use' && (!content.rules?.fe?.belt || s.target) ? {kind:'attack',target:s.target,item:s.object,skill:itemEffectOf(content,tradeObject(state,content,s.object))?.id} : s);
@@ -185,8 +187,11 @@ function validatePhase(selection,state,content) {
     if (!enc || !state.encounter && !target) return refusal('Combos require a regular combat turn or an open first strike');
     const projected = {...state, encounter:enc};
     const phase = [];
+    let at = projected;
     for (const step of selection.steps) {
-        const checked = validateActionSelection(step, projected, content, {ordered:true});
+        if (step.kind==='switch_weapon' && !state.encounter) return refusal('Requires combat');
+        const checked = validateActionSelection(step, at, content, {ordered:true});
+        if (step.kind==='switch_weapon' && checked.ok) at=weaponChange(at,content,step.object).state;
         if (!checked.ok) return checked;
         if (checked.mapped.route !== 'v3') return refusal('This is not a combat action');
         phase.push(checked.mapped.intent);
@@ -458,7 +463,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if (state.mode === 'creation' || state.entities.pc?.status === 'dead') return refusal('HUD actions unavailable right now');
         return typed.check(selection, state, content);
     }
-    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],hold:[],sidestep:[],flee:['together'],attack:['skill','target','approach','band','aim','move_target','direction'],skill:['skill','target','dir','direction'],move:['dir','target','direction'],sprint:['dir','target','direction'],use:['object','target'],'quest.accept':['quest']};
+    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],hold:[],sidestep:[],switch_weapon:['object'],flee:['together'],attack:['skill','target','approach','band','aim','move_target','direction'],skill:['skill','target','dir','direction'],move:['dir','target','direction'],sprint:['dir','target','direction'],use:['object','target'],'quest.accept':['quest']};
     if (s?.kind === 'trade.accept' || s?.kind === 'trade.ask') {
         if (typeof s.id !== 'string' || !s.id) return refusal('Missing selection ID');
         const {id, ...choice} = s;
@@ -489,6 +494,11 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if (state.encounter?.negotiation || state.encounter?.current!=='pc' || !people.length || (s.target!==null && !people.some(c=>c.id===s.target)) || why || (!s.target && s.terms.some(l=>l.mode==='give')))
             return refusal(why || 'No eligible negotiator.');
         return {ok:true,mapped:lowerActionSelection(s,state,content),preview:{}};
+    }
+    if(s.kind==='switch_weapon'){
+        const check=weaponChange(state,content,s.object);
+        if(check.illegal)return refusal(check.illegal);
+        return {ok:true,mapped:lowerActionSelection(s,state,content),preview:{legal:true,label:check.name}};
     }
     if(s.direction!==undefined && (!state.encounter?.line || !['left','right'].includes(s.direction) || s.kind==='attack' && !s.approach))return refusal('Invalid direction');
     if(s.approach!==undefined && typeof s.approach!=='boolean')return refusal('Invalid approach');
@@ -659,6 +669,8 @@ export function availableActions(state,content) {
         const o=tradeObject(state,content,ref);
         if(!o || o.holder?.entity!=='pc' || o.qty===0 || seen.has(o.id))continue;
         seen.add(o.id);
+        if(state.encounter && (content.items.get(o.template)?.slot || profileOf(content,o)?.slot)==='weapon')
+            actions.push({key:'switch:'+o.id,kind:'switch_weapon',object:o.id,label:'Draw '+o.name+' · minor'});
         const attack=itemEffectOf(content,o)?.attack,restore=restoreOf(content,o);
         // Generic USE accepts narrative tools/resources too; it is not an actionable item menu.
         if(!attack && !restore && (state.encounter || !returnStone(state,content,o) && !stoneActivation(state,content,o)))continue;
@@ -710,6 +722,7 @@ export function hudCommands(selection) {
     if (s.kind === 'phase') return s.steps.flatMap(hudCommands).map((c,i)=>({...c,seq:i+1}));
     if (s.kind==='surrender') return [{seq:1,type:s.kind,target:s.target,terms:s.terms}];
     if (s.kind==='negotiation_answer') return [{seq:1,type:s.kind,accept:s.accept}];
+    if (s.kind === 'switch_weapon') return [{seq:1,type:'equip',slot:'weapon',object:s.object}];
     if (s.kind === 'hold') return [{seq:1,type:'activity',kind:'wait'}];
     if (s.kind === 'sidestep' || s.kind === 'flee') return [{seq:1,type:s.kind}];
     if (s.kind === 'trade.ask' || s.kind === 'trade.accept') return tradeCommands(s);
@@ -740,7 +753,7 @@ function fullBinding(expected,commands,seqs,ignored) {
 // contradicts it and how to correct it simply; the internal reason stays in the record (code). Roleplay words beside
 // the action (speech, manner, flavour) are no contradiction, and planner noise that changes nothing (a field left
 // empty, a person named for a surrender the selection leaves open) does not block either.
-const KIND_TEXT={attack:'Attack',skill:'Skill',use_skill:'Skill',sidestep:'Dodge',flee:'Flee',move:'Move',sprint:'Sprint',
+const KIND_TEXT={switch_weapon:'Draw',attack:'Attack',skill:'Skill',use_skill:'Skill',sidestep:'Dodge',flee:'Flee',move:'Move',sprint:'Sprint',
     use:'Use item',surrender:'Surrender',negotiation_answer:'Respond to offer','quest.accept':'Accept contract',
     'quest.turn_in':'Turn in contract','quest.abandon':'Abandon contract','board.read':'Read notice',go:'Travel','journey.continue':'Continue journey',
     trade:'Trade',pay:'Payment',give:'Hand over',drop:'Unequip',take:'Take','offer.accept':'Accept offer',

@@ -16,7 +16,7 @@ const signed=x=>x>0?'+'+x:x<0?'−'+Math.abs(x):'0';
 const roles={pc:'You',companion:'Companion',helper:'Temporary ally',hostile:'Enemy',spectator:'Bystander',ally:'Allied',neutral:'Neutral'};
 const states={escaped:'Fled',surrendered:'Surrendered',agreed:'Agreement',defeated:'Defeated',withdrawn:'Withdrawn'};
 const covers={partial:'Partial cover',full:'Full cover'};
-const category=a=>a.skill?'skills':a.kind==='use'?'items':['hold','sidestep','move','sprint'].includes(a.kind)?'steps':'other';
+const category=a=>a.skill?'skills':['use','switch_weapon'].includes(a.kind)?'items':['hold','sidestep','move','sprint'].includes(a.kind)?'steps':'other';
 const groups={skills:'Skills',steps:'Move',items:'Items',other:'Retreat & negotiation'};
 const names={hold:'Hold position / Wait',sidestep:'Dodge',flee:'Flee','sprint:closer':'Sprint closer','sprint:away':'Sprint away'};
 const icons={

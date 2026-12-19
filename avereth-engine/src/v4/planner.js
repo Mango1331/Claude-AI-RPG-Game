@@ -1,6 +1,6 @@
 import { hasPartner } from '../combat_roles.js';
 import {negotiationPlanText, surrenderWords} from './surrender.js';
-import {combatSlot} from '../combat.js';
+import {combatSlot,weaponChange} from '../combat.js';
 import { reconcileHudPlan, normalizeHudBinding, hudCommands } from '../action_input.js';
 import { commandVocabFor } from './interpret.js';
 import { deliveryHandover } from './delivery.js';
@@ -84,7 +84,7 @@ import { fieldOptions } from './field.js';
 // catalog id carries unlisted {kind, name, here} on its command (UNLISTED_RULE; Ruleset 2 only), here read from the end of
 // the last reply, now 1000 characters of it (recentText); the engine restores presence or existence before the handler
 // (src/v4/unlisted.js). No extra call; nothing else changed.
-export const PLANNER_VERSION = 'plan-c2.0-book';
+export const PLANNER_VERSION = 'plan-c2.1-weapons';
 
 export const MECH_TYPES = ['use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'field', 'other', 'clarify'];
 
@@ -307,7 +307,7 @@ export const LEARNING_RULES = [
  * them. Prototype C (4.3.0-c.6.2): no go in a fight, where it is never taken (mapPlan) — live: "i walk towards the next
  * beasts as i try to gather them all around me for one big action" became go + other, neither taken, the turn lost
  */
-const FIGHT_STORY_TYPES = new Set(['activity','party']);
+const FIGHT_STORY_TYPES = new Set(['activity','party','equip']);
 // his deeds that are steps of the message in their place (commands.js otherStep, attemptStep, fieldStep); .300 AP-08: field
 const DEEDS = new Set(['other', 'attempt', 'field']);
 
@@ -494,7 +494,7 @@ export function plannerRequest(vocab, ctx, text, { recent = '', previous = null,
     const user = plannerUser(ctx, text, { recent });
     const messages = [{ role: 'system', content: system }, { role: 'user', content: user }];
     if (ctx.fight || ['attack','phase','sprint'].includes(ctx.actionInput?.selection.kind))
-        messages.push({role:'system',content:'A normal combat turn allows one major and one minor in declared order. A one-band move, movement skill or {"type":"sidestep","quote":"exact words"} is a minor. Sidestep reduces ranged damage; it changes no band. Flee takes the whole turn, as a sprint (move with sprint true: two bands) does. A selected strike and an explicitly ordered complementary step are compatible.'});
+        messages.push({role:'system',content:'Use equip in an active fight only for an explicitly chosen change to a carried weapon (object id, slot weapon). It spends the minor. Never add unequip. A normal combat turn allows one major and one minor in declared order. A one-band move, movement skill or {"type":"sidestep","quote":"exact words"} is a minor. Sidestep reduces ranged damage; it changes no band. Flee takes the whole turn, as a sprint (move with sprint true: two bands) does. A selected strike and an explicitly ordered complementary step are compatible.'});
     if(ctx.fight || ctx.skills?.some(s=>s.text?.includes('ONE band')))
         messages[0].content+='\nCombat options: move.direction ("left" = negative, "right" = positive) only for explicit travel on the line. A side alone means target null. Movement and attack can name different targets. On target-band use_skill add expected_band (ENGAGED, SHORT, MEDIUM or LONG) only for an explicitly fixed band with its reference target. Otherwise follow the named target. Example: move {dir:"away",target:null,direction:"right"} then use_skill {skill:"mage.arcane_wave",target:"mon.x1",expected_band:"SHORT"}.';
     if (ctx.actionInput) messages.push({role:'user',content:`HOST HUD SELECTION (typed player input, not story): ${JSON.stringify(ctx.actionInput.selection)}\nConsider it together with the PLAYER MESSAGE before any action is executed. The COMPLETE outer answer object is {"commands":[...],"hud_binding":{"id":"${ctx.actionInput.selection.id}","decision":"use","seqs":${JSON.stringify(hudCommands(ctx.actionInput.selection).map((c)=>c.seq))}}}. hud_binding is a sibling of commands at the ROOT, never a field inside a command. Use decision:"conflict" when the player contradicts the choice. Bind the exact selected IDs using the existing commands. Bound commands need no invented quote. Preserve any real conditions with needs. Use conflict for negation, replacement or incompatible choices; do not silently change or duplicate the selection. Additional commands still require exact quotes. No action has been booked yet.`});
@@ -1034,7 +1034,17 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
     commands = commands.map((c) => { const a=itemAttack(c,content,state); return a && hudSeqs.includes(c.seq) ? {...a,target:c.target || null} : a || c; });
     // Patch 7.2: in a fight a restorative he drinks is his main action, as a skill (one per Turn, Core #12/#24)
     if (ctx.fight) commands = commands.map((c) => itemRestore(c, content, state) || c);
-    const actions = commands.filter(c => ['use_skill','move','sidestep','ability_world','flee'].includes(c.type));
+    const switches=ctx.fight ? commands.filter(c=>c.type==='equip') : [];
+    if (switches.length) {
+        const swap=switches[0];
+        const change=weaponChange(state,content,swap.object);
+        if (change.illegal || swap.slot && swap.slot!=='weapon' || swap.needs!=null || switches.length!==1 ||
+            commands.some(c=>c!==swap && !['other','use_skill'].includes(c.type)))
+            return {route:'panel',panel:clarifyPanel(change.illegal || 'Choose one weapon and at most one main action.',[]),notes:[],refused:true};
+        if (!commands.some(c=>c.type==='use_skill')) return {route:'v3',intent:{kind:'switch_weapon',object:swap.object},notes:[]};
+        orderedTurn=true;
+    }
+    const actions = commands.filter(c => switches.includes(c) || ['use_skill','move','sidestep','ability_world','flee'].includes(c.type));
     // T3 (P6): after his sneaking walk an attack whose skill he left open is read in the phase (single mapPlan below)
     const sneakWalk = commands.some(c => c.type === 'stealth' && c.walk);
     if (orderedTurn && actions.length && (ctx.fight || actions.some(c => c.type === 'use_skill' && (skillOf(content,c.skill,state)?.attack || (c.skill == null && sneakWalk))))) {
@@ -1058,12 +1068,15 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
             for (const command of actions) {
                 // .282 K9 (S2): with another action a sprint is his ordinary step (rule of the command list)
                 if (command.type==='move') phase.push({kind:'move',dir:command.dir,target:command.target,...command.direction?{direction:command.direction}:{}});
+                else if (command.type==='equip') phase.push({kind:'switch_weapon',object:command.object});
                 else if (command.type==='sidestep') phase.push({kind:'sidestep'});
                 else {
                     // Only project a preceding step for aim. The phase owns the actual move.
                     const first=phase[0];
                     const step=first?.kind==='move' || (first?.kind==='skill' && skillOf(content,first.skill,state)?.effects?.some(e=>e.kind==='reposition'));
-                    const single=mapPlan([command],ctx,content,message,state,{hudSeqs,priorStep:step ? first : null});
+                    const at=first?.kind==='switch_weapon'?weaponChange(state,content,first.object).state:state;
+                    const projected=at===state?ctx:{...ctx,known:Object.keys(actionsOf(at.entities.pc.sheet,content,rulesetOf(at),at)),weapon:weaponAttackOf(at.entities.pc.sheet,content,rulesetOf(at))?.skill.id || null};
+                    const single=mapPlan([command],projected,content,message,at,{hudSeqs,priorStep:step ? first : null});
                     if (single.route==='panel' || ['no_target','ambiguous_target','unknown_skill'].includes(single.intent?.kind)) return single;
                     if (single.route!=='v3' || !['attack','skill','item','ability_world'].includes(single.intent?.kind))
                         return clarify('Choose a legal skill, item and target for the combined turn.');

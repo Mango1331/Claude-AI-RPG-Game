@@ -381,6 +381,7 @@ function stepText(r, labels) {
     if (r.kind === 'surrender') return `${who} SURRENDERS`;
     if (r.kind === 'hold') return null;
     if (r.kind === 'cover') return `${who} takes cover`;
+    if (r.kind === 'switch_weapon') return who+' · '+r.skill_name;
     if (r.kind === 'sidestep') return `${who} sidesteps`;
     if (r.kind === 'skill') return `${who} ${r.skill_name}${r.effects?.length ? ` (${r.effects.join('; ').slice(0, 90)})` : ''}${cost}`;
     if (r.kind === 'item') return `${who} ${r.restore ? `drinks ${r.item_name} (${r.restore.resource.toUpperCase()} +${r.restore.amount})` : r.item_name || 'item'}`;
@@ -658,6 +659,7 @@ export function commentRequest(before, after, outcome, content, { previous = nul
         if (r.kind === 'flee' || r.kind === 'sprint') return `${who} ${r.kind === 'flee' || r.fleeing ? 'fled' : 'sprinted'}${r.escaped ? ' and escaped' : ''}`;
         if (r.kind === 'surrender') return `${who} surrendered`;
         if (r.kind === 'cover') return `${who} took cover`;
+        if (r.kind === 'switch_weapon') return who+' · '+r.skill_name;
         if (r.kind === 'sidestep') return `${who} sidestepped`;
         if (r.kind === 'skill') return `${who} used ${r.skill_name || 'a skill'}${skillLook(r)}`;
         if (r.kind === 'item') return `${who} used ${r.item_name || 'an item'}`;

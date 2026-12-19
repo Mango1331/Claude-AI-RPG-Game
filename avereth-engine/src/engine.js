@@ -380,6 +380,7 @@ function pcActionOf(s, content, intent, text) {
         case 'skill': return { kind: 'skill', skill: intent.skill, dir: intent.dir, target: intent.target };
         // Patch 7.2: a restorative drunk in a fight, his main action (src/combat.js itemAction)
         case 'item': return s.encounter || (s.pending_combat || []).length ? { kind: 'item', item: intent.item, move: intent.move || null, move_target: intent.move_target ?? null } : { note: 'A potion is drunk outside a fight as a story command; nothing was used up here.', notice: 'Not in a fight (nothing used up)' };
+        case 'switch_weapon': return s.encounter ? {kind:'switch_weapon',object:intent.object} : null;
         case 'sidestep': return {kind:'sidestep'};
         case 'move': return { kind: 'move', dir: intent.dir, target: intent.target };
         // .282 K9 (S2): two steps as his whole turn, a fight's action only
@@ -815,7 +816,9 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
     // normally and, for ENT-421 only, recheck the one permitted step on the real line.
     const step = refused?.step;
     const action = step ? {...step, explicitBudget:true} : refused ? null : pcAction;
-    const res = runCombat({ enc, content, dice, state: s, c }, action);
+    const context = { enc, content, dice, state: s, c };
+    const res = runCombat(context, action);
+    for (const e of context.weaponEvents || []) emit(e);
     if (step) {
         const move=res.records.find(r=>r.actor==='pc' && r.kind==='move');
         if (move) move.attack_not_made=refused.illegal;

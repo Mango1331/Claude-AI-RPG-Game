@@ -1,5 +1,13 @@
 # Avereth Engine
 
+**.316 · [U37-Korrekturen](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md)** · F/E-Teststand nach Fährte
+
+- Auf der Bühne führen auch bekannte Wege tiefer in den Dungeon. Wer an den Wachen vorbeischleicht, kann den Anführer an seinem Platz treffen. Für einen Räumungsauftrag zählen die Wachen weiterhin.
+- Ein waches Rudel kann schon beim Annähern reagieren. „Hold position“ lässt den eigenen Zug verstreichen. Unter „Items“ kannst du im Kampf eine mitgeführte Waffe ziehen. Wähle die Waffe vor oder nach dem Angriff, um die Reihenfolge festzulegen. Wechsel und Schritt konkurrieren um die Nebenaktion.
+- Die Rüstungskarte zeigt die Kosten eines Kampfsprints. Leicht kostet keine Ausdauer, mittel 2 STA, schwer 5 STA und ab STR 15 noch 3 STA. Es gibt keine Klassensperre. „Growth“ zeigt, welche Techniken und Erfahrungen deine Angebote geprägt haben.
+- Im Atlas kannst du in bereits bereisten Ländern auch eine Landschaft ohne konkretes Auftragsziel ansteuern. Vor Ort führen Erkundung und passende Jagdspuren weiter. Die Gefahr der Gegend und das Risiko für deine Figur stehen getrennt.
+- Das Guild Board zeigt den Weg zur Beförderung. Am Tresen kannst du auch bei zu wenig Gold verhandeln. Der Preis ändert sich erst mit einem neuen verbindlichen Angebot. Das gewählte Animationstempo bleibt beim nächsten Kampf erhalten.
+
 **.315 · [Fährte](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_GESAMTBALANCING_F_E_CODEX/FRONTIER_II/SPIELTEST.md)** · Persönlicher F/E-Spieltest. Storm Step, Thunderstone und Twin Fang erweitern die Auswahl der zwei Starttechniken. Guard, Schritt und Trank teilen sich die Nebenaktion. Neue Jagdgebiete, Unterricht, Ausrüstung und Passive begleiten den Weg nach E. Die endgültige Balancebewertung folgt nach dem Spieltest.
 
 **.314 · [PULSE II](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_PULSE_II/README.md#integration)** · 51 Begegnungsfamilien in sieben Ländern. Gelände, örtliche Fauna und Tageszeit prägen die Begegnungen. Die bisherigen Zeitfenster und Haltregeln bleiben bestehen. Auf unbekannten Wegen kann man die Gestalt einer Gefahr erkennen, ohne das Gebiet aufzudecken.
@@ -26,11 +34,13 @@
 
 Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extension**. Der Planner interpretiert die Spielerhandlung, die Engine bucht deterministische Fakten (Regeln, Würfel, Besitz, Geld, Kampf, Quests, Zeit), der Erzähler erzählt, der Extraktor erfasst gültige Weltfolgen. Keine Abhängigkeiten, kein Server, keine Datenbank; läuft im Browser (SillyTavern) und in Node (Tests).
 
-Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.315`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
+Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.316`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
 
-Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c2.0-book`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.4-sections`, Deltas `delta-2.4-trade`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
+Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c2.1-weapons`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.4-sections`, Deltas `delta-2.4-trade`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
 
 ## Installation
+
+**Von .315 auf .316** den vollständigen Erweiterungsordner ersetzen und SillyTavern neu laden. Karte, Preset und Lorebook bleiben bestehen. Für einen vergleichbaren Test empfiehlt sich ein eigener neuer Chat. Historische Buchungen werden nicht rückwirkend korrigiert.
 
 **Von .314 auf .315** den vollständigen Erweiterungsordner ersetzen und SillyTavern neu laden. Karte, Preset und Lorebook bleiben bestehen. Für Fährte eine neue Kampagne in einem eigenen Chat beginnen. Neue feste Vorkommen werden beim Start angelegt. Bestehende Testchats getrennt aufbewahren.
 

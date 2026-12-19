@@ -1303,7 +1303,9 @@
       "category": "Offensive",
       "rank": "F",
       "complexity": null,
-      "tags": [],
+      "tags": [
+        "Precision"
+      ],
       "type_text": "Physical / Ranged / Projectile",
       "cost": {
         "resource": "sta",
@@ -1346,7 +1348,10 @@
       "category": "Defensive / Utility",
       "rank": "F",
       "complexity": null,
-      "tags": [],
+      "tags": [
+        "Mobility",
+        "Defense"
+      ],
       "type_text": null,
       "cost": {
         "resource": "sta",
@@ -1368,8 +1373,8 @@
           "pct": 20
         }
       ],
-      "effect_text": "may reposition by 1 Range Band in a plausible chosen direction and, until the start of the Ranger's next turn, incoming damage is reduced by 20%.",
-      "source_text": "Quickstep [Defensive / Utility]\nCost: 5 STA\nEffect: may reposition by 1 Range Band in a plausible chosen direction and, until the start of the Ranger's next turn, incoming damage is reduced by 20%."
+      "effect_text": "may reposition by 1 Range Band in a plausible chosen direction and, until the start of his next turn, incoming damage is reduced by 20%.",
+      "source_text": "Quickstep [Defensive / Utility]\nCost: 5 STA\nEffect: may reposition by 1 Range Band in a plausible chosen direction and, until the start of his next turn, incoming damage is reduced by 20%."
     },
     {
       "id": "ranger.power_shot",
@@ -1379,7 +1384,9 @@
       "category": "Offensive",
       "rank": "F",
       "complexity": null,
-      "tags": [],
+      "tags": [
+        "Precision"
+      ],
       "type_text": null,
       "cost": {
         "resource": "sta",
@@ -1421,7 +1428,9 @@
       "category": "Offensive",
       "rank": "F",
       "complexity": null,
-      "tags": [],
+      "tags": [
+        "Precision"
+      ],
       "type_text": null,
       "cost": {
         "resource": "sta",
@@ -1463,7 +1472,9 @@
       "category": "Offensive / Multi-Hit",
       "rank": "F",
       "complexity": null,
-      "tags": [],
+      "tags": [
+        "Precision"
+      ],
       "type_text": null,
       "cost": {
         "resource": "sta",
@@ -1505,7 +1516,9 @@
       "category": "Utility",
       "rank": "F",
       "complexity": null,
-      "tags": [],
+      "tags": [
+        "Precision"
+      ],
       "type_text": null,
       "cost": {
         "resource": "sta",
@@ -1523,8 +1536,8 @@
           "expires": "end_of_next_turn"
         }
       ],
-      "effect_text": "the Ranger's next ranged attack made before the end of the next turn gains +35% Modified Power. The effect is consumed by that attack.",
-      "source_text": "Focus Aim [Utility]\nCost: 5 STA\nEffect: the Ranger's next ranged attack made before the end of the next turn gains +35% Modified Power. The effect is consumed by that attack."
+      "effect_text": "his next ranged attack made before the end of the next turn gains +35% Modified Power. The effect is consumed by that attack.",
+      "source_text": "Focus Aim [Utility]\nCost: 5 STA\nEffect: his next ranged attack made before the end of the next turn gains +35% Modified Power. The effect is consumed by that attack."
     },
     {
       "id": "rogue.basic_attack",
@@ -2085,7 +2098,11 @@
         }
       ],
       "effect_text": "Choose a visible target within range. Resolve damage separately against opponents and explicitly attacked NPC targets in that target's Range Band after declared movement; bystanders are spared; no cluster or direction restriction. Other bands are not hit.",
-      "source_text": "Fan of Blades [Offensive]\nRank: F\nComplexity: 2\nBase Power: 6\nScaling: AGI × 1.125\nUses: ATK\nCost: 10 STA\nRange: SHORT\nEffect: Choose a visible target within range. Resolve damage separately against opponents and explicitly attacked NPC targets in that target's Range Band after declared movement; bystanders are spared; no cluster or direction restriction. Other bands are not hit."
+      "source_text": "Fan of Blades [Offensive]\nRank: F\nComplexity: 2\nBase Power: 6\nScaling: AGI × 1.125\nUses: ATK\nCost: 10 STA\nRange: SHORT\nEffect: Choose a visible target within range. Resolve damage separately against opponents and explicitly attacked NPC targets in that target's Range Band after declared movement; bystanders are spared; no cluster or direction restriction. Other bands are not hit.",
+      "weapon_families": [
+        "precision",
+        "melee"
+      ]
     }
   ],
   "weapon_attacks": {

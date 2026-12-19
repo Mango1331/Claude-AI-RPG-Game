@@ -13,7 +13,7 @@ import { effectsNow, masteryChange } from './proficiency_display.js';
 import { carriedObjects } from './v4/trade.js';
 import { profileOf, sourceText, equipmentComparison, restoreOf, restoreText } from './v4/items.js';
 import { formatGold } from './economy.js';
-import { findSkill, rulesetOf, startClasses, skillOf, kitOf } from './content.js';
+import { findSkill, rulesetOf, startClasses, skillOf, startStyles, styleOf } from './content.js';
 import { passiveTotals, skillCostAmount, passivesOf, passiveText, effectiveStats, statsText, passiveSlots } from './passives.js';
 import { passiveLines, passiveOffers } from './v4/passive_growth.js';
 import { promotionPp, effectFactor, affinityFor } from './skills.js';
@@ -116,12 +116,27 @@ export function creationPanel(state, content, outcome) {
         // Patch 9A: the starting classes of this campaign's ruleset (a new campaign: Warrior, Mage, Rogue)
         ...startClasses(content, rulesetOf(state)).map((c) => `- ${c.name} — Favored Stats ${c.favored.join(' / ')}`),
     ];
+    // U38 (.321): the class's starting styles, each with its kit and its pool (one style: as before)
     const poolMenu = () => {
-        const pool = starterPool(content, cls.id, state).map((id) => content.skills.get(id));
+        const styles = startStyles(content, cls.id, rulesetOf(state));
+        const n = content.start.creation.choose_skills;
+        const gear = (x) => `${x.kit.map((id) => gearText(content.items.get(id))).join(', ')}${Object.entries(x.carry || {}).map(([k, q]) => `, ${content.items.get(k)?.name || k} ×${q}`).join('')}`;
+        if (styles.length === 1) {
+            const pool = styles[0].pool.map((id) => content.skills.get(id));
+            return [
+                `Choose exactly ${n} Skills from the ${cls.name} Base Pool (for example "${pool[0].name} + ${pool[1].name}"):`,
+                ...pool.map((sk) => `- ${skillSummary(sk)}`),
+                `Starter Gear, equipped when Step 2 is complete: ${gear(styles[0])}.`,
+            ];
+        }
+        const first = styles[1] || styles[0];
         return [
-            `Choose exactly ${content.start.creation.choose_skills} Skills from the ${cls.name} Base Pool (for example "${pool[0].name} + ${pool[1].name}"):`,
-            ...pool.map((sk) => `- ${skillSummary(sk)}`),
-            `Starter Gear, equipped when Step 2 is complete: ${kitOf(content, cls.id, rulesetOf(state)).map((id) => gearText(content.items.get(id))).join(', ')}.`,
+            `Choose one starting style and exactly ${n} Skills from its pool (for example "${first.name}: ${first.pool.slice(0, n).map((id) => content.skills.get(id).name).join(' + ')}"). The style gives its Starter Gear once; later any weapon and any Skill source stays open:`,
+            ...styles.flatMap((x) => [
+                `STYLE ${x.name.toUpperCase()}${x.text ? ` — ${x.text}` : ''}`,
+                `  Starter Gear: ${gear(x)}.`,
+                ...x.pool.map((id) => `  - ${skillSummary(content.skills.get(id))}`),
+            ]),
         ];
     };
     if (outcome?.kind === 'creation.complete') {
@@ -129,6 +144,7 @@ export function creationPanel(state, content, outcome) {
         return [
             '[SYSTEM // CHARACTER CREATION COMPLETE]',
             `SKILLS SELECTED: ${outcome.skills.map((id) => `${content.skills.get(id).name} (P1)`).join(', ')}`,
+            ...(startStyles(content, s.class, rulesetOf(state)).length > 1 ? [`STARTING STYLE: ${styleOf(content, s.class, outcome.style, rulesetOf(state))?.name || outcome.style}`] : []),
             `STARTER GEAR EQUIPPED: ${outcome.kit.map((id) => gearText(content.items.get(id))).join(', ')}`,
             ...st,
             `Carried: ${Object.entries(s.inventory).map(([k, q]) => `${itemLabel(state, content, k)}${q > 1 ? ` ×${q}` : ''}`).join(', ') || 'nothing'} | Coin ${formatGold(s.gold)}`,
@@ -155,6 +171,8 @@ export function creationPanel(state, content, outcome) {
 
 function gearText(it) {
     const bits = ['atk', 'matk', 'def', 'mdef'].filter((k) => it[k]).map((k) => `${k.toUpperCase()} ${it[k]}`);
+    // U38 (.321): a quiver by what it holds (its capacity, the arrows it comes with)
+    if (it.slot === 'quiver') bits.push(`holds ${it.capacity ?? 20}`, ...Object.entries(it.contains || {}).map(([k, q]) => `${q} ${k === 'standard_arrow' ? 'Standard Arrows' : k}`));
     return `${it.name}${it.rank ? ` [${it.rank}]` : ''}${bits.length ? ` (${bits.join(', ')})` : ''}`;
 }
 

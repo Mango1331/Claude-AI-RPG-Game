@@ -6,7 +6,7 @@ import { breathe } from './continuity.js';
 import { esc } from '../view/components.js';
 import { peopleModel } from '../model/people.js';
 import { bindPeople, localActions } from './encounters.js';
-import { rulesetOf, startClasses, starterPool, skillOf } from '../../content.js';
+import { rulesetOf, startClasses, startStyles, skillOf } from '../../content.js';
 import { icon } from './figures.js';
 import { gearSummary } from './rewards-model.js';
 
@@ -86,25 +86,55 @@ export function creation(host,api){
     const {state:s,content:c}=api;
     if(s.creation?.step===1)return chooseHero(host,api,startClasses(c,rulesetOf(s)),a=>
         [skillOf(c,a.basic_attack,s)?.name,...(Array.isArray(a.favored)?a.favored:[])].filter(Boolean).join(' · '));
-    const choices=starterPool(c,s.creation.class,s).map(id=>skillOf(c,id,s));
+    // U38 (.321): the class's starting styles (src/content.js startStyles, the engine's own reading): the style's kit
+    // and its pool; a Skill of two pools stays chosen when the style changes. One style: its pool, as before.
+    const styles=startStyles(c,s.creation.class,rulesetOf(s));
     const max=c.start.creation.choose_skills;
+    let style=0;
     const selected=new Set();
     function detail(a) {
         return [a.cost?.amount!=null?a.cost.amount+' '+a.cost.resource.toUpperCase():null,a.range?.band,
-            a.type_text || a.category,a.range?.area?'Area':null].filter(Boolean).join(' · ');
+            a.type_text || a.category,a.range?.area?'Area':null,a.ammo?.qty?a.ammo.qty+(a.ammo.qty>1?' arrows':' arrow'):null].filter(Boolean).join(' · ');
     }
-    host.innerHTML=`<div class="avs-create"><h2>Choose ${max} Skills</h2>
-      <div>${choices.map((a,i)=>`<button data-start="${i}" aria-pressed="false"><strong>${esc(a.name)}</strong>
-      <small>${esc(detail(a))}</small></button>`).join('')}</div>
+    const gear=x=>[...x.kit.map(id=>c.items.get(id)?.name || id),...Object.entries(x.carry || {}).map(([k,q])=>(c.items.get(k)?.name || k)+' ×'+q)];
+    const contains=x=>x.kit.map(id=>c.items.get(id)).filter(it=>it?.slot==='quiver' && it.contains)
+        .flatMap(it=>Object.entries(it.contains).map(([k,q])=>q+' '+(c.items.get(k)?.name || k)+(q>1?'s':'')+' in the quiver'));
+    host.innerHTML=`<div class="avs-create" data-avs-styles="${styles.length}"><h2>${styles.length>1?'Choose your style and '+max+' Skills':'Choose '+max+' Skills'}</h2>
+      ${styles.length>1?`<section class="avs-styles" role="radiogroup" aria-label="Starting style">${styles.map((x,i)=>`<button type="button" role="radio" data-style="${i}" aria-checked="false">
+        <strong>${esc(x.name)}</strong><small>${esc(x.text || '')}</small></button>`).join('')}</section>`:''}
+      <p class="avs-kit" data-avs-kit></p>
+      <div data-avs-pool></div>
       <button disabled type="button" data-begin>Send selection</button></div>`;
     const submit=host.querySelector('[data-begin]');
-    const buttons=host.querySelectorAll('[data-start]');
-    buttons.forEach((b,i)=>b.onclick=()=>{
-        if(selected.has(i))selected.delete(i);
-        else if(selected.size<max)selected.add(i);
-        else api.notify('Unpin a highlighted skill first.');
-        buttons.forEach((e,j)=>e.setAttribute('aria-pressed',String(selected.has(j))));
+    const pool=host.querySelector('[data-avs-pool]');
+    const kit=host.querySelector('[data-avs-kit]');
+    const ids=()=>styles[style].pool;
+    function paint(){
+        host.querySelectorAll('[data-style]').forEach((b,i)=>b.setAttribute('aria-checked',String(i===style)));
+        kit.textContent='Starter gear: '+[...gear(styles[style]),...contains(styles[style])].join(' · ');
+        pool.innerHTML=ids().map(id=>{
+            const a=skillOf(c,id,s);
+            return `<button type="button" data-start="${esc(id)}" aria-pressed="${selected.has(id)}"><strong>${esc(a.name)}</strong>
+            <small>${esc(detail(a))}</small></button>`;
+        }).join('');
+        pool.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{
+            const id=b.dataset.start;
+            if(selected.has(id))selected.delete(id);
+            else if(selected.size<max)selected.add(id);
+            else api.notify('Unpin a highlighted skill first.');
+            paint();
+        });
         submit.disabled=api.blocked || selected.size!==max;
+    }
+    host.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{
+        style=Number(b.dataset.style);
+        for(const id of [...selected]) if(!ids().includes(id))selected.delete(id);
+        paint();
     });
-    submit.onclick=e=>{if(e.detail<=1 && selected.size===max)api.command([...selected].map(i=>choices[i].name).join(' + '));};
+    paint();
+    submit.onclick=e=>{
+        if(e.detail>1 || selected.size!==max)return;
+        const names=[...selected].map(id=>skillOf(c,id,s).name).join(' + ');
+        api.command(styles.length>1 ? styles[style].name+': '+names : names);
+    };
 }

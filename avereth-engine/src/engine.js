@@ -170,8 +170,8 @@ function creationTurn(s, content, intent, emit) {
         return r.outcome;
     }
     if (intent.kind === 'creation.skills') {
-        const r = selectSkills(s, content, intent.skills);
-        if (r.errors) return { kind: 'creation.invalid', reason: r.errors.join(' '), recognized: intent.skills };
+        const r = selectSkills(s, content, intent.skills, intent.style || null);
+        if (r.errors) return { kind: 'creation.invalid', reason: r.errors.join(' '), recognized: intent.skills, ...(intent.style ? { style: intent.style } : {}) };
         r.events.forEach(emit);
         return r.outcome;
     }

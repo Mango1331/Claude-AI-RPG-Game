@@ -6,7 +6,7 @@ import { heldOf, openOf } from './party_rewards.js';
 import {negotiationPrompt} from './v4/surrender.js';
 import { eventCue } from './v4/pulse.js';
 import { occasionLines } from './v4/hint_slot.js';
-import { questVisible, starterPool } from './content.js';
+import { questVisible, starterPool, startStyles } from './content.js';
 import { chronicleLine } from './v4/combat_truth.js';
 // Context Builder: turns the campaign state into the smallest high-signal prompt block for this turn
 // ("smallest possible set of high-signal tokens", Anthropic context engineering). Sections are prioritised and
@@ -656,13 +656,23 @@ function outcomeLines(state, content, outcome, { v4 = false, hudSpeech = false, 
         const dv = deriveCharacter(s, content);
         lines.push(`CLASS SELECTED: ${cls.name.toUpperCase()} — favored ${cls.favored.join(' +1, ')} +1; Basic Attack granted (P1/PP0).`);
         lines.push(`Stats now: STR ${s.stats.STR} VIT ${s.stats.VIT} AGI ${s.stats.AGI} INT ${s.stats.INT} PER ${s.stats.PER} WIL ${s.stats.WIL}; MaxHP ${dv.maxHp} MaxMP ${dv.maxMp} MaxSTA ${dv.maxSta}; Init ${dv.init}; Base DEF ${dv.baseDef} Base MDEF ${dv.baseMdef}; XP 0/100.`);
-        lines.push('Show CHARACTER CREATION — STEP 2/2 and ask the player to Select exactly 2 Skills from this pool (present each with these exact values):');
-        for (const sid of starterPool(content, cls.id, state)) lines.push(`  ${skillSummary(content.skills.get(sid))}`);
+        // U38 (.321): with several starting styles, each style's kit and pool (one style: its pool, as before)
+        const styles = startStyles(content, cls.id, rulesetOf(state));
+        if (styles.length > 1) {
+            lines.push('Show CHARACTER CREATION — STEP 2/2 and ask the player to choose one starting style and exactly 2 Skills from that style\'s pool (present each with these exact values; the style\'s Starter Gear comes with it):');
+            for (const x of styles) {
+                lines.push(`  STYLE ${x.name}${x.text ? ` — ${x.text}` : ''} · Starter Gear: ${x.kit.map((id) => content.items.get(id)?.name || id).join(', ')}`);
+                for (const sid of x.pool) lines.push(`    ${skillSummary(content.skills.get(sid))}`);
+            }
+        } else {
+            lines.push('Show CHARACTER CREATION — STEP 2/2 and ask the player to Select exactly 2 Skills from this pool (present each with these exact values):');
+            for (const sid of starterPool(content, cls.id, state)) lines.push(`  ${skillSummary(content.skills.get(sid))}`);
+        }
         lines.push('Starter Gear is granted only after Step 2. Story time stays frozen: no world narration.');
     } else if (outcome.kind === 'creation.complete') {
         const s = state.entities.pc.sheet;
         const dv = deriveCharacter(s, content);
-        lines.push(`SKILLS SELECTED: ${outcome.skills.map((id) => content.skills.get(id).name).join(', ')} (P1/PP0). Starter kit equipped: ${outcome.kit.map((id) => content.items.get(id).name).join(', ')}${s.inventory.standard_arrow ? ` (${s.inventory.standard_arrow} Standard Arrows)` : ''}. Possessions kept: Simple Traveler's Clothes, Small Pouch, ${formatGold(s.gold)}.`);
+        lines.push(`SKILLS SELECTED: ${outcome.skills.map((id) => content.skills.get(id).name).join(', ')} (P1/PP0).${outcome.style && startStyles(content, s.class, rulesetOf(state)).length > 1 ? ` Starting style: ${startStyles(content, s.class, rulesetOf(state)).find((x) => x.id === outcome.style)?.name || outcome.style}.` : ''} Starter kit equipped: ${outcome.kit.map((id) => content.items.get(id).name).join(', ')}${s.inventory.standard_arrow ? ` (${s.inventory.standard_arrow} Standard Arrows)` : ''}. Possessions kept: Simple Traveler's Clothes, Small Pouch, ${formatGold(s.gold)}.`);
         lines.push(`Derived: ATK ${dv.atk} MATK ${dv.matk} DEF ${dv.def} MDEF ${dv.mdef}; MaxHP ${dv.maxHp} MaxMP ${dv.maxMp} MaxSTA ${dv.maxSta}; Init ${dv.init}; XP 0/100.`);
         lines.push('Output CHARACTER CREATION COMPLETE. This reply stays System-only with ZERO world narration; story time resumes with the next player message.');
     } else if (outcome.kind === 'creation.invalid') {

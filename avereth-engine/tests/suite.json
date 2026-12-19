@@ -21,7 +21,8 @@
         "tests/v4/r281_learning.test.js",
         "tests/v4/r281_use_ammo.test.js",
         "tests/v4/mv317_growth.test.js",
-        "tests/v4/stat_growth195.test.js"
+        "tests/v4/stat_growth195.test.js",
+        "tests/v4/u38_start_styles.test.js"
       ]
     },
     "spielerhoheit": {

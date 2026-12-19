@@ -1,5 +1,5 @@
 import {messageEvents} from '../../../host.js';
-import {skillOf} from '../../../content.js';
+import {skillOf,startStyles} from '../../../content.js';
 import {hash32} from '../../../util.js';
 
 const illustration = {class:'temple',skill:'crystal-hall',growth:'mountain',guild:'guild',quest:'city',relic:'forest',place:'crypt-gate'};
@@ -41,6 +41,12 @@ export function history({chat,content:c,state:s,historyEnd=chat.length}) {
                 if(title)rows.push({id:anchor(),turn,n:i+1,source:t,cat,title,desc,main:cat!=='relic',...more});
             }
             if(t==='creation.class_selected')add('class',c.classes?.get?.(d.class)?.name || d.class,'Class choice');
+            if(t==='creation.completed' && d.style){
+                const cls=s?.entities?.pc?.sheet?.class;
+                const list=cls && c.classes?.get?.(cls) ? startStyles(c,cls) : [];
+                const style=list.find(x=>x.id===d.style);
+                if(style && list.length>1)add('class',style.name+' style','Starting style',{main:false});
+            }
             if(t==='creation.completed')for(const skill of d.skills||[])add('skill',skillName(skill),'Starting skill',{skill,main:false});
             if(personal && t==='class.evolved')add('class',d.profile?.name,d.profile?.description);
             if(personal && t==='level.up')add('growth','Level '+d.level,d.rank?'Power rank '+d.rank:'Level up',{main:false});

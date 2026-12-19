@@ -1,5 +1,6 @@
 import { fieldTechniques, fieldProfile, fieldRules } from './field_techniques.js';
 import { indexGear } from './gear.js';
+import { weaponNeed, weaponAllows } from './derived.js';
 // Content pack loading and indexing. The pack is static knowledge (rules, classes, monsters, lore);
 // campaign state never copies it except where Core requires a locked copy (encounter Action Library).
 import { normText } from './util.js';
@@ -65,16 +66,21 @@ export function indexContent(pack) {
     }
     for (const cls of pack.classes.classes) c.classes.set(cls.id, cls);
     const extra = fieldTechniques(c.rules.fe?.arsenal);
-    if (extra.length) {
-        c.start = structuredClone(c.start);
-        for (const skill of extra) c.start.rulesets[2].starter_aoe_pools[skill.class].push(skill.id);
-    }
     for (const source of [...pack.classes.skills, ...extra]) {
         const s = fieldProfile(source,c.rules.fe?.combat);
         c.skills.set(s.id, s);
         const key = normText(s.name);
         if (!c.skillsByName.has(key)) c.skillsByName.set(key, []);
         c.skillsByName.get(key).push(s);
+    }
+    // U38 (.321): a field technique of the arsenal joins every starting style of its class whose weapon allows it (a
+    // melee technique no bow style); the styles stay data (startStyles)
+    if (extra.length) {
+        c.start = structuredClone(c.start);
+        for (const skill of extra) {
+            for (const style of c.start.rulesets[2]?.starter_styles?.[skill.class] || [])
+                if (weaponAllows(c.skills.get(skill.id), styleFamily(c, style)) && !style.pool.includes(skill.id)) style.pool.push(skill.id);
+        }
     }
     // Hotfix c.6.6.18: an offensive consumable's effect is an action of the combat pipeline (by id, never by a player's
     // skill name: he holds the thing, he does not know a skill)
@@ -116,9 +122,90 @@ export function rulesetOf() {
     return RULESET;
 }
 
-/** 4.3.0-c.6.6.53: the starter kit Alaric is given at creation by a campaign's ruleset (gear.json ruleset_kits), else the class's. */
-export function kitOf(content, classId, ruleset) {
+/**
+ * 4.3.0-c.6.6.53: the starter kit Alaric is given at creation by a campaign's ruleset (gear.json ruleset_kits), else the
+ * class's. U38 (.321): under starting styles, the kit of the style (its id, else the class's default style).
+ */
+export function kitOf(content, classId, ruleset, styleId = null) {
+    const style = styleOf(content, classId, styleId, ruleset);
+    if (style?.kit) return style.kit;
     return content.rulesetKits?.[String(ruleset)]?.[classId] || content.kits[classId];
+}
+
+/** U38 (.321): the weapon family of a starting style's kit ('unarmed' without a weapon). */
+export function styleFamily(content, style) {
+    const weapon = (style?.kit || []).map((id) => content.items.get(id)).find((it) => it?.slot === 'weapon');
+    return weapon?.family || 'unarmed';
+}
+
+/**
+ * U38 (.321): the starting styles of a class under a ruleset (campaign_start.json rulesets.<n>.starter_styles): [{id,
+ * name, text, kit: [item ids], carry: {item: qty}, pool: [skill ids], family}]. The first is the class's default. A
+ * ruleset or class without styles has one: its kit (kitOf) and its pool (the ruleset's starter_aoe_pools, else the
+ * class's skill_pool), named after the class. The one reading of a style for creation, intent, panel and stage.
+ */
+export function startStyles(content, classId, ruleset = RULESET) {
+    const cls = content.classes.get(classId);
+    if (!cls) return [];
+    const def = rulesetDef(content, ruleset);
+    const list = def?.starter_styles?.[classId];
+    if (Array.isArray(list) && list.length) {
+        return list.map((x) => ({ id: x.id, name: x.name, text: x.text || '', kit: [...(x.kit || [])], carry: { ...(x.carry || {}) }, pool: [...(x.pool || [])], family: styleFamily(content, x) }));
+    }
+    const kit = content.rulesetKits?.[String(ruleset)]?.[classId] || content.kits[classId] || [];
+    const pool = def?.starter_aoe_pools?.[classId] || cls.skill_pool || [];
+    const one = { id: classId, name: cls.name, text: '', kit: [...kit], carry: {}, pool: [...pool] };
+    return [{ ...one, family: styleFamily(content, one) }];
+}
+
+/** U38 (.321): a starting style of a class by its id, else (no id) the class's default style; null for another class's. */
+export function styleOf(content, classId, styleId = null, ruleset = RULESET) {
+    const all = startStyles(content, classId, ruleset);
+    return styleId ? all.find((x) => x.id === styleId) || null : all[0] || null;
+}
+
+/**
+ * U38 (.321): what is wrong with the starting styles of a ruleset (empty: valid): a class of the ruleset without a
+ * style, a duplicate id, a kit item the content lacks or two items for one slot, a carry item that is no stackable
+ * thing, a pool shorter than the choice, an unknown Skill, or a Skill the style's own weapon forbids (weaponNeed).
+ */
+export function styleErrors(content, ruleset = RULESET) {
+    const e = [];
+    const def = rulesetDef(content, ruleset);
+    const need = content.start.creation?.choose_skills ?? 2;
+    const ids = new Set();
+    for (const classId of def?.classes || []) {
+        const styles = def.starter_styles?.[classId];
+        if (def.starter_styles && (!Array.isArray(styles) || !styles.length)) e.push(`${classId}: no starting style`);
+        for (const x of startStyles(content, classId, ruleset)) {
+            const at = `${classId}/${x.id}`;
+            if (!x.id || !x.name) e.push(`${at}: id and name`);
+            if (ids.has(x.id)) e.push(`${at}: id twice`);
+            ids.add(x.id);
+            const slots = new Set();
+            for (const item of x.kit) {
+                const it = content.items.get(item);
+                if (!it) { e.push(`${at}: unknown kit item ${item}`); continue; }
+                if (!['weapon', 'armor', 'offhand', 'quiver', 'clothing'].includes(it.slot)) e.push(`${at}: ${item} is no piece to wear (${it.slot})`);
+                if (slots.has(it.slot)) e.push(`${at}: two kit items for the ${it.slot}`);
+                slots.add(it.slot);
+            }
+            for (const [item, qty] of Object.entries(x.carry)) {
+                const it = content.items.get(item);
+                if (!it?.stackable || !Number.isSafeInteger(qty) || qty < 1) e.push(`${at}: carry ${item} ×${qty}`);
+            }
+            if (new Set(x.pool).size !== x.pool.length) e.push(`${at}: a Skill twice in the pool`);
+            if (x.pool.length < need) e.push(`${at}: a pool of ${x.pool.length}, fewer than ${need}`);
+            for (const sid of x.pool) {
+                const sk = content.skills.get(sid);
+                if (!sk) { e.push(`${at}: unknown Skill ${sid}`); continue; }
+                if (sk.basic || sk.weapon_attack || sk.item) e.push(`${at}: ${sid} is no starter Skill`);
+                const why = weaponNeed(sk, x.family);
+                if (why) e.push(`${at}: ${sid} needs ${why}`);
+            }
+        }
+    }
+    return e;
 }
 
 /** The ruleset's definition (its starting classes, whether a weapon brings its own attack). */
@@ -143,10 +230,15 @@ export function startClasses(content, ruleset) {
     return rulesetDef(content, ruleset).classes.map((id) => content.classes.get(id)).filter(Boolean);
 }
 
-/** Creation choices only: old campaigns and NPC templates retain their original pools. */
-export function starterPool(content, classId, state) {
-    return rulesetDef(content, rulesetOf(state)).starter_aoe_pools?.[classId]
-        || content.classes.get(classId).skill_pool;
+/**
+ * Creation choices only: old campaigns and NPC templates retain their original pools. U38 (.321): the pool of a
+ * starting style (its id), else of the class's default style; starterPools: every style's Skills of the class.
+ */
+export function starterPool(content, classId, state, styleId = null) {
+    return styleOf(content, classId, styleId, rulesetOf(state))?.pool || [];
+}
+export function starterPools(content, classId, state) {
+    return [...new Set(startStyles(content, classId, rulesetOf(state)).flatMap((x) => x.pool))];
 }
 
 /** The words of a name, as a set (a thing's name against a profile's match words). */

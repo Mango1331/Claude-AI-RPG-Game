@@ -4,7 +4,19 @@
   "rulesets": {
     "_note": "Patch 9A / .305: every campaign starts on ruleset 2 (campaign.started ruleset 2) and keeps it. The entries of ruleset 1 are content data only: no campaign of .305 plays them (src/v4/runtime.js campaignSupport refuses a campaign of another protocol).",
     "1": {"name": "legacy (before Patch 9A)", "classes": ["warrior", "mage", "guardian", "duelist", "ranger"], "weapon_attacks": false},
-    "2": {"name": "Patch 9A: three starting classes", "classes": ["warrior", "mage", "rogue"], "weapon_attacks": true, "starter_aoe_pools": {"warrior": ["warrior.heavy_slash", "warrior.guard", "warrior.cleave", "warrior.quick_slash", "warrior.charge", "warrior.deflect"], "mage": ["mage.arcane_bolt", "mage.arcane_ward", "mage.flame_lance", "mage.arcane_wave", "mage.blink", "mage.focused_ward"], "rogue": ["rogue.razor_cut", "rogue.piercing_thrust", "rogue.long_lunge", "rogue.evasive_step", "rogue.fan_of_blades", "rogue.guarded_cut"]}}
+    "2": {"name": "Patch 9A: three starting classes", "classes": ["warrior", "mage", "rogue"], "weapon_attacks": true, "starter_styles": {
+      "_note": "U38 (.321): after the Base Class, one starting style: its kit (content gear items by id; a weapon, armor, an offhand or a quiver each into its slot, a quiver's contains and the style's carry into the pouch) and the pool its exactly 2 starter Skills come from (neutral Skills may stand in several pools). Granted once with creation.completed (style), never again. The first style of a class is its default. A field technique of the arsenal joins every style of its class whose weapon allows it (src/derived.js weaponNeed). A style is data only: src/content.js startStyles validates and reads it for the engine, the panel and the stage alike.",
+      "warrior": [
+        {"id": "warrior.longsword", "name": "Longsword", "text": "Longsword and heavy armor: hold the line and hit hard.", "kit": ["starter_longsword_r2", "starter_heavy_armor"], "pool": ["warrior.heavy_slash", "warrior.guard", "warrior.cleave", "warrior.quick_slash", "warrior.charge", "warrior.deflect"]}
+      ],
+      "mage": [
+        {"id": "mage.staff", "name": "Staff", "text": "Arcane staff and light robes: force, fire and wards at range.", "kit": ["starter_arcane_staff_r2", "starter_light_robes"], "pool": ["mage.arcane_bolt", "mage.arcane_ward", "mage.flame_lance", "mage.arcane_wave", "mage.blink", "mage.focused_ward"]}
+      ],
+      "rogue": [
+        {"id": "rogue.dagger", "name": "Dagger", "text": "Dagger and light armor: quick cuts up close, slipping in and out.", "kit": ["starter_dagger_r2", "starter_light_armor"], "pool": ["rogue.razor_cut", "rogue.piercing_thrust", "rogue.long_lunge", "rogue.evasive_step", "rogue.fan_of_blades", "rogue.guarded_cut"]},
+        {"id": "rogue.bow", "name": "Bow", "text": "Shortbow, light armor and a worn quiver of 20 arrows: shoot before they close, step away when they do.", "kit": ["starter_shortbow_r2", "starter_light_armor", "starter_quiver"], "pool": ["ranger.aimed_shot", "ranger.quick_shot", "ranger.power_shot", "ranger.twin_shot", "ranger.focus_aim", "rogue.evasive_step"]}
+      ]
+    }}
   },
   "pc": {
     "id": "pc",

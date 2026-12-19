@@ -566,6 +566,7 @@ function recordLines(name, r) {
         }
         return lines;
     }
+    if (r.kind === 'refill' && r.refill) return [sys(`${who}: ${r.refill.n ? `refills ${r.refill.n} × ${r.refill.name}` : r.why || 'Nothing to refill.'}`)];
     if (r.kind === 'sidestep') return [sys(`${who}: Dodge · −25% ranged damage until your next turn`)];
     if (r.kind === 'skill') return [sys(`${who}: ${r.skill_name}${cost}${r.effects?.length ? ` — ${r.effects.join('; ')}` : ''}`)];
     // Patch 7.2: a restorative drunk as his main action

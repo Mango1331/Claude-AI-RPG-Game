@@ -1,5 +1,7 @@
 # Avereth Engine
 
+**.320 · Munitions-Hotfix** · Normale erzählte Pfeile zählen als Standardmunition (1 Gold), kanonische magische Köcher behalten ihren Effekt, und ein magisch erhaltener Pfeil lässt den gebuchten Angriff trotz vollem Köcher bestehen. Keine Balance- oder Vertragsänderung.
+
 **.319 · [Korrekturen nach Gegenreview](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_MUNITION_318/03_CLAUDE_KORREKTUREN_319.md)** · Munition und Köcher fertig verbunden
 
 - Nachfüllen ist eine echte Nebenaktion neben einem Schuss, in beiden Reihenfolgen und für jede Pfeilsorte in der Reserve.
@@ -56,11 +58,13 @@
 
 Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extension**. Der Planner interpretiert die Spielerhandlung, die Engine bucht deterministische Fakten (Regeln, Würfel, Besitz, Geld, Kampf, Quests, Zeit), der Erzähler erzählt, der Extraktor erfasst gültige Weltfolgen. Keine Abhängigkeiten, kein Server, keine Datenbank; läuft im Browser (SillyTavern) und in Node (Tests).
 
-Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.319`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
+Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.320`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
 
 Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c2.1-weapons`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.4-sections`, Deltas `delta-2.4-trade`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
 
 ## Installation
+
+**Von .319 auf .320** den vollständigen Erweiterungsordner ersetzen und SillyTavern neu laden. Karte, Preset, Lorebook und bestehende Chats bleiben kompatibel.
 
 **Von .318 auf .319** den vollständigen Erweiterungsordner ersetzen und SillyTavern neu laden. Karte, Preset und Lorebook bleiben bestehen. Bestehende Chats laufen weiter.
 

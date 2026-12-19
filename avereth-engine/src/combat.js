@@ -1802,7 +1802,7 @@ export function weaponChange(state,content,object) {
  * else the one he shoots by choice, else the plain arrow) from his reserve, as far as the quiver holds them. The
  * booking of the round writes the new load (src/engine.js).
  */
-export function refillQuiver(ctx, act) {
+export function refillQuiver(ctx, act, { afterKept = false } = {}) {
     const pc = ctx.enc.combatants.pc;
     if (pc.current.reserve === undefined) return { illegal: 'His quiver cannot be refilled in this fight.' };
     const key = act.ammo || (pc.current.ammo_active && pc.current.reserve[pc.current.ammo_active] ? pc.current.ammo_active : plainSort(ctx.content));
@@ -1810,6 +1810,10 @@ export function refillQuiver(ctx, act) {
     const spare = pc.current.reserve[key] || 0;
     const n = Math.min(ammoTable(ctx.content)?.quiver?.refill_minor ?? 5, free, spare);
     const name = pc.current.arrows?.[key]?.name || sortInfo(ctx.content, key).name;
+    // G319-03: a shot legitimately made room in the preview, but the quiver kept the arrow in execution.
+    // Spend the selected minor action without moving ammunition; never undo the successful shot.
+    if (free === 0 && afterKept && spare > 0) return { round: ctx.enc.round, actor: 'pc', kind: 'refill', phase_slot: 'minor',
+        skill_name: 'Refill quiver', refill: { item: key, n: 0, name }, why: 'Quiver still full: arrow kept.' };
     if (free <= 0) return { illegal: 'His quiver is full.' };
     if (n <= 0) return { illegal: `No ${name} left in his reserve.` };
     pc.current.reserve[key] = spare - n;
@@ -1913,6 +1917,8 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
             }
             // CP318-01 (.319): the arrows this shot takes leave the projected quiver (a refill after it sees the room)
             if(check.ammo && enc.combatants[actor].current.ammo) enc.combatants[actor].current.ammo[check.ammo.item]-=check.ammo.used;
+        } else if (actor==='pc' && act.kind==='refill') {
+            r = refillQuiver(staged, act, { afterKept: !preview && after && (records.at(-1)?.ammo?.kept || 0) > 0 });
         } else r = actor==='pc' ? singlePcAction(staged,{...act,after,explicitBudget:true})
             : act.kind==='move' ? moveAction(staged,actor,act.dir,act.target)
             : act.kind==='sprint' ? sprintAction(staged,actor,act.dir,act.target ?? null)

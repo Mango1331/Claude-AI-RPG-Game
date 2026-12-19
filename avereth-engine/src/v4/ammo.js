@@ -129,7 +129,10 @@ export function ammoFromName(content, name, { rank = 'F', quality = 'common' } =
     const canFx = (a.effect_chance?.[quality] || 0) > 0;
     const has = (n) => new RegExp(`\\b${normText(n).replace(/[^a-z' ]+/g, ' ').trim()}\\b`).test(said);
     if (ends('quiver')) {
-        const fx = canFx ? (a.quiver?.effects || []).find((e) => has(e.name) && (!e.min_rank || rankIndex(rank, content) >= rankIndex(e.min_rank, content))) : null;
+        // G319-02: quiverName writes the effect in a closing parenthesis. Read that exact canonical name too,
+        // never arbitrary parenthetical prose; the existing quality and Rank limits still apply.
+        const suffix = normText(name.match(/\(([^()]*)\)\s*$/)?.[1]);
+        const fx = canFx ? (a.quiver?.effects || []).find((e) => (has(e.name) || suffix === normText(e.name)) && (!e.min_rank || rankIndex(rank, content) >= rankIndex(e.min_rank, content))) : null;
         return quiverProfile(content, { rank, quality, effect: fx?.id || null }) || undefined;
     }
     const base = Object.entries(a.bases || {}).find(([, b]) => b.released !== false && (b.words || []).some((w) => ends(w)))?.[0];

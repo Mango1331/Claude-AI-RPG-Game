@@ -30,6 +30,14 @@ function patterns(content) {
 
 const words = (name) => ` ${normText(String(name || '')).replace(/[^a-z0-9]+/g, ' ').trim()} `;
 
+// G319-01: ordinary F arrows share their existing template, including the narrator's exact, unqualified plurals.
+// Do not match arbitrary names containing "arrow", or higher ranks, qualities, or magical effects.
+function plainArrowTemplate(content, name) {
+    if (!/^(?:common )?(?:f[- ]rank )?(?:standard )?arrows?$/.test(normText(name))) return null;
+    const base = content.gear?.ammunition?.bases?.arrow;
+    return base?.released !== false && base?.template ? content.items.get(base.template) || null : null;
+}
+
 /**
  * The content gear a name or template is (the staff, the robes, the clothes), or null. A template id is its identity.
  * .281 Etappe 6 (Wirtschaftsreview I5, ENT-364): a display name several templates share is resolved explicitly, never
@@ -43,7 +51,7 @@ export function gearOf(content, ref) {
     if (typeof ref === 'string' && content.items.has(ref)) return content.items.get(ref);
     const n = normText(String(ref || ''));
     const named = [...content.items.values()].filter((i) => normText(i.name) === n);
-    if (named.length <= 1) return named[0] || null;
+    if (named.length <= 1) return named[0] || plainArrowTemplate(content, n);
     const world = new Set(Object.values(content.kits || {}).flat());
     const own = named.filter((i) => world.has(i.id));
     return own.length === 1 ? own[0] : null;
@@ -455,6 +463,9 @@ export function wareKey(content, x, { offer = null } = {}) {
         return [p.kind, base, p.rank || 'F', p.kind === 'skill_source' ? null : p.quality || 'common', fx.length ? fx.join('+') : null].filter((v) => v !== null).map(keyPart).join(':');
     }
     if (!line) return null;
+    // Plain arrows have no dynamic profile, including an explicit null on a told goods line.
+    const arrow = x.kind === 'goods' && content ? plainArrowTemplate(content, x.what) : null;
+    if (arrow) return `item:${keyPart(arrow.id)}`;
     if (x.profile === undefined && content) {
         const tpl = gearOf(content, x.what);
         if (tpl) return `item:${keyPart(tpl.id)}`;
@@ -496,7 +507,8 @@ export function tableKey(content, l) {
     if (!t || !l || typeof l.what !== 'string' || l.profile) return null;
     if (l.kind === 'service') return t.services?.[l.service] ? `service:${l.service}` : null;
     if (l.kind !== 'goods') return null;
-    const id = Object.keys(t.goods || {}).find((k) => sameName(t.goods[k].name, l.what));
+    const arrow = plainArrowTemplate(content, l.what);
+    const id = arrow && t.goods?.[arrow.id] ? arrow.id : Object.keys(t.goods || {}).find((k) => sameName(t.goods[k].name, l.what));
     return id ? `goods:${id}` : null;
 }
 

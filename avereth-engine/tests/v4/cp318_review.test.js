@@ -15,9 +15,10 @@ import { validateActionSelection, availableActions } from '../../src/action_inpu
 import { applyWorld } from '../../src/v4/world.js';
 import { resolveCommands } from '../../src/v4/commands.js';
 import { tradeDraft } from '../../src/trade_input.js';
-import { bookSale } from '../../src/v4/trade.js';
-import { itemProfile } from '../../src/v4/items.js';
-import { ammoProfile, sortOf, gainEvents, plainSort, quiverOf } from '../../src/v4/ammo.js';
+import { bookSale, heldAmmo } from '../../src/v4/trade.js';
+import { itemProfile, priceOf, tableKey, wareKey, wornPiece } from '../../src/v4/items.js';
+import { ammoProfile, sortOf, gainEvents, plainSort, quiverOf, objectSort, quiverProfile, quiverName, kept } from '../../src/v4/ammo.js';
+import { turnPanel } from '../../src/display.js';
 
 const c = await loadProductContent();
 const PLAIN = plainSort(c);
@@ -200,4 +201,111 @@ test('CP318-05: a Frost or Barbed arrow\'s mark lasts through his own next turn 
     const r = playerTurn(s, c, 'Twin shot.', { intent: { kind: 'attack', skill: 'ranger.twin_shot', target: 'mon.a', ammo: k }, c: true });
     const [one, two] = pcRecords(r.state).find((x) => x.skill === 'ranger.twin_shot').strikes;
     assert.ok(two.final >= one.final, `${one.final} then ${two.final}`);
+});
+
+// ------------------------------------------------------------------------------------------------ .320: G319-01 to 03
+function toldPurchase(what, qty, gold, sheet = null) {
+    let s = structuredClone(T50.state);
+    s.turn += 1;
+    if (sheet) s.entities.pc.sheet = structuredClone(sheet);
+    s.entities.pc.sheet.gold = 100000;
+    const said = `${gold} gold`;
+    const line = { what, kind: 'goods', service: null, qty, price_gold: gold, said, effect: null, teaches: null,
+        equipment: false, phase: 'firm', condition: null, pricing: { basis: 'total', quote: said } };
+    const r = applyWorld(s, c, { scene: 'here', expected: {}, deltas: [{ seq: 1, type: 'offer', seller: TAM, lines: [line] }] },
+        { msg: 700, prose: `Tam offers ${qty} × ${what} for ${said}.` });
+    s = r.state;
+    const offer = r.events.find(e => e.t === 'offer.created' && e.d.offer.seller === TAM)?.d.offer;
+    assert.ok(offer, JSON.stringify(r.rejected));
+    s.turn += 1;
+    const draft = tradeDraft(s, c, { kind: 'trade.accept', party: TAM, offer: offer.id, rows: offer.lines.map(l => ({ id: l.id, units: l.qty })) });
+    assert.ok(draft.ok, draft.reason);
+    const before = s.entities.pc.sheet.gold;
+    resolveCommands(s, c, [{ seq: 1, type: 'offer.accept', offer: offer.id, lines: offer.lines.map(l => l.id), qty: null, quote: draft.label, hudTrade: draft.selection }],
+        e => applyEvent(s, e), { c: true, msg: 701, text: draft.label });
+    assert.equal(before - s.entities.pc.sheet.gold, offer.lines[0].price_gold);
+    return { s, line: offer.lines[0] };
+}
+
+test('G319-01: ordinary told arrows share the template and guide price, can be bought, loaded and spent', () => {
+    for (const name of ['Arrow', 'Arrows', 'Standard Arrow', 'Standard Arrows', 'Common F-Rank Arrow', 'Common F-Rank Arrows']) {
+        const { s, line } = toldPurchase(name, 3, 99, ranger(0).entities.pc.sheet);
+        assert.equal(line.price_gold, 3, name);
+        assert.equal(tableKey(c, line), 'goods:standard_arrow');
+        assert.equal(wareKey(c, line), 'item:standard_arrow');
+        const o = Object.values(s.objects).find(o => o.holder?.entity === 'pc' && o.name === name && o.source?.paid_each === 1);
+        assert.ok(o, name);
+        assert.equal(objectSort(c, o), PLAIN);
+        assert.equal(o.profile?.effect, undefined);
+        assert.equal(heldAmmo(s, c, 'pc')[PLAIN], 3);
+        const loaded = quiver(s, '#quiver fill');
+        assert.equal(quiverOf(loaded, c).load[PLAIN], 3);
+        boar(loaded, 'mon.a', 'LONG', 12);
+        const shot = shoot(loaded).state;
+        assert.equal(shot.last.outcome.illegal, null);
+        assert.ok(pcRecords(shot).some(r => r.ammo?.item === PLAIN && r.ammo.used === 1));
+        assert.equal(heldAmmo(shot, c, 'pc')[PLAIN], 2);
+    }
+    for (const name of ['Arrowroot', 'Arrow Case', 'Frost Arrows', 'E-Rank Arrow', 'Fine F-Rank Arrow']) {
+        assert.equal(tableKey(c, { kind: 'goods', what: name }), null, name);
+        const profile = itemProfile(c, { name });
+        assert.notEqual(objectSort(c, { name, profile }), PLAIN, name);
+    }
+});
+
+test('G319-02: each canonical magic quiver name round-trips; told purchase retains the effect and charges its own price', () => {
+    for (const fx of c.gear.ammunition.quiver.effects) {
+        const rank = fx.min_rank || 'F';
+        const p = quiverProfile(c, { rank, quality: 'superior', effect: fx.id });
+        const name = quiverName(c, p);
+        assert.deepEqual(itemProfile(c, { name }), p, name);
+        const { s, line } = toldPurchase(name, 1, 1);
+        assert.deepEqual(line.profile, p);
+        assert.equal(line.price_gold, priceOf(c, p));
+        const o = Object.values(s.objects).find(o => o.holder?.entity === 'pc' && o.name === name);
+        assert.deepEqual(o.profile, p);
+        if (rank !== 'F') {
+            const refused = nativeAction(s, c, `#equip ${o.id}`, 2);
+            assert.equal(refused.state.last.outcome.resolutions[0].reason, 'rank');
+            s.entities.pc.sheet.level = c.rules.ranks.bands.find(b => b.rank === rank).min;
+        }
+        const equipped = nativeAction(s, c, `#equip ${o.id}`, 2);
+        assert.equal(equipped.state.entities.pc.sheet.equipment.quiver?.profile?.effects?.[0]?.id, fx.id, JSON.stringify(equipped.state.last));
+    }
+    assert.deepEqual(itemProfile(c, { name: 'superior F-Rank Quiver (Everfull)' }).effects, []);
+    assert.deepEqual(itemProfile(c, { name: 'fine C-Rank Quiver (Everfull)' }).effects, []);
+    assert.deepEqual(itemProfile(c, { name: 'superior F-Rank Quiver (not Deep Quiver)' }).effects, []);
+});
+
+test('G319-03: a full thrifty quiver keeps the successful shot even when the trailing refill moves zero arrows', () => {
+    let s = ranger(45);
+    s.entities.pc.sheet.equipment.quiver = wornPiece(quiverProfile(c, { rank: 'F', quality: 'exceptional', effect: 'quiver_thrift' }), { id: 'q', name: 'Thrift' });
+    boar(s, 'mon.a', 'LONG', 12);
+    s = shoot(s).state;
+    if (s.encounter.combatants.pc.current.ammo[PLAIN] < 40) s = playerTurn(s, c, 'I refill.', { intent: { kind: 'refill' }, c: true }).state;
+    const start = s.encounter.combatants.pc;
+    assert.equal(start.current.ammo[PLAIN], 40);
+    assert.ok(start.current.reserve[PLAIN] > 0);
+    const qty = heldAmmo(s, c, 'pc')[PLAIN];
+    const sta = start.current.sta;
+    const idFor = n => Array.from({ length: 100 }, (_, i) => 'enc.thrifttest' + i).find(id =>
+        kept(start, 1, `${id}|${s.encounter.round}|${s.encounter.log.length}|pc|keep`) === n);
+    for (const retain of [1, 0]) {
+        const t = structuredClone(s);
+        t.encounter.id = idFor(retain);
+        assert.ok(t.encounter.id);
+        assert.equal(phase(t, [REF, ATT]).reason, 'His quiver is full.');
+        const v = phase(t, [ATT, REF]);
+        assert.ok(v.ok, v.reason);
+        const r = playerTurn(t, c, 'I shoot and refill.', { intent: v.mapped.intent, c: true });
+        assert.equal(r.state.last.outcome.illegal, null);
+        const [attack, refill] = pcRecords(r.state).slice(-2);
+        assert.deepEqual([attack.kind, attack.ammo.used, attack.ammo.kept || 0, refill.kind, refill.refill.n],
+            ['attack', 1-retain, retain, 'refill', 1-retain]);
+        assert.equal(attack.cost.after, sta - attack.cost.amount);
+        assert.ok(attack.strikes.some(strike => strike.hp_after < strike.hp_before));
+        assert.equal(heldAmmo(r.state, c, 'pc')[PLAIN], qty - (1-retain));
+        assert.deepEqual(r.state.entities.pc.sheet.quiver.load, { [PLAIN]: 40 });
+        if (retain) assert.match(turnPanel(r.state, c), /Quiver still full: arrow kept/);
+    }
 });

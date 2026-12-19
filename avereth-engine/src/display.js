@@ -328,7 +328,7 @@ export function worldPanel(state, content, reply = {}) {
     const came = new Set(evs.filter((e) => e.t === 'scene.entered').map((e) => e.d?.id));
     if (!market.encounter && (arrived || opened.size || came.size)) {
         for (const offer of Object.values(market.offers || {}).filter(o => o.status === 'open' && !o.bid && !o.gate
-            && !offerAvailability(market, o) && (arrived || opened.has(o.id) || came.has(o.seller))).slice(-6)) {
+            && !offerAvailability(market, o, content) && (arrived || opened.has(o.id) || came.has(o.seller))).slice(-6)) {
             lines.push(...offerCard(market, content, offer, { seller: sellerHandle(market, content, offer.seller) }).map(sys));
         }
     }

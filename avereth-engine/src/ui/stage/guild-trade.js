@@ -251,7 +251,7 @@ export function mountTrade(root, api) {
     let stopCounter;
     function show() {
         const party = select.value;
-        const offers = party ? localOffers(s, party) : [];
+        const offers = party ? localOffers(s, party, content) : [];
         const open = offers.filter(o => choosableOffer(s, o));
         const latest = open.reduce((a, o) => (!a || (o.turn ?? 0) >= (a.turn ?? 0) ? o : a), null);
         const pay = api.focus === 'payments' && cards.length;

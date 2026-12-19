@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { foldChat, messageEvents } from '../../src/host.js';
+import { foldChat, messageEvents, rec } from '../../src/host.js';
+import { itemTraits } from '../../src/v4/items.js';
 import { validateActionSelection } from '../../src/action_input.js';
 import { shopChat, exampleChat, expectedCounterPrices } from '../v4/counter_fixture.js';
 import { loadProductContent } from '../helpers.js';
@@ -356,6 +357,51 @@ test('Stage Guild · trade remembers an open draft only under the same terms, no
         assert.equal(await page.locator('.g-primary').innerText(), 'Buy · 6 Gold');
         assert.deepEqual(await calls(), []);
     } finally { await closePages(browser); }
+});
+
+// CP317-04 (.317): selling a manual an open learning goal needs warns in the stage cart; his only source asks once more
+// for this cart, an equal copy he keeps does not (no lock: the sale stays his choice)
+test('Stage counter · the cart warns before selling the last learning source and asks once; an equal copy only warns', {skip}, async()=>{
+    const GUARD = {source:'manual',fn:'guard',tags:['Defense'],aspects:null};
+    const lesson = copy => {
+        const chat = shopChat(content,'magic merchant'), events = rec(chat.at(-1)).events;
+        const manual = (id,name) => ({id,name,kind:'document',stack:false,qty:1,unit:null,...itemTraits(content,{name,kind:'document',teaches:GUARD},0),
+            holder:{entity:'pc'},marks:[],for_quests:[],source:{turn:1,how:'loot'}});
+        const primer = manual('obj.primer','Primer of the Steady Guard');
+        events.push({t:'object.created',d:{object:primer}});
+        if (copy) events.push({t:'object.created',d:{object:manual('obj.notes','Guard Drill Notes')}});
+        events.push({t:'growth.opened',d:{goal:{id:'learn.1',n:1,status:'active',target:{fn:'guard',tags:[...primer.profile.tags],aspects:[]},
+            source:{kind:'material',object:'obj.primer',name:primer.name,basis:'material',key:'mat:obj.primer',turn:1,minute:0},
+            lp:20,need:content.rules.proficiency.learning_progress['1'],opened:{turn:1,minute:0},days:{},fights:[]}}});
+        return chat;
+    };
+    const browser = instance ??= await testBrowser();
+    try {
+        const {page,render,calls,errors}=await setup(browser);
+        page.setDefaultTimeout(5000);
+        const checkout = page.locator('.ct-foot .g-primary');
+        const sellPrimer = async copy => {
+            const chat = lesson(copy);
+            await render({...folded({chat},chat.length),motion:'full'},'trade');
+            await page.locator('.ct-nav button').nth(1).click();
+            await page.locator('.ct-card', {hasText:'Primer of the Steady Guard'}).locator('.ct-qty button:last-child').click();
+        };
+        await sellPrimer(false);
+        assert.match(await page.locator('.ct-tip').innerText(),/Needed for learning guard \(Defense\) · 20\/100 LP · his only source for it\./);
+        assert.match(await checkout.innerText(),/^Sell · \d+ Gold$/);
+        await checkout.click();
+        assert.deepEqual((await calls()).filter(([k])=>k==='submit'),[],'the first click asks');
+        assert.match(await checkout.innerText(),/^Confirm sale · \d+ Gold$/);
+        assert.match(await page.locator('.ct-tip').innerText(),/Sell it anyway\?/);
+        await checkout.click();
+        assert.equal((await calls()).filter(([k])=>k==='submit').length,1,'the second click sells');
+        await sellPrimer(true);
+        assert.match(await page.locator('.ct-tip').innerText(),/Needed for learning guard \(Defense\) · 20\/100 LP\./);
+        assert.doesNotMatch(await page.locator('.ct-tip').innerText(),/only source/);
+        await checkout.click();
+        assert.equal((await calls()).filter(([k])=>k==='submit').length,1,'an equal copy stays: one click sells');
+        assert.deepEqual(errors,[]);
+    } finally {await closePages(browser);}
 });
 
 test('Stage counter · fittings, filters, quantity, speech, stale stamp and real cart at desktop and split-window sizes', {skip}, async()=>{

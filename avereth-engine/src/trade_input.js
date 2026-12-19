@@ -71,8 +71,8 @@ export function remoteOffers(s) {
         && visibleToPc(s, o.seller) && ['another offer location', 'the seller is not here'].includes(offerLocationWhy(s, o)) && knownPlace(s, o.at));
 }
 
-export function localOffers(s, party) {
-    return Object.values(s.offers || {}).filter(o => o.status === 'open' && !o.gate && o.seller === party && visibleToPc(s, party) && !offerLocationWhy(s, o));
+export function localOffers(s, party, content = null) {
+    return Object.values(s.offers || {}).filter(o => o.status === 'open' && !o.gate && o.seller === party && visibleToPc(s, party) && !offerLocationWhy(s, o, content));
 }
 
 export function saleStock(s, content) {
@@ -84,7 +84,7 @@ export function saleStock(s, content) {
 
 export function counterOffers(s, content, party) {
     if (!tradePartners(s).includes(party)) return [];
-    const offers = localOffers(s, party);
+    const offers = localOffers(s, party, content);
     // Handel Stufe 1.6: eine Zeile mit offener Entscheidung fehlt am Tresen, der Rest des Händlers bleibt; ein Gebot ist
     // ein Ganzes und fehlt mit seiner gesperrten Zeile
     const unlocked = (o) => {
@@ -133,7 +133,7 @@ export function bookOf(s, content) {
             });
         }
     };
-    for (const o of openOffers(s).filter((x) => !offerAvailability(s, x))) add(o, 'stored');
+    for (const o of openOffers(s).filter((x) => !offerAvailability(s, x, content))) add(o, 'stored');
     for (const p of tradePartners(s)) for (const o of counterOffers(s, content, p)) add(o, 'counter');
     // User29 P11 (Stufe 3): eine bezahlte, noch nicht gegebene Behandlung ist eine eigene Zeile ihres Anbieters hier; ein trade
     // darauf gibt sie (redeemTreatment), ohne erneut zu zahlen – keine Wortsuche nach der Behandlung
@@ -203,7 +203,7 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = [], fo
     const who = described ? personLabel(s, content, party) : knownSeller(s, content, party);
     if (kind === 'trade.accept' && offer === null && Array.isArray(rows) && rows.some(r=>r?.offer))
         return basketDraft(s,content,party,rows,who);
-    const live = offer && localOffers(s, party).find(o => o.id === offer);
+    const live = offer && localOffers(s, party, content).find(o => o.id === offer);
     const quote = !live && ['trade.accept','trade.ask'].includes(kind) && typeof offer === 'string' && (offer.startsWith('offer.counter.') || offer.startsWith('offer.gear.'))
         ? counterOffers(s, content, party).find(o => o.id === offer) : null;
     const o = live || quote;
@@ -235,7 +235,7 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = [], fo
     // (offerRows): its specific reason first, then an offer without a line to choose (services and fees are agreed in the
     // chat), then the quantity he enters at the goods he wants. Only a chosen quantity of a line ever goes on below
     if (kind === 'trade.accept' && o && !positions.length) {
-        const why = offerAvailability(s, o);
+        const why = offerAvailability(s, o, content);
         if (why) return fail(why);
         const { lot, rows: open } = offerRows(s, o);
         if (!lot && !open.length) return fail('Discuss fees, work and conditional offers in chat. Write what you want to accept.');
@@ -243,7 +243,7 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = [], fo
         return fail(o.bid ? 'Enter the quantity you want to sell.' : 'Enter the quantity you want to buy.');
     }
     if (kind !== 'trade.accept' || !o || !positions.length) return fail('Select an item and quantity first.');
-    const why = offerAvailability(s, o) || tradeTermsWhy(o, positions.map(p => p.id));
+    const why = offerAvailability(s, o, content) || tradeTermsWhy(o, positions.map(p => p.id));
     if (why) return fail(why);
     const picked = o.bid ? bidSale(s, o, null, positions) : pricePositions(o, positions);
     if (picked.error) return fail(picked.error);

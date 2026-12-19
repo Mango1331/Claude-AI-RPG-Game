@@ -11,7 +11,7 @@ import { foldChat } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
 import { arrivalEvents } from '../../src/v4/arrival.js';
 import { staffCounter } from '../../src/v4/shop_staff.js';
-import { tradePartners, counterOffers, tradeDraft } from '../../src/trade_input.js';
+import { tradePartners, counterOffers, tradeDraft, localOffers } from '../../src/trade_input.js';
 import { shopClosed } from '../../src/v4/settlement.js';
 import { tradeOf, ankaufGold } from '../../src/v4/counter.js';
 import { offerAvailability } from '../../src/v4/trade.js';
@@ -57,6 +57,34 @@ test('CP316-02 · an older public trader (role only, no typed trade) closes with
         assert.equal(offerAvailability(s, { ...offer, stock: null }), open ? null : 'the shop is closed', `a captured line at ${minute}`);
         assert.equal(shopClosed(s, 'npc.passer', false, c), false, `a private person at ${minute}`);
     }
+});
+
+test('CP317-03 · a rare older trader known only by his words (no typed trade, no trade on the place) closes at night on every offer path', async () => {
+    const s = (await campaign(c, { seed: 2 })).state();
+    const arrive = (to) => arrivalEvents(s, c, { to }).forEach((e) => applyEvent(s, e));
+    arrive('loc.ashbridge');
+    const shop = 'loc.town.stadt_bild.at8.the-dry-scale';
+    arrive(shop);
+    s.clock.minute = 600;
+    staffCounter(s, c, (e) => applyEvent(s, e));
+    const [seller] = tradePartners(s);
+    const [quote] = counterOffers(s, c, seller);
+    // the save of an older version: the trader's trade is only in his words, the shop carries no trade of its own
+    delete s.entities[seller].trade;
+    s.places[shop].tags = (s.places[shop].tags || []).filter((t) => !String(t).startsWith('trade:'));
+    Object.values(s.facts).find((f) => f.s === seller && f.p === 'occupation').o = 'merchant buying hides and fangs';
+    assert.equal(tradeOf(s, seller, c), 'loot', 'the counter reads his trade from his words and the content');
+    const offer = { ...structuredClone(quote), id: 'offer.test.dry_scale', stock: null };
+    applyEvent(s, { t: 'offer.created', d: { offer } });
+    const draft = () => tradeDraft(s, c, { kind: 'trade.accept', party: seller, offer: offer.id, rows: [{ id: offer.lines[0].id, units: 1 }] });
+    s.clock.minute = 120;
+    assert.equal(offerAvailability(s, offer, c), 'the shop is closed', 'until .317: open (the stored offer path had no content)');
+    assert.deepEqual(localOffers(s, seller, c), []);
+    assert.equal(draft().ok, false);
+    assert.deepEqual(counterOffers(s, c, seller), []);
+    s.clock.minute = 600;
+    assert.equal(offerAvailability(s, offer, c), null, 'by day open');
+    assert.deepEqual(localOffers(s, seller, c).map((o) => o.id), [offer.id]);
 });
 
 // ------------------------------------------------------------------------------------------------ MV-16 supplies

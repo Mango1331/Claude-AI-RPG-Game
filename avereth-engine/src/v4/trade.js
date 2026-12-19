@@ -223,22 +223,24 @@ export function tradeTermsWhy(offer, lineIds = null) {
     return open ? `${open.what}: ${termsText(open.terms, open.condition)}` : null;
 }
 
-export function offerAvailability(s, o) {
+// CP317-03 (.317): content, where the caller has it, lets the shop hours read an older trader's trade as the counter does
+// (tradeOf with the place's trades); without it the known role alone decides, as before
+export function offerAvailability(s, o, content = null) {
     if (!o || o.status !== 'open') return 'no open offer';
     // Build .142: a bid, or an offer none of whose lines binds, is information, not a deal that can be closed
     if (o.bid && (o.terms ?? 'firm') !== 'firm') return 'the bid does not bind';
     if (!o.bid && (o.lines || []).length && o.lines.every((l) => (l.terms ?? 'firm') !== 'firm')) return 'no binding price';
-    return offerLocationWhy(s, o);
+    return offerLocationWhy(s, o, content);
 }
 
 /** Conditional offers may be seen only at the same counter as a firm offer. */
-export function offerLocationWhy(s, o) {
+export function offerLocationWhy(s, o, content = null) {
     if (o.gate) return s.scene.at === o.gate ? null : 'not at the gate';
     if (o.canon && !hallOf(s, s.scene.at)) return 'not at a Guild hall';
     if (o.stock === 'manuals' && hallOf(s, o.at) !== hallOf(s, s.scene.at)) return 'another Guild hall';
     if (!o.canon && o.at && o.at !== s.scene.at) return 'another offer location';
     if ((!o.canon || o.stock === 'manuals') && !s.scene.present.includes(o.seller)) return 'the seller is not here';
-    if (!o.canon && shopClosed(s, o.seller, o.stock === 'counter')) return 'the shop is closed';
+    if (!o.canon && shopClosed(s, o.seller, o.stock === 'counter', content)) return 'the shop is closed';
     return null;
 }
 
@@ -730,7 +732,7 @@ export function tradeContradictions(s, { before, deltas, positions, idOf = (x) =
 
 export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = null, consent = null, treatNow = true }) {
     const live = s.offers[offer.id];
-    const unavailable = offerAvailability(s, live);
+    const unavailable = offerAvailability(s, live, content);
     if (unavailable) return { error: unavailable };
     const selection = pricePositions(live, picks.map(p => ({ id: p.line.id, units: p.units })));
     if (selection.error || selection.gold !== gold || selection.picks.some((p,i) => p.gold !== picks[i].gold))

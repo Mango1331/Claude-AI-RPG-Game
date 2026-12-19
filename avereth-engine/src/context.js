@@ -999,15 +999,15 @@ const tradeFocus = (opts) => opts.outcome?.auth?.trade || [];
 const ENGINE_SRC = new Set(['engine', 'table']);
 const inFocus = (focus, id) => !focus.length || !id || focus.includes(id);
 /** Handel Stufe 1.3: the open positions here (of the merchants in focus) are all engine lines, and he has no open trade decision here. */
-function engineOnlyHere(state, focus, counter = []) {
-    const offers = [...Object.values(state.offers || {}).filter((o) => o.status === 'open' && !o.gate && !o.canon && !offerLocationWhy(state, o) && inFocus(focus, o.seller)), ...counter];
+function engineOnlyHere(state, focus, counter = [], content = null) {
+    const offers = [...Object.values(state.offers || {}).filter((o) => o.status === 'open' && !o.gate && !o.canon && !offerLocationWhy(state, o, content) && inFocus(focus, o.seller)), ...counter];
     return offers.length > 0 && offers.every((o) => o.stock === 'counter' || (o.lines || []).every((l) => ENGINE_SRC.has(l.src)))
         && !(state.decisions || []).some((d) => ['purchase', 'sale'].includes(d.kind) && (!d.at || d.at === state.scene.at));
 }
 
 // GPT-HU-02: any engine line of the merchants in focus (shown as fixed in TRADE HERE NOW)
-function engineAnyHere(state, focus, counter = []) {
-    return [...Object.values(state.offers || {}).filter((o) => o.status === 'open' && !o.gate && !o.canon && !offerLocationWhy(state, o) && inFocus(focus, o.seller)), ...counter]
+function engineAnyHere(state, focus, counter = [], content = null) {
+    return [...Object.values(state.offers || {}).filter((o) => o.status === 'open' && !o.gate && !o.canon && !offerLocationWhy(state, o, content) && inFocus(focus, o.seller)), ...counter]
         .some((o) => o.stock === 'counter' || (o.lines || []).some((l) => ENGINE_SRC.has(l.src)));
 }
 
@@ -1022,7 +1022,7 @@ function tradeHere(state, content, focus = [], counter = []) {
     const his = (l) => !l.object || state.objects?.[l.object]?.holder?.entity === 'pc';
     const goods = [], services = [], bids = [], decisions = [];
     for (const o of [...Object.values(state.offers || {}), ...counter]) {
-        if (o.status !== 'open' || o.gate || offerLocationWhy(state, o) || (!counter.includes(o) && !inFocus(focus, o.seller))) continue;
+        if (o.status !== 'open' || o.gate || offerLocationWhy(state, o, content) || (!counter.includes(o) && !inFocus(focus, o.seller))) continue;
         if (o.bid) {
             const lines = (o.lines || []).filter(his);
             if (!lines.length) continue; // a bid for things he no longer holds is no bid here
@@ -1267,9 +1267,9 @@ export function buildContext(state, content, opts = {}) {
         || (state.decisions || []).some((d) => (d.kind === 'purchase' || d.kind === 'sale') && (!d.at || d.at === state.scene.at));
     // Handel Stufe 1.3 (Fachplan Handel 11 §7.2, HF2-A): where only engine lines are open here (of the merchants in focus)
     // and he has no open trade decision, the narrator names their fixed prices; the total rule stays for captured lines
-    if ((trading || counterBook.length) && !npcFight && state.mode !== 'creation' && engineOnlyHere(state, tradeFocus(opts), counterBook)) add('price_contract', ENGINE_PRICES, 0, true);
+    if ((trading || counterBook.length) && !npcFight && state.mode !== 'creation' && engineOnlyHere(state, tradeFocus(opts), counterBook, content)) add('price_contract', ENGINE_PRICES, 0, true);
     else if (trading && !npcFight && state.mode !== 'creation') add('price_contract', 'PRICES — a price binds only as ONE total in coin for exactly the goods or service named ("fifty-six gold for these fourteen plates", "twenty gold for the room tonight"). A price per piece, several part prices or a usual rate are talk until the trader states that total. Whoever agrees to a price says the total again, also when Alaric proposed it ("Sixty gold it is, for all fourteen plates."); a bare "Done." binds nothing. An appraisal, approval or later delivery keeps a price open until a new total is stated.'
-        + (engineAnyHere(state, tradeFocus(opts), counterBook) ? ENGINE_FIXED : ''), 0, true);
+        + (engineAnyHere(state, tradeFocus(opts), counterBook, content) ? ENGINE_FIXED : ''), 0, true);
 
     // .185 (Z1.2; natural batch 13.11.2026, Rogue T40–T43: the innkeeper asked four times for the room paid in T39):
     // what the engine booked here that stays paid

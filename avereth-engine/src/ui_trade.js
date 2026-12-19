@@ -146,7 +146,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
     // himself stays while it is still in the list (keep)
     function drawSources(keep = false) {
         const prev = source.value;
-        const all = localOffers(s,party.value);
+        const all = localOffers(s,party.value,content);
         const open = all.filter(o => choosableOffer(s,o)), info = all.filter(o => !choosableOffer(s,o));
         offers = [...open, ...info];
         source.replaceChildren();
@@ -190,7 +190,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         trade.hidden = !partners.length;
         if (trade.hidden) trade.open = false;
         // User29 P08: the title counts what can be chosen now; offers with nothing to choose are "Auskünfte"
-        const here = Object.values(s.offers || {}).filter(o=>partners.includes(o.seller) && o.status==='open' && !o.gate && !offerLocationWhy(s,o));
+        const here = Object.values(s.offers || {}).filter(o=>partners.includes(o.seller) && o.status==='open' && !o.gate && !offerLocationWhy(s,o,content));
         const count = here.filter(o => choosableOffer(s,o)).length, info = here.length - count;
         title.textContent = 'Trade' + (count ? ' · ' + count + (count === 1 ? ' Offer' : ' Offers') : '') + (info ? (count ? ' + ' : ' · ') + info + (info === 1 ? ' Information' : ' Details') : '');
         if (trade.open && stamp !== revision()) draw();

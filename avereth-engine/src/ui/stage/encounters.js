@@ -41,7 +41,7 @@ export function localActions(host,api,people){
     if(travel.options.length)button({label:'All routes',glyph:'atlas',title:'Show all travel options on the map',
         run:()=>api.open('atlas',{target:'routes',quiet:quiet.input.checked})},tray).dataset.route='all';
     const cards=paymentsModel(s,content);
-    const seller=people.find(p=>p.actions.trade && localOffers(s,p.id).some(o=>choosableOffer(s,o)));
+    const seller=people.find(p=>p.actions.trade && localOffers(s,p.id,content).some(o=>choosableOffer(s,o)));
     if(cards.length || seller){
         const payment=!!cards.length;
         button({label:payment?'Payment pending':('Offer · '+seller.label),glyph:'trade',

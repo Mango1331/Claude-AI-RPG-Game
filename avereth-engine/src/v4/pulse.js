@@ -200,9 +200,10 @@ export function pulseBegin(s, content, ordered, envx) {
         else P.reason = 'dungeon';
     }
     // .168 (review of .167, P2): the static exclusions of every frame, inside a Living Dungeon too
-    // GV-04: a learning step keeps a learning message quiet as before, never a real journey or pause in the same
-    // message (a leg out on the road or a rest is exposed as it would be without the lesson)
-    const exposed = ordered.some((c) => ['go', 'journey.continue'].includes(c.type) || (c.type === 'activity' && PAUSES.has(c.kind)));
+    // GV-04: a learning step keeps a learning message quiet as before, never a real journey, pause or other world
+    // activity in the same message (a leg out on the road, a rest, a search or gathering is exposed as it would be
+    // without the lesson; CP317-01: also beside a lesson the handler refuses)
+    const exposed = ordered.some((c) => ['go', 'journey.continue'].includes(c.type) || (c.type === 'activity' && !LEARNING.has(c.kind)));
     if (!P.reason && !exposed && ordered.some((c) => c.type === 'activity' && LEARNING.has(c.kind))) P.reason = 'learning';
     // MV-07 (E3/G4): his answer to an offered development alone (a Skill, a Passive, the class) is no time in the world;
     // with any world step in the same message PULSE stays as it is

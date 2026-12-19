@@ -94,8 +94,8 @@ export function shopKind(s, party, content) {
 
 // Handel Stufe 1.6 (Fachplan Handel 11 §7.2): eine offene Kauf- oder Verkaufsentscheidung sperrt nicht mehr den ganzen
 // Tresen, nur die Zeile, auf die sie sich bezieht (lineLocked)
-function available(s, party, projected = true) {
-    return s.mode === 'story' && !shopClosed(s, party, projected) && (!s.entities[party]?.at || s.entities[party].at === s.scene.at)
+function available(s, party, projected = true, content = null) {
+    return s.mode === 'story' && !shopClosed(s, party, projected, content) && (!s.entities[party]?.at || s.entities[party].at === s.scene.at)
         && !s.party?.members?.[party] && !s.scene.threats?.includes(party)
         && !['unaware','suspicious'].includes(s.scene.awareness?.[party]);
 }
@@ -208,7 +208,7 @@ function venueOf(s, place, party, content) {
 
 export function counterQuotes(s, content, party, offers, stock) {
     const kind = tradeOf(s, party, content), at = s.scene.at, place = s.places[at];
-    if (!available(s, party)) return [];
+    if (!available(s, party, true, content)) return [];
     const key = 'offer.counter.' + hash32(JSON.stringify([at, party])) + '.';
     const common = { seller: party, at, status: 'open', canon: false, stock: 'counter' };
     const quotes = [];

@@ -1182,17 +1182,24 @@ export function clearDone(s, q) {
  */
 const GENERAL_GATHER = new Set(['gather', 'gathers', 'gathering', 'collect', 'collects', 'harvest', 'harvests', 'pick', 'picks', 'take', 'takes',
     'resource', 'resources', 'material', 'materials', 'anything', 'something', 'whatever', 'useful', 'valuable', 'here', 'there', 'around',
-    'this', 'that', 'what', 'from', 'with', 'some', 'find', 'finds', 'could', 'look', 'looks', 'room', 'chamber', 'floor', 'walls', 'level']);
+    'this', 'that', 'what', 'from', 'with', 'some', 'find', 'finds', 'could', 'look', 'looks', 'room', 'chamber', 'floor', 'walls', 'level',
+    'everything', 'stuff', 'things']);
+// CP317-02 (.317): short words that still name a thing to gather ("pick up ore" is no crystal); every other word of
+// three letters or less names nothing (he, his, the, up)
+const SHORT_THINGS = new Set(['ore', 'sap', 'gem', 'oil', 'fur', 'egg', 'ash', 'tar', 'wax', 'tin', 'ink', 'hay', 'log', 'dew', 'ice', 'mud', 'gum', 'rag']);
+const thingWord = (w) => w.length > 3 ? !GENERAL_GATHER.has(w) : SHORT_THINGS.has(w);
 export function gatherEvents(s, root, what = '') {
     const x = livingOf(s, root);
     if (!x || !insideOf(s, root)) return null;
     const floor = floorAt(s, s.scene.at);
     const nodes = (x.resources_spec || []).filter((r) => r.floor === floor);
-    const want = normText(what);
+    const words = normText(what).split(/[^a-z]+/).filter(Boolean);
     // GV-05: the vein he names, or the one vein of this floor when he names none (only general words); another thing he
-    // names (moss, herbs) is the world's gathering, never this vein
-    const named = nodes.find((r) => want && normText(`${r.name} ${r.item}`).split(' ').some((w) => w.length > 3 && want.includes(w)));
-    const general = !want.split(/[^a-z]+/).some((w) => w.length > 3 && !GENERAL_GATHER.has(w));
+    // names (moss, herbs) is the world's gathering, never this vein. CP317-02: whole words (a plural too), short ones
+    // included: "ore" or "sap" names another thing, never this crystal vein
+    const says = (w) => words.includes(w) || words.includes(`${w}s`) || words.includes(`${w}es`);
+    const named = nodes.find((r) => normText(`${r.name} ${r.item}`).split(/[^a-z]+/).some((w) => thingWord(w) && says(w)));
+    const general = !words.some(thingWord);
     const node = named || (general && nodes.length === 1 ? nodes[0] : null);
     if (!node) return null;
     const left = x.run.resources?.[node.id] ?? 0;

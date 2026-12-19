@@ -342,7 +342,7 @@ function directoryOf(state, { places, present, quests, objects, scan, caps = DIR
  */
 export function gearMarketDue(state, content, { input = '', outcome = null } = {}) {
     if (state.encounter) return false;
-    if (openOffers(state).some((o) => !offerAvailability(state, o) && !o.canon && !o.gate)) return true;
+    if (openOffers(state).some((o) => !offerAvailability(state, o, content) && !o.canon && !o.gate)) return true;
     if ((state.decisions || []).some((d) => ['purchase', 'sale'].includes(d.kind) && (!d.at || d.at === state.scene.at))) return true;
     return gearTradeTurn(state, content, { input, outcome: outcome || { c: true } });
 }
@@ -547,7 +547,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
             seen.push({ id: q.id, title: q.title, info: `Guild contract · ${q.rank} · no longer on the board (posted on day ${q.source?.listed?.day}; the Guild renews its board every day)` });
         }
     }
-    const offers = openOffers(state).filter((o) => !offerAvailability(state, o))
+    const offers = openOffers(state).filter((o) => !offerAvailability(state, o, content))
         .map((o) => (o.bid
             // 4.3.0-c.6.6.5: a buyer's bid for his things (he would be paid), by the ids of his things
             // .282 K6 (GPT-281-E8-02): a line for a thing he no longer holds is marked gone; its lot is no package any more

@@ -124,6 +124,21 @@ test('GV-04 · a lesson keeps a learning message quiet, never a journey or a res
     assert.equal(reason([{...train,seq:1},{...go,seq:2}]),null);
     assert.equal(reason([{...train,seq:1},rest]),null);
     assert.equal(reason([{seq:1,type:'activity',kind:'study',minutes:30},{seq:2,type:'say',text:'Thank you.'}]),'learning');
+    for(const kind of ['search','gather','work','craft','errand'])assert.equal(reason([{seq:1,type:'activity',kind,minutes:30},train]),null,kind);
+});
+
+test('CP317-01 · a search beside a lesson (even a refused one) rolls its window as without it; a lesson alone stays quiet',async()=>{
+    const s=await wild();
+    s.scene.at='vale-09a';
+    const search={seq:1,type:'activity',kind:'search',what:'landmarks',minutes:30,quote:'I search for landmarks'};
+    const study={seq:2,type:'activity',kind:'study',learn:'guard',minutes:30,quote:'and study the guard'};
+    const turn=cmds=>playerTurnV4(structuredClone(s),c,cmds.map(x=>x.quote).join(' '),{c:true,commands:cmds});
+    const rolled=t=>t.events.filter(e=>e.t==='pulse.rolled').map(e=>[e.d.exposure,e.d.roll]);
+    const alone=turn([search]),mixed=turn([search,study]),lesson=turn([{...study,seq:1}]);
+    assert.equal(rolled(alone).length,1);
+    assert.deepEqual(mixed.outcome.resolutions.map(r=>r.status),['authorized','refused'],'the search stands, the lesson without a source is refused');
+    assert.deepEqual(rolled(mixed),rolled(alone),'until .317: no roll at all (reason learning)');
+    assert.deepEqual(rolled(lesson),[]);
 });
 
 test('GV-05 · free gathering takes the vein it names, or the one vein for general words; never another named thing',()=>{
@@ -141,6 +156,9 @@ test('GV-05 · free gathering takes the vein it names, or the one vein for gener
     const two=[node,{...node,id:'moss',name:'glowmoss bed',item:'Glowmoss'}];
     assert.equal(gatherEvents(make(two),root,'I gather what I can here'),null,'two veins: he names one');
     assert.equal(gatherEvents(make(two),root,'glowmoss').item,'Glowmoss');
+    // CP317-02: a short word names a thing too; nothing of the vein is booked for it
+    for(const words of ['pick up ore','collect sap','collect gems','I take some ore from the walls'])assert.equal(gatherEvents(make(),root,words),null,words);
+    for(const words of ['crystal shards','the vein','I gather everything I can','collect what I can','He gathers what he can find here'])assert.equal(gatherEvents(make(),root,words)?.item,'Glimmer Crystal Shard',words);
 });
 
 test('GV-12 · a pause too short for one whole point says so; full resources still say full',async()=>{

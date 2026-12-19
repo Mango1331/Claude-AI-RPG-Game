@@ -119,9 +119,15 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
     if (!all.some(r => !r.offer.bid)) buy.textContent = 'Ask about stock';
     nav.append(buy,sell,talk);
     const reset = button('Clear',() => { cart.clear(); invalid.clear(); review=false; draw(); });
+    // CP317-04 (.317): a sale in the cart of a manual an open learning goal needs says so; selling his only source for it
+    // asks once more for this very cart (no lock: the sale stays his choice)
+    let armed = null;
+    const needs = () => sale ? [...cart.keys()].map(r => r.line.object ? learningNeed(s, content, r.line.object) : null).filter(Boolean) : [];
+    const cartKey = () => JSON.stringify(order(s)?.selection || null);
     const send = button('', e => {
         if (locked || invalid.size || e.detail > 1 || api.blocked) return;
         if (stamp !== trade.revision()) return api.notify('Scene changed. Reopen trade.');
+        if (needs().some(n => n.last) && armed !== cartKey()) { armed = cartKey(); return update(); }
         const result = order(trade.live());
         if (!result?.ok || !result.routine || JSON.stringify(result.selection) !== JSON.stringify(order(s)?.selection))
             return api.notify('Stock or price changed. Select again.');
@@ -160,6 +166,8 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
         money.textContent = gold + ' Gold  →  ' + after + ' Gold';
         money.classList.toggle('ct-down',after < 0);
         tip.textContent = after < 0 ? 'Short by ' + (-after) + ' Gold.' : draft?.reason || '';
+        const need = needs(), last = need.some(n => n.last), confirm = last && armed === cartKey();
+        if (need.length) tip.textContent = [tip.textContent, ...need.map(n => '⚠ ' + n.text.charAt(0).toUpperCase() + n.text.slice(1) + '.'), confirm ? 'Sell it anyway?' : ''].filter(Boolean).join(' ');
         send.disabled = !!api.blocked || !draft?.ok || !draft.routine || locked;
         reset.disabled = !count;
         if(invalid.size){
@@ -168,7 +176,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             tip.textContent = r.line.what + ' · ' + (r.step > 1 ? 'Lots of ' + r.step : 'Full quantity') + (unlimited(r) ? ' to select.' : ' between 0 and ' + r.max + ' to select.') + (need ? ' ⚠ ' + need.text.charAt(0).toUpperCase() + need.text.slice(1) + '.' : '');
             send.disabled=true;
         }
-        send.textContent = (sale ? 'Sell' : 'Buy') + (total ? ' · ' + total + ' Gold' : '');
+        send.textContent = (sale ? (confirm ? 'Confirm sale' : 'Sell') : 'Buy') + (total ? ' · ' + total + ' Gold' : '');
     }
     function inspect(r, wear = false) {
         chosen = r;

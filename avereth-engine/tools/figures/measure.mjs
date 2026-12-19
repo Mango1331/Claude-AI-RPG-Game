@@ -27,7 +27,7 @@ try{
     for(const [key,root] of [['baseline',base],['candidate',product]]){
         const {lab}=await import(pathToFileURL(join(root,'tools/living_stage/lab.mjs')));
         const server=await lab(),p=await browser.newPage({viewport:{width:1280,height:800}});
-        p.on('pageerror',e=>errors.push(e.message));
+        p.on('pageerror',e=>errors.push(e.stack||e.message));
         const cd=await p.context().newCDPSession(p);
         await cd.send('Performance.enable');
         const metrics=async()=>Object.fromEntries((await cd.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
@@ -46,7 +46,7 @@ try{
                 const gl=document.createElement('canvas').getContext('webgl'),ext=gl?.getExtension('WEBGL_debug_renderer_info');
                 return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unavailable';
             });
-            await p.evaluate(async()=>{
+            const frameProbe=()=>{
                 const sample=async(ms)=>{
                     const stamps=[],start=performance.now();
                     do{stamps.push(await new Promise(r=>requestAnimationFrame(r)));}while(stamps.at(-1)-start<ms);
@@ -57,14 +57,23 @@ try{
                         frames:values.length,ms:duration};
                 };
                 window.framesFor=sample;
+            };
+            await p.evaluate(frameProbe);
+            await p.evaluate(()=>{
                 window.startAt=performance.now();probe.play(20000);
             });
             await p.waitForSelector('.avv-journey');
             data.journey=await p.evaluate(async()=>({party:document.querySelectorAll('.avv-friend').length,
                 observedMs:performance.now()-startAt,...await framesFor(2500),stable:probe.unchanged()}));
             assert.ok(data.journey.stable);
+            // Leave all host elements intact until the page is unloaded.
+            // Run the arena in a fresh document without the live stage observers.
+            await p.evaluate(()=>probe.stop());
+            await p.route(server.url+'/bench',r=>r.fulfill({contentType:'text/html',body:
+                '<!doctype html><link rel="stylesheet" href="/src/ui/stage/combat.css"><body style="margin:0">'}));
+            await p.goto(server.url+'/bench');
+            await p.evaluate(frameProbe);
             await p.evaluate(async()=>{
-                probe.stop();
                 const {createScene}=await import('/src/ui/stage/combat-scene.js');
                 const {battleScore}=await import('/src/ui/stage/combat-timeline.js');
                 const host=document.createElement('div');

@@ -1,5 +1,7 @@
 # Avereth – aktuelle Testbasis
 
+**User37 · persönlicher Test .315 bis M268** · [GPT-Review](user-20261218-221805-315/REVIEW.md) · [U37-Korrekturen auf .316 und technische Abnahme](user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md) · [Erstexport](user-20261218-221805-315/MANIFEST.json) · [Fortsetzung](user-20261218-221805-315/continuation-01/MANIFEST.json)
+
 **Phase II-B · [UI-orientierter Naturtest .298](openrouter-20261216-ui-naturtest/ABSCHLUSSBERICHT.md)** · 146 bestätigte Eingaben, [Originale und Replaygrenzen](openrouter-20261216-ui-naturtest/README.md), [Testabdeckung](openrouter-20261216-ui-naturtest/TESTABDECKUNG.md). Keine neue Sollreferenz.
 
 **Naturtest .307-Korrekturkandidat `ac125e47` (18.12.2026).** [Abschlussbericht](openrouter-20261218-naturtest-307k/ABSCHLUSSBERICHT.md) · [Befunde](openrouter-20261218-naturtest-307k/BEFUNDE.md) · [Originale](openrouter-20261218-naturtest-307k/README.md). G1/G2/G4 bestätigt, 186 Eingaben, 0,18 USD. [GPT-Gegenreview](openrouter-20261218-naturtest-307k/GPT_GEGENREVIEW.md). Mit N1/N2 integriert in [A0 .311](../recherche/AVERETH_TESTARCHITEKTUR_2/06_INTEGRATION_311.md).

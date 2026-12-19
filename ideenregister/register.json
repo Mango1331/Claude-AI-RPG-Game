@@ -1,6 +1,6 @@
 {
  "meta": {
-  "stand": "2026-12-18",
+  "stand": "2026-12-19",
   "produkt": "cd5a9536642524b8cb8e47140aae1e6258445928",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
@@ -6184,12 +6184,12 @@
     "durch": "Nutzer",
     "hinweis": "designbeschlossen, .208"
    },
-   "besitzstand": ".208 Engine, .209 kompakte Auswahl. P03 (.290) – Gemeinsame Schritt- und Reichweitenprüfung in Vorschau und Ausführung, inklusive Skill-Zusatzweg und Reihenfolge. Ab .315 konkurrieren Guard und Trank mit dem Schritt um die Nebenaktion.",
+   "besitzstand": ".208 Engine, .209 kompakte Auswahl. P03 (.290) – Gemeinsame Schritt- und Reichweitenprüfung in Vorschau und Ausführung, inklusive Skill-Zusatzweg und Reihenfolge. Ab .315 konkurrieren Guard und Trank mit dem Schritt um die Nebenaktion. .316 · Eine mitgeführte Waffe ziehen kostet eine Nebenaktion. Bewusstes Abwarten gibt den Zug ab.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
-   "spielerwunsch": "",
+   "spielerwunsch": "U37 · Im Kampf zwischen Bogen und Dolch wechseln, bewusst warten können.",
    "forschung": "–",
    "codebelege": [],
    "siehe": [
@@ -6245,6 +6245,10 @@
     [
      "P03 Umsetzung und Abnahme .290",
      "recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md"
+    ],
+    [
+     "U37-18/24 · Gegenreview und Korrekturen",
+     "testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md"
     ]
    ],
    "quellen_d": "K1, .192-D, U06/U11",
@@ -6691,12 +6695,12 @@
     "durch": "Nutzer (User21-Fortsetzung R2-05, 30.11.2026)",
     "hinweis": "First Strike für beide Seiten abgeschafft (ENT-116); umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); .279 K3 reach umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend); S1–S4 für den Korrekturpatch entschieden (ENT-369–372).; S1/S2 mit GPT-282-01/02 in .282 umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend); S3/S4 erhalten"
    },
-   "besitzstand": ".208: Haupt-/Nebenaktion, echter Hinterhalt getrennt. .277 (R2-05): kein First Strike mehr; offene Angriffe in regulärer Initiative mit den Bändern des eigenen Zuges, erklärte Phase übertragen, unmögliche Eröffnung bucht nichts, Hinterhalt unverändert; auch zugesagte NPC-Angriffe warten auf ihren Zug. .279 (K3, User22 R5): Zielwahl nach tatsächlicher Reichweite (reach): ein unerreichbarer letzter Angreifer weicht einem in diesem Zug erreichbaren Gegner (Legalität des Produkts als Trockenlauf); Vergeltung in Reichweite, erklärte Ziele, Schutz, instinktive Ausnahme unverändert. .282 (K9 a737bef2, Gegenreview f8044bb9; Produkt c31c7847): Sprint als Ganzzug aus zwei legalen Bandschritten für Alaric (Befehl, HUD), Begleiter und Gegner auf Gruppenlinie und im relativen Solokampf, ohne Teilbuchung, Flucht oder Angriff; ein Gegner, den ein Schritt nicht in Reichweite bringt, sprintet heran; taktische Akteure (Charakterbogen, humanoider Körperbau, sapient – Goblin Chief) dürfen einen gefährlicheren Fernangreifer verfolgen, nie Pflicht; Tiere nehmen den Erreichbaren; Schutzbefehle und erklärte Ziele gehen vor; Sprint auf Fliehende ist die Verfolgung mit Wurf. Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278`: N10-02 `fe8ee839` Initiative = floor(AGI + PER × 0,5) für Kämpfer mit Kernwerten, Monster mit direkter Initiative unverändert (ENT-444).",
+   "besitzstand": ".208: Haupt-/Nebenaktion, echter Hinterhalt getrennt. .277 (R2-05): kein First Strike mehr; offene Angriffe in regulärer Initiative mit den Bändern des eigenen Zuges, erklärte Phase übertragen, unmögliche Eröffnung bucht nichts, Hinterhalt unverändert; auch zugesagte NPC-Angriffe warten auf ihren Zug. .279 (K3, User22 R5): Zielwahl nach tatsächlicher Reichweite (reach): ein unerreichbarer letzter Angreifer weicht einem in diesem Zug erreichbaren Gegner (Legalität des Produkts als Trockenlauf); Vergeltung in Reichweite, erklärte Ziele, Schutz, instinktive Ausnahme unverändert. .282 (K9 a737bef2, Gegenreview f8044bb9; Produkt c31c7847): Sprint als Ganzzug aus zwei legalen Bandschritten für Alaric (Befehl, HUD), Begleiter und Gegner auf Gruppenlinie und im relativen Solokampf, ohne Teilbuchung, Flucht oder Angriff; ein Gegner, den ein Schritt nicht in Reichweite bringt, sprintet heran; taktische Akteure (Charakterbogen, humanoider Körperbau, sapient – Goblin Chief) dürfen einen gefährlicheren Fernangreifer verfolgen, nie Pflicht; Tiere nehmen den Erreichbaren; Schutzbefehle und erklärte Ziele gehen vor; Sprint auf Fliehende ist die Verfolgung mit Wurf. Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278`: N10-02 `fe8ee839` Initiative = floor(AGI + PER × 0,5) für Kämpfer mit Kernwerten, Monster mit direkter Initiative unverändert (ENT-444). .316 · Wache aggressive Gegner können eine offene Annäherung schon in Initiative beantworten. Bewegung und Reaktion beziehen zusammenstehende Gruppen ein.",
    "rest": "",
    "bedingung": "Spielgefühl/Balance ohne First Strike in User22 beobachten (langsamer F-Rang gegen viele schnellere Gegner); Forschung E",
    "leitplanke": "keine Gegner-KI-Simulation",
    "einwaende": [],
-   "spielerwunsch": "User02, User04, User18",
+   "spielerwunsch": "User02, User04, User18 U37 · Das ganze Rudel soll nachvollziehbar reagieren.",
    "forschung": "G/E",
    "codebelege": [],
    "siehe": [
@@ -6796,6 +6800,10 @@
     [
      "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
      "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
+    ],
+    [
+     "U37-03–06/25 · Gegenreview und Korrekturen",
+     "testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md"
     ]
    ],
    "quellen_d": "U02 Z7, U04 Z3, U18_04 Z5",
@@ -7944,12 +7952,12 @@
     "durch": "Nutzer",
     "hinweis": "F-fine-Schild .198; E-Waffenwerte .263"
    },
-   "besitzstand": "f_shield_fine_def 5 (.198); e_weapon_values 20/25/31 (.263)",
+   "besitzstand": "f_shield_fine_def 5 (.198); e_weapon_values 20/25/31 (.263) .316 · Leichte, mittlere und schwere Rüstung mit abgestuften Kampfsprintkosten im F/E-Test.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
-   "spielerwunsch": "",
+   "spielerwunsch": "U37 · Den Schutz gegen die tatsächlichen Nachteile abwägen.",
    "forschung": "–",
    "codebelege": [
     "content/gear.json:672–680",
@@ -8000,6 +8008,10 @@
     [
      "Nutzerentscheidungen S1–S15 (GR1)",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
+    ],
+    [
+     "U37-17 · Gegenreview und Korrekturen",
+     "testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md"
     ]
    ],
    "quellen_d": "Analyse .195, Bossloot-Gegenreview Z. 71",
@@ -8015,12 +8027,12 @@
     "durch": "Nutzer",
     "hinweis": "Patch 9, .263"
    },
-   "besitzstand": "Patch 9A–9D, .263 Rank-Evolution",
+   "besitzstand": "Patch 9A–9D, .263 Rank-Evolution .316 · Echte Kampfanwendung, Attributinvestition und ausgerüstete Waffe tragen die Entwicklungshinweise. Quick Slash kann Beweglichkeit stützen. Der Rogue kann seinen STR-Waffenschlag verwenden.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
-   "spielerwunsch": "",
+   "spielerwunsch": "U37 · Flexible Mischwege aus Warrior und Rogue nachvollziehbar verfolgen.",
    "forschung": "–",
    "codebelege": [],
    "siehe": [
@@ -8126,6 +8138,10 @@
     [
      "Klassenforschung .311 · Lernwege und Signaturen (Studie)",
      "recherche/AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/03_ENTWICKLUNG.md"
+    ],
+    [
+     "U37-13/14/16 · Gegenreview und Korrekturen",
+     "testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md"
     ]
    ],
    "quellen_d": "K14, K15, S-B",
@@ -8974,12 +8990,12 @@
     "durch": "Nutzer (Forschung D, 30.11.2026)",
     "hinweis": "Stand .297 gemäß ENT-494. Frühere Entscheidung. N1/N2/N4/N13: Zielbausteine und neue Familien gestaffelt; kein Implementierungsauftrag"
    },
-   "besitzstand": ".297 auf A0 mit zehn weiteren F/E-Familien, Weltfähigkeiten W1–W5 und gemeinsamer Abrechnung (ENT-494). Vorgeschichte ab .281 (Fachplan D Stufe D1a, Etappe 12 87016676): variabler Boardplatz (Profil count_hunt_clear_v: 3 Jagden + 1 Räumung + 1 variabel bzw. 4 + 1) mit Ersatzjagd aus derselben Antwort; Vertrag v2 am bestehenden Vertragsobjekt (contract_terms.js) mit den Zielbausteinen REACH und RECOVER und Adaptern DEFEAT/CLEAR (objectives.js); Orts- und Objektanker; Einrastprüfer in Eventreihenfolge, nie hinter einem Halt; Abgabe als Bericht; Teilstufe T1; Lohnorientierung R-A als kalibrierbare Inhaltswerte; board-5.6. User23 R1 (63c3aaf9, GPT-Teilabnahme; Rest abgeschlossen in 606540fb mit unabhängiger GPT-Bestätigung): READY eines Vertrags v2 aus goalState für Systemzeile (Siegel READY, auch ohne Story-Meldung, erneut nach OPEN AGAIN), Erzählgedächtnis (Outcome achieved nur bei erfülltem Ziel) und Erzählerkorrektur; Story-Fertigmeldung/„done“ zu offenem Baustein abgewiesen. R1-Rest (606540fb, nach GPT-Gegenreview): guild.js questNotes – Erzählgedächtnis und #quests zeigen bei v2 „Outcome achieved“ nur bei erfülltem Ziel und eine frühere „done“-Notiz eines wieder offenen Bausteins als „open again (done earlier; …)“.",
+   "besitzstand": ".297 auf A0 mit zehn weiteren F/E-Familien, Weltfähigkeiten W1–W5 und gemeinsamer Abrechnung (ENT-494). Vorgeschichte ab .281 (Fachplan D Stufe D1a, Etappe 12 87016676): variabler Boardplatz (Profil count_hunt_clear_v: 3 Jagden + 1 Räumung + 1 variabel bzw. 4 + 1) mit Ersatzjagd aus derselben Antwort; Vertrag v2 am bestehenden Vertragsobjekt (contract_terms.js) mit den Zielbausteinen REACH und RECOVER und Adaptern DEFEAT/CLEAR (objectives.js); Orts- und Objektanker; Einrastprüfer in Eventreihenfolge, nie hinter einem Halt; Abgabe als Bericht; Teilstufe T1; Lohnorientierung R-A als kalibrierbare Inhaltswerte; board-5.6. User23 R1 (63c3aaf9, GPT-Teilabnahme; Rest abgeschlossen in 606540fb mit unabhängiger GPT-Bestätigung): READY eines Vertrags v2 aus goalState für Systemzeile (Siegel READY, auch ohne Story-Meldung, erneut nach OPEN AGAIN), Erzählgedächtnis (Outcome achieved nur bei erfülltem Ziel) und Erzählerkorrektur; Story-Fertigmeldung/„done“ zu offenem Baustein abgewiesen. R1-Rest (606540fb, nach GPT-Gegenreview): guild.js questNotes – Erzählgedächtnis und #quests zeigen bei v2 „Outcome achieved“ nur bei erfülltem Ziel und eine frühere „done“-Notiz eines wieder offenen Bausteins als „open again (done earlier; …)“. .316 · Kontextsuche, vielfältigeres Nachziehen, klare Mengen, Beförderung am Brett und zehn Minuten einfache Feldarbeit ohne Wiederholungswurf.",
    "rest": "Natürliche Bewährung, generische Frachtübergabe, Folgeaufträge, Tatenbuch und weitergehende Belohnungen bleiben gesonderte Themen.",
    "bedingung": "Nur F und E beauftragt. Keine Balancefreigabe.",
    "leitplanke": "Situation statt Skript, 1–3 gebundene Zielbedingungen; tatsächlicher Weltbeleg und freie Methoden, keine Privatquests, keine Beweistrophäen, keine zusätzlichen Pflichtschritte/Modellaufrufe. Rang folgt Schwierigkeit, nicht starr Familie. Keine feste Nichtkampf-XP-Quote, kein automatischer Mehrlohn je technischem Zielbaustein; Konditionen vor Annahme, nicht nachträglich willkürlich ändern. Keine D+-Freigabe.",
    "einwaende": [],
-   "spielerwunsch": "",
+   "spielerwunsch": "U37 · Kurze Routinejagd und klare Fortschritte bei erhaltener rangübergreifender Wahl.",
    "forschung": "D",
    "codebelege": [],
    "siehe": [
@@ -9116,6 +9132,10 @@
     [
      "User23: unabhängige GPT-Restabnahme 606540fb",
      "testrun_10b/user-20261202-141141-283/KORREKTUR_R1_S14.md#gpt-restabnahme"
+    ],
+    [
+     "U37-07/09–12/23/28 · Gegenreview und Korrekturen",
+     "testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md"
     ]
    ],
    "quellen_d": "Q6, K07, 141#29–43, C261 §9",
@@ -10011,12 +10031,12 @@
     "durch": "Nutzer (User21/.277, 30.11.2026)",
     "hinweis": "R2-04; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "Patch 8, .157, .190. .277 (K1.4): eine Eintrittsgruppe (entryGroup/entryCompany) für Torkarte, Torblick, OPEN/FULL, Gebührenangebot, Reiseoptionen, Eintrittsprüfung und Ankunft; Gezählte gehen mit hinein, außer „allein“.",
+   "besitzstand": "Patch 8, .157, .190. .277 (K1.4): eine Eintrittsgruppe (entryGroup/entryCompany) für Torkarte, Torblick, OPEN/FULL, Gebührenangebot, Reiseoptionen, Eintrittsprüfung und Ankunft; Gezählte gehen mit hinein, außer „allein“. .316 · Auch bei umgangenen Wachen bleibt der Anführer am eigenen Abschnitt erreichbar. Vollständiges Räumen erfordert weiter alle nötigen Bedrohungen.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
-   "spielerwunsch": "",
+   "spielerwunsch": "U37 · Bekannte Vorwärtswege mit Stealth nutzen und gezielt die Bounty verfolgen.",
    "forschung": "–",
    "codebelege": [],
    "siehe": [
@@ -10073,6 +10093,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "U37-30–32 · Gegenreview und Korrekturen",
+     "testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md"
     ]
    ],
    "beobachtung": "User21 zeigt 1 statt 5; tatsächlicher Eintritt zulässig, Gegenprobe zeigt falsches OPEN bei Fremdbelegung 2. Fable Dungeon B1–B3/B5/R8 auf eddeb001 statisch gegengeprüft; Nutzer bestätigt ENT-346–ENT-349: erneute Begegnung mit vorhandenen Gegnern, Ablauf ohne Scheinsieg, konkrete Etageninstanz, Wegreihenfolge. DQ1/DQ2 (ENT-344/ENT-345): Fremdräumung lässt gewöhnliche Verträge bestehen, Return Stone persönlich mit sichtbarer Trennung. Vor persönlichem Dungeontest gezielt abnehmen; .280 läuft bereits laut Nutzer, Umfang erst mit deren tatsächlichem Stand abgleichen. Keine bestätigte Behebung. B1: bedingte Verwendung Return Stone muss persönliche Regel ENT-345 und tatsächliche Schritte/Halt erhalten; kein ungefragter Partytransport. .281 (Etappe 3 8ac9d9df): B1–B6, R7, R8, V2, V4 und V5 behoben: Etageninstanz (ENT-348), Überlebende (ENT-346), Ablauf ohne Scheinsieg (ENT-347), Wegreihenfolge mit Begegnung als Halt (ENT-349), Return Stone persönlich (ENT-345), Tor zählt beim Alleingehen nur Alaric; Gegenreview 1: Abgelaufene auch per enter abgewiesen. Entscheidungsbedarf R8 (Darstellung anwesender Altgegner beim erzwungenen Reset); GPT-Gegenreview 1 B.2 (E3-03/04, E8-04) für den Korrekturpatch nach .281."
@@ -12414,12 +12438,12 @@
     "durch": "Nutzer (15.12.2026)",
     "hinweis": "ENT-486 und ENT-488 bestätigen die Übernahme der Bühne mit Handel und die Integration des Gesamtatlas auf A0."
    },
-   "besitzstand": "Bekannte Orte, Verbindungen und beobachtete Wege im Ortsbuch. Auf A0 ab .292 zusätzlich geografischer Atlas mit Kartenpfad, Filter, Standort, Auftragsmarkern und bekannten Eskortenstrecken. Lokale Favoriten und Kartenansicht beim Wiederöffnen am selben Ort. Der Stern führt zum bekannten Eintrag. Ab .306 auf A0 sind Atlas und Ortsbuch eine Oberfläche. Regionen und Viertel zeigen ihre räumlichen Nachbarn. Reiseentwurf, Questziele und Dungeonpläne bleiben auf der Karte erreichbar. Ab .307 bleibt die Reiseansicht über das Streamende hinweg bis zur bestätigten Übergabe erhalten. Die Kompassblende zeigt auch einen tatsächlichen Zwischenhalt (U35-06). Nachtfalter .308 ergänzt Relief, Schauglas, ortsbezogene Übergänge und die abschnittsweise Darstellung bestätigter Reisen.",
+   "besitzstand": "Bekannte Orte, Verbindungen und beobachtete Wege im Ortsbuch. Auf A0 ab .292 zusätzlich geografischer Atlas mit Kartenpfad, Filter, Standort, Auftragsmarkern und bekannten Eskortenstrecken. Lokale Favoriten und Kartenansicht beim Wiederöffnen am selben Ort. Der Stern führt zum bekannten Eintrag. Ab .306 auf A0 sind Atlas und Ortsbuch eine Oberfläche. Regionen und Viertel zeigen ihre räumlichen Nachbarn. Reiseentwurf, Questziele und Dungeonpläne bleiben auf der Karte erreichbar. Ab .307 bleibt die Reiseansicht über das Streamende hinweg bis zur bestätigten Übergabe erhalten. Die Kompassblende zeigt auch einen tatsächlichen Zwischenhalt (U35-06). Nachtfalter .308 ergänzt Relief, Schauglas, ortsbezogene Übergänge und die abschnittsweise Darstellung bestätigter Reisen. .316 · Gebietsreise auch ohne bekannten Einzelort, freie Suche und belegte Gefahrenhinweise.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "keine erfundene Geometrie, keine unbekannten Orte",
    "einwaende": [],
-   "spielerwunsch": "",
+   "spielerwunsch": "U37 · Frei im Gelände jagen und das Risiko getrennt vom Weltlevel sehen.",
    "forschung": "A",
    "codebelege": [],
    "siehe": [
@@ -12498,6 +12522,10 @@
     [
      "Nachtfalter · Auswahl und Schlussprüfung des Kandidaten 31e058153",
      "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
+    ],
+    [
+     "U37-21/22 · Gegenreview und Korrekturen",
+     "testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md"
     ]
    ],
    "nutzen": "Bekannte Siedlungen, Orte und tatsächlich bekannte Verbindungen außerhalb von Dungeons; bessere Orientierung und Reiseentwürfe, keine erfundene Geometrie oder Offenlegung unbekannter Orte.",
@@ -13685,7 +13713,7 @@
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
-   "spielerwunsch": "",
+   "spielerwunsch": "U37 · Bei belegten Grenzen langer ST-Sitzungen später eine eigene App erwägen.",
    "forschung": "–",
    "codebelege": [],
    "siehe": [
@@ -13704,10 +13732,14 @@
     [
      "Wiedergabe ohne SillyTavern",
      "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/galerie/README.md"
+    ],
+    [
+     "U37-27 · Gegenreview und Korrekturen",
+     "testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md"
     ]
    ],
    "quellen_d": "B261",
-   "beobachtung": "Zur Bühne .307 existiert eine hostunabhängige HTML-Sichtung mit Szenenwiedergabe. Eingabe, Chatrevisionen und Speicheranbindung des Produkts verwenden weiterhin SillyTavern. Eine eigenständige App bleibt Zukunftsperspektive."
+   "beobachtung": "Zur Bühne .307 existiert eine hostunabhängige HTML-Sichtung mit Szenenwiedergabe. Eingabe, Chatrevisionen und Speicheranbindung des Produkts verwenden weiterhin SillyTavern. Eine eigenständige App bleibt Zukunftsperspektive. U37 zeigt unnötige Ergebnisaufrufe am Tresen. Die persönliche Browserlast und ein möglicher Nutzen eines Ports bleiben ungemessen."
   },
   {
    "id": "TECH-13",
@@ -16501,13 +16533,13 @@
     "durch": "Nutzer (Freigabe nach positivem GPT-Review, 15.12.2026)",
     "hinweis": "ENT-481 und ENT-486. Handelsstand 0c17b4f7 auf A0 übernommen."
    },
-   "besitzstand": "Build 4.3.0-c.6.6.291 auf A0 (c1ab5d84) mit gemeinsamen Warenkörben, Anprobe, Fundstückankauf, rangübergreifenden Preisen, Nachlieferung ausverkaufter Standardlose und bezifferten Diensten. Engine, Ereignisprotokoll, PULSE und Revisionen bleiben maßgeblich.",
+   "besitzstand": "Build 4.3.0-c.6.6.291 auf A0 (c1ab5d84) mit gemeinsamen Warenkörben, Anprobe, Fundstückankauf, rangübergreifenden Preisen, Nachlieferung ausverkaufter Standardlose und bezifferten Diensten. Engine, Ereignisprotokoll, PULSE und Revisionen bleiben maßgeblich. .316 · Sofortige Quittung am Tresen und direkte Preisfrage auch bei zu wenig Gold.",
    "rest": "",
    "beobachtung": "Qualitatives GPT-Feedback aus den Naturtestarchiven vom 11.12. und dem UI-Stand 52a197ec; keine neue Messung. Handelsprobe 291 vom 15.12.2026 auf separatem Branch. Experiment 291 setzt direkte Warenkörbe, F-Ausrüstungsangebote, Anprobe, Tränke, Rückverkauf und gewöhnliche F-Beute mit Eventlog und PULSE um. Reviewrunde 291 auf 0c17b4f7. Handel F bis S, mehrere Angebote in einem Zug, Ankauf von Fundstücken, 24 Spielstunden bis zur Nachlieferung ausverkaufter Standardlose sowie eindeutig bezifferte Dienste im Versuch. Später im Spiel beobachten, wie viel gewöhnliche Gegnerwaffen einbringen, wie sich höhere Ränge langfristig finanzieren, ob Teilbestände reichen, wie zuverlässig Händler bei frei erzählten Besuchen erkannt werden und wie direkte Geschäfte mit narrativen Ereignissen zusammenspielen. Forschung Lebendige Welt (.293, keine neue Freigabe). Flint & Bell als möglicher Pilot für belegte Ortsbindung und bestehende Handelsrollen. Anlaufstelle allein erzeugt weder Händler noch Angebot.",
    "bedingung": "Die fünf Beobachtungspunkte sind keine Voraussetzungen für die Übernahme.",
    "leitplanke": "Bestehende Geld- und Besitzverwaltung, keine separate Wirtschaftssimulation. Automatischer Ankauf zu 75 Prozent für Monsterressourcen und 50 Prozent für Ausrüstung und gewöhnliche Handelswaren. Sonderabreden bleiben narrativ.",
    "einwaende": [],
-   "spielerwunsch": "Routinehandel wie direkte Gildenroutine vereinfachen, narrative Besonderheiten bewahren.",
+   "spielerwunsch": "Routinehandel wie direkte Gildenroutine vereinfachen, narrative Besonderheiten bewahren. U37 · Beim Handeln im Menü bleiben und sofort verhandeln können.",
    "forschung": "E",
    "codebelege": [],
    "siehe": [
@@ -16558,6 +16590,10 @@
     [
      "Lebendige Welt · Forschung auf .293",
      "recherche/AVERETH_LEBENDIGE_WELT/README.md"
+    ],
+    [
+     "U37-19/20/27 · Gegenreview und Korrekturen",
+     "testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md"
     ]
    ]
   },
@@ -16571,13 +16607,13 @@
     "durch": "Nutzer (15.–18.12.2026)",
     "hinweis": "ENT-486, ENT-488, ENT-489 und ENT-490 dokumentieren Bühne mit Handel, Atlas, Heldenatelier und Pflege. ENT-508 und ENT-509 ergänzen Atlas IV und die weiterentwickelte Kampfbühne. ENT-515 bestätigt die Übernahme von Nachtfalter auf A0 als .308."
    },
-   "besitzstand": "Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. Ab .295 auf A0. Gildenrang von Atelier und Erzähler gemeinsam gelesen. Bekannte Gefahr auf dem Teilgebietsblatt. Atlas IV ersetzt ab .306 die separate Gemäldeansicht und den Wechsel zum Ortsbuch auf A0. Die ab .307 gewählte Kampfbühne verwendet überarbeitete Gelenkfiguren, Standbein-IK, Stoffnachlauf, einen gemeinsamen Bildtakt und wiederverwendbare Figuren. Verdeckte oder abgelöste Szenen geben Animationsarbeit ab. Nachtfalter .308 ergänzt die Kampfbühne um wirkungsabhängige Zauberanimationen und englische Bestätigungen gebuchter Interaktionen mit NPC-Porträts.",
-   "rest": "Endgültige Ablösung früherer HUDs bleibt offen. Weitere spektakuläre Zauberanimationen werden im Zuge der Rangerweiterungen entwickelt.",
+   "besitzstand": "Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. Ab .295 auf A0. Gildenrang von Atelier und Erzähler gemeinsam gelesen. Bekannte Gefahr auf dem Teilgebietsblatt. Atlas IV ersetzt ab .306 die separate Gemäldeansicht und den Wechsel zum Ortsbuch auf A0. Die ab .307 gewählte Kampfbühne verwendet überarbeitete Gelenkfiguren, Standbein-IK, Stoffnachlauf, einen gemeinsamen Bildtakt und wiederverwendbare Figuren. Verdeckte oder abgelöste Szenen geben Animationsarbeit ab. Nachtfalter .308 ergänzt die Kampfbühne um wirkungsabhängige Zauberanimationen und englische Bestätigungen gebuchter Interaktionen mit NPC-Porträts. .316 · Reise bis zum Weltabgleich, Ortsbewegung, kurzes Suchen, dauerhaftes Kampftempo und zusätzliche Zuordnungen öffentlicher Tiernamen.",
+   "rest": "Endgültige Ablösung früherer HUDs bleibt offen. Weitere spektakuläre Zauberanimationen werden im Zuge der Rangerweiterungen entwickelt. Neue Körper und Gelenkfiguren etwa für Rindenwandler und Dornläufer brauchen eigene Gestaltungsarbeit.",
    "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Persönliche Sichtung der konsolidierten Oberfläche mit Bühne, Sternensaal für Charakter und Gepäck sowie Reisebuch für Künste und Chronik ausstehend. Übernahme der Bühne mit Handel auf A0 am 15.12.2026 bestätigt. Übernahme .293 auf A0 am 15.12.2026 · Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Forschung Lebendige Welt (.293, keine neue Freigabe). Im .293-Prüfkorpus nennt das Atelier Proven, die Engine-Zeile für den Narrator Novice. Gemeinsamen Leser prüfen. Die Bühnenprobe mit acht sichtbaren Zielen ergibt 58,4 s Rezeptdauer bei 1× in einem Eröffnungszug. Abgleich A0 .294 am 15.12.2026 · Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. U35-08 · In der kurzen Chromium-Probe wuchsen zwischen Duell 2 und 30 weder DOM-Knoten noch Listener weiter. Erster Duellstart und Reisestream bleiben unterschiedlich schnell. Hardware-GPU, Firefox und längere Sitzungen sind offen.",
    "bedingung": "Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme.",
    "leitplanke": "Die Bühne ersetzt die Festlegung auf ausschließlich Layout A aus MP-D1. Ein zweites vollständiges Foliant-Layout entfällt. Manuell geöffnete Bücher und alternative Leseansichten bleiben möglich. ST verwaltet den Verlauf und die Speicherung. Die Umschaltung bleibt reversibel. Alte Nachrichten-HUDs erst nach belegter Abdeckung im Experiment ausblenden und gespeicherte Inhalte erhalten.",
    "einwaende": [],
-   "spielerwunsch": "Im Atlas Unterorte erst beim übergeordneten Ort aufklappen. Stabile Namen und belegte Ortsfunktionen getrennt zeigen. Im Handel Plus, Minus, alle Einheiten und direkte Wahl bei nur einer Einheit anbieten. Eine unverbindliche Auswahl braucht keine zusätzliche Bestätigung. Verbindliche Aktionen nutzen den vorhandenen Sendepfad. Musik und Atmosphäre bleiben gleichzeitig mit getrennten Lautstärken, Medienzuordnung und manueller Kontrolle nutzbar. Nach User32 sollen Kampffiguren wirklich laufen und reagieren, Treffer und Tod auch im Einzugkampf sichtbar sein. Gewünscht sind unterscheidbare Kartenebenen mit speicherbarem Zoom, situationsbezogene Handlungen, passende Motive, sichtbare Ausrüstung, inszenierte Aufstiege und Spezialfunde sowie offene Bücher und Punktevorschau beim Abgleich. User33 wünscht sich dieselben Figuren von der Auswahl bis zum Ausgang, eigene Bewegungen und Zauber, eine langsamere Darstellung, sichtbare Wege während der Modellverarbeitung und vorbereitete Geräusche. Weitere Wünsche betreffen komfortable Bedienung, scharfe Kulissen und einen klar lesbaren Atlas. Nach User35 bestätigt der Nutzer die neue grafische Richtung und bevorzugt die weiterentwickelte Kampfbühne gegenüber den alternativen Kampfkonzepten.",
+   "spielerwunsch": "Im Atlas Unterorte erst beim übergeordneten Ort aufklappen. Stabile Namen und belegte Ortsfunktionen getrennt zeigen. Im Handel Plus, Minus, alle Einheiten und direkte Wahl bei nur einer Einheit anbieten. Eine unverbindliche Auswahl braucht keine zusätzliche Bestätigung. Verbindliche Aktionen nutzen den vorhandenen Sendepfad. Musik und Atmosphäre bleiben gleichzeitig mit getrennten Lautstärken, Medienzuordnung und manueller Kontrolle nutzbar. Nach User32 sollen Kampffiguren wirklich laufen und reagieren, Treffer und Tod auch im Einzugkampf sichtbar sein. Gewünscht sind unterscheidbare Kartenebenen mit speicherbarem Zoom, situationsbezogene Handlungen, passende Motive, sichtbare Ausrüstung, inszenierte Aufstiege und Spezialfunde sowie offene Bücher und Punktevorschau beim Abgleich. User33 wünscht sich dieselben Figuren von der Auswahl bis zum Ausgang, eigene Bewegungen und Zauber, eine langsamere Darstellung, sichtbare Wege während der Modellverarbeitung und vorbereitete Geräusche. Weitere Wünsche betreffen komfortable Bedienung, scharfe Kulissen und einen klar lesbaren Atlas. Nach User35 bestätigt der Nutzer die neue grafische Richtung und bevorzugt die weiterentwickelte Kampfbühne gegenüber den alternativen Kampfkonzepten. U37 · Mehr Gelenkfiguren für Tiere und Monster, flüssige Bedienung und bessere Verbindungen zwischen bestehenden Funktionen.",
    "forschung": "A",
    "codebelege": [],
    "siehe": [
@@ -16808,6 +16844,10 @@
     [
      "Nachtfalter · Auswahl und Schlussprüfung des Kandidaten 31e058153",
      "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
+    ],
+    [
+     "U37-01/02/08/15/26/27/33 · Gegenreview und Korrekturen",
+     "testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md"
     ]
    ]
   },
@@ -16856,13 +16896,13 @@
     "durch": "Nutzer (15.12.2026)",
     "hinweis": "ENT-486 und ENT-488 bestätigen die Übernahme der Bühne mit Handel und die Integration des Gesamtatlas auf A0."
    },
-   "besitzstand": "Gesamtatlas .292 mit beiden Ansichten, sieben Landesblättern, 98 Landschaften, 392 Teilgebieten, 107 Siedlungen, 132 Vierteln und 578 vorbereiteten Anlaufstellen. Sichtbare Adressen, Entdeckungen, Standort und Ziele hängen von der jeweiligen Kampagne ab. Ab .295 auf A0. Ortsindex 1 für den gesamten Atlas, feste Anlaufstellen, Vorlagen und belegte Gebietsgefahr. Kampagnenorte bleiben eigenständig. Auf A0 ab .306 erhalten 42 Städte je fünf Standardgeschäfte, 65 Dörfer eine abgestufte Versorgung und acht Haupt- und Startstädte je ein Adelsviertel. Öffentliche Adressen werden beim bestätigten Eintritt bekannt. Die Handelsrollen sind an erreichbare Geschäfte gebunden.",
+   "besitzstand": "Gesamtatlas .292 mit beiden Ansichten, sieben Landesblättern, 98 Landschaften, 392 Teilgebieten, 107 Siedlungen, 132 Vierteln und 578 vorbereiteten Anlaufstellen. Sichtbare Adressen, Entdeckungen, Standort und Ziele hängen von der jeweiligen Kampagne ab. Ab .295 auf A0. Ortsindex 1 für den gesamten Atlas, feste Anlaufstellen, Vorlagen und belegte Gebietsgefahr. Kampagnenorte bleiben eigenständig. Auf A0 ab .306 erhalten 42 Städte je fünf Standardgeschäfte, 65 Dörfer eine abgestufte Versorgung und acht Haupt- und Startstädte je ein Adelsviertel. Öffentliche Adressen werden beim bestätigten Eintritt bekannt. Die Handelsrollen sind an erreichbare Geschäfte gebunden. .316 · Die öffentlichen Läden und der Atlas teilen ihre Öffnungszeiten.",
    "rest": "",
    "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen. Die Forschung 3B vergleicht Vorbereitungstiefen in sieben Gebieten, eine Rückkehr nach Jahren, erworbene Fährten und eine freiwillige Textvorlage für bekannte Ziele. Kein Reiseauslöser und keine Übernahme ins Produkt. Die Studie 3C ergänzt den Kartentisch um 94 regional angepasste Grundrisse, feste Anlaufstellen für alle 107 Siedlungen und sieben Übersichten der Wildnis. Mehrere Dienste können eine Adresse teilen. Die genaue Ausgestaltung ist offen. Der eigenständige Kartentisch verbindet vier Ebenen und demonstriert die Standort- und Auftragsanzeige mit Beispielen. Der Kartentisch bleibt als historische Entwurfsprobe erhalten. Im Produkt ohne Beispielstände. Beobachten, wie viele lokale Adressen sich eindeutig zuordnen lassen und wie flüssig große Karten in der persönlichen ST-Installation laufen. Forschung Lebendige Welt (.293, keine neue Freigabe). Alle 392 Teilgebiete stimmen in ID, Name, Habitat und Typ überein. 578 vorbereitete Anlaufstellen sind keine automatisch aktiven Geschäfte. Ab .306 im persönlichen Spiel beobachten, wie gut die funktionalen Viertel wiederholte Suchanfragen vermeiden. Besondere Geschäfte und individuelle Adressen können sich im Spiel ergeben.",
    "bedingung": "",
    "leitplanke": "Keine neuen Ziele oder Handelsangebote allein aus einer Kartenzeichnung ableiten.",
    "einwaende": [],
-   "spielerwunsch": "Abgegrenzte Reiche auf einer festen Kontinentkarte. In Städten etwa Marktviertel, Aufkäufer für Monsterbeute, Schmiede und Alchemist mit Tränken, um wiederholte Freitextsuche zu verringern.",
+   "spielerwunsch": "Abgegrenzte Reiche auf einer festen Kontinentkarte. In Städten etwa Marktviertel, Aufkäufer für Monsterbeute, Schmiede und Alchemist mit Tränken, um wiederholte Freitextsuche zu verringern. U37 · Später Tagesabläufe, Öffnungszeiten und Rast zusammen ausbauen.",
    "forschung": "I",
    "codebelege": [],
    "siehe": [
@@ -16950,6 +16990,10 @@
     [
      "Atlas IV auf A0 · .306",
      "recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/INTEGRATION_306.md"
+    ],
+    [
+     "U37-29 · Gegenreview und Korrekturen",
+     "testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md"
     ]
    ]
   },
@@ -31770,6 +31814,50 @@
     [
      "Build .315 auf A0",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/commit/f3717673eba7b1d6e4d9ae3ed798fec39ddb7fa1"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-521",
+   "titel": "U37 als zusammenhängenden F/E-Korrekturstand .316 auf A0 erproben",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag U37. Kleine Regel- und Zahlenentscheidungen von Codex zur Erprobung.",
+   "gueltig": "gilt",
+   "grund": "Bounty und vollständige Räumung trennen, Gegner auf offene Annäherung reagieren lassen, die Nebenaktion für den Waffenwechsel öffnen und vorhandene Wege zu Jagd, Handel, Entwicklung und Beförderung verbinden. Technischer Kandidat. GPT-Gegenreview und persönliche Bewährung stehen aus.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "19.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-520",
+    "KAMPF-01",
+    "KAMPF-09",
+    "QUEST-11",
+    "PROG-04",
+    "PROG-03",
+    "QUEST-01",
+    "HANDEL-19",
+    "UI-I1",
+    "UI-31",
+    "WELT-33",
+    "TECH-12"
+   ],
+   "belege": [
+    [
+     "Auftrag U37",
+     "testrun_10b/user-20261218-221805-315/AUFTRAG_CODEX_U37_PATCH.md"
+    ],
+    [
+     "Nutzerfeedback und Review",
+     "testrun_10b/user-20261218-221805-315/REVIEW.md"
+    ],
+    [
+     "Umsetzung und Grenzen",
+     "testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md"
+    ],
+    [
+     "A0 .316",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/commit/2449bca04f95fa7edb65c8144cbcb2e3bf3017f8"
     ]
    ]
   }

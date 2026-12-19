@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-18:** 213 Einträge (48 umgesetzt, 74 teilweise, 89 nicht umgesetzt, 2 ungeklärt) · 520 Entscheidungen.
+**Stand 2026-12-19:** 213 Einträge (48 umgesetzt, 74 teilweise, 89 nicht umgesetzt, 2 ungeklärt) · 521 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -193,7 +193,7 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [UI-27](ideenregister/REGISTER.md#ui-27) | Gröbere Orts- und Dungeonanzeige (Schalter/Nischen als Szenendetail) | nicht umgesetzt | zurückgestellt · Reviewer (Analyse .200) | – |
 | [UI-28](ideenregister/REGISTER.md#ui-28) | Dunkler, geringfügig durchscheinender Chathintergrund | nicht umgesetzt | gewünscht · Nutzer (spontanes Feedback User23, 02.12.2026) | Gewünschte dunkle Lesefläche mit nur leicht durchscheinenden Hintergrundfarben abstimmen bzw. vorhandene Theme-Einstellung nutzen.; Lesbarkeit erhalten; bestehende SillyTavern-Themesteuerung zuerst nutzen. |
 | [UI-30](ideenregister/REGISTER.md#ui-30) | HUD-Grundregeln nach D6: Nebenaktion plus getippter Angriff, Gesten bei einer HUD-Kapitulation, Einladung und Angriff in einer Nachricht | nicht umgesetzt | zurückgestellt · Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) | Fragen: (1) HUD-Nebenaktion als Hauptauswahl plus getippter Angriff automatisch kombinieren (D6-Variante V3, nicht umgesetzt)? (2) Gesten bei einer HUD-Kapitulation („I drop my knife“) als Rollenspiel statt Gegenleistung? (3) Einladung und Angriff in einer Nachricht trotz „eine Art je Nachricht“?; Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung. |
-| [UI-31](ideenregister/REGISTER.md#ui-31) | Bühne als Hauptoberfläche für Avereth in SillyTavern | teilweise | beschlossen · Nutzer (15.–18.12.2026) | Endgültige Ablösung früherer HUDs bleibt offen. Weitere spektakuläre Zauberanimationen werden im Zuge der Rangerweiterungen entwickelt.; Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme. |
+| [UI-31](ideenregister/REGISTER.md#ui-31) | Bühne als Hauptoberfläche für Avereth in SillyTavern | teilweise | beschlossen · Nutzer (15.–18.12.2026) | Endgültige Ablösung früherer HUDs bleibt offen. Weitere spektakuläre Zauberanimationen werden im Zuge der Rangerweiterungen entwickelt. Neue Körper und Gelenkfiguren etwa für Rindenwandler und Dornläufer brauchen eigene Gestaltungsarbeit.; Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme. |
 | [UI-32](ideenregister/REGISTER.md#ui-32) | UX-Ideenkatalog .289: fünf Gesamtvisionen und UX-01–UX-126 (Sammeleintrag) | ungeklärt | vorgeschlagen · Claude (UI/UX-Designforschung, 14.12.2026) | Einzelabgleich der 126 Ideen gegen UI-Experiment III/IV, Feinschliff I und die Spielbühne .301 nicht erfolgt; Teile sind dort bereits umgesetzt.; Nur als Ideenquelle bei künftigen UI-Aufträgen; Auswahl durch Nutzer. |
 
 ### TECH – Technik und Performance
@@ -791,6 +791,7 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-518](ideenregister/REGISTER.md#ent-518) | Rendering II für wiederholte Szenenwechsel auf A0 übernehmen | festgelegt | Nutzer nach bestätigter positiver GPT-Gegenreview | gilt |
 | [ENT-519](ideenregister/REGISTER.md#ent-519) | PULSE II auf A0 übernehmen | festgelegt | Nutzer mit ausdrücklichem Integrationsauftrag | gilt |
 | [ENT-520](ideenregister/REGISTER.md#ent-520) | Fährte auf A0 als .315 für den persönlichen F/E-Spieltest übernehmen | festgelegt | Nutzer mit ausdrücklichem Integrationsauftrag nach GPT-Gegenreview | gilt |
+| [ENT-521](ideenregister/REGISTER.md#ent-521) | U37 als zusammenhängenden F/E-Korrekturstand .316 auf A0 erproben | festgelegt | Nutzerauftrag U37. Kleine Regel- und Zahlenentscheidungen von Codex zur Erprobung. | gilt |
 
 ## Historische Quellen
 

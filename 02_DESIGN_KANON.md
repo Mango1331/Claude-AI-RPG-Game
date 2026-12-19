@@ -248,7 +248,12 @@ Narration **Englisch, dritte Person, Vergangenheit**; Wahrnehmung/Dialog statt S
 
 **[A0 .315 · Fährte im persönlichen F/E-Test](recherche/AVERETH_GESAMTBALANCING_F_E_CODEX/FRONTIER_II/INTEGRATION_315.md) · ENT-520.** Guard und ein regenerierender Trank des Spielers konkurrieren mit Schritt, Mobilität und Ausweichen um dieselbe Nebenaktion. Flucht und Sprint bleiben ganze Züge. Storm Step, Thunderstone und Twin Fang erweitern die Klassenauswahl bei weiterhin zwei Startplätzen. Qualifizierte Einzelangriffe können pro tatsächlich ausgeführtem Schlag kritisch treffen. PER kann eine vorhandene Chance steigern. Die Grenzen sind 35 % und ×2,4. Ein echter Hinterhalt gewährt ×1,5 ohne weiteren Kritwurf. Kein allgemeiner Trefferwurf. Die [Regeln für Erwerb, Vergütung, Ausrüstung und feste Populationen](recherche/AVERETH_GESAMTBALANCING_F_E_CODEX/FRONTIER_II/SPIELTEST.md) sind für den Spieltest übernommen. Die Balancebewertung folgt nach Nutzerfeedback. D/C bleiben offen.
 
+**[A0 .316 · Erprobung nach U37](testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md) · ENT-521.** Wache aggressive Gegner können bereits auf offene Annäherung in Initiative reagieren. Eine in dieser Reaktion ausgeführte Bewegung verbraucht die entsprechende Aktion. Bewusstes Warten lässt den Zug verstreichen. Eine mitgeführte Waffe zu ziehen belegt die Nebenaktion, die Reihenfolge mit dem Angriff gilt. Kein Rüstungswechsel im Kampf. Die Kosten eines Kampfsprints betragen für leichte, mittlere und schwere Rüstung 0, 2 und 5 STA, bei schwerer Rüstung ab STR 15 noch 3 STA. Diese Zahlen sind Testwerte.
+
 ## 6. Quests und Gilde
+
+**[U37 · .316](testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md)** Ein Anführer bleibt am eigenen Abschnitt erreichbar, wenn der Spieler andere Wachen rechtmäßig umgeht. Eine Bounty zielt auf den bezeichneten Gegner. Lebende Wachen zählen weiter gegen eine vollständige Räumung. Eine offen zugängliche einfache DISABLE-Aufgabe ohne besondere Hürde dauert zehn Minuten. Fristen, Gefahr und Nachweise bleiben wirksam.
+
 
 **[VERBINDLICH]** Nur Gildenquests sind formal. Hilfe, Gefallen, Rettung, Arbeit und Geschenke bleiben freie Weltvorgänge, keine formalen Privatquests oder automatische XP-Ereignisse; tatsächlich vereinbarte Bezahlung bleibt möglich.
 

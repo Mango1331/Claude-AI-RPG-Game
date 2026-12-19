@@ -74,5 +74,45 @@ test('AP-11 I195: at the last part of a level the narrator learns its end, the s
     const end = contextLines(s, content).find((l) => l.startsWith('LEVEL 1 END'));
     assert.ok(end, contextLines(s, content).join('\n'));
     assert.match(end, /this part is the last of level 1: nothing further on this level; the way down to level 2 is here, sealed until the guardian of level 1 falls/);
-    assert.match(end, /\(guardian, part \d+; it shows itself only once the foes before it are dealt with\)/, end);
+    assert.match(end, /\(guardian, part \d+\)/, end);
+});
+
+import {parseExtraction} from '../../src/v4/extract.js';
+import {travelTargetLines} from '../../src/v4/movement.js';
+import {slotOfSection} from '../../src/v4/living.js';
+import {shortcuts} from '../../src/ui/stage/ways.js';
+
+test('A bypassed group keeps its slot and blocks clear, not a later guardian or the way back', async () => {
+    const g = await campaign(content);
+    hero(g);
+    await walk(g, CATA, {text:'*I go to the Old Crown Catacombs*',prose:'A stair descends.'});
+    const x = living(g, CATA), k = trackOf(x,1).length;
+    const run = x.run.floors[1], guard = run.slots.at(-1);
+    const s = g.state();
+    run.slots[0].entities = ['mon.hidden'];
+    run.slots[0].met_turn = s.turn;
+    s.entities['mon.hidden'] = {id:'mon.hidden',kind:'creature',status:'alive'};
+    assert.equal(slotOfSection(s,x,1,k),guard);
+    assert.ok(!run.cleared);
+    assert.equal(slotOfSection(s,x,1,k-1)?.id === guard.id,false);
+    const state = {places:{a:{level:1,section:1}, b:{level:1,section:2}, c:{level:2,section:1}},scene:{history:['c','b']}};
+    const travel={situation:{at:'b',root:CATA},options:['a','c'].map(to=>({key:to,to,group:'exits'}))};
+    assert.deepEqual(shortcuts(state,travel).map(o=>[o.key,o.label]),[['c','Descend'],['a','Back']]);
+    travel.options[1].disabled='sealed';
+    assert.deepEqual(shortcuts(state,travel).map(o=>o.key),['a']);
+});
+
+test('Section ID for N/X, duplicate report and partial recovery do not invent a passage', () => {
+    const section={id:'loc.test.l2_s3',k:3,level:2,root:'loc.test',name:'part 3 of level 2'};
+    const outcome={auth:{gos:[{seq:1,section,name:section.name}]}};
+    const state={last:{outcome},places:{}};
+    assert.ok(travelTargetLines(state,content,outcome).join(' ').includes(section.id));
+    assert.match(travelTargetLines(state,content,outcome,true).join(' '),/engine track/);
+    const lines=[{type:'answer',step:'1',with:null,met:null},
+        {type:'place',name:section.name,ref:'local',known:'here',alaric_here:true},
+        {type:'passage',from:section.id,name:'west passage'}];
+    const p=parseExtraction(lines.map(x=>JSON.stringify(x)).join('\n'),content.deltaVocab,{}, {1:'go'},{state});
+    assert.deepEqual(p.value.expected[1],{with:null,met:null});
+    assert.equal(p.dropped,1);
+    assert.deepEqual(p.value.deltas.map(x=>x.place),[section.id]);
 });

@@ -28,7 +28,7 @@ Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extens
 
 Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.315`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
 
-Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c2.0-book`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.3-atlas`, Deltas `delta-2.4-trade`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
+Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c2.0-book`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.4-sections`, Deltas `delta-2.4-trade`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
 
 ## Installation
 

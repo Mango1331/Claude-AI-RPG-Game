@@ -74,6 +74,7 @@ function sentence(selection, state, content) {
         const who = (id) => clean(knownHandle(state, content, id));
         switch (s.kind) {
             case 'negotiation_answer': return s.accept ? 'I accept their terms.' : 'I turn their terms down.';
+            case 'field.clear': return `I remove ${clean(state.features[s.target].name)}.`;
             case 'quest.accept': return `I take on the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;
             case 'quest.turn_in': return `I hand in the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;
             case 'quest.abandon': return `I give up the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;

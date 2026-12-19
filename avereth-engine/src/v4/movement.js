@@ -121,6 +121,10 @@ export function travelTargetLines(state, content, outcome, narrator = false) {
     for (const go of outcome?.auth?.gos || []) {
         const root = go.enter?.root;
         const gate = state.dungeons?.[root]?.gate;
+        const section = go.section?.id || (Number.isInteger(state.places?.[go.to]?.section) ? go.to : null);
+        if (section) lines.push(narrator
+            ? `DUNGEON STEP ${go.seq} — ${go.name}. Follow the engine track and DUNGEON AHEAD. Only listed ways and encounters exist. Keep signs and shadows inside this room as scenery. No side exits, extra creatures or onward trail. Respect a real halt.`
+            : `DUNGEON STEP ${go.seq} — ${section} already belongs to the engine. Arrival is booked automatically. Use this exact id for references. The go answer takes only with and met. Never re-report the room as place or its routes as passage. Report only identified occupants / ENGINE ENCOUNTER, no creature for a shadow, tracks or a nest.`);
         if (!go.to || (narrator && !gate)) continue;
         // Nutzertest N3 (DUN-01, N2-M-42003 #32): the access is the way's end, not a point short of it. The extractor read
         // "stopped at the chapelyard gate by its wardens" as a halt before "the stair beneath the ruined chapel" and left him

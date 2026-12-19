@@ -1,3 +1,4 @@
+import { fieldChoices } from './v4/field_action.js';
 import { hasPartner } from './combat_roles.js';
 import { compactCampaign } from './v4/campaign_start.js';
 import { lineBand, projectedStep,projectMove,visibleToPc } from './party_line.js';
@@ -269,6 +270,16 @@ export const SELECTION_TYPES = {
     // E6 (UI masterplan §6.6, action catalog §3.1): the Guild's board and contracts as typed turns. The same fields as the
     // planner commands; lowered to them; the handler decides as for any planned command (a check here is only the
     // early, readable refusal of what it would refuse)
+    'field.clear': {
+        fields: ['target'],
+        check(s, state, content) {
+            const work = fieldChoices(state).find(o => o.act === 'clear' && o.id === s.target);
+            const why = storyBlocked(state);
+            if (why || !work || tacticalHere(state,{friendly:false}).length) return refusal(why || 'Field work unavailable or unsafe.');
+            return {ok:true, mapped:{route:'v4',commands:this.bound(s)},preview:{label:work.label}};
+        },
+        bound(s) { return [{seq:1,type:'field',act:'clear',target:s.target}]; },
+    },
     'board.read': {
         fields: ['rank'],
         check(s, state, content) {

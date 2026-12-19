@@ -397,12 +397,12 @@ export function witnessedOccupants(s, root, place) {
                 memory.id === `m.${foe.wary.encounter}` && memory.fight?.fates?.[id] === 'survived');
         });
 }
-/** The next encounter of a level nobody has met (in order; a guard or boss only once the rest of its level is resolved). */
-function nextWaiting(s, run) {
+/** An outside company keeps its conservative order. The player can reach a later slot without clearing. */
+function nextWaiting(s, run, company = false) {
     const waiting = run.slots.findIndex((sl) => !slotMet(sl) && !resolved(s, sl));
     if (waiting < 0) return null;
     const sl = run.slots[waiting];
-    if (sl.role !== 'minion' && run.slots.slice(0, waiting).some((x) => x.role === 'minion' && !resolved(s, x))) return null;
+    if (company && sl.role !== 'minion' && run.slots.slice(0, waiting).some((x) => x.role === 'minion' && !resolved(s, x))) return null;
     return { sl, waiting };
 }
 /**
@@ -451,7 +451,7 @@ export function encounterRoster(s, slot, only = null) {
 /**
  * .281 (ENT-349, Dungeonreview B3/V2): the encounter that waits in section k of a level of the standing instance: the
  * slot whose own section k is (sections.js slotSection), nobody has met it, it is not resolved (nor taken by a company);
- * a guard or boss only once the minions before it are resolved (as nextWaiting). Else null. Nothing is placed.
+ * seals restrict the path, living minions count against a clear but never hide this slot. Else null. Nothing is placed.
  */
 export function slotOfSection(s, x, floor, k) {
     const run = x?.run?.floors?.[floor];
@@ -459,7 +459,6 @@ export function slotOfSection(s, x, floor, k) {
     const i = run.slots.findIndex((_, j) => slotSection(x, floor, j) === k);
     const sl = i >= 0 ? run.slots[i] : null;
     if (!sl || slotMet(sl) || resolved(s, sl)) return null;
-    if (sl.role !== 'minion' && run.slots.slice(0, i).some((y) => y.role === 'minion' && !resolved(s, y))) return null;
     return sl;
 }
 
@@ -645,7 +644,7 @@ export function aheadEvents(s, content, { into = false, root: dest = null, floor
             const places = [...new Set(sl.entities.filter((id) => !DONE(s, id) && !expiredOf(s, id)).map((id) => standsAt(s, id, sl)).filter(Boolean))];
             return places.map((p) => `${slotName({ ...sl, entities: sl.entities.filter((id) => !DONE(s, id) && !expiredOf(s, id) && standsAt(s, id, sl) === p) })} at ${placeName(s, p)}`);
         });
-        lines.push(`DUNGEON AHEAD (the engine's) — previously met foes of level ${floor} still stand${where.length ? ` (${where.join('; ')})` : ''}; no further encounter is placed until the remaining threats allow it. Invent no extra guardian or boss.`);
+        lines.push(`DUNGEON AHEAD (the engine's) — previously met foes of level ${floor} still stand${where.length ? ` (${where.join('; ')})` : ''}; no new encounter in this section. Invent no extra guardian or boss.`);
     } else if (x.run.floors[floor]) {
         lines.push(`DUNGEON AHEAD (the engine's) — level ${floor} holds nothing more that stands against him this cycle${x.run.floors[floor].cleared ? ' (cleared)' : ''}; what he finds there is quiet. Invent no new guardian or boss.`);
     }
@@ -1027,7 +1026,7 @@ function partyEvents(s, content, emit, root, to) {
         emit({ t: 'dungeon.party', d: { id: root, party: st.p.id, kind: 'floor', floor: st.floor, minute: st.at } });
         if (insideOf(s, root) && floorAt(s, s.scene.at) === st.floor) continue; // not before his eyes
         // the next of the level's encounters nobody has met, in its order (a guardian or boss only after the rest)
-        const w = nextWaiting(s, s.dungeons[root].run.floors[st.floor] || { slots: [] });
+        const w = nextWaiting(s, s.dungeons[root].run.floors[st.floor] || { slots: [] }, true);
         if (w) emit({ t: 'dungeon.slot', d: { id: root, ...instanceOf(s.dungeons[root], st.floor), floor: st.floor, slot: w.sl.id, set: { taken: { party: st.p.id, minute: st.at } } } });
         clearEvents(s, content, emit, root);
     }
@@ -1367,10 +1366,8 @@ export function contextLines(s, content = null) {
         if (Number.isInteger(part) && part >= trackLength(s, root, mine)) {
             const below = !!x.floors[mine + 1];
             const sealed = below && x.floors[mine].sealed && !f.cleared;
-            // a guardian or boss shows itself only once the foes before it are dealt with (slotOfSection), and the line says so
-            const waits = (sl, i) => sl.role !== 'minion' && f.slots.slice(0, i).some((y) => y.role === 'minion' && !resolved(s, y));
             const open = f.slots.map((sl, i) => [sl, i, slotSection(x, mine, i)]).filter(([sl]) => !resolved(s, sl) && !sl.taken)
-                .map(([sl, i, k]) => `${slotName(sl)} (${roleText(sl)}${k ? `, part ${k}` : ''}${waits(sl, i) ? '; it shows itself only once the foes before it are dealt with' : ''})`);
+                .map(([sl, i, k]) => `${slotName(sl)} (${roleText(sl)}${k ? `, part ${k}` : ''})`);
             L.push(`LEVEL ${mine} END (the engine's) — this part is the last of level ${mine}: nothing further on this level${below ? `; the way down to level ${mine + 1} is here${sealed ? `, sealed until the guardian of level ${mine} falls` : ''}` : '; it has no level below'}. ${open.length ? `Not dealt with on level ${mine}: ${open.join(', ')}.` : `Every threat of level ${mine} is dealt with.`} No way, passage or level beyond this is told.`);
         }
         if (f.cleared?.turn === s.turn && f.cleared.credit === 'pc') L.push(`LEVEL ${Math.max(1, mine)} CLEARED NOW — show it in the world: ${x.floors[Math.max(1, mine)].manifest}.`);

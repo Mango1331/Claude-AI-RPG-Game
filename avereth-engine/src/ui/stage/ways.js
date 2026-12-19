@@ -29,6 +29,11 @@ export function shortcuts(state, travel) {
             detail = o.label.replace(/^[^:]+: /,'');
         } else if (o.group === 'exits' && o.to === (site.root || site.complex)) {
             glyph = 'exit'; label = 'To the exit'; priority = 2;
+        } else if (o.group === 'exits' && Number.isInteger(here?.section) && Number.isInteger(dest?.section)) {
+            const floors = dest.level - here.level;
+            const back = (floors || dest.section - here.section) < 0;
+            glyph = 'steps'; route = back ? 'back' : glyph; priority = back ? 3 : 1;
+            label = floors > 0 ? 'Descend' : floors < 0 ? 'Ascend' : back ? 'Back' : 'Continue';
         } else if (o.group === 'exits' && o.to === previous) {
             glyph = 'steps'; route = 'back'; label = 'Back'; priority = 3;
         } else if (o.group === 'out' && o.tags.includes('Guild') && !o.more) {

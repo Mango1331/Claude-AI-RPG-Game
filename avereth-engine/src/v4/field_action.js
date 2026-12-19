@@ -51,7 +51,7 @@ export function fieldEvents(s, content, dice, emit, action) {
     if (act === 'guide') {
         emit({ t: 'party.member', d: { who: id, previous: 0, mode: 'follow', combat: false, at: s.scene.at, duty: o.work } });
     } else if (act === 'clear') {
-        const r = attemptEvents(s, content, dice, emit, { seq: 1, feature: id, aim: 'disable', quote: label });
+        const r = attemptEvents(s, content, dice, emit, { seq: 1, feature: id, aim: 'disable', quote: label, fieldWork: o.block === 'DISABLE' });
         text = r.line;
         success = r.status === 'resolved' && r.success !== false;
     } else if (act === 'stand') {

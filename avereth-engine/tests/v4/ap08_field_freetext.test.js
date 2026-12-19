@@ -183,6 +183,9 @@ test('AP-08 through the host: his message with the scripted planner answer books
         const step = outcome.resolutions.find((r) => r.type === 'field');
         assert.ok(step, JSON.stringify(outcome.resolutions));
         assert.equal(step.status, 'resolved');
-        assert.ok(events.some((e) => e.t === 'check.recorded' && e.d.feature === o.feature), 'the obstacle\'s own check');
+        assert.ok(!events.some(e => e.t === 'check.recorded' && e.d.feature === o.feature));
+        assert.equal(events.filter(e => e.t === 'time.advanced' && e.d.why === 'field work').reduce((n,e)=>n+e.d.minutes,0),10);
+        assert.equal(h.state().features[o.feature].status,'disabled');
+        assert.equal(h.state().quests[job.id].status,'active');
     });
 });

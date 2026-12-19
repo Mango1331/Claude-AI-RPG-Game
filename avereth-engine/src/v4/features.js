@@ -211,7 +211,10 @@ export function attemptEvents(s, content, dice, emit, c) {
     if (tool?.missing) return { status: 'refused', reason: 'no such tool', line: `CANNOT — he has no ${tool.name}: no roll, nothing changes.${hidden ? ` ${hidden}` : ''}` };
     const stat = STATS.includes(c.stat) ? c.stat : f.stat || (aim === 'disable' ? 'INT' : 'AGI');
     const difficulty = tool ? easier(f.difficulty || 'moderate', content.rules.exploration?.tool_eases ?? 1) : f.difficulty || 'moderate';
-    const r = check(s, content, dice, emit, { label: `${aim === 'pass' ? 'Past' : 'Disarm'} ${f.name}`, stat, difficulty, feature: f.id, aim, seq: c.seq });
+    // Only a listed, accessible physical job qualifies. Hazards, tools and hidden traps retain their checks.
+    const simple = c.fieldWork && f.work && aim === 'disable' && f.kind === 'obstacle' && f.difficulty === 'easy'
+        && !f.harm && !f.trigger && !hidden && !tool;
+    const r = simple ? { success: true, text: '10 minutes of work' } : check(s, content, dice, emit, { label: `${aim === 'pass' ? 'Past' : 'Disarm'} ${f.name}`, stat, difficulty, feature: f.id, aim, seq: c.seq });
     if (f.work && aim === 'disable') emit({ t: 'time.advanced', d: { minutes: 10, why: 'field work' } });
     const toolText = tool ? ` With ${tool.name} (${tool.used ? 'used up' : 'it stays his'}): one step easier.` : '';
     if (r.success) {

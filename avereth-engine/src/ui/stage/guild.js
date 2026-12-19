@@ -251,7 +251,9 @@ function contract(api, q, page) {
         termLines(s, content, q, sheet);
         destinations(api, q, sheet);
         for (const option of fieldOptions(s, raw))
-            actions.append(button(option.label, () => api.command(option.command), 'g-go', api.blocked));
+            actions.append(button(option.label, () => option.act === 'clear'
+                ? api.typed({kind:'field.clear',target:option.id}, option.label, {immediate:true})
+                : api.command(option.command), 'g-go', api.blocked));
         if (posted(q) || q.turnIn) {
             const selection = { kind: posted(q) ? 'quest.accept' : 'quest.turn_in', quest: q.id };
             const probe = validateActionSelection({ id: 'preview', ...selection }, s, content);

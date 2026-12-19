@@ -33,6 +33,7 @@ import { Readable } from 'node:stream';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = ['client', 'src', 'content', 'presets', 'lorebook'];
+const PUBLIC_FILES = ['style.css'];
 const TYPES = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
     '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
@@ -142,6 +143,13 @@ export function createHandler({ root = ROOT, savesDir, config = readConfig(), fe
                 let json;
                 try { json = JSON.parse(raw.toString('utf8')); } catch { return send(res, 400, { error: 'invalid JSON' }); }
                 if (json?.format !== 'avereth-session' || !Array.isArray(json.chat)) return send(res, 400, { error: 'not an Avereth session save' });
+                // single writer: a save another window wrote at the same or a later revision is never overwritten
+                try {
+                    const stored = JSON.parse(await fsp.readFile(file, 'utf8')).meta || {};
+                    const incoming = json.meta || {};
+                    if (stored.writer && incoming.writer && stored.writer !== incoming.writer && (stored.rev || 0) >= (incoming.rev || 0))
+                        return send(res, 409, { error: 'conflict', message: 'This campaign was saved from another window in the meantime.', rev: stored.rev || 0 });
+                } catch { /* no save yet, or an unreadable one: written fresh */ }
                 await fsp.mkdir(savesDir, { recursive: true });
                 const tmp = `${file}.${process.pid}.${Date.now()}.tmp`;
                 await fsp.writeFile(tmp, raw);
@@ -163,7 +171,7 @@ export function createHandler({ root = ROOT, savesDir, config = readConfig(), fe
         if (rel === '/' || rel === '') rel = '/client/index.html';
         const file = path.resolve(root, `.${rel}`);
         const top = path.relative(root, file).split(path.sep)[0];
-        if (!file.startsWith(root + path.sep) || !PUBLIC.includes(top)) return send(res, 404, 'not found', 'text/plain');
+        if (!file.startsWith(root + path.sep) || !(PUBLIC.includes(top) || PUBLIC_FILES.includes(path.relative(root, file)))) return send(res, 404, 'not found', 'text/plain');
         try {
             const st = await fsp.stat(file);
             if (!st.isFile()) return send(res, 404, 'not found', 'text/plain');

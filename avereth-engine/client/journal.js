@@ -1,0 +1,193 @@
+// The story log of the standalone client: one entry per transcript message, rendered from the message and its
+// engine record. Display only; the session is the only writer.
+//
+//   greeting      -> chapter heading (place of the start)
+//   player input  -> your line (with the GUI choice it carries), or a compact command row for '#' commands
+//   System panel  -> a receipt card (the engine's booked result; a combat commentary above it in prose)
+//   session notice-> a notice card (offline refusal, dropped action, failed narration)
+//   narrator reply-> prose (streamed), the engine lines booked with it, the "what changed" chips, swipe / narrate
+//                    again / world-reading state on the latest reply
+// Entries are keyed by message index and re-rendered only when their signature changes, so a long campaign costs one
+// DOM update per changed message, not a rebuild of the log.
+import { rec, lastReplyIndex, lastPlayerIndex } from '../src/host.js';
+import { turnChanges } from '../src/ui/model/turn_changes.js';
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ICON = { where: '⌖', time: '◷', res: '♥', xp: '✦', coin: '◎', items: '⚱', quest: '✉', people: '☉', check: '⚄', note: '!' };
+
+/** Narrator prose: paragraphs, *emphasis*, **strong**, > quotes. Everything else is text. */
+export function proseHtml(text) {
+    const blocks = String(text || '').replace(/\r/g, '').split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
+    return blocks.map((b) => {
+        let h = esc(b).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>').replace(/\n/g, '<br>');
+        if (/^&gt;\s?/.test(b)) return `<blockquote>${h.replace(/^&gt;\s?/, '').replace(/<br>&gt;\s?/g, '<br>')}</blockquote>`;
+        return `<p>${h}</p>`;
+    }).join('');
+}
+
+/** A System panel message -> {comment, sections: [{title, lines}]} */
+export function receiptOf(mes) {
+    const text = String(mes || '');
+    const comment = text.match(/^\*([^]*?)\*\n\n```/)?.[1] || null;
+    const body = [...text.matchAll(/```\n?([^]*?)```/g)].map((m) => m[1]).join('\n').trim() || text.trim();
+    const sections = [];
+    for (const raw of body.split('\n')) {
+        const head = raw.match(/^\[SYSTEM\s*\/\/\s*([^\]]+)\]\s*$/);
+        if (head || !sections.length) sections.push({ title: head ? head[1].trim() : '', lines: [] });
+        if (!head) sections.at(-1).lines.push(raw);
+    }
+    return { comment, sections: sections.map((s) => ({ title: s.title, lines: s.lines.join('\n').trim() })).filter((s) => s.title || s.lines) };
+}
+
+function kindOf(m, i) {
+    if (i === 0) return 'chapter';
+    if (m.extra?.avereth_session_notice) return 'notice';
+    if (m.is_user) return m.is_system ? 'command' : 'you';
+    if (m.is_system) return 'receipt';
+    return 'reply';
+}
+
+/**
+ * @param {object} o
+ * @param {HTMLElement} o.root the log element
+ * @param {object} o.session
+ * @param {object} o.content
+ * @param {object} o.projection src/ui/projection.js (cached folds for the chips)
+ * @param {(action: string, detail: object) => void} o.act the client's actions (rewind, swipe, renarrate, reread)
+ * @param {() => {chips: boolean}} o.prefs
+ */
+export function createJournal({ root, session, content, projection, act, prefs }) {
+    const nodes = new Map();      // index -> {el, sig}
+    let streamingIndex = null;
+
+    function chipsFor(chat, u, r) {
+        if (!prefs().chips || u < 0) return '';
+        try {
+            const models = projection.turns(chat, [[u, r]], (before, after) => turnChanges(before, after, rec(chat[u]), chat[r]?.is_system ? null : rec(chat[r]), content));
+            const model = models.get(r);
+            if (!model?.items?.length) return '';
+            return `<div class="avc-chips" aria-label="What changed">${model.items.map((x) => `<span class="avc-chip" data-tone="${esc(x.tone || '')}">${ICON[x.group] || ''} ${esc(x.text)}</span>`).join('')}</div>`;
+        } catch { return ''; }
+    }
+    // the player message a reply or receipt answers
+    const playerBefore = (chat, i) => { for (let k = i - 1; k > 0; k--) { if (chat[k]?.is_user) return k; if (!chat[k]?.is_system && !chat[k]?.is_user) return -1; } return -1; };
+
+    function html(m, i, chat) {
+        const kind = kindOf(m, i);
+        if (kind === 'chapter') {
+            const place = String(m.mes).match(/Location:\s*([^`\n]+)/)?.[1]?.trim();
+            return `<div class="avc-chapter"><b>${esc(place || 'Avereth')}</b><span>A new story begins</span></div>`;
+        }
+        if (kind === 'notice') {
+            const r = receiptOf(m.mes);
+            const bad = ['narration_failed', 'error', 'blocked'].includes(m.extra.avereth_session_notice);
+            const again = m.extra.avereth_session_notice === 'narration_failed' && i === chat.length - 1;
+            return `<div class="avc-notice${bad ? ' avc-bad' : ''}">${r.sections.map((s) => esc(s.lines || s.title)).join('<br>')}${again ? ` <button class="avc-btn avc-small" data-act="renarrate">Narrate again</button>` : ''}</div>`;
+        }
+        if (kind === 'you' || kind === 'command') {
+            const input = m.extra?.avereth_action_input;
+            const rewind = `<button class="avc-btn avc-small avc-ghost avc-rewind" data-act="rewind" data-index="${i}" title="Rewind to before this turn" aria-label="Rewind to before this turn">↶</button>`;
+            if (kind === 'command') return `<div class="avc-cmd">› ${esc(m.mes)}</div>`;
+            const sel = input?.label && input.label !== m.mes ? `<span class="avc-sel">${input.mode === 'hud_roleplay' ? '◆' : '◇'} ${esc(input.label)}</span>` : '';
+            return `<div class="avc-you">${rewind}${esc(m.mes).replace(/\n/g, '<br>')}${sel}</div>`;
+        }
+        if (kind === 'receipt') {
+            const r = receiptOf(m.mes);
+            const u = playerBefore(chat, i);
+            return `<div class="avc-receipt">${r.comment ? `<div class="avc-comment">${esc(r.comment)}</div>` : ''}${r.sections.map((s) => `${s.title ? `<h3>${esc(s.title)}</h3>` : ''}${s.lines ? `<pre>${esc(s.lines)}</pre>` : ''}`).join('')}${chipsFor(chat, u, i)}</div>`;
+        }
+        // reply
+        const record = rec(m);
+        const latest = i === lastReplyIndex(chat, chat.length) && i > lastPlayerIndex(chat);
+        const u = playerBefore(chat, i);
+        // the engine lines booked with this reply (SillyTavern shows them as a System panel above the prose); inline-code
+        // marks of the chat markdown are dropped
+        const lines = typeof record?.panel === 'string' ? record.panel.trim().split('\n').map((l) => l.replace(/^`|`$/g, '')).join('\n') : '';
+        const panel = lines ? `<div class="avc-receipt avc-booked"><pre>${esc(lines)}</pre></div>` : '';
+        const world = record?.extraction?.status;
+        const tools = [];
+        if (m.extra?.avereth_chronicle) tools.push('<span class="avc-badge" title="Told by the offline chronicle (no language model)">Chronicle</span>');
+        if (world === 'pending') tools.push('<span class="avc-badge avc-reading">Reading the world…</span>');
+        if (world === 'failed') tools.push('<span class="avc-badge avc-failed">World reading failed</span> <button class="avc-btn avc-small" data-act="reread">Apply again</button>');
+        if (latest && i === streamingIndex) { /* no tools while it streams */ }
+        else if (latest && u > 0) {
+            const n = m.swipes?.length || 1, k = (m.swipe_id ?? 0);
+            if (n > 1) tools.push(`<button class="avc-btn avc-small avc-ghost" data-act="swipe" data-index="${i}" data-k="${k - 1}" ${k <= 0 ? 'disabled' : ''} aria-label="Previous telling">◀</button><span>${k + 1}/${n}</span><button class="avc-btn avc-small avc-ghost" data-act="swipe" data-index="${i}" data-k="${k + 1}" ${k >= n - 1 ? 'disabled' : ''} aria-label="Next telling">▶</button>`);
+            tools.push('<button class="avc-btn avc-small avc-ghost" data-act="renarrate" title="A new telling of this turn; the engine results stay as booked">Narrate again</button>');
+        }
+        return `${panel}<div class="avc-prose">${proseHtml(m.mes)}</div>${i === streamingIndex ? '' : chipsFor(chat, u, i)}${tools.length ? `<div class="avc-entry-tools">${tools.join(' ')}</div>` : ''}`;
+    }
+
+    function signature(m, i, chat) {
+        const r = rec(m);
+        return [m.mes?.length, m.mes?.slice(-24), m.swipe_id, m.swipes?.length, m.is_system, r?.events?.length, r?.extraction?.status, i === streamingIndex,
+            i === lastReplyIndex(chat, chat.length), i === chat.length - 1, lastPlayerIndex(chat), prefs().chips].join('|');
+    }
+
+    function renderOne(i) {
+        const chat = session.chat;
+        const m = chat[i];
+        let entry = nodes.get(i);
+        if (!m) { entry?.el.remove(); nodes.delete(i); return; }
+        const sig = signature(m, i, chat);
+        if (entry && entry.sig === sig) return;
+        if (!entry) {
+            const el = document.createElement('article');
+            el.className = 'avc-entry';
+            el.dataset.index = String(i);
+            const next = [...nodes.keys()].filter((k) => k > i).sort((a, b) => a - b)[0];
+            if (next !== undefined) root.insertBefore(el, nodes.get(next).el); else root.append(el);
+            entry = { el, sig: null };
+            nodes.set(i, entry);
+        }
+        entry.el.className = `avc-entry avc-k-${kindOf(m, i)}${i === streamingIndex ? ' avc-streaming' : ''}`;
+        entry.el.innerHTML = html(m, i, chat);
+        entry.sig = sig;
+    }
+
+    /** Bring the log in line with the transcript (cheap: only changed entries are rendered). */
+    function sync() {
+        const chat = session.chat;
+        for (const k of [...nodes.keys()]) if (k >= chat.length) { nodes.get(k).el.remove(); nodes.delete(k); }
+        for (let i = 0; i < chat.length; i++) renderOne(i);
+        notices();
+    }
+
+    /** Streaming: only the prose of one entry changes, no chips or tools until it is done. */
+    function stream(index, text) {
+        streamingIndex = index;
+        const entry = nodes.get(index);
+        const prose = entry?.el.querySelector('.avc-prose');
+        if (!prose) { renderOne(index); return; }
+        prose.innerHTML = proseHtml(text);
+        entry.el.classList.add('avc-streaming');
+    }
+    function streamEnd() { const i = streamingIndex; streamingIndex = null; if (i != null) { const e = nodes.get(i); if (e) e.sig = null; } }
+
+    root.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-act]');
+        if (!b || b.disabled) return;
+        act(b.dataset.act, { index: Number(b.dataset.index), k: Number(b.dataset.k) });
+    });
+    // the session's transient notices (offline refusal, dropped action, failed narration): after the log, never in it
+    const tail = document.createElement('div');
+    tail.className = 'avc-notices';
+    tail.setAttribute('aria-live', 'assertive');
+    function notices() {
+        if (!tail.isConnected) root.after(tail);
+        const list = session.notices();
+        tail.innerHTML = list.map((n) => {
+            const bad = ['narration_failed', 'error', 'blocked'].includes(n.kind);
+            const again = ['narration_failed', 'stopped', 'cut'].includes(n.kind) ? ' <button class="avc-btn avc-small" data-act="renarrate">Narrate again</button>' : '';
+            return `<div class="avc-notice${bad ? ' avc-bad' : ''}" data-notice="${n.id}">${esc(n.text)}${again} <button class="avc-btn avc-small avc-ghost" data-act="dismiss" data-index="${n.id}" aria-label="Dismiss">✕</button></div>`;
+        }).join('');
+    }
+    tail.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-act]');
+        if (!b) return;
+        if (b.dataset.act === 'dismiss') { session.dismissNotice(Number(b.dataset.index)); notices(); return; }
+        act(b.dataset.act, {});
+    });
+    function reset() { nodes.clear(); root.innerHTML = ''; streamingIndex = null; notices(); }
+    return { sync, stream, streamEnd, reset, renderOne, notices };
+}

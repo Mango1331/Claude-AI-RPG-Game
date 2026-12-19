@@ -92,13 +92,16 @@ test('rewind is a branch: the state equals the state at that point and the story
     await session.submit('I look around the verge.');
     await session.idle();
     assert.notEqual(stateKey(session), atMark);
-    assert.equal(await session.rewind(mark), true);
+    const branch = await session.rewind(mark);
+    assert.ok(branch && branch.meta.branch_of === session.meta.id, 'the discarded branch comes back as a save of its own');
+    assert.ok(branch.chat.length > mark);
     assert.equal(session.chat.length, mark);
     assert.equal(stateKey(session), atMark);
     const r = await session.submit('I look around the verge again.');
     assert.equal(r.action, 'narrated');
     await session.idle();
-    assert.equal(await session.rewind(0), false, 'the greeting cannot be rewound away');
+    assert.equal(await session.rewind(0), null, 'the greeting cannot be rewound away');
+    assert.equal(await session.rewind(session.chat.length - 1), null, 'only the start of a turn (a player message) is a rewind point');
 });
 
 test('narrate again adds a swipe; the engine results stay booked and earlier swipes keep their record', async () => {
@@ -125,14 +128,15 @@ test('a failed narration removes the empty reply, keeps the booked results and c
     script.fail = Object.assign(new Error('provider overloaded'), { code: 'LLM_PROVIDER' });
     const r = await session.submit('I look around the verge.');
     assert.equal(r.action, 'narration_failed');
-    const last = session.chat.at(-1);
-    assert.equal(last.extra.avereth_session_notice, 'narration_failed');
-    assert.match(last.mes, /NO STORY TEXT/);
+    assert.equal(session.chat.length, r.index + 1, 'the empty reply is removed; no row is added');
+    const [n] = session.notices();
+    assert.equal(n.kind, 'narration_failed');
+    assert.match(n.text, /NO STORY TEXT/);
     assert.ok(rec(session.chat[r.index])?.events?.length, 'the engine results stand on the player message');
     const again = await session.renarrate();
     assert.equal(again.action, 'narrated');
     await session.idle();
-    assert.ok(!session.chat.some((m) => m.extra?.avereth_session_notice === 'narration_failed'), 'the notice is replaced by the story');
+    assert.deepEqual(session.notices(), [], 'the notice is gone with the story');
     assert.equal(session.chat.at(-1).mes, 'The road lay quiet under a pale sky.');
 });
 
@@ -143,7 +147,7 @@ test('stop cancels a running narration without losing the turn', async () => {
     session.on('stream', () => { if (!stopped) { stopped = true; session.stop(); } });
     const r = await session.submit('I look around the verge.');
     assert.equal(r.action, 'narration_failed');
-    assert.match(session.chat.at(-1).mes, /NARRATION STOPPED/);
+    assert.match(session.notices().at(-1).text, /NARRATION STOPPED/);
     assert.equal(session.status, 'idle');
 });
 
@@ -155,7 +159,8 @@ test('offline: free text is refused before anything is booked; # commands and cr
     const before = session.chat.length;
     const r = await session.submit('I sneak toward the town gate.');
     assert.equal(r.action, 'offline_refused');
-    assert.equal(session.chat.length, before + 1, 'only the notice is added');
+    assert.equal(session.chat.length, before, 'nothing is added to the transcript');
+    assert.match(session.notices().at(-1).text, /^OFFLINE/);
     assert.ok(!session.chat.some((m) => m.is_user && /sneak/.test(m.mes)), 'the refused text never enters the log');
     assert.equal((await session.submit('#status')).action, 'receipt');
     assert.deepEqual(calls, []);
@@ -227,7 +232,7 @@ test('type-ahead of GUI actions: a queued selection is checked again on the worl
     const here = { ...again.input, id: 'sel-drop', selection: { ...again.input.selection, to: town.to } };
     const rc = await session.submit(town.label, { actionInput: here });
     assert.equal(rc.action, 'stale_refused');
-    assert.match(session.chat.at(-1).mes, /ACTION DROPPED/);
+    assert.match(session.notices().at(-1).text, /ACTION DROPPED/);
     assert.ok(!session.chat.some((m) => m.is_user && m.extra?.avereth_action_input?.id === here.id), 'a dropped selection never enters the log');
 });
 

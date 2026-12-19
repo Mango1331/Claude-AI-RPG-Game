@@ -97,3 +97,16 @@ test('configuration: environment first, roles per model', () => {
     assert.deepEqual(c.models, { narrator: 'a', extractor: 'b' });
     assert.match(readConfig({}, '/nonexistent').endpoint, /openrouter\.ai/);
 });
+
+test('saves: a second window cannot overwrite a newer save of the first (409)', async () => {
+    const t = await server({ config: { endpoint: 'http://up', key: '', models: {} } });
+    try {
+        const save = (writer, rev) => ({ format: 'avereth-session', version: 1, meta: { id: 'c', title: 't', rev, writer }, chat: [] });
+        const put = (s) => t.api('/api/saves/c', { method: 'PUT', body: JSON.stringify(s) });
+        assert.equal((await put(save('A', 10))).status, 200);
+        assert.equal((await put(save('B', 10))).status, 409, 'B opened rev 10 too; A already wrote it');
+        assert.equal((await put(save('A', 11))).status, 200, 'the first window plays on');
+        assert.equal((await put(save('B', 12))).status, 200, 'a window that reloaded (newer revision) may write');
+        assert.equal((await (await t.api('/api/saves/c')).json()).meta.writer, 'B');
+    } finally { await t.close(); }
+});

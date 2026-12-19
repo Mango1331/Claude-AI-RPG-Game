@@ -27,7 +27,7 @@ const FIGHT_CLOSED = new Set(['travel', 'quests', 'trade', 'rest']);
 /** The status bar as HTML (pure; tested against archived states). */
 export function statusHtml(m) {
     if (!m) return '';
-    const hints = [m.freePoints ? `${m.freePoints} free attribute points` : '', m.offers ? `${m.offers} pending${m.offers === 1 ? 's' : ''} Offer${m.offers === 1 ? '' : 'e'}` : ''].filter(Boolean);
+    const hints = [m.freePoints ? `${m.freePoints} free attribute points` : '', m.offers ? `${m.offers} pending offer${m.offers === 1 ? '' : 's'}` : ''].filter(Boolean);
     const party = m.party.map((p) => `<span class="av-mark${p.here ? '' : ' av-off'}" title="${esc(p.mode === 'wait' ? 'waits' : p.here ? 'follows' : 'absent')}">${esc(p.label)}${p.here && p.hp !== null ? ` <small>${p.hp}/${p.max}</small>` : ''}</span>`).join('');
     return `<div class="av-status${m.dead ? ' av-dead' : ''}">`
         + `<div class="av-status-id"><span class="av-status-name">${esc(m.name)}</span><span class="av-status-meta">Level ${esc(m.level)} · ${esc(m.cls)} · Rank ${esc(m.power)}${m.guild ? ` · Guild ${esc(m.guild)}` : ''}${m.combat ? ' · <b class="av-fight">In combat</b>' : ''}</span></div>`

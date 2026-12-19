@@ -948,8 +948,18 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     const c=context(),e=c.eventTypes;
     c.eventSource.on(e.GENERATION_ENDED,()=>{generating=false;updateStatus();});
     c.eventSource.on(e.GENERATION_STARTED,started);c.eventSource.on(e.GENERATION_AFTER_COMMANDS,reserve);c.eventSource.on(e.MESSAGE_SENT,bind);
+    // Hosts without SillyTavern's message events (the standalone client, client/composer_host.js): after
+    // GENERATION_AFTER_COMMANDS the host takes the reserved input and binds it to its own player message itself; the draft
+    // it came from is done. SillyTavern keeps the MESSAGE_SENT binding above (this is never called there).
+    function take(){
+        const c=context(),p=c.chatMetadata.pending_action_input;if(!p)return null;
+        delete c.chatMetadata.pending_action_input;
+        drafts.delete(originKey(p.input.origin));if(capture)capture.bound=p.index;
+        clearControls();refresh();
+        return p;
+    }
     // Reload may finish only an exact persisted reservation. No draft is inferred from an arbitrary user message.
     async function resume(){try{if(context().chatMetadata.pending_action_input)await bind(context().chatMetadata.pending_action_input.index);refresh();}catch(e){tell(e.message);}}
-    return {refresh,updateStatus,guard,resume,stageState,stageChoice,actions,hub,tradeHandlers,proposeTyped,sendSystem,
+    return {refresh,updateStatus,guard,resume,take,stageState,stageChoice,actions,hub,tradeHandlers,proposeTyped,sendSystem,
         onStageUpdate:fn=>{stageUpdate=fn;},invalidate:reason=>{if(capture)capture.blocked=reason;if(armedUI)armedUI.blocked=reason;},inspect:()=>({capture,binding:!!binding}),selected:()=>draft()};
 }

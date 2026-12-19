@@ -71,8 +71,10 @@ export function substitute(text, { user = 'Player', char = 'Avereth' } = {}) {
  */
 export function composeNarratorRequest({ chat, u, engineBlock, loreKeys = [], preset, contract, lorebook = null, historyTurns = 4, user = 'Player' }) {
     const { style, outputContract, sampling } = presetParts(preset);
-    // the prompt copy of the history: shallow copies, so projectPromptHistory never touches the saved transcript
-    const history = chat.slice(0, u + 1).map((m) => (m ? { ...m } : m));
+    // the prompt copy of the history, as SillyTavern hands it to the interceptor (coreChat): System rows (receipts, '#'
+    // command inputs, notices) are not story and are left out BEFORE the projection counts the kept turns; shallow
+    // copies, so projectPromptHistory never touches the saved transcript
+    const history = chat.slice(0, u + 1).filter((m) => m && !m.is_system).map((m) => ({ ...m }));
     const projection = projectPromptHistory(history, { keepTurns: historyTurns, currentInput: chat[u] });
     const visible = history.filter((m) => m && !m.is_system && typeof m.mes === 'string' && m.mes.trim());
     const lore = activateLore(lorebook, { messages: visible, loreKeys });

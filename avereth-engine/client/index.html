@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Avereth</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/client/client.css">
+</head>
+<body class="avc">
+<a class="avc-skip" href="#send_textarea">Skip to the input</a>
+
+<!-- Title: start, continue, load, import -->
+<section id="avc-title" class="avc-title" aria-labelledby="avc-title-h">
+  <div class="avc-title-card">
+    <h1 id="avc-title-h">Avereth</h1>
+    <p class="avc-lede">A persistent high-fantasy world. You write what your hero does; the engine keeps every number honest.</p>
+    <div id="avc-mode-note" class="avc-note" role="status"></div>
+    <div class="avc-title-actions">
+      <button id="avc-continue" class="avc-btn avc-primary" type="button" hidden>Continue</button>
+      <button id="avc-new-open" class="avc-btn" type="button">New campaign</button>
+      <button id="avc-import" class="avc-btn" type="button">Import save or SillyTavern chat…</button>
+      <button id="avc-settings-open-title" class="avc-btn avc-ghost" type="button">Settings</button>
+    </div>
+    <form id="avc-new" class="avc-new" hidden>
+      <fieldset>
+        <legend>Where does your story begin?</legend>
+        <div class="avc-towns" id="avc-towns"></div>
+      </fieldset>
+      <label class="avc-field">Your name (how the narrator addresses you)
+        <input id="avc-persona" name="persona" autocomplete="off" maxlength="40" value="Player">
+      </label>
+      <div class="avc-row"><button class="avc-btn avc-primary" type="submit">Begin</button><button class="avc-btn avc-ghost" type="button" id="avc-new-cancel">Cancel</button></div>
+    </form>
+    <h2 class="avc-h2">Saved campaigns</h2>
+    <ul id="avc-saves" class="avc-saves" aria-live="polite"></ul>
+  </div>
+</section>
+
+<!-- Game -->
+<div id="avc-game" class="avc-game" hidden>
+  <header id="avc-top" class="avc-top">
+    <div id="avc-hud" class="avc-hud" aria-label="Character status"></div>
+    <nav class="avc-top-actions" aria-label="Game">
+      <button id="avc-palette-open" class="avc-btn avc-ghost" type="button" aria-keyshortcuts="Control+K">Actions <kbd>Ctrl K</kbd></button>
+      <button id="avc-menu-open" class="avc-btn avc-ghost" type="button" aria-haspopup="dialog">Menu</button>
+    </nav>
+  </header>
+  <main class="avc-main">
+    <section class="avc-story" aria-label="Story">
+      <div id="avc-log" class="avc-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+    </section>
+    <aside id="avc-side" class="avc-side" aria-label="Actions and character"></aside>
+  </main>
+  <footer class="avc-foot">
+    <div id="avc-phase" class="avc-phase" role="status" aria-live="polite"></div>
+    <form id="send_form" class="avc-input" autocomplete="off">
+      <label for="send_textarea" class="avc-visually-hidden">What do you do?</label>
+      <textarea id="send_textarea" rows="2" placeholder="What do you do? (Enter to send · Shift+Enter for a new line)"></textarea>
+      <div class="avc-input-buttons">
+        <button id="send_but" class="avc-btn avc-primary" type="button">Send</button>
+        <button id="avc-stop" class="avc-btn" type="button" hidden aria-keyshortcuts="Escape">Stop</button>
+      </div>
+    </form>
+  </footer>
+</div>
+
+<!-- Action search (Ctrl+K) -->
+<dialog id="avc-palette" class="avc-dialog avc-palette" aria-label="Action search">
+  <form method="dialog" class="avc-palette-form">
+    <input id="avc-palette-q" type="search" placeholder="Search actions, places, commands…" aria-controls="avc-palette-list" autocomplete="off">
+    <ul id="avc-palette-list" role="listbox" class="avc-palette-list"></ul>
+    <p class="avc-note">↑↓ choose · Enter do it now · Shift+Enter put it in the input with your own words · Esc close</p>
+  </form>
+</dialog>
+
+<!-- Menu -->
+<dialog id="avc-menu" class="avc-dialog" aria-label="Menu">
+  <form method="dialog" class="avc-menu">
+    <h2>Menu</h2>
+    <button class="avc-btn" value="export">Export save (.json)</button>
+    <button class="avc-btn" value="export-st">Export for SillyTavern (.jsonl)</button>
+    <button class="avc-btn" value="timeline">Timeline &amp; rewind…</button>
+    <button class="avc-btn" value="stats">Performance of this session</button>
+    <button class="avc-btn" value="settings">Settings</button>
+    <button class="avc-btn" value="title">Back to title</button>
+    <button class="avc-btn avc-ghost" value="close">Close</button>
+  </form>
+</dialog>
+
+<!-- Settings -->
+<dialog id="avc-settings" class="avc-dialog" aria-label="Settings">
+  <form method="dialog" id="avc-settings-form" class="avc-settings">
+    <h2>Settings</h2>
+    <fieldset>
+      <legend>Language model</legend>
+      <p id="avc-llm-note" class="avc-note"></p>
+      <label class="avc-field">Mode
+        <select name="llm">
+          <option value="server">Through the local server (key stays on this computer)</option>
+          <option value="offline">Offline (engine + chronicle, no model)</option>
+          <option value="direct">Direct from the browser (key stored in this browser)</option>
+        </select>
+      </label>
+      <div class="avc-direct">
+        <label class="avc-field">Endpoint <input name="endpoint" placeholder="https://openrouter.ai/api/v1/chat/completions"></label>
+        <label class="avc-field">API key <input name="key" type="password" autocomplete="off"></label>
+      </div>
+      <label class="avc-field">Narrator model <input name="m_narrator" placeholder="(server default)"></label>
+      <label class="avc-field">Planner model <input name="m_planner" placeholder="(narrator model)"></label>
+      <label class="avc-field">Extractor model <input name="m_extractor" placeholder="(narrator model)"></label>
+      <label class="avc-field">Reasoning effort <select name="reasoning"><option value="">(preset: low)</option><option>low</option><option>medium</option><option>high</option></select></label>
+    </fieldset>
+    <fieldset>
+      <legend>Reading</legend>
+      <label class="avc-field">Text size <select name="scale"><option value="0.9">Small</option><option value="1">Normal</option><option value="1.15">Large</option><option value="1.3">Very large</option></select></label>
+      <label class="avc-check"><input type="checkbox" name="chips" checked> Show “what changed” under each turn</label>
+      <label class="avc-check"><input type="checkbox" name="motion"> Reduce motion</label>
+    </fieldset>
+    <div class="avc-row"><button class="avc-btn avc-primary" value="save">Save</button><button class="avc-btn avc-ghost" value="cancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<!-- Timeline -->
+<dialog id="avc-timeline" class="avc-dialog" aria-label="Timeline">
+  <form method="dialog">
+    <h2>Timeline</h2>
+    <p class="avc-note">Rewind to before any of your turns. The rewound part is discarded (export first if you want to keep it).</p>
+    <ol id="avc-timeline-list" class="avc-timeline"></ol>
+    <div class="avc-row"><button class="avc-btn avc-ghost" value="close">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="avc-stats" class="avc-dialog" aria-label="Session performance">
+  <form method="dialog"><h2>Session performance</h2><div id="avc-stats-body"></div><div class="avc-row"><button class="avc-btn avc-ghost" value="close">Close</button></div></form>
+</dialog>
+
+<div id="avc-toast" class="avc-toast" role="alert" hidden></div>
+<script type="module" src="/client/app.js"></script>
+</body>
+</html>

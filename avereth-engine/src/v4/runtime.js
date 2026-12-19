@@ -13,6 +13,7 @@ import { tradeDraft } from '../trade_input.js';
 import { localTradePanel, tradeLocalOf, untoldTrade } from './counter.js';
 import { huntComment } from './quarry.js';
 import { guildRoutine, localGuildPanel, readArrivalBoard } from './guild_routine.js';
+import { localTravel } from './local_travel.js';
 import { nativeAction } from './native_actions.js';
 import { localApproach } from './travel_continuation.js';
 // Runtime V4 on a chat transcript (docs/RUNTIME_V4_PLAN.md §3): the host side of a V4 campaign. The same message
@@ -980,6 +981,9 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
                     r.command = { panels: [lines.join('\n')], llm: null };
                 }
             }
+            // Local travel (setting travelNarration, local_travel.js): a plain HUD walk back to a place he has been to books its
+            // arrival here (the turn end of an empty reply); SillyTavern leaves the setting unset ('always': every walk told)
+            if (!specialTurn(r)) localTravel({ before, r, outcome, settings, content, plain: !ownWords(actionInput) && !!actionInput?.generated });
             if (mode !== 'narrated' && !r.action_error && outcome?.kind === 'combat') {
                 const t1 = Date.now();
                 const done = after(before, r.events);

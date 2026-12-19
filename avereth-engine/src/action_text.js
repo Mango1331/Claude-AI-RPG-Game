@@ -81,7 +81,9 @@ function sentence(selection, state, content) {
             case 'guild.promote': return 'I ask the clerk to check my record and test my rank with the Powerstone.';
             case 'field.clear': return `I remove ${clean(state.features[s.target].name)}.`;
             case 'quest.accept': return `I take on the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;
-            case 'quest.turn_in': return `I hand in the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;
+            // MV-03 (.317): his explicit claim of the reached partial tier reads as that, never as a full hand-in
+            case 'quest.turn_in': return s.partial === true ? `I settle only the part of the contract I reached: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`
+                : `I hand in the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;
             case 'quest.abandon': return `I give up the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;
             case 'guild.register': return registrationCommand(s).quote;
             case 'board.read': return 'I read the notices on the board.';

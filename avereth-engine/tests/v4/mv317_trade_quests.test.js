@@ -20,6 +20,7 @@ import { itemTraits } from '../../src/v4/items.js';
 import { learningNeed } from '../../src/v4/growth.js';
 import { inventoryModel, questsModel } from '../../src/ui/model/panes.js';
 import { validateActionSelection } from '../../src/action_input.js';
+import { naturalText } from '../../src/action_text.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
 import { today } from '../../src/v4/domain.js';
 import { FAMILIES, bookOffer, worldView, offerWhy } from '../../src/v4/quests/index.js';
@@ -214,8 +215,10 @@ test('MV-03 · a reached partial tier is his explicit claim at a desk: a typed f
     assert.ok(v.ok, v.reason);
     assert.deepEqual(v.mapped.commands, [{ seq: 1, type: 'quest.turn_in', quest: q.id, partial: true }]);
     assert.deepEqual([v.preview.pay, v.preview.partial], [q.settle.partial.pay_gold, 'the site reached']);
+    assert.match(naturalText(sel, s, c), /^I settle only the part of the contract I reached: /, 'the message says the claim');
+    assert.match(naturalText({ kind: 'quest.turn_in', quest: q.id }, s, c), /^I hand in the contract: /);
     const gold = s.entities.pc.sheet.gold;
-    const done = playerTurnV4(s, c, 'I settle the part I did.', { c: true, commands: v.mapped.commands }).state;
+    const done = playerTurnV4(s, c, naturalText(sel, s, c), { c: true, commands: v.mapped.commands }).state;
     assert.deepEqual([done.quests[q.id].status, done.quests[q.id].result], ['completed', 'partial']);
     assert.equal(done.entities.pc.sheet.gold - gold, q.settle.partial.pay_gold);
     // a contract without a partial tier: the field is refused

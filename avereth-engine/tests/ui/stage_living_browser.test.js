@@ -87,12 +87,15 @@ test('299 · gate, jointed party, skip, map modes, local hiding and atlas neighb
     // multiple browser paints between them, the exact same journey must remain.
     assert.deepEqual(await p.evaluate(async()=>{
         const {stage,chat,change}=probe,route=document.querySelector('.avv-journey');
-        const i=chat.push({mes:'Die Straße',swipe_id:0})-1;
+        const i=chat.push({mes:'Die Straße',extra:{avereth:{extraction:{status:'pending'}}}})-1;
         const leave=stage.accept(chat,i);
         const paint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
         change('');await paint();
         const held=route.isConnected && !route.dataset.result;
-        change('Updating world');leave();await paint();
+        chat[i].swipe_id=0;
+        leave();await paint();
+        if(!route.isConnected)throw Error('dropped before X');
+        change('Updating world');await paint();
         const resumed=route.isConnected && !route.dataset.result;
         return [held,resumed];
     }),[true,true]);
@@ -170,6 +173,7 @@ test('299 · combat through the shared composer, no implicit draft, reset and ex
             await p.selectOption('[data-ac-speed]','3');
             await p.waitForSelector('.ac-cinema',{state:'detached'});
         }else{
+            assert.equal(await p.inputValue('[data-ac-speed]'),'3');
             await p.click('[data-ac-skip]');
             await p.click('#play');
             await p.waitForSelector('[data-duel] .ac-cinema');
@@ -320,4 +324,28 @@ test('315 · only a moving secondary action offers a step target on the combat s
         if(kind==='move')await step.click();
         else assert.equal(await p.locator('[data-step]').count(),0,key);
     }
+});
+
+test('Local advance and retreat show only committed positions. Reduced and Off respect the preference',{skip},async t=>{
+    const {p,scene}=await open(t);
+    await scene('gate');
+    const result=await p.evaluate(async()=>{
+        const {playStep}=await import('/src/ui/stage/frame.js');
+        const host=document.createElement('div');
+        host.innerHTML='<div data-continuity="pc"></div>';
+        document.body.append(host);
+        const run=(a,b,motion)=>{
+            const state=band=>({scene:{at:'street',positions:{foe:{band}}}});
+            const stop=playStep(host,{receipt:{events:[{t:'scene.position',d:{id:'foe',band:b}}],after:state(b)},before:state(a),motion,pace:1});
+            const data=[host.innerText,host.getAnimations({subtree:true}).length];
+            stop?.();
+            return data;
+        };
+        return [run('LONG','SHORT','full'),run('SHORT','MEDIUM','reduced'),run('MEDIUM','LONG','off'),run('LONG','LONG','full')];
+    });
+    assert.match(result[0][0],/Sprint.*LONG.*SHORT/);
+    assert.equal(result[0][1],1);
+    assert.match(result[1][0],/Step.*SHORT.*MEDIUM/);
+    assert.equal(result[1][1],0);
+    assert.deepEqual(result.slice(2),[['',0],['',0]]);
 });

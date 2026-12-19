@@ -182,6 +182,19 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
         if (!l) return;
         const head = el('div','ct-focus');
         head.append(el('strong','',l.what));
+        const terms = button('Negotiate', event=>{
+            if(locked || api.blocked || event.detail>1)return;
+            const ask=state=>tradeDraft(state,content,{kind:'trade.ask',party,offer:r.offer.id,focus:l.id});
+            if (trade.revision()!==stamp) return api.notify('Trade changed. Reopen the offer.');
+            const now=ask(trade.live());
+            if (!now.ok || JSON.stringify(now)!==JSON.stringify(ask(s))) return api.notify('Offer changed. Select again.');
+            locked=true;
+            if(trade.submit(now,stamp,false))api.close();
+            else locked=false;
+        });
+        terms.title='Ask about this item. No purchase, sale or discount is confirmed.';
+        terms.disabled=!!api.blocked;
+        head.append(terms);
         if (fit?.preview) {
             const toggle = button(tried ? 'Reset' : 'Try on', () => {
                 inspect(r,!tried);

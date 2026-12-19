@@ -43,6 +43,9 @@ export function voyagePlan(api,selection) {
         enter:selection?.enter ?? (c?.relation==='enter' && target===s.scene.at)});
     if(move==='continue' && typeof leg?.to==='string')
         o=travelChoice(s,content,{kind:'go',to:leg.to}) || o;
+    // A sublocation discovered during local tracking has no road leg.
+    if (c?.type==='go' && target?.new && !o && !leg?.journey &&
+        events.some(e=>e.t==='cmd.interpreted' && e.d.commands?.some(a=>a.type==='activity' && a.kind==='search'))) return null;
     const from=placeClass(s,content);
     if(!from || (!o && !c)) return null;
     // A narrated journey can be an open search for a place not known yet.

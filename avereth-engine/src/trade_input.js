@@ -194,7 +194,7 @@ function basketDraft(s, content, party, rows, who) {
 }
 
 /** Freeze the displayed terms. Running the same function on send reconstructs them from live IDs. */
-export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
+export function tradeDraft(s, content, {kind, party, offer = null, rows = [], focus = null}) {
     if (!tradePartners(s).includes(party)) return fail('That person is unavailable here.');
     // Keep an established description when all of it is player-facing. No template, private role or true
     // name may fill an undisclosed part of the description in the visible request.
@@ -204,7 +204,7 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
     if (kind === 'trade.accept' && offer === null && Array.isArray(rows) && rows.some(r=>r?.offer))
         return basketDraft(s,content,party,rows,who);
     const live = offer && localOffers(s, party).find(o => o.id === offer);
-    const quote = !live && kind === 'trade.accept' && typeof offer === 'string' && (offer.startsWith('offer.counter.') || offer.startsWith('offer.gear.'))
+    const quote = !live && ['trade.accept','trade.ask'].includes(kind) && typeof offer === 'string' && (offer.startsWith('offer.counter.') || offer.startsWith('offer.gear.'))
         ? counterOffers(s, content, party).find(o => o.id === offer) : null;
     const o = live || quote;
     if (offer && !o) return fail('This offer is no longer available here.');
@@ -222,7 +222,12 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
             picks.push({name:object.name,units});
         }
         let label = 'I ask ' + who + ' what wares and prices are available.';
-        if (offer) label = 'I ask ' + who + ' for better terms on ' + o.lines.map(l => l.what).join(', ') + '. I have not accepted the deal.';
+        if (focus != null) {
+            const line = o && offerRows(s,o).rows.find(r=>r.line.id===focus && r.max>0)?.line;
+            if (!line) return fail('This item is no longer available.');
+            selection.focus=focus;
+            label = 'I ask '+who+' for better terms on '+line.what+' ('+line.price_gold+' Gold for '+(line.qty || 1)+'). I have not accepted the deal.';
+        } else if (offer) label = 'I ask ' + who + ' for better terms on ' + o.lines.map(l => l.what).join(', ') + '. I have not accepted the deal.';
         if (picks.length) label = 'I ask ' + who + ' for a bid on ' + describe(picks) + '. The goods stay mine until I accept.';
         return {ok:true, selection, label};
     }

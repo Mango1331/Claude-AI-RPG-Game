@@ -59,6 +59,7 @@ export function playSequence(overlay,api,result,arrange){
     const cinema=root.querySelector('.ac-cinema'),round=root.querySelector('.ac-round');
     const speed=root.querySelector('[data-ac-speed]'),skip=root.querySelector('[data-ac-skip]');
     speed.value=String([1,2,3].includes(api.pace)?api.pace:1);
+    speed.onchange=()=>api.setPace?.(Number(speed.value));
     const markers=root.querySelector('.ac-beats');
     const queue=root.querySelector('.ac-queue');
     for(const entry of entries) {

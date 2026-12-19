@@ -1329,7 +1329,7 @@ export function buildContext(state, content, opts = {}) {
     // his limits; closed offers and bought-up positions are none of it
     if ((trading || gearTurn || counterBook.length) && !npcFight && state.mode !== 'creation') {
         const lines = tradeHere(state, content, tradeFocus(opts), counterBook);
-        if (lines.length) add('trade_open', `TRADE HERE NOW (the engine's record; only these can be bought or sold here now: what was bought up, sold or closed is not on offer; a price not shown is not set):\n${lines.join('\n')}`, 0);
+        if (lines.length) add('trade_open', `TRADE HERE NOW (the engine's record; only these can be bought or sold here now: what was bought up, sold or closed is not on offer; use only listed prices, never invent a discount or quote a price missing here):\n${lines.join('\n')}`, 0);
     }
 
     // AP-11 (II-B Ivo I221): his question about his Guild rank gets the engine's condition of the next rank
@@ -1483,9 +1483,11 @@ export function buildContext(state, content, opts = {}) {
     // (never in a System answer: it tells nothing, and its rounds stay untold for the next story turn)
     if (opts.combatSince && !opts.systemQuery) add('combat_since', opts.combatSince, 0, true);
     // Handel Stufe 1.7 (Fachplan Handel 11 §5.1, V3): the trades booked with a local receipt since the last told reply
-    if (opts.tradeSince && !opts.systemQuery) add('trade_since', opts.tradeSince, 0, true);
+    if (opts.tradeSince && !opts.systemQuery) add('trade_since', 'PAST RECEIPTS — already finished and shown. Start with the current action. Do not replay these trades.\n'+opts.tradeSince, 0, true);
     // .190 (N1): where he is, which travel this turn has and who he speaks of that is not here, at the head of the block;
     // the location sentences of the corrections it replaces are not repeated at their end
+    const settled = Object.values(state.quests || {}).filter(q=>q.status==='completed').slice(-3);
+    if (settled.length && !opts.systemQuery) add('settled_jobs','CLOSED — already settled. No outstanding delivery or clerk inquiry: '+settled.map(q=>q.title).join(' · '),0,true);
     const where = state.scene?.at && state.mode !== 'creation' ? whereLines(state, input, opts, content, people?.notHere) : null;
     if (where) add('where', where, 0, true);
     const located = /^(?:Alaric is still (?:in|at)\b|Alaric is at\b|Alaric is out in\b|Alaric remains at\b|Alaric did not voluntarily travel\b)/;

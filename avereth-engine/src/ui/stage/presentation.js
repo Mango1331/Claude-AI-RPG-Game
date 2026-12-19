@@ -24,19 +24,19 @@ export function presentation(host, modules, sound) {
         if(!current(receipt.chat) || receipt.index!==owner.index)return;
         if(!receipt.narrated){cancel();return;}
         owner.receipt=receipt;
-        if(receipt.after?.last?.outcome?.search_checks?.some(c=>c.quarry))owner.gesture='trail';
+        if(receipt.selection?.kind==='hunt.search' || receipt.events?.some(e=>e.t==='cmd.interpreted' && e.d.commands?.some(c=>c.kind==='search')) || receipt.after?.last?.outcome?.search_checks?.some(c=>c.quarry))owner.gesture='trail';
     }
     // ST may hide Stop before the reply receipt or the save completes.
     // Only bridge this exact handoff. No timer, inferred arrival or extra job.
     function accept(chat,index){
         const message=chat[index];
         if(!current(chat) || !owner.receipt || index<=owner.index || !message || message.is_user || message.is_system)return;
-        const handoff={index,message,swipe:message.swipe_id,open:true};
+        const handoff={index,message,swipe:message.swipe_id ?? 0,open:true};
         owner.handoff=handoff;
         return ()=>{handoff.open=false;};
     }
     function matches(chat,ref){
-        return !ref || chat[ref.index]===ref.message && ref.message.swipe_id===ref.swipe &&
+        return !ref || chat[ref.index]===ref.message && (ref.message.swipe_id ?? 0)===ref.swipe &&
             !ref.message.avereth_inactive && !ref.message.avereth_unplayed;
     }
     function end(chat,index,row){
@@ -45,7 +45,7 @@ export function presentation(host, modules, sound) {
         if(!message || message.is_user || !matches(chat,owner.handoff) ||
             (owner.handoff && owner.handoff.index!==index) ||
             row?.extraction?.status!=='applied' || row.extraction.partial){cancel();return;}
-        owner.reply={index,message,text:message.mes,swipe:message.swipe_id,events:row.events || []};
+        owner.reply={index,message,text:message.mes,swipe:message.swipe_id ?? 0,events:row.events || []};
     }
     function gesture(chat) {
         return current(chat) && !owner.reply && !owner.done ? owner.gesture : '';
@@ -80,7 +80,9 @@ export function presentation(host, modules, sound) {
             },1500);
         }
         if(phase || owner.handoff){clearTimeout(owner.gap);owner.gap=null;}
-        if(!phase && (owner.handoff?.open || owner.gap))phase='Applying narration';
+        // After the host callback returns the same saved reply may still be awaiting its X job.
+        const reading = owner.handoff?.message.extra?.avereth?.extraction?.status === 'pending';
+        if(!phase && (owner.handoff?.open || reading || owner.gap))phase='Applying narration';
         if(!phase)return cancel();
         const {voyage,interlude}=modules;
         if(!interlude || !voyage)return;

@@ -352,3 +352,6 @@ body.avs-active #avs-stage .avs-sheet:is([data-book=character],[data-book=growth
     #avs-stage .avs-voice{gap:4px;font-size:16px;border-radius:12px;bottom:6px}
     #avs-stage .avs-voice canvas{width:53px}
 }
+
+.avs-step-receipt{position:absolute;left:50%;top:12%;transform:translateX(-50%);z-index:5;pointer-events:none;
+    padding:.35em .8em;border:1px solid #bc9a67;border-radius:.5em;background:#1a1815ed;color:#ffe8b7;white-space:nowrap}

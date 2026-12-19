@@ -11,6 +11,6 @@ export function sceneModel({mode,encounter,dead,prep,controls,gesture,planning,m
 
 // A playback can receive sound/display handles but never a player command,
 // mutable sheet, ST message, model call or persistence function.
-export function playbackOptions({motion,pace,battle,look,framing,sfx,silence,onBattleEnd}){
-    return {motion,pace,battle,look,framing,sfx,silence,onBattleEnd};
+export function playbackOptions({motion,pace,setPace,battle,look,framing,sfx,silence,onBattleEnd}){
+    return {motion,pace,setPace,battle,look,framing,sfx,silence,onBattleEnd};
 }

@@ -99,6 +99,7 @@ function sentence(selection, state, content) {
                 if (!d.ok) return null;
                 const party = who(s.party);
                 if (s.kind === 'trade.ask') {
+                    if (s.focus) return d.label;
                     if (s.offer) {
                         const o = (state.offers || {})[s.offer] || Object.values(state.offers || {}).find((x) => x.id === s.offer);
                         const what = (o?.lines || []).map((l) => clean(l.what)).filter(Boolean).join(', ');

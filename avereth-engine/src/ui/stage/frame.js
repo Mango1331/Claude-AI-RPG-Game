@@ -63,6 +63,12 @@ export function installStage({context,composer,enabled,projection,content,record
     let mapMode=preference('minimap','trip',['trip','small','large','off']),map;
     let acting=preference('acting','scene',['scene','gesture','quiet']);
     let pace=preference('pace',1,[1,2,3]), clearRewards=null;
+    function setPace(value){
+        if(![1,2,3].includes(value))return;
+        pace=value;
+        remember('pace',value);
+        for(const control of root.querySelectorAll('#avs-pace,[data-ac-speed]'))control.value=String(value);
+    }
     const copies='[class*="avereth-combat-hud"], [class*="avereth-board"], [class*="avereth-party"], [class*="avereth-skill-detail"]';
     let page=null,origin=null,rev=null,frame=0,last='',returnTo=null,toast=0,pending=null,cleanup,clearScene,clearFx,prep=false;
     const modules={};
@@ -140,7 +146,7 @@ export function installStage({context,composer,enabled,projection,content,record
         const closet=wardrobe(context(),tracked);
         const role=state.entities?.pc?.sheet?.class || state.creation?.class || model?.cls;
         const look=closet.read(role);
-        const api={state,content:content(),chat,revision,blocked,turn:liveTurn(chat),motion,battle,pace,notify,open,close,composer,update:schedule,hub,action,
+        const api={state,content:content(),chat,revision,blocked,turn:liveTurn(chat),motion,battle,pace,setPace,notify,open,close,composer,update:schedule,hub,action,
             returnToChat:()=>{if(valid())setActive(false);},
             look,lookFor:closet.read,profile:tracked,historyEnd:head.failures?.[0]?.index,
             begin:(text,cls,dress)=>request(()=>closet.submit(cls,dress,()=>composer.sendSystem(text))),
@@ -179,7 +185,8 @@ export function installStage({context,composer,enabled,projection,content,record
         minimap.onchange=()=>{mapMode=minimap.value;remember('minimap',mapMode);schedule();};
         bind('acting','acting',acting,v=>acting=v);
         bind('battle','battle',battle,v=>battle=v);
-        bind('pace','pace',pace,v=>pace=v);
+        by('avs-pace').value=String(pace);
+        by('avs-pace').onchange=e=>setPace(Number(e.target.value));
         bind('tempo','motion',motion,v=>motion=v);
         bind('scenery','scenery',source,v=>source=v);
     }
@@ -276,7 +283,7 @@ export function installStage({context,composer,enabled,projection,content,record
             if(!sameChat){clearBoard();turn=null;close();stopFx();pending=null;tools(false);jump();by('avs-note').hidden=true;}
             // While the host resolves a submitted opening move, keep the same
             // stage until its receipt takes over, including through draft removal.
-            if(origin!==chat || !d.busy || pending)prep=false;
+            if(origin!==chat || (!d.busy && !pending?.step) || pending?.combat)prep=false;
             origin=chat;rev=revision;last='';
         }
         if(changed || lastHead!==state){lastHead=state;lastStatus=statusModel(state,content());}
@@ -371,8 +378,13 @@ export function installStage({context,composer,enabled,projection,content,record
                     && order.at===state.scene.at && modules.guild?.mountGuild) {
                     open('trade',order.party,order);
                 }
-                if(receipt.combat)clearFx=modules.combat.playResult(by('avs-motion'),{...view,onBattleEnd});
-                else onBattleEnd();
+                if(receipt.step) {
+                    if(!receipt.quiet)clearFx=playStep(scene,view);
+                } else if(receipt.combat)clearFx=modules.combat.playResult(by('avs-motion'),{...view,onBattleEnd});
+                else if(receipt.counter){
+                    const delta=receipt.events.filter(e=>e.t==='coin.changed' && e.d.id==='pc').reduce((n,e)=>n+e.d.delta,0);
+                    notify((delta>0?'Sold · +':'Purchased · ')+delta+' Gold · '+state.entities.pc.sheet.gold+' left');
+                } else onBattleEnd();
             }
         }
         if(progress || mapMode!=='off' && mapMode!=='trip')alignTransit();
@@ -547,24 +559,57 @@ export function installStage({context,composer,enabled,projection,content,record
             const r=record(chat[index]);
             const events=r?.events || [],opened=r?.reply_view?.opened;
             const combat=!!opened || events.some(e=>e.t==='outcome.recorded' && e.d?.outcome?.kind==='combat');
-            const display=combat || events.some(e=>['xp.changed','level.up','dungeon.cleared','quest.status','coin.changed',
+            const step=!combat && chat[index].is_user && events.some(e=>e.t==='scene.position') &&
+                events.some(e=>e.t==='cmd.interpreted' && e.d.commands?.some(c=>c.type==='move'));
+            const display=step || combat || events.some(e=>['xp.changed','level.up','dungeon.cleared','quest.status','coin.changed',
                 'guild.registered','guild.promoted','encounter.ended','skill.learned','skill.evolved','class.evolved','passive.gained','object.moved',
                 'object.created','decision.opened'].includes(e.t));
             if(!display && !narrated&&!events.some(e=>['transaction.completed','service.granted','board.shown'].includes(e.t))){waits.cancel();return;}
             const before=projection.before(chat,index),after=projection.before(chat,index+1);
             if(before.failures?.length || after.failures?.length)return;
-            const receipt={chat,index,message:chat[index],events,opened,combat,previousRevision:rev,
+            const receipt={chat,index,message:chat[index],events,opened,combat,step,previousRevision:rev,
                 selection:r?.action_input?.selection,narrated,before:before.state,after:after.state};
             if(chat[index].is_user){
                 waits.commit(receipt);
                 try{converse(receipt);}catch(e){voice.clear();console.warn('[Avereth] Speech bubble',e);}
             }
             if(display){
-                receipt.quiet=document.hidden;
+                receipt.counter=!narrated && r?.action_input?.tradeRoutine && receipt.selection?.kind==='trade.accept'
+                    && before.state.scene.at===after.state.scene.at && events.some(e=>e.t==='transaction.completed');
+                receipt.quiet=document.hidden || receipt.counter;
                 if(combat && motion==='full' && !document.hidden)framing=camera(scene);
                 pending=receipt;
             }
             schedule();
         }catch(e){console.warn('[Avereth] Result',e);}
     }};
+}
+
+// A completed local step may leave the hero in the same screen slot. Show the
+// booked direction and distance even when the camera needs no translation.
+export function playStep(scene,{receipt,before,motion,pace}) {
+    if(motion==='off' || before.scene.at!==receipt.after.scene.at)return;
+    const bands=['ENGAGED','SHORT','MEDIUM','LONG'];
+    const moved=receipt.events.filter(e=>e.t==='scene.position').map(({d})=>{
+        const a=before.scene.positions[d.id]?.band,b=receipt.after.scene.positions[d.id]?.band;
+        return bands.includes(a) && bands.includes(b) && a!==b && {id:d.id,a,b};
+    }).filter(Boolean);
+    if(!moved.length)return;
+    const {a,b}=moved[0],distance=bands.indexOf(a)-bands.indexOf(b);
+    const cue=document.createElement('span');
+    cue.className='avs-step-receipt';
+    cue.textContent=(Math.abs(distance)>1?'Sprint':'Step')+' · '+a+' → '+b;
+    scene.append(cue);
+    const actors=[];
+    if(motion==='full' && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+        for(const el of scene.querySelectorAll('[data-continuity]')){
+            const pc=el.dataset.continuity==='pc';
+            if(!pc && !moved.some(x=>x.id===el.dataset.continuity))continue;
+            const dx=(pc?-1:1)*distance*27;
+            actors.push(el.animate([{translate:dx+'px 0'},{translate:dx/2+'px -4px'},{translate:'0px 0'}],
+                {duration:520/Math.sqrt(pace),easing:'ease-out'}));
+        }
+    }
+    const timer=setTimeout(()=>cue.remove(),1050/Math.sqrt(pace));
+    return ()=>{clearTimeout(timer);cue.remove();for(const a of actors)a.cancel();};
 }

@@ -1184,13 +1184,12 @@ function runBackground(chatChanged) {
         stage=installStage({context:ctx,
             planning:()=>!!worldJobs.currentJob() && !requestControl.blocked(providerKey()),
             phase:generating=>{
-                if(worldJobs.currentJob())return 'Updating world';
+                if(worldJobs.currentJob() || worldOpen())return 'Updating world';
                 if(!generating){
                     const c=ctx(),processor=c.streamingProcessor,owner=streamOwners.get(processor);
                     return processor?.isFinished && !processor.isStopped && !processor.abortController.signal.aborted &&
                         owner && !owner.handled && streamReply(owner,c,generationRequest) ? 'Applying narration' : null;
                 }
-                if(worldOpen())return 'World update pending';
                 if(narrationStart)return 'Narrating';
                 return actionStatus==='Resolving action'?actionStatus:'Preparing turn';
             },

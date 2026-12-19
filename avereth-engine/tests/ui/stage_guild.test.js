@@ -372,7 +372,7 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
         for (const [width,height] of [[1440,900],[980,640],[740,520]]) {
             await page.setViewportSize({width,height});
             await shop('staffmaker');
-            await page.locator('.ct-focus button').click();
+            await page.locator('.ct-focus button[aria-pressed]').click();
             assert.match(await page.locator('.ct-detail').innerText(),/Flame Lance/);
             assert.equal(await page.locator('.ct-stage svg.avs-rig').count(),2);
             assert.equal(await page.locator('.ct-hero').getAttribute('data-grade'),'fine');
@@ -418,6 +418,11 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
             await page.locator('.ct-tally').click();
             assert.match(await page.locator('.ct-card').first().innerText(),/13 HP/);
             assert.match(await page.locator('.ct-card b').first().innerText(),/5 × 24 = 120 G/);
+            await page.getByRole('button',{name:'Negotiate',exact:true}).first().click();
+            const request=(await calls()).filter(([k])=>k==='submit').at(-1)?.[1];
+            assert.equal(request?.selection.kind,'trade.ask');
+            assert.ok(request.selection.focus);
+            assert.ok(!request.selection.total_gold);
             await shop('hide buyer');
             await page.locator('.ct-tools button').last().click();
             await page.locator('.ct-qty input').first().fill('121');

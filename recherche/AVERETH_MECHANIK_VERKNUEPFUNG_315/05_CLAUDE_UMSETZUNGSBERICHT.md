@@ -1,6 +1,6 @@
 # Avereth – Umsetzungsbericht Mechanik-Verknüpfung (.316 → .317)
 
-**Stand:** 19.12.2026 · **Build 4.3.0-c.6.6.317** · A0 `experiment/211-openrouter-helper-single-runner` = [`3dc5ff5c`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/3dc5ff5c05b8077f4c20279a5cd4984ac69794a5/avereth-engine) (Restkorrekturen nach [GPT-Gegenreview](06_GPT_UMSETZUNG_GEGENREVIEW.md), §11; Abnahmestand `dbcd2d11`) · Ausgangsstand [`2449bca0`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/2449bca04f95fa7edb65c8144cbcb2e3bf3017f8/avereth-engine) (.316)
+**Stand:** 19.12.2026 · **Build 4.3.0-c.6.6.317** · A0 `experiment/211-openrouter-helper-single-runner` = [`389631ee`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/389631eef1a153f6bffa7a64bfac5aae1dbf1a50/avereth-engine) (Restkorrekturen nach [GPT-Gegenreview](06_GPT_UMSETZUNG_GEGENREVIEW.md) und Pfeilpreis, §11; Abnahmestand `dbcd2d11`) · Ausgangsstand [`2449bca0`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/2449bca04f95fa7edb65c8144cbcb2e3bf3017f8/avereth-engine) (.316)
 
 Auftrag: [04_CLAUDE_UMSETZUNGSAUFTRAG.md](04_CLAUDE_UMSETZUNGSAUFTRAG.md).
 
@@ -12,7 +12,7 @@ Geprüfte Reviews:
 
 ## 1. Ergebnis in Kürze
 
-- **Alle 33 Einträge** (19 MV, 12 GV, 2 CP) wurden am .316-Code nachvollzogen. Davon sind **31 umgesetzt** und **2 teilweise** (MV-15/GV-11 ohne Abwesenheitsaussage, MV-16 ohne Pfeile). Den Rest begründet §7. Bis zum Spieltest gilt kein Eintrag als natürlich bewährt.
+- **Alle 33 Einträge** (19 MV, 12 GV, 2 CP) wurden am .316-Code nachvollzogen. Davon sind **32 umgesetzt** und **1 teilweise** (MV-15/GV-11 ohne Abwesenheitsaussage). MV-16 ist seit dem Pfeilpreis (§11) vollständig. Den Rest begründet §7. Bis zum Spieltest gilt kein Eintrag als natürlich bewährt.
 - **Fünf gesicherte Teilpakete** liegen auf A0, jedes einzeln gepusht und am Remote geprüft:
   - P1 `d8bf78b2`
   - P2 `7c752fc3`
@@ -61,7 +61,7 @@ Legende:
 | MV-02 | Feldarbeit nur im Auftragsblatt | B | U | dieselben Optionen am Pin und im Hub; bei offenem Auftragsbuch nur dort, einmal. | trade_quests |
 | MV-03 | Teilabrechnung nur per Chat | B | U | Feld `partial` an `quest.turn_in`, Knopf mit Vorschau in Blatt und Hub, eigener Chattext. | trade_quests |
 | MV-06 | Questziel zweimal hergeleitet | B | U | `src/v4/quest_target.js` als eine Lesart. Tags „Quest“ für alle Familien und „Turn-in“ für die Abgabehalle. | trade_quests |
-| MV-16 | Proviant/Pfeile nie im Regal | B | **T** | Reiseproviant im Regal des Gemischtwarenhändlers zum Richtpreis (3 Stück, 3 Gold). **Pfeile ohne Richtpreis nicht.** | trade_quests |
+| MV-16 | Proviant/Pfeile nie im Regal | B | U | Reiseproviant im Regal des Gemischtwarenhändlers zum Richtpreis (3 Stück, 3 Gold). Pfeile beim Waffenschmied und Pfeilmacher als eigenes Los (10 Stück, 10 Gold) seit dem Nutzerentscheid vom 19.12.2026 (§11). | trade_quests |
 | MV-18 | Rückfrageoptionen nur Text | B | U | Optionen als Entwurfsknöpfe: füllen das Eingabefeld, senden nie, nur an der neuesten Nachricht. | trade_quests |
 | GV-06 | gesammelte Ressource ohne Käufer | B | U | Ader trägt `material: crystal`; Arkan- und Beutehandel kaufen zum Materialsatz. | trade_quests |
 | GV-07 | gebundene Lernquelle ohne Hinweis | B | U | Hinweis „needed for learning …“ in Inventar, Gebot und Tresen; Bestätigung beim Ablegen der letzten Quelle. | trade_quests |
@@ -175,11 +175,11 @@ Neue Dateien, je einmal in `tests/suite.json` registriert (`test_profiles` 6/6):
   - Zusammensetzung (unkomprimiert): `src` 99,8 MB, überwiegend Bühnenmedien; `tests` 8,0 MB; `tools` 2,3 MB; `content` 0,5 MB. Der Archivweg ist derselbe wie bei .316 (Ordner `avereth-engine` aus dem A0-Commit).
   - Das ZIP liegt nicht im Repository, weil es die GitHub-Grenze von 100 MB überschreitet. Mit dem Befehl oben ist es aus dem Commit reproduzierbar.
 - Keine persönliche Installation, keine automatische Freigabe.
-- **Nach den Restkorrekturen (§11)** gilt für den Nutzertest `git archive --format=zip -o Avereth-Engine-317.zip 3dc5ff5c avereth-engine`: SHA-256 `ed837726a41a9bad73dcd9b38e9f77cdf6d45d1a51baf9c680aa82adf3dffed4`, 106.524.065 Byte, 1.145 Dateien, byteweise gleich zum Checkout. Die Summe oben gilt nur für `dbcd2d11`.
+- **Nach den Restkorrekturen und dem Pfeilpreis (§11)** gilt für den Nutzertest `git archive --format=zip -o Avereth-Engine-317.zip 389631ee avereth-engine`: SHA-256 `91b0215fc523db0e86ed7293bc862b69e6977f6499f0f5818f80b24fc052aa66`, 106.524.555 Byte, 1.145 Dateien, byteweise gleich zum Checkout. Die Summe oben gilt nur für `dbcd2d11`, die Zwischensumme `ed837726…dffed4` nur für `3dc5ff5c`.
 
 ## 7. Offene Entscheidungen und nicht erfüllte Punkte
 
-1. **Pfeile im Regal (MV-16, E5).** `content/prices.json` hat keinen Richtpreis für Pfeile. Eine Pfeilzeile beim Schmied entsteht, sobald ein Preis freigegeben ist; der Code ist vorbereitet. Ein Preis zu erfinden wäre gegen E5. **Entscheidung:** Richtpreis je Pfeil festlegen.
+1. ~~**Pfeile im Regal (MV-16, E5).**~~ **Entschieden am 19.12.2026:** 1 Gold je Standard Arrow (§11).
 2. **Kapitulierte im Gruppenkampf (E6).** Im Einzelkampf bewusst angreifbar, im Gruppenkampf über das HUD weiterhin nicht wählbar. **Entscheidung:** gleiche Regel auch im Gruppenkampf?
 3. **Abwesenheitsaussage (MV-15/GV-11).** Nicht gebaut. **Entscheidung:** dabei bleiben (empfohlen) oder eine belegte Form definieren.
 4. **Schwellen der Neuauswahl (GV-03).** Stil +3, eine neue Technik oder Attribute +3, jeweils mit neuer Richtung. Kalibrierung im Spieltest.
@@ -221,7 +221,7 @@ Kein Status wurde hochgestuft, weil die natürliche Bewährung aussteht. `regist
 
 Unabhängiger GPT-Diffreview `2449bca0..dbcd2d11` vor jeder ausdrücklichen Freigabe, wie im Auftrag vorgesehen.
 
-## 11. Restkorrekturen nach dem GPT-Gegenreview (`3dc5ff5c`)
+## 11. Restkorrekturen nach dem GPT-Gegenreview (`3dc5ff5c`, Pfeilpreis `389631ee`)
 
 Der [GPT-Gegenreview](06_GPT_UMSETZUNG_GEGENREVIEW.md) fand vier kleine Restlücken. Alle vier sind am Code bestätigt und behoben. Die Version bleibt .317, nur der Schluss-SHA und die ZIP-Summe ändern sich.
 
@@ -237,4 +237,11 @@ Tests nach Nutzervorgabe nur gezielt, keine Vollsuite:
 - 98/98: Anzeige-, Katalog- und Handelspfade.
 - `git diff --check` sauber.
 
-Weiter offen ist nur der **Pfeilpreis**. Der Review empfiehlt vorläufig 1 Gold je Standard Arrow (Los 10 für 10 Gold). Die Regalzeile beim Schmied ist vorbereitet und erscheint, sobald dieser Preis in `content/prices.json` freigegeben ist. Die übrigen Entscheidungen aus §7 bleiben für den Spieltest offen.
+**Pfeilpreis (`389631ee`).** Der Nutzer hat am 19.12.2026 den Vorschlag des Reviews freigegeben: 1 Gold je Standard Arrow.
+- `content/prices.json` hat jetzt die Zeile `standard_arrow` (12 statt 11 Tabellenzeilen).
+- Waffenschmied und Pfeilmacher zeigen das Los „Standard Arrow ×10 = 10 Gold“ neben ihren Stücken. Der allgemeine Handel führt weiter nur Rationen.
+- Proben: Kauf bucht −10 Gold und 10 Pfeile, die als Bogenmunition zählen. Der Rückverkauf bringt keinen Gewinn (10 Gold wegen der 1-Gold-Untergrenze).
+- Tests angepasst: MV-16 (Los, Kauf, Munition, Rückverkauf), Tabellenzählung, drei Counter-II-Fälle, die alle Angebote des Schmieds als Ausrüstung lasen.
+- Gezielt grün: 296/296 Handels-, Munitions- und Ausrüstungstests in 38 Dateien, die Themen `handel` und `vertraege` (171/171) und 59/59 Bühnenfälle mit Läden.
+
+Die übrigen Entscheidungen aus §7 bleiben für den Spieltest offen.

@@ -19,7 +19,7 @@ const summary=e=>e.pcDead?'Alaric is dead':e.pcEscaped?'Alaric escaped':e.reason
 
 function describe(e,name,item) {
     const prefix=e.actor?name(e.actor)+' · ':'';
-    if(e.kind==='end')return summary(e)+(e.xp?' · +'+e.xp+' EP':'');
+    if(e.kind==='end')return summary(e)+(e.xp?' · +'+e.xp+' XP':'');
     if(e.kind==='path' || e.kind==='approach') {
         const path=[e.from,e.via,e.to].filter(n=>n!=null).map(n=>Number.isFinite(n)?signed(n):n);
         return prefix+path.join(' → ')+(e.focus?' · Reference '+name(e.focus):'');
@@ -29,14 +29,14 @@ function describe(e,name,item) {
         const amount=Number.isFinite(e.damage)?' · '+e.damage+' Damage':'';
         const critical=e.regularCritical?' · Critical':e.critical?' · Ambush · Critical':'';
         const barrier=e.absorbed?' · '+e.absorbed+' absorbed':'';
-        return name(e.target)+amount+critical+barrier+hp+(e.dead?' · tot':e.defeated?' · defeated':'');
+        return name(e.target)+amount+critical+barrier+hp+(e.dead?' · dead':e.defeated?' · defeated':'');
     }
-    const label=e.escaped?'escaped':e.skillName || (e.item && item(e.item)) || actionNames[e.kind] || 'Action';
+    const label=e.chase?(e.caught?'Chase · caught':'Chase · it got away'):e.escaped?'escaped':e.fleeing?'flees':e.skillName || (e.item && item(e.item)) || actionNames[e.kind] || 'Action';
     return prefix+[label,e.target && name(e.target),e.band,
         e.cost?.amount && '−'+e.cost.amount+' '+e.cost.resource.toUpperCase(),
         e.restore && '+'+e.restore.amount+' '+e.restore.resource.toUpperCase(),
         ...(e.recovery || []).map(x=>'+'+x.amount+' '+x.resource.toUpperCase()),
-        e.ammo?.used && 'Munition −'+e.ammo.used].filter(Boolean).join(' · ');
+        e.ammo?.used && 'Arrows −'+e.ammo.used].filter(Boolean).join(' · ');
 }
 
 export function combatResult(api) {

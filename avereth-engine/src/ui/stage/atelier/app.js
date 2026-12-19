@@ -143,6 +143,7 @@ function heading(name,extra=''){
     return `<div class="heading"><h2>${name}</h2>${extra}</div>`;
 }
 function power(s,vals,attrs){
+    if(s.needs)return null;
     if(s.attack)return rawPower(s,attrs,vals);
     const effect=s.effects?.find(e=>['barrier','heal','temp_def','temp_mdef'].includes(e.kind)&&e.stat);
     if(effect)return effectValue(content,effect,attrs,s.prof);
@@ -271,11 +272,12 @@ function matches(){
     if(sort==='quality')set.sort((a,b)=>gradeOrder(b)-gradeOrder(a));
     if(sort==='count')set.sort((a,b)=>b.units-a.units);
     if(sort==='new')set.sort((a,b)=>(b.turn||0)-(a.turn||0));
-    if(sort==='matk'||sort==='atk')set.sort((a,b)=>(b.score?.[sort]??-1)-(a.score?.[sort]??-1));
+    if(['matk','atk','def','mdef'].includes(sort))set.sort((a,b)=>(b.score?.[sort]??-1)-(a.score?.[sort]??-1));
+    if(sort==='upgrade')set.sort((a,b)=>Number(!!b.upgrade)-Number(!!a.upgrade));
     return set;
 }
 const itemInfo=x=>[slotText[x.slot]||x.category,grade(x)].filter(Boolean).join(' · ');
-const resultLabel=x=>x.on&&['atk','matk'].includes(sort)?sort.toUpperCase()+' '+x.score[sort]:'';
+const resultLabel=x=>x.on&&['atk','matk','def','mdef'].includes(sort)?sort.toUpperCase()+' '+x.score[sort]:x.upgrade?'↑ '+x.upgrade:'';
 function seals(x) {
     return `<span class="rankSeal">${icon('crest',15)} Rank ${escape(x.rank||'–')}</span><span class="qualitySeal">${icon('INT',14)} Quality · ${escape(quality(x))}</span>`;
 }
@@ -321,7 +323,7 @@ function bag(){
           ${action('layout:list',icon('list'),'mini',hint('List')+' '+pressed(mode==='list'))}</div>`)}
         <div class="filters">${search('bag',query,'Search pack')}
         ${select('category',{'':'All types',...labels},category,'Type')}
-        ${select('sort',{'':'Stock',new:'Turn ↓',name:'Name A–Z',quality:'Quality ↓',count:'Quantity ↓',matk:'New MATK ↓',atk:'New ATK ↓'},sort,'Sort')}</div>
+        ${select('sort',{'':'Stock',new:'Turn ↓',name:'Name A–Z',quality:'Quality ↓',count:'Quantity ↓',matk:'New MATK ↓',atk:'New ATK ↓',def:'New DEF ↓',mdef:'New MDEF ↓',upgrade:'Better than worn'},sort,'Sort')}</div>
         <div class="filters minor">
           ${select('rank',{'':'Rank',F:'F',E:'E',D:'D',C:'C',B:'B',A:'A',S:'S'},rank,'Rank')}
           ${select('quality',{'':'Quality',...qual},qualityPick,'Quality')}

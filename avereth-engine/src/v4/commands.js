@@ -43,7 +43,7 @@ import { resolveCheck } from '../checks.js';
 import { entityLabel, setFactEvents } from '../knowledge.js';
 import { normText, slug, formatClock, hash32, clone } from '../util.js';
 import { settledShares } from '../party_rewards.js';
-import { deriveCharacter, fullMana } from '../derived.js';
+import { deriveCharacter, fullMana, sheetSprintCost } from '../derived.js';
 import { lineage, placeName, hallOf, hallOfSettlement, guildDestination, guildJourney, settlementOf, sameSettlement, heldBy, membership, today, sameDay, contracts, listingsOf, boardKey, isLooseCoin, listedToday, approachingHere, lodgedAt, OWN_ROOM } from './domain.js';
 import { sameGoods, sameWant, wantedLines } from './world.js';
 import { LOOT_WORDS, lootedHere } from './loot.js';
@@ -2817,6 +2817,9 @@ function moveStep(s, content, c, ctx, emit, envx) {
  * step: nothing is booked and the story tells the running.
  */
 function sceneSprintStep(s, content, c, ctx, emit) {
+    // GV-09 (G5): the same tactical sprint costs the same STA in his armor before a fight as in it (never a walk or a sneak)
+    const cost = sheetSprintCost(s.entities.pc.sheet, content), sta = s.entities.pc.sheet.sta ?? 0;
+    if (cost && sta < cost) return { status: 'refused', reason: 'sta', line: `SPRINT — not booked: a sprint needs ${cost} STA in his armor (he has ${sta}); he can walk or step instead.` };
     const r = sceneSprint(s, { dir: c.dir, target: typeof c.target === 'string' ? c.target : null });
     if (r.none) {
         // the player's note (engine lines): why nothing was booked
@@ -2824,6 +2827,7 @@ function sceneSprintStep(s, content, c, ctx, emit) {
         return { status: 'resolved', line: `SPRINT — not booked: ${r.none}; tell him running as it happens, and put no one nearer or farther for it.` };
     }
     if (s.scene.concealed?.includes('pc')) emit({t:'scene.concealed',d:{ids:s.scene.concealed.filter(id=>id!=='pc')}});
+    if (cost) { const dv = deriveCharacter(s.entities.pc.sheet, content); emit({ t: 'resource.changed', d: { id: 'pc', resource: 'sta', value: sta - cost, ...fullMana(s.entities.pc.sheet, 'sta', sta - cost, dv.maxMp, dv.maxSta), why: 'sprint' } }); }
     for (const x of r.moved) emit({ t: 'scene.position', d: { id: x.id, band: x.to, cover: 'none' } });
     for (const id of r.aware) emit({ t: 'scene.awareness', d: { id, level: 'aware' } });
     const label = (id) => sceneHandle(s, content, id);

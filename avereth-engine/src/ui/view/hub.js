@@ -194,7 +194,7 @@ export function inventoryHtml(m, { pending = null, to = null, qty = null } = {})
         ].filter(Boolean).join(' ');
         return acts;
     };
-    const groups = m.groups.map((g) => heading(g.label, g.items.length) + `<ul class="av-list">${g.items.map((i) => `<li>${esc(i.name)}${i.units > 1 ? ` ×${i.units}` : ''}${i.quest ? ' <span class="av-tag av-tag-auftrag">Quest</span>' : ''}`
+    const groups = m.groups.map((g) => heading(g.label, g.items.length) + `<ul class="av-list">${g.items.map((i) => `<li>${esc(i.name)}${i.units > 1 ? ` ×${i.units}` : ''}${i.quest ? ' <span class="av-tag av-tag-auftrag">Quest</span>' : ''}${i.better ? ` <span class="av-tag" title="better than the piece worn now; equipping stays your choice">Better than worn · ${esc(i.better)}</span>` : ''}`
         + ` ${row(i)}${i.hint ? ` <span class="av-dim">${esc(i.hint)}</span>` : ''}${i.compare ? disclosure('Compare', `<div class="av-dim">${esc(i.compare)}</div>`) : ''}</li>`).join('')}</ul>`).join('');
     return (toLabel ? note(`Give to ${toLabel}, choose an item with “Give…”`) : '')
         // .276 (review C4): with a foe at hand the silent system path is closed, with its reason

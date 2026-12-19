@@ -8,9 +8,9 @@ import { lineBand, projectedStep,projectMove,visibleToPc } from './party_line.js
 import {negotiators,checkTerms,counterConsentError,identifiesRecipient,literalQuote,offeredTerms} from './v4/surrender.js';
 // Host-owned typed choices. These are inputs to the existing Engine, never events or model authority.
 import { hash32, clone, BANDS } from './util.js';
-import { sprintCost, actionsOf, deriveCharacter } from './derived.js';
+import { sprintCost, actionsOf, deriveCharacter, weaponNeed, weaponOf, sheetSprintCost } from './derived.js';
 import { rulesetOf, skillOf, itemEffectOf } from './content.js';
-import { reachOnly, attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, joinHelper, addCombatant, alive, sprintAction, moveAction } from './combat.js';
+import { reachOnly, attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, joinHelper, addCombatant, alive, sprintAction, moveAction, chaseOdds } from './combat.js';
 import { knownHandle, knownRole, visibleHere } from './ui/model/visibility.js';
 import { interceptors, attackTargetHere, tacticalHere, sideOf, sceneStep, sceneSprint, aimedSide, quarryOf } from './v4/scene_handles.js';
 import { tradeObject, heldUnits } from './v4/trade.js';
@@ -556,6 +556,8 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if (!['closer','away'].includes(s.dir)) return refusal('Invalid movement direction');
         const r=sceneSprint(state,{dir:s.dir,target:s.target ?? null});
         if (r.none) return refusal(r.none.startsWith('no tactical target') ? 'No tactical target. Running is narrated only.' : `Cannot sprint ${r.none}.`);
+        const cost=sheetSprintCost(state.entities.pc.sheet,content);
+        if (cost && (state.entities.pc.sheet.sta ?? 0)<cost && !interceptors(state,s).length) return refusal(`A sprint needs ${cost} STA in this armor.`);
     }
     // .282 K9 (S2): both steps of a sprint are checked on the fight as it stands; nothing is moved
     else if (s.kind==='sprint') {
@@ -624,7 +626,9 @@ export function validateActionSelection(selection,state,content,{ordered = false
     // User29 P01/P04: the bands his step or sprint changes, by the functions that book it (stepPreview)
     if(!ordered && (s.kind==='move' || s.kind==='sprint') && !preview.illegal) {
         const path=enc?.line && projectMove(enc,'pc',s.dir,s.target,{state,sprint:s.kind==='sprint',...way(s)});
-        preview={...preview,...path && !path.illegal?{move:path}:{},steps:stepPreview(state,content,s.kind,s.dir,s.target ?? null,s.direction) || []};
+        // MV-10: toward a fleeing foe the step is the chase with its one escape roll; its odds, never the roll
+        const chase=s.dir==='closer' && s.target && chaseOdds(enc,s.target);
+        preview={...preview,...path && !path.illegal?{move:path}:{},steps:stepPreview(state,content,s.kind,s.dir,s.target ?? null,s.direction) || [],...(chase?{chase}:{})};
     }
     if(preview.targets) preview.targets=preview.targets.filter(id=>visibleToPc(state,id));
     if(preview.range && s.approach) {
@@ -648,7 +652,9 @@ export function availableActions(state,content,draw=null) {
     const ids=[...new Set([...tacticalHere(state),...Object.keys(state.encounter?.combatants || {})])];
     const targets=ids.filter(id=>id!=='pc' && attackTargetHere(state,id)).map(id=>({id,label:actionLabel(state,content,id),band:state.encounter?.combatants?.[id]?.current?.band || state.scene.positions?.[id]?.band,hostile:sideOf(state,id)==='hostile',
         // GPT-U31-01: wild quarry shown as no foe (threat false) is no foe, but an area may be aimed at it on purpose
-        ...(quarryOf(state,id)?{quarry:true}:{})}));
+        ...(quarryOf(state,id)?{quarry:true}:{}),
+        // E6 (.317): one that surrendered may still be attacked on purpose, but is never chosen for him
+        ...(state.encounter?.combatants?.[id]?.current?.surrendered?{surrendered:true}:{})}));
     const tactical=!!state.encounter || !!state.pending_combat?.length || targets.some(t=>t.hostile),actions=[];
     const negotiation=state.encounter?.negotiation;
     if (negotiation) {
@@ -663,6 +669,8 @@ export function availableActions(state,content,draw=null) {
     const sheet=(draw && weaponChange(state,content,draw).state?.entities.pc.sheet) || state.entities.pc.sheet;
     for(const id of Object.keys(actionsOf(sheet,content,rulesetOf(state),state))) {
         const skill=skillOf(content,id,state);
+        // MV-09: a technique bound to another weapon is learned, but not offered until that weapon is in hand
+        if(weaponNeed(skill,weaponOf(sheet,content)?.family))continue;
         if(skill.attack || state.encounter || tactical && combatSlot({kind:'skill',skill:id},content,state)==='minor')actions.push({key:`skill:${id}`,label:skill.name,kind:skill.attack?'attack':'skill',skill:id,needsTarget:!!skill.attack,area:skill.effects?.some(e=>e.kind==='area' && e.shape==='target_band'),
             // User29 P02: any area attack (Cleave's foes ENGAGED with him too): his step closer with it has its own aim
             ...(skill.effects?.some(e=>e.kind==='area')?{anyArea:true}:{})});
@@ -677,13 +685,19 @@ export function availableActions(state,content,draw=null) {
     // against may also be approached – an animal the story marked as no threat (Außenstehend) had the attacks and no step,
     // and a melee strike from MEDIUM was a dead end. The step is the scene's own (sceneStep), the rules unchanged.
     const approach=tactical || targets.length>0;
-    if(approach) for(const dir of ['closer','away'])actions.push({key:`move:${dir}`,kind:'move',dir,label:dir==='closer'?'Move closer':'Step back',needsTarget:sideChoice(state,dir),optionalTarget:true});
+    // MV-19 (.317): with everyone already ENGAGED a step or sprint closer changes nothing and only spends the turn –
+    // it is not offered (a line fight keeps its own positions; a foe that fled is no longer ENGAGED)
+    const others=state.encounter && !state.encounter.line ? Object.values(state.encounter.combatants || {}).filter(c=>c.id!=='pc' && alive(c) && !c.current?.escaped) : [];
+    const pressed=others.length>0 && others.every(c=>c.current?.band==='ENGAGED');
+    const dirs=pressed?['away']:['closer','away'];
+    if(approach) for(const dir of dirs)actions.push({key:`move:${dir}`,kind:'move',dir,label:dir==='closer'?'Move closer':'Step back',needsTarget:sideChoice(state,dir),optionalTarget:true});
     // .282 K9 (S2): a sprint, two bands as the whole turn (no attack, no flight); User29 P04: before a fight too, with a
     // visible foe here (sceneSprint), never while a fight begins
     const sceneRun=!state.encounter && !state.pending_combat?.length && !sceneSprint(state,{dir:'away'}).none?.startsWith('no tactical target');
     const pc=state.encounter?.combatants?.pc;
-    const burden=sprintCost(pc?.fixed.armor_class,pc?.fixed.stats?.STR);
-    if(state.encounter || sceneRun) for(const dir of ['closer','away'])actions.push({key:`sprint:${dir}`,kind:'sprint',dir,label:state.encounter?(dir==='closer'?'Sprint closer (full turn, two bands)':'Sprint away (full turn, two bands)')+(burden?' · '+burden+' STA':''):(dir==='closer'?'Sprint closer (full action, two bands, breaks stealth)':'Sprint away (full action, two bands)'),needsTarget:sideChoice(state,dir),optionalTarget:true});
+    // GV-09: the armor's sprint price before a fight too (the scene's sprint books it as the fight's does)
+    const burden=pc?sprintCost(pc.fixed.armor_class,pc.fixed.stats?.STR):sheetSprintCost(state.entities.pc.sheet,content);
+    if(state.encounter || sceneRun) for(const dir of dirs)actions.push({key:`sprint:${dir}`,kind:'sprint',dir,label:state.encounter?(dir==='closer'?'Sprint closer (full turn, two bands)':'Sprint away (full turn, two bands)')+(burden?' · '+burden+' STA':''):(dir==='closer'?'Sprint closer (full action, two bands, breaks stealth)':'Sprint away (full action, two bands)')+(burden?' · '+burden+' STA':''),needsTarget:sideChoice(state,dir),optionalTarget:true});
     const refs=[...Object.keys(state.objects || {}),...Object.keys(state.entities.pc.sheet.inventory || {}).map(id=>`item.${id}`)],seen=new Set();
     for(const ref of refs){
         const o=tradeObject(state,content,ref);

@@ -1157,7 +1157,9 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
         }
         emit({ t: 'memory.recorded', d: { memory: fightMemory(s, content, enc, end.summary) } });
         // Prototype C (4.3.0-c.6.6.4): what the foes killed in a fight he won leave is his at once (src/v4/loot.js)
-        if (cPath && !enc.negotiatedEnd) {
+        // MV-11 (E2): after a settlement too, only from those killed before it and not looted yet (lootEvents skips the
+        // living, the surrendered, those who fled and those already looted); the terms' own transfers stay as booked
+        if (cPath) {
             const loot = lootEvents(s, content, enc);
             loot.events.forEach(emit);
             if (loot.lines.length) out.loot = loot.lines;

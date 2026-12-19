@@ -226,6 +226,18 @@ export function equipmentComparison(state, content, p) {
     return [p.rank, p.quality, armorLine(p,sheet,content), ...stats, !effects.includes(gearFeature(p)) && gearFeature(p), ...effects, blocked].filter(Boolean).join(' · ');
 }
 
+/** MV-14 (.317): a piece he may wear that betters the worn one in its slot without losing anything (a hint, never put
+ * on for him): "DEF +2 · MDEF +1", or null. */
+export function upgradeOver(state, content, p) {
+    const sheet = state.entities.pc.sheet;
+    if (!p?.slot || rankRefusal(content, sheet.level, p)) return null;
+    const worn = sheet.equipment?.[p.slot];
+    const current = typeof worn === 'string' ? content.items.get(worn) : worn;
+    const delta = ['atk','matk','def','mdef'].map(k => [k, (p[k] || 0) - (current?.[k] || 0)]);
+    if (delta.some(([, d]) => d < 0) || !delta.some(([, d]) => d > 0)) return null;
+    return delta.filter(([, d]) => d > 0).map(([k, d]) => `${k.toUpperCase()} +${d}`).join(' · ');
+}
+
 /** Player-visible confirmed offers. A price is for the stated lot; comparisons use the actual equipped snapshot. */
 export function offerCard(state, content, offer, { seller: shown = null } = {}) {
     // User29 P13: the player's panels name the seller as Alaric knows them (scene_handles.sellerHandle); the narrator's

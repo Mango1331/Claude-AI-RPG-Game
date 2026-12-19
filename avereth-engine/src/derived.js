@@ -29,6 +29,10 @@ export function armorClass(piece) {
 export function sprintCost(category,strength) {
     return category==='Heavy' ? (strength>=15 ? 3 : 5) : category==='Medium' ? 2 : 0;
 }
+/** GV-09/CP316-01: the STA his worn armor asks of one tactical sprint, before a fight as in it (sprintCost). */
+export function sheetSprintCost(sheet,content) {
+    return sprintCost(armorClass(itemOf(sheet?.equipment?.armor,content)),effectiveStats(sheet,content).STR);
+}
 export function armorLine(piece,sheet,content) {
     const category=armorClass(piece);
     if (!category) return '';
@@ -36,6 +40,22 @@ export function armorLine(piece,sheet,content) {
     return category+' armor · combat sprint '+sprintCost(category,str)+' STA'+
         (category==='Heavy' ? ' (5 below STR 15, 3 at STR 15+)' : '');
 }
+
+/**
+ * MV-09 (E1): the one weapon rule of a technique, for every fighter, the fight's HUD, the counter's comparison and the
+ * atelier (until .316 only NPCs and the counter knew it). A technique that shoots (ammo) needs a bow in hand, and a bow
+ * makes no melee ATK technique. Every other ability stays free (magic, support, a class Basic Attack whose weapon
+ * families only decide whether a weapon's own attack is offered beside it, derived.js weaponAttackOf); a class never
+ * forbids a weapon. Arrows are counted where they are spent (combat.js). Returns null or what it needs.
+ */
+export function weaponNeed(skill, family) {
+    const f = family || 'unarmed';
+    if (!skill || skill.weapon_attack) return null;
+    if (skill.ammo && f !== 'bow') return 'a bow in hand';
+    if (f === 'bow' && skill.attack?.uses === 'ATK' && skill.type_text?.includes('Melee')) return 'a melee weapon in hand (not a bow)';
+    return null;
+}
+export const weaponAllows = (skill, family) => !weaponNeed(skill, family);
 
 /** The weapon a sheet holds (its weapon slot), or null. */
 export function weaponOf(sheet, content) {

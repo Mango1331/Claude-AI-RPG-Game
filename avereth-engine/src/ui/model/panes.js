@@ -19,7 +19,7 @@ import { featuresAt } from '../../v4/features.js';
 import { carriedObjects, heldUnits, wareOnSale } from '../../v4/trade.js';
 import { visibleToPc } from '../../party_line.js';
 import { openCard } from '../../v4/native_pay.js';
-import { useOf, profileOf, equipmentComparison, restoreOf, restoreText } from '../../v4/items.js';
+import { useOf, profileOf, equipmentComparison, upgradeOver, restoreOf, restoreText } from '../../v4/items.js';
 import { validateActionSelection, stoneAloneText } from '../../action_input.js';
 import { returnStone } from '../../v4/living.js';
 import { stoneActivation } from '../../v4/growth.js';
@@ -173,7 +173,8 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
         const hint = restore ? '+' + restoreText(s, content, restore) + ' per use' : alone;
         return { id: o.id, name: o.name, units, use, quest, usable: can.has(o.id), equippable: calm && !foes && use === 'equipment' && !!p, ...(hint ? { hint } : {}),
             useAs: calm ? (plain && !foes ? 'system' : turn ? 'turn' : null) : null, drop: calm && !foes, give: calm && people.length > 0,
-            compare: use === 'equipment' && p ? equipmentComparison(s, content, p) || null : null };
+            compare: use === 'equipment' && p ? equipmentComparison(s, content, p) || null : null,
+            ...(use === 'equipment' && p && upgradeOver(s, content, p) ? { better: upgradeOver(s, content, p) } : {}) };
     }).filter((x) => x.units > 0);
     const groups = CATEGORY.map(([key, label]) => ({ key, label, items: items.filter((x) => (key === 'tool' ? !['equipment', 'consumable', 'food'].includes(x.use) : x.use === key)) }))
         .filter((g) => g.items.length);

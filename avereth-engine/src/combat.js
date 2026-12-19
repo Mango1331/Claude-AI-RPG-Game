@@ -11,7 +11,7 @@ import { Dice } from './rng.js';
 import { tradeObject, heldAmmo } from './v4/trade.js';
 import { opensViolence } from './policy.js';
 import { actorTraits } from './v4/envelope.js';
-import { armorClass, itemOf, sprintCost, deriveCharacter, rawPower, rawPowerText, actionsOf } from './derived.js';
+import { armorClass, itemOf, sprintCost, deriveCharacter, rawPower, rawPowerText, actionsOf, weaponNeed, weaponAllows } from './derived.js';
 import { defeatXp, awardXp, splitPool, strengthOf } from './progression.js';
 import { scaleCreature } from './npcgen.js';
 import { bandIndex, bandName, clone, num, roundHalfUp } from './util.js';
@@ -729,6 +729,9 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         if (skill.cost && actor.current[skill.cost.resource] < cost) {
             return { illegal: `${actor.name} lacks ${skill.cost.resource.toUpperCase()} for ${skill.name} (${actor.current[skill.cost.resource]} < ${cost})` };
         }
+        // MV-09 (E1): his technique bound to a weapon needs that weapon in hand now (after a draw of this phase too)
+        const need = actorId === 'pc' && !byItem ? weaponNeed(skill, actor.fixed.weapon_family) : null;
+        if (need) return { illegal: `${skill.name} needs ${need} (draw another weapon first)` };
         let ammoUsed = 0;
         if (skill.ammo && actor.fixed.weapon_family === 'bow') {
             const have = actor.current.ammo?.[skill.ammo.item] || 0;
@@ -930,6 +933,8 @@ export function worldAction(ctx, actorId, act) {
     if (!skill || actor.model !== 'character' || !actor.fixed.actions[skill.id]) return { illegal: `${actor.name} does not know ${skill?.name || act.skill}` };
     const cost = skillCostAmount(content, skill, actor.fixed.actions[skill.id].prof, actor.fixed.passive?.cost, true);
     if (skill.cost && actor.current[skill.cost.resource] < cost) return { illegal: `${actor.name} lacks ${skill.cost.resource.toUpperCase()} for ${skill.name} (${actor.current[skill.cost.resource]} < ${cost})` };
+    const need = actorId === 'pc' ? weaponNeed(skill, actor.fixed.weapon_family) : null;
+    if (need) return { illegal: `${skill.name} needs ${need}` };
     let ammoUsed = 0;
     if (skill.ammo && actor.fixed.weapon_family === 'bow') {
         const have = actor.current.ammo?.[skill.ammo.item] || 0;
@@ -1096,7 +1101,7 @@ export function damagePreview(enc, content, targetId, state = null, {opening = f
         const prof = PROF(content, known.prof);
         const cost = skillCostAmount(content, skill, known.prof, pc.fixed.passive?.cost, true);
         const arrows = skill.ammo && pc.fixed.weapon_family === 'bow' ? (pc.current.ammo?.[skill.ammo.item] || 0) >= skill.ammo.qty : true;
-        if (!reach || (skill.cost && pc.current[skill.cost.resource] < cost) || !arrows) continue;
+        if (!reach || (skill.cost && pc.current[skill.cost.resource] < cost) || !arrows || !weaponAllows(skill, pc.fixed.weapon_family)) continue;
         const view=enc.line && attackAction({enc,state,content,c:true},'pc',targetId,sid,{validateOnly:true,autoNormalMove:true});
         if(view?.illegal || view?.approach_only) continue;
         const isRanged = skill.range.band !== 'ENGAGED';
@@ -1241,9 +1246,8 @@ export function npcDecide(ctx, npcId, target='pc') {
 const hasAmmo = (me, s) => (me.current.ammo?.[s.ammo.item] || 0) >= s.ammo.qty;
 
 function npcWeaponAllows(me, skill) {
-    if (skill.ammo) return me.fixed.weapon_family === 'bow' && hasAmmo(me, skill);
-    if (me.fixed.weapon_family === 'bow' && skill.attack?.uses === 'ATK' && skill.type_text?.includes('Melee')) return false;
-    return true;
+    // MV-09: the shared rule (derived.js weaponNeed), plus his arrows
+    return weaponAllows(skill, me.fixed.weapon_family) && (!skill.ammo || hasAmmo(me, skill));
 }
 
 function npcReach(ctx, me) {
@@ -1618,9 +1622,13 @@ function advance(enc) {
  * Prototype C (4.3.0-c.6.6): one roll decides a break-away, never a band-by-band flee-and-chase loop. The runner's
  * Initiative against the fastest of those it runs from; each further one holding it costs 10. Bounded to 15-85.
  */
+const escapeChance = (runner, from) => Math.max(15, Math.min(85, 50 + 5 * ((runner.fixed.init ?? 0) - Math.max(...from.map((c) => c.fixed.init ?? 0))) - 10 * (from.length - 1)));
+/** MV-10: a chase he is about to make, as the HUD may show it: the foe flees, and its chance to get away (no roll). */
+export function chaseOdds(enc, id) {
+    return enc && fleeing(enc, id) ? { target: id, chance: escapeChance(enc.combatants[id], [enc.combatants.pc]) } : null;
+}
 function escapeRoll(ctx, runner, from) {
-    const best = Math.max(...from.map((c) => c.fixed.init ?? 0));
-    const chance = Math.max(15, Math.min(85, 50 + 5 * ((runner.fixed.init ?? 0) - best) - 10 * (from.length - 1)));
+    const chance = escapeChance(runner, from);
     const roll = ctx.dice.d100('escape');
     return { chance, roll, ok: roll <= chance };
 }
@@ -1689,6 +1697,16 @@ function chase(ctx, id) {
     return { ...record, caught: true, change: `${t.name} ${before} -> ENGAGED`, why: `caught: it cannot run again (escape d100 ${r.roll} > ${r.chance})` };
 }
 
+/** CP316-01: a sprint after a fleeing foe is the chase (its one escape roll) at the sprint's own armor price. */
+function sprintChase(ctx, id) {
+    const pc = ctx.enc.combatants.pc, cost = sprintCost(pc.fixed.armor_class, pc.fixed.stats?.STR);
+    if (cost && !(pc.current.sta >= cost)) return { illegal: 'Combat sprint requires ' + cost + ' STA in this armor.' };
+    const before = pc.current.sta;
+    const r = chase(ctx, id);
+    if (cost) { pc.current.sta -= cost; r.cost = { resource: 'sta', amount: cost, before, after: pc.current.sta }; }
+    return r;
+}
+
 function sidestep(ctx, id) {
     const actor = ctx.enc.combatants[id];
     addEffect(actor, {kind:'sidestep', source:id, expires:'start_of_source_next_turn',
@@ -1755,7 +1773,7 @@ function singlePcAction(ctx, act) {
     else if (act.kind === 'move') r = ctx.c && !act.explicitBudget && act.dir === 'closer' && fleeing(enc, act.target) ? chase(ctx, act.target) : { ...moveAction(ctx, 'pc', act.dir, act.target,{direction:act.direction??act.implicitDirection,after:act.after}), ...(act.explicitBudget ? {focus:act.target ?? null} : {}) };
     // .282 Gegenreview (area 3, no. 1): toward a fleeing foe a sprint is the chase, with its one escape roll (S4: flight
     // unchanged), never a catch without it
-    else if (act.kind === 'sprint') r = ctx.c && act.dir === 'closer' && act.target && fleeing(enc, act.target) ? chase(ctx, act.target) : sprintAction(ctx, 'pc', act.dir, act.target ?? null,{direction:act.direction??act.implicitDirection});
+    else if (act.kind === 'sprint') r = ctx.c && act.dir === 'closer' && act.target && fleeing(enc, act.target) ? sprintChase(ctx, act.target) : sprintAction(ctx, 'pc', act.dir, act.target ?? null,{direction:act.direction??act.implicitDirection});
     else if (act.kind === 'ability_world') r = worldAction(ctx, 'pc', act);
     else if (act.kind === 'item') r = itemAction(ctx, 'pc', act);
     else if (act.kind === 'flee' && ctx.c) {
@@ -1796,7 +1814,8 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
         }
         if (act.target && (actor==='pc' && !visibleToPc(ctx.state,act.target) ||
             (!ctx.enc.combatants[act.target] ? !(act.kind==='move' && Number.isFinite(ctx.enc.line?.x[act.target])) :
-                !alive(ctx.enc.combatants[act.target]) || ctx.enc.combatants[act.target].current.surrendered)))
+                // E6 (.317): his deliberate attack on one that surrendered is no more refused here than as a single attack
+                !alive(ctx.enc.combatants[act.target]) || actor!=='pc' && ctx.enc.combatants[act.target].current.surrendered)))
             return {illegal:'Invalid combat target'};
         if (['move','sprint'].includes(act.kind) && !['closer','away'].includes(act.dir)) return {illegal:'Invalid movement direction'};
         if (act.kind==='skill' && !resolveSkill(ctx.content,act.skill,ctx.state)) return {illegal:'Unknown skill'};

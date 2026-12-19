@@ -156,7 +156,9 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
         add(r.kind,{...actor,target:seen(r.target)?r.target??null:null,skill:r.skill??null,skillName:r.skill_name??null,band:r.area_band??r.band??null,
             cost:r.cost??null,ammo:r.ammo??null,restore:r.restore??null,item:r.item??null,used_up:r.used_up??null,
             ...(r.actor==='pc' && (r.siphon_change || r.refund) ? {recovery:[r.siphon_change,r.refund].filter(Boolean)} : {}),
-            escaped:!!r.escaped,opening:!!r.opening});
+            escaped:!!r.escaped,opening:!!r.opening,
+            // MV-10: a flight and a chase are told as what they are, not as an ordinary step
+            ...(r.fleeing?{fleeing:true}:{}),...(r.chase?{chase:true,caught:!!r.caught}:{})});
         for(const hit of r.strikes||[]) if(seen(hit.target)) add('hit',{...actor,target:hit.target,before:hit.hp_before,after:hit.hp_after,
             damage:hit.final??null,absorbed:hit.absorbed??0,critical:hit.crit?.ambush===true || !!(hit.crit && hit.crit_roll),
             ...(hit.crit && hit.crit_roll && !hit.crit.ambush ? {regularCritical:true} : {}),defeated:!!hit.defeated,dead:!!hit.defeated && deaths.has(hit.target)});

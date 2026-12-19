@@ -4,7 +4,7 @@ import {pointPreview} from '../../../commands.js';
 import {statusModel} from '../../model/status.js';
 import {inventoryModel} from '../../model/panes.js';
 import {growthModel} from '../../model/growth.js';
-import {armorLine,itemOf,deriveCharacter,weaponAttackOf} from '../../../derived.js';
+import {armorLine,itemOf,deriveCharacter,weaponAttackOf,weaponNeed,weaponOf} from '../../../derived.js';
 import {effectsNow} from '../../../proficiency_display.js';
 import {rulesetOf,skillOf} from '../../../content.js';
 import {promotionPp} from '../../../skills.js';
@@ -37,7 +37,9 @@ export function atelierModel(api) {
         const history=log.progress.get(key)||[];
         return [{...skill,id:key,tags:skill.tags||[],origin:skill.origin?.kind,was:previous?.name,
             prof:t.prof,pp:t.pp,need:promotionPp(c,skill,s),paid:skillCostAmount(c,skill,t.prof,cost,true),
-            history,motion:motionOf(skill),effectsNow:effectsNow(c,skill,effective,t.prof,ruleset)}];
+            history,motion:motionOf(skill),effectsNow:effectsNow(c,skill,effective,t.prof,ruleset),
+            // MV-09: learned, but not usable with the weapon in hand now (the fight's own rule)
+            needs:weaponNeed(skill,weaponOf(sh,c)?.family)}];
     });
     const passives=Object.values(sh.passives||{}).map(describe);
     const worn=bag.worn.map(w=>{
@@ -46,6 +48,8 @@ export function atelierModel(api) {
         const without = {...sh,equipment:{...sh.equipment,[w.slot]:null}};
         return {...gear(piece,sh,c),notes:compareEffects(s,c,without,sh),slot:w.slot,name:w.name,anchor:log.identity(id),off:w.unequip};
     });
+    // MV-14 (.317): what he wears now, the measure of a better piece (a hint only, nothing is put on for him)
+    const nowValues=deriveCharacter(sh,c),measures=['atk','matk','def','mdef'];
     const pack=bag.groups.flatMap(g=>g.items.map(a=>{
         const obj=s.objects[a.id],src=obj?.source;
         const p=obj && profileOf(c,obj) || c.items.get(a.id.replace(/^item\./,''));
@@ -58,9 +62,11 @@ export function atelierModel(api) {
         // Sorting needs only the stat projection. Only a selected piece invokes
         // the transaction validator, never one full world clone per inventory row.
         const on=piece && a.equippable && !reason;
+        const score=on?deriveCharacter(fittedSheet(sh,p),c):null;
+        const gain=score?measures.filter(k=>score[k]>nowValues[k]).map(k=>k.toUpperCase()+' +'+(score[k]-nowValues[k])):[];
+        const upgrade=gain.length && !measures.some(k=>score[k]<nowValues[k]) ? gain.join(' · ') : null;
         return {...a,anchor:log.identity(a.id),category,group:g.label,source,turn:src?.turn,
-            rank:p?.rank??obj?.rank,...piece,reason,on,
-            score:on?deriveCharacter(fittedSheet(sh,p),c):null};
+            rank:p?.rank??obj?.rank,...piece,reason,on,score,upgrade};
     }));
     const byAnchor=new Map(pack.map(x=>[x.anchor,x]));
     function project(changes){

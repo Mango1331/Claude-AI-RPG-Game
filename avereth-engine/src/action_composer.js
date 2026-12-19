@@ -498,7 +498,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
                 +(anchors.length?`<span class="av-dim avereth-aim-group">Follow target</span>${anchors.map(t=>`<button type="button" data-avereth-aim="${escape(t.id)}" aria-pressed="${choice.aim==='target' && choice.target===t.id}">${escape(t.label)}${t.band?' · '+escape(t.band):''}</button>`).join('')}`:'')
                 +`<div class="av-note av-dim" id="avereth-aim-hint">${escape(aimHint(draft()))}</div>`;
         } else if(!activePanel && (a?.needsTarget || projected.tactical || choice.openFight)){
-            aims=targets.filter(t=>projected.tactical?t.hostile || t.id===choice.target:true).map(t=>`<button type="button" data-avereth-aim="${escape(t.id)}" aria-pressed="${choice.target===t.id}">${escape(t.label)} · ${escape(t.band || '')}</button>`).join('');
+            aims=targets.filter(t=>projected.tactical?t.hostile || t.id===choice.target:true).map(t=>`<button type="button" data-avereth-aim="${escape(t.id)}" aria-pressed="${choice.target===t.id}">${escape(t.label)} · ${escape(t.band || '')}${t.surrendered?' · surrendered':''}</button>`).join('');
             // User29 P01: a step or sprint needs no target; the first choice is the step among all visible foes
             if(a?.optionalTarget && !a.needsTarget)aims=`<button type="button" data-avereth-aim="" aria-pressed="${!choice.target}">(all visible enemies)</button>`+aims;
             else if(a?.optionalTarget && a.needsTarget)aims=`<span class="av-dim avereth-aim-group">Choose a direction, left or right</span>`+aims;
@@ -611,7 +611,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             const aim=areaAim(available,choice);
             if (aim.missing) {
                 const anchor=aim.missing==='target' ? targets.find(t=>t.id===choice.target)
-                    : targets.find(t=>t.hostile && t.band===choice.band) || (!available.length && targets.find(t=>t.hostile));
+                    : targets.find(t=>t.hostile && !t.surrendered && t.band===choice.band) || (!available.length && targets.find(t=>t.hostile && !t.surrendered));
                 const attempted=anchor && compose({...selection, target:anchor.id, band:anchor.band});
                 const reason=attempted && validateActionSelection(attempted,state(),content()).reason;
                 return explain(reason || (aim.missing==='target'?'Out of reach. Choose another target or range.'
@@ -624,7 +624,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }else if(a.needsTarget){
             // Mechanik-Naturtest HUD-10 (M3-W-32047-T1 #11, #22: "Aktionsziel wählen." in a fight with one foe left, one more
             // look each): the one foe there is is the target of an action against a foe; with several he chooses
-            if(!choice.target){const foes=targets.filter(t=>t.hostile);if(foes.length===1)choice.target=foes[0].id;}
+            if(!choice.target){const foes=targets.filter(t=>t.hostile && !t.surrendered);if(foes.length===1)choice.target=foes[0].id;}
             if(!choice.target)return explain(a.optionalTarget?'Choose a target to the left or right.':'Choose a target.');selection.target=choice.target;}
         // User29 P01: a target he chose for his step or sprint is kept; without one the step goes among all visible foes
         else if(a.optionalTarget && choice.target)selection.target=choice.target;
@@ -649,7 +649,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(a.kind==='skill' && main.dir)label+=main.dir==='away'?' · back':' · closer';
         // User29 P01/P04: the bands the step or sprint changes now (the engine's own functions; no promise for after the
         // others' turns)
-        if(check.preview?.steps?.length)label+=' · '+check.preview.steps.map(x=>`${actionLabel(state(),content(),x.id)} ${x.from} → ${x.to}`).join(', ');
+        if(check.preview?.chase)label+=` · Chase: it flees · ${check.preview.chase.chance}% it gets away`;
+        else if(check.preview?.steps?.length)label+=' · '+check.preview.steps.map(x=>`${actionLabel(state(),content(),x.id)} ${x.from} → ${x.to}`).join(', ');
         if(selection.kind==='phase') {
             const m=minorChoices().find(o=>o.key===minor.value);
             const step=selection.steps[choice.minorFirst?0:1];
@@ -663,6 +664,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             const resource=skillOf(content(),a.skill,state())?.cost?.resource;
             if(resource)label+=' · '+check.preview.cost+' '+resource.toUpperCase();
         }
+        // MV-08 (.317): a side action sent alone is his whole turn – said before he sends it
+        if(state().encounter && selection.kind!=='phase' && combatSlot(a,content(),state())==='minor')label+=' · side action only · ends your turn';
         // .280 (FV4): before the fight begins, who may act first (no promise: the order is drawn as it begins)
         // U28-02: a fixed band is no promise that the foes stay in it; a chosen foe is followed (aimHint says it in full)
         if(check.preview?.ahead?.length)label+=' · may act before you '+check.preview.ahead.map(id=>actionLabel(state(),content(),id)).join(', ')+(main.aim==='band'?' (fixed range)':main.aim==='target'?' (follows target)':'');
@@ -817,6 +820,16 @@ export function installActionComposer({context,state,content,enabled,settings,bl
                 choice.action=strike.key;choice.band=null;refresh();
                 if([...minor.options].some(o=>o.value===step.key)){minor.value=step.key;choice.minorFirst=step.kind!=='switch_weapon' || was===step;}
                 selectChoice();return;
+            }
+            // MV-08 (.317): the same for every other side action (dodge, potion, guard, …) – chosen before or after a main
+            // action it stays the side action in his order of choice; a side action alone stays possible after "Clear"
+            const slot=a=>a && combatSlot(a,content(),state());
+            const side=[was,now].find(a=>slot(a)==='minor' && minorChoices().some(m=>m.key===a.key)),
+                main=[was,now].find(a=>slot(a)==='major' && a.kind!=='negotiation_answer');
+            if(side && main && was!==now){
+                choice.action=main.key;choice.band=null;refresh();
+                if([...minor.options].some(o=>o.value===side.key)){minor.value=side.key;choice.minorFirst=was===side;selectChoice();return;}
+                choice.action=was.key;
             }
             if(next!==choice.action){delete choice.moveTarget;delete choice.way;delete choice.reference;delete choice.quantities;delete choice.recipient;minor.value='';choice.minorFirst=false;direction.value='away';}
             choice.action=next;choice.band=null;

@@ -63,7 +63,7 @@ test('M19 · Ein Zug mit Sprint, Feuerspeer, tödlichem Treffer und Ergebnis tro
     assert.equal(hit.damage,39);
     assert.equal(hit.before,23);
     assert.equal(hit.after,0);
-    assert.match(hit.text,/39 Damage · HP 23 → 0 · tot/);
+    assert.match(hit.text,/39 Damage · HP 23 → 0 · dead/);
     assert.ok(score[2].duration-score[2].contact>1400);
     assert.deepEqual(api,clone);
     assert.deepEqual(combatResult(api),result);

@@ -49,6 +49,7 @@ import { lootEvents, speciesName } from './v4/loot.js';
 import { plural } from './v4/quests/core.js';
 import { groupJoiners } from './v4/group_combat.js';
 import { tradeObject, heldAmmo, ammoSpent } from './v4/trade.js';
+import { combatAmmo, pickSort, loadEvent, recoverable } from './v4/ammo.js';
 import { featureEvent } from './v4/features.js';
 
 const HOLD_RE = /\b(?:i\s+)?(?:wait|hold (?:my )?(?:position|ground|fire)|do nothing|pass (?:my )?turn|end (?:my )?turn|stay put)\b/i;
@@ -323,8 +324,10 @@ function worldUse(s, content, act, dice, emit) {
     // one query of the fight, his sheet's arrows and the arrows he holds as objects)
     const weapon = Object.values(sheet.equipment || {}).map((r) => (typeof r === 'string' ? content.items.get(r) : r)).find((it) => it && it.slot === 'weapon');
     const shoots = !!skill.ammo && weapon?.family === 'bow';
-    const arrows = shoots ? heldAmmo(s, content, 'pc')[skill.ammo.item] || 0 : 0;
-    if (shoots && arrows < skill.ammo.qty) return { kind: 'note', text: `Alaric has ${arrows} arrow(s); ${skill.name} needs ${skill.ammo.qty}. Nothing was spent or rolled.`, notice: `${skill.name}: not enough arrows (nothing spent, nothing rolled)` };
+    // .318: from his quiver, by the rule of a fight (src/v4/ammo.js pickSort: named, chosen, else plain)
+    const quiver = shoots ? combatAmmo(s, content, 'pc') : null;
+    const pick = shoots ? pickSort(content, { name: 'Alaric', current: quiver }, skill, act.ammo || null, { pc: true }) : null;
+    if (pick?.illegal) return { kind: 'note', text: `${pick.illegal}. Nothing was spent or rolled.`, notice: `${skill.name}: not enough arrows (nothing spent, nothing rolled)` };
     // Patch 6: a skill on an obstacle or hazard of this place (src/v4/features.js) is the engine's check, not the story's
     // die: the skill's own stat against the feature's difficulty, fixed before; one already made harmless or destroyed
     // is nothing to do again (nothing spent, nothing gained)
@@ -332,7 +335,11 @@ function worldUse(s, content, act, dice, emit) {
     if (f && ['disabled', 'destroyed'].includes(f.status)) return { kind: 'note', text: `${f.name} is ${f.status === 'destroyed' ? 'destroyed' : 'harmless'} already: ${skill.name} has nothing left to do there. Nothing was spent or rolled.`, notice: `${f.name}: already ${f.status === 'destroyed' ? 'destroyed' : 'made harmless'} (nothing spent, nothing rolled)` };
     const cost = amount ? { resource: res, amount, before: sheet[res], after: sheet[res] - amount } : null;
     if (cost) emit({ t: 'resource.changed', d: { id: 'pc', resource: res, value: cost.after, why: `${skill.name} on ${act.target_text}` } });
-    if (shoots) ammoSpent(s, content, 'pc', skill.ammo.item, skill.ammo.qty, skill.name).forEach(emit);
+    if (shoots) {
+        ammoSpent(s, content, 'pc', pick.key, skill.ammo.qty, skill.name).forEach(emit);
+        const left = loadEvent(s, content, 'pc', { ...quiver.ammo, [pick.key]: quiver.ammo[pick.key] - skill.ammo.qty }, quiver.active);
+        if (left) emit(left);
+    }
     let feature = null;
     if (f) {
         const scaling = [...(skill.attack?.scaling || [])].sort((a, b) => (b.coef ?? 0) - (a.coef ?? 0));
@@ -358,7 +365,7 @@ function worldUse(s, content, act, dice, emit) {
     }
     return {
         kind: 'ability_world', skill: skill.id, skill_name: skill.name, target_text: act.target_text, target_id: act.target_id || null, goal: act.goal || null,
-        cost, ammo: shoots ? { item: skill.ammo.item, used: skill.ammo.qty } : null, ...(feature ? { feature } : { check_die: dice.d100('check die') }),
+        cost, ammo: shoots ? { item: pick.key, used: skill.ammo.qty } : null, ...(feature ? { feature } : { check_die: dice.d100('check die') }),
     };
 }
 
@@ -376,11 +383,13 @@ function pcActionOf(s, content, intent, text) {
                 notice: `Alaric's attack: ${playerLabel(s, intent.target)} is a group; the story shows its animals first (nothing spent, nothing rolled)`,
             };
             // .281 (GPT-280-05, ENT-308): the band he chose for a single area attack stays bound (src/combat.js singlePcAction)
-            return { kind: 'attack', skill: intent.skill, target: intent.target, move: intent.move, move_target: intent.move_target, ...(intent.field ? { field: intent.field } : {}), ...(intent.crowd ? { crowd: true } : {}), ...(intent.item ? { item: intent.item } : {}), ...(intent.expected_band ? { expected_band: intent.expected_band } : {}) };
+            return { kind: 'attack', skill: intent.skill, target: intent.target, move: intent.move, move_target: intent.move_target, ...(intent.field ? { field: intent.field } : {}), ...(intent.crowd ? { crowd: true } : {}), ...(intent.item ? { item: intent.item } : {}), ...(intent.expected_band ? { expected_band: intent.expected_band } : {}), ...(intent.ammo ? { ammo: intent.ammo } : {}) };
         case 'skill': return { kind: 'skill', skill: intent.skill, dir: intent.dir, target: intent.target };
         // Patch 7.2: a restorative drunk in a fight, his main action (src/combat.js itemAction)
         case 'item': return s.encounter || (s.pending_combat || []).length ? { kind: 'item', item: intent.item, move: intent.move || null, move_target: intent.move_target ?? null } : { note: 'A potion is drunk outside a fight as a story command; nothing was used up here.', notice: 'Not in a fight (nothing used up)' };
         case 'switch_weapon': return s.encounter ? {kind:'switch_weapon',object:intent.object} : null;
+        // .318: a refill of his quiver from his reserve, a minor action of a fight
+        case 'refill': return s.encounter ? { kind: 'refill', ...(intent.ammo ? { ammo: intent.ammo } : {}) } : null;
         case 'sidestep': return {kind:'sidestep'};
         case 'move': return { kind: 'move', dir: intent.dir, target: intent.target };
         // .282 K9 (S2): two steps as his whole turn, a fight's action only
@@ -900,6 +909,8 @@ function refreshCombatGear(s,content,enc,id='pc') {
     const pc=enc.combatants[id], fresh=characterCombatant(s,id,content,pc.side);
     pc.fixed=fresh.fixed;
     pc.current.ammo=fresh.current.ammo;
+    // .318: his quiver's reserve, capacity and sorts with it (the sort he shoots by choice stays his)
+    for (const k of ['reserve','quiver_cap','arrows','quiver']) if (fresh.current[k] !== undefined) pc.current[k]=fresh.current[k];
     for (const pool of ['hp','mp','sta']) pc.current[pool]=Math.min(pc.current[pool],pc.fixed['max_'+pool]);
 }
 
@@ -1087,6 +1098,8 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
     }
     // .281 Etappe 5 (B6, ENT-362): each arrow shot is used up once, in the form its archer carries it (sheet or object)
     for (const r of records) if (r.ammo && s.entities[r.actor]?.sheet) ammoSpent(s, content, r.actor, r.ammo.item, r.ammo.used, r.skill_name).forEach(emit);
+    // .318: what is left in his quiver (shots, a refill from the reserve) and the sort he shoots by choice, as booked
+    if (pcC.current.reserve !== undefined) { const left = loadEvent(s, content, 'pc', pcC.current.ammo, pcC.current.ammo_active ?? null); if (left) emit(left); }
     // deaths are world truth (hard facts) witnessed by everyone present who noticed the fight (not the unaware)
     for (const c of Object.values(enc.combatants)) {
         if (c.current.hp === 0 && s.entities[c.id].status !== 'dead') {
@@ -1165,6 +1178,12 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
             if (loot.lines.length) out.loot = loot.lines;
             out.grantNames = loot.grantNames;
             if (loot.rewardLines?.length) { out.rewardLines = loot.rewardLines; out.rewards = loot.rewards; }
+            // .318: the arrows he can gather here, drawn once by the engine; offered with the loot, gone when he leaves
+            const back = recoverable(s, content, enc);
+            if (back.length) {
+                emit({ t: 'ammo.recoverable', d: { encounter: enc.id, at: s.scene.at, arrows: back } });
+                out.arrows = back.map((a) => ({ name: a.name, qty: a.qty }));
+            }
         }
         out.ended = end.summary;
     } else {
@@ -1193,7 +1212,7 @@ function combatBoard(enc) {
         ...(enc.round === 0 ? { first: { ambush: enc.ambush ? enc.trigger.actor : null, before: enc.order.slice(0, enc.order.indexOf('pc')) } } : {}),
         // the target labels, in the order the combatants entered (display.js: COMBAT TARGETS, HP and Range lines)
         labels: Object.fromEntries(Object.values(enc.combatants).filter((c) => c.label).map((c) => [c.id, c.label])),
-        pc: { mp: pc.current.mp, max_mp: pc.fixed.max_mp, sta: pc.current.sta, max_sta: pc.fixed.max_sta, arrows: Object.values(pc.current.ammo || {}).reduce((a, n) => a + n, 0) },
+        pc: { mp: pc.current.mp, max_mp: pc.fixed.max_mp, sta: pc.current.sta, max_sta: pc.fixed.max_sta, arrows: Object.values(pc.current.ammo || {}).reduce((a, n) => a + n, 0), ...(pc.current.reserve ? { reserve: Object.values(pc.current.reserve).reduce((a, n) => a + n, 0) } : {}) },
     };
 }
 

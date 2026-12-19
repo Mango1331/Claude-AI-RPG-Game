@@ -81,6 +81,8 @@ export function useOf(content, o) {
     // is equipment; an explicit null is an ordinary thing, whatever template shares its name), its template by id, and a
     // creature's body material (loot.js object.material) is a material, never food by its species' name (a hare's pelt)
     if (o?.profile?.kind === 'gear') return 'equipment';
+    // .318: an arrow of the gear market is ammunition, used up as the plain arrow is
+    if (o?.profile?.kind === 'ammo') return 'consumable';
     const gear = o?.profile === null && !o?.template ? null : gearOf(content, o?.template || o?.name);
     if (gear?.slot && !['ammo', 'container'].includes(gear.slot)) return 'equipment';
     if (gear?.slot === 'ammo') return 'consumable';
@@ -441,7 +443,8 @@ export function wareKey(content, x, { offer = null } = {}) {
     const line = typeof x.what === 'string';
     const p = line ? (x.profile ?? null) : x;
     if (p?.kind) {
-        const fx = [...new Set([p.effect, ...(Array.isArray(p.effects) ? p.effects.map((e) => e?.id ?? e?.kind ?? e) : [])].filter((e) => typeof e === 'string'))].sort();
+        // .318: a conjured arrow is a ware of its own (no merchant buys it), never one stack with a bought one
+        const fx = [...new Set([p.effect, ...(Array.isArray(p.effects) ? p.effects.map((e) => e?.id ?? e?.kind ?? e) : []), p.conjured ? 'conjured' : null].filter((e) => typeof e === 'string'))].sort();
         const base = p.kind === 'skill_source' ? `${p.source}.${p.fn || 'none'}${p.aspects?.length ? `.${p.aspects.join('+')}` : ''}${p.tags?.length ? `.${p.tags.join('+')}` : ''}`
             : p.kind === 'gear' ? `${p.base ?? p.slot}.${p.family || 'any'}` : p.base ?? null;
         if (!base) return null;
@@ -507,7 +510,7 @@ export function priceOf(content, x, { trade = null, region = null } = {}) {
         const row = tableOf(content)?.[kind === 'service' ? 'services' : kind === 'goods' ? 'goods' : '']?.[id];
         base = Number.isSafeInteger(row?.gold) && row.gold > 0 ? row.gold : null;
     } else if (x?.kind === 'gear') base = gearRetailPrice(content, x);
-    else if (x?.kind === 'restore' || (content.rules?.fe?.economy?.tuition && x?.kind === 'skill_source')) base = Number.isSafeInteger(x.value_gold) && x.value_gold > 0 ? x.value_gold : null;
+    else if (x?.kind === 'restore' || x?.kind === 'ammo' || (content.rules?.fe?.economy?.tuition && x?.kind === 'skill_source')) base = Number.isSafeInteger(x.value_gold) && x.value_gold > 0 ? x.value_gold : null;
     if (base === null) return null;
     if (x && typeof x === 'object') fx = [...new Set([x.effect, ...(Array.isArray(x.effects) ? x.effects.map((e) => e?.id ?? e?.kind ?? e) : [])].filter((e) => typeof e === 'string'))];
     const f = t.factors || {};
@@ -517,7 +520,8 @@ export function priceOf(content, x, { trade = null, region = null } = {}) {
     const options = content.rules?.fe?.economy;
     if (options && ['F','E'].includes(x?.rank)) {
         if (x.kind === 'restore' && options.potion > 0) base *= options.potion;
-        if (options.market && x.kind === 'gear') {
+        // .318: a quiver's price is its own table's (ammunition.quiver.price), its effect included
+        if (options.market && x.kind === 'gear' && x.slot !== 'quiver') {
             if (x.slot !== 'weapon') base *= { fine: 1.3, superior: 1.8, exceptional: 2.4 }[x.quality] || 1;
             const premium = (x.effects || []).reduce((total, e) => total + (e.id?.startsWith('fe_') ? 140 : e.condition ? 40 : 75), 0);
             // Rank and quality change the material price. Keep the effect premium separate.
@@ -755,7 +759,7 @@ export function restoreEffect(content, p, { level, current, max }) {
  */
 export function itemTraits(content, { name, kind = 'item', unit = null, effect = null, teaches = null, balance = false }, minute, profile = undefined) {
     const own = profile !== undefined ? profile : itemProfile(content, { name, kind, effect, teaches, balance });
-    const use = own?.kind === 'gear' ? 'equipment' : useOf(content, { name, kind });
+    const use = own?.kind === 'gear' ? 'equipment' : own?.kind === 'ammo' ? 'consumable' : useOf(content, { name, kind });
     if (own) return { use, profile: own };
     if (use !== 'food') return { use };
     const p = patterns(content);

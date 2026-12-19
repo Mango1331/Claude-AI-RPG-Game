@@ -14,6 +14,7 @@ import { claim, payClaim } from '../party_rewards.js';
 // handed over the whole stack). The command handlers (src/v4/commands.js) and the world applier (src/v4/world.js)
 // both book through here.
 import { itemTraits, equipmentSlotKnown, gearOf, freeObjectId, wareKey } from './items.js';
+import { objectSort } from './ammo.js';
 import { normText } from '../util.js';
 import { hallOf, lastingClaim, placeName } from './domain.js';
 import { trainingOfferWhy, usedLessons, lessonKey } from './growth.js';
@@ -819,6 +820,10 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
             traits.profile = null;
             if (traits.use === 'equipment') traits.use = 'tool';
         }
+        // .318: arrows of one profile he already carries are one stack (ammo.js sortOf), never a second object
+        const same = traits.profile?.kind === 'ammo' && Object.values(s.objects || {}).find((o) => o.holder?.entity === 'pc' && o.profile?.kind === 'ammo' && !o.profile.conjured
+            && wareKey(content, o.profile) === wareKey(content, traits.profile) && o.source?.paid_each === Math.floor(p.gold / p.units));
+        if (same) { emit({ t: 'object.added', d: { id: same.id, qty: p.units } }); continue; }
         const id = freeObjectId(s, objectId(p.line.what));
         // A bargain, including a narrated one, caps resale at every counter.
         const paid = { offer:offer.id, paid_each:Math.floor(p.gold / p.units), ...(p.line.creative ? {creative:true} : {}) };
@@ -976,9 +981,10 @@ export function heldUnits(s, ref) {
 export function ammoStacks(s, content, holder) {
     const out = [];
     for (const o of Object.values(s.objects || {})) {
-        if (o.holder?.entity !== holder || !((o.qty ?? 1) > 0) || o.profile?.kind) continue;
-        const tpl = gearOf(content, o.template || o.name);
-        if (tpl?.slot === 'ammo') out.push({ id: o.id, item: tpl.id, units: o.qty ?? 1 });
+        if (o.holder?.entity !== holder || !((o.qty ?? 1) > 0)) continue;
+        // .318: an arrow of the gear market (profile kind ammo) is a sort of its own (src/v4/ammo.js objectSort)
+        const item = objectSort(content, o);
+        if (item) out.push({ id: o.id, item, units: o.qty ?? 1 });
     }
     return out.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }

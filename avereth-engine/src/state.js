@@ -249,6 +249,8 @@ export function applyEvent(state, e) {
             state.scene.location = d.location ?? state.scene.location;
             state.scene.place = d.place ?? state.scene.place;
             if (d.at !== undefined) state.scene.at = d.at; // V4: the place node
+            // .318: arrows left on a battlefield are gone once he leaves the place (no ground objects, no later gathering)
+            if (state.arrows_lying && state.scene.at !== state.arrows_lying.at) delete state.arrows_lying;
             // User29 P06: a help agreed for a fight here lasts at most until the scene changes
             if (state.helpers && (d.reset_present || (d.at !== undefined && d.at !== from)))
                 for (const [who, h] of Object.entries(state.helpers)) if (h.at !== state.scene.at || d.reset_present) delete state.helpers[who];
@@ -372,6 +374,33 @@ export function applyEvent(state, e) {
         }
         case 'coin.changed':
             sheetOf(state, d.id).gold = d.value;
+            break;
+        // .318 Munition und Köcher (src/v4/ammo.js): the load of a quiver by sort and the sort he shoots by choice
+        case 'ammo.loaded': {
+            const sh = sheetOf(state, d.id);
+            sh.quiver = { ...(sh.quiver || {}), load: clone(d.load || {}), active: d.active ?? null };
+            break;
+        }
+        // the hours a conjuring quiver has counted (its piece and the minute up to which it made its arrows)
+        case 'ammo.conjured': {
+            const sh = sheetOf(state, d.id);
+            sh.quiver = { ...(sh.quiver || {}), conjured: { piece: d.piece, at: d.at } };
+            break;
+        }
+        // the arrows of an ended fight he can gather here, once; a second fight at the same place adds to them
+        case 'ammo.recoverable': {
+            const prior = state.arrows_lying?.at === d.at ? state.arrows_lying.arrows : [];
+            const all = new Map(prior.map((a) => [a.key, clone(a)]));
+            for (const a of d.arrows) {
+                const have = all.get(a.key);
+                if (have) have.qty += a.qty;
+                else all.set(a.key, clone(a));
+            }
+            state.arrows_lying = { encounter: d.encounter, at: d.at, arrows: [...all.values()] };
+            break;
+        }
+        case 'ammo.recovered':
+            delete state.arrows_lying;
             break;
         case 'stat.assigned': {
             const s = sheetOf(state, d.id);

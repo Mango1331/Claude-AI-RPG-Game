@@ -10,7 +10,7 @@ import {negotiators,checkTerms,counterConsentError,identifiesRecipient,literalQu
 import { hash32, clone, BANDS } from './util.js';
 import { sprintCost, actionsOf, deriveCharacter, weaponNeed, weaponOf, sheetSprintCost } from './derived.js';
 import { rulesetOf, skillOf, itemEffectOf } from './content.js';
-import { reachOnly, attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, joinHelper, addCombatant, alive, sprintAction, moveAction, chaseOdds } from './combat.js';
+import { reachOnly, attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, joinHelper, addCombatant, alive, sprintAction, moveAction, chaseOdds, refillQuiver } from './combat.js';
 import { knownHandle, knownRole, visibleHere } from './ui/model/visibility.js';
 import { interceptors, attackTargetHere, tacticalHere, sideOf, sceneStep, sceneSprint, aimedSide, quarryOf } from './v4/scene_handles.js';
 import { tradeObject, heldUnits } from './v4/trade.js';
@@ -131,11 +131,14 @@ export function lowerActionSelection(selection,state,content) {
     if (['move','sprint'].includes(s.kind) && interceptors(state,{...s,...quietStep(s)}).length)
         return {route:'v3',intent:{kind:s.kind,dir:s.dir,target:s.target ?? null}};
     if(s.kind==='switch_weapon')return {route:'v3',intent:{kind:s.kind,object:s.object}};
+    // .318: a refill of the quiver from his reserve, a minor action of a fight
+    if(s.kind==='refill')return {route:'v3',intent:{kind:'refill',...(s.ammo?{ammo:s.ammo}:{})}};
     if(s.kind==='hold' || s.kind==='sidestep' || s.kind==='flee')return {route:'v3',intent:{kind:s.kind,...s.kind==='flee' && s.together?{together:true}:{}}};
     if(s.kind==='quest.accept')return {route:'v4',commands:[{seq:1,type:'quest.accept',quest:s.quest}]};
     // User29 P02 (GPT-FP01): a selection that carries move_target names his step's aim itself, null too (on purpose
     // none: the P01 rule); an older one without the field keeps the step toward the one he attacks
-    if(s.kind==='attack')return {route:'v3',intent:{kind:'attack',...way(s),skill:s.skill,target:s.target,target_how:'hud',move:s.approach?'closer':null,move_target:s.approach?(Object.hasOwn(s,'move_target')?s.move_target:s.target):null}};
+    // .318: ammo, the sort of arrow he chooses for this shot (it stays his choice for the next)
+    if(s.kind==='attack')return {route:'v3',intent:{kind:'attack',...way(s),skill:s.skill,target:s.target,target_how:'hud',move:s.approach?'closer':null,move_target:s.approach?(Object.hasOwn(s,'move_target')?s.move_target:s.target):null,...(s.ammo?{ammo:s.ammo}:{})}};
     if(s.kind==='skill')return {route:'v3',intent:{kind:'skill',...way(s),skill:s.skill,target:s.target || null,dir:s.dir || 'away'}};
     // MV-12: a quiet step of the scene (no fight runs or begins) is moveStep's own stealth manner, rolled there
     if(s.kind==='move')return state?.encounter ? {route:'v3',intent:{kind:'move',...way(s),dir:s.dir,target:s.target}} : {route:'v4',commands:[{seq:1,type:'move',dir:s.dir,target:s.target ?? null,...quietStep(s)}]};
@@ -164,7 +167,7 @@ function approachPreview(partial,state,enc) {
 function validatePhase(selection,state,content) {
     if (!selection.id || typeof selection.id !== 'string' || Object.keys(selection).some(k => !['id','kind','steps'].includes(k)) ||
         !Array.isArray(selection.steps) || selection.steps.length !== 2 ||
-        selection.steps.some(s => !s || !['attack','skill','move','use','sidestep','flee','surrender','switch_weapon'].includes(s.kind) || s.approach))
+        selection.steps.some(s => !s || !['attack','skill','move','use','sidestep','flee','surrender','switch_weapon','refill'].includes(s.kind) || s.approach))
         return refusal('Invalid combination');
     const target = selection.steps.find(a => a.kind === 'attack' || a.kind === 'use' && a.target)?.target;
     const steps=selection.steps.map(s=>s.kind==='use' && (!content.rules?.fe?.belt || s.target) ? {kind:'attack',target:s.target,item:s.object,skill:itemEffectOf(content,tradeObject(state,content,s.object))?.id} : s);
@@ -484,7 +487,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if (state.mode === 'creation' || state.entities.pc?.status === 'dead') return refusal('HUD actions unavailable right now');
         return typed.check(selection, state, content);
     }
-    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],hold:[],sidestep:[],switch_weapon:['object'],flee:['together'],attack:['skill','target','approach','band','aim','move_target','direction'],skill:['skill','target','dir','direction'],move:['dir','target','direction','stealth'],sprint:['dir','target','direction'],use:['object','target'],'quest.accept':['quest']};
+    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],hold:[],sidestep:[],switch_weapon:['object'],refill:['ammo'],flee:['together'],attack:['skill','target','approach','band','aim','move_target','direction','ammo'],skill:['skill','target','dir','direction'],move:['dir','target','direction','stealth'],sprint:['dir','target','direction'],use:['object','target'],'quest.accept':['quest']};
     if (s?.kind === 'trade.accept' || s?.kind === 'trade.ask') {
         if (typeof s.id !== 'string' || !s.id) return refusal('Missing selection ID');
         const {id, ...choice} = s;
@@ -520,6 +523,13 @@ export function validateActionSelection(selection,state,content,{ordered = false
         const check=weaponChange(state,content,s.object);
         if(check.illegal)return refusal(check.illegal);
         return {ok:true,mapped:lowerActionSelection(s,state,content),preview:{legal:true,label:check.name}};
+    }
+    if(s.ammo!==undefined && (typeof s.ammo!=='string' || !s.ammo))return refusal('Invalid arrow');
+    if(s.kind==='refill'){
+        if(!state.encounter?.combatants?.pc)return refusal('Requires combat');
+        const check=refillQuiver({enc:clone(state.encounter),content,state},{ammo:s.ammo});
+        if(check.illegal)return refusal(check.illegal);
+        return {ok:true,mapped:lowerActionSelection(s,state,content),preview:{legal:true,label:`Refill ${check.refill.n} ${check.refill.name}`}};
     }
     if(s.direction!==undefined && (!state.encounter?.line || !['left','right'].includes(s.direction) || s.kind==='attack' && !s.approach))return refusal('Invalid direction');
     if(s.approach!==undefined && typeof s.approach!=='boolean')return refusal('Invalid approach');
@@ -719,6 +729,12 @@ export function availableActions(state,content,draw=null) {
         const behind=!state.encounter && returnStone(state,content,o)?.behind || [];
         const hint=behind.length?stoneAloneText(state,content,behind):restore && '+'+restoreText(state,content,restore);
         actions.push({key:`use:${o.id}`,kind:'use',object:o.id,label:hint?`${o.name} (${hint})`:o.name,needsTarget:!!attack});
+    }
+    // .318: a refill of his quiver from his reserve, a minor action, while there is room and a spare arrow
+    const quiver=state.encounter?.combatants?.pc?.current;
+    if(quiver?.reserve!==undefined){
+        const check=refillQuiver({enc:clone(state.encounter),content,state},{});
+        if(!check.illegal)actions.push({key:'refill',kind:'refill',label:`Refill quiver · ${check.refill.n} ${check.refill.name} · minor`});
     }
     return {actions,targets,tactical,approach};
 }

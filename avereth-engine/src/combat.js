@@ -9,6 +9,7 @@ import { startLine, memberX, projectMove, placeActor, relation, visibleToPc, can
 // FIXED+CURRENT snapshot that Testrun-v1 lost), so the next turn copies it instead of re-guessing.
 import { Dice } from './rng.js';
 import { tradeObject, heldAmmo } from './v4/trade.js';
+import { combatAmmo, pickSort, shotBonus, kept, plainSort, sortInfo, ammoTable } from './v4/ammo.js';
 import { opensViolence } from './policy.js';
 import { actorTraits } from './v4/envelope.js';
 import { armorClass, itemOf, sprintCost, deriveCharacter, rawPower, rawPowerText, actionsOf, weaponNeed, weaponAllows } from './derived.js';
@@ -52,8 +53,32 @@ export function characterCombatant(state, id, content, side) {
             sapient: true,
             ...(passive ? { passive } : {}),
         },
-        current: { hp: s.hp, mp: s.mp, sta: s.sta, ammo: ammoOf(state, id, content), band: null, cover: 'none', effects: [], defeated: false, escaped: false, surrendered: false },
+        current: { hp: s.hp, mp: s.mp, sta: s.sta, ammo: ammoOf(state, id, content), ...quiverAtHand(state, id, content), band: null, cover: 'none', effects: [], defeated: false, escaped: false, surrendered: false },
     };
+}
+
+/**
+ * .318 Munition und Köcher: Alaric shoots only what his quiver holds (its load, src/v4/ammo.js quiverOf); the rest of
+ * his arrows are his reserve, reached in a fight only by a refill (a minor action). His sorts' values, the sort he
+ * shoots by choice and his quiver's effects go along. Other archers shoot what they carry, as before.
+ */
+function quiverAtHand(state, id, content) {
+    if (id !== 'pc' || !state || !ammoTable(content)) return {};
+    const q = combatAmmo(state, content, id);
+    return q ? { ammo: q.ammo, reserve: q.reserve, quiver_cap: q.capacity, ammo_active: q.active, arrows: q.arrows, ...(q.quiver ? { quiver: q.quiver } : {}) } : {};
+}
+
+/**
+ * .318: the arrow one shot of a bow skill takes (the sort he names, else his choice, else the plain arrow), its values
+ * as the strike reads them (bonus to Raw, DEF it ignores, its effect on a hit), or why it cannot be shot. One rule for
+ * the strike (attackAction) and its preview (damagePreview).
+ */
+export function arrowFor(content, actor, skill, wanted = null, isPc = false) {
+    if (!skill?.ammo || actor.fixed.weapon_family !== 'bow') return null;
+    const pick = pickSort(content, actor, skill, wanted, { pc: isPc });
+    if (pick.illegal) return pick;
+    const { info, bonus } = shotBonus(content, actor, pick.key);
+    return { key: pick.key, info, bonus, pierce: info.effect?.kind === 'pierce' ? info.effect.value : 0 };
 }
 
 /**
@@ -459,6 +484,9 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
         rec.fe_guard_type = magical ? 'magical' : 'physical';
     }
     let defense = (magical ? target.fixed.mdef + will : target.fixed.def) + tempDefense(target, magical) + (guard ? guard.stat[magical ? 'MDEF' : 'DEF'] : 0);
+    // .318: a piercing arrow ignores some of the target's DEF; a frost arrow's DEF loss never makes it negative
+    if (opts.pierce && !magical) { defense -= opts.pierce; steps.push(`Piercing ignores ${opts.pierce} DEF`); }
+    defense = Math.max(0, defense);
     const postDef = num(Math.max(power - defense, power * content.rules.damage.defense_floor_share));
     steps.push(`${magical ? 'MDEF' : 'DEF'} ${defense}: max(${power}-${defense}, ${power}×0.10) = ${postDef}`);
     const variance = dice.variance(`variance ${attacker.id}->${target.id}`); // variance is per target and strike
@@ -497,8 +525,10 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
         const pct = reductionPct(e);
         if (!pct) continue;
         dmg = num(dmg * (1 - pct / 100));
-        rec.reduced = (rec.reduced || []).concat(`${e.name || 'defence'} -${pct}%`);
-        steps.push(`${e.name || 'defensive effect'} -${pct}% = ${dmg}`);
+        // .318: a barbed arrow's wound (a negative reduction) makes the target take more
+        const signed = pct > 0 ? `-${pct}%` : `+${-pct}%`;
+        rec.reduced = (rec.reduced || []).concat(`${e.name || 'defence'} ${signed}`);
+        steps.push(`${e.name || 'defensive effect'} ${signed} = ${dmg}`);
     }
     const endure = effectsOf(target, 'damage_reduction_next')[0];
     if (endure && dmg > 0) {
@@ -733,11 +763,10 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         const need = actorId === 'pc' && !byItem ? weaponNeed(skill, actor.fixed.weapon_family) : null;
         if (need) return { illegal: `${skill.name} needs ${need} (draw another weapon first)` };
         let ammoUsed = 0;
-        if (skill.ammo && actor.fixed.weapon_family === 'bow') {
-            const have = actor.current.ammo?.[skill.ammo.item] || 0;
-            if (have < skill.ammo.qty) return { illegal: `${actor.name} has ${have} arrow(s); ${skill.name} needs ${skill.ammo.qty}` };
-            ammoUsed = skill.ammo.qty;
-        }
+        // .318: the arrow this shot takes (named, chosen, else plain; Alaric never a special one he did not choose)
+        const arrow = arrowFor(content, actor, skill, extra.ammo || null, actorId === 'pc');
+        if (arrow?.illegal) return { illegal: arrow.illegal };
+        if (arrow) ammoUsed = skill.ammo.qty;
         // .281 (GPT-280-05): the band this attack's area would strike, as the booked record names it (area_band below)
         const physicalTargets = burst ? uniqIds([targetId,...(enc.line ? burstCaught({...state,encounter:enc},targetId,actorId) : extra.burst || [])])
             .filter(id=>enc.combatants[id] && areaVictim(ctx,actor,enc.combatants[id],[],true)) : null;
@@ -760,8 +789,12 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
             record.cost.after = actor.current[skill.cost.resource];
         }
         if (ammoUsed) {
-            record.ammo = { item: skill.ammo.item, used: ammoUsed };
-            actor.current.ammo[skill.ammo.item] -= ammoUsed;
+            // a thrifty quiver keeps some (drawn once by the shot's place in the fight); the rest are used up
+            const keep = actorId === 'pc' ? kept(actor, ammoUsed, `${enc.id}|${enc.round}|${enc.log?.length ?? 0}|${actorId}|keep`) : 0;
+            record.ammo = { item: arrow.key, used: ammoUsed - keep, ...(keep ? { kept: keep } : {}),
+                ...(arrow.key !== plainSort(content) ? { name: arrow.info.name, bonus: arrow.bonus, info: arrow.info } : {}) };
+            actor.current.ammo[arrow.key] -= ammoUsed - keep;
+            if (actorId === 'pc' && extra.ammo) { actor.current.ammo_active = extra.ammo; record.ammo.chosen = true; }
         }
         // prepared-attack buffs (Feint / Focus Aim) are consumed by this attack
         let buffPowerPct = 0;
@@ -779,11 +812,11 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         const edge = actor.fixed.passive ? passiveNow(ctx, actor, {skill, opening:!!extra.opening}) : null;
         const power = { atk: actor.fixed.atk + (edge?.stat.ATK || 0), matk: actor.fixed.matk + (edge?.stat.MATK || 0) };
         if (edge && (edge.stat.ATK || edge.stat.MATK)) record.passive = edge.names;
-        const raw = rawPower(skill, actor.fixed.stats, power);
+        const raw = rawPower(skill, actor.fixed.stats, power) + (ammoUsed ? arrow.bonus : 0);
         if (isArea) record.area_band = selectedBand;
         record.raw = raw;
-        record.raw_text = rawPowerText(skill, actor.fixed.stats, power);
-        const opts = { raw, edge, profPower: prof.power, buffPowerPct, ambush: !!extra.opening, skill, area: !!(isArea || burst) };
+        record.raw_text = rawPowerText(skill, actor.fixed.stats, power) + (ammoUsed && arrow.bonus ? ` + ${arrow.bonus} ${arrow.info.name}` : '');
+        const opts = { raw, edge, profPower: prof.power, buffPowerPct, ambush: !!extra.opening, skill, area: !!(isArea || burst), pierce: ammoUsed ? arrow.pierce : 0 };
         record.strikes = [];
         if (burst) {
             // Hotfix c.6.6.18, Patch 7.1: a thrown burst strikes the one it is thrown at and those the engine fixed with it
@@ -805,6 +838,19 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
             });
         }
         for (const s of record.strikes) if (s.defeated) onDefeat(ctx, enc.combatants[s.target], record);
+        // .318: an arrow's effect on the one it struck (existing primitives, until the start of the archer's next turn;
+        // the same named effect does not stack, Core #13)
+        const fx = ammoUsed ? arrow.info.effect : null;
+        if (fx && fx.kind !== 'pierce') for (const hit of record.strikes) {
+            const foe = enc.combatants[hit.target];
+            if (!foe || !alive(foe)) continue;
+            const name = `${fx.name} Arrow`;
+            if (fx.kind === 'temp_def') addEffect(foe, { kind: 'temp_def', value: -fx.value, source: actorId, expires: 'start_of_source_next_turn', name, round: enc.round });
+            else addEffect(foe, { kind: 'incoming_damage_reduction', pct: -fx.value, source: actorId, expires: 'start_of_source_next_turn', name, round: enc.round });
+            record.arrow_effect = { name, target: foe.id, text: fx.kind === 'temp_def' ? `DEF −${fx.value}` : `takes +${fx.value}% damage` };
+        }
+        // .318: his arrows used up in this fight, for what he may gather after it (the log keeps only its last records)
+        if (ammoUsed && actorId === 'pc' && record.ammo.used) (enc.shots ||= []).push({ item: arrow.key, used: record.ammo.used, hits: record.strikes.length, round: enc.round, ...(record.ammo.info ? { info: record.ammo.info } : {}) });
         // post-attack effects (Guarded Thrust)
         for (const eff of skill.effects) {
             if (eff.kind === 'post_attack_temp_def' || content.rules.fe && eff.kind === 'post_attack_temp_mdef') addEffect(actor, { kind: eff.kind === 'post_attack_temp_def' ? 'temp_def' : 'temp_mdef', value: postAttackDef(content, state, eff, actor, skill), source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
@@ -936,11 +982,10 @@ export function worldAction(ctx, actorId, act) {
     const need = actorId === 'pc' ? weaponNeed(skill, actor.fixed.weapon_family) : null;
     if (need) return { illegal: `${skill.name} needs ${need}` };
     let ammoUsed = 0;
-    if (skill.ammo && actor.fixed.weapon_family === 'bow') {
-        const have = actor.current.ammo?.[skill.ammo.item] || 0;
-        if (have < skill.ammo.qty) return { illegal: `${actor.name} has ${have} arrow(s); ${skill.name} needs ${skill.ammo.qty}` };
-        ammoUsed = skill.ammo.qty;
-    }
+    // .318: the arrow of a shot at a thing, by the same rule as at a foe
+    const arrow = arrowFor(content, actor, skill, act.ammo || null, actorId === 'pc');
+    if (arrow?.illegal) return { illegal: arrow.illegal };
+    if (arrow) ammoUsed = skill.ammo.qty;
     const record = { round: enc.round, actor: actorId, kind: 'ability_world', skill: skill.id, skill_name: skill.name, target_text: act.target_text || 'something', goal: act.goal || null };
     if (cost) {
         record.cost = { resource: skill.cost.resource, amount: cost, before: actor.current[skill.cost.resource] };
@@ -948,8 +993,9 @@ export function worldAction(ctx, actorId, act) {
         record.cost.after = actor.current[skill.cost.resource];
     }
     if (ammoUsed) {
-        record.ammo = { item: skill.ammo.item, used: ammoUsed };
-        actor.current.ammo[skill.ammo.item] -= ammoUsed;
+        record.ammo = { item: arrow.key, used: ammoUsed, ...(arrow.key !== plainSort(content) ? { name: arrow.info.name, info: arrow.info } : {}) };
+        actor.current.ammo[arrow.key] -= ammoUsed;
+        if (actorId === 'pc') (enc.shots ||= []).push({ item: arrow.key, used: ammoUsed, hits: 0, round: enc.round, ...(record.ammo.info ? { info: record.ammo.info } : {}) });
     }
     record.check_die = ctx.dice.d100('check die');
     return record;
@@ -1087,7 +1133,7 @@ export function sprintAction(ctx, actorId, dir, focusId = null, { validateOnly =
  * arrows) are left out.
  * @returns {{skill, name, min, max, strikes, cover: null|'ignored'|'applies'}[]}
  */
-export function damagePreview(enc, content, targetId, state = null, {opening = false} = {}) {
+export function damagePreview(enc, content, targetId, state = null, {opening = false, ammo = null} = {}) {
     const pc = enc?.combatants?.pc;
     const target = enc?.combatants?.[targetId];
     if (!pc || !target || !alive(target) || target.current.cover === 'full') return [];
@@ -1100,9 +1146,11 @@ export function damagePreview(enc, content, targetId, state = null, {opening = f
         const reach = !!enc.line || rangeReaches(skill.range.band, band) || (bandIndex(band) > 0 && rangeReaches(skill.range.band, bandName(bandIndex(band) - 1)));
         const prof = PROF(content, known.prof);
         const cost = skillCostAmount(content, skill, known.prof, pc.fixed.passive?.cost, true);
-        const arrows = skill.ammo && pc.fixed.weapon_family === 'bow' ? (pc.current.ammo?.[skill.ammo.item] || 0) >= skill.ammo.qty : true;
+        // .318: the arrow he would shoot (the one named, else his choice, else plain), as the strike takes it
+        const arrow = arrowFor(content, pc, skill, ammo && (pc.current.ammo?.[ammo] || 0) >= (skill.ammo?.qty || 1) ? ammo : null, true);
+        const arrows = !arrow?.illegal;
         if (!reach || (skill.cost && pc.current[skill.cost.resource] < cost) || !arrows || !weaponAllows(skill, pc.fixed.weapon_family)) continue;
-        const view=enc.line && attackAction({enc,state,content,c:true},'pc',targetId,sid,{validateOnly:true,autoNormalMove:true});
+        const view=enc.line && attackAction({enc,state,content,c:true},'pc',targetId,sid,{validateOnly:true,autoNormalMove:true,ammo:arrow?.key || null});
         if(view?.illegal || view?.approach_only) continue;
         const isRanged = skill.range.band !== 'ENGAGED';
         // review of 9B-2: the same steps, in the same order and with the same roundings, as attackAction and
@@ -1114,13 +1162,13 @@ export function damagePreview(enc, content, targetId, state = null, {opening = f
         if (!enc.line) trial.combatants[targetId].current.band=struckAt;
         const ctx={enc:trial,content,state};
         const edge = pc.fixed.passive ? passiveNow(ctx, trial.combatants.pc, {skill, opening}) : null;
-        const raw = rawPower(skill, pc.fixed.stats, { atk: pc.fixed.atk + (edge?.stat.ATK || 0), matk: pc.fixed.matk + (edge?.stat.MATK || 0) });
+        const raw = rawPower(skill, pc.fixed.stats, { atk: pc.fixed.atk + (edge?.stat.ATK || 0), matk: pc.fixed.matk + (edge?.stat.MATK || 0) }) + (arrow?.bonus || 0);
         const buff = effectsOf(pc, 'next_attack_buff').filter((b) => b.scope !== 'ranged' || isRanged).reduce((a, b) => a + b.power_pct, 0);
         let cover = null;
         if (partialCoverAt(target, struckAt)) cover = skill.attack.ignores_partial_cover ? 'ignored' : 'applies';
         // Same first-strike pipeline. Each bound gets its own copy of consumable defences.
         const final = variance => resolveStrike({...ctx,dice:{variance:()=>variance}},trial.combatants.pc,
-            clone(trial.combatants[targetId]),skill.attack,{raw,edge,profPower:prof.power,buffPowerPct:buff,ambush:opening,preview:true,skill});
+            clone(trial.combatants[targetId]),skill.attack,{raw,edge,profPower:prof.power,buffPowerPct:buff,ambush:opening,preview:true,skill,pierce:arrow?.pierce || 0});
         const min = final(d.variance_min);
         const max = final(d.variance_max);
         // Preview the guaranteed share in the range, the random share only in the expectation.
@@ -1243,7 +1291,8 @@ export function npcDecide(ctx, npcId, target='pc') {
     return { kind: 'close_and_attack' };
 }
 
-const hasAmmo = (me, s) => (me.current.ammo?.[s.ammo.item] || 0) >= s.ammo.qty;
+// .318: any sort he carries enough of (a person shoots his cheapest, src/v4/ammo.js pickSort)
+const hasAmmo = (me, s) => Object.values(me.current.ammo || {}).some((n) => n >= s.ammo.qty);
 
 function npcWeaponAllows(me, skill) {
     // MV-09: the shared rule (derived.js weaponNeed), plus his arrows
@@ -1717,7 +1766,8 @@ function sidestep(ctx, id) {
 export function combatSlot(act, content, state) {
     // .282 K9 (S2): a sprint is the whole Turn, as a flight is
     if (act.kind === 'hold' || act.kind === 'flee' || act.kind === 'sprint') return 'whole';
-    if (['sidestep','move','switch_weapon'].includes(act.kind)) return 'minor';
+    // .318: a refill of the quiver from his reserve is a minor action
+    if (['sidestep','move','switch_weapon','refill'].includes(act.kind)) return 'minor';
     if (content.rules?.fe?.belt && (act.kind === 'item' || act.kind === 'use')) {
         const ref = act.kind === 'item' ? act.item : act.object;
         if (ref && state && restoreOf(content, tradeObject(state, content, ref))) return 'minor';
@@ -1746,6 +1796,26 @@ export function weaponChange(state,content,object) {
     return {state:copy,events:r.events,name:held.name};
 }
 
+/**
+ * .318: a refill of his quiver in a fight, a minor action: up to refill_minor arrows of one sort (the one he names,
+ * else the one he shoots by choice, else the plain arrow) from his reserve, as far as the quiver holds them. The
+ * booking of the round writes the new load (src/engine.js).
+ */
+export function refillQuiver(ctx, act) {
+    const pc = ctx.enc.combatants.pc;
+    if (pc.current.reserve === undefined) return { illegal: 'His quiver cannot be refilled in this fight.' };
+    const key = act.ammo || (pc.current.ammo_active && pc.current.reserve[pc.current.ammo_active] ? pc.current.ammo_active : plainSort(ctx.content));
+    const free = (pc.current.quiver_cap || 0) - Object.values(pc.current.ammo || {}).reduce((n, x) => n + x, 0);
+    const spare = pc.current.reserve[key] || 0;
+    const n = Math.min(ammoTable(ctx.content)?.quiver?.refill_minor ?? 5, free, spare);
+    const name = pc.current.arrows?.[key]?.name || sortInfo(ctx.content, key).name;
+    if (free <= 0) return { illegal: 'His quiver is full.' };
+    if (n <= 0) return { illegal: `No ${name} left in his reserve.` };
+    pc.current.reserve[key] = spare - n;
+    pc.current.ammo[key] = (pc.current.ammo[key] || 0) + n;
+    return { round: ctx.enc.round, actor: 'pc', kind: 'refill', phase_slot: 'minor', skill_name: 'Refill quiver', refill: { item: key, n, name } };
+}
+
 function singlePcAction(ctx, act) {
     const {enc} = ctx;
     let r;
@@ -1760,8 +1830,9 @@ function singlePcAction(ctx, act) {
         ctx.weaponEvents=swap.events;
         return {round:enc.round,actor:'pc',kind:act.kind,phase_slot:'minor',skill_name:'Draw '+swap.name};
     }
+    if (act.kind === 'refill') return refillQuiver(ctx, act);
     if (act.kind === 'attack') {
-        const how = { move: act.move, moveTarget: act.move_target, direction:act.direction??act.implicitDirection, item: act.item, burst: act.burst, field: act.field, crowd: act.crowd };
+        const how = { move: act.move, moveTarget: act.move_target, direction:act.direction??act.implicitDirection, item: act.item, burst: act.burst, field: act.field, crowd: act.crowd, ammo: act.ammo };
         // .281 (GPT-280-05): the chosen band binds a single attack as it binds one in a combination (orderedPhase), checked
         // before anything is booked; an illegal attack keeps its own reason
         const held = act.expected_band ? attackAction(ctx, 'pc', act.target, act.skill, { ...how, validateOnly: true }) : null;

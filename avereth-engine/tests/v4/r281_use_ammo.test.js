@@ -181,7 +181,10 @@ test('ZWEI_GEGENSTANDSMODELLE (B6): arrows held as objects are ammunition of the
     assert.equal(o.illegal ?? null, null, 'the shot is legal');
     s = stateOf(chat);
     assert.equal(s.objects[arrows.id].qty, 18, 'one arrow of the stack is used up by each shot');
-    assert.equal(o.board.pc.arrows, 18, 'the fight board (its HUD) reads the same count');
+    // .318: the board reads the arrows at hand. Without a quiver he holds 5 loose (one shot at the bell, one at the
+    // wolf: 3); the other 15 are his reserve, reached in a fight only by a refill
+    assert.equal(o.board.pc.arrows, 3, 'the fight board (its HUD) reads the arrows at hand');
+    assert.equal(o.board.pc.reserve, 15, 'and his reserve');
     const spent = shot.record.events.filter((e) => (e.t === 'object.consumed' && e.d.id === arrows.id) || (e.t === 'item.changed' && e.d.item === 'standard_arrow'));
     assert.deepEqual(spent.map((e) => [e.t, e.d.qty]), [['object.consumed', 1]], 'used up once, in the form he carries it');
 

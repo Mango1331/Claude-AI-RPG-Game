@@ -6,6 +6,7 @@ import { carriedObjects, tradeObject, heldUnits } from './trade.js';
 import { playerTurnV4 } from './turn.js';
 import { groundAccess } from './features.js';
 import { restoreOf, useOf } from './items.js';
+import { quiverOf, sortInfo, sortText, quiverText } from './ammo.js';
 import { traderHere } from './planner.js';
 import { tacticalHere } from './scene_handles.js';
 import { passiveOffers } from './passive_growth.js';
@@ -20,7 +21,7 @@ import { classOffer } from './class_growth.js';
  * person's consent or a story (a hand-over, a keeper's thing, a shut container, a tool, a stone) is refused here and
  * stays a typed turn or free text. #rest keeps its PULSE and time rules.
  */
-const ADMIN = new Set(['outfit', 'equip', 'unequip', 'take', 'drop', 'use', 'passives', 'class', 'skills']);
+const ADMIN = new Set(['outfit', 'equip', 'unequip', 'take', 'drop', 'use', 'passives', 'class', 'skills', 'quiver']);
 const GROWTH = new Set(['passives', 'class', 'skills']);
 
 /**
@@ -112,7 +113,7 @@ export function takeBlocked(state, o) {
 
 /** Direct controls reuse the story action handler and its ordinary event log. */
 export function nativeAction(state, content, text, msg, { hintSlot = true } = {}) {
-    const input = /^#(field|outfit|equip|unequip|take|drop|use|rest|passives|class|skills)\b([^#]*)$/i.exec(text.trim());
+    const input = /^#(field|outfit|equip|unequip|take|drop|use|rest|passives|class|skills|quiver)\b([^#]*)$/i.exec(text.trim());
     if (!input) return null;
     const name = input[1].toLowerCase();
     const arg = input[2].trim();
@@ -132,7 +133,12 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
     if (name === 'field') return fieldAction(state, content, arg, panel, tacticalHere(state, { friendly: false }));
     if (name === 'outfit') return outfitAction(state,content,arg,panel);
     let action;
-    if (GROWTH.has(name)) {
+    // .318: #quiver (show), #quiver fill, #quiver load|unload <sort> [n], #quiver use <sort>|plain, #quiver recover
+    if (name === 'quiver') {
+        const q = quiverCommand(state, content, arg);
+        if (q.panel) return panel(q.panel);
+        action = q.command;
+    } else if (GROWTH.has(name)) {
         if (answer.refuse) return panel(answer.refuse);
         action = answer.command;
     } else if (name === 'equip') {
@@ -253,4 +259,40 @@ function outfitAction(state,content,arg,panel) {
     const result = previewOutfit(state,content,order[1],order[0]);
     if (!result.ok) return panel(result.reason);
     return {...panel(result.lines.join('\n')),events:result.events,state:result.state};
+}
+
+/**
+ * .318: the words of #quiver. Without a word his quiver as it stands (a panel, nothing booked); a sort is named by its
+ * key or its exact name ("fine F-Rank Arrow"); a number after it is how many.
+ */
+export function quiverCommand(state, content, arg) {
+    const q = quiverOf(state, content, 'pc');
+    if (!q) return { panel: 'He carries no quiver.' };
+    const name = (k) => sortInfo(content, k, q.sorts.get(k)?.profile).name;
+    const words = arg.trim().split(/\s+/).filter(Boolean);
+    const verb = (words.shift() || '').toLowerCase();
+    if (!verb || verb === 'show') {
+        const row = (k, n) => `  ${name(k)} ×${n} · ${sortText(sortInfo(content, k, q.sorts.get(k)?.profile))}${k === q.active ? ' · shoots by choice' : ''}`;
+        const at = Object.entries(q.load), spare = Object.entries(q.reserve);
+        const lying = state.arrows_lying?.at === state.scene.at ? state.arrows_lying.arrows : [];
+        return { panel: [`${q.profile ? `${q.piece?.name || q.profile.title} · ${quiverText(content, q.profile)}` : `No quiver: ${q.capacity} arrows loose at hand`}`,
+            `At hand ${q.total}/${q.capacity}:`, ...(at.length ? at.map(([k, n]) => row(k, n)) : ['  none']),
+            `Reserve (pouch):`, ...(spare.length ? spare.map(([k, n]) => row(k, n)) : ['  none']),
+            ...(lying.length ? [`Arrows to gather here: ${lying.map((a) => `${a.qty} ${a.name}`).join(', ')} (#quiver recover)`] : []),
+            'Commands: #quiver fill · #quiver load <arrow> [n] · #quiver unload <arrow> [n] · #quiver use <arrow>|plain · #quiver recover'].join('\n') };
+    }
+    if (verb === 'fill') return { command: { type: 'ammo.load', fill: true } };
+    if (verb === 'recover') return { command: { type: 'ammo.recover' } };
+    const n = /^\d+$/.test(words.at(-1) || '') ? Number(words.pop()) : null;
+    const ref = words.join(' ');
+    const key = q.sorts.has(ref) ? ref : [...q.sorts.keys()].find((k) => normText(name(k)) === normText(ref)) || null;
+    if (verb === 'use') {
+        if (/^plain$/i.test(ref)) return { command: { type: 'ammo.load', active: null } };
+        return key ? { command: { type: 'ammo.load', active: key } } : { panel: 'Use #quiver use <arrow he carries> or #quiver use plain.' };
+    }
+    if (verb === 'load' || verb === 'unload') {
+        if (!key) return { panel: `Use #quiver ${verb} <arrow he carries> [number].` };
+        return { command: { type: 'ammo.load', ammo: key, ...(n ? { qty: n } : {}), ...(verb === 'unload' ? { unload: true } : {}) } };
+    }
+    return { panel: 'Use #quiver, #quiver fill, #quiver load|unload <arrow> [n], #quiver use <arrow>|plain or #quiver recover.' };
 }

@@ -65,6 +65,9 @@ export function eventKind(e, s = null) {
         case 'helper.agreement': return 'party';
         case 'coin.changed': return PC(d.id) ? 'pc.coin' : 'entities';
         case 'item.changed': case 'item.equipped': return PC(d.id ?? 'pc') ? 'pc.inventory' : 'entities';
+        // .318: his quiver's load, a conjuring quiver's hours, the arrows of a fight he may gather (src/v4/ammo.js)
+        case 'ammo.loaded': case 'ammo.conjured': return PC(d.id ?? 'pc') ? 'pc.inventory' : 'entities';
+        case 'ammo.recoverable': case 'ammo.recovered': return 'pc.inventory';
         case 'resource.changed': return PC(d.id) ? 'pc.vitals' : 'entities';
         case 'entity.status': return PC(d.id) ? 'pc.vitals' : 'entities';
         case 'skill.defined': case 'passive.defined': return 'skills';

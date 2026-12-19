@@ -55,6 +55,7 @@ import { resolvePlaceRef } from './place_book.js';
 import { stepFields, GATE_WORDS, settlementArea, scopeOf, marksOf, placeSide, exitOf, approachFront, covers } from './movement.js';
 import { makeResolver } from '../delta.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
+import { quiverOf, fillPlan, loadEvent, recoverEvents, sortInfo } from './ammo.js';
 import { freeObjectId, useOf, usedUpByUse, spoiled, unitsOf, profileOf, rankRefusal, itemProfile, restoreOf, restoreEffect, namedSource, equipmentSlotKnown, offerCard, equipmentComparison, gearOf, gearProfile, wornPiece, pieceReturn } from './items.js';
 import { itemEffectOf } from '../content.js';
 import { learningActivity, stoneActivation, openGoals, inFight } from './growth.js';
@@ -2722,6 +2723,46 @@ const HANDLERS = {
         emit(equipmentEvent(s,content,'pc',slot,own ? item : tpl));
         const vals = ['atk', 'matk', 'def', 'mdef'].filter((k) => item[k]).map((k) => `${k.toUpperCase()} ${item[k]}`).join(', ');
         return { status: 'resolved', line: `EQUIPS — ${item.name} (${slot}${vals ? `; ${vals}` : ''}). ${compare}` };
+    },
+    // .318 Munition und Köcher (src/v4/ammo.js): his quiver outside a fight. fill: a top-up from his reserve (the sort he
+    // shoots, the sorts already in it, then the plain arrow; never a special arrow he did not put in himself); ammo with
+    // qty: that sort (unload: back to the reserve); active: the sort he shoots by choice (null: the plain arrow again)
+    'ammo.load'(s, content, c, ctx, emit) {
+        if (s.encounter || s.pending_combat?.length) return { status: 'refused', reason: 'in a fight', line: 'QUIVER — in a fight a refill is a minor action of his turn.' };
+        const q = quiverOf(s, content, 'pc');
+        const name = (k) => sortInfo(content, k, q.sorts.get(k)?.profile).name;
+        let load = { ...q.load }, active = q.active, done = [];
+        if (c.active !== undefined) {
+            if (c.active !== null && !(q.sorts.get(c.active)?.units > 0)) return { status: 'refused', reason: 'not carried', line: 'QUIVER — he carries no arrows of that kind.' };
+            active = c.active;
+            done.push(active ? `shoots ${name(active)} by choice` : 'shoots plain arrows by choice');
+        }
+        if (c.unload) {
+            const n = Math.min(load[c.ammo] || 0, Number.isSafeInteger(c.qty) && c.qty > 0 ? c.qty : Infinity);
+            if (!n) return { status: 'refused', reason: 'not loaded', line: 'QUIVER — none of those are in his quiver.' };
+            load[c.ammo] -= n;
+            done.push(`${n} ${name(c.ammo)} back into his pouch`);
+        } else if (c.fill || c.ammo) {
+            const plan = fillPlan(content, q, { key: c.ammo || null, n: c.qty ?? null });
+            if (!plan.moved.length) return { status: 'refused', reason: 'nothing to fill', line: q.free <= 0 ? 'QUIVER — his quiver is full.' : 'QUIVER — no spare arrows of that kind in his pouch.' };
+            load = plan.load;
+            done.push(...plan.moved.map((m) => `+${m.n} ${name(m.key)}`));
+        }
+        const e = loadEvent(s, content, 'pc', load, active);
+        if (e) emit(e);
+        const now = quiverOf(s, content, 'pc');
+        return { status: 'resolved', line: `QUIVER — ${done.join(', ') || 'unchanged'} (${now.total}/${now.capacity} at hand, ${Object.values(now.reserve).reduce((a, n) => a + n, 0)} in reserve).` };
+    },
+    // .318: the arrows of the fight just ended, gathered at once (into his quiver while it has room, the rest into his
+    // pouch); once, here only, never in a fight
+    'ammo.recover'(s, content, c, ctx, emit) {
+        if (s.encounter || s.pending_combat?.length) return { status: 'refused', reason: 'in a fight', line: 'ARROWS — only once the fight is over.' };
+        const lying = s.arrows_lying;
+        const events = recoverEvents(s, content, 'pc');
+        if (!events) return { status: 'refused', reason: 'none here', line: 'ARROWS — there are no arrows of his to gather here.' };
+        for (const e of events) emit(e);
+        const q = quiverOf(s, content, 'pc');
+        return { status: 'resolved', line: `ARROWS — gathers ${lying.arrows.map((a) => `${a.qty} ${a.name}`).join(', ')} (${q.total}/${q.capacity} at hand).` };
     },
     unequip(s, content, c, ctx, emit) {
         const eq = s.entities.pc.sheet.equipment;

@@ -1,4 +1,5 @@
 import { workshopQuotes } from './fe_market.js';
+import { ammoStock } from './ammo.js';
 import { mintGear } from '../gear.js';
 // Quotes are projections of the folded offer ledger, never a saved shop inventory.
 import { hash32 } from '../util.js';
@@ -121,7 +122,7 @@ const positive = n => Number.isSafeInteger(n) && n > 0;
 const firm = l => !l.condition && !l.creative && (l.terms ?? 'firm') === 'firm'
     && positive(l.price_gold) && positive(l.qty) && !(l.price_gold % l.qty);
 const standard = (content,p) => p && rankIndex(p.rank,content) >= 0
-    && (['gear','restore','attack'].includes(p.kind) || (p.kind === 'skill_source' && !!p.fn));
+    && (['gear','restore','attack','ammo'].includes(p.kind) || (p.kind === 'skill_source' && !!p.fn));
 
 function routineService(s, content, seller, l) {
     if (l.qty !== 1 || paidWorkLine(l) === 'work' || l.object) return false;
@@ -161,7 +162,9 @@ function resale(s, content, kind, obj) {
     // GV-06 (.317): a gathered crystal (its node's typed material) is the arcane trade's material too
     const buys = kind === 'guild' ? !!material : material ? kind === 'loot' || (kind === 'herbs' && ['venom','herb'].includes(obj.material))
             || (kind === 'arcane' && obj.material === 'crystal')
-        : p?.kind === 'gear' ? kind === (p.slot !== 'weapon' ? 'armor' : p.family === 'focus' ? 'arcane' : 'smith')
+        // .318: arrows and quivers are the smith's (a conjured arrow is no ware: nobody buys it)
+        : p?.kind === 'ammo' ? kind === 'smith' && !p.conjured
+        : p?.kind === 'gear' ? kind === (p.slot === 'quiver' ? 'smith' : p.slot !== 'weapon' ? 'armor' : p.family === 'focus' ? 'arcane' : 'smith')
         : p?.kind === 'skill_source' ? kind === 'arcane'
         : p ? kind === 'herbs' || (kind === 'arcane' && p.resource === 'mp') || (kind === 'goods' && p.resource === 'sta')
         : (kind === 'smith' && gearOf(content,obj.name)?.slot === 'ammo')
@@ -265,6 +268,20 @@ export function counterQuotes(s, content, party, offers, stock) {
         if (!positive(each) || held.has(ware)) return [];
         return [{ id, what, kind: 'goods', qty, price_gold: qty * each, key: ware, src: 'engine', stock: 'ample' }];
     });
+    // .318 Munition und Köcher (src/v4/ammo.js ammoStock): a smith's plain quiver; a fletcher's arrows and quivers of
+    // quality, at F and at the Rank his shop is open for (its trade-rank tag; a city master one Rank above)
+    if (kind === 'smith') {
+        const role = knownRole(s, party) || '';
+        const ranks = content.rules.ranks.order;
+        const master = settlementSize(s, content) === 'city' && /\b(master|meister)\b/i.test(role);
+        const above = ranks.find(r => place?.tags?.includes('trade-rank:' + r)) ?? (master ? ranks[1] : null);
+        for (const l of ammoStock(content, s, { key, fletcher: /\b(?:fletcher|bowyer)\b/i.test(role), ranks: [ranks[0], ...(above && above !== ranks[0] ? [above] : [])] })) {
+            const ware = wareKey(content, l.profile), each = priceOf(content, l.profile, market);
+            if (!positive(each) || held.has(ware)) continue;
+            supplies.push({ id: l.id, what: l.what, kind: 'goods', qty: l.qty, profile: l.profile, ...(l.profile.kind === 'gear' ? { equipment: true, base: l.profile.base, quality: l.profile.quality } : {}),
+                price_gold: l.qty * each, key: ware, src: 'engine', stock: 'ample' });
+        }
+    }
     let shelved = false;
     // the shelf of a trade without specialist stock (an arcane shop with its staves shows no potion shelf, as before);
     // MV-16: the supplies stand on the same shelf (one lot, one book)

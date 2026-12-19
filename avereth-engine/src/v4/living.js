@@ -1,3 +1,4 @@
+import { conjureEvents } from './ammo.js';
 import {designs} from './regional_dungeons.js';
 import { recordWork, vestQuest } from '../party_rewards.js';
 import { following } from '../party.js';
@@ -908,6 +909,8 @@ export function syncEvents(s, content, emit, { touch = [] } = {}) {
     }
     // .281 (ENT-347): the individuals of instances renewed by now, once they are apart from him
     for (const e of expiryEvents(s)) emit(e);
+    // .318: a conjuring quiver's arrows for the hours of the world's time since its last booking (src/v4/ammo.js)
+    for (const e of conjureEvents(s, content, 'pc')) emit(e);
 }
 
 /** A level he is on is renewed only once he has left it, at the latest when its next reset falls due as well. */

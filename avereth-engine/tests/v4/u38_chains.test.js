@@ -159,3 +159,25 @@ test('U38 chain 2: Dagger ↔ bow – the techniques follow the weapon in fight,
     assert.ok(again.events.some((e) => e.t === 'growth.session' && e.d.skill === 'rogue.fan_of_blades'));
     same(fold(w.log), w.s);
 });
+
+function practice(s, kind, learn, extra = {}) {
+    return playerTurnV4(s, c, 'One hour of practice', {
+        c: true, commands: [{ seq: 1, type: 'activity', kind, minutes: 60, learn, ...extra }]
+    }).events;
+}
+const booked = events => events.filter(e => ['time.advanced','growth.session','skill.progress'].includes(e.t));
+
+test('Fan of Blades with a bow cannot be practised by calling it study', () => {
+    const w = start('Dagger: Evasive Step + Fan of Blades');
+    put(w, { t:'item.changed', d:{id:'pc', item:'starter_shortbow_r2', qty:1} });
+    take(w, nativeAction(w.s,c,'#equip Starter Shortbow',w.log.length));
+    for (const kind of ['study','train']) assert.deepEqual(booked(practice(w.s,kind,'rogue.fan_of_blades')), []);
+});
+test('Aimed Shot practice beside an alert boar is unsafe via planner and panel', () => {
+    const w = start('Bow: Power Shot + Evasive Step');
+    put(w, {t:'skill.learned',d:{id:'pc', skill:'ranger.aimed_shot', prof:1}});
+    assert.ok(practice(w.s,'study','ranger.aimed_shot').some(e=>e.t==='skill.progress' && e.d.gained===18));
+    foe(w, 'mon.boar');
+    assert.deepEqual(nativeAction(w.s,c,'#practice Aimed Shot 1h',w.log.length).events, []);
+    for (const kind of ['train','study']) assert.deepEqual(booked(practice(w.s,kind,'ranger.aimed_shot')), []);
+});

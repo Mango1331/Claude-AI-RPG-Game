@@ -408,3 +408,13 @@ export function interceptors(s, step) {
         return willing && (sprint || s.scene.awareness[id] === 'aware');
     });
 }
+
+/**
+ * .276 (review C4): a foe at hand (a hostile creature or a threat in the scene, an attack about to begin) answers what he
+ * does there, so no administration goes by the silent system path then (equip, unequip, take, drop, a restorative or
+ * food): the story or the fight's controls do it. Shared by the panes, the check before sending and #command itself.
+ * #rest keeps its own time and PULSE rules. Returns 'foes' or null.
+ */
+export function adminBlocked(state) {
+    return tacticalHere(state, { friendly: false }).length ? 'foes' : null;
+}

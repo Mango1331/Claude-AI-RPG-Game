@@ -47,16 +47,10 @@ export const PULSE_VERSION = 2; // 2 (.269): additive chance with region counts 
 const PHASES = ['day', 'evening', 'night'];
 const PAUSES = new Set(['rest', 'sleep', 'wait']);
 const LEARNING = new Set(['train', 'study']);
-/**
- * U38-04 (.321): his own practice of a Skill he knows (train, a Skill of his sheet, no teacher, no manual) is a pause of
- * the world like a rest: exposed to the turn's window, cut short by it (only the minutes practised count). A lesson, a
- * manual's study and a new technique stay a quiet learning step (GV-04).
- */
-export function selfPractice(s, c) {
-    return c?.type !== 'go' && c?.kind === 'train' && !c.teacher && !c.material && typeof c.learn === 'string' && !!s.entities?.pc?.sheet?.skills?.[c.learn];
-}
+import { selfPractice } from './growth.js';
+export { selfPractice };
 const pausing = (s, c) => PAUSES.has(c.kind) || selfPractice(s, c);
-const pauseWord = (kind) => (kind === 'train' ? 'practice' : kind);
+const pauseWord = (kind) => (LEARNING.has(kind) ? 'practice' : kind);
 const HARD_STOP = new Set(['trade', 'pay', 'guild.register', 'offer.accept']);
 const KILL = new Set(['ATTACK', 'DEFEAT', 'KILL', 'HUNT', 'SLAY', 'CULL']);
 // Package C (plan §6 C table): what a pause's window may bring, by the safety of where he pauses, and which kinds cut

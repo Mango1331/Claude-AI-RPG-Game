@@ -27,6 +27,7 @@
 //
 // Pure functions of the state; nothing here calls an LLM.
 import { skillOf, npcTemplate } from '../content.js';
+import { adminBlocked } from './scene_handles.js';
 import { weaponNeed, weaponOf } from '../derived.js';
 import { calibration, affinityFor, defineSkill, learnSkill, fightQualifies, practiceProgress, skillDefErrors, disciplineTags } from '../skills.js';
 import { composeSkill, composeTags, composeAspects, composerFunctions, techniqueSignature, sameTechnique, acquiredTechnique, techniqueOf } from '../skill_composer.js';
@@ -450,6 +451,15 @@ function stoneGoal(s, content, o, chk, key) {
 }
 
 /**
+ * U38-04 (.321): his own practice of a Skill he knows (train/study, a Skill of his sheet, no teacher, no manual) is a pause of
+ * the world like a rest: exposed to the turn's window, cut short by it (only the minutes practised count). A lesson, a
+ * manual's study and a new technique stay a quiet learning step (GV-04).
+ */
+export function selfPractice(s, c) {
+    return c?.type !== 'go' && ['train', 'study'].includes(c?.kind) && !c.teacher && !c.material && typeof c.learn === 'string' && !!s.entities?.pc?.sheet?.skills?.[c.learn];
+}
+
+/**
  * Patch 9C-1: an activity train/study with a learning target (src/v4/commands.js activity, planner path). Decides
  * what it is, checks the source and gives the events to book after the time: {status, line, events, open?} or a
  * refusal/question {status, line} (nothing is booked then, not even the time).
@@ -486,7 +496,10 @@ export function learningActivity(s, content, c, minutes, start) {
     const span = `${minutes} min`;
     // U38 (.321, Anschlusscheck): practising a technique bound to a weapon takes that weapon in hand, the one weapon rule
     // of the fight and the HUD (derived.js weaponNeed): Fan of Blades with a bow in hand is no practice of it
-    const need = known && c.kind === 'train' ? weaponNeed(known, weaponOf(sheet, content)?.family) : null;
+    // A named source belongs to a learning goal. It must never turn into unverified self PP.
+    if (known && !selfPractice(s, c)) return { status:'refused', reason:'already known', line:`He already knows ${known.name}. Practise it on its own or choose a new lesson.` };
+    if (known && adminBlocked(s)) return { status:'refused', reason:'foes', line:'NOT PRACTISING — Not with foes at hand. Nothing is booked.' };
+    const need = known ? weaponNeed(known, weaponOf(sheet, content)?.family) : null;
     if (need) return { status: 'refused', reason: 'weapon', line: `NOT PRACTISING — ${known.name} needs ${need} (draw it first); nothing is booked, no time passes for it.` };
     if (known) {
         const r = R(content).train_pp;

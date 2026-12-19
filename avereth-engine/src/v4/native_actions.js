@@ -9,7 +9,8 @@ import { groundAccess } from './features.js';
 import { restoreOf, useOf } from './items.js';
 import { quiverOf, sortInfo, sortText, quiverText } from './ammo.js';
 import { traderHere } from './planner.js';
-import { tacticalHere } from './scene_handles.js';
+export { adminBlocked } from './scene_handles.js';
+import { adminBlocked, tacticalHere } from './scene_handles.js';
 import { passiveOffers } from './passive_growth.js';
 import { skillOffers } from './skill_growth.js';
 import { classOffer } from './class_growth.js';
@@ -77,16 +78,6 @@ export function growthAnswer(state, name, arg) {
 }
 const objectQty = (arg) => { const m = /^(\S+)(?:\s+(\d{1,4}))?$/.exec(arg); return m ? { ref: m[1], qty: m[2] ? Number(m[2]) : null } : null; };
 const ofQty = (qty) => (qty ? { qty } : {});
-
-/**
- * .276 (review C4): a foe at hand (a hostile creature or a threat in the scene, an attack about to begin) answers what he
- * does there, so no administration goes by the silent system path then (equip, unequip, take, drop, a restorative or
- * food): the story or the fight's controls do it. Shared by the panes, the check before sending and #command itself.
- * #rest keeps its own time and PULSE rules. Returns 'foes' or null.
- */
-export function adminBlocked(state) {
-    return tacticalHere(state, { friendly: false }).length ? 'foes' : null;
-}
 
 /** .276 (review B2): the living people here who are not with him (a companion of his party is with him). */
 function othersHere(state) {

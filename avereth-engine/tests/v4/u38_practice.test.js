@@ -74,7 +74,7 @@ test('U38-04: only his own practice of a known Skill is a pause; a lesson, a man
     assert.equal(selfPractice(s, train({ teacher: 'npc.someone' })), false);
     assert.equal(selfPractice(s, train({ material: 'obj.manual' })), false);
     assert.equal(selfPractice(s, train({ learn: 'shot' })), false, 'a new technique');
-    assert.equal(selfPractice(s, { type: 'activity', kind: 'study', learn: 'rogue.evasive_step', minutes: 60 }), false);
+    assert.equal(selfPractice(s, { type: 'activity', kind: 'study', learn: 'rogue.evasive_step', minutes: 60 }), true);
     const quiet = (cmds) => pulseBegin(s, c, cmds, { c: true })?.reason;
     assert.equal(quiet([train({ teacher: 'npc.someone' })]), 'learning');
     assert.equal(quiet([{ type: 'activity', kind: 'study', material: 'obj.manual', minutes: 60 }]), 'learning');
@@ -87,4 +87,23 @@ test('U38-04: the stage\'s Practice button sends #practice for a Skill he knows;
     assert.match(composer, /selection\.kind==='train' && !selection\.teacher && state\(\)\?\.entities\?\.pc\?\.sheet\?\.skills\?\.\[selection\.learn\]\s*\?\s*sendSystem\(`#practice \$\{selection\.learn\}/);
     const help = fs.readFileSync(new URL('../../src/commands.js', import.meta.url), 'utf8');
     assert.match(help, /#practice <Skill> <minutes>/);
+});
+
+test('Study without a source shares the real practice clock, interruption and daily cap', async () => {
+    const {playerTurnV4} = await import('../../src/v4/turn.js');
+    const s = u38At(80);
+    const study = state => playerTurnV4(state,c,'Study Evasive Step for one hour',{c:true,
+        commands:[{seq:1,type:'activity',kind:'study',learn:'rogue.evasive_step',minutes:60}]});
+    await withForce({open:true,kind:'trouble'}, () => {
+        const first=study(s);
+        assert.equal(minutes(first.events),60);
+        assert.equal(pp(first.events),15);
+        assert.equal(pp(study(first.state).events),0);
+        s.scene.at='loc.ashbridge.verge';
+        const out=study(s);
+        const cut=out.events.find(e=>e.t==='pulse.rolled')?.d.interrupt;
+        assert.ok(cut && cut.after_min<60);
+        assert.equal(minutes(out.events),cut.after_min);
+        assert.equal(pp(out.events),0);
+    });
 });

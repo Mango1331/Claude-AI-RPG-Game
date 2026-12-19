@@ -30,6 +30,10 @@ export function styleFor(content, state, classId, ids, styleId = null) {
         return style ? { style } : { error: `${styleId} is not a starting style of the ${content.classes.get(classId)?.name || classId}` };
     }
     const fits = styles.filter((x) => ids.every((id) => x.pool.includes(id)));
+    // U38 CS-04 (.321): Skills that two styles with different kits share are no choice of a kit: he names the style
+    // before any gear is booked (the stage's button always names it); styles with the same kit are the same start
+    const kits = new Set(fits.map((x) => JSON.stringify([[...x.kit].sort(), x.carry || {}])));
+    if (kits.size > 1) return { error: `${ids.map((id) => content.skills.get(id)?.name || id).join(' and ')} are in the pools of ${fits.map((x) => `the ${x.name}`).join(' and ')} style; name the style, e.g. "${fits[1].name}: ${ids.map((id) => content.skills.get(id)?.name || id).join(' + ')}".` };
     if (fits.length) return { style: fits[0] };
     const names = (pool) => pool.map((id) => content.skills.get(id)?.name || id).join(', ');
     return { error: `No starting style holds ${ids.map((id) => content.skills.get(id)?.name || id).join(' and ')} together (${styles.map((x) => `${x.name}: ${names(x.pool)}`).join(' | ')}).` };

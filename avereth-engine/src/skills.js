@@ -8,7 +8,7 @@
 //    Proficiency it locked) and only for meaningful use; for a booked check of a Skill outside a fight once per thing.
 // Only the engine books these events (src/v4/ownership.js: skills, pc.progress); nothing here calls an LLM.
 import { skillOf, skillNames } from './content.js';
-import { rankOf } from './derived.js';
+import { rankOf, WEAPON_FAMILIES, familyWords } from './derived.js';
 import { normText, num, roundHalfUp } from './util.js';
 
 const RANKS = ['F', 'E', 'D', 'C', 'B', 'A', 'S'];
@@ -16,7 +16,7 @@ const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
 // N10-03 (ENT-445): PER scales a physical attack that lives by aim (until N9 never: Combat V3), within the same budget
 const DAMAGE_STATS = ['STR', 'VIT', 'AGI', 'INT', 'PER', 'WIL'];
 const CATEGORIES = ['Offensive', 'Offensive / Utility', 'Offensive / Defensive', 'Offensive / Multi-Hit', 'Defensive', 'Utility', 'Defensive / Utility'];
-const TOP_KEYS = new Set(['id', 'name', 'description', 'flavor', 'origin', 'rank', 'complexity', 'tags', 'aspects', 'category', 'activation', 'target', 'cost', 'range', 'attack', 'ammo', 'effects']);
+const TOP_KEYS = new Set(['id', 'name', 'description', 'flavor', 'origin', 'rank', 'complexity', 'tags', 'aspects', 'category', 'activation', 'target', 'cost', 'range', 'attack', 'ammo', 'weapon_families', 'effects']);
 const ATTACK_KEYS = new Set(['base', 'scaling', 'damage_type', 'strikes', 'share', 'ignores_partial_cover']);
 // the effect kinds the combat engine executes (src/combat.js attackAction / skillAction), their fields and the F-rank
 // bounds of the content's own Skills (the strongest starter or legacy F Skill of each kind); a rider on an attack, or
@@ -207,6 +207,14 @@ export function skillDefErrors(def, content, state = null) {
         else if (!attack || attack.damage_type !== 'physical' || !def.range || def.range.band === 'ENGAGED') e.push('ammo: only for a physical attack beyond ENGAGED');
         else if (a.qty !== (attack.strikes ?? 1)) e.push(`ammo: one arrow per strike (${attack.strikes ?? 1})`);
     }
+    // U38 CS-01 (.321): a technique bound to weapons (Fan of Blades: a dagger or a sword) keeps that binding when it
+    // develops: a list of known families, without repeats (src/derived.js weaponNeed reads it on the runtime Skill)
+    if (def.weapon_families !== undefined) {
+        const w = def.weapon_families;
+        if (!Array.isArray(w) || !w.length || w.length > WEAPON_FAMILIES.length || w.some((f) => !WEAPON_FAMILIES.includes(f)) || new Set(w).size !== w.length)
+            e.push(`weapon_families: a list of ${WEAPON_FAMILIES.join(', ')} (each once)`);
+        else if (def.ammo && !w.every((f) => f === 'bow')) e.push('weapon_families: a shot is loosed from a bow');
+    }
     return e;
 }
 
@@ -224,10 +232,11 @@ function runtimeSkill(def) {
         attack: a ? { base: a.base, scaling: a.scaling.map((t) => ({ stat: t.stat, coef: t.coef, text: coefText(t.coef) })), uses: physical ? 'ATK' : 'MATK', share: a.share ?? 1, damage_type: a.damage_type, ...(a.ignores_partial_cover ? { ignores_partial_cover: true } : {}) } : null,
         strikes: a?.strikes ?? 1, effects: def.effects.map((x) => ({ ...x })), effect_text: def.description,
         target: def.target, activation: def.activation, origin: { ...def.origin }, ...(def.flavor ? { flavor: def.flavor } : {}),
+        ...(def.weapon_families ? { weapon_families: [...def.weapon_families] } : {}),
     };
     const lines = [`${skill.name} [${skill.category}] (dynamic, ${def.origin.kind})`, `Rank: ${skill.rank}`, `Complexity: ${skill.complexity}`, `Tags: ${skill.tags.join(', ')}`, ...(skill.aspects.length ? [`Aspects: ${skill.aspects.join(', ')}`] : [])];
     if (a) lines.push(`Base Power: ${a.base}`, `Scaling: ${skill.attack.scaling.map((t) => `${t.stat} × ${t.text}`).join(' + ')}`, `Uses: ${skill.attack.share === 1 ? '' : `${skill.attack.share * 100}% of `}${skill.attack.uses}`, `Range: ${def.range.band}${def.range.extra_band ? ' after movement' : ''}`);
-    lines.push(`Cost: ${skill.cost.amount} ${skill.cost.resource.toUpperCase()}`, ...(def.ammo ? [`Ammo: ${def.ammo.qty} arrow${def.ammo.qty > 1 ? 's' : ''} from a bow`] : []), `Effect: ${def.description}`);
+    lines.push(`Cost: ${skill.cost.amount} ${skill.cost.resource.toUpperCase()}`, ...(def.ammo ? [`Ammo: ${def.ammo.qty} arrow${def.ammo.qty > 1 ? 's' : ''} from a bow`] : []), ...(def.weapon_families ? [`Weapon: ${familyWords(def.weapon_families)}`] : []), `Effect: ${def.description}`);
     if (def.flavor) lines.push(`Description (appearance only, no mechanical effect): ${def.flavor}`);
     skill.source_text = lines.join('\n');
     return skill;

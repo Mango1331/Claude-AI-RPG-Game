@@ -200,6 +200,8 @@ function defOf(skill) {
             // U38 (.321): a shot stays a shot (an arrow per strike)
             ...(skill.ammo ? { ammo: { qty: skill.ammo.qty || 1 } } : {}),
         } : {}),
+        // U38 CS-01 (.321): a technique bound to weapons stays bound when it develops (rank, evolution, breakthrough)
+        ...(!skill.basic && Array.isArray(skill.weapon_families) && skill.weapon_families.length ? { weapon_families: [...skill.weapon_families] } : {}),
         effects: (skill.effects || []).map((e) => ({ ...e })),
     };
 }
@@ -293,7 +295,7 @@ export function developSkill(state, content, base, step, { origin, name = null, 
     def.description = clean(`${base.weapon_attack ? `His plain ${base.name}` : base.basic ? 'His plain attack' : base.name}, one step further: ${S.text}${text ? `; ${text}` : ''}.`, 300);
     def.origin = { kind: origin?.kind || 'evolution', ...(origin?.note ? { note: clean(origin.note, 200) } : {}) };
     // key order as the composer's (id, name, … effects): nothing reads it, a record stays readable
-    const ordered = { id: def.id, name: def.name, description: def.description, origin: def.origin, rank: def.rank, complexity: def.complexity, tags: def.tags, ...(def.aspects ? { aspects: def.aspects } : {}), category: def.category, activation: def.activation, target: def.target, cost: def.cost, ...(def.range ? { range: def.range } : {}), ...(def.attack ? { attack: def.attack } : {}), ...(def.ammo ? { ammo: def.ammo } : {}), effects: def.effects };
+    const ordered = { id: def.id, name: def.name, description: def.description, origin: def.origin, rank: def.rank, complexity: def.complexity, tags: def.tags, ...(def.aspects ? { aspects: def.aspects } : {}), category: def.category, activation: def.activation, target: def.target, cost: def.cost, ...(def.range ? { range: def.range } : {}), ...(def.attack ? { attack: def.attack } : {}), ...(def.ammo ? { ammo: def.ammo } : {}), ...(def.weapon_families ? { weapon_families: def.weapon_families } : {}), effects: def.effects };
     return { def: ordered, errors: [] };
 }
 

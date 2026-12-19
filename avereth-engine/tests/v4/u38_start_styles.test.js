@@ -105,6 +105,12 @@ test('U38-01: six styles run on the same code: validation, longest style name, k
     assert.equal(sword.s.creation.style, 'warrior.sword');
     assert.equal(sword.s.entities.pc.sheet.equipment.offhand, undefined);
     assert.equal(play('Warrior', 'Cleave + Heavy Slash').s.creation.style, 'warrior.sword', 'the one pool holding both');
+    // CS-04: Skills two styles with different kits share are no kit choice: the style is asked, nothing is booked
+    const both = play('Warrior', 'Heavy Slash + Quick Slash');
+    assert.equal(both.s.mode, 'creation');
+    assert.ok(!both.r.events.some((e) => e.t === 'creation.completed'));
+    assert.match(both.r.command.panels[0], /Heavy Slash and Quick Slash are in the pools of the Sword and Shield and the Sword style; name the style, e\.g\. "Sword: Heavy Slash \+ Quick Slash"/);
+    assert.equal(play('Warrior', 'Sword: Heavy Slash + Quick Slash').s.creation.style, 'warrior.sword');
     const focus = play('Mage', 'Focus: Arcane Bolt + Blink');
     assert.equal(focus.s.entities.pc.sheet.inventory.standard_arrow, 3);
     const g = new Game(six); g.turn('Warrior');

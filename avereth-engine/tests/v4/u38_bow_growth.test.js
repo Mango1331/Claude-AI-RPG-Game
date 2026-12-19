@@ -14,7 +14,8 @@ import { playerTurn } from '../../src/engine.js';
 import { weaponNeed, actionsOf } from '../../src/derived.js';
 import { availableActions } from '../../src/action_input.js';
 import { skillDrafts, offerSkills, acceptSkill } from '../../src/v4/skill_growth.js';
-import { composeSkill, techniqueOf } from '../../src/skill_composer.js';
+import { composeSkill, techniqueOf, developSkill } from '../../src/skill_composer.js';
+import { skillOf } from '../../src/content.js';
 import { defineSkill, skillDefErrors } from '../../src/skills.js';
 import { itemProfile } from '../../src/v4/items.js';
 import { teacherWeapon } from '../../src/v4/growth.js';
@@ -164,4 +165,34 @@ test('U38-07/08: a Dagger rogue who takes up a bow (U38) shoots, grows by his sh
     t.entities.pc.sheet.equipment.weapon = 'starter_dagger_r2';
     foe(t, 'mon.b', 1, 'SHORT');
     assert.ok(availableActions(t, c).actions.some((a) => a.skill === 'rogue.fan_of_blades'));
+});
+
+test('U38 CS-01: a bound technique stays bound when it develops (rank, evolution, breakthrough); the validator keeps it', () => {
+    const s = rogue('Dagger');
+    const fan = K('rogue.fan_of_blades');
+    assert.deepEqual(fan.weapon_families, ['precision', 'melee']);
+    const steps = ['rank', ...['crowd', 'closing', 'cover', 'reach', 'riposte'].filter((st) => developSkill(s, c, fan, st).def)];
+    assert.ok(steps.length >= 2, `rank and at least one evolution step: ${steps}`);
+    for (const step of steps) {
+        const d = developSkill(s, c, fan, step, { origin: { kind: step === 'rank' ? 'evolution' : 'breakthrough', note: 'U38 CS-01' } });
+        assert.deepEqual(d.errors, [], `${step}: ${d.errors}`);
+        assert.deepEqual(d.def.weapon_families, ['precision', 'melee'], step);
+        const r = defineSkill(s, c, d.def);
+        assert.deepEqual(r.errors, [], `${step}: ${r.errors}`);
+        const t = structuredClone(s);
+        for (const ev of r.events) applyEvent(t, ev);
+        const live = skillOf(c, d.def.id, t);
+        assert.deepEqual(live.weapon_families, ['precision', 'melee'], step);
+        assert.equal(weaponNeed(live, 'bow'), 'a dagger or a sword in hand', step);
+        assert.equal(weaponNeed(live, 'precision'), null, step);
+        assert.match(live.source_text, /Weapon: a dagger or a sword/);
+    }
+    // a shot keeps to the bow; an unknown or repeated family is refused, never ignored
+    const base = skillDefErrors({ ...developSkill(s, c, fan, 'rank').def, weapon_families: ['lance'] }, c, s);
+    assert.ok(base.some((e) => /weapon_families: a list of/.test(e)), base.join('; '));
+    assert.ok(skillDefErrors({ ...developSkill(s, c, fan, 'rank').def, weapon_families: ['melee', 'melee'] }, c, s).some((e) => /each once/.test(e)));
+    assert.ok(skillDefErrors({ ...developSkill(s, c, fan, 'rank').def, weapon_families: [] }, c, s).some((e) => /weapon_families/.test(e)));
+    // an unbound technique stays unbound (Evasive Step: no field at all)
+    const free = developSkill(s, c, K('rogue.evasive_step'), 'rank');
+    if (free.def) assert.equal('weapon_families' in free.def, false);
 });

@@ -61,7 +61,9 @@ export function weaponNeed(skill, family) {
     if (f === 'bow' && !own && skill.attack?.uses === 'ATK' && !skill.ammo && skill.range?.band === 'ENGAGED') return 'a melee weapon in hand (not a bow)';
     return null;
 }
-const FAMILY_WORDS = { precision: 'a dagger', melee: 'a sword', heavy_melee: 'an axe or a mace', focus: 'a staff', bow: 'a bow', unarmed: 'bare hands' };
+const FAMILY_WORDS = { precision: 'a dagger', melee: 'a sword', heavy_melee: 'an axe or a mace', focus: 'a staff', bow: 'a bow', crossbow: 'a crossbow', unarmed: 'bare hands' };
+/** U38 CS-01 (.321): the weapon families a Skill may name in weapon_families (content and dynamic definitions). */
+export const WEAPON_FAMILIES = Object.freeze(Object.keys(FAMILY_WORDS));
 /** "a dagger or a sword": the weapons of a list of families, in its order. */
 export function familyWords(families) {
     const words = [...new Set(families.map((f) => FAMILY_WORDS[f] || f))];

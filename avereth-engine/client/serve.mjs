@@ -23,7 +23,9 @@
 // the story is told by the built-in chronicle instead of a language model.
 //
 // Security: binds to 127.0.0.1; /api/llm and /api/saves require the custom header X-Avereth-Client, which a foreign web
-// page cannot send without a CORS preflight this server never answers — no other site can spend the key or read saves.
+// page cannot send without a CORS preflight this server never answers; a request whose Host or Origin is a DNS name
+// other than localhost is refused (a rebound name would be same-origin otherwise); the key file
+// (client/local.config.json), hidden files and saves are never served as static files.
 import http from 'node:http';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
@@ -86,6 +88,18 @@ export function createHandler({ root = ROOT, savesDir, config = readConfig(), fe
         req.on('error', reject);
     });
     const trusted = (req) => req.headers['x-avereth-client'] === '1';
+    // DNS rebinding: a page of another site whose name was rebound to this machine is same-origin to the browser. Its
+    // requests carry that name in Host (and Origin), never an IP address or 'localhost': only those are served.
+    const local = (host) => {
+        const name = String(host || '').replace(/:\d+$/, '').replace(/^\[|\]$/g, '').toLowerCase();
+        return name === 'localhost' || /^\d{1,3}(?:\.\d{1,3}){3}$/.test(name) || name.includes(':');
+    };
+    const ownOrigin = (req) => {
+        if (!local(req.headers.host)) return false;
+        const o = req.headers.origin;
+        if (!o || o === 'null') return true;
+        try { return local(new URL(o).host); } catch { return false; }
+    };
 
     async function api(req, res, url) {
         if (!trusted(req)) return send(res, 403, { error: 'missing X-Avereth-Client header' });
@@ -170,8 +184,11 @@ export function createHandler({ root = ROOT, savesDir, config = readConfig(), fe
         let rel = decodeURIComponent(url.pathname);
         if (rel === '/' || rel === '') rel = '/client/index.html';
         const file = path.resolve(root, `.${rel}`);
-        const top = path.relative(root, file).split(path.sep)[0];
-        if (!file.startsWith(root + path.sep) || !(PUBLIC.includes(top) || PUBLIC_FILES.includes(path.relative(root, file)))) return send(res, 404, 'not found', 'text/plain');
+        const relPath = path.relative(root, file);
+        const top = relPath.split(path.sep)[0];
+        if (!file.startsWith(root + path.sep) || !(PUBLIC.includes(top) || PUBLIC_FILES.includes(relPath))) return send(res, 404, 'not found', 'text/plain');
+        // never the key file (client/local.config.json), a hidden file or a save
+        if (path.basename(file) === 'local.config.json' || relPath.split(path.sep).some((p) => p.startsWith('.')) || file.startsWith(savesDir + path.sep)) return send(res, 404, 'not found', 'text/plain');
         try {
             const st = await fsp.stat(file);
             if (!st.isFile()) return send(res, 404, 'not found', 'text/plain');
@@ -183,6 +200,7 @@ export function createHandler({ root = ROOT, savesDir, config = readConfig(), fe
 
     return async (req, res) => {
         const url = new URL(req.url, 'http://local');
+        if (!ownOrigin(req)) return send(res, 403, { error: 'this server answers only to this machine (Host or Origin is a name)' });
         try {
             if (url.pathname.startsWith('/api/')) return await api(req, res, url);
             return await statics(req, res, url);

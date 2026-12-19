@@ -25,8 +25,16 @@ export function createNowBar({ root, session, state, offline, play, open, more }
             + '<button type="button" class="avc-now avc-more" data-more aria-keyshortcuts="Control+K">More… <kbd>Ctrl K</kbd></button>';
         root.hidden = !s;
     }
+    // one press, one turn: a held key, a double click or a second press of the same entry while its turn is still queued
+    // or running is ignored (a '#' command has no revision stamp that would drop the duplicate)
+    let fired = null;
+    const busy = () => session.queued > 0 || session.status === 'resolving' || session.status === 'narrating';
     function trigger(e) {
         if (!e || e.disabled || !e.play) return false;
+        if (e.play.kind !== 'view' && e.play.kind !== 'draft') {
+            if (fired === e.id && busy()) return false;
+            fired = e.id;
+        }
         if (e.play.kind === 'view') { open(e.play.pane); return true; }
         if (e.play.kind === 'draft') {
             const field = document.getElementById('send_textarea');
@@ -48,7 +56,7 @@ export function createNowBar({ root, session, state, offline, play, open, more }
     });
     // digits 1-7 while no field has the focus (play mode); never with a modifier (Alt+digit switches browser tabs)
     document.addEventListener('keydown', (ev) => {
-        if (ev.altKey || ev.ctrlKey || ev.metaKey || !/^[1-7]$/.test(ev.key) || typing(document.activeElement) || root.hidden) return;
+        if (ev.repeat || ev.altKey || ev.ctrlKey || ev.metaKey || !/^[1-7]$/.test(ev.key) || typing(document.activeElement) || root.hidden) return;
         const e = entries[Number(ev.key) - 1];
         if (!e) return;
         ev.preventDefault();

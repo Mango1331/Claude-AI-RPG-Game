@@ -134,3 +134,33 @@ test('a fixed clock makes saves reproducible (apart from the runtime\'s own perf
     };
     assert.equal(await play(), await play());
 });
+
+test('a rewind during a narration keeps a branch the local server accepts, whose fingerprint is its own', async () => {
+    const t = await createdHero({ delayMs: 4 });
+    t.script.prose = 'The square lies quiet.';
+    await t.session.submit('I look around the square.');
+    await t.session.idle();
+    const first = t.session.chat.findLastIndex((m) => m.is_user);
+    t.script.prose = Array.from({ length: 300 }, (_, i) => `w${i}`).join(' ');
+    const running = t.session.submit('I walk on.');
+    while (t.session.status !== 'narrating') await new Promise((r) => setTimeout(r, 5));
+    await new Promise((r) => setTimeout(r, 30));
+    const branch = await t.session.rewind(first);
+    await running.catch(() => {});
+    assert.ok(branch, 'a branch');
+    assert.match(branch.meta.id, /^[A-Za-z0-9._-]{1,80}$/, 'an id the server takes (client/serve.mjs SAVE_ID)');
+    assert.ok(branch.chat.at(-1).is_user || branch.chat.at(-1).extra?.avereth, 'no half-told reply without a record');
+    assert.equal(branch.meta.fingerprint, stateFingerprint(foldChat(branch.chat).state), 'the branch loads without a false warning');
+});
+
+test('a new telling reads as "reading" while its world reading runs, never idle over an unread reply', async () => {
+    const t = await createdHero({ extractDelayMs: 60 });
+    await t.session.submit('I look around the square.');
+    await t.session.idle();
+    const r = await t.session.renarrate();
+    assert.equal(r.action, 'narrated');
+    assert.equal(t.session.worldPending(), true, 'the new telling is still being read');
+    assert.equal(t.session.status, 'reading');
+    await t.session.idle();
+    assert.equal(t.session.status, 'idle');
+});

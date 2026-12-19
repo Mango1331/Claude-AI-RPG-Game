@@ -15,17 +15,28 @@ import { roundLines, roundCardHtml } from './round_card.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // The engine's own interactive pieces of a message's display (src/hud.js): the guild board with its Accept buttons, the
-// options of a clarification, a target choice. They are engine-made and escaped there; only these are taken over from
-// the display text, never the rest of it (SillyTavern's duplicate Character/World panels stay out of the log).
+// options of a clarification, a target choice. Only these are taken over from the display text, never the rest of it
+// (SillyTavern's duplicate Character/World panels stay out of the log). The display text is not engine-only: it holds the
+// narrator's reply, and an imported save holds whatever its file says. So the reply's own text is cut out first, and
+// what is taken is rebuilt from an allowlist (the tags and attributes hud.js writes; no handler, link, image or style).
 const FRAGMENTS = '.avereth-board, .avereth-clarify-options, [data-avereth-target-choice]';
+const TAGS = new Set(['SECTION', 'ARTICLE', 'HEADER', 'H4', 'STRONG', 'B', 'EM', 'I', 'BR', 'BUTTON', 'DIV', 'SPAN', 'P', 'UL', 'LI', 'SMALL', 'DETAILS', 'SUMMARY', 'PRE']);
+const ATTR = /^(?:class|role|title|type|disabled|aria-[a-z-]+|data-[a-z0-9-]+)$/;
 const parser = typeof DOMParser === 'function' ? new DOMParser() : null;
-export function engineFragments(display, { last = false } = {}) {
+function clean(el) {
+    for (const a of [...el.attributes]) if (!ATTR.test(a.name) || (a.name === 'type' && a.value !== 'button')) el.removeAttribute(a.name);
+    for (const c of [...el.children]) { if (!TAGS.has(c.tagName)) c.remove(); else clean(c); }
+    return el;
+}
+export function engineFragments(display, { last = false, mes = '' } = {}) {
     if (!parser || typeof display !== 'string' || !/class="avereth-|data-avereth-target-choice/.test(display)) return '';
-    const doc = parser.parseFromString(display, 'text/html');
+    const own = mes && mes.length >= 16 && display.includes(mes) ? display.split(mes).join('') : display;
+    const doc = parser.parseFromString(own, 'text/html');
     return [...doc.querySelectorAll(FRAGMENTS)]
+        .filter((el) => TAGS.has(el.tagName))
         // a clarification's options belong to the latest message only (they answer the question just asked)
         .filter((el) => last || !el.matches('.avereth-clarify-options'))
-        .map((el) => el.outerHTML).join('');
+        .map((el) => clean(el).outerHTML).join('');
 }
 
 const ICON = { where: '⌖', time: '◷', res: '♥', xp: '✦', coin: '◎', items: '⚱', quest: '✉', people: '☉', check: '⚄', note: '!' };
@@ -82,7 +93,7 @@ export function createJournal({ root, session, content, projection, act, prefs }
             return projection.turns(chat, [[u, r]], (before, after) => {
                 const combat = (rec(chat[u])?.events || []).findLast((e) => e.t === 'outcome.recorded')?.d?.outcome;
                 return {
-                    chips: turnChanges(before, after, rec(chat[u]), chat[r]?.is_system ? null : rec(chat[r]), content),
+                    chips: turnChanges(before, after, rec(chat[u]), r === u || chat[r]?.is_system ? null : rec(chat[r]), content),
                     round: combat?.kind === 'combat' || combat?.opened ? roundLines(before, after, rec(chat[u]), content) : null,
                 };
             }).get(r) || null;
@@ -126,7 +137,7 @@ export function createJournal({ root, session, content, projection, act, prefs }
         if (kind === 'receipt') {
             const r = receiptOf(m.mes);
             const u = playerBefore(chat, i);
-            const extra = engineFragments(m.extra?.display_text, { last: i === chat.length - 1 });
+            const extra = engineFragments(m.extra?.display_text, { last: i === chat.length - 1, mes: m.mes });
             const round = roundFor(chat, u, i);
             if (round) return `<div class="avc-receipt avc-fight">${round}${extra}${chipsFor(chat, u, i)}<details class="avc-details"><summary>Engine detail</summary>${r.sections.map((s) => `${s.title ? `<h3>${esc(s.title)}</h3>` : ''}${s.lines ? `<div class="avc-lines">${esc(s.lines)}</div>` : ''}`).join('')}</details></div>`;
             return `<div class="avc-receipt">${r.comment ? `<div class="avc-comment">${esc(r.comment)}</div>` : ''}${r.sections.map((s) => `${s.title ? `<h3>${esc(s.title)}</h3>` : ''}${s.lines ? `<div class="avc-lines">${esc(s.lines)}</div>` : ''}`).join('')}${extra}${chipsFor(chat, u, i)}</div>`;
@@ -139,7 +150,7 @@ export function createJournal({ root, session, content, projection, act, prefs }
         // marks of the chat markdown are dropped
         const lines = typeof record?.panel === 'string' ? record.panel.trim().split('\n').map((l) => l.replace(/^`|`$/g, '')).join('\n') : '';
         const panel = lines ? `<div class="avc-receipt avc-booked"><div class="avc-lines">${esc(lines)}</div></div>` : '';
-        const extra = i === streamingIndex ? '' : engineFragments(m.extra?.display_text, { last: i === chat.length - 1 });
+        const extra = i === streamingIndex ? '' : engineFragments(m.extra?.display_text, { last: i === chat.length - 1, mes: m.mes });
         const world = record?.extraction?.status;
         const tools = [];
         if (m.extra?.avereth_chronicle) tools.push('<span class="avc-badge" title="Told by the offline chronicle (no language model)">Chronicle</span>');
@@ -157,8 +168,12 @@ export function createJournal({ root, session, content, projection, act, prefs }
 
     function signature(m, i, chat) {
         const r = rec(m);
-        return [m.mes?.length, m.mes?.slice(-24), m.extra?.display_text?.length, i === lastPlayerIndex(chat) ? chat.length : 0, m.swipe_id, m.swipes?.length, m.is_system, r?.events?.length, r?.extraction?.status, i === streamingIndex,
-            i === lastReplyIndex(chat, chat.length), i === chat.length - 1, lastPlayerIndex(chat), prefs().chips].join('|');
+        // only what this entry's html reads: the latest player line also shows whether its answer is booked yet; a reply
+        // whether it comes after the latest player line (no raw global index: a new turn re-renders only the entries it touches)
+        const lp = lastPlayerIndex(chat);
+        const answered = i === lp ? `${chat.length}:${streamingIndex}:${chat.slice(i + 1).filter((x) => !x.is_user && rec(x)).length}` : 0;
+        return [m.mes?.length, m.mes?.slice(-24), m.extra?.display_text?.length, answered, m.swipe_id, m.swipes?.length, m.is_system, r?.events?.length, r?.extraction?.status, i === streamingIndex,
+            i === lastReplyIndex(chat, chat.length), i === chat.length - 1, i > lp, prefs().chips].join('|');
     }
 
     function renderOne(i) {

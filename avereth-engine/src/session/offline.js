@@ -15,6 +15,7 @@ import { rec } from '../host.js';
 import { foldChat } from '../host.js';
 import { engineMinutes } from '../v4/commands.js';
 import { deskStaff } from '../v4/guild.js';
+import { takeOver } from '../v4/population.js';
 import { scriptedGateway, roleOf } from './gateway.js';
 import { chronicle } from './chronicle.js';
 
@@ -54,10 +55,16 @@ export function defaultAnswers(state, content, record) {
 }
 
 /** The drawn hostile group of an open PULSE danger window that only a reply can bring (pulse_encounter.js fitsDanger). */
-export function dangerGroup(state) {
+export function dangerGroup(state, content = null) {
     const p = state?.last?.outcome?.auth?.pulse;
     const g = p?.open && p.kind === 'danger' ? p.encounter?.group : null;
     if (!g || g.npc || !g.anchor || !(g.count > 0)) return null;
+    // a drawn population (a named group) is cast only where the world takes a creature of that species over into
+    // exactly that population (fitsDanger); elsewhere a cast would be a stand-in of another strength: then nobody
+    if (!g.anonymous && g.population) {
+        const t = takeOver(state, state.scene?.at, { species: speciesOf(g), anchor: g.anchor }, content);
+        if (t.population?.key !== g.population) return null;
+    }
     return g;
 }
 
@@ -79,7 +86,7 @@ export function offlineAuthor({ chat, id, content }) {
     const { state } = foldChat(chat, u + 1);
     if (!state) return NOTHING;
     const lines = Object.entries(defaultAnswers(state, content, rec(chat[u]))).map(([step, a]) => JSON.stringify({ type: 'answer', step, ...a }));
-    const g = dangerGroup(state);
+    const g = dangerGroup(state, content);
     if (g) lines.push(JSON.stringify({ type: 'creature', ref: 'pulse-danger', species: speciesOf(g), anchor: g.anchor, count: g.count, here: true, threat: true }));
     return lines.length ? lines.join('\n') : NOTHING;
 }

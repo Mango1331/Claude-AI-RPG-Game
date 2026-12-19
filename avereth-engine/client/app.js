@@ -243,7 +243,9 @@ async function newCampaign(town, persona) {
     prefs.town = town; prefs.persona = persona || 'Player'; savePrefs();
     if (!fresh()) { sessionStorage.setItem('avereth.new', JSON.stringify({ town, persona })); location.search = '?new=1'; return; }
     createGame();
-    await game.session.start({ town });
+    // ?seed=N: the same world again (a bug report, a test); otherwise a new one
+    const seed = Number(new URLSearchParams(location.search).get('seed'));
+    await game.session.start({ town, ...(Number.isInteger(seed) && seed > 0 ? { seed } : {}) });
     await enterGame();
 }
 async function openSave(id) {
@@ -278,7 +280,8 @@ async function rewindTo(index) {
     const branch = await s.rewind(index);
     if (!branch) return;
     // the discarded part stays a campaign of its own (title list: “… (before rewind)”), so a rewind can be undone
-    try { await boot.store.save(branch); toast(`Rewound. The discarded part is kept as “${branch.meta.title}” on the title screen.`); } catch { /* keeping the branch is best effort */ }
+    try { await boot.store.save(branch); toast(`Rewound. The discarded part is kept as “${branch.meta.title}” on the title screen.`); }
+    catch (e) { toast(`Rewound, but the discarded part could not be kept (${e.message}). Export before the next rewind.`, 9000); }
     game.journal.reset();
     game.journal.sync();
     $('send_textarea').value = m.is_user && !m.is_system ? m.mes : '';
@@ -358,7 +361,9 @@ function sendNow() {
 }
 $('send_but').addEventListener('click', sendNow);
 $('send_textarea').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('send_but').click(); }
+    // send directly: the composer's capture listener already read this keydown (a GUI choice became its generated
+    // sentence); a synthetic click would be read as a second, separate send and drop that mark
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendNow(); }
 });
 $('avc-stop').addEventListener('click', () => game?.session.stop());
 

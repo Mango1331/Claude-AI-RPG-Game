@@ -380,7 +380,10 @@ export function createSession({ content: pack, gateway, narrator, settings = {},
     /** Kampfregie voice B: a short commentary decorates a local round's receipt after it is saved (fail-soft). */
     function colour(u, index, panel, e, t) {
         const original = panel.mes;
-        const still = () => e === epoch && chat[index] === panel && panel.mes === original && !panel.extra.avereth_comment;
+        // decoration only while nothing came after it: the panel is part of the revision a next choice is stamped on, so a
+        // comment landing after the player already chose (queued or booked) would make that choice stale for nothing
+        const still = () => e === epoch && chat[index] === panel && panel.mes === original && !panel.extra.avereth_comment
+            && queued === 0 && chat.length === index + 1;
         commentRound(chat, u, content, counted(t), { isCurrent: still }).then(async (said) => {
             if (!said?.text || !still()) return;
             panel.mes = '*' + said.text.replace(/\*/g, '') + '*\n\n' + commentedPanel(original);
@@ -475,7 +478,7 @@ export function createSession({ content: pack, gateway, narrator, settings = {},
             const swipe = reply > u;
             const r = await prepareGenerationAsync(chat.slice(0, swipe ? reply : chat.length), content, { type: swipe ? 'swipe' : 'regenerate', settings: engineSettings(), llm: counted(t), isCurrent: current(e) });
             if (e !== epoch) return { action: 'cancelled' };
-            const done = async (action, extra = {}) => { setStatus('idle'); telemetry.push(Object.assign(t, { action, total: Math.round(now() - t.t0), ...extra })); emit('turn', t); await persist(action); return { action, ...extra }; };
+            const done = async (action, extra = {}) => { setStatus(worldJobs.currentJob() ? 'reading' : 'idle'); telemetry.push(Object.assign(t, { action, total: Math.round(now() - t.t0), ...extra })); emit('turn', t); await persist(action); return { action, ...extra }; };
             if (r.action !== 'context') return done('not_narratable');
             return narrate(u, r, { e, t, done, swipeOf: swipe ? reply : null });
         });
@@ -510,7 +513,11 @@ export function createSession({ content: pack, gateway, narrator, settings = {},
             const at = chat.indexOf(target);
             if (at < 1) return null;
             const branch = snapshot();
-            branch.meta.id = `${meta.id}~${Date.now().toString(36)}`;
+            // a narration the rewind cancelled leaves its reply without a record: not part of the kept branch
+            while (branch.chat.length && !branch.chat.at(-1).is_user && !branch.chat.at(-1).is_system && !branch.chat.at(-1).extra?.avereth) branch.chat.pop();
+            try { branch.meta.fingerprint = stateFingerprint(foldChat(branch.chat).state); } catch { branch.meta.fingerprint = null; }
+            // (a save id the server accepts: letters, digits, '.', '_' and '-')
+            branch.meta.id = `${meta.id}-b${Date.now().toString(36)}`;
             branch.meta.title = `${meta.title} (before rewind)`;
             branch.meta.branch_of = meta.id;
             chat.length = at;

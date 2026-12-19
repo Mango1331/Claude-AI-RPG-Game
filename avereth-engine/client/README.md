@@ -21,8 +21,17 @@ Optionen: `--port 8417`, `--host 127.0.0.1`, `--saves <Ordner>` (Standard: `save
 
 Ohne API-Schlüssel läuft das Spiel **offline**: Erschaffung, `#`-Befehle und jede GUI-Aktion löst die Engine auf.
 Die Erzählung übernimmt die eingebaute Chronik (aus den gebuchten Ereignissen, nie erfunden), das Weltlesen der
-Offline-Autor (beantwortet nur, was der Zug schuldet). Freitext braucht ein Sprachmodell und wird offline am
-Eingabefeld abgelehnt, ohne Eintrag in der Geschichte.
+Offline-Autor (beantwortet nur, was der Zug schuldet, und besetzt ein auf der Straße gezogenes Tier).
+
+Getippter Text offline:
+
+- Befehle, die mit einem Verb beginnen, werden gespielt, z. B. `go to the guild hall`, `walk to Glassmere`, `rest a
+  while`, `attack the mouse`, `search for tracks`, `turn in the contract` oder `read the board`. Unter dem Feld steht,
+  wie der Text gelesen wurde.
+- Ein Satz, der nur einer Aktion ähnelt, wird vorgeschlagen; ein zweites `Enter` spielt ihn. Registrieren und einen
+  Auftrag annehmen werden immer zuerst vorgeschlagen.
+- Alles andere, etwa Gespräche, braucht ein Sprachmodell. Es wird am Eingabefeld erklärt und erzeugt keinen Eintrag in
+  der Geschichte.
 
 Der komplette Kernablauf ist offline spielbar: Gilde → Registrieren → Auftrag annehmen → Reisen → Suchen → Kampf →
 Rückweg → Abgabe → Aufstieg.

@@ -107,10 +107,12 @@ export function chronicle({ chat = null, u = -1, content = null, input = '', nam
         }
     }
     // a PULSE window: what it brought (an open danger brings its drawn group: offline.js dangerGroup)
-    const g = dangerGroup(s);
+    // (only what the engine books: no hostile without a cast, no block on a passing window such as hard footing)
+    const g = dangerGroup(s, content);
     if (g) out.push(`${plural(g.count, speciesOf(g))} ${g.count > 1 ? 'come' : 'comes'} on with hostile intent.`);
-    else if (pulse?.open && pulse.kind === 'danger') out.push('Something hostile bars the way.');
-    else if (pulse?.open && pulse.kind === 'obstacle') out.push('Something blocks the way ahead.');
+    else if (pulse?.open && pulse.halt && pulse.kind === 'danger') out.push('Something on the road forces a halt; nobody is in sight.');
+    else if (pulse?.open && pulse.halt) out.push('Something blocks the way ahead.');
+    else if (pulse?.open && pulse.passing && pulse.cue === 'footing') out.push('The footing is hard going on the way.');
     // who is there now (the people the turn end brings in, by the handle the hero knows them by)
     const at = end?.state || s;
     const entered = events.filter((e) => e.t === 'scene.entered').map((e) => e.d.id).filter((id) => id !== 'pc' && at.entities?.[id]);

@@ -35,7 +35,8 @@ test('offline client: create a hero and play the guild loop with the Now bar key
         p.on('pageerror', (e) => errors.push(e.message));
         p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
         p.on('response', (r) => { if (r.status() >= 400) errors.push(`HTTP ${r.status()} ${new URL(r.url()).pathname}`); });
-        await p.goto(srv.url);
+        // a fixed world (?seed): the loop below needs one hunt and one fight; another world may need more of either
+        await p.goto(`${srv.url}?seed=5`);
         await p.waitForSelector('body[data-ready=true]', { timeout: 30000 });
         await p.click('#avc-new-open');
         await p.click('label.avc-town:has-text("Glassmere")');
@@ -91,6 +92,40 @@ test('offline client: create a hero and play the guild loop with the Now bar key
         assert.equal(facts.hashRows, 0, "no raw '#' command rows in the story");
         assert.ok(facts.rounds >= 2, 'the fight is shown as a round card');
         assert.ok(keys <= 20, `${keys} keys`);
+        // a pane choice sent with Enter is the engine's own sentence (generated), so a walk to a visited place stays local
+        await p.evaluate(() => globalThis.avereth.game.host.composer.hub.select('travel'));
+        await p.click('#avereth-travel button[data-avereth-travel]:has(.av-tag-visited)');
+        // (and a turn re-renders only the entries it touches, not the whole log)
+        await p.evaluate(() => {
+            globalThis.__changed = new Set();
+            globalThis.__obs = new MutationObserver((rs) => { for (const r of rs) { const a = r.target.closest?.('article.avc-entry'); if (a) globalThis.__changed.add(a.dataset.index); } });
+            globalThis.__obs.observe(document.getElementById('chat'), { childList: true, subtree: true });
+        });
+        await p.focus('#send_textarea');
+        await p.keyboard.press('Enter');
+        await p.waitForTimeout(60); await idle();
+        const touched = await p.evaluate(() => { globalThis.__obs.disconnect(); return [...globalThis.__changed].length; });
+        const entries = await p.evaluate(() => document.querySelectorAll('#chat article.avc-entry').length);
+        assert.ok(touched <= 4, `${touched} of ${entries} entries re-rendered by one turn`);
+        const walk = await p.evaluate(() => {
+            const s = globalThis.avereth.game.session;
+            const u = s.chat.findLast((m) => m.is_user);
+            return { generated: u.extra?.avereth_action_input?.generated, action: s.telemetry.at(-1).action };
+        });
+        assert.equal(walk.generated, true, 'Enter keeps the GUI choice generated');
+        assert.equal(walk.action, 'receipt', 'the walk to a visited place is local');
+        // the engine's fragments taken from a display text: an allowlist, nothing that runs; the reply's own text is no source
+        const frag = await p.evaluate(async () => {
+            const { engineFragments } = await import('/client/journal.js');
+            const bad = '<div class="avereth-board"><img src=x onerror="window.__x=1"><button type="button" data-avereth-quest="q" onclick="window.__x=2">Accept</button><a href="javascript:void 0">x</a><script>window.__x=3</script></div>';
+            const mes = `The clerk smiles. ${'<div class="avereth-board"><button data-avereth-quest="fake">Accept</button></div>'}`;
+            return { board: engineFragments(bad, { last: true }), reply: engineFragments(`${mes}\n${'<div class="avereth-clarify-options"><button type="button" data-avereth-draft="a">A</button></div>'}`, { last: true, mes }), x: globalThis.__x ?? null };
+        });
+        assert.doesNotMatch(frag.board, /onerror|onclick|<img|<script|<a\b/i);
+        assert.match(frag.board, /data-avereth-quest="q"/);
+        assert.doesNotMatch(frag.reply, /fake/, "a board inside the reply's own text is not taken");
+        assert.match(frag.reply, /data-avereth-draft="a"/);
+        assert.equal(frag.x, null);
         // readability floor of everything visible now
         const small = await p.evaluate(() => {
             const out = { text: [], controls: [] };

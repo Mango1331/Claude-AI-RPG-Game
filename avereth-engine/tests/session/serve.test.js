@@ -110,3 +110,29 @@ test('saves: a second window cannot overwrite a newer save of the first (409)', 
         assert.equal((await (await t.api('/api/saves/c')).json()).meta.writer, 'B');
     } finally { await t.close(); }
 });
+
+test('the key file, hidden files and foreign host names are refused', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'avereth-root-'));
+    fs.mkdirSync(path.join(root, 'client'));
+    fs.writeFileSync(path.join(root, 'client', 'index.html'), '<!DOCTYPE html><title>t</title>');
+    fs.writeFileSync(path.join(root, 'client', 'local.config.json'), '{"key":"sk-SECRET-123"}');
+    fs.writeFileSync(path.join(root, 'client', '.env'), 'KEY=sk-SECRET-123');
+    const t = await server({ root, config: { endpoint: 'http://up', key: 'sk-SECRET-123', models: {} } });
+    try {
+        assert.equal((await t.req('/client/index.html')).status, 200);
+        for (const p of ['/client/local.config.json', '/client/%2e%2e/client/local.config.json', '/client/.env']) {
+            const r = await t.req(p);
+            assert.equal(r.status, 404, p);
+            assert.doesNotMatch(await r.text(), /SECRET/, p);
+        }
+        const port = t.s.address().port;
+        const raw = (headers) => new Promise((resolve, reject) => {
+            const q = http.request({ host: '127.0.0.1', port, path: '/api/saves', headers: { 'X-Avereth-Client': '1', ...headers } }, (res) => { res.resume(); resolve(res.statusCode); });
+            q.on('error', reject); q.end();
+        });
+        assert.equal(await raw({ Host: `127.0.0.1:${port}` }), 200);
+        assert.equal(await raw({ Host: `localhost:${port}` }), 200);
+        assert.equal(await raw({ Host: `rebind.attacker.example:${port}`, Origin: `http://rebind.attacker.example:${port}` }), 403, 'a rebound name');
+        assert.equal(await raw({ Host: `127.0.0.1:${port}`, Origin: 'http://evil.example' }), 403, 'a foreign origin');
+    } finally { await t.close(); }
+});

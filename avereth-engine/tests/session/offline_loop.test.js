@@ -126,6 +126,9 @@ test('a road danger offline: the world author casts the drawn beast, and the fig
     assert.equal(rec(reply)?.extraction?.status, 'applied');
     const beast = s.state().scene.present.find((id) => id !== 'pc' && s.state().entities[id]?.kind !== 'npc');
     assert.ok(beast, 'the drawn beast is there');
+    const { fitsDanger } = await import('../../src/v4/pulse_encounter.js');
+    const group = s.state().last?.outcome?.auth?.pulse?.encounter?.group;
+    assert.ok(fitsDanger(s.state(), { group }, s.state().entities[beast], new Set()), 'the cast is the drawn group (fitsDanger)');
     assert.match(reply.mes, /does not stay clear/);
     for (let k = 0; k < 16; k++) {
         const f = catalog(s.state(), s.content, { offline: true }).find((e) => !e.disabled && e.group === 'combat' && e.play?.selection?.kind === 'attack');
@@ -165,4 +168,30 @@ test('typed commands offline: the verb names the kind of action, never a word of
         assert.equal(m.imperative, imperative, `${text}: imperative`);
     }
     for (const text of ['I ask the guard about the road.', 'sing a song', 'talk to the clerk']) assert.ok(!matchAction(text, E)?.imperative, text);
+});
+
+test('a drawn population is cast offline only where the world takes the beast over into exactly that population', async () => {
+    const { dangerGroup } = await import('../../src/session/offline.js');
+    const { populationsOf } = await import('../../src/v4/population.js');
+    const s = createSession({ content, gateway: offlineGateway(), narrator: narratorAssets(), stageActive: () => true });
+    await s.start({ town: 'Glassmere', seed: 5 });
+    await s.submit('Warrior');
+    await s.submit('Bell Ward: Heavy Slash + Guard');
+    // out to the countryside (a place with populations of its own)
+    for (let i = 0; i < 4 && !populationsOf(s.state(), s.state().scene.at).length; i++) {
+        const go = catalog(s.state(), s.content, { offline: true }).find((e) => !e.disabled && e.play?.selection?.kind === 'go' && /countryside|umland/i.test(`${e.label} ${e.play.selection.to}`));
+        if (!go) break;
+        const x = inputFor(go, s.state(), s.content, s.chat);
+        await s.submit(x.text, { actionInput: x.actionInput });
+        await s.idle();
+    }
+    const st = structuredClone(s.state());
+    const pop = populationsOf(st, st.scene.at)[0];
+    assert.ok(pop, `a population at ${st.scene.at}`);
+    const open = (group) => { st.last = { ...(st.last || {}), outcome: { ...(st.last?.outcome || {}), auth: { pulse: { open: true, kind: 'danger', halt: true, encounter: { group } } } } }; return dangerGroup(st, s.content); };
+    const here = { count: 1, anchor: pop.anchor || pop.profile?.anchor || 'rat', species: pop.species, population: pop.key };
+    assert.ok(open(here), 'the population of this place is cast');
+    assert.equal(open({ ...here, population: 'loc.somewhere_else.banks#water shade' }), null, 'a population of another area is not');
+    assert.ok(open({ count: 2, anchor: 'boar', anonymous: true }), 'an anonymous body plan is');
+    assert.equal(open({ count: 2, npc: 'bandit' }), null, 'people are not cast offline');
 });

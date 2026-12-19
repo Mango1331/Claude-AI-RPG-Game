@@ -168,8 +168,11 @@ export function trainingOfferWhy(state, content, teacher, line) {
                 [...required].every(tag => t.tags.includes(tag)));
         if (!supported) return 'the teacher lacks the E technique for this lesson';
     }
-    for (const fn of functions.filter(named))
+    for (const fn of functions.filter(named)) {
         for (const tag of composeTags(content, fn, null, can).tags || []) required.add(tag);
+        const why = teacherWeapon(state, content, teacher, fn);
+        if (why) return `the teacher ${why}`;
+    }
     if ([...required].some(tag => !can.includes(tag))) return `the teacher cannot teach the offered disciplines (${[...required].join(', ')})`;
     return null;
 }
@@ -234,7 +237,24 @@ function teacherNow(state, content, id, target) {
         if (!qualified) return {ok:false, why:`${name} does not know that E technique`};
     }
     if (!tags.every((t) => can.includes(t))) return { ok: false, why: `${name} has no mastery of ${tags.join(', ')} (${can.join(', ')})` };
+    const why = teacherWeapon(state, content, id, target.fn);
+    if (why) return { ok: false, why: `${name} ${why}` };
     return { ok: true, name };
+}
+
+/**
+ * U38 (.321): a technique of a weapon (the composer's shot: weapon bow) is taught by someone who uses one: a weapon of
+ * that family in their hand, or a technique of that kind they know. Null, or why not ("does not shoot a bow").
+ */
+export function teacherWeapon(state, content, id, fn) {
+    const family = content.rules.composer?.functions?.[fn]?.weapon;
+    if (!family) return null;
+    const e = state.entities?.[id];
+    const held = Object.values(e?.sheet?.equipment || {}).find((x) => x?.slot === 'weapon')?.family;
+    const tpl = e?.template ? npcTemplate(content, 2, e.template) : null;
+    const knows = Object.keys(e?.sheet?.skills || {}).some((sid) => techniqueOf(skillOf(content, sid, state))?.fn === fn);
+    if (held === family || (!held && tpl?.weapon?.family === family) || knows) return null;
+    return family === 'bow' ? 'does not shoot a bow' : `does not use a ${family} weapon`;
 }
 
 // ------------------------------------------------------------------------------------------------ progress

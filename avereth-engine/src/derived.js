@@ -51,9 +51,21 @@ export function armorLine(piece,sheet,content) {
 export function weaponNeed(skill, family) {
     const f = family || 'unarmed';
     if (!skill || skill.weapon_attack) return null;
+    // U38-08 (.321): a technique's own weapon families (content weapon_families on a Skill that is no Basic Attack: Fan
+    // of Blades is thrown and swept blades); a Basic Attack's list only says which weapons it covers (weaponAttackOf)
+    const own = !skill.basic && Array.isArray(skill.weapon_families) && skill.weapon_families.length ? skill.weapon_families : null;
+    if (own && !own.includes(f)) return `${familyWords(own)} in hand`;
     if (skill.ammo && f !== 'bow') return 'a bow in hand';
-    if (f === 'bow' && skill.attack?.uses === 'ATK' && skill.type_text?.includes('Melee')) return 'a melee weapon in hand (not a bow)';
+    // U38-08: by its mechanics, not its words: an ATK attack at ENGAGED without arrows is a melee blow (Quick Slash,
+    // Charge, Cleave carry no "Melee" text and were loosed with a bow's ATK until .320)
+    if (f === 'bow' && !own && skill.attack?.uses === 'ATK' && !skill.ammo && skill.range?.band === 'ENGAGED') return 'a melee weapon in hand (not a bow)';
     return null;
+}
+const FAMILY_WORDS = { precision: 'a dagger', melee: 'a sword', heavy_melee: 'an axe or a mace', focus: 'a staff', bow: 'a bow', unarmed: 'bare hands' };
+/** "a dagger or a sword": the weapons of a list of families, in its order. */
+export function familyWords(families) {
+    const words = [...new Set(families.map((f) => FAMILY_WORDS[f] || f))];
+    return words.length > 1 ? `${words.slice(0, -1).join(', ')} or ${words.at(-1)}` : words[0];
 }
 export const weaponAllows = (skill, family) => !weaponNeed(skill, family);
 

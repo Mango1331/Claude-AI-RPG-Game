@@ -1,0 +1,167 @@
+// U38-07/08 (.321): a bow is a way to grow, not a dead end, and a technique keeps to its weapon.
+//   U38-08  weaponNeed reads a technique's own weapon families (Fan of Blades: a dagger or a sword) and, for the rest,
+//           its mechanics (an ATK blow at ENGAGED without arrows is melee), no longer the words of its type.
+//   U38-07  the Bow style's techniques earn Proficiency like the dagger's; the bow's own Bow Shot never does (no PP farm),
+//           but its use in hard fights breaks through to a shot of his own (as a Basic Attack does); the composer makes
+//           shots (an arrow per strike, a bow in hand): a Primer of Shot, a teacher who shoots a bow.
+// Deterministic; no model call.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadProductContent, Game } from '../helpers.js';
+import { applyEvent } from '../../src/state.js';
+import { scaleCreature } from '../../src/npcgen.js';
+import { playerTurn } from '../../src/engine.js';
+import { weaponNeed, actionsOf } from '../../src/derived.js';
+import { availableActions } from '../../src/action_input.js';
+import { skillDrafts, offerSkills, acceptSkill } from '../../src/v4/skill_growth.js';
+import { composeSkill, techniqueOf } from '../../src/skill_composer.js';
+import { defineSkill, skillDefErrors } from '../../src/skills.js';
+import { itemProfile } from '../../src/v4/items.js';
+import { teacherWeapon } from '../../src/v4/growth.js';
+import { directions } from '../../src/v4/class_growth.js';
+import { u38At } from './u38_lib.js';
+
+const c = await loadProductContent();
+const K = (id) => c.skills.get(id);
+
+function rogue(pick, seed = 5) {
+    const g = new Game(c, { seed });
+    g.turn('Rogue');
+    g.turn(pick);
+    return g.state;
+}
+function foe(s, id, level = 1, band = 'MEDIUM', anchor = 'boar') {
+    const profile = scaleCreature(c.anchors.get(anchor), level, 'normal', c);
+    applyEvent(s, { t: 'entity.created', d: { entity: { id, kind: 'creature', name: null, descriptors: [anchor], anchor, species: anchor, status: 'alive', location: s.scene.location, profile } } });
+    applyEvent(s, { t: 'scene.entered', d: { id, band, cover: 'none' } });
+    applyEvent(s, { t: 'scene.awareness', d: { id, level: 'aware' } });
+}
+/** One fight to its end with one action; every event of it. */
+function fight(s, id, skill, max = 10) {
+    const events = [];
+    for (let i = 0; i < max && s.entities[id].status === 'alive'; i++) {
+        const r = playerTurn(s, c, 'attack', { intent: { kind: 'attack', skill, target: id }, c: true });
+        s = r.state;
+        events.push(...r.events);
+    }
+    return { s, events };
+}
+
+test('U38-08: a technique keeps to its weapon by data and mechanics, never by the words of its type', () => {
+    // Fan of Blades: thrown and swept blades (weapon_families), not a bow's ATK as in U38 i93/i103
+    assert.equal(weaponNeed(K('rogue.fan_of_blades'), 'bow'), 'a dagger or a sword in hand');
+    assert.equal(weaponNeed(K('rogue.fan_of_blades'), 'precision'), null);
+    assert.equal(weaponNeed(K('rogue.fan_of_blades'), 'melee'), null);
+    // melee blows whose type text never said "Melee" (Quick Slash, Charge, Cleave): a bow is no melee weapon
+    for (const id of ['warrior.quick_slash', 'warrior.charge', 'warrior.cleave', 'rogue.razor_cut', 'rogue.twin_fang'])
+        assert.equal(weaponNeed(K(id), 'bow'), 'a melee weapon in hand (not a bow)', id);
+    // shots need a bow; magic, steps and buffs stay free; a class never forbids a weapon
+    assert.equal(weaponNeed(K('ranger.aimed_shot'), 'precision'), 'a bow in hand');
+    for (const id of ['rogue.evasive_step', 'ranger.focus_aim', 'mage.arcane_bolt', 'mage.thunderstone', 'warrior.guard'])
+        assert.equal(weaponNeed(K(id), 'bow'), null, id);
+    // the fight and the HUD read the same rule: with a bow in hand Fan of Blades is no choice and is refused
+    const s = rogue('Dagger: Evasive Step + Fan of Blades');
+    s.entities.pc.sheet.equipment.weapon = 'starter_shortbow_r2';
+    s.entities.pc.sheet.inventory.standard_arrow = 10;
+    foe(s, 'mon.a', 1, 'SHORT');
+    const offered = availableActions(s, c).actions.map((a) => a.skill);
+    assert.ok(offered.includes('weapon.bow_shot') && !offered.includes('rogue.fan_of_blades'));
+    const r = playerTurn(s, c, 'fan', { intent: { kind: 'attack', skill: 'rogue.fan_of_blades', target: 'mon.a' }, c: true });
+    assert.match(r.state.last.outcome.illegal, /a dagger or a sword in hand/);
+    assert.equal(r.state.entities.pc.sheet.inventory.standard_arrow, 10);
+    // the original fight of U38 (i92, Goblin Lookouts, the bow in hand): until .320 Fan of Blades struck with the bow's ATK
+    const o = u38At(92);
+    const foeId = Object.keys(o.encounter.combatants).find((k) => k !== 'pc' && !o.encounter.combatants[k].current.defeated);
+    const fan = playerTurn(o, c, 'fan', { intent: { kind: 'attack', skill: 'rogue.fan_of_blades', target: foeId }, c: true });
+    assert.equal(fan.state.last.outcome.illegal, 'Fan of Blades needs a dagger or a sword in hand (draw another weapon first)');
+    assert.ok(!fan.events.some((e) => e.t === 'combat.round' || e.t === 'stat.changed'));
+});
+
+test('U38-07: a bow technique earns Proficiency in a hard fight; the plain Bow Shot never does', () => {
+    let s = rogue('Bow: Aimed Shot + Evasive Step');
+    foe(s, 'mon.a', 2);
+    const one = fight(s, 'mon.a', 'ranger.aimed_shot');
+    assert.ok(one.events.some((e) => e.t === 'skill.progress' && e.d.skill === 'ranger.aimed_shot'), 'Aimed Shot progresses');
+    s = rogue('Bow: Aimed Shot + Evasive Step');
+    foe(s, 'mon.a', 2);
+    const two = fight(s, 'mon.a', 'weapon.bow_shot');
+    assert.equal(two.s.entities['mon.a'].status, 'dead');
+    assert.ok(!two.events.some((e) => e.t === 'skill.progress'), 'no PP from plain shots');
+    assert.equal(two.s.entities.pc.sheet.skills['weapon.bow_shot'], undefined);
+});
+
+test('U38-07: three hard fights of plain Bow Shots at full reach break through to a shot of his own, taken, used, bow-bound', () => {
+    let s = rogue('Bow: Aimed Shot + Evasive Step');
+    const all = [];
+    for (const id of ['mon.a', 'mon.b', 'mon.c']) {
+        foe(s, id);
+        const f = fight(s, id, 'weapon.bow_shot');
+        s = f.s;
+        all.push(...f.events);
+    }
+    assert.deepEqual(all.filter((e) => e.t === 'growth.noted').map((e) => Object.keys(e.d.marks)), [['weapon.bow_shot'], ['weapon.bow_shot'], ['weapon.bow_shot']]);
+    const ev = all.find((e) => e.t === 'growth.evidence')?.d.evidence;
+    assert.deepEqual([ev.kind, ev.skill, ev.step], ['breakthrough', 'weapon.bow_shot', 'reach']);
+    // his class development reads the bow: aimed work, once per won fight (GV-01), the Precision of his techniques
+    assert.equal(s.career.style['weapon.bow'], 3);
+    assert.equal(directions(s, c)[0], 'precision');
+    // the offer at a safe turn, his acceptance: a new technique beside the others, a LONG shot that takes an arrow
+    const drafts = skillDrafts(s, c);
+    assert.equal(drafts.length, 1);
+    for (const e of offerSkills(s, c, drafts).events) applyEvent(s, e);
+    const offer = s.decisions.find((d) => d.kind === 'skill');
+    for (const e of acceptSkill(s, c, offer.id).events) applyEvent(s, e);
+    const id = offer.skill.id;
+    const k = s.skill_defs[id];
+    assert.deepEqual([k.range.band, k.ammo, k.attack.damage_type, k.cost.resource], ['LONG', { item: 'standard_arrow', qty: 1, condition: 'bow' }, 'physical', 'sta']);
+    assert.equal(techniqueOf(k).fn, 'shot');
+    assert.ok(s.entities.pc.sheet.skills[id]);
+    const arrows = s.entities.pc.sheet.inventory.standard_arrow;
+    foe(s, 'mon.d', 1, 'LONG');
+    const r = playerTurn(s, c, 'far shot', { intent: { kind: 'attack', skill: id, target: 'mon.d' }, c: true });
+    const shot = r.state.last.outcome.records.find((x) => x.actor === 'pc' && x.skill === id);
+    assert.ok(shot?.strikes?.length, 'it reaches LONG and strikes');
+    assert.equal(shot.ammo.used, 1);
+    assert.equal(r.state.entities.pc.sheet.inventory.standard_arrow, arrows - 1);
+    assert.equal(weaponNeed(k, 'precision'), 'a bow in hand');
+});
+
+test('U38-07: the composer makes shots: an arrow per strike, physical, a bow in hand; a primer and a teacher who shoots', () => {
+    const s = rogue('Dagger: Razor Cut + Evasive Step');
+    const d = composeSkill(s, c, { fn: 'shot', tags: ['Precision'], origin: { kind: 'teacher' } });
+    assert.deepEqual(d.errors, []);
+    assert.deepEqual([d.def.range.band, d.def.ammo, d.def.attack.damage_type, d.def.cost.resource], ['MEDIUM', { qty: 1 }, 'physical', 'sta']);
+    const def = defineSkill(s, c, d.def);
+    assert.deepEqual(def.errors, []);
+    assert.equal(weaponNeed(def.skill, 'precision'), 'a bow in hand');
+    // the validator keeps arrows to shots: one per strike, physical, beyond ENGAGED
+    assert.ok(skillDefErrors({ ...d.def, ammo: { qty: 2 } }, c, s).some((e) => /one arrow per strike/.test(e)));
+    assert.ok(skillDefErrors({ ...d.def, range: { band: 'ENGAGED' } }, c, s).some((e) => /beyond ENGAGED/.test(e)));
+    // the content's bow techniques are shots too (a teacher of Aimed Shot teaches a shot)
+    assert.deepEqual(['ranger.aimed_shot', 'ranger.twin_shot'].map((id) => techniqueOf(K(id)).fn), ['shot', 'shot']);
+    // a Primer of Shot is a manual of the composer's shot
+    const primer = itemProfile(c, { name: 'Primer of Shot', kind: 'document', teaches: { source: 'manual', fn: 'shot', tags: null, aspects: null } });
+    assert.deepEqual([primer.kind, primer.source, primer.fn], ['skill_source', 'manual', 'shot']);
+    // a teacher of shots shoots a bow (in hand or as a technique); a swordsman does not
+    s.entities['npc.guard'] = { id: 'npc.guard', kind: 'npc', status: 'alive', sheet: { equipment: { weapon: { slot: 'weapon', family: 'melee' } }, skills: {} } };
+    s.entities['npc.archer'] = { id: 'npc.archer', kind: 'npc', status: 'alive', sheet: { equipment: { weapon: { slot: 'weapon', family: 'bow' } }, skills: {} } };
+    assert.equal(teacherWeapon(s, c, 'npc.guard', 'shot'), 'does not shoot a bow');
+    assert.equal(teacherWeapon(s, c, 'npc.archer', 'shot'), null);
+    assert.equal(teacherWeapon(s, c, 'npc.guard', 'strike'), null);
+});
+
+test('U38-07/08: a Dagger rogue who takes up a bow (U38) shoots, grows by his shots, and keeps his blades for the dagger', () => {
+    const s = rogue('Dagger: Evasive Step + Fan of Blades');
+    s.entities.pc.sheet.equipment.weapon = 'starter_shortbow_r2';
+    s.entities.pc.sheet.inventory.standard_arrow = 12;
+    const acts = actionsOf(s.entities.pc.sheet, c, 2, s);
+    assert.ok(acts['weapon.bow_shot']?.weapon);
+    foe(s, 'mon.a');
+    const f = fight(s, 'mon.a', 'weapon.bow_shot');
+    assert.deepEqual(Object.keys(f.events.find((e) => e.t === 'growth.noted')?.d.marks || {}), ['weapon.bow_shot'], 'his shots count toward a breakthrough');
+    // back to the dagger: Fan of Blades is his again
+    const t = f.s;
+    t.entities.pc.sheet.equipment.weapon = 'starter_dagger_r2';
+    foe(t, 'mon.b', 1, 'SHORT');
+    assert.ok(availableActions(t, c).actions.some((a) => a.skill === 'rogue.fan_of_blades'));
+});

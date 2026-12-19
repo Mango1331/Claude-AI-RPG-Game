@@ -17,6 +17,7 @@ import { lifeStageOf } from './population.js';
 import { rankOf, rankIndex } from '../derived.js';
 import { slug, normText, formatClock } from '../util.js';
 import { itemProfile, pieceReturn } from './items.js';
+import { composerFunctions } from '../skill_composer.js';
 import { hallOf, settlementOf, realmOf, heldBy, membership, listingsOf, listedToday, boardKey, today, contracts, placeName, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey, lineage, sameFamily } from './domain.js';
 import { isV2 } from './contract_terms.js';
 import { contractKeys, contractId, bookOffer } from './quests/core.js';
@@ -1024,7 +1025,8 @@ export function openGuildManuals(s, content, emit, hall) {
     const id = `offer.manuals.${slug(hall)}`;
     if (s.offers[id]?.status === 'open' && s.offers[id].seller === seller) return;
     if (s.offers[id]?.status === 'open') emit({ t: 'offer.closed', d: { id, status: 'expired' } });
-    const lines = ['strike', 'bolt', 'guard', 'ward', 'mend'].map(fn => {
+    // U38 (.321): a primer of every technique the composer makes (the shot too: a bow technique after a weapon change)
+    const lines = composerFunctions(content).map(fn => {
         const what = `Primer of ${fn[0].toUpperCase() + fn.slice(1)}`;
         const profile = itemProfile(content, { name: what, kind: 'document', teaches: { source: 'manual', fn, tags: null, aspects: null } });
         return { id: fn, what, kind: 'goods', qty: 1, price_gold: content.rules.f_balance.guild_manual_gold ?? 120, profile };

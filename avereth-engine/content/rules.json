@@ -324,6 +324,25 @@
         "noun": "Bolt",
         "text": "a bolt of force at MEDIUM range"
       },
+      "shot": {
+        "category": "Offensive",
+        "tags": [
+          "Precision",
+          "Martial"
+        ],
+        "attack": {
+          "base": 10,
+          "coef": 1.5,
+          "band": "MEDIUM",
+          "damage": "physical"
+        },
+        "ammo": 1,
+        "weapon": "bow",
+        "cost": 6,
+        "noun": "Shot",
+        "text": "an arrow loosed from a bow at MEDIUM range",
+        "_note": "U38 (.321): a physical attack that takes one arrow per strike from his quiver and needs a bow in hand (src/derived.js weaponNeed, by its ammo); taught by a trained person who shoots a bow, a Primer of Shot or a Skill Stone; a development of a bow technique or of his bow's own Bow Shot stays a shot"
+      },
       "guard": {
         "category": "Defensive",
         "tags": [

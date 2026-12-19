@@ -63,7 +63,9 @@ export function developmentEvents(state, content, enc) {
     const usedSkills = new Set([...Object.keys(enc.pp.marks || {}), ...(eligibleRank ? Object.keys(enc.pp.used || {}) : [])]);
     for (const sid of usedSkills) {
         const patterns = enc.pp.marks?.[sid] || [];
-        if (!sheet.skills[sid] || !fixed[sid] || fixed[sid].weapon || !skillFightQualifies(state, content, enc, sid)) continue;
+        // U38-07 (.321): his weapon's own attack (no sheet entry, the fight's actions name its weapon) is noted too
+        const ownWeapon = !!fixed[sid]?.weapon && !!skillOf(content, sid, state)?.weapon_attack;
+        if ((!sheet.skills[sid] && !ownWeapon) || !fixed[sid] || (fixed[sid].weapon && !ownWeapon) || !skillFightQualifies(state, content, enc, sid)) continue;
         const kept = STEP_ORDER.filter((p) => patterns.includes(p));
         const masteredUse = eligibleRank && enc.pp.used?.[sid] && fixed[sid].prof === 5
             && (skillOf(content,sid,state)?.rank || 'F') === 'F' && !skillOf(content,sid,state)?.basic;
@@ -120,20 +122,28 @@ export function skillEvidence(state, content) {
         const fights = [...new Set(notes.filter((n) => n.patterns.includes(step)).map((n) => n.fight))];
         return fights.length >= need ? fights.slice(-need) : null;
     };
+    // a breakthrough of his Basic Attack: a technique of its own beside it (the Basic Attack stays his fallback). U38-07
+    // (.321): the same for his weapon's own attack (his Bow Shot): his plain shots in hard fights make a shot of his own
+    const breakthrough = (sid, k, what) => {
+        if (open((x) => x.kind === 'breakthrough' && x.skill === sid)) return;
+        const spent = used((x) => x.kind === 'breakthrough' && x.skill === sid);
+        const notes = (g.marks?.[sid] || []).filter((n) => !spent.has(n.fight));
+        for (const step of STEP_ORDER) {
+            const fights = STEPS[step].applies(k) ? pick(notes, step, r.breakthrough_fights ?? 3) : null;
+            if (!fights || !fresh(k, step)) continue;
+            add({ key: `brk:${sid}:${step}:${fights.join('+')}`, kind: 'breakthrough', skill: sid, step, fights, why: `${what}, ${PATTERN_TEXT[step]}, in ${fights.length} hard fights` });
+            break;
+        }
+    };
+    for (const sid of Object.keys(g.marks || {})) {
+        const k = skillOf(content, sid, state);
+        if (k?.weapon_attack && !sheet.skills[sid]) breakthrough(sid, k, `his plain ${k.name}`);
+    }
     for (const [sid, entry] of Object.entries(sheet.skills || {})) {
         const k = skillOf(content, sid, state);
         if (!k || k.weapon_attack || k.item) continue;
         if (k.basic) {
-            // a breakthrough of his Basic Attack: a technique of its own beside it (the Basic Attack stays his fallback)
-            if (open((x) => x.kind === 'breakthrough' && x.skill === sid)) continue;
-            const spent = used((x) => x.kind === 'breakthrough' && x.skill === sid);
-            const notes = (g.marks?.[sid] || []).filter((n) => !spent.has(n.fight));
-            for (const step of STEP_ORDER) {
-                const fights = STEPS[step].applies(k) ? pick(notes, step, r.breakthrough_fights ?? 3) : null;
-                if (!fights || !fresh(k, step)) continue;
-                add({ key: `brk:${sid}:${step}:${fights.join('+')}`, kind: 'breakthrough', skill: sid, step, fights, why: `his plain attack, ${PATTERN_TEXT[step]}, in ${fights.length} hard fights` });
-                break;
-            }
+            breakthrough(sid, k, 'his plain attack');
             continue;
         }
         // Evolution still requires P5 now; real matching encounters may have been fought before mastery.
@@ -173,7 +183,8 @@ export function skillEvidence(state, content) {
 function candidate(state, content, ev) {
     const sheet = state.entities.pc.sheet;
     const base = skillOf(content, ev.skill, state);
-    if (!base || !sheet.skills[ev.skill]) return { refuse: `he no longer has ${base?.name || ev.skill}` };
+    // U38-07 (.321): a breakthrough of his weapon's own attack needs no entry on his sheet (the shot it makes is his own)
+    if (!base || (!sheet.skills[ev.skill] && !(ev.kind === 'breakthrough' && base.weapon_attack))) return { refuse: `he no longer has ${base?.name || ev.skill}` };
     if (ev.kind === 'evolution' && (sheet.skills[ev.skill].prof || 1) < 5) return { refuse: `${base.name} is not at P5` };
     if (ev.kind === 'combination' && !sheet.skills[ev.with]) return { refuse: `he no longer has ${skillOf(content, ev.with, state)?.name || ev.with}` };
     const origin = ev.kind === 'evolution' ? { kind: 'evolution', note: `evolved from ${base.name}: ${ev.why}` } : { kind: 'breakthrough', note: ev.why };

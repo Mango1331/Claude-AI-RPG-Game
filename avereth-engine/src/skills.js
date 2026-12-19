@@ -16,7 +16,7 @@ const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
 // N10-03 (ENT-445): PER scales a physical attack that lives by aim (until N9 never: Combat V3), within the same budget
 const DAMAGE_STATS = ['STR', 'VIT', 'AGI', 'INT', 'PER', 'WIL'];
 const CATEGORIES = ['Offensive', 'Offensive / Utility', 'Offensive / Defensive', 'Offensive / Multi-Hit', 'Defensive', 'Utility', 'Defensive / Utility'];
-const TOP_KEYS = new Set(['id', 'name', 'description', 'flavor', 'origin', 'rank', 'complexity', 'tags', 'aspects', 'category', 'activation', 'target', 'cost', 'range', 'attack', 'effects']);
+const TOP_KEYS = new Set(['id', 'name', 'description', 'flavor', 'origin', 'rank', 'complexity', 'tags', 'aspects', 'category', 'activation', 'target', 'cost', 'range', 'attack', 'ammo', 'effects']);
 const ATTACK_KEYS = new Set(['base', 'scaling', 'damage_type', 'strikes', 'share', 'ignores_partial_cover']);
 // the effect kinds the combat engine executes (src/combat.js attackAction / skillAction), their fields and the F-rank
 // bounds of the content's own Skills (the strongest starter or legacy F Skill of each kind); a rider on an attack, or
@@ -199,6 +199,14 @@ export function skillDefErrors(def, content, state = null) {
             }
         }
     } else if (def.range !== undefined && def.range !== null) e.push('range: none for a Skill without an attack');
+    // U38 (.321): a shot takes arrows: {qty} one per strike, only for a physical attack beyond ENGAGED (it needs a bow in
+    // hand by its ammo, src/derived.js weaponNeed; combat.js takes the arrows from his quiver)
+    if (def.ammo !== undefined) {
+        const a = def.ammo;
+        if (!a || typeof a !== 'object' || Object.keys(a).some((k) => k !== 'qty') || ![1, 2, 3].includes(a.qty)) e.push('ammo: {qty: 1-3}');
+        else if (!attack || attack.damage_type !== 'physical' || !def.range || def.range.band === 'ENGAGED') e.push('ammo: only for a physical attack beyond ENGAGED');
+        else if (a.qty !== (attack.strikes ?? 1)) e.push(`ammo: one arrow per strike (${attack.strikes ?? 1})`);
+    }
     return e;
 }
 
@@ -210,8 +218,8 @@ function runtimeSkill(def) {
     const physical = a?.damage_type === 'physical';
     const skill = {
         id: def.id, name: def.name, class: null, basic: false, dynamic: true, category: def.category, rank: def.rank, complexity: def.complexity, tags: [...def.tags], aspects: [...(def.aspects || [])],
-        type_text: a ? `${physical ? 'Physical' : 'Magical'} / ${def.range.band === 'ENGAGED' ? 'Melee' : 'Ranged'}` : def.category,
-        cost: { resource: def.cost.resource, amount: def.cost.amount }, ammo: null,
+        type_text: a ? `${physical ? 'Physical' : 'Magical'} / ${def.range.band === 'ENGAGED' ? 'Melee' : def.ammo ? 'Ranged / Projectile' : 'Ranged'}` : def.category,
+        cost: { resource: def.cost.resource, amount: def.cost.amount }, ammo: def.ammo ? { item: 'standard_arrow', qty: def.ammo.qty, condition: 'bow' } : null,
         range: a ? { band: def.range.band, extra_band: !!def.range.extra_band, area: null } : null,
         attack: a ? { base: a.base, scaling: a.scaling.map((t) => ({ stat: t.stat, coef: t.coef, text: coefText(t.coef) })), uses: physical ? 'ATK' : 'MATK', share: a.share ?? 1, damage_type: a.damage_type, ...(a.ignores_partial_cover ? { ignores_partial_cover: true } : {}) } : null,
         strikes: a?.strikes ?? 1, effects: def.effects.map((x) => ({ ...x })), effect_text: def.description,
@@ -219,7 +227,7 @@ function runtimeSkill(def) {
     };
     const lines = [`${skill.name} [${skill.category}] (dynamic, ${def.origin.kind})`, `Rank: ${skill.rank}`, `Complexity: ${skill.complexity}`, `Tags: ${skill.tags.join(', ')}`, ...(skill.aspects.length ? [`Aspects: ${skill.aspects.join(', ')}`] : [])];
     if (a) lines.push(`Base Power: ${a.base}`, `Scaling: ${skill.attack.scaling.map((t) => `${t.stat} × ${t.text}`).join(' + ')}`, `Uses: ${skill.attack.share === 1 ? '' : `${skill.attack.share * 100}% of `}${skill.attack.uses}`, `Range: ${def.range.band}${def.range.extra_band ? ' after movement' : ''}`);
-    lines.push(`Cost: ${skill.cost.amount} ${skill.cost.resource.toUpperCase()}`, `Effect: ${def.description}`);
+    lines.push(`Cost: ${skill.cost.amount} ${skill.cost.resource.toUpperCase()}`, ...(def.ammo ? [`Ammo: ${def.ammo.qty} arrow${def.ammo.qty > 1 ? 's' : ''} from a bow`] : []), `Effect: ${def.description}`);
     if (def.flavor) lines.push(`Description (appearance only, no mechanical effect): ${def.flavor}`);
     skill.source_text = lines.join('\n');
     return skill;
@@ -389,6 +397,12 @@ function noteActorUse(ctx, r, who) {
     pp.guarding = null;
     const skill = r.skill ? skillOf(ctx.content, r.skill, ctx.state) : null;
     if (waiting?.kind === 'buff' && r.kind === 'attack') pp.used[waiting.skill] ||= 'a feint his next attack used';
+    // U38-07 (.321): his weapon's own attack (his Bow Shot) shows the patterns of its use for a breakthrough of its own,
+    // like his Basic Attack (src/v4/skill_growth.js); it never earns Proficiency (no pp.used: no PP from plain shots)
+    if (who === 'pc' && skill?.weapon_attack && enc.combatants[who].fixed.actions[skill.id]?.weapon && r.kind === 'attack') {
+        usePatterns(ctx, pp, skill, r);
+        return;
+    }
     if (!skill || skill.item || skill.weapon_attack || !enc.combatants[who].fixed.actions[skill.id] || enc.combatants[who].fixed.actions[skill.id].weapon) return;
     // 9C completion (src/v4/skill_growth.js): what his use showed, for the development of the Skill, and the Skill he used
     // the turn before it (two Skills one after the other)

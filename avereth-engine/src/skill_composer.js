@@ -74,7 +74,7 @@ export const sameTechnique = (a, b) => !!a && !!b && techniqueSignature(a) === t
 /** Older .42 acquisitions carry no function field. Recover it from the closed composer shapes, without rewriting. */
 export function acquiredTechnique(def) {
     if (!['teacher', 'stone', 'material'].includes(def?.origin?.kind)) return null;
-    const fn = def.attack ? (def.range?.band === 'ENGAGED' ? 'strike' : def.attack.damage_type === 'magical' ? 'bolt' : null)
+    const fn = def.attack ? (def.range?.band === 'ENGAGED' ? 'strike' : def.attack.damage_type === 'magical' ? 'bolt' : def.ammo ? 'shot' : null)
         : ({ temp_def: 'guard', barrier: 'ward', heal: 'mend' })[def.effects?.[0]?.kind];
     return fn ? { fn, rank:def.rank || 'F', tags: def.tags, aspects: def.aspects || [] } : null;
 }
@@ -109,7 +109,8 @@ export function composeSkill(state, content, { fn, tags, aspects = [], origin, s
     const id = freeId(content, state, name);
     if (!id) return { errors: [`no free id for ${name}`] };
     const primary = t.tags[0];
-    const magical = fn !== 'strike' && fn !== 'guard' ? true : R.magical_tags.includes(primary);
+    // U38 (.321): a function that names its damage (the shot: physical) keeps it; else as before
+    const magical = spec.attack?.damage ? spec.attack.damage === 'magical' : fn !== 'strike' && fn !== 'guard' ? true : R.magical_tags.includes(primary);
     const resource = magical ? 'mp' : 'sta';
     const what = `${spec.text[0].toUpperCase()}${spec.text.slice(1)} (${t.tags.join(', ')}${a.aspects.length ? `; ${a.aspects.join(', ')} aspect` : ''})`;
     const from = source ? `, ${clean(source, 120)}` : '';
@@ -126,6 +127,7 @@ export function composeSkill(state, content, { fn, tags, aspects = [], origin, s
         const scaling = split ? split.map(([stat, share]) => ({ stat, coef: Math.round(spec.attack.coef * share * 100) / 100 })) : [{ stat: R.stat_by_tag[primary], coef: spec.attack.coef }];
         def.attack = { base: spec.attack.base, scaling, damage_type: damage };
         def.range = { band: spec.attack.band };
+        if (spec.ammo) def.ammo = { qty: spec.ammo };
     } else {
         const { kind, ...fields } = spec.effect;
         const allowed = R.effect_stats[kind];
@@ -145,7 +147,8 @@ export function composeSkill(state, content, { fn, tags, aspects = [], origin, s
 /** The fn/tags/aspects of any Skill (static, dynamic, a definition): the technique a teacher or a stone would teach. */
 export function techniqueOf(skill) {
     if (!skill || skill.basic || skill.weapon_attack || skill.item) return null;
-    const fn = skill.attack ? (skill.range?.band === 'ENGAGED' ? 'strike' : skill.attack.damage_type === 'magical' ? 'bolt' : null)
+    // U38 (.321): a physical attack that takes arrows is a shot
+    const fn = skill.attack ? (skill.range?.band === 'ENGAGED' ? 'strike' : skill.attack.damage_type === 'magical' ? 'bolt' : skill.ammo ? 'shot' : null)
         : ({ temp_def: 'guard', barrier: 'ward', heal: 'mend' })[skill.effects?.[0]?.kind];
     return fn ? { fn, rank:skill.rank || 'F', tags: [...(skill.tags || [])], aspects: [...(skill.aspects || [])] } : null;
 }
@@ -194,6 +197,8 @@ function defOf(skill) {
         ...(a ? {
             attack: { base: a.base, scaling: a.scaling.map((t) => ({ stat: t.stat, coef: t.coef })), damage_type: a.damage_type, ...((a.strikes ?? skill.strikes ?? 1) > 1 ? { strikes: a.strikes ?? skill.strikes } : {}), ...(a.share !== undefined && a.share !== 1 ? { share: a.share } : {}), ...(a.ignores_partial_cover ? { ignores_partial_cover: true } : {}) },
             range: { band: skill.range.band, ...(skill.range.extra_band ? { extra_band: true } : {}) },
+            // U38 (.321): a shot stays a shot (an arrow per strike)
+            ...(skill.ammo ? { ammo: { qty: skill.ammo.qty || 1 } } : {}),
         } : {}),
         effects: (skill.effects || []).map((e) => ({ ...e })),
     };
@@ -244,7 +249,8 @@ export function developSkill(state, content, base, step, { origin, name = null, 
     }
     const S = STEPS[step];
     if (!S) return { errors: [`no development step "${step}"`] };
-    if (!base || base.item || base.weapon_attack) return { errors: ['only a Skill develops'] };
+    // U38-07 (.321): a weapon's own attack (his Bow Shot) breaks through like a Basic Attack: a technique of its own
+    if (!base || base.item) return { errors: ['only a Skill develops'] };
     if (!S.applies(base)) return { errors: [`${base.name} cannot develop this way (${step})`] };
     const c = (base.complexity || 1) + 1;
     if (c > 3) return { errors: [`${base.name} is Complexity ${base.complexity}, the last at its Rank`] };
@@ -276,17 +282,18 @@ export function developSkill(state, content, base, step, { origin, name = null, 
     def.cost.amount = clamp(def.cost.amount + 2, skillCostBand(content, R, c, def.cost.resource));
     const preferred = name && name.length <= 40 ? name : null;
     // a Basic Attack's development is a technique of its own: named by its discipline, not "Basic Attack"
-    const plain = `${S.word} ${rules(content).tag_words[def.tags[0]] || 'Iron'} ${def.attack ? (def.range.band === 'ENGAGED' ? 'Strike' : 'Bolt') : 'Guard'}`;
-    const chosen = (preferred && !takenNames(content, state).has(normText(preferred)) ? preferred : null) || (base.basic ? null : freeName(content, state, `${S.word} ${base.name}`)) || freeName(content, state, plain);
+    const own = base.basic || base.weapon_attack;
+    const plain = `${S.word} ${rules(content).tag_words[def.tags[0]] || 'Iron'} ${def.attack ? (def.range.band === 'ENGAGED' ? 'Strike' : def.ammo ? 'Shot' : 'Bolt') : 'Guard'}`;
+    const chosen = (preferred && !takenNames(content, state).has(normText(preferred)) ? preferred : null) || (own ? null : freeName(content, state, `${S.word} ${base.name}`)) || freeName(content, state, plain);
     if (!chosen) return { errors: [`no free name for ${S.word} ${base.name}`] };
     const id = freeId(content, state, chosen);
     if (!id) return { errors: [`no free id for ${chosen}`] };
     def.id = id;
     def.name = chosen;
-    def.description = clean(`${base.basic ? 'His plain attack' : base.name}, one step further: ${S.text}${text ? `; ${text}` : ''}.`, 300);
+    def.description = clean(`${base.weapon_attack ? `His plain ${base.name}` : base.basic ? 'His plain attack' : base.name}, one step further: ${S.text}${text ? `; ${text}` : ''}.`, 300);
     def.origin = { kind: origin?.kind || 'evolution', ...(origin?.note ? { note: clean(origin.note, 200) } : {}) };
     // key order as the composer's (id, name, … effects): nothing reads it, a record stays readable
-    const ordered = { id: def.id, name: def.name, description: def.description, origin: def.origin, rank: def.rank, complexity: def.complexity, tags: def.tags, ...(def.aspects ? { aspects: def.aspects } : {}), category: def.category, activation: def.activation, target: def.target, cost: def.cost, ...(def.range ? { range: def.range } : {}), ...(def.attack ? { attack: def.attack } : {}), effects: def.effects };
+    const ordered = { id: def.id, name: def.name, description: def.description, origin: def.origin, rank: def.rank, complexity: def.complexity, tags: def.tags, ...(def.aspects ? { aspects: def.aspects } : {}), category: def.category, activation: def.activation, target: def.target, cost: def.cost, ...(def.range ? { range: def.range } : {}), ...(def.attack ? { attack: def.attack } : {}), ...(def.ammo ? { ammo: def.ammo } : {}), effects: def.effects };
     return { def: ordered, errors: [] };
 }
 

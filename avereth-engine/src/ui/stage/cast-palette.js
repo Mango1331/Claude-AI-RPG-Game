@@ -35,10 +35,19 @@ export function propArt(type) {
             fill(sun,'M24 -68Q32 -51 24 -34L20 -40Q26 -50 21 -62Z')+stud(0,-55)+pen(brass,'M7 -56 16 -59 12 -52');
         case 'club':return haft(40)+ink('#86422d','M-5 -19 -15 -63 -10 -73 9 -71 15 -65 6 -19Z')+
             fill('#d88043','M0 -70 9 -67 4 -25Z')+pen(steel,'M-12 -60 13 -59 M-8 -36 8 -38',4)+stud(-4,-60)+stud(6,-59);
+        // Closed travel binding, bottom edge at the palm. The ribbon and
+        // enamel seal belong to the volume, never to a second focus.
+        case 'bound':return ink('#321f35','M-14 -36H12L16 -32V0H-14Z')+
+            fill(bone,'M-10 -34H12L14 -31H-10Z')+
+            ink('#67334a','M-13 -31H14V0H-13Z')+
+            fill('#442136','M-13 -31H-8V0H-13Z')+
+            pen(gold,'M-10 -29H12V-2H-10Z M-13 -24H-8 M-13 -8H-8 M-6 -16L1 -26 9 -16 1 -6Z',1.25)+
+            fill('#7ef8ee','M-2 -16L1 -22 5 -16 1 -11Z')+dot(sun,1,-17,1.4)+
+            place(-7,-1,'<g data-joint="ribbon">'+fill('#da4143','M-2 0V12L0 9 2 12V0Z')+'</g>');
         case 'book':return ink('#3e2542','M-22 -35 0 -30 22 -35 22 -5 0 2 -22 -5Z')+
             fill('#fff2ce','M-20 -37Q-8 -37 0 -31Q8 -37 20 -37V-9Q9 -10 0 -4Q-9 -10 -20 -9Z')+
             pen('#88474b','M0 -4V-31M-17 -30L-4 -26 M-17 -25 -4 -21 M-17 -20 -8 -17 M-17 -15 -9 -13M5 -14 11 -27 17 -17 5 -19 14 -14')+
-            pen(gold,'M-21 -6 0 0 21 -6',2)+fill('#dd3c45','M-13 -10V8L-10 5 -7 8V-9Z')+
+            pen(gold,'M-21 -6 0 0 21 -6',2)+place(-10,-9,'<g data-joint="ribbon">'+fill('#dd3c45','M-3 -1V17L0 14 3 17V0Z')+'</g>')+
             place(0,-45,'<g data-joint="crystal">'+dot('#75fdea33',0,0,13)+pen('#94fff5','M0 -10 6 0 0 10 -6 0Z')+glint(0,0)+'</g>');
         case 'staff':case 'focus':return haft(56,type==='focus'?24:75)+
             ink(brass,'M-5 -44 -5 -53 -14 -68 -10 -79 -8 -66 1 -58 10 -68 9 -80 16 -68 5 -51 4 -44Z')+

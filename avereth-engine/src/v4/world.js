@@ -52,7 +52,7 @@ import {
     progressKey, sameKinds, kindOf, realmOf, encounterArea, sameSpecies, umlandOf, memberSpecies, youngInGroup, lodgingPlace, OWN_ROOM,
 } from './domain.js';
 import { takeOver, isArea, habitatOf, lifeStageOf, populationOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area; T5: the area of a halt
-import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, openRegistration, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
+import { DESK_ROLE, completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, openRegistration, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
 import { latchEvents, isHalt, goalState, windowEvents, watchWindows } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
 import { heldEvents, taggedThing, searchFailedNow } from './recovery.js';
@@ -67,7 +67,7 @@ import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from 
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
 import { ankaufGold, marketOf } from './counter.js';
 import { tradeOpenNow } from './settlement.js';
-import { staffCounter } from './shop_staff.js';
+import { staffCounter, staffGuildDesk, guildAttendant } from './shop_staff.js';
 import { wareKey, freeObjectId, itemTraits, itemProfile, priceAudit, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile, standardGearFields, priceOf, tableKey } from './items.js';
 import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
@@ -3353,8 +3353,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const beforeWait = state.clock.minute - booked;
     const opening = s.scene.at === startAt && s.clock.minute > beforeWait && tradeOpenNow(s) &&
         (!tradeOpenNow({clock:{minute:beforeWait}}) || Math.floor(beforeWait/1440)!==Math.floor(s.clock.minute/1440));
-    if (cPath && (opening || events.some(e=>e.t==='scene.moved' && e.d.at===s.scene.at) ||
-        auth.gos?.some(g=>g.booked && g.to===s.scene.at))) staffCounter(s,content,emit);
+    const reachedCounter = events.some(e=>e.t==='scene.moved' && e.d.at===s.scene.at) ||
+        auth.gos?.some(g=>g.booked && g.to===s.scene.at);
+    if (cPath && (opening || reachedCounter)) staffCounter(s,content,emit);
+    if (cPath && (reachedCounter || msg!=null || prose) && hallOf(s,s.scene.at) &&
+        !(answer.deltas||[]).some(d=>d?.type==='person' && DESK_ROLE.test(d.role||'') &&
+            (d.here===false || d.unseen || d.away))) staffGuildDesk(s,emit,reachedCounter);
     // Arrival resets visibility as always. Only now, after this room's complete population (including
     // the Living Dungeon fallback), can the existing opposed Stealth check resolve this one GO.
     const arrivedStealth = stealthGo && stealthAt === s.scene.at && s.scene.at !== startAt && s.scene.at !== transit && !s.encounter;
@@ -3842,11 +3846,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const unnamed = ownNamed(name);
             if (unnamed && !s.entities[unnamed].name) return unnamed;
             if (!cPath) { const id = idOf(name); return id && s.entities[id]?.kind === 'npc' ? id : null; }
-            // a different name is a second person
-            return null;
+            // A different name is a second person, except for an unnamed
+            // public attendant the engine supplied after a missing report.
+            return deskIdentity();
+        }
+        function deskIdentity() {
+            if (!p17 || distinct.ids.length || !DESK_ROLE.test(d.role||'') ||
+                steps.some(({d:x})=>x!==d && allowed.has(x) && x.type==='person' && DESK_ROLE.test(x.role||''))) return null;
+            return guildAttendant(s,d);
         }
         // no name of their own: the one established living person of the role at this place or home; several: none
-        if (d.role) return roleBound(d.role, d);
+        if (d.role) return deskIdentity() || roleBound(d.role, d);
         const id = typeof d.ref === 'string' ? idOf(d.ref) : null;
         return id && id !== 'pc' && s.entities[id]?.kind === 'npc' && !bornHere.has(id) ? id : null;
     }

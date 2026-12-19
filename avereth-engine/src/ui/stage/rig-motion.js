@@ -8,7 +8,7 @@ import { fist, spell } from './rig-cues.js';
 import { rogue } from './rig-rogue.js';
 import { gestureVariants } from './rig-martial.js';
 import { warrior } from './rig-warrior.js';
-import { braceSpear } from './rig-carry.js';
+import { braceSpear, holdBook } from './rig-carry.js';
 import { bowDraw } from './rig-bow.js';
 import { evade, boneSwipe, boneRecoil } from './rig-evade.js';
 import { other } from './rig-animals.js';
@@ -70,8 +70,8 @@ function twoLegs(type,action,weapon,recipe) {
             p.farArm-=39*drive;
             p.chestScale=1-.32*drive;
         }
-        if(weapon==='focus' && ['spark','bolt','stone','wave','flame','ward','focus','blink'].includes(action)){
-            // Open a page and trace the glyph with the free hand.
+        if(!recipe.book && weapon==='focus' && ['spark','bolt','stone','wave','flame','ward','focus','blink'].includes(action)){
+            // A short crystal focus tilts into the cast.
             p.hand-=drive*(action==='wave'?38:24);
             p.farArm-=drive*25;
             p.farElbow+=drive*15;
@@ -100,6 +100,7 @@ export function poses(type,action,weapon,recipe={}) {
     const family=anatomy(type);
     const samples=family==='human'||family==='biped'?twoLegs(type,action,weapon,recipe):
         family==='grotto'?other(type,action,recipe.loop):faunaMotion(type,action,recipe);
+    if(recipe.book)for(const p of samples)holdBook(p,recipe.book,action,recipe.loop);
     if(recipe.grade){
         const force=recipe.grade==='boss'?1.5:1;
         for(const p of samples){

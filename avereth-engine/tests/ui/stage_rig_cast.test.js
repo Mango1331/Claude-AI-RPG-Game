@@ -7,7 +7,7 @@ function take(f,action,recipe={}) {
     const svg=rig(f),traces={};
     const joints=[...svg.matchAll(/data-joint="(.*?)"/g)].map(m=>m[1]);
     assert.equal(new Set(joints).size,joints.length);
-    const el={matches:()=>true,dataset:{rig:rigType(f),weapon:f.weapon,grade:f.grade},querySelectorAll:()=>joints.map(joint=>({
+    const el={matches:()=>true,dataset:{rig:rigType(f),weapon:f.weapon,grade:f.grade,stowed:f.stowed,runebook:svg.match(/data-runebook="(\w+)"/)?.[1]},querySelectorAll:()=>joints.map(joint=>({
         dataset:{joint},animate:(frames,options)=>traces[joint]={frames,options}
     }))};
     assert.ok(playRig(el,action,1000,recipe).length);
@@ -124,4 +124,45 @@ test('All habitat, anchor and dungeon figures have three articulated silhouettes
         assert.equal(grades.size,3,species);
     }
     assert.ok(seen.size>50);
+});
+
+test('U39 · Waybinder carries one volume across the stage, road, combat and atelier', async()=>{
+    const {Game,loadProductContent}=await import('../helpers.js');
+    const {portrait}=await import('../../src/ui/stage/portraits.js');
+    const {propArt}=await import('../../src/ui/stage/cast-palette.js');
+    const {atelierModel}=await import('../../src/ui/stage/atelier/model.js');
+    const {battleArt}=await import('../../src/ui/stage/combat-art.js');
+    const {voyageCast}=await import('../../src/ui/stage/voyage.js');
+    const content=await loadProductContent(),g=new Game(content);
+    g.turn('Mage');g.turn('Waybinder: Flame Lance + Arcane Wave');
+    const api={state:g.state,content,chat:[]};
+    const pc=()=>portrait(g.state,[],{kind:'pc',id:'pc'},content);
+    const open=pc(),belt={...open,stowed:true},road=voyageCast(api).actor;
+    assert.equal(open.book,true);
+    for(const [f,mode] of [[belt,'belt'],[road,'carry'],[open,'open'],[atelierModel(api).avatar,'open']]){
+        const svg=rig(f);
+        assert.ok(svg.includes('data-runebook="'+mode+'"'));
+        assert.ok(!svg.includes(propArt('focus')));
+        assert.equal(svg.split(propArt(mode==='open'?'book':'bound')).length,2);
+        assert.equal(svg.match(/data-joint="crystal"/g)?.length||0,mode==='open'?1:0);
+        assert.equal(svg.match(/data-joint="ribbon"/g).length,1);
+    }
+    assert.equal(battleArt(open,{}).html,rig(open));
+    const moving=(t,key)=>assert.ok(new Set(t[key].frames.map(k=>k.transform)).size>1,key);
+    for(const action of ['idle','speak','listen','offer'])moving(take(belt,action),'binding');
+    for(const action of ['walk','run','sneak']){
+        const t=take(road,action,{loop:true});
+        for(const key of ['arm','elbow','farArm','ribbon'])moving(t,key);
+    }
+    const focus={...open,book:false};
+    for(const action of ['idle','bolt','wave','flame','ward','blink']){
+        const t=take(open,action);
+        for(const key of ['arm','farHand','ribbon'])moving(t,key);
+        assert.notDeepEqual(t.hand,take(focus,action).hand);
+        assert.deepEqual(t.hand,take(open,action).hand,'cache separates forms');
+    }
+    for(const weapon of ['starter_dagger_r2','starter_arcane_staff_r2',null]){
+        g.state.entities.pc.sheet.equipment.weapon=weapon;
+        assert.doesNotMatch(rig(pc()),/data-runebook|data-joint="ribbon"/);
+    }
 });

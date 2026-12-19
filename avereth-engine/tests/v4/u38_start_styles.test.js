@@ -121,7 +121,7 @@ test('U38-01: six styles run on the same code: validation, longest style name, k
     bad.rulesets[2].starter_styles.rogue[1].pool.push('rogue.razor_cut', 'no.such_skill');
     bad.rulesets[2].starter_styles.warrior[1].kit.push('starter_dagger_r2');
     assert.deepEqual(styleErrors({ ...six, start: bad }).sort(), [
-        'rogue/rogue.bow: rogue.razor_cut needs a melee weapon in hand (not a bow)',
+        'rogue/rogue.bow: rogue.razor_cut needs a dagger or a sword in hand',
         'rogue/rogue.bow: unknown Skill no.such_skill',
         'warrior/warrior.sword: two kit items for the weapon',
     ]);

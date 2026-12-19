@@ -4,10 +4,17 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
-import { actionPrefix, validateActionSelection } from '../../src/action_input.js';
+import { actionPrefix, registrationClerks, validateActionSelection } from '../../src/action_input.js';
 import { naturalText } from '../../src/action_text.js';
 import { PLATE_ID, SLIP_DONE, slipId } from '../../src/v4/guild.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
+
+import { campaign, say, GO, ALDERWATCH } from './patch8_lib.js';
+import { PERSON, whole } from './chain_lib.js';
+import { registration } from '../../src/ui/stage/guild.js';
+import { staffGuildDesk } from '../../src/v4/shop_staff.js';
+import { portrait } from '../../src/ui/stage/portraits.js';
+import { rig } from '../../src/ui/stage/rig.js';
 
 const content = await loadProductContent();
 const city = JSON.parse(gunzipSync(readFileSync(new URL('../ui/fixtures/scenarios.json.gz', import.meta.url)))).scenarios.s01_stadt.chat;
@@ -105,4 +112,94 @@ test('Stage Guild · PULSE opening, authored prose and classic actions stay narr
     }
     assert.equal((await run(prefix(13), accept, { text: 'Could you tell me more?' })).result.action, 'context');
     assert.equal((await run(prefix(13), accept, { guildRoutine: false })).result.action, 'context');
+});
+
+const hall='loc.glassmere.guild_hall';
+const arrival='The clerk looked up, finished her stamp, and set it down. “Morning. Registering, taking work, or turning something in?”';
+const report=[{type:'answer',step:'1',with:null,met:null},
+    {type:'place',ref:hall,name:'Guild hall',kind:'site',known:'here',alaric_here:true,function:'guild_hall'}]
+    .map(x=>JSON.stringify(x)).join('\n');
+const travel=g=>say(g,'I walk to the Glassmere Guild hall.',GO(hall,'I walk to the Glassmere Guild hall'));
+async function glassmere(){
+    const g=await campaign(content,{greeting:ALDERWATCH.replace('Alderwatch','Glassmere'),skills:'Waybinder: Flame Lance + Arcane Wave',seed:42});
+    g.start=50;
+    return g;
+}
+
+test('U39 · Glassmere, two place deltas, one visible clerk and one explicit payment',async()=>{
+    const g=await glassmere();
+    await travel(g);
+    assert.deepEqual(g.state().scene.present,['pc']);
+    assert.equal(registration({state:g.state(),content}),null);
+    const {record}=await g.reply(arrival,report);
+    assert.deepEqual(record.extraction.raw.expected,{1:{with:null,met:null}});
+    assert.deepEqual(record.extraction.raw.deltas.map(d=>[d.type,d.seq,d.place]),[['place.reported',2,hall],['guild.branch',2,hall]]);
+    assert.equal(record.events.at(-1).d.rejected,0);
+    const s=g.state(),[id]=registrationClerks(s,content);
+    assert.equal(s.scene.at,hall);
+    assert.equal(Object.keys(s.quests).length,5);
+    assert.ok(id);
+    assert.deepEqual(s.scene.present,['pc',id]);
+    assert.equal(s.entities.pc.sheet.gold,50);
+    assert.equal(s.guild.membership,null);
+    const npc=portrait(s,g.chat,{id,kind:'npc'},content);
+    assert.match(npc.role,/clerk/i);
+    assert.match(rig(npc),/data-joint="arm"/);
+    whole(g,'arrival');
+    let choice;
+    const action=registration({state:s,content,typed:sel=>{choice=sel;}},id);
+    assert.equal(action.disabled,false);
+    action.run();
+    assert.deepEqual(choice,{...register,clerk:id});
+    const {events,state}=await run(g.chat,choice);
+    assert.equal(state.entities.pc.sheet.gold,30);
+    assert.equal(events.filter(e=>e.t==='guild.registered').length,1);
+    assert.equal(events.filter(e=>e.t==='object.created'&&e.d.object.id===PLATE_ID).length,1);
+    assert.equal(registration({state,content}),null);
+    assert.equal(validateActionSelection({...choice,id:'again'},state,content).ok,false);
+});
+
+test('U39 · a folded synthetic .323 visit heals on free interaction and keeps the clerk across a name and a return',async()=>{
+    const g=await glassmere();
+    // Captured with the same scripted visit on cd2985d28. No personal chat.
+    g.chat=JSON.parse(gunzipSync(readFileSync(new URL('../ui/fixtures/glassmere-323.json.gz',import.meta.url))));
+    const old=structuredClone(g.chat);
+    assert.deepEqual(g.state().scene.present,['pc']);
+    await say(g,'I introduce myself at the counter.');
+    await g.reply('The clerk nods.');
+    const [id]=registrationClerks(g.state(),content);
+    assert.ok(id);
+    assert.deepEqual(g.chat.slice(0,old.length),old);
+    await say(g,'I greet the registrar.');
+    await g.reply('The registrar nods.',PERSON({ref:'registrar',role:'Guild registrar'}));
+    assert.deepEqual(registrationClerks(g.state(),content),[id]);
+    await say(g,'What is your name?');
+    await g.reply('The clerk introduces herself as Mara.',PERSON({ref:'clerk',role:'Guild clerk',name:'Mara'}));
+    assert.equal(g.state().entities[id].name,'Mara');
+    await say(g,'I leave to the road.',GO('loc.glassmere.verge','I leave to the road'));
+    await g.reply('You step outside.');
+    assert.deepEqual(g.state().scene.present,['pc']);
+    await travel(g);
+    await g.reply(arrival,report);
+    assert.deepEqual(registrationClerks(g.state(),content),[id]);
+    assert.deepEqual(Object.keys(g.state().entities),['pc',id]);
+    whole(g,'return');
+});
+
+test('U39 · supplied staff take precedence, no substitute for hidden, absent or unavailable people',async()=>{
+    const g=await glassmere();
+    await travel(g);
+    await g.reply(arrival,report+'\n'+PERSON({ref:'clerk',role:'Guild clerk',name:'Mara'}));
+    const s=g.state(),[id]=registrationClerks(s,content);
+    assert.equal(s.entities[id].name,'Mara');
+    assert.equal(Object.keys(s.entities).length,2);
+    for(const edit of [x=>x.scene.concealed=[id],x=>x.scene.awareness[id]='unaware',
+        x=>x.entities[id].status='dead',x=>x.pending_combat=['enemy'],x=>x.scene.at='loc.glassmere.verge',
+        x=>{x.scene.present=['pc'];x.entities[id].at=hall;x.entities[id].away={where:null,since:0};},
+        x=>{x.scene.present=['pc'];x.entities[id].at='loc.glassmere.verge';}]){
+        const state=structuredClone(s);
+        edit(state);
+        staffGuildDesk(state,()=>assert.fail('created or exposed staff'),true);
+        assert.equal(registration({state,content}),null);
+    }
 });

@@ -1,16 +1,35 @@
 // A confirmed visit can staff a public counter. The directory, journey
 // preview and intermediate steps never materialise people or stock.
 import {hash32} from '../util.js';
-import {setFactEvents} from '../knowledge.js';
+import {setFactEvents, truth, statusOf} from '../knowledge.js';
 import {tradeOf} from './counter.js';
 import {fixedAddress} from './geography.js';
 import {shopJobs, tradeOpenNow} from './settlement.js';
+import {hallOf, membership} from './domain.js';
+import {DESK_ROLE} from './guild.js';
+
+function postStaff(s, emit, id, occupation, why, trade) {
+    const at=s.scene.at;
+    if (!s.entities[id]) {
+        const source={kind:'engine',why};
+        const entity={id, kind:'npc', name:null, descriptors:[occupation], traits:'', ...(trade?{trade}:{}),
+            status:'alive', at, home:at, location:s.scene.location, template:'commoner', card:{},
+            created:{turn:s.turn,minute:s.clock.minute}, source};
+        emit({t:'entity.created',d:{entity}});
+        for (const e of setFactEvents(s,{s:id,p:'occupation',o:occupation,source})) emit(e);
+    }
+    emit({t:'scene.entered',d:{id,band:'SHORT'}});
+    emit({t:'scene.awareness',d:{id,level:'aware'}});
+}
+
+function quiet(s) {
+    return s.mode==='story' && !s.encounter && !s.scene.threats?.length && !s.pending_combat?.length && !s.scene.passage;
+}
 
 export function staffCounter(s, content, emit) {
     const at = s.scene.at;
     const jobs = shopJobs(fixedAddress(s,at)?.role);
-    if (!jobs || s.mode!=='story' || s.encounter || s.scene.threats?.length ||
-        s.pending_combat?.length || s.scene.passage || !tradeOpenNow(s)) return;
+    if (!jobs || !quiet(s) || !tradeOpenNow(s)) return;
     for (const [trade, occupation] of jobs) {
         // Respect established staff, including an absence or death. The
         // normal seller/visibility checks still govern every interaction.
@@ -22,15 +41,54 @@ export function staffCounter(s, content, emit) {
         if (known) {
             if (known.source?.why!=='shop' || known.status!=='alive' || known.at!==at ||
                 known.away || s.party?.members?.[id] || s.scene.present.includes(id)) continue;
-        } else {
-            const source={kind:'engine',why:'shop'};
-            const entity={id, kind:'npc', name:null, descriptors:[occupation], traits:'', trade,
-                status:'alive', at, home:at, location:s.scene.location, template:'commoner', card:{},
-                created:{turn:s.turn,minute:s.clock.minute}, source};
-            emit({t:'entity.created',d:{entity}});
-            for (const e of setFactEvents(s,{s:id,p:'occupation',o:occupation,source})) emit(e);
         }
-        emit({t:'scene.entered',d:{id,band:'SHORT'}});
-        emit({t:'scene.awareness',d:{id,level:'aware'}});
+        postStaff(s,emit,id,occupation,'shop',trade);
     }
+}
+
+const deskId=hall=>'npc.guild_desk_'+hash32(hall);
+function hallStaff(s,hall) {
+    return Object.values(s.entities).filter(e=>e.kind==='npc' &&
+        (e.home===hall || e.at===hall || s.scene.present.includes(e.id)) &&
+        (e.id===deskId(hall) || DESK_ROLE.test([truth(s,e.id,'occupation')[0]?.o,e.traits,...(e.descriptors||[])].join(' '))));
+}
+
+function onDuty(s,e) {
+    const role=truth(s,e.id,'occupation')[0];
+    return e.at===s.scene.at && e.home===s.scene.at && !e.away && !e.left && e.met!==false &&
+        statusOf(s,e.id)==='alive' && !s.party?.members?.[e.id] && !s.scene.concealed?.includes(e.id) &&
+        s.scene.awareness[e.id]!=='unaware' && role && (!role.visibility || role.visibility==='public') && DESK_ROLE.test(role.o);
+}
+
+// "Registrar" and "clerk" can refer to the same person. Only a sole public
+// attendant can bind, and only the anonymous routine may gain a new name.
+export function guildAttendant(s, line) {
+    if (!line.here || line.more || line.unseen || line.away || !DESK_ROLE.test(line.role||'') ||
+        hallOf(s,s.scene.at)!==s.scene.at) return null;
+    const staff=hallStaff(s,s.scene.at);
+    if (staff.length!==1 || !onDuty(s,staff[0])) return null;
+    const [e]=staff;
+    if (line.name && (e.name || e.source?.why!=='guild_desk')) return null;
+    return e.id;
+}
+
+// The Guild is an institution, independent of shop hours. Resolve its public
+// desk only after the report's people, absences and final location are known.
+// A saved visit with no clerk can recover on the next ordinary reply.
+export function staffGuildDesk(s, emit, arrival) {
+    const hall=s.scene.at;
+    if (!hall || hallOf(s,hall)!==hall || membership(s) || !quiet(s) ||
+        (!arrival && !s.places[hall].visited)) return;
+    const id=deskId(hall);
+    const staff=hallStaff(s,hall);
+    if (!staff.length) {
+        if (!s.entities[id]) postStaff(s,emit,id,'Guild clerk','guild_desk');
+        return;
+    }
+    // Never fill a hidden, ambiguous or explicitly vacant post with a second
+    // person. Only a fresh arrival can restore an on-site public employee.
+    if (!arrival || staff.length!==1) return;
+    const [e]=staff;
+    if (!onDuty(s,e) || s.scene.present.includes(e.id)) return;
+    postStaff(s,emit,e.id,'Guild clerk','guild_desk');
 }

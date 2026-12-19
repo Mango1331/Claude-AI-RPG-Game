@@ -284,7 +284,14 @@ export function itemEffectOf(content, thing) {
  */
 export function skillOf(content, id, state = null) {
     const defs = state?.skill_defs;
-    return (defs && Object.prototype.hasOwnProperty.call(defs, id) ? defs[id] : null) || content.skills.get(id) || null;
+    const own=defs && Object.prototype.hasOwnProperty.call(defs,id) ? defs[id] : null;
+    // A .323 save may already contain an evolution of a formerly unrestricted
+    // cut. Resolve the catalogue binding without changing the saved definition.
+    if (own?.base_skill && !own.weapon_families) {
+        const families=content.skills.get(own.base_skill)?.weapon_families;
+        if (families) return {...own,weapon_families:families};
+    }
+    return own || content.skills.get(id) || null;
 }
 
 /** Patch 9B-1: the Skills of a name, static and this campaign's dynamic ones (normalized name). */

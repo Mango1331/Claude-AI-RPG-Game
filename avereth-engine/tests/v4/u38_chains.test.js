@@ -23,6 +23,7 @@ import { deriveCharacter, weaponNeed } from '../../src/derived.js';
 
 import { finalizeGrowth, sourceNow, learningActivity } from '../../src/v4/growth.js';
 import { skillOf } from '../../src/content.js';
+import { previewCommand } from '../../src/v4/commands.js';
 import { itemProfile, gearOfferProfile } from '../../src/v4/items.js';
 
 const c = await loadProductContent();
@@ -398,4 +399,61 @@ test('All six mastered techniques earn their rank offer from play, including act
         const manual = { name: 'Manual', profile: itemProfile(c, { name: 'Manual', teaches: { source: 'manual', skill: id } }) };
         assert.match(sourceNow(w.s, c, manual).refuse, /already/, id);
     }
+});
+
+test('GPT-322-01 · Waybinder can learn and cut with a blade, never with the runebook',()=>{
+    const w=academy('Mage','Waybinder: Flame Lance + Arcane Wave');
+    const id='rogue.razor_cut',material=purchase(w,id);
+    const book='starter_runebook';
+    assert.equal(w.s.entities.pc.sheet.equipment.weapon,book);
+    assert.match(sourceNow(w.s,c,w.s.objects[material]).refuse,/dagger or a sword/);
+    assert.equal(validateActionSelection({id:'read',kind:'study',material,minutes:240},w.s,c).ok,false);
+    equipKit(w,'starter_dagger_r2');
+    assert.equal(studyToGrant(w,material),id);
+    const saved=structuredClone(w.s);
+    saved.entities.pc.sheet.equipment.weapon=book;
+    assert.deepEqual(booked(practice(saved,'train',id)),[]);
+    assert.match(nativeAction(saved,c,'#practice Razor Cut 1h',w.log.length).command.panels[0],/dagger or a sword/);
+    const test={s:saved,log:[]},target='mon.boar';
+    foe(test,target,{band:'ENGAGED'});
+    assert.ok(!availableActions(saved,c).actions.some(a=>a.skill===id));
+    const r=playerTurn(saved,c,'Cut',{intent:{kind:'attack',skill:id,target},c:true});
+    assert.match(r.state.last.outcome.illegal,/dagger or a sword/);
+    assert.equal(w.s.entities.pc.sheet.class,'mage');
+    executeLearned(w,id);
+    const old={id:'dyn.old_cut',base_skill:id,dynamic:true};
+    saved.skill_defs[old.id]=old;
+    assert.deepEqual(skillOf(c,old.id,saved).weapon_families,['precision','melee']);
+    assert.equal(old.weapon_families,undefined);
+});
+
+test('GPT-322-02 · Shot stone checks the current hands both at activation and at grant',()=>{
+    const w=start('Dagger: Evasive Step + Fan of Blades');
+    const id='obj.shot',name='Skill Stone of Shot';
+    const profile=itemProfile(c,{name,rank:'F',teaches:{source:'stone',fn:'shot',tags:['Precision']}});
+    put(w,{t:'object.created',d:{object:{id,name,kind:'item',qty:1,holder:{entity:'pc'},profile}}},
+        {t:'item.changed',d:{id:'pc',item:'starter_shortbow_r2',qty:1}});
+    const use={type:'use',seq:1,object:id,quote:'I wake the stone'};
+    const preview=previewCommand(w.s,c,use),reason=sourceNow(w.s,c,w.s.objects[id]).refuse;
+    assert.match(reason,/needs a bow in hand/);
+    assert.equal(preview.status,'refused');
+    assert.ok(preview.line.includes(reason));
+    const refused=playerTurnV4(w.s,c,use.quote,{commands:[use],c:true});
+    assert.equal(refused.state.last.outcome.booked?.activations,undefined);
+    assert.ok(!refused.events.some(e=>['object.consumed','skill.learned','growth.opened','time.advanced'].includes(e.t)));
+    assert.equal(refused.state.objects[id].holder.entity,'pc');
+    const equip={type:'equip',seq:1,object:'item.starter_shortbow_r2',quote:'I equip the bow'};
+    const t=take(w,playerTurnV4(w.s,c,equip.quote+' and '+use.quote,{commands:[equip,{...use,seq:2}],c:true}));
+    const requests=t.state.last.outcome.booked.activations;
+    assert.equal(requests.length,1);
+    const switched=structuredClone(w.s);
+    switched.entities.pc.sheet.equipment.weapon='starter_dagger_r2';
+    assert.deepEqual(finalizeGrowth(switched,c,{},requests).events,[]);
+    const done=finalizeGrowth(w.s,c,{},requests);
+    assert.equal(done.learned.length,1);
+    assert.equal(done.events.filter(e=>e.t==='object.consumed'&&e.d.id===id).length,1);
+    assert.equal(done.events.filter(e=>e.t==='skill.learned').length,1);
+    put(w,...done.events);
+    assert.deepEqual(finalizeGrowth(w.s,c,{},requests).events,[]);
+    same(fold(w.log),w.s);
 });

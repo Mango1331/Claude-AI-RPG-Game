@@ -193,14 +193,15 @@ function sleeveAndHand(j,far,c,[skin,light,shade]) {
 function arm(j,type,c,plate,far,weapon,trim,shield,book) {
     const mage=type==='mage';
     const prop=(weapon==='bow')!==far?'':weapon==='staff'?staff:weapon==='sword'?blade(-88,steel[2]):
-        weapon==='knife'?blade(-51,steel[2]):propArt(book?'book':weapon);
+        weapon==='knife'?blade(-51,steel[2]):book==='open'?group(propArt('book'),'transform="scale(.84)"'):
+        propArt(book==='carry'?'bound':weapon);
     const fill=plate?plate[2]:mage?'#dd9267':hide;
     const draw=weapon==='bow'&&!far;
     const palm=draw?ink(fill,'M-7 -4 -2 -7 8 -7 8 -4 2 -2 5 4 2 7 -6 6Z')+
         group(ink(fill,'M-2 -3 8 -4 11 -1 8 1 11 3 6 6 -1 5Z')+
             pen(line,1.4,'M1 0 8 1M1 3 7 4')+pen(shine,1.2,'M2 -2 7 -2'),'data-joint="fingers"'):
         palmArt(fill,!prop&&(mage||!weapon));
-    const hand=j(far?'farHand':'hand',0,28,propLayer(prop,weapon)+(draw?group(arrowShaft,'data-joint="fetch" opacity="0"'):'')+palm+(shield==='hand'?buckler(trim,c,false):''));
+    const hand=j(far?'farHand':'hand',0,28,propLayer(prop,book?'book':weapon)+(draw?group(arrowShaft,'data-joint="fetch" opacity="0"'):'')+palm+(shield==='hand'?buckler(trim,c,false):''));
     const lower=j(far?'farElbow':'elbow',0,28,
         ink(leather,'M-7 0Q0 -13 7 0L4 27H-5Z')+group(cuff(trim||plate||iron,27),'transform="scale(.82 1)"')+hand);
     const upper=ink(c[0],'M-9 -3 8 0Q11 10 7 22L5 30 -7 27 -9 13Z')+
@@ -244,7 +245,11 @@ function person(type,j,weapon,look) {
     const form=look?.armorForm;
     const plate=(look?form==='heavy':warrior)?look?.armor||steel:null;
     const back=look?.shield==='back'?buckler(look.armor,c,true):'';
-    const stowed=look?.stowed && weapon?group(propArt(weapon),'transform="translate(-17 -16) rotate(-27) scale(.84)"'):'';
+    const book=look?.book;
+    const satchel=book==='belt'?place(-23,-4,
+        pen(leather,5,'M-4 -5L-2 6 H8L10 -5')+
+        j('binding',0,0,group(propArt('bound'),'transform="rotate(12) translate(0 32) scale(.86)"'))):'';
+    const stowed=look?.stowed && weapon && !book?group(propArt(weapon),'transform="translate(-17 -16) rotate(-27) scale(.84)"'):'';
     if(look?.stowed)weapon='';
     const visage=resident?.helm?helm(j):look?heroHead(type,j,look):mage?mageHead(j):warrior?helm(j):hood(c);
     // Keep the pivot in the neck. The head is about one sixth of the
@@ -268,7 +273,7 @@ function person(type,j,weapon,look) {
                 ink(c[0],'M-16 -9 15 -9 28 48 9 51 3 32 -1 53 -30 47Z')+
                 path(c[1],'M-13 0 13 0 21 42 11 44 2 23 -4 47 -22 43Z')+
                 pen(c[3],2,'M-28 43 -3 48 3 23 11 46 25 43'):tunic(type,c,plate,form))+
-            chest(c,form==='medium'?look.armor:plate)+(form==='light'?harness(look.armor):'')+sash+(resident?residentCoat(look):belt)+j('head',4,-52,head)+neck+sleeves(false));
+            chest(c,form==='medium'?look.armor:plate)+(form==='light'?harness(look.armor):'')+sash+(resident?residentCoat(look):belt)+j('head',4,-52,head)+neck+satchel+sleeves(false));
 }
 const fur='#778398',pelt='#acb5c3',snow='#ebe7d7',shadow='#46516a';
 function paw(j,front,far) {
@@ -326,5 +331,5 @@ export function drawActor(type,p,weapon,creature,look,f={}) {
     const coat=look?.resident;
     const width=coat?.cut==='broad'?1.16:coat?.cut==='fitted' ? .91:1;
     const image=coat?group(art,`data-resident="true" transform="translate(80 196) scale(${width} .965) translate(-80 -196)"`):art;
-    return `<svg class="avs-rig" data-rig="${type}" data-weapon="${weapon}"${grade}${look?` data-armor="${look.armorForm}"`:''}${look?.stowed?' data-stowed="true"':''} aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 160 200" style="overflow:visible;pointer-events:none" stroke-linecap="round" stroke-linejoin="round">${image}</svg>`;
+    return `<svg class="avs-rig" data-rig="${type}" data-weapon="${weapon}"${look?.book?` data-runebook="${look.book}"`:''}${grade}${look?` data-armor="${look.armorForm}"`:''}${look?.stowed?' data-stowed="true"':''} aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 160 200" style="overflow:visible;pointer-events:none" stroke-linecap="round" stroke-linejoin="round">${image}</svg>`;
 }

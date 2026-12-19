@@ -48,7 +48,7 @@ export function voyageCast(api){
     const role=api.state?.entities?.pc?.sheet?.class;
     const actor=portrait(api.state,api.chat,{...api.hero,id:'pc',kind:'pc',role:role || api.hero?.role},api.content);
     const company=companions(api);
-    return {actor:{...actor,look:api.look},company};
+    return {actor:{...actor,look:api.look,...(actor.book?{carryBook:true,stowed:false}:{})},company};
 }
 
 export function playTrail(host,api){

@@ -34,11 +34,11 @@ export function rig(f) {
     if(paint){
         const initial={warrior:'heavy',rogue:'light',mage:'robe'}[type];
         paint.armorForm=['heavy','medium','light','robe','cloth'].includes(f.armor)?f.armor:initial;
-        paint.book=weapon==='focus'&&f.book===true;
+        if(weapon==='focus'&&f.book===true)paint.book=f.stowed?'belt':f.carryBook?'carry':'open';
         paint.stowed=f.stowed===true;
         if(f.shield===true)paint.shield=paint.stowed || ['bow','spear','staff','focus'].includes(weapon)?'back':'hand';
     }
-    return drawActor(type,poses(type,'rest',paint?.stowed?'':weapon)[0],weapon,anatomy(type)!=='human',paint,f);
+    return drawActor(type,poses(type,'rest',paint?.stowed?'':weapon,{book:paint?.book})[0],weapon,anatomy(type)!=='human',paint,f);
 }
 
 const round=v=>Math.round(v*100)/100;
@@ -246,7 +246,7 @@ export function rigStart(animations=[]) {
 // same skeleton, so compile a missing track lazily. Bound the working set.
 const clips=new Map();
 function clipFor(type,action,weapon,recipe,loop) {
-    const key=JSON.stringify([type,action,weapon,recipe.grade,!!recipe.ready,!!recipe.loop,recipe.variant,recipe.peak]);
+    const key=JSON.stringify([type,action,weapon,recipe.book,recipe.grade,!!recipe.ready,!!recipe.loop,recipe.variant,recipe.peak]);
     let clip=clips.get(key);
     if(clip)clips.delete(key);
     else {
@@ -291,6 +291,7 @@ export function playRig(el,action,duration=1000,recipe={},start) {
     if(action==='rest')return [];
     const type=svg.dataset.rig,weapon=svg.dataset.stowed?'':equipment(type,svg.dataset.weapon);
     const loop=action==='idle'||!!recipe.loop&&['walk','run','sneak'].includes(action);
+    if(svg.dataset.runebook)recipe={...recipe,book:svg.dataset.runebook};
     if(svg.dataset.grade)recipe={...recipe,grade:svg.dataset.grade};
     const clip=clipFor(type,action,weapon,recipe,loop);
     const options={duration,iterations:loop?Infinity:1,fill:action==='death'?'forwards':'none'};

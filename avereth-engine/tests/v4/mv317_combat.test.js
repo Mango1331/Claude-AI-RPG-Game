@@ -50,8 +50,8 @@ test('MV-09 (E1): a shot needs a bow and its arrow, a melee technique no bow; th
     assert.equal(strike(arm(s, 'starter_shortbow'), 'mon.far', 'ranger.aimed_shot'), 'legal');
     assert.match(strike(arm(s, 'starter_dagger'), 'mon.far', 'ranger.aimed_shot'), /Aimed Shot needs a bow in hand/, 'until .317: shot with a dagger');
     assert.match(strike(arm(s, 'starter_shortbow', 0), 'mon.far', 'ranger.aimed_shot'), /0 arrow/);
-    assert.match(strike(arm(s, 'starter_shortbow'), 'mon.near', 'warrior.heavy_slash'), /Heavy Slash needs a melee weapon in hand \(not a bow\)/, 'until .317: a slash with a bow');
-    assert.equal(strike(arm(s, 'starter_dagger'), 'mon.near', 'warrior.heavy_slash'), 'legal', 'no class lock: any melee weapon');
+    assert.match(strike(arm(s, 'starter_shortbow'), 'mon.near', 'warrior.heavy_slash'), /Heavy Slash needs a dagger, a sword or an axe or a mace in hand/, 'until .317: a slash with a bow');
+    assert.equal(strike(arm(s, 'starter_dagger'), 'mon.near', 'warrior.heavy_slash'), 'legal', 'no class lock: a dagger can slash');
     assert.equal(strike(arm(s, 'starter_arcane_staff_r2'), 'mon.near', 'warrior.basic_attack'), 'legal', 'a focus is no bow (REST-03A)');
     // the HUD offers what may be used now, the bow's own shot in place of the slash, and the other way round
     const offered = (w) => availableActions(arm(s, w), c).actions.filter((a) => a.kind === 'attack').map((a) => a.skill);
@@ -60,7 +60,7 @@ test('MV-09 (E1): a shot needs a bow and its arrow, a melee technique no bow; th
     // one predicate for every reader (PC, NPC, counter, atelier)
     const aimed = c.skills.get('ranger.aimed_shot'), slash = c.skills.get('warrior.heavy_slash');
     assert.deepEqual([weaponNeed(aimed, 'bow'), weaponNeed(aimed, 'melee'), weaponNeed(slash, 'bow'), weaponNeed(slash, 'precision')],
-        [null, 'a bow in hand', 'a melee weapon in hand (not a bow)', null]);
+        [null, 'a bow in hand', 'a dagger, a sword or an axe or a mace in hand', null]);
 });
 
 test('CP316-01: the sprint after a fleeing foe books the armor STA once, refuses without it; the step after it costs nothing', () => {

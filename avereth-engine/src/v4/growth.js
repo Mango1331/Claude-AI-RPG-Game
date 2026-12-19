@@ -395,6 +395,8 @@ export function stoneActivation(s, content, o) {
     const t = sourceTarget(content, p);
     if (t.refuse) return t;
     if (knownTechnique(s, t.target, content)) return { refuse: `he knows this technique (${techniqueText(t.target)}) already` };
+    const need = lessonGearNeed(s,content,t.target);
+    if (need) return { refuse: need };
     return { target: t.target, profile: p };
 }
 

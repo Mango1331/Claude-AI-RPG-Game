@@ -84,3 +84,39 @@ export function braceSpear(p) {
     p.farHand=116;
     p.brace=1;
 }
+
+// A belt loop leaves both hands free. On the road the near arm cradles
+// the closed volume. In combat its palm supports the spine while the far
+// hand traces the rune. All targets follow the same clock as the torso.
+export function holdBook(p,mode,action,loop) {
+    const gait=['walk','run','sneak'].includes(action);
+    const t=p.at, beat=action==='run'&&!loop?2*t:t;
+    const weight=gait?(action==='run'?1.5:1):.28;
+    const sway=weight*stride(beat),lag=weight*(stride(beat-.12)-stride(-.12));
+    p.ribbon=13*lag-7*sway;
+    if(mode==='belt'){
+        p.binding=6*sway+2*lag-.35*p.chest;
+        return;
+    }
+    if(action==='death'&&t>0)return;
+    const {x,y}=p;
+    p.brace=0;
+    if(mode==='carry'){
+        // Keep the spine tucked against the ribs as the opposite arm swings.
+        reach(p,false,x+17+2*sway,y-4-1.6*lag,-12+2*lag);
+        if(!gait)reach(p,true,x+44,y-5+2*sway,-18);
+        return;
+    }
+    const casting=['spark','bolt','cast','stone','wave','flame','ward','focus','blink'].includes(action);
+    const draw=casting?Math.sin(Math.PI*t)**2:0;
+    const ward=action==='ward'||action==='focus';
+    const tilt=9+2*lag+draw*(ward?-5:10);
+    const lift=draw*(ward?14:9);
+    const hx=x+32+draw*(ward?0:8)+sway,hy=y-6-lift-lag;
+    reach(p,false,hx,hy,tilt);
+    // Brush the edge of the page, then lift the fingertips clear of the seal.
+    const trace=casting?Math.sin(Math.PI*2*t):0;
+    reach(p,true,hx+25+5*draw-7*trace,hy-13-28*draw-7*trace,-35-42*draw);
+    p.head+=6+4*trace-8*draw;
+    p.ribbon+=16*trace;
+}

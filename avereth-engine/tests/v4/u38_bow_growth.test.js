@@ -55,8 +55,13 @@ test('U38-08: a technique keeps to its weapon by data and mechanics, never by th
     assert.equal(weaponNeed(K('rogue.fan_of_blades'), 'precision'), null);
     assert.equal(weaponNeed(K('rogue.fan_of_blades'), 'melee'), null);
     // melee blows whose type text never said "Melee" (Quick Slash, Charge, Cleave): a bow is no melee weapon
-    for (const id of ['warrior.quick_slash', 'warrior.charge', 'warrior.cleave', 'rogue.razor_cut'])
-        assert.equal(weaponNeed(K(id), 'bow'), 'a melee weapon in hand (not a bow)', id);
+    assert.equal(weaponNeed(K('warrior.charge'), 'bow'), 'a melee weapon in hand (not a bow)');
+    assert.equal(weaponNeed(K('warrior.charge'), 'focus'), null);
+    for (const id of ['warrior.quick_slash','warrior.heavy_slash','warrior.cleave','rogue.razor_cut',
+        'rogue.piercing_thrust','rogue.guarded_cut','rogue.long_lunge','duelist.precision_thrust','duelist.guarded_thrust','duelist.lunge']) {
+        for(const family of ['bow','focus','unarmed'])assert.match(weaponNeed(K(id),family),/dagger.*sword/,id);
+        for(const family of ['precision','melee'])assert.equal(weaponNeed(K(id),family),null,id);
+    }
     assert.equal(weaponNeed(K('rogue.twin_fang'), 'bow'), 'a dagger in hand');
     // shots need a bow; magic, steps and buffs stay free; a class never forbids a weapon
     assert.equal(weaponNeed(K('ranger.aimed_shot'), 'precision'), 'a bow in hand');

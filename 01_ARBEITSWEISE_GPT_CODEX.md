@@ -13,7 +13,7 @@
 - Natürliches Spiel, Spielerhoheit, NPC-Autonomie, Kontinuität, korrekter Save/Revision und wenige unnötige Aufrufe/Züge haben Vorrang. Kein Patch für jeden seltenen fortsetzbaren Erzählfehler. Vor Beta keine buildübergreifende Save-Migration.
 - Keine eigenmächtige Produktimplementierung, Kanonänderung, Branchoperation, Providerkosten oder persönliche ST-Änderung. Vor jedem Schreibzugriff HEAD prüfen und fremde Änderungen bewahren. Keine konkurrierenden Produktwrites.
 - **[Pre-Beta](#spielstände-vor-der-beta--verbindlich-seit-30112026)** bis zur ausdrücklichen Beta-Entscheidung. Desktop, keine Mobil- oder Altstandspflicht. Laufende Kampagnen innerhalb der Version schützen. [Testauswahl](#abnahmestrategie) ohne doppelte Läufe beachten.
-- **Bei konkretem Auftrag** die einschlägigen Abschnitte nachlesen: [Usertests](#persönliche-usertests--verbindlicher-ablauf), [Modelle](#modelle-und-prüfaufwand-arbeitsstandard-nach-276), [Abnahme](#abnahmestrategie), [Register](#ideen-und-entscheidungsregister). Bei Claude-Aufträgen Modell, Denktiefe, Ultracode, Schnellmodus und ggf. Sitzung separat nennen. Originalarchive/Reviews nicht doppelt zählen.
+- **Bei konkretem Auftrag** die einschlägigen Abschnitte nachlesen: [Usertests](#persönliche-usertests--verbindlicher-ablauf), [Modelle](#modelle-und-prüfaufwand-arbeitsstandard-nach-276), [Abnahme](#abnahmestrategie), [Anschlusscheck](#anschlusscheck) bei Mechanikänderungen, [Register](#ideen-und-entscheidungsregister). Bei Claude-Aufträgen Modell, Denktiefe, Ultracode, Schnellmodus und ggf. Sitzung separat nennen. Originalarchive/Reviews nicht doppelt zählen.
 - Kanon 02, Registerquelle `ideenregister/register.json`, Etappenindex 06, Forschungs-/Runindex und Roadmap 07 sind **Nachschlagewerke**, keine Pflichtlektüre beim Einstieg. Nur betroffene Abschnitte/Einträge öffnen; bei großen Dateien gezielt Zeilenbereiche/Suche statt Vollabruf. Erzeugte Registeransichten nicht zusätzlich vollständig lesen. Historische Etappen nicht erneut planen.
 - Übergabe standardmäßig in wenigen Absätzen oder maximal etwa 10 Stichpunkten: aktuelle Basis und aktive Arbeit, jüngste Entscheidungen, offene Freigaben und Unbekannte. Keine Wiederholung von 01/03, kein allgemeines Audit. Bei bereits beigefügtem Folgeauftrag nach nötiger Kurzübernahme direkt daran arbeiten.
 
@@ -85,6 +85,34 @@ Ein Upload der Usertest-Dateien ist bereits der Auftrag zur Archivierung und una
 3. **SillyTavern-Tests niemals auf persönliche Daten richten.** `tools/st_live/run_c.mjs` löscht Testchats im verbundenen Profil. Ausschließlich markierte Sandbox: `cd avereth-engine`, `npm run smoke:st:check`, `npm run smoke:st:isolated` (Standardkampagne `campaign_current`) oder gezielt `node tools/st_live/isolated.mjs --mode <Modus>`. Fehlt ein benötigter Browser/Provider, als **nicht ausgeführt**, nicht als PASS berichten.
 4. Natürliche Modellläufe sind andere Evidenz als Mock-/Replaytests. Echte Anfragen, Reasoning, Kosten, Revisionsfälle und Abbrüche getrennt dokumentieren. Laufende Tests auf **festem Checkout** beenden, nicht still im Prozess den Branch wechseln.
 5. GPT-Gegenreview vor allgemeiner Übernahme. Nur neue belegte Ursachen weiterverfolgen – keine endlose Patch-/Review-Schleife.
+
+<a name="anschlusscheck"></a>
+
+## Mechanik-Anschlusscheck – verbindlich seit 19.12.2026 (U38)
+
+Gilt für GPT-Aufträge, Claude und Codex bei jeder neuen oder geänderten Mechanik, auch bei künftigen Erweiterungen. Er ist kein Voll-Audit je Miniänderung.
+
+1. **Vorab benennen:** Welche bestehenden Gegenstellen berührt die Mechanik tatsächlich?
+   - Start, Erlernen und Growth
+   - Aktionen und Kampf
+   - Inventar, Ausrüstung, Handel und Loot
+   - UI, HUD und Feedback
+   - Save und Replay
+   - gegebenenfalls Zeit und PULSE
+
+   Nur fachlich betroffene Systeme prüfen; nicht betroffene in einem Satz ausschließen.
+2. **Gemeinsamer Handler statt Doppelpfad:** Jeder echte Anschluss nutzt den vorhandenen gemeinsamen Handler oder die gemeinsame Regel. Beispiele:
+   - Slotliste `OUTFIT_SLOTS`
+   - Freigaberegel `tacticalHere` für Engine und HUD
+   - Waffenbedingung `weaponNeed`
+   - `pulseClaimPause` für Rast und Selbstpraxis
+
+   Eine notwendige kleine Kopplung wird begründet. Eine zweite Parallelregel für UI und Engine ist ein Befund.
+3. **Mindestens eine Gegenprobe über Systemgrenzen** als echter Ablauf mit Fold/Reload am Ende, nicht als Summe von Einzeltests. Beispiel: Kauf → Ausrüsten → Kampf → Loot/Einsammeln → Wachstum. Referenz: `avereth-engine/tests/v4/u38_chains.test.js` mit zwei Ketten.
+   - **Kette 1:** Bogenstart → Stadtlos beim Pfeilmacher → besserer Köcher über den Outfitplan → Füllen → Kampf mit geweckter zweiter Bestie → Einsammeln → PP und Stil.
+   - **Kette 2:** Dolchstart → Bogen aufnehmen → Waffenbindung → Selbstpraxis mit PULSE → zurück zum Dolch → Refold.
+4. **Offene Anschlussentscheidungen** vor Abschluss im Bericht transparent nennen, statt sie still zu überspielen. Beispiel: Offhand-/Schildkontext bei Waffenbedingungen.
+5. Keine zusätzliche große Testsuite je Mini-Patch; der Testumfang folgt der [Abnahmestrategie](#abnahmestrategie).
 
 <a name="abnahmestrategie"></a>
 

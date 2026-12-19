@@ -20,11 +20,14 @@ function mix(n){
     }
     return r;
 }
+const repeat=process.argv.includes('--duels');
 const browser=await testBrowser(),results={browser:browser.version(),data:{}};
 const errors=[];
 const round=x=>Math.round(x*100)/100;
 try{
-    for(const [key,root] of [['baseline',base],['candidate',product]]){
+    const runs=[['baseline',base],['candidate',product]];
+    if(repeat)runs.reverse();
+    for(const [key,root] of runs){
         const {lab}=await import(pathToFileURL(join(root,'tools/living_stage/lab.mjs')));
         const server=await lab(),p=await browser.newPage({viewport:{width:1280,height:800}});
         p.on('pageerror',e=>errors.push(e.stack||e.message));
@@ -88,7 +91,7 @@ try{
                     draw(0);return {draw,stop:scene.remove};
                 };
             });
-            const scenes={duel:wolf,trio:mix(2),group:mix(5),crowd:mix(10)};
+            const scenes=repeat?{first:wolf,second:wolf,third:wolf}:{duel:wolf,trio:mix(2),group:mix(5),crowd:mix(10)};
             for(const [id,result] of Object.entries(scenes)){
                 await p.evaluate(async result=>{
                     const a=startScene(result);await framesFor(450);a.stop();
@@ -112,6 +115,7 @@ try{
                 data[id]=Object.fromEntries(Object.entries(stats).map(([k,v])=>[k,round(v)]));
                 console.log(key,id,stats.fps,stats.over34);
             }
+            if(repeat)continue;
             data.switches=[];
             for(const n of [0,20,60,120]){
                 const last=data.switches.at(-1)?.n||0;
@@ -128,5 +132,5 @@ try{
         }finally{await p.close();server.close();}
     }
     assert.deepEqual(errors,[]);
-    write(join(dir,'Messung.json'),JSON.stringify(results,null,2)+'\n');
+    write(join(dir,repeat?'Duelle.json':'Messung.json'),JSON.stringify(results,null,2)+'\n');
 }finally{await browser.close();}

@@ -178,6 +178,9 @@
       "slot": "weapon",
       "family": "precision"
     },
+    "starter_arming_sword": {"id": "starter_arming_sword", "name": "Starter Arming Sword", "rank": "F", "slot": "weapon", "family": "melee", "atk": 8, "source_line": "Starter Arming Sword [F] · ATK 8"},
+    "starter_ring_mail": {"id": "starter_ring_mail", "name": "Starter Ring Mail", "rank": "F", "slot": "armor", "family": "medium_armor", "def": 4, "mdef": 2, "source_line": "Starter Ring Mail [F] · DEF 4 · MDEF 2"},
+    "starter_runebook": {"id": "starter_runebook", "name": "Starter Runebook", "rank": "F", "slot": "weapon", "family": "focus", "matk": 10, "source_line": "Starter Runebook [F] · MATK 10 · arcane focus"},
     "starter_longsword_r2": {
       "id": "starter_longsword_r2",
       "name": "Starter Longsword",
@@ -561,7 +564,8 @@
           "orb",
           "rod",
           "sceptre",
-          "scepter"
+          "scepter",
+          "runebook"
         ],
         "values": {
           "matk": "arcane_focus_matk"

@@ -19,6 +19,10 @@ import { atelierModel } from '../../src/ui/stage/atelier/model.js';
 import { rewardModel } from '../../src/ui/stage/rewards-model.js';
 import { weaponNeed } from '../../src/derived.js';
 
+import { finalizeGrowth, sourceNow, learningActivity } from '../../src/v4/growth.js';
+import { skillOf } from '../../src/content.js';
+import { itemProfile } from '../../src/v4/items.js';
+
 const c = await loadProductContent();
 const SHOP = 'npc.counter';
 
@@ -180,4 +184,132 @@ test('Aimed Shot practice beside an alert boar is unsafe via planner and panel',
     foe(w, 'mon.boar');
     assert.deepEqual(nativeAction(w.s,c,'#practice Aimed Shot 1h',w.log.length).events, []);
     for (const kind of ['train','study']) assert.deepEqual(booked(practice(w.s,kind,'ranger.aimed_shot')), []);
+});
+
+function academy(cls, pick) {
+    const g = new Game(c,{seed:5});
+    g.turn(cls); g.turn(pick);
+    const w={log:g.log,s:g.state};
+    put(w,{t:'coin.changed',d:{id:'pc',value:1050,delta:1000,why:'test budget'}});
+    shop(w,'arcanist');
+    return w;
+}
+
+function purchase(w,id) {
+    const gold = w.s.entities.pc.sheet.gold;
+    const [line]=buy(w,[[l=>l.profile?.source==='manual' && (l.profile.skill || l.profile.fn)===id,1]]);
+    assert.equal(w.s.entities.pc.sheet.gold,gold-line.price_gold);
+    const obj=Object.values(w.s.objects).find(o=>o.name===line.what && o.holder?.entity==='pc');
+    assert.ok(obj,id);
+    return obj.id;
+}
+
+test('Academy catalog and shot primer have distinct real quotes and source identities', () => {
+    const w=academy('Rogue','Evasive Step + Fan of Blades');
+    const manuals=counterOffers(w.s,c,SHOP).flatMap(o=>o.lines).filter(l=>l.profile?.source==='manual');
+    assert.ok(manuals.some(l=>l.profile.fn==='shot'), JSON.stringify(manuals.map(l=>l.what)));
+    assert.equal(new Set(manuals.map(l=>l.key)).size,manuals.length);
+    assert.deepEqual(manuals.map(l=>l.profile.skill).filter(Boolean).sort(),[...c.rules.growth.sources.manual_skills].sort());
+    assert.ok(!itemProfile(c,{name:'Manual of Bell Catch',kind:'document'})?.skill);
+    assert.ok(!itemProfile(c,{name:'Manual',kind:'document',teaches:{source:'manual',skill:'warrior.basic_attack'}})?.skill);
+});
+
+function equipKit(w,item) {
+    put(w,{t:'item.changed',d:{id:'pc',item,qty:1,why:'test gear'}});
+    take(w,nativeAction(w.s,c,'#equip '+c.items.get(item).name,w.log.length));
+    assert.equal(w.s.entities.pc.sheet.equipment[c.items.get(item).slot],item);
+}
+
+function studyToGrant(w, material) {
+    for(let day=0;day<9;day++) {
+        if(day) put(w,{t:'time.advanced',d:{minutes:1200,why:'next day'}});
+        const v=validateActionSelection({id:'book',kind:'study',material,minutes:240},w.s,c);
+        assert.ok(v.ok,v.reason);
+        const t=take(w,playerTurnV4(w.s,c,'Study the book',{commands:v.mapped.commands,c:true}));
+        assert.ok(t.events.some(e=>e.t==='growth.session'));
+        const goal=Object.values(w.s.growth.goals)[0];
+        if(goal.status!=='ready') continue;
+        const lost=structuredClone(w.s);
+        delete lost.objects[material];
+        assert.deepEqual(finalizeGrowth(lost,c).events,[]);
+        const switched=structuredClone(w.s);
+        switched.objects[material].profile=itemProfile(c,{name:'Manual',teaches:{source:'manual',fn:'ward'}});
+        assert.deepEqual(finalizeGrowth(switched,c).events,[]);
+        const done=finalizeGrowth(w.s,c);
+        assert.equal(done.learned.length,1,JSON.stringify(done.failed));
+        put(w,...done.events);
+        assert.deepEqual(finalizeGrowth(w.s,c).events,[]);
+        assert.ok(sourceNow(w.s,c,w.s.objects[material]).refuse);
+        same(fold(w.log),w.s);
+        w.s=fold(JSON.parse(JSON.stringify(w.log)));
+        return done.learned[0].skill;
+    }
+    assert.fail('no completed lesson');
+}
+
+function executeLearned(w,id) {
+    const k=skillOf(c,id,w.s), target='mon.boar';
+    foe(w,target,{band:'ENGAGED'});
+    take(w,playerTurn(w.s,c,'Engage',{intent:{kind:'engage',targets:[target]},c:true}));
+    const step={id:'play',skill:id,...(k.attack?{kind:'attack',target}:{kind:'skill'})};
+    const v=validateActionSelection(step,w.s,c);
+    assert.ok(v.ok,id+' '+v.reason);
+    const r=take(w,playerTurn(w.s,c,'HUD',{intent:v.mapped.intent,c:true}));
+    const record=r.outcome.records.find(x=>x.skill===id);
+    assert.equal(record.cost.amount,k.cost.amount);
+    if(k.ammo) assert.equal(record.ammo.used,k.ammo.qty);
+    same(fold(w.log),w.s);
+    return record;
+}
+
+for(const [id,gear] of [
+    ['rogue.blind_angle','starter_dagger_r2'],['rogue.reedline_shot','starter_shortbow_r2'],
+    ['warrior.bell_catch','starter_shield'],['warrior.wake_cut','starter_longsword_r2'],
+    ['mage.folded_road','starter_runebook'],['mage.forked_ember','starter_arcane_staff_r2'],
+    ['shot','starter_shortbow_r2'],['ranger.aimed_shot','starter_shortbow_r2'],
+    ['ranger.quick_shot','starter_shortbow_r2'],['ranger.focus_aim','starter_shortbow_r2']
+]) test('Academy → purchase → lessons → refold → use '+id, () => {
+    const w=id.startsWith('rogue.') ? academy('Mage','Blink + Arcane Ward') : academy('Rogue','Evasive Step + Fan of Blades');
+    const material=purchase(w,id);
+    const before=w.s.entities.pc.sheet.class;
+    if(id!=='ranger.focus_aim') assert.ok(sourceNow(w.s,c,w.s.objects[material]).refuse);
+    equipKit(w,gear);
+    if(gear==='starter_shortbow_r2') put(w,{t:'item.changed',d:{id:'pc',item:'standard_arrow',qty:5,why:'arrows'}});
+    const learned=studyToGrant(w,material);
+    if(id!=='shot') assert.equal(learned,id);
+    else assert.match(learned,/^dyn\./);
+    assert.equal(w.s.entities.pc.sheet.class,before);
+    assert.ok(w.s.entities.pc.sheet.skills[learned]);
+    executeLearned(w,learned);
+});
+
+test('Manual identity, rank and held copy are checked throughout the learning goal', () => {
+    const w=academy('Rogue','Evasive Step + Fan of Blades');
+    const material=purchase(w,'rogue.blind_angle'), other=purchase(w,'rogue.razor_cut');
+    const attempt=arg=>learningActivity(w.s,c,{kind:'study',material,...arg},240,w.s.clock.minute);
+    for(const bad of [{learn_rank:'E'},{learn:'rogue.razor_cut'},{learn:'strike'},{teacher:SHOP}])
+        assert.equal(attempt(bad).status,'refused');
+    put(w,...attempt({}).events);
+    const goal=Object.values(w.s.growth.goals)[0];
+    assert.equal(goal.target.skill,'rogue.blind_angle');
+    assert.ok(!attempt({learn:goal.id,material:other}).events);
+    const copy={...structuredClone(w.s.objects[material]),id:'obj.copy',name:'Another copy'};
+    put(w,{t:'object.created',d:{object:copy}});
+    delete w.s.objects[material];
+    assert.equal(attempt({learn:goal.id,material:other}).status,'refused');
+    assert.ok(attempt({learn:goal.id,material:copy.id}).events.some(e=>e.t==='growth.bound'));
+});
+
+test('Generic shot lessons require a real archer and a commitment', () => {
+    const w=academy('Rogue','Bow: Evasive Step + Power Shot');
+    const t=w.s.entities[SHOP];
+    t.sheet={training:'trained',class:'rogue',level:1,skills:{'rogue.fan_of_blades':{prof:1}},equipment:{weapon:'starter_dagger_r2'}};
+    const lesson=()=>learningActivity(w.s,c,{kind:'train',learn:'shot',teacher:SHOP,tags:['Precision']},120,w.s.clock.minute);
+    assert.equal(lesson().status,'refused');
+    t.sheet.equipment.weapon='starter_shortbow_r2';
+    assert.notEqual(lesson().status,'resolved');
+    put(w,{t:'fact.asserted',d:{fact:{id:'f.mentor',s:SHOP,p:'teaches',o:'Alaric',visibility:'public',since:{turn:w.s.turn,minute:w.s.clock.minute}}}});
+    const paid=lesson();
+    assert.equal(paid.status,'resolved',paid.line);
+    assert.ok(paid.events.some(e=>e.t==='growth.session' && e.d.kind==='teacher'));
 });

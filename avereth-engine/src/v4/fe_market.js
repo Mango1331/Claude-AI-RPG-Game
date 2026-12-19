@@ -9,6 +9,7 @@ import { gearOfferProfile, gearOfferName, itemProfile, priceOf, wareKey } from '
 // Keep Ice Bolt's existing key so earlier purchases remain sold.
 const academy = [
     { title:'Ice Bolt', fn:'bolt', tag:'Arcane', aspect:'Ice' },
+    { title:'Precision Shot', fn:'shot', tag:'Precision' },
     { title:'Earth Ward', fn:'ward', tag:'Arcane', aspect:'Earth' },
     { title:'Light Mend', fn:'mend', tag:'Control', aspect:'Light' },
     { title:'Wind Strike', fn:'strike', tag:'Precision', aspect:'Wind' },
@@ -67,12 +68,18 @@ export function workshopQuotes(s, content, common, market, key, held, quotes, ma
         }
     }
     if (tuition && market.trade === 'arcane') {
+        for (const skill of lessons ? content.rules.growth.sources.manual_skills || [] : []) {
+            const card = content.skills.get(skill);
+            const what = `${card.rank}-Rank Manual · ${card.name}`;
+            const profile = itemProfile(content,{name:what, teaches:{source:'manual',skill}});
+            if (profile?.skill) quote(key + 'academy.manual.' + card.rank + '.' + skill, what, profile);
+        }
         for (const rank of reachE ? ['F','E'] : ['F']) {
             for (const source of city ? ['manual','stone'] : ['manual']) {
                 const medium = source === 'stone' ? 'Skill Stone':'Manual';
                 for (const {title,fn,tag,aspect} of lessons ? academy : [academy[0]]) {
                     const what = rank + '-Rank ' + medium + ' · ' + title;
-                    const profile = itemProfile(content,{name:what, teaches:{source,fn,tags:[tag],aspects:[aspect]}});
+                    const profile = itemProfile(content,{name:what, teaches:{source,fn,tags:[tag],aspects:aspect ? [aspect] : []}});
                     const id = key + 'academy.' + source + '.' + rank + (fn === 'bolt' ? '' : '.' + fn);
                     if (profile?.fn) quote(id,what,profile);
                 }

@@ -2115,6 +2115,285 @@
         "precision",
         "melee"
       ]
+    },
+    {
+      "id": "rogue.blind_angle",
+      "name": "Blind Angle",
+      "class": "rogue",
+      "basic": false,
+      "category": "Utility",
+      "rank": "F",
+      "complexity": 1,
+      "tags": [
+        "Mobility",
+        "Precision"
+      ],
+      "type_text": "Utility",
+      "cost": {
+        "resource": "sta",
+        "amount": 7
+      },
+      "ammo": null,
+      "range": null,
+      "attack": null,
+      "strikes": 1,
+      "effects": [
+        {
+          "kind": "reposition",
+          "bands": 1,
+          "extra": false
+        },
+        {
+          "kind": "next_attack_buff",
+          "power_pct": 30,
+          "scope": "attack",
+          "expires": "end_of_next_turn"
+        }
+      ],
+      "effect_text": "Dagger. Shift one band. Your next attack gains 30% Modified Power through the end of your next turn. Does not grant surprise.",
+      "source_text": "Blind Angle [Utility]\nRank: F\nComplexity: 1\nTags: Mobility, Precision\nCost: 7 STA\nEffect: Dagger. Shift one band. Your next attack gains 30% Modified Power through the end of your next turn. Does not grant surprise.",
+      "weapon_families": [
+        "precision"
+      ]
+    },
+    {
+      "id": "rogue.reedline_shot",
+      "name": "Reedline Shot",
+      "class": "rogue",
+      "basic": false,
+      "category": "Offensive",
+      "rank": "F",
+      "complexity": 1,
+      "tags": [
+        "Precision"
+      ],
+      "type_text": "Physical / Ranged",
+      "cost": {
+        "resource": "sta",
+        "amount": 8
+      },
+      "ammo": {
+        "item": "standard_arrow",
+        "qty": 1,
+        "condition": "bow"
+      },
+      "range": {
+        "band": "MEDIUM",
+        "extra_band": false,
+        "area": null
+      },
+      "attack": {
+        "base": 9,
+        "scaling": [
+          {
+            "stat": "PER",
+            "coef": 1.125,
+            "text": "1.125"
+          },
+          {
+            "stat": "AGI",
+            "coef": 0.5,
+            "text": "0.5"
+          }
+        ],
+        "uses": "ATK",
+        "share": 1,
+        "damage_type": "physical",
+        "ignores_partial_cover": true
+      },
+      "strikes": 1,
+      "effects": [],
+      "effect_text": "Bow and one arrow. Thread partial cover. Full cover blocks the shot. Base critical chance 10% at x1.5, before preparation or equipment.",
+      "source_text": "Reedline Shot [Offensive]\nRank: F\nComplexity: 1\nTags: Precision\nBase Power: 9\nScaling: PER × 1.125 + AGI × 0.5\nUses: ATK\nRange: MEDIUM\nCost: 8 STA\nEffect: Bow and one arrow. Thread partial cover. Full cover blocks the shot. Base critical chance 10% at x1.5, before preparation or equipment.\nAmmo: 1 arrow from a bow.",
+      "weapon_families": [
+        "bow"
+      ]
+    },
+    {
+      "id": "warrior.bell_catch",
+      "name": "Bell Catch",
+      "class": "warrior",
+      "basic": false,
+      "category": "Defensive / Utility",
+      "rank": "F",
+      "complexity": 1,
+      "tags": [
+        "Defense",
+        "Martial"
+      ],
+      "type_text": "Defensive / Utility",
+      "cost": {
+        "resource": "sta",
+        "amount": 8
+      },
+      "ammo": null,
+      "range": null,
+      "attack": null,
+      "strikes": 1,
+      "effects": [
+        {
+          "kind": "temp_mdef",
+          "base": 3,
+          "stat": "VIT",
+          "coef": 0.5,
+          "floor": true,
+          "until": "own_next_turn"
+        },
+        {
+          "kind": "next_attack_buff",
+          "power_pct": 25,
+          "scope": "attack",
+          "expires": "end_of_next_turn"
+        }
+      ],
+      "effect_text": "Shield and sword or dagger. Gain 3 + floor(VIT x 0.5) MDEF until your next turn. Your next attack gains 25% Modified Power through the end of that turn, even if nobody struck you.",
+      "source_text": "Bell Catch [Defensive / Utility]\nRank: F\nComplexity: 1\nTags: Defense, Martial\nCost: 8 STA\nEffect: Shield and sword or dagger. Gain 3 + floor(VIT x 0.5) MDEF until your next turn. Your next attack gains 25% Modified Power through the end of that turn, even if nobody struck you.",
+      "weapon_families": [
+        "melee",
+        "precision"
+      ],
+      "offhand": "shield"
+    },
+    {
+      "id": "warrior.wake_cut",
+      "name": "Wake Cut",
+      "class": "warrior",
+      "basic": false,
+      "category": "Offensive / Defensive",
+      "rank": "F",
+      "complexity": 1,
+      "tags": [
+        "Martial",
+        "Mobility"
+      ],
+      "type_text": "Physical / Ranged",
+      "cost": {
+        "resource": "sta",
+        "amount": 8
+      },
+      "ammo": null,
+      "range": {
+        "band": "SHORT",
+        "extra_band": false,
+        "area": null
+      },
+      "attack": {
+        "base": 7,
+        "scaling": [
+          {
+            "stat": "STR",
+            "coef": 0.75,
+            "text": "0.75"
+          },
+          {
+            "stat": "AGI",
+            "coef": 0.875,
+            "text": "0.875"
+          }
+        ],
+        "uses": "ATK",
+        "share": 1,
+        "damage_type": "physical"
+      },
+      "strikes": 1,
+      "effects": [
+        {
+          "kind": "post_attack_temp_def",
+          "flat": 2,
+          "until": "own_next_turn"
+        }
+      ],
+      "effect_text": "Sword and empty offhand. Send a low pressure wave along the ground without closing. Gain 2 DEF until your next turn. Partial cover applies at distance.",
+      "source_text": "Wake Cut [Offensive / Defensive]\nRank: F\nComplexity: 1\nTags: Martial, Mobility\nBase Power: 7\nScaling: STR × 0.75 + AGI × 0.875\nUses: ATK\nRange: SHORT\nCost: 8 STA\nEffect: Sword and empty offhand. Send a low pressure wave along the ground without closing. Gain 2 DEF until your next turn. Partial cover applies at distance.",
+      "weapon_families": [
+        "melee"
+      ],
+      "offhand": "empty"
+    },
+    {
+      "id": "mage.folded_road",
+      "name": "Folded Road",
+      "class": "mage",
+      "basic": false,
+      "category": "Defensive / Utility",
+      "rank": "F",
+      "complexity": 1,
+      "tags": [
+        "Control",
+        "Arcane"
+      ],
+      "type_text": "Defensive / Utility",
+      "cost": {
+        "resource": "mp",
+        "amount": 10
+      },
+      "ammo": null,
+      "range": null,
+      "attack": null,
+      "strikes": 1,
+      "effects": [
+        {
+          "kind": "barrier",
+          "base": 4,
+          "stat": "WIL",
+          "coef": 1,
+          "floor": true,
+          "until": "destroyed_or_own_next_turn"
+        },
+        {
+          "kind": "reposition",
+          "bands": 1,
+          "extra": false
+        }
+      ],
+      "effect_text": "Arcane focus. Fold space by one band and carry a barrier of 4 + floor(WIL x 1) HP through the enemy response. It breaks on depletion or at your next turn. Takes your primary action.",
+      "source_text": "Folded Road [Defensive / Utility]\nRank: F\nComplexity: 1\nTags: Control, Arcane\nCost: 10 MP\nEffect: Arcane focus. Fold space by one band and carry a barrier of 4 + floor(WIL x 1) HP through the enemy response. It breaks on depletion or at your next turn. Takes your primary action.",
+      "weapon_families": [
+        "focus"
+      ]
+    },
+    {
+      "id": "mage.forked_ember",
+      "name": "Forked Ember",
+      "class": "mage",
+      "basic": false,
+      "category": "Offensive / Multi-Hit",
+      "rank": "F",
+      "complexity": 1,
+      "tags": [
+        "Arcane"
+      ],
+      "type_text": "Magical / Ranged",
+      "cost": {
+        "resource": "mp",
+        "amount": 7
+      },
+      "ammo": null,
+      "range": {
+        "band": "SHORT",
+        "extra_band": false,
+        "area": null
+      },
+      "attack": {
+        "base": 6,
+        "scaling": [
+          {
+            "stat": "INT",
+            "coef": 0.875,
+            "text": "0.875"
+          }
+        ],
+        "uses": "MATK",
+        "share": 0.5,
+        "damage_type": "magical"
+      },
+      "strikes": 2,
+      "effects": [],
+      "effect_text": "Arcane focus. Two sparks hit one close target. Each uses half MATK and faces MDEF separately. Stop on defeat.",
+      "source_text": "Forked Ember [Offensive / Multi-Hit]\nRank: F\nComplexity: 1\nTags: Arcane\nBase Power: 6\nScaling: INT × 0.875\nUses: 50% of MATK\nRange: SHORT\nCost: 7 MP\nEffect: Arcane focus. Two sparks hit one close target. Each uses half MATK and faces MDEF separately. Stop on defeat.",
+      "weapon_families": [
+        "focus"
+      ]
     }
   ],
   "weapon_attacks": {

@@ -340,6 +340,11 @@ export function gearMarketHint(content, role = 'planner') {
 // not name stays null and teaches nothing). The profile describes the source, never a finished Skill; the engine
 // composes the Skill when it is learned (src/v4/growth.js). A return stone, a pebble or a storybook is none.
 const has = (name, list) => (list || []).some((w) => words(name).includes(` ${normText(w)} `));
+// A book can refer to an authored card only via a listed, fixed catalog key. Names never grant a skill.
+export function manualSkill(content, id) {
+    return content.rules.growth.sources.manual_skills?.includes(id) ? content.skills.get(id) : null;
+}
+
 export function skillSource(content, { name, kind = 'item', teaches = null, balance = false }) {
     const r = content.rules.growth?.sources;
     if (!r || !name || !teaches || typeof teaches !== 'object' || !['stone', 'manual'].includes(teaches.source)) return null;
@@ -351,10 +356,16 @@ export function skillSource(content, { name, kind = 'item', teaches = null, bala
     const fn = composerFunctions(content).includes(teaches.fn) ? teaches.fn : null;
     // only tags and aspects the technique supports; an unsupported one is not taken (nor replaced)
     const tags = fn ? [...new Set((Array.isArray(teaches.tags) ? teaches.tags : []).filter((t) => !composeTags(content, fn, [t]).error))].slice(0, 2) : [];
-    const aspects = [...new Set((Array.isArray(teaches.aspects) ? teaches.aspects : []).filter((a) => !composeAspects(content, [a]).error))].slice(0, 2);
+    const aspects = [...new Set((Array.isArray(teaches.aspects) ? teaches.aspects : []).filter((a) => typeof a === "string" && !composeAspects(content, [a]).error))].slice(0, 2);
     const rank = rankInName(name,content) || 'F';
     const value_gold = r.rank_values?.[rank]?.[teaches.source]
         ?? Math.round((r.value_gold?.[teaches.source] ?? 0) * rankFactor(content, rank) ** 2);
+    if (teaches.skill != null) {
+        const card = manualSkill(content, teaches.skill);
+        if (!card || card.rank !== rank || teaches.source !== 'manual' || teaches.fn) return null;
+        return {kind:'skill_source', source:'manual', title:'manual', rank, skill:card.id, name:card.name,
+            tags:[...card.tags], aspects:[...(card.aspects || [])], value_gold};
+    }
     return { kind: 'skill_source', source: teaches.source, title: teaches.source === 'stone' ? 'Skill Stone' : 'manual', rank, fn, tags, aspects, value_gold };
 }
 
@@ -373,6 +384,7 @@ export function namedSource(content, { name, kind = 'item' }) {
 /** "Skill Stone · F · Fire bolt (Arcane)", "manual · F · teaches no technique the story named". */
 export function sourceText(p) {
     if (p?.kind !== 'skill_source') return '';
+    if (p.skill) return `${p.title} · ${p.rank} · teaches ${p.name}`;
     const what = p.fn ? `${p.aspects.length ? `${p.aspects.join('/')} ` : ''}${p.fn}${p.tags.length ? ` (${p.tags.join(', ')})` : ''}` : 'no technique the story named';
     return `${p.title} · ${p.rank} · ${p.fn ? (p.source === 'stone' ? 'holds' : 'teaches') : 'holds'} ${what}`;
 }
@@ -457,7 +469,7 @@ export function wareKey(content, x, { offer = null } = {}) {
     if (p?.kind) {
         // .318: a conjured arrow is a ware of its own (no merchant buys it), never one stack with a bought one
         const fx = [...new Set([p.effect, ...(Array.isArray(p.effects) ? p.effects.map((e) => e?.id ?? e?.kind ?? e) : []), p.conjured ? 'conjured' : null].filter((e) => typeof e === 'string'))].sort();
-        const base = p.kind === 'skill_source' ? `${p.source}.${p.fn || 'none'}${p.aspects?.length ? `.${p.aspects.join('+')}` : ''}${p.tags?.length ? `.${p.tags.join('+')}` : ''}`
+        const base = p.kind === 'skill_source' ? `${p.source}.${p.skill || p.fn || 'none'}${p.aspects?.length ? `.${p.aspects.join('+')}` : ''}${p.tags?.length ? `.${p.tags.join('+')}` : ''}`
             : p.kind === 'gear' ? `${p.base ?? p.slot}.${p.family || 'any'}` : p.base ?? null;
         if (!base) return null;
         return [p.kind, base, p.rank || 'F', p.kind === 'skill_source' ? null : p.quality || 'common', fx.length ? fx.join('+') : null].filter((v) => v !== null).map(keyPart).join(':');

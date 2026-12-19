@@ -257,6 +257,7 @@
     "passive_stone_words": ["passive stone", "passive skill stone", "passive-stone", "passive stones"],
     "passive_stone_note": "Patch 9C-2c: a Passive Stone is a legendary treasure whose power only the engine establishes (src/v4/passive_growth.js engineEvidence); a thing the story or an offer calls one is never a source of a technique, and using it gives nothing",
     "stone_objects_note": "4.3.0-c.6.6.48 (live 23.10.2026: the offered \"Lesser Spark Stone\" with its established teaches was no source): a stone the story or the offer established as teaching a technique (teaches.source stone) is a Skill Stone by any name that calls it a stone; without teaches no stone is one, whatever its name",
+    "manual_skills": ["rogue.blind_angle", "rogue.reedline_shot", "warrior.bell_catch", "warrior.wake_cut", "mage.folded_road", "mage.forked_ember", "ranger.aimed_shot", "ranger.quick_shot", "ranger.focus_aim", "ranger.power_shot", "ranger.twin_shot", "rogue.razor_cut"],
     "manual_words": ["manual", "primer", "treatise", "grimoire", "spellbook", "spell book", "handbook", "codex", "training book", "technique book", "lesson book", "instruction book"],
     "value_gold": {"stone": 400, "manual": 120},
     "rank_values": {"E":{"stone":800,"manual":240}}
@@ -855,6 +856,7 @@
       "approach": true,
       "cap": 35,
       "maxMult": 2.4,
+      "skills": {"rogue.reedline_shot": {"chance": 10, "mult": 1.5}},
       "critScale": 100,
       "twinScale": 100,
       "precision": 1,

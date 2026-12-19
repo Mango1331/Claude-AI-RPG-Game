@@ -1,5 +1,5 @@
 // Patch 9C-1 (docs/PATCH9C1_SKILL_ACQUISITION_TRAINING.md): the deterministic Skill composer. A supported main function
-// (strike, bolt, guard, ward, mend), the discipline tags and the aspects of what he learns make one dynamic Skill
+// (strike, bolt, shot, guard, ward, mend), the discipline tags and the aspects of what he learns make one dynamic Skill
 // definition: C1, F-rank, its numbers from the central provisional rules (rules.json composer), its name and id from
 // fixed word lists, unique in the campaign (the content's Skills and every dynamic definition, an NPC's later ones
 // too). No catalog of finished Skills, no new effect kind: the definition is validated and booked by src/skills.js
@@ -63,7 +63,7 @@ function freeName(content, state, base) {
 }
 
 /** Technique identity ignores prose, source and ordering; the composer still preserves the primary scaling tag. */
-export const techniqueSignature = ({ fn, tags = [], aspects = [], rank = 'F' }) => JSON.stringify([rank, fn, [...new Set(tags)].sort(), [...new Set(aspects)].sort()]);
+export const techniqueSignature = ({ skill, fn, tags = [], aspects = [], rank = 'F' }) => JSON.stringify([rank, skill || fn, [...new Set(tags)].sort(), [...new Set(aspects)].sort()]);
 /**
  * .282 K10 (GPT-281-E7-01/03): the same technique for learning: its signature and its leading discipline, the one the
  * composer scales it by (an Arcane/Control Ward scales by INT, a Control/Arcane Ward by WIL: two techniques). The

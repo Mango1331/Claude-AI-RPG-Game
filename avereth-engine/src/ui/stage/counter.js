@@ -1,3 +1,4 @@
+import { skillRequirements } from "../../derived.js";
 import { restoreText } from '../../v4/items.js';
 import {gearFeature} from '../../gear.js';
 import { tradeDraft, offerRows } from '../../trade_input.js';
@@ -228,7 +229,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
         } else if (p?.kind === 'restore') {
             detail.append(el('p','',line('On use','+' + restoreText(s,content,p),p.uses + ' Use')));
         } else if (p?.kind === 'skill_source') {
-            detail.append(el('p','',line(p.title, p.rank, p.fn)),el('small','','Purchase only · use separately to learn'));
+            detail.append(el('p','',line(p.title, p.rank, p.name || p.fn, skillRequirements(content.skills.get(p.skill)))),el('small','','Purchase only · use separately to learn'));
         } else if (l.kind === 'service') {
             const info = {lodging:'Pay for lodging · rest separately',meal:'Pay for meal · eat separately',
                 healing:'Immediate treatment · up to ' + content.rules.recovery.treatment_pct + ' % of max HP',

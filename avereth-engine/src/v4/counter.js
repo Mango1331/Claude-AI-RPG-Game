@@ -122,7 +122,7 @@ const positive = n => Number.isSafeInteger(n) && n > 0;
 const firm = l => !l.condition && !l.creative && (l.terms ?? 'firm') === 'firm'
     && positive(l.price_gold) && positive(l.qty) && !(l.price_gold % l.qty);
 const standard = (content,p) => p && rankIndex(p.rank,content) >= 0
-    && (['gear','restore','attack','ammo'].includes(p.kind) || (p.kind === 'skill_source' && !!p.fn));
+    && (['gear','restore','attack','ammo'].includes(p.kind) || (p.kind === 'skill_source' && !!(p.fn || p.skill)));
 
 function routineService(s, content, seller, l) {
     if (l.qty !== 1 || paidWorkLine(l) === 'work' || l.object) return false;

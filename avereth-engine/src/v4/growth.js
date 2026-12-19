@@ -1,7 +1,7 @@
 // Patch 9C-1 (docs/PATCH9C1_SKILL_ACQUISITION_TRAINING.md): Skill acquisition and training under ruleset 2, booked by
 // the engine alone (src/v4/ownership.js pc.progress).
 //
-//   learning goal   a technique he learns (strike, bolt, guard, ward, mend; its tags and aspects) from a source the
+//   learning goal   a technique he learns (strike, bolt, shot, guard, ward, mend; its tags and aspects) from a source the
 //                   engine verified when the goal opened: a teacher present, competent in its disciplines (their sheet
 //                   or template: trained, a class or Skills of those tags) and committed to teaching him (a training
 //                   service bought from them, or their fact "teaches" Alaric). The evidence is kept on the goal (the
@@ -28,13 +28,13 @@
 // Pure functions of the state; nothing here calls an LLM.
 import { skillOf, npcTemplate } from '../content.js';
 import { adminBlocked } from './scene_handles.js';
-import { sheetNeed } from '../derived.js';
+import { sheetNeed, weaponOf } from '../derived.js';
 import { calibration, affinityFor, defineSkill, learnSkill, fightQualifies, practiceProgress, skillDefErrors, disciplineTags } from '../skills.js';
 import { composeSkill, composeTags, composeAspects, composerFunctions, techniqueSignature, sameTechnique, acquiredTechnique, techniqueOf } from '../skill_composer.js';
 import { applyEvent } from '../state.js';
 import { truth, entityLabel } from '../knowledge.js';
 import { clone, normText, hash32 } from '../util.js';
-import { profileOf, rankRefusal, rankInName } from './items.js';
+import { manualSkill, profileOf, rankRefusal, rankInName } from './items.js';
 import { CORE_STATS, passiveGain, passivesOf, passiveSlots, qualityBudget } from '../passives.js';
 
 const EMPTY = { n: 0, goals: {}, done: [], training: {} };
@@ -78,6 +78,8 @@ export function knownTechnique(state, target, content = null) {
     const key = techniqueSignature(target);
     const sheet = state.entities?.pc?.sheet;
     const ids = new Set([...Object.keys(sheet?.skills || {}), ...growthOf(state).done.map((g) => g.skill).filter(Boolean)]);
+    if (target.skill) return [...ids].find(id => id === target.skill || state.skill_defs?.[id]?.base_skill === target.skill)
+        || sheet?.skill_history?.find(h => h.id === target.skill)?.evolved_to;
     const exact = [...ids].find((id) => {
         const def = state.skill_defs?.[id];
         const t = acquiredTechnique(def) || (def?.origin?.kind === 'evolution' ? techniqueOf(def) : null);
@@ -252,7 +254,7 @@ export function teacherWeapon(state, content, id, fn) {
     const family = content.rules.composer?.functions?.[fn]?.weapon;
     if (!family) return null;
     const e = state.entities?.[id];
-    const held = Object.values(e?.sheet?.equipment || {}).find((x) => x?.slot === 'weapon')?.family;
+    const held = weaponOf(e?.sheet,content)?.family;
     const tpl = e?.template ? npcTemplate(content, 2, e.template) : null;
     const knows = Object.keys(e?.sheet?.skills || {}).some((sid) => techniqueOf(skillOf(content, sid, state))?.fn === fn);
     if (held === family || (!held && tpl?.weapon?.family === family) || knows) return null;
@@ -299,7 +301,7 @@ function sessionProgress(state, content, goalId, days) {
 }
 
 const STAT_WORDS = { STR: 'strength', VIT: 'toughness', AGI: 'agility', INT: 'mind', PER: 'senses', WIL: 'will' };
-const techniqueText = (t) => (t.passive ? `an Ordinary Passive of his ${STAT_WORDS[t.stat]} (${t.stat})` : `${t.aspects?.length ? `${t.aspects.join('/')} ` : ''}${t.fn} (${t.tags.join(', ')})`);
+const techniqueText = (t) => t.name || (t.passive ? `an Ordinary Passive of his ${STAT_WORDS[t.stat]} (${t.stat})` : `${t.aspects?.length ? `${t.aspects.join('/')} ` : ''}${t.fn} (${t.tags.join(', ')})`);
 
 /** A learning goal in a few words (the planner's LEARNING, #skills): what, from what, how far. */
 export const goalText = (g) => `Learning ${techniqueText(g.target)} from ${g.source.name}, ${g.lp}/${g.need} LP; continue actual study/training with this source or an equal copy of it — another manual does not add LP`;
@@ -311,11 +313,24 @@ const passiveTraining = (s, content, stat) => passiveGain(s.entities.pc.sheet, c
 // ------------------------------------------------------------------------------------------------ Patch 9C-2b: sources
 /** The technique a source's fixed profile legitimizes, or why none: {target} | {refuse}. */
 function sourceTarget(content, p) {
+    if (p?.skill) {
+        const card = manualSkill(content, p.skill);
+        if (!card || p.source !== 'manual' || p.fn || p.rank !== card.rank)
+            return { refuse:'the manual does not match a technique of that rank' };
+        return {target:{skill:card.id, name:card.name, rank:card.rank, tags:[...card.tags], aspects:[...(card.aspects || [])]}};
+    }
     if (!p?.fn) return { refuse: 'what technique it holds was never established, so it teaches none' };
     if (!calibration(content, p.rank)) return { refuse: `${p.rank}-Rank techniques cannot be learned yet (only ${content.rules.composer.entry_rank}-Rank)` };
     const t = composeTags(content, p.fn, p.tags?.length ? p.tags : null);
     if (t.error) return { refuse: t.error };
     return { target: { ...(p.rank === 'E' ? {rank:p.rank} : {}), fn: p.fn, tags: t.tags, aspects: [...(p.aspects || [])] } };
+}
+
+function lessonGearNeed(s,content,target) {
+    const card = manualSkill(content,target.skill);
+    const family = content.rules.composer.functions[target.fn]?.weapon;
+    const need = sheetNeed(card || (family && {weapon_families:[family]}), s.entities.pc.sheet, content);
+    return need ? `${techniqueText(target)} needs ${need}` : null;
 }
 
 const manualOf = (content, o) => { const p = profileOf(content, o); return p?.kind === 'skill_source' && p.source === 'manual' ? p : null; };
@@ -342,7 +357,10 @@ function materialFor(s, content, ref) {
 
 /** The one manual he holds that teaches a technique (this function, when one is named), else null (none, or several). */
 function heldManual(s, content, fn) {
-    const all = Object.values(s.objects || {}).filter((o) => holds(o) && manualOf(content, o)?.fn && (!fn || manualOf(content, o).fn === fn));
+    const all = Object.values(s.objects || {}).filter(o => {
+        const p = holds(o) && manualOf(content, o);
+        return (p?.skill || p?.fn) && (!fn || (p.skill || p.fn) === fn);
+    });
     return all.length === 1 ? { object: all[0], profile: manualOf(content, all[0]) } : null;
 }
 
@@ -359,7 +377,8 @@ export function sourceNow(s, content, o) {
     if (own) return { teaches, refuse: own };
     if (t.refuse) return { teaches, refuse: t.refuse };
     if (knownTechnique(s, t.target, content)) return { teaches, refuse: `he knows this technique (${teaches}) already` };
-    return { teaches };
+    const need = lessonGearNeed(s,content,t.target);
+    return need ? { teaches, refuse:need } : { teaches };
 }
 
 /**
@@ -415,10 +434,11 @@ export function learningNeed(s, content, objectId) {
  * {missing}.
  */
 function grantSource(s, content, g) {
-    if (g.source?.kind !== 'material' || holds(s.objects?.[g.source.object])) return { source: g.source };
+    if (g.target.skill && g.source?.kind !== 'material') return { missing:'This technique needs its manual.' };
+    if (g.source?.kind !== 'material' || equalManual(content, s.objects?.[g.source.object], g.target)) return { source: g.source };
     const copy = equalManuals(s, content, g.target)[0];
     if (copy) return { rebind: materialSource(s, copy, s.clock.minute), why: 'equal manual' };
-    const taught = Object.values(g.teachers || {}).sort((a, b) => (a.turn ?? 0) - (b.turn ?? 0) || (a.minute ?? 0) - (b.minute ?? 0))[0];
+    const taught = !g.target.skill && Object.values(g.teachers || {}).sort((a, b) => (a.turn ?? 0) - (b.turn ?? 0) || (a.minute ?? 0) - (b.minute ?? 0))[0];
     if (taught) return { rebind: clone(taught), why: 'booked lessons' };
     return { missing: `he needs ${g.source.name} in hand to finish learning it (or an equal copy of it, or lessons of it booked with a teacher)` };
 }
@@ -474,7 +494,7 @@ export function learningActivity(s, content, c, minutes, start) {
     const focus = typeof c.learn === 'string' && CORE_STATS.includes(c.learn.toUpperCase()) ? c.learn.toUpperCase() : null;
     if (focus || goal?.target.passive) return passiveActivity(s, content, c, minutes, start, goal, focus);
     const known = typeof c.learn === 'string' && sheet.skills?.[c.learn] ? skillOf(content, c.learn, s) : null;
-    let fresh = !goal && !known && isTechnique(content, c.learn) ? c.learn : null;
+    let fresh = !goal && !known && (isTechnique(content, c.learn) || manualSkill(content,c.learn)) ? c.learn : null;
     // Patch 9C-2b: the manual he studies from: the one he names; else, without a teacher, the one manual he holds that
     // teaches the technique he names (or, naming none and working on no goal, the one manual he holds)
     const named = materialFor(s, content, c.material);
@@ -483,7 +503,7 @@ export function learningActivity(s, content, c, minutes, start) {
     if (!material && !c.teacher && !goal && !known && (fresh || (!c.learn && !goals.length))) material = heldManual(s, content, fresh);
     if (material && c.learn_rank && c.learn_rank !== material.profile.rank)
         return { status:'refused', reason:'source rank', line:`NOT LEARNING — ${material.object.name} teaches Rank ${material.profile.rank}. The requested technique is Rank ${c.learn_rank}.` };
-    if (!goal && !known && !fresh && !c.learn && material) fresh = material.profile.fn;
+    if (!goal && !known && !fresh && !c.learn && material) fresh = material.profile.skill || material.profile.fn;
     if (!goal && !known && !fresh) {
         if (c.learn) return { status: 'refused', reason: 'nothing to learn', line: `NOT LEARNING — "${String(c.learn).slice(0, 40)}" is neither a Skill he knows, nor one of his learning goals, nor a technique that can be learned (${composerFunctions(content).join(', ')}); nothing is booked.` };
         const mine = goals.filter((x) => !c.teacher || x.source.who === c.teacher);
@@ -523,7 +543,12 @@ export function learningActivity(s, content, c, minutes, start) {
     let target = goal?.target;
     let source = goal?.source;
     const events = [];
-    if (fresh) {
+    if (fresh && manualSkill(content,fresh)) {
+        const taught = sourceTarget(content,material?.profile).target;
+        if (taught?.skill !== fresh || c.tags?.length && !sameTechnique({...taught,tags:c.tags},taught) || c.aspects?.length)
+            return {status:'refused',reason:'not this material',line:'NOT LEARNING — This technique requires its own manual.'};
+        target = taught;
+    } else if (fresh) {
         const t = composeTags(content, fresh, c.tags, c.teacher ? teacherTags(s, content, c.teacher) : []);
         if (t.error) return { status: 'refused', reason: 'not this technique', line: `NOT LEARNING — ${t.error}; nothing is booked.` };
         const a = composeAspects(content, c.aspects);
@@ -537,9 +562,15 @@ export function learningActivity(s, content, c, minutes, start) {
             if (m.target.fn !== fresh || (asked && !sameTechnique(target, m.target))) return { status: 'refused', reason: 'not this material', line: `NOT LEARNING — ${material.object.name} teaches ${techniqueText(m.target)}, not ${techniqueText(target)}; nothing is booked, no time passes for it.` };
             target = m.target;
         }
+    }
+    if (fresh) {
         const same = goals.find((x) => sameTechnique(x.target, target));
         if (same) { goal = same; source = same.source; }
     }
+    if (target.skill && (c.teacher || (c.learn_rank && c.learn_rank !== target.rank)))
+        return {status:'refused',reason:'source',line:`NOT LEARNING — Study the Rank ${target.rank} manual for ${target.name}.`};
+    const needed = lessonGearNeed(s,content,target);
+    if (needed) return {status:'refused',reason:'weapon',line:`NOT LEARNING — ${needed}. Nothing is booked.`};
     const rankWhy = rankRefusal(content, s.entities.pc.sheet.level, target);
     if (rankWhy) return {status:'refused', reason:'rank', line:`NOT LEARNING — ${rankWhy}`};
     if (knownTechnique(s, target, content)) return { status: 'refused', reason: 'already learned', line: `NOT LEARNING — he knows this technique already; practise the known Skill instead. Nothing is booked, no time passes.` };
@@ -564,7 +595,7 @@ export function learningActivity(s, content, c, minutes, start) {
         return { status: 'refused', reason: 'no source', line: `NOT LEARNING — a new technique needs a source: a teacher here who has agreed to teach him, or a manual he holds that teaches it (a Skill Stone is used, not studied); nothing is booked.` };
     } else if (source?.kind === 'material') {
         const bound = s.objects?.[source.object];
-        if (!bound || bound.holder?.entity !== 'pc') {
+        if (!equalManual(content, bound, target)) {
             // .281 Etappe 7 (B10, ENT-356): an equal manual he holds takes the place of the one he no longer holds: the one
             // he names (it must be equal), else the first equal one he holds; the new binding is booked (growth.bound)
             const other = material?.object && material.object.id !== source.object ? material.object : null;
@@ -587,7 +618,7 @@ export function learningActivity(s, content, c, minutes, start) {
     if (!goal) {
         if (goals.length >= R(content).max_active) return { status: 'refused', reason: 'too many goals', line: `NOT LEARNING — he already works on ${goals.length} techniques (${goals.map((x) => techniqueText(x.target)).join('; ')}); finish one first or give one up (the System command #abandon <id>). Nothing is booked.` };
         const n = (g.n || 0) + 1;
-        goal = { id: `learn.${n}`, n, status: 'active', target, source, lp: 0, need: content.rules.proficiency.learning_progress['1'], opened: { turn: s.turn, minute: start }, days: {}, fights: [] };
+        goal = { id: `learn.${n}`, n, status: 'active', target, source, lp: 0, need: content.rules.proficiency.learning_progress[manualSkill(content,target.skill)?.complexity || 1], opened: { turn: s.turn, minute: start }, days: {}, fights: [] };
         events.push({ t: 'growth.opened', d: { goal } });
     }
     let view = after(s, events);
@@ -685,6 +716,7 @@ export function growthDrafts(state, content, activations = []) {
     const seen = new Set();
     const drafts = [];
     const add = (key, g) => {
+        if (g.target.skill) return; // a printed card already has its name and definition
         const sig = techniqueSignature(g.target);
         if (seen.has(sig) || knownTechnique(state, g.target, content)) return;
         seen.add(sig);
@@ -706,6 +738,17 @@ export function growthDrafts(state, content, activations = []) {
 
 /** One grant on a private copy: composed, named (the Forge's name when it is valid), defined, learned, closed. */
 function grant(s, content, g, chosen) {
+    const card = manualSkill(content,g.target.skill);
+    if (g.target.skill && (!card || !equalManual(content, s.objects[g.source.object],g.target)))
+        return {errors:['The manual does not match this learning goal.']};
+    const need = lessonGearNeed(s,content,g.target);
+    if (need) return {errors:[need]};
+    const def = card ? {skill:card,events:[],errors:[]} : composeGrant(s,content,g,chosen);
+    if (def.errors.length) return {errors:def.errors};
+    return bookGrant(s,content,g,def);
+}
+
+function composeGrant(s,content,g,chosen) {
     const comp = composeGoal(s, content, g);
     if (comp.errors.length) return { errors: comp.errors };
     if (chosen && !chosen.fallback) {
@@ -713,8 +756,10 @@ function grant(s, content, g, chosen) {
         const passiveCollision = [...Object.values(s.passive_defs || {}), ...(s.decisions || []).filter((d) => d.kind === 'passive').map((d) => d.passive)].some((p) => normText(p?.name) === normText(candidate.name));
         if (!passiveCollision && !skillDefErrors(candidate, content, s).length) comp.def = candidate;
     }
-    const def = defineSkill(s, content, comp.def);
-    if (def.errors.length) return { errors: def.errors };
+    return defineSkill(s, content, comp.def);
+}
+
+function bookGrant(s,content,g,def) {
     const s1 = after(s, def.events);
     const learned = learnSkill(s1, content, 'pc', def.skill.id, `learned ${sourceNote(g.source)} (${g.id})`);
     if (learned.errors.length) return { errors: learned.errors };

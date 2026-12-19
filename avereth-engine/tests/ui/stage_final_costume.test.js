@@ -31,6 +31,7 @@ test('GPT-IV-01 | actual label and base silhouette survive a named evolution and
 
 test('Equipped templates, freely named gear profiles, bare hands and an empty slot',()=>{
     const s=duel(c,'warrior.basic_attack').api.receipt.before,eq=s.entities.pc.sheet.equipment;
+    delete eq.offhand; // empty-hand fixture before deliberately adding a shield
     const set=(family,name,slot='weapon',base=null)=>{
         eq[slot]=wornPiece({kind:'gear',slot,base,family,rank:'F'},{id:'free',name});
     };

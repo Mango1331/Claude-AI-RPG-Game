@@ -210,12 +210,12 @@ async function u30AfterRevision(h) {
 /** U38-04: "#practice <Skill> 60" runs at once like a rest (no model call): the panel, an hour, PP; kept through a reload. */
 async function u38AfterRevision(h) {
     const { page, base, calls, send, idle, getDriver, setDriver, purposesSince, checks, notes } = h;
-    // a known technique his weapon allows (the engine's own condition, src/derived.js weaponNeed)
+    // a known technique his weapon allows (the engine's own condition, src/derived.js sheetNeed)
     const pick = await page.evaluate(async (base) => {
-        const c = SillyTavern.getContext(), [{ foldChat }, { weaponNeed, weaponOf }, cm] = await Promise.all([import(base + 'src/host.js'), import(base + 'src/derived.js'), import(base + 'src/content.js')]);
+        const c = SillyTavern.getContext(), [{ foldChat }, { sheetNeed }, cm] = await Promise.all([import(base + 'src/host.js'), import(base + 'src/derived.js'), import(base + 'src/content.js')]);
         const content = await cm.loadContentPack(async (x) => await (await fetch(base + 'content/' + x)).json());
-        const s = foldChat(c.chat).state, sh = s.entities.pc.sheet, family = weaponOf(sh, content)?.family;
-        const id = Object.keys(sh.skills).find((k) => { const k2 = cm.skillOf(content, k, s); return k2 && !k2.basic && !k2.weapon_attack && !weaponNeed(k2, family); });
+        const s = foldChat(c.chat).state, sh = s.entities.pc.sheet;
+        const id = Object.keys(sh.skills).find((k) => { const k2 = cm.skillOf(content, k, s); return k2 && !k2.basic && !k2.weapon_attack && !sheetNeed(k2, sh, content); });
         return id ? { id, pp: sh.skills[id].pp || 0, minute: s.clock.minute, fight: !!s.encounter } : null;
     }, base);
     const n = calls.length;

@@ -66,7 +66,8 @@ export function combatResult(api) {
         const skill=e.skill && !e.item && api.content?.skills && ['attack','skill'].includes(e.kind)
             ? skillOf(api.content,e.skill,e.actor==='pc' ? before || state : null) : null;
         const motion=motionOf(skill);
-        return {...e,text:describe(e,name,item),...(motion ? {motion} : {})};
+        const barrier=e.actor==='pc' && skill?.effects?.some(x=>x.kind==='barrier');
+        return {...e,text:describe(e,name,item),...(barrier ? {barrier:true} : {}),...(motion ? {motion} : {})};
     });
     const ward=survivingWard({...result,timeline},after);
     if(ward)ward.shimmer=true;

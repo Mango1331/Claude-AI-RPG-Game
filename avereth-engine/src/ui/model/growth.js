@@ -17,6 +17,7 @@ export const goalLabel = (g) => {
     const head = t.name || [t.aspects?.length ? t.aspects.join('/') : null, t.fn ? t.fn.charAt(0).toUpperCase() + t.fn.slice(1) : g.id].filter(Boolean).join(' ');
     return `${head}${t.tags?.length ? ` (${t.tags.join(', ')})` : ''} · Rank ${t.rank || 'F'}${g.source?.name ? ` · ${g.source.name}` : ''} · ${g.lp ?? 0}/${g.need ?? '?'} LP`;
 };
+import { sheetNeed } from '../../derived.js';
 import { skillOf } from '../../content.js';
 import { knownHandle, visiblePeople } from './visibility.js';
 import { statusOf } from '../../knowledge.js';
@@ -50,7 +51,10 @@ export function growthModel(s, content) {
     const manuals = carriedObjects(s, content).filter((o) => heldUnits(s, o.id) && profileOf(content, o)?.kind === 'skill_source' && profileOf(content, o).source === 'manual')
         // GV-10 (.317): what it teaches and, where it cannot now, the engine's reason (no hidden teacher data)
         .map((o) => { const n = sourceNow(s, content, o); return { id: o.id, name: o.name, ...(n?.teaches ? { teaches: n.teaches } : {}), ...(n?.refuse ? { why: n.refuse } : {}) }; });
-    const skills = Object.keys(sh.skills || {}).map((id) => ({ id, name: skillOf(content, id, s)?.name || id })).filter((x) => x.name && !/basic attack/i.test(x.name));
+    const skills = Object.keys(sh.skills || {}).map((id) => {
+        const k=skillOf(content,id,s), need=sheetNeed(k,sh,content);
+        return {id,name:k?.name || id,...(need?{why:'Needs '+need}:{})};
+    }).filter((x) => x.name && !/basic attack/i.test(x.name));
     const teachers = visiblePeople(s).filter((id) => s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && teachingCommitment(s, id))
         .map((id) => ({ id, label: knownHandle(s, content, id) }));
     // .282 K10 (GPT-281-E7-06): two goals of one kind are told apart by technique, Rank, discipline, source and progress

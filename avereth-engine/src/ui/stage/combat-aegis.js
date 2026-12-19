@@ -15,7 +15,7 @@ export function survivingWard(result,after) {
     const wards=after.encounter.combatants.pc.current.effects.filter(e=>e?.kind==='barrier' && e.source==='pc' && e.hp>0);
     if(wards.length!==1)return null;
     const candidates=result.timeline.filter(e=>e.kind==='skill' && e.actor==='pc' &&
-        ['mage.arcane_ward','mage.focused_ward'].includes(e.skill) &&
+        e.barrier &&
         e.skillName && e.skillName===wards[0].name && e.round!=null && e.round===wards[0].round);
     return candidates.length===1 ? candidates[0] : null;
 }

@@ -1,3 +1,5 @@
+import {skillSummary} from '../../context.js';
+import {combatSlot} from '../../combat.js';
 import {perception} from './awareness.js';
 import { chooseHero } from './look-panel.js';
 import { actorLayer } from './actor-layer.js';
@@ -90,7 +92,7 @@ export function creation(host,api){
     // and its pool; a Skill of two pools stays chosen when the style changes. One style: its pool, as before.
     const styles=startStyles(c,s.creation.class,rulesetOf(s));
     const max=c.start.creation.choose_skills;
-    let style=0;
+    let style=0, inspected=null;
     const selected=new Set();
     function detail(a) {
         return [a.cost?.amount!=null?a.cost.amount+' '+a.cost.resource.toUpperCase():null,a.range?.band,
@@ -104,6 +106,7 @@ export function creation(host,api){
         <strong>${esc(x.name)}</strong><small>${esc(x.text || '')}</small></button>`).join('')}</section>`:''}
       <p class="avs-kit" data-avs-kit></p>
       <div data-avs-pool></div>
+      <p class="avs-technique" aria-live="polite"></p>
       <button disabled type="button" data-begin>Send selection</button></div>`;
     const submit=host.querySelector('[data-begin]');
     const pool=host.querySelector('[data-avs-pool]');
@@ -112,6 +115,9 @@ export function creation(host,api){
     function paint(){
         host.querySelectorAll('[data-style]').forEach((b,i)=>b.setAttribute('aria-checked',String(i===style)));
         kit.textContent='Starter gear: '+[...gear(styles[style]),...contains(styles[style])].join(' · ');
+        const current=skillOf(c,inspected || ids()[0],s);
+        const slot=combatSlot({kind:current.attack?'attack':'skill',skill:current.id},c,s);
+        host.querySelector('.avs-technique').textContent=slot.toUpperCase()+' · '+skillSummary(current).replaceAll(' | ',' · ');
         pool.innerHTML=ids().map(id=>{
             const a=skillOf(c,id,s);
             return `<button type="button" data-start="${esc(id)}" aria-pressed="${selected.has(id)}"><strong>${esc(a.name)}</strong>
@@ -119,6 +125,7 @@ export function creation(host,api){
         }).join('');
         pool.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{
             const id=b.dataset.start;
+            inspected=id;
             if(selected.has(id))selected.delete(id);
             else if(selected.size<max)selected.add(id);
             else api.notify('Unpin a highlighted skill first.');
@@ -127,7 +134,7 @@ export function creation(host,api){
         submit.disabled=api.blocked || selected.size!==max;
     }
     host.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{
-        style=Number(b.dataset.style);
+        style=Number(b.dataset.style); inspected=null;
         for(const id of [...selected]) if(!ids().includes(id))selected.delete(id);
         paint();
     });

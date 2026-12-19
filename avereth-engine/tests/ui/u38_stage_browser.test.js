@@ -24,6 +24,10 @@ import {loadContentPack} from '/src/content.js';
 import {installStage} from '/src/ui/stage/frame.js';
 import {remember} from '/src/ui/stage/preferences.js';
 import {nativeAction} from '/src/v4/native_actions.js';
+import {playerTurn} from '/src/engine.js';
+import {playerTurnV4} from '/src/v4/turn.js';
+import {validateActionSelection} from '/src/action_input.js';
+import {tradeDraft} from '/src/trade_input.js';
 const by=id=>document.getElementById(id);
 const id=new URLSearchParams(location.search).get('id');
 const {chat,receipt,state:first}=await fetch('/sample/'+id).then(r=>r.json());
@@ -42,8 +46,16 @@ const sent=[];
 by('send_but').disabled=false;
 by('send_but').onclick=()=>{
     const text=by('send_textarea').value.trim();by('send_textarea').value='';
-    const r=nativeAction(state,content,text,chat.length);
-    sent.push({text,ok:!!r?.state});
+    const draft=composer.selected();
+    let r;
+    if(state.mode==='creation') r=playerTurn(state,content,text);
+    else if(draft?.tradeRoutine){
+        const valid=validateActionSelection(draft.selection,state,content);
+        const trade=tradeDraft(state,content,draft.selection);
+        if(!valid.ok || !trade.routine || trade.label!==text) throw new Error('Rejected stale trade');
+        r=playerTurnV4(state,content,text,{c:true,panelUnlessOpen:true,commands:valid.mapped.commands});
+    } else r=nativeAction(state,content,text,chat.length);
+    sent.push({text,ok:!!r?.state,events:r?.events?.map(e=>e.t)});
     if(r?.state){state=r.state;version++;}
     composer.refresh();stage.schedule();
 };
@@ -120,13 +132,18 @@ async function stage(t, samples) {
     };
 }
 
-test('U38-02 in the stage: the original i57 puts the bought quiver on in the fitting room and takes it off by the same plan', { skip }, async (t) => {
+for(const width of [1440,760]) test('U38-02 in the stage at '+width+': the original i57 puts the bought quiver on in the fitting room and takes it off by the same plan', { skip }, async (t) => {
     const { page, open, visible, book } = await stage(t, { i57: { chat: [msg('The fletcher wraps the quiver.')], state: u38At(57) } });
+    await page.setViewportSize({width,height:900});
     await open('i57');
     await book('inventory');
     assert.match(await visible('.quiverBox').innerText(), /5 \/ 5 AT HAND · 3 IN POUCH[\s\S]*In pack: common F-Rank Quiver \(holds 20\)/i);
     await visible('.quiverBox button:has-text("Put on quiver")').click();
+    const slot = visible('.outfit [data-slot="offhand"]');
+    assert.match(await slot.innerText(), /Empty/i);
+    assert.equal(await slot.locator('i path').getAttribute('d'),'M4 4H20V20H4ZM8 12H16');
     await visible('button:has-text("Capacity 20")').click();
+    await fits(page,'.outfit,.outfitBody,.socketList,.fittingBag,.fittingEffects,.choosePlace');
     await visible('button:has-text("Apply changes")').click();
     await page.waitForFunction(() => window.__u38.sent.length === 1);
     assert.deepEqual(await page.evaluate(() => window.__u38.sent.map((x) => [x.text.split(' ')[0], x.ok])), [['#outfit', true]]);
@@ -151,3 +168,78 @@ test('U38-06 in the stage: an ordinary walk away from his arrows says once that 
     await note.filter({ hasText: 'left behind' }).waitFor();
     assert.equal(await note.innerText(), `${n} ${n === 1 ? 'arrow' : 'arrows'} left behind (${n} Standard Arrow): lost.`);
 });
+
+async function fits(page,selector) {
+    const bad=await page.locator(selector).evaluateAll(els=>els.filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+2)
+        .map(e=>[e.className,e.scrollWidth,e.clientWidth,e.textContent.slice(0,40)]));
+    assert.deepEqual(bad,[],selector+' overflow '+JSON.stringify(bad));
+}
+
+for(const width of [1440,760]) {
+    test('U38 · all six live choices, spellbook and practice at '+width, {skip}, async t=>{
+        const {page,open,visible}=await stage(t,{start:{state:new Game(c).state,chat:[msg('Choose a class.')] }});
+        await page.setViewportSize({width,height:900});
+        for(const cls of ['warrior','rogue','mage']) {
+            const styles=c.start.rulesets[2].starter_styles[cls];
+            for(const [index,style] of styles.entries()){
+                await open('start');
+                await page.locator('.av-classes [data-start]').filter({hasText:new RegExp(cls,'i')}).click();
+                await page.locator('.av-look [data-begin]').click();
+                await page.locator('[data-style="'+index+'"]').click();
+                const ids=style.pool.slice(0,2);
+                const k=c.skills.get(ids[0]);
+                const summary=await page.innerText('.avs-technique');
+                assert.ok(summary.includes(k.name) && summary.includes(k.cost.amount+' '+k.cost.resource.toUpperCase()),summary);
+                assert.ok(summary.includes(k.effect_text),summary);
+                if(k.offhand) assert.ok(summary.includes('offhand'));
+                if(k.attack) assert.match(summary,/Raw =/);
+                await fits(page,'#avs-stage,.avs-create,.avs-technique,.avs-kit,.avs-styles,[data-start]');
+                for(const id of ids) await page.locator('[data-start="'+id+'"]').click();
+                await page.locator('.avs-create [data-begin]').click();
+                await page.waitForFunction(()=>window.__u38.state().mode==='story');
+                const s=await page.evaluate(()=>window.__u38.state());
+                assert.equal(s.creation.style,style.id);
+                assert.equal(s.entities.pc.sheet.gold,50);
+                assert.ok(ids.every(id=>s.entities.pc.sheet.skills[id]));
+                if(style.id==='rogue.bow')assert.equal(s.entities.pc.sheet.inventory.standard_arrow,20);
+                await page.locator('.avs-head nav [data-avs-open=spellbook]').click();
+                await visible('.skillItem:has-text("'+k.name+'")').click();
+                await visible('.skillDetail').filter({hasText:k.name}).waitFor();
+                const text=await visible('.skillDetail').innerText();
+                assert.ok(text.includes(k.name) && text.includes(k.cost.amount+' '+k.cost.resource.toUpperCase()),text);
+                await fits(page,'.skillDetail,.skillItem,#avs-book');
+                if(style.id!=='rogue.bow') continue;
+                await visible('[data-a=learn]').click();
+                const lesson=page.locator('.bb-lesson').filter({hasText:k.name});
+                await lesson.getByRole('button',{name:'Practice'}).click();
+                await page.waitForFunction(()=>window.__u38.sent.some(x=>x.text.startsWith('#practice')));
+                const after=await page.evaluate(()=>window.__u38.state());
+                assert.equal(after.clock.minute-s.clock.minute,60);
+                assert.equal(after.entities.pc.sheet.skills[k.id].pp,18);
+                await fits(page,'#avs-stage,#avs-book');
+            }
+        }
+    });
+    test('U38 · checkout at the fletcher at '+width, {skip}, async t=>{
+        const state=u38At(54);
+        state.entities.pc.sheet.gold=200;
+        const {page,open}=await stage(t,{shop:{state,chat:[msg('At the fletcher.')] }});
+        await page.setViewportSize({width,height:900});
+        await open('shop');
+        await page.locator('.avs-head nav [data-avs-open=trade]').click();
+        await page.locator('select[aria-label="Trading partner"]').selectOption('npc.shop_85d8bd68_smith');
+        await page.locator('.ct-sign strong').filter({hasText:'Fletcher'}).waitFor();
+        await page.getByLabel('Quantity Standard Arrow',{exact:true}).fill('40');
+        const negotiate=page.getByRole('button',{name:'Negotiate'});
+        assert.equal(await negotiate.evaluate(el=>getComputedStyle(el).whiteSpace),'nowrap');
+        await page.locator('.ct-foot').getByRole('button',{name:/View cart/}).click();
+        await fits(page,'#avs-stage,#avs-book,.ct-main,.ct-focus,.ct-scroll,.ct-foot,.ct-card,.ct-qty');
+        await page.locator('.ct-foot').getByRole('button',{name:/Buy.*40 Gold/}).click();
+        await page.waitForFunction(()=>window.__u38.sent.length===1);
+        const [after,sent]=await page.evaluate(()=>[window.__u38.state(),window.__u38.sent]);
+        assert.equal(sent[0].events.filter(x=>x==='transaction.completed').length,1);
+        assert.equal(after.entities.pc.sheet.gold,160);
+        const arrows=s=>Object.values(s.objects).filter(o=>o.holder?.entity==='pc' && /Standard Arrow/.test(o.name)).reduce((n,o)=>n+o.qty,0);
+        assert.equal(arrows(after)-arrows(state),40);
+    });
+}

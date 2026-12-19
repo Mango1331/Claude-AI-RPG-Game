@@ -377,11 +377,12 @@ export function plannerSystem(vocab, { fight = false, fieldWork = false } = {}) 
     return [interpreterSystem(storyVocab, { needs: true, plan: true }), '', RELATION_RULE, '', UNLISTED_RULE, '', CONTRACT_RULES, '', HANDOVER_RULES, '', ORDER_RULES, '', LEARNING_RULES, '', mech, '', PLAIN_FORMAT].join('\n');
 }
 
-function skillText(skill) {
+function skillText(skill,content,state) {
     const area = (skill.effects || []).some((e) => e.kind === 'area');
     const bits = [skill.attack ? 'attack' : 'not an attack'];
     if (skill.attack) bits.push(area ? (skill.effects.some(e => e.shape === 'target_band') ? 'area: name a target to choose ONE band within reach, or null only if exactly one visible reachable opposing band is unambiguous after declared movement; opponents in that band after movement, plus explicit NPC targets; other bands unaffected' : 'area: opponents ENGAGED with Alaric; explicit NPC targets remain attackable') : 'single target');
     if (skill.range?.band && skill.attack) bits.push(`reaches ${skill.range.band}`);
+    if (!skill.attack) bits.push(combatSlot({kind:'skill',skill:skill.id},content,state)+' action');
     if (!skill.attack) bits.push(...(skill.effects || []).map((e) => e.kind.replace(/_/g, ' ')));
     if (skill.cost?.amount) bits.push(`${skill.cost.amount} ${skill.cost.resource.toUpperCase()}`);
     if (skillRequirements(skill)) bits.push("Requires " + skillRequirements(skill));
@@ -408,7 +409,7 @@ export function planContext(state, content, catalog) {
     const known = Object.keys(actionsOf(sheet, content, rulesetOf(state), state));
     // 9C completion: a Skill that evolved from one of his carries the old name too (he may still call it by it)
     const from = Object.fromEntries((sheet.skill_history || []).map((h) => [h.evolved_to, h.name || skillOf(content, h.id, state)?.name || h.id]));
-    const skills = known.map((id) => skillOf(content, id, state)).map((sk) => ({ id: sk.id, name: sk.name, text: `${skillText(sk)}${from[sk.id] ? ` · evolved from ${from[sk.id]} (the old name means this Skill now)` : ''}` }));
+    const skills = known.map((id) => skillOf(content, id, state)).map((sk) => ({ id: sk.id, name: sk.name, text: `${skillText(sk,content,state)}${from[sk.id] ? ` · evolved from ${from[sk.id]} (the old name means this Skill now)` : ''}` }));
     let opponents = [];
     const enc = state.encounter;
     if (enc) {
@@ -495,7 +496,7 @@ export function plannerRequest(vocab, ctx, text, { recent = '', previous = null,
     const user = plannerUser(ctx, text, { recent });
     const messages = [{ role: 'system', content: system }, { role: 'user', content: user }];
     if (ctx.fight || ['attack','phase','sprint'].includes(ctx.actionInput?.selection.kind))
-        messages.push({role:'system',content:'Use equip in an active fight only for an explicitly chosen change to a carried weapon (object id, slot weapon). It spends the minor. Never add unequip. A normal combat turn allows one major and one minor in declared order. A one-band move, movement skill or {"type":"sidestep","quote":"exact words"} is a minor. Sidestep reduces ranged damage; it changes no band. Flee takes the whole turn, as a sprint (move with sprint true: two bands) does. A selected strike and an explicitly ordered complementary step are compatible.'});
+        messages.push({role:'system',content:'Use equip in an active fight only for an explicitly chosen change to a carried weapon (object id, slot weapon). It spends the minor. Never add unequip. A normal combat turn allows one major and one minor in declared order. A one-band move or {"type":"sidestep","quote":"exact words"} is a minor. Movement skills use their listed action slot. Sidestep reduces ranged damage; it changes no band. Flee takes the whole turn, as a sprint (move with sprint true: two bands) does. A selected strike and an explicitly ordered complementary step are compatible.'});
     if(ctx.fight || ctx.skills?.some(s=>s.text?.includes('ONE band')))
         messages[0].content+='\nCombat options: move.direction ("left" = negative, "right" = positive) only for explicit travel on the line. A side alone means target null. Movement and attack can name different targets. On target-band use_skill add expected_band (ENGAGED, SHORT, MEDIUM or LONG) only for an explicitly fixed band with its reference target. Otherwise follow the named target. Example: move {dir:"away",target:null,direction:"right"} then use_skill {skill:"mage.arcane_wave",target:"mon.x1",expected_band:"SHORT"}.';
     if (ctx.actionInput) messages.push({role:'user',content:`HOST HUD SELECTION (typed player input, not story): ${JSON.stringify(ctx.actionInput.selection)}\nConsider it together with the PLAYER MESSAGE before any action is executed. The COMPLETE outer answer object is {"commands":[...],"hud_binding":{"id":"${ctx.actionInput.selection.id}","decision":"use","seqs":${JSON.stringify(hudCommands(ctx.actionInput.selection).map((c)=>c.seq))}}}. hud_binding is a sibling of commands at the ROOT, never a field inside a command. Use decision:"conflict" when the player contradicts the choice. Bind the exact selected IDs using the existing commands. Bound commands need no invented quote. Preserve any real conditions with needs. Use conflict for negation, replacement or incompatible choices; do not silently change or duplicate the selection. Additional commands still require exact quotes. No action has been booked yet.`});

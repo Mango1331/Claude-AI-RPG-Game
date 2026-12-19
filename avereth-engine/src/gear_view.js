@@ -33,7 +33,7 @@ function sample(sheet,content,def,skill) {
     return always.stat[x.stat] + combat.stat[x.stat];
 }
 
-export function compareEffects(state,content,before,next) {
+export function compareEffects(state,content,before,next,{bindings=true}={}) {
     const result = [], caps = passiveRules(content).total;
     const costSkills = new Set();
     for (const slot of ['weapon','offhand','armor','clothing']) {
@@ -77,7 +77,7 @@ export function compareEffects(state,content,before,next) {
             (gain < (x.value ?? x.pct) ? ` · capped at ${format(cap)}${unit}` : ''));
     }
     const a=passiveTotals(before,content), b=passiveTotals(next,content);
-    for (const id of Object.keys(next.skills || {})) {
+    if (bindings) for (const id of Object.keys(next.skills || {})) {
         const skill = skillOf(content, id, state);
         const was = sheetNeed(skill, before, content), now = sheetNeed(skill, next, content);
         if (was !== now) result.push(`${skill.name} · ${now ? 'needs ' + now : 'available'}`);

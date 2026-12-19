@@ -278,6 +278,8 @@ body.avs-selection:has(#avs-stage.avs-fighting) #avereth-action-choices,body:not
 #avs-stage .avs-eye[data-awareness=unaware]{color:#94e4d5}
 .avs-troupe .avs-eye,.avs-interact .avs-eye{margin-top:3px}
 
+/* A visible book can extend below the stage. Its own z-index cannot escape the stage stacking context. */
+#avs-stage:has(.avs-sheet:not([hidden])){z-index:11}
 /* The atelier has its own book header and return control. */
 body.avs-active #avs-stage .avs-sheet:is([data-book=character],[data-book=growth],[data-book=inventory],[data-book=spellbook]){
     inset: calc(var(--avs-top) + 2px) 1vw max(8px,env(safe-area-inset-bottom)); z-index:12;
@@ -362,3 +364,7 @@ body.avs-active #avs-stage .avs-sheet:is([data-book=character],[data-book=growth
 
 .avs-step-receipt{position:absolute;left:50%;top:12%;transform:translateX(-50%);z-index:5;pointer-events:none;
     padding:.35em .8em;border:1px solid #bc9a67;border-radius:.5em;background:#1a1815ed;color:#ffe8b7;white-space:nowrap}
+
+.avs-create[data-avs-styles]{box-sizing:border-box;min-width:0;max-height:100%;overflow:auto;align-self:safe center}
+.avs-create .avs-technique{max-width:76ch;margin:0 auto 12px;color:#e8dfcd;font:14px/1.45 AvText,sans-serif;overflow-wrap:anywhere}
+.avs-create[data-avs-styles] [data-start]{gap:3px;padding:7px;white-space:normal;overflow-wrap:anywhere}

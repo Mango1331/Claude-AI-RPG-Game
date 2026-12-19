@@ -51,7 +51,7 @@ export function propType(name) {
         /\b(?:(?:long|short)?bow|(?:kurz|lang|jagd)?bogen)\b/i.test(words)?'bow':
         /\b(?:\w*sword|blade|sabre|saber|rapier|machete|(?:lang|kurz)?schwert)\b/i.test(words)?'sword':
         /\b(?:\w*staff|wand|rod|(?:zauber|wander)?stab)\b/i.test(words)?'staff':
-        /\b(?:focus|fetish|orb)\b/i.test(words)?'focus':'';
+        /\b(?:focus|runebook|fetish|orb)\b/i.test(words)?'focus':'';
 }
 
 // The class and equipment remain on the sheet after evolution. A public

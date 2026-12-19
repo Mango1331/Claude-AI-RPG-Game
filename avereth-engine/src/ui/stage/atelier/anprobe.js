@@ -5,7 +5,7 @@ import {icon} from './zeichen.js';
 export function atelier({dialog,current,publish,part,grade,power,badge,metric,vals,slotText,
     escape,action,hint,pressed,disable,de,delta,search}) {
     let draft;
-    const name=x=>escape(x?.name||'Leer');
+    const name=x=>escape(x?.name||'Empty');
     const changed=k=>Object.hasOwn(draft.changes,k);
     const previous=k=>draft.base.worn.find(x=>x.slot===k);
     const headline=(t,n='')=>`<div class="sectionHead"><h3>${t}</h3><small>${n}</small></div>`;
@@ -37,7 +37,7 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
             const summary=dirty?`<span class="replaced">${name(old)}</span><strong>→ ${next?name(next):'Unequip'}</strong>`:
                 `<strong>${name(old)}</strong>`;
             return `<div class="place ${dirty?'modified':''}" data-slot="${k}">
-              ${action('place:'+k,(next?part(next,39):`<i>${icon('shield',21)}</i>`)+
+              ${action('place:'+k,(next?part(next,39):`<i>${icon('empty',21)}</i>`)+
                 `<span><small>${slotText[k]}</small>${summary}${feature}</span>`,'choosePlace',pressed(k===slot))}
               ${dirty?action('undo:'+k,icon('reset',19),'undo',hint(slotText[k]+' Undo')):''}
             </div>`;
@@ -86,6 +86,8 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
         const keys=Object.keys(vals),updated=keys.filter(k=>base.values[k]!==next.values[k]);
         const prominent=updated.length?updated:['atk','matk','def','mdef'];
         const abilities=base.skills.flatMap(s=>{
+            const need=next.requirements[s.id];
+            if (s.needs!==need) return [`<div class="impact">${badge(s,30)}<span>${name(s)}</span><b>${need?'Needs '+escape(need):'Available'}</b></div>`];
             const a=power(s,base.values,base.effective),b=power(s,next.values,next.effective);
             if(a==null||a===b)return [];
             return [`<div class="impact">${badge(s,30)}<span>${name(s)}<small>${metric(s)}</small></span>

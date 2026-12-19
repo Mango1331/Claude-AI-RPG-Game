@@ -204,3 +204,26 @@ test('B5 | contact, recovery and ambush use the observed band and individual str
     assert.ok(b.hits[0].critical);
     assert.equal(b.hits[0].crit,undefined);
 });
+
+test('All six U38 kits animate the booked actions and hits of their real pools',()=>{
+    const expected={'rogue.blind_angle':'dodge','rogue.reedline_shot':'bow','warrior.bell_catch':'guard',
+        'warrior.wake_cut':'guarded','mage.folded_road':'blink','mage.forked_ember':'bolt'};
+    const checked=new Set();
+    for(const cls of classes) for(const st of startStyles(content,cls.id)) for(const id of st.pool) {
+        const {actions,record,skill,result}=fixture(id);
+        const first=actions[0];
+        assert.ok(first,id);
+        assert.notEqual(first.recipe.source,'fallback',id);
+        if(expected[id]){
+            assert.equal(first.recipe.fx,expected[id],id);
+            checked.add(id);
+        }
+        if (skill.attack) assert.equal(actions.flatMap(a=>a.hits).length,record.strikes.length,id);
+        if (id==='mage.folded_road') assert.ok(result.timeline.some(e=>e.shimmer));
+        if (id==='mage.forked_ember') {
+            assert.equal(actions.length,2);
+            assert.equal(actions[1].e.cost,null);
+        }
+    }
+    assert.equal(checked.size,6);
+});

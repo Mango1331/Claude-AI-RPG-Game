@@ -71,6 +71,8 @@ export function motionOf(skill) {
         if (magical) shape = area ? 'wave' : 'bolt';
         else if (skill.attack.damage_type==='physical') {
             if (skill.ammo) shape = 'bow';
+            else if (skill.attack.uses==='MATK') shape = 'stone';
+            else if (kinds.has('post_attack_temp_mdef')) shape = 'storm';
             else if (area) shape = skill.range?.band==='ENGAGED' ? 'cleave' : 'fan';
             else if (kinds.has('post_attack_temp_def')) shape = 'guarded';
             else if (skill.range?.extra_band) shape = precise ? 'lunge' : 'charge';
@@ -81,6 +83,7 @@ export function motionOf(skill) {
     else if (kinds.has('barrier')) shape = 'ward';
     else if (kinds.has('incoming_damage_reduction') || kinds.has('damage_reduction_next')) shape = 'deflect';
     else if (kinds.has('temp_def') || kinds.has('temp_mdef')) shape = 'guard';
+    if (!shape && kinds.has('next_attack_buff')) shape='guard';
     if (!shape) return null;
     const complexity=skill.complexity===3 ? 1.15 : skill.complexity===2 ? 1.06 : 1;
     const accent=['S','A','B','C'].includes(skill.rank)?1.21:['D','E'].includes(skill.rank)?1.11:1;

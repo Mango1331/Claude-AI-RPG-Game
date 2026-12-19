@@ -1,10 +1,10 @@
-import { skillRequirements } from "../../derived.js";
+import { skillSummary } from '../../context.js';
 import { restoreText } from '../../v4/items.js';
 import {gearFeature} from '../../gear.js';
 import { tradeDraft, offerRows } from '../../trade_input.js';
 import { shopKind } from '../../v4/counter.js';
 import { learningNeed } from '../../v4/growth.js';
-import { knownHandle } from '../model/visibility.js';
+import { knownHandle, knownRole } from '../model/visibility.js';
 import { el, line, button } from './guild-widgets.js';
 import { art } from './counter-art.js';
 import { counter, ware } from './interlude-art.js';
@@ -62,7 +62,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
     const stage = el('div','ct-stage ct-'+kind);
     const hero = el('div','ct-hero'), vendor = el('div','ct-vendor'), desk = el('div','ct-desk'), sign = el('div','ct-sign');
     const who = knownHandle(s,content,party);
-    sign.append(el('small','',s.scene.place),el('strong','',titles[kind]));
+    sign.append(el('small','',s.scene.place),el('strong','',kind==='smith' && /\bfletcher\b/i.test(knownRole(s,party)) ? 'Fletcher' : titles[kind]));
     desk.innerHTML = counter;
     const token = el('div','ct-token');
     stage.append(sign, vendor, desk, token, hero, el('span','ct-name',who));
@@ -229,7 +229,9 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
         } else if (p?.kind === 'restore') {
             detail.append(el('p','',line('On use','+' + restoreText(s,content,p),p.uses + ' Use')));
         } else if (p?.kind === 'skill_source') {
-            detail.append(el('p','',line(p.title, p.rank, p.name || p.fn, skillRequirements(content.skills.get(p.skill)))),el('small','','Purchase only · use separately to learn'));
+            const card=content.skills.get(p.skill);
+            detail.append(el('p','',card ? skillSummary(card) : line(p.title, p.rank, p.fn)),
+                el('small','',p.source==='manual' ? 'Study after purchase in Growth · Practice' : 'Purchase only · use separately to learn'));
         } else if (l.kind === 'service') {
             const info = {lodging:'Pay for lodging · rest separately',meal:'Pay for meal · eat separately',
                 healing:'Immediate treatment · up to ' + content.rules.recovery.treatment_pct + ' % of max HP',

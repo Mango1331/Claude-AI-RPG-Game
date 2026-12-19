@@ -2,7 +2,7 @@ import {propType} from '../portraits.js';
 import {atelier} from './anprobe.js';
 import {slotText} from '../../model/outfit.js';
 import {rig} from '../rig.js';
-import {deriveCharacter,rawPower,rawPowerText} from '../../../derived.js';
+import {skillRequirements,deriveCharacter,rawPower,rawPowerText} from '../../../derived.js';
 import {effectValue} from '../../../skills.js';
 import {effectiveStats} from '../../../passives.js';
 import {icon,art} from './zeichen.js';
@@ -39,7 +39,7 @@ const meter=(v,max,kind='')=>`<span class="meter ${kind}"><i style="width:${Math
 const options=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}" ${k===v?'selected':''}>${escape(t)}</option>`).join('');
 const select=(key,o,v,t)=>`<select data-select="${key}" ${hint(t)}>${options(o,v)}</select>`;
 const sig=(title,body='')=>`<div class="eyebrow">${title}</div>${body}`;
-const focusArt=s=>s.name.match(/Lance/)?'lance':s.name.includes('Ember')?'flame':s.name==='Twin Needles'?'knife':
+const focusArt=s=>s.ammo?'bow':s.offhand==='shield'?'shield':s.motion?.shape==='blink'?'blink':s.name.match(/Lance/)?'lance':s.name.includes('Ember')?'flame':s.name==='Twin Needles'?'knife':
     s.name==='Deflect'?'shield':s.name==='Cleave'?'axe':s.name==='Long Lunge'?'spear':s.name==='Razor Cut'?'knife':
     s.motion?.shape==='wave'?'wave':s.name.includes('Ward')||s.name==='Storm Shell'?'ward':s.name==='Blink'?'blink':s.attack?.damage_type==='physical'?'sword':'spark';
 const badge=(s,size)=>art(focusArt(s),size,s.name.includes('Frost')||s.name.includes('Rimed')?193:
@@ -107,7 +107,7 @@ function pools(){
 function slots(){
     return `<div class="slots">${Object.entries(slotText).map(([k,t])=>{
         const item=state.worn.find(w=>w.slot===k);
-        return action('slot:'+k,(item?part(item):icon('shield',26))+`<small>${t}</small>`,'socket',hint([t,item?.name||'Leer',item?.feature].filter(Boolean).join(' · ')));
+        return action('slot:'+k,(item?part(item):icon('empty',26))+`<small>${t}</small>`,'socket',hint([t,item?.name||'Empty',item?.feature].filter(Boolean).join(' · ')));
     }).join('')}</div>`;
 }
 function halo(){
@@ -204,10 +204,10 @@ function character(){
             ${action('learn','Study & practice','outline')}</div>
         </div>`;
 }
-const group=s=>s.attack?'Attack':s.name==='Blink'?'Move':metric(s)==='Healing'?'Healing':'Defense';
+const group=s=>s.attack?'Attack':s.effects?.some(e=>e.kind==='reposition')?'Move':metric(s)==='Healing'?'Healing':'Defense';
 const price=s=>s.paid?s.paid+' '+s.cost.resource.toUpperCase():'Free';
 const range=s=>ranges[s.range?.band]||'Self';
-const origin=s=>s.was?'Evolution':s.origin==='stone'?'Skill stone':s.origin==='self_development'?'Self-taught':s.basic?'Basis':s.origin==='manual'?'Manual':s.dynamic?'Learned':'Class skill';
+const origin=s=>s.was?'Evolution':s.origin==='stone'?'Skill stone':s.origin==='self_development'?'Self-taught':s.basic?'Basis':['material','manual'].includes(s.origin)?'Manual':s.dynamic?'Learned':'Class skill';
 const trail=s=>`<div class="trail">${[1,2,3,4,5].map(i=>`<span class="${i<=s.prof?'earned':''}">P${i}</span>`).join('')}</div>
     ${s.prof===5?'<strong>Mastered · P5</strong>':`<div class="row">${meter(s.pp,s.need,'pp')}<small>${s.pp} / ${s.need} PP</small></div>`}`;
 function skillDetail(s,full=false){
@@ -220,6 +220,8 @@ function skillDetail(s,full=false){
         <h3>${escape(s.name)}</h3></div></div>
         <div class="fractions">${pair('Cost',price(s))}${pair('Range',range(s))}${pair(val==null?'Area':metric(s),val==null?group(s):de(val))}</div>
         <p>${effectLine(s)}${s.effectsNow.length && metric(s)!=='Barrier'?' · '+escape(s.effectsNow.join(' · ')):''}</p>
+        ${skillRequirements(s)?`<p>${s.needs?'Needs '+escape(s.needs):'Requires '+escape(skillRequirements(s))}${s.ammo?' · '+s.ammo.qty+' arrow'+(s.ammo.qty>1?'s':''):''}</p>`:''}
+        ${s.effect_text && (s.attack || s.effects?.some(e=>e.kind==='barrier')) ? `<p>${escape(s.effect_text)}</p>` : ''}
         ${trail(s)}
         ${s.was?`<div class="lineage">${escape(s.was)}　→　${escape(s.name)}</div>`:''}
         ${full?`<hr>${s.attack?`<details class="math"><summary>Base power per hit · breakdown</summary><p>${escape(rawPowerText(s,state.effective,state.values))}</p>

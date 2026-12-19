@@ -41,7 +41,7 @@ export function atelierModel(api) {
         if(!skill)return [];
         const previous=log.previous.get(key);
         const history=log.progress.get(key)||[];
-        return [{...skill,id:key,tags:skill.tags||[],origin:skill.origin?.kind,was:previous?.name,
+        return [{...skill,id:key,tags:skill.tags||[],origin:s.growth?.done?.some(g=>g.skill===key && g.key?.startsWith('mat:'))?'manual':skill.origin?.kind,was:previous?.name,
             prof:t.prof,pp:t.pp,need:promotionPp(c,skill,s),paid:skillCostAmount(c,skill,t.prof,cost,true),
             history,motion:motionOf(skill),effectsNow:effectsNow(c,skill,effective,t.prof,ruleset),
             // MV-09: learned, but not usable with the weapon in hand now (the fight's own rule)
@@ -86,7 +86,8 @@ export function atelierModel(api) {
         const result=pairs.length?previewOutfit(s,c,pairs):{ok:true,state:s};
         if(!result.ok)throw new Error(result.reason);
         const sheet=result.state.entities.pc.sheet;
-        return {items,sheet,notes:compareEffects(s,c,sh,sheet),weaponSkill:weaponAttackOf(sheet,c,ruleset)?.skill,command:result.command,figure:portraitOf(result.state),
+        return {items,sheet,requirements:Object.fromEntries(skills.map(k=>[k.id,sheetNeed(k,sheet,c)])),
+            notes:compareEffects(s,c,sh,sheet,{bindings:false}),weaponSkill:weaponAttackOf(sheet,c,ruleset)?.skill,command:result.command,figure:portraitOf(result.state),
             quiver:changes.quiver!==undefined?quiverView(result.state,c):bag.quiver,
             values:deriveCharacter(sheet,c),effective:effectiveStats(sheet,c)};
     }
@@ -94,7 +95,7 @@ export function atelierModel(api) {
     return {pc,avatar:current.figure,weaponSkill:current.weaponSkill,thin:sh,ruleset,pack,worn,values:current.values,effective:current.effective,
         passives,skills,project,attributes:growth.stats,offers:growth.offers,calm:growth.calm && !bag.foes,
         quiver:bag.quiver,quiverCalm:bag.calm && !bag.foes,quiverWhy:!bag.calm?'Not during a fight':bag.foes?'Not while foes are at hand':null,
-        training:growth.learning.skills.map(x=>x.id),slots:passiveSlots(c),turn:s.turn,
+        training:growth.learning.skills.filter(x=>!x.why).map(x=>x.id),slots:passiveSlots(c),turn:s.turn,
         campaign:api.profile+'.'+log.seed,label:'Avereth',book:chapters(log,[...pack,...worn])};
 }
 

@@ -417,3 +417,7 @@
 @container guild (min-width:721px){
     .ct-main .ct-tools{position:sticky;top:0;z-index:1;background:#0f191cf7;padding-block:.4em}
 }
+
+.ct-main .ct-focus { flex-wrap:wrap; }
+.ct-main .ct-focus strong { min-width:0;flex:1 1 11em;overflow-wrap:anywhere; }
+.ct-main .ct-focus button { flex:none;white-space:nowrap; }

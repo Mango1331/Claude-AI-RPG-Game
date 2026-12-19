@@ -1,0 +1,124 @@
+{
+  "browser": "156.0.8078.79",
+  "data": {
+    "candidate": {
+      "journey": {
+        "party": 2,
+        "observedMs": 1925.4000000001397,
+        "fps": 51.3,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 33.399999999999636,
+        "maxMs": 183.29999999999973,
+        "over34": 1,
+        "frames": 129,
+        "ms": 2516.6000000000004,
+        "stable": true
+      },
+      "first": {
+        "fps": 55.6,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "maxMs": 116.6,
+        "over34": 2,
+        "frames": 176,
+        "ms": 3166.6,
+        "mount": 20.8,
+        "rigs": 2,
+        "TaskDurationMs": 2825.89,
+        "LayoutDurationMs": 131.9,
+        "RecalcStyleDurationMs": 119.39,
+        "ScriptDurationMs": 183.69
+      },
+      "second": {
+        "fps": 56.2,
+        "medianMs": 16.7,
+        "p95Ms": 33.2,
+        "maxMs": 83.3,
+        "over34": 1,
+        "frames": 178,
+        "ms": 3166.5,
+        "mount": 25.8,
+        "rigs": 2,
+        "TaskDurationMs": 2943.18,
+        "LayoutDurationMs": 57.08,
+        "RecalcStyleDurationMs": 122.61,
+        "ScriptDurationMs": 160.94
+      },
+      "third": {
+        "fps": 56.5,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "maxMs": 50,
+        "over34": 3,
+        "frames": 178,
+        "ms": 3149.9,
+        "mount": 15.8,
+        "rigs": 2,
+        "TaskDurationMs": 2678.11,
+        "LayoutDurationMs": 53.41,
+        "RecalcStyleDurationMs": 124.03,
+        "ScriptDurationMs": 140
+      }
+    },
+    "baseline": {
+      "journey": {
+        "party": 2,
+        "observedMs": 1689.1999999999534,
+        "fps": 56.4,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.799999999999272,
+        "maxMs": 116.70000000000027,
+        "over34": 1,
+        "frames": 142,
+        "ms": 2516.3999999999996,
+        "stable": true
+      },
+      "first": {
+        "fps": 57.5,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "maxMs": 50,
+        "over34": 2,
+        "frames": 181,
+        "ms": 3149.9,
+        "mount": 17,
+        "rigs": 2,
+        "TaskDurationMs": 2837.48,
+        "LayoutDurationMs": 56.71,
+        "RecalcStyleDurationMs": 123.76,
+        "ScriptDurationMs": 159.29
+      },
+      "second": {
+        "fps": 57.1,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "maxMs": 83.4,
+        "over34": 1,
+        "frames": 180,
+        "ms": 3149.9,
+        "mount": 31.2,
+        "rigs": 2,
+        "TaskDurationMs": 2877.38,
+        "LayoutDurationMs": 52.47,
+        "RecalcStyleDurationMs": 121.09,
+        "ScriptDurationMs": 144.04
+      },
+      "third": {
+        "fps": 53.7,
+        "medianMs": 16.7,
+        "p95Ms": 33.3,
+        "maxMs": 100.1,
+        "over34": 3,
+        "frames": 169,
+        "ms": 3149.8,
+        "mount": 17,
+        "rigs": 2,
+        "TaskDurationMs": 2787.91,
+        "LayoutDurationMs": 58.51,
+        "RecalcStyleDurationMs": 116.66,
+        "ScriptDurationMs": 138.4
+      }
+    }
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

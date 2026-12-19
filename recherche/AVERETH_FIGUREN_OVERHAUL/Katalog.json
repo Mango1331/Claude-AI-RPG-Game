@@ -1,0 +1,4761 @@
+{
+  "animals": [
+    {
+      "species": "animated bones",
+      "name": "",
+      "type": "skeleton",
+      "family": "biped",
+      "anchors": [
+        "skeleton"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "armoured skeleton",
+      "name": "the Gallery Warden",
+      "type": "warden",
+      "family": "biped",
+      "anchors": [
+        "skeleton"
+      ],
+      "sources": [
+        "loc.old_crown_catacombs"
+      ],
+      "roles": [
+        "guard"
+      ]
+    },
+    {
+      "species": "barrow guardian",
+      "name": "",
+      "type": "warden",
+      "family": "biped",
+      "anchors": [
+        "skeleton"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "bell keeper skeleton",
+      "name": "",
+      "type": "gravekeeper",
+      "family": "biped",
+      "anchors": [
+        "skeleton"
+      ],
+      "sources": [
+        "vale.bellwater-crypt"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "bone walker",
+      "name": "",
+      "type": "skeleton",
+      "family": "biped",
+      "anchors": [
+        "skeleton"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "bone warrior",
+      "name": "",
+      "type": "skeleton",
+      "family": "biped",
+      "anchors": [
+        "skeleton"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "corpse eater",
+      "name": "",
+      "type": "ghoul",
+      "family": "biped",
+      "anchors": [
+        "ghoul"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "crypt ghoul",
+      "name": "",
+      "type": "ghoul",
+      "family": "biped",
+      "anchors": [
+        "ghoul"
+      ],
+      "sources": [
+        "vale.bellwater-crypt",
+        "vale.blind-ledger"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "crypt ghoul",
+      "name": "the Last Collector",
+      "type": "ghoul",
+      "family": "biped",
+      "anchors": [
+        "ghoul"
+      ],
+      "sources": [
+        "vale.blind-ledger"
+      ],
+      "roles": [
+        "boss"
+      ]
+    },
+    {
+      "species": "flesh eater",
+      "name": "",
+      "type": "ghoul",
+      "family": "biped",
+      "anchors": [
+        "ghoul"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ghast",
+      "name": "",
+      "type": "ghast",
+      "family": "biped",
+      "anchors": [
+        "ghoul"
+      ],
+      "sources": [
+        "Anker",
+        "loc.old_crown_catacombs"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "ghasts",
+      "name": "",
+      "type": "ghast",
+      "family": "biped",
+      "anchors": [
+        "ghoul"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ghoul",
+      "name": "",
+      "type": "ghoul",
+      "family": "biped",
+      "anchors": [
+        "ghoul"
+      ],
+      "sources": [
+        "Anker",
+        "loc.old_crown_catacombs"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "ghoul lord",
+      "name": "the Ossuary Lord",
+      "type": "lord",
+      "family": "biped",
+      "anchors": [
+        "ghoul"
+      ],
+      "sources": [
+        "loc.old_crown_catacombs"
+      ],
+      "roles": [
+        "boss"
+      ]
+    },
+    {
+      "species": "ghouls",
+      "name": "",
+      "type": "ghoul",
+      "family": "biped",
+      "anchors": [
+        "ghoul"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "goblin",
+      "name": "",
+      "type": "goblin",
+      "family": "biped",
+      "anchors": [
+        "goblin"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "goblin brute",
+      "name": "",
+      "type": "brute",
+      "family": "biped",
+      "anchors": [
+        "goblin"
+      ],
+      "sources": [
+        "loc.mossback_warrens"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "goblin caster",
+      "name": "",
+      "type": "shaman",
+      "family": "biped",
+      "anchors": [],
+      "sources": [
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "goblin chief",
+      "name": "the Palisade Chief",
+      "type": "chief",
+      "family": "biped",
+      "anchors": [
+        "goblin"
+      ],
+      "sources": [
+        "loc.mossback_warrens"
+      ],
+      "roles": [
+        "guard"
+      ]
+    },
+    {
+      "species": "goblin echo caller",
+      "name": "",
+      "type": "shaman",
+      "family": "biped",
+      "anchors": [
+        "goblin_shaman"
+      ],
+      "sources": [
+        "dusk.scarp-hold"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "goblin echo caller",
+      "name": "the Throat of the Scarp",
+      "type": "shaman",
+      "family": "biped",
+      "anchors": [
+        "goblin_shaman"
+      ],
+      "sources": [
+        "dusk.scarp-hold"
+      ],
+      "roles": [
+        "boss"
+      ]
+    },
+    {
+      "species": "goblin hexer",
+      "name": "",
+      "type": "shaman",
+      "family": "biped",
+      "anchors": [
+        "goblin_shaman"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "goblin lookout",
+      "name": "",
+      "type": "scout",
+      "family": "biped",
+      "anchors": [
+        "goblin"
+      ],
+      "sources": [
+        "loc.mossback_warrens"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "goblin mystic",
+      "name": "",
+      "type": "shaman",
+      "family": "biped",
+      "anchors": [
+        "goblin_shaman"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "goblin scout",
+      "name": "",
+      "type": "scout",
+      "family": "biped",
+      "anchors": [
+        "goblin"
+      ],
+      "sources": [
+        "loc.mossback_warrens"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "goblin shaman",
+      "name": "",
+      "type": "shaman",
+      "family": "biped",
+      "anchors": [
+        "goblin_shaman"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "goblin shaman",
+      "name": "the Moss Shaman",
+      "type": "shaman",
+      "family": "biped",
+      "anchors": [
+        "goblin_shaman"
+      ],
+      "sources": [
+        "loc.mossback_warrens"
+      ],
+      "roles": [
+        "boss"
+      ]
+    },
+    {
+      "species": "goblin shamans",
+      "name": "",
+      "type": "shaman",
+      "family": "biped",
+      "anchors": [
+        "goblin_shaman"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "goblin spearman",
+      "name": "",
+      "type": "warband",
+      "family": "biped",
+      "anchors": [
+        "goblin"
+      ],
+      "sources": [
+        "loc.mossback_warrens"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "goblin warrior",
+      "name": "",
+      "type": "warband",
+      "family": "biped",
+      "anchors": [
+        "goblin"
+      ],
+      "sources": [
+        "loc.mossback_warrens"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "goblin_shaman",
+      "name": "",
+      "type": "shaman",
+      "family": "biped",
+      "anchors": [
+        "goblin_shaman"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "goblins",
+      "name": "",
+      "type": "goblin",
+      "family": "biped",
+      "anchors": [
+        "goblin"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "grain imp",
+      "name": "",
+      "type": "goblin",
+      "family": "biped",
+      "anchors": [
+        "goblin"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "hedge kobold",
+      "name": "",
+      "type": "goblin",
+      "family": "biped",
+      "anchors": [
+        "goblin"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ice quill shaman",
+      "name": "",
+      "type": "shaman",
+      "family": "biped",
+      "anchors": [
+        "goblin_shaman"
+      ],
+      "sources": [
+        "f2_habitats"
+      ],
+      "roles": []
+    },
+    {
+      "species": "kobold",
+      "name": "",
+      "type": "goblin",
+      "family": "biped",
+      "anchors": [
+        "goblin"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "kobold shaman",
+      "name": "",
+      "type": "shaman",
+      "family": "biped",
+      "anchors": [
+        "goblin_shaman"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ogre",
+      "name": "",
+      "type": "ogre",
+      "family": "biped",
+      "anchors": [
+        "ogre"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ogres",
+      "name": "",
+      "type": "ogre",
+      "family": "biped",
+      "anchors": [
+        "ogre"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "restless skeleton",
+      "name": "",
+      "type": "skeleton",
+      "family": "biped",
+      "anchors": [
+        "skeleton"
+      ],
+      "sources": [
+        "loc.old_crown_catacombs"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "risen bones",
+      "name": "",
+      "type": "bones",
+      "family": "biped",
+      "anchors": [
+        "skeleton"
+      ],
+      "sources": [
+        "loc.old_crown_catacombs"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "scarp goblin",
+      "name": "",
+      "type": "goblin",
+      "family": "biped",
+      "anchors": [
+        "goblin"
+      ],
+      "sources": [
+        "dusk.scarp-hold"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "skeletal",
+      "name": "",
+      "type": "skeleton",
+      "family": "biped",
+      "anchors": [
+        "skeleton"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "skeletal gravekeeper",
+      "name": "",
+      "type": "gravekeeper",
+      "family": "biped",
+      "anchors": [
+        "skeleton"
+      ],
+      "sources": [
+        "loc.old_crown_catacombs"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "skeleton",
+      "name": "",
+      "type": "skeleton",
+      "family": "biped",
+      "anchors": [
+        "skeleton"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "skeletons",
+      "name": "",
+      "type": "skeleton",
+      "family": "biped",
+      "anchors": [
+        "skeleton"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "troll",
+      "name": "",
+      "type": "ogre",
+      "family": "biped",
+      "anchors": [
+        "ogre"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "undead",
+      "name": "",
+      "type": "skeleton",
+      "family": "biped",
+      "anchors": [
+        "skeleton",
+        "ghoul"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "adder",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "canopy snake",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "cinder worm",
+      "name": "",
+      "type": "worm",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "eel",
+      "name": "",
+      "type": "eel",
+      "family": "coil",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "frost worm",
+      "name": "",
+      "type": "worm",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "glass eel",
+      "name": "",
+      "type": "eel",
+      "family": "coil",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "goldscale viper",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "granary adder",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ink snake",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "iron adder",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "milk worm",
+      "name": "",
+      "type": "worm",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional",
+        "nord.frozen-fold"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "mirror eel",
+      "name": "",
+      "type": "eel",
+      "family": "coil",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "oyster viper",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "quarry viper",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "reed serpent",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "reef adder",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "root adder",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "fang.heartwell"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "scree adder",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "serpent",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "snake",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "spring adder",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "viper",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "weir snake",
+      "name": "",
+      "type": "serpent",
+      "family": "coil",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "golem",
+      "name": "",
+      "type": "golem",
+      "family": "giant",
+      "anchors": [],
+      "sources": [
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "scree sentinel",
+      "name": "",
+      "type": "golem",
+      "family": "giant",
+      "anchors": [
+        "armored_beast"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "beetle",
+      "name": "",
+      "type": "beetle",
+      "family": "grotto",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "bell spirit",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "vale.bellwater-crypt"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "bell spirit",
+      "name": "the Ninth Witness",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "vale.bellwater-crypt"
+      ],
+      "roles": [
+        "boss"
+      ]
+    },
+    {
+      "species": "bell wraith",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "f2_habitats"
+      ],
+      "roles": []
+    },
+    {
+      "species": "bog wisp",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "bough spirit",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "brine spirit",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "sued.thirteenth-gate"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "brine spirit",
+      "name": "the Drowned Clerk",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "sued.thirteenth-gate"
+      ],
+      "roles": [
+        "boss"
+      ]
+    },
+    {
+      "species": "coal beetle",
+      "name": "",
+      "type": "beetle",
+      "family": "grotto",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "crystal beetle",
+      "name": "",
+      "type": "beetle",
+      "family": "grotto",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Regional",
+        "loc.glimmerdeep_grotto",
+        "cael.singing-seam"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "crystal beetle",
+      "name": "the Choir Shell",
+      "type": "beetle",
+      "family": "grotto",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "cael.singing-seam"
+      ],
+      "roles": [
+        "boss"
+      ]
+    },
+    {
+      "species": "crystal beetle queen",
+      "name": "the Glimmer Queen",
+      "type": "queen",
+      "family": "grotto",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "loc.glimmerdeep_grotto"
+      ],
+      "roles": [
+        "boss"
+      ]
+    },
+    {
+      "species": "ember beetle",
+      "name": "",
+      "type": "beetle",
+      "family": "grotto",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Regional",
+        "ash.nine-furnaces"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "fork spirit",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "frost shade",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Regional",
+        "nord.frozen-fold"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "furnace spirit",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "gale spirit",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ghost",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "glass beetle",
+      "name": "",
+      "type": "beetle",
+      "family": "grotto",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "loc.glimmerdeep_grotto"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "glass jelly",
+      "name": "",
+      "type": "slime",
+      "family": "grotto",
+      "anchors": [
+        "slime"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "graft spirit",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "fang.heartwell"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "graft spirit",
+      "name": "the Last Cutting",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "fang.heartwell"
+      ],
+      "roles": [
+        "boss"
+      ]
+    },
+    {
+      "species": "hearth wisp",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "hush spirit",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "husk slime",
+      "name": "",
+      "type": "slime",
+      "family": "grotto",
+      "anchors": [
+        "slime"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "jelly",
+      "name": "",
+      "type": "slime",
+      "family": "grotto",
+      "anchors": [
+        "slime"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "malt spirit",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "mineral slime",
+      "name": "",
+      "type": "slime",
+      "family": "grotto",
+      "anchors": [
+        "slime"
+      ],
+      "sources": [
+        "Anker",
+        "loc.glimmerdeep_grotto"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "mud spirit",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "noon shade",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "f2_habitats"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ooze",
+      "name": "",
+      "type": "slime",
+      "family": "grotto",
+      "anchors": [
+        "slime"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "oozes",
+      "name": "",
+      "type": "slime",
+      "family": "grotto",
+      "anchors": [
+        "slime"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "prism beetle",
+      "name": "",
+      "type": "beetle",
+      "family": "grotto",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "cael.singing-seam"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "quartz ooze",
+      "name": "",
+      "type": "slime",
+      "family": "grotto",
+      "anchors": [
+        "slime"
+      ],
+      "sources": [
+        "loc.glimmerdeep_grotto"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "quartz slime",
+      "name": "",
+      "type": "slime",
+      "family": "grotto",
+      "anchors": [
+        "slime"
+      ],
+      "sources": [
+        "cael.singing-seam"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "reed slime",
+      "name": "",
+      "type": "slime",
+      "family": "grotto",
+      "anchors": [
+        "slime"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "resin slime",
+      "name": "",
+      "type": "slime",
+      "family": "grotto",
+      "anchors": [
+        "slime"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "river slime",
+      "name": "",
+      "type": "slime",
+      "family": "grotto",
+      "anchors": [
+        "slime"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "shale quill beetle",
+      "name": "",
+      "type": "beetle",
+      "family": "grotto",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "dusk.scarp-hold"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "slag spirit",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Regional",
+        "ash.nine-furnaces"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "slag spirit",
+      "name": "the Blue Draught",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "ash.nine-furnaces"
+      ],
+      "roles": [
+        "boss"
+      ]
+    },
+    {
+      "species": "slime",
+      "name": "",
+      "type": "slime",
+      "family": "grotto",
+      "anchors": [
+        "slime"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "slimes",
+      "name": "",
+      "type": "slime",
+      "family": "grotto",
+      "anchors": [
+        "slime"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "spirit",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "spray spirit",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "summoned elemental",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [],
+      "sources": [
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "water shade",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "wisp",
+      "name": "",
+      "type": "wisp",
+      "family": "grotto",
+      "anchors": [
+        "spirit"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "abbey stag",
+      "name": "",
+      "type": "deer",
+      "family": "herd",
+      "anchors": [
+        "deer"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "antelope",
+      "name": "",
+      "type": "deer",
+      "family": "herd",
+      "anchors": [
+        "deer"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "boar",
+      "name": "",
+      "type": "boar",
+      "family": "herd",
+      "anchors": [
+        "boar"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "boars",
+      "name": "",
+      "type": "boar",
+      "family": "herd",
+      "anchors": [
+        "boar"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "bull",
+      "name": "",
+      "type": "ox",
+      "family": "herd",
+      "anchors": [
+        "horse"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "cattle",
+      "name": "",
+      "type": "ox",
+      "family": "herd",
+      "anchors": [
+        "horse"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "cow",
+      "name": "",
+      "type": "ox",
+      "family": "herd",
+      "anchors": [
+        "horse"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "crag ibex",
+      "name": "",
+      "type": "goat",
+      "family": "herd",
+      "anchors": [
+        "deer"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "deer",
+      "name": "",
+      "type": "deer",
+      "family": "herd",
+      "anchors": [
+        "deer"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "doe",
+      "name": "",
+      "type": "doe",
+      "family": "herd",
+      "anchors": [
+        "deer"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "donkey",
+      "name": "",
+      "type": "horse",
+      "family": "herd",
+      "anchors": [
+        "horse"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "dune horse",
+      "name": "",
+      "type": "horse",
+      "family": "herd",
+      "anchors": [
+        "horse"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "elk",
+      "name": "",
+      "type": "deer",
+      "family": "herd",
+      "anchors": [
+        "deer"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ewe",
+      "name": "",
+      "type": "ram",
+      "family": "herd",
+      "anchors": [],
+      "sources": [
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "goat",
+      "name": "",
+      "type": "goat",
+      "family": "herd",
+      "anchors": [
+        "deer"
+      ],
+      "sources": [
+        "Anker",
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "heath horse",
+      "name": "",
+      "type": "horse",
+      "family": "herd",
+      "anchors": [
+        "horse"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "hog",
+      "name": "",
+      "type": "boar",
+      "family": "herd",
+      "anchors": [
+        "boar"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "horse",
+      "name": "",
+      "type": "horse",
+      "family": "herd",
+      "anchors": [
+        "horse"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "horses",
+      "name": "",
+      "type": "horse",
+      "family": "herd",
+      "anchors": [
+        "horse"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ice ram",
+      "name": "",
+      "type": "ram",
+      "family": "herd",
+      "anchors": [
+        "deer"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "madder boar",
+      "name": "",
+      "type": "boar",
+      "family": "herd",
+      "anchors": [
+        "boar"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "mirror doe",
+      "name": "",
+      "type": "doe",
+      "family": "herd",
+      "anchors": [
+        "deer"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "mule",
+      "name": "",
+      "type": "horse",
+      "family": "herd",
+      "anchors": [
+        "horse"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ox",
+      "name": "",
+      "type": "ox",
+      "family": "herd",
+      "anchors": [
+        "horse"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "peat boar",
+      "name": "",
+      "type": "boar",
+      "family": "herd",
+      "anchors": [
+        "boar"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "pig",
+      "name": "",
+      "type": "boar",
+      "family": "herd",
+      "anchors": [
+        "boar"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "plate boar",
+      "name": "",
+      "type": "boar",
+      "family": "herd",
+      "anchors": [
+        "armored_beast"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "pony",
+      "name": "",
+      "type": "horse",
+      "family": "herd",
+      "anchors": [
+        "horse"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ram",
+      "name": "",
+      "type": "ram",
+      "family": "herd",
+      "anchors": [],
+      "sources": [
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "rime tusker",
+      "name": "the White Plough",
+      "type": "rhino",
+      "family": "herd",
+      "anchors": [
+        "armored_beast"
+      ],
+      "sources": [
+        "nord.frozen-fold"
+      ],
+      "roles": [
+        "boss"
+      ]
+    },
+    {
+      "species": "river boar",
+      "name": "",
+      "type": "boar",
+      "family": "herd",
+      "anchors": [
+        "boar"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "roe",
+      "name": "",
+      "type": "doe",
+      "family": "herd",
+      "anchors": [
+        "deer"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "sheep",
+      "name": "",
+      "type": "ram",
+      "family": "herd",
+      "anchors": [],
+      "sources": [
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "snow goat",
+      "name": "",
+      "type": "goat",
+      "family": "herd",
+      "anchors": [
+        "deer"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "stag",
+      "name": "",
+      "type": "deer",
+      "family": "herd",
+      "anchors": [
+        "deer"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "swine",
+      "name": "",
+      "type": "boar",
+      "family": "herd",
+      "anchors": [
+        "boar"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "wheel goat",
+      "name": "",
+      "type": "goat",
+      "family": "herd",
+      "anchors": [
+        "deer"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "white hart",
+      "name": "",
+      "type": "deer",
+      "family": "herd",
+      "anchors": [
+        "deer"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "wild pig",
+      "name": "",
+      "type": "boar",
+      "family": "herd",
+      "anchors": [
+        "boar"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "woolly rhinoceros",
+      "name": "",
+      "type": "rhino",
+      "family": "herd",
+      "anchors": [
+        "armored_beast"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "crown griffin",
+      "name": "",
+      "type": "griffin",
+      "family": "hybrid",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "dragon",
+      "name": "",
+      "type": "dragon",
+      "family": "hybrid",
+      "anchors": [],
+      "sources": [
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ice griffin",
+      "name": "",
+      "type": "griffin",
+      "family": "hybrid",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ridge griffin",
+      "name": "",
+      "type": "griffin",
+      "family": "hybrid",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "rime griffin",
+      "name": "",
+      "type": "griffin",
+      "family": "hybrid",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "storm griffin",
+      "name": "",
+      "type": "griffin",
+      "family": "hybrid",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "fe_habitats"
+      ],
+      "roles": []
+    },
+    {
+      "species": "antler lynx",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "bear",
+      "name": "",
+      "type": "bear",
+      "family": "prowler",
+      "anchors": [
+        "bear"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "bears",
+      "name": "",
+      "type": "bear",
+      "family": "prowler",
+      "anchors": [
+        "bear"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "black panther",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [],
+      "sources": [
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "brine bear",
+      "name": "",
+      "type": "bear",
+      "family": "prowler",
+      "anchors": [
+        "bear"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "candle fox",
+      "name": "",
+      "type": "fox",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "canid",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "cat",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "cave bear",
+      "name": "",
+      "type": "bear",
+      "family": "prowler",
+      "anchors": [
+        "bear"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "charcoal wolf",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "cleft wolf",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Regional",
+        "dusk.howling-cleft"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "cleft wolf",
+      "name": "the Split Ear",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "dusk.howling-cleft"
+      ],
+      "roles": [
+        "guard"
+      ]
+    },
+    {
+      "species": "cliff otter",
+      "name": "",
+      "type": "otter",
+      "family": "prowler",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "coyote",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "crown marten",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "dog",
+      "name": "",
+      "type": "dog",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "dogs",
+      "name": "",
+      "type": "dog",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "feline",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ford otter",
+      "name": "",
+      "type": "otter",
+      "family": "prowler",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "fox",
+      "name": "",
+      "type": "fox",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Anker",
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "glass fox",
+      "name": "",
+      "type": "fox",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "hide wolf",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "honey fox",
+      "name": "",
+      "type": "fox",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "hound",
+      "name": "",
+      "type": "dog",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Anker",
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "hounds",
+      "name": "",
+      "type": "dog",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "jackal",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "leaf wolf",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "leopard",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "lion",
+      "name": "",
+      "type": "lion",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "lynx",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "mist cat",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "needle lynx",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "panther",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "quill lynx",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "raft otter",
+      "name": "",
+      "type": "otter",
+      "family": "prowler",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "reed cat",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "resin bear",
+      "name": "",
+      "type": "bear",
+      "family": "prowler",
+      "anchors": [
+        "bear"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "rime fox",
+      "name": "",
+      "type": "fox",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "silver wolf",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "snow wolf",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "spring bear",
+      "name": "",
+      "type": "bear",
+      "family": "prowler",
+      "anchors": [
+        "bear"
+      ],
+      "sources": [
+        "dusk.howling-cleft"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "spring bear",
+      "name": "the Copper Sleeper",
+      "type": "bear",
+      "family": "prowler",
+      "anchors": [
+        "bear"
+      ],
+      "sources": [
+        "dusk.howling-cleft"
+      ],
+      "roles": [
+        "boss"
+      ]
+    },
+    {
+      "species": "steam lynx",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "dusk.howling-cleft"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "step wolf",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "steppe cat",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "thorn jackal",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "tiger",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "velvet lynx",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "wain wolf",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "white bear",
+      "name": "",
+      "type": "bear",
+      "family": "prowler",
+      "anchors": [
+        "bear"
+      ],
+      "sources": [
+        "fe_habitats",
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "widow wolf",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "wildcat",
+      "name": "",
+      "type": "lynx",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "wolf",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Anker",
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "wolves",
+      "name": "",
+      "type": "wolf",
+      "family": "prowler",
+      "anchors": [
+        "wolf"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "wool fox",
+      "name": "",
+      "type": "fox",
+      "family": "prowler",
+      "anchors": [
+        "feline"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "alligator",
+      "name": "",
+      "type": "croc",
+      "family": "shell",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "armadillo",
+      "name": "",
+      "type": "armadillo",
+      "family": "shell",
+      "anchors": [
+        "armored_beast"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "armored beast",
+      "name": "",
+      "type": "armadillo",
+      "family": "shell",
+      "anchors": [
+        "armored_beast"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "armored_beast",
+      "name": "",
+      "type": "armadillo",
+      "family": "shell",
+      "anchors": [
+        "armored_beast"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ash monitor",
+      "name": "",
+      "type": "croc",
+      "family": "shell",
+      "anchors": [
+        "serpent"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "bark walker",
+      "name": "",
+      "type": "walker",
+      "family": "shell",
+      "anchors": [
+        "armored_beast"
+      ],
+      "sources": [
+        "Regional",
+        "fang.heartwell"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "brine toad",
+      "name": "",
+      "type": "toad",
+      "family": "shell",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "crocodile",
+      "name": "",
+      "type": "croc",
+      "family": "shell",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Anker",
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "fen snapper",
+      "name": "",
+      "type": "turtle",
+      "family": "shell",
+      "anchors": [
+        "armored_beast"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "kiln crawler",
+      "name": "",
+      "type": "armadillo",
+      "family": "shell",
+      "anchors": [
+        "armored_beast"
+      ],
+      "sources": [
+        "cael.crayfish-vault",
+        "ash.nine-furnaces"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "kiln toad",
+      "name": "",
+      "type": "toad",
+      "family": "shell",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "reed bulwark",
+      "name": "",
+      "type": "turtle",
+      "family": "shell",
+      "anchors": [
+        "armored_beast"
+      ],
+      "sources": [
+        "f2_habitats"
+      ],
+      "roles": []
+    },
+    {
+      "species": "tortoise",
+      "name": "",
+      "type": "turtle",
+      "family": "shell",
+      "anchors": [
+        "armored_beast"
+      ],
+      "sources": [
+        "Anker",
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "turtle",
+      "name": "",
+      "type": "turtle",
+      "family": "shell",
+      "anchors": [
+        "armored_beast"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "cider vole",
+      "name": "",
+      "type": "rat",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "f2_starters"
+      ],
+      "roles": []
+    },
+    {
+      "species": "hare",
+      "name": "",
+      "type": "hare",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "Anker",
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "hares",
+      "name": "",
+      "type": "hare",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "lantern mouse",
+      "name": "",
+      "type": "rat",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "f2_starters"
+      ],
+      "roles": []
+    },
+    {
+      "species": "mice",
+      "name": "",
+      "type": "rat",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "mill rat",
+      "name": "",
+      "type": "rat",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "f2_starters"
+      ],
+      "roles": []
+    },
+    {
+      "species": "mouse",
+      "name": "",
+      "type": "rat",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "pond beaver",
+      "name": "",
+      "type": "beaver",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "rabbit",
+      "name": "",
+      "type": "hare",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "rabbits",
+      "name": "",
+      "type": "hare",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "rat",
+      "name": "",
+      "type": "rat",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "Anker",
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "rats",
+      "name": "",
+      "type": "rat",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "rodent",
+      "name": "",
+      "type": "rat",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "tally rat",
+      "name": "",
+      "type": "rat",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "vale.blind-ledger"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "vermin",
+      "name": "",
+      "type": "rat",
+      "family": "small",
+      "anchors": [
+        "rat"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ant",
+      "name": "",
+      "type": "ant",
+      "family": "swarm",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "arthropod",
+      "name": "",
+      "type": "ant",
+      "family": "swarm",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "centipede",
+      "name": "",
+      "type": "crawler",
+      "family": "swarm",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "fan crab",
+      "name": "",
+      "type": "crab",
+      "family": "swarm",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "cael.crayfish-vault",
+        "sued.thirteenth-gate"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "giant crayfish",
+      "name": "",
+      "type": "crayfish",
+      "family": "swarm",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "giant fan crab",
+      "name": "",
+      "type": "crab",
+      "family": "swarm",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "insect",
+      "name": "",
+      "type": "ant",
+      "family": "swarm",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "scorpion",
+      "name": "",
+      "type": "scorpion",
+      "family": "swarm",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "shingle crawler",
+      "name": "",
+      "type": "crawler",
+      "family": "swarm",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "spider",
+      "name": "",
+      "type": "spider",
+      "family": "swarm",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "surge crab",
+      "name": "",
+      "type": "crab",
+      "family": "swarm",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "aquatic",
+      "name": "",
+      "type": "pike",
+      "family": "tide",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "cliff ray",
+      "name": "",
+      "type": "ray",
+      "family": "tide",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "fjord narwhal",
+      "name": "",
+      "type": "narwhal",
+      "family": "tide",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ice ray",
+      "name": "",
+      "type": "ray",
+      "family": "tide",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ochre ray",
+      "name": "",
+      "type": "ray",
+      "family": "tide",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "pike",
+      "name": "",
+      "type": "pike",
+      "family": "tide",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "shark",
+      "name": "",
+      "type": "shark",
+      "family": "tide",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "splitwater pike",
+      "name": "",
+      "type": "pike",
+      "family": "tide",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "storm seal",
+      "name": "",
+      "type": "seal",
+      "family": "tide",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "vault ray",
+      "name": "",
+      "type": "ray",
+      "family": "tide",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "cael.crayfish-vault",
+        "sued.thirteenth-gate"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "vault ray",
+      "name": "the Pearl Diver",
+      "type": "ray",
+      "family": "tide",
+      "anchors": [
+        "aquatic"
+      ],
+      "sources": [
+        "cael.crayfish-vault"
+      ],
+      "roles": [
+        "boss"
+      ]
+    },
+    {
+      "species": "bird",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "black swift",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "cave lark",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "cliff eagle",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "crow",
+      "name": "",
+      "type": "crow",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "eagle",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "fair harrier",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "falcon",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "flax grouse",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "fleece sandpiper",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "giant rook",
+      "name": "",
+      "type": "crow",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "guest vulture",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "hawk",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "horn gull",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "ice diver",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "indigo silk moth",
+      "name": "",
+      "type": "moth",
+      "family": "wing",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "lens eagle",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "lime gull",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "owl",
+      "name": "",
+      "type": "owl",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Anker",
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "raptor",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "raven",
+      "name": "",
+      "type": "crow",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Anker",
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "salt runner",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "slate crow",
+      "name": "",
+      "type": "crow",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional",
+        "Freie Begegnung"
+      ],
+      "roles": []
+    },
+    {
+      "species": "snow grouse",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "squall petrel",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "sulphur moth",
+      "name": "",
+      "type": "moth",
+      "family": "wing",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "thorn runner",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    },
+    {
+      "species": "vault bat",
+      "name": "",
+      "type": "bat",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "vale.blind-ledger"
+      ],
+      "roles": [
+        "minion"
+      ]
+    },
+    {
+      "species": "wasp",
+      "name": "",
+      "type": "wasp",
+      "family": "wing",
+      "anchors": [
+        "arthropod"
+      ],
+      "sources": [
+        "Anker"
+      ],
+      "roles": []
+    },
+    {
+      "species": "wreck petrel",
+      "name": "",
+      "type": "bird",
+      "family": "wing",
+      "anchors": [
+        "raptor"
+      ],
+      "sources": [
+        "Regional"
+      ],
+      "roles": []
+    }
+  ],
+  "kits": [
+    {
+      "name": "Bell Ward",
+      "role": "warrior",
+      "weapon": "sword",
+      "armor": "medium",
+      "shield": true
+    },
+    {
+      "name": "Long Measure",
+      "role": "warrior",
+      "weapon": "sword",
+      "armor": "light",
+      "shield": false
+    },
+    {
+      "name": "Waybinder",
+      "role": "mage",
+      "weapon": "focus",
+      "armor": "robe",
+      "shield": false,
+      "book": true
+    },
+    {
+      "name": "Kiln Walker",
+      "role": "mage",
+      "weapon": "staff",
+      "armor": "robe",
+      "shield": false
+    },
+    {
+      "name": "Blindside",
+      "role": "rogue",
+      "weapon": "knife",
+      "armor": "light",
+      "shield": false
+    },
+    {
+      "name": "Reedwatch",
+      "role": "rogue",
+      "weapon": "bow",
+      "armor": "light",
+      "shield": false
+    }
+  ],
+  "skills": [
+    {
+      "id": "warrior.basic_attack",
+      "name": "Basic Attack",
+      "group": "warrior",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "warrior.heavy_slash",
+      "name": "Heavy Slash",
+      "group": "warrior",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "warrior.guard",
+      "name": "Guard",
+      "group": "warrior",
+      "records": [
+        "skill"
+      ]
+    },
+    {
+      "id": "warrior.power_strike",
+      "name": "Power Strike",
+      "group": "warrior",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "warrior.quick_slash",
+      "name": "Quick Slash",
+      "group": "warrior",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "warrior.charge",
+      "name": "Charge",
+      "group": "warrior",
+      "records": [
+        "path",
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "warrior.deflect",
+      "name": "Deflect",
+      "group": "warrior",
+      "records": [
+        "skill"
+      ]
+    },
+    {
+      "id": "mage.basic_attack",
+      "name": "Basic Attack",
+      "group": "mage",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "mage.arcane_bolt",
+      "name": "Arcane Bolt",
+      "group": "mage",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "mage.arcane_ward",
+      "name": "Arcane Ward",
+      "group": "mage",
+      "records": [
+        "skill"
+      ]
+    },
+    {
+      "id": "mage.flame_lance",
+      "name": "Flame Lance",
+      "group": "mage",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "mage.arcane_burst",
+      "name": "Arcane Burst",
+      "group": "mage",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "mage.blink",
+      "name": "Blink",
+      "group": "mage",
+      "records": [
+        "path",
+        "skill"
+      ]
+    },
+    {
+      "id": "mage.focused_ward",
+      "name": "Focused Ward",
+      "group": "mage",
+      "records": [
+        "skill"
+      ]
+    },
+    {
+      "id": "guardian.basic_attack",
+      "name": "Basic Attack",
+      "group": "guardian",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "guardian.shield_strike",
+      "name": "Shield Strike",
+      "group": "guardian",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "guardian.brace",
+      "name": "Brace",
+      "group": "guardian",
+      "records": [
+        "skill"
+      ]
+    },
+    {
+      "id": "guardian.heavy_bash",
+      "name": "Heavy Bash",
+      "group": "guardian",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "guardian.bulwark",
+      "name": "Bulwark",
+      "group": "guardian",
+      "records": [
+        "skill"
+      ]
+    },
+    {
+      "id": "guardian.shield_charge",
+      "name": "Shield Charge",
+      "group": "guardian",
+      "records": [
+        "path",
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "guardian.endure",
+      "name": "Endure",
+      "group": "guardian",
+      "records": [
+        "skill"
+      ]
+    },
+    {
+      "id": "duelist.basic_attack",
+      "name": "Basic Attack",
+      "group": "duelist",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "duelist.precision_thrust",
+      "name": "Precision Thrust",
+      "group": "duelist",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "duelist.evasive_step",
+      "name": "Evasive Step",
+      "group": "duelist",
+      "records": [
+        "path",
+        "skill"
+      ]
+    },
+    {
+      "id": "duelist.lunge",
+      "name": "Lunge",
+      "group": "duelist",
+      "records": [
+        "path",
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "duelist.flurry",
+      "name": "Flurry",
+      "group": "duelist",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "duelist.feint",
+      "name": "Feint",
+      "group": "duelist",
+      "records": [
+        "skill"
+      ]
+    },
+    {
+      "id": "duelist.guarded_thrust",
+      "name": "Guarded Thrust",
+      "group": "duelist",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "ranger.basic_attack",
+      "name": "Basic Attack",
+      "group": "ranger",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "ranger.aimed_shot",
+      "name": "Aimed Shot",
+      "group": "ranger",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "ranger.quickstep",
+      "name": "Quickstep",
+      "group": "ranger",
+      "records": [
+        "path",
+        "skill"
+      ]
+    },
+    {
+      "id": "ranger.power_shot",
+      "name": "Power Shot",
+      "group": "ranger",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "ranger.quick_shot",
+      "name": "Quick Shot",
+      "group": "ranger",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "ranger.twin_shot",
+      "name": "Twin Shot",
+      "group": "ranger",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "ranger.focus_aim",
+      "name": "Focus Aim",
+      "group": "ranger",
+      "records": [
+        "skill"
+      ]
+    },
+    {
+      "id": "rogue.basic_attack",
+      "name": "Basic Attack",
+      "group": "rogue",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "rogue.razor_cut",
+      "name": "Razor Cut",
+      "group": "rogue",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "rogue.piercing_thrust",
+      "name": "Piercing Thrust",
+      "group": "rogue",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "rogue.long_lunge",
+      "name": "Long Lunge",
+      "group": "rogue",
+      "records": [
+        "path",
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "rogue.evasive_step",
+      "name": "Evasive Step",
+      "group": "rogue",
+      "records": [
+        "path",
+        "skill"
+      ]
+    },
+    {
+      "id": "rogue.feint",
+      "name": "Feint",
+      "group": "rogue",
+      "records": [
+        "skill"
+      ]
+    },
+    {
+      "id": "rogue.guarded_cut",
+      "name": "Guarded Cut",
+      "group": "rogue",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "weapon.bow_shot",
+      "name": "Bow Shot",
+      "group": "weapon",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "weapon.strike",
+      "name": "Weapon Strike",
+      "group": "weapon",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "weapon.unarmed_blow",
+      "name": "Bare-Handed Blow",
+      "group": "weapon",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "warrior.cleave",
+      "name": "Cleave",
+      "group": "warrior",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "mage.arcane_wave",
+      "name": "Arcane Wave",
+      "group": "mage",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "rogue.fan_of_blades",
+      "name": "Fan of Blades",
+      "group": "rogue",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "rogue.blind_angle",
+      "name": "Blind Angle",
+      "group": "rogue",
+      "records": [
+        "path",
+        "skill"
+      ]
+    },
+    {
+      "id": "rogue.reedline_shot",
+      "name": "Reedline Shot",
+      "group": "rogue",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "warrior.bell_catch",
+      "name": "Bell Catch",
+      "group": "warrior",
+      "records": [
+        "skill"
+      ]
+    },
+    {
+      "id": "warrior.wake_cut",
+      "name": "Wake Cut",
+      "group": "warrior",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "mage.folded_road",
+      "name": "Folded Road",
+      "group": "mage",
+      "records": [
+        "path",
+        "skill"
+      ]
+    },
+    {
+      "id": "mage.forked_ember",
+      "name": "Forked Ember",
+      "group": "mage",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "warrior.stormstep",
+      "name": "Storm Step",
+      "group": "warrior",
+      "records": [
+        "path",
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "mage.thunderstone",
+      "name": "Thunderstone",
+      "group": "mage",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "rogue.twin_fang",
+      "name": "Twin Fang",
+      "group": "rogue",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "item.scorchburst",
+      "name": "Scorchburst scroll",
+      "group": "item",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "item.healing_potion",
+      "name": "Healing potion",
+      "group": "item",
+      "records": [
+        "item"
+      ]
+    },
+    {
+      "id": "item.mana_potion",
+      "name": "Mana potion",
+      "group": "item",
+      "records": [
+        "item"
+      ]
+    },
+    {
+      "id": "item.stamina_tonic",
+      "name": "Stamina tonic",
+      "group": "item",
+      "records": [
+        "item"
+      ]
+    },
+    {
+      "id": "ranger.twin_shot",
+      "name": "Twin Shot · Piercing",
+      "group": "munition",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "ranger.twin_shot",
+      "name": "Twin Shot · Frost",
+      "group": "munition",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "ranger.twin_shot",
+      "name": "Twin Shot · Barbed",
+      "group": "munition",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "dyn.ember_seed",
+      "name": "Ember Seed",
+      "group": "dynamic",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "dyn.frost_arc",
+      "name": "Frost Arc",
+      "group": "dynamic",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "dyn.twin_needles",
+      "name": "Twin Needles",
+      "group": "dynamic",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "dyn.storm_shell",
+      "name": "Storm Shell",
+      "group": "dynamic",
+      "records": [
+        "skill"
+      ]
+    },
+    {
+      "id": "",
+      "name": "move",
+      "group": "motion",
+      "records": [
+        "path",
+        "move"
+      ]
+    },
+    {
+      "id": "",
+      "name": "sprint",
+      "group": "motion",
+      "records": [
+        "path",
+        "sprint"
+      ]
+    },
+    {
+      "id": "",
+      "name": "sidestep",
+      "group": "motion",
+      "records": [
+        "sidestep"
+      ]
+    },
+    {
+      "id": "mage.arcane_ward",
+      "name": "Arcane Ward · Absorption",
+      "group": "motion",
+      "records": [
+        "skill",
+        "attack",
+        "hit"
+      ]
+    }
+  ]
+}

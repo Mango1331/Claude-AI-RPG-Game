@@ -482,6 +482,12 @@ export function planBoard(s, content, need, families) {
     }
     const hanging = (need.have || []).map((id) => s.quests[id]).filter(Boolean);
     const chosen = [];
+    // Count surviving notices too. A small or constrained pool still fills its seats.
+    const diverse = jobs => {
+        const used = [...hanging,...chosen];
+        const fresh = jobs.filter(o => used.filter(q=>q.family===o.family).length < 2);
+        return fresh.length ? fresh : jobs;
+    };
     const free = (o) => !chosen.some((c) => c.keys.some((k) => o.keys.includes(k)));
     const dungeon = (o) => (o.parts || o.objectives || []).some((p) => blockOf(p.block)?.dungeon);
     const fight = (o) => o.combat && !dungeon(o);
@@ -512,7 +518,7 @@ export function planBoard(s, content, need, families) {
     // 3. one contract without a fight where the pool has one, unless a notice still hanging is one (AP-06)
     const calm = (q) => !(q.parts || q.objectives || []).some((p) => blockOf(p.block)?.combat);
     if (chosen.length < want && !hanging.some((q) => q.objectives?.length && calm(q))) {
-        let jobs = pool.filter((o) => calm(o) && free(o));
+        let jobs = diverse(pool.filter((o) => calm(o) && free(o)));
         // A live catch already fulfils the non-combat seat. Use the nearest available
         // travel ring, then the normal weighted draw. Keep the calm fallback when none fit.
         if (content.rules.fe?.board?.entry === 3 && chosen.some(o => o.start)) {
@@ -535,11 +541,11 @@ export function planBoard(s, content, need, families) {
     for (let i = 0; chosen.length < want; i++) {
         rest = rest.filter(free);
         if (!rest.length) break;
-        chosen.push(draw(rest, z('draw', i)));
+        chosen.push(draw(diverse(rest), z('draw', i)));
     }
     // 5. a further combat contract besides the Dungeon job, never in place of the contract of 3
     if (!chosen.some(fight) && !hanging.some((q) => !dungeon(q) && q.objectives?.some((o) => blockOf(o.block)?.combat))) {
-        const alt = pool.filter((o) => fight(o) && free(o)).sort((a, b) => b.level - a.level || (a.keys[0] < b.keys[0] ? -1 : 1))[0];
+        const alt = diverse(pool.filter((o) => fight(o) && free(o))).sort((a, b) => b.level - a.level || (a.keys[0] < b.keys[0] ? -1 : 1))[0];
         const swap = [...chosen].reverse().find((o) => !o.combat && !o.calm);
         if (alt && swap) chosen.splice(chosen.indexOf(swap), 1, alt);
         else if (alt && chosen.length < want) chosen.push(alt);

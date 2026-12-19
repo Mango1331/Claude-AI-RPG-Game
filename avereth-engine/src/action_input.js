@@ -1,3 +1,4 @@
+import { huntSearchChoice } from './v4/quarry.js';
 import { fieldChoices } from './v4/field_action.js';
 import { hasPartner } from './combat_roles.js';
 import { compactCampaign } from './v4/campaign_start.js';
@@ -272,6 +273,27 @@ export const SELECTION_TYPES = {
     // E6 (UI masterplan §6.6, action catalog §3.1): the Guild's board and contracts as typed turns. The same fields as the
     // planner commands; lowered to them; the handler decides as for any planned command (a check here is only the
     // early, readable refusal of what it would refuse)
+    'guild.promote': {
+        fields:['rank'],
+        check(s,state,content) {
+            const why=storyBlocked(state);
+            if(why || !s.rank || membership(state)?.rank!==s.rank) return refusal(why || 'Guild rank changed.');
+            const commands=this.bound(s);
+            const test=previewCommand(state,content,commands[0]);
+            if(test.status!=='resolved' || !test.events.some(e=>e.t==='guild.promoted')) return refusal(test.reason || 'Promotion unavailable.');
+            return {ok:true,mapped:{route:'v4',commands},preview:{}};
+        },
+        bound(){ return [{seq:1,type:'guild.promote'}]; },
+    },
+    'hunt.search': {
+        fields:['quest','species'],
+        check(s,state,content) {
+            const choice=huntSearchChoice(state,content,state.quests[s.quest]);
+            if (!choice || choice.species!==s.species) return refusal('That hunt is unavailable here.');
+            return {ok:true,mapped:{route:'v4',commands:this.bound(choice)},preview:{}};
+        },
+        bound(s){return [{seq:1,type:'activity',kind:'search',what:s.species,quote:'I search for '+s.species}];},
+    },
     'field.clear': {
         fields: ['target'],
         check(s, state, content) {

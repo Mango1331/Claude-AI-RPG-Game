@@ -5,14 +5,14 @@ import {gearFeature} from '../../gear.js';
 // for the ground); the typed actions of E6–E8 come on top later. No DOM, no write, nothing hidden.
 import { contracts, placeName, hallOf, hallOfSettlement, settlementOf } from '../../v4/domain.js';
 import { questVisible } from '../../content.js';
-import { contractReady, contractSettlement, readyText, goalText } from '../../v4/guild.js';
+import { defeatTally, contractReady, contractSettlement, readyText, goalText } from '../../v4/guild.js';
 import { isV2 } from '../../v4/contract_terms.js';
 import { formatClock } from '../../util.js';
 import { goalState, windowEnd } from '../../v4/objectives.js';
 import { blockOf, searchSite } from '../../v4/quests/blocks.js';
 import { awarenessOf, knownHandle, knownRole, knownSeller, visibleGround, visiblePeople } from './visibility.js';
 import { sideOf } from '../../v4/scene_handles.js';
-import { fieldOptions } from '../../v4/field.js';
+import { occupation, resolved, fieldOptions } from '../../v4/field.js';
 import { statusOf } from '../../knowledge.js';
 import { featuresAt } from '../../v4/features.js';
 import { carriedObjects, heldUnits, wareOnSale } from '../../v4/trade.js';
@@ -60,11 +60,16 @@ export function questsModel(s, content) {
         // Nutzertest D4 (ENT-431): the place of a thing to recover is where it was lost, a hint (found anywhere, it counts);
         // the REACH of it in a recover contract is no condition of the full goal
         const note = (o) => o.block === 'RECOVER' && o.where ? ` (lost near ${o.where}, finds elsewhere also count)` : searchSite(q, o) ? ' (optional for full reward)' : o.where ? ` (search area ${o.where})` : '';
+        const tally = g && q.hunt ? defeatTally(s,content,q) : [];
         const goals = g ? (q.objectives || []).map((o) => {
             const end = windowEnd(q, o);
             const time = end === null ? '' : ` · ${({ by: 'until', at: 'on the deadline', hold: 'continuously until' })[o.window.judge]} ${formatClock(end)}`;
             const terms = o.work || o.block === 'SUPPLY' ? blockOf(o.block).line(o, q) : `${o.block === 'DEFEAT' ? o.qty + ' ' : ''}${o.what || o.id}${note(o)}`;
-            return { text: `${blockOf(o.block)?.label || o.block}: ${terms}${time}`,
+            const count = o.block==='DEFEAT' && tally.find(t=>t.what===o.what);
+            const freed = o.block==='FREE' && (occupation(s,o)?.members || []).filter(id=>resolved(s,id)).length;
+            const counter = count ? `Defeat ${o.what} · ${Math.min(count.done,count.qty)}/${count.qty}`
+                : o.block==='FREE' && o.count ? `Clear ${o.where} · ${g.objectives[o.id]?.met ? o.count : freed}/${o.count}` : null;
+            return { text: counter ? counter+time : `${blockOf(o.block)?.label || o.block}: ${terms}${time}`, ...(counter?{counter}:{}),
                 ...(searchSite(q, o) ? { optional: true } : {}), done: !!g.objectives[o.id]?.met, impossible: !!g.objectives[o.id]?.impossible };
         }) : null;
         const partial = g && q.tiers?.partial ? { name: q.tiers.partial.name, reached: g.partial, pay: q.settle?.partial?.pay_gold ?? 0, ...(g.impossible ? { impossible: true } : {}) } : null;

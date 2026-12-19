@@ -1,8 +1,9 @@
+import {huntSearchChoice} from '../../v4/quarry.js';
 import { fieldOptions } from '../../v4/field.js';
 import { boardHere, hereFirst, paymentsModel, questsModel } from '../model/panes.js';
 import { contracts, membership, listedToday, placeName, today, hallOf } from '../../v4/domain.js';
 import { knownPlace } from '../../v4/place_book.js';
-import { goalText, proofText, huntRegion, feeOf } from '../../v4/guild.js';
+import { promotion, goalText, proofText, huntRegion, feeOf } from '../../v4/guild.js';
 import { travelById } from '../../v4/travel_options.js';
 import { validateActionSelection, registrationClerks } from '../../action_input.js';
 import { knownHandle } from '../model/visibility.js';
@@ -68,6 +69,7 @@ function ledger(s, chat) {
 function progress(s, q) {
     if (q.goals?.length) {
         const required = q.goals.filter((x) => !x.optional);
+        if (required[0]?.counter) return required[0].counter;
         return required.filter((x) => x.done).length + '/' + required.length + ' Objectives';
     }
     if (q.ready) return 'To guild hall';
@@ -103,6 +105,8 @@ export function guildActions(api, q = active(api.state, api.content)[0]) {
             const probe = validateActionSelection({ id: 'preview', ...sel }, s, content);
             if (probe.ok) actions.push(routine(api, 'turn_in', sel, 'Turn in', line(q.title, gold(probe.preview.net), probe.preview.xp + ' XP')));
         }
+        const search=huntSearchChoice(s,content,s.quests[q.id]);
+        if(search)actions.push(routine(api,'search',search,'Search '+search.species,'Look for tracks or visible prey here'));
         const target = payable(q) ? q.hall : q.target;
         if (target && knownPlace(s, target)) {
             const title = placeName(s, target);
@@ -250,6 +254,8 @@ function contract(api, q, page) {
     } else {
         termLines(s, content, q, sheet);
         destinations(api, q, sheet);
+        const search=huntSearchChoice(s,content,raw);
+        if(search)actions.append(shortcut(routine(api,'search',search,'Search '+search.species,'Search the hunting ground'),'g-go'));
         for (const option of fieldOptions(s, raw))
             actions.append(button(option.label, () => option.act === 'clear'
                 ? api.typed({kind:'field.clear',target:option.id}, option.label, {immediate:true})
@@ -311,6 +317,14 @@ function quests(root, api) {
         const head = el('div', 'g-shelf');
         const rank = membership(s)?.rank;
         head.append(el('span', 'g-label', line(rank ? 'Rank ' + rank : 'Unranked', 'Day ' + today(s))));
+        if(ix===1 && rank) {
+            const p=promotion(s,content);
+            head.append(el('span','g-note',p.text || p.reason));
+            if(p.next && boardHere(s)){
+                const action=routine(api,'promotion',{kind:'guild.promote',rank},'Apply for '+p.next,p.reason || 'The clerk checks the ledger and Powerstone');
+                head.append(shortcut({...action,disabled:action.disabled || !p.eligible},'g-primary'));
+            }
+        }
         const register = registration(api);
         if (register) {
             head.append(shortcut(register, 'g-primary'), el('span', 'g-note', register.title));

@@ -48,7 +48,7 @@ export function tableau(host,api,m){
         return `<span data-continuity="${esc(a.id)}"${face}></span>`;
     }
     const actors=[{id:'pc',label:m.name,kind:'pc',role:m.cls},...people.slice(0,4)];
-    const layout=`<div class="avs-troupe">${actors.map((a,i)=>`<button data-actor="${i}" ${!i && m.dead?'class="avs-fallen"':''}>${standing(a)}<strong>${esc(a.label)}${a.role && String(a.label).toLowerCase()!==String(a.role).toLowerCase()?`<small>${esc(a.role)}</small>`:''}${a.hostile || a.kind==='creature' && a.actions?.attack ? perception(a.awareness):''}</strong></button>`).join('')}</div>
+    const layout=`<div class="avs-troupe">${actors.map((a,i)=>`<button data-actor="${i}" ${!i && m.dead?'class="avs-fallen"':''}>${standing(a)}<strong>${esc(a.label)}${a.role && String(a.label).toLowerCase()!==String(a.role).toLowerCase()?`<small>${esc(a.role)}</small>`:''}${a.hostile || a.kind==='creature' && a.actions?.attack ? perception(a.awareness):a.kind==='creature' && !a.dead && !a.band?'<small>No clear target yet</small>':''}</strong></button>`).join('')}</div>
         <div class="avs-interact" role="group" hidden></div><div class="avs-doors"></div>
         <div class="avs-context">${m.dead?`<section class="avs-farewell" aria-label="Campaign over">
             <strong>${esc(m.name)} has fallen</strong>

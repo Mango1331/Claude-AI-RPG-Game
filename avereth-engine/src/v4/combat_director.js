@@ -276,9 +276,9 @@ export function socialBeat(b, { before, after, content, enc: round = null }) {
  * committed to (openCommitted), a share the Guild holds for a companion. A step that changes nothing emits nothing.
  * @returns {{events: object[], state: object, opened: object|null, system: string[], corrections: string[], rejected: object[], ms: number}}
  */
-export function localTurnEnd(state, content) {
+export function localTurnEnd(state, content, expected = {}) {
     const t0 = Date.now();
-    const r = applyWorld(state, content, { expected: {}, deltas: [] }, { msg: null, prose: '' });
+    const r = applyWorld(state, content, { expected, deltas: [] }, { msg: null, prose: '' });
     return { events: r.events, state: r.state, opened: r.opened || null, system: r.system || [], corrections: r.corrections || [], rejected: r.rejected || [], ms: Date.now() - t0 };
 }
 

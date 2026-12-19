@@ -6,7 +6,7 @@ import { materialise } from '../engine.js';
 import { hash32, normText, slug } from '../util.js';
 import { truth } from '../knowledge.js';
 import { newThreadId, threadCurrent } from '../threads.js';
-import { kindOf, STRONGER } from './domain.js';
+import { kindOf, STRONGER, lineage } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
 import { defeatTally } from './guild.js';
 import { placeSide } from './movement.js';
@@ -55,7 +55,7 @@ export function chosenQuarry(s, content, c, ctx, at) {
     for (const pop of populationsOf(s, area)) {
         const q = { population: pop.key, age: null };
         const hunts = Object.values(s.quests || {}).filter((h) => h.status === 'active' && (h.taker || 'pc') === 'pc'
-            && h.hunt?.area === area && h.hunt.species === pop.species);
+            && h.hunt && (h.hunt.area === area || h.hunt.at === area) && h.hunt.species === pop.species && h.hunt.anchor === pop.anchor);
         if (hunts.length !== 1) continue;
         q.age = hunts[0].hunt.age || 'adult';
         const [progress] = defeatTally(s, content, hunts[0]);
@@ -187,4 +187,30 @@ export function quarryTrail(s, q, emit) {
         text: `A fresh trail of the ${q.species} leads on from here. Its signs can be followed from this spot.`,
         since: at, updated: at, source: { kind: 'engine', why: 'search' } } } });
     return { kind: 'trail', ref: id };
+}
+
+/** A shortcut describes a search. Only the normal activity handler can establish its result. */
+export function huntSearchChoice(s,content,job) {
+    if (!job?.hunt || job.status!=='active' || (job.taker || 'pc')!=='pc' || (job.family && job.family!=='hunt') ||
+        s.encounter || s.pending_combat?.length || s.scene.approaching || s.scene.threats?.length ||
+        !outdoor(s,content,s.scene.at)) return null;
+    const h=job.hunt;
+    if (!lineage(s,s.scene.at).includes(h.at || h.area)) return null;
+    const count=defeatTally(s,content,job)[0];
+    if (!count || count.done>=count.qty) return null;
+    return {kind:'hunt.search',quest:job.id,species:h.species};
+}
+
+// Only a settled local contact with ordinary prey can close without a world report.
+export function huntComment(state, outcome, content) {
+    const checks=outcome?.search_checks;
+    if (checks?.length!==1 || outcome.resolutions?.length!==1 || outcome.conditionals.length ||
+        outcome.auth?.pulse?.open || state.encounter || state.pending_combat?.length) return null;
+    const {quarry:q,result,stat,found}=checks[0];
+    if (!q || q.stronger || stat || found || result?.kind!=='contact' || !result.ids?.length ||
+        !huntSearchChoice(state,content,state.quests[q.hunt])) return null;
+    const animals=result.ids.map(id=>state.entities[id]);
+    if (animals.some(e=>!e || e.kind!=='creature' || e.profile?.type!=='normal' || e.slot || e.variation || e.name ||
+        !state.scene.present.includes(e.id) || !state.scene.positions[e.id]?.band || state.scene.concealed?.includes(e.id))) return null;
+    return '[SYSTEM // SEARCH]\nIn sight · '+animals.length+' × '+q.species+' · '+[...new Set(animals.map(e=>state.scene.positions[e.id].band))].join(' / ')+'. Choose your next move.';
 }

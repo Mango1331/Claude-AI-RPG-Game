@@ -206,3 +206,27 @@ test('N10-01 a secret passage search still rolls, and a true Dungeon keeps its r
         assert.match(l, found ? /SUCCESS — he finds loose slab behind the bier/ : /NOT FOUND — nothing hidden is found this way/);
     }
 });
+
+import { huntSearchChoice } from '../../src/v4/quarry.js';
+import { actionPrefix, validateActionSelection } from '../../src/action_input.js';
+import { naturalText } from '../../src/action_text.js';
+import { prepareGenerationAsync } from '../../src/v4/runtime.js';
+test('U37 · the hunt shortcut uses the search handler, names a real target and consumes time only once', async () => {
+    const chat=structuredClone(F25);
+    const s=state(chat);
+    const selection={id:'hunt',...huntSearchChoice(s,content,s.quests[HUNT])};
+    assert.equal(selection.kind,'hunt.search');
+    assert.equal(validateActionSelection({...selection,species:'dragon'},s,content).ok,false);
+    const input={selection,mode:'hud_roleplay',generated:true,base_revision:actionPrefix(chat),text:naturalText(selection,s,content)};
+    chat.push({is_user:true,mes:input.text,extra:{avereth_action_input:input}});
+    const run=()=>prepareGenerationAsync(chat,content,{settings:{combatNarration:'adaptive'},llm:async()=>assert.fail('unexpected planner')});
+    const result=await run();
+    const st=state(chat);
+    assert.equal(result.action,'panels');
+    assert.equal(st.clock.minute-s.clock.minute,10);
+    assert.ok(availableActions(st,content).targets.some(t=>serpents(st).some(e=>e.id===t.id)));
+    assert.deepEqual(defeatTally(st,content,st.quests[HUNT]),defeatTally(s,content,s.quests[HUNT]));
+    chat.at(-1).is_system=true;
+    assert.equal((await run()).action,'abort');
+    assert.deepEqual(state(chat),st);
+});

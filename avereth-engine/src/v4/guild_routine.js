@@ -6,7 +6,7 @@ import { previewCommand } from './commands.js';
 import { hallOf, listedToday, listingsOf, membership, settlementOf } from './domain.js';
 import { slipMarks } from './guild.js';
 
-const ROUTINES = ['guild.register', 'quest.accept', 'quest.turn_in', 'board.read'];
+const ROUTINES = ['guild.register', 'guild.promote', 'quest.accept', 'quest.turn_in', 'board.read'];
 
 // An edited message, a free-text supplement or a legacy button stays on its
 // regular path. Registration needs fresh, explicit consent even after an edit.
@@ -38,6 +38,10 @@ function receipt(selection, state, events) {
     if (selection.kind === 'guild.register') {
         const r = events.find(e => e.t === 'guild.registered')?.d;
         return r && net === -selection.fee && 'Registered · ' + net + ' Gold · Guild rank ' + r.rank + ' · Power Rank ' + r.power_rank + ' · Guild Plate';
+    }
+    if (selection.kind === 'guild.promote') {
+        const rank=events.find(e=>e.t==='guild.promoted')?.d;
+        return rank && 'The clerk checks the ledger and holds out the Powerstone. “Confirmed.” · '+rank.need+' full contracts · '+rank.from+' → '+rank.rank;
     }
     if (selection.kind === 'board.read') {
         const board = events.find(e => e.t === 'board.shown')?.d;

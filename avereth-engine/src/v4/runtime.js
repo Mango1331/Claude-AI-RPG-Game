@@ -11,6 +11,7 @@ import { hasPartyTerms, ordinaryEqualSplit } from '../party.js';
 import { partyControl } from './party_actions.js';
 import { tradeDraft } from '../trade_input.js';
 import { localTradePanel, tradeLocalOf, untoldTrade } from './counter.js';
+import { huntComment } from './quarry.js';
 import { guildRoutine, localGuildPanel, readArrivalBoard } from './guild_routine.js';
 import { nativeAction } from './native_actions.js';
 import { localApproach } from './travel_continuation.js';
@@ -952,6 +953,19 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             // books none for a fight turn, world.js)
             const clock = !r.action_error && outcome?.kind === 'combat' && !specialTurn(r) ? combatClock(outcome) : null;
             if (clock) r.events.push(clock);
+            if (['adaptive','mechanical'].includes(mode) && !r.command && !r.action_error && !specialTurn(r) &&
+                !ownWords(actionInput) && actionInput?.generated && actionInput.selection?.kind==='hunt.search' && outcome?.search_checks?.length) {
+                const state=after(before,r.events);
+                const line=huntComment(state,outcome,content);
+                if (line) {
+                    // A short search on a known trail costs ten minutes via the normal activity clock.
+                    const end=localTurnEnd(state,content,{1:{done:true,minutes:10}});
+                    if (!end.opened && !end.corrections.length && !end.rejected.length) {
+                        r.events.push(...end.events);
+                        r.command={panels:[[line,...worldLines(end.state,end)].join('\n')],llm:null};
+                    }
+                }
+            }
             // A plain HUD step is a scene command, never an encounter round. Preserve PULSE and
             // actual story reactions, including newly alerted people. Never charge a fight clock.
             if (['adaptive','mechanical'].includes(mode) && !ownWords(actionInput) && !specialTurn(r) &&

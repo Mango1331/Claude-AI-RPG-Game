@@ -85,6 +85,8 @@ test('the binding rules over twelve seeds; the same state and seed give the same
         const a = planBoard(s, content, need(s), fams);
         const b = planBoard(blank(seed), content, need(s), fams);
         assert.deepEqual(a.offers.map((o) => o.keys), b.offers.map((o) => o.keys), `seed ${seed}: deterministic`);
+        for (const {family} of a.offers)
+            assert.ok(a.offers.filter(o => o.family===family).length<=2, 'diverse pool, seed '+seed+' '+family);
         assert.equal(a.offers.length, content.rules.guild.board.size, `seed ${seed}`);
         assert.equal(a.offers.filter((o) => o.start).length, 1, `seed ${seed}: the first board's fight`);
         assert.ok(a.offers.find((o) => o.start).level <= content.rules.guild.board.start_level, `seed ${seed}`);

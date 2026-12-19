@@ -234,6 +234,13 @@
         "tests/sim/combat.test.js",
         "tests/unit/test_profiles.test.js"
       ]
+    },
+    "sitzung": {
+      "schutz": "Eigenständige Spielsitzung ohne SillyTavern (src/session): Zugschleife über die echte Runtime, Belege ohne Modellaufruf, gestreamte Erzählung, Weltlesesperre und Vorausschreiben, Speichern/Laden mit exakter Rekonstruktion, Swipe, Rückspulen, Stopp und Wiederaufnahme, Offline-Grenze, Erzählerprompt (cache-first), Gateway-Fehlercodes, Transkript-Austausch mit SillyTavern.",
+      "dateien": [
+        "tests/session/gateway_prompt.test.js",
+        "tests/session/session.test.js"
+      ]
     }
   },
   "quick": [

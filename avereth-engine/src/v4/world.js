@@ -65,6 +65,7 @@ import { setIntentEvents, endIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
 import { ankaufGold, marketOf } from './counter.js';
+import { tradeOpenNow } from './settlement.js';
 import { staffCounter } from './shop_staff.js';
 import { wareKey, freeObjectId, itemTraits, itemProfile, priceAudit, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile, standardGearFields, priceOf, tableKey } from './items.js';
 import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
@@ -3347,7 +3348,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     if (cPath) windowEvents(s, content, emit);
     if (cPath) impossibleEvents(s, content, emit);
     if (cPath) slipMarks(s, content, emit);
-    if (cPath && (events.some(e=>e.t==='scene.moved' && e.d.at===s.scene.at) ||
+    // A wait can straddle opening without another arrival. Include the minutes already booked by the command.
+    const beforeWait = state.clock.minute - booked;
+    const opening = s.scene.at === startAt && s.clock.minute > beforeWait && tradeOpenNow(s) &&
+        (!tradeOpenNow({clock:{minute:beforeWait}}) || Math.floor(beforeWait/1440)!==Math.floor(s.clock.minute/1440));
+    if (cPath && (opening || events.some(e=>e.t==='scene.moved' && e.d.at===s.scene.at) ||
         auth.gos?.some(g=>g.booked && g.to===s.scene.at))) staffCounter(s,content,emit);
     // Arrival resets visibility as always. Only now, after this room's complete population (including
     // the Living Dungeon fallback), can the existing opposed Stealth check resolve this one GO.

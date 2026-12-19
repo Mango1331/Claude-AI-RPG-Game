@@ -408,3 +408,37 @@ test('Atlas IV · old Kingsyard visits and individual discoveries survive the di
     assert.deepEqual(s.places[privateHouse.id],privateHouse);
     assert.deepEqual(cityDirectory(s,town),[]);
 });
+
+import {staffCounter} from '../../src/v4/shop_staff.js';
+import {tradeOpenNow} from '../../src/v4/settlement.js';
+import {offerAvailability} from '../../src/v4/trade.js';
+import {playerTurnV4,replyTurnV4} from '../../src/v4/turn.js';
+
+test('U37 · public shop, wait through opening, close a stale order and reopen without a duplicate seller',async()=>{
+    const s=(await sample()).state();
+    const arrive=to=>arrivalEvents(s,c,{to}).forEach(e=>applyEvent(s,e));
+    arrive('loc.ashbridge');
+    const shop='loc.town.stadt_bild.public.arcane';
+    arrive(shop);
+    s.clock.minute=359;
+    staffCounter(s,c,e=>applyEvent(s,e));
+    assert.deepEqual(tradePartners(s),[]);
+    assert.equal(tradeOpenNow(s,'inn'),true);
+    const quote='I wait for one minute.';
+    const player=playerTurnV4(s,c,quote,{c:true,commands:[{seq:1,type:'activity',kind:'wait',quote,minutes:1}]});
+    const reply=replyTurnV4(player.state,c,{expected:{},deltas:[]},{prose:'A minute passes.'});
+    const next=reply.state;
+    assert.equal(next.clock.minute,360);
+    assert.equal(tradePartners(next).length,1);
+    const [seller]=tradePartners(next),[offer]=counterOffers(next,c,seller);
+    assert.ok(offer?.lines.length);
+    for(const [minute,open] of [[1139,true],[1140,false],[1440+359,false],[1440+360,true]]){
+        next.clock.minute=minute;
+        staffCounter(next,c,e=>applyEvent(next,e));
+        assert.deepEqual(tradePartners(next),[seller]);
+        assert.equal(counterOffers(next,c,seller).length>0,open,String(minute));
+        assert.equal(offerAvailability(next,offer),open?null:'the shop is closed');
+        assert.equal(offerAvailability(next,{...offer,stock:null}),open?null:'the shop is closed');
+        assert.equal(offerAvailability(next,{...offer,canon:true,stock:null}),'not at a Guild hall');
+    }
+});

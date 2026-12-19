@@ -44,17 +44,17 @@ export function motifIndex(f) {
     if(beast) {
         const creature=creatureIndex(species);
         if(creature!=null)return creature;
-        const wild = [/\b(?:panther|wildcat|feline|cougar)s?\b/i,/\bfox(?:es)?\b/i,/\b(?:hare|rabbit)s?\b/i,/\b(?:goat|ibex)s?\b/i,
+        const wild = [/\b(?:panther|wildcat|feline|cougar|leopard|lynx(?:e)?)s?\b/i,/\bfox(?:es)?\b/i,/\b(?:hare|rabbit)s?\b/i,/\b(?:goat|ibex)s?\b/i,
             /\b(?:crow|raven)s?\b/i,/\bowls?\b/i,/\b(?:crocodile|alligator)s?\b/i,/\b(?:tortoise|turtle)s?\b/i].findIndex(rx=>rx.test(species));
         if(wild!==-1) return 64+wild;
-        const animal = [/\b(ewe|sheep|ram|schaf)\b/i,/\b(elk|deer|stag|hirsch)\b/i,/\b(horse|mare|stallion|pferd)\b/i,
-            /\b(bear|grizzly|bär)\b/i,/\b(hawk|falcon|eagle|bird|adler)\b/i,/dragon|drake|wyvern|drache/i,
-            /snake|serpent|viper|schlange/i,/golem/i].findIndex(rx=>rx.test(species));
+        const animal = [/\b(ewe|sheep|ram|schaf)\b/i,/\b(elks?|deer|stags?|hirsch)\b/i,/\b(horses?|mares?|stallions?|pony|ponies|pferde?)\b/i,
+            /\b(bears?|grizzly|bär|bären)\b/i,/\b(hawks?|falcons?|eagles?|raptors?|birds?|adler)\b/i,/dragon|drake|wyvern|drache/i,
+            /snake|serpent|viper|\badders?\b|schlange/i,/golem/i].findIndex(rx=>rx.test(species));
         if(animal!==-1) return 24+animal;
     }
     return /\b(dog|hound|collie|hund)s?\b/i.test(species)?20:
-        /scorpion|skorpion/i.test(species)?12:/\brats?\b|ratte/i.test(species)?13:
-        /spider|spinne/i.test(species)?14:/\b(?:boars?|wild pig|hogs?|swine|wildschwein)\b/i.test(species)?15:/wolf|wolves|warg/i.test(species) ? 6 : /goblin|\borcs?\b/i.test(species) ? 5 :
+        /scorpion|skorpion/i.test(species)?12:/\b(?:rats?|mouse|mice)\b|ratte/i.test(species)?13:
+        /spider|spinne/i.test(species)?14:/\b(?:boars?|wild pigs?|hogs?|swine|wildschwein)\b/i.test(species)?15:/wolf|wolves|warg/i.test(species) ? 6 : /goblin|\borcs?\b/i.test(species) ? 5 :
         /skeleton|skeletal|undead|wight|ghoul/i.test(species) ? (/armo[u]?red|plate|warden|knight/i.test(species) ? 21 : 7) :
         beast ? 22 : /mage|wizard|sorcer/i.test(name) ? 0 : /rogue|thief|bandit/i.test(name) ? 1 :
         /scout|ranger|archer/i.test(name) ? 3 : 2;

@@ -1,5 +1,5 @@
 import { resident } from './rig-resident.js';
-import { itemOf, weaponOf } from '../../derived.js';
+import { armorClass, itemOf, weaponOf } from '../../derived.js';
 import { hash32 } from '../../util.js';
 import { visibleHere, knownRole } from '../model/visibility.js';
 
@@ -71,11 +71,12 @@ function weaponForm(w){
 }
 function armorForm(piece){
     if(!piece)return 'cloth';
-    const base=piece.family || piece.profile?.base || piece.base;
+    const category=armorClass(piece);
     const words=String(piece.name || '').replace(/_/g,' ');
-    if(base==='heavy_armor')return 'heavy';
+    if(category==='Heavy')return 'heavy';
+    if(category==='Medium')return 'medium';
     if(/\b(?:robes?|gewand|kutte|talar)\b/i.test(words))return 'robe';
-    if(base==='light_armor')return 'light';
+    if(category==='Light')return 'light';
     return /\b(?:heavy|plate|chainmail|hauberk|brigandine|cuirass|breastplate|scale mail|kettenhemd|plattenrüstung)\b/i.test(words)?'heavy':'light';
 }
 function costumeOf(sheet,content){

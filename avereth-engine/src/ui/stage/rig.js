@@ -37,7 +37,7 @@ export function rig(f) {
     const paint=f.kind==='pc'||f.kind==='shopkeeper'?paintLook(type,f.look):null;
     if(paint){
         const initial={warrior:'heavy',rogue:'light',mage:'robe'}[type];
-        paint.armorForm=['heavy','light','robe','cloth'].includes(f.armor)?f.armor:initial;
+        paint.armorForm=['heavy','medium','light','robe','cloth'].includes(f.armor)?f.armor:initial;
         paint.stowed=f.stowed===true;
         if(f.shield===true)paint.shield=paint.stowed || ['bow','spear','staff','focus'].includes(weapon)?'back':'hand';
     }

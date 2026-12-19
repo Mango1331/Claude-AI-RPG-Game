@@ -267,7 +267,7 @@ function person(type,j,weapon,look) {
                 ink(c[0],'M-16 -9 15 -9 28 48 9 51 3 32 -1 53 -30 47Z')+
                 path(c[1],'M-13 0 13 0 21 42 11 44 2 23 -4 47 -22 43Z')+
                 pen(c[3],2,'M-28 43 -3 48 3 23 11 46 25 43'):tunic(type,c,plate,form))+
-            chest(c,plate)+(form==='light'?harness(look.armor):'')+sash+(resident?residentCoat(look):belt)+j('head',4,-52,head)+neck+sleeves(false));
+            chest(c,form==='medium'?look.armor:plate)+(form==='light'?harness(look.armor):'')+sash+(resident?residentCoat(look):belt)+j('head',4,-52,head)+neck+sleeves(false));
 }
 const fur='#778398',pelt='#acb5c3',snow='#ebe7d7',shadow='#46516a';
 function paw(j,front,far) {

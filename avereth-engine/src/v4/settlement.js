@@ -11,6 +11,7 @@
 import { normText, slug, formatClock } from '../util.js';
 import { settlementOf, placeName, lodgedAt } from './domain.js';
 import { truth } from '../knowledge.js';
+import { fixedAddress } from './geography.js';
 import { mixedIndex } from '../rng.js';
 
 const cfg = (content) => content.rules.settlements || null;
@@ -225,6 +226,24 @@ export function findTrades(state, content, text) {
     // User24 (Fachplan §1.2): the trades found, as keys, and those open now, for the walk out to them (commands.js tradeWalk)
     const found = wanted.filter((tr) => !missing.includes(tr)).map((tr) => tr.key);
     return { line: `${lines.join(' ')} ${open}`, minutes: part === 'day' ? 10 : 5, town, trades: found, open: found.filter((k) => tradeOpenNow(state, k)) };
+}
+
+const counters = {
+    smith:[['smith','blacksmith']],
+    herbs:[['herbs','alchemist']],
+    goods:[['goods','general merchant']],
+    arcane:[['arcane','magic merchant']],
+    armor:[['armor','armorer']],
+    game:[['smith','fletcher'],['loot','trophy buyer']]
+};
+
+export const shopJobs = role => Object.hasOwn(counters, role) ? counters[role] : null;
+
+// Only mapped public counters have advertised hours. Private deals, inns and the Guild keep their own terms.
+export function shopClosed(state, party, projected = false) {
+    if (tradeOpenNow(state)) return false;
+    const jobs=shopJobs(fixedAddress(state,state.scene?.at)?.role);
+    return !!jobs && (projected || jobs.some(([trade])=>trade===state.entities?.[party]?.trade));
 }
 
 /** User24: is a trade open now, as the FINDS line tells it (by day all; in the evening and at night inns and taverns). */

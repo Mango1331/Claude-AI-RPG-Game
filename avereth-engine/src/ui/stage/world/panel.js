@@ -1,7 +1,7 @@
 import { ancestry, atlasShortcuts } from '../atlas-model.js';
 import { icon } from './icons.js';
 import { OUT_SHOWN } from '../../../v4/travel_options.js';
-import { tradeOpenNow } from '../../../v4/settlement.js';
+import { shopJobs, tradeOpenNow } from '../../../v4/settlement.js';
 
 export const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const small=s=>'<small>'+esc(s)+'</small>';
@@ -67,7 +67,7 @@ export function sidePanel(api,model,marks,waylist) {
         let text=`<div class="detail"><button id="star" title="Favorite" aria-pressed="${star}">${star?'★':'☆'}</button>`;
         text+=small(kind(p)+' · '+status(p))+'<h3>'+esc(p.name)+'</h3>';
         if(row?.t==='service' && row.sub)text+=note(row.sub);
-        if(['smith','herbs','arcane','game','goods','armor'].includes(row?.role))
+        if(shopJobs(row?.role))
             text+=note((row.role==='game'?'Bows and trophies · ':'')+(tradeOpenNow(api.state)?'Open':'Closed')+' · 06:00–19:00');
         if(p.room?.level>0){
             const rooms=[...entries.values()].filter(o=>o.room?.vault===p.room.vault && o.room.level===p.room.level);

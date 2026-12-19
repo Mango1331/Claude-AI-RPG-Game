@@ -9,7 +9,7 @@ export function creatureIndex(words) {
     const s=words.toLowerCase().replace(/_/g,' ');
     if (/\b(?:goblins?|gobs?|palisade chief|moss shaman)\b/.test(s)) {
         if (/chief|chieftain/.test(s))return id('chief');
-        if (/shaman|mystic|hexer/.test(s))return id('shaman');
+        if (/shaman|mystic|hexer|caster/.test(s))return id('shaman');
         if (/brute/.test(s))return id('brute');
         if (/warrior|spearman|guard|krieger/.test(s))return id('warband');
         if (/scout|lookout|sentry|späher/.test(s))return id('scout');

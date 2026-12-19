@@ -6,7 +6,7 @@ import { deriveCharacter, rankIndex } from '../derived.js';
 import { knownRole } from '../ui/model/visibility.js';
 import { gearOf, gearOfferName, gearOfferProfile, gearProfile, gearRetailPrice, itemProfile,
     openEquipmentStock, priceOf, spoiled, useOf, valueOf, wareKey } from './items.js';
-import { settlementSize } from './settlement.js';
+import { settlementSize, shopClosed } from './settlement.js';
 import { atlasPlaces } from './geography.js';
 import { settlementOf } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
@@ -90,8 +90,8 @@ export function shopKind(s, party, content) {
 
 // Handel Stufe 1.6 (Fachplan Handel 11 §7.2): eine offene Kauf- oder Verkaufsentscheidung sperrt nicht mehr den ganzen
 // Tresen, nur die Zeile, auf die sie sich bezieht (lineLocked)
-function available(s, party) {
-    return s.mode === 'story' && (!s.entities[party]?.at || s.entities[party].at === s.scene.at)
+function available(s, party, projected = true) {
+    return s.mode === 'story' && !shopClosed(s, party, projected) && (!s.entities[party]?.at || s.entities[party].at === s.scene.at)
         && !s.party?.members?.[party] && !s.scene.threats?.includes(party)
         && !['unaware','suspicious'].includes(s.scene.awareness?.[party]);
 }
@@ -128,7 +128,7 @@ function routineService(s, content, seller, l) {
 }
 
 export function ordinaryOffer(s, content, o) {
-    if (!available(s, o.seller) || o.gate || o.canon || o.condition || o.status !== 'open'
+    if (!available(s, o.seller, o.stock === 'counter') || o.gate || o.canon || o.condition || o.status !== 'open'
         || (o.terms ?? 'firm') !== 'firm' || !o.lines?.length) return false;
     // An indivisible named bid is accepted only as a whole in the original
     // offer view. It must not be assigned invented unit prices at the counter.

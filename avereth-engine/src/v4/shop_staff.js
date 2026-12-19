@@ -4,20 +4,11 @@ import {hash32} from '../util.js';
 import {setFactEvents} from '../knowledge.js';
 import {tradeOf} from './counter.js';
 import {fixedAddress} from './geography.js';
-import {tradeOpenNow} from './settlement.js';
-
-const counters = {
-    smith:[['smith','blacksmith']],
-    herbs:[['herbs','alchemist']],
-    goods:[['goods','general merchant']],
-    arcane:[['arcane','magic merchant']],
-    armor:[['armor','armorer']],
-    game:[['smith','fletcher'],['loot','trophy buyer']]
-};
+import {shopJobs, tradeOpenNow} from './settlement.js';
 
 export function staffCounter(s, content, emit) {
     const at = s.scene.at;
-    const jobs = counters[fixedAddress(s,at)?.role];
+    const jobs = shopJobs(fixedAddress(s,at)?.role);
     if (!jobs || s.mode!=='story' || s.encounter || s.scene.threats?.length ||
         s.pending_combat?.length || s.scene.passage || !tradeOpenNow(s)) return;
     for (const [trade, occupation] of jobs) {

@@ -82,3 +82,12 @@ test('Hero equipment accepts actual catalogue and inline items without disclosin
     equipment.weapon=null;
     assert.equal(frame().weapon,'');
 });
+
+test('U37 · public species aliases use their existing silhouette, hidden body plans reveal nothing',()=>{
+    for(const [names,index] of [
+        [['mill rats','field mouse','mice'],13],[['wild pigs'],15],[['farm dog','hounds'],20],
+        [['horses','ponies'],26],[['bears'],27],[['hawks','raptors'],28],[['adder'],30],
+        [['goblin caster'],53],[['lynx','leopards'],64]
+    ]) for(const name of names)assert.equal(motifIndex(beast(name)),index,name);
+    assert.equal(motifIndex({...beast('unidentified shape'),anchor:'wolf',role:'scout'}),22);
+});

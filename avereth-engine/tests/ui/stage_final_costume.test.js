@@ -50,7 +50,7 @@ test('Equipped templates, freely named gear profiles, bare hands and an empty sl
     assert.equal(recipeFor({kind:'attack',skill:'warrior.basic_attack'},dressed(s)).pose,'fist');
     assert.equal(recipeFor({kind:'attack',skill:'mage.basic_attack'},dressed(s)).pose,'spark');
     const forms=new Set();
-    for(const [base,name,form] of [['heavy_armor','Leichter Wind','heavy'],['light_armor','Torrent','light'],
+    for(const [base,name,form] of [['heavy_armor','Leichter Wind','heavy'],['medium_armor','Plate of Wind','medium'],['light_armor','Torrent','light'],
         ['light_armor','Ashen Robes','robe'],[null,null,'cloth']]){
         if(!name)delete eq.armor;
         else set(null,name,'armor',base);
@@ -61,7 +61,7 @@ test('Equipped templates, freely named gear profiles, bare hands and an empty sl
         for(const color of ['#c7d7e4','#d08bff','#397459','#518b83'])assert.ok(svg.includes(color));
         forms.add(svg.replace(/data-armor="[^"]*"/,''));
     }
-    assert.equal(forms.size,4);
+    assert.equal(forms.size,5);
     eq.offhand='starter_shield';
     assert.match(rig(dressed(s)),/data-shield="hand"/);
     eq.weapon='starter_shortbow';

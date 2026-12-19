@@ -1,3 +1,4 @@
+import { shopClosed } from './settlement.js';
 import { coinMove } from './cash.js';
 import { claim, payClaim } from '../party_rewards.js';
 // Runtime V4: the quantities and prices of trade, one model for buying and selling (docs/INTEGRATION_4_1.md §7):
@@ -237,6 +238,7 @@ export function offerLocationWhy(s, o) {
     if (o.stock === 'manuals' && hallOf(s, o.at) !== hallOf(s, s.scene.at)) return 'another Guild hall';
     if (!o.canon && o.at && o.at !== s.scene.at) return 'another offer location';
     if ((!o.canon || o.stock === 'manuals') && !s.scene.present.includes(o.seller)) return 'the seller is not here';
+    if (!o.canon && shopClosed(s, o.seller, o.stock === 'counter')) return 'the shop is closed';
     return null;
 }
 

@@ -16,7 +16,8 @@ import { Dice } from '../../src/rng.js';
 import { priceOf, wornPiece, tableKey } from '../../src/v4/items.js';
 import { heldAmmo } from '../../src/v4/trade.js';
 import { ammoProfile, ammoName, sortOf, sortProfile, sortInfo, quiverProfile, quiverOf, quiverCapacity, mintQuiver, recoverChance,
-    recoverable, conjureEvents, ammoStock, gainEvents, plainSort } from '../../src/v4/ammo.js';
+    recoverable, conjureEvents, ammoStock, gainEvents, plainSort, lootArrows } from '../../src/v4/ammo.js';
+import { lootEvents } from '../../src/v4/loot.js';
 
 const c = await loadProductContent();
 const PLAIN = plainSort(c);
@@ -318,6 +319,37 @@ test('Stock: every smith a plain quiver, a fletcher arrows and quivers at F and 
     const f = ammoStock(c, s, { key: 'k.', fletcher: true, ranks: ['F', 'E'] });
     assert.equal(f.filter((l) => l.profile.kind === 'ammo').length, 6);
     assert.ok(f.every((l) => l.profile.kind !== 'ammo' || l.profile.quality !== 'exceptional' || l.profile.effect), 'exceptional arrows carry an effect');
+});
+
+test('Loot: a fallen archer may leave a bundle of better arrows of its Rank, drawn once; an elite at least fine; stacked by sort', () => {
+    const s = ranger();
+    // the draw: its own keys, the same fight and foe always the same bundle; about the content's chance
+    const seeds = Array.from({ length: 400 }, (_, i) => `enc.l|npc.a${i}`);
+    const got = seeds.map((seed) => lootArrows(c, s, { seed, rank: 'F' })).filter(Boolean);
+    assert.ok(got.length > 90 && got.length < 150, `${got.length} of 400 at 30%`);
+    assert.deepEqual(lootArrows(c, s, { seed: seeds[7], rank: 'F' }), lootArrows(c, s, { seed: seeds[7], rank: 'F' }));
+    assert.ok(got.every((b) => b.qty >= 3 && b.qty <= 6));
+    assert.ok(got.some((b) => !b.profile) && got.some((b) => b.profile?.quality === 'fine'), 'plain and better ones');
+    const elite = seeds.map((seed) => lootArrows(c, s, { seed, rank: 'E', type: 'elite' })).filter(Boolean);
+    assert.ok(elite.every((b) => b.profile?.rank === 'E' && b.profile.quality !== 'common'));
+    // booked at the end of a fight: one that fought with a bow, dead; the arrows go to Alaric like other loot
+    const seed = seeds.find((x) => lootArrows(c, s, { seed: x, rank: 'F', type: 'elite' })?.profile);
+    const id = seed.split('|')[1];
+    applyEvent(s, { t: 'entity.created', d: { entity: { id, kind: 'npc', name: 'Archer', status: 'dead', location: s.scene.location, at: s.scene.at, sheet: { inventory: {}, equipment: {}, gold: 0 } } } });
+    const enc = { id: 'enc.l', combatants: { pc: { id: 'pc', side: 'pc', current: { hp: 10 }, fixed: {} },
+        [id]: { id, side: 'hostile', current: { defeated: true }, fixed: { weapon_family: 'bow', rank: 'F', type: 'elite' } } }, participation: {}, defeated: [id] };
+    const bundle = lootArrows(c, s, { seed, rank: 'F', type: 'elite' });
+    const r = lootEvents(s, c, enc);
+    const made = r.events.find((e) => e.t === 'object.created' && e.d.object.profile?.kind === 'ammo');
+    assert.equal(made.d.object.qty, bundle.qty);
+    assert.equal(made.d.object.holder.entity, 'pc');
+    assert.ok(r.lines.includes(`${bundle.name} ×${bundle.qty}`), r.lines.join(' | '));
+    for (const e of r.events) applyEvent(s, e);
+    assert.equal(quiverOf(s, c).sorts.get(sortOf(c, bundle.profile)).units, bundle.qty, 'one sort, counted once');
+    // a foe that did not shoot leaves none
+    enc.combatants[id].fixed.weapon_family = 'sword';
+    s.entities[id].looted = undefined;
+    assert.ok(!lootEvents(s, c, enc).events.some((e) => e.d.object?.profile?.kind === 'ammo'));
 });
 
 // ------------------------------------------------------------------------------------------------ saves of before

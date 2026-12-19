@@ -17,6 +17,7 @@ import { hash32, slug, normText } from '../util.js';
 import { kindShown } from './domain.js';
 import { gearProfile, gearBases, gearOfferProfile, gearOfferName, gearText } from './items.js';
 import { specialReward } from './special_rewards.js';
+import { lootArrows, sortOf } from './ammo.js';
 
 const ORDER = ['F', 'E', 'D', 'C', 'B', 'A', 'S'];
 /** A draw in [min, max] fixed by the fight, the foe and what is drawn. */
@@ -102,6 +103,7 @@ export function lootEvents(s, content, enc) {
     };
     let coin = 0;
     const items = [], finds = new Map(); // non-stacking gear
+    const arrows = new Map(); // .318: bundles of arrows by sort
     for (const c of Object.values(enc.combatants)) {
         if (c.id === 'pc' || enc.participation?.[c.id] || (sharedFight(enc) && c.side !== 'hostile') || c.current.escaped || c.current.surrendered) continue;
         if (pc.current.escaped && !c.current.resolution?.observedAfterFlight) continue;
@@ -198,6 +200,9 @@ export function lootEvents(s, content, enc) {
                 lines.push(stone.name);
             }
         }
+        // .318 (Munition): one that fought with a bow may leave a bundle of better arrows of its Rank beside its pack
+        const bundle = c.fixed?.weapon_family === 'bow' ? lootArrows(content, s, { seed, rank: c.fixed.rank || e.profile?.rank || 'F', type: c.fixed.type }) : null;
+        if (bundle) { const have = arrows.get(bundle.key); if (have) have.qty += bundle.qty; else arrows.set(bundle.key, { ...bundle }); }
         const reward = specialReward(s, content, enc, e, seen, carrier);
         if (reward) {
             events.push(...reward.events);
@@ -250,6 +255,19 @@ export function lootEvents(s, content, enc) {
             // Patch 7.1: the piece's own values as its profile (what it is worth, what it needs), fixed now
             use: 'equipment', profile: p } } });
         lines.push(p.gear_version ? g.name + " · " + gearText(p) : g.name);
+    }
+    for (const [key, b] of arrows) {
+        // the plain arrow is the sheet's template (its line comes with the other template items below)
+        if (!b.profile) { events.push({ t: 'item.changed', d: { id: carrier, item: key, qty: b.qty, why: 'loot: arrows' } }); continue; }
+        const same = Object.values(s.objects || {}).find((o) => o.holder?.entity === carrier && o.profile?.kind === 'ammo' && sortOf(content, o.profile) === key);
+        if (same) events.push({ t: 'object.added', d: { id: same.id, qty: b.qty } });
+        else {
+            const id = `obj.loot.${slug(enc.id.replace(/\./g, '_'))}.arrows.${slug(key.replace(/[:+]/g, '_'))}`;
+            if (s.objects?.[id]) continue;
+            events.push({ t: 'object.created', d: { object: { id, name: b.name, kind: 'item', stack: true, qty: b.qty, unit: null, holder: { entity: carrier }, marks: [], for_quests: [],
+                source: { turn: s.turn, how: 'loot', encounter: enc.id }, use: 'consumable', profile: b.profile, value_gold: b.profile.value_gold } } });
+        }
+        lines.push(`${b.name} ×${b.qty}`);
     }
     if (coin > 0) {
         const present=Object.keys(enc.participation || {}).filter(id=>{

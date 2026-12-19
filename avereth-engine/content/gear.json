@@ -1066,6 +1066,13 @@
       { "id": "frost", "name": "Frost", "kind": "temp_def", "value": 2, "spent_on_hit": true, "recover": 1 },
       { "id": "barbed", "name": "Barbed", "kind": "incoming_damage", "value": 10, "per_rank": 5, "cap": 25, "spent_on_hit": false, "recover": 0.5 }
     ],
+    "loot": {
+      "_note": "Beside the plain arrows in his pack, a fallen foe that fought with a bow may leave a bundle of better arrows, drawn once by the fight and the foe with keys of their own (no other loot draw shifts): by chance, of its Rank; its quality by the draw (an elite at least fine, a boss at least superior); a superior or exceptional bundle may carry an effect (effect_chance). Looted like other gear, stacked by sort.",
+      "chance": 0.3,
+      "qty": [3, 6],
+      "quality": {"common": 50, "fine": 35, "superior": 15},
+      "floor": {"elite": "fine", "boss": "superior"}
+    },
     "recovery": {
       "_note": "Chance per arrow shot, drawn once by the engine at the end of the fight (hash of the fight, the shot and the arrow): its quality, +per_rank by its Rank (sturdier material), x recover of its effect, x miss for an arrow that struck no one, x the factor of the place's words; at most max. A magic effect spent on a hit (spent_on_hit) does not come back: the arrow is recovered as the plain arrow of its Rank and quality.",
       "quality": { "crude": 0.3, "common": 0.5, "fine": 0.6, "superior": 0.7, "exceptional": 0.8 },

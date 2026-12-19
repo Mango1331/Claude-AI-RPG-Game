@@ -1,5 +1,12 @@
 # Avereth Engine
 
+**.318 · [Munition und Köcher](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_MUNITION_318/01_UMSETZUNGSBERICHT.md)** · Pfeile und Köcher als dynamische Ausrüstung
+
+- Pfeile haben Rang (F–S), Qualität und bei hoher Qualität einen Effekt (Durchschlag, Frost, Widerhaken). Preis und Bonusschaden folgen den Ausrüstungsfaktoren. Der einfache F-Pfeil kostet weiter 1 Gold und gibt +0. Gleiche Pfeile stapeln, verschiedene bleiben getrennt. Pfeilmacher führen bessere Pfeile und Köcher, jeder Waffenschmied einen einfachen Köcher. Gefallene Bogenschützen hinterlassen manchmal ein Bündel besserer Pfeile.
+- Köcher sind Ausrüstung mit Rang, Qualität, Kapazität und Effekten. Im Kampf ist nur der Köcherinhalt griffbereit, der Rest liegt im Beutel. Ohne Köcher sind 5 Pfeile griffbereit. Auffüllen ist außerhalb des Kampfes frei, im Kampf eine Nebenaktion (bis 5 Pfeile). Magische Köcher geben mehr Platz, sparen Pfeile, verstärken bestimmte Pfeile oder erzeugen ab Rang C einen feinen Pfeil pro Spielstunde.
+- Bogenangriffe zeigen eine kompakte Pfeilleiste. Die zuletzt gewählte Sorte bleibt aktiv, Spezialpfeile werden nie von selbst verschossen. Inventar und Heldenatelier zeigen den Köcher mit Laden, Entladen und Auffüllen.
+- Nach einem Kampf lässt sich ein Teil der Pfeile mit einer Aktion einsammeln. Beim Verlassen des Ortes sind sie verloren.
+
 **.317 · [Mechanik-Verknüpfung](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_MECHANIK_VERKNUEPFUNG_315/05_CLAUDE_UMSETZUNGSBERICHT.md)** · Bestehende Systeme greifen sichtbarer ineinander
 
 - Reise und Welt: Orte innerhalb einer kartierten Landschaft haben echte Wegzeiten. Ein Rückweg durch einen Raum mit zurückgelassenen Gegnern endet dort und führt nicht hindurch. Rast lässt sich mit Vorschau wählen. Der Weltbereich zeigt Auftragsziele und Abgabehallen in der Reiseliste („Quest“, „Turn-in“).
@@ -41,11 +48,13 @@
 
 Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extension**. Der Planner interpretiert die Spielerhandlung, die Engine bucht deterministische Fakten (Regeln, Würfel, Besitz, Geld, Kampf, Quests, Zeit), der Erzähler erzählt, der Extraktor erfasst gültige Weltfolgen. Keine Abhängigkeiten, kein Server, keine Datenbank; läuft im Browser (SillyTavern) und in Node (Tests).
 
-Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.317`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
+Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.318`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
 
 Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c2.1-weapons`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.4-sections`, Deltas `delta-2.4-trade`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
 
 ## Installation
+
+**Von .317 auf .318** den vollständigen Erweiterungsordner ersetzen und SillyTavern neu laden. Karte, Preset und Lorebook bleiben bestehen. Bestehende Chats laufen weiter: einfache Pfeile wandern in den Köcher, soweit er sie fasst. Ohne Köcher sind nur noch 5 Pfeile griffbereit, der Rest liegt im Beutel.
 
 **Von .316 auf .317** den vollständigen Erweiterungsordner ersetzen und SillyTavern neu laden. Karte, Preset und Lorebook bleiben bestehen. Bestehende Chats laufen weiter; für einen vergleichbaren Test empfiehlt sich ein eigener neuer Chat. Historische Buchungen werden nicht rückwirkend korrigiert.
 

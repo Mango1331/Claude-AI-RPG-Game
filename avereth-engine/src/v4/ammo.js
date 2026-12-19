@@ -475,6 +475,28 @@ export function mintArrow(content, s, { base = 'arrow', rank = 'F', quality = 'c
 }
 
 /**
+ * The bundle of arrows a fallen archer leaves beside his pack (content ammunition.loot), drawn by the fight and the foe
+ * (seed) with keys of its own: {key, profile|null, qty, name}, or null. Its Rank; its quality by the draw, an elite at
+ * least fine, a boss at least superior.
+ */
+export function lootArrows(content, s, { seed, rank = 'F', type = 'normal' }) {
+    const L = ammoTable(content)?.loot;
+    if (!L) return null;
+    const d = (k) => parseInt(hash32(`${seed}|arrows|${k}`), 16);
+    if (d('chance') % 1000 >= Math.round((L.chance ?? 0) * 1000)) return null;
+    const [lo, hi] = L.qty || [3, 6];
+    const qty = lo + (d('qty') % (Math.max(lo, hi) - lo + 1));
+    const weights = Object.entries(L.quality || { common: 1 });
+    let x = d('quality') % weights.reduce((n, [, w]) => n + w, 0), quality = weights[0][0];
+    for (const [q, w] of weights) { if (x < w) { quality = q; break; } x -= w; }
+    const floor = L.floor?.[type], all = tiers(content);
+    if (floor && all.indexOf(floor) > all.indexOf(quality)) quality = floor;
+    const profile = mintArrow(content, s, { rank: order(content).includes(rank) ? rank : 'F', quality }, { kind: 'loot', key: seed });
+    const key = profile ? sortOf(content, profile) : plainSort(content);
+    return { key, profile, qty, name: profile ? ammoName(content, profile) : content.items.get(key)?.name || key };
+}
+
+/**
  * The arrows and quivers a smith's counter offers beside his pieces (.318): every smith a plain quiver; a fletcher
  * (bowyer) lots of fine, superior and exceptional arrows and quivers of those qualities, at each Rank his shop is open
  * for. [{id, what, qty, profile}], the profile fixed with the line (bought as offered).

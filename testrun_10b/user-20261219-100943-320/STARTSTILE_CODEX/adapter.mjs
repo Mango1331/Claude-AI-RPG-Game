@@ -31,11 +31,11 @@ for (const {skills, ...rule} of Object.values(kits.requirements)) {
         constraints.set(id, rule);
     }
 }
-function bind(skill, baseId, ammo) {
+export function bind(skill, baseId, ammo) {
     const rule = constraints.get(baseId);
     if (rule) {
         skill.weapon_families = [...rule.weapon_families];
-        constraints.set(skill.id, rule);
+        if (rule.offhand) skill.requires_offhand = rule.offhand;
     }
     if (ammo) {
         assert.deepEqual(rule.weapon_families, ['bow']);
@@ -59,22 +59,26 @@ for (const [id, meta] of Object.entries(kits.legacy_metadata)) {
     Object.assign(s, meta);
     s.source_text += '\nTags: ' + s.tags.join(', ') + '\nComplexity: ' + s.complexity;
 }
-for (const {id, definition, ammo, manual} of recipes) {
+for (const {id, definition, ammo, manual, critical} of recipes) {
     assert(!pack.skills.has(id));
     const {skill, errors} = defineSkill(null, pack, definition);
     assert.deepEqual(errors, [], id + ': ' + errors.join(', '));
     delete skill.dynamic;
     delete skill.origin;
+    delete skill.activation;
+    delete skill.target;
+    if (!skill.aspects.length) delete skill.aspects;
     Object.assign(skill, {id, class:id.split('.')[0]});
     skill.source_text = skill.source_text.replace(' (dynamic, catalog)', '');
+    if (critical) (pack.rules.fe.combat.skills ||= {})[id] = critical;
     pack.skills.set(id, bind(skill, id, ammo));
+    delete skill.requires_offhand; // statische Daten: im Bindungsindex halten
     pack.skillsByName.set(normText(skill.name), [skill]);
     assert.deepEqual(manual.tags, skill.tags);
-    assert.deepEqual(manual.aspects || [], skill.aspects);
+    assert.deepEqual(manual.aspects || [], skill.aspects || []);
     assert.equal(manual.source, 'manual');
     assert(!pack.rules.composer.functions[manual.fn]);
-    // Nur geschlossene Formular-IDs für die Quellen-/LP-Probe. Keine zufällige Composer-Auswahl.
-    pack.rules.composer.functions[manual.fn] = {tags:skill.tags, noun:skill.name};
+
 }
 for (const id of constraints.keys()) {
     const skill = pack.skills.get(id);
@@ -82,6 +86,13 @@ for (const id of constraints.keys()) {
     if (vanilla.skills.has(id)) bind(skill, id, skill.ammo);
 }
 assert.equal(new Set(recipes.map(r => techniqueShape(pack.skills.get(r.id)))).size, recipes.length);
+
+// Formular nur für die konkrete Materialprobe registrieren. Die generischen Zufallstabellen
+// und der Standardgenerator für strike/bolt/guard/ward/mend bleiben unverändert.
+export function manualScope(c, r) {
+    const k=c.skills.get(r.id);
+    c.rules.composer.functions[r.manual.fn]={tags:k.tags,noun:k.name};
+}
 
 export function selectStyle(style) {
     if (!style.kit) return vanilla;
@@ -94,16 +105,30 @@ export function selectStyle(style) {
 export function requirement(c, sheet, skill) {
     const family = weaponOf(sheet, c)?.family;
     const off = itemOf(sheet.equipment.offhand, c);
-    const rule = constraints.get(skill.id);
-    if (rule && !rule.weapon_families.includes(family)) return 'weapon: ' + rule.weapon_families.join('/');
-    if (rule?.offhand === 'empty' && off) return 'empty offhand';
-    if (rule?.offhand === 'shield' && !(off?.family === 'shield' || off?.profile?.base === 'shield')) return 'shield';
+    if (!skill.basic && skill.weapon_families && !skill.weapon_families.includes(family)) return 'weapon: ' + skill.weapon_families.join('/');
+    const needs = skill.requires_offhand || constraints.get(skill.id)?.offhand;
+    if (needs === 'empty' && off) return 'empty offhand';
+    if (needs === 'shield' && !(off?.family === 'shield' || off?.profile?.base === 'shield')) return 'shield';
     return weaponNeed(skill, family);
 }
 
 // Identische Vorprüfung einer aufgelösten Freitext- oder HUD-Aktion, einschließlich Ziehen vor dem Schlag.
 export function check(s, c, selection) {
     let sheet = s.entities.pc.sheet;
+    if (selection.kind === 'study') {
+        const profile = s.objects?.[selection.material]?.profile;
+        const recipe = recipes.find(r => r.manual.fn === profile?.fn);
+        if (recipe) {
+            if (profile.source !== 'manual' || !sameTechnique(profile, recipe.manual)) return {ok:false, reason:'wrong source'};
+            if (sheet.skills[recipe.id] || sheet.skill_history?.some(h => h.id===recipe.id)) return {ok:false, reason:'known form'};
+            const reason = requirement(c,sheet,c.skills.get(recipe.id));
+            if (reason) return {ok:false, reason};
+        }
+    }
+    if (selection.kind === 'train' && sheet.skills[selection.learn]) {
+        const reason=requirement(c,sheet,skillOf(c,selection.learn,s));
+        if (reason) return {ok:false,reason};
+    }
     for (const a of selection.steps || [selection]) {
         if (a.kind === 'switch_weapon') {
             const draw = weaponChange(s, c, a.object);
@@ -135,7 +160,7 @@ export function finishForm(s, c, goal) {
         g?.status !== 'ready' || g.lp < g.need || g.source.kind !== 'material') return [];
     const recipe = recipes.find(r => sameTechnique(r.manual, g.target));
     const o = s.objects[g.source.object], p = o?.profile;
-    if (!recipe || o.holder?.entity !== 'pc' || !o.qty || p?.kind !== 'skill_source' ||
+    if (!recipe || o?.holder?.entity !== 'pc' || !o.qty || p?.kind !== 'skill_source' ||
         p.source !== 'manual' || !sameTechnique(p, g.target)) return [];
     const skill = c.skills.get(recipe.id);
     const sh = s.entities.pc.sheet;

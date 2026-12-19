@@ -15,13 +15,14 @@
     "id":"rogue.reedline_shot",
     "definition":{
       "id":"dyn.reedline_shot","name":"Reedline Shot","origin":{"kind":"catalog"},
-      "description":"Bow and one arrow. Thread a gap in partial cover. Full cover still blocks the shot.",
+      "description":"Bow and one arrow. Thread partial cover. Full cover blocks the shot. Base critical chance 10% at x1.5, before preparation or equipment.",
       "rank":"F","complexity":1,"tags":["Precision"],"category":"Offensive",
       "activation":"action","target":"enemy","cost":{"resource":"sta","amount":8},
       "range":{"band":"MEDIUM"},
       "attack":{"base":9,"scaling":[{"stat":"PER","coef":1.125},{"stat":"AGI","coef":0.5}],"damage_type":"physical","ignores_partial_cover":true},
       "effects":[]
     },
+    "critical":{"chance":10,"mult":1.5},
     "ammo":{"item":"standard_arrow","qty":1,"condition":"bow"},
     "manual":{"source":"manual","fn":"form_reedline_shot","tags":["Precision"]},
     "development":["reach","riposte","rank"]
@@ -69,13 +70,13 @@
     "definition":{
       "id":"dyn.forked_ember","name":"Forked Ember","origin":{"kind":"catalog"},
       "description":"Arcane focus. Two sparks hit one close target. Each uses half MATK and faces MDEF separately. Stop on defeat.",
-      "rank":"F","complexity":1,"tags":["Arcane"],"aspects":["Fire"],"category":"Offensive / Multi-Hit",
-      "activation":"action","target":"enemy","cost":{"resource":"mp","amount":9},
+      "rank":"F","complexity":1,"tags":["Arcane"],"category":"Offensive / Multi-Hit",
+      "activation":"action","target":"enemy","cost":{"resource":"mp","amount":7},
       "range":{"band":"SHORT"},
       "attack":{"base":6,"scaling":[{"stat":"INT","coef":0.875}],"damage_type":"magical","strikes":2,"share":0.5},
       "effects":[]
     },
-    "manual":{"source":"manual","fn":"form_forked_ember","tags":["Arcane"],"aspects":["Fire"]},
+    "manual":{"source":"manual","fn":"form_forked_ember","tags":["Arcane"]},
     "development":["cover","riposte","rank"]
   }
 ]

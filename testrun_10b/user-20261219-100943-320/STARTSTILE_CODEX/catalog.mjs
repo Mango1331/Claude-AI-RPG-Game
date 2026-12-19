@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {src, kits, recipes, pack, selectStyle, requirement, successor} from './adapter.mjs';
+import {src, kits, recipes, pack, selectStyle, manualScope, requirement, successor} from './adapter.mjs';
 const {fold, applyEvent} = await src('state');
 const {startCampaign, playerTurn} = await src('engine');
 const {selectSkills} = await src('creation');
@@ -8,9 +8,11 @@ const {starterPool, kitOf} = await src('content');
 const {deriveCharacter, sheetSprintCost} = await src('derived');
 const {gearOfferProfile, templateProfile, priceOf, itemProfile} = await src('v4/items');
 const {combatSlot} = await src('combat');
+const {motionOf} = await src('ui/stage/combat-recipes');
+const {skillDetails} = await src('commands');
 const {promotionPp} = await src('skills');
 const {quiverOf} = await src('v4/ammo');
-const firstMessage = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Tidecross, Solmere`';
+const firstMessage = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Glassmere, Caelreth`';
 export const json = x => JSON.parse(JSON.stringify(x));
 export function game(c, style, pair = style.suggestion) {
     const log = startCampaign(c, {seed:7, firstMessage});
@@ -65,6 +67,7 @@ export function catalog() {
         }
         const rec = recipes.find(r => r.id === style.suggestion[0]);
         const k = c.skills.get(rec.id);
+        manualScope(c,rec);
         const source = itemProfile(c,{name:'F-Rank Manual of ' + k.name,kind:'document',teaches:rec.manual});
         assert.equal(source.fn,rec.manual.fn);
         assert.equal(combatSlot({kind:k.attack?'attack':'skill',skill:k.id},c,s),'major');
@@ -74,10 +77,13 @@ export function catalog() {
             assert.deepEqual(next.ammo,k.ammo);
             assert.equal(next.rank,step==='rank'?'E':'F');
         }
+        const detail=skillDetails(s,c,k.id);
+        assert(detail.includes(k.name) && detail.includes(k.effect_text) && detail.includes(k.cost.amount+' '+k.cost.resource.toUpperCase()),detail);
+        const motion=motionOf(k).shape;
         const dv = deriveCharacter(sh,c);
         const equipment = style.kit.filter(id => c.items.get(id).slot !== 'quiver')
             .map(id => templateProfile(c,id));
-        results.push({style:style.id, pairs, skill:k.id, promotion:promotionPp(c,k),
+        results.push({style:style.id, pairs, motion, skill:k.id, promotion:promotionPp(c,k),
             stats:[dv.maxHp,dv.maxMp,dv.maxSta,dv.atk,dv.matk,dv.def,dv.mdef], sprint:sheetSprintCost(sh,c),
             templateValues:equipment.map(p => p.value_gold), manualGold:priceOf(c,source), developments:rec.development});
     }

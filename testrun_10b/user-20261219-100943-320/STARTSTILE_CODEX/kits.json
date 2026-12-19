@@ -1,7 +1,7 @@
 {
   "base": "b2b42a164781b8c5340970d1a177d211721b8572",
   "items": {
-    "starter_field_bow": {"id":"starter_field_bow","name":"Starter Field Bow","rank":"F","slot":"weapon","family":"bow","atk":10,"source_line":"Starter Field Bow [F] · ATK 10"},
+    "starter_shortbow_r2": {"id":"starter_shortbow_r2","name":"Starter Shortbow","rank":"F","slot":"weapon","family":"bow","atk":10,"source_line":"Starter Shortbow [F] · ATK 10"},
     "starter_arming_sword": {"id":"starter_arming_sword","name":"Starter Arming Sword","rank":"F","slot":"weapon","family":"melee","atk":8,"source_line":"Starter Arming Sword [F] · ATK 8"},
     "starter_ring_mail": {"id":"starter_ring_mail","name":"Starter Ring Mail","rank":"F","slot":"armor","family":"medium_armor","def":4,"mdef":2,"source_line":"Starter Ring Mail [F] · DEF 4 · MDEF 2"},
     "starter_runebook": {"id":"starter_runebook","name":"Starter Runebook","rank":"F","slot":"weapon","family":"focus","matk":10,"source_line":"Starter Runebook [F] · MATK 10 · arcane focus"}
@@ -9,36 +9,42 @@
   "styles": [
     {
       "id":"dagger","class":"rogue","name":"Blindside",
+      "style_id":"rogue.dagger","label":"Dagger","text":"Dagger and light armor. Slip out of reach, prepare a return cut or strike twice before the line breaks.",
       "kit":["starter_dagger_r2","starter_light_armor"],
       "skill_pool":["rogue.blind_angle","rogue.twin_fang","rogue.evasive_step","rogue.long_lunge","rogue.guarded_cut","rogue.fan_of_blades","rogue.piercing_thrust"],
       "suggestion":["rogue.blind_angle","rogue.twin_fang"]
     },
     {
       "id":"bow","class":"rogue","name":"Reedwatch",
-      "kit":["starter_field_bow","starter_light_armor","starter_quiver"],
+      "style_id":"rogue.bow","label":"Bow","text":"Shortbow, light armor and 20 arrows in a worn quiver. Shoot through gaps and keep a step in reserve.",
+      "kit":["starter_shortbow_r2","starter_light_armor","starter_quiver"],
       "skill_pool":["rogue.reedline_shot","rogue.evasive_step","ranger.power_shot","ranger.twin_shot","rogue.feint"],
       "suggestion":["rogue.reedline_shot","rogue.evasive_step"]
     },
     {
       "id":"shield","class":"warrior","name":"Bell Ward",
+      "style_id":"warrior.shield","label":"Sword and Shield","text":"Sword, shield and ring mail. Brace against spells and choose when to hit back.",
       "kit":["starter_arming_sword","starter_ring_mail","starter_shield"],
-      "skill_pool":["warrior.bell_catch","warrior.heavy_slash","warrior.guard","warrior.cleave","warrior.charge","warrior.deflect"],
+      "skill_pool":["warrior.bell_catch","warrior.heavy_slash","warrior.guard","warrior.cleave","warrior.charge","warrior.deflect","warrior.stormstep"],
       "suggestion":["warrior.bell_catch","warrior.heavy_slash"]
     },
     {
       "id":"blade","class":"warrior","name":"Long Measure",
+      "style_id":"warrior.longsword","label":"Longsword","text":"Longsword, empty offhand and light armor. Cut at short range or close in behind a spell guard.",
       "kit":["starter_longsword_r2","starter_light_armor"],
       "skill_pool":["warrior.wake_cut","warrior.stormstep","warrior.quick_slash","warrior.heavy_slash","warrior.cleave","warrior.deflect"],
       "suggestion":["warrior.wake_cut","warrior.stormstep"]
     },
     {
       "id":"book","class":"mage","name":"Waybinder",
+      "style_id":"mage.runebook","label":"Runebook","text":"Runebook and robes. Move under a barrier, then catch a group in one band.",
       "kit":["starter_runebook","starter_light_robes"],
-      "skill_pool":["mage.folded_road","mage.arcane_wave","mage.arcane_bolt","mage.flame_lance","mage.focused_ward"],
+      "skill_pool":["mage.folded_road","mage.arcane_wave","mage.arcane_bolt","mage.flame_lance","mage.focused_ward","mage.thunderstone"],
       "suggestion":["mage.folded_road","mage.arcane_wave"]
     },
     {
       "id":"staff","class":"mage","name":"Kiln Walker",
+      "style_id":"mage.staff","label":"Staff","text":"Arcane staff and robes. Up close, read the defense and choose twin sparks or a stone.",
       "kit":["starter_arcane_staff_r2","starter_light_robes"],
       "skill_pool":["mage.forked_ember","mage.thunderstone","mage.blink","mage.arcane_ward","mage.arcane_wave","mage.arcane_bolt"],
       "suggestion":["mage.forked_ember","mage.thunderstone"]
@@ -49,7 +55,8 @@
     "ranger.twin_shot":{"tags":["Precision"],"complexity":2,"type_text":"Physical / Ranged / Projectile"}
   },
   "requirements": {
-    "knife":{"weapon_families":["precision"],"skills":["rogue.blind_angle","rogue.fan_of_blades","rogue.twin_fang"]},
+    "knife":{"weapon_families":["precision"],"skills":["rogue.blind_angle","rogue.twin_fang"]},
+    "fan":{"weapon_families":["precision","melee"],"skills":["rogue.fan_of_blades"]},
     "blade":{"weapon_families":["precision","melee","heavy_melee"],"skills":["rogue.piercing_thrust","rogue.long_lunge","rogue.guarded_cut","warrior.heavy_slash","warrior.charge","warrior.stormstep","warrior.quick_slash","warrior.cleave"]},
     "open":{"weapon_families":["melee"],"offhand":"empty","skills":["warrior.wake_cut"]},
     "guard":{"weapon_families":["melee","precision"],"offhand":"shield","skills":["warrior.bell_catch"]},

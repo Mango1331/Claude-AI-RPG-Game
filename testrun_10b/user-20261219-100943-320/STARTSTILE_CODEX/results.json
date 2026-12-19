@@ -1,0 +1,1362 @@
+{
+  "engine": "4.3.0-c.6.6.320",
+  "base": "b2b42a164781b8c5340970d1a177d211721b8572",
+  "interface": {
+    "snapshot": "7e836165695572edde8c434e303f977e766d407c",
+    "schemas": ["campaign_start.json","gear.json","classes.json","rules.json"],
+    "styleErrors": [],
+    "pairs": 97,
+    "ambiguousPerStyle": 18
+  },
+  "catalog": {
+    "styles": [
+      {
+        "style": "dagger",
+        "pairs": 21,
+        "motion": "dodge",
+        "skill": "rogue.blind_angle",
+        "promotion": 50,
+        "stats": [80,60,100,10,0,3,4],
+        "sprint": 0,
+        "templateValues": [80,40],
+        "manualGold": 120,
+        "developments": ["rank"]
+      },
+      {
+        "style": "bow",
+        "pairs": 10,
+        "motion": "bow",
+        "skill": "rogue.reedline_shot",
+        "promotion": 50,
+        "stats": [80,60,100,10,0,3,4],
+        "sprint": 0,
+        "templateValues": [80,40],
+        "manualGold": 120,
+        "developments": ["reach","riposte","rank"]
+      },
+      {
+        "style": "shield",
+        "pairs": 21,
+        "motion": "guard",
+        "skill": "warrior.bell_catch",
+        "promotion": 50,
+        "stats": [85,60,100,8,0,8,5],
+        "sprint": 2,
+        "templateValues": [64,48,40],
+        "manualGold": 120,
+        "developments": ["rank"]
+      },
+      {
+        "style": "blade",
+        "pairs": 15,
+        "motion": "guarded",
+        "skill": "warrior.wake_cut",
+        "promotion": 50,
+        "stats": [85,60,100,10,0,3,4],
+        "sprint": 0,
+        "templateValues": [80,40],
+        "manualGold": 120,
+        "developments": ["cover","rank"]
+      },
+      {
+        "style": "book",
+        "pairs": 15,
+        "motion": "blink",
+        "skill": "mage.folded_road",
+        "promotion": 50,
+        "stats": [80,72,100,0,10,3,4],
+        "sprint": 0,
+        "templateValues": [80,40],
+        "manualGold": 120,
+        "developments": ["rank"]
+      },
+      {
+        "style": "staff",
+        "pairs": 15,
+        "motion": "bolt",
+        "skill": "mage.forked_ember",
+        "promotion": 50,
+        "stats": [80,72,100,0,10,3,4],
+        "sprint": 0,
+        "templateValues": [80,40],
+        "manualGold": 120,
+        "developments": ["cover","riposte","rank"]
+      }
+    ],
+    "commonFocus": {
+      "kind": "gear",
+      "base": "arcane_focus",
+      "title": "runebook",
+      "rank": "F",
+      "quality": "common",
+      "balance": 114,
+      "slot": "weapon",
+      "family": "focus",
+      "atk": 0,
+      "matk": 10,
+      "def": 0,
+      "mdef": 0,
+      "value_gold": 80
+    }
+  },
+  "poolChecks": [
+    {
+      "style": "dagger",
+      "executed": ["rogue.blind_angle","rogue.twin_fang","rogue.evasive_step","rogue.long_lunge","rogue.guarded_cut","rogue.fan_of_blades","rogue.piercing_thrust"]
+    },
+    {
+      "style": "bow",
+      "executed": ["rogue.reedline_shot","rogue.evasive_step","ranger.power_shot","ranger.twin_shot","rogue.feint"]
+    },
+    {
+      "style": "shield",
+      "executed": ["warrior.bell_catch","warrior.heavy_slash","warrior.guard","warrior.cleave","warrior.charge","warrior.deflect","warrior.stormstep"]
+    },
+    {
+      "style": "blade",
+      "executed": ["warrior.wake_cut","warrior.stormstep","warrior.quick_slash","warrior.heavy_slash","warrior.cleave","warrior.deflect"]
+    },
+    {
+      "style": "book",
+      "executed": ["mage.folded_road","mage.arcane_wave","mage.arcane_bolt","mage.flame_lance","mage.focused_ward","mage.thunderstone"]
+    },
+    {
+      "style": "staff",
+      "executed": ["mage.forked_ember","mage.thunderstone","mage.blink","mage.arcane_ward","mage.arcane_wave","mage.arcane_bolt"]
+    }
+  ],
+  "interactions": [
+    {
+      "style": "dagger",
+      "parsed": "rogue.blind_angle",
+      "paid": 7,
+      "rejected": ["weapon: precision","Alaric lacks STA for Blind Angle"],
+      "step": "0 → -1",
+      "consumedBy": "rogue.twin_fang",
+      "power": [
+        23.075,
+        23.075
+      ],
+      "expiredAfterHold": true
+    },
+    {
+      "style": "bow",
+      "parsed": "rogue.reedline_shot",
+      "paid": 8,
+      "rejected": ["weapon: bow","Alaric lacks STA for Reedline Shot (7 < 8)","Alaric has 0 arrow(s); Reedline Shot needs 1","Boar A is behind full cover (no line of sight): no attack reaches it there until it shows itself or he gets a clear view of it (in his words: around the cover, or wait for it)"],
+      "crit": [
+        0.1,
+        0.2,
+        0.2
+      ],
+      "cover": ["-25%","ignored"]
+    },
+    {
+      "style": "shield",
+      "parsed": "warrior.bell_catch",
+      "paid": 8,
+      "rejected": ["weapon: melee/precision","Alaric lacks STA for Bell Catch"],
+      "defense": [5,11],
+      "consumedBy": "warrior.heavy_slash",
+      "power": [
+        33.75
+      ],
+      "expiredAfterHold": true
+    },
+    {
+      "style": "blade",
+      "parsed": "warrior.wake_cut",
+      "paid": 8,
+      "rejected": ["weapon: melee","Alaric lacks STA for Wake Cut (7 < 8)"],
+      "defense": [3,5],
+      "range": "SHORT"
+    },
+    {
+      "style": "book",
+      "parsed": "mage.folded_road",
+      "paid": 10,
+      "rejected": ["weapon: focus","Alaric lacks MP for Folded Road"],
+      "step": "0 → -1",
+      "absorbed": 8
+    },
+    {
+      "style": "staff",
+      "parsed": "mage.forked_ember",
+      "paid": 7,
+      "rejected": ["weapon: focus","Alaric lacks MP for Forked Ember (6 < 7)"],
+      "magic": [
+        [5,11],
+        [5,12]
+      ],
+      "physical": [
+        [0,36]
+      ]
+    }
+  ],
+  "comparison": {
+    "boar": [
+      {
+        "style": "rogue320",
+        "chosen": ["rogue.twin_fang","rogue.fan_of_blades"],
+        "turns": 2,
+        "moves": [
+          ["Twin Fang"],
+          ["Twin Fang"]
+        ],
+        "hits": [17,17,16],
+        "hpLost": 7,
+        "sta": 24,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "rogue.twin_fang": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "Precision": 1,
+          "offense": 1
+        },
+        "marks": ["rogue.twin_fang"],
+        "pairs": [],
+        "possibleCombo": null,
+        "directions": ["precision","offense"],
+        "evidence": []
+      },
+      {
+        "style": "warrior320",
+        "chosen": ["warrior.heavy_slash","warrior.cleave"],
+        "turns": 2,
+        "moves": [
+          ["Heavy Slash"],
+          ["Heavy Slash"]
+        ],
+        "hits": [29,28],
+        "hpLost": 8,
+        "sta": 14,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "warrior.heavy_slash": 18
+        },
+        "styleEvidence": {
+          "armor.Heavy": 1,
+          "Martial": 1,
+          "offense": 1
+        },
+        "marks": ["warrior.heavy_slash"],
+        "pairs": [],
+        "possibleCombo": null,
+        "directions": ["offense","defense"],
+        "evidence": []
+      },
+      {
+        "style": "mage320",
+        "chosen": ["mage.arcane_bolt","mage.arcane_wave"],
+        "turns": 2,
+        "moves": [
+          ["Arcane Bolt"],
+          ["Arcane Bolt"]
+        ],
+        "hits": [33,33],
+        "hpLost": 15,
+        "sta": 0,
+        "mp": 20,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "mage.arcane_bolt": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "Arcane": 1,
+          "offense": 1
+        },
+        "marks": ["mage.arcane_bolt"],
+        "pairs": [],
+        "possibleCombo": null,
+        "directions": ["arcane","offense"],
+        "evidence": []
+      },
+      {
+        "style": "dagger",
+        "chosen": ["rogue.blind_angle","rogue.twin_fang"],
+        "turns": 2,
+        "moves": [
+          ["Blind Angle"],
+          ["Twin Fang"]
+        ],
+        "hits": [22,31],
+        "hpLost": 9,
+        "sta": 19,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "rogue.blind_angle": 18,
+          "rogue.twin_fang": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "weapon.precision": 1,
+          "Mobility": 1,
+          "Precision": 2,
+          "utility": 1,
+          "offense": 1
+        },
+        "marks": [],
+        "pairs": ["rogue.blind_angle+rogue.twin_fang"],
+        "possibleCombo": null,
+        "directions": ["precision","mobility","offense"],
+        "evidence": []
+      },
+      {
+        "style": "bow",
+        "chosen": ["rogue.reedline_shot","rogue.evasive_step"],
+        "turns": 2,
+        "moves": [
+          ["Evasive Step","Reedline Shot"],
+          ["Reedline Shot"]
+        ],
+        "hits": [29,26],
+        "hpLost": 6,
+        "sta": 21,
+        "mp": 0,
+        "arrows": 2,
+        "recoverable": [
+          {
+            "name": "Standard Arrow",
+            "qty": 1
+          }
+        ],
+        "pp": {
+          "rogue.evasive_step": 15,
+          "rogue.reedline_shot": 18
+        },
+        "styleEvidence": {
+          "weapon.bow": 1,
+          "armor.Light": 1,
+          "Mobility": 1,
+          "Defense": 1,
+          "defense": 1,
+          "Precision": 1,
+          "offense": 1
+        },
+        "marks": ["rogue.reedline_shot"],
+        "pairs": [],
+        "possibleCombo": "riposte",
+        "directions": ["defense","precision","mobility"],
+        "evidence": []
+      },
+      {
+        "style": "shield",
+        "chosen": ["warrior.bell_catch","warrior.heavy_slash"],
+        "turns": 3,
+        "moves": [
+          ["Bell Catch"],
+          ["Heavy Slash"],
+          ["Heavy Slash"]
+        ],
+        "hits": [31,27],
+        "hpLost": 9,
+        "sta": 22,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "warrior.bell_catch": 18,
+          "warrior.heavy_slash": 18
+        },
+        "styleEvidence": {
+          "armor.Medium": 1,
+          "weapon.melee": 1,
+          "Defense": 1,
+          "Martial": 2,
+          "defense": 1,
+          "offense": 1
+        },
+        "marks": ["warrior.bell_catch","warrior.heavy_slash"],
+        "pairs": ["warrior.bell_catch+warrior.heavy_slash"],
+        "possibleCombo": "riposte",
+        "directions": ["offense","defense"],
+        "evidence": []
+      },
+      {
+        "style": "blade",
+        "chosen": ["warrior.wake_cut","warrior.stormstep"],
+        "turns": 2,
+        "moves": [
+          ["Wake Cut"],
+          ["Storm Step"]
+        ],
+        "hits": [25,23],
+        "hpLost": 14,
+        "sta": 21,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "warrior.wake_cut": 18,
+          "warrior.stormstep": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "weapon.melee": 1,
+          "Martial": 2,
+          "Mobility": 2,
+          "offense": 2
+        },
+        "marks": ["warrior.wake_cut"],
+        "pairs": ["warrior.stormstep+warrior.wake_cut"],
+        "possibleCombo": null,
+        "directions": ["offense","mobility","defense"],
+        "evidence": []
+      },
+      {
+        "style": "book",
+        "chosen": ["mage.folded_road","mage.arcane_wave"],
+        "turns": 3,
+        "moves": [
+          ["Folded Road"],
+          ["Arcane Wave"],
+          ["Arcane Wave"]
+        ],
+        "hits": [25,27],
+        "hpLost": 15,
+        "sta": 0,
+        "mp": 38,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "mage.folded_road": 18,
+          "mage.arcane_wave": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "Control": 1,
+          "Arcane": 2,
+          "defense": 1,
+          "offense": 1
+        },
+        "marks": ["mage.arcane_wave"],
+        "pairs": ["mage.arcane_wave+mage.folded_road"],
+        "possibleCombo": "riposte",
+        "directions": ["arcane","defense","control"],
+        "evidence": []
+      },
+      {
+        "style": "staff",
+        "chosen": ["mage.forked_ember","mage.thunderstone"],
+        "turns": 2,
+        "moves": [
+          ["Forked Ember"],
+          ["Thunderstone"]
+        ],
+        "hits": [17,16,36],
+        "hpLost": 15,
+        "sta": 0,
+        "mp": 19,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "mage.forked_ember": 18,
+          "mage.thunderstone": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "weapon.focus": 1,
+          "Arcane": 2,
+          "offense": 2
+        },
+        "marks": ["mage.forked_ember"],
+        "pairs": ["mage.forked_ember+mage.thunderstone"],
+        "possibleCombo": null,
+        "directions": ["arcane","offense"],
+        "evidence": []
+      }
+    ],
+    "rats": [
+      {
+        "style": "rogue320",
+        "chosen": ["rogue.twin_fang","rogue.fan_of_blades"],
+        "turns": 1,
+        "moves": [
+          ["Fan of Blades"]
+        ],
+        "hits": [24,24,22],
+        "hpLost": 9,
+        "sta": 10,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "rogue.fan_of_blades": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "Precision": 1,
+          "offense": 1
+        },
+        "marks": ["rogue.fan_of_blades"],
+        "pairs": [],
+        "possibleCombo": null,
+        "directions": ["precision","offense"],
+        "evidence": []
+      },
+      {
+        "style": "warrior320",
+        "chosen": ["warrior.heavy_slash","warrior.cleave"],
+        "turns": 1,
+        "moves": [
+          ["Cleave"]
+        ],
+        "hits": [27,27,24],
+        "hpLost": 3,
+        "sta": 10,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "warrior.cleave": 18
+        },
+        "styleEvidence": {
+          "armor.Heavy": 1,
+          "Martial": 1,
+          "offense": 1
+        },
+        "marks": ["warrior.cleave"],
+        "pairs": [],
+        "possibleCombo": null,
+        "directions": ["offense","defense"],
+        "evidence": []
+      },
+      {
+        "style": "mage320",
+        "chosen": ["mage.arcane_bolt","mage.arcane_wave"],
+        "turns": 1,
+        "moves": [
+          ["Arcane Wave"]
+        ],
+        "hits": [27,27,24],
+        "hpLost": 9,
+        "sta": 0,
+        "mp": 14,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "mage.arcane_wave": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "Arcane": 1,
+          "offense": 1
+        },
+        "marks": ["mage.arcane_wave"],
+        "pairs": [],
+        "possibleCombo": null,
+        "directions": ["arcane","offense"],
+        "evidence": []
+      },
+      {
+        "style": "dagger",
+        "chosen": ["rogue.blind_angle","rogue.fan_of_blades"],
+        "turns": 1,
+        "moves": [
+          ["Fan of Blades"]
+        ],
+        "hits": [24,24,22],
+        "hpLost": 9,
+        "sta": 10,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "rogue.fan_of_blades": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "weapon.precision": 1,
+          "Precision": 1,
+          "offense": 1
+        },
+        "marks": ["rogue.fan_of_blades"],
+        "pairs": [],
+        "possibleCombo": null,
+        "directions": ["precision","offense","mobility"],
+        "evidence": []
+      },
+      {
+        "style": "bow",
+        "chosen": ["rogue.reedline_shot","rogue.evasive_step"],
+        "turns": 3,
+        "moves": [
+          ["Evasive Step","Reedline Shot"],
+          ["Reedline Shot"],
+          ["Reedline Shot"]
+        ],
+        "hits": [30,29,45],
+        "hpLost": 16,
+        "sta": 29,
+        "mp": 0,
+        "arrows": 3,
+        "recoverable": [
+          {
+            "name": "Standard Arrow",
+            "qty": 2
+          }
+        ],
+        "pp": {
+          "rogue.evasive_step": 15,
+          "rogue.reedline_shot": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "weapon.bow": 1,
+          "Mobility": 1,
+          "Defense": 1,
+          "defense": 1,
+          "Precision": 1,
+          "offense": 1
+        },
+        "marks": ["rogue.reedline_shot"],
+        "pairs": [],
+        "possibleCombo": "riposte",
+        "directions": ["defense","precision","mobility"],
+        "evidence": []
+      },
+      {
+        "style": "shield",
+        "chosen": ["warrior.bell_catch","warrior.cleave"],
+        "turns": 1,
+        "moves": [
+          ["Cleave"]
+        ],
+        "hits": [24,25,22],
+        "hpLost": 3,
+        "sta": 10,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "warrior.cleave": 18
+        },
+        "styleEvidence": {
+          "armor.Medium": 1,
+          "weapon.melee": 1,
+          "Martial": 1,
+          "offense": 1
+        },
+        "marks": ["warrior.cleave"],
+        "pairs": [],
+        "possibleCombo": "riposte",
+        "directions": ["offense","defense"],
+        "evidence": []
+      },
+      {
+        "style": "blade",
+        "chosen": ["warrior.wake_cut","warrior.cleave"],
+        "turns": 1,
+        "moves": [
+          ["Cleave"]
+        ],
+        "hits": [27,27,24],
+        "hpLost": 9,
+        "sta": 10,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "warrior.cleave": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "weapon.melee": 1,
+          "Martial": 1,
+          "offense": 1
+        },
+        "marks": ["warrior.cleave"],
+        "pairs": [],
+        "possibleCombo": null,
+        "directions": ["offense","mobility","defense"],
+        "evidence": []
+      },
+      {
+        "style": "book",
+        "chosen": ["mage.folded_road","mage.arcane_wave"],
+        "turns": 1,
+        "moves": [
+          ["Arcane Wave"]
+        ],
+        "hits": [27,27,24],
+        "hpLost": 9,
+        "sta": 0,
+        "mp": 14,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "mage.arcane_wave": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "Arcane": 1,
+          "offense": 1
+        },
+        "marks": ["mage.arcane_wave"],
+        "pairs": [],
+        "possibleCombo": "riposte",
+        "directions": ["arcane","offense","control"],
+        "evidence": []
+      },
+      {
+        "style": "staff",
+        "chosen": ["mage.forked_ember","mage.arcane_wave"],
+        "turns": 1,
+        "moves": [
+          ["Arcane Wave"]
+        ],
+        "hits": [27,27,24],
+        "hpLost": 9,
+        "sta": 0,
+        "mp": 14,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "mage.arcane_wave": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "Arcane": 1,
+          "offense": 1
+        },
+        "marks": ["mage.arcane_wave"],
+        "pairs": [],
+        "possibleCombo": null,
+        "directions": ["arcane","offense"],
+        "evidence": []
+      }
+    ],
+    "plain": [
+      {
+        "style": "dagger",
+        "chosen": ["rogue.blind_angle","rogue.twin_fang"],
+        "turns": 3,
+        "moves": [
+          ["Basic Attack"],
+          ["Basic Attack"],
+          ["Basic Attack"]
+        ],
+        "hits": [21,19,21],
+        "hpLost": 16,
+        "sta": 0,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "rogue.basic_attack": 18
+        },
+        "styleEvidence": {
+          "weapon.precision": 1,
+          "armor.Light": 1,
+          "Precision": 1,
+          "Martial": 1,
+          "offense": 1
+        },
+        "marks": ["rogue.basic_attack"],
+        "pairs": [],
+        "possibleCombo": null,
+        "directions": ["precision","offense","mobility"],
+        "evidence": []
+      },
+      {
+        "style": "bow",
+        "chosen": ["rogue.reedline_shot","rogue.evasive_step"],
+        "turns": 2,
+        "moves": [
+          ["Bow Shot"],
+          ["Bow Shot"]
+        ],
+        "hits": [21,21],
+        "hpLost": 8,
+        "sta": 0,
+        "mp": 0,
+        "arrows": 2,
+        "recoverable": [
+          {
+            "name": "Standard Arrow",
+            "qty": 1
+          }
+        ],
+        "pp": {},
+        "styleEvidence": {
+          "weapon.bow": 1,
+          "armor.Light": 1,
+          "Precision": 1
+        },
+        "marks": [],
+        "pairs": [],
+        "possibleCombo": "riposte",
+        "directions": ["precision","mobility","defense"],
+        "evidence": []
+      },
+      {
+        "style": "shield",
+        "chosen": ["warrior.bell_catch","warrior.heavy_slash"],
+        "turns": 3,
+        "moves": [
+          ["Basic Attack"],
+          ["Basic Attack"],
+          ["Basic Attack"]
+        ],
+        "hits": [19,16,19],
+        "hpLost": 9,
+        "sta": 0,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "warrior.basic_attack": 18
+        },
+        "styleEvidence": {
+          "armor.Medium": 1,
+          "weapon.melee": 1,
+          "Martial": 1,
+          "offense": 1
+        },
+        "marks": ["warrior.basic_attack"],
+        "pairs": [],
+        "possibleCombo": "riposte",
+        "directions": ["offense","defense"],
+        "evidence": []
+      },
+      {
+        "style": "blade",
+        "chosen": ["warrior.wake_cut","warrior.stormstep"],
+        "turns": 3,
+        "moves": [
+          ["Basic Attack"],
+          ["Basic Attack"],
+          ["Basic Attack"]
+        ],
+        "hits": [21,18,21],
+        "hpLost": 24,
+        "sta": 0,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "warrior.basic_attack": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "weapon.melee": 1,
+          "Martial": 1,
+          "offense": 1
+        },
+        "marks": ["warrior.basic_attack"],
+        "pairs": [],
+        "possibleCombo": null,
+        "directions": ["offense","mobility","defense"],
+        "evidence": []
+      },
+      {
+        "style": "book",
+        "chosen": ["mage.folded_road","mage.arcane_wave"],
+        "turns": 2,
+        "moves": [
+          ["Basic Attack"],
+          ["Basic Attack"]
+        ],
+        "hits": [23,20],
+        "hpLost": 16,
+        "sta": 0,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "mage.basic_attack": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "weapon.focus": 1,
+          "Arcane": 1,
+          "offense": 1
+        },
+        "marks": ["mage.basic_attack"],
+        "pairs": [],
+        "possibleCombo": "riposte",
+        "directions": ["arcane","offense","control"],
+        "evidence": []
+      },
+      {
+        "style": "staff",
+        "chosen": ["mage.forked_ember","mage.thunderstone"],
+        "turns": 2,
+        "moves": [
+          ["Basic Attack"],
+          ["Basic Attack"]
+        ],
+        "hits": [23,20],
+        "hpLost": 16,
+        "sta": 0,
+        "mp": 0,
+        "arrows": 0,
+        "recoverable": [],
+        "pp": {
+          "mage.basic_attack": 18
+        },
+        "styleEvidence": {
+          "armor.Light": 1,
+          "weapon.focus": 1,
+          "Arcane": 1,
+          "offense": 1
+        },
+        "marks": ["mage.basic_attack"],
+        "pairs": [],
+        "possibleCombo": null,
+        "directions": ["arcane","offense"],
+        "evidence": []
+      }
+    ]
+  },
+  "variants": {
+    "warrior": [
+      {
+        "anchor": "boar",
+        "band": "ENGAGED",
+        "gear": ["greatsword","plate_armor"],
+        "weapon": "melee",
+        "sprint": 5,
+        "actions": ["warrior.heavy_slash"],
+        "total": 29,
+        "raw": 29,
+        "hpLost": 8,
+        "sta": 7,
+        "mp": 0,
+        "absorbs": 0
+      },
+      {
+        "anchor": "boar",
+        "band": "ENGAGED",
+        "gear": "blade",
+        "weapon": "melee",
+        "sprint": 0,
+        "actions": ["warrior.heavy_slash"],
+        "total": 29,
+        "raw": 29,
+        "hpLost": 15,
+        "sta": 7,
+        "mp": 0,
+        "absorbs": 0
+      },
+      {
+        "anchor": "boar",
+        "band": "ENGAGED",
+        "gear": ["ring_mail"],
+        "weapon": "melee",
+        "sprint": 2,
+        "actions": ["warrior.guard","warrior.heavy_slash"],
+        "total": 29,
+        "raw": 29,
+        "hpLost": 6,
+        "sta": 15,
+        "mp": 0,
+        "absorbs": 0
+      },
+      {
+        "anchor": "boar",
+        "band": "SHORT",
+        "gear": "blade",
+        "weapon": "melee",
+        "sprint": 0,
+        "actions": ["warrior.wake_cut"],
+        "total": 25,
+        "raw": 25.875,
+        "hpLost": 14,
+        "sta": 8,
+        "mp": 0,
+        "absorbs": 0
+      },
+      {
+        "anchor": "boar",
+        "band": "ENGAGED",
+        "gear": "shield",
+        "weapon": "melee",
+        "sprint": 2,
+        "actions": ["warrior.guard","warrior.heavy_slash"],
+        "total": 27,
+        "raw": 27,
+        "hpLost": 4,
+        "sta": 15,
+        "mp": 0,
+        "absorbs": 0
+      },
+      {
+        "anchor": "spirit",
+        "band": "ENGAGED",
+        "gear": "shield",
+        "weapon": "melee",
+        "sprint": 2,
+        "actions": ["warrior.bell_catch"],
+        "total": 0,
+        "hpLost": 13,
+        "sta": 8,
+        "mp": 0,
+        "absorbs": 0
+      }
+    ],
+    "mage": [
+      {
+        "anchor": "spirit",
+        "band": "ENGAGED",
+        "gear": "book",
+        "weapon": "focus",
+        "sprint": 0,
+        "actions": ["mage.focused_ward"],
+        "total": 0,
+        "hpLost": 11,
+        "sta": 0,
+        "mp": 14,
+        "absorbs": 11
+      },
+      {
+        "anchor": "spirit",
+        "band": "ENGAGED",
+        "gear": "book",
+        "weapon": "focus",
+        "sprint": 0,
+        "actions": ["mage.folded_road"],
+        "total": 0,
+        "hpLost": 12,
+        "sta": 0,
+        "mp": 10,
+        "absorbs": 10
+      },
+      {
+        "anchor": "spirit",
+        "band": "ENGAGED",
+        "gear": "staff",
+        "weapon": "focus",
+        "sprint": 0,
+        "actions": ["mage.blink","mage.arcane_bolt"],
+        "total": 28,
+        "raw": 31.25,
+        "hpLost": 21,
+        "sta": 0,
+        "mp": 18,
+        "absorbs": 0
+      },
+      {
+        "anchor": "spirit",
+        "band": "ENGAGED",
+        "gear": "staff",
+        "weapon": "focus",
+        "sprint": 0,
+        "actions": ["mage.forked_ember"],
+        "total": 24,
+        "raw": 16.25,
+        "hpLost": 21,
+        "sta": 0,
+        "mp": 7,
+        "absorbs": 0
+      },
+      {
+        "anchor": "spirit",
+        "band": "ENGAGED",
+        "gear": "staff",
+        "weapon": "focus",
+        "sprint": 0,
+        "actions": ["mage.thunderstone"],
+        "total": 38,
+        "raw": 36.25,
+        "hpLost": 21,
+        "sta": 0,
+        "mp": 12,
+        "absorbs": 0
+      },
+      {
+        "anchor": "boar",
+        "band": "ENGAGED",
+        "gear": "staff",
+        "weapon": "focus",
+        "sprint": 0,
+        "actions": ["mage.forked_ember"],
+        "total": 33,
+        "raw": 16.25,
+        "hpLost": 15,
+        "sta": 0,
+        "mp": 7,
+        "absorbs": 0
+      },
+      {
+        "anchor": "boar",
+        "band": "ENGAGED",
+        "gear": "staff",
+        "weapon": "focus",
+        "sprint": 0,
+        "actions": ["mage.thunderstone"],
+        "total": 36,
+        "raw": 36.25,
+        "hpLost": 15,
+        "sta": 0,
+        "mp": 12,
+        "absorbs": 0
+      }
+    ]
+  },
+  "spacing": {
+    "start": "SHORT",
+    "skill": "warrior.wake_cut",
+    "hit": 26,
+    "minor": "move",
+    "enemy": "sprint",
+    "hpLost": 0
+  },
+  "acquisition": [
+    {
+      "style": "dagger",
+      "practice": [0,18,18],
+      "hybrid": {
+        "from": "staff",
+        "as": "mage",
+        "gear": ["dagger"],
+        "prices": [80],
+        "source": "skill_source:manual.form_blind_angle.mobility_precision:f",
+        "lp": [40,80,100],
+        "minutes": 720,
+        "used": "rogue.blind_angle"
+      }
+    },
+    {
+      "style": "bow",
+      "practice": [0,18,18],
+      "hybrid": {
+        "from": "blade",
+        "as": "warrior",
+        "gear": ["bow"],
+        "prices": [80],
+        "source": "skill_source:manual.form_reedline_shot.precision:f",
+        "lp": [40,80,100],
+        "minutes": 720,
+        "used": "rogue.reedline_shot"
+      }
+    },
+    {
+      "style": "shield",
+      "practice": [0,18,18],
+      "hybrid": {
+        "from": "dagger",
+        "as": "rogue",
+        "gear": ["sword","shield","plate_armor"],
+        "prices": [80,56,64],
+        "source": "skill_source:manual.form_bell_catch.defense_martial:f",
+        "lp": [40,80,100],
+        "minutes": 720,
+        "used": "warrior.bell_catch"
+      }
+    },
+    {
+      "style": "blade",
+      "practice": [0,18,18],
+      "hybrid": {
+        "from": "dagger",
+        "as": "rogue",
+        "gear": ["longsword"],
+        "prices": [80],
+        "source": "skill_source:manual.form_wake_cut.martial_mobility:f",
+        "lp": [50,100],
+        "minutes": 480,
+        "used": "warrior.wake_cut"
+      }
+    },
+    {
+      "style": "book",
+      "practice": [0,18,18],
+      "hybrid": {
+        "from": "blade",
+        "as": "warrior",
+        "gear": ["runebook"],
+        "prices": [80],
+        "source": "skill_source:manual.form_folded_road.control_arcane:f",
+        "lp": [40,80,100],
+        "minutes": 720,
+        "used": "mage.folded_road"
+      }
+    },
+    {
+      "style": "staff",
+      "practice": [0,18,18],
+      "hybrid": {
+        "from": "bow",
+        "as": "rogue",
+        "gear": ["staff"],
+        "prices": [80],
+        "source": "skill_source:manual.form_forked_ember.arcane:f",
+        "lp": [30,60,90,100],
+        "minutes": 960,
+        "used": "mage.forked_ember"
+      }
+    }
+  ],
+  "progression": [
+    {
+      "style": "dagger",
+      "pair": ["rogue.blind_angle","rogue.piercing_thrust"],
+      "progress": [
+        {
+          "prof": 1,
+          "pp": 18
+        },
+        {
+          "prof": 1,
+          "pp": 36
+        },
+        {
+          "prof": 2,
+          "pp": 4
+        }
+      ],
+      "step": "closing",
+      "combo": "Rushing Piercing Thrust",
+      "passive": ["Steady Point"],
+      "initialDirections": ["precision","mobility","offense"],
+      "level15Fixture": ["precision","mobility","offense"]
+    },
+    {
+      "style": "bow",
+      "pair": ["rogue.evasive_step","rogue.reedline_shot"],
+      "progress": [
+        {
+          "prof": 1,
+          "pp": 18
+        },
+        {
+          "prof": 1,
+          "pp": 36
+        },
+        {
+          "prof": 2,
+          "pp": 4
+        }
+      ],
+      "step": "riposte",
+      "combo": "Guarded Reedline Shot",
+      "passive": ["Hold Fast"],
+      "initialDirections": ["precision","mobility","defense"],
+      "level15Fixture": ["defense","precision","mobility"]
+    },
+    {
+      "style": "shield",
+      "pair": ["warrior.bell_catch","warrior.heavy_slash"],
+      "progress": [
+        {
+          "prof": 1,
+          "pp": 18
+        },
+        {
+          "prof": 1,
+          "pp": 36
+        },
+        {
+          "prof": 2,
+          "pp": 4
+        }
+      ],
+      "step": "riposte",
+      "combo": "Guarded Heavy Slash",
+      "passive": ["Hold Fast"],
+      "initialDirections": ["offense","defense"],
+      "level15Fixture": ["offense","defense"]
+    },
+    {
+      "style": "blade",
+      "pair": ["warrior.deflect","warrior.heavy_slash"],
+      "progress": [
+        {
+          "prof": 1,
+          "pp": 18
+        },
+        {
+          "prof": 1,
+          "pp": 36
+        },
+        {
+          "prof": 2,
+          "pp": 4
+        }
+      ],
+      "step": "riposte",
+      "combo": "Guarded Heavy Slash",
+      "passive": ["Hold Fast"],
+      "initialDirections": ["offense","defense"],
+      "level15Fixture": ["defense","offense"]
+    },
+    {
+      "style": "book",
+      "pair": ["mage.folded_road","mage.arcane_bolt"],
+      "progress": [
+        {
+          "prof": 1,
+          "pp": 18
+        },
+        {
+          "prof": 1,
+          "pp": 36
+        },
+        {
+          "prof": 2,
+          "pp": 4
+        }
+      ],
+      "step": "riposte",
+      "combo": "Guarded Arcane Bolt",
+      "passive": ["Spell Rhythm"],
+      "initialDirections": ["arcane","control"],
+      "level15Fixture": ["arcane","defense","control"]
+    },
+    {
+      "style": "staff",
+      "pair": ["mage.arcane_ward","mage.forked_ember"],
+      "progress": [
+        {
+          "prof": 1,
+          "pp": 18
+        },
+        {
+          "prof": 1,
+          "pp": 36
+        },
+        {
+          "prof": 2,
+          "pp": 4
+        }
+      ],
+      "step": "riposte",
+      "combo": "Guarded Forked Ember",
+      "passive": ["Hold Fast"],
+      "initialDirections": ["arcane","defense"],
+      "level15Fixture": ["arcane","defense","offense"]
+    }
+  ],
+  "weaponSwitch": {
+    "blocked": "weapon: precision/melee",
+    "spent": 1,
+    "consumed": ["Blind Angle"],
+    "back": "rogue.fan_of_blades"
+  },
+  "bow": {
+    "start": 20,
+    "spent": 2,
+    "recovered": 1,
+    "afterRecovery": 19,
+    "secondRecovery": 0,
+    "unarmedRaw": 11.5,
+    "twinSpent": 2,
+    "reserveTest": {
+      "start": 25,
+      "spent": 2,
+      "reloaded": 2,
+      "total": 23
+    }
+  }
+}

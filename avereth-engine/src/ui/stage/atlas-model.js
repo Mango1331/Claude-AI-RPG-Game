@@ -60,10 +60,24 @@ function fieldNotes(s) {
         const h=q.hunt;
         if(h && q.shown) add(h.at || h.area,'Scout report',h.species,h.levels,h.group);
     }
+    // GV-11/MV-15: the creatures he met himself, by the group he saw together (a pack of five, a lone boar), so a
+    // danger can be avoided without killing it first. Their level only where a fight showed it; never a population,
+    // a spawn or anything he did not meet. Day of the meeting as its source.
+    const groups=new Map();
     for(const e of Object.values(s.entities)) {
-        if(e.kind!=='creature' || !e.habitat || e.slot || !e.profile?.level ||
-            !truth(s,e.id,'status').some(f=>f.o==='dead' && f.source?.encounter && visibleFact(s,f)))continue;
-        add(e.habitat,'Past encounter',e.species,[e.profile.level,e.profile.level]);
+        if(e.kind!=='creature' || !e.habitat || e.slot || !e.species || !['narration','engine'].includes(e.source?.kind))continue;
+        const key=e.habitat+'|'+(e.group || e.id)+'|'+e.species;
+        if(!groups.has(key))groups.set(key,[]);
+        groups.get(key).push(e);
+    }
+    for(const members of groups.values()) {
+        const [first]=members,n=members.length;
+        const fought=members.filter(e=>e.profile?.level && truth(s,e.id,'status').some(f=>f.o==='dead' && f.source?.encounter && visibleFact(s,f)));
+        for(const e of fought) add(e.habitat,'Past encounter',e.species,[e.profile.level,e.profile.level],n>1?[n,n]:null);
+        if(fought.length || !knownPlace(s,first.habitat)) continue;
+        const day=Number.isInteger(first.created?.minute)?' · day '+(Math.floor(first.created.minute/1440)+1):'';
+        if(!notes.has(first.habitat))notes.set(first.habitat,new Set());
+        notes.get(first.habitat).add('Seen · '+first.species+(n>1?' · group '+n:' · alone')+day);
     }
     return notes;
 }
@@ -135,13 +149,16 @@ export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
             entries.get(id)?.quests.push({ id: q.id, title: q.title, label });
     }
     const ongoing = [];
-    for (const { key, kind, to, label, sub, disabled, minutes } of options) {
-        const choice = { key, label, minutes, sub: /^Ziel: /.test(sub) ? '' : sub, disabled };
-        if (kind === 'continue') ongoing.push(choice);
-        else if (typeof to === 'string') entries.get(to)?.travel.push(choice);
+    for (const { key, kind, to, label, sub, disabled, minutes, group, intent } of options) {
+        const choice = { key, label, minutes, sub: /^Ziel: /.test(sub) ? '' : sub, disabled, ...(intent ? { intent } : {}) };
+        // MV-05: the journey under way (a halt on the road, a goal he left) is offered where he stands, too
+        if (kind === 'continue' || group === 'underway') ongoing.push(choice);
+        if (kind !== 'continue' && typeof to === 'string') entries.get(to)?.travel.push(choice);
     }
     const here = entries.has(s.scene.at) ? s.scene.at : null;
-    const goal = entries.has(s.scene.approaching) ? s.scene.approaching : null;
+    // MV-05: a valid passage from this very halt names the destination before an older approach
+    const passage = s.scene.passage?.at === s.scene.at && entries.has(s.scene.passage.to) ? s.scene.passage.to : null;
+    const goal = passage || (entries.has(s.scene.approaching) ? s.scene.approaching : null);
     return { entries, roots, dungeon, charts, blocked, groups, party, ongoing, recent, here, goal };
 }
 

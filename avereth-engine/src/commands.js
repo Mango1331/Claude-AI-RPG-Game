@@ -26,6 +26,7 @@ import { currentThreads, threadHere } from './threads.js';
 import { knownNote } from './v4/known.js';
 import { dungeonOf, mapText } from './v4/dungeon.js';
 import { nativePay } from './v4/native_pay.js';
+import { endIntentEvents } from './v4/intents.js';
 import { sceneHandle } from './v4/scene_handles.js';
 import { validateState, stateHints } from './validate.js';
 
@@ -38,6 +39,8 @@ const HELP = [
     ['#equip <item>', 'equip an item from the bag'], ['#unequip <slot or item>', 'take off worn gear (into the bag)'],
     ['#take <object id> [n]', 'take a free object from the ground here'], ['#drop <inventory id> [n]', 'put something from the bag down here'],
     ['#use <inventory id>', 'a healing item or food, outside a fight'], ['#rest <minutes>', 'choose a duration, e.g. #rest 30 or #rest 2h, or #rest until dawn / #rest until morning'],
+    ['#field', 'field work for an active contract here (also #field <act> <id>)'], ['#party <invite|tactic|wait|follow|remove|disband|…>', 'party management'],
+    ['#passives accept|decline <offer>', 'answer an offered Passive at once'], ['#goal', 'open travel goals; #goal drop <id> gives one up (the way already walked stays)'],
     ['#assign <STAT> <n>', 'spend free Stat Points outside a fight (state-changing)'], ['#abandon <learning id>', 'give up a learning goal for good; its place is free (state-changing)'], ['#pay <card id>', 'confirm exactly that payment, purchase, sale or receipt card (alone in the message)'], ['#npc <name>', 'what Alaric knows about someone'],
     ['#log [n]', "Alaric's recent memories"], ['#journal', 'goals, places known by report, open and settled threads'], ['#map', 'the rooms and ways of the dungeon you are in, as far as you know them'], ['#audit', 'rolls, rejected reports and corrections of the last turn; integrity of the campaign record'], ['#help', 'this list'],
 ];
@@ -576,6 +579,23 @@ export function runCommands(state, content, text, { auditLog = null } = {}) {
                 if (s === state) s = clone(state);
                 for (const e of r.events) { applyEvent(s, e); events.push(e); }
                 panels.push(`[SYSTEM // LEARNING]\n${r.line}`);
+                break;
+            }
+            // MV-04: he gives up a travel goal (the intent.drop handler's own events): no turn, time or PULSE, and no
+            // step undone. Where he stands and the way already walked stay as they are.
+            case 'goal': case 'goals': {
+                const open = Object.values(s.intents || {}).filter((i) => i.status === 'active' || i.status === 'paused');
+                const drop = /^drop\s+(\S+)$/i.exec(arg);
+                if (!drop) {
+                    panels.push(['[SYSTEM // GOALS]', ...(open.length ? open.map((i) => `  ${i.id} — ${i.goal} (${i.status})`) : ['  no open travel goal']),
+                        ...(open.length ? ['  (to give one up: #goal drop <id>; nothing else changes)'] : [])].join('\n'));
+                    break;
+                }
+                const goal = open.find((i) => i.id === drop[1]);
+                if (!goal) { panels.push(`[SYSTEM // GOALS]\nNOT GIVEN UP — no open goal "${drop[1].slice(0, 40)}". Nothing changed.`); break; }
+                if (s === state) s = clone(state);
+                for (const e of endIntentEvents(s, goal.id, 'dropped', 'he gave it up')) { applyEvent(s, e); events.push(e); }
+                panels.push(`[SYSTEM // GOALS]\nGOAL DROPPED — "${goal.goal}". He no longer travels on toward it; where he stands and the way already walked stay as they are.`);
                 break;
             }
             case 'pay': {

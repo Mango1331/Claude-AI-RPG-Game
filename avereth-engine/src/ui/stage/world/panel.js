@@ -36,7 +36,9 @@ export function sidePanel(api,model,marks,waylist) {
         const lock=blocked||o.disabled;
         const label=compact && o.kind==='go' && !o.enter && !o.gate && !o.more && !['out','underway','exits'].includes(o.group) ? 'Plan journey' : o.label;
         const info=[o.sub,...o.tags||[]].filter(Boolean).join(' · ');
-        return `<div class="trip"><button data-travel="${esc(o.key)}" ${lock?'disabled':''}>${icon('route')}<span>${esc(label)}</span>${o.minutes!=null?'<b>'+o.minutes+' Min.</b>':''}</button>${lock?note(lock):''}${!compact&&info?note(info):''}${o.detail?'<details><summary>Details</summary>'+note(o.detail)+'</details>':''}</div>`;
+        // MV-04: giving up a goal ends the goal only (#goal drop); the way already walked stays where it is
+        const drop=o.intent?`<button data-drop-goal="${esc(o.intent)}" ${blocked?'disabled':''} title="Give up this goal. Nothing else changes.">Give up goal</button>`:'';
+        return `<div class="trip"><button data-travel="${esc(o.key)}" ${lock?'disabled':''}>${icon('route')}<span>${esc(label)}</span>${o.minutes!=null?'<b>'+o.minutes+' Min.</b>':''}</button>${drop}${lock?note(lock):''}${!compact&&info?note(info):''}${o.detail?'<details><summary>Details</summary>'+note(o.detail)+'</details>':''}</div>`;
     }
     function travel(id) {
         const p=get(id);

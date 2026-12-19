@@ -143,11 +143,12 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
     } else {
         // E6 (action catalog §3.3): "until dawn" and "until morning" are the planner command's own `until` (the activity
         // handler books the same minutes through engineMinutes: rules.time.until dawn 06:00, morning 08:00)
-        const until = /^until\s+(dawn|morning)$/i.exec(arg);
+        // MV-17: the engine's other ends of the day too (rules.time.until), each to its next occurrence
+        const until = /^until\s+(dawn|morning|noon|evening|night|end_of_day)$/i.exec(arg);
         const duration = /^(\d{1,4})\s*(m|min|minutes?|h|hours?)?$/i.exec(arg);
         const minutes = duration && Number(duration[1]) * (/^h/i.test(duration[2] || '') ? 60 : 1);
         if (until) action = {type:'activity',kind:'rest',minutes:null,until:until[1].toLowerCase()};
-        else if (!minutes || minutes > 1440) return panel('Use #rest <minutes>, e.g. #rest 30 or #rest 2h (up to one day), or #rest until dawn / #rest until morning.');
+        else if (!minutes || minutes > 1440) return panel('Use #rest <minutes>, e.g. #rest 30 or #rest 2h (up to one day), or #rest until dawn / morning / noon / evening / night.');
         else action = {type:'activity',kind:'rest',minutes};
     }
     // .281 Etappe 10 (Fachplan B 2F): the hint slot's switch reaches a #rest turn too (an open window is narrated).

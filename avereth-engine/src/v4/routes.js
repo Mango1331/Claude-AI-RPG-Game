@@ -28,6 +28,7 @@ export const ways={
     wild:{label:'Wilderness',foot:3,exposure:1.5},
     overland:{label:'Estimated overland route',foot:3,exposure:1.25},
     town:{label:'City route',foot:4,exposure:.35},
+    local:{label:'Local way',foot:4,exposure:1},
 };
 function roadType(name,spans){
     if(/straße|markt|Postweg|Salzzug/i.test(name))return 'highway';
@@ -114,9 +115,22 @@ export function baseMinutes(s,content,from,to){
     return local?t.go_min_same_settlement:t.go_min_elsewhere;
 }
 
+// MV-01: a place the story made inside a charted area (a willow stand in the
+// Fringe) has no plate address of its own. It lies at its nearest charted
+// ancestor, one local stretch away. Never above a realm or past a settlement.
+function chartedAncestor(s,id){
+    for(let n=0,at=s.places[id]?.parent;at && at!==id && n<10;n++,at=s.places[at]?.parent){
+        const p=s.places[at];
+        if(!p || p.kind==='realm' || p.kind==='settlement')return;
+        const row=navigationAddress(s,at);
+        if(row)return row.type==='realm'?undefined:row;
+    }
+}
 function end(s,id){
     const town=settlementOf(s,id),city=town && fixedAddress(s,town)?.id;
-    const address=navigationAddress(s,id);
+    const own=navigationAddress(s,id);
+    const inner=!own && !town && !dungeonOf(s,id) ? chartedAncestor(s,id) : null;
+    const address=own || inner;
     const street=address && ['ward','service'].includes(address.type);
     const local=street?anchors[address.id]:null;
     const main=gate(address?.id)?address.id:city || address?.id;
@@ -124,7 +138,7 @@ function end(s,id){
     // anchor on departure, never an invented street on a city plan.
     const area=city?atlasPlaces.get(atlasPlaces.get(city)?.detail):address;
     const terrain=parentOf(area,'wilderness')?.biome;
-    return {town,city,local,main,terrain,p:anchors[main],centre:id===town || id===town+'.verge'};
+    return {town,city,local,main,terrain,inner:!!inner,p:anchors[main],centre:id===town || id===town+'.verge'};
 }
 // Estimate a detour from known endpoints only. No hidden road search,
 // unnamed straight-line geometry or invented intermediate biomes.
@@ -136,6 +150,8 @@ function crossCountry(a,b){
     return leg;
 }
 const access=a=>a.local?[measure('town',distance(a.local,[750,550]))]:[];
+// The local stretch between a charted area and a place inside it (MV-01).
+const nearby=(a,content)=>a.inner?[{kind:'local',minutes:content.rules.time.engine_clock.go_min_same_settlement}]:[];
 const sum=legs=>legs.reduce((n,l)=>n+l.minutes,0);
 function itinerary(from,to,legs,paid=0){
     const total=sum(legs);
@@ -180,7 +196,7 @@ export function routePlanner(s,content,{mode='foot',prefer='fast'}={}){
         // No path can be drawn from two anchors alone. An overland
         // estimate carries time and distance, never a line or a stop.
         const legs=route || [crossCountry(a,b)];
-        return itinerary(from,to,[...access(a),...legs,...access(b)]);
+        return itinerary(from,to,[...nearby(a,content),...access(a),...legs,...access(b),...nearby(b,content)]);
     }
     function restore(saved){
         if(!knownPlace(s,saved.from))return;
@@ -217,7 +233,7 @@ export function routePlanner(s,content,{mode='foot',prefer='fast'}={}){
             for(const exit of exits){
                 const tail=road(exit.to,b.main);
                 if(!tail)continue;
-                const route=itinerary(saved.at,to,[...(exit.minutes?[exit]:[]),...tail,...access(b)]);
+                const route=itinerary(saved.at,to,[...(exit.minutes?[exit]:[]),...tail,...access(b),...nearby(b,content)]);
                 if(!best || route.minutes<best.minutes)best=route;
             }
             return best;

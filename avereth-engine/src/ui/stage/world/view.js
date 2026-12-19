@@ -662,6 +662,10 @@ root.addEventListener('click',e=>{
    if(!api.blocked && !model.blocked)api.typed({kind:'area.explore',at:model.here,tracks:b.dataset.explore==='1'},b.textContent)
    return
  }
+ if(b.dataset.dropGoal&&!b.disabled && e.detail<=1){
+   if(!api.blocked)api.command('#goal drop '+b.dataset.dropGoal)
+   return
+ }
  if(b.dataset.travel&&!b.disabled && e.detail<=1){
    const opt=panelBook.options.get(b.dataset.travel)
    if(opt&&!opt.disabled&&!model.blocked&&!api.blocked)api.go(opt.key,el('quiet').checked)

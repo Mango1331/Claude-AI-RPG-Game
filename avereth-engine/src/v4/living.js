@@ -1180,13 +1180,20 @@ export function clearDone(s, q) {
  * yield of this cycle, once; spent until the Dungeon renews. Null where the level holds none (gathering as before).
  * @returns {null|{events: object[], line: string}}
  */
+const GENERAL_GATHER = new Set(['gather', 'gathers', 'gathering', 'collect', 'collects', 'harvest', 'harvests', 'pick', 'picks', 'take', 'takes',
+    'resource', 'resources', 'material', 'materials', 'anything', 'something', 'whatever', 'useful', 'valuable', 'here', 'there', 'around',
+    'this', 'that', 'what', 'from', 'with', 'some', 'find', 'finds', 'could', 'look', 'looks', 'room', 'chamber', 'floor', 'walls', 'level']);
 export function gatherEvents(s, root, what = '') {
     const x = livingOf(s, root);
     if (!x || !insideOf(s, root)) return null;
     const floor = floorAt(s, s.scene.at);
     const nodes = (x.resources_spec || []).filter((r) => r.floor === floor);
     const want = normText(what);
-    const node = nodes.find((r) => want && normText(`${r.name} ${r.item}`).split(' ').some((w) => w.length > 3 && want.includes(w))) || nodes[0];
+    // GV-05: the vein he names, or the one vein of this floor when he names none (only general words); another thing he
+    // names (moss, herbs) is the world's gathering, never this vein
+    const named = nodes.find((r) => want && normText(`${r.name} ${r.item}`).split(' ').some((w) => w.length > 3 && want.includes(w)));
+    const general = !want.split(/[^a-z]+/).some((w) => w.length > 3 && !GENERAL_GATHER.has(w));
+    const node = named || (general && nodes.length === 1 ? nodes[0] : null);
     if (!node) return null;
     const left = x.run.resources?.[node.id] ?? 0;
     if (left <= 0) return { events: [], line: `GATHERS — the ${node.name} is spent this cycle: nothing to take until the Dungeon renews (the engine's).` };

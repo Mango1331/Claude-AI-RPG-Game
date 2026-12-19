@@ -228,7 +228,8 @@ function leg(s, a, b, d) {
     const found = search(false);
     if (found) {
         const stop = found.path.slice(1, -1).find((x) => dangerAt(s, x).length);
-        return stop ? { danger: { at: stop, who: dangerAt(s, stop) } } : found;
+        // MV-13 (E4): the known way itself stays known (through): a GO may take it up to that room and halt there
+        return stop ? { danger: { at: stop, who: dangerAt(s, stop) }, through: found } : found;
     }
     const past = search(true);
     const stuck = past?.ways.find((l) => blockerOf(s, l));
@@ -246,9 +247,10 @@ export function wayBetween(s, from, to) {
     if (!dFrom && !dTo) return { path: [from, to], ways: [] };
     if (dFrom && dFrom === dTo) return leg(s, from, to, dFrom);
     const out = dFrom ? leg(s, from, dFrom, dFrom) : { path: [from], ways: [] };
-    if (!out.path) return out;
+    // MV-13: a danger on the way out keeps the way he knows up to it (the walk halts there, never beyond)
+    if (!out.path) return out.through ? { danger: out.danger, through: { path: [...out.through.path, ...(dTo ? [] : [to])], ways: out.through.ways } } : out;
     const inn = dTo ? leg(s, dTo, to, dTo) : { path: [to], ways: [] };
-    if (!inn.path) return inn;
+    if (!inn.path) return inn.through ? { danger: inn.danger, through: { path: [...out.path, ...inn.through.path.filter((x) => !out.path.includes(x))], ways: [...out.ways, ...inn.through.ways] } } : inn;
     return { path: [...out.path, ...inn.path.filter((x) => !out.path.includes(x))], ways: [...out.ways, ...inn.ways] };
 }
 

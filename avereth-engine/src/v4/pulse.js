@@ -200,7 +200,10 @@ export function pulseBegin(s, content, ordered, envx) {
         else P.reason = 'dungeon';
     }
     // .168 (review of .167, P2): the static exclusions of every frame, inside a Living Dungeon too
-    if (!P.reason && ordered.some((c) => c.type === 'activity' && LEARNING.has(c.kind))) P.reason = 'learning';
+    // GV-04: a learning step keeps a learning message quiet as before, never a real journey or pause in the same
+    // message (a leg out on the road or a rest is exposed as it would be without the lesson)
+    const exposed = ordered.some((c) => ['go', 'journey.continue'].includes(c.type) || (c.type === 'activity' && PAUSES.has(c.kind)));
+    if (!P.reason && !exposed && ordered.some((c) => c.type === 'activity' && LEARNING.has(c.kind))) P.reason = 'learning';
     else if (!P.reason && prev && now && prev.turn === now.turn - 1 && normText(prev.input) && normText(prev.input) === normText(now.input)) P.reason = 'repeat';
     return P;
 }

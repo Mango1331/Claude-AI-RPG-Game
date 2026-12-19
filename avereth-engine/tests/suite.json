@@ -129,6 +129,7 @@
         "tests/v4/living_world.test.js",
         "tests/v4/pulse_ii.test.js",
         "tests/v4/memory_way_commands.test.js",
+        "tests/v4/mv317_world.test.js",
         "tests/v4/narrator_stream.test.js",
         "tests/v4/narrator_stream_presets.test.js"
       ]

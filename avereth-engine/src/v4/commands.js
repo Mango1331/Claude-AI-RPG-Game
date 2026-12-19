@@ -88,7 +88,7 @@ const PAUSE_LABELS = { rest: 'Rest', sleep: 'Sleep', wait: 'Wait', work: 'Work',
 const UNTIL_LABELS = { done: 'until done', noon: 'until noon', evening: 'until evening', end_of_day: 'until end of day', night: 'until night', dawn: 'until dawn', morning: 'until morning' };
 const CAUSE_LABELS = { danger: 'a hostile group approached', obstacle: 'weather or terrain turned against him', strange: 'a strange light or sound nearby', trouble: 'someone touched his gear or started a dispute nearby' };
 const pauseClock = (minute) => { const m = Math.max(0, Math.floor(minute)); return `Day ${Math.floor(m / 1440) + 1}, ${String(Math.floor((m % 1440) / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
-const recoveryText = (text) => (/^nothing to recover/.test(text) ? 'already at full HP, MP and STA' : text);
+const recoveryText = (text) => (/^nothing to recover/.test(text) ? 'already at full HP, MP and STA' : /^too short/.test(text) ? 'no whole point recovered yet' : text);
 function pauseDisplay(s, c, { booked, planned, cut, rec, companions }) {
     const what = `${PAUSE_LABELS[c.kind] || c.kind}${c.what ? ` (${String(c.what).slice(0, 60)})` : ''}`;
     const span = cut && !cut.at_end ? `interrupted after ${booked} of ${planned} minutes` : c.until && UNTIL_LABELS[c.until] ? `${UNTIL_LABELS[c.until]} (${booked} minutes)` : `${booked} minutes`;
@@ -281,7 +281,21 @@ export function recoveryEvents(s, content, minutes, why, id = 'pc') {
             parts.push(`${r.toUpperCase()} ${now}→${now + gain}/${max[r]}`);
         }
     }
-    return { events, text: parts.length ? parts.join(', ') : 'nothing to recover (HP, MP and STA are full)' };
+    if (parts.length) return { events, text: parts.join(', ') };
+    // GV-12: full is not the same as a pause too short for one whole point (each booked pause rounds down, as before)
+    const low = ['hp', 'mp', 'sta'].filter((r) => Number(sheet[r] ?? 0) < max[r]);
+    return { events, text: low.length ? `too short to recover a whole point (${low.map((r) => `${r.toUpperCase()} ${sheet[r]}/${max[r]}`).join(', ')})` : 'nothing to recover (HP, MP and STA are full)' };
+}
+
+/**
+ * MV-17: the rest he is about to start, read on the engine's own minutes and recovery (nothing booked, no roll): when
+ * it ends if nothing interrupts it, and what it restores. A PULSE window can still cut it short.
+ */
+export function restPreview(s, content, { minutes = null, until = null } = {}) {
+    const m = engineMinutes(content, s, { minutes, until });
+    if (!(m > 0) || !s?.entities?.pc?.sheet) return null;
+    const r = recoveryEvents(s, content, m, 'rest');
+    return `${m} min · ends ${formatClock(s.clock.minute + m)} if undisturbed · ${recoveryText(r.text)}`;
 }
 
 function questLine(q) {
@@ -847,6 +861,9 @@ function dungeonGo(s, c) {
     }
     const w = wayBetween(s, here, to);
     if (w.blocked) return { refuse: barred(w.blocked.feature, placeName(s, to)) };
+    // MV-13 (E4): a known way through a room where he left living foes is his to take, up to that room: the walk halts
+    // there (go.stop), never through them; what they do is the scene's there
+    if (w.danger && w.through?.path) return { to, route: w.through, danger: w.danger };
     if (w.danger) return { refuse: { status: 'clarify', reason: 'danger on the way', line: `CLARIFY — the way he knows to ${placeName(s, to)} leads back through ${placeName(s, w.danger.at)}, where he left ${w.danger.who.map((e) => who(s, e.id)).join(', ')}: does he go there?` } };
     if (w.none && isRoom(s, to) && !linksAt(s, to).length) return { explore: to };
     if (w.none) return { refuse: { status: 'refused', reason: 'no known way', line: `NO KNOWN WAY — he knows no open way from ${placeName(s, here)} to ${placeName(s, to)}: he stays where he is; another way has to be found first.` } };
@@ -1629,12 +1646,15 @@ const HANDLERS = {
         // placed in the one he went to, and the traps behind it were rolled first.
         const walk = envx?.c && known ? (nav.route?.path ? { path: nav.route.path, ways: nav.route.ways || [] } : { path: [s.scene.at, c.to], ways: [] }) : null;
         const met = walk ? encounterOnWay(s, walk.path) : -1;
+        // MV-13: the first room on the way where he left living foes is a real halt, as an encounter's section is
+        const dangerIdx = walk && nav.danger ? walk.path.indexOf(nav.danger.at) : -1;
+        const first = dangerIdx > 0 && (met < 0 || dangerIdx < met) ? dangerIdx : met;
         let stopAt = null, passedTraps = 0, halt = -1;
         if (walk && envx.dice) {
             const rolled = (ctx.trapsRolled ||= new Set());
             for (const t of trapsOnWay(s, walk.path, walk.ways)) {
                 // D9: a trap behind the first real halt is not rolled in this turn
-                if (met > 0 && t.index > met) break;
+                if (first > 0 && t.index > first) break;
                 if (rolled.has(t.feature)) continue;
                 const passing = t.index < walk.path.length - 1;
                 const trap = wayTrap(s, content, envx.dice, { feature: t.feature, at: t.at, seq: c.seq, passing, room: placeName(s, t.at), path: walk.path, index: t.index });
@@ -1650,10 +1670,11 @@ const HANDLERS = {
             }
         }
         // no trap caught him before it: the section of the encounter short of where he goes ends the walk
-        if (met > 0 && met < walk.path.length - 1 && !(ctx.halt?.seq === c.seq)) {
-            ctx.halt = { seq: c.seq, at: walk.path[met], by: 'encounter' };
-            stopAt = walk.path[met];
-            halt = met;
+        if (first > 0 && first < walk.path.length - 1 && !(ctx.halt?.seq === c.seq)) {
+            ctx.halt = { seq: c.seq, at: walk.path[first], by: first === dangerIdx ? 'danger' : 'encounter' };
+            stopAt = walk.path[first];
+            halt = first;
+            if (first === dangerIdx) ctx.extra.push(`LEFT BEHIND — in ${placeName(s, stopAt)} he comes back to ${nav.danger.who.map((e) => sceneHandle(s, content, e.id)).join(', ')}, whom he left there alive: the walk stops in that room. No way past them is granted; how they react is the scene's.`);
         }
         // Patch 8: the engine's encounter ahead, in the way's order (nothing behind the halt)
         if (envx?.c && (lived?.dest || halt > 0)) livingAhead(s, content, c, ctx, emit, { dest: lived?.dest || null, known, nav, section, path: walk?.path || [], met, halt });

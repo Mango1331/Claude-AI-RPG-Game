@@ -3,6 +3,7 @@ import { travelOptions, travelById, stealthOf, OUT_SHOWN } from './v4/travel_opt
 import { tradePartners } from './trade_input.js';
 import { installHub } from './ui/view/hub.js';
 import { restPlaceLine } from './ui/model/rest.js';
+import { restPreview } from './v4/commands.js';
 import { systemPreview, FOES } from './ui/model/system_actions.js';
 import { adminBlocked } from './v4/native_actions.js';
 import { talkDraft, teachDraft } from './ui/model/people.js';
@@ -104,7 +105,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     // own `until` (rules.time.until 06:00 and 08:00), the same minutes, PULSE and recovery as any rest
     // HUD-07 (Mechanik-Naturtest M3-R-32049-T1 turn 39): the pane's controls carry ids like every other control of the
     // composer, so a keyboard or test path names them (avereth-rest-duration/-minutes/-start); nothing else changes
-    rest.innerHTML = '<summary>Rest</summary><select id="avereth-rest-duration" aria-label="Rest duration"><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="until dawn">Until dawn (06:00)</option><option value="until morning">Until morning (08:00)</option><option value="">Custom duration</option></select> <input id="avereth-rest-minutes" aria-label="Rest duration in minutes" type="number" min="1" max="1440" value="30" hidden> <button id="avereth-rest-start" type="button" aria-describedby="avereth-rest-reason">Start rest</button> <span id="avereth-rest-reason" role="status"></span><div id="avereth-rest-place" class="av-dim"></div>';
+    rest.innerHTML = '<summary>Rest</summary><select id="avereth-rest-duration" aria-label="Rest duration"><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="until dawn">Until dawn (06:00)</option><option value="until morning">Until morning (08:00)</option><option value="until noon">Until noon</option><option value="until evening">Until evening</option><option value="until night">Until night</option><option value="">Custom duration</option></select> <input id="avereth-rest-minutes" aria-label="Rest duration in minutes" type="number" min="1" max="1440" value="30" hidden> <button id="avereth-rest-start" type="button" aria-describedby="avereth-rest-reason">Start rest</button> <span id="avereth-rest-reason" role="status"></span><div id="avereth-rest-place" class="av-dim"></div>';
     box.append(rest);
     const partyPanel=installPartyPanel(box,{state,content,revision:()=>key()+'|'+stampNow(),
         blocked:()=>blocked() || (generating?'Narration in progress.':null) ||
@@ -207,7 +208,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         restReason.textContent = reason;
         // the engine's own reading of the place (pulse.js pauseSafety): qualitative, never a chance
         const s = state(), place = rest.querySelector('#avereth-rest-place');
-        if (place) place.textContent = s?.entities?.pc?.sheet ? restPlaceLine(s, content()) : '';
+        // MV-17: when it ends and what it restores, on the engine's minutes and recovery (a window can still cut it)
+        const until = restUntil()?.replace(/^until /, '') || null;
+        const ahead = s?.entities?.pc?.sheet && (until || (Number.isInteger(n) && n >= 1 && n <= 1440)) ? restPreview(s, content(), { minutes: until ? null : n, until }) : null;
+        if (place) place.textContent = s?.entities?.pc?.sheet ? [restPlaceLine(s, content()), ahead].filter(Boolean).join(' · ') : '';
         return reason;
     }
     duration.onchange = () => { minutes.hidden = !!duration.value; updateRest(); };
@@ -512,8 +516,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(d)mode.value=d.mode;
         // D11: one stealth switch, in the row of the chosen travel step; its label and scope follow the step
         const quiet=controls.querySelector('#avereth-travel-stealth');
-        quiet.hidden=!(d?.selection.kind==='go' && d.stealth);
-        if(!quiet.hidden){quiet.querySelector('span').textContent=d.stealth.label;quiet.querySelector('input').checked=!!d.selection.stealth;}
+        // MV-12: the same switch on a step of the scene outside a fight (a quiet approach, rolled by the engine)
+        const quietStep=d?.selection.kind==='move' && !state().encounter && !state().pending_combat?.length;
+        quiet.hidden=!((d?.selection.kind==='go' && d.stealth) || quietStep);
+        if(!quiet.hidden){quiet.querySelector('span').textContent=quietStep?'Sneak':d.stealth.label;quiet.querySelector('input').checked=!!d.selection.stealth;}
         travel.querySelectorAll('[data-avereth-travel]').forEach(b=>b.setAttribute('aria-pressed',String(d?.selection.kind==='go' && d.optionKey===b.dataset.averethTravel)));
         const c=context(),u=c.chat.findLastIndex(m=>m.is_user),r=c.chat[u]?.extra?.avereth;
         controls.querySelector('#avereth-action-revise').hidden=!(d && r?.action_error && !r.events?.length);
@@ -667,11 +673,12 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     // always "Text ist nur Rollenspiel" at first) and travel keep it unchanged (review of .275)
     mode.onchange=()=>{const d=draft();if(d){d.mode=mode.value;if(d.selection.kind!=='go' && !d.pane){settings().actionTextMode=mode.value;context().saveSettingsDebounced();}refresh();}};
     controls.querySelector('#avereth-travel-stealth input').onchange=e=>{
-        const d=draft();if(!d || d.selection.kind!=='go')return;
+        const d=draft();if(!d || !['go','move'].includes(d.selection.kind))return;
         const selection={...d.selection};if(e.target.checked)selection.stealth=true;else delete selection.stealth;
         const check=validateActionSelection(selection,state(),content());
         if(!check.ok){tell(check.reason);refresh();return;}
-        d.selection=selection;d.label=`Travel ${selection.label}${selection.stealth?` · ${d.stealth.label.toLowerCase()}`:''}`;refresh();
+        d.selection=selection;
+        d.label=d.selection.kind==='move'?`${d.label.replace(/ · sneak$/,'')}${selection.stealth?' · sneak':''}`:`Travel ${selection.label}${selection.stealth?` · ${d.stealth.label.toLowerCase()}`:''}`;refresh();
     };
     direction.onchange=selectChoice;
     // HUD-01: a side action that steps closer goes before the attack unless he turns the order (⇄ Tauschen)

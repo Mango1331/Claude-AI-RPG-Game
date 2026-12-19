@@ -18,6 +18,7 @@ import { sectionStep } from './sections.js';
 import { gateState, livingOf, entryGroup } from './living.js';
 import { contractReady } from './guild.js';
 import { sceneHandle } from './scene_handles.js';
+import { formatClock } from '../util.js';
 
 export const TRAVEL_GROUPS = [
     ['underway', 'On the road'],
@@ -90,10 +91,15 @@ export function travelSituation(s) {
 /** Why a known way from here is closed to him, in what he knows: a known bar, creatures he left, no known way. */
 function wayReason(view, content, from, to) {
     const w = wayBetween(view, from, to);
-    if (w.path) return null;
+    if (w.path || w.through) return null;
     if (w.blocked) return `blocked ${w.blocked.feature.name}`;
-    if (w.danger) return `passes through ${placeName(view, w.danger.at)}, wo er ${w.danger.who.map((e) => sceneHandle(view, content, e.id)).join(', ')} left behind`;
+    if (w.danger) return `passes through ${placeName(view, w.danger.at)}, where he left ${w.danger.who.map((e) => sceneHandle(view, content, e.id)).join(', ')} behind`;
     return 'no known open route';
+}
+/** MV-13 (E4): where a known way halts short of its end: the first room where he left living foes. */
+function wayHalt(view, content, from, to) {
+    const w = wayBetween(view, from, to);
+    return w.danger && w.through ? `stops in ${placeName(view, w.danger.at)} · left behind there: ${w.danger.who.map((e) => sceneHandle(view, content, e.id)).join(', ')}` : '';
 }
 
 /** D11: the one stealth switch of a choice, labelled by what the step is (the host sets its scope). */
@@ -154,10 +160,12 @@ export function travelOptions(s, content) {
             if(plan && plan.legs[0]?.kind!=='dungeon'){
                 o.minutes=plan.minutes;
                 const duration=(plan.paid?'remaining ':'')+plan.minutes+' Min.';
+                // MV-17: the arrival on the engine clock if nothing stops the journey (a halt can still come)
+                o.arrive=formatClock((s.clock?.minute??0)+plan.minutes);
                 // Keep the compact rank line on dungeon cards. Time is
                 // visible beside the other badges in both travel views.
                 if(o.gate)o.tags=[...(o.tags||[]),duration];
-                else o.sub=[o.sub,duration].filter(Boolean).join(' · ');
+                else o.sub=[o.sub,duration,'arrive ≈ '+o.arrive].filter(Boolean).join(' · ');
             }
         }
         options.push({ tags: [], sub: '', rank: options.length, ...o });
@@ -206,7 +214,7 @@ export function travelOptions(s, content) {
         add('underway', goal, { label: `Continue to ${placeName(s, goal)}`, say: `travel on to ${the(goal)}`, sub: 'Destination', rank: -1 });
     }
     if (sit.kind === 'out') for (const i of Object.values(s.intents || {})) if ((i.status === 'active' || i.status === 'paused') && s.places[i.place])
-        add('underway', i.place, { label: `Continue to ${placeName(s, i.place)}`, say: `travel on to ${the(i.place)}`, sub: `Target ${i.goal}` });
+        add('underway', i.place, { label: `Continue to ${placeName(s, i.place)}`, say: `travel on to ${the(i.place)}`, sub: `Target ${i.goal}`, intent: i.id });
 
     if (sit.kind === 'inside') {
         // Wege von hier: the ways he knows from this room; "Zum Ausgang"; the next part or the way down as the section
@@ -216,8 +224,8 @@ export function travelOptions(s, content) {
             add('exits', e.to, { label, ...(e.out ? { say: `head out to ${the(e.to)}` } : {}), sub: e.link.both ? '' : 'One way', gate: false, ...(e.blocker ? { disabled: `blocked ${e.blocker.name}` } : {}) });
         }
         const out = sit.root || sit.complex;
-        const toGate = wayReason(view, content, at, out);
-        add('exits', out, { label: `To exit ${placeName(s, out)}`, say: `make my way out of ${the(out)}`, sub: 'via known routes', gate: false, rank: -1, ...(toGate ? { disabled: toGate } : {}) });
+        const toGate = wayReason(view, content, at, out), halt = toGate ? '' : wayHalt(view, content, at, out);
+        add('exits', out, { label: `To exit ${placeName(s, out)}`, say: `make my way out of ${the(out)}`, sub: halt || 'via known routes', gate: false, rank: -1, ...(toGate ? { disabled: toGate } : {}) });
         if (sit.root && livingOf(s, sit.root)) for (const [word, label] of [['on', 'Continue (unexplored)'], ['down', 'Descend (unexplored)']]) {
             const st = sectionStep(s, word);
             if (st?.preview && !seen.has('go:new:on')) push({ key: `go:new:${word}`, kind: 'go', to: { new: word }, label: `${label}: ${st.preview.name}`, say: word === 'down' ? `take the way down, unexplored, to ${st.preview.name}` : `press on into the unexplored ${st.preview.name}`, sub: 'dungeon rules apply', tags: ['Dungeon'], group: 'exits', scope: 'action' });
@@ -237,7 +245,7 @@ export function travelOptions(s, content) {
             let n = 0;
             for (const id of far) {
                 if (!id || dungeonOf(s, id) === sit.complex) continue;
-                const o = add('out', id, { label: `Exit and continue ${placeName(s, id)}`, say: `leave ${the(out)} and head on to ${the(id)}`, sub: `via ${placeName(s, out)}`, gate: false, scope: 'destination', ...(toGate ? { disabled: toGate } : {}) });
+                const o = add('out', id, { label: `Exit and continue ${placeName(s, id)}`, say: `leave ${the(out)} and head on to ${the(id)}`, sub: halt || `via ${placeName(s, out)}`, gate: false, scope: 'destination', ...(toGate ? { disabled: toGate } : {}) });
                 if (o && ++n > OUT_SHOWN) o.more = true;
             }
         }

@@ -123,11 +123,12 @@ function previewEncounter(state,content,target,act={}) {
     return initEncounter(at,content,null,{actor:'pc',target},ids.map(id=>({id,side:side(id)})),'preview',{c:true,preview:true,helpers});
 }
 const way=s=>s.direction ? {direction:s.direction} : {};
+const quietStep=s=>s.stealth===true ? {manner:{kind:'stealth',scope:'action'}} : {};
 export function lowerActionSelection(selection,state,content) {
     const s=selection;
     if(s.kind==='surrender')return {route:'v3',intent:{kind:s.kind,target:s.target,terms:s.terms,...s.group===true?{group:true}:{}}};
     if(s.kind==='negotiation_answer')return {route:'v3',intent:{kind:s.kind,accept:s.accept}};
-    if (['move','sprint'].includes(s.kind) && interceptors(state,s).length)
+    if (['move','sprint'].includes(s.kind) && interceptors(state,{...s,...quietStep(s)}).length)
         return {route:'v3',intent:{kind:s.kind,dir:s.dir,target:s.target ?? null}};
     if(s.kind==='switch_weapon')return {route:'v3',intent:{kind:s.kind,object:s.object}};
     if(s.kind==='hold' || s.kind==='sidestep' || s.kind==='flee')return {route:'v3',intent:{kind:s.kind,...s.kind==='flee' && s.together?{together:true}:{}}};
@@ -136,7 +137,8 @@ export function lowerActionSelection(selection,state,content) {
     // none: the P01 rule); an older one without the field keeps the step toward the one he attacks
     if(s.kind==='attack')return {route:'v3',intent:{kind:'attack',...way(s),skill:s.skill,target:s.target,target_how:'hud',move:s.approach?'closer':null,move_target:s.approach?(Object.hasOwn(s,'move_target')?s.move_target:s.target):null}};
     if(s.kind==='skill')return {route:'v3',intent:{kind:'skill',...way(s),skill:s.skill,target:s.target || null,dir:s.dir || 'away'}};
-    if(s.kind==='move')return state?.encounter ? {route:'v3',intent:{kind:'move',...way(s),dir:s.dir,target:s.target}} : {route:'v4',commands:[{seq:1,type:'move',dir:s.dir,target:s.target ?? null}]};
+    // MV-12: a quiet step of the scene (no fight runs or begins) is moveStep's own stealth manner, rolled there
+    if(s.kind==='move')return state?.encounter ? {route:'v3',intent:{kind:'move',...way(s),dir:s.dir,target:s.target}} : {route:'v4',commands:[{seq:1,type:'move',dir:s.dir,target:s.target ?? null,...quietStep(s)}]};
     // User29 P04: before a fight (none runs or begins) a sprint is the scene's two steps (src/v4/commands.js moveStep)
     if(s.kind==='sprint')return !state?.encounter && !state?.pending_combat?.length ? {route:'v4',commands:[{seq:1,type:'move',dir:s.dir,target:s.target ?? null,sprint:true}]}
         : {route:'v3',intent:{kind:'sprint',...way(s),dir:s.dir,target:s.target ?? null}};
@@ -475,7 +477,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if (state.mode === 'creation' || state.entities.pc?.status === 'dead') return refusal('HUD actions unavailable right now');
         return typed.check(selection, state, content);
     }
-    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],hold:[],sidestep:[],switch_weapon:['object'],flee:['together'],attack:['skill','target','approach','band','aim','move_target','direction'],skill:['skill','target','dir','direction'],move:['dir','target','direction'],sprint:['dir','target','direction'],use:['object','target'],'quest.accept':['quest']};
+    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],hold:[],sidestep:[],switch_weapon:['object'],flee:['together'],attack:['skill','target','approach','band','aim','move_target','direction'],skill:['skill','target','dir','direction'],move:['dir','target','direction','stealth'],sprint:['dir','target','direction'],use:['object','target'],'quest.accept':['quest']};
     if (s?.kind === 'trade.accept' || s?.kind === 'trade.ask') {
         if (typeof s.id !== 'string' || !s.id) return refusal('Missing selection ID');
         const {id, ...choice} = s;
@@ -563,6 +565,8 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if (check.illegal) return sideRefusal(check.illegal);
     }
     if(s.kind==='move') {
+        if(s.stealth!==undefined && (s.stealth!==true || state.encounter || state.pending_combat?.length))
+            return refusal('Sneaking is a step outside a fight.');
         if(state.encounter?.line && !ordered) {
             const step=projectMove(state.encounter,'pc',s.dir,s.target ?? null,{state,...way(s)});
             if(step.illegal) return sideRefusal(step.illegal);
@@ -743,7 +747,7 @@ export function hudCommands(selection) {
     if (s.kind === 'sidestep' || s.kind === 'flee') return [{seq:1,type:s.kind}];
     if (s.kind === 'trade.ask' || s.kind === 'trade.accept') return tradeCommands(s);
     if (SELECTION_TYPES[s.kind]) return SELECTION_TYPES[s.kind].bound(s);
-    const main=s.kind==='quest.accept'?{type:'quest.accept',quest:s.quest}:s.kind==='use'?{type:'use',object:s.object,qty:1,...(s.target?{target:s.target}:{})}:s.kind==='move'?{type:'move',dir:s.dir,target:s.target}:s.kind==='sprint'?{type:'move',dir:s.dir,target:s.target ?? null,sprint:true}:{type:'use_skill',skill:s.skill,target:s.target || null};
+    const main=s.kind==='quest.accept'?{type:'quest.accept',quest:s.quest}:s.kind==='use'?{type:'use',object:s.object,qty:1,...(s.target?{target:s.target}:{})}:s.kind==='move'?{type:'move',dir:s.dir,target:s.target,...quietStep(s)}:s.kind==='sprint'?{type:'move',dir:s.dir,target:s.target ?? null,sprint:true}:{type:'use_skill',skill:s.skill,target:s.target || null};
     if(main.type==='move')Object.assign(main,way(s));
     if(s.kind==='attack' && s.band && s.aim!=='target') main.expected_band=s.band;
     return s.approach?[{seq:1,type:'move',dir:'closer',...way(s),target:Object.hasOwn(s,'move_target')?s.move_target:s.target},{seq:2,...main}]:[{seq:1,...main}];

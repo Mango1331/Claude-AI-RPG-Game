@@ -531,7 +531,7 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
     if (absorbed) steps.push(`Barrier absorbs ${absorbed}`);
     const hpBefore = target.current.hp;
     target.current.hp = Math.max(0, hpBefore - (final - absorbed));
-    noteContribution(ctx, attacker, target, hpBefore - target.current.hp);
+    noteContribution(ctx, attacker, target, hpBefore - target.current.hp, opts.skill);
     Object.assign(rec, { power, defense, post_def: postDef, variance, final, absorbed, hp_before: hpBefore, hp_after: target.current.hp, steps });
     if (target.current.hp === 0) {
         target.current.defeated = true;

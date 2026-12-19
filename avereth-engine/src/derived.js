@@ -38,7 +38,10 @@ export function weaponAttackOf(sheet, content, ruleset) {
     const skill = id ? content.skills.get(id) : null;
     if (!skill) return null;
     const basic = content.skills.get(content.classes.get(sheet.class)?.basic_attack);
-    if (basic?.weapon_families?.includes(weapon.family)) return null;
+    // An AGI basic can use a sword or spear but is not its STR attack. Keep both choices.
+    const distinctStrike = weapon.family === 'melee' && id === 'weapon.strike'
+        && basic?.attack?.scaling?.every(x => x.stat === 'AGI');
+    if (!distinctStrike && basic?.weapon_families?.includes(weapon.family)) return null;
     return { skill, weapon };
 }
 

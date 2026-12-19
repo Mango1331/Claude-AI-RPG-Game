@@ -4,7 +4,7 @@
 // up), and what he can learn now: a manual he holds, a Skill he knows, a core stat, a teacher present who committed to
 // teach him, each with a duration (a turn with its story). Display data only; every action is checked again on sending.
 import { developmentOffers } from '../../v4/skill_growth.js';
-import { classOffer, classText } from '../../v4/class_growth.js';
+import { directions, directionReason, growthEvidence, classOffer, classText } from '../../v4/class_growth.js';
 import { passiveText, passiveSlots, passivesOf } from '../../passives.js';
 import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { profileOf } from '../../v4/items.js';
@@ -41,13 +41,11 @@ export function growthModel(s, content) {
     const sh = s.entities.pc.sheet;
     const calm = !s.encounter && !s.pending_combat?.length && s.entities.pc.status !== 'dead';
     const stats = content.rules.stats.map((k) => ({ key: k, label: STAT_DE[k] || k, value: sh.stats?.[k] ?? 0 }));
-    const held = passivesOf(sh);
-    const full = held.length >= passiveSlots(content);
-    const offers = developmentOffers(s).map((d) => d.kind === 'skill'
-        ? { id: d.id, kind: 'skill', name: d.skill?.name || d.what, text: d.skill?.description || '', evolution: d.development === 'evolution' }
-        : { id: d.id, kind: 'passive', name: d.passive?.name || d.what, text: d.passive ? passiveText(d.passive) : '', replace: full && d.passive?.quality !== 'ordinary' ? held.map((p) => ({ id: p.id, name: p.name })) : null, blocked: full && d.passive?.quality === 'ordinary' ? 'Passive slots full. A common passive cannot replace an existing one.' : null });
-    const cls = classOffer(s);
-    if (cls) offers.push({ id: cls.id, kind: 'class', name: 'Class choice (rank E)', text: 'Declining a class upgrade defers your choice.', options: (cls.options || []).map((o) => ({ id: o.id, name: o.name, text: classText(o) })) });
+    const offers = growthOffers(s,content);
+    const evidence = growthEvidence(s,content);
+    const tendencies = !sh.evolution && !classOffer(s) ? directions(s,content).map(d=>directionReason(d,evidence)) : [];
+    const practice = Object.entries(evidence.style).filter(([k])=>/^(weapon|armor)\./.test(k))
+        .map(([k,n])=>k.replace('.',' ').replaceAll('_',' ')+' ×'+n);
     // learning: a manual he holds, a Skill he knows, a core stat; a teacher here who committed to teach him
     const manuals = carriedObjects(s, content).filter((o) => heldUnits(s, o.id) && profileOf(content, o)?.kind === 'skill_source' && profileOf(content, o).source === 'manual')
         .map((o) => ({ id: o.id, name: o.name }));
@@ -56,5 +54,18 @@ export function growthModel(s, content) {
         .map((id) => ({ id, label: knownHandle(s, content, id) }));
     // .282 K10 (GPT-281-E7-06): two goals of one kind are told apart by technique, Rank, discipline, source and progress
     const goals = openGoals(s).map((g) => ({ id: g.id, label: goalLabel(g) }));
-    return { calm, free: sh.free_points || 0, stats, offers, learning: { manuals, skills, stats, teachers, goals }, durations: learnDurations(s, content) };
+    return { calm, free: sh.free_points || 0, stats, offers, tendencies, practice, learning: { manuals, skills, stats, teachers, goals }, durations: learnDurations(s, content) };
+}
+
+export function growthOffers(s,content) {
+    const sh=s.entities.pc.sheet;
+    const held = passivesOf(sh);
+    const full = held.length >= passiveSlots(content);
+    const reason = x => x?.origin?.note?.replace(/ (\(enc\.[a-z0-9._-]+\))$/i,'');
+    const offers = developmentOffers(s).map((d) => d.kind === 'skill'
+        ? { id: d.id, kind: 'skill', reason:reason(d.skill), name: d.skill?.name || d.what, text: d.skill?.description || '', evolution: d.development === 'evolution' }
+        : { id: d.id, kind: 'passive', reason:reason(d.passive), name: d.passive?.name || d.what, text: d.passive ? passiveText(d.passive) : '', replace: full && d.passive?.quality !== 'ordinary' ? held.map((p) => ({ id: p.id, name: p.name })) : null, blocked: full && d.passive?.quality === 'ordinary' ? 'Passive slots full. A common passive cannot replace an existing one.' : null });
+    const cls = classOffer(s);
+    if (cls) offers.push({ id: cls.id, kind: 'class', name: 'Class choice (rank E)', text: 'Declining a class upgrade defers your choice.', options: (cls.options || []).map((o) => ({ id: o.id, name: o.name, reason:directionReason(o.direction,cls.evidence), text: classText(o) })) });
+    return offers;
 }

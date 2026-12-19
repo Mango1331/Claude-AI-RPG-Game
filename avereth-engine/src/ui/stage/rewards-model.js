@@ -1,3 +1,4 @@
+import {growthOffers} from '../model/growth.js';
 import {gearFeature} from '../../gear.js';
 import {equipmentComparison} from '../../v4/items.js';
 // Display projections for the player, based on a single already committed message.
@@ -106,6 +107,7 @@ export function rewardModel({ before, after, events = [] }, content) {
     const victory = !!end && !end.pc_dead && !end.pc_escaped && end.reason !== 'negotiated' &&
         !end.escaped?.some(id => visibleToPc(after, id)) && !!end.defeated?.some(id => visibleToPc(after, id));
     // Same visibility and combatant evidence as boss music, restricted to defeated foes.
+    const choices = offers || victory || levels.length ? growthOffers(after,content).flatMap(o=>o.options || [o]) : [];
     const encounter = victory && (events.find(e => e.t === 'encounter.started' && e.d.encounter.id === ended.id)?.d.encounter || before.encounter);
     const foes = encounter && encounter.id === ended.id ? end.defeated.filter(id =>
         visibleToPc(after, id) && encounter.combatants[id]?.side === 'hostile').map(id => encounter.combatants[id].fixed?.type) : [];
@@ -129,6 +131,6 @@ export function rewardModel({ before, after, events = [] }, content) {
     const special = items.find(o => o.special && o.effects) || items.find(o => o.special);
     const progress = victory ? fightProgress(player, ended.id, sh.skills) : [];
     const hero = portrait(after, [], { id:'pc', kind:'pc', role:sh.class }, content);
-    return { xp, gold, items, special, victory, boss, elite, hero, dungeon, completed, accepted, slip, learned, guild, registered, rank, offers, transfer, received,
+    return { xp, gold, items, special, victory, boss, elite, hero, dungeon, completed, accepted, slip, learned, guild, registered, rank, choices, offers: choices.length > 0, transfer, received,
         progress, levels, prior: old.level, free: sh.free_points || 0 };
 }

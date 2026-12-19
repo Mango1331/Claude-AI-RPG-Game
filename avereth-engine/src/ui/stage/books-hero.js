@@ -8,7 +8,10 @@ export function pools(rows) {
 }
 export function offers({ model: { growth: g }, s, c, act, action, ask, note, select, title, browse }) {
     const information = classLines(s, c).filter(line => !line.startsWith('CLASS CHOICE') && !line.startsWith('- '));
-    const summary = '<h4>Class progression</h4>' + information.map(note).join('');
+    const summary = '<h4>Class progression</h4>' + information.map(note).join('') +
+        (g.tendencies?.length ? '<h4>Current tendencies · may change</h4>' + g.tendencies.map(note).join('') : '') +
+        (g.practice?.length ? note('Used in victories · '+g.practice.join(' · ')) : '') +
+        note('See History for past fights and growth.');
     const type = o => o.kind === 'class' ? 'Class' : o.kind === 'passive' ? 'Passive' : o.evolution ? 'Evolution' : 'Skill';
     if (!g.offers.length) return '<div class="bb-scroll" tabindex="0">' + title('Growth', 'No open offer') + summary + '</div>';
     return browse(g.offers, o => o.name, type, o => {
@@ -19,10 +22,10 @@ export function offers({ model: { growth: g }, s, c, act, action, ask, note, sel
             'Yes, select', () => action('accept', x.id, chosen()?.id || null));
         const decline = () => ask(later ? 'Defer your class choice? You can choose later with #class.' :
             o.name + ' permanently? This offer will not return.', later ? 'Yes, later' : 'Yes, decline', () => action('decline', o.id));
-        return title(type(o), o.name) + note(o.text) + note(o.blocked) +
+        return title(type(o), o.name) + note(o.text) + note(o.reason) + note(o.blocked) +
             (g.calm ? '' : note('Choose after combat.')) +
             (replacement?.html || '') +
-            (o.options || [o]).map(x => `<section class="bb-rule">${x !== o ? `<h4>${esc(x.name)}</h4><p>${esc(x.text)}</p>` : ''}
+            (o.options || [o]).map(x => `<section class="bb-rule">${x !== o ? `<h4>${esc(x.name)}</h4><p>${esc(x.text)}</p><p>${esc(x.reason)}</p>` : ''}
             ${act(later ? 'Choose…' : 'Accept…', () => take(x), 'bb-highlight', !g.calm || o.blocked || (replacement && !chosen()))}</section>`).join('') +
             act(later ? 'Later' : 'Decline…', decline, '', !g.calm) + summary;
     }, { empty: 'No pending decisions.' });

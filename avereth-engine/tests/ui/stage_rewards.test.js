@@ -286,3 +286,66 @@ test('Equipped gear and direct links to three chapters reflect the current hero'
     for (const key of ['weapon', 'armor', 'points', 'offers']) assert.ok(html.includes('data-avs-focus="' + key + '"'));
     assert.doesNotMatch(html, /E-Rank Skill Stone|E-Rank Ossuary Lord Trophy/);
 });
+
+import { esc } from "../../src/ui/view/components.js";
+import { growthModel } from '../../src/ui/model/growth.js';
+import { classDrafts, offerClass } from '../../src/v4/class_growth.js';
+import { actionsOf } from '../../src/derived.js';
+import { noteContribution, fightFeats, applyCareerEvent } from '../../src/v4/feats.js';
+
+test('U37 · named reasons, points and review together, pending decisions follow the saved state', () => {
+    const r=receipt('s10_charakter',81);
+    const g=growthModel(r.after,content);
+    for(const animated of [true,false]){
+        const view=rewardsHtml(rewardModel(r,content),animated);
+        assert.match(view,/data-avs-focus="points"/);
+        assert.match(view,/data-avs-focus="offers"/);
+        for(const o of g.offers.flatMap(x=>x.options||[x])) assert.ok(view.includes(esc(o.name)));
+    }
+    r.after.decisions=[];
+    assert.doesNotMatch(rewardsHtml(rewardModel(r,content)),/data-avs-focus="offers"/);
+});
+
+test('U37 · a technique in battle, not possession, supports a different direction',()=>{
+    const s=receipt('s01_stadt',9).after, sh=s.entities.pc.sheet;
+    s.decisions=[]; s.career=null;
+    sh.level=content.rules.class_growth.level; sh.class='warrior'; sh.stats.AGI=22;
+    sh.skills={'warrior.quick_slash':{prof:1,pp:0}};
+    const paths=()=>classDrafts(s,content).map(d=>d.def.direction);
+    assert.ok(!paths().includes('mobility'));
+    assert.ok(content.classes.get('warrior').skill_pool.includes('warrior.quick_slash'));
+    function win(id,skill){
+        const pc={id:'pc',fixed:{level:10,weapon_family:'melee'},current:{}};
+        const foe={id:'foe',side:'hostile',fixed:{level:1},current:{hp:0}};
+        const enc={id,combatants:{pc,foe},defeated:['foe'],pp:{used:{[skill]:1}}};
+        for(let i=0;i<3;i++) noteContribution({enc},pc,foe,1,content.skills.get(skill));
+        applyCareerEvent(s,fightFeats(s,content,enc)[0].d);
+    }
+    win('a','warrior.quick_slash');
+    assert.ok(!paths().includes('mobility'));
+    win('b','warrior.quick_slash');
+    assert.ok(paths().includes('mobility'));
+    sh.level=5;
+    assert.ok(growthModel(s,content).tendencies.some(t=>t.includes('Agile technique wins ×2')));
+    assert.deepEqual(paths(),[]);
+    sh.level=content.rules.class_growth.level;
+    const offer=offerClass(s,content,classDrafts(s,content)).events[0].d.decision;
+    sh.stats.AGI=30; s.decisions=[offer];
+    assert.match(growthModel(s,content).offers[0].options.find(o=>o.id==='class.e.mobility').reason,/AGI 22/);
+    s.decisions=[]; s.career=null; sh.class='rogue'; sh.stats.STR=28;
+    sh.skills={'rogue.basic_attack':{},'rogue.razor_cut':{},'rogue.long_lunge':{}};
+    sh.equipment.weapon='starter_longsword';
+    assert.ok(actionsOf(sh,content,2)['weapon.strike']);
+    assert.ok(!actionsOf(sh,content,1)['weapon.strike']);
+    assert.ok(!s.career);
+    win('c','weapon.strike');
+    win('d','weapon.strike');
+    assert.equal(s.career.style.Strike,2);
+    assert.equal(s.career.style['weapon.melee'],2);
+    assert.deepEqual(paths().sort(),['mobility','offense','precision']);
+    sh.equipment.weapon='starter_dagger';
+    assert.ok(!actionsOf(sh,content,2)['weapon.strike']);
+    sh.class='mage'; sh.skills={'mage.basic_attack':{}};
+    win('e','mage.basic_attack');
+    assert.ok(paths().includes('hybrid'));
+});

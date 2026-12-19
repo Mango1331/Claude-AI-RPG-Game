@@ -1905,8 +1905,8 @@
       },
       "strikes": 1,
       "effects": [],
-      "effect_text": "none. The plain blow of an equipped melee weapon for one whose class Basic Attack does not use it (a Mage with a sword); it is no learned Skill.",
-      "source_text": "Weapon Strike (weapon attack, Patch 9A)\nRank: F\nComplexity: 1\nTags: Martial\nType: Physical / Melee\nBase Power: 4\nScaling: STR × 1.25\nUses: ATK\nCost: 5 STA\nRange: ENGAGED\nEffect: none.\nAvailable while a melee weapon is equipped whose family the class Basic Attack does not use. It is not a learned Skill: it does not count toward the starter Skills and comes and goes with the weapon."
+      "effect_text": "none. The plain blow of an equipped melee weapon using STR (also available alongside an AGI basic with a sword or spear); it is no learned Skill.",
+      "source_text": "Weapon Strike (weapon attack, Patch 9A)\nRank: F\nComplexity: 1\nTags: Martial\nType: Physical / Melee\nBase Power: 4\nScaling: STR × 1.25\nUses: ATK\nCost: 0 STA\nRange: ENGAGED\nEffect: none.\nAvailable when the class basic does not use this weapon family, or alongside an AGI basic with a sword or spear. It is not a learned Skill: it does not count toward the starter Skills and comes and goes with the weapon."
     },
     {
       "id": "weapon.unarmed_blow",

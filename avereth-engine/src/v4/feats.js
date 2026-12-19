@@ -7,11 +7,20 @@ export const FEAT_TITLES = { giant: 'Giant Slayer', odds: 'Against the Odds', su
 export const careerOf = (s) => s.career || { seen: {}, stats: {}, feats: {}, style: {} };
 
 /** Every actual HP loss is tracked before the encounter log is shortened. */
-export function noteContribution(ctx, attacker, target, lost) {
+export function noteContribution(ctx, attacker, target, lost, skill) {
     if (target.side !== 'hostile' || lost <= 0) return;
     const book = (ctx.enc.career ||= { damage: {}, personal: {} });
     book.damage[target.id] = (book.damage[target.id] || 0) + lost;
-    if (attacker.id === 'pc') book.personal[target.id] = (book.personal[target.id] || 0) + lost;
+    if (attacker.id !== 'pc') return;
+    book.personal[target.id] = (book.personal[target.id] || 0) + lost;
+    // At impact, before any subsequent weapon change. Repeated blows never multiply a style per fight.
+    const family = attacker.fixed.weapon_family;
+    if (family && (skill?.weapon_attack || skill?.weapon_families?.includes(family))) {
+        (book.practice ||= {})['weapon.' + family] = 1;
+        if (skill.id === 'weapon.strike' && ['melee','heavy_melee'].includes(family)) book.practice.Strike = 1;
+    }
+    if (!skill?.basic && skill?.tags?.includes('Martial') && !skill.tags.includes('Mobility') &&
+        skill.attack?.scaling?.some(a => a.stat === 'AGI' && a.coef > 0)) (book.practice ||= {}).Agile = 1;
 }
 
 function contextOf(s, enc, ids) {
@@ -44,7 +53,7 @@ export function fightFeats(s, content, enc) {
     const source = `fight:${enc.id}`;
     const stats = { fights_won: won && personal.length ? 1 : 0, foes_defeated: personal.length,
         stronger_defeated: personal.filter((id) => enc.combatants[id].fixed.level > pc.fixed.level).length };
-    const style = {};
+    const style = won && personal.length ? { ...enc.career.practice } : {};
     for (const sid of Object.keys(enc.pp?.used || {})) {
         const k = skillOf(content, sid, s);
         if (!k || k.item || k.weapon_attack) continue;

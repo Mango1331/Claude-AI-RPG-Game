@@ -35,7 +35,7 @@ export function classDefErrors(def, content) {
 }
 
 /** Evidence selects mechanical directions, never a catalog of later classes. */
-function directions(s, content) {
+export function directions(s, content) {
     const sh = s.entities.pc.sheet, style = careerOf(s).style;
     const known = Object.keys(sh.skills).map((id) => skillOf(content, id, s)).filter((k) => k && !k.item && !k.weapon_attack);
     const tags = (tag) => known.filter((k) => (k.tags || []).includes(tag)).length;
@@ -43,22 +43,48 @@ function directions(s, content) {
     const bonus = (stat) => Object.values(sh.passives || {}).flatMap((p) => p.effects || []).filter((e) => e.kind === 'core_stat_bonus' && e.stat === stat).reduce((n,e) => n+e.value,0);
     const invested = (stat) => Math.max(0, sh.stats[stat] - 5) * 0.08 + bonus(stat) * 0.5;
     const deeds = (stat) => (s.deeds || []).filter((d) => d.stat === stat).length * 0.5;
+    // A real STR weapon strike is Martial practice. Repeated agile technique plus AGI can also
+    // support mobility without re-tagging the skill (which would alter damage, PP and costs).
+    const agile = used('Agile') >= 2 && sh.stats.AGI > 5 ? used('Agile') : 0;
     const scores = [
-        ['offense', tags('Martial') + used('offense') * 4 + used('Martial') * 3 + invested('STR')],
+        ['offense', tags('Martial') + used('offense') * 4 + (used('Martial') + used('Strike')) * 3 + invested('STR')],
         ['defense', tags('Defense') + used('defense') * 7 + used('Defense') * 2 + invested('VIT') + deeds('VIT')],
         ['arcane', tags('Arcane') + used('Arcane') * 5 + (tags('Arcane') ? invested('INT') + deeds('INT') : 0)],
         ['precision', tags('Precision') + used('Precision') * 5 + (tags('Precision') ? invested('PER') + deeds('PER') : 0)],
-        ['mobility', tags('Mobility') + used('Mobility') * 5 + (tags('Mobility') ? invested('AGI') + deeds('AGI') : 0)],
+        ['mobility', tags('Mobility') + used('Mobility') * 5 + agile * 2 + (tags('Mobility') || agile ? invested('AGI') + deeds('AGI') : 0)],
         ['control', tags('Control') + used('Control') * 5 + (tags('Control') ? invested('WIL') + deeds('WIL') : 0)],
     ].filter(([, score]) => score > 0).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     const out = scores.map(([direction]) => direction).slice(0, 3);
-    if (used('Arcane') && (used('Martial') || used('Precision')) && tags('Arcane')) {
+    if (used('Arcane') && (used('Martial') || used('Precision') || used('Strike') >= 2) && tags('Arcane')) {
         if (out.length >= 3) out.pop();
         out.push('hybrid');
     }
     // Resilience is supported by his actual VIT investment; gives a second direction to an otherwise single style.
     if (out.length < 2 && sh.stats.VIT >= 5) out.push('endurance');
     return [...new Set(out)].slice(0, 3);
+}
+
+// The offer freezes these facts. An older offer only claims what its saved evidence actually says.
+export function directionReason(direction, evidence) {
+    const {style = {}, attributes = {}, known = {}} = evidence || {};
+    const [stat, ...tags] = ({
+        offense:['STR','offense','Martial','Strike'], defense:['VIT','defense','Defense'],
+        precision:['PER','Precision'], mobility:['AGI','Mobility','Agile'], arcane:['INT','Arcane'],
+        control:['WIL','Control'], hybrid:[null,'Arcane','Martial','Precision','Strike'], endurance:['VIT']
+    })[direction] || [];
+    const label = {Strike:'STR weapon wins',Agile:'Agile technique wins',offense:'Attacking',defense:'Defending'};
+    return [direction, ...tags.flatMap(t => style[t] ? [(label[t] || t)+' ×'+style[t]] :
+        known[t] ? [known[t]+' known '+t] : []), attributes[stat] && stat+' '+attributes[stat]].filter(Boolean).join(' · ');
+}
+
+export function growthEvidence(s, content) {
+    const sh = s.entities.pc.sheet;
+    const known = {};
+    for (const id of Object.keys(sh.skills || {})) {
+        const k = skillOf(content,id,s);
+        if (k && !k.item && !k.weapon_attack) for (const t of k.tags || []) known[t] = (known[t] || 0) + 1;
+    }
+    return {style:clone(careerOf(s).style), attributes:clone(sh.stats), known};
 }
 
 function traitFor(direction, quality, content) {
@@ -120,7 +146,7 @@ export function offerClass(s, content, drafts, entries = {}) {
         names.add(normText(def.name));
         return def;
     });
-    const decision = { id: 'dec.class.e', kind: 'class', at: null, turn: s.turn, rank: 'E', options, evidence: { stats: clone(careerOf(s).stats), feats: Object.keys(careerOf(s).feats), style: clone(careerOf(s).style) } };
+    const decision = { id: 'dec.class.e', kind: 'class', at: null, turn: s.turn, rank: 'E', options, evidence: { stats: clone(careerOf(s).stats), feats: Object.keys(careerOf(s).feats), ...growthEvidence(s,content) } };
     return { events: [{ t: 'decision.opened', d: { decision } }], offers: options.map((o, i) => ({ key: drafts[i].key, name: o.name, text: classText(o), id: o.id })) };
 }
 

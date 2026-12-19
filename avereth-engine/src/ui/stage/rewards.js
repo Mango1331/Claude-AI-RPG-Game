@@ -120,7 +120,7 @@ const charter=`<svg viewBox="0 0 64 72" class="avr-charter" aria-hidden="true">
 export function rewardsHtml(m, animated = true, pace = 1) {
     const rich = !!(m.victory || m.levels.length || m.rank || m.dungeon || m.special || m.learned.length || (m.guild && !m.registered));
     const title = heading(m);
-    const prompt = m.levels.length && m.free ? 'points' : m.offers ? 'offers' : '';
+    const review = m.choices?.length ? m.choices.map(o=>`<div><b>${esc(o.name)}</b> ${esc(o.reason || '')}</div>`).join('') : '';
     const subtitle = join([m.victory && title !== victoryTitle(m) && victoryTitle(m),
         m.dungeon && m.dungeon.name + (m.dungeon.floor ? ' · Floor ' + m.dungeon.floor + ' cleared' : ''),
         m.completed && (title === 'Quest complete' ? m.completed : 'Quest complete · ' + m.completed)]);
@@ -146,6 +146,7 @@ export function rewardsHtml(m, animated = true, pace = 1) {
                 ${subtitle ? `<div class="avr-cap">${esc(subtitle)}</div>` : ''}
                 <div class="avr-head">${esc(title)}</div>
                 ${m.accepted ? `<div class="avr-itemline">${esc(m.accepted)}</div>${m.slip ? '<small>Guild slip in pack</small>' : ''}` : ''}
+                ${review ? `<div class="avr-learned">Growth · review now or later${review}</div>` : ''}
                 ${special}
                 ${rewards.length ? `<div class="avr-learned">${esc(join(rewards))}</div>` : ''}
                 <div class="avr-numbers">${levels}
@@ -155,8 +156,10 @@ export function rewardsHtml(m, animated = true, pace = 1) {
                 ${itemText ? `<div class="avr-itemline">${esc(itemText)}</div>` : ''}
                 ${(m.progress || []).map(skillLine).join('')}
             </div>
-            ${prompt ? `<button type="button" class="avr-cta" data-avs-open="character" data-avs-focus="${prompt}">${prompt === 'points' ?
-                esc('Assign ' + m.free + (m.free === 1 ? ' point' : ' points')) : 'View upgrade'} <span aria-hidden="true">›</span></button>` : ''}
+            <div class="avr-choices">
+            ${m.levels.length && m.free ? `<button type="button" class="avr-cta" data-avs-open="character" data-avs-focus="points">${esc('Assign ' + m.free + (m.free === 1 ? ' point' : ' points'))}</button>` : ''}
+            ${m.offers ? '<button type="button" class="avr-cta" data-avs-open="character" data-avs-focus="offers">Review growth</button>' : ''}
+            </div>
         </div></article>`;
 }
 
@@ -189,7 +192,7 @@ export function playPlate(host, api, m) {
     field?.addEventListener?.('pointerdown', onward, true);
     plate.querySelector('.avr-close').onclick = finish;
     // The frame opens the selected book through the ordinary delegated click.
-    plate.querySelector('.avr-cta')?.addEventListener('click', () => queueMicrotask(finish));
+    plate.addEventListener('click', e => { if (e.target.closest('.avr-cta')) queueMicrotask(finish); });
     api.onReward?.(m);
     return finish;
 }

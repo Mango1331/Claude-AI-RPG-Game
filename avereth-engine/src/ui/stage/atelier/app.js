@@ -170,7 +170,7 @@ function effectLine(s){
     if(w!=null&&metric(s)==='Barrier')return 'Barrier with '+de(w)+' HP until your next turn or until broken.';
     if(s.name==='Blink')return 'Move up to one band to a visible free space.';
     const guard=s.effects?.find(e=>e.kind==='incoming_damage_reduction');
-    if(guard)return 'Incoming damage until your next turn −'+de(guard.pct)+' %.';
+    if(guard && !s.effects.some(e=>e.kind==='reposition'))return 'Incoming damage until your next turn −'+de(guard.pct)+' %.';
     return escape(s.effect_text||s.description);
 }
 function valuesGrid(now){
@@ -220,8 +220,8 @@ function skillDetail(s,full=false){
         <h3>${escape(s.name)}</h3></div></div>
         <div class="fractions">${pair('Cost',price(s))}${pair('Range',range(s))}${pair(val==null?'Area':metric(s),val==null?group(s):de(val))}</div>
         <p>${effectLine(s)}${s.effectsNow.length && metric(s)!=='Barrier'?' · '+escape(s.effectsNow.join(' · ')):''}</p>
-        ${skillRequirements(s)?`<p>${s.needs?'Needs '+escape(s.needs):'Requires '+escape(skillRequirements(s))}${s.ammo?' · '+s.ammo.qty+' arrow'+(s.ammo.qty>1?'s':''):''}</p>`:''}
-        ${s.effect_text && (s.attack || s.effects?.some(e=>e.kind==='barrier')) ? `<p>${escape(s.effect_text)}</p>` : ''}
+        ${skillRequirements(s)?`<p>Requires ${escape(skillRequirements(s))}${s.needs?' · Missing '+escape(s.needs):''}${s.ammo?' · '+s.ammo.qty+' arrow'+(s.ammo.qty>1?'s':''):''}</p>`:''}
+        ${s.effect_text && !/^none\.?$/i.test(s.effect_text) && (s.attack || s.effects?.some(e=>e.kind==='barrier')) ? `<p>${s.effects.some(e=>e.flat) && !s.dynamic?'At P1 · ':''}${escape(s.effect_text)}</p>` : ''}
         ${trail(s)}
         ${s.was?`<div class="lineage">${escape(s.was)}　→　${escape(s.name)}</div>`:''}
         ${full?`<hr>${s.attack?`<details class="math"><summary>Base power per hit · breakdown</summary><p>${escape(rawPowerText(s,state.effective,state.values))}</p>

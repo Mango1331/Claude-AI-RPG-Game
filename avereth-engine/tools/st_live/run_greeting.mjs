@@ -173,7 +173,7 @@ try {
             cls: fold.state.entities.pc?.sheet?.class || null, location: fold.state.scene?.location || null, problemAfterTurn: startRecordProblem(turn.chat, content),
             foldErrors: fold.errors.length, problems: validateState(fold.state, content).length };
         // the skill choice completes the creation (the current starter pools of the three classes)
-        const skills = { warrior: 'Heavy Slash + Guard', mage: 'Flame Lance + Arcane Wave', rogue: 'Razor Cut + Evasive Step' }[r.firstTurn.cls] || 'Heavy Slash + Guard';
+        const skills = { warrior: 'Heavy Slash + Guard', mage: 'Flame Lance + Arcane Wave', rogue: 'Guarded Cut + Evasive Step' }[r.firstTurn.cls] || 'Heavy Slash + Guard';
         const second = await driver.send(skills);
         const done = await look();
         const toasts2 = (await driver.toasts()).slice(toastsBefore).map((t) => `${t.kind}: ${t.text.slice(0, 80)}`);

@@ -164,7 +164,10 @@ export function techniqueShape(skill) {
     if (!skill) return null;
     const a = skill.attack;
     const kinds = (skill.effects || []).map((e) => e.kind).filter((k) => !['extra_band', 'area', 'post_attack_temp_def'].includes(k)).sort();
-    return JSON.stringify([skill.rank || 'F', a ? `${skill.range?.band === 'LONG' ? 'MEDIUM' : skill.range?.band}|${a.damage_type}` : 'self', featureList(skill).sort(), kinds, [...(skill.tags || [])].sort(), [...(skill.aspects || [])].sort()]);
+    // Two different catalogue roots can share a coarse shape (e.g. Quick and Heavy Slash).
+    // An E successor preserves its root's costs, scaling and conditions. Generic forms still deduplicate by shape.
+    const root = skill.rank === 'E' ? skill.base_skill ?? null : null;
+    return JSON.stringify([skill.rank || 'F', root, a ? `${skill.range?.band === 'LONG' ? 'MEDIUM' : skill.range?.band}|${a.damage_type}` : 'self', featureList(skill).sort(), kinds, [...(skill.tags || [])].sort(), [...(skill.aspects || [])].sort()]);
 }
 
 const DEFENSES = ['temp_def', 'temp_mdef', 'barrier', 'incoming_damage_reduction', 'damage_reduction_next'];

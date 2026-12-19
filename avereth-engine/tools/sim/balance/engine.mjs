@@ -19,7 +19,7 @@ export async function engine(root) {
 const builds={
  warrior:{skills:['warrior.heavy_slash','warrior.guard'],offensive:{STR:3,VIT:1,AGI:1},balanced:{STR:2,VIT:2,AGI:1},defensive:{STR:1,VIT:3,WIL:1}},
  mage:{skills:['mage.arcane_bolt','mage.arcane_ward'],offensive:{INT:3,WIL:1,VIT:1},balanced:{INT:2,WIL:1,VIT:2},defensive:{INT:1,WIL:2,VIT:2}},
- rogue:{skills:['rogue.razor_cut','rogue.piercing_thrust'],offensive:{AGI:3,PER:1,VIT:1},balanced:{AGI:2,PER:1,VIT:2},defensive:{AGI:1,VIT:3,WIL:1}}
+ rogue:{skills:['rogue.guarded_cut','rogue.piercing_thrust'],offensive:{AGI:3,PER:1,VIT:1},balanced:{AGI:2,PER:1,VIT:2},defensive:{AGI:1,VIT:3,WIL:1}}
 };
 function profile(base,q='fine',rank='F'){
  const p=itemProfile(c,{name:`${q} ${rank}-Rank ${base}`,balance:true});assert(p?.kind==='gear');return p;

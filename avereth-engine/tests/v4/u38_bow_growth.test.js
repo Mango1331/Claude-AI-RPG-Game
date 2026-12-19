@@ -29,6 +29,7 @@ function rogue(pick, seed = 5) {
     const g = new Game(c, { seed });
     g.turn('Rogue');
     g.turn(pick);
+    assert.equal(g.state.mode, 'story', pick);
     return g.state;
 }
 function foe(s, id, level = 1, band = 'MEDIUM', anchor = 'boar') {
@@ -130,7 +131,7 @@ test('U38-07: three hard fights of plain Bow Shots at full reach break through t
 });
 
 test('U38-07: the composer makes shots: an arrow per strike, physical, a bow in hand; a primer and a teacher who shoots', () => {
-    const s = rogue('Dagger: Razor Cut + Evasive Step');
+    const s = rogue('Dagger: Guarded Cut + Evasive Step');
     const d = composeSkill(s, c, { fn: 'shot', tags: ['Precision'], origin: { kind: 'teacher' } });
     assert.deepEqual(d.errors, []);
     assert.deepEqual([d.def.range.band, d.def.ammo, d.def.attack.damage_type, d.def.cost.resource], ['MEDIUM', { qty: 1 }, 'physical', 'sta']);
@@ -170,7 +171,7 @@ test('U38-07/08: a Dagger rogue who takes up a bow (U38) shoots, grows by his sh
 });
 
 test('U38 CS-01: a bound technique stays bound when it develops (rank, evolution, breakthrough); the validator keeps it', () => {
-    const s = rogue('Dagger');
+    const s = rogue('Dagger: Evasive Step + Fan of Blades');
     const fan = K('rogue.fan_of_blades');
     assert.deepEqual(fan.weapon_families, ['precision', 'melee']);
     const steps = ['rank', ...['crowd', 'closing', 'cover', 'reach', 'riposte'].filter((st) => developSkill(s, c, fan, st).def)];
@@ -221,6 +222,11 @@ test('Every real starting technique and retained bow lesson reaches an accepted 
         assert.equal(next.offhand,base.offhand);
         assert.equal(next.ammo?.qty,base.ammo?.qty);
         assert.equal(next.attack?.uses,base.attack?.uses);
+        assert.equal(next.range?.area,base.range?.area);
+        for (const e of base.effects) {
+            if (e.kind === 'next_attack_buff') assert.ok(next.effect_text.includes('+' + e.power_pct + '%'));
+            if (e.kind === 'reposition') assert.match(next.effect_text, /Move one band/);
+        }
         for (const e of base.effects) if (e.pct || e.flat)
             assert.deepEqual(next.effects.find(x=>x.kind===e.kind),e);
     }
@@ -253,4 +259,24 @@ test('Inherited bindings, ammo and critical profile cannot be removed or widened
     }
     const evade=developSkill(s,c,K('rogue.evasive_step'),'rank').def;
     assert.ok(skillDefErrors({...evade,base_skill:undefined},c,s).some(line=>line.includes('1-25')));
+});
+
+test('Different catalogue techniques can reach E side by side even with matching tags and effect kinds', () => {
+    for (const ids of [['warrior.heavy_slash', 'warrior.quick_slash'], ['mage.arcane_ward', 'mage.focused_ward'], ['rogue.feint', 'ranger.focus_aim']]) {
+        const s = rogue('Evasive Step + Fan of Blades'), sh = s.entities.pc.sheet;
+        sh.level = 15;
+        for (const id of ids) sh.skills[id] = { prof: 5, pp: 0 };
+        const marks = Object.fromEntries(ids.map(id => [id, { prof: 5, patterns: [] }]));
+        for (const fight of ['one', 'two']) applyEvent(s, { t: 'growth.noted', d: { fight, marks } });
+        for (const e of skillEvidence(s, c)) applyEvent(s, e);
+        const drafts = skillDrafts(s, c);
+        assert.deepEqual(drafts.map(d => d.replaces).sort(), [...ids].sort());
+        for (const e of offerSkills(s, c, drafts).events) applyEvent(s, e);
+        for (const id of ids) {
+            const offer = s.decisions.find(d => d.replaces === id);
+            for (const e of acceptSkill(s, c, offer.id).events) applyEvent(s, e);
+            assert.equal(skillOf(c, offer.skill.id, s).rank, 'E');
+        }
+        assert.deepEqual(skillDrafts(s, c), []);
+    }
 });

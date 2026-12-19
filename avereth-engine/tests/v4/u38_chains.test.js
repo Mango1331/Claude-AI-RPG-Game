@@ -17,11 +17,13 @@ import { validateActionSelection, availableActions } from '../../src/action_inpu
 import { quiverView } from '../../src/v4/ammo.js';
 import { atelierModel } from '../../src/ui/stage/atelier/model.js';
 import { rewardModel } from '../../src/ui/stage/rewards-model.js';
-import { weaponNeed } from '../../src/derived.js';
+import { skillDrafts, offerSkills, acceptSkill } from '../../src/v4/skill_growth.js';
+import { fitting } from '../../src/ui/stage/counter-fit.js';
+import { deriveCharacter, weaponNeed } from '../../src/derived.js';
 
 import { finalizeGrowth, sourceNow, learningActivity } from '../../src/v4/growth.js';
 import { skillOf } from '../../src/content.js';
-import { itemProfile } from '../../src/v4/items.js';
+import { itemProfile, gearOfferProfile } from '../../src/v4/items.js';
 
 const c = await loadProductContent();
 const SHOP = 'npc.counter';
@@ -34,9 +36,9 @@ function start(pick, seed = 5) {
 }
 const take = (w, r) => { assert.ok(r.state, JSON.stringify(r.command)); w.log.push(...r.events); w.s = r.state; return r; };
 const put = (w, ...events) => { for (const e of events) { applyEvent(w.s, e); w.log.push(e); } };
-function foe(w, id, { band = 'SHORT', aware = true, level = 1 } = {}) {
-    const profile = scaleCreature(c.anchors.get('boar'), level, 'normal', c);
-    put(w, { t: 'entity.created', d: { entity: { id, kind: 'creature', name: null, descriptors: ['boar'], anchor: 'boar', species: 'boar', status: 'alive', location: w.s.scene.location, profile } } },
+function foe(w, id, { band = 'SHORT', aware = true, level = 1, species = 'boar' } = {}) {
+    const profile = scaleCreature(c.anchors.get(species), level, 'normal', c);
+    put(w, { t: 'entity.created', d: { entity: { id, kind: 'creature', name: null, descriptors: [species], anchor: species, species, status: 'alive', location: w.s.scene.location, profile } } },
         { t: 'scene.entered', d: { id, band, cover: 'none' } }, { t: 'scene.awareness', d: { id, level: aware ? 'aware' : 'unaware' } });
 }
 function shop(w, role) {
@@ -338,5 +340,62 @@ test('Each real kit can use its technique. Wrong hands reject combat, world use 
         const r=executeLearned(w,id);
         if(k.strikes>1) assert.equal(r.strikes.length,2);
         if(k.effects.some(e=>e.kind==='reposition')) assert.ok(r.reposition);
+    }
+});
+
+test('A common market shield and a removed shield switch both techniques in the previews only', () => {
+    const g = new Game(c);
+    g.turn('Warrior');
+    g.turn('Bell Ward: Bell Catch + Heavy Slash');
+    const s = g.state, sh = s.entities.pc.sheet;
+    sh.skills['warrior.wake_cut'] = { prof: 1, pp: 0 };
+    const studio = atelierModel({ state: s, content: c, chat: [], profile: 'shield' });
+    const empty = studio.project({ offhand: null });
+    assert.match(empty.requirements['warrior.bell_catch'], /shield/);
+    assert.equal(empty.requirements['warrior.wake_cut'], null);
+    assert.equal(sh.equipment.offhand, 'starter_shield');
+    const profile = gearOfferProfile(c, { base: 'shield', quality: 'common', rank: 'F' });
+    const bare = nativeAction(s, c, '#unequip offhand', g.log.length).state;
+    const fit = fitting(bare, c, { profile, what: 'Common shield' });
+    assert.ok(fit.notes.includes('Bell Catch · available'));
+    assert.ok(fit.notes.includes('Wake Cut · needs a free offhand'));
+    assert.equal(bare.entities.pc.sheet.equipment.offhand ?? null, null);
+});
+
+test('All six mastered techniques earn their rank offer from play, including actions without attack patterns', () => {
+    for (const cls of ['warrior', 'mage', 'rogue']) for (const style of c.start.rulesets[2].starter_styles[cls]) {
+        const g = new Game(c, { seed: 5 });
+        g.turn(cls);
+        g.turn(style.name + ': ' + style.pool.slice(0, 2).map(id => c.skills.get(id).name).join(' + '));
+        const w = { s: g.state, log: g.log };
+        const id = style.pool[0], k = c.skills.get(id), sh = w.s.entities.pc.sheet;
+        // Set up a fresh P5 character at the rank gate. The fights themselves supply all evidence.
+        sh.level = 15;
+        sh.skills[id].prof = 5;
+        for (const attr of Object.keys(sh.stats)) sh.stats[attr] += 5;
+        for (const target of ['mon.one', 'mon.two']) {
+            const sheet = w.s.entities.pc.sheet;
+            const v = deriveCharacter(sheet, c);
+            Object.assign(sheet, { hp: v.maxHp, mp: v.maxMp, sta: v.maxSta });
+            foe(w, target, { band: 'ENGAGED', level: 13, species: 'rat' });
+            take(w, playerTurn(w.s, c, 'Engage', { intent: { kind: 'engage', targets: [target] }, c: true }));
+            for (let i = 0; i < 10 && w.s.encounter; i++) {
+                const intent = i === 0 && !k.attack ? { kind: 'skill', skill: id }
+                    : { kind: 'attack', target, skill: i === 0 || k.ammo ? id : c.classes.get(cls).basic_attack };
+                const t = take(w, playerTurn(w.s, c, 'Fight', { intent, c: true }));
+                assert.equal(t.outcome.illegal, null, id);
+            }
+            assert.equal(w.s.encounter, null);
+            assert.equal(w.s.entities[target].status, 'dead');
+        }
+        assert.equal(new Set(w.s.growth.marks[id].map(m => m.fight)).size, 2, id);
+        put(w, ...offerSkills(w.s, c, skillDrafts(w.s, c)).events);
+        const offer = w.s.decisions.find(x => x.replaces === id);
+        assert.equal(offer?.skill.rank, 'E', id);
+        put(w, ...acceptSkill(w.s, c, offer.id).events);
+        assert.equal(w.s.entities.pc.sheet.skills[offer.skill.id].prof, 5);
+        assert.equal(skillOf(c, offer.skill.id, w.s).base_skill, id);
+        const manual = { name: 'Manual', profile: itemProfile(c, { name: 'Manual', teaches: { source: 'manual', skill: id } }) };
+        assert.match(sourceNow(w.s, c, manual).refuse, /already/, id);
     }
 });

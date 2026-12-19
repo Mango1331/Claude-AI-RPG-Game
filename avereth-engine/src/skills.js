@@ -243,7 +243,7 @@ function runtimeSkill(def, content) {
         id: def.id, name: def.name, class: null, basic: false, dynamic: true, category: def.category, rank: def.rank, complexity: def.complexity, tags: [...def.tags], aspects: [...(def.aspects || [])],
         type_text: a ? `${physical ? 'Physical' : 'Magical'} / ${def.range.band === 'ENGAGED' ? 'Melee' : def.ammo ? 'Ranged / Projectile' : 'Ranged'}` : def.category,
         cost: { resource: def.cost.resource, amount: def.cost.amount }, ammo: def.ammo ? { item: 'standard_arrow', qty: def.ammo.qty, condition: 'bow' } : null,
-        range: a ? { band: def.range.band, extra_band: !!def.range.extra_band, area: null } : null,
+        range: a ? { band: def.range.band, extra_band: !!def.range.extra_band, area: def.effects.find(e => e.kind === 'area')?.shape ?? null } : null,
         attack: a ? { base: a.base, scaling: a.scaling.map((t) => ({ stat: t.stat, coef: t.coef, text: coefText(t.coef) })), uses: content.skills.get(def.base_skill)?.attack?.uses ?? (physical ? 'ATK' : 'MATK'), share: a.share ?? 1, damage_type: a.damage_type, ...(a.ignores_partial_cover ? { ignores_partial_cover: true } : {}) } : null,
         strikes: a?.strikes ?? 1, effects: def.effects.map((x) => ({ ...x })), effect_text: def.description,
         target: def.target, activation: def.activation, origin: { ...def.origin }, ...(def.flavor ? { flavor: def.flavor } : {}),
@@ -251,9 +251,16 @@ function runtimeSkill(def, content) {
         ...(def.base_skill ? {base_skill:def.base_skill} : {}),
         ...(def.weapon_families ? { weapon_families: [...def.weapon_families] } : {}),
     };
+    // An evolution description identifies the predecessor. Also retain the parts of its action
+    // that are not captured by raw power or the proficiency-scaled DEF / barrier breakdown.
+    for (const e of skill.effects) {
+        if (e.kind === 'reposition') skill.effect_text += ' Move one band.';
+        if (e.kind === 'next_attack_buff') skill.effect_text += ` Next ${e.scope === 'ranged' ? 'ranged ' : ''}attack +${e.power_pct}% Modified Power through the end of your next turn.`;
+        if (e.kind === 'incoming_damage_reduction') skill.effect_text += ` Reduce incoming damage by ${e.pct}% until your next turn.`;
+    }
     const lines = [`${skill.name} [${skill.category}] (dynamic, ${def.origin.kind})`, `Rank: ${skill.rank}`, `Complexity: ${skill.complexity}`, `Tags: ${skill.tags.join(', ')}`, ...(skill.aspects.length ? [`Aspects: ${skill.aspects.join(', ')}`] : [])];
     if (a) lines.push(`Base Power: ${a.base}`, `Scaling: ${skill.attack.scaling.map((t) => `${t.stat} × ${t.text}`).join(' + ')}`, `Uses: ${skill.attack.share === 1 ? '' : `${skill.attack.share * 100}% of `}${skill.attack.uses}`, `Range: ${def.range.band}${def.range.extra_band ? ' after movement' : ''}`);
-    lines.push(`Cost: ${skill.cost.amount} ${skill.cost.resource.toUpperCase()}`, ...(def.ammo ? [`Ammo: ${def.ammo.qty} arrow${def.ammo.qty > 1 ? 's' : ''} from a bow`] : []), ...(def.weapon_families ? [`Weapon: ${familyWords(def.weapon_families)}`] : []), ...(def.offhand ? [`Offhand: ${def.offhand}`] : []), `Effect: ${def.description}`);
+    lines.push(`Cost: ${skill.cost.amount} ${skill.cost.resource.toUpperCase()}`, ...(def.ammo ? [`Ammo: ${def.ammo.qty} arrow${def.ammo.qty > 1 ? 's' : ''} from a bow`] : []), ...(def.weapon_families ? [`Weapon: ${familyWords(def.weapon_families)}`] : []), ...(def.offhand ? [`Offhand: ${def.offhand}`] : []), `Effect: ${skill.effect_text}`);
     if (def.flavor) lines.push(`Description (appearance only, no mechanical effect): ${def.flavor}`);
     skill.source_text = lines.join('\n');
     return skill;

@@ -14,7 +14,7 @@ import { className } from './v4/class_growth.js';
 // message text. It shows only what the player may know: no NPC attitudes, agendas, secrets or hidden numbers.
 import { promotionPp } from './skills.js';
 import { effectsNow } from './proficiency_display.js';
-import { weaponNeed, deriveCharacter, rawPowerText, weaponAttackOf } from './derived.js';
+import { weaponNeed, skillRequirements, deriveCharacter, rawPowerText, weaponAttackOf } from './derived.js';
 import { rulesetOf, skillOf } from './content.js';
 import { effectiveStats, passiveTotals, skillCostAmount, statsText, passivesOf, passiveSlots, QUALITY_TEXT } from './passives.js';
 import { passiveOffers } from './v4/passive_growth.js';
@@ -130,9 +130,14 @@ export function characterRows(state, content, {showFreePoints=false} = {}) {
         const effects = effectsNow(content, sk, stats, known.prof, rulesetOf(state));
         const bits = [`${sk.name} P${known.prof} (${pp})`, `Rank ${sk.rank || '—'}`,
             cost ? `${cost.amount} ${cost.resource.toUpperCase()}` : 'free'];
+        if (skillRequirements(sk)) bits.push('Requires ' + skillRequirements(sk));
         if (sk.ammo) bits.push(`${sk.ammo.qty} ${content.items.get(sk.ammo.item)?.name || sk.ammo.item} with bow`);
         if (sk.range) bits.push([sk.range.band, sk.range.area].filter(Boolean).join(' '));
         if (sk.attack) bits.push(`Raw Power ${rawPowerText(sk, stats, dv)}`);
+        if (effects.length) {
+            const extra = effectShort({ effects: sk.effects.filter(e => ['reposition', 'next_attack_buff', 'incoming_damage_reduction', 'damage_reduction_next'].includes(e.kind)) });
+            if (extra) effects.push(extra);
+        }
         const effect = effects.join(', ') || effectShort(sk) || sk.effect_text;
         if (effect && !/^none[.]?$/i.test(effect)) bits.push(effect);
         return bits.join(' · ');
@@ -286,7 +291,7 @@ function effectShort(skill) {
             case 'barrier': return `barrier${until(e)}`;
             case 'incoming_damage_reduction': case 'damage_reduction_next': return `−${e.pct}% damage taken${until(e)}`;
             case 'reposition': return `move ${e.bands || 1} band`;
-            case 'next_attack_buff': return `next attack +${e.power_pct}%`;
+            case 'next_attack_buff': return `next ${e.scope === 'ranged' ? 'ranged ' : ''}attack +${e.power_pct}%`;
             // Patch 9B-2
             case 'heal': return 'restores HP';
             case 'restore': return `restores ${e.resource.toUpperCase()}`;

@@ -14,6 +14,7 @@ import { applyEvent, emptyState } from './state.js';
 import { startCampaign, turnContext } from './engine.js';
 import { endHistoryMark } from './v4/turn_end.js';
 import { AFTER_TRAVEL_TYPES } from './v4/commands.js';
+import { placeName } from './v4/domain.js';
 import { hash32, clone, hasTrackerBlocks, stripTrackerBlocks, ENGINE_VERSION } from './util.js';
 
 import { combatChronicle } from './v4/combat_truth.js';
@@ -298,6 +299,8 @@ export function lastToldIndex(chat, u) {
 }
 
 /** The turn end (§4.9) of the last story reply at or before reply index p, past System answers; null without one. */
+/** A local walk (local_travel.js) between reply p and input u. */
+const walkedSince = (chat, p, u) => chat.slice(Math.max(p, -1) + 1, u).some((m) => m?.is_user && activeMessage(m) && rec(m)?.travel_local);
 function lastStoryEnd(chat, p) {
     let q = p;
     while (q >= 0 && rec(chat[q])?.system_answer) q = lastReplyIndex(chat, q);
@@ -357,6 +360,12 @@ export function bookedSince(chat, p, u, state) {
         if (!events.length || events.some((e) => String(e.t).startsWith('creation.')) || (rec(m)?.command && events.some((e) => e.t === 'decision.closed' && e.d?.expect))) continue;
         // Handel Stufe 1.7: a local trade with its receipt has its own block (tradeSinceBlock, from the last told reply)
         if (rec(m)?.trade_local) continue;
+        // local travel (local_travel.js, only with travelNarration 'visited'): the walk has no reply that told it
+        if (rec(m)?.travel_local) {
+            const t = rec(m).travel_local;
+            lines.push(`He walked to ${placeName(state, t.to)} (${t.minutes} min on the way) and is there now.`);
+            continue;
+        }
         if (rec(m)?.command && events.some(e => e.t === 'scene.position')) continue;
         for (const e of events) {
             if (e.t === 'entity.updated' && e.d.set?.custody === 'pc')
@@ -418,7 +427,8 @@ export function turnBlock(chat, u, content, settings = {}) {
         corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}${hudSelectionLine(r.action_input)}`] : []), ...notExecuted, ...outfitChange(chat,u,p,state,content), ...paidCards, ...booked, ...restCut, ...(prev && !prev.system_answer ? pCorrections(prev) : [])],
         // Fachplan Reise/Ort/Szene §4.9 (E1, AK3): the turn end of the last story reply, for WHERE and its bridge
         // (src/v4/turn_end.js); a System answer asked in between (about that very line) does not take it away
-        lastEnd: lastStoryEnd(chat, p),
+        // (a local walk since then moved him on: that reply's end no longer says where he is, nor what he missed)
+        lastEnd: walkedSince(chat, p, u) ? null : lastStoryEnd(chat, p),
         lastReply: p >= 0 ? chat[p].mes : '',
         chronicle: (state.encounter || state.last?.outcome?.kind === 'combat') ? combatChronicle(chat.slice(0, u + 1), messageEvents) : null,
         combatSince,

@@ -17,6 +17,7 @@ import { createJournal } from './journal.js';
 import { paletteEntries, installPalette } from './palette.js';
 import { installDraftActions } from '../src/ui_actions.js';
 import { createNowBar } from './now_bar.js';
+import { catalog, matchAction } from '../src/ui/model/action_catalog.js';
 
 const $ = (id) => document.getElementById(id);
 const PREFS_KEY = 'avereth.client.v1';
@@ -112,6 +113,29 @@ function hint(text) {
     el.hidden = !text;
 }
 
+// Free text while offline (no planner): the action catalog is the only reader. Registration and accepting a contract are
+// commitments, so they are offered, never played from a guess.
+const COMMITS = /^guild:(register|accept)/;
+let offered = null;
+function offlineText(text, actionInput) {
+    const no = 'Offline: free text needs a language model. Pick an action (1-7, a panel or Ctrl+K), or type a command such as "go to the guild hall" or "rest".';
+    if (actionInput || !game) return no;
+    const m = matchAction(text, catalog(game.host.state(), game.session.content, { offline: true }));
+    if (!m) { offered = null; return no; }
+    const again = offered && offered.text === text && offered.id === m.entry.id;
+    if (!again && (!m.imperative || COMMITS.test(m.entry.id))) {
+        offered = { text, id: m.entry.id };
+        return `Offline: did you mean "${m.entry.label}"? Press Enter again to do it.`;
+    }
+    offered = null;
+    const field = $('send_textarea');
+    field.value = '';
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    if (!game.now.trigger(m.entry)) return no;
+    hint(`Offline: "${text}" → ${m.entry.label}`);
+    return { handled: true };
+}
+
 function createGame() {
     const gateway = gatewayFor(boot.status);
     // stageActive: the client shows every local fight round itself (the round card, round_card.js), so routine GUI rounds
@@ -122,9 +146,9 @@ function createGame() {
     const host = hostComposer({
         session, content: session.content, mount: $('avc-side'), offline: () => !!gateway.offline,
         submit: (text, actionInput) => play(text, actionInput ? { actionInput } : {}),
-        // offline, free text alone cannot be understood: say so at the input and send nothing (no story row)
-        refuse: (text, actionInput) => (gateway.offline && session.needsPlanner(text, actionInput)
-            ? 'Offline: free text needs a language model. Pick an action (panel or Ctrl+K) or use a # command such as #rest 60.' : null),
+        // offline, free text has no planner: a command that names an action plays it ("go back to the guild hall"), a
+        // sentence that only resembles one is offered (Enter again plays it), anything else is refused at the input
+        refuse: (text, actionInput) => (gateway.offline && session.needsPlanner(text, actionInput) ? offlineText(text, actionInput) : null),
         hint,
     });
     // the hub's status bar is the HUD: moved into the top bar (one place for it, not two)

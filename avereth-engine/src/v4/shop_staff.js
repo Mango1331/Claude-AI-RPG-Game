@@ -1,12 +1,12 @@
 // A confirmed visit can staff a public counter. The directory, journey
 // preview and intermediate steps never materialise people or stock.
 import {hash32} from '../util.js';
-import {setFactEvents} from '../knowledge.js';
+import {setFactEvents, truth} from '../knowledge.js';
 import {tradeOf} from './counter.js';
 import {fixedAddress} from './geography.js';
 import {shopJobs, tradeOpenNow} from './settlement.js';
 import {hallOf} from './domain.js';
-import {deskStaff} from './guild.js';
+import {deskStaff, DESK_ROLE} from './guild.js';
 
 export function staffCounter(s, content, emit) {
     const at = s.scene.at;
@@ -47,13 +47,22 @@ export function staffCounter(s, content, emit) {
 export function deskClerk(s, content, emit) {
     if (content.rules?.guild?.staff_desk !== true) return;
     const at = s.scene.at;
-    if (!hallOf(s, at) || s.mode!=='story' || s.encounter || s.scene.threats?.length || s.pending_combat?.length || s.scene.passage) return;
+    // the hall itself: its rooms and yards keep no desk of their own (one desk person per hall)
+    if (hallOf(s, at) !== at || s.mode!=='story' || s.encounter || s.scene.threats?.length || s.pending_combat?.length || s.scene.passage) return;
     if (deskStaff(s).length) return;
-    const id = 'npc.desk_'+hash32(at);
-    const known = s.entities[id];
-    if (known) {
-        if (known.source?.why!=='desk' || known.status!=='alive' || known.at!==at || known.away || s.party?.members?.[id] || s.scene.present.includes(id)) return;
-    } else {
+    const id0 = 'npc.desk_'+hash32(at);
+    const free = (e) => e?.kind==='npc' && e.status==='alive' && !e.away && !s.party?.members?.[e.id] && !s.scene.present.includes(e.id);
+    // the desk staff the story gave this hall comes back first (a clerk met here, at home here or last seen here)
+    const told = Object.values(s.entities).filter((e) => e.id!==id0 && free(e) && (e.at===at || e.home===at)
+        && DESK_ROLE.test([truth(s, e.id, 'occupation')[0]?.o, e.traits, ...(e.descriptors || [])].filter(Boolean).join(' ')))
+        .sort((a, b) => (b.at===at) - (a.at===at) || !!b.name - !!a.name || (a.id < b.id ? -1 : 1))[0];
+    const known = s.entities[id0];
+    let id = told?.id;
+    if (!id && known) {
+        if (known.source?.why!=='desk' || known.at!==at || !free(known)) return;
+        id = id0;
+    } else if (!id) {
+        id = id0;
         const source={kind:'engine',why:'desk'};
         const entity={id, kind:'npc', name:null, descriptors:['guild clerk'], traits:'',
             status:'alive', at, home:at, location:s.scene.location, template:'commoner', card:{},

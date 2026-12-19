@@ -8,7 +8,7 @@ import { loadProductContent } from '../helpers.js';
 import { narratorAssets } from './session_helpers.js';
 import { createSession, stateFingerprint, START_TOWNS } from '../../src/session/session.js';
 import { offlineGateway } from '../../src/session/offline.js';
-import { catalog, inputFor, rank, matchText } from '../../src/ui/model/action_catalog.js';
+import { catalog, inputFor, rank, matchText, matchAction } from '../../src/ui/model/action_catalog.js';
 import { rec, foldChat } from '../../src/host.js';
 import { validateState } from '../../src/validate.js';
 import { contracts } from '../../src/v4/domain.js';
@@ -89,6 +89,14 @@ test('the catalog never lists an enabled action the engine refuses, and names a 
     assert.ok(es.filter((e) => e.needsModel).every((e) => e.disabled), 'offline, free-text-only actions are disabled');
     const top = rank(es);
     assert.ok(top.length <= 7 && top.every((e, i) => i === 0 || !!top[i - 1].disabled <= !!e.disabled), 'enabled entries first');
-    assert.equal(matchText('go back to the guild hall', es)?.play?.selection?.kind ?? 'go', 'go');
+    // typed text offline: a command naming an action plays it; a sentence that only shares a word with one does not
+    const go = es.find((e) => !e.disabled && e.play?.selection?.kind === 'go');
+    const walk = matchAction(`go back ${go.label.replace(/^(go|walk|head|travel)\s+/i, '')}`, es);
+    assert.equal(walk?.entry?.play?.selection?.kind, 'go', `a walk for "${go.label}"`);
+    assert.equal(walk.imperative, true);
     assert.equal(matchText('rest a while', es)?.id, 'rest:60');
+    assert.equal(matchAction('rest a while', es).imperative, true);
+    const chat = matchAction('I ask the guard about the road.', es);
+    assert.ok(!chat?.imperative, 'a sentence is never played as a command');
+    assert.equal(matchAction('sing a song', es), null);
 });

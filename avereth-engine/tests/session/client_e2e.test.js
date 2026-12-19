@@ -1,5 +1,5 @@
 // The standalone client in a real browser, offline (no key: the server is started without any provider variable):
-// a new campaign, creation, then the core loop with the Now bar's digit keys only, and the readability floor of what it
+// a new campaign, creation, a typed command, then the core loop with the Now bar's digit keys only, and the readability floor of what it
 // shows (text >= 14 px, controls >= 44 px high).
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -62,7 +62,10 @@ test('offline client: create a hero and play the guild loop with the Now bar key
             return true;
         };
         const has = (re) => p.evaluate((src) => globalThis.avereth.game.now.entries().some((e) => !e.disabled && new RegExp(src, 'i').test(`${e.id} ${e.label}`)), re.source);
-        assert.ok(await press(/^go:.*guild/), 'walk to the guild hall');
+        // offline typed command: the action catalog reads it and plays the walk (no model, no refusal)
+        await say('go to the guild hall');
+        assert.match(await p.evaluate(() => globalThis.avereth.game.session.state().scene.at), /guild/, 'the typed command walked there');
+        assert.match(await p.textContent('#avc-input-hint'), /→/, 'the input says what the text was read as');
         assert.ok(await press(/guild:register/), 'register');
         if (!await has(/guild:accept/)) await press(/guild:board/);
         assert.ok(await press(/guild:accept.*hunt/), 'accept a hunt');

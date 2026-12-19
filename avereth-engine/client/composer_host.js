@@ -32,7 +32,8 @@ function emitter() {
  * @param {HTMLElement} o.mount where the composer's box goes (it is created inside #send_form first, then moved)
  * @param {() => boolean} o.offline whether free text can be understood (no planner offline)
  * @param {(text: string, actionInput: object|null) => void} o.submit the client's send (session.submit + UI)
- * @param {(text: string, actionInput: object|null) => string|null} [o.refuse] why this send cannot be played (nothing is sent)
+ * @param {(text: string, actionInput: object|null) => string|{handled: true}|null} [o.refuse] why this send cannot be played
+ *   (nothing is sent), or {handled: true} when the host played it another way (offline: a matched catalog action)
  * @param {(text: string) => void} [o.hint] shows a refusal at the input
  */
 export function hostComposer({ session, content, mount, offline, submit, refuse = () => null, hint = () => {} }) {
@@ -87,6 +88,7 @@ export function hostComposer({ session, content, mount, offline, submit, refuse 
         const reserved = composer.take();
         const said = field().value.trim() || text; // the composer may have written the natural sentence of a choice
         const no = refuse(reserved?.input?.text || said, reserved?.input || null);
+        if (no?.handled) { eventSource.emit(EVENTS.GENERATION_ENDED); return true; } // the host played it another way
         if (no) { eventSource.emit(EVENTS.GENERATION_ENDED); hint(no); return false; }
         field().value = '';
         field().dispatchEvent(new Event('input', { bubbles: true }));

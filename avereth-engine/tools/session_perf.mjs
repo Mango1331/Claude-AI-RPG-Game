@@ -91,7 +91,9 @@ async function route({ settings, stage, offline = false }) {
         await s.submit(x.text, x.actionInput ? { actionInput: x.actionInput } : {});
         await s.idle();
         const t = s.telemetry.at(-1);
-        turns.push({ id: e.id, action: t.action, engine_ms: round(performance.now() - t0), calls: { ...t.calls_by_role } });
+        const player = [...s.chat].reverse().find((m) => m.is_user);
+        const why = rec(player)?.travel_told;
+        turns.push({ id: e.id, action: t.action, engine_ms: round(performance.now() - t0), calls: { ...t.calls_by_role }, ...(why ? { travel_told: why } : {}) });
         const c0 = performance.now(); const snap = structuredClone(s.snapshot()); const json = JSON.stringify(snap); saves.push({ bytes: json.length, ms: performance.now() - c0 });
         return e;
     }

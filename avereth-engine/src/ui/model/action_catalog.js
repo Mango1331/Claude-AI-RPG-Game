@@ -144,15 +144,26 @@ const SYN = [['go', 'walk', 'head', 'travel', 'return', 'back', 'visit', 'to'], 
 const norm = (w) => { const x = w.toLowerCase().replace(/[^a-z0-9]/g, ''); const g = SYN.find((l) => l.includes(x)); return g ? g[0] : x; };
 const words = (t) => String(t || '').split(/\s+/).map(norm).filter((w) => w.length > 1 && !['the', 'a', 'an', 'at', 'for', 'of', 'i', 'my'].includes(w));
 export function matchText(text, entries) {
-    const q = new Set(words(text));
+    return matchAction(text, entries)?.entry || null;
+}
+const VERBS = new Set(SYN.map((l) => l[0]));
+/**
+ * Typed text -> {entry, score, imperative}, or null. `imperative`: the text starts with an action verb that the entry's
+ * own words carry ("go back to the guild hall", "rest a while", "attack the mouse"): a command, not a sentence that
+ * merely shares a word with an action ("I ask the guard about the road").
+ */
+export function matchAction(text, entries) {
+    const said = words(text);
+    const q = new Set(said);
     if (!q.size) return null;
-    let best = null, bestScore = 0;
+    let best = null, bestScore = 0, bestWords = null;
     for (const e of entries) {
         if (e.disabled || !e.play) continue;
         const w = new Set(words(`${e.label} ${e.detail || ''}`));
         let score = 0;
         for (const x of q) if (w.has(x)) score += x.length > 3 ? 2 : 1;
-        if (score > bestScore) { best = e; bestScore = score; }
+        if (score > bestScore) { best = e; bestScore = score; bestWords = w; }
     }
-    return bestScore >= 2 ? best : null;
+    if (bestScore < 2) return null;
+    return { entry: best, score: bestScore, imperative: VERBS.has(said[0]) && bestWords.has(said[0]) };
 }

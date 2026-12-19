@@ -123,3 +123,58 @@ test('the guards: a PULSE window, a second step, a fight, a party or own words l
     const r = { events: [], command: null };
     assert.equal(localTravel({ before, r, outcome: base(), settings: { travelNarration: 'visited' }, content: t.content, plain: false }), false, 'own words');
 });
+
+test('the desk: the clerk the story gave the hall comes back after a local return; no second, nameless one', async () => {
+    const t = await createdHero({ settings: { travelNarration: 'visited' } });
+    let first = true;
+    t.script.extract = () => {
+        if (!first) return '{"type":"nothing"}';
+        first = false;
+        return '{"type":"person","name":"Mira","role":"guild clerk","here":true}';
+    };
+    for (const re of [/guild/i, /^Glassmere$/, /guild/i]) {
+        const p = pick(t.session, t.content, re);
+        await t.session.submit(p.label, { actionInput: p.input });
+        await t.session.idle();
+    }
+    const s = t.session.state();
+    const mira = Object.values(s.entities).find((e) => e.name === 'Mira');
+    assert.ok(mira, 'the story booked its clerk');
+    assert.equal(t.session.telemetry.at(-1).action, 'receipt', 'the return was local');
+    assert.ok(s.scene.present.includes(mira.id), 'Mira keeps the desk again');
+    assert.deepEqual(Object.keys(s.entities).filter((id) => id.startsWith('npc.desk_')), [], 'no engine clerk beside her');
+});
+
+test('the desk: one engine clerk per hall, never one in a room of the hall', async () => {
+    const { deskClerk } = await import('../../src/v4/shop_staff.js');
+    const t = await createdHero({ settings: { travelNarration: 'visited' } });
+    const p = pick(t.session, t.content, /guild/i);
+    await t.session.submit(p.label, { actionInput: p.input });
+    await t.session.idle();
+    const s = structuredClone(t.session.state());
+    const hall = s.scene.at;
+    s.scene.present = s.scene.present.filter((id) => id === 'pc');
+    for (const id of Object.keys(s.entities)) if (id.startsWith('npc.desk_')) delete s.entities[id];
+    const out = [];
+    deskClerk(s, t.session.content, (e) => out.push(e));
+    assert.ok(out.some((e) => e.t === 'entity.created'), 'the empty hall gets its clerk');
+    s.places['loc.test_yard'] = { id: 'loc.test_yard', name: 'Training Yard', kind: 'interior', parent: hall, tags: [] };
+    s.scene.at = 'loc.test_yard';
+    const yard = [];
+    deskClerk(s, t.session.content, (e) => yard.push(e));
+    assert.deepEqual(yard, [], 'a room of the hall keeps no desk of its own');
+});
+
+test('after a local walk the next told turn hears of the walk, and an older reply\'s missed arrival is not repeated', async () => {
+    const { turnBlock } = await import('../../src/host.js');
+    const { rec } = await import('../../src/host.js');
+    const t = await walk({ travelNarration: 'visited' });
+    const chat = structuredClone(t.session.chat);
+    // the last told reply said he was stopped on the way to the guild hall (an injected turn end)
+    const p = chat.findLastIndex((m) => !m.is_user && !m.is_system && rec(m) && !rec(m).system_answer);
+    rec(chat[p]).end = { at: 'loc.glassmere', atName: 'Glassmere', missed: [{ id: 'loc.glassmere.guild_hall', name: "Adventurers' Guild hall", cls: 'halt', told: true }] };
+    chat.push({ is_user: true, name: 'Player', mes: 'I look around the hall.', extra: {} });
+    const block = turnBlock(chat, chat.length - 1, t.content, { travelNarration: 'visited' }).context.text;
+    assert.match(block, /He walked to [^(]+\(\d+ min on the way\) and is there now/);
+    assert.doesNotMatch(block, /did not get to/);
+});

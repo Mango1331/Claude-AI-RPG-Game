@@ -1,5 +1,15 @@
 # Avereth Engine
 
+**.321 · [U38-Patch: Startstile, Köcher-Slot, Wachsamkeit, Selbstpraxis, Stadtmengen](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/testrun_10b/user-20261219-100943-320/CLAUDE_U38_UMSETZUNG_321.md)**
+
+- Startstile je Klasse aus den Daten (`campaign_start.json` → `starter_styles`): Rogue Dolch oder Bogen mit eigenem Kit (Bogen: Kurzbogen, getragener Köcher mit 20 Pfeilen) und eigenem Skillpool; Warrior und Mage unverändert. Weitere Stile kommen ohne Codeänderung hinzu.
+- Waffenbindung aus den Daten (`weapon_families`), auch für entwickelte Skills; Bogentechniken sammeln PP, der einfache Bogenschuss bricht in harten Kämpfen zu einem eigenen Schuss durch (kein PP-Farmen).
+- Der Köcher ist ein Ausrüstungsplatz der Anprobe (Vorschau „Pfeile griffbereit 5/5 → 8/20“, bestätigen, ablegen); Köcher-Knöpfe lesbar, gesperrt mit sichtbarem Grund.
+- Kampfende: „Pfeile: X von N einsammelbar“ (auch 0 von N); kurzer Hinweis, wenn er Pfeile zurücklässt.
+- Der erste wahrnehmbare Angriff weckt nahe feindliche Gegner desselben Orts (kein Gruppen-ID nötig); echter Hinterhalt, Abseitige, Ahnungslose in der Ferne und Neutrale bleiben außen vor.
+- Selbstpraxis eines bekannten Skills läuft wie eine Rast sofort (`#practice <Skill> <Minuten>`), mit PULSE; PP nur für die tatsächlich geübte Zeit; mit falscher Waffe abgelehnt.
+- Große Städte führen Alltagsware in Stadtmengen (Pfeile 60, Rationen 25); Beschaffungsaufträge sagen, dass Kosten nicht erstattet werden; Bündelpreise („12 for 6“) werden richtig gelesen.
+
 **.320 · Munitions-Hotfix** · Normale erzählte Pfeile zählen als Standardmunition (1 Gold), kanonische magische Köcher behalten ihren Effekt, und ein magisch erhaltener Pfeil lässt den gebuchten Angriff trotz vollem Köcher bestehen. Keine Balance- oder Vertragsänderung.
 
 **.319 · [Korrekturen nach Gegenreview](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_MUNITION_318/03_CLAUDE_KORREKTUREN_319.md)** · Munition und Köcher fertig verbunden
@@ -58,11 +68,13 @@
 
 Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extension**. Der Planner interpretiert die Spielerhandlung, die Engine bucht deterministische Fakten (Regeln, Würfel, Besitz, Geld, Kampf, Quests, Zeit), der Erzähler erzählt, der Extraktor erfasst gültige Weltfolgen. Keine Abhängigkeiten, kein Server, keine Datenbank; läuft im Browser (SillyTavern) und in Node (Tests).
 
-Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.320`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
+Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.321`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
 
 Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c2.1-weapons`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.4-sections`, Deltas `delta-2.4-trade`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
 
 ## Installation
+
+**Von .320 auf .321** den vollständigen Erweiterungsordner ersetzen und SillyTavern neu laden. Karte, Preset, Lorebook und bestehende Chats bleiben kompatibel; die Startstile gelten für neu erstellte Figuren.
 
 **Von .319 auf .320** den vollständigen Erweiterungsordner ersetzen und SillyTavern neu laden. Karte, Preset, Lorebook und bestehende Chats bleiben kompatibel.
 

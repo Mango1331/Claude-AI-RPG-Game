@@ -2815,6 +2815,12 @@ function sceneSprintStep(s, content, c, ctx, emit) {
 // Patch 6: his attempt on an obstacle or hazard of this place (src/v4/features.js): the engine's check, before the story
 function attemptStep(s, content, c, ctx, emit, envx) {
     if (s.encounter) return { status: 'refused', reason: 'not during a fight', line: 'CANNOT — not while the fight runs.' };
+    // A named attempt on the same active DISABLE job shares its threat gate and work rules.
+    // Keep tool, method and impossibility on the attempt itself.
+    const options = c.aim === 'disable' && s.features?.[c.feature]?.work ? fieldChoices(s) : [];
+    const action = options.find(a => a.act === 'clear' && a.id === c.feature);
+    const blocked = action && fieldBlocker(s, options, action, action.label);
+    if (blocked) return blocked;
     const losses = [];
     const r = attemptEvents(s, content, envx?.dice, event => {
         const d = event.d;
@@ -2823,7 +2829,7 @@ function attemptStep(s, content, c, ctx, emit, envx) {
             if (d.value < before) losses.push(`HINDERNIS — −${before-d.value} ${d.resource.toUpperCase()} · ${before} → ${d.value}`);
         }
         emit(event);
-    }, c);
+    }, { ...c, fieldWork: !!action });
     const rec = s.last?.check;
     if (rec?.feature && rec.seq === c.seq) ctx.engineLines?.push(`CHECK — ${rec.what}: ${rec.chance}% · d100 ${rec.roll} → ${rec.success ? 'SUCCESS' : 'FAILURE'}`);
     ctx.engineLines?.push(...losses);
@@ -2835,6 +2841,12 @@ function attemptStep(s, content, c, ctx, emit, envx) {
 // windows and impossibility checks after all his steps (turn.js). Only work FIELD WORK listed, never a second way.
 const FIELD_DONE = { guide: 'goes with him now, at his side as the contract asks', catch: 'is caught alive and in his hands now', drive: 'is driven off and gone from here', clear: 'is dealt with' };
 const FIELD_FAILED = { catch: 'gets away from his hands this time; it is still here', drive: 'does not give way this time; it is still here' };
+function fieldBlocker(s, options, action, said) {
+    const foes = tacticalHere(s, { friendly: false });
+    if (foes.some((id) => !options.some((a) => a.id === id && a.o.work === action.o.work)))
+        return { status: 'refused', reason: 'a threat first', line: `NOT DONE — "${said}": a threat here comes first; nothing of the contract's work was done.` };
+}
+
 function fieldStep(s, content, c, ctx, emit, envx) {
     if (s.encounter || !envx?.dice) return { status: 'refused', reason: 'not during a fight', line: 'CANNOT — not while the fight runs.' };
     const options = fieldChoices(s);
@@ -2842,9 +2854,8 @@ function fieldStep(s, content, c, ctx, emit, envx) {
     const said = String(c.quote || c.target || c.act || 'that').replace(/[<>`]/g, '').slice(0, 100);
     if (!action) return { status: 'refused', reason: 'no such field work here',
         line: `NOT DONE — "${said}": none of his contracts has this work here now${options.length ? ` (here: ${options.map((a) => a.command.replace(/^#field /, '')).join('; ')})` : ''}; nothing was caught, taken along, driven off, cleared or watched for a contract. Tell no such result.` };
-    const foes = tacticalHere(s, { friendly: false });
-    if (foes.some((id) => !options.some((a) => a.id === id && a.o.work === action.o.work)))
-        return { status: 'refused', reason: 'a threat first', line: `NOT DONE — "${said}": a threat here comes first; nothing of the contract's work was done.` };
+    const blocked = fieldBlocker(s, options, action, said);
+    if (blocked) return blocked;
     const { text, success } = fieldEvents(s, content, envx.dice, emit, action);
     const shown = playerPanelLine(text);
     ctx.engineLines?.push(`FELDARBEIT — ${shown}`);

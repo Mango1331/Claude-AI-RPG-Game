@@ -144,9 +144,15 @@ for (const family of ['capture', 'drive', 'open']) test(`GPT-300 field work (${f
             const s = atWork(family, seed);
             const [f] = planContext(s, content, buildCatalog(s, content, { c: true })).fieldWork;
             assert.ok(f, `${family}: FIELD WORK lists his work here`);
+            // U37: a plain obstacle now takes work alone. Use a genuine check for the dependent-step invariant.
+            if (family === 'open') {
+                assert.equal(s.features[f.target].difficulty, 'easy');
+                s.features[f.target].difficulty = 'moderate';
+            }
             const p = playerTurnV4(s, content, 'I see to it, and then I take it on from there', { c: true, commands: [
                 { seq: 1, type: 'field', act: f.act, target: f.target, quote: 'I see to it' },
                 { seq: 2, type: 'other', what: 'take it on from there', quote: 'and then I take it on from there', needs: 1 }] });
+            if (family === 'open') assert.ok(p.events.some(e=>e.t==='check.recorded' && e.d.feature===f.target));
             const [one, two] = p.outcome.actions;
             const result = /check: (SUCCESS|FAILURE)|^1\. FIELD WORK \(the contract's\) — (MAKES HARMLESS|FAILS)/.exec(one);
             assert.ok(result, one);
@@ -271,4 +277,28 @@ test('GPT-300 compatibility: a .298 SUPPLY contract folds, shows and counts as o
     assert.equal(all(g, 'quest.status').filter((e) => e.d.id === QOLD && e.d.to === 'completed').length, 1);
     assert.ok(!g.state().objects['obj.rations'] || g.state().objects['obj.rations'].holder?.entity !== 'pc' || !g.state().objects['obj.rations'].qty, 'the rations went to the Guild');
     assert.equal(g.state().objects['obj.tack'].qty, 3, 'the parcels were not counted and stay his');
+});
+
+test('U37 · the same accessible contract obstacle takes work once via field or a direct attempt', async () => {
+    await withForce(QUIET, async () => {
+        const s=atWork('open',1);
+        const [f]=planContext(s,content,buildCatalog(s,content,{c:true})).fieldWork;
+        const quote='I remove the obstruction';
+        const attempt={type:'attempt',feature:f.target,aim:'disable'};
+        const play=(state,command)=>playerTurnV4(state,content,quote,{c:true,commands:[{seq:1,quote,...command}]});
+        for (const command of [{type:'field',act:'clear',target:f.target},attempt]) {
+            const result=play(s,command);
+            assert.equal(result.state.clock.minute,s.clock.minute+10);
+            assert.equal(result.state.features[f.target].status,'disabled');
+            assert.ok(!result.events.some(e=>e.t==='check.recorded'||e.t==='coin.changed'||e.t==='xp.changed'));
+            assert.equal(result.state.quests['quest.review.open'].status,'active');
+            assert.ok(goalState(result.state,content,result.state.quests['quest.review.open']).ready);
+            const again=play(result.state,command);
+            assert.equal(again.state.clock.minute,result.state.clock.minute);
+            assert.ok(!again.events.some(e=>e.t==='quest.objective'||e.t==='feature.set'));
+        }
+        const blocked=play(s,{...attempt,possible:false});
+        assert.equal(blocked.state.features[f.target].status,'active');
+        assert.equal(blocked.state.clock.minute,s.clock.minute);
+    });
 });

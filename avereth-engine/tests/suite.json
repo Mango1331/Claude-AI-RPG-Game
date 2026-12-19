@@ -198,6 +198,7 @@
         "tests/ui/stage_interlude.test.js",
         "tests/ui/stage_living.test.js",
         "tests/ui/stage_living_browser.test.js",
+        "tests/ui/u38_stage_browser.test.js",
         "tests/ui/stage_look_panel.test.js",
         "tests/ui/stage_look_rig.test.js",
         "tests/ui/stage_look_store.test.js",

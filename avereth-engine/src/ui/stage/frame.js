@@ -385,9 +385,8 @@ export function installStage({context,composer,enabled,projection,content,record
                     const delta=receipt.events.filter(e=>e.t==='coin.changed' && e.d.id==='pc').reduce((n,e)=>n+e.d.delta,0);
                     notify((delta>0?'Sold · +':'Purchased · ')+delta+' Gold · '+state.entities.pc.sheet.gold+' left');
                 } else onBattleEnd();
-                // U38-06 (.321): leaving arrows behind is said once, briefly (a toast, no dialog)
-                const left=!receipt.quiet && modules.rewards?.arrowsLeft?.(receipt.before,receipt.after||state,receipt.events);
-                if(left)notify(left);
+                // U38-06 (.321): leaving arrows behind is said once, briefly (a toast, no dialog), after the result
+                if(receipt.left && !receipt.quiet)notify(receipt.left);
             }
         }
         if(progress || mapMode!=='off' && mapMode!=='trip')alignTransit();
@@ -567,9 +566,14 @@ export function installStage({context,composer,enabled,projection,content,record
             const display=step || combat || events.some(e=>['xp.changed','level.up','dungeon.cleared','quest.status','coin.changed',
                 'guild.registered','guild.promoted','encounter.ended','skill.learned','skill.evolved','class.evolved','passive.gained','object.moved',
                 'object.created','decision.opened'].includes(e.t));
-            if(!display && !narrated&&!events.some(e=>['transaction.completed','service.granted','board.shown'].includes(e.t))){waits.cancel();return;}
+            // U38-06 (.321): an ordinary walk away (no result to play) still says, once, that his arrows stay behind
+            const leaving=events.some(e=>e.t==='scene.moved');
+            if(!display && !narrated && !leaving &&!events.some(e=>['transaction.completed','service.granted','board.shown'].includes(e.t))){waits.cancel();return;}
             const before=projection.before(chat,index),after=projection.before(chat,index+1);
             if(before.failures?.length || after.failures?.length)return;
+            const left=leaving && !document.hidden && modules.rewards?.arrowsLeft?.(before.state,after.state,events) || null;
+            if(left && !display)notify(left);
+            if(!display && !narrated && !events.some(e=>['transaction.completed','service.granted','board.shown'].includes(e.t))){waits.cancel();return;}
             const receipt={chat,index,message:chat[index],events,opened,combat,step,previousRevision:rev,
                 selection:r?.action_input?.selection,narrated,before:before.state,after:after.state};
             if(chat[index].is_user){
@@ -580,6 +584,7 @@ export function installStage({context,composer,enabled,projection,content,record
                 receipt.counter=!narrated && r?.action_input?.tradeRoutine && receipt.selection?.kind==='trade.accept'
                     && before.state.scene.at===after.state.scene.at && events.some(e=>e.t==='transaction.completed');
                 receipt.quiet=document.hidden || receipt.counter;
+                receipt.left=left;
                 if(combat && motion==='full' && !document.hidden)framing=camera(scene);
                 pending=receipt;
             }

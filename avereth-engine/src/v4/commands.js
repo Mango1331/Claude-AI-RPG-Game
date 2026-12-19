@@ -525,7 +525,13 @@ function bookCoupledWay(s, content, ctx, go, emit) {
     go.booked_min = floor;
     go.booked = true;
 }
-const coupledLine = (s, go, name, seq, only = '') => `GOES — to ${name}: he arrives at ${placeName(s, go.to)} (booked), then the steps there follow (step ${seq}). Tell the way briefly; do not stop him before ${placeName(s, go.to)}.${only}`;
+const coupledLine = (s, go, name, seq, only = '') => {
+    // online run 19.12.2026 (BERICHT.md 5.7, call 0024): a way out into the streets of his town is named so here too
+    // (movement.js streetsWay, read before the arrival was booked)
+    const w = go.couple?.streets;
+    if (w) return `GOES — ${w.inside ? `out of ${w.from}` : `from ${w.from} on`} into the streets of ${w.town}: he is out in them (booked), then the steps there follow (step ${seq}). Tell the way briefly; do not keep him in ${w.from}.${only}`;
+    return `GOES — to ${name}: he arrives at ${placeName(s, go.to)} (booked), then the steps there follow (step ${seq}). Tell the way briefly; do not stop him before ${placeName(s, go.to)}.${only}`;
+};
 /** Arch-P3/4 fix (§13.5): the one known person a step's {new: name} names by name (identity.js resolvePersonRef), or null. */
 function knownPersonNamed(s, v) {
     if (typeof v?.new !== 'string' || !v.new.trim()) return null;
@@ -1725,7 +1731,10 @@ const HANDLERS = {
             && !(go.guide && !following(s).some((m) => m.who === go.guide));
         // Arch-P5 fix (§13.4.2, §13.8): a later step of his that needs him at this place and is no COUPLED_STEP (a rest, a
         // search there, a wait) books the arrival when it comes (commands step below, coupledWayFor)
-        if (couplable) go.couple = { seq: c.seq, name };
+        // online run 19.12.2026 (BERICHT.md 5.7, call 0024): to the settlement he is in is out into its streets (movement.js
+        // streetsWay), named so; "to Glassmere" from its Guild hall kept him in the hall in the story
+        const streets = known ? streetsWay(s, content, go.to, origin) : null;
+        if (couplable) go.couple = { seq: c.seq, name, streets };
         const dependent = couplable && ctx.auth.gos.every((g) => g === go || g.booked) ? coupledStep(ctx, c) : null;
         if (dependent) {
             bookCoupledWay(s, content, ctx, go, emit);
@@ -1734,9 +1743,6 @@ const HANDLERS = {
         if (sought) return { status: 'authorized', line: `GOES — on to find a way to ${sought}: he knows of it, not of a way there; he gets there only by a way the story shows him find (a stair, a door, a passage), never straight.${pace}${only}` };
         if (plan && go.relation === 'exit') return { status: 'authorized', line: `GOES — out into ${name}: show where he actually gets – out of where he is, into ${name} or a place of it out in the open; he goes into no other building in this reply.${pace}${only}` };
         if (go.front) return { status: 'authorized', line: `GOES — up to ${name}: he arrives at its door, out in ${placeName(s, go.to)}; going in is not this step, and no other place is reached in this reply.${pace}${only}` };
-        // online run 19.12.2026 (BERICHT.md 5.7, call 0024): to the settlement he is in is out into its streets (movement.js
-        // streetsWay), named so; "to Glassmere" from its Guild hall kept him in the hall in the story
-        const streets = known ? streetsWay(s, content, go.to, origin) : null;
         if (streets) return { status: 'authorized', line: `GOES — ${streets.inside ? `out of ${streets.from}` : `from ${streets.from} on`} into the streets of ${streets.town}: he is out in them unless the story shows something stop him on the way.${pace}${only}` };
         return { status: 'authorized', line: `GOES — to ${name}: he arrives there unless the story shows something stop him on the way.${pace}${only}` };
     },

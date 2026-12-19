@@ -7,11 +7,11 @@
 // Real path: the planner campaign of chain_lib (Mock-Planer, Mock-Extractor, SYNTHETIC answers), no model, no network.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { registered, listed, content, act, answer, foes, CREATURE, HALL, stepLines } from './chain_lib.js';
+import { registered, listed, content, act, answer, foes, CREATURE, HALL, stepLines, ACT, ANSWER } from './chain_lib.js';
 import { GO } from './patch8_lib.js';
 import { deriveCharacter } from '../../src/derived.js';
 import { settlementOf } from '../../src/v4/domain.js';
-import { entityLabel } from '../../src/knowledge.js';
+import { entityLabel, anyLabel, playerLabel } from '../../src/knowledge.js';
 
 const lineOf = (text, re) => String(text).split('\n').find((l) => re.test(l)) || '';
 
@@ -72,6 +72,28 @@ test('E4 the looks of the run as labels: one article; a cut descriptor ends at a
     // a look of its own article and a short look are kept as they are
     assert.equal(one('a lantern mouse', ''), 'the lantern mouse');
     assert.equal(one('guild clerk', 'guild clerk, tall and ink-fingered'), 'the guild clerk');
+    // review: a look of exactly 40 characters that is the whole description is whole (no word of it dropped)
+    assert.equal(one('a grey wolf with one torn ear and a limp', 'a grey wolf with one torn ear and a limp'), 'the grey wolf with one torn ear and a limp');
+    // a shorter descriptor before a longer one of the same words is no cut one
+    assert.equal(entityLabel({ entities: { x: { id: 'x', kind: 'creature', name: null, descriptors: ['grey wolf', 'grey wolf with a torn ear and a limp and big scarr'] } } }, 'x'), 'the grey wolf');
+});
+
+test('E4 review: the player\'s label of one whose name is not said ends where the entity label does; a cut letter lookOf drops is no whole word', () => {
+    const s = { entities: { h: { id: 'h', kind: 'npc', name: 'Bran', known_name: '', descriptors: ['a hooded man with a crooked nose and a g'] } } };
+    // before: "the hooded man with a crooked nose and a" (lookOf dropped the ref-like letter, so the look read as not cut)
+    assert.equal(playerLabel(s, 'h'), 'the hooded man with a crooked nose');
+    assert.equal(entityLabel({ entities: { h: { ...s.entities.h, name: null } } }, 'h'), 'the hooded man with a crooked nose');
+});
+
+test('E4 review: two creatures without a name whose looks read the same once cut keep their scene handles apart', async () => {
+    const { g } = await registered();
+    const s = structuredClone(g.state());
+    const wolf = (id, d, traits) => ({ id, kind: 'creature', name: null, species: 'grey wolf', descriptors: [d], traits, status: 'dead', at: s.scene.at });
+    s.entities['cr.w1'] = wolf('cr.w1', 'grey wolf, with a torn ear and a limping', 'grey wolf, with a torn ear and a limping gait');
+    s.entities['cr.w2'] = wolf('cr.w2', 'grey wolf, with a white muzzle and scarr', 'grey wolf, with a white muzzle and scarred flank');
+    // both looks end at "grey wolf" (their last whole clause): before, both read "the grey wolf" with no handle
+    assert.equal(anyLabel(s, content, 'cr.w1'), 'the grey wolf (Grey Wolf A)');
+    assert.equal(anyLabel(s, content, 'cr.w2'), 'the grey wolf (Grey Wolf B)');
 });
 
 test('E5 "go to" the town he is in, from its Guild hall: out of the hall into its streets, and the arrival stays booked', async () => {
@@ -86,6 +108,8 @@ test('E5 "go to" the town he is in, from its Guild hall: out of the hall into it
     assert.match(lineOf(text, /^TRAVEL THIS TURN — /), /^TRAVEL THIS TURN — GOES — out of Adventurers' Guild hall into the streets of Alderwatch: /);
     assert.match(lineOf(text, /^Authorized destination · /), /^Authorized destination · the streets of Alderwatch outside Adventurers' Guild hall, in the town he is in · /);
     assert.doesNotMatch(text, /GOES — to Alderwatch\b/);
+    // its way time is the way out into the streets, no road (review)
+    assert.match(lineOf(text, /^WAY TIME — /), /^WAY TIME — the engine books \d+ minutes for the way out into the streets: he is out in them at about /);
     // wording only: the town is still the destination, and the arrival is booked as before
     await answer(g, 'Alaric steps out of the hall into the busy street.');
     assert.equal(g.state().scene.at, town);
@@ -112,4 +136,38 @@ test('E6 the listed notices carry their rule; with the board read today in this 
     assert.doesNotMatch(out, /— reward/);
     assert.match(out, RULE);
     assert.doesNotMatch(out, /each reward as listed here/);
+});
+
+test('E5 review: coupled with a later step of his message, the way out of the hall is named as the way into the streets too', async () => {
+    const { g, clerk } = await registered();
+    assert.equal(g.state().scene.at, HALL);
+    // a payment is a COUPLED_STEP: the way arrives before it (Arch-Paket 3); the clerk stays in the hall, so the payment
+    // itself is refused there by its own check
+    const r = await act(g, 'I head out into the town and tip the clerk a coin.', GO('loc.alderwatch', 'I head out into the town'), { type: 'pay', to: clerk, amount_gold: 1, for: 'a tip' });
+    const lines = stepLines(r).join('\n');
+    // before: "GOES — to Alderwatch: he arrives at Alderwatch (booked), then the steps there follow"
+    assert.match(lines, /^1\. GOES — out of Adventurers' Guild hall into the streets of Alderwatch: he is out in them \(booked\), then the steps there follow \(step 2\)\./m);
+    assert.doesNotMatch(r.context.text, /GOES — to Alderwatch\b/);
+    assert.equal(g.state().scene.at, 'loc.alderwatch', 'the coupled way is booked before the story');
+});
+
+test('E6 review: read again on a later day in the hall, the listing carries the rewards again; yesterday\'s reading alone does not', async () => {
+    const OFFERS = /OFFICIAL GUILD OFFERS \(engine listing[^\n]*\n((?:- [^\n]*\n|These [^\n]*\n?)*)/;
+    const { g } = await registered();
+    const notices = listed(g);
+    const night = await act(g, 'I wait in the hall until morning.', ACT('wait', { until: 'morning', quote: 'I wait in the hall until morning' }));
+    const minutes = Number(/(\d+) minutes pass/.exec(stepLines(night).join('\n'))?.[1]);
+    await answer(g, 'Alaric waits through the night on a bench.', ANSWER(1, { minutes, done: true }));
+    assert.equal(g.state().scene.at, HALL);
+    const still = notices.filter((q) => g.state().quests[q.id].status === 'listed');
+    assert.ok(still.length > 1, 'the notices of yesterday still hang');
+    // read yesterday only: no reward of the engine is claimed for today
+    const before = OFFERS.exec((await act(g, 'I ask the clerk whether there is work.')).context.text)?.[1] || '';
+    assert.doesNotMatch(before, /— reward/);
+    await answer(g, 'Maren nods at the board.');
+    await act(g, 'I read the Guild board.', { type: 'board.read', rank: null });
+    await answer(g, 'Alaric reads the notices on the board again.');
+    // read today again: before, the first reading (yesterday) decided and the rewards never came back
+    const after = OFFERS.exec((await act(g, 'I ask the clerk which one pays best.')).context.text)?.[1] || '';
+    for (const q of still) assert.match(after, new RegExp(`^- ${q.id}: .* \\[listed\\] — reward ${g.state().quests[q.id].payout_gold} gold$`, 'm'), q.id);
 });

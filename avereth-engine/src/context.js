@@ -48,7 +48,7 @@ import { settlementLife, gearTradeTurn, characterOccasion, characterLine, arriva
 import { profileOf, sourceText, gearText, gearMarketText, restoreText } from './v4/items.js';
 import { DEFAULT_FLEX_BUDGET, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
 import { sectionExits } from './v4/sections.js';
-import { travelTargetLines } from './v4/movement.js';
+import { travelTargetLines, streetsWay } from './v4/movement.js';
 
 const COMPACT_ROW_LIMIT = 170;
 export const DEFAULT_RULES_BUDGET = 800;
@@ -1272,7 +1272,7 @@ export function buildContext(state, content, opts = {}) {
             // story's own payouts and fresh notices ("The capture pays best" while it paid least; "Four new ones went up");
             // with the titles the listing carries that rule, and where he read this hall's board today (here, or by this
             // turn's reading) each notice's reward as the engine has it, the number his HUD shows
-            const readToday = (q) => q.status === 'listed' && !!hallOf(state, state.scene.at) && (reading.has(q.id) || (!!q.shown && today({ clock: { minute: q.shown.minute } }) === today(state)));
+            const readToday = (q) => q.status === 'listed' && !!hallOf(state, state.scene.at) && (reading.has(q.id) || (!!(q.last_read || q.shown) && today({ clock: { minute: (q.last_read || q.shown).minute } }) === today(state)));
             const reward = (q) => (readToday(q) && Number.isFinite(q.payout_gold) ? ` — reward ${formatGold(q.payout_gold)}` : '');
             const titled = official.filter((q) => q.status === 'listed');
             const listing = [...official.map(q => `- ${q.id}: ${q.title} [${q.status}]${reward(q)}`), ...(posted ? [`- ${posted}`] : []),
@@ -1776,15 +1776,21 @@ function journeyLine(state, here) {
  */
 function wayTimeLine(state, content, outcome) {
     if (!outcome?.auth?.c || !Number.isFinite(state.clock?.minute)) return '';
-    let from = state.scene.at, minutes = 0;
+    let from = state.scene.at, minutes = 0, out = true;
     for (const g of outcome.auth.gos || []) {
         if (g.booked) continue;
         if (g.halt || g.nearby || typeof g.to !== 'string' || !state.places?.[g.to] || dungeonOf(state, g.to) || trueDungeonOf(state, g.to) || dungeonOf(state, from)) return '';
-        if (g.to !== from) minutes += arrivalFloor(state, content, from, g.to);
+        if (g.to !== from) {
+            minutes += arrivalFloor(state, content, from, g.to);
+            // online run 19.12.2026: a way out into the streets of his town is no road (movement.js streetsWay)
+            if (!streetsWay(state, content, g.to, from)) out = false;
+        }
         from = g.to;
     }
     if (!minutes) return '';
-    return `WAY TIME — the engine books ${minutes} minutes on the road for this way: he arrives at about ${formatClock(state.clock.minute + minutes).replace(/^Day \d+, /, '')}. Let the way's length and the light match it.`;
+    const at = formatClock(state.clock.minute + minutes).replace(/^Day \d+, /, '');
+    if (out) return `WAY TIME — the engine books ${minutes} minutes for the way out into the streets: he is out in them at about ${at}. Let the way's length and the light match it.`;
+    return `WAY TIME — the engine books ${minutes} minutes on the road for this way: he arrives at about ${at}. Let the way's length and the light match it.`;
 }
 
 function whereLines(state, input, opts, content, notHere = null) {

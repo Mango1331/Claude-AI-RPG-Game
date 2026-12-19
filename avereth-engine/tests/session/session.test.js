@@ -257,3 +257,43 @@ test('offline chronicle: travel is told from the booked turn end and booked like
     assert.equal(chronicle({ engineBlock: '' }), 'The moment passes.');
     assert.ok(s0);
 });
+
+test('online run NF-9: a stopped telling is not kept, so the next told turn hears its booked step as not yet told, not as shown', async () => {
+    const { session, script } = await createdHero({ delayMs: 5 });
+    script.commands = [{ type: 'activity', kind: 'wait', minutes: 30, what: null, until: null, learn: null, teacher: null, tags: null, aspects: null, material: null, quote: 'I wait half an hour' }];
+    script.prose = Array.from({ length: 400 }, (_, i) => `word${i}`).join(' ');
+    let stopped = false;
+    const off = session.on('stream', () => { if (!stopped) { stopped = true; session.stop(); } });
+    const r = await session.submit('I wait half an hour by the road.');
+    off?.();
+    assert.equal(r.action, 'narration_failed');
+    const u = session.chat.findLastIndex((m) => m.is_user && /half an hour/.test(m.mes));
+    assert.match(rec(session.chat[u]).events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome?.actions?.join('\n') || '', /^1\. WAITS/m, 'the wait is booked on his input');
+    assert.equal(session.chat[u].extra.avereth_untold, true);
+    await session.idle();
+    // the next input is told; its engine block must not call the stopped wait shown
+    script.commands = [];
+    let block = '';
+    script.prose = (req) => { block = req.context?.engineBlock || (req.messages || []).map((m) => m.content).join('\n'); return 'The road lay quiet under a pale sky.'; };
+    const n = await session.submit('I look around.');
+    assert.equal(n.action, 'narrated');
+    assert.match(block, /^- BOOKED, NOT YET TOLD \(his earlier input above: .*\): WAITS for 30 minutes — resolved by the engine/m);
+    assert.doesNotMatch(block, /BOOKED SINCE THE LAST REPLY \(completed before this input and already shown[^\n]*WAITS/);
+    // the input keeps its mark: the reply after it is past it, and no later turn reads back beyond that reply
+    assert.equal(session.chat[u].extra.avereth_untold, true);
+});
+
+test('online run NF-9: a stopped Narrate again keeps the earlier telling, so nothing is marked untold', async () => {
+    const { session, script } = await createdHero({ delayMs: 5 });
+    const r = await session.submit('I look around the verge.');
+    assert.equal(r.action, 'narrated');
+    await session.idle();
+    script.prose = Array.from({ length: 400 }, (_, i) => `word${i}`).join(' ');
+    let stopped = false;
+    const off = session.on('stream', () => { if (!stopped) { stopped = true; session.stop(); } });
+    await session.renarrate();
+    off?.();
+    const u = session.chat.findLastIndex((m) => m.is_user);
+    assert.ok(!session.chat[u].extra?.avereth_untold);
+    assert.equal(session.chat.at(-1).mes, 'The road lay quiet under a pale sky.', 'the earlier telling is back');
+});

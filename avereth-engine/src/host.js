@@ -360,10 +360,13 @@ function nativeReceipt(s, events) {
     return out;
 }
 export function bookedSince(chat, p, u, state) {
-    const lines = [];
+    const told = [], untold = [];
     for (let i = Math.max(p, -1) + 1; i < u; i++) {
         const m = chat[i];
         if (!m?.is_user || !activeMessage(m) || m.avereth_unplayed) continue;
+        // online run 19.12.2026 (NF-9): an input whose telling was stopped or failed and not kept (the standalone host,
+        // session.js narrate) booked its steps, and no reply showed them
+        const lines = m.extra?.avereth_untold ? untold : told;
         const events = messageEvents(m);
         // a #pay card paid by its command has its own line (paidCardFacts, the same messages and events)
         if (!events.length || events.some((e) => String(e.t).startsWith('creation.')) || (rec(m)?.command && events.some((e) => e.t === 'decision.closed' && e.d?.expect))) continue;
@@ -385,9 +388,14 @@ export function bookedSince(chat, p, u, state) {
         const steps = (outcome?.actions || []).filter((l) => resolved.has(/^(\d+)\./.exec(String(l))?.[1]));
         lines.push(...(steps.length ? steps.map(receiptLine) : nativeReceipt(state, events)));
     }
-    if (!lines.length) return [];
-    const shown = lines.slice(-4);
-    return [`BOOKED SINCE THE LAST REPLY (completed before this input and already shown. Start after these events. Do not retell them or add intervening actions)${lines.length > shown.length ? ` (${lines.length - shown.length} earlier not shown)` : ''}: ${shown.join(' · ')}`];
+    const out = [];
+    if (untold.length) {
+        const last = untold.slice(-4);
+        out.push(`BOOKED, NOT YET TOLD (his earlier input above: the engine booked it, its telling was stopped and none of it was shown. Tell it briefly as done first, then this input)${untold.length > last.length ? ` (${untold.length - last.length} earlier not shown)` : ''}: ${last.join(' · ')}`);
+    }
+    if (!told.length) return out;
+    const shown = told.slice(-4);
+    return [...out, `BOOKED SINCE THE LAST REPLY (completed before this input and already shown. Start after these events. Do not retell them or add intervening actions)${told.length > shown.length ? ` (${told.length - shown.length} earlier not shown)` : ''}: ${shown.join(' · ')}`];
 }
 
 /**

@@ -438,7 +438,13 @@ export function createSession({ content: pack, gateway, narrator, settings = {},
             if (e !== epoch) return { action: 'cancelled' };
             // nothing of the reply is kept: the engine's booked results stand on the player's message
             if (swipeOf != null) { msg.swipes.pop(); msg.swipe_info.pop(); msg.swipe_id = msg.swipes.length - 1; msg.mes = msg.swipes[msg.swipe_id]; msg.extra = structuredClone(msg.swipe_info[msg.swipe_id].extra || {}); }
-            else chat.splice(id, 1);
+            else {
+                chat.splice(id, 1);
+                // online run 19.12.2026 (NF-9): no telling of this input is kept, so what it booked was never shown; the next
+                // told turn hears it as booked and not yet told (host.js bookedSince), not as shown. SillyTavern keeps a
+                // stopped reply and never sets it
+                if (chat[u]?.is_user) chat[u].extra = { ...(chat[u].extra || {}), avereth_untold: true };
+            }
             emit('message', { index: id, kind: 'removed' });
             const stopped = error?.code === 'LLM_CANCELLED';
             notice(stopped ? 'NARRATION STOPPED — the engine results of this turn stand as booked. Use “Narrate again” for the story.'
@@ -447,6 +453,7 @@ export function createSession({ content: pack, gateway, narrator, settings = {},
         }
         narration = null;
         if (e !== epoch) return { action: 'cancelled' };
+        if (chat[u]?.extra?.avereth_untold) delete chat[u].extra.avereth_untold;
         msg.mes = answer.content || '';
         if (gateway.chronicle) msg.extra.avereth_chronicle = true;
         const p = processReplyAny(chat, id, content, {

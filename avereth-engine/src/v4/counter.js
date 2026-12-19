@@ -263,9 +263,12 @@ export function counterQuotes(s, content, party, offers, stock) {
         if (content.rules.fe?.economy) workshopQuotes(s, content, common, market, key, held, quotes, master);
     }
     // MV-16 (E5, .317): the everyday supplies of this trade, each a lot at its released guide price
-    const supplies = (SUPPLIES[kind] || []).flatMap(([id, what, qty]) => {
+    // U38-05 (.321): a larger lot of the same supply in a town or a city (rules.settlements.supply_lots), chosen in one go
+    const lots = content.rules.settlements?.supply_lots, size = settlementSize(s, content, at) || 'village';
+    const supplies = (SUPPLIES[kind] || []).flatMap(([id, what, small]) => {
         const ware = tableKey(content, { what, kind: 'goods' }), each = ware ? priceOf(content, ware, market) : null;
         if (!positive(each) || held.has(ware)) return [];
+        const qty = Number.isSafeInteger(lots?.[id]?.[size]) && lots[id][size] > 0 ? lots[id][size] : small;
         return [{ id, what, kind: 'goods', qty, price_gold: qty * each, key: ware, src: 'engine', stock: 'ample' }];
     });
     // .318 Munition und Köcher (src/v4/ammo.js ammoStock): a smith's plain quiver; a fletcher's arrows and quivers of

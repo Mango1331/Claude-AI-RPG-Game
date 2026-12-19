@@ -323,8 +323,16 @@ const RATE = /^\s*,?\s*(?:each|apiece|a\s+piece|per\s+[a-z'-]+|a\s+(?:head|night
 const stem = (w) => String(w).toLowerCase().replace(/(?:es|s)$/, '');
 // the places of the money words themselves (not of the coin word a bare number takes from its sentence)
 const moneyRanges = (r) => r?.source?.money || (r?.source?.ranges || []).slice(0, 1);
-function rateAfter(source, end, goods = []) {
-    const m = String(source ?? '').slice(end, end + 48).match(RATE);
+// U38 (.321, i30 "Six gold the wrapped dozen" for 12 hardtack): a word that counts the whole line after the money ("the
+// dozen" for 12, "the pair" for 2, "the lot") names the total of exactly these units, never a price per piece; a
+// collective of another count ("the dozen" for 24) stays a rate
+const COLLECTIVE = { pair: 2, brace: 2, 'half-dozen': 6, 'half dozen': 6, dozen: 12, score: 20 };
+const WHOLE = /^\s*,?\s*(?:for\s+)?the\s+(?:[a-z'-]+\s+){0,2}?(half[- ]dozen|pair|brace|dozen|score|lot)\b/i;
+function rateAfter(source, end, goods = [], units = null) {
+    const after = String(source ?? '').slice(end, end + 48);
+    const lot = after.match(WHOLE), whole = lot?.[1]?.toLowerCase();
+    if (whole) return whole === 'lot' || COLLECTIVE[whole] === units ? null : lot[0].trim();
+    const m = after.match(RATE);
     if (!m) return null;
     if (!m[1]) return m[0].trim();
     const words = new Set(goods.flatMap((g) => String(g || '').toLowerCase().split(/[^a-z]+/)).filter((x) => x.length > 2).map(stem));
@@ -350,7 +358,7 @@ export function priceEvidence(pricing, { source, units = 1, reported = null, wit
     if (pricing.basis === 'total' || pricing.basis === 'unit') {
         const m = literal(pricing);
         if (m.state !== EVIDENCE.VERIFIED) return done(m);
-        const rate = units !== 1 ? moneyRanges(m).map((r) => rateAfter(source, r.end, goods)).find(Boolean) ?? null : null;
+        const rate = units !== 1 ? moneyRanges(m).map((r) => rateAfter(source, r.end, goods, units)).find(Boolean) ?? null : null;
         if (rate) return done(result(EVIDENCE.CONTRADICTED, { reason: 'unit_price_as_total', source: m.source, calculation: { basis: 'total', amounts: [m.gold], rate } }));
         return done({ ...m, calculation: { basis: 'total', amounts: [m.gold], quantities: [] } });
     }
@@ -408,7 +416,7 @@ export function reportedPrice(source, reported, { within = null, said = null, un
                 const own = sentenceOf(raw, at.start, at.end);
                 if (RANGE_AFTER.test(raw.slice(at.end, own.end)) || RANGE_BEFORE.test(raw.slice(own.start, at.start))) continue;
                 if (otherGoods(raw.slice(at.end, own.end), goods)) continue;
-                hits.push({ ...at, rate: units !== 1 ? rateAfter(raw, at.end, goods) : null });
+                hits.push({ ...at, rate: units !== 1 ? rateAfter(raw, at.end, goods, units) : null });
             }
             if (sums.length || kindsIn(text).size) continue;
             for (const n of text.matchAll(BARE_NUMBER)) {

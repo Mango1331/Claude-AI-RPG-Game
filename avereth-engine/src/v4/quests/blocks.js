@@ -455,6 +455,8 @@ defineBlock({
     handover: st => st?.evidence?.units || [],
     // AP-02 (.300): the narrator's and the book's short state: what he holds that counts, and what counts
     progress: (s, content, q, o) => `${Math.min(o.qty, supplyCount(s, content, o))}/${o.qty} in his hands${o.goods ? `; counts: ${o.counts || o.goods}` : ''}`,
-    line: o => `SUPPLY ${o.qty} × ${o.what}${o.goods ? ` — counts: ${o.counts || o.goods}` : ''}${o.source ? ' · ' + [o.source.how, o.source.at].filter(Boolean).join(' at ') : ''}`,
+    // U38 (.321, supply clarity): a procurement, no courier job – his own stock or bought, handed over at the Guild desk;
+    // the contract's pay is gross (what he spends on the goods is his own cost)
+    line: o => `SUPPLY ${o.qty} × ${o.what}${o.goods ? ` — counts: ${o.counts || o.goods}` : ''}${o.source ? ' · ' + [o.source.how, o.source.at].filter(Boolean).join(' at ') : ''} · procure them (own stock or bought) and hand them over at the Guild desk; the pay is gross, the cost of buying them is not refunded`,
     result: o => `${o.qty} × ${o.what} supplied`,
 });

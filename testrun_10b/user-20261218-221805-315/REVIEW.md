@@ -126,3 +126,20 @@ Nutzerziel: freie Jagd als vollwertige Alternative zu Gildenaufträgen, zur Erku
 GPT-Vorschlag zur späteren Prüfung: Atlas-Gebietsdetails mit bekannten typischen Gegnerleveln, Kreaturen, Gruppengrößen (insbesondere Einzelgegner vs. Gruppen), Lebensräumen, ggf. belegten Aktivitätszeiten und seltenen/Elite-Begegnungen. Feste Weltlevel und relative persönliche Gefahreneinschätzung klar trennen. PULSE-/Habitatdaten als Quelle prüfen; nur tatsächlich bekannte oder plausibel ermittelte Informationen anzeigen, keine erfundenen Daten, keine Offenlegung unbekannter Orte oder garantierten Spawns. Gerüchte, Erkundung und eigene Beobachtungen als mögliche Wissensquellen. Keine Gegneranpassung an Spielerlevel, keine automatische Questpflicht oder garantierte Rare-Passive. Die E-Eignung des Rogue gegen starke Einzelgegner bleibt Gegenstand des natürlichen Spieltests, keine pauschal bewiesene Überlegenheit.
 
 Mit U37-07/12 (Jagdkomfort), U37-16 (Klassenevolution) und bestehender Atlas-/PULSE-Architektur gemeinsam nach Run-Ende prüfen. UI-Ausgestaltung und konkrete Informationsfreigabe offen; keine Produktänderung oder neue Massensimulation während U37.
+
+### U37-22 – Atlas als Zugang zur freien Welt: Gebietsreisen und eigenständige Erkundung
+
+Userfeedback: Der Atlas gehört zu den gelungensten Bestandteilen des Spiels, besitzt aber noch erhebliches Potenzial. Wenn in einem Gebiet (Ebene 3) noch kein konkreter Ort/Distrikt der Ebene 4 bekannt ist, kann der Nutzer nach eigener Beobachtung nicht einfach das Gebiet selbst als Reiseziel auswählen, um es zu erkunden. Der bisherige Spielfluss ist zu stark auf die Gilde und ihre Aufträge ausgerichtet.
+
+**Neue Entwicklungspriorität des Nutzers:** Die Gildenentwicklung ist für den Moment abgeschlossen. Nach U37 soll der Schwerpunkt stärker auf dem Erleben und Erweitern der freien Welt liegen. Bestehende Gildenfunktionen erhalten und konkrete Fehler weiterhin beheben; keine weitere große Gilden-/Questfamilien-Erweiterung als Standardpriorität.
+
+Gewünschtes Erlebnis: Ein Gebiet im Atlas auswählen, auch ohne bekannten Ebene-4-Zielort dorthin reisen, ankommen und selbst entscheiden, ob man erkundet, jagt, Spuren verfolgt, interessante Orte entdeckt oder weiterreist. Kein vorheriger Gildenauftrag erforderlich.
+
+Nach Run-Ende prüfen:
+- Ist-Zustand der Atlas-Zielauswahl, Reisearchitektur, Ortsidentitäten und Ankunftslogik; Nutzerbeobachtung reproduzieren.
+- Gebiet als eigenständiges Reiseziel unterstützen, ohne künstlichen bekannten Ebene-4-Ort vorauszusetzen. Plausiblen Eintrittspunkt/Ankunftskontext und lokale Erkundung mit bestehenden Weltverträgen verbinden.
+- Bestehende vier Atlas-Ebenen und Kanon respektieren: Kontinente/Länder vorgegeben; auf Ebenen 3/4 zulässige dynamische Entdeckungen, dauerhafte Ortsidentität, keine Duplikate oder willkürliche Teleportation.
+- PULSE, feste regionale Populationen, Gefahrenwissen (U37-21), Reiseunterbrechungen und lokale Suche (U37-07/08/12) zusammenhängend nutzen. Welt auch ohne aktive Quest lebendig und erkundbar machen.
+- Freie Erkundung nicht bloß in neue Pflichtquests umwandeln. Spielerinitiative, Entdeckungen, natürliche Begegnungen und freiwillige Aktivitäten ermöglichen. Konkrete neue Inhalte und UI-Lösungen nach Ist-Analyse kreativ erarbeiten.
+
+Dies ist eine vom Nutzer ausdrücklich formulierte Schwerpunktverschiebung für die nächste Entwicklungsphase, nicht nur ein einzelner Atlas-Button. Technische Lösung noch offen; keine Implementierung während U37.

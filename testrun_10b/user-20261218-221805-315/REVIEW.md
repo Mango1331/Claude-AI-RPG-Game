@@ -157,3 +157,9 @@ Kleine Komfortergänzung zur bestehenden Gilde, keine Wiederaufnahme einer groß
 ### Positives Userfeedback – Rangübergreifendes Guild Board
 
 Während der E-Fortsetzung beobachtet der Nutzer positiv, dass das Guild Board nun Aufträge beider Ränge (F und E) anzeigt. Diese Auswahlmöglichkeit soll erhalten bleiben: Der Rangaufstieg soll frühere Auftragsmöglichkeiten nicht grundsätzlich verdrängen. Beobachtung aus dem laufenden Spieltest, noch kein unabhängiger Nachweis für sämtliche Board-/Rangkombinationen. Kein Korrekturauftrag.
+
+### U37-24 – Combat: bewusst Position halten / Zug abwarten
+
+Userfeedback: Eine explizite Bewegungsoption „nichts tun“ fehlt nach Nutzerbeobachtung. Spieler möchte gegnerische Sprint-/Bewegungsreichweite taktisch einkalkulieren, Monster herankommen lassen und möglichst den ersten eigenen Treffer setzen, statt selbst entgegenzulaufen.
+
+Vorschlag: Hold Position / Wait als bewusst wählbare Option im Combat Composer. Prüfen, ob bestehende Pass-/Skip-/Guard-Pfade dies bereits abbilden und nur UI-Zugang fehlt. Reines Nichtbewegen bei einer anderen Aktion von bewusstem Zugverzicht unterscheiden; Gegnerzug und Initiative regulär fortführen, keine Gratisrunde, kein garantierter Erstschlag, keine zusätzliche Ausdauerregeneration ohne bestehende Regelgrundlage. Keine erzwungene Bewegung oder unnötige STA-Kosten. Mit U37-05/06 und bestehender Distanz-/Aktionsökonomie prüfen; gezielte Tests für unterschiedliche gegnerische Reichweiten und Initiative. Konkrete UI und Aktionskosten offen. Keine Produktänderung während U37.

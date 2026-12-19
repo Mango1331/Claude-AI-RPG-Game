@@ -922,3 +922,14 @@ button.choosePlace[aria-pressed=true]{background:none;color:var(--ink)}
 .quiverBox ul{list-style:none;margin:4px 0;padding:0;display:grid;gap:3px}
 .quiverBox li small{opacity:.8}
 .quiverBox p{margin:4px 0}
+/* U38-02 (.321): readable text buttons for the quiver (the 29px .mini squares are for icons only) */
+.quiverBox li{padding:5px 0;border-top:1px solid rgba(214,180,110,.15);display:grid;gap:3px}
+.quiverBox .qSort small,.quiverBox .qWorn small,.quiverBox .qGather small{opacity:.8}
+.quiverBox .qCount{font-variant-numeric:tabular-nums}
+.qActions{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.qbtn{min-height:30px;padding:4px 11px;border:1px solid var(--line);border-radius:4px;background:var(--wash);color:var(--gold);
+    font-size:13px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;text-align:center;max-width:100%;cursor:pointer}
+.qbtn.primary{border-color:var(--gold);font-weight:600}
+.qbtn:hover:not(:disabled){filter:brightness(1.15)}
+.qbtn:disabled{opacity:.5;cursor:not-allowed}
+.quiverBox .qWhy{font-size:12px;opacity:.85}

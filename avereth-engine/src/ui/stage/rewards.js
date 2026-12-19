@@ -1,5 +1,6 @@
 import { esc } from '../view/components.js';
 import { rewardModel } from './rewards-model.js';
+export { arrowsLeft } from './rewards-model.js';
 import { rig, playRig } from './rig.js';
 
 // The burst, engraving and orbiting sparks are scenery, not part of game time.
@@ -156,13 +157,22 @@ export function rewardsHtml(m, animated = true, pace = 1) {
                 ${itemText ? `<div class="avr-itemline">${esc(itemText)}</div>` : ''}
                 ${(m.progress || []).map(skillLine).join('')}
                 ${(m.missed || []).map(x => `<div class="avr-pp avr-pp-missed"><span>${esc(x.name)}</span><b>No PP</b><span>${esc(x.why)}</span></div>`).join('')}
+                ${m.arrows ? `<div class="avr-arrows" data-avr-arrows>${esc(arrowLine(m.arrows))}</div>` : ''}
             </div>
             <div class="avr-choices">
             ${m.levels.length && m.free ? `<button type="button" class="avr-cta" data-avs-open="character" data-avs-focus="points">${esc('Assign ' + m.free + (m.free === 1 ? ' point' : ' points'))}</button>` : ''}
             ${m.offers ? '<button type="button" class="avr-cta" data-avs-open="character" data-avs-focus="offers">Review growth</button>' : ''}
-            ${m.arrows ? `<button type="button" class="avr-cta" data-avr-recover title="${esc(m.arrows.text + ' · quiver first, the rest into the pouch')}">${esc('Gather ' + m.arrows.n + (m.arrows.n === 1 ? ' arrow' : ' arrows'))}</button>` : ''}
+            ${m.arrows?.n ? `<button type="button" class="avr-cta" data-avr-recover ${m.arrows.blocked ? 'disabled aria-disabled="true"' : ''} title="${esc(m.arrows.blocked || m.arrows.text + ' · quiver first, the rest into the pouch')}">${esc('Gather ' + m.arrows.n + (m.arrows.n === 1 ? ' arrow' : ' arrows'))}</button>` : ''}
             </div>
         </div></article>`;
+}
+
+// U38-06 (.321): "Arrows: 2 of 3 can be gathered here · once, gone when he leaves" (also "0 of 3"), and why not yet
+function arrowLine(a) {
+    const head = `Arrows: ${a.got} of ${a.fired} can be gathered`;
+    if (!a.n) return head + '.';
+    const all = a.n > a.got ? ` (${a.n} lying here in all)` : '';
+    return head + all + (a.blocked ? ` · ${a.blocked}.` : ' · once, here; gone when he leaves.');
 }
 
 export function playRewards(host, api) {

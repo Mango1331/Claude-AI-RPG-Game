@@ -11,14 +11,20 @@ import {promotionPp} from '../../../skills.js';
 import {effectiveStats,passiveSlots,passiveTotals,skillCostAmount,passiveEffects,passiveWhen} from '../../../passives.js';
 import {profileOf,rankRefusal} from '../../../v4/items.js';
 import {previewOutfit} from '../../../v4/native_actions.js';
+import {quiverCapacity,quiverOfPiece,quiverText,quiverView} from '../../../v4/ammo.js';
 import {portrait} from '../portraits.js';
 import {motionOf} from '../combat-recipes.js';
 import {history,chapters} from './history.js';
 
-export const slots=['weapon','armor','offhand','clothing'];
+// U38-02 (.321): the quiver is a slot of the outfit (fitting room, preview, confirm, unequip), the same plan as the others
+export const slots=['weapon','armor','offhand','clothing','quiver'];
 const describe=p=>({...p,description:passiveEffects(p),when:passiveWhen(p)});
-const gear=(p,sh,c)=>({feature:[armorLine(p,sh,c),gearFeature(p.profile||p)].filter(Boolean).join(' · '),mark:(p.profile||p).effects?.[0]?.name,slot:p.slot,rank:p.rank,quality:p.quality||p.profile?.quality,family:p.family,
-    atk:p.atk,matk:p.matk,def:p.def,mdef:p.mdef});
+const quiverPiece=(p,c)=>p?.kind==='gear'&&p.slot==='quiver'&&Array.isArray(p.effects)?p:quiverOfPiece(c,p);
+const gear=(p,sh,c)=>{
+    const q=(p.profile||p).slot==='quiver'?quiverPiece(p.profile||p,c):null;
+    return {feature:q?quiverText(c,q):[armorLine(p,sh,c),gearFeature(p.profile||p)].filter(Boolean).join(' · '),mark:(p.profile||p).effects?.[0]?.name,slot:p.slot||p.profile?.slot,rank:p.rank,quality:p.quality||p.profile?.quality,family:p.family,
+        atk:p.atk,matk:p.matk,def:p.def,mdef:p.mdef,...(q?{capacity:quiverCapacity(c,q)}:{})};
+};
 
 export function atelierModel(api) {
     const {state:s,content:c,chat,look}=api;
@@ -81,12 +87,13 @@ export function atelierModel(api) {
         if(!result.ok)throw new Error(result.reason);
         const sheet=result.state.entities.pc.sheet;
         return {items,sheet,notes:compareEffects(s,c,sh,sheet),weaponSkill:weaponAttackOf(sheet,c,ruleset)?.skill,command:result.command,figure:portraitOf(result.state),
+            quiver:changes.quiver!==undefined?quiverView(result.state,c):bag.quiver,
             values:deriveCharacter(sheet,c),effective:effectiveStats(sheet,c)};
     }
     const current=project({});
     return {pc,avatar:current.figure,weaponSkill:current.weaponSkill,thin:sh,ruleset,pack,worn,values:current.values,effective:current.effective,
         passives,skills,project,attributes:growth.stats,offers:growth.offers,calm:growth.calm && !bag.foes,
-        quiver:bag.quiver,quiverCalm:bag.calm && !bag.foes,
+        quiver:bag.quiver,quiverCalm:bag.calm && !bag.foes,quiverWhy:!bag.calm?'Not during a fight':bag.foes?'Not while foes are at hand':null,
         training:growth.learning.skills.map(x=>x.id),slots:passiveSlots(c),turn:s.turn,
         campaign:api.profile+'.'+log.seed,label:'Avereth',book:chapters(log,[...pack,...worn])};
 }

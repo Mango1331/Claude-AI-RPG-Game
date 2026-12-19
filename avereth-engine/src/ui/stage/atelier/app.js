@@ -306,7 +306,7 @@ function inspectItem(){
     return `<div class="inspect">
         ${desc}
         <p class="swapline">${tagline?tagline+' · ':''}${other?'Equipped · '+escape(other.name):'Empty slot'}</p>
-        <div class="candidate"><div>${differences||'Same stats'}</div>
+        <div class="candidate"><div>${pick.capacity!=null?`<span>Capacity ${state.quiver?.capacity??5} → ${pick.capacity}</span>`:''}${differences||(pick.capacity!=null?'':'Same stats')}</div>
         ${action('check',icon('swap',16)+' Try on','gold')}</div>
         </div>`;
 }
@@ -341,17 +341,36 @@ function bag(){
         </div><div class="inspection scroll">${inspectItem()}</div>`;
 }
 // .318: the quiver – arrows at hand and in the pouch, the sort he shoots, the arrows of the last fight to gather; each
-// button is the #quiver command (no time, no narrated turn)
+// button is the #quiver command (no time, no narrated turn). U38-02 (.321): worn vs. in the pack (put on and take off in
+// the fitting room, the one outfit plan), readable text buttons that wrap, and an unavailable action stays visible with
+// its reason (a full quiver, an empty pouch, a fight, foes at hand) instead of vanishing.
 function quiverBox(){
-    const q=state.quiver;
-    if(!q)return '';
-    const can=state.quiverCalm,b=(label,arg,title='')=>can?action('quiver',escape(label),'mini','data-q="'+escape(arg)+'"'+(title?' '+hint(title):'')):'';
-    const rows=q.rows.map(r=>`<li><b>${escape(r.name)}</b> · at hand ${r.load} · pouch ${r.reserve}${r.active?' · <i>shoots by choice</i>':''}<small> ${escape(r.text)}</small>
-        ${[r.reserve&&q.free?b('Load','load '+r.key):'',r.load?b('Unload','unload '+r.key):'',r.load&&!r.active?b('Shoot','use '+r.key,'the sort his bow attacks take until he chooses another'):''].join(' ')}</li>`).join('');
-    return `<section class="quiverBox" aria-label="Quiver"><div class="listTitle"><span>Quiver ${q.total}/${q.capacity}</span><small>${escape(q.name?q.name+' · '+q.line:q.line)}</small></div>
-        ${q.gather?`<p>Arrows to gather here: ${escape(q.lying.map(a=>a.qty+' '+a.name).join(', '))} ${b('Gather '+q.gather+' arrows','recover','quiver first, the rest into the pouch')}</p>`:''}
-        <ul>${rows}</ul>${q.fill?b('Fill quiver','fill','top up: the sort he shoots, the sorts in it, then plain arrows'):''}
-        ${q.rows.some(r=>r.active)?b('Shoot plain arrows','use plain'):''}</section>`;
+    const q=state.quiver,worn=state.worn.find(w=>w.slot==='quiver'),spare=state.pack.filter(x=>x.slot==='quiver'&&x.on);
+    if(!q&&!spare.length)return '';
+    const why=state.quiverWhy;
+    const b=(label,arg,title='',off='')=>action('quiver',escape(label),'qbtn','data-q="'+escape(arg)+'" '+(why||off?'disabled ':'')+
+        hint([label,title,why||off].filter(Boolean).join(' · ')));
+    const pouch=q?Object.values(q.rows).reduce((n,r)=>n+r.reserve,0):0;
+    const wear=worn?`<p class="qWorn"><b>Worn:</b> ${escape(worn.name)} <small>${escape(worn.feature||'')}</small></p>
+        <div class="qActions">${action('slot:quiver','Change or take off quiver','qbtn',(why?'disabled ':'')+hint('Fitting room · Quiver'+(why?' · '+why:'')))}</div>`
+        :`<p class="qWorn"><b>Worn:</b> no quiver · ${q?q.capacity:5} arrows loose at hand</p>
+        ${spare.length?`<p class="qWorn"><b>In pack:</b> ${spare.map(x=>escape(x.name)+(x.capacity?' <small>(holds '+x.capacity+')</small>':'')).join(', ')}</p>
+        <div class="qActions">${action('slot:quiver','Put on quiver','qbtn primary',(why?'disabled ':'')+hint('Fitting room · Quiver · preview, then confirm'+(why?' · '+why:'')))}</div>`:''}`;
+    if(!q)return `<section class="quiverBox" aria-label="Quiver"><div class="listTitle"><span>Quiver</span></div>${wear}</section>`;
+    const rows=q.rows.map(r=>`<li><div class="qSort"><b>${escape(r.name)}</b>${r.active?' <i>· shoots by choice</i>':''} <small>${escape(r.text)}</small></div>
+        <div class="qCount">At hand <b>${r.load}</b> · Pouch <b>${r.reserve}</b></div>
+        <div class="qActions">${[r.reserve?b(q.free?'Load '+Math.min(r.reserve,q.free):'Load','load '+r.key,'from the pouch into the quiver',q.free?'':'Quiver full'):'',
+        r.load?b('Unload','unload '+r.key,'back into the pouch'):'',
+        r.load&&!r.active?b('Shoot this sort','use '+r.key,'the sort his bow attacks take until he chooses another'):''].join('')}</div></li>`).join('');
+    const fillOff=q.fill?'':q.free?'No fitting arrows in the pouch':'Quiver full';
+    return `<section class="quiverBox" aria-label="Quiver"><div class="listTitle"><span>Quiver · ${q.total} / ${q.capacity} at hand · ${pouch} in pouch</span><small>${escape(q.name?q.line:'')}</small></div>
+        ${wear}
+        ${q.gather?`<p class="qGather">Arrows to gather here: <b>${escape(q.lying.map(a=>a.qty+' '+a.name).join(', '))}</b> <small>once; gone when he leaves this place</small></p>
+        <div class="qActions">${b('Gather '+q.gather+(q.gather===1?' arrow':' arrows'),'recover','quiver first, the rest into the pouch')}</div>`:''}
+        ${q.rows.length?`<ul>${rows}</ul>`:'<p class="qWorn">No arrows at hand or in the pouch. Arrows are sold at markets and fletchers.</p>'}
+        <div class="qActions">${b('Fill quiver','fill','top up: the sort he shoots, the sorts in it, then plain arrows',fillOff)}
+        ${q.rows.some(r=>r.active)?b('Shoot plain arrows','use plain'):''}</div>
+        ${why?`<p class="qWhy">${escape(why)}.</p>`:''}</section>`;
 }
 function spread(){
     if(tab===3)return book.left()+book.right();

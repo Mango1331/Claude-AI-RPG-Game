@@ -385,6 +385,9 @@ export function installStage({context,composer,enabled,projection,content,record
                     const delta=receipt.events.filter(e=>e.t==='coin.changed' && e.d.id==='pc').reduce((n,e)=>n+e.d.delta,0);
                     notify((delta>0?'Sold · +':'Purchased · ')+delta+' Gold · '+state.entities.pc.sheet.gold+' left');
                 } else onBattleEnd();
+                // U38-06 (.321): leaving arrows behind is said once, briefly (a toast, no dialog)
+                const left=!receipt.quiet && modules.rewards?.arrowsLeft?.(receipt.before,receipt.after||state,receipt.events);
+                if(left)notify(left);
             }
         }
         if(progress || mapMode!=='off' && mapMode!=='trip')alignTransit();

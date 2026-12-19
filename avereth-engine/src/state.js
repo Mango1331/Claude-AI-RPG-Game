@@ -396,7 +396,8 @@ export function applyEvent(state, e) {
                 if (have) have.qty += a.qty;
                 else all.set(a.key, clone(a));
             }
-            state.arrows_lying = { encounter: d.encounter, at: d.at, arrows: [...all.values()] };
+            // U38-06 (.321): a fight none of whose arrows came back leaves nothing to gather (it only counts them)
+            if (all.size) state.arrows_lying = { encounter: d.encounter, at: d.at, arrows: [...all.values()] };
             break;
         }
         case 'ammo.recovered':

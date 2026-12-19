@@ -399,6 +399,16 @@ export function recoverChance(content, info, { hit, terrain = 1 }) {
     return Math.max(0, Math.min(r.max ?? 0.9, base * (fx?.recover ?? 1) * (hit ? 1 : r.miss ?? 0.75) * terrain));
 }
 
+// every shot of his in this fight (enc.shots, kept whole; a fight of before .318 by its log)
+const shotsOf = (enc) => enc?.shots || (enc?.log || []).filter((r) => r.actor === 'pc' && r.ammo?.used).map((r) => ({ item: r.ammo.item, used: r.ammo.used, hits: (r.strikes || []).length, round: r.round, info: r.ammo.info }));
+
+/** U38-06 (.321): the arrows his shots used up in this fight (0 when he fled or fell: nothing is offered then). */
+export function arrowsFired(enc) {
+    const pc = enc?.combatants?.pc;
+    if (!pc || pc.current.hp === 0 || pc.current.escaped) return 0;
+    return shotsOf(enc).reduce((n, r) => n + (r.used || 0), 0);
+}
+
 /**
  * The arrows Alaric can gather after this ended fight, drawn once (hash of the fight, the shot, the arrow): every
  * arrow his shots used up, by the chance above. A magic effect spent on a hit does not come back (the plain arrow of its
@@ -409,9 +419,7 @@ export function recoverable(s, content, enc) {
     if (!pc || pc.current.hp === 0 || pc.current.escaped || !ammoTable(content)) return [];
     const terrain = terrainFactor(s, content, s.scene.at);
     const out = new Map();
-    // every shot of his in this fight (enc.shots, kept whole; a fight of before .318 by its log)
-    const shots = enc.shots || (enc.log || []).filter((r) => r.actor === 'pc' && r.ammo?.used).map((r) => ({ item: r.ammo.item, used: r.ammo.used, hits: (r.strikes || []).length, round: r.round, info: r.ammo.info }));
-    for (const [n, r] of shots.entries()) {
+    for (const [n, r] of shotsOf(enc).entries()) {
         const info = r.info || sortInfo(content, r.item);
         const hits = r.hits || 0;
         for (let i = 0; i < r.used; i++) {

@@ -117,6 +117,8 @@
     padding: 8px 16px; margin-top: 13px; font-size: 15px; font-weight: bold; border-radius: 3px;
 }
 #avs-rewards .avr-cta:hover { background: #ffecc8; }
+#avs-rewards .avr-cta:disabled { opacity:.55; cursor:not-allowed; background:#cbbf9f; }
+#avs-rewards .avr-arrows { margin-top:8px; font-size:13px; color:#e9dcc0; overflow-wrap:anywhere; }
 #avs-rewards .avr-crest { position: relative; width: var(--avr-sigil); aspect-ratio: 1; flex: none; isolation: isolate; }
 #avs-rewards .avr-crest > svg { position: absolute; inset: 0; color: var(--avr-foil); width: 100%; filter: drop-shadow(0 2px 2px #020814); }
 #avs-rewards .avr-orb, #avs-rewards .avr-rays { position: absolute; inset: 8%; border-radius: 50%; }

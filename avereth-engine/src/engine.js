@@ -49,7 +49,7 @@ import { lootEvents, speciesName } from './v4/loot.js';
 import { plural } from './v4/quests/core.js';
 import { groupJoiners } from './v4/group_combat.js';
 import { tradeObject, heldAmmo, ammoSpent } from './v4/trade.js';
-import { combatAmmo, pickSort, loadEvent, recoverable } from './v4/ammo.js';
+import { combatAmmo, pickSort, loadEvent, recoverable, arrowsFired } from './v4/ammo.js';
 import { featureEvent } from './v4/features.js';
 
 const HOLD_RE = /\b(?:i\s+)?(?:wait|hold (?:my )?(?:position|ground|fire)|do nothing|pass (?:my )?turn|end (?:my )?turn|stay put)\b/i;
@@ -1182,10 +1182,11 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
             out.grantNames = loot.grantNames;
             if (loot.rewardLines?.length) { out.rewardLines = loot.rewardLines; out.rewards = loot.rewards; }
             // .318: the arrows he can gather here, drawn once by the engine; offered with the loot, gone when he leaves
-            const back = recoverable(s, content, enc);
-            if (back.length) {
-                emit({ t: 'ammo.recoverable', d: { encounter: enc.id, at: s.scene.at, arrows: back } });
-                out.arrows = back.map((a) => ({ name: a.name, qty: a.qty }));
+            // U38-06 (.321): with the arrows he shot, so the card can say "0 of 3" too (nothing lies here then)
+            const back = recoverable(s, content, enc), fired = arrowsFired(enc);
+            if (back.length || fired) {
+                emit({ t: 'ammo.recoverable', d: { encounter: enc.id, at: s.scene.at, arrows: back, fired } });
+                if (back.length) out.arrows = back.map((a) => ({ name: a.name, qty: a.qty }));
             }
         }
         out.ended = end.summary;

@@ -90,6 +90,7 @@
       "dateien": [
         "tests/v4/ammo318.test.js",
         "tests/ui/ammo318_ui.test.js",
+        "tests/ui/u38_quiver_ui.test.js",
         "tests/v4/cp318_review.test.js",
         "tests/ui/stage_combat.test.js",
         "tests/ui/stage_combat_motion.test.js",

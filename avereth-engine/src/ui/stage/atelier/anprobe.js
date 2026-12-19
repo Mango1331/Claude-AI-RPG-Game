@@ -52,7 +52,8 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
         if(sort==='name')matches.sort((a,b)=>a.name.localeCompare(b.name,'de'));
         else if(sort)matches.sort((a,b)=>(b[sort]||0)-(a[sort]||0));
         const rows=matches.map(x=>{
-            const bonus=['atk','matk','def','mdef'].filter(k=>x[k]).map(k=>vals[k]+' '+de(x[k])).join(' · ');
+            // U38-02 (.321): a quiver is measured by what it holds
+            const bonus=x.capacity!=null?'Capacity '+x.capacity:['atk','matk','def','mdef'].filter(k=>x[k]).map(k=>vals[k]+' '+de(x[k])).join(' · ');
             return action('try:'+x.anchor,part(x,38)+
                 `<span><strong>${name(x)}</strong><small>${escape(grade(x)||'Unranked')}${x.mark?' · '+escape(x.mark):''}</small></span>
                 <span class="pieceStats">${bonus}</span>`,'tryPiece',pressed(changes[slot]===x.anchor));
@@ -61,8 +62,8 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
     }
     function choices(){
         const {base,slot,sort,query}=draft;
-        const fields=slot==='weapon'?['atk','matk']:['def','mdef'];
-        const sorts={'':'Stock',name:'Name A–Z',...Object.fromEntries(fields.map(k=>[k,vals[k]+' ↓']))};
+        const fields=slot==='weapon'?['atk','matk']:slot==='quiver'?['capacity']:['def','mdef'];
+        const sorts={'':'Stock',name:'Name A–Z',...Object.fromEntries(fields.map(k=>[k,(vals[k]||'Capacity')+' ↓']))};
         const old=previous(slot),count=base.pack.filter(x=>x.slot===slot&&x.on).length;
         return `<section class="fittingBag">
           ${headline(slotText[slot],count+' in pack')}
@@ -71,6 +72,12 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
           ${old?.off?action('remove:'+slot,icon('swap',16)+' Unequip','takeOff',pressed(draft.changes[slot]===null)):''}
           <div class="pieceList scroll">${choiceList()}</div>
         </section>`;
+    }
+    // U38-02 (.321): what a quiver change does to the arrows at hand ("Arrows at hand 5 / 5 → 8 / 20")
+    function quiverLine(a,b){
+        if(!a&&!b||a?.capacity===b?.capacity&&a?.total===b?.total)return '';
+        const v=q=>q?q.total+' / '+q.capacity:'0 / 5';
+        return `<p class="gearLine" data-value="quiver">Arrows at hand ${v(a)} → ${v(b)}${b&&b.total<a?.total?' · the rest go into the pouch':''}</p>`;
     }
     function effects(next){
         const {base}=draft;
@@ -96,6 +103,7 @@ export function atelier({dialog,current,publish,part,grade,power,badge,metric,va
           ${headline('Combined effect')}
           ${base.calm?'':'<p>Cannot change gear in danger.</p>'}
           ${next.notes.map(n=>'<p class="gearLine">'+escape(n)+'</p>').join('')}
+          ${quiverLine(base.quiver,next.quiver)}
           ${prominent.map(row).join('')}
           ${prominent.length<keys.length?details('values','More stats',keys.filter(k=>!prominent.includes(k)).map(row).join('')):''}
           ${passive.length?details('passives',`${passive.length} passives · unchanged`,passive.map(p=>

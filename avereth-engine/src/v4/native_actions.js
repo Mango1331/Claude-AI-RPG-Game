@@ -208,18 +208,22 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
 
 // One command, one private fold and one receipt. Candidate IDs must already be
 // in the bag before any returns, so a change can never fund a later change.
+/** The slots the outfit changes as one plan; the quiver since U38-02 (.321). */
+export const OUTFIT_SLOTS = ['weapon','offhand','armor','clothing','quiver'];
+
 export function previewOutfit(state, content, changes, expected) {
     const fail = reason => ({ok:false, events:[], reason});
     if (state.mode !== 'story' || state.encounter || state.pending_combat?.length ||
         state.entities.pc?.status === 'dead' || adminBlocked(state)) return fail('Equipment locked.');
-    if (!Array.isArray(changes) || !changes.length || changes.length > 4) return fail('Invalid plan.');
+    // U38-02 (.321): the quiver is a slot of the outfit like the four others (one plan, one validator, one guard)
+    if (!Array.isArray(changes) || !changes.length || changes.length > OUTFIT_SLOTS.length) return fail('Invalid plan.');
     const sheet = state.entities.pc.sheet;
     const bag = new Map(carriedObjects(state, content).map(o => [o.id,o]));
     const slots = new Set(), ids = new Set(), steps = [];
     for (const pair of changes) {
         if (!Array.isArray(pair) || pair.length !== 2) return fail('Invalid entry.');
         const [slot,id] = pair;
-        if (!['weapon','offhand','armor','clothing'].includes(slot) || slots.has(slot)) return fail('Invalid slot.');
+        if (!OUTFIT_SLOTS.includes(slot) || slots.has(slot)) return fail('Invalid slot.');
         slots.add(slot);
         if (id === null) {
             const ref = sheet.equipment[slot];

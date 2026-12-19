@@ -100,11 +100,12 @@ test('Inventory pane: the quiver with arrows at hand and in the pouch; load, unl
     assert.deepEqual(m.quiver.rows.map((r) => [r.key, r.load, r.reserve]), [[PLAIN, 20, 5], [frost, 0, 3]]);
     assert.equal(m.quiver.fill, false, 'full: nothing to top up');
     let html = inventoryHtml(m);
-    assert.match(html, /Quiver <small>20\/20<\/small>/);
+    assert.match(html, /Quiver <small>20\/20 at hand · 8 in pouch<\/small>/); // U38-02 (.321)
     assert.match(html, /superior F-Rank Frost Arrow · at hand 0 · pouch 3/);
     assert.match(html, /target DEF −2/);
     assert.ok(html.includes(`data-av-quiver="unload ${PLAIN}"`));
-    assert.ok(!html.includes(`data-av-quiver="load ${frost}"`), 'no room: no Load');
+    // U38-02 (.321): no room: Load stays visible, disabled with its reason
+    assert.match(html, new RegExp(`data-av-quiver="load ${frost}"[^>]*disabled[^>]*title="from the pouch into the quiver · Quiver full"`));
     s = quiver(s, `#quiver unload ${PLAIN} 5`).state;
     html = inventoryHtml(inventoryModel(s, c));
     assert.ok(html.includes(`data-av-quiver="load ${frost}"`));
@@ -114,11 +115,14 @@ test('Inventory pane: the quiver with arrows at hand and in the pouch; load, unl
     html = inventoryHtml(inventoryModel(s, c));
     assert.match(html, /shoots by choice/);
     assert.ok(html.includes('data-av-quiver="use plain"'));
-    // with a foe at hand the buttons go (the #quiver command refuses there too)
+    // with a foe at hand the buttons are closed with the reason (the #quiver command refuses there too); U38-02: visible, disabled
     boar(s, 'mon.a', 'SHORT', 1);
     const foes = inventoryModel(s, c);
     assert.ok(foes.foes);
-    assert.ok(!inventoryHtml(foes).includes('data-av-quiver'));
+    const closed = inventoryHtml(foes);
+    assert.ok(closed.includes('data-av-quiver'));
+    assert.ok([...closed.matchAll(/<button[^>]*data-av-quiver[^>]*>/g)].every(([b]) => / disabled/.test(b)));
+    assert.match(closed, /Not while foes are at hand\./);
     // the hero workshop reads the same model
     const a = atelierModel({ chat: [], state: s, profile: 'ranger', content: c });
     assert.deepEqual(a.quiver, quiverView(s, c));

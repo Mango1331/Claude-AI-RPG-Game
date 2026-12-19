@@ -201,15 +201,18 @@ export function inventoryHtml(m, { pending = null, to = null, qty = null } = {})
     };
     // .318: the quiver – arrows at hand (load/capacity) and in the pouch; fill, load, unload, choose the sort he shoots,
     // gather the arrows of the last fight; every button is the #quiver command (no time, no narrated turn)
-    const qv = m.quiver, can = m.calm && !m.foes;
-    const qb = (label, arg, title) => can ? button(label, { kind: 'small', data: { 'av-quiver': arg }, ...(title ? { title } : {}) }) : '';
-    const quiver = qv ? heading('Quiver', `${qv.total}/${qv.capacity}`) + `<div class="av-dim">${esc(qv.name ? `${qv.name} · ${qv.line}` : qv.line)}</div>`
+    // U38-02 (.321): worn or not (a quiver in the pack is put on with its Equip), and an action he cannot take now stays
+    // visible, disabled with its reason (a fight, foes at hand, a full quiver) instead of vanishing
+    const qv = m.quiver, qWhy = m.calm === false ? 'Not during a fight' : m.foes ? 'Not while foes are at hand' : null;
+    const qb = (label, arg, title, off = null) => button(label, { kind: 'small', data: { 'av-quiver': arg }, disabled: !!(qWhy || off), title: [title, qWhy || off].filter(Boolean).join(' · ') || null });
+    const pouch = qv ? qv.rows.reduce((n, r) => n + r.reserve, 0) : 0;
+    const quiver = qv ? heading('Quiver', `${qv.total}/${qv.capacity} at hand · ${pouch} in pouch`) + `<div class="av-dim">${esc(qv.name ? `Worn: ${qv.name} · ${qv.line}` : `Worn: none · ${qv.line}`)}</div>`
         + (qv.gather ? `<p class="av-quiver-gather">Arrows to gather here: ${esc(qv.lying.map((a) => `${a.qty} ${a.name}`).join(', '))} ${qb(`Gather ${qv.gather} arrows`, 'recover', 'quiver first, the rest into the pouch')}</p>` : '')
         + `<ul class="av-list">${qv.rows.map((r) => `<li>${esc(r.name)} · at hand ${r.load} · pouch ${r.reserve}${r.active ? ' <span class="av-tag">shoots by choice</span>' : ''} <span class="av-dim">${esc(r.text)}</span> `
-            + [r.reserve && qv.free ? qb('Load', `load ${r.key}`) : '', r.load ? qb('Unload', `unload ${r.key}`) : '',
+            + [r.reserve ? qb('Load', `load ${r.key}`, 'from the pouch into the quiver', qv.free ? null : 'Quiver full') : '', r.load ? qb('Unload', `unload ${r.key}`) : '',
                 r.load && !r.active ? qb('Shoot these', `use ${r.key}`, 'the sort his bow attacks take until he chooses another') : ''].filter(Boolean).join(' ') + '</li>').join('')}</ul>`
-        + (qv.fill ? qb('Fill quiver', 'fill', 'top up: the sort he shoots, the sorts in it, then plain arrows') : '')
-        + (qv.rows.some((r) => r.active) ? ' ' + qb('Shoot plain arrows', 'use plain') : '') : '';
+        + qb('Fill quiver', 'fill', 'top up: the sort he shoots, the sorts in it, then plain arrows', qv.fill ? null : qv.free ? 'No fitting arrows in the pouch' : 'Quiver full')
+        + (qv.rows.some((r) => r.active) ? ' ' + qb('Shoot plain arrows', 'use plain') : '') + (qWhy ? `<div class="av-dim">${esc(qWhy)}.</div>` : '') : '';
     const groups = m.groups.map((g) => heading(g.label, g.items.length) + `<ul class="av-list">${g.items.map((i) => `<li>${esc(i.name)}${i.units > 1 ? ` ×${i.units}` : ''}${i.quest ? ' <span class="av-tag av-tag-auftrag">Quest</span>' : ''}${i.better ? ` <span class="av-tag" title="better than the piece worn now; equipping stays your choice">Better than worn · ${esc(i.better)}</span>` : ''}`
         + ` ${row(i)}${i.hint ? ` <span class="av-dim">${esc(i.hint)}</span>` : ''}${i.compare ? disclosure('Compare', `<div class="av-dim">${esc(i.compare)}</div>`) : ''}</li>`).join('')}</ul>`).join('');
     return (toLabel ? note(`Give to ${toLabel}, choose an item with “Give…”`) : '')

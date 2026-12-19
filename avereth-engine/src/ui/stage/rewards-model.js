@@ -10,6 +10,7 @@ import { knownPlace } from '../../v4/place_book.js';
 import { membership, placeName } from '../../v4/domain.js';
 import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { visibleToPc } from '../../party_line.js';
+import { adminBlocked } from '../../v4/native_actions.js';
 import { portrait } from './portraits.js';
 
 const gearSlots = ['weapon', 'armor', 'shield', 'offhand'];
@@ -133,9 +134,25 @@ export function rewardModel({ before, after, events = [] }, content) {
     // GV-08 (.317): a technique he used without PP, and the engine's reason (shown once, with this fight's card)
     const missed = victory ? (end.pp_missed || []).filter(m => typeof m?.name === 'string' && typeof m.why === 'string').map(m => ({ name: m.name, why: m.why })) : [];
     // .318 (Arrow Recovery): the arrows of this fight he may gather now (one action for all; gone once he leaves)
-    const lying = events.some(e => e.t === 'ammo.recoverable') && after.arrows_lying?.at === after.scene?.at ? after.arrows_lying.arrows : [];
-    const arrows = lying.length ? { n: lying.reduce((n, a) => n + (a.qty || 0), 0), text: lying.map(a => `${a.qty} ${a.name}`).join(', ') } : null;
+    // U38-06 (.321): also "0 of 3" (none came back), and why he cannot gather them yet while foes are at hand
+    const back = events.find(e => e.t === 'ammo.recoverable')?.d;
+    const lying = back && after.arrows_lying?.at === after.scene?.at ? after.arrows_lying.arrows : [];
+    const got = (back?.arrows || []).reduce((n, a) => n + (a.qty || 0), 0);
+    // gathered already or left behind: the plate offers nothing more (only "0 of N" stays a plain count)
+    const arrows = back && (lying.length || !got) ? { n: lying.reduce((n, a) => n + (a.qty || 0), 0), got, fired: Math.max(back.fired ?? got, got),
+        text: lying.map(a => `${a.qty} ${a.name}`).join(', '), blocked: adminBlocked(after) ? 'Not while foes are at hand' : null } : null;
     const hero = portrait(after, [], { id:'pc', kind:'pc', role:sh.class }, content);
     return { xp, gold, items, special, victory, boss, elite, hero, dungeon, completed, accepted, slip, learned, guild, registered, rank, choices, offers: choices.length > 0, transfer, received,
         progress, missed, levels, prior: old.level, free: sh.free_points || 0, arrows };
+}
+
+/**
+ * U38-06 (.321): the short notice when he leaves a place where arrows of his last fight still lay ("3 arrows left
+ * behind … gone"); null when he gathered them, stays, or none lay there. A toast only, never a dialog.
+ */
+export function arrowsLeft(before, after, events = []) {
+    const l = before?.arrows_lying;
+    if (!l?.arrows?.length || l.at !== before.scene?.at || after?.scene?.at === l.at || events.some(e => e.t === 'ammo.recovered')) return null;
+    const n = l.arrows.reduce((k, a) => k + (a.qty || 0), 0);
+    return `${n} ${n === 1 ? 'arrow' : 'arrows'} left behind (${l.arrows.map(a => `${a.qty} ${a.name}`).join(', ')}): lost.`;
 }

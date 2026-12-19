@@ -1,5 +1,12 @@
 # Avereth Engine
 
+**.317 · [Mechanik-Verknüpfung](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_MECHANIK_VERKNUEPFUNG_315/05_CLAUDE_UMSETZUNGSBERICHT.md)** · Bestehende Systeme greifen sichtbarer ineinander
+
+- Reise und Welt: Orte innerhalb einer kartierten Landschaft haben echte Wegzeiten. Ein Rückweg durch einen Raum mit zurückgelassenen Gegnern endet dort und führt nicht hindurch. Rast lässt sich mit Vorschau wählen. Der Weltbereich zeigt Auftragsziele und Abgabehallen in der Reiseliste („Quest“, „Turn-in“).
+- Kampf: Waffengebundene Techniken brauchen die passende Waffe und Munition, alle anderen bleiben frei. Ein Kampfsprint kostet in jeder Form dieselben Rüstungs-STA und nennt die Fluchtchance. Kapitulierte sind nie Standardziel. Eine Nebenaktion lässt sich vor oder nach der Hauptaktion wählen.
+- Wachstum: Klassen- und Skillangebote lassen sich über das System annehmen, ablehnen oder vertagen, ohne Zeit oder Begegnungswurf. Mit substanziell neuer Praxis gibt es vor der endgültigen Wahl neue Optionen, kein Gratis-Neuwurf. Die Belohnung nennt Kämpfe ohne PP mit Grund.
+- Aufträge und Handel: Teilbelohnungen sind ein eigener Knopf am Tresen. Feldarbeit steht auch im Auftragsbereich und am Pin. Händler mit älteren Spielständen schließen nachts mit ihrem Laden. Der Gemischtwarenhändler führt Reiseproviant zum Richtpreis. Gesammelte Kristalle finden Käufer. Ein Handbuch, das ein offenes Lernziel braucht, warnt vor Verkauf und Ablegen. Rückfragen bieten ihre Optionen als Knöpfe an, die nur das Eingabefeld füllen.
+
 **.316 · [U37-Korrekturen](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md)** · F/E-Teststand nach Fährte
 
 - Auf der Bühne führen auch bekannte Wege tiefer in den Dungeon. Wer an den Wachen vorbeischleicht, kann den Anführer an seinem Platz treffen. Für einen Räumungsauftrag zählen die Wachen weiterhin.
@@ -34,11 +41,13 @@
 
 Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extension**. Der Planner interpretiert die Spielerhandlung, die Engine bucht deterministische Fakten (Regeln, Würfel, Besitz, Geld, Kampf, Quests, Zeit), der Erzähler erzählt, der Extraktor erfasst gültige Weltfolgen. Keine Abhängigkeiten, kein Server, keine Datenbank; läuft im Browser (SillyTavern) und in Node (Tests).
 
-Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.316`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
+Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.317`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
 
 Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c2.1-weapons`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.4-sections`, Deltas `delta-2.4-trade`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
 
 ## Installation
+
+**Von .316 auf .317** den vollständigen Erweiterungsordner ersetzen und SillyTavern neu laden. Karte, Preset und Lorebook bleiben bestehen. Bestehende Chats laufen weiter; für einen vergleichbaren Test empfiehlt sich ein eigener neuer Chat. Historische Buchungen werden nicht rückwirkend korrigiert.
 
 **Von .315 auf .316** den vollständigen Erweiterungsordner ersetzen und SillyTavern neu laden. Karte, Preset und Lorebook bleiben bestehen. Für einen vergleichbaren Test empfiehlt sich ein eigener neuer Chat. Historische Buchungen werden nicht rückwirkend korrigiert.
 

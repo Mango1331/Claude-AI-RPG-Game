@@ -58,6 +58,7 @@ import { bindAnchorEvents, anchorName } from './anchors.js';
 import { heldEvents, taggedThing, searchFailedNow } from './recovery.js';
 import { isV2 } from './contract_terms.js';
 import { blockOf } from './quests/blocks.js';
+import { conjured, ammoName, quiverName } from './ammo.js';
 import { foreignOwner, paidWorkLine, paidServices, claimText, askedAnew, keyWords, sameWords, tradeObject, linePrice, claimsGiven, tradeContradictions, unitsText, offerAdvice, saleOfferLines, rateUnits, displayedWare, wareOnSale, bidAnchor, closeLines } from './trade.js';
 import { commercialAnchor, findQuote, priceEvidence, reportedPrice, openConditionNear, moneyLiteral, clauseOf, lotDelimitation } from './finance_evidence.js';
 import { reportPlace, boardPlaceEvents, knownByName } from './known.js'; // Arch-P3/4 fix (§13.4.3): knownByName for a find's name
@@ -5212,6 +5213,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const std = line.kind === 'goods' && line.equipment !== false && line.quality == null ? standardGearFields(content, line.what) : null;
             const l = std && (line.base == null || line.base === std.base) ? { ...line, base: std.base, quality: std.quality } : line;
             const named = l.kind === 'goods' ? itemProfile(content, {name:l.what, balance:true, effect:l.effect, teaches:l.teaches}) : null;
+            // CP318-04 (.319): an arrow or a quiver named by its words is the gear market's own ware at its guide price, as a
+            // fletcher's counter sells it (one key with his shelf); an amount the story names for it is told
+            if (cPath && (named?.kind === 'ammo' || named?.slot === 'quiver')) {
+                const each = priceOf(content, named, market), units = l.qty ?? 1;
+                const t = dealTerms(l, { units, reported: l.price_gold, enginePrice: each * units });
+                return { ...l, what: named.kind === 'ammo' ? ammoName(content, named) : quiverName(content, named), appearance: l.what, profile: named,
+                    equipment: named.slot === 'quiver', engine_price: true, raw_line: l, raw_price: l.price_gold, price_gold: each * units,
+                    table: wareKey(content, named), told_gold: quoted(l) ?? l.price_gold, terms: t.terms, condition: t.condition, evidence: t.evidence, why: t.why };
+            }
             const regular = l.kind === 'goods' && l.equipment !== false && (l.base != null || l.equipment === true || named?.kind === 'gear');
             // Arch-Paket 4 (Fachplan §13.2.3, GPT-W-01): equipment with neither a GEAR MARKET base nor a quality (a valid
             // base or category alone included) is creative equipment: the default profile of its category (items.js
@@ -5315,7 +5325,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // Handel Stufe 1.2 (Fachplan Handel 11 §3.1, R3; HF1 a/b): Heil- und Stärkungsware hat ihren Katalogwert als
             // Engine-Preis wie F-Ausrüstung ihren Marktpreis; ein erzählter anderer Betrag ändert ihn nicht
             // Handel Stufe 2: beide über priceOf (eine Preisquelle je Schlüssel, Faktoren und Effektaufschlag)
-            if (profile.kind === 'gear' && !l.creative && content.gear.equipment_effects.ranks.includes(profile.rank)) {
+            if (profile.kind === 'gear' && profile.slot !== 'quiver' && !l.creative && content.gear.equipment_effects.ranks.includes(profile.rank)) {
                 if (line.qty !== 1 && ['superior','exceptional'].includes(profile.quality)) {
                     reject({...d,lines:[l]},'gear_offer','individual equipment variants require one line per piece');
                     return null;
@@ -5580,6 +5590,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (!o || o.holder?.entity !== 'pc') {
                 reject(d, 'offer', `a bid is for things Alaric holds (${JSON.stringify(l.object).slice(0, 60)} is not his)`);
                 bidRefused(buyer, d, o ? `${o.name} [${o.id}] is not his${o.holder?.entity ? ` (${entityLabel(s, o.holder.entity)} holds it)` : ''}` : `${JSON.stringify(l.object).slice(0, 60)} is nothing he holds`);
+                return;
+            }
+            // CP318-03 (.319): arrows his quiver conjured find no buyer; the bid is not recorded, with its reason
+            if (conjured(o)) {
+                reject(d, 'offer', `${o.name} is conjured by his quiver and is no ware`);
+                bidRefused(buyer, d, `${o.name} is conjured by his quiver and finds no buyer`);
                 return;
             }
             const have = lines.find((x) => x.object === o.id);

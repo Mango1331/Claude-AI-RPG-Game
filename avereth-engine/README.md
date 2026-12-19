@@ -1,5 +1,13 @@
 # Avereth Engine
 
+**.319 · [Korrekturen nach Gegenreview](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_MUNITION_318/03_CLAUDE_KORREKTUREN_319.md)** · Munition und Köcher fertig verbunden
+
+- Nachfüllen ist eine echte Nebenaktion neben einem Schuss, in beiden Reihenfolgen und für jede Pfeilsorte in der Reserve.
+- Auch Anschleichen mit Hinterhalt und Schüsse auf Dinge nehmen die gewählte Pfeilsorte.
+- Beschworene Pfeile sind auch im erzählten Handel unverkäuflich.
+- Pfeile und Köcher, die die Geschichte nennt, erhalten das Profil und den Richtpreis der Engine.
+- Frost- und Widerhakenpfeile wirken bis zum Ende des nächsten eigenen Zugs und schon auf den zweiten Treffer eines Mehrfachschusses.
+
 **.318 · [Munition und Köcher](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_MUNITION_318/01_UMSETZUNGSBERICHT.md)** · Pfeile und Köcher als dynamische Ausrüstung
 
 - Pfeile haben Rang (F–S), Qualität und bei hoher Qualität einen Effekt (Durchschlag, Frost, Widerhaken). Preis und Bonusschaden folgen den Ausrüstungsfaktoren. Der einfache F-Pfeil kostet weiter 1 Gold und gibt +0. Gleiche Pfeile stapeln, verschiedene bleiben getrennt. Pfeilmacher führen bessere Pfeile und Köcher, jeder Waffenschmied einen einfachen Köcher. Gefallene Bogenschützen hinterlassen manchmal ein Bündel besserer Pfeile.
@@ -48,11 +56,13 @@
 
 Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extension**. Der Planner interpretiert die Spielerhandlung, die Engine bucht deterministische Fakten (Regeln, Würfel, Besitz, Geld, Kampf, Quests, Zeit), der Erzähler erzählt, der Extraktor erfasst gültige Weltfolgen. Keine Abhängigkeiten, kein Server, keine Datenbank; läuft im Browser (SillyTavern) und in Node (Tests).
 
-Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.318`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
+Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.319`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
 
 Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c2.1-weapons`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.4-sections`, Deltas `delta-2.4-trade`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
 
 ## Installation
+
+**Von .318 auf .319** den vollständigen Erweiterungsordner ersetzen und SillyTavern neu laden. Karte, Preset und Lorebook bleiben bestehen. Bestehende Chats laufen weiter.
 
 **Von .317 auf .318** den vollständigen Erweiterungsordner ersetzen und SillyTavern neu laden. Karte, Preset und Lorebook bleiben bestehen. Bestehende Chats laufen weiter: einfache Pfeile wandern in den Köcher, soweit er sie fasst. Ohne Köcher sind nur noch 5 Pfeile griffbereit, der Rest liegt im Beutel.
 

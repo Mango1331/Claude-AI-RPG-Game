@@ -770,7 +770,7 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         // .281 (GPT-280-05): the band this attack's area would strike, as the booked record names it (area_band below)
         const physicalTargets = burst ? uniqIds([targetId,...(enc.line ? burstCaught({...state,encounter:enc},targetId,actorId) : extra.burst || [])])
             .filter(id=>enc.combatants[id] && areaVictim(ctx,actor,enc.combatants[id],[],true)) : null;
-        if (extra.validateOnly) return { legal:true, targets:burst ? physicalTargets : isArea ? plannedAreaTargets : [targetId], cost, band, moved, ...(isArea ? { area_band:selectedBand } : {}) };
+        if (extra.validateOnly) return { legal:true, targets:burst ? physicalTargets : isArea ? plannedAreaTargets : [targetId], cost, band, moved, ...(isArea ? { area_band:selectedBand } : {}), ...(arrow ? { ammo: { item: arrow.key, used: ammoUsed } } : {}) };
         // commit movement + costs
         if (groupMove) {
             const change = repositionPc(enc, 'pc', -1, null);
@@ -818,16 +818,28 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         record.raw_text = rawPowerText(skill, actor.fixed.stats, power) + (ammoUsed && arrow.bonus ? ` + ${arrow.bonus} ${arrow.info.name}` : '');
         const opts = { raw, edge, profPower: prof.power, buffPowerPct, ambush: !!extra.opening, skill, area: !!(isArea || burst), pierce: ammoUsed ? arrow.pierce : 0 };
         record.strikes = [];
+        // .318 / CP318-05 (.319): an arrow's effect marks the one it struck at once (a second strike of the same shot reads
+        // it), through the end of the archer's next turn, so his own next attack profits too; existing primitives, the
+        // same named effect does not stack (Core #13)
+        const fx = ammoUsed && arrow.info.effect?.kind !== 'pierce' ? arrow.info.effect : null;
+        const strike = (foe) => {
+            const hit = resolveStrike(ctx, actor, foe, skill.attack, opts);
+            record.strikes.push(hit);
+            if (!fx || !alive(foe)) return;
+            const name = `${fx.name} Arrow`, mark = { source: actorId, expires: 'end_of_source_next_turn', name, round: enc.round };
+            addEffect(foe, fx.kind === 'temp_def' ? { ...mark, kind: 'temp_def', value: -fx.value } : { ...mark, kind: 'incoming_damage_reduction', pct: -fx.value });
+            record.arrow_effect = { name, target: foe.id, text: fx.kind === 'temp_def' ? `DEF −${fx.value}` : `takes +${fx.value}% damage` };
+        };
         if (burst) {
             // Hotfix c.6.6.18, Patch 7.1: a thrown burst strikes the one it is thrown at and those the engine fixed with it
             // (its knot: src/engine.js burstOf, however many), each with its own pipeline; no one else
-            for (const tid of physicalTargets) record.strikes.push(resolveStrike(ctx, actor, enc.combatants[tid], skill.attack, opts));
+            for (const tid of physicalTargets) strike(enc.combatants[tid]);
         } else if (isArea) {
-            for (const tid of plannedAreaTargets) record.strikes.push(resolveStrike(ctx, actor, enc.combatants[tid], skill.attack, opts));
+            for (const tid of plannedAreaTargets) strike(enc.combatants[tid]);
         } else {
             for (let i = 0; i < (skill.strikes || 1); i++) {
                 if (!alive(target)) break; // stop resolving strikes once the target is dead (Core #12)
-                record.strikes.push(resolveStrike(ctx, actor, target, skill.attack, opts));
+                strike(target);
             }
         }
         if (content.rules.fe && edge) {
@@ -838,17 +850,6 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
             });
         }
         for (const s of record.strikes) if (s.defeated) onDefeat(ctx, enc.combatants[s.target], record);
-        // .318: an arrow's effect on the one it struck (existing primitives, until the start of the archer's next turn;
-        // the same named effect does not stack, Core #13)
-        const fx = ammoUsed ? arrow.info.effect : null;
-        if (fx && fx.kind !== 'pierce') for (const hit of record.strikes) {
-            const foe = enc.combatants[hit.target];
-            if (!foe || !alive(foe)) continue;
-            const name = `${fx.name} Arrow`;
-            if (fx.kind === 'temp_def') addEffect(foe, { kind: 'temp_def', value: -fx.value, source: actorId, expires: 'start_of_source_next_turn', name, round: enc.round });
-            else addEffect(foe, { kind: 'incoming_damage_reduction', pct: -fx.value, source: actorId, expires: 'start_of_source_next_turn', name, round: enc.round });
-            record.arrow_effect = { name, target: foe.id, text: fx.kind === 'temp_def' ? `DEF −${fx.value}` : `takes +${fx.value}% damage` };
-        }
         // .318: his arrows used up in this fight, for what he may gather after it (the log keeps only its last records)
         if (ammoUsed && actorId === 'pc' && record.ammo.used) (enc.shots ||= []).push({ item: arrow.key, used: record.ammo.used, hits: record.strikes.length, round: enc.round, ...(record.ammo.info ? { info: record.ammo.info } : {}) });
         // post-attack effects (Guarded Thrust)
@@ -1867,7 +1868,7 @@ function singlePcAction(ctx, act) {
 // Stage only the acting player's phase. Earlier initiative and reactions already belong to the encounter.
 export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
     if (!Array.isArray(phase) || phase.length < 1 || phase.length > 2 ||
-        phase.some(a => !['attack','skill','item','move','sprint','sidestep','flee','ability_world','surrender','switch_weapon'].includes(a?.kind) || a.move || a.phase))
+        phase.some(a => !['attack','skill','item','move','sprint','sidestep','flee','ability_world','surrender','switch_weapon','refill'].includes(a?.kind) || a.move || a.phase))
         return {illegal:'Invalid combat sequence'};
     if (phase.some(a=>a.kind==='switch_weapon') && phase.some(a=>a.kind==='surrender'))
         return {illegal:'Choose the equipment before offering terms.'};
@@ -1910,6 +1911,8 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
                 enc.combatants[actor].current[resource]-=check.cost;
                 r.cost={amount:check.cost,resource};
             }
+            // CP318-01 (.319): the arrows this shot takes leave the projected quiver (a refill after it sees the room)
+            if(check.ammo && enc.combatants[actor].current.ammo) enc.combatants[actor].current.ammo[check.ammo.item]-=check.ammo.used;
         } else r = actor==='pc' ? singlePcAction(staged,{...act,after,explicitBudget:true})
             : act.kind==='move' ? moveAction(staged,actor,act.dir,act.target)
             : act.kind==='sprint' ? sprintAction(staged,actor,act.dir,act.target ?? null)

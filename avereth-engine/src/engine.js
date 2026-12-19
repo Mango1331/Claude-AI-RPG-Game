@@ -326,7 +326,8 @@ function worldUse(s, content, act, dice, emit) {
     const shoots = !!skill.ammo && weapon?.family === 'bow';
     // .318: from his quiver, by the rule of a fight (src/v4/ammo.js pickSort: named, chosen, else plain)
     const quiver = shoots ? combatAmmo(s, content, 'pc') : null;
-    const pick = shoots ? pickSort(content, { name: 'Alaric', current: quiver }, skill, act.ammo || null, { pc: true }) : null;
+    // CP318-02 (.319): the snapshot names his chosen sort as the fight's does (ammo_active), so the same sort is shot
+    const pick = shoots ? pickSort(content, { name: 'Alaric', current: { ...quiver, ammo_active: quiver.active } }, skill, act.ammo || null, { pc: true }) : null;
     if (pick?.illegal) return { kind: 'note', text: `${pick.illegal}. Nothing was spent or rolled.`, notice: `${skill.name}: not enough arrows (nothing spent, nothing rolled)` };
     // Patch 6: a skill on an obstacle or hazard of this place (src/v4/features.js) is the engine's check, not the story's
     // die: the skill's own stat against the feature's difficulty, fixed before; one already made harmless or destroyed
@@ -337,7 +338,7 @@ function worldUse(s, content, act, dice, emit) {
     if (cost) emit({ t: 'resource.changed', d: { id: 'pc', resource: res, value: cost.after, why: `${skill.name} on ${act.target_text}` } });
     if (shoots) {
         ammoSpent(s, content, 'pc', pick.key, skill.ammo.qty, skill.name).forEach(emit);
-        const left = loadEvent(s, content, 'pc', { ...quiver.ammo, [pick.key]: quiver.ammo[pick.key] - skill.ammo.qty }, quiver.active);
+        const left = loadEvent(s, content, 'pc', { ...quiver.ammo, [pick.key]: quiver.ammo[pick.key] - skill.ammo.qty }, act.ammo || quiver.active);
         if (left) emit(left);
     }
     let feature = null;

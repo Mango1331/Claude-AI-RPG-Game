@@ -181,7 +181,7 @@ function validatePhase(selection,state,content) {
     if (!state.encounter && first.kind==='move' && first.dir==='closer' && second.kind==='attack' && (first.target==null || first.target===second.target)
         && state.scene?.awareness?.[second.target]==='unaware') {
         // User29 P02: the step's own aim goes with it (a step without one stays without one, never the attack's foe)
-        const single = {id:selection.id,kind:'attack',skill:second.skill,target:second.target,approach:true,...(first.target==null?{move_target:null}:{}),...(second.band!==undefined?{band:second.band}:{}),...(second.aim!==undefined?{aim:second.aim}:{})};
+        const single = {id:selection.id,kind:'attack',skill:second.skill,target:second.target,approach:true,...(first.target==null?{move_target:null}:{}),...(second.band!==undefined?{band:second.band}:{}),...(second.aim!==undefined?{aim:second.aim}:{}),...(second.ammo!==undefined?{ammo:second.ammo}:{})};
         const checked = validateActionSelection(single,state,content);
         const resource = skillOf(content,second.skill,state)?.cost?.resource;
         if (checked.ok) return {...checked,preview:{...checked.preview,costs:checked.preview.cost && resource?[{amount:checked.preview.cost,resource}]:[]}};
@@ -527,6 +527,14 @@ export function validateActionSelection(selection,state,content,{ordered = false
     if(s.ammo!==undefined && (typeof s.ammo!=='string' || !s.ammo))return refusal('Invalid arrow');
     if(s.kind==='refill'){
         if(!state.encounter?.combatants?.pc)return refusal('Requires combat');
+        // CP318-01 (.319): beside a shot the whole phase decides in its order (orderedPhase): room made by the shot before
+        // it, arrows refilled before the shot after it
+        if(ordered){
+            const pc=state.encounter.combatants.pc.current;
+            if(pc.reserve===undefined)return refusal('His quiver cannot be refilled in this fight.');
+            if(s.ammo && !(pc.reserve[s.ammo]>0))return refusal(`No ${pc.arrows?.[s.ammo]?.name || 'such arrows'} left in his reserve.`);
+            return {ok:true,mapped:lowerActionSelection(s,state,content),preview:{legal:true}};
+        }
         const check=refillQuiver({enc:clone(state.encounter),content,state},{ammo:s.ammo});
         if(check.illegal)return refusal(check.illegal);
         return {ok:true,mapped:lowerActionSelection(s,state,content),preview:{legal:true,label:`Refill ${check.refill.n} ${check.refill.name}`}};
@@ -731,10 +739,17 @@ export function availableActions(state,content,draw=null) {
         actions.push({key:`use:${o.id}`,kind:'use',object:o.id,label:hint?`${o.name} (${hint})`:o.name,needsTarget:!!attack});
     }
     // .318: a refill of his quiver from his reserve, a minor action, while there is room and a spare arrow
+    // CP318-01 (.319): one per sort in his reserve, offered also with a full quiver while a shot can make room (a side
+    // action beside it); the check of the whole turn says what the refill moves
     const quiver=state.encounter?.combatants?.pc?.current;
     if(quiver?.reserve!==undefined){
-        const check=refillQuiver({enc:clone(state.encounter),content,state},{});
-        if(!check.illegal)actions.push({key:'refill',kind:'refill',label:`Refill quiver · ${check.refill.n} ${check.refill.name} · minor`});
+        const loaded=Object.values(quiver.ammo || {}).reduce((n,x)=>n+x,0),room=loaded<(quiver.quiver_cap || 0);
+        const shoots=room || Object.keys(state.encounter.combatants.pc.fixed?.actions || {}).some(id=>skillOf(content,id,state)?.ammo);
+        for(const [key,n] of Object.entries(quiver.reserve).filter(([,n])=>n>0)){
+            if(!shoots)break;
+            const name=quiver.arrows?.[key]?.name || key;
+            actions.push({key:`refill:${key}`,kind:'refill',ammo:key,label:`Refill quiver · ${name} (${n} in pouch) · minor`});
+        }
     }
     return {actions,targets,tactical,approach};
 }

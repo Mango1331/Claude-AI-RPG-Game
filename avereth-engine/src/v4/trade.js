@@ -14,7 +14,7 @@ import { claim, payClaim } from '../party_rewards.js';
 // handed over the whole stack). The command handlers (src/v4/commands.js) and the world applier (src/v4/world.js)
 // both book through here.
 import { itemTraits, equipmentSlotKnown, gearOf, freeObjectId, wareKey } from './items.js';
-import { objectSort } from './ammo.js';
+import { objectSort, conjured } from './ammo.js';
 import { normText } from '../util.js';
 import { hallOf, lastingClaim, placeName } from './domain.js';
 import { trainingOfferWhy, usedLessons, lessonKey } from './growth.js';
@@ -1045,6 +1045,9 @@ export function bookSale(s, emit, { items = null, ref, units, buyer, gold, what,
     if (purse !== null && purse < gold) return { error: `${s.entities[buyer]?.name || buyer} has only ${purse} gold, not the ${gold} gold of the price` };
     const lot = (items || [{ ref, units, splitId }]).map(it => ({ ...it, ref: objectRef(s, it.ref) }));
     if (!lot.length || new Set(lot.map(it => it.ref)).size !== lot.length) return { error: 'empty or duplicate sale lines' };
+    // CP318-03 (.319): arrows his quiver conjured are no ware, on any path of a sale (an old or a told bid, a mixed lot)
+    const fade = lot.find((it) => conjured(s.objects[it.ref]));
+    if (fade) return { error: `${s.objects[fade.ref].name} is conjured by his quiver and finds no buyer` };
     for (const it of lot) {
         if (!Number.isInteger(it.units) || it.units <= 0 || heldUnits(s, it.ref) < it.units) return { error: 'the complete lot is no longer held' };
         const o = s.objects[it.ref];

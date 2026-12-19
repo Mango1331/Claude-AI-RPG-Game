@@ -472,7 +472,7 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
         if (r.cost) parts.push(`${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after}`);
         if (r.actor === 'pc' && r.siphon) parts.push(`drains ${r.siphon} HP`);
         if (r.actor === 'pc' && r.refund) parts.push(`regains ${r.refund.amount} ${r.refund.resource.toUpperCase()} after the kill`);
-        if (r.ammo) parts.push(`${shotText(r.ammo)} fired${r.arrow_effect ? `; ${r.arrow_effect.name} on ${name(r.arrow_effect.target)}: ${r.arrow_effect.text} until his next turn` : ''}`);
+        if (r.ammo) parts.push(`${shotText(r.ammo)} fired${r.arrow_effect ? `; ${r.arrow_effect.name} on ${name(r.arrow_effect.target)}: ${r.arrow_effect.text} through the end of Alaric's next turn` : ''}`);
         // Hotfix c.6.6.18: an offensive item, thrown: its one use is spent, and its burst strikes these and no one else
         if (r.item) parts.push(`${r.item_name || 'the item'} ${r.used_up || 'used up'}; its burst strikes exactly the ${(r.strikes || []).length} below, no one else is hit or burned`);
         if (r.after_move) parts.push(`then steps back: ${r.after_move.change}`);

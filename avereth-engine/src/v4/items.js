@@ -1,3 +1,4 @@
+import { ammoFromName } from './ammo.js';
 import { gearComparison } from '../gear_view.js';
 import { mintGear, gearFeature } from '../gear.js';
 // How a thing behaves when Alaric uses it (Patch 3, live run of 18.10.2026: "I use the flint and steel to make a small
@@ -399,6 +400,9 @@ export function itemProfile(content, { name, rank: explicitRank, kind = 'item', 
         };
         return { ...p, value_gold: valueOf(content, p) };
     }
+    // CP318-04 (.319): arrows and quivers through the gear market's own profile (src/v4/ammo.js), as every other piece
+    const am = ammoFromName(content, name, { rank: rank || 'F', quality: q.tier });
+    if (am !== undefined) return am;
     const tpl = templateProfile(content, gearOf(content, name)?.id);
     if (tpl) return tpl;
     const g = gearKindOf(content, name);

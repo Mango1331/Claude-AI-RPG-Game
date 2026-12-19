@@ -102,7 +102,7 @@ export function sortInfo(content, key, profile = undefined) {
 /** The effect line of a sort: "+2 damage · Frost: DEF −2". */
 export function sortText(info) {
     const fx = info.effect;
-    const line = fx ? `${fx.name}: ${fx.kind === 'pierce' ? `ignores ${fx.value} DEF` : fx.kind === 'temp_def' ? `target DEF −${fx.value}` : `target takes +${fx.value}% damage`}` : null;
+    const line = fx ? `${fx.name}: ${fx.kind === 'pierce' ? `ignores ${fx.value} DEF` : fx.kind === 'temp_def' ? `target DEF −${fx.value} through your next turn` : `target takes +${fx.value}% damage through your next turn`}` : null;
     return [info.bonus ? `+${info.bonus} damage` : '+0', line, info.conjured && 'conjured · not for sale'].filter(Boolean).join(' · ');
 }
 
@@ -112,6 +112,30 @@ export function shotText(a) {
     const n = a.used || 0;
     const what = a.name ? `${n} × ${a.name}${a.bonus ? ` (+${a.bonus})` : ''}` : `${n} arrow${n === 1 ? '' : 's'}`;
     return what + (a.kept ? ` · ${a.kept} kept by the quiver` : '');
+}
+
+/**
+ * CP318-04 (.319): an arrow or a quiver by its name, as the shared profile path reads every other piece (items.js
+ * itemProfile: an offer the story makes, a thing it establishes, a find): its Rank (named, else F), its quality word and
+ * an effect only where the engine's own name for it stands and its quality can carry one (superior, exceptional; a
+ * quiver's from its Rank on). Never conjured. The plain F arrow stays its template (undefined: the old path); a name
+ * that is no arrow or quiver is undefined too.
+ */
+export function ammoFromName(content, name, { rank = 'F', quality = 'common' } = {}) {
+    const a = ammoTable(content);
+    if (!a || typeof name !== 'string') return undefined;
+    const said = normText(name.replace(/\([^)]*\)/g, ' ')).replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const ends = (word) => new RegExp(`\\b${word}s?$`).test(said);
+    const canFx = (a.effect_chance?.[quality] || 0) > 0;
+    const has = (n) => new RegExp(`\\b${normText(n).replace(/[^a-z' ]+/g, ' ').trim()}\\b`).test(said);
+    if (ends('quiver')) {
+        const fx = canFx ? (a.quiver?.effects || []).find((e) => has(e.name) && (!e.min_rank || rankIndex(rank, content) >= rankIndex(e.min_rank, content))) : null;
+        return quiverProfile(content, { rank, quality, effect: fx?.id || null }) || undefined;
+    }
+    const base = Object.entries(a.bases || {}).find(([, b]) => b.released !== false && (b.words || []).some((w) => ends(w)))?.[0];
+    if (!base) return undefined;
+    const fx = canFx ? (a.effects || []).find((e) => has(e.name)) : null;
+    return ammoProfile(content, { base, rank, quality, effect: fx?.id || null }) || undefined;
 }
 
 // ------------------------------------------------------------------------------------------------ what he carries
@@ -174,6 +198,12 @@ export function quiverOfPiece(content, piece) {
     }
     if (piece.profile?.slot === 'quiver') return piece.profile;
     return piece.slot === 'quiver' ? { kind: 'gear', base: 'quiver', title: piece.name, rank: piece.rank || 'F', quality: 'common', slot: 'quiver', capacity: piece.capacity ?? Q(content).capacity?.common ?? 20, effects: [] } : null;
+}
+
+/** "superior F-Rank Quiver (Deep Quiver)": a quiver's name by its profile, its effect beside it. */
+export function quiverName(content, p) {
+    const fx = p?.effects?.[0]?.name;
+    return `${p.quality} ${p.rank}-Rank ${p.title || Q(content).title || 'Quiver'}${fx ? ` (${fx})` : ''}`;
 }
 
 /** The values a quiver's effect of one kind gives at its Rank (several entries add up). */

@@ -93,7 +93,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const area=options.find(a=>a.key===choice.action)?.anyArea;
         const focus=Object.hasOwn(choice,'moveTarget') ? choice.moveTarget :
             m.dir==='closer' && !area && !choice.way ? s.target || choice.target : null;
-        const step={kind:m.kind,id:uid(),...(['use','switch_weapon'].includes(m.kind)?{object:m.object}:{}),...(m.skill?{skill:m.skill}:{}),
+        const step={kind:m.kind,id:uid(),...(['use','switch_weapon'].includes(m.kind)?{object:m.object}:{}),...(m.skill?{skill:m.skill}:{}),...(m.kind==='refill' && m.ammo?{ammo:m.ammo}:{}),
             ...(m.kind==='move' || mobilitySkill(m) ? {dir:m.dir || 'away',target:focus??null,...choice.way?{direction:choice.way}:{}} : {})};
         return {id:s.id,kind:'phase',steps:choice.minorFirst?[step,s]:[s,step]};
     }
@@ -619,6 +619,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             selection.terms=Object.entries(choice.quantities || {}).filter(([,qty])=>qty!==0).map(([object,qty])=>({object,qty,mode:'offer'}));
         }
         if(kind==='negotiation_answer')selection.accept=a.accept;
+        if(kind==='refill' && a.ammo)selection.ammo=a.ammo;
         if(kind==='attack')selection.approach=false;
         // .318 (Munition): a bow attack takes the arrow he picked in the arrow row; none picked, the quiver's active sort
         // (the engine's rule, pickSort). A pick no longer in the quiver is dropped, never refused

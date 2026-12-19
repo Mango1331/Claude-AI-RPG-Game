@@ -23,7 +23,8 @@
         "tests/v4/mv317_growth.test.js",
         "tests/v4/stat_growth195.test.js",
         "tests/v4/u38_start_styles.test.js",
-        "tests/v4/u38_bow_growth.test.js"
+        "tests/v4/u38_bow_growth.test.js",
+        "tests/v4/u38_practice.test.js"
       ]
     },
     "spielerhoheit": {

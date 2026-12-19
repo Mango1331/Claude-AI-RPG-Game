@@ -43,7 +43,7 @@ export function learning({ model: { growth: g }, select, action, ask, act, note,
         ['skills', 'Skills', 'Practice'], ['stats', 'Attributes', 'Train']];
     return split(title('Study & practice', 'Practice duration') +
         duration.html +
-        note(g.calm ? 'Practice or study prepares a turn. Time passes when you send it.' : 'Resume learning after combat.'),
+        note(g.calm ? 'Practising a Skill you know runs at once, like a rest; a disturbance can cut it short. Study, goals and lessons prepare a turn.' : 'Resume learning after combat.'),
     list.filter(([group]) => l[group].length).map(([group, label, verb]) => `<h4>${label}</h4>` +
         l[group].map(what => {
             const text = what.name || what.label;

@@ -47,6 +47,16 @@ export const PULSE_VERSION = 2; // 2 (.269): additive chance with region counts 
 const PHASES = ['day', 'evening', 'night'];
 const PAUSES = new Set(['rest', 'sleep', 'wait']);
 const LEARNING = new Set(['train', 'study']);
+/**
+ * U38-04 (.321): his own practice of a Skill he knows (train, a Skill of his sheet, no teacher, no manual) is a pause of
+ * the world like a rest: exposed to the turn's window, cut short by it (only the minutes practised count). A lesson, a
+ * manual's study and a new technique stay a quiet learning step (GV-04).
+ */
+export function selfPractice(s, c) {
+    return c?.type !== 'go' && c?.kind === 'train' && !c.teacher && !c.material && typeof c.learn === 'string' && !!s.entities?.pc?.sheet?.skills?.[c.learn];
+}
+const pausing = (s, c) => PAUSES.has(c.kind) || selfPractice(s, c);
+const pauseWord = (kind) => (kind === 'train' ? 'practice' : kind);
 const HARD_STOP = new Set(['trade', 'pay', 'guild.register', 'offer.accept']);
 const KILL = new Set(['ATTACK', 'DEFEAT', 'KILL', 'HUNT', 'SLAY', 'CULL']);
 // Package C (plan §6 C table): what a pause's window may bring, by the safety of where he pauses, and which kinds cut
@@ -203,7 +213,7 @@ export function pulseBegin(s, content, ordered, envx) {
     // GV-04: a learning step keeps a learning message quiet as before, never a real journey, pause or other world
     // activity in the same message (a leg out on the road, a rest, a search or gathering is exposed as it would be
     // without the lesson; CP317-01: also beside a lesson the handler refuses)
-    const exposed = ordered.some((c) => ['go', 'journey.continue'].includes(c.type) || (c.type === 'activity' && !LEARNING.has(c.kind)));
+    const exposed = ordered.some((c) => ['go', 'journey.continue'].includes(c.type) || (c.type === 'activity' && (!LEARNING.has(c.kind) || selfPractice(s, c))));
     if (!P.reason && !exposed && ordered.some((c) => c.type === 'activity' && LEARNING.has(c.kind))) P.reason = 'learning';
     // MV-07 (E3/G4): his answer to an offered development alone (a Skill, a Passive, the class) is no time in the world;
     // with any world step in the same message PULSE stays as it is
@@ -219,7 +229,7 @@ export function pulseLeg(ctx, c, go, s) {
 
 /** The activity handler books a pause (rest, sleep, wait with the engine's minutes): before its time.advanced. */
 export function pulsePause(ctx, c, minutes, s) {
-    if (ctx.pulse && PAUSES.has(c.kind) && minutes > 0) ctx.pulse.pauses.push({ seq: c.seq ?? 0, kind: c.kind, minutes, start: s.clock.minute });
+    if (ctx.pulse && pausing(s, c) && minutes > 0) ctx.pulse.pauses.push({ seq: c.seq ?? 0, kind: c.kind, minutes, start: s.clock.minute });
 }
 
 /**
@@ -232,7 +242,7 @@ export function pulsePause(ctx, c, minutes, s) {
  */
 export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered, dice = null) {
     const P = ctx.pulse;
-    if (!P || !PAUSES.has(c.kind) || !(minutes > 0)) return null;
+    if (!P || !pausing(s, c) || !(minutes > 0)) return null;
     pulsePause(ctx, c, minutes, s);
     // a leg authorized earlier in the message is the first exposure (pulseFinish decides it); a second pause keeps the
     // first one's decision
@@ -789,11 +799,11 @@ function lineFor(s, content, d, exposure, held, later) {
         return `REST INTERRUPTED (the engine's; ${where}) — at ${formatClock(x.minute)}, after ${x.after_min} of the ${x.of_min} min he chose for his ${x.kind} (booked: ${x.after_min} min${resting ? ', recovery for those minutes only' : ''}): ${cause(x)}.${watch} Tell this cause as what ends his ${x.kind}; he gets no more of it,${wait} what he does now is his decision.`;
     }
     // .278 B1 (1D, D3-B): the weather his shelter keeps off happens and passes; the rest goes on as booked
-    if (exposure.type === 'pause' && d.sheltered) return `PULSE (the engine's; ${where}) — during his ${exposure.pause.kind} the weather turns: a storm, driving rain or biting cold. His shelter (${typeof d.sheltered === 'string' ? d.sheltered : 'where he camps'}) keeps it off: he stays dry, the weather passes outside, and the ${exposure.pause.kind} goes on as booked (it is not cut short).`;
+    if (exposure.type === 'pause' && d.sheltered) return `PULSE (the engine's; ${where}) — during his ${pauseWord(exposure.pause.kind)} the weather turns: a storm, driving rain or biting cold. His shelter (${typeof d.sheltered === 'string' ? d.sheltered : 'where he camps'}) keeps it off: he stays dry, the weather passes outside, and the ${pauseWord(exposure.pause.kind)} goes on as booked (it is not cut short).`;
     const what = dungeon && DUNGEON_TEXT[d.kind] ? `${DUNGEON_TEXT[d.kind](d)}. No foe: the level's foes come only as the engine adds them` : KIND_TEXT[d.kind];
     if (exposure.type === 'pause') {
         const at = later ? ` (at the end of step ${exposure.pause.seq}, before his next steps)` : '';
-        return `PULSE (the engine's; ${where}) — before he settles or as his ${exposure.pause.kind} ends${at}, ONE thing happens that he notices: ${what}. The ${exposure.pause.kind} itself is as booked.`;
+        return `PULSE (the engine's; ${where}) — before he settles or as his ${pauseWord(exposure.pause.kind)} ends${at}, ONE thing happens that he notices: ${what}. The ${pauseWord(exposure.pause.kind)} itself is as booked.`;
     }
     // package B: the wandering minion comes to him here (not ahead where he arrives); the one encounter of this turn
     if (dungeon && d.wander) return `PULSE (the engine's; ${where}) — DANGER: ${d.wander.who} of this level ${d.wander.many ? 'come' : 'comes'} to him here, where he is (the engine's encounter for this reply; exactly these, nothing else, and no other foe). What he does about it is his decision.`;

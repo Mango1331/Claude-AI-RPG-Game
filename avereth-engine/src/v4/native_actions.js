@@ -2,6 +2,7 @@ import { gearLimits, limitResources } from '../gear.js';
 import { fieldAction, playerPanelLine } from './field_action.js';
 import { previewOnCopy } from './commands.js';
 import { normText, hash32 } from '../util.js';
+import { skillOf } from '../content.js';
 import { carriedObjects, tradeObject, heldUnits } from './trade.js';
 import { playerTurnV4 } from './turn.js';
 import { groundAccess } from './features.js';
@@ -111,9 +112,22 @@ export function takeBlocked(state, o) {
     return others.some((id) => traderHere(state, id)) ? 'trader' : 'person';
 }
 
+/**
+ * E6 (action catalog §3.3): "until dawn" and "until morning" are the planner command's own `until` (the activity handler
+ * books the same minutes through engineMinutes: rules.time.until dawn 06:00, morning 08:00); MV-17: the engine's other
+ * ends of the day too, each to its next occurrence. #rest and #practice (U38-04): {minutes, until} or null.
+ */
+function durationArg(arg) {
+    const until = /^until\s+(dawn|morning|noon|evening|night|end_of_day)$/i.exec(arg.trim());
+    if (until) return {minutes:null,until:until[1].toLowerCase()};
+    const duration = /^(\d{1,4})\s*(m|min|minutes?|h|hours?)?$/i.exec(arg.trim());
+    const minutes = duration && Number(duration[1]) * (/^h/i.test(duration[2] || '') ? 60 : 1);
+    return minutes && minutes <= 1440 ? {minutes} : null;
+}
+
 /** Direct controls reuse the story action handler and its ordinary event log. */
 export function nativeAction(state, content, text, msg, { hintSlot = true } = {}) {
-    const input = /^#(field|outfit|equip|unequip|take|drop|use|rest|passives|class|skills|quiver)\b([^#]*)$/i.exec(text.trim());
+    const input = /^#(field|outfit|equip|unequip|take|drop|use|rest|practice|passives|class|skills|quiver)\b([^#]*)$/i.exec(text.trim());
     if (!input) return null;
     const name = input[1].toLowerCase();
     const arg = input[2].trim();
@@ -177,16 +191,22 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
         if (!o || o.holder?.entity !== 'pc' || !heldUnits(state, o.id)) return panel('Use #use <inventory id> for a healing item or food he carries.');
         if (!restoreOf(content, o) && useOf(content, o) !== 'food') return panel(`#use is for healing items and food. ${o.name} is used in a turn of its own (the inventory's "Use" or free text).`);
         action = {type:'use',object:o.id,qty:1};
+    } else if (name === 'practice') {
+        // U38-04 (.321): practising a Skill he knows, mechanically like #rest: the same time and PULSE (a window outside
+        // can cut it short, a sheltered room keeps it calm), its PP by the day rule for the minutes he practised; a panel
+        // unless the window opens. A teacher, a manual or a new technique stays a turn of the story (Study & practice).
+        const m = /^(.+?)\s+(until\s+\S+|\d{1,4}\s*(?:m|min|minutes?|h|hours?)?)$/i.exec(arg);
+        const skills = state.entities.pc.sheet.skills || {};
+        const ref = m?.[1].trim() || '';
+        const key = skills[ref] ? ref : Object.keys(skills).find((k) => normText(skillOf(content, k, state)?.name || '') === normText(ref));
+        const span = m && durationArg(m[2]);
+        if (!key || !span) return panel('Use #practice <Skill he knows> <minutes, Nh or until …>, e.g. #practice Evasive Step 1h (up to one day). A teacher, a manual or a new technique is a turn of the story (Study & practice).');
+        if (adminBlocked(state)) return panel('Not with foes at hand: this is a turn of the story (or of the fight\'s controls). Nothing was done.');
+        action = {type:'activity',kind:'train',what:null,learn:key,learn_rank:null,teacher:null,tags:null,aspects:null,material:null,...span};
     } else {
-        // E6 (action catalog §3.3): "until dawn" and "until morning" are the planner command's own `until` (the activity
-        // handler books the same minutes through engineMinutes: rules.time.until dawn 06:00, morning 08:00)
-        // MV-17: the engine's other ends of the day too (rules.time.until), each to its next occurrence
-        const until = /^until\s+(dawn|morning|noon|evening|night|end_of_day)$/i.exec(arg);
-        const duration = /^(\d{1,4})\s*(m|min|minutes?|h|hours?)?$/i.exec(arg);
-        const minutes = duration && Number(duration[1]) * (/^h/i.test(duration[2] || '') ? 60 : 1);
-        if (until) action = {type:'activity',kind:'rest',minutes:null,until:until[1].toLowerCase()};
-        else if (!minutes || minutes > 1440) return panel('Use #rest <minutes>, e.g. #rest 30 or #rest 2h (up to one day), or #rest until dawn / morning / noon / evening / night.');
-        else action = {type:'activity',kind:'rest',minutes};
+        const span = durationArg(arg);
+        if (!span) return panel('Use #rest <minutes>, e.g. #rest 30 or #rest 2h (up to one day), or #rest until dawn / morning / noon / evening / night.');
+        action = {type:'activity',kind:'rest',...span};
     }
     // .281 Etappe 10 (Fachplan B 2F): the hint slot's switch reaches a #rest turn too (an open window is narrated).
     // Gegenreview 2 (Nr. 9): the turn is a panel below unless its window opens; only a narrated turn gets a hint
@@ -198,7 +218,7 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
         const shown = turn.display || {};
         const lines = Object.keys(shown).length
             ? [...turn.outcome.actions.map((a) => { const seq = /^(\d+)\. /.exec(a)?.[1]; return seq && shown[seq] ? shown[seq] : a; }),
-                ...(turn.outcome.engine_lines || []).filter((l) => !/^(TIME|RECOVERY) — /.test(l))]
+                ...(turn.outcome.engine_lines || []).filter((l) => !/^(TIME|RECOVERY|PRACTICE) — /.test(l))]
             : [...turn.outcome.actions,...(turn.outcome.engine_lines || [])];
         // AP-16: the same player-panel filter as #field (no internal ids, no direction to the narrator)
         turn.command = panel(lines.map(playerPanelLine).join('\n')).command;

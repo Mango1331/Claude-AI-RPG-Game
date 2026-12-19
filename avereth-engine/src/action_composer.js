@@ -367,7 +367,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
                 :isClassDecision(offer)?sendSystem('#class later')
                 :isSkillOffer(offer)?sendSystem(`#skills decline ${offer}`)
                 :proposeTyped({kind:'development.decline',offer},`Decline ${offerName(offer)}`,{immediate:true}),
-            learn:(selection,what,duration)=>proposeTyped(selection,`Learn ${what}${duration?` (${duration})`:''}`),
+            // U38-04 (.321): practising a Skill he knows is the #practice command, mechanically like #rest (a panel unless
+            // the turn's window opens); a goal, a manual, a teacher or a new technique stays the typed turn of the story
+            learn:(selection,what,duration)=>selection.kind==='train' && !selection.teacher && state()?.entities?.pc?.sheet?.skills?.[selection.learn]
+                ? sendSystem(`#practice ${selection.learn} ${selection.until?'until '+selection.until:selection.minutes}`,adminBlocked(state())?FOES:null)
+                : proposeTyped(selection,`Learn ${what}${duration?` (${duration})`:''}`),
             // .281 Etappe 7 (ENT-356): giving up a learning goal is the System command, confirmed in the pane
             abandonGoal:id=>sendSystem('#abandon '+id),
             // GV-03 (.317): new class options from new evidence, his System command (the rule decides, src/commands.js)

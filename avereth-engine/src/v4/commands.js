@@ -57,7 +57,7 @@ import { makeResolver } from '../delta.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
 import { quiverOf, fillPlan, loadEvent, recoverEvents, sortInfo } from './ammo.js';
 import { freeObjectId, useOf, usedUpByUse, spoiled, unitsOf, profileOf, rankRefusal, itemProfile, restoreOf, restoreEffect, namedSource, equipmentSlotKnown, offerCard, equipmentComparison, gearOf, gearProfile, wornPiece, pieceReturn } from './items.js';
-import { itemEffectOf } from '../content.js';
+import { itemEffectOf, skillOf } from '../content.js';
 import { learningActivity, stoneActivation, openGoals, inFight } from './growth.js';
 import { effectiveStats } from '../passives.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
@@ -67,7 +67,7 @@ import { classOffer, classSelection, acceptClass } from './class_growth.js';
 import { foreignOwner, PRICE_TOLD, paidWorkLine, treatmentText, redeemTreatment, paidServices, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, unitsText, bookSale, bidSale, bidText, tradeTermsWhy, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines } from './trade.js';
 import { sceneStep, sceneSprint, sceneHandle, tacticalHere } from './scene_handles.js';
 import { fieldChoices, fieldChoice, fieldEvents, playerPanelLine } from './field_action.js';
-import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
+import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, selfPractice, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
 import { bookStealth } from '../checks.js';
 import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, keyOf, placeState, featuresAt } from './features.js';
@@ -1873,17 +1873,32 @@ const HANDLERS = {
         // goes on (typed fields: no learn, teacher, material and no thing of its own, what); an activity with a thing of
         // its own ("I study the old map") is the ordinary activity, never progress of a goal it does not name
         if (envx?.c && LEARNING.has(c.kind) && (c.learn || c.teacher || c.material || (!c.what && openGoals(s).length))) {
-            const minutes = engineMinutes(content, s, c);
-            const r = learningActivity(s, content, c, minutes, s.clock.minute);
+            const planned = engineMinutes(content, s, c);
+            let r = learningActivity(s, content, c, planned, s.clock.minute);
             if (r.status !== 'resolved') return { status: r.status, reason: r.reason, line: r.line };
+            // U38-04 (.321): his own practice of a Skill he knows is a pause of the world like a rest (pulse.js
+            // selfPractice): the turn's window is decided before its time, and a window that cuts it short books only the
+            // minutes he practised, their PP by the same day rule (rules.growth.train_pp); a lesson, a manual and a new
+            // technique stay as they were (GV-04)
+            const practice = selfPractice(s, c);
+            const cut = practice && planned > 0 && ctx.pulse ? pulseClaimPause(s, content, ctx, emit, c, planned, ctx.env.commands, envx?.dice || null) : null;
+            const minutes = cut && !cut.at_end ? cut.after_min : planned;
+            if (minutes !== planned) r = learningActivity(s, content, c, minutes, s.clock.minute);
             emit({ t: 'time.advanced', d: { minutes, why: c.kind } });
             ctx.auth.booked_min = (ctx.auth.booked_min || 0) + minutes;
             ctx.auth.timeCap = Math.max(ctx.auth.timeCap, ctx.auth.booked_min);
             ctx.expectedKeys[String(c.seq)] = 'activity';
-            ctx.engineLines.push(`TIME — ${c.kind}: ${minutes} min (now ${formatClock(s.clock.minute)})`);
+            ctx.engineLines.push(cut && !cut.at_end ? `TIME — ${c.kind}: cut short after ${minutes} of ${planned} min (now ${formatClock(s.clock.minute)})` : `TIME — ${c.kind}: ${minutes} min (now ${formatClock(s.clock.minute)})`);
             r.events.forEach(emit);
             ctx.engineLines.push(r.engine);
-            return { status: 'resolved', cap: minutes, line: `${r.line} ${minutes} minutes pass; it is now ${formatClock(s.clock.minute)}. Narrate it at that length.` };
+            if (!practice) return { status: 'resolved', cap: minutes, line: `${r.line} ${minutes} minutes pass; it is now ${formatClock(s.clock.minute)}. Narrate it at that length.` };
+            const gained = r.events.filter((e) => e.t === 'skill.progress').map((e) => `+${e.d.gained} PP${e.d.to.prof > e.d.from.prof ? `, now P${e.d.to.prof}` : ''}`);
+            const name = skillOf(content, c.learn, s)?.name || c.learn;
+            const display = [`Practice · ${name} ${cut && !cut.at_end ? `interrupted after ${minutes} of ${planned} minutes` : `${minutes} minutes`}`, `now ${pauseClock(s.clock.minute)}`,
+                gained.length ? gained.join(', ') : `no PP yet (once a day after ${content.rules.growth?.train_pp?.min_minutes ?? 60} min of practice)`,
+                ...(cut ? [`${cut.at_end ? 'interrupted at the end' : 'Reason'}: ${CAUSE_LABELS[cut.cause] || 'see story'}`] : [])].join(' · ');
+            if (cut && !cut.at_end) return { status: 'resolved', cap: minutes, display, line: `${r.line.replace(/ Narrate the practice;.*$/, '')} CUT SHORT by the engine after ${minutes} of the ${planned} minutes (REST INTERRUPTED below): it is now ${formatClock(s.clock.minute)}. Narrate the practice up to that moment and what ends it; he does not get the rest of it.` };
+            return { status: 'resolved', cap: minutes, display, line: `${r.line} ${minutes} minutes pass; it is now ${formatClock(s.clock.minute)}. Narrate it at that length${cut ? '; as it ends comes what REST INTERRUPTED below names' : ''}.` };
         }
         if (envx?.c && c.kind === 'craft' && c.material) {
             const material = s.objects[c.material];

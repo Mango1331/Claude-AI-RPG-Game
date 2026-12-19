@@ -1,0 +1,13 @@
+Die wölfe reagieren wieder nicht obwohl sie mich gespottet haben. das ist das selbe design wie davor. die sollten da agressiver sein. nur intelligente wesen sollten
+
+wenn ich Animationen auf 3x stelle sollte diese Einstellung bleiben bis ich es wieder änder. hier resetet es nach einmal
+
+mittlerweile ruckelt es gut. ich habe viele Programme offen aber sollte der browser hier wirklich so viel RAM brauchen? habe ich einstellungen in Chrome falsch? würde das Ruckeln besser werden wenn wir in eine APP bauen statt ST gerüst? weil dann müssen wir nicht zu viel optimieren und ich ertrage es fürs erste.
+
+Die quest Diasble a false Signal... ist gefailt wegen einem intelligence check... ist das wirklich der sinn? wir kann das fehlschlagen es ist eine einfache aufgabe. ist die challange nicht eher weil es in einem gebiet passiert das für F zu viel ist? Es ist nervig und das einzige was man sagen könnte ist das time vergeht und in derzeit im gebiet PULSE kommen kann. aber mann könnte auch einfach machen du hast einen try und entweder es funktioniert oder nicht und es kommt ein Encounter oder so. oder nochmal ganz anders lösen als ein check keine Ahnung
+
+Uhrzeiten und geschlossene läden sind auch eine Erweiterung die dann mit rasten Änderungen usw kommt
+
+wenn man sich vorbeischleicht an den Gegnern wird in der Szene nicht angeboten weiter zu gehen sondern nur zurück. also muss ich über den Atlas und die dungeon map das nächste wählen. Der Boss ist nun nicht da. das darf nicht passieren ich bin ein Rogue und meine Quest ist ein Bounty. den einzigen Vorteil den rogue hat ist das er wahrscheinlich alle Stealth checks cleared auf dem weg. der mage könnte die goblins als E einfach weg machen der rogue hat Probleme gegen gruppen auf dauer mit Ressourcen. In Level 2 ist continue auf einmal da mit vorbeischleichen und ich muss nicht mit dem Atlas das machen. da ist wahrscheinlich einfach nicht alles schön verbunden. vllt ist es auch mal zeit eine UI/mechanic Prüfung zu machen und codes oder claude loszuschicken nicht zu schauen ob alles perfekt und performant ist sondern ob alles verbunden und abgerundet ist. Weil viele dinge haben wir schon oder sehen gar nicht das wir sie nicht haben da wir sehr viele Erweiterungen auf sehr kurze zeit gemacht haben und die KIs natürlich auch nicht perfekt arbeiten deswegen machen wir ja Reviews
+
+Ich bekomme im dungeon im Moment ganz viele declined dungeone way und Schema. sollte geprüft werden.

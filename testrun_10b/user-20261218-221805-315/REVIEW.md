@@ -143,3 +143,13 @@ Nach Run-Ende prüfen:
 - Freie Erkundung nicht bloß in neue Pflichtquests umwandeln. Spielerinitiative, Entdeckungen, natürliche Begegnungen und freiwillige Aktivitäten ermöglichen. Konkrete neue Inhalte und UI-Lösungen nach Ist-Analyse kreativ erarbeiten.
 
 Dies ist eine vom Nutzer ausdrücklich formulierte Schwerpunktverschiebung für die nächste Entwicklungsphase, nicht nur ein einzelner Atlas-Button. Technische Lösung noch offen; keine Implementierung während U37.
+
+### U37-23 – Gildenbeförderung direkt über das Guild Board
+
+Userfeedback: Die Gildenbeförderung (Promotion) muss nach Nutzerbeobachtung bisher per Freitext angefragt werden. Gewünscht ist ein eigener Button im Guild Board oder ein eigener Promotion-Tab.
+
+Gewünschter Ablauf: Promotion auswählen; der Clerk prüft die fünf erledigten Aufträge und verwendet wie bei der Registrierung erneut den Powerstone, um den E-Rank des Charakters festzustellen. Kurze atmosphärische Short Commentary statt eines unnötig langen Narrator-Dialogs. Der Spieler soll die Beförderung bewusst beantragen können.
+
+Nach Run-Ende vorhandene Promotionsregeln und Registrierung/Powerstone-Ablauf prüfen und wiederverwenden. Fünf Aufträge und E-Rank sind das konkrete Nutzerbeispiel, keine neu festgelegten globalen Rangvoraussetzungen. Tatsächliche Voraussetzungen, Fortschritt und fehlende Bedingungen aus der Engine anzeigen; Charakterrang und Gildenrang unterscheiden. Beförderung ausschließlich nach autoritativer Prüfung buchen, keine doppelte Promotion oder Umgehung durch UI/Replay. Freitextweg erhalten. Button vs. eigener Tab und genaue Commentary-Umsetzung offen.
+
+Kleine Komfortergänzung zur bestehenden Gilde, keine Wiederaufnahme einer großen Gildenentwicklungsphase (U37-22). Keine Produktänderung während des laufenden Tests.

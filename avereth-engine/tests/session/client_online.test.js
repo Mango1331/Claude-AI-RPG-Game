@@ -196,6 +196,9 @@ test('online client: a stopped turn still offers its telling after a reload', { 
         await p.keyboard.press('Escape');
         await idle();
         assert.ok(await p.evaluate(() => globalThis.avereth.game.session.notices().some((n) => n.kind === 'stopped')));
+        // a stopped telling called the planner and the narrator: not "engine only" (online run 19.12.2026)
+        const phase = await p.evaluate(() => document.getElementById('avc-phase').textContent);
+        assert.match(phase, /last turn not told \(\d+\.\d s, 2 model calls\)/, phase);
         await p.reload();
         await p.waitForSelector('body[data-ready=true]', { timeout: 30000 });
         await p.click('#avc-continue');

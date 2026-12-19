@@ -2,8 +2,9 @@
 
 Branch `experiment/avereth-open-architecture`, Basis `experiment/211-openrouter-helper-single-runner` @ `65b5d621`
 (Build 4.3.0-c.6.6.322). Der reguläre Produktbranch ist unverändert. Keine Datei der Figuren-, Rig-, Animations- oder
-Bühnenarbeit von Codex wurde geändert. Es gab keinen kostenpflichtigen Modellaufruf; alle Messungen stammen aus Skripten
-und aus Aufzeichnungen.
+Bühnenarbeit von Codex wurde geändert. Bis zum ersten Abschluss gab es keinen kostenpflichtigen Modellaufruf; alle Messungen
+dort stammen aus Skripten und Aufzeichnungen. Danach wurden Online-Tests mit einer Obergrenze von 1 $ freigegeben: verbraucht
+wurden **0,12 $** (Abschnitt 5.7).
 
 ---
 
@@ -32,14 +33,22 @@ Gebaut wurde Folgendes:
    Die Spielregeln in SillyTavern bleiben ohne Konfigurationsänderung unverändert; das belegen ein Wächtertest und alle 1238
    alten Tests. In ST sichtbar geändert sind nur zwei Anzeigefehler: der Heldenname statt „Alaric“ und eine Pluralform.
 
+5. **Ein Online-Lauf mit echtem Modell** (0,12 $ von 1 $ freigegeben) hat den eigenständigen Host und den Client erstmals
+   gegen das Projektmodell geprüft. Gefunden und behoben: Der Client schickte ohne Einstellung keine Reasoning-Vorgabe,
+   deshalb scheiterten 5 von 6 Weltlesungen. Dazu kamen sechs Wortlautfehler im Engine-Block, die auch SillyTavern
+   betreffen, und mehrere Bedienfehler. Nach den Korrekturen wurden **18 von 18 Weltlesungen** übernommen
+   (Abschnitt 5.7).
+
 Messbar gilt:
 
-- Release-Suite: **1238/1238 → alle alten Tests grün, plus 63 neue**.
+- Release-Suite: **1238/1238 → alle alten Tests grün, plus 83 neue**.
 - Kernschleife offline: **0 Modellaufrufe**, Median unter 150 ms pro Zug.
 - Referenzroute online: **16 → 12 Modellaufrufe** und **225 s → 169 s** simulierte Wartezeit.
 - Eine Kampfrunde über die GUI kostet **2 → 0 Aufrufe**.
 - Eine Aktion starten: **1 Taste** statt 3–4 Klicks.
 - Lesbarkeitsaudit des Clients: **0 Verstöße**.
+- Online mit echtem Modell, gleiche GUI-Route: **27 → 16 Aufrufe, 0,0161 $ → 0,0092 $**; erzählter Zug im Browser nach
+  den Korrekturen im Median **17,5 s statt 87,6 s**.
 
 ---
 
@@ -248,9 +257,10 @@ bewertet. Verworfen bzw. zurückgestellt wurden:
 
 | | Basis `65b5d621` | Experiment |
 |---|---|---|
-| Release-Profil | 1238/1238, 132,8 s | **1301/1301**, 122,6 s |
+| Release-Profil | 1238/1238, 132,8 s | **1321/1321**, 141,8 s (nach dem Online-Lauf; vorher 1301/1301) |
 | davon unverändert alte Tests | 1238 | 1238, keiner gelockert oder entfernt |
-| Thema `sitzung` (neu) | – | 63 Tests in 8 Dateien, davon 1 Browser-End-to-End |
+| Thema `sitzung` (neu) | – | 69 Tests in 9 Dateien, davon 4 im Browser (1 End-to-End offline, 3 online gegen einen Schein-Anbieter) |
+| Online-Befunde (neu) | – | 20 Tests in `online_block`, `arch4_failsoft`, `ap04_booked_since`, `session`, `gateway_prompt`, `client_online`; jede Prüfung einer Korrektur scheitert auf dem Stand davor, dazu eine Gegenprobe |
 
 ### 5.2 Modellaufrufe und Wartezeit (Referenzroute, `tools/session_perf.mjs`)
 
@@ -324,12 +334,136 @@ diese Zeit. Der Richter schätzte mit lockereren Kriterien mindestens 7 Wege. Ic
 | Testpaket entpackt, Server ohne Schlüssel | Neue Kampagne, Erschaffung, getippter Befehl „go to the guild hall“ → Gildenhalle; 0 Aufrufe, keine Seitenfehler, kein HTTP-Fehler; `/client/local.config.json` → 404; Spielstand geschrieben |
 | `npm run smoke:st:isolated` (gepinntes SillyTavern 1.19.1 in einer Sandbox, Mock-Provider) | **OK, Kampagne `campaign_current` 81/81 Prüfungen**, Exit 0, kein Schlüssel, persönliche Installation unberührt |
 
+### 5.7 Online-Lauf mit echtem Modell (nach dem Bericht, mit Freigabe)
+
+Nach Abgabe des Berichts wurden Online-Tests mit einer Obergrenze von **1 $** freigegeben. Alle bezahlten Aufrufe liefen
+über einen eigenen Kosten-Wächter vor OpenRouter. Der Wächter:
+
+- fixiert die Route des Projektprofils (`tools/st_live/live/openrouter.mjs`: Anbieter Wafer, keine Ausweichanbieter);
+- schreibt jeden Aufruf mit Tokens, Kosten und Zeiten mit, samt Anfrage und Antwort;
+- lehnt ab 0,90 $ jeden weiteren Aufruf ab.
+
+Der Schlüssel lag nur beim Proxy der Umgebung, nie im Browser oder im Repository.
+
+**Verbraucht: 0,12 $ in 193 Aufrufen** (Obergrenze 1 $; 191 über den Wächter, 2 direkte Prüfaufrufe).
+
+| Lauf | Werkzeug | Aufrufe | Kosten | Ergebnis |
+|---|---|---|---|---|
+| run1, Session „nachher“ | `tools/session_online.mjs` | 29 | zusammen 0,052 $ | 25 Eingaben, 11/11 Weltlesungen übernommen, Stopp, Rückspulen, Speichern → Laden mit gleichem Fingerprint |
+| run2, Session „vorher“ (wie ST heute) | `tools/session_online.mjs --only before` | 27 | (gleichzeitig) | gleiches Ergebnis (Stufe 3, 60 Gold) |
+| browser1, Client mit Standardeinstellungen | `tools/client_online.mjs` | 22 | (gleichzeitig) | **5 von 6 Weltlesungen gescheitert** (siehe unten), sonst ohne Seitenfehler |
+| Routenvergleich (A/B, 3 × 20 Aufrufe) und 4 Einzelprüfungen | Skript im Scratchpad | 64 | 0,041 $ | kein klarer Vorteil einer Route, solange der Anbieter schnell ist |
+| browser2, Client nach den Korrekturen | `tools/client_online.mjs` | 20 | 0,011 $ | **7 von 7 Weltlesungen übernommen**, 0 Notaufrufe, Neuladen identisch |
+| run3, Session „nachher“ nach den Korrekturen | `tools/session_online.mjs --only after` | 28 | 0,017 $ | 22 Eingaben, **11/11 Weltlesungen übernommen**, 0 Notaufrufe; erzählter Zug im Median 14,8 s, erste Wörter nach 5,7 s; „Go to Glassmere“ aus der Halle wird jetzt als Weg in die Straßen erzählt; Speichern → Laden gleich |
+
+**Route vorher/nachher mit echtem Modell** (dieselben 16 GUI-Eingaben, Session im ST-Profil gegen Session-Standard):
+
+| | Modellaufrufe | erzählte Züge | Modellzeit | Kosten |
+|---|---|---|---|---|
+| vorher (jeder Weg und jede GUI-Runde erzählt) | 27 | 13 | 487 s | 0,0161 $ |
+| nachher (`visited`, lokale Runden) | **16** | **7** | **386 s** | **0,0092 $** |
+| Änderung | −41 % | −46 % | −21 % | −43 % |
+
+Ein erzählter Zug kostet 0,0012–0,0015 $. Ein lokaler Zug kostet 0 Aufrufe und 23–56 ms Engine-Zeit.
+
+Die simulierte Ersparnis aus 5.2 (−25 % Wartezeit) bestätigt sich in der Richtung. Die Modellzeit sinkt hier nur um
+21 %, weil der Anbieter während der Läufe zeitweise langsam war:
+
+- zwischen 16:05 und 16:25 UTC liefen 17 von 24 Erzähleraufrufen im langsamen Modus (Median 32,9 s statt 6,2 s);
+- dadurch lag der Median pro erzähltem Zug bei 43 s; der letzte persönliche ST-Playtest lag bei 45,2 s.
+
+Ein Routenvergleich gegen 17:00 UTC (fixierter Anbieter, Durchsatz-Sortierung, freie Wahl; je 10 Erzähler- und 10 Extraktoraufrufe)
+fand **keinen** belastbaren Unterschied: Alle drei Varianten landeten bei Wafer, das inzwischen wieder schnell war
+(Erzähler-Median 5,2 / 4,6 / 4,8 s). Die fixierte Route bleibt deshalb unverändert.
+
+**Prompt-Cache:** 69–83 % der Erzähler-Prompttokens kamen aus dem Cache. Das spart beim günstigen Anbieter nur etwa
+1,4 % der Kosten, verkürzt aber die Zeit bis zum ersten Wort.
+
+#### Befunde
+
+38 Befunde aus vier Blickwinkeln, jeder einzeln gegengeprüft:
+
+- 33 bestätigt;
+- 3 widerlegt (WR-4: der vorgesehene Ausweichweg; WR-6 und COST-2: Doppelungen mit anderer Ursache);
+- 2 unsicher (WR-5, als NF-4 bestätigt und behoben; OBS-1 per Direktaufruf widerlegt: OpenRouter liefert Kosten und
+  Reasoning-Tokens auch ohne Zusatzflag).
+
+Die wichtigsten Befunde und ihre Behebung:
+
+| Befund | Wirkung im Lauf | Behebung | Test, der vorher scheitert |
+|---|---|---|---|
+| **B1/WR-1** Client sendet ohne Einstellung keine Reasoning-Vorgabe | Extraktor verbraucht 4000 Reasoning-Tokens, 11 von 12 Aufrufen enden mit `length`; 5 von 6 Weltlesungen scheitern; erzählter Zug im Median 87,6 s | Client sendet die Vorgabe des Presets (`low`) bei jedem Aufruf, der Server reicht sie weiter | `client_online.test.js` |
+| **WR-2/B9** Notaufruf nach Erschöpfung wiederholt dieselbe Anfrage | zwei identische leere Antworten | Notaufruf mit Hinweis „nicht abwägen“ und 6000 Tokens (`runtime.js`, E1) | `arch4_failsoft.test.js` |
+| **WR-5/NF-4** veraltete Korrektur „left open … action 1“ | Erzähler hört sie noch Züge später | eigener Wortlaut für gescheiterte Lesung; die Zeile entfällt, sobald ein späterer Schritt derselben Art gebucht ist (E2) | `arch4_failsoft.test.js`, Aufzeichnung als Fixture |
+| **NF-1** „Go to Glassmere“ aus der Gildenhalle | Geschichte lässt den Helden in der Halle, Engine bucht ihn auf die Straße | GO-, gekoppelte GO- und WAY-TIME-Zeile sagen „out of … into the streets of …“ (E5) | `online_block.test.js` |
+| **NF-2** erfundene Belohnungen und „neue“ Aushänge | „The capture pays best“, obwohl er am wenigsten zahlt | Regelzeile an der Liste, Belohnungen der Engine, wenn das Brett heute gelesen wurde (E6) | `online_block.test.js` |
+| **NF-6** Max-HP nach Stufenaufstieg | Block widerspricht sich (72/85 unter 72/95) | STATE NOW nimmt das Maximum aus dem Bogen (E3) | `online_block.test.js` |
+| **NF-7** abgeschnittene Bezeichnungen | „the the biggest of them, heavy-shouldered, i“ | ein Artikel, Schnitt an Wort- oder Satzteilgrenze, Szenenkennung bei gleichem Bild (E4) | `online_block.test.js` |
+| **NF-5** Lore-Aktivierung anders als ST | fremde Reichs-Lore in 13 Glassmere-Anfragen | ganzes Wort, Suchtiefe 2, Budget wie ST; Paritätstest gegen die ST-Simulation (60 Zufallsfälle) | `gateway_prompt.test.js` |
+| **NF-9** abgebrochene Erzählung | Buchungen gälten als „already shown“ | Eingabe wird markiert; nächster Zug hört „BOOKED, NOT YET TOLD“ | `session.test.js` |
+| **B2/B6** Knöpfe unter der entstehenden Antwort | „kleines leeres Kästchen“, anklickbar | keine Knöpfe beim Erzählen, Cursor in der Zeile | `client_online.test.js` |
+| **B3/WR-3/B5** „Apply again“ unter jeder gescheiterten Antwort | Knöpfe ohne Wirkung, doppelte Chips | nur an der neuesten Antwort; sonst ein ruhiger Hinweis mit Grund | `client_online.test.js` |
+| **B4/WR-7, B7, B8** Statuszeile und Fortsetzen | „1 waiting“ beim einzigen Zug; Weltlesung fehlte in der Zeit; nach Neuladen kein Weg zur Erzählung | ehrliche Zeile (Weltlesung, „engine only“, „not told“); „This turn was not told yet. [Narrate it]“; Fortsetzen landet am Ende | `client_online.test.js` |
+| **WR-10/B11** Werkzeuge zeigten die Fehler nicht | browser1 meldete einen sauberen Lauf | beide Werkzeuge zählen Weltlesungen und brechen bei erschöpftem Reasoning mit Exit 1 ab | – |
+
+Nach den Korrekturen (browser2):
+
+| | browser1 (vorher) | browser2 (nachher) |
+|---|---|---|
+| Weltlesungen übernommen | 1 von 6 | **7 von 7** |
+| Extraktoraufrufe mit `length` | 11 von 12 | **0 von 7** (höchstens 2230 Reasoning-Tokens) |
+| Notaufrufe des Extraktors | 6 | **0** |
+| erzählter Zug, Median (Wandzeit im Browser) | 87,6 s | **17,5 s** (max. 25,0 s) |
+| erste Wörter sichtbar, Median | 12,6 s | **6,2 s** |
+| lokaler Schritt, Median | 139 ms | 181 ms |
+| Seitenfehler / fehlgeschlagene Anfragen | 0 / 0 | 0 / 0 |
+| Neuladen: Revision und Fingerprint gleich | ja | ja |
+
+Die schnellere Wandzeit hat zwei Ursachen, die sich nicht sauber trennen lassen: Die gescheiterten Lesungen mit ihren
+Notaufrufen fallen weg, und der Anbieter lief bei browser2 im schnellen Modus. Die Weltlesungen sind dagegen eindeutig
+der Effekt der Korrektur: Jeder Extraktoraufruf trug jetzt die Vorgabe `low`.
+
+Der Weg in die Straßen (E5) wirkt in run3: Die Zeile lautet „GOES — out of Adventurers' Guild hall into the streets of
+Glassmere“, und die Geschichte führt den Helden aus der Halle auf den Platz. Im ersten Lauf blieb er in der Halle.
+
+Die Gildenbrett-Regel wirkt im Lauf: Auf die Frage nach Arbeit nennt die Schreiberin alle vier Belohnungen richtig
+(200/110/135/135 Gold), und „The grotto pays best“ stimmt. Die „Narrate again“-Fassung derselben Szene erfindet aber
+weiter einen Aushang-Rhythmus („Fresh notices go up by the hour“). Das ist Modellrauschen, das eine Regelzeile nicht
+vollständig verhindert.
+
+**Nicht behoben, bewusst:**
+
+- **WR-4:** Scheitert die Lesung einer erzählten erfolgreichen Jagd, erreichen die gezeigten Tiere die Welt nie. Der Spieler
+  sucht erneut. Das ist der vorgesehene Ausweichweg; seit den Korrekturen scheitern Lesungen kaum noch.
+- **WR-8, NF-8:** Modellfehler in sonst treuen Antworten: ein nicht erzählter Weg, falsche Anzahlen, Positionen, Uhrzeiten.
+- **WR-9:** Eine Lesung brauchte 3754 von 4000 Tokens. Der Notaufruf hat jetzt 6000; in den Nachläufen lag das Maximum bei 2836.
+- **LAT-2/LAT-3:** Ob Reasoning `minimal` für den Erzähler reicht, braucht ein Qualitätsurteil über viele Antworten. Das
+  wäre eine größere bezahlte Messung und ist nicht gemacht.
+- Die Überschrift `CORRECTIONS` steht weiter über Zeilen, die keine Korrekturen sind (zum Beispiel BOOKED SINCE). Eine
+  Umbenennung ändert jeden Erzählerprompt in ST und gehört in einen eigenen Playtest.
+
+**Endlauf nach dem Online-Lauf:**
+
+| Lauf | Ergebnis |
+|---|---|
+| `npm run test:release` | **1321/1321**, 141,8 s, 0 Fehler, 0 Abbrüche, 0 Skips |
+| `node --test tests/session/*.test.js` | **69/69**, darunter 4 Browser-Tests |
+| `npm run smoke:st:isolated` | **OK, Kampagne `campaign_current` 81/81 Prüfungen**, Exit 0, kein Schlüssel |
+| browser2 / run3 (bezahlt) | 7/7 und 11/11 Weltlesungen übernommen, 0 Seitenfehler, Neuladen und Laden mit gleichem Fingerprint |
+
+**Beide Hosts:** Alle Engine-Korrekturen (E1–E6) liegen in der geteilten Engine und wirken auch in SillyTavern. NF-9 betrifft
+nur den eigenständigen Host: ST behält gestoppte Antworten und setzt die Marke nie. Der isolierte ST-Smoke danach:
+**OK, Kampagne `campaign_current` 81/81 Prüfungen**.
+
 ---
 
 ## 6. Nachteile und Risiken
 
-1. **Online ist ungetestet.** Gateway, Erzählerprompt und Extraktorweg der Session sind nur gegen Skripte geprüft. Online
-   ist im Client deshalb als *Beta* gekennzeichnet. **SillyTavern bleibt der primäre Online-Host.**
+1. **Online ist nur kurz getestet.** Drei Läufe mit einem Modell über einen Anbieter, zusammen 0,12 $ (5.7). Die Weltlesung
+   und die Bedienung sind jetzt belegt, die Erzählqualität über lange Sitzungen nicht. Modellfehler bleiben (falsche
+   Anzahlen, erfundene Aushang-Rhythmen), und der Anbieter wechselt zeitweise in einen langsamen Modus (Median 32,9 s statt
+   6,2 s pro Erzählung). Online bleibt im Client als *Beta* gekennzeichnet. **SillyTavern bleibt vorerst der primäre
+   Online-Host.**
 2. **Lokale Wege verlieren Erzählung.** Das ist gewollt, aber bei langen lokalen Strecken sieht der nächste erzählte Zug wegen
    `bookedSince` (Obergrenze 4 Zeilen) nur die letzten Buchungen. Der Engine-Block enthält die aktuelle Szene, daher ist der
    Schaden gering. Eine höhere Obergrenze ist verworfen (siehe 4).
@@ -365,6 +499,9 @@ In dieser Reihenfolge, jeder Schritt einzeln reversibel:
 1. **Sofort übernehmbar, ohne Risiko:** die Fehlerbehebungen (Spielername statt „Alaric“, Pluralform im Hub). Außerdem
    `local_travel.js` und `deskClerk` als *Code*: Beide sind in ST ohne Konfigurationsänderung wirkungslos, und der
    Wächtertest belegt das.
+   **Ebenso die Engine-Korrekturen aus dem Online-Lauf (E1–E6, 5.7):** Sie ändern nur, was der Erzähler liest, und den
+   Notaufruf des Extraktors. Sie sind einzeln getestet, und der ST-Smoke bleibt grün. In ST sollte man trotzdem einen
+   Playtest abwarten, weil sich der Wortlaut jedes Erzählerprompts ändert.
 2. **In ST testweise einschalten:** `travelNarration: 'visited'` **zusammen mit** `rules.guild.staff_desk` in einem
    Playtest (U39). Danach entscheiden, ob Rückwege ohne Erzählung sich gut anfühlen. Messgröße: Wartezeit pro Weg und das
    Spielergefühl.
@@ -375,7 +512,9 @@ In dieser Reihenfolge, jeder Schritt einzeln reversibel:
 5. **Danach:** Freitext-Schnellpfad für Verwaltungsaktionen (mit Live-Messung), die Bühne von Codex in den Client einhängen,
    Prompt-Präfix-Wiederverwendung messen.
 
-**Nicht übernehmen**, ohne vorher live zu messen: den Online-Modus des Clients als Ersatz für ST.
+**Nicht übernehmen**, ohne länger live zu spielen: den Online-Modus des Clients als Ersatz für ST. Der kurze Online-Lauf
+zeigt, dass der Weg funktioniert und günstiger ist (−43 % Kosten auf derselben Route). Über Erzählqualität und lange Sitzungen
+sagt er wenig.
 
 ---
 
@@ -388,6 +527,9 @@ node --test tests/session/*.test.js                    # Thema sitzung
 node tools/session_perf.mjs --json perf.json           # Route, U38, Speichern
 sh client/start.sh                                     # Offline-Client auf http://127.0.0.1:8417
 sh tools/package_client.sh                             # Testpaket
+# Online, KOSTENPFLICHTIG: nur über einen Proxy, der den Schlüssel ergänzt und eine Kostengrenze erzwingt
+node tools/session_online.mjs --endpoint <proxy>/v1/chat/completions --out <dir> [--only after|before]
+node tools/client_online.mjs  --endpoint <proxy>/v1/chat/completions --out <dir>
 ```
 
 ## Anhang B – Commits
@@ -404,8 +546,18 @@ sh tools/package_client.sh                             # Testpaket
 | `32306862` | Befehle nach Art der Aktion, Hub bleibt nach Ablehnung offen, Offline-Gefahr als Test |
 | `3b494d57` | Review-Korrekturen: Client-Sicherheit, Enter behält GUI-Wahl, ehrliche Offline-Gefahren, Session-Status |
 | `9bcfbd61` | Tests: Personengefahr offline, Doppelklick auf die Jetzt-Leiste |
+| `d6a7163c` | Abschlussbericht und interaktive Vorschau |
+| `539237c9` | Online-Lauf: Reasoning-Vorgabe für jeden Aufruf, Lore wie SillyTavern, Online-Werkzeuge |
+| `18d2ffcd` | Client online: keine Knöpfe an entstehenden Antworten, „Apply again“ nur, wo es wirkt |
+| `17671acf` | Weltlesung nach Reasoning-Erschöpfung (E1), veraltete Offen-Zeile (E2) |
+| `14f0650a` | Review-Korrekturen zu E2, README Online (Beta) |
+| `0d3d3db5` | Engine-Block-Wortlaut E3–E6 |
+| `2c4f18ba` | Review-Korrekturen zu E4–E6, abgebrochene Erzählung als nicht erzählt (NF-9) |
+| (letzter) | Statuszeile nach Abbruch, Bericht und Vorschau zum Online-Lauf |
 
 ## Anhang C – Medien
 
 `media/01_titel.jpg` … `media/13_zugstatistik.jpg`: eine Offline-Kampagne vom Titel bis zur Abgabe. Dazu kommen ein
-getippter Befehl, ein abgelehnter Satz und die Zugstatistik. Die interaktive Vorschau liegt in `preview.html`.
+getippter Befehl, ein abgelehnter Satz und die Zugstatistik. `media/14_online_erzaehlt.jpg` … `media/16_online_nach_neuladen.jpg`:
+der Online-Lauf nach den Korrekturen (entstehende Antwort ohne Knöpfe, Brett mit den Belohnungen der Engine, nicht erzählter
+Zug nach dem Neuladen). Die interaktive Vorschau liegt in `preview.html`.

@@ -78,6 +78,12 @@ th,td{text-align:left;padding:.55em .7em;border-bottom:1px solid var(--line);ver
 th{color:var(--gold);font-weight:600}
 td b{color:var(--hi)}
 .note{font-size:14px;color:var(--dim)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:1.4em}
+.shots figure{margin:0;background:var(--bg3);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption{padding:.6em .9em;font-size:14px;color:var(--dim)}
+.shots figcaption b{color:var(--ink)}
+.online .figs{margin:1.2em 0 1.6em}
 footer{color:var(--dim);font-size:14px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 4.6em}.row .bar{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}.gal{scroll-behavior:auto}}
@@ -87,7 +93,7 @@ footer{color:var(--dim);font-size:14px}
 </head>
 <body>
 <nav aria-label="Abschnitte"><div class="scroll">
-<a href="#start">Ergebnis</a><a href="#route">Route</a><a href="#bilder">Bilder</a><a href="#architektur">Architektur</a><a href="#aenderungen">Änderungen</a><a href="#messwerte">Messwerte</a><a href="#risiken">Risiken</a><a href="#empfehlung">Empfehlung</a>
+<a href="#start">Ergebnis</a><a href="#route">Route</a><a href="#bilder">Bilder</a><a href="#architektur">Architektur</a><a href="#aenderungen">Änderungen</a><a href="#messwerte">Messwerte</a><a href="#online">Online</a><a href="#risiken">Risiken</a><a href="#empfehlung">Empfehlung</a>
 </div></nav>
 
 <header class="band hero" id="start">
@@ -95,7 +101,7 @@ footer{color:var(--dim);font-size:14px}
 <h1>Engine zuerst, offline bewiesen</h1>
 <p class="lead">Avereths Kernschleife läuft jetzt ohne SillyTavern und ohne Sprachmodell: Erschaffung, Gilde, Auftrag, Reise, Kampf, Abgabe, Stufe 2. Gespielt wird mit Zifferntasten oder getippten Befehlen, ohne einen einzigen Modellaufruf. Online fallen bekannte Wege und GUI-Kampfrunden aus der Wartezeit.</p>
 <p class="do">Zu entscheiden: lokale Reise und Gildenschreiber in einem ST-Playtest einschalten. Das Paritäts-Replay bauen, bevor ein Orchestrator den anderen ersetzt.</p>
-<p class="note">Branch <code>experiment/avereth-open-architecture</code> · Build 4.3.0-c.6.6.322 · Produktbranch und Codex-Dateien unverändert · kein bezahlter Modellaufruf</p>
+<p class="note">Branch <code>experiment/avereth-open-architecture</code> · Build 4.3.0-c.6.6.322 · Produktbranch und Codex-Dateien unverändert · Online-Test mit Freigabe: 0,12&nbsp;$ von 1&nbsp;$</p>
 </div>
 <figure>
 <img src="media/04_gildenhalle_jetzt_leiste.jpg" alt="Der neue Client in der Gildenhalle: links das Erzähl-Log, rechts der Hub, unten die Jetzt-Leiste mit nummerierten Aktionen" width="2560" height="1600">
@@ -110,7 +116,7 @@ footer{color:var(--dim);font-size:14px}
 <div><b>−25 %</b><span>simulierte Wartezeit, 225 s → 169 s</span></div>
 <div><b>2 → 0</b><span>Aufrufe pro GUI-Kampfrunde</span></div>
 <div><b>1 Taste</b><span>bis zur wichtigsten Aktion statt 3–4 Klicks</span></div>
-<div><b>1301/1301</b><span>Release-Tests, alle 1238 alten unverändert grün</span></div>
+<div><b>1321/1321</b><span>Release-Tests, alle 1238 alten unverändert grün</span></div>
 </div>
 </section>
 
@@ -204,7 +210,7 @@ footer{color:var(--dim);font-size:14px}
 <div class="scroll"><table class="stack">
 <thead><tr><th>Messgröße</th><th>Vorher</th><th>Experiment</th><th>Quelle</th></tr></thead>
 <tbody>
-<tr><td>Release-Tests</td><td>1238/1238, 132,8 s</td><td><b>1301/1301</b>, 122,6 s</td><td>npm run test:release</td></tr>
+<tr><td>Release-Tests</td><td>1238/1238, 132,8 s</td><td><b>1321/1321</b>, 141,8 s</td><td>npm run test:release</td></tr>
 <tr><td>Interne Gegenprüfung</td><td>–</td><td><b>17 Befunde, alle behoben</b>, 14 mit Test, der vorher fehlschlägt</td><td>BERICHT.md §3.5</td></tr>
 <tr><td>Modellaufrufe, Referenzroute</td><td>16</td><td><b>12</b> online · <b>0</b> offline</td><td>session_perf</td></tr>
 <tr><td>Simulierte Wartezeit, Referenzroute</td><td>225,2 s</td><td><b>168,9 s</b> online · <b>0 s</b> offline</td><td>session_perf, U38-Mediane</td></tr>
@@ -218,16 +224,49 @@ footer{color:var(--dim);font-size:14px}
 <tr><td>Speichern, U38-Größe 1,16 MB</td><td>–</td><td><b>14 ms</b> Hauptthread</td><td>session_perf</td></tr>
 <tr><td>200 Züge offline, 1,39 MB</td><td>–</td><td>Zug etwa 65–80 ms · Fold 6–8 ms · Speichern 17 ms</td><td>session_perf</td></tr>
 </tbody></table></div>
-<p class="note">Die Wartezeiten sind mit den U38-Medianen pro Rolle simuliert. Gemessen ist, welche Züge ein Modell brauchen; wie schnell ein Modell live ist, wurde nicht gemessen.</p>
+<p class="note">Die Wartezeiten dieser Tabelle sind mit den U38-Medianen pro Rolle simuliert. Live gemessen ist die Route im nächsten Abschnitt.</p>
 </div>
 </section>
 
-<section class="band" id="risiken">
+<section class="band online" id="online">
+<div class="wrap">
+<h2>Online mit echtem Modell</h2>
+<p>Nach dem Bericht wurden Online-Tests bis 1&nbsp;$ freigegeben. Alle Aufrufe liefen über einen Kosten-Wächter mit fester Route (Projektprofil, Anbieter Wafer) und harter Grenze bei 0,90&nbsp;$. Geprüft wurden der eigenständige Host ohne Oberfläche und der Client im echten Browser, jeweils vor und nach den Korrekturen.</p>
+<div class="figs" aria-label="Kennzahlen des Online-Laufs">
+<div><b>0,12&nbsp;$</b><span>verbraucht in 193 Aufrufen, Grenze 1&nbsp;$</span></div>
+<div><b>27 → 16</b><span>Aufrufe auf derselben GUI-Route, Kosten −43&nbsp;%</span></div>
+<div><b>1/6 → 18/18</b><span>Weltlesungen übernommen, vor und nach der Korrektur</span></div>
+<div><b>87,6 → 17,5&nbsp;s</b><span>erzählter Zug im Browser, Median</span></div>
+<div><b>12,6 → 6,2&nbsp;s</b><span>bis zu den ersten Wörtern im Browser, Median</span></div>
+<div><b>81/81</b><span>ST-Smoke nach den Engine-Korrekturen</span></div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Befund</th><th>Im Lauf</th><th>Behoben</th></tr></thead>
+<tbody>
+<tr><td>Keine Reasoning-Vorgabe ohne Einstellung</td><td>Extraktor verbraucht 4000 Tokens, 5 von 6 Weltlesungen scheitern</td><td><b>Vorgabe des Presets bei jedem Aufruf</b></td></tr>
+<tr><td>Notaufruf wiederholt dieselbe Anfrage</td><td>zwei gleiche leere Antworten</td><td><b>Hinweis und 6000 Tokens</b> (Engine)</td></tr>
+<tr><td>„Go to Glassmere“ aus der Gildenhalle</td><td>Geschichte bleibt in der Halle, Engine bucht die Straße</td><td><b>„out of … into the streets of …“</b>, live bestätigt</td></tr>
+<tr><td>Erfundene Belohnungen am Brett</td><td>„The capture pays best“, zahlt aber am wenigsten</td><td><b>Regelzeile und Belohnungen der Engine</b>; Rest-Rauschen bleibt</td></tr>
+<tr><td>Max-HP, Bezeichnungen, veraltete Korrektur</td><td>„72/85 unter 72/95“, „the the biggest of them, … i“</td><td><b>Engine-Block korrigiert</b>, wirkt auch in ST</td></tr>
+<tr><td>Lore anders als in ST</td><td>fremde Reichs-Lore in 13 Anfragen</td><td><b>Aktivierung wie ST</b>, Paritätstest</td></tr>
+<tr><td>Knöpfe an entstehenden Antworten, „Apply again“ ohne Wirkung, Statuszeile</td><td>leeres Kästchen, tote Knöpfe, „1 waiting“</td><td><b>Client bereinigt</b>, Browser-Tests</td></tr>
+<tr><td>Abgebrochene Erzählung</td><td>ihre Buchungen gälten als schon gezeigt</td><td><b>„BOOKED, NOT YET TOLD“</b></td></tr>
+</tbody></table></div>
+<p class="note">38 Befunde aus vier Blickwinkeln, 33 bestätigt. Jede Korrektur hat einen Test, der auf dem Stand davor scheitert. Die schnellere Wandzeit kommt teils aus der Korrektur, teils daraus, dass der Anbieter beim Nachlauf im schnellen Modus lief (sein langsamer Modus: Median 32,9&nbsp;s statt 6,2&nbsp;s pro Erzählung).</p>
+<div class="shots">
+<figure><img src="media/14_online_erzaehlt.jpg" alt="Der Client erzählt online: die entstehende Antwort zeigt nur das erste Wort mit Cursor, ohne Knöpfe darunter; die Statuszeile sagt, dass der Erzähler erzählt" width="1440" height="900" loading="lazy"><figcaption><b>Entstehende Antwort</b> · Cursor in der Zeile, keine Knöpfe, ehrliche Statuszeile</figcaption></figure>
+<figure><img src="media/15_online_brett.jpg" alt="Die Gildenschreiberin nennt vier Aufträge mit den Belohnungen der Engine: 200, 110, 135 und 135 Gold; die Statuszeile zeigt Zugzeit, erste Wörter und Weltlesung" width="1440" height="900" loading="lazy"><figcaption><b>Gildenbrett</b> · Belohnungen wie in der Engine, Weltlesung in der Statuszeile</figcaption></figure>
+<figure><img src="media/16_online_nach_neuladen.jpg" alt="Nach dem Neuladen steht unter der letzten Eingabe: This turn was not told yet, mit dem Knopf Narrate it" width="1440" height="900" loading="lazy"><figcaption><b>Nach dem Neuladen</b> · der abgebrochene Zug bietet seine Erzählung an</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="risiken">
 <div class="wrap cols">
 <div>
 <h2>Risiken</h2>
 <ul>
-<li><b>Online ist ungetestet.</b> Gateway und Prompts sind nur gegen Skripte geprüft; der Client kennzeichnet Online als Beta. ST bleibt der Online-Host.</li>
+<li><b>Online ist nur kurz getestet.</b> Drei Läufe, ein Modell, ein Anbieter. Weltlesung und Bedienung sind belegt, Erzählqualität über lange Sitzungen nicht. Online bleibt Beta, ST vorerst der Online-Host.</li>
 <li><b>Lokale Wege verlieren Erzählung.</b> Nach langen lokalen Strecken sieht der Erzähler wegen der Obergrenze von 4 Zeilen nur die letzten Buchungen.</li>
 <li><b>Der Schreiber ist eine Host-Regel.</b> Wer die lokale Reise in ST einschaltet, muss das Flag mit einschalten.</li>
 <li><b>Die Chronik ist knapp</b> und wiederholt sich über lange Sitzungen.</li>
@@ -249,11 +288,11 @@ footer{color:var(--dim);font-size:14px}
 </div>
 </section>
 
-<section class="band alt" id="empfehlung">
+<section class="band" id="empfehlung">
 <div class="wrap">
 <h2>Übernahme in fünf umkehrbaren Schritten</h2>
 <ol class="steps">
-<li><div><b>Sofort:</b> die Fehlerbehebungen und den Code von lokaler Reise und Schreiber. In ST ohne Konfigurationsänderung wirkungslos; ein Wächtertest belegt das.</div></li>
+<li><div><b>Sofort:</b> die Fehlerbehebungen und den Code von lokaler Reise und Schreiber. In ST ohne Konfigurationsänderung wirkungslos; ein Wächtertest belegt das. Ebenso die Engine-Korrekturen aus dem Online-Lauf, nach einem kurzen ST-Playtest, weil sie den Erzählerprompt ändern.</div></li>
 <li><div><b>Playtest U39:</b> <code>travelNarration: 'visited'</code> zusammen mit <code>rules.guild.staff_desk</code> in ST einschalten und Wartezeit sowie Gefühl pro Weg bewerten.</div></li>
 <li><div><b>Prüfstand:</b> Jede Regeländerung läuft zusätzlich durch die Offline-Schleife, ohne Schlüssel, unter 10 s.</div></li>
 <li><div><b>Paritäts-Replay:</b> U38 über beide Hosts mit Fingerprint pro Zug. Erst wenn es grün ist, wird ST ein dünner Adapter über GameSession.</div></li>

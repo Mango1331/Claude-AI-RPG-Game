@@ -204,10 +204,17 @@ function phase() {
     const t = s.telemetry.at(-1);
     // a told turn: its time to the story, to the first words, and (once settled) the world reading after it; a turn the
     // engine settled alone says so instead of '0 model calls before the story'
+    // (online run 19.12.2026: a stopped telling with its planner and narrator calls read "engine only"; only a turn
+    // without a model call is)
     const told = Number.isInteger(t?.reply);
     const sec = (ms) => `${(ms / 1000).toFixed(1)} s`;
-    const last = s.status !== 'idle' || !t ? '' : !told ? ` · last turn: engine only, ${Math.max(1, Math.round(t.total))} ms`
-        : ` · last turn ${sec(t.total)}${t.first_text_ms != null ? `, first words after ${sec(t.first_text_ms)}` : ''}${Number.isFinite(t.world_ms) ? `, world read in ${sec(t.world_ms)}` : ''}${t.calls ? `, ${t.calls} model call${t.calls === 1 ? '' : 's'} before the story` : ''}`;
+    const used = Object.values(t?.calls_by_role || {}).reduce((n, c) => n + c, 0);
+    const calls = `${used} model call${used === 1 ? '' : 's'}`;
+    const last = s.status !== 'idle' || !t ? ''
+        : told ? ` · last turn ${sec(t.total)}${t.first_text_ms != null ? `, first words after ${sec(t.first_text_ms)}` : ''}${Number.isFinite(t.world_ms) ? `, world read in ${sec(t.world_ms)}` : ''}${t.calls ? `, ${t.calls} model call${t.calls === 1 ? '' : 's'} before the story` : ''}`
+        : t.action === 'narration_failed' ? ` · last turn not told (${sec(t.total)}, ${calls})`
+        : used ? ` · last turn ${sec(t.total)}, ${calls}, no story`
+        : ` · last turn: engine only, ${Math.max(1, Math.round(t.total))} ms`;
     const save = boot.store.state?.() || { status: 'saved' };
     const saveBadge = save.status === 'saved' ? '' : `<span class="avc-badge${save.status === 'saving' ? '' : ' avc-failed'}" title="${save.error || ''}">${save.status === 'saving' ? 'Saving…' : save.status === 'conflict' ? 'Not saved: open in another window' : 'Save failed · retried with the next turn'}</span>`;
     el.innerHTML = `<span class="avc-dot" aria-hidden="true"></span><span>${words[s.status] || s.status}${q}${last}</span>${game.gateway.offline ? '<span class="avc-badge" title="No language model: engine + chronicle">Offline</span>' : ''}${saveBadge}`;

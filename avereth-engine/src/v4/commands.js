@@ -1,3 +1,4 @@
+import {chartedTrip} from './atlas_access.js';
 import { equipmentEvent } from '../gear.js';
 import { coinMove } from './cash.js';
 import { namedFor } from './quests/blocks.js';
@@ -1268,6 +1269,15 @@ const HANDLERS = {
         // Fachplan Reise/Ort/Szene §3.9 (E2, B10): the relation the HUD or the engine chose for its step (reach, enter, continue;
         // approach = to a Dungeon's gate, below); the words of a free text keep their adapters until E3
         let chosen = chosenRelation(c);
+        // A public map proves the address only. The regular GO below still owns the
+        // trip, interruptions and eventual visit. No visit or new facts for nearby sites.
+        if (envx?.c && c.to?.new && !c.within && chosen==='reach') {
+            const chart=chartedTrip(s,content,c.to.new);
+            if(chart) {
+                for (const e of chart.events) emit(e);
+                c={...c,to:chart.id};
+            }
+        }
         // .277 (User21 R2-08, M55 "*i walk towards the mound*"): a focus in this scene named "within" the place he is at (or
         // a place around it) says nothing more than the focus alone: the same local approach as without it. A focus
         // "within" another place stays refused below

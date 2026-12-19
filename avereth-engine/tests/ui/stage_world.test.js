@@ -143,3 +143,40 @@ test('Atlas · same names in different settlements resolve to their own local ad
     assert.ok(ids.size>817);
     for(const [key,id] of ids)assert.equal(m.links.get(id),key);
 });
+
+import {chartedTrip} from '../../src/v4/atlas_access.js';
+import {playerTurnV4,replyTurnV4} from '../../src/v4/turn.js';
+import {validateActionSelection} from '../../src/action_input.js';
+import {travelById} from '../../src/v4/travel_options.js';
+
+test('U37 · a public landscape with no known child is reached for its travel time, explored and reused',()=>{
+    const s=archive(10), c=structuredClone(content);
+    c.rules.pulse.force={open:false};
+    s.quests={};
+    const before=structuredClone(s);
+    const trip=chartedTrip(s,c,'Alder Head');
+    assert.ok(trip && trip.option.minutes>0 && !book(s).reverse.get('vale-01'));
+    assert.equal(chartedTrip(s,c,'Copper Sedge'),null,'unvisited country');
+    assert.equal(chartedTrip(s,c,'Alderwatch'),null,'no directory entries');
+    const sel={kind:'go',move:'go',to:trip.option.to,id:'page'};
+    assert.equal(validateActionSelection({...sel,to:{new:'Secret cave'}},s,c).ok,false);
+    const choice=validateActionSelection(sel,s,c);
+    assert.ok(choice.ok,choice.reason);
+    assert.deepEqual(s,before);
+    const start=playerTurnV4(s,c,'I head for Alder Head.',{commands:choice.mapped.commands,c:true,msg:10});
+    assert.equal(start.state.places[trip.id].known,'reported');
+    assert.equal(start.state.scene.at,s.scene.at);
+    const end=replyTurnV4(start.state,c,{expected:{1:{arrived:true,at:trip.id,with:null}},deltas:[]},{msg:11,prose:'You arrive at Alder Head.'});
+    const here=JSON.parse(JSON.stringify(end.state));
+    assert.equal(here.scene.at,trip.id);
+    assert.equal(here.clock.minute-s.clock.minute,trip.option.minutes);
+    assert.equal(here.places[trip.id].atlas,'vale-01');
+    assert.equal(Object.values(here.places).filter(p=>p.atlas==='vale-01').length,1);
+    assert.equal(chartedTrip(here,c,'Alder Head'),null);
+    assert.ok(book(here).entries.get(trip.id).explore);
+    const walk=validateActionSelection({id:'search',kind:'area.explore',at:trip.id,tracks:true},here,c);
+    assert.equal(walk.mapped.commands[0].kind,'search');
+    assert.ok(!validateActionSelection({id:'search',kind:'area.explore',at:s.scene.at,tracks:true},here,c).ok);
+    assert.ok(travelById(here,c,s.scene.at));
+    assert.deepEqual(here.quests,{});
+});

@@ -1,3 +1,4 @@
+import {chartedTrip} from '../../../v4/atlas_access.js';
 import {stageClock} from '../animation-clock.js';
 import { sidePanel, esc } from './panel.js';
 import { floorPlan } from './dungeon.js';
@@ -479,6 +480,11 @@ function list(){
     const a=db[selected]
     text+=`<div class="detail"><small>${esc(label(selected))}</small><h3>${esc(a.n)}</h3><p>${esc(a.sub)}</p></div>`
  }
+ const terrain=db[selected || page]
+ if(!p && !vault && ['scene','wild'].includes(terrain?.t)){
+    const trip=chartedTrip(api.state,api.content,terrain.n)
+    if(trip)text+=`<div class="trip"><button data-terrain="${esc(terrain.id)}" ${model.blocked||api.blocked?'disabled':''}>Plan journey · ${esc(terrain.n)} · ${trip.option.minutes} min</button></div>`
+ }
  if(selected||vault||place&&place!==model.reverse.get(page))text+='<button id="dismiss">Map overview</button>'
  const favorites=marks.list()
  if(favorites.length){
@@ -647,6 +653,15 @@ root.addEventListener('click',e=>{
  if(!b)return
  if(b.dataset.place)return choose(b.dataset.place)
  if(board.contains(b))return
+ if(b.dataset.terrain && !b.disabled && e.detail<=1) {
+   const o=chartedTrip(api.state,api.content,db[b.dataset.terrain]?.n)?.option
+   if(o && !api.blocked && !model.blocked)api.typed({kind:'go',move:'go',to:o.to,label:o.label,stealth:el('quiet').checked},'Travel to '+o.label)
+   return
+ }
+ if(b.dataset.explore!==undefined && !b.disabled && e.detail<=1) {
+   if(!api.blocked && !model.blocked)api.typed({kind:'area.explore',at:model.here,tracks:b.dataset.explore==='1'},b.textContent)
+   return
+ }
  if(b.dataset.travel&&!b.disabled && e.detail<=1){
    const opt=panelBook.options.get(b.dataset.travel)
    if(opt&&!opt.disabled&&!model.blocked&&!api.blocked)api.go(opt.key,el('quiet').checked)

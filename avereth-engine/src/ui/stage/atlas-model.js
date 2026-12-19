@@ -1,5 +1,9 @@
 // UI-3. One projection for all the plates, search and journal. No roads or distances
 // inferred from layout, no mutation and no history reconstructed from narrator prose.
+import { knownRisk, atlasPlaces } from '../../v4/geography.js';
+import { truth } from '../../knowledge.js';
+import { visibleFact } from '../model/visibility.js';
+import { canExplore } from '../../v4/atlas_access.js';
 import { knownPlace } from '../../v4/place_book.js';
 import { travelOptions } from '../../v4/travel_options.js';
 import { dungeonMapModel } from '../model/dungeon_map.js';
@@ -39,6 +43,31 @@ export function activeAtlasQuests(s, content) {
     return questsModel(s, content).filter(q => q.status === 'active' && (!s.quests[q.id].taker || s.quests[q.id].taker === 'pc'));
 }
 
+// A report or a previous fight can tell the player about wildlife. Never dump a spawn table.
+function fieldNotes(s) {
+    const notes=new Map(),level=s.entities.pc.sheet?.level;
+    function add(id,source,species,levels,group) {
+        if (!knownPlace(s,id) || !species || !levels?.every(Number.isInteger) || levels.length!==2) return;
+        const [low,high]=levels;
+        const range=low===high?low:levels.join('–');
+        const relative=level<low?'above':level>high?'below':'near';
+        const size=group?.length===2 && group.every(Number.isInteger) ? ' · group '+(group[0]===group[1]?group[0]:group.join('–')) : '';
+        const row=source+' · '+species+' · Lv '+range+size+(level?' · '+relative+' your level ('+level+')':'');
+        if(!notes.has(id))notes.set(id,new Set());
+        notes.get(id).add(row);
+    }
+    for(const q of Object.values(s.quests||{})) {
+        const h=q.hunt;
+        if(h && q.shown) add(h.at || h.area,'Scout report',h.species,h.levels,h.group);
+    }
+    for(const e of Object.values(s.entities)) {
+        if(e.kind!=='creature' || !e.habitat || e.slot || !e.profile?.level ||
+            !truth(s,e.id,'status').some(f=>f.o==='dead' && f.source?.encounter && visibleFact(s,f)))continue;
+        add(e.habitat,'Past encounter',e.species,[e.profile.level,e.profile.level]);
+    }
+    return notes;
+}
+
 export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
     const { blocked, options, groups, party } = travelOptions(s, content);
     const known = Object.values(s.places || {}).filter(p => knownPlace(s, p.id));
@@ -75,14 +104,20 @@ export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
         if(!left.has(id))left.set(id,[]);
         left.get(id).push({name:obj.name,qty:obj.qty??1});
     }
-    const entries = new Map();
+    const entries = new Map(), notes=fieldNotes(s);
     for (const p of known) {
         const node = rooms.get(p.id);
         const [type, art] = node && !node.gate ? ['Room', 'chamber'] : description(p, view, content);
         const { name, subtitle, where } = placeCaption(p.name);
         const here = p.id === s.scene.at;
         const hints = [where, ...(p.reports || []).map(r => r.where)].filter(t => typeof t === 'string' && t.trim());
+        const risk=knownRisk(p,here);
+        if(risk) hints.push('Area danger · '+risk);
+        const row=atlasPlaces.get(p.atlas);
+        if ((here || p.visited || p.known==='visited') && row?.type==='wild' && row.description) hints.push(row.description);
+        hints.push(...(notes.get(p.id)||[]));
         entries.set(p.id, {
+            explore:here && canExplore(s,content,p.id),
             id: p.id, name, kind: p.kind,
             umlandFor: Object.hasOwn(places,p.umland_of) ? p.umland_of : null,
             near: Object.hasOwn(places,p.near) ? p.near : null,

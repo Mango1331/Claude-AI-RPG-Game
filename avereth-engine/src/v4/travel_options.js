@@ -6,6 +6,7 @@
 //
 // Layers kept apart (GPT review §7.2): existent (state.places) → known (knownPlace) → offered (this module) → reachable
 // and accessible (the GO handler at execution). A known blockade is shown with its reason, never hidden.
+import {chartedTrip} from './atlas_access.js';
 import {routePlanner} from './routes.js';
 import { knownPlace } from './place_book.js';
 import { exitsFrom, dungeonOf, trueDungeonOf, nearDungeons, roomKnown, dungeonText, wayBetween, isRoom, rankText } from './dungeon.js';
@@ -139,8 +140,6 @@ export function travelOptions(s, content) {
     // a place he may name as a destination: known, no land, no room of another Dungeon, a room only of his own and known
     const fits = (id) => {
         if (!id || id === at || !s.places[id] || s.places[id].kind === 'realm' || !knownPlace(s, id)) return false;
-        // Arch-Paket 2 (§13.3.4): an Umland is the area places hang in, not a destination of its own (open travel: Paket 3)
-        if (s.places[id].umland_of) return false;
         const d = dungeonOf(s, id);
         return !d || d === id || (d === sit.complex && roomKnown(s, id));
     };
@@ -287,6 +286,10 @@ const sameTo = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null)
 
 /** The open option a typed selection names, if it is one of the current choices (checked on choosing and sending). */
 export function travelChoice(s, content, { to = null, kind = 'go', gate = false, enter = false } = {}) {
+    if(kind==='go' && !gate && !enter && typeof to?.new==='string' && Object.keys(to).length===1) {
+        const trip=chartedTrip(s,content,to.new);
+        if(trip && trip.option.label===to.new)return trip.option;
+    }
     const { options } = travelOptions(s, content);
     return options.find((o) => o.kind === kind && (kind === 'continue' || sameTo(o.to, to)) && !!o.gate === !!gate && !!o.enter === !!enter && !o.disabled) || null;
 }

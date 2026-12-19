@@ -48,7 +48,9 @@ export function sidePanel(api,model,marks,waylist) {
             choices.map(o=>trip(o,choices.length===1)).join('');
     }
     function info(p) {
-        return p.quests.map(q=>`<button class="hot" data-quest="${esc(q.id)}">✦ ${esc(q.label+' · '+q.title)}</button>`).join('')+
+        const explore=p.explore ? ['Explore area','Look for tracks'].map((l,i)=>
+            `<button data-explore="${i}" ${blocked?'disabled':''}>${l}</button>`).join('') : '';
+        return explore+p.quests.map(q=>`<button class="hot" data-quest="${esc(q.id)}">✦ ${esc(q.label+' · '+q.title)}</button>`).join('')+
             p.hints.map(note).join('');
     }
     function visits(id) {

@@ -1,3 +1,4 @@
+import { canExplore } from './v4/atlas_access.js';
 import { weaponChange } from './combat.js';
 import { huntSearchChoice } from './v4/quarry.js';
 import { fieldChoices } from './v4/field_action.js';
@@ -289,6 +290,17 @@ export const SELECTION_TYPES = {
             return {ok:true,mapped:{route:'v4',commands},preview:{}};
         },
         bound(){ return [{seq:1,type:'guild.promote'}]; },
+    },
+    'area.explore': {
+        fields:['at','tracks'],
+        check(s,state,content) {
+            if(typeof s.tracks!=='boolean' || !canExplore(state,content,s.at)) return refusal('Explore this area on arrival.');
+            return {ok:true,mapped:{route:'v4',commands:this.bound(s)},preview:{}};
+        },
+        bound(s) {
+            const what=s.tracks?'wildlife tracks':'local landmarks';
+            return [{seq:1,type:'activity',kind:'search',what,quote:'I search for '+what}];
+        },
     },
     'hunt.search': {
         fields:['quest','species'],

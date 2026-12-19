@@ -419,7 +419,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // N5 B / N10 B (HUD matrix, ENT-421/426): before a fight "Näher gehen" and "Zurückweichen" stand beside the attacks
         // (the scene's step, one band; nothing starts): the step alone the engine accepts there had no button of its own
         // User29 P04: and the sprint, his whole action before a fight with a foe here (action_input offers it only then)
-        const actions=options.filter(a=>a.kind!=='use' && (s.encounter || a.kind==='attack' || a.kind==='move' || a.kind==='sprint') && (!activePanel || ['move','sprint','flee','sidestep','surrender','negotiation_answer'].includes(a.kind)));
+        const actions=options.filter(a=>a.kind!=='use' && (s.encounter || a.kind==='attack' || a.kind==='move' || a.kind==='sprint') && (!activePanel || ['hold','move','sprint','flee','sidestep','surrender','negotiation_answer'].includes(a.kind)));
         // User20 R1 (UI-1 §4.1): outside a fight the attacks are "Kampf beginnen", open while foes are present, folded
         // when only someone attackable is; choosing a target or a skill only marks, the sent draft attacks
         const startFight=!s.encounter && targets.length && actions.length;

@@ -145,7 +145,7 @@ export function approachedBy(state, { move = null, moveTarget = null } = {}) {
     const foes = tacticalHere(state, { friendly: false });
     const knot = moveTarget && clusterOf(state, moveTarget);
     const among = knot ? (state.scene.present || []).filter(id => clusterOf(state,id) === knot && bandOf(state,id) === bandOf(state,moveTarget))
-        : moveTarget ? [moveTarget] : foes.length ? foes : tacticalHere(state);
+        : moveTarget ? formation(state, moveTarget) : foes.length ? foes : tacticalHere(state);
     return among.filter((id) => id !== 'pc' && (state.scene?.present || []).includes(id) && !state.encounter?.combatants?.[id]
         && state.entities?.[id] && state.entities[id].status !== 'dead' && BANDS.includes(state.scene.positions?.[id]?.band))
         .map((id) => {
@@ -192,7 +192,7 @@ export function sceneSprint(state, { dir = null, target = null } = {}) {
     const band = (st, id) => st.scene.positions?.[id]?.band;
     const reached = (st) => dir === 'closer' && seen.some((id) => band(st, id) === 'ENGAGED');
     if (reached(state)) return { none: target != null ? 'he already stands ENGAGED with them' : 'a foe already stands ENGAGED with him' };
-    const stepOf = (st) => seen.flatMap((id) => approachedBy(st, { move: dir, moveTarget: id }));
+    const stepOf = (st) => seen.flatMap((id) => approachedBy(st, { move: dir, moveTarget: id })).filter(x => visible(x.id));
     const first = stepOf(state);
     if (!first.length) return { none: 'no legal step' };
     const at = { ...state, scene: { ...state.scene, positions: { ...state.scene.positions } } };
@@ -201,7 +201,7 @@ export function sceneSprint(state, { dir = null, target = null } = {}) {
     for (const x of second) at.scene.positions[x.id] = { ...(at.scene.positions[x.id] || {}), band: x.to };
     const ids = [...new Set([...first, ...second].map((x) => x.id))];
     const moved = ids.map((id) => ({ id, from: state.scene.positions[id].band, to: at.scene.positions[id].band })).filter((x) => x.from !== x.to);
-    const aware = dir === 'closer' ? (target != null ? [target] : moved.map((x) => x.id).filter((id) => foes.includes(id) && visible(id)))
+    const aware = dir === 'closer' ? moved.map((x) => x.id).filter((id) => foes.includes(id) && visible(id))
         .filter((id) => state.scene.awareness?.[id] !== 'aware') : [];
     return { moved, steps: second.length ? 2 : 1, aware, ...(second.length ? {} : { note: dir === 'closer' ? 'one step already reaches' : 'only one step back is left (LONG)' }) };
 }
@@ -382,4 +382,29 @@ export function uniqueAreaAim(state, skill, { move = null, moveTarget = null, di
         return { id, band };
     }).filter(x => BANDS.indexOf(x.band) >= 0 && BANDS.indexOf(x.band) <= reach);
     return new Set(candidates.map(x => x.band)).size === 1 ? candidates.map(x => x.id).sort()[0] : null;
+}
+
+// An explicit cluster wins. Otherwise only co-located members of the same visible formation share the step.
+function formation(s, target) {
+    const lead = s.entities[target];
+    if (!lead?.group || lead.kind !== 'creature') return [target];
+    return s.scene.present.filter(id => id === target || (s.entities[id]?.group === lead.group &&
+        !clusterOf(s,id) && bandOf(s,id) === bandOf(s,target) && !s.entities[id].fled && !s.entities[id].surrendered_to &&
+        !s.scene.concealed?.includes(id) && s.scene.positions[id]?.cover !== 'full'));
+}
+
+// Initiative precedes an exposed advance. Never grant a scene step as well as a combat action.
+export function interceptors(s, step) {
+    if (!s?.scene || s.encounter || s.pending_combat?.length || step.dir !== 'closer' ||
+        step.manner?.kind === 'stealth') return [];
+    const sprint = step.sprint === true || step.kind === 'sprint';
+    if (!sprint && s.scene.concealed?.includes('pc')) return [];
+    const moved = sprint ? sceneSprint(s,step).moved : sceneStep(s,{move:'closer',moveTarget:step.target});
+    return (moved || []).map(x => x.id).filter(id => {
+        const foe = s.entities[id], intent = s.pending_intents?.[id];
+        if (foe?.kind !== 'creature' || foe.threat === false || foe.fled || foe.surrendered_to ||
+            !attackTargetHere(s,id) || s.scene.positions[id]?.cover === 'full' || (intent && intent !== 'attack')) return false;
+        const willing = intent === 'attack' || foe.profile?.temperament === 'aggressive' || (sprint && foe.slot);
+        return willing && (sprint || s.scene.awareness[id] === 'aware');
+    });
 }

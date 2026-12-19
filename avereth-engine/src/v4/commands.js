@@ -2787,6 +2787,7 @@ function sceneSprintStep(s, content, c, ctx, emit) {
         ctx.engineLines?.push(r.none.startsWith('no tactical target') ? 'SPRINT — No tactical target. Narration only' : `SPRINT — skipped ${r.none}`);
         return { status: 'resolved', line: `SPRINT — not booked: ${r.none}; tell him running as it happens, and put no one nearer or farther for it.` };
     }
+    if (s.scene.concealed?.includes('pc')) emit({t:'scene.concealed',d:{ids:s.scene.concealed.filter(id=>id!=='pc')}});
     for (const x of r.moved) emit({ t: 'scene.position', d: { id: x.id, band: x.to, cover: 'none' } });
     for (const id of r.aware) emit({ t: 'scene.awareness', d: { id, level: 'aware' } });
     const label = (id) => sceneHandle(s, content, id);

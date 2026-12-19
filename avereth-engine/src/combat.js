@@ -1686,7 +1686,7 @@ function sidestep(ctx, id) {
 
 export function combatSlot(act, content, state) {
     // .282 K9 (S2): a sprint is the whole Turn, as a flight is
-    if (act.kind === 'flee' || act.kind === 'sprint') return 'whole';
+    if (act.kind === 'hold' || act.kind === 'flee' || act.kind === 'sprint') return 'whole';
     if (['sidestep','move'].includes(act.kind)) return 'minor';
     if (content.rules?.fe?.belt && (act.kind === 'item' || act.kind === 'use')) {
         const ref = act.kind === 'item' ? act.item : act.object;

@@ -42,7 +42,7 @@ import { seedPlaces, lineage, encounterArea, namesYoung, kindShown } from './v4/
 import { habitatOf, populationOf, populationFor } from './v4/population.js';
 import { rankAt, dungeonOf, trueDungeonOf } from './v4/dungeon.js';
 import { syncEvents, levelSpan, livingOf } from './v4/living.js';
-import { attackTargetHere, tacticalHere, areaCaught, areaBand, approachedBy, sceneStep, sideOf, burstCaught, skillAreaTarget, aimedSide, quarryKin } from './v4/scene_handles.js';
+import { interceptors, attackTargetHere, tacticalHere, areaCaught, areaBand, approachedBy, sceneStep, sideOf, burstCaught, skillAreaTarget, aimedSide, quarryKin } from './v4/scene_handles.js';
 import { actorTraits } from './v4/envelope.js';
 import { opensViolence } from './policy.js';
 import { lootEvents, speciesName } from './v4/loot.js';
@@ -184,6 +184,15 @@ function storyTurn(s, content, text, intent, dice, emit, situations, c = false) 
         if (pending.stage==='counter' || intent.kind==='negotiation_answer' && intent.accept===false)
             return finishNegotiation(s,content,dice,emit,pending.reply,intent.kind==='negotiation_answer' && intent.accept===true);
         return {kind:'note',text:'NPC decision still open. Retry the reply or withdraw the offer to resume combat.'};
+    }
+    if (c && ['move','sprint'].includes(intent.kind)) {
+        const foes = interceptors(s,intent);
+        if (foes.length) {
+            if (intent.kind === 'sprint' && s.scene.concealed?.includes('pc')) emit({t:'scene.concealed',d:{ids:s.scene.concealed.filter(id=>id!=='pc')}});
+            for (const id of foes) if (s.scene.awareness[id] !== 'aware') emit({t:'scene.awareness',d:{id,level:'aware'}});
+            const action = {kind:intent.kind,dir:intent.dir,target:foes.includes(intent.target) ? intent.target : foes[0]};
+            return combatTurn(s,content,dice,emit,{trigger:{actor:foes[0],target:'pc'},committed:foes,pcAction:action,c},situations);
+        }
     }
     const pcAction = pcActionOf(s, content, intent, text);
     if (pcAction && intent.direction) pcAction.direction=intent.direction;

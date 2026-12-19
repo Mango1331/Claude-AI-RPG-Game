@@ -16,9 +16,9 @@ const signed=x=>x>0?'+'+x:x<0?'−'+Math.abs(x):'0';
 const roles={pc:'You',companion:'Companion',helper:'Temporary ally',hostile:'Enemy',spectator:'Bystander',ally:'Allied',neutral:'Neutral'};
 const states={escaped:'Fled',surrendered:'Surrendered',agreed:'Agreement',defeated:'Defeated',withdrawn:'Withdrawn'};
 const covers={partial:'Partial cover',full:'Full cover'};
-const category=a=>a.skill?'skills':a.kind==='use'?'items':['sidestep','move','sprint'].includes(a.kind)?'steps':'other';
+const category=a=>a.skill?'skills':a.kind==='use'?'items':['hold','sidestep','move','sprint'].includes(a.kind)?'steps':'other';
 const groups={skills:'Skills',steps:'Move',items:'Items',other:'Retreat & negotiation'};
-const names={sidestep:'Dodge',flee:'Flee','sprint:closer':'Sprint closer','sprint:away':'Sprint away'};
+const names={hold:'Hold position / Wait',sidestep:'Dodge',flee:'Flee','sprint:closer':'Sprint closer','sprint:away':'Sprint away'};
 const icons={
     fire:'M12 2C14 9 23 10 18 19Q12 25 6 19Q3 14 8 9L9 12Q12 8 12 2ZM12 14L10 18Q12 22 14 18Z',
     wave:'M8 3Q18 7 11 12T16 21M4 13Q11 11 6 7M16 5Q24 12 16 15M3 17Q7 16 9 20',
@@ -158,7 +158,7 @@ function field(v,panel,api,cs,a,p,cast) {
         const move=(cs.minorMoves && (step?.target || c.moveTarget)===id) || (a?.optionalTarget && chosen);
         const band=f.band && (id!=='pc' || v.origin!=='pc')?f.band:'';
         const place=[f.x!=null?'x '+signed(f.x):'',band,f.steps!=null && id!==v.origin?signed(f.dx):''].filter(Boolean).join(' · ');
-        const tag=[roles[role],states[f.status],covers[f.cover],f.sidestep?'Dodge':''].filter(Boolean).join(' · ');
+        const tag=[roles[role],f.wary?'Wary':'',states[f.status],covers[f.cover],f.sidestep?'Dodge':''].filter(Boolean).join(' · ');
         const flag=[move?'Step':'',chosen && !a?.optionalTarget?c.aim==='band'?'Reference':a?.area?'Anchor':'Target':'',affected?'Effect':''].filter(Boolean).join(' · ');
         const art={id,label,kind:id==='pc'?'pc':actor?.kind==='creature'?'monster':'npc',side:role==='hostile'?'hostile':'ally'};
         if(id==='pc')art.role=actor.sheet?.class;

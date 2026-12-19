@@ -503,3 +503,47 @@ test('REST-03C: a real opening shows the initial opponents before the strike and
     assert.deepEqual(log.filter(e=>e.actor===B).map(e=>e.kind),['enter']);
     assert.equal(log.at(-1).actor,B);
 });
+
+import {interceptors,sceneSprint} from '../../src/v4/scene_handles.js';
+import {groupJoiners} from '../../src/v4/group_combat.js';
+test('Visible pack intercepts one open approach in initiative. Wait yields the turn without attacking',()=>{
+    const s=at(u29,97);
+    s.scene.concealed=[];
+    for(const id of [A,B]){
+        Object.assign(s.entities[id],{group:'pack',threat:true});
+        s.entities[id].profile.temperament='aggressive';
+        s.scene.positions[id]={band:'LONG',cover:'none'};
+        s.scene.awareness[id]='aware';
+    }
+    const sel={id:'step',kind:'move',dir:'closer',target:A};
+    assert.deepEqual(interceptors(s,sel).sort(),[A,B]);
+    assert.deepEqual(interceptors(s,{...sel,dir:'away'}),[]);
+    assert.deepEqual(interceptors(s,{...sel,manner:{kind:'stealth'}}),[]);
+    const mapped=check(s,sel).mapped;
+    assert.equal(mapped.route,'v3');
+    assert.deepEqual(mapPlan([{seq:1,type:'move',target:A,dir:'closer',quote:'I advance'}],{},content,'I advance',s).intent,mapped.intent);
+    const first=turn(s,mapped.intent);
+    assert.ok(first.state.encounter);
+    assert.equal(first.outcome.records.filter(x=>x.actor==='pc').length,1);
+    assert.equal(first.outcome.records.find(x=>x.actor==='pc').kind,'move');
+    assert.equal(check(s,{id:'wait',kind:'hold'}).ok,false);
+    const wait=check(first.state,{id:'wait',kind:'hold'});
+    assert.ok(wait.ok);
+    const second=turn(first.state,wait.mapped.intent);
+    assert.deepEqual(second.outcome.records.filter(x=>x.actor==='pc').map(x=>x.kind),['hold']);
+    assert.ok(second.outcome.records.some(x=>x.actor!== 'pc'));
+    s.scene.awareness[A]=s.scene.awareness[B]='unaware';
+    assert.deepEqual(interceptors(s,sel),[]);
+    assert.deepEqual(sceneSprint(s,sel).aware.sort(),[A,B]);
+    s.entities[B].group='other';
+    assert.deepEqual(sceneSprint(s,sel).aware,[A]);
+    s.entities[B].group='pack';
+    s.entities[A].threat=s.entities[B].threat=false;
+    assert.deepEqual(interceptors(s,{...sel,kind:'sprint'}),[]);
+    const join=()=>groupJoiners(s,content,[A],{c:true,pcAttacks:true}).now;
+    assert.deepEqual(join(),[]);
+    s.entities[A].anchor=s.entities[B].anchor='slime';
+    assert.deepEqual(join(),[B]);
+    s.pending_intents[B]='flee';
+    assert.deepEqual(join(),[]);
+});

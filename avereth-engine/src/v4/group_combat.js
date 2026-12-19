@@ -62,7 +62,9 @@ export function groupJoiners(s, content, leads, { c = false, pcAttacks = false, 
         const hostile = [lead, ...mates].some((id) => hostileSign(s, content, id));
         for (const id of mates) {
             const e = s.entities[id];
-            if (e.threat === false || STAYS_OUT.has(s.pending_intents?.[id])) continue;
+            // A passive ooze colony defends its own when attacked. Neutral domestic or skittish animals stay out.
+            const colony = pcAttacks && e.anchor === 'slime' && s.entities[lead]?.anchor === e.anchor;
+            if ((e.threat === false && !colony) || e.fled || STAYS_OUT.has(s.pending_intents?.[id])) continue;
             if (!hostile && !(pcAttacks && e.kind === 'creature')) continue;
             (hidden && s.scene.awareness?.[id] === 'unaware' ? out.later : out.now).push(id);
             taken.add(id);

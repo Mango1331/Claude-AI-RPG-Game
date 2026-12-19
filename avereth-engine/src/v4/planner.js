@@ -23,7 +23,7 @@ import { normText } from '../util.js';
 import { spendsStatPoints, assignHint } from '../commands.js';
 import { mentionedSkills } from '../intent.js';
 import { activeHostiles } from '../combat.js';
-import { attackTargetHere, sceneHandle, inPlay, tacticalHere, areaCaught, sceneStep, burstAim, sideOf, uniqueAreaAim } from './scene_handles.js';
+import { interceptors, attackTargetHere, sceneHandle, inPlay, tacticalHere, areaCaught, sceneStep, burstAim, sideOf, uniqueAreaAim } from './scene_handles.js';
 import { routePlaces } from './catalog.js';
 import { itemEffectOf, rulesetOf, skillOf } from '../content.js';
 import { actionsOf, weaponAttackOf, weaponAttackNamed } from '../derived.js';
@@ -1144,6 +1144,11 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
         // he goes somewhere: ineffectiveMoves); a step that does move him stays the tactical step, never a journey
         for (const c of moves.filter((x) => !stepped(x))) free.push(`move: ${said(c)}`);
         for (const c of steps.slice(1)) notes.push(`not taken this turn (one move per turn): ${said(c)}`);
+        if (steps[0] && !story.some(c => c.seq < steps[0].seq && c.type !== 'talk') && interceptors(state,steps[0]).length) {
+            const step = steps[0];
+            return {route:'v3',intent:{kind:step.sprint ? 'sprint' : 'move',dir:step.dir,target:step.target ?? null},
+                notes:[...notes,...story.map(c=>'Interrupted by initiative: '+said(c))],free};
+        }
         story.push(...steps.slice(0, 1));
         // Prototype C (4.3.0-c.6): his own deed no command fits is a step of the message, in its place among the others
         // (src/v4/commands.js other); live 04.10.2026 16:35: "cut the tusk ... use some cloth to stop my bleeding ... walk

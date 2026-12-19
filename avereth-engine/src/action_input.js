@@ -9,7 +9,7 @@ import { actionsOf, deriveCharacter } from './derived.js';
 import { rulesetOf, skillOf, itemEffectOf } from './content.js';
 import { reachOnly, attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, joinHelper, addCombatant, alive, sprintAction, moveAction } from './combat.js';
 import { knownHandle, knownRole, visibleHere } from './ui/model/visibility.js';
-import { attackTargetHere, tacticalHere, sideOf, sceneStep, sceneSprint, aimedSide, quarryOf } from './v4/scene_handles.js';
+import { interceptors, attackTargetHere, tacticalHere, sideOf, sceneStep, sceneSprint, aimedSide, quarryOf } from './v4/scene_handles.js';
 import { tradeObject, heldUnits } from './v4/trade.js';
 import { statusOf } from './knowledge.js';
 import { restoreOf, restoreEffect, restoreText, useOf, profileOf, namedSource } from './v4/items.js';
@@ -124,7 +124,9 @@ export function lowerActionSelection(selection,state,content) {
     const s=selection;
     if(s.kind==='surrender')return {route:'v3',intent:{kind:s.kind,target:s.target,terms:s.terms,...s.group===true?{group:true}:{}}};
     if(s.kind==='negotiation_answer')return {route:'v3',intent:{kind:s.kind,accept:s.accept}};
-    if(s.kind==='sidestep' || s.kind==='flee')return {route:'v3',intent:{kind:s.kind,...s.kind==='flee' && s.together?{together:true}:{}}};
+    if (['move','sprint'].includes(s.kind) && interceptors(state,s).length)
+        return {route:'v3',intent:{kind:s.kind,dir:s.dir,target:s.target ?? null}};
+    if(s.kind==='hold' || s.kind==='sidestep' || s.kind==='flee')return {route:'v3',intent:{kind:s.kind,...s.kind==='flee' && s.together?{together:true}:{}}};
     if(s.kind==='quest.accept')return {route:'v4',commands:[{seq:1,type:'quest.accept',quest:s.quest}]};
     // User29 P02 (GPT-FP01): a selection that carries move_target names his step's aim itself, null too (on purpose
     // none: the P01 rule); an older one without the field keeps the step toward the one he attacks
@@ -434,7 +436,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if (state.mode === 'creation' || state.entities.pc?.status === 'dead') return refusal('HUD actions unavailable right now');
         return typed.check(selection, state, content);
     }
-    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],sidestep:[],flee:['together'],attack:['skill','target','approach','band','aim','move_target','direction'],skill:['skill','target','dir','direction'],move:['dir','target','direction'],sprint:['dir','target','direction'],use:['object','target'],'quest.accept':['quest']};
+    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],hold:[],sidestep:[],flee:['together'],attack:['skill','target','approach','band','aim','move_target','direction'],skill:['skill','target','dir','direction'],move:['dir','target','direction'],sprint:['dir','target','direction'],use:['object','target'],'quest.accept':['quest']};
     if (s?.kind === 'trade.accept' || s?.kind === 'trade.ask') {
         if (typeof s.id !== 'string' || !s.id) return refusal('Missing selection ID');
         const {id, ...choice} = s;
@@ -501,7 +503,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if(!enc && s.kind!=='move')return refusal('Use chat to interact with this target first');
         if(enc?.combatants[s.target] && !alive(enc.combatants[s.target]))return refusal('Target can no longer fight');
     }
-    if (['sidestep','flee'].includes(s.kind) && !state.encounter) return refusal('Requires combat');
+    if (['hold','sidestep','flee'].includes(s.kind) && !state.encounter) return refusal('Requires combat');
     // User29 P04: before a fight a sprint needs a foe here (sceneSprint); a fight that begins keeps the fight's sprint
     if (s.kind==='sprint' && !state.encounter && state.pending_combat?.length) return refusal('Resolve the encounter in chat first');
     if (s.kind==='sprint' && !state.encounter) {
@@ -617,6 +619,7 @@ export function availableActions(state,content) {
     }
     if (tactical) actions.push({key:'sidestep',kind:'sidestep',label:'Dodge (−25% ranged damage until your next turn)'});
     if (hasPartner(state.encounter)) actions.push({key:'flee:group',kind:'flee',together:true,label:'Retreat together'});
+    if (state.encounter) actions.push({key:'hold',kind:'hold',label:'Hold position · wait a turn'});
     if (state.encounter) actions.push({key:'flee',kind:'flee',label:'Flee (full turn)'});
     // User29 P01: a step closer or back with or without a target (without one: the visible foes, in a fight all living
     // foes, on the line the one side they stand on); only with foes on both sides of the line is a target his to choose
@@ -685,6 +688,7 @@ export function hudCommands(selection) {
     if (s.kind === 'phase') return s.steps.flatMap(hudCommands).map((c,i)=>({...c,seq:i+1}));
     if (s.kind==='surrender') return [{seq:1,type:s.kind,target:s.target,terms:s.terms}];
     if (s.kind==='negotiation_answer') return [{seq:1,type:s.kind,accept:s.accept}];
+    if (s.kind === 'hold') return [{seq:1,type:'activity',kind:'wait'}];
     if (s.kind === 'sidestep' || s.kind === 'flee') return [{seq:1,type:s.kind}];
     if (s.kind === 'trade.ask' || s.kind === 'trade.accept') return tradeCommands(s);
     if (SELECTION_TYPES[s.kind]) return SELECTION_TYPES[s.kind].bound(s);

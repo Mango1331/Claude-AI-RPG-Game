@@ -76,6 +76,8 @@ export function dutyEvents(s, content, q, o, emit, event, end) {
     }
     if (present && !work.members.length && (!o.presence || work.sounded)) {
         const members = Array.from({ length: o.count || 1 }, (_, i) => individual(s, content, emit, `${o.work}.${i}`, o.animal));
+        if (members.length > 1) for (const id of members)
+            emit({t:'entity.updated',d:{id,set:{group:o.work}}});
         update({ members });
     } else if (present && (alarm || event.t === 'scene.moved')) {
         for (const id of work.members) if (!resolved(s, id)) enter(s, emit, id);

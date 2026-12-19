@@ -46,6 +46,7 @@ function step(s, state, content) {
             return `try to use ${clean(o?.name) || 'it'}${s.target && s.target !== 'pc' ? ` on ${who(s.target)}` : ''}`;
         }
         case 'sidestep': return 'try to sidestep';
+        case 'hold': return 'hold position and wait';
         case 'flee': return s.together ? 'try to get us away' : 'try to get away';
         case 'surrender': return s.target ? `offer ${who(s.target)} terms to end the fight` : 'offer terms to end the fight';
         default: return null;

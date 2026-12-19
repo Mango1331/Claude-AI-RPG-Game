@@ -48,7 +48,7 @@ export function combatView(state,revision,content,{relativeTo='pc',menu=availabl
         const where=x==null?{dx:null,steps:null,band:cur?.band??pos?.band??null}:relation(line,origin,id);
         return {id,label:label(id),role,status,x,...where,cover:cur?.cover || pos?.cover || 'none',
             ...((role==='hostile' || role==='spectator' && targets.has(id)) &&
-                (status==='active' || status==='present') ? {awareness:awarenessOf(state,id)} : {}),
+                (status==='active' || status==='present') ? {awareness:awarenessOf(state,id),wary:!!state.entities[id]?.wary} : {}),
             sidestep:!!cur?.effects?.some(e=>e.kind==='sidestep'),
             target:!member && (targets.has(id) || spectators.includes(id)),
             movement:targets.has(id) && (!line || ['closer','away'].some(dir=>!projectMove(enc,'pc',dir,id,{state}).illegal)),

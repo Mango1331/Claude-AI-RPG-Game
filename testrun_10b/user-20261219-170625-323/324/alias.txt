@@ -1,0 +1,7 @@
+
+> avereth-engine@4.3.0-c.6.6.323 test:quick
+> node tools/test_profile.mjs quick -- stage_guild_routine.test
+
+node passed (2033 ms) 7/7 · Fehler 0 · Abbruch 0 · Skip 0 · TODO 0
+[test:quick] 4.3.0-c.6.6.323 cd2985d2+lokal · 1 Dateien · 2.0 s · OK
+Entwicklungssatz, keine Abnahme. Themen: regeln, spielerhoheit, handel, quests, kampf, welt, save, vertraege, buehne, host, werkzeuge

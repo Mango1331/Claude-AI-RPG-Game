@@ -1,0 +1,7 @@
+
+> avereth-engine@4.3.0-c.6.6.323 test:quick
+> node tools/test_profile.mjs quick -- u38_chains.test u38_bow_growth.test u38_start_styles.test mv317_combat.test r281_use_ammo.test stage_recipes.test
+
+node passed (5852 ms) 62/62 · Fehler 0 · Abbruch 0 · Skip 0 · TODO 0
+[test:quick] 4.3.0-c.6.6.323 cd2985d2+lokal · 6 Dateien · 5.9 s · OK
+Entwicklungssatz, keine Abnahme. Themen: regeln, spielerhoheit, handel, quests, kampf, welt, save, vertraege, buehne, host, werkzeuge

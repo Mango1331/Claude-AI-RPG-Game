@@ -1,5 +1,7 @@
 # Avereth – aktuelle Testbasis
 
+**User39 · Glassmere, Waybinder .323** · [GPT-Erstbefund](user-20261219-170625-323/GPT_USERFEEDBACK_ERSTBEFUND.md) · [Korrekturen und technische Abnahme .324](user-20261219-170625-323/CODEX_INTEGRATION_324.md). Offline-Nachbau anhand der dokumentierten Deltas. Die persönlichen Originale sind hier nicht archiviert.
+
 **User37 · persönlicher Test .315 bis M268** · [GPT-Review](user-20261218-221805-315/REVIEW.md) · [U37-Korrekturen auf .316 und technische Abnahme](user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md) · [Erstexport](user-20261218-221805-315/MANIFEST.json) · [Fortsetzung](user-20261218-221805-315/continuation-01/MANIFEST.json)
 
 **Phase II-B · [UI-orientierter Naturtest .298](openrouter-20261216-ui-naturtest/ABSCHLUSSBERICHT.md)** · 146 bestätigte Eingaben, [Originale und Replaygrenzen](openrouter-20261216-ui-naturtest/README.md), [Testabdeckung](openrouter-20261216-ui-naturtest/TESTABDECKUNG.md). Keine neue Sollreferenz.

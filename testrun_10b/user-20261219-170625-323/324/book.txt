@@ -1,0 +1,7 @@
+
+> avereth-engine@4.3.0-c.6.6.323 test:quick
+> node tools/test_profile.mjs quick -- stage_rig_cast.test stage_rig.test stage_look_rig.test stage_interlude.test stage_voyage.test stage_atelier.test stage_iv_magic.test stage_iv_body.test stage_iv_contact.test
+
+node passed (5626 ms) 46/46 · Fehler 0 · Abbruch 0 · Skip 0 · TODO 0
+[test:quick] 4.3.0-c.6.6.323 cd2985d2+lokal · 9 Dateien · 5.6 s · OK
+Entwicklungssatz, keine Abnahme. Themen: regeln, spielerhoheit, handel, quests, kampf, welt, save, vertraege, buehne, host, werkzeuge

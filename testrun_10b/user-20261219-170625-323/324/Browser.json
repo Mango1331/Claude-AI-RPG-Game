@@ -1,0 +1,49 @@
+{
+  "chromium": "156.0.8078.79",
+  "registration": "Register – 20 Gold",
+  "clicked": 1,
+  "checks": [
+    {
+      "name": "Gilde",
+      "pose": "listen",
+      "anchors": 0,
+      "frames": 6
+    },
+    {
+      "name": "Alltag",
+      "pose": "speak",
+      "mode": "belt",
+      "anchors": 0,
+      "frames": 5
+    },
+    {
+      "name": "Reise",
+      "pose": "walk",
+      "mode": "carry",
+      "anchors": 0,
+      "frames": 7
+    },
+    {
+      "name": "Ruhe",
+      "pose": "idle",
+      "mode": "open",
+      "anchors": 1,
+      "frames": 5
+    },
+    {
+      "name": "Zauber",
+      "pose": "flame",
+      "mode": "open",
+      "anchors": 1,
+      "frames": 7
+    },
+    {
+      "name": "Atelier",
+      "pose": "ward",
+      "mode": "open",
+      "anchors": 1,
+      "frames": 7
+    }
+  ],
+  "errors": []
+}

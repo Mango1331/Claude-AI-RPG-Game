@@ -51,6 +51,7 @@ test('offline client: create a hero and play the guild loop with the Now bar key
         await p.press('#send_textarea', 'Enter');
         await p.waitForSelector('#avc-input-hint:not([hidden])');
         assert.equal(await p.evaluate(() => globalThis.avereth.game.session.chat.length), before, 'no story row for a refused input');
+        assert.ok(await p.evaluate(() => globalThis.avereth.game.host.composer.hub.active()), 'a refused input closes no pane');
         await p.fill('#send_textarea', '');
         let keys = 0;
         const press = async (re) => {

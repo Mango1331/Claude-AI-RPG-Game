@@ -83,13 +83,20 @@ export function hostComposer({ session, content, mount, offline, submit, refuse 
     function send() {
         const text = field().value.trim();
         if (!text) return false;
+        // the composer closes the open pane when a turn starts; a send that plays no turn gives it back
+        const pane = composer.hub?.active?.();
         eventSource.emit(EVENTS.GENERATION_STARTED, 'normal', {}, false);
         eventSource.emit(EVENTS.GENERATION_AFTER_COMMANDS, 'normal', {}, false);
         const reserved = composer.take();
         const said = field().value.trim() || text; // the composer may have written the natural sentence of a choice
         const no = refuse(reserved?.input?.text || said, reserved?.input || null);
         if (no?.handled) { eventSource.emit(EVENTS.GENERATION_ENDED); return true; } // the host played it another way
-        if (no) { eventSource.emit(EVENTS.GENERATION_ENDED); hint(no); return false; }
+        if (no) {
+            eventSource.emit(EVENTS.GENERATION_ENDED);
+            if (pane && !composer.hub?.active?.()) composer.hub?.select?.(pane);
+            hint(no);
+            return false;
+        }
         field().value = '';
         field().dispatchEvent(new Event('input', { bubbles: true }));
         submit(reserved?.input?.text || said, reserved?.input || null);

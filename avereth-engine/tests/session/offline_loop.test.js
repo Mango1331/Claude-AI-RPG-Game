@@ -100,3 +100,69 @@ test('the catalog never lists an enabled action the engine refuses, and names a 
     assert.ok(!chat?.imperative, 'a sentence is never played as a command');
     assert.equal(matchAction('sing a song', es), null);
 });
+
+test('a road danger offline: the world author casts the drawn beast, and the fight plays locally to its end', async () => {
+    // walks between the places of the start towns until the PULSE draws a danger with a beast group (seeds in order;
+    // the draw is deterministic, so the same seed finds the same road)
+    let hit = null;
+    for (let seed = 1; seed <= 6 && !hit; seed++) {
+        const s = createSession({ content, gateway: offlineGateway(), narrator: narratorAssets(), stageActive: () => true });
+        await s.start({ town: START_TOWNS[seed % START_TOWNS.length], seed });
+        await s.submit('Warrior');
+        await s.submit('Bell Ward: Heavy Slash + Guard');
+        for (let i = 0; i < 14 && !hit; i++) {
+            const gos = catalog(s.state(), s.content, { offline: true }).filter((e) => !e.disabled && e.play?.selection?.kind === 'go');
+            if (!gos.length) break;
+            const x = inputFor(gos[(seed * 7 + i * 3) % gos.length], s.state(), s.content, s.chat);
+            await s.submit(x.text, { actionInput: x.actionInput });
+            await s.idle();
+            const g = s.state().last?.outcome?.auth?.pulse;
+            if (g?.open && g.kind === 'danger' && g.encounter?.group?.anchor && !g.encounter.group.npc) hit = { s, seed };
+        }
+    }
+    assert.ok(hit, 'a beast danger on some road within six seeds');
+    const { s } = hit;
+    const reply = s.chat.at(-1);
+    assert.equal(rec(reply)?.extraction?.status, 'applied');
+    const beast = s.state().scene.present.find((id) => id !== 'pc' && s.state().entities[id]?.kind !== 'npc');
+    assert.ok(beast, 'the drawn beast is there');
+    assert.match(reply.mes, /does not stay clear/);
+    for (let k = 0; k < 16; k++) {
+        const f = catalog(s.state(), s.content, { offline: true }).find((e) => !e.disabled && e.group === 'combat' && e.play?.selection?.kind === 'attack');
+        if (!f) break;
+        const x = inputFor(f, s.state(), s.content, s.chat);
+        await s.submit(x.text, { actionInput: x.actionInput });
+        await s.idle();
+        if (!s.state().encounter && s.state().entities[beast]?.status !== 'alive') break;
+    }
+    assert.equal(s.state().encounter, null, 'the fight ended');
+    assert.equal(s.telemetry.reduce((n, t) => n + Object.keys(t.calls_by_role || {}).length, 0), 0, 'no model call');
+    assert.deepEqual(validateState(s.state(), s.content), []);
+});
+
+test('typed commands offline: the verb names the kind of action, never a word of a title', () => {
+    const E = [
+        { id: 'guild:accept:q1', label: "Accept · Recover a surveyor's brass compass", detail: 'Novice · 200 gold', play: {} },
+        { id: 'rest:60', label: 'Rest for an hour', play: {} },
+        { id: 'go:go:loc.g.guild_hall:', label: "Go to Adventurers' Guild hall, Glassmere", detail: '5 min', play: {} },
+        { id: 'go:go:loc.g:', label: 'Go to Glassmere', play: {} },
+        { id: 'fight:skill:warrior.heavy_slash:mon.x', label: 'Heavy Slash · Lantern Mouse', play: {} },
+        { id: 'fight:skill:warrior.basic_attack:mon.x', label: 'Basic Attack · Lantern Mouse', play: {} },
+        { id: 'hunt:q', label: 'Search for lantern mouse signs', play: {} },
+        { id: 'guild:turnin:q', label: 'Turn in · Lantern Mouse Hunt', play: {} },
+        { id: 'guild:board', label: 'Read the board', play: {} },
+        { id: 'talk:npc.x', label: 'Talk to the clerk', disabled: true, play: {} },
+    ];
+    const cases = {
+        'rest a while': ['rest:60', true], 'go back to the guild hall': ['go:go:loc.g.guild_hall:', true], 'walk to glassmere': ['go:go:loc.g:', true],
+        'attack the mouse': ['fight:skill:warrior.basic_attack:mon.x', true], 'heavy slash': ['fight:skill:warrior.heavy_slash:mon.x', true],
+        'hunt for lantern mice': ['hunt:q', true], 'turn in the contract': ['guild:turnin:q', true], 'read the board': ['guild:board', true],
+        'recover the compass': ['guild:accept:q1', false], 'glassmere': ['go:go:loc.g:', false],
+    };
+    for (const [text, [id, imperative]] of Object.entries(cases)) {
+        const m = matchAction(text, E);
+        assert.equal(m?.entry?.id, id, text);
+        assert.equal(m.imperative, imperative, `${text}: imperative`);
+    }
+    for (const text of ['I ask the guard about the road.', 'sing a song', 'talk to the clerk']) assert.ok(!matchAction(text, E)?.imperative, text);
+});

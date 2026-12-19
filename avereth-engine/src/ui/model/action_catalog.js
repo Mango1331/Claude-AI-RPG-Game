@@ -137,33 +137,49 @@ export function inputFor(entry, s, content, chat) {
         selection, text, label: entry.label, generated: true, ...(entry.play.guildRoutine ? { guildRoutine: true } : {}) } };
 }
 
-/** Typed text -> the catalog entry it most likely means (deterministic token and synonym scoring), or null. */
-const SYN = [['go', 'walk', 'head', 'travel', 'return', 'back', 'visit', 'to'], ['attack', 'hit', 'strike', 'shoot', 'slash', 'fight'],
-    ['rest', 'sleep', 'wait', 'recover'], ['search', 'hunt', 'track', 'look'], ['turn', 'hand', 'deliver'], ['accept', 'take', 'contract'],
+// Typed text -> catalog entry (deterministic). A command's first word is a verb (with its synonyms: "walk" is go, "hit" is
+// attack); it is compared with the KIND of each entry, never with the words of a title ("Recover a surveyor's compass"
+// is no rest). The other words count as they are written.
+const SYN = [['go', 'walk', 'head', 'travel', 'return', 'visit'], ['attack', 'hit', 'strike', 'shoot', 'slash', 'fight'],
+    ['rest', 'sleep', 'wait'], ['search', 'hunt', 'track', 'look'], ['turn', 'hand', 'deliver'], ['accept', 'take'],
     ['register', 'join', 'sign'], ['board', 'notices', 'read']];
-const norm = (w) => { const x = w.toLowerCase().replace(/[^a-z0-9]/g, ''); const g = SYN.find((l) => l.includes(x)); return g ? g[0] : x; };
-const words = (t) => String(t || '').split(/\s+/).map(norm).filter((w) => w.length > 1 && !['the', 'a', 'an', 'at', 'for', 'of', 'i', 'my'].includes(w));
+const STOP = new Set(['the', 'a', 'an', 'at', 'for', 'of', 'i', 'my', 'to', 'in', 'on', 'and', 'back', 'some', 'while', 'with']);
+const plain = (w) => w.toLowerCase().replace(/[^a-z0-9]/g, '');
+const verbOf = (w) => SYN.find((l) => l.includes(w))?.[0] || null;
+const words = (t) => String(t || '').split(/\s+/).map(plain).filter((w) => w.length > 1 && !STOP.has(w));
+const GUILD_VERB = { register: 'register', board: 'board', accept: 'accept', turnin: 'turn' };
+const KIND_VERB = { go: 'go', fight: 'attack', hunt: 'search', rest: 'rest' };
+/** The verb an entry answers to, from its kind (its id), or null. */
+const entryVerb = (e) => { const [a, b] = String(e.id).split(':'); return a === 'guild' ? GUILD_VERB[b] || null : KIND_VERB[a] || null; };
+
 export function matchText(text, entries) {
     return matchAction(text, entries)?.entry || null;
 }
-const VERBS = new Set(SYN.map((l) => l[0]));
 /**
- * Typed text -> {entry, score, imperative}, or null. `imperative`: the text starts with an action verb that the entry's
- * own words carry ("go back to the guild hall", "rest a while", "attack the mouse"): a command, not a sentence that
- * merely shares a word with an action ("I ask the guard about the road").
+ * Typed text -> {entry, score, imperative}, or null. `imperative`: the text starts with a verb that names the entry's
+ * kind ("go back to the guild hall", "rest a while", "attack the mouse") or with the entry's own first word ("heavy
+ * slash"): a command, not a sentence that merely shares a word with an action ("I ask the guard about the road").
  */
 export function matchAction(text, entries) {
     const said = words(text);
-    const q = new Set(said);
-    if (!q.size) return null;
-    let best = null, bestScore = 0, bestWords = null;
+    if (!said.length) return null;
+    const verb = verbOf(said[0]);
+    const rest = new Set(verb ? said.slice(1) : said);
+    let best = null, bestScore = 0, bestImperative = false, bestLength = Infinity;
     for (const e of entries) {
         if (e.disabled || !e.play) continue;
-        const w = new Set(words(`${e.label} ${e.detail || ''}`));
-        let score = 0;
-        for (const x of q) if (w.has(x)) score += x.length > 3 ? 2 : 1;
-        if (score > bestScore) { best = e; bestScore = score; bestWords = w; }
+        const own = words(`${e.label} ${e.detail || ''}`);
+        const w = new Set(own);
+        const byVerb = !!verb && entryVerb(e) === verb;
+        const byName = !verb && said[0] === words(e.label)[0];
+        // the verb itself in the entry's words ("attack" -> Basic Attack) settles between two of a kind
+        let score = byVerb ? 3 + (w.has(said[0]) ? 1 : 0) : 0;
+        for (const x of rest) if (w.has(x)) score += x.length > 3 ? 2 : 1;
+        // equal scores: a command over a guess, then the entry with fewer words of its own (the more exact one)
+        const better = score > bestScore || (score === bestScore && score > 0 && ((byVerb || byName) && !bestImperative
+            || (byVerb || byName) === bestImperative && own.length < bestLength));
+        if (better) { best = e; bestScore = score; bestImperative = byVerb || byName; bestLength = own.length; }
     }
     if (bestScore < 2) return null;
-    return { entry: best, score: bestScore, imperative: VERBS.has(said[0]) && bestWords.has(said[0]) };
+    return { entry: best, score: bestScore, imperative: bestImperative };
 }

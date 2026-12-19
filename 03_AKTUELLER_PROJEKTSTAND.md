@@ -4,7 +4,14 @@
 
 ## Stand 19.12.2026
 
-**A0 .321 · Kandidat zur GPT-Prüfung · [U38-Patch](testrun_10b/user-20261219-100943-320/CLAUDE_U38_UMSETZUNG_321.md) · [`76e88463`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/76e8846327036e0fe2ad6332daa7114797ba2dd0)**. Alle U38-Punkte disponiert (i120-Erzähltreue begründet offen):
+**A0 .322 · Technisch geprüft, vor dem persönlichen Test zum GPT-Gegenreview** · [Integration und Abnahme](testrun_10b/user-20261219-100943-320/CODEX_INTEGRATION_322.md) · [`65b5d621`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/65b5d6212d204c3098549ac965643cc2df69a528)
+
+- Blindside, Reedwatch, Bell Ward, Long Measure, Waybinder und Kiln Walker mit sechs neuen Techniken. Alle 97 Paare durch die Erstellung geprüft. Bei neun mehrdeutigen Paaren wartet das System auf die Stilwahl.
+- CS-01 bis CS-04 und U38-GPT-321-01 bis -03 bearbeitet. Waffen und Nebenhand gelten auch für Nachfolger, Handbücher und Praxis. Reale Erwerbswege und P5 → E einschließlich kombinierter Angebote geprüft.
+- Release **1.238/1.238**, isolierte SillyTavern-Kampagne **81/81**, Chromium-Bühne bei 1440 × 900 und 760 × 900 mit Kauf, Anprobe und Praxis. [Paket und Prüfsumme](testrun_10b/user-20261219-100943-320/CODEX_INTEGRATION_322.md#6-commits-und-update-zip).
+- i120 bleibt als Erzähltreue des Modells offen. Persönliche Installation unverändert. Keine Nutzer- oder Beta-Freigabe und keine abschließende Balanceentscheidung.
+
+**A0 .321 · Grundlage der Integration · [U38-Patch](testrun_10b/user-20261219-100943-320/CLAUDE_U38_UMSETZUNG_321.md) · [`76e88463`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/76e8846327036e0fe2ad6332daa7114797ba2dd0)**. Alle U38-Punkte disponiert (i120-Erzähltreue begründet offen):
 - Startstile aus den Daten; Rogue Dolch oder Bogen ab Start spielbar.
 - Waffenbindung nach Daten und Mechanik, auch für entwickelte Skills; Bogenwachstum ohne PP-Farm.
 - Köcher als Anprobe-Platz; lesbare Knöpfe; „X von N“ Pfeile und Verlusthinweis.
@@ -12,7 +19,7 @@
 - Selbstpraxis wie Rast.
 - Stadtmengen und klare Beschaffungsaufträge.
 
-[Mechanik-Anschlusscheck](01_ARBEITSWEISE_GPT_CODEX.md#anschlusscheck) verbindlich. Release 1.209/1.209 auf `b335ad40`, isolierte ST-Kampagne 81/81 auf `76e88463`, Desktop-Browser-Gegenprobe normal/geteilt. Übernahme der sechs Codex-Stile folgt gesondert (offen: Offhand-Kontext, CS-02, CS-03). Persönliche Installation unverändert, keine Freigabe.
+[Mechanik-Anschlusscheck](01_ARBEITSWEISE_GPT_CODEX.md#anschlusscheck) verbindlich. Release 1.209/1.209 auf `b335ad40`, isolierte ST-Kampagne 81/81 auf `76e88463`, Desktop-Browser-Gegenprobe normal/geteilt. Die sechs Codex-Stile und Anschlusskorrekturen folgten mit .322. Persönliche Installation unverändert, keine Freigabe.
 
 **A0 .320 · gezielt geprüfter Usertest-Stand (U38-Grundlage)** · [Munitions-Hotfix](recherche/AVERETH_MUNITION_318/05_GPT_HOTFIX_320.md) · [`b2b42a16`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/b2b42a164781b8c5340970d1a177d211721b8572). Die drei in der [.319-Gegenreview](recherche/AVERETH_MUNITION_318/04_GPT_KORREKTUR_GEGENREVIEW_319.md) reproduzierten Restfälle G319-01–03 behoben: normale erzählte Pfeile zu 1 Gold, kanonische magische Köcher behalten ihren Effekt, Angriff trotz erhaltener Munition und vollem Köcher. 105/105 Engine- und 4/4 UI-Modelltests; drei neue Regressionstests rot auf .319, grün auf .320. Kein neuer vollständiger Release-/ST-/Browserlauf und kein ZIP. Persönliche Installation unverändert. Nächster Schritt: persönlicher E-Rank-Usertest.
 
@@ -83,8 +90,8 @@ Release nach Testarchitektur 2.0 bestanden mit 1.041/1.043, ausschließlich die 
 | Zweck | Stand |
 |---|---|
 | Dokumentation und Originale | `main`. Produktcode liegt nur auf Branches. |
-| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .317 `389631ee` |
-| Aktive Verträge | Engine `4.3.0-c.6.6.317` (`CONTRACT_SINCE` .305) · Planner `plan-c2.1-weapons` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.4-sections` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
+| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .322 `65b5d621` |
+| Aktive Verträge | Engine `4.3.0-c.6.6.322` (`CONTRACT_SINCE` .305) · Planner `plan-c2.1-weapons` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.4-sections` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
 | Experimentreferenzen (nicht mergen) | PULSE II `75747b714` (in .314) · Rendering II `3a50320fc` (Produktteil in .313) · Naturtest-Korrekturen `ce45d067` (in .311) · Nachtfalter `31e058153` (in .308) · Rendering `aee56611a` (in .307) · Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `68210881` (Plan, Labor `0d3af7fb`) · Kontext `c1a49aee` |
 
 Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekannt.
@@ -97,7 +104,7 @@ Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekan
 
 | Thema | Nächster Schritt |
 |---|---|
-| **Persönlicher Test** | Nach Gegenreview frischen Chat mit XP ×1 erwägen. [Spielhinweise](testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md#naechster-test) für freie Jagd, Annäherung, Stealth, Rüstungswahl und Waffenwechsel. Balance offen. |
+| **Persönlicher Test** | Zuerst unabhängiger GPT-Gegenreview der [.322](testrun_10b/user-20261219-100943-320/CODEX_INTEGRATION_322.md). Danach frischen Chat mit XP ×1 erwägen. [Spielhinweise](testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md#naechster-test) für freie Jagd, Annäherung, Stealth, Rüstungswahl und Waffenwechsel. Balance offen. |
 | **Handel** | Die HU-07/08-Korrektur in `a4b83ba0` hat noch keinen eigenen Gegenreview ([16 §9](recherche/AVERETH_HANDELSARCHITEKTUR/16_UMSETZUNG_STUFE_3.md#9--nachtrag-letzte-korrektur-nach-gpt-gegenreview-18)). Folgeaufträge: Abbau der Wortregeln der Antwortseite und ein Feilschwurf. Die Balancing-Durchsicht der Richtpreise ist offen. |
 | **Ausrüstung** | [Umsetzung .309](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/11_UMSETZUNG_309.md) zur GPT-Gegenreview. Weitere Balance in der nächsten Runde. Persönliche Installation unverändert. |
 | **Quests** | [F/E-Familien](recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) auf A0. Häufigkeiten und Balance offen; höhere Ränge unverändert. Kreative Ideen: [Questwelt](recherche/AVERETH_KREATIVE_QUESTWELT/README.md) (QUEST-19). |
@@ -111,6 +118,8 @@ Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekan
 | **Welt und Atlas** | [ENT-508](ideenregister/REGISTER.md#ent-508) ergänzt [ENT-478–488](recherche/AVERETH_ATLAS/UEBERNAHME.md). Beide Kontinentansichten bleiben erhalten. Welt-PULSE nur als Zukunftsidee (WELT-34). |
 
 ## Letzter persönlicher Usertest
+
+[User38](testrun_10b/user-20261219-100943-320/REVIEW.md) · .320, Rogue mit Bogenwechsel bis Stufe 9/F. 65 Eingaben, 90 abgeglichene Ereignislisten. [Originale](testrun_10b/user-20261219-100943-320/originale/README.md). Der Lauf führte zu den Korrekturen in .321 und .322. Der persönliche E-Test steht noch aus.
 
 [User37](testrun_10b/user-20261218-221805-315/REVIEW.md) · .315, Ashbridge/Rogue bis M268, Stufe 17/E, Proven und sechs erfüllte Verträge. [Quellen](testrun_10b/user-20261218-221805-315/MANIFEST.json) und [Fortsetzung](testrun_10b/user-20261218-221805-315/continuation-01/MANIFEST.json). XP ×1,5. Nach E nur ein Kampf gegen fünf L1-Wölfe. Die Bounty auf den Schamanen war beim Ende des Exports offen.
 

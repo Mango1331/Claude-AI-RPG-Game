@@ -191,6 +191,20 @@ test('A fight booked: the arrows shot leave his pouch once, the quiver keeps wha
     assert.equal(refillQuiver(ctx, {}).illegal, 'His quiver is full.');
 });
 
+test('The shot that opens a fight takes the arrow he chose too, and keeps it as his choice', () => {
+    let s = ranger();
+    s.entities.pc.sheet.inventory.standard_arrow = 10;
+    const fine = give(s, ammoProfile(c, { rank: 'F', quality: 'fine' }), 5);
+    s = quiver(s, `#quiver load ${fine}`).state;
+    boar(s, 'mon.a', 'LONG', 6);
+    const r = playerTurn(s, c, 'I shoot the boar.', { intent: { kind: 'attack', skill: 'ranger.aimed_shot', target: 'mon.a', ammo: fine }, c: true });
+    const first = r.state.last?.outcome?.records?.find((x) => x.actor === 'pc' && x.ammo);
+    assert.equal(first?.ammo.item, fine, JSON.stringify(first?.ammo));
+    assert.equal(quiverOf(r.state, c).sorts.get(fine).units, 4);
+    assert.equal(r.state.entities.pc.sheet.inventory.standard_arrow, 10, 'no plain arrow used');
+    assert.equal(r.state.entities.pc.sheet.quiver.active, fine);
+});
+
 // ------------------------------------------------------------------------------------------------ after a fight
 test('Recovery: drawn once at the end of the fight; one action gathers them all (quiver first); never twice, gone once he leaves', () => {
     const g = ranger();

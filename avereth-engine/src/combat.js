@@ -2001,7 +2001,7 @@ function checkDeclaredAttack(ctx, act) {
     return act.phase?.length ? orderedPhase(ctx, act.phase, {preview:true})
         : attackAction(ctx, 'pc', act.target, act.skill, { validateOnly:true, move:act.move, moveTarget:act.move_target,
             direction:act.direction??act.implicitDirection, expected_band:act.expected_band, item:act.item, burst:act.burst,
-            field:act.field, crowd:act.crowd });
+            field:act.field, crowd:act.crowd, ...(act.ammo?{ammo:act.ammo}:{}) });
 }
 
 // Only on the trial encounter. ENT-421 can authorize a step, never an attacker's new opponents.
@@ -2053,7 +2053,7 @@ export function runCombat(ctx, pcAction) {
         let r;
         if (t.actor === 'pc') {
             if (t.phase?.length > 1) return {enc,records,stopped:'illegal',illegal:'An ambush opens with a single attack.'};
-            r = attackAction(ctx, 'pc', t.target, t.skill, { opening: true, move: t.move, moveTarget: t.move_target, direction:t.direction??t.implicitDirection, expected_band:t.expected_band, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd });
+            r = attackAction(ctx, 'pc', t.target, t.skill, { opening: true, move: t.move, moveTarget: t.move_target, direction:t.direction??t.implicitDirection, expected_band:t.expected_band, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd, ...(t.ammo ? { ammo: t.ammo } : {}) });
             if (r.illegal) return { enc, records, stopped: 'illegal', ...r };
             pcActed = true;
         } else {
@@ -2111,7 +2111,7 @@ export function runCombat(ctx, pcAction) {
             // (.277: the whole phase, in its order, as he chose it)
             const t = enc.trigger;
             const act = pcAction || (t && t.actor === 'pc' && !enc.trigger_done ? (t.phase?.length ? { phase: t.phase }
-                : { kind: 'attack', skill: t.skill, target: t.target, move: t.move, move_target: t.move_target, direction:t.direction, implicitDirection:t.implicitDirection, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd, expected_band: t.expected_band }) : null);
+                : { kind: 'attack', skill: t.skill, target: t.target, move: t.move, move_target: t.move_target, direction:t.direction, implicitDirection:t.implicitDirection, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd, expected_band: t.expected_band, ...(t.ammo ? { ammo: t.ammo } : {}) }) : null);
             if (enc.trigger && enc.trigger.actor === 'pc') enc.trigger_done = true;
             if (!act) return { enc, records, stopped: 'pc_turn' };
             const held=act.phase?.find(a=>a.kind==='move') || act;

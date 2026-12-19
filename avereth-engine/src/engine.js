@@ -251,7 +251,7 @@ function storyTurn(s, content, text, intent, dice, emit, situations, c = false) 
         const committed = uniq([...field, ...caught]);
         const sides = c && areaSkill(content, pcAction.skill, s) ? Object.fromEntries([pcAction.target, ...committed].filter(Boolean).map((id) => [id, aimedSide(s, id, pcAction.target)])) : null;
         const item = pcAction.item ? { item: pcAction.item, burst: pcAction.burst } : {};
-        return combatTurn(s, content, dice, emit, { trigger: { actor: 'pc', target: pcAction.target, skill: pcAction.skill, ...(pcAction.phase ? {phase:pcAction.phase} : {}), move: pcAction.move, move_target: pcAction.move_target, ...(pcAction.direction?{direction:pcAction.direction}:{}), ...(pcAction.crowd ? { field: pcAction.field, crowd: true } : {}), ...item, ...(pcAction.expected_band && !pcAction.phase ? { expected_band: pcAction.expected_band } : {}) }, committed, sides, pcAction: null, c }, situations);
+        return combatTurn(s, content, dice, emit, { trigger: { actor: 'pc', target: pcAction.target, skill: pcAction.skill, ...(pcAction.phase ? {phase:pcAction.phase} : {}), move: pcAction.move, move_target: pcAction.move_target, ...(pcAction.direction?{direction:pcAction.direction}:{}), ...(pcAction.crowd ? { field: pcAction.field, crowd: true } : {}), ...item, ...(pcAction.expected_band && !pcAction.phase ? { expected_band: pcAction.expected_band } : {}), ...(pcAction.ammo ? { ammo: pcAction.ammo } : {}) }, committed, sides, pcAction: null, c }, situations);
     }
     if (pcAction?.kind === 'engage') return engagementTurn(s, content, dice, emit, pcAction.targets, { c });
     // 3) declared stealth: opposed check (or automatic with nobody around)

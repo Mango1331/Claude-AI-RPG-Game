@@ -28,6 +28,7 @@ import { migrateSettings, SETTINGS_REV, COMBAT_DEFAULT } from '../settings.js';
 import { hash32, ENGINE_VERSION } from '../util.js';
 import { newSeed } from '../rng.js';
 import { readTurn } from '../ir.js';
+import { actionPrefix, validateActionSelection } from '../action_input.js';
 import { composeNarratorRequest, sharedPrefix } from './narrator_prompt.js';
 
 export const SESSION_FORMAT = 'avereth-session';
@@ -229,6 +230,18 @@ export function createSession({ content, gateway, narrator, settings = {}, store
             await persist('notice');
             return { action: 'offline_refused' };
         }
+        if (actionInput && actionInput.base_revision !== actionPrefix(chat)) {
+            // type-ahead of a GUI action: it was chosen on the world before the last reply was read. The world reading may
+            // have changed what it refers to, so it is checked again against the world as it is now; only a choice that
+            // is still valid is played (re-stamped), anything else is dropped with its reason before anything is booked.
+            const check = validateActionSelection(actionInput.selection, foldChat(chat).state, content);
+            if (!check.ok) {
+                notice(`ACTION DROPPED — the world changed while “${String(actionInput.label || text).slice(0, 60)}” waited: ${check.reason}. Nothing was booked; choose again.`, { kind: 'stale' });
+                await persist('notice');
+                return { action: 'stale_refused', reason: check.reason };
+            }
+            actionInput = { ...actionInput, base_revision: actionPrefix(chat) };
+        }
         setStatus('resolving');
         const u = chat.push(playerMessage(text, actionInput)) - 1;
         emit('message', { index: u, kind: 'input' });
@@ -321,6 +334,8 @@ export function createSession({ content, gateway, narrator, settings = {}, store
         try {
             answer = await gateway.narrate({
                 messages: req.messages, sampling: req.sampling, signal: controller.signal,
+                // what a deterministic narrator (offline chronicle, src/session/chronicle.js) may tell; providers ignore it
+                context: { engineBlock: r.context.text, input: chat[u]?.mes || '', name: foldChat(chat, u + 1).state?.entities?.pc?.name || persona },
                 onDelta: (_d, acc) => {
                     if (e !== epoch) return;
                     if (first === null) first = Math.round(now() - t.t0);
@@ -342,6 +357,7 @@ export function createSession({ content, gateway, narrator, settings = {}, store
         narration = null;
         if (e !== epoch) return { action: 'cancelled' };
         msg.mes = answer.content || '';
+        if (gateway.chronicle) msg.extra.avereth_chronicle = true;
         const p = processReplyAny(chat, id, content, {
             seed: newSeed(), hud: hudMode(opts), stripTrackers: opts.stripTrackers, narrationMs: Math.round(now() - t0),
             narratorContext: r.context.diagnostics, generatedFrom: source,

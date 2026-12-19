@@ -200,3 +200,53 @@ test('the session works without a lorebook (engine lore only)', async () => {
     assert.ok(['narrated', 'receipt'].includes(r.action));
     assert.ok(lorebook && s0);
 });
+
+/** A HUD travel selection to the first enabled option matching `re`, stamped on the current transcript. */
+async function travelInput(session, content, re) {
+    const { travelOptions } = await import('../../src/v4/travel_options.js');
+    const { actionPrefix } = await import('../../src/action_input.js');
+    const o = travelOptions(session.state(), content).options.find((x) => !x.disabled && re.test(x.label));
+    return { label: o.label, to: o.to, input: { v: 1, id: `sel-${o.to}`, revision: 1, base_revision: actionPrefix(session.chat), encounter: null, mode: 'hud_roleplay',
+        selection: { id: `go-${o.to}`, kind: 'go', move: o.kind, to: o.to }, text: o.label, label: o.label, generated: true } };
+}
+
+test('type-ahead of GUI actions: a queued selection is checked again on the world as read, then played or dropped', async () => {
+    const { session, content } = await createdHero({ extractDelayMs: 40 });
+    const guild = await travelInput(session, content, /guild/i);
+    const town = await travelInput(session, content, /^Glassmere$/);
+    const again = await travelInput(session, content, /guild/i);
+    // all three were chosen before the first one was played: the 2nd and 3rd carry a stale stamp
+    const a = session.submit(guild.label, { actionInput: guild.input });
+    const b = session.submit(town.label, { actionInput: town.input });
+    const [ra, rb] = await Promise.all([a, b]);
+    assert.equal(ra.action, 'narrated');
+    assert.equal(rb.action, 'narrated', 'still valid on the new world: re-stamped and played');
+    await session.idle();
+    assert.equal(session.state().scene.at, town.to);
+    // walking to the guild hall again is still valid from the town; to show a drop, ask for the place he stands at
+    const here = { ...again.input, id: 'sel-drop', selection: { ...again.input.selection, to: town.to } };
+    const rc = await session.submit(town.label, { actionInput: here });
+    assert.equal(rc.action, 'stale_refused');
+    assert.match(session.chat.at(-1).mes, /ACTION DROPPED/);
+    assert.ok(!session.chat.some((m) => m.is_user && m.extra?.avereth_action_input?.id === here.id), 'a dropped selection never enters the log');
+});
+
+test('offline chronicle: travel is told from the engine block alone and booked like any narrated turn', async () => {
+    const { offlineGateway, chronicle } = await import('../../src/session/chronicle.js');
+    const { session: s0, content } = await scriptedSession();
+    const s = createSession({ content, gateway: offlineGateway(), narrator: narratorAssets() });
+    await s.start({ town: 'Glassmere', seed: 11 });
+    await s.submit('Warrior');
+    await s.submit('Bell Ward: Heavy Slash + Guard');
+    const go = await travelInput(s, content, /guild/i);
+    const r = await s.submit(go.label, { actionInput: go.input });
+    await s.idle();
+    assert.equal(r.action, 'narrated');
+    const reply = s.chat[r.reply];
+    assert.equal(reply.extra.avereth_chronicle, true);
+    assert.match(reply.mes, /sets out for Adventurers' Guild hall, Glassmere\. After 5 minutes on the way, \w+ arrives at about 09:05 \(morning\)\./);
+    assert.equal(rec(reply).extraction.status, 'applied');
+    assert.equal(s.state().scene.at, go.to);
+    assert.equal(chronicle({ engineBlock: '' }), 'The moment passes.');
+    assert.ok(s0);
+});

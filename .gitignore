@@ -3,3 +3,6 @@
 *.env
 .env.*
 p0_out/
+# Standalone client (avereth-engine/client): the local key/model config and the campaign saves stay on this computer
+avereth-engine/client/local.config.json
+avereth-engine/saves/

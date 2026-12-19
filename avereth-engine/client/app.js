@@ -9,12 +9,13 @@
 import { loadContentPack } from '../src/content.js';
 import { createSession, START_TOWNS } from '../src/session/session.js';
 import { openAiGateway } from '../src/session/gateway.js';
-import { offlineGateway } from '../src/session/chronicle.js';
+import { offlineGateway } from '../src/session/offline.js';
 import { readSave, toSillyTavern } from '../src/session/transcript.js';
 import { serverStore, browserStore, download, pickFile } from './store.js';
 import { hostComposer } from './composer_host.js';
 import { createJournal } from './journal.js';
 import { paletteEntries, installPalette } from './palette.js';
+import { installDraftActions } from '../src/ui_actions.js';
 
 const $ = (id) => document.getElementById(id);
 const PREFS_KEY = 'avereth.client.v1';
@@ -103,14 +104,25 @@ function toast(text, ms = 5000) {
     clearTimeout(toast.timer); toast.timer = setTimeout(() => { t.hidden = true; }, ms);
 }
 
+/** One line under the input (offline refusal, a dropped action): replaced by the next one, gone on the next send. */
+function hint(text) {
+    const el = $('avc-input-hint');
+    el.textContent = text || '';
+    el.hidden = !text;
+}
+
 function createGame() {
     const gateway = gatewayFor(boot.status);
     const session = createSession({ content: boot.content, gateway, narrator: boot.narrator, store: boot.store, persona: prefs.persona || 'Player', stageActive: () => false });
     $('avc-side').innerHTML = '';
-    $('avc-log').innerHTML = '';
+    $('chat').innerHTML = '';
     const host = hostComposer({
         session, content: boot.content, mount: $('avc-side'), offline: () => !!gateway.offline,
         submit: (text, actionInput) => play(text, actionInput ? { actionInput } : {}),
+        // offline, free text alone cannot be understood: say so at the input and send nothing (no story row)
+        refuse: (text, actionInput) => (gateway.offline && session.needsPlanner(text, actionInput)
+            ? 'Offline: free text needs a language model. Pick an action (panel or Ctrl+K) or use a # command such as #rest 60.' : null),
+        hint,
     });
     // the hub's status bar is the HUD: moved into the top bar (one place for it, not two)
     const bar = document.getElementById('avereth-statusbar');
@@ -118,7 +130,7 @@ function createGame() {
     const atmo = document.getElementById('avereth-atmosphere');
     if (atmo) $('avc-hud').append(atmo);
     const journal = createJournal({
-        root: $('avc-log'), session, content: boot.content, projection: host.projection, prefs: () => prefs,
+        root: $('chat'), session, content: boot.content, projection: host.projection, prefs: () => prefs,
         act: (a, d) => {
             if (a === 'rewind') return rewindTo(d.index);
             if (a === 'swipe') return session.selectSwipe(d.index, d.k);
@@ -307,6 +319,7 @@ function sendNow() {
     if (!game) return;
     const field = $('send_textarea');
     if (!field.value.trim()) return;
+    hint('');
     game.host.send();
 }
 $('send_but').addEventListener('click', sendNow);
@@ -356,6 +369,10 @@ $('avc-settings-open-title').onclick = openSettings;
 // ------------------------------------------------------------------------------------------------ start
 (async () => {
     applyPrefs();
+    // the engine's draft buttons (clarify options, Talk/Teach drafts of the hub) put text into the input, never send
+    installDraftActions(document);
+    // the browser-held API key is a developer mode only (?dev): the key belongs on the local server
+    if (new URLSearchParams(location.search).has('dev') || prefs.llm === 'direct') for (const o of document.querySelectorAll('[data-dev]')) o.hidden = false;
     $('avc-mode-note').textContent = 'Loading the world…';
     try {
         const [{ content, narrator }, status] = await Promise.all([loadAssets(), serverStatus()]);

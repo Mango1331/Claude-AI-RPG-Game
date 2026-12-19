@@ -13,6 +13,20 @@ import { rec, lastReplyIndex, lastPlayerIndex } from '../src/host.js';
 import { turnChanges } from '../src/ui/model/turn_changes.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// The engine's own interactive pieces of a message's display (src/hud.js): the guild board with its Accept buttons, the
+// options of a clarification, a target choice. They are engine-made and escaped there; only these are taken over from
+// the display text, never the rest of it (SillyTavern's duplicate Character/World panels stay out of the log).
+const FRAGMENTS = '.avereth-board, .avereth-clarify-options, [data-avereth-target-choice]';
+const parser = typeof DOMParser === 'function' ? new DOMParser() : null;
+export function engineFragments(display, { last = false } = {}) {
+    if (!parser || typeof display !== 'string' || !/class="avereth-|data-avereth-target-choice/.test(display)) return '';
+    const doc = parser.parseFromString(display, 'text/html');
+    return [...doc.querySelectorAll(FRAGMENTS)]
+        // a clarification's options belong to the latest message only (they answer the question just asked)
+        .filter((el) => last || !el.matches('.avereth-clarify-options'))
+        .map((el) => el.outerHTML).join('');
+}
+
 const ICON = { where: '⌖', time: '◷', res: '♥', xp: '✦', coin: '◎', items: '⚱', quest: '✉', people: '☉', check: '⚄', note: '!' };
 
 /** Narrator prose: paragraphs, *emphasis*, **strong**, > quotes. Everything else is text. */
@@ -87,14 +101,16 @@ export function createJournal({ root, session, content, projection, act, prefs }
         if (kind === 'you' || kind === 'command') {
             const input = m.extra?.avereth_action_input;
             const rewind = `<button class="avc-btn avc-small avc-ghost avc-rewind" data-act="rewind" data-index="${i}" title="Rewind to before this turn" aria-label="Rewind to before this turn">↶</button>`;
-            if (kind === 'command') return `<div class="avc-cmd">› ${esc(m.mes)}</div>`;
+            // a '#' command is no line of the story: its receipt card below says what it did
+            if (kind === 'command') return '';
             const sel = input?.label && input.label !== m.mes ? `<span class="avc-sel">${input.mode === 'hud_roleplay' ? '◆' : '◇'} ${esc(input.label)}</span>` : '';
             return `<div class="avc-you">${rewind}${esc(m.mes).replace(/\n/g, '<br>')}${sel}</div>`;
         }
         if (kind === 'receipt') {
             const r = receiptOf(m.mes);
             const u = playerBefore(chat, i);
-            return `<div class="avc-receipt">${r.comment ? `<div class="avc-comment">${esc(r.comment)}</div>` : ''}${r.sections.map((s) => `${s.title ? `<h3>${esc(s.title)}</h3>` : ''}${s.lines ? `<pre>${esc(s.lines)}</pre>` : ''}`).join('')}${chipsFor(chat, u, i)}</div>`;
+            const extra = engineFragments(m.extra?.display_text, { last: i === chat.length - 1 });
+            return `<div class="avc-receipt">${r.comment ? `<div class="avc-comment">${esc(r.comment)}</div>` : ''}${r.sections.map((s) => `${s.title ? `<h3>${esc(s.title)}</h3>` : ''}${s.lines ? `<div class="avc-lines">${esc(s.lines)}</div>` : ''}`).join('')}${extra}${chipsFor(chat, u, i)}</div>`;
         }
         // reply
         const record = rec(m);
@@ -103,7 +119,8 @@ export function createJournal({ root, session, content, projection, act, prefs }
         // the engine lines booked with this reply (SillyTavern shows them as a System panel above the prose); inline-code
         // marks of the chat markdown are dropped
         const lines = typeof record?.panel === 'string' ? record.panel.trim().split('\n').map((l) => l.replace(/^`|`$/g, '')).join('\n') : '';
-        const panel = lines ? `<div class="avc-receipt avc-booked"><pre>${esc(lines)}</pre></div>` : '';
+        const panel = lines ? `<div class="avc-receipt avc-booked"><div class="avc-lines">${esc(lines)}</div></div>` : '';
+        const extra = i === streamingIndex ? '' : engineFragments(m.extra?.display_text, { last: i === chat.length - 1 });
         const world = record?.extraction?.status;
         const tools = [];
         if (m.extra?.avereth_chronicle) tools.push('<span class="avc-badge" title="Told by the offline chronicle (no language model)">Chronicle</span>');
@@ -115,12 +132,12 @@ export function createJournal({ root, session, content, projection, act, prefs }
             if (n > 1) tools.push(`<button class="avc-btn avc-small avc-ghost" data-act="swipe" data-index="${i}" data-k="${k - 1}" ${k <= 0 ? 'disabled' : ''} aria-label="Previous telling">◀</button><span>${k + 1}/${n}</span><button class="avc-btn avc-small avc-ghost" data-act="swipe" data-index="${i}" data-k="${k + 1}" ${k >= n - 1 ? 'disabled' : ''} aria-label="Next telling">▶</button>`);
             tools.push('<button class="avc-btn avc-small avc-ghost" data-act="renarrate" title="A new telling of this turn; the engine results stay as booked">Narrate again</button>');
         }
-        return `${panel}<div class="avc-prose">${proseHtml(m.mes)}</div>${i === streamingIndex ? '' : chipsFor(chat, u, i)}${tools.length ? `<div class="avc-entry-tools">${tools.join(' ')}</div>` : ''}`;
+        return `${panel}<div class="avc-prose">${proseHtml(m.mes)}</div>${extra}${i === streamingIndex ? '' : chipsFor(chat, u, i)}${tools.length ? `<div class="avc-entry-tools">${tools.join(' ')}</div>` : ''}`;
     }
 
     function signature(m, i, chat) {
         const r = rec(m);
-        return [m.mes?.length, m.mes?.slice(-24), m.swipe_id, m.swipes?.length, m.is_system, r?.events?.length, r?.extraction?.status, i === streamingIndex,
+        return [m.mes?.length, m.mes?.slice(-24), m.extra?.display_text?.length, m.swipe_id, m.swipes?.length, m.is_system, r?.events?.length, r?.extraction?.status, i === streamingIndex,
             i === lastReplyIndex(chat, chat.length), i === chat.length - 1, lastPlayerIndex(chat), prefs().chips].join('|');
     }
 
@@ -141,6 +158,7 @@ export function createJournal({ root, session, content, projection, act, prefs }
             nodes.set(i, entry);
         }
         entry.el.className = `avc-entry avc-k-${kindOf(m, i)}${i === streamingIndex ? ' avc-streaming' : ''}`;
+        entry.el.setAttribute('aria-busy', String(i === streamingIndex));
         entry.el.innerHTML = html(m, i, chat);
         entry.sig = sig;
     }
@@ -153,16 +171,28 @@ export function createJournal({ root, session, content, projection, act, prefs }
         notices();
     }
 
-    /** Streaming: only the prose of one entry changes, no chips or tools until it is done. */
+    /**
+     * Streaming: only the prose of one entry changes, no chips or tools until it is done. Deltas are drawn at most once
+     * a frame (a long reply would otherwise be re-rendered whole for every token).
+     */
+    let pending = null;
+    const raf = globalThis.requestAnimationFrame || ((f) => setTimeout(f, 16));
+    function draw() {
+        const p = pending; pending = null;
+        if (!p) return;
+        const entry = nodes.get(p.index);
+        const prose = entry?.el.querySelector('.avc-prose');
+        if (!prose) { renderOne(p.index); return; }
+        prose.innerHTML = proseHtml(p.text);
+        entry.el.classList.add('avc-streaming');
+        entry.el.setAttribute('aria-busy', 'true');
+    }
     function stream(index, text) {
         streamingIndex = index;
-        const entry = nodes.get(index);
-        const prose = entry?.el.querySelector('.avc-prose');
-        if (!prose) { renderOne(index); return; }
-        prose.innerHTML = proseHtml(text);
-        entry.el.classList.add('avc-streaming');
+        if (!pending) raf(draw);
+        pending = { index, text };
     }
-    function streamEnd() { const i = streamingIndex; streamingIndex = null; if (i != null) { const e = nodes.get(i); if (e) e.sig = null; } }
+    function streamEnd() { pending = null; const i = streamingIndex; streamingIndex = null; if (i != null) { const e = nodes.get(i); if (e) e.sig = null; } }
 
     root.addEventListener('click', (e) => {
         const b = e.target.closest('[data-act]');

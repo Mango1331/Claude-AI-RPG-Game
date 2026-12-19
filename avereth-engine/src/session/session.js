@@ -54,6 +54,17 @@ export const ENGINE_DEFAULTS = Object.freeze({
 
 export const START_TOWNS = Object.freeze(['Alderwatch', 'Glassmere', 'Ashbridge']);
 
+/**
+ * The content as the standalone host plays it: the pack unchanged, plus the host's own world rules. Only
+ * rules.guild.staff_desk so far: a Guild hall he arrives at has a clerk at its desk when nobody keeps it
+ * (v4/shop_staff.js deskClerk; registration, contracts and turn-ins need one). SillyTavern's content never has it.
+ * A copy: the pack the page loaded stays as it is.
+ */
+export function standaloneContent(content, { staffDesk = true } = {}) {
+    if (!staffDesk || content?.rules?.guild?.staff_desk === true) return content;
+    return { ...content, rules: { ...content.rules, guild: { ...(content.rules?.guild || {}), staff_desk: true } } };
+}
+
 /** The campaign greeting the narrator card's first message produces for a start town. */
 export function greetingFor(content, town) {
     const loc = [...content.locations.values()].find((l) => l.name === town && l.type !== 'realm')
@@ -89,8 +100,10 @@ const now = () => (globalThis.performance?.now ? globalThis.performance.now() : 
  * @param {() => boolean} [o.stageActive] whether a surface shows local combat rounds (Kampfregie): true keeps HUD fight
  *   rounds local (receipts) as the stage does; false narrates every round
  * @param {() => string} [o.clock] ISO time stamps (tests pass a fixed clock)
+ * @param {boolean} [o.staffDesk] the host's Guild desk rule (standaloneContent); false plays SillyTavern's world exactly
  */
-export function createSession({ content, gateway, narrator, settings = {}, store = null, persona = 'Player', stageActive = () => true, clock = () => new Date().toISOString() }) {
+export function createSession({ content: pack, gateway, narrator, settings = {}, store = null, persona = 'Player', stageActive = () => true, clock = () => new Date().toISOString(), staffDesk = true }) {
+    const content = standaloneContent(pack, { staffDesk });
     let chat = [];
     let meta = { id: null, title: 'Avereth', created: null, updated: null, rev: 0, chat_metadata: {}, engine: ENGINE_VERSION };
     let epoch = 0;                 // bumps on start/load/rewind: late answers of an older transcript never write
@@ -114,9 +127,9 @@ export function createSession({ content, gateway, narrator, settings = {}, store
         return { ...opts, recentTurns, engineLore: !narrator?.lorebook, combatStage: !!stageActive() };
     };
     const current = (e) => () => e === epoch;
-    /** Every model call, counted by role into the turn it belongs to. */
+    /** Every model call, counted by role into the turn it belongs to (the offline author is the engine: no model call). */
     const counted = (t) => (req) => {
-        if (t) { const r = roleOf(req.purpose); t.calls_by_role[r] = (t.calls_by_role[r] || 0) + 1; }
+        if (t && !gateway.offline) { const r = roleOf(req.purpose); t.calls_by_role[r] = (t.calls_by_role[r] || 0) + 1; }
         return gateway.call(req);
     };
     const newTurn = (input) => ({ t0: now(), input: String(input).slice(0, 80), calls: 0, calls_by_role: {} });
@@ -150,7 +163,8 @@ export function createSession({ content, gateway, narrator, settings = {}, store
         run: (c, id, { isCurrent, signal }) => {
             const t = byReply.get(id) || null;
             const t0 = now();
-            return runExtraction(c, id, content, (req) => counted(t)({ ...req, signal }), {
+            // world: the transcript position, for an author that reads the engine instead of the prose (offline.js)
+            return runExtraction(c, id, content, (req) => counted(t)({ ...req, signal, world: { chat: c, id, content } }), {
                 hud: hudMode(opts), compactOutput: opts.compactOutput === true, catalogCaps: opts.catalogCaps !== false,
                 readGuildOnArrival: !!stageActive(), isCurrent,
             }).finally(() => { if (t) t.world_ms = Math.round(now() - t0); });
@@ -402,7 +416,7 @@ export function createSession({ content, gateway, narrator, settings = {}, store
         narration = { controller, id };
         const t0 = now();
         let first = null, answer;
-        t.calls_by_role.narrator = (t.calls_by_role.narrator || 0) + 1;
+        if (!gateway.offline) t.calls_by_role.narrator = (t.calls_by_role.narrator || 0) + 1;
         try {
             answer = await gateway.narrate({
                 messages: req.messages, sampling: req.sampling, signal: controller.signal,
@@ -532,6 +546,8 @@ export function createSession({ content, gateway, narrator, settings = {}, store
         get status() { return status; },
         get queued() { return queued; },
         get settings() { return opts; },
+        /** the content this session plays (the pack plus the host rules, standaloneContent) */
+        get content() { return content; },
         get telemetry() { return telemetry; },
         get gateway() { return gateway; },
         projection,

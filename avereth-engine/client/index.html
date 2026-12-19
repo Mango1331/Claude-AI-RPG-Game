@@ -49,7 +49,8 @@
   </header>
   <main class="avc-main">
     <section class="avc-story" aria-label="Story">
-      <div id="avc-log" class="avc-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <!-- id "chat": the composer's board and contract buttons act inside #chat, as in SillyTavern (action_composer.js) -->
+      <div id="chat" class="avc-log" role="log" aria-relevant="additions"></div>
     </section>
     <aside id="avc-side" class="avc-side" aria-label="Actions and character"></aside>
   </main>
@@ -57,12 +58,13 @@
     <div id="avc-phase" class="avc-phase" role="status" aria-live="polite"></div>
     <form id="send_form" class="avc-input" autocomplete="off">
       <label for="send_textarea" class="avc-visually-hidden">What do you do?</label>
-      <textarea id="send_textarea" rows="2" placeholder="What do you do? (Enter to send · Shift+Enter for a new line)"></textarea>
+      <textarea id="send_textarea" rows="2" placeholder="What do you do? (Enter to send · Shift+Enter for a new line)" aria-describedby="avc-input-hint"></textarea>
       <div class="avc-input-buttons">
         <button id="send_but" class="avc-btn avc-primary" type="button">Send</button>
         <button id="avc-stop" class="avc-btn" type="button" hidden aria-keyshortcuts="Escape">Stop</button>
       </div>
     </form>
+    <p id="avc-input-hint" class="avc-input-hint" aria-live="polite" hidden></p>
   </footer>
 </div>
 
@@ -100,7 +102,7 @@
         <select name="llm">
           <option value="server">Through the local server (key stays on this computer)</option>
           <option value="offline">Offline (engine + chronicle, no model)</option>
-          <option value="direct">Direct from the browser (key stored in this browser)</option>
+          <option value="direct" data-dev hidden>Direct from the browser (developer mode: key stored in this browser)</option>
         </select>
       </label>
       <div class="avc-direct">

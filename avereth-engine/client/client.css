@@ -38,7 +38,7 @@ kbd { font: 600 .8em var(--av-num); border: 1px solid var(--av-line-strong); bor
 .avc-primary { background: linear-gradient(180deg, #c99b4f, #8e6a33); border-color: #e7c77f; color: #1a140c; }
 .avc-primary:hover:enabled { background: linear-gradient(180deg, #ddb064, #a07a3c); }
 .avc-ghost { background: transparent; }
-.avc-small { min-height: 36px; padding: 0 .7em; font-size: var(--avc-fs-0); }
+.avc-small { min-height: var(--avc-target); padding: 0 .7em; font-size: var(--avc-fs-0); }
 .avc-field { display: grid; gap: .3em; margin: .6em 0; font-size: var(--avc-fs-0); color: var(--av-ink-dim); }
 .avc-field input, .avc-field select, .avc-input textarea, .avc-palette input { min-height: var(--avc-target); font: var(--avc-fs-1) var(--avc-ui); color: var(--av-ink); background: #0d0b09; border: 1px solid var(--av-line-strong); border-radius: var(--av-radius); padding: .5em .7em; }
 .avc-check { display: flex; gap: .6em; align-items: center; min-height: var(--avc-target); }
@@ -100,12 +100,12 @@ kbd { font: 600 .8em var(--av-num); border: 1px solid var(--av-line-strong); bor
 .avc-hud .av-status-extra { font-size: var(--avc-fs-0); }
 .avc-hud .av-attn { color: var(--av-warn); }
 .avc-hud .av-payments { grid-column: 1 / -1; font-size: var(--avc-fs-0); }
-.avc-hud .av-payments button { min-height: 40px; }
+.avc-hud .av-payments button { min-height: var(--avc-target); }
 
 /* ---- the reused composer/hub in the side column: readable and touchable ------------------------------------- */
 .avc-side #avereth-action-composer { font-size: var(--avc-fs-1); }
 .avc-side #avereth-action-composer button, .avc-side #avereth-action-composer select, .avc-side #avereth-action-composer input:not([type="checkbox"]):not([type="radio"]),
-.avc-side .avereth-action-controls button, .avc-side .avereth-action-controls select { min-height: 40px; font-size: var(--avc-fs-0) !important; padding-inline: .7em; }
+.avc-side .avereth-action-controls button, .avc-side .avereth-action-controls select { min-height: var(--avc-target); font-size: var(--avc-fs-0) !important; padding-inline: .7em; }
 .avc-side #avereth-action-composer.av-ui .av-tab { min-height: var(--avc-target); padding: 0 .8em; font-size: var(--avc-fs-0); }
 .avc-side .av-tabs { gap: .3em; position: sticky; top: -.7em; z-index: 2; background: rgba(16,13,10,.96); padding: .35em 0; }
 .avc-side .av-panes > .av-pane[open] { max-height: none; }
@@ -127,10 +127,20 @@ kbd { font: 600 .8em var(--av-num); border: 1px solid var(--av-line-strong); bor
 .avc-chapter span { color: var(--av-ink-dim); font-size: var(--avc-fs-0); }
 .avc-you { justify-self: end; max-width: 88%; background: rgba(82,135,207,.13); border: 1px solid rgba(159,195,230,.35); border-radius: 12px 12px 4px 12px; padding: .55em .85em; color: #e6eef8; font: var(--avc-fs-1)/1.45 var(--avc-ui); }
 .avc-you .avc-sel { display: block; font-size: var(--avc-fs-0); color: var(--avc-player); margin-top: .25em; }
-.avc-cmd { justify-self: end; font: var(--avc-fs-0) var(--av-num); color: var(--av-ink-dim); }
+.avc-k-command { display: none; }
 .avc-receipt { border: 1px solid var(--av-line); border-left: 3px solid var(--av-gold); border-radius: var(--av-radius); background: rgba(33,27,21,.82); padding: .55em .85em; font-size: var(--avc-fs-0); }
 .avc-receipt h3 { font: 600 var(--avc-fs-0) var(--av-head); letter-spacing: .1em; color: var(--av-gold); margin: 0 0 .3em; }
-.avc-receipt pre { white-space: pre-wrap; font: var(--avc-fs-0)/1.5 var(--av-num); margin: 0; color: var(--av-ink); }
+.avc-receipt .avc-lines { white-space: pre-wrap; font: var(--avc-fs-0)/1.55 var(--avc-ui); margin: 0; color: var(--av-ink); overflow-wrap: anywhere; }
+/* the engine's board and choice pieces (src/hud.js) in the log: readable, touchable */
+.avc-log .avereth-board { margin-top: .6em; display: grid; gap: .5em; }
+.avc-log .avereth-board h4 { font: 600 var(--avc-fs-0) var(--av-head); letter-spacing: .08em; color: var(--av-gold); margin: 0; }
+.avc-log .avereth-board-card { border: 1px solid var(--av-line); border-radius: var(--av-radius); padding: .5em .7em; background: rgba(0,0,0,.18); }
+.avc-log .avereth-board-card header { display: flex; justify-content: space-between; align-items: center; gap: .6em; }
+.avc-log .avereth-board-card p, .avc-log .avereth-board-meta, .avc-log .avereth-board-card details { font-size: var(--avc-fs-0); margin: .3em 0 0; color: var(--av-ink-dim); }
+.avc-log .avereth-board-card summary { min-height: var(--avc-target); display: flex; align-items: center; cursor: pointer; }
+.avc-log .avereth-board button, .avc-log .avereth-clarify-options button, .avc-log [data-avereth-target-choice] button { min-height: var(--avc-target); padding: 0 1em; border-radius: var(--av-radius); border: 1px solid var(--av-gold); background: var(--av-btn); color: var(--av-ink); font: 600 var(--avc-fs-0) var(--avc-ui); cursor: pointer; }
+.avc-log .avereth-clarify-options { display: flex; flex-wrap: wrap; gap: .4em; margin-top: .5em; }
+.avc-input-hint { margin: .3em 0 0; font-size: var(--avc-fs-0); color: var(--av-warn); }
 .avc-receipt .avc-comment { font: italic var(--avc-fs-1)/1.5 var(--avc-font); color: var(--av-ink); margin-bottom: .4em; }
 .avc-notices { max-width: var(--avc-measure); margin: .8em auto 0; display: grid; gap: .5em; }
 .avc-notice { border: 1px solid rgba(227,172,79,.55); background: rgba(227,172,79,.09); border-radius: var(--av-radius); padding: .55em .85em; font-size: var(--avc-fs-0); }
@@ -140,7 +150,7 @@ kbd { font: 600 .8em var(--av-num); border: 1px solid var(--av-line-strong); bor
 .avc-chip[data-tone="gold"] { color: var(--av-gold-hi); border-color: var(--av-line-strong); }
 .avc-chip[data-tone="good"] { color: var(--av-good); } .avc-chip[data-tone="bad"] { color: var(--av-bad); } .avc-chip[data-tone="warn"] { color: var(--av-warn); }
 .avc-entry-tools { display: flex; gap: .4em; align-items: center; flex-wrap: wrap; margin-top: .3em; font-size: var(--avc-fs-0); color: var(--av-ink-faint); }
-.avc-entry-tools button { min-height: 36px; font-size: var(--avc-fs-0); }
+.avc-entry-tools button { min-height: var(--avc-target); font-size: var(--avc-fs-0); }
 .avc-badge { font-size: var(--avc-fs-0); border-radius: 4px; padding: 0 .45em; border: 1px solid var(--av-line); color: var(--av-ink-dim); }
 .avc-badge.avc-reading { color: var(--av-mp); border-color: rgba(82,135,207,.5); }
 .avc-badge.avc-failed { color: var(--av-bad); border-color: rgba(224,122,106,.5); }

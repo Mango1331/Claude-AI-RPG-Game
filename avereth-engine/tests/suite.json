@@ -240,6 +240,7 @@
       "dateien": [
         "tests/session/gateway_prompt.test.js",
         "tests/session/local_travel.test.js",
+        "tests/session/offline_loop.test.js",
         "tests/session/serve.test.js",
         "tests/session/session.test.js",
         "tests/session/session_integrity.test.js"

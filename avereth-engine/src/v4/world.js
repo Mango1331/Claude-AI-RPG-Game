@@ -67,7 +67,7 @@ import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from 
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
 import { ankaufGold, marketOf } from './counter.js';
 import { tradeOpenNow } from './settlement.js';
-import { staffCounter } from './shop_staff.js';
+import { staffCounter, deskClerk } from './shop_staff.js';
 import { wareKey, freeObjectId, itemTraits, itemProfile, priceAudit, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile, standardGearFields, priceOf, tableKey } from './items.js';
 import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
@@ -3355,6 +3355,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         (!tradeOpenNow({clock:{minute:beforeWait}}) || Math.floor(beforeWait/1440)!==Math.floor(s.clock.minute/1440));
     if (cPath && (opening || events.some(e=>e.t==='scene.moved' && e.d.at===s.scene.at) ||
         auth.gos?.some(g=>g.booked && g.to===s.scene.at))) staffCounter(s,content,emit);
+    // the Guild desk of a hall he arrived at (content.rules.guild.staff_desk, the standalone session's only)
+    if (cPath && (events.some(e=>e.t==='scene.moved' && e.d.at===s.scene.at) || auth.gos?.some(g=>g.booked && g.to===s.scene.at))) deskClerk(s,content,emit);
     // Arrival resets visibility as always. Only now, after this room's complete population (including
     // the Living Dungeon fallback), can the existing opposed Stealth check resolve this one GO.
     const arrivedStealth = stealthGo && stealthAt === s.scene.at && s.scene.at !== startAt && s.scene.at !== transit && !s.encounter;

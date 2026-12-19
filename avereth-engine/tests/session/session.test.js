@@ -236,7 +236,7 @@ test('type-ahead of GUI actions: a queued selection is checked again on the worl
     assert.ok(!session.chat.some((m) => m.is_user && m.extra?.avereth_action_input?.id === here.id), 'a dropped selection never enters the log');
 });
 
-test('offline chronicle: travel is told from the engine block alone and booked like any narrated turn', async () => {
+test('offline chronicle: travel is told from the booked turn end and booked like any narrated turn', async () => {
     const { offlineGateway, chronicle } = await import('../../src/session/chronicle.js');
     const { session: s0, content } = await scriptedSession();
     const s = createSession({ content, gateway: offlineGateway(), narrator: narratorAssets() });
@@ -249,7 +249,9 @@ test('offline chronicle: travel is told from the engine block alone and booked l
     assert.equal(r.action, 'narrated');
     const reply = s.chat[r.reply];
     assert.equal(reply.extra.avereth_chronicle, true);
-    assert.match(reply.mes, /sets out for Adventurers' Guild hall, Glassmere\. After 5 minutes on the way, \w+ arrives at about 09:05 \(morning\)\./);
+    assert.match(reply.mes, /Adventurers' Guild hall, Glassmere/);
+    assert.match(reply.mes, /5 minutes.*09:05 \(morning\)/, 'the booked minutes and clock');
+    assert.match(reply.mes, /Guild Clerk/i, 'the desk clerk the turn end brings in (standalone desk rule)');
     assert.equal(rec(reply).extraction.status, 'applied');
     assert.equal(s.state().scene.at, go.to);
     assert.equal(chronicle({ engineBlock: '' }), 'The moment passes.');

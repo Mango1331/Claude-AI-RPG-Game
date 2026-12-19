@@ -32,8 +32,10 @@ function emitter() {
  * @param {HTMLElement} o.mount where the composer's box goes (it is created inside #send_form first, then moved)
  * @param {() => boolean} o.offline whether free text can be understood (no planner offline)
  * @param {(text: string, actionInput: object|null) => void} o.submit the client's send (session.submit + UI)
+ * @param {(text: string, actionInput: object|null) => string|null} [o.refuse] why this send cannot be played (nothing is sent)
+ * @param {(text: string) => void} [o.hint] shows a refusal at the input
  */
-export function hostComposer({ session, content, mount, offline, submit }) {
+export function hostComposer({ session, content, mount, offline, submit, refuse = () => null, hint = () => {} }) {
     const eventSource = emitter();
     const projection = session.projection; // the session's one cached fold, shared (no second fold of the transcript)
     const ctx = {
@@ -42,6 +44,9 @@ export function hostComposer({ session, content, mount, offline, submit }) {
         characters: [{ avatar: 'avereth-standalone', name: 'Avereth' }], characterId: 0, groupId: null,
         getCurrentChatId: () => session.meta.id || 'none',
         eventTypes: EVENTS, eventSource,
+        // the composer remembers a chosen text mode through SillyTavern's settings save: here the settings object below
+        // is the one copy, kept for the page (nothing to save)
+        saveSettingsDebounced: () => {},
     };
     const state = () => projection.current(session.chat).state;
     const playable = () => hasCampaign(session.chat) && !campaignSupport(session.chat);
@@ -60,7 +65,10 @@ export function hostComposer({ session, content, mount, offline, submit }) {
         if (s === 'resolving') return { text: 'Resolving action', blocked: true, retry: false };
         return { text: 'Ready', blocked: false, retry: false };
     };
-    const settings = () => ({ enabled: true, actionTextMode: offline() ? 'hud_roleplay' : 'hud_free' });
+    // one persistent object (the composer writes its mode choice into it). hud_roleplay: the selection is what happens,
+    // own words only colour its telling (no planner call); free text alone goes to the planner
+    const prefs = { enabled: true, actionTextMode: 'hud_roleplay' };
+    const settings = () => prefs;
     const composer = installActionComposer({
         context: () => ctx, state, content: () => content, enabled: playable, settings, blocked,
         save: async () => {}, retry: () => session.rereadWorld(), status, revision: () => projection.revision(session.chat),
@@ -78,6 +86,8 @@ export function hostComposer({ session, content, mount, offline, submit }) {
         eventSource.emit(EVENTS.GENERATION_AFTER_COMMANDS, 'normal', {}, false);
         const reserved = composer.take();
         const said = field().value.trim() || text; // the composer may have written the natural sentence of a choice
+        const no = refuse(reserved?.input?.text || said, reserved?.input || null);
+        if (no) { eventSource.emit(EVENTS.GENERATION_ENDED); hint(no); return false; }
         field().value = '';
         field().dispatchEvent(new Event('input', { bubbles: true }));
         submit(reserved?.input?.text || said, reserved?.input || null);

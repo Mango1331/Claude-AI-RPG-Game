@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avereth offene Architektur</title>
+<meta name="claude:search" content="Interaktive Vorschau eines Architektur- und Produktexperiments für ein textbasiertes Fantasy-Rollenspiel mit deterministischer Engine. Man schaltet eine Spielroute zwischen vorher, nachher und offline um, blättert durch Screenshots des neuen Clients und liest Messwerte, Risiken und Empfehlungen. Dunkles Bronze-und-Gold-Design wie das Spiel selbst; ähnlich einem Projektbericht oder Release-Showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#120f0c;--bg2:#1b1612;--bg3:#241d17;--ink:#ece4d4;--dim:#b9ad96;--line:rgba(204,166,98,.24);--line2:rgba(204,166,98,.5);--gold:#d4ae68;--hi:#f0d79e;--told:#c4534a;--local:#74a852;--off:#5287cf;--warn:#e3ac4f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,"Palatino Linotype",Georgia,serif;color:var(--hi);line-height:1.1;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;color:var(--gold)}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--hi)}
+code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--bg3);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:rgba(18,15,12,.94);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .scroll{display:flex;gap:.25em;max-width:1240px;margin:0 auto;white-space:nowrap;overflow-x:auto}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 .8em;text-decoration:none;color:var(--dim);font-weight:500}
+nav a:hover,nav a:focus-visible{color:var(--hi)}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px;border-radius:4px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:center;background:radial-gradient(ellipse at 70% -10%,#3a2c1d 0%,var(--bg) 62%)}
+.hero .lead{font:400 clamp(18px,2vw,21px)/1.5 Alegreya,Georgia,serif;color:var(--ink)}
+.hero figure{margin:0;border:1px solid var(--line2);border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.hero figure img{display:block;width:100%;height:auto}
+.hero figcaption{font-size:14px;color:var(--dim);padding:.55em .9em;background:var(--bg2)}
+.do{border-left:3px solid var(--gold);padding:.2em 0 .2em 1em;color:var(--dim)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.figs div{background:var(--bg2);padding:1em 1.1em}
+.figs b{display:block;font:700 clamp(26px,3vw,36px)/1.1 Cinzel,Georgia,serif;color:var(--hi)}
+.figs span{font-size:14px;color:var(--dim)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;margin:0 0 1em;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 1.1em;border:0;background:transparent;color:var(--dim);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1a140c}
+.route{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.2em;gap:.8em;align-items:center;font-size:15px}
+.row .l{color:var(--ink)}
+.row .l small{display:block;color:var(--dim);font-size:13px}
+.bar{height:22px;background:var(--bg3);border-radius:4px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;transition:width .35s ease}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
+.tot{display:flex;flex-wrap:wrap;gap:1.4em;margin-top:1em;padding-top:1em;border-top:1px solid var(--line)}
+.tot b{font:700 26px/1 Cinzel,Georgia,serif;color:var(--hi)}
+.key{display:flex;flex-wrap:wrap;gap:1.2em;font-size:14px;color:var(--dim);margin-bottom:1em}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.4em;vertical-align:-1px}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal figure{flex:0 0 min(88%,900px);scroll-snap-align:center;margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gal img{display:block;width:100%;height:auto}
+.gal figcaption{padding:.7em 1em;font-size:15px;color:var(--dim)}
+.gal figcaption b{color:var(--ink)}
+.ctl{display:flex;gap:.6em;align-items:center;margin-top:.8em}
+.ctl button{min-height:44px;min-width:44px;padding:0 1em;border:1px solid var(--line2);border-radius:8px;background:var(--bg3);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.ctl span{color:var(--dim);font-size:14px}
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.stack2{display:grid;gap:6px}
+.stack2 div{border:1px solid var(--line2);border-radius:8px;padding:.6em .9em;background:var(--bg3)}
+.stack2 .core{background:#2c2216;border-color:var(--gold)}
+.stack2 .new{border-color:var(--local);background:#1b2416}
+.stack2 small{display:block;color:var(--dim);font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+ul{margin:0;padding-left:1.2em}
+li{margin:.3em 0}
+li::marker{color:var(--gold)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:.6em;align-items:start;margin:0}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:var(--gold);color:#1a140c;font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:.55em .7em;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold);font-weight:600}
+td b{color:var(--hi)}
+.note{font-size:14px;color:var(--dim)}
+footer{color:var(--dim);font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 4.6em}.row .bar{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}.gal{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--gold)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav aria-label="Abschnitte"><div class="scroll">
+<a href="#start">Ergebnis</a><a href="#route">Route</a><a href="#bilder">Bilder</a><a href="#architektur">Architektur</a><a href="#aenderungen">Änderungen</a><a href="#messwerte">Messwerte</a><a href="#risiken">Risiken</a><a href="#empfehlung">Empfehlung</a>
+</div></nav>
+
+<header class="band hero" id="start">
+<div>
+<h1>Engine zuerst, offline bewiesen</h1>
+<p class="lead">Avereths Kernschleife läuft jetzt ohne SillyTavern und ohne Sprachmodell: Erschaffung, Gilde, Auftrag, Reise, Kampf, Abgabe, Stufe 2. Gespielt wird mit Zifferntasten oder getippten Befehlen, ohne einen einzigen Modellaufruf. Online fallen bekannte Wege und GUI-Kampfrunden aus der Wartezeit.</p>
+<p class="do">Zu entscheiden: lokale Reise und Gildenschreiber in einem ST-Playtest einschalten. Das Paritäts-Replay bauen, bevor ein Orchestrator den anderen ersetzt.</p>
+<p class="note">Branch <code>experiment/avereth-open-architecture</code> · Build 4.3.0-c.6.6.322 · Produktbranch und Codex-Dateien unverändert · kein bezahlter Modellaufruf</p>
+</div>
+<figure>
+<img src="media/04_gildenhalle_jetzt_leiste.jpg" alt="Der neue Client in der Gildenhalle: links das Erzähl-Log, rechts der Hub, unten die Jetzt-Leiste mit nummerierten Aktionen" width="2560" height="1600">
+<figcaption>Gildenhalle im neuen Client: Log, Hub und die Jetzt-Leiste mit den Tasten 1–7</figcaption>
+</figure>
+</header>
+
+<section class="band">
+<div class="wrap figs" aria-label="Kennzahlen">
+<div><b>0</b><span>Modellaufrufe für die ganze Kernschleife offline</span></div>
+<div><b>16 → 12</b><span>Modellaufrufe auf der Referenzroute online</span></div>
+<div><b>−25 %</b><span>simulierte Wartezeit, 225 s → 169 s</span></div>
+<div><b>2 → 0</b><span>Aufrufe pro GUI-Kampfrunde</span></div>
+<div><b>1 Taste</b><span>bis zur wichtigsten Aktion statt 3–4 Klicks</span></div>
+<div><b>1301/1301</b><span>Release-Tests, alle 1238 alten unverändert grün</span></div>
+</div>
+</section>
+
+<section class="band alt" id="route">
+<div class="wrap">
+<h2>Wo die Wartezeit verschwindet</h2>
+<p>Die Referenzroute folgt dem Muster aus U38: Gilde, Auftrag, hinaus, Kampf, zurück, Abgabe, Stadt, Gilde. Jeder erzählte Schritt kostet Erzähler plus Extraktor, mit den U38-Medianen 17,7 s + 10,4 s. Ein lokaler Schritt kostet nur die Engine, etwa 20–60 ms.</p>
+<div class="seg" role="group" aria-label="Variante">
+<button type="button" id="v-before" aria-pressed="false">Vorher (ST heute)</button>
+<button type="button" id="v-after" aria-pressed="true">Nachher (online)</button>
+<button type="button" id="v-offline" aria-pressed="false">Offline</button>
+</div>
+<div class="key"><span><i style="background:var(--told)"></i>erzählt: Erzähler + Extraktor</span><span><i style="background:var(--local)"></i>lokal: Engine-Beleg</span><span><i style="background:var(--off)"></i>offline erzählt: Chronik, 0 Aufrufe</span></div>
+<div class="route" id="route-rows"></div>
+<div class="tot" id="route-tot"></div>
+<p class="note" id="route-note">Gemessen mit <code>tools/session_perf.mjs</code>: Die Engine protokolliert in <code>travel_told</code>, warum ein Weg erzählt bleibt. Beide Varianten enden mit demselben Level und demselben Gold.</p>
+</div>
+</section>
+
+<section class="band" id="bilder">
+<div class="wrap">
+<h2>Eine Offline-Kampagne, Bild für Bild</h2>
+<p>Alle Aufnahmen stammen aus einem echten Lauf im Browser, ohne Schlüssel und ohne Modell. Der Ablauf ist derselbe, den der End-to-End-Test mit Tasten nachspielt.</p>
+<div class="gal" id="gal" tabindex="0" aria-label="Screenshots, mit Pfeiltasten blättern"></div>
+<div class="ctl"><button type="button" id="g-prev" aria-label="Vorheriges Bild">‹</button><button type="button" id="g-next" aria-label="Nächstes Bild">›</button><span id="g-pos"></span></div>
+</div>
+</section>
+
+<section class="band alt" id="architektur">
+<div class="wrap">
+<h2>Ein zweiter Host über derselben Runtime</h2>
+<p>Die Engine bleibt, wie sie ist: Ereignisse am Chat-Eintrag, Zustand per Fold. Neu ist ein Host, der dieselbe Runtime ohne SillyTavern bedient. Er nutzt dasselbe Transkript als Spielstand und lässt sich mit ST austauschen.</p>
+<div class="arch">
+<div><h3>SillyTavern (unverändert)</h3><div class="stack2">
+<div>ST-Chat, Bühne, Atelier<small>DOM von ST, Klicks über #send_but</small></div>
+<div>index.js Interceptor<small>Barriere, Planer, Erzähler über ST-Generate</small></div>
+<div class="core">src/v4 Runtime + Engine<small>prepareGenerationAsync · processReplyAny · runExtraction</small></div>
+<div>ST-Chatdatei<small>≥ 3 verifizierte Rundreisen pro Zug</small></div>
+</div></div>
+<div><h3>Eigenständig (neu)</h3><div class="stack2">
+<div class="new">client/ Browser-Client<small>Log, Rundenkarten, Jetzt-Leiste, Strg+K, wiederverwendeter Hub</small></div>
+<div class="new">src/session GameSession<small>Warteschlange, Status, Rückspulen, Telemetrie, Gateway mit Zeitlimits</small></div>
+<div class="core">src/v4 Runtime + Engine<small>dieselben Funktionen; lokale Reise und Schreiber per Einstellung</small></div>
+<div class="new">Transkript + Meta über serve.mjs<small>1 Schreibvorgang pro Schritt, Fingerprint beim Laden, Schlüssel nur auf dem Server</small></div>
+</div></div>
+<div><h3>Offline (neu)</h3><div class="stack2">
+<div class="new">Weltautor statt Extraktor<small>beantwortet die erwarteten Schritte der Engine; Gefahren nur innerhalb von fitsDanger</small></div>
+<div class="new">Chronist statt Erzähler<small>kurze Prosa aus Ereignissen: Ankunft, Zeit, Kampf, Beute, Personen</small></div>
+<div class="new">Aktionskatalog statt Planer<small>Jetzt-Leiste, Suche und getippte Befehle wie „go to the guild hall“</small></div>
+</div></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="aenderungen">
+<div class="wrap cols">
+<div>
+<h3>Engine (in ST standardmäßig aus)</h3>
+<ul>
+<li><b>Lokale Reise</b> an Orte, an denen man stand. Gilt nicht bei Dungeons, Gefahrfenstern, folgender Gruppe oder eigenen Worten; dann wird der Weg erzählt wie bisher.</li>
+<li><b>Gildenschreiber</b>: Nach einer lokalen Rückkehr steht wieder jemand am Tresen. Vorher scheiterte die Abgabe mit „No guild clerk in sight“.</li>
+<li>Spielername statt „Alaric“, korrekte Pluralform im Hub.</li>
+<li>Aktionskatalog als reine Lesart: Rangfolge, exakter Aktionstext, Zuordnung von Freitext.</li>
+</ul>
+</div>
+<div>
+<h3>Session und Server</h3>
+<ul>
+<li>Zugschleife ohne ST mit einer Warteschlange für Züge, Swipes, Rückspulen und Neu-Erzählen.</li>
+<li>Spielstand = ST-Transkript + Meta; Version und Fingerprint werden beim Laden geprüft; Import und Export als JSONL.</li>
+<li>Gateway mit Zeitlimit für das erste Byte und Leerlauf-Limit, Fehlercodes statt Hängern.</li>
+<li>Server ohne Abhängigkeiten; Schreiben mit veralteter Revision ergibt 409; der Schlüssel erreicht nie den Browser.</li>
+</ul>
+</div>
+<div>
+<h3>Client</h3>
+<ul>
+<li>Jetzt-Leiste mit den Tasten 1–7, Aktionssuche mit Strg+K; Alt+Ziffer entfernt, weil es den Browser-Tab wechselt.</li>
+<li>Kampfrunden-Karte statt Engine-Block, Belege in lesbaren Zeilen, keine #-Befehlszeilen im Log.</li>
+<li>Untergrenze 14 px Text und 44 px Bedienfläche, im Browser-Test geprüft.</li>
+<li>Sicher: Fragmente aus Modelltext werden per Allowlist neu aufgebaut; der Server liefert nie die Schlüsseldatei und lehnt fremde Host-Namen ab.</li>
+<li>Offline ehrlich: Modellaktionen deaktiviert mit Grund. Getippte Befehle wie „go to the guild hall“ werden gespielt, Sätze vorgeschlagen oder erklärt, nie stumm verworfen.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="messwerte">
+<div class="wrap">
+<h2>Messwerte</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Messgröße</th><th>Vorher</th><th>Experiment</th><th>Quelle</th></tr></thead>
+<tbody>
+<tr><td>Release-Tests</td><td>1238/1238, 132,8 s</td><td><b>1301/1301</b>, 122,6 s</td><td>npm run test:release</td></tr>
+<tr><td>Interne Gegenprüfung</td><td>–</td><td><b>17 Befunde, alle behoben</b>, 14 mit Test, der vorher fehlschlägt</td><td>BERICHT.md §3.5</td></tr>
+<tr><td>Modellaufrufe, Referenzroute</td><td>16</td><td><b>12</b> online · <b>0</b> offline</td><td>session_perf</td></tr>
+<tr><td>Simulierte Wartezeit, Referenzroute</td><td>225,2 s</td><td><b>168,9 s</b> online · <b>0 s</b> offline</td><td>session_perf, U38-Mediane</td></tr>
+<tr><td>U38-Wege an bekannte Orte</td><td>5 von 18 erzählt, 165,6 s</td><td><b>lokal</b>, Engine-Zeit</td><td>U38-Aufzeichnung</td></tr>
+<tr><td>GUI-Kampfrunde</td><td>2 Aufrufe (U36: 3 Runden 92,7 s)</td><td><b>0 Aufrufe</b>, etwa 30 ms</td><td>session_perf</td></tr>
+<tr><td>Kernschleife bis Stufe 2</td><td>nur mit Modell</td><td><b>0 Aufrufe</b> in 3 Städten, Median unter 150 ms pro Zug</td><td>offline_loop.test.js</td></tr>
+<tr><td>Tasten bis Stufe 2, Browser</td><td>nicht möglich</td><td><b>ein getippter Befehl, dann Zifferntasten</b>, 0 Mausereignisse</td><td>client_e2e.test.js</td></tr>
+<tr><td>Gefahr unterwegs offline</td><td>nur mit Extraktor</td><td><b>Tier besetzt, Kampf lokal</b>, 0 Aufrufe</td><td>offline_loop.test.js</td></tr>
+<tr><td>Text unter 14 px / Bedienflächen unter 44 px</td><td>9,8–13 px im Hub, 29-px-Buttons</td><td><b>0 / 0</b></td><td>client_e2e.test.js</td></tr>
+<tr><td>Schreibvorgänge pro Zug</td><td>≥ 3 Rundreisen des ganzen Chats</td><td><b>1</b> pro abgeschlossenem Schritt</td><td>session.js</td></tr>
+<tr><td>Speichern, U38-Größe 1,16 MB</td><td>–</td><td><b>14 ms</b> Hauptthread</td><td>session_perf</td></tr>
+<tr><td>200 Züge offline, 1,39 MB</td><td>–</td><td>Zug etwa 65–80 ms · Fold 6–8 ms · Speichern 17 ms</td><td>session_perf</td></tr>
+</tbody></table></div>
+<p class="note">Die Wartezeiten sind mit den U38-Medianen pro Rolle simuliert. Gemessen ist, welche Züge ein Modell brauchen; wie schnell ein Modell live ist, wurde nicht gemessen.</p>
+</div>
+</section>
+
+<section class="band" id="risiken">
+<div class="wrap cols">
+<div>
+<h2>Risiken</h2>
+<ul>
+<li><b>Online ist ungetestet.</b> Gateway und Prompts sind nur gegen Skripte geprüft; der Client kennzeichnet Online als Beta. ST bleibt der Online-Host.</li>
+<li><b>Lokale Wege verlieren Erzählung.</b> Nach langen lokalen Strecken sieht der Erzähler wegen der Obergrenze von 4 Zeilen nur die letzten Buchungen.</li>
+<li><b>Der Schreiber ist eine Host-Regel.</b> Wer die lokale Reise in ST einschaltet, muss das Flag mit einschalten.</li>
+<li><b>Die Chronik ist knapp</b> und wiederholt sich über lange Sitzungen.</li>
+<li><b>Personen als Gefahr</b>, etwa Banditen, halten offline nur die Straße an; Tiere besetzt der Weltautor, und der Kampf läuft lokal.</li>
+<li><b>Zwei Hosts</b> können auseinanderlaufen, solange das Paritäts-Replay fehlt.</li>
+</ul>
+</div>
+<div>
+<h2>Verworfen</h2>
+<ul>
+<li>Freitext-Schnellpfad: nur mit bezahltem Planer validierbar. Erster Kandidat für die nächste Runde.</li>
+<li>Welt-Tick und Preisfaktoren: widersprechen WELT-21/22, ENT-155, ENT-417/441.</li>
+<li>Schalter „Schnell/Erzählt“: eine Regel für vier lokale Pfade reicht.</li>
+<li>Neuer Event-Store oder JSONL-Anhängen: Das Transkript ist das Log, Speichern kostet unter 20 ms.</li>
+<li>Volle Bühne im Client: gehört Codex, 19 !important, Atelier-Buttons 29 px.</li>
+<li>ST jetzt durch GameSession ersetzen: erst nach grünem Paritäts-Replay.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="empfehlung">
+<div class="wrap">
+<h2>Übernahme in fünf umkehrbaren Schritten</h2>
+<ol class="steps">
+<li><div><b>Sofort:</b> die Fehlerbehebungen und den Code von lokaler Reise und Schreiber. In ST ohne Konfigurationsänderung wirkungslos; ein Wächtertest belegt das.</div></li>
+<li><div><b>Playtest U39:</b> <code>travelNarration: 'visited'</code> zusammen mit <code>rules.guild.staff_desk</code> in ST einschalten und Wartezeit sowie Gefühl pro Weg bewerten.</div></li>
+<li><div><b>Prüfstand:</b> Jede Regeländerung läuft zusätzlich durch die Offline-Schleife, ohne Schlüssel, unter 10 s.</div></li>
+<li><div><b>Paritäts-Replay:</b> U38 über beide Hosts mit Fingerprint pro Zug. Erst wenn es grün ist, wird ST ein dünner Adapter über GameSession.</div></li>
+<li><div><b>Danach:</b> Freitext-Schnellpfad mit Live-Messung, Codex' Bühne im Client einhängen, Prompt-Präfix-Wiederverwendung messen.</div></li>
+</ol>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p>Ausführlich: <code>docs/experiment_open_architecture/BERICHT.md</code>. Starten: <code>sh client/start.sh</code>, dann http://127.0.0.1:8417 öffnen. Testpaket: <code>sh tools/package_client.sh</code>.</p>
+</div>
+</footer>
+
+<script>
+{
+const NARR = 17.747 + 10.405;
+// the reference route (tools/session_perf.mjs, route_turns): kind per variant: t = told, l = local, o = told offline (chronicle)
+const steps = [
+  ['Weg zur Gildenhalle', 'Erstbesuch', 't', 't', 'o'],
+  ['Bei der Gilde registrieren', 'Gilden-Routine', 'l', 'l', 'l'],
+  ['Brett lesen', 'entfällt: das Brett erscheint bei Ankunft im Log', 'l', null, null],
+  ['Jagdauftrag annehmen', 'Gilden-Routine', 'l', 'l', 'l'],
+  ['Ins Umland', 'Erstbesuch', 't', 't', 'o'],
+  ['Spuren suchen', 'wie bisher erzählt (Regel der Jagdsuche)', 't', 't', 'o'],
+  ['Weitersuchen', 'Beute in Sicht', 'l', 'l', 'l'],
+  ['Kampfrunde', 'vorher ohne Bühne erzählt, jetzt Rundenkarte', 't', 'l', 'l'],
+  ['Zurück zur Stadt', 'Ortsteil noch nie betreten', 't', 't', 'o'],
+  ['Zur Gildenhalle', 'Gefahrfenster (PULSE) offen', 't', 't', 'o'],
+  ['Auftrag abgeben', 'derselbe Schreiber am Tresen', 'l', 'l', 'l'],
+  ['In die Stadt', 'Erstbesuch', 't', 't', 'o'],
+  ['Zurück zur Gildenhalle', 'bekannter Ort: lokale Reise', 't', 'l', 'l'],
+];
+const COL = { t: 'var(--told)', l: 'var(--local)', o: 'var(--off)' };
+const NAME = { t: 'erzählt', l: 'lokal', o: 'Chronik' };
+const VARS = { before: 2, after: 3, offline: 4 };
+const rows = document.getElementById('route-rows');
+const tot = document.getElementById('route-tot');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function draw(v) {
+  const k = VARS[v];
+  let calls = 0, wait = 0, n = 0, told = 0;
+  rows.innerHTML = steps.map((s) => {
+    const kind = s[k];
+    if (!kind) return `<div class="row"><div class="l" style="opacity:.55">${esc(s[0])}<small>${esc(s[1])}</small></div><div class="bar"></div><div class="v">–</div></div>`;
+    n++;
+    const sec = kind === 't' ? NARR : 0;
+    if (kind === 't') { calls += 2; wait += sec; told++; }
+    if (kind === 'o') told++;
+    const w = kind === 't' ? 100 : 1.5;
+    return `<div class="row"><div class="l">${esc(s[0])}<small>${esc(s[1])}</small></div><div class="bar" role="img" aria-label="${esc(NAME[kind])}, ${sec ? sec.toFixed(1) + ' Sekunden' : 'unter 0,1 Sekunden'}"><i style="width:${w}%;background:${COL[kind]}"></i></div><div class="v">${sec ? sec.toFixed(1) + ' s' : NAME[kind]}</div></div>`;
+  }).join('');
+  tot.innerHTML = `<div><b>${n}</b> Eingaben</div><div><b>${calls}</b> Modellaufrufe</div><div><b>${wait.toFixed(1).replace('.', ',')} s</b> simulierte Wartezeit</div><div><b>${told}</b> Züge mit Prosa</div>`;
+  for (const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-pressed', String(b.id === 'v-' + v));
+  try { localStorage.setItem('avx-route', v); } catch {}
+}
+for (const v of Object.keys(VARS)) document.getElementById('v-' + v).addEventListener('click', () => draw(v));
+let start = 'after';
+try { start = localStorage.getItem('avx-route') || start; } catch {}
+draw(VARS[start] ? start : 'after');
+
+const shots = [
+  ['01_titel', 'Titel', 'Fortsetzen, neue Kampagne, Laden, Import einer SillyTavern-Chatdatei.'],
+  ['02_neue_kampagne', 'Neue Kampagne', 'Startstadt wählen: Alderwatch, Glassmere oder Ashbridge.'],
+  ['03_erschaffen', 'Erschaffung', 'Klasse und Startstil; die Engine liest dieselben Antworten wie in ST.'],
+  ['04_gildenhalle_jetzt_leiste', 'Gildenhalle', 'Die Jetzt-Leiste zeigt die sieben nützlichsten Aktionen mit Tasten 1–7.'],
+  ['05_brett_im_log', 'Brett im Log', 'Das Auftragsbrett erscheint mit „Annehmen“ direkt im Log, auch ohne Bühne.'],
+  ['06_beute_in_sicht', 'Beute in Sicht', 'Nach der Suche steht der Angriff auf die Jagdbeute ganz vorn.'],
+  ['07_kampfrunde_karte', 'Kampfrunden-Karte', 'Jeder Schritt mit Schaden und verbleibenden HP, dazu die XP am Ende; die Rohdaten sind zugeklappt.'],
+  ['08_lokaler_rueckweg', 'Lokaler Rückweg', 'Weg an einen bekannten Ort: ein Beleg mit Dauer und Uhrzeit statt einer Erzählung.'],
+  ['09_abgabe_stufe2', 'Abgabe und Stufe 2', 'Derselbe Schreiber nimmt den Auftrag ab; der Held steigt auf.'],
+  ['10_aktionssuche', 'Aktionssuche', 'Strg+K durchsucht Aktionen, Ansichten, Infos und Sitzungsbefehle.'],
+  ['11_freitext_befehl', 'Getippter Befehl', '„rest a while“ wird offline als Rast gelesen und gespielt; die Zeile unter dem Feld sagt, wie.'],
+  ['12_offline_freitext_hinweis', 'Offline-Freitext', 'Ein Satz ohne passende Aktion: Die Eingabe erklärt, was geht, statt still zu scheitern.'],
+  ['13_zugstatistik', 'Zugstatistik', 'Aufrufe pro Rolle und Zeit pro Zug, direkt im Menü.'],
+];
+const gal = document.getElementById('gal');
+gal.innerHTML = shots.map(([f, t, d], i) => `<figure id="bild-${i + 1}"><img src="media/${f}.jpg" alt="${esc(t)}: ${esc(d)}" width="2560" height="1600" loading="${i < 2 ? 'eager' : 'lazy'}"><figcaption><b>${i + 1}. ${esc(t)}</b> · ${esc(d)}</figcaption></figure>`).join('');
+const figs = [...gal.children];
+const pos = document.getElementById('g-pos');
+let cur = 0;
+const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting && e.intersectionRatio > .6) { cur = figs.indexOf(e.target); pos.textContent = `${cur + 1} / ${figs.length}`; } }, { root: gal, threshold: [.6] });
+figs.forEach((f) => io.observe(f));
+pos.textContent = `1 / ${figs.length}`;
+const go = (d) => { cur = Math.max(0, Math.min(figs.length - 1, cur + d)); figs[cur].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'center' }); };
+document.getElementById('g-prev').addEventListener('click', () => go(-1));
+document.getElementById('g-next').addEventListener('click', () => go(1));
+gal.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+}
+</script>
+</body>
+</html>

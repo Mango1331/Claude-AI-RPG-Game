@@ -6,7 +6,7 @@ import { openPane, closePane } from './hub_helpers.mjs';
 // ------------------------------------------------------------------ .281: contract v2 on the board, Regenerate and Edit
 const EDITED = 'I thank Hild for holding the gallery.';
 // rules.pulse.force entries of the installed copy (run_c.mjs) for the messages this run adds
-export const CAMPAIGN_CURRENT_FORCE = [{ open: false, when: EDITED }];
+export const CAMPAIGN_CURRENT_FORCE = [{ open: false, when: EDITED }, { open: false, when: '#practice ' }];
 const EXTRACT = JSON.stringify({ scene: 'here', expected: {}, deltas: [], memory: null });
 
 /** The folded state of the active history (messageEvents: no inactive or unplayed message), by the fields compared. */
@@ -123,6 +123,7 @@ async function afterRevision(h) {
         && loaded.last.mes === played.last.mes && loaded.last.swipe === played.last.swipe && !loaded.last.inactive && loaded.errors === 0 && loaded.verify === true;
     await u29AfterRevision(h);
     await u30AfterRevision(h);
+    await u38AfterRevision(h);
     await localPanelViews(h);
 }
 
@@ -203,6 +204,31 @@ async function u30AfterRevision(h) {
     const xp = await folded(page, base, "const e = (c.chat[0]?.extra?.avereth?.events || []).find((x) => x.t === 'campaign.started'); const el = document.getElementById('avereth_xp_multiplier'); return { field: el ? el.value : null, setting: c.extensionSettings?.avereth?.xpMultiplier ?? null, recorded: e ? ('xp_multiplier' in e.d) : null, meta: s.meta.xp_multiplier ?? null };");
     notes.u30Xp = xp;
     checks.u30Ap6XpSettingDefault = xp.field === '1' && xp.setting === 1 && xp.recorded === false && xp.meta === null;
+}
+
+// ------------------------------------------------------------------ U38 (.321): self-practice in the real chat
+/** U38-04: "#practice <Skill> 60" runs at once like a rest (no model call): the panel, an hour, PP; kept through a reload. */
+async function u38AfterRevision(h) {
+    const { page, base, calls, send, idle, getDriver, setDriver, purposesSince, checks, notes } = h;
+    // a known technique his weapon allows (the engine's own condition, src/derived.js weaponNeed)
+    const pick = await page.evaluate(async (base) => {
+        const c = SillyTavern.getContext(), [{ foldChat }, { weaponNeed, weaponOf }, cm] = await Promise.all([import(base + 'src/host.js'), import(base + 'src/derived.js'), import(base + 'src/content.js')]);
+        const content = await cm.loadContentPack(async (x) => await (await fetch(base + 'content/' + x)).json());
+        const s = foldChat(c.chat).state, sh = s.entities.pc.sheet, family = weaponOf(sh, content)?.family;
+        const id = Object.keys(sh.skills).find((k) => { const k2 = cm.skillOf(content, k, s); return k2 && !k2.basic && !k2.weapon_attack && !weaponNeed(k2, family); });
+        return id ? { id, pp: sh.skills[id].pp || 0, minute: s.clock.minute, fight: !!s.encounter } : null;
+    }, base);
+    const n = calls.length;
+    if (pick) { await send(`#practice ${pick.id} 60`); await idle(); }
+    const done = pick && await folded(page, base, `return { minute: s.clock.minute, pp: s.entities.pc.sheet.skills['${pick.id}']?.pp || 0, panel: c.chat.at(-1)?.mes || '', errors: (f.errors || []).length, failures: (f.failures || []).length };`);
+    await getDriver().reload();
+    setDriver();
+    await idle();
+    const reloaded = pick && await folded(page, base, `return { minute: s.clock.minute, pp: s.entities.pc.sheet.skills['${pick.id}']?.pp || 0, errors: (f.errors || []).length, verify: globalThis.averethProjection?.verify?.() ?? null };`);
+    notes.u38Practice = { pick, done, reloaded, calls: purposesSince(n) };
+    checks.u38PracticeLikeRest = !!pick && !pick.fight && /Practice · .+ 60 minutes · now Day \d+, \d\d:\d\d · \+\d+ PP/.test(done.panel)
+        && done.minute === pick.minute + 60 && done.pp > pick.pp && notes.u38Practice.calls.length === 0 && done.errors === 0 && done.failures === 0
+        && reloaded.minute === done.minute && reloaded.pp === done.pp && reloaded.errors === 0 && reloaded.verify === true;
 }
 
 // ------------------------------------------------------------------ User29 (Fachplan §9.3 item 2): short hooks

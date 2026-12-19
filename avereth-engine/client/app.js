@@ -69,7 +69,11 @@ function gatewayFor(status) {
 }
 
 function modeNote(status, gateway) {
-    if (!gateway.offline) return `Language model: ${prefs.llm === 'direct' ? 'direct from this browser' : `via the local server (${status?.llm?.endpoint || 'endpoint'})`}.`;
+    if (!gateway.offline) {
+        const model = gateway.models?.narrator || gateway.models?.default || status?.llm?.models?.narrator || '';
+        return prefs.llm === 'direct' ? `Language model${model ? ` ${model}` : ''}: direct from this browser.`
+            : `Language model${model ? ` ${model}` : ''} at ${status?.llm?.endpoint || 'the configured endpoint'}, through this computer's server (the key stays there).`;
+    }
     const why = prefs.llm === 'offline' ? 'chosen in Settings' : status ? 'no API key on the server' : 'no local server';
     return `Offline mode (${why}): creation, travel, the guild, trade, rest, equipment and fights are resolved by the engine and told by the chronicle. Free text needs a language model.`;
 }
@@ -183,9 +187,12 @@ function createGame() {
     return game;
 }
 
+// jumps to the end are instant: the log scrolls smoothly for the reader, and a smooth jump over a whole campaign on Continue
+// showed its first entry for a moment
+const toEnd = (story) => story?.scrollTo({ top: story.scrollHeight, behavior: 'instant' });
 function follow() {
     const story = document.querySelector('.avc-story');
-    if (story.scrollHeight - story.scrollTop - story.clientHeight < 160) story.scrollTop = story.scrollHeight;
+    if (story.scrollHeight - story.scrollTop - story.clientHeight < 160) toEnd(story);
 }
 let phaseTimer = null;
 function phase() {
@@ -195,7 +202,12 @@ function phase() {
     const words = { idle: 'Ready', resolving: 'The engine resolves your action…', narrating: 'The narrator is telling it…', reading: 'Reading the world from the story · you can already write or choose your next action' };
     const q = s.waiting > 0 && s.status !== 'idle' ? ` · ${s.waiting} waiting` : '';
     const t = s.telemetry.at(-1);
-    const last = s.status === 'idle' && t ? ` · last turn ${(t.total / 1000).toFixed(1)} s${t.first_text_ms != null ? `, first words after ${(t.first_text_ms / 1000).toFixed(1)} s` : ''}${t.calls != null ? `, ${t.calls} model call${t.calls === 1 ? '' : 's'} before the story` : ''}` : '';
+    // a told turn: its time to the story, to the first words, and (once settled) the world reading after it; a turn the
+    // engine settled alone says so instead of '0 model calls before the story'
+    const told = Number.isInteger(t?.reply);
+    const sec = (ms) => `${(ms / 1000).toFixed(1)} s`;
+    const last = s.status !== 'idle' || !t ? '' : !told ? ` · last turn: engine only, ${Math.max(1, Math.round(t.total))} ms`
+        : ` · last turn ${sec(t.total)}${t.first_text_ms != null ? `, first words after ${sec(t.first_text_ms)}` : ''}${Number.isFinite(t.world_ms) ? `, world read in ${sec(t.world_ms)}` : ''}${t.calls ? `, ${t.calls} model call${t.calls === 1 ? '' : 's'} before the story` : ''}`;
     const save = boot.store.state?.() || { status: 'saved' };
     const saveBadge = save.status === 'saved' ? '' : `<span class="avc-badge${save.status === 'saving' ? '' : ' avc-failed'}" title="${save.error || ''}">${save.status === 'saving' ? 'Saving…' : save.status === 'conflict' ? 'Not saved: open in another window' : 'Save failed · retried with the next turn'}</span>`;
     el.innerHTML = `<span class="avc-dot" aria-hidden="true"></span><span>${words[s.status] || s.status}${q}${last}</span>${game.gateway.offline ? '<span class="avc-badge" title="No language model: engine + chronicle">Offline</span>' : ''}${saveBadge}`;
@@ -204,7 +216,9 @@ function phase() {
 function wireSession() {
     const { session, journal, host } = game;
     session.on('status', () => { phase(); journal.sync(); });
-    session.on('message', (d) => { if (d.kind !== 'narration') journal.streamEnd(); journal.sync(); follow(); });
+    // a narration row is 'being told' from the moment it exists, not only from its first word: the model can think for
+    // half a minute first, and the row must not offer 'Narrate again' or the telling arrows meanwhile (online run 19.12.)
+    session.on('message', (d) => { if (d.kind === 'narration') journal.stream(d.index, ''); else journal.streamEnd(); journal.sync(); follow(); });
     session.on('stream', (d) => { journal.stream(d.index, d.text); follow(); });
     session.on('change', () => { journal.sync(); game.now.render(); });
     // the side column is a permanent panel here (not a popover over the chat as in SillyTavern): the tab the composer
@@ -221,7 +235,7 @@ function wireSession() {
 async function play(text, opts = {}) {
     if (!game) return;
     // the player's own send always brings the log to its end (reading back is for later)
-    requestAnimationFrame(() => { const story = document.querySelector('.avc-story'); story.scrollTop = story.scrollHeight; });
+    requestAnimationFrame(() => toEnd(document.querySelector('.avc-story')));
     try {
         const r = await game.session.submit(text, opts);
     } catch (e) { toast(`Turn failed: ${e.message}`, 9000); }
@@ -237,7 +251,9 @@ async function enterGame() {
     game.now.render();
     phase();
     const story = document.querySelector('.avc-story');
-    story.scrollTop = story.scrollHeight;
+    toEnd(story);
+    // once more after layout settled (the Now bar and the side panel take their room in the next frames)
+    requestAnimationFrame(() => requestAnimationFrame(() => toEnd(story)));
     $('send_textarea').focus();
     prefs.last = game.session.meta.id; savePrefs();
 }
@@ -298,6 +314,7 @@ function openSettings() {
     const f = $('avc-settings-form');
     f.llm.value = prefs.llm; f.endpoint.value = prefs.endpoint; f.key.value = prefs.key;
     f.m_narrator.value = prefs.models?.narrator || ''; f.m_planner.value = prefs.models?.planner || ''; f.m_extractor.value = prefs.models?.extractor || '';
+    f.reasoning.options[0].textContent = `(preset: ${boot.narrator?.preset?.reasoning_effort || 'model default'})`;
     f.reasoning.value = prefs.reasoning || ''; f.scale.value = prefs.scale || '1'; f.chips.checked = prefs.chips !== false; f.motion.checked = !!prefs.motion;
     const st = boot.status;
     $('avc-llm-note').textContent = st ? (st.llm.configured ? `The local server has a key for ${st.llm.endpoint}.${Object.keys(st.llm.models || {}).length ? ` Models: ${Object.entries(st.llm.models).map(([k, v]) => `${k} ${v}`).join(', ')}.` : ''}` : 'The local server has no API key: set AVERETH_LLM_KEY (or OPENROUTER_API_KEY) before starting it, or use client/local.config.json.') : 'No local server: the page was opened as static files. Offline or direct mode only.';

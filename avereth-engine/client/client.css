@@ -131,7 +131,8 @@ kbd { font: 600 .8em var(--av-num); border: 1px solid var(--av-line-strong); bor
 .avc-prose em { color: #e8d9b8; }
 .avc-prose strong { color: var(--av-gold-hi); }
 .avc-prose blockquote { margin: .4em 0; padding-left: .9em; border-left: 3px solid var(--av-line-strong); color: var(--av-ink-dim); }
-.avc-streaming .avc-prose::after { content: "▍"; color: var(--av-gold); animation: avc-pulse .7s infinite alternate; }
+/* the cursor follows the last word (inside the last paragraph), and shows alone while the narrator has not begun */
+.avc-streaming .avc-prose:empty::after, .avc-streaming .avc-prose > :last-child::after { content: "▍"; color: var(--av-gold); animation: avc-pulse .7s infinite alternate; }
 .avc-chapter { text-align: center; padding: 1em 0 .4em; }
 .avc-chapter b { display: block; font: 600 var(--avc-fs-3) var(--av-head); color: var(--av-gold-hi); letter-spacing: .08em; }
 .avc-chapter span { color: var(--av-ink-dim); font-size: var(--avc-fs-0); }
@@ -168,6 +169,8 @@ kbd { font: 600 .8em var(--av-num); border: 1px solid var(--av-line-strong); bor
 .avc-badge { font-size: var(--avc-fs-0); border-radius: 4px; padding: 0 .45em; border: 1px solid var(--av-line); color: var(--av-ink-dim); }
 .avc-badge.avc-reading { color: var(--av-mp); border-color: rgba(82,135,207,.5); }
 .avc-badge.avc-failed { color: var(--av-bad); border-color: rgba(224,122,106,.5); }
+.avc-badge.avc-quiet { border-style: dashed; cursor: help; }
+.avc-untold { margin: .4em 0 0 auto; width: fit-content; color: var(--av-ink-dim); font-size: var(--avc-fs-1); display: flex; gap: .6em; align-items: center; }
 .avc-you .avc-rewind { position: absolute; left: -2.8em; top: .2em; opacity: 0; transition: opacity .15s; }
 .avc-entry:hover .avc-rewind, .avc-rewind:focus-visible { opacity: 1; }
 

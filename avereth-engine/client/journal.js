@@ -102,8 +102,12 @@ export function createJournal({ root, session, content, projection, act, prefs }
     function chipsFor(chat, u, r) {
         if (!prefs().chips || u < 0) return '';
         const model = turnModel(chat, u, r)?.chips;
-        if (!model?.items?.length) return '';
-        return `<div class="avc-chips" aria-label="What changed">${model.items.map((x) => `<span class="avc-chip" data-tone="${esc(x.tone || '')}">${ICON[x.group] || ''} ${esc(x.text)}</span>`).join('')}</div>`;
+        // the reply's own row says how its world reading went (badge, 'Apply again' where it can work): the engine's chips
+        // for the same thing would repeat it, and SillyTavern's 'Swipe' is 'Narrate again' here
+        const items = (model?.items || []).filter((x) => !/^(Incomplete world update|World update failed)/.test(x.text))
+            .map((x) => ({ ...x, text: String(x.text).replace(/ · Swipe$/, ' · Narrate again') }));
+        if (!items.length) return '';
+        return `<div class="avc-chips" aria-label="What changed">${items.map((x) => `<span class="avc-chip" data-tone="${esc(x.tone || '')}">${ICON[x.group] || ''} ${esc(x.text)}</span>`).join('')}</div>`;
     }
     /** The round card of a fight turn (the player message u, its answer r), or ''. */
     const roundFor = (chat, u, r) => roundCardHtml(turnModel(chat, u, r)?.round);
@@ -132,7 +136,10 @@ export function createJournal({ root, session, content, projection, act, prefs }
             // message shows under it (the chips of the player record alone); the reply's chips take over once it is told
             const answered = chat.slice(i + 1).some((x) => !x.is_user && rec(x) && !(chat.indexOf(x) === streamingIndex));
             const early = i === lastPlayerIndex(chat) && !answered && rec(m)?.events?.length ? chipsFor(chat, i, i) : '';
-            return `<div class="avc-you">${rewind}${esc(m.mes).replace(/\n/g, '<br>')}${sel}</div>${early}`;
+            // a told turn whose story never came (stopped, failed, or the page was closed meanwhile): after a reload no
+            // notice is left to offer 'Narrate again', so the line itself does
+            const untold = untoldTurn(m, i, chat) ? '<div class="avc-untold">This turn was not told yet. <button class="avc-btn avc-small" data-act="renarrate">Narrate it</button></div>' : '';
+            return `<div class="avc-you">${rewind}${esc(m.mes).replace(/\n/g, '<br>')}${sel}</div>${early}${untold}`;
         }
         if (kind === 'receipt') {
             const r = receiptOf(m.mes);
@@ -148,14 +155,22 @@ export function createJournal({ root, session, content, projection, act, prefs }
         const u = playerBefore(chat, i);
         // the engine lines booked with this reply (SillyTavern shows them as a System panel above the prose); inline-code
         // marks of the chat markdown are dropped
-        const lines = typeof record?.panel === 'string' ? record.panel.trim().split('\n').map((l) => l.replace(/^`|`$/g, '')).join('\n') : '';
+        // (the 'WORLD TAKEOVER INCOMPLETE … Apply again · Swipe' line is SillyTavern's control text: the row's own badge and
+        // button say it here, in this client's words)
+        const lines = typeof record?.panel === 'string' ? record.panel.trim().split('\n').map((l) => l.replace(/^`|`$/g, '')).filter((l) => !/^WORLD TAKEOVER INCOMPLETE\b/.test(l)).join('\n').trim() : '';
         const panel = lines ? `<div class="avc-receipt avc-booked"><div class="avc-lines">${esc(lines)}</div></div>` : '';
         const extra = i === streamingIndex ? '' : engineFragments(m.extra?.display_text, { last: i === chat.length - 1, mes: m.mes });
         const world = record?.extraction?.status;
         const tools = [];
         if (m.extra?.avereth_chronicle) tools.push('<span class="avc-badge" title="Told by the offline chronicle (no language model)">Chronicle</span>');
         if (world === 'pending') tools.push('<span class="avc-badge avc-reading">Reading the world…</span>');
-        if (world === 'failed') tools.push('<span class="avc-badge avc-failed">World reading failed</span> <button class="avc-btn avc-small" data-act="reread">Apply again</button>');
+        // 'Apply again' only where it works: the latest told reply, before the next turn is booked (rereadableReply). An
+        // older failed reading stays as it is: a quiet mark with the reason, no dead button (online run 19.12.)
+        const rereadable = rereadableNow === i;
+        const why = worldWhy(record?.extraction);
+        if (world === 'failed' && rereadable) tools.push(`<span class="avc-badge avc-failed" title="${esc(why)}">World reading failed</span> <button class="avc-btn avc-small" data-act="reread" data-index="${i}" title="Read this story into the world again">Apply again</button>`);
+        else if (world === 'failed' || world === 'late') tools.push(`<span class="avc-badge avc-quiet" title="${esc(why)}">World not read from this story</span>`);
+        else if (rereadable) tools.push(`<span class="avc-badge" title="${esc(why)}">World partly read</span> <button class="avc-btn avc-small" data-act="reread" data-index="${i}" title="Read this story into the world again">Apply again</button>`);
         if (latest && i === streamingIndex) { /* no tools while it streams */ }
         else if (latest && u > 0) {
             const n = m.swipes?.length || 1, k = (m.swipe_id ?? 0);
@@ -166,13 +181,29 @@ export function createJournal({ root, session, content, projection, act, prefs }
         return `${round}${panel}<div class="avc-prose">${proseHtml(m.mes)}</div>${extra}${i === streamingIndex ? '' : chipsFor(chat, u, i)}${tools.length ? `<div class="avc-entry-tools">${tools.join(' ')}</div>` : ''}`;
     }
 
+    /** The last line of the log is a player turn the engine began, nothing answers it, nothing runs, and no notice offers
+     *  'Narrate again' already. */
+    function untoldTurn(m, i, chat) {
+        return i === chat.length - 1 && m.is_user && !m.is_system && session.status === 'idle' && !session.queued
+            && !!rec(m)?.events?.some((e) => e.t === 'turn.begun') && !session.notices().length;
+    }
+
+    /** What a failed or partial world reading means for the player, with the reason the record keeps. */
+    function worldWhy(ex) {
+        if (!ex) return '';
+        const ran = (ex.llm || []).some((c) => c.finish === 'length');
+        const reason = ran ? 'the model ran out of room before it answered' : ex.error ? String(ex.error) : 'the answer could not be read';
+        return `The story stands as told, and the engine results of this turn are booked. People, things and facts that only this story mentioned were ${ex.status === 'failed' || ex.status === 'late' ? 'not' : 'not all'} added to the world (${reason}).`;
+    }
+
     function signature(m, i, chat) {
         const r = rec(m);
         // only what this entry's html reads: the latest player line also shows whether its answer is booked yet; a reply
         // whether it comes after the latest player line (no raw global index: a new turn re-renders only the entries it touches)
         const lp = lastPlayerIndex(chat);
-        const answered = i === lp ? `${chat.length}:${streamingIndex}:${chat.slice(i + 1).filter((x) => !x.is_user && rec(x)).length}` : 0;
-        return [m.mes?.length, m.mes?.slice(-24), m.extra?.display_text?.length, answered, m.swipe_id, m.swipes?.length, m.is_system, r?.events?.length, r?.extraction?.status, i === streamingIndex,
+        const answered = i === lp ? `${chat.length}:${streamingIndex}:${chat.slice(i + 1).filter((x) => !x.is_user && rec(x)).length}:${untoldTurn(m, i, chat)}` : 0;
+        return [m.mes?.length, m.mes?.slice(-24), m.extra?.display_text?.length, answered, m.swipe_id, m.swipes?.length, m.is_system, r?.events?.length, r?.extraction?.status, r?.extraction?.partial, i === streamingIndex,
+            !m.is_user && !m.is_system && rereadableNow === i,
             i === lastReplyIndex(chat, chat.length), i === chat.length - 1, i > lp, prefs().chips].join('|');
     }
 
@@ -199,8 +230,11 @@ export function createJournal({ root, session, content, projection, act, prefs }
     }
 
     /** Bring the log in line with the transcript (cheap: only changed entries are rendered). */
+    // the reply 'Apply again' can read again: one look per sync, not one per entry
+    let rereadableNow = -1;
     function sync() {
         const chat = session.chat;
+        rereadableNow = session.rereadable?.() ?? -1;
         for (const k of [...nodes.keys()]) if (k >= chat.length) { nodes.get(k).el.remove(); nodes.delete(k); }
         for (let i = 0; i < chat.length; i++) renderOne(i);
         notices();
@@ -241,6 +275,8 @@ export function createJournal({ root, session, content, projection, act, prefs }
     function notices() {
         if (!tail.isConnected) root.after(tail);
         const list = session.notices();
+        // a dismissed or new notice changes whether the last player line offers 'Narrate it' itself
+        if (session.chat.length) renderOne(session.chat.length - 1);
         tail.innerHTML = list.map((n) => {
             const bad = ['narration_failed', 'error', 'blocked'].includes(n.kind);
             const again = ['narration_failed', 'stopped', 'cut'].includes(n.kind) ? ' <button class="avc-btn avc-small" data-act="renarrate">Narrate again</button>' : '';

@@ -16,7 +16,8 @@
     "travel_rations": { "name": "Travel Rations", "gold": 1, "basis": "demo 1; corpus hardtack 1 a day's portion (n 2)" },
     "lamp_oil": { "name": "Lamp Oil", "gold": 2, "basis": "corpus 2 (a jug, n 1); demo 1" },
     "bedroll": { "name": "Bedroll", "gold": 3, "basis": "demo 3; no corpus line" },
-    "waterskin": { "name": "Waterskin", "gold": 2, "basis": "corpus 2 (n 1); demo 2" }
+    "waterskin": { "name": "Waterskin", "gold": 2, "basis": "corpus 2 (n 1); demo 2" },
+    "standard_arrow": { "name": "Standard Arrow", "gold": 1, "basis": "user decision 19.12.2026 after the GPT review of .317: provisional 1 gold per arrow (a lot of 10 for 10 gold); no corpus line" }
   },
   "factors": {
     "note": "priceOf = base price x (1 + sum of effect surcharges) x trade factor x region factor (Fachplan §6, ENT-495/496): hooks, neutral until set. effects: surcharge by effect id (0 = none); trade: factor by the seller's trade (counter.js tradeOf); region: factor by settlement size (settlement.js settlementSize)",

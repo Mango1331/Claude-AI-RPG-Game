@@ -158,7 +158,7 @@ test('GPT-HU-04: every table row keys in the singular and in its regular plural 
         assert.equal(tableKey(content, { what: row.name.toLowerCase(), kind: 'goods' }), `goods:${id}`);
     }
     for (const id of Object.keys(content.prices.services)) assert.equal(tableKey(content, { what: 'whatever the reply calls it', kind: 'service', service: id }), `service:${id}`);
-    assert.equal(Object.keys(content.prices.goods).length + Object.keys(content.prices.services).length, 11);
+    assert.equal(Object.keys(content.prices.goods).length + Object.keys(content.prices.services).length, 12, 'the eleven rows of Auftrag 15 and the arrows of .317');
     assert.equal(tableKey(content, { what: 'Ropers', kind: 'goods' }), null, 'no stem reading');
     assert.equal(tableKey(content, { what: 'Rop', kind: 'goods' }), null);
 });

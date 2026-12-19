@@ -233,7 +233,7 @@ function multiple(chat, list=offers(fold(chat))) {
 }
 test('Counter II · all ranks share a basket. One turn, one pulse, all original receipts and no replay',async()=>{
     const chat=exampleChat(content,'ranks');
-    const chosen=offers(fold(chat)).filter(o=>o.lines[0].profile.quality==='fine');
+    const chosen=offers(fold(chat)).filter(o=>o.lines[0].profile?.quality==='fine');
     const a=multiple(chat,chosen);
     assert.deepEqual(a.selection.terms.map(t=>t.gold),[fine,350,420,702,1056,1482,1980]);
     const {state,result,events}=await run(chat,a);
@@ -263,7 +263,8 @@ test('Counter II · lists, scaled fallback, rank extension and a negotiated barg
     assert.ok(stone('S').value_gold>stone('D').value_gold);
     const chat=exampleChat(content,'ranks');
     rec(chat.at(-1)).events.find(e=>e.d?.offer?.id==='offer.test.S').d.offer.lines[0].price_gold=7;
-    const {state}=await run(chat,input(chat,[1],offers(fold(chat)).at(-1)));
+    // .317: the smith's arrow lot stands beside his pieces; the last piece is still offer.test.S
+    const {state}=await run(chat,input(chat,[1],offers(fold(chat)).filter(o=>o.lines[0].profile).at(-1)));
     assert.equal(coin(state),9993);
     const bought=Object.values(state.objects).find(o=>o.source?.how==='bought');
     bought.source.from='npc.other';
@@ -327,7 +328,7 @@ test('Counter II · city master, village, site tags and organic merchant. Stable
     const place=state.places[state.scene.at];
     place.parent='town';
     const town=state.places.town={id:'town',kind:'settlement',sub:'village'};
-    const ranks=()=>offers(state).map(o=>o.lines[0].profile.rank);
+    const ranks=()=>offers(state).filter(o=>o.lines[0].profile).map(o=>o.lines[0].profile.rank);
     state.entities.pc.sheet.level=99;
     assert.deepEqual(ranks(),['F','F','F']);
     town.sub='city';
@@ -340,7 +341,8 @@ test('Counter II · city master, village, site tags and organic merchant. Stable
     const cityStock=offers(state);
     state.entities.pc.sheet.level=1;
     assert.deepEqual(ranks(),expected('E'));
-    assert.deepEqual(offers(state),cityStock.filter(o=>o.lines[0].profile.rank==='F'||o.id.includes('.special.')));
+    // .317: the arrow lot (no rank) stands at every rank access
+    assert.deepEqual(offers(state),cityStock.filter(o=>!o.lines[0].profile||o.lines[0].profile.rank==='F'||o.id.includes('.special.')));
     place.tags=['trade-rank:D'];
     assert.deepEqual(ranks(),expected('D'));
     const buyer=fold(shopChat(content,'merchant dealing in monster parts'));

@@ -14,7 +14,7 @@ import { staffCounter } from '../../src/v4/shop_staff.js';
 import { tradePartners, counterOffers, tradeDraft, localOffers } from '../../src/trade_input.js';
 import { shopClosed } from '../../src/v4/settlement.js';
 import { tradeOf, ankaufGold } from '../../src/v4/counter.js';
-import { offerAvailability } from '../../src/v4/trade.js';
+import { offerAvailability, ammoStacks } from '../../src/v4/trade.js';
 import { gatherEvents } from '../../src/v4/living.js';
 import { itemTraits } from '../../src/v4/items.js';
 import { learningNeed } from '../../src/v4/growth.js';
@@ -88,14 +88,15 @@ test('CP317-03 · a rare older trader known only by his words (no typed trade, n
 });
 
 // ------------------------------------------------------------------------------------------------ MV-16 supplies
-test('MV-16 · a general trader shelves travel rations at the price table; no arrow line without a released price; no profit on resale', () => {
+test('MV-16 · a general trader shelves travel rations, a weaponsmith a lot of arrows, both at the price table; no profit on resale', () => {
     const lines = (s) => counterOffers(s, c, party).filter((o) => !o.bid).flatMap((o) => o.lines.map((l) => [l.what, l.qty, l.price_gold]));
     const rations = (s) => lines(s).filter(([what]) => what === 'Travel Rations');
     const general = foldChat(shopChat(c, 'general merchant')).state;
     assert.deepEqual(rations(general), [['Travel Rations', 3, 3]], 'three rations, 1 gold each (prices.json)');
     assert.deepEqual(lines(general).filter(([what]) => what !== 'Travel Rations'), [['Stamina Tonic', 2, 30]], 'the shelf as before');
     const smith = foldChat(shopChat(c, 'weaponsmith')).state;
-    assert.deepEqual(lines(smith).filter(([what]) => /arrow|ration/i.test(what)), [], 'arrows wait for a guide price in content/prices.json');
+    assert.deepEqual(lines(smith).filter(([what]) => /arrow|ration/i.test(what)), [['Standard Arrow', 10, 10]], 'ten arrows, 1 gold each (prices.json, user decision 19.12.2026)');
+    assert.deepEqual(lines(general).filter(([what]) => /arrow/i.test(what)), [], 'the general trade shelves no arrows');
     const herbs = foldChat(shopChat(c, 'alchemist')).state;
     assert.deepEqual(rations(herbs), [], 'only the general trade shelves supplies');
     // he buys the lot: 3 gold, three rations in his pack; the shelf issues a new lot; the counter pays back no more
@@ -114,6 +115,20 @@ test('MV-16 · a general trader shelves travel rations at the price table; no ar
     assert.ok(after.some((o) => o.id === offer.id + '.1' && o.lines.some((l) => l.what === 'Travel Rations')), 'a new lot under a new id');
     const back = ankaufGold(next, c, party, ration.id, 3);
     assert.ok(back == null || back <= 3, `no gain on selling the lot back (${back})`);
+    // the arrows: 10 gold for ten arrows that load a bow; selling them back yields no gain
+    const quiver = counterOffers(smith, c, party).find((o) => o.lines.some((l) => l.what === 'Standard Arrow'));
+    const shaft = quiver.lines.find((l) => l.what === 'Standard Arrow');
+    const buy = tradeDraft(smith, c, { kind: 'trade.accept', party, offer: quiver.id, rows: [{ id: shaft.id, units: 10 }] });
+    assert.ok(buy.ok, buy.reason);
+    const va = validateActionSelection({ id: 'buy', ...buy.selection }, smith, c);
+    assert.ok(va.ok, va.reason);
+    const purse = smith.entities.pc.sheet.gold;
+    const armed = playerTurnV4(smith, c, 'I buy the arrows.', { c: true, commands: va.mapped.commands }).state;
+    assert.equal(armed.entities.pc.sheet.gold, purse - 10);
+    const ammo = ammoStacks(armed, c, 'pc');
+    assert.deepEqual(ammo.map((a) => [a.item, a.units]), [['standard_arrow', 10]], 'the bought arrows count as ammunition');
+    const refund = ankaufGold(armed, c, party, ammo[0].id, 10);
+    assert.ok(refund == null || refund <= 10, `no gain on selling the arrows back (${refund})`);
 });
 
 // ------------------------------------------------------------------------------------------------ GV-06 gathered crystal

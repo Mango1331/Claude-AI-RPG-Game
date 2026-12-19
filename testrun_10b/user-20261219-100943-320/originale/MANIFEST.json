@@ -1,0 +1,122 @@
+{
+  "run": "U38",
+  "build": "4.3.0-c.6.6.320",
+  "reference_commit": "b2b42a164781b8c5340970d1a177d211721b8572",
+  "seed": 2255708221,
+  "files": [
+    {
+      "source": "Avereth Engine Test v4 - 2026-12-19@10h09m43s348ms.jsonl",
+      "raw_bytes": 1168134,
+      "raw_sha256": "d1159a84770f7ef525db154e51acc8008bc0b86f33de6f15e03a815041aaf92e",
+      "archive": "chat.original.jsonl.gz",
+      "archive_bytes": 130970,
+      "archive_sha256": "8207e9fd2d20591d0f1eaf5bb2f672a4d3e7384391943a720a0d1075f283df65",
+      "decoded_sha256": "d1159a84770f7ef525db154e51acc8008bc0b86f33de6f15e03a815041aaf92e",
+      "description": "byte-identisch",
+      "parts": [
+        {
+          "name": "chat.original.jsonl.gz",
+          "bytes": 130970,
+          "sha256": "8207e9fd2d20591d0f1eaf5bb2f672a4d3e7384391943a720a0d1075f283df65",
+          "git_sha": "d6889dedffff8ae5ffe5fa9c0185916bf85418ad"
+        }
+      ]
+    },
+    {
+      "source": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-19@10h09m43s348ms_].json",
+      "raw_bytes": 563608,
+      "raw_sha256": "d352de73d26b20818d7d26bbe37994bc014373cd19d6cd28462a8c0c9b5f6007",
+      "archive": "events.original.json.gz",
+      "archive_bytes": 59374,
+      "archive_sha256": "2292dd160e88b606fb175866184d0817466ade8ceb10601248087dac081f57fa",
+      "decoded_sha256": "d352de73d26b20818d7d26bbe37994bc014373cd19d6cd28462a8c0c9b5f6007",
+      "description": "byte-identisch",
+      "parts": [
+        {
+          "name": "events.original.json.gz",
+          "bytes": 59374,
+          "sha256": "2292dd160e88b606fb175866184d0817466ade8ceb10601248087dac081f57fa",
+          "git_sha": "fddf658320d9651fed84073c36d9df7fb21ff300"
+        }
+      ]
+    },
+    {
+      "source": "ST_2026-12-19_10-09-02.txt",
+      "raw_bytes": 6415888,
+      "raw_sha256": "2fc1f3ef4218ce08fb0338327a3f9280d20f41be06bfd0d4fa96bd7733577caa",
+      "archive": "ST_2026-12-19_10-09-02.redacted.txt.gz",
+      "archive_bytes": 1352994,
+      "archive_sha256": "18f594057f4c3ae1c8e68f901108798675da9abbe405ffd8a67974fb93210e69",
+      "decoded_sha256": "a0d6e271cfe2619e8b77f0359a63535b1f70cfe7c4c79b05299d7082dd37cd81",
+      "description": "1 lokaler Windows-Benutzername anonymisiert; sonst unverändert (UTF-16)",
+      "parts": [
+        {
+          "name": "ST_2026-12-19_10-09-02.redacted.txt.gz.part01",
+          "bytes": 180000,
+          "sha256": "158f930027448dd2cac2157d87578f71f29069bb8d4745f7dc2c7a45f2838535",
+          "git_sha": "d4a5ac617f3d2e510a88f63e7d99536af353bb28"
+        },
+        {
+          "name": "ST_2026-12-19_10-09-02.redacted.txt.gz.part02",
+          "bytes": 180000,
+          "sha256": "6ea46f42f2af2ffa1b3df4af20384c382e1c6c60433afa8299825d3459b3a312",
+          "git_sha": "0e0b1c7baa856599c865d5325083936ab2389a33"
+        },
+        {
+          "name": "ST_2026-12-19_10-09-02.redacted.txt.gz.part03",
+          "bytes": 180000,
+          "sha256": "d32eb4e1607259c36a13d461560d1bf28fb208419e7cdb845a6dc4f16fc1b63d",
+          "git_sha": "4e4eda0f513d20cf501701d2a88915cdc8d8c696"
+        },
+        {
+          "name": "ST_2026-12-19_10-09-02.redacted.txt.gz.part04",
+          "bytes": 180000,
+          "sha256": "6e84c9e832fce9eb75858e11c0a5c3b0d1d33265612c58d6c9735dbab31d9a62",
+          "git_sha": "249a11bcf249662e5b250082d1a05d29eddbc03b"
+        },
+        {
+          "name": "ST_2026-12-19_10-09-02.redacted.txt.gz.part05",
+          "bytes": 180000,
+          "sha256": "bb485969dc524b64e7e38c1eeebdc13845f49e4a927550d3cb04c28d4659cd59",
+          "git_sha": "caf63348dda6f1d63963a4a16bd774fa96b8c9ff"
+        },
+        {
+          "name": "ST_2026-12-19_10-09-02.redacted.txt.gz.part06",
+          "bytes": 180000,
+          "sha256": "7663c41b502e167c4934885687f0975a6e118aa2ae4f173be85c12aeda78a514",
+          "git_sha": "507509dc7882a2237f925603641b9490f2ece665"
+        },
+        {
+          "name": "ST_2026-12-19_10-09-02.redacted.txt.gz.part07",
+          "bytes": 180000,
+          "sha256": "2685933dc87fa4b3de4c18bfa945d1d2a9b9dae9a287edfb73eb610d789509e3",
+          "git_sha": "0fa04f4951db8ba6554de74dd5807658a3905bb2"
+        },
+        {
+          "name": "ST_2026-12-19_10-09-02.redacted.txt.gz.part08",
+          "bytes": 92994,
+          "sha256": "afa49d7eee2bcf120aa82ed049826afcb043fc5c5dbddbb29e1156eef77e0f32",
+          "git_sha": "a255ad229e26814c9e7a331b739a1f1a27c6e3a0"
+        }
+      ]
+    },
+    {
+      "source": "Userfeedback Spielgefühl(20261219-101349).txt",
+      "raw_bytes": 1873,
+      "raw_sha256": "a2b08d5fd5e63571c76a5999721fb33f9b8ffda715ee311e275de92263b90c26",
+      "archive": "Userfeedback Spielgefühl(20261219-101349).txt",
+      "archive_bytes": 1873,
+      "archive_sha256": "a2b08d5fd5e63571c76a5999721fb33f9b8ffda715ee311e275de92263b90c26",
+      "decoded_sha256": "a2b08d5fd5e63571c76a5999721fb33f9b8ffda715ee311e275de92263b90c26",
+      "description": "byte-identisch",
+      "parts": [
+        {
+          "name": "Userfeedback Spielgefühl(20261219-101349).txt",
+          "bytes": 1873,
+          "sha256": "a2b08d5fd5e63571c76a5999721fb33f9b8ffda715ee311e275de92263b90c26",
+          "git_sha": "de268d63e1d495b365d2789487ce22771830d060"
+        }
+      ]
+    }
+  ]
+}

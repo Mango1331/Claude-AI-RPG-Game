@@ -1,0 +1,15 @@
+Verschiedene anfangswaffen um eine anfangsrichtung festzulegen: Rogue Dolch und Bogen Mage: Runebook und Staff Warrior Schwer und schild und nur Schwert. alle bekommen eine andere startskill Auswahl mit manchen neutralen Überschneidungen
+
+Quiver muss besser gemacht werden. die Buttons sind zu klein man kann die Schrift nicht lesen. da mss Codex nochmal ran. im normalen Inventar kann ich es nicht ausrüsten. vllt weil es automatisch ist? aber vllt machen wir auch noch 2 oder 3 extra Slots hin wenn wir nach ringen und ketten erweitern die buffs haben können
+
+der abrundungsauftragst zeigt viele gute dinge. viele mechaniken die nun mit Buttons gehen statt nur Freitext. wie jagen und checks
+
+Level up und anzege für pfeile einsammeln kommt wird dann aber abgelehnt weil eine ratte wieder not Aware ist nachdem ich ihre 3 kollegen getötet habe. das ist also immer noch nicht ganz so gut mit Combat und alle sollen dann reagieren spätestens nach angriff. 
+
+Practice kann auch eine mechanische Abwicklung haben so wie Rast nur von PULSe unterbrechen lassen. und Indoors sollte PULSE ja eh sehr gering sein
+
+Und Verkäufer düfen in großstädten ruhig mehr vonkleinen dingen haben. Rationen und pfeile sind zu gerng gecapped. könnte man eigentlich auch unendlich machen.
+
+was passiert auch mit den pfeilen? gehen die alle kaputt? bei den goblins nach dem ersten wurde mir nicht angeboten sie einzusammeln.
+
+wieso habe ich das letzte mal so schnell skills und passive bekommen? das ist auf bogen nicht ausgeweitet nehme ich an? als rogue mit Dolch gingn es sehr viel schneller. wieder eine lücke die bei Erweiterung nicht bedacht wird passiert öfter. vllt sollten wir in die Arbeitsweise einen kleinen check machen wo die Erweiterung thematisch dazupasst und dann kontrolliert wird ob man da noch mehr Anschließungen braucht im code und in der engine

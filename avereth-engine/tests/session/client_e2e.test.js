@@ -114,6 +114,14 @@ test('offline client: create a hero and play the guild loop with the Now bar key
         });
         assert.equal(walk.generated, true, 'Enter keeps the GUI choice generated');
         assert.equal(walk.action, 'receipt', 'the walk to a visited place is local');
+        // one press, one turn: a double click on a Now bar button books one rest, not two
+        const rests = () => p.evaluate(() => globalThis.avereth.game.session.chat.filter((m) => m.is_user && /^#rest\b/.test(m.mes)).length);
+        const restKey = await p.evaluate(() => globalThis.avereth.game.now.entries().findIndex((e) => !e.disabled && /^rest:/.test(e.id)));
+        assert.ok(restKey >= 0, 'rest is on the Now bar');
+        const before2 = await rests();
+        await p.dblclick(`#avc-now button[data-i="${restKey}"]`);
+        await p.waitForTimeout(60); await idle();
+        assert.equal(await rests(), before2 + 1, 'a double click books one rest');
         // the engine's fragments taken from a display text: an allowlist, nothing that runs; the reply's own text is no source
         const frag = await p.evaluate(async () => {
             const { engineFragments } = await import('/client/journal.js');

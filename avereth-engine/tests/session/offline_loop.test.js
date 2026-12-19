@@ -195,3 +195,29 @@ test('a drawn population is cast offline only where the world takes the beast ov
     assert.ok(open({ count: 2, anchor: 'boar', anonymous: true }), 'an anonymous body plan is');
     assert.equal(open({ count: 2, npc: 'bandit' }), null, 'people are not cast offline');
 });
+
+test('offline, a road danger of people halts the walk and the chronicle claims nobody it did not cast', async () => {
+    let hit = null;
+    for (let seed = 1; seed <= 8 && !hit; seed++) {
+        const s = createSession({ content, gateway: offlineGateway(), narrator: narratorAssets(), stageActive: () => true });
+        await s.start({ town: START_TOWNS[seed % START_TOWNS.length], seed });
+        await s.submit('Warrior');
+        await s.submit('Bell Ward: Heavy Slash + Guard');
+        for (let i = 0; i < 14 && !hit; i++) {
+            const gos = catalog(s.state(), s.content, { offline: true }).filter((e) => !e.disabled && e.play?.selection?.kind === 'go');
+            if (!gos.length) break;
+            const x = inputFor(gos[(seed * 7 + i * 3) % gos.length], s.state(), s.content, s.chat);
+            await s.submit(x.text, { actionInput: x.actionInput });
+            await s.idle();
+            const g = s.state().last?.outcome?.auth?.pulse;
+            if (g?.open && g.kind === 'danger' && g.encounter?.group?.npc) hit = { s, to: x.actionInput.selection.to };
+        }
+    }
+    assert.ok(hit, 'a danger of people on some road within eight seeds');
+    const { s, to } = hit;
+    const reply = s.chat.at(-1).mes;
+    assert.doesNotMatch(reply, /hostile/i, 'no hostile is claimed');
+    assert.match(reply, /nobody is in sight/);
+    assert.notEqual(s.state().scene.at, to, 'the walk was halted');
+    assert.deepEqual(s.state().scene.present.filter((id) => id !== 'pc' && s.state().entities[id]?.kind === 'npc' && s.state().entities[id]?.template === 'bandit'), []);
+});

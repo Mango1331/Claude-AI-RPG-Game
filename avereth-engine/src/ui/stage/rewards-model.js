@@ -130,7 +130,9 @@ export function rewardModel({ before, after, events = [] }, content) {
     const items = end || gold || loot || completed || received || registered ? gainedItems(before, after, events, content) : [];
     const special = items.find(o => o.special && o.effects) || items.find(o => o.special);
     const progress = victory ? fightProgress(player, ended.id, sh.skills) : [];
+    // GV-08 (.317): a technique he used without PP, and the engine's reason (shown once, with this fight's card)
+    const missed = victory ? (end.pp_missed || []).filter(m => typeof m?.name === 'string' && typeof m.why === 'string').map(m => ({ name: m.name, why: m.why })) : [];
     const hero = portrait(after, [], { id:'pc', kind:'pc', role:sh.class }, content);
     return { xp, gold, items, special, victory, boss, elite, hero, dungeon, completed, accepted, slip, learned, guild, registered, rank, choices, offers: choices.length > 0, transfer, received,
-        progress, levels, prior: old.level, free: sh.free_points || 0 };
+        progress, missed, levels, prior: old.level, free: sh.free_points || 0 };
 }

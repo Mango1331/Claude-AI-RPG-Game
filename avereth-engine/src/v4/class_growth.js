@@ -98,12 +98,14 @@ function traitFor(direction, quality, content) {
         defense: [stat('DEF'), resist('physical'), pool('hp')],
         arcane: [stat('MATK'), cost('mp', 'Arcane'), pool('mp')],
         precision: [stat('ATK'), cost('sta', 'Precision'), pool('sta')],
-        mobility: [stat('DEF'), resist('physical')],
+        // GV-02 (G2): an agile direction plays agile – cheaper Mobility techniques and more stamina for them, the DEF of
+        // a moving fighter only at Rare; the same E budget and primitives as every direction (until .317 a weaker Defense)
+        mobility: [cost('sta', 'Mobility'), pool('sta'), stat('DEF')],
         control: [stat('MDEF'), cost('mp', 'Control'), pool('mp')],
         hybrid: [stat('ATK'), stat('MATK'), cost('mp', 'Arcane')],
         endurance: [pool('hp'), resist('physical'), stat('DEF')],
     }[direction].slice(0, b.effects[1]);
-    return { scope: direction === 'mobility' ? 'combat' : 'always', condition: direction === 'mobility' ? { kind: 'foe_engaged' } : null, effects };
+    return { scope: 'always', condition: null, effects };
 }
 
 const WORDS = { offense: 'Iron', defense: 'Steadfast', arcane: 'Arcane', precision: 'Keen', mobility: 'Swift', control: 'Focused', hybrid: 'Spellbound', endurance: 'Enduring' };
@@ -150,6 +152,30 @@ export function offerClass(s, content, drafts, entries = {}) {
     return { events: [{ t: 'decision.opened', d: { decision } }], offers: options.map((o, i) => ({ key: drafts[i].key, name: o.name, text: classText(o), id: o.id })) };
 }
 
+/**
+ * GV-03 (G3, .317): before the class is chosen, he may ask for new options when his actual evidence since the offer is
+ * substantial and points to a direction the open choice lacks: at least 3 new style credits (won fights, techniques
+ * used), a newly learned technique or 3 newly invested attribute points. No reroll of the same evidence, never after a
+ * class was accepted; the open choice is closed on his word only and the new one comes at his next safe regular turn.
+ * {ok, fresh, now} | {why}
+ */
+export const RENEWAL = Object.freeze({ style: 3, known: 1, attributes: 3 });
+export function classRenewal(s, content) {
+    const d = classOffer(s), sh = s.entities?.pc?.sheet;
+    if (!d || !sh) return { why: 'no class choice is open' };
+    if (sh.evolution || (sh.class_history || []).some((h) => h.rank === 'E')) return { why: 'his E class is chosen already' };
+    if (!safe(s)) return { why: 'not during a fight' };
+    const now = directions(s, content), had = new Set(d.options.map((o) => o.direction));
+    const fresh = now.filter((x) => !had.has(x));
+    const then = d.evidence || {}, ev = growthEvidence(s, content);
+    const grown = (cur, old) => Object.entries(cur || {}).reduce((n, [k, v]) => n + Math.max(0, (v || 0) - (old?.[k] || 0)), 0);
+    const style = grown(ev.style, then.style), known = grown(ev.known, then.known), attributes = grown(ev.attributes, then.attributes);
+    if (!fresh.length) return { why: `his evidence still points to the offered directions (${now.join(', ') || 'none'}); the same options stay` };
+    if (style < RENEWAL.style && known < RENEWAL.known && attributes < RENEWAL.attributes)
+        return { why: `too little new evidence since the offer (style +${style}, techniques +${known}, attributes +${attributes}; needs style +${RENEWAL.style}, a new technique or attributes +${RENEWAL.attributes})` };
+    return { ok: true, fresh, now };
+}
+
 /** The option id fits the existing development.accept offer reference; the group itself asks which option. */
 export function classSelection(s, ref) {
     const d = classOffer(s);
@@ -183,7 +209,12 @@ export function classLines(s, content) {
     if (sh.evolution) out.push(`Class trait: ${classText(sh.evolution)} (shared effect caps; no Passive slot)`, ...(sh.evolution.flavor ? [`Description (appearance only): ${sh.evolution.flavor}`] : []));
     out.push(`Evolution history: ${(sh.class_history || []).map((h) => `${h.name} [${h.rank}/${h.quality}]`).join(' → ') || 'none'}`, `Class legacy: ${legacyValue(sh.class_history, content)} (future budget potential; no extra active traits)`);
     const d = classOffer(s);
-    if (d) out.push('CLASS CHOICE — say "I choose <class name> as my class." Choose exactly one; #class displays the options. Postponing keeps these same options:', ...d.options.map((o) => `- ${classText(o)} (${o.id})`));
+    if (d) {
+        // MV-07/GV-03 (.317): the choice is his System command (no time, no PULSE) or his own words in the story
+        out.push('CLASS CHOICE — #class choose <number or id> (or say "I choose <class name> as my class"). #class later keeps these same options; #class renew asks for new ones once his evidence has really changed:', ...d.options.map((o, i) => `${i + 1}. ${classText(o)} (${o.id})`));
+        const r = classRenewal(s, content);
+        out.push(r.ok ? `New evidence since the offer points to: ${r.fresh.join(', ')} — #class renew closes this choice and offers new options at the next safe turn.` : `Renewal: ${r.why}.`);
+    }
     else if (!sh.evolution) out.push(sh.level >= level ? (safe(s) && !classDrafts(s,content).length ? 'E class evolution due; no supported trait currently adds an effect within the shared caps. The entitlement stays.' : 'E class evolution due; offered at the next safe regular turn.') : `Next class evolution: Level ${level} / E.`);
     if (sh.level >= content.rules.ranks.bands.find((b) => b.rank === 'D').min) out.push('Higher class evolutions D–S and Domains are not implemented; Power Rank still follows Level.');
     return out;

@@ -17,7 +17,7 @@ import { scaleCreature } from './npcgen.js';
 import { bandIndex, bandName, clone, num, roundHalfUp } from './util.js';
 import { sceneHandle, areaBand, skillAreaTarget, burstCaught, quarryKin } from './v4/scene_handles.js';
 import { itemEffectOf, rulesetOf, skillOf as resolveSkill } from './content.js';
-import { effectValue, flatEffectValue, noteUse, fightProgress, restoration } from './skills.js';
+import { effectValue, flatEffectValue, noteUse, fightProgress, ppMissed, restoration } from './skills.js';
 import { fightGrowth } from './v4/growth.js';
 import { trialEvidence } from './v4/passive_growth.js';
 import { developmentEvents } from './v4/skill_growth.js';
@@ -2093,6 +2093,9 @@ export function endEncounterEvents(state, content, enc) {
     const progress = Object.keys(enc.participation || {pc:1}).flatMap(who => fightProgress(state, content, enc, who));
     if (progress.length) summary.pp = progress.map((e) => ({ ...(enc.participation?{id:e.d.id}:{}), skill: e.d.skill, gained: e.d.gained, from: e.d.from, to: e.d.to, need: e.d.need }));
     events.push(...progress);
+    // GV-08 (.317): a technique he used that got no PP says why, once, at the fight's end (his own; the rule's gates)
+    const missed = ppMissed(state, content, enc, 'pc');
+    if (missed.length) summary.pp_missed = missed;
     // Patch 9C-1: the Learning Progress of a goal whose disciplines he fought with (src/v4/growth.js), on the same path
     // for every fight that ends (a fight a reply opened too)
     const learning = fightGrowth(state, content, enc);

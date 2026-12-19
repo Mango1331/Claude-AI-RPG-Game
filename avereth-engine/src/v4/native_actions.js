@@ -9,6 +9,8 @@ import { restoreOf, useOf } from './items.js';
 import { traderHere } from './planner.js';
 import { tacticalHere } from './scene_handles.js';
 import { passiveOffers } from './passive_growth.js';
+import { skillOffers } from './skill_growth.js';
+import { classOffer } from './class_growth.js';
 
 /**
  * F2 / GPR5 (UI masterplan E7): the pure administration a click does at once, without narration, planner or world
@@ -18,7 +20,8 @@ import { passiveOffers } from './passive_growth.js';
  * person's consent or a story (a hand-over, a keeper's thing, a shut container, a tool, a stone) is refused here and
  * stays a typed turn or free text. #rest keeps its PULSE and time rules.
  */
-const ADMIN = new Set(['outfit', 'equip', 'unequip', 'take', 'drop', 'use', 'passives']);
+const ADMIN = new Set(['outfit', 'equip', 'unequip', 'take', 'drop', 'use', 'passives', 'class', 'skills']);
+const GROWTH = new Set(['passives', 'class', 'skills']);
 
 /**
  * User29 P16 (E5): "#passives accept <offer> [replace <Passive>]" and "#passives decline <offer>" answer an offered
@@ -41,6 +44,34 @@ export function passiveAnswer(state, arg) {
     if (!offer) return { refuse: `${ref ? `No offered Passive "${ref.slice(0, 40)}".` : 'Which Passive?'} Name one: ${list}. Nothing changes.` };
     if (!accept && m[3]) return { refuse: 'Decline names only the offer: #passives decline <offer>. Nothing changes.' };
     return { command: accept ? { type: 'passive.accept', offer: offer.id, replace: m[3]?.trim() || null } : { type: 'passive.decline', offer: offer.id } };
+}
+/**
+ * MV-07 (E3/G4, .317): the same answer for a Skill and the class choice: "#skills accept|decline <offer>" and
+ * "#class choose <number, id or exact name>" run the story's own handlers (development.accept/decline) with no planner,
+ * narrator, time or PULSE; "#class later" and "#class renew" are System commands (src/commands.js), no turn at all.
+ * Returns {command} | {refuse} | null (not an answer: the list command shows it).
+ */
+export function growthAnswer(state, name, arg) {
+    if (name === 'class') {
+        const m = /^choose(?:\s+(.+))?$/i.exec(String(arg || '').trim());
+        const d = m && classOffer(state);
+        if (!d) return null;
+        const ref = (m[1] || '').trim(), list = d.options.map((o, i) => `${i + 1}. ${o.name} (${o.id})`).join('; ');
+        const named = d.options.filter((o) => normText(o.name) === normText(ref));
+        const option = /^\d{1,2}$/.test(ref) ? d.options[Number(ref) - 1] : d.options.find((o) => o.id === ref) || (named.length === 1 ? named[0] : null);
+        if (!option) return { refuse: `${ref ? `No class option "${ref.slice(0, 40)}".` : 'Which class?'} Choose one: ${list}. Nothing changes.` };
+        return { command: { type: 'development.accept', offer: option.id } };
+    }
+    const m = /^(accept|decline)(?:\s+(.+))?$/i.exec(String(arg || '').trim());
+    if (!m) return null;
+    const offers = skillOffers(state), ref = (m[2] || '').trim();
+    if (!offers.length) return { refuse: 'No Skill is offered to him now. Nothing changes.' };
+    const nameOf = (d) => d.skill?.name || d.what || d.id;
+    const named = offers.filter((d) => normText(nameOf(d)) === normText(ref));
+    const offer = !ref ? (offers.length === 1 ? offers[0] : null) : /^\d{1,2}$/.test(ref) ? offers[Number(ref) - 1] || null
+        : offers.find((d) => d.id === ref) || (named.length === 1 ? named[0] : null);
+    if (!offer) return { refuse: `${ref ? `No offered Skill "${ref.slice(0, 40)}".` : 'Which Skill?'} Name one: ${offers.map((d, i) => `${i + 1}. ${nameOf(d)} (${d.id})`).join('; ')}. Nothing changes.` };
+    return { command: { type: m[1].toLowerCase() === 'accept' ? 'development.accept' : 'development.decline', offer: offer.id } };
 }
 const objectQty = (arg) => { const m = /^(\S+)(?:\s+(\d{1,4}))?$/.exec(arg); return m ? { ref: m[1], qty: m[2] ? Number(m[2]) : null } : null; };
 const ofQty = (qty) => (qty ? { qty } : {});
@@ -81,14 +112,14 @@ export function takeBlocked(state, o) {
 
 /** Direct controls reuse the story action handler and its ordinary event log. */
 export function nativeAction(state, content, text, msg, { hintSlot = true } = {}) {
-    const input = /^#(field|outfit|equip|unequip|take|drop|use|rest|passives)\b([^#]*)$/i.exec(text.trim());
+    const input = /^#(field|outfit|equip|unequip|take|drop|use|rest|passives|class|skills)\b([^#]*)$/i.exec(text.trim());
     if (!input) return null;
     const name = input[1].toLowerCase();
     const arg = input[2].trim();
-    // User29 P16: #passives without an answer word is the list command (src/commands.js)
-    const answer = name === 'passives' ? passiveAnswer(state, arg) : null;
-    if (name === 'passives' && !answer) return null;
-    const title = name === 'passives' ? 'PASSIVE' : name.toUpperCase();
+    // User29 P16: #passives without an answer word is the list command (src/commands.js); MV-07: #class and #skills too
+    const answer = name === 'passives' ? passiveAnswer(state, arg) : GROWTH.has(name) ? growthAnswer(state, name, arg) : null;
+    if (GROWTH.has(name) && !answer) return null;
+    const title = name === 'passives' ? 'PASSIVE' : name === 'skills' ? 'SKILL' : name.toUpperCase();
     const panel = lines => ({events:[],command:{panels:[`[SYSTEM // ${title}]\n${lines}`],llm:null}});
     if (state.encounter || state.pending_combat?.length)
         return panel('Finish the current encounter before using this command.');
@@ -96,12 +127,12 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
     if (state.entities.pc?.status === 'dead')
         return panel('Alaric is dead (0 HP). The campaign has ended; nothing further is resolved.');
     // .276 (review C4): with a foe at hand the world answers: a turn of the story or the fight's controls instead
-    if (ADMIN.has(name) && name !== 'passives' && adminBlocked(state))
+    if (ADMIN.has(name) && !GROWTH.has(name) && adminBlocked(state))
         return panel('Not with foes at hand: this is a turn of the story (or of the fight\'s controls). Nothing was done.');
     if (name === 'field') return fieldAction(state, content, arg, panel, tacticalHere(state, { friendly: false }));
     if (name === 'outfit') return outfitAction(state,content,arg,panel);
     let action;
-    if (name === 'passives') {
+    if (GROWTH.has(name)) {
         if (answer.refuse) return panel(answer.refuse);
         action = answer.command;
     } else if (name === 'equip') {

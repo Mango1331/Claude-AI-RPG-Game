@@ -4,11 +4,11 @@
 // up), and what he can learn now: a manual he holds, a Skill he knows, a core stat, a teacher present who committed to
 // teach him, each with a duration (a turn with its story). Display data only; every action is checked again on sending.
 import { developmentOffers } from '../../v4/skill_growth.js';
-import { directions, directionReason, growthEvidence, classOffer, classText } from '../../v4/class_growth.js';
+import { directions, directionReason, growthEvidence, classOffer, classText, classRenewal } from '../../v4/class_growth.js';
 import { passiveText, passiveSlots, passivesOf } from '../../passives.js';
 import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { profileOf } from '../../v4/items.js';
-import { openGoals, teachingCommitment } from '../../v4/growth.js';
+import { openGoals, teachingCommitment, sourceNow } from '../../v4/growth.js';
 
 /** .282 K10 (E7-06): "Ward (Arcane, Control) · Rank F · Primer of Ward · 15/100 LP" */
 export const goalLabel = (g) => {
@@ -48,7 +48,8 @@ export function growthModel(s, content) {
         .map(([k,n])=>k.replace('.',' ').replaceAll('_',' ')+' ×'+n);
     // learning: a manual he holds, a Skill he knows, a core stat; a teacher here who committed to teach him
     const manuals = carriedObjects(s, content).filter((o) => heldUnits(s, o.id) && profileOf(content, o)?.kind === 'skill_source' && profileOf(content, o).source === 'manual')
-        .map((o) => ({ id: o.id, name: o.name }));
+        // GV-10 (.317): what it teaches and, where it cannot now, the engine's reason (no hidden teacher data)
+        .map((o) => { const n = sourceNow(s, content, o); return { id: o.id, name: o.name, ...(n?.teaches ? { teaches: n.teaches } : {}), ...(n?.refuse ? { why: n.refuse } : {}) }; });
     const skills = Object.keys(sh.skills || {}).map((id) => ({ id, name: skillOf(content, id, s)?.name || id })).filter((x) => x.name && !/basic attack/i.test(x.name));
     const teachers = visiblePeople(s).filter((id) => s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && teachingCommitment(s, id))
         .map((id) => ({ id, label: knownHandle(s, content, id) }));
@@ -66,6 +67,8 @@ export function growthOffers(s,content) {
         ? { id: d.id, kind: 'skill', reason:reason(d.skill), name: d.skill?.name || d.what, text: d.skill?.description || '', evolution: d.development === 'evolution' }
         : { id: d.id, kind: 'passive', reason:reason(d.passive), name: d.passive?.name || d.what, text: d.passive ? passiveText(d.passive) : '', replace: full && d.passive?.quality !== 'ordinary' ? held.map((p) => ({ id: p.id, name: p.name })) : null, blocked: full && d.passive?.quality === 'ordinary' ? 'Passive slots full. A common passive cannot replace an existing one.' : null });
     const cls = classOffer(s);
-    if (cls) offers.push({ id: cls.id, kind: 'class', name: 'Class choice (rank E)', text: 'Declining a class upgrade defers your choice.', options: (cls.options || []).map((o) => ({ id: o.id, name: o.name, reason:directionReason(o.direction,cls.evidence), text: classText(o) })) });
+    // GV-03 (.317): whether his new evidence allows new options before he chooses (the engine's own rule, with its reason)
+    const renewal = cls ? classRenewal(s, content) : null;
+    if (cls) offers.push({ id: cls.id, kind: 'class', name: 'Class choice (rank E)', text: 'Declining a class upgrade defers your choice.', renew: renewal.ok ? renewal.fresh : null, renewWhy: renewal.ok ? null : renewal.why, options: (cls.options || []).map((o) => ({ id: o.id, name: o.name, reason:directionReason(o.direction,cls.evidence), text: classText(o) })) });
     return offers;
 }

@@ -22,6 +22,9 @@ export function noteContribution(ctx, attacker, target, lost, skill) {
     if (family && (skill?.weapon_attack || skill?.weapon_families?.includes(family))) {
         (book.practice ||= {})['weapon.' + family] = 1;
         if (skill.id === 'weapon.strike' && ['melee','heavy_melee'].includes(family)) book.practice.Strike = 1;
+        // GV-01 (G1): the weapon's own shot of a bow or blow of a precision weapon (no learned technique: that one counts
+        // by its own tags) is aimed work; fightFeats books it as Precision once, unless a Precision technique already did
+        if (skill.weapon_attack && ['bow','precision'].includes(family)) book.aimed = 1;
     }
     if (!skill?.basic && skill?.tags?.includes('Martial') && !skill.tags.includes('Mobility') &&
         skill.attack?.scaling?.some(a => a.stat === 'AGI' && a.coef > 0)) (book.practice ||= {}).Agile = 1;
@@ -65,6 +68,9 @@ export function fightFeats(s, content, enc) {
         const role = k.attack ? 'offense' : (k.effects || []).some((e) => ['temp_def', 'temp_mdef', 'barrier', 'incoming_damage_reduction', 'damage_reduction_next'].includes(e.kind)) ? 'defense' : 'utility';
         style[role] = (style[role] || 0) + 1;
     }
+    // GV-01 (G1): his own qualified bow shots or precision-weapon blows in a fight he won are Precision practice, once per
+    // fight and never beside a Precision technique of the same fight (no double credit); a weapon only worn counts nothing
+    if (won && personal.length && enc.career.aimed && !style.Precision) style.Precision = 1;
     const context = contextOf(s, enc, personal);
     const feats = [];
     const gap = personal.length ? Math.max(...personal.map((id) => enc.combatants[id].fixed.level - pc.fixed.level)) : 0;

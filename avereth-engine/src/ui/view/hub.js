@@ -226,7 +226,10 @@ export function sheetHtml(m, g = null, ui = {}) {
         if (o.kind === 'class') return card({ title: o.name, body: `<p class="av-dim">${esc(o.text)}</p>`, badges: [badge('Offer', 'gold')],
             actions: o.options.map((x) => `<div class="av-option-row"><b>${esc(x.name)}</b> <small class="av-dim">${esc(x.text)}</small> `
                 + (c?.kind === 'accept' && c.id === x.id ? ask('accept', x.id, `${x.name} as your final choice?`, 'Yes, select') : button('Choose…', { kind: 'small', data: { 'av-accept': x.id }, disabled: g.calm ? false : 'Unavailable in combat' })) + '</div>').join('')
-                + (c?.kind === 'decline' && c.id === o.id ? ask('decline', o.id, 'Defer your class choice? Use #class later.', 'Yes, later') : button('Later', { kind: 'small', data: { 'av-decline': o.id }, disabled: g.calm ? false : 'Unavailable in combat' })) });
+                + (c?.kind === 'decline' && c.id === o.id ? ask('decline', o.id, 'Defer your class choice? Use #class later.', 'Yes, later') : button('Later', { kind: 'small', data: { 'av-decline': o.id }, disabled: g.calm ? false : 'Unavailable in combat' }))
+                // GV-03 (.317): new options only from really new evidence, on his word (the old ones close)
+                + (o.renew ? (c?.kind === 'class-renew' ? ask('class-renew', o.id, `Close these options and get new ones (${o.renew.join(', ')}) at your next safe turn?`, 'Yes, renew') : ' ' + button('New options…', { kind: 'small', data: { 'av-class-renew': o.id }, disabled: g.calm ? false : 'Unavailable in combat' }))
+                    : o.renewWhy ? `<p class="av-dim">${esc('New options: ' + o.renewWhy + '.')}</p>` : '') });
         const accept = c?.kind === 'accept' && c.id === o.id
             ? ask('accept', o.id, `${o.name} as a permanent choice?${o.replace ? ' Permanently replaces this passive' : ''}`, 'Yes, accept', o.replace ? ` <select data-av-replace="${esc(o.id)}">${o.replace.map((p) => `<option value="${esc(p.id)}"${p.id === ui.replace ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select>` : '')
             : button('Accept…', { kind: 'small', data: { 'av-accept': o.id }, disabled: o.blocked || (g.calm ? false : 'Unavailable in combat') });
@@ -241,7 +244,7 @@ export function sheetHtml(m, g = null, ui = {}) {
         + (L.goals.length ? heading('Learning goals', L.goals.length) + `<ul class="av-list">${L.goals.map((x) => `<li>${esc(x.label)} ${learnBtn('Continue learning', { 'av-learn': `train|learn|${x.id}` })} ${c?.kind === 'goal-abandon' && c.id === x.id
             ? ask('goal-abandon', x.id, `Learning goal ${x.label} abandon permanently? Progress will be lost and the slot freed.`, 'Yes, abandon')
             : button('Abandon…', { kind: 'small', data: { 'av-goal-abandon': x.id } })}</li>`).join('')}</ul>` : '')
-        + (L.manuals.length ? heading('Manuals', L.manuals.length) + `<ul class="av-list">${L.manuals.map((x) => `<li>${esc(x.name)} ${learnBtn('Study', { 'av-learn': `study|material|${x.id}` })}</li>`).join('')}</ul>` : '')
+        + (L.manuals.length ? heading('Manuals', L.manuals.length) + `<ul class="av-list">${L.manuals.map((x) => `<li>${esc(x.name)}${x.teaches ? ` <span class="av-dim">teaches ${esc(x.teaches)}</span>` : ''} ${x.why ? `<span class="av-dim">Cannot study it now: ${esc(x.why)}.</span>` : learnBtn('Study', { 'av-learn': `study|material|${x.id}` })}</li>`).join('')}</ul>` : '')
         // review of .275: a lesson needs what to learn, which only his words name (catalog §3.7: asking and agreeing is free
         // text); a goal already begun with a teacher goes on under "Weiterlernen"
         + (L.teachers.length ? heading('Teachers here', L.teachers.length) + `<ul class="av-list">${L.teachers.map((x) => `<li>${esc(x.label)} ${learnBtn('✎ Request lesson', { 'av-teach': x.id }, DRAFT_TITLE)}</li>`).join('')}</ul>` : '')
@@ -405,7 +408,7 @@ export function installHub(box, { state, content, generating, panes, counts, act
         else if (cancel) { e.preventDefault(); const id = cancel.dataset.avCancel; pending = null; drawPane('inventory'); host.querySelector(`[data-av-drop-ask="${CSS.escape(id)}"], [data-av-give="${CSS.escape(id)}"]`)?.focus(); }
         // E8: the Charakter pane
         const acc = hit('av-accept'), accYes = hit('av-accept-yes'), dec = hit('av-decline'), decYes = hit('av-decline-yes'), gNo = hit('av-growth-no'), learn = hit('av-learn');
-        const gab = hit('av-goal-abandon'), gabYes = hit('av-goal-abandon-yes');
+        const gab = hit('av-goal-abandon'), gabYes = hit('av-goal-abandon-yes'), renew = hit('av-class-renew'), renewYes = hit('av-class-renew-yes');
         if (acc) { e.preventDefault(); sheetUi.confirm = { kind: 'accept', id: acc.dataset.avAccept }; drawPane('sheet'); host.querySelector('[data-av-growth-no]')?.focus(); }
         else if (accYes) {
             e.preventDefault();
@@ -417,6 +420,8 @@ export function installHub(box, { state, content, generating, panes, counts, act
         else if (gNo) { e.preventDefault(); sheetUi.confirm = null; drawPane('sheet'); }
         else if (gab) { e.preventDefault(); sheetUi.confirm = { kind: 'goal-abandon', id: gab.dataset.avGoalAbandon }; drawPane('sheet'); host.querySelector('[data-av-growth-no]')?.focus(); }
         else if (gabYes) { e.preventDefault(); const id = gabYes.dataset.avGoalAbandonYes; sheetUi.confirm = null; drawPane('sheet'); actions.abandonGoal?.(id); }
+        else if (renew) { e.preventDefault(); sheetUi.confirm = { kind: 'class-renew', id: renew.dataset.avClassRenew }; drawPane('sheet'); host.querySelector('[data-av-growth-no]')?.focus(); }
+        else if (renewYes) { e.preventDefault(); sheetUi.confirm = null; drawPane('sheet'); actions.renewClass?.(); }
         else if (learn) {
             e.preventDefault();
             const [kind, field, value] = learn.dataset.avLearn.split('|');

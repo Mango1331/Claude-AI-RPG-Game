@@ -7,7 +7,7 @@ import { questNotes, huntTermsText } from './v4/guild.js';
 import { deriveCharacter, rawPowerText, itemOf, actionsOf, weaponAttackOf } from './derived.js';
 import { goalLines, abandonGoal, inFight } from './v4/growth.js';
 import { skillOfferLines, lineageText } from './v4/skill_growth.js';
-import { classLines, className } from './v4/class_growth.js';
+import { classLines, className, classOffer, classRenewal } from './v4/class_growth.js';
 import { featLines } from './v4/feats.js';
 import { effectsNow, masteryChange } from './proficiency_display.js';
 import { carriedObjects } from './v4/trade.js';
@@ -525,7 +525,25 @@ export function runCommands(state, content, text, { auditLog = null } = {}) {
             case 'status': case 'stats': panels.push(status(s, content)); break;
             case 'skills': panels.push(skills(s, content) + onlyShows('skills', 'Skill', arg)); break;
             case 'skill': panels.push(arg ? skillDetails(s, content, arg) : skills(s, content)); break;
-            case 'class': panels.push(klass(s, content)); break;
+            // MV-07/GV-03 (.317): "later" is no turn and changes nothing; "renew" closes the open choice on his word when
+            // his evidence has really changed (classRenewal), the new options come at his next safe regular turn
+            case 'class': {
+                if (/^later$/i.test(arg)) {
+                    panels.push(classOffer(s) ? '[SYSTEM // CLASS]\nCLASS CHOICE POSTPONED — the same options stay available in #class; nothing about him changes, no time passes.' : '[SYSTEM // CLASS]\nNo class choice is open. Nothing changed.');
+                    break;
+                }
+                if (/^renew$/i.test(arg)) {
+                    const r = classRenewal(s, content);
+                    if (!r.ok) { panels.push(`[SYSTEM // CLASS]\nNOT RENEWED — ${r.why}. The open choice stays as it is.`); break; }
+                    if (s === state) s = clone(state);
+                    const e = { t: 'decision.closed', d: { id: classOffer(s).id, status: 'renewed' } };
+                    applyEvent(s, e); events.push(e);
+                    panels.push(`[SYSTEM // CLASS]\nCLASS CHOICE RENEWED — his evidence now points to ${r.now.join(', ')}. New options are offered at his next safe regular turn; the former ones are closed. No time passed.`);
+                    break;
+                }
+                if (/^choose\b/i.test(arg) && !classOffer(s)) { panels.push('[SYSTEM // CLASS]\nNo class choice is open. Nothing changed.'); break; }
+                panels.push(klass(s, content)); break;
+            }
             case 'passives': panels.push(['[SYSTEM // PASSIVES]', ...(passiveLines(s, content))].join('\n') + onlyShows('passives', 'Passive', arg)); break;
             case 'feats': panels.push(featLines(state, content).join('\n')); break;
             case 'domain': panels.push('[SYSTEM // DOMAIN]\nSTATUS: NOT YET UNLOCKED'); break;

@@ -155,6 +155,7 @@ export function rewardsHtml(m, animated = true, pace = 1) {
                 </div>
                 ${itemText ? `<div class="avr-itemline">${esc(itemText)}</div>` : ''}
                 ${(m.progress || []).map(skillLine).join('')}
+                ${(m.missed || []).map(x => `<div class="avr-pp avr-pp-missed"><span>${esc(x.name)}</span><b>No PP</b><span>${esc(x.why)}</span></div>`).join('')}
             </div>
             <div class="avr-choices">
             ${m.levels.length && m.free ? `<button type="button" class="avr-cta" data-avs-open="character" data-avs-focus="points">${esc('Assign ' + m.free + (m.free === 1 ? ' point' : ' points'))}</button>` : ''}

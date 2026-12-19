@@ -26,7 +26,10 @@ const STEP = { 'quest.turn_in': 'Quest not turned in', 'quest.accept': 'Quest no
     'board.read': 'Board not read', 'guild.register': 'Registration failed', take: 'Not picked up', go: 'Journey not resumed',
     // .276 (review B3): the other steps a player waits for
     activity: 'Activity skipped', attempt: 'Attempt skipped', party: 'Party action skipped', use: 'Not used',
-    equip: 'Not equipped', unequip: 'Not unequipped', drop: 'Not dropped', 'guild.promote': 'No promotion' };
+    equip: 'Not equipped', unequip: 'Not unequipped', drop: 'Not dropped', 'guild.promote': 'No promotion',
+    // MV-07 (.317): his answer to an offered development, refused with its reason
+    'development.accept': 'Development not accepted', 'development.decline': 'Development not declined',
+    'passive.accept': 'Passive not accepted', 'passive.decline': 'Passive not declined' };
 // neutral words: the stop of a walk is a hidden trap's room until the reply confirms him there (review of .275); .276
 // (review C1): a step that waits for an arrival was refused for good in this message, so it is said as such
 // Korrekturrunde 1 (K1-01): a step at the end of a conditional way (guide, after) is not done in this message, also when the

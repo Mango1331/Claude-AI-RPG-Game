@@ -515,7 +515,9 @@ function endLines(state, content, name, e, levelups = [], loot = null, rewardLin
     const pp = (e.pp || []).filter((p) => !p.id || p.id === 'pc').map((p) => sys(progressText({ ...p, name: skillOf(content, p.skill, state)?.name || p.skill }, state, content)));
     // Patch 9C-1: the Learning Progress the fight gave a learning goal (src/v4/growth.js)
     const lp = (e.lp || []).map((l) => sys(`LEARNING +${l.lp} LP ${l.goal} → ${l.total}/${l.need}${l.total >= l.need ? ' (complete)' : ''}`));
-    return [sys(`COMBAT END${fates.length ? ` — ${fates.join(', ')}` : ''}${xp}`), ...got, ...rewardLines.map(sys), ...pp, ...lp, ...levelups.map((lv) => sys(`LEVEL UP → ${lv} (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2`))];
+    // GV-08 (.317): a technique he used without PP, and why (XP and PP have different gates)
+    const missed = (e.pp_missed || []).map((m) => sys(`NO PP — ${m.name}: ${m.why}`));
+    return [sys(`COMBAT END${fates.length ? ` — ${fates.join(', ')}` : ''}${xp}`), ...got, ...rewardLines.map(sys), ...pp, ...missed, ...lp, ...levelups.map((lv) => sys(`LEVEL UP → ${lv} (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2`))];
 }
 
 /** Patch 9B-1: one Skill's Proficiency Progress: "+18 PP Razor Cut → P1 18/75", a promotion named. */

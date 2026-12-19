@@ -493,6 +493,41 @@ export function skillFightQualifies(state, content, enc, sid, who = 'pc') {
 }
 
 /**
+ * GV-08 (.317): why a technique he used in this fight got no Proficiency Progress, from the very gates fightProgress
+ * applies (no secret level: only the rule and what he fought). A mastered, item or weapon's own attack is left out.
+ * Returns [{skill, name, why}].
+ */
+export function ppMissed(state, content, enc, who = 'pc') {
+    const pp = who === 'pc' ? enc.pp : enc.combatants[who]?.current.pp;
+    const me = enc.combatants[who], sheet = state.entities[who]?.sheet;
+    if (!pp || !me || !sheet) return [];
+    const rule = content.rules.proficiency.award || {}, challenge = rule.challenge || {};
+    const out = [];
+    for (const sid of Object.keys(pp.used || {})) {
+        const skill = skillOf(content, sid, state);
+        if (!skill || skill.item || skill.weapon_attack || !sheet.skills[sid] || (sheet.skills[sid].prof ?? 0) >= 5) continue;
+        if (skillFightQualifies(state, content, enc, sid, who)) continue;
+        const key = enc.participation ? `fight:${enc.id}:${who}:${sid}` : `fight:${enc.id}:${sid}`;
+        if (state.pp_keys?.[key]) continue;
+        let why;
+        if (me.current.defeated) why = 'he fell';
+        else if (me.current.escaped) why = 'he left the fight';
+        else if (pp.offense?.[sid] === false) {
+            const fOffense = (me.fixed.rank || rankOf(me.fixed.level, content)) === 'F' && skill.rank === 'F';
+            const below = fOffense ? challenge.offensive_f_levels_below ?? 4 : challenge.levels_below ?? 2;
+            why = `foes too weak: it needs a foe of Level ${Math.max(1, me.fixed.level - below)} or higher`;
+        } else if (pp.offense?.[sid] === true) why = 'the fight did not end with its foes beaten';
+        else if (!fightQualifies(state, content, enc, who)) {
+            const lvl = me.fixed.level, below = challenge.levels_below ?? 2;
+            const worthy = Object.values(enc.combatants).some((c) => (c.side === 'hostile' || c.current.peace) && (c.fixed.level ?? 0) >= lvl - below);
+            why = !worthy ? `foes too weak: it needs a foe of Level ${Math.max(1, lvl - below)} or higher` : 'no foe attacked him, so a defense was not tested';
+        } else continue;
+        out.push({ skill: sid, name: skill.name, why });
+    }
+    return out;
+}
+
+/**
  * Patch 9B-1: the Proficiency Progress of a fight that is over (src/combat.js endEncounterEvents): for each Skill he
  * used meaningfully, once, when the fight was a real challenge: a foe at most `challenge.levels_below` Levels below him
  * and a foe's attack on him. F-balance offensive uses instead qualify by their actual target and victory,

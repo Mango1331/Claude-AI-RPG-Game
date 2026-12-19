@@ -170,7 +170,9 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
         const turn = calm && (!plain || foes) && (!!kind || plain) && validateActionSelection({ id: 'probe', kind: 'use', object: o.id }, s, content).ok;
         // .281 (ENT-345, R7): before he uses it: a Return Stone carries only him, whoever is with him stays
         const alone = turn && back?.behind?.length ? `${stoneAloneText(s, content, back.behind).replace(/^t/, 'T')}.` : null;
-        const hint = restore ? '+' + restoreText(s, content, restore) + ' per use' : alone;
+        // GV-10 (.317): a Skill Stone that cannot teach him now says why (the engine's own refusal), not a missing button
+        const stone = stoneActivation(s, content, o);
+        const hint = restore ? '+' + restoreText(s, content, restore) + ' per use' : alone || (stone?.refuse ? `Cannot learn from it now: ${stone.refuse}.` : null);
         return { id: o.id, name: o.name, units, use, quest, usable: can.has(o.id), equippable: calm && !foes && use === 'equipment' && !!p, ...(hint ? { hint } : {}),
             useAs: calm ? (plain && !foes ? 'system' : turn ? 'turn' : null) : null, drop: calm && !foes, give: calm && people.length > 0,
             compare: use === 'equipment' && p ? equipmentComparison(s, content, p) || null : null,

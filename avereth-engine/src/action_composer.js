@@ -312,6 +312,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     }
     const itemName=id=>tradeObject(state(),content(),id)?.name || id;
     const isPassiveOffer=id=>(state()?.decisions||[]).some(x=>x.id===id && x.kind==='passive');
+    const isSkillOffer=id=>(state()?.decisions||[]).some(x=>x.id===id && x.kind==='skill');
+    const isClassDecision=id=>(state()?.decisions||[]).some(x=>x.id===id && x.kind==='class');
+    const isClassOption=id=>(state()?.decisions||[]).some(x=>x.kind==='class' && (x.options||[]).some(o=>o.id===id));
     const offerName=id=>{const s=state(),d=(s?.decisions||[]).find(x=>x.id===id);if(d)return d.skill?.name || d.passive?.name || d.what || id;
         const o=(s?.decisions||[]).find(x=>x.kind==='class')?.options?.find(x=>x.id===id);return o?.name || id;};
     // his own words with one person named (E10 "Ansprechen…", E8 a teacher's lesson): put into the input, never sent
@@ -342,15 +345,22 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             take:(id,qty)=>moveStack('take',id,qty),
             drop:(id,qty)=>moveStack('drop',id,qty),
             give:(id,to,qty)=>proposeTyped({kind:'give',object:id,to,...(qty?{qty}:{})},`Give ${itemName(id)}${qty?` ×${qty}`:''} to ${to && state()?.entities?.[to] ? sceneHandle(state(),content(),to) : to}`,{immediate:true}),
-            // User29 P16 (E5): an offered Passive is answered by the System command itself (the same path as typing it); a
-            // Skill or the class choice stays a typed turn
+            // User29 P16 (E5): an offered Passive is answered by the System command itself (the same path as typing it);
+            // MV-07 (E3/G4, .317): a Skill and the class choice the same way – a growth decision, no time, no PULSE, no
+            // narrated turn; "Later" is no turn at all. Typed words in the story ("I choose …") stay possible.
             accept:(offer,replace)=>isPassiveOffer(offer)?sendSystem(`#passives accept ${offer}${replace?` replace ${replace}`:''}`)
+                :isClassOption(offer)?sendSystem(`#class choose ${offer}`)
+                :isSkillOffer(offer)?sendSystem(`#skills accept ${offer}`)
                 :proposeTyped({kind:'development.accept',offer,...(replace?{replace}:{})},`Accept ${offerName(offer)}`,{immediate:true}),
             decline:offer=>isPassiveOffer(offer)?sendSystem(`#passives decline ${offer}`)
+                :isClassDecision(offer)?sendSystem('#class later')
+                :isSkillOffer(offer)?sendSystem(`#skills decline ${offer}`)
                 :proposeTyped({kind:'development.decline',offer},`Decline ${offerName(offer)}`,{immediate:true}),
             learn:(selection,what,duration)=>proposeTyped(selection,`Learn ${what}${duration?` (${duration})`:''}`),
             // .281 Etappe 7 (ENT-356): giving up a learning goal is the System command, confirmed in the pane
             abandonGoal:id=>sendSystem('#abandon '+id),
+            // GV-03 (.317): new class options from new evidence, his System command (the rule decides, src/commands.js)
+            renewClass:()=>sendSystem('#class renew'),
             pay:id=>{const d=(state()?.decisions||[]).find(x=>x.id===id);if(!d){tell('This payment is no longer valid.');return;}return sendSystem('#pay '+id);},
             // E10 (§6.9): the jumps of a person card; nothing here is sent but the party's invitation (a request)
             talk:id=>wordsWith(id,talkDraft),

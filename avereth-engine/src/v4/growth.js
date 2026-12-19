@@ -325,6 +325,22 @@ function heldManual(s, content, fn) {
 }
 
 /**
+ * GV-10 (.317): what a Skill Stone or a manual he holds would teach him, and why it cannot now (the checks its use
+ * applies: his Rank, the source itself, a technique he knows). {teaches, refuse?} | null when it is no skill source.
+ */
+export function sourceNow(s, content, o) {
+    const p = profileOf(content, o);
+    if (p?.kind !== 'skill_source') return null;
+    const t = sourceTarget(content, p);
+    const teaches = t.refuse ? null : techniqueText(t.target);
+    const own = rankRefusal(content, s.entities.pc.sheet.level, p);
+    if (own) return { teaches, refuse: own };
+    if (t.refuse) return { teaches, refuse: t.refuse };
+    if (knownTechnique(s, t.target, content)) return { teaches, refuse: `he knows this technique (${teaches}) already` };
+    return { teaches };
+}
+
+/**
  * Patch 9C-2b: may he learn from this Skill Stone now (src/v4/commands.js use; checked again in finalizeGrowth)?
  * {target, profile} | {refuse} | null when it is no Skill Stone.
  */

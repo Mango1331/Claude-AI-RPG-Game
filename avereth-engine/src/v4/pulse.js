@@ -204,6 +204,9 @@ export function pulseBegin(s, content, ordered, envx) {
     // message (a leg out on the road or a rest is exposed as it would be without the lesson)
     const exposed = ordered.some((c) => ['go', 'journey.continue'].includes(c.type) || (c.type === 'activity' && PAUSES.has(c.kind)));
     if (!P.reason && !exposed && ordered.some((c) => c.type === 'activity' && LEARNING.has(c.kind))) P.reason = 'learning';
+    // MV-07 (E3/G4): his answer to an offered development alone (a Skill, a Passive, the class) is no time in the world;
+    // with any world step in the same message PULSE stays as it is
+    else if (!P.reason && ordered.length && ordered.every((c) => /^(development|passive)\.(accept|decline)$/.test(c.type))) P.reason = 'growth';
     else if (!P.reason && prev && now && prev.turn === now.turn - 1 && normText(prev.input) && normText(prev.input) === normText(now.input)) P.reason = 'repeat';
     return P;
 }

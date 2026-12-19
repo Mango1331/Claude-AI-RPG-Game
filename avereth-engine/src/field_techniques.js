@@ -7,13 +7,14 @@ export function fieldTechniques(o) {
         const scale = Object.entries(scaling).map(([stat, coef]) => ({ stat, coef, text:String(coef) }));
         const uses = mage ? 'MATK' : 'ATK', resource = mage ? 'mp' : 'sta';
         return {
-            id, name, class:cls, basic:false, category:'Offensive', rank:'F', complexity:1, tags,
+            id, name, class:cls, basic:false, category:'Offensive', rank:'F', complexity:2, tags,
+            ...(cls === 'rogue' ? {weapon_families:['precision']} : cls === 'warrior' ? {weapon_families:['precision','melee','heavy_melee']} : {}),
             type_text: mage ? 'Physical / Projectile' : 'Physical / Melee', cost:{resource, amount}, ammo:null,
             range:{band, extra_band:effects.some(e => e.kind === 'extra_band'), area:null},
             attack:{base, scaling:scale, uses, share:1 / strikes, damage_type:'physical'},
             strikes, effects, effect_text:text,
             source_text: [
-                name+' [Offensive]', 'Rank: F', 'Complexity: 1', 'Tags: '+tags.join(', '),
+                name+' [Offensive]', 'Rank: F', 'Complexity: 2', 'Tags: '+tags.join(', '),
                 'Type: Physical / '+(mage ? 'Projectile' : 'Melee'), 'Base Power: '+base,
                 'Scaling: '+scale.map(s=>s.stat+' × '+s.text).join(' + '),
                 'Uses: '+(strikes>1 ? (100/strikes)+'% of '+uses+' per strike' : uses),

@@ -32,8 +32,9 @@ export function feCrit(content, fighter, {skill, area, ambush, edge, buffPowerPc
         if (type === 'boss' && wounded) base = {chance:rules.boss ?? 11,mult:1.55};
         if (base) sources.push(type);
     } else if (rules && skill) {
-        base = rules.skills?.[skill.id] ?? techniques[skill.id];
-        if (base) sources.push(skill.id);
+        const source = skill.base_skill || skill.id;
+        base = rules.skills?.[source] ?? techniques[source];
+        if (base) sources.push(source);
         else if (skill.attack.uses === 'ATK' && skill.attack.share > 0) {
             base = weapons[fighter.fixed.weapon_family];
             if (base) sources.push(fighter.fixed.weapon_family);

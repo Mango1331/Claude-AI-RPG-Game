@@ -4,7 +4,7 @@ import { questNotes, huntTermsText } from './v4/guild.js';
 // System commands (System #1-#10) answered by the engine from state + content: zero LLM calls, zero story time,
 // no combat Turn advance. Only #assign changes state (an explicitly defined state-changing command, System #1).
 // #system <question> is the one natural-language query; it is passed to the narrator in System-only mode.
-import { deriveCharacter, rawPowerText, itemOf, actionsOf, weaponAttackOf } from './derived.js';
+import { skillRequirements, deriveCharacter, rawPowerText, itemOf, actionsOf, weaponAttackOf } from './derived.js';
 import { goalLines, abandonGoal, inFight } from './v4/growth.js';
 import { skillOfferLines, lineageText } from './v4/skill_growth.js';
 import { classLines, className, classOffer, classRenewal } from './v4/class_growth.js';
@@ -227,6 +227,7 @@ export function skillDetails(state, content, arg) {
     const dv = deriveCharacter(s, content);
     const prof = content.rules.proficiency.levels[String(known.prof)];
     const lines = [`[SYSTEM // SKILL] ${sk.name}`, `Category ${sk.category} | Rank ${sk.rank || '-'} | Complexity ${sk.complexity || '-'} | ${known.weapon ? `weapon attack of the equipped ${known.weapon} (not a learned Skill)` : `Proficiency P${known.prof} (${ppText(content, sk, known, state)})`} | Tags ${joinList(sk.tags, '-')}${aspectsText(sk)}`];
+    if (skillRequirements(sk)) lines.push("Requires " + skillRequirements(sk));
     lines.push(`Cost: ${skillCost(sk, known.prof, content, s, true)}${sk.ammo ? ` | Ammo: ${sk.ammo.qty} ${content.items.get(sk.ammo.item)?.name || sk.ammo.item} when fired from a bow` : ''}`);
     if (sk.range) lines.push(`Range: ${sk.range.band}${sk.range.extra_band ? ' (EXTRA-BAND movement: may move one additional band and must end ENGAGED)' : ''}${sk.range.area ? ` | Area: ${sk.range.area}` : ''}`);
     if (sk.attack) {

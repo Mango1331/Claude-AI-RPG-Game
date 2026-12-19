@@ -1302,14 +1302,14 @@
       "basic": false,
       "category": "Offensive",
       "rank": "F",
-      "complexity": null,
+      "complexity": 2,
       "tags": [
         "Precision"
       ],
       "type_text": "Physical / Ranged / Projectile",
       "cost": {
         "resource": "sta",
-        "amount": 7
+        "amount": 8
       },
       "ammo": {
         "item": "standard_arrow",
@@ -1338,7 +1338,10 @@
       "strikes": 1,
       "effects": [],
       "effect_text": "ignores Partial Cover.",
-      "source_text": "Aimed Shot [Offensive]\nType: Physical / Ranged / Projectile\nBase Power: 10\nScaling: AGI × 1.75\nUses: ATK\nCost: 7 STA\nAmmo: 1 arrow when fired from a bow\nRange: LONG\nEffect: ignores Partial Cover."
+      "source_text": "Aimed Shot [Offensive]\nType: Physical / Ranged / Projectile\nBase Power: 10\nScaling: AGI × 1.75\nUses: ATK\nCost: 8 STA\nAmmo: 1 arrow when fired from a bow\nRange: LONG\nEffect: ignores Partial Cover.",
+      "weapon_families": [
+        "bow"
+      ]
     },
     {
       "id": "ranger.quickstep",
@@ -1383,7 +1386,7 @@
       "basic": false,
       "category": "Offensive",
       "rank": "F",
-      "complexity": null,
+      "complexity": 2,
       "tags": [
         "Precision"
       ],
@@ -1418,7 +1421,10 @@
       "strikes": 1,
       "effects": [],
       "effect_text": "none.",
-      "source_text": "Power Shot [Offensive]\nBase Power: 16\nScaling: AGI × 1.875\nUses: ATK\nCost: 12 STA\nAmmo: 1 arrow when fired from a bow\nRange: LONG\nEffect: none."
+      "source_text": "Power Shot [Offensive]\nBase Power: 16\nScaling: AGI × 1.875\nUses: ATK\nCost: 12 STA\nAmmo: 1 arrow when fired from a bow\nRange: LONG\nEffect: none.",
+      "weapon_families": [
+        "bow"
+      ]
     },
     {
       "id": "ranger.quick_shot",
@@ -1427,7 +1433,7 @@
       "basic": false,
       "category": "Offensive",
       "rank": "F",
-      "complexity": null,
+      "complexity": 1,
       "tags": [
         "Precision"
       ],
@@ -1462,7 +1468,10 @@
       "strikes": 1,
       "effects": [],
       "effect_text": "none.",
-      "source_text": "Quick Shot [Offensive]\nBase Power: 6\nScaling: AGI × 1.50\nUses: ATK\nCost: 5 STA\nAmmo: 1 arrow when fired from a bow\nRange: MEDIUM\nEffect: none."
+      "source_text": "Quick Shot [Offensive]\nBase Power: 6\nScaling: AGI × 1.50\nUses: ATK\nCost: 5 STA\nAmmo: 1 arrow when fired from a bow\nRange: MEDIUM\nEffect: none.",
+      "weapon_families": [
+        "bow"
+      ]
     },
     {
       "id": "ranger.twin_shot",
@@ -1471,7 +1480,7 @@
       "basic": false,
       "category": "Offensive / Multi-Hit",
       "rank": "F",
-      "complexity": null,
+      "complexity": 2,
       "tags": [
         "Precision"
       ],
@@ -1506,7 +1515,10 @@
       "strikes": 2,
       "effects": [],
       "effect_text": null,
-      "source_text": "Twin Shot [Offensive / Multi-Hit]\nCost: 11 STA\nAmmo: 2 arrows when fired from a bow\nRange: MEDIUM\nResolve 2 separate strikes.\nEach strike:\nBase Power: 4\nScaling: AGI × 0.875\nUses: 50% of ATK\nEach strike connects and resolves its own damage; in a true Ambush Opening Action every strike crits."
+      "source_text": "Twin Shot [Offensive / Multi-Hit]\nCost: 11 STA\nAmmo: 2 arrows when fired from a bow\nRange: MEDIUM\nResolve 2 separate strikes.\nEach strike:\nBase Power: 4\nScaling: AGI × 0.875\nUses: 50% of ATK\nEach strike connects and resolves its own damage; in a true Ambush Opening Action every strike crits.",
+      "weapon_families": [
+        "bow"
+      ]
     },
     {
       "id": "ranger.focus_aim",
@@ -1515,7 +1527,7 @@
       "basic": false,
       "category": "Utility",
       "rank": "F",
-      "complexity": null,
+      "complexity": 1,
       "tags": [
         "Precision"
       ],

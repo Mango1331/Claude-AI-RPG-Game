@@ -1,6 +1,6 @@
 import { fieldTechniques, fieldProfile, fieldRules } from './field_techniques.js';
 import { indexGear } from './gear.js';
-import { weaponNeed, weaponAllows } from './derived.js';
+import { weaponNeed, weaponAllows, offhandKind } from './derived.js';
 // Content pack loading and indexing. The pack is static knowledge (rules, classes, monsters, lore);
 // campaign state never copies it except where Core requires a locked copy (encounter Action Library).
 import { normText } from './util.js';
@@ -200,7 +200,7 @@ export function styleErrors(content, ruleset = RULESET) {
                 const sk = content.skills.get(sid);
                 if (!sk) { e.push(`${at}: unknown Skill ${sid}`); continue; }
                 if (sk.basic || sk.weapon_attack || sk.item) e.push(`${at}: ${sid} is no starter Skill`);
-                const why = weaponNeed(sk, x.family);
+                const why = weaponNeed(sk, x.family, offhandKind(x.kit.map(id => content.items.get(id)).find(it => it?.slot === 'offhand')));
                 if (why) e.push(`${at}: ${sid} needs ${why}`);
             }
         }

@@ -12,7 +12,7 @@ import { tradeObject, heldAmmo } from './v4/trade.js';
 import { combatAmmo, pickSort, shotBonus, kept, plainSort, sortInfo, ammoTable } from './v4/ammo.js';
 import { opensViolence } from './policy.js';
 import { actorTraits } from './v4/envelope.js';
-import { armorClass, itemOf, sprintCost, deriveCharacter, rawPower, rawPowerText, actionsOf, weaponNeed, weaponAllows } from './derived.js';
+import { armorClass, itemOf, sprintCost, deriveCharacter, rawPower, rawPowerText, actionsOf, handsOf, weaponNeed, weaponAllows } from './derived.js';
 import { defeatXp, awardXp, splitPool, strengthOf } from './progression.js';
 import { scaleCreature } from './npcgen.js';
 import { bandIndex, bandName, clone, num, roundHalfUp } from './util.js';
@@ -47,8 +47,7 @@ export function characterCombatant(state, id, content, side) {
             // Patch 9A: his learned Skills and the plain attack of the weapon he holds (src/derived.js actionsOf)
             armor_class: armorClass(itemOf(s.equipment?.armor,content)),
             actions: actionsOf(s, content, rulesetOf(state), state),
-            weapon_family: (Object.values(s.equipment || {}).map((r) => (typeof r === 'string' ? content.items.get(r) : r))
-                .find((it) => it && it.slot === 'weapon') || {}).family || null,
+            ...handsOf(s, content),
             temperament: e.card?.temperament || s.generated?.temperament || null,
             sapient: true,
             ...(passive ? { passive } : {}),
@@ -760,8 +759,8 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
             return { illegal: `${actor.name} lacks ${skill.cost.resource.toUpperCase()} for ${skill.name} (${actor.current[skill.cost.resource]} < ${cost})` };
         }
         // MV-09 (E1): his technique bound to a weapon needs that weapon in hand now (after a draw of this phase too)
-        const need = actorId === 'pc' && !byItem ? weaponNeed(skill, actor.fixed.weapon_family) : null;
-        if (need) return { illegal: `${skill.name} needs ${need} (draw another weapon first)` };
+        const need = !byItem ? weaponNeed(skill, actor.fixed.weapon_family, actor.fixed.offhand) : null;
+        if (need) return { illegal: `${skill.name} needs ${need}${skill.offhand ? "" : " (draw another weapon first)"}` };
         let ammoUsed = 0;
         // .318: the arrow this shot takes (named, chosen, else plain; Alaric never a special one he did not choose)
         const arrow = arrowFor(content, actor, skill, extra.ammo || null, actorId === 'pc');
@@ -908,6 +907,8 @@ export function skillAction(ctx, actorId, skillId, extra = {}) {
     const actor = enc.combatants[actorId];
     const skill = skillOf(content, skillId, ctx.state);
     if (actor.model !== 'character' || !actor.fixed.actions[skill.id]) return { illegal: `${actor.name} does not know ${skill.name}` };
+    const need = weaponNeed(skill, actor.fixed.weapon_family, actor.fixed.offhand);
+    if (need) return { illegal: `${skill.name} needs ${need}` };
     const cost = skillCostAmount(content, skill, actor.fixed.actions[skill.id].prof, actor.fixed.passive?.cost, true);
     if (skill.cost && actor.current[skill.cost.resource] < cost) return { illegal: `${actor.name} lacks ${skill.cost.resource.toUpperCase()} for ${skill.name}` };
     // Patch 9B-2: a heal or a restore with nothing to restore is refused before anything is paid
@@ -980,7 +981,7 @@ export function worldAction(ctx, actorId, act) {
     if (!skill || actor.model !== 'character' || !actor.fixed.actions[skill.id]) return { illegal: `${actor.name} does not know ${skill?.name || act.skill}` };
     const cost = skillCostAmount(content, skill, actor.fixed.actions[skill.id].prof, actor.fixed.passive?.cost, true);
     if (skill.cost && actor.current[skill.cost.resource] < cost) return { illegal: `${actor.name} lacks ${skill.cost.resource.toUpperCase()} for ${skill.name} (${actor.current[skill.cost.resource]} < ${cost})` };
-    const need = actorId === 'pc' ? weaponNeed(skill, actor.fixed.weapon_family) : null;
+    const need = weaponNeed(skill, actor.fixed.weapon_family, actor.fixed.offhand);
     if (need) return { illegal: `${skill.name} needs ${need}` };
     let ammoUsed = 0;
     // .318: the arrow of a shot at a thing, by the same rule as at a foe
@@ -1150,7 +1151,7 @@ export function damagePreview(enc, content, targetId, state = null, {opening = f
         // .318: the arrow he would shoot (the one named, else his choice, else plain), as the strike takes it
         const arrow = arrowFor(content, pc, skill, ammo && (pc.current.ammo?.[ammo] || 0) >= (skill.ammo?.qty || 1) ? ammo : null, true);
         const arrows = !arrow?.illegal;
-        if (!reach || (skill.cost && pc.current[skill.cost.resource] < cost) || !arrows || !weaponAllows(skill, pc.fixed.weapon_family)) continue;
+        if (!reach || (skill.cost && pc.current[skill.cost.resource] < cost) || !arrows || !weaponAllows(skill, pc.fixed.weapon_family, pc.fixed.offhand)) continue;
         const view=enc.line && attackAction({enc,state,content,c:true},'pc',targetId,sid,{validateOnly:true,autoNormalMove:true,ammo:arrow?.key || null});
         if(view?.illegal || view?.approach_only) continue;
         const isRanged = skill.range.band !== 'ENGAGED';
@@ -1297,7 +1298,7 @@ const hasAmmo = (me, s) => Object.values(me.current.ammo || {}).some((n) => n >=
 
 function npcWeaponAllows(me, skill) {
     // MV-09: the shared rule (derived.js weaponNeed), plus his arrows
-    return weaponAllows(skill, me.fixed.weapon_family) && (!skill.ammo || hasAmmo(me, skill));
+    return weaponAllows(skill, me.fixed.weapon_family, me.fixed.offhand) && (!skill.ammo || hasAmmo(me, skill));
 }
 
 function npcReach(ctx, me) {
@@ -1547,7 +1548,7 @@ export function npcTactic(ctx, me, decision, target='pc') {
     if ((me.current.tactics || 0) >= NPC_TACTICS_PER_FIGHT) return null;
     const ownLast = enc.log.findLastIndex((r) => r.actor === me.id);
     if (ownLast >= 0 && enc.log[ownLast].kind === 'skill') return null;
-    const known = Object.keys(me.fixed.actions).map((sid) => resolveSkill(content, sid, ctx.state)).filter((s) => s && !s.attack && !s.item);
+    const known = Object.keys(me.fixed.actions).map((sid) => resolveSkill(content, sid, ctx.state)).filter((s) => s && !s.attack && !s.item && npcWeaponAllows(me, s));
     const payable = (s, spent = 0) => !s.cost || me.current[s.cost.resource] - spent >= skillCostAmount(content, s, me.fixed.actions[s.id].prof, me.fixed.passive?.cost, true);
     // 9D: existing self-heals/restores are executable; choose only a concrete recovery, at most the existing tactics cap.
     for (const skill of known.filter((k) => payable(k))) {
@@ -1773,9 +1774,10 @@ export function combatSlot(act, content, state) {
         const ref = act.kind === 'item' ? act.item : act.object;
         if (ref && state && restoreOf(content, tradeObject(state, content, ref))) return 'minor';
     }
-    if (act.kind === 'skill' && act.skill === 'warrior.guard' && content.rules?.fe?.combat?.guardMinor) return 'minor';
     const skill = act.kind === 'skill' && resolveSkill(content,act.skill,state);
-    if (skill && content.skills.has(skill.id) && skill.effects?.some(e=>e.kind==='reposition' && e.bands===1 && e.extra) &&
+    const root = skill?.base_skill || act.skill;
+    if (skill && root === 'warrior.guard' && skill.effects?.length === 1 && content.rules?.fe?.combat?.guardMinor) return 'minor';
+    if (skill && content.skills.has(root) && skill.effects?.some(e=>e.kind==='reposition' && e.bands===1 && e.extra) &&
         skill.effects.every(e=>['reposition','incoming_damage_reduction'].includes(e.kind))) return 'minor';
     return 'major';
 }

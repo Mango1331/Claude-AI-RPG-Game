@@ -28,7 +28,7 @@
 // Pure functions of the state; nothing here calls an LLM.
 import { skillOf, npcTemplate } from '../content.js';
 import { adminBlocked } from './scene_handles.js';
-import { weaponNeed, weaponOf } from '../derived.js';
+import { sheetNeed } from '../derived.js';
 import { calibration, affinityFor, defineSkill, learnSkill, fightQualifies, practiceProgress, skillDefErrors, disciplineTags } from '../skills.js';
 import { composeSkill, composeTags, composeAspects, composerFunctions, techniqueSignature, sameTechnique, acquiredTechnique, techniqueOf } from '../skill_composer.js';
 import { applyEvent } from '../state.js';
@@ -499,8 +499,8 @@ export function learningActivity(s, content, c, minutes, start) {
     // A named source belongs to a learning goal. It must never turn into unverified self PP.
     if (known && !selfPractice(s, c)) return { status:'refused', reason:'already known', line:`He already knows ${known.name}. Practise it on its own or choose a new lesson.` };
     if (known && adminBlocked(s)) return { status:'refused', reason:'foes', line:'NOT PRACTISING — Not with foes at hand. Nothing is booked.' };
-    const need = known ? weaponNeed(known, weaponOf(sheet, content)?.family) : null;
-    if (need) return { status: 'refused', reason: 'weapon', line: `NOT PRACTISING — ${known.name} needs ${need} (draw it first); nothing is booked, no time passes for it.` };
+    const need = known ? sheetNeed(known, sheet, content) : null;
+    if (need) return { status: 'refused', reason: 'weapon', line: `NOT PRACTISING — ${known.name} needs ${need}${known.offhand ? "" : " (draw it first)"}; nothing is booked, no time passes for it.` };
     if (known) {
         const r = R(content).train_pp;
         const events = [];

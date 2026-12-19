@@ -12,7 +12,7 @@ import { chronicleLine } from './v4/combat_truth.js';
 // ("smallest possible set of high-signal tokens", Anthropic context engineering). Sections are prioritised and
 // packed under a token budget; the most important section (RESOLVED) is placed last, closest to generation
 // (Lost-in-the-Middle). NPC cards contain ONLY that NPC's own knowledge -> knowledge boundaries by construction.
-import { deriveCharacter, weaponAttackOf } from './derived.js';
+import { skillRequirements, deriveCharacter, weaponAttackOf } from './derived.js';
 import { formatGold } from './economy.js';
 import { RULESET, rulesetOf, rulesTextFor, skillOf } from './content.js';
 import { passivesOf, passiveText, statsText } from './passives.js';
@@ -698,6 +698,7 @@ function outcomeLines(state, content, outcome, { v4 = false, hudSpeech = false, 
 export function skillSummary(skill) {
     const bits = [`${skill.name} [${skill.category}]`];
     if (skill.cost) bits.push(`Cost ${skill.cost.amount} ${skill.cost.resource.toUpperCase()}`);
+    if (skillRequirements(skill)) bits.push("Requires " + skillRequirements(skill));
     if (skill.ammo) bits.push(`Ammo ${skill.ammo.qty} arrow${skill.ammo.qty > 1 ? 's' : ''} (bow)`);
     if (skill.range) bits.push(`Range ${skill.range.band}${skill.range.extra_band ? ' after movement (EXTRA-BAND)' : ''}${skill.range.area ? (skill.range.area === 'target_band' ? ' AREA chosen band' : ' AREA around caster') : ''}`);
     if (skill.effects?.some(e => e.kind === 'area' && e.shape !== 'burst')) bits.push('opponents only, plus explicitly attacked NPC targets; bystanders spared');

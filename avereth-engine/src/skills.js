@@ -16,7 +16,7 @@ const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
 // N10-03 (ENT-445): PER scales a physical attack that lives by aim (until N9 never: Combat V3), within the same budget
 const DAMAGE_STATS = ['STR', 'VIT', 'AGI', 'INT', 'PER', 'WIL'];
 const CATEGORIES = ['Offensive', 'Offensive / Utility', 'Offensive / Defensive', 'Offensive / Multi-Hit', 'Defensive', 'Utility', 'Defensive / Utility'];
-const TOP_KEYS = new Set(['id', 'name', 'description', 'flavor', 'origin', 'rank', 'complexity', 'tags', 'aspects', 'category', 'activation', 'target', 'cost', 'range', 'attack', 'ammo', 'weapon_families', 'effects']);
+const TOP_KEYS = new Set(['id', 'name', 'description', 'flavor', 'origin', 'rank', 'complexity', 'tags', 'aspects', 'category', 'activation', 'target', 'cost', 'range', 'attack', 'ammo', 'weapon_families', 'offhand', 'base_skill', 'effects']);
 const ATTACK_KEYS = new Set(['base', 'scaling', 'damage_type', 'strikes', 'share', 'ignores_partial_cover']);
 // the effect kinds the combat engine executes (src/combat.js attackAction / skillAction), their fields and the F-rank
 // bounds of the content's own Skills (the strongest starter or legacy F Skill of each kind); a rider on an attack, or
@@ -133,10 +133,25 @@ export function skillDefErrors(def, content, state = null) {
     const costs = skillCostBand(content, def.rank, def.complexity, def.cost?.resource);
     if (!def.cost || typeof def.cost !== 'object' || Object.keys(def.cost).some((k) => !['resource', 'amount'].includes(k)) || !['sta', 'mp'].includes(def.cost.resource) || !Number.isInteger(def.cost.amount)) e.push('cost: {resource: sta|mp, amount: whole number}');
     else if (costs && !within(def.cost.amount, costs)) e.push(`cost ${def.cost.amount}: ${costs[0]}-${costs[1]} at Complexity ${def.complexity}`);
+    const base = content.skills.get(def.base_skill);
+    if (def.offhand !== undefined && !['shield','empty'].includes(def.offhand)) e.push('offhand: shield or empty');
+    if (def.base_skill !== undefined) {
+        if (!base || base.basic || base.item || base.weapon_attack) e.push('base_skill: expected a catalog technique');
+        else if (base.offhand !== def.offhand || JSON.stringify(base.weapon_families) !== JSON.stringify(def.weapon_families)
+            || base.ammo?.qty !== def.ammo?.qty || !!base.attack !== !!attack || base.attack?.damage_type !== attack?.damage_type)
+            e.push('base_skill: retain the technique’s weapon, offhand, ammunition and damage type');
+    }
     const effects = Array.isArray(def.effects) ? def.effects : null;
     if (!effects) e.push('effects: a list (may be empty for a plain attack)');
     const kinds = (effects || []).map((x) => x?.kind);
     for (const [i, x] of (effects || []).entries()) {
+        // A field technique may retain its exact authored effect. Composed defenses keep the 25% cap.
+        const inherited = base?.effects?.find(effect => effect.kind === x?.kind);
+        const exact = inherited && Object.keys(inherited).length === Object.keys(x).length &&
+            Object.entries(inherited).every(([key,v]) => x[key] === v);
+        if (exact && x.kind === 'post_attack_temp_mdef' && attack && def.complexity >= 2) continue;
+        if (exact && x.kind === 'incoming_damage_reduction' && !attack && def.rank === 'E' &&
+            JSON.stringify(base.effects) === JSON.stringify(effects)) continue;
         const spec = EFFECTS[x?.kind];
         if (!spec) { e.push(`effects[${i}]: kind ${x?.kind} is not supported`); continue; }
         for (const k of Object.keys(x)) if (k !== 'kind' && !(k in spec.fields)) e.push(`effects[${i}] ${x.kind}: unknown field ${k}`);
@@ -190,7 +205,7 @@ export function skillDefErrors(def, content, state = null) {
                 // content.6: LONG range, ignoring Partial Cover, extra band movement, area, multi-hit and a rider consume
                 // the same budget; at most one such feature per Complexity step, an area attack per target at three
                 // quarters, multi-hit split over its strikes
-                const features = [range?.band === 'LONG', !!attack.ignores_partial_cover, kinds.includes('extra_band'), kinds.includes('area'), strikes > 1, kinds.includes('post_attack_temp_def')].filter(Boolean).length;
+                const features = [range?.band === 'LONG', !!attack.ignores_partial_cover, kinds.includes('extra_band'), kinds.includes('area'), strikes > 1, kinds.includes('post_attack_temp_def'), kinds.includes('post_attack_temp_mdef')].filter(Boolean).length;
                 if (features > def.complexity) e.push(`${features} budget features (LONG, ignores cover, extra band, area, multi-hit, rider): at most ${def.complexity} at Complexity ${def.complexity}`);
                 const k = kinds.includes('area') ? 0.75 : 1 / strikes;
                 const coef = scaling.reduce((a, t) => a + (t.coef || 0), 0);
@@ -221,7 +236,7 @@ export function skillDefErrors(def, content, state = null) {
 const coefText = (c) => (Number.isInteger(c * 100) && !Number.isInteger(c * 10) ? c.toFixed(2) : String(c));
 
 /** The runtime Skill a valid definition is (the shape of the content's Skills; src/combat.js executes it). */
-function runtimeSkill(def) {
+function runtimeSkill(def, content) {
     const a = def.attack;
     const physical = a?.damage_type === 'physical';
     const skill = {
@@ -229,14 +244,16 @@ function runtimeSkill(def) {
         type_text: a ? `${physical ? 'Physical' : 'Magical'} / ${def.range.band === 'ENGAGED' ? 'Melee' : def.ammo ? 'Ranged / Projectile' : 'Ranged'}` : def.category,
         cost: { resource: def.cost.resource, amount: def.cost.amount }, ammo: def.ammo ? { item: 'standard_arrow', qty: def.ammo.qty, condition: 'bow' } : null,
         range: a ? { band: def.range.band, extra_band: !!def.range.extra_band, area: null } : null,
-        attack: a ? { base: a.base, scaling: a.scaling.map((t) => ({ stat: t.stat, coef: t.coef, text: coefText(t.coef) })), uses: physical ? 'ATK' : 'MATK', share: a.share ?? 1, damage_type: a.damage_type, ...(a.ignores_partial_cover ? { ignores_partial_cover: true } : {}) } : null,
+        attack: a ? { base: a.base, scaling: a.scaling.map((t) => ({ stat: t.stat, coef: t.coef, text: coefText(t.coef) })), uses: content.skills.get(def.base_skill)?.attack?.uses ?? (physical ? 'ATK' : 'MATK'), share: a.share ?? 1, damage_type: a.damage_type, ...(a.ignores_partial_cover ? { ignores_partial_cover: true } : {}) } : null,
         strikes: a?.strikes ?? 1, effects: def.effects.map((x) => ({ ...x })), effect_text: def.description,
         target: def.target, activation: def.activation, origin: { ...def.origin }, ...(def.flavor ? { flavor: def.flavor } : {}),
+        ...(def.offhand ? {offhand:def.offhand} : {}),
+        ...(def.base_skill ? {base_skill:def.base_skill} : {}),
         ...(def.weapon_families ? { weapon_families: [...def.weapon_families] } : {}),
     };
     const lines = [`${skill.name} [${skill.category}] (dynamic, ${def.origin.kind})`, `Rank: ${skill.rank}`, `Complexity: ${skill.complexity}`, `Tags: ${skill.tags.join(', ')}`, ...(skill.aspects.length ? [`Aspects: ${skill.aspects.join(', ')}`] : [])];
     if (a) lines.push(`Base Power: ${a.base}`, `Scaling: ${skill.attack.scaling.map((t) => `${t.stat} × ${t.text}`).join(' + ')}`, `Uses: ${skill.attack.share === 1 ? '' : `${skill.attack.share * 100}% of `}${skill.attack.uses}`, `Range: ${def.range.band}${def.range.extra_band ? ' after movement' : ''}`);
-    lines.push(`Cost: ${skill.cost.amount} ${skill.cost.resource.toUpperCase()}`, ...(def.ammo ? [`Ammo: ${def.ammo.qty} arrow${def.ammo.qty > 1 ? 's' : ''} from a bow`] : []), ...(def.weapon_families ? [`Weapon: ${familyWords(def.weapon_families)}`] : []), `Effect: ${def.description}`);
+    lines.push(`Cost: ${skill.cost.amount} ${skill.cost.resource.toUpperCase()}`, ...(def.ammo ? [`Ammo: ${def.ammo.qty} arrow${def.ammo.qty > 1 ? 's' : ''} from a bow`] : []), ...(def.weapon_families ? [`Weapon: ${familyWords(def.weapon_families)}`] : []), ...(def.offhand ? [`Offhand: ${def.offhand}`] : []), `Effect: ${def.description}`);
     if (def.flavor) lines.push(`Description (appearance only, no mechanical effect): ${def.flavor}`);
     skill.source_text = lines.join('\n');
     return skill;
@@ -249,7 +266,7 @@ function runtimeSkill(def) {
 export function defineSkill(state, content, def) {
     const errors = skillDefErrors(def, content, state);
     if (errors.length) return { events: [], errors };
-    const skill = runtimeSkill(def);
+    const skill = runtimeSkill(def, content);
     return { events: [{ t: 'skill.defined', d: { skill } }], errors: [], skill };
 }
 

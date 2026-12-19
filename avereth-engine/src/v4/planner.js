@@ -26,7 +26,7 @@ import { activeHostiles } from '../combat.js';
 import { interceptors, attackTargetHere, sceneHandle, inPlay, tacticalHere, areaCaught, sceneStep, burstAim, sideOf, uniqueAreaAim } from './scene_handles.js';
 import { routePlaces } from './catalog.js';
 import { itemEffectOf, rulesetOf, skillOf } from '../content.js';
-import { actionsOf, weaponAttackOf, weaponAttackNamed } from '../derived.js';
+import { skillRequirements, actionsOf, weaponAttackOf, weaponAttackNamed } from '../derived.js';
 import { restoreOf } from './items.js';
 import { placeName } from './domain.js';
 
@@ -384,6 +384,7 @@ function skillText(skill) {
     if (skill.range?.band && skill.attack) bits.push(`reaches ${skill.range.band}`);
     if (!skill.attack) bits.push(...(skill.effects || []).map((e) => e.kind.replace(/_/g, ' ')));
     if (skill.cost?.amount) bits.push(`${skill.cost.amount} ${skill.cost.resource.toUpperCase()}`);
+    if (skillRequirements(skill)) bits.push("Requires " + skillRequirements(skill));
     if (skill.ammo) bits.push(`${skill.ammo.qty} arrow${skill.ammo.qty > 1 ? 's' : ''}`);
     return bits.join(' · ');
 }

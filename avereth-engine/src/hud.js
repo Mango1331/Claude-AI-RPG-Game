@@ -14,7 +14,7 @@ import { className } from './v4/class_growth.js';
 // message text. It shows only what the player may know: no NPC attitudes, agendas, secrets or hidden numbers.
 import { promotionPp } from './skills.js';
 import { effectsNow } from './proficiency_display.js';
-import { deriveCharacter, rawPowerText, weaponAttackOf } from './derived.js';
+import { weaponNeed, deriveCharacter, rawPowerText, weaponAttackOf } from './derived.js';
 import { rulesetOf, skillOf } from './content.js';
 import { effectiveStats, passiveTotals, skillCostAmount, statsText, passivesOf, passiveSlots, QUALITY_TEXT } from './passives.js';
 import { passiveOffers } from './v4/passive_growth.js';
@@ -357,12 +357,13 @@ function combatHud(state, content) {
     const known = Object.entries(pc.fixed.actions || {}).map(([sid, v]) => [skillOf(content, sid, state), v]).filter(([s]) => s);
     const skillRow = (kind) => known.filter(([s]) => skillKind(s) === kind).map(([s, v]) => {
         const cost = skillCostOf(s, v, content, pc.fixed.passive?.cost, true);
+        const need = weaponNeed(s, pc.fixed.weapon_family, pc.fixed.offhand);
         const short = cost && Number(pc.current[cost.resource] ?? 0) < cost.amount ? cost.resource.toUpperCase()
             : s.ammo && pc.fixed.weapon_family === 'bow' && (pc.current.ammo?.[s.ammo.item] || 0) < s.ammo.qty ? 'arrows' : null;
         const bits = [cost ? `${cost.amount} ${cost.resource.toUpperCase()}` : null, s.ammo && pc.fixed.weapon_family === 'bow' ? `${s.ammo.qty} arrow` : null, kind === 'attack' ? null : effectShort(s)].filter(Boolean).join(', ');
         const reach = kind === 'attack' ? ` <span class="avereth-skill-range">${range(s.range?.band)}${(s.effects || []).some((e) => e.kind === 'area') ? ' AoE' : ''}</span>` : '';
         const reachMark = kind === 'attack' && bandRank(s.range?.band) >= 0 ? ` data-avereth-skill-reach="${bandRank(s.range.band)}"` : '';
-        return `<span class="avereth-skill${short ? ' avereth-skill-unusable' : ''}"><button type="button" data-avereth-select-skill="${esc(s.id)}"${reachMark}>${esc(s.name)}</button>${reach}${bits ? ` <span class="avereth-skill-cost">(${esc(bits)})</span>` : ''}${short ? ` <span class="avereth-skill-short">not enough ${esc(short)}</span>` : ''}</span>`;
+        return `<span class="avereth-skill${need || short ? ' avereth-skill-unusable' : ''}"><button type="button" data-avereth-select-skill="${esc(s.id)}"${reachMark}>${esc(s.name)}</button>${reach}${bits ? ` <span class="avereth-skill-cost">(${esc(bits)})</span>` : ''}${need || short ? ` <span class="avereth-skill-short">${need ? "needs " + esc(need) : "not enough " + esc(short)}</span>` : ''}</span>`;
     }).join(' · ');
     const attacks = skillRow('attack');
     const defenses = skillRow('defense');

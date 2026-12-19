@@ -48,20 +48,22 @@ export function armorLine(piece,sheet,content) {
  * families only decide whether a weapon's own attack is offered beside it, derived.js weaponAttackOf); a class never
  * forbids a weapon. Arrows are counted where they are spent (combat.js). Returns null or what it needs.
  */
-export function weaponNeed(skill, family) {
+export function weaponNeed(skill, family, offhand = null) {
     const f = family || 'unarmed';
     if (!skill || skill.weapon_attack) return null;
     // U38-08 (.321): a technique's own weapon families (content weapon_families on a Skill that is no Basic Attack: Fan
     // of Blades is thrown and swept blades); a Basic Attack's list only says which weapons it covers (weaponAttackOf)
     const own = !skill.basic && Array.isArray(skill.weapon_families) && skill.weapon_families.length ? skill.weapon_families : null;
     if (own && !own.includes(f)) return `${familyWords(own)} in hand`;
+    if (skill.offhand === 'shield' && offhand !== 'shield') return 'a shield in the offhand';
+    if (skill.offhand === 'empty' && offhand) return 'a free offhand';
     if (skill.ammo && f !== 'bow') return 'a bow in hand';
     // U38-08: by its mechanics, not its words: an ATK attack at ENGAGED without arrows is a melee blow (Quick Slash,
     // Charge, Cleave carry no "Melee" text and were loosed with a bow's ATK until .320)
     if (f === 'bow' && !own && skill.attack?.uses === 'ATK' && !skill.ammo && skill.range?.band === 'ENGAGED') return 'a melee weapon in hand (not a bow)';
     return null;
 }
-const FAMILY_WORDS = { precision: 'a dagger', melee: 'a sword', heavy_melee: 'an axe or a mace', focus: 'a staff', bow: 'a bow', crossbow: 'a crossbow', unarmed: 'bare hands' };
+const FAMILY_WORDS = { precision: 'a dagger', melee: 'a sword', heavy_melee: 'an axe or a mace', focus: 'an arcane focus (staff or runebook)', bow: 'a bow', crossbow: 'a crossbow', unarmed: 'bare hands' };
 /** U38 CS-01 (.321): the weapon families a Skill may name in weapon_families (content and dynamic definitions). */
 export const WEAPON_FAMILIES = Object.freeze(Object.keys(FAMILY_WORDS));
 /** "a dagger or a sword": the weapons of a list of families, in its order. */
@@ -69,7 +71,26 @@ export function familyWords(families) {
     const words = [...new Set(families.map((f) => FAMILY_WORDS[f] || f))];
     return words.length > 1 ? `${words.slice(0, -1).join(', ')} or ${words.at(-1)}` : words[0];
 }
-export const weaponAllows = (skill, family) => !weaponNeed(skill, family);
+export const weaponAllows = (skill, family, offhand) => !weaponNeed(skill, family, offhand);
+
+// Starter items have a family. Instanced gear has a locked profile base, even on a renamed shield.
+export function offhandKind(item) {
+    const p = item?.profile || item;
+    return p ? p.family || p.base || 'occupied' : null;
+}
+export function handsOf(sheet, content) {
+    return { weapon_family: weaponOf(sheet, content)?.family || null,
+        offhand: offhandKind(itemOf(sheet?.equipment?.offhand, content)) };
+}
+export function sheetNeed(skill, sheet, content) {
+    const hands = handsOf(sheet, content);
+    return weaponNeed(skill, hands.weapon_family, hands.offhand);
+}
+export function skillRequirements(skill) {
+    if (!skill || skill.basic || skill.weapon_attack) return '';
+    const hands = skill.weapon_families?.length ? familyWords(skill.weapon_families) : skill.ammo ? 'a bow' : '';
+    return [hands, {empty:'a free offhand',shield:'a shield in the offhand'}[skill.offhand]].filter(Boolean).join(' and ');
+}
 
 /** The weapon a sheet holds (its weapon slot), or null. */
 export function weaponOf(sheet, content) {

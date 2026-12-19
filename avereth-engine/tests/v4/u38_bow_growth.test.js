@@ -13,7 +13,7 @@ import { scaleCreature } from '../../src/npcgen.js';
 import { playerTurn } from '../../src/engine.js';
 import { weaponNeed, actionsOf } from '../../src/derived.js';
 import { availableActions } from '../../src/action_input.js';
-import { skillDrafts, offerSkills, acceptSkill } from '../../src/v4/skill_growth.js';
+import { skillEvidence, skillDrafts, offerSkills, acceptSkill } from '../../src/v4/skill_growth.js';
 import { composeSkill, techniqueOf, developSkill } from '../../src/skill_composer.js';
 import { skillOf } from '../../src/content.js';
 import { defineSkill, skillDefErrors } from '../../src/skills.js';
@@ -54,8 +54,9 @@ test('U38-08: a technique keeps to its weapon by data and mechanics, never by th
     assert.equal(weaponNeed(K('rogue.fan_of_blades'), 'precision'), null);
     assert.equal(weaponNeed(K('rogue.fan_of_blades'), 'melee'), null);
     // melee blows whose type text never said "Melee" (Quick Slash, Charge, Cleave): a bow is no melee weapon
-    for (const id of ['warrior.quick_slash', 'warrior.charge', 'warrior.cleave', 'rogue.razor_cut', 'rogue.twin_fang'])
+    for (const id of ['warrior.quick_slash', 'warrior.charge', 'warrior.cleave', 'rogue.razor_cut'])
         assert.equal(weaponNeed(K(id), 'bow'), 'a melee weapon in hand (not a bow)', id);
+    assert.equal(weaponNeed(K('rogue.twin_fang'), 'bow'), 'a dagger in hand');
     // shots need a bow; magic, steps and buffs stay free; a class never forbids a weapon
     assert.equal(weaponNeed(K('ranger.aimed_shot'), 'precision'), 'a bow in hand');
     for (const id of ['rogue.evasive_step', 'ranger.focus_aim', 'mage.arcane_bolt', 'mage.thunderstone', 'warrior.guard'])
@@ -195,4 +196,32 @@ test('U38 CS-01: a bound technique stays bound when it develops (rank, evolution
     // an unbound technique stays unbound (Evasive Step: no field at all)
     const free = developSkill(s, c, K('rogue.evasive_step'), 'rank');
     if (free.def) assert.equal('weapon_families' in free.def, false);
+});
+
+test('Every real starting technique and retained bow lesson reaches an accepted P5 → E evolution', () => {
+    const ids = new Set([...Object.values(c.start.rulesets[2].starter_styles).filter(Array.isArray).flatMap(rows=>rows.flatMap(r=>r.pool)),
+        'ranger.aimed_shot','ranger.quick_shot','ranger.focus_aim']);
+    const missing = [];
+    for (const id of ids) {
+        const s = rogue('Evasive Step + Fan of Blades'), sh = s.entities.pc.sheet;
+        sh.level = 15;
+        sh.skills[id] = {prof:5,pp:0};
+        const book = events => events.forEach(e=>applyEvent(s,e));
+        for (const fight of ['one','two']) book([{t:'growth.noted',d:{fight,marks:{[id]:{prof:5,patterns:[]}}}}]);
+        book(skillEvidence(s,c));
+        book(offerSkills(s,c,skillDrafts(s,c)).events);
+        const offer = s.decisions.find(d=>d.replaces===id && d.skill.rank==='E');
+        if (!offer) { missing.push(id); continue; }
+        book(acceptSkill(s,c,offer.id).events);
+        const next = skillOf(c,offer.skill.id,s), base = K(id);
+        assert.ok(sh.skills[next.id] && !sh.skills[id], id);
+        assert.equal(next.base_skill,id);
+        assert.deepEqual(next.weapon_families,base.weapon_families);
+        assert.equal(next.offhand,base.offhand);
+        assert.equal(next.ammo?.qty,base.ammo?.qty);
+        assert.equal(next.attack?.uses,base.attack?.uses);
+        for (const e of base.effects) if (e.pct || e.flat)
+            assert.deepEqual(next.effects.find(x=>x.kind===e.kind),e);
+    }
+    assert.deepEqual(missing,[]);
 });

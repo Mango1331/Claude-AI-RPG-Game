@@ -1,6 +1,6 @@
 import {compareEffects} from '../../gear_view.js';
 import {gearLimits,limitResources} from '../../gear.js';
-import { armorLine, deriveCharacter, rawPower, weaponOf, weaponAllows } from '../../derived.js';
+import { armorLine, deriveCharacter, rawPower, sheetNeed } from '../../derived.js';
 import { effectiveStats } from '../../passives.js';
 import { skillOf } from '../../content.js';
 import { wornPiece, rankRefusal } from '../../v4/items.js';
@@ -17,7 +17,7 @@ export function fitting(state, content, line) {
     const next = {...sheet, equipment:{...sheet.equipment, [p.slot]:item}};
     const compare = sh => ({
         stats:deriveCharacter(sh, content), attributes:effectiveStats(sh, content),
-        family:weaponOf(sh, content)?.family,
+        sheet:sh,
     });
     const was = compare(sheet), now = compare(next);
     const stats = ['atk','matk','def','mdef','maxHp','maxSta','maxMp','init']
@@ -27,7 +27,7 @@ export function fitting(state, content, line) {
         const skill = skillOf(content, id, state);
         if (!skill?.attack) continue;
         // MV-09: the fight's own weapon rule (derived.js weaponNeed)
-        const power = v => weaponAllows(skill, v.family) ? rawPower(skill, v.attributes, v.stats) : null;
+        const power = v => !sheetNeed(skill, v.sheet, content) ? rawPower(skill, v.attributes, v.stats) : null;
         const a = power(was), b = power(now);
         if (a !== b) skills.push([skill.name, a, b]);
     }

@@ -192,6 +192,9 @@ const clamp = (v, [lo, hi]) => Math.max(lo, Math.min(hi, v));
 function defOf(skill) {
     const a = skill.attack;
     return {
+        // The root stays the base of a combination, also through later ranks and evolution.
+        ...(skill.base_skill || (!skill.dynamic && !skill.basic && !skill.weapon_attack) ? {base_skill:skill.base_skill || skill.id} : {}),
+        ...(skill.offhand ? {offhand:skill.offhand} : {}),
         rank: skill.rank || 'F', complexity: skill.complexity || 1, tags: [...skill.tags], ...((skill.aspects || []).length ? { aspects: [...skill.aspects] } : {}), category: skill.category,
         activation: 'action', target: a ? 'enemy' : 'self', cost: { resource: skill.cost?.resource || 'sta', amount: skill.cost?.amount || 0 },
         ...(a ? {
@@ -295,7 +298,7 @@ export function developSkill(state, content, base, step, { origin, name = null, 
     def.description = clean(`${base.weapon_attack ? `His plain ${base.name}` : base.basic ? 'His plain attack' : base.name}, one step further: ${S.text}${text ? `; ${text}` : ''}.`, 300);
     def.origin = { kind: origin?.kind || 'evolution', ...(origin?.note ? { note: clean(origin.note, 200) } : {}) };
     // key order as the composer's (id, name, … effects): nothing reads it, a record stays readable
-    const ordered = { id: def.id, name: def.name, description: def.description, origin: def.origin, rank: def.rank, complexity: def.complexity, tags: def.tags, ...(def.aspects ? { aspects: def.aspects } : {}), category: def.category, activation: def.activation, target: def.target, cost: def.cost, ...(def.range ? { range: def.range } : {}), ...(def.attack ? { attack: def.attack } : {}), ...(def.ammo ? { ammo: def.ammo } : {}), ...(def.weapon_families ? { weapon_families: def.weapon_families } : {}), effects: def.effects };
+    const ordered = { id: def.id, name: def.name, description: def.description, origin: def.origin, rank: def.rank, complexity: def.complexity, tags: def.tags, ...(def.aspects ? { aspects: def.aspects } : {}), category: def.category, activation: def.activation, target: def.target, cost: def.cost, ...(def.range ? { range: def.range } : {}), ...(def.attack ? { attack: def.attack } : {}), ...(def.ammo ? { ammo: def.ammo } : {}), ...(def.weapon_families ? { weapon_families: def.weapon_families } : {}), ...(def.offhand ? {offhand:def.offhand} : {}), ...(def.base_skill ? {base_skill:def.base_skill} : {}), effects: def.effects };
     return { def: ordered, errors: [] };
 }
 

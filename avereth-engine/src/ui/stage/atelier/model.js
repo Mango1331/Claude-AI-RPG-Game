@@ -4,7 +4,7 @@ import {pointPreview} from '../../../commands.js';
 import {statusModel} from '../../model/status.js';
 import {inventoryModel} from '../../model/panes.js';
 import {growthModel} from '../../model/growth.js';
-import {armorLine,itemOf,deriveCharacter,weaponAttackOf,weaponNeed,weaponOf} from '../../../derived.js';
+import {armorLine,itemOf,deriveCharacter,weaponAttackOf,sheetNeed} from '../../../derived.js';
 import {effectsNow} from '../../../proficiency_display.js';
 import {rulesetOf,skillOf} from '../../../content.js';
 import {promotionPp} from '../../../skills.js';
@@ -45,7 +45,7 @@ export function atelierModel(api) {
             prof:t.prof,pp:t.pp,need:promotionPp(c,skill,s),paid:skillCostAmount(c,skill,t.prof,cost,true),
             history,motion:motionOf(skill),effectsNow:effectsNow(c,skill,effective,t.prof,ruleset),
             // MV-09: learned, but not usable with the weapon in hand now (the fight's own rule)
-            needs:weaponNeed(skill,weaponOf(sh,c)?.family)}];
+            needs:sheetNeed(skill,sh,c)}];
     });
     const passives=Object.values(sh.passives||{}).map(describe);
     const worn=bag.worn.map(w=>{

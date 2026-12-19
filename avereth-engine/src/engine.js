@@ -22,7 +22,7 @@ import { checkProgress, restoration, defineSkill } from './skills.js';
 import { signatureSkill } from './skill_composer.js';
 import { skillCostAmount, passiveTotals, effectiveStats } from './passives.js';
 import { rankRefusal, itemProfile, starterPiece, wornPiece } from './v4/items.js';
-import { deriveCharacter, actionsOf, rankOf, fullMana } from './derived.js';
+import { deriveCharacter, actionsOf, rankOf, fullMana, sheetNeed } from './derived.js';
 import { selectClass, selectSkills } from './creation.js';
 import { testXpFactor } from './progression.js';
 import { scaleCreature, chooseCreatureLevel, humanSheet } from './npcgen.js';
@@ -289,6 +289,8 @@ function selfRestore(s, content, act, emit) {
     const known = sheet.skills[skill.id];
     const nothing = (why) => ({ kind: 'note', text: `${why}. Nothing was spent or restored.`, notice: `${why} (nothing spent, nothing restored)` });
     if (!known) return nothing(`Alaric does not know ${skill.name}`);
+    const need = sheetNeed(skill, sheet, content);
+    if (need) return { kind:'note', text:`${skill.name} needs ${need}. Nothing was spent.`, notice:`${skill.name} needs ${need}` };
     const amount = skillCostAmount(content, skill, known.prof, passiveTotals(sheet, content).cost, true);
     const res = skill.cost?.resource;
     if (amount && Number(sheet[res] || 0) < amount) return nothing(`Alaric lacks ${res.toUpperCase()} for ${skill.name} (${sheet[res] || 0} < ${amount})`);
@@ -317,6 +319,8 @@ function worldUse(s, content, act, dice, emit) {
     const skill = skillOf(content, act.skill, s);
     const known = actionsOf(sheet, content, rulesetOf(s), s)[skill?.id]; // Patch 9A: a weapon attack too
     if (!skill || !known) return { kind: 'note', text: `Alaric does not know ${skill?.name || act.skill}. Nothing was spent or rolled.`, notice: `Alaric does not know ${skill?.name || act.skill} (nothing spent, nothing rolled)` };
+    const need = sheetNeed(skill, sheet, content);
+    if (need) return { kind:'note', text:`${skill.name} needs ${need}. Nothing was spent.`, notice:`${skill.name} needs ${need}` };
     const amount = skillCostAmount(content, skill, known.prof, passiveTotals(sheet, content).cost, true); // Patch 9B-2: his Passives too
     const res = skill.cost?.resource;
     if (amount && Number(sheet[res] || 0) < amount) return { kind: 'note', text: `Alaric lacks ${res.toUpperCase()} for ${skill.name} (${sheet[res] || 0} < ${amount}). Nothing was spent or rolled.`, notice: `${skill.name}: not enough ${res.toUpperCase()} (${sheet[res] || 0} < ${amount}; nothing spent, nothing rolled)` };

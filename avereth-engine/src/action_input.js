@@ -8,7 +8,7 @@ import { lineBand, projectedStep,projectMove,visibleToPc } from './party_line.js
 import {negotiators,checkTerms,counterConsentError,identifiesRecipient,literalQuote,offeredTerms} from './v4/surrender.js';
 // Host-owned typed choices. These are inputs to the existing Engine, never events or model authority.
 import { hash32, clone, BANDS } from './util.js';
-import { sprintCost, actionsOf, deriveCharacter, weaponNeed, weaponOf, sheetSprintCost } from './derived.js';
+import { sprintCost, actionsOf, deriveCharacter, sheetNeed, sheetSprintCost } from './derived.js';
 import { rulesetOf, skillOf, itemEffectOf } from './content.js';
 import { reachOnly, attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, joinHelper, addCombatant, alive, sprintAction, moveAction, chaseOdds, refillQuiver } from './combat.js';
 import { knownHandle, knownRole, visibleHere } from './ui/model/visibility.js';
@@ -695,7 +695,7 @@ export function availableActions(state,content,draw=null) {
     for(const id of Object.keys(actionsOf(sheet,content,rulesetOf(state),state))) {
         const skill=skillOf(content,id,state);
         // MV-09: a technique bound to another weapon is learned, but not offered until that weapon is in hand
-        if(weaponNeed(skill,weaponOf(sheet,content)?.family))continue;
+        if(sheetNeed(skill,sheet,content))continue;
         if(skill.attack || state.encounter || tactical && combatSlot({kind:'skill',skill:id},content,state)==='minor')actions.push({key:`skill:${id}`,label:skill.name,kind:skill.attack?'attack':'skill',skill:id,needsTarget:!!skill.attack,area:skill.effects?.some(e=>e.kind==='area' && e.shape==='target_band'),
             // User29 P02: any area attack (Cleave's foes ENGAGED with him too): his step closer with it has its own aim
             ...(skill.effects?.some(e=>e.kind==='area')?{anyArea:true}:{})});

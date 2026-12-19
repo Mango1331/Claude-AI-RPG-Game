@@ -1,6 +1,6 @@
 // Pure projections for equipment, offers, rewards and the complete outfit draft.
 // A conditional line describes a labelled example. It never mutates or starts a fight.
-import { deriveCharacter } from './derived.js';
+import { deriveCharacter, sheetNeed } from './derived.js';
 import { skillOf } from './content.js';
 import { gearFeature, gearLimits, limitResources } from './gear.js';
 import { STRIKE_LIMITS, passiveTotals, passiveSnapshot, combatPassive, passiveRules, skillCostAmount, costReductionPct } from './passives.js';
@@ -77,6 +77,11 @@ export function compareEffects(state,content,before,next) {
             (gain < (x.value ?? x.pct) ? ` · capped at ${format(cap)}${unit}` : ''));
     }
     const a=passiveTotals(before,content), b=passiveTotals(next,content);
+    for (const id of Object.keys(next.skills || {})) {
+        const skill = skillOf(content, id, state);
+        const was = sheetNeed(skill, before, content), now = sheetNeed(skill, next, content);
+        if (was !== now) result.push(`${skill.name} · ${now ? 'needs ' + now : 'available'}`);
+    }
     if (!costSkills.size && !result.length) return result;
     for (const [id,t] of Object.entries(next.skills||{})) {
         const skill=skillOf(content,id,state);

@@ -238,12 +238,14 @@
     "sitzung": {
       "schutz": "Eigenständige Spielsitzung ohne SillyTavern (src/session): Zugschleife über die echte Runtime, Belege ohne Modellaufruf, gestreamte Erzählung, Weltlesesperre und Vorausschreiben, Speichern/Laden mit exakter Rekonstruktion, Swipe, Rückspulen, Stopp und Wiederaufnahme, Offline-Grenze, Erzählerprompt (cache-first), Gateway-Fehlercodes, Transkript-Austausch mit SillyTavern.",
       "dateien": [
+        "tests/session/client_e2e.test.js",
         "tests/session/gateway_prompt.test.js",
         "tests/session/local_travel.test.js",
         "tests/session/offline_loop.test.js",
         "tests/session/serve.test.js",
         "tests/session/session.test.js",
-        "tests/session/session_integrity.test.js"
+        "tests/session/session_integrity.test.js",
+        "tests/session/st_guard.test.js"
       ]
     }
   },

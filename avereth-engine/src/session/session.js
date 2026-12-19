@@ -336,7 +336,8 @@ export function createSession({ content: pack, gateway, narrator, settings = {},
         if (e !== epoch) return { action: 'cancelled' };
         t.resolved = Math.round(now() - t.t0);
         const done = async (action, extra = {}) => {
-            setStatus('idle');
+            // a told reply's world reading is already running: the turn is settled for the player, the world not yet
+            setStatus(worldJobs.currentJob() ? 'reading' : 'idle');
             telemetry.push(Object.assign(t, { action, total: Math.round(now() - t.t0), ...extra }));
             emit('turn', t);
             await persist(action);
@@ -455,9 +456,9 @@ export function createSession({ content: pack, gateway, narrator, settings = {},
         byReply.set(id, t);
         const extra = { reply: id, first_text_ms: first, narration_ms: Math.round(now() - t0), prompt_chars: req.diagnostics.total_chars,
             prefix_reused: prefix ? Math.round(prefix.share * 1000) / 1000 : null, usage: answer.usage || null };
-        const result = await done('narrated', extra);
+        // the world reading starts before the turn is reported done: no moment shows 'idle' over an unread reply
         if (p.extract && e === epoch) startWorld(id);
-        return result;
+        return done('narrated', extra);
     }
 
     /** “Narrate again”: a new narration of the latest told turn as another swipe; the engine results stay. */

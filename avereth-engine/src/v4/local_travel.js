@@ -53,12 +53,17 @@ export function localTravel({ before, r, outcome, settings, content, plain }) {
     const res = outcome?.resolutions || [];
     const go = outcome?.auth?.go;
     if (res.length !== 1 || res[0].type !== 'go' || res[0].status !== 'authorized' || !go?.to || go.enter) return false;
-    if ((outcome.auth.gos || []).length !== 1 || outcome.auth.pulse?.open || outcome.auth.take?.length || outcome.auth.rest || outcome.auth.gather) return false;
-    if (outcome.conditionals?.length) return false;
-    if (!localDestination(before, go.to, mode)) return false;
+    // from here on it is a plain walk: why it is told after all is kept on the record (diagnosis; the standalone host only)
+    const told = (why) => { r.travel_told = why; return false; };
+    if ((outcome.auth.gos || []).length !== 1) return told('several ways');
+    if (outcome.auth.pulse?.open) return told('pulse');
+    if (outcome.auth.take?.length || outcome.auth.rest || outcome.auth.gather || outcome.conditionals?.length) return told('more than a walk');
+    if (!localDestination(before, go.to, mode)) return told(before.places?.[go.to] ? 'first visit' : 'unknown place');
     const s1 = after(before, r.events);
     const end = localTurnEnd(s1, content);
-    if (end.opened || end.corrections.length || end.rejected.length || end.state.scene?.at !== go.to) return false;
+    if (end.opened) return told('a fight opens');
+    if (end.corrections.length || end.rejected.length) return told('turn end corrections');
+    if (end.state.scene?.at !== go.to) return told('not arrived');
     // the arrival board, read as the reply's world reading reads it (runtime.js applyExtraction, readGuildOnArrival)
     const result = { state: end.state, events: [...end.events, { t: '__end' }] };
     if (settings.combatStage !== false) readArrivalBoard(s1, result, content);

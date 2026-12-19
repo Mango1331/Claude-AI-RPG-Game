@@ -16,6 +16,7 @@ import { hostComposer } from './composer_host.js';
 import { createJournal } from './journal.js';
 import { paletteEntries, installPalette } from './palette.js';
 import { installDraftActions } from '../src/ui_actions.js';
+import { createNowBar } from './now_bar.js';
 
 const $ = (id) => document.getElementById(id);
 const PREFS_KEY = 'avereth.client.v1';
@@ -113,11 +114,13 @@ function hint(text) {
 
 function createGame() {
     const gateway = gatewayFor(boot.status);
-    const session = createSession({ content: boot.content, gateway, narrator: boot.narrator, store: boot.store, persona: prefs.persona || 'Player', stageActive: () => false });
+    // stageActive: the client shows every local fight round itself (the round card, round_card.js), so routine GUI rounds
+    // stay local (Kampfregie, combat_director.js): no narrator, no extractor
+    const session = createSession({ content: boot.content, gateway, narrator: boot.narrator, store: boot.store, persona: prefs.persona || 'Player', stageActive: () => true });
     $('avc-side').innerHTML = '';
     $('chat').innerHTML = '';
     const host = hostComposer({
-        session, content: boot.content, mount: $('avc-side'), offline: () => !!gateway.offline,
+        session, content: session.content, mount: $('avc-side'), offline: () => !!gateway.offline,
         submit: (text, actionInput) => play(text, actionInput ? { actionInput } : {}),
         // offline, free text alone cannot be understood: say so at the input and send nothing (no story row)
         refuse: (text, actionInput) => (gateway.offline && session.needsPlanner(text, actionInput)
@@ -130,7 +133,7 @@ function createGame() {
     const atmo = document.getElementById('avereth-atmosphere');
     if (atmo) $('avc-hud').append(atmo);
     const journal = createJournal({
-        root: $('chat'), session, content: boot.content, projection: host.projection, prefs: () => prefs,
+        root: $('chat'), session, content: session.content, projection: host.projection, prefs: () => prefs,
         act: (a, d) => {
             if (a === 'rewind') return rewindTo(d.index);
             if (a === 'swipe') return session.selectSwipe(d.index, d.k);
@@ -138,7 +141,13 @@ function createGame() {
             if (a === 'reread') return session.rereadWorld();
         },
     });
-    game = { session, gateway, host, journal };
+    const now = createNowBar({
+        root: $('avc-now'), session, state: () => host.state(), offline: () => !!gateway.offline,
+        play: (text, opts) => play(text, opts),
+        open: (pane) => { host.composer.hub?.select?.(pane); document.getElementById(`avereth-tab-${pane}`)?.focus(); },
+        more: () => openPalette(),
+    });
+    game = { session, gateway, host, journal, now };
     boot.store.onState?.(() => phase());
     wireSession();
     return game;
@@ -167,14 +176,14 @@ function wireSession() {
     session.on('status', () => { phase(); journal.sync(); });
     session.on('message', (d) => { if (d.kind !== 'narration') journal.streamEnd(); journal.sync(); follow(); });
     session.on('stream', (d) => { journal.stream(d.index, d.text); follow(); });
-    session.on('change', () => { journal.sync(); });
+    session.on('change', () => { journal.sync(); game.now.render(); });
     // the side column is a permanent panel here (not a popover over the chat as in SillyTavern): the tab the composer
     // closes when a narrated turn starts opens again once the turn is told; the first one is Routes
     let lastTab = 'travel';
     const hub = () => host.composer.hub;
     const reopen = () => { const h = hub(); if (!h) return; const a = h.active(); if (a) { lastTab = a; return; } h.select(lastTab); if (!h.active() && lastTab !== 'travel') h.select('travel'); };
     document.getElementById('avereth-tabs')?.addEventListener('click', () => setTimeout(() => { const a = hub()?.active(); if (a) lastTab = a; }, 0));
-    session.on('turn', () => { phase(); journal.streamEnd(); journal.sync(); host.composer.refresh(); reopen(); });
+    session.on('turn', () => { phase(); journal.streamEnd(); journal.sync(); host.composer.refresh(); reopen(); game.now.render(); });
     session.on('error', (d) => toast(d.message, 8000));
     session.on('notice', () => { journal.notices(); follow(); });
 }
@@ -195,6 +204,7 @@ async function enterGame() {
     game.journal.sync();
     game.host.composer.refresh();
     if (!game.host.composer.hub?.active?.()) game.host.composer.hub?.select?.('travel');
+    game.now.render();
     phase();
     const story = document.querySelector('.avc-story');
     story.scrollTop = story.scrollHeight;
@@ -336,7 +346,7 @@ function openPalette(q = '') {
             dialog: $('avc-palette'), input: $('avc-palette-q'), list: $('avc-palette-list'),
             entries: () => {
                 const tabs = [...document.querySelectorAll('#avereth-tabs .av-tab')].map((b) => ({ key: b.dataset.avTab, label: b.textContent.trim(), disabled: b.disabled, why: b.title || '' }));
-                return paletteEntries({ state: game.host.state(), content: boot.content, chat: game.session.chat, hubTabs: tabs, session: game.session });
+                return paletteEntries({ state: game.host.state(), content: game.session.content, chat: game.session.chat, hubTabs: tabs, session: game.session, offline: !!game.gateway.offline });
             },
             run: (e, { own }) => {
                 if (e.open) { game.host.composer.hub?.select?.(e.open); document.getElementById(`avereth-tab-${e.open}`)?.focus(); return; }

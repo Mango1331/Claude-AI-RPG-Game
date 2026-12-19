@@ -107,7 +107,8 @@ test('the guards: a PULSE window, a second step, a fight, a party or own words l
         const o = base(); change(o);
         const r = { events: [], command: null };
         assert.equal(localTravel({ before, r, outcome: o, settings: { travelNarration: 'visited' }, content: t.content, plain: true }), false, name);
-        assert.deepEqual(r, { events: [], command: null }, `${name}: record untouched`);
+        assert.deepEqual({ events: r.events, command: r.command }, { events: [], command: null }, `${name}: nothing booked`);
+        if (['pulse', 'second', 'take'].includes(name)) assert.ok(r.travel_told, `${name}: the record says why it is told`);
     }
     const states = {
         fight: { ...before, encounter: { id: 'enc.x' } },

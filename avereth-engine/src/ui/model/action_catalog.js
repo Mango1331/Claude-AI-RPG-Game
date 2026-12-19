@@ -94,7 +94,7 @@ export function catalog(s, content, { offline = false } = {}) {
         if (o.kind !== 'go' && o.kind !== 'continue') continue;
         const quest = (o.tags || []).some((t) => t === 'Quest' || t === 'Turn-in' || t === 'Target');
         const sel = { kind: 'go', move: o.kind, to: o.to, ...(o.gate ? { gate: o.gate } : {}), ...(o.enter ? { enter: o.enter } : {}) };
-        out.push({ id: `go:${o.key}`, group: quest ? 'quest' : 'travel', label: `${o.kind === 'continue' ? 'Continue to' : 'Go to'} ${o.label}`,
+        out.push({ id: `go:${o.key}`, group: quest ? 'quest' : 'travel', label: /^(to|into|back|up|down|out)\b/i.test(o.label) ? o.label.replace(/^\w/, (c) => c.toUpperCase()) : `${o.kind === 'continue' ? 'Continue to' : 'Go to'} ${o.label}`,
             detail: [o.sub, ...(o.tags || [])].filter(Boolean).join(' · '), play: { kind: 'selection', selection: sel },
             ...(o.disabled ? { disabled: true, reason: o.why || o.sub || 'Not reachable now.' } : {}) });
     }

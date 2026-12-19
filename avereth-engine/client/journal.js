@@ -11,6 +11,7 @@
 // DOM update per changed message, not a rebuild of the log.
 import { rec, lastReplyIndex, lastPlayerIndex } from '../src/host.js';
 import { turnChanges } from '../src/ui/model/turn_changes.js';
+import { roundLines, roundCardHtml } from './round_card.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // The engine's own interactive pieces of a message's display (src/hud.js): the guild board with its Accept buttons, the
@@ -74,15 +75,27 @@ export function createJournal({ root, session, content, projection, act, prefs }
     const nodes = new Map();      // index -> {el, sig}
     let streamingIndex = null;
 
+    /** One fold pair per answered turn, for both its chips and its round card (the projection memoizes by answer). */
+    function turnModel(chat, u, r) {
+        if (u < 0) return null;
+        try {
+            return projection.turns(chat, [[u, r]], (before, after) => {
+                const combat = (rec(chat[u])?.events || []).findLast((e) => e.t === 'outcome.recorded')?.d?.outcome;
+                return {
+                    chips: turnChanges(before, after, rec(chat[u]), chat[r]?.is_system ? null : rec(chat[r]), content),
+                    round: combat?.kind === 'combat' || combat?.opened ? roundLines(before, after, rec(chat[u]), content) : null,
+                };
+            }).get(r) || null;
+        } catch { return null; }
+    }
     function chipsFor(chat, u, r) {
         if (!prefs().chips || u < 0) return '';
-        try {
-            const models = projection.turns(chat, [[u, r]], (before, after) => turnChanges(before, after, rec(chat[u]), chat[r]?.is_system ? null : rec(chat[r]), content));
-            const model = models.get(r);
-            if (!model?.items?.length) return '';
-            return `<div class="avc-chips" aria-label="What changed">${model.items.map((x) => `<span class="avc-chip" data-tone="${esc(x.tone || '')}">${ICON[x.group] || ''} ${esc(x.text)}</span>`).join('')}</div>`;
-        } catch { return ''; }
+        const model = turnModel(chat, u, r)?.chips;
+        if (!model?.items?.length) return '';
+        return `<div class="avc-chips" aria-label="What changed">${model.items.map((x) => `<span class="avc-chip" data-tone="${esc(x.tone || '')}">${ICON[x.group] || ''} ${esc(x.text)}</span>`).join('')}</div>`;
     }
+    /** The round card of a fight turn (the player message u, its answer r), or ''. */
+    const roundFor = (chat, u, r) => roundCardHtml(turnModel(chat, u, r)?.round);
     // the player message a reply or receipt answers
     const playerBefore = (chat, i) => { for (let k = i - 1; k > 0; k--) { if (chat[k]?.is_user) return k; if (!chat[k]?.is_system && !chat[k]?.is_user) return -1; } return -1; };
 
@@ -104,12 +117,18 @@ export function createJournal({ root, session, content, projection, act, prefs }
             // a '#' command is no line of the story: its receipt card below says what it did
             if (kind === 'command') return '';
             const sel = input?.label && input.label !== m.mes ? `<span class="avc-sel">${input.mode === 'hud_roleplay' ? '◆' : '◇'} ${esc(input.label)}</span>` : '';
-            return `<div class="avc-you">${rewind}${esc(m.mes).replace(/\n/g, '<br>')}${sel}</div>`;
+            // booked before the story: while his latest turn is still being told, what the engine already booked with his
+            // message shows under it (the chips of the player record alone); the reply's chips take over once it is told
+            const answered = chat.slice(i + 1).some((x) => !x.is_user && rec(x) && !(chat.indexOf(x) === streamingIndex));
+            const early = i === lastPlayerIndex(chat) && !answered && rec(m)?.events?.length ? chipsFor(chat, i, i) : '';
+            return `<div class="avc-you">${rewind}${esc(m.mes).replace(/\n/g, '<br>')}${sel}</div>${early}`;
         }
         if (kind === 'receipt') {
             const r = receiptOf(m.mes);
             const u = playerBefore(chat, i);
             const extra = engineFragments(m.extra?.display_text, { last: i === chat.length - 1 });
+            const round = roundFor(chat, u, i);
+            if (round) return `<div class="avc-receipt avc-fight">${round}${extra}${chipsFor(chat, u, i)}<details class="avc-details"><summary>Engine detail</summary>${r.sections.map((s) => `${s.title ? `<h3>${esc(s.title)}</h3>` : ''}${s.lines ? `<div class="avc-lines">${esc(s.lines)}</div>` : ''}`).join('')}</details></div>`;
             return `<div class="avc-receipt">${r.comment ? `<div class="avc-comment">${esc(r.comment)}</div>` : ''}${r.sections.map((s) => `${s.title ? `<h3>${esc(s.title)}</h3>` : ''}${s.lines ? `<div class="avc-lines">${esc(s.lines)}</div>` : ''}`).join('')}${extra}${chipsFor(chat, u, i)}</div>`;
         }
         // reply
@@ -132,12 +151,13 @@ export function createJournal({ root, session, content, projection, act, prefs }
             if (n > 1) tools.push(`<button class="avc-btn avc-small avc-ghost" data-act="swipe" data-index="${i}" data-k="${k - 1}" ${k <= 0 ? 'disabled' : ''} aria-label="Previous telling">◀</button><span>${k + 1}/${n}</span><button class="avc-btn avc-small avc-ghost" data-act="swipe" data-index="${i}" data-k="${k + 1}" ${k >= n - 1 ? 'disabled' : ''} aria-label="Next telling">▶</button>`);
             tools.push('<button class="avc-btn avc-small avc-ghost" data-act="renarrate" title="A new telling of this turn; the engine results stay as booked">Narrate again</button>');
         }
-        return `${panel}<div class="avc-prose">${proseHtml(m.mes)}</div>${extra}${i === streamingIndex ? '' : chipsFor(chat, u, i)}${tools.length ? `<div class="avc-entry-tools">${tools.join(' ')}</div>` : ''}`;
+        const round = i === streamingIndex ? '' : roundFor(chat, u, i);
+        return `${round}${panel}<div class="avc-prose">${proseHtml(m.mes)}</div>${extra}${i === streamingIndex ? '' : chipsFor(chat, u, i)}${tools.length ? `<div class="avc-entry-tools">${tools.join(' ')}</div>` : ''}`;
     }
 
     function signature(m, i, chat) {
         const r = rec(m);
-        return [m.mes?.length, m.mes?.slice(-24), m.extra?.display_text?.length, m.swipe_id, m.swipes?.length, m.is_system, r?.events?.length, r?.extraction?.status, i === streamingIndex,
+        return [m.mes?.length, m.mes?.slice(-24), m.extra?.display_text?.length, i === lastPlayerIndex(chat) ? chat.length : 0, m.swipe_id, m.swipes?.length, m.is_system, r?.events?.length, r?.extraction?.status, i === streamingIndex,
             i === lastReplyIndex(chat, chat.length), i === chat.length - 1, lastPlayerIndex(chat), prefs().chips].join('|');
     }
 

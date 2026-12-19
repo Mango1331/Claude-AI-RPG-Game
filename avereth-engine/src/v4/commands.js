@@ -2757,6 +2757,8 @@ const HANDLERS = {
     // pouch); once, here only, never in a fight
     'ammo.recover'(s, content, c, ctx, emit) {
         if (s.encounter || s.pending_combat?.length) return { status: 'refused', reason: 'in a fight', line: 'ARROWS — only once the fight is over.' };
+        // U38-03 (.321): the one release rule of the buttons, the reward plate and the story (native_actions.js adminBlocked)
+        if (tacticalHere(s, { friendly: false }).length) return { status: 'refused', reason: 'foes at hand', line: 'ARROWS — not while foes are at hand.' };
         const lying = s.arrows_lying;
         const events = recoverEvents(s, content, 'pc');
         if (!events) return { status: 'refused', reason: 'none here', line: 'ARROWS — there are no arrows of his to gather here.' };

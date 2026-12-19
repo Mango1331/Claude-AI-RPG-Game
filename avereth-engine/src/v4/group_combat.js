@@ -24,8 +24,11 @@
 //     its start (now): the unaware target keeps its Ambush Opening Action, the others act on their own Turns after it
 //     (Initiative, src/combat.js npcDecide), and the fight goes on past a first target the opening killed.
 import { actorTraits } from './envelope.js';
+import { tacticalHere } from './scene_handles.js';
 
 const STAYS_OUT = new Set(['flee', 'hold', 'surrender', 'parley', 'take_cover']);
+// U38-03: the bands at which one that has not noticed him yet still notices a fight opening in its place
+const NEAR = new Set(['ENGAGED', 'SHORT', 'MEDIUM']);
 
 /** Is a member of a group established as hostile here (the engine's state, never kinship or a label alone)? */
 function hostileSign(s, content, id) {
@@ -67,6 +70,25 @@ export function groupJoiners(s, content, leads, { c = false, pcAttacks = false, 
             if ((e.threat === false && !colony) || e.fled || STAYS_OUT.has(s.pending_intents?.[id])) continue;
             if (!hostile && !(pcAttacks && e.kind === 'creature')) continue;
             (hidden && s.scene.awareness?.[id] === 'unaware' ? out.later : out.now).push(id);
+            taken.add(id);
+        }
+    }
+    // U38-03 (.321): his first noticeable attack alerts the other foes at hand in the same place, with or without a
+    // group (the original: three mill rats of one group fought, the fourth, a bulkier one at MEDIUM without the group,
+    // stayed unaware; the victory, the arrows' offer and "foes at hand" no longer fitted). One rule for who is a foe at
+    // hand: tacticalHere's hostile field, the same that holds back his system actions and the arrows' gathering
+    // (native_actions.js adminBlocked). Who stays out: a creature the story marked as no foe, a person not marked as a
+    // threat (both outside that field), one hidden from him, one fleeing, holding, parleying or giving up, and one that
+    // has not noticed him in another knot of the scene or far off (LONG). While he is hidden (his stealth), one unaware
+    // of him enters only once the fight goes on past its opening (later), as a group member does: a true Ambush stays.
+    if (pcAttacks) {
+        const knots = new Set(leads.map((id) => s.scene.positions?.[id]?.cluster).filter(Boolean));
+        for (const id of tacticalHere(s, { friendly: false })) {
+            const e = s.entities[id];
+            if (taken.has(id) || e.fled || e.surrendered_to || STAYS_OUT.has(s.pending_intents?.[id]) || (s.scene.concealed || []).includes(id)) continue;
+            const unaware = s.scene.awareness?.[id] === 'unaware', at = s.scene.positions?.[id] || {};
+            if (unaware && ((knots.size && at.cluster && !knots.has(at.cluster)) || !NEAR.has(at.band))) continue;
+            (hidden && unaware ? out.later : out.now).push(id);
             taken.add(id);
         }
     }

@@ -89,6 +89,7 @@
       "schutz": "Kampf: Kampfregie und Kommentar, Flächenangriff und Taktik, Kampfbühne, Duell und Animationen.",
       "dateien": [
         "tests/v4/ammo318.test.js",
+        "tests/v4/u38_awareness.test.js",
         "tests/ui/ammo318_ui.test.js",
         "tests/ui/u38_quiver_ui.test.js",
         "tests/v4/cp318_review.test.js",

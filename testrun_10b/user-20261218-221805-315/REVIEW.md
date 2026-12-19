@@ -153,3 +153,7 @@ Gewünschter Ablauf: Promotion auswählen; der Clerk prüft die fünf erledigten
 Nach Run-Ende vorhandene Promotionsregeln und Registrierung/Powerstone-Ablauf prüfen und wiederverwenden. Fünf Aufträge und E-Rank sind das konkrete Nutzerbeispiel, keine neu festgelegten globalen Rangvoraussetzungen. Tatsächliche Voraussetzungen, Fortschritt und fehlende Bedingungen aus der Engine anzeigen; Charakterrang und Gildenrang unterscheiden. Beförderung ausschließlich nach autoritativer Prüfung buchen, keine doppelte Promotion oder Umgehung durch UI/Replay. Freitextweg erhalten. Button vs. eigener Tab und genaue Commentary-Umsetzung offen.
 
 Kleine Komfortergänzung zur bestehenden Gilde, keine Wiederaufnahme einer großen Gildenentwicklungsphase (U37-22). Keine Produktänderung während des laufenden Tests.
+
+### Positives Userfeedback – Rangübergreifendes Guild Board
+
+Während der E-Fortsetzung beobachtet der Nutzer positiv, dass das Guild Board nun Aufträge beider Ränge (F und E) anzeigt. Diese Auswahlmöglichkeit soll erhalten bleiben: Der Rangaufstieg soll frühere Auftragsmöglichkeiten nicht grundsätzlich verdrängen. Beobachtung aus dem laufenden Spieltest, noch kein unabhängiger Nachweis für sämtliche Board-/Rangkombinationen. Kein Korrekturauftrag.

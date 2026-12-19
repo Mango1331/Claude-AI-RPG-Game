@@ -3,6 +3,7 @@ import { offerRows, tradePartners, tradePartnerOrder, localOffers, saleStock, tr
 import { knownSeller } from './ui/model/visibility.js';
 import { offerLocationWhy, heldUnits } from './v4/trade.js';
 import { offerCard } from './v4/items.js';
+import { learningNeed } from './v4/growth.js';
 
 function element(tag, text) {
     const el = document.createElement(tag);
@@ -128,7 +129,9 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         } else if (o) {
             const cards = !o.bid && offerCard(s,content,o,{seller:knownSeller(s,content,o.seller)});
             for (const [i,l] of o.lines.entries()) {
-                const label = o.bid ? [l.what,gearFeature(s.objects[l.object]?.profile)].filter(Boolean).join(' · ') + ' ×' + l.qty + (Number.isInteger(l.price_gold) ? ' · ' + l.price_gold + ' gold' : '') : cards[i];
+                // GV-07 (.317): a manual a learning goal still needs is named as such on the sale line
+                const need = o.bid && learningNeed(s, content, l.object);
+                const label = o.bid ? [l.what,gearFeature(s.objects[l.object]?.profile)].filter(Boolean).join(' · ') + ' ×' + l.qty + (Number.isInteger(l.price_gold) ? ' · ' + l.price_gold + ' gold' : '') + (need ? ' · ⚠ ' + need.text : '') : cards[i];
                 const row = choosable.rows.find(r => r.line === l);
                 if (!row) rows.append(element('div', label));
                 else numberField(rows,l.id,label,row.max,l.price_gold % (l.qty ?? 1) === 0 ? 1 : l.qty);

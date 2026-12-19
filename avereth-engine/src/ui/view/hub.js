@@ -108,6 +108,11 @@ export function questsHtml(list, { travelTo = () => null, board = false, confirm
         const pay = Number.isInteger(q.turnIn?.pay) ? q.turnIn.pay : q.reward;
         if (q.turnIn) out.push(q.turnIn.ok ? button(`Turn in${Number.isInteger(pay) ? ` (${pay} gold)` : ''}`, { kind: 'primary', data: { 'av-turnin': q.id } })
             : button('Turn in', { kind: 'small', disabled: q.turnIn.reason }));
+        // MV-03 (.317): a reached partial tier while the full goal is open: his explicit claim, never the default turn-in
+        if (q.partial?.claim) out.push(q.partial.claim.ok ? button(`Claim partial reward (${q.partial.pay} gold)`, { kind: 'small', data: { 'av-turnin-partial': q.id } })
+            : button('Claim partial reward', { kind: 'small', disabled: q.partial.claim.reason }));
+        // MV-02 (.317): the field work open here, the same typed step as the stage sheet and the pin
+        for (const f of q.field || []) out.push(button(f.label, { kind: 'small', data: { 'av-field': `${q.id}|${f.act}|${f.id}` } }));
         if (q.hall && travelTo(q.hall)) out.push(button(`To hall ${q.hallName}`, { kind: 'small', data: { 'av-travel-to': q.hall } }));
         if (q.target && travelTo(q.target)) out.push(button(`To objective ${q.targetName}`, { kind: 'small', data: { 'av-travel-to': q.target } }));
         if (q.abandon) out.push(confirm === q.id
@@ -120,7 +125,7 @@ export function questsHtml(list, { travelTo = () => null, board = false, confirm
         badges: [q.ready ? badge('ready', 'gold') : badge(q.status === 'active' ? 'active' : 'offered', q.status === 'active' ? 'good' : 'dim')],
         meta: [q.rank, Number.isInteger(q.reward) ? `${q.reward} gold` : null].filter(Boolean).join(' · '),
         // .281 Etappe 12 Teil C (D1a; Fachplan D §8.2): a contract v2's goal lines with ✓ and its partial tier
-        body: `${q.goals ? `<ul class="av-goals">${q.goals.map((x) => `<li>${x.done ? '✓' : x.impossible ? '✗' : '○'} ${esc(x.text)}</li>`).join('')}</ul>${q.partial ? `<p class="av-dim">Partial reward ${esc(q.partial.name)} — ${q.partial.reached ? `reached, ${q.partial.impossible ? 'full objective impossible, partial reward on turn-in' : 'partial reward available on request'} (${q.partial.pay} gold)` : 'not reached'}</p>` : ''}` : q.goal ? `<p>${esc(q.goal)}</p>` : ''}${q.readyText ? `<p class="av-dim">${esc(q.readyText)}</p>` : ''}${q.turnIn && !q.turnIn.ok ? `<p class="av-why">${esc(q.turnIn.reason)}</p>` : ''}`,
+        body: `${q.goals ? `<ul class="av-goals">${q.goals.map((x) => `<li>${x.done ? '✓' : x.impossible ? '✗' : '○'} ${esc(x.text)}</li>`).join('')}</ul>${q.partial ? `<p class="av-dim">Partial reward ${esc(q.partial.name)} — ${q.partial.reached ? `reached, ${q.partial.impossible ? 'full objective impossible, partial reward on turn-in' : 'claim it at a guild desk; the contract then ends as partially fulfilled'} (${q.partial.pay} gold)` : 'not reached'}</p>` : ''}` : q.goal ? `<p>${esc(q.goal)}</p>` : ''}${q.readyText ? `<p class="av-dim">${esc(q.readyText)}</p>` : ''}${q.turnIn && !q.turnIn.ok ? `<p class="av-why">${esc(q.turnIn.reason)}</p>` : ''}`,
         actions: actions(q) })).join('')}</div>`
         + note('Turning in or abandoning a quest takes a turn. Proof and location are checked when sent.');
 }
@@ -180,7 +185,7 @@ export function inventoryHtml(m, { pending = null, to = null, qty = null } = {})
     const worn = m.worn.length ? `<div class="av-equipped">${m.worn.map((w) => `<span class="av-chip av-chip-gold">${esc(w.slot)}: ${esc(w.name)}${w.feature ? " · "+esc(w.feature) : ""}`
         + `${w.unequip ? ` ${button('Unequip', { kind: 'small', data: { 'av-unequip': w.slot }, aria: `${w.name} unequip` })}` : ''}</span>`).join('')}</div>` : '';
     const row = (i) => {
-        if (pending?.id === i.id && pending.kind === 'drop') return `<span class="av-confirm" role="group" aria-label="Confirm drop"><span>${esc(`${i.name} is a quest item. Drop it here?`)}</span> `
+        if (pending?.id === i.id && pending.kind === 'drop') return `<span class="av-confirm" role="group" aria-label="Confirm drop"><span>${esc(i.quest ? `${i.name} is a quest item. Drop it here?` : `${i.name}: ${i.bound}. Drop it here?`)}</span> `
             + `${button('Yes, drop', { kind: 'danger', data: { 'av-drop-yes': i.id } })} ${button('Cancel', { kind: 'small', data: { 'av-cancel': i.id } })}</span>`;
         if (pending?.id === i.id && pending.kind === 'give') return `<span class="av-confirm" role="group" aria-label="Confirm handover"><label>to <select data-av-give-select="${esc(i.id)}">${m.people.map((p) => `<option value="${esc(p.id)}"${p.id === to ? ' selected' : ''}>${esc(p.label)}</option>`).join('')}</select></label>`
             + `${i.units > 1 ? ` <label>Quantity <input type="number" min="1" max="${i.units}" value="${esc(qty ?? 1)}" data-av-give-qty="${esc(i.id)}"></label>` : ''}`
@@ -189,7 +194,7 @@ export function inventoryHtml(m, { pending = null, to = null, qty = null } = {})
             i.useAs === 'system' ? button('Use', { kind: 'small', data: { 'av-use-now': i.id }, title: 'immediate, no narration' }) : '',
             i.useAs === 'turn' ? button('✎ Use', { kind: 'small', data: { 'av-use-turn': i.id }, title: `${DRAFT_TITLE} (narrated turn, press “Send action” to proceed)` }) : '',
             i.equippable ? button('Equip', { kind: 'small', data: { 'av-equip': i.id } }) : '',
-            i.drop ? button('Drop', { kind: 'small', data: { [i.quest ? 'av-drop-ask' : 'av-drop']: i.id } }) : '',
+            i.drop ? button('Drop', { kind: 'small', data: { [i.quest || i.bound ? 'av-drop-ask' : 'av-drop']: i.id } }) : '',
             i.give ? button('Give…', { kind: 'small', data: { 'av-give': i.id }, title: 'choose quantity and recipient before sending' }) : '',
         ].filter(Boolean).join(' ');
         return acts;
@@ -376,7 +381,7 @@ export function installHub(box, { state, content, generating, panes, counts, act
         if (giveTo) { e.preventDefault(); giveDefault = giveTo.dataset.avGiveTo; select('inventory'); return; }
         if (attack) { e.preventDefault(); close(); actions.attackTarget?.(attack.dataset.avAttack); return; }
         if (invite) { e.preventDefault(); actions.invite?.(invite.dataset.avInvite); return; }
-        const board = hit('av-board'), turnIn = hit('av-turnin'), ask = hit('av-abandon'), yes = hit('av-abandon-yes'), no = hit('av-abandon-no');
+        const board = hit('av-board'), turnIn = hit('av-turnin'), partialIn = hit('av-turnin-partial'), field = hit('av-field'), ask = hit('av-abandon'), yes = hit('av-abandon-yes'), no = hit('av-abandon-no');
         const useNow = hit('av-use-now'), useTurn = hit('av-use-turn'), unequip = hit('av-unequip'), take = hit('av-take');
         const drop = hit('av-drop'), dropAsk = hit('av-drop-ask'), dropYes = hit('av-drop-yes'), give = hit('av-give'), giveYes = hit('av-give-yes'), cancel = hit('av-cancel');
         const again = (k, sel) => { drawPane(k); host.querySelector(sel)?.focus(); };
@@ -385,6 +390,8 @@ export function installHub(box, { state, content, generating, panes, counts, act
         else if (equip) { e.preventDefault(); actions.equip(equip.dataset.avEquip); }
         else if (board) { e.preventDefault(); actions.board?.(); }
         else if (turnIn) { e.preventDefault(); actions.turnIn?.(turnIn.dataset.avTurnin); }
+        else if (partialIn) { e.preventDefault(); actions.turnInPartial?.(partialIn.dataset.avTurninPartial); }
+        else if (field) { e.preventDefault(); const [quest, act, id] = field.dataset.avField.split('|'); actions.field?.(quest, act, id); }
         else if (ask) { e.preventDefault(); confirming = ask.dataset.avAbandon; again('quests', '[data-av-abandon-no]'); }
         else if (no) { e.preventDefault(); confirming = null; again('quests', `[data-av-abandon="${CSS.escape(no.dataset.avAbandonNo)}"]`); }
         else if (yes) { e.preventDefault(); const id = yes.dataset.avAbandonYes; confirming = null; drawPane('quests'); actions.abandon?.(id); }

@@ -2,6 +2,7 @@ import { restoreText } from '../../v4/items.js';
 import {gearFeature} from '../../gear.js';
 import { tradeDraft, offerRows } from '../../trade_input.js';
 import { shopKind } from '../../v4/counter.js';
+import { learningNeed } from '../../v4/growth.js';
 import { knownHandle } from '../model/visibility.js';
 import { el, line, button } from './guild-widgets.js';
 import { art } from './counter-art.js';
@@ -163,7 +164,8 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
         reset.disabled = !count;
         if(invalid.size){
             const r=invalid.keys().next().value;
-            tip.textContent = r.line.what + ' · ' + (r.step > 1 ? 'Lots of ' + r.step : 'Full quantity') + (unlimited(r) ? ' to select.' : ' between 0 and ' + r.max + ' to select.');
+            const need = r.offer.bid && r.line.object ? learningNeed(s, content, r.line.object) : null;
+            tip.textContent = r.line.what + ' · ' + (r.step > 1 ? 'Lots of ' + r.step : 'Full quantity') + (unlimited(r) ? ' to select.' : ' between 0 and ' + r.max + ' to select.') + (need ? ' ⚠ ' + need.text.charAt(0).toUpperCase() + need.text.slice(1) + '.' : '');
             send.disabled=true;
         }
         send.textContent = (sale ? 'Sell' : 'Buy') + (total ? ' · ' + total + ' Gold' : '');

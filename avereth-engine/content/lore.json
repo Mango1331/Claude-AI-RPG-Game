@@ -718,7 +718,8 @@
             "name": "glimmer crystal vein",
             "item": "Glimmer Crystal Shard",
             "qty": 3,
-            "value_gold": 4
+            "value_gold": 4,
+            "material": "crystal"
           }
         ]
       }

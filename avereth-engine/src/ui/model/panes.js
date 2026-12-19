@@ -8,6 +8,7 @@ import { contracts, placeName, hallOf, hallOfSettlement, settlementOf } from '..
 import { questVisible } from '../../content.js';
 import { defeatTally, contractReady, contractSettlement, readyText, goalText } from '../../v4/guild.js';
 import { isV2 } from '../../v4/contract_terms.js';
+import { questTarget, turnInHall } from '../../v4/quest_target.js';
 import { formatClock } from '../../util.js';
 import { goalState, windowEnd } from '../../v4/objectives.js';
 import { blockOf, searchSite } from '../../v4/quests/blocks.js';
@@ -22,7 +23,7 @@ import { openCard } from '../../v4/native_pay.js';
 import { useOf, profileOf, equipmentComparison, upgradeOver, restoreOf, restoreText } from '../../v4/items.js';
 import { validateActionSelection, stoneAloneText } from '../../action_input.js';
 import { returnStone } from '../../v4/living.js';
-import { stoneActivation } from '../../v4/growth.js';
+import { stoneActivation, learningNeed } from '../../v4/growth.js';
 import { characterRows } from '../../hud.js';
 import { skillDetails } from '../../commands.js';
 import { takeBlocked, adminBlocked } from '../../v4/native_actions.js';
@@ -45,15 +46,10 @@ export function questsModel(s, content) {
         // tier where the full goal can no longer be met; "bereit" stays the full goal (§8.2)
         const settles = guild && active && isV2(q) ? contractSettlement(s, content, q) : null;
         const can = settles ? settles.ok : !!ready?.ok;
-        // .282 K13 (ST281-B1): a contract v2 leads "Zum Ziel" to its site anchor's place (Fachplan D §8.2), as a hunt does
-        const sites = isV2(q) ? (q.objectives || []).filter((o) => s.anchors?.[q.anchors?.[o.anchor]]?.kind === 'site') : [];
-        const site = sites.find((o) => !searchSite(q, o) && !q.latched?.[o.id]) || sites[0];
-        const bring = q.objectives?.find(o => o.block === 'BRING' && !q.latched?.[o.id]);
-        const who = bring && s.anchors[q.anchors[bring.anchor]]?.bound?.self?.ref;
-        const waypoint = bring && (s.party?.members[who]?.mode === 'follow' || s.entities[who]?.custody === 'pc' ? bring.to : bring.from);
-        const target = waypoint || q.hunt?.at || q.clear?.dungeon || q.target?.dungeon || s.anchors?.[q.anchors?.[site?.anchor]]?.place || null;
-        const town = settlementOf(s, s.scene?.at);
-        const hall = guild && active && can && !here ? (town && hallOfSettlement(s, town)) || q.source?.board || (q.source?.branch && hallOfSettlement(s, q.source.branch)) || null : null;
+        // .282 K13 (ST281-B1): a contract v2 leads "Zum Ziel" to its site anchor's place (Fachplan D §8.2), as a hunt does;
+        // MV-06 (.317): one reading with the travel list and the pin (src/v4/quest_target.js)
+        const target = questTarget(s, q);
+        const hall = guild && active && can && !here ? turnInHall(s, q) : null;
         // .281 Etappe 12 Teil C (D1a; Fachplan D §8.2): a contract v2's goal lines, each objective with ✓ once met, and its
         // partial tier (reached or not, the amount fixed on its notice; settled at his explicit choice, or at his turn-in
         // where the full goal can no longer be met: Gegenreview 2)
@@ -73,7 +69,11 @@ export function questsModel(s, content) {
             return { text: counter ? counter+time : `${blockOf(o.block)?.label || o.block}: ${terms}${time}`, ...(counter?{counter}:{}),
                 ...(searchSite(q, o) ? { optional: true } : {}), done: !!g.objectives[o.id]?.met, impossible: !!g.objectives[o.id]?.impossible };
         }) : null;
-        const partial = g && q.tiers?.partial ? { name: q.tiers.partial.name, reached: g.partial, pay: q.settle?.partial?.pay_gold ?? 0, ...(g.impossible ? { impossible: true } : {}) } : null;
+        // MV-03 (.317): a reached partial tier while the full goal is still open is his own choice at a desk (claim): the
+        // typed quest.turn_in with partial, not only words in the chat; with the full goal impossible it is the turn-in itself
+        const choice = g && q.tiers?.partial && g.partial && !g.ready && !g.impossible;
+        const partial = g && q.tiers?.partial ? { name: q.tiers.partial.name, reached: g.partial, pay: q.settle?.partial?.pay_gold ?? 0, ...(g.impossible ? { impossible: true } : {}),
+            ...(choice ? { claim: here ? { ok: true } : { ok: false, reason: 'Turn in quests at a guild hall.' } } : {}) } : null;
         out.push({ id: q.id, title: q.title, status: q.status, rank: q.rank || null, guild, ready: !!ready?.ok, ...(goals ? { goals, partial } : {}),
             readyText: guild && active ? readyText(s, content, q, { c: true }) : null,
             goal: guild ? goalText(s, content, q, { danger: true }).replace(/^ — /, '') : (q.desired_end_state || ''),
@@ -81,6 +81,9 @@ export function questsModel(s, content) {
             targetName: target && s.places[target] ? placeName(s, target) : null,
             turnIn: guild && active ? (here ? (can ? { ok: true, ...(settles ? { pay: settles.amounts.pay_gold ?? 0 } : {}) } : { ok: false, reason: 'Not ready to turn in.' }) : { ok: false, reason: 'Turn in quests at a guild hall.' }) : null,
             hall: hall && s.places[hall] ? hall : null, hallName: hall && s.places[hall] ? placeName(s, hall) : null,
+            // MV-02 (.317): the field work open to him here (the same options as the stage sheet and the pin; the handler
+            // derives them again at execution)
+            ...(active ? { field: fieldOptions(s, q).map((o) => ({ act: o.act, id: o.id, label: o.label })) } : {}),
             abandon: active ? { desk: !!here, guild } : null });
     }
     return out;
@@ -172,8 +175,11 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
         const alone = turn && back?.behind?.length ? `${stoneAloneText(s, content, back.behind).replace(/^t/, 'T')}.` : null;
         // GV-10 (.317): a Skill Stone that cannot teach him now says why (the engine's own refusal), not a missing button
         const stone = stoneActivation(s, content, o);
-        const hint = restore ? '+' + restoreText(s, content, restore) + ' per use' : alone || (stone?.refuse ? `Cannot learn from it now: ${stone.refuse}.` : null);
-        return { id: o.id, name: o.name, units, use, quest, usable: can.has(o.id), equippable: calm && !foes && use === 'equipment' && !!p, ...(hint ? { hint } : {}),
+        // GV-07 (.317): a manual an open learning goal still needs says so before he sells, gives or drops it
+        const need = learningNeed(s, content, o.id);
+        const hint = restore ? '+' + restoreText(s, content, restore) + ' per use' : alone || (stone?.refuse ? `Cannot learn from it now: ${stone.refuse}.` : null)
+            || (need ? `${need.text.charAt(0).toUpperCase()}${need.text.slice(1)}.` : null);
+        return { id: o.id, name: o.name, units, use, quest, ...(need?.last ? { bound: need.text } : {}), usable: can.has(o.id), equippable: calm && !foes && use === 'equipment' && !!p, ...(hint ? { hint } : {}),
             useAs: calm ? (plain && !foes ? 'system' : turn ? 'turn' : null) : null, drop: calm && !foes, give: calm && people.length > 0,
             compare: use === 'equipment' && p ? equipmentComparison(s, content, p) || null : null,
             ...(use === 'equipment' && p && upgradeOver(s, content, p) ? { better: upgradeOver(s, content, p) } : {}) };

@@ -371,6 +371,19 @@ const equalManuals = (s, content, target) => Object.values(s.objects || {}).filt
 const materialSource = (s, o, minute) => ({ kind: 'material', object: o.id, name: o.name, basis: 'material', key: `mat:${o.id}`, turn: s.turn, minute });
 
 /**
+ * GV-07 (.317): the open learning goal a manual he holds is bound to (the source grantSource asks for at its end), and
+ * whether it is his last source for it (no equal manual held, no booked lessons of it). A warning only: selling, giving
+ * or dropping it stays his choice. {goal, last, text} | null.
+ */
+export function learningNeed(s, content, objectId) {
+    const goal = openGoals(s).find((g) => g.source?.kind === 'material' && g.source.object === objectId);
+    if (!goal || !goal.target) return null;
+    const others = equalManuals(s, content, goal.target).filter((o) => o.id !== objectId && holds(o));
+    const last = !others.length && !Object.keys(goal.teachers || {}).length;
+    return { goal: goal.id, last, text: `needed for learning ${techniqueText(goal.target)} · ${goal.lp ?? 0}/${goal.need ?? '?'} LP${last ? ' · his only source for it' : ''}` };
+}
+
+/**
  * Review of 9C-2b (R2): a goal studied from a manual is granted only while he holds that manual (the source of what he
  * learns); without it the goal stays ready with its progress.
  * .281 Etappe 7 (B10, ENT-356): an actually equal source takes the bound one's place: a manual he holds that teaches the

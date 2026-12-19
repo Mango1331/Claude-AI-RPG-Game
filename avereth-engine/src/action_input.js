@@ -334,27 +334,34 @@ export const SELECTION_TYPES = {
         bound(s) { return [{ seq: 1, type: 'board.read', rank: s.rank ?? null }]; },
     },
     'quest.turn_in': {
-        fields: ['quest'],
+        // MV-03 (.317): partial — his explicit choice to settle a reached partial tier (the handler's typed field, cmd-1.10),
+        // a button of its own in the contract sheet; never read from words and never the default of a turn-in
+        fields: ['quest', 'partial'],
         check(s, state, content) {
             const q = state.quests?.[s.quest];
             const why = storyBlocked(state) || ((!q || q.kind !== 'guild_contract' || q.status !== 'active') && 'This quest is no longer active.')
-                || (!hallOf(state, state.scene.at) && 'Turn in quests at a guild hall.');
+                || (!hallOf(state, state.scene.at) && 'Turn in quests at a guild hall.')
+                || (s.partial != null && s.partial !== true && 'Unknown partial choice.')
+                || (s.partial === true && (!isV2(q) || !q.tiers?.partial) && 'This contract has no partial tier.');
             if (why) return refusal(why);
+            const partial = s.partial === true;
             // .281 Gegenreview 2 (Fachplan D §8.3 N3, ENT-120 O4-C; one gate with the desk and the planner path): a contract
             // v2 by what the desk settles at this turn-in (contractSettlement): its full goal, or its reached partial tier
             // where the full goal can no longer be met (the authorized hand-over of the tier, T1)
-            const ready = isV2(q) ? contractSettlement(state, content, q) : contractReady(state, content, q, { c: true });
+            const ready = isV2(q) ? contractSettlement(state, content, q, { partial }) : contractReady(state, content, q, { c: true });
             if (!ready.ok) return refusal(`Not ready to turn in ${ready.reason || 'result pending'}.`);
+            // a partial settlement only where the full goal is not met: with the full goal met the desk pays it in full
+            if (partial && ready.result !== 'partial') return refusal('The full goal is met: the desk settles it in full.');
             // the desk itself on a private copy: what it pays and books (nothing changes)
-            const r = previewCommand(state, content, { type: 'quest.turn_in', quest: q.id });
+            const r = previewCommand(state, content, { type: 'quest.turn_in', quest: q.id, ...(partial ? { partial: true } : {}) });
             if (r.status !== 'resolved') return refusal(r.reason || 'The guild cannot accept this yet.');
             const paid = r.events.filter((e) => e.t === 'coin.changed' && e.d.id === 'pc').reduce((n, e) => n + (e.d.delta || 0), 0);
             // Only the share this settlement would actually book for the player.
             const xp = r.events.filter(e => e.t === 'xp.changed' && e.d.id === 'pc' && e.d.quest === q.id)
                 .reduce((n, e) => n + e.d.amount, 0);
-            return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'quest.turn_in', quest: q.id }] }, preview: { label: q.title, pay: isV2(q) ? ready.amounts.pay_gold ?? 0 : q.payout_gold, net: paid, xp } };
+            return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'quest.turn_in', quest: q.id, ...(partial ? { partial: true } : {}) }] }, preview: { label: q.title, pay: isV2(q) ? ready.amounts.pay_gold ?? 0 : q.payout_gold, net: paid, xp, ...(partial ? { partial: ready.tier } : {}) } };
         },
-        bound(s) { return [{ seq: 1, type: 'quest.turn_in', quest: s.quest }]; },
+        bound(s) { return [{ seq: 1, type: 'quest.turn_in', quest: s.quest, ...(s.partial === true ? { partial: true } : {}) }]; },
     },
     'quest.abandon': {
         fields: ['quest'],

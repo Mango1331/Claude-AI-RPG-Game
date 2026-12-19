@@ -79,7 +79,8 @@
         "tests/v4/quest_field.test.js",
         "tests/v4/r281_dungeon_lifecycle.test.js",
         "tests/v4/stage_guild_recall.test.js",
-        "tests/v4/stage_guild_routine.test.js"
+        "tests/v4/stage_guild_routine.test.js",
+        "tests/v4/mv317_trade_quests.test.js"
       ]
     },
     "kampf": {

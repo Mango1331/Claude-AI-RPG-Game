@@ -68,6 +68,20 @@ function dungeonLevel(state) {
 const awareness = (s, id) => ['aware', 'unaware', 'suspicious'].includes(s.scene.awareness?.[id]) ? s.scene.awareness[id] : 'unknown';
 
 /** Official listings only, with their risk visible and descriptive detail collapsed. No board mutation. */
+/**
+ * MV-18 (.317): the options of a clarification panel as draft buttons: a click puts the option into his input (the
+ * composer-only draft action, src/ui_actions.js), nothing is sent, nothing rolled; he completes or changes his message
+ * and sends it himself. Only the last message of the chat shows them (style.css): after a new reply or a swipe they are
+ * gone. Returns '' for any other panel.
+ */
+export function clarifyDrafts(panel) {
+    const lines = String(panel || '').split('\n');
+    if (!lines.some((l) => l.trim() === '[SYSTEM // CLARIFY]')) return '';
+    const options = (lines.find((l) => l.startsWith('Options: ')) || '').slice(9).split(' · ').map((o) => o.trim()).filter(Boolean).slice(0, 8);
+    if (!options.length) return '';
+    return `<div class="avereth-clarify-options" role="group" aria-label="Answer options">${options.map((o) => draftButton(o, o)).join(' ')}</div>`;
+}
+
 export function renderBoardCards(state, content, board) {
     if (!board?.listings?.length || board.failed) return '';
     const quests = board.listings.map(id => state.quests[id]).filter(Boolean);

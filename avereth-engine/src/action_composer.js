@@ -10,6 +10,7 @@ import { talkDraft, teachDraft } from './ui/model/people.js';
 import { attackTargetHere } from './v4/scene_handles.js';
 import { knownHandle as sceneHandle } from './ui/model/visibility.js';
 import { dungeonOf } from './v4/dungeon.js';
+import { fieldOptions } from './v4/field.js';
 import { tradeObject } from './v4/trade.js';
 import {availableActions,validateActionSelection,actionPrefix,actionInputOf,actionLabel,actionBands} from './action_input.js';
 import {surrenderAssets,negotiators,describeTerms} from './v4/surrender.js';
@@ -337,7 +338,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             equip:id=>{const s=state(),why=adminBlocked(s)?FOES:null;if(why){tell(why);return;}return sendSystem('#equip '+id);},
             board:()=>proposeTyped({kind:'board.read'},'Read guild board',{immediate:true}),
             turnIn:id=>proposeTyped({kind:'quest.turn_in',quest:id},`Turn in ${questTitle(id)}`,{immediate:true}),
+            // MV-03 (.317): his explicit claim of a reached partial tier (typed field partial), the same handler
+            turnInPartial:id=>proposeTyped({kind:'quest.turn_in',quest:id,partial:true},`Claim partial reward: ${questTitle(id)}`,{immediate:true}),
             abandon:id=>proposeTyped({kind:'quest.abandon',quest:id},`Abandon ${questTitle(id)}`,{immediate:true}),
+            // MV-02 (.317): field work from the contract pane, read again from the current state (gone once done or out of
+            // sight); removing a feature is the typed field.clear, the rest the field command, as on the stage sheet
+            field:(quest,act,id)=>{const s=state(),q=s?.quests?.[quest];const o=q&&fieldOptions(s,q).find(x=>x.act===act&&x.id===id);
+                if(!o){tell('That field work is not open here now.');return false;}
+                return o.act==='clear'?proposeTyped({kind:'field.clear',target:o.id},o.label,{immediate:true}):sendSystem(o.command);},
             useNow:id=>systemAction('#use '+id,{type:'use',object:id,qty:1}),
             useTurn:id=>proposeTyped({kind:'use',object:id},`Use ${itemName(id)}`),
             unequip:slot=>{const r=state()?.entities?.pc?.sheet?.equipment?.[slot];const ref=typeof r==='string'?r:r?.object || r?.id;

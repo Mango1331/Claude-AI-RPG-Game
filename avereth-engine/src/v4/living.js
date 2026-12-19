@@ -1200,7 +1200,9 @@ export function gatherEvents(s, root, what = '') {
     const id = `obj.res.${slug(root.replace(/^loc\./, ''))}.${node.id}`;
     const held = s.objects?.[id]?.holder?.entity === 'pc';
     const events = [
-        held ? { t: 'object.added', d: { id, qty: left } } : { t: 'object.created', d: { object: { id: s.objects?.[id] ? `${id}.c${x.cycle}` : id, name: node.item, kind: 'resource', stack: true, qty: left, unit: null, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'gathered', at: s.scene.at }, rank: x.floors[floor]?.rank?.min || 'F', value_gold: node.value_gold || 1 } } },
+        held ? { t: 'object.added', d: { id, qty: left } } : { t: 'object.created', d: { object: { id: s.objects?.[id] ? `${id}.c${x.cycle}` : id, name: node.item, kind: 'resource', stack: true, qty: left, unit: null, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'gathered', at: s.scene.at }, rank: x.floors[floor]?.rank?.min || 'F', value_gold: node.value_gold || 1,
+            // GV-06 (.317): the node's typed material (a crystal), so the trades that buy such material know it
+            ...(node.material ? { material: node.material } : {}) } } },
         { t: 'dungeon.resource', d: { id: root, node: node.id, left: 0 } },
     ];
     return { events, item: node.item, line: `GATHERS — ${left} ${node.item} from the ${node.name} (the engine's: booked into his pack); the ${node.name} is spent until the Dungeon renews.` };

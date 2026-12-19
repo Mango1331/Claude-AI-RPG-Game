@@ -5,7 +5,7 @@ import { hash32 } from '../util.js';
 import { deriveCharacter, rankIndex } from '../derived.js';
 import { knownRole } from '../ui/model/visibility.js';
 import { gearOf, gearOfferName, gearOfferProfile, gearProfile, gearRetailPrice, itemProfile,
-    openEquipmentStock, priceOf, spoiled, useOf, valueOf, wareKey } from './items.js';
+    openEquipmentStock, priceOf, spoiled, tableKey, useOf, valueOf, wareKey } from './items.js';
 import { settlementSize, shopClosed } from './settlement.js';
 import { atlasPlaces } from './geography.js';
 import { settlementOf } from './domain.js';
@@ -18,6 +18,10 @@ import { activeMessage } from './revisions.js';
 
 const trades = { monster_parts:'loot', smith:'smith', general:'goods', apothecary:'herbs', arcane:'arcane', leather:'armor' };
 const types = { herbs: ['Healing Potion', 'Mana Potion', 'Stamina Tonic'], goods: ['Stamina Tonic'], arcane: ['Mana Potion'] };
+// MV-16 (E5, .317): everyday supplies on the shelf at their released guide price (prices.json goods), lot, never a told
+// amount: rations at a general trader; arrows where weapons are sold, as soon as a guide price for them is released (no
+// price: no line, nothing invented)
+const SUPPLIES = { goods: [['rations', 'Travel Rations', 3]], smith: [['arrows', 'Standard Arrow', 10]] };
 const tagged = place => (Array.isArray(place?.tags) ? place.tags : []).filter(t => typeof t === 'string' && t.startsWith('trade:')).map(t => t.slice(6));
 
 const ROLE_TRADES = [
@@ -154,7 +158,9 @@ function resale(s, content, kind, obj) {
     const material = obj.kind === 'resource' && (obj.material || obj.source?.how === 'loot');
     if ((obj.rank && rankIndex(obj.rank,content) < 0) || (p && !standard(content,p))) return null;
     // Handel Stufe 1.5 (L61, T88): der Gildenclerk kauft Monsterressourcen wie ein Aufkäufer (75 %), sonst nichts
+    // GV-06 (.317): a gathered crystal (its node's typed material) is the arcane trade's material too
     const buys = kind === 'guild' ? !!material : material ? kind === 'loot' || (kind === 'herbs' && ['venom','herb'].includes(obj.material))
+            || (kind === 'arcane' && obj.material === 'crystal')
         : p?.kind === 'gear' ? kind === (p.slot !== 'weapon' ? 'armor' : p.family === 'focus' ? 'arcane' : 'smith')
         : p?.kind === 'skill_source' ? kind === 'arcane'
         : p ? kind === 'herbs' || (kind === 'arcane' && p.resource === 'mp') || (kind === 'goods' && p.resource === 'sta')
@@ -253,20 +259,34 @@ export function counterQuotes(s, content, party, offers, stock) {
         }
         if (content.rules.fe?.economy) workshopQuotes(s, content, common, market, key, held, quotes, master);
     }
-    // the shelf of a trade without specialist stock (an arcane shop with its staves shows no potion shelf, as before)
+    // MV-16 (E5, .317): the everyday supplies of this trade, each a lot at its released guide price
+    const supplies = (SUPPLIES[kind] || []).flatMap(([id, what, qty]) => {
+        const ware = tableKey(content, { what, kind: 'goods' }), each = ware ? priceOf(content, ware, market) : null;
+        if (!positive(each) || held.has(ware)) return [];
+        return [{ id, what, kind: 'goods', qty, price_gold: qty * each, key: ware, src: 'engine', stock: 'ample' }];
+    });
+    let shelved = false;
+    // the shelf of a trade without specialist stock (an arcane shop with its staves shows no potion shelf, as before);
+    // MV-16: the supplies stand on the same shelf (one lot, one book)
     if (types[kind] && !quotes.length && !Object.values(s.offers).some(o=>o.seller === party && o.at === at && o.stock === 'f_gear')) {
-        const lines = types[kind].flatMap(what => {
+        shelved = true;
+        const lines = [...types[kind].flatMap(what => {
             const profile = itemProfile(content, { name: what });
             if (profile?.kind !== 'restore' || !positive(profile.value_gold)) return [];
             const ware = wareKey(content, profile);
             if (held.has(ware)) return [];
             const qty = kind === 'herbs' ? 5 : 2;
             return [{ id: profile.resource, what, kind: 'goods', qty, profile, price_gold: qty * priceOf(content, profile, market), key: ware, src: 'engine', stock: 'ample' }];
-        });
+        }), ...supplies];
         // ample: ein neues Regallos, sobald das alte im Buch steht (gekauft oder angebrochen); die Nummer bleibt stabil,
         // bis das nächste Los ausgegeben ist, damit Auswahl und Prüfung dieselbe Kennung sehen
         const issued = Object.keys(s.offers).filter(id=>id === key + 'shelf' || id.startsWith(key + 'shelf.')).length;
         if (lines.length) quotes.push({ ...common, id: issued ? key + 'shelf.' + issued : key + 'shelf', lines });
+    }
+    // a trade with specialist stock and no shelf (a smith): its supplies as a lot of their own
+    if (supplies.length && !shelved) {
+        const issued = Object.keys(s.offers).filter(id=>id === key + 'supply' || id.startsWith(key + 'supply.')).length;
+        quotes.push({ ...common, id: issued ? key + 'supply.' + issued : key + 'supply', lines: supplies });
     }
     if (!offers.some(o => o.bid)) {
         const taken = new Set([...Object.values(s.offers).filter(o => o.status === 'open').flatMap(o => o.lines.map(l => l.object)),

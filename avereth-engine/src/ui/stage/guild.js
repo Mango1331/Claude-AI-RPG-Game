@@ -107,6 +107,12 @@ export function guildActions(api, q = active(api.state, api.content)[0]) {
         }
         const search=huntSearchChoice(s,content,s.quests[q.id]);
         if(search)actions.push(routine(api,'search',search,'Search '+search.species,'Look for tracks or visible prey here'));
+        // MV-02 (.317): the field work of the leading contract here (hereFirst puts the one at this place first) on the
+        // pin too, the same typed step as its sheet; after it is done its option is gone, in a fight the pin offers none;
+        // with the contract book open its sheet offers it, once
+        if (api.book !== 'quests') for (const option of fieldOptions(s, s.quests[q.id]))
+            actions.push({ kind: 'field', label: option.label, title: line(q.title, 'here'), disabled: !!api.blocked,
+                run: () => !api.blocked && (option.act === 'clear' ? api.typed({kind:'field.clear',target:option.id}, option.label, {immediate:true}) : api.command(option.command)) });
         const target = payable(q) ? q.hall : q.target;
         if (target && knownPlace(s, target)) {
             const title = placeName(s, target);
@@ -220,7 +226,7 @@ function termLines(s, content, q, page) {
     if (q.partial) {
         const t = q.partial;
         const rule = !t.reached ? 'Pending' : t.impossible ? 'Full objective impossible. Turn in for a partial reward.'
-            : 'Reached. Ask in chat to claim the partial reward.';
+            : 'Reached. Claim it at a guild desk: the contract then ends as partially fulfilled.';
         page.append(el('p', 'g-highlight', line('Partial reward', t.name, gold(t.pay), rule)));
     }
     // Objective text comes from the disclosed contract. Internal readiness
@@ -276,6 +282,15 @@ function contract(api, q, page) {
             if (Number.isSafeInteger(probe.preview?.xp)) facts.append(el('span', 'g-good', 'On turn-in · ' + probe.preview.xp + ' XP for you'));
             const label = posted(q) ? verb : line(verb, gold(price(q)));
             actions.append(button(label, typed(api, selection, verb + ': ' + q.title), 'g-primary', api.blocked || !probe.ok));
+        }
+        // MV-03 (.317): his explicit choice to settle a reached partial tier while the full goal is open (the handler's
+        // typed field partial), never the default; away from a desk the reason stands in its place
+        if (q.partial?.claim) {
+            const sel = { kind: 'quest.turn_in', quest: q.id, partial: true };
+            const probe = q.partial.claim.ok ? validateActionSelection({ id: 'preview', ...sel }, s, content) : { ok: false, reason: q.partial.claim.reason };
+            const claim = line('Claim partial reward', gold(probe.preview?.pay ?? q.partial.pay));
+            actions.append(button(claim, typed(api, sel, 'Claim partial reward: ' + q.title), 'g-go', api.blocked || !probe.ok));
+            if (!probe.ok && probe.reason) foot.append(el('span', 'g-note', probe.reason));
         }
         if (q.abandon) actions.prepend(abandon(api, q));
     }

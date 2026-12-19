@@ -28,7 +28,7 @@ import { installDraftActions } from './src/ui_actions.js';
 import { createRequestControl, capacityError } from './src/v4/request_control.js';
 import { createChatPersistence, decodeSave, chatOrigin, originKey } from './src/v4/action_persistence.js';
 import { installActionComposer } from './src/action_composer.js';
-import { hudMode } from './src/hud.js';
+import { hudMode, clarifyDrafts } from './src/hud.js';
 import { installStage } from './src/ui/stage/frame.js';
 import { createProjection } from './src/ui/projection.js';
 import { decorateTurnCards } from './src/ui/view/turncard.js';
@@ -266,7 +266,9 @@ function postPanel(text, hud = null, prose = null) {
         name: 'Avereth System', is_user: false, is_system: true, send_date: new Date().toLocaleString(),
         mes: (prose ? `*${String(prose).replace(/\*/g, '')}*\n\n` : '') + '```\n' + (prose ? commentedPanel(text) : text) + '\n```', extra: { type: 'comment', isSmallSys: false, avereth_panel: true, ...(prose ? { avereth_comment: true } : {}) },
     };
-    if (hud) showPanel(message,'',hud,{playerFacing:true});
+    // MV-18 (.317): a clarification's options as draft buttons under the panel (fill his input, never send)
+    const drafts = clarifyDrafts(text);
+    if (hud || drafts) showPanel(message,'',[drafts, hud].filter(Boolean).join('\n\n'),{playerFacing:true});
     c.chat.push(message);
     c.addOneMessage(message);
     return message;

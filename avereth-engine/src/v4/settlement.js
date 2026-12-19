@@ -13,6 +13,7 @@ import { settlementOf, placeName, lodgedAt } from './domain.js';
 import { truth } from '../knowledge.js';
 import { fixedAddress } from './geography.js';
 import { mixedIndex } from '../rng.js';
+import { tradeOf } from './counter.js';
 
 const cfg = (content) => content.rules.settlements || null;
 
@@ -240,10 +241,16 @@ const counters = {
 export const shopJobs = role => Object.hasOwn(counters, role) ? counters[role] : null;
 
 // Only mapped public counters have advertised hours. Private deals, inns and the Guild keep their own terms.
-export function shopClosed(state, party, projected = false) {
+// CP316-02 (.317): the seller's trade as the counter reads it (tradeOf: his typed trade, else the known role and the
+// place's own trade), so an older public trader closes with his shop too; a person with no trade (a private deal), the
+// Guild's desk and an inn keep their own terms
+export function shopClosed(state, party, projected = false, content = null) {
     if (tradeOpenNow(state)) return false;
     const jobs=shopJobs(fixedAddress(state,state.scene?.at)?.role);
-    return !!jobs && (projected || jobs.some(([trade])=>trade===state.entities?.[party]?.trade));
+    if (!jobs) return false;
+    if (projected) return true;
+    const trade = state.entities?.[party]?.trade || tradeOf(state, party, content);
+    return jobs.some(([job])=>job===trade);
 }
 
 /** User24: is a trade open now, as the FINDS line tells it (by day all; in the evening and at night inns and taverns). */

@@ -656,3 +656,7 @@ body:not(.av-legacy-hud) .mes_text div[class*="avereth-party"] { display: none; 
   .av-atmo-collapsed .av-atmo-strip { justify-content: flex-start; }
   .av-atmo-open .av-atmo-sub { display: none; }
 }
+
+/* MV-18 (.317): a clarification's answer options fill the input (draft buttons); only on the newest message */
+.mes_text :is(.avereth-clarify-options, .custom-avereth-clarify-options) { display: flex; flex-wrap: wrap; gap: .35em; margin-top: .35em; }
+#chat .mes:not(.last_mes) .mes_text :is(.avereth-clarify-options, .custom-avereth-clarify-options) { display: none; }

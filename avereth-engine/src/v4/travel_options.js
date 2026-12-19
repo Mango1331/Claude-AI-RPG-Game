@@ -17,6 +17,7 @@ import { following, membersOf } from '../party.js';
 import { sectionStep } from './sections.js';
 import { gateState, livingOf, entryGroup } from './living.js';
 import { contractReady } from './guild.js';
+import { questTarget, questSettles, turnInHall } from './quest_target.js';
 import { sceneHandle } from './scene_handles.js';
 import { formatClock } from '../util.js';
 
@@ -133,11 +134,16 @@ export function travelOptions(s, content) {
     const sit = travelSituation(s);
     const town = settlementOf(s, at), realm = realmOf(s, at);
     const options = [], seen = new Set();
+    // MV-06 (.317): the contract pane's own targets and turn-in halls (src/v4/quest_target.js), read once
+    const live = contracts(s).filter((q) => q.status === 'active');
+    const questPlaces = new Set(live.map((q) => questTarget(s, q)).filter(Boolean));
+    const turnIns = new Set(live.filter((q) => questSettles(s, content, q)).map((q) => turnInHall(s, q)).filter(Boolean));
     const tagsOf = (id) => {
         const p = s.places[id], tags = [];
         if (p.known === 'reported') tags.push(p.directoryEntry?'City map':'heard');
         else if ((s.scene.history || []).includes(id)) tags.push('visited');
-        if (contracts(s).some((q) => q.status === 'active' && (q.hunt?.at === id || q.clear?.dungeon === id))) tags.push('Quest');
+        if (questPlaces.has(id)) tags.push('Quest');
+        if (turnIns.has(id) && id !== at) tags.push('Turn-in');
         if (Object.values(s.intents || {}).some((i) => (i.status === 'active' || i.status === 'paused') && i.place === id)) tags.push('Target');
         if (p.dungeon?.real) tags.push('Dungeon');
         if ((p.tags || []).includes('guild_hall')) tags.push('Guild');

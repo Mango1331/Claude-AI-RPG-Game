@@ -4,7 +4,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 ## Aktuelle Entwicklungsgrundlage
 
-- **Figuren- und Skill-Overhaul · Sichtung auf .322** · [Interaktive Galerie, Katalog, Gegenüberstellung und Abnahme](AVERETH_FIGUREN_OVERHAUL/README.md) · Separater Experimentbranch, Gegenreview und Nutzerfreigabe offen.
+- **Figuren- und Skill-Overhaul · .323 auf A0** · [Integration, Reviewkorrekturen und Installation](AVERETH_FIGUREN_OVERHAUL/INTEGRATION_323.md) · [Galerie und Forschung](AVERETH_FIGUREN_OVERHAUL/README.md)
 - **Nachtfalter · .308 auf A0** · [Nutzerentscheidung, Integration und Release-Abnahme](AVERETH_CREATIVE_PLAYGROUND/integration/README.md) · [Kreativstudie](AVERETH_CREATIVE_PLAYGROUND/README.md) · [GPT-Bewertung der Studie](AVERETH_CREATIVE_PLAYGROUND/GPT_GEGENREVIEW.md)
 - **Renderingarchitektur · .307** · [Integration und Nutzerentscheidung](AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md) · [Bericht und Messgrenzen](AVERETH_UI_RENDERING_ARCHITEKTUR/README.md) · [GPT-Gegenreview](AVERETH_UI_RENDERING_ARCHITEKTUR/GPT_GEGENREVIEW.md) · [User35](../testrun_10b/user-20261217-141700-305/REVIEW.md)
 - **Atlas IV · .306** · [Integration auf A0](AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/INTEGRATION_306.md) · [Umsetzung und Aufnahmen](AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/README.md) · [Gegenreview](AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/GPT_GEGENREVIEW.md) · [Korrektur der Adelsviertel](AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/KORREKTUR_AT4_GPT_01.md).

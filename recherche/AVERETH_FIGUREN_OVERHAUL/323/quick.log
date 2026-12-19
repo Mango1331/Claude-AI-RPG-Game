@@ -1,0 +1,12 @@
+
+> avereth-engine@4.3.0-c.6.6.322 test:quick
+> node tools/test_profile.mjs quick -- stage_recipes.test stage_iv_parts.test stage_iv_magic.test stage_iv_gestures.test stage_iv_steel.test stage_iv_contact.test stage_rig_cast.test stage_rig.test stage_atelier.test stage_combat_timeline.test stage_combat_motion.test stage_fx.test u38_bow_growth.test u38_chains.test n10_per.test
+
+node passed (4790 ms) 104/104 · Fehler 0 · Abbruch 0 · Skip 0 · TODO 0
+[test:quick] 4.3.0-c.6.6.322 eae07486+lokal · 15 Dateien · 4.8 s · OK
+Entwicklungssatz, keine Abnahme. Themen: regeln, spielerhoheit, handel, quests, kampf, welt, save, vertraege, buehne, host, werkzeuge
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -1,0 +1,46 @@
+{
+  "browser": "156.0.8078.79",
+  "studies": [
+    {
+      "id": "mage.forked_ember",
+      "frames": [
+        {
+          "variant": "dive",
+          "visible": true
+        },
+        {
+          "variant": "soar",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "mage.folded_road",
+      "frames": [
+        {
+          "variant": "fold",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "ranger.aimed_shot",
+      "frames": [
+        {
+          "variant": "aim",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "warrior.bell_catch",
+      "frames": [
+        {
+          "variant": "bell",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -4,7 +4,13 @@
 
 ## Stand 19.12.2026
 
-**A0 .322 · Technisch geprüft, vor dem persönlichen Test zum GPT-Gegenreview** · [Integration und Abnahme](testrun_10b/user-20261219-100943-320/CODEX_INTEGRATION_322.md) · [`65b5d621`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/65b5d6212d204c3098549ac965643cc2df69a528)
+**A0 .323 · Figuren- und Skill-Overhaul integriert** · [Abnahme, Galerie und Installation](recherche/AVERETH_FIGUREN_OVERHAUL/INTEGRATION_323.md) · [`cd2985d28`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/cd2985d28ce861d1434055a5d26a191f50212e6b)
+
+- Nutzerfreigabe für Figurengestaltung, Baukasten und Elite-/Bossvarianten. [FO-GPT-01 und -02](recherche/AVERETH_FIGUREN_OVERHAUL/GPT_GEGENREVIEW.md) korrigiert. Kampf und Heldenatelier teilen die Rezeptlogik für entwickelte Skills. 35 Rangaufstiege und 60 funktionale Entwicklungen mit Kampfbelegen geprüft.
+- Release **1.245/1.245**, isolierte SillyTavern-Kampagne **81/81**. Die Galerie zeigt 86 Abläufe. Der Bildausschnitt für die Runenbuchfigur und die Beschriftung der gemischten Gruppe sind im Browser geprüft.
+- Ab .322 den Erweiterungsordner vollständig ersetzen. Persönliche Installation unverändert. Keine Änderung an Balance, Modellverträgen oder Medienpaket.
+
+**A0 .322 · Grundlage des Figuren-Overhauls** · [Integration und Abnahme](testrun_10b/user-20261219-100943-320/CODEX_INTEGRATION_322.md) · [`65b5d621`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/65b5d6212d204c3098549ac965643cc2df69a528)
 
 - Blindside, Reedwatch, Bell Ward, Long Measure, Waybinder und Kiln Walker mit sechs neuen Techniken. Alle 97 Paare durch die Erstellung geprüft. Bei neun mehrdeutigen Paaren wartet das System auf die Stilwahl.
 - CS-01 bis CS-04 und U38-GPT-321-01 bis -03 bearbeitet. Waffen und Nebenhand gelten auch für Nachfolger, Handbücher und Praxis. Reale Erwerbswege und P5 → E einschließlich kombinierter Angebote geprüft.
@@ -90,9 +96,9 @@ Release nach Testarchitektur 2.0 bestanden mit 1.041/1.043, ausschließlich die 
 | Zweck | Stand |
 |---|---|
 | Dokumentation und Originale | `main`. Produktcode liegt nur auf Branches. |
-| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .322 `65b5d621` |
-| Aktive Verträge | Engine `4.3.0-c.6.6.322` (`CONTRACT_SINCE` .305) · Planner `plan-c2.1-weapons` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.4-sections` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
-| Experimentreferenzen (nicht mergen) | PULSE II `75747b714` (in .314) · Rendering II `3a50320fc` (Produktteil in .313) · Naturtest-Korrekturen `ce45d067` (in .311) · Nachtfalter `31e058153` (in .308) · Rendering `aee56611a` (in .307) · Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `68210881` (Plan, Labor `0d3af7fb`) · Kontext `c1a49aee` |
+| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .323 `cd2985d28` |
+| Aktive Verträge | Engine `4.3.0-c.6.6.323` (`CONTRACT_SINCE` .305) · Planner `plan-c2.1-weapons` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.4-sections` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
+| Experimentreferenzen (nicht mergen) | Figuren `c116987b8` (in .323) · PULSE II `75747b714` (in .314) · Rendering II `3a50320fc` (Produktteil in .313) · Naturtest-Korrekturen `ce45d067` (in .311) · Nachtfalter `31e058153` (in .308) · Rendering `aee56611a` (in .307) · Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `68210881` (Plan, Labor `0d3af7fb`) · Kontext `c1a49aee` |
 
 Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekannt.
 
@@ -104,7 +110,7 @@ Die Version allein belegt keinen Commit. Lokaler Stand und Prozesse sind unbekan
 
 | Thema | Nächster Schritt |
 |---|---|
-| **Persönlicher Test** | Zuerst unabhängiger GPT-Gegenreview der [.322](testrun_10b/user-20261219-100943-320/CODEX_INTEGRATION_322.md). Danach frischen Chat mit XP ×1 erwägen. [Spielhinweise](testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md#naechster-test) für freie Jagd, Annäherung, Stealth, Rüstungswahl und Waffenwechsel. Balance offen. |
+| **Persönlicher Test** | [Gegenreview .322](testrun_10b/user-20261219-100943-320/GPT_CODEX_INTEGRATION_GEGENREVIEW_322.md) positiv für persönlichen F/E-Test. GPT-322-01 (Razor Cut) und -02 (Stone) bleiben offen. Frischen Chat mit XP ×1 erwägen. [Spielhinweise](testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md#naechster-test) für freie Jagd, Annäherung, Stealth, Rüstungswahl und Waffenwechsel. Balance offen. |
 | **Handel** | Die HU-07/08-Korrektur in `a4b83ba0` hat noch keinen eigenen Gegenreview ([16 §9](recherche/AVERETH_HANDELSARCHITEKTUR/16_UMSETZUNG_STUFE_3.md#9--nachtrag-letzte-korrektur-nach-gpt-gegenreview-18)). Folgeaufträge: Abbau der Wortregeln der Antwortseite und ein Feilschwurf. Die Balancing-Durchsicht der Richtpreise ist offen. |
 | **Ausrüstung** | [Umsetzung .309](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/11_UMSETZUNG_309.md) zur GPT-Gegenreview. Weitere Balance in der nächsten Runde. Persönliche Installation unverändert. |
 | **Quests** | [F/E-Familien](recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) auf A0. Häufigkeiten und Balance offen; höhere Ränge unverändert. Kreative Ideen: [Questwelt](recherche/AVERETH_KREATIVE_QUESTWELT/README.md) (QUEST-19). |

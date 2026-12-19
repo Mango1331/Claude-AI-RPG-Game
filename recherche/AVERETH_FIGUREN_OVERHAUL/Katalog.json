@@ -4722,6 +4722,133 @@
       ]
     },
     {
+      "id": "dyn.ascendant_bell_catch",
+      "name": "Ascendant Bell Catch",
+      "group": "evolution",
+      "records": [
+        "skill"
+      ]
+    },
+    {
+      "id": "dyn.ascendant_wake_cut",
+      "name": "Ascendant Wake Cut",
+      "group": "evolution",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "dyn.ascendant_blind_angle",
+      "name": "Ascendant Blind Angle",
+      "group": "evolution",
+      "records": [
+        "path",
+        "skill"
+      ]
+    },
+    {
+      "id": "dyn.ascendant_reedline_shot",
+      "name": "Ascendant Reedline Shot",
+      "group": "evolution",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "dyn.ascendant_folded_road",
+      "name": "Ascendant Folded Road",
+      "group": "evolution",
+      "records": [
+        "path",
+        "skill"
+      ]
+    },
+    {
+      "id": "dyn.ascendant_forked_ember",
+      "name": "Ascendant Forked Ember",
+      "group": "evolution",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "dyn.ascendant_aimed_shot",
+      "name": "Ascendant Aimed Shot",
+      "group": "evolution",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "dyn.ascendant_power_shot",
+      "name": "Ascendant Power Shot",
+      "group": "evolution",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "dyn.ascendant_quick_slash",
+      "name": "Ascendant Quick Slash",
+      "group": "evolution",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "dyn.ascendant_flame_lance",
+      "name": "Ascendant Flame Lance",
+      "group": "evolution",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "dyn.sweeping_quick_slash",
+      "name": "Sweeping Quick Slash",
+      "group": "evolution",
+      "records": [
+        "attack",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "id": "dyn.rushing_quick_slash",
+      "name": "Rushing Quick Slash",
+      "group": "evolution",
+      "records": [
+        "path",
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "dyn.guarded_aimed_shot",
+      "name": "Guarded Aimed Shot",
+      "group": "evolution",
+      "records": [
+        "attack",
+        "hit"
+      ]
+    },
+    {
+      "id": "dyn.layered_arcane_ward",
+      "name": "Layered Arcane Ward",
+      "group": "evolution",
+      "records": [
+        "skill"
+      ]
+    },
+    {
       "id": "",
       "name": "move",
       "group": "motion",

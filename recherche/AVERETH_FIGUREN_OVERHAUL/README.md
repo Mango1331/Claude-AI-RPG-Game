@@ -1,6 +1,6 @@
 # Avereth · Das Figurenkabinett
 
-**Sichtungskandidat vom 19.12.2026** auf [experiment/figure-overhaul](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/figure-overhaul). Basis ist A0 [65b5d6212](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/65b5d6212d204c3098549ac965643cc2df69a528) mit Version `.322`. [45196ba68](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/45196ba6865d5080137e69155ee7241b42085534) enthält das gesamte Produktdelta. [36bc1ca8f](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/36bc1ca8fc72f9fe8caa601651b3796ad20b424c) ergänzt ausschließlich Sichtung und Messwerkzeuge. Vor Übernahme stehen eine unabhängige Gegenreview und die Nutzerentscheidung aus. A0 und die persönliche Installation blieben unverändert.
+**[A0 .323 · Produktstand, Korrekturen, Abnahme und Installation](INTEGRATION_323.md)** · Die Gestaltung einschließlich Elite- und Bossvarianten ist abgenommen. Die [Gegenreview](GPT_GEGENREVIEW.md) bezieht sich auf den ursprünglichen Kandidaten. Galerie, Katalog, Gruppenbild und Runenbuchbild zeigen die korrigierte Fassung. Filme und ursprüngliche Messergebnisse bleiben beim Experiment auf .322.
 
 ## Sichtung
 
@@ -54,7 +54,7 @@ Die Ränge sind als Formvarianten für jede Familie vorhanden. Ausschließlich d
 3. Den Katalogtest für alle Ränge, die Porträttests für Sichtbarkeit und die tatsächlich betroffenen Gesten ausführen. Im Prüfstand Ruhe, Anlauf, Treffer, Fall, beide Blickrichtungen, eine schmale Ansicht und eine gemischte Gruppe sichten. Die Szene darf nur gebuchte Kontakte darstellen.
 
 
-## Abnahme und Grenzen
+## Abnahme und Grenzen des ursprünglichen Experiments
 
 | Prüfung | Ergebnis |
 |---|---|
@@ -65,17 +65,9 @@ Die Ränge sind als Formvarianten für jede Familie vorhanden. Ausschließlich d
 
 Die Browserprüfung kontrolliert unter anderem sichtbare SVG-Geometrie, Ruheanimationen und Phasen bis nach dem Kontakt. Eine vollständige ästhetische Einzelabnahme jeder Kombination steht dem Nutzer offen. Der verwaltete Chromium sperrt direkte `file://`-Navigation. Die Datei lief unverändert über einen lokalen Ein-Datei-Server mit gesperrten Nebenanfragen. Das ist kein Nachweis für die lokalen Sicherheitsregeln jedes Browsers. Sehr große Gruppen können in kleinen Teilfenstern überlappen. Für die individuelle Prüfung empfiehlt sich die Einzelansicht. Die Filme stammen aus derselben Produktfassung vor einer rein technischen Anpassung der Kulissenreferenzen und der Anordnung der Galerieregler.
 
-## Testinstallation
+## Installation
 
-[Archiv des geprüften Commits](https://github.com/Mango1331/Claude-AI-RPG-Game/archive/45196ba6865d5080137e69155ee7241b42085534.zip) entpacken und den enthaltenen Ordner `avereth-engine` vollständig in das Erweiterungsverzeichnis einer separaten ST-Testinstanz übernehmen. Alternativ enthält das ausgelieferte kompakte `Avereth-Figuren.zip` den lauffähigen Ordner direkt. Dessen SHA-256 lautet `98c8ca6fc5770c67b6548eac3e03efee2a19c3b904075dc23f457ed727a9fb7c`. Das kompakte Paket lässt sich im Repository-Stamm wie folgt erzeugen.
-
-```bash
-git archive --format=zip -o Avereth-Figuren.zip 45196ba6865d5080137e69155ee7241b42085534 \
-  avereth-engine/{README.md,src,content,index.js,style.css,manifest.json,regex,lorebook,presets,schemas,package.json}
-```
-
-ST für den Test beenden, den bisherigen Erweiterungsordner separat sichern, `data/<user>/extensions/avereth-engine/` durch den Testordner ersetzen, ST starten und die Seite vollständig neu laden. Die `manifest.json` liegt direkt in `avereth-engine/`. Der Versionsstring bleibt `.322`. Keine Änderung an Preset, Lorebook, Regex-Konfiguration, Medienpaket oder Spielstand erforderlich. Für die Sichtung allein genügt die HTML-Datei.
-
+[Anleitung für .323](INTEGRATION_323.md#installation-von-322-auf-323) · [Ursprüngliche Testfassung im Archiv](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/7b8019da13d898a5df10cbaae0b1b3a3477d6f4f/recherche/AVERETH_FIGUREN_OVERHAUL)
 
 ## Performance
 

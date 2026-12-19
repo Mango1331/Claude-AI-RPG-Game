@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {loadProductContent} from '../helpers.js';
+import {Game,loadProductContent} from '../helpers.js';
 import {startClasses,startStyles} from '../../src/content.js';
 import {weaponAttackOf} from '../../src/derived.js';
 import {duel,duels,galleryMoves} from '../../tools/stage_gallery/duels.mjs';
@@ -8,6 +8,11 @@ import {battleScore,combatResult,stageSlots} from '../../src/ui/stage/combat-tim
 import {motionOf,recipeFor,phaseAt} from '../../src/ui/stage/combat-recipes.js';
 import {bank} from '../../src/ui/stage/sfx-bank.js';
 import {demoDefinitions} from './stage_recipes_fixtures.js';
+
+import {evolution} from '../../tools/figures/scores.mjs';
+import {atelierModel} from '../../src/ui/stage/atelier/model.js';
+import {practiceScore} from '../../src/ui/stage/atelier/vorschau.js';
+import {developSkill,STEP_ORDER} from '../../src/skill_composer.js';
 
 const content=await loadProductContent();
 const ruleset=content.start.ruleset;
@@ -250,4 +255,117 @@ test('The review bench covers every catalogue skill and replays materials withou
     }
     assert.deepEqual([...heads].sort(),['barbed','frost','piercing']);
     for(const v of ['return','snap','aim','reed','power'])assert.ok(takes.has(v),v);
+});
+
+function rehearsal(api,id){
+    const model=atelierModel({...api,chat:[]});
+    return practiceScore(model.avatar,model.skills.find(s=>s.id===id));
+}
+function identity({recipe:r}){
+    const {sigil,fletching,...material}=r.parts; // the outer ornament can grow
+    return [r.pose,r.fx,r.variant,r.element,r.sound,r.charge,r.projectile,r.area,material];
+}
+
+test('FO-01 | every calibrated catalogue evolution retains its signature in combat and rehearsal',()=>{
+    const checked=new Set();
+    for(const [id,base] of content.skills){
+        if(!base.complexity||base.basic||base.item||base.weapon_attack||base.rank!=='F')continue;
+        const {definition,...setup}=evolution(content,id,'rank');
+        const original=duel(content,id,{...setup,study:true});
+        const next=duel(content,definition.id,{...setup,definition});
+        const actions=(x,key)=>battleScore(x.result).filter(b=>b.e.skill===key);
+        const first=actions(original,id),second=actions(next,definition.id);
+        assert.ok(first.length,id);
+        assert.deepEqual(second.map(identity),first.map(identity),id);
+        const preview=rehearsal(next.api,definition.id);
+        assert.deepEqual(preview.map(identity),rehearsal(original.api,id).map(identity),id);
+        // Long Lunge springs only with a real approach, never against a stationary mark.
+        if(id!=='rogue.long_lunge')assert.deepEqual(preview.map(identity),second.map(identity),id);
+        for(const [i,b] of second.entries()){
+            checkBeat(b);
+            assert.equal(b.recipe.id,definition.id);
+            assert.equal(b.e.motion.signature,id);
+            assert.ok(b.recipe.scale>first[i].recipe.scale,id);
+            assert.equal(preview[i].recipe.scale,b.recipe.scale,id);
+        }
+        checked.add(id);
+    }
+    for(const id of ['warrior.bell_catch','warrior.wake_cut','rogue.blind_angle','rogue.reedline_shot',
+        'mage.folded_road','mage.forked_ember','ranger.aimed_shot','ranger.power_shot',
+        'warrior.quick_slash','mage.flame_lance'])assert.ok(checked.has(id),id);
+    assert.ok(checked.size>=35);
+});
+
+test('FO-01 | a chain combines delivery, protection and rank without inventing contacts',()=>{
+    const study=(id,step,extra={})=>{
+        const opts=evolution(content,id,step);
+        const {api,result,skill,record}=duel(content,opts.definition.id,{...opts,...extra});
+        const score=battleScore(result),action=score.find(b=>b.e.skill===skill.id);
+        assert.deepEqual(score.flatMap(b=>b.hits.map(h=>h.target)),(record.strikes||[]).map(h=>h.target));
+        assert.deepEqual(identity(action),identity(rehearsal(api,skill.id)[0]));
+        return {score,action,api,skill};
+    };
+    const crowd=study('warrior.quick_slash','crowd',{bystander:true});
+    const {recipe:r,hits}=crowd.action;
+    assert.deepEqual([r.pose,r.fx,r.sound,r.area,hits.length],['quick','cleave','quick',true,2]);
+    assert.ok(r.scale>fixture('warrior.quick_slash').actions[0].recipe.scale);
+    const {def,errors}=developSkill(crowd.api.state,content,crowd.skill,'rank');
+    assert.deepEqual(errors,[]);
+    const up=battleScore(duel(content,def.id,{hero:'warrior',definition:def}).result)[0];
+    assert.deepEqual(identity(up),identity(crowd.action));
+    assert.ok(up.recipe.scale>r.scale);
+    const close=study('warrior.quick_slash','closing');
+    assert.deepEqual(close.score.map(b=>b.e.kind),['path','attack']);
+    assert.equal(close.action.recipe.pose,'quick');
+    const guard=study('ranger.aimed_shot','riposte',{arrow:'frost'}).action.recipe;
+    assert.deepEqual([guard.variant,guard.recoverGuard,guard.parts.fletching],['aim',true,'frost']);
+    const parry=study('warrior.deflect','layered').action.recipe;
+    assert.deepEqual([parry.pose,parry.sound,parry.layered],['deflect','deflect','guard']);
+    const ward=study('mage.arcane_ward','layered').action.recipe;
+    assert.deepEqual([ward.fx,ward.layered,ward.parts.barrier],['ward','guard','shell']);
+});
+
+test('FO-01 | generated skills keep material without trusting names, unsupported keys or incompatible roots',()=>{
+    for(const d of demoDefinitions){
+        const {api,skill,actions}=fixture(d.id,d);
+        const {def,errors}=developSkill(api.state,content,skill,'rank');
+        assert.deepEqual(errors,[]);
+        const next=fixture(def.id,def);
+        assert.deepEqual(next.actions.map(identity),actions.map(identity));
+        assert.deepEqual(rehearsal(next.api,def.id).map(identity),actions.map(identity));
+        assert.ok(next.actions[0].recipe.scale>actions[0].recipe.scale);
+    }
+    const custom={...demoDefinitions[3],effects:[{kind:'damage_reduction_next',pct:15,until:'own_next_turn'}]};
+    const {api,skill}=fixture(custom.id,custom);
+    const {def}=developSkill(api.state,content,skill,'layered',{origin:{kind:'evolution'}});
+    const parry=fixture(def.id,def).actions[0].recipe;
+    assert.deepEqual([parry.pose,parry.sound,parry.layered],['deflect','deflect','ward']);
+    for(const base_skill of ['private NPC','__proto__','weapon.strike','mage.folded_road','mage.arcane_wave','warrior.quick_slash']){
+        const m=motionOf({...demoDefinitions[0],name:'Forked Ember',base_skill});
+        assert.deepEqual(m,motionOf(demoDefinitions[0]));
+    }
+});
+
+test('FO-01 | every applicable step on a calibrated technique uses the executed shape and receipt',()=>{
+    const game=new Game(content);
+    game.input('Mage');
+    let checked=0;
+    for(const [id,base] of content.skills){
+        if(!base.complexity||base.basic||base.item||base.weapon_attack)continue;
+        for(const step of STEP_ORDER){
+            if(!developSkill(game.state,content,base,step,{origin:{kind:'evolution'}}).def)continue;
+            const opts=evolution(content,id,step);
+            const {result,record,skill,api}=duel(content,opts.definition.id,opts);
+            const actions=battleScore(result).filter(b=>b.e.skill===skill.id);
+            assert.ok(actions.length,id);
+            for(const b of actions){
+                assert.equal(b.e.motion.signature,id,step);
+                assert.equal(b.recipe.area,skill.effects.some(e=>e.kind==='area'),id);
+            }
+            assert.deepEqual(actions.flatMap(b=>b.hits.map(h=>h.target)),(record.strikes||[]).map(h=>h.target));
+            if(id!=='rogue.long_lunge')assert.deepEqual(actions.map(identity),rehearsal(api,skill.id).map(identity),id);
+            checked++;
+        }
+    }
+    assert.ok(checked>=60);
 });

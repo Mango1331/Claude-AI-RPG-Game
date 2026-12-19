@@ -1,3 +1,5 @@
+import {Game} from '../../tests/helpers.js';
+import {developSkill} from '../../src/skill_composer.js';
 import {duel} from '../stage_gallery/duels.mjs';
 import {demoDefinitions} from '../../tests/ui/stage_recipes_fixtures.js';
 import {startClasses,startStyles} from '../../src/content.js';
@@ -27,7 +29,31 @@ export function scores(c){
     for(const fx of c.gear.ammunition.effects)
         add('ranger.twin_shot',{hero:'rogue',styleId:'rogue.bow',arrow:fx.id},'munition','Twin Shot · '+fx.name);
     for(const definition of demoDefinitions)add(definition.id,{definition},'dynamic');
+    for(const [id,step] of [
+        ...['warrior.bell_catch','warrior.wake_cut','rogue.blind_angle','rogue.reedline_shot',
+            'mage.folded_road','mage.forked_ember','ranger.aimed_shot','ranger.power_shot',
+            'warrior.quick_slash','mage.flame_lance'].map(id=>[id,'rank']),
+        ['warrior.quick_slash','crowd'],['warrior.quick_slash','closing'],
+        ['ranger.aimed_shot','riposte'],['mage.arcane_ward','layered']
+    ]){
+        const {definition,hero,styleId}=evolution(c,id,step);
+        add(definition.id,{definition,hero,styleId},'evolution');
+    }
     for(const kind of ['move','sprint','sidestep'])add('',{hero:'warrior',action:{kind,dir:'closer'}},'motion',kind);
     add('mage.arcane_ward',{reply:true},'motion','Arcane Ward · Absorption');
     return {kits,cases};
+}
+
+// Use the same composer and learning path as in the game. Only the sheet,
+// encounter and player's choice of development are supplied by the bench.
+export function evolution(c,id,step){
+    const base=c.skills.get(id);
+    const family=id.split('.')[0];
+    const hero=({guardian:'warrior',duelist:'rogue',ranger:'rogue'})[family]||family;
+    const styleId=base.ammo?'rogue.bow':startStyles(c,hero).find(s=>s.pool.includes(id))?.id;
+    const g=new Game(c);
+    g.input(hero);
+    const {def,errors}=developSkill(g.state,c,base,step,{origin:{kind:'evolution'}});
+    if(!def)throw Error(id+' '+step+' '+errors.join(', '));
+    return {definition:def,hero,styleId};
 }

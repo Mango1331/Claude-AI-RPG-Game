@@ -119,7 +119,7 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     const age = (elapsed - contact) / 1000;
     const progress = elapsed / duration;
     const hand = source.crystal || { x: source.x + (source.facing || 1)*source.height*.26, y: source.y - source.height*.16 };
-    const quick = ['fang','quick','cut','razor','guarded','thrust','lunge','fan','dodge','deflect','bow'].includes(fx);
+    const quick = ['fang','quick','cut','razor','guarded','thrust','lunge','fan','dodge','deflect','bow'].includes(recipe.pose||fx);
     const colors = element==='arcane' ? ink(fx,'arcane') : ink(element,quick?'steel':'gold');
     const r = Math.min(127, Math.max(29, source.height*.44)) * scale;
     // A single wave has the same outline regardless of interior targets.
@@ -150,6 +150,14 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     else if (attack) {
         steel(c, data);
         if ((fx === 'charge' || fx === 'storm') && age < .24) footwork(c, data);
+    }
+    // A defensive extension belongs to the confirmed action, never to
+    // each individual target or each intermediate contact in a combo.
+    if(age>=0 && ((recipe.recoverGuard && attack && hits.length) || (recipe.layered && e.kind==='skill'))){
+        if(recipe.layered==='ward'){
+            const fade=ease(age/1.13);
+            barrier(c,source,ink('ward','arcane'),ease(age/.26)*(1-fade),data.time,false,false,fade);
+        }else defend(c,{...data,fx:'guarded',r:r*1.14});
     }
     if (healing) mend(c,source,ink('mend'),age/Math.min(.94,(duration-contact)*.001));
     if (age >= 0) for (const [i,actor] of targets.entries()) {

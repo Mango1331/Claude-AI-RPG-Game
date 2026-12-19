@@ -44,6 +44,7 @@ export function duel(content,id,{definition,weapon,armor,offhand,action,reply,en
         book(grant.events);
     }
     if (definition) {
+        if(definition.rank==='E')g.state.entities.pc.sheet.level=content.rules.ranks.bands.find(b=>b.rank==='E').min;
         const d=defineSkill(g.state,content,definition);
         assert.deepEqual(d.errors,[]);
         book(d.events);

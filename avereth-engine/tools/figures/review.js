@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id);
 const {animals,kits,cases}=library;
 animals.push({family:'veil',species:'Unbekannte Gestalt',type:'unknown',sources:['Ersatz']});
 const names={herd:'Huftiere',prowler:'Raubtiere',small:'Kleintiere',wing:'Flügeltiere',hybrid:'Flügelvierbeiner',shell:'Panzer & Amphibien',swarm:'Gliederfüßer',coil:'Schlangen & Würmer',tide:'Wasserwesen',grotto:'Grotte & Geister',giant:'Steinriesen',biped:'Zweibeiner',veil:'Unbekannt'};
-const titles={warrior:'Warrior',mage:'Mage',rogue:'Rogue',guardian:'Guardian',duelist:'Duelist',ranger:'Ranger',weapon:'Waffen',item:'Gegenstände',munition:'Spezialmunition',dynamic:'Erlernte Techniken',motion:'Position & Schutz'};
+const titles={warrior:'Warrior',mage:'Mage',rogue:'Rogue',guardian:'Guardian',duelist:'Duelist',ranger:'Ranger',weapon:'Waffen',item:'Gegenstände',munition:'Spezialmunition',dynamic:'Erlernte Techniken',evolution:'Entwicklung & Rang E',motion:'Position & Schutz'};
 const gradeNames={normal:'Normal',elite:'Elite',boss:'Boss'};
 const roles=['Clerk','Blacksmith','Temple Warden','Herbalist','Trader','Innkeeper','Registrar','Traveller','Alchemist','Villager'];
 const people=kits.map(k=>({...k,kind:'pc',id:'pc'})).concat(roles.map((name,i)=>({name,kind:'npc',role:name,resident:After.resident(3346+i*32910199,name,i===2?'':i%2?'man':'woman','',i===4,i===1)})));
@@ -49,7 +49,7 @@ function dress(a){
         weapon:w==='none'?'':w==='shield'?'sword':w==='book'?'focus':w};
 }
 function enemy(i){
-    const x=profile(),species=i?groupTypes[(i-1)%groupTypes.length]:x.species;
+    const x=profile(),others=groupTypes.filter(s=>s!==x.species),species=i?others[(i-1)%others.length]:x.species;
     const grade=val('grade')==='mixed'?variants[(i+2)%3]:val('grade');
     return {kind:'monster',species,label:!i&&x.name?x.name:species,grade};
 }
@@ -67,6 +67,7 @@ function encounter(second){
 }
 function combat(lib,host,audible,second){
     const result=encounter(second),score=lib.battleScore(result);
+    host.classList.toggle('many',result.cast.length>=5);
     let at=0;
     for(const b of score){
         b.start=at;

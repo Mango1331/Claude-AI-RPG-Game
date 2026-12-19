@@ -91,9 +91,35 @@ try{
     await set({skill:'mage.forked_ember',t:.23});await shot('Funkenflug');
     await set({skill:'ranger.power_shot',species:'spring bear',place:'quarry',t:.30,mode:'both'});await shot('Bogen');
     await set({skill:'mage.arcane_wave',grade:'mixed',count:6,place:'crypt',t:.42});await shot('Gruppe');
-    await set({tab:'actors',actor:2,place:'street',move:'ward',t:.33});await shot('Runenbuch');
+    const framing=await page.evaluate(()=>{
+        const rects=selector=>Array.from(document.querySelectorAll('#screen '+selector),x=>x.getBoundingClientRect());
+        const labels=rects('.ac-vitals'),bodies=rects('.ac-facing');
+        const overlap=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+        return {labels:labels.length,overlap:labels.some((a,i)=>labels.slice(i+1).some(b=>overlap(a,b))||
+            bodies.some(b=>overlap(a,b)))};
+    });
+    assert.deepEqual(framing,{labels:7,overlap:false});
+    async function checkBook(){
+        await set({tab:'actors',actor:2,place:'street',move:'ward',t:.33});
+        const visible=await page.evaluate(()=>{
+            const view=document.querySelector('#screen .view').getBoundingClientRect();
+            const rig=document.querySelector('#screen .portrait svg.avs-rig');
+            if(document.querySelector('#zoom').valueAsNumber!==1)return false;
+            for(const t of [0,.33,.6,.92]){
+                bench.seek(t);
+                const box=rig.getBBox(),m=rig.getScreenCTM();
+                if(box.x*m.a+m.e<view.left||(box.x+box.width)*m.a+m.e>view.right||
+                    box.y*m.d+m.f<view.top||(box.y+box.height)*m.d+m.f>view.bottom)return false;
+            }
+            bench.seek(.33);
+            return true;
+        });
+        assert.ok(visible,'Waybinder at normal zoom');
+    }
+    await checkBook();await shot('Runenbuch');
     for(const width of [720,390]){
         await page.setViewportSize({width,height:820});
+        await checkBook();
         await set({skill:'rogue.reedline_shot',species:'vault ray',mode:'both',t:.26});
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
         assert.equal(overflow,0,'page width '+width);
@@ -102,7 +128,7 @@ try{
     assert.ok(Number(await page.inputValue('#time'))>0);
     await page.click('#play');
     assert.deepEqual(errors,[]);
-    const check={browser:browser.version(),...stats,widths:[1360,720,390],errors};
+    const check={browser:browser.version(),...stats,framing,bookAt1x:true,widths:[1360,720,390],errors};
     console.log(check);write(join(dir,'Browser.json'),JSON.stringify(check,null,2)+'\n');
     if(process.argv.includes('--record')){
         await page.setViewportSize({width:1280,height:800});

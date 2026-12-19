@@ -9,6 +9,7 @@ import {icon,art} from './zeichen.js';
 import {scales} from './sternbild.js';
 import {heavens} from './sterne.js';
 import {scribe} from './buch.js';
+import {recipeFor} from '../combat-recipes.js';
 import {animate} from './vorschau.js';
 
 import {allocation,atelierModel,slots as equipmentSlots} from './model.js';
@@ -39,11 +40,15 @@ const meter=(v,max,kind='')=>`<span class="meter ${kind}"><i style="width:${Math
 const options=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}" ${k===v?'selected':''}>${escape(t)}</option>`).join('');
 const select=(key,o,v,t)=>`<select data-select="${key}" ${hint(t)}>${options(o,v)}</select>`;
 const sig=(title,body='')=>`<div class="eyebrow">${title}</div>${body}`;
-const focusArt=s=>s.ammo?'bow':s.offhand==='shield'?'shield':s.motion?.shape==='blink'?'blink':s.name.match(/Lance/)?'lance':s.name.includes('Ember')?'flame':s.name==='Twin Needles'?'knife':
-    s.name==='Deflect'?'shield':s.name==='Cleave'?'axe':s.name==='Long Lunge'?'spear':s.name==='Razor Cut'?'knife':
-    s.motion?.shape==='wave'?'wave':s.name.includes('Ward')||s.name==='Storm Shell'?'ward':s.name==='Blink'?'blink':s.attack?.damage_type==='physical'?'sword':'spark';
-const badge=(s,size)=>art(focusArt(s),size,s.name.includes('Frost')||s.name.includes('Rimed')?193:
-    s.name==='Arcane Wave'?255:s.name==='Arcane Ward'?220:s.name==='Arcane Bolt'?208:s.name==='Focused Ward'?37:s.name==='Storm Shell'?281:undefined);
+function badge(s,size){
+    const {fx,element}=recipeFor({kind:s.attack?'attack':'skill',motion:s.motion,skill:s.id});
+    const icon={bow:'bow',blink:'blink',flame:'lance',fang:'knife',deflect:'shield',cleave:'axe',
+        lunge:'spear',razor:'knife',wave:'wave',ward:'ward',focus:'ward'}[fx];
+    const hue={wave:255,ward:220,bolt:208,focus:37}[fx];
+    return art(s.ammo?'bow':s.offhand==='shield'?'shield':icon||
+        (element==='fire'?'flame':s.attack?.damage_type==='physical'?'sword':'spark'),size,
+        element==='ice'?193:element==='lightning'?281:element==='fire'?undefined:hue);
+}
 const thing=(s,fig)=>{
     if(s.slot==='offhand')return 'shield';
     if(s.slot==='weapon')return propType(s.name)||fig?.weapon||'sword';
@@ -188,7 +193,7 @@ function character(){
           ${pc.freePoints?btn(false,'decrease'):''}<strong>${attrs[k]}</strong>${pc.freePoints?btn(true,'increase'):''}</div>`;
     }).join('');
     const tags=state.passives;
-    const upgrades=thin.evolution?`<div class="feature">${badge({name:'Arcane Ward'},38)}
+    const upgrades=thin.evolution?`<div class="feature">${badge({id:'mage.arcane_ward'},38)}
         <span>${escape(thin.evolution.name)}<small>Class trait · ${escape(thin.evolution.description)}</small></span></div>`:'';
     return `<div class="growth">${heading('Attributes',pc.freePoints?`<span class="pill" aria-live="polite">${icon('xp',14)} ${left} / ${pc.freePoints} available</span>`:'')}
         <div class="attrs">${rows}</div>

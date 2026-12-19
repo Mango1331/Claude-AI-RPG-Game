@@ -39,9 +39,13 @@ const timing = {
     enter:    beat(160,750,920,'encounter'),
 };
 
-// Unique, authored gestures of the three active pools, not the old class
-// defaults. A class's ordinary physical swing can follow its visible prop.
+// Catalogue gestures, including older techniques that can still develop.
+// A class's ordinary physical swing can follow its visible prop.
 const fixed = {
+    'ranger.aimed_shot':'bow','ranger.power_shot':'bow','ranger.quick_shot':'bow','ranger.twin_shot':'bow',
+    'ranger.focus_aim':'guard','ranger.quickstep':'dodge','rogue.feint':'guard','duelist.feint':'guard',
+    'guardian.bulwark':'guard','guardian.brace':'guard','guardian.shield_charge':'charge','guardian.endure':'deflect',
+    'duelist.guarded_thrust':'guarded','duelist.evasive_step':'dodge',
     'warrior.bell_catch':'guard','warrior.wake_cut':'guarded','rogue.blind_angle':'dodge',
     'mage.folded_road':'blink','mage.forked_ember':'bolt','rogue.reedline_shot':'bow',
     'guardian.shield_strike':'charge','guardian.heavy_bash':'heavy','warrior.power_strike':'heavy',
@@ -61,6 +65,11 @@ const magic = new Set(['stone','bolt','wave','spark','flame','ward','focus','bli
 const projectiles = new Set(['stone','bolt','wave','spark','flame','bow','fan']);
 const areas = new Set(['wave','cleave','fan']);
 
+const defenses=new Map([
+    ['barrier','ward'],['temp_def','guard'],['temp_mdef','guard'],
+    ['incoming_damage_reduction','deflect'],['damage_reduction_next','deflect']
+]);
+
 // An allowlisted projection of the public, executed skill. No free text
 // (including its flavour), stat, formula, unspent strike or origin is copied.
 export function motionOf(skill) {
@@ -71,28 +80,56 @@ export function motionOf(skill) {
     const area = kinds.has('area');
     const tags = Array.isArray(skill.tags) ? skill.tags : [];
     const precise = tags.includes('Precision');
+    // The composer appends protection to the existing effect. Keep its
+    // order even for generated techniques with no catalogue ancestor.
+    const layers=skill.attack?[]:[...kinds].filter(k=>defenses.has(k)).map(k=>defenses.get(k));
     let shape;
     if (skill.attack) {
         if (magical) shape = area ? 'wave' : 'bolt';
         else if (skill.attack.damage_type==='physical') {
             if (skill.ammo) shape = 'bow';
+            else if (area) shape = skill.range?.band==='ENGAGED' ? 'cleave' : 'fan';
             else if (skill.attack.uses==='MATK') shape = 'stone';
             else if (kinds.has('post_attack_temp_mdef')) shape = 'storm';
-            else if (area) shape = skill.range?.band==='ENGAGED' ? 'cleave' : 'fan';
-            else if (kinds.has('post_attack_temp_def')) shape = 'guarded';
             else if (skill.range?.extra_band) shape = precise ? 'lunge' : 'charge';
             else if (precise) shape = 'thrust';
+            else if (kinds.has('post_attack_temp_def') && !skill.dynamic) shape = 'guarded';
             else shape = 'strike';
         }
     } else if (kinds.has('reposition')) shape = tags.includes('Arcane') ? 'blink' : 'dodge';
-    else if (kinds.has('barrier')) shape = 'ward';
-    else if (kinds.has('incoming_damage_reduction') || kinds.has('damage_reduction_next')) shape = 'deflect';
-    else if (kinds.has('temp_def') || kinds.has('temp_mdef')) shape = 'guard';
+    else shape=layers[0];
     if (!shape && kinds.has('next_attack_buff')) shape='guard';
     if (!shape) return null;
-    const complexity=skill.complexity===3 ? 1.15 : skill.complexity===2 ? 1.06 : 1;
-    const accent=['S','A','B','C'].includes(skill.rank)?1.21:['D','E'].includes(skill.rank)?1.11:1;
-    return {shape,element:element || null,area,scale:magical?Math.max(complexity,accent):complexity};
+    // Rank and complexity have independent, bounded visual budgets.
+    const rank=Math.max(0,['F','E','D','C','B','A','S'].indexOf(skill.rank));
+    const complexity=skill.complexity===3?2:skill.complexity===2?1:0;
+    const scale=1+(rank*5+complexity*6)/100;
+    const motion={shape,element:element || null,area,scale};
+    // Only the engine's catalogue root can select a signature. A generated
+    // id, origin, custom name or arbitrary parent text never enters the key.
+    const key=skill.base_skill;
+    if(typeof key==='string' && Object.hasOwn(fixed,key) && !key.endsWith('.basic_attack') &&
+        !key.startsWith('weapon.') && !key.startsWith('item.') && compatible(fixed[key],shape))
+        motion.signature=key;
+    if(kinds.has('post_attack_temp_def')||kinds.has('post_attack_temp_mdef'))motion.recoverGuard=true;
+    if(layers.length>1)motion.layered=layers.slice(1).includes('ward')?'ward':'guard';
+    return motion;
+}
+
+// Family boundaries prevent a malformed ancestor from turning a reposition
+// into an attack, an arrow into steel, or an expired area into another wave.
+function family(fx){
+    if(['ward','focus','guard','deflect'].includes(fx))return 'protection';
+    if(['dodge','blink'].includes(fx))return 'movement';
+    if(['bolt','wave','flame','spark'].includes(fx))return 'magic';
+    if(['stone','bow'].includes(fx))return fx;
+    return 'steel';
+}
+function compatible(root,current){
+    if(family(root)!==family(current))return false;
+    if(areas.has(root)&&!areas.has(current))return false;
+    if(root==='ward'||root==='focus')return current==='ward';
+    return true;
 }
 
 function physical(weapon, fallback) {
@@ -108,16 +145,16 @@ function physical(weapon, fallback) {
     }
 }
 
-function design(e,actor) {
+function design(e,actor,key) {
     if (e.kind==='enter') return ['enter','action'];
     if (e.kind==='end') return [!e.pcDead && !e.pcEscaped && e.reason!=='negotiated' &&
         !e.escaped?.length && e.defeated?.length ? 'victory' : 'idle','action'];
     if (e.kind==='sidestep') return ['sidestep','action'];
     if (e.kind==='path' && !e.skill) return [e.via!=null || e.step==='sprint' ? 'run' : 'walk','action'];
     if (!['attack','skill','path'].includes(e.kind)) return ['idle','action'];
-    if (Object.hasOwn(fixed,e.skill)) {
-        const base = fixed[e.skill];
-        if (['weapon.strike','warrior.basic_attack','rogue.basic_attack'].includes(e.skill))
+    if (Object.hasOwn(fixed,key)) {
+        const base = fixed[key];
+        if (['weapon.strike','warrior.basic_attack','rogue.basic_attack'].includes(key))
             return [actor?.kind==='pc' && actor.weapon===''?'fist':physical(actor?.weapon,base),'fixed'];
         return [base,'fixed'];
     }
@@ -137,17 +174,25 @@ function design(e,actor) {
 // 'strike' is zero-based among the actual hits on one target. A band
 // including several figures gets a single beat and a single release.
 export function recipeFor(e,actor,hits=[],strike=0,count=1,prior) {
-    const [fx,source] = design(e,actor);
-    const shot=fx==='bow' ? (strike?'return':count>1?'snap':({
+    const motion=e.motion;
+    const key=motion?.signature || e.skill;
+    const [gesture,source]=design(e,actor,key);
+    // Area is a delivery layer. Retain the compatible gesture, material and
+    // cue, but let the executed shape, band and contacts drive the footprint.
+    const spread=source==='fixed' && motion?.area && areas.has(motion.shape) && !areas.has(gesture);
+    const fx=spread?motion.shape:gesture;
+    const shot=fx==='bow' ? (strike?'return':({
         'ranger.quick_shot':'snap','ranger.aimed_shot':'aim','ranger.power_shot':'power','rogue.reedline_shot':'reed'
-    })[e.skill] || (e.band==='LONG'?'highBow':'draw')):null;
+    })[key] || (count>1?'snap':e.band==='LONG'?'highBow':'draw')):null;
     const base=shot==='snap'||shot==='return'?beat(695,1220,1160,'bow'):
         shot==='power'?beat(1040,1550,1520,'bow',1.14):
         shot==='reed'?beat(908,1530,1470,'bow'):timing[fx];
     const projectile = projectiles.has(fx);
-    const composed = source==='composed' ? e.motion : null;
-    const element = (e.skill==='mage.forked_ember'||e.skill==='item.scorchburst')?'fire':composed?.element || (fx==='stone' ? 'earth' : fx==='flame' ? 'fire' : magic.has(fx) ? 'arcane' : 'neutral');
-    const scale = Math.min(1.35,base.scale*(composed?.scale || 1));
+
+    const fire=key==='mage.forked_ember'||key==='item.scorchburst'||gesture==='flame';
+    const element=fire?'fire':motion?.element || (gesture==='stone'?'earth':magic.has(gesture)?'arcane':'neutral');
+    const intensity=(source==='fixed'||source==='composed') ? motion?.scale||1 : 1;
+    const scale=base.scale+(1.54-base.scale)*(intensity-1);
     const critical = hits.some(h=>h.critical);
     const impact = !hits.length ? null : hits.some(h=>h.absorbed>0) ? 'absorb' : critical ? 'critical' :
         element==='fire' ? 'burn' : ['heavy','cleave','charge','storm','stone'].includes(fx) ? 'impact' : 'hit';
@@ -160,20 +205,25 @@ export function recipeFor(e,actor,hits=[],strike=0,count=1,prior) {
     const recovery = hits.some(h=>h.defeated) ? Math.max(2560,base.release+750) :
         strike+1<count ? 780 : base.release;
     const duration = contact + recovery;
-    const parts=partsFor(fx,element,scale);
-    illuminate(parts,element,e.motion?.scale);
+    const parts=partsFor(fx,element,fx==='ward'?base.scale:scale);
+    if(spread){
+        const original=partsFor(gesture,element,scale);
+        for(const slot of ['charge','sigil','steel','echo','particles'])
+            if(original[slot]!=='off'&&parts[slot]!=='off')parts[slot]=original[slot];
+    }
+    illuminate(parts,element,intensity);
     // Keep family defaults for learned and generated actions. In particular a
     // spear thrust and the fixed Rogue attack can share a pose, but not a take.
     let variant=shot||undefined;
     if(fx==='bow' && ['piercing','barbed','frost'].includes(e.motion?.fletching))
         parts.fletching=e.motion.fletching;
-    if(fx==='guard' && e.skill==='ranger.focus_aim')variant='sight';
-    if(fx==='guard' && ['rogue.feint','duelist.feint'].includes(e.skill))variant='feint';
-    if(fx==='guard' && e.skill==='guardian.bulwark')variant='low';
-    if(fx==='dodge' && e.skill==='ranger.quickstep')variant='bound';
+    if(fx==='guard' && key==='ranger.focus_aim')variant='sight';
+    if(fx==='guard' && ['rogue.feint','duelist.feint'].includes(key))variant='feint';
+    if(fx==='guard' && key==='guardian.bulwark')variant='low';
+    if(fx==='dodge' && key==='ranger.quickstep')variant='bound';
     if(fx==='bolt' && actor?.book)parts.sigil='dial';
     if(e.kind==='sidestep')variant='duck';
-    if(source==='fixed')switch(e.skill){
+    if(source==='fixed')switch(key){
         // Each beat corresponds to an actual strike in the receipt. No second cut on an early defeat.
         case 'warrior.bell_catch':variant='bell';break;
         case 'warrior.wake_cut':variant='wake';break;
@@ -181,7 +231,7 @@ export function recipeFor(e,actor,hits=[],strike=0,count=1,prior) {
         case 'mage.folded_road':variant='fold';break;
         case 'mage.forked_ember':
             variant=strike?'soar':'dive';
-            Object.assign(parts,{core:'firebird',path:strike?'high':'weave',impact:strike?'jet':'flare',sigil:'knot'});
+            if(!spread)Object.assign(parts,{core:'firebird',path:strike?'high':'weave',impact:strike?'jet':'flare',sigil:'knot'});
             break;
         case 'guardian.shield_strike':variant='low';break;
         case 'guardian.heavy_bash':variant='shoulder';break;
@@ -202,9 +252,11 @@ export function recipeFor(e,actor,hits=[],strike=0,count=1,prior) {
             break;
     }
     const drank=e.kind==='item'&&e.restore?.amount>0&&e.restore.after-e.restore.before===e.restore.amount;
-    return {id:e.skill || 'action.'+e.kind,source,pose:drank?'ease':fx,fx,element,scale,projectile,area:areas.has(fx),
+    return {id:e.skill || 'action.'+e.kind,source,pose:drank?'ease':gesture,fx,element,scale,projectile,area:areas.has(fx),
+        recoverGuard:!!motion?.recoverGuard&&fx!=='guarded'&&strike===count-1,
+        layered:motion?.layered,
         windup,contact,duration,peak:(projectile ? windup : contact)/duration,
-        parts,variant,sound:variant==='bell'?'rim':element==='fire'&&fx==='bolt'?'flame':base.sound,
+        parts,variant,sound:variant==='bell'?'rim':element==='fire'&&fx==='bolt'?'flame':spread?timing[gesture].sound:base.sound,
         charge,impact,strike,count};
 }
 

@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {Game} from '../../tests/helpers.js';
 import {demoDefinitions} from '../../tests/ui/stage_recipes_fixtures.js';
-import {skillOf,startClasses,starterPool} from '../../src/content.js';
+import {skillOf,startClasses,startStyles} from '../../src/content.js';
 import {defineSkill,learnSkill} from '../../src/skills.js';
 import {applyEvent} from '../../src/state.js';
 import {scaleCreature} from '../../src/npcgen.js';
@@ -15,14 +15,32 @@ const sets={
     forest:'wolf',quarry:'ogre',road:'goblin',warrens:'goblin',sanctum:'skeleton',crypt:'skeleton'
 };
 
+// The gallery compares the 24 individually authored gestures across builds, including Razor Cut (now a manual).
+export function galleryMoves(content,cls) {
+    const names={
+        warrior:'basic_attack heavy_slash guard cleave quick_slash charge deflect stormstep',
+        mage:'basic_attack arcane_bolt arcane_ward flame_lance arcane_wave blink focused_ward thunderstone',
+        rogue:'basic_attack razor_cut piercing_thrust long_lunge evasive_step fan_of_blades guarded_cut twin_fang',
+    };
+    return names[cls].split(' ').map(k=>cls+'.'+k).filter(id=>content.skills.has(id));
+}
+
 export function duel(content,id,{definition,weapon,armor,offhand,action,reply,engaged,bystander,scene='warrens',hero}={}) {
-    const cls=hero || (definition ? definition.tags.includes('Precision')?'rogue':'mage' : id.split('.')[0]);
+    const cls=hero || (definition ? definition.tags.includes('Precision')?'rogue':'mage' :
+        startClasses(content,content.start.ruleset).find(k=>startStyles(content,k.id).some(st=>st.pool.includes(id)))?.id || id.split('.')[0]);
     const g=new Game(content);
     g.input(cls);
-    const pool=starterPool(content,cls,g.state);
+    const styles=startStyles(content,cls);
+    const style=styles.find(x=>x.pool.includes(id)) || styles[0];
+    const pool=style.pool;
     const choice=pool.includes(id)?[id,pool.find(k=>k!==id)]:pool.slice(0,2);
-    g.input(choice.map(k=>skillOf(content,k).name).join(' + '));
+    g.input(style.name+': '+choice.map(k=>skillOf(content,k).name).join(' + '));
     const book=events=>events.forEach(e=>applyEvent(g.state,e));
+    if (content.rules.growth.sources.manual_skills.includes(id) && !g.state.entities.pc.sheet.skills[id]) {
+        const grant=learnSkill(g.state,content,'pc',id);
+        assert.deepEqual(grant.errors,[]);
+        book(grant.events);
+    }
     if (definition) {
         const d=defineSkill(g.state,content,definition);
         assert.deepEqual(d.errors,[]);
@@ -90,7 +108,7 @@ export function duels(content) {
             mage:['road','warrens','sanctum','forest','crypt','quarry','sanctum','quarry'],
             rogue:['warrens','road','quarry','forest','warrens','crypt','road','forest']
         }[c.id];
-        const skills=[c.basic_attack,...starterPool(content,c.id,{meta:{ruleset}})];
+        const skills=galleryMoves(content,c.id);
         skills.forEach((id,i)=>add(c.name,scenes[i],id));
     }
     add('Waffen','forest','weapon.bow_shot',{hero:'rogue',weapon:'starter_shortbow'});

@@ -81,10 +81,10 @@ const same = (a, b) => {
 };
 
 test('U38 chain 1: Bow start kit → skill choice → buy, outfit, refill → fight with a second foe alerted → arrows and growth → reload', () => {
-    const w = start('Bow: Aimed Shot + Quick Shot');
+    const w = start('Bow: Reedline Shot + Power Shot');
     // the start kit and the choice
     assert.equal(w.s.creation.style, 'rogue.bow');
-    assert.deepEqual(Object.keys(w.s.entities.pc.sheet.skills).filter((k) => !/basic/.test(k)).sort(), ['ranger.aimed_shot', 'ranger.quick_shot']);
+    assert.deepEqual(Object.keys(w.s.entities.pc.sheet.skills).filter((k) => !/basic/.test(k)).sort(), ['ranger.power_shot', 'rogue.reedline_shot']);
     assert.deepEqual([quiverView(w.s, c).total, quiverView(w.s, c).capacity], [20, 20], 'a worn quiver of 20 arrows');
     // a fletcher of the city: plain arrows in a city lot, a quiver of quality; one purchase each
     put(w, { t: 'coin.changed', d: { id: 'pc', value: 400, delta: 350, why: 'test' } });
@@ -108,7 +108,7 @@ test('U38 chain 1: Bow start kit → skill choice → buy, outfit, refill → fi
     foe(w, 'mon.a', { band: 'SHORT', level: 2 });
     foe(w, 'mon.b', { band: 'MEDIUM', aware: false });
     const atHand = quiverView(w.s, c).total;
-    const f = fight(w, 'ranger.aimed_shot', ['mon.a', 'mon.b']);
+    const f = fight(w, 'rogue.reedline_shot', ['mon.a', 'mon.b']);
     const started = f.events.find((e) => e.t === 'encounter.started').d.encounter;
     assert.deepEqual(Object.keys(started.combatants).sort(), ['mon.a', 'mon.b', 'pc'], 'the second boar is alerted (U38-03)');
     assert.equal(f.events.filter((e) => e.t === 'encounter.started').length, 1);
@@ -123,7 +123,7 @@ test('U38 chain 1: Bow start kit → skill choice → buy, outfit, refill → fi
         const g = take(w, nativeAction(w.s, c, '#quiver recover', w.log.length));
         assert.ok(g.events.some((e) => e.t === 'ammo.recovered'));
     }
-    assert.ok(f.events.some((e) => e.t === 'skill.progress' && e.d.skill === 'ranger.aimed_shot'), 'Aimed Shot grows');
+    assert.ok(f.events.some((e) => e.t === 'skill.progress' && e.d.skill === 'rogue.reedline_shot'), 'Reedline Shot grows');
     assert.ok(w.s.career.style.Precision >= 1, 'his class development reads the aimed work of the bow (Precision)');
     // save and reload: the log alone
     same(fold(w.log), w.s);
@@ -312,4 +312,31 @@ test('Generic shot lessons require a real archer and a commitment', () => {
     const paid=lesson();
     assert.equal(paid.status,'resolved',paid.line);
     assert.ok(paid.events.some(e=>e.t==='growth.session' && e.d.kind==='teacher'));
+});
+
+test('Each real kit can use its technique. Wrong hands reject combat, world use and practice without payment', () => {
+    for(const cls of ['warrior','rogue','mage']) for(const st of c.start.rulesets[2].starter_styles[cls]){
+        const g=new Game(c,{seed:5});
+        g.turn(cls);
+        g.turn(st.name+': '+st.pool.slice(0,2).map(id=>c.skills.get(id).name).join(' + '));
+        const w={s:g.state,log:g.log};
+        const id=st.pool[0], k=c.skills.get(id);
+        const invalid=structuredClone(w);
+        if(k.offhand==='shield') take(invalid,nativeAction(invalid.s,c,'#unequip offhand',invalid.log.length));
+        else equipKit(invalid,k.offhand==='empty'?'starter_shield':k.ammo?'starter_dagger_r2':'starter_shortbow_r2');
+        const s=invalid.s;
+        assert.ok(atelierModel({state:s,content:c,chat:[],profile:id}).skills.find(x=>x.id===id).needs,id);
+        assert.deepEqual(booked(practice(s,'study',id)),[],id);
+        const world=playerTurn(s,c,'Break the lock',{intent:{kind:'ability_world',skill:id,target_text:'lock'},c:true});
+        assert.ok(!world.events.some(e=>['resource.changed','ammo.changed'].includes(e.t)),id);
+        foe(invalid,'mon.a',{band:'ENGAGED'});
+        const fight=playerTurn(s,c,'Engage',{intent:{kind:'engage',targets:['mon.a']},c:true}).state;
+        assert.ok(!availableActions(fight,c).actions.some(a=>a.skill===id),id);
+        const illegal=playerTurn(fight,c,'Try',{intent:{kind:k.attack?'attack':'skill',skill:id,target:k.attack?'mon.a':null},c:true});
+        assert.match(illegal.outcome.illegal,/needs/,id);
+        assert.ok(!illegal.events.some(e=>['combat.round','resource.changed','ammo.changed'].includes(e.t)),id);
+        const r=executeLearned(w,id);
+        if(k.strikes>1) assert.equal(r.strikes.length,2);
+        if(k.effects.some(e=>e.kind==='reposition')) assert.ok(r.reposition);
+    }
 });

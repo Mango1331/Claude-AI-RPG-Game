@@ -80,11 +80,12 @@ test('U38-08: a technique keeps to its weapon by data and mechanics, never by th
 });
 
 test('U38-07: a bow technique earns Proficiency in a hard fight; the plain Bow Shot never does', () => {
-    let s = rogue('Bow: Aimed Shot + Evasive Step');
+    let s = rogue('Bow: Reedline Shot + Evasive Step');
+    applyEvent(s,{t:'skill.learned',d:{id:'pc',skill:'ranger.aimed_shot',prof:1}});
     foe(s, 'mon.a', 2);
     const one = fight(s, 'mon.a', 'ranger.aimed_shot');
     assert.ok(one.events.some((e) => e.t === 'skill.progress' && e.d.skill === 'ranger.aimed_shot'), 'Aimed Shot progresses');
-    s = rogue('Bow: Aimed Shot + Evasive Step');
+    s = rogue('Bow: Reedline Shot + Evasive Step');
     foe(s, 'mon.a', 2);
     const two = fight(s, 'mon.a', 'weapon.bow_shot');
     assert.equal(two.s.entities['mon.a'].status, 'dead');
@@ -93,7 +94,7 @@ test('U38-07: a bow technique earns Proficiency in a hard fight; the plain Bow S
 });
 
 test('U38-07: three hard fights of plain Bow Shots at full reach break through to a shot of his own, taken, used, bow-bound', () => {
-    let s = rogue('Bow: Aimed Shot + Evasive Step');
+    let s = rogue('Bow: Reedline Shot + Evasive Step');
     const all = [];
     for (const id of ['mon.a', 'mon.b', 'mon.c']) {
         foe(s, id);
@@ -224,4 +225,32 @@ test('Every real starting technique and retained bow lesson reaches an accepted 
             assert.deepEqual(next.effects.find(x=>x.kind===e.kind),e);
     }
     assert.deepEqual(missing,[]);
+});
+
+test('Inherited bindings, ammo and critical profile cannot be removed or widened', async () => {
+    const {feCrit}=await import('../../src/fe_combat.js');
+    const s=rogue('Reedwatch: Reedline Shot + Evasive Step');
+    const fighter={model:'character',fixed:{weapon_family:'bow',stats:{PER:5}}};
+    for(const id of c.rules.growth.sources.manual_skills.slice(0,6)) {
+        const base=K(id);
+        for(const step of ['rank','riposte','cover','reach','crowd','closing']){
+            const d=developSkill(s,c,base,step,{origin:{kind:'combination'}});
+            if(step!=='rank' && d.errors.length) continue;
+            const r=defineSkill(s,c,d.def);
+            assert.deepEqual(r.errors,[]);
+            assert.deepEqual(r.skill.weapon_families,base.weapon_families);
+            assert.equal(r.skill.offhand,base.offhand);
+            assert.ok(skillDefErrors({...d.def,weapon_families:undefined},c,s).length);
+            if(base.offhand) assert.ok(skillDefErrors({...d.def,offhand:undefined},c,s).length);
+            if(base.ammo) {
+                assert.equal(r.skill.ammo.qty,1);
+                for(const [buffPowerPct,chance] of [[0,.1],[35,.2]]) {
+                    const crit=feCrit(c,fighter,{skill:r.skill,buffPowerPct});
+                    assert.deepEqual([crit.chance,crit.mult],[chance,1.5]);
+                }
+            }
+        }
+    }
+    const evade=developSkill(s,c,K('rogue.evasive_step'),'rank').def;
+    assert.ok(skillDefErrors({...evade,base_skill:undefined},c,s).some(line=>line.includes('1-25')));
 });

@@ -66,6 +66,7 @@ test('MV-09 (E1): a shot needs a bow and its arrow, a melee technique no bow; th
 test('CP316-01: the sprint after a fleeing foe books the armor STA once, refuses without it; the step after it costs nothing', () => {
     const run = (sta, kind) => {
         const s = warrior();
+        s.entities.pc.sheet.equipment.armor = 'starter_heavy_armor'; // chase in plate, independent of the starting kit
         boar(s, 'mon.a', 'MEDIUM');
         const ctx = fight(s, ['mon.a']);
         ctx.enc.combatants.pc.current.sta = sta;
@@ -181,5 +182,5 @@ test('MV-14: a piece that betters the worn one without losing anything is named 
     assert.equal(upgradeOver(s, c, { ...worn, def: (worn.def || 0) + 3 }), 'DEF +3');
     assert.equal(upgradeOver(s, c, { ...worn, def: (worn.def || 0) + 3, mdef: (worn.mdef || 0) - 1 }), null, 'a trade-off is his to weigh');
     assert.equal(upgradeOver(s, c, { ...worn, def: (worn.def || 0) + 3, rank: 'S' }), null, 'above his rank: not wearable');
-    assert.equal(sh.equipment.armor, 'starter_heavy_armor', 'nothing changed');
+    assert.equal(sh.equipment.armor, worn.id, 'nothing changed');
 });

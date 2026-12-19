@@ -1,6 +1,6 @@
 import { fieldTechniques, fieldProfile, fieldRules } from './field_techniques.js';
 import { indexGear } from './gear.js';
-import { weaponNeed, weaponAllows, offhandKind } from './derived.js';
+import { weaponNeed, offhandKind } from './derived.js';
 // Content pack loading and indexing. The pack is static knowledge (rules, classes, monsters, lore);
 // campaign state never copies it except where Core requires a locked copy (encounter Action Library).
 import { normText } from './util.js';
@@ -73,15 +73,6 @@ export function indexContent(pack) {
         if (!c.skillsByName.has(key)) c.skillsByName.set(key, []);
         c.skillsByName.get(key).push(s);
     }
-    // U38 (.321): a field technique of the arsenal joins every starting style of its class whose weapon allows it (a
-    // melee technique no bow style); the styles stay data (startStyles)
-    if (extra.length) {
-        c.start = structuredClone(c.start);
-        for (const skill of extra) {
-            for (const style of c.start.rulesets[2]?.starter_styles?.[skill.class] || [])
-                if (weaponAllows(c.skills.get(skill.id), styleFamily(c, style)) && !style.pool.includes(skill.id)) style.pool.push(skill.id);
-        }
-    }
     // Hotfix c.6.6.18: an offensive consumable's effect is an action of the combat pipeline (by id, never by a player's
     // skill name: he holds the thing, he does not know a skill)
     c.itemEffects = pack.gear.item_effects?.effects || [];
@@ -150,7 +141,7 @@ export function startStyles(content, classId, ruleset = RULESET) {
     const def = rulesetDef(content, ruleset);
     const list = def?.starter_styles?.[classId];
     if (Array.isArray(list) && list.length) {
-        return list.map((x) => ({ id: x.id, name: x.name, text: x.text || '', kit: [...(x.kit || [])], carry: { ...(x.carry || {}) }, pool: [...(x.pool || [])], family: styleFamily(content, x) }));
+        return list.map((x) => ({ id: x.id, name: x.name, alias: x.alias, text: x.text || '', kit: [...(x.kit || [])], carry: { ...(x.carry || {}) }, pool: [...(x.pool || [])], family: styleFamily(content, x) }));
     }
     const kit = content.rulesetKits?.[String(ruleset)]?.[classId] || content.kits[classId] || [];
     const pool = def?.starter_aoe_pools?.[classId] || cls.skill_pool || [];

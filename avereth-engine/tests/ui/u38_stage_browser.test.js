@@ -61,12 +61,12 @@ function walkAway() {
     try {
         const g = new Game(c, { seed: 5 });
         g.turn('Rogue');
-        g.turn('Bow: Aimed Shot + Quick Shot');
+        g.turn('Reedwatch: Reedline Shot + Power Shot');
         let s = g.state;
         const profile = scaleCreature(c.anchors.get('boar'), 2, 'normal', c);
         for (const e of [{ t: 'entity.created', d: { entity: { id: 'mon.a', kind: 'creature', name: null, descriptors: ['boar'], anchor: 'boar', species: 'boar', status: 'alive', location: s.scene.location, profile } } },
             { t: 'scene.entered', d: { id: 'mon.a', band: 'SHORT', cover: 'none' } }, { t: 'scene.awareness', d: { id: 'mon.a', level: 'aware' } }]) applyEvent(s, e);
-        for (let i = 0; i < 14 && (i === 0 || s.encounter); i++) s = playerTurn(s, c, 'I shoot.', { intent: { kind: 'attack', skill: 'ranger.aimed_shot', target: 'mon.a' }, c: true }).state;
+        for (let i = 0; i < 14 && (i === 0 || s.encounter); i++) s = playerTurn(s, c, 'I shoot.', { intent: { kind: 'attack', skill: 'rogue.reedline_shot', target: 'mon.a' }, c: true }).state;
         assert.equal(s.encounter, null);
         const n = s.arrows_lying.arrows.reduce((k, a) => k + a.qty, 0);
         assert.ok(n >= 1, 'his arrows lie where he fought');

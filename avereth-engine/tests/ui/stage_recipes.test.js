@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadProductContent} from '../helpers.js';
-import {startClasses,starterPool} from '../../src/content.js';
+import {startClasses,startStyles} from '../../src/content.js';
 import {weaponAttackOf} from '../../src/derived.js';
-import {duel,duels} from '../../tools/stage_gallery/duels.mjs';
+import {duel,duels,galleryMoves} from '../../tools/stage_gallery/duels.mjs';
 import {battleScore,combatResult,stageSlots} from '../../src/ui/stage/combat-timeline.js';
 import {motionOf,recipeFor,phaseAt} from '../../src/ui/stage/combat-recipes.js';
 import {bank} from '../../src/ui/stage/sfx-bank.js';
@@ -14,7 +14,7 @@ const ruleset=content.start.ruleset;
 const classes=startClasses(content,ruleset);
 const arsenal=content.rules.fe?.arsenal;
 const expected=arsenal ? 24 : 21;
-const starters=classes.flatMap(c=>[c.basic_attack,...starterPool(content,c.id,{meta:{ruleset}})]);
+const starters=classes.flatMap(c=>galleryMoves(content,c.id));
 
 function fixture(id,definition=null) {
     const {api,record,skill,result}=duel(content,id,{definition});
@@ -41,7 +41,7 @@ function checkBeat(b) {
     assert.equal(!!r.impact,b.hits.length>0);
 }
 
-test('B4 | every active class action has its own gesture, clock and real receipt',()=>{
+test('B4 | every classic gallery action has its own gesture, clock and real receipt',()=>{
     assert.deepEqual(classes.map(c=>c.id),['warrior','mage','rogue']);
     assert.equal(starters.length,expected);
     if(arsenal) for(const id of ['warrior.stormstep','mage.thunderstone','rogue.twin_fang'])

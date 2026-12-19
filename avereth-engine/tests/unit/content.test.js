@@ -124,7 +124,7 @@ test('No Hit roll fields, only the specified attacks scale raw power from PER, d
         }
         assert.doesNotMatch(`${s.source_text}\n${s.effect_text || ''}`, /Hit Chance|Hit Modifier|Crit Chance|hit and critical check/i, s.id);
     }
-    assert.deepEqual([...c.skills.values()].filter((s) => s.attack?.ignores_partial_cover).map((s) => s.id).sort(), ['duelist.precision_thrust', 'ranger.aimed_shot', 'rogue.piercing_thrust']);
+    assert.deepEqual([...c.skills.values()].filter((s) => s.attack?.ignores_partial_cover).map((s) => s.id).sort(), ['duelist.precision_thrust', 'ranger.aimed_shot', 'rogue.piercing_thrust', 'rogue.reedline_shot']);
     for (const a of c.anchors.values()) assert.equal(a.hit, undefined, a.id);
     assert.equal(c.monsters.scaling.hit, undefined);
     for (const k of ['elite', 'boss', 'variation']) assert.equal(c.monsters[k].hit_pp, undefined, k);
@@ -132,7 +132,7 @@ test('No Hit roll fields, only the specified attacks scale raw power from PER, d
     // the old Hit/Crit formulas with PER stay gone; N10-02's Initiative names PER × 0.5 and is no Hit formula
     for (const r of c.rulesText.values()) assert.doesNotMatch(r.text.replaceAll('floor(AGI + PER × 0.5)', ''), /PER\s*[×x*]\s*0\.5|PER\s*\/\s*10|floor\(PER|\+25 percentage points Crit|Base Hit Chance/, r.id);
     const extra = c.rules.fe?.arsenal ? ['rogue.twin_fang'] : [];
-    assert.deepEqual(perSkills.sort(), ['rogue.piercing_thrust', ...extra, 'weapon.bow_shot']);
+    assert.deepEqual(perSkills.sort(), ['rogue.piercing_thrust', 'rogue.reedline_shot', ...extra, 'weapon.bow_shot']);
     const terms = (id) => c.skills.get(id).attack.scaling.map((t) => [t.stat, t.coef]);
     assert.deepEqual(terms('rogue.piercing_thrust'), [['AGI', 0.75], ['PER', 1]]);
     assert.deepEqual(terms('weapon.bow_shot'), [['AGI', 0.5], ['PER', 0.75]]);
@@ -159,7 +159,7 @@ test('Active rule retrieval and the three technique cards describe the indexed a
     const all=rulesTextFor(c,2).map(r=>r.text).join('\n');
     const g=new Game(c);
     g.turn('Warrior');
-    g.turn(fe?.arsenal ? 'Storm Step + Heavy Slash' : 'Guard + Heavy Slash');
+    g.turn(fe?.arsenal ? 'Long Measure: Storm Step + Heavy Slash' : 'Guard + Heavy Slash');
     const query=buildContext(g.state,c,{systemQuery:'How does a regular critical hit and the Ambush Crit roll work?'}).text;
     if(combat && combat.crit!==false){
         for(const text of [all,query]){

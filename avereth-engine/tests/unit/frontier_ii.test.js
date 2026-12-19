@@ -44,8 +44,8 @@ test('Frontier II · active product and all three real two-slot starts',()=>{
     assert.ok(fe.belt && fe.arsenal && fe.combat);
     assert.equal(c.rules.lab_rules,undefined);
     for(const [cls,x,y,a,b] of [
-        ['Warrior','Storm Step','Cleave','warrior.stormstep','warrior.cleave'],
-        ['Mage','Thunderstone','Arcane Wave','mage.thunderstone','mage.arcane_wave'],
+        ['Warrior','Long Measure: Storm Step','Cleave','warrior.stormstep','warrior.cleave'],
+        ['Mage','Kiln Walker: Thunderstone','Arcane Wave','mage.thunderstone','mage.arcane_wave'],
         ['Rogue','Twin Fang','Fan of Blades','rogue.twin_fang','rogue.fan_of_blades'],
     ]) {
         const s=start(cls,x+' + '+y);

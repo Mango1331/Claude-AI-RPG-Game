@@ -244,7 +244,9 @@ export function parseIntent(text, state, content, { masked = null } = {}) {
             // "Sword"), and the Skills of every style's pool the words name (src/creation.js styleFor decides the style
             // of an unnamed choice and checks the pool)
             const styles = startStyles(content, state.creation.class, rulesetOf(state));
-            const named = styles.length > 1 ? styles.filter((x) => wordRe(x.name.toLowerCase()).test(t)).sort((a, b) => b.name.length - a.name.length) : [];
+            const named = styles.length > 1 ? styles.flatMap(x => [x.name, x.alias]
+                .filter(name => name && wordRe(name.toLowerCase()).test(t))
+                .map(name => ({id:x.id, name}))).sort((a, b) => b.name.length - a.name.length) : [];
             const pool = starterPools(content, state.creation.class, state).map((id) => content.skills.get(id));
             const chosen = pool.filter((s) => wordRe(s.name.toLowerCase()).test(t)).map((s) => s.id);
             const style = named[0]?.id || null;

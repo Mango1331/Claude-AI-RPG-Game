@@ -19,57 +19,57 @@ function rogue(pick) {
     return { g, r, s: g.state, sheet: g.state.entities.pc.sheet };
 }
 
-test('U38-01: the product styles are valid data; the Rogue chooses Dagger or Bow, Warrior and Mage keep their one kit', () => {
+test('U38-01: the product styles are valid data; the Rogue chooses Dagger or Bow, Warrior and Mage also choose from two kits', () => {
     assert.deepEqual(styleErrors(c), []);
     assert.deepEqual(startStyles(c, 'rogue').map((x) => [x.id, x.family]), [['rogue.dagger', 'precision'], ['rogue.bow', 'bow']]);
-    assert.deepEqual(startStyles(c, 'warrior').map((x) => x.id), ['warrior.longsword']);
-    assert.deepEqual(startStyles(c, 'mage').map((x) => x.id), ['mage.staff']);
-    // the Dagger pool is the Rogue pool of .320 (with the arsenal's Twin Fang); the bow pool holds no melee technique
-    assert.deepEqual(starterPool(c, 'rogue', {}), ['rogue.razor_cut', 'rogue.piercing_thrust', 'rogue.long_lunge', 'rogue.evasive_step', 'rogue.fan_of_blades', 'rogue.guarded_cut', 'rogue.twin_fang']);
+    assert.deepEqual(startStyles(c, 'warrior').map((x) => x.id), ['warrior.shield','warrior.longsword']);
+    assert.deepEqual(startStyles(c, 'mage').map((x) => x.id), ['mage.runebook','mage.staff']);
+    // the Dagger pool includes the arsenal’s Twin Fang; the bow pool holds no melee technique
+    assert.deepEqual(starterPool(c, 'rogue', {}), ['rogue.blind_angle', 'rogue.twin_fang', 'rogue.evasive_step', 'rogue.long_lunge', 'rogue.guarded_cut', 'rogue.fan_of_blades', 'rogue.piercing_thrust']);
     const bow = startStyles(c, 'rogue')[1];
     assert.ok(bow.pool.every((id) => !weaponNeed(c.skills.get(id), 'bow')));
     assert.ok(bow.pool.includes('rogue.evasive_step') && starterPool(c, 'rogue', {}).includes('rogue.evasive_step'), 'a neutral overlap');
     assert.ok(!bow.pool.includes('rogue.twin_fang'), 'a melee technique of the arsenal stays with the blade');
-    assert.equal(starterPools(c, 'rogue', {}).length, 12);
+    assert.equal(starterPools(c, 'rogue', {}).length, 11);
 });
 
 test('U38-01: the Bow style starts ready: shortbow, light armor, a worn quiver of 20 arrows, two bow techniques', () => {
-    const { s, sheet, r } = rogue('Bow: Aimed Shot + Twin Shot');
+    const { s, sheet, r } = rogue('Bow: Reedline Shot + Twin Shot');
     assert.equal(s.mode, 'story');
     assert.equal(s.creation.style, 'rogue.bow');
     assert.deepEqual(sheet.equipment, { clothing: 'simple_travelers_clothes', weapon: 'starter_shortbow_r2', armor: 'starter_light_armor', quiver: 'starter_quiver' });
     assert.deepEqual(sheet.inventory, { small_pouch: 1, standard_arrow: 20 });
-    assert.deepEqual(Object.keys(sheet.skills).sort(), ['ranger.aimed_shot', 'ranger.twin_shot', 'rogue.basic_attack']);
+    assert.deepEqual(Object.keys(sheet.skills).sort(), ['ranger.twin_shot', 'rogue.basic_attack', 'rogue.reedline_shot']);
     const q = quiverOf(s, c);
     assert.deepEqual([q.capacity, q.total, q.load], [20, 20, { standard_arrow: 20 }]);
     // the bow's own Bow Shot stands beside the learned techniques, his dagger Basic Attack stays his
     assert.ok(actionsOf(sheet, c, 2, s)['weapon.bow_shot']);
     const done = r.events.find((e) => e.t === 'creation.completed');
     assert.equal(done.d.style, 'rogue.bow');
-    assert.match(r.command.panels[0], /STARTING STYLE: Bow/);
+    assert.match(r.command.panels[0], /STARTING STYLE: Reedwatch/);
     assert.match(r.command.panels[0], /Starter Quiver \(holds 20, 20 Standard Arrows\)/);
     // a reload reads the same campaign
-    assert.deepEqual(fold(rogue('Bow: Aimed Shot + Twin Shot').g.log).entities.pc.sheet, sheet);
+    assert.deepEqual(fold(rogue('Bow: Reedline Shot + Twin Shot').g.log).entities.pc.sheet, sheet);
 });
 
 test('U38-01: the style is named or follows from the Skills; a mixed or foreign choice books nothing', () => {
-    assert.equal(rogue('Aimed Shot + Evasive Step').s.creation.style, 'rogue.bow');
-    assert.equal(rogue('Evasive Step + Razor Cut').s.creation.style, 'rogue.dagger');
+    assert.equal(rogue('Reedline Shot + Evasive Step').s.creation.style, 'rogue.bow');
+    assert.equal(rogue('Evasive Step + Blind Angle').s.creation.style, 'rogue.dagger');
     // a neutral pair: the class's default (Dagger), unless the Bow is named
     assert.equal(rogue('Evasive Step + Fan of Blades').s.creation.style, 'rogue.dagger');
-    for (const pick of ['Razor Cut + Aimed Shot', 'Dagger: Aimed Shot + Evasive Step', 'Bow: Razor Cut + Evasive Step']) {
+    for (const pick of ['Blind Angle + Reedline Shot', 'Dagger: Reedline Shot + Evasive Step', 'Bow: Blind Angle + Evasive Step']) {
         const { s, r } = rogue(pick);
         assert.equal(s.mode, 'creation', pick);
         assert.ok(!r.events.some((e) => e.t === 'creation.completed'), pick);
         assert.deepEqual(s.entities.pc.sheet.equipment, { clothing: 'simple_travelers_clothes' }, pick);
-        assert.match(r.command.panels[0], /STYLE DAGGER[\s\S]*STYLE BOW/, pick);
+        assert.match(r.command.panels[0], /STYLE BLINDSIDE[\s\S]*STYLE REEDWATCH/, pick);
     }
 });
 
 test('U38-01: the kit is granted once; after the start no style choice and no second kit', () => {
-    const { g } = rogue('Bow: Aimed Shot + Quick Shot');
+    const { g } = rogue('Bow: Reedline Shot + Power Shot');
     const before = structuredClone(g.state.entities.pc.sheet);
-    const r = g.input('Dagger: Razor Cut + Evasive Step');
+    const r = g.input('Dagger: Blind Angle + Evasive Step');
     assert.ok(!r.events.some((e) => String(e.t).startsWith('creation.')));
     assert.deepEqual(g.state.entities.pc.sheet.equipment, before.equipment);
     assert.deepEqual(g.state.entities.pc.sheet.inventory, before.inventory);
@@ -125,4 +125,46 @@ test('U38-01: six styles run on the same code: validation, longest style name, k
         'rogue/rogue.bow: unknown Skill no.such_skill',
         'warrior/warrior.sword: two kit items for the weapon',
     ]);
+});
+
+test('All 97 product pairs grant exactly one kit. The nine ambiguous pairs always ask.', () => {
+    let count=0, ambiguous=0;
+    for(const cls of ['warrior','rogue','mage']) {
+        const styles=startStyles(c,cls);
+        const create=pick=>{
+            const g=new Game(c);
+            g.turn(cls);
+            const r=g.input(pick);
+            return {g,r,sh:g.state.entities.pc.sheet};
+        };
+        for(const [index,style] of styles.entries()){
+            const other=styles[1-index];
+            for(const [i,left] of style.pool.entries()) for(const right of style.pool.slice(i+1)){
+                const pair=[left,right].map(id=>c.skills.get(id).name).join(' + ');
+                const {g,r,sh}=create(style.name+': '+pair);
+                assert.equal(g.state.creation.style,style.id,pair);
+                assert.deepEqual(Object.keys(sh.skills).sort(),[c.classes.get(cls).basic_attack,left,right].sort());
+                assert.equal(sh.gold,50);
+                assert.deepEqual(sh.equipment,{clothing:'simple_travelers_clothes',...Object.fromEntries(style.kit.map(id=>[c.items.get(id).slot,id]))});
+                assert.equal(r.events.filter(e=>e.t==='creation.completed').length,1);
+                assert.deepEqual(fold(g.log).entities.pc.sheet,sh);
+                assert.ok(!g.input(other.name+': '+pair).events.some(e=>e.t.startsWith('creation.')));
+                count++;
+                if(other.pool.includes(left) && other.pool.includes(right)){
+                    if(index) continue;
+                    const x=create(pair);
+                    assert.equal(x.g.state.mode,'creation');
+                    assert.match(x.r.command.panels[0],/name the style/);
+                    assert.deepEqual(x.sh.equipment,{clothing:'simple_travelers_clothes'});
+                    ambiguous++;
+                } else {
+                    assert.equal(create(pair).g.state.creation.style,style.id,pair);
+                    assert.equal(create(other.name+': '+pair).g.state.mode,'creation');
+                }
+            }
+        }
+        const mixed=styles.map((st,i)=>c.skills.get(st.pool.find(id=>!styles[1-i].pool.includes(id))).name);
+        assert.equal(create(mixed.join(' + ')).g.state.mode,'creation');
+    }
+    assert.deepEqual([count,ambiguous],[97,9]);
 });

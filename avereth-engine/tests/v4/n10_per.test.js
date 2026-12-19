@@ -50,7 +50,7 @@ const KEEN = (value) => ({ 'dyn.passive_keen_eyes': { id: 'dyn.passive_keen_eyes
 
 // ------------------------------------------------------------------------------------------------ N10-02 Initiative
 test('N10-02 the three starting classes keep their Initiative (AGI = PER at the start): Warrior 7, Mage 7, Rogue 9', () => {
-    for (const [cls, skills, init] of [['Warrior', 'Heavy Slash + Guard', 7], ['Mage', 'Flame Lance + Blink', 7], ['Rogue', 'Razor Cut + Fan of Blades', 9]]) {
+    for (const [cls, skills, init] of [['Warrior', 'Heavy Slash + Guard', 7], ['Mage', 'Flame Lance + Folded Road', 7], ['Rogue', 'Blind Angle + Fan of Blades', 9]]) {
         const s = pc(hero(cls, skills));
         assert.equal(s.stats.AGI, s.stats.PER, cls);
         assert.equal(deriveCharacter(s, content).init, init, cls);
@@ -62,7 +62,7 @@ test('N10-02 Initiative = floor(AGI + PER × 0.5) for other distributions, and t
     for (const [agi, per, init] of [[8, 2, 9], [4, 10, 9], [7, 7, 10], [6, 5, 8], [5, 0, 5], [10, 3, 11]]) {
         assert.equal(initiativeOf({ AGI: agi, PER: per }, content), init, `AGI ${agi} PER ${per}`);
     }
-    const g = hero('Rogue', 'Razor Cut + Fan of Blades');
+    const g = hero('Rogue', 'Blind Angle + Fan of Blades');
     const s = structuredClone(pc(g));
     assert.equal(deriveCharacter(s, content).init, 9);
     s.passives = KEEN(4); // PER 6 → 10 effective
@@ -71,7 +71,7 @@ test('N10-02 Initiative = floor(AGI + PER × 0.5) for other distributions, and t
 });
 
 test('N10-02 people, companions and Alaric take the one formula into the fight; a Monster keeps its direct Initiative; the order follows it, ties unchanged (until 62ab7868)', () => {
-    const g = hero('Rogue', 'Razor Cut + Fan of Blades');
+    const g = hero('Rogue', 'Blind Angle + Fan of Blades');
     applyEvent(g.state, { t: 'entity.updated', d: { id: 'pc', set: { sheet: { ...pc(g), stats: { ...pc(g).stats, AGI: 4, PER: 12 } } } } }); // 4 + 6 = 10 (N9: 6)
     person(g, 'npc.scout', 9, 1); // 9 (N9: 13)
     person(g, 'npc.watcher', 5, 11); // 10 (N9: 7)
@@ -89,7 +89,7 @@ test('N10-02 people, companions and Alaric take the one formula into the fight; 
 });
 
 test('N10-02 the HUD and #status show the mechanical Initiative (until 62ab7868)', () => {
-    const g = hero('Rogue', 'Razor Cut + Fan of Blades');
+    const g = hero('Rogue', 'Blind Angle + Fan of Blades');
     applyEvent(g.state, { t: 'entity.updated', d: { id: 'pc', set: { sheet: { ...pc(g), stats: { ...pc(g).stats, AGI: 8, PER: 2 }, passives: KEEN(2) } } } });
     const dv = deriveCharacter(pc(g), content);
     assert.equal(dv.init, 10, 'AGI 8 + (2 + 2) × 0.5');
@@ -131,7 +131,7 @@ test('N10-03 in a fight: the Piercing Thrust of a perceptive Rogue strikes harde
 
 test('Frontier II: Twin Fang joins the two existing PER attacks, class basics keep their scaling', () => {
     const per = [...content.skills.values()].filter((s) => s.attack?.scaling.some((t) => t.stat === 'PER')).map((s) => s.id).sort();
-    assert.deepEqual(per, ['rogue.piercing_thrust', 'rogue.twin_fang', 'weapon.bow_shot']);
+    assert.deepEqual(per, ['rogue.piercing_thrust', 'rogue.reedline_shot', 'rogue.twin_fang', 'weapon.bow_shot']);
     for (const id of ['warrior.basic_attack', 'mage.basic_attack', 'rogue.basic_attack']) {
         assert.ok(!content.skills.get(id).attack.scaling.some((t) => t.stat === 'PER'), id);
     }
@@ -139,7 +139,7 @@ test('Frontier II: Twin Fang joins the two existing PER attacks, class basics ke
 });
 
 test('N10-03 a dynamic Skill may scale by PER on a physical attack inside its budget; never on a magical one, never on top (until 62ab7868)', () => {
-    const g = hero('Rogue', 'Razor Cut + Evasive Step');
+    const g = hero('Rogue', 'Blind Angle + Evasive Step');
     const AIMED = { id: 'dyn.needle_strike', name: 'Needle Strike', description: 'An aimed thrust at a weak point.', origin: { kind: 'teacher' }, rank: 'F', complexity: 1, tags: ['Precision'], category: 'Offensive', activation: 'action', target: 'enemy', cost: { resource: 'sta', amount: 6 }, range: { band: 'ENGAGED' }, attack: { base: 9, scaling: [{ stat: 'AGI', coef: 0.75 }, { stat: 'PER', coef: 0.75 }], damage_type: 'physical' }, effects: [] };
     assert.deepEqual(skillDefErrors(AIMED, content, g.state), []);
     const d = defineSkill(g.state, content, AIMED);
@@ -150,7 +150,7 @@ test('N10-03 a dynamic Skill may scale by PER on a physical attack inside its bu
 });
 
 test('N10-03 the composer: a Precision strike shares its coefficient between AGI and PER; a Martial or Mobility strike and a bolt keep their one stat (until 62ab7868)', () => {
-    const g = hero('Rogue', 'Razor Cut + Evasive Step');
+    const g = hero('Rogue', 'Blind Angle + Evasive Step');
     const terms = (fn, tags) => composeSkill(g.state, content, { fn, tags, origin: { kind: 'teacher' } }).def.attack.scaling.map((t) => [t.stat, t.coef]);
     assert.deepEqual(terms('strike', ['Precision']), [['AGI', 0.75], ['PER', 0.75]]);
     assert.deepEqual(terms('strike', ['Martial']), [['STR', 1.5]]);

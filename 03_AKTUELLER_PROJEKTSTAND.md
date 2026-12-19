@@ -4,6 +4,15 @@
 
 ## Stand 19.12.2026
 
+**A0 .318 · [Munition und Köcher](recherche/AVERETH_MUNITION_318/01_UMSETZUNGSBERICHT.md) · [`01a87750`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/01a877507fe7906882a56f63a0aae2167e623f68)**.
+- Pfeile mit Rang, Qualität und Effekt (Durchschlag, Frost, Widerhaken) über die bestehende Ausrüstungs-, Handels- und Effektarchitektur; der einfache F-Pfeil bleibt 1 Gold und +0.
+- Köcher als Ausrüstung mit Kapazität: im Kampf ist nur der Köcherinhalt griffbereit, Nachfüllen ist eine Nebenaktion. Magische Köcher; ab C ein feiner Pfeil je Spielstunde.
+- Pfeilleiste bei Bogenangriffen, Köcher in Inventar und Atelier.
+- Nach dem Kampf eine Aktion zum Einsammeln; die Pfeile verfallen beim Verlassen des Ortes.
+- Gift nicht umgesetzt (keine Schaden-über-Zeit-Primitive). Keine Modellverträge geändert.
+- Release 1.168/1.168 in 170 Dateien, isolierte ST-Kampagne 80/80.
+- Persönliche Installation unverändert.
+
 **A0 .317 · [Mechanik-Verknüpfung](recherche/AVERETH_MECHANIK_VERKNUEPFUNG_315/05_CLAUDE_UMSETZUNGSBERICHT.md) · [`389631ee`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/389631eef1a153f6bffa7a64bfac5aae1dbf1a50)**. 32 von 33 Audit- und Reviewpunkten (MV, GV, CP) umgesetzt, 1 teilweise. Reise, Kampf, Wachstum, Aufträge und Handel greifen sichtbarer ineinander. Keine Modellverträge geändert. 1.145/1.145 Releaseprüfungen in 168 Dateien und 80/80 Schritte in der isolierten ST-Kampagne auf `dbcd2d11`. Nach dem [GPT-Gegenreview](recherche/AVERETH_MECHANIK_VERKNUEPFUNG_315/06_GPT_UMSETZUNG_GEGENREVIEW.md) vier kleine Restkorrekturen mit gezielten Tests; Pfeile zu 1 Gold beim Waffenschmied. Bereit für den nächsten Nutzertest. Persönliche Installation unverändert.
 
 **A0 .316 · [U37-Korrekturen und technische Abnahme](testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md) · [`2449bca04`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/2449bca04f95fa7edb65c8144cbcb2e3bf3017f8)**. Testkandidat nach Fährte (ENT-521). Bounty trotz umgangener Wachen, Reaktion vor Initiative, Feldarbeit, Jagd, Waffenwechsel, Rüstung, Entwicklung, Atlas und Handel. 1.111/1.111 Releaseprüfungen in 163 Dateien und 80/80 Schritte in der isolierten ST-Kampagne. Nächster Schritt ist der unabhängige Gegenreview des Abschlussdiffs. Persönliche Installation unverändert.

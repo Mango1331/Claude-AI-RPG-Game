@@ -4,7 +4,7 @@
 
 ## Stand 19.12.2026
 
-**A0 .317 · [Mechanik-Verknüpfung](recherche/AVERETH_MECHANIK_VERKNUEPFUNG_315/05_CLAUDE_UMSETZUNGSBERICHT.md) · [`dbcd2d11`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/dbcd2d118dc6a5685e5517cb30d7932f2244c267)**. 31 von 33 Audit- und Reviewpunkten (MV, GV, CP) umgesetzt, 2 teilweise. Reise, Kampf, Wachstum, Aufträge und Handel greifen sichtbarer ineinander. Keine Modellverträge geändert. 1.145/1.145 Releaseprüfungen in 168 Dateien und 80/80 Schritte in der isolierten ST-Kampagne. Nächster Schritt ist der unabhängige GPT-Diffreview. Persönliche Installation unverändert.
+**A0 .317 · [Mechanik-Verknüpfung](recherche/AVERETH_MECHANIK_VERKNUEPFUNG_315/05_CLAUDE_UMSETZUNGSBERICHT.md) · [`3dc5ff5c`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/3dc5ff5c05b8077f4c20279a5cd4984ac69794a5)**. 31 von 33 Audit- und Reviewpunkten (MV, GV, CP) umgesetzt, 2 teilweise. Reise, Kampf, Wachstum, Aufträge und Handel greifen sichtbarer ineinander. Keine Modellverträge geändert. 1.145/1.145 Releaseprüfungen in 168 Dateien und 80/80 Schritte in der isolierten ST-Kampagne auf `dbcd2d11`. Nach dem [GPT-Gegenreview](recherche/AVERETH_MECHANIK_VERKNUEPFUNG_315/06_GPT_UMSETZUNG_GEGENREVIEW.md) vier kleine Restkorrekturen mit gezielten Tests. Bereit für den nächsten Nutzertest. Persönliche Installation unverändert.
 
 **A0 .316 · [U37-Korrekturen und technische Abnahme](testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md) · [`2449bca04`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/2449bca04f95fa7edb65c8144cbcb2e3bf3017f8)**. Testkandidat nach Fährte (ENT-521). Bounty trotz umgangener Wachen, Reaktion vor Initiative, Feldarbeit, Jagd, Waffenwechsel, Rüstung, Entwicklung, Atlas und Handel. 1.111/1.111 Releaseprüfungen in 163 Dateien und 80/80 Schritte in der isolierten ST-Kampagne. Nächster Schritt ist der unabhängige Gegenreview des Abschlussdiffs. Persönliche Installation unverändert.
 
@@ -53,7 +53,7 @@ Release nach Testarchitektur 2.0 bestanden mit 1.041/1.043, ausschließlich die 
 | Zweck | Stand |
 |---|---|
 | Dokumentation und Originale | `main`. Produktcode liegt nur auf Branches. |
-| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .317 `dbcd2d11` |
+| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .317 `3dc5ff5c` |
 | Aktive Verträge | Engine `4.3.0-c.6.6.317` (`CONTRACT_SINCE` .305) · Planner `plan-c2.1-weapons` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.4-sections` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
 | Experimentreferenzen (nicht mergen) | PULSE II `75747b714` (in .314) · Rendering II `3a50320fc` (Produktteil in .313) · Naturtest-Korrekturen `ce45d067` (in .311) · Nachtfalter `31e058153` (in .308) · Rendering `aee56611a` (in .307) · Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `68210881` (Plan, Labor `0d3af7fb`) · Kontext `c1a49aee` |
 

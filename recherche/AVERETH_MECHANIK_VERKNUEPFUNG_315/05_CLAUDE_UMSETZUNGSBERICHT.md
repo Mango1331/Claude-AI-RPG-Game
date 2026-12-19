@@ -1,6 +1,6 @@
 # Avereth – Umsetzungsbericht Mechanik-Verknüpfung (.316 → .317)
 
-**Stand:** 19.12.2026 · **Build 4.3.0-c.6.6.317** · A0 `experiment/211-openrouter-helper-single-runner` = [`dbcd2d11`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/dbcd2d118dc6a5685e5517cb30d7932f2244c267/avereth-engine) · Ausgangsstand [`2449bca0`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/2449bca04f95fa7edb65c8144cbcb2e3bf3017f8/avereth-engine) (.316)
+**Stand:** 19.12.2026 · **Build 4.3.0-c.6.6.317** · A0 `experiment/211-openrouter-helper-single-runner` = [`3dc5ff5c`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/3dc5ff5c05b8077f4c20279a5cd4984ac69794a5/avereth-engine) (Restkorrekturen nach [GPT-Gegenreview](06_GPT_UMSETZUNG_GEGENREVIEW.md), §11; Abnahmestand `dbcd2d11`) · Ausgangsstand [`2449bca0`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/2449bca04f95fa7edb65c8144cbcb2e3bf3017f8/avereth-engine) (.316)
 
 Auftrag: [04_CLAUDE_UMSETZUNGSAUFTRAG.md](04_CLAUDE_UMSETZUNGSAUFTRAG.md).
 
@@ -175,6 +175,7 @@ Neue Dateien, je einmal in `tests/suite.json` registriert (`test_profiles` 6/6):
   - Zusammensetzung (unkomprimiert): `src` 99,8 MB, überwiegend Bühnenmedien; `tests` 8,0 MB; `tools` 2,3 MB; `content` 0,5 MB. Der Archivweg ist derselbe wie bei .316 (Ordner `avereth-engine` aus dem A0-Commit).
   - Das ZIP liegt nicht im Repository, weil es die GitHub-Grenze von 100 MB überschreitet. Mit dem Befehl oben ist es aus dem Commit reproduzierbar.
 - Keine persönliche Installation, keine automatische Freigabe.
+- **Nach den Restkorrekturen (§11)** gilt für den Nutzertest `git archive --format=zip -o Avereth-Engine-317.zip 3dc5ff5c avereth-engine`: SHA-256 `ed837726a41a9bad73dcd9b38e9f77cdf6d45d1a51baf9c680aa82adf3dffed4`, 106.524.065 Byte, 1.145 Dateien, byteweise gleich zum Checkout. Die Summe oben gilt nur für `dbcd2d11`.
 
 ## 7. Offene Entscheidungen und nicht erfüllte Punkte
 
@@ -219,3 +220,21 @@ Kein Status wurde hochgestuft, weil die natürliche Bewährung aussteht. `regist
 ## 10. Nächster Schritt
 
 Unabhängiger GPT-Diffreview `2449bca0..dbcd2d11` vor jeder ausdrücklichen Freigabe, wie im Auftrag vorgesehen.
+
+## 11. Restkorrekturen nach dem GPT-Gegenreview (`3dc5ff5c`)
+
+Der [GPT-Gegenreview](06_GPT_UMSETZUNG_GEGENREVIEW.md) fand vier kleine Restlücken. Alle vier sind am Code bestätigt und behoben. Die Version bleibt .317, nur der Schluss-SHA und die ZIP-Summe ändern sich.
+
+| ID | Befund | Korrektur | Test |
+|---|---|---|---|
+| CP317-01 | Suche plus (auch ungültiger) Lernschritt unterdrückte PULSE | Jede Weltaktivität neben dem Lernen (Suche, Sammeln, Arbeit, Handwerk, Besorgung, Pause, Reise) hebt den Grund `learning` auf. Reines Lernen bleibt still. | `mv317_world`: echter Zug Suche / Suche+Lernen / Lernen, gleicher Wurf in den ersten beiden |
+| CP317-02 | „ore“, „sap“ ernteten die Kristallader | Ganze Wörter statt Teilstrings; kurze Materialwörter (ore, sap, gem, oil, fur …) benennen ein eigenes Ding. Kurze Füllwörter (he, his, the) bleiben bedeutungslos. | `mv317_world` GV-05 erweitert (4 Negativ-, 5 Positivfälle) |
+| CP317-03 | Alt-/Atlas-Händler nur über Tresen mit Ladenzeit | Inhaltskatalog auf allen Angebotspfaden mit Content: gespeicherte Angebote, Entwurf, Warenkorb, Buchung, Anzeige, Erzählerkontext, Bühne. Ohne Content bleibt die bisherige Rollenlesart. | `mv317_trade_quests`: „The Dry Scale“ nachts geschlossen, tags offen |
+| CP317-04 | Bühnenwarenkorb ohne Lernquellenwarnung | Der Warenkorb zeigt „Needed for learning …“ bei jedem Verkauf eines gebundenen Handbuchs. Bei der letzten Quelle fragt er einmal nach („Confirm sale“). Eine gleiche Kopie im Besitz löst nur die Warnung aus. Keine Sperre. | `stage_guild`: Browserfall mit und ohne Kopie |
+
+Tests nach Nutzervorgabe nur gezielt, keine Vollsuite:
+- 150/150 in 21 s: alle `mv317`-Dateien, der Prüfbefehl des Reviews (ap08, gpt300, ap11, contracts), `r281_learning`, `pulse_ii`, `trade_hud_207`, `stage_trade_routine`, `stage_guild`, `stage_routes`, `stage_visibility`.
+- 98/98: Anzeige-, Katalog- und Handelspfade.
+- `git diff --check` sauber.
+
+Weiter offen ist nur der **Pfeilpreis**. Der Review empfiehlt vorläufig 1 Gold je Standard Arrow (Los 10 für 10 Gold). Die Regalzeile beim Schmied ist vorbereitet und erscheint, sobald dieser Preis in `content/prices.json` freigegeben ist. Die übrigen Entscheidungen aus §7 bleiben für den Spieltest offen.

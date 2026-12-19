@@ -1,0 +1,115 @@
+{
+  "run": "U37",
+  "build": "4.3.0-c.6.6.315",
+  "reference_commit": "f3717673eba7b1d6e4d9ae3ed798fec39ddb7fa1",
+  "seed": 387896609,
+  "files": [
+    {
+      "source": "Avereth Engine Test v4 - 2026-12-18@22h18m05s052ms.jsonl",
+      "raw_bytes": 1535215,
+      "raw_sha256": "6ef789e0f13753ebe39744104a0d533e24189150e85e56b39095e99e16e4cdc8",
+      "archive": "chat.original.jsonl.gz",
+      "archive_bytes": 179160,
+      "archive_sha256": "61e87c72c07c884c247e63a3fcc7f476aa0c53eb327021dd2669315b4faf53f7",
+      "decoded_sha256": "6ef789e0f13753ebe39744104a0d533e24189150e85e56b39095e99e16e4cdc8",
+      "git_sha": "6fca8b9c0e90c986c3f17c31ef2338ac63baefe6",
+      "description": "byte-identisch"
+    },
+    {
+      "source": "ST_2026-12-18_22-17-35.txt",
+      "raw_bytes": 8561170,
+      "raw_sha256": "3ade48790dcff8bd775088061d158c992ee8a8861460e460045782448d37d38f",
+      "archive": "ST_2026-12-18_22-17-35.redacted.txt.gz",
+      "archive_bytes": 1781848,
+      "archive_sha256": "a717a1063d44d8ce10f88265986b17dafe7c95980799cbc21294ab93a9c225eb",
+      "decoded_sha256": "f625c393d2da3796fc12bdb982f368ad0f13cb7cfbea726df92ab66da6cc6c4f",
+      "git_sha": "bab0a9627a2e6ba97349c04d9b0a6d402da0b38d",
+      "description": "1 lokaler Windows-Benutzername anonymisiert; keine anderen Änderungen"
+    },
+    {
+      "source": "Userfeedback Spielgefühl(20261219-020030).txt",
+      "raw_bytes": 2772,
+      "raw_sha256": "05868ee28459221d4ee3057bfbec0563d002f8e1c8968bacf2d663391b9ab3d1",
+      "archive": "Userfeedback Spielgefühl(20261219-020030).txt",
+      "archive_bytes": 2772,
+      "archive_sha256": "05868ee28459221d4ee3057bfbec0563d002f8e1c8968bacf2d663391b9ab3d1",
+      "decoded_sha256": "05868ee28459221d4ee3057bfbec0563d002f8e1c8968bacf2d663391b9ab3d1",
+      "git_sha": "0ede7d8dfa946cac702906709b15b6abd5630491",
+      "description": "byte-identisch"
+    },
+    {
+      "source": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-18@22h18m05s052ms_].json",
+      "raw_bytes": 842669,
+      "raw_sha256": "021d0511c5f626e7f4c2ccc1720d098294361797a4c582cdd6970a467ced5484",
+      "archive": "events.original.json.gz",
+      "archive_bytes": 95490,
+      "archive_sha256": "7de9d66705f5319b2bbd7a2efefe9cb799d290539656b9787d2a8267ab3d986e",
+      "decoded_sha256": "021d0511c5f626e7f4c2ccc1720d098294361797a4c582cdd6970a467ced5484",
+      "git_sha": "a7757c2d67d03d5727a4e38d503c1f8fd31afdaf",
+      "description": "byte-identisch"
+    }
+  ],
+  "st_log_parts": [
+    {
+      "name": "ST_2026-12-18_22-17-35.redacted.txt.gz.part01",
+      "bytes": 180000,
+      "sha256": "cee72ff21c28ae93f73c01efe5e997cfa95692656bb662ddecbb70c28636b80c",
+      "git_sha": "06944b52f715a028e243ade50230a95e516a6d8f"
+    },
+    {
+      "name": "ST_2026-12-18_22-17-35.redacted.txt.gz.part02",
+      "bytes": 180000,
+      "sha256": "502614792fc2c98196195d499b7cb6045049b45e2e2fb18493163107dce5ea32",
+      "git_sha": "c609f1af372fab74fd03d56975fd72f7b2579c8d"
+    },
+    {
+      "name": "ST_2026-12-18_22-17-35.redacted.txt.gz.part03",
+      "bytes": 180000,
+      "sha256": "2f3154e068c31df6137f2d033a4d3650859477d03ffb134c406b3316c4927864",
+      "git_sha": "5b1266a1c13dc1c73826baf1f386fcea93892541"
+    },
+    {
+      "name": "ST_2026-12-18_22-17-35.redacted.txt.gz.part04",
+      "bytes": 180000,
+      "sha256": "4f723b18c37d7f59031aecddd05911367e770f68cae62f3ea555f461fb5fee19",
+      "git_sha": "91294041db951c1c76d3a71785d518eabdeb4f83"
+    },
+    {
+      "name": "ST_2026-12-18_22-17-35.redacted.txt.gz.part05",
+      "bytes": 180000,
+      "sha256": "70799735b9687ce14bde763347f364e88726a0421bea95a62aeeb4513a7c286b",
+      "git_sha": "7a26c4da25f59af36dfa6248a54d17e68b848476"
+    },
+    {
+      "name": "ST_2026-12-18_22-17-35.redacted.txt.gz.part06",
+      "bytes": 180000,
+      "sha256": "b8a3f8e1e4e7ca4dd1964f84ed8075ab82689e562c9facf93b69eaecb45e68dd",
+      "git_sha": "963e1aee84499e079ad81fa654103b8cf79904c1"
+    },
+    {
+      "name": "ST_2026-12-18_22-17-35.redacted.txt.gz.part07",
+      "bytes": 180000,
+      "sha256": "deb371e59687af85b52f656f7dbf90def30ae8934a94ce4b3238689df30a1148",
+      "git_sha": "c05d6c4369f5b145b8b8182e12fa56b3f74e3072"
+    },
+    {
+      "name": "ST_2026-12-18_22-17-35.redacted.txt.gz.part08",
+      "bytes": 180000,
+      "sha256": "27dbe14ee2a942146b7b08a6d7fff0f91c604b523834495946d2ff1710ac380d",
+      "git_sha": "17c974ef622ec3368592018c089b2547e3a3224c"
+    },
+    {
+      "name": "ST_2026-12-18_22-17-35.redacted.txt.gz.part09",
+      "bytes": 180000,
+      "sha256": "46873214bb4973d1d58fda859da8761347bd1b79352fc4997971abecafd15bd5",
+      "git_sha": "5635ff53b3271e0c30a6f1f21e332ef8ac477552"
+    },
+    {
+      "name": "ST_2026-12-18_22-17-35.redacted.txt.gz.part10",
+      "bytes": 161848,
+      "sha256": "aa36f5aecddbeef9515bf9cdc7dbd37584bfe769b0b0e5bc50b21e413af693f9",
+      "git_sha": "a036c83d0289117d2d6c994e0d701fbc1049395e"
+    }
+  ],
+  "note": "Chat, Eventexport und Feedback nach Dekompression byte-identisch. ST-Log: ein lokaler Windows-Benutzername anonymisiert; UTF-16 erhalten. Log-Gzip in 10 Teile gesplittet. Zusammensetzen in numerischer Reihenfolge und dann dekomprimieren. Original-SHA bezieht sich auf den unveränderten Upload."
+}

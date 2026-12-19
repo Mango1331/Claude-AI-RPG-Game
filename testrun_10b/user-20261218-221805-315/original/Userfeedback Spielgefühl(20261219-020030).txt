@@ -1,0 +1,41 @@
+Reise fehler wurde nicht gefixt. wenn ich reise setzte mich vor Ankunft wenn Narration da ist und weltabgleich noch läuft wieder an den ursprünglichen ort und erst nach weltabgleich zum richtigen Ort.
+
+movement auf der Combat map aber noch vor initiative schaut keine bewegungsanimation.
+
+2. slime der zuschaut wird nicht der Combat bühne hinzugefügt nachdem ich slime A angreife.
+
+ich habe auch noch 1.5 XP an weil ich es vergessen habe also ist dieser run keine aussage dafür ausser es dauert zu lange
+
+Jagd quests könnten wir bei einfachen Tieren und monstern auch einen "search" button hinmachen nach ziel erreichen weil ich dort eh immer die selbe "i look for rats" oder andere Tiere mache
+
+beim "i follow the tracks" hat es ne ganze lange reise Animation gemacht obwohl ich spuren verfolge bei der Jagd
+
+wir müssen den UI Figuren overhaul noch machen das alle möglichen Tiere und Monster gelenkfiguren bekommen
+
+Ratte wird abgebildet aber ich kann sie nicht für Combat auswählen
+
+immer noch keine ratten zur Auswahl
+
+nach 3 zügen endlich gefunden. muss also kein fehler sein.
+
+Die ratten B und D reagierten nicht nachdem ich A angegriffen habe. erst nachdem ich B angegriffen habe reagiert D
+
+dungeon balance ist auch zu ignorieren i Guess. ich abuse noch rast until dawn um Ressourcen zu generieren. 
+
+Das annähern haben wir immer noch nicht gefixt. warum näher ich mihc 2 goblins auf Long an aber nur einer kommt short und der andere ist immer noch Long und unaware?
+
+Die Quests sind oft die selben. ich glaube falls ich mich nicht falsch erinnere habe ich nun 2 mal 4 von der selben Familie gesehen am selben board. 
+
+Dann objectives bei hunts sind oft unterschiedlich. also einmal cull 0/2 oder defeat 2 0/1 also quasie das selbe ziel aber unterschiedlich geschrieben in der quest in der UI
+
+tracking könnte wahrscheinlich bei Tier und einfacher Monster Jagd short commentary sein. und bei bounties für elites und bosse oder Banditen normale Narration
+
+Movements bevor initiative haben keine Animationen
+
+wenn ich auf Monster zu sprinte bevor initiative. reagieren sie nicht auch wenn sie mich angreifen hätten können als 2. da sollten wir nochmal schauen ab wann jemand reagiert statt mir ne kostenlose aktion zu lassen
+
+ich habe erst jetzt bei Level 15 umgeschaut wo ich klasse akzeptieren kann und sehe ich habe einen skill und eine passive im selben menü zum akzeptieren. das muss man besser sehen mit einem popup oder beim selben Sieg oder Level up popup wo man es bekommt.
+
+Dann Klassen die mir angeboten werden sollten kurz eine Erklärung haben warum anhand der Historie des "hero Workshops history"
+
+auich habe ich keine Ahnung woher mein neuer skill kommt. kam das mit dem neuen balance update?

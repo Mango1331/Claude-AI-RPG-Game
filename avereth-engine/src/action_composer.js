@@ -401,7 +401,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // the instruction is booked and the drafted action is still valid there (else it is refused on sending, as ever)
         rebaseKept();
         const owner=key();if(controlsOrigin!==owner){clearControls();controlsOrigin=owner;travelFilter='';hub?.reset();}
-        const s=state(),projected=availableActions(s,content());options=projected.actions;targets=projected.targets;
+        const selected=draft()?.selection;
+        const draw=selected?.kind==='switch_weapon' ? selected.object :
+            choice.minorFirst && minor.value.startsWith('switch:') ? minor.value.slice('switch:'.length) : null;
+        const s=state(),projected=availableActions(s,content(),draw);options=projected.actions;targets=projected.targets;
         view={state:s,menu:projected,routes:travelOptions(s,content())};
         partyPanel.draw(s);
         drawTravel(s);

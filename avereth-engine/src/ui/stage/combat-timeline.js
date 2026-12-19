@@ -52,9 +52,12 @@ export function combatResult(api) {
         return names.get(id);
     };
     const item=id=>before?.objects?.[id]?.holder?.entity==='pc'?before.objects[id].name:null;
+    // The attack pose uses the weapon at impact. A trailing draw already belongs to the next board.
+    const draw=result.timeline.findIndex(e=>e.actor==='pc' && e.kind==='switch_weapon');
+    const struckFirst=draw>0 && result.timeline.slice(0,draw).some(e=>e.actor==='pc' && e.kind==='attack');
     const cast=result.cast.map(f=>{
         const actor=state.entities[f.id],pc=f.id==='pc';
-        return portrait(state,api.chat || [],{...f,label:name(f.id),kind:pc?'pc':actor?.kind==='creature'?'monster':'npc',
+        return portrait(pc && struckFirst && before ? before : state,api.chat || [],{...f,label:name(f.id),kind:pc?'pc':actor?.kind==='creature'?'monster':'npc',
             role:pc?actor?.sheet?.class:null},api.content);
     });
     const timeline=result.timeline.map(e=>{

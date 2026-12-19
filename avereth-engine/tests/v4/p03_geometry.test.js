@@ -550,6 +550,7 @@ test('Visible pack intercepts one open approach in initiative. Wait yields the t
 
 import { characterCombatant } from '../../src/combat.js';
 import {guardCommands} from '../../src/v4/agency.js';
+import {combatResult} from '../../src/ui/stage/combat-timeline.js';
 import {guardContext} from '../../src/v4/catalog.js';
 test('U37 · switch a bow to a dagger on the same line, by HUD and by a guarded plan',()=>{
     const s=field(0,1),sh=s.entities.pc.sheet;
@@ -582,6 +583,19 @@ test('U37 · switch a bow to a dagger on the same line, by HUD and by a guarded 
     assert.equal(shot.state.entities.pc.sheet.inventory.standard_arrow,3);
     assert.equal(shot.state.encounter.combatants.pc.current.ammo.standard_arrow,3);
     assert.equal(shot.state.entities.pc.sheet.equipment.weapon,'starter_dagger');
+    const prop=(before,res)=>combatResult({state:res.state,content,revision:1,receipt:{before,events:res.events}}).cast.find(f=>f.id==='pc').weapon;
+    assert.equal(prop(s,shot),'bow');
+    assert.equal(prop(s,switched),'knife');
+    const draw={...sel,object:'item.starter_shortbow'};
+    assert.ok(!availableActions(next,content).actions.some(a=>a.skill==='weapon.bow_shot'));
+    assert.ok(availableActions(next,content,draw.object).actions.some(a=>a.skill==='weapon.bow_shot'));
+    assert.equal(next.entities[A].status,'dead');
+    assert.ok(!check(next,{...combo,steps:[draw,{...strike,skill:'weapon.bow_shot'}]}).ok);
+    const drawShot=check(next,{...combo,steps:[draw,{...strike,skill:'weapon.bow_shot',target:B}]});
+    assert.ok(drawShot.ok,drawShot.reason);
+    const fired=turn(next,drawShot.mapped.intent);
+    assert.equal(fired.state.entities.pc.sheet.inventory.standard_arrow,3);
+    assert.equal(prop(next,fired),'bow');
     const invalid=turn(s,{...valid.mapped.intent,phase:[valid.mapped.intent.phase[0],{...valid.mapped.intent.phase[1],skill:'weapon.bow_shot'}]});
     assert.ok(invalid.outcome.illegal);
     assert.equal(invalid.state.entities.pc.sheet.equipment.weapon,'starter_shortbow');

@@ -639,7 +639,7 @@ export function actionLabel(state,content,id) {
 }
 /** .281 (ENT-345, R7): the hint before a Return Stone is used where someone is with him (living.js returnStone behind). */
 export const stoneAloneText = (state,content,behind) => `takes only Alaric to the gate. ${behind.map(id=>actionLabel(state,content,id)).join(', ')} ${behind.length>1?'stay':'stays'} back`;
-export function availableActions(state,content) {
+export function availableActions(state,content,draw=null) {
     if(!state?.entities?.pc?.sheet || state.mode==='creation')return {actions:[],targets:[],tactical:false};
     const ids=[...new Set([...tacticalHere(state),...Object.keys(state.encounter?.combatants || {})])];
     const targets=ids.filter(id=>id!=='pc' && attackTargetHere(state,id)).map(id=>({id,label:actionLabel(state,content,id),band:state.encounter?.combatants?.[id]?.current?.band || state.scene.positions?.[id]?.band,hostile:sideOf(state,id)==='hostile',
@@ -655,7 +655,9 @@ export function availableActions(state,content) {
     if (hasPartner(state.encounter) && state.encounter.current==='pc' && negotiators(state).length)
         actions.push({key:'surrender:group',kind:'surrender',group:true,label:'Ask for mercy for the party'});
     if (state.encounter?.current==='pc' && negotiators(state).length) actions.push({key:'surrender',kind:'surrender',label:'Surrender'});
-    for(const id of Object.keys(actionsOf(state.entities.pc.sheet,content,rulesetOf(state),state))) {
+    // A selected draw changes only the proposed attack list. Targets, inventory and the encounter stay live.
+    const sheet=(draw && weaponChange(state,content,draw).state?.entities.pc.sheet) || state.entities.pc.sheet;
+    for(const id of Object.keys(actionsOf(sheet,content,rulesetOf(state),state))) {
         const skill=skillOf(content,id,state);
         if(skill.attack || state.encounter || tactical && combatSlot({kind:'skill',skill:id},content,state)==='minor')actions.push({key:`skill:${id}`,label:skill.name,kind:skill.attack?'attack':'skill',skill:id,needsTarget:!!skill.attack,area:skill.effects?.some(e=>e.kind==='area' && e.shape==='target_band'),
             // User29 P02: any area attack (Cleave's foes ENGAGED with him too): his step closer with it has its own aim

@@ -41,10 +41,10 @@ D bis S sind über dieselbe Formel architektonisch abgedeckt. Abgestimmt sind nu
 | Effekt | Wirkung F / E | Primitive | Verbraucht? | Recovery |
 |---|---|---|---|---|
 | Piercing | ignoriert 2 / 4 DEF | Verteidigungsschritt des Treffers | nein | ×1 |
-| Frost | Ziel DEF −2 / −4 bis zum nächsten Zug des Schützen | `temp_def` | ja, bei Treffer | kommt als einfacher Pfeil gleicher Stufe zurück |
-| Barbed (Blutung) | Ziel nimmt +10 / +15 % Schaden, Deckel 25 % | negative `incoming_damage_reduction` | nein | ×0,5 |
+| Frost | Ziel DEF −2 / −4 bis zum Ende des nächsten Zugs des Schützen (ab .319) | `temp_def` | ja, bei Treffer | kommt als einfacher Pfeil gleicher Stufe zurück |
+| Barbed | Ziel nimmt +10 / +15 % Schaden, Deckel 25 %, ebenso lange | negative `incoming_damage_reduction` | nein | ×0,5 |
 
-**Gift ist nicht umgesetzt.** Es gibt keine Schaden-über-Zeit-Primitive. Eine neue wäre ein Kampfumbau, den der Auftrag ausschließt. Barbed übernimmt die Rolle „Blutung“.
+**Gift ist nicht umgesetzt.** Es gibt keine Schaden-über-Zeit-Primitive. Eine neue wäre ein Kampfumbau, den der Auftrag ausschließt. Barbed ist keine Blutung, sondern erhöhter erlittener Schaden ([Korrekturen .319](03_CLAUDE_KORREKTUREN_319.md)).
 
 **Stapeln:** Gleiche Profile bilden eine Sorte und einen Stapel, auch über Kauf, Loot und Recovery. Verschiedene Profile bleiben getrennt.
 

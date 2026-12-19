@@ -4,6 +4,15 @@
 
 ## Stand 19.12.2026
 
+**A0 .319 · [Korrekturen nach Gegenreview](recherche/AVERETH_MUNITION_318/03_CLAUDE_KORREKTUREN_319.md) · [`66a0deec`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/66a0deece3d8e7505f6f1af1c9cfbc84e0c1f973)**. Alle fünf Befunde des [GPT-Gegenreviews](recherche/AVERETH_MUNITION_318/02_GPT_GEGENREVIEW.md) behoben:
+- Nachfüllen neben einem Schuss, auch mit Spezialsorten.
+- Pfeilwahl auch im Hinterhalt und beim Schuss auf Dinge.
+- Beschworene Pfeile auch erzählt unverkäuflich.
+- Erzählte Pfeile und Köcher mit Engine-Profil und Richtpreis.
+- Frost und Widerhaken halten bis zum eigenen nächsten Zug.
+
+Standardpfeil weiter 1 Gold. Release 1.174/1.174 in 171 Dateien, isolierte ST-Kampagne 80/80 auf `66a0deec`. Persönliche Installation unverändert.
+
 **A0 .318 · [Munition und Köcher](recherche/AVERETH_MUNITION_318/01_UMSETZUNGSBERICHT.md) · [`01a87750`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/01a877507fe7906882a56f63a0aae2167e623f68)**.
 - Pfeile mit Rang, Qualität und Effekt (Durchschlag, Frost, Widerhaken) über die bestehende Ausrüstungs-, Handels- und Effektarchitektur; der einfache F-Pfeil bleibt 1 Gold und +0.
 - Köcher als Ausrüstung mit Kapazität: im Kampf ist nur der Köcherinhalt griffbereit, Nachfüllen ist eine Nebenaktion. Magische Köcher; ab C ein feiner Pfeil je Spielstunde.

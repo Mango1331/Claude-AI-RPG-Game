@@ -22,7 +22,7 @@ function describe(e,name,item) {
     if(e.kind==='end')return summary(e,name('pc'))+(e.xp?' · +'+e.xp+' XP':'');
     if(e.kind==='path' || e.kind==='approach') {
         const path=[e.from,e.via,e.to].filter(n=>n!=null).map(n=>Number.isFinite(n)?signed(n):n);
-        return prefix+path.join(' → ')+(e.focus?' · Reference '+name(e.focus):'');
+        return prefix+(e.signal?e.signal+' · ':'')+path.join(' → ')+(e.focus?' · Reference '+name(e.focus):'');
     }
     if(e.kind==='hit') {
         const hp=Number.isFinite(e.before) && Number.isFinite(e.after)?' · HP '+e.before+' → '+e.after:'';
@@ -31,7 +31,7 @@ function describe(e,name,item) {
         const barrier=e.absorbed?' · '+e.absorbed+' absorbed':'';
         return name(e.target)+amount+critical+barrier+hp+(e.dead?' · dead':e.defeated?' · defeated':'');
     }
-    const label=e.chase?(e.caught?'Chase · caught':'Chase · it got away'):e.escaped?'escaped':e.fleeing?'flees':e.skillName || (e.item && item(e.item)) || actionNames[e.kind] || 'Action';
+    const label=e.signal || (e.chase?(e.caught?'Chase · caught':'Chase · it got away'):e.escaped?'escaped':e.fleeing?'flees':e.skillName || (e.item && item(e.item)) || actionNames[e.kind] || 'Action');
     return prefix+[label,e.target && name(e.target),e.band,
         e.cost?.amount && '−'+e.cost.amount+' '+e.cost.resource.toUpperCase(),
         e.restore && '+'+e.restore.amount+' '+e.restore.resource.toUpperCase(),
@@ -91,6 +91,8 @@ export function battleScore(result) {
         // Keep the original coarse poses available to the fallback renderer.
         let pose='guard';
         if (e.kind==='path') pose=e.via!=null || recipe.pose==='run' ? 'run' : 'walk';
+        if (e.rush==='prepare') pose='guard';
+        if (e.rush==='charge' || e.rush==='miss') pose='run';
         if (e.kind==='end') pose=recipe.pose;
         if (e.kind==='attack') pose=recipe.fx==='wave' ? 'wave' :
             ['spark','bolt','flame','stone'].includes(recipe.fx) ? 'cast' : 'attack';

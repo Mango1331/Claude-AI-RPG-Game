@@ -122,6 +122,8 @@ const known = (state, id) => id !== 'pc' && (!!state?.party?.members?.[id] || (s
  * Only booked facts are read: sides, HP, defeat/escape/surrender, type, sapience, joiners, records.
  */
 export const BEATS = [
+    {id:'rush',weight:'beat',test:({outcome,name})=>(outcome?.records || []).filter(r=>r.rush)
+        .map(r=>({id:'rush:'+r.actor,text:name(r.actor)+' · '+r.why}))},
     // the fight's end: aftermath, loot, who is left, what the world does with it; his death is told in every mode
     { id: 'closing', weight: 'beat', test: ({ outcome }) => (outcome?.ended ? [{ id: 'closing', text: outcome.ended.pc_dead ? 'the fight is over: Alaric has fallen' : 'the fight is over', ...(outcome.ended.pc_dead ? { weight: 'always' } : {}) }] : []) },
     // a fight that opens against people who can be talked to: their first reaction is story

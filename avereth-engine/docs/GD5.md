@@ -31,3 +31,9 @@ Review prüfte Wiederholung derselben Worte, alte Buttons, Sichtung ohne Angriff
 Basis 1d0bf80527d60666b9bea114e3855e36028d10c3. Wirkung beim Treffer mit damaliger Waffe und echtem Ziel, pro gewonnenem Kampf eine Quelle je Weg. Vorläufig zwei qualifizierte Quellen, Hybrid getrennt je Seite. Tat und vergebene Punkte ordnen Gleichstände. E-Budget und Nutzen vor Auswahl prüfen. Growth und #class prefer Iron erlauben einen Wunsch, keine Neuverlosung. PP und Qualität unverändert.
 
 Review fand die Kollision des gewünschten dritten Platzes mit Hybrid und schützt jetzt beide. regeln stage_rewards gd5_trails progression 214/215. Altprobe erwartete Wege aus bloß bekannten Skills und Einzelzauber. Sie erfordert jetzt passende Gegner, zwei echte Lunges und zwei Zauber, mit negativer Zwischenprobe. stage_rewards mv317_growth 24/24 in 1,2 s. Fokus auf persönlichen Siegen kann reine Unterstützung benachteiligen, weitere Balance bleibt Spieltest. Weiter A.
+
+## GD5 5 · Geraden Anlauf im Duell ankündigen und an den nächsten Zug binden
+
+Basis e850366ba6bf79d7e539c03627ce5d1a2bf8ecca. Nur das geprüfte Elite-Bodenprofil von Split Tusk kann einmal pro Begegnung aus MEDIUM ansetzen. Reale Initiative mit freier Antwort, Ankündigung und Ergebnis im Regieprotokoll, Warnung und Guard-/Run-Posen auf den gebuchten Wegen. Kein Bonus. Nähe stoppt, Distanz führt zum Fehllauf, Stehenbleiben zur regulären Bewegungs- und Angriffsphase.
+
+Review prüfte Trigger vor der freien Spielerwahl und Reaktionsaufrufe. kampf combat stage_rewards 175/177, die beiden alten E-Simulationsprofile brauchten nach D1 eigene synthetische Quellen. Nach Korrektur des Simulators gd5_rush tests/sim/combat.test.js 7/7 in 1 s. Visuelle Lesbarkeit und Balance müssen im Spiel geprüft werden. Keine Gruppen- oder Bossfreigabe. Weiter D2.

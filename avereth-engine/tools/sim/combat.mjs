@@ -28,6 +28,9 @@ export function character(c,b){
  const total=Object.values(weights).reduce((a,b)=>a+b,0),free=sh.free_points;let left=free;
  for(const [i,[stat,w]] of Object.entries(Object.entries(weights))){const n=Number(i)===Object.keys(weights).length-1?left:Math.floor(free*w/total);if(n){const r=assignStat(sh,stat,n,c);if(r.errors)throw Error(r.errors.join(';'));book(s,r.events);left-=n;}}
  if(b.evolution){if(b.level<15||!['normal','rare'].includes(b.evolution))throw Error('E profiles require E rank and normal/rare');
+  // A synthetic E profile needs the same two independent sources as a live class choice.
+  const path=b.direction || 'offense';
+  for(let n=1;n<=2;n++)book(s,[{t:'career.recorded',d:{source:'sim:style:'+n,proofs:{[path]:{skill:'synthetic practice'}},feats:[]}}]);
   if(b.evolution==='rare')book(s,[{t:'career.recorded',d:{source:'sim:synthetic',feats:[{key:'sim:giant',kind:'giant',context:'sim:synthetic',facts:{gap:5}}]}}]);
   book(s,offerClass(s,c,classDrafts(s,c)).events);const option=s.decisions.find(d=>d.kind==='class')?.options.find(o=>o.direction===(b.direction||'offense'));
   if(!option)throw Error('requested class direction not offered');const r=acceptClass(s,c,option.id);if(r.refuse)throw Error(r.refuse);book(s,r.events);

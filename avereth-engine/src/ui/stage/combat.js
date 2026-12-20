@@ -2,6 +2,7 @@ import {perception} from './awareness.js';
 import {activeWard,glint} from './combat-aegis.js';
 // The tactical stage is a second input surface for the installed composer. No send
 // handler, target fallback, saved choice or combat simulation lives in this module.
+import {RUSH_WARNING} from '../../combat.js';
 import {combatCast,combatView,combatSkillInfo,preview} from '../model/combat_view.js';
 import {skillOf} from '../../content.js';
 import {bandRank} from '../model/combat_line.js';
@@ -46,7 +47,7 @@ function header(v,panel) {
     const orderList=order.map(f=>`<span data-role="${f.role}" ${v.current===f.id?'aria-current="step"':''}>${v.current===f.id?'▸ ':''}${esc(f.label)} <b>${esc(f.initiative)}</b></span>`).join('');
     const origins=v.line?v.figures.filter(f=>f.x!=null && ['companion','helper','ally'].includes(f.role) && f.status==='active'):[];
     const perspective=origins.length?`<label>Distance to <select data-avs-origin aria-label="Distance to">${[v.figures.find(f=>f.id==='pc'),...origins].map(f=>`<option value="${esc(f.id)}" ${f.id===v.origin?'selected':''}>${esc(f.label)}</option>`).join('')}</select></label>`:'';
-    return `<div class="ac-head"><strong>${title}</strong>${perspective}${button('data-avs-list',panel.list?'Figures':(v.encounter || v.menu.tactical) && v.figures.some(f=>f.role==='spectator')?'List · including bystanders':'List',panel.list)}</div>
+    return `<div class="ac-head"><strong>${title}</strong>${v.rush?'<strong role="status">'+esc(RUSH_WARNING)+'</strong>':''}${perspective}${button('data-avs-list',panel.list?'Figures':(v.encounter || v.menu.tactical) && v.figures.some(f=>f.role==='spectator')?'List · including bystanders':'List',panel.list)}</div>
         ${orderList?`<div class="ac-order" tabindex="0" aria-label="Initiative"><b>Initiative</b>${orderList}</div>`:''}`;
 }
 

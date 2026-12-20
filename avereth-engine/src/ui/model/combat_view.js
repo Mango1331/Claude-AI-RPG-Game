@@ -57,7 +57,7 @@ export function combatView(state,revision,content,{relativeTo='pc',menu=availabl
     const phase=enc?.negotiation?'negotiation':enc?'active':state.pending_combat?.length?'pending':state.last?.outcome?.ended?'ended':'scene';
     return clone({revision,phase,encounter:enc?.id??null,scene:state.scene.at,round:enc?.round??null,
         current:seen(enc?.current)?enc?.current??null:null,order:(enc?.order||[]).filter(seen),
-        origin,figures,party:knownParty(state,content),line:combatLine(state,label),menu});
+        rush:figures.some(f=>enc?.combatants[f.id]?.current.rush==='ready'),origin,figures,party:knownParty(state,content),line:combatLine(state,label),menu});
 }
 
 // Position and eligibility belong to the simulation. Only the default drawing
@@ -145,7 +145,7 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
     }
     for(const r of (outcome.records||[]).slice(outcome.shown||0)) {
         if(!seen(r.actor))continue;
-        const actor={actor:r.actor,round:r.round,slot:r.phase_slot??null};
+        const actor={actor:r.actor,...(r.rush ? {rush:r.rush,signal:r.why} : {}),round:r.round,slot:r.phase_slot??null};
         const walk=(path,when)=>{
             if(!Number.isFinite(path?.from) || !Number.isFinite(path.to) || !seen(path.actor))return;
             add('path',{...actor,actor:path.actor||r.actor,from:path.from,to:path.to,via:path.via??null,when,

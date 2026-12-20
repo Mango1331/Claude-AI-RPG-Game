@@ -113,6 +113,7 @@ export function creatureCombatant(state, id) {
     return {
         id, name: label(e), side: 'hostile', model: 'creature',
         fixed: {
+            ...(e.tactic==='rush' && p.type==='elite' && p.anchor==='boar' ? {tactic:'rush'} : {}),
             level: p.level, rank: p.rank, type: p.type, body_plan: p.body_plan, max_hp: p.max_hp, atk: p.atk, def: p.def,
             mdef: p.mdef, init: p.init, attack: p.attack, temperament: p.temperament,
             sapient: false, ...(p.variation ? { variation: p.variation } : {}),
@@ -1427,6 +1428,36 @@ function npcTurn(ctx, npcId) {
     return npcAct(ctx, npcId);
 }
 
+// Normal initiative slots only. A committed turn has exactly one target and one step.
+export const RUSH_WARNING='Head lowered · straight rush next turn. Close to jam, open the distance to evade or guard at SHORT.';
+function rushTurn(ctx,id,maySignal) {
+    const {enc}=ctx, me=enc.combatants[id];
+    if (me.fixed.tactic!=='rush' || !ctx.c || !enc.line || me.current.rush==='spent') return null;
+    const pending=me.current.rush==='ready';
+    if (pending) me.current.rush='spent';
+    if (Object.keys(enc.combatants).length!==2 || me.side!=='hostile' || !alive(enc.combatants.pc) ||
+        ctx.state.scene.concealed?.includes(id) || enc.combatants.pc.current.peace) return null;
+    const band=distance(enc,id,'pc');
+    if (!pending && (!maySignal || band!=='MEDIUM')) return null;
+    const decision=npcDecide(ctx,id,'pc');
+    if (!['attack','close_and_attack'].includes(decision.kind)) return npcAct(ctx,id,decision);
+    const hold=why=>({round:enc.round,actor:id,kind:'hold',rush:'stop',why});
+    if (!pending) {
+        const step=moveAction(ctx,id,'closer','pc');
+        if(step.illegal || distance(enc,id,'pc')!=='SHORT') return hold('No clear run');
+        me.current.rush='ready';
+        return {...step,rush:'prepare',why:RUSH_WARNING};
+    }
+    if (band==='ENGAGED') return hold('Rush jammed at close quarters');
+    if (band!=='SHORT') {
+        const step=moveAction(ctx,id,'closer','pc');
+        return step.illegal ? hold('Rush blocked') : {...step,rush:'miss',why:'Rush falls short'};
+    }
+    const phase=orderedPhase(ctx,[{kind:'move',dir:'closer',target:'pc'},{kind:'attack',target:'pc',skill:null}],{actor:id});
+    if(phase.illegal) return hold('Rush blocked');
+    return {steps:phase.records.map((r,i)=>i===0?{...r,rush:'charge',why:'Straight rush'}:r)};
+}
+
 function npcAct(ctx, npcId, decided = null, target='pc') {
     const { enc } = ctx;
     const me = enc.combatants[npcId];
@@ -2144,7 +2175,8 @@ export function runCombat(ctx, pcAction) {
             if (result.records.some(r=>r.kind==='surrender_offer')) return {enc,records,stopped:'negotiation'};
             continue;
         }
-        const r = npcTurn(ctx, actorId);
+        const freeResponse=pcActed || (!pcAction && !(enc.trigger?.actor==='pc' && !enc.trigger_done));
+        const r = rushTurn(ctx,actorId,freeResponse) || npcTurn(ctx, actorId);
         for (const step of r.steps || [r]) push(step);
         endTurn(enc, actorId);
         advance(enc);

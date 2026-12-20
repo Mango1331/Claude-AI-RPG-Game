@@ -12,7 +12,7 @@ export function placeWagon(s,trail,guard,emit) {
     if (site?.kind!=='wagon' || site.guard!==trail || site.capacity<2 ||
         s.anchors?.[site.anchorRef]?.bound?.self || s.anchors?.[trail]?.bound?.self?.ref!==guard ||
         e?.special!==trail || e.status!=='alive' || e.threat!==false || e.group || !e.profile ||
-        s.encounter || s.scene.passage || s.pending_combat?.length || s.scene.threats?.length ||
+        s.encounter || s.scene.passage || s.pending_combat?.length || s.scene.threats?.length || adminBlocked(s) ||
         !s.scene.present.includes(guard) || s.scene.concealed?.includes(guard)) return;
     const id=site.anchorRef;
     const anchor=establishAnchorEvents(s,{id,kind:'object',origin:'content',owner:{kind:'world'},place:at,

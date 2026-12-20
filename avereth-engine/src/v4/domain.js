@@ -184,6 +184,7 @@ export function applyDomainEvent(state, e) {
         case 'pulse.rolled': case 'pulse.pause': {
             const st = state.pulse || (state.pulse = { v: 1, misses: 0, recent: [], pause: null });
             if (e.t === 'pulse.rolled') {
+                if (d.open || d.interrupt) delete state.scene.fieldAccess;
                 if(d.road){
                     st.road={turn:d.turn,checks:clone(d.road.checks),encounters:clone(d.road.encounters || {}),halt:d.halt};
                     if(d.road.stages){

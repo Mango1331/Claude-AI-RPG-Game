@@ -1,6 +1,6 @@
 import {rememberField,foldField} from './v4/battlefield.js';
 import { limitResources } from './gear.js';
-import { syncSpectator } from './party_line.js';
+import { lineBand,syncSpectator } from './party_line.js';
 import { sharedFight } from './combat_roles.js';
 import { reduceParty, rememberMember } from './party.js';
 // Campaign state = fold(events). Event-sourced: the event log is the only persistent truth; this reducer derives
@@ -287,6 +287,7 @@ export function applyEvent(state, e) {
             break;
         }
         case 'scene.entered':
+            if (state.scene.fieldAccess) delete state.scene.fieldAccess.positions[d.id];
             if (['npc','creature'].includes(state.entities[d.id]?.kind) && !['dead','expired'].includes(state.entities[d.id]?.status)) syncSpectator(state.encounter,d.id,d.band);
             if (!state.scene.present.includes(d.id)) {
                 state.scene.present.push(d.id);
@@ -329,6 +330,13 @@ export function applyEvent(state, e) {
         case 'journey.party':
             break;
         case 'scene.position':
+            // PersistCombat writes the survivors' final bands after encounter.ended.
+            // Preserve a matching signed position but discard it on a later reposition.
+            if (state.scene.fieldAccess) {
+                const f=state.scene.fieldAccess,x=f.positions[d.id];
+                if (Number.isSafeInteger(x) && lineBand({x:{pc:f.origin,actor:x}},'pc','actor')!==d.band)
+                    delete f.positions[d.id];
+            }
             if (state.scene.present.includes(d.id) && ['npc','creature'].includes(state.entities[d.id]?.kind) && !['dead','expired'].includes(state.entities[d.id]?.status)) syncSpectator(state.encounter,d.id,d.band);
             // Patch 7.1: the knot someone stands in stays theirs until the story sets another (or "apart": null)
             state.scene.positions[d.id] = { band: d.band, cover: d.cover || 'none', ...(d.cluster !== undefined ? { cluster: d.cluster } : Object.hasOwn(state.scene.positions[d.id] || {}, 'cluster') ? { cluster: state.scene.positions[d.id].cluster } : {}) };
@@ -345,7 +353,7 @@ export function applyEvent(state, e) {
             if(d.why==='travel')bookRoadWindows(state,d.minutes,d.travelSeq);
             if(d.why==='travel' && d.passage)state.scene.passage=clone(d.passage);
             state.clock.minute += d.minutes;
-            if (state.scene.fieldAccess && (d.why==='travel' || state.clock.minute-state.scene.fieldAccess.minute>=30))
+            if (state.scene.fieldAccess && (d.why==='travel' || SOCIAL_REST.has(d.why) || state.clock.minute-state.scene.fieldAccess.minute>=30))
                 delete state.scene.fieldAccess;
             // GD5 B2: only while away, medical progress is independent of how elapsed time was split.
             if (state.anchors) for (const a of Object.values(state.anchors)) {

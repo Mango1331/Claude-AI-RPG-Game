@@ -37,11 +37,14 @@ export function startField(s,enc) {
 export function rememberField(s) {
     const enc=s.encounter,f=enc?.field;
     if (!f) return;
+    if (enc.combatants.pc.current.escaped || enc.combatants.pc.current.defeated) {
+        delete s.scene.fieldAccess;
+        return;
+    }
     if (f.cargoRef) {
         const cargo=s.objects[f.cargoRef].fieldCargo;
         const guard=enc.combatants[cargo.guard]?.current;
-        if (guard && !enc.combatants.pc.current.defeated && !enc.combatants.pc.current.escaped &&
-            (guard.defeated || guard.surrendered || guard.escaped || guard.peace)) cargo.secured=true;
+        if (guard && (guard.defeated || guard.surrendered || guard.escaped || guard.peace)) cargo.secured=true;
     }
     const worldX=id=>f.origin+f.orientation*enc.line.x[id];
     const positions={};
@@ -80,14 +83,16 @@ export function cargoStatus(s,ref=wagonRef) {
     const o=s.objects[id], lot=o?.fieldCargo, site=fieldSites[s.places[a.place]?.atlas];
     if (!lot || site?.kind!=='wagon' || site.anchorRef!==ref || a.reserved!==id || o.source?.anchor!==ref ||
         o.qty!==1 || !Number.isSafeInteger(lot.doses) || lot.doses<0 || lot.doses>site.capacity ||
-        s.anchors?.[site.guard]?.bound?.self?.ref!==lot.guard)
+        !lot.guard || s.anchors?.[site.guard]?.bound?.self?.ref!==lot.guard)
         throw Error('Inconsistent field cargo '+ref);
     const receipt=lot.receipt;
     const phase=o.holder.loc===a.place && lot.doses ? 'site' :
         o.holder.consumed==='broken' && !lot.doses ? 'empty' :
         lot.doses && !receipt && o.holder.entity==='pc' ? 'carried' :
         lot.doses && receipt && receipt.recipientRef===o.holder.entity && receipt.receivedAt===site.destination ? 'received' : null;
-    if (!phase || (!!receipt)!==(phase==='received')) throw Error('Inconsistent field cargo holder '+id);
+    if (!phase || (!!receipt)!==(phase==='received') ||
+        (receipt && (receipt.recipientRef==='pc' || !s.entities[receipt.recipientRef] ||
+            !Number.isSafeInteger(receipt.minute) || !Number.isSafeInteger(receipt.turn)))) throw Error('Inconsistent field cargo holder '+id);
     return {anchorRef:ref,at:a.place,cargoRef:id,capacity:site.capacity,stock:lot.doses,phase,
         guard:lot.guard,secured:!!lot.secured,destination:site.destination,...receipt};
 }
@@ -109,6 +114,17 @@ export function foldField(s,enc) {
 
 export function fieldProblems(s) {
     const errors=[];
+    const field=s.encounter?.field;
+    if (field) {
+        const site=fieldSites[s.places?.[s.scene.at]?.atlas];
+        if (!site || site.kind!==field.kind || site.anchorRef!==field.anchorRef || site.edge2!==field.edge2 ||
+            !Number.isSafeInteger(field.origin) || ![-1,1].includes(field.orientation) || !s.encounter.line ||
+            (field.kind==='stone' && (field.cargoRef || field.stock!=null)))
+            errors.push('Inconsistent battlefield location');
+    }
+    for (const o of Object.values(s.objects || {})) if (o.fieldCargo &&
+        (!o.source?.anchor || s.anchors?.[o.source.anchor]?.bound?.self?.ref!==o.id))
+        errors.push('Unbound field cargo '+o.id);
     for (const site of Object.values(fieldSites)) if (site.kind==='wagon') {
         try {
             const cargo=cargoStatus(s,site.anchorRef), f=s.encounter?.field;

@@ -1,3 +1,6 @@
+import {rescueLine} from './v4/rescue.js';
+import {fieldView,fieldContactText} from './v4/battlefield.js';
+import {visibleToPc} from './party_line.js';
 import {visiblePatterns,swarmCue} from './v4/monster_patterns.js';
 import { linkReceipt } from './v4/links.js';
 import { sharedFight } from './combat_roles.js';
@@ -445,7 +448,9 @@ export function combatBlock(state, content = null, { hudSpeech = false } = {}) {
     }).join(' · '));
     const pcfx = enc.combatants.pc.current.effects;
     if (pcfx.length) lines.push(`  Alaric effects: ${pcfx.map((x) => x.name).join(', ')}`);
-    for (const p of visiblePatterns(state)) lines.push('  '+fightName(state,p.actor)+' · '+p.cue);
+    const field=fieldView(enc);
+    if (field) lines.push('  '+field.label+' at '+field.edge+' on the combat line · '+field.hint);
+    for (const p of visiblePatterns(state)) lines.push('  Announced only, await the player · '+fightName(state,p.actor)+' · '+p.cue);
     for (const c of Object.values(enc.combatants)) if (known(c.id) && swarmCue(c)) lines.push('  '+fightName(state,c.id)+' · '+swarmCue(c));
     lines.push(`  Pending Combat XP: ${enc.pending_xp} (awarded only when the fight ends)`);
     // Testrun 3: bystanders kept up a running commentary during the rat fight; Testrun 4: allowed "one short call"
@@ -463,6 +468,7 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
     const who = `${name(r.actor)}${r.turned ? ` (turns on Alaric, ${r.turned})` : ''}`;
     if (r.kind === 'attack') {
         const parts = [];
+        if (r.pattern) parts.push(r.why);
         // Prototype C (4.3.0-c.6.6.7, live: Hounds C and D closed SHORT -> ENGAGED before biting and were still told in
         // the den): a step before the attack is told first, in its order, with where it ends
         const before = content && r.move?.from != null && r.move?.to != null ? ` first moves ${r.move.from} -> ${r.move.to} (now ${r.band ?? r.move.to}), then` : '';
@@ -486,11 +492,13 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
             if (s.hit && !s.hit.success) return `${pre}MISS (hit ${s.hit.chance}%, d100 ${s.hit.roll})`; // pre-V3 record
             const crit = s.crit?.ambush ? ' (AMBUSH CRITICAL HIT)' : s.crit && s.crit_roll ? ' (CRITICAL HIT)' : '';
             const cover = s.cover === 'ignored' ? ', through cover' : s.cover ? ', cover softened it' : '';
-            return `${pre}lands${crit}${cover}: ${s.final} damage${s.absorbed ? ` (${s.absorbed} absorbed)` : ''} -> ${name(s.target)} HP ${s.hp_before}->${s.hp_after}${s.defeated ? ' DEFEATED (dead)' : ''}`;
+            return `${pre}lands${crit}${cover}${s.fieldImpact?', '+fieldContactText(s.fieldImpact):''}: ${s.final} damage${s.absorbed ? ` (${s.absorbed} absorbed)` : ''} -> ${name(s.target)} HP ${s.hp_before}->${s.hp_after}${s.defeated ? ' DEFEATED (dead)' : ''}`;
         });
         return `${head}${parts.length ? ` [${parts.join('; ')}]` : ''}: ${strikes.join('; ')}${r.pending_xp_added ? ` (Pending XP +${r.pending_xp_added})` : ''}`;
     }
-    if (r.kind === 'skill') return `${who}: ${r.skill_name} [${r.cost ? `${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after}` : 'no cost'}]: ${r.effects.join('; ')}`;
+    if (r.kind==='secure' || r.kind==='steal') return who+' · '+r.why+
+        (r.kind==='steal' ? ' · '+fieldContactText(r.fieldImpact)+' · no attack' : '');
+    if (r.kind === 'skill') return `${who}: ${r.skill_name}${r.protection && r.target!==r.actor?' protects '+name(r.target):''} [${r.cost ? `${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after}` : 'no cost'}]: ${r.effects.join('; ')}`;
     // Patch 7.2: a restorative drunk as his main action of the Turn: exactly this much, nothing else
     if (r.kind === 'item' && r.restore) return `${who}: ${r.step ? `moves (${r.step}), then ` : ''}drinks ${r.item_name} (his ${r.phase_slot === 'minor' || r.secondary ? 'secondary' : 'main'} action this Turn; ${r.used_up || 'used up'}): ${r.restore.resource.toUpperCase()} ${r.restore.before}->${r.restore.after} (+${r.restore.amount}${r.restore.amount < r.restore.of ? `, the rest lost at his maximum ${r.restore.max}` : ''}); no other effect`;
     if (r.kind === 'move' || r.kind === 'flee') return `${who}: ${r.kind === 'flee' ? 'flees' : `moves ${r.dir}`} (${r.change || ''})${r.escaped ? ' — ESCAPED' : ''}${r.why ? ` — ${r.why}` : ''}`;
@@ -559,7 +567,7 @@ function stateNow(state, content, outcome) {
     // at its end, so it said "Alaric 72/85 HP" under a head of "HP 72/95"; his maximum is the one of his sheet now
     const pcMax = state.entities.pc?.sheet ? deriveCharacter(state.entities.pc.sheet, content).maxHp : pc?.max;
     const bits = [
-        ...b.hp.filter((h) => h.id !== 'pc').map((h) => `${name(h.id)} ${fate(h)}${!h.state && state.scene.awareness[h.id] ? `; ${state.scene.awareness[h.id]} of Alaric` : ''}`),
+        ...b.hp.filter((h) => h.id !== 'pc' && visibleToPc(state,h.id)).map((h) => `${name(h.id)} ${fate(h)}${!h.state && state.scene.awareness[h.id] ? `; ${state.scene.awareness[h.id]} of Alaric` : ''}`),
         ...before.map((id) => `${sceneHandle(state, content, id)} DEAD (earlier)`),
         `Alaric ${pc?.state === 'defeated' ? 'DOWN' : `${pc?.hp}/${pcMax} HP`}`,
         outcome.ended ? 'fight OVER' : state.encounter?.negotiation ? 'awaiting negotiation result' : 'fight goes on, Alaric\'s Turn',
@@ -630,6 +638,10 @@ function outcomeLines(state, content, outcome, { v4 = false, hudSpeech = false, 
         if (ap?.opened) lines.push(`Alaric's step closer toward ${who(ap.target)} opens the fight (${who(ap.target)} sees him come and is hostile): his declared Turn, the step with the attack, is played in Initiative order as the engine lines show.`);
         if (outcome.started) lines.push(`${outcome.started.joined ? outcome.started.reason : `Combat starts${outcome.c ? ' — ENTRY, BEFORE the attack' : ''} (${outcome.started.reason})`}. Turn order: ${outcome.started.order}.`);
         for (const r of outcome.records) {
+            if ((r.pattern || r.rush) && !visibleToPc(state,r.actor)) {
+                if (r.kind==='steal') lines.push('- '+fieldContactText(r.fieldImpact)+' · source unseen.');
+                continue;
+            }
             const label=id=>{
                 const name=fightLabel(state,id,outcome.board?.labels);
                 const npc=state.entities[id], weapon=npc?.sheet?.equipment?.weapon;
@@ -638,7 +650,7 @@ function outcomeLines(state, content, outcome, { v4 = false, hudSpeech = false, 
             lines.push('- '+recordLine(state,r,label,outcome.c ? content : null));
         }
         // Prototype C (4.3.0-c.6.6.7): where everyone stands once these steps are done; a place they left is behind them
-        const stand = outcome.c && outcome.records.length && outcome.board ? outcome.board.hp.filter((h) => h.id !== 'pc' && h.band && !h.state) : [];
+        const stand = outcome.c && outcome.records.length && outcome.board ? outcome.board.hp.filter((h) => h.id !== 'pc' && h.band && !h.state && visibleToPc(state,h.id)) : [];
         if (stand.length) lines.push(`- Where everyone stands after these steps (end the narration with them there; a place they left, a den or cover, is behind them): ${stand.map((h) => `${fightLabel(state, h.id, outcome.board.labels)} ${h.band}${h.cover && h.cover !== 'none' ? ` (${h.cover} cover)` : ''}`).join(', ')}.`);
         if (outcome.negotiation_result==='accepted') lines.push('The agreed participants have accepted and the authorized handover is complete. Continue from that fact, with no second demand or confirmation.');
         if (outcome.note) lines.push(`- ${outcome.note}`);
@@ -650,11 +662,14 @@ function outcomeLines(state, content, outcome, { v4 = false, hudSpeech = false, 
             lines.push(`- Combat is over.${s.pc_dead ? ' Alaric is dead.' : ''}${s.xp_awarded ? ` Alaric gains ${s.xp_awarded} XP.` : ''}${outcome.levelups?.length ? ` LEVEL UP -> ${outcome.levelups.join(', ')} (+5 free Stat Points each; resources are not refilled).` : ''}${s.pp?.length ? ` Skill Proficiency (the engine's, from how he fought; mention it at most in passing): ${s.pp.map((p) => `${skillOf(content, p.skill, state)?.name || p.skill} +${p.gained} PP${p.to.prof > p.from.prof ? `, now P${p.to.prof}` : ''}`).join(', ')}.` : ''}${s.lp?.length ? ` Learning Progress (the engine's; no new Skill until the engine names one): ${s.lp.map((l) => `${l.goal} +${l.lp} LP, ${l.total}/${l.need}`).join(', ')}.` : ''}${s.reason==='negotiated' ? ' This was a negotiated exit.' : outcome.loot ? '' : ' Loot is only what the defeated actually carried or what can be harvested; nothing is taken automatically.'}`);
             // Prototype C (4.3.0-c.6.6.4): the engine's automatic loot, already in his pack (src/v4/loot.js)
             if (outcome.rewardLines?.length) lines.push(`- SPECIAL REWARD (engine-booked, already in his pack): ${outcome.rewardLines.join('; ')}. Describe these exact finds only, going into his pack in the same beat (never left lying in the scene as a further find: they are granted already, not a second object); no extra item, coin, chest contents or magical effect. A hoard is a narrative frame, not a new room or an opening action. Gear found beside the defeated need not have been worn or used by them. Value guides are not guaranteed sale prices.`);
+            if (s.helperOnly?.length) lines.push('  Defeated by helpers alone · '+s.helperOnly.map(id=>fightLabel(state,id,outcome.board?.labels)).join(', ')+'. No personal defeat or XP for Alaric from these opponents.');
             if (s.xp_shares) lines.push('  Encounter pool '+s.xp_pool+' XP · '+Object.entries(s.xp_shares).map(([id,xp])=>fightLabel(state,id)+' '+xp).join(', '));
             if (outcome.loot && s.xp_shares) lines.push('  Actual party loot: '+outcome.loot.join(', ')+'. Respect recorded owners.');
             else if (outcome.loot) lines.push(`- LOOT (the engine's automatic loot at the fight's end, already in Alaric's pack): ${outcome.loot.join(', ')}. It is no decision of his and took no time: mention it in a few words or leave it to the HUD; do not show him skinning, carving or searching bodies, and add no other drop, coin or item. It sits in his magic pouch: no weight, bulk, packing, straps or carrying effort, now or later.`);
         } else if (!state.encounter?.negotiation && outcome.next) lines.push(`- Next: ${outcome.next}. Stop the narration at Alaric's decision.`);
-        if (outcome.records.length && !state.encounter?.negotiation) lines.push(`Narrate exactly these resolved steps in order: the same number of attacks/projectiles, every one landing with the damage given (no misses, grazes or dodges), no extra movement, attacks or combatants${outcome.ended ? '' : hudSpeech ? ', with player-supplied speech and brief NPC reactions but no extra mechanical actions' : ', and no dialogue (combat silence; it overrides any habit of opening with speech)'}.${report(' Then write the fact report.')}`);
+        const failure=outcome.records.some(r=>visibleToPc(state,r.actor) && (r.branch==='miss' || r.rush==='miss'));
+        if (failure) lines.push('A committed move that fell short dealt no damage. Show that failure separately.');
+        if (outcome.records.length && !state.encounter?.negotiation) lines.push(`Narrate exactly these resolved steps in order: the same number of attacks/projectiles, every one landing with the damage given${failure?' (only recorded hits connect)':' (no misses, grazes or dodges)'}, no extra movement, attacks or combatants${outcome.ended ? '' : hudSpeech ? ', with player-supplied speech and brief NPC reactions but no extra mechanical actions' : ', and no dialogue (combat silence; it overrides any habit of opening with speech)'}.${report(' Then write the fact report.')}`);
         // Patch 8.1 (§8, live 21.10.2026 10:17: Glass Beetle A at 1/38 HP "burst apart", and a beetle dead a turn before
         // "fled"): the state these steps leave, the last line of the mechanics, one entry per fighter
         if (outcome.c && outcome.board) lines.push(stateNow(state, content, outcome));
@@ -1251,7 +1266,14 @@ export function buildContext(state, content, opts = {}) {
     if (absent.length) add('named', `${namedHead}\n${namedCards.join('\n')}`, 2, false, { head: namedHead, entries: namedCards, entryIds: absent });
     // User29 P18 (Fachplan §6 P18): a few unused ordinary names for a new person, with the priority rule (src/v4/new_names.js)
     if (state.mode !== 'creation') add('new_names', newNamesLine(state, content), 1);
-    add('combat', combatBlock(state, content, opts), 0);
+    const departures=Object.values(state.rescues || {}).filter(r=>visibleToPc(state,r.personRef) &&
+        (state.scene.present.includes(r.personRef) || opts.outcome?.board?.hp?.some(h=>h.id===r.personRef) ||
+            r.phase==='travelling' && r.sourceRef===state.scene.at)).map(r=>{
+        const text=rescueLine(state,r,entityLabel(state,r.personRef));
+        return state.encounter?.combatants[r.personRef]?.current.departure && r.phase==='agreed' ?
+            text+' · departure announced, escape unresolved.' : text;
+    });
+    add('combat', [combatBlock(state, content, opts),...departures].filter(Boolean).join('\n'), 0);
     if (state.party) add('party','PARTY AGREEMENTS (engine)\n'+partySummary(state).join('\n'),1);
     if (!npcFight && (opts.outcome?.c || opts.outcome?.auth?.c)) {
         const known = Object.values(state.quests || {}).filter(q => q.kind === 'guild_contract');

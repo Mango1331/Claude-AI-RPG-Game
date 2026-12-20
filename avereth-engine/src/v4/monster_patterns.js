@@ -59,9 +59,14 @@ export function patternBranch(plan,band) {
 
 // Concealment here is relative to the observer. Being unseen by the player
 // never prevents the attacker seeing their target or following through.
-function activePair(enc,id) {
+export function seesOpponent(state,id) {
+    // In a fight a recorded observer can see through the general concealment
+    // left over from entering the scene. The inverse flag hides the NPC only.
+    return !state?.scene?.concealed?.includes('pc') || state.scene.awareness?.[id]==='aware';
+}
+function activePair(enc,id,state) {
     const me=enc.combatants[id], pc=enc.combatants.pc;
-    return enc.line && canFight(enc,id,'pc') && me.side==='hostile' &&
+    return enc.line && seesOpponent(state,id) && canFight(enc,id,'pc') && me.side==='hostile' &&
         [me,pc].every(c=>c.current.hp>0 && !c.current.peace && c.current.cover!=='full' &&
             Number.isSafeInteger(enc.line.x[c.id])) &&
         !(me.current.priority?.kind==='target' && me.current.priority.target!=='pc');
@@ -71,14 +76,16 @@ export function visiblePatterns(state,enc=state?.encounter) {
     const result=[];
     for (const id of enc.order || []) {
         const me=enc.combatants[id], plan=enc.pending?.[id];
-        if ((!plan && me?.current?.rush!=='ready') || id==='pc' || !visibleToPc(state,id) || !activePair(enc,id)) continue;
+        if ((!plan && me?.current?.rush!=='ready') || id==='pc' || !visibleToPc(state,id) || !activePair(enc,id,state)) continue;
         if (me.fixed.tactic==='rush' && me.current.rush==='ready' && Object.keys(enc.combatants).length===2)
             result.push({id:enc.id+'/'+id+'/rush',actor:id,patternRef:'rush',targetRef:'pc',cue:rushCue});
         else if (plan && !plan.closed) {
             if (plan.patternRef==='raid' && !inReach(enc,plan)) continue;
             const cue=catalogue[plan.patternRef].publicCue;
             const details=plan.patternRef==='raid' ? raidForecast(enc,plan) : {};
-            result.push({...plan,cue,...details});
+            const {actor,patternRef,targetRef,anchorRef}=plan;
+            result.push({id:plan.id,actor,patternRef,targetRef,cue,...details,...(anchorRef ? {anchorRef} : {}),
+                ...(plan.secured ? {secured:true} : {}),branchTable:(plan.branchTable || catalogue[patternRef].branches).map(b=>({...b}))});
         }
     }
     return result;
@@ -90,7 +97,7 @@ export function announcePattern(ctx,accepts) {
     for (let i=1;i<enc.order.length;i++) {
         const id=enc.order[(enc.turn_index+i)%enc.order.length], me=enc.combatants[id];
         const spec=pattern(me.fixed.tactic);
-        if (spec?.limit!=='life' || me.current.patternSpent || !visibleToPc(state,id) || !activePair(enc,id)) continue;
+        if (spec?.limit!=='life' || me.current.patternSpent || !visibleToPc(state,id) || !activePair(enc,id,state)) continue;
         if (spec.trigger==='contact' && lineBand(enc.line,id,'pc')!=='ENGAGED') continue;
         if (spec.trigger==='wounded' && (me.current.hp>=me.fixed.max_hp ||
             state.objects?.[enc.field?.cargoRef]?.fieldCargo?.guard!==id ||
@@ -111,12 +118,12 @@ export function announcePattern(ctx,accepts) {
 
 // Irreversible invalidations remain bound to the slot until it is consumed.
 // An actor that has left the order no longer owns a slot.
-export function checkPending(enc) {
+export function checkPending(enc,state) {
     for (const plan of Object.values(enc.pending || {})) {
         const c=enc.combatants[plan.actor];
         if (!c || !enc.order.includes(plan.actor) || c.current.defeated || c.current.escaped ||
             c.current.peace || c.current.surrendered || enc.combatants.pc.current.escaped) delete enc.pending;
-        else if (!activePair(enc,plan.actor) || plan.targetRef!=='pc' || plan.patternRef!==c.fixed.tactic)
+        else if (!activePair(enc,plan.actor,state) || plan.targetRef!=='pc' || plan.patternRef!==c.fixed.tactic)
             plan.closed='Lost target';
         else if (plan.patternRef==='raid' && !inReach(enc,plan)) plan.closed='No herbs within reach';
     }
@@ -211,4 +218,10 @@ export function stealCargo(enc,plan) {
         anchorRef:plan.anchorRef,intentId:plan.id,stolen,healed:healing,before,after:thief.current.hp,
         fieldImpact:{anchorRef:plan.anchorRef,before:stock,after:enc.field.stock,spent:stolen},
         why:'Stole '+stolen+(stolen===1?' dose':' doses')+' · recovered '+healing+' HP'};
+}
+
+// A standalone choice is as precise as a click. Additional actions, speech,
+// negation and uncertainty stay with the ordinary planner.
+export function ropeWords(text) {
+    return /^(?:(?:I )?(?:secure|pull|tighten) (?:the )?(?:wagon )?rope|(?:ich )?(?:sichere (?:das )?(?:wagen|sicherungs)?seil|ziehe am (?:wagen|sicherungs)?seil|ziehe (?:die )?plane zu)|seil sichern)[.!]?$/iu.test(text.trim());
 }

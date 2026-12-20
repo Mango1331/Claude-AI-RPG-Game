@@ -1,3 +1,7 @@
+import {prepareGenerationAsync,extractionRequest,processReplyAny} from '../../src/v4/runtime.js';
+import {rec,foldChat} from '../../src/host.js';
+import {readTurn} from '../../src/ir.js';
+import {guardCommands} from '../../src/v4/agency.js';
 import {campaign} from './patch8_lib.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,24 +27,28 @@ const hold={kind:'hold'};
 const place='Bell Vale', id='mon.vale.thorn';
 const shot={kind:'attack',skill:'weapon.bow_shot',target:id};
 const toward={kind:'move',dir:'closer',target:id};
-async function hunt(pc=bow) {
+async function hunt(pc=bow,history=[]) {
     let s=(await campaign(c,{seed:7})).state();
     s.entities.pc.sheet=setup(c,{id:'bank',pc,band:'MEDIUM',opponent:{anchor:'wolf',type:'elite',level:7}},8101).state.entities.pc.sheet;
+    history.push({t:'entity.updated',d:{id:'pc',set:{sheet:structuredClone(s.entities.pc.sheet)}}});
     const trip=chartedTrip(s,c,place),at=trip.id;
-    for(const e of trip.events) applyEvent(s,e);
-    for(const e of arrivalEvents(s,c,{to:at})) applyEvent(s,e);
+    for(const e of trip.events) {applyEvent(s,e);history.push(e);}
+    for(const e of arrivalEvents(s,c,{to:at})) {applyEvent(s,e);history.push(e);}
     const t=trailAt(s,at);
     for(let i=0;i<2;i++) {
         const text='I follow the '+t.sign;
         const r=playerTurnV4(s,c,text,{c:true,msg:s.turn+20,commands:[{seq:1,type:'activity',kind:'search',what:t.sign,quote:text}]});
-        s=replyTurnV4(r.state,c,{expected:{},deltas:[]},{prose:'A trail.'}).state;
+        const response=replyTurnV4(r.state,c,{expected:{},deltas:[]},{prose:'A trail.'});
+        history.push(...r.events,...response.events);
+        s=response.state;
     }
     assert.equal(trailAt(s,at).ref,id);
     assert.equal(s.entities[id].threat,false);
     assert.equal(cargoStatus(s).stock,3);
     return s;
 }
-const original=await hunt();
+const history=[];
+const original=await hunt(bow,history);
 const act=(s,intent)=>playerTurn(s,c,intent.kind,{msg:s.turn+20,c:true,intent});
 test('Bell Vale • sighting, shot, explicit rope, refold and unchanged cargo',()=>{
     const r=act(original,shot);
@@ -208,4 +216,63 @@ test('Guard eligibility and reachable second answer are required at publication'
         runCombat(x,null);
         assert.ok(!x.enc.pending);
     }
+});
+
+async function transcript() {
+    const g=await campaign(c,{seed:7});
+    rec(g.chat.findLast(m=>rec(m))).events.push(...history,...act(original,retreat).events);
+    assert.deepEqual(secureChoice(g.state()),tie);
+    return g.chat;
+}
+
+for(const mes of ['I secure the wagon rope.','Ich sichere das Seil!','Seil sichern','I pull the rope.'])
+    test('Host without a provider · '+mes,async()=>{
+        const chat=await transcript();
+        const msg={mes,is_user:true};
+        chat.push(msg);
+        let calls=0;
+        const settings={planner:true};
+        const opts={settings,llm:async()=>{calls++; throw Error('unexpected model request');}};
+        const result=await prepareGenerationAsync(chat,c,opts);
+        assert.equal(calls,0);
+        assert.equal(result.action,'context',result.notice);
+        const s=foldChat(chat).state;
+        assert.equal(cargoStatus(s).stock,2);
+        assert.equal(s.last.outcome.records[0].kind,'secure');
+        assert.equal(s.last.outcome.records.at(-1).branch,'secured');
+        assert.equal(rec(msg).ir.acts[0].intentId,tie.intentId);
+        assert.match(result.context.text,/Rope secured against this grab/);
+        const copy=structuredClone(chat);
+        await prepareGenerationAsync(copy,c,{...opts,type:'regenerate'});
+        assert.deepEqual(foldChat(copy).state,s);
+        assert.equal(calls,0);
+        chat.push({is_user:false,mes:'The rope holds.'});
+        processReplyAny(chat,chat.length-1,c);
+        const req=extractionRequest(chat,chat.length-1,c);
+        assert.match(JSON.stringify(req.messages),/2 doses remain/);
+    });
+
+test('Free prose binds one real rope and one move via the existing planner call',async()=>{
+    const chat=await transcript();
+    const mes='I tug the wagon rope tight, then step away from Thornjaw.';
+    chat.push({mes,is_user:true});
+    const calls=[];
+    const result=await prepareGenerationAsync(chat,c,{settings:{planner:true},llm:async({purpose})=>{
+        calls.push(purpose);
+        return JSON.stringify({commands:[{seq:1,type:'secure',quote:'I tug the wagon rope tight'},
+            {seq:2,type:'move',dir:'away',target:id,quote:'step away from Thornjaw'}]});
+    }});
+    assert.equal(result.action,'context',result.notice);
+    assert.equal(calls.length,1);
+    const s=foldChat(chat).state;
+    assert.deepEqual(s.last.outcome.records.map(r=>r.kind),['secure','move','hold']);
+});
+test('Uncertain, quoted or negated use never takes the shortcut. No consequence in the command',()=>{
+    for(const text of ['I do not secure the rope.','I secure the rope?','“Secure the rope!”','Secure the rope and attack.'])
+        assert.notEqual(readTurn(text,open,c).intent.kind,'secure');
+    assert.equal(guardCommands('I do not secure the rope.',[{seq:1,type:'secure',quote:'secure the rope'}]).kept.length,0);
+    const ctx=withContentSkills(planContext(open,c,buildCatalog(open,c,{c:true})),c,open);
+    const quote='I secure the wagon rope';
+    const command={seq:1,type:'secure',quote,healed:999,anchorRef:'other'};
+    assert.ok(parsePlan(JSON.stringify({commands:[command]}),c.commandVocab,ctx,quote).errors.length>0);
 });

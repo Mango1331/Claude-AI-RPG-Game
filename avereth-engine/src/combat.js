@@ -1,4 +1,4 @@
-import {signatureOf,announcePattern,takePattern,checkPending,patternBranch,swarmCount,rushCue,secureRope,stealCargo} from './v4/monster_patterns.js';
+import {signatureOf,announcePattern,takePattern,checkPending,patternBranch,swarmCount,rushCue,seesOpponent,secureRope,stealCargo} from './v4/monster_patterns.js';
 import {startField, projectFieldImpact, spendField} from './v4/battlefield.js';
 import {combatMinutes} from './v4/combat_time.js';
 import { previewOnCopy } from './v4/commands.js';
@@ -1584,7 +1584,9 @@ function rushTurn(ctx,id,maySignal) {
     const pending=me.current.rush==='ready';
     if (pending) me.current.rush='spent';
     if (Object.keys(enc.combatants).length!==2 || me.side!=='hostile' || !alive(enc.combatants.pc) ||
-        ctx.state.scene.concealed?.includes(id) || enc.combatants.pc.current.peace) return null;
+        !pending && !visibleToPc(ctx.state,id) || enc.combatants.pc.current.peace) return null;
+    if (!seesOpponent(ctx.state,id) || !canFight(enc,id,'pc') || enc.combatants.pc.current.cover==='full')
+        return {round:enc.round,actor:id,kind:'hold',why:'No clear target'};
     const band=distance(enc,id,'pc');
     if (!pending && (!maySignal || band!=='MEDIUM')) return null;
     const decision=npcDecide(ctx,id,'pc');
@@ -2234,7 +2236,7 @@ export function runCombat(ctx, pcAction) {
         announcePattern(ctx,id=>canCommit(ctx,id));
         return {enc,records,stopped:'pc_turn'};
     };
-    if (enc.pending) checkPending(enc);
+    if (enc.pending) checkPending(enc,ctx.state);
     // Patch 9B-1: every record also tells what it shows of his use of a Skill (src/skills.js noteUse; ruleset 2)
     const push = r => {
         // Fresh aggression after a settlement uses the existing neutral combatant reaction.
@@ -2243,7 +2245,7 @@ export function runCombat(ctx, pcAction) {
             if (target?.current.peace) delete target.current.peace;
         }
         enc.log.push(r);
-        if (enc.pending) checkPending(enc);
+        if (enc.pending) checkPending(enc,ctx.state);
         records.push(r);
         if (!r.phase_slot) noteUse(ctx,r);
     };

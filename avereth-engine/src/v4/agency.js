@@ -42,10 +42,11 @@ const thingWords = (t) => normText(t).split(/[^a-z0-9]+/).map((w) => w.replace(/
 const sameWant = (a, b) => { const k = thingWords(b); return thingWords(a).some((w) => k.includes(w)); };
 
 /** Commands that commit Alaric to something (the dangerous kind of false agency; same list as the P0 scoring). */
-export const COMMITMENTS = new Set(['pay', 'trade', 'give', 'drop', 'use', 'offer.accept', 'offer.decline', 'passive.accept', 'passive.decline', 'development.accept', 'development.decline', 'quest.accept', 'quest.turn_in', 'quest.abandon', 'guild.register', 'guild.promote', 'journey.continue', 'field']);
+export const COMMITMENTS = new Set(['secure', 'pay', 'trade', 'give', 'drop', 'use', 'offer.accept', 'offer.decline', 'passive.accept', 'passive.decline', 'development.accept', 'development.decline', 'quest.accept', 'quest.turn_in', 'quest.abandon', 'guild.register', 'guild.promote', 'journey.continue', 'field']);
 
 /** The verbs that express a command's own act (for the negation and plan checks, not for recognising commands). */
 export const LEMMAS = {
+    secure:['secure','securing','pull','pulling','tighten','tightening','tug','tugging','tie','tying'],
     'journey.continue': ['ready', 'go', 'leave', 'depart', 'set off', 'continue'],
     go: ['approach', 'go', 'goes', 'going', 'went', 'head', 'heading', 'walk', 'walking', 'travel', 'travelling', 'traveling', 'ride', 'riding', 'return', 'returning', 'be at', 'set off', 'leave', 'leaving'],
     activity: ['sleep', 'sleeping', 'rest', 'resting', 'wait', 'waiting', 'work', 'working', 'train', 'training', 'gather', 'gathering', 'search', 'searching', 'study', 'studying', 'craft', 'crafting', 'learn', 'learning', 'practise', 'practising', 'practice', 'practicing', 'drill', 'drilling'],

@@ -12,7 +12,7 @@ export const IR_VERSION = 'ir-1';
 export const MECHANICAL = new Set(['command', 'creation.class', 'creation.skills', 'creation.invalid', 'attack', 'engage', 'ambiguous_target', 'no_target', 'unknown_skill', 'stealth']);
 
 /** The fields of a parsed intent that are its act's arguments. */
-const ACT_FIELDS = ['name', 'arg', 'class', 'skills', 'reason', 'skill', 'target', 'target_how', 'move', 'dir', 'targets', 'candidates', 'ref'];
+const ACT_FIELDS = ['anchorRef', 'intentId', 'name', 'arg', 'class', 'skills', 'reason', 'skill', 'target', 'target_how', 'move', 'dir', 'targets', 'candidates', 'ref'];
 
 /** The parser's act (src/intent.js parseIntent) in the IR's form. */
 export function parsedAct(intent) {

@@ -133,7 +133,7 @@ export const BEATS = [
         ...(outcome?.records || []).filter(r=>r.pattern && r.branch!=='step' && visibleToPc(after,r.actor))
             .map(r=>({id:r.pattern+'/'+r.actor,text:name(r.actor)+' · '+r.why})),
     ]},
-    {id:'rush',weight:'beat',test:({outcome,name})=>(outcome?.records || []).filter(r=>r.rush)
+    {id:'rush',weight:'beat',test:({outcome,name,after})=>(outcome?.records || []).filter(r=>r.rush && visibleToPc(after,r.actor))
         .map(r=>({id:'rush:'+r.actor,text:name(r.actor)+' · '+r.why}))},
     // the fight's end: aftermath, loot, who is left, what the world does with it; his death is told in every mode
     { id: 'closing', weight: 'beat', test: ({ outcome }) => (outcome?.ended ? [{ id: 'closing', text: outcome.ended.pc_dead ? 'the fight is over: Alaric has fallen' : 'the fight is over', ...(outcome.ended.pc_dead ? { weight: 'always' } : {}) }] : []) },
@@ -342,7 +342,7 @@ export function localCombatPanel(state, content, cue, { stage = true, world = []
     // a fight that starts or someone who joins it: its line as the full panel has it (who acts first is on the stage)
     const lines = [head, ...full.filter((l) => /^COMBAT (?:START|—)/.test(l))];
     const byRound = new Map();
-    for (const r of o.records || []) (byRound.get(r.round) || byRound.set(r.round, []).get(r.round)).push(r);
+    for (const r of o.records || []) if (visibleToPc(state,r.actor)) (byRound.get(r.round) || byRound.set(r.round, []).get(r.round)).push(r);
     for (const [k, rs] of [...byRound].sort((a, b) => a[0] - b[0])) {
         const own = rs.filter((r) => r.actor === 'pc').map((r) => stepText(r, labels)).filter(Boolean);
         // (who fell to his own step is marked † in it already)
@@ -353,7 +353,7 @@ export function localCombatPanel(state, content, cue, { stage = true, world = []
         if (parts.length) lines.push(`${k === 0 ? 'Opening' : `R${k}`}: ${parts.join(' · ')}`);
     }
     // the state now: his pools, his side, the foes still standing (the board's own HP)
-    const hp = o.board?.hp || [];
+    const hp = (o.board?.hp || []).filter(h=>visibleToPc(state,h.id));
     const me = hp.find((h) => h.id === 'pc');
     const p = o.board?.pc;
     const pools = [me ? `Alaric ${me.hp}/${me.max} HP` : null, p?.max_mp ? `MP ${p.mp}/${p.max_mp}` : null, p?.max_sta ? `STA ${p.sta}/${p.max_sta}` : null].filter(Boolean).join(' · ');
@@ -392,17 +392,17 @@ function stepText(r, labels) {
     }
     if (r.kind === 'flee' || r.kind === 'move' || r.kind === 'sprint') return `${who} ${r.kind === 'flee' || r.fleeing ? 'flees' : r.kind === 'sprint' ? 'sprints' : 'moves'}${r.dir ? ` ${r.dir}` : ''}${r.escaped ? ' and ESCAPES' : ''}`;
     if (r.kind === 'surrender') return `${who} SURRENDERS`;
-    if (r.kind==='secure' || r.kind==='steal' || r.kind==='hold' && r.pattern) return who+' · '+r.why;
+    if (r.kind==='secure' || r.kind==='steal' || r.kind==='hold' && (r.pattern || r.departure)) return who+' · '+r.why;
     if (r.kind === 'hold') return null;
     if (r.kind === 'cover') return `${who} takes cover`;
     if (r.kind === 'switch_weapon') return who+' · '+r.skill_name;
     if (r.kind === 'sidestep') return `${who} sidesteps`;
-    if (r.kind === 'skill') return `${who} ${r.skill_name}${r.effects?.length ? ` (${r.effects.join('; ').slice(0, 90)})` : ''}${cost}`;
+    if (r.kind === 'skill') return `${who} ${r.skill_name}${r.protection && r.target!==r.actor?' → '+L(labels,r.target):''}${r.effects?.length ? ` (${r.effects.join('; ').slice(0, 90)})` : ''}${cost}`;
     if (r.kind === 'item') return `${who} ${r.restore ? `drinks ${r.item_name} (${r.restore.resource.toUpperCase()} +${r.restore.amount})` : r.item_name || 'item'}`;
     return `${who} ${r.text || r.kind}`;
 }
 /** What a folded round keeps besides the damage: who left the fight, who turned, an item spent. */
-const foldNote = (r, labels) => (r.escaped ? `${L(labels, r.actor)} escaped` : r.kind === 'surrender' ? `${L(labels, r.actor)} surrendered`
+const foldNote = (r, labels) => (r.kind==='steal' || (r.pattern || r.departure) && r.kind==='hold' ? L(labels,r.actor)+' · '+r.why : r.escaped ? `${L(labels, r.actor)} escaped` : r.kind === 'surrender' ? `${L(labels, r.actor)} surrendered`
     : r.turned ? `${L(labels, r.actor)} turned on Alaric` : r.kind === 'item' ? `${L(labels, r.actor)} used ${r.item_name || 'an item'}` : null);
 const COND = (hp, max) => { const x = hp / max; return hp <= 0 ? 'down' : x >= 0.99 ? 'unhurt' : x >= 0.7 ? 'lightly wounded' : x >= 0.4 ? 'wounded' : x >= 0.15 ? 'badly wounded' : 'near death'; };
 const FATE_OF = { defeated: 'dead', fled: 'fled', surrendered: 'surrendered', agreed: 'stood down by terms' };
@@ -625,8 +625,10 @@ export function commentRequest(before, after, outcome, content, { previous = nul
     const labels = { ...Object.fromEntries(Object.values(enc).map((c) => [c.id, c.label])), ...(outcome?.board?.labels || {}) };
     const name = (id) => (id === 'pc' ? 'Alaric' : labels[id] || after?.entities?.[id]?.name || after?.entities?.[id]?.species || readable(id));
     const side = (id) => enc[id]?.side || (id === 'pc' ? 'pc' : after?.party?.members?.[id] ? 'ally' : 'hostile');
-    const hp = new Map((outcome?.board?.hp || []).map((h) => [h.id, h]));
-    const records = outcome?.records || [];
+    const seen=id=>visibleToPc(after,id);
+    const hp = new Map((outcome?.board?.hp || []).filter(h=>seen(h.id)).map((h) => [h.id, h]));
+    const records = (outcome?.records || []).filter(r=>seen(r.actor) && seen(r.target))
+        .map(r=>r.strikes ? {...r,strikes:r.strikes.filter(s=>seen(s.target))} : r);
     const ids = [...new Set(['pc', ...hp.keys(), ...records.flatMap((r) => [r.actor, ...(r.strikes || []).map((s) => s.target)]).filter(Boolean)])];
     const skillLook = (r) => { const k = r.skill ? skillOf(content, r.skill, after) : null; const t = String(k?.type_text || '').replace(/\s*\([^)]*\)/g, '').trim(); return t ? ` (${plain(t, 40).toLowerCase().replace(/ \/ /g, ', ')})` : ''; };
     // a look in whole parts ("lean man in a patched jerkin, dice cup in hand"), as many as fit; no rank or level of the rules
@@ -675,9 +677,9 @@ export function commentRequest(before, after, outcome, content, { previous = nul
         if (r.kind === 'cover') return `${who} took cover`;
         if (r.kind === 'switch_weapon') return who+' · '+r.skill_name;
         if (r.kind === 'sidestep') return `${who} sidestepped`;
-        if (r.kind === 'skill') return `${who} used ${r.skill_name || 'a skill'}${skillLook(r)}`;
+        if (r.kind === 'skill') return `${who} used ${r.skill_name || 'a skill'}${r.protection && r.target!==r.actor?' on '+name(r.target):''}${skillLook(r)}`;
         if (r.kind === 'item') return `${who} used ${r.item_name || 'an item'}`;
-        if (r.kind==='secure' || r.kind==='steal' || r.kind==='hold' && r.pattern) return who+' · '+r.why;
+        if (r.kind==='secure' || r.kind==='steal' || r.kind==='hold' && (r.pattern || r.departure)) return who+' · '+r.why;
         if (r.kind === 'hold') return null;
         return `${who}: ${plain(r.text || r.kind, 60)}`;
     };

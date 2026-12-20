@@ -935,7 +935,8 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
                 messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}),current)
             : !actionInput && (ir.intent?.kind === 'command' || /^#field\b/i.test(msg.mes.trim())) && before.mode === 'story'
             ? nativeAction(before,content,msg.mes,u,{hintSlot:settings.hintSlot !== false}) : null;
-        const spokenLink=!actionInput && linkText(before,content,msg.mes);
+        const spokenChoice=!actionInput && !control && (ir.intent?.kind==='secure' ?
+            {id:'secure.'+u,...ir.intent} : linkText(before,content,msg.mes));
         const dest = !actionInput && before.mode==='story' && /^#go\s+(\S+)$/i.exec(msg.mes.trim());
         if (dest) {
             // D4 (UI-1): every allowed known destination of "Wege & Ziele" by its id, also one the panel folds under
@@ -956,8 +957,8 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             if(clock)appendClock(before,content,r.events,clock);
         } else if (native) {
             r = {v:RECORD_V4,input_hash:inputHash,route:'v4',ir:irRecord(ir),events:native.events,command:native.command,...(native.party_call?{party_call:native.party_call}:{}),...(native.party_calls?{party_calls:native.party_calls}:{})};
-        } else if(actionInput?.mode==='hud_roleplay' || spokenLink) {
-            const selection=spokenLink || actionInput.selection;
+        } else if(actionInput?.mode==='hud_roleplay' || spokenChoice) {
+            const selection=spokenChoice || actionInput.selection;
             const valid=selection.refuse ? {reason:selection.refuse} : validateActionSelection(selection,before,content);
             if (!valid.ok) {
                 r=actionRefused(inputHash,valid.reason);
@@ -966,7 +967,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             }
             const m=valid.mapped;
             r=await executeMappedTurn(chat,content,{u,before,m,inputHash,llm,previous:null,typed:true,isCurrent:current,routine,hintSlot:settings.hintSlot !== false,
-                irRec:{v:IR_VERSION,route:m.route,reason:'hud',links:[],acts:[{...selection,source:spokenLink?'player':'hud'}]}});
+                irRec:{v:IR_VERSION,route:m.route,reason:'hud',links:[],acts:[{...selection,source:spokenChoice?'player':'hud'}]}});
             // Kampfregie (.303): a HUD round without own words may stay local (no N, no X):
             // a System panel and the stage; its records reach the next told turn (combat_director.js combatSinceBlock)
             // (a round of a fight only; the classic view without the stage: settings.combatStage false)
@@ -1317,6 +1318,19 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
         // a search where he stands needs no line (local deltas without scene belong to his current stop, FORMAT_RULES)
         const began = o.search_checks.find((check) => check.success)?.at;
         if (began && began !== state.scene.at) actions += `\nSearch began at ${began}. Set scene on evidence observed there before an arrival.`;
+    }
+    if (o.kind==='combat') {
+        const records=o.records || [];
+        const impacts=records.flatMap(r=>r.kind==='steal' ? [r.fieldImpact] : (r.strikes || []).map(h=>h.fieldImpact))
+            .filter(i=>i?.spent);
+        if (impacts.length || records.some(r=>r.kind==='secure')) {
+            const stock=impacts.at(-1)?.after ?? state.encounter?.field?.stock;
+            actions+='\nWAGON · '+(stock==null?'':stock+' doses remain. ')+
+                'The engine booked the rope, intercepted hits, any theft and healing. Report no item creation, transfer, healing or delivery for those steps.';
+        }
+        if (records.some(r=>r.departure || state.rescues?.[r.actor] && r.escaped))
+            actions+='\nThe engine tracks the attempted escape and the separate journey. An announcement or a breakout cannot establish arrival or receipt.';
+        if (records.some(r=>r.protection || r.link)) actions+='\nProtection, linked attacks, their costs, targets and effects already belong to this round. No new skill or permanent effect.';
     }
     if (state.encounter || o.kind === 'combat') actions += `\n${chronicleLine(combatChronicle(chat.slice(0, id), messageEvents))}`;
     // User29 P33 (#136): what the engine's fight end created this turn, by id and holder: its telling is no new find

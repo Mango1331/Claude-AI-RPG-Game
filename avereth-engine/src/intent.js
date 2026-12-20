@@ -1,3 +1,6 @@
+import {secureChoice,ropeWords} from './v4/monster_patterns.js';
+import {protectionFamily} from './v4/protection.js';
+import {visibleToPc} from './party_line.js';
 // Deterministic interpretation of the player's message. Mechanics only start from what the player actually
 // declared (Core #23 combat gate, #24 PC ACTION SCOPE). Anything not recognised is 'narrative' and left to the LLM.
 // The attack phrasing regexes are ported from the v1.24 WorldInfo triggers, where they were validated with 234
@@ -254,6 +257,7 @@ export function parseIntent(text, state, content, { masked = null } = {}) {
         }
     }
 
+    if (state.encounter && ropeWords(raw)) return secureChoice(state) || {kind:'secure'};
     const sheet = state.entities.pc?.sheet;
     const known = sheet ? Object.keys(actionsOf(sheet, content, rulesetOf(state), state)) : []; // Patch 9A: with his weapon's attack
     const decl = declarative(deedsOf(masked ?? maskNames(raw, state)));
@@ -294,6 +298,14 @@ export function parseIntent(text, state, content, { masked = null } = {}) {
         if (targets.length) return { kind: 'engage', targets };
     }
     if (nonOffensive) {
+        if (state.encounter && protectionFamily(nonOffensive)) {
+            // Damage's implicit sole opponent is never a defensive beneficiary.
+            const ids=state.scene.present.filter(id=>id!=='pc' && visibleToPc(state,id) &&
+                [state.entities[id]?.name,state.encounter.combatants[id]?.label].some(name=>name && wordRe(normText(name)).test(t)));
+            if (ids.length>1) return {kind:'ambiguous_target',skill:nonOffensive.id,candidates:ids};
+            if (!ids.length && /\b(?:her|him|them|sie|ihn|ihr)\b/i.test(d)) return {kind:'no_target',skill:nonOffensive.id};
+            return {kind:'skill',skill:nonOffensive.id,dir:move || 'away',target:ids[0] || null};
+        }
         const target = resolveTarget(raw, state, content, {});
         return { kind: 'skill', skill: nonOffensive.id, dir: move || 'away', target: target.id || null };
     }

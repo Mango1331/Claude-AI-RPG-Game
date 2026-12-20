@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import {setup} from '../../tools/sim/combat.mjs';
 import {loadProductContent} from '../helpers.js';
 import {campaign} from './patch8_lib.js';
+import {readTurn} from '../../src/ir.js';
+import {recordLine} from '../../src/context.js';
+import {commentRequest} from '../../src/v4/combat_director.js';
 import {applyEvent} from '../../src/state.js';
 import {arrivalEvents} from '../../src/v4/arrival.js';
 import {chartedTrip} from '../../src/v4/atlas_access.js';
@@ -212,4 +215,37 @@ test('A single swarm attack spends two units of the same ward with distinct sour
     assert.deepEqual(impacts.map(e=>e.strikeIndex),[0,1]);
     assert.equal(impacts[0].actionId,impacts[1].actionId);
     assert.equal(pc.current.effects[0].hp,10000-impacts.reduce((n,e)=>n+e.absorbed,0));
+});
+
+test('FP-04 · awareness is directional. No rush substitution or hidden attacker in commentary',()=>{
+    for(const aware of ['unaware','aware']) {
+        const x=announced();
+        x.state.scene.concealed=['pc'];
+        x.state.scene.awareness={foe0:aware};
+        assert.equal(visiblePatterns(x.state,x.enc).length,Number(aware==='aware'));
+        const r=runCombat(x,hold);
+        assert.equal(r.records.at(-1).kind,aware==='aware'?'attack':'hold');
+    }
+    const y=duel('rush',1,'MEDIUM');
+    runCombat(y,hold);
+    y.state.scene.concealed=['foe0'];
+    y.state.encounter=y.enc;
+    assert.deepEqual(visiblePatterns(y.state),[]);
+    placeActor(y.enc,'pc',y.enc.line.x.foe0);
+    const result=runCombat(y,hold);
+    assert.equal(result.records.at(-1).rush,'stop');
+    const board={hp:[{id:'foe0',hp:50,max:80}],labels:{foe0:'Hidden Tusk'}};
+    assert.doesNotMatch(commentRequest(y.state,y.state,{records:result.records,board},c).facts,/Hidden Tusk|Rush jammed/);
+});
+
+test('Defensive skill self by default. Names bind beneficiaries and reach the narrator',()=>{
+    const x=duel('spring');
+    const s=x.state;
+    s.encounter=x.enc;
+    assert.equal(readTurn('I use Guard.',s,c).intent.target,null);
+    s.entities.ally={id:'ally',name:'Ise Vale',kind:'npc',status:'alive'};
+    s.scene.present.push('ally');
+    assert.equal(readTurn('I use Guard on Ise Vale.',s,c).intent.target,'ally');
+    const r={kind:'skill',actor:'pc',target:'ally',protection:{recipient:'ally'},skill_name:'Guard',effects:['DEF +3']};
+    assert.match(recordLine(s,r,id=>id),/protects ally/);
 });

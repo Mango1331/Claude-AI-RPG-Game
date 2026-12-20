@@ -1,3 +1,4 @@
+import {fieldContactText} from './v4/battlefield.js';
 import { encounterArea } from './v4/domain.js';
 import { shotText } from './v4/ammo.js';
 import { endPanelLine } from './v4/turn_end.js';
@@ -560,7 +561,7 @@ function recordLines(name, r) {
             if (s.hit && !s.hit.success) { lines.push(sys(`  ${pre}MISS (hit ${s.hit.chance}% · d100 ${s.hit.roll})`)); continue; }
             const crit = s.crit?.ambush ? ` AMBUSH CRIT ×${s.crit.multiplier}`
                 : s.crit && s.crit_roll ? ` CRIT ×${s.crit.multiplier}` : '';
-            const mods = [s.cover === 'ignored' ? 'cover ignored' : s.cover ? `cover ${s.cover}` : null, ...(s.reduced || [])].filter(Boolean);
+            const mods = [s.fieldImpact && fieldContactText(s.fieldImpact),s.cover === 'ignored' ? 'cover ignored' : s.cover ? `cover ${s.cover}` : null, ...(s.reduced || [])].filter(Boolean);
             // HP before - damage = HP after; a Barrier takes its share first, and HP never go below 0 (shown as "→ 0")
             const toHp = s.final - (s.absorbed || 0);
             const barrier = s.absorbed ? ` (${s.absorbed} absorbed by Barrier)` : '';
@@ -576,7 +577,7 @@ function recordLines(name, r) {
     if (r.kind==='secure' || r.kind==='steal') return [sys(who+' · '+r.why)];
     if (r.kind === 'refill' && r.refill) return [sys(`${who}: ${r.refill.n ? `refills ${r.refill.n} × ${r.refill.name}` : r.why || 'Nothing to refill.'}`)];
     if (r.kind === 'sidestep') return [sys(`${who}: Dodge · −25% ranged damage until your next turn`)];
-    if (r.kind === 'skill') return [sys(`${who}: ${r.skill_name}${cost}${r.effects?.length ? ` — ${r.effects.join('; ')}` : ''}`)];
+    if (r.kind === 'skill') return [sys(`${who}: ${r.skill_name}${r.protection && r.target!==r.actor?' → '+name(r.target):''}${cost}${r.effects?.length ? ` — ${r.effects.join('; ')}` : ''}`)];
     // Patch 7.2: a restorative drunk as his main action
     if (r.kind === 'item' && r.restore) return [sys(`${who}: ${r.step ? `moves (${String(r.step).replace(/ -> /g, ' → ')}), then ` : ''}drinks ${String(r.item_name).replace(/[<>`]/g, '')} → ${r.restore.resource.toUpperCase()} ${r.restore.before} + ${r.restore.amount} = ${r.restore.after}${r.restore.amount < r.restore.of ? ` (max ${r.restore.max})` : ''}${ammo}`)];
     const change = String(r.change || '').replace(/ -> /g, ' → ');

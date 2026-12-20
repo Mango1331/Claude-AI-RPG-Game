@@ -1,6 +1,6 @@
 # Avereth – Game-Design-Experiment
 
-**[GD5 · Integrationsprüfung ab A0 .326](GD5_INTEGRATION.md)** · [Gegenreview der Integration](GPT_INTEGRATION_GEGENREVIEW.md) · [Korrekturen und Endabnahme](GD5_INTEGRATION.md#korrektur-und-endabnahme) · [Gegenreview der Fachpläne](GPT_GEGENREVIEW_GD5.md) · [Beschlüsse](GD5_ENTSCHEIDUNGEN.md). Eigenständiger Prüfstand, keine Freigabe.
+**[GD5 · technisch abgenommener Kandidat 418d98af](GPT_GD5_ENDABNAHME.md)** · [Integration und Korrekturen](GD5_INTEGRATION.md) · [Integrationsgegenreview](GPT_INTEGRATION_GEGENREVIEW.md) · [Anschlussgegenreview](GPT_KORREKTUR_GEGENREVIEW.md) · [Beschlüsse](GD5_ENTSCHEIDUNGEN.md). Alle beauftragten Korrekturen geschlossen. Separater Integrationsbranch, keine A0-Übernahme oder persönliche Freigabe.
 
 ## Fachplanung nach der GPT-Gegenreview
 
@@ -15,13 +15,13 @@
 | [C · Werkstatt](GD5_C_WERKSTATT.md) | Verkaufen, Regalware nehmen oder aus einem Teil gezielt fertigen lassen |
 | [E · Questverbindungen](GD5_E_VERTRAEGE.md) | Räumen oder führen und später die unterschiedliche Folge erleben |
 
-Forschungsstand und Vorschläge für getrennte Aufträge. Keine Produktintegration. Die ursprüngliche Auswertung bleibt unten erreichbar.
+Historische Fachplanungsstufe; die sechs Pläne sind inzwischen auf dem separaten GD5-Integrationsbranch umgesetzt und geprüft. Die ursprünglichen Forschungsergebnisse bleiben unten erreichbar.
 
 ## Abschluss der Fortsetzung auf A0 .326
 
 **[GD4 · Ergebnis und Entscheidungen](GD4_ABSCHLUSS.md)** · [Spielabläufe und Paarvergleich](GD3_PROTOTYPEN.md) · [Tabellendaten](GD3_PAARE.tsv) · [Prüfprogramme und Rohdaten](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/6a247348af5cfd9a20f34f83ac76797eb6c6a02e/avereth-engine/tools/gd/bench)
 
-Der [Fortsetzungsauftrag](AUFTRAG_CODEX_FORTSETZUNG_GD2_GD4.md) ist als Forschung abgeschlossen. Keine Produktintegration. Wer einen einzelnen Spielablauf lesen möchte, findet ihn [vom Gildenschalter über die Keilerjagd zur Werkstatt](GD3_PROTOTYPEN.md#ein-durchlauf-über-die-systemgrenzen). Die fünf Versuche prüfen Varianten. Die Zahlen sind keine neuen Spielregeln.
+Der [Fortsetzungsauftrag](AUFTRAG_CODEX_FORTSETZUNG_GD2_GD4.md) ist als Forschung abgeschlossen. GD1–GD4 sind historische Versuchsdaten, keine derzeitige Produktfreigabe. Wer einen einzelnen Spielablauf lesen möchte, findet ihn [vom Gildenschalter über die Keilerjagd zur Werkstatt](GD3_PROTOTYPEN.md#ein-durchlauf-über-die-systemgrenzen). Die fünf Versuche prüfen Varianten. Die Zahlen sind keine neuen Spielregeln.
 
 | Arbeit | Berichte |
 |---|---|

@@ -40,3 +40,7 @@ Der Kontrolllauf mit der normalen Engine bestand 226/226 gezielte sowie 1.311/1.
 ## Journal 7 · Revisionen und Wiederholung
 
 Die vollständige Wiederholung nach Ergänzung der Anwesenheitsliste reproduzierte alle 360 Einzeldateien jedes Laufs und beide Metadateien bytegenau. [Kontrolltests](lab.test.mjs) einschließlich unabhängiger Referenz und Geleit 11/11. Beim [Streiftreffer](graze.csv) bleibt die feste Routine fast auf GD5-Niveau, der Vorteil durch Lesen sinkt auf 1,60 Prozentpunkte. [Long Lunge](ENTWICKLUNG.md) zeigt eine unerwartet große Angriffssteigerung des geschützten Stils. Erst nach Angleichung auf denselben Angriff wechselt je nach Ausdauer und Gegner die vorteilhafte Variante. Die [Auswertung der alternativen Wege](results/routes.csv) weist gesondert aus, ob schon eine Strategie jeden Start gewinnt.
+
+## Journal 8 · die eigene Ausweichbewegung
+
+Die [Zusatzprobe](layer.csv) umfasst 11.520 Kämpfe. Evasive Step gegen mehrere Angreifer oder den Hieb vorzuziehen rettet mit dem Dolch netto 19 Kämpfe. Mit dem Bogen gehen netto 20 verloren. Im Ogerduo ist der Effekt stark, für das gesamte Feld taugt diese Faustregel wenig. Die [Methodenübersicht](METHODE.md) dokumentiert Skripte und Datenformate.

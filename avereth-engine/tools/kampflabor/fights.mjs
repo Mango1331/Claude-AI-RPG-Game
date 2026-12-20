@@ -49,6 +49,14 @@ export function choose(ctx, policy) {
     const focus = mark && ['focus','jab','answer'].includes(policy) ? mark.id : null;
     const {power,basic,paid,minor} = options(ctx,focus);
     if (policy==='paid') return paid || power;
+    // Follow-up for a minor that both moves and reduces damage. At contact a
+    // spring punishes distance, but other creatures may also be about to strike.
+    if (policy==='layer') {
+        const evade=minor?.effects.some(e=>e.kind==='reposition') &&
+            minor.effects.some(e=>e.kind==='incoming_damage_reduction');
+        policy=evade && mark && (mark.kind==='sweep' || combatTargets(ctx.enc).length>1)
+            ? 'guard' : 'watch';
+    }
     if (policy==='routine' || policy==='watch') {
         if (policy==='watch' && mark) answer=mark.kind==='sweep'?'leave':'stay';
         else policy=minor?'guard':'kite';

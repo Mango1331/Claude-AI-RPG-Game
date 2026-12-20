@@ -1,0 +1,110 @@
+[
+  {
+    "level": 6,
+    "part": "fang",
+    "effect": "rampart_v1",
+    "price": 298,
+    "before": 100,
+    "after": 100,
+    "maximum": 100,
+    "immediate": {
+      "sta": 100,
+      "cost": 5,
+      "uses": 20,
+      "first": 36,
+      "actions": 3,
+      "won": true,
+      "remaining": 85
+    },
+    "rest10": {
+      "sta": 100,
+      "cost": 5,
+      "uses": 20,
+      "first": 36,
+      "actions": 3,
+      "won": true,
+      "remaining": 85
+    }
+  },
+  {
+    "level": 6,
+    "part": "pelt",
+    "effect": "breath_v1",
+    "price": 327,
+    "before": 100,
+    "after": 100,
+    "maximum": 108,
+    "immediate": {
+      "sta": 100,
+      "cost": 5,
+      "uses": 20,
+      "first": 34,
+      "actions": 4,
+      "won": true,
+      "remaining": 80
+    },
+    "rest10": {
+      "sta": 108,
+      "cost": 5,
+      "uses": 21,
+      "first": 34,
+      "actions": 4,
+      "won": true,
+      "remaining": 88
+    }
+  },
+  {
+    "level": 18,
+    "part": "fang",
+    "effect": "rampart_v1",
+    "price": 724,
+    "before": 100,
+    "after": 100,
+    "maximum": 100,
+    "immediate": {
+      "sta": 100,
+      "cost": 5,
+      "uses": 20,
+      "first": 70,
+      "actions": 3,
+      "won": true,
+      "remaining": 85
+    },
+    "rest10": {
+      "sta": 100,
+      "cost": 5,
+      "uses": 20,
+      "first": 70,
+      "actions": 3,
+      "won": true,
+      "remaining": 85
+    }
+  },
+  {
+    "level": 18,
+    "part": "pelt",
+    "effect": "breath_v1",
+    "price": 776,
+    "before": 100,
+    "after": 100,
+    "maximum": 108,
+    "immediate": {
+      "sta": 100,
+      "cost": 5,
+      "uses": 20,
+      "first": 68,
+      "actions": 4,
+      "won": true,
+      "remaining": 80
+    },
+    "rest10": {
+      "sta": 108,
+      "cost": 5,
+      "uses": 21,
+      "first": 68,
+      "actions": 4,
+      "won": true,
+      "remaining": 88
+    }
+  }
+]

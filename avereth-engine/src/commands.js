@@ -7,6 +7,7 @@ import { questNotes, huntTermsText } from './v4/guild.js';
 import { skillRequirements, deriveCharacter, rawPowerText, itemOf, actionsOf, weaponAttackOf } from './derived.js';
 import { goalLines, abandonGoal, inFight } from './v4/growth.js';
 import { skillOfferLines, lineageText } from './v4/skill_growth.js';
+import { workshop } from './v4/workshop.js';
 import { classPaths,classLines, className, classOffer, classRenewal } from './v4/class_growth.js';
 import { featLines } from './v4/feats.js';
 import { effectsNow, masteryChange } from './proficiency_display.js';
@@ -32,7 +33,7 @@ import { validateState, stateHints } from './validate.js';
 
 const HELP = [
     ['#status', 'full current status (alias #stats)'], ['#skills', 'all known Skills; #skills accept|decline <offer> answers an offered Skill (no time passes)'], ['#skill <name>', 'full Skill definition with current values'],
-    ['#feats', 'lifetime career and exceptional deeds'], ['#class', 'Base Class, growth, evolution; #class choose <n> | later | renew answers an open class choice (no time passes)'], ['#passives', 'Passive slots, his Passives and developments offered to him'], ['#domain', 'Domain state'], ['#equipment', 'equipped Gear and totals'],
+    ['#workshop','quotes, paid orders and Guild guarantee'], ['#feats', 'lifetime career and exceptional deeds'], ['#class', 'Base Class, growth, evolution; #class choose <n> | later | renew answers an open class choice (no time passes)'], ['#passives', 'Passive slots, his Passives and developments offered to him'], ['#domain', 'Domain state'], ['#equipment', 'equipped Gear and totals'],
     ['#bag', 'inventory and coin (alias #inventory)'], ['#item <name>', 'Item definition'], ['#quests', 'known Quests'],
     ['#quest <name>', 'Quest details'], ['#effects', 'active effects'], ['#effect <name>', 'effect details'],
     ['#combat', 'encounter audit (read-only)'], ['#system <question>', 'mechanics question answered by the System'],
@@ -546,6 +547,13 @@ export function runCommands(state, content, text, { auditLog = null } = {}) {
             case 'skill': panels.push(arg ? skillDetails(s, content, arg) : skills(s, content)); break;
             // MV-07/GV-03 (.317): "later" is no turn and changes nothing; "renew" closes the open choice on his word when
             // his evidence has really changed (classRenewal), the new options come at his next safe regular turn
+            case 'workshop': {
+                const r=workshop(s,content,arg);
+                if (r.events.length && s===state) s=clone(state);
+                for(const e of r.events) {applyEvent(s,e); events.push(e);}
+                panels.push('[SYSTEM // WORKSHOP]\n'+r.text);
+                break;
+            }
             case 'class': {
                 if (/^prefer\b/i.test(arg)) {
                     const key=arg.slice(6).trim().toLowerCase();

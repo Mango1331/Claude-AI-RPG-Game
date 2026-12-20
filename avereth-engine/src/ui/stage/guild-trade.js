@@ -1,3 +1,4 @@
+import {commissions,claims} from '../../v4/workshop.js';
 import { mountCounter } from './counter.js';
 import { counterOffers, tradePartnerOrder, localOffers, remoteOffers, choosableOffer, offerRows, saleStock, tradeDraft } from '../../trade_input.js';
 import { heldUnits, linePrice } from '../../v4/trade.js';
@@ -259,6 +260,8 @@ export function mountTrade(root, api) {
         const priority = latest && !counters.includes(latest) ? latest : null;
         const fallback = pay ? 'cards' : priority || (counters.length ? 'counter' : null) || latest || offers.find(o => o.bid) || (party ? 'inventory' : cards.length ? 'cards' : 'far');
         const choices = [];
+        const orders=[...claims(s,content),...(party?commissions(s,content,party):[])];
+        if(orders.length) choices.push(['workshop','Workshop','Commissions and collections']);
         if (counters.length) choices.push(['counter', 'At the counter', 'View and trade']);
         for (const o of [...open, ...offers.filter(o => !open.includes(o))]) {
             const what = o.lines.map(l => l.what).join(', ');
@@ -288,6 +291,21 @@ export function mountTrade(root, api) {
                 };
                 paths.onchange = () => change(choices[+paths.value][0]);
                 stopCounter=mountCounter(api,stamp,page,party,counters,change);
+            }
+            else if (source==='workshop') {
+                page.replaceChildren();
+                for (const q of orders) {
+                    const row=ware(page,q.order?.name || 'Paid order',q.text);
+                    if(!q.command) continue;
+                    const ask=button(q.order?'Order…':q.command.split(' ')[0],()=>{
+                        const yes=button(q.order?'Confirm · '+q.order.gold+' G':'Confirm',()=>{
+                            if(api.trade.revision()!==stamp) return api.notify('Reopen the workshop.');
+                            api.action('workshop',q.command);
+                        },'g-primary',api.blocked);
+                        ask.replaceWith(yes);
+                    },'',api.blocked || q.canPay===false);
+                    row.append(ask);
+                }
             }
             else if (source === 'far' && far.length) elsewhere(api, page, far);
             else if (source === 'cards') payments(api, page, cards);

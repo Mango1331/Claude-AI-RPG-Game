@@ -43,3 +43,9 @@ Review prüfte Trigger vor der freien Spielerwahl und Reaktionsaufrufe. kampf co
 Basis f5e00439d91a6a54f1e36ede0ca7a6c198bf6167. D2 nutzt Precision und Mobility bei erfüllter Rangentwicklung. Ascendant Long Lunge kostet im Grundprofil 8 STA, Guarded 10 mit physischem Schutz bis zum nächsten eigenen Zug. Tatsächliche P5-Kosten im Vergleich, identische Waffenfamilien. Ein Angebot mit zwei Referenzen in HUD, Katalog und #skills. Der Vorgänger verschwindet mit Annahme.
 
 Review prüfte post_attack_temp_def statt eines bloßen Tags, Rang, doppelte Kampf-ID und zweite Einlösung. growth stage_rewards vertraege 79/79 in 4,5 s, u38_bow_growth stage_rewards 30/30 nach Kostenanzeige. Der Schutz hat bei rein magischer Antwort keinen Nutzen, sein Wert hängt von der Zugfolge ab. Weiter C.
+
+## GD5 7 · Anfertigungen mit belegtem Material, Termin und gesicherter Abwicklung
+
+Basis db948cf849624adaacdaa7d14f255869eb50a7dc. C1–3. Im Handel und über #workshop werden freie Beutestücke am realen Schalter zu gezielt geprägter Ausrüstung, Pfeil-Losen oder leeren Köchern. Vorläufig Fine F/E, je ein Stück, Tabellenpreis abzüglich Materialwert bis 30 %, 1440 Minuten. Bezahlung und Teilstapel in einem Paket. Abholung an Werkstatt oder besetzter Gilde. Tod vor Fälligkeit führt zur Vollerstattung mit Rückgabe, danach zur Herausgabe. Zusätzliche örtliche Tagesverwahrung bei Tod.
+
+Review ersetzte Kopieren von Teilstapeln durch object.moved mit split und prüfte stale Angebot, frühe und doppelte Abholung, beide Todeszeitpunkte, Gold, Waffe und JSON-Refold. handel gear u38_chains gd5 205/205 in 25,2 s. Freie Beratung über das Gespräch, verbindliche Aufträge nur über sichtbare Bestätigung bzw. exakt angezeigten Textbefehl. Preis und Variantenbedarf müssen im Spiel geprüft werden. Weiter E.

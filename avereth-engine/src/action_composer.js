@@ -378,6 +378,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             // .281 Etappe 7 (ENT-356): giving up a learning goal is the System command, confirmed in the pane
             abandonGoal:id=>sendSystem('#abandon '+id),
             // GV-03 (.317): new class options from new evidence, his System command (the rule decides, src/commands.js)
+            workshop:arg=>sendSystem('#workshop '+arg),
             preferClass:key=>sendSystem('#class prefer '+key),
             renewClass:()=>sendSystem('#class renew'),
             pay:id=>{const d=(state()?.decisions||[]).find(x=>x.id===id);if(!d){tell('This payment is no longer valid.');return;}return sendSystem('#pay '+id);},

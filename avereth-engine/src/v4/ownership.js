@@ -103,7 +103,7 @@ export function eventKind(e, s = null) {
         case 'object.moved': return pcHolder(d.to) || heldByPc(d.id) ? 'pc.inventory' : 'objects';
         case 'object.consumed': case 'object.added': return heldByPc(d.id) || !s ? 'pc.inventory' : 'objects';
         case 'object.marked': return 'objects';
-        case 'offer.created': case 'offer.closed': case 'transaction.completed': case 'service.granted': case 'service.fulfilled':
+        case 'offer.created': case 'offer.closed': case 'order.accepted': case 'order.closed': case 'transaction.completed': case 'service.granted': case 'service.fulfilled':
         case 'decision.opened': case 'decision.closed':
             return 'trade';
         case 'quest.delivered': return 'quest.delivery';

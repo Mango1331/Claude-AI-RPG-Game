@@ -41,6 +41,7 @@
     "handel": {
       "schutz": "Buchungen und Handel: eine Kasse, Engine-Preis, Angebotsbuch und Zustimmung (Stufen 0–3), Ankauf, Tresen, Warenkorb, Dienste, keine Doppelbuchung.",
       "dateien": [
+        "tests/v4/gd5_workshop.test.js",
         "tests/ui/handel_stufe1_hud.test.js",
         "tests/v4/ap02_supply_goods.test.js",
         "tests/v4/ap04_booked_since.test.js",

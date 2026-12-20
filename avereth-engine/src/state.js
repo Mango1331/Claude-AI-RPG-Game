@@ -519,6 +519,9 @@ export function applyEvent(state, e) {
             break;
         case 'entity.status':
             state.entities[d.id].status = d.status;
+            if (d.status==='dead' && state.orders) for(const o of Object.values(state.orders)) {
+                if(!o.closed && o.party===d.id) o.failedAt ??= state.clock.minute;
+            }
             if (d.status === 'dead') endMark(state, d.id);
             if (d.status === 'dead' && state.entities[d.id].sheet) state.entities[d.id].sheet.hp = 0;
             break;

@@ -63,7 +63,7 @@ export function mintGear(content, s, p, {kind, key, label, base, unique, pattern
     const pool = content.equipment.pools.get(p.base);
     if (!pool) return p;
     const identity = [s.rng?.seed,kind,key];
-    if (pattern && content.equipment.patterns.get(pattern) !== p.base) throw Error('Unsupported workshop pattern');
+    if (pattern && !(kind==='commission' && pool.includes(pattern)) && content.equipment.patterns.get(pattern) !== p.base) throw Error('Unsupported workshop pattern');
     let id = unique?.effect || pattern;
     if (!id && gearRoll(...identity,'gear.presence.v1') < (cfg.chance[p.quality] || 0))
         id = pool[Math.floor(gearRoll(...identity,'gear.pick.v1') * pool.length)];

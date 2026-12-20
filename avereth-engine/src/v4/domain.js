@@ -61,7 +61,7 @@ export const PULSE_REGION = { travel: 'outdoor', wild: 'outdoor', street: 'settl
 export const V4_EVENTS = new Set([
     'place.created', 'place.updated', 'intent.set', 'feature.set', 'link.set',
     'object.created', 'object.moved', 'object.marked', 'object.consumed', 'object.added',
-    'bench.used', 'offer.created', 'offer.closed', 'transaction.completed', 'service.granted', 'service.fulfilled',
+    'order.accepted', 'order.closed', 'bench.used', 'offer.created', 'offer.closed', 'transaction.completed', 'service.granted', 'service.fulfilled',
     'quest.delivered', 'quest.created', 'quest.status', 'quest.detailed', 'quest.progressed', 'quest.ready', 'quest.journey', 'proof.checked',
     // .281 Etappe 12 Teil B (D1a; Fachplan D §3.5, §8.1): an objective of a contract v2 latched in event order (src/v4/objectives.js)
     // Teil C (§3.5, §8.4 N12): the engine's finding that a contract v2's full goal can no longer be met (guild.js impossibleEvents)
@@ -339,6 +339,12 @@ export function applyDomainEvent(state, e) {
             if (typeof d.id === 'string') service.given_turn = state.turn;
             break;
         }
+        case 'order.accepted':
+            (state.orders ||= {})[d.order.id] ||= clone(d.order);
+            break;
+        case 'order.closed':
+            state.orders[d.id].closed ||= d.status;
+            break;
         case 'bench.used': {
             const seats = state.benches ||= {};
             const old = seats[d.at];

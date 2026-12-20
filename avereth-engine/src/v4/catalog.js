@@ -612,7 +612,8 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
         dungeon: c ? livingLines(state, { extractor: hiddenFeatures }) : [],
         open: openDecisionTexts(state, content),
         // .185 (Z1.2): what the engine booked here that stays paid (a bed for the night), for the planner and the extractor
-        paid: c ? paidHereTexts(state, content) : [],
+        paid: c ? [...paidHereTexts(state, content),...Object.values(state.orders || {}).filter(o=>!o.closed)
+            .map(o=>o.id+' · '+o.name+' prepaid, material held. Only #workshop can settle this claim. Never charge, deliver or refund it in prose.')] : [],
         // Patch 9C-2c: the developments offered to him (not his yet) and the Passives he holds (src/v4/passive_growth.js);
         // the planner's alone (the extractor's catalog shows the hidden things instead, and no Passive is a delta)
         ...(hiddenFeatures ? {} : passiveCatalog(state, content)),

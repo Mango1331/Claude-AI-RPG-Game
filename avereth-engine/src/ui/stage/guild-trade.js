@@ -285,6 +285,7 @@ export function mountTrade(root, api) {
                 bar.insertBefore(paths,bar.lastChild);
                 paths.replaceChildren();
                 choices.forEach(([,label],i) => paths.add(new Option(label,String(i))));
+                paths.selectedIndex=choices.findIndex(([item])=>item===source);
                 const change = next => {
                     choiceButtonsAgain(next);
                     pick(next);

@@ -1,6 +1,6 @@
 # Avereth Engine
 
-**A0 · 4.3.0-c.6.6.328 · GD5 + K1–K5 · experiment/211-openrouter-helper-single-runner**
+**A0 · 4.3.0-c.6.6.329 · GD5 + K1–K5 · experiment/211-openrouter-helper-single-runner**
 
 Eigene neue V4-Kampagne für die Spielabnahme starten. Den vollständigen Ordner `avereth-engine` in einer separaten ST-Testinstallation einsetzen, dann ST neu laden. Die Anleitung im Abschnitt [Installation](#installation) gilt weiter. Die Erzählerkarte, das V4-Preset und das Lorebook bleiben bestehen. Der Planner verwendet `plan-c2.2-field`. Historische Spielstände getrennt aufbewahren. Die integrierte Fassung erhält den Tod des Wächters bei eigenem Rückzug. Erst nach Klärung der Restgefahr kann die verbliebene Fracht geborgen werden.
 

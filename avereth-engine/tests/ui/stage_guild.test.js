@@ -539,3 +539,19 @@ test('Stage guild · an active escort offers the bound traveller once and change
         assert.equal(questsModel(state, content).find(x => x.id === id).target, q.objectives[0].to);
     } finally { await closePages(browser); }
 });
+
+test('Trade with an outstanding order · counter label agrees with the active view and Workshop opens directly', {skip}, async()=>{
+    const browser=instance ??= await testBrowser();
+    try {
+        const {page,render,calls}=await setup(browser);
+        const chat=shopChat(content,'armorer',5000);
+        const {state}=foldChat(chat);
+        state.orders={one:{id:'one',at:state.scene.at,name:'Mail',gold:100,ready:state.clock.minute+60}};
+        await render({chat,state},'trade');
+        const options=page.locator('.ct-paths');
+        assert.equal(await options.locator('option:checked').innerText(),'At the counter');
+        await options.selectOption({label:'Workshop'});
+        assert.match(await page.locator('.g-page').innerText(),/Mail · 100 G paid/);
+        assert.deepEqual(await calls(),[]);
+    } finally {await closePages(browser);}
+});

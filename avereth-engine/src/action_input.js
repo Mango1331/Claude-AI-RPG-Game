@@ -1,3 +1,4 @@
+import {secureChoice} from './v4/monster_patterns.js';
 import { canExplore } from './v4/atlas_access.js';
 import { weaponChange } from './combat.js';
 import {trailAt} from './v4/trails.js';
@@ -133,6 +134,7 @@ export function lowerActionSelection(selection,state,content) {
     if(s.kind==='negotiation_answer')return {route:'v3',intent:{kind:s.kind,accept:s.accept}};
     if (['move','sprint'].includes(s.kind) && interceptors(state,{...s,...quietStep(s)}).length)
         return {route:'v3',intent:{kind:s.kind,dir:s.dir,target:s.target ?? null}};
+    if(s.kind==='secure')return {route:'v3',intent:{kind:'secure',anchorRef:s.anchorRef,intentId:s.intentId}};
     if(s.kind==='switch_weapon')return {route:'v3',intent:{kind:s.kind,object:s.object}};
     // .318: a refill of the quiver from his reserve, a minor action of a fight
     if(s.kind==='refill')return {route:'v3',intent:{kind:'refill',...(s.ammo?{ammo:s.ammo}:{})}};
@@ -174,7 +176,7 @@ function approachPreview(partial,state,enc) {
 function validatePhase(selection,state,content,projection) {
     if (!selection.id || typeof selection.id !== 'string' || Object.keys(selection).some(k => !['id','kind','steps'].includes(k)) ||
         !Array.isArray(selection.steps) || selection.steps.length !== 2 ||
-        selection.steps.some(s => !s || !['attack','skill','move','use','sidestep','flee','surrender','switch_weapon','refill'].includes(s.kind) || s.approach))
+        selection.steps.some(s => !s || !['attack','skill','move','use','sidestep','flee','surrender','switch_weapon','refill','secure'].includes(s.kind) || s.approach))
         return refusal('Invalid combination');
     const target = selection.steps.find(a => a.kind === 'attack' || a.kind === 'use' && a.target)?.target;
     const steps=selection.steps.map(s=>s.kind==='use' && (!content.rules?.fe?.belt || s.target) ? {kind:'attack',target:s.target,item:s.object,skill:itemEffectOf(content,tradeObject(state,content,s.object))?.id} : s);
@@ -502,7 +504,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if (state.mode === 'creation' || state.entities.pc?.status === 'dead') return refusal('HUD actions unavailable right now');
         return typed.check(selection, state, content);
     }
-    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],hold:[],sidestep:[],switch_weapon:['object'],refill:['ammo'],flee:['together'],attack:['skill','target','approach','band','aim','move_target','direction','ammo','link'],skill:['skill','target','dir','direction'],move:['dir','target','direction','stealth'],sprint:['dir','target','direction'],use:['object','target'],'quest.accept':['quest']};
+    const s=selection, fields={secure:['anchorRef','intentId'],surrender:['target','terms','group'],negotiation_answer:['accept'],hold:[],sidestep:[],switch_weapon:['object'],refill:['ammo'],flee:['together'],attack:['skill','target','approach','band','aim','move_target','direction','ammo','link'],skill:['skill','target','dir','direction'],move:['dir','target','direction','stealth'],sprint:['dir','target','direction'],use:['object','target'],'quest.accept':['quest']};
     if (s?.kind === 'trade.accept' || s?.kind === 'trade.ask') {
         if (typeof s.id !== 'string' || !s.id) return refusal('Missing selection ID');
         const {id, ...choice} = s;
@@ -535,6 +537,15 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if (state.encounter?.negotiation || state.encounter?.current!=='pc' || !people.length || (s.target!==null && !people.some(c=>c.id===s.target)) || why || (!s.target && s.terms.some(l=>l.mode==='give')))
             return refusal(why || 'No eligible negotiator.');
         return {ok:true,mapped:lowerActionSelection(s,state,content),preview:{}};
+    }
+    if(s.kind==='secure') {
+        const act=secureChoice(state);
+        if (!act || act.intentId!==s.intentId || act.anchorRef!==s.anchorRef) return refusal('No such grab is pending at this wagon.');
+        const mapped=lowerActionSelection(s,state,content);
+        if (ordered) return {ok:true,mapped,preview:{}};
+        const check=orderedPhase({state,enc:state.encounter,content,c:true},[act],{preview:true});
+        if (check.illegal) return refusal(check.illegal);
+        return {ok:true,mapped,preview:{legal:true,label:check.records[0].why,objectiveDelta:check.records[0].objectiveDelta}};
     }
     if(s.kind==='switch_weapon'){
         const check=weaponChange(state,content,s.object);
@@ -783,6 +794,8 @@ export function availableActions(state,content,draw=null) {
         const hint=behind.length?stoneAloneText(state,content,behind):restore && '+'+restoreText(state,content,restore);
         actions.push({key:`use:${o.id}`,kind:'use',object:o.id,label:hint?`${o.name} (${hint})`:o.name,needsTarget:!!attack});
     }
+    const secure=secureChoice(state);
+    if (secure) actions.push({...secure,key:'secure:'+secure.intentId,label:'Secure the rope · major'});
     // .318: a refill of his quiver from his reserve, a minor action, while there is room and a spare arrow
     // CP318-01 (.319): one per sort in his reserve, offered also with a full quiver while a shot can make room (a side
     // action beside it); the check of the whole turn says what the refill moves
@@ -841,7 +854,7 @@ export function hudCommands(selection) {
     if (s.kind==='negotiation_answer') return [{seq:1,type:s.kind,accept:s.accept}];
     if (s.kind === 'switch_weapon') return [{seq:1,type:'equip',slot:'weapon',object:s.object}];
     if (s.kind === 'hold') return [{seq:1,type:'activity',kind:'wait'}];
-    if (s.kind === 'sidestep' || s.kind === 'flee') return [{seq:1,type:s.kind}];
+    if (s.kind === 'sidestep' || s.kind === 'flee' || s.kind==='secure') return [{seq:1,type:s.kind}];
     if (s.kind === 'trade.ask' || s.kind === 'trade.accept') return tradeCommands(s);
     if (SELECTION_TYPES[s.kind]) return SELECTION_TYPES[s.kind].bound(s);
     const main=s.kind==='quest.accept'?{type:'quest.accept',quest:s.quest}:s.kind==='use'?{type:'use',object:s.object,qty:1,...(s.target?{target:s.target}:{})}:s.kind==='move'?{type:'move',dir:s.dir,target:s.target,...quietStep(s)}:s.kind==='sprint'?{type:'move',dir:s.dir,target:s.target ?? null,sprint:true}:{type:'use_skill',skill:s.skill,target:s.target || null};
@@ -870,13 +883,13 @@ function fullBinding(expected,commands,seqs,ignored) {
 // contradicts it and how to correct it simply; the internal reason stays in the record (code). Roleplay words beside
 // the action (speech, manner, flavour) are no contradiction, and planner noise that changes nothing (a field left
 // empty, a person named for a surrender the selection leaves open) does not block either.
-const KIND_TEXT={switch_weapon:'Draw',attack:'Attack',skill:'Skill',use_skill:'Skill',sidestep:'Dodge',flee:'Flee',move:'Move',sprint:'Sprint',
+const KIND_TEXT={secure:'Secure the rope',switch_weapon:'Draw',attack:'Attack',skill:'Skill',use_skill:'Skill',sidestep:'Dodge',flee:'Flee',move:'Move',sprint:'Sprint',
     use:'Use item',surrender:'Surrender',negotiation_answer:'Respond to offer','quest.accept':'Accept contract',
     'quest.turn_in':'Turn in contract','quest.abandon':'Abandon contract','board.read':'Read notice',go:'Travel','journey.continue':'Continue journey',
     trade:'Trade',pay:'Payment',give:'Hand over',drop:'Unequip',take:'Take','offer.accept':'Accept offer',
     'guild.register':'Guild registration',activity:'Activity',attempt:'Attempt','development.accept':'Accept upgrade',
     'development.decline':'Decline upgrade'};
-const COMBAT_TYPES=new Set(['attack','use_skill','skill','sidestep','flee','move','sprint']);
+const COMBAT_TYPES=new Set(['secure','attack','use_skill','skill','sidestep','flee','move','sprint']);
 const humanId=id=>String(id ?? '').replace(/^[a-z]+\./,'').replace(/[_.]+/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase()).trim();
 function hudNames(view) {
     const st=view?.state, ct=view?.content;

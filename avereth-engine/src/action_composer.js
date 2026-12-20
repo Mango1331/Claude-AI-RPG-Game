@@ -645,6 +645,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             selection.terms=Object.entries(choice.quantities || {}).filter(([,qty])=>qty!==0).map(([object,qty])=>({object,qty,mode:'offer'}));
         }
         if(kind==='negotiation_answer')selection.accept=a.accept;
+        if(kind==='secure') Object.assign(selection,{anchorRef:a.anchorRef,intentId:a.intentId});
         if(kind==='refill' && a.ammo)selection.ammo=a.ammo;
         if(kind==='attack')selection.approach=false;
         // .318 (Munition): a bow attack takes the arrow he picked in the arrow row; none picked, the quiver's active sort

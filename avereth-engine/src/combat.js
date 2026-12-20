@@ -1,5 +1,5 @@
+import {signatureOf,announcePattern,takePattern,checkPending,patternBranch,swarmCount,rushCue,secureRope,stealCargo} from './v4/monster_patterns.js';
 import {startField, projectFieldImpact, spendField} from './v4/battlefield.js';
-import {signatureOf,announcePattern,takePattern,checkPending,patternBranch,swarmCount,rushCue} from './v4/monster_patterns.js';
 import { previewOnCopy } from './v4/commands.js';
 import { sharedFight, beginParticipation, hasPartner } from './combat_roles.js';
 import { protectionFamily, protectiveEffect, pruneProtection, reachProtection, renewProtection } from './v4/protection.js';
@@ -128,7 +128,7 @@ export function creatureCombatant(state, id) {
             mdef: p.mdef, init: p.init, attack: p.attack, temperament: p.temperament,
             sapient: false, ...(p.variation ? { variation: p.variation } : {}),
         },
-        current: { ...(e.patternSpent ? {patternSpent:true} : {}), hp: p.hp ?? p.max_hp, band: null, cover: 'none', effects: [], defeated: false, escaped: false, surrendered: false },
+        current: { ...(e.patternSpent ? {patternSpent:true} : {}), ...(e.uncreditedHeal ? {uncreditedHeal:e.uncreditedHeal} : {}), hp: p.hp ?? p.max_hp, band: null, cover: 'none', effects: [], defeated: false, escaped: false, surrendered: false },
     };
 }
 
@@ -588,6 +588,7 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
     if (absorbed) steps.push(`Barrier absorbs ${absorbed}`);
     const hpBefore = target.current.hp;
     target.current.hp = Math.max(0, hpBefore - (final - absorbed));
+    if (target.current.uncreditedHeal) rec.recoveredDamage=Math.min(hpBefore-target.current.hp,target.current.uncreditedHeal);
     if (pressure.impacts.length) rec.protectionImpact = pressure.impacts;
     noteContribution(ctx, attacker, target, hpBefore - target.current.hp, opts.skill, pressure.impacts, opts.strikeIndex ?? 0);
     Object.assign(rec, { power, defense, post_def: postDef, variance, final, absorbed, hp_before: hpBefore, hp_after: target.current.hp, steps });
@@ -1547,13 +1548,15 @@ function patternTurn(ctx,id) {
     const decision=npcDecide(ctx,id,'pc');
     if (!['attack','close_and_attack'].includes(decision.kind)) return npcAct(ctx,id,decision);
     const branch=patternBranch(plan,distance(enc,id,'pc'));
+    if (branch.kind==='stop') return {...stop('Rope held · grab blocked','secured'),anchorRef:plan.anchorRef,intentId:plan.id};
+    if (branch.kind==='steal') return stealCargo(enc,plan);
     if (branch.kind==='miss') return stop(pattern==='sweep'?'Heavy sweep falls short':'Spring falls short','miss');
     const actions=[{kind:'attack',target:'pc',skill:null}];
     if (branch.steps) actions.unshift({kind:'move',dir:'closer',target:'pc'});
     const phase=orderedPhase({...ctx,patternPower:{actor:id,pct:branch.pct}},actions,{actor:id});
     if (phase.illegal) return stop('No clear path for the strike');
     return {steps:phase.records.map(r=>({...r,pattern,branch:r.kind==='move'?'step':branch.kind,
-        why:pattern==='sweep'?'Heavy sweep':branch.steps?'Leaping strike':'Strike in contact'}))};
+        why:pattern==='raid'?'Grab abandoned · bite in contact':pattern==='sweep'?'Heavy sweep':branch.steps?'Leaping strike':'Strike in contact'}))};
 }
 
 // Normal initiative slots only. A committed turn has exactly one target and one step.
@@ -1999,6 +2002,7 @@ function singlePcAction(ctx, act) {
         ctx.weaponEvents=swap.events;
         return {round:enc.round,actor:'pc',kind:act.kind,phase_slot:'minor',skill_name:'Draw '+swap.name};
     }
+    if (act.kind === 'secure') return secureRope(ctx,act);
     if (act.kind === 'refill') return refillQuiver(ctx, act);
     if (act.kind === 'attack') {
         const how = { link:act.link, move: act.move, moveTarget: act.move_target, direction:act.direction??act.implicitDirection, item: act.item, burst: act.burst, field: act.field, crowd: act.crowd, ammo: act.ammo };
@@ -2039,7 +2043,7 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc',projection}
     // encounter, hidden roster or copied inventory in public validation results.
     const frames = preview && projection ? projection.frames : null;
     if (!Array.isArray(phase) || phase.length < 1 || phase.length > 2 ||
-        phase.some(a => !['attack','skill','item','move','sprint','sidestep','flee','ability_world','surrender','switch_weapon','refill'].includes(a?.kind) || a.move && !(frames && phase.length===1 && a.kind==='attack') || a.phase))
+        phase.some(a => !['attack','skill','item','move','sprint','sidestep','flee','ability_world','surrender','switch_weapon','refill','secure'].includes(a?.kind) || a.move && !(frames && phase.length===1 && a.kind==='attack') || a.phase))
         return {illegal:'Invalid combat sequence'};
     if (phase.some(a=>a.link!==undefined && (a.kind!=='attack' || phase.length!==1)))
         return {illegal:'A linked attack needs your whole turn.'};

@@ -9,6 +9,8 @@ const territories = {
         hint:'Pale wax clings to one low gap in the hedge.', mark:'one ink-black foreleg', tactic:'spring'},
     'vale-08a': {key:'tusk',species:'peat boar',body:'boar',name:'Split Tusk',sign:'high gouge',
         hint:'One deep furrow above the usual tusk marks on the wet bridge.',mark:'a forked tusk', tactic:'rush'},
+    'vale-09c': {key:'thorn',species:'leaf wolf',body:'wolf',name:'Thornjaw',sign:'torn herb pouch',
+        hint:'A torn herb pouch lies in the wolf tracks.',mark:'burrs snagged beneath its jaw',tactic:'raid'},
     'dusk-03a': {key:'pitch',species:'resin bear',body:'bear',name:'Pitchback',sign:'amber claw marks',
         hint:'Amber claw marks rake the bark at head height.',mark:'a mane stiff with pitch',tactic:'sweep'},
     'cael-06a': {key:'chime',species:'crystal beetle',body:'arthropod',name:'Chime',sign:'ringing shells',

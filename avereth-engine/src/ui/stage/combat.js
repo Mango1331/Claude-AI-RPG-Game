@@ -85,10 +85,10 @@ function planningBar(api,cs,v){
 }
 
 function toolbar(menu,cs,panel,api) {
-    const tabs=Object.keys(groups).filter(g=>menu.some(a=>category(a)===g));
+    const tabs=Object.keys(groups).filter(g=>menu.some(a=>a.kind!=='secure' && category(a)===g));
     const here=tabs.includes(panel.group)?panel.group:tabs[0];
     const skills=menu.filter(a=>a.skill);
-    const actions=menu.filter(a=>category(a)===here).map(a=>{
+    const actions=menu.filter(a=>a.kind==='secure' || category(a)===here).map(a=>{
         const key=skills.indexOf(a)+1;
         const hot=key && key<10;
         const skill=a.skill && combatSkillInfo(api.state,api.content,a.skill);

@@ -152,6 +152,8 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
     for(const r of (outcome.records||[]).slice(outcome.shown||0)) {
         if(!seen(r.actor))continue;
         const actor={actor:r.actor,
+            ...(r.anchorRef?{anchorRef:r.anchorRef,intentId:r.intentId,signal:r.why}:{}),
+            ...(r.branch==='steal'?{stolen:r.stolen,healed:r.healed,before:r.before,after:r.after,fieldImpact:r.fieldImpact}:{}),
             ...(r.pattern ? {pattern:r.pattern,branch:r.branch,signal:r.why} : {}),
             ...(r.rush ? {rush:r.rush,signal:r.why} : {}),round:r.round,slot:r.phase_slot??null};
         const walk=(path,when)=>{
@@ -198,7 +200,7 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
         for(const resource of Object.keys(pools)) {
             if(resource!=='hp' && id!=='pc' && !companion){delete pools[resource];continue;}
             for(const e of timeline) {
-                const change=e.kind==='hit' && e.target===id && resource==='hp'?e:
+                const change=resource==='hp' && (e.kind==='hit' && e.target===id || e.kind==='steal' && e.actor===id)?e:
                     e.actor===id && (e.cost?.resource===resource?e.cost:e.bonusCost?.resource===resource?e.bonusCost:e.restore?.resource===resource?e.restore:e.recovery?.find(x=>x.resource===resource));
                 if(Number.isFinite(change?.before)){pools[resource].value=change.before;break;}
             }

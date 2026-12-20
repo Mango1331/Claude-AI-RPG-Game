@@ -551,7 +551,7 @@ function recordLines(name, r) {
         // without area_band (a single target, an older record) keeps the line as it was; no anchor is made up
         const struck = new Set((r.strikes || []).filter((s) => !(s.hit && !s.hit.success)).map((s) => s.target)).size;
         const aim = r.area_band ? `Band ${r.area_band}${r.target ? ` (Anchor ${name(r.target)})` : ''} · ${struck} getroffen` : name(r.strikes?.[0]?.target || r.target);
-        const lines = [sys(`${who}${move}: ${r.skill_name}${r.opening ? ' (AMBUSH opening)' : ''}${r.first_strike ? ' (FIRST STRIKE)' : ''} → ${aim}${cost}${linkReceipt(r)}${ammo}${back}`)];
+        const lines = [sys(`${who}${move}: ${r.skill_name}${r.pattern?' · '+r.why:''}${r.opening ? ' (AMBUSH opening)' : ''}${r.first_strike ? ' (FIRST STRIKE)' : ''} → ${aim}${cost}${linkReceipt(r)}${ammo}${back}`)];
         const many = (r.strikes || []).length > 1;
         for (const [i, s] of (r.strikes || []).entries()) {
             const pre = many ? `${name(s.target)}${r.strikes.every((x) => x.target === s.target) ? ` #${i + 1}` : ''}: ` : '';
@@ -572,6 +572,7 @@ function recordLines(name, r) {
         }
         return lines;
     }
+    if (r.kind==='secure' || r.kind==='steal') return [sys(who+' · '+r.why)];
     if (r.kind === 'refill' && r.refill) return [sys(`${who}: ${r.refill.n ? `refills ${r.refill.n} × ${r.refill.name}` : r.why || 'Nothing to refill.'}`)];
     if (r.kind === 'sidestep') return [sys(`${who}: Dodge · −25% ranged damage until your next turn`)];
     if (r.kind === 'skill') return [sys(`${who}: ${r.skill_name}${cost}${r.effects?.length ? ` — ${r.effects.join('; ')}` : ''}`)];

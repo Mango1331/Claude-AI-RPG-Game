@@ -16,9 +16,14 @@ export function noteContribution(ctx, attacker, target, lost, skill, impacts=[],
     }
     if (target.side !== 'hostile' || lost <= 0) return;
     const book = (ctx.enc.career ||= { damage: {}, personal: {} });
-    book.damage[target.id] = (book.damage[target.id] || 0) + lost;
+    // A real hit still gives practice. Removing the same stolen HP twice
+    // must not buy a larger claim on a defeat, even on a later hunt.
+    const recovered=Math.min(target.current.uncreditedHeal || 0,lost);
+    if (recovered) target.current.uncreditedHeal-=recovered;
+    const credit=lost-recovered;
+    book.damage[target.id] = (book.damage[target.id] || 0) + credit;
     if (attacker.id !== 'pc') return;
-    book.personal[target.id] = (book.personal[target.id] || 0) + lost;
+    book.personal[target.id] = (book.personal[target.id] || 0) + credit;
     // At impact, before any subsequent weapon change. Repeated blows never multiply a style per fight.
     const family = attacker.fixed.weapon_family;
     if (skill && !skill.item) {

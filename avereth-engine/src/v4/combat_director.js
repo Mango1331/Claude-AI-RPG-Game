@@ -390,6 +390,7 @@ function stepText(r, labels) {
     }
     if (r.kind === 'flee' || r.kind === 'move' || r.kind === 'sprint') return `${who} ${r.kind === 'flee' || r.fleeing ? 'flees' : r.kind === 'sprint' ? 'sprints' : 'moves'}${r.dir ? ` ${r.dir}` : ''}${r.escaped ? ' and ESCAPES' : ''}`;
     if (r.kind === 'surrender') return `${who} SURRENDERS`;
+    if (r.kind==='secure' || r.kind==='steal' || r.kind==='hold' && r.pattern) return who+' · '+r.why;
     if (r.kind === 'hold') return null;
     if (r.kind === 'cover') return `${who} takes cover`;
     if (r.kind === 'switch_weapon') return who+' · '+r.skill_name;
@@ -674,6 +675,7 @@ export function commentRequest(before, after, outcome, content, { previous = nul
         if (r.kind === 'sidestep') return `${who} sidestepped`;
         if (r.kind === 'skill') return `${who} used ${r.skill_name || 'a skill'}${skillLook(r)}`;
         if (r.kind === 'item') return `${who} used ${r.item_name || 'an item'}`;
+        if (r.kind==='secure' || r.kind==='steal' || r.kind==='hold' && r.pattern) return who+' · '+r.why;
         if (r.kind === 'hold') return null;
         return `${who}: ${plain(r.text || r.kind, 60)}`;
     };

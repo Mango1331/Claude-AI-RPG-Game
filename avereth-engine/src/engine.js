@@ -406,6 +406,7 @@ function pcActionOf(s, content, intent, text) {
         case 'skill': return { kind: 'skill', skill: intent.skill, dir: intent.dir, target: intent.target };
         // Patch 7.2: a restorative drunk in a fight, his main action (src/combat.js itemAction)
         case 'item': return s.encounter || (s.pending_combat || []).length ? { kind: 'item', item: intent.item, move: intent.move || null, move_target: intent.move_target ?? null } : { note: 'A potion is drunk outside a fight as a story command; nothing was used up here.', notice: 'Not in a fight (nothing used up)' };
+        case 'secure': return s.encounter ? {kind:'secure',anchorRef:intent.anchorRef,intentId:intent.intentId} : null;
         case 'switch_weapon': return s.encounter ? {kind:'switch_weapon',object:intent.object} : null;
         // .318: a refill of his quiver from his reserve, a minor action of a fight
         case 'refill': return s.encounter ? { kind: 'refill', ...(intent.ammo ? { ammo: intent.ammo } : {}) } : null;

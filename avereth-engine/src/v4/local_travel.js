@@ -4,7 +4,8 @@ import { naturalText } from '../action_text.js';
 import { formatClock } from '../util.js';
 import { localTurnEnd, worldLines } from './combat_director.js';
 import { hallOf, settlementOf } from './domain.js';
-import { dungeonOf } from './dungeon.js';
+import { onTheWay } from './arrival.js';
+import { dungeonOf, trueDungeonOf } from './dungeon.js';
 import { after } from './growth.js';
 import { readArrivalBoard } from './guild_routine.js';
 import { heldThreats } from './pulse.js';
@@ -13,8 +14,8 @@ import { staffedDesk } from './shop_staff.js';
 
 export function familiarWay(s, content, to) {
     const from = s.scene.at, dest = s.places[to], origin = s.places[from];
-    if (!origin || !dest || from === to || s.scene.passage || s.scene.approaching ||
-        dungeonOf(s, from) || dungeonOf(s, to)) return false;
+    if (!origin || !dest || from === to || s.scene.passage || s.scene.approaching || onTheWay(s) ||
+        dungeonOf(s, from) || dungeonOf(s, to) || trueDungeonOf(s, from) || trueDungeonOf(s, to)) return false;
     // scene.history records actual departures in order (last 16). Require
     // adjacent endpoints, in either direction, never just a visited marker.
     const path = [...(s.scene.history || []), from];
@@ -47,6 +48,7 @@ export function localTravel({ before, r, outcome, settings, content, input }) {
         typeof choice.to !== 'string' || choice.to !== go?.to || input.text !== naturalText(choice,before,content)) return false;
     if (!quiet(before) || r.command || r.action_error || r.forge || steps?.length !== 1 ||
         steps[0].type !== 'go' || steps[0].status !== 'authorized' || go.enter || go.booked || go.newName ||
+        auth.journey || go.journey || go.guild_candidate ||
         go.stop || go.halt || go.front || go.nearby || go.after || go.guide || go.with?.length || go.followers?.length ||
         !['local','travel'].includes(go.mode) || auth.gos?.length !== 1 || auth.sneak ||
         auth.take?.length || auth.rest || auth.gather || outcome.conditionals?.length ||

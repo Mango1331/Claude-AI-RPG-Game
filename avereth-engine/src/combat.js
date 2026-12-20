@@ -26,7 +26,7 @@ import { effectValue, flatEffectValue, noteUse, fightProgress, ppMissed, restora
 import { fightGrowth } from './v4/growth.js';
 import { trialEvidence } from './v4/passive_growth.js';
 import { developmentEvents } from './v4/skill_growth.js';
-import { strikePressure } from './v4/protection_impact.js';
+import { strikePressure, strikeId } from './v4/protection_impact.js';
 import { noteContribution, fightFeats } from './v4/feats.js';
 import { passiveSnapshot, skillCostAmount, combatPassive, effectiveStats } from './passives.js';
 import { rankRefusal, restoreOf, restoreEffect } from './v4/items.js';
@@ -525,7 +525,7 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
     const impact = projectFieldImpact(ctx.enc,attacker.id,target.id,attack);
     if (impact && !opts.preview) {
         spendField(ctx.enc,impact.spent);
-        rec.fieldImpact={...impact,actionId:ctx.enc.id+':'+ctx.enc.log.length,strikeIndex:opts.strikeIndex || 0};
+        rec.fieldImpact={...impact,actionId:strikeId(ctx.enc,attacker),strikeIndex:opts.strikeIndex || 0};
     }
     if (impact || partialCoverAt(target, distance(ctx.enc, attacker.id, target.id))) {
         if (attack.ignores_partial_cover) {
@@ -905,7 +905,7 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
     record.strikes=[];
     for (let index=0;index<count;index++) {
         if (index && (!alive(target) || !canFight(enc,actorId,targetId) || !alive(actor))) break;
-        const hit=resolveStrike(ctx,actor,target,attack,{raw:record.raw,ambush:!!extra.opening && index===0});
+        const hit=resolveStrike(ctx,actor,target,attack,{raw:record.raw,strikeIndex:index,ambush:!!extra.opening && index===0});
         if (swarm) hit.index=index;
         record.strikes.push(hit);
     }

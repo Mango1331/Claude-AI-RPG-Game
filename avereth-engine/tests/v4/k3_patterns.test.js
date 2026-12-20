@@ -203,3 +203,13 @@ function opposition(mage,area) {
 test('97207 · twin lances buy one wave. 97200 · the knife needs the fan immediately',()=>{
     assert.deepEqual([opposition(true,false),opposition(true,true),opposition(false,false),opposition(false,true)],[39,0,0,36]);
 });
+
+test('A single swarm attack spends two units of the same ward with distinct source indices',()=>{
+    const x=duel('swarm'), pc=x.enc.combatants.pc;
+    pc.current.effects=[{kind:'barrier',hp:10000,effectId:'cover',source:'pc',recipient:'pc',skillRef:'mage.arcane_ward',actionId:'setup',revision:1}];
+    const attack=attackAction(x,'foe0','pc',null);
+    const impacts=attack.strikes.map(hit=>hit.protectionImpact.find(e=>e.kind==='barrier'));
+    assert.deepEqual(impacts.map(e=>e.strikeIndex),[0,1]);
+    assert.equal(impacts[0].actionId,impacts[1].actionId);
+    assert.equal(pc.current.effects[0].hp,10000-impacts.reduce((n,e)=>n+e.absorbed,0));
+});

@@ -29,7 +29,8 @@ import { testXpFactor } from './progression.js';
 import { scaleCreature, chooseCreatureLevel, humanSheet } from './npcgen.js';
 import { allyAssets, allyReceiptEvents, checkTerms, describeTerms, negotiators, surrenderAssets } from './v4/surrender.js';
 import { surrenderTransfers, SurrenderTransferError } from './v4/commands.js';
-import { checkAttackEntry, reachOnly, characterCombatant, initEncounter, addCombatant, runCombat, endEncounterEvents, terminal, joinHelper, helperTurns, helperStandsDown } from './combat.js';
+import { linkText } from './v4/links.js';
+import { orderedPhase, checkAttackEntry, reachOnly, characterCombatant, initEncounter, addCombatant, runCombat, endEncounterEvents, terminal, joinHelper, helperTurns, helperStandsDown } from './combat.js';
 import { joinableHelpers } from './v4/fight_help.js';
 import { parseIntent } from './intent.js';
 import { runCommands, creationPanel } from './commands.js';
@@ -120,7 +121,19 @@ export function playerTurn(state, content, input, { msg = null, intent: parsed =
     };
     const text = String(input ?? '');
     // the act the message's Intent IR read (src/ir.js), else read here: the same parse of the same state
-    let intent = parsed || parseIntent(text, s, content);
+    const spoken=!parsed && linkText(s,content,text);
+    let intent = parsed || (spoken ? {...spoken,phase:[spoken]} : parseIntent(text, s, content));
+    if (spoken || intent.link!==undefined || intent.phase?.some(a=>a.link!==undefined)) {
+        const phase=intent.phase || [intent];
+        const a=phase[0];
+        const illegal=spoken?.refuse || (!s.encounter || intent.kind!=='attack' || intent.move || intent.item ||
+            a?.target!==intent.target || a.skill!==intent.skill || !a.link || (intent.link &&
+                (a.link.mode!==intent.link.mode || a.link.window!==intent.link.window))
+            ? 'A linked attack requires your whole turn in combat.'
+            : orderedPhase({state:s,content,enc:s.encounter,c},phase,{preview:true}).illegal);
+        if (illegal) return {events,outcome:null,command:{panels:[illegal],llm:null},intent,situations:[],state:s};
+        intent={...intent,phase};
+    }
     if (c && intent.kind === 'attack' && !attackTargetHere(s, intent.target)) intent = {
         kind: 'no_target', skill: intent.skill, ref: entityLabel(s, intent.target), dead: s.entities[intent.target]?.status === 'dead',
     };

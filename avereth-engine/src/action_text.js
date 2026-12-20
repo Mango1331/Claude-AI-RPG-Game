@@ -24,6 +24,7 @@ function step(s, state, content) {
     const basic = !skill || /(^|\.)basic_attack$/.test(s.skill || '');
     switch (s.kind) {
         case 'attack': {
+            if (s.link) return 'use '+named+' with Linked '+(s.link.mode==='ward'?'Ward':'Pierce')+' on '+who(s.target);
             // GPT-U29-02: his step goes where its own aim says (User29 P02 move_target; null: no one in particular), told
             // apart from the attack's anchor; a selection without the field keeps the attacked foe as before
             const own = s.approach && Object.hasOwn(s, 'move_target');

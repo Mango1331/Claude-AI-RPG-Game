@@ -33,6 +33,8 @@ function describe(e,name,item) {
     }
     const label=e.signal || (e.chase?(e.caught?'Chase · caught':'Chase · it got away'):e.escaped?'escaped':e.fleeing?'flees':e.skillName || (e.item && item(e.item)) || actionNames[e.kind] || 'Action');
     return prefix+[label,e.target && name(e.target),e.band,
+        e.link && (e.link.mode==='ward'?'Linked Ward '+e.link.cap+' HP':'Linked Pierce'),
+        e.bonusCost && '−'+e.bonusCost.amount+' '+e.bonusCost.resource.toUpperCase(),
         e.cost?.amount && '−'+e.cost.amount+' '+e.cost.resource.toUpperCase(),
         e.restore && '+'+e.restore.amount+' '+e.restore.resource.toUpperCase(),
         ...(e.recovery || []).map(x=>'+'+x.amount+' '+x.resource.toUpperCase()),

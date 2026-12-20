@@ -28,6 +28,7 @@ import { clone, hash32 } from '../util.js';
 import { defineSkill, learnSkill, skillFightQualifies, skillDefErrors, rankBar } from '../skills.js';
 import { passiveSnapshot, skillCostAmount } from '../passives.js';
 import { developSkill, guardedStyle, STEPS, STEP_ORDER, techniqueShape } from '../skill_composer.js';
+import { linkNotes, linkSuccession } from './links.js';
 import { growthOf, after, inFight } from './growth.js';
 
 const D = (content) => content.rules.growth?.development || {};
@@ -73,8 +74,9 @@ export function developmentEvents(state, content, enc) {
         if (kept.length || masteredUse) marks[sid] = { prof: fixed[sid].prof || 1, patterns: kept };
     }
     const pairs = (enc.pp.pairs || []).filter((k) => k.split('+').every((id) => sheet.skills[id] && fixed[id] && !fixed[id].weapon && enc.pp.used[id] && skillFightQualifies(state, content, enc, id))).sort();
-    if (!Object.keys(marks).length && !pairs.length) return [];
-    const noted = { t: 'growth.noted', d: { fight: enc.id, marks, ...(pairs.length ? { pairs } : {}) } };
+    const links=enc.pp.linkNotes ? linkNotes(state,content,enc,combination) : [];
+    if (!Object.keys(marks).length && !pairs.length && !links.length) return [];
+    const noted = { t: 'growth.noted', d: { fight: enc.id, marks, ...(links.length ? {links} : {}), ...(pairs.length ? { pairs } : {}) } };
     return [noted, ...skillEvidence(after(state, [noted]), content)];
 }
 
@@ -342,7 +344,8 @@ export function acceptSkill(s, content, ref) {
         const view = after(s, d.events);
         const events = [...d.events];
         if (offer.replaces) {
-            events.push({ t: 'skill.evolved', d: { id: 'pc', from: offer.replaces, to: def.id, prof: from.prof || 1, pp: 0, from_name: offer.replaces_name || null, name: def.name } });
+            const link=s.growth?.links && linkSuccession(parent,d.skill);
+            events.push({ t: 'skill.evolved', d: { id: 'pc', ...(link ? {link} : {}), from: offer.replaces, to: def.id, prof: from.prof || 1, pp: 0, from_name: offer.replaces_name || null, name: def.name } });
         } else {
             const l = learnSkill(view, content, 'pc', def.id, `a breakthrough: ${ev.why}`);
             if (l.errors.length) return no(l.errors.join('; '));

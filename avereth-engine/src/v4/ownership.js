@@ -78,7 +78,7 @@ export function eventKind(e, s = null) {
         // Patch 9C-1: his learning goals, sessions and their progress (src/v4/growth.js)
         // Patch 9C-2c: the evidence of a development toward a Passive, its offer and his decision on it
         case 'growth.opened': case 'growth.session': case 'growth.progress': case 'growth.closed': case 'growth.bound':
-        case 'growth.evidence': case 'growth.offered': case 'growth.decided': case 'growth.noted':
+        case 'growth.evidence': case 'growth.offered': case 'growth.decided': case 'growth.noted': case 'growth.linked':
             return 'pc.progress';
         case 'xp.changed': case 'level.up': case 'stat.assigned': case 'skill.learned':
         case 'creation.class_selected': case 'creation.completed':

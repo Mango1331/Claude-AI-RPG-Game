@@ -25,6 +25,7 @@ import { itemEffectOf, rulesetOf, skillOf as resolveSkill } from './content.js';
 import { effectValue, flatEffectValue, noteUse, fightProgress, ppMissed, restoration } from './skills.js';
 import { fightGrowth } from './v4/growth.js';
 import { trialEvidence } from './v4/passive_growth.js';
+import { checkLink, clearLostLink, linkedWard, noteLinkTurn } from './v4/links.js';
 import { developmentEvents } from './v4/skill_growth.js';
 import { strikePressure, strikeId } from './v4/protection_impact.js';
 import { recordUtility } from './v4/direction_evidence.js';
@@ -566,6 +567,11 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
         rec.level_gap_pct = gap;
         steps.push(`Level ${gap > 0 ? '+' : ''}${gap}% = ${dmg}`);
     }
+    if (opts.link?.mode==='pierce') {
+        rec.link_bonus=num(Math.min(opts.link.cap,dmg*opts.link.pct/100));
+        dmg=pressure.pierce(opts.link);
+        steps.push('Linked Pierce +'+rec.link_bonus+' = '+dmg);
+    }
     const final = pressure.finalDamage();
     steps.push(`round once = ${final}`);
     if (opts.preview) return final;
@@ -619,6 +625,23 @@ function onDefeat(ctx, target, record) {
 
 /** Resolve an attack action by a character (skill) or creature (natural attack). Returns a record or {illegal}. */
 export function attackAction(ctx, actorId, targetId, skillId, extra = {}) {
+    if (extra.link===undefined) return attackBody(ctx,actorId,targetId,skillId,extra);
+    const quote=checkLink(ctx,actorId,targetId,skillId,extra);
+    if (quote.illegal) return quote;
+    const r=attackBody(ctx,actorId,targetId,skillId,{...extra,link:quote.link,linkFee:quote.bonusCost});
+    if (r.illegal) return r;
+    if (!extra.validateOnly) {
+        const pc=ctx.enc.combatants.pc;
+        if (quote.link.mode==='ward') {
+            const effect=linkedWard(ctx.enc,resolveSkill(ctx.content,skillId,ctx.state),quote.link.cap);
+            addEffect(pc,effect);
+            quote.link.effectId=effect.effectId;
+        }
+    }
+    return Object.assign(r,quote);
+}
+
+function attackBody(ctx,actorId,targetId,skillId,extra) {
     if (!ctx.enc.line) return resolveAttack(ctx,actorId,targetId,skillId,extra);
     const enc=ctx.enc, actor=enc.combatants[actorId], target=enc.combatants[targetId];
     const renew = sharedFight(enc) && actorId === 'pc' && protectedPair(enc,actorId,targetId);
@@ -809,6 +832,12 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
             actor.current[skill.cost.resource] -= cost;
             record.cost.after = actor.current[skill.cost.resource];
         }
+        if (extra.link) {
+            const b=extra.linkFee;
+            b.before=actor.current[b.resource];
+            actor.current[b.resource]-=b.amount;
+            b.after=actor.current[b.resource];
+        }
         if (ammoUsed) {
             // a thrifty quiver keeps some (drawn once by the shot's place in the fight); the rest are used up
             const keep = actorId === 'pc' ? kept(actor, ammoUsed, `${enc.id}|${enc.round}|${enc.log?.length ?? 0}|${actorId}|keep`) : 0;
@@ -837,7 +866,7 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         if (isArea) record.area_band = selectedBand;
         record.raw = raw;
         record.raw_text = rawPowerText(skill, actor.fixed.stats, power) + (ammoUsed && arrow.bonus ? ` + ${arrow.bonus} ${arrow.info.name}` : '');
-        const opts = { raw, edge, profPower: prof.power, buffPowerPct, ambush: !!extra.opening, skill, area: !!(isArea || burst), pierce: ammoUsed ? arrow.pierce : 0 };
+        const opts = { raw, edge, link:extra.link, profPower: prof.power, buffPowerPct, ambush: !!extra.opening, skill, area: !!(isArea || burst), pierce: ammoUsed ? arrow.pierce : 0 };
         record.strikes = [];
         // .318 / CP318-05 (.319): an arrow's effect marks the one it struck at once (a second strike of the same shot reads
         // it), through the end of the archer's next turn, so his own next attack profits too; existing primitives, the
@@ -1209,7 +1238,7 @@ export function sprintAction(ctx, actorId, dir, focusId = null, { validateOnly =
  * arrows) are left out.
  * @returns {{skill, name, min, max, strikes, cover: null|'ignored'|'applies'}[]}
  */
-export function damagePreview(enc, content, targetId, state = null, {opening = false, ammo = null} = {}) {
+export function damagePreview(enc, content, targetId, state = null, {opening = false, ammo = null, link = undefined} = {}) {
     const pc = enc?.combatants?.pc;
     const target = enc?.combatants?.[targetId];
     if (!pc || !target || !alive(target) || target.current.cover === 'full') return [];
@@ -1226,7 +1255,7 @@ export function damagePreview(enc, content, targetId, state = null, {opening = f
         const arrow = arrowFor(content, pc, skill, ammo && (pc.current.ammo?.[ammo] || 0) >= (skill.ammo?.qty || 1) ? ammo : null, true);
         const arrows = !arrow?.illegal;
         if (!reach || (skill.cost && pc.current[skill.cost.resource] < cost) || !arrows || !weaponAllows(skill, pc.fixed.weapon_family, pc.fixed.offhand)) continue;
-        const view=enc.line && attackAction({enc,state,content,c:true},'pc',targetId,sid,{validateOnly:true,autoNormalMove:true,ammo:arrow?.key || null});
+        const view=(enc.line || link) && attackAction({enc,state,content,c:true},'pc',targetId,sid,{validateOnly:true,autoNormalMove:!link,link,ammo:arrow?.key || null});
         if(view?.illegal || view?.approach_only) continue;
         const isRanged = skill.range.band !== 'ENGAGED';
         // review of 9B-2: the same steps, in the same order and with the same roundings, as attackAction and
@@ -1244,7 +1273,7 @@ export function damagePreview(enc, content, targetId, state = null, {opening = f
         if (partialCoverAt(target, struckAt) || projectFieldImpact(trial,'pc',targetId,skill.attack)) cover = skill.attack.ignores_partial_cover ? 'ignored' : 'applies';
         // Same first-strike pipeline. Each bound gets its own copy of consumable defences.
         const final = variance => resolveStrike({...ctx,dice:{variance:()=>variance}},trial.combatants.pc,
-            clone(trial.combatants[targetId]),skill.attack,{raw,edge,profPower:prof.power,buffPowerPct:buff,ambush:opening,preview:true,skill,pierce:arrow?.pierce || 0});
+            clone(trial.combatants[targetId]),skill.attack,{raw,edge,profPower:prof.power,buffPowerPct:buff,ambush:opening,preview:true,link:view?.link,skill,pierce:arrow?.pierce || 0});
         const min = final(d.variance_min);
         const max = final(d.variance_max);
         // Preview the guaranteed share in the range, the random share only in the expectation.
@@ -1898,6 +1927,7 @@ function sidestep(ctx, id) {
 }
 
 export function combatSlot(act, content, state) {
+    if (act.link!==undefined) return 'whole';
     // .282 K9 (S2): a sprint is the whole Turn, as a flight is
     if (act.kind === 'hold' || act.kind === 'flee' || act.kind === 'sprint') return 'whole';
     // .318: a refill of the quiver from his reserve is a minor action
@@ -1971,7 +2001,7 @@ function singlePcAction(ctx, act) {
     }
     if (act.kind === 'refill') return refillQuiver(ctx, act);
     if (act.kind === 'attack') {
-        const how = { move: act.move, moveTarget: act.move_target, direction:act.direction??act.implicitDirection, item: act.item, burst: act.burst, field: act.field, crowd: act.crowd, ammo: act.ammo };
+        const how = { link:act.link, move: act.move, moveTarget: act.move_target, direction:act.direction??act.implicitDirection, item: act.item, burst: act.burst, field: act.field, crowd: act.crowd, ammo: act.ammo };
         // .281 (GPT-280-05): the chosen band binds a single attack as it binds one in a combination (orderedPhase), checked
         // before anything is booked; an illegal attack keeps its own reason
         const held = act.expected_band ? attackAction(ctx, 'pc', act.target, act.skill, { ...how, validateOnly: true }) : null;
@@ -2011,6 +2041,8 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc',projection}
     if (!Array.isArray(phase) || phase.length < 1 || phase.length > 2 ||
         phase.some(a => !['attack','skill','item','move','sprint','sidestep','flee','ability_world','surrender','switch_weapon','refill'].includes(a?.kind) || a.move && !(frames && phase.length===1 && a.kind==='attack') || a.phase))
         return {illegal:'Invalid combat sequence'};
+    if (phase.some(a=>a.link!==undefined && (a.kind!=='attack' || phase.length!==1)))
+        return {illegal:'A linked attack needs your whole turn.'};
     if (phase.some(a=>a.kind==='switch_weapon') && phase.some(a=>a.kind==='surrender'))
         return {illegal:'Choose the equipment before offering terms.'};
     // The existing inventory transaction consumes one item per turn. Reject a throw + drink together.
@@ -2052,6 +2084,11 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc',projection}
             if(check.cost && resource) {
                 enc.combatants[actor].current[resource]-=check.cost;
                 r.cost={amount:check.cost,resource};
+            }
+            if (check.bonusCost) {
+                r.link=check.link;
+                r.bonusCost=check.bonusCost;
+                enc.combatants[actor].current[r.bonusCost.resource]-=r.bonusCost.amount;
             }
             // CP318-01 (.319): the arrows this shot takes leave the projected quiver (a refill after it sees the room)
             if(check.ammo && enc.combatants[actor].current.ammo) {
@@ -2108,6 +2145,7 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc',projection}
  * every other refusal of a phase stays whole. Only on the planner path. Returns {records} or null.
  */
 function approachInstead(ctx, act, {preview=false}={}) {
+    if (act.link!==undefined || act.phase?.some(a=>a.link!==undefined)) return null;
     // in a fight only: before one, the opening decides (src/engine.js approachBeforeFight: who sees him come). The opening's
     // trial (encounter 'trial', src/engine.js combatTurn) is before one; the fight that opened this turn is one, also before
     // the state holds it. N9-02 (P3-W-43001-N8 #79): the HUD's "Näher gehen → Heavy Slash" opened the fight, the wolf acted
@@ -2231,6 +2269,7 @@ export function runCombat(ctx, pcAction) {
         enc.opening = true;
         enc.trigger_done = true;
         push(r);
+        if (r.actor==='pc') noteLinkTurn(ctx,[r]);
     }
     // .277 (R2-05): the attack he opens a fight with is made on his own Turn, but whether it is possible at all is judged when
     // he declares it (Core #24): one impossible from the start (no MP, nobody in reach) begins nothing and costs nothing;
@@ -2244,6 +2283,7 @@ export function runCombat(ctx, pcAction) {
     if (enc.round === 0) { enc.round = 1; enc.turn_index = -1; advance(enc); if (enc.round > 1) enc.round = 1; }
     let guard = 0;
     while (guard++ < 200) {
+        if (enc.link || enc.pp?.linkHit) clearLostLink(ctx.state,enc);
         if (terminal(enc)) {
             // Prototype C (4.3.0-c.6.6.7): someone who is no foe of his, struck since their last Turn, answers the strike
             // before the fight ends (asideTurn); that answer is their action of this Round. A turn on him goes on fighting
@@ -2265,7 +2305,9 @@ export function runCombat(ctx, pcAction) {
             delete enc.spent[actorId];
             if (round === enc.round) {
                 if (enc.pending?.[actorId]) takePattern(enc,actorId);
-                advance(enc); continue;
+                if (actorId==='pc') clearLostLink(ctx.state,enc,true);
+                advance(enc);
+                continue;
             }
         }
         startTurn(enc, actorId);
@@ -2291,6 +2333,7 @@ export function runCombat(ctx, pcAction) {
             if (approach?.records) result = approach;
             else if (illegal) return { enc, records, stopped:'illegal', illegal: approach?.refuse || illegal };
             result.records.forEach(push);
+            noteLinkTurn(ctx,result.records);
             pcActed = true;
             endTurn(enc, 'pc');
             advance(enc);

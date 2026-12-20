@@ -41,6 +41,7 @@ import {visiblePatterns} from './monster_patterns.js';
 // card, no history), shown above the receipt. It binds nothing: never extracted, never a game event, never in the
 // narrator's context. It is fail-soft: an error, an empty answer or no answer within COMMENT_TIMEOUT_MS leaves the round
 // a mechanical one (runtime.js commentRound).
+import { linkReceipt } from './links.js';
 import { negotiators } from './surrender.js';
 import { turnPanel } from '../display.js';
 import { estimateTokens } from '../util.js';
@@ -385,7 +386,7 @@ function stepText(r, labels) {
         const mv = r.move ? ` closes in${r.band ? ` to ${r.band}` : ''},` : '';
         const hits = (r.strikes || []).map((s) => (s.hit && !s.hit.success ? `${L(labels, s.target)} miss` : `${L(labels, s.target)} ${lost(s)}${s.absorbed ? ` (+${s.absorbed} absorbed)` : ''}${s.crit?.ambush || s.crit && s.crit_roll ? ' crit' : ''}${s.defeated ? ' †' : ''}`));
         const gain = r.actor === 'pc' ? [r.siphon && ` +${r.siphon} HP`, r.refund && ` +${r.refund.amount} ${r.refund.resource.toUpperCase()}`].filter(Boolean).join('') : '';
-        return `${who}${mv} ${r.skill_name}${r.opening ? ' (ambush)' : ''} -> ${hits.join(', ')}${cost}${gain}`;
+        return `${who}${mv} ${r.skill_name}${r.opening ? ' (ambush)' : ''} -> ${hits.join(', ')}${cost}${gain}${linkReceipt(r)}`;
     }
     if (r.kind === 'flee' || r.kind === 'move' || r.kind === 'sprint') return `${who} ${r.kind === 'flee' || r.fleeing ? 'flees' : r.kind === 'sprint' ? 'sprints' : 'moves'}${r.dir ? ` ${r.dir}` : ''}${r.escaped ? ' and ESCAPES' : ''}`;
     if (r.kind === 'surrender') return `${who} SURRENDERS`;
@@ -663,7 +664,7 @@ export function commentRequest(before, after, outcome, content, { previous = nul
                 const res = s.hit && !s.hit.success ? 'missed' : `${FORCE(lost(s), max)}${s.absorbed ? ', partly caught by a ward' : ''}${s.crit ? ', a critical strike' : ''}${s.defeated ? ', and it killed' : ''}`;
                 return `${name(s.target)}: ${res}`;
             });
-            return `${who}${r.move ? ' closed in and' : ''} used ${r.skill_name || 'an attack'}${skillLook(r)}${r.opening ? ' from ambush' : ''} — ${hits.join('; ') || 'no target'}`;
+            return `${who}${r.move ? ' closed in and' : ''} used ${r.skill_name || 'an attack'}${skillLook(r)}${linkReceipt(r)}${r.opening ? ' from ambush' : ''} — ${hits.join('; ') || 'no target'}`;
         }
         if (r.kind === 'move') return `${who} ${r.dir === 'closer' ? 'closed in' : r.dir === 'away' ? 'fell back' : 'moved'}`;
         if (r.kind === 'flee' || r.kind === 'sprint') return `${who} ${r.kind === 'flee' || r.fleeing ? 'fled' : 'sprinted'}${r.escaped ? ' and escaped' : ''}`;

@@ -8,7 +8,11 @@ export function pools(rows) {
 }
 export function offers({ model: { growth: g }, s, c, act, action, ask, note, select, title, browse }) {
     const information = classLines(s, c).filter(line => !line.startsWith('CLASS CHOICE') && !line.startsWith('- '));
-    const summary = '<h4>Class progression</h4>' + information.map(note).join('') +
+    const links = g.links?.length ? '<h4>Linked skills · one active pair</h4>' + g.links.map(pair=>
+        note((pair.active?'Active · ':'')+pair.name+' · '+pair.note) +
+        (pair.key ? act(pair.active?'Deactivate':'Link '+pair.name,
+            ()=>action('linkSkills',pair.active?'off':pair.key),'',!g.calm) : '')).join('') : '';
+    const summary = links + '<h4>Class progression</h4>' + information.map(note).join('') +
         (g.tendencies?.length ? '<h4>Current tendencies · may change</h4>' + g.tendencies.map(note).join('') : '') +
         (g.practice?.length ? note('Used in victories · '+g.practice.join(' · ')) : '') +
         (!s.entities.pc.sheet.evolution && !classOffer(s) ? '<details><summary>Prepare a path · two distinct dangers per style</summary>'+

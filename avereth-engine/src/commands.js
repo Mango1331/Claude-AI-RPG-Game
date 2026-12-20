@@ -6,6 +6,7 @@ import { questNotes, huntTermsText } from './v4/guild.js';
 // #system <question> is the one natural-language query; it is passed to the narrator in System-only mode.
 import { skillRequirements, deriveCharacter, rawPowerText, itemOf, actionsOf, weaponAttackOf } from './derived.js';
 import { goalLines, abandonGoal, inFight } from './v4/growth.js';
+import { linkBook, selectLink } from './v4/links.js';
 import { skillOfferLines, lineageText } from './v4/skill_growth.js';
 import { workshop } from './v4/workshop.js';
 import { classPaths,classLines, className, classOffer, classRenewal } from './v4/class_growth.js';
@@ -204,6 +205,9 @@ function skills(state, content) {
     // 9C completion (src/v4/skill_growth.js): the Skills offered to him, and the Skills his own evolved from
     const offered = skillOfferLines(state, content);
     if (offered.length) lines.push(...offered);
+    for (const pair of linkBook(state,content))
+        lines.push((pair.active?'ACTIVE LINK':'LINK')+' · '+pair.name+' · '+pair.note+
+            (pair.key?' · #skills link '+(pair.active?'off':pair.key):''));
     lines.push('Use #skill <Skill Name> for full details.');
     return lines.join('\n');
 }
@@ -543,7 +547,20 @@ export function runCommands(state, content, text, { auditLog = null } = {}) {
     for (const { name, arg } of splitCommands(text)) {
         switch (name) {
             case 'status': case 'stats': panels.push(status(s, content)); break;
-            case 'skills': panels.push(skills(s, content) + onlyShows('skills', 'Skill', arg)); break;
+            case 'skills': {
+                if (!/^link\b/i.test(arg)) {
+                    panels.push(skills(s, content) + onlyShows('skills', 'Skill', arg));
+                    break;
+                }
+                const change=selectLink(s,content,arg.slice(4).trim());
+                if (change.event) {
+                    if (s===state) s=clone(state);
+                    applyEvent(s,change.event);
+                    events.push(change.event);
+                }
+                panels.push('[SYSTEM // LINK]\n'+change.text);
+                break;
+            }
             case 'skill': panels.push(arg ? skillDetails(s, content, arg) : skills(s, content)); break;
             // MV-07/GV-03 (.317): "later" is no turn and changes nothing; "renew" closes the open choice on his word when
             // his evidence has really changed (classRenewal), the new options come at his next safe regular turn

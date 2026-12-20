@@ -6,6 +6,7 @@ import {SurrenderTransferError} from './commands.js';
 import {negotiationExtraction,reactionError,describeTerms} from './surrender.js';
 import {extractJsonObject} from './json.js';
 import { activeMessage, bindGeneratedReply, previousRevision, reconcileRevisions, rememberRevision } from './revisions.js';
+import { linkText } from './links.js';
 import { plannedNegotiation, actionInputOf, actionInputHash, actionPrefix, validateActionSelection, reconcileHudPlan, hostGuided, hudConflict } from '../action_input.js';
 import { hasPartyTerms, ordinaryEqualSplit } from '../party.js';
 import { partyControl } from './party_actions.js';
@@ -340,7 +341,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         return executeMappedTurn(chat,content,{u,before,m:negotiated.mapped,inputHash,llm,previous,plan,interp,typed:true,
             irRec:{v:IR_VERSION,route:'v3',reason:actionInput?'hud':'planner',links:[],acts:pl.commands}});
     }
-    const combatChoice = hud?.phase || (actionInput?.selection.kind === 'phase' ? actionInput.selection : null);
+    const combatChoice = hud?.phase || (actionInput?.selection.link ? actionInput.selection : null) || (actionInput?.selection.kind === 'phase' ? actionInput.selection : null);
     if (combatChoice) {
         const supplementary = pl.commands.filter(c=>!hud.bound.includes(c.seq));
         const guard = guardCommands(msg.mes,supplementary,guardContext(before,content,catalog));
@@ -354,7 +355,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         const valid = validateActionSelection(combatChoice,before,content);
         if (!valid.ok) return actionRefused(inputHash,valid.reason,{plan,interp});
         return executeMappedTurn(chat,content,{u,before,m:valid.mapped,inputHash,llm,previous,plan,interp,typed:true,
-            irRec:{v:IR_VERSION,route:'v3',reason:'hud',links:[],acts:combatChoice.steps.map(s=>({...s,source:'player'}))}});
+            irRec:{v:IR_VERSION,route:'v3',reason:'hud',links:[],acts:(combatChoice.steps || [combatChoice]).map(s=>({...s,source:'player'}))}});
     }
     if (!actionInput) pl.commands = splitPartyDeparture(before, msg.mes, pl.commands);
     const guarded = guardCommands(msg.mes, pl.commands.filter(c=>!hud?.bound.includes(c.seq)), guardContext(before, content, catalog));
@@ -923,6 +924,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
                 messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}),current)
             : !actionInput && (ir.intent?.kind === 'command' || /^#field\b/i.test(msg.mes.trim())) && before.mode === 'story'
             ? nativeAction(before,content,msg.mes,u,{hintSlot:settings.hintSlot !== false}) : null;
+        const spokenLink=!actionInput && linkText(before,content,msg.mes);
         const dest = !actionInput && before.mode==='story' && /^#go\s+(\S+)$/i.exec(msg.mes.trim());
         if (dest) {
             // D4 (UI-1): every allowed known destination of "Wege & Ziele" by its id, also one the panel folds under
@@ -941,10 +943,17 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             r.party_call=native.party_call;
         } else if (native) {
             r = {v:RECORD_V4,input_hash:inputHash,route:'v4',ir:irRecord(ir),events:native.events,command:native.command,...(native.party_call?{party_call:native.party_call}:{}),...(native.party_calls?{party_calls:native.party_calls}:{})};
-        } else if(actionInput?.mode==='hud_roleplay') {
-            const m=validateActionSelection(actionInput.selection,before,content).mapped;
+        } else if(actionInput?.mode==='hud_roleplay' || spokenLink) {
+            const selection=spokenLink || actionInput.selection;
+            const valid=selection.refuse ? {reason:selection.refuse} : validateActionSelection(selection,before,content);
+            if (!valid.ok) {
+                r=actionRefused(inputHash,valid.reason);
+                commit();
+                return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
+            }
+            const m=valid.mapped;
             r=await executeMappedTurn(chat,content,{u,before,m,inputHash,llm,previous:null,typed:true,isCurrent:current,routine,hintSlot:settings.hintSlot !== false,
-                irRec:{v:IR_VERSION,route:m.route,reason:'hud',links:[],acts:[{...actionInput.selection,source:'hud'}]}});
+                irRec:{v:IR_VERSION,route:m.route,reason:'hud',links:[],acts:[{...selection,source:spokenLink?'player':'hud'}]}});
             // Kampfregie (.303): a HUD round without own words may stay local (no N, no X):
             // a System panel and the stage; its records reach the next told turn (combat_director.js combatSinceBlock)
             // (a round of a fight only; the classic view without the stage: settings.combatStage false)

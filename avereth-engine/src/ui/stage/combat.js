@@ -222,7 +222,7 @@ function field(v,panel,api,cs,a,p,cast) {
         const band=f.band && (id!=='pc' || v.origin!=='pc')?f.band:'';
         const place=[f.x!=null?'x '+signed(f.x):'',band,f.steps!=null && id!==v.origin?signed(f.dx):''].filter(Boolean).join(' · ');
         const tag=[roles[role],f.wary?'Wary':'',states[f.status],covers[f.cover],f.sidestep?'Dodge':''].filter(Boolean).join(' · ');
-        const flag=[protectedHere?'Protected':'',move?'Step':'',chosen && !a?.optionalTarget?c.aim==='band'?'Reference':a?.area?'Anchor':'Target':'',affected?'Effect':''].filter(Boolean).join(' · ');
+        const flag=[target?.linked?'Link':'',protectedHere?'Protected':'',move?'Step':'',chosen && !a?.optionalTarget?c.aim==='band'?'Reference':a?.area?'Anchor':'Target':'',affected?'Effect':''].filter(Boolean).join(' · ');
         const art={id,label,kind:id==='pc'?'pc':actor?.kind==='creature'?'monster':'npc',side:role==='hostile'?'hostile':'ally'};
         if(id==='pc')art.role=actor.sheet?.class;
         const design=portrait(api.state,api.chat || [],art,api.content);

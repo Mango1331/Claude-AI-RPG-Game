@@ -77,7 +77,12 @@ export function strikePressure(ctx, attacker, target, opts, power, signedDefense
         // This marginal HP measure is NOT additive with statSaved (pressure on HP + barriers).
         if (measure && taken > 0) record(e, 0, taken, Math.min(hp,remaining)-Math.min(hp,Math.max(0,remaining-taken)));
     }
-    return {postDef:dmg, times, finalDamage, absorb, impacts};
+    function pierce(link) {
+        const boost = value => num(value+num(Math.min(link.cap,value*link.pct/100)));
+        for (let i=0; i<before.length; i++) before[i] = boost(before[i]);
+        return dmg = boost(dmg);
+    }
+    return {postDef:dmg, times, pierce, finalDamage, absorb, impacts};
 }
 
 export function strikeId(enc, actor) {

@@ -175,11 +175,11 @@ export function createScene(host,api,result,score,variant) {
         if(b.recipe.impact)api.sfx?.(b.recipe.impact);
         const {e}=b;
         if(from) {
-            for(const change of [e.cost,e.restore,...(e.recovery || [])]) {
+            for(const change of [e.cost,e.bonusCost,e.restore,...(e.recovery || [])]) {
                 const pool=from.pools[change?.resource];
                 if(pool && Number.isFinite(change.after))pool.value=change.after;
             }
-            if(e.shimmer && from.hero)glint(from.face,api.motion);
+            if((e.shimmer || e.link?.mode==='ward') && from.hero)glint(from.face,api.motion);
             from.refresh();
         }
         for(const h of b.hits) {
@@ -189,6 +189,7 @@ export function createScene(host,api,result,score,variant) {
             const lost=Number.isFinite(h.before) && Number.isFinite(h.after)?h.before-h.after:null;
             const value=h.absorbed?lost:Number.isFinite(h.damage)?h.damage:lost;
             a.number.textContent=value==null?'':value===0?'0':'−'+value;
+            if(e.link?.mode==='pierce')add(a.number,'small','ac-block','Linked Pierce');
             if(h.absorbed)add(a.number,'small','ac-block',h.absorbed+' absorbed');
             if(a.pools.hp && Number.isFinite(h.after))a.pools.hp.value=h.after;
             a.refresh();a.play(h.absorbed && !lost?'block':h.critical?'stagger':'hit',clock,h.defeated?640:875,

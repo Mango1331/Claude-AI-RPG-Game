@@ -919,6 +919,22 @@ export function applyGrowthEvent(state, e) {
                 marks[sid] = [...(marks[sid] || []), { ...at, prof: m.prof, patterns: [...m.patterns] }].slice(-KEEP_NOTED);
             }
             for (const k of d.pairs || []) pairs[k] = [...(pairs[k] || []), at].slice(-KEEP_NOTED);
+            for (const note of d.links || []) {
+                const {pairKey,definitionRefs,need,...proof}=note;
+                const entries=(g.links ||= {});
+                const entry=(entries[pairKey] ||= {definitionRefs:clone(definitionRefs),need,proofs:[]});
+                if (entry.earned || proof.fight!==d.fight || entry.proofs.some(p=>p.fight===proof.fight ||
+                    JSON.stringify(p.sourceRef)===JSON.stringify(proof.sourceRef))) continue;
+                entry.proofs.push(clone(proof));
+                if (entry.proofs.length>=entry.need) entry.earned=true;
+            }
+            break;
+        }
+        case 'growth.linked': {
+            if (d.choice) {
+                if (!g.links?.[d.choice.origin]?.earned) throw new Error('Unproven skill pair');
+                g.activeLink=clone(d.choice);
+            } else delete g.activeLink;
             break;
         }
         // Patch 9C-2c (src/v4/passive_growth.js): a development's evidence, its offer, his decision on it; kept for good,

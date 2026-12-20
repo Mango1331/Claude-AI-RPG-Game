@@ -286,6 +286,8 @@ export function applyEvent(state, e) {
             break;
         case 'scene.left':
             if (state.scene.fieldAccess) delete state.scene.fieldAccess.positions[d.id];
+            if (state.encounter?.link?.target===d.id) delete state.encounter.link;
+            if (state.encounter?.pp?.linkHit?.target===d.id) delete state.encounter.pp.linkHit;
             syncSpectator(state.encounter,d.id,null,true);
             rememberMember(state,d.id,state.scene.at);
             if (state.scene.present.includes(d.id)) socialParted(state, d.id);
@@ -321,6 +323,8 @@ export function applyEvent(state, e) {
             break;
         case 'scene.concealed':
             state.scene.concealed = d.ids.slice();
+            if (state.encounter?.link && d.ids.includes(state.encounter.link.target)) delete state.encounter.link;
+            if (state.encounter?.pp?.linkHit && d.ids.includes(state.encounter.pp.linkHit.target)) delete state.encounter.pp.linkHit;
             break;
         case 'time.advanced':
             if(d.why==='travel')bookRoadWindows(state,d.minutes,d.travelSeq);
@@ -506,7 +510,9 @@ export function applyEvent(state, e) {
             if (!state.skill_defs?.[d.to]) throw new Error(`evolution into an undefined skill: ${d.to}`);
             delete s.skills[d.from];
             s.skills[d.to] = { prof: d.prof ?? had.prof ?? 1, pp: d.pp ?? 0 };
-            s.skill_history = [...(s.skill_history || []), { id: d.from, name: d.from_name ?? null, prof: had.prof ?? 1, evolved_to: d.to, turn: state.turn, minute: state.clock.minute }];
+            if (d.id==='pc' && state.growth?.activeLink?.key.split('+').some(k=>k.split('@')[0]===d.from))
+                delete state.growth.activeLink;
+            s.skill_history = [...(s.skill_history || []), { id: d.from, ...(d.link ? {link:clone(d.link)} : {}), name: d.from_name ?? null, prof: had.prof ?? 1, evolved_to: d.to, turn: state.turn, minute: state.clock.minute }];
             break;
         }
         // Patch 9B-1: Proficiency Progress of a known Skill (src/skills.js): the PP and Proficiency it stands at after it
@@ -520,7 +526,7 @@ export function applyEvent(state, e) {
         // Patch 9C-1: his learning goals and training (src/v4/growth.js): opened, a session, progress, closed
         // .281 Etappe 7 (ENT-356): bound to an equal source in place of the one it had
         case 'growth.opened': case 'growth.session': case 'growth.progress': case 'growth.closed': case 'growth.bound':
-        case 'growth.evidence': case 'growth.offered': case 'growth.decided': case 'growth.noted':
+        case 'growth.evidence': case 'growth.offered': case 'growth.decided': case 'growth.noted': case 'growth.linked':
             applyGrowthEvent(state, e);
             break;
         case 'entity.status':

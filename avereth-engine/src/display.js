@@ -14,6 +14,7 @@ import { playerLabel, truth } from './knowledge.js';
 import { deriveCharacter } from './derived.js';
 import { formatGold } from './economy.js';
 import { bandIndex, itemLabel } from './util.js';
+import { linkOptions, linkReceipt } from './v4/links.js';
 import { damagePreview, combatTargets, targetLabel, partialCoverAt, distance } from './combat.js';
 import { sceneHandle, tacticalHere, sideOf, sellerHandle } from './v4/scene_handles.js';
 import { livingOf, floorAt, entryGroup, gateCard } from './v4/living.js';
@@ -399,7 +400,12 @@ function optionsLine(state, content) {
     const pct = content.rules?.cover?.partial_damage_reduction_pct;
     const cover = partialCoverAt(near, at) && Number.isFinite(pct)
         ? ` (${near.current.cover === 'partial' ? 'partial cover' : 'sidestep'}: -${pct}%)` : '';
-    return [sys(`${playerLabel(state, 'pc')}'s attacks vs ${near.label || playerLabel(state, near.id)}${cover}: ${opts.map((o) => `${o.name} ${dmg(o)}`).join(' · ')} damage`)];
+    const links=linkOptions(state,content,enc).flatMap(a=>{
+        const option=damagePreview(enc,content,a.target,state,{link:a.link})[0];
+        return option?[sys(a.label+' → '+(enc.combatants[a.target].label || playerLabel(state,a.target))+
+            ' · '+dmg(option)+' damage · “I use linked '+a.link.mode+'.”')]:[];
+    });
+    return [...links,sys(`${playerLabel(state, 'pc')}'s attacks vs ${near.label || playerLabel(state, near.id)}${cover}: ${opts.map((o) => `${o.name} ${dmg(o)}`).join(' · ')} damage`)];
 }
 
 /**
@@ -545,7 +551,7 @@ function recordLines(name, r) {
         // without area_band (a single target, an older record) keeps the line as it was; no anchor is made up
         const struck = new Set((r.strikes || []).filter((s) => !(s.hit && !s.hit.success)).map((s) => s.target)).size;
         const aim = r.area_band ? `Band ${r.area_band}${r.target ? ` (Anchor ${name(r.target)})` : ''} · ${struck} getroffen` : name(r.strikes?.[0]?.target || r.target);
-        const lines = [sys(`${who}${move}: ${r.skill_name}${r.opening ? ' (AMBUSH opening)' : ''}${r.first_strike ? ' (FIRST STRIKE)' : ''} → ${aim}${cost}${ammo}${back}`)];
+        const lines = [sys(`${who}${move}: ${r.skill_name}${r.opening ? ' (AMBUSH opening)' : ''}${r.first_strike ? ' (FIRST STRIKE)' : ''} → ${aim}${cost}${linkReceipt(r)}${ammo}${back}`)];
         const many = (r.strikes || []).length > 1;
         for (const [i, s] of (r.strikes || []).entries()) {
             const pre = many ? `${name(s.target)}${r.strikes.every((x) => x.target === s.target) ? ` #${i + 1}` : ''}: ` : '';

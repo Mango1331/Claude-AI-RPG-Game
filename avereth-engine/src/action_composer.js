@@ -386,6 +386,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             abandonGoal:id=>sendSystem('#abandon '+id),
             // GV-03 (.317): new class options from new evidence, his System command (the rule decides, src/commands.js)
             workshop:arg=>sendSystem('#workshop '+arg),
+            linkSkills:key=>sendSystem('#skills link '+key),
             preferClass:key=>sendSystem('#class prefer '+key),
             renewClass:()=>sendSystem('#class renew'),
             pay:id=>{const d=(state()?.decisions||[]).find(x=>x.id===id);if(!d){tell('This payment is no longer valid.');return;}return sendSystem('#pay '+id);},
@@ -632,6 +633,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const a=options.find(a=>a.key===choice.action);if(!a){refresh();return;}
         const {kind,skill,object,dir}=a;
         let selection={id:uid(),kind,...(skill?{skill}:{}),...(object?{object}:{}),...(dir?{dir}:{})};
+        if(a.link) {
+            selection.link=a.link;
+            selection.target=choice.target=a.target;
+        }
         if(a.together) selection.together=true;
         if(a.protect) selection.target=a.protect;
         if(kind==='surrender') {

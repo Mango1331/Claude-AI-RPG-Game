@@ -1,4 +1,5 @@
 import {visiblePatterns,swarmCue} from './v4/monster_patterns.js';
+import { linkReceipt } from './v4/links.js';
 import { sharedFight } from './combat_roles.js';
 import { shotText } from './v4/ammo.js';
 import { partySummary } from './party.js';
@@ -473,6 +474,7 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
         if (sk?.type_text && ranged && !r.move) parts.push(`${sk.type_text}: from where he stands, no step and no melee blow`);
         const head = `${who}:${before} ${r.skill_name}${r.opening ? ' (AMBUSH Opening Action)' : ''}${r.first_strike ? ' (FIRST STRIKE: opens the fight before the Turn order; no Ambush bonus)' : ''} -> ${name(r.strikes?.[0]?.target || r.target)}`;
         if (r.cost) parts.push(`${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after}`);
+        if (r.link) parts.push(linkReceipt(r));
         if (r.actor === 'pc' && r.siphon) parts.push(`drains ${r.siphon} HP`);
         if (r.actor === 'pc' && r.refund) parts.push(`regains ${r.refund.amount} ${r.refund.resource.toUpperCase()} after the kill`);
         if (r.ammo) parts.push(`${shotText(r.ammo)} fired${r.arrow_effect ? `; ${r.arrow_effect.name} on ${name(r.arrow_effect.target)}: ${r.arrow_effect.text} through the end of Alaric's next turn` : ''}`);

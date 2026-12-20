@@ -14,6 +14,7 @@ import { rulesetOf, skillOf, itemEffectOf } from './content.js';
 import { protectionFamily } from './v4/protection.js';
 import { protectionTargets, reachOnly, attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, joinHelper, addCombatant, alive, sprintAction, moveAction, chaseOdds, refillQuiver } from './combat.js';
 import { knownHandle, knownRole, visibleHere } from './ui/model/visibility.js';
+import { linkOptions } from './v4/links.js';
 import { interceptors, attackTargetHere, tacticalHere, sideOf, sceneStep, sceneSprint, aimedSide, quarryOf } from './v4/scene_handles.js';
 import { tradeObject, heldUnits } from './v4/trade.js';
 import { statusOf } from './knowledge.js';
@@ -140,6 +141,10 @@ export function lowerActionSelection(selection,state,content) {
     // User29 P02 (GPT-FP01): a selection that carries move_target names his step's aim itself, null too (on purpose
     // none: the P01 rule); an older one without the field keeps the step toward the one he attacks
     // .318: ammo, the sort of arrow he chooses for this shot (it stays his choice for the next)
+    if (s.kind==='attack' && s.link) {
+        const act={kind:'attack',skill:s.skill,target:s.target,link:s.link,...(s.ammo?{ammo:s.ammo}:{})};
+        return {route:'v3',intent:{...act,target_how:'hud',phase:[act]}};
+    }
     if(s.kind==='attack')return {route:'v3',intent:{kind:'attack',...way(s),skill:s.skill,target:s.target,target_how:'hud',move:s.approach?'closer':null,move_target:s.approach?(Object.hasOwn(s,'move_target')?s.move_target:s.target):null,...(s.ammo?{ammo:s.ammo}:{})}};
     if(s.kind==='skill')return {route:'v3',intent:{kind:'skill',...way(s),skill:s.skill,target:s.target || null,dir:s.dir || 'away'}};
     // MV-12: a quiet step of the scene (no fight runs or begins) is moveStep's own stealth manner, rolled there
@@ -497,7 +502,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if (state.mode === 'creation' || state.entities.pc?.status === 'dead') return refusal('HUD actions unavailable right now');
         return typed.check(selection, state, content);
     }
-    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],hold:[],sidestep:[],switch_weapon:['object'],refill:['ammo'],flee:['together'],attack:['skill','target','approach','band','aim','move_target','direction','ammo'],skill:['skill','target','dir','direction'],move:['dir','target','direction','stealth'],sprint:['dir','target','direction'],use:['object','target'],'quest.accept':['quest']};
+    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],hold:[],sidestep:[],switch_weapon:['object'],refill:['ammo'],flee:['together'],attack:['skill','target','approach','band','aim','move_target','direction','ammo','link'],skill:['skill','target','dir','direction'],move:['dir','target','direction','stealth'],sprint:['dir','target','direction'],use:['object','target'],'quest.accept':['quest']};
     if (s?.kind === 'trade.accept' || s?.kind === 'trade.ask') {
         if (typeof s.id !== 'string' || !s.id) return refusal('Missing selection ID');
         const {id, ...choice} = s;
@@ -510,6 +515,8 @@ export function validateActionSelection(selection,state,content,{ordered = false
     if(!s || !Object.hasOwn(fields,s.kind) || Object.keys(s).some(k=>!['id','kind',...fields[s.kind]].includes(k)))return refusal('Unknown action fields');
     if(typeof s.id!=='string' || !s.id)return refusal('Missing selection ID');
     if(state.mode==='creation' || state.entities.pc?.status==='dead')return refusal('HUD actions unavailable right now');
+    if (s.link!==undefined && (!s.link || !state.encounter || ordered || s.approach || s.direction || s.band || s.aim))
+        return refusal('A linked attack requires both actions against the linked target.');
     if(s.kind==='negotiation_answer'){
         const offer=state.encounter?.negotiation, stage=offer?.stage;
         if (s.accept && stage==='counter') {
@@ -642,6 +649,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         const at=object && !state.objects[object.id] ? {...state,objects:{...state.objects,[object.id]:object}} : state;
         const ctx={enc,content,state:at,c:true};
         if(mapped.intent.kind==='attack')preview=attackAction(ctx,'pc',s.target,mapped.intent.skill,{...mapped.intent,moveTarget:mapped.intent.move_target,validateOnly:true});
+        if(preview.bonusCost) preview.costs=[{resource:skillOf(content,s.skill,state).cost.resource,amount:preview.cost},preview.bonusCost];
         if(mapped.intent.kind==='skill')preview=skillAction(ctx,'pc',s.skill,{validateOnly:true,dir:s.dir,target:s.target,...way(s)});
         if(mapped.intent.kind==='item')preview=itemAction(ctx,'pc',mapped.intent,{validateOnly:true});
     }
@@ -701,6 +709,13 @@ export function availableActions(state,content,draw=null) {
     if (hasPartner(state.encounter) && state.encounter.current==='pc' && negotiators(state).length)
         actions.push({key:'surrender:group',kind:'surrender',group:true,label:'Ask for mercy for the party'});
     if (state.encounter?.current==='pc' && negotiators(state).length) actions.push({key:'surrender',kind:'surrender',label:'Surrender'});
+    if (!draw) for (const a of linkOptions(state,content)) {
+        const t=targets.find(t=>t.id===a.target);
+        if (!t || attackAction({enc:state.encounter,content,state,c:true},'pc',a.target,a.skill,
+            {validateOnly:true,link:a.link}).illegal) continue;
+        actions.push({...a,key:'link:'+a.link.mode+':'+a.link.window,label:a.label+' → '+t.label});
+        t.linked=true;
+    }
     // A selected draw changes only the proposed attack list. Targets, inventory and the encounter stay live.
     const sheet=(draw && weaponChange(state,content,draw).state?.entities.pc.sheet) || state.entities.pc.sheet;
     for(const id of Object.keys(actionsOf(sheet,content,rulesetOf(state),state))) {
@@ -1064,6 +1079,9 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
     if (input.selection.kind==='go' && input.selection.stealth && commands.filter(c=>['go','journey.continue'].includes(c.type)).length>1)
         return real('Stealth travel allows one leg per turn. Send the next leg separately.','your message adds another leg to a stealth journey',
             {fix:['send the next leg separately']});
+    if (input.selection.link && commands.some(c=>!bound.includes(c) || c.needs!=null))
+        return real('A linked attack needs both actions.','your message adds another action to this link',
+            {fix:['send the extra action next turn']});
     if (input.selection.kind === 'phase' && commands.some(c=>!bound.includes(c) || c.needs!=null)) {
         const extra=commands.find(c=>!bound.includes(c));
         return real('Separate the extra action from the combat sequence','your message adds a third action to your turn',

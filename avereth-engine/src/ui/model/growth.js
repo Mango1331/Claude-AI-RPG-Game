@@ -4,6 +4,7 @@
 // up), and what he can learn now: a manual he holds, a Skill he knows, a core stat, a teacher present who committed to
 // teach him, each with a duration (a turn with its story). Display data only; every action is checked again on sending.
 import { pausePlan } from '../../v4/stays.js';
+import { linkBook } from '../../v4/links.js';
 import { developmentText, developmentOffers } from '../../v4/skill_growth.js';
 import { directions, directionReason, growthEvidence, classOffer, classText, classRenewal } from '../../v4/class_growth.js';
 import { passiveSnapshot, skillCostAmount, passiveText, passiveSlots, passivesOf } from '../../passives.js';
@@ -91,7 +92,7 @@ export function growthModel(s, content) {
         .map((id) => ({ id, label: knownHandle(s, content, id) }));
     // .282 K10 (GPT-281-E7-06): two goals of one kind are told apart by technique, Rank, discipline, source and progress
     const goals = openGoals(s).map((g) => ({ id: g.id, label: goalLabel(g) }));
-    return { calm, free: sh.free_points || 0, stats, offers, tendencies, practice, learning: { manuals, skills, stats, teachers, goals }, durations: learnDurations(s, content) };
+    return { calm, links:linkBook(s,content), free: sh.free_points || 0, stats, offers, tendencies, practice, learning: { manuals, skills, stats, teachers, goals }, durations: learnDurations(s, content) };
 }
 
 export function growthOffers(s,content) {

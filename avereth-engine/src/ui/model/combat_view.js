@@ -162,6 +162,7 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
         };
         walk(r.move || r,'before');
         add(r.kind,{...actor,target:seen(r.target)?r.target??null:null,skill:r.skill??null,skillName:r.skill_name??null,band:r.area_band??r.band??null,
+            ...(r.link ? {link:r.link,bonusCost:r.bonusCost} : {}),
             cost:r.cost??null,ammo:r.ammo??null,restore:r.restore??null,item:r.item??null,used_up:r.used_up??null,
             ...(r.actor==='pc' && (r.siphon_change || r.refund) ? {recovery:[r.siphon_change,r.refund].filter(Boolean)} : {}),
             escaped:!!r.escaped,opening:!!r.opening,
@@ -198,7 +199,7 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
             if(resource!=='hp' && id!=='pc' && !companion){delete pools[resource];continue;}
             for(const e of timeline) {
                 const change=e.kind==='hit' && e.target===id && resource==='hp'?e:
-                    e.actor===id && (e.cost?.resource===resource?e.cost:e.restore?.resource===resource?e.restore:e.recovery?.find(x=>x.resource===resource));
+                    e.actor===id && (e.cost?.resource===resource?e.cost:e.bonusCost?.resource===resource?e.bonusCost:e.restore?.resource===resource?e.restore:e.recovery?.find(x=>x.resource===resource));
                 if(Number.isFinite(change?.before)){pools[resource].value=change.before;break;}
             }
         }

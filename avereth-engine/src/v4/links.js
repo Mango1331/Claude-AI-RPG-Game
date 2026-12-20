@@ -95,6 +95,8 @@ const present = (state,enc,target)=>canFight(enc,'pc',target) && visibleToPc(sta
     !['dead','expired'].includes(state.entities?.[target]?.status) && enc.combatants[target].current.hp>0 &&
     !enc.combatants[target].current.peace && !enc.combatants.pc.current.peace;
 
+const sourceCredited=(entry,source)=>entry?.proofs.some(p=>dangerKey(p.sourceRef)===dangerKey(source));
+
 // Call once per own turn, including an opening, after the entire legal phase.
 // A secondary action within the phase never hides a qualifying primary blow.
 export function noteLinkTurn({state,content,enc},records) {
@@ -120,8 +122,12 @@ export function noteLinkTurn({state,content,enc},records) {
             previous.action.role!==role && previous.action.skill!==k.id) {
             const refs=[previous.definition,now.definition].sort(byId), pairKey=keyOf(refs);
             const notes=(pp.linkNotes ||= {});
-            notes[pairKey] ||= {pairKey,definitionRefs:refs,fight:enc.id,sourceRef:source,targetRef:hit.target,
-                actions:[previous.action,action],direction:previous.action.role+'→'+role};
+            // Keep one candidate per pair. A returning pack, including a candidate
+            // from an older save, cannot take the slot of a new source.
+            const kept=notes[pairKey], entry=state.growth?.links?.[pairKey];
+            if (!kept || sourceCredited(entry,kept.sourceRef) && !sourceCredited(entry,source))
+                notes[pairKey]={pairKey,definitionRefs:refs,fight:enc.id,sourceRef:source,targetRef:hit.target,
+                    actions:[previous.action,action],direction:previous.action.role+'→'+role};
         }
         pp.linkHit=now;
     }
@@ -145,8 +151,8 @@ export function linkNotes(state,content,enc,combination) {
     return Object.values(enc.pp?.linkNotes || {}).flatMap(note=>{
         const ids=note.definitionRefs.map(r=>r.id), pair=ids.join('+');
         const prior=state.growth?.links?.[note.pairKey];
-        if (prior?.earned || earned.has(note.pairKey) || prior?.proofs.some(p=>p.fight===enc.id ||
-            dangerKey(p.sourceRef)===dangerKey(note.sourceRef)) || combination(state,content,pair) ||
+        if (prior?.earned || earned.has(note.pairKey) || prior?.proofs.some(p=>p.fight===enc.id) ||
+            sourceCredited(prior,note.sourceRef) || combination(state,content,pair) ||
             Object.values(state.growth?.evidence || {}).some(e=>e.kind==='combination' && e.pair===pair && e.fights.includes(enc.id)) ||
             !ids.every(id=>state.entities.pc.sheet.skills[id] && enc.pp.used?.[id] &&
                 skillFightQualifies(state,content,enc,id)) ||

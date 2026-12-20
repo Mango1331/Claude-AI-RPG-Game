@@ -13,7 +13,7 @@ import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { ensureCampaign, foldChat, rec } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
 import { validateState } from '../../src/validate.js';
-import { damagePreview, runCombat, orderedPhase } from '../../src/combat.js';
+import { damagePreview, runCombat, orderedPhase, endEncounterEvents } from '../../src/combat.js';
 import { skillOf } from '../../src/content.js';
 import { linkBook, linkOptions, linkRole, linkText, selectLink, linkNotes } from '../../src/v4/links.js';
 import { acceptSkill, skillEvidence, skillDrafts, offerSkills } from '../../src/v4/skill_growth.js';
@@ -55,6 +55,33 @@ test('K5.3 independent danger and fight, real growth, book, choice and replay',(
     book(initial,{events:reload([...log,...a.events,...off.events])});
     assert.deepEqual(reload(initial),reload(off.state));
     assert.deepEqual(validateState(off.state,c),[]);
+});
+
+test('FP-06 · a repeated pack cannot hide a new danger in the same fight, in either order',()=>{
+    const {s,ids}=recruit(c), wolf=['wolf',13,'MEDIUM'];
+    const battle=(seed,name,order,pack)=>{
+        const x=fight(c,s,seed,order.map(()=>wolf),name);
+        for (const i of pack) Object.assign(x.state.entities[name+i],{group:'pack',dangerBirth:'first0'});
+        for (const i of order) for (const skill of ids) {
+            const r=runCombat(x,{phase:[attack(skill,name+i)]});
+            assert.ok(!r.illegal,r.illegal);
+            assert.ok(r.records[0].strikes[0].final>0);
+        }
+        assert.equal(x.enc.defeated.length,order.length);
+        return endEncounterEvents(x.state,c,x.enc).events.find(e=>e.t==='growth.noted');
+    };
+    const first=battle(701,'first',[0],[0]);
+    assert.equal(first.d.links[0].sourceRef.sourceId,'first0');
+    applyEvent(s,first);
+    for (const order of [[0,1],[1,0]]) {
+        const second=battle(100,'t',order,[0]);
+        assert.deepEqual(second.d.links?.map(n=>n.targetRef),['t1']);
+        const saved=reload(s);
+        applyEvent(saved,reload(second));
+        assert.deepEqual(saved.growth.links[first.d.links[0].pairKey].proofs.map(p=>p.targetRef),['first0','t1']);
+    }
+    assert.ok(!battle(100,'t',[0,1],[0,1]).d.links);
+    assert.equal(battle(100,'t',[0,1],[]).d.links.length,1);
 });
 
 test('K5.3 no pair across targets, empty HP damage, major interruption or combination',()=>{

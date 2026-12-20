@@ -30,3 +30,9 @@ Vorab festgelegt für die Bestätigung mit Seeds 8100–8131. Hauptvergleich `te
 ## Journal 5 · der nächste Raum
 
 [Der echte Anlauf von Split Tusk](rush/README.md) und [242 vollständige Spielbögen ab Erstellung](verlauf/README.md). Im Rush-Versuch besiegt eine bereits vorher festgelegte Routine den Elitekeiler in 288/288 Duellen mit Warnung. In der Kampagne machte dieselbe gesparte Lanze auf einem Weg den nächsten Raum billiger und auf einem anderen Weg den Unterschied zwischen Tod und Auszahlung. Der Vorsprung der einfachen Sparregel bestätigte sich auf neuen Brettern nicht. Beim Weiterentwickeln zählen Folgekosten und mindestens ein gezielter Gegenfall.
+
+## Journal 6 · Bestätigung und Spielprobe
+
+[Sechs Situationen selbst entscheiden](Spielprobe.html) mit 21 vorausberechneten Wegen, [Generator](book.mjs) und den [gepaarten Ergebnissen](results/pairs.csv). Bei 23.040 Begegnungen je Antwortstrategie holt das Lesen des Angriffs gegenüber der festen Routine 881 Siege und verliert 118. Der Unterschied fällt viel kleiner aus als gegen absichtlich unpassende Antworten. Bei 588 der 11.520 Starts kehrt die Haltung des Tiers den siegreichen Weg in beide Richtungen um. Gegen die freie Ausweichmöglichkeit läuft die Gegenprobe mit einem Streiftreffer. Zugleich läuft nach Vervollständigung der synthetischen Anwesenheitsliste eine Wiederholung der Matrix. Deren Kalibrierung ist bereits bytegleich.
+
+Der Kontrolllauf mit der normalen Engine bestand 226/226 gezielte sowie 1.311/1.311 Release-Tests (überlappend). Die Spielprobe wurde mit eingebettetem Seiteninhalt in Chromium bei 375 und 1240 Pixeln Breite über alle 21 Möglichkeiten bedient. Die Cloud-Richtlinie sperrt direkte file-URLs.

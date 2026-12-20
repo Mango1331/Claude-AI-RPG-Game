@@ -61,10 +61,12 @@ export function fixture(content, cell) {
         const id='foe'+i, a=content.anchors.get(anchor);
         state.entities[id] = {id,kind:'creature',name:a.name,anchor,profile:scaleCreature(a,n,type,content),
             status:'alive',location:state.scene.location};
+        state.scene.present.push(id);
         state.scene.positions[id]={band:at,cover:'none'};
         state.scene.awareness[id]='aware';
         return {id,side:'hostile'};
     });
+    assert.deepEqual(validateState(state,content),[]);
     // Shared input state is read-only throughout the matrix. Each fight has its own encounter and cursor.
     return seed => {
         const dice=new Dice(seed);

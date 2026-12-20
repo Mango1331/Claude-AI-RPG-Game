@@ -1,0 +1,144 @@
+{
+  "inputs": [
+    {
+      "node": "v24.22.1",
+      "source": "f82e628502a76f41e0f4e7b6d33bec0dcabc52ecd13d0a9585a27bea1a06918d",
+      "plans": {
+        "gd5": [
+          "press",
+          "basic",
+          "paid",
+          "guard",
+          "kite",
+          "routine"
+        ],
+        "tell": [
+          "press",
+          "basic",
+          "guard",
+          "kite",
+          "routine",
+          "watch",
+          "stay",
+          "leave",
+          "read",
+          "focus",
+          "wrong",
+          "jab",
+          "answer"
+        ],
+        "bind": [
+          "basic",
+          "read",
+          "jab",
+          "answer"
+        ]
+      },
+      "start": 7200,
+      "count": 4,
+      "cells": 360,
+      "fights": 57600
+    },
+    {
+      "node": "v24.22.1",
+      "source": "f82e628502a76f41e0f4e7b6d33bec0dcabc52ecd13d0a9585a27bea1a06918d",
+      "plans": {
+        "gd5": [
+          "press",
+          "basic",
+          "paid",
+          "guard",
+          "kite",
+          "routine"
+        ],
+        "tell": [
+          "press",
+          "basic",
+          "guard",
+          "kite",
+          "routine",
+          "watch",
+          "stay",
+          "leave",
+          "read",
+          "focus",
+          "wrong",
+          "jab",
+          "answer"
+        ],
+        "bind": [
+          "basic",
+          "read",
+          "jab",
+          "answer"
+        ]
+      },
+      "start": 8100,
+      "count": 32,
+      "cells": 360,
+      "fights": 460800
+    }
+  ],
+  "firstTenDoubleReversals": [
+    {
+      "scene": "tusk",
+      "build": "blade",
+      "quality": "starter",
+      "seed": 8102
+    },
+    {
+      "scene": "tusk",
+      "build": "blade",
+      "quality": "starter",
+      "seed": 8103
+    },
+    {
+      "scene": "tusk",
+      "build": "blade",
+      "quality": "starter",
+      "seed": 8112
+    },
+    {
+      "scene": "tusk",
+      "build": "blade",
+      "quality": "starter",
+      "seed": 8115
+    },
+    {
+      "scene": "tusk",
+      "build": "blade",
+      "quality": "starter",
+      "seed": 8116
+    },
+    {
+      "scene": "tusk",
+      "build": "blade",
+      "quality": "starter",
+      "seed": 8117
+    },
+    {
+      "scene": "tusk",
+      "build": "blade",
+      "quality": "starter",
+      "seed": 8119
+    },
+    {
+      "scene": "tusk",
+      "build": "blade",
+      "quality": "starter",
+      "seed": 8120
+    },
+    {
+      "scene": "tusk",
+      "build": "blade",
+      "quality": "starter",
+      "seed": 8124
+    },
+    {
+      "scene": "tusk",
+      "build": "blade",
+      "quality": "starter",
+      "seed": 8125
+    }
+  ]
+}

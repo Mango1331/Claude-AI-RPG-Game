@@ -1,4 +1,5 @@
 import {visiblePatterns,swarmCue} from '../../v4/monster_patterns.js';
+import {fieldView} from '../../v4/battlefield.js';
 // Read-only hand-offs for the combat HUD and its successor. A result is derived from one
 // committed message, never from a preview, the rolling log or a replay of the dice.
 import {availableActions,actionLabel,actionBands,validateActionSelection} from '../../action_input.js';
@@ -171,6 +172,7 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
             // MV-10: a flight and a chase are told as what they are, not as an ordinary step
             ...(r.fleeing?{fleeing:true}:{}),...(r.chase?{chase:true,caught:!!r.caught}:{})});
         for(const hit of r.strikes||[]) if(seen(hit.target)) add('hit',{...actor,...(hit.index!=null?{index:hit.index}:{}),target:hit.target,before:hit.hp_before,after:hit.hp_after,
+            ...(hit.fieldImpact?{fieldImpact:{before:hit.fieldImpact.before,after:hit.fieldImpact.after,spent:hit.fieldImpact.spent,bypass:hit.fieldImpact.bypass}}:{}),
             damage:hit.final??null,absorbed:hit.absorbed??0,critical:hit.crit?.ambush===true || !!(hit.crit && hit.crit_roll),
             ...(hit.crit && hit.crit_roll && !hit.crit.ambush ? {regularCritical:true} : {}),defeated:!!hit.defeated,dead:!!hit.defeated && deaths.has(hit.target)});
         walk(r.displacement,'chase');
@@ -209,6 +211,10 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
             x:path?.from ?? prior?.line?.x[id] ?? snapshot.line?.x[id] ?? null,
             band:cur.band??null,initiative:c.fixed.init});
     }
-    return clone({previousRevision,revision,encounter,cast,phase:end?'ended':state.encounter?.negotiation?'negotiation':state.encounter?'active':'scene',
+    // A terminal receipt already contains the depleted snapshot. Play from the
+    // first visible contact in this receipt, never from an old rolling log.
+    const impact=timeline.find(e=>e.fieldImpact?.before!=null)?.fieldImpact;
+    const field=fieldView(snapshot || prior,impact?.before);
+    return clone({previousRevision,revision,encounter,cast,...(field?{field}:{}),phase:end?'ended':state.encounter?.negotiation?'negotiation':state.encounter?'active':'scene',
         initiative:(outcome.board?.order||[]).filter(x=>seen(x.id)).map(({id,init})=>({id,init})),timeline});
 }

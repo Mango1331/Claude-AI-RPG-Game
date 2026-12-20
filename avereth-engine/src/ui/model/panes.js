@@ -1,3 +1,5 @@
+import {cargoNote} from '../../v4/battlefield.js';
+import {cargoReceiver} from '../../v4/field_cargo.js';
 import {armorLine,itemOf} from '../../derived.js';
 import {gearFeature} from '../../gear.js';
 // E3 (UI masterplan §6.4): the display panes "Aufträge", "Anwesende", "Inventar" and "Charakter" as pure functions of
@@ -135,7 +137,7 @@ export function presentModel(s, content) {
     // E7 (F2): a free object on the ground is taken at once (#take, the handler's own checks); a ware on sale is bought
     const calm = !s.encounter && !s.pending_combat?.length;
     const ground = Object.values(s.objects || {}).filter((o) => visibleGround(s, o))
-        .map((o) => { const sale = !!wareOnSale(s, o), why = sale ? null : takeBlocked(s, o); return { id: o.id, name: o.name, qty: o.qty ?? 1, unit: o.unit || null, sale, take: calm && !sale && !why, why: calm && !sale ? why : null }; });
+        .map((o) => { const sale = !!wareOnSale(s, o), why = sale ? null : takeBlocked(s, o); return { id: o.id, name: o.name+(o.fieldCargo?' · '+cargoNote(s,o.source.anchor):''), qty: o.qty ?? 1, unit: o.unit || null, sale, take: calm && !sale && !why, why: calm && !sale ? why : null }; });
     const features = featuresAt(s, s.scene?.at).filter((f) => !f.hidden).map((f) => ({ id: f.id, name: f.name, kind: f.kind, status: f.status }));
     return { people, ground, features };
 }
@@ -163,6 +165,11 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
         const units = heldUnits(s, o.id);
         const use = useOf(content, o);
         const quest = !!o.for_quests?.length;
+        if (o.fieldCargo) {
+            const receiver=cargoReceiver(s,o);
+            return {id:o.id,name:o.name,units,use,quest,usable:false,equippable:false,useAs:null,drop:false,
+                give:people.some(p=>p.id===receiver),receiver,hint:cargoNote(s,o.source.anchor),compare:null};
+        }
         // own gear by its profile; the sheet's template gear (the starter staff he took off) by its item's slot, as the
         // equip handler wears it
         const tpl = o.template ? content.items.get(o.template) : null;

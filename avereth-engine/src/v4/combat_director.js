@@ -1,5 +1,6 @@
 import {visibleToPc} from '../party_line.js';
 import {visiblePatterns} from './monster_patterns.js';
+import {fieldContactText} from './battlefield.js';
 // Kampfregie (.303, Fachplan 12 of the research "Hybride Kampfarchitektur").
 //
 // The engine resolves every fight round alone (combat.js runCombat) and the stage plays it from the booked records alone.
@@ -384,7 +385,7 @@ function stepText(r, labels) {
     const cost = r.actor === 'pc' && r.cost ? ` (${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after})` : '';
     if (r.kind === 'attack') {
         const mv = r.move ? ` closes in${r.band ? ` to ${r.band}` : ''},` : '';
-        const hits = (r.strikes || []).map((s) => (s.hit && !s.hit.success ? `${L(labels, s.target)} miss` : `${L(labels, s.target)} ${lost(s)}${s.absorbed ? ` (+${s.absorbed} absorbed)` : ''}${s.crit?.ambush || s.crit && s.crit_roll ? ' crit' : ''}${s.defeated ? ' †' : ''}`));
+        const hits = (r.strikes || []).map((s) => (s.hit && !s.hit.success ? `${L(labels, s.target)} miss` : `${L(labels, s.target)} ${lost(s)}${s.absorbed ? ` (+${s.absorbed} absorbed)` : ''}${s.crit?.ambush || s.crit && s.crit_roll ? ' crit' : ''}${s.defeated ? ' †' : ''}${s.fieldImpact?' ('+fieldContactText(s.fieldImpact)+')':''}`));
         const gain = r.actor === 'pc' ? [r.siphon && ` +${r.siphon} HP`, r.refund && ` +${r.refund.amount} ${r.refund.resource.toUpperCase()}`].filter(Boolean).join('') : '';
         return `${who}${mv} ${r.skill_name}${r.opening ? ' (ambush)' : ''} -> ${hits.join(', ')}${cost}${gain}${linkReceipt(r)}`;
     }
@@ -663,7 +664,7 @@ export function commentRequest(before, after, outcome, content, { previous = nul
             const hits = (r.strikes || []).map((s) => {
                 const max = hp.get(s.target)?.max ?? enc[s.target]?.fixed?.max_hp;
                 const res = s.hit && !s.hit.success ? 'missed' : `${FORCE(lost(s), max)}${s.absorbed ? ', partly caught by a ward' : ''}${s.crit ? ', a critical strike' : ''}${s.defeated ? ', and it killed' : ''}`;
-                return `${name(s.target)}: ${res}`;
+                return `${name(s.target)}: ${res}${s.fieldImpact ? ", "+fieldContactText(s.fieldImpact) : ""}`;
             });
             return `${who}${r.move ? ' closed in and' : ''} used ${r.skill_name || 'an attack'}${skillLook(r)}${linkReceipt(r)}${r.opening ? ' from ambush' : ''} — ${hits.join('; ') || 'no target'}`;
         }

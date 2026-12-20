@@ -118,3 +118,34 @@ export function fieldProblems(s) {
     }
     return errors;
 }
+
+// Views deliberately omit site, guard and object references. A visible wagon never
+// discloses a private actor, an unseen trail or the outcome of an alternative path.
+export function fieldView(enc, stock=enc?.field?.stock) {
+    const f=enc?.field;
+    if (!f) return null;
+    const edge=fieldEdge(enc), active=stock!==0;
+    const label=f.kind==='stone' ? 'Stone' : 'Wagon · '+stock+' of '+f.capacity;
+    const hint=!active ? 'Empty · no cover' : 'Partial cover both ways'+
+        (f.kind==='stone' ? '' : ' · one dose per intercepted hit, including yours')+'. Crossing on foot costs no cargo.';
+    return {edge,kind:f.kind,active,label,hint,...(f.kind==='wagon'?{stock,capacity:f.capacity}:{})};
+}
+
+export function cargoNote(s,ref=wagonRef) {
+    const cargo=cargoStatus(s,ref);
+    if (!cargo) return '';
+    const n=cargo.stock+' of '+cargo.capacity+' doses';
+    switch(cargo.phase) {
+    case 'empty': return 'Empty wagon · no medicine left';
+    case 'site': return 'Wagon · '+n+' on site · '+(cargo.secured?'recover the sealed case when safe':'still guarded');
+    case 'carried': return 'Carrying '+n+' · give the whole case to the clerk at the Alderwatch Guild hall';
+    case 'received': return 'Alderwatch Guild clerk received '+n;
+    }
+}
+
+export function fieldContactText(hit) {
+    if (!hit) return '';
+    const what=hit.before==null?'Stone':'Wagon';
+    if (hit.bypass) return what+' bypassed';
+    return hit.spent ? what+' · '+hit.before+' → '+hit.after+(hit.after===1?' dose':' doses') : what+' · partial cover';
+}

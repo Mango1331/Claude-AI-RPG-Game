@@ -1,3 +1,4 @@
+import {receiptMarker} from './battlefield.js';
 import {stature} from './cast-types.js';
 import {idleEnsembleLimit} from './continuity.js';
 import {glint} from './combat-aegis.js';
@@ -75,6 +76,7 @@ export function createScene(host,api,result,score,variant) {
     const slots=stageSlots(result.cast,score);
     const units=new Map();
     const reduced=api.motion!=='full';
+    const marker=receiptMarker(stage,result.field,reduced);
     for(const f of result.cast) {
         const a=actor(stage,f,api,variant);
         a.place=slots.initial.get(f.id);
@@ -246,6 +248,10 @@ export function createScene(host,api,result,score,variant) {
         const near=spread && spread>=closest && closest<.395 && slots.span>1 ?
             blend(.395,closest*slots.span,clamp((spread/closest-1)/(slots.span-1))) : spread;
         const shift=a=>(.5+(a.x+camera-.5)*(spread?near/spread:1))*width;
+        if (marker) {
+            const x=.5+(slots.atEdge(result.field.edge)-.5)*zoom;
+            marker(b,t,Math.min(width-38,Math.max(38,shift({x}))));
+        }
         const pair=!reduced && closeup(b,t,from,targets,shift);
         stage.style.setProperty('--ac-pan',camera*width+'px');
         for(const a of shown) {

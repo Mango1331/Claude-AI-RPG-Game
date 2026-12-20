@@ -320,8 +320,10 @@ function combatLineHtml(line) {
     const name = (f) => `<span class="avereth-line-name avereth-line-${side(f)}" data-line-id="${attr(f.id)}" title="${attr(tip(f))}">${esc(f.label)}</span>`;
     const points = line.cells.map((c) => {
         const here = line.figures.filter((f) => f.x === c.x);
+        const field=line.field?.edge===c.x+0.5 ? line.field : null;
+        const marker=field ? `<strong title="${attr(field.hint)}">${field.active?'↔ ':''}${esc(field.label)}</strong>` : '';
         const was = line.figures.filter((f) => f.before === c.x);
-        return `<div class="avereth-line-point${here.length > 1 ? ' avereth-line-stack' : ''}" data-line-reach="${bandRank(c.band)}" title="${attr(`${c.band} from Alaric`)}"><span class="avereth-line-band">${esc(c.band)}</span><span class="avereth-line-dots">${here.map(dot).join('')}${was.map(ghost).join('')}</span>${here.length ? `<span class="avereth-line-names">${here.map(name).join('')}</span>` : ''}</div>`;
+        return `<div class="avereth-line-point${here.length > 1 ? ' avereth-line-stack' : ''}" data-line-reach="${bandRank(c.band)}" title="${attr(`${c.band} from Alaric`)}"><span class="avereth-line-band">${esc(c.band)}</span><span class="avereth-line-dots">${here.map(dot).join('')}${was.map(ghost).join('')}</span>${here.length ? `<span class="avereth-line-names">${here.map(name).join('')}</span>` : ''}</div>${marker}`;
     }).join('');
     const moves = line.moved.map((m) => `${esc(m.label)} ${esc(m.from)} → ${esc(m.to)}${m.moveOnly ? ' <span class="avereth-line-moveonly-note">(moved, no attack)</span>' : ''}`).join(' · ');
     return `<div class="avereth-line" data-line-bands="${attr(JSON.stringify(line.bands))}" data-line-range=""><div class="avereth-line-title"><strong>Line</strong> · same point = ENGAGED</div><div class="avereth-line-track">${points}</div>${moves ? `<div class="avereth-line-moves">Since your last action: ${moves}</div>` : ''}</div>`;

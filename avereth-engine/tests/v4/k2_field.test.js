@@ -11,6 +11,12 @@ import {cargoReceiver, placeWagon} from '../../src/v4/field_cargo.js';
 import {previewOnCopy} from '../../src/v4/commands.js';
 import {staffGuildDesk} from '../../src/v4/shop_staff.js';
 
+import {combatLine} from '../../src/ui/model/combat_line.js';
+import {resultView} from '../../src/ui/model/combat_view.js';
+import {inventoryModel, presentModel} from '../../src/ui/model/panes.js';
+import {markerHtml} from '../../src/ui/stage/battlefield.js';
+import {stageSlots} from '../../src/ui/stage/combat-timeline.js';
+
 const c=await loadProductContent();
 const spell='mage.flame_lance';
 function fight(atlas='vale-09b') {
@@ -124,6 +130,9 @@ test('Recovery needs a secured site. Only the present clerk can take one sealed 
     assert.equal(command('take').status,'refused');
     emit({t:'encounter.ended',d:{}});
     assert.ok(cargoStatus(s).secured);
+    const nearby=presentModel(s,c).ground.find(o=>o.id===object);
+    assert.ok(nearby.take);
+    assert.match(nearby.name,/2 of 3/);
     assert.equal(command('take').status,'resolved');
     assert.equal(cargoStatus(s).phase,'carried');
     assert.equal(s.entities.pc.sheet.inventory[object],1);
@@ -133,6 +142,10 @@ test('Recovery needs a secured site. Only the present clerk can take one sealed 
     staffGuildDesk(s,emit,true);
     const to=cargoReceiver(s,s.objects[object]);
     assert.ok(to);
+    const carried=inventoryModel(s,c).groups.flatMap(g=>g.items).find(o=>o.id===object);
+    assert.equal(carried.drop,false);
+    assert.equal(carried.receiver,to);
+    assert.match(carried.hint,/2 of 3/);
     s.scene.concealed=[to];
     assert.equal(command('give',{to}).status,'refused');
     s.scene.concealed=[];
@@ -152,4 +165,27 @@ test('Recovery needs a secured site. Only the present clerk can take one sealed 
     assert.equal(command('take').status,'refused');
     assert.equal(s.entities.pc.sheet.inventory[object],undefined);
     assert.throws(()=>emit({t:'object.moved',d:{id:object,to:{entity:'pc'}}}));
+});
+
+test('Combat line, projected marker and committed animation keep separate stock',()=>{
+    const ctx=wagon(), {state:s,enc}=ctx;
+    const record=attackAction(ctx,'pc','foe0',spell);
+    const events=[{t:'encounter.started',d:{encounter:enc}},
+        {t:'outcome.recorded',d:{outcome:{kind:'combat',records:[record]}}}];
+    applyEvent(s,events[0]);
+    const line=combatLine(s,id=>id);
+    assert.equal(line.field.edge,0.5);
+    assert.equal(line.field.stock,2);
+    const marker=markerHtml(line.field,{status:'legal',strikes:record.strikes},false);
+    assert.match(marker,/2 of 3/);
+    assert.match(marker,/Crossing/);
+    assert.doesNotMatch(marker,/anchor\.|foe0/);
+    const result=resultView(s,1,{events});
+    assert.equal(result.field.stock,3);
+    const slots=stageSlots(result.cast,[]);
+    const mid=slots.atEdge(0.5);
+    assert.ok(slots.at(slots.initial.get('pc'))<mid && mid<slots.at(slots.initial.get('foe0')));
+    assert.equal(result.timeline.find(e=>e.kind==='hit').fieldImpact.after,2);
+    assert.equal(resultView(s,1,{events:[]}),null);
+    assert.equal(cargoStatus(s).stock,2);
 });

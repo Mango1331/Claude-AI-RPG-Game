@@ -1,3 +1,4 @@
+import {fieldView} from '../../v4/battlefield.js';
 // .279 (K4.1, User22 R5/U4): the combat line of the HUD, as data. Positions are the fight's own enc.line.x; every band
 // (each point of the line to Alaric, each figure to Alaric and to every other figure) is the product's lineBand. The
 // view draws these values and computes no distance of its own. Movement is what the fight log booked since Alaric's
@@ -81,7 +82,9 @@ export function combatLine(state, label) {
     const center=Number.isFinite(line.lo) && line.x.pc>=-3 && line.x.pc<=3 ? 0 : line.x.pc;
     const points=new Set(Array.from({length:7},(_,i)=>center+i-3));
     for(const f of figures) for(const n of [f.x,f.before]) if(Number.isFinite(n)) points.add(n);
+    const field=fieldView(enc);
+    if (field) { points.add(Math.floor(field.edge)); points.add(Math.ceil(field.edge)); }
     for(const x of [...points].sort((a,b)=>a-b)) cells.push({x,band:lineBand({x:{pc:line.x.pc,at:x}},'pc','at')});
-    return { lo: cells[0].x, hi: cells.at(-1).x, pcX: line.x.pc, cells, figures, bands, moved };
+    return { lo: cells[0].x, hi: cells.at(-1).x, pcX: line.x.pc, cells, figures, bands, moved, ...(field ? {field} : {}) };
 }
 

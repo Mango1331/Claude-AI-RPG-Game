@@ -1,3 +1,4 @@
+import {markerHtml} from './battlefield.js';
 import {perception} from './awareness.js';
 import {activeWard,glint} from './combat-aegis.js';
 // The tactical stage is a second input surface for the installed composer. No send
@@ -242,24 +243,30 @@ function field(v,panel,api,cs,a,p,cast) {
         grid.get(col).push(f);
     }
     const lanes=[...grid].sort(([x],[y])=>typeof x==='number'?typeof y==='number'?x-y:-1:typeof y==='number'?1:bandRank(x)-bandRank(y));
-    let last=null,tracks=0;
+    const marker=markerHtml(v.line?.field,p,list);
+    let last=null,tracks=0,placed=false;
     const slots=list?[]:lanes.map(([x,people])=>{
         const f=people[0],exact=f.x!=null;
         const gap=exact && last!=null && x-last>1?`<span class="ac-gap" title="${x-last} Steps between positions">↔${x-last}</span>`:'';
         const empty=exact && last!=null?Math.min(3,Math.max(0,x-last-1)):0;
+        const insert=marker && !placed && exact && x>v.line.field.edge;
         if(exact)last=x;
-        tracks+=empty;
+        // A marker can occupy an existing visual spacer. It never counts as a step.
+        const cell=tracks+1+(insert && empty && v.line.field.edge>x-1 ? empty-1 : 0);
+        if(insert)placed=true;
+        tracks+=insert?Math.max(1,empty):empty;
         const start=tracks+1;
         tracks+=people.length;
         const position=exact?'x '+signed(x):f.id==='pc'?f.label:'';
         const text=exact?f.band+(f.steps?' ('+signed(f.dx)+')':''):f.id==='pc'?'':f.band || 'Unknown';
         const inReach=reach && !(p?.paths||[]).some(m=>m.when==='before') && v.origin==='pc' && f.band && bandRank(f.band)<=bandRank(reach);
         const destination=exact && p?.paths?.some(m=>m.to===x);
-        return `<div class="ac-lane" style="--ac-start:${start};--ac-span:${people.length}"${inReach?' data-reach':''}${destination?' data-destination':''}${people.length>1?' data-stack':''}>
+        return (insert?`<div class="ac-gap-slot" style="grid-column:${cell}">${marker}</div>`:'')+`<div class="ac-lane" style="--ac-start:${start};--ac-span:${people.length}"${inReach?' data-reach':''}${destination?' data-destination':''}${people.length>1?' data-stack':''}>
             <div class="ac-distance">${gap}${destination?'◆ ':''}<b>${esc(position)}</b> ${esc(text)}</div>
             <div class="ac-stack">${people.map(figure).join('')}</div></div>`;
     });
-    const main=list?`<div class="ac-roster">${lanes.flatMap(([,people])=>people.map(figure)).join('')}</div>`:
+    if(!list && marker && !placed)slots.push(`<div class="ac-gap-slot" style="grid-column:${++tracks}">${marker}</div>`);
+    const main=list?`<div class="ac-roster">${marker}${lanes.flatMap(([,people])=>people.map(figure)).join('')}</div>`:
         `<div class="ac-field" style="--columns:${Math.max(lanes.length,1)};--ac-cells:${tracks};--ac-width:${Math.min(100,30+17*tracks+7*lanes.length)}%">${slots.join('')}</div>`;
     const past=inactive.map(f=>esc(f.label)+' · '+states[f.status]).join('　');
     return `<div class="ac-board" tabindex="0" aria-label="${list?'Figure list':'Combat positions'}">${main}${past?`<div class="ac-past">${past}</div>`:''}</div>`;

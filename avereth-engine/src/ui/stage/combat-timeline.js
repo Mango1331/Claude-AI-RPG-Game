@@ -1,3 +1,4 @@
+import {fieldContactText} from '../../v4/battlefield.js';
 import {survivingWard} from './combat-aegis.js';
 // A score is a view of already committed records. Keep its timebase independent
 // of recording, the ST reply, the active draft and the browser's frame rate.
@@ -29,7 +30,7 @@ function describe(e,name,item) {
         const amount=Number.isFinite(e.damage)?' · '+e.damage+' Damage':'';
         const critical=e.regularCritical?' · Critical':e.critical?' · Ambush · Critical':'';
         const barrier=e.absorbed?' · '+e.absorbed+' absorbed':'';
-        return name(e.target)+amount+critical+barrier+hp+(e.dead?' · dead':e.defeated?' · defeated':'');
+        return name(e.target)+amount+critical+barrier+hp+(e.fieldImpact?' · '+fieldContactText(e.fieldImpact):'')+(e.dead?' · dead':e.defeated?' · defeated':'');
     }
     const label=e.signal || (e.chase?(e.caught?'Chase · caught':'Chase · it got away'):e.escaped?'escaped':e.fleeing?'flees':e.skillName || (e.item && item(e.item)) || actionNames[e.kind] || 'Action');
     return prefix+[label,e.target && name(e.target),e.band,
@@ -190,5 +191,14 @@ export function stageSlots(cast,score) {
     const limit=cells.length===1 && size>2 ? .23 : .40;
     const step=Math.min(limit,.81/Math.max(1,size-1));
     const at=p=>.5+(base.get(p.x)+p.slot-(size-1)/2)*step;
-    return {initial,trips,at,step,span:Math.max(0,size-1)};
+    // Locate the gap between the last slot of its left bank and the first
+    // slot of its right bank, including compressed distances and late arrivals.
+    function atEdge(edge) {
+        const lo=cells.findLast(x=>x<edge), hi=cells.find(x=>x>edge);
+        if (lo==null) return at({x:hi,slot:-.7});
+        if (hi==null) return at({x:lo,slot:peak.get(lo)-.3});
+        const a=at({x:lo,slot:peak.get(lo)-1}), b=at({x:hi,slot:0});
+        return a+(b-a)*Math.max(.15,Math.min(.85,(edge-lo)/(hi-lo)));
+    }
+    return {initial,trips,at,atEdge,step,span:Math.max(0,size-1)};
 }

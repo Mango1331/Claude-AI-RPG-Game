@@ -1,3 +1,4 @@
+import {cargoNote,cargoStatus} from '../../v4/battlefield.js';
 // UI-3. One projection for all the plates, search and journal. No roads or distances
 // inferred from layout, no mutation and no history reconstructed from narrator prose.
 import { knownRisk, atlasPlaces } from '../../v4/geography.js';
@@ -119,7 +120,7 @@ export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
         if(!left.has(id))left.set(id,[]);
         left.get(id).push({name:obj.name,qty:obj.qty??1});
     }
-    const entries = new Map(), notes=fieldNotes(s);
+    const entries = new Map(), notes=fieldNotes(s), cargo=cargoStatus(s);
     for (const p of known) {
         const node = rooms.get(p.id);
         const [type, art] = node && !node.gate ? ['Room', 'chamber'] : description(p, view, content);
@@ -131,6 +132,7 @@ export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
         const row=atlasPlaces.get(p.atlas);
         if ((here || p.visited || p.known==='visited') && row?.type==='wild' && row.description) hints.push(row.description);
         hints.push(...(notes.get(p.id)||[]));
+        if (cargo && (cargo.at===p.id || (cargo.destination===p.id && ['carried','received'].includes(cargo.phase)))) hints.push(cargoNote(s));
         const trail = trailAt(s,p.id);
         entries.set(p.id, {
             trail: trail && {id:trail.id, text:trail.text, label:trail.label, active:trail.active},

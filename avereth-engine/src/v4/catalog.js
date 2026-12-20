@@ -1,3 +1,4 @@
+import {cargoNote} from './battlefield.js';
 import { partySummary } from '../party.js';
 import { settledShares, openOf } from '../party_rewards.js';
 import { offerAvailability, paidHere, leftText, purchaseQuantityLimit } from './trade.js';
@@ -409,7 +410,7 @@ function objectEntry(state, content, o) {
     const food = o.use === 'food' ? (spoiled(state, o) ? 'food, spoiled' : 'food') : null;
     // Patch 9C-2b: a Skill Stone or a manual, with what it holds or teaches (its fixed profile)
     const source = sourceText(profileOf(content, o)) || null;
-    const notes = [(o.marks || []).length ? `marked: ${o.marks.map((m) => m.text).join('; ')}` : null, food, source, gearText(o.profile)].filter(Boolean).join('; ') || undefined;
+    const notes = [(o.marks || []).length ? `marked: ${o.marks.map((m) => m.text).join('; ')}` : null, food, source, gearText(o.profile), o.fieldCargo && cargoNote(state,o.source.anchor)].filter(Boolean).join('; ') || undefined;
     return { id: o.id, name: o.name, qty: o.stack || (o.qty ?? 1) > 1 || o.use === 'food' ? o.qty : undefined, unit: o.unit || undefined, holder, state: notes };
 }
 

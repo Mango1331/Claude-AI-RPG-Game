@@ -413,3 +413,17 @@
 .avs-combat .ac-trace {width:48px;height:16px;vertical-align:middle;margin-right:5px;color:var(--ac-cyan)}
 .avs-combat .ac-trace polyline {fill:none;stroke:currentColor;stroke-width:1.75;stroke-dasharray:3 2;opacity:.7}
 .avs-combat .ac-trace circle {fill:currentColor}
+/* A gap in the line has no combatant slot, button or health bar. */
+.avs-combat .ac-gap-slot {grid-row:1;align-self:center;justify-self:center}
+.avs-combat :is(.ac-cover-gap,.ac-cover-play) {
+    display:flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.28;
+    color:#ffefc7;text-align:center;text-shadow:0 1px 3px #000;
+}
+.avs-combat .ac-cover-gap small {font-size:12px}
+.avs-combat .ac-cover-gap[data-list] {flex-direction:row;gap:8px;justify-content:center;flex-wrap:wrap}
+.avs-combat .ac-cover-gap[data-crossing] {color:#b4ffed;background:linear-gradient(transparent 46%,#92eddd66 49%,transparent 51%)}
+.avs-combat .ac-cover-gap svg {width:clamp(54px,9cqw,100px);height:auto;max-height:30cqh}
+.avs-combat .ac-cover-gap[data-list] svg {width:43px}
+.avs-combat .ac-cover-play {position:absolute;top:88%;z-index:2;pointer-events:none;transform-origin:50% 100%}
+.avs-combat .ac-cover-play b {white-space:nowrap;background:#131d25d9;border-radius:4px;padding:2px 6px}
+.avs-combat .ac-cover-play svg {width:clamp(43px,12cqw,124px);height:auto;max-height:25cqh}

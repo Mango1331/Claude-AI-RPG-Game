@@ -254,9 +254,20 @@ export function latchEvents(s, events, { haltAt = null, company = null, arriving
             minutes[i] = e.t==='rescue.arrived' ? e.d.arrivedAt : e.t === 'scene.moved' ? arrival ?? clock : clock;
         }
     }
+    // A cut pause or road leg names the halt BEFORE charging elapsed
+    // minutes. Only an independent arrival during those paid minutes may
+    // count. PC steps after the halt, including REACH, stay blocked.
+    let cutMinute=null, charged=false;
     for (let i = 0; i < events.length; i++) {
         const e = events[i];
-        if ((haltAt !== null && i >= haltAt) || isHalt(e)) break;
+        if (i===haltAt || isHalt(e)) {
+            if (cutMinute!==null || !s.rescues) break;
+            cutMinute=Math.min(e.d?.interrupt?.minute ?? Infinity,s.clock.minute);
+        }
+        if (cutMinute!==null) {
+            if (e.t==='time.advanced' && e.d.minutes>0) charged=true;
+            if (!charged || e.t!=='rescue.arrived' || !(e.d.arrivedAt<=cutMinute)) continue;
+        }
         let up = null; // the place's lineage, read once per event and only if a block asks
         const x0 = { s, e, i, up: () => (up ??= typeof e.d?.at === 'string' ? lineage(s, e.d.at) : []),
             company: () => company?.(i) ?? following(s).map((m) => m.who) };

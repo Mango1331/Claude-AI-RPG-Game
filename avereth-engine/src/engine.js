@@ -976,7 +976,7 @@ function finishNegotiation(s,content,dice,emit,reply,accept) {
 
 // The combat route does not go through storySequence. Carry its resolved goals on this record too,
 // including the actual participants credited by the encounter.
-function combatObjectives(s, content, events, emit) {
+export function combatObjectives(s, content, events, emit) {
     for (const e of latchEvents(s, events)) {
         emit(e);
         const members = s.entities[events[e.d.seq]?.d?.id]?.party_resolution?.members;

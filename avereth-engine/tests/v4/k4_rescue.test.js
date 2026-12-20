@@ -4,6 +4,7 @@ import {setup} from '../../tools/sim/combat.mjs';
 import {loadProductContent} from '../helpers.js';
 import {applyEvent} from '../../src/state.js';
 import {playerTurn} from '../../src/engine.js';
+import {appendClock} from '../../src/v4/runtime.js';
 import {playerTurnV4} from '../../src/v4/turn.js';
 import {partyControl,partyControls} from '../../src/v4/party_actions.js';
 import {rescueCourierEvents,courierId,rescueAgreement,rescueRequest} from '../../src/v4/rescue.js';
@@ -12,7 +13,7 @@ import {partyBook} from '../../src/ui/stage/books-world.js';
 import {journal} from '../../src/ui/stage/books-model.js';
 import {arrivalEvents,travelTimeEvents} from '../../src/v4/arrival.js';
 import {travelPlan} from '../../src/v4/routes.js';
-import {watchWindows,goalState} from '../../src/v4/objectives.js';
+import {watchWindows,goalState,latchEvents} from '../../src/v4/objectives.js';
 import {restPreview} from '../../src/v4/commands.js';
 import {joinableHelpers} from '../../src/v4/fight_help.js';
 import {ownershipViolation} from '../../src/v4/ownership.js';
@@ -368,6 +369,7 @@ test('H1 × E1 · real trail, explicit offer, separate escape, meeting at the st
     assert.deepEqual(exit.outcome.ended.defeated,[]);
     clock(s,combatClock(exit.outcome));
     assert.equal(goalState(s,c,q).ready,false);
+    checkArrivalBoundaries(s,id,foe);
     book(s,pause(s,60).events);
     const r=s.rescues[person];
     assert.equal(r.arrivedAt,r.deadline-1);
@@ -385,3 +387,52 @@ test('H1 × E1 · real trail, explicit offer, separate escape, meeting at the st
     assert.ok(receipt.pay>0 && receipt.xp>0);
     assert.ok(!completeContract(s,c,q,emit,{c:true}).ok);
 });
+
+function checkArrivalBoundaries(s,id,foe) {
+    const ready=x=>goalState(x,c,x.quests[id]).ready;
+    // Real PULSE claims a cut before the clock actually advances. No part of
+    // the unrealised rest counts. A courier already there keeps her receipt.
+    const prior=c.rules.pulse.force;
+    try {
+        c.rules.pulse.force={open:true,kind:'strange'};
+        for(const [minutes,arrived] of [[30,false],[90,true]]) {
+            const cut=pause(s,minutes,'rest'),a=cut.state;
+            assert.equal(cut.outcome.auth.pulse.interrupt.minute,a.clock.minute);
+            assert.equal(a.rescues[person].phase,arrived?'arrived':'travelling');
+            assert.equal(ready(a),arrived);
+            assert.deepEqual(book(reload(s),cut.events),a);
+        }
+    } finally { c.rules.pulse.force=prior; }
+    // The world movement path can mark a road halt before booking its
+    // proportional travel time. A halt alone proves neither time nor arrival.
+    const road=reload(s);
+    const events=clock(road,{t:'time.advanced',d:{minutes:35,why:'travel'}});
+    assert.equal(latchEvents(road,events,{haltAt:0}).length,1);
+    assert.deepEqual(latchEvents(road,events.slice(1),{haltAt:0}),[]);
+    assert.deepEqual(latchEvents(road,[{t:'pulse.rolled',d:{halt:true,interrupt:{minute:road.clock.minute-1}}},...events]),[]);
+    // A long wait may straddle both dates. Late arrival, an exact hit,
+    // a beaten deadline and death after delivery are distinct results.
+    for(const delta of [-1,0,1]){
+        const before=reload(s),trip=before.rescues[person];
+        trip.deadline=trip.due+delta;
+        const a=pause(before,60).state;
+        assert.ok(a.clock.minute>trip.deadline);
+        assert.equal(a.rescues[person].arrivedAt,trip.due);
+        assert.equal(ready(a),delta>=0);
+        clock(a,{t:'entity.status',d:{id:person,status:'dead'}});
+        assert.equal(ready(a),delta>=0);
+    }
+    // Pick up the same trail again. A new withdrawal settles the journey's
+    // last minute in the host, after the combat action had already resolved.
+    const b=pause(s,34).state,t=trailAt(b,at);
+    const sel=selectTrail(b,{what:t.label,trailRef:t.id},{},at);
+    assert.ok(findIndividual(b,c,sel,Dice.from(b),e=>applyEvent(b,e)).again);
+    const engaged=fight(b,{kind:'engage',targets:[foe]}).state;
+    const escape=fight(engaged,{kind:'flee'});
+    assert.ok(escape.outcome.ended.pc_escaped);
+    appendClock(engaged,c,escape.events,combatClock(escape.outcome));
+    const a=book(reload(engaged),escape.events);
+    assert.equal(a.rescues[person].arrivedAt,a.clock.minute);
+    assert.equal(escape.events.filter(e=>e.t==='quest.objective' && e.d.by==='rescue.arrived').length,1);
+    assert.ok(ready(a));
+}

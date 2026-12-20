@@ -38,7 +38,7 @@ import {
     rec, setRec, foldChat, foldBlock, hasCampaign, hudSelectionLine, lastUserIndex, lastPlayerIndex, lastReplyIndex, startOnGreeting,
     turnBlock, laterTurns, showPanel, isOutfit, showOutfit, syncSwipe, messageEvents, foldStats, inputRecordError, lastToldIndex,
 } from '../host.js';
-import { negotiationReaction, playerTurn } from '../engine.js';
+import { combatObjectives, negotiationReaction, playerTurn } from '../engine.js';
 import { travelTargetLines } from './movement.js';
 import { recordLine, loreKeys } from '../context.js';
 import { entityLabel } from '../knowledge.js';
@@ -814,12 +814,16 @@ function postArrival(t, content, board) {
 
 // The combat clock is appended by the host. A departure may already be
 // several rounds old. Advance only through that same booked minute.
-function appendClock(before,content,events,clock) {
+export function appendClock(before,content,events,clock) {
     events.push(clock);
     if(!Object.values(before.rescues || {}).some(r=>r.phase==='travelling') && !events.some(e=>e.t==='rescue.departed'))return;
     const s=after(before,events);
-    const watch=watchWindows(s,content,e=>{applyEvent(s,e);events.push(e);});
-    watch(clock);
+    const start=events.length;
+    const emit=e=>{applyEvent(s,e);events.push(e);};
+    watchWindows(s,content,emit)(clock);
+    // The host clock follows the last combat action. An independent
+    // arrival on this minute still belongs to this record and its party.
+    if(events.slice(start).some(e=>e.t==='rescue.arrived'))combatObjectives(s,content,events,emit);
 }
 
 // ------------------------------------------------------------------------------------------------ before the narrator

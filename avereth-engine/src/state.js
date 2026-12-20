@@ -1,3 +1,4 @@
+import {rememberField} from './v4/battlefield.js';
 import { limitResources } from './gear.js';
 import { syncSpectator } from './party_line.js';
 import { sharedFight } from './combat_roles.js';
@@ -247,6 +248,7 @@ export function applyEvent(state, e) {
             // .281 Etappe 11 (C-1): everyone here parts from him with the move; who goes with him is back in the same minute
             if (d.reset_present) for (const id of state.scene.present) socialParted(state, id);
             if (d.track_history && d.at !== undefined && d.at !== from && from) state.scene.history = [...(state.scene.history || []), from].slice(-16);
+            if (d.reset_present || (d.at!==undefined && d.at!==from)) delete state.scene.fieldAccess;
             state.scene.location = d.location ?? state.scene.location;
             state.scene.place = d.place ?? state.scene.place;
             if (d.at !== undefined) state.scene.at = d.at; // V4: the place node
@@ -283,6 +285,7 @@ export function applyEvent(state, e) {
             if (state.entities[d.id]?.away) delete state.entities[d.id].away;
             break;
         case 'scene.left':
+            if (state.scene.fieldAccess) delete state.scene.fieldAccess.positions[d.id];
             syncSpectator(state.encounter,d.id,null,true);
             rememberMember(state,d.id,state.scene.at);
             if (state.scene.present.includes(d.id)) socialParted(state, d.id);
@@ -540,6 +543,7 @@ export function applyEvent(state, e) {
             state.encounter = clone(d.encounter);
             break;
         case 'encounter.ended':
+            rememberField(state);
             state.encounter = null;
             state.mode = 'story';
             // User29 P06: a help agreed for the next fight here is spent with it (no lasting helper, no next fight)

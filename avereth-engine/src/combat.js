@@ -1,3 +1,4 @@
+import {startField, projectFieldImpact, spendField} from './v4/battlefield.js';
 import { previewOnCopy } from './v4/commands.js';
 import { sharedFight, beginParticipation, hasPartner } from './combat_roles.js';
 import { fighters } from './party.js';
@@ -246,6 +247,7 @@ export function initEncounter(state, content, dice, trigger, participants, encId
     // it is checked again, and one that has become impossible books nothing. A true Ambush keeps its Opening Action.
     if (c) enc.line=startLine(state,enc,[...members,...help.map(h=>({who:h.id,formation:null}))]);
     if (enc.line) {
+        startField(state,enc);
         for(const h of help) placeHelper(enc,state,h);
         projectBands(enc);
     }
@@ -510,7 +512,12 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
         dmg = num(dmg * m);
         steps.push(`×${m} Ambush Crit = ${dmg}`);
     }
-    if (partialCoverAt(target, distance(ctx.enc, attacker.id, target.id))) {
+    const impact = projectFieldImpact(ctx.enc,attacker.id,target.id,attack);
+    if (impact && !opts.preview) {
+        spendField(ctx.enc,impact.spent);
+        rec.fieldImpact={...impact,actionId:ctx.enc.id+':'+ctx.enc.log.length,strikeIndex:opts.strikeIndex || 0};
+    }
+    if (impact || partialCoverAt(target, distance(ctx.enc, attacker.id, target.id))) {
         if (attack.ignores_partial_cover) {
             rec.cover = 'ignored';
             steps.push('Partial Cover ignored');
@@ -518,7 +525,7 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
             const pct = content.rules.cover.partial_damage_reduction_pct;
             rec.cover = `-${pct}%`;
             dmg = num(dmg * (1 - pct / 100));
-            steps.push(`${target.current.cover === 'partial' ? 'Partial Cover' : 'Sidestep'} -${pct}% = ${dmg}`);
+            steps.push(`${impact || target.current.cover === 'partial' ? 'Partial Cover' : 'Sidestep'} -${pct}% = ${dmg}`);
         }
     }
     for (const e of target.current.effects) {
@@ -823,6 +830,7 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         // same named effect does not stack (Core #13)
         const fx = ammoUsed && arrow.info.effect?.kind !== 'pierce' ? arrow.info.effect : null;
         const strike = (foe) => {
+            opts.strikeIndex = record.strikes.length;
             const hit = resolveStrike(ctx, actor, foe, skill.attack, opts);
             record.strikes.push(hit);
             if (!fx || !alive(foe)) return;
@@ -1168,7 +1176,7 @@ export function damagePreview(enc, content, targetId, state = null, {opening = f
         const raw = rawPower(skill, pc.fixed.stats, { atk: pc.fixed.atk + (edge?.stat.ATK || 0), matk: pc.fixed.matk + (edge?.stat.MATK || 0) }) + (arrow?.bonus || 0);
         const buff = effectsOf(pc, 'next_attack_buff').filter((b) => b.scope !== 'ranged' || isRanged).reduce((a, b) => a + b.power_pct, 0);
         let cover = null;
-        if (partialCoverAt(target, struckAt)) cover = skill.attack.ignores_partial_cover ? 'ignored' : 'applies';
+        if (partialCoverAt(target, struckAt) || projectFieldImpact(trial,'pc',targetId,skill.attack)) cover = skill.attack.ignores_partial_cover ? 'ignored' : 'applies';
         // Same first-strike pipeline. Each bound gets its own copy of consumable defences.
         const final = variance => resolveStrike({...ctx,dice:{variance:()=>variance}},trial.combatants.pc,
             clone(trial.combatants[targetId]),skill.attack,{raw,edge,profPower:prof.power,buffPowerPct:buff,ambush:opening,preview:true,skill,pierce:arrow?.pierce || 0});

@@ -1145,7 +1145,7 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
             if (c.id === 'pc' || s.entities[c.id].status === 'dead') continue;
             const e = s.entities[c.id];
             if (e.sheet) for (const r of ['hp', 'mp', 'sta']) { if (c.current[r] !== undefined && c.current[r] !== e.sheet[r]) emit({ t: 'resource.changed', d: { id: c.id, resource: r, value: c.current[r], ...fullMana(e.sheet,r,c.current[r],c.fixed.max_mp,c.fixed.max_sta) } }); }
-            else if (e.profile && c.current.hp !== e.profile.hp) emit({ t: 'entity.updated', d: { id: c.id, set: { profile: { ...e.profile, hp: c.current.hp } } } });
+            else if (e.profile && c.current.hp !== e.profile.hp) emit({ t: 'entity.updated', d: { id: c.id, set: { ...(e.special && c.current.hp < (e.profile.hp ?? e.profile.max_hp) ? {woundedAt:s.clock.minute} : {}), profile: { ...e.profile, hp: c.current.hp } } } });
             // Prototype C (4.3.0-c.6.6): when Alaric got away, the foes he left behind are out of his scene too
             const companion=sharedFight(enc) && !!enc.participation[c.id];
             const lost=companion && (!!pcC.current.escaped !== !!c.current.escaped);

@@ -1,5 +1,6 @@
 import { canExplore } from './v4/atlas_access.js';
 import { weaponChange } from './combat.js';
+import {trailAt} from './v4/trails.js';
 import { huntSearchChoice } from './v4/quarry.js';
 import { fieldChoices } from './v4/field_action.js';
 import { hasPartner } from './combat_roles.js';
@@ -297,12 +298,17 @@ export const SELECTION_TYPES = {
         bound(){ return [{seq:1,type:'guild.promote'}]; },
     },
     'area.explore': {
-        fields:['at','tracks'],
+        fields:['at','tracks','trailRef','label'],
         check(s,state,content) {
+            if (s.trailRef!==undefined) {
+                const t=trailAt(state,s.at);
+                if (!s.tracks || !t?.active || t.id!==s.trailRef || t.label!==s.label) return refusal('Trail changed.');
+            }
             if(typeof s.tracks!=='boolean' || !canExplore(state,content,s.at)) return refusal('Explore this area on arrival.');
             return {ok:true,mapped:{route:'v4',commands:this.bound(s)},preview:{}};
         },
         bound(s) {
+            if(s.trailRef) return [{seq:1,type:'activity',kind:'search',what:s.label,trailRef:s.trailRef,quote:s.label}];
             const what=s.tracks?'wildlife tracks':'local landmarks';
             return [{seq:1,type:'activity',kind:'search',what,quote:'I search for '+what}];
         },

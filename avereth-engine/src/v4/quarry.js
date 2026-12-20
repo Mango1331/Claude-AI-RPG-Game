@@ -2,6 +2,7 @@
 // result: one animal of the sought population with an id and values in the area (habitat = that area), a fresh trail of
 // it, or nothing. The narrator tells where and how; the extractor is not needed for it. A contract alone finds nothing:
 // the search roll owns the action (commands.js), an arrival the reply admitted resolves a search held for it (world.js).
+import {trailAt,confirmTrail} from './trails.js';
 import { materialise } from '../engine.js';
 import { hash32, normText, slug } from '../util.js';
 import { truth } from '../knowledge.js';
@@ -14,7 +15,7 @@ import { habitatOf, lifeStageOf, populationByKey, populationOf, populationsOf } 
 import { focusNames, huntedBefore } from './pulse.js';
 
 const outdoor = (s, content, at) => !!s.places[at] && !trueDungeonOf(s, at) && placeSide(s, content, at) === 'outside';
-const member = (s, e, q) => e?.kind === 'creature' && populationOf(s, e)?.key === q.population && lifeStageOf(e) === q.age;
+const member = (s, e, q) => e?.kind === 'creature' && (e.special || null)===(q.special || null) && populationOf(s, e)?.key === q.population && lifeStageOf(e) === q.age;
 
 // Read the named object with the species noun-phrase reader: the animal itself ("the grey wolves") is an individual to
 // meet; a complement ("sign of the wolf", "wolf tracks") is evidence about it, a trail.
@@ -126,6 +127,8 @@ export function findIndividual(s, content, q, dice, emit) {
         || s.scene.approaching || s.pending_combat?.length) return null;
     const pop = populationByKey(s, q.population);
     if (!pop) return null;
+    const t = q.special && trailAt(s,q.area);
+    if (q.special && (!t?.confirmed || t.id!==q.special || !t.active || t.pop.key!==q.population)) return null;
     const live = Object.values(s.entities).filter((e) => member(s, e, q) && e.status !== 'dead' && !e.expired && !e.surrendered_to && !s.party?.members?.[e.id]);
     const here = live.filter((e) => s.scene.present.includes(e.id)).map((e) => e.id);
     if (here.length) return { kind: 'contact', ref: here[0], ids: here };
@@ -140,32 +143,37 @@ export function findIndividual(s, content, q, dice, emit) {
         }
         return { kind: 'contact', ref: ids[0], ids, again: true };
     }
-    const first = `mon.${slug(pop.species)}.hunt.${s.turn}`;
+    if (t?.ref) return null;
+    const first = t ? 'mon.vale.'+t.key : `mon.${slug(pop.species)}.hunt.${s.turn}`;
     if (s.entities[first]) return null;
-    const size = huntGroupSize(s, content, {...q,group:pop.group}, `${q.population}|${s.turn}`);
+    const size = t ? 1 : huntGroupSize(s, content, {...q,group:pop.group}, `${q.population}|${s.turn}`);
     const v = content.monsters?.variation || {};
     const pct = (q.stronger ? v.sought_pct : v.hunt_pct) ?? 0;
     const ids = Array.from({ length: size }, (_, k) => (k ? `${first}_${k + 1}` : first)).filter((id) => !s.entities[id]);
     const group = ids.length > 1 ? `hunt ${normText(pop.species)} ${s.turn}` : null;
     const window = Array.isArray(pop.levels) && pop.levels.length === 2 ? pop.levels : null;
     for (const id of ids) {
-        const strong = share(s, `${id}|strong`) * 100 < pct;
+        const strong = !t && share(s, `${id}|strong`) * 100 < pct;
         // seeking stronger prey: the better of two draws of its window (never above it), fixed with it
-        const level = q.stronger && window && q.age !== 'young'
+        const level = t ? window[1] : q.stronger && window && q.age !== 'young'
             ? Math.max(keyed(s, `${id}|level|a`, window[0], window[1]), keyed(s, `${id}|level|b`, window[0], window[1])) : null;
         emit({ t: 'entity.created', d: { entity: { id, kind: 'creature', name: null, species: pop.species, anchor: pop.anchor,
             descriptors: [], traits: '', status: 'alive', location: s.scene.location, at: s.scene.at, met_at: s.scene.at,
             habitat: q.area, life_stage: q.age, card: {}, created: { turn: s.turn, minute: s.clock.minute },
             ...(group ? { group } : {}), ...(strong ? { variation: 'strong' } : {}), ...(level ? { level } : {}),
+            ...(t ? {name:t.name,descriptors:[t.mark],type:'elite',special:t.id,threat:false,
+                ...(t.tactic ? {tactic:t.tactic} : {})} : {}),
             source: { kind: 'engine', why: 'hunt' } } } });
         emit({ t: 'scene.entered', d: { id, band: 'MEDIUM' } });
         materialise(s, content, dice, emit, id);
+        if (t) emit({t:'anchor.bound',d:{id:t.id,key:'self',ref:id,at:q.area,turn:s.turn,how:'search'}});
     }
     return { kind: 'contact', ref: ids[0], ids };
 }
 
 /** What the reply admitted at the visit (its scene.entered and thread.set events): the one animal, else a sign of it. */
 export function reportedQuarry(s, content, q, events) {
+    if (q.special) return null;
     if (!localQuarry(s, content, q)) return null;
     const animals = events.filter((e) => e.t === 'scene.entered').map((e) => s.entities[e.d.id])
         .filter((e) => e && member(s, e, q) && e.status !== 'dead' && s.scene.present.includes(e.id));
@@ -180,6 +188,7 @@ export function reportedQuarry(s, content, q, events) {
 
 /** A fresh trail of the quarry from here (a sign thread he may follow), or the one he already has here. */
 export function quarryTrail(s, q, emit) {
+    if (q.special) return confirmTrail(s,q,emit);
     const known = Object.values(s.threads || {}).find((t) => t.quarry === q.population && t.at === s.scene.at && threadCurrent(s, t));
     if (known) return { kind: 'trail', ref: known.id };
     const id = newThreadId(s), at = { turn: s.turn, minute: s.clock.minute };

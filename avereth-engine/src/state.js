@@ -322,6 +322,16 @@ export function applyEvent(state, e) {
             if(d.why==='travel')bookRoadWindows(state,d.minutes,d.travelSeq);
             if(d.why==='travel' && d.passage)state.scene.passage=clone(d.passage);
             state.clock.minute += d.minutes;
+            // GD5 B2: only while away, medical progress is independent of how elapsed time was split.
+            if (state.anchors) for (const a of Object.values(state.anchors)) {
+                if (a.spec?.kind !== 'population_special') continue;
+                const e=state.entities[a.bound?.self?.ref];
+                if (!e?.profile || e.woundedAt == null || e.status==='dead' || state.scene.present.includes(e.id) || state.encounter?.combatants?.[e.id]) continue;
+                const elapsed=m=>Math.max(0,Math.floor((m-e.woundedAt-120)/60));
+                const gain=m=>Math.floor(e.profile.max_hp*elapsed(m)/20);
+                const now=state.clock.minute;
+                e.profile.hp=Math.min(e.profile.max_hp,e.profile.hp+gain(now)-gain(now-d.minutes));
+            }
             if (state.social && SOCIAL_REST.has(d.why)) socialRest(state, d.minutes);
             break;
         case 'turn.begun': {

@@ -1023,7 +1023,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // Patch 5: a living creature he left at this very place a short while ago (entity.left; the wary span of Patch 4), or,
     // on the open road, in this very reply (the stretch he just walked on from); anywhere else it is gone from his way
     // .281 (ENT-347): never an individual of a Dungeon level that has been renewed since (entity.expired)
-    const nearby = (e) => e.kind === 'creature' && statusOf(s, e.id) !== 'dead' && !e.expired && !s.scene.present.includes(e.id) && !!e.left && e.left.at === s.scene.at
+    const nearby = (e) => !e.special && e.kind === 'creature' && statusOf(s, e.id) !== 'dead' && !e.expired && !s.scene.present.includes(e.id) && !!e.left && e.left.at === s.scene.at
         && (e.left.leg ? e.left.turn === s.turn : s.clock.minute - (e.left.minute ?? 0) <= (content.rules.combat?.wary_min ?? 360));
     // User31 .289 Mini-Patch (GPT-U31-02; User31 M150–M152: seven boars of the sounder fled into the scrub, "i run after the
     // ones that scattered" went to a new site "after the scattered boar" and the sow the story called the one that fled
@@ -1331,7 +1331,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // place of its own it is still there later (Patch 4: the quarry wolf after hours), on the open road only nearby
         // Mechanikrunde T5 (ENT-424): the stop on the way may lie in an area now (the Umland he set out in): one left there on
         // a stretch of his way (left.leg: a further leg from that same stop) is as on the open road, only nearby
-        const leftHere = (e) => e.kind === 'creature' && statusOf(s, e.id) !== 'dead' && !e.expired && !s.scene.present.includes(e.id) && e.left?.at === s.scene.at
+        const leftHere = (e) => !e.special && e.kind === 'creature' && statusOf(s, e.id) !== 'dead' && !e.expired && !s.scene.present.includes(e.id) && e.left?.at === s.scene.at
             && (s.places[s.scene.at]?.kind === 'realm' || e.left?.leg ? nearby(e) : true);
         // Patch 6 (the Patch 5 edge): "another one" (more true) is never the one he left here
         if (kind === 'creature' && (d.count || 1) === 1 && d.present !== false && d.more !== true) {
@@ -2244,6 +2244,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 break;
             }
             case 'creature.new': {
+                const tracking = outcome.search_checks?.find(x=>x.quarry?.special && x.at===s.scene.at);
+                if (tracking && (!tracking.result?.ids?.length || d.more || d.count > 1)) {
+                    reject(d,'quarry','Follow the engine trail and contact. No extra animal.');
+                    break;
+                }
                 // Arch-P4 (§13.5): a creature line with the id of a known creature is that creature (identity); here again it
                 // comes in where he is, outside a Living Dungeon (whose individuals stay where the engine has them)
                 const own = typeof d.id === 'string' && s.entities[d.id]?.kind === 'creature' ? d.id : null;

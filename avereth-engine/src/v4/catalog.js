@@ -123,9 +123,12 @@ function settlementName(state, id) {
     return `${p.name}, ${p.sub || 'settlement'}${realm ? ` in ${state.places[realm].name}` : ''}`;
 }
 
+import {trailAt} from './trails.js';
 function placeEntry(state, id) {
     const p = state.places[id];
     // Patch 2: a place he knows only by report says so (a destination, not a place he has seen)
+    const trail=trailAt(state,id);
+    if (trail) return {id,name:p.name+' · '+trail.text+' · '+(trail.active ? trail.label : 'No further tracking')};
     const note = knownNote(state, p);
     if (note) return { id, name: `${p.name} — ${note}` };
     if (p.kind === 'settlement') return { id, name: settlementName(state, id) };

@@ -659,7 +659,7 @@ root.addEventListener('click',e=>{
    return
  }
  if(b.dataset.explore!==undefined && !b.disabled && e.detail<=1) {
-   if(!api.blocked && !model.blocked)api.typed({kind:'area.explore',at:model.here,tracks:b.dataset.explore==='1'},b.textContent)
+   if(!api.blocked && !model.blocked)api.typed({kind:'area.explore',at:model.here,tracks:b.dataset.explore==='1',...(b.dataset.trail?{trailRef:b.dataset.trail,label:b.textContent}:{})},b.textContent)
    return
  }
  if(b.dataset.dropGoal&&!b.disabled && e.detail<=1){

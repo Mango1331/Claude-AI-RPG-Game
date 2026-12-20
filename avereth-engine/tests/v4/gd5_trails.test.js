@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadProductContent} from '../helpers.js';
+import {campaign} from './patch8_lib.js';
+import {applyEvent} from '../../src/state.js';
+import {arrivalEvents} from '../../src/v4/arrival.js';
+import {chartedTrip} from '../../src/v4/atlas_access.js';
+import {trailAt} from '../../src/v4/trails.js';
+import {playerTurnV4,replyTurnV4} from '../../src/v4/turn.js';
+import {validateActionSelection} from '../../src/action_input.js';
+
+const c=await loadProductContent();
+for (const name of ['Clovermeet','Pale Wicks']) test(name+' · chart → arrival → sign → sighting → retreat and reunion',async()=>{
+    let s=(await campaign(c,{seed:7})).state();
+    const trip=chartedTrip(s,c,name),at=trip.id;
+    trip.events.forEach(e=>applyEvent(s,e));
+    assert.equal(trailAt(s,at),null);
+    arrivalEvents(s,c,{to:at}).forEach(e=>applyEvent(s,e));
+    const t=trailAt(s,at);
+    const selection={id:'pick',kind:'area.explore',at,tracks:true,trailRef:t.id,label:t.label};
+    const v=validateActionSelection(selection,s,c);
+    assert.ok(v.ok);
+    const follow=(text,commands=[{seq:1,type:'activity',kind:'search',what:t.sign,quote:text}])=>{
+        const r=playerTurnV4(s,c,text,{c:true,msg:20+s.turn,commands});
+        assert.ok(!r.events.some(e=>e.t==='pulse.rolled' || e.t==='check.recorded' && e.d.roll!=null));
+        s=replyTurnV4(r.state,c,{expected:{},deltas:[]},{prose:'A trail.'}).state;
+    };
+    follow(t.label,v.mapped.commands);
+    assert.ok(!validateActionSelection(selection,s,c).ok);
+    assert.ok(!trailAt(s,at).ref);
+    follow('I follow the '+t.sign);
+    const id=trailAt(s,at).ref;
+    const target=s.entities[id];
+    assert.equal(target.profile.type,'elite');
+    assert.equal(target.threat,false);
+    assert.ok(!s.encounter);
+    const tick=m=>applyEvent(s,{t:'time.advanced',d:{minutes:m,why:'rest'}});
+    applyEvent(s,{t:'scene.left',d:{id}});
+    applyEvent(s,{t:'entity.updated',d:{id,set:{woundedAt:s.clock.minute,profile:{...target.profile,hp:1}}}});
+    tick(120);
+    assert.equal(s.entities[id].profile.hp,1);
+    tick(60);
+    assert.ok(s.entities[id].profile.hp>1);
+    follow('I follow the '+t.sign);
+    assert.ok(s.scene.present.includes(id));
+    assert.equal(Object.values(s.entities).filter(e=>e.special).length,1);
+    assert.equal(trailAt(s,at).ref,id);
+});

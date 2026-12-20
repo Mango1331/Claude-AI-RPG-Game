@@ -109,7 +109,7 @@ export function lootEvents(s, content, enc) {
         if (pc.current.escaped && !c.current.resolution?.observedAfterFlight) continue;
         const e = s.entities[c.id];
         if (!e || e.status !== 'dead' || e.looted) continue;
-        const seed = `${enc.id}|${c.id}`;
+        const seed = e.special ? s.meta.seed+'|'+e.special : `${enc.id}|${c.id}`;
         if (e.kind === 'creature') {
             const prof = e.profile || {};
             const slot = e.slot;

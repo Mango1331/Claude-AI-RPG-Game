@@ -52,7 +52,9 @@ export function sidePanel(api,model,marks,waylist) {
     function info(p) {
         const explore=p.explore ? ['Explore area','Look for tracks'].map((l,i)=>
             `<button data-explore="${i}" ${blocked?'disabled':''}>${l}</button>`).join('') : '';
-        return explore+p.quests.map(q=>`<button class="hot" data-quest="${esc(q.id)}">✦ ${esc(q.label+' · '+q.title)}</button>`).join('')+
+        const sign=p.trail ? '<p>'+esc(p.trail.text)+'</p>'+(p.explore && p.trail.active ?
+            '<button data-explore="1" data-trail="'+esc(p.trail.id)+'" '+(blocked?'disabled':'')+'>'+esc(p.trail.label)+'</button>' : '') : '';
+        return sign+explore+p.quests.map(q=>`<button class="hot" data-quest="${esc(q.id)}">✦ ${esc(q.label+' · '+q.title)}</button>`).join('')+
             p.hints.map(note).join('');
     }
     function visits(id) {

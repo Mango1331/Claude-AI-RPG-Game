@@ -3,6 +3,7 @@
 import { knownRisk, atlasPlaces } from '../../v4/geography.js';
 import { truth } from '../../knowledge.js';
 import { visibleFact } from '../model/visibility.js';
+import {trailAt} from '../../v4/trails.js';
 import { canExplore } from '../../v4/atlas_access.js';
 import { knownPlace } from '../../v4/place_book.js';
 import { travelOptions } from '../../v4/travel_options.js';
@@ -131,6 +132,7 @@ export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
         if ((here || p.visited || p.known==='visited') && row?.type==='wild' && row.description) hints.push(row.description);
         hints.push(...(notes.get(p.id)||[]));
         entries.set(p.id, {
+            trail: trailAt(s,p.id),
             explore:here && canExplore(s,content,p.id),
             id: p.id, name, kind: p.kind,
             umlandFor: Object.hasOwn(places,p.umland_of) ? p.umland_of : null,

@@ -19,3 +19,9 @@ Review fand die Verwechslung eines Geschäftsnamens mit der Innenseite. welt han
 Basis 2424177c40fe3b8ef8c5dfe835186397a7b8f9fc. Ein Fenster je bekannter Folge ohne Bedingung, Orts- oder Schutzwechsel. Schnitt im betroffenen Schritt, getrennte Rundung pro gebuchter Ruhe, keine Würfe pro Stunde. Unterbrechung beendet den Block. Zeit bis zu einem später spontan gewählten Ende wird nicht nachträglich bewertet.
 
 test:quick -- pulse camp gd5 u38_practice stage_routes e6_quests 80/80 in 9,2 s. 128 Startpaare zu 480 gegen 15+60+405 Minuten mit identischer Uhr, ein Ereignis. Review der Langkette 60+60+360+1440+1440 bestätigt eine Entscheidung auch über mehrere Tage. Damit bleibt fortgesetztes Ruhen ohne Unterbrechung unbegrenzt geschützt. Eine neue Blockgrenze braucht laut Gegenreview einen gesonderten Beschluss. Nächster Schritt B.
+
+## GD5 3 · Zwei friedliche Fährten bis zum wiedererkennbaren Einzeltier führen
+
+Basis e30aac7c31048184602edbd2cc6664b713832bb1. Clovermeet und Pale Wicks nutzen reale Atlasgebiete und Regionalpopulationen. Lokale Untersuchung legt einen Weltanker des Typs being mit population_special an. Die Verfolgung bindet eine Elite am oberen Ende des belegten Bands. Beutezufall aus Kampagne und Anker, gewöhnliche Gruppe separat. 120 Minuten Schonzeit, danach abwesend 5 % je voller Stunde, keine Änderung der Regeneration des Helden.
+
+Review prüfte Wiederholung derselben Worte, alte Buttons, Sichtung ohne Angriff, Doppelmeldung und normale Gruppenfilter. test:quick -- gd5_trails hunt search stage_atlas 47/47 in 10,7 s. Beide Gebiete mit Ankunft, HUD, Freitext, Rückzug und Wiederfund, Wunde und Weggang hier als kontrollierte Ereignisse. Gebietsberichte brauchen bekannte Quellen, das Modellverständnis bleibt offline ungeprüft. Echter Kampf/Flucht noch im Gesamtlauf. Nächster Schritt D1.

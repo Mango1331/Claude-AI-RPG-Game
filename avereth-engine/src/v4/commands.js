@@ -15,6 +15,7 @@ import { resolvePersonRef } from './identity.js';
  * keeps its own handling; he can choose anything else instead.
  */
 const resumable = (s, ctx, known, to) => !!known && !ctx.auth.journey && !!s.places[to] && (goSetsGoal(s, to) || s.places[to].kind !== 'realm');
+import {selectTrail,trailAt} from './trails.js';
 import { pausePlan, stayAdvice } from './stays.js';
 import { following, partyDecision, hasPartyTerms } from '../party.js';
 import { applyEvent } from '../state.js';
@@ -1882,7 +1883,7 @@ const HANDLERS = {
             && !huntSearch(s, content, s.scene.at, String(c.what || c.quote || 'the area'));
         const before = envx?.c && envx.dice && c.kind === 'search' && !awayFrom ? searchedBefore(s, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area')) : null;
         // .287 (GPT-U26-06): a hunt goes on – the same search for living beings, some time later (pulse.js searchGoesOn)
-        const huntOn = !!before && searchGoesOn(s, content, before, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area'));
+        const huntOn = !!before && (!!before.quarry?.special || searchGoesOn(s, content, before, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area')));
         // K1 (GPT-K-02, ported in Arch-Paket 3): his successful search of the turn just before, whose reply the world never
         // received (its report failed: turn.js unreceived), is taken up by this same search – its roll, no new one, once
         // (below); otherwise the line tells what the earlier search actually turned up, never a find nobody booked
@@ -2029,12 +2030,15 @@ const HANDLERS = {
             // .287 (GPT-287-03): a hunt (pulse.js huntSearch) is one from its first try: besides the beings it seeks it finds
             // only what its own other words name (besides: a combined search, "the serpents and the old snare"), never the
             // first hidden thing of the place; a hunt that goes on (huntOn) finds none of them, the place being unchanged
-            const hunting = !!envx.c && huntSearch(s, content, place, focus);
+            const trail = envx.c && selectTrail(s,c,ctx,place);
+            if (envx.c && (trail === false || (c.trailRef && !trail) || (trail && (!ctx.pulse || s.scene.approaching || s.scene.threats?.length || s.scene.passage))))
+                return {status:'refused',reason:'trail',line:'Choose one available trail or an ordinary hunt.'};
+            const hunting = !!trail || !!envx.c && huntSearch(s, content, place, focus);
             const besides = hunting ? besidesSought(s, content, focus, place) : null;
             // N10.1 (ENT-446, Core #7 Check Gate): a search rolls nothing by default – an ordinary search, a hunt, a look round,
             // following tracks are the narrator's, whatever population, contract or words. Only an engine-hidden thing it would
             // find (hiddenAtStake: a hidden feature, way or contract thing) is a PER check, and that roll decides only it
-            const stake = envx.c && !awayFrom && !huntOn ? hiddenAtStake(s, place, focus, besides) : null;
+            const stake = !trail && envx.c && !awayFrom && !huntOn ? hiddenAtStake(s, place, focus, besides) : null;
             // the camp's hidden stash he searches for (camp.js stash): what the story may uncover there only on its success
             // (world.js campGroundAllowed) – a hidden thing at stake too, its roll as before
             const stash = !!envx.c && !stake && !!ctx.camp?.stash && !ctx.camp.far;
@@ -2064,7 +2068,8 @@ const HANDLERS = {
             // Arch-Paket 3 (§13.4.5, K0 quarry simplified): a world hunt's search decides its result before the reply: one
             // animal of the sought population with an id here, or a fresh trail of it (quarry.js). A search held for an
             // arrival (there) or beside a way of this message is resolved on his arrival, from what the reply admitted (world.js)
-            const quarry = !anchored && !found && !way && envx.c ? chosenQuarry(s, content, c, ctx, place) : null;
+            const quarry = trail || (!anchored && !found && !way && envx.c ? chosenQuarry(s, content, c, ctx, place) : null);
+            if (trail) pulseSought(ctx,{population:trail.population});
             const stationary = !there && !ctx.env.commands.some((a) => a.type === 'go' || a.type === 'journey.continue')
                 && ctx.env.commands.filter((a) => a.type === 'activity').length === 1;
             const resultHere = quarry && stationary && sought
@@ -2093,6 +2098,7 @@ const HANDLERS = {
                 ? `SUCCESS — he finds ${way.name || 'a hidden way'} (${way.id}), leading to ${placeName(s, otherEnd(way, place))}: tell plainly where it is and where it leads as far as he can see; he knows it now (going through it is his own decision)`
                 : found
                 ? `SUCCESS — he finds ${found.name} (${found.id}, a ${found.kind}${found.trigger ? ` that springs on ${found.trigger}` : ''}): tell plainly what it is and where; he knows it now`
+                : trail && resultHere ? trailAt(s,place).text+' · '+(resultHere.kind==='contact' ? contactLine(s,content,quarry,resultHere)+' Observe quietly or leave. No extra animals.' : 'The tracks are confirmed. No animal here yet.')
                 : resultHere?.kind === 'contact' ? contactLine(s, content, quarry, resultHere)
                 : resultHere ? `SUCCESS — he finds a fresh trail of the ${quarry.species} (${resultHere.ref}) leading on from here: tell plainly what he finds and where it leads; following it brings him to the animal, without another search (following it is his own decision)`
                 : hunting ? huntLine(s, content, focus, place, huntOn || huntedBefore(s, content, place, focus), !!quarry && !stationary)

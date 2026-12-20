@@ -56,7 +56,7 @@ export function specialReward(s, content, enc, e, seen, carrier='pc') {
     const rule = cfg.tiers[tier][first ? 'first' : 'repeat'];
     const rank = e.profile.rank;
     // Explicit fields rather than an assumed slot.ref; current entities store dungeon/cycle/floor/id/role.
-    const identity = e.slot ? JSON.stringify([e.slot.dungeon, e.slot.cycle, e.slot.floor, e.slot.id, e.id]) : `${enc.id}|${e.id}`;
+    const identity = e.special ? s.meta.seed+'|'+e.special : e.slot ? JSON.stringify([e.slot.dungeon, e.slot.cycle, e.slot.floor, e.slot.id, e.id]) : `${enc.id}|${e.id}`;
     const key = `${s.rng?.seed}|${identity}|special_reward`;
     const chosen = [];
     const object = (name, kind = 'item', teaches = null, qty = 1, value_gold = null, base = null) => {

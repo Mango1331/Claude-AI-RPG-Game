@@ -1,6 +1,6 @@
 # Avereth · Kampfüberarbeitung F/E
 
-**Integrationsmasterplan vom 20.12.2026 · zur GPT-Gegenprüfung und Nutzerentscheidung.** Fünf Fachpläne, keine Produktänderung. [Entscheidungsvorlage A–L](ENTSCHEIDUNGEN.md) · [Prüfbasis samt Gegenproben](PRUEFBASIS.md) · [GPT I](GPT_GEGENREVIEW.md) · [GPT II](GPT_GEGENREVIEW_II.md)
+**Integrationsmasterplan vom 20.12.2026 · zur GPT-Gegenprüfung und Nutzerentscheidung.** Fünf Fachpläne, keine Produktänderung. [Entscheidungsvorlage A–L](ENTSCHEIDUNGEN.md) · [Prüfbasis samt Gegenproben](PRUEFBASIS.md) · [GPT I](GPT_GEGENREVIEW.md) · [GPT II](GPT_GEGENREVIEW_II.md) · [GPT-Fachplan-Gegenreview](GPT_FACHPLAN_GEGENREVIEW.md)
 
 **Empfehlung.** Zuerst muss der Spieler die Folgen einer schon verfügbaren Entscheidung erkennen. Dann lohnt eine Stelle in der Welt, an der er zwei gute Gründe für verschiedene Züge hat. An einem Kräuterwagen kann derselbe Schuss den Gegner besiegen und die letzte Dosis kosten. Ein Schritt nach vorn schont die Ladung, bringt den Schützen aber in Reichweite. Ein Schutz für die Botin lässt möglicherweise den Helden ungeschützt. Erst wenn diese Unterschiede im Spiel ankommen, rechtfertigt sich eine eigene Technikverknüpfung.
 

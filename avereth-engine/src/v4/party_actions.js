@@ -1,3 +1,5 @@
+import { rescueRequest, rescueGoal, rescueAgreement, rescueLine } from './rescue.js';
+import { placeName } from './domain.js';
 import { activePartner } from '../combat_roles.js';
 import { materialise } from '../engine.js';
 import { applyEvent } from '../state.js';
@@ -119,7 +121,12 @@ export function partyControls(s, content = null, displayName = null) {
     for (const id of s.scene.present.filter(id=>available(s,id) && !helperRefusal(s,id))) {
         const h=s.helpers?.[id];
         if (h?.phase==='accepted' && h.at===s.scene.at) continue;
-        actions.push({act:'help',ref:id,label:'Ask for combat support · '+label(id)+(s.encounter?' (uses your turn)':'')});
+        const when=s.encounter?' (uses your turn)':'';
+        const destination=s.entities[id].courier?.goalRef || Object.values(s.quests || {}).find(q=>q.status==='active' && q.rescue?.personRef===id)?.rescue.goalRef;
+        const request=destination && rescueRequest(s,content,id,destination);
+        if(request)actions.push({act:'help',ref:id+' -> '+destination,
+            label:'Cover '+label(id)+'’s escape → '+placeName(s,destination)+' · '+request.route.minutes+' min'+when});
+        actions.push({act:'help',ref:id,label:'Ask for combat support · '+label(id)+when});
     }
     const members=membersOf(s).filter(m=>m.mode!=='left');
     for(const m of members) actions.push({act:'remove',ref:m.who,label:'Remove · '+label(m.who)});
@@ -283,6 +290,9 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
  * In a fight the request is his Turn (combatRequest), as a tactical request to a companion is.
  */
 async function helpRequest(s,content,{ref,source,revision},ask,emit,events,result,setCall) {
+    const parts=ref.split(/\s*->\s*/);
+    if(parts.length>2 || parts.length>1 && !parts[1])return result('Name one destination after →.');
+    ref=parts[0];
     const ids=s.scene.present.filter(id=>id!=='pc' && s.entities[id] && (id===ref || normText(s.entities[id].name || '')===normText(ref) || normText(sceneHandle(s,content,id) || '')===normText(ref)));
     if (ids.length!==1) return result('Select one person here to ask for help.');
     const [who]=ids, person=s.entities[who];
@@ -290,23 +300,40 @@ async function helpRequest(s,content,{ref,source,revision},ask,emit,events,resul
     if (refusal) return result(called(s,content,who)+': '+refusal+'. Nothing changed.');
     const prior=s.helpers?.[who];
     if (prior?.phase==='accepted' && prior.at===s.scene.at) return result(called(s,content,who)+' already agreed to help in this fight.');
+    const goal=rescueGoal(s,source,parts[1]);
+    const request=goal && rescueRequest(s,content,who,goal);
+    if((parts.length===2 || goal!==undefined) && !request)return result('Choose an accessible, known destination for a direct journey.');
     const id='help.'+who+'.'+hash32(revision+'|'+source);
     const situation={request:id,who,name:person.name,traits:person.descriptors,occupation:truth(s,who,'occupation').map(f=>f.o),role:person.sheet?.class || person.role,
         temperament:person.sheet?.generated?.temperament,place:s.places?.[s.scene.at]?.name,fight:s.encounter?'under way':'about to begin',
         foes:conflictFoes(s).map(f=>sceneHandle(s,content,f)),source,...invitationContext(s,who),
         ...(prior && prior.at===s.scene.at ? {earlier:{answer:prior.phase,...(prior.condition?{condition:prior.condition}:{})}} : {})};
-    const answer=await ask([{role:'system',content:HELP_DECISION},{role:'user',content:JSON.stringify(situation)}]);
-    setCall(answer.call);
-    const d=readDecision(answer);
+    const propose=request?' The player also offers cover to escape to '+placeName(s,goal)+'. Add escape (boolean) to your answer. True only if you accept help and intend to leave on your own after one turn. No guaranteed arrival.':'';
+    // The wounded courier has already offered her own destination.
+    // Agreement with that exact offer needs no second decision provider.
+    const offered=request && person.courier?.goalRef===goal && person.courier.at===s.scene.at && !s.rescues?.[who];
+    let d;
+    if(offered)d={request:id,who,decision:'accept',escape:true};
+    else {
+        const answer=await ask([{role:'system',content:HELP_DECISION+propose},{role:'user',content:JSON.stringify(situation)}]);
+        setCall(answer.call);
+        d=readDecision(answer);
+    }
     const condition=d?.decision==='condition' && typeof d.condition==='string' ? d.condition.trim() : null;
     if (!d || d.request!==id || d.who!==who || !['accept','decline','condition'].includes(d.decision) || (d.decision==='condition' && (!condition || condition.length>120)) ||
-        Object.keys(d).some(k=>!['request','who','decision',...(d.decision==='condition'?['condition']:[])].includes(k))) {
+        (request && d.escape!==undefined && (typeof d.escape!=='boolean' || d.escape && d.decision!=='accept')) ||
+        Object.keys(d).some(k=>!['request','who','decision',...request?['escape']:[],...(d.decision==='condition'?['condition']:[])].includes(k))) {
         events.length=0; return result('Their decision could not be recorded. The request can be made again.');
     }
     const phase=d.decision==='accept'?'accepted':d.decision==='decline'?'declined':'conditional';
-    emit({t:'helper.agreement',d:{who,phase,via:'agreement',request:id,at:s.scene.at,turn:s.turn,quote:source,...(condition?{condition}:{})}});
+    emit({t:'helper.agreement',d:{who,phase,via:'agreement',request:id,at:s.scene.at,turn:s.turn,quote:source,...d.escape?{escapeTo:goal}:{},...(condition?{condition}:{})}});
     const name=called(s,content,who);
-    const line=phase==='accepted' ? name+' agreed to fight at his side in this fight (help, no party: no share, no claim).'
+    const departure=d.escape && request ? rescueAgreement(s,content,request) : null;
+    if(d.escape && !departure){events.length=0;return result('The agreed route is no longer available.');}
+    if(departure)emit(departure);
+    const line=departure ? rescueLine(s,departure.d,name)+' · no party share.':
+        phase==='accepted' && request ? name+' agreed only to help in this fight. No journey agreed.':
+        phase==='accepted' ? name+' agreed to fight at his side in this fight (help, no party: no share, no claim).'
         : phase==='declined' ? name+' declined to help.' : name+' will help only if: '+condition+' Not in the fight before that is met; nothing is booked.';
     return {...result(line),...(s.encounter ? {combatRequest:line} : {})};
 }

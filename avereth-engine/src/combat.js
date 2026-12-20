@@ -1,5 +1,6 @@
 import {signatureOf,announcePattern,takePattern,checkPending,patternBranch,swarmCount,rushCue,secureRope,stealCargo} from './v4/monster_patterns.js';
 import {startField, projectFieldImpact, spendField} from './v4/battlefield.js';
+import {combatMinutes} from './v4/combat_time.js';
 import { previewOnCopy } from './v4/commands.js';
 import { sharedFight, beginParticipation, hasPartner } from './combat_roles.js';
 import { protectionFamily, protectiveEffect, pruneProtection, reachProtection, renewProtection } from './v4/protection.js';
@@ -1493,6 +1494,14 @@ export function reachesThisTurn(ctx, actorId, targetId) {
 
 function npcTurn(ctx, npcId) {
     const me = ctx.enc.combatants[npcId];
+    // A person who agreed to an independent escape signals it on a real
+    // activation. A failed breakaway spends the next turn, as for any runner.
+    const rescue=ctx.state?.rescues?.[npcId];
+    if(rescue?.phase==='agreed' && helperNow(ctx.enc,npcId) && ctx.state.helpers?.[npcId]?.request===rescue.consentRef) {
+        if(me.current.departure===rescue.id)return actorFlight(ctx,npcId);
+        me.current.departure=rescue.id;
+        return {round:ctx.enc.round,actor:npcId,kind:'hold',departure:true,why:'Preparing to break away on the next turn'};
+    }
     // User29 P06: an active helper chooses, strikes, moves and flees as a companion does (never bound by group orders)
     if (sharedFight(ctx.enc) && (me.side==='hostile' || ctx.enc.participation[npcId] || helperNow(ctx.enc, npcId))) {
         const anchor=ctx.state?.entities[npcId]?.profile?.anchor;
@@ -1857,6 +1866,7 @@ function actorFlight(ctx,id) {
         if (c.side === 'hostile') c.current.resolution = {encounter:enc.id,actor:id,
             members:Object.keys(enc.participation).filter(who => enc.participation[who].to == null && !enc.combatants[who].current.defeated)};
         c.current.escaped=true;
+        if(helperNow(enc,id)) (enc.breakouts ||= {})[id]={round:enc.round,minutes:combatMinutes(enc.round),encounterId:enc.id};
         if(!enc.escaped.includes(id)) enc.escaped.push(id);
         if(enc.participation[id]) enc.participation[id].to=enc.pending_xp;
         helperOut(enc,id);

@@ -1,3 +1,4 @@
+import { rescueLine } from '../../v4/rescue.js';
 // Read-only projections for the stage books.
 import { formatClock, hash32 } from '../../util.js';
 import { rec } from '../../host.js';
@@ -34,12 +35,15 @@ export function journal(s, content) {
         if (s.quests[id] || s.objects[id] || /^(npc|mon|item|loc|room|obj|quest|contract|anchor)\./i.test(id)) return null;
         return String(id);
     };
-    return knowledgeOf(s, 'pc').flatMap(row => {
+    const journeys=Object.values(s.rescues || {}).filter(r=>label(r.personRef) && label(r.goalRef)).map(r=>({
+        subject:r.personRef,other:r.goalRef,text:rescueLine(s,r,label(r.personRef)),
+        when:when(r.metAt??r.agreedAt),stance:'Passage'}));
+    return journeys.concat(knowledgeOf(s, 'pc').flatMap(row => {
         if (!label(row.s) || !label(row.o)) return [];
         const text = propText(s, row, content, label);
         return [{ subject: row.s, other: row.o, text, when: when(row.minute),
             stance: ({ knows: 'Known', believes: 'Guess', doubts: 'Doubt' })[row.stance] || 'Report' }];
-    }).reverse();
+    }).reverse());
 }
 
 export function personIndex(s, content, entries) {

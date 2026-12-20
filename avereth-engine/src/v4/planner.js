@@ -349,7 +349,7 @@ export const ELSEWHERE_RULE = 'Attacks, sneaking and # commands are handled else
 // User29 P06 (Fachplan §6 P06, §10 F4): his request for a present person's help in one fight is the party command's act
 // help, in the planner's story and fight prompts and its parse; the vocabulary (content/commands.json) keeps the party
 // command as it was
-export const PARTY_HELP = 'help: he asks a present person outside his party to fight at his side in this one fight here (no party, no share); their answer is theirs.';
+export const PARTY_HELP = 'help: he asks a present person outside his party to fight at his side in this one fight here (no party, no share); their answer is theirs. When asking that person to break away and run to a named destination after helping, keep the full request in the quote. Only use go for Alaric himself.';
 const PARTY_LAST = ' Only what the current player actually decides.';
 /** The command vocabulary of the planner: the party command with its act help (User29 P06). */
 export function planVocab(vocab) {

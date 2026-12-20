@@ -221,6 +221,21 @@ export function applyEvent(state, e) {
         // User29 P06 (Fachplan §6 P06 item 7, §16.5): a present person's help in his next fight here, outside his party:
         // their own answer to his request (accepted, declined, conditional) or their stance shown against a foe of this
         // conflict (accepted); during the fight their stand-down or a hostile turn; spent when the fight ends ('ended')
+        case 'rescue.agreed': case 'rescue.departed': case 'rescue.advanced':
+        case 'rescue.arrived': case 'rescue.closed': case 'rescue.seen': {
+            const prior=state.rescues?.[d.personRef];
+            if (e.t==='rescue.agreed') {
+                const help=state.helpers?.[d.personRef];
+                if(help?.request!==d.consentRef || help?.phase!=='accepted' || help.at!==d.sourceRef ||
+                    ['agreed','travelling'].includes(prior?.phase))throw Error('Missing or superseded travel agreement.');
+            } else if(!prior || prior.id!==d.id || prior.goalRef!==d.goalRef ||
+                (e.t==='rescue.departed' && prior.phase!=='agreed') ||
+                (['rescue.advanced','rescue.arrived'].includes(e.t) && (prior.phase!=='travelling' ||
+                    state.clock.minute<prior.nextDue || e.t==='rescue.arrived' && prior.due!==d.arrivedAt)))
+                throw Error('Stale journey or premature arrival.');
+            (state.rescues ||= {})[d.personRef]=clone(d);
+            break;
+        }
         case 'helper.agreement':
             if (d.phase === 'ended') { if (state.helpers) delete state.helpers[d.who]; break; }
             (state.helpers ||= {})[d.who] = clone(d);

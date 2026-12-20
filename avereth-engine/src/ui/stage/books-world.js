@@ -1,3 +1,4 @@
+import { rescueLine } from '../../v4/rescue.js';
 import { esc } from '../view/components.js';
 import { knownHandle, visibleHere } from '../model/visibility.js';
 import { partyControls, tacticOptions } from '../model/party_visible.js';
@@ -178,9 +179,11 @@ export function partyBook(ctx) {
         invites.map(a => `<label class="bb-check"><input type="checkbox" data-bchange="${on(el => el.checked ? ui.invites.add(a.ref) : ui.invites.delete(a.ref))}"
         ${ui.invites.has(a.ref) ? 'checked' : ''}>${esc(name(a.ref))}</label>`).join('') + act('Invite selection', invite, 'bb-highlight') :
         note('Invitations unavailable.')),
-    title('One encounter', 'Combat support') + helpers.map(([id]) => note(name(id) + ' · agreed')).join('') +
+    title('One encounter', 'Combat support') +
+        Object.values(s.rescues || {}).filter(r=>!s.scene.concealed?.includes(r.personRef)).map(r=>note(rescueLine(s,r,name(r.personRef)))).join('') +
+        helpers.map(([id]) => note(name(id) + ' · agreed')).join('') +
         `<div class="bb-stack">${helps.map(control).join('') || note('No further requests available.')}</div>` +
-        note('Each person decides whether to help. In combat, asking costs your turn.'));
+        note('Each person decides whether to help. In combat, asking costs your turn. For independent travel use #party help Name -> Destination.'));
 }
 
 export function chronicleBook({ model, entries, tabs, ui, title, browse }) {

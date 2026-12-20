@@ -1,3 +1,4 @@
+import {watchWindows} from './objectives.js';
 import { campaignStart, parseBuild, compareBuilds } from './campaign_start.js';
 export { campaignStart, parseBuild, compareBuilds };
 import { knownRouteTarget, explicitJourneyClause } from './known_routes.js';
@@ -806,6 +807,16 @@ function postArrival(t, content, board) {
     t.events.splice(at < 0 ? t.events.length : at, 0, ...events);
 }
 
+// The combat clock is appended by the host. A departure may already be
+// several rounds old. Advance only through that same booked minute.
+function appendClock(before,content,events,clock) {
+    events.push(clock);
+    if(!Object.values(before.rescues || {}).some(r=>r.phase==='travelling') && !events.some(e=>e.t==='rescue.departed'))return;
+    const s=after(before,events);
+    const watch=watchWindows(s,content,e=>{applyEvent(s,e);events.push(e);});
+    watch(clock);
+}
+
 // ------------------------------------------------------------------------------------------------ before the narrator
 /**
  * The previous reply's extraction still pending when the next player turn is resolved: a gap (plan §3.4). Its record
@@ -941,6 +952,8 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             r.events.unshift(...native.events);
             r.events.findLast(e=>e.t==='outcome.recorded').d.outcome.party_answer=native.combatRequest;
             r.party_call=native.party_call;
+            const clock=combatClock(r.events.findLast(e=>e.t==='outcome.recorded').d.outcome);
+            if(clock)appendClock(before,content,r.events,clock);
         } else if (native) {
             r = {v:RECORD_V4,input_hash:inputHash,route:'v4',ir:irRecord(ir),events:native.events,command:native.command,...(native.party_call?{party_call:native.party_call}:{}),...(native.party_calls?{party_calls:native.party_calls}:{})};
         } else if(actionInput?.mode==='hud_roleplay' || spokenLink) {
@@ -962,7 +975,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             // a fight this round ended took its time, in every mode (one fight time whatever the narration; the extractor
             // books none for a fight turn, world.js)
             const clock = !r.action_error && outcome?.kind === 'combat' && !specialTurn(r) ? combatClock(outcome) : null;
-            if (clock) r.events.push(clock);
+            if (clock) appendClock(before,content,r.events,clock);
             if (['adaptive','mechanical'].includes(mode) && !r.command && !r.action_error && !specialTurn(r) &&
                 !ownWords(actionInput) && actionInput?.generated && actionInput.selection?.kind==='hunt.search' && outcome?.search_checks?.length) {
                 const state=after(before,r.events);
@@ -1023,7 +1036,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             // a fight his typed step ended took its time, as a HUD round's does (combat_director.js combatClock), in every mode
             if (!r.interp?.failed && !specialTurn(r)) {
                 const clock = combatClock(r.events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome);
-                if (clock) r.events.push(clock);
+                if (clock) appendClock(before,content,r.events,clock);
             }
             if (r.interp?.failed) {
                 const hard = (r.plan?.llm || []).some(x => x.error && (x.unclassified || ['unknown','remote_unknown','cancelled','aborted'].includes(x.error_kind) || (x.error_kind === 'provider' && (x.provider_retryable === false || (x.provider_retryable !== true && x.status < 500 && ![408,429].includes(x.status))))));

@@ -1,3 +1,5 @@
+import {rescueCourierEvents} from './rescue.js';
+import {cargoStatus,fieldSites} from './battlefield.js';
 import {placeWagon} from './field_cargo.js';
 // Arch-Paket 3 (§13.4.5, §13.9; K0 quarry, simplified): a world hunt's search is rolled before the reply, and so is its
 // result: one animal of the sought population with an id and values in the area (habitat = that area), a fresh trail of
@@ -170,6 +172,10 @@ export function findIndividual(s, content, q, dice, emit) {
         if (t) {
             emit({t:'anchor.bound',d:{id:t.id,key:'self',ref:id,at:q.area,turn:s.turn,how:'search'}});
             placeWagon(s,t.id,id,emit);
+            const field=fieldSites[s.places[s.scene.at]?.atlas];
+            const cargo=field?.guard===t.id && cargoStatus(s,field.anchorRef);
+            if (cargo?.phase==='site' && cargo.guard===id && cargo.at===s.scene.at)
+                rescueCourierEvents(s,content,cargo.cargoRef).forEach(emit);
         }
     }
     return { kind: 'contact', ref: ids[0], ids };

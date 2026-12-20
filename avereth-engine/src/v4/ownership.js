@@ -62,6 +62,8 @@ export function eventKind(e, s = null) {
         case 'party.agreement': case 'party.member': case 'party.claim': return 'party';
         // User29 P06 (Fachplan §6 P06, §16.5): help for one fight agreed with a present person outside the party: the party
         // domain's (no membership, no share); the story reaches it only through the engine's check of a booked ally stance
+        case 'rescue.agreed': case 'rescue.departed': case 'rescue.advanced':
+        case 'rescue.arrived': case 'rescue.closed': case 'rescue.seen':
         case 'helper.agreement': return 'party';
         case 'coin.changed': return PC(d.id) ? 'pc.coin' : 'entities';
         case 'item.changed': case 'item.equipped': return PC(d.id ?? 'pc') ? 'pc.inventory' : 'entities';
@@ -188,7 +190,7 @@ export function stateRegions(s) {
     const quests = Object.values(s.quests || {});
     const contracts = quests.filter((q) => q.kind === 'guild_contract');
     return {
-        party: j(s.party && {...s.party,members:Object.values(s.party.members).map(({lastSeen,...member})=>member)}),
+        party: j([s.party && {...s.party,members:Object.values(s.party.members).map(({lastSeen,...member})=>member)},s.rescues]),
         'pc.coin': j(sh.gold),
         'pc.inventory': j([sh.inventory, sh.equipment, held]),
         'pc.vitals': j([sh.hp, sh.mp, sh.sta, status]),

@@ -27,17 +27,25 @@ export function helperRefusal(s, id) {
     const e = s.entities?.[id];
     if (!e || e.kind !== 'npc') return 'only a person can stand with him';
     if (!living(s, id)) return 'they cannot fight (dead or unconscious)';
-    if (!s.scene.present.includes(id) || s.scene.awareness?.[id] === 'unaware') return 'they are not here, or have not noticed him';
+    if (!s.scene.present.includes(id) || s.scene.concealed?.includes(id) || s.scene.awareness?.[id] === 'unaware') return 'they are not here, or have not noticed him';
     if (inParty(s, id)) return 'they are in his party: the party decides';
     if (s.encounter?.combatants?.[id]) return 'they are in this fight already';
     if (hostileStance(s, id)) return 'they stand against him';
-    if (!conflictFoes(s).length) return 'there is no fight here to help in';
+    // A named visible territorial threat can be a courier's reason to seek
+    // cover before it attacks. Do not mark neutral quarry hostile or let it
+    // supply a reason to recruit any spectator for an unrelated fight.
+    const threat=e.courier?.dangerRef;
+    const exposed=threat && e.courier.at===s.scene.at && !s.encounter && s.scene.present.includes(threat)
+        && s.entities[threat]?.special && living(s,threat) && !s.scene.concealed?.includes(threat)
+        && s.scene.positions?.[threat]?.band && s.scene.positions[threat].cover!=='full';
+    if (!exposed && !conflictFoes(s).length) return 'there is no fight here to help in';
     return null;
 }
 
 /** the accepted help agreements that bring someone into a fight here now (spent with the fight's end, src/engine.js) */
 export function joinableHelpers(s, exclude = []) {
-    return Object.values(s.helpers || {}).filter((h) => h.phase === 'accepted' && h.at === s.scene.at && !exclude.includes(h.who) && !helperRefusal(s, h.who))
+    return Object.values(s.helpers || {}).filter((h) => h.phase === 'accepted' && h.at === s.scene.at && !exclude.includes(h.who) && !helperRefusal(s, h.who)
+        && (!s.entities[h.who].courier?.dangerRef || exclude.includes(s.entities[h.who].courier.dangerRef)))
         .map((h) => ({ id: h.who, via: h.via, ...(h.deed?{deed:true}:{}), evidence: h.evidence || h.quote || null, ...(h.foe && conflictFoes(s).includes(h.foe) ? { foe: h.foe } : {}) }));
 }
 

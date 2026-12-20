@@ -1,0 +1,234 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {setup} from '../../tools/sim/combat.mjs';
+import {loadProductContent} from '../helpers.js';
+import {applyEvent} from '../../src/state.js';
+import {playerTurn} from '../../src/engine.js';
+import {playerTurnV4} from '../../src/v4/turn.js';
+import {partyControl,partyControls} from '../../src/v4/party_actions.js';
+import {rescueCourierEvents,courierId,rescueAgreement,rescueRequest} from '../../src/v4/rescue.js';
+import {combatClock} from '../../src/v4/combat_director.js';
+import {journal} from '../../src/ui/stage/books-model.js';
+import {arrivalEvents,travelTimeEvents} from '../../src/v4/arrival.js';
+import {travelPlan} from '../../src/v4/routes.js';
+import {watchWindows} from '../../src/v4/objectives.js';
+import {restPreview} from '../../src/v4/commands.js';
+import {joinableHelpers} from '../../src/v4/fight_help.js';
+import {ownershipViolation} from '../../src/v4/ownership.js';
+const c=await loadProductContent();
+const at='loc.alderwatch.umland.bell_vale',ref='obj.w.vale.bell_wagon',person=courierId(ref);
+const town='loc.alderwatch',goal=town+'.guild_hall';
+const book=(s,events)=>{for(const e of events)applyEvent(s,e);return s;};
+const reload=s=>JSON.parse(JSON.stringify(s));
+function site(){
+    const {state:s}=setup(c,{id:'k4',pc:{level:9,class:'warrior',skills:['warrior.heavy_slash','warrior.guard']},
+        band:'SHORT',opponent:{anchor:'boar',type:'normal',level:3}},72);
+    s.places[at]={atlas:'vale-09c',id:at,name:'Bell Vale',kind:'wilderness',known:'visited',parent:'realm.valedorn_crown',realm:'realm.valedorn_crown'};
+    s.places[town].known='visited';
+    s.scene.at=at;s.scene.present.push('foe0');
+    Object.assign(s.entities.foe0,{threat:false,special:'fixture'});
+    return book(s,rescueCourierEvents(s,c,ref));
+}
+async function request(s){
+    const option=partyControls(s,c).find(x=>x.ref===person+' -> '+goal);
+    assert.ok(option);
+    const result=await partyControl(s,c,{...option,source:'#party help '+option.ref,revision:'a'},()=>assert.fail('pre-existing offer'));
+    assert.equal(result.events[1]?.t,'rescue.agreed',result.command.panels.join());
+    return book(s,result.events);
+}
+const fight=(s,intent)=>playerTurn(s,c,'',{intent,c:true});
+const engage={kind:'engage',targets:['foe0']},hold={kind:'hold'},hit={kind:'attack',skill:'warrior.heavy_slash',target:'foe0'};
+function clock(s,ev){
+    const out=[];
+    const watch=watchWindows(s,c,emit);
+    function emit(e){applyEvent(s,e);out.push(e);watch(e);}
+    emit(ev);
+    return out;
+}
+const pause=(s,minutes,kind='wait')=>playerTurnV4(s,c,'I '+kind,{c:true,skipPulse:kind==='wait',
+    commands:[{seq:1,type:'activity',kind,minutes,quote:'I '+kind}]});
+async function escaped({start=540,extra=0}={}){
+    const s=site();
+    s.clock.minute=start;
+    await request(s);
+    const opened=fight(s,engage);
+    const step=fight(opened.state,hold);
+    const {encounter:enc}=step.state;
+    assert.equal(enc.breakouts[person].round,2);
+    assert.equal(enc.participation[person],undefined);
+    assert.ok(!step.state.scene.present.includes(person));
+    assert.equal(step.state.clock.minute,start);
+    const saved=reload(step.state);
+    assert.deepEqual(book(reload(opened.state),step.events),saved);
+    let next=saved;
+    for(let i=0;i<extra;i++)next=fight(next,hold).state;
+    const end=fight(next,hit);
+    assert.ok(end.outcome.ended);
+    assert.equal(end.outcome.ended.xp_shares[person],undefined);
+    assert.equal(end.state.entities[person].fled,undefined);
+    clock(end.state,combatClock(end.outcome));
+    return end.state;
+}
+
+test('K4.4 · one living person, no automatic consent, no benefit from a hidden threat or unrelated encounter',async()=>{
+    const s=site();
+    assert.deepEqual(rescueCourierEvents(s,c,ref),[]);
+    assert.deepEqual(joinableHelpers(s,['foe0']),[]);
+    s.scene.concealed=['foe0'];
+    assert.ok(!partyControls(s,c).some(a=>a.act==='help'));
+    s.scene.concealed=[];
+    await request(s);
+    assert.deepEqual(joinableHelpers(s,['other']),[]);
+    assert.equal(joinableHelpers(s,['foe0'])[0].id,person);
+    assert.equal(rescueAgreement(s,c,{personRef:person,goalRef:goal}),null);
+    const no=fight(fight(s,engage).state,{kind:'flee'});
+    assert.ok(no.outcome.ended?.pc_escaped);
+    assert.equal(no.state.rescues[person].phase,'cancelled');
+    assert.equal(no.state.entities[person].at,at);
+    assert.ok(!no.events.some(e=>e.t==='rescue.departed'));
+});
+
+test('K4.4 · a normal helper decides on the route separately. False or omitted never grants travel',async()=>{
+    for(const answer of [{decision:'decline'},{decision:'accept'},{decision:'accept',escape:false},{decision:'accept',escape:true}]) {
+        const s=site();delete s.entities[person].courier;s.scene.threats=['foe0'];
+        let calls=0;
+        const r=await partyControl(s,c,{act:'help',ref:person,source:'Help and run to the Adventurers’ Guild hall, Alderwatch!',revision:'rv'},messages=>{
+            calls++;
+            const {who,request}=JSON.parse(messages[1].content);
+            return {content:JSON.stringify({request,who,...answer})};
+        });
+        assert.equal(calls,1);
+        assert.equal(r.events[0]?.d.phase,answer.decision==='decline'?'declined':'accepted',r.command.panels[0]);
+        assert.equal(r.events.some(e=>e.t==='rescue.agreed'),!!answer.escape,r.command.panels[0]);
+    }
+});
+test('K4.5 · longer combat does not push back departure. Boundary, chronological jump, refold and no private quest',async()=>{
+    const early=await escaped(),late=await escaped({extra:7});
+    assert.ok(late.clock.minute>early.clock.minute);
+    const r=late.rescues[person];
+    assert.equal(r.departedAt,early.rescues[person].departedAt);
+    assert.equal(r.due,r.departedAt+travelPlan(late,c,at,goal).minutes);
+    assert.ok(!r.arrivedAt);
+    const short=pause(late,r.due-late.clock.minute-1);
+    assert.equal(short.state.rescues[person].phase,'travelling');
+    assert.equal(short.state.rescues[person].lastAt,town);
+    const arrived=pause(reload(short.state),1);
+    assert.equal(arrived.state.rescues[person].arrivedAt,r.due);
+    const jump=pause(late,60);
+    assert.equal(jump.state.rescues[person].arrivedAt,r.due);
+    assert.equal(jump.events.filter(e=>e.t==='rescue.arrived').length,1);
+    assert.deepEqual(book(reload(late),jump.events),jump.state);
+    assert.equal(jump.state.entities[person].at,goal);
+    assert.equal(jump.state.scene.at,at);
+    assert.ok(!jump.state.scene.present.includes(person));
+    assert.equal(jump.state.entities.pc.sheet.gold,late.entities.pc.sheet.gold);
+    assert.deepEqual(jump.state.quests,late.quests);
+    assert.match(journal(jump.state,c)[0].text,/unconfirmed/);
+    const again=pause(jump.state,15);
+    assert.ok(!again.events.some(e=>e.t==='rescue.arrived'));
+    assert.equal(ownershipViolation({kind:'delta',type:'position'},jump.events.find(e=>e.t==='rescue.arrived'),late)?.includes('party'),true);
+    for(const event of arrivalEvents(again.state,c,{to:goal}))clock(again.state,event);
+    assert.equal(again.state.scene.present.filter(id=>id===person).length,1);
+    assert.match(journal(again.state,c)[0].text,/Arrived/);
+});
+
+test('K4.5 · immediate following uses PC travel once and has a witnessed arrival',async()=>{
+    const s=await escaped(),now=s.clock.minute,minutes=travelPlan(s,c,at,goal).minutes;
+    for(const e of arrivalEvents(s,c,{to:goal}))clock(s,e);
+    assert.ok(!s.scene.present.includes(person));
+    for(const e of travelTimeEvents(s,c,minutes))clock(s,e);
+    assert.equal(s.clock.minute,now+minutes);
+    assert.equal(s.rescues[person].metAt,s.clock.minute);
+    assert.equal(s.scene.present.filter(id=>id===person).length,1);
+});
+
+test('K4.5 · a changed link, closed hall and death stop a journey. A late live arrival retains its date',async()=>{
+    const s=await escaped();
+    const blocked=reload(s);
+    blocked.links={bar:{a:at,b:goal,both:true,feature:'lock'}};
+    blocked.features={lock:{status:'active'}};
+    assert.equal(rescueRequest(blocked,c,person,goal),null);
+    const halt=pause(blocked,60);
+    assert.equal(halt.state.rescues[person].phase,'stopped');
+    assert.equal(halt.state.entities[person].at,at);
+    assert.ok(halt.state.scene.present.includes(person));
+    assert.equal(halt.state.helpers?.[person],undefined);
+    const closed=pause(await escaped({start:1290}),60);
+    assert.equal(closed.state.rescues[person].phase,'stopped');
+    assert.equal(closed.state.entities[person].at,town);
+    const dead=reload(s);
+    clock(dead,{t:'entity.status',d:{id:person,status:'dead'}});
+    assert.equal(pause(dead,60).state.rescues[person].phase,'dead');
+    for(const offset of [-1,0,1]) {
+        const x=reload(s);
+        const r=x.rescues[person];
+        r.deadline=r.due+offset;
+        const a=pause(x,60).state;
+        assert.equal(a.rescues[person].arrivedAt,r.due);
+        assert.equal(a.rescues[person].arrivedAt<=r.deadline,offset>=0);
+        clock(a,{t:'entity.status',d:{id:person,status:'dead'}});
+        assert.equal(a.rescues[person].phase,'arrived');
+    }
+});
+
+test('K4.5 · pause risk and PULSE interruption are owned by the normal pause path alone',async()=>{
+    const s=await escaped();
+    assert.match(restPreview(s,c,{minutes:60}),/Passage due/);
+    const prior=c.rules.pulse.force;
+    try {
+        c.rules.pulse.force={open:true,kind:'strange'};
+        const cut=pause(s,60,'rest');
+        const used=cut.state.clock.minute-s.clock.minute;
+        assert.ok(cut.outcome.auth.pulse.interrupt,JSON.stringify(cut.outcome.auth.pulse));
+        assert.equal(used,cut.outcome.auth.pulse.interrupt.after_min);
+        assert.equal(cut.state.rescues[person].phase,cut.state.clock.minute>=s.rescues[person].due?'arrived':'travelling');
+        assert.equal(cut.events.filter(e=>e.t==='pulse.rolled').length,1);
+    } finally { c.rules.pulse.force=prior; }
+});
+
+import {Chat4} from './harness.js';
+import {foldChat,rec} from '../../src/host.js';
+
+test('K4.5 · native host accepts a visible courier offer without a model, folds it and reverses it on deletion',async()=>{
+    const g=new Chat4(c,{seed:7});
+    await g.player('Warrior');await g.player('Heavy Slash and Guard');
+    const before=site();
+    const history=rec(g.chat.findLast(m=>rec(m))).events;
+    history.push({t:'place.created',d:{place:before.places[at]}},
+        {t:'scene.moved',d:{at,location:before.scene.location,reset_present:true}},
+        {t:'entity.created',d:{entity:before.entities.foe0}},{t:'scene.entered',d:{id:'foe0',band:'SHORT'}});
+    history.push(...rescueCourierEvents(g.state(),c,ref));
+    const prior=g.chat.length,count=g.calls.length;
+    const r=await g.player('#party help '+person+' -> '+goal);
+    assert.equal(r.action,'panels',JSON.stringify(r.notice));
+    assert.equal(g.calls.length,count);
+    assert.equal(g.state().rescues?.[person]?.phase,'agreed',r.panels?.join());
+    assert.equal(foldChat(reload(g.chat)).state.rescues[person].goalRef,goal);
+    assert.equal(foldChat(g.chat,prior).state.rescues?.[person],undefined);
+});
+
+test('K4.4 · actual recipient, wrong place, revocation and an existing conflict',async()=>{
+    for(const arrived of [true,false]){
+        const s=site();
+        const receiverRef='npc.receiver';
+        s.entities[receiverRef]={id:receiverRef,kind:'npc',status:'alive',at:arrived?goal:town};
+        const d={who:person,via:'agreement',phase:'accepted',at,request:'agreement',escapeTo:goal};
+        applyEvent(s,{t:'helper.agreement',d});
+        const agreement=rescueAgreement(s,c,{personRef:person,goalRef:goal,receiverRef});
+        applyEvent(s,agreement);
+        const withdrawn=reload(s);
+        clock(withdrawn,{t:'helper.agreement',d:{...d,phase:'withdrawn'}});
+        assert.equal(withdrawn.rescues[person].phase,'cancelled');
+        const end=fight(fight(fight(s,engage).state,hold).state,hit);
+        clock(end.state,combatClock(end.outcome));
+        const result=pause(end.state,60).state.rescues[person];
+        assert.equal(result.phase,'arrived');
+        assert.equal(result.receivedAt,arrived?result.arrivedAt:undefined);
+    }
+    const s=fight(site(),engage).state;
+    assert.ok(!s.encounter.combatants[person]);
+    await request(s);
+    const joined=fight(s,hold);
+    assert.ok(joined.state.encounter.helpers[person]);
+    assert.ok(!joined.state.encounter.participation[person]);
+});

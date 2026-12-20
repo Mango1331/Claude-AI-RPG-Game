@@ -3735,6 +3735,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
 
     /** A known person's entry into the scene (enter, and E2-A met): the V3 entry, the .158 desk witness, their place. */
     function enterKnown(who, d) {
+        if(s.rescues?.[who]?.phase==='travelling') {
+            snap(d,'presence','Their agreed journey is still in progress.');
+            deniedPresence.add(who);
+            return;
+        }
         v3({ enter: [who] }, d);
         if (s.scene.present.includes(who)) {
             if (s.entities[who]?.kind === 'npc' && s.entities[who].at !== s.scene.at)
@@ -3750,7 +3755,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const person = s.entities[who];
         const member = s.party?.members[who];
         const combatant = s.encounter?.combatants?.[who];
-        if (person?.kind !== 'npc' || statusOf(s, who) === 'dead' ||
+        if (s.rescues?.[who]?.phase==='travelling' || person?.kind !== 'npc' || statusOf(s, who) === 'dead' ||
             (member?.mode === 'wait' && member.at !== s.scene.at) ||
             (combatant && !combatant.current.escaped && !combatant.current.defeated &&
                 (s.encounter.at || person.at || s.scene.at) !== s.scene.at)) {

@@ -1,3 +1,4 @@
+import {rescueEvents} from './rescue.js';
 // Runtime V4 .281 Etappe 12 Teil B – the objective blocks of a Guild contract v2 and the latch (D1a; Fachplan D §2.3 E3,
 // §3.3, §8.1, §8.2, §9.3, §9.4; GPT-D-01; ENT-123 O7-A). Pure readers of the folded state, no second stock. The blocks
 // themselves (REACH, RECOVER, DEFEAT, CLEAR, TARGET and any a family adds) are defined once in ./quests/blocks.js; this
@@ -93,9 +94,16 @@ export function watchWindows(s, content, emit) {
     let observing = false;
     return (event) => {
         if (observing) return;
+        // Settle due independent steps before judging the inclusive window.
+        // Generated events use the same engine-owned emitter, even on a world delta.
+        if(s.rescues && ['time.advanced','scene.moved','entity.status','helper.agreement','party.member'].includes(event.t)){
+            observing=true;
+            try { for(const step of rescueEvents(s,content,event))emit(step); }
+            finally { observing=false; }
+        }
         const change = event.t === 'quest.status';
         if (change && event.d.to === 'active') refresh();
-        if (watched.length && (change || ['quest.objective', 'scene.moved', 'time.advanced'].includes(event.t))) {
+        if (watched.length && (change || ['quest.objective', 'scene.moved', 'time.advanced', 'rescue.arrived'].includes(event.t))) {
             // Complete world effects before sampling the boundary (also for a jump over it).
             observing = true;
             try {
@@ -243,7 +251,7 @@ export function latchEvents(s, events, { haltAt = null, company = null, arriving
                 arrival = e.d.why === 'travel' ? clock : null;
                 clock -= e.d.minutes;
             }
-            minutes[i] = e.t === 'scene.moved' ? arrival ?? clock : clock;
+            minutes[i] = e.t==='rescue.arrived' ? e.d.arrivedAt : e.t === 'scene.moved' ? arrival ?? clock : clock;
         }
     }
     for (let i = 0; i < events.length; i++) {

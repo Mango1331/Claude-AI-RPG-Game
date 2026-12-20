@@ -99,6 +99,7 @@
       "dateien": [
         "tests/v4/gd5_rush.test.js",
         "tests/v4/k_opening.test.js",
+        "tests/v4/k4_rescue.test.js",
         "tests/v4/k3_raid.test.js",
         "tests/v4/k5_links.test.js",
         "tests/v4/k3_patterns.test.js",

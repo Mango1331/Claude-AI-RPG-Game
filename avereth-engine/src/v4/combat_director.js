@@ -84,7 +84,8 @@ export const COMMENT_TIMEOUT_MS = 15000;
 /** The registered cap of the source combat_since in tokens (context_sources.js); the block keeps itself within it. */
 export const SINCE_CAP = 420;
 /** The seconds one fight round stands for (combatClock): a fight of up to six rounds takes a minute. */
-export const ROUND_SECONDS = 10;
+import { ROUND_SECONDS, combatMinutes } from './combat_time.js';
+export { ROUND_SECONDS };
 /** The length a told fight moment aims at in the Kampfregie modes, in words: a guide for the narrator, never a cut. */
 export const TOLD_WORDS = Object.freeze([80, 120]);
 
@@ -303,7 +304,7 @@ export function localTurnEnd(state, content, expected = {}) {
 export function combatClock(outcome) {
     if (!outcome?.ended || outcome.not_started) return null;
     const rounds = Math.max(1, ...(outcome.records || []).map((r) => Number(r.round) || 0), Number(outcome.ended.rounds) || 0);
-    return { t: 'time.advanced', d: { minutes: Math.max(1, Math.ceil((rounds * ROUND_SECONDS) / 60)), why: 'combat', rounds } };
+    return { t: 'time.advanced', d: { minutes: combatMinutes(rounds), why: 'combat', rounds } };
 }
 
 /** What a local round's turn end booked that the player should see: seals, contracts, a Dungeon level, System lines. */

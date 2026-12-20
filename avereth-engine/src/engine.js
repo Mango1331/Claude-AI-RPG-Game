@@ -1,4 +1,5 @@
 import {patternMemory} from './v4/monster_patterns.js';
+import {rescueAfterCombat} from './v4/rescue.js';
 import { mintGear } from './gear.js';
 import { sharedFight, hasPartner } from './combat_roles.js';
 import { latchEvents, watchWindows, windowEvents } from './v4/objectives.js';
@@ -1103,7 +1104,7 @@ function attackEntries(s, content, dice, emit, enc, act, c) {
  */
 function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false } = {}) {
     emit({ t: isNew ? 'encounter.started' : 'encounter.updated', d: { encounter: enc } });
-    for (const id of Object.keys(enc.combatants)) if (id !== 'pc' && s.scene.awareness[id] !== 'aware') emit({ t: 'scene.awareness', d: { id, level: 'aware' } });
+    for (const id of Object.keys(enc.combatants)) if (id !== 'pc' && !enc.combatants[id].current.escaped && s.scene.awareness[id] !== 'aware') emit({ t: 'scene.awareness', d: { id, level: 'aware' } });
     // Only the actual attack reveals its actor. A pending commitment, the rest
     // of the pack or an attack that never resolved does not lift concealment.
     const unseen = s.scene.concealed || [];
@@ -1140,6 +1141,7 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
             for (const w of perceivers(s)) if (w !== c.id && deathFact && s.scene.awareness[w] !== 'unaware') emit({ t: 'knowledge.gained', d: { who: w, about: deathFact.id, stance: 'knows', source: 'witnessed', turn: s.turn, minute: s.clock.minute } });
         }
     }
+    if(s.rescues)rescueAfterCombat(s,enc,terminal(enc)).forEach(emit);
     const out = { board: combatBoard(enc), ended: null, levelups: [], next: null, loot: null };
     if (terminal(enc)) {
         if(sharedFight(enc)) for(const m of membersOf(s).filter(m=>m.mode==='follow')) {
@@ -1162,6 +1164,9 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
             const e = s.entities[c.id];
             if (e.sheet) for (const r of ['hp', 'mp', 'sta']) { if (c.current[r] !== undefined && c.current[r] !== e.sheet[r]) emit({ t: 'resource.changed', d: { id: c.id, resource: r, value: c.current[r], ...fullMana(e.sheet,r,c.current[r],c.fixed.max_mp,c.fixed.max_sta) } }); }
             else if (e.profile && c.current.hp !== e.profile.hp) emit({ t: 'entity.updated', d: { id: c.id, set: { ...(e.special && c.current.hp < (e.profile.hp ?? e.profile.max_hp) ? {woundedAt:s.clock.minute} : {}), profile: { ...e.profile, hp: c.current.hp } } } });
+            // A helper's departure was already booked. They are never a
+            // driven-off monster or a second quest kill.
+            if(s.rescues?.[c.id]?.encounterRef===enc.id)continue;
             // Prototype C (4.3.0-c.6.6): when Alaric got away, the foes he left behind are out of his scene too
             const companion=sharedFight(enc) && !!enc.participation[c.id];
             const lost=companion && (!!pcC.current.escaped !== !!c.current.escaped);

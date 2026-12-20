@@ -4,7 +4,7 @@ import {fieldSites,cargoStatus} from '../../battlefield.js';
 import {defineBlock,none} from '../blocks.js';
 import {reservedObjectId} from '../../anchors.js';
 import {truth} from '../../../knowledge.js';
-import {hash32} from '../../../util.js';
+import {courierId} from '../../rescue.js';
 
 const jobs = [
     {atlas:'vale-09c', species:'leaf wolf', sign:'torn herb pouch', quarry:'Thornjaw', level:7}
@@ -60,7 +60,7 @@ for(const [id,label,hit,failed] of [
             if(ref.error) return ref;
             b.extra.fieldJob={guard:site.guard,cargo:site.anchorRef,destination:site.destination,at,keys:p.keys};
         }
-        if(id==='RESCUE') b.extra.rescue={personRef:'npc.courier_'+hash32(reservedObjectId(site.anchorRef)),goalRef:site.destination};
+        if(id==='RESCUE') b.extra.rescue={personRef:courierId(reservedObjectId(site.anchorRef)),goalRef:site.destination};
         b.add({block:id,what:p.what,where:b.pl.get(at).name});
     },
     acceptWhy(s,c,q) {

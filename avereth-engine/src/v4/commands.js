@@ -321,7 +321,9 @@ export function restPreview(s, content, { minutes = null, until = null, kind = '
     const plan = pausePlan(s,content,kind,m);
     if (!plan.ok) return 'Until '+formatClock(plan.end)+' · '+stayAdvice(s,content,plan);
     const r = recoveryEvents(s, content, m, 'rest');
-    return `${m} min · ends ${formatClock(s.clock.minute + m)} if undisturbed · ${kind === 'wait' ? 'no recovery' : recoveryText(r.text)} · ${plan.label} · ${s.places?.[s.scene.at]?.name || 'Here'} · no charge for this pause`;
+    const risk=Object.values(s.rescues || {}).filter(r=>['agreed','travelling'].includes(r.phase) &&
+        r.deadline>=s.clock.minute && r.deadline<=s.clock.minute+m).map(r=>' · Passage due '+formatClock(r.deadline)+' · time continues during a pause').join('');
+    return `${m} min · ends ${formatClock(s.clock.minute + m)} if undisturbed · ${kind === 'wait' ? 'no recovery' : recoveryText(r.text)} · ${plan.label} · ${s.places?.[s.scene.at]?.name || 'Here'} · no charge for this pause`+risk;
 }
 
 function questLine(q) {

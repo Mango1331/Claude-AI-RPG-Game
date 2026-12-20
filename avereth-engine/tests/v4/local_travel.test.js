@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
 import { foldChat, rec, turnBlock } from '../../src/host.js';
 import { localTravel, familiarWay } from '../../src/v4/local_travel.js';
+import { staffedDesk } from '../../src/v4/shop_staff.js';
 import { deskStaff, promotion } from '../../src/v4/guild.js';
 import { guildActions } from '../../src/ui/stage/guild.js';
 import { atlasModel } from '../../src/ui/stage/atlas-model.js';
@@ -65,13 +66,7 @@ test('Repeated visits · board, membership and public employee survive town walk
     const s = foldChat(chat).state;
     assert.equal(Object.keys(s.entities).length,Object.keys(local.state.entities).length);
     assert.equal(promotion(s,content).eligible,false);
-    // Seed existing progress without changing the product thresholds.
-    const q = Object.values(s.quests).find(q => q.status === 'completed');
-    const log = rec(chat.at(-2)).events;
-    for(let i=1;i<content.rules.guild.promotion_contracts;i++)
-        log.push({t:'quest.created',d:{quest:{...q,id:'quest.previous_'+i}}});
-    log.push({t:'level.up',d:{id:'pc',level:15,free_points:0,favored:[],xp_after:0}});
-    const member = foldChat(chat).state;
+    const member = preparePromotion(chat);
     const p = promotion(member,rules);
     assert.ok(p.eligible,p.reason);
     const choice = {kind:'guild.promote',rank:member.guild.membership.rank};
@@ -119,3 +114,59 @@ test('Leave unsafe, new, interrupted, ambiguous and edited walks to narration wi
     assert.equal(trip.result.action,'context');
     assert.ok(!trip.record.travel_local);
 });
+
+function preparePromotion(chat) {
+    const s = foldChat(chat).state;
+    // Seed existing progress without changing the product thresholds.
+    const q = Object.values(s.quests).find(q => q.status === 'completed');
+    const log = rec(chat.at(-2)).events;
+    for(let i=1;i<content.rules.guild.promotion_contracts;i++)
+        log.push({t:'quest.created',d:{quest:{...q,id:'quest.previous_'+i}}});
+    log.push({t:'level.up',d:{id:'pc',level:15,free_points:0,favored:[],xp_after:0}});
+    return foldChat(chat).state;
+}
+
+for (const [kind,index] of [['quest.turn_in',25],['quest.accept',13],['guild.promote',27],['board.read',11]]) {
+    test('GPT-325-02 · Glassmere HUD, availability and public board · '+kind, async () => {
+        const base = clone(local.chat.slice(0,index));
+        const s = kind==='guild.promote' ? preparePromotion(base) : foldChat(base).state;
+        const choice = kind==='guild.promote' ? {kind,rank:s.guild.membership.rank} : rec(local.chat[index]).action_input.selection;
+        const [id] = deskStaff(s);
+        const rules = structuredClone(content);
+        rules.rules.pulse.force = {open:false};
+        // Let the level-up's class offer run before testing the counter.
+        if (kind==='guild.promote') await playHud(base,rules,settings,{kind:'board.read'});
+        const update = set => ({t:'entity.updated',d:{id,set}});
+        for (const [reason,event] of [
+            ['named',update({name:'Mara'})],
+            ['concealed',{t:'scene.concealed',d:{ids:[id]}}],
+            ['away',update({away:true})],
+            ['dead',{t:'entity.status',d:{id,status:'dead'}}],
+            ['unaware',{t:'scene.awareness',d:{id,level:'unaware'}}],
+            ['elsewhere',update({at:town})],
+            ['ambiguous',{t:'entity.created',d:{entity:{...s.entities[id],id:'npc.second_clerk'}}}],
+        ]) {
+            const chat = clone(base);
+            rec(chat.at(-2)).events.push(event);
+            const {state:before,errors} = foldChat(chat);
+            assert.deepEqual(errors,[]);
+            assert.equal(staffedDesk(before),reason==='named',reason);
+            const {calls,result,state,record} = await playHud(chat,rules,settings,choice);
+            assert.deepEqual(Object.keys(state.entities),Object.keys(before.entities),reason);
+            if (kind==='board.read' || reason==='named') {
+                assert.equal(result.action,'panels',reason);
+                assert.deepEqual(calls,[]);
+                if (kind==='board.read') assert.ok(record.events.some(e=>e.t==='board.shown'));
+            } else {
+                assert.equal(result.action,'context',reason);
+                assert.deepEqual(calls,['narrator','extract']);
+                assert.match(result.context.text,/No contract, payment or promotion was booked/);
+                assert.equal(state.entities.pc.sheet.gold,before.entities.pc.sheet.gold);
+                assert.equal(state.entities.pc.sheet.xp,before.entities.pc.sheet.xp);
+                assert.equal(state.guild.membership.rank,before.guild.membership.rank);
+                if (choice.quest) assert.equal(state.quests[choice.quest].status,before.quests[choice.quest].status);
+                assert.ok(!record.events.some(e=>['quest.status','guild.promoted','transaction.completed','xp.changed'].includes(e.t)));
+            }
+        }
+    });
+}

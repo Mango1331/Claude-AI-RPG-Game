@@ -317,3 +317,83 @@ test('GPT-324-01/02 · legacy Razor Cut offers and names inherit only missing we
     assert.match(details,/Requires a dagger or a sword/);
     assert.equal(saved.skill_defs[offer.skill.id].weapon_families, undefined);
 });
+
+// The pre-.324 catalogue had no family on Razor Cut. Generate real offers
+// against that entry, including the later evolution of an already saved combo.
+const cut = 'rogue.razor_cut', guard = 'warrior.guard';
+function oldCutOffer(evolve) {
+    const old = structuredClone(c);
+    delete old.skills.get(cut).weapon_families;
+    const s = rogue('Evasive Step + Fan of Blades'), sh = s.entities.pc.sheet;
+    for (const id of [cut, guard]) sh.skills[id] = {prof:1, pp:0};
+    const book = events => events.forEach(e => applyEvent(s,e));
+    function offer() {
+        book(skillEvidence(s,old));
+        book(offerSkills(s,old,skillDrafts(s,old)).events);
+        const d = s.decisions.find(d => d.kind === 'skill');
+        assert.equal(d.skill.base_skill,cut);
+        assert.equal(d.skill.weapon_families,undefined);
+        return d;
+    }
+    for (const fight of ['one','two','three'])
+        book([{t:'growth.noted',d:{fight,marks:{},pairs:[cut+'+'+guard]}}]);
+    const combo = offer();
+    assert.equal(combo.skill.name,'Guarded Razor Cut');
+    assert.equal(combo.replaces,undefined);
+    if (evolve) {
+        book(acceptSkill(s,old,combo.id).events);
+        const id = combo.skill.id;
+        sh.level = 15;
+        sh.skills[id].prof = 5;
+        for (const fight of ['four','five'])
+            book([{t:'growth.noted',d:{fight,marks:{[id]:{prof:5,patterns:[]}}}}]);
+        const rank = offer();
+        assert.equal(rank.replaces,id);
+        assert.equal(rank.skill.name,'Ascendant Guarded Razor Cut');
+    }
+    return JSON.parse(JSON.stringify(s));
+}
+
+for (const evolve of [false,true]) test('GPT-325-01 · reload and accept legacy '+(evolve?'dynamic evolution':'combination')+' once', () => {
+    const s = oldCutOffer(evolve);
+    const offer = s.decisions.find(d => d.kind === 'skill');
+    const before = structuredClone(s);
+    const result = acceptSkill(s,c,offer.id);
+    assert.ok(result.events,result.refuse);
+    assert.deepEqual(s,before);
+    result.events.forEach(e => applyEvent(s,e));
+    const saved = JSON.parse(JSON.stringify(s)), id = offer.skill.id;
+    const sh = saved.entities.pc.sheet;
+    assert.deepEqual(saved.skill_defs[id].weapon_families,K(cut).weapon_families);
+    assert.match(skillDetails(saved,c,id),/Requires a dagger or a sword/);
+    assert.ok(sh.skills[cut] && sh.skills[guard]);
+    assert.equal(sh.skills[id].prof,evolve?5:1);
+    if (evolve) {
+        assert.ok(!sh.skills[offer.replaces]);
+        assert.equal(sh.skill_history.at(-1).id,offer.replaces);
+    }
+    assert.equal(saved.growth.evidence[offer.evidence].status,'accepted');
+    assert.ok(!saved.decisions.some(d => d.id===offer.id));
+    assert.ok(acceptSkill(saved,c,offer.id).refuse);
+});
+
+test('GPT-325-01 · legacy family recovery requires matching evidence, root and replacement', () => {
+    for (const evolve of [false,true]) {
+        const original = oldCutOffer(evolve);
+        for (const edit of [
+            d => d.skill.weapon_families = ['heavy'],
+            d => d.skill.offhand = 'shield',
+            d => d.skill.base_skill = 'rogue.piercing_thrust',
+            d => delete d.skill.base_skill,
+            (d,s) => { d.replaces = cut; s.entities.pc.sheet.skills[cut].prof = 5; },
+            (d,s) => s.growth.evidence[d.evidence].decision = 'dec.unrelated',
+            (d,s) => delete s.entities.pc.sheet.skills[evolve?d.replaces:guard],
+        ]) {
+            const s = structuredClone(original), d = s.decisions.find(x => x.kind==='skill');
+            edit(d,s);
+            const before = structuredClone(s);
+            assert.ok(acceptSkill(s,c,d.id).refuse,String(edit));
+            assert.deepEqual(s,before);
+        }
+    }
+});

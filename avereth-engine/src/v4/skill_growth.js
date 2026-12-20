@@ -277,7 +277,22 @@ export function acceptSkill(s, content, ref) {
     const ev = evidenceOf(s)[offer.evidence];
     if (!ev || ev.status !== 'offered') return no(`${offer.skill.name} is no longer offered`);
     const sheet = s.entities.pc.sheet;
-    const def = offer.replaces && offer.replaces === offer.skill.base_skill ? resolvedSkill(content, offer.skill) : offer.skill;
+    const def = resolvedSkill(content, offer.skill);
+    // Old offers lack the catalogue family. The evidence names the actual
+    // parent, which may itself be dynamic. Only evolutions replace it.
+    const parent = skillOf(content, ev.skill, s);
+    const inherited = !parent?.basic && !parent?.weapon_attack && parent?.weapon_families;
+    if (offer.skill.weapon_families === undefined && (def.weapon_families || inherited)) {
+        const root = parent?.base_skill || parent?.id;
+        const pair = ev.kind === 'combination' && typeof ev.pair === 'string' && combination(s, content, ev.pair);
+        const matches = ev.kind === 'evolution' ? offer.replaces === ev.skill
+            : pair && !offer.replaces && pair.base === ev.skill && pair.other === ev.with &&
+                pair.step === ev.step && sheet.skills[ev.with];
+        if (ev.decision !== offer.id || offer.development !== ev.kind || !matches ||
+            !sheet.skills[ev.skill] || root !== def.base_skill || !inherited ||
+            JSON.stringify(inherited) !== JSON.stringify(def.weapon_families))
+            return no(`${def.name} no longer matches the offered development`);
+    }
     const from = offer.replaces ? sheet.skills[offer.replaces] : null;
     if (offer.replaces && !from) return no(`he no longer has ${offer.replaces_name || offer.replaces}`);
     if (offer.replaces && (from.prof || 1) < 5) return no(`${offer.replaces_name} is not at P5`);

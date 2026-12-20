@@ -55,7 +55,11 @@ function hallStaff(s,hall) {
 
 function onDuty(s,e) {
     const role=truth(s,e.id,'occupation')[0];
-    return e.at===s.scene.at && e.home===s.scene.at && !e.away && !e.left && e.met!==false &&
+    // Older narrated visits can lack at/home. Presence supplies missing
+    // location data only here, never a conflicting location or an absence.
+    const here=s.scene.present.includes(e.id);
+    const matches=place=>place===s.scene.at || (here && place==null);
+    return matches(e.at) && matches(e.home) && !e.away && !e.left && e.met!==false &&
         statusOf(s,e.id)==='alive' && !s.party?.members?.[e.id] && !s.scene.concealed?.includes(e.id) &&
         s.scene.awareness[e.id]!=='unaware' && role && (!role.visibility || role.visibility==='public') && DESK_ROLE.test(role.o);
 }

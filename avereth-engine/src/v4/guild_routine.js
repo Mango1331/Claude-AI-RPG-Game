@@ -4,7 +4,7 @@ import { naturalText } from '../action_text.js';
 import { applyEvent } from '../state.js';
 import { previewCommand } from './commands.js';
 import { hallOf, listedToday, listingsOf, membership, settlementOf } from './domain.js';
-import { deskStaff, slipMarks } from './guild.js';
+import { slipMarks } from './guild.js';
 
 const ROUTINES = ['guild.register', 'guild.promote', 'quest.accept', 'quest.turn_in', 'board.read'];
 
@@ -15,10 +15,8 @@ export function guildRoutine(input, state, content) {
         || !ROUTINES.includes(input.selection?.kind) || !hallOf(state, state.scene.at)
         || input.text !== naturalText(input.selection, state, content)) return null;
     if (input.selection.kind === 'quest.accept' && !state.quests?.[input.selection.quest]?.shown) return null;
-    // A public board needs no attendant. Leave an empty or ambiguous
-    // counter to narration, including a member asking for a promotion.
-    if (['quest.accept','quest.turn_in','guild.promote'].includes(input.selection.kind) &&
-        deskStaff(state).length !== 1) return null;
+    // The command checks the desk before booking. Falling back to a
+    // narrated turn here would still execute the requested transaction.
     return input.selection;
 }
 

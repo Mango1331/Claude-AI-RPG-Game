@@ -1,3 +1,4 @@
+import { staffedDesk } from './shop_staff.js';
 import {chartedTrip} from './atlas_access.js';
 import { equipmentEvent } from '../gear.js';
 import { coinMove } from './cash.js';
@@ -3344,6 +3345,10 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const halted = !cutShort && ctx.halt != null && (c.seq ?? 0) > ctx.halt.seq;
         // Korrekturrunde 1 (K1-01): a step at the end of his way that waits for someone or something (waitingWay) is not done now
         const condWay = envx.c && !cutShort && !halted && (DEPENDENT_STEPS.has(c.type) || invitation) ? waitingWay(s, ctx, c) : null;
+        // A mechanical Guild request needs one available public attendant.
+        // Leave the board independent and clarify before any payout or seal.
+        const missingDesk = envx.panelUnlessOpen && ['quest.accept','quest.turn_in','guild.promote'].includes(c.type)
+            && !staffedDesk(s);
         const r = roadHalted ? { status: 'refused', reason: 'road halted', line: `NOT DONE — ${quoted}: what stopped him on the road in step ${ctx.pulse.haltedAt} came first (THE ROAD); he decides again. Nothing of it was booked; do not tell it as done.` }
             : cutShort ? { status: 'refused', reason: 'rest interrupted', line: `NOT DONE — ${quoted}: what ended his pause in step ${ctx.pulse.interruptedAt} came first (REST INTERRUPTED); he decides again. Nothing of it was booked; do not tell it as done.` }
             : halted ? { status: 'refused', reason: 'walk stopped', line: `NOT DONE — ${quoted}: the walk of step ${ctx.halt.seq} stops in ${placeName(s, ctx.halt.at)}, where ${ctx.halt.by === 'encounter' ? 'the encounter told there meets him' : 'the hidden danger told there catches him'}; he decides again. Nothing of it was booked, and it does not happen in this reply.` }
@@ -3355,6 +3360,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
             : fraction != null ? { status: 'refused', reason: 'no whole amount', line: `NOT DONE — ${quoted}: ${fraction} is no whole number of gold (gold is counted in whole coins). Nothing changes hands and he has agreed to no price; the other side may name its own price.` }
             : otherCoin ? { status: 'clarify', reason: 'other coin', line: `CLARIFY — ${quoted} names money in another coin (silver, copper or a coin of other lands); gold is the only coin of Avereth and nothing is converted: how much gold does he mean? Nothing changes hands and he has agreed to no price.` }
             : overdrawn.has(c) ? {status:'refused',reason:'insufficient whole units',line:`NOT ALLOCATED — these actions together require more ${s.objects[c.object].name} than he holds. None of those portions changed hands or were used; the rest of his turn may proceed.` }
+            : missingDesk ? { status: 'refused', reason: 'guild desk unavailable', line: 'GUILD DESK — It is unclear who can help him at the counter. Clarify that first. No contract, payment or promotion was booked.' }
             : invitation ? yield* resolveInvitation(s,c,booking,envx.dice)
             : h ? h(s, content, c, ctx, booking, envx) : { status: 'refused', reason: `unknown command ${c.type}`, line: null });
         // 4.3.0-c.6.6.3: a step that builds on one the story still decides (a take from someone's keeping) follows it there

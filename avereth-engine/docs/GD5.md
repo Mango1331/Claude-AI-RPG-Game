@@ -13,3 +13,9 @@ test:quick -- regeln e6_quests mv317_world mit 213/213 in 9,2 s einschließlich 
 Basis 129d66b117f98701c828a3758472738e50e15bfe. R1 prüft die ganze Zeit vor Buchung. Belegte Gruppe im dynamischen Gasthauszimmer zum Tabellenpreis je Zimmer für 1440 Minuten, Nachtbetrieb, Einzelbeleg bei nicht näher benannter Leistung. Keine stillen Käufe. Gildenbank 06–22 Uhr kumulativ 120 Minuten je Tag und Halle für den Spieler. Ohne Innenbeleg bleibt eine bloße Ladenadresse Vorplatz. Freies Außenlager, #wait ohne Heilung. Echte Gastbelege verwenden service.granted. Der Wegvorschlag ist eine Auskunft, Reise und Zahlung brauchen Zustimmung.
 
 Review fand die Verwechslung eines Geschäftsnamens mit der Innenseite. welt handel regeln e6_quests zuerst 509/511, danach stage_routes e6_quests gd5 u38_practice 33/33 in 4,4 s inklusive echter Kaufkette und Refold. E6 prüft die Uhr jetzt mit explizitem Gastrecht, neuer Negativfall ohne dieses Recht. Risiko verbleibt bei unklaren generierten Orten, Fremdangeboten für Gruppen und freier Sprachinterpretation. Nächster Schritt R2.
+
+## GD5 2b · PULSE über geplante Pausen verteilen und echte Wiederholung fortschreiben
+
+Basis 2424177c40fe3b8ef8c5dfe835186397a7b8f9fc. Ein Fenster je bekannter Folge ohne Bedingung, Orts- oder Schutzwechsel. Schnitt im betroffenen Schritt, getrennte Rundung pro gebuchter Ruhe, keine Würfe pro Stunde. Unterbrechung beendet den Block. Zeit bis zu einem später spontan gewählten Ende wird nicht nachträglich bewertet.
+
+test:quick -- pulse camp gd5 u38_practice stage_routes e6_quests 80/80 in 9,2 s. 128 Startpaare zu 480 gegen 15+60+405 Minuten mit identischer Uhr, ein Ereignis. Review der Langkette 60+60+360+1440+1440 bestätigt eine Entscheidung auch über mehrere Tage. Damit bleibt fortgesetztes Ruhen ohne Unterbrechung unbegrenzt geschützt. Eine neue Blockgrenze braucht laut Gegenreview einen gesonderten Beschluss. Nächster Schritt B.

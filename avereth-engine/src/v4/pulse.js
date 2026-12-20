@@ -234,13 +234,17 @@ export function pulsePause(ctx, c, minutes, s) {
  * after_min minutes and their recovery only; at_end: under rules.pulse.pause.interrupt_min the pause is booked in full
  * and the event meets him as it ends), else null. Either way a cut stops the later steps of the message.
  */
-export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered, dice = null) {
+export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered, dice = null, parts = []) {
     const P = ctx.pulse;
     if (!P || !pausing(s, c) || !(minutes > 0)) return null;
     pulsePause(ctx, c, minutes, s);
     // a leg authorized earlier in the message is the first exposure (pulseFinish decides it); a second pause keeps the
     // first one's decision
-    if (P.claim || P.legs.length) return null;
+    if (P.claim || P.legs.length) return P.claim?.d?.interrupt?.seq === c.seq ? P.claim.d.interrupt : null;
+    if (parts.length > 1) {
+        minutes = parts.at(-1).offset + parts.at(-1).minutes;
+        P.pauses.at(-1).minutes = minutes;
+    }
     const exposure = { type: 'pause', seq: c.seq ?? 0, pause: P.pauses.at(-1), command: c };
     P.claim = settle(s, content, ctx, emit, ordered, exposure, true);
     const d = P.claim.d;
@@ -261,8 +265,9 @@ export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered, dice
     // m in [edge, M - edge] (30 min: 15; 31 min: 15 or 16), its own key: the clock and the step do not move it
     const after = atEnd ? minutes : edge + draw(s, 'pulse.at', minutes - 2 * edge + 1);
     // later: how many later steps of the message this cut stops (resolveCommands refuses them, 'rest interrupted')
-    const later = (ordered || []).filter((x) => (x.seq ?? 0) > exposure.seq).length;
-    const cut = { seq: exposure.seq, kind: c.kind, after_min: after, of_min: minutes, at_end: atEnd, cause: d.kind, minute: s.clock.minute + after, later, ...(d.wander ? { who: d.wander.who, many: d.wander.many } : {}),
+    const hit = parts.find(p=>after <= p.offset + p.minutes) || {seq:exposure.seq, kind:c.kind, offset:0, minutes};
+    const later = (ordered || []).filter((x) => (x.seq ?? 0) > hit.seq).length;
+    const cut = { seq: hit.seq, kind: hit.kind, after_min: after-hit.offset, of_min: hit.minutes, at_end: after === hit.offset+hit.minutes, cause: d.kind, minute: s.clock.minute + after, later, ...(d.wander ? { who: d.wander.who, many: d.wander.many } : {}),
         ...(d.cue ? { cue: d.cue } : {}) };
     // .278 B1 (1D, GPT-B-03): a danger that comes upon a watched camp meets the watch's perception (the engine's existing
     // check, Core #8: the best watcher's Detection Score against a stealthy approach, rules.pulse.pause.watch); one roll of
@@ -280,10 +285,10 @@ export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered, dice
     } else if (watchers.length) cut.watch = { who: watchers.map((w) => w.id), by: null, seen: null };
     d.interrupt = cut;
     d.halt = true;
-    P.interruptedAt = exposure.seq;
+    P.interruptedAt = hit.seq;
     // the decision and its cut go into the record before the pause's time and recovery
     emitDecision(s, content, emit, P.claim);
-    return cut;
+    return cut.seq === c.seq ? cut : null;
 }
 
 // Extend one PULSE decision only across consecutive, fully priced journeys.
@@ -910,7 +915,7 @@ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
     const plan=exposure.type==='travel' && typeof target==='string' && travelPlan(s,content,s.scene.at,target);
     const mapped=mappedRoad(plan);
     // Repeating "continue" cannot skip a paid stretch after a halt.
-    let reason = (mapped && P.reason==='repeat'?null:P.reason) || dynamicReason(s, ctx, ordered, exposure, early);
+    let reason = ((mapped || exposure.type === 'pause') && P.reason==='repeat'?null:P.reason) || dynamicReason(s, ctx, ordered, exposure, early);
     const held = !reason ? heldThreats(s, exposure.leg?.go) : [];
     if (!reason && held.length) reason = 'held';
     let d = null;

@@ -255,6 +255,25 @@ export function untilMinutes(content, s, until) {
 /** The steps that wait for a confirmed arrival when a GO of the same message comes first (the "arrival pending" rule). */
 export const AFTER_TRAVEL_TYPES = Object.freeze(['activity', 'attempt', 'take', 'use', 'trade', 'pay', 'equip', 'unequip']);
 
+// Only unconditional contiguous pauses with identical protection can share the forecast.
+function pauseParts(s, content, c, ordered) {
+    const parts = [];
+    let offset = 0, seats = 0;
+    for (const step of ordered.slice(ordered.findIndex(x=>x.seq===c.seq))) {
+        if (step.type !== 'activity' || !PAUSE_KINDS.has(step.kind) || step.after || step.relation ||
+            step.watch !== c.watch || step.shelter !== c.shelter) break;
+        const view = {...s,clock:{minute:s.clock.minute+offset}};
+        const minutes = engineMinutes(content,view,step);
+        if (!minutes) break;
+        const plan = pausePlan(view,content,step.kind,minutes);
+        if (!plan.ok || (plan.seat && seats + minutes > plan.available)) break;
+        if (plan.seat) seats += minutes;
+        parts.push({seq:step.seq,kind:step.kind,offset,minutes});
+        offset += minutes;
+    }
+    return parts;
+}
+
 export function engineMinutes(content, s, c) {
     const t = content.rules.time;
     if (Number.isInteger(c.minutes) && c.minutes > 0) return c.minutes;
@@ -1934,7 +1953,8 @@ const HANDLERS = {
         // PULSE package C (src/v4/pulse.js pulseClaimPause, plan §6 C): a pause the engine books is decided before its
         // time and recovery: an open window that cuts it short books only the minutes he rested (and their recovery)
         const pause = envx?.c && PAUSE_KINDS.has(c.kind) ? engineMinutes(content, s, c) : null;
-        const cut = pause && ctx.pulse ? pulseClaimPause(s, content, ctx, emit, c, pause, ctx.env.commands, envx?.dice || null) : null;
+        const parts = pause && ctx.pulse && !ctx.pulse.claim ? pauseParts(s,content,c,ctx.env.commands) : [];
+        const cut = pause && ctx.pulse ? pulseClaimPause(s, content, ctx, emit, c, pause, ctx.env.commands, envx?.dice || null,parts) : null;
         const cap = cut && !cut.at_end ? Math.ceil(cut.after_min * t.minutes_factor)
             : c.until ? untilMinutes(content, s, c.until) : c.minutes ? Math.ceil(c.minutes * t.minutes_factor) : t.default_cap_min;
         ctx.auth.timeCap = Math.max(ctx.auth.timeCap, cap);

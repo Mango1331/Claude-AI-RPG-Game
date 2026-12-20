@@ -125,6 +125,7 @@
     "welt": {
       "schutz": "Welt, Reise und Atlas: Ortsintegrität, Unterkunft, Personen und Namen, lebendige Welt, Erinnerungsfilter, Erzählerkontext und Streaming, Atlas und Reise-Navi.",
       "dateien": [
+        "tests/v4/gd5_pulse.test.js",
         "tests/v4/gd5_stays.test.js",
         "tests/ui/living_world_context.test.js",
         "tests/ui/stage_atlas.test.js",

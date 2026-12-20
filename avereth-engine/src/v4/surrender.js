@@ -40,7 +40,7 @@ export function surrenderAssets(state, content) {
     const refs = new Set([...Object.keys(sheet.inventory || {}).map(k=>state.objects[k] ? k : 'item.'+k), ...Object.keys(state.objects || {})]);
     for (const ref of refs) {
         const qty = heldUnits(state,ref), item = tradeObject(state,content,ref);
-        if (qty > 0 && item) assets.push({object:ref, name:item.name, qty});
+        if (qty > 0 && item && !item.fieldCargo) assets.push({object:ref, name:item.name, qty});
     }
     return assets;
 }

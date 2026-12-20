@@ -26,6 +26,7 @@ import { clone, normText, hash32, oneOfKind, slug } from '../util.js';
 import { atlasPlaces } from './geography.js';
 import { NUMBER_WORDS } from '../economy.js';
 import { applyLivingEvent, clearTarget } from './living.js';
+import { cargoStatus } from './battlefield.js';
 import { applyAnchorEvent } from './anchors.js';
 
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
@@ -239,6 +240,16 @@ export function applyDomainEvent(state, e) {
         case 'object.moved': {
             const o = state.objects[d.id];
             if (!o) throw new Error(`unknown object ${d.id}`);
+            if (o.fieldCargo) {
+                const lot=o.fieldCargo, cargo=cargoStatus(state,o.source.anchor);
+                if (cargo?.cargoRef!==d.id || d.qty!=null || d.split || d.sold_to || d.paid_each!=null || lot.receipt || !lot.doses)
+                    throw Error('Sealed cargo changed '+d.id);
+                if (d.fieldTransfer==='received' && cargo.phase==='carried' && state.scene.at===cargo.destination &&
+                    d.to?.entity!=='pc' && state.scene.present.includes(d.to?.entity) && state.entities[d.to.entity]?.status==='alive') {
+                    lot.receipt={receivedAt:state.scene.at,recipientRef:d.to.entity,minute:state.clock.minute,turn:state.turn};
+                } else if (!(d.fieldTransfer==='carried' && lot.secured && o.holder.loc===state.scene.at && d.to?.entity==='pc'))
+                    throw Error('Unconfirmed shipment transfer '+d.id);
+            }
             // .179 (GPT review of .178 §3.4, D5): laid_by_pc says the last move was his own laying it down (out of his
             // hands to a place); any other move clears it (the shopkeeper who shelves what he sold him). had_pc stays
             // what it was: ever his
@@ -287,6 +298,7 @@ export function applyDomainEvent(state, e) {
         }
         // Prototype C (4.3.0-c.6.6.4): more of the same stack (loot of the same material and Rank)
         case 'object.added': {
+            if (state.objects[d.id]?.fieldCargo) throw Error('Sealed cargo '+d.id);
             const o = state.objects[d.id];
             if (!o) throw new Error(`unknown object ${d.id}`);
             // Real new units enlarge this batch. Moving existing units back never passes through object.added.
@@ -300,6 +312,7 @@ export function applyDomainEvent(state, e) {
             break;
         }
         case 'object.consumed': {
+            if (state.objects[d.id]?.fieldCargo) throw Error('Sealed cargo '+d.id);
             const o = state.objects[d.id];
             if (!o) throw new Error(`unknown object ${d.id}`);
             if (d.qty && d.qty < (o.qty ?? 1)) o.qty -= d.qty;

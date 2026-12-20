@@ -27,7 +27,7 @@ export function additionalContainerReturn(q, clause) {
 }
 
 function cargoMatches(s, q, o, x) {
-    if (x.id?.startsWith('obj.slip.')) return false;
+    if (x.fieldCargo || x.id?.startsWith('obj.slip.')) return false;
     const bound = x.for_quests?.includes(q.id);
     if (x.for_quests?.length && !bound) return false;
     const want = words(o.what), have = words(x.name);

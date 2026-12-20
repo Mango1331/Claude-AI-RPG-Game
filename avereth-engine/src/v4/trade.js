@@ -285,7 +285,7 @@ export function purchaseDecisionMatches(d, offer, picks) {
 // K2 (pilot 01 B5, .175): goods the story shows before they are sold (the Primer in the case by the window) are a
 // physical object of the place or of the seller. An offer line for exactly that thing names it (lines[].object), and
 // buying it moves that object (or the bought part of its stack) to him instead of creating a second one.
-const physical = (s, o, { seller, at }) => !!o && o.holder?.entity !== 'pc' && !o.laid_by_pc && !(o.for_quests || []).length
+const physical = (s, o, { seller, at }) => !!o && !o.fieldCargo && o.holder?.entity !== 'pc' && !o.laid_by_pc && !(o.for_quests || []).length
     && ((seller && o.holder?.entity === seller) || (at && o.holder?.loc === at));
 /**
  * Nutzertest N7 SHOWN-01 (N6-R-42008 #56–#58, D3/D4: the engine protects possession, the item counts and is not copied):
@@ -1045,6 +1045,7 @@ export function bookSale(s, emit, { items = null, ref, units, buyer, gold, what,
     if (unbooked) return { error: unbooked };
     if (purse !== null && purse < gold) return { error: `${s.entities[buyer]?.name || buyer} has only ${purse} gold, not the ${gold} gold of the price` };
     const lot = (items || [{ ref, units, splitId }]).map(it => ({ ...it, ref: objectRef(s, it.ref) }));
+    if (lot.some(it=>s.objects[it.ref]?.fieldCargo)) return {error:'Sealed shipments are not merchandise'};
     if (!lot.length || new Set(lot.map(it => it.ref)).size !== lot.length) return { error: 'empty or duplicate sale lines' };
     // CP318-03 (.319): arrows his quiver conjured are no ware, on any path of a sale (an old or a told bid, a mixed lot)
     const fade = lot.find((it) => conjured(s.objects[it.ref]));

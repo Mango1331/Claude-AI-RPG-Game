@@ -2,10 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {setup} from '../../tools/sim/combat.mjs';
 import {loadProductContent} from '../helpers.js';
-import {attackAction, damagePreview, initEncounter} from '../../src/combat.js';
+import {attackAction, damagePreview, initEncounter, orderedPhase} from '../../src/combat.js';
 import {placeActor} from '../../src/party_line.js';
-import {fieldEdge, projectFieldImpact} from '../../src/v4/battlefield.js';
+import {cargoStatus, fieldEdge, fieldProblems, projectFieldImpact} from '../../src/v4/battlefield.js';
 import {applyEvent} from '../../src/state.js';
+import {establishAnchorEvents} from '../../src/v4/anchors.js';
+import {cargoReceiver, placeWagon} from '../../src/v4/field_cargo.js';
+import {previewOnCopy} from '../../src/v4/commands.js';
+import {staffGuildDesk} from '../../src/v4/shop_staff.js';
 
 const c=await loadProductContent();
 const spell='mage.flame_lance';
@@ -53,11 +57,6 @@ test('Moving over the gap, an immediate return, and arrival from the other bank'
     assert.equal(fieldEdge(fresh),0.5);
     assert.ok(projectFieldImpact(fresh,'foe0','pc',{}));
 });
-
-import {establishAnchorEvents} from '../../src/v4/anchors.js';
-import {placeWagon} from '../../src/v4/field_cargo.js';
-import {cargoStatus, fieldProblems} from '../../src/v4/battlefield.js';
-import {orderedPhase} from '../../src/combat.js';
 
 function wagon({concealed=false}={}) {
     const ctx=fight('vale-09c'), s=ctx.state, emit=e=>applyEvent(s,e);
@@ -111,4 +110,46 @@ test('Last dose absorbs the crossing even with a barrier. Bypassing and full cov
     applyEvent(s,{t:'encounter.started',d:{encounter:enc}});
     assert.equal(cargoStatus(s).phase,'empty');
     assert.equal(encounter(ctx).field.stock,0);
+});
+
+test('Recovery needs a secured site. Only the present clerk can take one sealed case, exactly once',()=>{
+    const ctx=wagon(), {state:s,enc}=ctx;
+    const {cargoRef:object,destination}=cargoStatus(s);
+    const command=(type,opts={})=>previewOnCopy(s,c,{type,object,...opts});
+    assert.equal(command('take').status,'refused');
+    enc.combatants.foe0.current.hp=1;
+    attackAction(ctx,'pc','foe0',spell);
+    const emit=e=>applyEvent(s,e);
+    emit({t:'encounter.started',d:{encounter:enc}});
+    assert.equal(command('take').status,'refused');
+    emit({t:'encounter.ended',d:{}});
+    assert.ok(cargoStatus(s).secured);
+    assert.equal(command('take').status,'resolved');
+    assert.equal(cargoStatus(s).phase,'carried');
+    assert.equal(s.entities.pc.sheet.inventory[object],1);
+    for (const type of ['take','drop','use','give']) assert.equal(command(type,{to:'foe0'}).status,'refused');
+    assert.equal(encounter(ctx).field.stock,0);
+    emit({t:'scene.moved',d:{location:'loc.alderwatch',at:destination,track_history:true,reset_present:true}});
+    staffGuildDesk(s,emit,true);
+    const to=cargoReceiver(s,s.objects[object]);
+    assert.ok(to);
+    s.scene.concealed=[to];
+    assert.equal(command('give',{to}).status,'refused');
+    s.scene.concealed=[];
+    assert.equal(command('give',{to,qty:2}).status,'refused');
+    assert.equal(command('give',{to:'foe0'}).status,'refused');
+    const before=JSON.parse(JSON.stringify(s)), r=command('give',{to});
+    assert.equal(r.status,'resolved');
+    assert.deepEqual(r.events.map(e=>e.t),['object.moved']);
+    r.events.forEach(e=>applyEvent(before,e));
+    const received=cargoStatus(s);
+    assert.equal(received.phase,'received');
+    assert.equal(received.stock,2);
+    assert.equal(received.recipientRef,to);
+    assert.equal(received.receivedAt,destination);
+    assert.deepEqual(cargoStatus(before),received);
+    assert.equal(command('give',{to}).status,'refused');
+    assert.equal(command('take').status,'refused');
+    assert.equal(s.entities.pc.sheet.inventory[object],undefined);
+    assert.throws(()=>emit({t:'object.moved',d:{id:object,to:{entity:'pc'}}}));
 });

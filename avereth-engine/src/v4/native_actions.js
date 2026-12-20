@@ -1,3 +1,4 @@
+import {recoveryBlocked} from './field_cargo.js';
 import { gearLimits, limitResources } from '../gear.js';
 import { fieldAction, playerPanelLine } from './field_action.js';
 import { previewOnCopy } from './commands.js';
@@ -97,6 +98,7 @@ function othersHere(state) {
  * 'kept' | 'foes' | 'trader' | 'person'.
  */
 export function takeBlocked(state, o) {
+    if (o?.fieldCargo) return recoveryBlocked(state,o);
     if (!o || o.holder?.entity || !groundAccess(state, o).ok) return 'kept';
     if (adminBlocked(state)) return 'foes';
     if (o.laid_by_pc) return null;

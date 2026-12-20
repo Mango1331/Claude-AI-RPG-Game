@@ -1,5 +1,9 @@
 import {bindAnchorEvents, establishAnchorEvents} from './anchors.js';
-import {fieldSites} from './battlefield.js';
+import {cargoStatus,fieldSites} from './battlefield.js';
+import {adminBlocked} from './scene_handles.js';
+import {staffedDesk} from './shop_staff.js';
+import {deskStaff} from './guild.js';
+import {cargoProvenance} from './delivery.js';
 
 // Only an actual, visible solitary quarry opens this site. No catalog, map or ordinary
 // arrival can bind a delivery. One natural attack before a free choice cannot empty it.
@@ -21,4 +25,42 @@ export function placeWagon(s,trail,guard,emit) {
         if (event.t==='object.created') event.d.object.fieldCargo={guard,doses:site.capacity};
         emit(event);
     }
+}
+
+export function recoveryBlocked(s,o) {
+    const cargo=cargoStatus(s,o.source.anchor);
+    if (!cargo || o.id!==cargo.cargoRef || cargo.phase!=='site' || cargo.at!==s.scene.at ||
+        s.scene.passage || s.scene.place?.startsWith('On the way to ')) return 'kept';
+    if (!cargo.secured || s.encounter || s.pending_combat?.length || adminBlocked(s)) return 'foes';
+    return null;
+}
+
+export function cargoReceiver(s,o) {
+    const cargo=cargoStatus(s,o.source.anchor);
+    if (cargo?.phase!=='carried' || o.id!==cargo.cargoRef || cargo.destination!==s.scene.at ||
+        s.encounter || s.pending_combat?.length || adminBlocked(s) || !staffedDesk(s)) return null;
+    const people=deskStaff(s);
+    return people.length===1 ? people[0] : null;
+}
+
+export const sealedCase={status:'refused',reason:'sealed shipment',
+    line:'SEALED — only the clerk on duty at the Alderwatch Guild hall can receive this case. It cannot be split, sold or used.'};
+
+// One physical transfer, one reserved identity. Ordinary deliveries must not match this
+// case by a substring of its name. Guild credit is evaluated separately from the receipt.
+export function transferCase(s,o,command,emit) {
+    if (s.entities.pc.status==='dead' || (command.qty!=null && command.qty!==1)) return {...sealedCase};
+    const n=o.fieldCargo.doses;
+    const doses=n+' dose'+(n===1?'':'s');
+    if (command.type==='take') {
+        const blocked=recoveryBlocked(s,o);
+        if (blocked) return {status:'refused',reason:blocked,
+            line:blocked==='foes' ? 'WAGON — the case is still guarded. Get clear of the danger here first.' : 'WAGON — no recoverable case here.'};
+        emit({t:'object.moved',d:{id:o.id,to:{entity:'pc'},fieldTransfer:'carried'}});
+        return {status:'resolved',line:'RECOVERED — '+doses+' sealed together. Give the case to the clerk at the Alderwatch Guild hall.'};
+    }
+    const to=cargoReceiver(s,o);
+    if (command.type!=='give' || !to || command.to!==to) return {...sealedCase};
+    emit({t:'object.moved',d:{id:o.id,to:{entity:to},fieldTransfer:'received',...cargoProvenance(s,o)}});
+    return {status:'resolved',line:'RECEIVED — the Alderwatch Guild clerk took the sealed case with '+doses+'. No fee or reward paid by this handover.'};
 }

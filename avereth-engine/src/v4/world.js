@@ -3302,7 +3302,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     }
     for (const k of conditionals.filter(x => x.kind === 'craft')) {
         const material = s.objects[k.material];
-        if (expected[k.seq]?.done !== true || s.scene.at !== k.at || material?.holder?.entity !== 'pc' || k.qty > material.qty) continue;
+        if (expected[k.seq]?.done !== true || s.scene.at !== k.at || material?.fieldCargo || material?.holder?.entity !== 'pc' || k.qty > material.qty) continue;
         emit({t:'object.consumed',d:{id:material.id,by:'craft',qty:k.qty}});
         k.done = true;
         emit({t:'cmd.completed',d:{seq:k.seq,ok:true,reason:null}});
@@ -4824,6 +4824,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     }
 
     function objectNew(d) {
+        if (typeof d.name==='string' && Object.values(s.objects).some(o=>o.fieldCargo && sameGoods(o.name,d.name))) {
+            objectsNew.set(normText(d.name),null);
+            return reject(d,'engine_booked','This sealed case already has one physical identity.');
+        }
         // .281 Etappe 5 (B13, ENT-358): a thing exists at least once, in whole units (delta-1.20: object.new qty >= 1)
         // Refused like a schema error: no namesake fallback of his TAKE and no move of it by that name
         if (d.qty != null && !(Number.isSafeInteger(d.qty) && d.qty >= 1)) {
@@ -5070,6 +5074,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (boughtNames.has(fresh)) { reject(d, 'engine_booked', 'the purchase handed it to him already'); return; }
         }
         const o = objectRef(d.object);
+        if (o?.fieldCargo) return reject(d,'engine_booked','Only the confirmed wagon recovery and the authorised recipient can move this sealed case.');
         const to = holderOf(d.to);
         if (!to) { reject(d, 'object', `unknown receiver ${String(d.to).slice(0, 40)}`); return; }
         // User29 P33 (§16.3): the thing whose identity with the engine's grant is open never reaches him by the story's move
@@ -5753,7 +5758,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         if (d.object) {
             const o = objectRef(d.object) || heldBy(s, 'pc').find((x) => normText(x.name).includes(normText(d.object)));
-            if (o && o.holder?.entity === 'pc') emit({ t: 'object.moved', d: { id: o.id, to: { entity: by } } });
+            if (o && !o.fieldCargo && o.holder?.entity === 'pc') emit({ t: 'object.moved', d: { id: o.id, to: { entity: by } } });
         }
         system.push(`${d.kind.toUpperCase()} — ${entityLabel(s, by)}: ${String(d.because).slice(0, 120)}`);
     }

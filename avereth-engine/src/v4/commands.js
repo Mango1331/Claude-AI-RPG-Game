@@ -1,3 +1,4 @@
+import {sealedCase,transferCase} from './field_cargo.js';
 import { staffedDesk } from './shop_staff.js';
 import {chartedTrip} from './atlas_access.js';
 import { equipmentEvent } from '../gear.js';
@@ -1079,6 +1080,7 @@ function deskStep(s, c, ctx, envx, q, kind) {
  * @returns {{status: string, reason?: string, line: string}}
  */
 export function useItem(s, content, o, { qty = null, seq = null, ctx = null, emit, c = false, after = false } = {}) {
+    if (o?.fieldCargo) return {...sealedCase};
     const units = Number.isSafeInteger(qty) && qty >= 1 ? qty : 1;
     const later = 'it stays his, whole and unused: he can use it in a message of his own';
     // ENT-358: never a free action of a fight the reply brought (there it is his action on his Turn)
@@ -2189,6 +2191,7 @@ const HANDLERS = {
             return { status: 'authorized', line: `TAKES — ${c.object.new}, if it is there (the story decides whether he gets it).` };
         }
         const o = objectOf(s, content, c.object);
+        if (o?.fieldCargo) return transferCase(s,o,c,emit);
         if (!o) return { status: 'refused', reason: 'unknown object', line: 'CANNOT TAKE — there is no such thing here.' };
         if (o.holder?.entity === 'pc') return { status: 'refused', reason: 'he holds it already', done: true, line: `NOTHING TO DO — he holds ${o.name} already.` };
         // User29 P33 (#136, §16.3): a thing the story laid out in the turn the engine granted a reward of its kind and number,
@@ -2264,6 +2267,7 @@ const HANDLERS = {
         return { status: 'resolved', line: `TAKES — ${o.name}${(part || o.qty) && (o.stack || (o.qty ?? 1) > 1 || o.unit) ? ` (${part || o.qty}${o.unit ? ` ${o.unit}` : ''})` : ''}${body ? ` from ${who(s, keeper)}'s body` : ' along'}.` };
     },
     drop(s, content, c, ctx, emit, envx) {
+        if (objectOf(s,content,c.object)?.fieldCargo) return {...sealedCase};
         // Patch 3 (live 18.10.2026: "he leaves the staff with them" while the staff stayed equipped): gear he wears or
         // wields comes off first, then it lies here; it gives him nothing while it lies here
         const object = objectOf(s, content, c.object);
@@ -2303,6 +2307,7 @@ const HANDLERS = {
             return { status: 'pending', reason: 'commercial handover needs a sale', line: 'NOT GIVEN AWAY — this handover is for a sale or appraisal. The goods stay Alaric’s until a price is agreed and the sale books both goods and coin.' };
         }
         const o = objectOf(s, content, c.object);
+        if (o?.fieldCargo) return transferCase(s,o,c,emit);
         const withTurnIn = envx?.c ? deskHandover(s, content, c, ctx, o) : null;
         if (withTurnIn) return withTurnIn;
         if (!o || o.holder?.entity !== 'pc') return { status: 'refused', reason: 'he does not hold it', line: `CANNOT GIVE — he does not hold ${o ? o.name : 'that'}.` };
@@ -2327,6 +2332,7 @@ const HANDLERS = {
         return { status: 'resolved', line: `GIVES — ${o.name}${qty ? ` (${qty})` : ''} to ${who(s, c.to)}.` };
     },
     use(s, content, c, ctx, emit, envx) {
+        if (objectOf(s,content,c.object)?.fieldCargo) return {...sealedCase};
         if (envx?.c && typeof c.object?.new === 'string') {
             const words = text => normText(text).replace(/[^a-z0-9]+/g, ' ').trim();
             const asked = words(c.object.new);

@@ -1,0 +1,164 @@
+{
+  "ok": false,
+  "externalCalls": 0,
+  "results": [
+    {
+      "mes": "I hand the sealed Bell Vale medicine case to Maren, the Guild clerk.",
+      "plan": [
+        "give",
+        "quest.turn_in"
+      ],
+      "action": "context",
+      "reads": 1,
+      "gold": 60,
+      "status": "active",
+      "xpAward": 0,
+      "cargo": "received",
+      "stock": 1,
+      "pass": true
+    },
+    {
+      "mes": "I hand the sealed Bell Vale medicine case to Maren, the Guild clerk.",
+      "plan": [
+        "quest.turn_in"
+      ],
+      "action": "context",
+      "reads": 1,
+      "gold": 195,
+      "status": "completed",
+      "xpAward": 1050,
+      "cargo": "carried",
+      "stock": 1,
+      "pass": false
+    },
+    {
+      "mes": "I hand the sealed Bell Vale medicine case to Maren, the Guild clerk. Tomorrow I will turn in the contract.",
+      "plan": [
+        "give",
+        "quest.turn_in"
+      ],
+      "action": "context",
+      "reads": 1,
+      "gold": 195,
+      "status": "completed",
+      "xpAward": 1050,
+      "cargo": "received",
+      "stock": 1,
+      "pass": false
+    },
+    {
+      "mes": "I hand the sealed Bell Vale medicine case to Maren, the Guild clerk. Can I turn in the contract?",
+      "plan": [
+        "give",
+        "quest.turn_in"
+      ],
+      "action": "context",
+      "reads": 1,
+      "gold": 195,
+      "status": "completed",
+      "xpAward": 1050,
+      "cargo": "received",
+      "stock": 1,
+      "pass": false
+    },
+    {
+      "mes": "I hand the sealed Bell Vale medicine case to Maren, the Guild clerk. I also claim my reward.",
+      "plan": [
+        "give",
+        "quest.turn_in"
+      ],
+      "action": "context",
+      "reads": 1,
+      "gold": 195,
+      "status": "completed",
+      "xpAward": 1050,
+      "cargo": "received",
+      "stock": 1,
+      "pass": true
+    },
+    {
+      "mes": "I hand the sealed Bell Vale medicine case to Maren, the Guild clerk. I do not claim my reward.",
+      "plan": [
+        "give",
+        "quest.turn_in"
+      ],
+      "action": "context",
+      "reads": 1,
+      "gold": 60,
+      "status": "active",
+      "xpAward": 0,
+      "cargo": "received",
+      "stock": 1,
+      "pass": true
+    },
+    {
+      "mes": "I hand the sealed Bell Vale medicine case to Maren, the Guild clerk. I will claim my reward tomorrow.",
+      "plan": [
+        "quest.turn_in"
+      ],
+      "action": "context",
+      "reads": 1,
+      "gold": 195,
+      "status": "completed",
+      "xpAward": 1050,
+      "cargo": "carried",
+      "stock": 1,
+      "pass": false
+    },
+    {
+      "mes": "I hand the sealed Bell Vale medicine case to Maren, the Guild clerk. Could I claim my reward?",
+      "plan": [
+        "quest.turn_in"
+      ],
+      "action": "context",
+      "reads": 1,
+      "gold": 195,
+      "status": "completed",
+      "xpAward": 1050,
+      "cargo": "carried",
+      "stock": 1,
+      "pass": false
+    },
+    {
+      "mes": "I hand the sealed Bell Vale medicine case to Maren, the Guild clerk. I turn in the contract now.",
+      "plan": [
+        "give",
+        "quest.turn_in"
+      ],
+      "action": "context",
+      "reads": 1,
+      "gold": 195,
+      "status": "completed",
+      "xpAward": 1050,
+      "cargo": "received",
+      "stock": 1,
+      "pass": true
+    },
+    {
+      "mes": "I turn in Medicine at Bell Vale.",
+      "plan": [
+        "quest.turn_in"
+      ],
+      "action": "context",
+      "reads": 1,
+      "gold": 195,
+      "status": "completed",
+      "xpAward": 1050,
+      "cargo": "carried",
+      "stock": 1,
+      "pass": true
+    }
+  ],
+  "labels": [
+    {
+      "command": "#party help npc.someone",
+      "display": "Offer to cover an escape",
+      "pass": false
+    },
+    {
+      "command": "#party help npc.someone -> loc.home",
+      "display": "Offer to cover an escape",
+      "pass": true
+    }
+  ]
+}

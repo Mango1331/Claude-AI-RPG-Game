@@ -1,5 +1,7 @@
 # Avereth – aktuelle Testbasis
 
+**A0 .333 · Restkorrektur** · [GPT-332 und Host-Gegenproben](openrouter-20261220-a0-328/KORREKTUR_333.md)
+
 **A0 .332 · Abschlusskorrektur** · [GPT-331, Archivproben und Bühnenbilder](openrouter-20261220-a0-328/KORREKTUR_332.md)
 
 **A0 .328–.331 · gezielter Integrationstest GD5 und K1–K5** · [Bericht und Bilder](openrouter-20261220-a0-328/ABSCHLUSSBERICHT.md) · [Originale, Kosten und Replay](openrouter-20261220-a0-328/README.md). Kontrollierte ST-Ausgangslagen, keine persönliche Testserie.

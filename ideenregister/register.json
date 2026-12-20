@@ -1,7 +1,7 @@
 {
  "meta": {
   "stand": "2026-12-20",
-  "produkt": "3172da4b54c741471c7f18df249f2da5e6c7d1bc",
+  "produkt": "c4b17571ccfc50b50a1566b3cfc5236309d60f1f",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
  },
@@ -32696,6 +32696,10 @@
     [
      "A0 .332 · Korrekturen nach GPT-331 und Nachweise",
      "testrun_10b/openrouter-20261220-a0-328/KORREKTUR_332.md"
+    ],
+    [
+     "A0 .333 · Questabgabe und Kampfhilfe nach GPT-332",
+     "testrun_10b/openrouter-20261220-a0-328/KORREKTUR_333.md"
     ]
    ]
   }

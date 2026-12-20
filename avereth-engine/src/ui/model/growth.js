@@ -8,7 +8,8 @@ import { directions, directionReason, growthEvidence, classOffer, classText, cla
 import { passiveText, passiveSlots, passivesOf } from '../../passives.js';
 import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { profileOf } from '../../v4/items.js';
-import { openGoals, teachingCommitment, sourceNow } from '../../v4/growth.js';
+import { affinityFor, promotionPp, practiceProgress, ppAward } from '../../skills.js';
+import { dayParts, growthOf, openGoals, teachingCommitment, sourceNow } from '../../v4/growth.js';
 
 /** .282 K10 (E7-06): "Ward (Arcane, Control) · Rank F · Primer of Ward · 15/100 LP" */
 export const goalLabel = (g) => {
@@ -38,6 +39,30 @@ export function learnDurations(s, content) {
 /** A duration choice of the pane as the fields of a study/train selection ({minutes} or {until}). */
 export const durationFields = (v) => (String(v).startsWith('until:') ? { until: String(v).slice(6) } : { minutes: Number(v) });
 
+// Use the very same per-day ledger, including incomplete days at midnight.
+export function practiceForecast(s, content, k, minutes) {
+    const sh = s.entities.pc.sheet, entry = sh.skills[k.id];
+    const r = content.rules.growth.train_pp;
+    const g = growthOf(s);
+    const marks = new Set((g.marks?.[k.id] || []).map(x => x.fight)).size;
+    const need = content.rules.growth.development?.evolution_fights ?? 2;
+    const prof = entry.prof || 1;
+    const details = [k.attack?.scaling?.filter(a => a.coef > 0).map(a => a.stat).join('/'),
+        'Affinity ×' + affinityFor(content,sh.class,k), marks + ' qualifying fights (need ' + need + ' matching)'];
+    if (prof >= 5) return ['P5 · mastered', ...details].filter(Boolean).join(' · ');
+    const left = (5-prof)*promotionPp(content,k,s)-(entry.pp || 0);
+    const parts = dayParts(s.clock.minute,minutes);
+    const daily = day => practiceProgress(s,content,k.id,r.pp,'preview','train:'+day+':'+k.id)[0]?.d.gained || 0;
+    const remaining = day => Math.max(0,r.min_minutes-(g.training?.[k.id]?.[day] || 0));
+    const today = parts[0].day;
+    const gain = parts.reduce((sum,p) => sum + (p.minutes >= remaining(p.day) ? daily(p.day) : 0),0);
+    const blocked = sheetNeed(k,sh,content);
+    return [blocked ? 'Needs '+blocked : minutes+' min undisturbed → +'+Math.min(left,gain)+' PP toward P5',
+        daily(today) ? remaining(today)+' min needed today' : 'Today’s credit used',
+        left+' PP to P5 · '+Math.ceil(left/daily(today+1))+' practice credits or '+ppAward(content,sh,k)+' PP per qualifying fight',
+        ...details].filter(Boolean).join(' · ');
+}
+
 export function growthModel(s, content) {
     const sh = s.entities.pc.sheet;
     const calm = !s.encounter && !s.pending_combat?.length && s.entities.pc.status !== 'dead';
@@ -53,7 +78,11 @@ export function growthModel(s, content) {
         .map((o) => { const n = sourceNow(s, content, o); return { id: o.id, name: o.name, ...(n?.teaches ? { teaches: n.teaches } : {}), ...(n?.refuse ? { why: n.refuse } : {}) }; });
     const skills = Object.keys(sh.skills || {}).map((id) => {
         const k=skillOf(content,id,s), need=sheetNeed(k,sh,content);
-        return {id,name:k?.name || id,...(need?{why:'Needs '+need}:{})};
+        const forecasts = k && !k.basic ? Object.fromEntries(learnDurations(s,content).map(d => {
+            const m = Number(d.value) || content.rules.time.until.evening - s.clock.minute % 1440;
+            return [d.value, practiceForecast(s,content,k,m)];
+        })) : {};
+        return {id,name:k?.name || id,forecasts,...(need?{why:'Needs '+need}:{})};
     }).filter((x) => x.name && !/basic attack/i.test(x.name));
     const teachers = visiblePeople(s).filter((id) => s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && teachingCommitment(s, id))
         .map((id) => ({ id, label: knownHandle(s, content, id) }));

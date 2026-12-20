@@ -50,7 +50,7 @@ export function learning({ model: { growth: g }, select, action, ask, act, note,
             const text = what.name || what.label;
             const start = () => group === 'teachers' ? action('teach', what.id) : lesson(group, what, text);
             const abandon = () => ask('Abandon this goal and lose your learning points? ' + text, 'Yes, abandon', () => action('abandonGoal', what.id));
-            return `<div class="bb-lesson"><span>${esc(text)}${what.why ? '<small> · '+esc(what.why)+'</small>' : ''}</span>${act(verb, start, '', !!what.why || !g.calm || (group !== 'teachers' && !duration.current()))}
+            return `<div class="bb-lesson"><span>${esc(text)}${what.why ? '<small> · '+esc(what.why)+'</small>' : ''} ${what.forecasts?.[duration.current()?.value] ? '<small>'+esc(what.forecasts[duration.current().value])+'</small>' : ''}</span>${act(verb, start, '', !!what.why || !g.calm || (group !== 'teachers' && !duration.current()))}
                 ${group === 'goals' ? act('Abandon…', abandon, 'bb-warn', !g.calm) : ''}</div>`;
         }).join('')).join(''));
 }

@@ -297,7 +297,7 @@ export function restPreview(s, content, { minutes = null, until = null } = {}) {
     const m = engineMinutes(content, s, { minutes, until });
     if (!(m > 0) || !s?.entities?.pc?.sheet) return null;
     const r = recoveryEvents(s, content, m, 'rest');
-    return `${m} min · ends ${formatClock(s.clock.minute + m)} if undisturbed · ${recoveryText(r.text)}`;
+    return `${m} min · ends ${formatClock(s.clock.minute + m)} if undisturbed · ${recoveryText(r.text)} · ${s.places?.[s.scene.at]?.name || 'Here'} · no charge for this pause`;
 }
 
 function questLine(q) {

@@ -47,7 +47,7 @@ export function directions(s, content) {
     // support mobility without re-tagging the skill (which would alter damage, PP and costs).
     const agile = used('Agile') >= 2 && sh.stats.AGI > 5 ? used('Agile') : 0;
     const scores = [
-        ['offense', tags('Martial') + used('offense') * 4 + (used('Martial') + used('Strike')) * 3 + invested('STR')],
+        ['offense', (used('Martial') || used('Strike')) ? (used('Martial') + used('Strike')) * 3 + invested('STR') : 0],
         ['defense', tags('Defense') + used('defense') * 7 + used('Defense') * 2 + (used('armor.Heavy')>=2 ? used('armor.Heavy') : 0) + invested('VIT') + deeds('VIT')],
         ['arcane', tags('Arcane') + used('Arcane') * 5 + (tags('Arcane') ? invested('INT') + deeds('INT') : 0)],
         ['precision', tags('Precision') + used('Precision') * 5 + (tags('Precision') ? invested('PER') + deeds('PER') : 0)],
@@ -68,7 +68,7 @@ export function directions(s, content) {
 export function directionReason(direction, evidence) {
     const {style = {}, attributes = {}, known = {}} = evidence || {};
     const [stat, ...tags] = ({
-        offense:['STR','offense','Martial','Strike'], defense:['VIT','defense','Defense','armor.Heavy'],
+        offense:['STR','Martial','Strike'], defense:['VIT','defense','Defense','armor.Heavy'],
         precision:['PER','Precision'], mobility:['AGI','Mobility','Agile'], arcane:['INT','Arcane'],
         control:['WIL','Control'], hybrid:[null,'Arcane','Martial','Precision','Strike'], endurance:['VIT']
     })[direction] || [];

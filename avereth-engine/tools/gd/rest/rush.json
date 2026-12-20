@@ -1,0 +1,245 @@
+[
+  {
+    "style": "shield",
+    "reply": "press",
+    "action": "closer+warrior.heavy_slash",
+    "first": [
+      2,
+      1
+    ],
+    "end": "ENGAGED",
+    "response": "jammed",
+    "final": "ENGAGED",
+    "strikes": 0,
+    "lost": 0
+  },
+  {
+    "style": "shield",
+    "reply": "giveGround",
+    "action": "away",
+    "first": [
+      2,
+      1
+    ],
+    "end": "MEDIUM",
+    "response": "short",
+    "final": "SHORT",
+    "strikes": 0,
+    "lost": 0
+  },
+  {
+    "style": "shield",
+    "reply": "stay",
+    "action": "warrior.guard",
+    "first": [
+      2,
+      1
+    ],
+    "end": "SHORT",
+    "response": "rush",
+    "final": "ENGAGED",
+    "strikes": 1,
+    "lost": 12
+  },
+  {
+    "style": "longsword",
+    "reply": "press",
+    "action": "closer+warrior.wake_cut",
+    "first": [
+      2,
+      1
+    ],
+    "end": "ENGAGED",
+    "response": "jammed",
+    "final": "ENGAGED",
+    "strikes": 0,
+    "lost": 0
+  },
+  {
+    "style": "longsword",
+    "reply": "giveGround",
+    "action": "warrior.wake_cut+away",
+    "first": [
+      2,
+      1
+    ],
+    "end": "MEDIUM",
+    "response": "short",
+    "final": "SHORT",
+    "strikes": 0,
+    "lost": 0
+  },
+  {
+    "style": "longsword",
+    "reply": "stay",
+    "action": "warrior.wake_cut",
+    "first": [
+      2,
+      1
+    ],
+    "end": "SHORT",
+    "response": "rush",
+    "final": "ENGAGED",
+    "strikes": 1,
+    "lost": 26
+  },
+  {
+    "style": "dagger",
+    "reply": "press",
+    "action": "closer+rogue.twin_fang",
+    "first": [
+      2,
+      1
+    ],
+    "end": "ENGAGED",
+    "response": "jammed",
+    "final": "ENGAGED",
+    "strikes": 0,
+    "lost": 0
+  },
+  {
+    "style": "dagger",
+    "reply": "giveGround",
+    "action": "away",
+    "first": [
+      2,
+      1
+    ],
+    "end": "MEDIUM",
+    "response": "short",
+    "final": "SHORT",
+    "strikes": 0,
+    "lost": 0
+  },
+  {
+    "style": "dagger",
+    "reply": "stay",
+    "action": null
+  },
+  {
+    "style": "bow",
+    "reply": "press",
+    "action": "closer+rogue.reedline_shot",
+    "first": [
+      2,
+      1
+    ],
+    "end": "ENGAGED",
+    "response": "jammed",
+    "final": "ENGAGED",
+    "strikes": 0,
+    "lost": 0
+  },
+  {
+    "style": "bow",
+    "reply": "giveGround",
+    "action": "away+rogue.reedline_shot",
+    "first": [
+      2,
+      1
+    ],
+    "end": "MEDIUM",
+    "response": "short",
+    "final": "SHORT",
+    "strikes": 0,
+    "lost": 0
+  },
+  {
+    "style": "bow",
+    "reply": "stay",
+    "action": "rogue.reedline_shot",
+    "first": [
+      2,
+      1
+    ],
+    "end": "SHORT",
+    "response": "rush",
+    "final": "ENGAGED",
+    "strikes": 1,
+    "lost": 30
+  },
+  {
+    "style": "runebook",
+    "reply": "press",
+    "action": "closer+mage.flame_lance",
+    "first": [
+      2,
+      1
+    ],
+    "end": "ENGAGED",
+    "response": "jammed",
+    "final": "ENGAGED",
+    "strikes": 0,
+    "lost": 0
+  },
+  {
+    "style": "runebook",
+    "reply": "giveGround",
+    "action": "away+mage.flame_lance",
+    "first": [
+      2,
+      1
+    ],
+    "end": "MEDIUM",
+    "response": "short",
+    "final": "SHORT",
+    "strikes": 0,
+    "lost": 0
+  },
+  {
+    "style": "runebook",
+    "reply": "stay",
+    "action": "mage.flame_lance",
+    "first": [
+      2,
+      1
+    ],
+    "end": "SHORT",
+    "response": "rush",
+    "final": "ENGAGED",
+    "strikes": 1,
+    "lost": 30
+  },
+  {
+    "style": "staff",
+    "reply": "press",
+    "action": "closer+mage.thunderstone",
+    "first": [
+      2,
+      1
+    ],
+    "end": "ENGAGED",
+    "response": "jammed",
+    "final": "ENGAGED",
+    "strikes": 0,
+    "lost": 0
+  },
+  {
+    "style": "staff",
+    "reply": "giveGround",
+    "action": "mage.thunderstone+away",
+    "first": [
+      2,
+      1
+    ],
+    "end": "MEDIUM",
+    "response": "short",
+    "final": "SHORT",
+    "strikes": 0,
+    "lost": 0
+  },
+  {
+    "style": "staff",
+    "reply": "stay",
+    "action": "mage.thunderstone",
+    "first": [
+      2,
+      1
+    ],
+    "end": "SHORT",
+    "response": "rush",
+    "final": "ENGAGED",
+    "strikes": 1,
+    "lost": 30
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "status": "prepared_not_approved",
+  "profile": "world_explorer",
+  "localPlayer": true,
+  "approved": false,
+  "budget_total_usd": null,
+  "budget_note": "User approval required; allocate a non-overlapping per-campaign maxUsd from one explicitly approved hard cap. No paid player role. Use verified product model roles and real provider price/response identifiers, including comment where enabled.",
+  "campaigns": [
+    {"person":"Mara-world-explorer","city":"Ashbridge","seed":42071,"class":"Warrior","maxInputs":180,"steps":1200},
+    {"person":"Ivo-world-explorer","city":"Alderwatch","seed":42072,"class":"Mage","maxInputs":180,"steps":1200},
+    {"person":"Linn-world-explorer","city":"Glassmere","seed":42073,"class":"Rogue","maxInputs":180,"steps":1200}
+  ],
+  "note": "Planning data, not a live configuration. 180 actual inputs are a target/limit, not a checklist; natural death, meaningful stop, technical blocker or budget can end a campaign earlier. Steps include UI navigation."
+}

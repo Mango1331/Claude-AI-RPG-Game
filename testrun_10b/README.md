@@ -1,5 +1,7 @@
 # Avereth – aktuelle Testbasis
 
+**Vorbereitung (noch kein Lauf): [World Explorer – freier Wildnis-/Weltnaturtest ohne Gilde](vorbereitung-world-explorer/README.md)** · opt-in Runnerprofil, lokaler Codex-Spieler, drei Kampagnen vorbereitet; Offline-Prüfungen bestanden, Live-Budget und abschließender Start nach U40-Gegenreview offen.
+
 **A0 .333 · Restkorrektur** · [GPT-332 und Host-Gegenproben](openrouter-20261220-a0-328/KORREKTUR_333.md)
 
 **A0 .332 · Abschlusskorrektur** · [GPT-331, Archivproben und Bühnenbilder](openrouter-20261220-a0-328/KORREKTUR_332.md)

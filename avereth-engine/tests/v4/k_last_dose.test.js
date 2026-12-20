@@ -143,18 +143,34 @@ test('S1–S4 · two real arrows, last dose saved, courier breaks out first, bot
     // remains the player's decision after the other path becomes complete.
     const give='I hand the sealed Bell Vale medicine case to Maren, the Guild clerk';
     const {cargoRef:object}=cargoStatus(g.state());
+    // GPT-332-01: an anchored quote can still describe only the transfer.
+    // Omitting give must neither settle the rescue nor move the case.
+    const turn={type:'quest.turn_in',quest:x.q.id,partial:null,quote:give};
+    const before=g.state().entities.pc.sheet;
+    const alone=await quiet(()=>say(g,give+'.',turn));
+    assert.equal(alone.action,'context');
+    await g.reply('Maren waits.');
+    reload(g);
+    const after=g.state().entities.pc.sheet;
+    assert.deepEqual([after.gold,after.xp,g.state().quests[x.q.id].status],[before.gold,before.xp,'active']);
+    assert.deepEqual(settled(g,x.q),[]);
+    assert.equal(cargoStatus(g.state()).phase,'carried');
     const mixed=async text=>{
         const r=await quiet(()=>say(g,text,
             {type:'give',object,qty:null,to:cargoReceiver(g.state(),g.state().objects[object]),quote:give},
-            {type:'quest.turn_in',quest:x.q.id,partial:null,needs:1,quote:give}));
+            {...turn,needs:1}));
         if(r.action==='context')await g.reply('Maren accepts the case.');
         reload(g);
         assert.equal(cargoStatus(g.state()).phase,'received');
     };
     assert.match(fieldContinuity(g.state()),/already here.*\nCarrying 1 of 3/);
-    await mixed(give+' and collect my reward.');
-    assert.deepEqual(settled(g,x.q),[x.q.settle.full.pay_gold]);
-    for(const text of [give+' but do not turn in the contract.',give+'.']){
+    for(const text of [give+' and collect my reward.',give+'. I also claim my reward.']){
+        restore(g,s4);
+        await mixed(text);
+        assert.deepEqual(settled(g,x.q),[x.q.settle.full.pay_gold]);
+    }
+    for(const text of [give+' but do not turn in the contract.',give+'. Can I turn in the contract?',
+        give+'. Tomorrow I will turn in the contract.',give+'. I will not claim my reward.',give+'.']){
         restore(g,s4);
         const {gold,xp}=g.state().entities.pc.sheet;
         await mixed(text);

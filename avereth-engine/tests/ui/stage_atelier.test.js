@@ -89,7 +89,8 @@ test('Outfit · only a matching, active booking can name the new equipment',()=>
 });
 
 test('Command captions · reload preserves the original and ignores stale event labels',()=>{
-    for(const [mes,label] of [['#party help npc.someone -> loc.home','Offer to cover an escape'],
+    for(const [mes,label] of [['#party help npc.someone','Ask for help'],
+        ['#party help npc.someone -> loc.home','Offer to cover an escape'],
         ['#rest 180','Rest · 180 min'],['#skills accept dec.test','Choose skill · Fire &amp; Ice']]){
         const record={input_hash:hash32(mes),command:{},events:[{t:'skill.evolved',d:{name:'Fire & Ice'}}]};
         const expected=structuredClone(record),m={is_user:true,mes,extra:{avereth:record}};
@@ -102,6 +103,14 @@ test('Command captions · reload preserves the original and ignores stale event 
         restoreStoredReply([m],0,content);
         assert.equal(m.extra.display_text,'Choose skill');
     }
+    const mes='#party help npc.someone';
+    const record={input_hash:hash32(mes),command:{},events:[{t:'helper.agreement',d:{escapeTo:'loc.home'}}]};
+    const m={is_user:true,mes,extra:{avereth:record}};
+    restoreStoredReply([m],0,content);
+    assert.equal(m.extra.display_text,'Offer to cover an escape');
+    m.mes='#party help npc.other';
+    restoreStoredReply([m],0,content);
+    assert.equal(m.extra.display_text,'Ask for help');
     assert.equal(restoreStoredReply([{is_user:true,mes:'#winter falls.'}],0,content),false);
 });
 

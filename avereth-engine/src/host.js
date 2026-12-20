@@ -515,7 +515,7 @@ const commandLabels = new Map(Object.entries({
     abandon:'Abandon contract', goal:'Review goal', goals:'Review goals', pay:'Confirm payment', map:'Open map', help:'Show help', board:'Read Guild board'
 }));
 const actions = new Map(Object.entries({
-    'party help':'Offer to cover an escape', 'party invite':'Invite a companion',
+    'party help':'Ask for help', 'party invite':'Invite a companion',
     'party dismiss':'Dismiss companion', 'skills link':'Link skills',
     'skills accept':'Choose skill', 'skills decline':'Decline skill', 'class choose':'Choose class',
     'class later':'Postpone class choice', 'class renew':'Renew class choices',
@@ -539,6 +539,8 @@ export function showPlayerCommand(msg,content) {
         const [cmd,arg,option]=part.trim().toLowerCase().split(/\s+/);
         const key=cmd+' '+arg;
         if(cmd==='rest'||cmd==='wait')return commandLabels.get(cmd)+(/^\d+$/.test(arg)?' · '+arg+' min':arg==='until' && /^(morning|dawn|evening|night|noon)$/.test(option)?' until '+option:'');
+        if(key==='party help' && (/->\s*\S/.test(part) || (parts.length===1 &&
+            (data('rescue.agreed') || data('helper.agreement')?.escapeTo))))return 'Offer to cover an escape';
         if(key==='skills link' && option==='off')return 'Disable skill link';
         const title=actions.get(key)||commandLabels.get(cmd)||'Game command';
         if(parts.length!==1)return title;

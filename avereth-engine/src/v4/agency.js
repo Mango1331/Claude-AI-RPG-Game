@@ -373,6 +373,37 @@ function planned(parts, type) {
     return acts.length > 0 && acts.every((s) => FUTURE_ANCHOR.test(s.text) && future.test(s.text));
 }
 
+// A typed HUD selection/preview has no planner quote. Unbound planner
+// commitments always pass the anchored-quote check in guardCommands first.
+// At a handover, look for a separate, present decision in the player's own
+// sentences. A planner may omit give, or quote the gift twice even when the
+// player explicitly requests payment in a second sentence.
+export function settlementRequested({text,commands},step,quest) {
+    if (step.quote == null) return true;
+    const transfer = commands.some(c=>c.type==='give') || /(?:^|\s)(?:hand|handing|give|giving|deliver|delivering|übergebe|überreiche)\b/u.test(flat(text));
+    // Keep ordinary reports and partial claims on their existing agency path.
+    if (!transfer && !quest?.fieldJob) return true;
+    const words = value => flat(value).normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    // A regenerated board can retain the original slug under a new title.
+    const titles = [quest?.title,quest?.id?.replace(/^quest\./,'')].map(words).filter(Boolean);
+    return sentences(text).some(part=>{
+        if (isQuestion(part) || FUTURE_ANCHOR.test(part.text) || HEDGE.test(part.text) ||
+            /\b(?:will|shall|going to|plan to|intend to|morgen|später|werde)\b|'ll\b/u.test(part.text)) return false;
+        const action=titles.reduce((s,t)=>(' '+s+' ').replaceAll(' '+t+' ',' contract ').trim(),words(part.text));
+        if (/\b(?:no|not|never|don t|won t|without|nicht|kein\w*|ohne)\b/u.test(action)) return false;
+        return expressesSettlement(action);
+    });
+}
+
+function expressesSettlement(action) {
+    return /\b(?:turn in|hand in|submit|settle|claim|close|complete|finish|cash in) (?:the |my |this )?(?:quest|contract|job|slip|assignment|hunt)\b/u.test(action)
+        || /\b(?:contract|quest|job|assignment) and (?:then )?turn it in\b/u.test(action)
+        || /\bturn (?:the |my |this )?(?:quest|contract|job|slip|assignment|hunt) in\b/u.test(action)
+        || /\b(?:claim|collect|request|take|ask for|receive|get|give me) (?:the |my |our )?(?:(?:quest|contract) )?(?:reward|pay|payment|payout|bounty|gold)\b|\bpay me\b/u.test(action)
+        || /\b(?:auftrag|quest|vertrag|contract) (?:jetzt |auch )?(?:ab|ein|abgeben|abschließen|abrechnen)\b/u.test(action)
+        || /\b(?:belohnung|lohn|auszahlung) (?:ab|aus|ein|holen|abholen|auszahlen)\b|\b(?:verlange|fordere|beanspruche) (?:die |meine )?(?:belohnung|auszahlung)\b/u.test(action);
+}
+
 const idOf = (ref) => (typeof ref === 'string' ? ref : null);
 
 /**

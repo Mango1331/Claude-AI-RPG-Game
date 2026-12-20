@@ -1,3 +1,4 @@
+import { settlementRequested } from './agency.js';
 import {sealedCase,transferCase} from './field_cargo.js';
 import { staffedDesk } from './shop_staff.js';
 import {chartedTrip} from './atlas_access.js';
@@ -383,7 +384,7 @@ function deskHandover(s, content, c, ctx, o) {
     if (!o || !hallOf(s, s.scene.at) || !toDesk(s, c) || independentPayment(c)) return null;
     for (const k of (env(ctx).commands || []).filter((x) => x !== c && x.type === 'quest.turn_in')) {
         const q = pickQuest(s, k.quest, ['active', 'completed'], 'guild_contract').q;
-        if (!q || !separateSettlement(ctx,q)) continue;
+        if (!q || !settlementRequested(env(ctx),k,q)) continue;
         const earlier = (k.seq ?? 0) < (c.seq ?? 0);
         if (earlier && (ctx.booked.handed || []).some((x) => x.id === o.id && x.quest === q.id))
             return { status: 'resolved', line: `GIVES — ${o.name}: handed over to the Guild with the turn-in of ${questLine(q)} above; nothing more changes hands.` };
@@ -2606,9 +2607,9 @@ const HANDLERS = {
     },
     'quest.turn_in'(s, content, c, ctx, emit, envx) {
         const pick = pickQuest(s, c.quest, ['active'], 'guild_contract');
-        if(envx.c && !separateSettlement(ctx,pick.q))
+        if(envx.c && !settlementRequested(env(ctx),c,pick.q))
             return {status:'refused',reason:'separate settlement required',
-                line:'GUILD — Handing over goods alone does not turn in a contract. No payout. He can choose Turn in separately.'};
+                line:'GUILD — No clear decision to turn in the contract now. No payout. He can choose Turn in separately.'};
         if (pick.clarify) {
             // the one that was just turned in, named again ("I turn the quest in"): nothing to do, not a question
             const done = Object.values(s.quests).filter((q) => q.kind === 'guild_contract' && q.status === 'completed' && (q.history || []).some((h) => h.status === 'completed' && Math.floor((h.minute ?? 0) / 1440) + 1 === today(s)));
@@ -3235,25 +3236,6 @@ function* resolveInvitation(state,command,emit,dice) {
     }
     const joined = receipt.events.some(e=>e.t==='party.member' && e.d.mode==='follow');
     return {status:joined?'resolved':'refused',done:joined,line:receipt.command.panels[0].replace('[SYSTEM // PARTY]\n','PARTY — ')};
-}
-
-// Evidence for a physical handover alone cannot authorize settlement. Check
-// the actual input, not a second copy (or an invented fragment) of its quote.
-// Only mixed planner turns need this guard. A separate Turn in stays available.
-function separateSettlement(ctx,quest) {
-    const {text,commands}=env(ctx);
-    if(!commands?.some(c=>c.type==='give'))return true;
-    const words=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-    // A regenerated board can retain the original slug under a new title.
-    const titles=[quest?.title,quest?.id?.replace(/^quest\./,'')].map(words).filter(Boolean);
-    const action=titles.reduce((s,t)=>(' '+s+' ').replaceAll(' '+t+' ',' contract ').trim(),words(text));
-    if(/\b(?:no|not|never|don t|later|without|nicht|kein\w*|ohne|später)\b/u.test(action))return false;
-    return /\b(?:turn in|hand in|submit|settle|close|complete|finish|cash in) (?:the |my |this )?(?:quest|contract|job|slip|assignment)\b/u.test(action)
-        || /\b(?:contract|quest|job|assignment) and (?:then )?turn it in\b/u.test(action)
-        || /\bturn (?:the |my |this )?(?:quest|contract|job|slip|assignment) in\b/u.test(action)
-        || /\b(?:claim|collect|request|take|ask for|receive|get|give me) (?:the |my |our )?(?:(?:quest|contract) )?(?:reward|pay|payment|payout|bounty|gold)\b|\bpay me\b/u.test(action)
-        || /\b(?:auftrag|quest|vertrag|contract) (?:jetzt |auch )?(?:ab|ein|abgeben|abschließen|abrechnen)\b/u.test(action)
-        || /\b(?:belohnung|lohn|auszahlung) (?:ab|aus|ein|holen|abholen|auszahlen)\b|\b(?:verlange|fordere|beanspruche) (?:die |meine )?(?:belohnung|auszahlung)\b/u.test(action);
 }
 
 // Only the live runner supplies invitation decisions. Each one sees the folded

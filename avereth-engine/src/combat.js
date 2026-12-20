@@ -510,7 +510,9 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
         dmg = num(dmg * m);
         steps.push(`×${m} Ambush Crit = ${dmg}`);
     }
-    if (partialCoverAt(target, distance(ctx.enc, attacker.id, target.id))) {
+    // Offline only. A crossed obstacle substitutes for (never stacks with) partial cover.
+    const obstacle = !opts.preview && ctx.fieldCover?.(ctx, attacker, target, attack, rec);
+    if (obstacle || partialCoverAt(target, distance(ctx.enc, attacker.id, target.id))) {
         if (attack.ignores_partial_cover) {
             rec.cover = 'ignored';
             steps.push('Partial Cover ignored');
@@ -518,7 +520,7 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
             const pct = content.rules.cover.partial_damage_reduction_pct;
             rec.cover = `-${pct}%`;
             dmg = num(dmg * (1 - pct / 100));
-            steps.push(`${target.current.cover === 'partial' ? 'Partial Cover' : 'Sidestep'} -${pct}% = ${dmg}`);
+            steps.push(`${obstacle || target.current.cover === 'partial' ? 'Partial Cover' : 'Sidestep'} -${pct}% = ${dmg}`);
         }
     }
     for (const e of target.current.effects) {
@@ -1721,7 +1723,12 @@ function escapeRoll(ctx, runner, from) {
 /** Alaric flees (Prototype C): nobody ENGAGED with him, he is gone; held in melee, one escape roll; failed, he stays. */
 function actorFlight(ctx,id) {
     const enc=ctx.enc, c=enc.combatants[id];
-    const held=Object.values(enc.combatants).filter(o=>canFight(enc,id,o.id) && distance(enc,id,o.id)==='ENGAGED');
+    let held=Object.values(enc.combatants).filter(o=>canFight(enc,id,o.id) && distance(enc,id,o.id)==='ENGAGED');
+    // Offline rescue experiment. Only a subset of real contacts can contest a helper's exit.
+    if (ctx.flightContest && enc.helpers?.[id]) {
+        const contest=ctx.flightContest(ctx,id,held);
+        if (contest) held=held.filter(c=>contest.includes(c));
+    }
     const escape=held.length ? escapeRoll(ctx,c,held) : null;
     const escaped=!escape || escape.ok;
     if(escaped) {

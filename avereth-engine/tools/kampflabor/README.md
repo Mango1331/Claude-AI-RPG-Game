@@ -1,5 +1,7 @@
 # Offene Kampfforschung · Avereth
 
+[Kampfforschung II · neue Versuchsreihen und Journal](II/README.md)
+
 **[Forschungsbericht mit Entscheidungen und Grenzen](BERICHT.md)** · [Spielprobe zum lokalen Öffnen](Spielprobe.html) · [Reproduktion](METHODE.md)
 
 591.744 simulierte Kämpfe und 242 vollständige Offline-Spielbögen. Der wichtigste Vergleich misst, was die Spielerentscheidung bei denselben Gegnerregeln bringt. Das Journal dokumentiert auch verworfene Versuche und Korrekturen.

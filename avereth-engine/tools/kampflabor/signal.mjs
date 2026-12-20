@@ -7,9 +7,9 @@ import {skillOf} from '../../src/content.js';
 export function warning(mark) {
     if (!mark) return '';
     const action = mark.kind === 'sweep'
-        ? 'holt aus. Bleibst du im Kontakt, trifft der Hieb mit 140 %. Sonst geht er vorbei.'
-        : 'duckt sich zum Sprung. Ein Schritt Abstand provoziert 140 %, im Kontakt trifft der normale Biss.';
-    return mark.id + ' ' + action + (mark.bind ? ' Ein Grundtreffer gegen diesen Gegner schwächt den Schlag auf 55 % der angekündigten Stärke.' : '');
+        ? 'holt aus. Bleibst du im Kontakt, hat der Hieb 140 % Angriffskraft vor Abwehr. Sonst geht er vorbei.'
+        : 'duckt sich zum Sprung. Auf SHORT hat der Angriff 140 % Angriffskraft vor Abwehr, im Kontakt 100 %. Weiter reicht er nicht.';
+    return (mark.label || mark.id) + ' ' + action + (mark.bind ? ' Ein Grundtreffer gegen diesen Gegner schwächt den Schlag auf 55 % der angekündigten Stärke.' : '');
 }
 
 export function signal(ctx, mode, first) {
@@ -24,7 +24,7 @@ export function signal(ctx, mode, first) {
     const count = enc.calls?.length || 0;
     if (count && (count >= 2 || lead.fixed.type !== 'boss' || enc.round < enc.calls[0].round + 2)) return;
     const kind = !count ? first : first === 'sweep' ? 'spring' : 'sweep';
-    enc.signal = {id:lead.id, target:'pc', kind, round:enc.round, bind:mode === 'bind'};
+    enc.signal = {id:lead.id, label:lead.label || lead.name, target:'pc', kind, round:enc.round, bind:mode === 'bind'};
     (enc.calls ||= []).push({...enc.signal});
 }
 

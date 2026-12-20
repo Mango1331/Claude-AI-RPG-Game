@@ -173,9 +173,12 @@ function ropeNear(enc) {
     // Each bank has a handle on the tile adjacent to the edge, plus MEDIUM reach.
     return Math.abs(enc.line.x.pc-fieldEdge(enc))<=2.5;
 }
+export function raidHealingLimit(plan,field) {
+    return Math.floor(plan.reference*field.stock/field.capacity);
+}
 function raidForecast(enc,plan) {
     const c=enc.combatants[plan.actor], f=enc.field;
-    const healing=Math.min(c.fixed.max_hp-c.current.hp,Math.floor(plan.reference*f.stock/f.capacity));
+    const healing=Math.min(c.fixed.max_hp-c.current.hp,raidHealingLimit(plan,f));
     return {stock:f.stock,healing,rope:ropeNear(enc),cue:plan.secured?'Rope secured · grab blocked':
         catalogue.raid.publicCue+' · '+f.stock+' at risk, heals '+healing+' HP · strikes you instead in contact. '+
         (ropeNear(enc)?'Secure the rope to stop both.':'Rope out of reach.')};

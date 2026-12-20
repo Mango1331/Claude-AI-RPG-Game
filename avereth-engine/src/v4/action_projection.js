@@ -10,7 +10,7 @@ import { clone } from '../util.js';
 import { shotBonus, sortText } from './ammo.js';
 import { tradeObject } from './trade.js';
 import { projectFieldImpact, spendField } from './battlefield.js';
-import { patternBranch, visiblePatterns } from './monster_patterns.js';
+import { patternBranch, raidHealingLimit, visiblePatterns } from './monster_patterns.js';
 
 function stepRow(index, slot, kind, condition, resource, before, cost, after, data={}) {
     return {step:index+1,slot,kind,condition,resource,before,cost,change:after-before,after,...data};
@@ -98,7 +98,30 @@ function position(state,enc) {
     return {x:enc?.line?.x.pc ?? null,distances};
 }
 
-function knownThreats(state,content,enc,end,plans,objectives) {
+// Project the public grab, not the thief's AI. If the thief gets a turn,
+// repeated contacts targeting it cannot have been cancelled by its death.
+// The actual healing also depends on HP after the strike, never rolled here.
+function raidRisk(plan,band,field,objectives,strikes) {
+    const {id,anchorRef}=plan;
+    const cargo=objectives.find(d=>d.kind==='cargo' && d.anchorRef===anchorRef);
+    const min=cargo?.remainingMin ?? plan.stock;
+    const repeats=strikes.filter(h=>h.id===plan.actor && h.conditional && h.fieldImpact?.spent);
+    const max=(cargo?.remainingMax ?? plan.stock)-repeats.length;
+    if (!max) return {branch:'lost',pct:0,cue:'No doses left · grab fails'};
+    const secured=plan.secured || objectives.some(d=>d.kind==='secure' && d.intentId===id);
+    const {kind:branch,pct}=patternBranch({...plan,secured},band);
+    if (branch==='stop') return {branch:'secured',pct,cue:'Rope secured · grab blocked'};
+    const condition=min ? '' : ' · only if cargo remains';
+    if (branch==='attack') return {branch,pct,cue:'Bite in contact · '+pct+'%'+condition};
+    const cap=raidHealingLimit(plan,{stock:max,capacity:field.capacity});
+    const healMax=strikes.some(h=>h.id===plan.actor) ? cap : Math.min(plan.healing,cap);
+    const loss=min===max ? max : min+'–'+max;
+    const cue='Steals '+loss+' dose'+(max===1?'':'s')+' · heals up to '+healMax+' HP'+condition;
+    objectives.push({kind:'raid',anchorRef,min,max,healMax,condition:'If the thief is still active',text:cue});
+    return {branch,pct,cue};
+}
+
+function knownThreats(state,content,enc,end,plans,objectives,strikes) {
     const risks=[];
     if (!enc) return risks;
     for (const {id,band} of end.distances) {
@@ -113,14 +136,16 @@ function knownThreats(state,content,enc,end,plans,objectives) {
         }
         const risk={id,band,reach,initiative:c.fixed.init};
         const plan=plans.find(x=>x.actor===id && (x.targetRef==='pc' || x.patternRef==='raid'));
-        if (plan) {
-            const branch=patternBranch(plan,band);
-            const secured=branch.kind==='steal' && objectives.some(d=>d.kind==='secure' && d.intentId===plan.id);
+        if (plan?.patternRef==='raid') {
             risk.pattern=plan.patternRef;
-            risk.branch=secured?'stop':branch.kind;
-            risk.pct=secured?0:branch.pct;
-            risk.cue=secured?'Rope secured · grab fails':({
-                miss:'announced strike misses',stop:'rush jammed',steal:'exposed cargo',
+            Object.assign(risk,raidRisk(plan,band,enc.field,objectives,strikes));
+        } else if (plan) {
+            const branch=patternBranch(plan,band);
+            risk.pattern=plan.patternRef;
+            risk.branch=branch.kind;
+            risk.pct=branch.pct;
+            risk.cue=({
+                miss:'announced strike misses',stop:'rush jammed',
                 attack:'announced strike',leap:'announced leap',
             })[risk.branch];
             if (risk.pct) risk.cue+=' · '+risk.pct+'%';
@@ -182,7 +207,7 @@ export function projectAction(state,content,sel,validated,projection) {
         ledger.push(stepRow(0,'whole','use',null,resource,before,0,after),
             stepRow(0,'whole','use',null,'item',o.qty,1,o.qty-1,{item:o.id,name:o.name}));
     }
-    let priorAttack=false;
+    let priorAttack=false, link=null;
     for (const frame of frames) {
         enc=frame.enc;
         const {act,record:r}=frame;
@@ -200,6 +225,14 @@ export function projectAction(state,content,sel,validated,projection) {
             priorAttack=true;
             const skill=act.item?itemEffectOf(content,tradeObject(state,content,act.item)):skillOf(content,act.skill,state);
             strikes=contacts(state,frame,skill);
+            if (r.link) {
+                link={...r.link,bonusCost:{...r.bonusCost}};
+                if (link.mode==='ward') {
+                    protection.push({source:'pc',recipient:'pc',skillRef:skill.id,kind:'barrier',value:link.cap,
+                        family:'linked_ward',expires:'start_of_source_next_turn',condition:'After the strike'});
+                } else notes.push('Linked Pierce · +'+link.pct+'% · at most +'+link.cap+' damage');
+                notes.push('Consumes the open link and the whole turn. Repeat counts use the ordinary skill.');
+            }
             const cargo=strikes.filter(h=>h.fieldImpact?.spent);
             if (cargo.length) {
                 const {anchorRef,before}=cargo[0].fieldImpact;
@@ -233,6 +266,6 @@ export function projectAction(state,content,sel,validated,projection) {
     const end={...position(state,enc),condition};
     if (!enc && p.steps) end.distances=p.steps.filter(x=>visibleToPc(state,x.id)).map(x=>({id:x.id,band:x.to}));
     if (p.chase || intent?.kind==='flee') end.condition='Depends on the escape roll';
-    const risks=knownThreats(state,content,enc,end,visiblePatterns(state,initial),objectiveDelta);
-    return {ledger,followUp:next,alternatives,end,risks,objectiveDelta,protection,strikes,notes};
+    const risks=knownThreats(state,content,enc,end,visiblePatterns(state,initial),objectiveDelta,strikes);
+    return {ledger,followUp:next,...(link?{link}:{}),alternatives,end,risks,objectiveDelta,protection,strikes,notes};
 }

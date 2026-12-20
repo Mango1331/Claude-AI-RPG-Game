@@ -7,7 +7,17 @@ import { playerTurn } from '../../src/engine.js';
 import { validateActionSelection } from '../../src/action_input.js';
 import { preview } from '../../src/ui/model/combat_view.js';
 import { plainSort } from '../../src/v4/ammo.js';
-import { projectBands } from '../../src/party_line.js';
+import { placeActor, projectBands } from '../../src/party_line.js';
+import { joinHelper } from '../../src/combat.js';
+import { linkText } from '../../src/v4/links.js';
+import { trained, fight } from '../../tools/sim/k5/fixtures.mjs';
+import { setup } from '../../tools/sim/combat.mjs';
+import { campaign } from './patch8_lib.js';
+import { secureChoice } from '../../src/v4/monster_patterns.js';
+import { arrivalEvents } from '../../src/v4/arrival.js';
+import { chartedTrip } from '../../src/v4/atlas_access.js';
+import { trailAt } from '../../src/v4/trails.js';
+import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
 
 const c=await loadProductContent(), arrow=plainSort(c);
 const target='mon.boar';
@@ -155,4 +165,143 @@ test('K4 · planned Guard has the actual value, Sidestep explains distance and n
     assert.equal(p.protection[0].effectId,undefined);
     assert.match(draft(s,{id:'step',kind:'sidestep'}).notes.join(' '),/distance/);
     assert.deepEqual(e,before);
+});
+
+async function bellVale() {
+    let s=(await campaign(c,{seed:7})).state();
+    const pc={class:'rogue',level:7,skills:['ranger.power_shot','ranger.twin_shot']};
+    s.entities.pc.sheet=setup(c,{id:'bank',pc,band:'MEDIUM',opponent:{anchor:'wolf',type:'elite',level:7}},8101).state.entities.pc.sheet;
+    const trip=chartedTrip(s,c,'Bell Vale');
+    for (const e of trip.events) applyEvent(s,e);
+    for (const e of arrivalEvents(s,c,{to:trip.id})) applyEvent(s,e);
+    const {sign}=trailAt(s,trip.id);
+    for (let i=0;i<2;i++) {
+        const quote='I follow the '+sign;
+        const r=playerTurnV4(s,c,quote,{c:true,msg:s.turn+20,commands:[{seq:1,type:'activity',kind:'search',what:sign,quote}]});
+        s=replyTurnV4(r.state,c,{expected:{},deltas:[]},{prose:'A trail.'}).state;
+    }
+    return s;
+}
+const thief='mon.vale.thorn';
+const shot={id:'shot',kind:'attack',skill:'weapon.bow_shot',target:thief};
+const away={id:'step',kind:'move',dir:'away',target:thief};
+const rope=s=>({id:'tie',...secureChoice(s)});
+
+test('G1 · the projected bank decides between bite and theft, securing the rope stops both',async()=>{
+    const s=await bellVale();
+    const contact=execute(s,shot).state, open=execute(s,phase(shot,away)).state;
+    const tie=rope(open);
+    const before=structuredClone(open);
+    for (const [state,choice,branch] of [
+        [contact,rope(contact),'secured'],[open,tie,'secured'],
+        [open,phase(tie,away),'secured'],[open,phase(away,tie),'secured'],
+        [open,shot,'steal'],[open,{...away,dir:'closer'},'attack'],
+    ]) {
+        const p=draft(state,choice);
+        assert.equal(p.status,'legal',p.reason);
+        assert.equal(p.risks[0].branch,branch);
+        const real=execute(state,choice).outcome.records;
+        assert.equal(real.at(-1).branch,branch);
+        if (branch==='secured') {
+            assert.equal(p.objectiveDelta.length,1);
+            assert.equal(p.objectiveDelta[0].intentId,real.find(r=>r.kind==='secure').intentId);
+        } else if (branch==='steal') {
+            const delta=p.objectiveDelta.find(d=>d.kind==='raid');
+            assert.ok(delta.condition);
+            assert.deepEqual([delta.min,delta.max,delta.healMax],[real.at(-1).stolen,real.at(-1).stolen,real.at(-1).healed]);
+        }
+    }
+    const finish={...power,target:thief};
+    assert.ok(draft(open,finish).objectiveDelta.find(d=>d.kind==='raid').condition);
+    assert.deepEqual(execute(open,finish).outcome.records.map(r=>r.actor),['pc']);
+    assert.equal(draft(open,{...tie,intentId:'old'}).status,'refused');
+    assert.deepEqual(open,before);
+    open.scene.concealed=[thief];
+    assert.equal(draft(open,tie).status,'refused');
+    const waiting=draft(open,{id:'pass',kind:'hold'});
+    assert.deepEqual(waiting.risks,[]);
+    assert.deepEqual(waiting.objectiveDelta,[]);
+    assert.ok(!JSON.stringify(waiting).includes(thief));
+});
+test('G1 · a crossing can exhaust the cargo before the grab, including a conditional second arrow',async()=>{
+    const open=execute(await bellVale(),phase(shot,away)).state;
+    placeActor(open.encounter,thief,1);
+    for (const stock of [1,2]) {
+        open.encounter.field.stock=stock;
+        const p=draft(open,shot), played=execute(open,shot).outcome.records;
+        assert.equal(p.objectiveDelta[0].remainingMin,stock-1);
+        assert.equal(p.risks[0].branch,stock===1?'lost':'steal');
+        assert.equal(played.at(-1).branch,p.risks[0].branch);
+        assert.equal(p.objectiveDelta[1]?.healMax,played.at(-1).healed);
+        assert.equal(open.encounter.field.stock,stock);
+    }
+    const twin=draft(open,{...shot,skill:'ranger.twin_shot'});
+    assert.deepEqual([twin.objectiveDelta[0].remainingMin,twin.objectiveDelta[0].remainingMax],[0,1]);
+    assert.equal(twin.risks[0].branch,'lost');
+    assert.equal(twin.objectiveDelta.length,1);
+});
+
+test('K4 · ordered protection against actual recipient, price and timing, no effect IDs',()=>{
+    const s=active(), helper='npc.fellow';
+    s.entities[helper]={id:helper,kind:'npc',name:'Fellow',status:'alive',sheet:structuredClone(s.entities.pc.sheet),at:s.scene.at};
+    s.scene.present.push(helper);
+    s.scene.positions[helper]={band:'SHORT',cover:'none'};
+    joinHelper(s.encounter,s,c,{id:helper,via:'agreement'},{c:true});
+    const guard={id:'give',kind:'skill',skill:'warrior.guard',target:helper};
+    for (const choice of [phase(guard,power),phase(power,guard)]) {
+        const p=draft(s,choice);
+        assert.equal(p.status,'legal',p.reason);
+        const real=execute(s,choice).outcome.records.find(r=>r.actor==='pc' && r.protection);
+        const [projected]=p.protection;
+        for (const key of ['source','recipient','kind','value','family','expires','skillRef'])
+            assert.equal(projected[key],real.protection[key]);
+        assert.equal(projected.recipient,helper);
+        assert.equal(!!projected.condition,choice.steps[1]===guard);
+        assert.equal(projected.effectId,undefined);
+        assert.equal(p.ledger.find(r=>r.kind==='skill').after,real.cost.after);
+    }
+    s.scene.concealed=[helper];
+    assert.equal(draft(s,guard).status,'refused');
+});
+
+test('K5 · a link costs both resources once, previews the one-off benefit and cannot be replayed',()=>{
+    for (const bow of [false,true]) {
+        const {s,ids}=trained(c,bow,bow?'hybrid':'offense');
+        for (const i of [0,1]) {
+            const x=fight(c,s,123,[['armored_beast',15,'ENGAGED','elite']]);
+            const open=playerTurn(x.state,c,'Open',{intent:{kind:'attack',skill:ids[i],target:'foe0'},c:true}).state;
+            for (const mode of ['pierce','ward']) {
+                const choice=linkText(open,c,'I use linked '+mode+'.');
+                const before=structuredClone(open);
+                const p=draft(open,choice);
+                assert.equal(p.status,'legal',p.reason);
+                assert.deepEqual(open,before);
+                const real=execute(open,choice);
+                const hit=real.outcome.records[0];
+                assert.deepEqual(p.costs.map(r=>r.resource),[hit.cost.resource,hit.bonusCost.resource]);
+                assert.deepEqual(p.ledger.filter(r=>['sta','mp'].includes(r.resource)).map(r=>[r.slot,r.cost,r.after]),
+                    [hit.cost,hit.bonusCost].map(r=>['whole',r.amount,r.after]));
+                assert.equal(p.link.mode,mode);
+                assert.equal(p.link.cap,hit.link.cap);
+                assert.equal(p.link.effectId,undefined);
+                assert.equal(p.strikes.length,1);
+                if (mode==='ward') {
+                    const [ward]=p.protection;
+                    assert.deepEqual([ward.recipient,ward.family,ward.value],['pc','linked_ward',hit.link.cap]);
+                    assert.equal(ward.effectId,undefined);
+                } else {
+                    assert.match(p.notes.join(' '),/Linked Pierce/);
+                    assert.ok(hit.strikes[0].link_bonus<=p.link.cap);
+                }
+                assert.equal(draft(real.state,choice).status,'refused');
+                const lacking=structuredClone(open);
+                lacking.encounter.combatants.pc.current[hit.bonusCost.resource]=0;
+                assert.equal(draft(lacking,choice).status,'refused');
+                const hidden=structuredClone(open);
+                hidden.scene.concealed=['foe0'];
+                assert.equal(draft(hidden,choice).status,'refused');
+                assert.ok(!JSON.stringify(draft(hidden,choice)).includes('foe0'));
+            }
+        }
+    }
 });

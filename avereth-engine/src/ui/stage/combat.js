@@ -158,7 +158,7 @@ function planDetails(p,label) {
         hit.fieldImpact?.spent && 'uses one dose',hit.cover==='partial' && 'partial cover',hit.cover==='bypass' && 'ignores cover',
         hit.protected && 'up to '+hit.barrier+' barrier'].filter(Boolean).join(' · '));
     for (const guard of p.protection || []) lines.push([guard.condition,label(guard.recipient),(guard.kind==='temp_def'?'DEF':'Barrier')+' +'+guard.value,'until your next turn',guard.rest!=null && 'replaces '+guard.rest].filter(Boolean).join(' · '));
-    for (const delta of p.objectiveDelta || []) lines.push([delta.condition,delta.text].filter(Boolean).join(' · '));
+    for (const delta of p.objectiveDelta || []) if (delta.kind!=='raid') lines.push([delta.condition,delta.text].filter(Boolean).join(' · '));
     lines.push(...(p.notes || []));
     if (p.end?.condition) lines.push(p.end.condition);
     for (const r of p.risks || []) lines.push('If still active · '+threatText(r,label)+' · '+r.band);
@@ -186,15 +186,16 @@ function plan(a,cs,panel,projected,label) {
     const costs=(p.ledger||[]).filter(x=>x.cost && ['sta','mp','hp'].includes(x.resource))
         .map(row=>(row.condition?'up to ':'')+row.cost+' '+row.resource.toUpperCase());
     const next=p.followUp;
-    const times=next && (next.uses==null?'no resource cost':next.uses+'× more at this price');
-    const risk=p.risks?.find(r=>r.cue) || p.risks?.find(r=>['now','step'].includes(r.reach));
+    const times=next && (next.uses==null?'no resource cost':next.uses+(p.link?'× ordinary skill afterwards':'× more at this price'));
+    const threats=(p.risks || []).filter(r=>r.branch!=='secured');
+    const risk=threats.find(r=>r.cue) || threats.find(r=>['now','step'].includes(r.reach));
     const details=planDetails(p,label);
     const ref=impact?.aim==='band'?'Reference '+label(impact.reference):a?.area && impact?'Anchor '+label(impact.reference):null;
     const warning=p.status==='approach_only'?'Approach only · no attack':cs.choice.hint||p.reason;
     const action=p.status==='legal' && a?.label;
     const changes=p.paths?.length?[]:(p.steps||[]).map(s=>label(s.id)+' '+path(s));
     const dose=p.restore && p.restore.resource.toUpperCase()+' '+p.restore.before+' → '+p.restore.after+' / '+p.restore.max;
-    const text=[...before,action,dose,...costs,times,p.objectiveDelta?.[0]?.text,risk && 'If active · '+threatText(risk,label),ref,action && impact?.reach && 'Range '+impact.reach,
+    const text=[...before,action,dose,...costs,times,p.objectiveDelta?.find(d=>d.kind!=='raid')?.text,risk && 'If active · '+threatText(risk,label),ref,action && impact?.reach && 'Range '+impact.reach,
         action && impact && [impact.band,...impact.targets.map(label)].filter(Boolean).join(' · '),
         ...after,...changes,warning,p.ahead?.length && 'May act first · '+p.ahead.map(label).join(', '),
         panel.move && 'Choose movement target',!a && 'Choose a figure or skill'].filter(Boolean);

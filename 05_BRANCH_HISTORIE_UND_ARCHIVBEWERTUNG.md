@@ -7,14 +7,14 @@
 | Branch/Rolle | Zweck |
 |---|---|
 | `main` | Dokumentation, Projektverwaltung, Archive |
-| `experiment/211-openrouter-helper-single-runner` | Reguläre fortlaufende Entwicklung/Testlinie A0 |
+| `experiment/211-openrouter-helper-single-runner` | Reguläre Testlinie A0 mit [GD5, K1–K5 und den Nachkorrekturen .328–.331](testrun_10b/openrouter-20261220-a0-328/ABSCHLUSSBERICHT.md) |
 | Historische Referenz `experiment/211-scene-continuity` | Remote-Branch am 20.12. nicht mehr vorhanden; zugehöriger Commit [`c2ddc780`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c2ddc780d4c57b219f9cd7a1d134efceca7e459d) erfolgreich abgerufen, nicht neu anlegen oder bewegen |
 
 ## Genehmigte Experimente
 
 | Branch | Rolle |
 |---|---|
-| `experiment/avereth-gd5-integration` | GD5 als technisch geprüfte Basis, darauf [K1–K5 zur unabhängigen Abnahme](recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md). Keine Produktfreigabe |
+| `experiment/avereth-gd5-integration` | [GD5 und K1–K5](recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md) bis `a3d0db2d7` einschließlich GPT-327-01 auf A0 übernommen. Weitere Produktarbeit auf A0 |
 | `experiment/avereth-kampflabor` | abgeschlossene, fachlich gegengeprüfte Kampfforschung ab korrigiertem GD5; keine Produktfreigabe/kein Merge |
 | `experiment/avereth-open-architecture` | abgeschlossenes Client-/Architekturexperiment als spätere Referenz; ausgewählte unabhängige Verbesserungen in .325/.326 auf A0 |
 | `experiment/avereth-game-design`, `experiment/avereth-game-design-codex`, `experiment/avereth-game-design-rast` | GD1–GD5-Forschungsquellen; aktuelle Integration ausschließlich auf GD5-Integrationsbranch |

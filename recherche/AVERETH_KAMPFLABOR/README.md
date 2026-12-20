@@ -1,5 +1,7 @@
 # Avereth · Kampfüberarbeitung F/E
 
+**Nachtrag 20.12.2026** · [GD5 und K1–K5 sind auf A0 integriert](../../testrun_10b/openrouter-20261220-a0-328/ABSCHLUSSBERICHT.md). Die früheren Freigabevorbehalte unten dokumentieren den damaligen Stand. Persönliche Abnahme offen.
+
 **[Ausführung auf GD5 .327, Spielpfade, Anschlussaudit und Abnahme](UMSETZUNG.md).** Stand `792454652`. Die folgenden Prüfvorgaben dokumentieren den Entwurf. Die Ergebnisse und begründeten Abweichungen stehen im verlinkten Bericht.
 
 **Integrationsmasterplan vom 20.12.2026 · Arbeitsauftrag für den GD5-Testkandidaten.** [GPT-Auflagen FP-01–07](GPT_FACHPLAN_GEGENREVIEW.md) und ENT-530 bis ENT-534 gelten für die fünf Pakete. Keine Freigabe für A0. [Entscheidungsvorlage A–L](ENTSCHEIDUNGEN.md) · [Prüfbasis samt Gegenproben](PRUEFBASIS.md) · [GPT I](GPT_GEGENREVIEW.md) · [GPT II](GPT_GEGENREVIEW_II.md) · [GPT-Fachplan-Gegenreview](GPT_FACHPLAN_GEGENREVIEW.md)

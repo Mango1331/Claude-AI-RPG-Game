@@ -1,7 +1,7 @@
 {
  "meta": {
   "stand": "2026-12-20",
-  "produkt": "0f4fcb4c42590e5da72e155bc881ac9ca50f0f91",
+  "produkt": "ef040b5c7caeed4d54b89a38cf1821c136005ace",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
  },
@@ -2713,7 +2713,7 @@
     "durch": "Nutzer (Forschung B, 30.11.2026)",
     "hinweis": "Paket C bleibt Besitzstand; U7-B umgesetzt in .278 (B1)"
    },
-   "besitzstand": "Paket C .164, Dungeon .167; .278 B1 (U7, ENT-63/129/133): offene Stadtorte über gespeicherte Merkmale (Art, Tags, Quartier, arrive.open, zuletzt Name; Gebäudewort auch am Ende eines Namens) mit Straßenrahmen, keine sichere Unterkunft; Zuschauer nur an plausibel belebten Plätzen. Auf dem GD5-Prüfstand zählen Nacht und 24-Stunden-Grenze. Eine ungeschützte Rast nach einem eigenen Reisefenster braucht eine neue Entscheidung.",
+   "besitzstand": "Paket C .164, Dungeon .167; .278 B1 (U7, ENT-63/129/133): offene Stadtorte über gespeicherte Merkmale (Art, Tags, Quartier, arrive.open, zuletzt Name; Gebäudewort auch am Ende eines Namens) mit Straßenrahmen, keine sichere Unterkunft; Zuschauer nur an plausibel belebten Plätzen. Auf A0 ab .328 zählen Nacht und 24-Stunden-Grenze. Eine ungeschützte Rast nach einem eigenen Reisefenster braucht eine neue Entscheidung.",
    "rest": "",
    "bedingung": "Umsetzung gesondert zu beauftragen.",
    "leitplanke": "Echte Innenräume bleiben geschützt, Siedlungsgrenze beachten; keine pauschale Wortliste, Nebenwirkungen gemeinsamer Ortsklassifikation prüfen.",
@@ -2732,7 +2732,8 @@
     "ENT-311",
     "ENT-309",
     "ENT-522",
-    "ENT-528"
+    "ENT-528",
+    "ENT-535"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -2770,6 +2771,10 @@
     [
      "Integrationsprüfung GD5",
      "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme",
+     "testrun_10b/openrouter-20261220-a0-328/README.md"
     ]
    ],
    "quellen_d": "W7, 6a, U02/U04/U08",
@@ -6361,7 +6366,7 @@
     "durch": "Nutzerauftrag GD5 A1",
     "hinweis": "Erster Anlauf im Duell. Erweiterungen auf dem GD5-Teststand unter ENT-532."
    },
-   "besitzstand": "GD5-Testkandidat .327 (792454652), Übernahme offen. Der erste Split-Tusk-Anlauf aus GD5 bleibt erhalten. F1 und G1 im Pilot. Sprung, Hieb, Schwarm und einmaliger angekündigter Zugriff mit Kontakt, Abwehr am Seil oder Verzicht.",
+   "besitzstand": "A0 ab .328. Der erste Split-Tusk-Anlauf aus GD5 bleibt erhalten. F1 und G1 im Pilot. Sprung, Hieb, Schwarm und einmaliger angekündigter Zugriff mit Kontakt, Abwehr am Seil oder Verzicht.",
    "rest": "Spieltest der Gegenmittel, weitere Signaturen, Gruppen und Bossphasen.",
    "bedingung": "historisches Gate „nach Main/Minor und F→E“ ist seit .208/.263 erfüllt",
    "leitplanke": "nur mit Enginewirkung",
@@ -6385,7 +6390,8 @@
     "ENT-238",
     "ENT-247",
     "ENT-525",
-    "ENT-532"
+    "ENT-532",
+    "ENT-535"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6461,6 +6467,10 @@
     [
      "K1–K5 · GD5-Testkandidat .327 und Abnahme",
      "recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md"
+    ],
+    [
+     "A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme",
+     "testrun_10b/openrouter-20261220-a0-328/README.md"
     ]
    ],
    "quellen_d": "K4, K17, MON B1/B3/B4, 141#14–28/71–87",
@@ -7706,8 +7716,8 @@
     "durch": "Nutzer (Forschung G, 30.11.2026)",
     "hinweis": "G3-B; Zielrichtung, keine Implementierungsfreigabe"
    },
-   "besitzstand": "GD5-Prüfstand ab .326, Übernahme offen. B1 B und B2 B. Ortsgebundene bestätigte Fährten und allmähliche Wundheilung. Normale Jagd bleibt verfügbar.",
-   "rest": "Zur Übernahme und Ausweitung über den GD5-Pilot hinaus prüfen. Bisheriger Umfang des Wunsches — Eine etablierte Population trägt mit kleiner fester Chance (Seed + Population) ein außergewöhnliches Individuum mit Elite-Profil und einem sichtbaren Merkmal; Zeichen vorab erkennbar (Spuren, Schäden, Gerücht). Später ein seltener höherrangiger Irrläufer (E in F-Gebiet) nach gleicher Regel. Möglicher späterer Einzelzielvertrag (DEFEAT_ONE, Fachplan D). Höherrangige Irrläufer sind noch nicht für die erste Stufe freigegeben; gesondert ausgestalten, mit erkennbarer Gefahr und Ausweich-/Rückzugsmöglichkeiten.",
+   "besitzstand": "A0 ab .328. B1 B und B2 B. Ortsgebundene bestätigte Fährten und allmähliche Wundheilung. Normale Jagd bleibt verfügbar.",
+   "rest": "Eine Ausweitung über den GD5-Umfang hinaus bleibt zu prüfen. Bisheriger Umfang des Wunsches — Eine etablierte Population trägt mit kleiner fester Chance (Seed + Population) ein außergewöhnliches Individuum mit Elite-Profil und einem sichtbaren Merkmal; Zeichen vorab erkennbar (Spuren, Schäden, Gerücht). Später ein seltener höherrangiger Irrläufer (E in F-Gebiet) nach gleicher Regel. Möglicher späterer Einzelzielvertrag (DEFEAT_ONE, Fachplan D). Höherrangige Irrläufer sind noch nicht für die erste Stufe freigegeben; gesondert ausgestalten, mit erkennbarer Gefahr und Ausweich-/Rückzugsmöglichkeiten.",
    "beobachtung": "G01: außerhalb von Dungeons 40 normale Kreaturenprofile, 0 Elite, 0 Boss. Forschung I: regionale Kandidaten für Populationsbesonderheiten je Beispielregion (Beleg 05 §7). Forschung J: Populationsbesonderheiten als Träger von Signaturen und Wahrnehmungsprofil Fortschreibung 14.12.2026: Teilschritt (kein Elite-Profil, kein Merkmal): natürlich stärkere Einzeltiere im Populationsfenster, gezielte Suche nach Stärkerem (ENT-460); Gruppenjagd und Wiederfinden Geflohener (ENT-458) im Experimentstand .289 (`experiment/287-architecture-simplification`, Produkt `8166f07d`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand. Forschung Lebendige Welt (.293, keine neue Freigabe). Im Produkt .293 sind Gruppenjagd und stärkere Einzeltiere nachweisbar. Seltene regionale Ausprägungen zunächst innerhalb bestehender Fenster testen.",
    "bedingung": "Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Weltanker v1 oder gemeinsam damit.",
    "leitplanke": "Kein Nemesis, kein Wachstum über bloße Zeit (ENT-22, ENT-65), keine PC-Skalierung (ENT-05); Elite nur als feste Festlegung, nie aus Prosa (Designation Lock); Kampf nach normalen Regeln; Bossloot-Elitestufe unverändert.",
@@ -7731,7 +7741,8 @@
     "ENT-150",
     "ENT-231",
     "ENT-460",
-    "ENT-523"
+    "ENT-523",
+    "ENT-535"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -7776,6 +7787,10 @@
     [
      "K3 · Haltungen, Schwarm und Raub zur Entscheidung",
      "recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md"
+    ],
+    [
+     "A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme",
+     "testrun_10b/openrouter-20261220-a0-328/README.md"
     ]
    ],
    "quellen_d": ""
@@ -8307,7 +8322,7 @@
     "durch": "Katalog (141er)",
     "hinweis": "nur Blockebene überliefert"
    },
-   "besitzstand": "Organischer Kombinationsdurchbruch in src/v4/skill_growth.js: zwei bekannte Skills nacheinander in drei passenden anspruchsvollen Kämpfen können geprüftes Entwicklungsangebot begründen; Annahme und Beleg-/Wirkungsgrenzen bleiben. GD5-Testkandidat .327 (792454652), Übernahme offen. Erweiterung der bestehenden organischen Kombination um ein erlerntes Waffen- und Zauberpaar mit bezahlter Folge, Wahl und Nachfolgeprüfung.",
+   "besitzstand": "Organischer Kombinationsdurchbruch in src/v4/skill_growth.js: zwei bekannte Skills nacheinander in drei passenden anspruchsvollen Kämpfen können geprüftes Entwicklungsangebot begründen; Annahme und Beleg-/Wirkungsgrenzen bleiben. A0 ab .328. Erweiterung der bestehenden organischen Kombination um ein erlerntes Waffen- und Zauberpaar mit bezahlter Folge, Wahl und Nachfolgeprüfung.",
    "rest": "Wahlhäufigkeit, Preis und Verständlichkeit in längeren Spielen beobachten. Weitere Synergien und Elitefähigkeiten offen.",
    "bedingung": "",
    "leitplanke": "",
@@ -8322,7 +8337,8 @@
     "ENT-105",
     "PROG-04",
     "ENT-229",
-    "ENT-534"
+    "ENT-534",
+    "ENT-535"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -8376,6 +8392,10 @@
     [
      "K1–K5 · GD5-Testkandidat .327 und Abnahme",
      "recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md"
+    ],
+    [
+     "A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme",
+     "testrun_10b/openrouter-20261220-a0-328/README.md"
     ]
    ],
    "quellen_d": "141#71–87",
@@ -9939,8 +9959,8 @@
     "durch": "Nutzer (Forschung D, 30.11.2026)",
     "hinweis": "N2/N3/N4/N7/N13: feste Zielbedingungen statt Schrittketten; kein Implementierungsauftrag"
    },
-   "besitzstand": "Vertreiben zählt (drive_off); Proven-Aufträge (.263); .281 (D1a, Etappe 12): Vertrag v2 mit REACH/RECOVER und Adaptern DEFEAT/CLEAR, Einrasten in Eventreihenfolge seit Annahme und nie hinter einem Halt, Statusübergänge im Reducer (Abschluss nur aus aktiv), optionale Teilstufe T1, R-A ohne Zuschlag je Baustein GD5-Prüfstand mit alternativen vollständigen Feldzielen und gemeinsamer Abrechnung.",
-   "rest": "Zur Übernahme und Ausweitung über den GD5-Pilot hinaus prüfen. Bisheriger Umfang des Wunsches — FIND (Phase 1, D1b); BRING/HANDOVER/DEFEAT_ONE Phase 2; GUARD/LEARN und spezifische gewaltfreie Ergebnisse Phase 3; alternative Vollbedingungen; begrenzte Gegenstandsbelohnungen (QUEST-13/QUEST-01).",
+   "besitzstand": "Vertreiben zählt (drive_off); Proven-Aufträge (.263); .281 (D1a, Etappe 12): Vertrag v2 mit REACH/RECOVER und Adaptern DEFEAT/CLEAR, Einrasten in Eventreihenfolge seit Annahme und nie hinter einem Halt, Statusübergänge im Reducer (Abschluss nur aus aktiv), optionale Teilstufe T1, R-A ohne Zuschlag je Baustein Auf A0 ab .328 mit alternativen vollständigen Feldzielen und gemeinsamer Abrechnung.",
+   "rest": "Eine Ausweitung über den GD5-Umfang hinaus bleibt zu prüfen. Bisheriger Umfang des Wunsches — FIND (Phase 1, D1b); BRING/HANDOVER/DEFEAT_ONE Phase 2; GUARD/LEARN und spezifische gewaltfreie Ergebnisse Phase 3; alternative Vollbedingungen; begrenzte Gegenstandsbelohnungen (QUEST-13/QUEST-01).",
    "bedingung": "Staffelung QUEST-01; Teilvergütung und XP mit E; keine Umsetzung beauftragt.",
    "leitplanke": "Keine starre Plotkette, keine Privatquest-Formalisierung, kein Questskriptinterpreter, keine zweite Zustandsbank oder Erzählbehauptung als Erfolg. Ziel, Anker und Frist nach Veröffentlichung unveränderlich; alle Ereignisse revisionssicher. Ergebnis muss dem Auftragstext entsprechen. Questtyp, volle Belohnung und eventuelle Teilstufe bei Veröffentlichung festlegen; kein dynamischer Bonus durch spätere Schwierigkeiten, kein Doppel-Abenteuer-XP.",
    "einwaende": [],
@@ -9967,7 +9987,8 @@
     "ENT-350",
     "ENT-351",
     "ENT-363",
-    "ENT-527"
+    "ENT-527",
+    "ENT-535"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10076,6 +10097,10 @@
     [
      "K2 · passive Ortskante und Vollwege als Vorschlag",
      "recherche/AVERETH_KAMPFLABOR/K2_GELAENDE.md"
+    ],
+    [
+     "A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme",
+     "testrun_10b/openrouter-20261220-a0-328/README.md"
     ]
    ],
    "beobachtung": "D1a: CLEAR-Beleg auf tatsächliche Etageninstanz und Eventposition beziehen, dauerhafte Gutschrift, Statusübergänge/Idempotenz, R1 und R5. D2: zyklusübergreifende Jagdkonflikte (stabile Zielbindung statt wechselnder slot.ref) fachlich präzisieren; Überlappungsregeln nicht ändern. DQ1: normale Verträge nicht wegen fremder Räumung unerfüllbar. D1a/D2: tatsächliche Identität und Menge bei TAKE/USE/HANDOVER, zugängliche Leiche, Anker-/Questbindung und Eigentum bei Handel/Verbrauch schützen; B15 und B13, kein Erfolg aus bloßer Prosa."
@@ -10090,8 +10115,8 @@
     "durch": "Nutzer (Forschung D, 30.11.2026)",
     "hinweis": "N10-B: örtliche Anliegen als optionale Folgeaufträge; kein Implementierungsauftrag"
    },
-   "besitzstand": "GD5-Prüfstand ab .326, Übernahme offen. E1 B. Ein vollständiger Weg genügt, einmalige Abrechnung, dauerhafte Wegwirkung und freiwillige Folge. E2 A gilt im Produkt. B nur getrennt prüfen, C als Vergleich rechnen.",
-   "rest": "Zur Übernahme und Ausweitung über den GD5-Pilot hinaus prüfen. Bisheriger Umfang des Wunsches — ID-gebundene kurze lokale Anliegen aus belegtem Wissen der zuständigen Gilde (auch glaubwürdig weitergegebene öffentliche Gerüchte) als optionale Eingabe für höchstens einen Folgeauftrag je Board; regionale Identität weiterentwickeln. Weiterhin bestehende Lage nach Aufgabe neu ausschreibbar, ohne Doppelvergütung.",
+   "besitzstand": "A0 ab .328. E1 B. Ein vollständiger Weg genügt, einmalige Abrechnung, dauerhafte Wegwirkung und freiwillige Folge. E2 A gilt im Produkt. B nur getrennt prüfen, C als Vergleich rechnen.",
+   "rest": "Eine Ausweitung über den GD5-Umfang hinaus bleibt zu prüfen. Bisheriger Umfang des Wunsches — ID-gebundene kurze lokale Anliegen aus belegtem Wissen der zuständigen Gilde (auch glaubwürdig weitergegebene öffentliche Gerüchte) als optionale Eingabe für höchstens einen Folgeauftrag je Board; regionale Identität weiterentwickeln. Weiterhin bestehende Lage nach Aufgabe neu ausschreibbar, ohne Doppelvergütung.",
    "bedingung": "Phase 2 nach Zielbausteinen und geeignetem B-Wissenspfad.",
    "leitplanke": "Keine allwissende Gilde, kein privater Thread ohne Informationsquelle, keine Pflichtquote, kein Reroll bestehender Tagesboards oder rückwirkende Zieländerung. Bei variabler Einführungsquote kein zusätzlicher Pflichtplatz.",
    "einwaende": [],
@@ -10106,7 +10131,8 @@
     "WELT-22",
     "QUEST-05",
     "QUEST-13",
-    "ENT-527"
+    "ENT-527",
+    "ENT-535"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10145,6 +10171,10 @@
     [
      "Integrationsprüfung GD5",
      "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme",
+     "testrun_10b/openrouter-20261220-a0-328/README.md"
     ]
    ],
    "beobachtung": ""
@@ -10940,8 +10970,8 @@
     "durch": "Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026)",
     "hinweis": "Erweiterte Designrichtung, keine Implementierungsfreigabe. Frühere Entscheidungen siehe Verweise."
    },
-   "besitzstand": "GD5-Prüfstand ab .326, Übernahme offen. C1 B und C2 B. Ein belegtes Material, bestätigter Gesamtpreis, Wartezeit und Abholung. Ersatzübergabe oder Rückgabe von Material und Geld bei Ausfall.",
-   "rest": "Zur Übernahme und Ausweitung über den GD5-Pilot hinaus prüfen. Bisheriger Umfang des Wunsches — Freiwillige Anfertigung mit Materialverbrauch, Preis, Zeit und Übergabe ohne Grindvorgabe. In größeren Städten geeignete Handwerker mit besonderen Bestellungen und gegebenenfalls Ausführungs- oder Merkmalswahl. Langfristig erlernbares Schmieden und Verzaubern sowie eigene Herstellung, Verbesserung und Verzauberung ermöglichen. Rezepte, Stufen und Formeln offen.",
+   "besitzstand": "A0 ab .328. C1 B und C2 B. Ein belegtes Material, bestätigter Gesamtpreis, Wartezeit und Abholung. Ersatzübergabe oder Rückgabe von Material und Geld bei Ausfall.",
+   "rest": "Eine Ausweitung über den GD5-Umfang hinaus bleibt zu prüfen. Bisheriger Umfang des Wunsches — Freiwillige Anfertigung mit Materialverbrauch, Preis, Zeit und Übergabe ohne Grindvorgabe. In größeren Städten geeignete Handwerker mit besonderen Bestellungen und gegebenenfalls Ausführungs- oder Merkmalswahl. Langfristig erlernbares Schmieden und Verzaubern sowie eigene Herstellung, Verbesserung und Verzauberung ermöglichen. Rezepte, Stufen und Formeln offen.",
    "bedingung": "Eigene Fachplanung G/E nach tatsächlicher Kaufkraft; keine verpflichtende Geldsenke.",
    "leitplanke": "",
    "einwaende": [],
@@ -10956,7 +10986,8 @@
     "ENT-497",
     "ENT-498",
     "ENT-512",
-    "ENT-526"
+    "ENT-526",
+    "ENT-535"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11009,6 +11040,10 @@
     [
      "Integrationsprüfung GD5",
      "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme",
+     "testrun_10b/openrouter-20261220-a0-328/README.md"
     ]
    ],
    "beobachtung": "Forschung G: freiwillige Anfertigung bei Handwerkern bestätigt (G6-B); G05: Material je Räumung 8–55 cp, zwei bis drei Räumungen je Stück lediglich Simulationshypothese, keine Grindvorgabe; Trophäen-Unikate über PROG-15. G §5: vor Crafting/Anfertigung gemeinsame Ausrüstungsprofil- und Bestandspfade E1 prüfen; Herkunft und echte Materialmengen erhalten."
@@ -11955,8 +11990,8 @@
     "durch": "Nutzer",
     "hinweis": ""
    },
-   "besitzstand": "#rest, „Bis zum Abend“, #go, Wege & Ziele; #rest mit Dauer/„until dawn“, „Bis zum Abend“, #go auf alle bekannten Ziele (D4), kombinierter Rückweg D10 .317 · Reisekarten nennen Ankunftszeit und Tagesabschnitt. Die Rast zeigt vorab Ende und Erholung und kennt #rest until noon, evening und night. Eine zu kurze Rast sagt das statt „voll“.",
-   "rest": "Auf dem GD5-Prüfstand #wait, gemeinsame Zugangskontrolle für stationäre Tätigkeiten, Gilde öffentlich 06–22 Uhr, freie Außenrast. Offen bleiben Übernahme und weitergehende Komfortwege.",
+   "besitzstand": "#rest, „Bis zum Abend“, #go, Wege & Ziele; #rest mit Dauer/„until dawn“, „Bis zum Abend“, #go auf alle bekannten Ziele (D4), kombinierter Rückweg D10 .317 · Reisekarten nennen Ankunftszeit und Tagesabschnitt. Die Rast zeigt vorab Ende und Erholung und kennt #rest until noon, evening und night. Eine zu kurze Rast sagt das statt „voll“. Auf A0 ab .328 auch #wait, gemeinsame Zugangskontrolle für stationäre Tätigkeiten, Gilde öffentlich 06–22 Uhr und freie Außenrast.",
+   "rest": "Weitergehende Komfortwege offen.",
    "bedingung": "",
    "leitplanke": "kein Teleport (ENT-16); kein Teleport; Rast behält PULSE- und Zeitregeln",
    "einwaende": [],
@@ -11966,7 +12001,8 @@
    "siehe": [
     "ENT-522",
     "ENT-528",
-    "ENT-529"
+    "ENT-529",
+    "ENT-535"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12015,6 +12051,10 @@
     [
      "Integrationsprüfung GD5",
      "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme",
+     "testrun_10b/openrouter-20261220-a0-328/README.md"
     ]
    ],
    "quellen_d": "Q3",
@@ -14802,7 +14842,8 @@
     "ENT-229",
     "ENT-246",
     "ENT-248",
-    "ENT-533"
+    "ENT-533",
+    "ENT-535"
    ],
    "bedingung": "Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert.",
    "belege": [
@@ -14825,9 +14866,13 @@
     [
      "K1–K5 · GD5-Testkandidat .327 und Abnahme",
      "recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md"
+    ],
+    [
+     "A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme",
+     "testrun_10b/openrouter-20261220-a0-328/README.md"
     ]
    ],
-   "besitzstand": "GD5-Testkandidat .327 (792454652), Übernahme offen. Guard und Ward für berechtigte Helfer und Mitglieder mit kausaler Zurechnung je Treffer und belegtem Ausgang."
+   "besitzstand": "A0 ab .328. Guard und Ward für berechtigte Helfer und Mitglieder mit kausaler Zurechnung je Treffer und belegtem Ausgang."
   },
   {
    "id": "KAMPF-19",
@@ -16501,7 +16546,7 @@
     "durch": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026) – E2 = C, ENT-449",
     "hinweis": "Historische P06-Entscheidung zum User29-Patch. GD5-Erweiterung unter ENT-533."
    },
-   "besitzstand": "GD5-Testkandidat .327 (792454652), Übernahme offen. Vorübergehende Hilfe ohne Party mit eigener Initiative, Unterstützung und freiwillig zugesagtem Fluchtweg. H1 mit tatsächlicher Ankunft auf der Weltuhr. I1 mit enger I3-Ausnahme für nachgewiesene Alleinsiege der Hilfskraft. Wirksamer Schutz zählt.",
+   "besitzstand": "A0 ab .328. Vorübergehende Hilfe ohne Party mit eigener Initiative, Unterstützung und freiwillig zugesagtem Fluchtweg. H1 mit tatsächlicher Ankunft auf der Weltuhr. I1 mit enger I3-Ausnahme für nachgewiesene Alleinsiege der Hilfskraft. Wirksamer Schutz zählt.",
    "rest": "Einladung und Ausbruch im freien Spiel prüfen. Umplanung und längere Fernreisen gesondert bewerten.",
    "beobachtung": "Fortschreibung 13.12.2026: P06 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.",
    "bedingung": "Übernahme nur nach unabhängiger Abnahme und ausdrücklicher Nutzerentscheidung.",
@@ -16516,7 +16561,8 @@
     "KAMPF-18",
     "PARTY-01",
     "ENT-307",
-    "ENT-533"
+    "ENT-533",
+    "ENT-535"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16541,6 +16587,10 @@
     [
      "K1–K5 · GD5-Testkandidat .327 und Abnahme",
      "recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md"
+    ],
+    [
+     "A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme",
+     "testrun_10b/openrouter-20261220-a0-328/README.md"
     ]
    ]
   },
@@ -16554,7 +16604,7 @@
     "durch": "Nutzer (GPT-Chat, 16.12.2026)",
     "hinweis": "Teilauftrag GD5 unter ENT-530 und ENT-532. Übergreifende KI-Architektur bleibt offen."
    },
-   "besitzstand": "GD5-Testkandidat .327 (792454652), Übernahme offen. Reichweite vor impliziter Annäherung, individuelle Angriffsantworten und Bindung an sichtbare Ortsziele (ENT-532).",
+   "besitzstand": "A0 ab .328. Reichweite vor impliziter Annäherung, individuelle Angriffsantworten und Bindung an sichtbare Ortsziele (ENT-532).",
    "rest": "Ergebnisoffene Grundlagenforschung zu modularer Kampf-KI für Gegner, Monster, NPCs und Begleiter. Ziel- und Fähigkeitswahl (wann, gegen wen und warum), Positionierung, HP/MP/STA, Selbsterhaltung, Flucht/Kapitulation, Gruppenkoordination, Persönlichkeit, Intelligenz, Kampferfahrung, Ausrüstung und Bossverhalten untersuchen. Utility AI, Behavior Trees, Zustandsmaschinen und hybride Ansätze vergleichen; datenbasierte Verhaltensprofile als GPT-Hypothese, nicht als Festlegung. Unterschiedliche Typen und Individuen sollen unterschiedlich, nachvollziehbar und nicht immer optimal handeln.",
    "beobachtung": "Bestehende Initiative, Legalitäts-/Reichweitenprüfung und einfache NPC-Taktik bleiben in KAMPF-01/09 dokumentiert; neue Forschung baut darauf auf und behauptet nicht, dass diese fehlen.",
    "bedingung": "Nach Abschluss und Abgleich der hybriden Kampfarchitektur; künftiges Ausrüstungs- und Fähigkeitensystem berücksichtigen. Separater Forschungsauftrag und spätere Nutzerfreigabe erforderlich.",
@@ -16572,7 +16622,8 @@
     "KAMPF-24",
     "PROG-15",
     "PARTY-01",
-    "ENT-530"
+    "ENT-530",
+    "ENT-535"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16605,6 +16656,10 @@
     [
      "K1–K5 · GD5-Testkandidat .327 und Abnahme",
      "recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md"
+    ],
+    [
+     "A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme",
+     "testrun_10b/openrouter-20261220-a0-328/README.md"
     ]
    ]
   },
@@ -17256,15 +17311,15 @@
    "id": "KAMPF-27",
    "domaene": "KAMPF",
    "titel": "Ortsgebundene Deckung mit gemeinsamem Verbrauch und optionalem Weltziel",
-   "status": "teilweise",
+   "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026",
-    "hinweis": "Arbeitsrichtung auf dem GD5-Integrationsbranch. Bedingte Versuche, keine A0-Übernahme."
+    "hinweis": "Im F/E-Umfang auf A0 ab .328 gemäß ENT-535."
    },
-   "besitzstand": "GD5-Testkandidat .327 (792454652), Übernahme offen. D1 mit Stein und verbrauchbarer Ladung, E2 mit freier Übergabe und E1 mit zwei regulären Vertragsvarianten. Eine Quittung je Vertrag.",
-   "rest": "Im Spiel prüfen, ob Deckungsrisiko, Verbrauch und Bergung verständlich bleiben. Weitere Ortsprofile erst nach Abnahme.",
-   "beobachtung": "",
+   "besitzstand": "A0 ab .328. D1 mit Stein und verbrauchbarer Ladung, E2 mit freier Übergabe und E1 mit zwei regulären Vertragsvarianten. Eine Quittung je Vertrag. Wächtertod bleibt nach eigenem Rückzug gültig. Aktive und ausstehende Kämpfe blockieren die Bergung weiterhin.",
+   "rest": "",
+   "beobachtung": "Im Spiel prüfen, ob Deckungsrisiko, Verbrauch und Bergung verständlich bleiben. Weitere Ortsprofile erst nach Abnahme.",
    "bedingung": "",
    "leitplanke": "Keine neue Pflichtaktion oder Gildenbindung. Eine Bestandsquelle, frühestmögliche Antwort und höchstens eine Vertragszahlung.",
    "einwaende": [],
@@ -17276,7 +17331,8 @@
     "KAMPF-04",
     "QUEST-09",
     "ENT-527",
-    "ENT-531"
+    "ENT-531",
+    "ENT-535"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -17301,6 +17357,10 @@
     [
      "K1–K5 · GD5-Testkandidat .327 und Abnahme",
      "recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md"
+    ],
+    [
+     "A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme",
+     "testrun_10b/openrouter-20261220-a0-328/README.md"
     ]
    ]
   },
@@ -17308,15 +17368,15 @@
    "id": "PROG-19",
    "domaene": "PROG",
    "titel": "Unabhängige Richtungsbelege je konkreter Gefahr und wirksamer Abwehr",
-   "status": "teilweise",
+   "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026",
-    "hinweis": "Arbeitsrichtung auf dem GD5-Integrationsbranch. Bedingte Versuche, keine A0-Übernahme."
+    "hinweis": "Im F/E-Umfang auf A0 ab .328 gemäß ENT-535."
    },
-   "besitzstand": "GD5-Testkandidat .327 (792454652), Übernahme offen. A1 und C1+ aktiv. B1v erfasst aktive oder erhebliche direkte Abwehr. Die unbeschränkte B1-Variante erzeugte 660 von 864 E-Angeboten mit Defense, B1v 149. Pro konkretem Ursprung und Richtung. Übung und PP bleiben separat.",
-   "rest": "Verteilung der E-Angebote und wiederholte echte Schutzleistung im Langzeitspiel prüfen.",
-   "beobachtung": "",
+   "besitzstand": "A0 ab .328. A1 und C1+ aktiv. B1v erfasst aktive oder erhebliche direkte Abwehr. Die unbeschränkte B1-Variante erzeugte 660 von 864 E-Angeboten mit Defense, B1v 149. Pro konkretem Ursprung und Richtung. Übung und PP bleiben separat.",
+   "rest": "",
+   "beobachtung": "Verteilung der E-Angebote und wiederholte echte Schutzleistung im Langzeitspiel prüfen.",
    "bedingung": "",
    "leitplanke": "Taten, XP, technische Übung, PP und Laufbahn getrennt behandeln. Keine pauschale Aberkennung gelungener Eröffnungen.",
    "einwaende": [],
@@ -17328,7 +17388,8 @@
     "PROG-08",
     "KAMPF-18",
     "ENT-524",
-    "ENT-530"
+    "ENT-530",
+    "ENT-535"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -17357,6 +17418,10 @@
     [
      "K1–K5 · GD5-Testkandidat .327 und Abnahme",
      "recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md"
+    ],
+    [
+     "A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme",
+     "testrun_10b/openrouter-20261220-a0-328/README.md"
     ]
    ]
   }
@@ -32201,7 +32266,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026",
    "gueltig": "gilt",
-   "grund": "R1 B und R2 B. Kostenlose Außenrast und bestehende Regeneration bewahren. Bank, Gastrecht, Schlafplatz und Pausenkette nach tatsächlichem Ort und Zeit. Keine Schlafpflicht oder stündlichen Würfe. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe.",
+   "grund": "R1 B und R2 B. Kostenlose Außenrast und bestehende Regeneration bewahren. Bank, Gastrecht, Schlafplatz und Pausenkette nach tatsächlichem Ort und Zeit. Keine Schlafpflicht oder stündlichen Würfe. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe. In A0 ab .328 im abgegrenzten F/E-Umfang übernommen (ENT-535).",
    "aliase": [],
    "kennungen": [],
    "seit": "20.12.2026",
@@ -32234,7 +32299,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026",
    "gueltig": "gilt",
-   "grund": "B1 B und B2 B. Ortsgebundene bestätigte Fährten und allmähliche Wundheilung. Normale Jagd bleibt verfügbar. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe.",
+   "grund": "B1 B und B2 B. Ortsgebundene bestätigte Fährten und allmähliche Wundheilung. Normale Jagd bleibt verfügbar. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe. In A0 ab .328 im abgegrenzten F/E-Umfang übernommen (ENT-535).",
    "aliase": [],
    "kennungen": [],
    "seit": "20.12.2026",
@@ -32264,7 +32329,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026",
    "gueltig": "gilt",
-   "grund": "D1 B und D2 B. Kampfbelege aus wirksamen Handlungen, freie Attributwahl, Wunschplatz und eine von zwei Varianten desselben Entwicklungsanspruchs. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe.",
+   "grund": "D1 B und D2 B. Kampfbelege aus wirksamen Handlungen, freie Attributwahl, Wunschplatz und eine von zwei Varianten desselben Entwicklungsanspruchs. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe. In A0 ab .328 im abgegrenzten F/E-Umfang übernommen (ENT-535).",
    "aliase": [],
    "kennungen": [],
    "seit": "20.12.2026",
@@ -32294,7 +32359,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026",
    "gueltig": "gilt",
-   "grund": "A1 B. Gebundene Warnung mit echtem Antwortzug und Bewegung, Schutz oder Distanz als Gegenmittel. Keine Ausweitung auf Gruppen oder Bosse. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe.",
+   "grund": "A1 B. Gebundene Warnung mit echtem Antwortzug und Bewegung, Schutz oder Distanz als Gegenmittel. Keine Ausweitung auf Gruppen oder Bosse. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe. In A0 ab .328 im abgegrenzten F/E-Umfang übernommen (ENT-535).",
    "aliase": [],
    "kennungen": [],
    "seit": "20.12.2026",
@@ -32324,7 +32389,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026",
    "gueltig": "gilt",
-   "grund": "C1 B und C2 B. Ein belegtes Material, bestätigter Gesamtpreis, Wartezeit und Abholung. Ersatzübergabe oder Rückgabe von Material und Geld bei Ausfall. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe.",
+   "grund": "C1 B und C2 B. Ein belegtes Material, bestätigter Gesamtpreis, Wartezeit und Abholung. Ersatzübergabe oder Rückgabe von Material und Geld bei Ausfall. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe. In A0 ab .328 im abgegrenzten F/E-Umfang übernommen (ENT-535).",
    "aliase": [],
    "kennungen": [],
    "seit": "20.12.2026",
@@ -32355,7 +32420,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026",
    "gueltig": "gilt",
-   "grund": "E1 B. Ein vollständiger Weg genügt, einmalige Abrechnung, dauerhafte Wegwirkung und freiwillige Folge. E2 A gilt im Produkt. B nur getrennt prüfen, C als Vergleich rechnen. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe.",
+   "grund": "E1 B. Ein vollständiger Weg genügt, einmalige Abrechnung, dauerhafte Wegwirkung und freiwillige Folge. E2 A gilt im Produkt. B nur getrennt prüfen, C als Vergleich rechnen. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe. In A0 ab .328 im abgegrenzten F/E-Umfang übernommen (ENT-535).",
    "aliase": [],
    "kennungen": [],
    "seit": "20.12.2026",
@@ -32386,7 +32451,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzerauftrag GD5-Korrektur und technische Endabnahme vom 20.12.2026",
    "gueltig": "gilt",
-   "grund": "Ein bewusst gewählter Rastblock umfasst höchstens 24 Stunden. Eine Verlängerung in eine noch ungeprüfte Nacht oder über die Blockgrenze braucht ein reguläres PULSE-Fenster. Keine stündlichen oder durch bloße Unterteilung erzeugten Würfe. Sichere Unterkunft, kostenlose Außenrast und Regeneration bleiben erhalten. Gilt für den GD5-Prüfstand ab A0 .326. Keine Produktfreigabe.",
+   "grund": "Ein bewusst gewählter Rastblock umfasst höchstens 24 Stunden. Eine Verlängerung in eine noch ungeprüfte Nacht oder über die Blockgrenze braucht ein reguläres PULSE-Fenster. Keine stündlichen oder durch bloße Unterteilung erzeugten Würfe. Sichere Unterkunft, kostenlose Außenrast und Regeneration bleiben erhalten. Gilt für den GD5-Prüfstand ab A0 .326. Keine Produktfreigabe. In A0 ab .328 im abgegrenzten F/E-Umfang übernommen (ENT-535).",
    "aliase": [],
    "kennungen": [],
    "seit": "20.12.2026",
@@ -32414,7 +32479,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzerauftrag GD5-Korrektur und technische Endabnahme vom 20.12.2026",
    "gueltig": "gilt",
-   "grund": "Warten, Üben und andere stationäre Tätigkeiten brauchen für die gesamte Dauer Zugang. Nachts zählen nachgewiesenes Aufenthaltsrecht oder tatsächlicher Nachtbetrieb. Dienste bleiben nutzbar. Zugang allein gewährt kein Bett. Außenlager bleiben kostenlos. Gilt für den GD5-Prüfstand ab A0 .326. Keine Produktfreigabe.",
+   "grund": "Warten, Üben und andere stationäre Tätigkeiten brauchen für die gesamte Dauer Zugang. Nachts zählen nachgewiesenes Aufenthaltsrecht oder tatsächlicher Nachtbetrieb. Dienste bleiben nutzbar. Zugang allein gewährt kein Bett. Außenlager bleiben kostenlos. Gilt für den GD5-Prüfstand ab A0 .326. Keine Produktfreigabe. In A0 ab .328 im abgegrenzten F/E-Umfang übernommen (ENT-535).",
    "aliase": [],
    "kennungen": [],
    "seit": "20.12.2026",
@@ -32441,7 +32506,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026",
    "gueltig": "gilt",
-   "grund": "FP-01 und FP-02. Die implizite Eröffnung und die gemeinsame Vorschau korrigieren. Wirksame Abwehr einschließlich fremder Hilfe gegen den tatsächlichen Angreifer prüfen, beide alten Abkürzungen ersetzen. Übung und PP bleiben eigenständig. Geteilte Packs je Gefahr und Richtung höchstens einmal zählen, unabhängige Gefahren mit eigener Leistung auch im selben Kampf separat würdigen. B1 erst im Vergleich prüfen. Eine passive Standardrüstung darf die eigentliche E-Wahl nicht verdrängen. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. A1 und C1+ aktiv. B1v erfasst aktive oder erhebliche direkte Abwehr. Die unbeschränkte B1-Variante erzeugte 660 von 864 E-Angeboten mit Defense, B1v 149.",
+   "grund": "FP-01 und FP-02. Die implizite Eröffnung und die gemeinsame Vorschau korrigieren. Wirksame Abwehr einschließlich fremder Hilfe gegen den tatsächlichen Angreifer prüfen, beide alten Abkürzungen ersetzen. Übung und PP bleiben eigenständig. Geteilte Packs je Gefahr und Richtung höchstens einmal zählen, unabhängige Gefahren mit eigener Leistung auch im selben Kampf separat würdigen. B1 erst im Vergleich prüfen. Eine passive Standardrüstung darf die eigentliche E-Wahl nicht verdrängen. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. A1 und C1+ aktiv. B1v erfasst aktive oder erhebliche direkte Abwehr. Die unbeschränkte B1-Variante erzeugte 660 von 864 E-Angeboten mit Defense, B1v 149. In A0 ab .328 im abgegrenzten F/E-Umfang übernommen (ENT-535).",
    "aliase": [],
    "kennungen": [],
    "seit": "20.12.2026",
@@ -32472,7 +32537,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026",
    "gueltig": "gilt",
-   "grund": "FP-04. Stein, begrenzter Verbrauch und freiwilliger Empfang in der Welt vor vertraglicher Alternative. Nur kausal querende Stöße zählen. Bewegungsautorität und tatsächlicher Zugang vor historischer Rohgeometrie. Ein Bestand und eine reguläre Abrechnung. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. D1 mit Stein und verbrauchbarer Ladung, E2 mit freier Übergabe und E1 mit zwei regulären Vertragsvarianten. Eine Quittung je Vertrag.",
+   "grund": "FP-04. Stein, begrenzter Verbrauch und freiwilliger Empfang in der Welt vor vertraglicher Alternative. Nur kausal querende Stöße zählen. Bewegungsautorität und tatsächlicher Zugang vor historischer Rohgeometrie. Ein Bestand und eine reguläre Abrechnung. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. D1 mit Stein und verbrauchbarer Ladung, E2 mit freier Übergabe und E1 mit zwei regulären Vertragsvarianten. Eine Quittung je Vertrag. In A0 ab .328 im abgegrenzten F/E-Umfang übernommen (ENT-535).",
    "aliase": [],
    "kennungen": [],
    "seit": "20.12.2026",
@@ -32503,7 +32568,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026",
    "gueltig": "gilt",
-   "grund": "FP-04. Öffentliche Sicht und mechanische Gültigkeit trennen. Fehlschlag und Nachschritt gehören zu verschiedenen Profilen. Griff am Objekt nur nach Prüfung gegen Kontakt, Angriff und freiwilligen Verzicht. Mindestens eine echte Elite erproben. Bei einseitiger Routine G3. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. F1 und G1 im Pilot. Sprung, Hieb, Schwarm und einmaliger angekündigter Zugriff mit Kontakt, Abwehr am Seil oder Verzicht.",
+   "grund": "FP-04. Öffentliche Sicht und mechanische Gültigkeit trennen. Fehlschlag und Nachschritt gehören zu verschiedenen Profilen. Griff am Objekt nur nach Prüfung gegen Kontakt, Angriff und freiwilligen Verzicht. Mindestens eine echte Elite erproben. Bei einseitiger Routine G3. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. F1 und G1 im Pilot. Sprung, Hieb, Schwarm und einmaliger angekündigter Zugriff mit Kontakt, Abwehr am Seil oder Verzicht. In A0 ab .328 im abgegrenzten F/E-Umfang übernommen (ENT-535).",
    "aliase": [],
    "kennungen": [],
    "seit": "20.12.2026",
@@ -32534,7 +32599,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026",
    "gueltig": "gilt",
-   "grund": "FP-03 und FP-05. Beiträge als getrennte Teilmetriken ohne Addition zu vermeintlich insgesamt geretteten HP. Geber, tatsächlicher Rest, Erneuerung und Ablauf zählen. Weg ab wirklichem Ausbruch an dieselbe Weltuhr binden. Keine automatische Ankunft, Mindest-DPS oder Auszahlung. XP-Anreiz prüfen. H1 erst nach echtem Wegnachweis. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. H1 mit tatsächlicher Ankunft auf der Weltuhr. I1 mit enger I3-Ausnahme für nachgewiesene Alleinsiege der Hilfskraft. Wirksamer Schutz zählt.",
+   "grund": "FP-03 und FP-05. Beiträge als getrennte Teilmetriken ohne Addition zu vermeintlich insgesamt geretteten HP. Geber, tatsächlicher Rest, Erneuerung und Ablauf zählen. Weg ab wirklichem Ausbruch an dieselbe Weltuhr binden. Keine automatische Ankunft, Mindest-DPS oder Auszahlung. XP-Anreiz prüfen. H1 erst nach echtem Wegnachweis. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. H1 mit tatsächlicher Ankunft auf der Weltuhr. I1 mit enger I3-Ausnahme für nachgewiesene Alleinsiege der Hilfskraft. Wirksamer Schutz zählt. In A0 ab .328 im abgegrenzten F/E-Umfang übernommen (ENT-535).",
    "aliase": [],
    "kennungen": [],
    "seit": "20.12.2026",
@@ -32565,7 +32630,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026",
    "gueltig": "gilt",
-   "grund": "FP-06 und FP-07. Identisches Angriffsbudget und echter Preis für Schutz. Erworbene kompatible Verbindung nach Nachfolgeprüfung bewusst reaktivierbar. Ein aktives Paar im Pilot. Kostenrabatte schwächen keine Wirkung. Bei fehlender Sprintrelevanz gezielte Alternative für die Belastung prüfen, keine Klasse sperren. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. J1 und ein freiwilliges aktives Technikpaar mit kompatibler Nachfolge. L1 um eine Belastung des AGI-Anteils beim beobachteten Schleichen ergänzt.",
+   "grund": "FP-06 und FP-07. Identisches Angriffsbudget und echter Preis für Schutz. Erworbene kompatible Verbindung nach Nachfolgeprüfung bewusst reaktivierbar. Ein aktives Paar im Pilot. Kostenrabatte schwächen keine Wirkung. Bei fehlender Sprintrelevanz gezielte Alternative für die Belastung prüfen, keine Klasse sperren. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. J1 und ein freiwilliges aktives Technikpaar mit kompatibler Nachfolge. L1 um eine Belastung des AGI-Anteils beim beobachteten Schleichen ergänzt. In A0 ab .328 im abgegrenzten F/E-Umfang übernommen (ENT-535).",
    "aliase": [],
    "kennungen": [],
    "seit": "20.12.2026",
@@ -32588,6 +32653,45 @@
     [
      "K1–K5 · GD5-Testkandidat .327 und Abnahme",
      "recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-535",
+   "titel": "A0 · GD5 und K1–K5 einschließlich GPT-327-01 übernehmen",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag A0-Integration und gezielter OpenRouter-Integrationstest vom 20.12.2026",
+   "gueltig": "gilt",
+   "grund": "Die Produktentscheidung ersetzt die früheren Branchvorbehalte in ENT-522–534. Die geprüften F/E-Mechaniken gelten ab .328, einschließlich B1v, C1+, enger I3-Ausnahme, freiwilliger Paarung und örtlicher Rüstungsbelastung. Kein neuer Tarif, kein D/C, keine Feldschlachten. Persönliche Spielerfahrung, weitere Balance und Verbreitung bleiben gesondert zu beurteilen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "20.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-522",
+    "ENT-523",
+    "ENT-524",
+    "ENT-525",
+    "ENT-526",
+    "ENT-527",
+    "ENT-528",
+    "ENT-529",
+    "ENT-530",
+    "ENT-531",
+    "ENT-532",
+    "ENT-533",
+    "ENT-534",
+    "PROG-19",
+    "KAMPF-27"
+   ],
+   "belege": [
+    [
+     "A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme",
+     "testrun_10b/openrouter-20261220-a0-328/README.md"
+    ],
+    [
+     "Unabhängiger Gegenreview .327",
+     "recherche/AVERETH_KAMPFLABOR/GPT_UMSETZUNG_GEGENREVIEW_327.md"
     ]
    ]
   }

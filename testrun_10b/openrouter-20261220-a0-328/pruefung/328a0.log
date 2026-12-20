@@ -1,0 +1,12 @@
+
+> avereth-engine@4.3.0-c.6.6.328 test:quick
+> node tools/test_profile.mjs quick -- u38_bow_growth local_travel contracts.test gd5_chain stage_rewards
+
+node passed (2972 ms) 39/39 · Fehler 0 · Abbruch 0 · Skip 0 · TODO 0
+[test:quick] 4.3.0-c.6.6.328 a3d0db2d+lokal · 5 Dateien · 3.0 s · OK
+Entwicklungssatz, keine Abnahme. Themen: regeln, spielerhoheit, handel, quests, kampf, welt, save, vertraege, buehne, host, werkzeuge
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

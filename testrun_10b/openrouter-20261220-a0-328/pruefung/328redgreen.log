@@ -1,0 +1,12 @@
+
+> avereth-engine@4.3.0-c.6.6.327 test:quick
+> node tools/test_profile.mjs quick -- k_last_dose k2_field k_field_jobs k3_raid k_after_dose
+
+node passed (8921 ms) 40/40 · Fehler 0 · Abbruch 0 · Skip 0 · TODO 0
+[test:quick] 4.3.0-c.6.6.327 79245465+lokal · 5 Dateien · 8.9 s · OK
+Entwicklungssatz, keine Abnahme. Themen: regeln, spielerhoheit, handel, quests, kampf, welt, save, vertraege, buehne, host, werkzeuge
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

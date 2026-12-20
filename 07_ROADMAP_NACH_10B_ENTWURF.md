@@ -4,10 +4,10 @@
 
 ## Etappenfolge (historische Grundlagen und aktuelle Richtung)
 
-1. **Abgeschlossen:** neue Reise-/Ortsarchitektur, .289-Konsolidierung, P03-Kampfgeometrie, erste UI-/Bühnenphase, Weltkarte/Atlas, F/E-Questfamilien, Handel Stufe 3, Kampfregie, Testarchitektur 2.0, Codekonsolidierung Phase 1. [Etappenindex](06_PATCH10B_MASTERPLAN_UND_REVIEWS.md); weitere beauftragte Weiterentwicklungen bis A0 .326 dort.
-2. **Technisch abgenommen, Übernahme offen:** GD5 (Rast, freie Jagd, Klassen-/Skillentwicklung, Anlauf, Werkstatt und Questalternativen) auf separatem Integrationsbranch. [Endabnahme](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_GD5_ENDABNAHME.md). Details und Produktfreigabe in 03.
-3. **Kampfüberarbeitung auf GD5 zur Abnahme.** [Forschung I + II und fünf Pakete](recherche/AVERETH_KAMPFLABOR/README.md) in einem [gemeinsamen Testkandidaten](recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md). KAMPF-25/27, PROG-19, KAMPF-04/18/24 und PROG-07 im Verbund beurteilen. Gegenprüfung, persönliche Erfahrung und Übernahme offen.
-4. **Persönliche Spielabnahme:** F/E-Spielerfahrung, neue Mechanikverbindungen und Balance. Reguläre Übernahme, Produktversionsnummer, Testfreigabe und tatsächliche Installation getrennt behandeln.
+1. **Abgeschlossen:** neue Reise-/Ortsarchitektur, .289-Konsolidierung, P03-Kampfgeometrie, erste UI-/Bühnenphase, Weltkarte/Atlas, F/E-Questfamilien, Handel Stufe 3, Kampfregie, Testarchitektur 2.0, Codekonsolidierung Phase 1. [Etappenindex](06_PATCH10B_MASTERPLAN_UND_REVIEWS.md); weitere beauftragte Weiterentwicklungen bis A0 .331 dort.
+2. **GD5 auf A0** mit Rast, freier Jagd, Klassen- und Skillentwicklung, Anlauf, Werkstatt und Questalternativen. [Endabnahme der Basis](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_GD5_ENDABNAHME.md).
+3. **K1–K5 auf A0** mit [Forschung und Fachplänen](recherche/AVERETH_KAMPFLABOR/README.md) sowie dem [gemeinsamen Integrationstest](testrun_10b/openrouter-20261220-a0-328/ABSCHLUSSBERICHT.md). Die Bewertung der Entscheidungen im normalen Spiel bleibt offen.
+4. **Persönliche Spielabnahme** im neuen V4-Chat, besonders Schildwirkung, Kampflesbarkeit, Wegwahl und freiwillige Skillverbindung. Weitere E-Erfahrung sammeln. Persönliche Installation offen.
 5. **Weitere große Etappen erst nach Nutzerentscheidung:** neue Spielinhalte und D/C, größere Gegnergruppen und Feldschlachten, weiterführende Weltentwicklung, eigenständiger Client. Kein neuer Rewrite oder automatisch umfassender Balanceauftrag.
 
 ## Strategischer Restvorrat

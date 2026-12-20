@@ -1,0 +1,15 @@
+✔ Bell Vale in Chromium · visible warning, player draft, then committed rope playback (10336.591075ms)
+✔ Combat sprint in ring mail · the button and the draft each quote the price once (3392.86807ms)
+✔ K5 · armorer purchase, outfit, constrained sprint, replay and revision (19.36707ms)
+✔ K5 · one opposed roll only at tactical range. Empty road, LONG, unseen creature and civilians exempt (4.987307ms)
+✔ K5 · strength, 4/5 STA boundary and next-turn option in fitting and real sprint (19.528079ms)
+✔ K5 × K4 · an urgent two-band advance can leave enough STA for Guard on a helper next turn (4.685147ms)
+✔ K5 · same foe, same check, opposite survival incentives (35.848478ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14375.810197

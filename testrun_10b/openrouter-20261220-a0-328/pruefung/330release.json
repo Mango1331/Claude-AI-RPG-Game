@@ -1,0 +1,1 @@
+{"profile":"release","files":203,"version":"4.3.0-c.6.6.330","sha":"37e57d79b439d6ecd60b346e70d43aea9d4fe43a","dirty":false,"ms":218270,"ok":true,"phases":[{"phase":"node","ms":218270,"status":"passed","counts":{"tests":1431,"failed":0,"passed":1431,"cancelled":0,"skipped":0,"todo":0,"topLevel":1431,"suites":0},"known":[],"stale":[],"problems":[]}]}

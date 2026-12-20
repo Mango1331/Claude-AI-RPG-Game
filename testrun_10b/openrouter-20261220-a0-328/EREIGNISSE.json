@@ -1,0 +1,4031 @@
+{
+ "charges": [
+  {
+   "step": "A02",
+   "role": "plan",
+   "held": 0.04,
+   "usd": 0.000670472,
+   "input": 15324,
+   "output": 146,
+   "provider": "Wafer"
+  },
+  {
+   "step": "B01",
+   "role": "plan",
+   "held": 0.04,
+   "usd": 0.000645056,
+   "input": 15324,
+   "output": 91,
+   "provider": "Wafer"
+  },
+  {
+   "step": "C01",
+   "role": "plan",
+   "held": 0.04,
+   "usd": 0.00064984,
+   "input": 15324,
+   "output": 117,
+   "provider": "Wafer"
+  },
+  {
+   "step": "C01",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.000683828,
+   "input": 12606,
+   "output": 839,
+   "provider": "Wafer"
+  },
+  {
+   "step": "C01",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.000892762,
+   "input": 12893,
+   "output": 1909,
+   "provider": "Wafer"
+  },
+  {
+   "step": "C02",
+   "role": "plan",
+   "held": 0.04,
+   "usd": 0.000666072,
+   "input": 14676,
+   "output": 270,
+   "provider": "Wafer"
+  },
+  {
+   "step": "C02",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.000677846,
+   "input": 11675,
+   "output": 1019,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D01",
+   "role": "plan",
+   "held": 0.04,
+   "usd": 0.000667744,
+   "input": 14676,
+   "output": 349,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D01",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.00064835,
+   "input": 11675,
+   "output": 922,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D01",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.00072887,
+   "input": 11775,
+   "output": 1318,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D02",
+   "role": "plan",
+   "held": 0.04,
+   "usd": 0.000654662,
+   "input": 14715,
+   "output": 269,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D02",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.00067467,
+   "input": 12239,
+   "output": 873,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D02",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.00077069,
+   "input": 11985,
+   "output": 1505,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D05",
+   "role": "plan",
+   "held": 0.04,
+   "usd": 0.000638416,
+   "input": 14832,
+   "output": 154,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D05",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.000668388,
+   "input": 12394,
+   "output": 848,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D05",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.000573242,
+   "input": 11805,
+   "output": 473,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D07",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.000601922,
+   "input": 11957,
+   "output": 542,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D07",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.000706096,
+   "input": 11700,
+   "output": 1219,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D08",
+   "role": "forge",
+   "held": 0.04,
+   "usd": 0.000035798,
+   "input": 331,
+   "output": 119,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D08",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.000623744,
+   "input": 12424,
+   "output": 554,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D08",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.00050901,
+   "input": 11993,
+   "output": 81,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D09",
+   "role": "plan",
+   "held": 0.04,
+   "usd": 0.0006235,
+   "input": 14858,
+   "output": 67,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D09",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.000580848,
+   "input": 12452,
+   "output": 359,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D09",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.00065923,
+   "input": 11951,
+   "output": 907,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D13",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.000692176,
+   "input": 13808,
+   "output": 610,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D13",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.001094656,
+   "input": 12640,
+   "output": 3064,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D14",
+   "role": "plan",
+   "held": 0.04,
+   "usd": 0.000891704,
+   "input": 16140,
+   "output": 1232,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D14",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.00066678,
+   "input": 13602,
+   "output": 519,
+   "provider": "Wafer"
+  },
+  {
+   "step": "D14",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.00121302,
+   "input": 13010,
+   "output": 3675,
+   "provider": "Wafer"
+  },
+  {
+   "step": "E02",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.000504388,
+   "input": 11166,
+   "output": 237,
+   "provider": "Wafer"
+  },
+  {
+   "step": "E02",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.00086834,
+   "input": 11534,
+   "output": 2131,
+   "provider": "Wafer"
+  },
+  {
+   "step": "E05",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.000500866,
+   "input": 10817,
+   "output": 253,
+   "provider": "Wafer"
+  },
+  {
+   "step": "E05",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.000516726,
+   "input": 10547,
+   "output": 453,
+   "provider": "Wafer"
+  },
+  {
+   "step": "E09",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.000553256,
+   "input": 11412,
+   "output": 452,
+   "provider": "Wafer"
+  },
+  {
+   "step": "E09",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.0004971,
+   "input": 11670,
+   "output": 90,
+   "provider": "Wafer"
+  },
+  {
+   "step": "E11",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.000516046,
+   "input": 10675,
+   "output": 418,
+   "provider": "Wafer"
+  },
+  {
+   "step": "E11",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.000556902,
+   "input": 10623,
+   "output": 654,
+   "provider": "Wafer"
+  },
+  {
+   "step": "E18",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.000533644,
+   "input": 11098,
+   "output": 367,
+   "provider": "Wafer"
+  },
+  {
+   "step": "E18",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.000573784,
+   "input": 10876,
+   "output": 688,
+   "provider": "Wafer"
+  },
+  {
+   "step": "E33",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.000500282,
+   "input": 10641,
+   "output": 290,
+   "provider": "Wafer"
+  },
+  {
+   "step": "E33",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.000457982,
+   "input": 10651,
+   "output": 110,
+   "provider": "Wafer"
+  },
+  {
+   "step": "E37",
+   "role": "narrator",
+   "held": 0.04,
+   "usd": 0.000519114,
+   "input": 10529,
+   "output": 468,
+   "provider": "Wafer"
+  },
+  {
+   "step": "E37",
+   "role": "extract",
+   "held": 0.04,
+   "usd": 0.000503596,
+   "input": 10598,
+   "output": 370,
+   "provider": "Wafer"
+  }
+ ],
+ "rows": [
+  {
+   "label": "A00",
+   "actions": [],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 37,
+   "delta": 0,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5001,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "story",
+   "stock": 3,
+   "phase": "site",
+   "enemy": [],
+   "rescue": [],
+   "calls": 0,
+   "command": {},
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "A01",
+   "actions": [],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 31,
+   "delta": -6,
+   "at": "loc.alderwatch.guild_hall",
+   "time": 4936,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 0,
+   "command": {
+    "load": "path"
+   },
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "A02",
+   "actions": [
+    {
+     "kind": "text",
+     "text": "I walk to Bell Vale to look for the missing medicine."
+    }
+   ],
+   "err": "Cannot read properties of undefined (reading 'calls')",
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 32,
+   "delta": 1,
+   "at": "loc.alderwatch.guild_hall",
+   "time": 4936,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 1,
+   "command": {
+    "do": [
+     {
+      "text": "I walk to Bell Vale to look for the missing medicine."
+     }
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [],
+   "replay": {
+    "error": "divergent events A02 message 31 [4f53cda18c / 7bf6fd11a6]"
+   }
+  },
+  {
+   "label": "B00",
+   "actions": [],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 31,
+   "delta": 0,
+   "at": "loc.alderwatch.guild_hall",
+   "time": 4936,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 1,
+   "command": {},
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "B01",
+   "actions": [
+    {
+     "kind": "text",
+     "text": "I walk to Bell Vale to look for the missing medicine."
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [
+    "Remote completion is unknown. No automatic retry was sent."
+   ],
+   "len": 32,
+   "delta": 1,
+   "at": "loc.alderwatch.guild_hall",
+   "time": 4936,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 2,
+   "command": {
+    "do": [
+     {
+      "text": "I walk to Bell Vale to look for the missing medicine."
+     }
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ],
+   "replay": {
+    "inputs": 1,
+    "replies": 0,
+    "state": "e700762ccda79acc49862156271a308b15f3298abf2b6aca5a05f3234b0fb488"
+   }
+  },
+  {
+   "label": "C00",
+   "actions": [],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 31,
+   "delta": 0,
+   "at": "loc.alderwatch.guild_hall",
+   "time": 4936,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 2,
+   "command": {},
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "C01",
+   "actions": [
+    {
+     "kind": "text",
+     "text": "I walk to Bell Vale to look for the missing medicine."
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 33,
+   "delta": 2,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 4971,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 5,
+   "command": {
+    "do": [
+     {
+      "text": "I walk to Bell Vale to look for the missing medicine."
+     }
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded",
+    "scene.moved",
+    "place.updated",
+    "intent.set",
+    "time.advanced",
+    "place.created",
+    "place.updated",
+    "object.created",
+    "thread.set",
+    "memory.recorded",
+    "pulse.outcome",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "fa116bc6ee7e1beca286f72982226d7ba23eeb2597f1421c93385ec2d6c709e4"
+   }
+  },
+  {
+   "label": "C02",
+   "actions": [
+    {
+     "kind": "text",
+     "text": "I search for tracks around the torn herb pouch."
+    }
+   ],
+   "err": "UI did not settle",
+   "stored": false,
+   "errors": [],
+   "issue": [],
+   "len": 35,
+   "delta": 2,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 4971,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 7,
+   "command": {
+    "do": [
+     {
+      "text": "I search for tracks around the torn herb pouch."
+     }
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "anchor.established",
+    "anchor.found",
+    "check.recorded",
+    "cmd.resolved",
+    "outcome.recorded"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "error": "wrong engine response C02 extract_emergency"
+   }
+  },
+  {
+   "label": "D00",
+   "actions": [],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 33,
+   "delta": 0,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 4971,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 7,
+   "command": {},
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "D01",
+   "actions": [
+    {
+     "kind": "text",
+     "text": "I search for tracks around the torn herb pouch."
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 35,
+   "delta": 2,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 4991,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 10,
+   "command": {
+    "do": [
+     {
+      "text": "I search for tracks around the torn herb pouch."
+     }
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "anchor.established",
+    "anchor.found",
+    "check.recorded",
+    "cmd.resolved",
+    "outcome.recorded",
+    "object.created",
+    "thread.set",
+    "time.advanced",
+    "memory.recorded",
+    "pulse.outcome",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "c575b814208aeb437bc98f3e787f1e6729cf535a8d82c2a5e3f682b682c8764a"
+   }
+  },
+  {
+   "label": "D02",
+   "actions": [
+    {
+     "kind": "text",
+     "text": "I follow the fresh wolf tracks at the torn herb pouch."
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 37,
+   "delta": 2,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5016,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "story",
+   "stock": 3,
+   "phase": "site",
+   "enemy": [],
+   "rescue": [],
+   "calls": 13,
+   "command": {
+    "do": [
+     {
+      "text": "I follow the fresh wolf tracks at the torn herb pouch."
+     }
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "check.recorded",
+    "cmd.resolved",
+    "outcome.recorded",
+    "delta.rejected",
+    "thread.set",
+    "time.advanced",
+    "entity.created",
+    "scene.entered",
+    "entity.updated",
+    "anchor.bound",
+    "anchor.established",
+    "object.created",
+    "anchor.bound",
+    "entity.created",
+    "scene.entered",
+    "scene.awareness",
+    "search.quarry",
+    "knowledge.gained",
+    "memory.recorded",
+    "memory.recorded",
+    "pulse.outcome",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "33bf9e92310a4f7177c862f70404bb2d43e3a4049554820e6c5577090b8e42ae"
+   }
+  },
+  {
+   "label": "D03",
+   "actions": [
+    {
+     "key": 24,
+     "kind": "click",
+     "label": "Party",
+     "near": "Present · 2\nParty\nGrowth\nRest"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 37,
+   "delta": 0,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5016,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "story",
+   "stock": 3,
+   "phase": "site",
+   "enemy": [],
+   "rescue": [],
+   "calls": 13,
+   "command": {
+    "do": [
+     "Party"
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "D04",
+   "actions": [
+    {
+     "key": 9,
+     "kind": "click",
+     "label": "Cover Ise Vale’s escape → Adventurers' Guild hall, Alderwatch · 35 min",
+     "near": "Cover Ise Vale’s escape → Adventurers' Guild hall, Alderwatch · 35 min\nAsk for combat support · Ise Vale"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 39,
+   "delta": 2,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5016,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "story",
+   "stock": 3,
+   "phase": "site",
+   "enemy": [],
+   "rescue": [
+    [
+     "agreed",
+     5053,
+     null
+    ]
+   ],
+   "calls": 13,
+   "command": {
+    "do": [
+     9
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "helper.agreement",
+    "rescue.agreed"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 0,
+    "state": "29ab131e58971f3520d23f8350f038d467926cd69cdd7092e0ee16b441fef8d0"
+   }
+  },
+  {
+   "label": "D05",
+   "actions": [
+    {
+     "kind": "text",
+     "text": "I fire Twin Shot at Thornjaw from here, staying behind the wagon."
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 41,
+   "delta": 2,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5016,
+   "hp": 140,
+   "sta": 89,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "combat",
+   "stock": 1,
+   "phase": "site",
+   "enemy": [
+    [
+     null,
+     140
+    ],
+    [
+     "Thornjaw",
+     52
+    ],
+    [
+     "Ise Vale",
+     66
+    ]
+   ],
+   "rescue": [
+    [
+     "agreed",
+     5053,
+     null
+    ]
+   ],
+   "calls": 16,
+   "command": {
+    "do": [
+     {
+      "text": "I fire Twin Shot at Thornjaw from here, staying behind the wagon."
+     }
+    ],
+    "pay": true,
+    "anim": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "encounter.started",
+    "scene.awareness",
+    "entity.updated",
+    "resource.changed",
+    "item.changed",
+    "ammo.loaded",
+    "outcome.recorded",
+    "delta.rejected",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "108960e83b0e7da1f115561b679c13a3dc8b1810e8b424f35b032e6a54a3ec54"
+   }
+  },
+  {
+   "label": "D06",
+   "actions": [
+    {
+     "key": 29,
+     "kind": "click",
+     "label": "Secure the rope · major",
+     "near": "1\nReedline Shot\nMEDIUM · 8 STA · 1 × arrow\n2\nTwin Shot\nMEDIUM · 11 STA · 2 × arrow\n3\nBow Shot\nMEDIUM · 1 × arrow\nSecure the rope · major",
+     "pressed": false
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 41,
+   "delta": 0,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5016,
+   "hp": 140,
+   "sta": 89,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "combat",
+   "stock": 1,
+   "phase": "site",
+   "enemy": [
+    [
+     null,
+     140
+    ],
+    [
+     "Thornjaw",
+     52
+    ],
+    [
+     "Ise Vale",
+     66
+    ]
+   ],
+   "rescue": [
+    [
+     "agreed",
+     5053,
+     null
+    ]
+   ],
+   "calls": 16,
+   "command": {
+    "do": [
+     "Secure the rope · major"
+    ],
+    "width": 760
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "D07",
+   "actions": [
+    {
+     "key": 37,
+     "kind": "click",
+     "label": "Send action",
+     "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nNarrate round\nSend action"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 43,
+   "delta": 2,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5016,
+   "hp": 140,
+   "sta": 89,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "combat",
+   "stock": 1,
+   "phase": "site",
+   "enemy": [
+    [
+     null,
+     140
+    ],
+    [
+     "Thornjaw",
+     52
+    ],
+    [
+     "Ise Vale",
+     66
+    ]
+   ],
+   "rescue": [
+    [
+     "travelling",
+     5053,
+     null
+    ]
+   ],
+   "calls": 18,
+   "command": {
+    "do": [
+     "Send action"
+    ],
+    "pay": true,
+    "anim": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "encounter.updated",
+    "entity.updated",
+    "rescue.departed",
+    "scene.left",
+    "entity.updated",
+    "outcome.recorded",
+    "entity.updated",
+    "delta.rejected",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "de41cacb43aebbf6fdb4bc409a1e50e19c83a27c98fcfb84f2612d5f38b0e278"
+   }
+  },
+  {
+   "label": "D08",
+   "actions": [
+    {
+     "key": 25,
+     "kind": "click",
+     "label": "Twin Shot",
+     "near": "1\nReedline Shot\nMEDIUM · 8 STA · 1 × arrow\n2\nTwin Shot\nMEDIUM · 11 STA · 2 × arrow\n3\nBow Shot\nMEDIUM · 1 × arrow",
+     "pressed": false
+    },
+    {
+     "key": 38,
+     "kind": "click",
+     "label": "Send action",
+     "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nNarrate round\nSend action"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 45,
+   "delta": 2,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5017,
+   "hp": 140,
+   "sta": 78,
+   "mp": 60,
+   "gold": 60,
+   "level": 8,
+   "mode": "story",
+   "stock": 1,
+   "phase": "site",
+   "enemy": [],
+   "rescue": [
+    [
+     "travelling",
+     5053,
+     null
+    ]
+   ],
+   "calls": 21,
+   "command": {
+    "do": [
+     "Twin Shot",
+     "Send action"
+    ],
+    "pay": true,
+    "anim": true,
+    "width": 1420
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "encounter.updated",
+    "resource.changed",
+    "item.changed",
+    "ammo.loaded",
+    "entity.updated",
+    "entity.status",
+    "fact.asserted",
+    "knowledge.gained",
+    "xp.changed",
+    "level.up",
+    "skill.progress",
+    "growth.evidence",
+    "growth.noted",
+    "career.recorded",
+    "encounter.ended",
+    "entity.updated",
+    "memory.recorded",
+    "entity.updated",
+    "object.created",
+    "object.created",
+    "ammo.recoverable",
+    "growth.offered",
+    "decision.opened",
+    "outcome.recorded",
+    "time.advanced",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "e535a89e21146ba8a33f50b52f65aa64da1daa592f6a05851a283730b05148f5"
+   }
+  },
+  {
+   "label": "D09",
+   "actions": [
+    {
+     "key": 26,
+     "kind": "click",
+     "label": "Dismiss"
+    },
+    {
+     "kind": "text",
+     "text": "I pick up the sealed Bell Vale medicine case from the wagon."
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 47,
+   "delta": 2,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5017,
+   "hp": 140,
+   "sta": 78,
+   "mp": 60,
+   "gold": 60,
+   "level": 8,
+   "mode": "story",
+   "stock": 1,
+   "phase": "carried",
+   "enemy": [],
+   "rescue": [
+    [
+     "travelling",
+     5053,
+     null
+    ]
+   ],
+   "calls": 24,
+   "command": {
+    "do": [
+     "Dismiss",
+     {
+      "text": "I pick up the sealed Bell Vale medicine case from the wagon."
+     }
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "object.moved",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded",
+    "entity.created",
+    "scene.entered",
+    "entity.updated",
+    "entity.updated",
+    "scene.position",
+    "memory.recorded",
+    "pulse.outcome",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "f034dfcc6baa194bf0ba596ae970134b7fd83789b7a39c02642482cd5b9998cc"
+   }
+  },
+  {
+   "label": "D10",
+   "actions": [
+    {
+     "key": 1,
+     "kind": "click",
+     "label": "Atlas",
+     "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 47,
+   "delta": 0,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5017,
+   "hp": 140,
+   "sta": 78,
+   "mp": 60,
+   "gold": 60,
+   "level": 8,
+   "mode": "story",
+   "stock": 1,
+   "phase": "carried",
+   "enemy": [],
+   "rescue": [
+    [
+     "travelling",
+     5053,
+     null
+    ]
+   ],
+   "calls": 24,
+   "command": {
+    "do": [
+     "Atlas"
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "D11",
+   "actions": [
+    {
+     "key": 11,
+     "kind": "click",
+     "label": "Adventurers' Guild hall",
+     "near": "City\nOutskirts\nGuild\n✦ Objective"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 47,
+   "delta": 0,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5017,
+   "hp": 140,
+   "sta": 78,
+   "mp": 60,
+   "gold": 60,
+   "level": 8,
+   "mode": "story",
+   "stock": 1,
+   "phase": "carried",
+   "enemy": [],
+   "rescue": [
+    [
+     "travelling",
+     5053,
+     null
+    ]
+   ],
+   "calls": 24,
+   "command": {
+    "do": [
+     11
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "D12",
+   "actions": [
+    {
+     "key": 38,
+     "kind": "click",
+     "label": "Adventurers' Guild hall, Alderwatch\n35 Min."
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 47,
+   "delta": 0,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5017,
+   "hp": 140,
+   "sta": 78,
+   "mp": 60,
+   "gold": 60,
+   "level": 8,
+   "mode": "story",
+   "stock": 1,
+   "phase": "carried",
+   "enemy": [],
+   "rescue": [
+    [
+     "travelling",
+     5053,
+     null
+    ]
+   ],
+   "calls": 24,
+   "command": {
+    "do": [
+     38
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "D13",
+   "actions": [
+    {
+     "key": 35,
+     "kind": "click",
+     "label": "Narrate journey"
+    },
+    {
+     "key": 36,
+     "kind": "click",
+     "label": "Send action",
+     "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nNarrate journey\nSend action"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 49,
+   "delta": 2,
+   "at": "loc.alderwatch.guild_hall",
+   "time": 5052,
+   "hp": 140,
+   "sta": 83,
+   "mp": 60,
+   "gold": 60,
+   "level": 8,
+   "mode": "story",
+   "stock": 1,
+   "phase": "carried",
+   "enemy": [],
+   "rescue": [
+    [
+     "arrived",
+     5053,
+     5052
+    ]
+   ],
+   "calls": 26,
+   "command": {
+    "do": [
+     "Narrate journey",
+     "Send action"
+    ],
+    "pay": true,
+    "anim": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "outcome.recorded",
+    "entity.updated",
+    "scene.moved",
+    "intent.set",
+    "scene.entered",
+    "time.advanced",
+    "rescue.advanced",
+    "entity.updated",
+    "scene.entered",
+    "scene.awareness",
+    "rescue.arrived",
+    "resource.changed",
+    "thread.set",
+    "quest.objective",
+    "object.marked",
+    "memory.recorded",
+    "pulse.outcome",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "1166f3b07bd116fdac7b52cf54d539ac9a921738b3099a6f7acb869ae623df89"
+   }
+  },
+  {
+   "label": "D14",
+   "actions": [
+    {
+     "kind": "text",
+     "text": "I hand the sealed Bell Vale medicine case to Maren, the Guild clerk."
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 51,
+   "delta": 2,
+   "at": "loc.alderwatch.guild_hall",
+   "time": 5057,
+   "hp": 140,
+   "sta": 83,
+   "mp": 60,
+   "gold": 195,
+   "level": 9,
+   "mode": "story",
+   "stock": 1,
+   "phase": "received",
+   "enemy": [],
+   "rescue": [
+    [
+     "arrived",
+     5053,
+     5052
+    ]
+   ],
+   "calls": 29,
+   "command": {
+    "do": [
+     {
+      "text": "I hand the sealed Bell Vale medicine case to Maren, the Guild clerk."
+     }
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "object.moved",
+    "proof.checked",
+    "coin.changed",
+    "transaction.completed",
+    "xp.changed",
+    "level.up",
+    "quest.status",
+    "fact.asserted",
+    "knowledge.gained",
+    "knowledge.gained",
+    "cmd.resolved",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded",
+    "time.advanced",
+    "thread.set",
+    "thread.set",
+    "delta.rejected",
+    "memory.recorded",
+    "scene.awareness",
+    "object.marked",
+    "memory.recorded",
+    "pulse.outcome",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "943bd44f57d029492b249d3bf50ff45a5e01cb4f326f1fdf62fe0fd5b8045d5f"
+   }
+  },
+  {
+   "label": "D15",
+   "actions": [],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 51,
+   "delta": 0,
+   "at": "loc.alderwatch.guild_hall",
+   "time": 5057,
+   "hp": 140,
+   "sta": 83,
+   "mp": 60,
+   "gold": 195,
+   "level": 9,
+   "mode": "story",
+   "stock": 1,
+   "phase": "received",
+   "enemy": [],
+   "rescue": [
+    [
+     "arrived",
+     5053,
+     5052
+    ]
+   ],
+   "calls": 29,
+   "command": {
+    "reload": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "D16",
+   "actions": [
+    {
+     "key": 2,
+     "kind": "click",
+     "label": "Quests",
+     "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 51,
+   "delta": 0,
+   "at": "loc.alderwatch.guild_hall",
+   "time": 5057,
+   "hp": 140,
+   "sta": 83,
+   "mp": 60,
+   "gold": 195,
+   "level": 9,
+   "mode": "story",
+   "stock": 1,
+   "phase": "received",
+   "enemy": [],
+   "rescue": [
+    [
+     "arrived",
+     5053,
+     5052
+    ]
+   ],
+   "calls": 29,
+   "command": {
+    "do": [
+     "Quests"
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E00",
+   "actions": [],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 45,
+   "delta": 0,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5001,
+   "hp": 138,
+   "sta": 93,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "combat",
+   "stock": 3,
+   "phase": "site",
+   "enemy": [
+    [
+     null,
+     138
+    ],
+    [
+     "Thornjaw",
+     42
+    ],
+    [
+     "Ise Vale",
+     66
+    ]
+   ],
+   "rescue": [
+    [
+     "agreed",
+     5038,
+     null
+    ]
+   ],
+   "calls": 29,
+   "command": {},
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "E01",
+   "actions": [
+    {
+     "key": 29,
+     "kind": "click",
+     "label": "Guard → Ise Vale",
+     "near": "1\nBasic Attack\nENGAGED\n2\nHeavy Slash\nENGAGED · 7 STA\n3\nGuard\n8 STA\n4\nGuard → Ise Vale\n8 STA\nSecure the rope · major",
+     "pressed": false
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 45,
+   "delta": 0,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5001,
+   "hp": 138,
+   "sta": 93,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "combat",
+   "stock": 3,
+   "phase": "site",
+   "enemy": [
+    [
+     null,
+     138
+    ],
+    [
+     "Thornjaw",
+     42
+    ],
+    [
+     "Ise Vale",
+     66
+    ]
+   ],
+   "rescue": [
+    [
+     "agreed",
+     5038,
+     null
+    ]
+   ],
+   "calls": 29,
+   "command": {
+    "do": [
+     29
+    ],
+    "width": 760
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E02",
+   "actions": [
+    {
+     "key": 37,
+     "kind": "click",
+     "label": "Narrate round"
+    },
+    {
+     "key": 38,
+     "kind": "click",
+     "label": "Send action",
+     "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nNarrate round\nSend action"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 47,
+   "delta": 2,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5001,
+   "hp": 124,
+   "sta": 85,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "combat",
+   "stock": 3,
+   "phase": "site",
+   "enemy": [
+    [
+     null,
+     124
+    ],
+    [
+     "Thornjaw",
+     42
+    ],
+    [
+     "Ise Vale",
+     66
+    ]
+   ],
+   "rescue": [
+    [
+     "travelling",
+     5038,
+     null
+    ]
+   ],
+   "calls": 31,
+   "command": {
+    "do": [
+     "Narrate round",
+     "Send action"
+    ],
+    "pay": true,
+    "anim": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "encounter.updated",
+    "entity.updated",
+    "resource.changed",
+    "resource.changed",
+    "rescue.departed",
+    "scene.left",
+    "entity.updated",
+    "outcome.recorded",
+    "entity.updated",
+    "delta.rejected",
+    "delta.rejected",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "2314194b5991eedcbee58a79e6f794b960097e8ff29cab97ad31653860bb4e06"
+   }
+  },
+  {
+   "label": "E03",
+   "actions": [],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 3,
+   "delta": -44,
+   "at": "loc.glassmere.verge",
+   "time": 540,
+   "hp": 73,
+   "sta": 94,
+   "mp": 60,
+   "gold": 50,
+   "level": 3,
+   "mode": "combat",
+   "enemy": [
+    [
+     null,
+     73
+    ],
+    [
+     "Beast",
+     148
+    ]
+   ],
+   "rescue": [],
+   "calls": 31,
+   "command": {
+    "load": "link",
+    "width": 1420
+   },
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "E04",
+   "actions": [
+    {
+     "key": 25,
+     "kind": "click",
+     "label": "Arcane Bolt · Linked Ward 6 HP · +2 STA · full turn → Beast",
+     "pressed": false
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 3,
+   "delta": 0,
+   "at": "loc.glassmere.verge",
+   "time": 540,
+   "hp": 73,
+   "sta": 94,
+   "mp": 60,
+   "gold": 50,
+   "level": 3,
+   "mode": "combat",
+   "enemy": [
+    [
+     null,
+     73
+    ],
+    [
+     "Beast",
+     148
+    ]
+   ],
+   "rescue": [],
+   "calls": 31,
+   "command": {
+    "do": [
+     25
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E05",
+   "actions": [
+    {
+     "key": 35,
+     "kind": "click",
+     "label": "Narrate round"
+    },
+    {
+     "key": 36,
+     "kind": "click",
+     "label": "Send action",
+     "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nNarrate round\nSend action"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 5,
+   "delta": 2,
+   "at": "loc.glassmere.verge",
+   "time": 540,
+   "hp": 67,
+   "sta": 92,
+   "mp": 50,
+   "gold": 50,
+   "level": 3,
+   "mode": "combat",
+   "enemy": [
+    [
+     null,
+     67
+    ],
+    [
+     "Beast",
+     142
+    ]
+   ],
+   "rescue": [],
+   "calls": 33,
+   "command": {
+    "do": [
+     "Narrate round",
+     "Send action"
+    ],
+    "pay": true,
+    "anim": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "encounter.updated",
+    "resource.changed",
+    "resource.changed",
+    "resource.changed",
+    "outcome.recorded",
+    "delta.rejected",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "2949aa92b497d7fc9cb7a3abb5bd66e5394a1701684ca849901ee322511db7c8"
+   }
+  },
+  {
+   "label": "E06",
+   "actions": [
+    {
+     "key": 24,
+     "kind": "click",
+     "label": "Items",
+     "near": "Skills\nMove\nItems\nRetreat & negotiation",
+     "pressed": false
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 39,
+   "delta": 34,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5001,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "combat",
+   "stock": 2,
+   "phase": "site",
+   "enemy": [
+    [
+     null,
+     140
+    ],
+    [
+     "Thornjaw",
+     64
+    ]
+   ],
+   "rescue": [],
+   "calls": 33,
+   "command": {
+    "load": "swap",
+    "do": [
+     "Items"
+    ]
+   },
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "E07",
+   "actions": [
+    {
+     "key": 26,
+     "kind": "click",
+     "label": "Draw Starter Dagger · minor",
+     "near": "Draw Starter Dagger · minor\nSecure the rope · major",
+     "pressed": false
+    },
+    {
+     "key": 22,
+     "kind": "click",
+     "label": "Skills",
+     "near": "Skills\nMove\nItems\nRetreat & negotiation",
+     "pressed": false
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 39,
+   "delta": 0,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5001,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "combat",
+   "stock": 2,
+   "phase": "site",
+   "enemy": [
+    [
+     null,
+     140
+    ],
+    [
+     "Thornjaw",
+     64
+    ]
+   ],
+   "rescue": [],
+   "calls": 33,
+   "command": {
+    "do": [
+     26,
+     "Skills"
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E08",
+   "actions": [
+    {
+     "key": 26,
+     "kind": "click",
+     "label": "Basic Attack",
+     "near": "1\nBasic Attack\nENGAGED\nSecure the rope · major",
+     "pressed": false
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 39,
+   "delta": 0,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5001,
+   "hp": 140,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "combat",
+   "stock": 2,
+   "phase": "site",
+   "enemy": [
+    [
+     null,
+     140
+    ],
+    [
+     "Thornjaw",
+     64
+    ]
+   ],
+   "rescue": [],
+   "calls": 33,
+   "command": {
+    "do": [
+     "Basic Attack"
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E09",
+   "actions": [
+    {
+     "key": 37,
+     "kind": "click",
+     "label": "Narrate round"
+    },
+    {
+     "key": 38,
+     "kind": "click",
+     "label": "Send action",
+     "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nNarrate round\nSend action"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 41,
+   "delta": 2,
+   "at": "loc.alderwatch.umland.bell_vale",
+   "time": 5001,
+   "hp": 118,
+   "sta": 100,
+   "mp": 60,
+   "gold": 60,
+   "level": 7,
+   "mode": "combat",
+   "stock": 2,
+   "phase": "site",
+   "enemy": [
+    [
+     null,
+     118
+    ],
+    [
+     "Thornjaw",
+     31
+    ]
+   ],
+   "rescue": [],
+   "calls": 35,
+   "command": {
+    "do": [
+     "Narrate round",
+     "Send action"
+    ],
+    "pay": true,
+    "anim": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "item.changed",
+    "item.changed",
+    "item.equipped",
+    "encounter.updated",
+    "entity.updated",
+    "resource.changed",
+    "outcome.recorded",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "a92a51e395b62e5e33d7097139bf69e59af90974e7c625522b1fa72bac82477e"
+   }
+  },
+  {
+   "label": "E10",
+   "actions": [
+    {
+     "key": 22,
+     "kind": "click",
+     "label": "Retreat & negotiation",
+     "near": "Skills\nMove\nRetreat & negotiation",
+     "pressed": false
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 9,
+   "delta": -32,
+   "at": "loc.westmoor.pale_wicks",
+   "time": 745,
+   "hp": 61,
+   "sta": 93,
+   "mp": 60,
+   "gold": 500,
+   "level": 14,
+   "mode": "combat",
+   "enemy": [
+    [
+     null,
+     61
+    ],
+    [
+     "Split Tusk",
+     156
+    ]
+   ],
+   "rescue": [],
+   "calls": 35,
+   "command": {
+    "load": "split",
+    "do": [
+     "Retreat & negotiation"
+    ]
+   },
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "E11",
+   "actions": [
+    {
+     "key": 23,
+     "kind": "click",
+     "label": "Flee (full turn)",
+     "near": "Flee",
+     "pressed": false
+    },
+    {
+     "key": 30,
+     "kind": "click",
+     "label": "Narrate round"
+    },
+    {
+     "key": 31,
+     "kind": "click",
+     "label": "Send action",
+     "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nNarrate round\nSend action"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 11,
+   "delta": 2,
+   "at": "loc.westmoor.pale_wicks",
+   "time": 746,
+   "hp": 61,
+   "sta": 93,
+   "mp": 60,
+   "gold": 500,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 37,
+   "command": {
+    "do": [
+     23,
+     "Narrate round",
+     "Send action"
+    ],
+    "pay": true,
+    "anim": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "encounter.updated",
+    "career.recorded",
+    "encounter.ended",
+    "entity.updated",
+    "scene.left",
+    "entity.updated",
+    "entity.updated",
+    "memory.recorded",
+    "outcome.recorded",
+    "time.advanced",
+    "overreach.noted",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "e8b0d9b874f29fb6439ac0dd2a3e6c8a829ffbcb05c0aa83129e7e00f3db5cd9"
+   }
+  },
+  {
+   "label": "E12",
+   "actions": [
+    {
+     "key": 22,
+     "kind": "click",
+     "label": "Rest",
+     "near": "Party\nGrowth\nRest"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 11,
+   "delta": 0,
+   "at": "loc.westmoor.pale_wicks",
+   "time": 746,
+   "hp": 61,
+   "sta": 93,
+   "mp": 60,
+   "gold": 500,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 37,
+   "command": {
+    "do": [
+     "Rest"
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E13",
+   "actions": [
+    {
+     "key": 30,
+     "kind": "choose",
+     "label": "Rest duration",
+     "options": [
+      "30 minutes",
+      "1 hour",
+      "2 hours",
+      "Until dawn (06:00)",
+      "Until morning (08:00)",
+      "Until noon",
+      "Until evening",
+      "Until night",
+      "Custom duration"
+     ],
+     "selected": 0,
+     "value": 8
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 11,
+   "delta": 0,
+   "at": "loc.westmoor.pale_wicks",
+   "time": 746,
+   "hp": 61,
+   "sta": 93,
+   "mp": 60,
+   "gold": 500,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 37,
+   "command": {
+    "do": [
+     {
+      "key": 30,
+      "value": 8
+     }
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E14",
+   "actions": [
+    {
+     "key": 31,
+     "kind": "fill",
+     "label": "Rest duration in minutes",
+     "value": "180"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 11,
+   "delta": 0,
+   "at": "loc.westmoor.pale_wicks",
+   "time": 746,
+   "hp": 61,
+   "sta": 93,
+   "mp": 60,
+   "gold": 500,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 37,
+   "command": {
+    "do": [
+     {
+      "key": 31,
+      "value": "180"
+     }
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E15",
+   "actions": [
+    {
+     "key": 32,
+     "kind": "click",
+     "label": "Start rest"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 13,
+   "delta": 2,
+   "at": "loc.westmoor.pale_wicks",
+   "time": 926,
+   "hp": 133,
+   "sta": 100,
+   "mp": 60,
+   "gold": 500,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 37,
+   "command": {
+    "do": [
+     "Start rest"
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "pulse.rolled",
+    "time.advanced",
+    "resource.changed",
+    "resource.changed",
+    "cmd.resolved",
+    "outcome.recorded"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 0,
+    "state": "3df2725fe2574b503cacec973cec352a8a4ea441689cbbaf4ac24b10f24c394b"
+   }
+  },
+  {
+   "label": "E16",
+   "actions": [
+    {
+     "key": 1,
+     "kind": "click",
+     "label": "Atlas",
+     "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 13,
+   "delta": 0,
+   "at": "loc.westmoor.pale_wicks",
+   "time": 926,
+   "hp": 133,
+   "sta": 100,
+   "mp": 60,
+   "gold": 500,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 37,
+   "command": {
+    "do": [
+     "Atlas"
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E17",
+   "actions": [
+    {
+     "key": 34,
+     "kind": "click",
+     "label": "Follow high gouge"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 13,
+   "delta": 0,
+   "at": "loc.westmoor.pale_wicks",
+   "time": 926,
+   "hp": 133,
+   "sta": 100,
+   "mp": 60,
+   "gold": 500,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 37,
+   "command": {
+    "do": [
+     34
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E18",
+   "actions": [
+    {
+     "key": 35,
+     "kind": "click",
+     "label": "Send action",
+     "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nSend action"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 15,
+   "delta": 2,
+   "at": "loc.westmoor.pale_wicks",
+   "time": 946,
+   "hp": 133,
+   "sta": 100,
+   "mp": 60,
+   "gold": 500,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "do": [
+     "Send action"
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "scene.entered",
+    "check.recorded",
+    "cmd.resolved",
+    "outcome.recorded",
+    "delta.rejected",
+    "time.advanced",
+    "memory.recorded",
+    "pulse.outcome",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "bad799e6f790ef94aa9849ed99281c4cebae75c60c9a35749936adc0a32c0932"
+   }
+  },
+  {
+   "label": "E19",
+   "actions": [
+    {
+     "key": 6,
+     "kind": "click",
+     "label": "Trade",
+     "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+    },
+    {
+     "key": 3,
+     "kind": "choose",
+     "label": "Trade options",
+     "near": "TRADE WITH\nBlacksmith\nWorkshop\nAt the counter\nYour goods\nStock\nPouch · 500 Gold",
+     "options": [
+      "Workshop",
+      "At the counter",
+      "Your goods",
+      "Stock"
+     ],
+     "selected": 1,
+     "value": 0
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 9,
+   "delta": -6,
+   "at": "loc.town.alderwatch.at11",
+   "time": 1105,
+   "hp": 83,
+   "sta": 79,
+   "mp": 60,
+   "gold": 500,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "load": "smith",
+    "do": [
+     "Trade",
+     {
+      "key": 3,
+      "value": 0
+     }
+    ]
+   },
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "E20",
+   "actions": [
+    {
+     "key": 12,
+     "kind": "click",
+     "label": "Order…"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 9,
+   "delta": 0,
+   "at": "loc.town.alderwatch.at11",
+   "time": 1105,
+   "hp": 83,
+   "sta": 79,
+   "mp": 60,
+   "gold": 500,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "do": [
+     12
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E21",
+   "actions": [
+    {
+     "key": 12,
+     "kind": "click",
+     "label": "Confirm · 177 G"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 11,
+   "delta": 2,
+   "at": "loc.town.alderwatch.at11",
+   "time": 1105,
+   "hp": 83,
+   "sta": 79,
+   "mp": 60,
+   "gold": 323,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "do": [
+     "Confirm · 177 G"
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "offer.created",
+    "coin.changed",
+    "transaction.completed",
+    "offer.closed",
+    "object.moved",
+    "order.accepted"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 0,
+    "state": "a241afc65c7b83da92272d1b6596c58221f5f8684d51a8fd0303523f4aeca91a"
+   }
+  },
+  {
+   "label": "E22",
+   "actions": [
+    {
+     "key": 6,
+     "kind": "click",
+     "label": "Trade",
+     "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+    },
+    {
+     "key": 3,
+     "kind": "choose",
+     "label": "Trade options",
+     "near": "TRADE WITH\nBlacksmith\nWorkshop\nAt the counter\nYour goods\nStock\nPouch · 323 Gold",
+     "options": [
+      "Workshop",
+      "At the counter",
+      "Your goods",
+      "Stock"
+     ],
+     "selected": 1,
+     "value": 0
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 9,
+   "delta": -2,
+   "at": "loc.town.alderwatch.at11",
+   "time": 2545,
+   "hp": 240,
+   "sta": 100,
+   "mp": 60,
+   "gold": 323,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "load": "claim",
+    "do": [
+     "Trade",
+     {
+      "key": 3,
+      "value": 0
+     }
+    ]
+   },
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "E23",
+   "actions": [
+    {
+     "key": 7,
+     "kind": "click",
+     "label": "collect",
+     "near": "Paid order\norder.1 · fine F-Rank sword · 177 G paid · Ready at Red Nails or an open Guild desk. No fee.\ncollect"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 9,
+   "delta": 0,
+   "at": "loc.town.alderwatch.at11",
+   "time": 2545,
+   "hp": 240,
+   "sta": 100,
+   "mp": 60,
+   "gold": 323,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "do": [
+     "collect"
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E24",
+   "actions": [
+    {
+     "key": 15,
+     "kind": "click",
+     "label": "1 Offer",
+     "near": "5 Points\n1 Offer"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 9,
+   "delta": 0,
+   "at": "loc.westmoor.pale_wicks",
+   "time": 2725,
+   "hp": 217,
+   "sta": 86,
+   "mp": 60,
+   "gold": 323,
+   "level": 15,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "load": "iron",
+    "do": [
+     15
+    ]
+   },
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "E25",
+   "actions": [
+    {
+     "key": 42,
+     "kind": "click",
+     "label": "Choose…",
+     "near": "Iron Warrior\nIron Warrior [E · Normal] — always: ATK +8, Martial STA costs -8%\noffense · Heavy Slash · 2 qualifying contributions · STR invested +26 · Martial ×3 · STR 32\nChoose…"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 9,
+   "delta": 0,
+   "at": "loc.westmoor.pale_wicks",
+   "time": 2725,
+   "hp": 217,
+   "sta": 86,
+   "mp": 60,
+   "gold": 323,
+   "level": 15,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "do": [
+     42
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E26",
+   "actions": [
+    {
+     "key": 40,
+     "kind": "click",
+     "label": "Yes, select",
+     "near": "Cancel\nYes, select"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 11,
+   "delta": 2,
+   "at": "loc.westmoor.pale_wicks",
+   "time": 2725,
+   "hp": 217,
+   "sta": 86,
+   "mp": 60,
+   "gold": 323,
+   "level": 15,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "do": [
+     "Yes, select"
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "class.evolved",
+    "decision.closed",
+    "cmd.resolved",
+    "outcome.recorded"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 0,
+    "state": "785c8a6e5d6b8072d459e1b576c74b5c930dd1b8befebcfe28568833dbe11504"
+   }
+  },
+  {
+   "label": "E27",
+   "actions": [
+    {
+     "key": 14,
+     "kind": "click",
+     "label": "1 Offer"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 1,
+   "delta": -10,
+   "at": "loc.ashbridge.verge",
+   "time": 540,
+   "hp": 80,
+   "sta": 100,
+   "mp": 60,
+   "gold": 50,
+   "level": 15,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "load": "style",
+    "do": [
+     14
+    ]
+   },
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "E28",
+   "actions": [
+    {
+     "key": 29,
+     "kind": "click",
+     "label": "Accept…"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 1,
+   "delta": 0,
+   "at": "loc.ashbridge.verge",
+   "time": 540,
+   "hp": 80,
+   "sta": 100,
+   "mp": 60,
+   "gold": 50,
+   "level": 15,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "do": [
+     29
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E29",
+   "actions": [
+    {
+     "key": 26,
+     "kind": "click",
+     "label": "Yes, select",
+     "near": "Cancel\nYes, select"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 3,
+   "delta": 2,
+   "at": "loc.ashbridge.verge",
+   "time": 540,
+   "hp": 80,
+   "sta": 100,
+   "mp": 60,
+   "gold": 50,
+   "level": 15,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "do": [
+     "Yes, select"
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "skill.defined",
+    "skill.evolved",
+    "growth.decided",
+    "decision.closed",
+    "cmd.resolved",
+    "outcome.recorded"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 0,
+    "state": "08fdeab58e15221a349e661f94248d9ea6a48b885bae74217cc2990b0f09e982"
+   }
+  },
+  {
+   "label": "E30",
+   "actions": [],
+   "err": "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#avs-enter')\u001b[22m\n\u001b[2m    - locator resolved to <button hidden=\"\" type=\"button\" id=\"avs-enter\">✦ Stage</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - ele",
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 7,
+   "delta": 4,
+   "at": "loc.ashbridge.test",
+   "time": 555,
+   "hp": 80,
+   "sta": 100,
+   "mp": 72,
+   "gold": 5000,
+   "level": 1,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "load": "armor",
+    "do": [
+     20,
+     5
+    ]
+   },
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "E31",
+   "actions": [
+    {
+     "key": 21,
+     "kind": "click",
+     "label": "Move",
+     "near": "Skills\nMove\nRetreat & negotiation",
+     "pressed": false
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 9,
+   "delta": 2,
+   "at": "loc.watchpine_rise.beacon_stand",
+   "time": 1350,
+   "hp": 26,
+   "sta": 93,
+   "mp": 60,
+   "gold": 50,
+   "level": 14,
+   "mode": "combat",
+   "enemy": [
+    [
+     null,
+     26
+    ],
+    [
+     "Pitchback",
+     416
+    ]
+   ],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "load": "sweep",
+    "do": [
+     "Move"
+    ]
+   },
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "E32",
+   "actions": [
+    {
+     "key": 26,
+     "kind": "click",
+     "label": "Step back",
+     "near": "Dodge\nHold position / Wait\nMove closer\nStep back\nSprint closer (full turn, two bands) · 2 STA\nSprint away (full turn, two bands) · 2 STA",
+     "pressed": false
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 9,
+   "delta": 0,
+   "at": "loc.watchpine_rise.beacon_stand",
+   "time": 1350,
+   "hp": 26,
+   "sta": 93,
+   "mp": 60,
+   "gold": 50,
+   "level": 14,
+   "mode": "combat",
+   "enemy": [
+    [
+     null,
+     26
+    ],
+    [
+     "Pitchback",
+     416
+    ]
+   ],
+   "rescue": [],
+   "calls": 39,
+   "command": {
+    "do": [
+     "Step back"
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E33",
+   "actions": [
+    {
+     "key": 37,
+     "kind": "click",
+     "label": "Narrate round"
+    },
+    {
+     "key": 38,
+     "kind": "click",
+     "label": "Send action",
+     "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nNarrate round\nSend action"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 11,
+   "delta": 2,
+   "at": "loc.watchpine_rise.beacon_stand",
+   "time": 1350,
+   "hp": 26,
+   "sta": 93,
+   "mp": 60,
+   "gold": 50,
+   "level": 14,
+   "mode": "combat",
+   "enemy": [
+    [
+     null,
+     26
+    ],
+    [
+     "Pitchback",
+     416
+    ]
+   ],
+   "rescue": [],
+   "calls": 41,
+   "command": {
+    "do": [
+     "Narrate round",
+     "Send action"
+    ],
+    "pay": true,
+    "anim": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "encounter.updated",
+    "entity.updated",
+    "outcome.recorded",
+    "delta.rejected",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "e7047a22d44e88d2159c565c6a500672950b82fcd20efadcdaa896eb4edcbe88"
+   }
+  },
+  {
+   "label": "E34",
+   "actions": [
+    {
+     "key": 21,
+     "kind": "click",
+     "label": "Move",
+     "near": "Skills\nMove\nRetreat & negotiation",
+     "pressed": false
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 9,
+   "delta": -2,
+   "at": "loc.honeyfields.clovermeet",
+   "time": 925,
+   "hp": 82,
+   "sta": 93,
+   "mp": 60,
+   "gold": 50,
+   "level": 14,
+   "mode": "combat",
+   "enemy": [
+    [
+     null,
+     82
+    ],
+    [
+     "Inkfoot",
+     2
+    ]
+   ],
+   "rescue": [],
+   "calls": 41,
+   "command": {
+    "load": "spring",
+    "do": [
+     "Move"
+    ]
+   },
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "E35",
+   "actions": [
+    {
+     "key": 28,
+     "kind": "click",
+     "label": "Sprint away (full turn, two bands) · 2 STA",
+     "near": "Dodge\nHold position / Wait\nMove closer\nStep back\nSprint closer (full turn, two bands) · 2 STA\nSprint away (full turn, two bands) · 2 STA",
+     "pressed": false
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 9,
+   "delta": 0,
+   "at": "loc.honeyfields.clovermeet",
+   "time": 925,
+   "hp": 82,
+   "sta": 93,
+   "mp": 60,
+   "gold": 50,
+   "level": 14,
+   "mode": "combat",
+   "enemy": [
+    [
+     null,
+     82
+    ],
+    [
+     "Inkfoot",
+     2
+    ]
+   ],
+   "rescue": [],
+   "calls": 41,
+   "command": {
+    "do": [
+     28
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E36",
+   "actions": [
+    {
+     "key": 35,
+     "kind": "click",
+     "label": "Remove",
+     "near": "Sprint away (full turn, two bands) · 2 STA · 1 → 0 → -1 · Inkfoot ENGAGED → MEDIUM\nRemove"
+    },
+    {
+     "key": 21,
+     "kind": "click",
+     "label": "Move",
+     "near": "Skills\nMove\nRetreat & negotiation",
+     "pressed": true
+    },
+    {
+     "key": 26,
+     "kind": "click",
+     "label": "Step back",
+     "near": "Dodge\nHold position / Wait\nMove closer\nStep back\nSprint closer (full turn, two bands) · 2 STA\nSprint away (full turn, two bands) · 2 STA",
+     "pressed": false
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 9,
+   "delta": 0,
+   "at": "loc.honeyfields.clovermeet",
+   "time": 925,
+   "hp": 82,
+   "sta": 93,
+   "mp": 60,
+   "gold": 50,
+   "level": 14,
+   "mode": "combat",
+   "enemy": [
+    [
+     null,
+     82
+    ],
+    [
+     "Inkfoot",
+     2
+    ]
+   ],
+   "rescue": [],
+   "calls": 41,
+   "command": {
+    "do": [
+     "Remove",
+     "Move",
+     "Step back"
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E37",
+   "actions": [
+    {
+     "key": 37,
+     "kind": "click",
+     "label": "Narrate round"
+    },
+    {
+     "key": 38,
+     "kind": "click",
+     "label": "Send action",
+     "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nNarrate round\nSend action"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 11,
+   "delta": 2,
+   "at": "loc.honeyfields.clovermeet",
+   "time": 925,
+   "hp": 76,
+   "sta": 93,
+   "mp": 60,
+   "gold": 50,
+   "level": 14,
+   "mode": "combat",
+   "enemy": [
+    [
+     null,
+     76
+    ],
+    [
+     "Inkfoot",
+     2
+    ]
+   ],
+   "rescue": [],
+   "calls": 43,
+   "command": {
+    "do": [
+     "Narrate round",
+     "Send action"
+    ],
+    "pay": true,
+    "anim": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "encounter.updated",
+    "entity.updated",
+    "resource.changed",
+    "outcome.recorded",
+    "delta.rejected",
+    "combat.intent",
+    "extract.applied"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 1,
+    "state": "f35b7425bf93408c3dd2e78e54f2acf1362c5ef4b4baab756631a8191126c564"
+   }
+  },
+  {
+   "label": "E38",
+   "actions": [
+    {
+     "key": 6,
+     "kind": "click",
+     "label": "Trade",
+     "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+    },
+    {
+     "key": 3,
+     "kind": "choose",
+     "label": "Trade options",
+     "near": "TRADE WITH\nBlacksmith\nWorkshop\nAt the counter\nYour goods\nStock\nPouch · 323 Gold",
+     "options": [
+      "Workshop",
+      "At the counter",
+      "Your goods",
+      "Stock"
+     ],
+     "selected": 1,
+     "value": 0
+    },
+    {
+     "key": 7,
+     "kind": "click",
+     "label": "collect",
+     "near": "Paid order\norder.1 · fine F-Rank sword · 177 G paid · Ready at Red Nails or an open Guild desk. No fee.\ncollect"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 9,
+   "delta": -2,
+   "at": "loc.town.alderwatch.at11",
+   "time": 2545,
+   "hp": 240,
+   "sta": 100,
+   "mp": 60,
+   "gold": 323,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 43,
+   "command": {
+    "load": "claim",
+    "do": [
+     "Trade",
+     {
+      "key": 3,
+      "value": 0
+     },
+     "collect"
+    ]
+   },
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "E39",
+   "actions": [
+    {
+     "key": 7,
+     "kind": "click",
+     "label": "Confirm",
+     "near": "Paid order\norder.1 · fine F-Rank sword · 177 G paid · Ready at Red Nails or an open Guild desk. No fee.\nConfirm"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 11,
+   "delta": 2,
+   "at": "loc.town.alderwatch.at11",
+   "time": 2545,
+   "hp": 240,
+   "sta": 100,
+   "mp": 60,
+   "gold": 323,
+   "level": 14,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 43,
+   "command": {
+    "do": [
+     "Confirm"
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "object.created",
+    "order.closed"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 0,
+    "state": "965d18abc14e001c76aa5f8e84aaa7f3884a87c6beec2901e75ca9427728bc75"
+   }
+  },
+  {
+   "label": "E40",
+   "actions": [
+    {
+     "key": 18,
+     "kind": "click",
+     "label": "Offer · Maren"
+    },
+    {
+     "key": 5,
+     "kind": "click",
+     "label": "Try on",
+     "near": "fine F-Rank chainmail\nNegotiate\nTry on",
+     "pressed": false
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 5,
+   "delta": -6,
+   "at": "loc.ashbridge.test",
+   "time": 540,
+   "hp": 80,
+   "sta": 100,
+   "mp": 60,
+   "gold": 5000,
+   "level": 1,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 43,
+   "command": {
+    "load": "armor330",
+    "do": [
+     "Offer · Maren",
+     5
+    ]
+   },
+   "fresh": true,
+   "fold": true,
+   "validation": []
+  },
+  {
+   "label": "E41",
+   "actions": [
+    {
+     "key": 13,
+     "kind": "click",
+     "label": "Add fine F-Rank chainmail",
+     "near": "Add"
+    },
+    {
+     "key": 20,
+     "kind": "click",
+     "label": "Buy · 94 Gold",
+     "near": "View cart · 1\n5000 Gold → 4906 Gold\nClear\nBuy · 94 Gold"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 7,
+   "delta": 2,
+   "at": "loc.ashbridge.test",
+   "time": 540,
+   "hp": 80,
+   "sta": 100,
+   "mp": 60,
+   "gold": 4906,
+   "level": 1,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 43,
+   "command": {
+    "do": [
+     13,
+     20
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "transaction.completed",
+    "coin.changed",
+    "object.created",
+    "offer.closed",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ],
+   "prefix": "raw E46",
+   "replay": {
+    "inputs": 1,
+    "replies": 0,
+    "state": "4ff1f6ddd92a8e03a9d2b02725c38887b1d77d4bb43257d9a5d39583b318c43c"
+   }
+  },
+  {
+   "label": "E42",
+   "actions": [
+    {
+     "key": 1,
+     "kind": "click",
+     "label": "Close book",
+     "near": "Trade\nBack ×"
+    },
+    {
+     "key": 3,
+     "kind": "click",
+     "label": "Inventory",
+     "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 7,
+   "delta": 0,
+   "at": "loc.ashbridge.test",
+   "time": 540,
+   "hp": 80,
+   "sta": 100,
+   "mp": 60,
+   "gold": 4906,
+   "level": 1,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 43,
+   "command": {
+    "do": [
+     "Close book",
+     "Inventory"
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E43",
+   "actions": [
+    {
+     "key": 28,
+     "kind": "click",
+     "label": "fine F-Rank chainmail · Heavy armor · combat sprint 5 STA (5 below STR 15, 3 at STR 15+) · stealth AGI -35% near creatures (≤ MEDIUM) · −20% at STR 15+ · fine · Maren · 1",
+     "near": "fine F-Rank chainmail\nF\nStandard Arrow\n×20\nWolf Fang\n×120\nF\nWolf Pelt\n×8\nF\nWolf Claw\n×22\nF\nSmall Pouch",
+     "pressed": true
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 7,
+   "delta": 0,
+   "at": "loc.ashbridge.test",
+   "time": 540,
+   "hp": 80,
+   "sta": 100,
+   "mp": 60,
+   "gold": 4906,
+   "level": 1,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 43,
+   "command": {
+    "do": [
+     28
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E44",
+   "actions": [
+    {
+     "key": 36,
+     "kind": "click",
+     "label": "Details & actions"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 7,
+   "delta": 0,
+   "at": "loc.ashbridge.test",
+   "time": 540,
+   "hp": 80,
+   "sta": 100,
+   "mp": 60,
+   "gold": 4906,
+   "level": 1,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 43,
+   "command": {
+    "do": [
+     "Details & actions"
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E45",
+   "actions": [
+    {
+     "key": 38,
+     "kind": "click",
+     "label": "Close",
+     "near": "HERO WORKSHOP\nItem"
+    },
+    {
+     "key": 37,
+     "kind": "click",
+     "label": "Try on",
+     "near": "DEF +5\nMDEF -1\nTry on"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 7,
+   "delta": 0,
+   "at": "loc.ashbridge.test",
+   "time": 540,
+   "hp": 80,
+   "sta": 100,
+   "mp": 60,
+   "gold": 4906,
+   "level": 1,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 43,
+   "command": {
+    "do": [
+     "Close",
+     "Try on"
+    ]
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": []
+  },
+  {
+   "label": "E46",
+   "actions": [
+    {
+     "key": 49,
+     "kind": "click",
+     "label": "Apply changes",
+     "near": "1 pending change\nDiscard\nApply changes"
+    }
+   ],
+   "err": null,
+   "stored": true,
+   "errors": [],
+   "issue": [],
+   "len": 9,
+   "delta": 2,
+   "at": "loc.ashbridge.test",
+   "time": 540,
+   "hp": 80,
+   "sta": 100,
+   "mp": 60,
+   "gold": 4906,
+   "level": 1,
+   "mode": "story",
+   "enemy": [],
+   "rescue": [],
+   "calls": 43,
+   "command": {
+    "do": [
+     49
+    ],
+    "pay": true
+   },
+   "fresh": false,
+   "fold": true,
+   "validation": [],
+   "events": [
+    "object.consumed",
+    "item.changed",
+    "item.equipped"
+   ],
+   "prefix": "raw",
+   "replay": {
+    "inputs": 1,
+    "replies": 0,
+    "state": "12fab86a7501f31d589764a20184fbd53ebf5081dce429e35092b80872711079"
+   }
+  }
+ ]
+}

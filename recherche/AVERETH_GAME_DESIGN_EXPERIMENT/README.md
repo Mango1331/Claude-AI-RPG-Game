@@ -1,5 +1,7 @@
 # Avereth – Game-Design-Experiment
 
+**Nachtrag 20.12.2026** · [GD5 und K1–K5 sind auf A0 integriert](../../testrun_10b/openrouter-20261220-a0-328/ABSCHLUSSBERICHT.md). Die früheren Freigabevorbehalte unten dokumentieren den damaligen Stand. Persönliche Abnahme offen.
+
 **[GD5 · technisch abgenommener Kandidat 418d98af](GPT_GD5_ENDABNAHME.md)** · [Integration und Korrekturen](GD5_INTEGRATION.md) · [Integrationsgegenreview](GPT_INTEGRATION_GEGENREVIEW.md) · [Anschlussgegenreview](GPT_KORREKTUR_GEGENREVIEW.md) · [Beschlüsse](GD5_ENTSCHEIDUNGEN.md). Alle beauftragten Korrekturen geschlossen. Separater Integrationsbranch, keine A0-Übernahme oder persönliche Freigabe.
 
 ## Fachplanung nach der GPT-Gegenreview

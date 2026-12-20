@@ -61,7 +61,7 @@ export const PULSE_REGION = { travel: 'outdoor', wild: 'outdoor', street: 'settl
 export const V4_EVENTS = new Set([
     'place.created', 'place.updated', 'intent.set', 'feature.set', 'link.set',
     'object.created', 'object.moved', 'object.marked', 'object.consumed', 'object.added',
-    'offer.created', 'offer.closed', 'transaction.completed', 'service.granted', 'service.fulfilled',
+    'bench.used', 'offer.created', 'offer.closed', 'transaction.completed', 'service.granted', 'service.fulfilled',
     'quest.delivered', 'quest.created', 'quest.status', 'quest.detailed', 'quest.progressed', 'quest.ready', 'quest.journey', 'proof.checked',
     // .281 Etappe 12 Teil B (D1a; Fachplan D §3.5, §8.1): an objective of a contract v2 latched in event order (src/v4/objectives.js)
     // Teil C (§3.5, §8.4 N12): the engine's finding that a contract v2's full goal can no longer be met (guild.js impossibleEvents)
@@ -339,6 +339,12 @@ export function applyDomainEvent(state, e) {
             if (typeof d.id === 'string') service.given_turn = state.turn;
             break;
         }
+        case 'bench.used': {
+            const seats = state.benches ||= {};
+            const old = seats[d.at];
+            seats[d.at] = {day:d.day, minutes:d.minutes + (old?.day === d.day ? old.minutes : 0)};
+            break;
+        }
         case 'service.granted': {
             // .186 (GPT review of .185, R1): the offer and line the service was sold under, so that PAID HERE names its own
             // price and words; fixed here from the event as it is (a purchase grants before it closes its offer), the same
@@ -350,7 +356,8 @@ export function applyDomainEvent(state, e) {
             const all = [...(state.services || []), { ...(d.id ? { id: d.id } : {}), ...(d.patient?{patient:d.patient}:{}), service: d.service, by: d.by ?? null, at: d.at ?? null, turn: d.turn ?? state.turn, minute: state.clock.minute, ...(sold || {}), ...(Number.isInteger(d.units) && d.units > 1 ? { units: d.units } : {}) }];
             state.services = all.filter((x, i) => i >= all.length - 10 || lastingClaim(x));
             // Arch-Paket 2 (§13.3.3): a room paid for is a status at the place he took it, for a day; no room place
-            if (d.service === 'lodging' && d.at) state.lodging = { at: d.at, until: state.clock.minute + LODGING_MINUTES, by: d.by ?? null };
+            if (d.service === 'lodging' && d.at) state.lodging = { at: d.at, until: state.clock.minute + LODGING_MINUTES, by: d.by ?? null,
+                ...(d.holders ? {holders:[...d.holders]} : {}), ...(d.guest ? {guest:true} : {}) };
             break;
         }
         case 'quest.created': {

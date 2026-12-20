@@ -6,7 +6,7 @@ import { townExposure } from '../../v4/settlement.js';
 
 const LINES = {
     dungeon: 'Dungeon rest may be interrupted at any time.',
-    safe: 'Sheltered. You can rest peacefully here.',
+    safe: 'Sheltered. Check permission for the chosen duration.',
     street: 'Passing travellers may interrupt roadside rest.',
     // .278 B1 (1C, 1D): an open place of a town, a place of a town nothing marks as a building, a sheltered camp
     open: 'Passersby may interrupt your rest.',

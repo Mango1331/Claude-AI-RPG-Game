@@ -51,7 +51,7 @@ function roleTrade(s, party, content) {
  * einer Gildenhalle (kauft Monsterressourcen: 'guild'), zuletzt Rolle, Ort und Atlas (shopKind: die Muster aus A0,
  * Rückfall bis Stufe 3; neue Muster kommen nicht hinzu). null: kein Gewerbe.
  */
-export const TRADES = ['smith', 'armor', 'arcane', 'herbs', 'loot', 'goods'];
+export const TRADES = ['smith', 'armor', 'arcane', 'herbs', 'loot', 'goods', 'inn'];
 export function tradeOf(s, party, content) {
     const e = s.entities?.[party];
     if (e?.kind !== 'npc' || e.status === 'dead') return null;
@@ -221,6 +221,12 @@ export function counterQuotes(s, content, party, offers, stock) {
     const market = marketOf(s, content, party);
     // Handel Stufe 1.2 (§3.1 Regel 2–4): je Händler und Schlüssel eine offene Zeile. Eine erzählte oder erfasste Zeile
     // verdrängt das Regal nicht mehr; das Regal zeigt nur Schlüssel, die noch keine offene Zeile hat
+    if (kind === 'inn' && !offers.some(o => o.lines.some(l => l.service === 'lodging'))) {
+        const nightly = priceOf(content,'service:lodging',market);
+        const id = key+'room.'+Object.keys(s.offers).filter(id=>id.startsWith(key+'room.')).length;
+        if (positive(nightly)) quotes.push({...common,id,lines:[{id:'room',what:'Room for the travelling party (24 hours)',kind:'service',
+            service:'lodging',qty:1,price_gold:nightly,key:'service:lodging',src:'engine'}]});
+    }
     const keepE = content.rules.fe?.economy?.keepE;
     const held = new Set();
     for (const o of Object.values(s.offers)) {

@@ -107,7 +107,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     // own `until` (rules.time.until 06:00 and 08:00), the same minutes, PULSE and recovery as any rest
     // HUD-07 (Mechanik-Naturtest M3-R-32049-T1 turn 39): the pane's controls carry ids like every other control of the
     // composer, so a keyboard or test path names them (avereth-rest-duration/-minutes/-start); nothing else changes
-    rest.innerHTML = '<summary>Rest</summary><select id="avereth-rest-duration" aria-label="Rest duration"><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="until dawn">Until dawn (06:00)</option><option value="until morning">Until morning (08:00)</option><option value="until noon">Until noon</option><option value="until evening">Until evening</option><option value="until night">Until night</option><option value="">Custom duration</option></select> <input id="avereth-rest-minutes" aria-label="Rest duration in minutes" type="number" min="1" max="1440" value="30" hidden> <button id="avereth-rest-start" type="button" aria-describedby="avereth-rest-reason">Start rest</button> <span id="avereth-rest-reason" role="status"></span><div id="avereth-rest-place" class="av-dim"></div>';
+    rest.innerHTML = '<summary>Rest</summary><select id="avereth-rest-duration" aria-label="Rest duration"><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="until dawn">Until dawn (06:00)</option><option value="until morning">Until morning (08:00)</option><option value="until noon">Until noon</option><option value="until evening">Until evening</option><option value="until night">Until night</option><option value="">Custom duration</option></select> <input id="avereth-rest-minutes" aria-label="Rest duration in minutes" type="number" min="1" max="1440" value="30" hidden> <button id="avereth-rest-start" type="button" aria-describedby="avereth-rest-reason">Start rest</button> <button type="button" id="avereth-wait">Wait</button> <span id="avereth-rest-reason" role="status"></span><div id="avereth-rest-place" class="av-dim"></div>';
     box.append(rest);
     const partyPanel=installPartyPanel(box,{state,content,revision:()=>key()+'|'+stampNow(),
         blocked:()=>blocked() || (generating?'Narration in progress.':null) ||
@@ -221,10 +221,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     area.addEventListener('input', updateRest);
     area.addEventListener('input', partyPanel.update);
     new MutationObserver(updateRest).observe(area, {attributes:true, attributeFilter:['disabled','readonly']});
-    startRest.onclick = () => {
+    const waiting = rest.querySelector('#avereth-wait');
+    if (waiting) waiting.onclick = () => sendPause('wait');
+    startRest.onclick = () => sendPause('rest');
+    function sendPause(kind) {
         if (!canRestHere(state()) || updateRest()) return;
         const field = textarea();
-        field.value = '#rest ' + (restUntil() || restMinutes());
+        field.value = '#'+kind+' ' + (restUntil() || restMinutes());
         field.dispatchEvent(new Event('input', {bubbles:true}));
         document.getElementById('send_but')?.click();
     };

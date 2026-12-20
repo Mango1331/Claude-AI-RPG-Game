@@ -15,6 +15,7 @@ import { resolvePersonRef } from './identity.js';
  * keeps its own handling; he can choose anything else instead.
  */
 const resumable = (s, ctx, known, to) => !!known && !ctx.auth.journey && !!s.places[to] && (goSetsGoal(s, to) || s.places[to].kind !== 'realm');
+import { pausePlan, stayAdvice } from './stays.js';
 import { following, partyDecision, hasPartyTerms } from '../party.js';
 import { applyEvent } from '../state.js';
 import { tradeDraft, selectableLine, bookOf } from '../trade_input.js';
@@ -293,11 +294,13 @@ export function recoveryEvents(s, content, minutes, why, id = 'pc') {
  * MV-17: the rest he is about to start, read on the engine's own minutes and recovery (nothing booked, no roll): when
  * it ends if nothing interrupts it, and what it restores. A PULSE window can still cut it short.
  */
-export function restPreview(s, content, { minutes = null, until = null } = {}) {
+export function restPreview(s, content, { minutes = null, until = null, kind = 'rest' } = {}) {
     const m = engineMinutes(content, s, { minutes, until });
     if (!(m > 0) || !s?.entities?.pc?.sheet) return null;
+    const plan = pausePlan(s,content,kind,m);
+    if (!plan.ok) return 'Until '+formatClock(plan.end)+' · '+stayAdvice(s,content,plan);
     const r = recoveryEvents(s, content, m, 'rest');
-    return `${m} min · ends ${formatClock(s.clock.minute + m)} if undisturbed · ${recoveryText(r.text)} · ${s.places?.[s.scene.at]?.name || 'Here'} · no charge for this pause`;
+    return `${m} min · ends ${formatClock(s.clock.minute + m)} if undisturbed · ${kind === 'wait' ? 'no recovery' : recoveryText(r.text)} · ${plan.label} · ${s.places?.[s.scene.at]?.name || 'Here'} · no charge for this pause`;
 }
 
 function questLine(q) {
@@ -1835,8 +1838,14 @@ const HANDLERS = {
         if (c.relation === 'search' && c.after && c.kind === 'search')
             return { status: 'refused', reason: 'waits for its prerequisite', line: `SEARCHES ${c.what ? String(c.what).slice(0, 80) : 'here'} only once ${c.after}: not in this reply; nothing of it is found yet.` };
         // Prototype C: rest or sleep without a duration or an end is a question; nothing passes, nothing is recovered
-        if (envx?.c && RESTING.has(c.kind) && !engineMinutes(content, s, c)) {
+        if (envx?.c && PAUSE_KINDS.has(c.kind) && !engineMinutes(content, s, c)) {
             return { status: 'clarify', reason: 'how long?', line: `CLARIFY — How long does he want to ${c.kind}? Name a duration ("for 2 hours") or an end ("until ${c.kind === 'sleep' ? 'morning' : 'evening'}").` };
+        }
+        const stayMinutes = envx?.c && (PAUSE_KINDS.has(c.kind) || LEARNING.has(c.kind)) && engineMinutes(content,s,c);
+        const stay = stayMinutes && pausePlan(s,content,c.kind,stayMinutes);
+        if (stay && !stay.ok) {
+            ctx.auth.stayDenied = true;
+            return {status:'refused',reason:'stay',line:'No time booked here. '+stayAdvice(s,content,stay)};
         }
         // Patch 6: the same search at the same place, nothing changed there and nothing new in his hands: no second roll
         // and nothing more to find (src/v4/features.js); another focus or method is a new search
@@ -1965,6 +1974,7 @@ const HANDLERS = {
             let rec = '', recText = '';
             const companions = [];
             if (RESTING.has(c.kind)) {
+                if (stay?.seat) emit({t:'bench.used',d:{...stay.seat,minutes:booked}});
                 const r = recoveryEvents(s, content, booked, c.kind);
                 r.events.forEach(emit);
                 for (const m of following(s).filter(m=>!m.watch && s.entities[m.who]?.sheet)) {

@@ -645,3 +645,4 @@ export function partyView(s,content,compact=false,who=null) {
     }
     return lines.filter(Boolean);
 }
+export const guests = s => ['pc', ...following(s).filter(m => !m.watch).map(m => m.who)];

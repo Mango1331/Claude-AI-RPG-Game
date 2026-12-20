@@ -1,3 +1,4 @@
+import { guests } from '../party.js';
 import { shopClosed } from './settlement.js';
 import { coinMove } from './cash.js';
 import { claim, payClaim } from '../party_rewards.js';
@@ -847,7 +848,7 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
         // (domain.js service.granted), never reconstructed from the seller and the words of the service
         // Arch-P5 fix (GPT-P34-05): a lasting claim of several pieces names them (claimsGiven gives them one by one)
         const pieces = p.units > 1 && lastingClaim({ ...(id ? { id } : {}), ...(patient ? { patient } : {}), offer: offer.id, line: p.line.id, service: p.line.service || 'other' }) && p.line.service !== 'training' ? { units: p.units } : {};
-        emit({ t: 'service.granted', d: { ...(id ? { id } : {}), ...(patient?{patient}:{}), service: p.line.service || 'other', what: p.line.what, by: offer.seller, at: s.scene.at, turn: s.turn, offer: offer.id, line: p.line.id, ...pieces } });
+        emit({ t: 'service.granted', d: { ...(id ? { id } : {}), ...(patient?{patient}:{}), service: p.line.service || 'other', what: p.line.what, by: offer.seller, at: s.scene.at, turn: s.turn, offer: offer.id, line: p.line.id, ...(p.line.service === 'lodging' && p.line.src === 'engine' ? {holders:guests(s)} : {}), ...pieces } });
         if (!patient) continue;
         // E3: given now only where it is a treatment to be given now, by a provider here, to a patient here who is hurt;
         // anything else is a held claim, given when his own words ask for it (redeemTreatment)

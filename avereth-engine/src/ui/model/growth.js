@@ -3,6 +3,7 @@
 // evolution, the E class choice: accepted or declined for good, confirmed; with full Passive slots the Passive he gives
 // up), and what he can learn now: a manual he holds, a Skill he knows, a core stat, a teacher present who committed to
 // teach him, each with a duration (a turn with its story). Display data only; every action is checked again on sending.
+import { pausePlan } from '../../v4/stays.js';
 import { developmentOffers } from '../../v4/skill_growth.js';
 import { directions, directionReason, growthEvidence, classOffer, classText, classRenewal } from '../../v4/class_growth.js';
 import { passiveText, passiveSlots, passivesOf } from '../../passives.js';
@@ -56,6 +57,8 @@ export function practiceForecast(s, content, k, minutes) {
     const remaining = day => Math.max(0,r.min_minutes-(g.training?.[k.id]?.[day] || 0));
     const today = parts[0].day;
     const gain = parts.reduce((sum,p) => sum + (p.minutes >= remaining(p.day) ? daily(p.day) : 0),0);
+    const access = pausePlan(s,content,'train',minutes);
+    if (!access.ok) return access.label+' · practice unavailable for this duration';
     const blocked = sheetNeed(k,sh,content);
     return [blocked ? 'Needs '+blocked : minutes+' min undisturbed → +'+Math.min(left,gain)+' PP toward P5',
         daily(today) ? remaining(today)+' min needed today' : 'Today’s credit used',

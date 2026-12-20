@@ -7,3 +7,9 @@ Branch experiment/avereth-gd5-integration. Alle neuen Zahlen sind vorläufige Sp
 Basis 0f4fcb4c42590e5da72e155bc881ac9ca50f0f91. R0 liest Ort, Uhr und Kosten der direkten Pause mit der tatsächlichen Erholung. D0 zeigt je Dauer die tägliche Gutschrift, Teilzeiten, Machtstufe P5, Affinität, Skalierung und Kampfnachweise. Review der Quelle von Iron führte zum Ausschluss von Angriffszähler und bloßem STR-Wert als Nachweis. Die strengere Wirkungsprüfung und die Steuerung folgen in 4.
 
 test:quick -- regeln e6_quests mv317_world mit 213/213 in 9,2 s einschließlich Vorschau gegen #practice, Mitternacht und Mutationsprüfung. Risiko bis 2 sind die noch permissiven Zugangsregeln. Nächster Schritt R1 vor R2.
+
+## GD5 2a · Hausrecht, Warten und belegte Zimmer vor Ruhe und Praxis prüfen
+
+Basis 129d66b117f98701c828a3758472738e50e15bfe. R1 prüft die ganze Zeit vor Buchung. Belegte Gruppe im dynamischen Gasthauszimmer zum Tabellenpreis je Zimmer für 1440 Minuten, Nachtbetrieb, Einzelbeleg bei nicht näher benannter Leistung. Keine stillen Käufe. Gildenbank 06–22 Uhr kumulativ 120 Minuten je Tag und Halle für den Spieler. Ohne Innenbeleg bleibt eine bloße Ladenadresse Vorplatz. Freies Außenlager, #wait ohne Heilung. Echte Gastbelege verwenden service.granted. Der Wegvorschlag ist eine Auskunft, Reise und Zahlung brauchen Zustimmung.
+
+Review fand die Verwechslung eines Geschäftsnamens mit der Innenseite. welt handel regeln e6_quests zuerst 509/511, danach stage_routes e6_quests gd5 u38_practice 33/33 in 4,4 s inklusive echter Kaufkette und Refold. E6 prüft die Uhr jetzt mit explizitem Gastrecht, neuer Negativfall ohne dieses Recht. Risiko verbleibt bei unklaren generierten Orten, Fremdangeboten für Gruppen und freier Sprachinterpretation. Nächster Schritt R2.

@@ -118,7 +118,7 @@ function durationArg(arg) {
 
 /** Direct controls reuse the story action handler and its ordinary event log. */
 export function nativeAction(state, content, text, msg, { hintSlot = true } = {}) {
-    const input = /^#(field|outfit|equip|unequip|take|drop|use|rest|practice|passives|class|skills|quiver)\b([^#]*)$/i.exec(text.trim());
+    const input = /^#(field|outfit|equip|unequip|take|drop|use|rest|wait|practice|passives|class|skills|quiver)\b([^#]*)$/i.exec(text.trim());
     if (!input) return null;
     const name = input[1].toLowerCase();
     const arg = input[2].trim();
@@ -197,7 +197,7 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
     } else {
         const span = durationArg(arg);
         if (!span) return panel('Use #rest <minutes>, e.g. #rest 30 or #rest 2h (up to one day), or #rest until dawn / morning / noon / evening / night.');
-        action = {type:'activity',kind:'rest',...span};
+        action = {type:'activity',kind:name,...span};
     }
     // .281 Etappe 10 (Fachplan B 2F): the hint slot's switch reaches a #rest turn too (an open window is narrated).
     // Gegenreview 2 (Nr. 9): the turn is a panel below unless its window opens; only a narrated turn gets a hint

@@ -29,7 +29,7 @@ function quiet(s) {
 export function staffCounter(s, content, emit) {
     const at = s.scene.at;
     const jobs = shopJobs(fixedAddress(s,at)?.role);
-    if (!jobs || !quiet(s) || !tradeOpenNow(s)) return;
+    if (!jobs || !quiet(s) || !tradeOpenNow(s,fixedAddress(s,at)?.role)) return;
     for (const [trade, occupation] of jobs) {
         // Respect established staff, including an absence or death. The
         // normal seller/visibility checks still govern every interaction.

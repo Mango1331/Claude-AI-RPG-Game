@@ -230,6 +230,7 @@ export function findTrades(state, content, text) {
 }
 
 const counters = {
+    inn:[['inn','innkeeper']],
     smith:[['smith','blacksmith']],
     herbs:[['herbs','alchemist']],
     goods:[['goods','general merchant']],
@@ -245,7 +246,7 @@ export const shopJobs = role => Object.hasOwn(counters, role) ? counters[role] :
 // place's own trade), so an older public trader closes with his shop too; a person with no trade (a private deal), the
 // Guild's desk and an inn keep their own terms
 export function shopClosed(state, party, projected = false, content = null) {
-    if (tradeOpenNow(state)) return false;
+    if (tradeOpenNow(state,fixedAddress(state,state.scene?.at)?.role)) return false;
     const jobs=shopJobs(fixedAddress(state,state.scene?.at)?.role);
     if (!jobs) return false;
     if (projected) return true;

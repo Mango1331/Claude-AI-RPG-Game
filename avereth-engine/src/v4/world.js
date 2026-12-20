@@ -2032,6 +2032,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         switch (d.type) {
             case 'time': {
+                if (auth.stayDenied && d.during !== 'travel' && d.during !== 'event') { reject(d,'time_authority','Stay not granted'); break; }
                 if (fightTurn && Number(d.minutes) > 0) { reject(d, 'time_authority', 'a fight round\'s time is the engine\'s (ten seconds a round, booked when the fight ends); the story books none'); break; }
                 // Arch-P3 (§13.4.4): the reply's time is credited first against what this turn already booked – the activities
                 // and the travel the engine booked at command time (auth.booked_min) and the flat travel time of each arrival
@@ -2897,7 +2898,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const serviced = (s.services || []).some((x) => x.turn === s.turn && !x.patient && ['lodging', 'meal'].includes(x.service));
                 if (who === 'pc' && !auth.rest && !serviced) { reject(d, 'recover', 'Alaric recovers only while resting or sleeping, or with lodging he paid for; a paid treatment is booked by the engine'); break; }
                 // Prototype C: his natural recovery for the rest or sleep is the engine's, booked with the turn
-                if (who === 'pc' && auth.c && auth.recovered) { reject(d, 'engine_recovery', 'the engine already booked his recovery for the rest or sleep'); break; }
+                if (auth.stayDenied || (who === 'pc' && auth.c && auth.recovered)) { reject(d, 'engine_recovery', 'the engine already booked his recovery for the rest or sleep'); break; }
                 const amounts = {};
                 if (d.hp) amounts.hp = d.hp;
                 if (d.sta) amounts.sta = d.sta;
@@ -3088,7 +3089,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     for (const [k, type] of Object.entries(outcome.expected_keys || {})) {
         const e = expected[k];
         if (!e) continue;
-        if (type === 'activity' && !(timeUsed - wayUsed) && Number.isInteger(e.minutes) && e.minutes > 0) {
+        if (!auth.stayDenied && type === 'activity' && !(timeUsed - wayUsed) && Number.isInteger(e.minutes) && e.minutes > 0) {
             const m = Math.min(e.minutes, Math.max(0, cap - timeUsed));
             if (m > 0) { emit({ t: 'time.advanced', d: { minutes: m, why: 'activity' } }); timeUsed += m; }
         }

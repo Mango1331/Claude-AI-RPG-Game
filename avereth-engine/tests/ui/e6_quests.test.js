@@ -144,6 +144,9 @@ test('E6: the mixed mode binds the contract types by type and contract; a second
 
 test('E6: #rest until morning books the minutes of the planner\'s `until` (06:00 dawn, 08:00 morning), with the same PULSE', async () => {
     const base = upTo(71), s = foldChat(base).state;
+    // GD5: an overnight in the hall needs actual hospitality. The ungranted case is covered by gd5_stays.
+    rec(base.findLast(m=>rec(m)?.events?.length)).events.push({t:'service.granted',
+        d:{service:'lodging',at:s.scene.at,by:'guild',guest:true,holders:['pc']}});
     const minutes = engineMinutes(content, s, { until: 'morning' });
     assert.ok(minutes > 0 && minutes <= 1440);
     const a = structuredClone(base), b = structuredClone(base);

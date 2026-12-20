@@ -1,0 +1,21 @@
+catch 15 49 true
+catch 26 95 false
+baseline true
+gather 52 0
+gather 54 0
+gather 56 0
+gather 58 0
+gather danger 0
+cael-01 guide false action Plan journey · Quillpine · 390 min
+draft Travel to Quillpine
+cael-01a guide false action Plan journey · Inkblack Ridge · 490 min
+draft Travel to Inkblack Ridge
+cael-05 guide false action Spring Hills
+285 Min.
+draft Travel Spring Hills
+cael-05b guide false action High Prism
+415 Min.
+draft Travel High Prism
+cael-03a guide false action Plan journey · Bleak Halo · 695 min
+draft Travel to Bleak Halo
+checks complete

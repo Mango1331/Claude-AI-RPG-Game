@@ -33,7 +33,7 @@
 - **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Pakete A/C/B .162–.168; Zählweise .269 (ENT-47)) · **Forschung:** B
 - **Besitzstand:** Pakete A (.162), C (.164), B (.167); seit .269 additive Chance außerhalb von Dungeons; Pakete A/C/B .162–.168; seit .269 additive Chance mit Kappe. Ab .295 auf A0. Regionale Vorlagen ohne zusätzliches Gefahrgewicht.
 - **Beobachtung:** Fable F4 und V5: temporäre unseen-Verborgenheit kann über Fenster hinaus wirken; Halt- und Unterwegs-Anweisungen konsolidieren. .280 (502b4c76): F4 behoben (das unseen des Fensters gilt nur in seiner Antwort, ENT-312); V5 behoben (Haltanweisung ohne Ankunft, kein doppelter Unterwegs-Hinweis). Die dreifache Nennung des Halts bleibt. .281 (Etappe 10): Fachplan B Paket 2 nutzt das eine Fenster und seinen Wurf; kein zweiter Würfel; Chance, Artenverteilung und Dungeonformel unverändert.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/pulse.js:340–344` · `content/rules.json pulse.additive`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/pulse.js:340–344` · `content/rules.json pulse.additive`
 - **Quellenhinweise aus Bericht D:** W5, 6a, 141#44–56, PULSE A/B/C/D, U08/U12/U19
 - **Aliase:** `INV:H-B01`, `REG:WELT-01`
 - **Historische Kennungen:** `33.W5`, `141.TRV.03`, `141.TRV.04`, `141.TRV.06`
@@ -49,7 +49,7 @@
 - **Beobachtung:** Fable .279 F1/F2/F3/F5, V4/V5: korrekt gemeldeter Halt kann Gefahrengruppe verlieren, Fortsetzung fehlt, lokaler Vorschritt verschiebt Halteort, Wegwortprüfung irrt. Gemeinsame autoritative Etappe; mit GPT-279-05 abgleichen, Restbehebung offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-05 behoben. Ein vor dem Aufbruch erzählter Neuer bleibt trotz Halt am Ausgangsort; die Bezeichnung des Neuen („road guard“) ist kein Wegwort; nach dem Satz der Ankunft Erzählte stehen am Ziel. F5 damit abgedeckt, Fables Probe noch nicht wiederholt; F1–F4 und F6 offen. Dungeon B3: tatsächliche Etappe und erster Halt einschließlich Encounter/Falle an dieselbe autoritative Reisegrundlage anbinden; bereits laufende .280 nicht doppelt bearbeiten. .280 (502b4c76): F1–F3 und F5 behoben: eine Etappe bestimmt Fenster, Start, Halt und Fortsetzung (V4); die Meldung des Halts ist der Halt; das bekannte Ziel bleibt nach Halt oder Unterwegs-Ereignis; der Ort eines Neuen kommt aus der Meldung (Extractorregel 44), keine Wegwörter mehr. GPT-280-01/02 (.280 502b4c76): autoritative Etappe gewählt, aber Halte-/Passingpfade lesen noch letztes GO und sammeln expected.with aller GO; benannter Nicht-Realm-Halt kann eine nachfolgende falsche Ankunft als ok bestätigen, ohne dass der PC teleportiert wird. Gezielte Gegenproben vor Freigabe, mit ENT-311/313/349 koordinieren. Keine erneute PULSE-Balancearbeit. .281 (Etappe 2 508e6a3d; Gegenreview 1): GPT-280-01/02 und Fable W7 behoben: ein je Antwort einmal gebildeter Etappenwert (world.js leg) für Gruppe, Halt, Unterwegs-Punkt, Ankunft, Fortsetzung und Tor; die ausstehende Markierung fällt erst am Start der Etappe; ein benannter Halt bestätigt nur sich (stopAlias); auth.pulse.leg hält den Schritt, über den PULSE entschied. GPT-Gegenreview 1 B.2 (chronologische Haltegrenze, bestätigter Etappenbeginn) für den Korrekturpatch nach .281. Fortschreibung 14.12.2026: A1: ein PULSE- oder Berichtshalt nach echtem Aufbruch bucht auch im selben Gebiet einen Wegpunkt (Tote und Ortsfiguren bleiben zurück); ein Halt am Tor der Zielstadt ist die Ankunft in der Stadt, das Ziel darin bleibt offen (C30-07, C30-09) im Experimentstand .289 (`experiment/287-architecture-simplification`, Produkt `8166f07d`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.
 - **Bedingung:** Beschlossene Zielregel, Umsetzung gesondert zu beauftragen.
 - **Leitplanke:** Ein Fenster je geeignetem Zug; D9, tatsächliche Ankunft, Gate und Slotidentität erhalten; kein vorzeitiger Encounterverbrauch, keine spätere Buchung nach Halt.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/pulse.js settle/travelObstacle/pulseClaimLeg` · `src/v4/commands.js go, resolveCommands (road halted)` · `src/v4/world.js stopRoad/passPoint/bookPassingPoint`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/pulse.js settle/travelObstacle/pulseClaimLeg` · `src/v4/commands.js go, resolveCommands (road halted)` · `src/v4/world.js stopRoad/passPoint/bookPassingPoint`
 - **Quellenhinweise aus Bericht D:** W6, K12
 - **Aliase:** `REG:WELT-02`
 - **Historische Kennungen:** `33.W6`, `K20.K12`, `S141.4.2.hash`
@@ -66,7 +66,7 @@
 - **Bedingung:** Umsetzung gesondert zu beauftragen.
 - **Leitplanke:** Echte Innenräume bleiben geschützt, Siedlungsgrenze beachten; keine pauschale Wortliste, Nebenwirkungen gemeinsamer Ortsklassifikation prüfen.
 - **Spielerwunsch:** User02/04/08 (Rastgefahr)
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/settlement.js townExposure/crowdCount/settlementLife` · `src/v4/pulse.js pauseSafety/sceneFrame` · `content/rules.json settlements open_words/building_words/building_endings`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/settlement.js townExposure/crowdCount/settlementLife` · `src/v4/pulse.js pauseSafety/sceneFrame` · `content/rules.json settlements open_words/building_words/building_endings`
 - **Quellenhinweise aus Bericht D:** W7, 6a, U02/U04/U08
 - **Aliase:** `REG:WELT-03`
 - **Historische Kennungen:** `33.W7`, `S141.6a.rast`
@@ -98,7 +98,7 @@
 - **Beobachtung:** Fortschreibung 13.12.2026: P21/P29 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.
 - **Bedingung:** Spätere Weltentwicklungs-Etappe, vor WELT-22.
 - **Leitplanke:** Kein Privat-/Geheimwissen, keine engine-erfundene Verfälschung, kein globaler Ruf oder Ausbreitungssimulation. Hörensagen bleibt Hörensagen.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/delta.js:581–610`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/delta.js:581–610`
 - **Quellenhinweise aus Bericht D:** W9, AIR §4.3
 - **Aliase:** `INV:H-B04`, `REG:WELT-05`, `HIS:IK-B04`
 - **Historische Kennungen:** `33.W9`, `141.NPC.08`, `04.mem.geruechte`
@@ -147,7 +147,7 @@
 - **Beobachtung:** Forschung G: sapiente Monstergesellschaften als Begegnung (G-41) mittelfristig Narratorführung; Populationsbesonderheit als MON-07 vorgeschlagen. Forschung I: Lücke am .277-Code bestätigt (envelope.js sapient = kind !== 'creature'; surrender.js nur npc). Sapienzstufen S0–S5 als Lore, M-S1/M-S2 entsprechen C1/C4 der Monsteranalyse; zuerst Narratorführung, dann kleines Enginepaket bei natürlichem Bedarf (I-M1). Fachplan I §9/Beleg 08: konkrete Pfadmatrix für spätere Sapienz, Verhandlung, Wissen und Handel; kein sofortiger Umbau, Tat-/Zuständigkeitsprüfung gemäß ENT-212. Forschung Lebendige Welt (.293, keine neue Freigabe). Bei 392 Teilgebieten Habitatprofil und aktive Population getrennt prüfen. Eine erste Population kann bereits die PULSE-Gewichtung ändern.
 - **Bedingung:** Forschung E/G
 - **Leitplanke:** keine Moralzahl, keine Ökosimulation
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/combat.js:88` · `src/v4/population.js`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/combat.js:88` · `src/v4/population.js`
 - **Quellenhinweise aus Bericht D:** K3, MON C1–C4
 - **Aliase:** `INV:H-K04`, `REG:WELT-08`, `HIS:IK-G01`
 - **Historische Kennungen:** `33.K3`, `04.monster`, `04.mem.kulturen`, `RMON.C`
@@ -188,7 +188,7 @@
 - **Beobachtung:** watch kostet auf .276 Regeneration, PULSE berücksichtigt es nicht. Dachwortschutz ist bestehender Rastbestand, keine Abnahme des neuen Verhaltens. Fable F4/F6 und V1/W8: temporäres unseen von echter Verborgenheit trennen, Ortsmerkmale statt Namensunterstrings; falsche Wach-/Schutzdeutung als Befund, typisierte Evidenz später gezielt. Wach-Gegenwert unverändert. .280 (502b4c76): F4 und F6 behoben; V1 (Wach- und Unterstandswörter, typisierte Felder) bleibt offen. .281 (Etappe 4 a98e8fcc): V1 behoben: Wache und Unterstand als typisierte Planner-Felder activity.watch und activity.shelter (Objekt-ID, Menge, Halter in der folgenden Gruppe) statt Wortmuster; ohne Feld weder Wache noch Zeltschutz; Regel unverändert.
 - **Bedingung:** Umsetzung gesondert zu beauftragen.
 - **Leitplanke:** Keine Senkung der PULSE-Chance, kein zweiter PULSE-Wurf, keine pauschale Sicherheit vor Monstern, kein Dauerstealth oder komplexes Lagersystem.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/pulse.js shelterOf/watchersOf/pulseClaimPause` · `src/v4/world.js comesUnseen` · `content/rules.json pulse.pause.watch/shelter_words`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/pulse.js shelterOf/watchersOf/pulseClaimPause` · `src/v4/world.js comesUnseen` · `content/rules.json pulse.pause.watch/shelter_words`
 - **Quellenhinweise aus Bericht D:** AIR Z. 64
 - **Aliase:** `REG:WELT-11`
 - **Siehe:** [WELT-03](#welt-03), [ENT-39](#ent-39), [ENT-62](#ent-62), [ENT-312](#ent-312), [ENT-309](#ent-309), [ENT-522](#ent-522)
@@ -219,7 +219,7 @@
 - **Offener Rest:** Generator für Mauer/Distrikte, Ortsgraph-Prüfung; größenabhängige Viertel als späteres Paket
 - **Beobachtung:** Forschung G: Siedlungseigenart als WELT-25 vorgeschlagen (wirkt beim ersten Besuch). Forschung I: Siedlungsbaukasten mit zehn Siedlungsarten, zwölf Gesellschaftsformen und größenabhängigem Viertel-Rahmen ohne feste Viertelzahl. Bühne III (.290, b27ca6c6) · U33-16. Feste häufig benötigte Viertel und Geschäfte bleiben ein gesonderter Wunsch.
 - **Leitplanke:** keine feste Viertelzahl
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/settlement.js`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/settlement.js`
 - **Quellenhinweise aus Bericht D:** DOR, CRAFT #4
 - **Aliase:** `INV:H-B09`, `REG:WELT-13`, `HIS:IK-B10`
 - **Historische Kennungen:** `RDISK.stadt`, `RUSER16.B`
@@ -257,7 +257,7 @@
 - **Besitzstand:** Abenteurergruppen auf Dungeonebenen; benannte fremde Gruppen in Living Dungeons, fremde Clears ohne PC-Credit. Ab .314 können auch außerhalb von Dungeons heimkehrende und rivalisierende Gruppen als freiwillige Begegnungen auftreten. Die Wiederkehr bestimmter Gruppen bleibt offen.
 - **Offener Rest:** wiederkehrende Abenteurer außerhalb von Dungeons
 - **Beobachtung:** Forschung G: etablierte Dungeon-Gesellschaften als bekannte Gruppen unterwegs (Narrator) und gefallene Gesellschaft als Zyklusmerkmal/Anker (G-04/G-38).
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/living.js:414`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/living.js:414`
 - **Aliase:** `INV:H-B07`, `HIS:IK-B08`
 - **Historische Kennungen:** `141.NPC.10`, `141.DUN.12`
 - **Siehe:** [WELT-12](#welt-12), [ENT-60](#ent-60), [QUEST-04](#quest-04), [WELT-24](#welt-24), [ENT-519](#ent-519)
@@ -270,7 +270,7 @@
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Nutzer (PULSE-Designidee User19) (in .269 ausdrücklich nicht umgesetzt) · **Forschung:** B
 - **Offener Rest:** braucht kanonische Geografie, Verkehr und Wachen
 - **Beobachtung:** Forschung B: bekannter Weg −3 Prozentpunkte mit geringer simulierter Wirkung; keine Änderung der Routenbewertung beschlossen. Forschung I: Wegstufen und Wegkanten (WELT-28) wären die geforderte kanonische Geografie; Routenbewertung selbst bleibt offen.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `content/rules.json pulse.additive.note „No route rating“`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `content/rules.json pulse.additive.note „No route rating“`
 - **Aliase:** `HIS:IK-B07`
 - **Belege:** [Abnahme .269](../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [Bericht HIS §4 (IK-B07)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md) · [Forschung I, Beleg 01](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/01_GEOGRAFIE_UND_REISE.md)
 
@@ -354,7 +354,7 @@
 - **Bedingung:** Ankerkern seit .281; G-M1 bis G-M6 nach natürlicher Bewährung von D1a und ausgeschriebenen Inhalten (Auftrag .281 §2).
 - **Leitplanke:** Kein zweiter PULSE-Wurf, kein Fund ohne tatsächlichen Weltvorgang, keine unnötigen Suchwürfe für offen zugängliche Beute, keine neue Chance allein durch Ortsumbenennung/Erfindung, keine Spoiler, keine Pflichtfolge, keine PC-Skalierung; Revision entfernt Fund, Bindung, Wissen und Tat.
 - **Spielerwunsch:** User01, User02, User04, User07 (Loot außerhalb von Kämpfen, Banditenverstecke, Wunder in der Welt)
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/known.js (.277) 12, 29–43, 68–90` · `src/v4/features.js:254 searchFinds` · `src/v4/living.js:166 establishEvents`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/known.js (.277) 12, 29–43, 68–90` · `src/v4/features.js:254 searchFinds` · `src/v4/living.js:166 establishEvents`
 - **Siehe:** [WELT-07](#welt-07), [WELT-19](#welt-19), [WELT-23](#welt-23), [QUEST-01](#quest-01), [QUEST-04](#quest-04), [QUEST-12](#quest-12), [PROG-08](#prog-08), [MON-07](#mon-07), [ENT-30](#ent-30), [ENT-68](#ent-68), [ENT-69](#ent-69), [ENT-74](#ent-74), [ENT-148](#ent-148), [ENT-149](#ent-149), [ENT-159](#ent-159), [ENT-223](#ent-223), [ENT-224](#ent-224), [ENT-303](#ent-303), [ENT-351](#ent-351), [ENT-523](#ent-523)
 - **Belege:** [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Forschung G Beleg 02 (natürliche Belege, Fundzensus G01)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/02_NATUERLICHE_BELEGE.md) · [Forschung G Prototyp G02 (Seltenheitsmodelle)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g02_seltenheitsmodelle.json) · [Fachplan D §6 (Anker)](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidung und GPT-Gegenreview](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g1) · [Forschung I, Beleg 06](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/06_DUNGEONS_UND_BESONDERE_ORTE.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i) · [Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview](../recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i) · [Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung](../recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [Integrationsprüfung GD5](../recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md)
 
@@ -403,7 +403,7 @@
 - **Beobachtung:** Forschung I: .277-Ortsbaum ist flach (Reich → Siedlung/Dungeon), Ortsart region ungenutzt, Board-Habitate direkt unter dem Reich, Reisezeit nur erzählt (Untergrenze 15/60 Min.). Kein Fachplan B–E legt Entfernungen fest. Fachplan I §6: echte Regionseltern, Inhaltskanten und geeignete direkte Reiseprojektion; Wegwissen aus legitimer Quelle, nicht allein bekannten Endpunkten. Startgerüst und Gewässernamen bestätigt. Flexible Wegstufen, bisherige Antwortkappe; Wildnis-Untergrenze mit I-P5.
 - **Bedingung:** Nach G-M0/D1a und .278; Detailfachplanung, Reise-/PULSE-Grenzen prüfen.
 - **Leitplanke:** Keine Kilometer, kein Pathfinding, keine automatische Reise oder Schnellreise (ENT-16), keine Spoiler unbekannter Orte (ENT-69), keine Änderung bestehender Inhaltsorte und Einstiegsdungeons, kein neuer PULSE-Wurf. Für die künftigen Atlasblätter gilt ENT-478. Organische Ergänzungen bleiben lokal auf Ebene 3 und optional 4.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/domain.js PLACE_KINDS, seedPlaces` · `src/v4/guild.js bookBoard (Habitat-Elternort)` · `content/rules.json time.engine_clock`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/domain.js PLACE_KINDS, seedPlaces` · `src/v4/guild.js bookBoard (Habitat-Elternort)` · `content/rules.json time.engine_clock`
 - **Siehe:** [WELT-09](#welt-09), [WELT-13](#welt-13), [WELT-17](#welt-17), [WELT-23](#welt-23), [WELT-24](#welt-24), [UI-I1](#ui-i1), [UI-08](#ui-08), [ENT-16](#ent-16), [ENT-69](#ent-69), [ENT-195](#ent-195), [ENT-196](#ent-196), [ENT-197](#ent-197), [ENT-198](#ent-198), [ENT-199](#ent-199), [ENT-219](#ent-219), [ENT-220](#ent-220), [ENT-280](#ent-280), [ENT-281](#ent-281), [ENT-283](#ent-283), [ENT-288](#ent-288), [ENT-289](#ent-289), [ENT-292](#ent-292), [ENT-294](#ent-294), [ENT-296](#ent-296), [ENT-297](#ent-297), [ENT-298](#ent-298), [ENT-478](#ent-478)
 - **Belege:** [Forschung I, Beleg 01 Geografie und Reise](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/01_GEOGRAFIE_UND_REISE.md) · [Forschung I, Beleg 02 Kartenentwürfe](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/02_KARTENENTWUERFE.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i) · [Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview](../recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i)
 
@@ -417,7 +417,7 @@
 - **Beobachtung:** Fachplan I §4: kurze Reichszusätze, enge Teilkultur-Schlüssel; Lore Bridge macht Reichseinträge faktisch häufig/konstant, tatsächliche Gesamtkontextkosten prüfen. Einheitliche Gildensymbole, größere reichsbezogene Namenspools, Stadttext bestätigt.
 - **Bedingung:** Konkrete Kulturkarten und Tokenmessung am Host; Wappen/Plakette und Kalendernamen ausarbeiten.
 - **Leitplanke:** Keine Monokultur und kein Einzelklischee je Reich; keine Ruf- oder Haltungszahl (ENT-09, ENT-20); keine politische Hintergrundsimulation (ENT-08, ENT-66).
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `lorebook/Avereth_World_Lore_v0.15.json (experiment/211 d847e975)`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `lorebook/Avereth_World_Lore_v0.15.json (experiment/211 d847e975)`
 - **Siehe:** [WELT-25](#welt-25), [WELT-08](#welt-08), [ENT-08](#ent-08), [ENT-09](#ent-09), [ENT-20](#ent-20), [ENT-66](#ent-66), [ENT-203](#ent-203), [ENT-204](#ent-204), [ENT-205](#ent-205), [ENT-206](#ent-206), [ENT-207](#ent-207), [ENT-208](#ent-208), [ENT-226](#ent-226), [ENT-277](#ent-277), [ENT-278](#ent-278), [ENT-282](#ent-282), [ENT-286](#ent-286), [ENT-299](#ent-299), [ENT-302](#ent-302)
 - **Belege:** [Forschung I, Beleg 04 Reiche und Kulturen](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/04_REICHE_UND_KULTUREN.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i) · [Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview](../recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i) · [Abschlussbericht Lorebook v0.15 §3–§4](../recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#3-neue-inhalte) · [Abschlussbericht Lorebook v0.15 §10–§11 (GPT-Gegenreview, Nutzerbewertung)](../recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#11-abschluss-nach-dem-gpt-gegenreview-06122026)
 
@@ -431,7 +431,7 @@
 - **Beobachtung:** Forschung I: Es gibt heute keine einzige konkrete Legende im Bestand; Architektur G-L2/D3/B 3A ist geplant. Fachplan I §7: drei Stufen Überlieferung, Überreste und Legendenanker über D/G. L1/L2 früh, L0/L3 mit I-P6; keine automatische Hauptquest.
 - **Bedingung:** Überlieferung zuerst L0–L3; tatsächliche Weltwahrheiten und einmalige Funde erst über D/G-Anker.
 - **Leitplanke:** Keine automatisch ausgelöste Hauptquest (ENT-02), keine Pflichtkette (ENT-159), keine Engine-Verfälschung (ENT-20), unauflösbare Legenden erlaubt.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `lorebook/Avereth_World_Lore_v0.15.json (experiment/211 d847e975)`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `lorebook/Avereth_World_Lore_v0.15.json (experiment/211 d847e975)`
 - **Siehe:** [WELT-24](#welt-24), [QUEST-12](#quest-12), [ENT-02](#ent-02), [ENT-20](#ent-20), [ENT-159](#ent-159), [ENT-216](#ent-216), [ENT-217](#ent-217), [ENT-223](#ent-223), [ENT-224](#ent-224), [ENT-291](#ent-291), [ENT-303](#ent-303)
 - **Belege:** [Forschung I, Beleg 07 Legenden](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/07_LEGENDEN_UND_HISTORISCHE_KONTINUITAET.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i) · [Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview](../recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i) · [Abschlussbericht Lorebook v0.15 §3](../recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#3-neue-inhalte) · [Abschlussbericht Lorebook v0.15 §10–§11 (GPT-Gegenreview, Nutzerbewertung)](../recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#11-abschluss-nach-dem-gpt-gegenreview-06122026)
 
@@ -463,7 +463,7 @@
 ### WELT-33 · Vorgezeichneter Kontinent Avereth mit Reichen, festen Vierteln und vertrauten Geschäften
 
 - **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (15.12.2026) (ENT-486 und ENT-488 bestätigen die Übernahme der Bühne mit Handel und die Integration des Gesamtatlas auf A0.) · **Forschung:** I
-- **Besitzstand:** Gesamtatlas .292 mit beiden Ansichten, sieben Landesblättern, 98 Landschaften, 392 Teilgebieten, 107 Siedlungen, 132 Vierteln und 578 vorbereiteten Anlaufstellen. Sichtbare Adressen, Entdeckungen, Standort und Ziele hängen von der jeweiligen Kampagne ab. Ab .295 auf A0. Ortsindex 1 für den gesamten Atlas, feste Anlaufstellen, Vorlagen und belegte Gebietsgefahr. Kampagnenorte bleiben eigenständig. Auf A0 ab .306 erhalten 42 Städte je fünf Standardgeschäfte, 65 Dörfer eine abgestufte Versorgung und acht Haupt- und Startstädte je ein Adelsviertel. Öffentliche Adressen werden beim bestätigten Eintritt bekannt. Die Handelsrollen sind an erreichbare Geschäfte gebunden. .316 · Die öffentlichen Läden und der Atlas teilen ihre Öffnungszeiten. .317 · Auch ältere Händler ohne gespeichertes Gewerbe schließen nachts mit ihrem Laden. Privatleute, Gilde und Gasthaus behalten ihre eigenen Bedingungen.
+- **Besitzstand:** Gesamtatlas .292 mit beiden Ansichten, sieben Landesblättern, 98 Landschaften, 392 Teilgebieten, 107 Siedlungen, 132 Vierteln und 578 vorbereiteten Anlaufstellen. Sichtbare Adressen, Entdeckungen, Standort und Ziele hängen von der jeweiligen Kampagne ab. Ab .295 auf A0. Ortsindex 1 für den gesamten Atlas, feste Anlaufstellen, Vorlagen und belegte Gebietsgefahr. U40 ergänzt vor Reiseantritt Schätzungen auf öffentlichen Gebietsblättern. Kampagnenorte bleiben eigenständig. Auf A0 ab .306 erhalten 42 Städte je fünf Standardgeschäfte, 65 Dörfer eine abgestufte Versorgung und acht Haupt- und Startstädte je ein Adelsviertel. Öffentliche Adressen werden beim bestätigten Eintritt bekannt. Die Handelsrollen sind an erreichbare Geschäfte gebunden. .316 · Die öffentlichen Läden und der Atlas teilen ihre Öffnungszeiten. .317 · Auch ältere Händler ohne gespeichertes Gewerbe schließen nachts mit ihrem Laden. Privatleute, Gilde und Gasthaus behalten ihre eigenen Bedingungen.
 - **Beobachtung:** Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen. Die Forschung 3B vergleicht Vorbereitungstiefen in sieben Gebieten, eine Rückkehr nach Jahren, erworbene Fährten und eine freiwillige Textvorlage für bekannte Ziele. Kein Reiseauslöser und keine Übernahme ins Produkt. Die Studie 3C ergänzt den Kartentisch um 94 regional angepasste Grundrisse, feste Anlaufstellen für alle 107 Siedlungen und sieben Übersichten der Wildnis. Mehrere Dienste können eine Adresse teilen. Die genaue Ausgestaltung ist offen. Der eigenständige Kartentisch verbindet vier Ebenen und demonstriert die Standort- und Auftragsanzeige mit Beispielen. Der Kartentisch bleibt als historische Entwurfsprobe erhalten. Im Produkt ohne Beispielstände. Beobachten, wie viele lokale Adressen sich eindeutig zuordnen lassen und wie flüssig große Karten in der persönlichen ST-Installation laufen. Forschung Lebendige Welt (.293, keine neue Freigabe). Alle 392 Teilgebiete stimmen in ID, Name, Habitat und Typ überein. 578 vorbereitete Anlaufstellen sind keine automatisch aktiven Geschäfte. Ab .306 im persönlichen Spiel beobachten, wie gut die funktionalen Viertel wiederholte Suchanfragen vermeiden. Besondere Geschäfte und individuelle Adressen können sich im Spiel ergeben.
 - **Leitplanke:** Keine neuen Ziele oder Handelsangebote allein aus einer Kartenzeichnung ableiten.
 - **Spielerwunsch:** Abgegrenzte Reiche auf einer festen Kontinentkarte. In Städten etwa Marktviertel, Aufkäufer für Monsterbeute, Schmiede und Alchemist mit Tränken, um wiederholte Freitextsuche zu verringern. U37 · Später Tagesabläufe, Öffnungszeiten und Rast zusammen ausbauen.
@@ -521,7 +521,7 @@
 - **Beobachtung:** User21: trotz warmer gemeinsamer Erlebnisse kein Einstellungsevent; kein .277-Auftrag, Forschung C. Forschung C: Ursache User21 = Extraktionsdesign + Kampfhebel-Repräsentation + Auswahl, keine defekte Speicherung. Forschung Lebendige Welt (.293, keine neue Freigabe). Tod und alte Erlebnisse Ossens im .293-Korpus abrufbar. Alte offene Fäden und jüngstes Verlaufsfenster bei Rückfragen prüfen. Persönliche Chronik bleibt Anzeige.
 - **Bedingung:** C0/C1 auf abgenommenem Produktstand nach .277/User22; tatsächliche Erzählqualität noch zu prüfen.
 - **Leitplanke:** kein Beziehungs- oder Punktesystem (ENT-09); keine Beziehungspunkte, keine zweite Dossierbank Salienz verändert nur Informationsauswahl, nicht Weltanwesenheit oder Haltung. Kein automatisches Beziehungsscoring.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/knowledge.js salience`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/knowledge.js salience`
 - **Quellenhinweise aus Bericht D:** W2-Rest, E4 (NPC), „NPC-Favoriten“, Entwurf 27.10., NKA §5.9
 - **Aliase:** `INV:H-C03`, `REG:NPC-04`, `HIS:IK-C01`
 - **Historische Kennungen:** `S141.3b.zweistufig`, `S0511.E4`, `04.mem.favoriten`, `141.NPC.07`, `RNPCK.7`
@@ -536,7 +536,7 @@
 - **Offener Rest:** Später optionaler #npc pin ausschließlich für Kontextpriorität, sichtbar/aufhebbar; keine zusätzlichen Erinnerungen, Beziehung oder Begegnungsquote.
 - **Bedingung:** Nach natürlicher Bewährung C0–C2 bei konkretem verbleibendem Abrufproblem erneut entscheiden.
 - **Spielerwunsch:** User01 (Befehl zum Merken wichtiger NPCs)
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/commands.js (#npc nur Infopanel)`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/commands.js (#npc nur Infopanel)`
 - **Quellenhinweise aus Bericht D:** `#NPC Name`, D7, U01 Z24
 - **Aliase:** `REG:NPC-05`
 - **Historische Kennungen:** `S141.3b.npcbefehl`, `S0511.npcpin`, `SU01.npcbefehl`
@@ -639,7 +639,7 @@
 - **Bedingung:** C Stufe 0 nach .277-Abnahme und User22; gemeinsamer späterer Fachplan mit NPC-14. Keine feste Buildnummer oder Zahl zusätzlicher Usertests beschlossen.
 - **Leitplanke:** D2/D3/D13, Wissensgrenzen, tatsächliche Namensetiketten und sichtbarer Spielerbesitzstand wahren. Keine neuen Modellaufrufe, keine zweite Datenbank, keine pauschale Budgeterhöhung; +79/+94 Tokens im Prototyp sind Schätzung, tatsächliche Gesamtpromptkosten und verdrängte Felder messen. Mechanisch notwendige Abschnitte nicht verdrängen.
 - **Spielerwunsch:** User01, User18, User21 (Kontinuität, Begleiter)
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/context.js L196–262 npcCard, L810/L822 focusNpcIds, L1111–1124 interlocutorScores` · `src/engine.js L1001–1016 fightMemory (Wichtigkeit 7)` · `src/knowledge.js L48 FUNCTIONAL occupation` · `src/context.js npcCard/compactNpcCard/companionLines/interlocutorScores` · `src/v4/world.js roleReading` · `src/threads.js threadEvents (KEEPS, CHANGE)`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/context.js L196–262 npcCard, L810/L822 focusNpcIds, L1111–1124 interlocutorScores` · `src/engine.js L1001–1016 fightMemory (Wichtigkeit 7)` · `src/knowledge.js L48 FUNCTIONAL occupation` · `src/context.js npcCard/compactNpcCard/companionLines/interlocutorScores` · `src/v4/world.js roleReading` · `src/threads.js threadEvents (KEEPS, CHANGE)`
 - **Siehe:** [NPC-04](#npc-04), [NPC-11](#npc-11), [NPC-14](#npc-14), [PARTY-06](#party-06), [ENT-87](#ent-87), [ENT-89](#ent-89), [ENT-91](#ent-91), [ENT-93](#ent-93), [ENT-96](#ent-96), [NPC-03](#npc-03), [NPC-16](#npc-16), [ENT-309](#ent-309), [ENT-314](#ent-314), [ENT-318](#ent-318)
 - **Belege:** [Forschung C §2.3 (Experiment 01)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#23-was-den-narrator-erreicht-cd) · [Forschung C §15 Fachplan Stufe 0](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#151-stufe-0--kartenhygiene-und-gemeinsame-geschichte) · [Experiment 06 Thread-Texte](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/ausgaben/exp06_threadtext.json) · [GPT .266 R9–R16](../testrun_10b/user-20261128-163231-265/REVIEW_06_266_FINAL.md) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C1](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c1) · [Nutzerentscheidung und GPT-Präzisierung C3](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c3) · [Nutzerentscheidung und GPT-Präzisierung C5](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c5) · [Nutzerentscheidung und GPT-Präzisierung C7](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c7) · [Nutzerentscheidung und GPT-Präzisierung C10](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur) · [Forschung C Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review) · [Abnahme .280 (technische Restkorrekturen, 502b4c76)](../recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md)
 
@@ -652,7 +652,7 @@
 - **Beobachtung:** Prototyp Experiment 03 (User21): Kompaktkarten etwa gleich groß, Begleiterzeilen +79/+94 Tokens; Spielwirkung nicht gemessen. User21-Fortsetzung (GPT R2-07): Schreiber kennt beide Abgaben, hat aber nur die Erstsichtung als gemeinsame Erinnerung; ein minimaler .277-Fix wäre Teilmenge dieses Eintrags. Fable G3 bestätigt reine Projektion; W14 ungenutzte Felder und V6 teure Auswahl mit F5 prüfen. Bestehende Perspektivregeln erhalten. .281: V6/W14 behoben (F5a: erst bewerten, dann Text bauen; npcContinuity linear); Einladung (C-3) und Begleiterblock lesen die Geschichte.
 - **Bedingung:** C Stufe 0 nach .277-Abnahme und User22; vorhandenen R2-07-Fix berücksichtigen, nicht doppeln.
 - **Leitplanke:** Teilnahme/Kampfseite explizit prüfen, Gegner nicht zu Mitstreitern machen, Boss/Überleben/Verletzung mechanisch belegen statt Namensregex; Zahlungen nur nach tatsächlicher Wahrnehmung, keine geheimen oder fremden Informationen. Identität/Namenswissen/seen und Revision schützen. Keine Gefühlsbehauptung, neue Bank oder Modellzusammenfassung.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/knowledge.js sharedHistory/historyText/salience` · `src/engine.js fightRecord` · `src/party.js reduceParty spans` · `src/commands.js npc` · `src/ui/model/people.js history`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/knowledge.js sharedHistory/historyText/salience` · `src/engine.js fightRecord` · `src/party.js reduceParty spans` · `src/commands.js npc` · `src/ui/model/people.js history`
 - **Siehe:** [NPC-10](#npc-10), [NPC-13](#npc-13), [UI-I3](#ui-i3), [WELT-12](#welt-12), [ENT-90](#ent-90), [ENT-93](#ent-93), [ENT-96](#ent-96), [ENT-98](#ent-98), [NPC-02](#npc-02), [PARTY-01](#party-01), [ENT-316](#ent-316)
 - **Belege:** [Forschung C §7.4](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#74-gemeinsame-geschichte-als-deterministische-kartenzeile-prototyp-exp-03) · [Entscheidung C4](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c4) · [Experiment 03](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/skripte/exp03_gemeinsame_geschichte.mjs) · [User21-Fortsetzung, GPT R2-07](../testrun_10b/user-20261130-143042-276/fortsetzung_2/REVIEW_2.md) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C4](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c4) · [Nutzerentscheidung und GPT-Präzisierung C7](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c7) · [Nutzerentscheidung und GPT-Präzisierung C10](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10) · [Nutzerentscheidung und GPT-Präzisierung C12](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c12) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur) · [Forschung C Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md) · [Claude-Gegenreview User21-Fortsetzung (R2-05–08)](../testrun_10b/user-20261130-143042-276/fortsetzung_2/CODEX_GEGENREVIEW.md) · [Abnahme und Installation .277](../recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md) · [Abnahme .279 (GPT-278-03)](../recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#k6) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md)
 
@@ -666,7 +666,7 @@
 - **Bedingung:** Natürliche Bewährung und spätere Abnahme ausstehend; kein zusätzlicher Provideraufruf.
 - **Leitplanke:** Keine Beziehungszahlen/Balken, kein automatisches Vertrauen aus Geschenk, Kampf, Höflichkeit oder Spielerzuschreibung. Nur tatsächliche eigene wahrgenommene Reaktion mit Ursache und Dauerrelevanz; höchstens eine Notiz je Figur/Antwort, Revision mit Quelle. Qualitative Notiz nie im Spieler-HUD und nie Einfluss auf sideOf/opensViolence/Envelope. Normale Gewalt- und Einwilligungsschutzfälle erhalten. Keine Kampfwirkung gewöhnlicher Sympathie oder Kränkung.
 - **Spielerwunsch:** User01 (Beziehungen ausbauen)
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/delta.js L638–652 attitude` · `src/v4/scene_handles.js L193–198 sideOf` · `src/policy.js L12–19 opensViolence` · `content/deltas.json L409 attitude`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/delta.js L638–652 attitude` · `src/v4/scene_handles.js L193–198 sideOf` · `src/policy.js L12–19 opensViolence` · `content/deltas.json L409 attitude`
 - **Siehe:** [NPC-04](#npc-04), [NPC-12](#npc-12), [ENT-09](#ent-09), [NPC-13](#npc-13), [ENT-87](#ent-87), [ENT-88](#ent-88), [ENT-89](#ent-89), [ENT-95](#ent-95), [ENT-96](#ent-96), [NPC-14](#npc-14), [ENT-143](#ent-143), [ENT-136](#ent-136), [ENT-383](#ent-383)
 - **Belege:** [Forschung C §7.2](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#72-repräsentation-von-haltung--alternativen) · [Forschung C §4.3 User21](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#43-user21-warum-vier-begleiter-nach-einem-gemeinsamen-dungeon-ohne-haltung-blieben) · [Entscheidung C2](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c2) · [Experiment 02](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/ausgaben/exp02_zusammenfassung.json) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C1](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c1) · [Nutzerentscheidung und GPT-Präzisierung C2](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c2) · [Nutzerentscheidung und GPT-Präzisierung C3](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c3) · [Nutzerentscheidung und GPT-Präzisierung C9](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c9) · [Nutzerentscheidung und GPT-Präzisierung C10](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur) · [Forschung C Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [Nutzerentscheidungen S1–S15 (GR1)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323) · [Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)](../recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282) · [Abnahme .282 §3 (Stand der Nutzerentscheidungen)](../recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen)
 
@@ -770,7 +770,7 @@
 - **Bedingung:** Nach NPC-15; Zahlen und Ausrüstung mit Forschung E.
 - **Leitplanke:** Individuelle Zustimmung, Besitz, Vergütung, XP und Autonomie unverändert (Kanon, ENT-32, ENT-70); kein Haltungsgrenzwert erzeugt allein einen Austritt; keine Begleiter-Privatquests (ENT-77). Keine ungefragte Ausgabe von Alarics Geld, keine automatische Ausrüstungs-/Skilländerung oder Zustimmung/Ablehnung aus Haltungsnotiz; geheime Informationen Dritter nicht in Entscheidungsprompt.
 - **Spielerwunsch:** User21 („wenn es um Schüler oder Gefährten geht“)
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/party_actions.js L163–164 Einladungsentscheidung`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/party_actions.js L163–164 Einladungsentscheidung`
 - **Siehe:** [PARTY-05](#party-05), [PROG-10](#prog-10), [QUEST-12](#quest-12), [ENT-77](#ent-77), [NPC-15](#npc-15), [ENT-97](#ent-97), [ENT-98](#ent-98), [NPC-14](#npc-14), [NPC-16](#npc-16), [PARTY-01](#party-01), [ENT-108](#ent-108), [PARTY-07](#party-07), [ENT-146](#ent-146)
 - **Belege:** [Forschung C §9](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#9-begleiter-und-party-als-langfristige-soziale-struktur) · [Entscheidung C11](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c11) · [Entscheidung C12](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c12) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C11](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c11) · [Nutzerentscheidung und GPT-Präzisierung C12](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c12) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur) · [Forschung C Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-N2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-n2) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [Nutzerentscheidungen S1–S15 (GR1)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323)
 
@@ -784,7 +784,7 @@
 - **Beobachtung:** rulesetTwoSheet materialisiert Ausrüstung aus Vorlage/Override, Statentwicklung separat; E-NPC-Vorlagen können F-Startausrüstung tragen. E1: B7/I1/I5/S3 gemeinsames Profil getragenes Stück ↔ konkreter Besitz; Rang/Qualität/Herkunft unabhängig vom Träger, keine Aufwertung bei Aufstieg oder Neuvergabe bei Rückkehr. ENT-107/170 bleiben maßgeblich; Tabellenauswahl gesonderte Balancefrage. .281: GPT-Gegenreview 1 B.6 (E6-01: Rang und Qualität einer etablierten Waffe im NPC-Blatt) für den Korrekturpatch nach .281. S6–S8 (ENT-373–375) entschieden; nicht als bereits vollständig umgesetzt werten.
 - **Bedingung:** Kleiner späterer Konsistenzpunkt nach .277, gesonderter Auftrag.
 - **Leitplanke:** Kein PC-Scaling, kein automatisches Umrüsten bekannter NPCs, keine Erzeugung weiterer Gegenstände bei Wiederkehr/Partybeitritt/Reload. Vermögen, Herkunft und individuelle Zustimmung bleiben.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/npcgen.js:114–149 rulesetTwoSheet`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/npcgen.js:114–149 rulesetTwoSheet`
 - **Siehe:** [PROG-10](#prog-10), [PARTY-05](#party-05), [PARTY-06](#party-06), [PROG-03](#prog-03), [ENT-107](#ent-107), [ENT-364](#ent-364), [ENT-373](#ent-373), [ENT-374](#ent-374), [ENT-375](#ent-375)
 - **Belege:** [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Forschung E Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/08_REGISTER_PFLEGEVORSCHLAG.md) · [Forschung E Beleg 4](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/04_KLASSEN_SKILLS_TATEN_BEGLEITER.md) · [Begleiterdaten](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/daten/companion_results.json) · [Nutzerentscheidung und GPT-Präzisierung E-N1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-n1) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview) · [Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung](../recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [Nutzerentscheidungen S1–S15 (GR1)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323) · [Abnahme .282 §3 (Stand der Nutzerentscheidungen)](../recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen)
 
@@ -825,7 +825,7 @@
 - **Beobachtung:** S4-A (ENT-372) erhält die bestehenden Fluchtregeln und den Fluchtmalus.
 - **Bedingung:** Befund in User21; nur bei reproduzierter Lücke
 - **Leitplanke:** kein neues Chase-Minispiel
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/combat.js:1348–1351`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/combat.js:1348–1351`
 - **Quellenhinweise aus Bericht D:** Q4-Teil, Chase-Plan Z1–Z14
 - **Aliase:** `INV:H-K06`, `REG:KAMPF-02`, `HIS:IK-E08`
 - **Historische Kennungen:** `S33.q4.c0`, `S33.q4.c13`, `S33.q4.menschentest`, `FPKAMPFW.flucht`
@@ -843,7 +843,7 @@
 - **Bedingung:** historisches Gate „nach Main/Minor und F→E“ ist seit .208/.263 erfüllt
 - **Leitplanke:** nur mit Enginewirkung
 - **Einwand:** GPT (Gegenreview Monsteranalyse, 28.10.): zuerst nur ein Signaturtyp mit Enginewirkung und taktischer Gegenmöglichkeit; ein Körperteil als Beute erzwingt keinen Kampfeffekt
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/combat.js:413 (Resistenz nur über Passive)`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/combat.js:413 (Resistenz nur über Passive)`
 - **Quellenhinweise aus Bericht D:** K4, K17, MON B1/B3/B4, 141#14–28/71–87
 - **Aliase:** `INV:H-K05`, `REG:KAMPF-04`, `HIS:IK-G02`
 - **Historische Kennungen:** `33.K4`, `K20.K17`, `141.DUN.07`, `141.PRG.10`, `04.mem.bossphasen`, `RMON.B`
@@ -860,7 +860,7 @@
 - **Bedingung:** historisches Gate Main/Minor seit .208 erfüllt
 - **Leitplanke:** ein Wesen, Befehl = Nebenaktion, keine Gratisaktionen
 - **Einwand:** GPT-Einwand (Recherche 28.10., angenommen): nur Prototyp-Hypothese, keine Balance ohne Aktionsökonomie
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/combat.js:75 (nur Kommentar)`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/combat.js:75 (nur Kommentar)`
 - **Quellenhinweise aus Bericht D:** K6, AIR §4.7
 - **Aliase:** `INV:H-K10`, `REG:KAMPF-05`, `HIS:IK-E05`
 - **Historische Kennungen:** `33.K6`, `04.mem.summons`
@@ -877,7 +877,7 @@
 - **Beobachtung:** Forschung J: Kandidaten Kettenschlag, Durchschlag, Zweibandwelle im geschlossenen area-Schema; weiterhin „bei konkretem Bedarf“ Fable W11: gemeinsame Geometrie später nach fachlicher Klärung; aktuell Solo und Gruppe mechanisch unverändert. FV4 explizites räumliches Band vs Gegnerziel. .280 (502b4c76): FV4 für die Kampferöffnung umgesetzt (gewählter Gegner folgt, gewähltes Band bleibt). .281 (Etappe 4): GPT-280-05 behoben: Ziel- oder Bandwahl bleibt auch beim Einzelangriff ohne Nebenaktion gebunden (expected_band), kein stiller Zielersatz, Entwurfsetikett „Ziel“ bzw. „Band“. GPT-Gegenreview 1 B.9 (Band am nominellen Routinggegner) beobachten.
 - **Bedingung:** konkreter Spielbedarf
 - **Leitplanke:** Band-AoE nicht neu bauen
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/skills.js (area, extra_band)`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/skills.js (area, extra_band)`
 - **Quellenhinweise aus Bericht D:** K7, U01 Z4/Z14, U05B
 - **Aliase:** `INV:H-K09`, `REG:KAMPF-06`, `HIS:IK-E06`
 - **Historische Kennungen:** `33.K7`, `S3010.7d.mehrband`, `S3010.7d.sektoren`, `04.mem.aoe`
@@ -910,7 +910,7 @@
 - **Leitplanke:** keine Diebstahl-/Geräuschsimulation
 - **Spielerwunsch:** User07
 - **Abweichende Einstufung der Quellberichte:** REG „offen“ (nur S2 betrachtet), INV „offen“ mit S1 als Kontext. Zusammengeführt als eine Idee mit Besitzstand S1 und Rest S2: teilweise.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/planner.js:86`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/planner.js:86`
 - **Quellenhinweise aus Bericht D:** S2, U07P2
 - **Aliase:** `INV:H-K12`, `REG:KAMPF-08`, `HIS:IK-G04`
 - **Historische Kennungen:** `S0511.stealthS2`, `04.mem.s2`, `FPSTEALTH.weitere`
@@ -986,7 +986,7 @@
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Fachplan (Kampfwerte .71/.72) (historischer Balancekandidat) · **Forschung:** E
 - **Beobachtung:** S4-A (ENT-372): historische Alternative jetzt ausdrücklich nicht im Korrekturpatch umsetzen.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/combat.js:1350`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/combat.js:1350`
 - **Quellenhinweise aus Bericht D:** PATCH_KAMPFWERTE Schritt 3/4
 - **Aliase:** `REG:KAMPF-13`
 - **Siehe:** [ENT-372](#ent-372)
@@ -1162,7 +1162,7 @@
 - **Offener Rest:** A1-β (Körperteilvokabular), A2-4 (Ausrüstung in DUNGEON AHEAD), Kreatur-Fernkampf D2, Standard-Loadouts, Entwaffnen; A2-4 (zurückgestellt), Fernkampfreichweite bewaffneter Kreaturen, Standard-Loadouts als Option
 - **Beobachtung:** B6: echte Munition aus beiden Inventarformen pro Besitzer abfragen und konsumieren; keine pauschale neue Kreaturen-Fernkampfmechanik. .281 (Etappen 5/6): B6 behoben (Munition je Besitzer aus einer Abfrage, genau einmal verbraucht); Kreaturwaffen tragen den Rang des Stücks (sonst F), Bestätigung als Entscheidungsbedarf. GPT-282-02/ENT-382: vorhandene taktische Merkmale auch für intelligente Kreaturen nutzen, ohne Sapienz-/Artarchitektur umzubauen.
 - **Leitplanke:** kein globaler Art→Anker-Lock
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/loot.js:101` · `src/engine.js:557`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/loot.js:101` · `src/engine.js:557`
 - **Quellenhinweise aus Bericht D:** K2, A1/A2
 - **Aliase:** `INV:H-K02`, `REG:MON-01`, `HIS:IK-G05`
 - **Historische Kennungen:** `33.K2`, `S2111.a24`, `S3010.7b.loadouts`, `RMON.A`, `FPMON.D2`, `FPMON.beta`
@@ -1218,7 +1218,7 @@
 - **Offener Rest:** A3 Artkonsistenz, A4 Elite-Text ohne Mechanik, M-E Artkarte; acht Entscheidungen plus zehn Fragen unbeantwortet
 - **Beobachtung:** Forschung G: Bestiarium (UI-I4) als Spielerwissen statt Artendatenbank; Populationsbesonderheiten als Einträge. Forschung I (Beleg 11): MA-01, MA-02, MA-09–MA-12 und MA-14 sind durch A1 (.184) und A2 (.186) de facto beantwortet, MA-07 und MA-16 teilweise; offen bleiben MA-03–MA-06, MA-08, MA-13, MA-15, MA-17, MA-18.
 - **Einwand:** GPT (Gegenreview Monsteranalyse, 28.10.): keine starre Artkonsistenz und kein globaler Art→Anker-Lock
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `content/monsters.json:546 (elite_boss_text)` · `src/content.js:245`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `content/monsters.json:546 (elite_boss_text)` · `src/content.js:245`
 - **Quellenhinweise aus Bericht D:** MON A3/A4/M-E, A1-γ
 - **Aliase:** `INV:H-K14`, `REG:MON-05`
 - **Historische Kennungen:** `RMON.ME`, `S3010.7b.nutzerentsch`, `RMON.7`
@@ -1231,7 +1231,7 @@
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (Bossloot U1–U11) (eigener E+-Fachplan) · **Forschung:** E/G
 - **Beobachtung:** Forschung G: Hort als seltenes Dungeon-Zyklusmerkmal (G04: ≈ 22 cp Mehrwert je Zyklus bei 30 % Merkmalschance) und benannte Unikate über PROG-15. ENT-495 sieht Bossbelohnungen für Ausrüstungseffekte vor. Die übrigen Erweiterungen bleiben zurückgestellt.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/commands.js:1285–1286`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/commands.js:1285–1286`
 - **Quellenhinweise aus Bericht D:** Bossloot-Varianten C/E, Plan Z. 377–382
 - **Aliase:** `REG:MON-06`, `HIS:IK-E12`
 - **Historische Kennungen:** `FPBOSS.hort`, `FPBOSS.U8`, `FPBOSS.unikate`
@@ -1249,7 +1249,7 @@
 - **Bedingung:** Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Weltanker v1 oder gemeinsam damit.
 - **Leitplanke:** Kein Nemesis, kein Wachstum über bloße Zeit (ENT-22, ENT-65), keine PC-Skalierung (ENT-05); Elite nur als feste Festlegung, nie aus Prosa (Designation Lock); Kampf nach normalen Regeln; Bossloot-Elitestufe unverändert.
 - **Spielerwunsch:** User04 („einzelne high Level f Gegner“, „es ist zu einfach“)
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/population.js:13–58` · `content/monsters.json elite, elite_boss_text`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/population.js:13–58` · `content/monsters.json elite, elite_boss_text`
 - **Siehe:** [WELT-08](#welt-08), [WELT-24](#welt-24), [KAMPF-04](#kampf-04), [QUEST-03](#quest-03), [MON-02](#mon-02), [ENT-05](#ent-05), [ENT-22](#ent-22), [ENT-65](#ent-65), [ENT-79](#ent-79), [ENT-150](#ent-150), [ENT-231](#ent-231), [ENT-460](#ent-460), [ENT-523](#ent-523), [ENT-535](#ent-535)
 - **Belege:** [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Forschung G Beleg 01 (Ist-Zustand)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/01_IST_ZUSTAND_CODEBELEGE.md) · [Nutzerentscheidung und GPT-Gegenreview](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g3) · [Forschung I, Beleg 05](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/05_MONSTEROEKOLOGIE_UND_SAPIENZ.md) · [Forschung J, Registervorschlag und Belegzuordnung](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j) · [User30-Korrekturpatch .289, Umsetzung und interne Abnahme (Experiment .289, nicht übernommen)](../recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md) · [Lebendige Welt · Forschung auf .293](../recherche/AVERETH_LEBENDIGE_WELT/README.md) · [Integrationsprüfung GD5](../recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md) · [K3 · Haltungen, Schwarm und Raub zur Entscheidung](../recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md) · [A0 · Integration GD5 und K1–K5 mit GPT-327-01 und Spielabnahme](../testrun_10b/openrouter-20261220-a0-328/README.md)
 
@@ -1263,7 +1263,7 @@
 - **Beobachtung:** Fachplan I §9: mechanische Sapienz bei Bedarf, getrennt von Kampfverhalten und Körperplan; Starterdungeons mechanisch unverändert. Enger Board-Schutz als Vorstufe, keine Speziesimmunität.
 - **Bedingung:** Lore zuerst bei wiederkehrenden Arten; mechanische M-S1/M-S2 bei natürlichem Bedarf und gesondertem Auftrag.
 - **Leitplanke:** Kein Bestiarium als Inhaltsdatenbank, keine Ökosimulation, keine Moral-/Temperamentzahl (ENT-22); Bestiarium bleibt Spielerwissen (UI-I4).
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/envelope.js actorTraits (sapient = kind !== 'creature')` · `lorebook/Avereth_World_Lore_v0.15.json (experiment/211 d847e975)`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/envelope.js actorTraits (sapient = kind !== 'creature')` · `lorebook/Avereth_World_Lore_v0.15.json (experiment/211 d847e975)`
 - **Siehe:** [WELT-08](#welt-08), [MON-05](#mon-05), [MON-07](#mon-07), [UI-I4](#ui-i4), [ENT-22](#ent-22), [ENT-209](#ent-209), [ENT-210](#ent-210), [ENT-211](#ent-211), [ENT-212](#ent-212), [ENT-222](#ent-222), [ENT-253](#ent-253), [ENT-285](#ent-285), [ENT-293](#ent-293), [ENT-300](#ent-300), [ENT-301](#ent-301)
 - **Belege:** [Forschung I, Beleg 05 Monsterökologie](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/05_MONSTEROEKOLOGIE_UND_SAPIENZ.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j) · [Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview](../recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i) · [Abschlussbericht Lorebook v0.15 §3, §6](../recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#3-neue-inhalte) · [Abschlussbericht Lorebook v0.15 §10–§11 (GPT-Gegenreview, Nutzerbewertung)](../recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#11-abschluss-nach-dem-gpt-gegenreview-06122026)
 
@@ -1319,7 +1319,7 @@
 - **Beobachtung:** E hat explizite Waffentabelle, D braucht eigene vollständige Kalibrierung (PROG-13); bestehende F-/E-Werte unverändert. E1 B7/I1/I5/S3: konsistente Ausrüstungsprofile und alte Namensaliaspfade; keine pauschale NPC-Wertanhebung. D-Tabelle vor D-Freigabe bleibt eigener Auftrag. .281 (Etappe 6): S3, B7 und I5 behoben, I3 teilweise (Rest: equipment null mit Waffenwort), I1 nur protokolliert; ein Profilpfad (items.js) für alle sechs Stellen, Profil-Schnappschuss am getragenen Stück. GPT-Gegenreview 1 B.6 für den Korrekturpatch nach .281. S6-B (ENT-373) präzisiert Tabellenwahl; einheitliche Waffenwerte bei identischem Profil prüfen, keine pauschale Neubalance.
 - **Spielerwunsch:** U37 · Den Schutz gegen die tatsächlichen Nachteile abwägen.
 - **Abweichende Einstufung der Quellberichte:** REG „offen (F-exceptional 22 > E-exceptional 20)“, INV „teilweise“. Am Code entschieden: umgesetzt; der Rangbruch besteht seit .263 nicht mehr. Weiter reichende Variante „Umfassend“ gehört zu PROG-02.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `content/gear.json:672–680` · `src/v4/items.js:286`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `content/gear.json:672–680` · `src/v4/items.js:286`
 - **Quellenhinweise aus Bericht D:** Analyse .195, Bossloot-Gegenreview Z. 71
 - **Aliase:** `REG:PROG-03`
 - **Historische Kennungen:** `S2111.ruestkalib`, `R195.schild`
@@ -1349,7 +1349,7 @@
 - **Offener Rest:** typisierte kreative Welteffektarten (Licht, Barriere, Objekte bewegen, Wege öffnen); Aspekte ohne Enginewirkung; Effekt-Tags (Licht, Barriere, Aufdecken) auf vorhandene Delta-Typen über Hindernisse hinaus
 - **Beobachtung:** Forschung G: Kuriositäten als features mit Engineprüfung (G-09). Forschung J: Affordanzmatrix (ability_world + Affordanzen + Aspekt-Tags), 24 Absichten eindeutig klassifiziert (J06); kein zweites Skillsystem
 - **Leitplanke:** kein freier Modellcode
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/combat.js:783` · `src/engine.js:232` · `src/skills.js:86–89`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/combat.js:783` · `src/engine.js:232` · `src/skills.js:86–89`
 - **Quellenhinweise aus Bericht D:** K5, K16, AIR §4.6
 - **Aliase:** `INV:H-K11`, `REG:PROG-05`, `HIS:IK-E07`
 - **Historische Kennungen:** `33.K5`, `K20.K16`, `141.PRG.05`, `04.mem.worldskills`
@@ -1364,7 +1364,7 @@
 - **Besitzstand:** Organischer Kombinationsdurchbruch in src/v4/skill_growth.js: zwei bekannte Skills nacheinander in drei passenden anspruchsvollen Kämpfen können geprüftes Entwicklungsangebot begründen; Annahme und Beleg-/Wirkungsgrenzen bleiben. A0 ab .328. Erweiterung der bestehenden organischen Kombination um ein erlerntes Waffen- und Zauberpaar mit bezahlter Folge, Wahl und Nachfolgeprüfung.
 - **Offener Rest:** Wahlhäufigkeit, Preis und Verständlichkeit in längeren Spielen beobachten. Weitere Synergien und Elitefähigkeiten offen.
 - **Beobachtung:** GPT-Codeprüfung bestätigt Teilbesitzstand .276; natürliche Bewährung einer Kombination bisher nicht nachgewiesen. Forschung J: Teamkombination über Kombinationsmarke (B-11) als spätere Erweiterung des Kombinationsdurchbruchs
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/skill_growth.js:92 combination, 165–173 Kombinationsbelege`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/skill_growth.js:92 combination, 165–173 Kombinationsbelege`
 - **Quellenhinweise aus Bericht D:** 141#71–87
 - **Aliase:** `INV:H-E02`, `REG:PROG-07`
 - **Historische Kennungen:** `141.PRG.08`
@@ -1383,7 +1383,7 @@
 - **Leitplanke:** Keine ungeplante Rare-/Legendary-Freigabe durch neue feats; vorhandene Klassenregeln unverändert. Abenteuer-XP und Tatenbuch deduplizieren, Kampf-XP unverändert.
 - **Spielerwunsch:** User04
 - **Abweichende Einstufung der Quellberichte:** REG „offen“, INV „teilweise“. #feats existiert seit 9D → teilweise.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/feats.js`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/feats.js`
 - **Quellenhinweise aus Bericht D:** U04 Z13, 07 (292a4372), Bossloot-Plan
 - **Aliase:** `INV:H-E07`, `REG:PROG-08`
 - **Historische Kennungen:** `S2111.tatenbuch`
@@ -1424,7 +1424,7 @@
 - **Beobachtung:** Rollenfenster reichen bis ca. 60 % des Rangbands. Empfohlene obere Etage mit genau einem optionalen Gefolgsmann nicht direkt getestet. Forschung I: ausgearbeitete Vorschläge neuer oberer F-Dungeons nach E2-Checkliste (Hauptbericht §8.4), Spannen nur als V2-Ausgangswerte. Fachplan I §8/P1b: Zyklusalternation ist ein E2-Kalibrierfaktor. Gemischte Lesart für neue Dungeons beschlossen; Startermechanik unverändert. E2/obere F-/E-Dungeons erst nach Lebenszyklus-Schutz B1–B3/B5/R8. Gefolge und gemischte Gegner individuell, wirkliche Auflösungsbedingungen statt neuer Balanceänderung.
 - **Bedingung:** Nach .277/K4-Abnahme und gezielter F-/E-/Rogue-Beobachtung; konkretes Etagenprofil separat kalibrieren; mit D/G und F-Kosten abstimmen.
 - **Leitplanke:** Keine PC-/Gruppenskalierung, globale role_spans-Anhebung, pauschaler Bossbuff, PULSE-Eingriff oder neuer Levelzugangsriegel. Entwicklung, XP, Beute, Verbrauchsmittel und Aufwand mitprüfen; keine kompensatorische XP-Kürzung.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `content/rules.json living.role_spans` · `src/v4/living.js:72 spansFor`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `content/rules.json living.role_spans` · `src/v4/living.js:72 spansFor`
 - **Siehe:** [QUEST-04](#quest-04), [PROG-01](#prog-01), [KAMPF-11](#kampf-11), [ENT-99](#ent-99), [ENT-100](#ent-100), [ENT-101](#ent-101), [ENT-213](#ent-213), [ENT-214](#ent-214), [ENT-215](#ent-215), [ENT-225](#ent-225), [ENT-284](#ent-284), [ENT-285](#ent-285), [ENT-295](#ent-295), [ENT-300](#ent-300)
 - **Belege:** [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Forschung E Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/08_REGISTER_PFLEGEVORSCHLAG.md) · [Forschung E Beleg 2](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md) · [Experiment V, Wachstum](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/daten/grow_results.json) · [Nutzerentscheidung und GPT-Präzisierung E-D1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d1) · [Nutzerentscheidung und GPT-Präzisierung E-D2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d2) · [Nutzerentscheidung und GPT-Präzisierung E-D3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d3) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview) · [Forschung I, Hauptbericht](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i) · [Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview](../recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i) · [Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung](../recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review)
 
@@ -1437,7 +1437,7 @@
 - **Beobachtung:** F L12–14: 350–600 cp; E L15–17: 100–200 cp. Modellierte Einkommen, kein natürlicher E-Wirtschaftsbeleg.
 - **Bedingung:** Natürliche E-Erfahrung: Auftragssortiment, F-Aufträge nach Beförderung, Risiko/Aufwand, Netto-Kaufkraft, Verkäufe/Parteianteile und Lernzugang.
 - **Leitplanke:** Keine automatische Lohnerhöhung durch Rang. Keine aktuellen Wertänderungen.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `content/rules.json guild.outdoor_boards`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `content/rules.json guild.outdoor_boards`
 - **Siehe:** [PROG-01](#prog-01), [HANDEL-09](#handel-09), [ENT-110](#ent-110)
 - **Belege:** [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Forschung E Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/08_REGISTER_PFLEGEVORSCHLAG.md) · [Forschung E Beleg 5](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md) · [Forschung E Beleg 6](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/06_NATUERLICHE_BELEGE.md) · [Nutzerentscheidung und GPT-Präzisierung E-W2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w2) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview)
 
@@ -1450,7 +1450,7 @@
 - **Beobachtung:** Generische D-Fortschreibung ergibt laut Beleg bei exceptional ATK 29 statt E 31 und niedrigeren Richtpreis; itemProfile besitzt eigene E-Tabelle. Fables D/E-Fallbackabweichung bereits abgedeckt: vor D explizite vollständige Tabellen, keine F/E-Balanceänderung.
 - **Bedingung:** Vor gesondert freizugebender D-Entwicklung; natürliche E-Erfahrung.
 - **Leitplanke:** Keine aktuellen F/E- oder Bestandswertänderungen; keine globale Formel jetzt. Kein D-Profil unter gleichwertigem E-Profil durch generischen Rückfall; D+ nicht freigegeben.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/items.js:241–322 itemProfile/valueOf/gearRetailPrice`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/items.js:241–322 itemProfile/valueOf/gearRetailPrice`
 - **Siehe:** [PROG-02](#prog-02), [PROG-03](#prog-03), [HANDEL-09](#handel-09), [PROG-14](#prog-14), [ENT-103](#ent-103), [ENT-112](#ent-112)
 - **Belege:** [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Forschung E Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/08_REGISTER_PFLEGEVORSCHLAG.md) · [Forschung E Beleg 1](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/01_IST_ZUSTAND_F_E_CODEBELEGE.md) · [Forschung E Beleg 3](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/03_RANGPROGRESSION_F_BIS_S.md) · [Preistabelle](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/daten/econ_table.json) · [Nutzerentscheidung und GPT-Präzisierung E-R2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-r2) · [Nutzerentscheidung und GPT-Präzisierung E-W4](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w4) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview) · [Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung](../recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression)
 
@@ -1474,7 +1474,7 @@
 - **Besitzstand:** A0 .309 (5aa71dff9). F/E mit 14 Varianten im gemeinsamen Passivsystem, zwei festen Unikaten, begrenztem Ebenenfund, Bossbeute, Fachhandel, Vergleich und Inspektion. Schutz bei gewöhnlicher Abgabe, Ressourcenbegrenzung und feste Profile ab Entstehung.
 - **Beobachtung:** Weitere Balanceprüfung der Fundwerte, der Rundung und des Rangwechsels in der nächsten Runde. Historische Proben vor .309 · G06: effectErrors validiert 4/4 sinnvolle und lehnt 4/4 falsche Merkmale ab; passiveTotals hält die Gesamtgrenze bei zusätzlichem Unikat. G06 simuliert Effektquelle über Passivenstruktur, keine vollständige Ausrüstungsintegration; sein Caps-Beispiel enthält zwei Effekte an einem simulierten Stück. Forschung J: wachsendes Erbstück widerspricht G5-B („fest bei Entstehung“); Alternative Umarbeitung = neue Entstehung G §5 vor Unikaten S3/B7 gemeinsame Ausrüstungstransformation mit vollständigem Profil, keine Neugenerierung/Verluste bei Loot/Tausch. B14 keine Verschmelzung verschiedener besonderer Merkmale. .281 (Etappe 6): Der Profilpfad hält spätere Merkmalsfelder über Besitzwechsel; G-K1 nicht gebaut.
 - **Leitplanke:** Keine parallele Bonusengine (Kanon §8), keine freien Modellwirkungen, kein Neu-Würfeln, kein Lootbox-Mechanismus (ENT-22); Merkmal bei Entstehung fest.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/gear.js, src/gear_view.js, src/passives.js, src/combat.js` · `content/gear.json equipment_effects, src/v4/loot.js, tests/v4/gear.test.js`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/gear.js, src/gear_view.js, src/passives.js, src/combat.js` · `content/gear.json equipment_effects, src/v4/loot.js, tests/v4/gear.test.js`
 - **Siehe:** [MON-06](#mon-06), [HANDEL-08](#handel-08), [HANDEL-09](#handel-09), [PROG-03](#prog-03), [PROG-04](#prog-04), [ENT-22](#ent-22), [ENT-152](#ent-152), [ENT-153](#ent-153), [ENT-240](#ent-240), [ENT-364](#ent-364), [ENT-366](#ent-366), [ENT-495](#ent-495), [ENT-496](#ent-496), [ENT-497](#ent-497), [ENT-498](#ent-498), [ENT-516](#ent-516), [ENT-526](#ent-526)
 - **Belege:** [Ausrüstung I + II · Umsetzung und Abnahme .309](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/11_UMSETZUNG_309.md) · [Fachplan I + II · Planstand .308 vor Festlegung der Fundchance](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/09_FACHPLAN.md) · [Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md) · [Ausrüstungsforschung .302 · Varianten einschließlich der oberen beiden Qualitäten, Sichtung und offene Entscheidungen](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/README.md) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Forschung G Prototyp G06 (Unikate unter Caps)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g06_unikat_caps.json) · [Forschung G Prototyp G05 (Materialfluss)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g05_materialfluss.json) · [Nutzerentscheidung und GPT-Gegenreview](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g5) · [Forschung J, Registervorschlag und Belegzuordnung](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j) · [Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung](../recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [Integrationsprüfung GD5](../recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md) · [K5 · Entwicklungswahl, Anschlüsse und Rüstungsprüfung](../recherche/AVERETH_KAMPFLABOR/K5_ENTWICKLUNG.md)
 
@@ -1487,7 +1487,7 @@
 - **Beobachtung:** G §6/Lehrer: WP3-B legitimer Quellenwechsel, echte Technik/Rang/Lehrzusage und Arbeit, Aufgabe ohne automatischen Skill; Lernpaket vor Ausbau. .281 (Etappe 7): Lernpaket (WP3-B) als Voraussetzung umgesetzt; Meister nicht gebaut.
 - **Bedingung:** Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Tatenbuch (Fachplan D §12) und WELT-24.
 - **Leitplanke:** NPC-Autonomie (darf ablehnen), keine Skriptquest, keine Lehrerpunkte/Ruf (ENT-09/ENT-20), Lernregeln (LP, Zeit, Affinität, E-Technik nur mit E-Lehrer) unverändert.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/growth.js:119 teacherTags, :135 trainingOfferWhy, :180 teacherNow`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/growth.js:119 teacherTags, :135 trainingOfferWhy, :180 teacherNow`
 - **Siehe:** [PROG-04](#prog-04), [PROG-08](#prog-08), [WELT-24](#welt-24), [NPC-16](#npc-16), [PARTY-06](#party-06), [ENT-09](#ent-09), [ENT-20](#ent-20), [ENT-154](#ent-154), [ENT-356](#ent-356)
 - **Belege:** [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Forschung G Beleg 03 (externe Konzepte K29–K31)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/03_EXTERNE_RECHERCHE.md) · [Nutzerentscheidung und GPT-Gegenreview](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g7) · [Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung](../recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md)
 
@@ -1552,7 +1552,7 @@
 - **Beobachtung:** Frühere Stände. V1: ENT-80 und ENT-128 bleiben bindend. Altpfade erst nach D2a-Bewährung gesondert stilllegen; gemeinsam genutzte Mechanismen erhalten. S1/S7/S9: eindeutige Altpfade nur mit passendem Paket; ENT-80/128 alte Liefer-/Eskortepfade bis gesonderter Entscheidung nach D2a erhalten.
 - **Bedingung:** Weitergehende Frachtaufträge gesondert beauftragen.
 - **Leitplanke:** Ruhende Altmechanik nicht ungefragt entfernen. Keine Namen-/Rollenregex für neue Verträge, keine automatische Mitreise, Übergabe oder Buchung hinter Halt; Partyanteil nur tatsächliche Mitwirkung, keine pauschale Rollensperre.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/runtime.js:778` · `src/v4/guild.js:720`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/runtime.js:778` · `src/v4/guild.js:720`
 - **Quellenhinweise aus Bericht D:** Q7
 - **Aliase:** `INV:H-D04`, `REG:QUEST-02`, `HIS:IK-D01`
 - **Historische Kennungen:** `33.Q7`, `141.QST.08`, `R261B.offen`
@@ -1617,7 +1617,7 @@
 - **Beobachtung:** Frühere Stände. R1: tatsächliches Spielerwissen erst mit bestätigtem Lesen oder legitimer Quelle; vorherige Weltbestandsanlage ist nicht dasselbe wie Kenntnis. Keine allgemeine Vorverlagerung der Boarderzeugung beschlossen. User23: tatsächlicher Auslöser weiterhin Boardlesen; erster Read benötigt zwei Generatorantworten (112,8 s). Vorverlegung verlagert zunächst Wartezeit und spart nicht automatisch Aufrufe. In M6 keine falsche Behauptung eines leeren Boards nachgewiesen. User26 (.286): Erzähler beschrieb das noch nicht erzeugte Brett als leer; erste Lesung zwei Generatoraufrufe (167,5 s). .287: ein Aufruf im Ankunftszug, Wartezeit dorthin verlagert; natürliche Bewährung offen.
 - **Leitplanke:** Boardlesen erzeugt keine Monster/Ortswechsel
 - **Spielerwunsch:** User18; User23: Board schon beim Gildenbetreten erzeugen, damit Erzählung und andere Abenteurer keine unpassenden Aufträge vorwegnehmen.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/runtime.js arrivalBoard/postArrival/boardFor (.287, GPT-287-01)` · `src/v4/domain.js sameDay, board.failed → guild.tried (GPT-287-01)` · `src/v4/commands.js board.read: Ankunftstag unbestätigt (GPT-287-01)` · `src/v4/guild.js postBoard (.287)` · `src/context.js boardState (.287)` · `src/v4/runtime.js:751–757 (Board nur beim Lesen, bis .286)`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/runtime.js arrivalBoard/postArrival/boardFor (.287, GPT-287-01)` · `src/v4/domain.js sameDay, board.failed → guild.tried (GPT-287-01)` · `src/v4/commands.js board.read: Ankunftstag unbestätigt (GPT-287-01)` · `src/v4/guild.js postBoard (.287)` · `src/context.js boardState (.287)` · `src/v4/runtime.js:751–757 (Board nur beim Lesen, bis .286)`
 - **Quellenhinweise aus Bericht D:** 04 „Gildenboard“, U18 Z11
 - **Aliase:** `INV:H-D07`, `REG:QUEST-06`
 - **Historische Kennungen:** `04.gildenboard`, `R266.board`
@@ -1630,7 +1630,7 @@
 
 - **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Patch 8.3) · **Forschung:** –
 - **Beobachtung:** Resetablauf nicht als Kill/Flucht/Credit zählen; Jagdmengen über Zyklen R9 beobachten, keine pauschale Mengenänderung.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/guild.js:128`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/guild.js:128`
 - **Quellenhinweise aus Bericht D:** K03
 - **Aliase:** `REG:QUEST-07`
 - **Historische Kennungen:** `K20.K03`
@@ -1725,7 +1725,7 @@
 - **Beobachtung:** Natürliche F1-Räumungsaufträge 50–180 cp und stark variierende XP; keine kontrollierte Vergleichbarkeit. Fable R3: E1/W3-a feste Etagenreferenz und plausible flexible Vergütung; Jagden getrennt kalibrieren, keine starre allgemeine Lohnkappe beschlossen. .281: Entscheidungsbedarf: Eine Ebene ohne Bossslot erhält trotzdem die Bossgrenze (F: 5 statt Wächtergrenze 4). Jagden in Dungeons (Spannenregel, Lohnkappe) nicht beauftragt.
 - **Bedingung:** Typ mit dem E2-Etagenprofil (zurückgestellt, Auftrag .281 §2).
 - **Leitplanke:** Keine Hidden-Slot-/Boss-Spoiler, keine Änderung früher gebuchter Verträge oder XP-Formel; gleiche Etage nicht willkürlich verschieden bewerten.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/guild.js:567–589 questXp` · `src/v4/living.js spansFor`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/guild.js:567–589 questXp` · `src/v4/living.js spansFor`
 - **Siehe:** [QUEST-08](#quest-08), [QUEST-04](#quest-04), [PROG-01](#prog-01), [ENT-111](#ent-111)
 - **Belege:** [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Forschung E Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/08_REGISTER_PFLEGEVORSCHLAG.md) · [Forschung E Beleg 5](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md) · [Forschung E Beleg 6](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/06_NATUERLICHE_BELEGE.md) · [Nutzerentscheidung und GPT-Präzisierung E-W3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w3) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview) · [Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung](../recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md)
 
@@ -1859,7 +1859,7 @@
 - **Besitzstand:** Mengenwähler im Handels-HUD .207; .281 (Etappe 5, ENT-354/360): Zeilenstatus je Position (settled, sold), Teilkauf und Neubepreisung lassen übrige Positionen und den Rest bestehen, genannte Menge vor Muster, bestätigter Vorrat an der Buchungsgrenze; Gegenreview 2 Nr. 19: Katalog zeigt nach Teilkauf den Rest. Der direkte Tresen unterstützt mehrere passende Positionen derselben Richtung beim selben Händler. Der Korb zeigt auch ausgefilterte Waren, Teilmengen und Zeilensummen. Ungültige Eingaben sperren die gemeinsame Bestätigung. .321 · Großstädte führen Alltagsware in Stadtmengen (Rationen 25, Standardpfeile 60; Stadt 10/30, Dorf 3/10), in einem Kauf wählbar, Preis unverändert.
 - **Offener Rest:** Übernahme der gewählten Teilmenge in die freie Verhandlung bleibt offen.
 - **Beobachtung:** Wirtschaftsreview B3–B5/B16/U3/U4/U6: WP1-B und gemeinsame Handelsgrenze beschlossen. Unabhängige Positionen/echte Pakete trennen, Restbestand und Repricing, explizite Mengen/Preisgrenzen und bestätigten Vorrat schützen. B14 zunächst Gruppenanzeige, Identitäten/Ansprüche erhalten; I2 persönliche Gegenpartei. Kein automatischer Ablauf nach beliebiger Frist. Kurzfristiges Stabilisierungspaket nach .280-Abgleich, keine bestätigte Behebung. .281: GPT-Gegenreview 1 E5-03/07/08 (Positionswahl über spätere Verkäufe, Rest bei unverändertem Preis mit neuer Zeile) für den Korrekturpatch nach .281. S13-B (ENT-376) klärt Angebotsdauer: spätere Begegnung erlaubt neues Angebot, innerhalb der Begegnung verbindlich; Teilmengen und tatsächlich gebundener Preis erhalten. GPT-282-03/ENT-383: Neubepreisung nur bei echter späterer Begegnung bzw. wirksam ausgehandelt, nicht durch neue Ankerspanne. Abgleich A0 .294 am 15.12.2026 · Der direkte Tresen unterstützt mehrere passende Positionen derselben Richtung beim selben Händler. Der Korb zeigt auch ausgefilterte Waren, Teilmengen und Zeilensummen. Ungültige Eingaben sperren die gemeinsame Bestätigung.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/ui_trade.js:49`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/ui_trade.js:49`
 - **Quellenhinweise aus Bericht D:** Handels-HUD-Plan, U08H §6.2, GPT-04
 - **Aliase:** `REG:HANDEL-05`
 - **Historische Kennungen:** `FP207.mengen`, `FP207.verhandeln`
@@ -1886,7 +1886,7 @@
 - **Beobachtung:** Wirtschaftsreview B2–B5/B16/U1–U4/U6: typisierte + konkrete Evidenz, ausdrückliche Preisgrenze nicht verlieren, Anrede/Rabattkommentar nur eng korrigieren. Erfundene oder doppelte Zahlungen, unbestätigte Preisänderungen weiterhin ablehnen. Keine neue Wortliste oder pauschale Felderfreigabe. .281 (Etappe 5): U4 behoben (dreiwertige Preisgrenzenevidenz; eine unbelegte Grenze ist keine Vorabzustimmung und nie any_price; Untergrenze beim Verkauf); exakter Münzleser (ENT-359).
 - **Bedingung:** nur bei Handelsreibung in User21
 - **Abweichende Einstufung der Quellberichte:** INV „ungeklärt“, HIS „zurückgestellt, nicht umgesetzt“. Quelle REVIEW_STABILIZATION_185 („bewusst zurückgestellten Z4/Z5“) und unveränderter Code (trade.js:123–124): Entscheidung zurückgestellt; da P1f als Reparaturanweisung in .187 umgesetzt ist, Umsetzung „teilweise“.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/trade.js:123–124`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/trade.js:123–124`
 - **Aliase:** `INV:H-E10`, `HIS:IK-E11`
 - **Historische Kennungen:** `S2111.p1`, `ROPUS.P1`, `R251.P9`
 - **Siehe:** [ENT-354](#ent-354), [ENT-359](#ent-359), [ENT-360](#ent-360), [ENT-361](#ent-361), [ENT-365](#ent-365), [ENT-505](#ent-505), [ENT-507](#ent-507), [ENT-522](#ent-522)
@@ -2169,7 +2169,7 @@
 - **Besitzstand:** Spielerziele per intent.set (GOALS im HUD), „Wege & Ziele“ .271; aktive Aufträge mit Ziel, „Wege & Ziele“. Verfolgte Aufträge und persönliche Favoriten im Ortsbuch helfen bei der Orientierung. Ein dauerhaftes Kampfziel bleibt eine eigene Frage.
 - **Beobachtung:** Anheften eines Ziels per Klick wäre zusätzlicher Komfort Abgleich A0 .294 am 15.12.2026 · Verfolgte Aufträge und persönliche Favoriten im Ortsbuch helfen bei der Orientierung. Ein dauerhaftes Kampfziel bleibt eine eigene Frage.
 - **Abweichende Einstufung der Quellberichte:** INV „teilweise“ (Rest: frei angeheftetes Ziel), REG „umgesetzt“. Spielerziele lassen sich seit intent.set festlegen → umgesetzt; Anheften per Klick wäre Komfort.
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `content/commands.json intent.set`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `content/commands.json intent.set`
 - **Quellenhinweise aus Bericht D:** K06
 - **Aliase:** `INV:H-A05`, `REG:UI-04`
 - **Historische Kennungen:** `K20.K06`, `141.UI.08`, `141.QST.04`
@@ -2504,7 +2504,7 @@
 ### UI-31 · Bühne als Hauptoberfläche für Avereth in SillyTavern
 
 - **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (15.–18.12.2026) (ENT-486, ENT-488, ENT-489 und ENT-490 dokumentieren Bühne mit Handel, Atlas, Heldenatelier und Pflege. ENT-508 und ENT-509 ergänzen Atlas IV und die weiterentwickelte Kampfbühne. ENT-515 bestätigt die Übernahme von Nachtfalter auf A0 als .308.) · **Forschung:** A
-- **Besitzstand:** Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. Ab .295 auf A0. Gildenrang von Atelier und Erzähler gemeinsam gelesen. Bekannte Gefahr auf dem Teilgebietsblatt. Atlas IV ersetzt ab .306 die separate Gemäldeansicht und den Wechsel zum Ortsbuch auf A0. Die ab .307 gewählte Kampfbühne verwendet überarbeitete Gelenkfiguren, Standbein-IK, Stoffnachlauf, einen gemeinsamen Bildtakt und wiederverwendbare Figuren. Verdeckte oder abgelöste Szenen geben Animationsarbeit ab. Nachtfalter .308 ergänzt die Kampfbühne um wirkungsabhängige Zauberanimationen und englische Bestätigungen gebuchter Interaktionen mit NPC-Porträts. .316 · Reise bis zum Weltabgleich, Ortsbewegung, kurzes Suchen, dauerhaftes Kampftempo und zusätzliche Zuordnungen öffentlicher Tiernamen.
+- **Besitzstand:** Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. Ab .295 auf A0. Gildenrang von Atelier und Erzähler gemeinsam gelesen. Öffentliche Gefahr- und Levelorientierung sowie direkte Gebietsreise ab .334 im Prüfkandidaten. Atlas IV ersetzt ab .306 die separate Gemäldeansicht und den Wechsel zum Ortsbuch auf A0. Die ab .307 gewählte Kampfbühne verwendet überarbeitete Gelenkfiguren, Standbein-IK, Stoffnachlauf, einen gemeinsamen Bildtakt und wiederverwendbare Figuren. Verdeckte oder abgelöste Szenen geben Animationsarbeit ab. Nachtfalter .308 ergänzt die Kampfbühne um wirkungsabhängige Zauberanimationen und englische Bestätigungen gebuchter Interaktionen mit NPC-Porträts. .316 · Reise bis zum Weltabgleich, Ortsbewegung, kurzes Suchen, dauerhaftes Kampftempo und zusätzliche Zuordnungen öffentlicher Tiernamen.
 - **Offener Rest:** Endgültige Ablösung früherer HUDs bleibt offen. Weitere spektakuläre Zauberanimationen werden im Zuge der Rangerweiterungen entwickelt. Neue Körper und Gelenkfiguren etwa für Rindenwandler und Dornläufer brauchen eigene Gestaltungsarbeit.
 - **Beobachtung:** Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Persönliche Sichtung der konsolidierten Oberfläche mit Bühne, Sternensaal für Charakter und Gepäck sowie Reisebuch für Künste und Chronik ausstehend. Übernahme der Bühne mit Handel auf A0 am 15.12.2026 bestätigt. Übernahme .293 auf A0 am 15.12.2026 · Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Forschung Lebendige Welt (.293, keine neue Freigabe). Im .293-Prüfkorpus nennt das Atelier Proven, die Engine-Zeile für den Narrator Novice. Gemeinsamen Leser prüfen. Die Bühnenprobe mit acht sichtbaren Zielen ergibt 58,4 s Rezeptdauer bei 1× in einem Eröffnungszug. Abgleich A0 .294 am 15.12.2026 · Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. U35-08 · In der kurzen Chromium-Probe wuchsen zwischen Duell 2 und 30 weder DOM-Knoten noch Listener weiter. Erster Duellstart und Reisestream bleiben unterschiedlich schnell. Hardware-GPU, Firefox und längere Sitzungen sind offen.
 - **Bedingung:** Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme.
@@ -2720,7 +2720,7 @@
 - **Offener Rest:** weitere sichere Fastpaths; reines Board-Lesen als Engine-Panel (Paket A), X-Skip als Versuch
 - **Beobachtung:** .281: neue Systembefehle #audit (Etappe 1) und #abandon (Etappe 7).
 - **Bedingung:** Forschung F
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/v4/native_actions.js`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/v4/native_actions.js`
 - **Aliase:** `INV:H-F04`
 - **Historische Kennungen:** `K20.K19`, `141.PRF.01`, `141.PRF.02`, `S141.6.questpanel`, `04.mem.fastpaths`
 - **Siehe:** [HANDEL-02](#handel-02), [UI-07](#ui-07)
@@ -2759,7 +2759,7 @@
 - **Beobachtung:** Hohe Bits von FNV-1a korrelieren bei Schlüsseln mit variablem Ende (mittlerer Nachbarabstand 0,04 statt 0,33); PULSE und Bossloot nicht betroffen. Fachplan I P1/P1b: FNV-1a % 2^k kann Felder koppeln; 24/24 getestete Dungeonanzahl-Folgen alternieren. Gemeinsame gemischte Lesart nur für neue Contentziehungen, keine globale Hashänderung. .281: ENT-295 (Fachplan I) bestätigt die gemeinsame gemischte Contentauswahl als Nutzerentscheidung.
 - **Bedingung:** Weitere Nutzer mit WELT-24, MON-07 und QUEST-04-Merkmalen.
 - **Leitplanke:** Keine Änderung bestehender Ziehungen (Replay-/Fingerprintstabilität).
-- **Codebelege (.276 `c4b17571`, `avereth-engine/`):** `src/util.js:59 hash32` · `src/v4/pulse.js:68 draw`
+- **Codebelege (.276 `af46ae90`, `avereth-engine/`):** `src/util.js:59 hash32` · `src/v4/pulse.js:68 draw`
 - **Siehe:** [WELT-24](#welt-24), [MON-07](#mon-07), [QUEST-04](#quest-04), [ENT-160](#ent-160), [ENT-277](#ent-277), [ENT-284](#ent-284), [ENT-295](#ent-295)
 - **Belege:** [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Forschung G Beleg 01 §5](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/01_IST_ZUSTAND_CODEBELEGE.md) · [Nutzerentscheidung und GPT-Gegenreview](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g13) · [Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview](../recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md)
 
@@ -7394,12 +7394,12 @@
 
 <a name="ent-491"></a>
 
-### ENT-491 · E1 B · Im Atlas die belegte Gebietsgefahr anzeigen
+### ENT-491 · E1 B · Öffentliche Orientierung und bestätigte Gebietsgefahr im Atlas
 
-- **Art:** festgelegt · **Entscheider:** Nutzer nach GPT-Gegenreview · **Gültigkeit:** gilt · **Seit:** 15.12.2026
-- **Inhalt/Grund:** Die grobe Gefahr eines Teilgebiets folgt Erkundung oder belastbarer Einschätzung. Die Landeskarte allein gibt weder das Risiko noch seltene Kreaturen preis. Revidierte Quellen wirken auf das Wissen zurück.
+- **Art:** festgelegt · **Entscheider:** Nutzer nach GPT-Gegenreview, geändert durch U40-04 · **Gültigkeit:** gilt · **Seit:** 15.12.2026
+- **Inhalt/Grund:** U40-04 ändert die Wissensgrenze vom 15.12. Öffentliche Regionen und Teilgebiete zeigen grobe Gefahr und empfohlene Stufen vor Reiseantritt. Die Planung verlangt keinen einzelnen Zielort. Erkundung oder belastbare Einschätzung bestätigt weiterhin das Wissen. Gerüchte, Geheimorte und seltene Gegner bleiben geschützt.
 - **Siehe:** [ENT-478](#ent-478), [ENT-488](#ent-488), [WELT-33](#welt-33), [UI-31](#ui-31)
-- **Belege:** [Gegenreview und Nutzerfreigabe](../recherche/AVERETH_LEBENDIGE_WELT/README.md) · [Lebendige Welt auf A0](../recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md)
+- **Belege:** [U40-04 und persönlicher Spieltest](../testrun_10b/user-20261220-191349-333/REVIEW.md) · [Gegenreview und Nutzerfreigabe](../recherche/AVERETH_LEBENDIGE_WELT/README.md) · [Lebendige Welt auf A0](../recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md)
 
 <a name="ent-492"></a>
 

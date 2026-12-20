@@ -1,0 +1,6 @@
+catch 15 49 true
+catch 26 95 false
+baseline false
+win Caught alive · thorn runner net animations 1
+miss Capture failed · thorn runner net animations 1
+reduced Caught alive · thorn runner net animations 0

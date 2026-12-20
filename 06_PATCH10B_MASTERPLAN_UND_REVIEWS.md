@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 20.12.2026 · A0 .334 · Kandidat | [U40-Korrekturen und eigene Gegenreview](testrun_10b/user-20261220-191349-333/KORREKTUR_334.md) · [Persönlicher Test .333](testrun_10b/user-20261220-191349-333/REVIEW.md) · ENT-491 aktualisiert |
 | 20.12.2026 · A0 .333 | [Questabgabe und Kampfhilfe](testrun_10b/openrouter-20261220-a0-328/KORREKTUR_333.md) · [GPT-Gegenreview .332](testrun_10b/openrouter-20261220-a0-328/GPT_GEGENREVIEW_332.md) |
 | 20.12.2026 · A0 .332 | [Abschlusskorrektur und Spielabnahme](testrun_10b/openrouter-20261220-a0-328/KORREKTUR_332.md) · [GPT-Gegenreview .331](testrun_10b/openrouter-20261220-a0-328/GPT_GEGENREVIEW_331.md) |
 | 20.12.2026 · A0 .328–.331, ENT-535 | [GPT-327-01, Integration, Bühnenkorrekturen und gezielter OpenRouter-Test](testrun_10b/openrouter-20261220-a0-328/ABSCHLUSSBERICHT.md) · [Originale](testrun_10b/openrouter-20261220-a0-328/README.md) |

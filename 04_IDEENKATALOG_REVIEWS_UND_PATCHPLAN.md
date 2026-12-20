@@ -761,7 +761,7 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-488](ideenregister/REGISTER.md#ent-488) | Freigabe und Produktübernahme des vierstufigen Gesamtatlas auf A0 | festgelegt | Nutzer (nach GPT-Review und persönlicher Sichtung) | gilt |
 | [ENT-489](ideenregister/REGISTER.md#ent-489) | Heldenatelier mit gemeinsamer Ausrüstungsvorschau auf A0 übernehmen | festgelegt | Nutzer (nach GPT-Review und persönlicher Sichtung) | gilt |
 | [ENT-490](ideenregister/REGISTER.md#ent-490) | Gezielter Feinschliff an der integrierten Spielbühne | festgelegt | Nutzer (Pflegeauftrag nach UI-Phase I) | gilt |
-| [ENT-491](ideenregister/REGISTER.md#ent-491) | E1 B · Im Atlas die belegte Gebietsgefahr anzeigen | festgelegt | Nutzer nach GPT-Gegenreview | gilt |
+| [ENT-491](ideenregister/REGISTER.md#ent-491) | E1 B · Öffentliche Orientierung und bestätigte Gebietsgefahr im Atlas | festgelegt | Nutzer nach GPT-Gegenreview, geändert durch U40-04 | gilt |
 | [ENT-492](ideenregister/REGISTER.md#ent-492) | E2 A · Regionale Arten bei unveränderter Begegnungschance | festgelegt | Nutzer nach GPT-Gegenreview | gilt |
 | [ENT-493](ideenregister/REGISTER.md#ent-493) | E3 B · Gruppengröße nach Art, Habitat und konkreter Lage | festgelegt | Nutzer nach GPT-Gegenreview | gilt |
 | [ENT-494](ideenregister/REGISTER.md#ent-494) | Lokale Gildenaufträge mit zehn zusätzlichen Familien für F und E | festgelegt | Nutzer (Auftrag Questfamilienintegration, Phase I-B und Phase II-A) | gilt |

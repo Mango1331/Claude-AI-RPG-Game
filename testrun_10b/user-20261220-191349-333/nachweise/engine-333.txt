@@ -1,0 +1,15 @@
+4.3.0-c.6.6.333 folds 127 messages 88 events 973
+M32 stealth: concealed, unaware x3, later 0
+M58 awareness [ 'unaware', 'unaware', 'unaware' ] M59 fighters 2 ambush true
+M52 recovered 2
+M54 recovered 2
+M56 recovered 2
+M58 recovered 0
+M93 catch, roll 49 custody pc
+M112 life absent M113 target true XP 420
+Quillpine [ [ 294, 'pulse' ], [ 390, 'pulse' ] ] arrived
+Inkblack Ridge [ [ 294, 'pulse' ], [ 490, 'pulse' ] ] arrived
+Spring Hills [ [ 285, 'no roll' ] ] arrived
+High Prism [ [ 415, 'pulse' ] ] arrived
+Bleak Halo [ [ 294, 'pulse' ], [ 695, 'pulse' ] ] arrived
+M126 public 77 5 72

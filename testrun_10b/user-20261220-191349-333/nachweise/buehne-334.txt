@@ -1,0 +1,25 @@
+catch 15 49 true
+catch 26 95 false
+baseline false
+gather 52 1
+gather 54 1
+gather 56 1
+inventory, close, gather turn.begun,cmd.interpreted,item.changed,ammo.loaded,ammo.recovered,cmd.resolved,outcome.recorded
+gather 58 0
+gather danger 0
+win Caught alive · thorn runner net animations 1
+miss Capture failed · thorn runner net animations 1
+reduced Caught alive · thorn runner net animations 0
+cael-01 guide true action Plan journey · Quillpine · 390 min
+draft Travel to Quillpine
+cael-01a guide true action Plan journey · Inkblack Ridge · 490 min
+draft Travel to Inkblack Ridge
+cael-05 guide true action Plan journey
+285 Min.
+draft Travel Spring Hills
+cael-05b guide true action Plan journey
+415 Min.
+draft Travel High Prism
+cael-03a guide true action Plan journey · Bleak Halo · 695 min
+draft Travel to Bleak Halo
+checks complete

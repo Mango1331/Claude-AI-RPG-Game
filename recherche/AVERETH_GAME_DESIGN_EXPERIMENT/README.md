@@ -1,5 +1,20 @@
 # Avereth – Game-Design-Experiment
 
+## Fachplanung nach der GPT-Gegenreview
+
+**[Entscheidungsvorlage und empfohlene Reihenfolge](GD5_ENTSCHEIDUNGEN.md)** · [Auftrag](AUFTRAG_CODEX_FACHPLAENE_RAST.md) · [Gegenreview](GPT_GEGENREVIEW_GD4.md)
+
+| Fachplan | Erste spielbare Entscheidung |
+|---|---|
+| [B · Freie Jagd](GD5_B_REVIER.md) | Der ungewöhnlichen Spur folgen, normal jagen oder später wiederkommen |
+| [D · Individuelle Entwicklung](GD5_D_ENTWICKLUNG.md) | Mit einer eigenen Handlung die gewünschte Richtung verfolgen |
+| [R · Rast und Übernachtung](GD5_R_RAST.md) | Hier bleiben, ein Quartier wählen oder draußen lagern · [Originalfälle und Paarversuche](GD5_R_BELEGE.md) |
+| [A · Gegneridentität](GD5_A_ANSTURM.md) | Auf einen sichtbar gebundenen Anlauf reagieren |
+| [C · Werkstatt](GD5_C_WERKSTATT.md) | Verkaufen, Regalware nehmen oder aus einem Teil gezielt fertigen lassen |
+| [E · Questverbindungen](GD5_E_VERTRAEGE.md) | Räumen oder führen und später die unterschiedliche Folge erleben |
+
+Forschungsstand und Vorschläge für getrennte Aufträge. Keine Produktintegration. Die ursprüngliche Auswertung bleibt unten erreichbar.
+
 ## Abschluss der Fortsetzung auf A0 .326
 
 **[GD4 · Ergebnis und Entscheidungen](GD4_ABSCHLUSS.md)** · [Spielabläufe und Paarvergleich](GD3_PROTOTYPEN.md) · [Tabellendaten](GD3_PAARE.tsv) · [Prüfprogramme und Rohdaten](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/6a247348af5cfd9a20f34f83ac76797eb6c6a02e/avereth-engine/tools/gd/bench)

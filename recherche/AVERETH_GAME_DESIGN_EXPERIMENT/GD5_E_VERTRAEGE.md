@@ -2,7 +2,7 @@
 
 **Spielziel.** Wer dem Späher den Umweg zeigt, hat sein Versprechen erfüllt. Wer die Felsen räumt, kann später mit dem Wagen über den Pass. Der Spieler sieht vor Annahme, wem welche Lösung hilft, was gemeinsam bezahlt wird und was offen bleibt. Er darf nach der ersten Lieferung einfach weiterziehen.
 
-[GD3 Gilde](GD3_GILDE.md) · [Gegenprobe](GD4_GEGENPROBE_CE.md) · [Reise nach Abschluss](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/25cfbcd5159fea874e784a9b76525ea5bc53566f/avereth-engine/tools/gd/rest/road.json) · [Vertragsarchitektur `4–12](../AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md) · [F/E-Familien](../AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) · [QUEST-09](../../ideenregister/REGISTER.md#quest-09) und [QUEST-10](../../ideenregister/REGISTER.md#quest-10)
+[GD3 Gilde](GD3_GILDE.md) · [Gegenprobe](GD4_GEGENPROBE_CE.md) · [Reise nach Abschluss](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/25cfbcd5159fea874e784a9b76525ea5bc53566f/avereth-engine/tools/gd/rest/road.json) · [Vertragsarchitektur §§ 4–12](../AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md) · [F/E-Familien](../AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) · [QUEST-09](../../ideenregister/REGISTER.md#quest-09) und [QUEST-10](../../ideenregister/REGISTER.md#quest-10)
 
 ## Befund und erster Fall
 

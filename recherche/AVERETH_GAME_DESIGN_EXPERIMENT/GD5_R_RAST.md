@@ -2,7 +2,7 @@
 
 **Empfehlung zur Wahl.** Den gewünschten Endzeitpunkt zur wichtigsten Angabe machen. In der Halle kurz ausruhen, am selben Ort ausdrücklich ein Bett nehmen, falls es eines gibt, oder einen bekannten Weg mit der verbleibenden Ruhezeit wählen. Draußen bleibt die ganze Nacht mit dem bestehenden Risiko möglich. Kein Pflichtfeuer, keine Müdigkeitsleiste, keine neue Uhr im Dungeon.
 
-[Versuch, Originalfälle und alle Messwerte](GD5_R_BELEGE.md) · [Kanon §8](../../02_DESIGN_KANON.md) · [Raststeuerung .221](../AVERETH_221_SZENE_WAHRNEHMUNG_ERINNERUNG_UND_RAST.md) · [Welt und PULSE `3.3–3.4](../AVERETH_FACHPLAN_B_WELT_UND_PULSE.md) · [Reise `3.5, 4.7, 5.3](../AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE.md) · [PULSE II](../AVERETH_PULSE_II/README.md) · [UI-08](../../ideenregister/REGISTER.md#ui-08) · [ENT-188](../../ideenregister/REGISTER.md#ent-188)
+[Versuch, Originalfälle und alle Messwerte](GD5_R_BELEGE.md) · [Kanon §8](../../02_DESIGN_KANON.md) · [Raststeuerung .221](../AVERETH_221_SZENE_WAHRNEHMUNG_ERINNERUNG_UND_RAST.md) · [Welt und PULSE §§ 3.3–3.4](../AVERETH_FACHPLAN_B_WELT_UND_PULSE.md) · [Reise §§ 3.5, 4.7, 5.3](../AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE.md) · [PULSE II](../AVERETH_PULSE_II/README.md) · [UI-08](../../ideenregister/REGISTER.md#ui-08) · [ENT-188](../../ideenregister/REGISTER.md#ent-188)
 
 ## Eine Entscheidung in der Halle
 
@@ -54,7 +54,7 @@ Vorschlag für eine kleine Ortsregel im Siedlungscontent. Pro Rolle eine Vorgabe
 
 **Intervallvertrag.** `pausePlan(state,content,command,at,start)` liefert `{start,target,allowedUntil,reason,place,side,rightRef,safety,cost,preview,alternatives}`. Intern absolute Minuten. Ziel mit `engineMinutes` genau einmal bestimmen. Lückenlose Deckung von `[start,target)` über Zugang und Nutzungsart, früheste Lücke begrenzt. Ende genau um 19:00 erlaubt, neuer Beginn um 19:00 unzulässig. Das gilt auch bei `lodgedAt` am letzten Zeitpunkt. Dass am nächsten Morgen wieder geöffnet ist, heilt keine Lücke. Folgezeit nach Unterbrechung wird neu gewählt. Bei abgelaufenem Recht bleibt die Figur an der belegten Position mit erlaubtem Ausgang. Kein Einsperren, Versetzen oder Gratisweg.
 
-Bei begrenzter Bank zählt die Summe tatsächlicher Ruheminuten dieser Person am stabilen Ort im gleichen Nutzungsintervall. Schlüssel `(person,venue,intervalStart)`. `stay.used` trägt bezahlte Minuten im Sinne von **gebuchter Zeit**, keine Geldbewegung. Warten, Umbenennen, Wechsel vom Nebenraum, erneuter Eintritt, mehrere Befehle und Mitternacht innerhalb desselben Intervalls füllen kein Budget auf. Nur laufende Intervalle im Zustand halten. Kleineres Startpaket ohne Minutenbudget siehe R1-A. Die Schattenrechnung modelliert auch einen Rest von 30 Minuten.
+Bei begrenzter Bank zählt die Summe tatsächlicher Ruheminuten dieser Person am stabilen Ort im gleichen Nutzungsintervall. Schlüssel `(person,venue,intervalStart)`. `stay.used` trägt die tatsächlich gebuchten Ruheminuten ohne Geldbewegung. Warten, Umbenennen, Wechsel vom Nebenraum, erneuter Eintritt, mehrere Befehle und Mitternacht innerhalb desselben Intervalls füllen kein Budget auf. Nur laufende Intervalle im Zustand halten. Kleineres Startpaket ohne Minutenbudget siehe R1-A. Die Schattenrechnung modelliert auch einen Rest von 30 Minuten.
 
 ## R2 · Welche Minute zählt?
 

@@ -72,3 +72,11 @@ Schattenrechnung mit denselben Ressourcen bei ungestörtem Ablauf. Eine Hallenba
 | gültiges Bett bis 22:45 ab 22:00 | 480 min | 0 min | 45 min, 28/6/37 oder vorher verlängern |
 
 Ein abgelehnter Wunsch und die anschließende neue Wahl kosten zwei Absichten. Eine von Anfang an sichtbare passende Teilzeit kostet eine. Weg und Leistung haben zwei fachliche Schritte, die bei vollständig bekannten Bedingungen gemeinsam wählbar wären. Im Labor kein gemessener Klickvorteil. Die entscheidende Komfortfunktion ist „bis zum Morgen“ auch **nach** dem Ortswechsel. Ein Bett ausschließlich als Heilbonus löst dieses Problem nicht.
+
+## Anschlussprobe mit Ankunft und Praxis
+
+[Programm](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/770c48af896247d015acfdec546cde270207e832/avereth-engine/tools/gd/rest/boundaries.mjs) und [acht Zustandsvergleiche](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/770c48af896247d015acfdec546cde270207e832/avereth-engine/tools/gd/rest/boundaries.json). Aus jedem Eingangsstand die erzeugten Events erneut gefaltet. Keine angenommene Qualität einer Modellantwort.
+
+- Ein lokaler Zug aus der Halle mit zwei vorgegebenen Befehlen erreichte Pip & Pint um 22:05. Die Engine buchte 5 Reiseminuten, dann 475 Rastminuten bis zum ursprünglichen Ziel, 207/60/100. Es gab genau ein Reisefenster. Das war eine Ankunft ohne Zimmerkauf. Die gemeinsame Zeitplanung funktioniert hier bereits. Der ungesicherte Schlafanspruch ist die offene Stelle.
+- Bei am Gasthaus gebuchtem Quartier mit 45 und sogar genau 0 verbleibenden Minuten war die aktuelle Ortsprüfung positiv. In beiden Fällen wurden 480 Minuten gebucht. Dieses Ergebnis begründet die Intervallprüfung im Entwurf. Die heutige allgemeine Rast funktioniert im selben Ort auch ohne Quartier.
+- Heavy Slash auf dem Feld um 22:00 brachte bei Seed 1 nach 60 Minuten 18 PP. Bei Seed 4 endete die Übung nach 31 Minuten mit 0 PP. Start um 23:00 brachte bis Mitternacht 18 PP für den auslaufenden Tag. Start um 23:30 ergab zweimal 30 Minuten an verschiedenen Tagen und noch keine PP. Erst die nächsten 30 Minuten gaben 18 PP. Der Folgezug trug den Grund `pause_block`. Alle fünf Praxisabschnitte blieben ohne natürliche Erholung.

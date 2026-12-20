@@ -1,0 +1,127 @@
+{
+  "source": "D13 + D14 input + 027 (offline)",
+  "calls": 0,
+  "foldedAndValidated": 72,
+  "before": {
+    "status": "active",
+    "ready": true,
+    "gold": 60,
+    "xp": 105,
+    "level": 8,
+    "phase": "carried",
+    "doses": 1,
+    "receipt": null
+  },
+  "originalD14": {
+    "status": "completed",
+    "ready": true,
+    "gold": 195,
+    "xp": 355,
+    "level": 9,
+    "phase": "received",
+    "doses": 1,
+    "receipt": "rescue"
+  },
+  "corrected": {
+    "status": "active",
+    "ready": true,
+    "gold": 60,
+    "xp": 105,
+    "level": 8,
+    "phase": "received",
+    "doses": 1,
+    "receipt": null
+  },
+  "explicitHUD": {
+    "status": "completed",
+    "ready": true,
+    "gold": 195,
+    "xp": 355,
+    "level": 9,
+    "phase": "received",
+    "doses": 1,
+    "receipt": "rescue"
+  },
+  "both": {
+    "status": "completed",
+    "ready": true,
+    "gold": 195,
+    "xp": 355,
+    "level": 9,
+    "phase": "received",
+    "doses": 1,
+    "receipt": "rescue"
+  },
+  "refuse": {
+    "status": "active",
+    "ready": true,
+    "gold": 60,
+    "xp": 105,
+    "level": 8,
+    "phase": "received",
+    "doses": 1,
+    "receipt": null
+  },
+  "twice": {
+    "status": "completed",
+    "ready": true,
+    "gold": 195,
+    "xp": 355,
+    "level": 9,
+    "phase": "received",
+    "doses": 1,
+    "receipt": "rescue"
+  },
+  "transferSummary": [
+    {
+      "group": "note",
+      "tone": "gold",
+      "text": "Alderwatch Guild clerk received 1 of 3 doses"
+    },
+    {
+      "group": "items",
+      "tone": "dim",
+      "text": "− Sealed Bell Vale medicine case"
+    },
+    {
+      "group": "note",
+      "tone": "dim",
+      "text": "No payout · choose Turn in separately at the Guild."
+    }
+  ],
+  "rewardXP": 1050,
+  "model": {
+    "craft": "road",
+    "hair": "braid",
+    "hairColor": "black",
+    "cloth": "plum",
+    "eyes": "amber",
+    "armor": "iron",
+    "beard": false,
+    "tone": 0,
+    "cut": "fitted",
+    "emblem": 0,
+    "glasses": false
+  },
+  "contexts": {
+    "D05": "Ise Vale · woman with a braid · wounded road courier · torn blue sash · present\nWagon · 1 of 3 doses on site · still guarded\nMissing doses are lost. An intact seal does not mean a full shipment.",
+    "D07": "Ise Vale · woman with a braid · already left, travelling independently\nWagon · 1 of 3 doses on site · still guarded\nMissing doses are lost. An intact seal does not mean a full shipment.",
+    "D13": "Ise Vale · woman with a braid · wounded road courier · torn blue sash · already here after escape, no second entrance\nCarrying 1 of 3 doses · give the whole case to the clerk at the Alderwatch Guild hall\nMissing doses are lost. An intact seal does not mean a full shipment.",
+    "D14": "Ise Vale · woman with a braid · wounded road courier · torn blue sash · already here after escape, no second entrance\nAlderwatch Guild clerk received 1 of 3 doses\nMissing doses are lost. An intact seal does not mean a full shipment."
+  },
+  "awareness": [
+    "aware",
+    "unknown after expiry"
+  ],
+  "labels": {
+    "D04": "Offer to cover an escape",
+    "E03": "Link skills · Arcane Bolt + Heavy Slash",
+    "E15": "Rest · 180 min",
+    "E21": "Commission equipment · sword",
+    "E26": "Choose class · Iron Warrior",
+    "E29": "Choose skill · Guarded Thorn Spiral",
+    "E39": "Collect paid order · fine F-Rank sword",
+    "E46": "Armor → fine F-Rank chainmail"
+  },
+  "outfit": "[SYSTEM // OUTFIT]\nEQUIPS — fine F-Rank chainmail (armor; DEF 7, MDEF 2). F · Heavy armor · lighter burden at STR 15+ · DEF equipped 2, +5 → 7 · MDEF equipped 3, -1 → 2 · fine · Maren · Sprint 0 → 5 STA · whole turn · After sprint · Reedline Shot · 100 STA · 12× → 95 STA · 11× · Stealth AGI near creatures 0% → -35%"
+}

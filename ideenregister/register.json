@@ -1,7 +1,7 @@
 {
  "meta": {
   "stand": "2026-12-20",
-  "produkt": "ef040b5c7caeed4d54b89a38cf1821c136005ace",
+  "produkt": "3172da4b54c741471c7f18df249f2da5e6c7d1bc",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
  },
@@ -32662,7 +32662,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzerauftrag A0-Integration und gezielter OpenRouter-Integrationstest vom 20.12.2026",
    "gueltig": "gilt",
-   "grund": "Die Produktentscheidung ersetzt die früheren Branchvorbehalte in ENT-522–534. Die geprüften F/E-Mechaniken gelten ab .328, einschließlich B1v, C1+, enger I3-Ausnahme, freiwilliger Paarung und örtlicher Rüstungsbelastung. Kein neuer Tarif, kein D/C, keine Feldschlachten. Persönliche Spielerfahrung, weitere Balance und Verbreitung bleiben gesondert zu beurteilen.",
+   "grund": "Die Produktentscheidung ersetzt die früheren Branchvorbehalte in ENT-522–534. Die geprüften F/E-Mechaniken gelten ab .328, einschließlich B1v, C1+, enger I3-Ausnahme, freiwilliger Paarung und örtlicher Rüstungsbelastung. Kein neuer Tarif, kein D/C, keine Feldschlachten. Persönliche Spielerfahrung, weitere Balance und Verbreitung bleiben gesondert zu beurteilen. Ab .332 bleiben Warenübergabe und Abgabe des Vertrags getrennte Entscheidungen. Ein ausdrücklich gewünschter gemeinsamer Abschluss bleibt möglich.",
    "aliase": [],
    "kennungen": [],
    "seit": "20.12.2026",
@@ -32692,6 +32692,10 @@
     [
      "Unabhängiger Gegenreview .327",
      "recherche/AVERETH_KAMPFLABOR/GPT_UMSETZUNG_GEGENREVIEW_327.md"
+    ],
+    [
+     "A0 .332 · Korrekturen nach GPT-331 und Nachweise",
+     "testrun_10b/openrouter-20261220-a0-328/KORREKTUR_332.md"
     ]
    ]
   }

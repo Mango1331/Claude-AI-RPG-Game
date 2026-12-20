@@ -1,0 +1,36 @@
+{
+  "E19": {
+    "who": "npc.shop_a76288db_smith",
+    "source": "engine",
+    "resident": {
+      "craft": "forge",
+      "hair": "short",
+      "hairColor": "copper",
+      "cloth": "coal",
+      "eyes": "green",
+      "armor": "gold",
+      "beard": false,
+      "tone": 2,
+      "cut": "plain",
+      "emblem": 0,
+      "glasses": false
+    }
+  },
+  "D13": {
+    "who": "npc.maren",
+    "source": "narration",
+    "resident": {
+      "craft": "ink",
+      "hair": "swept",
+      "hairColor": "copper",
+      "cloth": "coal",
+      "eyes": "green",
+      "armor": "gold",
+      "beard": false,
+      "tone": 1,
+      "cut": "plain",
+      "emblem": 0,
+      "glasses": true
+    }
+  }
+}

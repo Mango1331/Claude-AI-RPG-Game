@@ -1,0 +1,43 @@
+{
+ "kind": "avereth-st-smoke-isolated",
+ "started": "2026-12-20T17:03:30.706Z",
+ "sandbox": "/tmp/avereth-st-sandbox",
+ "st": {
+  "version": "1.19.1",
+  "commit": "82b64a45c34facbc98ff4b9f33c067d3ccab6a17"
+ },
+ "node": "24.22.1",
+ "chromium": "156.0.8078.79",
+ "engine": {
+  "version": "4.3.0-c.6.6.332",
+  "commit": "3172da4b5",
+  "branch": "experiment/211-openrouter-helper-single-runner",
+  "dirty": false
+ },
+ "runs": [
+  {
+   "mode": "campaign_current",
+   "ok": false,
+   "exit": 1,
+   "line": "LIVE SILLYTAVERN SMOKE C: FAILED",
+   "seconds": 205,
+   "checks": 82,
+   "passed": 80,
+   "failed": [
+    "extractPerReply",
+    "proseOnlyRequests"
+   ],
+   "page_errors": 0,
+   "calls": 65,
+   "error": "exit 1",
+   "out": "/tmp/avereth-st-sandbox/out/2026-12-20T17-03-30-705Z/campaign_current",
+   "log": "/tmp/avereth-st-sandbox/out/2026-12-20T17-03-30-705Z/campaign_current/run.log"
+  }
+ ],
+ "open": [
+  "natural model behaviour (the mock provider answers scripted plans and reports)",
+  "personal SillyTavern profiles (never used)",
+  "other SillyTavern versions than 1.19.1"
+ ],
+ "finished": "2026-12-20T17:06:56.669Z"
+}

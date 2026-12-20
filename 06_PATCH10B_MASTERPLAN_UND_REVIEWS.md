@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 20.12.2026 · A0 .332 | [Abschlusskorrektur und Spielabnahme](testrun_10b/openrouter-20261220-a0-328/KORREKTUR_332.md) · [GPT-Gegenreview .331](testrun_10b/openrouter-20261220-a0-328/GPT_GEGENREVIEW_331.md) |
 | 20.12.2026 · A0 .328–.331, ENT-535 | [GPT-327-01, Integration, Bühnenkorrekturen und gezielter OpenRouter-Test](testrun_10b/openrouter-20261220-a0-328/ABSCHLUSSBERICHT.md) · [Originale](testrun_10b/openrouter-20261220-a0-328/README.md) |
 | 20.12.2026 · Kampfüberarbeitung F/E · GD5 .327, ENT-530–534 | [Umsetzung, Anschlussaudit und Abnahme](recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md) · [Masterplan und fünf Pakete](recherche/AVERETH_KAMPFLABOR/README.md) · [Prüfbasis I + II](recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md) · [Varianten A–L](recherche/AVERETH_KAMPFLABOR/ENTSCHEIDUNGEN.md) |
 | 20.12.2026 · GD5 · technisch abgenommen `418d98af` (ENT-522–529), noch kein A0-Merge | [Integration inkl. Korrekturen](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md) · [Integrationsgegenreview](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_INTEGRATION_GEGENREVIEW.md) · [Anschlussgegenreview](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_KORREKTUR_GEGENREVIEW.md) · [GPT-Endabnahme](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_GD5_ENDABNAHME.md) |

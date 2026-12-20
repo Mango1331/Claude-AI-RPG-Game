@@ -1,0 +1,65 @@
+{
+  "status": "Avereth Engine 4.3.0-c.6.6.332 | runtime v4 (LLM: custom endpoint) | turn 7 | mode story | events 96 | integrity: OK | last block ~1458 tokens | history: 3 older message(s) left out, 0 tracker block(s) removed | lore: World Info (Avereth World Lore v0.15) | narrator contract: current | last turn: engine 0.0 s (1 folds, 1 ms) · planner 0.0 s · forge 0.0 s (repaired) · narrator 0.4 s · extractor 0.3 s",
+  "errors": [],
+  "failed": [
+    "extractPerReply",
+    "proseOnlyRequests"
+  ],
+  "lastFive": [
+    {
+      "purpose": "plan",
+      "mockMs": 0,
+      "finished": true,
+      "stream": false,
+      "temperature": 0.1,
+      "max_tokens": 2000,
+      "auth": "Bearer <dummy>",
+      "n": 3,
+      "lastUser": "e pincers in front of him.\n\nPLAYER MESSAGE:\nI cast Arcane Wave at Barkscorpion A"
+    },
+    {
+      "purpose": "narrator",
+      "mockMs": 0,
+      "finished": true,
+      "stream": false,
+      "temperature": 0.6,
+      "max_tokens": 1500,
+      "auth": "Bearer <dummy>",
+      "n": 2,
+      "lastUser": ":[{\"kind\":\"refund\",\"value\":4},{\"kind\":\"stat_bonus\",\"stat\":\"MATK\",\"value\":3}]}}]}"
+    },
+    {
+      "purpose": "narrator",
+      "mockMs": 0,
+      "finished": true,
+      "stream": false,
+      "temperature": 0.6,
+      "max_tokens": 1500,
+      "auth": "Bearer <dummy>",
+      "n": 4,
+      "lastUser": "s. Errors: report is not valid JSON. Already reserved names: . Return JSON only."
+    },
+    {
+      "purpose": "narrator",
+      "mockMs": 15,
+      "finished": true,
+      "stream": true,
+      "temperature": 0.9,
+      "max_tokens": 1200,
+      "auth": "Bearer <dummy>",
+      "n": 13,
+      "lastUser": "I cast Arcane Wave at Barkscorpion A"
+    },
+    {
+      "purpose": "extract",
+      "mockMs": 301,
+      "finished": true,
+      "stream": false,
+      "temperature": 0.1,
+      "max_tokens": 4000,
+      "auth": "Bearer <dummy>",
+      "n": 2,
+      "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+    }
+  ]
+}

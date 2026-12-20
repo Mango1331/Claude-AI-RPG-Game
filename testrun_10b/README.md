@@ -1,5 +1,7 @@
 # Avereth – aktuelle Testbasis
 
+**A0 .332 · Abschlusskorrektur** · [GPT-331, Archivproben und Bühnenbilder](openrouter-20261220-a0-328/KORREKTUR_332.md)
+
 **A0 .328–.331 · gezielter Integrationstest GD5 und K1–K5** · [Bericht und Bilder](openrouter-20261220-a0-328/ABSCHLUSSBERICHT.md) · [Originale, Kosten und Replay](openrouter-20261220-a0-328/README.md). Kontrollierte ST-Ausgangslagen, keine persönliche Testserie.
 
 **User39 · Glassmere, Waybinder .323** · [GPT-Erstbefund](user-20261219-170625-323/GPT_USERFEEDBACK_ERSTBEFUND.md) · [Korrekturen und technische Abnahme .324](user-20261219-170625-323/CODEX_INTEGRATION_324.md). [GPT-GO zur Fortsetzung auf .324](user-20261219-170625-323/GPT_GEGENREVIEW_324.md). Offline-Nachbau anhand dokumentierter Deltas; persönliche Originale hier nicht archiviert, Installation nicht bestätigt.

@@ -1,0 +1,37 @@
+{
+  "browser": "156.0.8078.79",
+  "rows": [
+    {
+      "k": "E03",
+      "width": 1420,
+      "label": "Link skills · Arcane Bolt + Heavy Slash"
+    },
+    {
+      "k": "D04",
+      "width": 760,
+      "label": "Offer to cover an escape"
+    },
+    {
+      "k": "D13",
+      "width": 1420,
+      "label": "I head for Adventurers' Guild hall, Alderwatch."
+    },
+    {
+      "k": "E18",
+      "width": 760,
+      "label": "I search for wildlife tracks."
+    },
+    {
+      "k": "E46",
+      "width": 1420,
+      "label": "Change equipment"
+    },
+    {
+      "k": "E14",
+      "width": 1420,
+      "label": "I try to get away."
+    }
+  ],
+  "issue": [],
+  "requests": 0
+}

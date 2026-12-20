@@ -2104,7 +2104,7 @@ export function runCombat(ctx, pcAction) {
             const sid = me.model === 'creature' ? null : npcAttackSkill(ctx, me,aim);
             // a character with no attack that reaches Alaric from where it hides cannot open (it used to crash here)
             r = me.model !== 'creature' && !sid ? { illegal: `${me.name} has no attack that reaches ${enc.combatants.pc.name} from ${me.current.band}` }
-                : attackAction(ctx, t.actor, aim, sid, { opening: true, move: 'closer', autoNormalMove: true });
+                : attackAction(ctx, t.actor, aim, sid, { opening: true, ...(!enc.line && { move: 'closer' }), autoNormalMove: true });
             if (r.illegal) r = { round: 0, actor: t.actor, kind: 'hold', why: `ambush attack impossible: ${r.illegal}` };
         }
         r.note = ctx.content.rules.fe ? 'Opening Action (true Ambush, critical multiplier at least ×1.5)'

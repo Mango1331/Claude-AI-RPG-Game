@@ -2,6 +2,15 @@
 
 **Verbindlich für Folgeaufträge** · [Pre-Beta bis zur ausdrücklichen Beta-Entscheidung](01_ARBEITSWEISE_GPT_CODEX.md#spielstände-vor-der-beta--verbindlich-seit-30112026) · [Gezielte Testauswahl](01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie) · [Etappen](06_PATCH10B_MASTERPLAN_UND_REVIEWS.md) · [Ausführlicher Snapshot](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/03_AKTUELLER_PROJEKTSTAND.md)
 
+## Stand 20.12.2026
+
+**A0 .325 · Vertraute Wege in SillyTavern** · [Integration, Prüfberichte, Vergleich und Update](recherche/AVERETH_OPEN_ARCHITECTURE/INTEGRATION_325.md) · [`47d63d4`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/47d63d409a376eb1556a2ee390ffbe676bcb3f84)
+
+- Gewöhnliche, bereits gegangene HUD-Wege können lokal abschließen. „Narrate journey“ gilt für den einzelnen Weg, „Narrate every journey“ dauerhaft. Neue Ziele, PULSE-Ereignisse, Dungeons und frei formulierte Handlungen bleiben erzählt.
+- Wiederkehrende Gildenbesuche nutzen das Personal aus .324. E1–E6 und GPT-324-01/02 korrigiert. Kampfprotokoll nach Runden gegliedert, bestehende Aktionsflächen besser lesbar.
+- Auf der A0-Teststrecke mit aktiver Kampfbühne in beiden Varianten 12 → 10 simulierte Modellaufrufe. Der Experimentbranch bleibt unverändert.
+- Release **1.271/1.271**, ST-Reisevergleich **10/10**, isolierte Standardkampagne **81/81** vor der letzten Verschärfung der Reisebedingungen. Ab .324 den vollständigen Erweiterungsordner ersetzen.
+
 ## Stand 19.12.2026
 
 **A0 .324 · Gildenschalter und Runenbuch** · [User39, technische Abnahme und Installation](testrun_10b/user-20261219-170625-323/CODEX_INTEGRATION_324.md) · [`c3c9b1217`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c3c9b12176365211140e4be44145059c14c23066)

@@ -1,0 +1,292 @@
+{
+  "commit": "47d63d409a376eb1556a2ee390ffbe676bcb3f84",
+  "node": "v24.22.1",
+  "stage": true,
+  "network": false,
+  "warmup_pairs": 1,
+  "measured_pairs": 9,
+  "world_equal_except_episode_anchor": true,
+  "historical_u38_median_ms": {
+    "narrator": 17747,
+    "extract": 10405
+  },
+  "results": {
+    "always": {
+      "settings": {
+        "combatStage": true,
+        "combatNarration": "adaptive",
+        "travelNarration": "always"
+      },
+      "inputs": 12,
+      "calls": 12,
+      "narrated": 6,
+      "modeled_wait_s": 168.912,
+      "level": 2,
+      "gold": 60,
+      "minute": 666,
+      "turns": [
+        {
+          "kind": "go",
+          "calls": [
+            "narrator",
+            "extract"
+          ],
+          "at": "loc.glassmere.guild_hall",
+          "minute": 545,
+          "local": false,
+          "pulse": "closed"
+        },
+        {
+          "kind": "guild.register",
+          "calls": [],
+          "at": "loc.glassmere.guild_hall",
+          "minute": 545,
+          "local": false,
+          "pulse": "closed"
+        },
+        {
+          "kind": "board.read",
+          "calls": [],
+          "at": "loc.glassmere.guild_hall",
+          "minute": 545,
+          "local": false
+        },
+        {
+          "kind": "quest.accept",
+          "calls": [],
+          "at": "loc.glassmere.guild_hall",
+          "minute": 545,
+          "local": false,
+          "pulse": "closed"
+        },
+        {
+          "kind": "go",
+          "calls": [
+            "narrator",
+            "extract"
+          ],
+          "at": "loc.glassmere.umland",
+          "minute": 590,
+          "local": false,
+          "pulse": "closed"
+        },
+        {
+          "kind": "hunt.search",
+          "calls": [
+            "narrator",
+            "extract"
+          ],
+          "at": "loc.glassmere.umland",
+          "minute": 600,
+          "local": false
+        },
+        {
+          "kind": "hunt.search",
+          "calls": [],
+          "at": "loc.glassmere.umland",
+          "minute": 610,
+          "local": false
+        },
+        {
+          "kind": "attack",
+          "calls": [],
+          "at": "loc.glassmere.umland",
+          "minute": 611,
+          "local": false
+        },
+        {
+          "kind": "go",
+          "calls": [
+            "narrator",
+            "extract"
+          ],
+          "at": "loc.glassmere.guild_hall",
+          "minute": 656,
+          "local": false,
+          "pulse": "closed"
+        },
+        {
+          "kind": "quest.turn_in",
+          "calls": [],
+          "at": "loc.glassmere.guild_hall",
+          "minute": 656,
+          "local": false,
+          "pulse": "closed"
+        },
+        {
+          "kind": "go",
+          "calls": [
+            "narrator",
+            "extract"
+          ],
+          "at": "loc.glassmere",
+          "minute": 661,
+          "local": false,
+          "pulse": "closed"
+        },
+        {
+          "kind": "go",
+          "calls": [
+            "narrator",
+            "extract"
+          ],
+          "at": "loc.glassmere.guild_hall",
+          "minute": 666,
+          "local": false,
+          "pulse": "meeting"
+        }
+      ]
+    },
+    "visited": {
+      "settings": {
+        "combatStage": true,
+        "combatNarration": "adaptive",
+        "travelNarration": "visited"
+      },
+      "inputs": 12,
+      "calls": 10,
+      "narrated": 5,
+      "modeled_wait_s": 140.76,
+      "level": 2,
+      "gold": 60,
+      "minute": 666,
+      "turns": [
+        {
+          "kind": "go",
+          "calls": [
+            "narrator",
+            "extract"
+          ],
+          "at": "loc.glassmere.guild_hall",
+          "minute": 545,
+          "local": false,
+          "pulse": "closed"
+        },
+        {
+          "kind": "guild.register",
+          "calls": [],
+          "at": "loc.glassmere.guild_hall",
+          "minute": 545,
+          "local": false,
+          "pulse": "closed"
+        },
+        {
+          "kind": "board.read",
+          "calls": [],
+          "at": "loc.glassmere.guild_hall",
+          "minute": 545,
+          "local": false
+        },
+        {
+          "kind": "quest.accept",
+          "calls": [],
+          "at": "loc.glassmere.guild_hall",
+          "minute": 545,
+          "local": false,
+          "pulse": "closed"
+        },
+        {
+          "kind": "go",
+          "calls": [
+            "narrator",
+            "extract"
+          ],
+          "at": "loc.glassmere.umland",
+          "minute": 590,
+          "local": false,
+          "pulse": "closed"
+        },
+        {
+          "kind": "hunt.search",
+          "calls": [
+            "narrator",
+            "extract"
+          ],
+          "at": "loc.glassmere.umland",
+          "minute": 600,
+          "local": false
+        },
+        {
+          "kind": "hunt.search",
+          "calls": [],
+          "at": "loc.glassmere.umland",
+          "minute": 610,
+          "local": false
+        },
+        {
+          "kind": "attack",
+          "calls": [],
+          "at": "loc.glassmere.umland",
+          "minute": 611,
+          "local": false
+        },
+        {
+          "kind": "go",
+          "calls": [],
+          "at": "loc.glassmere.guild_hall",
+          "minute": 656,
+          "local": true,
+          "pulse": "closed"
+        },
+        {
+          "kind": "quest.turn_in",
+          "calls": [],
+          "at": "loc.glassmere.guild_hall",
+          "minute": 656,
+          "local": false,
+          "pulse": "closed"
+        },
+        {
+          "kind": "go",
+          "calls": [
+            "narrator",
+            "extract"
+          ],
+          "at": "loc.glassmere",
+          "minute": 661,
+          "local": false,
+          "pulse": "closed"
+        },
+        {
+          "kind": "go",
+          "calls": [
+            "narrator",
+            "extract"
+          ],
+          "at": "loc.glassmere.guild_hall",
+          "minute": 666,
+          "local": false,
+          "pulse": "meeting"
+        }
+      ]
+    }
+  },
+  "local_replay_ms": {
+    "always": [
+      261.2,
+      519.8,
+      250.4,
+      355.8,
+      267.5,
+      240.7,
+      278.3,
+      299.5,
+      245.4
+    ],
+    "visited": [
+      316.4,
+      376.2,
+      414.2,
+      277.4,
+      267.7,
+      223.4,
+      227.2,
+      254.1,
+      242.7
+    ]
+  },
+  "local_replay_median_ms": {
+    "always": 267.5,
+    "visited": 267.7
+  }
+}

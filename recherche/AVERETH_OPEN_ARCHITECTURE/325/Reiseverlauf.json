@@ -1,0 +1,159 @@
+{
+  "checks": {
+    "override": true,
+    "tripMap": true,
+    "moved": true,
+    "once": true,
+    "reloaded": true,
+    "paid": true,
+    "noCalls": true,
+    "told": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "details": {
+    "animation": {
+      "goal": "⚑ Adventurers' Guild hall",
+      "moved": true
+    },
+    "return": {
+      "before": {
+        "n": 23,
+        "user": "I close in on Lantern Mouse A and go for them.",
+        "mode": "story",
+        "place": "loc.glassmere.umland",
+        "mp": 60,
+        "hp": 85,
+        "gold": 30,
+        "revision": "60d01166",
+        "typed": true,
+        "swipe": 0,
+        "turns": 1,
+        "events": 156,
+        "errors": 0,
+        "last": [
+          "turn.begun",
+          "encounter.started",
+          "encounter.updated",
+          "scene.awareness",
+          "ammo.loaded",
+          "entity.status",
+          "fact.asserted",
+          "knowledge.gained",
+          "xp.changed",
+          "skill.progress",
+          "career.recorded",
+          "encounter.ended",
+          "memory.recorded",
+          "entity.updated",
+          "object.created",
+          "outcome.recorded",
+          "time.advanced",
+          "object.marked"
+        ],
+        "draft": ""
+      },
+      "after": {
+        "n": 25,
+        "user": "I head for Adventurers' Guild hall, Glassmere.",
+        "mode": "story",
+        "place": "loc.glassmere.guild_hall",
+        "mp": 60,
+        "hp": 85,
+        "gold": 30,
+        "revision": "4f58fa94",
+        "typed": true,
+        "swipe": 0,
+        "turns": 1,
+        "events": 169,
+        "errors": 0,
+        "last": [
+          "turn.begun",
+          "cmd.interpreted",
+          "intent.set",
+          "cmd.resolved",
+          "pulse.rolled",
+          "outcome.recorded",
+          "scene.moved",
+          "intent.set",
+          "time.advanced",
+          "scene.entered",
+          "scene.awareness",
+          "memory.recorded",
+          "pulse.outcome"
+        ],
+        "draft": ""
+      }
+    },
+    "payment": {
+      "n": 27,
+      "user": "I hand in the contract: Lantern Mouse Hunt at Glassmere countryside.",
+      "mode": "story",
+      "place": "loc.glassmere.guild_hall",
+      "mp": 60,
+      "hp": 85,
+      "gold": 60,
+      "revision": "e03c8301",
+      "typed": true,
+      "swipe": 0,
+      "turns": 1,
+      "events": 183,
+      "errors": 0,
+      "last": [
+        "turn.begun",
+        "cmd.interpreted",
+        "proof.checked",
+        "coin.changed",
+        "transaction.completed",
+        "xp.changed",
+        "level.up",
+        "quest.status",
+        "fact.asserted",
+        "knowledge.gained",
+        "cmd.resolved",
+        "pulse.rolled",
+        "object.marked",
+        "outcome.recorded"
+      ],
+      "draft": ""
+    },
+    "narrated": {
+      "n": 25,
+      "user": "I head for Adventurers' Guild hall, Glassmere.",
+      "mode": "story",
+      "place": "loc.glassmere.guild_hall",
+      "mp": 60,
+      "hp": 85,
+      "gold": 30,
+      "revision": "eecfbdd9",
+      "typed": true,
+      "swipe": 0,
+      "extraction": "applied",
+      "turns": 1,
+      "events": 170,
+      "errors": 0,
+      "last": [
+        "turn.begun",
+        "cmd.interpreted",
+        "intent.set",
+        "cmd.resolved",
+        "pulse.rolled",
+        "outcome.recorded"
+      ],
+      "draft": ""
+    }
+  },
+  "pageErrors": [],
+  "calls": [
+    {
+      "purpose": "narrator",
+      "finished": true,
+      "durationMs": 13
+    },
+    {
+      "purpose": "extract",
+      "finished": true,
+      "durationMs": 320
+    }
+  ]
+}

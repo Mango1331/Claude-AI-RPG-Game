@@ -1492,6 +1492,9 @@ function npcAct(ctx, npcId, decided = null, target='pc') {
         return { round: enc.round, actor: npcId, kind: 'cover', why: decision.why, change: `${change}cover ${before} -> partial` };
     }
     if (decision.kind === 'hold') return { round: enc.round, actor: npcId, kind: 'hold', why: decision.why };
+    // Offline experiments only. An intent cannot override flight, surrender or cover.
+    const committed = ctx.committedAttack?.(ctx, npcId, decision, target);
+    if (committed) return committed;
     // attack (optionally after one band of movement)
     const move = decision.kind === 'close_and_attack' ? 'closer' : null;
     if (sharedFight(enc) && move==='closer') {
@@ -2169,6 +2172,7 @@ export function runCombat(ctx, pcAction) {
             if (approach?.records) result = approach;
             else if (illegal) return { enc, records, stopped:'illegal', illegal: approach?.refuse || illegal };
             result.records.forEach(push);
+            ctx.afterPcAction?.(ctx, result.records);
             pcActed = true;
             endTurn(enc, 'pc');
             advance(enc);

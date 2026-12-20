@@ -6,7 +6,7 @@
 // defineSkill like any other, and fixed once booked. Pure: the same state and request give the same definition.
 import { skillNames, skillOf } from './content.js';
 import { disciplineTags, skillAspects, calibration, skillCostBand, skillDefErrors } from './skills.js';
-import { normText, hash32 } from './util.js';
+import { clone, normText, hash32 } from './util.js';
 
 const ROMAN = ['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const clean = (t, max) => String(t ?? '').replace(/[<>{}`$\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -222,6 +222,31 @@ function scaleToE(content, def) {
         if (effect.kind === 'temp_mdef') effect.base = Math.min(4, effect.base + 1);
     }
     def.cost.amount = clamp(def.cost.amount, skillCostBand(content, 'E', def.complexity, def.cost.resource));
+}
+
+/** K5: a style of the already validated rank attack. Raising complexity can pay for
+ * the rider, never for a new damage curve. Reserve both the draft's name and id. */
+export function guardedStyle(state, content, standard, price) {
+    if (standard.rank !== 'E' || !STEPS.riposte.applies(standard)) return { errors:['No extra physical guard available'] };
+    const view = { ...state, decisions:[...(state.decisions || []), {kind:'skill',skill:standard}] };
+    const def = clone(standard);
+    def.name = freeName(content, view, 'Guarded ' + standard.name.replace(/^Ascendant /,'').slice(0,32).trim());
+    def.id = def.name && freeId(content, view, def.name);
+    if (!def.id) return { errors:['No free name for the guarded style'] };
+    def.description = clean(standard.description.slice(0,220) + ' After striking, DEF +2 until your next turn.', 300);
+    def.effects.push({kind:'post_attack_temp_def', flat:2, until:'own_next_turn'});
+    if (def.category === 'Offensive') def.category = 'Offensive / Defensive';
+    let errors = ['No higher effective cost within this rank'];
+    for (; def.complexity <= 3; def.complexity++) {
+        const [low, high] = skillCostBand(content, def.rank, def.complexity, def.cost.resource);
+        for (def.cost.amount = Math.max(standard.cost.amount + 2,low); def.cost.amount <= high; def.cost.amount++) {
+            if (price(def) <= price(standard)) continue;
+            errors = skillDefErrors(def,content,state);
+            if (!errors.length) return { def, errors };
+            break; // an extra feature can require the next complexity
+        }
+    }
+    return {errors};
 }
 
 /** The second protection a defense takes on (the validator's pairs: never a Barrier with a DEF bonus). */

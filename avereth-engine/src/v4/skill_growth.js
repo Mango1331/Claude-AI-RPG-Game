@@ -26,7 +26,8 @@
 import { skillOf, resolvedSkill } from '../content.js';
 import { clone, hash32 } from '../util.js';
 import { defineSkill, learnSkill, skillFightQualifies, skillDefErrors, rankBar } from '../skills.js';
-import { developSkill, STEPS, STEP_ORDER, techniqueShape } from '../skill_composer.js';
+import { passiveSnapshot, skillCostAmount } from '../passives.js';
+import { developSkill, guardedStyle, STEPS, STEP_ORDER, techniqueShape } from '../skill_composer.js';
 import { growthOf, after, inFight } from './growth.js';
 
 const D = (content) => content.rules.growth?.development || {};
@@ -81,7 +82,7 @@ export function developmentEvents(state, content, enc) {
 function shapes(state, content) {
     const sheet = state.entities.pc.sheet;
     const ids = [...Object.keys(sheet.skills || {}), ...(sheet.skill_history || []).map((h) => h.id)];
-    return new Set([...ids.map((id) => techniqueShape(skillOf(content, id, state))), ...skillOffers(state).map((d) => techniqueShape(d.skill))].filter(Boolean));
+    return new Set([...ids.map((id) => techniqueShape(skillOf(content, id, state))), ...skillChoices(state).map((d) => techniqueShape(d.skill))].filter(Boolean));
 }
 
 /** The combination of two Skills used one after the other: one of them taking on what the other did, or null. */
@@ -233,12 +234,16 @@ function guardAlternative(s,content,base,ev,def,id) {
     if (ev.kind!=='evolution' || ev.step!=='rank' || !base?.attack ||
         !base.tags?.includes('Precision') || !base.tags.includes('Mobility') ||
         new Set(ev.fights).size<(D(content).evolution_fights ?? 2)) return null;
-    const alt=developSkill(s,content,base,'riposte',{rank:def.rank,
-        origin:{kind:'evolution',note:'Guarded follow-through · '+ev.why}});
-    const k=alt.def;
-    if (alt.errors.length || !k || k.id===def.id || k.name===def.name || k.cost.amount<=def.cost.amount ||
-        !k.effects.some(e=>e.kind==='post_attack_temp_def') || shapes(s,content).has(techniqueShape(k))) return null;
+    const mods = passiveSnapshot(s.entities.pc.sheet,content)?.cost;
+    const {def:k, errors} = guardedStyle(s,content,def,skill => skillCostAmount(content,skill,5,mods,true));
+    if (errors.length) return {stop:errors.join(', ')};
+    if (shapes(s,content).has(techniqueShape(k))) return {stop:'Guarded technique already held or offered'};
     return {id:id+'.guard',skill:k};
+}
+
+// Only new rank claims carry this revision. An equipment change cannot change it.
+function rankRevision(base,ev,offer) {
+    return hash32(JSON.stringify([base,ev.key,ev.fights,offer.skill,offer.alternative?.skill]));
 }
 
 /** The offers of these drafts with the Forge's names (entries by key; else the fallback). {events, offers} */
@@ -260,8 +265,12 @@ export function offerSkills(state, content, drafts, entries = {}) {
         const id = `dec.skill.${String(ev.key).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')}`.slice(0, 80);
         const base = skillOf(content, ev.skill, s);
         const decision = { id, kind: 'skill', what: def.name, at: null, turn: s.turn, evidence: ev.key, development: ev.kind, skill: clone(def), ...(d.replaces ? { replaces: d.replaces, replaces_name: base?.name || d.replaces } : {}) };
-        const alternative=guardAlternative(s,content,base,ev,def,id);
-        if(alternative) decision.alternative=alternative;
+        const style=guardAlternative(s,content,base,ev,def,id);
+        const alternative=style?.skill ? style : null;
+        if (alternative) decision.alternative=alternative;
+        if (style?.stop) decision.styleStop=style.stop;
+        if (style)
+            decision.rankRevision=rankRevision(base,ev,decision);
         const ev2 = [{ t: 'growth.offered', d: { key: ev.key, decision: id } }, { t: 'decision.opened', d: { decision } }];
         try {
             s = after(s, ev2);
@@ -304,6 +313,12 @@ export function acceptSkill(s, content, ref) {
     // Old offers lack the catalogue family. The evidence names the actual
     // parent, which may itself be dynamic. Only evolutions replace it.
     const parent = skillOf(content, ev.skill, s);
+    if (offer.rankRevision && (ev.decision !== offer.id || offer.replaces !== ev.skill ||
+        ev.kind !== 'evolution' || ev.step !== 'rank' || !parent || (parent.rank || 'F') !== 'F' ||
+        new Set(ev.fights).size < (D(content).evolution_fights ?? 2) ||
+        rankRevision(parent,ev,offer) !== offer.rankRevision ||
+        shapes({...s,decisions:s.decisions.filter(d=>d.id!==offer.id)},content).has(techniqueShape(def))))
+        return no('this rank claim or technique has changed');
     const inherited = !parent?.basic && !parent?.weapon_attack && parent?.weapon_families;
     if (selected.weapon_families === undefined && (def.weapon_families || inherited)) {
         const root = parent?.base_skill || parent?.id;
@@ -361,7 +376,8 @@ export function declineSkill(s, content, ref) {
 export function skillOfferLines(state, content) {
     const sheet = state.entities?.pc?.sheet;
     if (!sheet) return [];
-    const lines = skillChoices(state).map((d) => `POSSIBLE SKILL — ${developmentText(d.skill)}${d.replaces ? ` · it would replace ${d.replaces_name} (his Proficiency kept; ${d.replaces_name} his no longer) · previously ${developmentText(skillOf(content,d.replaces,state))} · P${sheet.skills[d.replaces]?.prof || 1} kept, 0 PP` : ' · a new Skill beside his others'} · ${d.alternative ? 'choose one · #skills accept '+d.id : 'not his yet: accept or decline it ('+d.id+')'}`);
+    const price = k=>skillCostAmount(content,k,5,passiveSnapshot(sheet,content)?.cost,true);
+    const lines = skillChoices(state).map((d) => `POSSIBLE SKILL — ${developmentText(d.skill)}${d.replaces ? ` · it would replace ${d.replaces_name} (his Proficiency kept; ${d.replaces_name} his no longer) · previously ${developmentText(skillOf(content,d.replaces,state))} · P${sheet.skills[d.replaces]?.prof || 1} kept, 0 PP` : ' · a new Skill beside his others'} · ${d.alternative ? 'P5 now '+price(d.skill)+' '+d.skill.cost.resource.toUpperCase()+' · choose one · #skills accept '+d.id : 'not his yet: accept or decline it ('+d.id+')'}`);
     for (const d of skillOffers(state)) if (d.alternative)
         lines.push(`Decline both styles permanently and keep ${d.replaces_name}: #skills decline ${d.id}`);
     for (const h of sheet.skill_history || []) lines.push(`- evolved: ${h.name || skillOf(content, h.id, state)?.name || h.id} → ${skillOf(content, h.evolved_to, state)?.name || h.evolved_to}`);

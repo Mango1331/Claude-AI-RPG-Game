@@ -34,7 +34,7 @@ export function peopleModel(s, content) {
         return {
             id, label: knownHandle(s, content, id), kind: e.kind,
             role: e.kind === 'npc' ? knownRole(s, id) : null,
-            band: dead ? null : s.scene.positions?.[id]?.band || null, awareness: dead ? null : awarenessOf(s, id), dead, hostile,
+            band: dead ? null : s.scene.positions?.[id]?.band || null, awareness: dead ? null : awarenessOf(s,id,content), dead, hostile,
             party: member && member.mode !== 'left' ? member.mode : null,
             agreements: between.open.map((t) => t.text), history, moments,
             actions: {

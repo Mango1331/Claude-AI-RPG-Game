@@ -201,6 +201,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         && s.mode !== 'creation' && !s.encounter && !s.pending_combat?.length;
     function updateRest(_event,block=blocked()) {
         const field = textarea(), selected = draft(), n = restMinutes();
+        if(selected && rest.open)hub.closeForTurn();
         const reason = block || (generating && 'Narration in progress.')
             || (selected && 'Send or remove the prepared action first ' + selected.label)
             || ((field.disabled || field.readOnly) && 'Input locked.')
@@ -235,6 +236,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     function sendPause(kind) {
         if (!canRestHere(state()) || updateRest() || (kind==='wait' ? waiting : startRest)?.disabled) return;
         const field = textarea();
+        hub.closeForTurn();
         field.value = '#'+kind+' ' + (restUntil() || restMinutes());
         field.dispatchEvent(new Event('input', {bubbles:true}));
         document.getElementById('send_but')?.click();

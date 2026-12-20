@@ -133,7 +133,7 @@ export function presentModel(s, content) {
         const role = e.kind === 'npc' ? knownRole(s, id) : null;
         const member = s.party?.members?.[id];
         return { id, label: knownHandle(s, content, id), kind: e.kind, role, dead, hostile: !dead && sideOf(s, id) === 'hostile',
-            band: dead ? null : s.scene.positions?.[id]?.band || null, awareness: dead ? null : awarenessOf(s, id),
+            band: dead ? null : s.scene.positions?.[id]?.band || null, awareness: dead ? null : awarenessOf(s,id,content),
             party: member && member.mode !== 'left' ? member.mode : null };
     });
     // E7 (F2): a free object on the ground is taken at once (#take, the handler's own checks); a ware on sale is bought

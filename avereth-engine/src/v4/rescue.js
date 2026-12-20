@@ -31,7 +31,7 @@ export function rescueCourierEvents(s,content,ref) {
     const guard=s.objects[ref]?.fieldCargo?.guard;
     const dangerRef=s.scene.present.find(who=>(!guard || who===guard) && s.entities[who]?.special && s.entities[who].status==='alive' &&
         !s.scene.concealed?.includes(who));
-    const entity={id,kind:'npc',name:profile.name,descriptors:[...profile.descriptors],
+    const entity={id,kind:'npc',name:profile.name,appearance:profile.appearance,descriptors:[...profile.descriptors],
         status:'alive',at,location:s.scene.location,template:profile.template,sheet,
         courier:{ref,goalRef,at,...dangerRef?{dangerRef}:{}},source:{why:'courier',ref}};
     const events=[{t:'entity.created',d:{entity}},{t:'scene.entered',d:{id,band:'SHORT'}},

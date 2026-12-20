@@ -24,7 +24,7 @@ export function pools(m, state, content) {
     const kit = gearSummary(state, content);
     const gear = kit.length ? `<div class="avr-kit">${kit.map(g =>
         `<button type="button" data-avs-open="inventory" data-avs-focus="${esc(g.slot)}" title="${esc([g.name, g.effects].filter(Boolean).join(' · '))}"><i class="avr-art avr-${g.icon}" aria-hidden="true"></i>
-            <span><span>${esc(g.name)}</span><b>${esc(g.effects)}</b></span></button>`).join('')}</div>` : '';
+            <span><span>${esc(g.name)}</span><b>${esc(g.brief || g.effects)}</b></span></button>`).join('')}</div>` : '';
     const badge = (count, label, focus) => count ? `<button type="button" data-avs-open="character" data-avs-focus="${focus}"><b>${esc(count)}</b> ${label}</button>` : '';
     const growth = m.offers || m.freePoints ? `<span class="avr-badges">
         ${badge(m.freePoints, m.freePoints === 1 ? 'Point' : 'Points', 'points')}

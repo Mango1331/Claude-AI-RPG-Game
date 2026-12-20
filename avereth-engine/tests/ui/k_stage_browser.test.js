@@ -33,6 +33,10 @@ test('Bell Vale in Chromium · visible warning, player draft, then committed rop
     await page.evaluate(()=>window.__u38.play());
     const receipt=page.locator('.ac-cover-play');
     await receipt.filter({hasText:'Secured'}).waitFor();
+    assert.match(await receipt.innerText(),/Secured · 2 of 3/);
+    const bounds=await page.locator('.ac-arena').boundingBox(), marker=await receipt.boundingBox();
+    assert.ok(marker.x>=bounds.x && marker.x+marker.width<=bounds.x+bounds.width);
+    assert.ok(marker.y+marker.height<=bounds.y);
     assert.match(await page.locator('.ac-report').innerText(),/Rope secured/);
     if(process.env.AVERETH_K_SCREENSHOTS)await page.screenshot({path:'/tmp/k-rope.png'});
     await page.locator('[data-ac-skip]').click();

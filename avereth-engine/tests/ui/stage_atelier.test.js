@@ -88,6 +88,23 @@ test('Outfit · only a matching, active booking can name the new equipment',()=>
     assert.equal(prose.extra,undefined);
 });
 
+test('Command captions · reload preserves the original and ignores stale event labels',()=>{
+    for(const [mes,label] of [['#party help npc.someone -> loc.home','Offer to cover an escape'],
+        ['#rest 180','Rest · 180 min'],['#skills accept dec.test','Choose skill · Fire &amp; Ice']]){
+        const record={input_hash:hash32(mes),command:{},events:[{t:'skill.evolved',d:{name:'Fire & Ice'}}]};
+        const expected=structuredClone(record),m={is_user:true,mes,extra:{avereth:record}};
+        assert.ok(restoreStoredReply([m],0,content));
+        assert.equal(m.extra.display_text,label);
+        assert.equal(restoreStoredReply([m],0,content),false);
+        assert.equal(m.mes,mes);
+        assert.deepEqual(rec(m),expected);
+        m.mes='#skills accept dec.changed';
+        restoreStoredReply([m],0,content);
+        assert.equal(m.extra.display_text,'Choose skill');
+    }
+    assert.equal(restoreStoredReply([{is_user:true,mes:'#winter falls.'}],0,content),false);
+});
+
 test('M6 · a confirmation belongs to the turn that produced the preview', () => {
     const {state} = read();
     const changes = [['weapon', staff]];

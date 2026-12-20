@@ -13,7 +13,7 @@ import { actionStatusView } from './src/action_status.js';
 //   * Lore Bridge           -> the current realm and location as World Info scan text (never part of the prompt), so
 //                              the narrator card's lorebook (lorebook/, docs/LOREBOOK.md) activates the right entries
 import { loadContentPack } from './src/content.js';
-import { foldBlock, ensureCampaign, hasCampaign, hasStoredCampaign, projectPromptHistory, messageEvents, lastPlayerIndex, lastReplyIndex, showPanel, isOutfit, showOutfit, rec, setRec } from './src/host.js';
+import { foldBlock, ensureCampaign, hasCampaign, hasStoredCampaign, projectPromptHistory, messageEvents, lastPlayerIndex, lastReplyIndex, showPanel, isPlayerCommand, showPlayerCommand, rec, setRec } from './src/host.js';
 import { RECORD_V4, prepareGenerationAsync, commentRound, processReplyAny, runExtraction, applyExtraction, pendingExtraction, reopenExtraction, rereadableReply, campaignRuntime, campaignSupport, onEditedV4, onSwipedV4, restoreStoredReply, refreshRevisionDisplay, restoreEditedView, perfSummary } from './src/v4/runtime.js';
 import { commentedPanel } from './src/v4/combat_director.js';
 import { createNarratorRecovery, narratorProviderResponse, providerResponseError } from './src/v4/narrator_recovery.js';
@@ -510,7 +510,7 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
             // the command line is UI, not story: hide it from future prompts (like /hide) and answer as a System panel
             c.chat[r.index].is_system = true;
             document.querySelector(`#chat .mes[mesid="${r.index}"]`)?.setAttribute('is_system', 'true');
-            if (showOutfit(c.chat[r.index], content)) rerender(c, r.index);
+            if (showPlayerCommand(c.chat[r.index], content)) rerender(c, r.index);
             if(!type || type==='normal')stage?.book(c.chat,r.index);
             const text = r.panels.join('\n\n');
             const panel = postPanel(text, r.hud);
@@ -736,8 +736,8 @@ async function onNativeEditRendered(messageId) {
     // Cancel also renders the raw command and emits MESSAGE_UPDATED, without MESSAGE_EDITED.
     // Re-project only the current row. A cancellation never needs a new save.
     if (!msg || updatedEdits.get(msg) !== generationRequest) {
-        if (isOutfit(msg) && settings().enabled && playable(c.chat)) {
-            showOutfit(msg, content);
+        if (isPlayerCommand(msg) && settings().enabled && playable(c.chat)) {
+            showPlayerCommand(msg, content);
             rerender(c, id);
         }
         return;
@@ -1090,7 +1090,7 @@ function runBackground(chatChanged) {
         // Also mark saved comments and clear the marker when ST reuses a row on swipe.
         row?.classList.toggle('avereth-comment', !!(active && msg?.is_system && !msg.is_user && msg.extra?.avereth_comment));
         if (!active) return;
-        if (isOutfit(msg) && ev.MESSAGE_UPDATED) c.eventSource.makeLast?.(ev.MESSAGE_UPDATED, onNativeEditRendered);
+        if (isPlayerCommand(msg) && ev.MESSAGE_UPDATED) c.eventSource.makeLast?.(ev.MESSAGE_UPDATED, onNativeEditRendered);
         if (restoreStoredReply(now.chat, id, content, projection)) rerender(now, id);
     }
     function restoreVisible() {

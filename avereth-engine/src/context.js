@@ -1,5 +1,5 @@
 import {rescueLine} from './v4/rescue.js';
-import {fieldView,fieldContactText} from './v4/battlefield.js';
+import {fieldView,fieldContactText,fieldContinuity} from './v4/battlefield.js';
 import {visibleToPc,observedRecord} from './party_line.js';
 import {visiblePatterns,swarmCue} from './v4/monster_patterns.js';
 import { linkReceipt } from './v4/links.js';
@@ -1273,7 +1273,7 @@ export function buildContext(state, content, opts = {}) {
         return state.encounter?.combatants[r.personRef]?.current.departure && r.phase==='agreed' ?
             text+' · departure announced, escape unresolved.' : text;
     });
-    add('combat', [combatBlock(state, content, opts),...departures].filter(Boolean).join('\n'), 0);
+    add('combat', [combatBlock(state, content, opts),fieldContinuity(state),...departures].filter(Boolean).join('\n'), 0);
     if (state.party) add('party','PARTY AGREEMENTS (engine)\n'+partySummary(state).join('\n'),1);
     if (!npcFight && (opts.outcome?.c || opts.outcome?.auth?.c)) {
         const known = Object.values(state.quests || {}).filter(q => q.kind === 'guild_contract');

@@ -3,7 +3,7 @@ import {fieldView} from '../../v4/battlefield.js';
 // Read-only hand-offs for the combat HUD and its successor. A result is derived from one
 // committed message, never from a preview, the rolling log or a replay of the dice.
 import {availableActions,actionLabel,actionBands,validateActionSelection} from '../../action_input.js';
-import {relation,visibleToPc,projectMove} from '../../party_line.js';
+import {recentlyAlert,relation,visibleToPc,projectMove} from '../../party_line.js';
 import {skillOf} from '../../content.js';
 import {deriveCharacter} from '../../derived.js';
 import {skillCostAmount,passiveTotals} from '../../passives.js';
@@ -51,7 +51,7 @@ export function combatView(state,revision,content,{relativeTo='pc',menu=availabl
         const where=x==null?{dx:null,steps:null,band:cur?.band??pos?.band??null}:relation(line,origin,id);
         return {id,label:label(id),role,status,x,swarm:swarmCue(c),...where,cover:cur?.cover || pos?.cover || 'none',
             ...((role==='hostile' || role==='spectator' && targets.has(id)) &&
-                (status==='active' || status==='present') ? {awareness:awarenessOf(state,id),wary:!!state.entities[id]?.wary} : {}),
+                (status==='active' || status==='present') ? {awareness:awarenessOf(state,id,content),wary:recentlyAlert(state,id,content)} : {}),
             sidestep:!!cur?.effects?.some(e=>e.kind==='sidestep'),
             target:!member && (targets.has(id) || spectators.includes(id)),
             movement:targets.has(id) && (!line || ['closer','away'].some(dir=>!projectMove(enc,'pc',dir,id,{state}).illegal)),

@@ -9,7 +9,7 @@ import {lastDose,hud,reload,skill} from './k_last_dose_lib.js';
 import {inject,say,walk,outcomeOf} from './patch8_lib.js';
 import {onEditedV4,prepareGenerationAsync} from '../../src/v4/runtime.js';
 import {validateActionSelection} from '../../src/action_input.js';
-import {cargoStatus,fieldProblems} from '../../src/v4/battlefield.js';
+import {fieldContinuity,cargoStatus,fieldProblems} from '../../src/v4/battlefield.js';
 import {cargoReceiver,recoveryBlocked} from '../../src/v4/field_cargo.js';
 import {secureChoice} from '../../src/v4/monster_patterns.js';
 import {goalState} from '../../src/v4/objectives.js';
@@ -91,6 +91,11 @@ async function settle({g,q},path) {
 
 test('S1–S4 · two real arrows, last dose saved, courier breaks out first, both paths, one fee',async()=>{
     const x=await lastDose(),{g,person,foe}=x;
+    assert.equal(g.state().entities[person].appearance,'woman with a braid');
+    assert.match(fieldContinuity(g.state()),/woman with a braid/);
+    const hidden=structuredClone(g.state());
+    hidden.scene.concealed=[person];
+    assert.doesNotMatch(fieldContinuity(hidden),/Ise Vale|braid/);
     const s1=save(g),two=shoot(x,'ranger.twin_shot');
     checkReload(g,two,'S1 wagon sighted');
     // Cross the edge before attacking: the same opening no longer consumes any stock.
@@ -121,6 +126,7 @@ test('S1–S4 · two real arrows, last dose saved, courier breaks out first, bot
     assert.ok(underway.encounter && underway.encounter.breakouts[person]);
     assert.equal(underway.rescues[person].phase,'travelling');
     assert.equal(underway.rescues[person].via,'breakout');
+    assert.match(fieldContinuity(underway),/woman with a braid · already left/);
     assert.ok(!underway.scene.present.includes(person));
     assert.equal(cargoStatus(underway).stock,1);
     await finish(x);
@@ -133,7 +139,29 @@ test('S1–S4 · two real arrows, last dose saved, courier breaks out first, bot
     assert.equal(g.state().rescues[person].arrivedAt,trip.due);
     assert.ok(trip.due<trip.deadline);
     const s4=save(g);
-    await exchange(g,'give');
+    // GPT-331-01, original D14 and provider reply 027. Even a ready rescue
+    // remains the player's decision after the other path becomes complete.
+    const give='I hand the sealed Bell Vale medicine case to Maren, the Guild clerk';
+    const {cargoRef:object}=cargoStatus(g.state());
+    const mixed=async text=>{
+        const r=await quiet(()=>say(g,text,
+            {type:'give',object,qty:null,to:cargoReceiver(g.state(),g.state().objects[object]),quote:give},
+            {type:'quest.turn_in',quest:x.q.id,partial:null,needs:1,quote:give}));
+        if(r.action==='context')await g.reply('Maren accepts the case.');
+        reload(g);
+        assert.equal(cargoStatus(g.state()).phase,'received');
+    };
+    assert.match(fieldContinuity(g.state()),/already here.*\nCarrying 1 of 3/);
+    await mixed(give+' and collect my reward.');
+    assert.deepEqual(settled(g,x.q),[x.q.settle.full.pay_gold]);
+    for(const text of [give+' but do not turn in the contract.',give+'.']){
+        restore(g,s4);
+        const {gold,xp}=g.state().entities.pc.sheet;
+        await mixed(text);
+        const sheet=g.state().entities.pc.sheet;
+        assert.deepEqual([sheet.gold,sheet.xp,g.state().quests[x.q.id].status],[gold,xp,'active']);
+        assert.match(fieldContinuity(g.state()),/received 1 of 3 doses/);
+    }
     const receipt=await settle(x,'rescue');
     assert.deepEqual(receipt.metPaths,['medicine','rescue']);
     restore(g,s4);

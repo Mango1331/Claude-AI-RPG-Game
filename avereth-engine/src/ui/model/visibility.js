@@ -1,14 +1,14 @@
 // Display only. Never pass a projected label or a filtered roster to the simulation as world truth.
 import { lookOf, truth } from '../../knowledge.js';
-import { visibleToPc } from '../../party_line.js';
+import { visibleToPc, recentlyAlert } from '../../party_line.js';
 import { groundAccess } from '../../v4/features.js';
 import { sceneHandle } from '../../v4/scene_handles.js';
 
 export const visibleHere = (s, id) => !!s.entities?.[id] && !!s.scene?.present?.includes(id) && visibleToPc(s, id);
 // Missing or stale information cannot imply that a target is unaware.
-export function awarenessOf(s,id) {
+export function awarenessOf(s,id,content) {
     const level=visibleHere(s,id) && s.scene.awareness?.[id];
-    return ['aware','unaware','suspicious'].includes(level)?level:'unknown';
+    return ['aware','unaware','suspicious'].includes(level)?level:visibleHere(s,id) && recentlyAlert(s,id,content)?'aware':'unknown';
 }
 export const visiblePeople = (s) => (s.scene?.present || []).filter(id => id !== 'pc' && visibleHere(s, id));
 

@@ -339,13 +339,13 @@
     background:radial-gradient(ellipse at 50% 80%,#09121380,transparent 71%)
 }
 #avs-scene .ac-field .ac-lane .ac-stack .ac-art {
-    display:flex;width:100%;height:auto;flex:1 1 0;min-height:40px;align-items:end;justify-content:center;
+    display:flex;width:100%;height:auto;flex:1 1 0;min-height:0;align-items:end;justify-content:center;
 }
 #avs-scene .ac-field .ac-lane .ac-stack .ac-art svg {
     display:block;height:100%;width:auto;max-height:300px;max-width:100%;flex:none;object-fit:contain;object-position:bottom;
 }
 #avs-scene .ac-field .ac-stack .ac-caption{
-    min-width:min(100%,108px);max-width:100%;padding:4px 6px;gap:1px;line-height:1.16;flex:none
+    position:relative;z-index:4;background:#10181df7;min-width:min(100%,108px);max-width:100%;padding:4px 6px;gap:1px;line-height:1.16;flex:none
 }
 #avs-scene .ac-field .ac-stack .ac-caption :is(small,strong):empty{display:none}
 #avs-scene .ac-field .ac-stack .ac-caption b{overflow-wrap:anywhere}
@@ -424,9 +424,18 @@
 .avs-combat .ac-cover-gap[data-crossing] {color:#b4ffed;background:linear-gradient(transparent 46%,#92eddd66 49%,transparent 51%)}
 .avs-combat .ac-cover-gap svg {width:clamp(54px,9cqw,100px);height:auto;max-height:30cqh}
 .avs-combat .ac-cover-gap[data-list] svg {width:43px}
-.avs-combat .ac-cover-play {position:absolute;top:88%;z-index:2;pointer-events:none;transform-origin:50% 100%}
-.avs-combat .ac-cover-play b {white-space:nowrap;background:#131d25d9;border-radius:4px;padding:2px 6px}
-.avs-combat .ac-cover-play svg {width:clamp(43px,12cqw,124px);height:auto;max-height:25cqh}
+/* Keep terrain outside the actor and vitals planes during camera moves. */
+.avs-combat .ac-arena:has(.ac-cover-play) {margin-top:62px}
+.avs-combat .ac-cover-play {
+    position:absolute;top:-62px;z-index:8;pointer-events:none;transform:translateX(-50%);
+    flex-direction:row;gap:4px;padding:3px 7px;background:#131d25f5;border:1px solid #9a8052;border-radius:6px
+}
+.avs-combat .ac-cover-play::after {
+    content:"";position:absolute;top:100%;left:calc(50% + var(--tip) - 5px);
+    border:5px solid transparent;border-top:7px solid #edc97c
+}
+.avs-combat .ac-cover-play b {white-space:nowrap}
+.avs-combat .ac-cover-play svg {width:56px;height:43px}
 
 /* A telegraph can span two lines in a shared window. Keep controls on their own row. */
 .avs-combat .ac-signal {

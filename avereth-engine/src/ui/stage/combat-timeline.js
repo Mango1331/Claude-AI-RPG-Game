@@ -62,7 +62,9 @@ export function combatResult(api) {
     const cast=result.cast.map(f=>{
         const actor=state.entities[f.id],pc=f.id==='pc';
         const fallen=actor?.kind==='creature' && result.timeline.some(h=>h.kind==='hit' && h.target===f.id && h.defeated);
-        const usePrior=before && ((pc && struckFirst) || (fallen && !state.scene.concealed.includes(f.id)));
+        // The receipt depicts the participant before departure, when still visible.
+        const departed=!pc && before?.scene.present.includes(f.id) && !state.scene.present.includes(f.id);
+        const usePrior=before && ((pc && struckFirst) || ((fallen || departed) && !state.scene.concealed.includes(f.id)));
         return portrait(usePrior ? before : state,api.chat || [],{...f,label:name(f.id),kind:pc?'pc':actor?.kind==='creature'?'monster':'npc',
             role:pc?actor?.sheet?.class:null},api.content);
     });

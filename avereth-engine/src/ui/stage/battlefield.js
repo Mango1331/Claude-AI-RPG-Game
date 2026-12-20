@@ -38,23 +38,30 @@ export function receiptMarker(stage,field,reduced) {
     node.className='ac-cover-play';
     stage.append(node);
     let stock=field.stock, prior=null;
-    return (beat,t,x)=>{
+    let half=0;
+    return (beat,t,x,width)=>{
         const impacts=beat.hits.map(h=>h.fieldImpact).filter(Boolean);
         if (beat.e.kind==='steal' && beat.e.fieldImpact) impacts.push(beat.e.fieldImpact);
         const first=impacts[0],last=impacts.at(-1), age=t-beat.contact;
         const secure=beat.e.kind==='secure';
         const contact=age>=0 && (last || secure);
         if (contact && last?.after!=null) stock=last.after;
-        const title=secure && contact?'Secured':contact && last.bypass?'↷ Bypass':
+        const amount=field.kind==='stone'?'Stone':stock+' of '+field.capacity;
+        const title=secure && contact?'Secured · '+amount:contact && last?.bypass?'↷ '+amount:
             contact && first.spent?first.before+' → '+stock:
-            field.kind==='stone'?'Stone':stock+' of '+field.capacity;
+            amount;
         if (title!==prior) {
             prior=title;
-            node.innerHTML=fieldArt(field,stock)+'<b>'+title+'</b>';
+            node.dataset.stock=stock??'';
+            node.innerHTML=fieldArt(field,stock)+'<b>'+title+'<br>x '+Math.floor(field.edge)+' | '+Math.ceil(field.edge)+'</b>';
+            half=node.offsetWidth/2+5;
         }
-        node.style.left=x+'px';
+        // The badge stays inside the film. The pointer tracks the real edge.
+        const center=Math.min(width-half,Math.max(half,x));
+        node.style.left=center+'px';
+        node.style.setProperty('--tip',Math.max(5-half,Math.min(half-5,x-center))+'px');
         const pulse=contact && !reduced && !last?.bypass ? Math.max(0,1-age/410) : 0;
         node.style.filter=pulse?'brightness('+(1+pulse)+')':'';
-        node.style.transform='translate(-50%,-100%) rotate('+(pulse*Math.cos(age/28)*6)+'deg)';
+        node.firstElementChild.style.transform='rotate('+(pulse*Math.cos(age/28)*6)+'deg)';
     };
 }

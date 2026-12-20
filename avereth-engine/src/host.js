@@ -501,6 +501,63 @@ const displayEsc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '
 
 export const isOutfit = (msg) => msg?.is_user && /^\s*#outfit\b[^#]*$/i.test(msg.mes);
 
+// UI projection only. Neither commands nor IDs are rewritten in mes or events.
+const commandLabels = new Map(Object.entries({
+    party:'Manage party', skills:'Review skills', class:'Review class', workshop:'Visit workshop',
+    rest:'Rest', wait:'Wait', equip:'Equip item', unequip:'Remove equipment', quiver:'Manage arrows',
+    passives:'Manage passives', practice:'Practice', take:'Pick up item', give:'Hand over item',
+    drop:'Put down item', use:'Use item', field:'Inspect the field', go:'Travel', quest:'Review contract',
+    quests:'Review contracts', npc:'Inspect person', stats:'Review attributes', trade:'Trade',
+    inventory:'Inspect inventory', bag:'Inspect inventory', status:'Check status', item:'Inspect item',
+    assign:'Assign attributes', skill:'Inspect skill', feats:'Review feats', domain:'Inspect domain',
+    equipment:'Check equipment', effects:'Check effects', effect:'Inspect effect', combat:'Review combat',
+    log:'Read log', journal:'Read journal', audit:'Review event log', system:'Ask about the rules',
+    abandon:'Abandon contract', goal:'Review goal', goals:'Review goals', pay:'Confirm payment', map:'Open map', help:'Show help', board:'Read Guild board'
+}));
+const actions = new Map(Object.entries({
+    'party help':'Offer to cover an escape', 'party invite':'Invite a companion',
+    'party dismiss':'Dismiss companion', 'skills link':'Link skills',
+    'skills accept':'Choose skill', 'skills decline':'Decline skill', 'class choose':'Choose class',
+    'class later':'Postpone class choice', 'class renew':'Renew class choices',
+    'passives accept':'Choose passive', 'passives decline':'Decline passive',
+    'quiver fill':'Fill quiver', 'quiver use':'Select ammunition', 'quiver load':'Load arrows',
+    'quiver unload':'Unload arrows', 'quiver recover':'Recover arrows', 'workshop order':'Commission equipment',
+    'workshop collect':'Collect paid order', 'workshop recover':'Recover workshop deposit'
+}));
+export function isPlayerCommand(m) {
+    const cmd=m?.is_user && /^\s*#([a-z]+)\b/i.exec(m.mes)?.[1]?.toLowerCase();
+    return !!cmd && (cmd==='outfit' || commandLabels.has(cmd) || !!rec(m)?.command);
+}
+export function showPlayerCommand(msg,content) {
+    if(isOutfit(msg))return showOutfit(msg,content);
+    if(!isPlayerCommand(msg))return false;
+    const r=rec(msg), valid=activeMessage(msg) && !msg.avereth_unplayed && r?.input_hash===hash32(msg.mes);
+    const events=valid?messageEvents(msg):[];
+    const data=type=>events.find(e=>e.t===type)?.d;
+    const parts=msg.mes.trim().split('#').slice(1);
+    const label=parts.map(part=>{
+        const [cmd,arg,option]=part.trim().toLowerCase().split(/\s+/);
+        const key=cmd+' '+arg;
+        if(cmd==='rest'||cmd==='wait')return commandLabels.get(cmd)+(/^\d+$/.test(arg)?' · '+arg+' min':arg==='until' && /^(morning|dawn|evening|night|noon)$/.test(option)?' until '+option:'');
+        if(key==='skills link' && option==='off')return 'Disable skill link';
+        const title=actions.get(key)||commandLabels.get(cmd)||'Game command';
+        if(parts.length!==1)return title;
+        let detail;
+        if(cmd==='class')detail=data('class.evolved')?.profile?.name;
+        if(cmd==='skills')detail=data('skill.evolved')?.name || data('skill.defined')?.skill?.name;
+        if(key==='skills link'){
+            const names=data('growth.linked')?.choice?.key?.split('+').map(k=>content?.skills?.get(k.split('@')[0])?.name);
+            if(names?.length===2 && names.every(Boolean))detail=names.join(' + ');
+        }
+        if(cmd==='workshop')detail=data('order.accepted')?.order?.profile?.title || data('object.created')?.object?.name;
+        return title+(detail?' · '+detail:'');
+    }).join(' · ');
+    const text=(!activeMessage(msg)?'[AVERETH · Inactive revision]\n\n':'')+displayEsc(label)+(msg.avereth_unplayed?' · pending':'');
+    if(msg.extra?.display_text===text)return false;
+    (msg.extra??={}).display_text=text;
+    return true;
+}
+
 /** Project the host's visible line without decoding the request or changing the input hash.
  * The host may first render the request before the interceptor has booked anything. */
 export function showOutfit(msg, content) {

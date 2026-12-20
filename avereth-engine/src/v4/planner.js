@@ -86,7 +86,7 @@ import { fieldOptions } from './field.js';
 // catalog id carries unlisted {kind, name, here} on its command (UNLISTED_RULE; Ruleset 2 only), here read from the end of
 // the last reply, now 1000 characters of it (recentText); the engine restores presence or existence before the handler
 // (src/v4/unlisted.js). No extra call; nothing else changed.
-export const PLANNER_VERSION = 'plan-c2.2-field';
+export const PLANNER_VERSION = 'plan-c2.3-handover';
 
 export const MECH_TYPES = ['secure','use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'field', 'other', 'clarify'];
 
@@ -175,6 +175,7 @@ export const CONTRACT_RULES = [
     'Guild contracts (these come before the rules above):',
     '- A contract (quest.<id> under QUESTS) and its contract slip (obj.slip.<id> under OBJECTS) are different things. A quest argument is always the quest id, never the slip\'s object id.',
     '- quest.turn_in is handing in a contract at a Guild hall (his words to the Guild or the desk), for its payout. Taking leave of the contract\'s client or recipient ("that\'s my part done then", "glad it arrived") is no turn_in: it is words. A turn_in he names on the way back ("I head back to the Guild to turn it in") is go plus quest.turn_in.',
+    '- Giving an object to the clerk, even at a Guild desk with a READY contract, is give alone. Never infer quest.turn_in from handing over goods. Only if he also asks to settle, submit or collect the reward, use both with separate verbatim quotes for each decision.',
     '- quest.turn_in is handing in a contract he has DONE at a Guild hall, for its payout. Handing back the slip of a contract he has not done, because he gives the job up or turned it down, is quest.abandon with the contract\'s quest id, never quest.turn_in.',
     '- quest.abandon only when he gives the contract up in this message: "I abandon the quest", "I give up this contract", "I cancel this job", handing its slip back at the desk. Saying he will do it later is no command: "I\'ll decline the quest myself", "I\'ll go cancel it at the Guild", "I\'ll hand the contract back", "I\'ll return the slip" are words, not the act.',
     '- The slip of a contract that is no longer active (given up or done), handed to someone: give {object: the slip, to: who takes it}; never a quest command.',

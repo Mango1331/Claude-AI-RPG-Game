@@ -6,7 +6,9 @@ import { testBrowser } from './browser.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PAGE = fs.readFileSync(path.join(ROOT, 'tools/living_stage/index.html'), 'utf8').replace('/tools/living_stage/preview.js', '/u38/preview.js');
 // the lab's mount (tools/living_stage/preview.js) with a sample's state; the send button books the line in the page
-const PREVIEW = `import {installActionComposer} from '/src/action_composer.js';
+// Register the same objective blocks as the ST runtime before reading archived quests.
+const PREVIEW = `import '/src/v4/quests/index.js';
+import {installActionComposer} from '/src/action_composer.js';
 import {loadContentPack} from '/src/content.js';
 import {installStage} from '/src/ui/stage/frame.js';
 import {remember} from '/src/ui/stage/preferences.js';

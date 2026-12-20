@@ -50,12 +50,14 @@ export function sheetSneakPct(sheet,content) {
     return armorSneakPct(category,effectiveStats(sheet,content).STR);
 }
 
-export function armorLine(piece,sheet,content) {
+export function armorLine(piece,sheet,content,{compared=false,compact=false}={}) {
     const category=armorClass(piece);
     if (!category) return '';
+    if(compared)return category+' armor'+(category==='Heavy'?' · lighter burden at STR 15+':'');
     const fitted=sheet && piece.kind==='gear' ? {...sheet,equipment:{...sheet.equipment,armor:{profile:piece}}} : sheet;
     const str=fitted ? effectiveStats(fitted,content).STR : 0;
     const quiet=armorSneakPct(category,str);
+    if(compact)return category+' · Sprint '+sprintCost(category,str)+' STA'+(quiet?' · Stealth AGI '+quiet+'%':'');
     return category+' armor · combat sprint '+sprintCost(category,str)+' STA'+
         (category==='Heavy' ? ' (5 below STR 15, 3 at STR 15+)' : '')+
         (quiet?' · stealth AGI '+quiet+'% near creatures (≤ MEDIUM)'+

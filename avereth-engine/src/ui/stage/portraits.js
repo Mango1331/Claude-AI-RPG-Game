@@ -1,3 +1,4 @@
+import {publicAppearance} from '../../v4/battlefield.js';
 import { resident } from './rig-resident.js';
 import { armorClass, itemOf, weaponOf } from '../../derived.js';
 import { hash32 } from '../../util.js';
@@ -115,7 +116,7 @@ export function portrait(s, chat, f, content) {
         return { ...f, grade, species: observed ? e.species : '', weapon:attack?.weapon===true ? propType(attack.name) : '' };
     }
     const label = [f.label,role].filter(Boolean).join(' ');
-    const look = witnessed ? String(e.traits || '').split(/[,;]|\bwith\b/i)[0] : '';
+    const look = publicAppearance(s,e) || (witnessed ? String(e.traits || '').split(/[,;]|\bwith\b/i)[0] : '');
     const dress = costume(look) || costume(label) || (witnessed && /\b(clerk|registrar)\b/i.test(label)
         ? deskCostume(chat, f.id, first) : '');
     const older=/\b(old|older|elderly|gr[ea]y-haired|fifty-odd|sixty-odd|seventy-odd)\b/i.test(look);

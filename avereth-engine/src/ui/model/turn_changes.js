@@ -1,3 +1,4 @@
+import {cargoNote,cargoStatus} from '../../v4/battlefield.js';
 // E4 (UI masterplan §6.5, D5, F6, GPR5): the turn card "Was hat sich geändert?" as a pure function of both records of a
 // turn and the folded states around them: the state before the player message, the state after its answer (a reply, or
 // the System panel of a system action), the player record (plan, authorization, resolutions) and the answer's record
@@ -78,6 +79,8 @@ export function turnChanges(before, after, player, answer, content) {
     const items = [], details = [];
     const add = (group, tone, text) => items.push({ group, tone, text });
     if (!before?.entities?.pc?.sheet || !after?.entities?.pc?.sheet) return { items, details, world: null };
+    const cargo=cargoStatus(after);
+    if(cargo && cargoNote(before)!==cargoNote(after))add('note','gold',cargoNote(after));
     const o = outcomeOf(player);
     const events = [...(player?.events || []), ...(answer?.events || [])];
     // a turn the engine did not take (an input refused before any booking)

@@ -1,5 +1,5 @@
 import { ammoFromName } from './ammo.js';
-import { fittedSheet, gearComparison } from '../gear_view.js';
+import { fittedSheet, gearComparison, burdenChanged } from '../gear_view.js';
 import { mintGear, gearFeature } from '../gear.js';
 // How a thing behaves when Alaric uses it (Patch 3, live run of 18.10.2026: "I use the flint and steel to make a small
 // light" was read as an unknown skill, and the use command would have used the flint up; the boar meat was one thing,
@@ -217,11 +217,11 @@ export function gearOfferWhy(content, line, profile) {
     return null;
 }
 
-export function gearText(profile, {feature=true}={}) {
+export function gearText(profile, {feature=true,burden=true}={}) {
     if (profile === null) return 'ordinary item; no combat stats';
     if (profile?.kind !== 'gear') return '';
     const stats = ['atk', 'matk', 'def', 'mdef'].filter(k => profile[k]).map(k => `${k.toUpperCase()} ${profile[k]}`).join(', ');
-    return [`${profile.rank} ${profile.slot}: ${stats}`,armorLine(profile),feature && gearFeature(profile)].filter(Boolean).join(' · ');
+    return [`${profile.rank} ${profile.slot}: ${stats}`,burden && armorLine(profile),feature && gearFeature(profile)].filter(Boolean).join(' · ');
 }
 
 export function equipmentComparison(state, content, p) {
@@ -234,7 +234,7 @@ export function equipmentComparison(state, content, p) {
     });
     const blocked = rankRefusal(content,sheet.level,p);
     const effects = blocked ? [] : gearComparison(state,content,p);
-    return [p.rank, p.quality, armorLine(p,sheet,content), ...stats, !effects.includes(gearFeature(p)) && gearFeature(p), ...effects, blocked].filter(Boolean).join(' · ');
+    return [p.rank, !p.gear_version && p.quality, armorLine(p,sheet,content,{compared:!blocked && burdenChanged(sheet,fittedSheet(sheet,p),content)}), ...stats, !effects.includes(gearFeature(p)) && gearFeature(p), ...effects, blocked].filter(Boolean).join(' · ');
 }
 
 /** MV-14 (.317): a piece he may wear that betters the worn one in its slot without losing anything (a hint, never put

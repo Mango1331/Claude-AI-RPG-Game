@@ -6,6 +6,10 @@ export function relation(line, from, to) {
     return {dx, steps, band:bands[Math.min(3,steps)]};
 }
 export const lineBand = (line,a,b) => relation(line,a,b).band;
+export function recentlyAlert(s,id,content) {
+    const w=s.entities[id]?.wary;
+    return !!w && s.clock.minute-(w.minute??0)<(content?.rules?.combat?.wary_min??360);
+}
 export const visibleToPc = (s,id) => id==='pc' || !s?.scene?.concealed?.includes(id);
 // A hit still happened when its source went out of sight. Keep the receipt
 // for visible recipients without the attacker's ID, technique or movement.

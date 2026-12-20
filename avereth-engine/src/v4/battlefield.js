@@ -4,7 +4,7 @@ export const wagonRef='anchor.w.vale.bell_wagon';
 export const fieldSites = {
     'vale-09c': {kind:'wagon',anchorRef:wagonRef,edge2:1,reverse:['vale-10b','town.crownheart'],
         capacity:3,guard:'anchor.w.vale.thorn',destination:'loc.alderwatch.guild_hall',interactions:['secure'],
-        noticeLevel:7,courier:{name:'Ise Vale',descriptors:['wounded road courier','torn blue sash'],
+        noticeLevel:7,courier:{name:'Ise Vale',appearance:'woman with a braid',descriptors:['wounded road courier','torn blue sash'],
             template:'guard',role:'warrior',level:5,healthShare:.45},
         name:'Sealed Bell Vale medicine case',desc:'Recover the surviving doses for the clerk at the Alderwatch Guild hall.'},
     'vale-09b': {kind:'stone',anchorRef:'anchor.w.vale.pippin_stone',edge2:1,reverse:['vale-08a','town.pippin']},
@@ -169,4 +169,38 @@ export function fieldContactText(hit) {
     const what=hit.before==null?'Stone':'Wagon';
     if (hit.bypass) return what+' bypassed';
     return hit.spent ? what+' · '+hit.before+' → '+hit.after+(hit.after===1?' dose':' doses') : what+' · partial cover';
+}
+
+// Public, authored description shared by the renderer and both language roles.
+// Existing receipts may predate the optional appearance on the person.
+export function publicAppearance(s,e) {
+    if(e?.kind!=='npc')return '';
+    const site=e.courier && fieldSites[s.places?.[e.courier.at]?.atlas];
+    return e.appearance || site?.courier?.appearance || '';
+}
+
+export function fieldContinuity(s) {
+    const lines=[];
+    for(const id of s.scene.present || []) {
+        const e=s.entities[id], look=publicAppearance(s,e);
+        if(!look || s.scene.concealed?.includes(id) || e.status!=='alive')continue;
+        lines.push([e.known_name||e.name,look,...(e.descriptors||[]),
+            s.rescues?.[id]?.phase==='arrived'?'already here after escape, no second entrance':'present'].join(' · '));
+    }
+    for(const trip of Object.values(s.rescues || {})) {
+        const id=trip.personRef, e=s.entities[id];
+        if(trip.phase!=='travelling' || trip.sourceRef!==s.scene.at ||
+            s.scene.present.includes(id) || s.scene.concealed?.includes(id))continue;
+        const look=publicAppearance(s,e);
+        if(look)lines.push([e.name,look,'already left, travelling independently'].join(' · '));
+    }
+    for(const a of Object.values(fieldSites)) {
+        if(a.kind!=='wagon')continue;
+        const lot=cargoStatus(s,a.anchorRef);
+        if(!lot || (lot.phase!=='carried' && (lot.phase==='received'?lot.destination:lot.at)!==s.scene.at))continue;
+        const stock=lot.stock;
+        lines.push(cargoNote(s,a.anchorRef));
+        if(stock<lot.capacity)lines.push('Missing doses are lost. An intact seal does not mean a full shipment.');
+    }
+    return lines.join('\n');
 }

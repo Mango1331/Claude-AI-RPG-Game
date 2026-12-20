@@ -206,7 +206,7 @@ function arm(j,type,c,plate,far,weapon,trim,shield,book) {
         ink(leather,'M-7 0Q0 -13 7 0L4 27H-5Z')+group(cuff(trim||plate||iron,27),'transform="scale(.82 1)"')+hand);
     const upper=ink(c[0],'M-9 -3 8 0Q11 10 7 22L5 30 -7 27 -9 13Z')+
         path(c[1],'M-8 9 8 7 8 19 -4 24Z')+path(c[2],'M-6 12 9 7 6 14 -1 19Z');
-    const shoulder=plate?pauldron(plate,false):ink(c[0],'M-13 12Q-15 -9 -3 -10L8 -8 12 11 0 18Z')+
+    const shoulder=plate?group(pauldron(plate,false),'transform="scale(1.2 1.12)"'):ink(c[0],'M-13 12Q-15 -9 -3 -10L8 -8 12 11 0 18Z')+
         path(c[1],'M-11 8 -9 -5 4 -6 10 5 0 13Z')+
         path(c[2],'M-10 4Q-7 -11 7 -5L8 4 0 10Z')+pen(gold,1.5,'M-12 9 0 14 11 8 M-8 3 0 10 8 3')+star(0,3);
     const rim=trim&&!plate?ink(trim[1],'M-12 0Q-4 -13 8 -7L12 0 7 -3 -4 -3Z')+
@@ -257,7 +257,7 @@ function person(type,j,weapon,look) {
     const head=ink(dark,'M-7 0 -6 -11 4 -11 6 0Z')+path('#c27b56','M-1 -8 4 -8 5 -1 -2 -3Z')+
         group(visage,'transform="translate(0 -5) scale(.73 .78)"');
     const sleeves=far=>resident?sleeveAndHand(j,far,c,look.skin):arm(j,type,c,plate,far,weapon,look?.armor,far?look?.shield:null,look?.book);
-    const neck=resident?ink('#f5e1b4','M-9 -52 5 -46 15 -52 13 -42 8 -37 5 -44 0 -37 -9 -43Z'):look&&rogue?foldedHood(c,look.armor):collar(c,plate,look?.armor);
+    const neck=resident?ink('#f5e1b4','M-9 -52 5 -46 15 -52 13 -42 8 -37 5 -44 0 -37 -9 -43Z'):look&&rogue&&!plate?foldedHood(c,look.armor):collar(c,plate,look?.armor);
     const sash=!resident&&look&&rogue?fastener('rogue',look.armor):'';
     // Cloth and plume follow through after the shoulder has settled.
     const scarf=j('scarf',-10,-49,

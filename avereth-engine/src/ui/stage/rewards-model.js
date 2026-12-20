@@ -35,7 +35,8 @@ export function gearSummary(s, content) {
         if (!eq[slot] || (typeof eq[slot] === 'string' && !content.items.has(eq[slot]))) return [];
         const gear = itemOf(eq[slot], content);
         if (!gear.name || gear.hidden) return [];
-        return [{ slot, name: gear.name, icon: emblem(gear, { ...gear, slot }), effects: [values(gear),armorLine(gear,s.entities.pc.sheet,content),gearFeature(gear.profile)].filter(Boolean).join(' · ') }];
+        const armor=armorLine(gear,s.entities.pc.sheet,content,{compact:true});
+        return [{ slot, name: gear.name, ...(armor?{brief:[values(gear),armor].filter(Boolean).join(' · ')}:{}), icon: emblem(gear, { ...gear, slot }), effects: [values(gear),armorLine(gear,s.entities.pc.sheet,content),gearFeature(gear.profile)].filter(Boolean).join(' · ') }];
     });
 }
 

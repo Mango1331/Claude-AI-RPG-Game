@@ -1,5 +1,5 @@
 import {useJourneyCompanion} from "./journey_reader.js";
-import {cargoNote} from './battlefield.js';
+import {cargoNote,fieldContinuity} from './battlefield.js';
 import { partySummary } from '../party.js';
 import { settledShares, openOf } from '../party_rewards.js';
 import { offerAvailability, paidHere, leftText, purchaseQuantityLimit } from './trade.js';
@@ -709,7 +709,7 @@ export function extractorCatalog(state, content, opts = {}) {
     const deadText = dead.length ? `\nRECENT DEAD (here, killed in the engine's fights; never a creature line, never alive, never fleeing): ${dead.map((id) => `${id} [${sceneHandle(state, content, id)}] (${personLabel(state, content, id)})`).join(' · ')}` : '';
     // Arch-P3/4 fix (§13.7.2; patch2 12, the THREADS budget): the person-line hint of KNOWN PERSON CONTINUITY in fewer words, same meaning
     return {
-        text: catalogText(c) + bandText + laterText + historyText + anchorText + deadText + goneText + threadText + `\nKNOWN PERSON CONTINUITY (not present; actual return: person {id, here:true}; naming: person {id, name}):\n${npcContinuity(state, opts.input || '').map(x => x.text).join('\n') || 'none relevant'}` + (`\nFREE HELP: only Guild contracts are formal quests. NPC help, agreements and thanks are ordinary world interactions.\nRECENT COIN HANDOVERS (sales/payouts/gifts already credited; use repeat_of for recounts):\n${(state.credits || []).map(x => `${x.id || x.gift?.id || 'historical credit'}: ${x.from || x.gift?.from || 'engine'}, ${x.gold} gold, ${x.gift?.why || x.for || x.quest || 'engine payment'}${x.gift?.said ? `; ${x.gift.said}` : ''}`).join('\n') || 'none'}`),
+        text: [catalogText(c),fieldContinuity(state)].filter(Boolean).join('\n') + bandText + laterText + historyText + anchorText + deadText + goneText + threadText + `\nKNOWN PERSON CONTINUITY (not present; actual return: person {id, here:true}; naming: person {id, name}):\n${npcContinuity(state, opts.input || '').map(x => x.text).join('\n') || 'none relevant'}` + (`\nFREE HELP: only Guild contracts are formal quests. NPC help, agreements and thanks are ordinary world interactions.\nRECENT COIN HANDOVERS (sales/payouts/gifts already credited; use repeat_of for recounts):\n${(state.credits || []).map(x => `${x.id || x.gift?.id || 'historical credit'}: ${x.from || x.gift?.from || 'engine'}, ${x.gold} gold, ${x.gift?.why || x.for || x.quest || 'engine payment'}${x.gift?.said ? `; ${x.gift.said}` : ''}`).join('\n') || 'none'}`),
         // .190 (place book): every place Alaric knows is a valid reference (the CATALOG above only ranks what is shown);
         // a visited hunting site of a completed contract the QUESTS line names stays valid (.188 Rogue #80)
         places: [...new Set([c.here.id, ...c.places.map((p) => p.id), ...(c.valid_places || [])].filter(Boolean))],

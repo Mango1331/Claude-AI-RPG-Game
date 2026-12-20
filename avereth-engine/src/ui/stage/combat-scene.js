@@ -256,7 +256,7 @@ export function createScene(host,api,result,score,variant) {
         const shift=a=>(.5+(a.x+camera-.5)*(spread?near/spread:1))*width;
         if (marker) {
             const x=.5+(slots.atEdge(result.field.edge)-.5)*zoom;
-            marker(b,t,Math.min(width-38,Math.max(38,shift({x}))));
+            marker(b,t,shift({x}),width);
         }
         const pair=!reduced && closeup(b,t,from,targets,shift);
         stage.style.setProperty('--ac-pan',camera*width+'px');

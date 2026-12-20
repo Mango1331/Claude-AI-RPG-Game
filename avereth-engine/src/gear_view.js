@@ -11,6 +11,11 @@ export function fittedSheet(sheet,p,patch={}) {
     return {...sheet,equipment:{...sheet.equipment,[p.slot]:item}};
 }
 
+export function burdenChanged(before,next,content) {
+    return [before.sta,next.sta].every(Number.isFinite) &&
+        (sheetSprintCost(before,content)!==sheetSprintCost(next,content) || sheetSneakPct(before,content)!==sheetSneakPct(next,content));
+}
+
 export function gearComparison(s,content,p,who='pc') {
     const before = s.entities[who]?.sheet;
     if (!before || !p?.slot) return [];
@@ -56,10 +61,9 @@ function afterSprint(state,content,who,sh,price,skill) {
 }
 
 function compareBurden(state,content,who,before,next) {
-    if (![before.sta,next.sta].every(Number.isFinite)) return [];
+    if (!burdenChanged(before,next,content)) return [];
     const was=sheetSprintCost(before,content), now=sheetSprintCost(next,content);
     const oldQuiet=sheetSneakPct(before,content), quiet=sheetSneakPct(next,content);
-    if (was===now && oldQuiet===quiet) return [];
     const skills=Object.keys(next.skills || {}).map(id=>skillOf(content,id,state)).filter(skill=>
         skill?.attack && skill.cost?.resource==='sta' && skill.cost.amount>0 && before.skills?.[skill.id]);
     // Show one usable learned technique, preferring a change across a threshold.

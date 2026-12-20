@@ -1,4 +1,4 @@
-import {compareEffects} from '../../gear_view.js';
+import {compareEffects,burdenChanged} from '../../gear_view.js';
 import {gearLimits,limitResources} from '../../gear.js';
 import { armorLine, deriveCharacter, rawPower, sheetNeed } from '../../derived.js';
 import { effectiveStats } from '../../passives.js';
@@ -33,5 +33,5 @@ export function fitting(state, content, line) {
     }
     limitResources(next,gearLimits(next,content));
     const pc = {...state.entities.pc, sheet:next};
-    return { name, stats, skills, notes:[armorLine(p,next,content),...compareEffects(state,content,sheet,next)].filter(Boolean), preview:{...state, entities:{...state.entities, pc}} };
+    return { name, stats, skills, notes:[armorLine(p,next,content,{compared:burdenChanged(sheet,next,content)}),...compareEffects(state,content,sheet,next)].filter(Boolean), preview:{...state, entities:{...state.entities, pc}} };
 }

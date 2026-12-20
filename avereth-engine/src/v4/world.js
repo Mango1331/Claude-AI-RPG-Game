@@ -1,3 +1,4 @@
+import {recentlyAlert} from '../party_line.js';
 import { mintGear } from '../gear.js';
 import { coinMove } from './cash.js';
 import { formatGold } from '../economy.js';
@@ -2433,7 +2434,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const whos = wr.ids.filter(cPath ? presentHere : (who) => !explicitTravel || s.entities[who]?.kind !== 'npc' || admitPresence(who, d)); // Patch 7.2B: a group only with scope all
                 if (!whos.length && cPath) { const named = wr.ids.filter((x) => typeof x === 'string' && s.entities[x]); if (named.length) snap(d, 'presence', `${named.map((x) => entityLabel(s, x)).join(', ')} not here: awareness is only of those present`); }
                 if (!whos.length) break;
-                const wary = d.level === 'unaware' ? whos.filter((who) => { const w = s.entities[who]?.wary; return !!w && s.clock.minute - (w.minute ?? 0) < (content.rules.combat?.wary_min ?? 360); }) : [];
+                const wary = d.level === 'unaware' ? whos.filter(who=>recentlyAlert(s,who,content)) : [];
                 if (wary.length) {
                     reject({ ...d, who: wary.length === whos.length ? d.who : wary }, 'engine_owned', `${wary.map((x) => entityLabel(s, x)).join(', ')} fought Alaric or watched his fight a short while ago and is still aware of him`);
                     const correction = `${wary.map((x) => entityLabel(s, x)).join(', ')} did not lose track of Alaric: ${wary.length > 1 ? 'they' : 'it'} fought him or watched his fight a short while ago and ${wary.length > 1 ? 'are' : 'is'} still aware of him. Only his own stealth catches ${wary.length > 1 ? 'them' : 'it'} unaware.`;

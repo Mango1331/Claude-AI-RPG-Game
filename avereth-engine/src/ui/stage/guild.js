@@ -1,3 +1,4 @@
+import {cargoStatus} from '../../v4/battlefield.js';
 import {huntSearchChoice} from '../../v4/quarry.js';
 import { fieldOptions } from '../../v4/field.js';
 import { boardHere, hereFirst, paymentsModel, questsModel } from '../model/panes.js';
@@ -150,7 +151,11 @@ export function questPin(container, api) {
         if (payable(q)) pin.classList.add('g-ready');
         text.append(el('small', '', line(state, gold(price(q)))), el('strong', '', q.title));
         const xp = q.turnIn?.ok && validateActionSelection({ id: 'preview', kind: 'quest.turn_in', quest: q.id }, s, api.content).preview?.xp;
-        const note = q.turnIn?.ok ? line('Turn in now', Number.isSafeInteger(xp) && xp + ' XP') : progress(s, q);
+        const job=s.quests[q.id]?.fieldJob;
+        const lot=job && cargoStatus(s,job.cargo);
+        const cargo=lot && ['carried','received'].includes(lot.phase) ?
+            (lot.phase==='carried'?'Carrying ':'Delivered ')+lot.stock+' of '+lot.capacity : '';
+        const note = q.turnIn?.ok ? line(cargo,'Turn in now', Number.isSafeInteger(xp) && xp + ' XP') : line(cargo,progress(s,q));
         if (note || list.length > 1) text.append(el('span', '', line(list.length > 1 && list.length + ' Quests', note)));
     } else {
         text.append(el('small', '', 'Guild ledger'), el('strong', '', 'Guild board'));

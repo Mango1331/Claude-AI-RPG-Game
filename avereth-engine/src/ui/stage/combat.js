@@ -199,7 +199,7 @@ function plan(a,cs,panel,projected,label) {
     if(a?.kind==='sprint' && costs.length===1 && action && action.endsWith(' · '+costs[0])) costs.pop();
     const changes=p.paths?.length?[]:(p.steps||[]).map(s=>label(s.id)+' '+path(s));
     const dose=p.restore && p.restore.resource.toUpperCase()+' '+p.restore.before+' → '+p.restore.after+' / '+p.restore.max;
-    const text=[...before,action,dose,...costs,times,p.objectiveDelta?.find(d=>d.kind!=='raid')?.text,risk && 'If active · '+threatText(risk,label),ref,action && impact?.reach && 'Range '+impact.reach,
+    const text=[...before,action,a?.kind==='switch_weapon' && !cs.minor && 'Add an attack under Skills or end your turn',dose,...costs,times,p.objectiveDelta?.find(d=>d.kind!=='raid')?.text,risk && 'If active · '+threatText(risk,label),ref,action && impact?.reach && 'Range '+impact.reach,
         action && impact && [impact.band,...impact.targets.map(label)].filter(Boolean).join(' · '),
         ...after,...changes,warning,p.ahead?.length && 'May act first · '+p.ahead.map(label).join(', '),
         panel.move && 'Choose movement target',!a && 'Choose a figure or skill'].filter(Boolean);

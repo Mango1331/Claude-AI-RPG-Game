@@ -62,7 +62,7 @@ function packItem(ctx, item) {
     const kind = fx ? 'restore' : item.quest ? 'quest' : item.use;
     return itemHeader(title(item.group + (item.quest ? ' · Quest' : ''), item.name + ' × ' + item.units), kind) +
         (restore ? note(restore.refused || 'Preview · ' + restore.resource.toUpperCase() + ' ' + restore.before + ' → ' + restore.after + ' / ' + restore.max) : '') +
-        note(p ? gearText(p) || sourceText(p) : '') +
+        note(p ? gearText(p,{burden:!item.compare,feature:!item.compare}) || sourceText(p) : '') +
         (item.compare ? '<h4>Compare equipment</h4>' + note(item.compare) : '') + note(item.hint) +
         `<div class="bb-row">${item.useAs ? act(item.useAs === 'turn' ? 'Prepare turn' : 'Use now', () =>
             action(item.useAs === 'turn' ? 'useTurn' : 'useNow', item.id), 'bb-highlight', !!restore?.refused) : ''}

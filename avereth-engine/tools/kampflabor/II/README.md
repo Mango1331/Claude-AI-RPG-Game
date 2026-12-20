@@ -12,3 +12,11 @@ Der Gewinn durch das Lesen eines Signals betrug in Teil I gegenüber der starken
 - Die Reise beginnt im Host vor dem ersten Kampf. Wir prüfen, wie Schleichen, Auftragswahl, Einkauf, Heilzeitpunkt und Flucht die nächsten Möglichkeiten und die Fortschrittszählung verändern.
 
 Jede Reihe hält eigene Starts, Seedbereiche, Vergleichsregeln, Reproduktion und Grenzen fest. Verschiedene Ziele und Populationen werden getrennt bewertet. Die Spielprobe soll freie Entscheidungen auf dem ausführbaren Regelstand anbieten. F/E ist die Messpopulation. D/C und Schlachten sind Architekturfragen.
+
+## 02 · Uferpilot und Festlegung der Gegenprobe
+
+[Regeln](feld.mjs) · [Aufstellungen](ufer.mjs) · [Versuchsablauf](vergleich.mjs) · [Pilotdaten](pilot.csv)
+
+6.912 Gefechte, Seeds 1101–1102. Bei drei Ladungen stehen 113 Siege und 41 Lieferungen mit der Routine gegen 114 und 114 beim Wechsel auf die Seite des Schützen. 18 neue Siege, 17 frühere Siege verloren. In der Variante mit nur einem zerbrechlichen Fass bleiben selbst beim Seitenwechsel 50 Lieferungen aus 101 Siegen. Initiative vor dem ersten PC-Zug ist ein Risiko. Der erste Zangenentwurf kostet den Gegner unter der Routine in 110 von 144 Starts den ganzen Angriff.
+
+Für die Bestätigung frieren wir Seeds 8101–8116, sechs Orte, sechs Figuren, zwei Qualitäten, acht Varianten und acht Regeln ein. Hinzu kommen ein Gang über dieselbe Kante unabhängig vom Restbestand und der verzögerte Schutz des letzten Vorrats. Letzterer setzt bei zwei Dosen ein, weil ein eigener und ein gegnerischer Schuss beide vor der nächsten Eingabe verbrauchen können. Ziel sind getrennte Zahlen für Siegen und Liefern. Der feste Routenvergleich isoliert die Wirkung der Deckung von der Entscheidung zum Wechsel.

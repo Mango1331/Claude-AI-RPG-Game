@@ -1,3 +1,4 @@
+import {cargoStatus} from './battlefield.js';
 // MV-06 (.317): where a contract leads him now and where it is turned in, one reading for the contract pane, the quest
 // pin, the Atlas and the travel list (until .317 the travel list knew only a hunt's place and a CLEAR Dungeon, so a
 // bounty, a reclaimed site, field work and a BRING waypoint carried no "Quest" tag there).
@@ -8,6 +9,11 @@ import { hallOfSettlement, settlementOf } from './domain.js';
 
 /** The place a contract leads to now: a BRING waypoint, the hunt, the Dungeon to clear or of the bounty, its site. */
 export function questTarget(s, q) {
+    if (q.fieldJob) {
+        const cargo=cargoStatus(s,q.fieldJob.cargo);
+        return (q.paths.some(p=>p.needs.every(id=>q.latched?.[id])) || ['carried','received'].includes(cargo?.phase))
+            ? q.source.board : q.fieldJob.at;
+    }
     if (q.passage) return q.passage.ends[1];
     const sites = isV2(q) ? (q.objectives || []).filter((o) => s.anchors?.[q.anchors?.[o.anchor]]?.kind === 'site') : [];
     const site = sites.find((o) => !searchSite(q, o) && !q.latched?.[o.id]) || sites[0];

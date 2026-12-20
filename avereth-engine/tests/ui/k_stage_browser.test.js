@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {skip} from '../helpers/browser.js';
+import {stage} from '../helpers/stage_browser.js';
+import {lastDose,hud} from '../v4/k_last_dose_lib.js';
+import {secureChoice} from '../../src/v4/monster_patterns.js';
+
+test('Bell Vale in Chromium · visible warning, player draft, then committed rope playback',{skip},async t=>{
+    const {g,foe}=await lastDose();
+    await hud(g,{kind:'attack',target:foe,skill:'weapon.bow_shot'});
+    const before=g.state(), chat=structuredClone(g.chat), rope=secureChoice(before);
+    assert.ok(rope);
+    const {record}=await hud(g,rope);
+    const {page,open}=await stage(t,{raid:{chat,state:before},rope:{chat,state:g.state(),receipt:{before,events:record.events,text:record.action_input.text}}});
+    for(const width of [1440,760]){
+        await page.setViewportSize({width,height:900});
+        await open('raid');
+        const secure=page.locator('[data-avs-action^="secure:"]');
+        assert.match(await page.locator('.ac-signal').innerText(),/2 at risk.*24 HP.*contact/);
+        const field=page.locator('.avs-combat:not(.ac-results)');
+        assert.ok(await secure.evaluate(el=>el.getBoundingClientRect().right<=el.parentElement.getBoundingClientRect().right+1));
+        assert.match(await field.innerText(),/Wagon · 2 of 3/);
+        await secure.click();
+        await page.locator('.ac-plan').filter({hasText:'Rope secured'}).waitFor();
+        const draft=await page.locator('.ac-plan').innerText();
+        assert.doesNotMatch(draft,/announced strike|heals 24 HP/);
+        assert.match(draft,/Crossing hits still cost cargo/);
+        assert.equal(await page.evaluate(()=>window.__u38.sent.length),0);
+        assert.equal(await page.evaluate(()=>window.__u38.state().encounter.field.stock),2);
+        if(process.env.AVERETH_K_SCREENSHOTS)await page.screenshot({path:'/tmp/k-raid-'+width+'.png'});
+    }
+    await open('rope');
+    await page.evaluate(()=>window.__u38.play());
+    const receipt=page.locator('.ac-cover-play');
+    await receipt.filter({hasText:'Secured'}).waitFor();
+    assert.match(await page.locator('.ac-report').innerText(),/Rope secured/);
+    if(process.env.AVERETH_K_SCREENSHOTS)await page.screenshot({path:'/tmp/k-rope.png'});
+    await page.locator('[data-ac-skip]').click();
+    await receipt.waitFor({state:'detached'});
+    assert.equal(await page.evaluate(()=>window.__u38.state().encounter.field.stock),2);
+    assert.equal(await page.locator('.ac-signal').count(),0);
+});

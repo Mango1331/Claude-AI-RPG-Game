@@ -62,7 +62,9 @@ export function questsModel(s, content) {
         // the REACH of it in a recover contract is no condition of the full goal
         const note = (o) => o.block === 'RECOVER' && o.where ? ` (lost near ${o.where}, finds elsewhere also count)` : searchSite(q, o) ? ' (optional for full reward)' : o.where ? ` (search area ${o.where})` : '';
         const tally = g && q.hunt ? defeatTally(s,content,q) : [];
-        const goals = g && q.paths ? [{ text: goalText(s, content, q).replace(/^ — /, ''), done: g.ready, impossible: g.impossible }]
+        const goals = g && q.paths ? [{ text: goalText(s, content, q).replace(/^ — /, ''), done: g.ready, impossible: g.impossible,
+            ...(q.fieldJob ? {counter:g.ready?'Goal met · return to the clerk':g.impossible?'Both paths lost':
+                q.rescue?'Deliver medicine or help the courier':'Deliver medicine or defeat the raider'} : {}) }]
             : g ? (q.objectives || []).map((o) => {
             const end = windowEnd(q, o);
             const time = end === null ? '' : ` · ${({ by: 'until', at: 'on the deadline', hold: 'continuously until' })[o.window.judge]} ${formatClock(end)}`;

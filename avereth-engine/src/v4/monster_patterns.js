@@ -210,5 +210,5 @@ export function stealCargo(enc,plan) {
     return {round:enc.round,actor:plan.actor,kind:'steal',pattern:'raid',branch:'steal',
         anchorRef:plan.anchorRef,intentId:plan.id,stolen,healed:healing,before,after:thief.current.hp,
         fieldImpact:{anchorRef:plan.anchorRef,before:stock,after:enc.field.stock,spent:stolen},
-        why:'Stole '+stolen+' doses · recovered '+healing+' HP'};
+        why:'Stole '+stolen+(stolen===1?' dose':' doses')+' · recovered '+healing+' HP'};
 }

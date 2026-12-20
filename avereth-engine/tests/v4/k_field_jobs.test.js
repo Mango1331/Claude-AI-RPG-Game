@@ -1,3 +1,4 @@
+import {questTarget} from '../../src/v4/quest_target.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {registered,content as c,HALL} from './chain_lib.js';
@@ -29,6 +30,7 @@ function listing(index=1) {
     const q=s.quests[id];
     assert.deepEqual(termsProblems(s,c),[]);
     assert.equal(q.source.board,HALL);
+    assert.equal(questTarget(s,q),q.fieldJob.at);
     assert.equal(s.anchors[q.fieldJob.cargo],undefined);
     assert.equal(s.anchors[q.fieldJob.guard],undefined);
     assert.equal(goalState(s,c,q).ready,false);
@@ -55,6 +57,7 @@ test('Only the bound individual defeated in the accepted fight suffices, even if
     assert.deepEqual(latchEvents(s,[death],{haltAt:0}),[]);
     latchEvents(s,[death]).forEach(emit);
     assert.equal(goalState(s,c,q).ready,true);
+    assert.equal(questTarget(s,q),HALL);
     assert.equal(completeContract(s,c,q,emit,{c:true}).ok,true);
     assert.equal(q.receipt.chosenPath,'quarry');
     assert.equal(completeContract(s,c,q,emit,{c:true}).ok,false);

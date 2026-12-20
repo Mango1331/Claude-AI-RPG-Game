@@ -41,14 +41,15 @@ function remember(ctx, foe, skill, directions, kind, {impact, strikeIndex=0, amo
         levels:{pc:pc.fixed.level,foe:foe.fixed.level,rank:skill?.rank ?? null},
         tags:skill?.tags?.slice() || [], reason, effective:reason==='effective',
         ...(impact ? {effectId:impact.effectId, revision:impact.revision, originActionId:impact.originActionId,
-            statSaved:impact.statSaved, hpSaved:impact.hpSaved, absorbed:impact.absorbed} : {amount})
+            statSaved:impact.statSaved, hpSaved:impact.hpSaved, absorbed:impact.absorbed, substantial:impact.substantial} : {amount})
     };
     const seen = book(enc).evidence ||= [];
     for (const path of directions) {
         const idx = seen.findIndex(p => p.path===path && p.foe===item.foe && p.kind===kind &&
             p.beneficiary===item.beneficiary && p.family===item.family && p.skillRef===item.skillRef && p.reason===reason);
         if (idx<0) seen.push({...item,path});
-        else if (item.statSaved > seen[idx].statSaved || item.hpSaved > seen[idx].hpSaved) seen[idx]={...item,path};
+        else if ((item.substantial && !seen[idx].substantial) || (item.substantial===seen[idx].substantial &&
+            (item.statSaved > seen[idx].statSaved || item.hpSaved > seen[idx].hpSaved))) seen[idx]={...item,path};
     }
 }
 
@@ -107,6 +108,7 @@ export function directionProofs(s,content,enc,won,personal,mode='B1') {
         const {path,kind,dangerRef:ref,provider}=hit;
         const id=dangerKey(ref);
         if (!id || !hit.effective) { rejected.add(hit.reason); continue; }
+        if (kind==='armor' && mode==='B1v' && !hit.substantial) { rejected.add('incidental'); continue; }
         if (kind==='armor' && mode==='B2') { rejected.add('passive-only'); continue; }
         if (!completed(enc,hit,won,personal)) { rejected.add('outcome'); continue; }
         if (kind!=='hit' && path!=='defense' && kind!=='rescue' &&

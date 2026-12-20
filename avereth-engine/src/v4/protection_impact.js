@@ -38,7 +38,7 @@ export function strikePressure(ctx, attacker, target, opts, power, signedDefense
 
     const impacts = [];
     const finish = value => Math.max(1, roundHalfUp(value));
-    function record(e, statSaved, absorbed, hpSaved) {
+    function record(e, statSaved, absorbed, hpSaved, substantial=false) {
         const provider = enc.combatants[e.source];
         const ref = dangerRef(state,enc,attacker.id);
         const reason = !provider || !e.effectId || e.recipient !== target.id ||
@@ -53,7 +53,7 @@ export function strikePressure(ctx, attacker, target, opts, power, signedDefense
             effectId:e.effectId ?? null, originActionId:e.actionId ?? null, revision:e.revision ?? null,
             provider:e.source ?? null, recipient:target.id, foe:attacker.id, dangerRef:ref,
             kind:e.kind, family:e.family ?? null, skillRef:e.skillRef ?? null, skill:e.name ?? null,
-            statSaved, absorbed, hpSaved, eligible:reason==='effective', reason
+            statSaved, absorbed, hpSaved, substantial, eligible:reason==='effective', reason
         });
     }
 
@@ -64,7 +64,11 @@ export function strikePressure(ctx, attacker, target, opts, power, signedDefense
             for (let i=0; i<before.length; i++) {
                 const earlier = Math.min(cap, finish(before[i]));
                 const later = Math.min(cap, i+1 < before.length ? finish(before[i+1]) : final);
-                record(rows[i], Math.max(0,earlier-later), 0, 0);
+                // The substantial-armour shadow compares a single marginal contribution to
+                // the existing partial-cover benchmark. Crossing the lethal boundary always matters.
+                const saved = Math.max(0,earlier-later);
+                const substantial = saved>0 && (earlier===cap || saved*100 >= earlier*content.rules.cover.partial_damage_reduction_pct);
+                record(rows[i], saved, 0, 0, substantial);
             }
         }
         return final;

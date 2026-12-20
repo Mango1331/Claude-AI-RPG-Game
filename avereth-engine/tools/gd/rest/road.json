@@ -1,0 +1,202 @@
+{
+  "routes": [
+    {
+      "mode": "clear",
+      "goal": "loc.crown_steps.snow_tables",
+      "after": {
+        "level": 18,
+        "xp": 47,
+        "hp": 165,
+        "gold": 425,
+        "minute": 3050,
+        "completed": 2
+      },
+      "feature": "disabled",
+      "featureAfter": "disabled",
+      "planned": 560,
+      "elapsed": 560,
+      "arrival": true,
+      "window": null
+    },
+    {
+      "mode": "guide",
+      "goal": "loc.crown_steps.snow_tables",
+      "after": {
+        "level": 18,
+        "xp": 47,
+        "hp": 165,
+        "gold": 425,
+        "minute": 3040,
+        "completed": 2
+      },
+      "feature": "active",
+      "featureAfter": "active",
+      "planned": 560,
+      "elapsed": 560,
+      "arrival": true,
+      "window": null
+    }
+  ],
+  "budget": [
+    {
+      "seed": 2,
+      "cls": "Warrior",
+      "price": 297,
+      "sale": 16,
+      "needBeforeSales": 279,
+      "optimisticIfAllSold": 263,
+      "sensitivity": [
+        {
+          "gross": 380,
+          "cash": 398,
+          "canPayWithoutSales": true,
+          "afterAllSales": 414
+        },
+        {
+          "gross": 297,
+          "cash": 315,
+          "canPayWithoutSales": true,
+          "afterAllSales": 331
+        },
+        {
+          "gross": 279,
+          "cash": 297,
+          "canPayWithoutSales": true,
+          "afterAllSales": 313
+        },
+        {
+          "gross": 190,
+          "cash": 208,
+          "canPayWithoutSales": false,
+          "afterAllSales": 224
+        },
+        {
+          "gross": 27,
+          "cash": 45,
+          "canPayWithoutSales": false,
+          "afterAllSales": 61
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "cls": "Warrior",
+      "price": 297,
+      "sale": 36,
+      "needBeforeSales": 279,
+      "optimisticIfAllSold": 243,
+      "sensitivity": [
+        {
+          "gross": 380,
+          "cash": 398,
+          "canPayWithoutSales": true,
+          "afterAllSales": 434
+        },
+        {
+          "gross": 297,
+          "cash": 315,
+          "canPayWithoutSales": true,
+          "afterAllSales": 351
+        },
+        {
+          "gross": 279,
+          "cash": 297,
+          "canPayWithoutSales": true,
+          "afterAllSales": 333
+        },
+        {
+          "gross": 190,
+          "cash": 208,
+          "canPayWithoutSales": false,
+          "afterAllSales": 244
+        },
+        {
+          "gross": 27,
+          "cash": 45,
+          "canPayWithoutSales": false,
+          "afterAllSales": 81
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "cls": "Rogue",
+      "price": 297,
+      "sale": 16,
+      "needBeforeSales": 279,
+      "optimisticIfAllSold": 263,
+      "sensitivity": [
+        {
+          "gross": 380,
+          "cash": 398,
+          "canPayWithoutSales": true,
+          "afterAllSales": 414
+        },
+        {
+          "gross": 297,
+          "cash": 315,
+          "canPayWithoutSales": true,
+          "afterAllSales": 331
+        },
+        {
+          "gross": 279,
+          "cash": 297,
+          "canPayWithoutSales": true,
+          "afterAllSales": 313
+        },
+        {
+          "gross": 190,
+          "cash": 208,
+          "canPayWithoutSales": false,
+          "afterAllSales": 224
+        },
+        {
+          "gross": 27,
+          "cash": 45,
+          "canPayWithoutSales": false,
+          "afterAllSales": 61
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "cls": "Rogue",
+      "price": 297,
+      "sale": 36,
+      "needBeforeSales": 279,
+      "optimisticIfAllSold": 243,
+      "sensitivity": [
+        {
+          "gross": 380,
+          "cash": 398,
+          "canPayWithoutSales": true,
+          "afterAllSales": 434
+        },
+        {
+          "gross": 297,
+          "cash": 315,
+          "canPayWithoutSales": true,
+          "afterAllSales": 351
+        },
+        {
+          "gross": 279,
+          "cash": 297,
+          "canPayWithoutSales": true,
+          "afterAllSales": 333
+        },
+        {
+          "gross": 190,
+          "cash": 208,
+          "canPayWithoutSales": false,
+          "afterAllSales": 244
+        },
+        {
+          "gross": 27,
+          "cash": 45,
+          "canPayWithoutSales": false,
+          "afterAllSales": 81
+        }
+      ]
+    }
+  ]
+}

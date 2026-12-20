@@ -1,0 +1,332 @@
+[
+  {
+    "site": "F1",
+    "seed": 2,
+    "name": "sight",
+    "result": "trail"
+  },
+  {
+    "site": "F1",
+    "seed": 2,
+    "name": "track",
+    "result": "trail"
+  },
+  {
+    "site": "F1",
+    "seed": 2,
+    "name": "report",
+    "result": "lead"
+  },
+  {
+    "site": "F1",
+    "seed": 2,
+    "name": "stale",
+    "result": "none"
+  },
+  {
+    "site": "F1",
+    "seed": 2,
+    "name": "unseen",
+    "result": "none"
+  },
+  {
+    "site": "F1",
+    "seed": 2,
+    "name": "young",
+    "result": "none"
+  },
+  {
+    "site": "F1",
+    "seed": 2,
+    "name": "other",
+    "result": "none"
+  },
+  {
+    "site": "F1",
+    "seed": 2,
+    "name": "forged",
+    "result": "none"
+  },
+  {
+    "site": "F1",
+    "seed": 2,
+    "name": "unverified",
+    "result": "none"
+  },
+  {
+    "site": "F1",
+    "seed": 2,
+    "name": "catalog",
+    "result": "none"
+  },
+  {
+    "site": "F1",
+    "seed": 2,
+    "name": "sameName",
+    "result": "none"
+  },
+  {
+    "site": "F2",
+    "seed": 2,
+    "name": "sight",
+    "result": "trail"
+  },
+  {
+    "site": "F2",
+    "seed": 2,
+    "name": "track",
+    "result": "trail"
+  },
+  {
+    "site": "F2",
+    "seed": 2,
+    "name": "report",
+    "result": "lead"
+  },
+  {
+    "site": "F2",
+    "seed": 2,
+    "name": "stale",
+    "result": "none"
+  },
+  {
+    "site": "F2",
+    "seed": 2,
+    "name": "unseen",
+    "result": "none"
+  },
+  {
+    "site": "F2",
+    "seed": 2,
+    "name": "young",
+    "result": "none"
+  },
+  {
+    "site": "F2",
+    "seed": 2,
+    "name": "other",
+    "result": "none"
+  },
+  {
+    "site": "F2",
+    "seed": 2,
+    "name": "forged",
+    "result": "none"
+  },
+  {
+    "site": "F2",
+    "seed": 2,
+    "name": "unverified",
+    "result": "none"
+  },
+  {
+    "site": "F2",
+    "seed": 2,
+    "name": "catalog",
+    "result": "none"
+  },
+  {
+    "site": "F2",
+    "seed": 2,
+    "name": "sameName",
+    "result": "none"
+  },
+  {
+    "site": "E1",
+    "seed": 5,
+    "name": "sight",
+    "result": "trail"
+  },
+  {
+    "site": "E1",
+    "seed": 5,
+    "name": "track",
+    "result": "trail"
+  },
+  {
+    "site": "E1",
+    "seed": 5,
+    "name": "report",
+    "result": "lead"
+  },
+  {
+    "site": "E1",
+    "seed": 5,
+    "name": "stale",
+    "result": "none"
+  },
+  {
+    "site": "E1",
+    "seed": 5,
+    "name": "unseen",
+    "result": "none"
+  },
+  {
+    "site": "E1",
+    "seed": 5,
+    "name": "young",
+    "result": "none"
+  },
+  {
+    "site": "E1",
+    "seed": 5,
+    "name": "other",
+    "result": "none"
+  },
+  {
+    "site": "E1",
+    "seed": 5,
+    "name": "forged",
+    "result": "none"
+  },
+  {
+    "site": "E1",
+    "seed": 5,
+    "name": "unverified",
+    "result": "none"
+  },
+  {
+    "site": "E1",
+    "seed": 5,
+    "name": "catalog",
+    "result": "none"
+  },
+  {
+    "site": "E1",
+    "seed": 5,
+    "name": "sameName",
+    "result": "none"
+  },
+  {
+    "site": "E2",
+    "seed": 5,
+    "name": "sight",
+    "result": "trail"
+  },
+  {
+    "site": "E2",
+    "seed": 5,
+    "name": "track",
+    "result": "trail"
+  },
+  {
+    "site": "E2",
+    "seed": 5,
+    "name": "report",
+    "result": "lead"
+  },
+  {
+    "site": "E2",
+    "seed": 5,
+    "name": "stale",
+    "result": "none"
+  },
+  {
+    "site": "E2",
+    "seed": 5,
+    "name": "unseen",
+    "result": "none"
+  },
+  {
+    "site": "E2",
+    "seed": 5,
+    "name": "young",
+    "result": "none"
+  },
+  {
+    "site": "E2",
+    "seed": 5,
+    "name": "other",
+    "result": "none"
+  },
+  {
+    "site": "E2",
+    "seed": 5,
+    "name": "forged",
+    "result": "none"
+  },
+  {
+    "site": "E2",
+    "seed": 5,
+    "name": "unverified",
+    "result": "none"
+  },
+  {
+    "site": "E2",
+    "seed": 5,
+    "name": "catalog",
+    "result": "none"
+  },
+  {
+    "site": "E2",
+    "seed": 5,
+    "name": "sameName",
+    "result": "none"
+  },
+  {
+    "site": "E2b",
+    "seed": 1,
+    "name": "sight",
+    "result": "trail"
+  },
+  {
+    "site": "E2b",
+    "seed": 1,
+    "name": "track",
+    "result": "trail"
+  },
+  {
+    "site": "E2b",
+    "seed": 1,
+    "name": "report",
+    "result": "lead"
+  },
+  {
+    "site": "E2b",
+    "seed": 1,
+    "name": "stale",
+    "result": "none"
+  },
+  {
+    "site": "E2b",
+    "seed": 1,
+    "name": "unseen",
+    "result": "none"
+  },
+  {
+    "site": "E2b",
+    "seed": 1,
+    "name": "young",
+    "result": "none"
+  },
+  {
+    "site": "E2b",
+    "seed": 1,
+    "name": "other",
+    "result": "none"
+  },
+  {
+    "site": "E2b",
+    "seed": 1,
+    "name": "forged",
+    "result": "none"
+  },
+  {
+    "site": "E2b",
+    "seed": 1,
+    "name": "unverified",
+    "result": "none"
+  },
+  {
+    "site": "E2b",
+    "seed": 1,
+    "name": "catalog",
+    "result": "none"
+  },
+  {
+    "site": "E2b",
+    "seed": 1,
+    "name": "sameName",
+    "result": "none"
+  }
+]

@@ -35,33 +35,45 @@ export function classDefErrors(def, content) {
 }
 
 /** Evidence selects mechanical directions, never a catalog of later classes. */
-export function directions(s, content) {
-    const sh = s.entities.pc.sheet, style = careerOf(s).style;
-    const known = Object.keys(sh.skills).map((id) => skillOf(content, id, s)).filter((k) => k && !k.item && !k.weapon_attack);
-    const tags = (tag) => known.filter((k) => (k.tags || []).includes(tag)).length;
-    const used = (tag) => style[tag] || 0;
-    const bonus = (stat) => Object.values(sh.passives || {}).flatMap((p) => p.effects || []).filter((e) => e.kind === 'core_stat_bonus' && e.stat === stat).reduce((n,e) => n+e.value,0);
-    const invested = (stat) => Math.max(0, sh.stats[stat] - 5) * 0.08 + bonus(stat) * 0.5;
-    const deeds = (stat) => (s.deeds || []).filter((d) => d.stat === stat).length * 0.5;
-    // A real STR weapon strike is Martial practice. Repeated agile technique plus AGI can also
-    // support mobility without re-tagging the skill (which would alter damage, PP and costs).
-    const agile = used('Agile') >= 2 && sh.stats.AGI > 5 ? used('Agile') : 0;
-    const scores = [
-        ['offense', (used('Martial') || used('Strike')) ? (used('Martial') + used('Strike')) * 3 + invested('STR') : 0],
-        ['defense', tags('Defense') + used('defense') * 7 + used('Defense') * 2 + (used('armor.Heavy')>=2 ? used('armor.Heavy') : 0) + invested('VIT') + deeds('VIT')],
-        ['arcane', tags('Arcane') + used('Arcane') * 5 + (tags('Arcane') ? invested('INT') + deeds('INT') : 0)],
-        ['precision', tags('Precision') + used('Precision') * 5 + (tags('Precision') ? invested('PER') + deeds('PER') : 0)],
-        ['mobility', tags('Mobility') + used('Mobility') * 5 + agile * 2 + (tags('Mobility') || agile ? invested('AGI') + deeds('AGI') : 0)],
-        ['control', tags('Control') + used('Control') * 5 + (tags('Control') ? invested('WIL') + deeds('WIL') : 0)],
-    ].filter(([, score]) => score > 0).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-    const out = scores.map(([direction]) => direction).slice(0, 3);
-    if (used('Arcane') && (used('Martial') || used('Precision') || used('Strike') >= 2) && tags('Arcane')) {
-        if (out.length >= 3) out.pop();
-        out.push('hybrid');
+const paths = {
+    offense:['STR','Land a STR weapon strike or STR Martial attack'],
+    precision:['PER','Hit with a bow, precision weapon or Precision technique'],
+    mobility:['AGI','Use Mobility or an agile Martial attack with AGI above 5'],
+    defense:['VIT','Defend under attack or withstand a hit in heavy armour'],
+    arcane:['INT','Use an effective Arcane attack or ward'],
+    control:['WIL','Apply a Control technique'],
+    hybrid:['INT','Prove separate weapon and spell uses twice each'],
+    endurance:['VIT','Reach VIT 5'],
+};
+
+export function classPaths(s) {
+    const sh=s.entities.pc.sheet, proof=careerOf(s).proofs || {};
+    const count=k=>proof[k]?.count || 0;
+    return Object.entries(paths).map(([id,[stat,how]])=>{
+        const n=id==='hybrid' ? Math.min(count('weapon'),count('spell')) : count(id);
+        const earned=id==='endurance' ? sh.stats.VIT>=5 : n>=2;
+        return {id,name:WORDS[id],stat,how,n,earned,preferred:sh.preference===id,
+            last:proof[id]?.skill,invested:sh.invested?.[stat] || 0,deeds:(s.deeds || []).filter(d=>d.stat===stat).length};
+    }).sort((a,b)=>b.n-a.n || b.deeds-a.deeds || b.invested-a.invested || a.id.localeCompare(b.id));
+}
+
+export function directions(s,content) {
+    const quality=classQuality(s,content);
+    const valid=classPaths(s).filter(x=>x.earned).filter(x=>{
+        const trait=traitFor(x.id,quality,content);
+        if(classDefErrors({id:'class.e.'+x.id,name:WORDS[x.id],rank:'E',quality,direction:x.id,description:passiveEffects(trait),trait},content).length) return false;
+        return passiveGain({...s.entities.pc.sheet,evolution:null},content,{...trait,id:'class.e.'+x.id}).some(n=>n>0);
+    });
+    const main=valid.filter(x=>x.id!=='endurance');
+    const all=main.length<2 ? valid : main;
+    const chosen=all.slice(0,3);
+    for(const extra of [all.find(x=>x.id==='hybrid'),all.find(x=>x.preferred)]) {
+        if(extra && !chosen.includes(extra)) {
+            const idx=chosen.findLastIndex(x=>!x.preferred && x.id!=='hybrid');
+            if(idx>=0) chosen[idx]=extra;
+        }
     }
-    // Resilience is supported by his actual VIT investment; gives a second direction to an otherwise single style.
-    if (out.length < 2 && sh.stats.VIT >= 5) out.push('endurance');
-    return [...new Set(out)].slice(0, 3);
+    return chosen.map(x=>x.id);
 }
 
 // The offer freezes these facts. An older offer only claims what its saved evidence actually says.
@@ -73,7 +85,8 @@ export function directionReason(direction, evidence) {
         control:['WIL','Control'], hybrid:[null,'Arcane','Martial','Precision','Strike'], endurance:['VIT']
     })[direction] || [];
     const label = {'armor.Heavy':'Heavy armor wins',Strike:'STR weapon wins',Agile:'Agile technique wins',offense:'Attacking',defense:'Defending'};
-    return [direction, ...tags.flatMap(t => style[t] ? [(label[t] || t)+' ×'+style[t]] :
+    const p=evidence?.proofs?.[direction];
+    return [direction, p && p.skill+' · '+p.count+' qualifying wins',evidence?.invested?.[stat] && stat+' invested +'+evidence.invested[stat], ...tags.flatMap(t => style[t] ? [(label[t] || t)+' ×'+style[t]] :
         known[t] ? [known[t]+' known '+t] : []), attributes[stat] && stat+' '+attributes[stat]].filter(Boolean).join(' · ');
 }
 
@@ -84,7 +97,7 @@ export function growthEvidence(s, content) {
         const k = skillOf(content,id,s);
         if (k && !k.item && !k.weapon_attack) for (const t of k.tags || []) known[t] = (known[t] || 0) + 1;
     }
-    return {style:clone(careerOf(s).style), attributes:clone(sh.stats), known};
+    return {proofs:clone(careerOf(s).proofs || {}),invested:clone(sh.invested || {}),style:clone(careerOf(s).style), attributes:clone(sh.stats), known};
 }
 
 function traitFor(direction, quality, content) {

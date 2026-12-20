@@ -41,6 +41,27 @@ function win(s, id, { skill = 'weapon.bow_shot', family = 'bow', used = {}, lost
 }
 const paths = (s) => classDrafts(s, c).map((d) => d.def.direction);
 
+test('GD5 · earned styles only, separate sources for hybrid and one preference',()=>{
+    const s=veteran();
+    s.entities.pc.sheet.class='mage';
+    const pref=runCommands(s,c,'#class prefer Iron');
+    assert.equal(pref.events.length,1);
+    pref.events.forEach(e=>applyEvent(s,e));
+    for (const id of ['a','b','c','d']) win(s,id,{skill:'mage.thunderstone',family:'magic'});
+    assert.deepEqual(paths(s),['arcane','endurance']);
+    win(s,'e',{skill:'weapon.strike',family:'melee'});
+    win(s,'e',{skill:'weapon.strike',family:'melee'});
+    assert.ok(!paths(s).includes('offense'));
+    win(s,'f',{skill:'weapon.strike',family:'melee'});
+    assert.ok(paths(s).includes('hybrid'));
+    for (const id of ['g','h','i']) win(s,id);
+    assert.ok(paths(s).includes('offense'));
+    assert.equal(paths(s).length,3);
+    const decision=offerClass(s,c,classDrafts(s,c)).events[0].d.decision;
+    applyEvent(s,{t:'decision.opened',d:{decision}});
+    assert.deepEqual(runCommands(s,c,'#class prefer Swift').events,[]);
+});
+
 test('GV-01 (G1): his own bow shots in won fights are Precision practice, once per fight, never beside a Precision technique; a bow only worn is nothing', () => {
     const s = veteran();
     assert.ok(!paths(s).includes('precision'), 'a Warrior without practice: no precision');

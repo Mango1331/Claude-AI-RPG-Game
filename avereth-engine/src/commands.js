@@ -7,7 +7,7 @@ import { questNotes, huntTermsText } from './v4/guild.js';
 import { skillRequirements, deriveCharacter, rawPowerText, itemOf, actionsOf, weaponAttackOf } from './derived.js';
 import { goalLines, abandonGoal, inFight } from './v4/growth.js';
 import { skillOfferLines, lineageText } from './v4/skill_growth.js';
-import { classLines, className, classOffer, classRenewal } from './v4/class_growth.js';
+import { classPaths,classLines, className, classOffer, classRenewal } from './v4/class_growth.js';
 import { featLines } from './v4/feats.js';
 import { effectsNow, masteryChange } from './proficiency_display.js';
 import { carriedObjects } from './v4/trade.js';
@@ -547,6 +547,19 @@ export function runCommands(state, content, text, { auditLog = null } = {}) {
             // MV-07/GV-03 (.317): "later" is no turn and changes nothing; "renew" closes the open choice on his word when
             // his evidence has really changed (classRenewal), the new options come at his next safe regular turn
             case 'class': {
+                if (/^prefer\b/i.test(arg)) {
+                    const key=arg.slice(6).trim().toLowerCase();
+                    const path=classPaths(s).find(x=>[x.name.toLowerCase(),x.id].includes(key));
+                    if (s.entities.pc.sheet.evolution || classOffer(s) || s.encounter || !path && key!=='none') {
+                        panels.push('Choose a listed direction before an offer opens.'); break;
+                    }
+                    if(s===state) s=clone(state);
+                    const e={t:'class.preferred',d:{direction:path?.id || null}};
+                    applyEvent(s,e); events.push(e);
+                    panels.push(path ? path.name+' · preferred once earned. '+path.how : 'Preference cleared.');
+                    break;
+                }
+                if (!arg && !classOffer(s) && !s.entities.pc.sheet.evolution) panels.push(...classPaths(s).map(x=>x.name+' · '+(x.earned?'earned':x.how)+' · #class prefer '+x.name));
                 if (/^later$/i.test(arg)) {
                     panels.push(classOffer(s) ? '[SYSTEM // CLASS]\nCLASS CHOICE POSTPONED — the same options stay available in #class; nothing about him changes, no time passes.' : '[SYSTEM // CLASS]\nNo class choice is open. Nothing changed.');
                     break;

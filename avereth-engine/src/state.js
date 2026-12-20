@@ -416,9 +416,16 @@ export function applyEvent(state, e) {
         case 'stat.assigned': {
             const s = sheetOf(state, d.id);
             s.stats[d.stat] += d.amount;
+            if(d.id==='pc') {
+                const invested=s.invested ||= {};
+                invested[d.stat]=(invested[d.stat] || 0)+d.amount;
+            }
             s.free_points -= d.amount;
             break;
         }
+        case 'class.preferred':
+            state.entities.pc.sheet.preference=d.direction;
+            break;
         case 'career.recorded':
             applyCareerEvent(state, d);
             break;

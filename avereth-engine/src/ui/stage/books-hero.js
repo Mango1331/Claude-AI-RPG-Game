@@ -1,6 +1,6 @@
 import { esc } from '../view/components.js';
 import { durationFields } from '../model/growth.js';
-import { classLines } from '../../v4/class_growth.js';
+import { classPaths, classOffer, classLines } from '../../v4/class_growth.js';
 
 export function pools(rows) {
     return rows.filter(([, v, max]) => v != null && max != null).map(([k, v, max]) =>
@@ -11,6 +11,10 @@ export function offers({ model: { growth: g }, s, c, act, action, ask, note, sel
     const summary = '<h4>Class progression</h4>' + information.map(note).join('') +
         (g.tendencies?.length ? '<h4>Current tendencies · may change</h4>' + g.tendencies.map(note).join('') : '') +
         (g.practice?.length ? note('Used in victories · '+g.practice.join(' · ')) : '') +
+        (!s.entities.pc.sheet.evolution && !classOffer(s) ? '<details><summary>Prepare a path · two qualifying wins per style</summary>'+
+            classPaths(s).map(x=>note(x.name+' · '+(x.earned?'earned':x.how)+(x.id==='endurance'?'':' · '+x.n+'/2')+
+                ' · '+x.stat+' invested +'+x.invested+(x.last?' · '+x.last:''))+
+                act(x.preferred?'Clear preference':'Prefer '+x.name,()=>action('preferClass',x.preferred?'none':x.id))).join('')+'</details>' : '')+
         note('See History for past fights and growth.');
     const type = o => o.kind === 'class' ? 'Class' : o.kind === 'passive' ? 'Passive' : o.evolution ? 'Evolution' : 'Skill';
     if (!g.offers.length) return '<div class="bb-scroll" tabindex="0">' + title('Growth', 'No open offer') + summary + '</div>';

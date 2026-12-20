@@ -25,3 +25,9 @@ test:quick -- pulse camp gd5 u38_practice stage_routes e6_quests 80/80 in 9,2 s.
 Basis e30aac7c31048184602edbd2cc6664b713832bb1. Clovermeet und Pale Wicks nutzen reale Atlasgebiete und Regionalpopulationen. Lokale Untersuchung legt einen Weltanker des Typs being mit population_special an. Die Verfolgung bindet eine Elite am oberen Ende des belegten Bands. Beutezufall aus Kampagne und Anker, gewöhnliche Gruppe separat. 120 Minuten Schonzeit, danach abwesend 5 % je voller Stunde, keine Änderung der Regeneration des Helden.
 
 Review prüfte Wiederholung derselben Worte, alte Buttons, Sichtung ohne Angriff, Doppelmeldung und normale Gruppenfilter. test:quick -- gd5_trails hunt search stage_atlas 47/47 in 10,7 s. Beide Gebiete mit Ankunft, HUD, Freitext, Rückzug und Wiederfund, Wunde und Weggang hier als kontrollierte Ereignisse. Gebietsberichte brauchen bekannte Quellen, das Modellverständnis bleibt offline ungeprüft. Echter Kampf/Flucht noch im Gesamtlauf. Nächster Schritt D1.
+
+## GD5 4 · Klassenwege durch belegte Kampfpraxis und freie Schwerpunktwahl öffnen
+
+Basis 1d0bf80527d60666b9bea114e3855e36028d10c3. Wirkung beim Treffer mit damaliger Waffe und echtem Ziel, pro gewonnenem Kampf eine Quelle je Weg. Vorläufig zwei qualifizierte Quellen, Hybrid getrennt je Seite. Tat und vergebene Punkte ordnen Gleichstände. E-Budget und Nutzen vor Auswahl prüfen. Growth und #class prefer Iron erlauben einen Wunsch, keine Neuverlosung. PP und Qualität unverändert.
+
+Review fand die Kollision des gewünschten dritten Platzes mit Hybrid und schützt jetzt beide. regeln stage_rewards gd5_trails progression 214/215. Altprobe erwartete Wege aus bloß bekannten Skills und Einzelzauber. Sie erfordert jetzt passende Gegner, zwei echte Lunges und zwei Zauber, mit negativer Zwischenprobe. stage_rewards mv317_growth 24/24 in 1,2 s. Fokus auf persönlichen Siegen kann reine Unterstützung benachteiligen, weitere Balance bleibt Spieltest. Weiter A.

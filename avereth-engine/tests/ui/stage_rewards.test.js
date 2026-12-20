@@ -316,7 +316,7 @@ test('U37 · a technique in battle, not possession, supports a different directi
     assert.ok(content.classes.get('warrior').skill_pool.includes('warrior.quick_slash'));
     function win(id,skill){
         const pc={id:'pc',fixed:{level:10,weapon_family:'melee'},current:{}};
-        const foe={id:'foe',side:'hostile',fixed:{level:1},current:{hp:0}};
+        const foe={id:'foe',side:'hostile',fixed:{level:10},current:{hp:0}};
         const enc={id,combatants:{pc,foe},defeated:['foe'],pp:{used:{[skill]:1}}};
         for(let i=0;i<3;i++) noteContribution({enc},pc,foe,1,content.skills.get(skill));
         applyCareerEvent(s,fightFeats(s,content,enc)[0].d);
@@ -342,10 +342,15 @@ test('U37 · a technique in battle, not possession, supports a different directi
     win('d','weapon.strike');
     assert.equal(s.career.style.Strike,2);
     assert.equal(s.career.style['weapon.melee'],2);
+    assert.deepEqual(paths().sort(),['endurance','offense']);
+    win('lunge1','rogue.long_lunge');
+    win('lunge2','rogue.long_lunge');
     assert.deepEqual(paths().sort(),['mobility','offense','precision']);
     sh.equipment.weapon='starter_dagger';
     assert.ok(!actionsOf(sh,content,2)['weapon.strike']);
     sh.class='mage'; sh.skills={'mage.basic_attack':{}};
-    win('e','mage.basic_attack');
+    win('e','mage.flame_lance');
+    assert.ok(!paths().includes('hybrid'));
+    win('f','mage.flame_lance');
     assert.ok(paths().includes('hybrid'));
 });

@@ -1,4 +1,6 @@
 // Patch 9D: compact lifetime facts, not narrator claims or a second combat log.
+import { skillFightQualifies } from '../skills.js';
+import {rankOf} from '../derived.js';
 import { skillOf } from '../content.js';
 import { hash32, clone } from '../util.js';
 import { dungeonOf } from './dungeon.js';
@@ -19,6 +21,11 @@ export function noteContribution(ctx, attacker, target, lost, skill) {
     book.personal[target.id] = (book.personal[target.id] || 0) + lost;
     // At impact, before any subsequent weapon change. Repeated blows never multiply a style per fight.
     const family = attacker.fixed.weapon_family;
+    if (skill && !skill.item) {
+        const hits = book.impacts ||= {};
+        if ((hits[skill.id]?.level ?? -1) < target.fixed.level)
+            hits[skill.id] = {level:target.fixed.level, family:family || null};
+    }
     if (family && (skill?.weapon_attack || skill?.weapon_families?.includes(family))) {
         (book.practice ||= {})['weapon.' + family] = 1;
         if (skill.id === 'weapon.strike' && ['melee','heavy_melee'].includes(family)) book.practice.Strike = 1;
@@ -51,6 +58,38 @@ export function personalDefeats(content, enc) {
 }
 
 /** The engine's own result of one finished fight. Old fights without contribution data give no invented credit. */
+function fightProofs(s,content,enc) {
+    const proofs={}, level=enc.combatants.pc.fixed.level;
+    const add=(path,k,family)=>{ proofs[path] ||= {skill:k?.name || 'Heavy armour',family:family || null}; };
+    for(const [id,hit] of Object.entries(enc.career.impacts || {})) {
+        const k=skillOf(content,id,s), rule=content.rules.proficiency.award.challenge;
+        if(!k) continue;
+        const f=rankOf(level,content)==='F' && k.rank==='F';
+        if(hit.level < level-(f ? rule.offensive_f_levels_below ?? 4 : rule.levels_below ?? 2)) continue;
+        const tag=t=>k.tags?.includes(t), scales=stat=>k.attack?.scaling?.some(a=>a.stat===stat && a.coef>0);
+        const martial=tag('Martial') && scales('STR') && (id!=='weapon.strike'||['melee','heavy_melee'].includes(hit.family));
+        const precision=tag('Precision') || (k.weapon_attack && ['precision','bow'].includes(hit.family));
+        const magic=tag('Arcane') && (scales('INT') || scales('WIL') || scales('MATK'));
+        if(martial) add('offense',k,hit.family);
+        if(precision) add('precision',k,hit.family);
+        if(magic) add('arcane',k);
+        if(tag('Mobility') || (martial && scales('AGI') && s.entities.pc.sheet.stats.AGI>5)) add('mobility',k,hit.family);
+        if(tag('Control')) add('control',k);
+        if(!magic && (martial || precision)) add('weapon',k,hit.family);
+        if(magic && !martial && !precision) add('spell',k);
+    }
+    for(const id of Object.keys(enc.pp?.used || {})) {
+        const k=skillOf(content,id,s);
+        if (!k || k.attack || k.item || !skillFightQualifies(s,content,enc,id)) continue;
+        if(k.tags.includes('Mobility')) add('mobility',k);
+        if(k.tags.includes('Defense') || enc.pp.used[id]==='a defense under attack') add('defense',k);
+        if(k.tags.includes('Control')) add('control',k);
+        if(k.tags.includes('Arcane')) add('arcane',k);
+    }
+    if(enc.career.practice?.['armor.Heavy']) add('defense');
+    return proofs;
+}
+
 export function fightFeats(s, content, enc) {
     if (!enc?.career || careerOf(s).seen?.[`fight:${enc.id}`]) return [];
     const pc = enc.combatants.pc;
@@ -83,7 +122,7 @@ export function fightFeats(s, content, enc) {
         add('survival', { start: t.start, low: t.low }); stats.dangerous_wins = 1;
     }
     stats.extraordinary_wins = feats.length ? 1 : 0;
-    return [{ t: 'career.recorded', d: { source, stats, feats, style } }];
+    return [{ t: 'career.recorded', d: { source, stats, feats, style, proofs:won && personal.length ? fightProofs(s,content,enc) : {} } }];
 }
 
 /** An accepted mechanical Skill evolution is development; PP and mere names are not. */
@@ -122,6 +161,10 @@ export function applyCareerEvent(s, d) {
         return;
     }
     c.seen[d.source] = true;
+    for (const [key,last] of Object.entries(d.proofs || {})) {
+        const ledger=c.proofs ||= {};
+        ledger[key]={count:(ledger[key]?.count || 0)+1,source:d.source,...last};
+    }
     for (const [k, n] of Object.entries(d.stats || {})) c.stats[k] = (c.stats[k] || 0) + n;
     for (const [k, n] of Object.entries(d.style || {})) c.style[k] = (c.style[k] || 0) + n;
     for (const f of d.feats || []) {

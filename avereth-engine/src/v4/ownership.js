@@ -72,7 +72,7 @@ export function eventKind(e, s = null) {
         case 'entity.status': return PC(d.id) ? 'pc.vitals' : 'entities';
         case 'skill.defined': case 'passive.defined': return 'skills';
         case 'passive.gained': case 'passive.lost': return PC(d.id) ? 'pc.progress' : 'entities';
-        case 'career.recorded': return 'pc.progress';
+        case 'class.preferred': case 'career.recorded': return 'pc.progress';
         case 'class.evolved':
         case 'skill.progress': case 'skill.evolved': return PC(d.id) ? 'pc.progress' : 'entities';
         // Patch 9C-1: his learning goals, sessions and their progress (src/v4/growth.js)

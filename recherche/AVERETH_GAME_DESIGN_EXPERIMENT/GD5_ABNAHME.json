@@ -1,0 +1,415 @@
+{
+  "basis": "0f4fcb4c42590e5da72e155bc881ac9ca50f0f91",
+  "produktcode": "892780c8389e64c427aa76b5b4abf5f069a5794f",
+  "release": [
+    "> avereth-engine@4.3.0-c.6.6.326 test:release",
+    "> node tools/test_profile.mjs release",
+    "",
+    "node passed (254682 ms) 1303/1303 · Fehler 0 · Abbruch 0 · Skip 0 · TODO 0",
+    "[test:release] 4.3.0-c.6.6.326 bb656e29+lokal · 188 Dateien · 254.7 s · OK",
+    "Hostintegration zusätzlich und gezielt: npm run smoke:st:isolated"
+  ],
+  "isolated": [
+    {
+      "node": "24.22.1",
+      "chromium": "156.0.8078.79",
+      "engine": {
+        "version": "4.3.0-c.6.6.326",
+        "commit": "bb656e29",
+        "branch": "experiment/avereth-gd5-integration",
+        "dirty": true
+      },
+      "started": "2026-12-20T08:28:40.185Z",
+      "finished": "2026-12-20T08:34:01.960Z",
+      "st": "1.19.1",
+      "mode": "campaign_current",
+      "ok": false,
+      "exit": 1,
+      "line": "LIVE SILLYTAVERN SMOKE C: FAILED",
+      "seconds": 242,
+      "checks": 81,
+      "passed": 80,
+      "failed": [
+        "noPageErrors"
+      ],
+      "page_errors": 1,
+      "calls": 63,
+      "error": "exit 1"
+    },
+    {
+      "node": "24.22.1",
+      "chromium": "156.0.8078.79",
+      "engine": {
+        "version": "4.3.0-c.6.6.326",
+        "commit": "892780c8",
+        "branch": "experiment/avereth-gd5-integration",
+        "dirty": false
+      },
+      "started": "2026-12-20T08:34:21.779Z",
+      "finished": "2026-12-20T08:37:43.495Z",
+      "st": "1.19.1",
+      "mode": "campaign_current",
+      "ok": true,
+      "exit": 0,
+      "line": "LIVE SILLYTAVERN SMOKE C: OK",
+      "seconds": 201,
+      "checks": 81,
+      "passed": 81,
+      "failed": [],
+      "page_errors": 0,
+      "calls": 63
+    }
+  ],
+  "campaign": {
+    "demo": {
+      "steps": 13,
+      "complete": true,
+      "issues": [],
+      "inputs": 4,
+      "state": "1262034849dead6a5b84fc74416c6fc4ee039679e794eaacfef7ed57266570d0",
+      "revision": "b50eea12b19abe05f9fb570ff87372e3e7f160bd1295091d411c9a3e7b4c454f",
+      "totals": {
+        "calls": 18,
+        "tokens": 88256,
+        "usd": 0
+      }
+    },
+    "engine": {
+      "inputs": 4,
+      "replies": 2,
+      "state": "1262034849dead6a5b84fc74416c6fc4ee039679e794eaacfef7ed57266570d0"
+    },
+    "replay": {
+      "steps": 13,
+      "complete": true,
+      "issues": [],
+      "inputs": 4,
+      "state": "1262034849dead6a5b84fc74416c6fc4ee039679e794eaacfef7ed57266570d0",
+      "revision": "b50eea12b19abe05f9fb570ff87372e3e7f160bd1295091d411c9a3e7b4c454f",
+      "totals": {
+        "calls": 18,
+        "tokens": 88256,
+        "usd": 0
+      }
+    },
+    "verify": {
+      "steps": 13,
+      "complete": true,
+      "issues": [],
+      "inputs": 4,
+      "state": "1262034849dead6a5b84fc74416c6fc4ee039679e794eaacfef7ed57266570d0",
+      "revision": "b50eea12b19abe05f9fb570ff87372e3e7f160bd1295091d411c9a3e7b4c454f",
+      "totals": {
+        "calls": 18,
+        "tokens": 88256,
+        "usd": 0
+      }
+    }
+  },
+  "gd5_checks": [
+    "Approach to dawn 1320 true [ 5, 475 ]",
+    "Approach to dawn 1320 false [ 5 ]",
+    "Approach to dawn 1798 true [ 5 ]",
+    "Ascendant Long Lunge HP, STA after reply [ 44, 93 ]",
+    "Guarded Long Lunge HP, STA after reply [ 46, 91 ]",
+    "Mage opens slow warning false",
+    "Mage opens fast warning true",
+    "Staffed hall after loss of maker collect order.1",
+    "Staffed hall after loss of maker refund order.1",
+    "Separate pauses, starting 18:15 [ 480 ] 128 windows 4 interruptions",
+    "Separate pauses, starting 18:15 [ 60, 60, 360 ] 128 windows 1 interruptions",
+    "Separate pauses, starting 18:15 [ 15, 465 ] 128 windows 1 interruptions",
+    "Separate pauses, starting 18:15 [ 60, 60, 360, 1440, 1440 ] 128 windows 1 interruptions",
+    "Alternative path on board 16 of 128 dates"
+  ],
+  "gd5_e2": [
+    {
+      "rank": "Novice",
+      "seed": 7,
+      "stock": false,
+      "paid": 3,
+      "gold": 30,
+      "gross": 45,
+      "fromBoard": 30,
+      "fromAcceptance": 30,
+      "cases": [
+        {
+          "option": "A",
+          "factor": 1,
+          "net": 42,
+          "cash": 72,
+          "xp": 225,
+          "level": 2,
+          "rest": 125,
+          "levelFive": 5
+        },
+        {
+          "option": "B",
+          "factor": 1,
+          "net": 42,
+          "cash": 72,
+          "xp": 225,
+          "level": 2,
+          "rest": 125,
+          "levelFive": 5
+        },
+        {
+          "option": "C",
+          "factor": 1,
+          "net": 42,
+          "cash": 72,
+          "xp": 225,
+          "level": 2,
+          "rest": 125,
+          "levelFive": 5
+        },
+        {
+          "option": "A",
+          "factor": 1.5,
+          "net": 42,
+          "cash": 72,
+          "xp": 338,
+          "level": 3,
+          "rest": 38,
+          "levelFive": 6
+        },
+        {
+          "option": "B",
+          "factor": 1.5,
+          "net": 42,
+          "cash": 72,
+          "xp": 338,
+          "level": 3,
+          "rest": 38,
+          "levelFive": 6
+        },
+        {
+          "option": "C",
+          "factor": 1.5,
+          "net": 42,
+          "cash": 72,
+          "xp": 338,
+          "level": 3,
+          "rest": 38,
+          "levelFive": 6
+        }
+      ]
+    },
+    {
+      "rank": "Proven",
+      "seed": 2,
+      "stock": false,
+      "paid": 12,
+      "gold": 30,
+      "gross": 380,
+      "fromBoard": 30,
+      "fromAcceptance": 30,
+      "cases": [
+        {
+          "option": "A",
+          "factor": 1,
+          "net": 368,
+          "cash": 398,
+          "xp": 1690,
+          "level": 16,
+          "rest": 190,
+          "levelFive": 19
+        },
+        {
+          "option": "B",
+          "factor": 1,
+          "net": 368,
+          "cash": 398,
+          "xp": 225,
+          "level": 15,
+          "rest": 225,
+          "levelFive": 15
+        },
+        {
+          "option": "C",
+          "factor": 1,
+          "net": 178,
+          "cash": 208,
+          "xp": 225,
+          "level": 15,
+          "rest": 225,
+          "levelFive": 15
+        },
+        {
+          "option": "A",
+          "factor": 1.5,
+          "net": 368,
+          "cash": 398,
+          "xp": 2535,
+          "level": 16,
+          "rest": 1035,
+          "levelFive": 22
+        },
+        {
+          "option": "B",
+          "factor": 1.5,
+          "net": 368,
+          "cash": 398,
+          "xp": 338,
+          "level": 15,
+          "rest": 338,
+          "levelFive": 16
+        },
+        {
+          "option": "C",
+          "factor": 1.5,
+          "net": 178,
+          "cash": 208,
+          "xp": 338,
+          "level": 15,
+          "rest": 338,
+          "levelFive": 16
+        }
+      ]
+    },
+    {
+      "rank": "Novice",
+      "seed": 7,
+      "stock": true,
+      "paid": 3,
+      "gold": 30,
+      "gross": 45,
+      "fromBoard": 30,
+      "fromAcceptance": 0,
+      "cases": [
+        {
+          "option": "A",
+          "factor": 1,
+          "net": 42,
+          "cash": 72,
+          "xp": 225,
+          "level": 2,
+          "rest": 125,
+          "levelFive": 5
+        },
+        {
+          "option": "B",
+          "factor": 1,
+          "net": 42,
+          "cash": 72,
+          "xp": 225,
+          "level": 2,
+          "rest": 125,
+          "levelFive": 5
+        },
+        {
+          "option": "C",
+          "factor": 1,
+          "net": 42,
+          "cash": 72,
+          "xp": 225,
+          "level": 2,
+          "rest": 125,
+          "levelFive": 5
+        },
+        {
+          "option": "A",
+          "factor": 1.5,
+          "net": 42,
+          "cash": 72,
+          "xp": 338,
+          "level": 3,
+          "rest": 38,
+          "levelFive": 6
+        },
+        {
+          "option": "B",
+          "factor": 1.5,
+          "net": 42,
+          "cash": 72,
+          "xp": 338,
+          "level": 3,
+          "rest": 38,
+          "levelFive": 6
+        },
+        {
+          "option": "C",
+          "factor": 1.5,
+          "net": 42,
+          "cash": 72,
+          "xp": 338,
+          "level": 3,
+          "rest": 38,
+          "levelFive": 6
+        }
+      ]
+    },
+    {
+      "rank": "Proven",
+      "seed": 2,
+      "stock": true,
+      "paid": 12,
+      "gold": 30,
+      "gross": 380,
+      "fromBoard": 30,
+      "fromAcceptance": 0,
+      "cases": [
+        {
+          "option": "A",
+          "factor": 1,
+          "net": 368,
+          "cash": 398,
+          "xp": 1690,
+          "level": 16,
+          "rest": 190,
+          "levelFive": 19
+        },
+        {
+          "option": "B",
+          "factor": 1,
+          "net": 368,
+          "cash": 398,
+          "xp": 225,
+          "level": 15,
+          "rest": 225,
+          "levelFive": 15
+        },
+        {
+          "option": "C",
+          "factor": 1,
+          "net": 178,
+          "cash": 208,
+          "xp": 225,
+          "level": 15,
+          "rest": 225,
+          "levelFive": 15
+        },
+        {
+          "option": "A",
+          "factor": 1.5,
+          "net": 368,
+          "cash": 398,
+          "xp": 2535,
+          "level": 16,
+          "rest": 1035,
+          "levelFive": 22
+        },
+        {
+          "option": "B",
+          "factor": 1.5,
+          "net": 368,
+          "cash": 398,
+          "xp": 338,
+          "level": 15,
+          "rest": 338,
+          "levelFive": 16
+        },
+        {
+          "option": "C",
+          "factor": 1.5,
+          "net": 178,
+          "cash": 208,
+          "xp": 338,
+          "level": 15,
+          "rest": 338,
+          "levelFive": 16
+        }
+      ]
+    }
+  ]
+}

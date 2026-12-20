@@ -1,5 +1,7 @@
 # Fachplan C · Was lasse ich aus dem Fund machen?
 
+> **Prüfstand 20.12.2026 · [ENT-526](../../ideenregister/REGISTER.md#ent-526)** · C1 B und C2 B. Fine F/E mit einem Material, Anrechnung bis 30 %, einmaliger Zahlung und 24 Stunden Fertigungszeit. Übergabe an Werkstatt oder besetzter Gilde, bei Tod auch örtliche Verwahrung. Ausfall vor Fälligkeit führt zur Rückgabe. [Integration und Nachweise](GD5_INTEGRATION.md). Die folgenden Alternativen dokumentieren den ursprünglichen Plan. Neue Detailwerte sind vorläufig.
+
 **Spielziel.** Ein einzelner brauchbarer Fund macht einen Besuch beim passenden Handwerker interessant. Wer heute aufbrechen will, nimmt das verfügbare Schwert. Wer Geld braucht, verkauft den Zahn. Wer eine bestimmte Kampfweise verfolgt, bestellt gezielt und erfährt, wann er das Stück wirklich abholen kann.
 
 [GD3 Werkstatt](GD3_WERKSTATT.md) · [Gegenprobe](GD4_GEGENPROBE_CE.md) · [Muster und Rast](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/1e58486da34563a2b53debbc863cf427452ebb69/avereth-engine/tools/gd/rest/material.json) · [Ausrüstungsplan §§ 3–6](../AVERETH_AUSRUESTUNGSFORSCHUNG/09_FACHPLAN.md) · [Handel §6](../AVERETH_HANDELSARCHITEKTUR/11_FACHPLAN_IMPLEMENTIERUNG.md) · [ENT-181](../../ideenregister/REGISTER.md#ent-181) · [ENT-497](../../ideenregister/REGISTER.md#ent-497)

@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 20.12.2026 · GD5 · eigener Integrationsstand ab A0 .326 · ENT-522–527 | [Neun Etappen und Auftrag zur Gegenprüfung](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md) · Keine Produktfreigabe |
 | 19.12.2026 · A0 .316 · U37 (ENT-521) | [Gegenreview, Umsetzung und Abnahme](testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md) · [Originalreview](testrun_10b/user-20261218-221805-315/REVIEW.md) |
 | 18.12.2026 · A0 .315 · Fährte (ENT-520) | [Integration und Abnahme](recherche/AVERETH_GESAMTBALANCING_F_E_CODEX/FRONTIER_II/INTEGRATION_315.md) · [Spieltest](recherche/AVERETH_GESAMTBALANCING_F_E_CODEX/FRONTIER_II/SPIELTEST.md) · [`f3717673e`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/f3717673eba7b1d6e4d9ae3ed798fec39ddb7fa1) |
 | 18.12.2026 · A0 .314 · PULSE II (ENT-519) | [Regionale Begegnungen und Abnahme](recherche/AVERETH_PULSE_II/README.md#integration) · [Katalog](recherche/AVERETH_PULSE_II/KATALOG.md) · [`10653b2d6`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/10653b2d6259a4f5f8efd0e5dc161f60a11a3115) |

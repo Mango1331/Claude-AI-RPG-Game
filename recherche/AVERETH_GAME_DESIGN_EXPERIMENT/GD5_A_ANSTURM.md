@@ -1,5 +1,7 @@
 # Fachplan A · Den Anlauf sehen und darauf reagieren
 
+> **Prüfstand 20.12.2026 · [ENT-525](../../ideenregister/REGISTER.md#ent-525)** · A1 B. Split Tusk kann einmal im Duell anlaufen. Regie, Bewegung und echter Antwortzug sind gekoppelt. Eine natürliche Lesbarkeitsprobe steht noch aus. [Integration und Nachweise](GD5_INTEGRATION.md). Die folgenden Alternativen dokumentieren den ursprünglichen Plan. Neue Detailwerte sind vorläufig.
+
 **Ziel.** Einen besonderen Gegner an seiner Bewegung wiedererkennen. Nach dem Kampf soll der Spieler sagen können, weshalb der Hauer ihn erreicht oder verfehlt hat. Ein guter Schuss darf die Begegnung beenden, bevor die Fähigkeit überhaupt auftritt.
 
 [Vergleich mit A0](GD3_KAMPF.md) · [Gegenprüfung](GD4_GEGENPROBE_AD.md) · [Gegnermechaniken GM-02](../AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/07_GEGNERMECHANIKEN.md) · [Geometrie](../AVERETH_P03_KAMPFGEOMETRIE_FACHPLAN.md) · [Kampfregie](../AVERETH_HYBRIDE_KAMPFARCHITEKTUR/05_ZIELARCHITEKTUR.md) · [KAMPF-04](../../ideenregister/REGISTER.md#kampf-04) · [ENT-238](../../ideenregister/REGISTER.md#ent-238)

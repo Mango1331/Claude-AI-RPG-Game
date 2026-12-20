@@ -1,5 +1,7 @@
 # Fachplan B · Eine Spur, die zu genau einem Tier gehört
 
+> **Prüfstand 20.12.2026 · [ENT-523](../../ideenregister/REGISTER.md#ent-523)** · B1 B und B2 B. Zwei feste Populationen, örtlicher Nachweis, kampagnengebundene Identität, Rückzug und Erholung. Der Testwert beträgt 120 Minuten Schonzeit und danach 5 % je voller Stunde. [Integration und Nachweise](GD5_INTEGRATION.md). Die folgenden Alternativen dokumentieren den ursprünglichen Plan. Neue Detailwerte sind vorläufig.
+
 **Ziel.** Der Spieler macht eine Beobachtung, beurteilt das Risiko und kann später mit anderer Ausrüstung zurückkehren. Die Karte wird durch eigene Erfahrung nützlicher. Eine ruhige gewöhnliche Jagd ist weiterhin ein eigener Entschluss. Es gibt keinen Zwang, erst einen Gildenauftrag anzunehmen oder ein Rudel zu töten.
 
 [Versuch](GD3_JAGD.md) · [Gegenprobe](GD4_GEGENPROBE_B.md) · [zusätzliche Quellenprobe](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/25cfbcd5159fea874e784a9b76525ea5bc53566f/avereth-engine/tools/gd/rest/sources.mjs) · [Weltanker §§ 2 und 4](../AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md) · [MON-07](../../ideenregister/REGISTER.md#mon-07) · [ENT-186](../../ideenregister/REGISTER.md#ent-186) · [ENT-443](../../ideenregister/REGISTER.md#ent-443) · [ENT-458](../../ideenregister/REGISTER.md#ent-458)

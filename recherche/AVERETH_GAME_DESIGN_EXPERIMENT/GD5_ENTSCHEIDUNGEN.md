@@ -1,5 +1,20 @@
 # Sechs Fachpläne für Avereth · Entscheidungsvorlage
 
+## Beschlüsse zur Integration vom 20.12.2026
+
+Der Nutzer übernimmt die Richtung des [GPT-Gegenreviews zu GD5](GPT_GEGENREVIEW_GD5.md). Der [Prüfbericht](GD5_INTEGRATION.md) hält Umsetzung, vorläufige Zahlen, Abweichungen und nächste Entscheidungen fest. Die frühere Vorlage darunter bleibt zur Herleitung erhalten.
+
+| Kennung | Beauftragt | Register |
+|---|---|---|
+| R1, R2 | B, B · Hausrecht und PULSE separat, neue Dauergrenze offen | [ENT-522](../../ideenregister/REGISTER.md#ent-522) |
+| B1, B2 | B, B · freie Spur und Wundheilung | [ENT-523](../../ideenregister/REGISTER.md#ent-523) |
+| D1, D2 | B, B · verdiente Klasse und alternative Technik | [ENT-524](../../ideenregister/REGISTER.md#ent-524) |
+| A1 | B · angekündigter Anlauf im Duell | [ENT-525](../../ideenregister/REGISTER.md#ent-525) |
+| C1, C2 | B, B · gezielte Verarbeitung und gesicherte Vorauszahlung | [ENT-526](../../ideenregister/REGISTER.md#ent-526) |
+| E1, E2 | B, A · echte Alternative, Tarife unverändert. B nur im separaten Vergleich | [ENT-527](../../ideenregister/REGISTER.md#ent-527) |
+
+## Historische Entscheidungsvorlage
+
 **Empfehlung für die nächste Beauftragung.** Eine erste freie Jagd mit zwei unterschiedlichen, friedlich entdeckbaren Fährten und einer ehrlichen Entwicklungsvorschau bauen. Dazu die fehlerhafte Iron-Wertung separat korrigieren. Die Rastanzeige kann in derselben Spielprobe den tatsächlichen Ort, die Zielzeit und das Risiko erklären. **Neue Aufenthaltsregeln und Änderungen an PULSE separat erproben.** So wird erkennbar, ob jemand wegen der Spur zurückkommt und weshalb er rastet.
 
 [Auftrag](AUFTRAG_CODEX_FACHPLAENE_RAST.md) · [GPT-Gegenreview](GPT_GEGENREVIEW_GD4.md) · [GD4](GD4_ABSCHLUSS.md) · [Rastdaten und Originalfälle](GD5_R_BELEGE.md) · [Programme und Daten](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/770c48af896247d015acfdec546cde270207e832/avereth-engine/tools/gd/rest)

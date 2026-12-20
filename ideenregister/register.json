@@ -1,7 +1,7 @@
 {
  "meta": {
-  "stand": "2026-12-19",
-  "produkt": "cd5a9536642524b8cb8e47140aae1e6258445928",
+  "stand": "2026-12-20",
+  "produkt": "0f4fcb4c42590e5da72e155bc881ac9ca50f0f91",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
  },
@@ -2730,7 +2730,8 @@
     "ENT-63",
     "WELT-13",
     "ENT-311",
-    "ENT-309"
+    "ENT-309",
+    "ENT-522"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -2764,6 +2765,10 @@
     [
      "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
      "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
+    ],
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
     ]
    ],
    "quellen_d": "W7, 6a, U02/U04/U08",
@@ -3384,7 +3389,8 @@
     "ENT-39",
     "ENT-62",
     "ENT-312",
-    "ENT-309"
+    "ENT-309",
+    "ENT-522"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -3423,6 +3429,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
     ]
    ],
    "quellen_d": "AIR Z. 64",
@@ -4206,7 +4216,8 @@
     "ENT-223",
     "ENT-224",
     "ENT-303",
-    "ENT-351"
+    "ENT-351",
+    "ENT-523"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -4251,6 +4262,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
     ]
    ],
    "quellen_d": ""
@@ -6339,14 +6354,14 @@
    "id": "KAMPF-04",
    "domaene": "KAMPF",
    "titel": "Signaturbaukasten: Status, Resistenz/Schwäche, angekündigte Angriffe, Flug, Rudeltaktik, Bossphasen",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
-    "stand": "vorgeschlagen",
-    "durch": "Reviewer (Monsteranalyse 28.10.)",
-    "hinweis": "Gate (Main/Minor, F→E) erfüllt; Nutzerentscheidungen der Monsteranalyse offen"
+    "stand": "beschlossen",
+    "durch": "Nutzerauftrag GD5 A1",
+    "hinweis": "Nur der erste Anlauf im Duell. Weitere Signaturen sind Vorschläge."
    },
-   "besitzstand": "",
-   "rest": "zuerst ein konterbarer Signaturtyp; zuerst ein Signaturtyp mit Gegenmöglichkeit",
+   "besitzstand": "GD5-Prüfstand ab .326, Übernahme offen. A1 B. Gebundene Warnung mit echtem Antwortzug und Bewegung, Schutz oder Distanz als Gegenmittel. Keine Ausweitung auf Gruppen oder Bosse.",
+   "rest": "Natürliche Spielprobe und weitere Signaturen, Gruppen und Bossphasen.",
    "bedingung": "historisches Gate „nach Main/Minor und F→E“ ist seit .208/.263 erfüllt",
    "leitplanke": "nur mit Enginewirkung",
    "einwaende": [
@@ -6367,7 +6382,8 @@
     "PROG-14",
     "MON-07",
     "ENT-238",
-    "ENT-247"
+    "ENT-247",
+    "ENT-525"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6431,6 +6447,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ],
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
     ]
    ],
    "quellen_d": "K4, K17, MON B1/B3/B4, 141#14–28/71–87",
@@ -7666,14 +7686,14 @@
    "id": "MON-07",
    "domaene": "MON",
    "titel": "Außergewöhnliche Individuen in Populationen (Populationsbesonderheit, Rang-Irrläufer)",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Forschung G, 30.11.2026)",
     "hinweis": "G3-B; Zielrichtung, keine Implementierungsfreigabe"
    },
-   "besitzstand": "",
-   "rest": "Eine etablierte Population trägt mit kleiner fester Chance (Seed + Population) ein außergewöhnliches Individuum mit Elite-Profil und einem sichtbaren Merkmal; Zeichen vorab erkennbar (Spuren, Schäden, Gerücht). Später ein seltener höherrangiger Irrläufer (E in F-Gebiet) nach gleicher Regel. Möglicher späterer Einzelzielvertrag (DEFEAT_ONE, Fachplan D). Höherrangige Irrläufer sind noch nicht für die erste Stufe freigegeben; gesondert ausgestalten, mit erkennbarer Gefahr und Ausweich-/Rückzugsmöglichkeiten.",
+   "besitzstand": "GD5-Prüfstand ab .326, Übernahme offen. B1 B und B2 B. Ortsgebundene bestätigte Fährten und allmähliche Wundheilung. Normale Jagd bleibt verfügbar.",
+   "rest": "Zur Übernahme und Ausweitung über den GD5-Pilot hinaus prüfen. Bisheriger Umfang des Wunsches — Eine etablierte Population trägt mit kleiner fester Chance (Seed + Population) ein außergewöhnliches Individuum mit Elite-Profil und einem sichtbaren Merkmal; Zeichen vorab erkennbar (Spuren, Schäden, Gerücht). Später ein seltener höherrangiger Irrläufer (E in F-Gebiet) nach gleicher Regel. Möglicher späterer Einzelzielvertrag (DEFEAT_ONE, Fachplan D). Höherrangige Irrläufer sind noch nicht für die erste Stufe freigegeben; gesondert ausgestalten, mit erkennbarer Gefahr und Ausweich-/Rückzugsmöglichkeiten.",
    "beobachtung": "G01: außerhalb von Dungeons 40 normale Kreaturenprofile, 0 Elite, 0 Boss. Forschung I: regionale Kandidaten für Populationsbesonderheiten je Beispielregion (Beleg 05 §7). Forschung J: Populationsbesonderheiten als Träger von Signaturen und Wahrnehmungsprofil Fortschreibung 14.12.2026: Teilschritt (kein Elite-Profil, kein Merkmal): natürlich stärkere Einzeltiere im Populationsfenster, gezielte Suche nach Stärkerem (ENT-460); Gruppenjagd und Wiederfinden Geflohener (ENT-458) im Experimentstand .289 (`experiment/287-architecture-simplification`, Produkt `8166f07d`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand. Forschung Lebendige Welt (.293, keine neue Freigabe). Im Produkt .293 sind Gruppenjagd und stärkere Einzeltiere nachweisbar. Seltene regionale Ausprägungen zunächst innerhalb bestehender Fenster testen.",
    "bedingung": "Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Weltanker v1 oder gemeinsam damit.",
    "leitplanke": "Kein Nemesis, kein Wachstum über bloße Zeit (ENT-22, ENT-65), keine PC-Skalierung (ENT-05); Elite nur als feste Festlegung, nie aus Prosa (Designation Lock); Kampf nach normalen Regeln; Bossloot-Elitestufe unverändert.",
@@ -7696,7 +7716,8 @@
     "ENT-79",
     "ENT-150",
     "ENT-231",
-    "ENT-460"
+    "ENT-460",
+    "ENT-523"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -7733,6 +7754,10 @@
     [
      "Lebendige Welt · Forschung auf .293",
      "recherche/AVERETH_LEBENDIGE_WELT/README.md"
+    ],
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
     ]
    ],
    "quellen_d": ""
@@ -8067,7 +8092,8 @@
     "ENT-357",
     "ENT-358",
     "ENT-362",
-    "ENT-489"
+    "ENT-489",
+    "ENT-524"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -8166,6 +8192,10 @@
     [
      "Mechanik-Verknüpfung · Umsetzungsbericht .317",
      "recherche/AVERETH_MECHANIK_VERKNUEPFUNG_315/05_CLAUDE_UMSETZUNGSBERICHT.md"
+    ],
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
     ]
    ],
    "quellen_d": "K14, K15, S-B",
@@ -8888,7 +8918,8 @@
     "ENT-496",
     "ENT-497",
     "ENT-498",
-    "ENT-516"
+    "ENT-516",
+    "ENT-526"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -8941,6 +8972,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
     ]
    ],
    "quellen_d": ""
@@ -9853,8 +9888,8 @@
     "durch": "Nutzer (Forschung D, 30.11.2026)",
     "hinweis": "N2/N3/N4/N7/N13: feste Zielbedingungen statt Schrittketten; kein Implementierungsauftrag"
    },
-   "besitzstand": "Vertreiben zählt (drive_off); Proven-Aufträge (.263); .281 (D1a, Etappe 12): Vertrag v2 mit REACH/RECOVER und Adaptern DEFEAT/CLEAR, Einrasten in Eventreihenfolge seit Annahme und nie hinter einem Halt, Statusübergänge im Reducer (Abschluss nur aus aktiv), optionale Teilstufe T1, R-A ohne Zuschlag je Baustein",
-   "rest": "FIND (Phase 1, D1b); BRING/HANDOVER/DEFEAT_ONE Phase 2; GUARD/LEARN und spezifische gewaltfreie Ergebnisse Phase 3; alternative Vollbedingungen; begrenzte Gegenstandsbelohnungen (QUEST-13/QUEST-01).",
+   "besitzstand": "Vertreiben zählt (drive_off); Proven-Aufträge (.263); .281 (D1a, Etappe 12): Vertrag v2 mit REACH/RECOVER und Adaptern DEFEAT/CLEAR, Einrasten in Eventreihenfolge seit Annahme und nie hinter einem Halt, Statusübergänge im Reducer (Abschluss nur aus aktiv), optionale Teilstufe T1, R-A ohne Zuschlag je Baustein GD5-Prüfstand mit alternativen vollständigen Feldzielen und gemeinsamer Abrechnung.",
+   "rest": "Zur Übernahme und Ausweitung über den GD5-Pilot hinaus prüfen. Bisheriger Umfang des Wunsches — FIND (Phase 1, D1b); BRING/HANDOVER/DEFEAT_ONE Phase 2; GUARD/LEARN und spezifische gewaltfreie Ergebnisse Phase 3; alternative Vollbedingungen; begrenzte Gegenstandsbelohnungen (QUEST-13/QUEST-01).",
    "bedingung": "Staffelung QUEST-01; Teilvergütung und XP mit E; keine Umsetzung beauftragt.",
    "leitplanke": "Keine starre Plotkette, keine Privatquest-Formalisierung, kein Questskriptinterpreter, keine zweite Zustandsbank oder Erzählbehauptung als Erfolg. Ziel, Anker und Frist nach Veröffentlichung unveränderlich; alle Ereignisse revisionssicher. Ergebnis muss dem Auftragstext entsprechen. Questtyp, volle Belohnung und eventuelle Teilstufe bei Veröffentlichung festlegen; kein dynamischer Bonus durch spätere Schwierigkeiten, kein Doppel-Abenteuer-XP.",
    "einwaende": [],
@@ -9880,7 +9915,8 @@
     "ENT-348",
     "ENT-350",
     "ENT-351",
-    "ENT-363"
+    "ENT-363",
+    "ENT-527"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -9981,6 +10017,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
     ]
    ],
    "beobachtung": "D1a: CLEAR-Beleg auf tatsächliche Etageninstanz und Eventposition beziehen, dauerhafte Gutschrift, Statusübergänge/Idempotenz, R1 und R5. D2: zyklusübergreifende Jagdkonflikte (stabile Zielbindung statt wechselnder slot.ref) fachlich präzisieren; Überlappungsregeln nicht ändern. DQ1: normale Verträge nicht wegen fremder Räumung unerfüllbar. D1a/D2: tatsächliche Identität und Menge bei TAKE/USE/HANDOVER, zugängliche Leiche, Anker-/Questbindung und Eigentum bei Handel/Verbrauch schützen; B15 und B13, kein Erfolg aus bloßer Prosa."
@@ -9989,14 +10029,14 @@
    "id": "QUEST-10",
    "domaene": "QUEST",
    "titel": "Board mit Weltbezug: kausale Folgeaufträge, regionale Identität",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Forschung D, 30.11.2026)",
     "hinweis": "N10-B: örtliche Anliegen als optionale Folgeaufträge; kein Implementierungsauftrag"
    },
-   "besitzstand": "",
-   "rest": "ID-gebundene kurze lokale Anliegen aus belegtem Wissen der zuständigen Gilde (auch glaubwürdig weitergegebene öffentliche Gerüchte) als optionale Eingabe für höchstens einen Folgeauftrag je Board; regionale Identität weiterentwickeln. Weiterhin bestehende Lage nach Aufgabe neu ausschreibbar, ohne Doppelvergütung.",
+   "besitzstand": "GD5-Prüfstand ab .326, Übernahme offen. E1 B. Ein vollständiger Weg genügt, einmalige Abrechnung, dauerhafte Wegwirkung und freiwillige Folge. E2 A gilt im Produkt. B nur getrennt prüfen, C als Vergleich rechnen.",
+   "rest": "Zur Übernahme und Ausweitung über den GD5-Pilot hinaus prüfen. Bisheriger Umfang des Wunsches — ID-gebundene kurze lokale Anliegen aus belegtem Wissen der zuständigen Gilde (auch glaubwürdig weitergegebene öffentliche Gerüchte) als optionale Eingabe für höchstens einen Folgeauftrag je Board; regionale Identität weiterentwickeln. Weiterhin bestehende Lage nach Aufgabe neu ausschreibbar, ohne Doppelvergütung.",
    "bedingung": "Phase 2 nach Zielbausteinen und geeignetem B-Wissenspfad.",
    "leitplanke": "Keine allwissende Gilde, kein privater Thread ohne Informationsquelle, keine Pflichtquote, kein Reroll bestehender Tagesboards oder rückwirkende Zieländerung. Bei variabler Einführungsquote kein zusätzlicher Pflichtplatz.",
    "einwaende": [],
@@ -10010,7 +10050,8 @@
     "WELT-05",
     "WELT-22",
     "QUEST-05",
-    "QUEST-13"
+    "QUEST-13",
+    "ENT-527"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10045,6 +10086,10 @@
     [
      "Forschung D Beleg 06 (Registervorschlag)",
      "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
     ]
    ],
    "beobachtung": ""
@@ -10214,7 +10259,8 @@
     "ENT-113",
     "ENT-114",
     "PARTY-01",
-    "ENT-344"
+    "ENT-344",
+    "ENT-527"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -10267,6 +10313,10 @@
     [
      "Mechanik-Verknüpfung · Umsetzungsbericht .317",
      "recherche/AVERETH_MECHANIK_VERKNUEPFUNG_315/05_CLAUDE_UMSETZUNGSBERICHT.md"
+    ],
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
     ]
    ],
    "quellen_d": "",
@@ -10764,7 +10814,8 @@
     "ENT-361",
     "ENT-365",
     "ENT-505",
-    "ENT-507"
+    "ENT-507",
+    "ENT-522"
    ],
    "klassifikation": "INV „ungeklärt“, HIS „zurückgestellt, nicht umgesetzt“. Quelle REVIEW_STABILIZATION_185 („bewusst zurückgestellten Z4/Z5“) und unveränderter Code (trade.js:123–124): Entscheidung zurückgestellt; da P1f als Reparaturanweisung in .187 umgesetzt ist, Umsetzung „teilweise“.",
    "kennungen": [
@@ -10816,6 +10867,10 @@
     [
      "Handelsarchitektur · Umsetzung Stufe 3 (.304)",
      "recherche/AVERETH_HANDELSARCHITEKTUR/16_UMSETZUNG_STUFE_3.md"
+    ],
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
     ]
    ],
    "beobachtung": "Wirtschaftsreview B2–B5/B16/U1–U4/U6: typisierte + konkrete Evidenz, ausdrückliche Preisgrenze nicht verlieren, Anrede/Rabattkommentar nur eng korrigieren. Erfundene oder doppelte Zahlungen, unbestätigte Preisänderungen weiterhin ablehnen. Keine neue Wortliste oder pauschale Felderfreigabe. .281 (Etappe 5): U4 behoben (dreiwertige Preisgrenzenevidenz; eine unbelegte Grenze ist keine Vorabzustimmung und nie any_price; Untergrenze beim Verkauf); exakter Münzleser (ENT-359)."
@@ -10824,14 +10879,14 @@
    "id": "HANDEL-08",
    "domaene": "HANDEL",
    "titel": "Handwerk/Crafting aus Trophäen und Materialien",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026)",
     "hinweis": "Erweiterte Designrichtung, keine Implementierungsfreigabe. Frühere Entscheidungen siehe Verweise."
    },
-   "besitzstand": "",
-   "rest": "Freiwillige Anfertigung mit Materialverbrauch, Preis, Zeit und Übergabe ohne Grindvorgabe. In größeren Städten geeignete Handwerker mit besonderen Bestellungen und gegebenenfalls Ausführungs- oder Merkmalswahl. Langfristig erlernbares Schmieden und Verzaubern sowie eigene Herstellung, Verbesserung und Verzauberung ermöglichen. Rezepte, Stufen und Formeln offen.",
+   "besitzstand": "GD5-Prüfstand ab .326, Übernahme offen. C1 B und C2 B. Ein belegtes Material, bestätigter Gesamtpreis, Wartezeit und Abholung. Ersatzübergabe oder Rückgabe von Material und Geld bei Ausfall.",
+   "rest": "Zur Übernahme und Ausweitung über den GD5-Pilot hinaus prüfen. Bisheriger Umfang des Wunsches — Freiwillige Anfertigung mit Materialverbrauch, Preis, Zeit und Übergabe ohne Grindvorgabe. In größeren Städten geeignete Handwerker mit besonderen Bestellungen und gegebenenfalls Ausführungs- oder Merkmalswahl. Langfristig erlernbares Schmieden und Verzaubern sowie eigene Herstellung, Verbesserung und Verzauberung ermöglichen. Rezepte, Stufen und Formeln offen.",
    "bedingung": "Eigene Fachplanung G/E nach tatsächlicher Kaufkraft; keine verpflichtende Geldsenke.",
    "leitplanke": "",
    "einwaende": [],
@@ -10845,7 +10900,8 @@
     "ENT-153",
     "ENT-497",
     "ENT-498",
-    "ENT-512"
+    "ENT-512",
+    "ENT-526"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10894,6 +10950,10 @@
     [
      "Nachtfalter · Auswahl und Schlussprüfung des Kandidaten 31e058153",
      "recherche/AVERETH_CREATIVE_PLAYGROUND/integration/README.md"
+    ],
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
     ]
    ],
    "beobachtung": "Forschung G: freiwillige Anfertigung bei Handwerkern bestätigt (G6-B); G05: Material je Räumung 8–55 cp, zwei bis drei Räumungen je Stück lediglich Simulationshypothese, keine Grindvorgabe; Trophäen-Unikate über PROG-15. G §5: vor Crafting/Anfertigung gemeinsame Ausrüstungsprofil- und Bestandspfade E1 prüfen; Herkunft und echte Materialmengen erhalten."
@@ -11837,14 +11897,16 @@
     "hinweis": ""
    },
    "besitzstand": "#rest, „Bis zum Abend“, #go, Wege & Ziele; #rest mit Dauer/„until dawn“, „Bis zum Abend“, #go auf alle bekannten Ziele (D4), kombinierter Rückweg D10 .317 · Reisekarten nennen Ankunftszeit und Tagesabschnitt. Die Rast zeigt vorab Ende und Erholung und kennt #rest until noon, evening und night. Eine zu kurze Rast sagt das statt „voll“.",
-   "rest": "allgemeiner #wait, modellfreier Rückweg, Rast am Reisehalt; kein #wait-Befehl, keine modellfreie Schnellreise, Rast am Reisehalt ungeklärt",
+   "rest": "Auf dem GD5-Prüfstand #wait, gemeinsame Zugangskontrolle für Pausen und Übung, freie Außenrast. Offen bleiben Abnahme und weitergehende Komfortwege.",
    "bedingung": "",
    "leitplanke": "kein Teleport (ENT-16); kein Teleport; Rast behält PULSE- und Zeitregeln",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "A/B",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-522"
+   ],
    "klassifikation": "",
    "kennungen": [
     "33.Q3",
@@ -11888,6 +11950,10 @@
     [
      "Mechanik-Verknüpfung · Umsetzungsbericht .317",
      "recherche/AVERETH_MECHANIK_VERKNUEPFUNG_315/05_CLAUDE_UMSETZUNGSBERICHT.md"
+    ],
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
     ]
    ],
    "quellen_d": "Q3",
@@ -29673,10 +29739,10 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026)",
    "gueltig": "gilt",
-   "grund": "Rast und Schlaf: STA 50 %/h statt 25 %/h; HP 10 %/h und MP 15 %/h unverändert. Reise: STA 10 %/h der gebuchten Reisezeit mit Bruchteilsübertrag; Reise-MP bleibt 5 %/h, keine Reise-HP; keine doppelte Regeneration derselben Zeit, keine Reiseregeneration für Gesprächs- oder Kampfzeit. Ändert nach Umsetzung und Annahme die Kanonregel User15-D1 (Reise-STA bisher null, Rast-STA 25 %). Patchpunkte P14, P15. Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
+   "grund": "Rast und Schlaf pro Stunde 10 % HP, 15 % MP und 50 % STA. Gebuchte Reisezeit 0 % HP, 5 % MP und 10 % STA mit Bruchteilsübertrag. Keine Doppelbuchung und keine Reiseregeneration für Gesprächs- oder Kampfzeit. P14/P15 ersetzen die früheren STA-Werte aus User15-D1. AP3 b3f22a7a ist Vorfahr von A0 .326. Der GD5-Auftrag erhält diese Werte ausdrücklich.",
    "aliase": [],
    "kennungen": [],
-   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; Implementierungsauftrag 13.12.2026: im Experimentstand .288 umgesetzt, nicht übernommen)",
+   "seit": "12.12.2026 · AP3 in .288, auf A0 .326 bestätigt",
    "reaktivierung": "",
    "siehe": [
     "UI-08"
@@ -29689,6 +29755,14 @@
     [
      "User29, Runordner mit Reviews",
      "testrun_10b/user-20261212-092111-287/README.md"
+    ],
+    [
+     "AP3 und Abnahme",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
+    ],
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
     ]
    ]
   },
@@ -31906,6 +31980,191 @@
     [
      "A0 .316",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/commit/2449bca04f95fa7edb65c8144cbcb2e3bf3017f8"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-522",
+   "titel": "GD5 R1 und R2 · Aufenthalt, Schlafrecht und PULSE getrennt prüfen",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026",
+   "gueltig": "gilt",
+   "grund": "R1 B und R2 B. Kostenlose Außenrast und bestehende Regeneration bewahren. Bank, Gastrecht, Schlafplatz und Pausenkette nach tatsächlichem Ort und Zeit. Keine Schlafpflicht oder stündlichen Würfe. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "20.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-08",
+    "WELT-03",
+    "WELT-11",
+    "HANDEL-07",
+    "ENT-451"
+   ],
+   "belege": [
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "Fachplan R",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_R_RAST.md"
+    ],
+    [
+     "GPT-Gegenreview",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_GEGENREVIEW_GD5.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-523",
+   "titel": "GD5 B1 und B2 · Freie Jagd auf wiedererkennbare Individuen",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026",
+   "gueltig": "gilt",
+   "grund": "B1 B und B2 B. Ortsgebundene bestätigte Fährten und allmähliche Wundheilung. Normale Jagd bleibt verfügbar. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "20.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-07",
+    "WELT-24"
+   ],
+   "belege": [
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "Fachplan B",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_B_REVIER.md"
+    ],
+    [
+     "GPT-Gegenreview",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_GEGENREVIEW_GD5.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-524",
+   "titel": "GD5 D1 und D2 · Klassenrichtung verdienen und Technik wählen",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026",
+   "gueltig": "gilt",
+   "grund": "D1 B und D2 B. Kampfbelege aus wirksamen Handlungen, freie Attributwahl, Wunschplatz und eine von zwei Varianten desselben Entwicklungsanspruchs. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "20.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-04",
+    "ENT-251"
+   ],
+   "belege": [
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "Fachplan D",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_D_ENTWICKLUNG.md"
+    ],
+    [
+     "GPT-Gegenreview",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_GEGENREVIEW_GD5.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-525",
+   "titel": "GD5 A1 · Gerader Anlauf im Duell",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026",
+   "gueltig": "gilt",
+   "grund": "A1 B. Gebundene Warnung mit echtem Antwortzug und Bewegung, Schutz oder Distanz als Gegenmittel. Keine Ausweitung auf Gruppen oder Bosse. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "20.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-04",
+    "ENT-238"
+   ],
+   "belege": [
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "Fachplan A",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_A_ANSTURM.md"
+    ],
+    [
+     "GPT-Gegenreview",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_GEGENREVIEW_GD5.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-526",
+   "titel": "GD5 C1 und C2 · Anfertigungen mit gesichertem Anspruch",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026",
+   "gueltig": "gilt",
+   "grund": "C1 B und C2 B. Ein belegtes Material, bestätigter Gesamtpreis, Wartezeit und Abholung. Ersatzübergabe oder Rückgabe von Material und Geld bei Ausfall. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "20.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "HANDEL-08",
+    "PROG-15",
+    "ENT-181"
+   ],
+   "belege": [
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "Fachplan C",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_C_WERKSTATT.md"
+    ],
+    [
+     "GPT-Gegenreview",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_GEGENREVIEW_GD5.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-527",
+   "titel": "GD5 E1 und E2 · Alternative Vollziele und getrennte Tarifprobe",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026",
+   "gueltig": "gilt",
+   "grund": "E1 B. Ein vollständiger Weg genügt, einmalige Abrechnung, dauerhafte Wegwirkung und freiwillige Folge. E2 A gilt im Produkt. B nur getrennt prüfen, C als Vergleich rechnen. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "20.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-09",
+    "QUEST-10",
+    "QUEST-13"
+   ],
+   "belege": [
+    [
+     "Integrationsprüfung GD5",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "Fachplan E",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_E_VERTRAEGE.md"
+    ],
+    [
+     "GPT-Gegenreview",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_GEGENREVIEW_GD5.md"
     ]
    ]
   }

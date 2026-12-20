@@ -1,5 +1,7 @@
 # Fachplan D · Die Klasse, die ich mir erspiele
 
+> **Prüfstand 20.12.2026 · [ENT-524](../../ideenregister/REGISTER.md#ent-524)** · D1 B und D2 B. Wirkung und zwei qualifizierte Kampfquellen je Weg als Probe. Wunschplatz nur nach Verdienst. Long Lunge erhält bei entsprechender Entwicklung eine schützende Wahl. [Integration und Nachweise](GD5_INTEGRATION.md). Die folgenden Alternativen dokumentieren den ursprünglichen Plan. Neue Detailwerte sind vorläufig.
+
 **Ziel.** Der Spieler kann schon vor dem Rangwechsel erklären, warum er eine Richtung einschlägt, welchen eigenen Versuch er als Nächstes unternehmen kann und was sich im Kampf tatsächlich ändert. Eine Absicht im Kopf darf die Wahl leiten. Das Spiel prüft, welche Erfahrung er wirklich gemacht hat.
 
 [U37 und Paarversuche](GD3_ENTWICKLUNG.md) · [Laufbahn](GD3_LAUFBAHN.md) · [Gegenprobe mit Magie](GD4_GEGENPROBE_AD.md) · [Klassenforschung](../AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/03_ENTWICKLUNG.md) · [Progression B2/B3](../AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md) · [PROG-04](../../ideenregister/REGISTER.md#prog-04) · [ENT-251](../../ideenregister/REGISTER.md#ent-251)

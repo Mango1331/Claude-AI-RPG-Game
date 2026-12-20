@@ -1,5 +1,7 @@
 # Fachplan E · Ein Versprechen, mehrere Wege
 
+> **Prüfstand 20.12.2026 · [ENT-527](../../ideenregister/REGISTER.md#ent-527)** · E1 B, E2 A. Feldfamilie open mit zwei vollen Wegen auf gemessenen Strecken. Die Eskorte verleiht einmal Gastrecht bei freiem Beleg. Eine spätere Bergung ist freiwillig. Preise bleiben gleich. E2 B ist isoliert ausgewertet. [Integration und Nachweise](GD5_INTEGRATION.md). Die folgenden Alternativen dokumentieren den ursprünglichen Plan. Neue Detailwerte sind vorläufig.
+
 **Spielziel.** Wer dem Späher den Umweg zeigt, hat sein Versprechen erfüllt. Wer die Felsen räumt, kann später mit dem Wagen über den Pass. Der Spieler sieht vor Annahme, wem welche Lösung hilft, was gemeinsam bezahlt wird und was offen bleibt. Er darf nach der ersten Lieferung einfach weiterziehen.
 
 [GD3 Gilde](GD3_GILDE.md) · [Gegenprobe](GD4_GEGENPROBE_CE.md) · [Reise nach Abschluss](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/25cfbcd5159fea874e784a9b76525ea5bc53566f/avereth-engine/tools/gd/rest/road.json) · [Vertragsarchitektur §§ 4–12](../AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md) · [F/E-Familien](../AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) · [QUEST-09](../../ideenregister/REGISTER.md#quest-09) und [QUEST-10](../../ideenregister/REGISTER.md#quest-10)

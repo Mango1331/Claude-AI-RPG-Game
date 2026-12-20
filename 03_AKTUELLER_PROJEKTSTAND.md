@@ -4,6 +4,12 @@
 
 ## Stand 20.12.2026
 
+**GD5 · [Prüfstand und Übergabe](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md) · [ca5fd5a2](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ca5fd5a28c8f767723419265c937aa9feb656713) · [Änderungen gegenüber .326](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/0f4fcb4c42590e5da72e155bc881ac9ca50f0f91...ca5fd5a28c8f767723419265c937aa9feb656713)**
+
+- Die sechs Fachpläne R, B, D, A, C und E sind auf `experiment/avereth-gd5-integration` in neun Etappen integriert. A0 bleibt auf .326. Die Versionsanzeige der Prüflinie bleibt ebenfalls .326. Stand anhand des Commits unterscheiden.
+- ENT-522–527. Release-Profil 1.303/1.303, isolierter ST-Test 80/81 mit TECH-17-Symptom beim Editieren, Wiederholung 81/81. Durchgehende Spielprobe bis Iron mit Neuladen und separate E2-Untersuchung. Keine Tarifänderung.
+- Nächste Entscheidung nach unabhängiger GPT-Prüfung. Bei spontaner Dauerrast kann das PULSE-Fenster über Tage fortgelten. Eine neue Grenze braucht eine gesonderte Entscheidung. Kein Produktmerge, keine Freigabe.
+
 **A0 .326 · Skill-Kompatibilität und Gildenschalter** · [Abnahme und Update](recherche/AVERETH_OPEN_ARCHITECTURE/INTEGRATION_326.md) · [`0f4fcb4`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0f4fcb4c42590e5da72e155bc881ac9ca50f0f91)
 
 - GPT-325-01 und -02 korrigiert. Ältere Kombinationen und dynamische Weiterentwicklungen bleiben an ihre Waffen gebunden. Mechanische Schalteraktionen erfordern eine verfügbare Person, das öffentliche Brett bleibt frei zugänglich.

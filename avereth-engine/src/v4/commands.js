@@ -3249,6 +3249,7 @@ function separateSettlement(ctx,quest) {
     const action=titles.reduce((s,t)=>(' '+s+' ').replaceAll(' '+t+' ',' contract ').trim(),words(text));
     if(/\b(?:no|not|never|don t|later|without|nicht|kein\w*|ohne|später)\b/u.test(action))return false;
     return /\b(?:turn in|hand in|submit|settle|close|complete|finish|cash in) (?:the |my |this )?(?:quest|contract|job|slip|assignment)\b/u.test(action)
+        || /\b(?:contract|quest|job|assignment) and (?:then )?turn it in\b/u.test(action)
         || /\bturn (?:the |my |this )?(?:quest|contract|job|slip|assignment) in\b/u.test(action)
         || /\b(?:claim|collect|request|take|ask for|receive|get|give me) (?:the |my |our )?(?:(?:quest|contract) )?(?:reward|pay|payment|payout|bounty|gold)\b|\bpay me\b/u.test(action)
         || /\b(?:auftrag|quest|vertrag|contract) (?:jetzt |auch )?(?:ab|ein|abgeben|abschließen|abrechnen)\b/u.test(action)

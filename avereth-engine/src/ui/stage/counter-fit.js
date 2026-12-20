@@ -33,5 +33,11 @@ export function fitting(state, content, line) {
     }
     limitResources(next,gearLimits(next,content));
     const pc = {...state.entities.pc, sheet:next};
-    return { name, stats, skills, notes:[armorLine(p,next,content,{compared:burdenChanged(sheet,next,content)}),...compareEffects(state,content,sheet,next)].filter(Boolean), preview:{...state, entities:{...state.entities, pc}} };
+    const notes=compareEffects(state,content,sheet,next);
+    const compared=burdenChanged(sheet,next,content);
+    const armor=armorLine(p,next,content,{compared});
+    // A changed burden always leads compareEffects with the sprint delta.
+    if(armor && compared)notes[0]=armor+' · '+notes[0];
+    else if(armor)notes.unshift(armor);
+    return { name, stats, skills, notes, preview:{...state, entities:{...state.entities, pc}} };
 }

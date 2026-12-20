@@ -220,6 +220,10 @@ export function turnChanges(before, after, player, answer, content) {
         for (const r of (o?.resolutions || []).filter((x) => STEP[x.type] && !HALT[x.reason] && (x.status === 'refused' || x.status === 'clarify' || (x.status === 'pending' && OPEN.has(x.type))))) {
             if (r.type === 'go' && Number.isInteger(r.seq) && r.seq > firstGo) continue; // a later walk: told above
             if (Number.isInteger(r.seq) && r.seq > firstGo) { add('note', 'warn', `${STEP[r.type]} (condition unmet)`); continue; }
+            if(r.reason==='separate settlement required'){
+                add('note','dim','No payout · choose Turn in separately at the Guild.');
+                continue;
+            }
             const reason = r.status === 'clarify' && !why(r) ? 'unclear request' : why(r);
             add('note', 'warn', `${r.type === 'go' ? 'Route skipped' : STEP[r.type]}${quoteOf(r) ? `: ${quoteOf(r)}` : ''}${reason ? ` – ${reason}` : ''}`);
         }

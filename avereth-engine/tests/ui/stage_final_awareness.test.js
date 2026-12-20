@@ -14,7 +14,7 @@ test('Awareness | known scene and targets agree before and during combat. Concea
         const {api}=duel(c,'mage.arcane_wave'),s=api.receipt.before;
         if(!fight)s.encounter=null;
         s.scene.concealed=['mon.b'];
-        const cases={aware:'Spotted Alaric',suspicious:'Suspicious',unaware:'Unaware',unknown:'Unknown'};
+        const cases={aware:'Spotted Alaric',suspicious:'Suspicious',unaware:'Unaware',unknown:'Awareness unclear'};
         for(const value of [...Object.keys(cases),null,'<svg onload=bad>','constructor']){
             s.scene.awareness={'mon.b':'unaware'};
             if(value)s.scene.awareness['mon.a']=value;
@@ -32,6 +32,21 @@ test('Awareness | known scene and targets agree before and during combat. Concea
             assert.deepEqual(s,copy);
         }
     }
+});
+
+test('A visible recent opponent stays alert until expiry, explicit stealth and concealment win',()=>{
+    const s=duel(c,'mage.arcane_wave').api.receipt.before, id='mon.a';
+    s.scene.awareness={};
+    s.entities[id].wary={minute:s.clock.minute};
+    assert.equal(awarenessOf(s,id,c),'aware');
+    s.scene.awareness[id]='unaware';
+    assert.equal(awarenessOf(s,id,c),'unaware');
+    delete s.scene.awareness[id];
+    s.scene.concealed=[id];
+    assert.equal(awarenessOf(s,id,c),'unknown');
+    s.scene.concealed=[];
+    s.clock.minute+=c.rules.combat.wary_min??360;
+    assert.equal(awarenessOf(s,id,c),'unknown');
 });
 
 test('Hinterhalt belongs exclusively to a booked ambush strike',()=>{

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avereth · An der Furt</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--g:#e9c17b;--b:#293f3e;--t:#f1ece0;--f:#acbfbb;--mint:#a6e2c6}
+body{margin:0;color:var(--t);background:radial-gradient(ellipse at 30% 0,#203b38,#0d191b 69%);font:15px/1.45 system-ui,sans-serif;min-height:100vh}
+main{width:min(1170px,96%);margin:auto;padding:17px 0 34px}
+header,.flex,.lead,.trial{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font:23px Georgia,serif;letter-spacing:.21em;color:var(--g)}
+sup{font:11px system-ui;letter-spacing:.08em}
+header{margin-bottom:13px}
+small,.sub,footer{font-size:13px;color:var(--f)}
+button,select,input{font:14px system-ui;color:var(--t);background:#14272a;border:1px solid #415550;border-radius:6px;max-width:100%;padding:8px 10px;min-height:38px;cursor:pointer}
+select,input{display:block;width:100%;margin-top:5px}
+button:hover,select:hover{border-color:var(--g)}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+:disabled {opacity:.48;cursor:default}
+nav{display:grid;grid-template-columns:1fr 1.35fr .72fr 1.12fr .58fr;gap:10px;margin-bottom:16px}
+label,h3,.eyebrow{font:600 11px/1.4 system-ui;color:var(--f);text-transform:uppercase;letter-spacing:.1em;min-width:0}
+h1,h2,h3,p{margin:0}
+h1{font:36px Georgia,serif;letter-spacing:-.03em}
+h2{font:22px Georgia,serif}
+.layout{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(250px,1fr);gap:15px}
+section,aside{border-radius:11px;overflow:hidden;background:#142427;border:1px solid #334948}
+.art{position:relative;isolation:isolate;min-height:233px;background:#1a3e41}
+.art svg{position:absolute;width:100%;height:100%;z-index:-1}
+.lead{padding:18px 22px 0;align-items:start}
+#badge{color:#d8dfce}
+#round{color:var(--g);background:#0d2525e6;border:1px solid #4d6962;border-radius:20px;padding:5px 13px;font-weight:600}
+#markers{position:absolute;inset:auto 0 0;height:150px}
+#markers:before{content:"";position:absolute;top:111px;height:2px;background:#b8cdbb78;left:8%;right:8%}
+#markers div{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tick{top:102px;font:13px/21px system-ui;text-align:center;background:#102527;width:24px;color:var(--f);border-radius:20px}
+.token,.load{padding:4px 11px;box-shadow:0 2px 6px #0006;color:#ffddbf;background:#522f29;border:1px solid #bc7965;border-radius:5px;font-weight:600;font-size:13px}
+.pick{cursor:pointer}.pick:hover{background:#834f42}.token.pc{background:#164335;border-color:#86c9a0;color:#cbffdd}
+.aim{outline:2px solid var(--g);outline-offset:2px}
+.load{bottom:24px;background:#44341f;color:var(--g);border-color:#a48449;padding:3px 6px}
+#cards{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--b)}
+#cards>div{padding:11px 16px;min-width:0;border-left:1px solid var(--b);font-variant-numeric:tabular-nums;font-size:14px}
+#cards>div:first-child{color:var(--mint);border:0}
+meter{width:100%;height:13px;display:block;margin:3px 0}
+meter::-webkit-meter-bar{background:#0b1415;border:0}
+meter::-webkit-meter-optimum-value{background:#dd9577}
+#cards>div:first-child meter::-webkit-meter-optimum-value{background:#78bd9e}
+.controls,.head,.note{padding:14px 18px}
+#kit{font-size:13px;color:var(--f);overflow-wrap:anywhere}
+#call{color:var(--mint);margin:7px 0 0}
+#call.alert{color:var(--g);font-weight:550}
+#form{margin-top:13px}
+.selects{display:grid;grid-template-columns:1fr 1.5fr;gap:9px 14px}
+#forecast{color:var(--f);font-size:14px;flex:1}
+#forecast.bad{color:#ffb194}
+#go{background:var(--g);color:#132827;font-weight:700;border:0;min-width:148px;padding:12px 20px}
+#go:hover{background:#ffe0a2}
+.foot{margin-top:14px}
+aside{display:flex;flex-direction:column}
+.head{background:#1b3333}
+#cargo{font:24px Georgia,serif;color:var(--g);margin:5px 0 9px}
+#goal{font-size:14px}
+#initiative{color:var(--mint);margin-top:12px;font-size:13px}
+#events{position:absolute;inset:0;list-style:none;padding:0 18px;margin:0;overflow:auto;scrollbar-color:#50645e transparent}
+.scroll{position:relative;flex:1;min-height:200px}
+#events li{font-size:14px;border-bottom:1px solid #304341;padding:9px 0}
+#events small{color:var(--g);display:block;margin-bottom:2px}
+.trial{justify-content:start;margin-top:12px;gap:7px}
+.trial button{font-size:13px;min-height:32px}
+details{margin-top:14px;color:var(--f);font-size:14px}
+summary{cursor:pointer;color:var(--g)}
+details p{margin:8px 0}
+#init{padding:10px;color:var(--g)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr 1fr}#events{max-height:270px}.scroll{height:230px;flex:none}}
+@media(max-width:540px){nav{grid-template-columns:1fr 1fr}.lead{padding:11px}h1{font-size:26px}.token{font-size:11px;padding:5px}.selects{grid-template-columns:1fr}.controls{padding:11px}#cards>div{font-size:12px;padding:8px}#cards small{font-size:11px}.foot{display:block}#go{width:100%;margin-top:10px}.art{min-height:218px}.trial span{width:100%}}
+</style>
+<main>
+<header><div class="brand">AVERETH <sup> KAMPFLABOR II</sup></div><div class="flex"><button id="undo">↶ Zug zurück</button><button id="retry">Neu beginnen</button></div></header>
+<div id="init">Feld und Regeln werden lokal geladen …</div>
+<nav aria-label="Versuchsaufbau">
+<label>Ort<select id="site"></select></label>
+<label>Figur<select id="hero"></select></label>
+<label>Ausrüstung<select id="quality"><option value="common">Gewöhnlich</option><option value="fine">Fein</option></select></label>
+<label>Regeln<select id="mode"></select></label>
+<label>Seed<input id="seed" required type="number" min="0" max="4294967295" value="8101"></label>
+</nav>
+<div class="layout">
+<section>
+<div class="art">
+<svg viewBox="0 0 800 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#132c35"/><stop offset=".46" stop-color="#a7a786"/><stop offset=".69" stop-color="#d8ae75"/><stop offset="1" stop-color="#294750"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#668787"/><stop offset="1" stop-color="#102427"/></linearGradient>
+<g id="tree"><path d="M0 0l-2-29-12 5 10-19-7 3 9-21-4 2L0-85 7-56 4-59 13-38 6-40 16-23 2-29 2 0z"/></g>
+<g id="wood"><use href="#tree"/><use href="#tree" x="14" y="12"/><use href="#tree" x="26" y="-10"/><use href="#tree" x="43" y="2"/><use href="#tree" x="58" y="-17"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H800V240H0z"/>
+<circle cx="542" cy="79" r="32" fill="#ead194"/><circle cx="542" cy="79" r="40" fill="#fff1b1" opacity=".12"/>
+<path fill="#536963" d="M0 111L88 56 160 112 239 70 284 96 367 54 442 103 467 92 519 131 624 85 668 105 776 68 800 51V165H0Z"/>
+<path fill="#375353" d="M0 100L80 85 112 99 180 89 240 129 309 124 362 99 422 124 487 117 522 140 683 92 719 108 800 54V155H0Z"/>
+<g fill="#233f3f"><use href="#wood" transform="translate(0 177) scale(1.7)"/><use href="#wood" transform="translate(86 163) scale(1.1)"/><use href="#wood" transform="translate(159 180) scale(.8)"/><use href="#wood" transform="translate(619 161) scale(.75)"/><use href="#wood" transform="translate(680 143) scale(1.33)"/><use href="#wood" transform="translate(760 163) scale(1.55)"/></g>
+<path fill="url(#sea)" d="M0 140H800V240H0Z"/>
+<path d="M421 151h92m-80 5h28m62 1h69m-69 8h-44m-150-10h35m178 16h-40" stroke="#dacba2" stroke-width="2" opacity=".4"/>
+<path fill="#183335" d="M0 113L240 139 320 163 156 168 334 195 0 232ZM800 100L682 123 571 150 699 147 611 178 800 170Z"/>
+<path d="M0 188L262 180 498 191 800 174V240H0Z" fill="#0f2123" opacity=".8"/>
+<path d="M407 66q8-2 12 4 2-6 10-6m-43 13q6 0 9 4 2-5 8-5" fill="none" stroke="#344648" stroke-width="2"/>
+</svg>
+<div class="lead"><div><div id="badge" class="eyebrow"></div><h1 id="title"></h1></div><span id="round"></span></div>
+<div id="markers"></div>
+</div>
+<div id="cards"></div>
+<div class="controls">
+<div id="kit"></div><p id="call" role="status"></p>
+<div id="form">
+<div class="selects">
+<label>Ziel<select id="target"></select></label>
+<label>Hauptaktion<select id="attack"></select></label>
+<label>Reihenfolge<select id="when"><option value="before">Nebenaktion zuerst</option><option value="after">Hauptaktion zuerst</option></select></label>
+<label>Nebenaktion<select id="extra"></select></label>
+</div>
+<div class="flex foot"><span id="forecast" aria-live="polite"></span><button id="go">Zug ausführen →</button></div>
+</div>
+</div>
+</section>
+<aside>
+<div class="head"><h3>Auftrag</h3><div id="cargo"></div><p id="goal"></p><div id="initiative"></div></div>
+<div class="note"><h2>Am Kampfplatz</h2><p class="sub" id="empty"></p></div>
+<div class="scroll"><ol id="events" aria-live="polite"></ol></div>
+</aside>
+</div>
+<div class="trial"><span class="eyebrow">Einstiege</span>
+<button data-try="steg/bow/load/8101">Wagen retten</button>
+<button data-try="knot/book/half/97207">Schwarm ausdünnen</button>
+<button data-try="furt/knife/echo/8103">Zange lösen</button>
+<button data-try="zoll/frost/stone/8105">Frost &amp; Dolch</button>
+<button data-try="furt/book/load/33105">Schritt oder Lanze zuerst?</button>
+<button data-try="zoll/reed/load/40200">Durch die Lücke</button>
+</div>
+<details><summary>So spielst und vergleichst du</summary>
+<p>Ein Feld Abstand entspricht Nah, zwei Mittel, ab drei Fern. Gleicher Ort bedeutet Kontakt. Die goldene Umrandung zeigt das Ziel. Klicke zum Zielen auf einen Namen im Bild oder wähle ihn im Menü. Wähle den Bezug für deinen Schritt unabhängig vom Angriff. Bei mehreren Gegnern kann ein Schritt von einem Gegner weg direkt in den anderen führen. Das Protokoll zeigt das neueste Ereignis oben.</p>
+<p>Änderungen in der oberen Reihe starten neu. Behalte den Seed, um verschiedene Wege ab derselben Initiative zu vergleichen. Mit „Zug zurück“ stellst du auch den Würfelstand wieder her. Eine andere Aktion kann eine andere Zahl von Würfen verbrauchen.</p>
+<p>Beim Wagen zählt jeder einzelne Treffer über seine Kante. Deckung stapelt sich nicht mit Ausweichen. Beim Zangenblitz muss der Rufer an Ort und Stelle wirken. Entscheidend ist der Kontakt in seinem Zug. Beim Schwarm probiere je eine Flame Lance pro Ziel vor Arcane Wave.</p>
+<p>Frost und Widerhaken starten mit 36 STA, zwei Spezialpfeilen und fünf normalen Pfeilen im Beutel. Nachladen oder Waffenwechsel kostet die Nebenaktion. Wähle für den Dolch z. B. „Ziehen“ vor Twin Fang im Kontakt.</p>
+<p>„Schritt oder Lanze zuerst?“ führt zur Salzfurt. Flame Lance und einen Schritt zum Rufer kombinieren. Danach immer erst Flame Lance, dann weg vom Ziel. Den Keiler nach dem Rufer angreifen. Die umgekehrte Reihenfolge im ersten Zug ändert die verbleibende Deckung. Bei „Durch die Lücke“ spart Reedline Shot die eigene Dosis, der Gegenschuss kann sie noch zerstören.</p>
+<p>Lokale Spielprobe mit echter Engine, ausgewählten Aktionen und Laborregeln. Englische Skillnamen und Ablehnungsgründe stammen aus dem Spiel. Die Anzeige nennt nur bekannte Bedingungen. Keine Kampagnenspeicherung oder Modellverbindung.</p>
+</details>
+</main>
+<script>
+(async()=>{
+ const b=Uint8Array.from(atob('BUNDLE_GZIP'),v=>v.charCodeAt(0));
+ const s=document.createElement('script');
+ s.textContent=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ document.body.append(s);
+ if(document.getElementById('events').childElementCount || document.getElementById('form').querySelector('option')&&document.getElementById('attack').options.length)document.getElementById('init').remove();
+})().catch(err=>{document.getElementById('init').textContent='Bitte in einem aktuellen Browser mit DecompressionStream öffnen. '+err.message});
+</script>
+</html>

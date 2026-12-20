@@ -94,7 +94,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const area=options.find(a=>a.key===choice.action)?.anyArea;
         const focus=Object.hasOwn(choice,'moveTarget') ? choice.moveTarget :
             m.dir==='closer' && !area && !choice.way ? s.target || choice.target : null;
-        const step={kind:m.kind,id:uid(),...(['use','switch_weapon'].includes(m.kind)?{object:m.object}:{}),...(m.skill?{skill:m.skill}:{}),...(m.kind==='refill' && m.ammo?{ammo:m.ammo}:{}),
+        const step={kind:m.kind,id:uid(),...(m.protect?{target:m.protect}:{}),...(['use','switch_weapon'].includes(m.kind)?{object:m.object}:{}),...(m.skill?{skill:m.skill}:{}),...(m.kind==='refill' && m.ammo?{ammo:m.ammo}:{}),
             ...(m.kind==='move' || mobilitySkill(m) ? {dir:m.dir || 'away',target:focus??null,...choice.way?{direction:choice.way}:{}} : {})};
         return {id:s.id,kind:'phase',steps:choice.minorFirst?[step,s]:[s,step]};
     }
@@ -463,7 +463,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // N5 B / N10 B (HUD matrix, ENT-421/426): before a fight "Näher gehen" and "Zurückweichen" stand beside the attacks
         // (the scene's step, one band; nothing starts): the step alone the engine accepts there had no button of its own
         // User29 P04: and the sprint, his whole action before a fight with a foe here (action_input offers it only then)
-        const actions=options.filter(a=>a.kind!=='use' && (s.encounter || a.kind==='attack' || a.kind==='move' || a.kind==='sprint') && (!activePanel || ['hold','move','sprint','flee','sidestep','switch_weapon','surrender','negotiation_answer'].includes(a.kind)));
+        const actions=options.filter(a=>a.protect || a.kind!=='use' && (s.encounter || a.kind==='attack' || a.kind==='move' || a.kind==='sprint') && (!activePanel || ['hold','move','sprint','flee','sidestep','switch_weapon','surrender','negotiation_answer'].includes(a.kind)));
         // User20 R1 (UI-1 §4.1): outside a fight the attacks are "Kampf beginnen", open while foes are present, folded
         // when only someone attackable is; choosing a target or a skill only marks, the sent draft attacks
         const startFight=!s.encounter && targets.length && actions.length;
@@ -633,6 +633,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const {kind,skill,object,dir}=a;
         let selection={id:uid(),kind,...(skill?{skill}:{}),...(object?{object}:{}),...(dir?{dir}:{})};
         if(a.together) selection.together=true;
+        if(a.protect) selection.target=a.protect;
         if(kind==='surrender') {
             if(a.group) selection.group=true;
             selection.target=choice.recipient || null;
@@ -702,7 +703,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(selection.kind==='phase') {
             const m=minorChoices().find(o=>o.key===minor.value);
             const step=selection.steps[choice.minorFirst?0:1];
-            const second=m.label+(step.target?' · '+actionLabel(state(),content(),step.target):step.direction==='left'?' ←':step.direction==='right'?' →':'');
+            const second=m.label+(m.protect?'':step.target?' · '+actionLabel(state(),content(),step.target):step.direction==='left'?' ←':step.direction==='right'?' →':'');
             if (check.preview.band && main.band && check.preview.band!==main.band) label+=' · range '+check.preview.band;
             label=choice.minorFirst?second+' → '+label:label+' → '+second;
             if(check.preview.costs.length) label+=' · '+check.preview.costs.map(c=>c.amount+' '+c.resource.toUpperCase()).join(' + ');

@@ -11,7 +11,8 @@ import {negotiators,checkTerms,counterConsentError,identifiesRecipient,literalQu
 import { hash32, clone, BANDS } from './util.js';
 import { sprintCost, actionsOf, deriveCharacter, sheetNeed, sheetSprintCost } from './derived.js';
 import { rulesetOf, skillOf, itemEffectOf } from './content.js';
-import { reachOnly, attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, joinHelper, addCombatant, alive, sprintAction, moveAction, chaseOdds, refillQuiver } from './combat.js';
+import { protectionFamily } from './v4/protection.js';
+import { protectionTargets, reachOnly, attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, joinHelper, addCombatant, alive, sprintAction, moveAction, chaseOdds, refillQuiver } from './combat.js';
 import { knownHandle, knownRole, visibleHere } from './ui/model/visibility.js';
 import { interceptors, attackTargetHere, tacticalHere, sideOf, sceneStep, sceneSprint, aimedSide, quarryOf } from './v4/scene_handles.js';
 import { tradeObject, heldUnits } from './v4/trade.js';
@@ -222,7 +223,8 @@ function validatePhase(selection,state,content) {
         if(selection.steps[aimed].band!==attack?.area_band) return refusal('The selected range has changed. Select again.');
         if(selection.steps[aimed].aim!=='target') phase[aimed].expected_band=attack.area_band;
     }
-    return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack?.targets.filter(id=>visibleToPc(state,id)), band:attack?.area_band??attack?.band, area_band:attack?.area_band, paths:checked.records.flatMap((r,i)=>{
+    const protection=checked.records.find(r=>r.protection)?.protection;
+    return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{...(protection?{protection}:{}),targets:attack?.targets.filter(id=>visibleToPc(state,id)), band:attack?.area_band??attack?.band, area_band:attack?.area_band, paths:checked.records.flatMap((r,i)=>{
         const m=r.move||r;
         return Number.isFinite(m.from)?[{from:m.from,to:m.to,...m.via!=null?{via:m.via}:{},when:i>checked.records.indexOf(attack) && attack?'after':'before'}]:[];
     }), ...(restore ? {restore} : {}), costs:checked.records.filter(r=>r.cost).map(r=>r.cost),...firstUp(state,enc)}};
@@ -611,7 +613,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if(!state.encounter && !ordered && !sceneStep(state,{move:s.dir,moveTarget:s.target ?? null}).length) return refusal('This step would not change your distance from anyone');
     }
     if(s.kind==='skill' && s.dir && !['closer','away'].includes(s.dir))return refusal('Invalid direction');
-    if(s.kind==='skill' && s.target && !attackTargetHere(state,s.target))return refusal('Skill target absent or inactive');
+    if(s.kind==='skill' && s.target && !protectionFamily(skillOf(content,s.skill,state)) && !attackTargetHere(state,s.target))return refusal('Skill target absent or inactive');
     let preview={legal:true};
     if(s.kind==='use') {
         object=tradeObject(state,content,s.object);
@@ -706,6 +708,25 @@ export function availableActions(state,content,draw=null) {
         if(skill.attack || state.encounter || tactical && combatSlot({kind:'skill',skill:id},content,state)==='minor')actions.push({key:`skill:${id}`,label:skill.name,kind:skill.attack?'attack':'skill',skill:id,needsTarget:!!skill.attack,area:skill.effects?.some(e=>e.kind==='area' && e.shape==='target_band'),
             // User29 P02: any area attack (Cleave's foes ENGAGED with him too): his step closer with it has its own aim
             ...(skill.effects?.some(e=>e.kind==='area')?{anyArea:true}:{})});
+        const enc=state.encounter;
+        if(!enc?.line || !protectionFamily(skill))continue;
+        // A Ward can follow a normal step. Offer only destinations with an
+        // actual path. Never add that step to a draft without a second choice.
+        const recipients=new Set(protectionTargets(state,enc,'pc',id,enc.line,content));
+        const immediate=new Set(recipients);
+        if(combatSlot({kind:'skill',skill:id},content,state)==='major') {
+            for(const to of [enc.line.x.pc-1,enc.line.x.pc+1]) {
+                const line={...enc.line,x:{...enc.line.x,pc:to}};
+                for(const target of protectionTargets(state,enc,'pc',id,line,content)) {
+                    const step=projectMove(enc,'pc','closer',target,{state});
+                    if(target!=='pc' && step.to===to)recipients.add(target);
+                }
+            }
+        }
+        for(const who of recipients) if(who!=='pc')actions.push({
+            key:'protect:'+id+':'+who,kind:'skill',skill:id,protect:who,
+            label:skill.name+' → '+actionLabel(state,content,who)+(immediate.has(who)?'':' · step first')
+        });
     }
     if (tactical) actions.push({key:'sidestep',kind:'sidestep',label:'Dodge (−25% ranged damage until your next turn)'});
     if (hasPartner(state.encounter)) actions.push({key:'flee:group',kind:'flee',together:true,label:'Retreat together'});

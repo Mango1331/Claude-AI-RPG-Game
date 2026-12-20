@@ -161,14 +161,15 @@ function field(v,panel,api,cs,a,p,cast) {
         const target=v.menu.targets.find(t=>t.id===id);
         const selectable=panel.move || a?.optionalTarget ? target?.hostile || target?.quarry :
             f.target && (!a || a.needsTarget) && f.cover!=='full';
-        const affected=impact?.targets.includes(id);
+        const protectedHere=p?.protection?.some(e=>e.recipient===id);
+        const affected=protectedHere || impact?.targets.includes(id);
         const chosen=current===id && (!a || a.needsTarget || a.optionalTarget);
         const step=cs.draft?.selection?.steps?.find(s=>s.kind==='move' || s.dir);
         const move=(cs.minorMoves && (step?.target || c.moveTarget)===id) || (a?.optionalTarget && chosen);
         const band=f.band && (id!=='pc' || v.origin!=='pc')?f.band:'';
         const place=[f.x!=null?'x '+signed(f.x):'',band,f.steps!=null && id!==v.origin?signed(f.dx):''].filter(Boolean).join(' · ');
         const tag=[roles[role],f.wary?'Wary':'',states[f.status],covers[f.cover],f.sidestep?'Dodge':''].filter(Boolean).join(' · ');
-        const flag=[move?'Step':'',chosen && !a?.optionalTarget?c.aim==='band'?'Reference':a?.area?'Anchor':'Target':'',affected?'Effect':''].filter(Boolean).join(' · ');
+        const flag=[protectedHere?'Protected':'',move?'Step':'',chosen && !a?.optionalTarget?c.aim==='band'?'Reference':a?.area?'Anchor':'Target':'',affected?'Effect':''].filter(Boolean).join(' · ');
         const art={id,label,kind:id==='pc'?'pc':actor?.kind==='creature'?'monster':'npc',side:role==='hostile'?'hostile':'ally'};
         if(id==='pc')art.role=actor.sheet?.class;
         const design=portrait(api.state,api.chat || [],art,api.content);
@@ -234,6 +235,10 @@ export function renderCombat(container,api,controls,prior=api.motion==='full'?ca
     root.setAttribute('aria-label','Combat stage');
     const cast=actorLayer(container,['selection',api.motion,panel.list,activeWard(state)],api.look);
     root.innerHTML=header(v,panel)+(state.encounter?combatStrip(api.status):'')+field(v,panel,api,cs,a,p,cast)+
+        (p?.protection || []).map(e=>'<div class="ac-notes"><b>'+esc(label(e.recipient))+'</b> · '+
+            (e.kind==='barrier'?'Barrier '+esc(e.value)+' HP':'Physical DEF +'+esc(e.value))+
+            ' until your next turn'+(e.recipient!=='pc'?' · no self-protection from this cast':'')+
+            (e.replaces?' · replaces '+esc(e.replaces.rest)+(e.replaces.longer?' for longer':''):'')+'</div>').join('')+
         (notes || choices(a,cs,panel,label,api.blocked || cs.busy)+plan(a,cs,panel,p,label))+
         toolbar(cs.options,cs,panel,api);
     const classes=['.ac-board','.ac-order','.ac-aim','.ac-tabs','.ac-actions'];

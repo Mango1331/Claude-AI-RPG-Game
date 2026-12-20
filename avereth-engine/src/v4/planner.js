@@ -1,5 +1,6 @@
 import { hasPartner } from '../combat_roles.js';
 import {negotiationPlanText, surrenderWords} from './surrender.js';
+import { protectionFamily } from './protection.js';
 import {combatSlot,weaponChange} from '../combat.js';
 import { reconcileHudPlan, normalizeHudBinding, hudCommands } from '../action_input.js';
 import { commandVocabFor } from './interpret.js';
@@ -384,6 +385,8 @@ function skillText(skill,content,state) {
     const bits = [skill.attack ? 'attack' : 'not an attack'];
     if (skill.attack) bits.push(area ? (skill.effects.some(e => e.shape === 'target_band') ? 'area: name a target to choose ONE band within reach, or null only if exactly one visible reachable opposing band is unambiguous after declared movement; opponents in that band after movement, plus explicit NPC targets; other bands unaffected' : 'area: opponents ENGAGED with Alaric; explicit NPC targets remain attackable') : 'single target');
     if (skill.range?.band && skill.attack) bits.push(`reaches ${skill.range.band}`);
+    if(protectionFamily(skill) && state?.encounter?.line)
+        bits.push('target null for self or one explicitly named active helper or companion at ENGAGED or SHORT. Clarify unclear beneficiaries. This never targets foes');
     if (!skill.attack) bits.push(combatSlot({kind:'skill',skill:skill.id},content,state)+' action');
     if (!skill.attack) bits.push(...(skill.effects || []).map((e) => e.kind.replace(/_/g, ' ')));
     if (skill.cost?.amount) bits.push(`${skill.cost.amount} ${skill.cost.resource.toUpperCase()}`);
@@ -1301,6 +1304,11 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
         if (other) return base(asAction(other.id, 'handle'));
         return base(asAction(main.target, 'planner'));
     }
+    if(protectionFamily(def) && !hudSeqs.includes(main.seq) &&
+        (/\b(?:her|him|them|sie|ihn|ihr)\b/i.test(main.quote) || state?.scene?.present?.some(who=>{
+            const name=state.entities[who]?.name;
+            return who!=='pc' && name && normText(main.quote||'').includes(normText(name));
+        })))return {route:'panel',panel:clarifyPanel('Who should receive '+def.name+'? Name yourself, an active helper or a companion.',[]),notes:[],refused:true};
     if (!def.attack) return base(asAction(null, 'none'));
     const hostiles = ctx.opponents.map((o) => o.id);
     if (area(def) && def.effects.some(e => e.shape === 'target_band')) {

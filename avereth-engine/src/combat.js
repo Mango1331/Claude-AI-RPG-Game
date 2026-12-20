@@ -1,6 +1,8 @@
 import {startField, projectFieldImpact, spendField} from './v4/battlefield.js';
 import { previewOnCopy } from './v4/commands.js';
 import { sharedFight, beginParticipation, hasPartner } from './combat_roles.js';
+import { protectionFamily, protectiveEffect, pruneProtection, reachProtection, renewProtection } from './v4/protection.js';
+export { protectiveEffect };
 import { fighters } from './party.js';
 import { startLine, memberX, projectMove, placeActor, relation, visibleToPc, canFight, protectedPair, renewedTerms, lineTarget, lineBand, projectBands, projectedStep, stepLine } from './party_line.js';
 // Combat engine: Core #10-#12 (legality, damage, range), #13 (effects), #21 (ammo), #23-#28 (gate, turns, ambush,
@@ -310,6 +312,7 @@ export function helperTurns(enc, state, content, id) {
     helperOut(enc, id);
     enc.helpers[id].turned = true;
     me.side = 'hostile';
+    pruneProtection(enc);
     me.fixed.defeat_xp = hostileXp(me, state, content, enc.pc_rank);
     projectBands(enc);
     return true;
@@ -320,6 +323,7 @@ export function helperStandsDown(enc, id) {
     helperOut(enc, id);
     enc.helpers[id].stood_down = true;
     enc.combatants[id].side = 'neutral';
+    pruneProtection(enc);
     return true;
 }
 
@@ -589,6 +593,7 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
 function onDefeat(ctx, target, record) {
     const enc = ctx.enc;
     // livetest 21.10.2026: one that surrendered gave no XP; struck down after it, it gives its XP, once (xp_counted)
+    pruneProtection(enc);
     const afterSurrender = target.current.surrendered && !target.current.xp_counted;
     // User29 P06 (GPT-FP02): a helper who falls is no foe's defeat (no XP, no loot, no quest); his span ends
     if (helperNow(enc, target.id)) { helperOut(enc, target.id); return; }
@@ -868,7 +873,7 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         if (ammoUsed && actorId === 'pc' && record.ammo.used) (enc.shots ||= []).push({ item: arrow.key, used: record.ammo.used, hits: record.strikes.length, round: enc.round, ...(record.ammo.info ? { info: record.ammo.info } : {}) });
         // post-attack effects (Guarded Thrust)
         for (const eff of skill.effects) {
-            if (eff.kind === 'post_attack_temp_def' || content.rules.fe && eff.kind === 'post_attack_temp_mdef') addEffect(actor, { kind: eff.kind === 'post_attack_temp_def' ? 'temp_def' : 'temp_mdef', value: postAttackDef(content, state, eff, actor, skill), source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
+            if (eff.kind === 'post_attack_temp_def' || content.rules.fe && eff.kind === 'post_attack_temp_mdef') addEffect(actor, protectiveEffect(enc,actorId,actorId,skill,{ kind: eff.kind === 'post_attack_temp_def' ? 'temp_def' : 'temp_mdef', value: postAttackDef(content, state, eff, actor, skill), source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round }));
         }
         // a declared step back ("I kite backwards and Power Shot", Testrun 4) is the Turn's normal one-band move (Core
         // #12/#24: one move + one Main Action, either order); taken after the attack, so the attack keeps its range
@@ -908,12 +913,26 @@ function postAttackDef(content, state, eff, actor, skill) {
 
 function addEffect(c, eff) {
     // same named effect does not stack magnitude (Core #13): replace, keep the stronger value
-    const same = c.current.effects.find((e) => e.kind === eff.kind && e.name === eff.name);
+    const same = c.current.effects.find(e => e.kind===eff.kind &&
+        (e.family ? e.family===eff.family : e.name===eff.name));
+    if (same && eff.family) {
+        c.current.effects[c.current.effects.indexOf(same)]=eff;
+        return;
+    }
     if (same) {
         Object.assign(same, eff, { value: Math.max(same.value || 0, eff.value || 0) });
         return;
     }
     c.current.effects.push(eff);
+}
+
+// The menu can supply the line *after* a proposed move. The same normal
+// action validator runs on the real/staged line when the player commits.
+export function protectionTargets(state,enc,actor,skillRef,projectedLine,content) {
+    if(!enc || !protectionFamily(resolveSkill(content,skillRef,state)))return [];
+    const projected=projectedLine ? {...enc,line:projectedLine} : enc;
+    return Object.keys(enc.combatants).filter(target=>
+        skillAction({state,enc:projected,content},actor,skillRef,{target,validateOnly:true}).legal);
 }
 
 /** Defensive/utility Skills (Guard, Deflect, Wards, Brace, Bulwark, Endure, Evasive Step, Quickstep, Blink, Feint, Focus Aim). */
@@ -935,13 +954,33 @@ export function skillAction(ctx, actorId, skillId, extra = {}) {
         const step=mobility=projectMove(enc,actorId,extra.dir==='closer'?'closer':'away',extra.target,{state:ctx.state,direction:extra.direction,after:extra.after});
         if (step.illegal) return {illegal:step.illegal};
     }
-    if (extra.validateOnly) return { legal:true, cost, ...(mobility?{move:mobility}:{}) };
+    const family=protectionFamily(skill), recipient=family && extra.target!=null ? extra.target : actorId;
+    if(extra.target!=null && extra.target!==actorId && !family && !skill.effects?.some(e=>e.kind==='reposition'))
+        return {illegal:'This skill applies only to its user.'};
+    const beneficiary=enc.combatants[recipient];
+    let protection;
+    if(family) {
+        if(!reachProtection(ctx.state,enc,actorId,recipient))
+            return {illegal:'Choose yourself or a visible, active companion or helper within SHORT and clear of full cover.'};
+        const effect=skill.effects[0];
+        const value=effectValue(content,effect,actor.fixed.stats,actor.fixed.actions[skill.id].prof);
+        const renewal=renewProtection(enc,actorId,recipient,family,value);
+        if(renewal.illegal)return renewal;
+        protection={source:actorId,recipient,skillRef:skill.id,kind:effect.kind,value,family,expires:'start_of_source_next_turn',...renewal};
+    }
+    if (extra.validateOnly) return { legal:true, cost, ...(mobility?{move:mobility}:{}),...(protection?{protection}:{}) };
     const record = { round: enc.round, actor: actorId, kind: 'skill', skill: skill.id, skill_name: skill.name, effects: [] };
     if (cost) {
         record.cost = { resource: skill.cost.resource, amount: cost, before: actor.current[skill.cost.resource] };
         actor.current[skill.cost.resource] -= cost;
         record.cost.after = actor.current[skill.cost.resource];
     }
+    if(protection) Object.assign(record,{protection,target:recipient});
+    const protect=eff=>{
+        const actual=protectiveEffect(enc,actorId,recipient,skill,eff,family);
+        addEffect(beneficiary,actual);
+        if(protection)Object.assign(protection,{effectId:actual.effectId,actionId:actual.actionId});
+    };
     const st = actor.fixed.stats;
     // Patch 9B-1: a numeric non-damage effect grows with the Proficiency he locked for this fight (src/skills.js effectValue;
     // ruleset 2 only)
@@ -950,17 +989,17 @@ export function skillAction(ctx, actorId, skillId, extra = {}) {
     for (const eff of skill.effects) {
         if (eff.kind === 'temp_def' || eff.kind === 'temp_mdef') {
             const v = effectValue(content, eff, st, level);
-            addEffect(actor, { kind: eff.kind, value: v, source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
+            protect({ kind: eff.kind, value: v, source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
             record.effects.push(`${eff.kind === 'temp_def' ? 'DEF' : 'MDEF'} +${v} until the start of ${actor.name}'s next turn`);
         } else if (eff.kind === 'incoming_damage_reduction') {
-            addEffect(actor, { kind: 'incoming_damage_reduction', pct: eff.pct, source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
+            protect({ kind: 'incoming_damage_reduction', pct: eff.pct, source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
             record.effects.push(`incoming damage -${eff.pct}% until the start of ${actor.name}'s next turn`);
         } else if (eff.kind === 'barrier') {
             const v = effectValue(content, eff, st, level);
-            addEffect(actor, { kind: 'barrier', hp: v, value: v, source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
+            protect({ kind: 'barrier', hp: v, value: v, source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
             record.effects.push(`Barrier ${v} HP (until destroyed or the start of ${actor.name}'s next turn)`);
         } else if (eff.kind === 'damage_reduction_next') {
-            addEffect(actor, { kind: 'damage_reduction_next', pct: eff.pct, source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
+            protect({ kind: 'damage_reduction_next', pct: eff.pct, source: actorId, expires: 'start_of_source_next_turn', name: skill.name, round: enc.round });
             record.effects.push(`next positive damage taken -${eff.pct}%`);
         } else if (eff.kind === 'next_attack_buff') {
             addEffect(actor, { kind: 'next_attack_buff', power_pct: eff.power_pct, scope: eff.scope, source: actorId, expires: 'end_of_source_next_turn', name: skill.name, round: enc.round });
@@ -981,6 +1020,7 @@ export function skillAction(ctx, actorId, skillId, extra = {}) {
             record.effects.push(`repositions ${record.reposition}`);
         }
     }
+    if(recipient!==actorId)record.effects=record.effects.map(text=>beneficiary.name+' · '+text);
     return record;
 }
 
@@ -1646,6 +1686,7 @@ function attackType(ctx, r) {
 
 // ------------------------------------------------------------------------------------------ turn loop
 function startTurn(enc, actorId) {
+    pruneProtection(enc);
     // effects anchored to the start of their source's next Turn expire now (Core #13)
     for (const c of Object.values(enc.combatants)) {
         c.current.effects = c.current.effects.filter((e) => !(e.source === actorId && e.expires === 'start_of_source_next_turn' && e.round < enc.round_marker));
@@ -1742,6 +1783,7 @@ function actorFlight(ctx,id) {
         if(!enc.escaped.includes(id)) enc.escaped.push(id);
         if(enc.participation[id]) enc.participation[id].to=enc.pending_xp;
         helperOut(enc,id);
+        pruneProtection(enc);
     }
     return {round:enc.round,actor:id,kind:'flee',escaped,...escape?{escape}:{},why:held.length?'break away from contact':'clear route'};
 }
@@ -1805,8 +1847,8 @@ function sprintChase(ctx, id) {
 
 function sidestep(ctx, id) {
     const actor = ctx.enc.combatants[id];
-    addEffect(actor, {kind:'sidestep', source:id, expires:'start_of_source_next_turn',
-        name:'Sidestep', round:ctx.enc.round_marker ?? ctx.enc.round});
+    addEffect(actor, protectiveEffect(ctx.enc,id,id,{id:'sidestep'},{kind:'sidestep', source:id, expires:'start_of_source_next_turn',
+        name:'Sidestep', round:ctx.enc.round_marker ?? ctx.enc.round}));
     return {round:ctx.enc.round, actor:id, kind:'sidestep', change:'25% less damage at distance until the next own turn'};
 }
 
@@ -2143,7 +2185,7 @@ export function runCombat(ctx, pcAction) {
             // Prototype C (4.3.0-c.6.6.7): someone who is no foe of his, struck since their last Turn, answers the strike
             // before the fight ends (asideTurn); that answer is their action of this Round. A turn on him goes on fighting
             const due = ctx.c && !sharedFight(enc) ? reactionsDue(enc) : [];
-            if (!due.length) break;
+            if (!due.length) { pruneProtection(enc,true);break; }
             for (const id of due) {
                 startTurn(enc, id);
                 push({ ...npcTurn(ctx, id), reaction: true });

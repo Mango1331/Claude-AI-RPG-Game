@@ -327,6 +327,21 @@ async function inFight(h) {
     }
     notes.u29Step = stepDraft;
     checks.u29P01StepWithoutTarget = !!stepDraft?.ready && calls.length === n0;
+    // The existing sprint is also the K1 host probe. Compare the very same
+    // folded position to the actual ST button, without posting another turn.
+    const expected=await page.evaluate(async base=>{
+        const {foldChat}=await import(base+'src/host.js');
+        const {loadContentPack}=await import(base+'src/content.js');
+        const {preview}=await import(base+'src/ui/model/combat_view.js');
+        const content=await loadContentPack(async n=>(await fetch(base+'content/'+n)).json());
+        const state=foldChat(SillyTavern.getContext().chat).state, before=JSON.stringify(state);
+        const draft={base_revision:'host',encounter:state.encounter.id,scene:state.scene.at,
+            selection:{id:'sprint-probe',kind:'sprint',dir:'away'}};
+        const p=preview(state,'host',content,draft);
+        const stale=preview(state,'revised',content,draft);
+        return {legal:p.status==='legal',path:p.paths?.[0],end:p.end?.x,risks:p.risks?.length,
+            refused:stale.status==='refused',unchanged:JSON.stringify(state)===before};
+    },base);
     const n = calls.length;
     setReplies({ narrator: 'Alaric breaks off and runs two long strides back up the gallery; Hild holds the bones at the niches.', extract: EXTRACT });
     await page.locator('[data-avereth-action="sprint:away"]').first().click();
@@ -343,7 +358,9 @@ async function inFight(h) {
         return { mine: mine && { kind: mine.kind, dir: mine.dir, from: mine.from, via: mine.via, to: mine.to, strikes: (mine.strikes || []).length }, errors: (f.errors || []).length, failures: (f.failures || []).length,
             pc: f.state.encounter?.line?.x?.pc ?? null, verify: globalThis.averethProjection?.verify?.() ?? null, mes: u?.mes || null };
     }, base);
-    notes.sprint = { offered, before, after, calls: purposesSince(n) };
+    notes.sprint = { offered, before, expected, after, calls: purposesSince(n) };
+    checks.k1PreviewAtHost=expected.legal && expected.unchanged && expected.refused && expected.risks>0 &&
+        expected.end===after.mine?.to && ['from','via','to'].every(k=>expected.path?.[k]===after.mine?.[k]);
     checks.s2SprintOffered = ['sprint:closer', 'sprint:away'].every((k) => offered.some((o) => o.key === k));
     checks.s2SprintThroughPanel = after.mine?.kind === 'sprint' && after.mine.dir === 'away' && Math.abs(after.mine.to - after.mine.from) === 2 && 2*after.mine.via===after.mine.from+after.mine.to && after.mine.strikes === 0
         && after.errors === 0 && after.failures === 0 && after.verify === true;

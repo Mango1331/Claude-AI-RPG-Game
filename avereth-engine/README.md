@@ -1,5 +1,14 @@
 # Avereth Engine
 
+**Testkandidat 4.3.0-c.6.6.327 · GD5 + K1–K5 · experiment/avereth-gd5-integration**
+
+Eigene neue V4-Kampagne für die Spielabnahme starten. Den vollständigen Ordner `avereth-engine` in einer separaten ST-Testinstallation einsetzen, dann ST neu laden. Die Anleitung im Abschnitt [Installation](#installation) gilt weiter. Die Erzählerkarte, das V4-Preset und das Lorebook bleiben bestehen. Der Planner verwendet `plan-c2.2-field`. Historische Spielstände getrennt aufbewahren. Eine Übernahme nach A0 ist offen.
+
+- Bei einer Kampfwahl den Entwurf aufklappen. Er zeigt Schrittfolge, mögliche Antworten und Folgekosten. Im Nahkampf mit einer angekündigten Haltung kann Abstand helfen oder gerade einen Sprung ermöglichen.
+- In Alderwatch auf einem erneuerten Novice-Brett ab Stufe 5 nach „Medicine at Bell Vale“ schauen. Auch ohne Auftrag in Bell Vale die Spur am Kräuterbeutel untersuchen. Für eine unabhängige Reise unter „Invites & help“ die Flucht zum Ziel vorschlagen. Bestand und Herkunft der Arznei gelten auch bei einer Rückkehr. Nach dem Kampf selbst bergen und bei der Gilde übergeben.
+- Für eine freiwillige Verbindung geeignete Waffen- und Zaubertechniken gegen dieselbe echte Gefahr hintereinander einsetzen. Fortschritt und Auswahl über `#skills link`, deaktivieren mit `#skills link off`. Die normale Technik bleibt verfügbar.
+- [Umsetzung, Nachweise und Grenzen](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md)
+
 **.321 · [U38-Patch: Startstile, Köcher-Slot, Wachsamkeit, Selbstpraxis, Stadtmengen](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/testrun_10b/user-20261219-100943-320/CLAUDE_U38_UMSETZUNG_321.md)**
 
 - Startstile je Klasse aus den Daten (`campaign_start.json` → `starter_styles`): Rogue Dolch oder Bogen mit eigenem Kit (Bogen: Kurzbogen, getragener Köcher mit 20 Pfeilen) und eigenem Skillpool; Warrior und Mage unverändert. Weitere Stile kommen ohne Codeänderung hinzu.

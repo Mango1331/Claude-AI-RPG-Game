@@ -86,7 +86,7 @@ import { fieldOptions } from './field.js';
 // catalog id carries unlisted {kind, name, here} on its command (UNLISTED_RULE; Ruleset 2 only), here read from the end of
 // the last reply, now 1000 characters of it (recentText); the engine restores presence or existence before the handler
 // (src/v4/unlisted.js). No extra call; nothing else changed.
-export const PLANNER_VERSION = 'plan-c2.1-weapons';
+export const PLANNER_VERSION = 'plan-c2.2-field';
 
 export const MECH_TYPES = ['secure','use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'field', 'other', 'clarify'];
 

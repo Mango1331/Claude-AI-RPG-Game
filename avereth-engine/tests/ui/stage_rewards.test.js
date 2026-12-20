@@ -277,7 +277,7 @@ test('Learning, evolution, guild and rank use named, distinct presentations', ()
 test('Equipped gear and direct links to three chapters reflect the current hero', () => {
     const { after } = receipt('s10_charakter', 81);
     const gear = gearSummary(after, content);
-    assert.deepEqual(gear.map(g => g.effects), ['MATK +20', 'DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA']);
+    assert.deepEqual(gear.map(g => g.effects), ['MATK +20', 'DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty']);
     const html = pools(statusModel(after, content), after, content);
     for (const g of gear) {
         assert.ok(html.includes(g.name));

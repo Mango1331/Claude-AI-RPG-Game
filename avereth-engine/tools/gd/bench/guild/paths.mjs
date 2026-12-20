@@ -15,7 +15,7 @@ import { today, listedToday } from '../../../../src/v4/domain.js';
 import { goalState } from '../../../../src/v4/objectives.js';
 import { promotion, goalText } from '../../../../src/v4/guild.js';
 import { questsModel } from '../../../../src/ui/model/panes.js';
-import { trial, onward, linkSource } from './caravan.mjs';
+import { trial, onward, linkSource, cue } from './caravan.mjs';
 detach();
 
 const settings = { combatStage: true, combatNarration: 'adaptive', travelNarration: 'visited' };
@@ -34,7 +34,7 @@ const snapshot = s => {
 const terms = q => JSON.stringify([q.terms_v, q.tiers, q.settle, q.objectives, q.caravan]);
 const boardIds = s => Object.values(s.quests).filter(q => listedToday(s, q)).map(q => q.id);
 
-export async function play({ version, seed, cls, level, history, mode = 'local', prefix = null, after = false }) {
+export async function play({ version, seed, cls, level, history, mode = 'local', prefix = null, after = false, maxMornings = 0, saveBefore = false, saveAfter = false }) {
     const c = trial(content, version);
     const g = new Chat4(c, { seed, greeting: ALDERWATCH, organicPlaces: true });
     const rank = level < 15 ? 'Novice' : 'Proven';
@@ -105,13 +105,14 @@ export async function play({ version, seed, cls, level, history, mode = 'local',
     const start = snapshot(s);
     const pre = log.length;
     const family = after ? 'caravan_road' : mode === 'catch' ? 'capture' : 'supply';
-    const days = after ? 7 : history ? 3 : 0;
+    const days = after ? 7 : history ? 3 : maxMornings;
     for (let i = 0; !listed(family) && i < days; i++) await readDay();
     const q = listed(family);
     if (!q) {
         whole(g, 'board');
         return { status: 'not listed', version, mode, seed, cls, level, days, wait: s.clock.minute - start.minute };
     }
+    if (saveBefore) return { continuation: clone(g.chat), tariff: q.settle };
     const buy = async qty => {
         const town = s.places[s.guild.membership.branch].name;
         const store = Object.values(s.places).find(p => p.tags?.includes('trade:general') && p.name.includes(town));
@@ -147,7 +148,8 @@ export async function play({ version, seed, cls, level, history, mode = 'local',
     const book = { version, seed: s.rng.seed, cls: s.entities.pc.sheet.class, level, rank, mode,
         profile: s.creation?.style || s.entities.pc.sheet.equipment.weapon, factor: s.meta?.xp_multiplier ?? 1,
         history: !!history, before, setupInputs: origin - pre, wait: before.minute - start.minute,
-        title: q.title, options: q.tiers, tariff: q.settle, notice };
+        title: q.title, options: q.tiers, tariff: q.settle, notice,
+        cue: version === 'current' || mode === 'catch' ? null : cue(q) };
     if (mode === 'decline') {
         while (listedToday(s, q)) await readDay();
         assert.equal(allowed(accept).ok, false);
@@ -240,23 +242,40 @@ export async function play({ version, seed, cls, level, history, mode = 'local',
     whole(g, 'settlement');
     const row = { ...book, status: final.result, after: end, xp, qty, net: end.gold - before.gold,
         minutes: end.minute - before.minute, inputs: log.length - origin, advancement: promotion(s, c).text, log: log.slice(origin) };
-    if (version === 'split' && supply) {
+    if (version === 'split' && supply && q.caravan) {
         const world = state => worldView(state, c, { branch: q.source.branch, rank });
         const source = linkSource(world(s));
-        assert.equal(source?.parent, q.id, 'missing witness');
-        const secret = structuredClone(s);
-        delete secret.knowledge[source.clerk][source.fact];
-        assert.deepEqual(onward(world(secret)), []);
+        row.completionFact = !!s.facts['f.pc.completed.' + q.id];
+        if (source) {
+            assert.equal(source.parent, q.id, 'missing witness');
+            const unseen = structuredClone(s);
+            delete unseen.knowledge[source.clerk][source.fact];
+            assert.deepEqual(onward(world(unseen)), []);
+            const secret = structuredClone(s);
+            secret.facts[source.fact].visibility = 'secret';
+            assert.deepEqual(onward(world(secret)), []);
+            const late = structuredClone(s);
+            late.clock.minute += 7 * 1440 + 1;
+            assert.deepEqual(onward(world(late)), []);
+        } else {
+            // setFactEvents keeps one same-title completion. Do not copy its witness to a later contract.
+            const repeated = Object.values(s.quests).some(x => x.status === 'completed' && x.id !== q.id && x.title === q.title);
+            if (!row.completionFact) assert.ok(repeated && !onward(world(s)).length);
+            else assert.ok(Object.values(s.quests).some(x => x.family === 'caravan_road' && listedToday(s, x)));
+        }
         const previous = boardIds(s);
         const continuation = clone(g.chat);
         await turn({ kind: 'board.read', rank });
         assert.deepEqual(boardIds(s), previous);
-        assert.ok(!listed('caravan_road'));
+        if (source) assert.ok(!listed('caravan_road'));
         return { ...row, continuation, eligibility: onward(world(s)).length };
     }
     if (after) {
         assert.ok(!linkSource(worldView(s, c, { branch: q.source.branch, rank })));
         assert.equal(Object.values(s.quests).filter(x => x.caravan?.parent === q.caravan.parent).length, 1);
     }
+    if (version === 'split' && supply && !q.caravan)
+        assert.ok(!linkSource(worldView(s, c, { branch: q.source.branch, rank })));
+    if (saveAfter) return { ...row, continuation: clone(g.chat) };
     return row;
 }

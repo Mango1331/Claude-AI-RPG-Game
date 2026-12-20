@@ -11,14 +11,14 @@ async function run(group, cfg) {
     const { continuation, ...r } = await play(cfg);
     const row = {
         group, version: cfg.version, level: cfg.level, seed: cfg.seed, cls: cfg.cls, mode: cfg.mode,
-        status: r.status, wait: r.wait, beforeInputs: r.setupInputs, inputs: r.inputs, minutes: r.minutes,
+        status: r.status, factor: r.factor, wait: r.wait, beforeInputs: r.setupInputs, inputs: r.inputs, minutes: r.minutes,
         qty: r.qty, net: r.net, xp: r.xp, levelAfter: r.after?.level, fullCount: r.after?.completed,
-        rolls: r.attempts, obstacle: r.feature, scout: r.scout, candidate: r.eligibility,
+        attempts: r.attempts, obstacle: r.feature, scout: r.scout, candidate: r.eligibility,
         open: r.log?.filter(a => a.pulse).length, halts: r.log?.filter(a => a.halt).length,
     };
     if (r.title && !cfg.history && cfg.cls === 'Rogue' && [1,17].includes(cfg.level)
         && [2,9].includes(cfg.seed) && group !== 'control') {
-        row.example = { title: r.title, notice: r.notice, tariff: r.tariff, status: r.advancement,
+        row.example = { title: r.title, cue: r.cue, notice: r.notice, tariff: r.tariff, status: r.advancement,
             options: r.options, log: r.log };
     }
     rows.push(row);
@@ -66,11 +66,18 @@ for (const level of [1,10,17,27]) for (const seed of level < 15 ? [7,9] : [2,14]
     console.error('paired', level, seed);
 }
 await pair({ level: 15, seed: 387896609, cls: 'Rogue', history: main }, true);
-for (const [level,seed] of [[1,7],[1,9]]) for (const cls of ['Mage','Rogue','Warrior']) {
+for (const [level,seed] of [[1,7],[1,9],[17,10],[17,23]]) for (const cls of ['Mage','Rogue','Warrior']) {
     const cfg = { level, seed, cls, mode: 'catch' };
     const a = await run('capture', { ...cfg, version: 'current' });
     const b = await run('capture', { ...cfg, version: 'split' });
     assert.equal(a.r.status, 'full');
     assert.deepEqual({ ...a.r, version: 'split' }, b.r);
+}
+for (const [level,seed] of [[1,9],[17,2]]) {
+    const cfg = { level, seed, cls: 'Rogue', mode: 'local' };
+    const old = await play({ ...cfg, version: 'current', saveBefore: true });
+    const resume = await run('legacy', { ...cfg, version: 'split', prefix: old.continuation });
+    assert.deepEqual(resume.r.tariff, old.tariff);
+    assert.ok(resume.r.net > 15);
 }
 console.log('[\n' + rows.map(row => '  ' + JSON.stringify(row)).join(',\n') + '\n]');

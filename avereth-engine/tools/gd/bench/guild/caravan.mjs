@@ -87,3 +87,21 @@ export function trial(base, version) {
     // Preserve the order of the normal families, including that of supply in a paired draw.
     return Object.create(base, { quest_families: { value: list } });
 }
+
+// A read-only prototype of one board line. It is generated from the signed terms,
+// not the pitch. It does not replace the ordinary detail view or touch the client.
+export function cue(q) {
+    const phrase = id => {
+        const o = q.objectives.find(x => x.id === id);
+        if (o.block === 'SUPPLY') return o.qty + ' rations at desk';
+        if (o.block === 'DISABLE') return 'clear ' + o.what + ' at ' + o.where;
+        if (o.block === 'BRING') return 'guide ' + o.what + ' to ' + q.objectives.find(x => x.site === o.to).where;
+        throw Error('Unsupported cue');
+    };
+    const all = ids => ids.map(phrase).join(' + ');
+    const pay = a => a.pay_gold + ' G gross, ' + a.xp + ' XP';
+    const full = q.tiers.full.map(all).join(' OR ') + ' · ' + pay(q.settle.full);
+    if (q.tiers.partial) return full + ' / ' + all(q.tiers.partial.needs) + ' only · ' +
+        pay(q.settle.partial) + ', no promotion credit';
+    return full + (q.tiers.full.length > 1 ? ' · one payment' : '');
+}

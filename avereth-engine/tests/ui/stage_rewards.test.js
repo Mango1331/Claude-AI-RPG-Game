@@ -316,9 +316,10 @@ test('U37 · a technique in battle, not possession, supports a different directi
     assert.ok(content.classes.get('warrior').skill_pool.includes('warrior.quick_slash'));
     function win(id,skill){
         const pc={id:'pc',fixed:{level:10,weapon_family:'melee'},current:{}};
-        const foe={id:'foe',side:'hostile',fixed:{level:10},current:{hp:0}};
-        const enc={id,combatants:{pc,foe},defeated:['foe'],pp:{used:{[skill]:1}}};
-        for(let i=0;i<3;i++) noteContribution({enc},pc,foe,1,content.skills.get(skill));
+        const foe={id:'boar.'+id,side:'hostile',fixed:{level:10},current:{hp:0}};
+        s.entities[foe.id] ||= {id:foe.id,kind:'creature',anchor:'boar'};
+        const enc={id,combatants:{pc,[foe.id]:foe},defeated:[foe.id],pp:{used:{[skill]:1}}};
+        for(let i=0;i<3;i++) noteContribution({enc,state:s,content},pc,foe,1,content.skills.get(skill));
         applyCareerEvent(s,fightFeats(s,content,enc)[0].d);
     }
     win('a','warrior.quick_slash');

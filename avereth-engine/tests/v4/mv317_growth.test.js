@@ -32,9 +32,10 @@ function veteran() {
 /** One finished fight he won alone (the real noteContribution → fightFeats → applyCareerEvent chain). */
 function win(s, id, { skill = 'weapon.bow_shot', family = 'bow', used = {}, lost = 1, won = true } = {}) {
     const pc = { id: 'pc', fixed: { level: L, weapon_family: family }, current: { defeated: !won } };
-    const foe = { id: 'foe', side: 'hostile', fixed: { level: L }, current: { hp: won ? 0 : 5 } };
-    const enc = { id, combatants: { pc, foe }, defeated: won ? ['foe'] : [], pp: { used } };
-    if (lost) noteContribution({ enc }, pc, foe, lost, c.skills.get(skill));
+    const foe = { id: 'boar.'+id, side: 'hostile', fixed: { level: L }, current: { hp: won ? 0 : 5 } };
+    s.entities[foe.id] ||= {id:foe.id,kind:'creature',anchor:'boar'};
+    const enc = { id, combatants: { pc, [foe.id]:foe }, defeated: won ? [foe.id] : [], pp: { used } };
+    if (lost) noteContribution({ enc, state:s, content:c }, pc, foe, lost, c.skills.get(skill));
     const rec = fightFeats(s, c, enc)[0]?.d;
     if (rec) applyCareerEvent(s, rec);
     return rec;

@@ -317,7 +317,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     }
     const itemName=id=>tradeObject(state(),content(),id)?.name || id;
     const isPassiveOffer=id=>(state()?.decisions||[]).some(x=>x.id===id && x.kind==='passive');
-    const isSkillOffer=id=>(state()?.decisions||[]).some(x=>x.id===id && x.kind==='skill');
+    const isSkillOffer=id=>(state()?.decisions||[]).some(x=>(x.id===id || x.alternative?.id===id) && x.kind==='skill');
     const isClassDecision=id=>(state()?.decisions||[]).some(x=>x.id===id && x.kind==='class');
     const isClassOption=id=>(state()?.decisions||[]).some(x=>x.kind==='class' && (x.options||[]).some(o=>o.id===id));
     const offerName=id=>{const s=state(),d=(s?.decisions||[]).find(x=>x.id===id);if(d)return d.skill?.name || d.passive?.name || d.what || id;

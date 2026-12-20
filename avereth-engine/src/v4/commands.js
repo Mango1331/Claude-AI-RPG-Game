@@ -2494,10 +2494,10 @@ const HANDLERS = {
             return { status: 'resolved', line: r.line };
         }
         const all = [...developmentOffers(s), ...(classOffer(s) ? [classOffer(s)] : [])];
-        const d = typeof c.offer === 'string' ? all.find((x) => x.id === c.offer) : all.length === 1 ? all[0] : null;
+        const d = typeof c.offer === 'string' ? all.find(x=>x.id===c.offer || x.alternative?.id===c.offer) : all.length===1 && !all[0].alternative ? all[0] : null;
         if (!d) return { status: 'refused', reason: all.length ? 'which offer?' : 'no offer', line: `NOTHING TO ACCEPT — ${all.length ? `which of the offered developments: ${all.map((x) => `${x.kind === 'class' ? 'E class choice' : x.kind === 'skill' ? x.skill.name : x.passive.name} (${x.id})`).join(' or ')}` : 'no development is offered to him'}. Nothing changes.` };
         if (d.kind === 'passive') return HANDLERS['passive.accept'](s, content, { ...c, offer: d.id }, ctx, emit, envx);
-        const r = acceptSkill(s, content, d.id);
+        const r = acceptSkill(s, content, c.offer || d.id);
         if (r.refuse) return { status: 'refused', reason: r.refuse, line: r.line };
         for (const e of r.events) emit(e);
         (ctx.booked.skills ||= []).push(r.booked);

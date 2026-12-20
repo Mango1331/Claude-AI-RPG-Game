@@ -37,3 +37,9 @@ Review fand die Kollision des gewünschten dritten Platzes mit Hybrid und schüt
 Basis e850366ba6bf79d7e539c03627ce5d1a2bf8ecca. Nur das geprüfte Elite-Bodenprofil von Split Tusk kann einmal pro Begegnung aus MEDIUM ansetzen. Reale Initiative mit freier Antwort, Ankündigung und Ergebnis im Regieprotokoll, Warnung und Guard-/Run-Posen auf den gebuchten Wegen. Kein Bonus. Nähe stoppt, Distanz führt zum Fehllauf, Stehenbleiben zur regulären Bewegungs- und Angriffsphase.
 
 Review prüfte Trigger vor der freien Spielerwahl und Reaktionsaufrufe. kampf combat stage_rewards 175/177, die beiden alten E-Simulationsprofile brauchten nach D1 eigene synthetische Quellen. Nach Korrektur des Simulators gd5_rush tests/sim/combat.test.js 7/7 in 1 s. Visuelle Lesbarkeit und Balance müssen im Spiel geprüft werden. Keine Gruppen- oder Bossfreigabe. Weiter D2.
+
+## GD5 6 · Einen Meisterschaftsanspruch mit zwei Technikvarianten anbieten
+
+Basis f5e00439d91a6a54f1e36ede0ca7a6c198bf6167. D2 nutzt Precision und Mobility bei erfüllter Rangentwicklung. Ascendant Long Lunge kostet im Grundprofil 8 STA, Guarded 10 mit physischem Schutz bis zum nächsten eigenen Zug. Tatsächliche P5-Kosten im Vergleich, identische Waffenfamilien. Ein Angebot mit zwei Referenzen in HUD, Katalog und #skills. Der Vorgänger verschwindet mit Annahme.
+
+Review prüfte post_attack_temp_def statt eines bloßen Tags, Rang, doppelte Kampf-ID und zweite Einlösung. growth stage_rewards vertraege 79/79 in 4,5 s, u38_bow_growth stage_rewards 30/30 nach Kostenanzeige. Der Schutz hat bei rein magischer Antwort keinen Nutzen, sein Wert hängt von der Zugfolge ab. Weiter C.

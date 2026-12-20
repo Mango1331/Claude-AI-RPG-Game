@@ -153,7 +153,8 @@ export function skillEvidence(state, content) {
         const notes = (g.marks?.[sid] || []).filter((n) => !spent.has(n.fight));
         const required = r.evolution_fights ?? 2;
         if ((k.rank || 'F') === 'F' && !rankBar(content, {rank:'E'}, sheet.level) && notes.length >= required && fresh(k, 'rank')) {
-            const fights = notes.slice(-required).map(n => n.fight);
+            const fights = [...new Set(notes.map(n=>n.fight))].slice(-required);
+            if(fights.length<required) continue;
             add({key:`evo:${sid}:rank:${fights.join('+')}`, kind:'evolution', skill:sid, step:'rank', fights, why:`${k.name} at P5 and E power, used in ${required} qualifying fights`});
             continue;
         }
@@ -224,6 +225,22 @@ export function developmentText(skill) {
     return `${skill.name} [${skill.rank} · C${skill.complexity}]: ${mech}; ${skill.cost.amount} ${skill.cost.resource.toUpperCase()}. ${skill.description || skill.effect_text || ''}`.trim();
 }
 
+// One ledger entry and one irreversible decision. A style choice is a reference into that decision.
+export const skillChoices = state => skillOffers(state).flatMap(d=>d.alternative ?
+    [d,{...d,id:d.alternative.id,skill:d.alternative.skill,parent:d.id}] : [d]);
+
+function guardAlternative(s,content,base,ev,def,id) {
+    if (ev.kind!=='evolution' || ev.step!=='rank' || !base?.attack ||
+        !base.tags?.includes('Precision') || !base.tags.includes('Mobility') ||
+        new Set(ev.fights).size<(D(content).evolution_fights ?? 2)) return null;
+    const alt=developSkill(s,content,base,'riposte',{rank:def.rank,
+        origin:{kind:'evolution',note:'Guarded follow-through · '+ev.why}});
+    const k=alt.def;
+    if (alt.errors.length || !k || k.id===def.id || k.name===def.name || k.cost.amount<=def.cost.amount ||
+        !k.effects.some(e=>e.kind==='post_attack_temp_def') || shapes(s,content).has(techniqueShape(k))) return null;
+    return {id:id+'.guard',skill:k};
+}
+
 /** The offers of these drafts with the Forge's names (entries by key; else the fallback). {events, offers} */
 export function offerSkills(state, content, drafts, entries = {}) {
     const events = [];
@@ -243,6 +260,8 @@ export function offerSkills(state, content, drafts, entries = {}) {
         const id = `dec.skill.${String(ev.key).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')}`.slice(0, 80);
         const base = skillOf(content, ev.skill, s);
         const decision = { id, kind: 'skill', what: def.name, at: null, turn: s.turn, evidence: ev.key, development: ev.kind, skill: clone(def), ...(d.replaces ? { replaces: d.replaces, replaces_name: base?.name || d.replaces } : {}) };
+        const alternative=guardAlternative(s,content,base,ev,def,id);
+        if(alternative) decision.alternative=alternative;
         const ev2 = [{ t: 'growth.offered', d: { key: ev.key, decision: id } }, { t: 'decision.opened', d: { decision } }];
         try {
             s = after(s, ev2);
@@ -271,18 +290,22 @@ function offerOf(s, ref) {
  */
 export function acceptSkill(s, content, ref) {
     const no = (why) => ({ refuse: why, line: `NO NEW SKILL — ${why}. Nothing changes: his Skills stay as they are.` });
+    const choice=skillChoices(s).find(x=>x.id===ref);
+    if (choice?.parent) ref=choice.parent;
     const offer = offerOf(s, ref);
+    if (offer?.alternative && !choice) return no('choose one of the two styles explicitly');
     if (!offer) return no(skillOffers(s).length ? `which of the offered Skills: ${skillOffers(s).map((d) => `${d.skill.name} (${d.id})`).join(' or ')}` : 'no Skill is offered to him');
     if (inFight(s)) return no('not in a fight: he decides on it once the fight is over');
     const ev = evidenceOf(s)[offer.evidence];
     if (!ev || ev.status !== 'offered') return no(`${offer.skill.name} is no longer offered`);
     const sheet = s.entities.pc.sheet;
-    const def = resolvedSkill(content, offer.skill);
+    const selected=choice?.parent ? choice.skill : offer.skill;
+    const def = resolvedSkill(content, selected);
     // Old offers lack the catalogue family. The evidence names the actual
     // parent, which may itself be dynamic. Only evolutions replace it.
     const parent = skillOf(content, ev.skill, s);
     const inherited = !parent?.basic && !parent?.weapon_attack && parent?.weapon_families;
-    if (offer.skill.weapon_families === undefined && (def.weapon_families || inherited)) {
+    if (selected.weapon_families === undefined && (def.weapon_families || inherited)) {
         const root = parent?.base_skill || parent?.id;
         const pair = ev.kind === 'combination' && typeof ev.pair === 'string' && combination(s, content, ev.pair);
         const matches = ev.kind === 'evolution' ? offer.replaces === ev.skill
@@ -338,7 +361,7 @@ export function declineSkill(s, content, ref) {
 export function skillOfferLines(state, content) {
     const sheet = state.entities?.pc?.sheet;
     if (!sheet) return [];
-    const lines = skillOffers(state).map((d) => `POSSIBLE SKILL — ${developmentText(d.skill)}${d.replaces ? ` · it would replace ${d.replaces_name} (his Proficiency kept; ${d.replaces_name} his no longer) · previously ${developmentText(skillOf(content,d.replaces,state))} · P${sheet.skills[d.replaces]?.prof || 1} kept, 0 PP` : ' · a new Skill beside his others'} · not his yet: accept or decline it (${d.id})`);
+    const lines = skillChoices(state).map((d) => `POSSIBLE SKILL — ${developmentText(d.skill)}${d.replaces ? ` · it would replace ${d.replaces_name} (his Proficiency kept; ${d.replaces_name} his no longer) · previously ${developmentText(skillOf(content,d.replaces,state))} · P${sheet.skills[d.replaces]?.prof || 1} kept, 0 PP` : ' · a new Skill beside his others'} · not his yet: accept or decline it (${d.id})`);
     for (const h of sheet.skill_history || []) lines.push(`- evolved: ${h.name || skillOf(content, h.id, state)?.name || h.id} → ${skillOf(content, h.evolved_to, state)?.name || h.evolved_to}`);
     return lines;
 }

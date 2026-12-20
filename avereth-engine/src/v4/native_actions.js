@@ -12,7 +12,7 @@ import { traderHere } from './planner.js';
 export { adminBlocked } from './scene_handles.js';
 import { adminBlocked, tacticalHere } from './scene_handles.js';
 import { passiveOffers } from './passive_growth.js';
-import { skillOffers } from './skill_growth.js';
+import { skillChoices, skillOffers } from './skill_growth.js';
 import { classOffer } from './class_growth.js';
 
 /**
@@ -67,7 +67,7 @@ export function growthAnswer(state, name, arg) {
     }
     const m = /^(accept|decline)(?:\s+(.+))?$/i.exec(String(arg || '').trim());
     if (!m) return null;
-    const offers = skillOffers(state), ref = (m[2] || '').trim();
+    const offers = m[1].toLowerCase()==='accept' ? skillChoices(state) : skillOffers(state), ref = (m[2] || '').trim();
     if (!offers.length) return { refuse: 'No Skill is offered to him now. Nothing changes.' };
     const nameOf = (d) => d.skill?.name || d.what || d.id;
     const named = offers.filter((d) => normText(nameOf(d)) === normText(ref));

@@ -206,6 +206,26 @@ test('U38 CS-01: a bound technique stays bound when it develops (rank, evolution
     if (free.def) assert.equal('weapon_families' in free.def, false);
 });
 
+test('GD5 · one P5 Long Lunge claim, efficient attack or physical guard, no double redemption',()=>{
+    const s=rogue('Evasive Step + Fan of Blades'),sh=s.entities.pc.sheet;
+    const id='rogue.long_lunge';
+    sh.level=15; sh.skills[id]={prof:5,pp:0};
+    const book=events=>events.forEach(e=>applyEvent(s,e));
+    for (const fight of ['one','two']) book([{t:'growth.noted',d:{fight,marks:{[id]:{prof:5,patterns:[]}}}}]);
+    book(skillEvidence(s,c)); book(offerSkills(s,c,skillDrafts(s,c)).events);
+    const o=s.decisions.find(x=>x.replaces===id);
+    assert.ok(o?.alternative,JSON.stringify(o));
+    assert.ok(o.skill.cost.amount<o.alternative.skill.cost.amount);
+    assert.ok(o.alternative.skill.effects.some(e=>e.kind==='post_attack_temp_def'));
+    assert.deepEqual(o.alternative.skill.weapon_families,o.skill.weapon_families);
+    const chosen=acceptSkill(s,c,o.alternative.id);
+    assert.ok(chosen.events,chosen.refuse);
+    book(chosen.events);
+    assert.equal(sh.skills[o.alternative.skill.id].prof,5);
+    assert.ok(acceptSkill(s,c,o.id).refuse);
+    assert.ok(!sh.skills[id] && !sh.skills[o.skill.id]);
+});
+
 test('Every real starting technique and retained bow lesson reaches an accepted P5 → E evolution', () => {
     const ids = new Set([...Object.values(c.start.rulesets[2].starter_styles).filter(Array.isArray).flatMap(rows=>rows.flatMap(r=>r.pool)),
         'ranger.aimed_shot','ranger.quick_shot','ranger.focus_aim']);

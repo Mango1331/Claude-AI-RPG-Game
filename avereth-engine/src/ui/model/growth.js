@@ -4,9 +4,9 @@
 // up), and what he can learn now: a manual he holds, a Skill he knows, a core stat, a teacher present who committed to
 // teach him, each with a duration (a turn with its story). Display data only; every action is checked again on sending.
 import { pausePlan } from '../../v4/stays.js';
-import { developmentOffers } from '../../v4/skill_growth.js';
+import { developmentText, developmentOffers } from '../../v4/skill_growth.js';
 import { directions, directionReason, growthEvidence, classOffer, classText, classRenewal } from '../../v4/class_growth.js';
-import { passiveText, passiveSlots, passivesOf } from '../../passives.js';
+import { passiveSnapshot, skillCostAmount, passiveText, passiveSlots, passivesOf } from '../../passives.js';
 import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { profileOf } from '../../v4/items.js';
 import { affinityFor, promotionPp, practiceProgress, ppAward } from '../../skills.js';
@@ -100,7 +100,9 @@ export function growthOffers(s,content) {
     const full = held.length >= passiveSlots(content);
     const reason = x => x?.origin?.note?.replace(/ (\(enc\.[a-z0-9._-]+\))$/i,'');
     const offers = developmentOffers(s).map((d) => d.kind === 'skill'
-        ? { id: d.id, kind: 'skill', reason:reason(d.skill), name: d.skill?.name || d.what, text: d.skill?.description || '', evolution: d.development === 'evolution' }
+        ? { id: d.id, kind: 'skill', ...(d.alternative ? {options:[d,d.alternative].map(x=>({
+            id:x.id,name:x.skill.name,text:developmentText(x.skill)+' · P5 cost now '+skillCostAmount(content,x.skill,5,passiveSnapshot(sh,content)?.cost,true)+' '+x.skill.cost.resource.toUpperCase(),reason:'Replaces '+d.replaces_name+' · P5 kept · 0 PP · choose one'
+        }))} : {}), reason:reason(d.skill), name: d.skill?.name || d.what, text: d.skill?.description || '', evolution: d.development === 'evolution' }
         : { id: d.id, kind: 'passive', reason:reason(d.passive), name: d.passive?.name || d.what, text: d.passive ? passiveText(d.passive) : '', replace: full && d.passive?.quality !== 'ordinary' ? held.map((p) => ({ id: p.id, name: p.name })) : null, blocked: full && d.passive?.quality === 'ordinary' ? 'Passive slots full. A common passive cannot replace an existing one.' : null });
     const cls = classOffer(s);
     // GV-03 (.317): whether his new evidence allows new options before he chooses (the engine's own rule, with its reason)

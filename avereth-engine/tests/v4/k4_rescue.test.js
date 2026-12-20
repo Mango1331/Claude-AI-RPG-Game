@@ -8,13 +8,23 @@ import {playerTurnV4} from '../../src/v4/turn.js';
 import {partyControl,partyControls} from '../../src/v4/party_actions.js';
 import {rescueCourierEvents,courierId,rescueAgreement,rescueRequest} from '../../src/v4/rescue.js';
 import {combatClock} from '../../src/v4/combat_director.js';
+import {partyBook} from '../../src/ui/stage/books-world.js';
 import {journal} from '../../src/ui/stage/books-model.js';
 import {arrivalEvents,travelTimeEvents} from '../../src/v4/arrival.js';
 import {travelPlan} from '../../src/v4/routes.js';
-import {watchWindows} from '../../src/v4/objectives.js';
+import {watchWindows,goalState} from '../../src/v4/objectives.js';
 import {restPreview} from '../../src/v4/commands.js';
 import {joinableHelpers} from '../../src/v4/fight_help.js';
 import {ownershipViolation} from '../../src/v4/ownership.js';
+import {registered} from './chain_lib.js';
+import {worldView,bookOffer} from '../../src/v4/quests/index.js';
+import {today} from '../../src/v4/domain.js';
+import {acceptContract,completeContract} from '../../src/v4/guild.js';
+import crossroads from '../../src/v4/quests/families/crossroads.js';
+import {findIndividual} from '../../src/v4/quarry.js';
+import {trailAt,selectTrail,confirmTrail} from '../../src/v4/trails.js';
+import {Dice} from '../../src/rng.js';
+import {awardXp,assignStat} from '../../src/progression.js';
 const c=await loadProductContent();
 const at='loc.alderwatch.umland.bell_vale',ref='obj.w.vale.bell_wagon',person=courierId(ref);
 const town='loc.alderwatch',goal=town+'.guild_hall';
@@ -199,7 +209,17 @@ test('K4.5 · native host accepts a visible courier offer without a model, folds
         {t:'entity.created',d:{entity:before.entities.foe0}},{t:'scene.entered',d:{id:'foe0',band:'SHORT'}});
     history.push(...rescueCourierEvents(g.state(),c,ref));
     const prior=g.chat.length,count=g.calls.length;
-    const r=await g.player('#party help '+person+' -> '+goal);
+    const buttons=new Map(),commands=[];
+    const html=partyBook({s:g.state(),c,pc:{party:[]},ui:{invites:new Set()},api:{},model:{},
+        act:(label,click)=>{buttons.set(label,click);return label;},
+        command:cmd=>commands.push(cmd),tabs:()=>'',on:()=>'',split:(a,b)=>a+b,title:x=>x,note:x=>x});
+    assert.match(html,/Ask for combat support/);
+    const route=[...buttons.keys()].find(label=>label.includes('escape →'));
+    assert.match(route,/Ise Vale.*35 min/);
+    assert.deepEqual(commands,[]);
+    buttons.get(route)();
+    assert.deepEqual(commands,['#party help '+person+' -> '+goal]);
+    const r=await g.player(commands[0]);
     assert.equal(r.action,'panels',JSON.stringify(r.notice));
     assert.equal(g.calls.length,count);
     assert.equal(g.state().rescues?.[person]?.phase,'agreed',r.panels?.join());
@@ -300,4 +320,68 @@ test('I3 · a tested Ward earns the full shared XP of its attacker, never that o
         assert.equal(summary.xp_awarded,tested?e.combatants.foe0.fixed.defeat_xp:0);
         assert.equal(summary.xp_shares[person],undefined);
     }
+});
+
+// Engine-generated names, roads, career, Guild and quarry. Pin the offer
+// and train the PC before the expedition so board mix and bot choices
+// cannot silently turn this into a test of another solution.
+test('H1 × E1 · real trail, explicit offer, separate escape, meeting at the staffed hall and one receipt',async()=>{
+    const {g}=await registered({board:null});
+    const s=structuredClone(g.state()),emit=e=>applyEvent(s,e);
+    for(const [id,q] of Object.entries(s.quests))if(q.status==='listed')delete s.quests[id];
+    awardXp(s.entities.pc.sheet,3100,c,'training').forEach(emit);
+    assignStat(s.entities.pc.sheet,'AGI',20,c).events.forEach(emit);
+    const need={branch:town,rank:'Novice',day:today(s),missing:5,have:[]};
+    const offer=crossroads.offers(worldView(s,c,need))[1];
+    const {id}=bookOffer(s,c,need,{...offer,family:'crossroads'},'quest.field',emit);
+    const q=s.quests[id];
+    assert.equal(q.rescue.personRef,person);
+    assert.equal(q.rescue.goalRef,goal);
+    acceptContract(s,c,q,emit);
+    function go(to){
+        const {minutes}=travelPlan(s,c,s.scene.at,to);
+        assert.equal(minutes,35);
+        for(const e of arrivalEvents(s,c,{to}))clock(s,e);
+        for(const e of travelTimeEvents(s,c,minutes))clock(s,e);
+    }
+    go(q.fieldJob.at);
+    const select=()=>{
+        const t=trailAt(s,s.scene.at);
+        return selectTrail(s,{what:t.label,trailRef:t.id},{},s.scene.at);
+    };
+    confirmTrail(s,select(),emit);
+    assert.equal(s.entities[person],undefined);
+    const {ref:foe}=findIndividual(s,c,select(),Dice.from(s),emit);
+    assert.ok(s.scene.present.includes(person));
+    assert.equal(s.rescues?.[person],undefined);
+    assert.deepEqual(joinableHelpers(s,[foe]),[]);
+    await request(s);
+    assert.equal(s.rescues[person].contractRef,id);
+    for(const intent of [{kind:'engage',targets:[foe]},hold,hold]){
+        book(s,fight(s,intent).events);
+    }
+    assert.equal(s.rescues[person].via,'breakout');
+    assert.equal(s.rescues[person].phase,'travelling');
+    const exit=fight(s,{kind:'flee'});
+    book(s,exit.events);
+    assert.ok(exit.outcome.ended.pc_escaped);
+    assert.deepEqual(exit.outcome.ended.defeated,[]);
+    clock(s,combatClock(exit.outcome));
+    assert.equal(goalState(s,c,q).ready,false);
+    book(s,pause(s,60).events);
+    const r=s.rescues[person];
+    assert.equal(r.arrivedAt,r.deadline-1);
+    assert.equal(r.arrivedAt,r.departedAt+35);
+    assert.equal(r.metAt,undefined);
+    assert.ok(goalState(s,c,q).ready);
+    assert.ok(!completeContract(s,c,q,emit,{c:true}).ok);
+    go(goal);
+    assert.ok(s.scene.present.includes(person));
+    assert.ok(s.rescues[person].metAt);
+    const receipt=completeContract(s,c,q,emit,{c:true});
+    assert.ok(receipt.ok);
+    assert.equal(q.receipt.chosenPath,'rescue');
+    assert.deepEqual(q.receipt.metPaths,['rescue']);
+    assert.ok(receipt.pay>0 && receipt.xp>0);
+    assert.ok(!completeContract(s,c,q,emit,{c:true}).ok);
 });

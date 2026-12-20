@@ -52,3 +52,21 @@ test('Bell Vale in Chromium · visible warning, player draft, then committed rop
         await summary.locator('summary').click();
     }
 });
+
+test('Combat sprint in ring mail · the button and the draft each quote the price once',{skip},async t=>{
+    const {g,foe}=await lastDose({style:'guard',seed:3});
+    for(let i=0;i<2;i++)await hud(g,{kind:'attack',target:foe,skill:'warrior.heavy_slash',approach:true});
+    const {page,open}=await stage(t,{bearer:{chat:g.chat,state:g.state()}});
+    await open('bearer');
+    await page.getByRole('button',{name:'Move',exact:true}).click({timeout:3000});
+    const sprint=page.getByRole('button',{name:/Sprint away.*2 STA/});
+    await sprint.click({timeout:3000});
+    const plan=page.locator('.ac-plan');
+    await plan.filter({hasText:'Sprint away'}).waitFor({timeout:3000});
+    assert.equal(((await plan.innerText()).match(/2 STA/g)||[]).length,1);
+    assert.equal(await page.evaluate(()=>window.__u38.sent.length),0);
+    if(process.env.AVERETH_K_SCREENSHOTS)await page.screenshot({path:'/tmp/k-sprint.png'});
+    const before=g.state().entities.pc.sheet.sta;
+    await hud(g,{kind:'sprint',dir:'away',target:foe});
+    assert.equal(before-g.state().entities.pc.sheet.sta,2);
+});

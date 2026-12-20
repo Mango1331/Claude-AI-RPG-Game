@@ -194,6 +194,9 @@ function plan(a,cs,panel,projected,label) {
     const ref=impact?.aim==='band'?'Reference '+label(impact.reference):a?.area && impact?'Anchor '+label(impact.reference):null;
     const warning=p.status==='approach_only'?'Approach only · no attack':cs.choice.hint||p.reason;
     const action=p.status==='legal' && a?.label;
+    // The sprint button includes its armor charge. Only elide the exact
+    // same single debit here, never a conditional or second phase cost.
+    if(a?.kind==='sprint' && costs.length===1 && action && action.endsWith(' · '+costs[0])) costs.pop();
     const changes=p.paths?.length?[]:(p.steps||[]).map(s=>label(s.id)+' '+path(s));
     const dose=p.restore && p.restore.resource.toUpperCase()+' '+p.restore.before+' → '+p.restore.after+' / '+p.restore.max;
     const text=[...before,action,dose,...costs,times,p.objectiveDelta?.find(d=>d.kind!=='raid')?.text,risk && 'If active · '+threatText(risk,label),ref,action && impact?.reach && 'Range '+impact.reach,

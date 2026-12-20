@@ -1,3 +1,4 @@
+import {visiblePatterns,swarmCue} from './v4/monster_patterns.js';
 import { sharedFight } from './combat_roles.js';
 import { shotText } from './v4/ammo.js';
 import { partySummary } from './party.js';
@@ -443,6 +444,8 @@ export function combatBlock(state, content = null, { hudSpeech = false } = {}) {
     }).join(' · '));
     const pcfx = enc.combatants.pc.current.effects;
     if (pcfx.length) lines.push(`  Alaric effects: ${pcfx.map((x) => x.name).join(', ')}`);
+    for (const p of visiblePatterns(state)) lines.push('  '+fightName(state,p.actor)+' · '+p.cue);
+    for (const c of Object.values(enc.combatants)) if (known(c.id) && swarmCue(c)) lines.push('  '+fightName(state,c.id)+' · '+swarmCue(c));
     lines.push(`  Pending Combat XP: ${enc.pending_xp} (awarded only when the fight ends)`);
     // Testrun 3: bystanders kept up a running commentary during the rat fight; Testrun 4: allowed "one short call"
     // from someone with a stake, the malthouse owner counted his losses aloud every round. The player: no talking

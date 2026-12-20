@@ -1,0 +1,144 @@
+// Named population specials. All definitions are checked here, never supplied by a
+// planner. The encounter owns a copy of the exact table the player saw.
+import {canFight, lineBand, visibleToPc} from '../party_line.js';
+
+const distances = ['ENGAGED','SHORT','MEDIUM','LONG'];
+const attack = pct => ({kind:'attack',pct,steps:0});
+const miss = {kind:'miss',pct:0,steps:0,why:'Out of reach'};
+const step = (kind,pct) => ({kind,pct,steps:1});
+const definition = (id,eligibility,trigger,branches,publicCue) => ({
+    id,revision:1,trigger,eligibility,targetKind:id==='swarm'?'opponent':'pc',
+    branches:branches.map((branch,i)=>({band:distances[i],...branch})),
+    limit:id==='swarm'?'attack':id==='rush'?'duel':'life',publicCue,
+});
+const catalogue = {
+    sweep:definition('sweep','bear','contact',[attack(120),miss,miss,miss],
+        'Heavy sweep at you next turn · stronger in contact, misses from SHORT.'),
+    spring:definition('spring','feline','contact',[attack(100),step('leap',120),miss,miss],
+        'Spring at you next turn · ordinary in contact, stronger leap from SHORT, misses beyond.'),
+    swarm:definition('swarm','arthropod','natural',[attack(100),miss,miss,miss],
+        'Two stings above half health, one at half or below.'),
+    // GD5 is still the sole writer for the boar.
+    rush:definition('rush','boar','duel',[{kind:'stop',pct:0,steps:0,why:'Jammed'},step('leap',100),
+        {...miss,steps:1},{...miss,steps:1}],'Head lowered · straight rush next turn. Close to jam, open the distance to evade or guard at SHORT.'),
+};
+
+function pattern(id) {
+    return typeof id==='string' && Object.hasOwn(catalogue,id) ? catalogue[id] : null;
+}
+export function checkSignature({tactic,body}) {
+    if (tactic!=null && (!pattern(tactic) || pattern(tactic).eligibility!==body)) throw new Error('Invalid monster signature for '+body);
+}
+export function signatureOf(entity) {
+    const p=entity.profile, spec=pattern(entity.tactic);
+    return spec && p.type==='elite' && ['F','E'].includes(p.rank) && p.anchor===spec.eligibility &&
+        p.attack?.range==='ENGAGED' ? spec.id : null;
+}
+export const rushCue=catalogue.rush.publicCue;
+
+export function swarmCount(c) {
+    if (c?.model!=='creature' || c.fixed.tactic!=='swarm' || c.fixed.attack?.range!=='ENGAGED' ||
+        c.current.hp<=0 || c.current.defeated || c.current.escaped || c.current.surrendered) return 0;
+    return c.current.hp*2>c.fixed.max_hp ? 2 : 1;
+}
+export function swarmCue(c) {
+    const count=swarmCount(c);
+    return count ? (count===2?'Dense swarm · 2 stings':'Scattered swarm · 1 sting')+
+        ' · 1 at ≤ '+Math.floor(c.fixed.max_hp/2)+' HP' : '';
+}
+
+export function patternBranch(plan,band) {
+    const table=plan.branchTable || pattern(plan.patternRef)?.branches;
+    return table?.find(b=>b.band===band) || miss;
+}
+
+// Concealment here is relative to the observer. Being unseen by the player
+// never prevents the attacker seeing their target or following through.
+function activePair(enc,id) {
+    const me=enc.combatants[id], pc=enc.combatants.pc;
+    return enc.line && canFight(enc,id,'pc') && me.side==='hostile' &&
+        [me,pc].every(c=>c.current.hp>0 && !c.current.peace && c.current.cover!=='full' &&
+            Number.isSafeInteger(enc.line.x[c.id])) &&
+        !(me.current.priority?.kind==='target' && me.current.priority.target!=='pc');
+}
+export function visiblePatterns(state,enc=state?.encounter) {
+    if (!enc?.line || enc.negotiation) return [];
+    const result=[];
+    for (const id of enc.order || []) {
+        const me=enc.combatants[id], plan=enc.pending?.[id];
+        if ((!plan && me?.current?.rush!=='ready') || id==='pc' || !visibleToPc(state,id) || !activePair(enc,id)) continue;
+        if (me.fixed.tactic==='rush' && me.current.rush==='ready' && Object.keys(enc.combatants).length===2)
+            result.push({id:enc.id+'/'+id+'/rush',actor:id,patternRef:'rush',targetRef:'pc',cue:rushCue});
+        else if (plan && !plan.closed) result.push({...plan,cue:catalogue[plan.patternRef].publicCue});
+    }
+    return result;
+}
+
+export function announcePattern(ctx,accepts) {
+    const {state,enc}=ctx;
+    if (!ctx.c || !enc.line || enc.pending || enc.negotiation || enc.observe) return;
+    for (let i=1;i<enc.order.length;i++) {
+        const id=enc.order[(enc.turn_index+i)%enc.order.length], me=enc.combatants[id];
+        const spec=pattern(me.fixed.tactic);
+        if (spec?.limit!=='life' || me.current.patternSpent || !visibleToPc(state,id) || !activePair(enc,id)) continue;
+        if (spec.trigger==='contact' && lineBand(enc.line,id,'pc')!=='ENGAGED') continue;
+        if (!accepts(id)) continue;
+        const turn=me.current.patternTurns || 0;
+        enc.pending={[id]:{
+            id:[enc.id,id,spec.id,spec.revision,turn].join('/'),actor:id,patternRef:spec.id,
+            targetRef:'pc',issuedAt:enc.round_marker,answerTurn:state.turn,dueActorTurn:turn+1,
+            visibility:'public',branchTable:spec.branches.map(b=>({...b})),revision:spec.revision,
+            sourceRef:state.entities[id]?.special || id,
+        }};
+        me.current.patternSpent=true;
+        return;
+    }
+}
+
+// Irreversible invalidations remain bound to the slot until it is consumed.
+// An actor that has left the order no longer owns a slot.
+export function checkPending(enc) {
+    for (const plan of Object.values(enc.pending || {})) {
+        const c=enc.combatants[plan.actor];
+        if (!c || !enc.order.includes(plan.actor) || c.current.defeated || c.current.escaped ||
+            c.current.peace || c.current.surrendered || enc.combatants.pc.current.escaped) delete enc.pending;
+        else if (!activePair(enc,plan.actor) || plan.targetRef!=='pc' || plan.patternRef!==c.fixed.tactic)
+            plan.closed='Lost target';
+    }
+}
+
+export function takePattern(enc,id) {
+    const c=enc.combatants[id], plan=enc.pending?.[id];
+    if (pattern(c.fixed.tactic)?.limit==='life') c.current.patternTurns=(c.current.patternTurns||0)+1;
+    if (!plan) return null;
+    delete enc.pending;
+    if (plan.dueActorTurn!==c.current.patternTurns) plan.closed='Turn passed';
+    return plan;
+}
+
+// Persist expenditure at publication. The bestiary records only witnessed
+// follow-throughs, never unused branches or a vanished warning.
+export function patternMemory(s,enc,records,emit) {
+    for (const c of Object.values(enc.combatants)) {
+        const e=s.entities[c.id];
+        if (!e?.special || !signatureOf(e)) continue;
+        const set={};
+        if (c.current.patternSpent && !e.patternSpent) set.patternSpent=true;
+        const r=records.findLast(r=>r.actor===c.id && (r.pattern===e.tactic && !['lost','step'].includes(r.branch)
+            || e.tactic==='rush' && ['stop','charge','miss'].includes(r.rush)));
+        if (r && visibleToPc(s,c.id)) {
+            const observation={patternRef:e.tactic,branch:r.branch || r.rush,
+                ...(e.tactic==='swarm'?{stings:r.strikes.length}:{})};
+            if (JSON.stringify(e.observedPattern)!==JSON.stringify(observation)) set.observedPattern=observation;
+        }
+        if (Object.keys(set).length) emit({t:'entity.updated',d:{id:c.id,set}});
+    }
+}
+export function bestiary(e) {
+    const o=e?.observedPattern;
+    if (!o || o.patternRef!==e.tactic) return '';
+    const action=o.patternRef==='swarm' ? 'swarm · '+o.stings+' sting'+(o.stings===1?'':'s') :
+        o.patternRef+' · '+({attack:'struck in contact',leap:'leapt from one step away',charge:'charged',
+            stop:'jammed',miss:'fell short'}[o.branch] || o.branch);
+    return ' · Bestiary · '+action;
+}

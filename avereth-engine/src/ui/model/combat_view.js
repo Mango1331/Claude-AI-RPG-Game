@@ -1,3 +1,4 @@
+import {visiblePatterns,swarmCue} from '../../v4/monster_patterns.js';
 // Read-only hand-offs for the combat HUD and its successor. A result is derived from one
 // committed message, never from a preview, the rolling log or a replay of the dice.
 import {availableActions,actionLabel,actionBands,validateActionSelection} from '../../action_input.js';
@@ -47,7 +48,7 @@ export function combatView(state,revision,content,{relativeTo='pc',menu=availabl
             cur?.peace?'agreed':enc?.helpers?.[id]?.stood_down?'withdrawn':c?'active':'present';
         const x=line?.x[id]??null;
         const where=x==null?{dx:null,steps:null,band:cur?.band??pos?.band??null}:relation(line,origin,id);
-        return {id,label:label(id),role,status,x,...where,cover:cur?.cover || pos?.cover || 'none',
+        return {id,label:label(id),role,status,x,swarm:swarmCue(c),...where,cover:cur?.cover || pos?.cover || 'none',
             ...((role==='hostile' || role==='spectator' && targets.has(id)) &&
                 (status==='active' || status==='present') ? {awareness:awarenessOf(state,id),wary:!!state.entities[id]?.wary} : {}),
             sidestep:!!cur?.effects?.some(e=>e.kind==='sidestep'),
@@ -56,9 +57,10 @@ export function combatView(state,revision,content,{relativeTo='pc',menu=availabl
             ...(c?{pools:resources(cur,c.fixed),initiative:c.fixed.init}:{})};
     });
     const phase=enc?.negotiation?'negotiation':enc?'active':state.pending_combat?.length?'pending':state.last?.outcome?.ended?'ended':'scene';
-    return clone({revision,phase,encounter:enc?.id??null,scene:state.scene.at,round:enc?.round??null,
+    const patterns=visiblePatterns(state);
+    return clone({revision,phase,patterns,encounter:enc?.id??null,scene:state.scene.at,round:enc?.round??null,
         current:seen(enc?.current)?enc?.current??null:null,order:(enc?.order||[]).filter(seen),
-        rush:figures.some(f=>enc?.combatants[f.id]?.current.rush==='ready'),origin,figures,party:knownParty(state,content),line:combatLine(state,label),menu});
+        rush:patterns.some(p=>p.patternRef==='rush'),origin,figures,party:knownParty(state,content),line:combatLine(state,label),menu});
 }
 
 // Position and eligibility belong to the simulation. Only the default drawing
@@ -149,7 +151,9 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
     }
     for(const r of (outcome.records||[]).slice(outcome.shown||0)) {
         if(!seen(r.actor))continue;
-        const actor={actor:r.actor,...(r.rush ? {rush:r.rush,signal:r.why} : {}),round:r.round,slot:r.phase_slot??null};
+        const actor={actor:r.actor,
+            ...(r.pattern ? {pattern:r.pattern,branch:r.branch,signal:r.why} : {}),
+            ...(r.rush ? {rush:r.rush,signal:r.why} : {}),round:r.round,slot:r.phase_slot??null};
         const walk=(path,when)=>{
             if(!Number.isFinite(path?.from) || !Number.isFinite(path.to) || !seen(path.actor))return;
             add('path',{...actor,actor:path.actor||r.actor,from:path.from,to:path.to,via:path.via??null,when,
@@ -163,7 +167,7 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
             escaped:!!r.escaped,opening:!!r.opening,
             // MV-10: a flight and a chase are told as what they are, not as an ordinary step
             ...(r.fleeing?{fleeing:true}:{}),...(r.chase?{chase:true,caught:!!r.caught}:{})});
-        for(const hit of r.strikes||[]) if(seen(hit.target)) add('hit',{...actor,target:hit.target,before:hit.hp_before,after:hit.hp_after,
+        for(const hit of r.strikes||[]) if(seen(hit.target)) add('hit',{...actor,...(hit.index!=null?{index:hit.index}:{}),target:hit.target,before:hit.hp_before,after:hit.hp_after,
             damage:hit.final??null,absorbed:hit.absorbed??0,critical:hit.crit?.ambush===true || !!(hit.crit && hit.crit_roll),
             ...(hit.crit && hit.crit_roll && !hit.crit.ambush ? {regularCritical:true} : {}),defeated:!!hit.defeated,dead:!!hit.defeated && deaths.has(hit.target)});
         walk(r.displacement,'chase');

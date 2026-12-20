@@ -1,3 +1,4 @@
+import {checkSignature,bestiary} from './monster_patterns.js';
 import {normText} from '../util.js';
 import {establishAnchorEvents} from './anchors.js';
 import {populationsOf} from './population.js';
@@ -5,17 +6,23 @@ import {populationsOf} from './population.js';
 // Fixed territories of the first regional pool. No encounter draw on map lookup.
 const territories = {
     'vale-05a': {key:'wax',species:'honey fox',body:'feline',name:'Inkfoot',sign:'white wax trail',
-        hint:'Pale wax clings to one low gap in the hedge.', mark:'one ink-black foreleg'},
+        hint:'Pale wax clings to one low gap in the hedge.', mark:'one ink-black foreleg', tactic:'spring'},
     'vale-08a': {key:'tusk',species:'peat boar',body:'boar',name:'Split Tusk',sign:'high gouge',
         hint:'One deep furrow above the usual tusk marks on the wet bridge.',mark:'a forked tusk', tactic:'rush'},
+    'dusk-03a': {key:'pitch',species:'resin bear',body:'bear',name:'Pitchback',sign:'amber claw marks',
+        hint:'Amber claw marks rake the bark at head height.',mark:'a mane stiff with pitch',tactic:'sweep'},
+    'cael-06a': {key:'chime',species:'crystal beetle',body:'arthropod',name:'Chime',sign:'ringing shells',
+        hint:'Ringing shells answer each turn of the grinding wheel.',mark:'a cloud of blue wing cases',tactic:'swarm'},
 };
+for (const t of Object.values(territories)) checkSignature(t);
 
 export function trailAt(s,at) {
     const p=s.places?.[at], t=territories[p?.atlas];
     if (!t) return null;
     const pop=populationsOf(s,at).find(x=>x.species===t.species && t.body===x.anchor);
     if (!pop) return null;
-    const id='anchor.w.vale.'+t.key, a=s.anchors?.[id], ref=a?.bound.self?.ref;
+    const key=p.atlas.split('-')[0]+'.'+t.key;
+    const id='anchor.w.'+key, a=s.anchors?.[id], ref=a?.bound.self?.ref;
     const e=ref && s.entities[ref];
     const seen=!!ref, confirmed=!!a?.found.located;
     const report=p.reports?.find(r=>r.by && ['written','told'].includes(r.how) &&
@@ -25,7 +32,7 @@ export function trailAt(s,at) {
     const text=closed ? t.name+' · trail ended' : seen ? t.name+' · '+t.mark+' · dangerous solitary '+t.species :
         confirmed ? t.sign+' · fresh '+t.species+' tracks · unusually large' :
         p.known==='reported' ? 'Reported '+t.sign+' · verify locally' : t.hint;
-    return {...t,id,ref,pop,confirmed,text,active:!closed && !(ref && s.scene.present.includes(ref)),
+    return {...t,key,id,ref,pop,confirmed,text:text+bestiary(e),active:!closed && !(ref && s.scene.present.includes(ref)),
         label:(confirmed?'Follow ':'Inspect ')+t.sign};
 }
 

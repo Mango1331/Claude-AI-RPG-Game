@@ -145,7 +145,7 @@ export function findIndividual(s, content, q, dice, emit) {
         return { kind: 'contact', ref: ids[0], ids, again: true };
     }
     if (t?.ref) return null;
-    const first = t ? 'mon.vale.'+t.key : `mon.${slug(pop.species)}.hunt.${s.turn}`;
+    const first = t ? 'mon.'+t.key : `mon.${slug(pop.species)}.hunt.${s.turn}`;
     if (s.entities[first]) return null;
     const size = t ? 1 : huntGroupSize(s, content, {...q,group:pop.group}, `${q.population}|${s.turn}`);
     const v = content.monsters?.variation || {};

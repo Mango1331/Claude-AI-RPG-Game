@@ -1,3 +1,5 @@
+import {visibleToPc} from '../party_line.js';
+import {visiblePatterns} from './monster_patterns.js';
 // Kampfregie (.303, Fachplan 12 of the research "Hybride Kampfarchitektur").
 //
 // The engine resolves every fight round alone (combat.js runCombat) and the stage plays it from the booked records alone.
@@ -122,6 +124,12 @@ const known = (state, id) => id !== 'pc' && (!!state?.party?.members?.[id] || (s
  * Only booked facts are read: sides, HP, defeat/escape/surrender, type, sapience, joiners, records.
  */
 export const BEATS = [
+    {id:'pattern',weight:'beat',test:({before,after,outcome,name})=>[
+        ...visiblePatterns(after).filter(p=>p.patternRef!=='rush' && !before?.encounter?.pending?.[p.actor])
+            .map(p=>({id:p.id,text:name(p.actor)+' · '+p.cue})),
+        ...(outcome?.records || []).filter(r=>r.pattern && r.branch!=='step' && visibleToPc(after,r.actor))
+            .map(r=>({id:r.pattern+'/'+r.actor,text:name(r.actor)+' · '+r.why})),
+    ]},
     {id:'rush',weight:'beat',test:({outcome,name})=>(outcome?.records || []).filter(r=>r.rush)
         .map(r=>({id:'rush:'+r.actor,text:name(r.actor)+' · '+r.why}))},
     // the fight's end: aftermath, loot, who is left, what the world does with it; his death is told in every mode

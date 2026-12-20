@@ -1,4 +1,5 @@
 import {startField, projectFieldImpact, spendField} from './v4/battlefield.js';
+import {signatureOf,announcePattern,takePattern,checkPending,patternBranch,swarmCount,rushCue} from './v4/monster_patterns.js';
 import { previewOnCopy } from './v4/commands.js';
 import { sharedFight, beginParticipation, hasPartner } from './combat_roles.js';
 import { protectionFamily, protectiveEffect, pruneProtection, reachProtection, renewProtection } from './v4/protection.js';
@@ -116,16 +117,16 @@ export function isOpponent(a, b) {
 
 export function creatureCombatant(state, id) {
     const e = state.entities[id];
-    const p = e.profile;
+    const p = e.profile, tactic=signatureOf(e);
     return {
         id, name: label(e), side: 'hostile', model: 'creature',
         fixed: {
-            ...(e.tactic==='rush' && p.type==='elite' && p.anchor==='boar' ? {tactic:'rush'} : {}),
+            ...(tactic ? {tactic} : {}),
             level: p.level, rank: p.rank, type: p.type, body_plan: p.body_plan, max_hp: p.max_hp, atk: p.atk, def: p.def,
             mdef: p.mdef, init: p.init, attack: p.attack, temperament: p.temperament,
             sapient: false, ...(p.variation ? { variation: p.variation } : {}),
         },
-        current: { hp: p.hp ?? p.max_hp, band: null, cover: 'none', effects: [], defeated: false, escaped: false, surrendered: false },
+        current: { ...(e.patternSpent ? {patternSpent:true} : {}), hp: p.hp ?? p.max_hp, band: null, cover: 'none', effects: [], defeated: false, escaped: false, surrendered: false },
     };
 }
 
@@ -886,6 +887,8 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         moved = 1;
     }
     if (!rangeReaches(actor.fixed.attack.range, b)) return { illegal: `${actor.name} cannot reach ${enc.line ? target.name : 'Alaric'} from ${band}` };
+    const swarm=actor.fixed.tactic==='swarm', count=swarm ? swarmCount(actor) : 1;
+    if (swarm && (!count || !canFight(enc,actorId,targetId))) return {illegal:'No valid swarm attack'};
     if(extra.validateOnly) return {legal:true,targets:[targetId],cost:0,band:b,moved};
     if (moved) { record.move = { bands: 1, from: band, to: b }; actor.current.band = b; actor.current.cover = 'none'; }
     record.skill_name = actor.fixed.attack.name;
@@ -893,7 +896,20 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
     // Monster A2 (.186, K7): a humanoid's melee weapon names its attack (the anchor's values); without one as before
     record.raw_text = actor.fixed.attack.weapon ? `${actor.fixed.attack.name} Raw = ATK ${actor.fixed.atk}` : `natural attack Raw = ATK ${actor.fixed.atk}`;
     const attack = { damage_type: actor.fixed.attack.damage_type };
-    record.strikes = [resolveStrike(ctx, actor, target, attack, { raw: actor.fixed.atk, ambush: !!extra.opening })];
+    if (ctx.patternPower?.actor===actorId && ctx.patternPower.pct!==100) {
+        record.raw=num(record.raw*ctx.patternPower.pct/100);
+        record.raw_text+=' × '+ctx.patternPower.pct+'% = '+record.raw;
+    }
+    // Snapshot density once per action. A sting is a native strike, with its own
+    // mitigation, variance and crit. Only the first can spend the ambush.
+    record.strikes=[];
+    for (let index=0;index<count;index++) {
+        if (index && (!alive(target) || !canFight(enc,actorId,targetId) || !alive(actor))) break;
+        const hit=resolveStrike(ctx,actor,target,attack,{raw:record.raw,ambush:!!extra.opening && index===0});
+        if (swarm) hit.index=index;
+        record.strikes.push(hit);
+    }
+    if (swarm) Object.assign(record,{pattern:'swarm',branch:'attack',why:record.strikes.length===2?'Two stings':'One sting'});
     for (const s of record.strikes) if (s.defeated) onDefeat(ctx, enc.combatants[s.target], record);
     return record;
 }
@@ -1480,8 +1496,34 @@ function npcTurn(ctx, npcId) {
     return npcAct(ctx, npcId);
 }
 
+// Establish the target from normal NPC priorities at publication. Once
+// committed, the animal cannot acquire a replacement target on this turn.
+function canCommit(ctx,id) {
+    const {enc}=ctx;
+    if (fleeing(enc,id) || enc.intents[id] && enc.intents[id]!=='attack') return false;
+    return !sharedFight(enc) || lineTarget(enc,id,{instinctive:true,reaches:t=>reachesThisTurn(ctx,id,t)})==='pc';
+}
+
+function patternTurn(ctx,id) {
+    const {enc}=ctx, plan=takePattern(enc,id);
+    if (!plan) return null;
+    const pattern=plan.patternRef;
+    const stop=(why,branch='lost')=>({round:enc.round,actor:id,kind:'hold',pattern,branch,why});
+    if (plan.closed) return stop(plan.closed);
+    const decision=npcDecide(ctx,id,'pc');
+    if (!['attack','close_and_attack'].includes(decision.kind)) return npcAct(ctx,id,decision);
+    const branch=patternBranch(plan,distance(enc,id,'pc'));
+    if (branch.kind==='miss') return stop(pattern==='sweep'?'Heavy sweep falls short':'Spring falls short','miss');
+    const actions=[{kind:'attack',target:'pc',skill:null}];
+    if (branch.steps) actions.unshift({kind:'move',dir:'closer',target:'pc'});
+    const phase=orderedPhase({...ctx,patternPower:{actor:id,pct:branch.pct}},actions,{actor:id});
+    if (phase.illegal) return stop('No clear path for the strike');
+    return {steps:phase.records.map(r=>({...r,pattern,branch:r.kind==='move'?'step':branch.kind,
+        why:pattern==='sweep'?'Heavy sweep':branch.steps?'Leaping strike':'Strike in contact'}))};
+}
+
 // Normal initiative slots only. A committed turn has exactly one target and one step.
-export const RUSH_WARNING='Head lowered · straight rush next turn. Close to jam, open the distance to evade or guard at SHORT.';
+export const RUSH_WARNING=rushCue;
 function rushTurn(ctx,id,maySignal) {
     const {enc}=ctx, me=enc.combatants[id];
     if (me.fixed.tactic!=='rush' || !ctx.c || !enc.line || me.current.rush==='spent') return null;
@@ -2123,6 +2165,11 @@ export function checkAttackEntry(ctx, act) {
 export function runCombat(ctx, pcAction) {
     const { enc } = ctx;
     const records = [];
+    const halt=()=>{
+        announcePattern(ctx,id=>canCommit(ctx,id));
+        return {enc,records,stopped:'pc_turn'};
+    };
+    if (enc.pending) checkPending(enc);
     // Patch 9B-1: every record also tells what it shows of his use of a Skill (src/skills.js noteUse; ruleset 2)
     const push = r => {
         // Fresh aggression after a settlement uses the existing neutral combatant reaction.
@@ -2131,6 +2178,7 @@ export function runCombat(ctx, pcAction) {
             if (target?.current.peace) delete target.current.peace;
         }
         enc.log.push(r);
+        if (enc.pending) checkPending(enc);
         records.push(r);
         if (!r.phase_slot) noteUse(ctx,r);
     };
@@ -2173,7 +2221,7 @@ export function runCombat(ctx, pcAction) {
                 : attackAction(ctx, t.actor, aim, sid, { opening: true, ...(!enc.line && { move: 'closer' }), autoNormalMove: true });
             if (r.illegal) r = { round: 0, actor: t.actor, kind: 'hold', why: `ambush attack impossible: ${r.illegal}` };
         }
-        r.note = ctx.content.rules.fe ? 'Opening Action (true Ambush, critical multiplier at least ×1.5)'
+        r.note = r.pattern==='swarm' ? 'Opening Action (ambush on first sting only)' : ctx.content.rules.fe ? 'Opening Action (true Ambush, critical multiplier at least ×1.5)'
             : 'Opening Action (true Ambush: every strike is a Critical Hit ×1.5)';
         enc.opening = true;
         enc.trigger_done = true;
@@ -2210,18 +2258,21 @@ export function runCombat(ctx, pcAction) {
         if (enc.spent?.[actorId] !== undefined) {
             const round = enc.spent[actorId];
             delete enc.spent[actorId];
-            if (round === enc.round) { advance(enc); continue; }
+            if (round === enc.round) {
+                if (enc.pending?.[actorId]) takePattern(enc,actorId);
+                advance(enc); continue;
+            }
         }
         startTurn(enc, actorId);
         if (actorId === 'pc') {
-            if (pcActed) return { enc, records, stopped: 'pc_turn' };
+            if (pcActed) return halt();
             // the action he declared when he opened the fight, on his own Turn: its attack, a step and a minor action with it
             // (.277: the whole phase, in its order, as he chose it)
             const t = enc.trigger;
             const act = pcAction || (t && t.actor === 'pc' && !enc.trigger_done ? (t.phase?.length ? { phase: t.phase }
                 : { kind: 'attack', skill: t.skill, target: t.target, move: t.move, move_target: t.move_target, direction:t.direction, implicitDirection:t.implicitDirection, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd, expected_band: t.expected_band, ...(t.ammo ? { ammo: t.ammo } : {}) }) : null);
             if (enc.trigger && enc.trigger.actor === 'pc') enc.trigger_done = true;
-            if (!act) return { enc, records, stopped: 'pc_turn' };
+            if (!act) return halt();
             const held=act.phase?.find(a=>a.kind==='move') || act;
             if (held.implicitDirection && !held.direction && enc.line) {
                 const way=projectedStep(enc,'pc',held.move || held.dir,null,{state:ctx.state});
@@ -2242,11 +2293,12 @@ export function runCombat(ctx, pcAction) {
             continue;
         }
         const freeResponse=pcActed || (!pcAction && !(enc.trigger?.actor==='pc' && !enc.trigger_done));
-        const r = rushTurn(ctx,actorId,freeResponse) || npcTurn(ctx, actorId);
+        const r = patternTurn(ctx,actorId) || rushTurn(ctx,actorId,freeResponse) || npcTurn(ctx, actorId);
         for (const step of r.steps || [r]) push(step);
         endTurn(enc, actorId);
         advance(enc);
     }
+    if (enc.pending && terminal(enc)) delete enc.pending;
     return { enc, records, stopped: terminal(enc) ? 'terminal' : 'pc_turn' };
 }
 

@@ -1,3 +1,4 @@
+import {visiblePatterns,swarmCue} from './v4/monster_patterns.js';
 import { visibleToPc } from './party_line.js';
 import { skillDetails } from './commands.js';
 import { skillOfferLines } from './v4/skill_growth.js';
@@ -337,13 +338,18 @@ function combatHud(state, content) {
     const range = (b) => `<span class="avereth-range avereth-range-${String(b || 'unknown').toLowerCase()}">${esc(b || '—')}</span>`;
     // .279 (K4.1, variant D): under the band to Alaric the composer names the band to the chosen target (data-line-of)
     const toTarget = (id) => (enc.line ? `<small class="avereth-line-to" data-line-of="${esc(id)}"></small>` : '');
-    const rows = foes.map((x) => `<div class="avereth-combat-row"><span class="avereth-combat-name"><button type="button" data-avereth-select-target="${esc(x.id)}">${esc(name(x.id))}</button></span><span class="avereth-combat-hp">${x.current.hp}/${x.fixed.max_hp}</span><span class="avereth-combat-range">${range(x.current.band)}${toTarget(x.id)}</span><span class="avereth-combat-cover">${esc(x.current.cover && x.current.cover !== 'none' ? x.current.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
+    const alerts=visiblePatterns(state);
+    const cue=id=>{
+        const text=alerts.find(p=>p.actor===id)?.cue || swarmCue(enc.combatants[id]);
+        return text ? '<small role="status">'+esc(text)+'</small>' : '';
+    };
+    const rows = foes.map((x) => `<div class="avereth-combat-row"><span class="avereth-combat-name"><button type="button" data-avereth-select-target="${esc(x.id)}">${esc(name(x.id))}</button>${cue(x.id)}</span><span class="avereth-combat-hp">${x.current.hp}/${x.fixed.max_hp}</span><span class="avereth-combat-range">${range(x.current.band)}${toTarget(x.id)}</span><span class="avereth-combat-cover">${esc(x.current.cover && x.current.cover !== 'none' ? x.current.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
     // Patch 10A: non-hostile combatants already in Initiative also deserve a row.
     // This is presentation-only: it never creates an ally or changes the encounter.
     const othersInFight = Object.values(enc.combatants)
         .filter((x) => x.id !== 'pc' && visibleToPc(state,x.id) && x.side !== 'hostile' && !x.current.defeated && !x.current.escaped && !x.current.surrendered)
         .sort((a, b) => bandIndex(a.current.band) - bandIndex(b.current.band) || name(a.id).localeCompare(name(b.id)));
-    const otherRows = othersInFight.map((x) => `<div class="avereth-combat-row avereth-combat-other-row"><span class="avereth-combat-name"><button type="button" data-avereth-select-target="${esc(x.id)}">${esc(name(x.id))}</button></span><span class="avereth-combat-hp">${x.current.hp}/${x.fixed.max_hp}</span><span class="avereth-combat-range">${range(x.current.band)}${toTarget(x.id)}</span><span class="avereth-combat-cover">${esc(x.current.cover && x.current.cover !== 'none' ? x.current.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
+    const otherRows = othersInFight.map((x) => `<div class="avereth-combat-row avereth-combat-other-row"><span class="avereth-combat-name"><button type="button" data-avereth-select-target="${esc(x.id)}">${esc(name(x.id))}</button>${cue(x.id)}</span><span class="avereth-combat-hp">${x.current.hp}/${x.fixed.max_hp}</span><span class="avereth-combat-range">${range(x.current.band)}${toTarget(x.id)}</span><span class="avereth-combat-cover">${esc(x.current.cover && x.current.cover !== 'none' ? x.current.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
     // Keep tactical context the player can already see even when those actors have not formally joined the encounter yet.
     // This is display-only: it never makes a bystander hostile or inserts them into Initiative.
     const visible = (state.scene?.present || []).filter((id) => id !== 'pc' && visibleToPc(state,id) && state.entities?.[id] && !enc.combatants[id] && statusOf(state, id) !== 'dead')

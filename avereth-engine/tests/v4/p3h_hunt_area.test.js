@@ -190,7 +190,7 @@ test('P3-H removed: no area delta, no PLACE ANCESTRY, no population on a creatur
     assert.ok(!content.deltaVocab.deltas.some((d) => d.type === 'area'));
     const s = structuredClone(START);
     const cat = extractorCatalog(s, content, { c: true });
-    const answer = { scene: s.scene.at, expected: {}, deltas: [{ seq: 1, type: 'creature.new', ref: 'boar', species: 'wild boar', anchor: 'boar', count: 1, present: true, band: 'MEDIUM', desc: [], population: AREA }] };
+    const answer = { scene: s.scene.at, expected: {}, deltas: [{ seq: 1, type: 'creature.new', life:'alive', ref: 'boar', species: 'wild boar', anchor: 'boar', count: 1, present: true, band: 'MEDIUM', desc: [], population: AREA }] };
     const p = parseExtraction(JSON.stringify(answer), content.deltaVocab, { places: cat.places, quests: cat.quests, objects: cat.objects }, {}, { startScene: s.scene.at, sceneRequired: false });
     const told = (p.value?.deltas || []).find((d) => d.type === 'creature.new');
     assert.ok(!told || told.population === undefined, 'the parser keeps no population of a creature');

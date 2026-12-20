@@ -423,7 +423,7 @@ function panel(){
  el('title').innerHTML=`<small>${vault?'Dungeon':esc(label(page))+status}</small><h1>${esc(head)}</h1>`
  if(!vault && tab==='places' && !selected && !query()){
    if(sub && !o.n.includes(sub))el('title').insertAdjacentHTML('beforeend','<p>'+esc(sub)+'</p>')
-   if(place && place===model.reverse.get(page))el('title').insertAdjacentHTML('beforeend',panelBook.travel(place))
+   if(!o.guide && place && place===model.reverse.get(page))el('title').insertAdjacentHTML('beforeend',panelBook.travel(place))
  }
  if(!vault && near.length)el('title').insertAdjacentHTML('beforeend',`<details id="nearby"><summary>Nearby · ${near.length}</summary>${near.map(k=>button(k,db[k].n)).join('')}</details>`)
  let q=flags.goals&&tracking&&jobs[tracking]
@@ -451,7 +451,7 @@ function contents(){
  else list()
  if(selected&&place&&model.links.get(place)===selected&&model.entries.has(place)&&!vault)
     street=showStreet(read.querySelector('.detail'),db[selected],api)
- const sending=root.querySelector('button[data-travel]')
+ const sending=root.querySelector('button[data-travel],button[data-terrain]')
  el('confirm').hidden=!sending
  if(tab==='history')el('caption').textContent='Recent stops · dots connect consecutive visits.'
 }
@@ -475,6 +475,7 @@ function list(){
  else if(p){
    const star=marks.marked(p)
    text+=`<button id="star" aria-pressed="${star}">${star?'★':'☆'} Favorite</button>`
+   if(o.guide)text+=`<p class="note">${esc(o.guide)}</p>`+panelBook.travel(place)
    text+=panelBook.info(p)
  } else if(selected && db[selected]) {
     const a=db[selected]
@@ -482,6 +483,7 @@ function list(){
  }
  const terrain=db[selected || page]
  if(!p && !vault && ['scene','wild'].includes(terrain?.t)){
+    if(terrain.guide)text+=`<p class="note">${esc(terrain.guide)}</p>`
     const trip=chartedTrip(api.state,api.content,terrain.n)
     if(trip)text+=`<div class="trip"><button data-terrain="${esc(terrain.id)}" ${model.blocked||api.blocked?'disabled':''}>Plan journey · ${esc(terrain.n)} · ${trip.option.minutes} min</button></div>`
  }
@@ -509,6 +511,7 @@ function list(){
    if(a.art==='Seat of power')sub='Seat of power'
    if(['D','R','H','F'].includes(a.t))sub=label(id)
    if(mode==='pol'&&a.rule)sub=a.rule
+   if(a.guide)sub=a.guide+(status?.visited && !me?' · Visited':'')
    if(a.t==='realm'&&!visited.has(id))sub='Visit to unlock map'
    return `<button class="row ${selected===id?'chosen':''}" data-id="${id}"><span class="badge ${me?'here':''}" style="${a.color?'color:#fff2c4;background:'+a.color:''}">${icon(emblem(a))}</span><span class="name">${esc(a.role==='market'?a.n:a.title||a.n)}${sub?'<em>'+esc(sub)+'</em>':''}</span>${me?'<span class="here" title="My location">'+icon('here')+'</span>':''}${qs?'<span class="hot" title="Quests">'+icon('quest')+'</span>':''}${isMap(id)?icon('next'):''}</button>`
  }

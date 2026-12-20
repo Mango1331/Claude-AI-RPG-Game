@@ -114,7 +114,7 @@ export function toJsonLines(old) {
                 out.push({ type: 'gone', who: d.who });
                 break;
             case 'creature.new': {
-                out.push(drop({ type: 'creature', ref: d.ref, species: d.species, count: d.count ?? undefined, desc: d.desc ?? undefined,
+                out.push(drop({ type: 'creature', life:d.life ?? 'alive', ref: d.ref, species: d.species, count: d.count ?? undefined, desc: d.desc ?? undefined,
                     young: d.life_stage === 'young' ? true : undefined, here: d.present !== false, anchor: d.anchor ?? undefined, threat: d.threat ?? undefined,
                     armed: d.armed ?? undefined, stronger: d.stronger ?? undefined, individual_rank: d.individual_rank ?? undefined, unseen: d.unseen ?? undefined,
                     more: d.more ?? undefined, across: d.across ?? undefined }, []));

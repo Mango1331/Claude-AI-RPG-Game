@@ -192,7 +192,7 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
         const there = s.places[at].name;
         await act(g, `I walk out to ${there}.`, GO(at, `I walk out to ${there}`));
         await answer(g, `Alaric reaches ${there}; two ${pop.species}s bare their teeth.`, { expected: { 1: { arrived: true, at, with: null } },
-            deltas: [{ seq: 2, type: 'creature.new', scene: at, ref: pop.species, species: pop.species, anchor: pop.anchor, desc: [`a ${pop.species}`], count: 2, present: true, band: 'SHORT', threat: true }] });
+            deltas: [{ seq: 2, type: 'creature.new', life:'alive', scene: at, ref: pop.species, species: pop.species, anchor: pop.anchor, desc: [`a ${pop.species}`], count: 2, present: true, band: 'SHORT', threat: true }] });
         const [w1, w2] = g.state().scene.present.filter((id) => g.state().entities[id]?.kind === 'creature');
         assert.ok(w1 && w2);
         // ADAPTED (Questarchitektur, research 09): the start fight's animal is the world's weakest of the window (a river

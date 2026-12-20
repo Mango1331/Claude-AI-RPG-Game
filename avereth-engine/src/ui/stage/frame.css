@@ -369,3 +369,14 @@ body.avs-active #avs-stage .avs-sheet:is([data-book=character],[data-book=growth
 .avs-doors button[data-route] {min-height:36px;font-size:14px}
 .avs-doors button[data-route] small {font-size:13px}
 .avs-doors button[data-route]:focus-visible {outline:2px solid #ffdf9a;outline-offset:2px}
+
+.avs-context [data-avs-gather]{border-color:#e7c37a;color:#ffe4a6;background:#35291d}
+.avs-capture{position:absolute;top:10%;left:50%;transform:translateX(-50%);width:min(310px,90%);display:grid;
+  justify-items:center;padding:10px 12px 14px;background:#142126f5;border:1px solid #c8a86f;border-radius:16px;
+  color:#ffe7b0;box-shadow:0 6px 26px #0007;text-align:center;overflow:hidden}
+.avs-capture>div,.avs-capture>span{grid-area:1/1;width:112px;height:110px}
+.avs-capture svg{width:100%;height:100%}
+.avs-capture>span{z-index:1;border:2px solid #dbbb80;border-radius:55% 55% 36% 36%;
+  background:repeating-linear-gradient(45deg,#eacb8d99 0 1px,transparent 1px 11px),
+             repeating-linear-gradient(-45deg,#eacb8d99 0 1px,transparent 1px 11px)}
+.avs-capture strong{margin-top:9px}

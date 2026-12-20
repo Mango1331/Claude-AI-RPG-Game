@@ -97,7 +97,7 @@ function answer(s,lines,prose) {
 }
 function rush(s,species,anchor,count) {
     return answer(s,[
-        {type:'creature',ref:'intruders',species,anchor,desc:[species],count,here:true,threat:true},
+        {type:'creature',life:'alive',ref:'intruders',species,anchor,desc:[species],count,here:true,threat:true},
         {type:'position',who:'intruders',band:'SHORT'},
         {type:'hostile',by:['intruders']},
     ],'The intruders rush the camp.');
@@ -296,7 +296,7 @@ test('PULSE II · a road attacker must match the predicted body plan even with n
         }
         const {record}=await g.reply('The attackers rush at you from a few strides away.',{
             expected:{1:{arrived:false,at:null,with:null}},deltas:[
-                {seq:1,type:'creature.new',ref:'attackers',species,anchor,desc:[species],count,present:true,band:'SHORT',threat:true},
+                {seq:1,type:'creature.new',life:'alive',ref:'attackers',species,anchor,desc:[species],count,present:true,band:'SHORT',threat:true},
                 {seq:2,type:'hostile',by:['attackers']}]});
         const s=g.state();
         assert.equal(s.scene.passage.paid,seed===23?140:75);

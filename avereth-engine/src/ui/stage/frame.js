@@ -380,7 +380,10 @@ export function installStage({context,composer,enabled,projection,content,record
                 if(receipt.step) {
                     if(!receipt.quiet)clearFx=playStep(scene,view);
                 } else if(receipt.combat)clearFx=modules.combat.playResult(by('avs-motion'),{...view,onBattleEnd});
-                else if(receipt.counter){
+                else if(receipt.capture){
+                    if(!receipt.quiet)clearFx=playCapture(by('avs-motion'),view);
+                    onBattleEnd();
+                } else if(receipt.counter){
                     const delta=receipt.events.filter(e=>e.t==='coin.changed' && e.d.id==='pc').reduce((n,e)=>n+e.d.delta,0);
                     notify((delta>0?'Sold · +':'Purchased · ')+delta+' Gold · '+state.entities.pc.sheet.gold+' left');
                 } else onBattleEnd();
@@ -563,7 +566,8 @@ export function installStage({context,composer,enabled,projection,content,record
             const step=!combat && chat[index].is_user && events.some(e=>e.t==='scene.position') &&
                 events.some(e=>e.t==='cmd.interpreted' && e.d.commands?.some(c=>c.type==='move'));
             const localWalk=!narrated && !!r?.travel_local && events.some(e=>e.t==='scene.moved' && e.d.at===r.travel_local.to);
-            const display=step || combat || events.some(e=>['xp.changed','level.up','dungeon.cleared','quest.status','coin.changed',
+            const capture=events.find(e=>e.t==='check.recorded' && e.d.aim==='catch' && e.d.by==='engine')?.d;
+            const display=step || combat || capture || events.some(e=>['xp.changed','level.up','dungeon.cleared','quest.status','coin.changed',
                 'guild.registered','guild.promoted','encounter.ended','skill.learned','skill.evolved','class.evolved','passive.gained','object.moved',
                 'object.created','decision.opened'].includes(e.t));
             // U38-06 (.321): an ordinary walk away (no result to play) still says, once, that his arrows stay behind
@@ -574,7 +578,7 @@ export function installStage({context,composer,enabled,projection,content,record
             const left=leaving && !document.hidden && modules.rewards?.arrowsLeft?.(before.state,after.state,events) || null;
             if(left && !display)notify(left);
             if(!display && !narrated && !localWalk && !events.some(e=>['transaction.completed','service.granted','board.shown'].includes(e.t))){waits.cancel();return;}
-            const receipt={chat,index,message:chat[index],events,opened,combat,step,localWalk,previousRevision:rev,
+            const receipt={chat,index,message:chat[index],events,opened,combat,step,capture,localWalk,previousRevision:rev,
                 selection:r?.action_input?.selection,narrated,before:before.state,after:after.state};
             if(chat[index].is_user){
                 waits.commit(receipt);
@@ -620,4 +624,28 @@ export function playStep(scene,{receipt,before,motion,pace}) {
     }
     const timer=setTimeout(()=>cue.remove(),1050/Math.sqrt(pace));
     return ()=>{clearTimeout(timer);cue.remove();for(const a of actors)a.cancel();};
+}
+
+function playCapture(host,{receipt,before,chat,content,motion,pace}) {
+    const {success,target}=receipt.capture;
+    const animal=before.entities[target];
+    const cue=document.createElement('div');
+    cue.className='avs-capture';
+    const label=document.createElement('strong');
+    label.textContent=(success?'Caught alive':'Capture failed')+(animal?.species?' · '+animal.species:'');
+    const art=document.createElement('div'),net=document.createElement('span');
+    if(animal)art.innerHTML=residentArt(before,chat,{id:target,kind:'creature',label:animal.species},content);
+    cue.append(art,net,label);
+    host.append(cue);
+    const speed=Math.sqrt(pace);
+    const end=success?'translate(0,0) scale(1)':'translate(-55%,18%) scale(.66,.38)';
+    net.style.transform=end;
+    if(motion==='full' && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const timing={duration:780/speed,easing:'ease-out'};
+        net.animate([{transform:'translate(-90%,-32%) scale(.2)'},{transform:'translate(-16%,-28%) scale(1.12)'},{transform:end}],timing);
+        art.animate([{transform:'none'},{transform:'translateY(-8%)'},
+            {transform:success?'scale(.93)':'translate(42%,-14%)'},{transform:'none'}],timing);
+    }
+    const timer=setTimeout(()=>cue.remove(),Math.max(1450,2050/speed));
+    return ()=>{clearTimeout(timer);cue.remove();};
 }

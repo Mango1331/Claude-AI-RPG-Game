@@ -18,7 +18,7 @@ await fightAll(g);
 const x0 = g.state().dungeons[CATA];
 const gallery = x0.run.floors[1].slots.find((sl) => sl.id === 'gallery');
 const PREFIX = g.chat.map((m) => ({ name: m.is_user ? 'Alaric' : 'Avereth', ...structuredClone(m) }));
-const slotDelta = (seq) => ({ seq, type: 'creature.new', ref: gallery.ref, species: gallery.species, anchor: gallery.anchor, desc: [gallery.species], count: gallery.count, present: true, band: 'MEDIUM', cluster: null, stronger: null, threat: true, more: null });
+const slotDelta = (seq) => ({ seq, type: 'creature.new', life:'alive', ref: gallery.ref, species: gallery.species, anchor: gallery.anchor, desc: [gallery.species], count: gallery.count, present: true, band: 'MEDIUM', cluster: null, stronger: null, threat: true, more: null });
 const WANDER = 'I look around the burial gallery for a while.';
 const DEEPER = 'I go on deeper into the catacombs.';
 const REST = 'I rest against the gallery wall, then go on deeper.';

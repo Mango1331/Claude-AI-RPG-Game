@@ -11,7 +11,8 @@ import {localPops} from '../../src/v4/local_context.js';
 import {populationsOf,populationsAround} from '../../src/v4/population.js';
 import {kindOf} from '../../src/v4/pulse.js';
 import {huntGroupSize} from '../../src/v4/quarry.js';
-import {indexSheets,projectAtlas} from '../../src/ui/stage/world/projection.js';
+import {attackTargetHere} from '../../src/v4/scene_handles.js';
+import {indexSheets,projectAtlas,terrainGuide} from '../../src/ui/stage/world/projection.js';
 import {turnContext} from '../../src/engine.js';
 import {applyEvent} from '../../src/state.js';
 import {visitEvents} from '../../src/v4/known.js';
@@ -84,8 +85,8 @@ test('World | the district and its eponymous landmark have distinct identities',
     assert.equal(again.id,site.id);
     assert.deepEqual([z.places[ward.id].parent,again.parent],[town.id,town.id]);
 });
-test('World | terrain is public, risk is not. Projecting another revision never pollutes the shared plates',()=>{
-    const draw=s=>projectAtlas(s,c,stock).db['dusk-02d']?.sub;
+test('World | public estimates and confirmed reports stay distinct. Projecting another revision never pollutes the shared plates',()=>{
+    const draw=s=>projectAtlas(s,c,stock).db['dusk-02d']?.guide;
     const [s,p]=report(base,'Wolf Steam','wilderness');
     assert.equal(p.atlas,'dusk-02d');
     assert.deepEqual(populationsAround(s,p.id),[]);
@@ -94,7 +95,8 @@ test('World | terrain is public, risk is not. Projecting another revision never 
     assert.ok(before);
     for(const [how,danger,known] of [['map','severe',true],['written','severe',true],['rumor','severe',false],['map','low',false],['told','severe',false]]) {
         const [seen]=report(base,'Wolf Steam','wilderness',{how,danger});
-        assert.equal(draw(seen).includes('Danger very high'),known);
+        assert.match(draw(seen),/Danger very high · Recommended Lv/);
+        assert.equal(!!knownRisk(seen.places[p.id]),known);
         assert.equal(draw(s),before);
     }
     for (const e of visitEvents(s,p.id)) applyEvent(s,e);
@@ -247,3 +249,32 @@ function reportColdTable(s,parent,kind,atlas) {
     assert.equal(place.kind,kind);
     return [state,place];
 }
+
+test('U40 | only living sightings produce actors, independent of names, hostility and language',()=>{
+    const line={type:'creature',ref:'sighting',species:'red deer',anchor:'deer',threat:false,here:true};
+    const actors=s=>Object.keys(s.entities).filter(id=>!base.entities[id] && s.entities[id].kind==='creature');
+    for(const life of ['remains','unknown']){
+        const {state,events}=apply(base,{...line,life,count:3});
+        assert.deepEqual(actors(state),[]);
+        assert.ok(!events.some(e=>['xp.changed','item.changed','quest.status','encounter.started'].includes(e.t)));
+    }
+    for(const life of [undefined,null,'maybe']){
+        const response=parseExtraction(JSON.stringify({...line,life}),c.deltaVocab);
+        assert.equal(response.value?.deltas?.length||0,0);
+    }
+    const living=apply(base,{...line,life:'alive'}).state;
+    const [id]=actors(living);
+    assert.equal(living.entities[id].threat,false);
+    assert.ok(attackTargetHere(living,id));
+    const far=apply(base,{...line,life:'alive',here:false}).state;
+    assert.ok(!actors(far).some(id=>attackTargetHere(far,id)));
+});
+
+test('U40 | every public terrain guide is only a risk and normal level bands',()=>{
+    for(const row of atlasPlaces.values()){
+        const hint=terrainGuide(row.id);
+        if(['scene','wild'].includes(row.type))
+            assert.match(hint,/^Danger (low|elevated|high|very high) · Recommended Lv [0-9– /]+ \(estimate\)$/,row.id);
+        else assert.equal(hint,'');
+    }
+});

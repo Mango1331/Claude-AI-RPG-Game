@@ -63,7 +63,7 @@ export function fieldEvents(s, content, dice, emit, action) {
         text += s.scene.present.some(x => !was.has(x)) ? ` · Alarm! ${o.animal.species}` : ' · relief arrived';
     } else {
         const capture = act === 'catch';
-        const roll = check(s, content, dice, emit, { seq: 1, label, stat: capture ? 'AGI' : 'WIL', difficulty: 'easy', feature: null, aim: act });
+        const roll = check(s, content, dice, emit, { seq: 1, label, stat: capture ? 'AGI' : 'WIL', difficulty: 'easy', feature: null, aim: act, target: capture ? id : null });
         text += ' · ' + roll.text;
         advance(minutes);
         success = !!roll.success;

@@ -6,6 +6,7 @@ import { recordWork, vestQuest, custodyPickups } from '../party_rewards.js';
 import { following, partyDecision, bindPartyEquipment } from '../party.js';
 import { campInspection, campObjects, vacantSite, atObserver, visibleSupply, uncoveredSupply } from './camp.js';
 import { encounterHumanLevel, roadHumanWindow } from '../npcgen.js';
+import { exposedSlotFoe } from './group_combat.js';
 import { floorRefusal } from './dungeon.js';
 import { placeParent, placeIdentity, placeKey, localKind, holderOf as placeHolder, narratedInside, placeBoundHome } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
@@ -2279,6 +2280,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 break;
             }
             case 'creature.new': {
+                // A body or a sign is scenery. Never bind its ref, wake a known actor or reserve a kill.
+                if (d.life !== 'alive') {
+                    if (!['remains', 'unknown'].includes(d.life)) reject(d, 'life', 'No confirmed living creature.');
+                    break;
+                }
                 const tracking = outcome.search_checks?.find(x=>x.quarry?.special && x.at===s.scene.at);
                 if (tracking && (!tracking.result?.ids?.length || d.more || d.count > 1)) {
                     reject(d,'quarry','Follow the engine trail and contact. No extra animal.');
@@ -3230,7 +3236,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (sl && !slotMet(sl) && !resolved(s, sl) && !sl.entities.some(id => namedHere.has(id))) {
             step = { kind: 'engine' };
             const reserved = !!sl.entities.length;
-            const ids = newEntity({ seq: 0, type: 'creature.new', ref: sl.ref, species: sl.species, anchor: sl.anchor, desc: [], count: sl.count, present: true, band: 'MEDIUM', more: true }, 'creature', { slot: { root: x.id, floor: a.floor, slot: sl, existing: reserved } });
+            const ids = newEntity({ seq: 0, type: 'creature.new', life: 'alive', ref: sl.ref, species: sl.species, anchor: sl.anchor, desc: [], count: sl.count, present: true, band: 'MEDIUM', more: true }, 'creature', { slot: { root: x.id, floor: a.floor, slot: sl, existing: reserved } });
             if (ids.length && reserved) corrections.push('ENGINE ENCOUNTER — here: '+ids.map(id=>s.entities[id].name).join(', '));
             else if (ids.length) corrections.push(`ENGINE ENCOUNTER — ${sl.roster ? slotSay(sl) : sl.name ? sl.name : `${sl.count} ${sl.species}${sl.count > 1 ? 's' : ''}`} ${sl.count > 1 ? 'are' : 'is'} here in ${placeName(s, freshPart)} (the engine placed ${sl.count > 1 ? 'them' : 'it'} for this part of level ${a.floor}): the next reply shows ${sl.count > 1 ? 'them' : 'it'} at once.`);
         }
@@ -3409,6 +3415,22 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // as the local stealth of his local step was until Arch-Paket 3 – when no sneaking way of his arrived this turn
     const localStealth = !arrivedStealth && !!auth.sneak && auth.sneak.at === s.scene.at
         && s.scene.present.some((id) => id !== 'pc' && statusOf(s, id) !== 'dead');
+    if (cPath && !arrivedStealth && !localStealth && !s.encounter && s.scene.at !== startAt &&
+        s.scene.at !== transit && !s.scene.passage && !s.scene.concealed?.includes('pc')) {
+        const root = trueDungeonOf(s, s.scene.at);
+        let corrected = false;
+        for (const id of s.scene.present) {
+            const e = s.entities[id];
+            if (!root || !exposedSlotFoe(s, id) || e.slot.dungeon !== root ||
+                e.slot.floor !== floorAt(s, s.scene.at) || !s.scene.positions?.[id]) continue;
+            if (e.threat === false) emit({ t: 'entity.updated', d: { id, set: { threat: true } } });
+            if (s.scene.awareness[id] !== 'aware') {
+                emit({ t: 'scene.awareness', d: { id, level: 'aware' } });
+                corrected = true;
+            }
+        }
+        if (corrected) corrections.push('Ordinary arrival in sight of dungeon foes. Use engine awareness. Detection alone is not an attack.');
+    }
     if (arrivedStealth || localStealth) {
         const r = bookStealth(s, content, dice, emit, { what: localStealth ? 'local stealth' : 'arrival stealth', at: s.scene.at, turn: s.turn, seq: localStealth ? auth.sneak.seq : stealthGo.seq });
         if (r.check.success) {

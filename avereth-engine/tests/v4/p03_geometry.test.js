@@ -541,7 +541,10 @@ test('Visible pack intercepts one open approach in initiative. Wait yields the t
     s.entities[A].threat=s.entities[B].threat=false;
     assert.deepEqual(interceptors(s,{...sel,kind:'sprint'}),[]);
     const join=()=>groupJoiners(s,content,[A],{c:true,pcAttacks:true}).now;
-    assert.deepEqual(join(),[]);
+    assert.deepEqual(join(),[B]); // U40: the fixture is a hostile Living Dungeon slot, even before detection
+    delete s.entities[A].slot;
+    delete s.entities[B].slot;
+    assert.deepEqual(join(),[]); // neutral pack
     s.entities[A].anchor=s.entities[B].anchor='slime';
     assert.deepEqual(join(),[B]);
     s.pending_intents[B]='flee';

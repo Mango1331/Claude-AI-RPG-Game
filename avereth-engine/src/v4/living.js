@@ -1353,6 +1353,7 @@ export function contextLines(s, content = null) {
     if (!x) return [];
     const mine = floorAt(s, s.scene.at);
     const L = [];
+    if (mine > 0) L.push('Ordinary entry is visible to exposed dungeon foes. Only a chosen, successful Stealth action conceals him. Detection alone is not an attack.');
     if (mine === 0) {
         const g = gateState(s, content, root, { group: entryGroup(s) });
         // Patch 8.1: the fee is the gate's own, fixed by the engine (one offer); nobody asks another or a second time
@@ -1413,7 +1414,7 @@ export function catalogLines(s, { extractor = false } = {}) {
         const slot = thresholdSlot(s);
         if (!slot) return [];
         if (slot.entities.length) return ['Previously seen across this threshold: '+encounterRoster(s,slot)+'. Reuse these identities.'];
-        return [(slot.roster ? slotSay(slot)+'. One line for the entire formation. ' : '')+'If individually visible across the threshold: {"type":"creature","ref":"'+slot.ref+'","anchor":"'+slot.anchor+'","count":'+slot.count+',"here":true,"across":"<what shows them>","desc":[one short description per individual]}, then a position line for their distance. This reserved ref is never an independent remote group. Sounds alone are clues.'];
+        return [(slot.roster ? slotSay(slot)+'. One line for the entire formation. ' : '')+'If individually visible across the threshold: {"type":"creature","life":"alive","ref":"'+slot.ref+'","anchor":"'+slot.anchor+'","count":'+slot.count+',"here":true,"across":"<what shows them>","desc":[one short description per individual]}, then a position line for their distance. This reserved ref is never an independent remote group. Sounds alone are clues.'];
     }
     const mine = Math.max(1, floorAt(s, s.scene.at));
     const L = [floorText(s, x, mine)];
@@ -1428,7 +1429,7 @@ export function catalogLines(s, { extractor = false } = {}) {
             const sl = x.run.floors[a.floor]?.slots.find((y) => y.id === a.slot);
             // PULSE package B: a wandering minion comes to him where he is, it is not met where he arrives
             if (sl?.entities.length && encounterRoster(s, sl)) { listed.add(sl.ref); L.push('ENGINE ENCOUNTER '+sl.ref+': '+encounterRoster(s,sl)+'. Use existing IDs; no new group.'); }
-            else if (sl && !slotMet(sl) && !resolved(s, sl)) L.push(`ENGINE ENCOUNTER (level ${a.floor}): when the reply shows ${sl.roster ? slotSay(sl)+' (one line for the whole formation)' : sl.name ? titled(sl.name) : `the ${sl.species}${sl.count > 1 ? 's' : ''}`} ${a.wander ? 'coming to him here' : 'where he arrives'}, report {"type":"creature","ref":"${sl.ref}","species":"${sl.species}","anchor":"${sl.anchor}","count":${sl.count}}`);
+            else if (sl && !slotMet(sl) && !resolved(s, sl)) L.push(`ENGINE ENCOUNTER (level ${a.floor}): when the reply shows ${sl.roster ? slotSay(sl)+' (one line for the whole formation)' : sl.name ? titled(sl.name) : `the ${sl.species}${sl.count > 1 ? 's' : ''}`} ${a.wander ? 'coming to him here' : 'where he arrives'}, report {"type":"creature","life":"alive","ref":"${sl.ref}","species":"${sl.species}","anchor":"${sl.anchor}","count":${sl.count}}`);
         }
     }
     // .281 (ENT-346, DQ-B1/V5): a met encounter that is not resolved, whose individuals stand here (apart from him: where

@@ -276,7 +276,7 @@ export function quiverView(s, content) {
         const i = sortInfo(content, key, q.sorts.get(key)?.profile);
         return { key, name: i.name, text: sortText(i), load: q.load[key] || 0, reserve: q.reserve[key] || 0, active: key === q.active, special: i.special };
     }).sort((a, b) => b.load - a.load || (a.name < b.name ? -1 : 1));
-    const lying = s.arrows_lying?.at === s.scene?.at ? s.arrows_lying.arrows : [];
+    const lying = arrowsHere(s);
     return { name: q.profile ? q.piece?.name || q.profile.title : null, line: q.profile ? quiverText(content, q.profile) : `No quiver: ${q.capacity} arrows loose at hand`,
         capacity: q.capacity, total: q.total, free: q.free, rows, fill: fillPlan(content, q).moved.length > 0,
         lying: lying.map((a) => ({ name: a.name, qty: a.qty })), gather: lying.reduce((n, a) => n + (a.qty || 0), 0) };
@@ -437,10 +437,14 @@ export function recoverable(s, content, enc) {
     return [...out.values()].sort((a, b) => (a.key < b.key ? -1 : 1));
 }
 
+export function arrowsHere(s) {
+    return s.arrows_lying?.at === s.scene?.at ? s.arrows_lying?.arrows || [] : [];
+}
+
 /** The events of gathering them all: into his quiver as far as it holds them, the rest into his pouch; once. */
 export function recoverEvents(s, content, holder = 'pc') {
     const lying = s.arrows_lying;
-    if (!lying || lying.at !== s.scene.at || !lying.arrows?.length) return null;
+    if (!arrowsHere(s).length) return null;
     const events = [];
     for (const a of lying.arrows) events.push(...gainEvents(s, content, holder, a.key, a.profile, a.qty, { how: 'recovered', encounter: lying.encounter }));
     const q = quiverOf(s, content, holder);

@@ -93,7 +93,7 @@ test('Pale Wicks → retreat → camp → reunion → tusk → smith → hunt wi
     go(trip.id);
     const search='I hunt for a solitary adult peat boar.';
     let r=take(playerTurnV4(s,c,search,{c:true,msg:20+s.turn,commands:[{seq:1,type:'activity',kind:'search',what:'adult peat boar',quote:search}]}));
-    take(replyTurnV4(s,c,{expected:{},deltas:[{seq:1,type:'creature.new',ref:'mon.boar',species:'peat boar',anchor:'boar',desc:['dark bristles'],count:1,present:true,band:'SHORT',life_stage:'adult',scene:s.scene.at}]},{prose:'A boar.'}));
+    take(replyTurnV4(s,c,{expected:{},deltas:[{seq:1,type:'creature.new',life:'alive',ref:'mon.boar',species:'peat boar',anchor:'boar',desc:['dark bristles'],count:1,present:true,band:'SHORT',life_stage:'adult',scene:s.scene.at}]},{prose:'A boar.'}));
     const other=s.scene.present.find(x=>s.entities[x].kind==='creature');
     for(let i=0;i<8 && s.entities[other]?.status==='alive';i++) fight('attack',other,'warrior.heavy_slash');
     assert.notEqual(other,id);

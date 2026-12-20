@@ -34,7 +34,8 @@ export function sidePanel(api,model,marks,waylist) {
     };
     function trip(o,compact=false) {
         const lock=blocked||o.disabled;
-        const label=compact && o.kind==='go' && !o.enter && !o.gate && !o.more && !['out','underway','exits'].includes(o.group) ? 'Plan journey' : o.label;
+        const label=compact && o.minutes!=null && mapped(o.to)?.guide ? 'Plan journey' :
+            compact && o.kind==='go' && !o.enter && !o.gate && !o.more && !['out','underway','exits'].includes(o.group) ? 'Plan journey' : o.label;
         const info=[o.sub,...o.tags||[]].filter(Boolean).join(' · ');
         // MV-04: giving up a goal ends the goal only (#goal drop); the way already walked stays where it is
         const drop=o.intent?`<button data-drop-goal="${esc(o.intent)}" ${blocked?'disabled':''} title="Give up this goal. Nothing else changes.">Give up goal</button>`:'';
@@ -70,6 +71,7 @@ export function sidePanel(api,model,marks,waylist) {
         const row=mapped(id),star=marks.marked(p);
         let text=`<div class="detail"><button id="star" title="Favorite" aria-pressed="${star}">${star?'★':'☆'}</button>`;
         text+=small(kind(p)+' · '+status(p))+'<h3>'+esc(p.name)+'</h3>';
+        if(row?.guide)text+=note(row.guide);
         if(row?.t==='service' && row.sub)text+=note(row.sub);
         if(shopJobs(row?.role))
             text+=note((row.role==='game'?'Bows and trophies · ':'')+(tradeOpenNow(api.state)?'Open':'Closed')+' · 06:00–19:00');

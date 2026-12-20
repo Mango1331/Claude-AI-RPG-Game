@@ -63,7 +63,25 @@ function escort(where, origin, resolve, index, seen) {
         text:index.db[start].n + ' → ' + index.db[end].n + ' · ' + mapLabel(road.name)};
 }
 
-import {knownRisk,navigationAddress} from '../../../v4/geography.js';
+import {atlasChildren,atlasPlaces,riskLabels,navigationAddress} from '../../../v4/geography.js';
+import {regionalProfiles} from '../../../v4/habitats.js';
+
+// U40: public planning guidance only. Never project creatures, rare profiles or discovery state.
+// Regions have no individual risk rating. Use the upper median of their public districts.
+export function terrainGuide(id) {
+    const row=atlasPlaces.get(id);
+    if(!['scene','wild'].includes(row?.type))return '';
+    const ratings=(atlasChildren.get(id)||[]).filter(r=>r.type==='wild' && r.risk).map(r=>r.risk).sort((a,b)=>a-b);
+    const danger=riskLabels[row.risk || ratings[Math.floor(ratings.length/2)]];
+    const bands=[];
+    for(const [lo,hi] of regionalProfiles(id).map(p=>p.levels).sort(([a],[b])=>a-b)){
+        const prior=bands.at(-1);
+        if(prior && lo<=prior[1]+1)prior[1]=Math.max(prior[1],hi);
+        else bands.push([lo,hi]);
+    }
+    const levels=bands.map(([a,b])=>a===b?a:a+'–'+b).join(' / ');
+    return danger && levels ? `Danger ${danger} · Recommended Lv ${levels} (estimate)` : '';
+}
 
 export function projectAtlas(state, content, index) {
     const active = activeAtlasQuests(state, content);
@@ -151,10 +169,10 @@ export function projectAtlas(state, content, index) {
         // Individually named addresses and discoveries require actual knowledge.
         if (seen.has(o.id) || areas.includes(o.t) || (o.t === 'ward' && entered.has(o.up))) attach(o);
     }
-    for (const [id,address] of links) {
-        if (db[address]?.t !== 'wild') continue;
-        const risk=knownRisk(state.places[id],here===id);
-        if (risk) db[address]={...index.db[address],sub:`Danger ${risk} · ${index.db[address].sub}`};
+    for (const o of Object.values(db)) {
+        if (!['scene','wild'].includes(o.t) || !visited.has(fixed(o.id)[1])) continue;
+        const guide=terrainGuide(o.id);
+        if (guide) db[o.id]={...o,guide};
     }
     let serial = 0;
     const loose = new Set();

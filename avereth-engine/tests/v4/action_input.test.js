@@ -15,7 +15,7 @@ async function fixture(){
  const g=new Chat4(content);await g.player('Mage');await g.player('Flame Lance and Arcane Wave');
  await g.player('I climb down into the old burrow.',[{seq:1,type:'go',to:{new:'the old burrow'},quote:'I climb down into the old burrow'}]);
  await g.reply('Three barkscorpions skitter out of the dark and rush at Alaric.',{expected:{},deltas:[
-  {seq:1,type:'creature.new',ref:'barkscorpion',species:'barkscorpion',anchor:'arthropod',desc:['bark-plated'],count:3,present:true,band:'SHORT',stronger:null},
+  {seq:1,type:'creature.new',life:'alive',ref:'barkscorpion',species:'barkscorpion',anchor:'arthropod',desc:['bark-plated'],count:3,present:true,band:'SHORT',stronger:null},
  ]});
  // .305: Ruleset 2 opens a fight by an authorized attacker (PULSE) or by his own attack, never by the story's word alone
  await g.player('*I strike at the nearest barkscorpion*',[{seq:1,type:'use_skill',skill:content.classes.get('mage').basic_attack,target:'mon.barkscorpion_3',quote:'I strike at the nearest barkscorpion'}]);

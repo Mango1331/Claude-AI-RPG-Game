@@ -89,7 +89,7 @@ test('Arch-P4 lines: a line naming a broken person line snaps onto a nameless pe
 test('Arch-P4 lines: the mapping onto the world handlers (one reader): gone, creature, dead, object_moved, place with function', () => {
     const r = read([
         '{"type":"gone","who":"npc.tam","where":"the mill"}',
-        '{"type":"creature","ref":"pups","species":"wolf","count":3,"young":true}',
+        '{"type":"creature","life":"alive","ref":"pups","species":"wolf","count":3,"young":true}',
         '{"type":"dead","who":"npc.ossler","how":"found in the ditch"}',
         '{"type":"place","name":"Guild Hall of Fenmere","kind":"site","known":"told","function":"guild_hall"}',
         '{"type":"object","name":"brass key","holder":"npc.tam"}',

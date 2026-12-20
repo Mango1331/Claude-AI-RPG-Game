@@ -68,7 +68,7 @@ test('N10-01 an ordinary hunt search rolls nothing, even where every check would
 });
 
 test('N10-01 the encounter the narrator establishes for the hunt is taken over: the serpent is present and targetable, no fight starts by itself, and nothing is counted before a kill', async () => {
-    const animal = { seq: 2, type: 'creature.new', ref: 'mon.ditch_serpent_new', species: 'ditch serpent', across: 'a mud-brown serpent coiled on the bank', anchor: 'serpent', desc: ['mud-brown, coiled on the bank'], count: 1, present: true, band: 'MEDIUM', stronger: false, threat: null, life_stage: 'adult', scene: VERGE };
+    const animal = { seq: 2, type: 'creature.new', life:'alive', ref: 'mon.ditch_serpent_new', species: 'ditch serpent', across: 'a mud-brown serpent coiled on the bank', anchor: 'serpent', desc: ['mud-brown, coiled on the bank'], count: 1, present: true, band: 'MEDIUM', stronger: false, threat: null, life_stage: 'adult', scene: VERGE };
     const t = await scores(NEVER, () => playTurn(COLD, '*i search the verge for ditch serpents*', 'He searches the bank. A mud-brown serpent lies coiled on the bank ahead.',
         { plan: [{ purpose: 'plan', content: plan(search('ditch serpents', 'i search the verge for ditch serpents')) }], extract: [EXTRACT(report(10, [animal]))] }));
     const s = state(t.chat);
@@ -89,7 +89,7 @@ test('N10-01 following the visible tracks needs no detection check: the narrator
     assert.match(actions(t1), /no roll → SUCCESS — he finds ditch serpent here/);
     // the player follows the tracks he was shown: words without the kind, as a go that searches (the planner's form)
     const follow = plan({ type: 'go', to: null, relation: 'search', quote: 'i follow the tracks' });
-    const animal = { seq: 1, type: 'creature.new', ref: 'mon.ditch_serpent_new', species: 'ditch serpent', across: 'a mud-brown serpent at the end of the drag mark', anchor: 'serpent', desc: ['mud-brown, at the end of the drag mark'], count: 1, present: true, band: 'MEDIUM', stronger: false, threat: null, life_stage: 'adult', scene: VERGE };
+    const animal = { seq: 1, type: 'creature.new', life:'alive', ref: 'mon.ditch_serpent_new', species: 'ditch serpent', across: 'a mud-brown serpent at the end of the drag mark', anchor: 'serpent', desc: ['mud-brown, at the end of the drag mark'], count: 1, present: true, band: 'MEDIUM', stronger: false, threat: null, life_stage: 'adult', scene: VERGE };
     const t2 = await scores(NEVER, () => playTurn(t1.chat, '*i follow the tracks*', 'He follows the drag mark along the ditch; at its end a mud-brown serpent lies in the mud.',
         { plan: [{ purpose: 'plan', content: follow }], extract: [EXTRACT({ expected: { 1: { arrived: true, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', during: 'scene', evidence: 'He follows the drag mark', minutes: 10 }, animal] })] }));
     const line = actions(t2);

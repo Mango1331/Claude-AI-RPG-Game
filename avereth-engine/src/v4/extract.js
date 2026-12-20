@@ -39,7 +39,7 @@ const AWAY = O({ where: N(S()) });
 // User29 AP4 (Fachplan §6 P17, P19, P33): extract-6.1-exp-u29 – person distinct_from and returning (P17), gone also for
 // someone who stays behind while Alaric moves on (P19), object same_as and ENGINE GRANTED THIS TURN (P33, AP7)
 // User30 .289 (A2, C30-08): extract-6.2-exp-u30 – person count for a group of visible adversaries (delta-2.2-exp-u30)
-export const EXTRACTOR_VERSION = 'extract-6.5-continuity';
+export const EXTRACTOR_VERSION = 'extract-6.6-life';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 
@@ -590,6 +590,7 @@ const freeHelpHandle = (state, id) => typeof id === 'string' && !!id.trim() && !
 /** What makes a schema-valid line unusable on its own (nothing to identify it by). */
 function lineProblem(x, type) {
     if (type === 'person' && ![x.id, x.ref, x.name, x.role].some((v) => typeof v === 'string' && v.trim())) return 'a person line needs an id, a ref, a name or a role';
+    if (type === 'creature' && !['alive', 'remains', 'unknown'].includes(x.life)) return 'creature requires life';
     if (type === 'creature' && !String(x.species || '').trim()) return 'a creature line needs its species';
     if (type === 'object' && !String(x.name || '').trim()) return 'an object line needs its name';
     if (type === 'place' && !String(x.name || x.ref || '').trim()) return 'a place line needs its name';
@@ -608,7 +609,7 @@ function internalLine(type, x, { placeOf, objectOf, knownPlace }) {
         case 'gone':
             return [{ type: 'leave', who: x.who, where: x.where ?? null }];
         case 'creature':
-            return [defined({ type: 'creature.new', ref: x.ref || x.id || x.species, id: x.id || undefined, species: x.species, anchor: x.anchor || undefined,
+            return [defined({ type: 'creature.new', life: x.life, ref: x.ref || x.id || x.species, id: x.id || undefined, species: x.species, anchor: x.anchor || undefined,
                 desc: x.desc || [], count: x.count || 1, present: x.here !== false, life_stage: x.young === true ? 'young' : undefined,
                 threat: x.threat, armed: x.armed, stronger: x.stronger, more: x.more, unseen: x.unseen, individual_rank: x.individual_rank || undefined,
                 across: typeof x.across === 'string' && x.across.trim() ? x.across : undefined })];

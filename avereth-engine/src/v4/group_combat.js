@@ -30,6 +30,18 @@ const STAYS_OUT = new Set(['flee', 'hold', 'surrender', 'parley', 'take_cover'])
 // U38-03: the bands at which one that has not noticed him yet still notices a fight opening in its place
 const NEAR = new Set(['ENGAGED', 'SHORT', 'MEDIUM']);
 
+// A slot identifies engine opposition, even if a sighting described it as not yet threatening.
+export function exposedSlotFoe(s, id) {
+    const e = s.entities[id];
+    return e?.kind === 'creature' && !!e.slot && !['dead', 'expired'].includes(e.status) && !e.expired && !e.fled && !e.surrendered_to &&
+        !e.custody && !STAYS_OUT.has(s.pending_intents?.[id]) && !s.scene.concealed?.includes(id) &&
+        s.scene.positions?.[id]?.cover !== 'full';
+}
+
+function sameSlot(a, b) {
+    return a && b && ['dungeon', 'instance', 'floor', 'cycle', 'id'].every(k => a[k] === b[k]);
+}
+
 /** Is a member of a group established as hostile here (the engine's state, never kinship or a label alone)? */
 function hostileSign(s, content, id) {
     const e = s.entities[id];
@@ -59,7 +71,7 @@ export function groupJoiners(s, content, leads, { c = false, pcAttacks = false, 
         if (!group) continue;
         const mates = (s.scene.present || []).filter((id) => {
             const e = s.entities[id];
-            return id !== 'pc' && !taken.has(id) && e?.group === group && ['npc', 'creature'].includes(e.kind) && e.status !== 'dead' && !e.surrendered_to;
+            return id !== 'pc' && !taken.has(id) && e?.group === group && ['npc', 'creature'].includes(e.kind) && !['dead', 'expired'].includes(e.status) && !e.expired && !e.custody && !e.surrendered_to;
         });
         if (!mates.length) continue;
         const hostile = [lead, ...mates].some((id) => hostileSign(s, content, id));
@@ -67,7 +79,11 @@ export function groupJoiners(s, content, leads, { c = false, pcAttacks = false, 
             const e = s.entities[id];
             // A passive ooze colony defends its own when attacked. Neutral domestic or skittish animals stay out.
             const colony = pcAttacks && e.anchor === 'slime' && s.entities[lead]?.anchor === e.anchor;
-            if ((e.threat === false && !colony) || e.fled || STAYS_OUT.has(s.pending_intents?.[id])) continue;
+            const knot = who => s.scene.positions?.[who]?.cluster;
+            if (knot(lead) && knot(id) && knot(lead) !== knot(id)) continue;
+            if (s.scene.concealed?.includes(id) || s.scene.positions?.[id]?.cover === 'full') continue;
+            const defenders = pcAttacks && exposedSlotFoe(s, id) && sameSlot(s.entities[lead]?.slot, e.slot);
+            if ((e.threat === false && !colony && !defenders) || e.fled || STAYS_OUT.has(s.pending_intents?.[id])) continue;
             if (!hostile && !(pcAttacks && e.kind === 'creature')) continue;
             (hidden && s.scene.awareness?.[id] === 'unaware' ? out.later : out.now).push(id);
             taken.add(id);
@@ -87,7 +103,7 @@ export function groupJoiners(s, content, leads, { c = false, pcAttacks = false, 
             const e = s.entities[id];
             if (taken.has(id) || e.fled || e.surrendered_to || STAYS_OUT.has(s.pending_intents?.[id]) || (s.scene.concealed || []).includes(id)) continue;
             const unaware = s.scene.awareness?.[id] === 'unaware', at = s.scene.positions?.[id] || {};
-            if (unaware && ((knots.size && at.cluster && !knots.has(at.cluster)) || !NEAR.has(at.band))) continue;
+            if (at.cover === 'full' || (unaware && ((knots.size && at.cluster && !knots.has(at.cluster)) || !NEAR.has(at.band)))) continue;
             (hidden && unaware ? out.later : out.now).push(id);
             taken.add(id);
         }

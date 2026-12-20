@@ -173,7 +173,7 @@ test('a fight in a V4 campaign: his attack opens it, his next attack goes to the
     await g.player('*i walk down into the cellar*', [{ seq: 1, type: 'go', to: { new: 'cellar' }, quote: 'i walk down into the cellar' }]);
     const r1 = await g.reply('Two rats squeak in the dark.', fill({ expected: { 1: { arrived: true, at: { new: { name: 'cellar', kind: 'site', parent: 'loc.redmarch' } } } }, deltas: [
         { seq: 1, type: 'arrive', at: { new: { name: 'cellar', kind: 'site', parent: 'loc.redmarch' } } },
-        { seq: 2, type: 'creature.new', ref: 'cellar rat', species: 'rat', anchor: 'rat', desc: ['grey'], count: 2, present: true, band: 'ENGAGED' },
+        { seq: 2, type: 'creature.new', life:'alive', ref: 'cellar rat', species: 'rat', anchor: 'rat', desc: ['grey'], count: 2, present: true, band: 'ENGAGED' },
     ] }));
     assert.equal(r1.record.extraction.status, 'applied');
     // .305: Ruleset 2 opens a fight by an authorized attacker (PULSE) or by his own attack, never by the story's word alone

@@ -92,7 +92,7 @@ test('Arch-P4 snapping: a halted way keeps him at the halt point; a place line h
 test('Arch-P4 dead line: a death the story shows is booked (source narration) and credits no kill of his', async () => {
     const g = await campaign(content);
     await say(g, '*I look around*');
-    await g.reply('A grey wolf slinks out of the brush at the edge of the verge.', J({ type: 'creature', ref: 'wolf', species: 'grey wolf', anchor: 'wolf', desc: ['grey wolf'], here: true, threat: true }));
+    await g.reply('A grey wolf slinks out of the brush at the edge of the verge.', J({ type: 'creature', life:'alive', ref: 'wolf', species: 'grey wolf', anchor: 'wolf', desc: ['grey wolf'], here: true, threat: true }));
     const wolf = Object.values(g.state().entities).find((e) => e.kind === 'creature').id;
     await say(g, '*I look around*');
     await g.reply('Then he sees it: the wolf lies dead in the ditch, a hunter\'s arrow in its flank.', J({ type: 'dead', who: wolf, how: 'shot by a hunter' }));

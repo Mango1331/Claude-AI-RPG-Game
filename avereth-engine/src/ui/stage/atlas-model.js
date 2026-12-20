@@ -128,7 +128,7 @@ export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
         const here = p.id === s.scene.at;
         const hints = [where, ...(p.reports || []).map(r => r.where)].filter(t => typeof t === 'string' && t.trim());
         const risk=knownRisk(p,here);
-        if(risk) hints.push('Area danger · '+risk);
+        if(risk) hints.push('Confirmed danger · '+risk);
         const row=atlasPlaces.get(p.atlas);
         if ((here || p.visited || p.known==='visited') && row?.type==='wild' && row.description) hints.push(row.description);
         hints.push(...(notes.get(p.id)||[]));

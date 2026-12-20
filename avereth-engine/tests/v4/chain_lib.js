@@ -25,7 +25,7 @@ export const BOARD = { listings: [BOAR(1), BOAR(2), BOAR(3), CLEAR], variable: S
 // ---- the extractor's lines (SYNTHETIC, line contract extract-6.0)
 export const J = (...xs) => xs.join('\n');
 export const PERSON = (o) => JSON.stringify({ type: 'person', ref: null, id: null, name: null, role: null, desc: null, here: true, away: null, home: null, home_change: null, armed: null, individual_rank: null, threat: false, relevant: true, unseen: false, ...o });
-export const CREATURE = (o) => JSON.stringify({ type: 'creature', ref: 'it', id: null, species: null, count: 1, desc: null, young: false, here: true, anchor: null, threat: true, armed: null, stronger: null, individual_rank: null, unseen: false, more: false, across: null, ...o });
+export const CREATURE = (o) => JSON.stringify({ type: 'creature', life:'alive', ref: 'it', id: null, species: null, count: 1, desc: null, young: false, here: true, anchor: null, threat: true, armed: null, stronger: null, individual_rank: null, unseen: false, more: false, across: null, ...o });
 export const OBJECT = (o) => JSON.stringify({ type: 'object', ref: null, name: null, kind: 'item', qty: 1, unit: null, holder: null, at: null, desc: null, for_quest: null, anchor: null, effect: null, equipment: null, teaches: null, in: null, mark: null, ...o });
 export const MOVED = (object, to, qty = 1) => JSON.stringify({ type: 'object_moved', object, to, qty, said: null });
 export const OFFER = (seller, lines) => JSON.stringify({ type: 'offer', seller, lines });

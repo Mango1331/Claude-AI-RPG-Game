@@ -1,3 +1,5 @@
+import { arrowsHere } from '../../v4/ammo.js';
+import { adminBlocked } from '../../v4/scene_handles.js';
 import {skillSummary} from '../../context.js';
 import {combatSlot} from '../../combat.js';
 import {perception} from './awareness.js';
@@ -39,6 +41,8 @@ export function pools(m, state, content) {
 const layouts=new WeakMap();
 export function tableau(host,api,m){
     const s=api.state;
+    const gather=!s.encounter && !s.pending_combat?.length && arrowsHere(s).length && !adminBlocked(s)
+        ? arrowsHere(s).reduce((n,a)=>n+a.qty,0) : 0;
     const people=peopleModel(s,api.content).filter(p=>!p.dead && s.entities[p.id].status!=='expired')
         .sort((a,b)=>Number(b.hostile)-Number(a.hostile));
     const cast=actorLayer(host,['tableau',api.motion,!!m.dead],api.look);
@@ -58,7 +62,9 @@ export function tableau(host,api,m){
             <button type="button" data-avs-open="character" data-avs-focus="history">Read journal</button>
             <button type="button" data-avs-history>Back to chat</button></section>`:`
         ${people.length?`<button data-avs-open="people">Present · ${people.length}</button>`:''}
-        <button data-avs-open="party">Party</button><button data-avs-open="growth">Growth</button>
+        <button data-avs-open="party">Party</button>
+        ${gather?`<button data-avs-gather ${api.blocked?'disabled':''}>Gather arrows · ${gather}</button>`:''}
+        <button data-avs-open="growth">Growth</button>
         <button data-avs-rest>Rest</button>`}</div>`;
     if(layouts.get(host.firstElementChild)!==layout){
         host.innerHTML=layout;
@@ -81,6 +87,8 @@ export function tableau(host,api,m){
     }
     breathe(host,api);
     localActions(host,api,people);
+    const pickup=host.querySelector('[data-avs-gather]');
+    if(pickup)pickup.onclick=()=>api.command('#quiver recover');
     host.querySelector('[data-avs-rest]').onclick=()=>api.hub('rest');
     return bindPeople(host,api,people);
 }

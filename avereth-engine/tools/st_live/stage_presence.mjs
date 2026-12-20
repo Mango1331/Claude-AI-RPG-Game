@@ -34,7 +34,7 @@ function reply(chat,index,gone=false) {
     const lines=index===20 ? [{type:'nothing'}] : [
         {type:'answer',step:2,...raw.expected['2']},
         ...raw.deltas.map(({type,seq,present,...other})=>type==='creature.new'
-            ? {type:'creature',here:present,...other} : {type,...other})
+            ? {type:'creature',life:'alive',here:present,...other} : {type,...other})
     ];
     if(gone)for(const who of pair)lines.push({type:'gone',who,where:'the rise'});
     const parsed=parseExtraction(lines.map(x=>JSON.stringify(x)).join('\n'),req.vocab,req.ids,req.expectedKeys,{state:req.state});

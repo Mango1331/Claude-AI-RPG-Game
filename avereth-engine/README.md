@@ -1,8 +1,10 @@
 # Avereth Engine
 
-**A0 · 4.3.0-c.6.6.333 · GD5 + K1–K5 · experiment/211-openrouter-helper-single-runner**
+**A0 · 4.3.0-c.6.6.334 · GD5 + K1–K5 · experiment/211-openrouter-helper-single-runner**
 
-Eigene neue V4-Kampagne für die Spielabnahme starten. Den vollständigen Ordner `avereth-engine` in einer separaten ST-Testinstallation einsetzen, dann ST neu laden. Die Anleitung im Abschnitt [Installation](#installation) gilt weiter. Die Erzählerkarte, das V4-Preset und das Lorebook bleiben bestehen. Der Planner verwendet `plan-c2.3-handover`. Historische Spielstände getrennt aufbewahren. Die integrierte Fassung erhält den Tod des Wächters bei eigenem Rückzug. Erst nach Klärung der Restgefahr kann die verbliebene Fracht geborgen werden.
+**U40 · Korrekturkandidat zur GPT-Gegenreview.** Noch keine persönliche Spieltestfreigabe. Der Atlas zeigt vor der Reise öffentliche Schätzwerte. Bestätigtes Ortswissen bleibt separat. Der Extractor meldet den Lebenszustand jeder Kreatur. Bestehende Eventverläufe bleiben unverändert.
+
+Nach Freigabe eine neue V4-Kampagne für die Spielabnahme starten. Den vollständigen Ordner `avereth-engine` in einer separaten ST-Testinstallation einsetzen, dann ST neu laden. Die Anleitung im Abschnitt [Installation](#installation) gilt weiter. Die Erzählerkarte, das V4-Preset und das Lorebook bleiben bestehen. Der Planner verwendet `plan-c2.3-handover`. Historische Spielstände getrennt aufbewahren. Die integrierte Fassung erhält den Tod des Wächters bei eigenem Rückzug. Erst nach Klärung der Restgefahr kann die verbliebene Fracht geborgen werden.
 
 - Bei einer Kampfwahl den Entwurf aufklappen. Er zeigt Schrittfolge, mögliche Antworten und Folgekosten. Im Nahkampf mit einer angekündigten Haltung kann Abstand helfen oder gerade einen Sprung ermöglichen.
 - In Alderwatch auf einem erneuerten Novice-Brett ab Stufe 5 nach „Medicine at Bell Vale“ schauen. Auch ohne Auftrag in Bell Vale die Spur am Kräuterbeutel untersuchen. Für eine unabhängige Reise unter „Invites & help“ die Flucht zum Ziel vorschlagen. Bestand und Herkunft der Arznei gelten auch bei einer Rückkehr. Nach dem Kampf selbst bergen und bei der Gilde übergeben. Die Auszahlung separat über „Turn in“ wählen oder ausdrücklich zusammen mit der Übergabe verlangen.
@@ -77,9 +79,9 @@ Eigene neue V4-Kampagne für die Spielabnahme starten. Den vollständigen Ordner
 
 Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extension**. Der Planner interpretiert die Spielerhandlung, die Engine bucht deterministische Fakten (Regeln, Würfel, Besitz, Geld, Kampf, Quests, Zeit), der Erzähler erzählt, der Extraktor erfasst gültige Weltfolgen. Keine Abhängigkeiten, kein Server, keine Datenbank; läuft im Browser (SillyTavern) und in Node (Tests).
 
-Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.333`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
+Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.334`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
 
-Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c2.3-handover`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.5-continuity`, Deltas `delta-2.4-trade`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
+Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c2.3-handover`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.6-life`, Deltas `delta-2.5-life`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
 
 ## Installation
 

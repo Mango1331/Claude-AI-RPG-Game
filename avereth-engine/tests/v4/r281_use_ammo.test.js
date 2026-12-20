@@ -173,7 +173,7 @@ test('ZWEI_GEGENSTANDSMODELLE (B6): arrows held as objects are ammunition of the
     assert.deepEqual(aim.record.events.filter((e) => e.t === 'object.consumed' || e.t === 'item.changed').map((e) => [e.t, e.d.id, e.d.qty]), [['object.consumed', arrows.id, 1]]);
     await replyChat(chat, 'The arrow cuts the rope; the bell clangs.');
     await sayChat(chat, 'I look around.', []);
-    await replyChat(chat, 'A grey wolf slinks out from behind the coal shed.', { expected: {}, deltas: [{ seq: 1, type: 'creature.new', ref: 'wolf1', species: 'grey wolf', anchor: 'wolf', desc: ['lean grey wolf'], count: 1, present: true, band: 'SHORT', stronger: null, threat: null, population: 'independent', life_stage: 'adult' }] });
+    await replyChat(chat, 'A grey wolf slinks out from behind the coal shed.', { expected: {}, deltas: [{ seq: 1, type: 'creature.new', life:'alive', ref: 'wolf1', species: 'grey wolf', anchor: 'wolf', desc: ['lean grey wolf'], count: 1, present: true, band: 'SHORT', stronger: null, threat: null, population: 'independent', life_stage: 'adult' }] });
     s = stateOf(chat);
     const wolf = s.scene.present.find((id) => s.entities[id]?.kind === 'creature' && s.entities[id].status !== 'dead');
     const shot = await sayChat(chat, 'I shoot the wolf with my bow.', [{ type: 'use_skill', skill: content.weaponAttacks.bow, target: wolf }]);

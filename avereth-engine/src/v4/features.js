@@ -97,7 +97,7 @@ function roll(s, content, dice, { label, stat, difficulty, feature, aim, seq }) 
 /** The same, recorded at once (check.recorded). */
 export function check(s, content, dice, emit, opts) {
     const r = roll(s, content, dice, opts);
-    if (r.record) emit({ t: 'check.recorded', d: r.record });
+    if (r.record) emit({ t: 'check.recorded', d: opts.target ? { ...r.record, target: opts.target } : r.record });
     return r;
 }
 

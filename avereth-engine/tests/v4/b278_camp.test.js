@@ -196,7 +196,7 @@ test('B1 1D (D3-B): a tent shelters only when it is put up or slept under (the p
 });
 
 // ------------------------------------------------------------------------------------------------ 1D the watch
-const WOLVES = { type: 'creature.new', ref: 'wolves', species: 'grey wolf', anchor: 'wolf', desc: ['lean grey wolf'], count: 2, present: true, band: 'SHORT', cluster: null, stronger: null, threat: true, more: true, population: 'independent', life_stage: 'adult' };
+const WOLVES = { type: 'creature.new', life:'alive', ref: 'wolves', species: 'grey wolf', anchor: 'wolf', desc: ['lean grey wolf'], count: 2, present: true, band: 'SHORT', cluster: null, stronger: null, threat: true, more: true, population: 'independent', life_stage: 'adult' };
 const STALK = { ...WOLVES, unseen: true };
 const ATTACK = { type: 'hostile', by: ['wolves'], scope: 'all', evidence: 'rush the camp' };
 async function nightCamp({ watch = false, pcWatch = false, alone = false } = {}) {

@@ -117,7 +117,7 @@ const keyOf = (content, o, l) => l.key ?? (o.stock && l.profile ? wareKey(conten
 
 const supply = (content, name) => gearOf(content, name)?.slot === 'ammo'
     || /^(?:(?:travel|trail|dried|iron) )?rations?$|^(?:rope|torches?|lamp oil|bedroll|waterskin|lantern|torch)$/i.test(name);
-const clean = obj => obj?.holder?.entity === 'pc' && !obj.source?.proceeds && !obj.for_quests?.length && !obj.marks?.length;
+const clean = obj => obj?.holder?.entity === 'pc' && !obj.fieldCargo && !obj.source?.proceeds && !obj.for_quests?.length && !obj.marks?.length;
 const positive = n => Number.isSafeInteger(n) && n > 0;
 const firm = l => !l.condition && !l.creative && (l.terms ?? 'firm') === 'firm'
     && positive(l.price_gold) && positive(l.qty) && !(l.price_gold % l.qty);

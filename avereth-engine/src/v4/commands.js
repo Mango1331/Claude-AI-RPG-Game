@@ -623,6 +623,8 @@ function tradeRequest(s, content, c, ctx, emit) {
     const other = named.charAt(0).toUpperCase() + named.slice(1);
     // die HUD-Anfrage nennt den Gegenstand selbst (trade_input.js tradeCommands); der Freitext nur die Ware
     const thing = typeof c.object === 'string' ? objectOf(s, content, c.object) : null;
+    if (thing?.fieldCargo || (c.side==='sell' && c.what && Object.values(s.objects).some(o=>
+        o.fieldCargo && o.holder.entity==='pc' && normText(o.name)===normText(c.what)))) return {...sealedCase};
     const units = Number.isSafeInteger(c.qty) && c.qty > 0 ? c.qty : null;
     const what = String(thing ? ((thing.qty ?? 1) > 1 && units ? unitsText(thing.name, units) : thing.name) : c.what || (c.side === 'sell' ? 'something of his' : 'something')).slice(0, 80);
     const limit = Number.isSafeInteger(c.limit) ? ` His own limit: ${formatGold(c.limit)} for all of it.` : '';

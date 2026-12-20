@@ -78,7 +78,7 @@ export function localOffers(s, party, content = null) {
 export function saleStock(s, content) {
     const sheet = s.entities.pc.sheet;
     const worn = new Set(Object.values(sheet.equipment || {}).map(v => typeof v === 'string' ? v : v?.object ?? v?.id));
-    return carriedObjects(s, content).filter(o => o && heldUnits(s, o.id) > 0
+    return carriedObjects(s, content).filter(o => o && !o.fieldCargo && heldUnits(s, o.id) > 0
         && !worn.has(o.id) && !(o.template && worn.has(o.template)) && o.id !== PLATE_ID && !o.for_quests?.length);
 }
 

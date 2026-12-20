@@ -1,3 +1,4 @@
+import {cargoReceiver} from './v4/field_cargo.js';
 import {secureChoice} from './v4/monster_patterns.js';
 import { canExplore } from './v4/atlas_access.js';
 import { weaponChange } from './combat.js';
@@ -412,6 +413,8 @@ export const SELECTION_TYPES = {
             const to = state.entities?.[s.to];
             if (typeof s.to !== 'string' || s.to === 'pc' || to?.kind !== 'npc' || statusOf(state, s.to) === 'dead' || !(state.scene.present || []).includes(s.to))
                 return refusal('That person is not here.');
+            if (o.fieldCargo && cargoReceiver(state,o)!==s.to)
+                return refusal('Only the clerk on duty at the Alderwatch Guild hall can receive this case.');
             return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'give', object: o.id, to: s.to, ...(s.qty ? { qty: s.qty } : {}) }] },
                 preview: { label: `${o.name} to ${knownHandle(state, content, s.to)}`, qty: s.qty ?? null } };
         },
@@ -638,6 +641,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
     if(s.kind==='use') {
         object=tradeObject(state,content,s.object);
         if(!object || object.holder?.entity!=='pc' || object.qty===0)return refusal('You are not carrying that item');
+        if(object.fieldCargo)return refusal('This is a sealed shipment.');
         if(!enc && (state.pending_combat || []).length)return refusal('Resolve the encounter in chat first');
         if(s.target && !itemAttack)return refusal('No attack target for this use');
         const back=returnStone(state,content,object),stone=stoneActivation(state,content,object);

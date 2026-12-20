@@ -106,6 +106,7 @@ function spendTool(s, content, ref, emit) {
     if (!ref) return null;
     const tpl = typeof ref === 'string' && ref.startsWith('item.') ? ref.slice(5) : null;
     const sheet = s.entities.pc.sheet;
+    if (s.objects?.[tpl || ref]?.fieldCargo) return {missing:true,name:'sealed shipment'};
     if (tpl) {
         if (!sheet.inventory?.[tpl] && !Object.values(sheet.equipment || {}).includes(tpl)) return { missing: true, name: content.items.get(tpl)?.name || tpl };
         const name = content.items.get(tpl)?.name || tpl;

@@ -1,5 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {campaign,inject,lastUser,say,walk} from './patch8_lib.js';
+import {actionPrefix,validateActionSelection} from '../../src/action_input.js';
+import {prepareGenerationAsync} from '../../src/v4/runtime.js';
+import {foldChat,rec} from '../../src/host.js';
+import {validateState} from '../../src/validate.js';
+import {awardXp,assignStat} from '../../src/progression.js';
+import {chartedTrip} from '../../src/v4/atlas_access.js';
+import {trailAt} from '../../src/v4/trails.js';
+import {bookSale} from '../../src/v4/trade.js';
+import {tradePartners,saleStock} from '../../src/trade_input.js';
+import {commissions} from '../../src/v4/workshop.js';
+import {surrenderAssets} from '../../src/v4/surrender.js';
 import {setup} from '../../tools/sim/combat.mjs';
 import {loadProductContent} from '../helpers.js';
 import {attackAction, damagePreview, initEncounter, orderedPhase} from '../../src/combat.js';
@@ -308,4 +320,91 @@ test('A changed position invalidates the remembered side, including an out-and-b
     position('SHORT');
     position('MEDIUM');
     assert.equal(encounter(ctx).line.x.foe0,2);
+});
+
+test('Free hunt through chat, real journey and inventory. No registration, active quest, barter or reward',async()=>{
+    // Only the starting build is a fixture. From the first map lookup the host
+    // records every change, using scripted planner/extractor responses offline.
+    const g=await campaign(c,{seed:7}), sheet=()=>g.state().entities.pc.sheet;
+    inject(g,awardXp(sheet(),36*c.rules.progression.xp_to_next_per_level,c,'Level 9 F fixture'));
+    inject(g,assignStat(sheet(),'AGI',12,c).events);
+    inject(g,assignStat(sheet(),'INT',sheet().free_points,c).events);
+    const trip=chartedTrip(g.state(),c,'Bell Vale');
+    assert.equal(cargoStatus(g.state()),null);
+    await say(g,'I travel to Bell Vale.',{type:'go',to:trip.option.to,relation:'reach'});
+    await g.reply('He reaches Bell Vale.',{expected:{1:{arrived:true,at:trip.id,with:null}},deltas:[]});
+    assert.equal(g.state().scene.at,trip.id);
+    const t=trailAt(g.state(),trip.id);
+    for(let i=0;i<2;i++) {
+        assert.equal(cargoStatus(g.state()),null);
+        await say(g,'I follow the '+t.sign,{type:'activity',kind:'search',what:t.sign});
+        await g.reply('Tracks lead further.');
+    }
+    const target=trailAt(g.state(),trip.id).ref;
+    const {cargoRef:object,destination}=cargoStatus(g.state());
+    const nearby=()=>presentModel(g.state(),c).ground.find(o=>o.id===object);
+    assert.equal(cargoStatus(g.state()).stock,3);
+    assert.equal(nearby().take,false);
+    await say(g,'I strike Thornjaw with Flame Lance.',{type:'use_skill',skill:spell,target});
+    await g.reply('Thornjaw falls.');
+    assert.equal(g.state().entities[target].status,'dead');
+    assert.equal(cargoStatus(g.state()).stock,2);
+    assert.equal(nearby().take,true);
+    const balance=()=>[sheet().level,sheet().xp,sheet().gold];
+    const afterHunt=balance();
+
+    // Compare the quick pickup and inventory button with the free-text commands
+    // from identical saves. The UI must reach the same physical custody handler.
+    async function fromHud(text,selection) {
+        const chat=structuredClone(g.chat);
+        const extra=selection ? {avereth_action_input:{v:1,id:'in',revision:1,base_revision:actionPrefix(chat),
+            encounter:null,mode:'hud_roleplay',selection,text,label:text}}:{};
+        chat.push({mes:text,is_user:true,is_system:false,extra});
+        await prepareGenerationAsync(chat,c,{type:'normal',llm:()=>assert.fail('Unexpected provider call')});
+        return rec(chat.at(-1)).events.filter(e=>e.t==='object.moved');
+    }
+    const picked=await fromHud('#take '+object);
+    await say(g,'I pick up the sealed Bell Vale medicine case.',{type:'take',object});
+    assert.equal(picked.length,1);
+    assert.deepEqual(lastUser(g).events.filter(e=>e.t==='object.moved'),picked);
+    await g.reply('The sealed case rests in his pack.');
+    assert.equal(cargoStatus(g.state()).phase,'carried');
+    assert.equal(sheet().inventory[object],1);
+    assert.ok(!nearby());
+    await walk(g,'loc.alderwatch',{text:'I return to Alderwatch.'});
+    await walk(g,'loc.town.alderwatch.at11',{text:'I enter the smithy.'});
+    const shop=g.state(), [smith]=tradePartners(shop);
+    assert.ok(smith);
+    const quotes=commissions(shop,c,smith);
+    assert.ok(quotes.some(x=>x.order.material.startsWith('obj.loot.')));
+    assert.ok(!quotes.some(x=>x.order.material===object));
+    assert.ok(!saleStock(shop,c).some(o=>o.id===object));
+    assert.ok(!surrenderAssets(shop,c).some(o=>o.object===object));
+    assert.ok(bookSale(shop,()=>assert.fail('Trade moved the shipment'),{ref:'item.'+object,units:1,buyer:smith,gold:1}).error);
+    const give=to=>({id:'shipment',kind:'give',object,to});
+    assert.equal(validateActionSelection(give(smith),shop,c).ok,false);
+    assert.equal(validateActionSelection({id:'open',kind:'use',object},shop,c).ok,false);
+    await walk(g,destination,{text:'I go to the Alderwatch Guild hall.'});
+    const s=g.state(), bag=inventoryModel(s,c);
+    const item=bag.groups.flatMap(x=>x.items).find(o=>o.id===object);
+    const to=item.receiver;
+    assert.ok(item.give && to && !item.drop && !item.usable && !item.quest && !item.useAs);
+    assert.ok(s.scene.present.includes(to));
+    assert.equal(validateActionSelection(give(to),s,c).ok,true);
+    const delivered=await fromHud('Hand over',give(to));
+    await say(g,'I give the sealed Bell Vale medicine case to the clerk.',{type:'give',object,to});
+    assert.equal(delivered.length,1);
+    assert.deepEqual(lastUser(g).events.filter(e=>e.t==='object.moved'),delivered);
+    await g.reply('The clerk receives the case.');
+    const reload=foldChat(JSON.parse(JSON.stringify(g.chat))).state;
+    assert.deepEqual(validateState(reload,c),[]);
+    assert.deepEqual(cargoStatus(reload),cargoStatus(g.state()));
+    assert.equal(cargoStatus(reload).phase,'received');
+    assert.equal(cargoStatus(reload).stock,2);
+    assert.equal(cargoStatus(reload).recipientRef,to);
+    assert.equal(reload.entities.pc.sheet.inventory[object],undefined);
+    assert.equal(reload.guild.membership,null);
+    assert.ok(!Object.values(reload.quests).some(q=>q.fieldJob || q.status==='active' || q.receipt));
+    assert.deepEqual(balance(),afterHunt);
+    assert.equal(validateActionSelection(give(to),reload,c).ok,false);
 });

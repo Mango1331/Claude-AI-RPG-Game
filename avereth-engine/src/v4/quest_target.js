@@ -8,6 +8,7 @@ import { hallOfSettlement, settlementOf } from './domain.js';
 
 /** The place a contract leads to now: a BRING waypoint, the hunt, the Dungeon to clear or of the bounty, its site. */
 export function questTarget(s, q) {
+    if (q.passage) return q.passage.ends[1];
     const sites = isV2(q) ? (q.objectives || []).filter((o) => s.anchors?.[q.anchors?.[o.anchor]]?.kind === 'site') : [];
     const site = sites.find((o) => !searchSite(q, o) && !q.latched?.[o.id]) || sites[0];
     const bring = q.objectives?.find((o) => o.block === 'BRING' && !q.latched?.[o.id]);
@@ -24,6 +25,7 @@ export function questSettles(s, content, q) {
 
 /** The hall he would turn it in at from here: this settlement's hall, else the board or branch it came from. */
 export function turnInHall(s, q) {
+    if (q.paths) return q.source.board;
     const town = settlementOf(s, s.scene?.at);
     return (town && hallOfSettlement(s, town)) || q.source?.board || (q.source?.branch && hallOfSettlement(s, q.source.branch)) || null;
 }

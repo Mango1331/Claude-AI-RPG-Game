@@ -200,7 +200,7 @@ function contract(family, edit = null) {
         for (const e of [...arrivalEvents(s, c, { to, party: [] }), { t: 'time.advanced', d: { minutes: 15, why: 'travel' } }]) { emit(e); ev.push(e); }
         latchEvents(s, ev, { company: () => [] }).forEach(emit);
     };
-    return { s, q, hall, go, site: s.anchors?.[q.anchors?.[q.objectives[0].anchor]]?.place };
+    return { s, q, hall, go, site: q.passage?.ends[1] || s.anchors?.[q.anchors?.[q.objectives[0].anchor]]?.place };
 }
 const tags = (s, id) => travelOptions(s, c).options.find((o) => o.to === id)?.tags || [];
 

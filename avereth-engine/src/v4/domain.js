@@ -409,6 +409,7 @@ export function applyDomainEvent(state, e) {
             // .281 Etappe 12 Teil B (D1a; Fachplan D §3.5, §9.3): a contract v2 ends with its result (full, or partial for its
             // partial tier T1, Teil C), the tier it was settled by and the performance keys of the goal it was paid for (O7-A)
             if (d.result) q.result = d.result;
+            if (d.to === 'completed' && d.receipt) q.receipt = structuredClone(d.receipt);
             if (d.tier) q.tier = d.tier;
             if (Array.isArray(d.perf)) q.perf = [...d.perf];
             // .282 K1: going active is stamped with the order of the log (state.js orderMark; living.js sinceTaken)

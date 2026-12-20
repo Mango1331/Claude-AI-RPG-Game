@@ -13,7 +13,9 @@ import { acceptContract, completeContract, impossibleEvents, listingsGone } from
 import { goalState, latchEvents, watchWindows, windowEvents } from '../../src/v4/objectives.js';
 import { nativeAction } from '../../src/v4/native_actions.js';
 import { fieldOptions, occupation, ward } from '../../src/v4/field.js';
-import { arrivalEvents } from '../../src/v4/arrival.js';
+import { travelPlan } from '../../src/v4/routes.js';
+import { goalText, abandonContract } from '../../src/v4/guild.js';
+import { arrivalFloor, arrivalEvents } from '../../src/v4/arrival.js';
 import { bindAnchorEvents } from '../../src/v4/anchors.js';
 
 const { g } = await registered({ board: null });
@@ -297,4 +299,69 @@ test('local offers respect atlas landmarks, work sites and passable terrain', ()
         assert.ok(sites(id).every(p => !['R', 'H'].includes(p.type) && !['shrine', 'root'].includes(p.detail)), id);
     }
     assert.ok(sites('capture').every(p => !['mill', 'farm', 'shrine'].includes(p.detail)));
+});
+
+for (const mode of ['clear','escort','both','abandon']) test('Crossing · '+mode+' · real route, one receipt and optional next notice', () => {
+    const { s, q, o, go, act, emit, advance, settle } = scenario('open');
+    const before = travelPlan(s, content, hall, o.site);
+    assert.ok(before.minutes > 0);
+    assert.match(goalText(s, content, q), / OR /);
+    assert.deepEqual(q.tiers.full, [['o2'], ['o1']]);
+    const escort = mode === 'escort' || mode === 'both';
+    if (escort) act();
+    go(o.site, before.minutes);
+    if (escort) assert.equal(s.party.members[ward(s, q, q.objectives[0])].mode, 'left');
+    if (mode !== 'escort') for (let i=0; i<16 && fieldOptions(s,q).length; i++) act();
+    const after = travelPlan(s, content, o.site, hall);
+    assert.equal(after.minutes < before.minutes, mode !== 'escort');
+    assert.equal(arrivalFloor(s,content,o.site,hall), after.minutes);
+    assert.equal(completeContract(s, content, q, emit).ok, false);
+    if (mode === 'abandon') {
+        abandonContract(s, q, emit);
+        assert.equal(q.status, 'abandoned');
+        assert.equal(q.receipt, undefined);
+        assert.equal(travelPlan(s, content, o.site, hall).minutes, after.minutes);
+        return;
+    }
+    go(hall, after.minutes);
+    const stale = structuredClone(q);
+    settle();
+    assert.equal(completeContract(s,content,stale,emit).ok, false);
+    assert.deepEqual(q.receipt.metPaths, mode === 'both' ? ['clear','escort'] : [mode]);
+    assert.equal(q.receipt.chosenPath, mode === 'escort' ? 'escort' : 'clear');
+    assert.equal(s.facts[q.receipt.reportFact].source.receiptId, q.id);
+    assert.equal(travelPlan(JSON.parse(JSON.stringify(s)), content, hall, o.site).minutes, after.minutes);
+    const need = () => ({ branch, rank:q.rank, day:today(s) });
+    const leads = () => FAMILIES.find(x => x.id==='recover').offers(worldView(s,content,need())).filter(x=>x.predecessor===q.id);
+    assert.equal(leads().length,0);
+    advance(1440);
+    assert.equal(leads().length,1);
+    const follow = { ...leads()[0], family:'recover' };
+    assert.deepEqual(bookOffer(s,content,need(),follow,'quest.ledger',emit),{id:'quest.ledger'});
+    assert.equal(leads().length,0);
+    assert.equal(s.quests['quest.ledger'].status,'listed');
+    assert.equal(bookOffer(s,content,need(),follow,'quest.clone',emit).error,'stale report');
+    assert.equal(q.status,'completed');
+});
+
+test('Path validation rejects missing, empty, duplicate, subsumed and unclaimed objectives before publishing', () => {
+    const w=worldView(base,content,{branch,rank:'Novice',day:today(base)});
+    const o=FAMILIES.find(x=>x.id==='open').offers(w)[0];
+    for(const needs of [[[0],[2]], [[0],[]], [[0],[0]], [[0],[0,1]], [[0,0],[1]], [[1]]]){
+        const bad={...o,fullPaths:needs.map((n,i)=>({key:String(i),needs:n}))};
+        assert.ok(offerWhy(w,bad,new Set()));
+        assert.ok(bookOffer(base,content,w,bad,'quest.bad',()=>assert.fail()).error);
+    }
+});
+
+test('Loss of the scout still allows the clearing path', () => {
+    const {s,q,o,go,emit,finish,act,settle}=scenario('open');
+    emit({t:'entity.status',d:{id:ward(s,q,q.objectives[0]),status:'dead'}});
+    finish();
+    assert.equal(q.status,'active');
+    assert.ok(goalState(s,content,q).objectives.o1.impossible);
+    go(o.site);
+    for(let i=0;i<16 && fieldOptions(s,q).length;i++) act();
+    settle();
+    assert.deepEqual(q.receipt.metPaths,['clear']);
 });

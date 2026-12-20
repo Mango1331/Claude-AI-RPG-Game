@@ -164,6 +164,13 @@ function itinerary(from,to,legs,paid=0){
 export function routePlanner(s,content,{mode='foot',prefer='fast'}={}){
     let allowed;
     const trees=new Map();
+    const crossings=new Map();
+    if(mode==='foot')for(const q of Object.values(s.quests||{})){
+        const p=q.passage;
+        if(!p || !q.history?.some(h=>h.status==='active') ||
+            !['disabled','destroyed'].includes(s.features?.[p.requiresDisabled]?.status))continue;
+        crossings.set(JSON.stringify(p.ends),p);
+    }
     function road(a,b){
         if(!allowed){
             allowed=new Set();
@@ -196,6 +203,11 @@ export function routePlanner(s,content,{mode='foot',prefer='fast'}={}){
         // No path can be drawn from two anchors alone. An overland
         // estimate carries time and distance, never a line or a stop.
         const legs=route || [crossCountry(a,b)];
+        // Only the measured wild approach to this exact destination. No road arcs,
+        // other sites, dungeon entrances or new knowledge are inferred.
+        const link=!route && !start && !goal && crossings.get(JSON.stringify(a.town?[a.town,to]:[b.town,from]));
+        if(link && legs[0].kind==='wild' && link.detour===legs[0].minutes && link.minutes<legs[0].minutes)
+            legs[0]={kind:'wild',minutes:link.minutes,km:link.km,crossing:link.source,saved:link.detour-link.minutes};
         return itinerary(from,to,[...nearby(a,content),...access(a),...legs,...access(b),...nearby(b,content)]);
     }
     function restore(saved){

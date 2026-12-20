@@ -15,9 +15,24 @@ export default {
     id: 'recover', ranks: ['Novice', 'Proven'],
     weight: 1,
     offers(w) {
-        return w.sites().filter((site) => site.ring <= w.radius).map((site) => {
+        const quests = Object.values(w.s.quests);
+        const sites = w.sites();
+        const next = [];
+        for (const q of quests) {
+            if (!q.passage || q.receipt?.branch !== w.branch || q.rank !== w.rank || q.status !== 'completed' ||
+                q.receipt.questId !== q.id || Math.floor(q.receipt.minute / 1440) + 1 >= w.day ||
+                !w.s.facts?.[q.receipt.reportFact] || quests.some(x => x.source?.predecessor === q.id)) continue;
+            const site = sites.find(x => x.atlas === q.passage.atlas && x.ring <= w.radius);
+            if (!site) continue;
+            const why = q.receipt.metPaths.includes('escort') ? 'The scout reached the crossing. We need the old survey to compare both approaches.'
+                : 'The shortcut is open. We need the old survey to mark it on our charts.';
+            next.push({ ...w.recover(site, { name: 'the lost route ledger', client: 'the road surveyor', why },
+                { partial: false }), predecessor: q.id });
+            break;
+        }
+        return next.concat(sites.filter((site) => site.ring <= w.radius).map((site) => {
             const thing = THINGS[site.detail] || THINGS[site.type] || null;
             return thing ? w.recover(site, thing, { partial: false }) : null;
-        }).filter(Boolean);
+        }).filter(Boolean));
     },
 };

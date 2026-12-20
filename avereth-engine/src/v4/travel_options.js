@@ -171,7 +171,7 @@ export function travelOptions(s, content) {
                 // Keep the compact rank line on dungeon cards. Time is
                 // visible beside the other badges in both travel views.
                 if(o.gate)o.tags=[...(o.tags||[]),duration];
-                else o.sub=[o.sub,duration,'arrive ≈ '+o.arrive].filter(Boolean).join(' · ');
+                else o.sub=[o.sub,...plan.legs.filter(l=>l.crossing).map(l=>'Cleared crossing · saves '+l.saved+' min'),duration,'arrive ≈ '+o.arrive].filter(Boolean).join(' · ');
             }
         }
         options.push({ tags: [], sub: '', rank: options.length, ...o });

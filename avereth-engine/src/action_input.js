@@ -357,6 +357,7 @@ export const SELECTION_TYPES = {
             // .281 Gegenreview 2 (Fachplan D §8.3 N3, ENT-120 O4-C; one gate with the desk and the planner path): a contract
             // v2 by what the desk settles at this turn-in (contractSettlement): its full goal, or its reached partial tier
             // where the full goal can no longer be met (the authorized hand-over of the tier, T1)
+            if (q.paths && state.scene.at !== q.source.board) return { ok:false, reason:'Return to the issuing hall.' };
             const ready = isV2(q) ? contractSettlement(state, content, q, { partial }) : contractReady(state, content, q, { c: true });
             if (!ready.ok) return refusal(`Not ready to turn in ${ready.reason || 'result pending'}.`);
             // a partial settlement only where the full goal is not met: with the full goal met the desk pays it in full

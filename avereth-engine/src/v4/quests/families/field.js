@@ -75,6 +75,18 @@ function local(id, frame) {
             const bring = (what, outbound, window, beast = null) =>
                 at('BRING', { what, outbound, hall, window, animal: beast }, 'being');
             const { parts, title, client, why, scope = 0.5, fight = true } = frame({ site, at, animal, reach, travel, bring });
+            // A named crossing has a real destination, with a scout at this hall.
+            // Booking measures the approach and falls back to the single job if unmapped.
+            if (id === 'open' && site.atlas && site.type !== 'wild') {
+                const terms = { level: w.workLevel(site), qtype: 'standard', scope };
+                const scout = bring('the road scout', true);
+                return { ...w.offer([scout, ...parts], { ...terms, frame: { title: `Reopen the Crossing · ${site.name}`, client,
+                    why: 'Clear the shortcut for future journeys OR guide our scout there by the detour. The scout can mark the way, but the obstruction stays. One payment at this hall.' } }),
+                    fullPaths: [{ key: 'clear', needs: [1] }, { key: 'escort', needs: [0] }],
+                    crossing: { site: site.atlas, obstacle: 1, escort: 0 },
+                    fallback: w.offer(parts, { ...terms, frame: { title: `${title} · ${site.name}`, client, why } }),
+                    weight: Math.min(1, 6 / rows.length) };
+            }
             // G1: a frame that meets the area's animals (free, guard, catch, drive) is paid at their level; work that only
             // passes through the area (bring a person, a feature) at the work level of its danger and distance (core.js)
             return { ...w.offer(parts, { level: fight ? pop.levels[0] : w.workLevel(site), qtype: 'standard', scope,

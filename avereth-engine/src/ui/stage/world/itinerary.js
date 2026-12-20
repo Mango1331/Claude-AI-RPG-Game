@@ -12,7 +12,7 @@ export function stretches(plan){
         if(!minutes)continue;
         const type=leg.type||leg.kind;
         const label=ways[type]?.label||'Estimated time';
-        const title=leg.name?mapLabel(leg.name)+' · '+label:label;
+        const title=leg.crossing?'Cleared crossing · saves '+leg.saved+' min':leg.name?mapLabel(leg.name)+' · '+label:label;
         if(rows.at(-1)?.title===title)rows.at(-1).minutes+=minutes;
         else rows.push({title,minutes});
     }

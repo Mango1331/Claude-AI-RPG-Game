@@ -21,6 +21,7 @@ import { questXp } from '../../progression.js';
 import { establishAnchorEvents, questAnchorId } from '../anchors.js';
 import { TERMS_V, PARTIAL_SHARE, isV2 } from '../contract_terms.js';
 import { blockOf } from './blocks.js';
+import { travelPlan } from '../routes.js';
 import { windowWhy } from '../objectives.js';
 
 export const BOARD_PROFILE = 'engine';
@@ -356,8 +357,24 @@ function builders(w) {
 }
 
 // Contract-wide credit (hunt, clear, target) must never be overwritten by a second part, even via w.offer.
-function partsWhy(parts, partial) {
+function partsWhy(parts, partial, paths) {
     if (!Array.isArray(parts) || !parts.length) return 'an offer needs parts';
+    if (paths !== undefined) {
+        if (partial || !Array.isArray(paths) || paths.length < 2 || parts.some(p => p.searchOnly || p.window))
+            return 'incompatible alternative terms';
+        const keys = new Set();
+        for (const path of paths) {
+            if (!path?.key || typeof path.key !== 'string' || keys.has(path.key) || !Array.isArray(path.needs) ||
+                !path.needs.length || new Set(path.needs).size !== path.needs.length ||
+                path.needs.some(i => !Number.isInteger(i) || !parts[i]) ||
+                !path.needs.some(i => parts[i].block !== 'REACH')) return 'invalid path';
+            keys.add(path.key);
+        }
+        if (paths.some(a => paths.some(b => a !== b && a.needs.every(i => b.needs.includes(i)))) ||
+            parts.some((p,i) => !paths.some(a => a.needs.includes(i)) ||
+                ((p.required || blockOf(p.block)?.handover) && !paths.every(a => a.needs.includes(i)))))
+            return 'redundant path, unused part or differing handover';
+    }
     if (partial && (!Array.isArray(partial.needs) || !partial.needs.length ||
         partial.needs.some((i) => !Number.isInteger(i) || i < 0 || i >= parts.length) ||
         parts.every((p, i) => p.searchOnly || partial.needs.includes(i)))) return 'invalid partial tier';
@@ -407,9 +424,18 @@ export function boundConflict(s, q) {
  * Why an offer may not hang, or null (Fachplan §4.2): its level outside the rank's band, an identity of it bound, a level
  * cleared in the instance that stands, a head resolved or taken there, a thing handed to the Guild or gone for good.
  */
+function predecessorWhy(s, need, o) {
+    if (!o.predecessor) return null;
+    const q=s.quests[o.predecessor], r=q?.receipt, fact=s.facts[r?.reportFact];
+    if (!r || q.status !== 'completed' || q.rank !== need.rank || r.branch !== need.branch ||
+        fact?.source?.receiptId !== q.id || fact.until || Math.floor(r.minute / 1440) + 1 >= need.day ||
+        !o.parts.every(p => p.site?.atlas === q.passage?.atlas) ||
+        Object.values(s.quests).some(x => x.source?.predecessor === q.id)) return 'stale report';
+    return null;
+}
 export function offerWhy(w, o, bound) {
     if (!Number.isInteger(o.level) || !inRank(w.content, w.rank, o.level)) return `level ${o.level} is not ${w.rank} work`;
-    const bad = partsWhy(o.parts, o.partial);
+    const bad = partsWhy(o.parts, o.partial, o.fullPaths) || predecessorWhy(w.s, w, o);
     if (bad) return bad;
     const taken = o.keys.find((k) => bound.has(k));
     if (taken) return `${taken} is bound`;
@@ -595,7 +621,7 @@ function placesOf(s, emit, booked) {
  * @returns {{id: string}|{error: string}}
  */
 export function bookOffer(s, content, need, o, id, publish, stock = new Map()) {
-    const bad = partsWhy(o.parts, o.partial);
+    const bad = partsWhy(o.parts, o.partial, o.fullPaths) || predecessorWhy(s, need, o);
     if (bad) return { error: bad };
     // A block may refuse after an earlier part prepared a place or anchor. Publish only a complete contract.
     const pending = [], booked = new Map(stock);
@@ -636,15 +662,36 @@ export function bookOffer(s, content, need, o, id, publish, stock = new Map()) {
     const x = extra.dungeon ? livingOf(s, extra.dungeon) : null;
     const renews = x ? Math.floor((x.cycle_start + x.reset_min) / 1440) + 1 : Infinity;
     const until = Math.max(need.day, Math.min(need.day + hold - 1, renews - 1));
+    const paths = o.fullPaths?.map(p => ({ key: p.key, needs: p.needs.map(i => objectives[i].id) }));
+    if (o.crossing) {
+        const { site, obstacle, escort } = o.crossing;
+        const rock = objectives[obstacle], escortGoal = objectives[escort];
+        const hall = hallOfSettlement(s, need.branch);
+        if (!paths || rock?.block !== 'DISABLE' || escortGoal?.block !== 'BRING' || !hall ||
+            escortGoal.from !== hall || escortGoal.to !== rock.site || pl.get(rock.site)?.atlas !== site)
+            return { error: 'invalid crossing' };
+        // Plan against the provisional places, without publishing them or making them known.
+        const view = { ...s, scene: {}, places: { ...s.places, ...Object.fromEntries(booked),
+            [rock.site]: { ...pl.get(rock.site), known: 'reported' } } };
+        const leg = travelPlan(view, content, hall, rock.site)?.legs.find(l => l.kind === 'wild' && l.km > 0);
+        if (!leg) return o.fallback ? bookOffer(s, content, need, { ...o.fallback, family: o.family }, id, publish, stock)
+            : { error: 'no measured detour' };
+        // Remove the atlas detour factor only. Keep the terrain and town approach.
+        const km = leg.km / 1.3;
+        const minutes = Math.max(10, Math.min(leg.minutes - 5, 5 * Math.round(12 * km / 3)));
+        extra.passage = { source: id, requiresDisabled: rock.feature, ends: [need.branch, rock.site],
+            atlas: site, minutes, km, via: rock.what, detour: leg.minutes };
+    }
     const goal = objectives.filter((g) => !g.searchOnly).map((g) => blockOf(g.block).result(g));
     const quest = {
         id, title: String(o.frame?.title || 'Guild contract').slice(0, 80), kind: 'guild_contract', client: String(o.frame?.client || '').slice(0, 80) || null, giver: null,
         rank: need.rank, level: o.level, qtype: o.qtype, payout_gold: reward.pay_gold, reward: `${reward.pay_gold} gold`,
-        task: o.frame?.why ? String(o.frame.why).slice(0, 240) : null, desired_end_state: cap(goal.join('; ')).slice(0, 240),
+        task: o.frame?.why ? String(o.frame.why).slice(0, 240) : null, desired_end_state: cap(paths ? paths.map(p => p.needs.map(k => goal[objectives.findIndex(g => g.id === k)]).join(' + ')).join(' OR ') : goal.join('; ')).slice(0, 240),
         terms_v: TERMS_V, family: o.family, anchors, anchor_terms, objectives,
-        tiers: { full: [objectives.map((g) => g.id)], partial }, settle: settleFor(reward, partial), ...extra, proof: [],
+        ...(paths ? { paths } : {}),
+        tiers: { full: paths?.map(p => p.needs) || [objectives.map((g) => g.id)], partial }, settle: settleFor(reward, partial), ...extra, proof: [],
         source: { board: hallOfSettlement(s, need.branch) || `${need.branch}.guild_hall`, branch: need.branch, listed: { turn: s.turn, minute: s.clock.minute, day: need.day, until },
-            profile: BOARD_PROFILE, family: o.family, ...(o.start ? { start: true } : {}) },
+            profile: BOARD_PROFILE, family: o.family, ...(o.predecessor ? { predecessor: o.predecessor } : {}), ...(o.start ? { start: true } : {}) },
         schedule: { starts_at: null, deadline: null }, status: 'listed', taker: null, history: [{ turn: s.turn, minute: s.clock.minute, status: 'listed' }],
         details: [], notes: [],
     };

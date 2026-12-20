@@ -37,8 +37,9 @@ import { quiverView } from '../../v4/ammo.js';
  */
 export function questsModel(s, content) {
     const out = [];
-    const here = hallOf(s, s.scene?.at);
+    const desk = hallOf(s, s.scene?.at);
     for (const q of Object.values(s.quests || {}).filter((x) => questVisible(s, x) && ['active', 'offered'].includes(x.status))) {
+        const here = desk && (!q.paths || s.scene.at === q.source.board);
         const guild = q.kind === 'guild_contract';
         const active = q.status === 'active';
         const ready = guild && active ? contractReady(s, content, q, { c: true }) : null;
@@ -59,7 +60,8 @@ export function questsModel(s, content) {
         // the REACH of it in a recover contract is no condition of the full goal
         const note = (o) => o.block === 'RECOVER' && o.where ? ` (lost near ${o.where}, finds elsewhere also count)` : searchSite(q, o) ? ' (optional for full reward)' : o.where ? ` (search area ${o.where})` : '';
         const tally = g && q.hunt ? defeatTally(s,content,q) : [];
-        const goals = g ? (q.objectives || []).map((o) => {
+        const goals = g && q.paths ? [{ text: goalText(s, content, q).replace(/^ — /, ''), done: g.ready, impossible: g.impossible }]
+            : g ? (q.objectives || []).map((o) => {
             const end = windowEnd(q, o);
             const time = end === null ? '' : ` · ${({ by: 'until', at: 'on the deadline', hold: 'continuously until' })[o.window.judge]} ${formatClock(end)}`;
             const terms = o.work || o.block === 'SUPPLY' ? blockOf(o.block).line(o, q) : `${o.block === 'DEFEAT' ? o.qty + ' ' : ''}${o.what || o.id}${note(o)}`;

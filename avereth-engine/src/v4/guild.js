@@ -49,8 +49,8 @@ export function witnessEvents(s, factId) {
 }
 
 /** Assert a public fact about Alaric and let the people present witness it. */
-function recordFact(s, emit, { p, o, id }) {
-    const ev = setFactEvents(s, { s: 'pc', p, o, source: { kind: 'engine' }, importance: 0.7, id });
+function recordFact(s, emit, { p, o, id, source }) {
+    const ev = setFactEvents(s, { s: 'pc', p, o, source: source || { kind: 'engine' }, importance: 0.7, id });
     ev.forEach(emit);
     const f = ev.find((e) => e.t === 'fact.asserted')?.d.fact;
     if (f) witnessEvents(s, f.id).forEach(emit);
@@ -470,7 +470,11 @@ export function goalText(s, content, q, { board = false, danger = false } = {}) 
         return `${own ?? (st ? `${base}: ${st[o.id]?.met ? 'done ✓' : st[o.id]?.impossible ? 'no longer possible' : 'open'}` : base)}${windowText(q, o)}`;
     };
     // the engine's goal met: READY until the turn-in (the HUD line; Questarchitektur: every hunt is a contract v2)
-    return ` — ${(q.objectives || []).map(line).join('; ')}${part}${taken}${g?.ready ? ' · READY for turn-in' : ''}`;
+    const shared = q.paths ? q.objectives.filter(o => q.paths.every(p => p.needs.includes(o.id))) : [];
+    const choices = q.paths?.map(p => q.objectives.filter(o => p.needs.includes(o.id) && !shared.includes(o)).map(line).join(' + '));
+    const goals = choices ? [...shared.map(line), choices.join(' OR ')].join('; ') : (q.objectives || []).map(line).join('; ');
+    const effect = q.passage ? ` · Clearing saves ${q.passage.detour - q.passage.minutes} min each way. Escort alone leaves the detour. One payment.` : '';
+    return ` — ${goals}${effect}${part}${taken}${g?.ready ? ' · READY for turn-in' : ''}`;
 }
 
 /**
@@ -725,7 +729,7 @@ export function deskTakes(s, content, q, id) {
 export function contractShortLine(s, content, q) {
     const g = goalState(s, content, q);
     const part = q.tiers?.partial;
-    const goal = (q.objectives || []).map((o) => `${o.block} ${o.what || 'the objective'} (${progressText(s, content, q, o, g.objectives[o.id])})`).join('; ');
+    const goal = q.paths ? goalText(s, content, q).replace(/^ — /, '') : (q.objectives || []).map((o) => `${o.block} ${o.what || 'the objective'} (${progressText(s, content, q, o, g.objectives[o.id])})`).join('; ');
     const mark = g.ready ? ' | READY for turn-in' : g.impossible ? ` | UNFULFILLABLE: ${Object.values(g.objectives).find((x) => x.impossible)?.why || 'the goal can no longer be met'}` : '';
     return `- CONTRACT "${q.title}" (ACTIVE): ${goal} — partial tier: ${part ? `${part.name}${g.partial ? ' (reached)' : ''}` : 'none'} | payout ${q.settle?.full?.pay_gold ?? 0} gold for the full goal${part ? `, ${q.settle?.partial?.pay_gold ?? 0} gold for its partial tier only at his explicit choice or with the full goal impossible` : ''}; paid only by the Guild at his turn-in${mark}`;
 }
@@ -737,6 +741,7 @@ export function contractShortLine(s, content, q) {
 export function contractSceneLines(s, content, q) {
     const g = goalState(s, content, q);
     const lines = [`CONTRACT "${q.title}" (ACTIVE, pursued in this scene): its client wants: ${String(q.desired_end_state || objectiveText(q)).replace(/[.\s]+$/, '')}. ${(q.objectives || []).map((o) => `${o.block} ${o.what || 'the objective'}${o.where ? ` (search area: ${o.where})` : ''}: ${progressText(s, content, q, o, g.objectives[o.id])}`).join('; ')}.${q.tiers?.partial ? ` Partial tier "${q.tiers.partial.name}": ${g.partial ? 'reached' : 'not reached'}.` : ''}`];
+    if (q.paths) lines.push('Either full path suffices. ' + goalText(s, content, q).replace(/^ — /, ''));
     const mine = new Set(Object.values(q.anchors || {}));
     for (const a of anchorsHere(s, s.scene.at, { audience: 'narrator' }).filter((x) => mine.has(x.id) && x.kind === 'object' && !x.bound)) {
         const desc = s.anchors[a.id]?.spec?.desc;
@@ -921,7 +926,11 @@ export function reportEvents(s, q) {
 
 /** Turn a contract in at a Guild hall: its readiness (contractReady), then deterministic payout/XP/count. */
 export function completeContract(s, content, q, emit, { step, c = false, partial = false } = {}) {
-    if (q.status !== 'active') return {ok:false, reason:'This contract is already closed.'};
+    if (!q || s.quests[q.id]?.status !== 'active' || q.status !== 'active') return {ok:false, reason:'This contract is already closed.'};
+    q = s.quests[q.id];
+    if (q.paths && s.scene.at !== q.source.board) return { ok:false, reason:'Return to the issuing hall.' };
+    const goals = q.paths && goalState(s, content, q);
+    const metPaths = q.paths?.filter(p => p.needs.every(k => goals.objectives[k]?.met)).map(p => p.key);
     // .281 Etappe 12 Teil C (D1a): a contract v2 by its settlement (full, or its partial tier T1 as contractSettlement decides)
     const v2 = isV2(q);
     const check = v2 ? contractSettlement(s, content, q, { partial }) : contractReady(s, content, q, { c });
@@ -969,8 +978,13 @@ export function completeContract(s, content, q, emit, { step, c = false, partial
         emit(e);
         if (e.t === 'transaction.completed') transfers.push(e.d);
     }, q, ...(v2 ? [pay] : []));
-    emit({ t: 'quest.status', d: { id: q.id, from: q.status, to: 'completed', at: s.scene.at, step, ...(v2 ? { result: check.result, tier: check.tier, perf: check.perf || [] } : {}) } });
-    recordFact(s, emit, { p: 'completed_contract', o: q.title, id: `f.pc.completed.${q.id}` });
+    const reportFact = `f.pc.completed.${q.id}`;
+    const receipt = metPaths && { questId: q.id, branch: q.source.branch, termsVersion: q.terms_v, result: check.result,
+        chosenPath: metPaths[0], metPaths, perf: check.perf, consumed: check.consume, payRefs: { quest: q.id, gold: pay, transfers },
+        xpRefs: { quest: q.id, xp }, reportFact, turn: s.turn, minute: s.clock.minute };
+    emit({ t: 'quest.status', d: { id: q.id, from: q.status, to: 'completed', at: s.scene.at, step, ...(receipt ? { receipt } : {}), ...(v2 ? { result: check.result, tier: check.tier, perf: check.perf || [] } : {}) } });
+    recordFact(s, emit, { p: 'completed_contract', o: q.title, id: reportFact,
+        ...(receipt ? { source: { kind: 'engine', questId: q.id, receiptId: q.id, paths: metPaths } } : {}) });
     // Teil C (N4, §8.5): the turn-in of a contract v2 is his report to the people at the counter
     if (v2) reportEvents(s, q).forEach(emit);
     return { ok: true, pay, xp, transfers, ready: !!q.ready, verification: q.ready_note || null, handed: check.consume.map((x) => (typeof x === 'object' ? x.id : x)), ...(v2 ? { result: check.result, tier: check.tier } : {}) };

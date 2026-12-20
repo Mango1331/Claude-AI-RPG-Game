@@ -67,7 +67,8 @@ for (const family of Object.keys(ACT)) test(`AP-08 ${family}: his words do the f
         const { q, o } = sc;
         // negative: before he is at the work's place, FIELD WORK lists nothing and a field command books nothing of it
         if ((o.from || o.site) !== s.scene.at) {
-            assert.deepEqual(fieldWork(s), []);
+            // The scout can be guided from the hall, but the obstacle cannot be cleared there.
+            assert.deepEqual(fieldWork(s).map(f => f.act), q.passage ? ['guide'] : []);
             const before = structuredClone(s.quests[q.id]);
             const r = story(s, 'I get on with the job', { act: ACT[family], target: o.work });
             assert.match(r.line, /^NOT DONE — .*none of his contracts has this work here now/);

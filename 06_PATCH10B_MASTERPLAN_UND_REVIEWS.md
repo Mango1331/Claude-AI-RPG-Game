@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 20.12.2026 · GD5-K-01/02 · 418d98af | [Gegenreview](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_KORREKTUR_GEGENREVIEW.md) · [Anschlusskorrektur zum Aufenthaltsrecht](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md#anschlusskorrektur-zum-aufenthaltsrecht) |
 | 20.12.2026 · GD5 · Korrekturkandidat 70b22b3c · ENT-528/529 | [Gegenreview](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_INTEGRATION_GEGENREVIEW.md) · [Korrekturen und technische Endabnahme](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md#korrektur-und-endabnahme) |
 | 20.12.2026 · GD5 · eigener Integrationsstand ab A0 .326 · ENT-522–527 | [Neun Etappen und Auftrag zur Gegenprüfung](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md) · Keine Produktfreigabe |
 | 19.12.2026 · A0 .316 · U37 (ENT-521) | [Gegenreview, Umsetzung und Abnahme](testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md) · [Originalreview](testrun_10b/user-20261218-221805-315/REVIEW.md) |

@@ -4,11 +4,12 @@
 
 ## Stand 20.12.2026
 
-**GD5 · [Prüfstand und Übergabe](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md) · [70b22b3c](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/70b22b3cd384b792b30e841cac24338294d93cbc) · [Änderungen gegenüber .326](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/0f4fcb4c42590e5da72e155bc881ac9ca50f0f91...70b22b3cd384b792b30e841cac24338294d93cbc)**
+**GD5 · [Prüfstand und Übergabe](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md) · [418d98af](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/418d98af5fbfe6df99265c36a1729395a3241df7) · [Änderungen gegenüber .326](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/0f4fcb4c42590e5da72e155bc881ac9ca50f0f91...418d98af5fbfe6df99265c36a1729395a3241df7)**
 
 - Die sechs Fachpläne R, B, D, A, C und E sind auf `experiment/avereth-gd5-integration` in neun Etappen integriert. A0 bleibt auf .326. Die Versionsanzeige der Prüflinie bleibt ebenfalls .326. Stand anhand des Commits unterscheiden.
-- [Unabhängige GPT-Gegenreview](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_INTEGRATION_GEGENREVIEW.md) und [Korrekturen 01–05](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md#korrektur-und-endabnahme) zu Antwortschutz, Skillwahl, Aufenthalt, PULSE und Folgeauftrag. ENT-522–529. Release 1.307/1.307 in 188 Dateien, isolierte ST-Kampagne 81/81 ohne Seitenfehler. Keine Tarifänderung.
-- R-A und R-B sind entschieden. Je Rastblock höchstens 24 Stunden, jede neue Nacht mit regulärem PULSE-Fenster. Gilde öffentlich 06–22 Uhr. Nachts gelten belegtes Recht oder tatsächlicher Nachtbetrieb. Nächster Schritt ist die unabhängige Gegenprüfung des Korrekturstands. Kein Produktmerge, keine Freigabe.
+- [Unabhängige GPT-Gegenreview](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_INTEGRATION_GEGENREVIEW.md) und [Korrekturen 01–05](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md#korrektur-und-endabnahme) zu Antwortschutz, Skillwahl, Aufenthalt, PULSE und Folgeauftrag. ENT-522–529. Auf dem Vorgänger `70b22b3c` bestanden 1.307/1.307 Release-Tests in 188 Dateien und 81/81 Prüfungen der isolierten ST-Kampagne ohne Seitenfehler. Keine Tarifänderung.
+- [Gegenreview zum Vorgänger](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_KORREKTUR_GEGENREVIEW.md) und [GD5-K-01/02](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md#anschlusskorrektur-zum-aufenthaltsrecht) auf `418d98af`. Auch lokale Suche und Sammeln beachten den Ladenschluss. Ein Tagesmitarbeiter allein belegt keinen Nachtbetrieb. Engine-Abnahme 1.311/1.311 in 188 Dateien.
+- R-A und R-B sind entschieden. Je Rastblock höchstens 24 Stunden, jede neue Nacht mit regulärem PULSE-Fenster. Gilde öffentlich 06–22 Uhr. Nachts gelten belegtes Recht oder tatsächlicher Nachtbetrieb. Der Anschlussfix steht zur unabhängigen Gegenprüfung bereit. Kein Produktmerge, keine Freigabe.
 
 **A0 .326 · Skill-Kompatibilität und Gildenschalter** · [Abnahme und Update](recherche/AVERETH_OPEN_ARCHITECTURE/INTEGRATION_326.md) · [`0f4fcb4`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0f4fcb4c42590e5da72e155bc881ac9ca50f0f91)
 

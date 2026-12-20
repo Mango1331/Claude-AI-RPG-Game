@@ -2,9 +2,32 @@
 
 **20.12.2026 · Technischer Kandidat, keine Produktfreigabe.** Die sechs Fachpläne laufen zusammen in der Produktarchitektur ab [A0 .326](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0f4fcb4c42590e5da72e155bc881ac9ca50f0f91). A0 bleibt an diesem Stand. Die vielen gekoppelten Änderungen und der ausdrückliche Prüfvorbehalt sind der Grund für den eigenen Branch `experiment/avereth-gd5-integration`. Die Versionsanzeige der Basis bleibt .326. Für Befunde immer den Commit mit angeben.
 
+## Anschlusskorrektur zum Aufenthaltsrecht
+
+**Aktueller Kandidat [418d98af](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/418d98af5fbfe6df99265c36a1729395a3241df7)** · [Gegenreview zu 70b22b3c](GPT_KORREKTUR_GEGENREVIEW.md) · [Diff der beiden Korrekturen](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/70b22b3cd384b792b30e841cac24338294d93cbc...418d98af5fbfe6df99265c36a1729395a3241df7) · [Regressionstests](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/418d98af5fbfe6df99265c36a1729395a3241df7/avereth-engine/tests/v4/gd5_stays.test.js)
+
+Die beiden Spielketten wurden mit Seed 7 auf `70b22b3c` reproduziert. In beiden Fällen führte der Weg vom Start über Alderwatch zum Ziel. Die Ankunft um 09:10 und das Personal ergaben sich aus dem Spielverlauf. Die vier neuen Prüfungen schlugen vor dem Patch fehl und bestanden danach.
+
+| Befund und Eingabe | Vorher | Mit 418d98af |
+|---|---|---|
+| GD5-K-01 · Red Nails, `#wait 590`, dann im Raum sammeln oder suchen | Um 19:00 galt der Laden für Arbeit als geschlossen. Sammeln für 480 Minuten brachte die Uhr trotzdem auf 03:00. Eine lokale Suche konnte über die Antwort fünf Minuten buchen. | Beide Tätigkeiten werden mit und ohne Dauer abgelehnt. Auch die gespeicherte Antwort mit fünf Minuten lässt die Uhr auf 19:00. |
+| GD5-K-02 · Gildenhalle, `#wait 770`, dann `#wait until dawn` | Der Mitarbeiter vom Vormittag blieb anwesend. Das genügte für 480 Minuten sicheres Warten bis 06:00. | Die Uhr bleibt bei 22:00, auch nach Wiederholung und erneutem Aufbau aus dem Chat. Der Mitarbeiter bleibt anwesend und ansprechbar. |
+
+**K-01.** Für lokale Suche und Sammeln entscheidet dieselbe Ortsprüfung wie für Arbeit, ob Hausrecht gilt. Sie erkennt den belegten Verkaufsraum auch bei `kind=site` ohne `open`, außerdem `kind=interior` und `open:false`. In der Probe um 18:55 sind fünf Minuten möglich, sechs überschreiten die Schließzeit. Das gilt auch bei erst in der Antwort angegebener Dauer. Gastrecht, freie Ladenfront, Suche unterwegs und Jagd behalten ihre jeweiligen Regeln.
+
+**K-02.** Der Schalter bleibt für gewöhnliche Dienste nach der bisherigen Prüfung verfügbar. Als Nachtbeleg für den Aufenthalt dient der Zeitpunkt, zu dem die aktuelle öffentliche Schalterrolle im Spielstand eingetragen wurde (`occupation.since.minute`). Er muss in der laufenden Nacht liegen. Die Person muss weiterhin dienstfähig, sichtbar und anwesend sein. Ein fehlender Zeitstempel oder der Dienst vom Vortag genügt nicht. Der Nachtbeleg gilt über Mitternacht bis 06:00, gewährt kein Bett und gilt in der nächsten Nacht nicht mehr. Eigenständiges Gastrecht bleibt gültig.
+
+**Prüfumfang.** Node 24.22.1. Gezielt 69/69 Tests in neun Dateien, 6,2 s. Einmal `npm run test:release` auf dem veröffentlichten Commit `418d98af` mit 1.311/1.311 Tests in 188 Dateien, 229,0 s. Beide Läufe ohne Fehler, Abbrüche, Skips oder TODOs. Die Auswahl und die Gesamtprüfung überlappen. Die isolierte ST-Abnahme weiter unten gehört zum Vorgängerstand. Der kleine Patch ändert weder Host noch Speicherformat oder Modellvertrag. Keine neuen Simulationen, Modellkosten, Balanceänderungen oder Produktfreigabe.
+
+Zur gezielten Wiederholung in `avereth-engine`
+
+```sh
+npm run test:quick -- gd5_stays local_travel stage_guild_routine stage_trade_routine gd5_pulse n10_1_search n10_hunt_search gd5_trails u38_practice
+```
+
 ## Korrektur und Endabnahme
 
-**Kandidat [70b22b3c](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/70b22b3cd384b792b30e841cac24338294d93cbc)** · [Änderungen seit der Gegenreview](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/ca5fd5a28c8f767723419265c937aa9feb656713...70b22b3cd384b792b30e841cac24338294d93cbc) · [Gesamtdiff seit A0](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/0f4fcb4c42590e5da72e155bc881ac9ca50f0f91...70b22b3cd384b792b30e841cac24338294d93cbc) · [Bericht im Produktbaum](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/70b22b3cd384b792b30e841cac24338294d93cbc/avereth-engine/docs/GD5.md).
+**Vorgänger [70b22b3c](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/70b22b3cd384b792b30e841cac24338294d93cbc)** · [Änderungen seit der Gegenreview](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/ca5fd5a28c8f767723419265c937aa9feb656713...70b22b3cd384b792b30e841cac24338294d93cbc) · [Gesamtdiff seit A0](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/0f4fcb4c42590e5da72e155bc881ac9ca50f0f91...70b22b3cd384b792b30e841cac24338294d93cbc) · [Bericht im Produktbaum](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/70b22b3cd384b792b30e841cac24338294d93cbc/avereth-engine/docs/GD5.md).
 
 Grundlage ist die [unabhängige Gegenreview](GPT_INTEGRATION_GEGENREVIEW.md) auf main bei `10521641`. Alle fünf Befunde wurden am Produktcode des geprüften Branchkopfs `ca5fd5a2` nachvollzogen. Der Nutzer hat R-A und R-B anschließend festgelegt. Diese Entscheidungen ersetzen die offenen Rastfragen im historischen Bericht. Keine Änderung der Gefahrenwahrscheinlichkeiten, Regenerationssätze, Questvergütung oder Versionsnummer.
 
@@ -28,7 +51,7 @@ Die Nacht zählt ab der ersten tatsächlich eingeplanten Minute im Bereich 22:00
 - Bei einzelnen Entscheidungen über 60 + 60 + 360 + 1.440 + 1.440 Minuten ergibt die ungestörte Regression vier Fenster. Die erste Stunde eröffnet das erste Fenster, die zweite verlängert es, der dritte Schritt erreicht die Nacht, die zwei weiteren Tage erhalten je ein Fenster. Das ist eine Funktionsprobe und keine Schätzung der Unterbrechungsrate.
 - Die Ankunftsprobe kombiniert zwei Seeds mit ruhigem und erzwungenem Ereignis. Ab 22 Uhr sind am Stadtplatz und am Stadtrand 5 + 475 Minuten möglich, bei Störung nur bis zum Schnitt. Am Vorplatz von Red Nails werden zunächst fünf Wegminuten und erst nach neuer Wahl 475 Minuten mit Straßenrisiko gebucht. Die Wildnis hat ihre eigenen Regeln. Das gedeckte Zimmer bleibt geschützt.
 
-**[R-B · ENT-529](../../ideenregister/REGISTER.md#ent-529).** Die Gildenhalle ist von 06:00 bis 22:00 öffentlich. Außerhalb dieser Zeit ist ein passendes Recht oder ein tatsächlich verfügbarer öffentlicher Schalter erforderlich. Ein bei Nacht anwesender, dienstfähiger und sichtbarer Schaltermitarbeiter belegt Betrieb bis zum Morgen. Ein Tagesbesuch sagt keine Nachtschicht voraus. Schalterbetrieb allein verleiht kein Schlafrecht. Bankruhe bleibt auf 120 Minuten je Halle und Tag innerhalb der öffentlichen Zeit begrenzt. Außenlager kosten weiterhin nichts.
+**[R-B · ENT-529](../../ideenregister/REGISTER.md#ent-529).** Die Gildenhalle ist von 06:00 bis 22:00 öffentlich. Außerhalb dieser Zeit ist ein passendes Recht oder ein tatsächlich verfügbarer öffentlicher Schalter erforderlich. Der für diese Nacht erforderliche Dienstbeleg ist seit [K-02](#anschlusskorrektur-zum-aufenthaltsrecht) zeitlich begrenzt. Ein Tagesbesuch sagt keine Nachtschicht voraus. Schalterbetrieb allein verleiht kein Schlafrecht. Bankruhe bleibt auf 120 Minuten je Halle und Tag innerhalb der öffentlichen Zeit begrenzt. Außenlager kosten weiterhin nichts.
 
 ### Nachweise und Grenzen
 

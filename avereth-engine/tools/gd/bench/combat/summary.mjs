@@ -21,7 +21,7 @@ function describe(rows,intervals=false) {
     for (const arm of Object.keys(arms)) {
         const a = rows.map(r=>r.out[arm]);
         const wins = a.filter(won).length;
-        stats[arm] = {wins,means:Object.fromEntries(fields.slice(1,7).map((field,i)=>[field,mean(a.map(r=>r[i+1]))])),
+        stats[arm] = {wins,means:Object.fromEntries([1,2,3,4,5,6,8].map(i=>[fields[i],mean(a.map(r=>r[i]))])),
             ...(intervals?{wilson95:wilson(wins,a.length)}:{})};
     }
     const pairs = {};
@@ -38,7 +38,7 @@ function describe(rows,intervals=false) {
         choice[arm] = {both:d.length, counterBetter:d.filter(x=>x>0).length,
             safeBetter:d.filter(x=>x<0).length, delta20:d.filter(x=>Math.abs(x)>=20).length,
             winChanged:both.filter(r=>won(r.out[arm+'_counter'])!==won(r.out[arm+'_safe'])).length,
-            counterAtLessCost:both.filter(r=> {
+            fasterButLessHp:both.filter(r=> {
                 const a=r.out[arm+'_counter'],b=r.out[arm+'_safe'];
                 return won(a) && won(b) && a[5]<b[5] && a[1]<b[1];
             }).length};
@@ -57,7 +57,7 @@ const out = {controls:controls.length,overall:summarize(cells),
     rank:oneBy(c=>c.rank),style:oneBy(c=>c.style),anchor:oneBy(c=>c.sc.opponent.anchor),
     cell:oneBy(c=>c.style+'.'+c.sc.opponent.anchor),
     fixed:cells.map(({style,rank,sc,pairs})=>({style,rank,sc,...describe(pairs,true)}))};
-writeFileSync(new URL('./summary.json',import.meta.url),JSON.stringify(out)+'\n');
+writeFileSync(new URL('./summary.json',import.meta.url),JSON.stringify(out,null,1)+'\n');
 for (const set of [{ALL:out.overall},out.rank,out.style,out.anchor,out.cell]) {
     for (const [k,v] of Object.entries(set)) console.log(k,v.n,v.cues,v.safe,v.counter,
         Object.values(v.stats).map(a=>a.wins).join('/'),JSON.stringify(v.choice));

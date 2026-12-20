@@ -21,8 +21,8 @@ const arms = {
     V1:'v1', V1_safe:'v1',
     V2:'v2', V2_safe:'v2', V2_counter:'v2', V2_look:'v2',
 };
-const fields = ['outcome','HP%','STA%','MP%','arrows','turns','actions','firstPhase'];
-const compact = r=>[r.outcome,+r.hp.toFixed(3),+r.sta.toFixed(3),+r.mp.toFixed(3),r.arrows,r.turns,r.actions,label(r.history[0] || [])];
+const fields = ['outcome','HP%','STA%','MP%','arrows','turns','actions','firstPhase','declared'];
+const compact = r=>[r.outcome,+r.hp.toFixed(3),+r.sta.toFixed(3),+r.mp.toFixed(3),r.arrows,r.turns,r.actions,label(r.history[0] || []),r.declared ?? r.history.reduce((n,p)=>n+p.length,0)];
 
 function copy(ctx, dice) {
     return {...ctx,enc:structuredClone(ctx.enc),state:structuredClone(ctx.state),dice};
@@ -100,6 +100,7 @@ function pair(sc,seed) {
         const branch = copy(ctx,new Dice(ctx.dice.seed,ctx.dice.n));
         const r = finish(branch,variant,first);
         r.turns += prefix.length;
+        r.declared = prefix.concat(r.history).reduce((sum,p)=>sum+p.length,0);
         out[armName]=compact(r);
     }
     if (!signal(ctx)) for (const arm of Object.keys(arms)) assert.deepEqual(out[arm],out.A);
@@ -144,4 +145,4 @@ for (const [rank,level,band,...monsters] of cases) for (const [anchor,type,monst
     console.log(rank,anchor,type,cells.length,'cells');
 }
 const data = {source:fingerprint(),K,arms,fields,controls,cells};
-writeFileSync(new URL('./pairs.json',import.meta.url),JSON.stringify(data)+'\n');
+writeFileSync(new URL('./pairs.json',import.meta.url),JSON.stringify(data).replaceAll('},{"seed":','},\n{"seed":').replaceAll('},{"style":','},\n{"style":')+'\n');

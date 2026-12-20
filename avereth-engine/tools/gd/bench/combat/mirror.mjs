@@ -86,7 +86,7 @@ function mirror(cell,row,policy) {
     // engine.js keeps only 20 records on the encounter. Count the entire turn stream.
     const r=result({...end,log}), close=block.filter(e=>e.t==='encounter.ended');
     assert.equal(close.length,1);
-    assert.deepEqual([r.outcome,+r.hp.toFixed(3),+r.sta.toFixed(3),+r.mp.toFixed(3),r.arrows,turns.length,r.actions,stop.choice],expected);
+    assert.deepEqual([r.outcome,+r.hp.toFixed(3),+r.sta.toFixed(3),+r.mp.toFixed(3),r.arrows,turns.length,r.actions,stop.choice,turns.reduce((n,t)=>n+t.declared,0)],expected);
     assert.equal(lootEvents(s,content,end).events.length,0);
     const summary=close[0].d.summary;
     const pc=s.entities.pc.sheet;
@@ -106,5 +106,5 @@ for (const seed of [12101,13300,13413,14706,14800,14912,15103,15106,15607,15903]
     const row=cell.pairs.find(r=>r.seed===seed);
     for (const policy of ['A','V1','V2_safe','V2_counter','V2_look']) examples.push(mirror(cell,row,policy));
 }
-writeFileSync(new URL('./mirror.json',import.meta.url),JSON.stringify(examples)+'\n');
+writeFileSync(new URL('./mirror.json',import.meta.url),JSON.stringify(examples).replaceAll('},{"seed":','},\n{"seed":')+'\n');
 console.log(examples.length,'playerTurn mirrors incl. mid-combat reload, continuation replay, full refold');

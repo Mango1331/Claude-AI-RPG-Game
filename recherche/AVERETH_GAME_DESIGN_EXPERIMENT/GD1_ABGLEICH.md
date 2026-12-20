@@ -39,3 +39,14 @@ node "$P/p1_runlog.mjs" "$MAIN/testrun_10b/user-20261219-100943-320/originale/ev
 5. **Klasse.** „Swift ohne Wirkung“ wird zurückgenommen. Normal bringt +20 STA und günstigere Mobilität, Rare zusätzlich u. a. Schutz. Identische Siegquoten sind keine identischen Ressourcenverläufe. `offense` bei magischer Nutzung ist ein Richtungsproblem, kein Beweis, dass ein Magier niemals Iron wollen kann.
 6. **Dungeon.** `erlebnis/sim/dungeon_clock.json` misst Schwelle 3, nicht 4. 19/28 Prozent Tod bei Rogue/Warrior, 54 Prozent schon im Mage-Vergleichsarm. Keine generelle Uhr aus diesen Daten. [Solo mit geeigneter Vorbereitung](../../testrun_10b/user-20261130-143042-276/REVIEW.md) schützen.
 7. **Spielgefühl.** Ein klarer Sieg nach guter Vorbereitung zählt positiv. Die Befunde unterscheiden erzwungene Reaktion, freiwilliges Risiko und tatsächlich unterschiedliche Auszahlung, Zeit oder Folgetechnik. Eingaben und handhabbare Entscheidungen sind Messgrößen. Eine Wertung über menschlichen Spaß braucht weiterhin einen Spieltest.
+
+## Abschluss der drei fehlenden Verifier
+
+| Nachtrag | Bestätigt | Eingeschränkt oder unsicher | Widerlegt | Folgerung |
+|---|---:|---:|---:|---|
+| [Wirtschaft](GD1_WIRTSCHAFT.md) | 4 | 5 | 3 | Echte Fertigung erreicht Marktwerte. Die Beziehung zwischen Teil und Profil fehlt. |
+| [Gilde](GD1_GILDE.md) | 4 | 6 | 2 | SUPPLY gelingt über den echten Ladentisch. Eine gerechnete Auftragsfolge ohne Reset und Kampf belegt keine dominante Dungeonroute. |
+| [Welt](GD1_WELT.md) | 3 | 5 | 2 | Drei feste Populationen reichen bis L29. Selektive Jagd und Fristen existieren. |
+| Mit den sechs erhaltenen Prüfungen | **54** | **31** | **15** | **9/9 geprüft**. Gezählt wird das jeweilige Haupturteil, auch wenn ein Teilbefund fortbesteht. |
+
+[Vier ausführbare Gegenproben und vier Messdateien](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/1e9b9d98f814f1e7abdcd40792e7016947359989/avereth-engine/tools/gd/verify). Die drei Verifier prüften unabhängig am Code. Die Redaktion hat alle vier Ausgaben mit den archivierten Ergebnissen verglichen, jeweils bytegleich. Die Originalberichte und das JSON der ersten Sitzung bleiben unverändert.

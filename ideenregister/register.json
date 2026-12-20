@@ -6452,6 +6452,10 @@
     [
      "Integrationsprüfung GD5",
      "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "K3 · Haltungen, Schwarm und Raub zur Entscheidung",
+     "recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md"
     ]
    ],
    "quellen_d": "K4, K17, MON B1/B3/B4, 141#14–28/71–87",
@@ -7145,6 +7149,10 @@
     [
      "Bericht D §3 (KAMPF-14)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression"
+    ],
+    [
+     "K2 · passive Ortskante und Vollwege als Vorschlag",
+     "recherche/AVERETH_KAMPFLABOR/K2_GELAENDE.md"
     ]
    ],
    "quellen_d": "Fachplan .208 Z. 54",
@@ -7759,6 +7767,10 @@
     [
      "Integrationsprüfung GD5",
      "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "K3 · Haltungen, Schwarm und Raub zur Entscheidung",
+     "recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md"
     ]
    ],
    "quellen_d": ""
@@ -8197,6 +8209,14 @@
     [
      "Integrationsprüfung GD5",
      "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "K5 · Entwicklungswahl, Anschlüsse und Rüstungsprüfung",
+     "recherche/AVERETH_KAMPFLABOR/K5_ENTWICKLUNG.md"
+    ],
+    [
+     "K1 · Prüfung unabhängiger Richtungsbelege",
+     "recherche/AVERETH_KAMPFLABOR/K1_GRUNDLAGEN.md"
     ]
    ],
    "quellen_d": "K14, K15, S-B",
@@ -8283,7 +8303,7 @@
     "hinweis": "nur Blockebene überliefert"
    },
    "besitzstand": "Organischer Kombinationsdurchbruch in src/v4/skill_growth.js: zwei bekannte Skills nacheinander in drei passenden anspruchsvollen Kämpfen können geprüftes Entwicklungsangebot begründen; Annahme und Beleg-/Wirkungsgrenzen bleiben.",
-   "rest": "Allgemeine Skill-Synergien/Elitefähigkeiten über diesen Durchbruch hinaus nicht spezifiziert oder beschlossen. Kein separates Synergiesystem beauftragt.",
+   "rest": "K5 spezifiziert eine optionale erarbeitete Verbindung zweier Techniken als Vorschlag. Weitergehende Synergien und Elitefähigkeiten bleiben offen. Kein separates Synergiesystem beauftragt.",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
@@ -8338,6 +8358,14 @@
     [
      "Klassenforschung .311 · Fähigkeiten und Synergien (Studie)",
      "recherche/AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/04_KATALOG.md"
+    ],
+    [
+     "K5 · Entwicklungswahl, Anschlüsse und Rüstungsprüfung",
+     "recherche/AVERETH_KAMPFLABOR/K5_ENTWICKLUNG.md"
+    ],
+    [
+     "Befunde aus I und II samt Gegenproben",
+     "recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md"
     ]
    ],
    "quellen_d": "141#71–87",
@@ -8460,6 +8488,10 @@
     [
      "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ],
+    [
+     "K1 · Prüfung unabhängiger Richtungsbelege",
+     "recherche/AVERETH_KAMPFLABOR/K1_GRUNDLAGEN.md"
     ]
    ],
    "quellen_d": "U04 Z13, 07 (292a4372), Bossloot-Plan",
@@ -8977,6 +9009,10 @@
     [
      "Integrationsprüfung GD5",
      "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "K5 · Entwicklungswahl, Anschlüsse und Rüstungsprüfung",
+     "recherche/AVERETH_KAMPFLABOR/K5_ENTWICKLUNG.md"
     ]
    ],
    "quellen_d": ""
@@ -9196,6 +9232,10 @@
     [
      "U37-07/09–12/23/28 · Gegenreview und Korrekturen",
      "testrun_10b/user-20261218-221805-315/CODEX_GEGENREVIEW_UND_PATCH.md"
+    ],
+    [
+     "K4 · freiwilliger Schutz und eigenständige Ankunft",
+     "recherche/AVERETH_KAMPFLABOR/K4_RETTUNG.md"
     ]
    ],
    "quellen_d": "Q6, K07, 141#29–43, C261 §9",
@@ -10022,6 +10062,10 @@
     [
      "Integrationsprüfung GD5",
      "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "K2 · passive Ortskante und Vollwege als Vorschlag",
+     "recherche/AVERETH_KAMPFLABOR/K2_GELAENDE.md"
     ]
    ],
    "beobachtung": "D1a: CLEAR-Beleg auf tatsächliche Etageninstanz und Eventposition beziehen, dauerhafte Gutschrift, Statusübergänge/Idempotenz, R1 und R5. D2: zyklusübergreifende Jagdkonflikte (stabile Zielbindung statt wechselnder slot.ref) fachlich präzisieren; Überlappungsregeln nicht ändern. DQ1: normale Verträge nicht wegen fremder Räumung unerfüllbar. D1a/D2: tatsächliche Identität und Menge bei TAKE/USE/HANDOVER, zugängliche Leiche, Anker-/Questbindung und Eigentum bei Handel/Verbrauch schützen; B15 und B13, kein Erfolg aus bloßer Prosa."
@@ -11486,6 +11530,10 @@
     [
      "Renderingarchitektur auf A0 · .307",
      "recherche/AVERETH_UI_RENDERING_ARCHITEKTUR/INTEGRATION_307.md"
+    ],
+    [
+     "K1 · Eröffnung, Reichweite und Vorschau",
+     "recherche/AVERETH_KAMPFLABOR/K1_GRUNDLAGEN.md"
     ]
    ],
    "quellen_d": "K05, Q5, 141#88–101, U01–U18",
@@ -14758,6 +14806,10 @@
     [
      "Klassenforschung .311 · Schutzübergabe und Abnahme (Studie)",
      "recherche/AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/08_FACHPLAN.md"
+    ],
+    [
+     "K4 · freiwilliger Schutz und eigenständige Ankunft",
+     "recherche/AVERETH_KAMPFLABOR/K4_RETTUNG.md"
     ]
    ],
    "besitzstand": ""
@@ -15817,6 +15869,10 @@
     [
      "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P01/P22/P24, Experiment .288, nicht übernommen)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
+    ],
+    [
+     "K1 · Eröffnung, Reichweite und Vorschau",
+     "recherche/AVERETH_KAMPFLABOR/K1_GRUNDLAGEN.md"
     ]
    ]
   },
@@ -16461,6 +16517,10 @@
     [
      "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P06, Experiment .288, nicht übernommen)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
+    ],
+    [
+     "K4 · freiwilliger Schutz und eigenständige Ankunft",
+     "recherche/AVERETH_KAMPFLABOR/K4_RETTUNG.md"
     ]
    ]
   },
@@ -16504,6 +16564,22 @@
     [
      "Ausrüstungsforschung: Abhängigkeit von der Kampfarchitektur",
      "recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/05_Machbarkeit.md"
+    ],
+    [
+     "Kampfforschung I + II · Fachpläne und Pilot zur Prüfung",
+     "recherche/AVERETH_KAMPFLABOR/README.md"
+    ],
+    [
+     "K1 · Eröffnung, Reichweite und Vorschau",
+     "recherche/AVERETH_KAMPFLABOR/K1_GRUNDLAGEN.md"
+    ],
+    [
+     "K3 · Haltungen, Schwarm und Raub zur Entscheidung",
+     "recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md"
+    ],
+    [
+     "Befunde aus I und II samt Gegenproben",
+     "recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md"
     ]
    ]
   },
@@ -17150,6 +17226,104 @@
     ]
    ],
    "quellen_d": ""
+  },
+  {
+   "id": "KAMPF-27",
+   "domaene": "KAMPF",
+   "titel": "Ortsgebundene Deckung mit gemeinsamem Verbrauch und optionalem Weltziel",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "zur Entscheidung",
+    "durch": "Fachpläne Kampfüberarbeitung (Codex, 20.12.2026)",
+    "hinweis": "Zur GPT-Gegenprüfung und Nutzerwahl. Kein Produktauftrag."
+   },
+   "besitzstand": "",
+   "rest": "Stein und Wagen auf der bestehenden Linie. Beide Seiten nutzen dieselbe Kante. Verbrauch, Bergung, Rückkehr und echte Übergabe mit optionalem zweiten Vertragsweg und angekündigtem Raub prüfen.",
+   "beobachtung": "",
+   "bedingung": "",
+   "leitplanke": "Keine neue Pflichtaktion oder Gildenbindung. Eine Bestandsquelle, frühestmögliche Antwort und höchstens eine Vertragszahlung.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "D",
+   "codebelege": [],
+   "siehe": [
+    "KAMPF-14",
+    "KAMPF-04",
+    "QUEST-09",
+    "ENT-527"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "K2 · Gelände und Ziele",
+     "recherche/AVERETH_KAMPFLABOR/K2_GELAENDE.md"
+    ],
+    [
+     "K3 · individuelle Gegnermotive",
+     "recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md"
+    ],
+    [
+     "Prüfbasis I und II",
+     "recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md"
+    ],
+    [
+     "Offene Varianten",
+     "recherche/AVERETH_KAMPFLABOR/ENTSCHEIDUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "PROG-19",
+   "domaene": "PROG",
+   "titel": "Unabhängige Richtungsbelege je konkreter Gefahr und wirksamer Abwehr",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "zur Entscheidung",
+    "durch": "Fachpläne Kampfüberarbeitung (Codex, 20.12.2026)",
+    "hinweis": "Zur GPT-Gegenprüfung und Nutzerwahl. Kein Produktauftrag."
+   },
+   "besitzstand": "",
+   "rest": "Echte Leistung bei Rüstung und Fremdschutz je Treffer belegen. Geteilte Packs und später entstandene Gruppen über eine persistente Herkunft unterscheiden. Vor Änderung der E-Auswahl parallel auswerten.",
+   "beobachtung": "",
+   "bedingung": "",
+   "leitplanke": "Taten, XP, technische Übung, PP und Laufbahn getrennt behandeln. Keine pauschale Aberkennung gelungener Eröffnungen.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "E",
+   "codebelege": [],
+   "siehe": [
+    "PROG-04",
+    "PROG-08",
+    "KAMPF-18",
+    "ENT-524"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "K1 · Beleggrenzen",
+     "recherche/AVERETH_KAMPFLABOR/K1_GRUNDLAGEN.md"
+    ],
+    [
+     "K4 · kausale Hilfe",
+     "recherche/AVERETH_KAMPFLABOR/K4_RETTUNG.md"
+    ],
+    [
+     "K5 · Wahl und Hybridwege",
+     "recherche/AVERETH_KAMPFLABOR/K5_ENTWICKLUNG.md"
+    ],
+    [
+     "Prüfbasis I und II",
+     "recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md"
+    ],
+    [
+     "Offene Varianten",
+     "recherche/AVERETH_KAMPFLABOR/ENTSCHEIDUNGEN.md"
+    ]
+   ]
   }
  ],
  "entscheidungen": [

@@ -1,0 +1,222 @@
+[
+  {
+    "file": "20261218-221805-315/original",
+    "rows": [
+      {
+        "i": 29,
+        "turn": 13,
+        "day": 1,
+        "start": 602,
+        "at": "wilderness",
+        "kind": "rest",
+        "minutes": 60,
+        "gain": {
+          "hp": 9,
+          "sta": 26
+        },
+        "safety": "exposed",
+        "window": "closed",
+        "bookedHere": false
+      },
+      {
+        "i": 55,
+        "turn": 25,
+        "day": 1,
+        "start": 759,
+        "at": "guild",
+        "kind": "rest",
+        "minutes": 120,
+        "gain": {
+          "hp": 19,
+          "sta": 7
+        },
+        "safety": "safe",
+        "window": "closed",
+        "bookedHere": false
+      },
+      {
+        "i": 71,
+        "turn": 32,
+        "day": 1,
+        "start": 915,
+        "at": "interior",
+        "kind": "rest",
+        "minutes": 885,
+        "gain": {
+          "hp": 95,
+          "sta": 19
+        },
+        "safety": "dungeon",
+        "window": "closed",
+        "bookedHere": false
+      },
+      {
+        "i": 85,
+        "turn": 38,
+        "day": 2,
+        "start": 376,
+        "at": "interior",
+        "kind": "rest",
+        "minutes": 120,
+        "gain": {
+          "hp": 27,
+          "sta": 15
+        },
+        "safety": "dungeon",
+        "window": "closed",
+        "bookedHere": false
+      },
+      {
+        "i": 123,
+        "turn": 54,
+        "day": 2,
+        "start": 599,
+        "at": "guild",
+        "kind": "rest",
+        "minutes": 1201,
+        "gain": {
+          "hp": 81,
+          "sta": 11
+        },
+        "safety": "safe",
+        "window": "closed",
+        "bookedHere": false
+      },
+      {
+        "i": 151,
+        "turn": 66,
+        "day": 3,
+        "start": 676,
+        "at": "guild",
+        "kind": "rest",
+        "minutes": 1124,
+        "gain": {
+          "hp": 172
+        },
+        "safety": "safe",
+        "window": "closed",
+        "bookedHere": false
+      }
+    ]
+  },
+  {
+    "file": "20261218-221805-315/continuation-01",
+    "rows": [
+      {
+        "i": 29,
+        "turn": 13,
+        "day": 1,
+        "start": 602,
+        "at": "wilderness",
+        "kind": "rest",
+        "minutes": 60,
+        "gain": {
+          "hp": 9,
+          "sta": 26
+        },
+        "safety": "exposed",
+        "window": "closed",
+        "bookedHere": false
+      },
+      {
+        "i": 55,
+        "turn": 25,
+        "day": 1,
+        "start": 759,
+        "at": "guild",
+        "kind": "rest",
+        "minutes": 120,
+        "gain": {
+          "hp": 19,
+          "sta": 7
+        },
+        "safety": "safe",
+        "window": "closed",
+        "bookedHere": false
+      },
+      {
+        "i": 71,
+        "turn": 32,
+        "day": 1,
+        "start": 915,
+        "at": "interior",
+        "kind": "rest",
+        "minutes": 885,
+        "gain": {
+          "hp": 95,
+          "sta": 19
+        },
+        "safety": "dungeon",
+        "window": "closed",
+        "bookedHere": false
+      },
+      {
+        "i": 85,
+        "turn": 38,
+        "day": 2,
+        "start": 376,
+        "at": "interior",
+        "kind": "rest",
+        "minutes": 120,
+        "gain": {
+          "hp": 27,
+          "sta": 15
+        },
+        "safety": "dungeon",
+        "window": "closed",
+        "bookedHere": false
+      },
+      {
+        "i": 123,
+        "turn": 54,
+        "day": 2,
+        "start": 599,
+        "at": "guild",
+        "kind": "rest",
+        "minutes": 1201,
+        "gain": {
+          "hp": 81,
+          "sta": 11
+        },
+        "safety": "safe",
+        "window": "closed",
+        "bookedHere": false
+      },
+      {
+        "i": 151,
+        "turn": 66,
+        "day": 3,
+        "start": 676,
+        "at": "guild",
+        "kind": "rest",
+        "minutes": 1124,
+        "gain": {
+          "hp": 172
+        },
+        "safety": "safe",
+        "window": "closed",
+        "bookedHere": false
+      },
+      {
+        "i": 247,
+        "turn": 109,
+        "day": 5,
+        "start": 173,
+        "at": "trade:smith",
+        "kind": "rest",
+        "minutes": 187,
+        "gain": {
+          "hp": 35
+        },
+        "safety": "street",
+        "window": "closed",
+        "bookedHere": false
+      }
+    ],
+    "sharedRestPrefix": 6
+  },
+  {
+    "file": "20261219-100943-320/originale",
+    "rows": []
+  }
+]
